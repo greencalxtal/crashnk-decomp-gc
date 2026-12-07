@@ -1,215 +1,98 @@
-# PLAN — Decompilación matching de Crash Nitro Kart (GameCube, `GCNE7D`)
+# PLAN — Matching Decompilation of Crash Nitro Kart (GameCube, `GCNE7D`)
 
-Documento vivo. Método copiado de `crashwoc-vita` (repo `greencalxtal/crashwoc-decomp-gc`,
-rama `vita-port`): proyecto **dtk** reproducible, build matching medible, herramientas
-de agente y un plan en fases. Este repo es la pata GameCube; el port a Vita será una
-fase posterior y reutilizará el pipeline `ppc2c` de crashwoc-vita.
+Strategic blueprint for `GCNE7D`. Method adapted from `crashwoc-vita`
+(`greencalxtal/crashwoc-decomp-gc`, branch `vita-port`): reproducible **dtk**
+project, measurable matching build, agent tooling, and phased execution.
+This repo is the GameCube leg; the PS Vita port is a later phase reusing the
+`ppc2c` pipeline.
 
-- Autor del plan: DeepSeek V4.1 Flash 1017 (2026-12-07).
-- Ejecución: SubQ Savant 1.4 Free, por lotes de tareas con criterio de aceptación.
-- Fuente del juego: copia original del usuario en
+**Tactical tasks live in [`TASKS.md`](TASKS.md)**, not here. Current hashes and
+baseline findings live in [`docs/STATUS.md`](docs/STATUS.md).
+
+- Source disc: user's original copy at
   `/mnt/linux_games/roms/gamecube/Crash Nitro Kart (USA)/Crash Nitro Kart (USA).nkit.iso`.
-  **Nunca** se commitea ningún byte del juego (`orig/` va en `.gitignore`).
+  **Never** commit any game bytes (`orig/` is in `.gitignore`).
 
 ---
 
-## 1. Hechos verificados (reconocimiento 2026-12-07)
+## 1. Verified Facts (Reconnaissance 2026-12-07)
 
-### 1.1 Imagen
+### 1.1 Disc Image
 
-| Dato | Valor |
-|---|---|
-| Fichero | `Crash Nitro Kart (USA).nkit.iso` (1.442.787.328 B) |
-| Game ID | `GCNE7D` (cabecera GCM válida en 0x0; el nombre `.nkit.iso` es engañoso) |
-| Boot DOL | offset **0x1EC00**, tamaño **0x22C260** (2.277.984 B) |
-| FST | offset **0x24AF00**, **6358** entradas de 12 B, tabla de strings en **0x25D908** |
-| `main.dol` sha1 | `0b2b8165a8cbc8770a47bf3d7c732072a61233ef` |
-| `main.rel` sha1 | `4a1c8e528035f18103d27bf77ce25026c8748e25` |
+| Field | Value |
+| --- | --- |
+| File | `Crash Nitro Kart (USA).nkit.iso` (1,442,787,328 B) |
+| Game ID | `GCNE7D` (valid GCM header at `0x0`; `.nkit.iso` filename is misleading) |
+| Boot DOL | offset `0x1EC00`, size `0x22C260` (2,277,984 B) |
+| FST | offset `0x24AF00`, `6,358` entries of 12 B, string table at `0x25D908` |
+| `main.dol` SHA-1 | `0b2b8165a8cbc8770a47bf3d7c732072a61233ef` |
+| `main.rel` SHA-1 | `4a1c8e528035f18103d27bf77ce25026c8748e25` |
 
-La imagen es un ISO "scrubbed" (NKit) pero **el contenido de los ficheros está intacto** y
-la tabla de ficheros usa un formato propio que hay que respetar:
+The image is a scrubbed NKit ISO, but **file contents are intact** and the FST
+uses a custom layout:
 
-- Entrada de 12 B: `word0 = name_offset | (is_dir << 24)`, `word1 = offset absoluto en la
-  imagen` (solo ficheros), `word2 = tamaño` (ficheros) o índice final exclusivo (dirs).
-- Root = entrada 0 (`word2` = número de entradas).
-- `main.rel` está en offset `0x4B16764`, tamaño `0x438308`.
-- `velocity-gcn.dol` (offset `0xE1ACA34`) es **idéntico byte a byte** al boot DOL
-  (mismo sha1), o sea el disco lleva una copia de su propio DOL como fichero.
+- 12 B entry: `word0 = name_offset | (is_dir << 24)`, `word1 = absolute offset in image` (files only), `word2 = size` (files) or exclusive end index (dirs).
+- Root = entry 0 (`word2` = entry count).
+- `main.rel` is at offset `0x4B16764`, size `0x438308`.
+- `velocity-gcn.dol` (offset `0xE1ACA34`) is **byte-identical** to the boot DOL (same SHA-1).
 
-### 1.2 Ejecutables
+### 1.2 Executables
 
-| Módulo | Formato | Compilador | `.text` | Notas |
-|---|---|---|---|---|
-| `main.dol` | DOL, entry `0x80005324` | Metrowerks CodeWarrior (TRK) | `0x1E0798` @ `0x80005980` | Runtime CW + engine `Velocity`; strings `ig*` con nombres de función y errores |
-| `main.rel` | REL v3, module id 1, 22 secciones | Metrowerks CodeWarrior | `0x2F3170` (3,1 MB) | Código del juego; `.rodata` con nombres de tipos (`igBoolMetaField`, …) |
+| Module | Format | Compiler | `.text` | Notes |
+| --- | --- | --- | --- | --- |
+| `main.dol` | DOL, entry `0x80005324` | Metrowerks CodeWarrior (TRK) | `0x1E0798` @ `0x80005980` | CW runtime + `Velocity` engine; `ig*` strings with function names and errors |
+| `main.rel` | REL v3, module id 1, 22 sections | Metrowerks CodeWarrior | `0x2F3170` (3.1 MB) | Game code; `.rodata` contains type names (`igBoolMetaField`, ...) |
 
-- `main.str` contiene `c:\velocity-build\temp.plf` → build de **Velocity/Alchemy**.
-- `dtk dol config main.dol main.rel` ya genera un `config.yml` con módulo REL.
-- `dtk dol split` (local 1.8.4) analiza ambos módulos: **22.049 funciones**, 1.285 objetos,
-  asm, `ldscript.lcf`, `config.json`. El `rel merge` de 1.8.4 peta; usar **dtk v1.9.1**.
-- Símbolos de recuperación: 584 strings `ig*` en el DOL (p. ej.
-  `igArenaMemoryPool::checkHeap(E69): …`) y ~2.096 strings en el REL.
-  No hay DWARF ni mapa de símbolos: los nombres se recuperan por xrefs de strings,
-  vtables/RTTI (si existe), tablas del REL y comparación con el decomp de PS2.
+- `main.str` contains `c:\velocity-build\temp.plf` -> **Velocity/Alchemy** build.
+- `dtk dol split` produces **22,049 functions**, 1,285 objects (78 DOL + 1,207 REL). Use **dtk v1.9.1** (`rel merge` in 1.8.4 crashes).
+- Symbol recovery sources: 584 `ig*` strings in DOL and ~2,096 strings in REL. No DWARF or symbol map exists; names are recovered via string xrefs, vtables/RTTI, REL tables, and comparison with the PS2 decomp.
 
-### 1.3 Referencias externas útiles
+### 1.3 Useful External References
 
-- `YacaloX-Studios/cnk-decomp` (PS2): docs de `GFC/GOB`, `IGB v5`, `symbols.csv`,
-  `logic_signatures.h`, `recovered_structs.h`. Mismo juego y mismo engine: sirve para
-  nombres, firmas, structs y formatos, no para matching (otra CPU/compilador).
-- `Cwf1997/crashnitrokart` (Xbox): vacío, solo README. Sin utilidad inmediata.
-- `RayCarrot/CrashNitroKart-GBA-Decomp`: otro juego (GBA), no aplica.
+- `YacaloX-Studios/cnk-decomp` (PS2): docs for `GFC/GOB`, `IGB v5`, `symbols.csv`, `logic_signatures.h`, `recovered_structs.h`. Same game and engine; useful for names, signatures, structs, and formats (not matching, different CPU/compiler).
+- `Cwf1997/crashnitrokart` (Xbox): empty (README only).
+- `RayCarrot/CrashNitroKart-GBA-Decomp`: different game (GBA), not applicable.
 
 ---
 
-## 2. Objetivo y definición de "hecho"
+## 2. Goal & Definition of "Done"
 
-1. **Build matching**: `ninja` reconstruye `main.dol` y `main.rel` con **hash idéntico**
-   al retail (primero desde el asm generado por dtk; después desde C).
-2. **Cobertura**: funciones con C propio 100 % matching, con `ninja progress` /
-   `objdiff` como fuente de verdad y `report.json` subido al CI.
-3. **Nombres**: `symbols.txt` con nombres reales (engine, juego, libc) y `splits.txt`
-   por unidad lógica, no `auto_*`.
-4. **Port a Vita**: fase posterior, reutilizando crashwoc-vita (`ppc2c`, rama `vita-port`,
-   `patches/DECOMP_COMMIT` apuntando a este repo). No se empieza hasta tener una base
-   estable de DOL+REL.
+1. **Matching build:** `ninja` rebuilds `main.dol` and `main.rel` with **identical retail SHA-1** (first from dtk asm, then incrementally from C).
+2. **Coverage:** Functions matched 100% in C with `ninja progress` / `objdiff` as ground truth and `report.json` in CI.
+3. **Symbols:** `symbols.txt` with real names (engine, game, libc) and `splits.txt` organized into logical units (not `auto_*`).
+4. **PS Vita port:** Later phase reusing `crashwoc-vita` (`ppc2c`, `vita-port` branch, `patches/DECOMP_COMMIT`). Not started until DOL+REL base is stable.
 
 ---
 
-## 3. Decisiones de arquitectura
+## 3. Architectural Decisions
 
-- **D1 — Compilador**: CodeWarrior (Metrowerks), no ProDG. Hay que identificar la
-  versión exacta por *sweep* de `mwcc` (la zip `compilers_20251118` trae varias) contra
-  funciones conocidas del DOL (runtime `__start`/`memset`, luego `igArena*`).
-  Flags de partida: `-O4,p -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-  -fp_contract on -str reuse -enum int -proc gekko`; REL además `-sdata 0 -sdata2 0`
-  (ajustar con evidencia, nunca a ciegas).
-- **D2 — Símbolos**: pipeline por capas: (a) strings/xrefs, (b) tablas del REL,
-  (c) RTTI/vtables, (d) transferencia de nombres desde el decomp PS2, (e) revisión manual.
-  `symbols.txt` es la fuente de verdad; DWARF no existe.
-- **D3 — REL**: construir con `mwldeppc.exe` + `ldscript.lcf` que genera `dtk dol split`,
-  o `dtk rel make` (ELF + PLF). El criterio es hash del REL, no solo del `.text`.
-- **D4 — Orden**: baseline byte-exacto de **DOL + REL** desde el día 1; el matching de
-  funciones empieza por runtime/libc y engine (`ig*`), luego juego.
-- **D5 — Repo**: `main` es la rama de trabajo; commits pequeños y push a
-  `origin/main` (privado). Nada de assets del juego.
+- **D1 — Compiler:** Metrowerks CodeWarrior (not ProDG). Identify exact `mwcc` version via sweep (`compilers_20251118`) on known DOL seed functions (`__start`/`memset`, `igArena*`). Baseline flags: `-O4,p -inline auto -fp hardware -Cpp_exceptions off -RTTI off -fp_contract on -str reuse -enum int -proc gekko`; REL also `-sdata 0 -sdata2 0` (adjust only with evidence).
+- **D2 — Symbols:** Layered pipeline: (a) strings/xrefs, (b) REL tables, (c) RTTI/vtables, (d) PS2 decomp name transfer, (e) manual REA MCP / Ghidra review. `symbols.txt` is ground truth.
+- **D3 — REL linking:** Built with `mwld GC/2.7` (`1.3.2` fails above ~1,170 objects) + `asm/pad_sections.s` + `module_ldscript.tpl` + `add_relocations` in `config.yml`. Criterion is full retail REL SHA-1, not just `.text`.
+- **D4 — Priority order:** Byte-exact DOL + REL baseline from day 1; C matching starts with runtime/libc and engine (`ig*`), then game code.
+- **D5 — Repository:** `main` is the working branch; small atomic commits; never commit game assets.
 
 ---
 
-## 4. Fases, tareas y criterios de aceptación
+## 4. High-Level Phases
 
-### F0 — Bootstrap (primer lote de ejecución)
-
-- **T0.1 Extracción**
-  - Implementar `scripts/extract_iso.py` (parser de la tabla descrita en §1.1, sin
-    dependencias) que escriba `orig/GCNE7D/sys/main.dol`, `orig/GCNE7D/sys/main.rel`
-    y un `orig/GCNE7D/files.txt`.
-  - Verificar sha1 contra §1.1. `orig/` en `.gitignore`.
-  - *Aceptación*: ambos sha1 coinciden; el script es idempotente y no necesita red.
-- **T0.2 Toolchain** (descargas ya autorizadas, ~107 MB)
-  - `dtk` v1.9.1 (linux-x86_64), `gc-wii-binutils` 2.42-2, `compilers_20251118`
-    (`files.decomp.dev`), `wibo` 1.0.0, `objdiff-cli` v3.5.1.
-  - Instalar en `build/tools/` y `build/compilers/` (gitignored) usando
-    `tools/download_tool.py` (copiado de crashwoc) o `curl`.
-  - *Aceptación*: `dtk --version` = 1.9.1; `powerpc-eabi-as/ld` funcionan;
-    `mwcceppc.exe` arranca bajo `wibo`.
-- **T0.3 Scaffold del repo**
-  - Copiar de `crashwoc-vita/decomp`: `tools/` (project.py, normalize_splits.py,
-    download_tool.py, ai_*.py, skills/, run_prodg_link.py, transform_dep.py),
-    `include/` mínimo, `configure.py` como base y `AGENTS.md` adaptado.
-  - `config/GCNE7D/{config.yml,splits.txt,symbols.txt,build.sha1}`.
-  - `configure.py`: target `GCNE7D`, toolchain `mw` por defecto, módulos
-    `main.dol` + `main.rel`, `linker_version`/`ldscript` de CW.
-  - *Aceptación*: `python3 configure.py` sin errores y `ninja` genera un build vacío
-    o con asm; `compile_commands.json`, `objdiff.json`, `build.ninja` presentes.
-- **T0.4 Splits/símbolos iniciales**
-  - `dtk dol config` + `dtk dol split` sobre DOL+REL → `config/GCNE7D/splits.txt`,
-    `symbols.txt`, asm en `build/GCNE7D/asm/`.
-  - Normalizar nombres de sección y comprobar que no hay solapes; `ninja progress`.
-  - *Aceptación*: 100 % de bytes cubiertos por splits; sin símbolos duplicados;
-    `report.json` generado.
-
-### F1 — Baseline byte-exacto
-
-- **T1.1** Enlazar los objetos asm generados y comparar `main.dol`/`main.rel` con retail
-  (hash y, si falla, diff por sección). Ajustar `ldscript.lcf`, orden de unidades,
-  `__start`/`.ctors`/`.dtors`, BSS y tablas de relocación del REL.
-- **T1.2** `ninja baseline`, `ninja changes` y `tools/changes_fmt.py` operativos.
-- *Aceptación*: build reproducible = retail sin tocar C; `ninja baseline` en verde.
-
-### F2 — Identificación de compilador y flags
-
-- **T2.1** Sweep de versiones `mwcc` con 3–5 funciones semilla (runtime + 2 `igArena*`
-  + 1 función de juego) y flags candidatas; puntuar por bytes iguales/instrucciones.
-- **T2.2** Fijar versión y flags en `configure.py`; documentar en `docs/TOOLCHAIN.md`.
-- *Aceptación*: al menos una función no trivial 100 % matching desde C.
-
-### F3 — Simbolización
-
-- **T3.1** Extraer todos los strings `ig*`/`vv*`/asserts y ligarlos a las funciones que
-  los referencian (xref de `lis/addi` o tabla de relocaciones).
-- **T3.2** Analizar vtables/RTTI y tablas del REL; nombrar clases y métodos.
-- **T3.3** Importar nombres/firmas/structs del decomp PS2 (`symbols.csv`,
-  `logic_signatures.h`, `recovered_structs.h`) y marcar origen en `docs/SYMBOLS.md`.
-- **T3.4** Sustituir `auto_*` por unidades reales (`engine/arena.c`, `game/kart.c`, …).
-- *Aceptación*: ≥ 60 % de funciones con nombre (objetivo medible), 0 símbolos sin
-  resolver en el enlazado, `splits.txt` estable.
-
-### F4 — Matching por unidades
-
-- Bucle por unidad con las reglas de crashwoc: una función cada vez, build de un solo
-  objeto, medir, y a las 4 iteraciones sin mejora documentar bloqueo y pasar.
-- Prioridad: `runtime`/libc → `igArena/igMemory/igObject/igMeta` → matemáticas →
-  karts/física/IA → pista/HUD/menús/audio.
-- *Aceptación*: progreso monótono en `report.json`; sin regresiones (`ninja changes`).
-
-### F5 — CI y documentación
-
-- Workflow de GitHub Actions con `ninja` + `report.json` (patrón doldecomp, como en
-  crashwoc), `AGENTS.md` definitivo, `docs/` con formatos (enlazar docs del decomp PS2).
-
-### F6 — Port a Vita (posterior)
-
-- Crear `port/` reutilizando crashwoc-vita: `ppc2c`, `recomp.txt`, `patches/DECOMP_COMMIT`
-  fijado a un commit de este repo, rama `vita-port`. Requisito: F1–F2 estables y una
-  masa crítica de C matching en engine + runtime.
+- **F0 — Bootstrap (Done):** `scripts/extract_iso.py`, toolchain in `build/` (`dtk` 1.9.1, `gc-wii-binutils` 2.42, `compilers_20251118`, `wibo` 1.0.0, `objdiff-cli` 3.5.1), dtk scaffold, 100% split coverage.
+- **F1 — Byte-Exact Baseline (Done):** Both `main.dol` and `main.rel` match retail SHA-1 (`ninja baseline` green).
+- **F2 — Compiler & Flag Identification:** Disambiguate `mwcc` 1.3.2–2.7 family (`3.0a*` ruled out) on seed functions; lock version/flags in `configure.py` and `docs/TOOLCHAIN.md`.
+- **F3 — Symbolization:** Extract `ig*`/`vv*`/assert strings, analyze vtables/RTTI/REL tables, import PS2 names/structs (recorded in `docs/SYMBOLS.md`), replace `auto_*` with real units. Acceptance: >= 60% named functions, 0 unresolved link symbols, stable `splits.txt`.
+- **F4 — Unit Matching:** One function at a time, single-object builds, max 4 iterations without progress before documenting blocker and moving on. Order: `runtime`/libc -> `igArena/igMemory/igObject/igMeta` -> math -> karts/physics/AI -> track/HUD/menus/audio.
+- **F5 — CI & Documentation:** GitHub Actions (`ninja` + `report.json`), final `AGENTS.md`, format docs.
+- **F6 — PS Vita Port (Future):** `port/` reusing `ppc2c` once F1–F2 are stable and engine+runtime C coverage reaches critical mass.
 
 ---
 
-## 5. Riesgos y mitigaciones
+## 5. Risks & Mitigations
 
-| Riesgo | Mitigación |
-|---|---|
-| Versión de mwcc desconocida | Sweep sistemático; el DOL trae runtime CW reconocible; comparar bytes, no intuición |
-| REL difícil de enlazar (secciones/relocs/PLF) | `dtk rel make`/`mwld + ldscript.lcf`; si falla, medir por función con objdiff y dejar el enlace como tarea separada |
-| Sin símbolos ni DWARF | Strings + xrefs + PS2 + Ghidra/REA; nombrar solo con evidencia |
-| 22k funciones | Por unidades y por prioridad; nunca "una función suelta al azar" |
-| Imagen NKit atípica | Parser propio ya validado (§1.1); guardar `files.txt` con offsets/tamaños |
-| Assets/IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` siempre en `.gitignore` |
-
----
-
-## 6. Estado
-
-- [x] Reconocimiento del ISO, DOL, REL y referencias externas.
-- [x] Plan inicial (este documento).
-- [x] F0 Bootstrap (T0.1–T0.4): extracción, toolchain, scaffold dtk, splits.
-- [x] F1 Baseline byte-exacto: `main.dol` y `main.rel` con sha1 retail.
-- [ ] F2 Identificación de compilador y flags: parcial (3.0a* descartado; familia 1.3.2–2.7 sin discriminar; ver `docs/TOOLCHAIN.md`).
-- [ ] F3… F6.
-
-## 7. Bitácora
-
-- 2026-12-07: creado el repo privado `greencalxtal/crashnk-decomp-gc`; reconocimiento;
-  plan; autorizadas descargas y push a `origin/main`.
-- 2026-12-07 (lote 1, SubQ Savant 1.4 Free): F0 completo; baseline DOL+REL
-  byte-exacto; primera ronda del barrido `mwcc` (1.3.2–2.7 empatan).
-- 2026-12-07 (lote 2): sweep con máscara de relocaciones; grupos de codegen
-  identificados; `name_from_strings.py` + `docs/SYMBOLS.md` (179 candidatos).
-- 2026-12-07 (lote F0): `scripts/extract_iso.py` valida ambos sha1; toolchain dtk 1.9.1,
-  binutils 2.42, wibo 1.0.0, objdiff-cli 3.5.1, compilers 20251118; `configure.py` +
-  `ninja` operativos; 22.049 funciones / 1.285 objetos cubiertos al 100 % por splits.
-  Baseline: DOL byte-exacto con mwld GC/1.3.2; REL byte-exacto con mwld GC/2.7
-  (1.3.2 no puede enlazar más de ~1170 objetos). El ELF del REL necesita `.text` en
-  el índice de sección 3 (pads en `asm/pad_sections.s`) y 2 relocs HA/LO recuperadas
-  con `add_relocations`. Detalle en `docs/STATUS.md`.
+| Risk | Mitigation |
+| --- | --- |
+| Unknown `mwcc` version | Systematic sweep on recognizable CW runtime and `ig*` functions; compare bytes, not intuition |
+| REL section/reloc quirks | Solved in F1 (`mwld GC/2.7`, `pad_sections.s`, `add_relocations`); keep regression-tested via `ninja` |
+| No symbols or DWARF | Strings + xrefs + PS2 ref + REA MCP; name only with evidence |
+| 22k functions | Unit-by-unit and priority-ordered; never random isolated functions |
+| Scrubbed NKit ISO | Custom stdlib FST parser validated (§1.1); `files.txt` records offsets/sizes |
+| Assets/IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` strictly gitignored |

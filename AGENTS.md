@@ -5,8 +5,20 @@ Matching decompilation of Crash Nitro Kart (USA) for GameCube, built around
 `GCNE7D`: `main.dol` (CodeWarrior runtime + Velocity engine) plus `main.rel`
 (the game code, REL v3, module id 1).
 
-The full plan, verified facts about the image and the phase list live in
-[`PLAN.md`](PLAN.md). Read it before starting work.
+**Read [`RULES.md`](RULES.md) first.** It contains the fixed, non-negotiable rules
+(including **English-only** for all replies, commits, tasks, and docs).
+
+## Document map
+
+| File | Purpose | Churn |
+| --- | --- | --- |
+| [`RULES.md`](RULES.md) | Fixed invariants (language, IP hygiene, evidence, git) | Rare |
+| [`AGENTS.md`](AGENTS.md) | Build/verify commands, repo map, target pitfalls | Low |
+| [`PLAN.md`](PLAN.md) | Strategic blueprint: verified binary facts, decisions, phases | Low |
+| [`TASKS.md`](TASKS.md) | Live tactical board (edited **only** via `scripts/board.py`) | High |
+| [`docs/STATUS.md`](docs/STATUS.md) | Current verified hashes, toolchain, baseline findings | Medium |
+| [`INBOX.md`](INBOX.md) | Human-to-loop order channel (`scripts/inbox.py`) | As needed |
+| [`docs/AGENT_LOOP.md`](docs/AGENT_LOOP.md) | Autonomous planner/executor loop and lane routing | Low |
 
 ## Build and verify
 
@@ -32,6 +44,18 @@ python3 tools/ai_lookup_unit.py <unit>
 python3 tools/ai_context.py <symbol>
 ```
 
+## Reverse engineering & matching workflow
+
+- **Understanding & naming (REA MCP):** When a Ghidra/disassembler session is active,
+  prefer **REA MCP** (`rea_*` tools: `procedure_assembly`, `inspect_native_api`,
+  `inspect_native_data_type`, `trace_call_path`, `define_native_data_types`,
+  `set_address_name`, `set_comment`) for struct recovery, xref tracing, and
+  persisting symbols. Note: `tools/ai_ghidra.py` is unconfigured legacy scaffolding
+  from `crashwoc-vita` (`CRASHWOC_GHIDRA_*` / `analyzeHeadless.bat`).
+- **Exact matching verification:** Always confirm final instruction/byte matching with
+  `ninja`, `objdiff-cli`, `ninja changes` + `tools/changes_fmt.py`, and retail SHA-1s.
+- **Task board:** Use `scripts/board.py` for all `TASKS.md` edits; never hand-edit table rows.
+
 ## Generated files (do not hand-edit)
 
 - `build.ninja`, `objdiff.json`, `compile_commands.json`
@@ -43,13 +67,11 @@ then rerun `python3 configure.py`.
 
 ## Repo map
 
-- `config/GCNE7D/config.yml`: dtk input (modules, hashes, reloc overrides)
-- `config/GCNE7D/splits.txt`: unit/section ownership
-- `config/GCNE7D/symbols.txt`: symbol names and addresses
-- `config/GCNE7D/build.sha1`: expected hashes of `main.dol` and `main_rel.rel`
+- `config/GCNE7D/`: `config.yml`, `splits.txt`, `symbols.txt`, `build.sha1`, `module_ldscript.tpl`
 - `configure.py`: compiler/linker flags, object matching status
-- `tools/`: dtk-template build helpers plus agent tooling
-- `scripts/extract_iso.py`, `scripts/fetch_tools.sh`: reproducible setup
+- `tools/`: dtk-template build helpers plus `ai_*.py` agent tooling
+- `scripts/`: `extract_iso.py`, `fetch_tools.sh`, `board.py`, `inbox.py`, `step.sh`
+- `.opencode/agents/`: `planner.md` and `executor.md`
 - `asm/pad_sections.s`: section-index padding for the REL (see below)
 - `orig/GCNE7D/files.txt`: full file table of the image
 

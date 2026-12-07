@@ -1,61 +1,42 @@
-# Estado del proyecto
+# Project Status
 
-Actualizado: 2026-12-07 (lote F0/F1).
+Updated: 2026-12-07 (F0/F1 complete; F2 in progress).
 
-## Hashes verificados
+## Verified Hashes
 
-| Fichero | sha1 | Estado |
-|---|---|---|
+| File | SHA-1 | Status |
+| --- | --- | --- |
 | `orig/GCNE7D/sys/main.dol` | `0b2b8165a8cbc8770a47bf3d7c732072a61233ef` | retail |
 | `orig/GCNE7D/sys/main.rel` | `4a1c8e528035f18103d27bf77ce25026c8748e25` | retail |
 | `build/GCNE7D/main.dol` | `0b2b8165a8cbc8770a47bf3d7c732072a61233ef` | **match** |
 | `build/GCNE7D/main_rel/main_rel.rel` | `4a1c8e528035f18103d27bf77ce25026c8748e25` | **match** |
 
-## Toolchain instalado (`build/`, gitignored)
+## Installed Toolchain (`build/`, gitignored)
 
-| Herramienta | Versión |
-|---|---|
+| Tool | Version |
+| --- | --- |
 | dtk | 1.9.1 (`3eb7314`) |
 | gc-wii-binutils | 2.42 |
 | CodeWarrior GC | `compilers_20251118` (`build/compilers/GC/*`) |
 | wibo | 1.0.0 |
 | objdiff-cli | 3.5.1 |
 
-Instalación reproducible: `scripts/fetch_tools.sh` (usa `tools/download_tool.py`).
+Reproducible setup: `scripts/fetch_tools.sh` (uses `tools/download_tool.py`).
 
 ## Pipeline
 
-- `scripts/extract_iso.py`: parser stdlib del FST del ISO NKit; escribe
-  `orig/GCNE7D/sys/main.dol`, `main.rel` y `files.txt` (6.357 entradas), valida sha1.
-- `dtk dol config` + `dtk dol split`: 22.049 funciones, 1.285 objetos
-  (78 DOL + 1.207 REL). Splits al 100 % de los bytes, sin solapes.
-- `python3 configure.py` + `ninja`: genera `build.ninja`, `objdiff.json`,
-  `compile_commands.json`, `build/GCNE7D/report.json` y `build/GCNE7D/ok`.
+- `scripts/extract_iso.py`: stdlib FST parser for the NKit ISO; writes `orig/GCNE7D/sys/main.dol`, `main.rel`, and `files.txt` (6,357 entries), validates SHA-1s.
+- `dtk dol config` + `dtk dol split`: 22,049 functions, 1,285 objects (78 DOL + 1,207 REL). 100% byte coverage in splits, zero overlaps.
+- `python3 configure.py` + `ninja`: generates `build.ninja`, `objdiff.json`, `compile_commands.json`, `build/GCNE7D/report.json`, and `build/GCNE7D/ok`.
 
-## Hallazgos del baseline (F1)
+## Baseline Findings (F1)
 
-1. **mwld 1.3.2 no puede enlazar el REL**: a partir de ~1170 objetos falla con
-   `'<obj>.o' is not a valid library file` (probado con rsp y argumentos
-   directos; no es límite de rsp ni de ficheros abiertos). mwld 2.7 y 3.0a5 sí.
-   Solución: `linker_version_by_module = {1: "GC/2.7"}` en `configure.py`
-   (el DOL sigue usando 1.3.2, con el que matchea).
-2. **Índices de sección del REL**: el REL retail tiene `.text` en la sección 3
-   (`.ctors` 4 … `.bss` 8) mientras que el ELF de mwld las ponía en 1…6.
-   dtk 1.9.1 no remapea índices (`match_section_index` es un TODO), lo que
-   rompía cabecera, tabla de secciones, bits exec y tabla de relocaciones.
-   Solución: `asm/pad_sections.s` + `config/GCNE7D/module_ldscript.tpl` añaden
-   dos secciones no permitidas antes de `.text`; dtk las escribe como entradas
-   vacías y los índices coinciden.
-3. **2 relocaciones HA/LO perdidas**: el REL retail las tiene en
-   `.text:0x135D2A`/`0x135D32` con destino sección 2 + addend `0x24F0`, pero la
-   tabla de secciones de esa sección está vacía (artefacto del build retail).
-   `add_relocations` en `config.yml` las recrea apuntando al símbolo
-   `dtk_pad2` (definido en la sección pad 2) con addend `0x24F0`.
+1. **`mwld` 1.3.2 cannot link the REL:** Above ~1,170 objects it fails with `'<obj>.o' is not a valid library file` (`mwld` 2.7 and 3.0a5 succeed). Fix: `linker_version_by_module = {1: "GC/2.7"}` in `configure.py` (DOL stays on `1.3.2`, which matches).
+2. **REL section indices:** Retail REL places `.text` at section index 3 (`.ctors` 4 ... `.bss` 8), whereas `mwld` ELF placed them at 1..6. `dtk` 1.9.1 does not remap indices (`match_section_index` is a TODO). Fix: `asm/pad_sections.s` + `config/GCNE7D/module_ldscript.tpl` add two empty pad sections before `.text`.
+3. **2 recovered HA/LO relocations:** Retail REL has them at `.text:0x135D2A`/`0x135D32` targeting section 2 + addend `0x24F0` (empty section-table entry artifact). `add_relocations` in `config.yml` recreates them pointing to `dtk_pad2 + 0x24F0`.
 
-Con esto el REL coincide byte a byte: cabecera, tabla de secciones, tabla de
-imports y 79.853 registros de relocación.
+With these fixes, both `main.dol` and `main.rel` match retail byte-for-byte (header, section table, imports, and 79,853 relocation records).
 
-## Siguiente paso
+## Next Step
 
-F2: barrido de versiones `mwcc` y flags con funciones semilla; fijar la mejor
-candidata en `configure.py` y documentarla en `docs/TOOLCHAIN.md`.
+F2: Disambiguate `mwcc` 1.3.2–2.7 family and compiler flags on seed functions; lock the winning configuration in `configure.py` and `docs/TOOLCHAIN.md`.
