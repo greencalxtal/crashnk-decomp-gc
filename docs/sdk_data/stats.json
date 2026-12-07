@@ -1,0 +1,20 @@
+{
+ "strict_matches": 57637,
+ "distinct_our_funcs_matched": 2972,
+ "matched_bytes_by_module": {
+  "dol": 140028,
+  "rel": 11484
+ },
+ "candidate_bytes": 93716,
+ "candidates_dol": 358,
+ "candidates_rel": 0,
+ "confirmations": 128,
+ "skipped": {
+  "already_named": 128,
+  "conflict": 2,
+  "ambiguous_sdk": 1015,
+  "ambiguous_ours": 1403,
+  "tiny": 66,
+  "noaddr": 1
+ }
+}
