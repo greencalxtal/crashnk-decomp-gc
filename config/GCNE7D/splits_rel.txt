@@ -1,0 +1,28 @@
+Sections:
+	.text       type:code align:4
+	.ctors      type:rodata align:4
+	.dtors      type:rodata align:4
+	.rodata     type:rodata align:8
+	.data       type:data align:8
+	.bss        type:bss align:16
+
+rel/evt_handlers_a.cpp:
+	.text       start:0x000A25C0 end:0x000A33CC
+
+rel/evt_apply_setters_a6328.cpp:
+	.text       start:0x000A6328 end:0x000A6348
+
+rel/evt_apply_setters_a66a0.cpp:
+	.text       start:0x000A66A0 end:0x000A66C0
+
+rel/evt_apply_setters_a692c.cpp:
+	.text       start:0x000A692C end:0x000A694C
+
+rel/evt_apply_setters_a6dc8.cpp:
+	.text       start:0x000A6DC8 end:0x000A6DE8
+
+rel/evt_apply_setters_a8b1c.cpp:
+	.text       start:0x000A8B1C end:0x000A8B3C
+
+rel/evt_apply_setters_a9228.cpp:
+	.text       start:0x000A9228 end:0x000A9248

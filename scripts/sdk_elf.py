@@ -91,17 +91,37 @@ class Obj:
     def _parse_relocs(self):
         """Return {section_name: [(r_offset, r_type), ...]} for .rela.<sec>."""
         out = {}
+        self.reloc_detail = {}
         for s in self.sections:
             if s.type != 4 or not s.name.startswith(".rela."):  # SHT_RELA
                 continue
             target = s.name[5:]  # ".rela.text" -> ".text"
             entries = []
+            detail = []
             n = s.size // 12 if s.entsize in (0, 12) else s.size // s.entsize
             for i in range(n):
                 r_offset, r_info, _r_addend = struct.unpack_from(
                     self.end + "IIi", self.data, s.offset + i * 12)
                 entries.append((r_offset, r_info & 0xFF))
+                detail.append({"off": r_offset, "type": r_info & 0xFF,
+                               "sym": r_info >> 8, "addend": _r_addend})
             out[target] = entries
+            self.reloc_detail[target] = detail
+        return out
+
+    def relocs_with_symbols(self, sec_name):
+        """Relocations of `sec_name` resolved to {'name', 'sym_value', ...}."""
+        out = []
+        for r in self.reloc_detail.get(sec_name, []):
+            sym = self.symbols[r["sym"]] if r["sym"] < len(self.symbols) else None
+            out.append({
+                "off": r["off"],
+                "type": r["type"],
+                "addend": r["addend"],
+                "sym_name": sym["name"] if sym else "",
+                "sym_value": sym["value"] if sym else 0,
+                "sym_shndx": sym["shndx"] if sym else 0,
+            })
         return out
 
     def functions(self):

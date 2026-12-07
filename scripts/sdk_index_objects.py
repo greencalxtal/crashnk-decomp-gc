@@ -58,9 +58,14 @@ def load_functions(path):
 
 
 def object_base(path, section):
-    """Absolute address of a section's start for our extracted objects."""
+    """Absolute address of a section's start for our extracted objects.
+
+    Objects are named `auto_<addr>_<section>.o` (e.g. `auto_03_8007B5F8_text.o`),
+    i.e. the section name is spelled without its leading dot.
+    """
     name = os.path.basename(path)
-    m = re.search(r"([0-9A-Fa-f]{8})_%s\.o$" % re.escape(section), name)
+    m = re.search(r"([0-9A-Fa-f]{8})_%s\.o$" % re.escape(section.lstrip(".")),
+                  name)
     if m:
         return int(m.group(1), 16)
     return None
@@ -93,7 +98,10 @@ def main():
             print(f"WARN: {path}: {exc}", file=sys.stderr)
             continue
         for fn in fns:
-            addr = object_base(path, fn["sec"])
+            base = object_base(path, fn["sec"])
+            # the object file name gives the section's start address, so the
+            # function address is base + section offset
+            addr = None if base is None else base + fn["off"]
             if addr is None:
                 addr = table.get(fn["name"])
             if addr is None:

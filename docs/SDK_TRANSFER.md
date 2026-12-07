@@ -236,3 +236,252 @@ libraries plus their unmatched siblings span roughly 1.2 MB of the DOL.
 * 2 candidate entries were dropped for name conflicts with real existing
   names and 4 for duplicate static-callback names; all are visible in
   `matches_all.csv` for manual review.
+
+## Phase 2 units
+
+Eight SDK translation units are ported as real `src/sdk/**` C files that
+compile **and reproduce retail bytes** — 26,040 B of `.text` plus 2,107 B of
+data declared (2,124 B after section alignment) in
+`.data`/`.bss`/`.sdata`/`.sbss`, all verified section by section.
+
+| Unit (`src/…`) | Funcs | `.text` | Data |
+|---|---|---|---|
+| `sdk/si/SIBios.c` | 24 | 6,240 B `0x800846B4..0x80085F14` | `.data` 0x114, `.bss` 0x200, `.sdata` 4, `.sbss` 0xC |
+| `sdk/card/CARDUnlock.c` | 6 | 4,704 B `0x80186904..0x80187B64` | `.data` 0x160, `.sdata` 4 |
+| `sdk/card/CARDCheck.c` | 7 | 3,900 B `0x8018844C..0x80189388` | — |
+| `sdk/card/CARDMount.c` | 7 | 2,680 B `0x80189388..0x80189E00` | `.data` 0x40 |
+| `sdk/card/CARDFormat.c` | 3 | 2,020 B `0x80189E00..0x8018A5E4` | — |
+| `sdk/dsp/dsp_task.c` | 5 | 2,180 B `0x80184E14..0x80185698` | `.data` 0x140, `.sbss` 0x18 |
+| `sdk/os/OSInterrupt.c` | 11 | 2,156 B `0x8017E458..0x8017ECC4` | `.data` 0x2C, `.sbss` 0x18 |
+| `sdk/os/OSContext.c` | 13 | 2,160 B `0x8017C7DC..0x8017D04C` | `.data` 0x1D7 |
+
+Total: **26,040 B of code + 2,107 B of data = 28,147 B** newly covered.
+
+### Compiler: mwcc `GC/1.2.5n` (verified, not the game compiler)
+
+Sweeping the compiler on these units is decisive — the SDK objects in our image
+predate the game toolchain:
+
+| Unit | 1.2.5 | **1.2.5n** | 1.3.2 / 2.0 / 2.7 |
+|---|---|---|---|
+| `CARDCheck.c` | 4/7 (2,540 B) | **7/7 (3,900 B)** | 0/7 |
+| `SIBios.c` | — | **24/24 (6,240 B)** | 1/24 (20 B) |
+
+All eight units use `mw_version = "GC/1.2.5n"`.
+
+### Include tree (new, `include/sdk/`)
+
+`include/sdk/` vendors the mkdd dolphin headers plus the MSL headers the SDK
+sources expect, adapted so the batches compile without the engine's include/
+tree:
+
+* `include/sdk/dolphin/**` — `doldecomp/mkdd include/dolphin` (31 headers,
+  368 KB). Needed because our `include/dolphin/types.h` is a stub: the SDK
+  sources use `vu32`/`vu16`, `OSAlarm`, `CARDControl`, `si priv` types, etc.
+* `include/sdk/types.h`, `include/sdk/macros.h` — `doldecomp/mkdd` copies
+  (`dolphin/types.h` includes `"macros.h"`).
+* `include/sdk/msl/**` — `doldecomp/mkdd libs/PowerPC_EABI_Support/include`
+  (MSL `string.h`/`stdarg.h`/…). The SDK sources are compiled with
+  `-nosyspath`, so the MSL headers must come from here; the engine's
+  `include/*.h` must *not* be on the path (doubly-declared `size_t`).
+
+**Flag quirk (verified on the real compiler):** `mwcceppc` GC ignores
+`-i <dir>` (dtk-template's include flag) and `-I <dir>` with a space. Include
+dirs only work **attached, after `-I-`**: `-I- -Iinclude/sdk`. On the
+existing `src/runtime/*.c` the `-i` flags are inert (those files include
+nothing), which is why this never showed up before.
+
+### Integration recipe
+
+1. `include/sdk/` and `src/sdk/**` are already in the tree (this batch).
+2. Add the renames for the six functions whose addresses are still `fn_*` in
+   `config/GCNE7D/symbols.txt` (dtk would otherwise keep two names for one
+   address and the link reports a duplicate):
+
+```
+AlarmHandler = .text:0x80085614; // type:function size:0x8C scope:global
+SISetCommand = .text:0x800852E4; // type:function size:0x14 scope:global
+SITransferCommands = .text:0x800852F8; // type:function size:0x10 scope:global
+__OSGetInterruptHandler = .text:0x8017E4C0; // type:function size:0x14 scope:global
+OSGetCurrentContext = .text:0x8017CA8C; // type:function size:0xC scope:global
+OSGetStackPointer = .text:0x8017CBF0; // type:function size:0x8 scope:global
+```
+
+   (Remove/rename the existing `fn_*` lines for those addresses first.)
+3. `config/GCNE7D/splits.txt` — exact blocks (tab-indented, same style as
+   `runtime/rand.c`). Every range starts and ends on a retail symbol boundary
+   except where noted:
+
+```
+sdk/si/SIBios.c:
+	.text       start:0x800846B4 end:0x80085F14
+	.data       start:0x801FE6F8 end:0x801FE810
+	.bss        start:0x80238FD0 end:0x802391D0
+	.sdata      start:0x80297390 end:0x80297398
+	.sbss       start:0x80297598 end:0x802975A8
+
+sdk/card/CARDUnlock.c:
+	.text       start:0x80186904 end:0x80187B64
+	.data       start:0x8022C060 end:0x8022C1C0
+	.sdata      start:0x80297490 end:0x80297498
+
+sdk/card/CARDCheck.c:
+	.text       start:0x8018844C end:0x80189388
+
+sdk/card/CARDMount.c:
+	.text       start:0x80189388 end:0x80189E00
+	.data       start:0x8022C1C0 end:0x8022C200
+
+sdk/card/CARDFormat.c:
+	.text       start:0x80189E00 end:0x8018A5E4
+
+sdk/dsp/dsp_task.c:
+	.text       start:0x80184E14 end:0x80185698
+	.data       start:0x8022BEB8 end:0x8022BFF8
+	.sbss       start:0x80297948 end:0x80297960
+
+sdk/os/OSInterrupt.c:
+	.text       start:0x8017E458 end:0x8017ECC4
+	.data       start:0x8022BC38 end:0x8022BC68
+	.sbss       start:0x802978C8 end:0x802978E8
+
+sdk/os/OSContext.c:
+	.text       start:0x8017C7DC end:0x8017D04C
+	.data       start:0x8022AC30 end:0x8022AE08
+```
+
+   Notes on the ranges:
+   * `SIBios.sbss` is 0xC bytes and `.sbss` is 8-aligned, so the range ends at
+     the next symbol (`SamplingRate`, 0x802975A8): 4 pad bytes.
+   * `CARDUnlock.sdata` (4 B, mwcc's `@stringBase0`) is padded to the next
+     `.sdata` object at 0x80297498 (`__CARDVendorID`, owned by CARDBlock).
+   * `SIBios.data` is 0x114 B inside an 0x118 B 8-aligned slot.
+   * `OSContext.data` ends on mwcc's own `@13` string label.
+   * `__CARDBlock` (0x8025E1B0, 0x220 B, `.bss`) is *referenced* by the three
+     CARD units but defined by `CARDBios.c`, which is not converted yet — the
+     auto `.bss` object keeps providing it until then. Same for
+     `__CARDVendorID` (0x80297498) and the other shared CARD/DSP globals.
+   * Padding: `.sbss`/`.data` contributions that do not fill their 8-byte
+     aligned slot (`SIBios` `.sbss` 0xC of 0x10, `.data` 0x114 of 0x118,
+     `CARDUnlock` `.sdata` 4 of 8) rely on the linker rounding the input
+     section up. If the first `ninja` run reports a one-symbol overlap at those
+     addresses, the fix is to give the neighbouring auto unit the pad bytes
+     (`end:` at `start+size` rather than the next symbol).
+4. `configure.py` — one new lib group (keeps the engine's cflags untouched):
+
+```python
+# Dolphin SDK (2003 drop). Objects compiled by Nintendo with the 1.2.5n
+# family, *not* with the game's {2.5,2.6,2.7} compiler: the SDK pre-dates it
+# (see docs/SDK_TRANSFER.md "Phase 2 units"). Include dirs must be spelled
+# `-I- -I<dir>` (attached); `-i`/`-I <dir>` are ignored by mwcceppc GC.
+cflags_sdk = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto",
+    '-pragma "cats off"',
+    "-RTTI off",
+    "-maxerrors 1",
+    "-fp fmadd",
+    "-fp_contract off",
+    "-str reuse",
+    "-char signed",
+    "-common off",
+    "-use_lmw_stmw on",
+    "-nosyspath",
+    "-I-",
+    "-Iinclude/sdk",
+    "-Iinclude/sdk/msl",
+]
+...
+    {
+        "lib": "sdk",
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_sdk,
+        "progress_category": "dol",
+        "objects": [
+            Object(Matching, "sdk/si/SIBios.c"),
+            Object(Matching, "sdk/card/CARDUnlock.c"),
+            Object(Matching, "sdk/card/CARDCheck.c"),
+            Object(Matching, "sdk/card/CARDMount.c"),
+            Object(Matching, "sdk/card/CARDFormat.c"),
+            Object(Matching, "sdk/dsp/dsp_task.c"),
+            Object(Matching, "sdk/os/OSInterrupt.c"),
+            Object(Matching, "sdk/os/OSContext.c"),
+        ],
+    },
+```
+
+   Neither `-sdata 8` (SDK default) nor `-sdata 0` is passed: these units are
+   compiled with mwcc's default 8/8 small-data thresholds, which is what the
+   retail SDK objects use. (The engine's `-sdata 0 -sdata2 0` is *wrong* for
+   them: with `-sdata 0` the `.sdata`/`.sbss` objects move to `.data`/`.bss`
+   and every SDA21 access in `SIBios`/`CARDMount` changes.)
+
+### How to re-verify (tools added in this batch)
+
+```sh
+python3 scripts/sdk_unit.py --index                 # index build/GCNE7D/obj once
+python3 scripts/sdk_unit.py --src src/sdk/si/SIBios.c --cc GC/1.2.5n
+python3 scripts/sdk_tile.py --repo mkdd --min-bytes 200          # find units
+python3 scripts/sdk_datamap.py <obj.o> --text 0x800846B4-0x80085F14
+python3 scripts/sdk_port.py --src <upstream.c> --out src/sdk/<lib>/<File>.c
+```
+
+`sdk_unit.py` compiles one unit and reports, per function, whether it matches a
+retail function (size + relocation-masked sha1) and then does the decisive
+test: the object's functions, in emission order, must reproduce a **contiguous
+retail byte range with relocation fields masked** ("BLOCK MATCH").
+`sdk_datamap.py` recovers the data ranges from retail relocation targets
+(`<name>_<addr>` symbols), falling back to a byte search inside the retail
+section for unnamed (`lbl_*`) objects, and byte-compares the initialised
+sections. `sdk_port.py` automates the source adaptation loop.
+
+### What the SDK source needed (the `inline` lesson)
+
+Our 2002/2003 drop has **fewer symbols** than every public decomposition: the
+linker-era sources mark small helpers `static` (so mwcc emits an out-of-line
+copy), while the retail build inlined them and emitted nothing. Replacing
+`static`/extern with `inline` on those helpers makes mwcc inline them into
+their callers and drop the copy — after that the whole unit becomes a
+byte-identical block:
+
+* `SIBios`: `SIClearTCInterrupt`, `SITransferNext`, `CallTypeAndStatusCallback`,
+  `SISync`, `SIGetCommand`, `SIGetTypeString` (6 helpers; the callers'
+  `CompleteTransfer`/`SIInterruptHandler`/`GetTypeCallback` size out exactly
+  once they are inlined).
+* `CARDUnlock`: `CARDRand`, `CARDSrand`, `GetInitVal`, `exnor_1st`, `exnor`.
+* `CARDCheck`/`CARDMount`/`CARDFormat`: the public `CARDxxx` wrapper
+  (`CARDCheck`, `CARDMount`, `CARDFormat`) — retail only has the `…Async`
+  forms.
+* `OSInterrupt`: `OSGetInterruptMask`, `OSSetInterruptMask`.
+* `OSContext`: `OSLoadFPUContext`, `OSSwitchStack`, `OSSwitchFiber`,
+  `OSFillFPUContext` are **removed** (asm stubs that do not exist in our
+  drop's object at all).
+* `dsp_task`: `__DSP_add_task` — and its debug string is still emitted into
+  `.data` even though the function is gone, so the file keeps the literal as
+  an explicit array (`__dspAddTaskMsg`).
+
+Same class of leftover data in `SIBios`: the type-name table of the (absent)
+`SIGetTypeString` is still in retail `.data`; it is reproduced from the SDK
+source strings as `__siTypeName*[]` arrays sized to the retail 4-byte string
+padding.
+
+Two data literals had to be set to the **retail** build stamps, not mkdd's:
+`__SIVersion` = `Sep  5 2002 05:33:08` (mkdd ships `Apr 17 2003`).
+
+### Not converted (next candidates, with the reason)
+
+| Unit | matched B | blocker |
+|---|---|---|
+| `card/CARDBios.c` | 4,504 | 21/26 match; the retail member (`0x80185698..0x80186904`) additionally has `CARDGetMemSize` (0x84 B — the dolsdk2004 source compiles to different code), an 8-byte SDA getter at 0x80186584 (`lhz r3,0(r13)`, no public source) and `OnReset` at 0x801868B4 — **the dolsdk2004 `OnReset` does match** (80 B, verified with `sdk_tile.py`), so only two functions need hand-reconstruction. `__CARDBlock` lives here too. Getting this unit in is the single biggest remaining win (4.5 KB). |
+| `dvd/dvd*.c` | 6,736 (mkdd) | 31 unmatched source functions (`stateReady`/`cbForStateBusy` family); our drop's DVD state machine differs from both 2003 mkdd and 2004. |
+| `exi/EXIBios.c` | 4,680 | 11 unmatched (`EXIGetID`, `EXIProbeReset`, …): 2003 drop has them, public sources differ. |
+| `os/OSThread.c` | 2,780 | 18 unmatched incl. `OSGetStackPointer`-style helpers. |
+| `ar/ar.c` | 5,884–7,096 | 2004 source matches 11/21, mkdd 5/21; needs per-function merging. |
+| `os/OSError.c` | 1,708 | 1 function (`OSVReport`) differs; easy add. |
+| `ax/AXCL.c`, `ax/AXSPB.c`, `ax/AXAux.c` | 1,848 / 1,224 / 1,172 | 2 / 1 / 1 differing functions; easy adds. |

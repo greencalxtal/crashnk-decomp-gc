@@ -297,6 +297,34 @@ cflags_rel = [
     "-sdata2 0",
 ]
 
+# Dolphin SDK (2003 drop). Objects compiled by Nintendo with the 1.2.5n
+# family, *not* with the game's {2.5,2.6,2.7} compiler: the SDK pre-dates it
+# (see docs/SDK_TRANSFER.md "Phase 2 units"). Include dirs must be spelled
+# `-I- -I<dir>` (attached); `-i`/`-I <dir>` are ignored by mwcceppc GC.
+cflags_sdk = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto",
+    '-pragma "cats off"',
+    "-RTTI off",
+    "-maxerrors 1",
+    "-fp fmadd",
+    "-fp_contract off",
+    "-str reuse",
+    "-char signed",
+    "-common off",
+    "-use_lmw_stmw on",
+    "-nosyspath",
+    "-I-",
+    "-Iinclude/sdk",
+    "-Iinclude/sdk/msl",
+]
+
 # Linker (Metrowerks mwldeppc)
 # The DOL matches byte-exactly with GC/1.3.2. mwld 1.3.2 cannot link the REL
 # (fails past ~1170 objects), so the REL module uses mwld 2.7 instead.
@@ -350,6 +378,59 @@ config.libs = [
             Object(Matching, "runtime/__mem.c"),
             Object(Matching, "runtime/__va_arg.c"),
             Object(Matching, "runtime/rand.c"),
+        ],
+    },
+    {
+        "lib": "sdk",
+        # Dolphin SDK (2003 drop): compiled by Nintendo with the 1.2.5n
+        # family, not the game compiler (docs/SDK_TRANSFER.md "Phase 2
+        # units"). Include dirs must be `-I- -I<dir>` (attached).
+        "mw_version": "GC/1.2.5n",
+        "cflags": cflags_sdk,
+        "progress_category": "dol",
+        "objects": [
+            Object(Matching, "sdk/si/SIBios.c"),
+            Object(Matching, "sdk/card/CARDUnlock.c"),
+            Object(Matching, "sdk/card/CARDCheck.c"),
+            Object(Matching, "sdk/card/CARDMount.c"),
+            Object(Matching, "sdk/card/CARDFormat.c"),
+            Object(Matching, "sdk/dsp/dsp_task.c"),
+            Object(Matching, "sdk/os/OSInterrupt.c"),
+            Object(Matching, "sdk/os/OSContext.c"),
+        ],
+    },
+    {
+        "lib": "rel",
+        # Game code (REL): C++ (-lang c++: virtual calls emit the retail
+        # two-load r12 chain) and -O4 WITHOUT ",p" — retail calls the
+        # _savegpr/_restgpr helpers instead of inlining saves (402/402 in
+        # the DOL .text). docs/GAME_FIRST_UNITS.md section 4.
+        "mw_version": "GC/2.7",
+        "cflags": [
+            "-O4",
+            "-inline", "auto",
+            "-fp", "hardware",
+            "-Cpp_exceptions", "off",
+            "-RTTI", "off",
+            "-fp_contract", "on",
+            "-str", "reuse",
+            "-enum", "int",
+            "-proc", "gekko",
+            "-nodefaults",
+            "-align", "powerpc",
+            "-sdata", "0",
+            "-sdata2", "0",
+            "-lang", "c++",
+        ],
+        "progress_category": "rel",
+        "objects": [
+            Object(Matching, "rel/evt_handlers_a.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a6328.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a66a0.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a692c.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a6dc8.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a8b1c.cpp"),
+            Object(Matching, "rel/evt_apply_setters_a9228.cpp"),
         ],
     },
 ]
