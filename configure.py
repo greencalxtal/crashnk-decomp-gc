@@ -348,6 +348,8 @@ config.libs = [
         "progress_category": "dol",
         "objects": [
             Object(Matching, "runtime/__mem.c"),
+            Object(Matching, "runtime/__va_arg.c"),
+            Object(Matching, "runtime/rand.c"),
         ],
     },
 ]

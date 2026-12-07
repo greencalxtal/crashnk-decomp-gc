@@ -1,0 +1,95 @@
+# MSL runtime transfer candidates: byte-identical full-function matches.
+# Sources: doldecomp/mkdd libs/PowerPC_EABI_Support (CC0), compiled with
+# mwcc GC/2.7 + docs/TOOLCHAIN.md runtime flags by scripts/msl_transfer.py.
+# Symbols already carrying real names are omitted (those are confirmations).
+# Merge into symbols.txt / symbols_rel.txt at coordinator's discretion.
+memset = .init:0x80003238; // type:function size:0x30 scope:global
+__ptmf_test = .text:0x80007598; // type:function size:0x30 scope:global
+__ptmf_scall = .text:0x800075c8; // type:function size:0x28 scope:global
+__cvt_fp2unsigned = .text:0x800075f0; // type:function size:0x5c scope:global
+__div2i = .text:0x80007868; // type:function size:0x138 scope:global
+__mod2i = .text:0x80007a84; // type:function size:0x10c scope:global
+__shl2i = .text:0x80007b90; // type:function size:0x24 scope:global
+__shr2u = .text:0x80007bb4; // type:function size:0x24 scope:global
+__shr2i = .text:0x80007bd8; // type:function size:0x28 scope:global
+__cvt_dbl_usll = .text:0x80007d64; // type:function size:0xcc scope:global
+memset = .text:0x80036cdc; // type:function size:0x30 scope:global
+abort = .text:0x800741b0; // type:function size:0x9c scope:global
+__flush_all = .text:0x800742d8; // type:function size:0x70 scope:global
+__num2dec = .text:0x80075470; // type:function size:0x1a4 scope:global
+__num2dec_internal = .text:0x80075614; // type:function size:0x3b4 scope:global
+__minus_dec = .text:0x800759c8; // type:function size:0x4fc scope:global
+__equals_dec = .text:0x80075ec4; // type:function size:0x10c scope:global
+__timesdec = .text:0x80077754; // type:function size:0x278 scope:global
+div = .text:0x800779cc; // type:function size:0x58 scope:global
+abs = .text:0x80077a24; // type:function size:0x10 scope:global
+tolower = .text:0x80077cf4; // type:function size:0x24 scope:global
+fwrite = .text:0x800783f0; // type:function size:0x7c scope:global
+fflush = .text:0x8007846c; // type:function size:0x138 scope:global
+fclose = .text:0x800785a4; // type:function size:0x1bc scope:global
+_fseek = .text:0x800787cc; // type:function size:0x23c scope:global
+ftell = .text:0x80078a08; // type:function size:0xa8 scope:global
+is_utf8_complete = .text:0x80078ce8; // type:function size:0xec scope:global
+memcmp = .text:0x80078dd4; // type:function size:0x4c scope:global
+__copy_longs_rev_unaligned = .text:0x80078f44; // type:function size:0xac scope:global
+__copy_longs_unaligned = .text:0x80078ff0; // type:function size:0xc0 scope:global
+__copy_longs_rev_aligned = .text:0x800790b0; // type:function size:0xa8 scope:global
+__copy_longs_aligned = .text:0x80079158; // type:function size:0xbc scope:global
+sprintf = .text:0x80079224; // type:function size:0xe0 scope:global
+vsprintf = .text:0x80079304; // type:function size:0x78 scope:global
+vsnprintf = .text:0x8007937c; // type:function size:0x74 scope:global
+fprintf = .text:0x80079514; // type:function size:0xe0 scope:global
+__StringWrite = .text:0x800796dc; // type:function size:0x6c scope:global
+round_decimal = .text:0x8007a600; // type:function size:0x12c scope:global
+rand = .text:0x8007b5d8; // type:function size:0x20 scope:global
+sscanf = .text:0x8007b5f8; // type:function size:0xc4 scope:global
+__StringRead = .text:0x8007b6bc; // type:function size:0x90 scope:global
+raise = .text:0x8007c640; // type:function size:0xc0 scope:global
+strstr = .text:0x8007c700; // type:function size:0x68 scope:global
+strrchr = .text:0x8007c978; // type:function size:0x48 scope:global
+strncmp = .text:0x8007c9f0; // type:function size:0x40 scope:global
+strcmp = .text:0x8007ca30; // type:function size:0x128 scope:global
+strcat = .text:0x8007cba4; // type:function size:0x2c scope:global
+strncpy = .text:0x8007cbd0; // type:function size:0x44 scope:global
+strcpy = .text:0x8007cc14; // type:function size:0xb8 scope:global
+strtol = .text:0x8007dfbc; // type:function size:0xf0 scope:global
+strtoul = .text:0x8007e0ac; // type:function size:0xac scope:global
+__ieee754_atan2 = .text:0x8007efa4; // type:function size:0x290 scope:global
+__ieee754_fmod = .text:0x8007f234; // type:function size:0x33c scope:global
+__ieee754_log = .text:0x8007f570; // type:function size:0x27c scope:global
+__ieee754_log10 = .text:0x8007f7ec; // type:function size:0x110 scope:global
+__ieee754_rem_pio2 = .text:0x800801b0; // type:function size:0x3a0 scope:global
+__kernel_cos = .text:0x80080550; // type:function size:0xf4 scope:global
+__kernel_rem_pio2 = .text:0x80080644; // type:function size:0xe54 scope:global
+__kernel_sin = .text:0x80081498; // type:function size:0xa0 scope:global
+__kernel_tan = .text:0x80081538; // type:function size:0x214 scope:global
+atan = .text:0x8008174c; // type:function size:0x218 scope:global
+ceil = .text:0x80081964; // type:function size:0x144 scope:global
+copysign = .text:0x80081aa8; // type:function size:0x28 scope:global
+cos = .text:0x80081ad0; // type:function size:0xd4 scope:global
+floor = .text:0x80081ba4; // type:function size:0x148 scope:global
+frexp = .text:0x80081cec; // type:function size:0x8c scope:global
+ldexp = .text:0x80081d78; // type:function size:0x1c4 scope:global
+modf = .text:0x80081f3c; // type:function size:0xfc scope:global
+sin = .text:0x80082038; // type:function size:0xd8 scope:global
+tan = .text:0x80082110; // type:function size:0x78 scope:global
+printf = .text:0x80184dc4; // type:function size:0x50 scope:global
+printf = .text:0x440c; // type:function size:0x50 scope:global
+memset = .text:0x13b18c; // type:function size:0x30 scope:global
+memset = .text:0x1dac08; // type:function size:0x30 scope:global
+memset = .text:0x2569a4; // type:function size:0x30 scope:global
+memset = .text:0x277318; // type:function size:0x30 scope:global
+memset = .text:0x2779f8; // type:function size:0x30 scope:global
+memset = .text:0x2b1c54; // type:function size:0x30 scope:global
+memset = .text:0x2b1c84; // type:function size:0x30 scope:global
+printf = .text:0x2bb1b4; // type:function size:0x50 scope:global
+# --- extras found by the doldecomp/melee probe (scripts/msl_transfer.py
+#     --repo <melee>, melee MSL is CC0 by doldecomp convention; no LICENSE
+#     file in-repo, confirm with org) ---
+longlong2str = .text:0x8007aa64; // type:function size:0x2dc scope:global
+long2str = .text:0x8007ad40; // type:function size:0x220 scope:global
+# --- srand: 8-byte store-only stub; excluded from the automatic list by the
+#     MIN_SIZE=0x10 filter, but identified by adjacency: it sits directly
+#     before rand = .text:0x8007b5d8 and its compiled body (stw next@sda21;
+#     blr) is byte-identical after masking ---
+srand = .text:0x8007b5d0; // type:function size:0x8 scope:global

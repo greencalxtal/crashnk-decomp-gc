@@ -13,5 +13,12 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
+runtime/__va_arg.c:
+	.text       start:0x80006A18 end:0x80006AE0
+
+runtime/rand.c:
+	.text       start:0x8007B5D0 end:0x8007B5F8
+	.sdata      start:0x80297340 end:0x80297344
+
 runtime/__mem.c:
 	.init       start:0x80003100 end:0x80003238
