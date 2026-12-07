@@ -74,11 +74,18 @@ def main():
     ap.add_argument("--size", required=True, type=lambda s: int(s, 0))
     ap.add_argument("--perm-dir", required=True)
     ap.add_argument("--dol", default=str(ROOT / "orig/GCNE7D/sys/main.dol"))
+    ap.add_argument("--rel", action="store_true",
+                    help="target is in the REL (main.rel); --va is a REL "
+                         ".text offset (file offset 0xFC + va)")
     ap.add_argument("--top", type=int, default=10)
     args = ap.parse_args()
 
-    dol = Path(args.dol).read_bytes()
-    _, target = extract(dol, args.va, args.size)
+    if args.rel:
+        rel = Path(ROOT / "orig/GCNE7D/sys/main.rel").read_bytes()
+        target = rel[0xFC + args.va:0xFC + args.va + args.size]
+    else:
+        dol = Path(args.dol).read_bytes()
+        _, target = extract(dol, args.va, args.size)
     total = len(target) // 4
 
     perm_dir = Path(args.perm_dir)

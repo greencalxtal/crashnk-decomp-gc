@@ -179,7 +179,14 @@ def main():
     ap.add_argument("--out", required=True, help="permuter input directory")
     ap.add_argument("--base", help="C file with only the function; copied to base.c")
     ap.add_argument("--dol", default=str(ROOT / "orig/GCNE7D/sys/main.dol"))
-    ap.add_argument("--symbols", default=str(ROOT / "config/GCNE7D/symbols.txt"))
+    ap.add_argument("--rel", action="store_true",
+                    help="target is in the REL (orig/GCNE7D/sys/main.rel); "
+                         "--va is a REL .text offset and symbols default to "
+                         "config/GCNE7D/symbols_rel.txt. Unresolved branch "
+                         "targets (imports like _savegpr_28) are emitted as "
+                         "external `ext_<n>` symbols; their words are masked.")
+    ap.add_argument("--symbols", default=None,
+                    help="defaults to symbols.txt (DOL) or symbols_rel.txt (REL)")
     ap.add_argument("--compiler", default="2.7", help="build/compilers/GC/<ver>")
     ap.add_argument("--flags", default="",
                     help="extra flags appended after the defaults, e.g. "
@@ -199,10 +206,22 @@ def main():
         if not Path(tool).is_file():
             raise SystemExit(f"missing {tool}; run scripts/fetch_tools.sh")
 
-    dol = Path(args.dol).read_bytes()
-    section, region = extract(dol, args.va, args.size)
-    binpath = out / "target.bin"
-    binpath.write_bytes(region)
+    if args.rel:
+        if args.symbols is None:
+            args.symbols = str(ROOT / "config/GCNE7D/symbols_rel.txt")
+        # REL .text: file offset 0xFC, address 0x0; --va is a .text offset.
+        region = Path("orig/GCNE7D/sys/main.rel").read_bytes()[
+            0xFC + args.va:0xFC + args.va + args.size]
+        section = ".text"
+        binpath = out / "target.bin"
+        binpath.write_bytes(region)
+    else:
+        dol = Path(args.dol).read_bytes()
+        section, region = extract(dol, args.va, args.size)
+        binpath = out / "target.bin"
+        binpath.write_bytes(region)
+    if args.symbols is None:
+        args.symbols = str(ROOT / "config/GCNE7D/symbols.txt")
 
     syms = load_symbols(args.symbols, {section, ".rodata", ".data", ".sdata",
                                        ".sdata2", ".bss", ".sbss", ".bss2",
@@ -227,6 +246,11 @@ def main():
                     labels.setdefault(target, f".L_{target:08X}")
                 elif target in syms:
                     labels.setdefault(target, syms[target])
+                elif args.rel:
+                    # Unresolvable in-module branch (dtk-style placeholder);
+                    # emit an external symbol so the assembled target.o gets
+                    # the same R_PPC_REL24 the compiler candidates emit.
+                    labels.setdefault(target, f"ext_{len(labels):02d}")
             continue
         if mnem == "lis" or mnem == "addis":
             parts = [p.strip() for p in argstr.split(",")]
