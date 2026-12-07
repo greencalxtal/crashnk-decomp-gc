@@ -1,0 +1,39 @@
+# decomp-toolkit project configuration for Crash Nitro Kart (GCNE7D).
+# Generated initially with `dtk dol config`, then annotated by hand.
+# See config.example.yml for the full set of supported options.
+
+name: main
+object: sys/main.dol
+hash: 0b2b8165a8cbc8770a47bf3d7c732072a61233ef
+object_base: orig/GCNE7D
+extract_objects: true
+
+symbols: config/GCNE7D/symbols.txt
+splits: config/GCNE7D/splits.txt
+
+# CodeWarrior for GameCube 1.0+ .comment section version.
+mw_comment_version: 8
+
+write_asm: true
+detect_objects: true
+detect_strings: true
+fill_gaps: true
+export_all: true
+
+modules:
+- object: sys/main.rel
+  hash: 4a1c8e528035f18103d27bf77ce25026c8748e25
+  name: main_rel
+  ldscript_template: config/GCNE7D/module_ldscript.tpl
+  # The retail REL has a lis/addi pair (HA+LO) to .text+0x24F0 that dtk's
+  # relocation analysis drops (the target has no symbol of its own). Re-add
+  # them explicitly: fn_1_2394 + 0x15C == .text+0x24F0.
+  add_relocations:
+  - source: .text:0x135D2A
+    type: ha
+    target: dtk_pad2
+    addend: 0x24F0
+  - source: .text:0x135D32
+    type: l
+    target: dtk_pad2
+    addend: 0x24F0

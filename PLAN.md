@@ -193,10 +193,19 @@ la tabla de ficheros usa un formato propio que hay que respetar:
 
 - [x] Reconocimiento del ISO, DOL, REL y referencias externas.
 - [x] Plan inicial (este documento).
-- [ ] F0 Bootstrap → **siguiente lote (SubQ Savant 1.4 Free)**.
-- [ ] F1… F6.
+- [x] F0 Bootstrap (T0.1–T0.4): extracción, toolchain, scaffold dtk, splits.
+- [x] F1 Baseline byte-exacto: `main.dol` y `main.rel` con sha1 retail.
+- [ ] F2 Identificación de compilador y flags (en curso).
+- [ ] F3… F6.
 
 ## 7. Bitácora
 
 - 2026-12-07: creado el repo privado `greencalxtal/crashnk-decomp-gc`; reconocimiento;
   plan; autorizadas descargas y push a `origin/main`.
+- 2026-12-07 (lote F0): `scripts/extract_iso.py` valida ambos sha1; toolchain dtk 1.9.1,
+  binutils 2.42, wibo 1.0.0, objdiff-cli 3.5.1, compilers 20251118; `configure.py` +
+  `ninja` operativos; 22.049 funciones / 1.285 objetos cubiertos al 100 % por splits.
+  Baseline: DOL byte-exacto con mwld GC/1.3.2; REL byte-exacto con mwld GC/2.7
+  (1.3.2 no puede enlazar más de ~1170 objetos). El ELF del REL necesita `.text` en
+  el índice de sección 3 (pads en `asm/pad_sections.s`) y 2 relocs HA/LO recuperadas
+  con `add_relocations`. Detalle en `docs/STATUS.md`.

@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+
+###
+# Generates build files for Crash Nitro Kart (GCNE7D).
+# This file also includes the project configuration,
+# such as compiler flags and the object matching status.
+#
+# Usage:
+#   python3 configure.py
+#   ninja
+#
+# Append --help to see available options.
+###
+
+import argparse
+import sys
+from pathlib import Path
+
+from tools.normalize_splits import (
+    sync_generated_splits_back,
+    write_generated_config,
+    write_normalized_splits,
+)
+from tools.project import (
+    Object,
+    ProgressCategory,
+    ProjectConfig,
+    calculate_progress,
+    generate_build,
+    is_windows,
+)
+
+# Game versions
+DEFAULT_VERSION = 0
+VERSIONS = [
+    "GCNE7D",  # 0 - Crash Nitro Kart (USA)
+]
+
+parser = argparse.ArgumentParser()
+parser.add_argument(
+    "mode",
+    choices=["configure", "progress"],
+    default="configure",
+    help="script mode (default: configure)",
+    nargs="?",
+)
+parser.add_argument(
+    "-v",
+    "--version",
+    choices=VERSIONS,
+    type=str.upper,
+    default=VERSIONS[DEFAULT_VERSION],
+    help="version to build",
+)
+parser.add_argument(
+    "--toolchain",
+    choices=["mw"],
+    default="mw",
+    help="compiler/linker profile (default: mw)",
+)
+parser.add_argument(
+    "--build-dir",
+    metavar="DIR",
+    type=Path,
+    default=Path("build"),
+    help="base build directory (default: build)",
+)
+parser.add_argument(
+    "--binutils",
+    metavar="BINARY",
+    type=Path,
+    help="path to binutils (optional)",
+)
+parser.add_argument(
+    "--compilers",
+    metavar="DIR",
+    type=Path,
+    help="path to compilers (optional)",
+)
+parser.add_argument(
+    "--map",
+    action="store_true",
+    help="generate map file(s)",
+)
+parser.add_argument(
+    "--debug",
+    action="store_true",
+    help="build with debug info (non-matching)",
+)
+if not is_windows():
+    parser.add_argument(
+        "--wrapper",
+        metavar="BINARY",
+        type=Path,
+        help="path to wibo or wine (optional)",
+    )
+parser.add_argument(
+    "--dtk",
+    metavar="BINARY | DIR",
+    type=Path,
+    help="path to decomp-toolkit binary or source (optional)",
+)
+parser.add_argument(
+    "--objdiff",
+    metavar="BINARY | DIR",
+    type=Path,
+    help="path to objdiff-cli binary or source (optional)",
+)
+parser.add_argument(
+    "--sjiswrap",
+    metavar="EXE",
+    type=Path,
+    help="path to sjiswrap.exe (optional)",
+)
+parser.add_argument(
+    "--ninja",
+    metavar="BINARY",
+    type=Path,
+    help="path to ninja binary (optional)",
+)
+parser.add_argument(
+    "--verbose",
+    action="store_true",
+    help="print verbose output",
+)
+parser.add_argument(
+    "--non-matching",
+    dest="non_matching",
+    action="store_true",
+    help="builds equivalent (but non-matching) or modded objects",
+)
+parser.add_argument(
+    "--warn",
+    dest="warn",
+    type=str,
+    choices=["all", "off", "error"],
+    help="how to handle warnings",
+)
+parser.add_argument(
+    "--no-progress",
+    dest="progress",
+    action="store_false",
+    help="disable progress calculation",
+)
+args = parser.parse_args()
+
+
+def _needs_regen(output_path: Path, *input_paths: Path) -> bool:
+    if not output_path.exists():
+        return True
+    output_mtime = output_path.stat().st_mtime_ns
+    for input_path in input_paths:
+        if input_path.exists() and input_path.stat().st_mtime_ns > output_mtime:
+            return True
+    return False
+
+
+config = ProjectConfig()
+config.version = str(args.version)
+version_num = VERSIONS.index(config.version)
+
+# Apply arguments
+config.build_dir = args.build_dir
+config.dtk_path = args.dtk
+config.objdiff_path = args.objdiff
+config.binutils_path = args.binutils
+config.compilers_path = args.compilers
+config.generate_map = args.map
+config.non_matching = args.non_matching
+config.sjiswrap_path = args.sjiswrap
+config.ninja_path = args.ninja
+config.progress = args.progress
+config.objdiff_build_target = True
+config.objdiff_build_base = True
+if not is_windows():
+    config.wrapper = args.wrapper
+
+# Use the toolchain fetched by scripts/fetch_tools.sh when present.
+_tools = Path("build") / "tools"
+if config.dtk_path is None and (_tools / "dtk").is_file():
+    config.dtk_path = _tools / "dtk"
+if config.objdiff_path is None and (_tools / "objdiff-cli").is_file():
+    config.objdiff_path = _tools / "objdiff-cli"
+if config.binutils_path is None and (_tools / "binutils").is_dir():
+    config.binutils_path = _tools / "binutils"
+if config.compilers_path is None and (Path("build") / "compilers").is_dir():
+    config.compilers_path = Path("build") / "compilers"
+if not is_windows() and config.wrapper is None and (_tools / "wibo").is_file():
+    config.wrapper = _tools / "wibo"
+
+# Don't build asm unless we're --non-matching
+if not config.non_matching:
+    config.asm_dir = None
+
+# Tool versions (pinned; see scripts/fetch_tools.sh)
+config.binutils_tag = "2.42-2"
+config.compilers_tag = "20251118"
+config.dtk_tag = "v1.9.1"
+config.objdiff_tag = "v3.5.1"
+config.sjiswrap_tag = "v1.2.2"
+config.wibo_tag = "1.0.0"
+
+# Project
+source_config_path = Path("config") / config.version / "config.yml"
+source_splits_path = Path("config") / config.version / "splits.txt"
+generated_config_path = Path("config") / config.version / "config.generated.yml"
+generated_splits_path = Path("config") / config.version / "splits.generated.txt"
+normalize_tool_path = Path("tools") / "normalize_splits.py"
+if generated_splits_path.exists() and source_splits_path.exists():
+    if generated_splits_path.stat().st_mtime_ns > source_splits_path.stat().st_mtime_ns:
+        sync_generated_splits_back(source_splits_path, generated_splits_path)
+if _needs_regen(generated_splits_path, source_splits_path, normalize_tool_path):
+    write_normalized_splits(source_splits_path, generated_splits_path)
+if _needs_regen(generated_config_path, source_config_path, generated_splits_path, normalize_tool_path):
+    write_generated_config(source_config_path, generated_config_path, generated_splits_path)
+
+config.config_path = generated_config_path
+config.check_sha_path = Path("config") / config.version / "build.sha1"
+config.asflags = [
+    "-mgekko",
+    "--strip-local-absolute",
+    "-I include",
+    f"-I build/{config.version}/include",
+    f"--defsym BUILD_VERSION={version_num}",
+]
+config.ldflags = [
+    "-fp hardware",
+    "-nodefaults",
+]
+if args.debug:
+    config.ldflags.append("-g")
+if args.map:
+    config.ldflags.append("-mapunused")
+
+# Use for any additional files that should cause a re-configure when modified
+config.reconfig_deps = [
+    source_config_path,
+    source_splits_path,
+    normalize_tool_path,
+]
+
+# Optional numeric ID for decomp.me preset
+config.scratch_preset_id = None
+
+project_root = Path(__file__).resolve().parent
+project_include_dir = project_root / "include"
+project_build_include_dir = project_root / "build" / config.version / "include"
+
+# Base flags, common to most GC/Wii games.
+cflags_base = [
+    "-nodefaults",
+    "-proc gekko",
+    "-align powerpc",
+    "-enum int",
+    "-fp hardware",
+    "-Cpp_exceptions off",
+    "-O4,p",
+    "-inline auto",
+    '-pragma "cats off"',
+    '-pragma "warn_notinlined off"',
+    "-maxerrors 1",
+    "-RTTI off",
+    "-fp_contract on",
+    "-str reuse",
+    "-multibyte",
+    f"-i {project_include_dir.as_posix()}",
+    f"-i {project_build_include_dir.as_posix()}",
+    f"-DBUILD_VERSION={version_num}",
+    f"-DVERSION_{config.version}",
+]
+
+if args.debug:
+    cflags_base.extend(["-sym on", "-DDEBUG=1"])
+else:
+    cflags_base.append("-DNDEBUG=1")
+
+if args.warn == "all":
+    cflags_base.append("-W all")
+elif args.warn == "off":
+    cflags_base.append("-W off")
+elif args.warn == "error":
+    cflags_base.append("-W error")
+
+# Metrowerks runtime/library flags
+cflags_runtime = [
+    *cflags_base,
+    "-use_lmw_stmw on",
+    "-str reuse,pool,readonly",
+    "-gccinc",
+    "-common off",
+    "-inline auto",
+]
+
+# REL flags
+cflags_rel = [
+    *cflags_base,
+    "-sdata 0",
+    "-sdata2 0",
+]
+
+# Linker (Metrowerks mwldeppc)
+# The DOL matches byte-exactly with GC/1.3.2. mwld 1.3.2 cannot link the REL
+# (fails past ~1170 objects), so the REL module uses mwld 2.7 instead.
+config.linker_version = "GC/1.3.2"
+config.linker_version_by_module = {
+    1: "GC/2.7",  # main.rel
+}
+
+Matching = True                   # Object matches and should be linked
+NonMatching = False               # Object does not match and should not be linked
+Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
+
+
+# Object is only matching for specific versions
+def MatchingFor(*versions):
+    return config.version in versions
+
+
+config.progress_categories = [
+    ProgressCategory("dol", "Main DOL"),
+    ProgressCategory("rel", "Main REL"),
+]
+config.warn_missing_config = False
+config.warn_missing_source = False
+config.rel_strip_partial = True
+config.shift_jis = False
+
+# C/C++ objects go here as they are written. Until then every unit links from
+# the original objects extracted by `dtk dol split`.
+#
+# Example:
+#   {
+#       "lib": "runtime",
+#       "mw_version": "GC/1.3.2",
+#       "cflags": cflags_runtime,
+#       "progress_category": "dol",
+#       "objects": [
+#           Object(NonMatching, "runtime/__start.c"),
+#       ],
+#   },
+config.libs = []
+
+config.extra_clang_flags = []
+
+# Pad object: aligns the REL ELF section indices with the retail REL table
+# (see asm/pad_sections.s and config/GCNE7D/module_ldscript.tpl).
+_pad_obj = Path("build") / config.version / "pad_sections.o"
+_binutils = config.binutils_path or (Path("build") / "tools" / "binutils")
+_dtk = config.dtk_path or (Path("build") / "tools" / "dtk")
+config.custom_build_rules = [
+    {
+        "name": "as_pad",
+        "command": (
+            f"{_binutils}/powerpc-eabi-as -mgekko -o $out $in"
+            f" && {_dtk} elf fixup $out $out"
+        ),
+        "description": "AS $out",
+    },
+]
+config.custom_build_steps = {
+    "pre-compile": [
+        {
+            "outputs": [_pad_obj],
+            "rule": "as_pad",
+            "inputs": [Path("asm") / "pad_sections.s"],
+        }
+    ],
+}
+config.extra_link_inputs = {1: [_pad_obj]}
+
+if args.mode == "progress":
+    calculate_progress(config)
+else:
+    generate_build(config)
