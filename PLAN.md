@@ -195,7 +195,7 @@ la tabla de ficheros usa un formato propio que hay que respetar:
 - [x] Plan inicial (este documento).
 - [x] F0 Bootstrap (T0.1–T0.4): extracción, toolchain, scaffold dtk, splits.
 - [x] F1 Baseline byte-exacto: `main.dol` y `main.rel` con sha1 retail.
-- [ ] F2 Identificación de compilador y flags: parcial (3.0a* descartado; familia 1.3.2–2.7 sin discriminar; ver `docs/TOOLCHAIN.md`).
+- [x] F2 Identificación de compilador y flags: familia cerrada a {2.5, 2.6, 2.7} (`fn_800A70F4_mscale` 40/40 byte-perfect para el grupo; 2.0/2.0p1/1.3.x/3.0a* refutados). Representante elegido **GC/2.7** (coincide con el `mwld GC/2.7` del REL); los 3 son byte-idénticos en código. Flags `-O4,p` fijados. Ver `docs/TOOLCHAIN.md` rondas 4–5.
 - [ ] F3… F6.
 
 ## 7. Bitácora
@@ -238,3 +238,11 @@ la tabla de ficheros usa un formato propio que hay que respetar:
   (memset/__fill_mem/memcpy de MSL) integrado en `configure.py` con unidad nombrada
   en `splits.txt` (`runtime/__mem.c`); DOL sigue byte-exacto con el objeto C
   enlazado. Progreso: 1/1286 ficheros.
+- 2026-12-07 (lote 4): F2 cerrado a {2.5,2.6,2.7}: ronda 4 (`fn_8008AB80`,
+  ≥2.0, refuta 1.3.x) y ronda 5 (`fn_800A70F4_mscale`, 40/40 byte-perfect solo
+  para 2.5–2.7; refuta 2.0/2.0p1). `configure.py` movido a `mw_version GC/2.7`
+  para los objetos C; `ninja` verde, `__mem.c` sin regresión (3 funciones,
+  1/1286 unidades). F3 sweep 2: 401 renames DOL (getMetaObject ×356, libpng,
+  zlib, DVD, CRI, vtables) + corrección de 3 sobreatribuciones T2 del REL que
+  rompían el enlace (colisión DOL/REL, ver `docs/SYMBOLS.md`). Transferencia
+  PS2: headers `include/ig/` + candidatos en `docs/PS2_TRANSFER.md`.

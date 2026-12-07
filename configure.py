@@ -340,7 +340,10 @@ config.shift_jis = False
 config.libs = [
     {
         "lib": "runtime",
-        "mw_version": "GC/1.3.2",
+        # F2 round 5: engine/runtime code is mwcc {2.5,2.6,2.7} (2.0 and older
+        # refuted on retail bytes); GC/2.7 is the chosen representative and
+        # matches the REL's mwld GC/2.7. runtime/__mem.c ties family-wide.
+        "mw_version": "GC/2.7",
         "cflags": cflags_runtime,
         "progress_category": "dol",
         "objects": [

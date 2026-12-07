@@ -109,9 +109,12 @@ def main() -> int:
                 continue
             rtype = rm.group(2)
             if rtype.endswith("REL24"):
-                masks[int(rm.group(1), 16)] = 0xFC000003
+                masks[int(rm.group(1), 16) & ~3] = 0xFC000003
             else:
-                masks[int(rm.group(1), 16)] = 0xFFFF0000
+                # HA/LO/SDA* fields are 16-bit halves inside an instruction
+                # word; mask the whole containing word so opcode/register
+                # bits are still compared.
+                masks[int(rm.group(1), 16) & ~3] = 0xFFFF0000
         words = 0
         for i in range(0, min(len(code), len(target)), 4):
             mask = masks.get(i, 0xFFFFFFFF)
