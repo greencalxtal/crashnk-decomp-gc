@@ -195,7 +195,7 @@ la tabla de ficheros usa un formato propio que hay que respetar:
 - [x] Plan inicial (este documento).
 - [x] F0 Bootstrap (T0.1–T0.4): extracción, toolchain, scaffold dtk, splits.
 - [x] F1 Baseline byte-exacto: `main.dol` y `main.rel` con sha1 retail.
-- [ ] F2 Identificación de compilador y flags (en curso).
+- [ ] F2 Identificación de compilador y flags: parcial (3.0a* descartado; familia 1.3.2–2.7 sin discriminar; ver `docs/TOOLCHAIN.md`).
 - [ ] F3… F6.
 
 ## 7. Bitácora

@@ -262,7 +262,6 @@ cflags_base = [
     "-RTTI off",
     "-fp_contract on",
     "-str reuse",
-    "-multibyte",
     f"-i {project_include_dir.as_posix()}",
     f"-i {project_build_include_dir.as_posix()}",
     f"-DBUILD_VERSION={version_num}",
