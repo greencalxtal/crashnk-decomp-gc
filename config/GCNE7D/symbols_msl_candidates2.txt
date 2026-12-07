@@ -1,0 +1,18 @@
+// MSL phase-2 candidates: byte-verified renames for the round-2 MSL units.
+// Every line below was proven by compiling src/runtime/<unit> with mwcc
+// GC/2.7 and matching the FULL function/object against the retail split
+// objects (scripts/msl_phase2.py; see docs/MSL_TRANSFER.md "Phase 2 units").
+// Merge with: python3 tools/merge_symbols.py --dry-run config/GCNE7D/symbols_msl_candidates2.txt
+__cvt_sll_dbl = .text:0x80007C00; // type:function size:0xB0
+__cvt_sll_flt = .text:0x80007CB0; // type:function size:0xB4
+strpbrk = .text:0x8007C8A4; // type:function size:0xD4
+strncat = .text:0x8007CB58; // type:function size:0x4C
+__constants = .rodata:0x801E6210; // type:object size:0x18 align:8 data:double
+__ctype_map = .data:0x801FE010; // type:object size:0x100
+__lower_map = .data:0x801FE110; // type:object size:0x100
+__upper_map = .data:0x801FE210; // type:object size:0x100
+stderr_buff = .bss:0x802341E8; // type:object size:0x100
+stdout_buff = .bss:0x802342E8; // type:object size:0x100
+stdin_buff = .bss:0x802343E8; // type:object size:0x100
+signal_funcs = .bss:0x802344E8; // type:object size:0x18
+errno = .sbss:0x80297560; // type:object size:0x8 data:4byte

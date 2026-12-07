@@ -13,7 +13,7 @@ int mbstowcs(wchar_t* pwc, const char* s, size_t n);
 int wctomb(char* s, wchar_t wchar);
 static int unicode_to_UTF8(char* s, wchar_t wchar);
 int mbtowc(wchar_t* pwc, const char* s, size_t n);
-static int is_utf8_complete(const char* s, size_t n);
+int is_utf8_complete(const char* s, size_t n);
 
 #ifdef __cplusplus
 }

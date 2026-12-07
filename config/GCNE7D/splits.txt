@@ -16,9 +16,72 @@ Sections:
 runtime/__va_arg.c:
 	.text       start:0x80006A18 end:0x80006AE0
 
+runtime/Runtime/ptmf.c:
+	.text       start:0x80007598 end:0x800075F0
+
+runtime/Runtime/runtime.c:
+	.text       start:0x800075F0 end:0x80007E30
+	.rodata     start:0x801E6210 end:0x801E6228
+
+runtime/MSL_C/buffer_prep.c:
+	.text       start:0x80077CB4 end:0x80077CE8
+
+runtime/MSL_C/ctype.c:
+	.text       start:0x80077CF4 end:0x80077D18
+	.data       start:0x801FE010 end:0x801FE310
+
+runtime/MSL_C/mbstring_wcstombs.c:
+	.text       start:0x80078AB0 end:0x80078BC8
+	.sdata2     start:0x80297AE0 end:0x80297AE4
+
+runtime/MSL_C/mbstring_utf8.c:
+	.text       start:0x80078CE8 end:0x80078DD4
+
+runtime/MSL_C/misc_io.c:
+	.text       start:0x80079214 end:0x80079224
+
+runtime/MSL_C/printf_write.c:
+	.text       start:0x800796DC end:0x800797A0
+
+runtime/MSL_C/printf_round.c:
+	.text       start:0x8007A600 end:0x8007A72C
+
 runtime/rand.c:
 	.text       start:0x8007B5D0 end:0x8007B5F8
 	.sdata      start:0x80297340 end:0x80297344
+
+runtime/MSL_C/signal.c:
+	.text       start:0x8007C640 end:0x8007C700
+	.bss        start:0x802344E8 end:0x80234500
+
+runtime/MSL_C/string_strstr.c:
+	.text       start:0x8007C700 end:0x8007C768
+
+runtime/MSL_C/Math/e_fmod.c:
+	.text       start:0x8007F234 end:0x8007F570
+	.rodata     start:0x801E6BA0 end:0x801E6BB0
+
+runtime/MSL_C/Math/s_copysign.c:
+	.text       start:0x80081AA8 end:0x80081AD0
+
+runtime/MSL_C/Math/s_cos.c:
+	.text       start:0x80081AD0 end:0x80081BA4
+	.sdata2     start:0x80297FD0 end:0x80297FD8
+
+runtime/MSL_C/Math/s_frexp.c:
+	.text       start:0x80081CEC end:0x80081D78
+	.sdata2     start:0x80297FE8 end:0x80297FF0
+
+runtime/MSL_C/Math/s_modf.c:
+	.text       start:0x80081F3C end:0x80082038
+
+runtime/MSL_C/Math/s_sin.c:
+	.text       start:0x80082038 end:0x80082110
+	.sdata2     start:0x80298018 end:0x80298020
+
+runtime/MSL_C/Math/s_tan.c:
+	.text       start:0x80082110 end:0x80082188
+	.sdata2     start:0x80298020 end:0x80298028
 
 sdk/si/SIBios.c:
 	.text       start:0x800846B4 end:0x80085F14

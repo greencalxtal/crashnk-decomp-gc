@@ -262,8 +262,10 @@ cflags_base = [
     "-RTTI off",
     "-fp_contract on",
     "-str reuse",
-    f"-i {project_include_dir.as_posix()}",
-    f"-i {project_build_include_dir.as_posix()}",
+    # NOTE: no -i include dirs here: the SDK/MSL units use the vendored
+    # include/sdk tree (-I- -Iinclude/sdk ...) and the repo include/ tree
+    # conflicts with it (double size_t). Libraries that need repo headers
+    # add their own -i/-I flags.
     f"-DBUILD_VERSION={version_num}",
     f"-DVERSION_{config.version}",
 ]
@@ -288,6 +290,35 @@ cflags_runtime = [
     "-gccinc",
     "-common off",
     "-inline auto",
+    "-I-",
+    "-Iinclude/sdk",
+    "-Iinclude/sdk/msl",
+]
+
+# MSL C library (mkdd_runtime variant): CNK's MSL_C was built with deferred
+# inlining and -str readonly (docs/MSL_TRANSFER.md "Phase 2 units" —
+# vsprintf inlines the later-defined vsnprintf, only possible with
+# auto,deferred). Explicit list: mwcc takes the FIRST occurrence of a flag,
+# so duplicating -inline/-str from cflags_base would disable the variant.
+cflags_msl = [
+    "-O4,p",
+    "-fp", "hardware",
+    "-Cpp_exceptions", "off",
+    "-RTTI", "off",
+    "-fp_contract", "on",
+    "-enum", "int",
+    "-proc", "gekko",
+    "-nodefaults",
+    "-align", "powerpc",
+    "-use_lmw_stmw", "on",
+    "-gccinc",
+    "-common", "off",
+    "-DNDEBUG=1",
+    "-inline", "auto,deferred",
+    "-str", "readonly",
+    "-I-",
+    "-Iinclude/sdk",
+    "-Iinclude/sdk/msl",
 ]
 
 # REL flags
@@ -378,6 +409,34 @@ config.libs = [
             Object(Matching, "runtime/__mem.c"),
             Object(Matching, "runtime/__va_arg.c"),
             Object(Matching, "runtime/rand.c"),
+            Object(Matching, "runtime/Runtime/ptmf.c"),
+            Object(Matching, "runtime/Runtime/runtime.c"),
+        ],
+    },
+    {
+        "lib": "msl_c",
+        # CNK's MSL_C libc: mkdd_runtime flags (deferred inlining,
+        # -str readonly) — see docs/MSL_TRANSFER.md "Phase 2 units".
+        "mw_version": "GC/2.7",
+        "cflags": cflags_msl,
+        "progress_category": "dol",
+        "objects": [
+            Object(Matching, "runtime/MSL_C/buffer_prep.c"),
+            Object(Matching, "runtime/MSL_C/ctype.c"),
+            Object(Matching, "runtime/MSL_C/mbstring_wcstombs.c"),
+            Object(Matching, "runtime/MSL_C/mbstring_utf8.c"),
+            Object(Matching, "runtime/MSL_C/misc_io.c"),
+            Object(Matching, "runtime/MSL_C/printf_write.c"),
+            Object(Matching, "runtime/MSL_C/printf_round.c"),
+            Object(Matching, "runtime/MSL_C/signal.c"),
+            Object(Matching, "runtime/MSL_C/string_strstr.c"),
+            Object(Matching, "runtime/MSL_C/Math/e_fmod.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_copysign.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_cos.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_frexp.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_modf.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_sin.c"),
+            Object(Matching, "runtime/MSL_C/Math/s_tan.c"),
         ],
     },
     {
