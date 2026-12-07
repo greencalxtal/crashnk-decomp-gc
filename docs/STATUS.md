@@ -65,10 +65,35 @@ Instalación reproducible: `scripts/fetch_tools.sh` (usa `tools/download_tool.py
 Con esto el REL coincide byte a byte: cabecera, tabla de secciones, tabla de
 imports y 79.853 registros de relocación.
 
+## Compilador (F2, estado 2026-12-07)
+
+- Ronda 4 (`tools/seeds/fn_8008AB80_init.c`, DOL `.text:0x85200`, 0x40 B):
+  **GC/1.3.2 refutado para el código del engine** — la semilla matchea 16/16
+  words (60/64 B) con todos los compiladores 2.0–2.7 y solo 8/16 con 1.3.x
+  (la familia ≥ 2.0 piplinea la copia de 16 B con dos `lfs` en vuelo cuando el
+  puntero fuente es `const`; 1.3.x nunca lo hace). 3.0a\* 0/16. Flags fijados
+  con esta semilla: `-O4,p` (único nivel al 16/16).
+- La versión exacta dentro de 2.0–2.7 sigue empatada (hipótesis de trabajo
+  **GC/2.7**, la misma que el `mwld` del REL). Ronda 5 en curso: copias de
+  struct por valor y scheduling FP con frame.
+- El `mwld GC/1.3.2` del DOL sigue siendo válido (hecho del *enlazador*, DOL
+  byte-exacto). `configure.py` aún compila `runtime/__mem.c` con GC/1.3.2;
+  ese objeto empata en toda la familia (77/78), el switch a 2.x se verificará
+  con `ninja`.
+
+## Transferencia PS2 (T5)
+
+- `include/ig/` (5 headers: `ig_types`, `ig_meta`, `ig_igb`, `ig_gfc`,
+  `ig_arena`) transferidos de `cnk-decomp` (PS2). Layout del bloque arena
+  `[GC]`-verificado; IGB/GFC `[PS2]`-verificados contra 454 assets; sin
+  definiciones de clases del engine (no existen en la referencia).
+- Tabla de candidatos en `docs/PS2_TRANSFER.md`; fusión en `symbols.txt`
+  pendiente tras la ronda F3 de symbolization.
+
 ## Siguiente paso
 
-F2: la semilla `igArenaMemoryPool::getMemorySize` no discrimina la familia
-1.3.2–2.7 (los 4 grupos de codegen generan código idéntico para ella a 26/86
-words). Siguiente discriminador: una función FP/switch del engine, donde los
-grupos difieren (ver `docs/TOOLCHAIN.md`). F4 avanzado: primer objeto C
-matching (`src/runtime/__mem.c`).
+F2 ronda 5: discriminar 2.0 vs 2.5/2.6 vs 2.7 (copias de struct por valor,
+scheduling FP con frame, seed de matrices `fn_800D23C4`). F3: symbolization
+en vuelo (vtables + renames). F4 avanzado: primer objeto C matching
+(`src/runtime/__mem.c`), verificar sin regresión tras el switch del
+compilador.
