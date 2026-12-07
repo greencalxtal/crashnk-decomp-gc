@@ -15,7 +15,31 @@ You must provide your own legally obtained copy of the game; the extraction
 script reads it locally and everything derived from it stays in `orig/`
 (gitignored).
 
-The living plan, current state and task order are in [`PLAN.md`](PLAN.md).
+The living plan, current state and task order are in [`PLAN.md`](PLAN.md);
+the wiki/SDK transfer sources analysed are in
+[`docs/REFERENCES.md`](docs/REFERENCES.md).
+
+## Progress
+
+Current status of the byte-exact matching (both `main.dol` and `main.rel`
+match their retail SHA-1s):
+
+| metric | value |
+|---|---|
+| Code decompiled | **0.01 %** (312 / 5,062,240 bytes) |
+| Functions matched | 3 / 22,049 |
+| Source units complete | 1 / 1,286 |
+
+Run `ninja progress` after any build; the raw numbers come from
+`build/GCNE7D/report.json` (objdiff format).
+
+The project is **not yet listed** on [decomp.fun](https://decomp.fun)
+(the successor of decomp.dev, which is no longer accepting new projects).
+To list it: upload the objdiff report as a GitHub Actions artifact from the
+default branch, then paste the repository URL at
+[decomp.fun/submit](https://decomp.fun/submit/) (requires signing in with
+GitHub). Note the build needs a legally obtained copy of the ISO, so the CI
+workflow must provide it through a secret.
 
 ## Quick start
 
