@@ -108,22 +108,23 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-**Progreso: 0.60 % matched (30.380 B code), 119 funciones, 18/1323
-ficheros — ambos hashes retail verdes** (`bd9ffa7`, `1a1b758`).
+**Progreso: 0.71 % matched (35.800 B code), 153 funciones, 36/1362
+ficheros — ambos hashes retail verdes** (`eb7f298`).
 
-- **Primer código de juego matcheado** (`bd9ffa7`): 37 funciones REL
-  word-perfect (grupo completo de 31 handlers `evt_*` + 6 setters). El juego
-  es **C++** (`-lang c++`) y las flags de juego son `-O4` sin `,p` (retail
-  llama a los helpers `_savegpr/_restgpr`; 402/402 en el DOL).
-- **SDK fase 2** (`1a1b758`): 8 unidades C reales (26 KB) — el SDK del 2003
-  se compiló con **mwcc GC/1.2.5n**, distinto del compilador del juego.
-  Reglas de integración (carves exactos, división de símbolos dtk,
-  resolución de targets retail) documentadas en STATUS/SDK_TRANSFER.
-- Transferencia MSL (`5af9484`): 112 funciones verificadas; extender
-  runtime → string/arith/mem → fdlibm (fase 2 en preparación).
-- Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7 representante);
-  `#pragma fp_contract off` para matrices; discriminador 2.5-vs-2.6
-  disponible (bitfields).
-- Siguientes objetivos: CARDBios (4.5 KB, solo faltan 2 funciones),
-  dvd/exi/OSThread/ar (drift de versión 2003), más unidades `evt_*`/juego
-  bajo el pipeline C++ ya probado.
+- **Verificación independiente obligatoria**: cada lote de worker se valida
+  unidad a unidad (`scripts/verify_units.py`: objeto C vs target dtk, por
+  sección, con masking de relocaciones). El lote MSL-2 del worker (48
+  unidades) se quedó en 16 MSL_C + 2 Runtime reales; el resto se descartó
+  con motivo. Nunca integrar un lote sin esta pasada.
+- **Reglas de integración** (todas costaron un ciclo de debugging):
+  `cflags_*` explícitas sin heredar flags duplicadas de base (mwcc usa la
+  PRIMERA ocurrencia de `-inline`/`-str`); una unidad con statics posee sus
+  slots `.sdata/.sbss` retail; símbolos dtk que cruzan carves se dividen;
+  funciones referenciadas entre TUs deben ser globales en el objeto (no
+  `static` en headers vendorizados); nombres duplicados (p.ej. `fclose`)
+  rompen el link con objetos CW con `.comment` → renombrar.
+- Pendiente MSL: fdlibm necesita el layout de constantes fusionadas de
+  retail; `ansi_files`/`printf_*`/`string`/`mem` requieren depurar el diff de
+  `.text`; `CARDBios` (SDK fase 2) solo tiene 2 funciones sin resolver.
+- Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7); juego en C++ con
+  `-O4` sin `,p`; SDK con GC/1.2.5n; MSL con `mkdd_runtime` flags.
