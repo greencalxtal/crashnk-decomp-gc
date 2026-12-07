@@ -202,6 +202,10 @@ la tabla de ficheros usa un formato propio que hay que respetar:
 
 - 2026-12-07: creado el repo privado `greencalxtal/crashnk-decomp-gc`; reconocimiento;
   plan; autorizadas descargas y push a `origin/main`.
+- 2026-12-07 (lote 1, SubQ Savant 1.4 Free): F0 completo; baseline DOL+REL
+  byte-exacto; primera ronda del barrido `mwcc` (1.3.2–2.7 empatan).
+- 2026-12-07 (lote 2): sweep con máscara de relocaciones; grupos de codegen
+  identificados; `name_from_strings.py` + `docs/SYMBOLS.md` (179 candidatos).
 - 2026-12-07 (lote F0): `scripts/extract_iso.py` valida ambos sha1; toolchain dtk 1.9.1,
   binutils 2.42, wibo 1.0.0, objdiff-cli 3.5.1, compilers 20251118; `configure.py` +
   `ninja` operativos; 22.049 funciones / 1.285 objetos cubiertos al 100 % por splits.

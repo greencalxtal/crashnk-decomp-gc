@@ -66,3 +66,38 @@ Notas:
 - Objetos del REL: añadir `-sdata 0 -sdata2 0`.
 - `-O4,p` + `-inline auto` reproducen el runtime MSL; no se ha probado todavía
   la variante de optimización en código de juego.
+
+## Ronda 2 (2026-12-07): máscara de relocaciones y grupos de codegen
+
+`scripts/mwcc_sweep.py` ahora soporta cualquier sección del DOL y enmascara los
+campos con relocación del objeto (`SDA21`/`ADDR16`/`HA`/`LO` → `0xFFFF0000`,
+`REL24` → `0xFC000003`), porque a nivel de objeto no pueden coincidir con el
+encoding retail.
+
+Segunda semilla: `tools/seeds/runtime_global_chain.c` (`__destroy_global_chain`
++ `__register_global_object`, `.text:0x80006AE0..0x80006B40`):
+
+```sh
+python3 scripts/mwcc_sweep.py --source tools/seeds/runtime_global_chain.c \
+    --section .text --offset 0x1160 --size 0x60
+```
+
+1.3.2–2.7 empatan de nuevo a 20/24 palabras (las 4 restantes son
+planificación de instrucciones y offsets `sda21`).
+
+Discriminador sintético (`tools/seeds/discriminate.c`, switch denso/disperso,
+FP, división, rotación, copia de struct): la familia se separa en **cuatro
+grupos de codegen**:
+
+| Grupo | Versiones |
+|---|---|
+| A | 1.3, 1.3.2, 1.3.2r |
+| B | 2.0 |
+| C | 2.5, 2.6 |
+| D | 2.7 |
+
+(2.0p1 difiere sólo en FP). `GCCI Ver.1.09` del DOL es la versión de la librería
+GameCube CI, no del compilador; no identifica `mwcc`.
+
+**Candidata por defecto: GC/1.3.2.** Se fijará la versión exacta cuando una
+función del engine con C fiel matchée sólo con uno de los grupos.

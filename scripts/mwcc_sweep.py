@@ -30,6 +30,14 @@ DEFAULT_FLAGS = [
 ]
 
 
+# DOL section order as interpreted by dtk (text 0-6, data 0-10).
+DOL_SECTIONS = [
+    ".init", ".text", None, None, None, None, None,
+    "extab", "extabindex", ".ctors", ".dtors", ".rodata", ".data", ".bss",
+    ".sdata", ".sbss", ".sdata2", ".bss2",
+]
+
+
 def dol_section(dol: bytes, name: str):
     """(file offset, address, size) of a DOL section by name."""
     text_off = [int.from_bytes(dol[i:i + 4], "big") for i in range(0, 0x1C, 4)]
@@ -40,11 +48,11 @@ def dol_section(dol: bytes, name: str):
     data_size = [int.from_bytes(dol[i:i + 4], "big") for i in range(0xAC, 0xD8, 4)]
     sections = []
     for off, addr, size in zip(text_off + data_off, text_addr + data_addr, text_size + data_size):
-        if size:
-            sections.append((off, addr, size))
-    if name == ".init":
-        return sections[0]
-    raise SystemExit(f"section {name} not mapped yet; add it here")
+        sections.append((off, addr, size))
+    for i, sec_name in enumerate(DOL_SECTIONS):
+        if sec_name == name:
+            return sections[i]
+    raise SystemExit(f"section {name} not mapped; known: {[s for s in DOL_SECTIONS if s]}")
 
 
 def main() -> int:
@@ -84,13 +92,31 @@ def main() -> int:
         data = out.read_bytes()
         info = subprocess.run(["build/tools/binutils/powerpc-eabi-readelf", "-S", str(out)],
                               capture_output=True, text=True).stdout
-        m = re.search(r"\.init\s+PROGBITS\s+[0-9a-f]+\s+([0-9a-f]+)\s+([0-9a-f]+)", info)
+        sec = re.escape(args.section)
+        m = re.search(sec + r"\s+PROGBITS\s+[0-9a-f]+\s+([0-9a-f]+)\s+([0-9a-f]+)", info)
         if not m:
-            rows.append((version, "no .init", 0, 0))
+            rows.append((version, f"no {args.section}", 0, 0))
             continue
         code = data[int(m.group(1), 16):][:int(m.group(2), 16)]
-        words = sum(1 for i in range(0, min(len(code), len(target)), 4)
-                    if code[i:i + 4] == target[i:i + 4])
+        # Relocated fields cannot equal the retail encoding at object level
+        # (e.g. sda21 displacement, bl to another function): mask them.
+        masks = {}
+        rel = subprocess.run(["build/tools/binutils/powerpc-eabi-readelf", "-r", str(out)],
+                             capture_output=True, text=True).stdout
+        for line in rel.splitlines():
+            rm = re.match(r"([0-9a-f]{8})\s+[0-9a-f]+\s+(R_PPC_\S+)", line)
+            if not rm:
+                continue
+            rtype = rm.group(2)
+            if rtype.endswith("REL24"):
+                masks[int(rm.group(1), 16)] = 0xFC000003
+            else:
+                masks[int(rm.group(1), 16)] = 0xFFFF0000
+        words = 0
+        for i in range(0, min(len(code), len(target)), 4):
+            mask = masks.get(i, 0xFFFFFFFF)
+            if (int.from_bytes(code[i:i + 4], "big") ^ int.from_bytes(target[i:i + 4], "big")) & mask == 0:
+                words += 1
         bytes_ok = sum(1 for a, b in zip(code, target) if a == b)
         rows.append((version, f"{words}/{len(target) // 4}", bytes_ok, len(code)))
 
