@@ -212,6 +212,18 @@ Consequences for the build config (for the coordinator to verify):
   77/78 before, so switching its compiler to 2.x should not regress it;
   verify with `ninja` after switching `configure.py`.
 
+### Ronda 5 addendum: `.comment` metadata discriminator
+
+The dtk-template `.comment` docs (comment_section.md) plus an empirical
+probe (each compiler, trivial seed, `build/f2/scratch/`) map the `.comment`
+version byte: CW GC 1.3.2 → 10, 2.0/2.5/2.6 → 10 (compiler field `2.4.7`),
+**2.7 → 11**, 3.0a5.2 → 15 (compiler field `4.0.0`). The "one version byte"
+that separates 2.5/2.6 from 2.7 objects is exactly this metadata field —
+there is no code difference, and retail DOL/REL contain no `.comment`
+section, so the exact member is unknowable from the artifacts. The
+{2.5, 2.6, 2.7} code tie stands; `configure.py` uses GC/2.7 as the
+representative.
+
 ## Ronda 5 (2026-12-07): engine compiler narrowed to {2.5, 2.6, 2.7}
 
 ### Result

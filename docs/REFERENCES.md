@@ -61,4 +61,18 @@ PS2-focused lore, not reusable material for us. Two exceptions worth noting:
 - EGG, NintendoWare (NW4R), JSystem, MusyX — engine libraries of other
   GC/Wii games. GCNE7D uses Intrinsic Alchemy v3.0 + CRI Sofdec/ADX + custom
   Velocity engine; none of these transfer.
+
+## dtk-template adoption status
+
+`configure.py` and the repo layout already derive from
+[dtk-template](https://github.com/encounter/dtk-template). Items adopted or
+pending from the template after the 2026-12-07 review:
+
+| item | status |
+|---|---|
+| `.github/workflows/build.yml` (report artifact for decomp.fun) | **adopted** (needs private `crashnk-decomp-orig` repo + `GH_PAT` secret) |
+| `.comment` section doc | **adopted** — see `docs/TOOLCHAIN.md` "Ronda 5" addendum: our compilers emit `.comment` version 10 (1.3.2–2.6) / 11 (2.7) / 15 (3.0a5); the version byte is metadata only, retail DOL/REL carry none, so the {2.5,2.6,2.7} code tie stands |
+| Common BSS (`docs/common_bss.md`) | **pending** — before writing REL game C units, check whether GCNE7D uses common `.bss` (missing section symbols in `.bss`, XREFs from early `.text` to late `.bss`) and mark those regions `common` in `splits.txt`; we link the REL with `mwld GC/2.7` so the ≤2.6 inflation bug does not apply |
+| `mw_comment_version` config knob | not needed (split objects carry no `.comment`; `mwld` keeps current behavior) |
+| sjiswrap | not needed (`shift_jis = false`) |
 - DS/3DS/Wii-U specific tools and SDK components (WPAD, NAND, NWC24…).
