@@ -108,23 +108,22 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-**Progreso: 3/1291 unidades, 552 B code matcheados, 6/22049 funciones.**
-**Nombres reales: ~960** (56 F3-1 + 401 F3-2 + 68 MSL + 354 SDK), cubriendo
-~245 KB de código identificado (≈4.8 % del total).
+**Progreso: 0.60 % matched (30.380 B code), 119 funciones, 18/1323
+ficheros — ambos hashes retail verdes** (`bd9ffa7`, `1a1b758`).
 
-- Transferencia MSL (`5af9484`): 112 funciones byte-idénticas vs
-  `doldecomp/mkdd` (CC0, GC/2.7 + runtime flags propias de CNK). 68 renames
-  aplicados + 2 unidades C nuevas (`__va_arg.c`, `rand.c` — esta posee su
-  slot `.sdata` de `next`). Extender en orden del doc: runtime.c →
-  string/arith/mem → fdlibm → printf/scanf/ansi_fp (con deriva de versión).
-- Transferencia SDK (`33add9f`): 354 renames + 128 confirmaciones; SDK
-  identificado como **2003 era-MKDD** (40 funciones DVD/CARD matchean solo
-  vs mkdd). Fase 2: portar fuentes de los repos SDK (dvd/card/os/si/exi/vi)
-  para las ~1.700 funciones SDK no byte-idénticas.
-- Compilador F2: cerrado a {2.5, 2.6, 2.7} con GC/2.7 como representante.
-  `#pragma fp_contract off` a nivel de fuente para las funciones de
-  matrices; discriminador 2.5-vs-2.6 disponible si aparece una unidad con
-  bitfields mixtos (ver `docs/MWEPPC_NOTES.md`).
-- Pendientes: 12 copias estáticas MSL duplicadas (`memset`/`fwrite`/`printf`)
-  con `scope:local`; re-atribuir los 3 `fn_1_*` del REL (candidatos a ctor);
-  common BSS del REL antes de escribir unidades C de juego.
+- **Primer código de juego matcheado** (`bd9ffa7`): 37 funciones REL
+  word-perfect (grupo completo de 31 handlers `evt_*` + 6 setters). El juego
+  es **C++** (`-lang c++`) y las flags de juego son `-O4` sin `,p` (retail
+  llama a los helpers `_savegpr/_restgpr`; 402/402 en el DOL).
+- **SDK fase 2** (`1a1b758`): 8 unidades C reales (26 KB) — el SDK del 2003
+  se compiló con **mwcc GC/1.2.5n**, distinto del compilador del juego.
+  Reglas de integración (carves exactos, división de símbolos dtk,
+  resolución de targets retail) documentadas en STATUS/SDK_TRANSFER.
+- Transferencia MSL (`5af9484`): 112 funciones verificadas; extender
+  runtime → string/arith/mem → fdlibm (fase 2 en preparación).
+- Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7 representante);
+  `#pragma fp_contract off` para matrices; discriminador 2.5-vs-2.6
+  disponible (bitfields).
+- Siguientes objetivos: CARDBios (4.5 KB, solo faltan 2 funciones),
+  dvd/exi/OSThread/ar (drift de versión 2003), más unidades `evt_*`/juego
+  bajo el pipeline C++ ya probado.
