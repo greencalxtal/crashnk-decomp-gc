@@ -1,0 +1,31 @@
+# Build output
+build/
+*.o
+*.elf
+*.map
+
+# Original game files: never commit
+orig/
+*.iso
+*.nkit.iso
+*.dol
+*.rel
+*.gfc
+*.gob
+*.sfd
+*.dsp
+
+# Tools / compilers (downloaded)
+build/tools/
+build/compilers/
+
+# Python / editor
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+
+# Local notes/scratch
+.ai/
+.DS_Store
