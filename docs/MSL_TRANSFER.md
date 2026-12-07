@@ -491,3 +491,36 @@ Integration fixes applied during this round:
 - Functions referenced across TUs must be global in the object: a vendored
   header declared `is_utf8_complete` `static`, which kept the symbol local
   and broke the link; the header now declares it `extern`.
+
+## Round 3 notes (coordinator, 2026-12-08)
+
+### fdlibm shared-constant mechanism (root cause of the dropped Math units)
+
+`mwld` merges identical `.sdata2` constants across TUs; the first TU in
+link order owns each merged slot. `dtk dol split` then assigns each merged
+slot to the unit whose carve contains its address, so a fdlibm target
+object owns only the constants that landed in its range.
+
+Example `s_atan` (target `.sdata2` = 0x8, ours = 0x28):
+
+| constant | retail address | owner |
+|---|---|---|
+| 1e300 | 0x80297BA8 | s_atan (the only one in its carve) |
+| 1.0 | 0x80297AB8 | another TU |
+| 2.0 | 0x80297B90 | another TU |
+| 1.5 | 0x80297FB0 | another TU |
+| -1.0 | 0x80297AC0 | another TU |
+
+To match, each fdlibm TU must define only the constants inside its own
+carve and reference the rest as extern bound to the merged address
+(symbols in `symbols.txt`). This is a cross-TU refactor of ~19 files and
+was not attempted yet. `.rodata` for s_atan already matches (0x98).
+
+### Game round 2 candidate: fn_1_A33CC (REL .text:0xA33CC, 0x7C)
+
+Shape: save LR; call import A; loop i<28 stride 8 over a table; call import
+A(table[i].f0) and on ==0 return table2[i].f4; else return 0; call import B
+before the epilogue. Both imports are REL stubs (targets in the relocation
+table of `orig/GCNE7D/sys/main.rel`), not yet identified. Next step: dump
+retail relocations for 0xA33CC with `dtk rel info -r` and name the imports
+from `symbols_rel.txt` before reconstructing.
