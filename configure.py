@@ -337,7 +337,17 @@ config.shift_jis = False
 #           Object(NonMatching, "runtime/__start.c"),
 #       ],
 #   },
-config.libs = []
+config.libs = [
+    {
+        "lib": "runtime",
+        "mw_version": "GC/1.3.2",
+        "cflags": cflags_runtime,
+        "progress_category": "dol",
+        "objects": [
+            Object(Matching, "runtime/__mem.c"),
+        ],
+    },
+]
 
 config.extra_clang_flags = []
 
