@@ -67,19 +67,18 @@ imports y 79.853 registros de relocación.
 
 ## Compilador (F2, estado 2026-12-07)
 
-- Ronda 4 (`tools/seeds/fn_8008AB80_init.c`, DOL `.text:0x85200`, 0x40 B):
-  **GC/1.3.2 refutado para el código del engine** — la semilla matchea 16/16
-  words (60/64 B) con todos los compiladores 2.0–2.7 y solo 8/16 con 1.3.x
-  (la familia ≥ 2.0 piplinea la copia de 16 B con dos `lfs` en vuelo cuando el
-  puntero fuente es `const`; 1.3.x nunca lo hace). 3.0a\* 0/16. Flags fijados
-  con esta semilla: `-O4,p` (único nivel al 16/16).
-- La versión exacta dentro de 2.0–2.7 sigue empatada (hipótesis de trabajo
-  **GC/2.7**, la misma que el `mwld` del REL). Ronda 5 en curso: copias de
-  struct por valor y scheduling FP con frame.
-- El `mwld GC/1.3.2` del DOL sigue siendo válido (hecho del *enlazador*, DOL
-  byte-exacto). `configure.py` aún compila `runtime/__mem.c` con GC/1.3.2;
-  ese objeto empata en toda la familia (77/78), el switch a 2.x se verificará
-  con `ninja`.
+- **Familia cerrada a {2.5, 2.6, 2.7}** (ronda 5, `fn_800A70F4_mscale`: 40/40
+  words byte-perfect solo para ese grupo, 160/160 B; ronda 4 `fn_8008AB80`
+  ≥2.0 refutó 1.3.x; `fn_800B3AE8_hoist` excluye 2.0p1). Los tres compiladores
+  son byte-idénticos en código (solo difiere un byte de `.comment`).
+- Representante en `configure.py`: **`mw_version GC/2.7`** (coincide con el
+  `mwld GC/2.7` del REL, un solo toolchain). Verificado: `__mem.c` sin
+  regresión (3 funciones matcheadas, 1/1286 unidades), `ninja` verde con
+  ambos hashes retail.
+- Flags fijados: `-O4,p -inline auto` (único nivel al 16/16 en ronda 4);
+  objetos engine `-sdata 0 -sdata2 0`; ABI: structs por valor nunca ocupan
+  los slots de parámetros (puntero oculto a copia del caller).
+- El `mwld GC/1.3.2` del DOL sigue siendo válido (hecho del *enlazador*).
 
 ## Transferencia PS2 (T5)
 
@@ -110,8 +109,9 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-F2 ronda 5 (en vuelo): discriminar 2.0 vs 2.5/2.6 vs 2.7 (copias de struct
-por valor, hoisting, `fn_800D23C4`). Tras el veredicto: switch del
-compilador de unidades engine en `configure.py` + `ninja` sin regresión de
-`__mem.c`. F3: re-atribuir los 3 fn_1_* del REL (candidatos a ctor) y
-fusionar candidatos PS2. F4 avanzado: más objetos C matching.
+F4: expandir objetos C matching con `mw_version GC/2.7` (la familia del
+compilador quedó cerrada a {2.5, 2.6, 2.7}, ver `docs/TOOLCHAIN.md` ronda 5;
+los objetos engine usan `-sdata 0 -sdata2 0` y algunos ficheros requieren
+`-fp_contract off`). F3: re-atribuir los 3 `fn_1_*` del REL (candidatos a
+ctor) y fusionar los candidatos PS2 de `docs/PS2_TRANSFER.md`. Progreso:
+1/1286 unidades (`src/runtime/__mem.c`).
