@@ -90,10 +90,28 @@ imports y 79.853 registros de relocación.
 - Tabla de candidatos en `docs/PS2_TRANSFER.md`; fusión en `symbols.txt`
   pendiente tras la ronda F3 de symbolization.
 
+## Símbolos (F3, 2026-12-07)
+
+- F3 sweep 2 en `main` (`3e40123`): **401 renames DOL** — 356
+  `<Class>_getMetaObject` (string de clase + `bl fn_80057240`, 0x124 B),
+  24 libpng 1.2.x, 4 zlib 1.1.3, 3 SDK DVD, 11 CRI CVFS/SFX,
+  `__vt__igArenaMemoryPool`, `__vt__igMallocMemoryPool`,
+  `s_igArenaMemoryPool`. `-RTTI off` confirmado (cero typeinfo; el RTTI del
+  engine es el sistema runtime `igMetaObject`).
+- Detector corregido en `scripts/dol_vtables.py`: `addi rD,rA(lo)` con
+  rD≠rA no se capturaba antes (854 funciones con strings vs 179).
+- REL: 3 nombres de T2 (`igAttrSet/igSwitch/igPointSpriteExt_getMetaObject`,
+  tamaños 0x278/0x1C0/0x1C4 — shapes de ctor, no getMetaObject) colisionaban
+  con los renames DOL y re-ligaban imports cross-module; revertidos a
+  `fn_1_*`. Verificación byte-exacta completa verde (ambos hashes retail)
+  y `ninja changes` limpio.
+- Transferencia PS2: `include/ig/` (5 headers) + tabla de candidatos en
+  `docs/PS2_TRANSFER.md` (`98e94b0`); fusión en `symbols.txt` pendiente.
+
 ## Siguiente paso
 
-F2 ronda 5: discriminar 2.0 vs 2.5/2.6 vs 2.7 (copias de struct por valor,
-scheduling FP con frame, seed de matrices `fn_800D23C4`). F3: symbolization
-en vuelo (vtables + renames). F4 avanzado: primer objeto C matching
-(`src/runtime/__mem.c`), verificar sin regresión tras el switch del
-compilador.
+F2 ronda 5 (en vuelo): discriminar 2.0 vs 2.5/2.6 vs 2.7 (copias de struct
+por valor, hoisting, `fn_800D23C4`). Tras el veredicto: switch del
+compilador de unidades engine en `configure.py` + `ninja` sin regresión de
+`__mem.c`. F3: re-atribuir los 3 fn_1_* del REL (candidatos a ctor) y
+fusionar candidatos PS2. F4 avanzado: más objetos C matching.
