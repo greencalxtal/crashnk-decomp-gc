@@ -1,0 +1,72 @@
+# Crash Nitro Kart (GCNE7D) Agent Guide
+
+Matching decompilation of Crash Nitro Kart (USA) for GameCube, built around
+`decomp-toolkit` (dtk) and Metrowerks CodeWarrior. The retail target is
+`GCNE7D`: `main.dol` (CodeWarrior runtime + Velocity engine) plus `main.rel`
+(the game code, REL v3, module id 1).
+
+The full plan, verified facts about the image and the phase list live in
+[`PLAN.md`](PLAN.md). Read it before starting work.
+
+## Build and verify
+
+Requires the GameCube image (`orig/GCNE7D/sys/main.dol` + `main.rel`, extracted
+by `scripts/extract_iso.py`) and the toolchain in `build/` (`scripts/fetch_tools.sh`).
+
+```sh
+python3 scripts/extract_iso.py     # ISO -> orig/GCNE7D/sys/{main.dol,main.rel}
+scripts/fetch_tools.sh            # dtk, binutils, compilers, wibo, objdiff-cli
+python3 configure.py              # writes build.ninja, objdiff.json, compile_commands.json
+ninja                            # build + hash check + report.json + progress
+ninja progress                   # print progress from build/GCNE7D/report.json
+ninja baseline                   # save build/GCNE7D/baseline.json
+ninja changes                    # compare report.json against baseline
+```
+
+Single-unit iteration once C units exist:
+
+```sh
+ninja build/GCNE7D/src/<unit>.o
+ninja build/GCNE7D/src/<unit>.ctx
+python3 tools/ai_lookup_unit.py <unit>
+python3 tools/ai_context.py <symbol>
+```
+
+## Generated files (do not hand-edit)
+
+- `build.ninja`, `objdiff.json`, `compile_commands.json`
+- `config/GCNE7D/config.generated.yml`, `config/GCNE7D/splits.generated.txt`
+- everything under `build/`
+
+Edit `configure.py`, `config/GCNE7D/config.yml`, `splits.txt` or `symbols.txt`,
+then rerun `python3 configure.py`.
+
+## Repo map
+
+- `config/GCNE7D/config.yml`: dtk input (modules, hashes, reloc overrides)
+- `config/GCNE7D/splits.txt`: unit/section ownership
+- `config/GCNE7D/symbols.txt`: symbol names and addresses
+- `config/GCNE7D/build.sha1`: expected hashes of `main.dol` and `main_rel.rel`
+- `configure.py`: compiler/linker flags, object matching status
+- `tools/`: dtk-template build helpers plus agent tooling
+- `scripts/extract_iso.py`, `scripts/fetch_tools.sh`: reproducible setup
+- `asm/pad_sections.s`: section-index padding for the REL (see below)
+- `orig/GCNE7D/files.txt`: full file table of the image
+
+## Repo-specific notes
+
+- **Never commit game bytes.** `orig/`, `build/`, `*.dol`, `*.rel`, `*.iso`,
+  `*.gfc`, `*.gob` are gitignored.
+- `main.dol` matches the retail hash with `mwld GC/1.3.2`; `main.rel` needs
+  `mwld GC/2.7` (1.3.2 cannot link more than ~1170 objects). This is configured
+  per module with `linker_version_by_module` in `configure.py`.
+- The REL ELF needs `.text` at section index 3 to line up with the retail REL
+  section table; `asm/pad_sections.s` + `config/GCNE7D/module_ldscript.tpl`
+  provide two empty pad sections for that.
+- `add_relocations` in `config.yml` recreates two HA/LO relocations that dtk
+  drops and the retail REL contains (target `.text+0x24F0`).
+- Use `tools/ai_lookup_symbol.py`, `ai_lookup_unit.py`, `ai_context.py` and
+  `ai_match_plan.py` before manual grep.
+- Do not use interactive `objdiff-cli diff` in automation; use
+  `ninja changes` + `python3 tools/changes_fmt.py build/GCNE7D/report_changes.json`.
+- No inline asm for matching work: express the target in C.
