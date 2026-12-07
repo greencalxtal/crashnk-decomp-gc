@@ -213,3 +213,28 @@ la tabla de ficheros usa un formato propio que hay que respetar:
   (1.3.2 no puede enlazar más de ~1170 objetos). El ELF del REL necesita `.text` en
   el índice de sección 3 (pads en `asm/pad_sections.s`) y 2 relocs HA/LO recuperadas
   con `add_relocations`. Detalle en `docs/STATUS.md`.
+- 2026-12-07 (lote 3): T1 aplicados 56 renombrados string-xref de alta confianza;
+  T2 inventario del decomp PS2 (`symbols.csv` casi inútil: 13.916/14.439 stubs; los
+  métodos de pool `trimArenaBlock/free/realloc/memoryOperation/dump/…` son **código
+  muerto** en GC — strings sin referencia alguna); primeros 198 símbolos del REL
+  (handlers de eventos + `_getMetaObject`) con `symbols_rel.txt` + filtro
+  (`tools/filter_rel_symbols.py`, dtk 1.9.1 no puede parsear entradas REL de
+  secciones no `.text`/`.bss` antes del análisis).
+- 2026-12-07 (lote 3, F2): semilla C de `igArenaMemoryPool::getMemorySize`
+  (`tools/seeds/igArena_getMemorySize.c`, DOL `.text:0x8001B128`, 0x158 B — la más
+  pequeña de las `igArena*` ya nombradas; el rango 0x74–0x100 solo tiene candidatos
+  sin nombre). Reconstrucción fiel lograda: bitfields `{pad4:4,size:20,f24:7,bit:1}` +
+  `{extra:12,eflag:4}` u16, tamaño = `size + (extra << 20)`, magia de prefijo debug
+  `0x5556AAAF`, test `p[-1]` como bitfield u8 `== 1`, test de bloque como bitfield
+  1-bit `== 0` (¡no `!(x)` — cwcc canoniza el `!`), reasignación del parámetro
+  in situ (el `subf` escribe el registro de la variable), brazo de dos campos fuera
+  de línea con `bne`. Estado: **26/86 words (185/344 bytes)**, idéntico en los 4
+  grupos de codegen (1.3.2/2.0/2.5/2.7) — la función no discrimina la familia; los
+  deltas restantes son empates de asignación de registros (`sz`→r4 vs r3,
+  `blk`→r3 vs r5) y el orden `lwz r0,0x70(r3)` en el prólogo. Candidata sigue
+  siendo GC/1.3.2 (runtime MSL 77/78 + mwld 1.3.2 byte-exacto). Siguiente
+  discriminador: código FP/switch del engine (los grupos difieren ahí).
+- 2026-12-07 (lote 3, F4): primer objeto C matching: `src/runtime/__mem.c`
+  (memset/__fill_mem/memcpy de MSL) integrado en `configure.py` con unidad nombrada
+  en `splits.txt` (`runtime/__mem.c`); DOL sigue byte-exacto con el objeto C
+  enlazado. Progreso: 1/1286 ficheros.

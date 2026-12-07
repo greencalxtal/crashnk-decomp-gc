@@ -30,6 +30,39 @@ repeated strings across many functions (`svm_unlock`, `Not enough RNARES
 handle`, `bad_alloc`), and field names (`shaderInfo`, `_interpolationMethod`,
 `CopyType`, `__T_IMG`, `_lengthData`, `exitPre/exitIn`).
 
+## PS2 decomp transfer (T2, 2026-12-07)
+
+Source: `YacaloX-Studios/cnk-decomp` (PS2). Findings from the inventory:
+
+- `symbols.csv` is address-first: 13.916/14.439 entries are `stub_code`; no
+  engine names, no signatures for the pool classes. Not transferable directly.
+- The `E##` ↔ pool-method table is **identical** between PS2 and GC builds
+  (60 pool strings diff = 0). However, in the GC build the assert strings for
+  `trimArenaBlock` (E77–81), `free` (E88–90), `realloc` (E92/93),
+  `memoryOperation` (E91/94), `dump` (E87), `igArenaDoCheckMallocState` (E95),
+  `igArenaSystemMalloc` (E66) and `igArena_malloc` (E67) are **unreferenced**
+  (no `lis/addi` pair in the DOL `.text`, no pointer table, no REL import
+  relocation): those pool methods are dead code in GCNE7D and cannot be named
+  via strings. `checkHeap` (E69–75), `trim` (E76) and `getMemorySize` (E86)
+  *are* referenced and already named.
+- `igInterpretedShaderProcessor` / `igPsx2*` class names exist only in the PS2
+  build; do not transfer. 39 class names are GC-only (`igGamecube*`).
+
+## REL symbols (`symbols_rel.txt`, origin: rel-table-xref)
+
+dtk 1.9.1 applies REL symbol files **before** analysis, when only `.text` and
+`.bss` are named (`process_rel` names other sections `.sectionN`); entries in
+`.ctors/.dtors/.rodata/.data` therefore break the load. `tools/filter_rel_symbols.py`
+runs after each `dtk dol split` and strips those sections so the file stays
+loadable (dtk rewrites the full list every run).
+
+Naming conventions applied (198 symbols):
+
+| pattern | origin | evidence |
+|---|---|---|
+| `evt_<name>` | `.data:0x102EC` handler table | 34 records `{char* name, void (*fn)()}`; game-script events (`spinout`, `boost`, `burned`, `jump`, …) at stride 0x74 |
+| `<Class>_getMetaObject` | class-name string xref | function references the class-name string and lazily builds the `igMetaObject` via `fn_80057240` (once-only bss guard + out param); may be the class ctor — pending confirmation |
+
 - Functions scanned: 10053
 - String literals found: 4524
 - Functions with at least one candidate: 179

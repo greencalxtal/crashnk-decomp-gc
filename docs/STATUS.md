@@ -32,6 +32,16 @@ Instalación reproducible: `scripts/fetch_tools.sh` (usa `tools/download_tool.py
 - `python3 configure.py` + `ninja`: genera `build.ninja`, `objdiff.json`,
   `compile_commands.json`, `build/GCNE7D/report.json` y `build/GCNE7D/ok`.
 
+## Estado de toolchain REL/símbolos
+
+- `symbols_rel.txt` es gestionado por dtk (write-back completo en cada
+  `dtk dol split`); `tools/filter_rel_symbols.py` lo reduce a `.text`/`.bss`
+  tras cada split porque dtk 1.9.1 no puede cargar entradas REL de secciones
+  que aún no tienen nombre (`.ctors/.dtors/.rodata/.data` se nombran durante
+  el análisis, después de aplicar símbolos). Si aparecen entradas duplicadas
+  por dirección, `tools/dedupe_rel_symbols.py` las resuelve a favor del nombre
+  de usuario.
+
 ## Hallazgos del baseline (F1)
 
 1. **mwld 1.3.2 no puede enlazar el REL**: a partir de ~1170 objetos falla con
@@ -57,5 +67,8 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-F2: barrido de versiones `mwcc` y flags con funciones semilla; fijar la mejor
-candidata en `configure.py` y documentarla en `docs/TOOLCHAIN.md`.
+F2: la semilla `igArenaMemoryPool::getMemorySize` no discrimina la familia
+1.3.2–2.7 (los 4 grupos de codegen generan código idéntico para ella a 26/86
+words). Siguiente discriminador: una función FP/switch del engine, donde los
+grupos difieren (ver `docs/TOOLCHAIN.md`). F4 avanzado: primer objeto C
+matching (`src/runtime/__mem.c`).

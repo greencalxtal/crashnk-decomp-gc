@@ -24,6 +24,7 @@ modules:
 - object: sys/main.rel
   hash: 4a1c8e528035f18103d27bf77ce25026c8748e25
   name: main_rel
+  symbols: config/GCNE7D/symbols_rel.txt
   ldscript_template: config/GCNE7D/module_ldscript.tpl
   # The retail REL has a lis/addi pair (HA+LO) to .text+0x24F0 that dtk's
   # relocation analysis drops (the target has no symbol of its own). Re-add

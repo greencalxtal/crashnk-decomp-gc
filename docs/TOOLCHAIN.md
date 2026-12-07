@@ -67,6 +67,45 @@ Notas:
 - `-O4,p` + `-inline auto` reproducen el runtime MSL; no se ha probado todavía
   la variante de optimización en código de juego.
 
+## Ronda 3 (2026-12-07): semilla engine `igArenaMemoryPool::getMemorySize`
+
+Semilla: `tools/seeds/igArena_getMemorySize.c` (DOL `.text:0x8001B128`, 0x158 B,
+la más pequeña de las `igArena*` ya nombradas por string).
+
+```sh
+python3 scripts/mwcc_sweep.py --source tools/seeds/igArena_getMemorySize.c \
+    --section .text --offset 0x157A8 --size 0x158
+```
+
+Resultado: **26/86 words (185/344 bytes) idéntico en 1.3.2–2.7**; 3.0a\* cae a
+3–6/86 (descartado de nuevo). Los grupos A–D no se discriminan con esta
+función: la versión exacta sigue abierta, candidata GC/1.3.2 (runtime MSL
+77/78 + `mwld GC/1.3.2` byte-exacto en el DOL).
+
+Lo que la reconstrucción ya reproduce byte a byte (patrones extraídos con
+sondas en `/tmp/opencode/probe_*.c`):
+
+- Cabecera de bloque Alchemy: bitfields u32 `{pad4:4, size:20, f24:7, bit:1}`
+  (`size` = `rlwinm r,r,24,12,31`; `bit` = test con `lbz r0,3(rX); clrlwi.`),
+  halfword u16 `{extra:12, eflag:4}` en +8, tamaño reconstruido como
+  `size + (extra << 20)` (la lectura `<<20` se fusiona en un solo
+  `rlwinm r,r,16,0,11`).
+- Test del byte `p[-1]`: bitfield u8 `{f7:7, g1:1}` comparado `== 1` →
+  `clrlwi r0,r0,31; cmplwi r0,1; bne` (ni `& 1` con record ni `== 1` sobre
+  el byte pelado).
+- El test del bit de bloque debe escribirse `if (blk->bit == 0)` — cwcc
+  **canoniza** `!(x & 1)` y `x & 1` al mismo código; `== 0` produce el layout
+  retail (brazo de dos campos fuera de línea con `bne`).
+- La reasignación del puntero debe hacerse sobre el **parámetro** in situ
+  (`ptr = (char*)ptr - sz`) para que el `subf` escriba el registro hogar de
+  la variable (`subf r31,r4,r31`), no un registro fresco.
+
+Deltas restantes (empates de asignación de registros, no reproducidos):
+`sz` cae en r4 (retail) vs r3 (nuestro), `blk` en r3 (retail) vs r5, y el
+prólogo retail planifica `lwz r0,0x70(r3)` antes del `stw r31`/`mr r31,r4`.
+Probar: funciones FP/switch del engine (donde B/C/D difieren) o completar el
+empate de registros de esta semilla.
+
 ## Ronda 2 (2026-12-07): máscara de relocaciones y grupos de codegen
 
 `scripts/mwcc_sweep.py` ahora soporta cualquier sección del DOL y enmascara los
