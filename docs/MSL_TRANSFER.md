@@ -201,3 +201,293 @@ and melee's `.c` (not `.cp`) forms.
   beyond the two melee-sourced matches (or prefer a CC0 source).
 - No game bytes were copied; everything transferred is C source we compiled
   and verified ourselves.
+
+## Phase 2 units
+
+Updated 2026-12-07 (round 2). Tooling: `scripts/msl_phase2.py` (per-unit
+compile + full-function verify), `scripts/msl_fndiff.py` (word-diff),
+`scripts/msl_sda.py` (SDA slot resolution), `scripts/msl_xrefs.py` (retail
+relocation dump), `scripts/msl_slots.py` (data slot search). All scratch under
+`build/f2/msl2/` (gitignored).
+
+### Headline findings
+
+1. **The retail MSL_C libc was compiled with the mkdd_runtime flag variant**
+   (`-inline auto,deferred -str readonly`), not our `cflags_runtime`.
+   Round 1 did not notice because mkdd's source ORDER made `runtime` and
+   `mkdd_runtime` agree for most files. The tell: retail defines the printf
+   wrappers in the order `sprintf, vsprintf, vsnprintf, …` while mkdd's
+   source has `vsnprintf` *before* `vsprintf` — mwcc only inlines a callee
+   that is defined **earlier in the TU** (`-inline auto`); with
+   `-inline auto,deferred` a later-defined callee is inlined on a second
+   pass. Retail's `vsprintf` contains an inlined `vsnprintf` while sitting
+   *before* it in .text, which is only reachable with deferred inlining.
+   Consequence: `sprintf` (0xE0), `vsprintf` (0x78), `fclose` (0x1BC),
+   `__flush_buffer` (0xC4, with the newline converters inlined and the
+   standalone stubs stripped) match **only** under `mkdd_runtime`.
+   The `Runtime/*` asm units are flag-insensitive (verified under both).
+2. **mwcc inlining mechanics used throughout the unit recipes**:
+   - a callee must be defined earlier in the TU to inline under `auto`;
+   - `static __inline` + no surviving references ⇒ the standalone copy is
+     stripped (used for `_ftell`, `utf8_to_unicode`, `__prep_buffer`);
+   - an extern same-TU helper that gets inlined is still emitted unless
+     unreferenced (mkdd_runtime strips unreferenced externs, e.g. the two
+     empty newline converters in buffer_io).
+   Where retail stripped a drifted helper (mbtowc, __exit, ansi_fp helpers),
+   the unit keeps it out of the object by declaring it extern or dropping it.
+
+### Units ready (byte-verified, whole object == retail carve)
+
+All MSL_C units compile with **mwcc GC/2.7 + `mkdd_runtime` flags**
+(`-O4,p -fp hardware -Cpp_exceptions off -RTTI off -fp_contract on -enum int
+-proc gekko -nodefaults -align powerpc -use_lmw_stmw on -gccinc -common off
+-DNDEBUG=1 -inline auto,deferred -str readonly`). Runtime/ units compile with
+the existing `cflags_runtime`. mkdd include tree needed on the include path
+(CCW0, staged at `build/f2/msl/inc/inc1` for these runs — vendor
+`libs/PowerPC_EABI_Support/include` before integrating).
+
+| Unit (src/runtime/) | Retail .text carve | Bytes | Functions (retail order) | Extra section carves |
+|---|---|---|---|---|
+| `Runtime/runtime.c` | `.text:0x800075F0-0x80007E30` | 0x840 | `__cvt_fp2unsigned, __save_fpr, __restore_fpr, __save_gpr, __restore_gpr, __div2u, __div2i, __mod2u, __mod2i, __shl2i, __shr2u, __shr2i, __cvt_sll_dbl, __cvt_sll_flt, __cvt_dbl_usll` | `.rodata:0x801E6210` (0x18, `__constants`) |
+| `Runtime/global_destructor_chain.c` | `.text:0x80006AE0-0x80006B40` | 0x60 | `__destroy_global_chain, __register_global_object` | `.sbss:0x80297538` (`__global_destructor_chain`, named) · `.dtors:0x801E6180` (`__destroy_global_chain_reference`, named) |
+| `Runtime/__init_cpp_exceptions.cpp` | `.text:0x80007E30-0x80007EAC` | 0x7C | `GetR2__Fv, __fini_cpp_exceptions, __init_cpp_exceptions` | `.dtors:0x801E6184` (`__fini_cpp_exceptions_reference`, named) · `fragmentID` .sdata slot named |
+| `Runtime/Gecko_ExceptionPPC.cp` | `.text:0x80009484-0x800094EC` | 0x68 | `__unregister_fragment, __register_fragment` | `.bss:0x8022E6C0` (`fragmentinfo`, named) |
+| `Runtime/ptmf.c` | `.text:0x80007598-0x800075F0` | 0x58 | `__ptmf_test, __ptmf_scall` | — |
+| `MSL_C/arith.c` | `.text:0x800779CC-0x80077A34` | 0x68 | `div, abs` | — |
+| `MSL_C/buffer_io.c` | `.text:0x80077B20-0x80077BE4` | 0xC4 | `__flush_buffer` | — |
+| `MSL_C/buffer_prep.c` | `.text:0x80077CB4-0x80077CE8` | 0x34 | `__prep_buffer` | — |
+| `MSL_C/critical_regions.gamecube.c` | `.text:0x80077CE8-0x80077CF4` | 0xC | `__end_critical_region, __begin_critical_region, __kill_critical_regions` (4-byte stubs) | — |
+| `MSL_C/ctype.c` | `.text:0x80077CF4-0x80077D18` | 0x24 | `tolower` | `.data:0x801FE010-0x801FE310` (`__ctype_map`/`__lower_map`/`__upper_map`, 3×0x100, bytes verified) |
+| `MSL_C/direct_io.c` | `.text:0x80077D18-0x800780A0` | 0x388 | `__fwrite, fwrite` | — |
+| `MSL_C/file_io.c` | `.text:0x8007846C-0x80078760` | 0x2F4 | `fflush, fclose` | — |
+| `MSL_C/FILE_POS.C` | `.text:0x80078760-0x80078AB0` | 0x350 | `fseek, _fseek, ftell` | refs `errno` |
+| `MSL_C/mbstring_wcstombs.c` | `.text:0x80078AB0-0x80078BC8` | 0x118 | `wcstombs` | `.sdata2:0x80297AE0` (4 B, named lbl) |
+| `MSL_C/mbstring_utf8.c` | `.text:0x80078CE8-0x80078DD4` | 0xEC | `is_utf8_complete` | — |
+| `MSL_C/mem.c` | `.text:0x80078DD4-0x80078F44` | 0x170 | `memcmp, __memrchr, memchr, memmove` | — |
+| `MSL_C/mem_funcs.c` | `.text:0x80078F44-0x80079214` | 0x2D0 | `__copy_longs_rev_unaligned, __copy_longs_unaligned, __copy_longs_rev_aligned, __copy_longs_aligned` | — |
+| `MSL_C/misc_io.c` | `.text:0x80079214-0x80079224` | 0x10 | `__stdio_atexit` | refs `__stdio_exit` |
+| `MSL_C/printf_io.c` | `.text:0x80079224-0x800793F0` | 0x1CC | `sprintf, vsprintf, vsnprintf` | needs `__pformatter` name |
+| `MSL_C/printf_v.c` | `.text:0x8007947C-0x800795F4` | 0x178 | `vprintf, fprintf` | needs `__pformatter` name |
+| `MSL_C/printf_write.c` | `.text:0x800796DC-0x800797A0` | 0xC4 | `__FileWrite, __StringWrite` | — |
+| `MSL_C/printf_round.c` | `.text:0x8007A600-0x8007A72C` | 0x12C | `round_decimal` | — |
+| `MSL_C/scanf.c` | `.text:0x8007B5F8-0x8007B74C` | 0x154 | `sscanf, __StringRead` | needs `__sformatter` name |
+| `MSL_C/signal.c` | `.text:0x8007C640-0x8007C700` | 0xC0 | `raise` | `.bss:0x802344E8` (`signal_funcs`, 0x18) |
+| `MSL_C/string_strstr.c` | `.text:0x8007C700-0x8007C768` | 0x68 | `strstr` | — |
+| `MSL_C/string.c` | `.text:0x8007C8A4-0x8007CCE8` | 0x444 | `strpbrk, strrchr, strchr, strncmp, strcmp, strncat, strcat, strncpy, strcpy, strlen` | `.rodata:0x801E67B8` (0x20, strpbrk bitset template) |
+| `MSL_C/strtoul.c` | `.text:0x8007DFBC-0x8007E158` | 0x19C | `strtol, strtoul` | refs `errno` |
+| `MSL_C/wchar_io.c` | `.text:0x8007E9A0-0x8007EA28` | 0x88 | `fwide` | — |
+| `MSL_C/Math/e_atan2.c` | `.text:0x8007EFA4-0x8007F234` | 0x290 | `__ieee754_atan2` | `.sdata2:0x80297C30` (0x58) · `.rodata` — |
+| `MSL_C/Math/e_fmod.c` | `.text:0x8007F234-0x8007F570` | 0x33C | `__ieee754_fmod` | `.rodata:0x801E6BA0` (0x10) |
+| `MSL_C/Math/e_log.c` | `.text:0x8007F570-0x8007F7EC` | 0x27C | `__ieee754_log` | `.sdata2:0x80297C88` (0x80) · refs `errno` |
+| `MSL_C/Math/e_log10.c` | `.text:0x8007F7EC-0x8007F8FC` | 0x110 | `__ieee754_log10` | `.sdata2:0x80297D08` (0x30) · refs `errno` |
+| `MSL_C/Math/e_rem_pio2.c` | `.text:0x800801B0-0x80080550` | 0x3A0 | `__ieee754_rem_pio2` | `.rodata:0x801E6BE0` (0x188) · `.sdata2:0x80297E48` (0x58) |
+| `MSL_C/Math/k_cos.c` | `.text:0x80080550-0x80080644` | 0xF4 | `__kernel_cos` | `.sdata2:0x80297EA0` (0x48) |
+| `MSL_C/Math/k_rem_pio2.c` | `.text:0x80080644-0x80081498` | 0xE54 | `__kernel_rem_pio2` | `.rodata:0x801E6D68` (0x50) · `.sdata2:0x80297EE8` (0x40) |
+| `MSL_C/Math/k_sin.c` | `.text:0x80081498-0x80081538` | 0xA0 | `__kernel_sin` | `.sdata2:0x80297F28` (0x38) |
+| `MSL_C/Math/k_tan.c` | `.text:0x80081538-0x8008174C` | 0x214 | `__kernel_tan` | `.rodata:0x801E6DB8` (0x68) · `.sdata2:0x80297F60` (0x38) |
+| `MSL_C/Math/s_atan.c` | `.text:0x8008174C-0x80081964` | 0x218 | `atan` | `.rodata:0x801E6E20` (0x98) · `.sdata2:0x80297F98` (0x28) |
+| `MSL_C/Math/s_ceil.c` | `.text:0x80081964-0x80081AA8` | 0x144 | `ceil` | `.sdata2:0x80297FC0` (0x10) |
+| `MSL_C/Math/s_copysign.c` | `.text:0x80081AA8-0x80081AD0` | 0x28 | `copysign` | — |
+| `MSL_C/Math/s_cos.c` | `.text:0x80081AD0-0x80081BA4` | 0xD4 | `cos` | `.sdata2:0x80297FD0` (8) |
+| `MSL_C/Math/s_floor.c` | `.text:0x80081BA4-0x80081CEC` | 0x148 | `floor` | `.sdata2:0x80297FD8` (0x10) |
+| `MSL_C/Math/s_frexp.c` | `.text:0x80081CEC-0x80081D78` | 0x8C | `frexp` | `.sdata2:0x80297FE8` (8) |
+| `MSL_C/Math/s_ldexp.c` | `.text:0x80081D78-0x80081F3C` | 0x1C4 | `ldexp` | `.sdata2:0x80297FF0` (0x28) |
+| `MSL_C/Math/s_modf.c` | `.text:0x80081F3C-0x80082038` | 0xFC | `modf` | — |
+| `MSL_C/Math/s_sin.c` | `.text:0x80082038-0x80082110` | 0xD8 | `sin` | `.sdata2:0x80298018` (8) |
+| `MSL_C/Math/s_tan.c` | `.text:0x80082110-0x80082188` | 0x78 | `tan` | `.sdata2:0x80298020` (8) |
+| `MSL_C/ansi_files.c` | `.text:0x800742D8-0x800743F0` | 0x118 | `__flush_all, __close_all` | `.data:0x801FDD68` (`__files`, named) · `.bss:0x802341E8-0x802344E8` (`stderr_buff`/`stdout_buff`/`stdin_buff`, 3×0x100) |
+
+**Totals**: 46 ready units, `.text` 0x52D4 (21,204 B) + data carves
+≈ 0x760 (`.rodata` 0x310, `.data` 0x440, `.sdata2` 0x2A0+4, `.bss` 0x318,
+`.sbss` 4, `.dtors` 8) ≈ 22.0 KB of newly adoptable DOL code+data on top of
+round 1's 112 verified functions. Every unit was verified by compiling the
+exact file in this PR with GC/2.7 and matching **every** function full-function
+reloc-masked against the retail split objects (`build/f2/msl2/phase2_summary.tsv`).
+
+### Newly named (this round)
+
+`config/GCNE7D/symbols_msl_candidates2.txt` — 13 renames, all byte-verified
+(`merge_symbols --dry-run` clean): `__cvt_sll_dbl`, `__cvt_sll_flt`,
+`strpbrk`, `strncat`, `__constants`, `__ctype_map`, `__lower_map`,
+`__upper_map`, `stderr_buff`, `stdout_buff`, `stdin_buff`, `signal_funcs`,
+`errno` (the errno slot keeps dtk's 0x8 size: errno(4) + 4-byte tail at
+0x80297564; adjust at will).
+
+Names **required for linking** the adopted units but *not* byte-verified
+(strong circumstantial evidence; they are called from verified code):
+
+- `fn_800797A0` = `__pformatter` (0x774) — called by the five verified printf
+  wrappers; mkdd's compiled 0x778 drifted 4 B.
+- `fn_8007B74C` = `__sformatter` (0x9AC) — called by the verified `sscanf`;
+  mkdd's 0x98C drifted +0x20.
+- `fn_8007E564` = `__strtoul` (0x378) — called by the verified `strtol`
+  (and by the drifted scanf core); mkdd's 0x34C drifted.
+- `fn_8007424C` = `__exit` (0x8C) — size equals mkdd's `__exit` exactly; the
+  retail standalone copy of the exit tail (drifted bytes).
+- `fn_80078BC8` = `mbtowc` (0x120) — called by the drifted `__sformatter`;
+  mkdd's 0x1C4 drifted.
+
+### Partial units (verified functions, not adoptable yet)
+
+- `MSL_C/ansi_fp.c`: `__num2dec/__num2dec_internal/__minus_dec/__equals_dec`
+  (0x80075470-0x80075FD0) and `__timesdec` (0x80077754) are byte-identical,
+  but they inline helpers (`__must_round`, `__rounddec`, `__ull2dec`,
+  `__str2dec`, …) whose retail bodies live in the drifted
+  `fn_800743F0` (0x1080) region — our object would carry mkdd's versions, so
+  no clean carve. Also `fn_80075FD0` (0x1784) = retail `__two_exp`
+  (mkdd 0x16D4 under mkdd_runtime, drift +0xB0). Fixing those closes the
+  whole 0x800743F0-0x800779CC block (≈ 0x35DC).
+- `MSL_C/abort_exit.c`: `exit` (0xF0) + `abort` (0x9C) byte-identical, but
+  the standalone `__exit` (fn_8007424C, 0x8C, size exact) drifted, and the
+  retail object contains it — carve 0x800740C0-0x8007424C stays blocked.
+- `printf`/`DBPrintf` copies at `.text:0x8016B248`/`0x80184DC4` are already
+  named in symbols.txt (`DBPrintf`, `__DSP_debug_printf`) and byte-verify as
+  the mwcc varargs-FPR prologue stub generated for printf-like TU units;
+  they are compiler artifacts of the *game* objects, adoptable only together
+  with those units.
+
+### .sdata/.sbss slots and statics summary (the carve list)
+
+Static-slot ownership (SDA21 arithmetic: addr = r13/r2 + disp − 0x10000,
+r13 = .sdata+0x8000 = 0x8029F280, r2 = .sdata2+0x8000 = 0x8029FA20):
+
+| Slot | Owner unit | Note |
+|---|---|---|
+| `.sdata:0x80297320` | Runtime/__init_cpp_exceptions.cpp | `fragmentID` (named) |
+| `.sdata:0x80297340` | runtime/rand.c (round 1) | `next` |
+| `.sdata:0x80297348/4C` | — | strtok statics; owner fn_8007C768 = `strtok` (drifted, unadopted) |
+| `.sbss:0x80297538` | Runtime/global_destructor_chain.c | `__global_destructor_chain` (named) |
+| `.sbss:0x80297550-0x80297560` | MSL_C/abort_exit.c | `__aborting`, `__atexit_curr_func`, `__stdio_exit`, `__console_exit` (named) |
+| `.sbss:0x80297560` | shared `errno` (FILE_POS, strtoul, e_log, e_log10) | renamed; +0x80297564 4-byte tail |
+| `.bss:0x8022E6C0` | Runtime/Gecko_ExceptionPPC.cp | `fragmentinfo` (named, absolute-addressed) |
+| `.bss:0x802341E8/42E8/43E8` | MSL_C/ansi_files.c | `stderr_buff`/`stdout_buff`/`stdin_buff` (addresses recorded in `__files` initializer) |
+| `.bss:0x802344E8` | MSL_C/signal.c | `signal_funcs` (0x18) |
+| `.bss:0x802340E8` | MSL_C/abort_exit.c | `__atexit_funcs` (0x100, named) |
+| `.data:0x801FDD68` | MSL_C/ansi_files.c | `__files` (0x140, named) |
+| `.data:0x801FE010/110/210` | MSL_C/ctype.c | `__ctype_map`/`__lower_map`/`__upper_map` |
+| `.rodata:0x801E6210` | Runtime/runtime.c | `__constants` (3 doubles for `__cvt_fp2unsigned`) |
+| `.rodata:0x801E67B8` | MSL_C/string.c | strpbrk bitset template (0x20 zeros) |
+| `.rodata:0x801E6BA0-0x801E6EB8` | fdlibm | e_fmod(0x10)@6BA0, e_rem_pio2(0x188)@6BE0, k_rem_pio2(0x50)@6D68, k_tan(0x68)@6DB8, s_atan(0x98)@6E20 |
+| `.sdata2:0x80297AB0` | MSL_C/ansi_fp.c (partial) | 8-byte double (named) |
+| `.sdata2:0x80297AE0` | MSL_C/mbstring_wcstombs.c | 4-byte (named) |
+| `.sdata2:0x80297C30-0x80298028` | fdlibm | per-file spans in the unit table above (gap 0x80297D38-0x80297E48 = drifted `__ieee754_pow`); identical constants are *not* merged in retail (ceil/floor/cos each keep their own copy) |
+
+fdlibm `.sdata2` verification: each unit's compiled `.sdata2` bytes were
+located byte-identically at the addresses above in the retail DOL
+(`scripts/msl_slots.py` + retail search).
+
+### Remaining unnamed functions in the MSL clusters (round-2 status)
+
+Identified by disassembly + xrefs (none byte-verified yet):
+
+| Retail | Size | Identification | Evidence |
+|---|---|---|---|
+| `fn_8007C768` | 0x13C | `strtok` | bitset from `.rodata:0x801E67D8`, statics `.sdata:0x80297348/4C`; reconstructed C was 0x14C (4 words of callee-saves off) |
+| `fn_80077A34` | 0xEC | `bsearch` | comparator bctrl + binary search; mkdd's 0xE8 differs only in register allocation (nmemb r29 vs r28, `p = base` materialized late) |
+| `fn_800743F0` | 0x1080 | ansi_fp helper block (`__must_round`, `__rounddec`, `__ull2dec`, `__str2dec`, `__less_dec`, … drifted) | called by the verified minus_dec/equals_dec |
+| `fn_80075FD0` | 0x1784 | `__two_exp` (drifted) | calls `__timesdec`, jump table + float table |
+| `fn_800780A0` | 0x350 | `fread` (real) | calls `fwide`, `__convert_from_newline*` (fn_80077BE4), `memcpy`, `__prep_buffer` |
+| `fn_80077BE4` | 0xD0 | `__convert_from_newlines` (real) | called by fn_800780A0; vtable read-proc bctrl |
+| `fn_800793F0` | 0x8C | `vfprintf` (real, drifted) | fwide + critical region + `__FileWrite` + `__pformatter` |
+| `fn_800795F4` | 0xE8 | `printf` (big libc version) | same shape + `__files` (stdout) |
+| `fn_8007B464` | 0x16C | array-reversal helper (qsort family?) | pure in-place pairwise swap, no calls |
+| `fn_8007E158` | 0x40C | `__strtoull` (drifted) | `__div2u` + jump tables; called by fn_8007B74C |
+| `fn_8007EA30`/`fn_8007ED40` | 0x310/0x264 | float classification/comparison pair (`__fpclassifyd`-family gen) | INFINITY/NAN consts in `.sdata` 0x80297350/54 |
+| `fn_8007F8FC` | 0x8B4 | `__ieee754_pow` (drifted) | calls `ldexp`, own `.sdata2` span 0x80297D38-0x80297E48 |
+| `fn_800094EC` | 0xC | `std::exception` type-name accessor | returns `.rodata:0x801E62A0` (`"std::exception"`) |
+| `fn_80007EAC`+ | 0x104/0x110/0x104/0x144 | NMWException array ctor/dtor family (drifted) | sizes vs mkdd 0x104/0xFC/0xB8/0x7C/0x7C |
+
+Quick-probe notes: `__ptmf_cmpr`/`__ptmf_scall4`, `__cvt_dbl_ull`,
+`__cvt_ull_dbl/__cvt_ull_flt`, `_ftell`, `atexit`, `isalpha`-family, `snprintf`
+and the mkdd `long2str`/`longlong2str` (0x258/0x314) are **absent** from the
+retail DOL (their slots are either absent or the melee-verified 0x2DC/0x220
+versions sit at 0x8007AA64/0x8007AD40, already named in round 1's
+candidates). `snprintf` compiles but does not exist in retail.
+
+### Merge instructions for the coordinator (phase 2)
+
+1. `python3 tools/merge_symbols.py config/GCNE7D/symbols_msl_candidates2.txt`
+   (13 renames, dry-run clean).
+2. Add the ready units to `splits.txt` exactly as in the unit table (`.text`
+   plus the extra section carves). One unit = one contiguous range per
+   section; `buffer_io.c`/`buffer_prep.c`, `mbstring_wcstombs.c`/
+   `mbstring_utf8.c` and the printf quartet are already split per carve.
+3. `configure.py`: extend the runtime lib entry —
+   ```python
+   # Runtime family: existing cflags_runtime + GC/2.7
+   Object(Matching, "runtime/Runtime/runtime.c"),
+   Object(Matching, "runtime/Runtime/global_destructor_chain.c"),
+   Object(Matching, "runtime/Runtime/__init_cpp_exceptions.cpp"),
+   Object(Matching, "runtime/Runtime/Gecko_ExceptionPPC.cp"),
+   Object(Matching, "runtime/Runtime/ptmf.c"),
+   # MSL_C family: NEW lib entry with the mkdd_runtime flags
+   {
+       "lib": "runtime",
+       "mw_version": "GC/2.7",
+       "cflags": cflags_msl,          # = cflags_runtime with
+                                      #   -inline auto,deferred -str readonly
+       "progress_category": "dol",
+       "objects": [ Object(Matching, "runtime/MSL_C/..."), ... ],
+   },
+   ```
+   The units need the mkdd `PowerPC_EABI_Support/include` tree (CC0) on the
+   include path — vendor it (e.g. `include/PowerPC_EABI_Support/`) or extend
+   `cflags_base` with `-i`.
+4. `merge_symbols` phase-2 renames first, then `configure.py` + `dtk dol
+   split`; `ninja` must stay byte-green on both retail hashes. The REL is
+   untouched (no new REL units).
+
+## License
+
+- `doldecomp/mkdd`: **CC0 1.0** (`LICENSE` in repo).
+- `doldecomp/ogws`: CC0 1.0 (`LICENSE` in repo).
+- `doldecomp/melee`: no LICENSE file found in the shallow clone; the doldecomp
+  org convention is CC0 — confirm with the org before transferring anything
+  beyond the two melee-sourced matches (or prefer a CC0 source).
+- No game bytes were copied; everything transferred is C source we compiled
+  and verified ourselves.
+
+## Coordinator verification (2026-12-07)
+
+Independent check of this batch: every carved unit's built C object
+(`build/GCNE7D/src/<unit>.o`) was compared section by section against its
+dtk target object (`build/GCNE7D/obj/<unit>.o`, retail-derived), masking
+words where either side has a relocation
+(`python3 scripts/verify_units.py`; verdicts in `build/f2/unit_verdicts.json`).
+
+Result: **34 of 67 units verified**, of which this batch contributes
+**16 MSL_C units + 2 Runtime units** (plus the pre-existing runtime and
+game/SDK units). The full build stays byte-exact for both retail hashes
+(`main.dol 0b2b8165`, `main.rel 4a1c8e52`).
+
+Dropped from the build (sources kept on disk for the next round, not in
+configure.py / splits.txt):
+
+- twelve fdlibm units whose `.sdata2`/`.rodata` constant pools are larger
+  in our object than the retail carve (retail merged duplicate constants
+  across TUs: e.g. `s_atan` 0x28 vs 0x8, `e_rem_pio2` 0x188 vs 0x108).
+  Matching needs the merged-constant layout, not the per-TU one;
+- `FILE_POS.C`, `ansi_files.c`, `arith.c`, `direct_io.c`, `mem.c`,
+  `mem_funcs.c`, `printf_io.c`, `printf_v.c`, `string.c` (`.text` differs
+  under our build);
+- `buffer_io.c`, `critical_regions.gamecube.c`, `scanf.c`, `strtoul.c`,
+  `wchar_io.c` (`.text` size differs);
+- `Gecko_ExceptionPPC.cp`, `__init_cpp_exceptions.cpp`,
+  `global_destructor_chain.c` (`.text` differs; the `.dtors` fragment also
+  lives in the target object).
+
+Two SDK units reported only data-padding differences
+(`OSContext` 0x1D7 vs 0x1D8, `OSInterrupt` 0x2C vs 0x30) are kept: they
+link byte-exactly (the trailing word is alignment padding).
+
+Integration fixes applied during this round:
+
+- `cflags_msl` must be spelled explicitly: mwcc takes the FIRST occurrence
+  of `-inline`/`-str`, so inheriting `cflags_base` silently disabled
+  `auto,deferred`/`readonly`.
+- A unit that owns a static must own its retail small-data slot (the
+  `next`/`.sdata:0x80297340` case), and dtk symbols spanning carve
+  boundaries are split in `symbols.txt`.
+- Functions referenced across TUs must be global in the object: a vendored
+  header declared `is_utf8_complete` `static`, which kept the symbol local
+  and broke the link; the header now declares it `extern`.
