@@ -90,7 +90,6 @@ imports y 79.853 registros de relocación.
   pendiente tras la ronda F3 de symbolization.
 
 ## Símbolos (F3, 2026-12-07)
-
 - F3 sweep 2 en `main` (`3e40123`): **401 renames DOL** — 356
   `<Class>_getMetaObject` (string de clase + `bl fn_80057240`, 0x124 B),
   24 libpng 1.2.x, 4 zlib 1.1.3, 3 SDK DVD, 11 CRI CVFS/SFX,
@@ -109,9 +108,20 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-F4: expandir objetos C matching con `mw_version GC/2.7` (la familia del
-compilador quedó cerrada a {2.5, 2.6, 2.7}, ver `docs/TOOLCHAIN.md` ronda 5;
-los objetos engine usan `-sdata 0 -sdata2 0` y algunos ficheros requieren
-`-fp_contract off`). F3: re-atribuir los 3 `fn_1_*` del REL (candidatos a
-ctor) y fusionar los candidatos PS2 de `docs/PS2_TRANSFER.md`. Progreso:
-1/1286 unidades (`src/runtime/__mem.c`).
+**Progreso: 3/1291 unidades, 552 B code matcheados, 6/22049 funciones**
+(ambos hashes retail verdes, `ninja changes` limpio).
+
+- Transferencia MSL (`5af9484`): 112 funciones byte-idénticas vs
+  `doldecomp/mkdd` (CC0, GC/2.7 + runtime flags propias de CNK). 68 renames
+  aplicados + 2 unidades C nuevas (`__va_arg.c`, `rand.c` — esta posee su
+  slot `.sdata` de `next`). Extender en orden del doc: runtime.c →
+  string/arith/mem → fdlibm → printf/scanf/ansi_fp (con deriva de versión).
+- Compilador F2: cerrado a {2.5, 2.6, 2.7} con GC/2.7 como representante.
+  `#pragma fp_contract off` a nivel de fuente para las funciones de
+  matrices; discriminador 2.5-vs-2.6 disponible si aparece una unidad con
+  bitfields mixtos (ver `docs/MWEPPC_NOTES.md`).
+- Transferencia SDK (en revisión): comparación contra `dolsdk2001/2004` en
+  vuelo; fusión vía `tools/merge_symbols.py`.
+- Pendientes: 12 copias estáticas MSL duplicadas (`memset`/`fwrite`/`printf`)
+  con `scope:local`; re-atribuir los 3 `fn_1_*` del REL (candidatos a ctor);
+  common BSS del REL antes de escribir unidades C de juego.
