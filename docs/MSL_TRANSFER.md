@@ -511,10 +511,15 @@ Example `s_atan` (target `.sdata2` = 0x8, ours = 0x28):
 | 1.5 | 0x80297FB0 | another TU |
 | -1.0 | 0x80297AC0 | another TU |
 
-To match, each fdlibm TU must define only the constants inside its own
-carve and reference the rest as extern bound to the merged address
-(symbols in `symbols.txt`). This is a cross-TU refactor of ~19 files and
-was not attempted yet. `.rodata` for s_atan already matches (0x98).
+Mechanism proven on `s_atan`: retail SDA21 references decode to
+0x80297F98=1e300, 0x80297FA0=1.0, 0x80297FA8=2.0, 0x80297FB0=1.5,
+0x80297FB8=-1.0 (r2 = .sdata2+0x8000). Declaring the four shared constants
+`extern const double lbl_80297Fxx;` (they are defined by the asm objects
+that own those slots) and keeping only `huge = 1e300` local makes
+`.sdata2` (8 B) and `.rodata` (0x98) match the target exactly. Remaining:
+11 words of FP register allocation in `.text` (e.g. `lfd f2` vs `f3`,
+`fmuls` operand order) - a permuter round on that source shape should
+close it. Apply the same pattern to the other Math units afterwards.
 
 ### Game round 2 candidate: fn_1_A33CC (REL .text:0xA33CC, 0x7C)
 
