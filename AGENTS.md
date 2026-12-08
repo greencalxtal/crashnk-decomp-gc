@@ -53,6 +53,13 @@ then rerun `python3 configure.py`.
 - `asm/pad_sections.s`: section-index padding for the REL (see below)
 - `orig/GCNE7D/files.txt`: full file table of the image
 
+## Instruction files
+
+- `AGENTS.md` is the single source of truth for repo guidance. Do not add a
+  root `CLAUDE.md`: Claude Code 2.1+ reads `AGENTS.md` when `CLAUDE.md` is absent.
+- If a tool requires `CLAUDE.md`, make it a one-line `@AGENTS.md` import, never a copy.
+- `docs/harness/` is an archive of the retired workflow; it is not active guidance.
+
 ## Repo-specific notes
 
 - **Never commit game bytes.** `orig/`, `build/`, `*.dol`, `*.rel`, `*.iso`,
