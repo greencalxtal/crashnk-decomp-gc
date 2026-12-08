@@ -1,6 +1,9 @@
 // Runtime/__init_cpp_exceptions.cpp: Metrowerks MSL/runtime unit transferred from
 // doldecomp/mkdd libs/PowerPC_EABI_Support (CC0 1.0).
-// retail 0x80007E30-0x80007EAC (GetR2, __fini_cpp_exceptions, __init_cpp_exceptions), byte-identical as-is.
+// retail 0x80007E38-0x80007EAC (__fini_cpp_exceptions, __init_cpp_exceptions),
+// plus .ctors 0x801E6120 and .dtors 0x801E6180-0x801E6188. Functions are listed
+// last-to-first (-inline auto,deferred reverses them). GetR2 (0x80007E30) is a
+// hand-written register move with no C form, so it stays outside this unit.
 
 #include "types.h"
 #include "PowerPC_EABI_Support/Runtime/NMWException.h"
@@ -9,7 +12,7 @@
 
 static int fragmentID = -2;
 
-extern char *GetR2() ;
+extern char* GetR2();
 
 void __init_cpp_exceptions()
 {
@@ -19,21 +22,12 @@ void __init_cpp_exceptions()
 	}
 }
 
-// clang-format on
 void __fini_cpp_exceptions()
 {
 	if ((s32)fragmentID != -2) {
 		__unregister_fragment(fragmentID);
 		fragmentID = -2;
 	}
-}
-
-// clang-format off
-asm char* GetR2() 
-{ 
-	nofralloc 
-	mr r3, r2 
-	blr 
 }
 
 __declspec(section ".ctors") extern void* const __init_cpp_exceptions_reference  = __init_cpp_exceptions;

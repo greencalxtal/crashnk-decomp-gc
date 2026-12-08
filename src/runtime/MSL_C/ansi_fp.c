@@ -1,12 +1,18 @@
 // ansi_fp.c: Metrowerks MSL/runtime unit transferred from
 // doldecomp/mkdd libs/PowerPC_EABI_Support (CC0 1.0).
-// PARTIAL: __num2dec/__num2dec_internal/__minus_dec/__equals_dec (0x80075470-0x80075FD0) and __timesdec (0x80077754) are byte-identical, but the helper functions inlined into them have no retail slots; the unit is not adoptable until the drifted helpers (fn_800743F0 region) and __two_exp (fn_80075FD0) are resolved.
+// retail 0x800743F0-0x800779CC (__dec2num, __num2dec, __num2dec_internal,
+// __minus_dec, __equals_dec, __two_exp, __timesdec). Definitions are listed
+// last-to-first (-inline auto,deferred reverses them). The helpers marked
+// `inline` have no standalone copy in retail. String pooling comes from the
+// pragma below, so the unit builds with the stock MSL_C flags.
 
 #include "PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_fp.h"
 #include "ctype.h"
 #include "limits.h"
 
-static int __count_trailing_zerol(unsigned long x)
+#pragma pool_strings on
+
+static inline int __count_trailing_zerol(unsigned long x)
 {
 	int result           = 0;
 	int bits_not_checked = sizeof(unsigned long) * CHAR_BIT;
@@ -35,7 +41,7 @@ static int __count_trailing_zerol(unsigned long x)
 	return result;
 }
 
-static int __count_trailing_zero(double x)
+static inline int __count_trailing_zero(double x)
 {
 	unsigned long* l = (unsigned long*)&x;
 
@@ -46,7 +52,7 @@ static int __count_trailing_zero(double x)
 	return (int)(sizeof(unsigned long) * CHAR_BIT + __count_trailing_zerol(l[0] | 0x00100000));
 }
 
-static int __must_round(const decimal* d, int digits)
+static inline int __must_round(const decimal* d, int digits)
 {
 	u8 const* i = d->sig.text + digits;
 
@@ -75,7 +81,7 @@ static int __must_round(const decimal* d, int digits)
 	return -1;
 }
 
-static void __dorounddecup(decimal* d, int digits)
+static inline void __dorounddecup(decimal* d, int digits)
 {
 	u8* b = d->sig.text;
 	u8* i = b + digits - 1;
@@ -94,7 +100,7 @@ static void __dorounddecup(decimal* d, int digits)
 	}
 }
 
-static void __rounddec(decimal* d, int digits)
+static inline void __rounddec(decimal* d, int digits)
 {
 	int unkBool;
 	if (digits <= 0 || digits >= d->sig.length)
@@ -110,7 +116,7 @@ static void __rounddec(decimal* d, int digits)
 	
 }
 
-void __ull2dec(decimal* result, u64 val)
+inline void __ull2dec(decimal* result, u64 val)
 {
 	result->sign = 0;
 
@@ -213,7 +219,7 @@ void __timesdec(decimal* result, const decimal* x, const decimal* y)
 	}
 }
 
-void __str2dec(decimal* d, const char* s, short exp)
+inline void __str2dec(decimal* d, const char* s, short exp)
 {
 	int i;
 
@@ -247,6 +253,92 @@ void __str2dec(decimal* d, const char* s, short exp)
 	}
 }
 
+
+void __two_exp(decimal* result, long exp)
+{
+	switch (exp) {
+	case -64:
+		__str2dec(result, "542101086242752217003726400434970855712890625", -20);
+		return;
+	case -53:
+		__str2dec(result, "11102230246251565404236316680908203125", -16);
+		return;
+	case -32:
+		__str2dec(result, "23283064365386962890625", -10);
+		return;
+	case -16:
+		__str2dec(result, "152587890625", -5);
+		return;
+	case -8:
+		__str2dec(result, "390625", -3);
+		return;
+	case -7:
+		__str2dec(result, "78125", -3);
+		return;
+	case -6:
+		__str2dec(result, "15625", -2);
+		return;
+	case -5:
+		__str2dec(result, "3125", -2);
+		return;
+	case -4:
+		__str2dec(result, "625", -2);
+		return;
+	case -3:
+		__str2dec(result, "125", -1);
+		return;
+	case -2:
+		__str2dec(result, "25", -1);
+		return;
+	case -1:
+		__str2dec(result, "5", -1);
+		return;
+	case 0:
+		__str2dec(result, "1", 0);
+		return;
+	case 1:
+		__str2dec(result, "2", 0);
+		return;
+	case 2:
+		__str2dec(result, "4", 0);
+		return;
+	case 3:
+		__str2dec(result, "8", 0);
+		return;
+	case 4:
+		__str2dec(result, "16", 1);
+		return;
+	case 5:
+		__str2dec(result, "32", 1);
+		return;
+	case 6:
+		__str2dec(result, "64", 1);
+		return;
+	case 7:
+		__str2dec(result, "128", 2);
+		return;
+	case 8:
+		__str2dec(result, "256", 2);
+		return;
+	}
+
+	{
+		decimal x2, temp;
+
+		__two_exp(&x2, exp / 2);
+		__timesdec(result, &x2, &x2);
+
+		if (exp & 1) {
+			temp = *result;
+			if (exp > 0) {
+				__str2dec(&x2, "2", 0);
+			} else {
+				__str2dec(&x2, "5", -1);
+			}
+			__timesdec(result, &temp, &x2);
+		}
+	}
+}
 
 BOOL __equals_dec(const decimal* x, const decimal* y)
 {
@@ -294,7 +386,7 @@ BOOL __equals_dec(const decimal* x, const decimal* y)
 	return FALSE;
 }
 
-BOOL __less_dec(const decimal* x, const decimal* y)
+inline BOOL __less_dec(const decimal* x, const decimal* y)
 {
 	if (x->sig.text[0] == 0) {
 		if (y->sig.text[0] != 0)
@@ -534,10 +626,10 @@ double __dec2num(const decimal* d)
 			for (i = 1; i < e; ++i) {
 				unsigned char c = d->sig.text[i];
 
-				if (isdigit(c)) {
+				if (_isdigit(c)) {
 					c -= '0';
 				} else {
-					c = (unsigned char)(tolower(c) - 'a' + 10);
+					c = (unsigned char)(_tolower(c) - 'a' + 10);
 				}
 
 				if (c != 0) {

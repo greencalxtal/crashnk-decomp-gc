@@ -58,7 +58,7 @@ def get_retail(module: str, addr: int):
     # named blobs (address not in filename): match by symbol address from
     # symbols.txt
     rsyms = {(a): (n, s, sec) for a, s, sec, n in mt.load_symbols(
-        ROOT / ("config/GCNE7D/" + ("symbols_rel.txt" if module == "rel"
+        mt.ROOT / ("config/GCNE7D/" + ("symbols_rel.txt" if module == "rel"
                                      else "symbols.txt")))}
     want = rsyms.get(addr)
     if want is None:

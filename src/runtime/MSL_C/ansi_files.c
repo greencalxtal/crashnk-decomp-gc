@@ -1,8 +1,9 @@
 // ansi_files.c: Metrowerks MSL C library unit transferred from doldecomp/mkdd
 // libs/PowerPC_EABI_Support (CC0 1.0).
-// retail 0x800742D8-0x800743F0 + __files (.data:0x801FDD68) + the three 0x100-byte std buffers (.bss:0x802341E8/42E8/43E8).
+// retail 0x8007424C-0x800743F0 + __files (.data:0x801FDD68) + the three 0x100-byte std buffers (.bss:0x802341E8/42E8/43E8).
 // -inline auto,deferred emits functions in REVERSE definition order: the
-// source lists them last-to-first (__close_all, __flush_all).
+// source lists them last-to-first (__close_all, __flush_all,
+// __flush_line_buffered_output_files).
 
 #include "types.h"
 #include "PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_files.h"
@@ -157,4 +158,21 @@ u32 __flush_all()
 		__stream = __stream->mNextFile;
 	};
 	return retval;
+}
+
+int __flush_line_buffered_output_files(void)
+{
+	int result = 0;
+	FILE* file = &__files[0];
+
+	while (file) {
+		if (file->mMode.file_kind != __closed_file
+		    && (file->mMode.buffer_mode & 1)
+		    && file->mState.io_state == 1) {
+			if (fflush(file))
+				result = -1;
+		}
+		file = file->mNextFile;
+	}
+	return result;
 }

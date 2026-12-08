@@ -1,6 +1,8 @@
 // Runtime/Gecko_ExceptionPPC.cp: Metrowerks MSL/runtime unit transferred from
 // doldecomp/mkdd libs/PowerPC_EABI_Support (CC0 1.0).
-// retail 0x80009484-0x800094EC, byte-identical as-is.
+// retail 0x80009484-0x800094EC (__unregister_fragment, __register_fragment),
+// .bss 0x8022E6C0. fragmentinfo is not static here: retail fn_80009280, which
+// is not part of this carve yet, also reads it.
 
 #include "PowerPC_EABI_Support/Runtime/Gecko_ExceptionPPC.h"
 #include "PowerPC_EABI_Support/Runtime/MWCPlusPlusLib.h"
@@ -15,7 +17,7 @@ typedef struct ProcessInfo
 } ProcessInfo;
 
 #define MAXFRAGMENTS 1
-static ProcessInfo fragmentinfo[MAXFRAGMENTS];
+ProcessInfo fragmentinfo[MAXFRAGMENTS];
 
 typedef void (*DeleteFunc)(void*);
 

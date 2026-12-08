@@ -1,12 +1,35 @@
 // file_io.c: Metrowerks MSL C library unit transferred from doldecomp/mkdd
 // libs/PowerPC_EABI_Support (CC0 1.0).
-// retail 0x8007846C (fflush); retail fclose is bigger than mkdd's (0x1BC vs 0xC0, version drift).
+// retail 0x8007846C-0x80078760 (fflush, fclose). Functions are listed
+// last-to-first: -inline auto,deferred emits them in reverse order. fclose is
+// 0x1BC in retail because fflush is inlined into it.
 
 #include "types.h"
 #include "string.h"
 #include "PowerPC_EABI_Support/MSL_C/MSL_Common/ansi_files.h"
 
-int fclose_8007846C(FILE* file)
+int fclose(FILE* file)
+{
+	int flush_result, close_result;
+
+	if (file == nullptr)
+		return (-1);
+	if (file->mMode.file_kind == __closed_file)
+		return (0);
+
+	flush_result = fflush(file);
+
+	close_result = (*file->closeFunc)(file->mHandle);
+
+	file->mMode.file_kind = __closed_file;
+	file->mHandle         = 0;
+
+	if (file->mState.free_buffer)
+		free(file->mBuffer);
+	return ((flush_result || close_result) ? -1 : 0);
+}
+
+int fflush(FILE* file)
 {
 	u32 pos;
 

@@ -1,6 +1,9 @@
 // Runtime/global_destructor_chain.c: Metrowerks MSL/runtime unit transferred from
 // doldecomp/mkdd libs/PowerPC_EABI_Support (CC0 1.0).
-// retail 0x80006AE0-0x80006B40; __register_atexit removed (absent from the retail image).
+// retail 0x80006AE0-0x80006B40 (__destroy_global_chain,
+// __register_global_object), .sbss 0x80297538, .dtors 0x801E6188 (its own
+// __destroy_global_chain_reference, the third .dtors word). __register_atexit is absent from
+// the retail image. Build with the MSL_C flags (-inline auto,deferred).
 
 #include "PowerPC_EABI_Support/Runtime/global_destructor_chain.h"
 #include "PowerPC_EABI_Support/Runtime/MWCPlusPlusLib.h"
@@ -28,5 +31,4 @@ void __destroy_global_chain(void)
 	}
 }
 
-// unused
-
+__declspec(section ".dtors") static void *const __destroy_global_chain_reference = __destroy_global_chain;
