@@ -480,6 +480,8 @@ config.libs = [
             Object(Matching, "sdk/ax/AXSPB.c"),
             Object(Matching, "sdk/os/OSError.c"),
             Object(Matching, "sdk/card/CARDBios.c"),
+            Object(Matching, "sdk/ar/ar.c"),
+            Object(Matching, "sdk/exi/EXIBios.c"),
             Object(Matching, "sdk/card/CARDUnlock.c"),
             Object(Matching, "sdk/card/CARDCheck.c"),
             Object(Matching, "sdk/card/CARDMount.c"),

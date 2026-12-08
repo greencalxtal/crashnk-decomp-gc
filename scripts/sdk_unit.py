@@ -103,7 +103,7 @@ def load_retail_text():
             m = json.load(f)
         with open(cache, "rb") as f:
             data = f.read()
-        return m["base"], data, m["mask"]
+        return m["base"], data, bytes.fromhex(m["mask"])
     import glob
     blobs = []
     for path in glob.glob(os.path.join(ROOT, "build/GCNE7D/obj/auto_*_text.o")) + \
