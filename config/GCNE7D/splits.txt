@@ -158,6 +158,13 @@ sdk/dsp/dsp_task.c:
 	.data       start:0x8022BEB8 end:0x8022BFF8
 	.sbss       start:0x80297948 end:0x80297960
 
+sdk/card/CARDBios.c:
+	.text       start:0x80185698 end:0x80186904
+	.data       start:0x8022BFF8 end:0x8022C050
+	.bss        start:0x8025E1B0 end:0x8025E3F0
+	.sdata      start:0x80297488 end:0x8029748C
+	.sbss       start:0x80297960 end:0x80297968
+
 sdk/card/CARDUnlock.c:
 	.text       start:0x80186904 end:0x80187B64
 	.data       start:0x8022C060 end:0x8022C1C0

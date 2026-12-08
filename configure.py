@@ -461,6 +461,7 @@ config.libs = [
         "progress_category": "dol",
         "objects": [
             Object(Matching, "sdk/si/SIBios.c"),
+            Object(Matching, "sdk/card/CARDBios.c"),
             Object(Matching, "sdk/card/CARDUnlock.c"),
             Object(Matching, "sdk/card/CARDCheck.c"),
             Object(Matching, "sdk/card/CARDMount.c"),
