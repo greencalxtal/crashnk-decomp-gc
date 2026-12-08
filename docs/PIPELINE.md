@@ -65,3 +65,19 @@ with a DOL symbol it imports - this broke the REL link once).
    `tools/perm_rank.py`).
 4. When it prints `MATCH`, keep the carve, rebuild fully
    (`ninja`) and confirm both retail hashes, then commit.
+
+## `scripts/mwcc_rel_sweep.py`
+
+REL twin of `mwcc_sweep.py` (promoted from the game-round scratch): compiles a
+source and scores it word-by-word against retail REL `.text` (file offset
+0xFC + address), masking relocations per section.
+
+```sh
+python3 scripts/mwcc_rel_sweep.py --source src/rel/evt_apply_setters_a6328.cpp \
+    --offset 0xA6328 --size 0x20 \
+    --flags "-O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off \
+             -fp_contract on -str reuse -enum int -proc gekko -nodefaults \
+             -align powerpc -sdata 0 -sdata2 0 -c -lang c++"
+```
+
+Note the game-code flags: `-O4` (no `,p`) and `-lang c++`.
