@@ -349,3 +349,18 @@ unmasked words now).
   family (`fn_800D23C4` et al.) additionally needs `-fp_contract off`,
   implying per-file flag variation inside the engine.
 
+## Round 6 (2026-12-08): first engine unit, flags confirmed
+
+`src/ig/igArenaMemoryPool.cpp` matches all 86 words of `getMemorySize` and
+links byte-exactly with `GC/2.7` and `cflags_engine` (`-O4,p -inline auto`,
+`-sdata 0 -sdata2 0`). Engine `.text` 0x800094EC..0x800740C0 never uses r13.
+
+It supersedes the round-3 seed, which had two wrong constants (the head
+sentinel is `0xAAAAAAAF`) and blamed the remaining words on register
+allocation. What closed it:
+
+- the block-size logic is an inline helper used by both paths;
+- the long-header test reads the block header's `bit` (`block->bit == 1`),
+  which keeps `addi r3,r31,-4` ahead of the `lbz`;
+- the method is `const`: the member load then moves above the r31 save;
+- the report function is variadic (`crclr 4*cr1+eq`).

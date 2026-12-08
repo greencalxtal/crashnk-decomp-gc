@@ -26,9 +26,8 @@ improvement), write what was tried under the item, commit and stop.
 
 ### Queue
 
-1. F4.3 first engine unit (`igArena*`)
-2. F5.1 progress report double count
-3. F4.4 next REL translation unit
+1. F5.1 progress report double count
+2. F4.4 next REL translation unit
 
 ---
 
@@ -81,7 +80,7 @@ with names, structs and formats, not with matching.
 | Game (REL) | `GC/2.7`, C++, `-O4` without `,p`, `-sdata 0 -sdata2 0` |
 | SDK | `GC/1.2.5n` (`cflags_sdk`) |
 | MSL/Runtime | `cflags_msl`; `-inline auto,deferred` emits functions in reverse order |
-| Engine (DOL) | family {2.5, 2.6, 2.7}; flags not yet confirmed by a whole unit |
+| Engine (DOL) | `GC/2.7` (family {2.5, 2.6, 2.7}), C++, `cflags_engine`: `-O4,p -sdata 0 -sdata2 0` |
 
 - Linkers: DOL `mwld GC/1.3.2`, REL `mwld GC/2.7`.
 - The success criterion is the module hash, not only `.text`.
@@ -161,11 +160,8 @@ not `s32`).
 
 #### Engine (DOL, `.text` 0x800094EC onwards)
 
-- [ ] **F4.3 First engine unit.** Start from
-  `tools/seeds/igArena_getMemorySize.c` (26/86 words) and
-  `include/ig/ig_arena.h`; if it stays stuck, pick another small `ig*`
-  function. This also confirms the engine flags.
-  Done when: one engine unit is wired and its flags are in `configure.py`.
+- [x] F4.3 First engine unit: `src/ig/igArenaMemoryPool.cpp`
+  (`getMemorySize`; `cflags_engine`)
 - [ ] F4.5 `igMemory*` units
 - [ ] F4.6 `igObject*` units
 - [ ] F4.7 `igMeta*` units

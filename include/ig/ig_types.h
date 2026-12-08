@@ -99,14 +99,14 @@ IG_STATIC_ASSERT(sizeof(igU64) == 8, igu64);
 IG_STATIC_ASSERT(sizeof(igF32) == 4, igf32);
 IG_STATIC_ASSERT(sizeof(igF64) == 8, igf64);
 
-_Static_assert(sizeof(igVec2f)     == 8,  "igVec2f serialized size");
+IG_STATIC_ASSERT(sizeof(igVec2f)     == 8,  igvec2f_serialized_size);
 IG_STATIC_ASSERT(sizeof(igVec3f)     == 12, igvec3f_serialized_size);
 IG_STATIC_ASSERT(sizeof(igVec4f)     == 16, igvec4f_serialized_size);
-_Static_assert(sizeof(igVec4uc)    == 4,  "igVec4uc serialized size");
+IG_STATIC_ASSERT(sizeof(igVec4uc)    == 4,  igvec4uc_serialized_size);
 IG_STATIC_ASSERT(sizeof(igMatrix44f) == 64, igmatrix44f_serialized_size);
 
-_Static_assert(IG_OFFSETOF(igVec3f, y) == 4,  "igVec3f.y");
-_Static_assert(IG_OFFSETOF(igVec3f, z) == 8,  "igVec3f.z");
+IG_STATIC_ASSERT(IG_OFFSETOF(igVec3f, y) == 4,  igvec3f_y);
+IG_STATIC_ASSERT(IG_OFFSETOF(igVec3f, z) == 8,  igvec3f_z);
 IG_STATIC_ASSERT(IG_OFFSETOF(igVec4f, w) == 12, igvec4f_w);
 
 #endif /* IG_TYPES_H */

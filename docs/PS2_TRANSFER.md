@@ -95,7 +95,7 @@ New headers under `include/ig/`. Every definition carries an origin tag:
 | `include/ig/ig_meta.h` | serialized `igMetaFieldDef` (12 B), `igMetaObjectDef` (24 B), `igMetaFieldEntry` (6 B); shared meta-field name pool; opaque `igMetaObject`/`igMetaField` | record layout `[PS2]` (byte-verified parser); runtime class layout **not** transferred `[U]` |
 | `include/ig/ig_igb.h` | `igIGBHeader` (48 B), `igIGBSection`, `igIGBShaderSection`, ref/object records, magic/version/ref enums, stream order | `[PS2]` verified across 454 PS2 assets; GCNE7D has `igIGBFile::readFile` and the type-name pool `[GC]`; on-disc GC version/endianness `[U]` |
 | `include/ig/ig_gfc.h` | `igGfcHeader` (24 B), `igGfcRecord` (12 B), `igStblFrameHeader` (5 B), zlib/raw flags, type-A record tag | `[PS2]` verified on PS2 assets; GCNE7D ships the same `assets.gfc`/`assets.gob` and `%s.gfc` strings `[GC]`; GC field values `[U]` |
-| `include/ig/ig_arena.h` | `igArenaBlock` (12 B, bitfields `{pad4:4,size:20,f24:7,bit:1}` + u16 `{extra:12,eflag:4}`), `igArenaFlagByte` (`{f7:7,g1:1}`), debug magic `0x5556AAAF`, size macro, `igArenaPoolView` (+0x6C/+0x70) | `[GC]` verified: matches `tools/seeds/igArena_getMemorySize.c` and the codegen facts in `docs/TOOLCHAIN.md` round 3 |
+| `include/ig/ig_arena.h` | `igArenaBlock` (12 B, bitfields `{pad4:4,size:20,f24:7,bit:1}` + u16 `{extra:12,eflag:4}`), head sentinel `0xAAAAAAAF`, partial `igArenaMemoryPool` (+0x6C/+0x70) | `[GC]` verified: matched by `src/ig/igArenaMemoryPool.cpp` |
 
 Deliberately **not** defined, because no source has evidence:
 `igSceneInfo`, `igIGBFile` class body, `igImageDirectory`, `igMetaObject`
@@ -118,8 +118,7 @@ The headers do not include `dolphin/types.h` (its `s32` is `signed long`,
 compile check is meaningful on the host as well as in a 32-bit target build.
 A small probe (`sizeof`) prints the expected record sizes on both `-m32` and
 `-m64`: `igIGBHeader` 48, `igMetaObjectDef` 24, `igMetaFieldEntry` 6,
-`igGfcHeader` 24, `igGfcRecord` 12, `igStblFrameHeader` 5, `igArenaBlock` 12,
-`igArenaFlagByte` 1.
+`igGfcHeader` 24, `igGfcRecord` 12, `igStblFrameHeader` 5, `igArenaBlock` 12.
 
 ## 4. Candidate symbol names
 

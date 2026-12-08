@@ -328,6 +328,15 @@ cflags_rel = [
     "-sdata2 0",
 ]
 
+# Alchemy engine (DOL): the DOL base flags without small data (no engine code
+# uses r13). Confirmed by ig/igArenaMemoryPool.cpp.
+cflags_engine = [
+    *cflags_base,
+    "-sdata 0",
+    "-sdata2 0",
+    "-Iinclude",
+]
+
 # Dolphin SDK (2003 drop). Objects compiled by Nintendo with the 1.2.5n
 # family, *not* with the game's {2.5,2.6,2.7} compiler: the SDK pre-dates it
 # (see docs/SDK_TRANSFER.md "Phase 2 units"). Include dirs must be spelled
@@ -470,6 +479,15 @@ config.libs = [
             Object(Matching, "runtime/Runtime/Gecko_ExceptionPPC.cp"),
             Object(Matching, "runtime/MSL_C/Math/s_sin.c"),
             Object(Matching, "runtime/MSL_C/Math/s_tan.c"),
+        ],
+    },
+    {
+        "lib": "engine",
+        "mw_version": "GC/2.7",
+        "cflags": cflags_engine,
+        "progress_category": "dol",
+        "objects": [
+            Object(Matching, "ig/igArenaMemoryPool.cpp"),
         ],
     },
     {

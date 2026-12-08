@@ -21,7 +21,7 @@ assert/error message). Origin: `string-xref`.
 |---|---|---|
 | `igArenaMemoryPool::checkHeap` | `.text:0x80012F64` | `igArenaMemoryPool::checkHeap(E69)` |
 | `igArenaMemoryPool::trim` | `.text:0x80014830` | `igArenaMemoryPool::trim(E76)` |
-| `igArenaMemoryPool::getMemorySize` | `.text:0x8001B128` | `igArenaMemoryPool::getMemorySize(E86)` |
+| `getMemorySize__17igArenaMemoryPoolCFPv` | `.text:0x8001B128` | `igArenaMemoryPool::getMemorySize(E86)` |
 | `igIGBFile::readFile` | `.text:0x80043790` | `igIGBFile::readFile(%s)` |
 | `ADXB_DecodeHeader` | `.text:0x80198FA8` | `E03010901 ADXB_DecodeHeader` |
 | `adxstmf_stat_exec` | `.text:0x801A16DC` | `E02110501 adxstmf_stat_exec` |
