@@ -189,9 +189,30 @@ sdk/si/SIBios.c:
 	.sdata      start:0x80297390 end:0x80297394
 	.sbss       start:0x80297598 end:0x802975A4
 
+sdk/ax/AXAux.c:
+	.text       start:0x80178360 end:0x801787F4
+	.bss        start:0x80244680 end:0x80247380
+	.sbss       start:0x802977B0 end:0x802977E8
+
+sdk/ax/AXCL.c:
+	.text       start:0x801787F4 end:0x80178F2C
+	.bss        start:0x80247380 end:0x80247980
+	.sbss       start:0x802977E8 end:0x80297800
+
+sdk/ax/AXSPB.c:
+	.text       start:0x801795EC end:0x80179AB4
+	.bss        start:0x8024C1A0 end:0x8024C1D8
+	.sbss       start:0x80297820 end:0x80297848
+
 sdk/os/OSContext.c:
 	.text       start:0x8017C7DC end:0x8017D04C
 	.data       start:0x8022AC30 end:0x8022AE08
+
+sdk/os/OSError.c:
+	.text       start:0x8017D04C end:0x8017D6F8
+	.data       start:0x8022AE08 end:0x8022B124
+	.bss        start:0x8025D630 end:0x8025D678
+	.sdata      start:0x80297460 end:0x80297468
 
 sdk/os/OSInterrupt.c:
 	.text       start:0x8017E458 end:0x8017ECC4
