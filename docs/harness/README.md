@@ -12,12 +12,14 @@ into this folder:
 
 | archived file | original path |
 |---|---|
-| `RULES.md`, `TASKS.md`, `INBOX.md`, `CLAUDE.md`, `AGENT_LOOP.md` | repo root / `docs/AGENT_LOOP.md` |
+| `RULES.md`, `TASKS.md`, `INBOX.md`, `AGENT_LOOP.md` | repo root / `docs/AGENT_LOOP.md` |
 | `agents/executor.md`, `agents/planner.md` | `.opencode/agents/` |
 | `scripts/board.py`, `scripts/inbox.py`, `scripts/step.sh` | `scripts/` |
 
 Notes:
 
+- The archived `CLAUDE.md` (a pointer to `RULES.md` and `AGENTS.md`) was
+  removed in `14fee66`.
 - `scripts/board.py` manipulates `TASKS.md` in the repository root via relative
   paths; the archived copy is a record, not a runnable tool.
 - `TASKS.md` rows are historical: T1/T2 are done on `main` (byte-exact DOL and
