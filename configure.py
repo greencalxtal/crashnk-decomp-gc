@@ -497,6 +497,7 @@ config.libs = [
         "progress_category": "rel",
         "objects": [
             Object(Matching, "rel/evt_handlers_a.cpp"),
+            Object(Matching, "rel/rel_a33cc.cpp"),
             Object(Matching, "rel/evt_apply_setters_a6328.cpp"),
             Object(Matching, "rel/evt_apply_setters_a66a0.cpp"),
             Object(Matching, "rel/evt_apply_setters_a692c.cpp"),
