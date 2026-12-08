@@ -1,4 +1,6 @@
-// REL unit .text 0xA3E2C..0xA451C (13 functions).
+// REL unit .text 0xA3E2C..0xA451C (13 functions + the TU's static
+// initializer __sinit_rel_a3e2c_cpp at 0xA44EC, from rel/float_statics.h),
+// .ctors 0x278..0x27C, .bss 0x24318..0x24324.
 //
 // An array of timed sequencers loaded from a parsed text source. Each one
 // steps through a list of durations and toggles a set of Groups (see
@@ -12,6 +14,8 @@
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+#include "rel/float_statics.h"
 
 typedef signed long s32;
 typedef unsigned long u32;
@@ -91,7 +95,7 @@ extern "C" void fn_1_A38A4(Group* group, u8 flag);
 extern "C" void fn_1_A40C0(Sequence* self);
 extern "C" void fn_1_A40FC(Sequence* self);
 extern "C" void fn_1_A4164(Sequence* self, Allocator* allocator);
-extern "C" void fn_1_A416C(Sequence* self, Source* src, s32 line);
+extern "C" void fn_1_A416C(Sequence* self, Source* src, int line);
 extern "C" void fn_1_A4358(Sequence* self);
 extern "C" void fn_1_A4374(Sequence* self);
 
@@ -179,17 +183,30 @@ extern "C" void fn_1_A4164(Sequence* self, Allocator* allocator) {
     self->allocator = allocator;
 }
 
-// NOT MATCHING: 21 of 116 words differ, register allocation only (retail:
-// line=r31, first=r30, end=r29; here line=r29, first=r31, end=r30). The
-// cursor array, the "- 1u" and the long long cast are allocation/codegen
-// shaping found by the permuter and by hand; they do not change behaviour.
-extern "C" void fn_1_A416C(Sequence* self, Source* src, s32 line) {
-    s32 first;
+// Reads the group names in columns [first, end) of a line. Auto-inlined into
+// fn_1_A416C. The retail register allocation depends on the shape used here:
+// this helper with its locals declared up front, `int line` (not s32) on
+// fn_1_A416C, and the `index` temporary in its duration loop. The helper's
+// name is a placeholder.
+static inline void LoadGroups(Sequence* self, Source* src, int line, s32 first, s32 end) {
+    s32 i;
     void* manager;
-    s32 end;
-    s32 cursor[2];
-    s32 j;
+    self->groupCount = end - first;
+    self->groups = (Group**)self->allocator->alloc(self->groupCount * sizeof(Group*));
+    manager = lbl_1_bss_23338[0]->unk14;
+    for (i = first; i < end; i++) {
+        char name[64];
+        fn_1_179B38(src, line, i, name, 64);
+        self->groups[i - first] = fn_1_A2378(manager, name);
+    }
+}
+
+// A line holds: loop start, the frame durations, a negative terminator, then
+// group names up to the first column flagged by fn_1_179E94.
+extern "C" void fn_1_A416C(Sequence* self, Source* src, int line) {
     s32 limit;
+    s32 first;
+    s32 end;
     s32 i;
     self->loopStart = fn_1_179780(src, line, 0);
     self->loopStart--;
@@ -202,25 +219,19 @@ extern "C" void fn_1_A416C(Sequence* self, Source* src, s32 line) {
     }
     self->times = (f32*)self->allocator->alloc(self->frameCount * sizeof(f32));
     limit = self->frameCount + 1;
-    for (j = 1; j < limit; j++) {
-        self->times[j - 1u] = fn_1_1798B0(src, line, j);
+    for (i = 1; i < limit; i++) {
+        s32 index = i - 1;
+        self->times[index] = fn_1_1798B0(src, line, i);
     }
     first = limit + 1;
     end = fn_1_179734(src);
-    for (cursor[0] = first; cursor[0] < end; cursor[0]++) {
-        if (fn_1_179E94(src, line, cursor[0])) {
-            end = cursor[0];
+    for (i = first; i < end; i++) {
+        if (fn_1_179E94(src, line, i)) {
+            end = i;
             break;
         }
     }
-    self->groupCount = end - first;
-    self->groups = (Group**)self->allocator->alloc((long long)(self->groupCount * sizeof(Group*)));
-    manager = lbl_1_bss_23338[0]->unk14;
-    for (cursor[1] = first; cursor[1] < end; cursor[1]++) {
-        char name[64];
-        fn_1_179B38(src, line, cursor[1], name, 64);
-        self->groups[cursor[1] - first] = fn_1_A2378(manager, name);
-    }
+    LoadGroups(self, src, line, first, end);
 }
 
 extern "C" void fn_1_A433C(Sequence* self) {

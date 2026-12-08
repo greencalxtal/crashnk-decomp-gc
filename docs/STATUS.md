@@ -152,3 +152,17 @@ are trailing alignment pads that link byte-exactly: OSContext/OSInterrupt
   `force_active` in `config/GCNE7D/config.yml`, or mwld deadstrips it.
 - Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7); juego en C++ con
   `-O4` sin `,p`; SDK con GC/1.2.5n; MSL con `mkdd_runtime` flags.
+
+## REL: fuentes sin conectar (2026-12-08)
+
+Comparación de `.text` contra `main.rel` (compilando cada fuente con las flags
+de `rel_a451c.cpp`, enmascarando relocaciones). No se han verificado las demás
+secciones ni el destino de las relocaciones.
+
+| Fuente | `.text` | Palabras distintas |
+|---|---|---|
+| `rel/rel_a3e2c.cpp` | 0xA3E2C..0xA451C | 0: listo para conectar |
+| `rel/rel_a48a0.cpp` | 0xA48A0..0xA5260 | 73: `fn_1_A4970` (8), `fn_1_A4D38` (60), `fn_1_A4FC0` (5) |
+| `rel/rel_a5260.cpp` | 0xA5260..0xA5B54 | 78: solo `fn_1_A5884` |
+
+Para conectar una unidad: pasos en `docs/GAME_FIRST_UNITS.md` §8.
