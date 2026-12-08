@@ -223,6 +223,13 @@ sdk/si/SIBios.c:
 	.sdata      start:0x80297390 end:0x80297394
 	.sbss       start:0x80297598 end:0x802975A4
 
+sdk/dvd/dvd.c:
+	.text       start:0x8016F1E4 end:0x801718E0
+	.data       start:0x80226220 end:0x802263A0
+	.bss        start:0x802442C0 end:0x80244358
+	.sdata      start:0x802973C8 end:0x802973E0
+	.sbss       start:0x80297640 end:0x80297688
+
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
@@ -258,6 +265,12 @@ sdk/os/OSInterrupt.c:
 	.text       start:0x8017E458 end:0x8017ECC4
 	.data       start:0x8022BC38 end:0x8022BC68
 	.sbss       start:0x802978C8 end:0x802978E0
+
+sdk/os/OSThread.c:
+	.text       start:0x80181428 end:0x8018274C
+	.bss        start:0x8025D6F8 end:0x8025E0F0
+	.sdata      start:0x80297470 end:0x80297478
+	.sbss       start:0x80297918 end:0x80297928
 
 sdk/exi/EXIBios.c:
 	.text       start:0x80182EE4 end:0x80184850
