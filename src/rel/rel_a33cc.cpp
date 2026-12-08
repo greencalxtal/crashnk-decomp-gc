@@ -1,4 +1,6 @@
-// REL unit .text 0xA33CC..0xA3DFC (20 functions).
+// REL unit .text 0xA33CC..0xA3E2C (20 functions + the TU's static
+// initializer __sinit_rel_a33cc_cpp at 0xA3DFC, from rel/float_statics.h),
+// .ctors 0x274..0x278, .bss 0x23F48..0x23F54.
 //
 // A container owning two arrays of polymorphic objects, both filled from a
 // parsed text source through name -> factory tables. All type, member and
@@ -11,6 +13,8 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 // Definition order matters: fn_1_A38D0 is auto-inlined into fn_1_A39D8 but
 // called (not inlined) by fn_1_A38A4, which precedes it.
+
+#include "rel/float_statics.h"
 
 typedef signed long s32;
 typedef unsigned long u32;

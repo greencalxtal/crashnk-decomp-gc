@@ -10,7 +10,14 @@ rel/evt_handlers_a.cpp:
 	.text       start:0x000A25C0 end:0x000A33CC
 
 rel/rel_a33cc.cpp:
-	.text       start:0x000A33CC end:0x000A3DFC
+	.text       start:0x000A33CC end:0x000A3E2C
+	.ctors      start:0x00000274 end:0x00000278
+	.bss        start:0x00023F48 end:0x00023F54
+
+rel/rel_a451c.cpp:
+	.text       start:0x000A451C end:0x000A48A0
+	.ctors      start:0x0000027C end:0x00000280
+	.bss        start:0x00024338 end:0x00024344
 
 rel/evt_apply_setters_a6328.cpp:
 	.text       start:0x000A6328 end:0x000A6348

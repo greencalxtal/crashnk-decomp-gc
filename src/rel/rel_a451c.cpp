@@ -1,4 +1,6 @@
-// REL unit .text 0xA451C..0xA48A0 (9 functions).
+// REL unit .text 0xA451C..0xA48A0 (9 functions + the TU's static
+// initializer __sinit_rel_a451c_cpp at 0xA4870, from rel/float_statics.h),
+// .ctors 0x27C..0x280, .bss 0x24338..0x24344.
 //
 // Base class of an element of the second array of rel_a33cc.cpp's Group (one
 // word of data, vtable pointer at +4). It keeps a bit per object index and
@@ -14,6 +16,8 @@
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+#include "rel/float_statics.h"
 
 typedef signed long s32;
 typedef unsigned long u32;

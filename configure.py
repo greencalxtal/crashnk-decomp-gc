@@ -511,11 +511,14 @@ config.libs = [
             "-sdata", "0",
             "-sdata2", "0",
             "-lang", "c++",
+            # include/rel/float_statics.h: per-TU static initializer
+            "-Iinclude",
         ],
         "progress_category": "rel",
         "objects": [
             Object(Matching, "rel/evt_handlers_a.cpp"),
             Object(Matching, "rel/rel_a33cc.cpp"),
+            Object(Matching, "rel/rel_a451c.cpp"),
             Object(Matching, "rel/evt_apply_setters_a6328.cpp"),
             Object(Matching, "rel/evt_apply_setters_a66a0.cpp"),
             Object(Matching, "rel/evt_apply_setters_a692c.cpp"),
