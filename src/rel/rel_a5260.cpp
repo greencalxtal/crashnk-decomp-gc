@@ -14,7 +14,7 @@
 //     +08 fn_1_A5AE0  +0C fn_1_A45C0  +10 fn_1_A54D0  +14 fn_1_A45EC
 //     +18 fn_1_A5B18  +1C fn_1_A4724  +20 fn_1_A5884  +24 fn_1_A53C4
 //
-// .rodata 0x14D80..0x14D88 (0.5f, 0.0f padding) belongs to this unit.
+// .rodata 0x14D80..0x14D88 (0.5f and 4 bytes of padding) belongs to this unit.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -208,21 +208,17 @@ struct TriggerEvent : EventMid {
     void* operator new(unsigned long size, Allocator* a) { return a->alloc(size); }
 };
 
+// The box types of fn_1_A5884. Retail's register allocation needs set() to
+// take references and the copies to go through the accessors.
 struct V3 {
     f32 x, y, z;
-    V3() {}
-    V3(f32 ax, f32 ay, f32 az) { set(ax, ay, az); }
-    V3(const V3& v) { set(v.x, v.y, v.z); }
-    void set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
-    V3& operator=(const V3& v) { set(v.x, v.y, v.z); return *this; }
-    V3 operator*(f32 s) const { return V3(x * s, y * s, z * s); }
-    V3 operator+(const V3& o) const { return V3(x + o.x, y + o.y, z + o.z); }
-};
-
-struct OBB {
-    V3 ext;
-    V3 center;
-    OBB() {}
+    f32 X() const { return x; }
+    f32 Y() const { return y; }
+    f32 Z() const { return z; }
+    void set(const f32& ax, const f32& ay, const f32& az) { x = ax; y = ay; z = az; }
+    V3& operator=(const V3& v) { set(v.X(), v.Y(), v.Z()); return *this; }
+    V3& operator*=(f32 s) { x *= s; y *= s; z *= s; return *this; }
+    V3& operator+=(const V3& o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
 
 struct Box2 {
@@ -234,7 +230,11 @@ struct Box2 {
 
 struct Quat4 {
     f32 x, y, z, w;
-    Quat4(const Quat4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+    f32 X() const { return x; }
+    f32 Y() const { return y; }
+    f32 Z() const { return z; }
+    f32 W() const { return w; }
+    void set(const f32& ax, const f32& ay, const f32& az, const f32& aw) { x = ax; y = ay; z = az; w = aw; }
 };
 
 struct RotBox {
@@ -245,18 +245,26 @@ struct RotBox {
     V3 size;                // 0x28
 };
 
-template <class T>
-struct Array {
+struct BoxArray {
     u8 pad0[8];
     s32 count;              // 0x08
     u8 padC[4];
-    T* items;               // 0x10
+    Box2** items;          // 0x10
+    Box2* get(s32 i) const { return items[i]; }
+};
+
+struct RotBoxArray {
+    u8 pad0[8];
+    s32 count;              // 0x08
+    u8 padC[4];
+    RotBox** items;        // 0x10
+    RotBox* get(s32 i) const { return items[i]; }
 };
 
 struct Level {
     u8 pad0[0xC];
-    Array<RotBox*>* rotBoxes;   // 0x0C
-    Array<Box2*>* boxes;        // 0x10
+    RotBoxArray* rotBoxes;  // 0x0C
+    BoxArray* boxes;        // 0x10
 };
 
 struct Global730 {
@@ -423,11 +431,16 @@ extern "C" void fn_1_A5860(TriggerItem* self, Matrix* m) {
     fn_1_13B1BC(self->collision, m);
 }
 
-// NONMATCHING (73/151 words): same instructions as retail, but retail keeps
-// the rotated box at sp+8 (ext 8, rot 20, center 36) below the axis-aligned
-// one (sp+48), which mwcc's size-ordered stack layout does not produce from
-// any form tried here; the stack offsets and the register allocation that
-// follows from them differ.
+// center and half-extent from a box's corner and size
+static inline void CenterExtent(V3& center, V3& extent) {
+    extent *= 0.5f;
+    center += extent;
+}
+
+// The retail code depends on the shape used here: separate locals declared in
+// this order (their stack order), the compound operators behind an inline
+// helper, and the extent read back through a Vec3 reference, which keeps it
+// in memory.
 extern "C" u8 fn_1_A5884(TriggerItem* self, const char* name) {
     Box2* box;
     RotBox* rbox;
@@ -436,34 +449,37 @@ extern "C" u8 fn_1_A5884(TriggerItem* self, const char* name) {
         return 0;
     }
     for (s32 i = 0; i < level->boxes->count; i++) {
-        box = level->boxes->items[i];
+        box = level->boxes->get(i);
         if (fn_8003D81C(box->name, name) == 0) {
             Matrix m;
-            OBB b;
-            b.center = box->pos;
-            b.ext = box->size;
-            b.ext = b.ext * 0.5f;
-            b.center = b.center + b.ext;
+            V3 center;
+            V3 size;
+            center = box->pos;
+            size = box->size;
+            CenterExtent(center, size);
             fn_800A66FC(&m);
-            fn_800A6EE0(&m, &b.center);
-            self->collision = fn_1_13B0B0(self->allocator, &m, -b.ext.x, b.ext.x, -b.ext.y, b.ext.y, -b.ext.z, b.ext.z);
+            fn_800A6EE0(&m, &center);
+            const Vec3& e = *(const Vec3*)&size;
+            self->collision = fn_1_13B0B0(self->allocator, &m, -e.x, e.x, -e.y, e.y, -e.z, e.z);
             return 1;
         }
     }
     for (s32 i = 0; i < level->rotBoxes->count; i++) {
-        rbox = level->rotBoxes->items[i];
+        rbox = level->rotBoxes->get(i);
         if (fn_8003D81C(rbox->name, name) == 0) {
             Matrix m;
-            OBB b;
-            b.center = rbox->pos;
-            Quat4 rot(rbox->rot);
-            b.ext = rbox->size;
-            b.ext = b.ext * 0.5f;
-            b.center = b.center + b.ext;
+            V3 center;
+            Quat4 rot;
+            V3 size;
+            center = rbox->pos;
+            rot.set(rbox->rot.X(), rbox->rot.Y(), rbox->rot.Z(), rbox->rot.W());
+            size = rbox->size;
+            CenterExtent(center, size);
             fn_800A66FC(&m);
-            fn_800A6EE0(&m, &b.center);
+            fn_800A6EE0(&m, &center);
             fn_800A76F8(&m, &rot);
-            self->collision = fn_1_13B0B0(self->allocator, &m, -b.ext.x, b.ext.x, -b.ext.y, b.ext.y, -b.ext.z, b.ext.z);
+            const Vec3& e = *(const Vec3*)&size;
+            self->collision = fn_1_13B0B0(self->allocator, &m, -e.x, e.x, -e.y, e.y, -e.z, e.z);
             return 1;
         }
     }

@@ -31,6 +31,12 @@ rel/rel_a48a0.cpp:
 	.rodata     start:0x00014D70 end:0x00014D80
 	.bss        start:0x00024708 end:0x00024720
 
+rel/rel_a5260.cpp:
+	.text       start:0x000A5260 end:0x000A5B54
+	.ctors      start:0x00000284 end:0x00000288
+	.rodata     start:0x00014D80 end:0x00014D88
+	.bss        start:0x00024AF8 end:0x00024B04
+
 rel/evt_apply_setters_a6328.cpp:
 	.text       start:0x000A6328 end:0x000A6348
 

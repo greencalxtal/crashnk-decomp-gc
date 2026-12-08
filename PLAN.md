@@ -26,10 +26,9 @@ improvement), write what was tried under the item, commit and stop.
 
 ### Queue
 
-1. F4.2 `rel_a5260`
-2. F4.3 first engine unit (`igArena*`)
-3. F5.1 progress report double count
-4. F4.4 next REL translation unit
+1. F4.3 first engine unit (`igArena*`)
+2. F5.1 progress report double count
+3. F4.4 next REL translation unit
 
 ---
 
@@ -138,17 +137,15 @@ reference for register allocation, see how `fn_1_A416C` was matched in
 `src/rel/rel_a3e2c.cpp` (auto-inlined helper, locals declared up front, `int`
 instead of `s32`).
 
+Also worth trying: locals declared up front in varying order, inline accessors
+(`v.X()`, `array->get(i)`) instead of member reads, a downcast to a subclass to
+keep a pointer copy, reading a struct through a reference to another vector
+type (keeps it in memory), compound operators behind a `static inline` helper
+(`fn_1_A5884` in `rel_a5260.cpp`), and the width of callee parameters (`u8`,
+not `s32`).
+
 - [x] F4.1 `src/rel/rel_a48a0.cpp`
-- [ ] **F4.2 `src/rel/rel_a5260.cpp`** (495/573 words, not wired).
-  `fn_1_A5884` (78 words): stack order of two local boxes.
-  Only `.text` was compared, with relocations masked; check data and
-  relocation targets too. Carve: `.bss` 0x24AF8..0x24B04.
-  What closed F4.1 (`rel_a48a0.cpp`), worth trying here: locals declared up
-  front in varying order, inline accessors (`v.X()`) instead of member reads,
-  a downcast to a subclass to keep a pointer copy, reading a `Vec4` through a
-  `Vec3` reference, and checking the width of callee parameters (`u8`, not
-  `s32`).
-  Done when: the unit is wired and `MATCH`.
+- [x] F4.2 `src/rel/rel_a5260.cpp`
 - [ ] **F4.4 Next REL translation unit**, one per session. Boundaries below are
   inferred from 0x30-byte initializers; confirm them before carving.
 

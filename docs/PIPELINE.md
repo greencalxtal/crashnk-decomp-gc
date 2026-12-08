@@ -101,6 +101,8 @@ Each one cost a debugging cycle.
 - A function nothing references needs `force_active` in
   `config/GCNE7D/config.yml`, or mwld deadstrips it.
 - With `-inline auto,deferred`, list functions last-to-first.
+- A function that instantiates a template member is emitted after the
+  functions that follow it in the source; use a concrete type.
 - `symbols_rel.txt` is not a ninja dependency of the split step: touch
   `splits_rel.txt` after editing it.
 
