@@ -220,3 +220,35 @@ is C++.**
 8. `splits.generated.txt` only lists DOL C units; REL auto units are
    invisible to it. A `tools/` helper to map `REL addr → auto unit object`
    would speed up unit-boundary work (used ad-hoc this round).
+
+## 8. Round 4: per-TU static initializers (REL), open
+
+`rel/rel_a33cc.cpp` (0xA33CC..0xA3DFC) is adopted. The REL objects after it
+are reconstructed but **not wired** into the build:
+
+| source | range | status |
+|---|---|---|
+| `src/rel/rel_a3dfc.cpp` | 0xA3DFC..0xA3E2C (fn_1_A3DFC, 0x30) | 12/12 words, but written as a hand-placed `.ctors` pointer (`__declspec(section ".ctors")`): a stand-in, not the real C++ |
+| `src/rel/rel_a3e2c.cpp` | 0xA3E2C..0xA44EC (13 functions) | 12/13 MATCH; fn_1_A416C 21/116 words differ (register allocation); owns `.rodata` 0x14D60..0x14D70 |
+| `src/rel/rel_a451c.cpp` | 0xA451C..0xA4870 (9 functions) | 9/9 MATCH, but not adoptable alone (below) |
+
+Finding: fn_1_A3DFC and fn_1_A4870 are identical in shape: copy the three
+DOL floats `lbl_80297388/84/80` into a 12-byte `.bss` slot
+(`lbl_1_bss_23F48`, `lbl_1_bss_24338`) and are registered in `.ctors`. They
+sit right after a TU's last function, which is where mwcc emits a TU's static
+initializer. So each is the **tail of the preceding TU**: a header that every
+game TU includes defines a file-static 3-float object initialized from
+non-constant globals (dynamic initialization -> one initializer and one
+12-byte `.bss` slot per TU). dtk confirms it: carving rel_a451c
+(0xA451C..0xA4870) assigns the `.ctors` entry of fn_1_A4870 to that unit, so
+its target object has a `.ctors` section our object lacks and the REL hash
+fails.
+
+To adopt these TUs: model that header static (e.g. `static Vec3 s_v(x, y,
+z);` with a constructor, or a struct initialized from extern floats) so mwcc
+emits the initializer + `.ctors` itself; extend the carve over the
+initializer, its `.ctors` word and its 12-byte `.bss` slot (split the dtk
+`.bss` symbol that contains it: `lbl_1_bss_23F48` is 0x3D0 in
+`symbols_rel.txt`). Note `tools/filter_rel_symbols.py` keeps only
+`.text/.bss` entries in `symbols_rel.txt`, so `.ctors`/`.rodata` carves in
+the REL are untested.

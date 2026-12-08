@@ -108,12 +108,12 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-**Progress (round 4, 2026-12-08): 1.11 % matched (56,004 B code),
-236 functions, 57/1385 units; both retail hashes green.**
+**Progress (round 4, 2026-12-08): 1.27 % matched (64,060 B code),
+279 functions, 68/1406 units; data 1.26 %; both retail hashes green.**
 
-Round 4 adopted 21 units, every one `MATCH` in `scripts/verify_units.py`
-(55/57 overall; the two left are the known OSContext/OSInterrupt trailing
-`.data` pad, which links byte-exactly):
+Round 4 adopted 32 units (`scripts/verify_units.py` 65/68; the three left
+are trailing alignment pads that link byte-exactly: OSContext/OSInterrupt
+`.data`, OSError `.sdata`):
 
 - 12 fdlibm Math units: stock sources + carves from each object's own
   relocation targets. The round-3 "merged constants" theory was wrong
@@ -121,7 +121,10 @@ Round 4 adopted 21 units, every one `MATCH` in `scripts/verify_units.py`
 - 7 MSL stdio/string/mem units: `-inline auto,deferred` emits functions in
   **reverse definition order**; sources list them last-to-first. `strpbrk` is
   unreferenced and needs `force_active` in `config.yml` (mwld deadstrip).
-- `sdk/card/CARDBios.c` (23 functions, 4,716 B).
+- `sdk/card/CARDBios.c` (23 functions, 4,716 B); `sdk/os/OSError.c`,
+  `sdk/ax/AXCL.c`, `AXSPB.c`, `AXAux.c` (30 functions, 5,952 B).
+- 7 more MSL units with the same reverse-order fix (arith, buffer_io,
+  critical_regions, direct_io, scanf, strtoul, wchar_io).
 - `rel/rel_a33cc.cpp` (REL .text 0xA33CC..0xA3DFC, 20 functions, C++).
 - `scripts/verify_units.py` now really masks relocations (it never did).
 
@@ -137,8 +140,12 @@ Round 4 adopted 21 units, every one `MATCH` in `scripts/verify_units.py`
   funciones referenciadas entre TUs deben ser globales en el objeto (no
   `static` en headers vendorizados); nombres duplicados (p.ej. `fclose`)
   rompen el link con objetos CW con `.comment` → renombrar.
-- Open MSL: arith, direct_io, scanf, strtoul, wchar_io, buffer_io and
-  critical_regions show the same reverse-order symptom; Gecko_ExceptionPPC,
+- Carve rule: a carve may include a trailing pad only when the next
+  fragment is at least as aligned (CARDBios `.sbss`); a wider carve before a
+  less-aligned fragment shifts it (AXSPB `.bss` broke both hashes).
+- REL: three more objects reconstructed but unwired: each game TU ends with
+  a static initializer + `.ctors` entry (`docs/GAME_FIRST_UNITS.md` §8).
+- Open MSL: Gecko_ExceptionPPC,
   __init_cpp_exceptions, global_destructor_chain still differ; the fdlibm gap
   0x8007F8FC..0x800801B0 (likely e_pow) is unowned.
 - Unowned-function rule: a C unit whose function nothing references needs
