@@ -223,12 +223,46 @@ sdk/si/SIBios.c:
 	.sdata      start:0x80297390 end:0x80297394
 	.sbss       start:0x80297598 end:0x802975A4
 
+sdk/dvd/dvdlow.c:
+	.text       start:0x8016D79C end:0x8016E5DC
+	.bss        start:0x802441E8 end:0x802442C0
+	.sdata      start:0x802973B8 end:0x802973C0
+	.sbss       start:0x802975D8 end:0x80297620
+
+sdk/dvd/dvdfs.c:
+	.text       start:0x8016E5DC end:0x8016F1E4
+	.data       start:0x80226080 end:0x80226220
+	.sdata      start:0x802973C0 end:0x802973C8
+	.sbss       start:0x80297620 end:0x80297640
+
 sdk/dvd/dvd.c:
 	.text       start:0x8016F1E4 end:0x801718E0
 	.data       start:0x80226220 end:0x802263A0
 	.bss        start:0x802442C0 end:0x80244358
 	.sdata      start:0x802973C8 end:0x802973E0
 	.sbss       start:0x80297640 end:0x80297688
+
+sdk/dvd/dvdqueue.c:
+	.text       start:0x801718E0 end:0x80171AD8
+	.bss        start:0x80244358 end:0x80244378
+
+sdk/dvd/dvderror.c:
+	.text       start:0x80171AD8 end:0x80171C70
+	.data       start:0x802263A0 end:0x802263E8
+
+sdk/dvd/dvdidutils.c:
+	.text       start:0x80171C70 end:0x80171D68
+
+sdk/dvd/dvdFatal.c:
+	.text       start:0x80171D68 end:0x80171D98
+	.sbss       start:0x80297688 end:0x80297690
+
+sdk/dvd/fstload.c:
+	.text       start:0x80171D98 end:0x80171FD8
+	.data       start:0x802263E8 end:0x80226458
+	.bss        start:0x80244378 end:0x802443E8
+	.sdata      start:0x802973E0 end:0x802973F0
+	.sbss       start:0x80297690 end:0x802976A0
 
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
