@@ -221,34 +221,50 @@ is C++.**
    invisible to it. A `tools/` helper to map `REL addr → auto unit object`
    would speed up unit-boundary work (used ad-hoc this round).
 
-## 8. Round 4: per-TU static initializers (REL), open
+## 8. Per-TU static initializers (REL), closed in round 5
 
-`rel/rel_a33cc.cpp` (0xA33CC..0xA3DFC) is adopted. The REL objects after it
-are reconstructed but **not wired** into the build:
+Round 4 found that a 0x30-byte function copying three DOL floats into a
+12-byte `.bss` slot ends most game TUs and is registered in `.ctors`
+(585 of the REL's 604 `.ctors` entries). Round 5 identified it:
 
-| source | range | status |
-|---|---|---|
-| `src/rel/rel_a3dfc.cpp` | 0xA3DFC..0xA3E2C (fn_1_A3DFC, 0x30) | 12/12 words, but written as a hand-placed `.ctors` pointer (`__declspec(section ".ctors")`): a stand-in, not the real C++ |
-| `src/rel/rel_a3e2c.cpp` | 0xA3E2C..0xA44EC (13 functions) | 12/13 MATCH; fn_1_A416C 21/116 words differ (register allocation); owns `.rodata` 0x14D60..0x14D70 |
-| `src/rel/rel_a451c.cpp` | 0xA451C..0xA4870 (9 functions) | 9/9 MATCH, but not adoptable alone (below) |
+- The DOL floats are MSL's `__float_min` (0x80297380, FLT_MIN),
+  `__float_max` (0x80297384, FLT_MAX) and `__float_epsilon` (0x80297388,
+  FLT_EPSILON; dtk had misread it as a 2-byte string). MSL's `<float.h>`
+  spells FLT_* as loads through these int arrays, so an initializer that uses
+  them is dynamic. `symbols.txt` now carries the three names.
+- A header included by most game TUs defines **three separate file-static
+  floats** = FLT_EPSILON, FLT_MAX, FLT_MIN (`include/rel/float_statics.h`,
+  names are placeholders). mwcc pools them as `...bss.0` (12 bytes,
+  8-aligned `.bss`) and emits `__sinit_<file>_cpp` after the TU's last
+  function plus one `.ctors` word. A struct or array of three floats, with or
+  without a constructor, does **not** match: mwcc then fuses the base into an
+  `stfsu`. No compiler version or flag reproduces the retail shape from
+  those forms.
+- The 8-byte alignment explains the slot spacing seen across the REL
+  (multiples of 8, minimum 16). Between slots there are often 0x380..0x3D0
+  bytes of `.bss` that **nothing references** (other zero-initialized header
+  statics); they stay in auto units, since only the 12-byte slot needs a carve.
 
-Finding: fn_1_A3DFC and fn_1_A4870 are identical in shape: copy the three
-DOL floats `lbl_80297388/84/80` into a 12-byte `.bss` slot
-(`lbl_1_bss_23F48`, `lbl_1_bss_24338`) and are registered in `.ctors`. They
-sit right after a TU's last function, which is where mwcc emits a TU's static
-initializer. So each is the **tail of the preceding TU**: a header that every
-game TU includes defines a file-static 3-float object initialized from
-non-constant globals (dynamic initialization -> one initializer and one
-12-byte `.bss` slot per TU). dtk confirms it: carving rel_a451c
-(0xA451C..0xA4870) assigns the `.ctors` entry of fn_1_A4870 to that unit, so
-its target object has a `.ctors` section our object lacks and the REL hash
-fails.
+Adopting a TU that includes the header:
 
-To adopt these TUs: model that header static (e.g. `static Vec3 s_v(x, y,
-z);` with a constructor, or a struct initialized from extern floats) so mwcc
-emits the initializer + `.ctors` itself; extend the carve over the
-initializer, its `.ctors` word and its 12-byte `.bss` slot (split the dtk
-`.bss` symbol that contains it: `lbl_1_bss_23F48` is 0x3D0 in
-`symbols_rel.txt`). Note `tools/filter_rel_symbols.py` keeps only
-`.text/.bss` entries in `symbols_rel.txt`, so `.ctors`/`.rodata` carves in
-the REL are untested.
+1. `#include "rel/float_statics.h"` at the top of the source (REL cflags carry
+   `-Iinclude`).
+2. `splits_rel.txt`: extend `.text` over the initializer, add the `.ctors`
+   word (dtk names it `auto_fn_1_<addr>_text`) and the 12-byte `.bss` slot.
+3. `symbols_rel.txt`: rename `fn_1_<addr>` to `__sinit_<file>_cpp`
+   (`scope:local`), and split the dtk `.bss` symbol into
+   `sFloatEpsilon/sFloatMax/sFloatMin` (`scope:local`, duplicates across TUs
+   are fine) plus a `lbl_1_bss_<addr+0xC>` remainder.
+4. `symbols_rel.txt` is not a ninja dependency of the split step
+   (`tools/filter_rel_symbols.py` removes it from the depfile): after editing
+   it, `touch config/GCNE7D/splits_rel.txt` or the dtk target objects keep
+   the old symbols.
+
+Done: `rel_a33cc.cpp` (owns 0xA3DFC, `.ctors` 0x274, `.bss` 0x23F48) and
+`rel_a451c.cpp` (0xA4870, `.ctors` 0x27C, `.bss` 0x24338); the
+`rel_a3dfc.cpp` stand-in is gone. `rel_a3e2c.cpp` owns 0xA44EC, `.ctors`
+0x278 and `.bss` 0x24318 once fn_1_A416C matches.
+
+`evt_handlers_a.cpp` (0xA25C0..0xA33CC) has no initializer of its own, so
+either that TU does not include the header or it and `rel_a33cc.cpp` were
+one TU in the original; matching is unaffected.
