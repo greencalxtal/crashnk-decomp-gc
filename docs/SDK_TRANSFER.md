@@ -476,6 +476,9 @@ Two data literals had to be set to the **retail** build stamps, not mkdd's:
 
 ### Not converted (next candidates, with the reason)
 
+Round 5 closed `dvd/*` (8 units), `exi/EXIBios`, `os/OSThread` and `ar/ar`;
+their rows below are historical.
+
 | Unit | matched B | blocker |
 |---|---|---|
 | ~~`card/CARDBios.c`~~ | 4,716 | **done in round 4** (MATCH): CARDGetMemSize from dolsdk2004 (inlines `__CARDPutControlBlock`), `__CARDGetFontEncode` = `return __CARDEncode`, `OnReset` static; carve and symbol splits in `splits.txt`/`symbols.txt`. |

@@ -262,8 +262,8 @@ Adopting a TU that includes the header:
 
 Done: `rel_a33cc.cpp` (owns 0xA3DFC, `.ctors` 0x274, `.bss` 0x23F48) and
 `rel_a451c.cpp` (0xA4870, `.ctors` 0x27C, `.bss` 0x24338); the
-`rel_a3dfc.cpp` stand-in is gone. `rel_a3e2c.cpp` owns 0xA44EC, `.ctors`
-0x278 and `.bss` 0x24318 once fn_1_A416C matches.
+`rel_a3dfc.cpp` stand-in is gone. `rel_a3e2c.cpp` (0xA44EC, `.ctors` 0x278,
+`.rodata` 0x14D60, `.bss` 0x24318) is adopted too.
 
 `evt_handlers_a.cpp` (0xA25C0..0xA33CC) has no initializer of its own, so
 either that TU does not include the header or it and `rel_a33cc.cpp` were

@@ -553,3 +553,12 @@ address order, so each function matched alone while the unit failed. Listing
 them last-to-first fixed mem, mem_funcs, string, FILE_POS, printf_io,
 printf_v and ansi_files (all MATCH). The same symptom shows in arith,
 direct_io, scanf, strtoul, wchar_io, buffer_io and critical_regions.
+
+### Round 5: the remaining candidates
+
+The reverse-definition-order fix plus `cflags_msl` closed abort_exit,
+ansi_fp, file_io, Gecko_ExceptionPPC, __init_cpp_exceptions and
+global_destructor_chain; stock `e_pow.c` closed the fdlibm gap
+0x8007F8FC..0x800801B0. fn_8007424C is
+`__flush_line_buffered_output_files` (ansi_files.c). The third `.dtors` word
+(0x801E6188) is global_destructor_chain's own reference.

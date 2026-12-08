@@ -108,6 +108,34 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
+**Progress (round 5, 2026-12-08): 2.40 % matched (121,404 B code),
+473 functions, 88/1435 units; data 1.63 %; both retail hashes green.**
+
+Round 5:
+
+- REL per-TU static initializer identified and modelled
+  (`include/rel/float_statics.h`, `docs/GAME_FIRST_UNITS.md` §8).
+  `rel_a33cc`, `rel_a3e2c` and `rel_a451c` are adopted.
+- MSL/Runtime: abort_exit, ansi_fp, file_io, e_pow and the three Runtime
+  units adopted; `ansi_files` extended down to 0x8007424C.
+- SDK: ar, EXIBios, OSThread and the whole DVD library
+  (.text 0x8016D79C..0x80171FD8).
+- `scripts/verify_units.py`: 78/88 MATCH. The other 10 differ only in
+  trailing data padding and link byte-exactly.
+- Tool fixes: `scripts/sdk_unit.py` cached mask (it masked every word),
+  `scripts/msl_fndiff.py` NameError.
+
+Open (next round):
+
+- `src/rel/rel_a48a0.cpp` (551/624 words) and `src/rel/rel_a5260.cpp`
+  (495/573 words) are committed but not wired. Not matching: fn_1_A4970,
+  fn_1_A4D38, fn_1_A4FC0 (register allocation, scheduling) and fn_1_A5884
+  (stack order of two local boxes). Carves: `.ctors` 0x280/0x284,
+  `.rodata` 0x14D70/0x14D80, `.bss` 0x24708..0x24720 (12 unreferenced bytes
+  before the float statics) and 0x24AF8..0x24B04.
+
+Round 4 (previous):
+
 **Progress (round 4, 2026-12-08): 1.27 % matched (64,060 B code),
 279 functions, 68/1406 units; data 1.26 %; both retail hashes green.**
 
@@ -143,11 +171,6 @@ are trailing alignment pads that link byte-exactly: OSContext/OSInterrupt
 - Carve rule: a carve may include a trailing pad only when the next
   fragment is at least as aligned (CARDBios `.sbss`); a wider carve before a
   less-aligned fragment shifts it (AXSPB `.bss` broke both hashes).
-- REL: three more objects reconstructed but unwired: each game TU ends with
-  a static initializer + `.ctors` entry (`docs/GAME_FIRST_UNITS.md` §8).
-- Open MSL: Gecko_ExceptionPPC,
-  __init_cpp_exceptions, global_destructor_chain still differ; the fdlibm gap
-  0x8007F8FC..0x800801B0 (likely e_pow) is unowned.
 - Unowned-function rule: a C unit whose function nothing references needs
   `force_active` in `config/GCNE7D/config.yml`, or mwld deadstrips it.
 - Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7); juego en C++ con
