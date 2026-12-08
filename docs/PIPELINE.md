@@ -81,3 +81,40 @@ python3 scripts/mwcc_rel_sweep.py --source src/rel/evt_apply_setters_a6328.cpp \
 ```
 
 Note the game-code flags: `-O4` (no `,p`) and `-lang c++`.
+
+## Integration rules
+
+Each one cost a debugging cycle.
+
+- Verify every unit with `scripts/verify_units.py` before integrating it,
+  including units delivered by a worker.
+- Give `cflags_*` explicitly, without duplicated base flags: mwcc uses the
+  **first** occurrence of `-inline` / `-str`.
+- A unit with statics owns their retail `.sdata`/`.sbss` slots.
+- Split dtk symbols that cross a carve boundary.
+- Functions referenced from other TUs must be global in the object (no
+  `static` in vendored headers).
+- Duplicate names (e.g. `fclose`) break the link with CW objects that carry
+  `.comment`: rename one.
+- A carve may include a trailing pad only when the next fragment is at least as
+  aligned; otherwise it shifts that fragment and breaks the hashes.
+- A function nothing references needs `force_active` in
+  `config/GCNE7D/config.yml`, or mwld deadstrips it.
+- With `-inline auto,deferred`, list functions last-to-first.
+- `symbols_rel.txt` is not a ninja dependency of the split step: touch
+  `splits_rel.txt` after editing it.
+
+## REL link facts
+
+- dtk rewrites `symbols_rel.txt` on every split;
+  `tools/filter_rel_symbols.py` reduces it to `.text`/`.bss`, because dtk 1.9.1
+  cannot load REL entries for sections not named yet.
+  `tools/dedupe_rel_symbols.py` resolves duplicate addresses in favour of the
+  user's name.
+- `mwld GC/1.3.2` fails above about 1170 objects (`is not a valid library
+  file`), so the REL uses `GC/2.7` (`linker_version_by_module`).
+- Retail has `.text` at section index 3. `asm/pad_sections.s` and
+  `config/GCNE7D/module_ldscript.tpl` add two empty sections before it.
+- Two HA/LO relocations (`.text:0x135D2A`/`0x135D32`, target section 2 +
+  0x24F0) point into an empty section in retail; `add_relocations` in
+  `config.yml` recreates them against `dtk_pad2`.

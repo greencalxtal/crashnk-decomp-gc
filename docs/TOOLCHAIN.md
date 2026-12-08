@@ -11,7 +11,7 @@
 | objdiff-cli | 3.5.1 | `build/tools/objdiff-cli` |
 
 Instalación: `scripts/fetch_tools.sh`. El enlazador del DOL es `mwld GC/1.3.2`
-(el REL usa `GC/2.7` por el límite de objetos; ver `docs/STATUS.md`).
+(el REL usa `GC/2.7` por el límite de objetos; ver `docs/PIPELINE.md`).
 
 ## Identificación del compilador (F2)
 

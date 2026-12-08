@@ -199,7 +199,7 @@ Nintendo with the 1.2.5n family, not with the game's compiler.
 
 **Phase 3 — later.** The ~1.85 MB of DOL code that is *not* byte-identical
 to any public SDK drop is the engine + MW runtime + libpng/zlib + CRI;
-those continue through the normal matching pipeline (`docs/STATUS.md` F4).
+those continue through the normal matching pipeline (`PLAN.md` F4).
 
 ## Coverage estimate
 

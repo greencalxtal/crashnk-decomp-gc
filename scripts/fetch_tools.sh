@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fetch the pinned toolchain into build/ (gitignored).
 #
-# Only the tools pre-approved in PLAN.md are downloaded:
+# Only these pre-approved tools are downloaded:
 #   dtk v1.9.1, gc-wii-binutils 2.42-2, compilers_20251118,
 #   wibo 1.0.0 and objdiff-cli v3.5.1
 #

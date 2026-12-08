@@ -5,8 +5,9 @@ Matching decompilation of Crash Nitro Kart (USA) for GameCube, built around
 `GCNE7D`: `main.dol` (CodeWarrior runtime + Velocity engine) plus `main.rel`
 (the game code, REL v3, module id 1).
 
-The full plan, verified facts about the image and the phase list live in
-[`PLAN.md`](PLAN.md). Read it before starting work.
+[`PLAN.md`](PLAN.md) holds the verified facts, the phases and the work queue.
+Read it before starting work: one queue item per session. Do not add separate
+status, task or roadmap files.
 
 ## Build and verify
 
@@ -58,7 +59,6 @@ then rerun `python3 configure.py`.
 - `AGENTS.md` is the single source of truth for repo guidance. Do not add a
   root `CLAUDE.md`: Claude Code 2.1+ reads `AGENTS.md` when `CLAUDE.md` is absent.
 - If a tool requires `CLAUDE.md`, make it a one-line `@AGENTS.md` import, never a copy.
-- `docs/harness/` is an archive of the retired workflow; it is not active guidance.
 
 ## Repo-specific notes
 
