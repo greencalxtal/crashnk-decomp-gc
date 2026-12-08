@@ -23,12 +23,20 @@ runtime/Runtime/runtime.c:
 	.text       start:0x800075F0 end:0x80007E30
 	.rodata     start:0x801E6210 end:0x801E6228
 
+runtime/MSL_C/ansi_files.c:
+	.text       start:0x800742D8 end:0x800743F0
+	.data       start:0x801FDD68 end:0x801FDEA8
+	.bss        start:0x802341E8 end:0x802344E8
+
 runtime/MSL_C/buffer_prep.c:
 	.text       start:0x80077CB4 end:0x80077CE8
 
 runtime/MSL_C/ctype.c:
 	.text       start:0x80077CF4 end:0x80077D18
 	.data       start:0x801FE010 end:0x801FE310
+
+runtime/MSL_C/FILE_POS.C:
+	.text       start:0x80078760 end:0x80078AB0
 
 runtime/MSL_C/mbstring_wcstombs.c:
 	.text       start:0x80078AB0 end:0x80078BC8
@@ -37,8 +45,20 @@ runtime/MSL_C/mbstring_wcstombs.c:
 runtime/MSL_C/mbstring_utf8.c:
 	.text       start:0x80078CE8 end:0x80078DD4
 
+runtime/MSL_C/mem.c:
+	.text       start:0x80078DD4 end:0x80078F44
+
+runtime/MSL_C/mem_funcs.c:
+	.text       start:0x80078F44 end:0x80079214
+
 runtime/MSL_C/misc_io.c:
 	.text       start:0x80079214 end:0x80079224
+
+runtime/MSL_C/printf_io.c:
+	.text       start:0x80079224 end:0x800793F0
+
+runtime/MSL_C/printf_v.c:
+	.text       start:0x8007947C end:0x800795F4
 
 runtime/MSL_C/printf_write.c:
 	.text       start:0x800796DC end:0x800797A0
@@ -56,6 +76,10 @@ runtime/MSL_C/signal.c:
 
 runtime/MSL_C/string_strstr.c:
 	.text       start:0x8007C700 end:0x8007C768
+
+runtime/MSL_C/string.c:
+	.text       start:0x8007C8A4 end:0x8007CCE8
+	.rodata     start:0x801E67B8 end:0x801E67D8
 
 runtime/MSL_C/Math/e_atan2.c:
 	.text       start:0x8007EFA4 end:0x8007F234

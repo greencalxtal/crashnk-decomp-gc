@@ -10,6 +10,10 @@ extract_objects: true
 
 symbols: config/GCNE7D/symbols.txt
 splits: config/GCNE7D/splits.txt
+# Retail keeps functions nothing references (mwld would deadstrip them once
+# they come from a C object instead of asm).
+force_active:
+- strpbrk         # runtime/MSL_C/string.c
 
 # CodeWarrior for GameCube 1.0+ .comment section version.
 mw_comment_version: 8

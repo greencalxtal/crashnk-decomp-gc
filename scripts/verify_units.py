@@ -48,7 +48,7 @@ class Elf:
                 for i in range(s[5] // 12):
                     o, info, add = struct.unpack(end + "III", d[s[4] + i * 12:s[4] + (i + 1) * 12])
                     ents[o] = info & 0xFF
-                self.relas[nm[6:]] = ents
+                self.relas[nm[5:]] = ents  # ".rela.text" -> ".text"
             elif s[1] != 8:  # not NOBITS
                 self.secs[nm] = d[s[4]:s[4] + s[5]]
 
@@ -142,6 +142,9 @@ def carved_units():
     units, cur = [], None
     for line in (ROOT / "config/GCNE7D/splits.txt").read_text().splitlines():
         m = re.match(r"^(\S+):$", line)
+        if m and m.group(1) == "Sections":  # splits header, not a unit
+            cur = None
+            continue
         if m:
             cur = {"name": m.group(1), "sections": []}
             units.append(cur)
@@ -154,6 +157,9 @@ def carved_units():
                 cur = None
     for line in (ROOT / "config/GCNE7D/splits_rel.txt").read_text().splitlines():
         m = re.match(r"^(\S+):$", line)
+        if m and m.group(1) == "Sections":  # splits header, not a unit
+            cur = None
+            continue
         if m:
             cur = {"name": m.group(1), "sections": []}
             units.append(cur)
