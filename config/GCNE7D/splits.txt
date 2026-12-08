@@ -57,9 +57,55 @@ runtime/MSL_C/signal.c:
 runtime/MSL_C/string_strstr.c:
 	.text       start:0x8007C700 end:0x8007C768
 
+runtime/MSL_C/Math/e_atan2.c:
+	.text       start:0x8007EFA4 end:0x8007F234
+	.sdata2     start:0x80297C30 end:0x80297C88
+
 runtime/MSL_C/Math/e_fmod.c:
 	.text       start:0x8007F234 end:0x8007F570
 	.rodata     start:0x801E6BA0 end:0x801E6BB0
+
+runtime/MSL_C/Math/e_log.c:
+	.text       start:0x8007F570 end:0x8007F7EC
+	.sbss       start:0x80297570 end:0x80297578
+	.sdata2     start:0x80297C88 end:0x80297D08
+
+runtime/MSL_C/Math/e_log10.c:
+	.text       start:0x8007F7EC end:0x8007F8FC
+	.sbss       start:0x80297578 end:0x80297580
+	.sdata2     start:0x80297D08 end:0x80297D38
+
+runtime/MSL_C/Math/e_rem_pio2.c:
+	.text       start:0x800801B0 end:0x80080550
+	.rodata     start:0x801E6BE0 end:0x801E6D68
+	.sdata2     start:0x80297E48 end:0x80297EA0
+
+runtime/MSL_C/Math/k_cos.c:
+	.text       start:0x80080550 end:0x80080644
+	.sdata2     start:0x80297EA0 end:0x80297EE8
+
+runtime/MSL_C/Math/k_rem_pio2.c:
+	.text       start:0x80080644 end:0x80081498
+	.rodata     start:0x801E6D68 end:0x801E6DB8
+	.sdata2     start:0x80297EE8 end:0x80297F28
+
+runtime/MSL_C/Math/k_sin.c:
+	.text       start:0x80081498 end:0x80081538
+	.sdata2     start:0x80297F28 end:0x80297F60
+
+runtime/MSL_C/Math/k_tan.c:
+	.text       start:0x80081538 end:0x8008174C
+	.rodata     start:0x801E6DB8 end:0x801E6E20
+	.sdata2     start:0x80297F60 end:0x80297F98
+
+runtime/MSL_C/Math/s_atan.c:
+	.text       start:0x8008174C end:0x80081964
+	.rodata     start:0x801E6E20 end:0x801E6EB8
+	.sdata2     start:0x80297F98 end:0x80297FC0
+
+runtime/MSL_C/Math/s_ceil.c:
+	.text       start:0x80081964 end:0x80081AA8
+	.sdata2     start:0x80297FC0 end:0x80297FD0
 
 runtime/MSL_C/Math/s_copysign.c:
 	.text       start:0x80081AA8 end:0x80081AD0
@@ -68,9 +114,17 @@ runtime/MSL_C/Math/s_cos.c:
 	.text       start:0x80081AD0 end:0x80081BA4
 	.sdata2     start:0x80297FD0 end:0x80297FD8
 
+runtime/MSL_C/Math/s_floor.c:
+	.text       start:0x80081BA4 end:0x80081CEC
+	.sdata2     start:0x80297FD8 end:0x80297FE8
+
 runtime/MSL_C/Math/s_frexp.c:
 	.text       start:0x80081CEC end:0x80081D78
 	.sdata2     start:0x80297FE8 end:0x80297FF0
+
+runtime/MSL_C/Math/s_ldexp.c:
+	.text       start:0x80081D78 end:0x80081F3C
+	.sdata2     start:0x80297FF0 end:0x80298018
 
 runtime/MSL_C/Math/s_modf.c:
 	.text       start:0x80081F3C end:0x80082038

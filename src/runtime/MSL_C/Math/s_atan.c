@@ -82,12 +82,7 @@ static double aT[] = {
    constants into neighbouring slots (verified: retail s_atan SDA21 refs
    0x80297F98=1e300, 0x80297FA0=1.0, 0x80297FA8=2.0, 0x80297FB0=1.5,
    0x80297FB8=-1.0). Bind them to the retail symbols instead of re-defining. */
-static const double huge = 1.0e300;
-extern const double lbl_80297FA0; /* 1.0 */
-extern const double lbl_80297FA8; /* 2.0 */
-extern const double lbl_80297FB0; /* 1.5 */
-extern const double lbl_80297FB8; /* -1.0 */
-#define one lbl_80297FA0
+static const double one = 1.0, huge = 1.0e300;
 
 #ifdef __STDC__
 double atan(double x)
@@ -119,7 +114,7 @@ double atan(x) double x;
 		if (ix < 0x3ff30000) {     /* |x| < 1.1875 */
 			if (ix < 0x3fe60000) { /* 7/16 <=|x|<11/16 */
 				id = 0;
-				x  = (lbl_80297FA8 * x - one) / (lbl_80297FA8 + x);
+				x  = (2.0 * x - one) / (2.0 + x);
 			} else { /* 11/16<=|x|< 19/16 */
 				id = 1;
 				x  = (x - one) / (x + one);
@@ -127,10 +122,10 @@ double atan(x) double x;
 		} else {
 			if (ix < 0x40038000) { /* |x| < 2.4375 */
 				id = 2;
-				x  = (x - lbl_80297FB0) / (one + lbl_80297FB0 * x);
+				x  = (x - 1.5) / (one + 1.5 * x);
 			} else { /* 2.4375 <= |x| < 2^66 */
 				id = 3;
-				x  = lbl_80297FB8 / x;
+				x  = -1.0 / x;
 			}
 		}
 	}

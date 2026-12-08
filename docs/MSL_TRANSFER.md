@@ -494,32 +494,48 @@ Integration fixes applied during this round:
 
 ## Round 3 notes (coordinator, 2026-12-08)
 
-### fdlibm shared-constant mechanism (root cause of the dropped Math units)
+### fdlibm: the "merged constants" theory was wrong (corrected 2026-12-08, round 4)
 
-`mwld` merges identical `.sdata2` constants across TUs; the first TU in
-link order owns each merged slot. `dtk dol split` then assigns each merged
-slot to the unit whose carve contains its address, so a fdlibm target
-object owns only the constants that landed in its range.
+Round 3 concluded that mwld merges identical `.sdata2` constants across TUs
+and bound s_atan's shared constants as `extern const double lbl_80297Fxx`.
+**That was wrong.** The retail `.sdata2` bytes at `0x80297F98..0x80297FC0`
+are exactly s_atan's own five constants in source order (`1e300, 1.0, 2.0,
+1.5, -1.0`); constants are duplicated per TU (e.g. `1.0` also at
+`0x80297F60` for k_tan). The units were dropped because they had **no carve
+(or a too-small one)** in `splits.txt`, so the dtk target object only held
+whatever slot happened to fall in a guessed range. The `extern` workaround
+also caused the 11-word FP register-allocation diff in s_atan's `.text`:
+with the stock source (local `one`/`huge`, literal `2.0`/`1.5`/`-1.0`) atan
+is 134/134 words.
 
-Example `s_atan` (target `.sdata2` = 0x8, ours = 0x28):
+Method that closed all 12 units (stock mkdd fdlibm sources, `cflags_msl`):
+compile, compare each function against the retail address of its
+`symbols.txt` name (`scripts/msl_fndiff.py`), then decode the retail
+instruction at every `.text` relocation site of the object (SDA21 against
+`_SDA2_BASE_ = 0x8029FA20` / `_SDA_BASE_ = 0x8029F280`, HA/LO pairs) to get
+the retail start of each data section, and check the bytes are equal.
+Resulting carves (all byte-equal, all 12 `MATCH` in `verify_units.py`):
 
-| constant | retail address | owner |
+| unit | `.text` | data |
 |---|---|---|
-| 1e300 | 0x80297BA8 | s_atan (the only one in its carve) |
-| 1.0 | 0x80297AB8 | another TU |
-| 2.0 | 0x80297B90 | another TU |
-| 1.5 | 0x80297FB0 | another TU |
-| -1.0 | 0x80297AC0 | another TU |
+| e_atan2 | 0x8007EFA4..0x8007F234 | `.sdata2` 0x80297C30..C88 |
+| e_log | 0x8007F570..0x8007F7EC | `.sbss` 0x80297570..578, `.sdata2` 0x80297C88..D08 |
+| e_log10 | 0x8007F7EC..0x8007F8FC | `.sbss` 0x80297578..580, `.sdata2` 0x80297D08..D38 |
+| e_rem_pio2 | 0x800801B0..0x80080550 | `.rodata` 0x801E6BE0..6D68, `.sdata2` 0x80297E48..EA0 |
+| k_cos | 0x80080550..0x80080644 | `.sdata2` 0x80297EA0..EE8 |
+| k_rem_pio2 | 0x80080644..0x80081498 | `.rodata` 0x801E6D68..6DB8, `.sdata2` 0x80297EE8..F28 |
+| k_sin | 0x80081498..0x80081538 | `.sdata2` 0x80297F28..F60 |
+| k_tan | 0x80081538..0x8008174C | `.rodata` 0x801E6DB8..6E20, `.sdata2` 0x80297F60..F98 |
+| s_atan | 0x8008174C..0x80081964 | `.rodata` 0x801E6E20..6EB8, `.sdata2` 0x80297F98..FC0 |
+| s_ceil | 0x80081964..0x80081AA8 | `.sdata2` 0x80297FC0..FD0 |
+| s_floor | 0x80081BA4..0x80081CEC | `.sdata2` 0x80297FD8..FE8 |
+| s_ldexp | 0x80081D78..0x80081F3C | `.sdata2` 0x80297FF0..8018 |
 
-Mechanism proven on `s_atan`: retail SDA21 references decode to
-0x80297F98=1e300, 0x80297FA0=1.0, 0x80297FA8=2.0, 0x80297FB0=1.5,
-0x80297FB8=-1.0 (r2 = .sdata2+0x8000). Declaring the four shared constants
-`extern const double lbl_80297Fxx;` (they are defined by the asm objects
-that own those slots) and keeping only `huge = 1e300` local makes
-`.sdata2` (8 B) and `.rodata` (0x98) match the target exactly. Remaining:
-11 words of FP register allocation in `.text` (e.g. `lfd f2` vs `f3`,
-`fmuls` operand order) - a permuter round on that source shape should
-close it. Apply the same pattern to the other Math units afterwards.
+Lesson: before inventing a linker mechanism, read the retail bytes of the
+data range; a unit's carve must be derived from its own relocation targets.
+(`zero` in e_log/e_log10 is a non-const static: it lives in `.sbss`.)
+The unowned gap `0x8007F8FC..0x800801B0` (fn_8007F8FC, 0x8B4, probably
+`e_pow`) plus `.sdata2` 0x80297D38..E48 is the next fdlibm candidate.
 
 ### Game round 2 candidate: fn_1_A33CC (REL .text:0xA33CC, 0x7C)
 
