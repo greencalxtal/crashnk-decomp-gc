@@ -100,6 +100,8 @@ Each one cost a debugging cycle.
   aligned; otherwise it shifts that fragment and breaks the hashes.
 - A function nothing references needs `force_active` in
   `config/GCNE7D/config.yml`, or mwld deadstrips it.
+- `delete self` on a class with a virtual destructor makes mwcc emit weak
+  implicit destructors unless the class declares its own.
 - With `-inline auto,deferred`, list functions last-to-first.
 - A function that instantiates a template member is emitted after the
   functions that follow it in the source; use a concrete type.

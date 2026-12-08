@@ -144,12 +144,12 @@ not `s32`).
 
 - [x] F4.1 `src/rel/rel_a48a0.cpp`
 - [x] F4.2 `src/rel/rel_a5260.cpp`
+- F4.4 adopted so far: `src/rel/rel_a5b54.cpp`
 - [ ] **F4.4 Next REL translation unit**, one per session. Boundaries below are
   inferred from 0x30-byte initializers; confirm them before carving.
 
   | `.text` | Functions | Bytes |
   |---|---|---|
-  | 0xA5B54..0xA5ED0 | 6 | 892 |
   | 0xA5ED0..0xA60F4 | 6 | 548 |
   | 0xA60F4..0xA6328 | 5 | 564 |
   | 0xA6328..0xA6560 (holds `evt_apply_setters_a6328`) | 5 | 568 |
