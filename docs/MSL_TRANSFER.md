@@ -537,11 +537,19 @@ data range; a unit's carve must be derived from its own relocation targets.
 The unowned gap `0x8007F8FC..0x800801B0` (fn_8007F8FC, 0x8B4, probably
 `e_pow`) plus `.sdata2` 0x80297D38..E48 is the next fdlibm candidate.
 
-### Game round 2 candidate: fn_1_A33CC (REL .text:0xA33CC, 0x7C)
+### Game round 2: fn_1_A33CC (done, round 4)
 
-Shape: save LR; call import A; loop i<28 stride 8 over a table; call import
-A(table[i].f0) and on ==0 return table2[i].f4; else return 0; call import B
-before the epilogue. Both imports are REL stubs (targets in the relocation
-table of `orig/GCNE7D/sys/main.rel`), not yet identified. Next step: dump
-retail relocations for 0xA33CC with `dtk rel info -r` and name the imports
-from `symbols_rel.txt` before reconstructing.
+The "unidentified imports" were `_savegpr_28`/`_restgpr_28` and `strcmp`:
+they are named relocations in the dtk target object
+(`powerpc-eabi-objdump -dr build/GCNE7D/main_rel/obj/auto_*.o`), no
+`dtk rel info` needed. The whole object 0xA33CC..0xA3DFC (20 functions) is
+now `src/rel/rel_a33cc.cpp`, MATCH.
+
+### Round 4: reverse emission order under `-inline auto,deferred`
+
+mwcc GC/2.7 with `-inline auto,deferred` emits a TU's functions in
+**reverse definition order**. Round-2 sources listed functions in retail
+address order, so each function matched alone while the unit failed. Listing
+them last-to-first fixed mem, mem_funcs, string, FILE_POS, printf_io,
+printf_v and ansi_files (all MATCH). The same symptom shows in arith,
+direct_io, scanf, strtoul, wchar_io, buffer_io and critical_regions.

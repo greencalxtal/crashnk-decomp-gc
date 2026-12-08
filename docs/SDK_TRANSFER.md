@@ -478,7 +478,7 @@ Two data literals had to be set to the **retail** build stamps, not mkdd's:
 
 | Unit | matched B | blocker |
 |---|---|---|
-| `card/CARDBios.c` | 4,504 | 21/26 match; the retail member (`0x80185698..0x80186904`) additionally has `CARDGetMemSize` (0x84 B — the dolsdk2004 source compiles to different code), an 8-byte SDA getter at 0x80186584 (`lhz r3,0(r13)`, no public source) and `OnReset` at 0x801868B4 — **the dolsdk2004 `OnReset` does match** (80 B, verified with `sdk_tile.py`), so only two functions need hand-reconstruction. `__CARDBlock` lives here too. Getting this unit in is the single biggest remaining win (4.5 KB). |
+| ~~`card/CARDBios.c`~~ | 4,716 | **done in round 4** (MATCH): CARDGetMemSize from dolsdk2004 (inlines `__CARDPutControlBlock`), `__CARDGetFontEncode` = `return __CARDEncode`, `OnReset` static; carve and symbol splits in `splits.txt`/`symbols.txt`. |
 | `dvd/dvd*.c` | 6,736 (mkdd) | 31 unmatched source functions (`stateReady`/`cbForStateBusy` family); our drop's DVD state machine differs from both 2003 mkdd and 2004. |
 | `exi/EXIBios.c` | 4,680 | 11 unmatched (`EXIGetID`, `EXIProbeReset`, …): 2003 drop has them, public sources differ. |
 | `os/OSThread.c` | 2,780 | 18 unmatched incl. `OSGetStackPointer`-style helpers. |

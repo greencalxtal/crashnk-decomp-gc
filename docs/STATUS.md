@@ -108,8 +108,22 @@ imports y 79.853 registros de relocación.
 
 ## Siguiente paso
 
-**Progreso: 0.71 % matched (35.800 B code), 153 funciones, 36/1362
-ficheros — ambos hashes retail verdes** (`eb7f298`).
+**Progress (round 4, 2026-12-08): 1.11 % matched (56,004 B code),
+236 functions, 57/1385 units; both retail hashes green.**
+
+Round 4 adopted 21 units, every one `MATCH` in `scripts/verify_units.py`
+(55/57 overall; the two left are the known OSContext/OSInterrupt trailing
+`.data` pad, which links byte-exactly):
+
+- 12 fdlibm Math units: stock sources + carves from each object's own
+  relocation targets. The round-3 "merged constants" theory was wrong
+  (`docs/MSL_TRANSFER.md`, round 4 note).
+- 7 MSL stdio/string/mem units: `-inline auto,deferred` emits functions in
+  **reverse definition order**; sources list them last-to-first. `strpbrk` is
+  unreferenced and needs `force_active` in `config.yml` (mwld deadstrip).
+- `sdk/card/CARDBios.c` (23 functions, 4,716 B).
+- `rel/rel_a33cc.cpp` (REL .text 0xA33CC..0xA3DFC, 20 functions, C++).
+- `scripts/verify_units.py` now really masks relocations (it never did).
 
 - **Verificación independiente obligatoria**: cada lote de worker se valida
   unidad a unidad (`scripts/verify_units.py`: objeto C vs target dtk, por
@@ -123,8 +137,11 @@ ficheros — ambos hashes retail verdes** (`eb7f298`).
   funciones referenciadas entre TUs deben ser globales en el objeto (no
   `static` en headers vendorizados); nombres duplicados (p.ej. `fclose`)
   rompen el link con objetos CW con `.comment` → renombrar.
-- Pendiente MSL: fdlibm necesita el layout de constantes fusionadas de
-  retail; `ansi_files`/`printf_*`/`string`/`mem` requieren depurar el diff de
-  `.text`; `CARDBios` (SDK fase 2) solo tiene 2 funciones sin resolver.
+- Open MSL: arith, direct_io, scanf, strtoul, wchar_io, buffer_io and
+  critical_regions show the same reverse-order symptom; Gecko_ExceptionPPC,
+  __init_cpp_exceptions, global_destructor_chain still differ; the fdlibm gap
+  0x8007F8FC..0x800801B0 (likely e_pow) is unowned.
+- Unowned-function rule: a C unit whose function nothing references needs
+  `force_active` in `config/GCNE7D/config.yml`, or mwld deadstrips it.
 - Compilador F2: cerrado a {2.5, 2.6, 2.7} (GC/2.7); juego en C++ con
   `-O4` sin `,p`; SDK con GC/1.2.5n; MSL con `mkdd_runtime` flags.
