@@ -113,7 +113,6 @@ configure.py entry (proposed; `cflags_rel` is already defined there):
     "lib": "rel",
     "mw_version": "GC/2.7",
     "cflags": [*cflags_rel, "-lang c++"],   # see below: -O4 without ",p"
-    "progress_category": "rel",
     "objects": [
         Object(Matching, "rel/evt_handlers_a.cpp"),
         Object(Matching, "rel/evt_apply_setters.cpp"),

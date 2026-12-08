@@ -426,7 +426,6 @@ candidates). `snprintf` compiles but does not exist in retail.
        "mw_version": "GC/2.7",
        "cflags": cflags_msl,          # = cflags_runtime with
                                       #   -inline auto,deferred -str readonly
-       "progress_category": "dol",
        "objects": [ Object(Matching, "runtime/MSL_C/..."), ... ],
    },
    ```

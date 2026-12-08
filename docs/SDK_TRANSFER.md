@@ -402,7 +402,6 @@ cflags_sdk = [
         "lib": "sdk",
         "mw_version": "GC/1.2.5n",
         "cflags": cflags_sdk,
-        "progress_category": "dol",
         "objects": [
             Object(Matching, "sdk/si/SIBios.c"),
             Object(Matching, "sdk/card/CARDUnlock.c"),

@@ -23,7 +23,6 @@ from tools.normalize_splits import (
 )
 from tools.project import (
     Object,
-    ProgressCategory,
     ProjectConfig,
     calculate_progress,
     generate_build,
@@ -383,10 +382,9 @@ def MatchingFor(*versions):
     return config.version in versions
 
 
-config.progress_categories = [
-    ProgressCategory("dol", "Main DOL"),
-    ProgressCategory("rel", "Main REL"),
-]
+# Progress categories: tools/project.py already adds "DOL" and "Modules" (the
+# REL) and tags every unit. Do not set progress_category on a lib: tagging a
+# unit "dol" again counts its bytes twice.
 config.warn_missing_config = False
 config.warn_missing_source = False
 config.rel_strip_partial = True
@@ -400,7 +398,6 @@ config.shift_jis = False
 #       "lib": "runtime",
 #       "mw_version": "GC/1.3.2",
 #       "cflags": cflags_runtime,
-#       "progress_category": "dol",
 #       "objects": [
 #           Object(NonMatching, "runtime/__start.c"),
 #       ],
@@ -413,7 +410,6 @@ config.libs = [
         # matches the REL's mwld GC/2.7. runtime/__mem.c ties family-wide.
         "mw_version": "GC/2.7",
         "cflags": cflags_runtime,
-        "progress_category": "dol",
         "objects": [
             Object(Matching, "runtime/__mem.c"),
             Object(Matching, "runtime/__va_arg.c"),
@@ -428,7 +424,6 @@ config.libs = [
         # -str readonly) — see docs/MSL_TRANSFER.md "Phase 2 units".
         "mw_version": "GC/2.7",
         "cflags": cflags_msl,
-        "progress_category": "dol",
         "objects": [
             Object(Matching, "runtime/MSL_C/buffer_prep.c"),
             Object(Matching, "runtime/MSL_C/ctype.c"),
@@ -485,7 +480,6 @@ config.libs = [
         "lib": "engine",
         "mw_version": "GC/2.7",
         "cflags": cflags_engine,
-        "progress_category": "dol",
         "objects": [
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
         ],
@@ -497,7 +491,6 @@ config.libs = [
         # units"). Include dirs must be `-I- -I<dir>` (attached).
         "mw_version": "GC/1.2.5n",
         "cflags": cflags_sdk,
-        "progress_category": "dol",
         "objects": [
             Object(Matching, "sdk/si/SIBios.c"),
             Object(Matching, "sdk/ax/AXAux.c"),
@@ -550,7 +543,6 @@ config.libs = [
             # include/rel/float_statics.h: per-TU static initializer
             "-Iinclude",
         ],
-        "progress_category": "rel",
         "objects": [
             Object(Matching, "rel/evt_handlers_a.cpp"),
             Object(Matching, "rel/rel_a33cc.cpp"),

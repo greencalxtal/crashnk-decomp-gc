@@ -26,8 +26,7 @@ improvement), write what was tried under the item, commit and stop.
 
 ### Queue
 
-1. F5.1 progress report double count
-2. F4.4 next REL translation unit
+1. F4.4 next REL translation unit
 
 ---
 
@@ -188,10 +187,8 @@ Method: `docs/MSL_TRANSFER.md`, `docs/SDK_TRANSFER.md`.
 
 ### F5 CI and reporting
 
-- [ ] **F5.1 Progress report double count.** The "DOL" category of
-  `ninja progress` shows twice the real matched bytes (`configure.py`,
-  `progress_categories`); the "All" total is correct.
-  Done when: DOL + REL categories add up to the total.
+- [x] F5.1 Progress report double count: `ninja progress` shows only the
+  built-in "DOL" and "Modules" (REL) categories
 - [ ] F5.2 Checkout in CI. Every run so far has failed: the repository uses
   sha256 objects and `actions/checkout@v4` initializes sha1
   (`mismatched algorithms`).
