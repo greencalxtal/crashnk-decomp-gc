@@ -52,6 +52,28 @@ class Elf:
             elif s[1] != 8:  # not NOBITS
                 self.secs[nm] = d[s[4]:s[4] + s[5]]
 
+    def symtab_names(self):
+        """Names of all defined symbols in .symtab."""
+        d, end = self.d, self.end
+        e_shoff, = struct.unpack(end + "I", d[0x20:0x24])
+        e_shentsize, e_shnum, e_shstrndx = struct.unpack(end + "HHH", d[0x2E:0x34])
+        sh = [struct.unpack(end + "10I", d[e_shoff + i * e_shentsize:e_shoff + (i + 1) * e_shentsize]) for i in range(e_shnum)]
+        symtab = next((s for s in sh if s[1] == 2), None)
+        if symtab is None:
+            return []
+        strtab = sh[symtab[6]]
+        names = d[strtab[4]:strtab[4] + strtab[5]]
+        out = []
+        for i in range(symtab[5] // 16):
+            st_name, st_value, st_size, st_info, st_other, st_shndx = struct.unpack(
+                end + "IIIBBH", d[symtab[4] + i * 16:symtab[4] + (i + 1) * 16])
+            nm = names[st_name:names.find(b"\0", st_name)].decode()
+            if nm and st_shndx != 0:
+                out.append(nm)
+        return out
+
+
+
 
 TYPE_MASK = {
     0: 0x00000000,   # NONE
