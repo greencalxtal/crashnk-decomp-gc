@@ -54,6 +54,9 @@ struct Collision;
 struct Vec3 {
     f32 x, y, z;
     Vec3() {}
+    f32 X() const { return x; }
+    f32 Y() const { return y; }
+    f32 Z() const { return z; }
     Vec3(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
     Vec3(const Vec3& o) : x(o.x), y(o.y), z(o.z) {}
     Vec3& operator=(const Vec3& o) { x = o.x; y = o.y; z = o.z; return *this; }
@@ -201,6 +204,9 @@ struct Part {
     Mesh* mesh;             // 0x1E0
 };
 
+// parts of type 4 and 0x400 carry a mesh
+struct MeshPart : Part {};
+
 struct Model {
     u8 pad0[0x18];
     signed char flag : 1; signed char other : 7;
@@ -233,7 +239,7 @@ extern "C" void fn_1_A4550(Item* self, Allocator* allocator, Group* group);
 extern "C" Item* fn_1_A4578(Item* self, short flags);
 extern "C" void fn_1_A47C8(Item* self, Object* object, u8 flag);
 extern "C" void fn_1_179B38(Source* src, s32 line, s32 column, char* out, s32 size);
-extern "C" Iterator fn_1_2D79C(void* manager, s32 a, s32 b);
+extern "C" Iterator fn_1_2D79C(void* manager, s32 a, u8 b);
 extern "C" int fn_8003D81C(const char* a, const char* b);
 extern "C" Collision* fn_1_13A638(Allocator* allocator, const Vec3& a, const Vec3& b, const Vec3& c, const Vec3& d, s32 e);
 extern "C" void fn_1_13A6D8(Collision* collision);
@@ -290,8 +296,9 @@ extern "C" u8 fn_1_A4970(BoxItem* self, const char* name) {
         obox = level->orientedBoxes->get(i);
         if (fn_8003D81C(obox->name, name) == 0) {
             Vec3 base = obox->center;
-            Vec4 size(obox->size.x, obox->size.y, obox->size.z);
-            Quat q(Vec4(obox->axis.x, obox->axis.y, obox->axis.z), obox->angle);
+            // accessors, not members: retail's float register order needs them
+            Vec4 size(obox->size.X(), obox->size.Y(), obox->size.Z());
+            Quat q(Vec4(obox->axis.X(), obox->axis.Y(), obox->axis.Z()), obox->angle);
             Vec4 r = fn_1_17E3C(&q, &size);
             Vec3 half(r.x * 0.5f, r.y * 0.5f, r.z * 0.5f);
             base = base - half;
@@ -311,26 +318,34 @@ extern "C" u8 fn_1_A4970(BoxItem* self, const char* name) {
     return 0;
 }
 
+// The retail register allocation depends on the shape used here: every local
+// declared up front in this order, a cast to a part subclass, and the vertex
+// read through a Vec3 reference.
 extern "C" u8 fn_1_A4D38(BoxItem* self, const char* name) {
-    s32 i;
     void* scene = lbl_1_bss_60E68;
     void* list = *(void**)((u8*)lbl_1_bss_B130 + 8);
+    Part* p;
+    Mesh* mesh;
+    u32 k;
+    s32 j;
+    s32 i;
+    Model* model;
     for (i = 0; i < fn_1_231290(scene, list); i++) {
-        Model* model = fn_1_23147C(scene, list, i);
+        model = fn_1_23147C(scene, list, i);
         if (fn_8003D81C(fn_1_231510(scene, model), name) == 0) {
-            for (s32 j = 0; j < model->partCount; j++) {
-                Part* p = model->parts[j];
+            for (j = 0; j < model->partCount; j++) {
+                p = model->parts[j];
                 if (p->type == 0x400 || p->type == 4) {
-                    Part* part = p;
-                    Mesh* mesh = part->mesh;
+                    MeshPart* part = (MeshPart*)p;
+                    mesh = part->mesh;
                     if (model->flag) {
                         f32 minX, maxX, minY, maxY, minZ, maxZ;
                         minX = minY = minZ = 1000000.0f;
                         maxX = maxY = maxZ = -1000000.0f;
-                        for (u32 k = 0; k < mesh->vertCount; k++) {
+                        for (k = 0; k < mesh->vertCount; k++) {
                             Vec4 v = fn_1_28AC68(part, k);
                             // the reference keeps v in memory, as in retail
-                            const Vec4& vert = v;
+                            const Vec3& vert = *(const Vec3*)&v;
                             if (vert.x < minX) minX = vert.x;
                             if (vert.y < minY) minY = vert.y;
                             if (vert.z < minZ) minZ = vert.z;
