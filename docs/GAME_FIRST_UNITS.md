@@ -267,3 +267,9 @@ Done: `rel_a33cc.cpp` (owns 0xA3DFC, `.ctors` 0x274, `.bss` 0x23F48) and
 `evt_handlers_a.cpp` (0xA25C0..0xA33CC) has no initializer of its own, so
 either that TU does not include the header or it and `rel_a33cc.cpp` were
 one TU in the original; matching is unaffected.
+
+**Code after the initializer (found while carving the whole REL).** Template
+instantiations can follow `__sinit` in the same TU: in the Havok parsers the
+first functions after an initializer use the previous TU's class-name string.
+`tools/carve_rel.py` moves those back; other units may still start with a few
+functions of the TU before. Check the first functions of a unit when adopting.

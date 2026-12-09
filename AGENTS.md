@@ -47,7 +47,9 @@ then rerun `python3 configure.py`.
 ## Repo map
 
 - `config/GCNE7D/config.yml`: dtk input (modules, hashes, reloc overrides)
-- `config/GCNE7D/splits.txt`: unit/section ownership
+- `config/GCNE7D/splits.txt`: unit/section ownership (REL: `splits_rel.txt`,
+  whose `auto/` entries come from `tools/carve_rel.py`; map in
+  `docs/SUBSYSTEMS.md`)
 - `config/GCNE7D/symbols.txt`: symbol names and addresses
 - `config/GCNE7D/build.sha1`: expected hashes of `main.dol` and `main_rel.rel`
 - `configure.py`: compiler/linker flags, object matching status

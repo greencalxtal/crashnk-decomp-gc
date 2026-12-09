@@ -182,6 +182,9 @@ def main():
     verdicts = {}
     for u in carved_units():
         name = u["name"]
+        # carved but not reconstructed (tools/carve_rel.py): nothing to verify
+        if name.startswith(("auto/", "rel_runtime/")):
+            continue
         if args.only and not name.startswith({"sdk": "sdk/", "rel": "rel/", "msl": "runtime/MSL_C/", "runtime": "runtime/"}[args.only]):
             continue
         is_rel = name.startswith("rel/")

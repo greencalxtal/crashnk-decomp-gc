@@ -76,25 +76,19 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. **W0.2** Carve the whole REL into translation units automatically
-   (per-TU `.ctors` initializers, vtables, `.rodata` / `.bss` ownership;
-   `docs/GAME_FIRST_UNITS.md` section 8). Write the result to
-   `splits_rel.txt` as auto units and a subsystem map (`docs/SUBSYSTEMS.md`:
-   range, size, evidence for the name).
-   Done when: every REL `.text` byte belongs to a carved unit and `ninja` is green.
-2. **W0.3** Non-matching build mode: `configure.py --non-matching` links
+1. **W0.3** Non-matching build mode: `configure.py --non-matching` links
    equivalent objects; `docs/EQUIVALENT.md` exists; `ninja progress` also
    reports "functionally decompiled" = matched + equivalent.
    Done when: one equivalent function links in that mode.
-3. **W0.4** Compiler spike for the REL (one session): the deferred rows
+2. **W0.4** Compiler spike for the REL (one session): the deferred rows
    (section 4.4) with every GC compiler in `build/compilers/GC` and flag
    variants, and the source-shape hypothesis (direct global access folds
    `lis`+load; address taken or reused keeps `lis; addi`).
    Done when: the rows match or the result is recorded and they go equivalent.
-4. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
+3. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
    `igObject*`, `igMeta*`, engine math) and the two largest REL subsystems
    from `docs/SUBSYSTEMS.md`. Measure the pace (section 4.3).
-5. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+4. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -123,7 +117,7 @@ the root. `velocity-gcn.dol` on the disc is identical to the boot DOL.
 | Module | Contents |
 |---|---|
 | `main.dol` | CodeWarrior runtime, Dolphin SDK, Velocity/Alchemy engine (`ig*`), middleware (CRI, libpng, zlib) |
-| `main.rel` | REL v3, module id 1: the game code (C++) |
+| `main.rel` | REL v3, module id 1: the game code (C++), plus Havok (about 515 KB), qhull (about 205 KB) and zlib (`docs/SUBSYSTEMS.md`) |
 
 No DWARF and no symbol map: names come from string xrefs, vtables, REL tables
 and the PS2 decomp.
@@ -170,7 +164,7 @@ By port value, not by address:
    camera, HUD, front end, audio glue.
 3. SDK and MSL leftovers by source transfer (`docs/SDK_TRANSFER.md`,
    `docs/MSL_TRANSFER.md`): bulk, one worker, mostly mechanical.
-4. Middleware (CRI, libpng, zlib) from public sources where they exist.
+4. Middleware (CRI, libpng, zlib, qhull) from public sources where they exist.
 5. CodeWarrior runtime and TRK last; the port replaces most of it.
 
 ### 4.2 Per-function loop (worker)
@@ -270,6 +264,7 @@ GameCube build untouched) with the renderer and platform pieces of
 | Merge conflicts between workers | Disjoint ranges; coordinator owns `splits*.txt` merges |
 | Equivalent code is subtly wrong | Logged in `docs/EQUIVALENT.md`; checked against Dolphin in P3 |
 | Vita CPU budget | Native code, PGO, 500 MHz + 4th core, measure from P5 on |
+| Havok in the REL (about 515 KB) has no public source | Open: decompile it with the rest, or replace it in the port |
 | Alchemy engine has no reference source | Engine first; names from vtables and meta objects |
 | Licences of reused port code | P1 audit; keep every notice |
 | Game assets / IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` stay gitignored; port builds are personal |

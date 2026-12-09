@@ -47,7 +47,7 @@ Run `ninja` first; the tools come from `scripts/fetch_tools.sh`.
 
 ```sh
 python3 tools/draft_unit.py rel_a6348
-python3 tools/draft_unit.py auto_00_0013B304_text --context include/ig/ig_types.h
+python3 tools/draft_unit.py tu_08ac70 --context include/ig/ig_types.h
 python3 tools/draft_unit.py rel_a6348 -- -f fn_1_A63A4   # extra m2c arguments
 ```
 
@@ -66,6 +66,21 @@ decomp-permuter: `build/tools/venv/bin/python
 build/tools/decomp-permuter/permuter.py <dir>`, with `build/tools/binutils` on
 `PATH` and `<dir>` written by `tools/perm_setup.py`. Its parser is C only
 (workaround: `docs/GAME_FIRST_UNITS.md`).
+
+## `tools/carve_rel.py`
+
+Keeps all of the REL's `.text` assigned to units. `auto/tu_<address>.cpp`
+entries of `splits_rel.txt` are generated (cuts at the per-TU static
+initializers); every other entry is hand-written and preserved. The subsystem
+map is `docs/SUBSYSTEMS.md`.
+
+```sh
+python3 tools/carve_rel.py                   # rebuild the auto units
+python3 tools/carve_rel.py --unit tu_08ac70  # data sections a unit uses
+```
+
+After a merge conflict in `splits_rel.txt`, keep both sides' hand-written
+entries and run it again. `.dtors` lines in auto units are written by dtk.
 
 ## `scripts/adopt_unit.py`
 
@@ -86,7 +101,7 @@ with a DOL symbol it imports - this broke the REL link once).
 
 1. Reconstruct the source and place it under `src/`.
 2. Add a temporary carve to `splits*.txt` + an `Object()` line to
-   `configure.py`, then `python3 configure.py && ninja <unit>.o`.
+   `configure.py` (REL: then run `tools/carve_rel.py`), then `python3 configure.py && ninja <unit>.o`.
 3. Run `adopt_unit.py` for the unit. If it prints `MISMATCH`, iterate on
    the source (permuter: `tools/perm_setup.py <va> <size> [--rel]`,
    `tools/perm_rank.py`).

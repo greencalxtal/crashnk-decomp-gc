@@ -4,7 +4,7 @@
     python3 tools/draft_unit.py <unit> [--context FILE ...] [-- m2c args]
 
 <unit> is an objdiff unit name or a unique suffix of one, e.g. `rel_a6348`,
-`main_rel/auto_00_0013B304_text`. Run `ninja` first: the input is dtk's
+`main_rel/auto/tu_08ac70`. Run `ninja` first: the input is dtk's
 disassembly under build/<version>/.
 
 Output goes to build/<version>/draft/<unit>.c (gitignored: drafts are derived
