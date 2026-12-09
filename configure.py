@@ -495,6 +495,7 @@ config.libs = [
             Equivalent("ig/igNonRefCountedObjectList.cpp"),
             Equivalent("ig/igObjectList.cpp"),
             Equivalent("ig/igObjectRefArrayMetaField.cpp"),
+            Equivalent("ig/igObjectArray.cpp"),
         ],
     },
     {

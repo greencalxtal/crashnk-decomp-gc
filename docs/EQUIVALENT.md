@@ -36,6 +36,8 @@ Always finish with the second line: both modes write the same `build/` outputs.
 | `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D290` | 76 | 89.5 | same class-meta guard, two extra words around the meta load |
 | `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D2EC` | 140 | 57.0 | same field-registration calls in the same order; two extra words and different register choices |
 | `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D378` | 144 | 90.8 | same list registration; one word shorter |
+| `ig/igObjectArray.cpp` | `fn_8005D484` | 152 | 97.1 | retail keeps the element index unscaled in `r30` while GC/2.7 scales it into `r31` and swaps the value register; same loads, stores and refcount sequence |
+| `ig/igObjectArray.cpp` | `fn_8005D51C` | 36 | 77.8 | one `lwz` scheduled after the prologue store instead of before; same call |
 
 `ig/igNonRefCountedObjectList.cpp` and `ig/igObjectList.cpp` have every function
 at 100 % in objdiff but stay `Equivalent`: when a function's address is taken

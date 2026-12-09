@@ -55,6 +55,9 @@ ig/igObjectList.cpp:
 ig/igObjectRefArrayMetaField.cpp:
 	.text       start:0x8005D144 end:0x8005D408
 
+ig/igObjectArray.cpp:
+	.text       start:0x8005D408 end:0x8005D548
+
 runtime/MSL_C/abort_exit.c:
 	.text       start:0x800740C0 end:0x8007424C
 	.bss        start:0x802340E8 end:0x802341E8
