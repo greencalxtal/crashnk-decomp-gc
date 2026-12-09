@@ -489,6 +489,8 @@ config.libs = [
         "cflags": cflags_engine,
         "objects": [
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
+            Equivalent("ig/igNamedObject.cpp"),
+            Equivalent("ig/igNonRefCountedObjectList.cpp"),
         ],
     },
     {
