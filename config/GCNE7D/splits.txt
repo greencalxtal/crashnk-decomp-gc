@@ -1925,6 +1925,12 @@ ig/igMeta_800575B0.cpp:
 ig/igA_57600.cpp:
 	.text       start:0x80057600 end:0x80057644
 
+ig/igA_57644.cpp:
+	.text       start:0x80057644 end:0x800576FC
+
+ig/igA_576fc.cpp:
+	.text       start:0x800576FC end:0x800577A8
+
 ig/igMeta_800577A8.cpp:
 	.text       start:0x800577A8 end:0x800577D0
 
