@@ -387,10 +387,19 @@ def skeleton(name):
     else:
         # a macro invocation names the function too (the engine shapes);
         # prefer the one where it is the first argument, i.e. the definition
-        m = (re.search(rf"^\s*\w+\(\s*{re.escape(name)}\b.*$", text, re.M)
+        m = (re.search(rf"^[ \t]*\w+\([ \t]*{re.escape(name)}\b", text, re.M)
              or re.search(rf"^.*\b{re.escape(name)}\b.*$", text, re.M))
         if m:
-            body = m[0].strip() + "\n"
+            # the invocation may wrap over several lines: keep it whole
+            lines = text[m.start():].split("\n")
+            line = lines[0].strip()
+            depth = line.count("(") - line.count(")")
+            for extra in lines[1:]:
+                if depth <= 0:
+                    break
+                line += " " + extra.strip()
+                depth += extra.count("(") - extra.count(")")
+            body = line + "\n"
     for number, symbol in enumerate(unique(symbols), 1):
         body = re.sub(rf"\b{re.escape(symbol)}\b", f"${{s{number}}}", body)
     body = re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
