@@ -6651,7 +6651,19 @@ rel/twins/t_1a456c.cpp:
 	.text       start:0x001A456C end:0x001A4574
 
 auto/tu_1a4574.cpp:
-	.text       start:0x001A4574 end:0x001A638C
+	.text       start:0x001A4574 end:0x001A5F60
+
+rel/rel_1a5f60.cpp:
+	.text       start:0x001A5F60 end:0x001A5F98
+
+auto/tu_1a5f98.cpp:
+	.text       start:0x001A5F98 end:0x001A6224
+
+rel/rel_1a6224.cpp:
+	.text       start:0x001A6224 end:0x001A625C
+
+auto/tu_1a625c.cpp:
+	.text       start:0x001A625C end:0x001A638C
 
 rel/rel_1a638c.cpp:
 	.text       start:0x001A638C end:0x001A63C4
