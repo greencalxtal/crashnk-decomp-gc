@@ -21,7 +21,8 @@
  * count at +0xC). Retail size is larger; no code here allocates one. */
 class igMetaObject : public igObject {
 public:
-    igU8 _08[0x1C];
+    igU8 _08[0x18];
+    igU32 _20;
     igU32 _24;
     void* _28;
 };
