@@ -5633,10 +5633,14 @@ t_0128f8
 	release_holder fn_1_1296C s1=fn_800590E4 s2=fn_80006E00
 t_012b3c
 	get_global fn_1_12B3C s1=lbl_802334A8
+t_012c40
+	calls_seven_void fn_1_12C40 s1=fn_1_12E0C s2=fn_1_1309C s3=fn_1_12F48 s4=fn_1_12D00 s5=fn_1_130BC s6=fn_1_13290 s7=fn_1_12FF0
 t_012e08
 	empty fn_1_12E08
 t_01309c
 	forward_call fn_1_1309C s1=fn_800A2394
+t_013290
+	calls_seven_void fn_1_13290 s1=fn_8013F524 s2=fn_8013F00C s3=fn_8013E968 s4=fn_8013EBB0 s5=fn_8013E3F0 s6=fn_8013E170 s7=fn_8013C8B4
 t_013ea8
 	float_sinit_pad12 fn_1_13EA8
 t_014184
@@ -7354,6 +7358,8 @@ t_116bf4
 	forward_field4 fn_1_116BF4 s1=fn_1_116C18
 t_116fec
 	forward_field4 fn_1_116FEC s1=fn_1_117010
+t_1353d8
+	vec4_copy fn_1_1353D8
 t_13542c
 	float_sinit_pad12 fn_1_13542C
 t_135e54
@@ -8788,6 +8794,8 @@ t_1a0390
 	get_global fn_1_1A03B0 s1=lbl_1_bss_4AACC
 t_1a05d8
 	dtor fn_1_1A05D8 s1=lbl_1_data_24810 s2=fn_80006E00
+t_1a0acc
+	memcmp_eq_len8_arg0 fn_1_1A0ACC s1=memcmp
 t_1a0d28
 	empty fn_1_1A0D28
 t_1a1bf0
@@ -8899,6 +8907,8 @@ t_1ade98
 	forward_call fn_1_1ADE98 s1=fn_1_1C7C8C
 t_1b03e8
 	clear_ptr fn_1_1B03E8
+t_1b0e84
+	memcmp_eq_len20_unused fn_1_1B0E84 s1=memcmp
 t_1b1aa0
 	get_global fn_1_1B1AA0 s1=lbl_1_bss_4CBF0
 t_1b2418
@@ -8995,6 +9005,10 @@ t_1b8e20
 	forward_call fn_1_1B8E20 s1=fn_1_1D4698
 t_1b98bc
 	free_self fn_1_1B98BC
+t_1b9d24
+	memcmp_eq_len8_arg0 fn_1_1B9D24 s1=memcmp
+t_1bb014
+	memcmp_eq_len4_self fn_1_1BB014 s1=memcmp
 t_1bc394
 	empty fn_1_1BC394
 	empty fn_1_1BC398
@@ -9063,6 +9077,8 @@ t_1c52a8
 	get_global fn_1_1C52C8 s1=lbl_1_bss_4AB84
 t_1c7124
 	clear_ptr fn_1_1C7124
+t_1c8554
+	memcmp_eq_len20_unused fn_1_1C8554 s1=memcmp
 t_1cd3d4
 	forward_call fn_1_1CD3D4 s1=fn_1_1CE3E8
 t_1cd95c
@@ -9085,6 +9101,10 @@ t_1cdfc4
 t_1ce094
 	empty fn_1_1CE094
 	empty fn_1_1CE098
+t_1ce394
+	count_loop_calls fn_1_1CE394 s1=fn_801433C0 s2=fn_8014339C
+t_1ce440
+	count_loop_calls fn_1_1CE440 s1=fn_801433C0 s2=fn_8014339C
 t_1d0bc8
 	empty fn_1_1D0BC8
 t_1d257c
@@ -9222,6 +9242,8 @@ t_1e0264
 	get_global fn_1_1E0304 s1=lbl_80239550
 t_1e16a4
 	forward_call fn_1_1E16A4 s1=fn_8005B9F8
+t_1e1bf4
+	calls_seven_void fn_1_1E1BF4 s1=fn_1_1E1E3C s2=fn_1_1E2318 s3=fn_1_1E36B4 s4=fn_1_1E32C4 s5=fn_1_1E2F08 s6=fn_1_1E2B38 s7=fn_1_1E27B0
 t_1e1e3c
 	register_metaobject fn_1_1E1E3C s1=fn_1_1E1E64 s2=fn_80057158
 t_1e1fb0
@@ -9988,6 +10010,8 @@ t_2180b8
 	get_global fn_1_2180C8 s1=lbl_1_bss_5D510
 t_218300
 	get_global fn_1_218300 s1=lbl_1_bss_5D4E4
+t_218604
+	calls_seven_void fn_1_218604 s1=fn_1_2188E8 s2=fn_1_218DF4 s3=fn_1_219B3C s4=fn_1_219690 s5=fn_1_21918C s6=fn_1_21A398 s7=fn_1_219EF8
 t_2186f4
 	register_fields fn_1_2186F4 s1=fn_1_2188E8 s2=lbl_1_bss_5D8F8 s3=fn_800561D8
 t_2188e8
@@ -10143,6 +10167,8 @@ t_220bac
 	release_holder fn_1_220BAC s1=fn_800590E4 s2=fn_80006E00
 t_2210fc
 	get_global fn_1_2210FC s1=lbl_1_bss_5E554
+t_22111c
+	calls_six_void fn_1_22111C s1=fn_1_221494 s2=fn_1_221AD8 s3=fn_1_2220E8 s4=fn_1_2226C4 s5=fn_1_2232AC s6=fn_1_222BF4
 t_221494
 	register_metaobject fn_1_221494 s1=vvCorona_getMetaObject s2=fn_80057158
 t_221618
