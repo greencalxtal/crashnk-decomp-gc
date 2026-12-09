@@ -1657,6 +1657,9 @@ ig/igA_c9dc.cpp:
 ig/igA_ca48.cpp:
 	.text       start:0x8005CA48 end:0x8005CABC
 
+ig/igA_cabc.cpp:
+	.text       start:0x8005CABC end:0x8005CCA4
+
 ig/igMeta_8005CCA4.cpp:
 	.text       start:0x8005CCA4 end:0x8005CD10
 
