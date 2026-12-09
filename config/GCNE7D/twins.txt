@@ -261,6 +261,8 @@ main/twins/t_8003ac48
 	gmo_init_14 igGamecubeCallStackTracer_getMetaObject s2=fn_8003AB88 s3=lbl_80232FF0 s4=igCallStackTracer_getMetaObject s5=fn_8003AD74 s6=fn_8003AD64 s7=fn_80020E64 s8=lbl_801F6278
 main/twins/t_8003ad64
 	get_global fn_8003AD64 s1=lbl_80232A28
+main/twins/t_8003b134
+	virt_call_54 fn_8003B134
 main/twins/t_8003b460
 	const_m1 fn_8003B460
 	const_m1 fn_8003B468
@@ -542,6 +544,8 @@ main/twins/t_8004acdc
 	register_metaobject fn_8004ACDC s1=igMallocMemoryPool_getMetaObject s2=fn_80057158
 main/twins/t_8004ae28
 	getmeta fn_8004AE28 s1=lbl_80233420 s2=fn_8004ACDC
+main/twins/t_8004b124
+	virt_call_b4_arg fn_8004B124
 main/twins/t_8004b2c0
 	forward_call fn_8004B2C0 s1=fn_8004B1D4
 main/twins/t_8004b32c
@@ -558,6 +562,8 @@ main/twins/t_8004cd8c
 	register_metaobject fn_8004CD8C s1=fn_8004CDB4 s2=fn_80057158
 main/twins/t_8004ced0
 	getmeta fn_8004CED0 s1=lbl_80233468 s2=fn_8004CD8C
+main/twins/t_8004d44c
+	virt_call_54 fn_8004D44C
 main/twins/t_8004d510
 	const_m1 fn_8004D510
 main/twins/t_8004d518
@@ -742,8 +748,12 @@ main/twins/t_8006b4b8
 	get_global fn_8006B4C8 s1=lbl_80233AF0
 main/twins/t_8006b514
 	get_global fn_8006B514 s1=lbl_80233B10
+main/twins/t_8006bb68
+	virt_call_b4_arg fn_8006BB68
 main/twins/t_8006bba0
 	forward_call fn_8006BBA0 s1=fn_8004B32C
+main/twins/t_8006c0e8
+	virt_call_b4_arg fn_8006C0E8
 main/twins/t_8006c120
 	forward_call fn_8006C120 s1=fn_8004B32C
 main/twins/t_8006c1a8
@@ -1016,6 +1026,8 @@ main/twins/t_800867ac
 	empty fn_800867C0
 	empty fn_800867C4
 	empty fn_800867C8
+main/twins/t_800867cc
+	virt_call_54 fn_800867CC
 main/twins/t_800867f8
 	empty fn_800867F8
 main/twins/t_800867fc
