@@ -2200,6 +2200,9 @@ ig/igMeta_80060118.cpp:
 ig/igMeta_80060234.cpp:
 	.text       start:0x80060234 end:0x80060280
 
+ig/igA_60280.cpp:
+	.text       start:0x80060280 end:0x80060364
+
 ig/igMeta_80060364.cpp:
 	.text       start:0x80060364 end:0x800603B0
 
