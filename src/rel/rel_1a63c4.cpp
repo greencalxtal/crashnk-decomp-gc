@@ -32,8 +32,18 @@ struct Container {
     Base base;                      // 0x08
     u32 pad0C;                      // 0x0C
     s32 capacity;                   // 0x10
-    bool addUnique(Entry* entry);
 };
+
+template <class T>
+static inline bool findKey(Container& self, T* entry, bool& absent) {
+    for (s32 i = 0; i < self.capacity; i++) {
+        if (self.base.v2(entry, self.array[i])) {
+            absent = false;
+            return true;
+        }
+    }
+    return false;
+}
 
 extern "C" bool fn_1_1A63C4(Container* self, Entry* entry) {
     if (entry == 0) {
@@ -43,12 +53,7 @@ extern "C" bool fn_1_1A63C4(Container* self, Entry* entry) {
         return false;
     }
     bool absent = true;
-    for (s32 i = 0; i < self->capacity; i++) {
-        if (self->base.v2(entry, self->array[i])) {
-            absent = false;
-            break;
-        }
-    }
+    findKey(*self, entry, absent);
     if (!absent) {
         return false;
     }
