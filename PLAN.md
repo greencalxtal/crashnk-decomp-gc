@@ -91,12 +91,14 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    unsolved ones goes to exactly one worker. The GUI worker owns `fn_1_1B228C`
    and `fn_1_1B21D0` (45 copies each, 26 KB); the three widest (`fn_1_C084`,
    `fn_1_17A7A0`, `fn_1_C018`, 70 KB) are assigned in the REL briefs.
-   Status 2026-12-09: E1, R1, R2 merged and their ranges closed (E1 DOL 7.21 %,
-   R1 +768 B, R2 +1,848 B; twin adoption +121 KB, REL 5.50 %); E2 is partial
-   (~5 KB of its 80 KB range) and needs another worker.
+   Status 2026-12-09: E1, R1, R2 merged (E1 branch DOL 7.21 %); E1's long tail,
+   E2's remaining range and the R1/R2 leftovers are W2 tasks. Twin adoption
+   +121 KB, REL 5.50 %.
 2. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
-   Status 2026-12-09: scaffold merged (`port/`); engine init is blocked on the
-   W1 engine work (stages 3-5 need E1/E2), so its done criterion is not met.
+   Status 2026-12-09: scaffold merged (`port/`), and the second pass merged:
+   the PC build links and runs, 1 of 5 init stages pass. Next blockers in
+   order: `igObject` constructor (0x8005894C), `fn_80028178`,
+   `igMemoryPool_getMetaObject`, `fn_1_4030`.
 
 ---
 
