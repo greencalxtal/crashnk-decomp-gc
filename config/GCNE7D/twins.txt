@@ -5578,6 +5578,8 @@ t_00e738
 	float_sinit_pad12_global fn_1_E738 epsilon=lbl_1_bss_2F54 max=lbl_1_bss_2F58 min=lbl_1_bss_2F5C pad=lbl_1_bss_2F48
 t_00ecf0
 	init_list fn_1_ECF0
+t_00ed04
+	release_if_count fn_1_ED04 s1=fn_80006E00
 t_00ef60
 	float_sinit_pad12 fn_1_EF60
 t_00f5c8
@@ -5734,6 +5736,8 @@ t_020d7c
 	empty fn_1_20D7C
 t_020dbc
 	return_zero fn_1_20DBC
+t_020f14
+	release_if_count fn_1_20F14 s1=fn_80006E00
 t_021648
 	forward_call fn_1_21648 s1=fn_1_21334
 t_021934
@@ -5751,16 +5755,28 @@ t_021dec
 t_021df4
 	empty fn_1_21DF4
 	empty fn_1_21DF8
+t_02203c
+	release_if_count fn_1_2203C s1=fn_80006E00
 t_022e34
 	dtor fn_1_22E34 s1=lbl_1_data_328C s2=fn_80006E00
+t_023c28
+	release_if_count fn_1_23C28 s1=fn_80006E00
+t_023cf4
+	release_if_count fn_1_23CF4 s1=fn_80006E00
+t_023fe4
+	release_if_count fn_1_23FE4 s1=fn_80006E00
 t_024168
 	return_zero fn_1_24168
+t_02464c
+	release_if_count fn_1_2464C s1=fn_80006E00
 t_02559c
 	float_sinit_pad12_global fn_1_2559C epsilon=lbl_1_bss_7C44 max=lbl_1_bss_7C48 min=lbl_1_bss_7C4C pad=lbl_1_bss_7C38
 t_025a08
 	destruct_free_vtable4 fn_1_25A08
 t_025a5c
 	set_first fn_1_25A5C
+t_025a64
+	release_if_count fn_1_25A64 s1=fn_80006E00
 t_025e6c
 	field_store_c fn_1_25E6C
 t_025f70
@@ -5985,6 +6001,8 @@ t_04abd0
 	forward_call fn_1_4ABF0 s1=fn_8004B32C
 t_04cc20
 	set_first fn_1_4CC20
+t_04cc28
+	release_if_count fn_1_4CC28 s1=fn_80006E00
 t_04cc64
 	empty fn_1_4CC64
 	empty fn_1_4CC68
@@ -6062,6 +6080,8 @@ t_06988c
 	empty fn_1_6988C
 t_06bc74
 	float_sinit_pad12 fn_1_6BC74
+t_06bd00
+	release_if_count fn_1_6BD00 s1=fn_80006E00
 t_06c634
 	float_sinit_pad12 fn_1_6C634
 t_06c674
@@ -6078,6 +6098,8 @@ t_07a830
 	dtor_vtable4 fn_1_7A830 s1=lbl_1_data_E920 s2=fn_80006E00
 t_07ae0c
 	dtor fn_1_7AE0C s1=lbl_1_data_E930 s2=fn_80006E00
+t_07cfe0
+	release_if_count fn_1_7CFE0 s1=fn_80006E00
 t_080894
 	forward_member30 fn_1_80894 s1=fn_1_8A878
 t_080b14
@@ -6108,11 +6130,15 @@ t_08a4e4
 	dtor_vtable4 fn_1_8A4E4 s1=lbl_1_data_F7D0 s2=fn_80006E00
 t_08ab8c
 	dtor_vtable4 fn_1_8AB8C s1=lbl_1_data_F824 s2=fn_80006E00
+t_08aeb8
+	release_if_count fn_1_8AEB8 s1=fn_80006E00
 t_097cc8
 	return_zero fn_1_97CC8
 	return_zero fn_1_97CD0
 t_097cd8
 	const2 fn_1_97CD8
+t_098488
+	release_if_count fn_1_98488 s1=fn_80006E00
 t_09a170
 	float_sinit fn_1_9A170
 t_09a1a0
@@ -6284,10 +6310,16 @@ t_0adf10
 	release_holder fn_1_ADFF8 s1=fn_800590E4 s2=fn_80006E00
 t_0ae790
 	float_sinit_pad12 fn_1_AE790
+t_0ae888
+	release_if_count fn_1_AE888 s1=fn_80006E00
+t_0ae9f4
+	release_if_count fn_1_AE9F4 s1=fn_80006E00
 t_0b5910
 	float_sinit_pad12_global fn_1_B5910 epsilon=lbl_1_bss_2C334 max=lbl_1_bss_2C338 min=lbl_1_bss_2C33C pad=lbl_1_bss_2C328
 t_0b5940
 	init_list fn_1_B5940
+t_0b5954
+	release_if_count fn_1_B5954 s1=fn_80006E00
 t_0b5c74
 	float_sinit_pad12 fn_1_B5C74
 t_0b5e0c
@@ -6400,11 +6432,15 @@ t_0bed64
 	float_sinit_pad12 fn_1_BED64
 t_0c0770
 	float_sinit_pad12_global fn_1_C0770 epsilon=lbl_1_bss_2EE4C max=lbl_1_bss_2EE50 min=lbl_1_bss_2EE54 pad=lbl_1_bss_2EE40
+t_0c07c8
+	release_if_count fn_1_C07C8 s1=fn_80006E00
 t_0c15fc
 	return_one fn_1_C15FC
 t_0c1ea4
 	empty fn_1_C1EA4
 	float_sinit_pad12 fn_1_C1EA8
+t_0c1ee8
+	release_if_count fn_1_C1EE8 s1=fn_80006E00
 t_0c28a8
 	float_sinit_pad12 fn_1_C28A8
 t_0c2d58
@@ -6817,6 +6853,8 @@ t_0fb1b4
 	float_sinit_pad12 fn_1_FB1B4
 t_0fb1e4
 	set_first fn_1_FB1E4
+t_0fb1ec
+	release_if_count fn_1_FB1EC s1=fn_80006E00
 t_0fc120
 	destruct_free_vtable4 fn_1_FC120
 t_0fc174
@@ -7392,14 +7430,20 @@ t_177674
 	destruct_free_vtable4 fn_1_177674
 t_1776c8
 	return_one fn_1_1776C8
+t_17771c
+	release_if_count fn_1_17771C s1=fn_80006E00
 t_1782b0
 	float_sinit_pad12 fn_1_1782B0
+t_178390
+	release_if_count fn_1_178390 s1=fn_80006E00
 t_1783cc
 	empty fn_1_1783CC
 t_1789a0
 	float_sinit_pad12 fn_1_1789A0
 t_178a00
 	return_zero fn_1_178A00
+t_178ab8
+	release_if_count fn_1_178AB8 s1=fn_80006E00
 t_17a62c
 	register_metaobject fn_1_17A62C s1=vvigFsDevice_getMetaObject s2=fn_80057158
 t_17a7f4
@@ -10275,8 +10319,15 @@ t_26890c
 	float_sinit fn_1_26890C
 t_26ca54
 	release_pair fn_1_26CA54 s1=fn_1_2759A4 s2=fn_1_236F64
+t_26e918
+	release_if_count fn_1_26E918 s1=fn_80006E00
+	release_if_count fn_1_26E954 s1=fn_80006E00
+t_26f7e0
+	release_if_count fn_1_26F7E0 s1=fn_80006E00
 t_270d5c
 	empty fn_1_270D5C
+t_271a04
+	release_if_count fn_1_271A04 s1=fn_80006E00
 t_2759a4
 	release_owner fn_1_2759A4 s1=fn_1_27329C s2=fn_1_236D24 s3=fn_80006E00
 	release_owner fn_1_275A04 s1=fn_1_278024 s2=fn_1_236D24 s3=fn_80006E00
@@ -10336,6 +10387,9 @@ t_289490
 	release_owner fn_1_289550 s1=fn_1_2895B0 s2=fn_1_236D24 s3=fn_80006E00
 t_28a86c
 	float_sinit fn_1_28A86C
+t_28c9f8
+	release_if_count fn_1_28C9F8 s1=fn_80006E00
+	release_if_count fn_1_28CA34 s1=fn_80006E00
 t_28d728
 	float_sinit_global fn_1_28D728 epsilon=lbl_1_bss_66CF8 max=lbl_1_bss_66CFC min=lbl_1_bss_66D00
 t_28dd4c
@@ -10377,15 +10431,22 @@ t_2970dc
 	float_sinit fn_1_2970DC
 t_2971f4
 	forward_call fn_1_2971F4 s1=fn_1_297214
+t_297cc8
+	release_if_count fn_1_297CC8 s1=fn_80006E00
+	release_if_count fn_1_297D04 s1=fn_80006E00
 t_297de0
 	return_one fn_1_297DE0
 t_297de8
 	empty fn_1_297DE8
 	float_sinit fn_1_297DEC
+t_297e1c
+	release_if_count fn_1_297E1C s1=fn_80006E00
 t_297e58
 	float_sinit fn_1_297E58
 t_297e88
 	forward_call fn_1_297E88 s1=fn_1_297EA8
+t_299dd8
+	release_if_count fn_1_299DD8 s1=fn_80006E00
 t_299e7c
 	float_sinit fn_1_299E7C
 t_29a764
@@ -10398,6 +10459,8 @@ t_29a9d4
 	float_sinit fn_1_29A9D4
 t_29aa04
 	forward_call fn_1_29AA04 s1=fn_1_29AA24
+t_29bb0c
+	release_if_count fn_1_29BB0C s1=fn_80006E00
 t_29bbb0
 	float_sinit fn_1_29BBB0
 t_29bbe0
@@ -10420,6 +10483,8 @@ t_29f9b0
 	float_sinit fn_1_29F9B0
 t_29f9e0
 	forward_call fn_1_29F9E0 s1=fn_1_29FA00
+t_2a01b8
+	release_if_count fn_1_2A01B8 s1=fn_80006E00
 t_2a025c
 	float_sinit fn_1_2A025C
 t_2a0334
@@ -10513,6 +10578,8 @@ t_2b4224
 	empty fn_1_2B4224
 t_2b441c
 	dtor_derived fn_1_2B441C s1=lbl_1_data_38B38 s2=lbl_1_data_38AD0 s3=fn_80006E00
+t_2b456c
+	release_if_count fn_1_2B456C s1=fn_80006E00
 t_2b4648
 	dtor fn_1_2B4648 s1=lbl_1_data_38AD0 s2=fn_80006E00
 	float_sinit fn_1_2B4690
