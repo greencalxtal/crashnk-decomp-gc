@@ -3226,7 +3226,7 @@ auto/tu_1989e8.cpp:
 rel/gui_aspect_198b3c.cpp:
 	.text       start:0x00198B3C end:0x00198BA0
 
-auto/tu_198ba0.cpp:
+rel/gui_aspect_198ba0.cpp:
 	.text       start:0x00198BA0 end:0x00198C6C
 
 rel/gui_aspect_198c6c.cpp:
