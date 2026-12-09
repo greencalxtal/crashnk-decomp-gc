@@ -75,3 +75,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_5D7C8.cpp` | `fn_8005D7F0` | 40 | 99.5 | same element setter; one word differs in the index move |
 | `ig/igDirEntry_bab8.cpp` | `fn_8005BAB8` | 248 | 96.6 | same release loop, clear loop, capacity clamp and memset; GC/2.7 colours the count and loop index the other way round (r30/r29 vs retail r29/r30) |
 | `ig/igDirEntry_bbb0.cpp` | `fn_8005BBB0` | 196 | 98.6 | same release loop, `fn_80028808` call and clear loop; GC/2.7 colours the count and loop index the other way round |
+| `ig/igA_bc74.cpp` | `fn_8005BC74` | 236 | 93.6 | register colouring: retail keeps the found index in the loop register `r6` and copies it to `r29` only for the erase call, GC/2.7 joins it into `r29` early; retail also homes the value argument (`stw r5,8(r1)`), GC/2.7 does not |
+| `ig/igA_bc74.cpp` | `fn_8005BD60` | 296 | 97.0 | same colouring and the same missing argument home stores as `fn_8005BC74` |
+| `ig/igA_bc74.cpp` | `fn_8005BE88` | 124 | 96.6 | identical instructions; GC/2.7 uses a 16-byte frame where retail's 32-byte frame keeps the value argument in its home slot |
+| `ig/igA_bc74.cpp` | `fn_8005BF04` | 212 | 90.4 | string-header release folded onto `_p` (the known GC/2.7 fold, see `fn_80058140`) plus a callee-saved register rotation |
+| `ig/igA_c150.cpp` | `fn_8005C150` | 388 | 96.3 | same bubble sort and ref-counted setters; GC/2.7 swaps the count and element registers (r31/r29) and lays the loop exits out differently |
