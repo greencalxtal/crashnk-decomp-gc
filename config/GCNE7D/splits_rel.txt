@@ -7156,8 +7156,11 @@ auto/tu_1dece8.cpp:
 rel/twins/t_1dee34.cpp:
 	.text       start:0x001DEE34 end:0x001DEE88
 
-auto/tu_1dee88.cpp:
-	.text       start:0x001DEE88 end:0x001DF1AC
+rel/rel_1dee88.cpp:
+	.text       start:0x001DEE88 end:0x001DEEE4
+
+auto/tu_1deee4.cpp:
+	.text       start:0x001DEEE4 end:0x001DF1AC
 
 rel/twins/t_1df1ac.cpp:
 	.text       start:0x001DF1AC end:0x001DF1D4
