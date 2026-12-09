@@ -3403,9 +3403,10 @@ auto/tu_1d469c.cpp:
 	.text       start:0x001D469C end:0x001D4AEC
 	.ctors      start:0x00000608 end:0x0000060C
 
-auto/tu_1d4aec.cpp:
+rel/rel_1d4aec.cpp:
 	.text       start:0x001D4AEC end:0x001D634C
 	.ctors      start:0x0000060C end:0x00000610
+	.bss        start:0x00053060 end:0x000530EC
 
 auto/tu_1d634c.cpp:
 	.text       start:0x001D634C end:0x001DAC08
