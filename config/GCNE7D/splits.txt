@@ -773,6 +773,9 @@ main/twins/t_80031ca0.cpp:
 main/twins/t_80031e90.cpp:
 	.text       start:0x80031E90 end:0x80031EB0
 
+ig/igMeta_80031EB0.cpp:
+	.text       start:0x80031EB0 end:0x80031F00
+
 main/twins/t_800320b0.cpp:
 	.text       start:0x800320B0 end:0x800320D8
 
