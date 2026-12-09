@@ -3255,7 +3255,13 @@ rel/twins/t_1a456c.cpp:
 	.text       start:0x001A456C end:0x001A4574
 
 auto/tu_1a4574.cpp:
-	.text       start:0x001A4574 end:0x001AF858
+	.text       start:0x001A4574 end:0x001AB294
+
+rel/ui_1ab294.cpp:
+	.text       start:0x001AB294 end:0x001AB3F0
+
+auto/tu_1ab3f0.cpp:
+	.text       start:0x001AB3F0 end:0x001AF858
 	.ctors      start:0x000005BC end:0x000005C0
 
 auto/tu_1af858.cpp:
