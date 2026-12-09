@@ -3152,7 +3152,13 @@ auto/tu_1789d0.cpp:
 	.ctors      start:0x0000059C end:0x000005A0
 
 auto/tu_178aa4.cpp:
-	.text       start:0x00178AA4 end:0x0017AFB0
+	.text       start:0x00178AA4 end:0x0017A7A0
+
+rel/rel_17a7a0.cpp:
+	.text       start:0x0017A7A0 end:0x0017A7F4
+
+auto/tu_17a7f4.cpp:
+	.text       start:0x0017A7F4 end:0x0017AFB0
 
 rel/twins/t_17afb0.cpp:
 	.text       start:0x0017AFB0 end:0x0017AFB4
