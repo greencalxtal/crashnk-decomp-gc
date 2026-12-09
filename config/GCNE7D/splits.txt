@@ -1912,6 +1912,9 @@ ig/igObjectList.cpp:
 ig/igA_c66c.cpp:
 	.text       start:0x8005C66C end:0x8005C704
 
+ig/igA_c704.cpp:
+	.text       start:0x8005C704 end:0x8005C784
+
 ig/igMeta_8005C970.cpp:
 	.text       start:0x8005C970 end:0x8005C9DC
 
