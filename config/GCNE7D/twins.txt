@@ -656,6 +656,8 @@ main/twins/t_80066804
 	sscanf_wrap fn_80066804 s1=lbl_801FBF10 s2=sscanf
 main/twins/t_80066928
 	const2 fn_80066928
+main/twins/t_80066930
+	virt_call_80_short fn_80066930
 main/twins/t_80066964
 	const2 fn_80066964
 main/twins/t_8006696c
@@ -992,6 +994,8 @@ main/twins/t_80072c40
 	sscanf_wrap fn_80072C40 s1=lbl_801FDC50 s2=sscanf
 main/twins/t_80072d20
 	const2 fn_80072D20
+main/twins/t_80072d28
+	virt_call_80_short fn_80072D28
 main/twins/t_80072da0
 	const2 fn_80072DA0
 main/twins/t_80072da8
@@ -1425,6 +1429,8 @@ main/twins/t_8009058c
 	auto_8003ed24 igGeometryMaskAttr_getMetaObject s1=fn_80088EC4 s2=fn_800904E4 s3=lbl_802394B8 s4=igVisualAttribute_getMetaObject s5=fn_800906F4 s6=fn_80086A54 s7=fn_800906A8 s8=lbl_802010A0
 main/twins/t_800906a8
 	getmeta fn_800906A8 s1=lbl_802394B8 s2=fn_80090564
+main/twins/t_80090aac
+	virt_call_64_post fn_80090AAC s1=fn_80058A5C
 main/twins/t_80090bbc
 	empty fn_80090BBC
 	get_global fn_80090BC0 s1=lbl_802394C0
@@ -1432,6 +1438,8 @@ main/twins/t_80090cd8
 	register_metaobject fn_80090CD8 s1=igGeometrySetAttr_getMetaObject s2=fn_80057158
 main/twins/t_80090e24
 	getmeta fn_80090E24 s1=lbl_802394C0 s2=fn_80090CD8
+main/twins/t_800912b4
+	virt_call_64_post fn_800912B4 s1=fn_80058A5C
 main/twins/t_80091428
 	get_global fn_80091428 s1=lbl_802394E0
 main/twins/t_8009157c
@@ -1578,6 +1586,8 @@ main/twins/t_80094ca0
 	register_metaobject fn_80094CA0 s1=igProjectionMatrixAttr_getMetaObject s2=fn_80057158
 main/twins/t_80094de4
 	getmeta fn_80094DE4 s1=lbl_802395D0 s2=fn_80094CA0
+main/twins/t_80095190
+	virt_call_64_post fn_80095190 s1=fn_80058A5C
 main/twins/t_80095264
 	empty fn_80095264
 	get_global fn_80095268 s1=lbl_802395D8
@@ -1589,6 +1599,8 @@ main/twins/t_8009550c
 	getmeta fn_8009550C s1=lbl_802395D8 s2=fn_800953C0
 main/twins/t_80095918
 	empty fn_80095918
+main/twins/t_8009591c
+	virt_call_64_post fn_8009591C s1=fn_80058A5C
 main/twins/t_800959dc
 	get_global fn_800959DC s1=lbl_80239628
 main/twins/t_80095b30
@@ -1597,6 +1609,8 @@ main/twins/t_80095b58
 	auto_80054788 igRenderListAttr_getMetaObject s1=fn_80088EC4 s2=fn_80095A5C s3=lbl_80239628 s4=igVisualAttribute_getMetaObject s5=fn_80095CC8 s6=fn_80086A54 s7=lbl_80202A98 s8=fn_80095C7C s9=lbl_80202AA0
 main/twins/t_80095c7c
 	getmeta fn_80095C7C s1=lbl_80239628 s2=fn_80095B30
+main/twins/t_80095f84
+	virt_call_64_post fn_80095F84 s1=fn_80058A5C
 main/twins/t_80095ffc
 	get_global fn_80095FFC s1=lbl_80239638
 main/twins/t_800960e0
@@ -1639,6 +1653,8 @@ main/twins/t_80096e30
 	getmeta fn_80096E30 s1=lbl_80239670 s2=fn_80096CEC
 main/twins/t_80097294
 	empty fn_80097294
+main/twins/t_800976b4
+	virt_call_64_post fn_800976B4 s1=fn_80058A5C
 main/twins/t_8009777c
 	get_global fn_8009777C s1=lbl_80239688
 main/twins/t_8009781c
@@ -3641,6 +3657,8 @@ main/twins/t_80101d48
 	forward_call fn_80101D48 s1=fn_800FCEE4
 main/twins/t_80101d68
 	call_global fn_80101D68 s1=lbl_8023F7B8 s2=fn_80102090
+main/twins/t_80102050
+	pre_virt_call_70 fn_80102050 s1=fn_800FCF30
 main/twins/t_801035fc
 	return_zero fn_801035FC
 	return_zero fn_80103604
@@ -3905,6 +3923,8 @@ main/twins/t_801171a0
 	auto_80089280 igLightStateSet_getMetaObject s1=fn_80125230 s2=fn_80116F8C s3=lbl_80240948 s4=igGroup_getMetaObject s5=fn_80117310 s6=fn_800EB7B8 s7=lbl_80219048 s8=fn_801172C4 s9=lbl_80219050
 main/twins/t_801172c4
 	getmeta fn_801172C4 s1=lbl_80240948 s2=fn_80117178
+main/twins/t_8011778c
+	pre_virt_call_70 fn_8011778C s1=fn_80112D54
 main/twins/t_80117814
 	get_global fn_80117814 s1=lbl_80240950
 main/twins/t_80117824
@@ -4150,6 +4170,8 @@ main/twins/t_801251d4
 	getmeta fn_801251D4 s1=lbl_80241B78 s2=fn_80125090
 main/twins/t_80125220
 	get_global fn_80125220 s1=lbl_80241B78
+main/twins/t_801252e8
+	pre_virt_call_70 fn_801252E8 s1=fn_8011CE18
 main/twins/t_8012535c
 	get_global fn_8012535C s1=lbl_80241B88
 	register_metaobject fn_8012536C s1=igShader2_getMetaObject s2=fn_80057158
