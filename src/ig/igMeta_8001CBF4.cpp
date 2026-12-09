@@ -9,8 +9,8 @@ extern "C" void* fn_80054328(void* a, void* b, void* c, int size);
 
 extern "C" void* fn_8001CBF4() {
     if (lbl_802329CC == 0) {
-        lbl_802329CC = 1;
         lbl_802329C8 = 0;
+        lbl_802329CC = 1;
     }
     if (lbl_802329C8 == 0)
         lbl_802329C8 = fn_80054328(lbl_801F0A78, 0, 0, 0);
