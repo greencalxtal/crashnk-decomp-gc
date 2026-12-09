@@ -675,10 +675,13 @@ rel/rel_a5ed0.cpp:
 	.text       start:0x000A5ED0 end:0x000A60F4
 	.ctors      start:0x0000028C end:0x00000290
 	.rodata     start:0x00014D98 end:0x00014DA0
+	.bss        start:0x00025260 end:0x00025278
 
-auto/tu_0a60f4.cpp:
+rel/rel_a60f4.cpp:
 	.text       start:0x000A60F4 end:0x000A6328
 	.ctors      start:0x00000290 end:0x00000294
+	.rodata     start:0x00014DA0 end:0x00014DA8
+	.bss        start:0x00025618 end:0x00025630
 
 rel/evt_apply_setters_a6328.cpp:
 	.text       start:0x000A6328 end:0x000A6348

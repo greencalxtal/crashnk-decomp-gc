@@ -558,6 +558,7 @@ config.libs = [
             Object(Matching, "rel/rel_a5260.cpp"),
             Object(Matching, "rel/rel_a5b54.cpp"),
             Equivalent("rel/rel_a5ed0.cpp"),
+            Equivalent("rel/rel_a60f4.cpp"),
             Object(Matching, "rel/evt_apply_setters_a6328.cpp"),
             Object(Matching, "rel/rel_a6348.cpp"),
             Object(Matching, "rel/evt_apply_setters_a66a0.cpp"),

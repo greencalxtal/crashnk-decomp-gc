@@ -80,12 +80,7 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. **W0.4** Compiler spike for the REL (one session): the deferred rows
-   (section 4.4) with every GC compiler in `build/compilers/GC` and flag
-   variants, and the source-shape hypothesis (direct global access folds
-   `lis`+load; address taken or reused keeps `lis; addi`).
-   Done when: the rows match or the result is recorded and they go equivalent.
-2. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
+1. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
    same instructions once data symbols, call targets and local labels are
    ignored, generates source for the copies of a solved one, and ranks the
    unsolved groups for the workers by the bytes each would unlock.
@@ -94,11 +89,11 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    are unmatched copies of matched ones. These are candidates, not matches.
    Done when: the groups are listed and those 713 are matched in the build, or
    the reason they cannot be is recorded.
-3. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
+2. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
    Alchemy engine core (`igMemory*`, `igObject*`, `igMeta*`, engine math), 1 on
    REL rendering and effects, 1 on REL GUI and menus (`docs/SUBSYSTEMS.md`).
    Measure the pace (section 4.3).
-4. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+3. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -200,6 +195,7 @@ each merge here.
 |---|---|---|---|---|
 | 2026-12-09 | 2.53 | 0 | n/a (old method) | 1 |
 | 2026-12-09 | 2.53 | 0.01 | n/a (W0.3, tooling) | 1 |
+| 2026-12-09 | 2.54 | 0.01 | n/a (W0.4, two equivalent rows) | 2 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
 more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
@@ -216,12 +212,20 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
   struct through a reference to another vector type, compound operators
   behind a `static inline` helper (`fn_1_A5884` in `rel_a5260.cpp`), callee
   parameter widths (`u8`, not `s32`).
-- Deferred rows 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328: dtors and destroy
-  methods match GC/2.7; the constructors and `fn_1_A6008` do not (retail
-  folds `lis`+load where GC/2.7 emits `lis; addi; load`;
-  GC/3.0a3 reproduces `fn_1_A6008` at 25/26 words but emits `cmpwi` for
-  `cmplwi`). Queue item W0.4. The first row is the equivalent unit
-  `rel/rel_a5ed0.cpp`; the second has no source yet.
+- Deferred rows 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328, closed by W0.4
+  (2026-12-09): both are equivalent units now (`rel/rel_a5ed0.cpp`,
+  `rel/rel_a60f4.cpp`). All 20 GC compilers plus flag variants were swept:
+  GC/2.7 (identical 1.3.2..2.7) matches every function of both rows except
+  `fn_1_A5ED0` (same 37 instructions, different schedule) and `fn_1_A6008`;
+  the 3.0a3+ family folds `lis`+load and gets `fn_1_A6008` to 25/26 words but
+  regresses the rest (`cmpwi` for `cmplwi`, no `__sinit`, other pooling). No
+  flag or source shape (extern global, array, address taken, reused local,
+  struct wrapper, float local/static) changes the fold: GC/2.7 never folds
+  `lis`+load for an extern global, while retail does. The retail profile
+  suggests an intermediate compiler between 2.7 and 3.0a3 that is not in
+  `build/compilers/GC`. The `__sinit` `.bss` blocks were carved
+  (0x25260..0x25278 and 0x25618..0x25630, 12 bytes of pad before the float
+  statics); both static initializers now match 100 %.
 - Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`.
 

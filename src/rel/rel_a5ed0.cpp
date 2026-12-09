@@ -10,7 +10,11 @@
 // placeholders: only offsets and vtable slots are verified from the retail
 // code. Vtables lbl_1_data_104A0 (derived) and lbl_1_data_104C4 (base) are
 // retail .data, not defined here.
+//
+// 12 bytes of .bss ahead of the float statics: nothing in .text references
+// them, but retail's pool puts the floats at +0xC (0x2526C..0x25278).
 
+static unsigned char sBssPad[12];
 #include "rel/float_statics.h"
 
 typedef signed long s32;
