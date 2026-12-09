@@ -49,6 +49,9 @@ Decisions:
   a measured pace and a gate that forces a rethink if the pace is missed.
 - No full static recomp. `ppc2c` (the `crashwoc-vita` method) is kept only
   for the last stubborn functions once the decomp is past ~95 %.
+- Havok is decompiled, not replaced, and comes last of the REL work: another
+  physics library would change kart handling and collisions, and the game's
+  physics uses Havok classes directly.
 
 ## How to work
 
@@ -85,9 +88,10 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    variants, and the source-shape hypothesis (direct global access folds
    `lis`+load; address taken or reused keeps `lis; addi`).
    Done when: the rows match or the result is recorded and they go equivalent.
-3. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
-   `igObject*`, `igMeta*`, engine math) and the two largest REL subsystems
-   from `docs/SUBSYSTEMS.md`. Measure the pace (section 4.3).
+3. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
+   Alchemy engine core (`igMemory*`, `igObject*`, `igMeta*`, engine math), 1 on
+   REL rendering and effects, 1 on REL GUI and menus (`docs/SUBSYSTEMS.md`).
+   Measure the pace (section 4.3).
 4. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
@@ -166,6 +170,10 @@ By port value, not by address:
    `docs/MSL_TRANSFER.md`): bulk, one worker, mostly mechanical.
 4. Middleware (CRI, libpng, zlib, qhull) from public sources where they exist.
 5. CodeWarrior runtime and TRK last; the port replaces most of it.
+
+Havok (REL) follows the other REL subsystems of item 2. Before assigning it,
+check whether the game runs its text-file parsers (from 0x24001C,
+`docs/SUBSYSTEMS.md`): code it never runs can stay out of the port.
 
 ### 4.2 Per-function loop (worker)
 
@@ -264,7 +272,7 @@ GameCube build untouched) with the renderer and platform pieces of
 | Merge conflicts between workers | Disjoint ranges; coordinator owns `splits*.txt` merges |
 | Equivalent code is subtly wrong | Logged in `docs/EQUIVALENT.md`; checked against Dolphin in P3 |
 | Vita CPU budget | Native code, PGO, 500 MHz + 4th core, measure from P5 on |
-| Havok in the REL (about 515 KB) has no public source | Open: decompile it with the rest, or replace it in the port |
+| Havok in the REL (about 515 KB) has no public source | Decompile it last (section 4.1); its real cost is judged after the 14-day gate (4.3) |
 | Alchemy engine has no reference source | Engine first; names from vtables and meta objects |
 | Licences of reused port code | P1 audit; keep every notice |
 | Game assets / IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` stay gitignored; port builds are personal |
