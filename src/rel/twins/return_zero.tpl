@@ -1,4 +1,4 @@
 //@ reference: fn_1_1DC84C
-extern "C" s32 ${name}(void) {
+extern "C" int ${name}(void) {
     return 0;
 }

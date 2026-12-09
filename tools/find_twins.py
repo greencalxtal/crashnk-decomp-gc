@@ -492,7 +492,7 @@ def split_conflicts(grouped, known):
                 for line in body.splitlines():
                     if not line.startswith("extern"):
                         continue
-                    sig = signature(line, set(c.args.values()))
+                    sig = signature(line, set(c.args.values()) | {c.function.name})
                     if sig is None:
                         continue
                     name, shape = sig
