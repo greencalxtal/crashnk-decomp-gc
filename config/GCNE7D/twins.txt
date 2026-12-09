@@ -4434,6 +4434,8 @@ main/twins/t_8013c6c4
 	register_metaobject fn_8013C6C4 s1=igVertexArrayHelper_getMetaObject s2=fn_80057158
 main/twins/t_8013c800
 	getmeta fn_8013C800 s1=lbl_802424F0 s2=fn_8013C6C4
+main/twins/t_8013c84c
+	create1_8013c84c fn_8013C84C s3=lbl_8021DEF0
 main/twins/t_8013c8b4
 	register_metaobject fn_8013C8B4 s1=igBoolObject_getMetaObject s2=fn_80057158
 main/twins/t_8013c9f8
@@ -4481,12 +4483,16 @@ main/twins/t_8013de68
 	auto_8002a230 igDataPump_getMetaObject s1=fn_801405BC s2=fn_8013DCB4 s3=lbl_80242528 s4=fn_80058D54 s5=fn_8013DFD8 s6=fn_80010750 s7=lbl_8021E1F8 s8=fn_8013DF8C s9=lbl_8021E200
 main/twins/t_8013df8c
 	getmeta fn_8013DF8C s1=lbl_80242528 s2=fn_8013DE40
+main/twins/t_8013e108
+	create1_8013c84c fn_8013E108 s3=lbl_8021E2D0
 main/twins/t_8013e170
 	register_metaobject fn_8013E170 s1=igFloatObject_getMetaObject s2=fn_80057158
 main/twins/t_8013e2b4
 	getmeta fn_8013E2B4 s1=lbl_80242540 s2=fn_8013E170
 main/twins/t_8013e378
 	get_global fn_8013E378 s1=lbl_80242540
+main/twins/t_8013e388
+	create1_8013c84c fn_8013E388 s3=lbl_8021E344
 main/twins/t_8013e3f0
 	register_metaobject fn_8013E3F0 s1=fn_8013E418 s2=fn_80057158
 main/twins/t_8013e534
@@ -4852,6 +4858,8 @@ main/twins/t_80148db0
 	get_global fn_80148DB0 s1=lbl_80242708
 main/twins/t_80148dc0
 	register_fields fn_80148DC0 s1=fn_80148E74 s2=lbl_80242708 s3=fn_800561D8
+main/twins/t_80148e00
+	create2_80148e00 fn_80148E00 s3=lbl_80221670 s4=lbl_8021FC50
 main/twins/t_80148e74
 	register_metaobject fn_80148E74 s1=igGuiComponentController_getMetaObject s2=fn_80057158
 main/twins/t_80148fb0
@@ -4918,6 +4926,8 @@ main/twins/t_8014be8c
 	getmeta fn_8014BE8C s1=lbl_80242778 s2=fn_8014BD40
 main/twins/t_8014c0d8
 	register_fields fn_8014C0D8 s1=fn_8014C18C s2=lbl_802427A8 s3=fn_800561D8
+main/twins/t_8014c118
+	create2_80148e00 fn_8014C118 s3=lbl_80221670 s4=lbl_80220348
 main/twins/t_8014c18c
 	register_metaobject fn_8014C18C s1=igWindowSizeObserver_getMetaObject s2=fn_80057158
 main/twins/t_8014c2c8
@@ -5148,6 +5158,8 @@ main/twins/t_801675b0
 main/twins/t_80167684
 	get_global fn_80167684 s1=lbl_802428F8
 	get_global fn_80167694 s1=lbl_802429C0
+main/twins/t_801676a4
+	create2_80148e00 fn_801676A4 s3=lbl_8021F8C8 s4=lbl_80224654
 main/twins/t_80167718
 	register_metaobject fn_80167718 s1=igWindowResizeEventReceiver_getMetaObject s2=fn_80057158
 main/twins/t_80167864
