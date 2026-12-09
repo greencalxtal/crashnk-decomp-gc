@@ -118,11 +118,8 @@ python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
   units to the `engine` lib, so no per-copy file is committed. It is
   incremental: running it again changes nothing.
 - **Limiting a run**: `--max-units N` adopts at most N units, largest first;
-  `--template-only NAME` restricts the run to one template (repeatable). Both
-  are for the DOL: mwld 1.3.2 leaks input file handles and breaks once a handle
-  reaches 0x8000 (about 8,190 opens), which the DOL reaches at roughly 380
-  twin units (each costs a twin object plus the auto unit split in two). The
-  REL has no such limit with mwld 2.7.
+  `--template-only NAME` restricts the run to one template (repeatable). Use
+  them to bisect a bad template or to keep an adoption under a linker limit.
 - **Checking**: same instructions does not mean same source. `verify_units.py`
   masks relocated words, so only the retail hash proves that each copy refers
   to the right symbols: always finish with a full `ninja`.
@@ -144,26 +141,28 @@ equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
 |---|---|---|---|
 | `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
 
-DOL candidates when the DOL path was added (2026-12-09): 2,817 unmatched copies
-of matched functions (163,184 B) in 50 groups. 355 (44,244 B) are adopted in
-355 units:
+DOL candidates measured on 2026-12-09: 2,817 unmatched copies of matched
+functions (163,184 B) in 50 groups. 2,500 (130,044 B) are adopted in 2,053
+units, from 13 templates (`get_global`, `register_metaobject`, `getmeta`,
+`empty`, `register_fields`, `forward_call`, `create5_14`, `gmo_fields_14`,
+`singleton`, `release_holder`, `dtor_vtable4`, `dtor`, `set_first`); 485 copies
+(39,580 B) in 46 groups have no template yet, and 2 are refused:
 
-| Template | Adopted | Group size | Reason for the rest |
-|---|---|---|---|
-| `getmeta` | 272 | 76 B | mwld 1.3.2 handle limit |
-| `gmo_fields_14` | 83 | 284 B | mwld 1.3.2 handle limit |
+- `fn_80007578`, `fn_80008910`: their retail functions have
+  `extab`/`extabindex` entries. The split hands those sections to the twin
+  unit, but template source has no exception handling to emit them, so
+  `--apply` parses `extabindex` and rejects such copies. (The `.text` still
+  scores 100 %, which is why only the module hash catches it.)
 
-`gmo_fields_14` names the meta init helper as a placeholder: 74 of its copies
-call a class-specific one instead of `fn_80028178`, and `mwcc_sweep.py` scores
-the parameterised source 71/71 words with GC/2.7.
+`gmo_fields_14` names the meta init helper as a placeholder: some of its
+copies call a class-specific one instead of `fn_80028178`, and
+`mwcc_sweep.py` scores the parameterised source 71/71 words with GC/2.7.
 
-The DOL link is the limit, not matching: with the current one-object-per-unit
-cost it fails at about 380 twin units. Raising `ulimit -n` does not lift it:
-the shell already runs at 524,288 (soft = hard) and the same link fails at
-8,192 too, because mwld 1.3.2 truncates its own 16-bit guest file handle once
-it reaches 0x8000 (about 8,190 opens). Adopting whole auto units (no extra
-split object), a newer mwld, or a chunked partial link would adopt more; the
-remaining 2,462 copies (118,940 B) are listed in `dol_twins.txt`.
+The DOL link once limited adoption: mwld 1.3.2 truncates its 16-bit guest file
+handle at 0x8000 (about 8,190 opens), and old wibo handed out handles past
+that, so the link died around 380 twin units. wibo 1.0.3 fixed the handle
+values and the full set links. Raising `ulimit -n` never helped (the shell
+already runs at 524,288).
 
 The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
 was hit.
