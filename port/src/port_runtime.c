@@ -65,10 +65,9 @@ size_t port_trap_count(void) { return g_count; }
 const char *port_trap_name(size_t i) { return i < g_count ? g_names[i] : NULL; }
 const char *port_last_blocker(void) { return g_blocker; }
 
-void port_trap(const char *symbol)
+void port_trap(const char *symbol, void *caller)
 {
     load_env_mode();
-    void *caller = __builtin_return_address(0);
     int first = remember(symbol);
     if (g_mode == PORT_TRAP_CONTINUE) {
         if (first)

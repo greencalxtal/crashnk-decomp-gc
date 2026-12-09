@@ -19,8 +19,10 @@ typedef enum { PORT_TRAP_ABORT = 0, PORT_TRAP_STAGE = 1, PORT_TRAP_CONTINUE = 2 
 void port_trap_set_mode(port_trap_mode mode);
 port_trap_mode port_trap_get_mode(void);
 
-/* Called by every function stub. Never returns in abort and stage modes. */
-void port_trap(const char *symbol);
+/* Called by every function stub. `caller` is the stub's return address, i.e.
+ * the engine code that needed the missing function. Never returns in abort and
+ * stage modes. */
+void port_trap(const char *symbol, void *caller);
 
 /* Data stubs live on PROT_NONE pages: any access reports the symbol. Called
  * once from a constructor; PORT_NO_DATA_GUARD=1 turns it off. */

@@ -166,7 +166,7 @@ def main():
     for i, n in enumerate(fns):
         # returns 0 so that survey mode (PORT_TRAP=continue) sees a null result
         out.append(f'long long port_fn_{i}(void) __asm__("{c_escape(n)}");')
-        out.append(f'long long port_fn_{i}(void) {{ port_trap("{c_escape(n)}"); return 0; }}')
+        out.append(f'long long port_fn_{i}(void) {{ port_trap("{c_escape(n)}", __builtin_return_address(0)); return 0; }}')
     out.append("")
     out.append("const char *const port_fn_stub_names[] = {")
     out += [f'    "{c_escape(n)}",' for n in fns] or ["    0,"]

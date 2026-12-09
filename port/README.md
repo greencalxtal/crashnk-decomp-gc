@@ -98,8 +98,9 @@ libstdc++ or libgcc_s (without those libraries at hand it stubs only decomp-like
 names). Function or data comes from `config/GCNE7D/symbols*.txt`, then the
 name (`fn_`, `lbl_`, `__vt__`...), then the relocations that reference it.
 
-- **Function stub**: `port_trap("<symbol>")`: prints the name and the caller
-  address and aborts.
+- **Function stub**: `port_trap("<symbol>", caller)`: prints the name and the
+  caller address (the engine code that needed it, from the stub's return
+  address) and aborts.
 - **Data stub**: an object on its own `PROT_NONE` pages, sized from the symbols
   file. Taking its address works; reading or writing it prints the symbol
   (REL `.data`/`.bss` is not loaded yet, P2). It is armed before the static
