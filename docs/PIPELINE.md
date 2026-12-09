@@ -142,21 +142,27 @@ equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
 | `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
 
 DOL candidates measured on 2026-12-09: 2,817 unmatched copies of matched
-functions (163,184 B) in 50 groups. 2,500 (130,044 B) are adopted in 2,053
-units, from 13 templates (`get_global`, `register_metaobject`, `getmeta`,
-`empty`, `register_fields`, `forward_call`, `create5_14`, `gmo_fields_14`,
-`singleton`, `release_holder`, `dtor_vtable4`, `dtor`, `set_first`); 485 copies
-(39,580 B) in 46 groups have no template yet, and 2 are refused:
+functions (163,184 B) in 50 groups. 2,599 (138,468 B) are adopted in 2,147
+units from 22 templates (`get_global`, `register_metaobject`, `getmeta`,
+`register_fields`, `empty`, `forward_call`, `return_zero`, `create5_14`,
+`gmo_fields_14`, `create3_14`, `singleton`, `return_one`, `list_init`,
+`release_holder`, `gmo_full_38`, `gmo_init_14`, `gmo_full_18`, `clear_ptr`,
+`dtor_vtable4`, `call_ret_arg`, `dtor`, `set_first`); 340 copies (37,304 B) in
+75 groups are still candidates, and some copies are refused:
 
 - `fn_80007578`, `fn_80008910`: their retail functions have
   `extab`/`extabindex` entries. The split hands those sections to the twin
   unit, but template source has no exception handling to emit them, so
   `--apply` parses `extabindex` and rejects such copies. (The `.text` still
-  scores 100 %, which is why only the module hash catches it.)
+  scores 100 %, which is why only the module hash catches it.) A companion
+  asm-backed unit for the exception table would be needed to keep them.
+- Functions in `.init`: a C object emits `.text` only, so they cannot fill
+  that section (the SDK init code stays asm).
 
-`gmo_fields_14` names the meta init helper as a placeholder: some of its
-copies call a class-specific one instead of `fn_80028178`, and
-`mwcc_sweep.py` scores the parameterised source 71/71 words with GC/2.7.
+Many remaining candidates belong to groups whose copies use a different
+fixed helper than the matched member (the template would have to name every
+symbol); others are in hand-written units already, or their group has no
+matched member yet.
 
 The DOL link once limited adoption: mwld 1.3.2 truncates its 16-bit guest file
 handle at 0x8000 (about 8,190 opens), and old wibo handed out handles past

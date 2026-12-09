@@ -48,6 +48,7 @@ TWIN_PREFIXES = (PREFIX, DOL_PREFIX)
 class Function:
     def __init__(self, name, scope, unit):
         self.name, self.scope, self.unit = name, scope, unit
+        self.section = ".text"      # .text or .init in the DOL
         self.code = []              # instruction text
         self.labels = {}            # local label -> instruction index
         self.address = None
@@ -86,6 +87,7 @@ class Module:
             elif line.startswith(".fn "):
                 name, scope = line[4:].rsplit(", ", 1)
                 function = Function(name.strip('"'), scope, unit)
+                function.section = section or ".text"
                 self.scopes[function.name] = scope
             elif line.startswith(".endfn"):
                 self.functions.append(function)
@@ -382,6 +384,22 @@ def skeleton(name):
             depth += {"{": 1, "}": -1}.get(text[end], 0)
             end += 1
         body = text[m.start():end] + "\n"
+    else:
+        # a macro invocation names the function too (the engine shapes);
+        # prefer the one where it is the first argument, i.e. the definition
+        m = (re.search(rf"^[ \t]*\w+\([ \t]*{re.escape(name)}\b", text, re.M)
+             or re.search(rf"^.*\b{re.escape(name)}\b.*$", text, re.M))
+        if m:
+            # the invocation may wrap over several lines: keep it whole
+            lines = text[m.start():].split("\n")
+            line = lines[0].strip()
+            depth = line.count("(") - line.count(")")
+            for extra in lines[1:]:
+                if depth <= 0:
+                    break
+                line += " " + extra.strip()
+                depth += extra.count("(") - extra.count(")")
+            body = line + "\n"
     for number, symbol in enumerate(unique(symbols), 1):
         body = re.sub(rf"\b{re.escape(symbol)}\b", f"${{s{number}}}", body)
     body = re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
@@ -526,6 +544,7 @@ def runs(candidates):
     for c in sorted(candidates, key=lambda c: c.function.address):
         last = out[-1][-1] if out else None
         if (last and not last.template.pool
+                and last.function.section == c.function.section
                 and last.function.address + last.function.size == c.function.address):
             out[-1].append(c)
         else:
@@ -697,6 +716,11 @@ def apply(module_name="rel", max_units=None, only_templates=()):
             rejected.append((Candidate(function, template, {}),
                              "retail function has an exception table"))
             continue
+        if function.section != ".text":
+            # a C object emits .text only; it cannot fill .init
+            rejected.append((Candidate(function, template, {}),
+                             f"function is in {function.section}"))
+            continue
         args = arguments(by_name[template.reference], function, template,
                          owner[template.reference], module)
         c = Candidate(function, template, {} if isinstance(args, str) else args)
@@ -711,19 +735,18 @@ def apply(module_name="rel", max_units=None, only_templates=()):
     manifest = read_manifest()
     header, manual, old = carve_rel.parse_splits(splits_path(module_name))
     # a hand-written unit that now covers a twin unit takes over its functions
-    others = [u[".text"] for n, u in manual.items()
-              if not is_twin_unit(n) and ".text" in u]
+    others = [u[s] for n, u in manual.items() if not is_twin_unit(n)
+              for s in (".text", ".init") if s in u]
     for name in [n for n in manual if is_twin_unit(n)]:
-        start, end = manual[name][".text"]
-        if any(a < end and start < b for a, b in others):
+        mine = [u for s in (".text", ".init") if (u := manual[name].get(s))]
+        if any(a < end and start < b for start, end in mine for a, b in others):
             del manual[name]
             del manifest[name.removesuffix(".cpp")]
 
     units = {}
     groups = split_conflicts(runs(candidates), known)
     if max_units is not None:
-        # the DOL link has a hard input limit (mwld 1.3.2 file handles): take
-        # the runs that adopt the most bytes first.
+        # with a linker input limit, take the runs that adopt the most bytes first
         groups.sort(key=lambda run: (-sum(c.function.size for c in run),
                                      run[0].function.address))
         groups = groups[:max_units]
@@ -731,8 +754,9 @@ def apply(module_name="rel", max_units=None, only_templates=()):
         stem = twin_stem(module_name, run[0].function.address)
         units[stem] = run
         manifest[stem] = [(c.template.name, c.function.name, c.args) for c in run]
-        sections = {".text": (run[0].function.address,
-                              run[-1].function.address + run[-1].function.size)}
+        sections = {run[0].function.section: (
+            run[0].function.address,
+            run[-1].function.address + run[-1].function.size)}
         if run[-1].bss:
             sections[".ctors"] = run[-1].ctors
             sections[".bss"] = run[-1].bss
