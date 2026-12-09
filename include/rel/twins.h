@@ -55,6 +55,13 @@ struct TwinSingleton {
     u32 state;                  // 0x24
 };
 
+// owner object released by release_owner.tpl: child at 0, item array at 8
+struct Owner {
+    u32 pad0;       // 0x00
+    u32 count;      // 0x04
+    void* items;    // 0x08
+};
+
 struct TwinList {
     void* allocator;            // 0x00
     s32 count;                  // 0x04
