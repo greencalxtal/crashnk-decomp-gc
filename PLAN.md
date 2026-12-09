@@ -240,12 +240,12 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`, and
   `rel/twins/*` (`config/GCNE7D/twins.txt`).
 - Twins, open after W2 (DOL adoption): `find_twins.py --apply` now takes a
-  module, and the DOL adopted 359 copies (29,156 B: 350 `getmeta`, 9
-  `gmo_fields_14`) for DOL 8.84 % matched. The other 2,458 DOL copies
-  (134,028 B) are blocked by the mwld 1.3.2 input-file limit (it leaks handles
-  and fails past ~8,190 opens, reached at ~380 twin units), not by matching;
-  the 74 `gmo_fields_14` copies that call a different meta init helper also
-  stay out. 148 float static initializers (7,104 B, 45 instruction variants)
+  module, and the DOL adopted 355 copies (44,244 B: 83 `gmo_fields_14`, 272
+  `getmeta`) for DOL 9.60 % matched. The other 2,462 DOL copies (118,940 B) are
+  blocked by the mwld 1.3.2 input-file limit (it truncates its 16-bit guest
+  handle at 0x8000, about 8,190 opens, reached at ~380 twin units), not by
+  matching; raising `ulimit -n` does not help (the shell is already at
+  524,288). 148 float static initializers (7,104 B, 45 instruction variants)
   still look like `float_sinit_pad12` with other pad sizes (not tried).
 - The port build (P0) must generate the twin sources first
   (`tools/find_twins.py --sources`).

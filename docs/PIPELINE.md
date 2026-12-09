@@ -145,18 +145,25 @@ equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
 | `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
 
 DOL candidates when the DOL path was added (2026-12-09): 2,817 unmatched copies
-of matched functions (163,184 B) in 50 groups. 359 (29,156 B) are adopted in
-359 units:
+of matched functions (163,184 B) in 50 groups. 355 (44,244 B) are adopted in
+355 units:
 
-| Template | Adopted | Group size | Not adopted | Reason |
-|---|---|---|---|---|
-| `getmeta` | 350 | 76 B | the rest | mwld 1.3.2 handle limit |
-| `gmo_fields_14` | 9 | 284 B | 74 | calls a different meta init helper (symbol 1 differs) |
+| Template | Adopted | Group size | Reason for the rest |
+|---|---|---|---|
+| `getmeta` | 272 | 76 B | mwld 1.3.2 handle limit |
+| `gmo_fields_14` | 83 | 284 B | mwld 1.3.2 handle limit |
+
+`gmo_fields_14` names the meta init helper as a placeholder: 74 of its copies
+call a class-specific one instead of `fn_80028178`, and `mwcc_sweep.py` scores
+the parameterised source 71/71 words with GC/2.7.
 
 The DOL link is the limit, not matching: with the current one-object-per-unit
-cost it fails at about 380 twin units. Adopting whole auto units (no extra
+cost it fails at about 380 twin units. Raising `ulimit -n` does not lift it:
+the shell already runs at 524,288 (soft = hard) and the same link fails at
+8,192 too, because mwld 1.3.2 truncates its own 16-bit guest file handle once
+it reaches 0x8000 (about 8,190 opens). Adopting whole auto units (no extra
 split object), a newer mwld, or a chunked partial link would adopt more; the
-remaining 2,458 copies (134,028 B) are listed in `dol_twins.txt`.
+remaining 2,462 copies (118,940 B) are listed in `dol_twins.txt`.
 
 The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
 was hit.
