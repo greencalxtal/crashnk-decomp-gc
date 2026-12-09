@@ -32,6 +32,10 @@ Always finish with the second line: both modes write the same `build/` outputs.
 | `rel/rel_a5ed0.cpp` | `fn_1_A6008` | 104 | 88.8 | retail folds `lis`+load for the extern global and the float literal, GC/2.7 never folds extern-global loads (emits `lis; addi; load`, 8 bytes longer); GC/3.0a3 folds but emits `cmpwi` for `cmplwi`, no compiler/flag/shape matches (W0.4) |
 | `rel/rel_a60f4.cpp` | `fn_1_A60F4` | 212 | 99.6 | two-word scheduler order in the first `fn_1_179E94` argument setup (`mr r4,r30` / `mr r5,r31` swapped, same registers at the call); every other word and all other functions match GC/2.7 |
 | `ig/igNamedObject.cpp` | `fn_80058140` | 188 | 97.5 | inlined `igStringRef` destructor: retail materialises the header in `r4` (`addi r4,r3,-8`) and stores the count through it; GC/2.7 keeps `_p` in `r4` and folds every access to `_p-8`/`_p-4` (0xB8 vs retail 0xBC) |
+| `ig/igObjectRefArrayMetaField.cpp` | `igObjectRefArrayMetaField_getMetaObject` | 292 | 78.1 | return-value copy: retail copies the local ref to a temporary, destroys the local, then copy-constructs the return slot; GC/2.7 elides the temporary (67 vs 73 words). The builder call and its relocation targets match |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D290` | 76 | 89.5 | same class-meta guard, two extra words around the meta load |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D2EC` | 140 | 57.0 | same field-registration calls in the same order; two extra words and different register choices |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D378` | 144 | 90.8 | same list registration; one word shorter |
 
 `ig/igNonRefCountedObjectList.cpp` and `ig/igObjectList.cpp` have every function
 at 100 % in objdiff but stay `Equivalent`: when a function's address is taken
