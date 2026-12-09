@@ -49,6 +49,9 @@ Decisions:
   a measured pace and a gate that forces a rethink if the pace is missed.
 - No full static recomp. `ppc2c` (the `crashwoc-vita` method) is kept only
   for the last stubborn functions once the decomp is past ~95 %.
+  Under review (queue item 3, decided 2026-12-09): a hybrid where code that
+  runs every frame is decompiled natively and cold code goes through `ppc2c`.
+  It is decided from an execution census and a `ppc2c` probe, not before.
 - Havok is decompiled, not replaced, and comes last of the REL work: another
   physics library would change kart handling and collisions, and the game's
   physics uses Havok classes directly.
@@ -100,6 +103,50 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    the PC build links and runs, 1 of 5 init stages pass. Next blockers in
    order: `igObject` constructor (0x8005894C), `fn_80028178`,
    `igMemoryPool_getMetaObject`, `fn_1_4030`.
+3. **Plan v3** (from the review of the
+   [BFM-decomp wiki](https://github.com/Druthulu/BFM-decomp/wiki), 2026-12-09).
+   Starts once the tasks running on 2026-12-09 have merged (`w2-e1`,
+   `w2-rel`, `w3-twins`). After merging them the coordinator **stops**: it
+   launches no new wave or worker, reports the pace row, and the user starts
+   plan v3 in a new session. BFM's lesson: with
+   agents the bottleneck is instruments that report a true number about a
+   narrower scope, integration into the build, and a supply of ready work,
+   not cracking functions. In order:
+   1. **Execution census** (decides the hybrid): a per-function profile in
+      Dolphin over boot -> menus -> race -> results. Classify every function
+      as hot (runs every frame), cold (runs, rarely) or never run, and sum the
+      bytes per subsystem in `docs/SUBSYSTEMS.md`.
+   2. **`ppc2c` probe without DWARF**: translate one cold unit with the
+      `crashwoc-vita` tool and measure what it costs here. There `ppc2c` keeps
+      native memory and takes the data byte swaps and native call types from
+      DWARF; CNK has no DWARF, so the types must come from our headers, and
+      narrow accesses through untyped pointers read the wrong byte.
+   3. **Decide the cut** with the user from 1 and 2: hot -> native decomp
+      (matched or equivalent); cold -> the cheaper of a quick equivalent and
+      `ppc2c`; never run -> trap stub. If `ppc2c` is cheap, running both
+      versions of a function on the same inputs becomes the oracle that
+      equivalent functions lack today.
+   4. **Cheap adoptions** (independent of 3; one worker or the coordinator):
+      - README progress written by a tool from `report.json` (the README said
+        3.07 % while this file recorded 6.22 %).
+      - `find_twins.py`: a near band (edit distance) besides the exact
+        normalised hash (BFM found 3.4x more usable twins), ranked by the
+        work each needs.
+      - Measure integration per worker: drafts that match byte for byte vs
+        units adopted. A large gap means reconcile tooling, not more workers.
+      - Route models by size: a cheap model for functions under ~50
+        instructions, the strong one above; measure on one small wave first.
+      - Task cards built at no token cost: the solved twin, the declarations
+        of the destination file, the function's attempt history.
+      - A minimal differential oracle run on a schedule: `verify_units.py`
+        against the module hash (the `extab` twins scored 100 % on `.text`
+        and only the hash caught them), and every scanner asserting its
+        coverage.
+   5. **decomp.me** (by hand, never automated traffic): request a CNK preset
+      (GC/2.7 with the REL and engine flags) and set `scratch_preset_id` in
+      `configure.py`; share the recurring classes of `docs/EQUIVALENT.md` as
+      scratches when community help is wanted. It has no compiler between
+      GC/2.7 and GC/3.0a3 that we lack. Scratches are public.
 
 ---
 
