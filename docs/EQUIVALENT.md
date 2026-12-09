@@ -80,5 +80,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_bc74.cpp` | `fn_8005BE88` | 124 | 96.6 | identical instructions; GC/2.7 uses a 16-byte frame where retail's 32-byte frame keeps the value argument in its home slot |
 | `ig/igA_bc74.cpp` | `fn_8005BF04` | 212 | 90.4 | string-header release folded onto `_p` (the known GC/2.7 fold, see `fn_80058140`) plus a callee-saved register rotation |
 | `ig/igA_c150.cpp` | `fn_8005C150` | 388 | 96.3 | same bubble sort and ref-counted setters; GC/2.7 swaps the count and element registers (r31/r29) and lays the loop exits out differently |
-| `ig/igA_62f98.cpp` | `fn_80062F98` | 184 | 76.1 | same release loop, clear loop and tail call; GC/2.7 colours self, the list and the index in r28/r30/r28 where retail uses r27/r28/r30 |
-| `ig/igA_636a8.cpp` | `fn_800636A8` | 76 | 73.7 | same static name table and per-class list lookup; GC/2.7 folds the base into the load (`add` + `lwz -40`) where retail scales the index and uses `lwzx` |
+| `ig/igA_62f98.cpp` | `fn_80062F98` | 184 | 97.4 | same release loop, clear loop and tail call; GC/2.7 colours self, the list and the index in r28/r30/r28 where retail uses r27/r28/r30 |
+| `ig/igA_636a8.cpp` | `fn_800636A8` | 76 | 85.5 | same static name table and per-class list lookup; GC/2.7 folds the base into the load (`add` + `lwz -40`) where retail scales the index and uses `lwzx` |
+| `ig/igA_616a8.cpp` | `fn_800616A8` | 120 | 50.2 | same registration calls and table offsets; GC/2.7 rematerialises the table base (`lis`/`addi`) at each use instead of holding it in `r31` across the calls, so the frame and every register differ |
