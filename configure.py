@@ -329,9 +329,11 @@ cflags_rel = [
 ]
 
 # Alchemy engine (DOL): the DOL base flags without small data (no engine code
-# uses r13). Confirmed by ig/igArenaMemoryPool.cpp.
+# uses r13), optimised for size: only -O4,s emits the retail _savegpr_/_restgpr_
+# prologues (confirmed by the ig/igNamedObject..igObjectList blocks; the leaf
+# code of ig/igArenaMemoryPool.cpp is identical with ,p and ,s).
 cflags_engine = [
-    *cflags_base,
+    *[("-O4,s" if f == "-O4,p" else f) for f in cflags_base],
     "-sdata 0",
     "-sdata2 0",
     "-Iinclude",
@@ -491,6 +493,7 @@ config.libs = [
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
             Equivalent("ig/igNamedObject.cpp"),
             Equivalent("ig/igNonRefCountedObjectList.cpp"),
+            Equivalent("ig/igObjectList.cpp"),
         ],
     },
     {

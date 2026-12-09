@@ -48,6 +48,7 @@ class igNamedObjectList : public igTList_801FA6F4 {
 public:
     igNamedObjectList() {}
     virtual igMetaObject* getMeta();
+    static igMetaObject* _Meta;
 };
 
 #endif /* IG_LIST_H */

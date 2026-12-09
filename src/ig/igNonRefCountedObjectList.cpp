@@ -67,6 +67,6 @@ extern "C" void fn_80058870() {
     c->_3C = lbl_80233854;
     c->_38 = 0;
     c->_42 = 0;
-    c->_1C = lbl_802336D4;
+    c->_1C = &lbl_802336D4;
     fn_800565F4(meta, index, (igMetaField*)c);
 }
