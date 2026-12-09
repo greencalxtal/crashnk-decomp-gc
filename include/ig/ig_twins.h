@@ -230,7 +230,8 @@ extern "C" void __dl__8igObjectFPv(void* object);
  * and put it back at an index of the class field list (fn_800565F4). */struct igMetaField {
     igU8 _00[0x1C];
     void* _1C;
-    igU8 _20[0x18];
+    igU8 _20[0x14];
+    igS32 _34;
     igS32 _38;
     igMetaObject* _3C;
 };
