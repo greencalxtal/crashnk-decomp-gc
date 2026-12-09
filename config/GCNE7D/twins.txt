@@ -43,6 +43,8 @@ main/twins/t_8002c3a0
 main/twins/t_8002c3ec
 	get_global fn_8002C3EC s1=lbl_80232BE8
 	get_global fn_8002C3FC s1=lbl_80232BB0
+main/twins/t_8002c40c
+	pool_alloc fn_8002C40C s1=lbl_80232C04 s2=fn_8002CA94
 main/twins/t_8002c488
 	get_global fn_8002C488 s1=lbl_80232BF0
 	get_global fn_8002C498 s1=lbl_80232BF4
@@ -170,6 +172,8 @@ main/twins/t_800399cc
 	getmeta fn_800399CC s1=lbl_80232F98 s2=fn_80039890
 main/twins/t_80039b68
 	getmeta fn_80039B68 s1=lbl_80233000 s2=fn_8003BBB0
+main/twins/t_80039c78
+	pool_alloc fn_80039C78 s1=lbl_80232FE4 s2=fn_8003A334
 main/twins/t_80039ce8
 	get_global fn_80039CE8 s1=lbl_80232FD0
 	get_global fn_80039CF8 s1=lbl_80232FD4
@@ -334,6 +338,8 @@ main/twins/t_80045418
 main/twins/t_80045464
 	get_global fn_80045464 s1=lbl_80233378
 	get_global fn_80045474 s1=lbl_80233368
+main/twins/t_80045484
+	pool_alloc fn_80045484 s1=lbl_80233394 s2=fn_80045CE0
 main/twins/t_80045570
 	get_global fn_80045570 s1=lbl_80233380
 	get_global fn_80045580 s1=lbl_80233384
@@ -392,6 +398,8 @@ main/twins/t_800479e0
 	register_metaobject fn_800479E0 s1=igLocationTable_getMetaObject s2=fn_80057158
 main/twins/t_80047b2c
 	getmeta fn_80047B2C s1=lbl_802333C8 s2=fn_800479E0
+main/twins/t_80047d40
+	pool_alloc fn_80047D40 s1=lbl_802333FC s2=fn_800483D4
 main/twins/t_80047dbc
 	get_global fn_80047DBC s1=lbl_802333E8
 	get_global fn_80047DCC s1=lbl_802333EC
@@ -700,6 +708,8 @@ main/twins/t_80070994
 	register_metaobject fn_800709D4 s1=igTimer_getMetaObject s2=fn_80057158
 main/twins/t_80070b10
 	getmeta fn_80070B10 s1=lbl_80233D00 s2=fn_800709D4
+main/twins/t_80070b78
+	pool_alloc fn_80070B78 s1=lbl_80233D1C s2=fn_80071258
 main/twins/t_80070bf4
 	get_global fn_80070BF4 s1=lbl_80233D08
 	get_global fn_80070C04 s1=lbl_80233D0C
@@ -730,6 +740,8 @@ main/twins/t_8007139c
 	getmeta fn_8007139C s1=lbl_80233D18 s2=fn_80071258
 main/twins/t_800713e8
 	singleton fn_800713E8 s1=lbl_80233D1C s3=lbl_80233D18
+main/twins/t_80071478
+	pool_alloc fn_80071478 s1=lbl_80233D34 s2=fn_80071C74
 main/twins/t_800714f4
 	get_global fn_800714F4 s1=lbl_80233D20
 	get_global fn_80071504 s1=lbl_80233D24
@@ -754,6 +766,8 @@ main/twins/t_80071dbc
 	get_global fn_80071DBC s1=lbl_80233D30
 main/twins/t_80071dcc
 	singleton fn_80071DCC s1=lbl_80233D34 s3=lbl_80233D30
+main/twins/t_80071e5c
+	pool_alloc fn_80071E5C s1=lbl_80233D4C s2=fn_80072624
 main/twins/t_80071ed8
 	get_global fn_80071ED8 s1=lbl_80233D38
 	get_global fn_80071EE8 s1=lbl_80233D3C
@@ -776,6 +790,8 @@ main/twins/t_8007276c
 	get_global fn_8007276C s1=lbl_80233D48
 main/twins/t_8007277c
 	singleton fn_8007277C s1=lbl_80233D4C s3=lbl_80233D48
+main/twins/t_8007280c
+	pool_alloc fn_8007280C s1=lbl_80233D64 s2=fn_80072FC8
 main/twins/t_80072888
 	get_global fn_80072888 s1=lbl_80233D50
 	get_global fn_80072898 s1=lbl_80233D54
@@ -1919,6 +1935,8 @@ main/twins/t_800a65e8
 	get_global fn_800A65E8 s1=lbl_802399D8
 main/twins/t_800a66f8
 	empty fn_800A66F8
+main/twins/t_800a9014
+	pool_alloc fn_800A9014 s1=lbl_80239A84 s2=fn_800A978C
 main/twins/t_800a9090
 	get_global fn_800A9090 s1=lbl_80239A70
 	get_global fn_800A90A0 s1=lbl_80239A74
@@ -2009,6 +2027,8 @@ main/twins/t_800adefc
 	getmeta fn_800ADEFC s1=lbl_80239B50 s2=fn_800ADDB8
 main/twins/t_800adf48
 	singleton fn_800ADF48 s1=lbl_80239B54 s3=lbl_80239B50
+main/twins/t_800ae94c
+	pool_alloc fn_800AE94C s1=lbl_80239BEC s2=fn_800AF074
 main/twins/t_800ae9c8
 	get_global fn_800AE9C8 s1=lbl_80239BD8
 	get_global fn_800AE9D8 s1=lbl_80239BDC
