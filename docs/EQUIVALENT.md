@@ -39,3 +39,17 @@ Always finish with the second line: both modes write the same `build/` outputs.
 | `rel/rel_1d947c.cpp` | `fn_1_1D947C` | 160 | 96.2 | list insert: retail homes the `item` argument in a stack slot that is never read (the inlined find parameter) and keeps it in r31; GC/2.7 drops the dead store, the rest of the 39 instructions is identical (W1-R1) |
 | `rel/ui_1b228c.cpp` | `fn_1_1B228C` | 396 | 94.0 | same instructions, register numbers swapped: retail keeps `n`, the byte size, the factory member and the new object in r26 and the item array in r27, GC/2.7 colours the size and the object r27 and the array r26; about 25 shapes tried (locals order, items hoisting, `n *= 4`, size helper), the retail `tmp` slot needs a `RefPtr&` bound to `*&tmp` (a destructor emits a weak `__dt`). 44 more copies in `tu_1b1a94` wait for it (W1-R2) |
 | `rel/gui_aspect_198ba0.cpp` | `fn_1_198BA0` | 204 | 89.3 | same 51 instructions, register choice and schedule only: retail loads the aspect pointer into r3 as a call-argument temp (`lis; addi; lwz`) and keeps the cached value in r28, GC/2.7 loads it straight into r29; six shapes tried (locals, struct member, array element, direct use), no better than 10 differing words |
+| `ig/igNamedObject.cpp` | `fn_80058140` | 188 | 97.5 | inlined `igStringRef` destructor: retail materialises the header in `r4` (`addi r4,r3,-8`) and stores the count through it; GC/2.7 keeps `_p` in `r4` and folds every access to `_p-8`/`_p-4` (0xB8 vs retail 0xBC) |
+| `ig/igObjectRefArrayMetaField.cpp` | `igObjectRefArrayMetaField_getMetaObject` | 292 | 78.1 | return-value copy: retail copies the local ref to a temporary, destroys the local, then copy-constructs the return slot; GC/2.7 elides the temporary (67 vs 73 words). The builder call and its relocation targets match |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D290` | 76 | 89.5 | same class-meta guard, two extra words around the meta load |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D2EC` | 140 | 57.0 | same field-registration calls in the same order; two extra words and different register choices |
+| `ig/igObjectRefArrayMetaField.cpp` | `fn_8005D378` | 144 | 90.8 | same list registration; one word shorter |
+| `ig/igObjectArray.cpp` | `fn_8005D484` | 152 | 97.1 | retail keeps the element index unscaled in `r30` while GC/2.7 scales it into `r31` and swaps the value register; same loads, stores and refcount sequence |
+| `ig/igObjectArray.cpp` | `fn_8005D51C` | 36 | 77.8 | one `lwz` scheduled after the prologue store instead of before; same call |
+
+`ig/igNonRefCountedObjectList.cpp` and `ig/igObjectList.cpp` have every function
+at 100 % in objdiff but stay `Equivalent`: when a function's address is taken
+before its definition, GC/2.7 emits it at the end of the object instead of in
+source order, so the object's function order differs from retail even though
+each function matches. `-inline auto,deferred` was tried and reverses the whole
+object (it changes the code as well), so it is not the retail setting.

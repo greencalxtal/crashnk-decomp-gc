@@ -27,9 +27,9 @@ struct Rt {
 };
 
 extern "C" {
-void* fn_80058FD8(u32 size, int pool);
-void fn_8005894C(void* self);
-void fn_80059028(void* p);
+void* __nw__8igObjectFUlP12igMemoryPool(u32 size, int pool);
+void __ct__8igObjectFv(void* self);
+void __dl__8igObjectFPv(void* p);
 void fn_800590E4(void* p);
 Rt* fn_1_19FE2C(void* h);
 void fn_8006BD54(void* p);
@@ -108,9 +108,9 @@ extern Glob* lbl_802329D0;
 struct ObjBase {
     void** vt;
     u32 rc;
-    ObjBase() { fn_8005894C(this); }
-    static void* operator new(u32 sz) { return fn_80058FD8(sz, 0); }
-    static void operator delete(void* p) { fn_80059028(p); }
+    ObjBase() { __ct__8igObjectFv(this); }
+    static void* operator new(u32 sz) { return __nw__8igObjectFUlP12igMemoryPool(sz, 0); }
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
 };
 
 extern void* lbl_1_data_1E2F8[];
@@ -121,7 +121,7 @@ extern void* lbl_1_data_27E64[];
 extern void* lbl_1_data_27DDC[];
 extern void* lbl_1_data_28094[];
 extern void* lbl_1_data_2811C[];
-extern void* lbl_801F2BA0[];
+extern void* __vt__10igDataList[];
 extern void* lbl_1_data_27D88[];
 extern void* lbl_1_data_27D34[];
 
@@ -196,7 +196,7 @@ struct Cls6 : ChainC<StrFlat> {
 struct Cls4 : ObjBase {
     u32 pad8, padC, pad10;
     Cls4() {
-        vt = lbl_801F2BA0;
+        vt = __vt__10igDataList;
         vt = lbl_1_data_27D88;
         vt = lbl_1_data_27D34;
     }

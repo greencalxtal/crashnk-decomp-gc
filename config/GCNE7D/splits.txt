@@ -410,6 +410,23 @@ ig/igMeta_8002BDDC.cpp:
 ig/igMeta_8002BF08.cpp:
 	.text       start:0x8002BF08 end:0x8002BF54
 
+ig/igNamedObject.cpp:
+	.text       start:0x80058140 end:0x80058660
+	.data       start:0x801FA608 end:0x801FA69C
+	.bss        start:0x802336C0 end:0x802336D0
+
+ig/igNonRefCountedObjectList.cpp:
+	.text       start:0x80058660 end:0x8005894C
+
+ig/igObjectList.cpp:
+	.text       start:0x8005C314 end:0x8005C66C
+
+ig/igObjectRefArrayMetaField.cpp:
+	.text       start:0x8005D144 end:0x8005D408
+
+ig/igObjectArray.cpp:
+	.text       start:0x8005D408 end:0x8005D548
+
 runtime/MSL_C/abort_exit.c:
 	.text       start:0x800740C0 end:0x8007424C
 	.bss        start:0x802340E8 end:0x802341E8

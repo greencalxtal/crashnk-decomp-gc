@@ -8,4 +8,4 @@
 // Out-of-line calls: the small helpers must not be inlined into each other.
 #pragma auto_inline off
 
-IG_GETTER(fn_8002A9C4, lbl_802336C0)
+IG_GETTER(fn_8002A9C4, _Meta__13igNamedObject)

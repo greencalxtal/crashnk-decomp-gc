@@ -8,4 +8,4 @@
 // Out-of-line calls: the small helpers must not be inlined into each other.
 #pragma auto_inline off
 
-IG_CREATE1(fn_80028B14, 0x14, lbl_801F2BA0)
+IG_CREATE1(fn_80028B14, 0x14, __vt__10igDataList)

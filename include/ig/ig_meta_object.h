@@ -14,27 +14,7 @@
 
 #include "ig/ig_object.h"
 
-/* [GC] Smart pointer: the copy constructor increments the count of a non-null
- * target, the destructor decrements and releases (igObject::release). */
-template <class T>
-class igRef {
-public:
-    T* _p;
-
-    igRef() : _p(0) {}
-    igRef(T* p) : _p(p) {
-        if (_p)
-            _p->addRef();
-    }
-    igRef(const igRef& other) : _p(other._p) {
-        if (_p)
-            _p->addRef();
-    }
-    ~igRef() {
-        if (_p)
-            _p->release();
-    }
-};
+/* igRef is defined in ig/ig_object.h. */
 
 /* [GC] Class description. Only the members the engine helpers read are
  * named: _24 bit 2 = "registered", _28 = the field list (data pointer at +8,

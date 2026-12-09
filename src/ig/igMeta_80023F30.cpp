@@ -9,7 +9,7 @@
 #pragma auto_inline off
 
 IG_INSTANTIATE(fn_80023F30, fn_80024008, lbl_80232A90)
-IG_CREATE5(fn_80023F70, 0x14, lbl_801F2BA0, lbl_801F1880, lbl_801F1AE0, lbl_801F1A88, lbl_801F1A30)
+IG_CREATE5(fn_80023F70, 0x14, __vt__10igDataList, __vt__16igTList_801F1880, __vt__25igNonRefCountedObjectList, lbl_801F1A88, lbl_801F1A30)
 IG_ARK(fn_80024008, fn_80024030)
 IG_GMO_FIELDS(fn_80024030, lbl_80232A90, igNonRefCountedObjectList_getMetaObject, fn_80024198, fn_8002414C, lbl_801F1A20, 0x14, fn_80023F70, lbl_801F1A18)
 IG_GETMETA(fn_8002414C, lbl_80232A90, fn_80024008)

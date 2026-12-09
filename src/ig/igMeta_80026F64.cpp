@@ -8,7 +8,7 @@
 // Out-of-line calls: the small helpers must not be inlined into each other.
 #pragma auto_inline off
 
-IG_CREATE3(fn_80026F64, 0x14, lbl_801F2BA0, lbl_801F2808, lbl_801F27B4)
+IG_CREATE3(fn_80026F64, 0x14, __vt__10igDataList, lbl_801F2808, lbl_801F27B4)
 IG_ARK(fn_80026FE4, igLongList_getMetaObject)
 IG_GMO_INIT(igLongList_getMetaObject, lbl_80232B18, igDataList_getMetaObject, fn_8001EC98, fn_80027128, lbl_801F27A0, 0x14, fn_80026F64, fn_80027174)
 IG_GETMETA(fn_80027128, lbl_80232B18, fn_80026FE4)

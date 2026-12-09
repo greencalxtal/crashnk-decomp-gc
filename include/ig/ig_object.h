@@ -2,21 +2,89 @@
 #define IG_OBJECT_H
 
 /* ============================================================================
- * include/ig/ig_object.h - Alchemy object base, reference counting, results.
+ * include/ig/ig_object.h - Alchemy object model: igObject, igMetaObject and
+ * the reference-counting smart pointer. Layouts come from the retail code of
+ * src/ig/ (offsets are what the compiled functions read and write); members
+ * whose use is not understood are named by offset (_XX).
  *
- * Evidence tags: [GC] verified by matching retail code in src/ig/.
- * Names that are not evident from strings are placeholders named after their
- * vtable offset (vf_0B4) or their field offset (_70): the offset is the
- * verified part.
+ * Evidence tags: [GC] reproduced byte for byte by a matched unit in src/ig,
+ *                [U]  read from the retail code but not yet reproduced.
  * ========================================================================== */
 
 #include "ig/ig_types.h"
 
+class igMemoryPool;
+class igMetaObject;
+class igMetaField;
 class igObject;
+class igContext;
+
+typedef unsigned long igSize;
+
+/* [GC] Global engine context: the retail code reads a pointer from
+ * lbl_802329D0 and then these members. */
+class igContext {
+public:
+    igU8  _00[0x34];
+    void* _34;        /* argument of fn_800463D4 (meta registry) */
+    igU8  _38[0x390 - 0x38];
+    igU32 _390;       /* byte offset inside an object of the default-value slot */
+};
+extern "C" igContext* lbl_802329D0;
 
 /* [GC] Destroys an object whose reference count dropped to zero
  * (retail fn_800590E4, outside the memory range). */
 extern "C" void fn_800590E4(igObject* object);
+
+inline void* operator new(igSize, void* where) { return where; }
+
+/* [GC] Alchemy object: vtable at +0, reference count at +4.
+ * The count lives in the low 23 bits of _refCount (retail masks with
+ * `clrlwi r0, r0, 9`); the high bits are flags. The object is destroyed by
+ * fn_800590E4 when the masked count becomes zero.
+ *
+ * The retail vtable has 18 slots after two zero words; slot n sits at byte
+ * offset 8 + 4 * n, so a call through `lwz r12, 0x78(r12)` is vf_078. None of
+ * them is defined in this tree: the vtables are retail .data. */
+class igObject {
+public:
+    igObject();
+
+    /* [GC] __nw__8igObjectFUlP12igMemoryPool (0x80058FD8) and
+     * __dl__8igObjectFPv (0x80059028). */
+    static void* operator new(igSize size, igMemoryPool* pool);
+    static void operator delete(void* ptr);
+
+    /* 18 virtual slots, vtable +0x08 .. +0x4C. Slots 0..16 are empty in
+     * igObject itself; the retail code names none of them. */
+    virtual void vf00();
+    virtual void vf01();
+    virtual void vf02();
+    virtual void vf03();
+    virtual igS32 vf04();
+    virtual igS32 vf05();
+    virtual void vf06();
+    virtual void vf07();
+    virtual void vf08();
+    virtual void vf09();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual igMetaObject* getMeta();
+
+    void addRef() { _refCount++; }
+    void release() {
+        _refCount--;
+        if ((_refCount & 0x7FFFFF) == 0)
+            fn_800590E4(this);
+    }
+
+    igU32 _refCount;
+};
 
 /* [GC] Result returned by value from many engine methods. mwcc returns every
  * aggregate through a hidden pointer, so a callee sees (result*, this, ...).
@@ -29,45 +97,6 @@ struct igResult {
 extern "C" igResult lbl_802339D8; /* success */
 extern "C" igResult lbl_802339DC; /* failure */
 
-/* [GC] Alchemy object: vtable at +0, reference count at +4.
- * The count lives in the low 23 bits of _refCount (retail masks with
- * `clrlwi r0, r0, 9`); the high bits are flags. The object is destroyed by
- * fn_800590E4 when the masked count becomes zero.
- *
- * The retail vtable has 18 slots after two zero words; slot n sits at byte
- * offset 8 + 4 * n, so a call through `lwz r12, 0x78(r12)` is vf_078. None of
- * them is defined in this tree: the vtables are retail .data. */
-class igObject {
-public:
-    virtual void vf_008();
-    virtual void vf_00C();
-    virtual void vf_010();
-    virtual void vf_014();
-    virtual void vf_018();
-    virtual void vf_01C();
-    virtual void vf_020();
-    virtual void vf_024();
-    virtual void vf_028();
-    virtual void vf_02C();
-    virtual void vf_030();
-    virtual void vf_034();
-    virtual void vf_038();
-    virtual void vf_03C();
-    virtual void vf_040();
-    virtual void vf_044();
-    virtual void vf_048();
-    virtual void vf_04C();
-
-    igU32 _refCount;
-
-    void addRef() { _refCount++; }
-    void release() {
-        _refCount--;
-        if ((_refCount & 0x7FFFFF) == 0)
-            fn_800590E4(this);
-    }
-};
-
 /* [GC] Base of the growable containers: element count at +8, capacity at +12.
  * fn_800281F0 reallocates the storage to `count` elements of `elementSize`
  * bytes (retail helper shared by every container). */
@@ -77,5 +106,36 @@ public:
     igS32 _0C;
 };
 extern "C" void fn_800281F0(void* self, igS32 count, igS32 elementSize);
+
+/* [GC] Smart pointer with the retail copy/destroy sequences. */
+template <class T>
+class igRef {
+public:
+    igRef() : _p(0) {}
+    igRef(T* p) : _p(p) { if (_p) _p->addRef(); }
+    igRef(const igRef& o) : _p(o._p) { if (_p) _p->addRef(); }
+    ~igRef() { if (_p) _p->release(); }
+    T* _p;
+};
+
+/* [GC] Reference-counted string: the characters follow an 8-byte header
+ * {block, count}; the block is freed by fn_8006BD54 when the count drops to 0. */
+extern "C" void fn_8006BD54(void* block);
+struct igStringHeader {
+    void* block;
+    igS32 count;
+};
+class igStringRef {
+public:
+    igStringRef() : _p(0) {}
+    ~igStringRef() {
+        if (_p) {
+            igStringHeader* h = (igStringHeader*)(_p - 8);
+            if (--h->count == 0)
+                fn_8006BD54(h->block);
+        }
+    }
+    char* _p;
+};
 
 #endif /* IG_OBJECT_H */

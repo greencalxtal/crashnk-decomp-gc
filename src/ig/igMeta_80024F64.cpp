@@ -8,13 +8,13 @@
 // Out-of-line calls: the small helpers must not be inlined into each other.
 #pragma auto_inline off
 
-IG_CREATE5(fn_80024F64, 0x14, lbl_801F2BA0, lbl_801F1880, lbl_801F1828, lbl_801F1EB0, lbl_801F1E58)
+IG_CREATE5(fn_80024F64, 0x14, __vt__10igDataList, __vt__16igTList_801F1880, __vt__12igObjectList, lbl_801F1EB0, lbl_801F1E58)
 IG_ARK(fn_80024FFC, fn_80025024)
 IG_GMO_FIELDS(fn_80025024, lbl_80232AB8, igObjectList_getMetaObject, fn_80023988, fn_80025140, lbl_801F1E48, 0x14, fn_80024F64, lbl_801F1E40)
 IG_GETMETA(fn_80025140, lbl_80232AB8, fn_80024FFC)
 IG_GETTER_META(fn_8002518C, lbl_80232AB8)
 IG_GETTER(fn_8002519C, lbl_80232AB0)
-IG_CREATE3(fn_800251AC, 0x14, lbl_801F2BA0, lbl_801F1F74, lbl_801F1F20)
+IG_CREATE3(fn_800251AC, 0x14, __vt__10igDataList, lbl_801F1F74, lbl_801F1F20)
 IG_ARK(fn_8002522C, igDoubleList_getMetaObject)
 IG_GMO_INIT(igDoubleList_getMetaObject, lbl_80232AC0, igDataList_getMetaObject, fn_8001EC98, fn_80025370, lbl_801F1F08, 0x14, fn_800251AC, fn_800253BC)
 IG_GETMETA(fn_80025370, lbl_80232AC0, fn_8002522C)

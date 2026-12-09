@@ -9,4 +9,4 @@
 #pragma auto_inline off
 
 IG_GETMETA(fn_8002A864, lbl_80232B88, fn_8002A720)
-IG_GETTER(fn_8002A8B0, lbl_802336C0)
+IG_GETTER(fn_8002A8B0, _Meta__13igNamedObject)

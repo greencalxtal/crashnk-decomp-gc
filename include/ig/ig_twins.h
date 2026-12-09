@@ -18,18 +18,15 @@
 #include "ig/ig_meta_object.h"
 
 /* [GC] Engine globals structure (pointer at lbl_802329D0). Only the member
- * read by the instance creation helpers is named. */
-struct igGlobals {
-    igU8 _000[0x390];
-    igU32 _390;
-};
-extern "C" igGlobals* lbl_802329D0;
+ * read by the instance creation helpers is named. The full structure is
+ * igContext in ig/ig_object.h; this is its historical name in the twin macros. */
+typedef igContext igGlobals;
 
-/* [GC] Raw instance allocation (fn_80058FD8), the igObject base constructor
- * (fn_8005894C) and the allocation clean-up (fn_80059028). */
-extern "C" void* fn_80058FD8(igU32 size, igU32 flag);
-extern "C" void fn_8005894C(void* object);
-extern "C" void fn_80059028(void* object);
+/* [GC] Raw instance allocation (__nw__8igObjectFUlP12igMemoryPool), the igObject base constructor
+ * (__ct__8igObjectFv) and the allocation clean-up (__dl__8igObjectFPv). */
+extern "C" void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, igU32 flag);
+extern "C" void __ct__8igObjectFv(void* object);
+extern "C" void __dl__8igObjectFPv(void* object);
 
 /* [GC] `return global;`: 16 bytes, hundreds of copies. */
 #define IG_GETTER(NAME, SLOT)  \
@@ -146,17 +143,17 @@ extern "C" void fn_80059028(void* object);
  * inheritance chain, base first (the compiler keeps all of the stores).
  * IG_CREATE3 / IG_CREATE5 differ by the depth of the chain.
  * The value returned is read back from the new object at the offset the
- * engine globals hold (+0x390); the helper fn_80059028 follows. */
+ * engine globals hold (+0x390); the helper __dl__8igObjectFPv follows. */
 #define IG_CREATE_HEAD(NAME, SIZE) \
     extern "C" void* NAME() {      \
-        igObject* obj = (igObject*)fn_80058FD8(SIZE, 0); \
+        igObject* obj = (igObject*)__nw__8igObjectFUlP12igMemoryPool(SIZE, 0); \
         if (obj) {                 \
-            fn_8005894C(obj);
+            __ct__8igObjectFv(obj);
 
 #define IG_CREATE_TAIL                                             \
         }                                                          \
         void* result = *(void**)((char*)obj + lbl_802329D0->_390); \
-        fn_80059028(obj);                                          \
+        __dl__8igObjectFPv(obj);                                          \
         return result;                                             \
     }
 
