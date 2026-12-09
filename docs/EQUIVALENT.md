@@ -70,3 +70,10 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMemoryPool_52764.cpp` | `fn_80052854` | 136 | 96.8 | the 4-aligned variant of `fn_800527D4` through `fn_80060F98`; same register-colouring difference |
 | `ig/igObject_d548.cpp` | `fn_8005D5B8` | 80 | 98.8 | same load and conditional addRef; GC/2.7 puts the object temporary in r4 and the count in r3 where retail uses r5/r4 |
 | `ig/igMeta_80062E24.cpp` | `fn_80062E24` | 20 | 60.0 | same table element load; GC/2.7 merges the +0x10 into the index register (`slwi r4,r4,2; addi r0,r4,16`) where retail folds it into the base load (`lwz r3,16(r3)`) and shifts into r0 |
+| `ig/igDirEntry_b960.cpp` | `fn_8005B960` | 152 | 97.6 | same release loop and clear; GC/2.7 colours the count and index the other way round (r29/r30 vs r30/r29) |
+| `ig/igDirEntry_b960.cpp` | `fn_8005BA54` | 100 | 94.0 | same addRef loop and `fn_8002878C` call; GC/2.7 keeps the object in r7 instead of retail r8 |
+| `ig/igA_55178.cpp` | `fn_80055178`, `fn_800551A0`, `fn_800551C8` | 40 each | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
+| `ig/igA_557E8.cpp` | `fn_800557E8`, `fn_80055810`, `fn_80055838` | 40 each | 89.5 | same forwarders through `fn_80055750`; register choice differs |
+| `ig/igA_5695C.cpp` | `fn_80056984` | 28 | 41.4 | same two loads and null check, different schedule |
+| `ig/igA_569A8.cpp` | `fn_800569A8` | 20 | 58.8 | same table element load; GC/2.7 splits the address add from the load instead of one `lwzx` |
+| `ig/igA_5D7C8.cpp` | `fn_8005D7F0` | 40 | 99.5 | same element setter; one word differs in the index move |
