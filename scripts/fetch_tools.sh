@@ -3,7 +3,7 @@
 #
 # Only these pre-approved tools are downloaded:
 #   dtk v1.9.1, gc-wii-binutils 2.42-2, compilers_20251118,
-#   wibo 1.0.0 and objdiff-cli v3.5.1,
+#   wibo 1.0.3 and objdiff-cli v3.5.1,
 #   plus m2c and decomp-permuter at the commits pinned below, with their
 #   Python dependencies in build/tools/venv
 #
@@ -31,7 +31,7 @@ fetch() { # fetch <tool> <output> <tag> [marker]
 mkdir -p build/tools build/compilers
 
 fetch dtk        build/tools/dtk        v1.9.1
-fetch wibo       build/tools/wibo       1.0.0
+fetch wibo       build/tools/wibo       1.0.3
 fetch objdiff-cli build/tools/objdiff-cli v3.5.1
 fetch binutils   build/tools/binutils   2.42-2
 fetch compilers  build/compilers        20251118

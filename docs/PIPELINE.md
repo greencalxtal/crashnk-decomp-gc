@@ -119,10 +119,13 @@ python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
   incremental: running it again changes nothing.
 - **Limiting a run**: `--max-units N` adopts at most N units, largest first;
   `--template-only NAME` restricts the run to one template (repeatable). Both
-  are for the DOL: mwld 1.3.2 leaks input file handles and breaks once a handle
-  reaches 0x8000 (about 8,190 opens), which the DOL reaches at roughly 380
-  twin units (each costs a twin object plus the auto unit split in two). The
-  REL has no such limit with mwld 2.7.
+  are for the DOL: mwld 1.3.2 stores HANDLEs in a signed 16-bit field and
+  breaks once wibo hands out 0x8000 (about 8,190 allocations), which the DOL
+  reaches at roughly 380 twin units (each costs a twin object plus the auto
+  unit split in two). wibo 1.0.3 caps its legacy handle range at 0x7FFC and
+  reuses freed handles, so the limit is gone for this build; a run can still
+  exceed it if more than ~8,190 handles are open at once. The REL has no such
+  limit with mwld 2.7.
 - **Checking**: same instructions does not mean same source. `verify_units.py`
   masks relocated words, so only the retail hash proves that each copy refers
   to the right symbols: always finish with a full `ninja`.
@@ -150,20 +153,19 @@ of matched functions (163,184 B) in 50 groups. 355 (44,244 B) are adopted in
 
 | Template | Adopted | Group size | Reason for the rest |
 |---|---|---|---|
-| `getmeta` | 272 | 76 B | mwld 1.3.2 handle limit |
-| `gmo_fields_14` | 83 | 284 B | mwld 1.3.2 handle limit |
+| `getmeta` | 272 | 76 B | none now: wibo 1.0.3 lifted the mwld handle limit |
+| `gmo_fields_14` | 83 | 284 B | 74 copies call a class-specific meta init helper instead of `fn_80028178` |
 
 `gmo_fields_14` names the meta init helper as a placeholder: 74 of its copies
 call a class-specific one instead of `fn_80028178`, and `mwcc_sweep.py` scores
 the parameterised source 71/71 words with GC/2.7.
 
-The DOL link is the limit, not matching: with the current one-object-per-unit
-cost it fails at about 380 twin units. Raising `ulimit -n` does not lift it:
-the shell already runs at 524,288 (soft = hard) and the same link fails at
-8,192 too, because mwld 1.3.2 truncates its own 16-bit guest file handle once
-it reaches 0x8000 (about 8,190 opens). Adopting whole auto units (no extra
-split object), a newer mwld, or a chunked partial link would adopt more; the
-remaining 2,462 copies (118,940 B) are listed in `dol_twins.txt`.
+The DOL link was the limit, not matching: mwld 1.3.2 sign-extends HANDLEs from
+16 bits and wibo 1.0.0 handed out monotonically increasing handles past 0x8000
+after about 8,190 allocations (~600 input objects / ~380 twin units). wibo
+1.0.3 keeps handles below 0x8000 and reuses freed ones, so the remaining
+`getmeta` copies can be adopted; they are listed in `dol_twins.txt`. Raising
+`ulimit -n` never mattered (the shell already runs at 524,288).
 
 The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
 was hit.

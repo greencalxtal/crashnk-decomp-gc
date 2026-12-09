@@ -138,6 +138,23 @@ extern "C" void __dl__8igObjectFPv(void* object);
         IG_META_RETURN(v, out)                                                       \
     }
 
+/* [GC] Same as IG_GMO_FULL, without the fn_80028178 once-guard: the classes
+ * registered while the meta system is initialised do not call it (verified by
+ * the retail code of igMemoryPool and the other units that use this). */
+#define IG_GMO_FULL_NOSETUP(NAME, SLOT, PARENT, HOOK, GETMETA, STR, SIZE, ABS, A8, A9, A10, A11, A12) \
+    extern "C" igMetaObject* SLOT;                                                   \
+    extern "C" void PARENT(igMetaObject**);                                     \
+    extern "C" igU32 HOOK();                                                           \
+    extern "C" igMetaObject* GETMETA();                                              \
+    extern "C" char STR[];                                                           \
+    extern "C" void NAME(igMetaObject** out) {                                       \
+        igMetaObject* v[2];                                                          \
+        fn_80057240(&v[0], ABS, &SLOT, PARENT, HOOK, GETMETA, STR, SIZE,             \
+                    (void*)(A8), (void*)(A9), (void*)(A10), (void*)(A11),            \
+                    (void*)(A12));                                                  \
+        IG_META_RETURN(v, out)                                                       \
+    }
+
 /* [GC] Instance creation of a class whose instances are `SIZE` bytes: allocate,
  * run the igObject constructor, then store the vtable of every class of the
  * inheritance chain, base first (the compiler keeps all of the stores).
@@ -213,7 +230,8 @@ extern "C" void __dl__8igObjectFPv(void* object);
  * and put it back at an index of the class field list (fn_800565F4). */struct igMetaField {
     igU8 _00[0x1C];
     void* _1C;
-    igU8 _20[0x18];
+    igU8 _20[0x14];
+    igS32 _34;
     igS32 _38;
     igMetaObject* _3C;
 };

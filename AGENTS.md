@@ -82,6 +82,12 @@ then rerun `python3 configure.py`.
   drops and the retail REL contains (target `.text+0x24F0`).
 - Use `tools/ai_lookup_symbol.py`, `ai_lookup_unit.py`, `ai_context.py` and
   `ai_match_plan.py` before manual grep.
+- wibo is pinned to 1.0.3 (`scripts/fetch_tools.sh`, `configure.py`): mwld
+  1.3.2 treats HANDLEs as signed 16-bit, and wibo 1.0.0 handed out handles past
+  0x8000 after ~8,190 allocations, which broke the DOL link at ~600 input
+  objects. wibo 1.0.3 keeps handles below 0x8000 and reuses freed ones. An
+  existing `build/tools/wibo` is not re-downloaded automatically; run
+  `scripts/fetch_tools.sh --force` (or delete it) once after the bump.
 - Do not use interactive `objdiff-cli diff` in automation; use
   `ninja changes` + `python3 tools/changes_fmt.py build/GCNE7D/report_changes.json`.
 - No inline asm for matching work: express the target in C.
