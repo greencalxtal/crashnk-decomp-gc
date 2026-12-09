@@ -287,6 +287,10 @@ def write_sources(out=SOURCES):
     for stem, entries in sorted(read_manifest().items()):
         parts = [f"// Generated from {MANIFEST.relative_to(ROOT).as_posix()} "
                  f"by tools/find_twins.py. Do not edit.\n"]
+        # Every function here is a real retail function: nothing references
+        # most of them, so keep the linker from deadstripping them (a dropped
+        # unit is a hole in .text and the module hash fails).
+        parts.append("#pragma force_active on\n")
         # headers with statics must come before the first function
         entries = sorted(entries, key=lambda e: known[e[0]].pool is None)
         for template, function, args in entries:
@@ -341,7 +345,7 @@ class Candidate:
         self.bss_symbols = []               # (address, name, scope)
 
 
-def arguments(reference, copy, template):
+def arguments(reference, copy, template, module=None):
     """Placeholder values for `copy`, or the reason it cannot use `template`."""
     ref_symbols = normalize(reference)[1]
     symbols = normalize(copy)[1]
@@ -352,6 +356,14 @@ def arguments(reference, copy, template):
     args = {}
     for number, ref in enumerate(unique(ref_symbols), 1):
         new = mapping[ref]
+        if module is not None and number in template.used:
+            # Same instructions is not enough: a call target and a data word
+            # are indistinguishable to normalize(), and a template that names
+            # one as the other emits a declaration of the wrong kind.
+            r = module.resolve(reference.unit, ref)
+            c = module.resolve(copy.unit, new)
+            if r is not None and c is not None and (r[0] == ".text") != (c[0] == ".text"):
+                return f"symbol {number} changes kind ({r[0]} -> {c[0]})"
         if number in template.used:
             if re.search(r"[+\-]0x", new) or not re.match(r"[A-Za-z_]\w*$", new):
                 return "operand is not a plain symbol"
@@ -456,6 +468,48 @@ def runs(candidates):
     return out
 
 
+def signature(line, symbols):
+    """(symbol, declaration shape) of one extern line, or None."""
+    for symbol in sorted(symbols, key=len, reverse=True):
+        if re.search(rf"\b{re.escape(symbol)}\b", line):
+            return symbol, line.replace(symbol, "$", 1).strip()
+    return None
+
+
+def split_conflicts(grouped, known):
+    """Split a run where one function's extern declarations contradict an
+    earlier function's (same symbol declared with another type): generated
+    units concatenate functions, so a symbol must keep one declaration."""
+    out = []
+    for run in grouped:
+        pending = [run]
+        while pending:
+            run = pending.pop(0)
+            seen, cut = {}, None
+            for index, c in enumerate(run):
+                body = string.Template(known[c.template.name].body).substitute(
+                    c.args, name=c.function.name)
+                for line in body.splitlines():
+                    if not line.startswith("extern"):
+                        continue
+                    sig = signature(line, set(c.args.values()))
+                    if sig is None:
+                        continue
+                    name, shape = sig
+                    if name in seen and seen[name] != shape:
+                        cut = index
+                        break
+                    seen[name] = shape
+                if cut is not None:
+                    break
+            if cut is None or cut == 0:
+                out.append(run)
+            else:
+                out.append(run[:cut])
+                pending.insert(0, run[cut:])
+    return out
+
+
 SYMBOL_LINE = re.compile(r"(\S+) = \.(\w+):0x([0-9A-F]+); // (.*)$")
 
 
@@ -539,7 +593,7 @@ def apply():
         template = by_key.get(normalize(function)[0])
         if template is None or not function.unit.startswith("auto/"):
             continue
-        args = arguments(by_name[template.reference], function, template)
+        args = arguments(by_name[template.reference], function, template, module)
         c = Candidate(function, template, {} if isinstance(args, str) else args)
         if isinstance(args, str):
             rejected.append((c, args))
@@ -559,7 +613,7 @@ def apply():
             del manifest[name.removeprefix(PREFIX).removesuffix(".cpp")]
 
     units = {}
-    for run in runs(candidates):
+    for run in split_conflicts(runs(candidates), known):
         stem = f"t_{run[0].function.address:06x}"
         units[stem] = run
         manifest[stem] = [(c.template.name, c.function.name, c.args) for c in run]
