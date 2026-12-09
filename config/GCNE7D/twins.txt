@@ -1562,8 +1562,6 @@ main/twins/t_800933e8
 	get_global fn_800933F0 s1=lbl_80239578
 main/twins/t_80093400
 	leaf_80086b90 fn_80093400
-main/twins/t_80093408
-	create3_10 fn_80093408 s3=lbl_801FEB08 s4=lbl_801FE974 s5=lbl_80201D18
 main/twins/t_80093488
 	register_metaobject fn_80093488 s1=igMatrixOptStateAttr_getMetaObject s2=fn_80057158
 main/twins/t_800934b0
@@ -4233,8 +4231,6 @@ main/twins/t_80123d90
 	const4 fn_80123D90
 main/twins/t_80123d98
 	container_trim fn_80123D98 s1=fn_800281F0
-main/twins/t_80123dcc
-	create6_20 fn_80123DCC s3=__vt__10igDataList s4=__vt__16igTList_801F1880 s5=__vt__12igObjectList s6=lbl_80213C98 s7=lbl_8021A910 s8=lbl_8021A8B8
 main/twins/t_80123e70
 	register_metaobject fn_80123E70 s1=fn_80123E98 s2=fn_80057158
 main/twins/t_80123fb4
