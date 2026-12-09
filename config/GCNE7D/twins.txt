@@ -92,36 +92,6 @@ main/twins/t_8004dc08
 	getmeta fn_8004DC08 s1=lbl_802334A0 s2=fn_8004DAC4
 main/twins/t_8004df60
 	getmeta fn_8004DF60 s1=lbl_802334A8 s2=fn_8004DE14
-main/twins/t_80052c48
-	getmeta fn_80052C48 s1=lbl_80233508 s2=fn_80052AFC
-main/twins/t_800548ac
-	getmeta fn_800548AC s1=lbl_802335E0 s2=fn_80054760
-main/twins/t_80058018
-	getmeta fn_80058018 s1=lbl_802336B8 s2=fn_80057ECC
-main/twins/t_8005b764
-	getmeta fn_8005B764 s1=lbl_80233818 s2=fn_8005B620
-main/twins/t_8005eee0
-	getmeta fn_8005EEE0 s1=lbl_802338D0 s2=fn_8005ED9C
-main/twins/t_8005f0e8
-	gmo_fields_14 fn_8005F0E8 s2=fn_8005F028 s3=lbl_802338E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8005F204 s7=lbl_801FAE80 s8=lbl_801FAE88
-main/twins/t_8005f204
-	getmeta fn_8005F204 s1=lbl_802338E8 s2=fn_8005F0C0
-main/twins/t_8005f554
-	getmeta fn_8005F554 s1=lbl_802338F0 s2=fn_8005F408
-main/twins/t_8005fdf4
-	getmeta fn_8005FDF4 s1=lbl_80233908 s2=fn_8005FCA8
-main/twins/t_80060234
-	getmeta fn_80060234 s1=lbl_80233918 s2=fn_800600F0
-main/twins/t_80060364
-	getmeta fn_80060364 s1=lbl_80233A18 s2=fn_80068940
-main/twins/t_80060784
-	getmeta fn_80060784 s1=lbl_80233920 s2=fn_80060638
-main/twins/t_80063b6c
-	getmeta fn_80063B6C s1=lbl_80233958 s2=fn_80063A20
-main/twins/t_80063dbc
-	gmo_fields_14 fn_80063DBC s2=fn_80063CFC s3=lbl_80233968 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80063ED8 s7=lbl_801FB900 s8=lbl_801FB908
-main/twins/t_80063ed8
-	getmeta fn_80063ED8 s1=lbl_80233968 s2=fn_80063D94
 main/twins/t_800641f4
 	getmeta fn_800641F4 s1=lbl_80233970 s2=fn_800640A8
 main/twins/t_800662e8

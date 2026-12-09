@@ -18,7 +18,7 @@ runtime/__va_arg.c:
 
 runtime/Runtime/global_destructor_chain.c:
 	.text       start:0x80006AE0 end:0x80006B40
-	.dtors      start:0x801E6188 end:0x801E618C
+	.dtors       start:0x801E6188 end:0x801E618C
 	.sbss       start:0x80297538 end:0x8029753C
 
 runtime/Runtime/ptmf.c:
@@ -26,17 +26,17 @@ runtime/Runtime/ptmf.c:
 
 runtime/Runtime/runtime.c:
 	.text       start:0x800075F0 end:0x80007E30
-	.rodata     start:0x801E6210 end:0x801E6228
+	.rodata       start:0x801E6210 end:0x801E6228
 
 runtime/Runtime/__init_cpp_exceptions.cpp:
 	.text       start:0x80007E38 end:0x80007EAC
-	.ctors      start:0x801E6120 end:0x801E6124
-	.dtors      start:0x801E6180 end:0x801E6188
-	.sdata      start:0x80297320 end:0x80297324
+	.ctors       start:0x801E6120 end:0x801E6124
+	.dtors       start:0x801E6180 end:0x801E6188
+	.sdata       start:0x80297320 end:0x80297324
 
 runtime/Runtime/Gecko_ExceptionPPC.cp:
 	.text       start:0x80009484 end:0x800094EC
-	.bss        start:0x8022E6C0 end:0x8022E6CC
+	.bss       start:0x8022E6C0 end:0x8022E6CC
 
 ig/igMeta_80010750.cpp:
 	.text       start:0x80010750 end:0x80010760
@@ -674,25 +674,13 @@ main/twins/t_8004dc08.cpp:
 main/twins/t_8004df60.cpp:
 	.text       start:0x8004DF60 end:0x8004DFAC
 
-main/twins/t_80052c48.cpp:
-	.text       start:0x80052C48 end:0x80052C94
-
-main/twins/t_800548ac.cpp:
-	.text       start:0x800548AC end:0x800548F8
-
-main/twins/t_80058018.cpp:
-	.text       start:0x80058018 end:0x80058064
-
 ig/igNamedObject.cpp:
 	.text       start:0x80058140 end:0x80058660
 	.data       start:0x801FA608 end:0x801FA69C
-	.bss        start:0x802336C0 end:0x802336D0
+	.bss       start:0x802336C0 end:0x802336D0
 
 ig/igNonRefCountedObjectList.cpp:
 	.text       start:0x80058660 end:0x8005894C
-
-main/twins/t_8005b764.cpp:
-	.text       start:0x8005B764 end:0x8005B7B0
 
 ig/igObjectList.cpp:
 	.text       start:0x8005C314 end:0x8005C66C
@@ -702,39 +690,6 @@ ig/igObjectRefArrayMetaField.cpp:
 
 ig/igObjectArray.cpp:
 	.text       start:0x8005D408 end:0x8005D548
-
-main/twins/t_8005eee0.cpp:
-	.text       start:0x8005EEE0 end:0x8005EF2C
-
-main/twins/t_8005f0e8.cpp:
-	.text       start:0x8005F0E8 end:0x8005F204
-
-main/twins/t_8005f204.cpp:
-	.text       start:0x8005F204 end:0x8005F250
-
-main/twins/t_8005f554.cpp:
-	.text       start:0x8005F554 end:0x8005F5A0
-
-main/twins/t_8005fdf4.cpp:
-	.text       start:0x8005FDF4 end:0x8005FE40
-
-main/twins/t_80060234.cpp:
-	.text       start:0x80060234 end:0x80060280
-
-main/twins/t_80060364.cpp:
-	.text       start:0x80060364 end:0x800603B0
-
-main/twins/t_80060784.cpp:
-	.text       start:0x80060784 end:0x800607D0
-
-main/twins/t_80063b6c.cpp:
-	.text       start:0x80063B6C end:0x80063BB8
-
-main/twins/t_80063dbc.cpp:
-	.text       start:0x80063DBC end:0x80063ED8
-
-main/twins/t_80063ed8.cpp:
-	.text       start:0x80063ED8 end:0x80063F24
 
 main/twins/t_800641f4.cpp:
 	.text       start:0x800641F4 end:0x80064240
@@ -804,19 +759,19 @@ main/twins/t_80072ac8.cpp:
 
 runtime/MSL_C/abort_exit.c:
 	.text       start:0x800740C0 end:0x8007424C
-	.bss        start:0x802340E8 end:0x802341E8
+	.bss       start:0x802340E8 end:0x802341E8
 	.sbss       start:0x80297550 end:0x80297560
 
 runtime/MSL_C/ansi_files.c:
 	.text       start:0x8007424C end:0x800743F0
 	.data       start:0x801FDD68 end:0x801FDEA8
-	.bss        start:0x802341E8 end:0x802344E8
+	.bss       start:0x802341E8 end:0x802344E8
 
 runtime/MSL_C/ansi_fp.c:
 	.text       start:0x800743F0 end:0x800779CC
-	.rodata     start:0x801E6680 end:0x801E6760
+	.rodata       start:0x801E6680 end:0x801E6760
 	.data       start:0x801FDEA8 end:0x801FE00C
-	.sdata2     start:0x80297AB0 end:0x80297AE0
+	.sdata2       start:0x80297AB0 end:0x80297AE0
 
 runtime/MSL_C/arith.c:
 	.text       start:0x800779CC end:0x80077A34
@@ -845,7 +800,7 @@ runtime/MSL_C/FILE_POS.C:
 
 runtime/MSL_C/mbstring_wcstombs.c:
 	.text       start:0x80078AB0 end:0x80078BC8
-	.sdata2     start:0x80297AE0 end:0x80297AE4
+	.sdata2       start:0x80297AE0 end:0x80297AE4
 
 runtime/MSL_C/mbstring_utf8.c:
 	.text       start:0x80078CE8 end:0x80078DD4
@@ -873,21 +828,21 @@ runtime/MSL_C/printf_round.c:
 
 runtime/rand.c:
 	.text       start:0x8007B5D0 end:0x8007B5F8
-	.sdata      start:0x80297340 end:0x80297344
+	.sdata       start:0x80297340 end:0x80297344
 
 runtime/MSL_C/scanf.c:
 	.text       start:0x8007B5F8 end:0x8007B74C
 
 runtime/MSL_C/signal.c:
 	.text       start:0x8007C640 end:0x8007C700
-	.bss        start:0x802344E8 end:0x80234500
+	.bss       start:0x802344E8 end:0x80234500
 
 runtime/MSL_C/string_strstr.c:
 	.text       start:0x8007C700 end:0x8007C768
 
 runtime/MSL_C/string.c:
 	.text       start:0x8007C8A4 end:0x8007CCE8
-	.rodata     start:0x801E67B8 end:0x801E67D8
+	.rodata       start:0x801E67B8 end:0x801E67D8
 
 runtime/MSL_C/strtoul.c:
 	.text       start:0x8007DFBC end:0x8007E158
@@ -897,94 +852,94 @@ runtime/MSL_C/wchar_io.c:
 
 runtime/MSL_C/Math/e_atan2.c:
 	.text       start:0x8007EFA4 end:0x8007F234
-	.sdata2     start:0x80297C30 end:0x80297C88
+	.sdata2       start:0x80297C30 end:0x80297C88
 
 runtime/MSL_C/Math/e_fmod.c:
 	.text       start:0x8007F234 end:0x8007F570
-	.rodata     start:0x801E6BA0 end:0x801E6BB0
+	.rodata       start:0x801E6BA0 end:0x801E6BB0
 
 runtime/MSL_C/Math/e_log.c:
 	.text       start:0x8007F570 end:0x8007F7EC
 	.sbss       start:0x80297570 end:0x80297578
-	.sdata2     start:0x80297C88 end:0x80297D08
+	.sdata2       start:0x80297C88 end:0x80297D08
 
 runtime/MSL_C/Math/e_log10.c:
 	.text       start:0x8007F7EC end:0x8007F8FC
 	.sbss       start:0x80297578 end:0x80297580
-	.sdata2     start:0x80297D08 end:0x80297D38
+	.sdata2       start:0x80297D08 end:0x80297D38
 
 runtime/MSL_C/Math/e_pow.c:
 	.text       start:0x8007F8FC end:0x800801B0
-	.rodata     start:0x801E6BB0 end:0x801E6BE0
-	.sdata2     start:0x80297D38 end:0x80297E48
+	.rodata       start:0x801E6BB0 end:0x801E6BE0
+	.sdata2       start:0x80297D38 end:0x80297E48
 
 runtime/MSL_C/Math/e_rem_pio2.c:
 	.text       start:0x800801B0 end:0x80080550
-	.rodata     start:0x801E6BE0 end:0x801E6D68
-	.sdata2     start:0x80297E48 end:0x80297EA0
+	.rodata       start:0x801E6BE0 end:0x801E6D68
+	.sdata2       start:0x80297E48 end:0x80297EA0
 
 runtime/MSL_C/Math/k_cos.c:
 	.text       start:0x80080550 end:0x80080644
-	.sdata2     start:0x80297EA0 end:0x80297EE8
+	.sdata2       start:0x80297EA0 end:0x80297EE8
 
 runtime/MSL_C/Math/k_rem_pio2.c:
 	.text       start:0x80080644 end:0x80081498
-	.rodata     start:0x801E6D68 end:0x801E6DB8
-	.sdata2     start:0x80297EE8 end:0x80297F28
+	.rodata       start:0x801E6D68 end:0x801E6DB8
+	.sdata2       start:0x80297EE8 end:0x80297F28
 
 runtime/MSL_C/Math/k_sin.c:
 	.text       start:0x80081498 end:0x80081538
-	.sdata2     start:0x80297F28 end:0x80297F60
+	.sdata2       start:0x80297F28 end:0x80297F60
 
 runtime/MSL_C/Math/k_tan.c:
 	.text       start:0x80081538 end:0x8008174C
-	.rodata     start:0x801E6DB8 end:0x801E6E20
-	.sdata2     start:0x80297F60 end:0x80297F98
+	.rodata       start:0x801E6DB8 end:0x801E6E20
+	.sdata2       start:0x80297F60 end:0x80297F98
 
 runtime/MSL_C/Math/s_atan.c:
 	.text       start:0x8008174C end:0x80081964
-	.rodata     start:0x801E6E20 end:0x801E6EB8
-	.sdata2     start:0x80297F98 end:0x80297FC0
+	.rodata       start:0x801E6E20 end:0x801E6EB8
+	.sdata2       start:0x80297F98 end:0x80297FC0
 
 runtime/MSL_C/Math/s_ceil.c:
 	.text       start:0x80081964 end:0x80081AA8
-	.sdata2     start:0x80297FC0 end:0x80297FD0
+	.sdata2       start:0x80297FC0 end:0x80297FD0
 
 runtime/MSL_C/Math/s_copysign.c:
 	.text       start:0x80081AA8 end:0x80081AD0
 
 runtime/MSL_C/Math/s_cos.c:
 	.text       start:0x80081AD0 end:0x80081BA4
-	.sdata2     start:0x80297FD0 end:0x80297FD8
+	.sdata2       start:0x80297FD0 end:0x80297FD8
 
 runtime/MSL_C/Math/s_floor.c:
 	.text       start:0x80081BA4 end:0x80081CEC
-	.sdata2     start:0x80297FD8 end:0x80297FE8
+	.sdata2       start:0x80297FD8 end:0x80297FE8
 
 runtime/MSL_C/Math/s_frexp.c:
 	.text       start:0x80081CEC end:0x80081D78
-	.sdata2     start:0x80297FE8 end:0x80297FF0
+	.sdata2       start:0x80297FE8 end:0x80297FF0
 
 runtime/MSL_C/Math/s_ldexp.c:
 	.text       start:0x80081D78 end:0x80081F3C
-	.sdata2     start:0x80297FF0 end:0x80298018
+	.sdata2       start:0x80297FF0 end:0x80298018
 
 runtime/MSL_C/Math/s_modf.c:
 	.text       start:0x80081F3C end:0x80082038
 
 runtime/MSL_C/Math/s_sin.c:
 	.text       start:0x80082038 end:0x80082110
-	.sdata2     start:0x80298018 end:0x80298020
+	.sdata2       start:0x80298018 end:0x80298020
 
 runtime/MSL_C/Math/s_tan.c:
 	.text       start:0x80082110 end:0x80082188
-	.sdata2     start:0x80298020 end:0x80298028
+	.sdata2       start:0x80298020 end:0x80298028
 
 sdk/si/SIBios.c:
 	.text       start:0x800846B4 end:0x80085F14
 	.data       start:0x801FE6F8 end:0x801FE80C
-	.bss        start:0x80238FD0 end:0x802391D0
-	.sdata      start:0x80297390 end:0x80297394
+	.bss       start:0x80238FD0 end:0x802391D0
+	.sdata       start:0x80297390 end:0x80297394
 	.sbss       start:0x80297598 end:0x802975A4
 
 main/twins/t_80086a08.cpp:
@@ -1820,26 +1775,26 @@ main/twins/t_80124b08.cpp:
 
 sdk/dvd/dvdlow.c:
 	.text       start:0x8016D79C end:0x8016E5DC
-	.bss        start:0x802441E8 end:0x802442C0
-	.sdata      start:0x802973B8 end:0x802973C0
+	.bss       start:0x802441E8 end:0x802442C0
+	.sdata       start:0x802973B8 end:0x802973C0
 	.sbss       start:0x802975D8 end:0x80297620
 
 sdk/dvd/dvdfs.c:
 	.text       start:0x8016E5DC end:0x8016F1E4
 	.data       start:0x80226080 end:0x80226220
-	.sdata      start:0x802973C0 end:0x802973C8
+	.sdata       start:0x802973C0 end:0x802973C8
 	.sbss       start:0x80297620 end:0x80297640
 
 sdk/dvd/dvd.c:
 	.text       start:0x8016F1E4 end:0x801718E0
 	.data       start:0x80226220 end:0x802263A0
-	.bss        start:0x802442C0 end:0x80244358
-	.sdata      start:0x802973C8 end:0x802973E0
+	.bss       start:0x802442C0 end:0x80244358
+	.sdata       start:0x802973C8 end:0x802973E0
 	.sbss       start:0x80297640 end:0x80297688
 
 sdk/dvd/dvdqueue.c:
 	.text       start:0x801718E0 end:0x80171AD8
-	.bss        start:0x80244358 end:0x80244378
+	.bss       start:0x80244358 end:0x80244378
 
 sdk/dvd/dvderror.c:
 	.text       start:0x80171AD8 end:0x80171C70
@@ -1855,29 +1810,29 @@ sdk/dvd/dvdFatal.c:
 sdk/dvd/fstload.c:
 	.text       start:0x80171D98 end:0x80171FD8
 	.data       start:0x802263E8 end:0x80226458
-	.bss        start:0x80244378 end:0x802443E8
-	.sdata      start:0x802973E0 end:0x802973F0
+	.bss       start:0x80244378 end:0x802443E8
+	.sdata       start:0x802973E0 end:0x802973F0
 	.sbss       start:0x80297690 end:0x802976A0
 
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
-	.sdata      start:0x80297428 end:0x80297430
+	.sdata       start:0x80297428 end:0x80297430
 	.sbss       start:0x80297760 end:0x80297780
 
 sdk/ax/AXAux.c:
 	.text       start:0x80178360 end:0x801787F4
-	.bss        start:0x80244680 end:0x80247380
+	.bss       start:0x80244680 end:0x80247380
 	.sbss       start:0x802977B0 end:0x802977E8
 
 sdk/ax/AXCL.c:
 	.text       start:0x801787F4 end:0x80178F2C
-	.bss        start:0x80247380 end:0x80247980
+	.bss       start:0x80247380 end:0x80247980
 	.sbss       start:0x802977E8 end:0x80297800
 
 sdk/ax/AXSPB.c:
 	.text       start:0x801795EC end:0x80179AB4
-	.bss        start:0x8024C1A0 end:0x8024C1D8
+	.bss       start:0x8024C1A0 end:0x8024C1D8
 	.sbss       start:0x80297820 end:0x80297848
 
 sdk/os/OSContext.c:
@@ -1887,8 +1842,8 @@ sdk/os/OSContext.c:
 sdk/os/OSError.c:
 	.text       start:0x8017D04C end:0x8017D6F8
 	.data       start:0x8022AE08 end:0x8022B124
-	.bss        start:0x8025D630 end:0x8025D678
-	.sdata      start:0x80297460 end:0x80297468
+	.bss       start:0x8025D630 end:0x8025D678
+	.sdata       start:0x80297460 end:0x80297468
 
 sdk/os/OSInterrupt.c:
 	.text       start:0x8017E458 end:0x8017ECC4
@@ -1897,15 +1852,15 @@ sdk/os/OSInterrupt.c:
 
 sdk/os/OSThread.c:
 	.text       start:0x80181428 end:0x8018274C
-	.bss        start:0x8025D6F8 end:0x8025E0F0
-	.sdata      start:0x80297470 end:0x80297478
+	.bss       start:0x8025D6F8 end:0x8025E0F0
+	.sdata       start:0x80297470 end:0x80297478
 	.sbss       start:0x80297918 end:0x80297928
 
 sdk/exi/EXIBios.c:
 	.text       start:0x80182EE4 end:0x80184850
 	.data       start:0x8022BD28 end:0x8022BE38
-	.bss        start:0x8025E0F0 end:0x8025E1B0
-	.sdata      start:0x80297478 end:0x80297480
+	.bss       start:0x8025E0F0 end:0x8025E1B0
+	.sdata       start:0x80297478 end:0x80297480
 	.sbss       start:0x80297928 end:0x80297930
 
 sdk/dsp/dsp_task.c:
@@ -1916,14 +1871,14 @@ sdk/dsp/dsp_task.c:
 sdk/card/CARDBios.c:
 	.text       start:0x80185698 end:0x80186904
 	.data       start:0x8022BFF8 end:0x8022C050
-	.bss        start:0x8025E1B0 end:0x8025E3F0
-	.sdata      start:0x80297488 end:0x8029748C
+	.bss       start:0x8025E1B0 end:0x8025E3F0
+	.sdata       start:0x80297488 end:0x8029748C
 	.sbss       start:0x80297960 end:0x80297968
 
 sdk/card/CARDUnlock.c:
 	.text       start:0x80186904 end:0x80187B64
 	.data       start:0x8022C060 end:0x8022C1C0
-	.sdata      start:0x80297490 end:0x80297494
+	.sdata       start:0x80297490 end:0x80297494
 
 sdk/card/CARDCheck.c:
 	.text       start:0x8018844C end:0x80189388
@@ -1937,3 +1892,603 @@ sdk/card/CARDFormat.c:
 
 runtime/__mem.c:
 	.init       start:0x80003100 end:0x80003238
+
+ig/igMeta_80050A64.cpp:
+	.text       start:0x80050A64 end:0x80050A68
+
+ig/igMeta_800519B0.cpp:
+	.text       start:0x800519B0 end:0x80051AA0
+
+ig/igMeta_80052560.cpp:
+	.text       start:0x80052560 end:0x8005256C
+
+ig/igMeta_800525D4.cpp:
+	.text       start:0x800525D4 end:0x80052610
+
+ig/igMeta_80052610.cpp:
+	.text       start:0x80052610 end:0x80052638
+
+ig/igMeta_80052638.cpp:
+	.text       start:0x80052638 end:0x80052748
+
+ig/igMeta_80052748.cpp:
+	.text       start:0x80052748 end:0x80052764
+
+ig/igMeta_800528DC.cpp:
+	.text       start:0x800528DC end:0x800528E8
+
+ig/igMeta_800529C4.cpp:
+	.text       start:0x800529C4 end:0x800529D4
+
+ig/igMeta_800529D4.cpp:
+	.text       start:0x800529D4 end:0x800529E4
+
+ig/igMeta_80052AFC.cpp:
+	.text       start:0x80052AFC end:0x80052B24
+
+ig/igMeta_80052B24.cpp:
+	.text       start:0x80052B24 end:0x80052C48
+
+ig/igMeta_80052C48.cpp:
+	.text       start:0x80052C48 end:0x80052C94
+
+ig/igMeta_80052C94.cpp:
+	.text       start:0x80052C94 end:0x80052CA4
+
+ig/igMeta_80052CA4.cpp:
+	.text       start:0x80052CA4 end:0x80052D30
+
+ig/igMeta_80052D30.cpp:
+	.text       start:0x80052D30 end:0x80052DC0
+
+ig/igMeta_80052DC0.cpp:
+	.text       start:0x80052DC0 end:0x80052DC8
+
+ig/igMeta_80053B2C.cpp:
+	.text       start:0x80053B2C end:0x80053B3C
+
+ig/igMeta_80053B3C.cpp:
+	.text       start:0x80053B3C end:0x80053B4C
+
+ig/igMeta_80053B4C.cpp:
+	.text       start:0x80053B4C end:0x80053B9C
+
+ig/igMeta_80053D98.cpp:
+	.text       start:0x80053D98 end:0x80053DC0
+
+ig/igMeta_80053DC0.cpp:
+	.text       start:0x80053DC0 end:0x80053EE8
+
+ig/igMeta_80053EE8.cpp:
+	.text       start:0x80053EE8 end:0x80053EF8
+
+ig/igMeta_80053EF8.cpp:
+	.text       start:0x80053EF8 end:0x80053F08
+
+ig/igMeta_8005412C.cpp:
+	.text       start:0x8005412C end:0x800541BC
+
+ig/igMeta_800545FC.cpp:
+	.text       start:0x800545FC end:0x8005463C
+
+ig/igMeta_80054760.cpp:
+	.text       start:0x80054760 end:0x80054788
+
+ig/igMeta_80054788.cpp:
+	.text       start:0x80054788 end:0x800548AC
+
+ig/igMeta_800548AC.cpp:
+	.text       start:0x800548AC end:0x800548F8
+
+ig/igMeta_80054A04.cpp:
+	.text       start:0x80054A04 end:0x80054A14
+
+ig/igMeta_80054B20.cpp:
+	.text       start:0x80054B20 end:0x80054B28
+
+ig/igMeta_80054B28.cpp:
+	.text       start:0x80054B28 end:0x80054B30
+
+ig/igMeta_80054DE8.cpp:
+	.text       start:0x80054DE8 end:0x80054E1C
+
+ig/igMeta_80054E1C.cpp:
+	.text       start:0x80054E1C end:0x80054E50
+
+ig/igMeta_80054E50.cpp:
+	.text       start:0x80054E50 end:0x80054E54
+
+ig/igMeta_80054EE8.cpp:
+	.text       start:0x80054EE8 end:0x80054EF8
+
+ig/igMeta_800551F0.cpp:
+	.text       start:0x800551F0 end:0x80055224
+
+ig/igMeta_80055224.cpp:
+	.text       start:0x80055224 end:0x80055258
+
+ig/igMeta_80055258.cpp:
+	.text       start:0x80055258 end:0x8005528C
+
+ig/igMeta_8005528C.cpp:
+	.text       start:0x8005528C end:0x800552AC
+
+ig/igMeta_800552AC.cpp:
+	.text       start:0x800552AC end:0x800552B0
+
+ig/igMeta_80055690.cpp:
+	.text       start:0x80055690 end:0x800556B4
+
+ig/igMeta_800556B4.cpp:
+	.text       start:0x800556B4 end:0x80055740
+
+ig/igMeta_80055740.cpp:
+	.text       start:0x80055740 end:0x80055750
+
+ig/igMeta_800558A8.cpp:
+	.text       start:0x800558A8 end:0x800558D4
+
+ig/igMeta_800558D4.cpp:
+	.text       start:0x800558D4 end:0x80055900
+
+ig/igMeta_80055900.cpp:
+	.text       start:0x80055900 end:0x80055908
+
+ig/igMeta_80055934.cpp:
+	.text       start:0x80055934 end:0x80055948
+
+ig/igMeta_80055B1C.cpp:
+	.text       start:0x80055B1C end:0x80055B50
+
+ig/igMeta_80055B94.cpp:
+	.text       start:0x80055B94 end:0x80055BBC
+
+ig/igMeta_80055BBC.cpp:
+	.text       start:0x80055BBC end:0x80055CCC
+
+ig/igMeta_80055CCC.cpp:
+	.text       start:0x80055CCC end:0x80055CDC
+
+ig/igMeta_80055FB0.cpp:
+	.text       start:0x80055FB0 end:0x8005606C
+
+ig/igMeta_800564E0.cpp:
+	.text       start:0x800564E0 end:0x80056588
+
+ig/igMeta_80056588.cpp:
+	.text       start:0x80056588 end:0x800565AC
+
+ig/igMeta_800569A0.cpp:
+	.text       start:0x800569A0 end:0x800569A8
+
+ig/igMeta_80056AE8.cpp:
+	.text       start:0x80056AE8 end:0x80056B18
+
+ig/igMeta_80056B18.cpp:
+	.text       start:0x80056B18 end:0x80056B24
+
+ig/igMeta_80056B24.cpp:
+	.text       start:0x80056B24 end:0x80056B54
+
+ig/igMeta_80056B54.cpp:
+	.text       start:0x80056B54 end:0x80056B84
+
+ig/igMeta_80056D64.cpp:
+	.text       start:0x80056D64 end:0x80056D98
+
+ig/igMeta_800575A0.cpp:
+	.text       start:0x800575A0 end:0x800575B0
+
+ig/igMeta_800575B0.cpp:
+	.text       start:0x800575B0 end:0x80057600
+
+ig/igMeta_800577A8.cpp:
+	.text       start:0x800577A8 end:0x800577D0
+
+ig/igMeta_800577D0.cpp:
+	.text       start:0x800577D0 end:0x800578F0
+
+ig/igMeta_800578F0.cpp:
+	.text       start:0x800578F0 end:0x80057900
+
+ig/igMeta_80057D50.cpp:
+	.text       start:0x80057D50 end:0x80057D60
+
+ig/igMeta_80057D60.cpp:
+	.text       start:0x80057D60 end:0x80057DA0
+
+ig/igMeta_80057ECC.cpp:
+	.text       start:0x80057ECC end:0x80057EF4
+
+ig/igMeta_80057EF4.cpp:
+	.text       start:0x80057EF4 end:0x80058018
+
+ig/igMeta_80058018.cpp:
+	.text       start:0x80058018 end:0x80058064
+
+ig/igMeta_80058064.cpp:
+	.text       start:0x80058064 end:0x80058074
+
+ig/igMeta_80058074.cpp:
+	.text       start:0x80058074 end:0x80058140
+
+ig/igMeta_8005894C.cpp:
+	.text       start:0x8005894C end:0x8005895C
+
+ig/igMeta_80058A2C.cpp:
+	.text       start:0x80058A2C end:0x80058A44
+
+ig/igMeta_80058A44.cpp:
+	.text       start:0x80058A44 end:0x80058A4C
+
+ig/igMeta_80058A4C.cpp:
+	.text       start:0x80058A4C end:0x80058A54
+
+ig/igMeta_80058A54.cpp:
+	.text       start:0x80058A54 end:0x80058A78
+
+ig/igMeta_80058FD8.cpp:
+	.text       start:0x80058FD8 end:0x80059028
+
+ig/igMeta_80059028.cpp:
+	.text       start:0x80059028 end:0x80059048
+
+ig/igMeta_8005A7D0.cpp:
+	.text       start:0x8005A7D0 end:0x8005A814
+
+ig/igMeta_8005A814.cpp:
+	.text       start:0x8005A814 end:0x8005A858
+
+ig/igMeta_8005AA54.cpp:
+	.text       start:0x8005AA54 end:0x8005AA98
+
+ig/igMeta_8005ADAC.cpp:
+	.text       start:0x8005ADAC end:0x8005ADBC
+
+ig/igMeta_8005ADD4.cpp:
+	.text       start:0x8005ADD4 end:0x8005AE18
+
+ig/igMeta_8005AF84.cpp:
+	.text       start:0x8005AF84 end:0x8005AFF4
+
+ig/igMeta_8005B1E8.cpp:
+	.text       start:0x8005B1E8 end:0x8005B27C
+
+ig/igMeta_8005B480.cpp:
+	.text       start:0x8005B480 end:0x8005B4C0
+
+ig/igMeta_8005B620.cpp:
+	.text       start:0x8005B620 end:0x8005B648
+
+ig/igMeta_8005B648.cpp:
+	.text       start:0x8005B648 end:0x8005B764
+
+ig/igMeta_8005B764.cpp:
+	.text       start:0x8005B764 end:0x8005B7B0
+
+ig/igMeta_8005C2D4.cpp:
+	.text       start:0x8005C2D4 end:0x8005C314
+
+ig/igMeta_8005C970.cpp:
+	.text       start:0x8005C970 end:0x8005C9DC
+
+ig/igMeta_8005CCA4.cpp:
+	.text       start:0x8005CCA4 end:0x8005CD10
+
+ig/igMeta_8005CD98.cpp:
+	.text       start:0x8005CD98 end:0x8005CDA4
+
+ig/igMeta_8005CE20.cpp:
+	.text       start:0x8005CE20 end:0x8005CEC0
+
+ig/igMeta_8005CEC0.cpp:
+	.text       start:0x8005CEC0 end:0x8005CF60
+
+ig/igMeta_8005CF60.cpp:
+	.text       start:0x8005CF60 end:0x8005D000
+
+ig/igMeta_8005D000.cpp:
+	.text       start:0x8005D000 end:0x8005D010
+
+ig/igMeta_8005D010.cpp:
+	.text       start:0x8005D010 end:0x8005D020
+
+ig/igMeta_8005D020.cpp:
+	.text       start:0x8005D020 end:0x8005D060
+
+ig/igMeta_8005D798.cpp:
+	.text       start:0x8005D798 end:0x8005D7C8
+
+ig/igMeta_8005DA10.cpp:
+	.text       start:0x8005DA10 end:0x8005DA40
+
+ig/igMeta_8005DAFC.cpp:
+	.text       start:0x8005DAFC end:0x8005DB10
+
+ig/igMeta_8005DB10.cpp:
+	.text       start:0x8005DB10 end:0x8005DB64
+
+ig/igMeta_8005DB64.cpp:
+	.text       start:0x8005DB64 end:0x8005DBB8
+
+ig/igMeta_8005DBB8.cpp:
+	.text       start:0x8005DBB8 end:0x8005DC0C
+
+ig/igMeta_8005DC60.cpp:
+	.text       start:0x8005DC60 end:0x8005DC70
+
+ig/igMeta_8005DC70.cpp:
+	.text       start:0x8005DC70 end:0x8005DC80
+
+ig/igMeta_8005DC80.cpp:
+	.text       start:0x8005DC80 end:0x8005DCD0
+
+ig/igMeta_8005DCD0.cpp:
+	.text       start:0x8005DCD0 end:0x8005DD0C
+
+ig/igMeta_8005DE90.cpp:
+	.text       start:0x8005DE90 end:0x8005DEB8
+
+ig/igMeta_8005DEB8.cpp:
+	.text       start:0x8005DEB8 end:0x8005DFE0
+
+ig/igMeta_8005DFE0.cpp:
+	.text       start:0x8005DFE0 end:0x8005DFF0
+
+ig/igMeta_8005E0A8.cpp:
+	.text       start:0x8005E0A8 end:0x8005E138
+
+ig/igMeta_8005E138.cpp:
+	.text       start:0x8005E138 end:0x8005E1AC
+
+ig/igMeta_8005E1AC.cpp:
+	.text       start:0x8005E1AC end:0x8005E220
+
+ig/igMeta_8005E220.cpp:
+	.text       start:0x8005E220 end:0x8005E2AC
+
+ig/igMeta_8005E37C.cpp:
+	.text       start:0x8005E37C end:0x8005E408
+
+ig/igMeta_8005EC3C.cpp:
+	.text       start:0x8005EC3C end:0x8005EC4C
+
+ig/igMeta_8005EC4C.cpp:
+	.text       start:0x8005EC4C end:0x8005EC8C
+
+ig/igMeta_8005ED9C.cpp:
+	.text       start:0x8005ED9C end:0x8005EDC4
+
+ig/igMeta_8005EDC4.cpp:
+	.text       start:0x8005EDC4 end:0x8005EEE0
+
+ig/igMeta_8005EEE0.cpp:
+	.text       start:0x8005EEE0 end:0x8005EF2C
+
+ig/igMeta_8005EFBC.cpp:
+	.text       start:0x8005EFBC end:0x8005EFCC
+
+ig/igMeta_8005F028.cpp:
+	.text       start:0x8005F028 end:0x8005F0C0
+
+ig/igMeta_8005F0C0.cpp:
+	.text       start:0x8005F0C0 end:0x8005F0E8
+
+ig/igMeta_8005F0E8.cpp:
+	.text       start:0x8005F0E8 end:0x8005F204
+
+ig/igMeta_8005F204.cpp:
+	.text       start:0x8005F204 end:0x8005F250
+
+ig/igMeta_8005F250.cpp:
+	.text       start:0x8005F250 end:0x8005F260
+
+ig/igMeta_8005F260.cpp:
+	.text       start:0x8005F260 end:0x8005F270
+
+ig/igMeta_8005F270.cpp:
+	.text       start:0x8005F270 end:0x8005F2B0
+
+ig/igMeta_8005F408.cpp:
+	.text       start:0x8005F408 end:0x8005F430
+
+ig/igMeta_8005F430.cpp:
+	.text       start:0x8005F430 end:0x8005F554
+
+ig/igMeta_8005F554.cpp:
+	.text       start:0x8005F554 end:0x8005F5A0
+
+ig/igMeta_8005FB6C.cpp:
+	.text       start:0x8005FB6C end:0x8005FB9C
+
+ig/igMeta_8005FB9C.cpp:
+	.text       start:0x8005FB9C end:0x8005FBA8
+
+ig/igMeta_8005FBA8.cpp:
+	.text       start:0x8005FBA8 end:0x8005FBB8
+
+ig/igMeta_8005FCA8.cpp:
+	.text       start:0x8005FCA8 end:0x8005FCD0
+
+ig/igMeta_8005FCD0.cpp:
+	.text       start:0x8005FCD0 end:0x8005FDF4
+
+ig/igMeta_8005FDF4.cpp:
+	.text       start:0x8005FDF4 end:0x8005FE40
+
+ig/igMeta_800600C0.cpp:
+	.text       start:0x800600C0 end:0x800600E0
+
+ig/igMeta_800600E0.cpp:
+	.text       start:0x800600E0 end:0x800600F0
+
+ig/igMeta_800600F0.cpp:
+	.text       start:0x800600F0 end:0x80060118
+
+ig/igMeta_80060118.cpp:
+	.text       start:0x80060118 end:0x80060234
+
+ig/igMeta_80060234.cpp:
+	.text       start:0x80060234 end:0x80060280
+
+ig/igMeta_80060364.cpp:
+	.text       start:0x80060364 end:0x800603B0
+
+ig/igMeta_800603B0.cpp:
+	.text       start:0x800603B0 end:0x80060420
+
+ig/igMeta_80060528.cpp:
+	.text       start:0x80060528 end:0x80060534
+
+ig/igMeta_80060534.cpp:
+	.text       start:0x80060534 end:0x80060544
+
+ig/igMeta_80060544.cpp:
+	.text       start:0x80060544 end:0x80060554
+
+ig/igMeta_80060638.cpp:
+	.text       start:0x80060638 end:0x80060660
+
+ig/igMeta_80060660.cpp:
+	.text       start:0x80060660 end:0x80060784
+
+ig/igMeta_80060784.cpp:
+	.text       start:0x80060784 end:0x800607D0
+
+ig/igMeta_800607D0.cpp:
+	.text       start:0x800607D0 end:0x800607E0
+
+ig/igMeta_800607E0.cpp:
+	.text       start:0x800607E0 end:0x8006086C
+
+ig/igMeta_8006086C.cpp:
+	.text       start:0x8006086C end:0x800608FC
+
+ig/igMeta_800608FC.cpp:
+	.text       start:0x800608FC end:0x80060904
+
+ig/igMeta_800609C8.cpp:
+	.text       start:0x800609C8 end:0x80060A0C
+
+ig/igMeta_80060A0C.cpp:
+	.text       start:0x80060A0C end:0x80060A1C
+
+ig/igMeta_80060A1C.cpp:
+	.text       start:0x80060A1C end:0x80060A2C
+
+ig/igMeta_80060A2C.cpp:
+	.text       start:0x80060A2C end:0x80060A7C
+
+ig/igMeta_80060A7C.cpp:
+	.text       start:0x80060A7C end:0x80060AB8
+
+ig/igMeta_80060AB8.cpp:
+	.text       start:0x80060AB8 end:0x80060B70
+
+ig/igMeta_80060C3C.cpp:
+	.text       start:0x80060C3C end:0x80060C64
+
+ig/igMeta_80060C64.cpp:
+	.text       start:0x80060C64 end:0x80060D84
+
+ig/igMeta_80060D84.cpp:
+	.text       start:0x80060D84 end:0x80060D94
+
+ig/igMeta_80060D94.cpp:
+	.text       start:0x80060D94 end:0x80060E24
+
+ig/igMeta_80060E24.cpp:
+	.text       start:0x80060E24 end:0x80060E2C
+
+ig/igMeta_80060E2C.cpp:
+	.text       start:0x80060E2C end:0x80060E38
+
+ig/igMeta_80060E38.cpp:
+	.text       start:0x80060E38 end:0x80060E40
+
+ig/igMeta_80060E40.cpp:
+	.text       start:0x80060E40 end:0x80060E8C
+
+ig/igMeta_80060E8C.cpp:
+	.text       start:0x80060E8C end:0x80060ED8
+
+ig/igMeta_80061140.cpp:
+	.text       start:0x80061140 end:0x80061150
+
+ig/igMeta_800614A8.cpp:
+	.text       start:0x800614A8 end:0x800614BC
+
+ig/igMeta_80061504.cpp:
+	.text       start:0x80061504 end:0x8006150C
+
+ig/igMeta_8006150C.cpp:
+	.text       start:0x8006150C end:0x8006151C
+
+ig/igMeta_8006151C.cpp:
+	.text       start:0x8006151C end:0x80061558
+
+ig/igMeta_80061558.cpp:
+	.text       start:0x80061558 end:0x80061580
+
+ig/igMeta_80061580.cpp:
+	.text       start:0x80061580 end:0x80061698
+
+ig/igMeta_80061698.cpp:
+	.text       start:0x80061698 end:0x800616A8
+
+ig/igMeta_80061720.cpp:
+	.text       start:0x80061720 end:0x800617B0
+
+ig/igMeta_800617B0.cpp:
+	.text       start:0x800617B0 end:0x800617B8
+
+ig/igMeta_80062CBC.cpp:
+	.text       start:0x80062CBC end:0x80062D70
+
+ig/igMeta_80062D70.cpp:
+	.text       start:0x80062D70 end:0x80062E24
+
+ig/igMeta_80062E38.cpp:
+	.text       start:0x80062E38 end:0x80062E44
+
+ig/igMeta_800638E0.cpp:
+	.text       start:0x800638E0 end:0x800638F0
+
+ig/igMeta_800638F0.cpp:
+	.text       start:0x800638F0 end:0x80063930
+
+ig/igMeta_80063930.cpp:
+	.text       start:0x80063930 end:0x80063A20
+
+ig/igMeta_80063A20.cpp:
+	.text       start:0x80063A20 end:0x80063A48
+
+ig/igMeta_80063A48.cpp:
+	.text       start:0x80063A48 end:0x80063B6C
+
+ig/igMeta_80063B6C.cpp:
+	.text       start:0x80063B6C end:0x80063BB8
+
+ig/igMeta_80063CEC.cpp:
+	.text       start:0x80063CEC end:0x80063CFC
+
+ig/igMeta_80063CFC.cpp:
+	.text       start:0x80063CFC end:0x80063D94
+
+ig/igMeta_80063D94.cpp:
+	.text       start:0x80063D94 end:0x80063DBC
+
+ig/igMeta_80063DBC.cpp:
+	.text       start:0x80063DBC end:0x80063ED8
+
+ig/igMeta_80063ED8.cpp:
+	.text       start:0x80063ED8 end:0x80063F24
+
+ig/igMeta_80063F24.cpp:
+	.text       start:0x80063F24 end:0x80063F34
+
+ig/igMeta_80063F34.cpp:
+	.text       start:0x80063F34 end:0x80063F44
+
+ig/igMeta_80063F44.cpp:
+	.text       start:0x80063F44 end:0x80063F84
