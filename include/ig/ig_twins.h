@@ -36,6 +36,10 @@ extern "C" void fn_80059028(void* object);
     extern "C" igU32 SLOT;     \
     extern "C" igU32 NAME() { return SLOT; }
 
+/* [GC] `return constant;`: 8 bytes, e.g. element-size or flag getters. */
+#define IG_CONST(NAME, VALUE) \
+    extern "C" int NAME() { return VALUE; }
+
 /* Same, when SLOT is a class meta slot declared by another macro of the unit. */
 #define IG_GETTER_META(NAME, SLOT)  \
     extern "C" igMetaObject* SLOT;  \
@@ -119,6 +123,24 @@ extern "C" void fn_80059028(void* object);
         IG_META_RETURN(v, out)                                                       \
     }
 
+/* [GC] General getMetaObject: the five stack arguments of fn_80057240 are
+ * passed explicitly (0 or an expression); the caller declares any symbol it
+ * passes. Used for the combinations the two macros above do not cover. */
+#define IG_GMO_FULL(NAME, SLOT, PARENT, HOOK, GETMETA, STR, SIZE, ABS, A8, A9, A10, A11, A12) \
+    extern "C" igMetaObject* SLOT;                                                   \
+    extern "C" void PARENT(igMetaObject**);                                     \
+    extern "C" igU32 HOOK();                                                           \
+    extern "C" igMetaObject* GETMETA();                                              \
+    extern "C" char STR[];                                                           \
+    extern "C" void NAME(igMetaObject** out) {                                       \
+        igMetaObject* v[2];                                                          \
+        fn_80028178();                                                               \
+        fn_80057240(&v[0], ABS, &SLOT, PARENT, HOOK, GETMETA, STR, SIZE,             \
+                    (void*)(A8), (void*)(A9), (void*)(A10), (void*)(A11),            \
+                    (void*)(A12));                                                  \
+        IG_META_RETURN(v, out)                                                       \
+    }
+
 /* [GC] Instance creation of a class whose instances are `SIZE` bytes: allocate,
  * run the igObject constructor, then store the vtable of every class of the
  * inheritance chain, base first (the compiler keeps all of the stores).
@@ -156,10 +178,42 @@ extern "C" void fn_80059028(void* object);
             *(void**)obj = V5;                                     \
     IG_CREATE_TAIL
 
+#define IG_CREATE1(NAME, SIZE, V1)                                 \
+    extern "C" char V1[];                                          \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE2(NAME, SIZE, V1, V2)                             \
+    extern "C" char V1[], V2[];                                    \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE4(NAME, SIZE, V1, V2, V3, V4)                     \
+    extern "C" char V1[], V2[], V3[], V4[];                        \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+            *(void**)obj = V3;                                     \
+            *(void**)obj = V4;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE6(NAME, SIZE, V1, V2, V3, V4, V5, V6)             \
+    extern "C" char V1[], V2[], V3[], V4[], V5[], V6[];            \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+            *(void**)obj = V3;                                     \
+            *(void**)obj = V4;                                     \
+            *(void**)obj = V5;                                     \
+            *(void**)obj = V6;                                     \
+    IG_CREATE_TAIL
+
 /* [GC] Meta object helpers used by the field setup of a class: look a field
  * up by name (fn_80056688), turn a field into an editable one (fn_8005A4DC)
- * and put it back at an index of the class field list (fn_800565F4). */
-struct igMetaField {
+ * and put it back at an index of the class field list (fn_800565F4). */struct igMetaField {
     igU8 _00[0x1C];
     void* _1C;
     igU8 _20[0x18];
@@ -205,6 +259,56 @@ extern "C" void fn_800565F4(igMetaObject* meta, igS32 index, igMetaField* field)
         f->_38 = 0;                                                     \
         f->_1C = SETTER;                                                \
         fn_800565F4(meta, index, f);                                    \
+    }
+
+/* [GC] Lazy singleton: the first call creates the object through the pool of
+ * its class, registers it with the engine class table, sets its class index
+ * (short at +0x12) and finishes the construction. The DOL holds 44 copies
+ * with different class symbols. */
+struct igSingletonObject {
+    igU8 _00[0x12];
+    igU16 _12;
+};
+extern "C" void* lbl_802335F0; /* engine class table, count at +0xC */
+extern "C" void* fn_8004E1C0();
+extern "C" void fn_80046340(void* table, void* object);
+extern "C" void fn_80054E54(void* object);
+
+#define IG_SINGLETON(NAME, OBJECT, META)                                \
+    extern "C" igMetaObject* META;                                     \
+    extern "C" void* OBJECT;                                           \
+    extern "C" void NAME() {                                           \
+        if (OBJECT == 0) {                                            \
+            if ((OBJECT = fn_800561D8(META, fn_8004E1C0())) != 0) {    \
+                fn_80046340(lbl_802335F0, OBJECT);                     \
+                ((igSingletonObject*)OBJECT)->_12 =                   \
+                    (igU16)(*(igS32*)((char*)lbl_802335F0 + 0xC) - 1); \
+                fn_80054E54(OBJECT);                                  \
+            }                                                         \
+        }                                                             \
+    }
+
+/* [GC] Constructor of a class with a vtable of its own: run the base
+ * constructor and store the class vtable, returning the object. 15 copies. */
+#define IG_CTOR(NAME, BASE, VTABLE)    \
+    extern "C" void BASE(void* self);  \
+    extern "C" char VTABLE[];          \
+    extern "C" void* NAME(void* self) { \
+        BASE(self);                   \
+        *(void**)self = VTABLE;       \
+        return self;                  \
+    }
+
+/* [GC] Instantiates a class in a pool, registering it first: the fast path
+ * uses the meta object once it is flagged registered, the slow path goes
+ * through the fallback that registers it. 14 copies. */
+#define IG_INSTANTIATE_LAZY(NAME, SLOT, FALLBACK) \
+    extern "C" igMetaObject* SLOT;                \
+    extern "C" void* FALLBACK(void* pool);        \
+    extern "C" void* NAME(void* pool) {           \
+        if (SLOT != 0 && (SLOT->_24 & 4))         \
+            return fn_800561D8(SLOT, pool);       \
+        return FALLBACK(pool);                   \
     }
 
 #endif /* IG_TWINS_H */
