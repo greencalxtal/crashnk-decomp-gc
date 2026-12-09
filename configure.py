@@ -779,17 +779,24 @@ config.libs = [
 ]
 
 # Copies of solved functions: one generated source per unit of
-# config/GCNE7D/twins.txt (tools/find_twins.py, docs/PIPELINE.md).
+# config/GCNE7D/twins.txt (tools/find_twins.py, docs/PIPELINE.md). The REL
+# units live under rel/twins/, the DOL units under main/twins/.
 _twin_sources = config.build_dir / config.version / "twins"
+_twin_names = write_twin_sources(_twin_sources)
 _rel_lib = next(lib for lib in config.libs if lib["lib"] == "rel")
+_engine_lib = next(lib for lib in config.libs if lib["lib"] == "engine")
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)
-    for name in write_twin_sources(_twin_sources)
+    for name in _twin_names if not name.startswith("main/")
+]
+_engine_lib["objects"] += [
+    Object(Matching, name, src_dir=_twin_sources)
+    for name in _twin_names if name.startswith("main/")
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
     Path("config") / config.version / "twins.txt",
-    *sorted(Path("src/rel/twins").glob("*.tpl")),
+    *sorted([*Path("src/rel/twins").glob("*.tpl"), *Path("src/ig/twins").glob("*.tpl")]),
 ]
 
 config.extra_clang_flags = []

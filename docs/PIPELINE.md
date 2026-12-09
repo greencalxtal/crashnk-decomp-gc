@@ -90,7 +90,10 @@ and local label names are ignored. Run `ninja` first.
 ```sh
 python3 tools/find_twins.py                    # list and rank (REL and DOL)
 python3 tools/find_twins.py --template fn_1_X  # start a template from a solved function
-python3 tools/find_twins.py --apply            # adopt every copy of every template
+python3 tools/find_twins.py --apply --module rel   # adopt every copy of every template
+python3 tools/find_twins.py --apply --module dol   # same for the DOL (see the limit below)
+python3 tools/find_twins.py --apply --module dol --max-units 350
+python3 tools/find_twins.py --apply --module dol --template-only getmeta
 python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
 ```
 
@@ -98,30 +101,39 @@ python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
   groups come first, ranked by `unlock` (size x unmatched members): the bytes
   that solving one member gives. Pick from the top; the span column shows the
   subsystems involved (`docs/SUBSYSTEMS.md`).
-- **Solving a group once**: match one member in a normal unit, then write
-  `src/rel/twins/<name>.tpl`: its source with `${name}` for the function and
-  `${s1}`, `${s2}`... for the symbols, numbered by first use in the retail code
-  (`--template` prints this skeleton), plus `//@ reference: <that function>`.
-  Declarations are repeated once per copy in a unit, so types go in
-  `include/rel/twins.h`.
-- **Applying**: `--apply` adds the copies that are still in `auto/` units to
-  `config/GCNE7D/twins.txt` (committed, tool-written), `splits_rel.txt` and
-  `symbols_rel.txt`, one unit `rel/twins/t_<address>.cpp` per contiguous run,
-  and prints what it rejected and why. It is incremental: running it again
-  changes nothing. `configure.py` writes one source per unit into
-  `build/GCNE7D/twins/`, so no per-copy file is committed.
+- **Solving a group once**: match one member in a normal unit, then write a
+  template: its source with `${name}` for the function and `${s1}`, `${s2}`...
+  for the symbols, numbered by first use in the retail code (`--template`
+  prints this skeleton), plus `//@ reference: <that function>`. The REL
+  templates are in `src/rel/twins/` and use `include/rel/twins.h`; the DOL
+  engine templates are in `src/ig/twins/` and use `include/main/twins.h`
+  (self-contained types, so they do not clash with the engine headers).
+- **Applying**: `--apply --module {rel,dol}` adds the copies that are still in
+  auto units to `config/GCNE7D/twins.txt` (one manifest for both modules: REL
+  stems stay `t_<offset>`, DOL units are `main/twins/t_<address>`), then to the
+  module's splits and symbols (`splits_rel.txt`/`symbols_rel.txt` or
+  `splits.txt`/`symbols.txt`), one unit `<module>/twins/t_<address>.cpp` per
+  contiguous run. `configure.py` writes one source per unit into
+  `build/GCNE7D/twins/` and adds the REL units to the `rel` lib and the DOL
+  units to the `engine` lib, so no per-copy file is committed. It is
+  incremental: running it again changes nothing.
+- **Limiting a run**: `--max-units N` adopts at most N units, largest first;
+  `--template-only NAME` restricts the run to one template (repeatable). Both
+  are for the DOL: mwld 1.3.2 leaks input file handles and breaks once a handle
+  reaches 0x8000 (about 8,190 opens), which the DOL reaches at roughly 380
+  twin units (each costs a twin object plus the auto unit split in two). The
+  REL has no such limit with mwld 2.7.
 - **Checking**: same instructions does not mean same source. `verify_units.py`
   masks relocated words, so only the retail hash proves that each copy refers
   to the right symbols: always finish with a full `ninja`.
 - **Taking over**: when you decompile a whole TU, add its hand-written unit to
-  `splits_rel.txt`, move the functions into your source and run `--apply`: it
-  drops the twin units your range covers. (Remove an overlapping twin block by
-  hand if the build already refuses the splits.)
+  the splits, move the functions into your source and run `--apply`: it drops
+  the twin units your range covers. (Remove an overlapping twin block by hand
+  if the build already refuses the splits.)
 - **Static initializers** (`float_sinit*.tpl`, `rel/float_statics.h`): the
   unit also takes the `.ctors` word and the `.bss` pool, and the tool cuts the
   `.bss` symbols. Where other functions of the TU read the pool, the floats are
   globals with their retail labels, which mwcc pools like the statics.
-- The DOL is listed only; `--apply` handles the REL.
 
 REL candidates measured on 2026-12-09: 721 unmatched copies of matched
 functions (26,872 B) in 11 groups. PLAN.md's 713 was taken before the two
@@ -132,7 +144,19 @@ equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
 |---|---|---|---|
 | `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
 
-The DOL has 292 more candidates (1,904 B, 12 groups), not adopted.
+DOL candidates when the DOL path was added (2026-12-09): 2,817 unmatched copies
+of matched functions (163,184 B) in 50 groups. 359 (29,156 B) are adopted in
+359 units:
+
+| Template | Adopted | Group size | Not adopted | Reason |
+|---|---|---|---|---|
+| `getmeta` | 350 | 76 B | the rest | mwld 1.3.2 handle limit |
+| `gmo_fields_14` | 9 | 284 B | 74 | calls a different meta init helper (symbol 1 differs) |
+
+The DOL link is the limit, not matching: with the current one-object-per-unit
+cost it fails at about 380 twin units. Adopting whole auto units (no extra
+split object), a newer mwld, or a chunked partial link would adopt more; the
+remaining 2,458 copies (134,028 B) are listed in `dol_twins.txt`.
 
 The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
 was hit.

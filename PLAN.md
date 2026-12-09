@@ -64,9 +64,10 @@ in its own worktree and branch. It works through the per-function loop
 (section 4.2) without stopping at each unit, commits per unit, and reports
 matched / equivalent / stubborn counts at the end. Workers never edit the same
 `splits*.txt` region; the coordinator assigns disjoint ranges.
-`tools/find_twins.py --apply` acts on the whole REL: workers commit their
-templates (`src/rel/twins/*.tpl`), and only the coordinator commits the
-adoption (`twins.txt`, splits, symbols), after merging.
+`tools/find_twins.py --apply` acts on a whole module (`--module rel` or
+`dol`): workers commit their templates (`src/rel/twins/*.tpl` for the REL,
+`src/ig/twins/*.tpl` for the DOL engine shapes), and only the coordinator
+commits the adoption (twins.txt, splits, symbols), after merging.
 
 **Common checks** (before any merge to `main`):
 
@@ -238,9 +239,14 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
 - Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`, and
   `rel/twins/*` (`config/GCNE7D/twins.txt`).
-- Twins, open after W0.5: 148 float static initializers (7,104 B, 45
-  instruction variants) look like `float_sinit_pad12` with other pad sizes
-  (not tried); the DOL's 292 candidates (1,904 B) need `--apply` for the DOL.
+- Twins, open after W2 (DOL adoption): `find_twins.py --apply` now takes a
+  module, and the DOL adopted 359 copies (29,156 B: 350 `getmeta`, 9
+  `gmo_fields_14`) for DOL 8.84 % matched. The other 2,458 DOL copies
+  (134,028 B) are blocked by the mwld 1.3.2 input-file limit (it leaks handles
+  and fails past ~8,190 opens, reached at ~380 twin units), not by matching;
+  the 74 `gmo_fields_14` copies that call a different meta init helper also
+  stay out. 148 float static initializers (7,104 B, 45 instruction variants)
+  still look like `float_sinit_pad12` with other pad sizes (not tried).
 - The port build (P0) must generate the twin sources first
   (`tools/find_twins.py --sources`).
 
