@@ -66,3 +66,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_800519B0.cpp` | `fn_800519B0` | 240 | 99.2 | same vtable calls, loop structure and `fn_800326E4` call; GC/2.7 colours the id and inner-index locals into swapped callee-saved registers (r30/r28 vs retail r28/r30) |
 | `ig/igMeta_80058074.cpp` | `fn_80058074` | 204 | 92.5 | same field initialiser calls and table offsets; GC/2.7 rematerialises the table base (`lis`/`addi`) instead of holding it across the calls (the same known difference as `fn_80052CA4`) |
 | `ig/igMeta_80063930.cpp` | `fn_80063930` | 240 | 81.8 | same allocation, member releases and delete; register allocation and the materialised member addresses differ |
+| `ig/igMemoryPool_52764.cpp` | `fn_800527D4` | 128 | 96.6 | same per-element loop, call and returned byte count; GC/2.7 colours the running offset, the saved start and the index in r27/r31/r30 where retail uses r30/r29/r28 |
+| `ig/igMemoryPool_52764.cpp` | `fn_80052854` | 136 | 96.8 | the 4-aligned variant of `fn_800527D4` through `fn_80060F98`; same register-colouring difference |
+| `ig/igObject_d548.cpp` | `fn_8005D5B8` | 80 | 98.8 | same load and conditional addRef; GC/2.7 puts the object temporary in r4 and the count in r3 where retail uses r5/r4 |
+| `ig/igMeta_80062E24.cpp` | `fn_80062E24` | 20 | 60.0 | same table element load; GC/2.7 merges the +0x10 into the index register (`slwi r4,r4,2; addi r0,r4,16`) where retail folds it into the base load (`lwz r3,16(r3)`) and shifts into r0 |
