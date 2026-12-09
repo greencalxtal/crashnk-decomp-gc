@@ -3258,7 +3258,16 @@ auto/tu_1b03b0.cpp:
 	.ctors      start:0x000005C4 end:0x000005C8
 
 auto/tu_1b1a94.cpp:
-	.text       start:0x001B1A94 end:0x001B8F28
+	.text       start:0x001B1A94 end:0x001B21D0
+
+rel/ui_1b21d0.cpp:
+	.text       start:0x001B21D0 end:0x001B228C
+
+rel/ui_1b228c.cpp:
+	.text       start:0x001B228C end:0x001B2418
+
+auto/tu_1b2418.cpp:
+	.text       start:0x001B2418 end:0x001B8F28
 	.ctors      start:0x000005C8 end:0x000005CC
 
 auto/tu_1b8f28.cpp:
