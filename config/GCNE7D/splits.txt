@@ -92,6 +92,9 @@ ig/igMeta_8001B460.cpp:
 ig/igMeta_8001B5A0.cpp:
 	.text       start:0x8001B5A0 end:0x8001B618
 
+ig/igMeta_8001C204.cpp:
+	.text       start:0x8001C204 end:0x8001C2CC
+
 ig/igMeta_8001C3B4.cpp:
 	.text       start:0x8001C3B4 end:0x8001C3FC
 
@@ -118,6 +121,9 @@ ig/igMeta_8001C8DC.cpp:
 
 ig/igMeta_8001C8EC.cpp:
 	.text       start:0x8001C8EC end:0x8001CA00
+
+ig/igMeta_8001CA00.cpp:
+	.text       start:0x8001CA00 end:0x8001CAD8
 
 ig/igMeta_8001CBF4.cpp:
 	.text       start:0x8001CBF4 end:0x8001CC74
@@ -196,6 +202,9 @@ ig/igMeta_8001F010.cpp:
 
 ig/igMeta_8001F09C.cpp:
 	.text       start:0x8001F09C end:0x8001F12C
+
+ig/igMeta_8001F12C.cpp:
+	.text       start:0x8001F12C end:0x8001F204
 
 ig/igMeta_8001F2B0.cpp:
 	.text       start:0x8001F2B0 end:0x8001F2F4
