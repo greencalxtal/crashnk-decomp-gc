@@ -10734,6 +10734,8 @@ t_247300
 	data_addr_getter fn_1_247300 s1=lbl_1_rodata_186A8
 t_24730c
 	get_global fn_1_24730C s1=lbl_1_data_34DC8
+t_247c8c
+	null_chain_member_free_then_call fn_1_247C8C s1=fn_1_236D24 s2=fn_1_236F64
 t_247cfc
 	vptr0_base_call_then_field_call fn_1_247CFC s1=lbl_1_data_34DCC s2=fn_1_24C854 s3=fn_1_236F64
 t_247d64
@@ -11006,6 +11008,9 @@ t_25a4e4
 	ctor fn_1_25A4E4 s1=fn_1_2348C8 s2=lbl_1_data_358B4
 t_25b124
 	float_sinit fn_1_25B124
+t_25b260
+	null_chain_member_free_then_call fn_1_25B260 s1=fn_1_236D24 s2=fn_1_236F64
+	null_chain_member_free_then_call fn_1_25B2D0 s1=fn_1_236D24 s2=fn_1_236F64
 t_25b774
 	float_sinit fn_1_25B774
 t_25bf20
@@ -11048,16 +11053,26 @@ t_263718
 	release_owner fn_1_263718 s1=fn_1_2642C4 s2=fn_1_236D24 s3=fn_80006E00
 t_264300
 	float_sinit fn_1_264300
+t_266c80
+	null_chain_member_free_then_call fn_1_266C80 s1=fn_1_236D24 s2=fn_1_236F64
 t_266cf0
 	release_owner fn_1_266CF0 s1=fn_1_267808 s2=fn_1_236D24 s3=fn_80006E00
+t_267268
+	null_chain_member_free_then_call fn_1_267268 s1=fn_1_236D24 s2=fn_1_236F64
 t_2685a4
 	float_sinit fn_1_2685A4
 t_2688dc
 	float_sinit fn_1_2688DC
 t_26890c
 	float_sinit fn_1_26890C
+t_268f4c
+	null_chain_member_free_then_call fn_1_268F4C s1=fn_1_236D24 s2=fn_1_236F64
+t_269028
+	null_chain_member_free_then_call fn_1_269028 s1=fn_1_236D24 s2=fn_1_236F64
 t_26ca54
 	release_pair fn_1_26CA54 s1=fn_1_2759A4 s2=fn_1_236F64
+t_26d2ec
+	null_chain_member_free_then_call fn_1_26D2EC s1=fn_1_236D24 s2=fn_1_236F64
 t_26e918
 	release_if_count fn_1_26E918 s1=fn_80006E00
 	release_if_count fn_1_26E954 s1=fn_80006E00
@@ -11293,9 +11308,15 @@ t_2a8ba8
 	ctor fn_1_2A8BA8 s1=fn_1_2AA0C4 s2=lbl_1_data_38090
 t_2aa094
 	float_sinit fn_1_2AA094
+t_2aa288
+	null_chain_member_free_then_call fn_1_2AA288 s1=fn_1_236D24 s2=fn_1_236F64
+	null_chain_member_free_then_call fn_1_2AA2F8 s1=fn_1_236D24 s2=fn_1_236F64
+	null_chain_member_free_then_call fn_1_2AA368 s1=fn_1_236D24 s2=fn_1_236F64
 t_2abe94
 	empty fn_1_2ABE94
 	float_sinit fn_1_2ABE98
+t_2abfb0
+	null_chain_member_free_then_call fn_1_2ABFB0 s1=fn_1_236D24 s2=fn_1_236F64
 t_2ac258
 	float_sinit fn_1_2AC258
 t_2ad1b0
