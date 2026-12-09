@@ -1,12 +1,8 @@
-// Engine unit .text 0x8005fba8..0x8005fbb8: class registration boilerplate
-// (1 functions). The shapes are the macros of include/ig/ig_twins.h; retail
-// names of the helpers are unknown, so every function keeps its fn_ symbol.
-// Flags: cflags_engine in configure.py (GC/2.7).
+// Engine unit .text 0x8005FBA8..0x8005FBB8: getter of an engine global.
+#include "ig/ig_types.h"
 
-#include "ig/ig_twins.h"
+extern "C" void* lbl_80233908;
 
-// Out-of-line calls: the small helpers must not be inlined into each other.
-#pragma auto_inline off
-#pragma force_active on
-
-IG_GETTER(fn_8005FBA8, lbl_80233908)
+extern "C" void* fn_8005FBA8() {
+    return lbl_80233908;
+}

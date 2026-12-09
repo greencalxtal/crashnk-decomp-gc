@@ -83,6 +83,20 @@ public:
     virtual void* v0x0FC(void* a);
     virtual void* v0x100(void* a);
     virtual void* v0x104(void* a);
+    virtual void* v0x108(void* a);
+    virtual void* v0x10C(void* a);
+    virtual void* v0x110(void* a);
+    virtual void* v0x114(void* a);
+    virtual void* v0x118(void* a);
+    virtual void* v0x11C(void* a);
+    virtual void* v0x120(void* a);
+    virtual void* v0x124(void* a);
+    virtual void* v0x128(void* a);
+    virtual void* v0x12C(void* a);
+    virtual void* v0x130(void* a);
+    virtual void* v0x134(void* a);
+    virtual void* v0x138(void* a);
+    virtual void* v0x13C(void* a);
 };
 
 /* Same table for calls that take no argument. */
@@ -152,6 +166,20 @@ public:
     virtual void* v0x0FC();
     virtual void* v0x100();
     virtual void* v0x104();
+    virtual void* v0x108();
+    virtual void* v0x10C();
+    virtual void* v0x110();
+    virtual void* v0x114();
+    virtual void* v0x118();
+    virtual void* v0x11C();
+    virtual void* v0x120();
+    virtual void* v0x124();
+    virtual void* v0x128();
+    virtual void* v0x12C();
+    virtual void* v0x130();
+    virtual void* v0x134();
+    virtual void* v0x138();
+    virtual void* v0x13C();
 };
 
 /* Two-argument variant. */
@@ -221,6 +249,20 @@ public:
     virtual void* v0x0FC(void* a, void* b);
     virtual void* v0x100(void* a, void* b);
     virtual void* v0x104(void* a, void* b);
+    virtual void* v0x108(void* a, void* b);
+    virtual void* v0x10C(void* a, void* b);
+    virtual void* v0x110(void* a, void* b);
+    virtual void* v0x114(void* a, void* b);
+    virtual void* v0x118(void* a, void* b);
+    virtual void* v0x11C(void* a, void* b);
+    virtual void* v0x120(void* a, void* b);
+    virtual void* v0x124(void* a, void* b);
+    virtual void* v0x128(void* a, void* b);
+    virtual void* v0x12C(void* a, void* b);
+    virtual void* v0x130(void* a, void* b);
+    virtual void* v0x134(void* a, void* b);
+    virtual void* v0x138(void* a, void* b);
+    virtual void* v0x13C(void* a, void* b);
 };
 
 #endif /* IG_VTABLE_H */
