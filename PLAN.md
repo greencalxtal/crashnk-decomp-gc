@@ -144,7 +144,7 @@ not `s32`).
 
 - [x] F4.1 `src/rel/rel_a48a0.cpp`
 - [x] F4.2 `src/rel/rel_a5260.cpp`
-- F4.4 adopted so far: `src/rel/rel_a5b54.cpp`
+- F4.4 adopted so far: `src/rel/rel_a5b54.cpp`, `src/rel/rel_a6348.cpp`
 - [ ] **F4.4 Next REL translation unit**, one per session. Boundaries below are
   inferred from 0x30-byte initializers; confirm them before carving.
 
@@ -152,8 +152,16 @@ not `s32`).
   |---|---|---|
   | 0xA5ED0..0xA60F4 | 6 | 548 |
   | 0xA60F4..0xA6328 | 5 | 564 |
-  | 0xA6328..0xA6560 (holds `evt_apply_setters_a6328`) | 5 | 568 |
   | 0xA6560..0xA66A0 | 5 | 320 |
+
+  Deferred rows: 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328. Their braced
+  functions match GC/2.7 exactly (`fn_1_A5F64`, `fn_1_A5FAC`, `fn_1_A6070`,
+  `fn_1_A61C8`, the initializers), but the constructors and `fn_1_A6008` do
+  not: retail folds `lis`+load address pairs that GC/2.7 emits as
+  `lis; addi; load`, and GC/3.0a3 reproduces `fn_1_A6008` at 25/26 words (it
+  emits `cmpwi` where retail has `cmplwi`). No compiler in the repo
+  reproduces both halves, so the rows need a new source shape or a compiler
+  build the repo does not have.
 
   Done when: one unit is wired and its row is removed.
 

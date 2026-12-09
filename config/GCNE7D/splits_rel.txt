@@ -46,6 +46,11 @@ rel/rel_a5b54.cpp:
 rel/evt_apply_setters_a6328.cpp:
 	.text       start:0x000A6328 end:0x000A6348
 
+rel/rel_a6348.cpp:
+	.text       start:0x000A6348 end:0x000A6560
+	.ctors      start:0x00000294 end:0x00000298
+	.bss        start:0x000259D0 end:0x000259E8
+
 rel/evt_apply_setters_a66a0.cpp:
 	.text       start:0x000A66A0 end:0x000A66C0
 

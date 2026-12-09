@@ -102,6 +102,9 @@ Each one cost a debugging cycle.
   `config/GCNE7D/config.yml`, or mwld deadstrips it.
 - `delete self` on a class with a virtual destructor makes mwcc emit weak
   implicit destructors unless the class declares its own.
+- An auto `.rodata` symbol that spans past the carve end cannot be split
+  (carves must end on symbol boundaries): reference the table as an extern
+  object instead and let the aggregate copy reproduce the `.text`.
 - With `-inline auto,deferred`, list functions last-to-first.
 - A function that instantiates a template member is emitted after the
   functions that follow it in the source; use a concrete type.
