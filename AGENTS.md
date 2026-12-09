@@ -57,6 +57,8 @@ then rerun `python3 configure.py`.
 - `configure.py`: compiler/linker flags, object matching status
 - `tools/`: dtk-template build helpers plus agent tooling
 - `scripts/extract_iso.py`, `scripts/fetch_tools.sh`: reproducible setup
+- `port/`: native port scaffold (CMake, `-DPORT`, trap stubs; `port/README.md`),
+  separate from the GameCube build
 - `asm/pad_sections.s`: section-index padding for the REL (see below)
 - `orig/GCNE7D/files.txt`: full file table of the image
 
