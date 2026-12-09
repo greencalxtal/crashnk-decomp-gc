@@ -51,6 +51,8 @@ then rerun `python3 configure.py`.
   whose `auto/` entries come from `tools/carve_rel.py`; map in
   `docs/SUBSYSTEMS.md`)
 - `config/GCNE7D/symbols.txt`: symbol names and addresses
+- `config/GCNE7D/twins.txt`: copies of solved functions, written by
+  `tools/find_twins.py --apply` from `src/rel/twins/*.tpl` (`docs/PIPELINE.md`)
 - `config/GCNE7D/build.sha1`: expected hashes of `main.dol` and `main_rel.rel`
 - `configure.py`: compiler/linker flags, object matching status
 - `tools/`: dtk-template build helpers plus agent tooling

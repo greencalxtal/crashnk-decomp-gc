@@ -26,10 +26,10 @@ match their retail SHA-1s):
 
 | metric | value |
 |---|---|
-| Code decompiled | **2.54 %** (128,612 / 5,062,240 bytes) |
-| Functions matched | 508 / 22,049 |
-| Matched or equivalent (`docs/EQUIVALENT.md`) | 2.55 % (511 functions) |
-| Source units complete | 93 / 849 |
+| Code decompiled | **3.07 %** (155,480 / 5,062,240 bytes) |
+| Functions matched | 1,228 / 22,049 |
+| Matched or equivalent (`docs/EQUIVALENT.md`) | 3.08 % (1,231 functions) |
+| Source units complete | 702 / 2,009 |
 
 Run `ninja progress` after any build; the raw numbers come from
 `build/GCNE7D/report.json` (objdiff format).

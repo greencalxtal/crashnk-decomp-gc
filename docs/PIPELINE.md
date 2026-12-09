@@ -82,6 +82,61 @@ python3 tools/carve_rel.py --unit tu_08ac70  # data sections a unit uses
 After a merge conflict in `splits_rel.txt`, keep both sides' hand-written
 entries and run it again. `.dtors` lines in auto units are written by dtk.
 
+## `tools/find_twins.py`
+
+Twins are functions with the same instructions once data symbols, call targets
+and local label names are ignored. Run `ninja` first.
+
+```sh
+python3 tools/find_twins.py                    # list and rank (REL and DOL)
+python3 tools/find_twins.py --template fn_1_X  # start a template from a solved function
+python3 tools/find_twins.py --apply            # adopt every copy of every template
+python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
+```
+
+- **Listing**: `build/GCNE7D/twins/report/{rel,dol}_twins.{txt,json}`. Unsolved
+  groups come first, ranked by `unlock` (size x unmatched members): the bytes
+  that solving one member gives. Pick from the top; the span column shows the
+  subsystems involved (`docs/SUBSYSTEMS.md`).
+- **Solving a group once**: match one member in a normal unit, then write
+  `src/rel/twins/<name>.tpl`: its source with `${name}` for the function and
+  `${s1}`, `${s2}`... for the symbols, numbered by first use in the retail code
+  (`--template` prints this skeleton), plus `//@ reference: <that function>`.
+  Declarations are repeated once per copy in a unit, so types go in
+  `include/rel/twins.h`.
+- **Applying**: `--apply` adds the copies that are still in `auto/` units to
+  `config/GCNE7D/twins.txt` (committed, tool-written), `splits_rel.txt` and
+  `symbols_rel.txt`, one unit `rel/twins/t_<address>.cpp` per contiguous run,
+  and prints what it rejected and why. It is incremental: running it again
+  changes nothing. `configure.py` writes one source per unit into
+  `build/GCNE7D/twins/`, so no per-copy file is committed.
+- **Checking**: same instructions does not mean same source. `verify_units.py`
+  masks relocated words, so only the retail hash proves that each copy refers
+  to the right symbols: always finish with a full `ninja`.
+- **Taking over**: when you decompile a whole TU, add its hand-written unit to
+  `splits_rel.txt`, move the functions into your source and run `--apply`: it
+  drops the twin units your range covers. (Remove an overlapping twin block by
+  hand if the build already refuses the splits.)
+- **Static initializers** (`float_sinit*.tpl`, `rel/float_statics.h`): the
+  unit also takes the `.ctors` word and the `.bss` pool, and the tool cuts the
+  `.bss` symbols. Where other functions of the TU read the pool, the floats are
+  globals with their retail labels, which mwcc pools like the statics.
+- The DOL is listed only; `--apply` handles the REL.
+
+REL candidates measured on 2026-12-09: 721 unmatched copies of matched
+functions (26,872 B) in 11 groups. PLAN.md's 713 was taken before the two
+equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
+609 units; the exception:
+
+| Not adopted | Functions | Bytes | Reason |
+|---|---|---|---|
+| `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
+
+The DOL has 292 more candidates (1,904 B, 12 groups), not adopted.
+
+The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
+was hit.
+
 ## `scripts/adopt_unit.py`
 
 Validate one candidate unit and print its full integration recipe.
@@ -161,6 +216,13 @@ Each one cost a debugging cycle.
   functions that follow it in the source; use a concrete type.
 - `symbols_rel.txt` is not a ninja dependency of the split step: touch
   `splits_rel.txt` after editing it.
+- A unit whose symbols nothing references (a lone static initializer) loses
+  its `.ctors` word and code in the `-strip_partial` link: use
+  `#pragma force_active on` (dtk's `FORCEACTIVE` list cannot name locals).
+- dtk takes a gap under 8 bytes before an 8-aligned `.bss` split for padding
+  and drops a symbol living there ("Failed to find symbol lbl_1_bss_*"): add
+  `align:4` to the following `.bss` split.
+- mwcc pools global variables like file statics (same `...bss.0` addressing).
 
 ## REL link facts
 
