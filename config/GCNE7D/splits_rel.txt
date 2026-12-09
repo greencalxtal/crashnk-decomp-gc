@@ -6830,8 +6830,11 @@ auto/tu_1adb20.cpp:
 rel/twins/t_1ade98.cpp:
 	.text       start:0x001ADE98 end:0x001ADEB8
 
+rel/rel_1adeb8.cpp:
+	.text       start:0x001ADEB8 end:0x001AE204
+
 auto/tu_1adeb8.cpp:
-	.text       start:0x001ADEB8 end:0x001AF858
+	.text       start:0x001AE204 end:0x001AF858
 	.ctors      start:0x000005BC end:0x000005C0
 
 auto/tu_1af858.cpp:
