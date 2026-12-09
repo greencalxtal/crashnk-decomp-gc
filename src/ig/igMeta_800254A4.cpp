@@ -9,3 +9,8 @@
 #pragma auto_inline off
 
 IG_CONST(fn_800254A4, 0x8)
+
+extern "C" void fn_800254AC(igContainer* self) {
+    if (self->_0C > self->_08)
+        fn_800281F0(self, self->_08, 8);
+}

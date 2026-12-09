@@ -68,4 +68,14 @@ public:
     }
 };
 
+/* [GC] Base of the growable containers: element count at +8, capacity at +12.
+ * fn_800281F0 reallocates the storage to `count` elements of `elementSize`
+ * bytes (retail helper shared by every container). */
+class igContainer : public igObject {
+public:
+    igS32 _08;
+    igS32 _0C;
+};
+extern "C" void fn_800281F0(void* self, igS32 count, igS32 elementSize);
+
 #endif /* IG_OBJECT_H */

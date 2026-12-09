@@ -225,37 +225,37 @@ ig/igMeta_800243D8.cpp:
 	.text       start:0x800243D8 end:0x8002450C
 
 ig/igMeta_8002450C.cpp:
-	.text       start:0x8002450C end:0x80024514
+	.text       start:0x8002450C end:0x80024548
 
 ig/igMeta_80024548.cpp:
 	.text       start:0x80024548 end:0x80024840
 
 ig/igMeta_80024840.cpp:
-	.text       start:0x80024840 end:0x80024848
+	.text       start:0x80024840 end:0x8002487C
 
 ig/igMeta_8002487C.cpp:
 	.text       start:0x8002487C end:0x80024BB4
 
 ig/igMeta_80024BB4.cpp:
-	.text       start:0x80024BB4 end:0x80024BBC
+	.text       start:0x80024BB4 end:0x80024BF0
 
 ig/igMeta_80024BF0.cpp:
 	.text       start:0x80024BF0 end:0x80024F28
 
 ig/igMeta_80024F28.cpp:
-	.text       start:0x80024F28 end:0x80024F30
+	.text       start:0x80024F28 end:0x80024F64
 
 ig/igMeta_80024F64.cpp:
 	.text       start:0x80024F64 end:0x800254A4
 
 ig/igMeta_800254A4.cpp:
-	.text       start:0x800254A4 end:0x800254AC
+	.text       start:0x800254A4 end:0x800254E0
 
 ig/igMeta_800254E0.cpp:
 	.text       start:0x800254E0 end:0x80025818
 
 ig/igMeta_80025818.cpp:
-	.text       start:0x80025818 end:0x80025820
+	.text       start:0x80025818 end:0x80025854
 
 ig/igMeta_80025854.cpp:
 	.text       start:0x80025854 end:0x80025B9C
@@ -273,31 +273,31 @@ ig/igMeta_80026178.cpp:
 	.text       start:0x80026178 end:0x80026764
 
 ig/igMeta_80026764.cpp:
-	.text       start:0x80026764 end:0x8002676C
+	.text       start:0x80026764 end:0x800267A0
 
 ig/igMeta_800267A0.cpp:
 	.text       start:0x800267A0 end:0x80026F28
 
 ig/igMeta_80026F28.cpp:
-	.text       start:0x80026F28 end:0x80026F30
+	.text       start:0x80026F28 end:0x80026F64
 
 ig/igMeta_80026F64.cpp:
 	.text       start:0x80026F64 end:0x8002725C
 
 ig/igMeta_8002725C.cpp:
-	.text       start:0x8002725C end:0x80027264
+	.text       start:0x8002725C end:0x80027298
 
 ig/igMeta_80027298.cpp:
 	.text       start:0x80027298 end:0x800278F8
 
 ig/igMeta_800278F8.cpp:
-	.text       start:0x800278F8 end:0x80027900
+	.text       start:0x800278F8 end:0x80027934
 
 ig/igMeta_80027934.cpp:
 	.text       start:0x80027934 end:0x80027EB4
 
 ig/igMeta_80027EB4.cpp:
-	.text       start:0x80027EB4 end:0x80027EBC
+	.text       start:0x80027EB4 end:0x80027EF0
 
 ig/igMeta_80027EF0.cpp:
 	.text       start:0x80027EF0 end:0x80028178
