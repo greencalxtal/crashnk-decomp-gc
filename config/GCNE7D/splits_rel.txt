@@ -6663,7 +6663,13 @@ rel/rel_1a7754.cpp:
 	.text       start:0x001A7754 end:0x001A782C
 
 auto/tu_1a782c.cpp:
-	.text       start:0x001A782C end:0x001AB294
+	.text       start:0x001A782C end:0x001A81E8
+
+rel/rel_1a81e8.cpp:
+	.text       start:0x001A81E8 end:0x001A823C
+
+auto/tu_1a823c.cpp:
+	.text       start:0x001A823C end:0x001AB294
 
 rel/ui_1ab294.cpp:
 	.text       start:0x001AB294 end:0x001AB3F0
