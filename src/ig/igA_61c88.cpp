@@ -8,7 +8,6 @@ igS32 fn_80061E00(void* self, const char* name, igU8 create);
 void* fn_800636A8(void* self, igS32 index);
 void* fn_800633C4(void* self, igS32 id, const char* name, igU8 create);
 void fn_80062EF4(void* self, igS32 id, const char* name, void* value);
-void fn_800590E4(void* object);
 }
 
 struct Entry : igObject {
