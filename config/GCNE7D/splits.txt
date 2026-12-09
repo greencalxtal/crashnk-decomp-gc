@@ -254,6 +254,27 @@ ig/igMeta_800218F0.cpp:
 ig/igMeta_80021980.cpp:
 	.text       start:0x80021980 end:0x80021988
 
+ig/igMeta_80021A08.cpp:
+	.text       start:0x80021A08 end:0x80021CC0
+
+ig/igMeta_80021CC0.cpp:
+	.text       start:0x80021CC0 end:0x80021D3C
+
+ig/igMeta_80021D3C.cpp:
+	.text       start:0x80021D3C end:0x80021EB0
+
+ig/igMeta_80021EB0.cpp:
+	.text       start:0x80021EB0 end:0x80021FBC
+
+ig/igMeta_80021FBC.cpp:
+	.text       start:0x80021FBC end:0x80022044
+
+ig/igMeta_80022044.cpp:
+	.text       start:0x80022044 end:0x80022314
+
+ig/igMeta_80022314.cpp:
+	.text       start:0x80022314 end:0x80022394
+
 ig/igMeta_80022598.cpp:
 	.text       start:0x80022598 end:0x800225A8
 
