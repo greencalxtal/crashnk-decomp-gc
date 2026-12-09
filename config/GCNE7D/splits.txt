@@ -1949,6 +1949,9 @@ ig/igMeta_80057D50.cpp:
 ig/igMeta_80057D60.cpp:
 	.text       start:0x80057D60 end:0x80057DA0
 
+ig/igA_57da0.cpp:
+	.text       start:0x80057DA0 end:0x80057ECC
+
 ig/igMeta_80057ECC.cpp:
 	.text       start:0x80057ECC end:0x80057EF4
 
