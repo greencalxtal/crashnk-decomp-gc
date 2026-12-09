@@ -25,6 +25,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        env:
+          # This repository uses SHA-256 git objects, while the runner's git
+          # defaults to SHA-1, which fails to fetch with
+          # "mismatched algorithms: client sha1; server sha256".
+          GIT_DEFAULT_HASH: sha256
         with:
           fetch-depth: 0
 
