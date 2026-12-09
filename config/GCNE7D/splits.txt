@@ -13,8 +13,6 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
-runtime/__mem.c:
-	.init       start:0x80003100 end:0x80003238
 runtime/__va_arg.c:
 	.text       start:0x80006A18 end:0x80006AE0
 
@@ -7376,3 +7374,5 @@ main/twins/t_801e60f0.cpp:
 main/twins/t_801e6110.cpp:
 	.text       start:0x801E6110 end:0x801E6118
 
+runtime/__mem.c:
+	.init       start:0x80003100 end:0x80003238
