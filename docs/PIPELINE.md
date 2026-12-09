@@ -91,7 +91,8 @@ and local label names are ignored. Run `ninja` first.
 python3 tools/find_twins.py                    # list and rank (REL and DOL)
 python3 tools/find_twins.py --template fn_1_X  # start a template from a solved function
 python3 tools/find_twins.py --apply --module rel   # adopt every copy of every template
-python3 tools/find_twins.py --apply --module dol   # same for the DOL (see the limit below)
+python3 tools/find_twins.py --apply --module dol   # same for the DOL
+python3 tools/find_twins.py --draft-templates      # expand the GMO groups
 python3 tools/find_twins.py --apply --module dol --max-units 350
 python3 tools/find_twins.py --apply --module dol --template-only getmeta
 python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
@@ -141,14 +142,11 @@ equivalent units of W0.4 added matched functions. 720 (26,868 B) are adopted in
 |---|---|---|---|
 | `fn_1_1870C0` | 1 | 4 | an empty static initializer (`.ctors` names it): mwcc emits one only for a static object, whose `.bss` address is unknown |
 
-DOL candidates measured on 2026-12-09: 2,817 unmatched copies of matched
-functions (163,184 B) in 50 groups. 2,599 (138,468 B) are adopted in 2,147
-units from 22 templates (`get_global`, `register_metaobject`, `getmeta`,
-`register_fields`, `empty`, `forward_call`, `return_zero`, `create5_14`,
-`gmo_fields_14`, `create3_14`, `singleton`, `return_one`, `list_init`,
-`release_holder`, `gmo_full_38`, `gmo_init_14`, `gmo_full_18`, `clear_ptr`,
-`dtor_vtable4`, `call_ret_arg`, `dtor`, `set_first`); 340 copies (37,304 B) in
-75 groups are still candidates, and some copies are refused:
+DOL twins (2026-12-09): 2,689 copies (164,308 B) are adopted in 2,237 units
+from 33 templates (the REL-derived ones plus the engine shapes:
+`gmo_fields_14`, `gmo_meta_any`, `gmo_init_14`, `gmo_full_*`, `create3_14`,
+`create5_14`, `list_init`, `singleton`, ...). The listing reports 248 copies
+(11,364 B) in 64 groups as still candidates, and some copies are refused:
 
 - `fn_80007578`, `fn_80008910`: their retail functions have
   `extab`/`extabindex` entries. The split hands those sections to the twin
@@ -160,9 +158,14 @@ units from 22 templates (`get_global`, `register_metaobject`, `getmeta`,
   that section (the SDK init code stays asm).
 
 Many remaining candidates belong to groups whose copies use a different
-fixed helper than the matched member (the template would have to name every
-symbol); others are in hand-written units already, or their group has no
-matched member yet.
+symbol pattern (a zero argument where the matched member passes one), to
+groups with no matched member yet, or are in hand-written units already.
+
+`--draft-templates` covers the biggest families automatically: for every
+group with a matched member whose source is a `IG_GMO_*` macro invocation it
+writes `src/ig/twins/auto_<address>.tpl`, an expansion of that macro that
+names every symbol as a placeholder (`--apply` tries every template of a
+group, so these sit next to the hand-written ones).
 
 The DOL link once limited adoption: mwld 1.3.2 truncates its 16-bit guest file
 handle at 0x8000 (about 8,190 opens), and old wibo handed out handles past
