@@ -3421,7 +3421,13 @@ rel/rel_1d947c.cpp:
 	.text       start:0x001D947C end:0x001D9604
 
 auto/tu_1d9604.cpp:
-	.text       start:0x001D9604 end:0x001DAC08
+	.text       start:0x001D9604 end:0x001DA18C
+
+rel/rel_1da18c.cpp:
+	.text       start:0x001DA18C end:0x001DA230
+
+auto/tu_1da230.cpp:
+	.text       start:0x001DA230 end:0x001DAC08
 	.ctors      start:0x00000610 end:0x00000614
 
 auto/tu_1dac08.cpp:
