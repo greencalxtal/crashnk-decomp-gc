@@ -708,6 +708,7 @@ config.libs = [
             Object(Matching, "rel/rel_1dac08.cpp"),
             Equivalent("rel/rel_1db9b4.cpp"),
             Object(Matching, "rel/rel_1dc84c.cpp"),
+            Object(Matching, "rel/rel_1db178.cpp"),
             Object(Matching, "rel/ui_1b21d0.cpp"),
             Equivalent("rel/ui_1b228c.cpp"),
             Object(Matching, "rel/boot_c018.cpp"),

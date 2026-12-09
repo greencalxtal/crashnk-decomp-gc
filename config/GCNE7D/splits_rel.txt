@@ -7036,7 +7036,7 @@ auto/tu_1db08c.cpp:
 rel/twins/t_1db148.cpp:
 	.text       start:0x001DB148 end:0x001DB178
 
-auto/tu_1db178.cpp:
+rel/rel_1db178.cpp:
 	.text       start:0x001DB178 end:0x001DB228
 
 rel/twins/t_1db228.cpp:
