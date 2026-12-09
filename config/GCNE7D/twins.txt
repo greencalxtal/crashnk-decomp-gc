@@ -1,0 +1,1331 @@
+# Written by tools/find_twins.py --apply; configure.py reads it.
+# unit, then one line per function: template function sN=symbol...
+t_000528
+	dtor_derived fn_1_528 s1=lbl_1_data_BE0 s2=lbl_1_data_C10 s3=fn_80006E00
+	dtor fn_1_584 s1=lbl_1_data_C10 s2=fn_80006E00
+t_003614
+	empty fn_1_3614
+t_004c10
+	empty fn_1_4C10
+t_0067ec
+	empty fn_1_67EC
+t_006914
+	float_sinit_pad12 fn_1_6914
+t_009760
+	dtor_derived fn_1_9760 s1=lbl_1_data_1B78 s2=lbl_1_data_1C04 s3=fn_80006E00
+t_009828
+	dtor_derived fn_1_9828 s1=lbl_1_data_1BB0 s2=lbl_1_data_1C04 s3=fn_80006E00
+t_0098f0
+	dtor_derived fn_1_98F0 s1=lbl_1_data_1BE8 s2=lbl_1_data_1C04 s3=fn_80006E00
+	dtor fn_1_994C s1=lbl_1_data_1C04 s2=fn_80006E00
+t_009ba8
+	empty fn_1_9BA8
+	empty fn_1_9BAC
+t_009d04
+	empty fn_1_9D04
+t_009e40
+	empty fn_1_9E40
+t_00a4f8
+	dtor_derived fn_1_A4F8 s1=lbl_1_data_1CE0 s2=lbl_1_data_1C04 s3=fn_80006E00
+	dtor_derived fn_1_A554 s1=lbl_1_data_1CFC s2=lbl_1_data_1C04 s3=fn_80006E00
+t_00a810
+	empty fn_1_A810
+t_00a828
+	empty fn_1_A828
+t_00a954
+	dtor_vtable4 fn_1_A954 s1=lbl_1_data_1D70 s2=fn_80006E00
+t_00c120
+	float_sinit_pad12 fn_1_C120
+t_00da84
+	float_sinit_pad12 fn_1_DA84
+t_00e738
+	float_sinit_pad12_global fn_1_E738 epsilon=lbl_1_bss_2F54 max=lbl_1_bss_2F58 min=lbl_1_bss_2F5C pad=lbl_1_bss_2F48
+t_00ecf0
+	init_list fn_1_ECF0
+t_00ef60
+	float_sinit_pad12 fn_1_EF60
+t_00f6e0
+	float_sinit_pad12 fn_1_F6E0
+t_00f804
+	dtor_vtable4 fn_1_F804 s1=lbl_1_data_2034 s2=fn_80006E00
+t_00fb70
+	empty fn_1_FB70
+t_01052c
+	empty fn_1_1052C
+t_012e08
+	empty fn_1_12E08
+t_013ea8
+	float_sinit_pad12 fn_1_13EA8
+t_014184
+	float_sinit_pad12 fn_1_14184
+t_01462c
+	empty fn_1_1462C
+t_0147ec
+	float_sinit_pad12 fn_1_147EC
+t_0148ec
+	dtor_vtable4 fn_1_148EC s1=lbl_1_data_2270 s2=fn_80006E00
+t_014b00
+	float_sinit_pad12 fn_1_14B00
+t_0150d4
+	float_sinit_pad12 fn_1_150D4
+t_0151dc
+	dtor_vtable4 fn_1_151DC s1=lbl_1_data_23E8 s2=fn_80006E00
+t_015560
+	float_sinit_pad12 fn_1_15560
+t_015590
+	empty fn_1_15590
+t_0163a0
+	empty fn_1_163A0
+t_01bacc
+	float_sinit_pad12_global fn_1_1BACC epsilon=lbl_1_bss_50AC max=lbl_1_bss_50B0 min=lbl_1_bss_50B4 pad=lbl_1_bss_50A0
+t_01c4b4
+	empty fn_1_1C4B4
+	float_sinit_pad12 fn_1_1C4B8
+t_01cd8c
+	float_sinit_pad12 fn_1_1CD8C
+t_01d358
+	float_sinit_pad12 fn_1_1D358
+t_01df34
+	float_sinit_pad12 fn_1_1DF34
+t_01e640
+	float_sinit_pad12 fn_1_1E640
+t_01ee90
+	float_sinit_pad12_global fn_1_1EE90 epsilon=lbl_1_bss_65AC max=lbl_1_bss_65B0 min=lbl_1_bss_65B4 pad=lbl_1_bss_65A0
+t_01fe58
+	float_sinit_pad12_global fn_1_1FE58 epsilon=lbl_1_bss_694C max=lbl_1_bss_6950 min=lbl_1_bss_6954 pad=lbl_1_bss_6940
+t_0200ec
+	float_sinit_pad12 fn_1_200EC
+t_020440
+	float_sinit_pad12 fn_1_20440
+t_020d38
+	empty fn_1_20D38
+t_020d7c
+	empty fn_1_20D7C
+t_021934
+	dtor fn_1_21934 s1=lbl_1_data_2738 s2=fn_80006E00
+t_021d5c
+	dtor_derived fn_1_21D5C s1=lbl_1_data_2778 s2=lbl_1_data_2738 s3=fn_80006E00
+t_021dd8
+	empty fn_1_21DD8
+	empty fn_1_21DDC
+	empty fn_1_21DE0
+	empty fn_1_21DE4
+	empty fn_1_21DE8
+t_021df4
+	empty fn_1_21DF4
+	empty fn_1_21DF8
+t_022e34
+	dtor fn_1_22E34 s1=lbl_1_data_328C s2=fn_80006E00
+t_02559c
+	float_sinit_pad12_global fn_1_2559C epsilon=lbl_1_bss_7C44 max=lbl_1_bss_7C48 min=lbl_1_bss_7C4C pad=lbl_1_bss_7C38
+t_025a5c
+	set_first fn_1_25A5C
+t_026634
+	dtor fn_1_26634 s1=lbl_1_data_3418 s2=fn_80006E00
+t_027da8
+	dtor_derived fn_1_27DA8 s1=lbl_1_data_33F0 s2=lbl_1_data_3418 s3=fn_80006E00
+	float_sinit_pad12 fn_1_27E04
+t_027ed4
+	float_sinit_pad12 fn_1_27ED4
+t_028808
+	float_sinit_pad12 fn_1_28808
+t_02905c
+	dtor_vtable4 fn_1_2905C s1=lbl_1_data_35B8 s2=fn_80006E00
+t_029100
+	float_sinit_pad12 fn_1_29100
+t_029760
+	float_sinit_pad12 fn_1_29760
+t_0299e8
+	float_sinit_pad12 fn_1_299E8
+t_029cb8
+	float_sinit_pad12 fn_1_29CB8
+t_02a1b0
+	float_sinit_pad12 fn_1_2A1B0
+t_02a6c4
+	float_sinit_pad12 fn_1_2A6C4
+t_02a878
+	float_sinit_pad12 fn_1_2A878
+t_02f968
+	empty fn_1_2F968
+t_030230
+	float_sinit_pad12 fn_1_30230
+t_030db0
+	empty fn_1_30DB0
+t_031cd0
+	float_sinit_pad12 fn_1_31CD0
+t_033094
+	float_sinit_pad12 fn_1_33094
+t_034178
+	float_sinit_pad12 fn_1_34178
+t_035380
+	float_sinit_pad12 fn_1_35380
+t_03631c
+	float_sinit_pad12 fn_1_3631C
+t_037df4
+	float_sinit fn_1_37DF4
+t_038404
+	float_sinit_pad12 fn_1_38404
+t_0386b8
+	dtor fn_1_386B8 s1=lbl_1_data_3FB4 s2=fn_80006E00
+t_03a494
+	dtor_derived fn_1_3A494 s1=lbl_1_data_3F30 s2=lbl_1_data_3FB4 s3=fn_80006E00
+t_03a978
+	float_sinit_pad12 fn_1_3A978
+t_03ae28
+	empty fn_1_3AE28
+t_04abac
+	empty fn_1_4ABAC
+t_04cc20
+	set_first fn_1_4CC20
+t_04cc64
+	empty fn_1_4CC64
+	empty fn_1_4CC68
+	empty fn_1_4CC6C
+	empty fn_1_4CC70
+	empty fn_1_4CC74
+t_04fe64
+	float_sinit_pad12 fn_1_4FE64
+t_05182c
+	float_sinit_pad12 fn_1_5182C
+t_051b10
+	float_sinit_pad12 fn_1_51B10
+t_053088
+	float_sinit_pad12 fn_1_53088
+t_058234
+	empty fn_1_58234
+	float_sinit_pad12 fn_1_58238
+t_059508
+	empty fn_1_59508
+t_05b374
+	empty fn_1_5B374
+t_060f44
+	empty fn_1_60F44
+t_06165c
+	dtor_vtable4 fn_1_6165C s1=lbl_1_data_CD70 s2=fn_80006E00
+t_063f7c
+	float_sinit_pad12 fn_1_63F7C
+t_067388
+	dtor_vtable4 fn_1_67388 s1=lbl_1_data_CFA0 s2=fn_80006E00
+t_067d3c
+	float_sinit_pad12 fn_1_67D3C
+t_067d6c
+	float_sinit_pad12 fn_1_67D6C
+t_068bb4
+	empty fn_1_68BB4
+	empty fn_1_68BB8
+t_06988c
+	empty fn_1_6988C
+t_06bc74
+	float_sinit_pad12 fn_1_6BC74
+t_06c634
+	float_sinit_pad12 fn_1_6C634
+t_06c674
+	dtor fn_1_6C674 s1=lbl_1_data_DD20 s2=fn_80006E00
+t_06c7dc
+	float_sinit_pad12 fn_1_6C7DC
+t_0758a4
+	dtor_vtable4 fn_1_758A4 s1=lbl_1_data_E590 s2=fn_80006E00
+t_075a58
+	empty fn_1_75A58
+t_075a7c
+	dtor_vtable4 fn_1_75A7C s1=lbl_1_data_E634 s2=fn_80006E00
+t_07a830
+	dtor_vtable4 fn_1_7A830 s1=lbl_1_data_E920 s2=fn_80006E00
+t_07ae0c
+	dtor fn_1_7AE0C s1=lbl_1_data_E930 s2=fn_80006E00
+t_080894
+	forward_member30 fn_1_80894 s1=fn_1_8A878
+t_080b14
+	empty fn_1_80B14
+t_080dd0
+	forward_member30 fn_1_80DD0 s1=fn_1_8A810
+t_0811dc
+	forward_member30 fn_1_811DC s1=fn_1_8AB08
+t_0837e4
+	float_sinit_pad12 fn_1_837E4
+t_083f04
+	float_sinit_pad12 fn_1_83F04
+t_084c50
+	float_sinit_pad12 fn_1_84C50
+t_08683c
+	empty fn_1_8683C
+t_0868e8
+	float_sinit_pad12 fn_1_868E8
+t_089398
+	float_sinit_pad12 fn_1_89398
+t_089770
+	dtor_vtable4 fn_1_89770 s1=lbl_1_data_F704 s2=fn_80006E00
+t_08a268
+	dtor_vtable4 fn_1_8A268 s1=lbl_1_data_F7A0 s2=fn_80006E00
+t_08a4e4
+	dtor_vtable4 fn_1_8A4E4 s1=lbl_1_data_F7D0 s2=fn_80006E00
+t_08ab8c
+	dtor_vtable4 fn_1_8AB8C s1=lbl_1_data_F824 s2=fn_80006E00
+t_09a170
+	float_sinit fn_1_9A170
+t_09a1a0
+	float_sinit fn_1_9A1A0
+t_09ac88
+	empty fn_1_9AC88
+t_09acf4
+	empty fn_1_9ACF4
+	empty fn_1_9ACF8
+t_09adec
+	empty fn_1_9ADEC
+t_09bbc4
+	float_sinit fn_1_9BBC4
+t_09c5f4
+	float_sinit fn_1_9C5F4
+t_09ce18
+	float_sinit fn_1_9CE18
+t_09d5dc
+	float_sinit fn_1_9D5DC
+t_09de4c
+	float_sinit fn_1_9DE4C
+t_09ea7c
+	empty fn_1_9EA7C
+t_09eb40
+	float_sinit fn_1_9EB40
+t_0a01cc
+	dtor_vtable4 fn_1_A01CC s1=lbl_1_data_FFF8 s2=fn_80006E00
+t_0a083c
+	float_sinit_pad12 fn_1_A083C
+t_0a0e10
+	float_sinit_pad12 fn_1_A0E10
+t_0a1284
+	float_sinit_pad12 fn_1_A1284
+t_0a1814
+	float_sinit fn_1_A1814
+t_0a20e4
+	init_list fn_1_A20E4
+t_0a2590
+	float_sinit fn_1_A2590
+t_0a6584
+	dtor_derived fn_1_A6584 s1=lbl_1_data_10538 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a661c
+	destruct_free fn_1_A661C
+	float_sinit_pad12 fn_1_A6670
+t_0a66c0
+	dtor_derived fn_1_A66C0 s1=lbl_1_data_10560 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a68a8
+	destruct_free fn_1_A68A8
+	float_sinit_pad12 fn_1_A68FC
+t_0a694c
+	dtor_derived fn_1_A694C s1=lbl_1_data_10588 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a69dc
+	destruct_free fn_1_A69DC
+	float_sinit_pad12 fn_1_A6A30
+t_0a6b30
+	dtor_derived fn_1_A6B30 s1=lbl_1_data_105B0 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a6d44
+	destruct_free fn_1_A6D44
+	float_sinit_pad12 fn_1_A6D98
+t_0a6de8
+	dtor_derived fn_1_A6DE8 s1=lbl_1_data_105D8 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a6e7c
+	destruct_free fn_1_A6E7C
+	float_sinit_pad12 fn_1_A6ED0
+t_0a6f94
+	dtor_derived fn_1_A6F94 s1=lbl_1_data_10600 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a70c0
+	destruct_free fn_1_A70C0
+	float_sinit_pad12 fn_1_A7114
+t_0a7304
+	float_sinit_pad12 fn_1_A7304
+t_0a7660
+	destruct_free fn_1_A7660
+	destruct_free fn_1_A76B4
+	destruct_free fn_1_A7708
+	float_sinit_pad12 fn_1_A775C
+t_0a7880
+	dtor_derived fn_1_A7880 s1=lbl_1_data_106C0 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a79b0
+	destruct_free fn_1_A79B0
+	float_sinit_pad12 fn_1_A7A04
+t_0a7ac8
+	dtor_derived fn_1_A7AC8 s1=lbl_1_data_106E8 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a7ccc
+	destruct_free fn_1_A7CCC
+	float_sinit_pad12 fn_1_A7D20
+t_0a8570
+	destruct_free fn_1_A8570
+	float_sinit_pad12 fn_1_A85C4
+t_0a87b0
+	dtor_derived fn_1_A87B0 s1=lbl_1_data_10738 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a8884
+	destruct_free fn_1_A8884
+	float_sinit_pad12 fn_1_A88D8
+t_0a899c
+	dtor_derived fn_1_A899C s1=lbl_1_data_10770 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a8a98
+	destruct_free fn_1_A8A98
+	float_sinit_pad12 fn_1_A8AEC
+t_0a8b3c
+	dtor_derived fn_1_A8B3C s1=lbl_1_data_10798 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a8d54
+	destruct_free fn_1_A8D54
+	float_sinit_pad12 fn_1_A8DA8
+t_0a8f98
+	destruct_free fn_1_A8F98
+	destruct_free fn_1_A8FEC
+	float_sinit_pad12 fn_1_A9040
+t_0a9110
+	dtor_derived fn_1_A9110 s1=lbl_1_data_10808 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a91a4
+	destruct_free fn_1_A91A4
+	float_sinit_pad12 fn_1_A91F8
+t_0a9248
+	dtor_derived fn_1_A9248 s1=lbl_1_data_10830 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a92d8
+	destruct_free fn_1_A92D8
+	float_sinit_pad12 fn_1_A932C
+t_0a943c
+	dtor_derived fn_1_A943C s1=lbl_1_data_10858 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a954c
+	destruct_free fn_1_A954C
+	float_sinit_pad12 fn_1_A95A0
+t_0a970c
+	empty fn_1_A970C
+t_0a9974
+	destruct_free fn_1_A9974
+	float_sinit_pad12 fn_1_A99C8
+t_0a9a94
+	dtor_derived fn_1_A9A94 s1=lbl_1_data_108A8 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a9b44
+	destruct_free fn_1_A9B44
+	float_sinit_pad12 fn_1_A9B98
+t_0a9cd4
+	dtor_derived fn_1_A9CD4 s1=lbl_1_data_108D0 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a9d74
+	destruct_free fn_1_A9D74
+	float_sinit_pad12 fn_1_A9DC8
+t_0a9e94
+	dtor_derived fn_1_A9E94 s1=lbl_1_data_108F8 s2=lbl_1_data_104C4 s3=fn_80006E00
+t_0a9f40
+	destruct_free fn_1_A9F40
+	float_sinit_pad12 fn_1_A9F94
+t_0abac0
+	float_sinit_pad12 fn_1_ABAC0
+t_0ad1b4
+	empty fn_1_AD1B4
+t_0ae790
+	float_sinit_pad12 fn_1_AE790
+t_0b5910
+	float_sinit_pad12_global fn_1_B5910 epsilon=lbl_1_bss_2C334 max=lbl_1_bss_2C338 min=lbl_1_bss_2C33C pad=lbl_1_bss_2C328
+t_0b5940
+	init_list fn_1_B5940
+t_0b5c74
+	float_sinit_pad12 fn_1_B5C74
+t_0b5e0c
+	float_sinit_pad12 fn_1_B5E0C
+t_0b6188
+	float_sinit_pad12 fn_1_B6188
+t_0b6428
+	float_sinit_pad12 fn_1_B6428
+t_0b6744
+	float_sinit_pad12 fn_1_B6744
+t_0b6f0c
+	float_sinit_pad12 fn_1_B6F0C
+t_0b75d0
+	float_sinit_pad12 fn_1_B75D0
+t_0b7714
+	float_sinit_pad12 fn_1_B7714
+t_0b7a40
+	float_sinit_pad12 fn_1_B7A40
+t_0b7b60
+	float_sinit_pad12 fn_1_B7B60
+t_0b7ca4
+	float_sinit_pad12 fn_1_B7CA4
+t_0b8df4
+	float_sinit_pad12 fn_1_B8DF4
+t_0b8f14
+	float_sinit_pad12 fn_1_B8F14
+t_0b92b0
+	float_sinit_pad12 fn_1_B92B0
+t_0ba1c0
+	float_sinit_pad12 fn_1_BA1C0
+t_0ba2e8
+	float_sinit_pad12 fn_1_BA2E8
+t_0ba620
+	float_sinit_pad12 fn_1_BA620
+t_0bb51c
+	float_sinit_pad12 fn_1_BB51C
+t_0bb5f0
+	empty fn_1_BB5F0
+t_0bb8f8
+	float_sinit_pad12 fn_1_BB8F8
+t_0bc150
+	float_sinit_pad12 fn_1_BC150
+t_0bc2d8
+	float_sinit_pad12 fn_1_BC2D8
+t_0bc53c
+	float_sinit_pad12 fn_1_BC53C
+t_0bc7b0
+	float_sinit_pad12 fn_1_BC7B0
+t_0bd5d8
+	empty fn_1_BD5D8
+	empty fn_1_BD5DC
+t_0bd734
+	float_sinit_pad12 fn_1_BD734
+t_0bd91c
+	float_sinit_pad12 fn_1_BD91C
+t_0bdc2c
+	float_sinit_pad12 fn_1_BDC2C
+t_0beab4
+	empty fn_1_BEAB4
+t_0beb0c
+	float_sinit_pad12 fn_1_BEB0C
+t_0bed64
+	float_sinit_pad12 fn_1_BED64
+t_0c0770
+	float_sinit_pad12_global fn_1_C0770 epsilon=lbl_1_bss_2EE4C max=lbl_1_bss_2EE50 min=lbl_1_bss_2EE54 pad=lbl_1_bss_2EE40
+t_0c1ea4
+	empty fn_1_C1EA4
+	float_sinit_pad12 fn_1_C1EA8
+t_0c28a8
+	float_sinit_pad12 fn_1_C28A8
+t_0c2d58
+	float_sinit_pad12 fn_1_C2D58
+t_0c2f54
+	empty fn_1_C2F54
+t_0c30fc
+	float_sinit_pad12 fn_1_C30FC
+t_0c37f8
+	float_sinit_pad12 fn_1_C37F8
+t_0c396c
+	empty fn_1_C396C
+	empty fn_1_C3970
+t_0c4230
+	float_sinit_pad12 fn_1_C4230
+t_0c49dc
+	float_sinit_pad12 fn_1_C49DC
+t_0c4d9c
+	float_sinit_pad12 fn_1_C4D9C
+t_0c50cc
+	float_sinit_pad12 fn_1_C50CC
+t_0c57fc
+	float_sinit_pad12 fn_1_C57FC
+t_0c5b98
+	float_sinit_pad12 fn_1_C5B98
+t_0c5df8
+	float_sinit_pad12 fn_1_C5DF8
+t_0c62c0
+	float_sinit_pad12 fn_1_C62C0
+t_0c6718
+	float_sinit_pad12 fn_1_C6718
+t_0c696c
+	float_sinit_pad12 fn_1_C696C
+t_0c706c
+	float_sinit_pad12 fn_1_C706C
+t_0c7530
+	float_sinit_pad12 fn_1_C7530
+t_0c77cc
+	float_sinit_pad12 fn_1_C77CC
+t_0c7ca4
+	float_sinit_pad12 fn_1_C7CA4
+t_0c8108
+	float_sinit_pad12 fn_1_C8108
+t_0c8398
+	float_sinit_pad12 fn_1_C8398
+t_0c8740
+	float_sinit_pad12 fn_1_C8740
+t_0c8a84
+	float_sinit_pad12 fn_1_C8A84
+t_0c8d70
+	float_sinit_pad12 fn_1_C8D70
+t_0c9234
+	float_sinit_pad12 fn_1_C9234
+t_0c94a0
+	float_sinit_pad12 fn_1_C94A0
+t_0c97b0
+	float_sinit_pad12 fn_1_C97B0
+t_0c9d6c
+	float_sinit_pad12 fn_1_C9D6C
+t_0ca0b0
+	float_sinit_pad12 fn_1_CA0B0
+t_0ca39c
+	float_sinit_pad12 fn_1_CA39C
+t_0ca83c
+	float_sinit_pad12 fn_1_CA83C
+t_0cab10
+	float_sinit_pad12 fn_1_CAB10
+t_0cace4
+	float_sinit_pad12 fn_1_CACE4
+t_0cb7c8
+	empty fn_1_CB7C8
+t_0cc250
+	float_sinit_pad12_global fn_1_CC250 epsilon=lbl_1_bss_33A8C max=lbl_1_bss_33A90 min=lbl_1_bss_33A94 pad=lbl_1_bss_33A80
+t_0cf15c
+	float_sinit_pad12_global fn_1_CF15C epsilon=lbl_1_bss_33E54 max=lbl_1_bss_33E58 min=lbl_1_bss_33E5C pad=lbl_1_bss_33E48
+t_0cf230
+	empty fn_1_CF230
+t_0cf96c
+	float_sinit_pad12 fn_1_CF96C
+t_0cfd00
+	float_sinit_pad12 fn_1_CFD00
+t_0d10b8
+	empty fn_1_D10B8
+	empty fn_1_D10BC
+	float_sinit_pad12 fn_1_D10C0
+t_0d1da4
+	float_sinit_pad12 fn_1_D1DA4
+t_0d2000
+	float_sinit_pad12 fn_1_D2000
+t_0d2cc4
+	empty fn_1_D2CC4
+	float_sinit_pad12 fn_1_D2CC8
+t_0d2ed8
+	float_sinit_pad12 fn_1_D2ED8
+t_0d30e8
+	float_sinit_pad12 fn_1_D30E8
+t_0d3558
+	float_sinit_pad12 fn_1_D3558
+t_0d3758
+	float_sinit_pad12 fn_1_D3758
+t_0d3960
+	float_sinit_pad12 fn_1_D3960
+t_0d4524
+	empty fn_1_D4524
+	float_sinit_pad12 fn_1_D4528
+t_0d4ca8
+	float_sinit_pad12 fn_1_D4CA8
+t_0d4e70
+	float_sinit_pad12 fn_1_D4E70
+t_0d51f4
+	float_sinit_pad12 fn_1_D51F4
+t_0d5314
+	float_sinit_pad12 fn_1_D5314
+t_0d7d14
+	float_sinit_pad12_global fn_1_D7D14 epsilon=lbl_1_bss_36604 max=lbl_1_bss_36608 min=lbl_1_bss_3660C pad=lbl_1_bss_365F8
+t_0dbbac
+	float_sinit fn_1_DBBAC
+t_0dbdc0
+	float_sinit_pad12 fn_1_DBDC0
+t_0dc5a8
+	float_sinit_pad12 fn_1_DC5A8
+t_0dc6d8
+	float_sinit_pad12 fn_1_DC6D8
+t_0dd348
+	float_sinit_pad12 fn_1_DD348
+t_0de9e4
+	float_sinit_pad12 fn_1_DE9E4
+t_0df28c
+	float_sinit_pad12 fn_1_DF28C
+t_0df444
+	float_sinit_pad12 fn_1_DF444
+t_0df7ec
+	float_sinit_pad12 fn_1_DF7EC
+t_0df90c
+	float_sinit_pad12 fn_1_DF90C
+t_0dfb00
+	float_sinit_pad12 fn_1_DFB00
+t_0dfdd4
+	empty fn_1_DFDD4
+t_0dff3c
+	float_sinit_pad12 fn_1_DFF3C
+t_0e021c
+	float_sinit_pad12 fn_1_E021C
+t_0e076c
+	float_sinit_pad12 fn_1_E076C
+t_0e0a54
+	float_sinit_pad12 fn_1_E0A54
+t_0e0d9c
+	float_sinit_pad12 fn_1_E0D9C
+t_0e0f84
+	float_sinit_pad12 fn_1_E0F84
+t_0e121c
+	float_sinit_pad12 fn_1_E121C
+t_0e14fc
+	float_sinit_pad12 fn_1_E14FC
+t_0e18bc
+	float_sinit_pad12 fn_1_E18BC
+t_0e1b3c
+	float_sinit_pad12 fn_1_E1B3C
+t_0e1e1c
+	float_sinit_pad12 fn_1_E1E1C
+t_0e2534
+	float_sinit_pad12 fn_1_E2534
+t_0e282c
+	float_sinit_pad12 fn_1_E282C
+t_0e6cf4
+	empty fn_1_E6CF4
+	dtor_vtable4 fn_1_E6CF8 s1=lbl_1_data_13500 s2=fn_80006E00
+t_0e775c
+	empty fn_1_E775C
+t_0e77c8
+	empty fn_1_E77C8
+t_0e7b80
+	empty fn_1_E7B80
+t_0e7bec
+	empty fn_1_E7BEC
+t_0e7ea0
+	empty fn_1_E7EA0
+t_0ea9a4
+	empty fn_1_EA9A4
+	empty fn_1_EA9A8
+t_0f1a78
+	empty fn_1_F1A78
+t_0f3778
+	empty fn_1_F3778
+t_0f38d4
+	empty fn_1_F38D4
+t_0f3f90
+	empty fn_1_F3F90
+t_0f41ac
+	float_sinit_pad12 fn_1_F41AC
+t_0f5c4c
+	empty fn_1_F5C4C
+t_0fb1b4
+	float_sinit_pad12 fn_1_FB1B4
+t_0fb1e4
+	set_first fn_1_FB1E4
+t_0fc174
+	float_sinit_pad12 fn_1_FC174
+t_0fcc18
+	float_sinit_pad12 fn_1_FCC18
+t_0fcefc
+	empty fn_1_FCEFC
+t_0fe818
+	float_sinit_pad12 fn_1_FE818
+t_0fe9c8
+	float_sinit_pad12 fn_1_FE9C8
+t_102258
+	float_sinit_pad12 fn_1_102258
+t_109580
+	float_sinit_pad12 fn_1_109580
+t_1135f8
+	float_sinit_pad12_global fn_1_1135F8 epsilon=lbl_1_bss_45F8C max=lbl_1_bss_45F90 min=lbl_1_bss_45F94 pad=lbl_1_bss_45F80
+t_1137a4
+	empty fn_1_1137A4
+t_114980
+	empty fn_1_114980
+t_116300
+	dtor_vtable4 fn_1_116300 s1=lbl_1_data_17A2C s2=fn_80006E00
+t_11682c
+	empty fn_1_11682C
+t_13542c
+	float_sinit_pad12 fn_1_13542C
+t_136eb4
+	empty fn_1_136EB4
+t_137fb0
+	empty fn_1_137FB0
+	empty fn_1_137FB4
+t_138600
+	empty fn_1_138600
+t_138624
+	empty fn_1_138624
+	empty fn_1_138628
+t_1389c8
+	empty fn_1_1389C8
+	empty fn_1_1389CC
+	empty fn_1_1389D0
+t_138a4c
+	dtor_derived fn_1_138A4C s1=lbl_1_data_18D84 s2=lbl_1_data_E930 s3=fn_80006E00
+t_138af0
+	dtor_derived fn_1_138AF0 s1=lbl_1_data_18D74 s2=lbl_1_data_E930 s3=fn_80006E00
+t_138ba0
+	dtor_derived fn_1_138BA0 s1=lbl_1_data_18D64 s2=lbl_1_data_E930 s3=fn_80006E00
+t_13a6d8
+	free_self fn_1_13A6D8
+t_13b158
+	free_self fn_1_13B158
+t_13b2d4
+	float_sinit_pad12 fn_1_13B2D4
+t_13bbf4
+	dtor_vtable4 fn_1_13BBF4 s1=lbl_1_data_1AFA0 s2=fn_80006E00
+t_1449a0
+	dtor_vtable4 fn_1_1449A0 s1=lbl_1_data_1C7E8 s2=fn_80006E00
+t_145128
+	dtor_vtable4 fn_1_145128 s1=lbl_1_data_1C858 s2=fn_80006E00
+t_165c88
+	dtor_vtable4 fn_1_165C88 s1=lbl_1_data_1DEEC s2=fn_80006E00
+t_169634
+	empty fn_1_169634
+	empty fn_1_169638
+t_169c64
+	float_sinit_pad12 fn_1_169C64
+t_169cfc
+	dtor_vtable4 fn_1_169CFC s1=lbl_1_data_1E1A0 s2=fn_80006E00
+t_16a190
+	float_sinit_pad12 fn_1_16A190
+t_16a208
+	float_sinit_pad12 fn_1_16A208
+t_16a74c
+	dtor_vtable4 fn_1_16A74C s1=lbl_1_data_1E228 s2=fn_80006E00
+t_16e15c
+	float_sinit_pad12 fn_1_16E15C
+t_16ed68
+	float_sinit_pad12 fn_1_16ED68
+t_16fe70
+	float_sinit_pad12 fn_1_16FE70
+t_171f68
+	float_sinit_pad12 fn_1_171F68
+t_1724b0
+	float_sinit_pad12 fn_1_1724B0
+t_176478
+	float_sinit_pad12 fn_1_176478
+t_17695c
+	float_sinit_pad12 fn_1_17695C
+t_1782b0
+	float_sinit_pad12 fn_1_1782B0
+t_1783cc
+	empty fn_1_1783CC
+t_1789a0
+	float_sinit_pad12 fn_1_1789A0
+t_17afb0
+	empty fn_1_17AFB0
+t_17b6dc
+	empty fn_1_17B6DC
+t_181ed0
+	empty fn_1_181ED0
+t_181f2c
+	empty fn_1_181F2C
+t_183568
+	empty fn_1_183568
+t_198814
+	empty fn_1_198814
+t_1a01a8
+	empty fn_1_1A01A8
+	empty fn_1_1A01AC
+t_1a028c
+	empty fn_1_1A028C
+t_1a05d8
+	dtor fn_1_1A05D8 s1=lbl_1_data_24810 s2=fn_80006E00
+t_1a0d28
+	empty fn_1_1A0D28
+t_1a456c
+	empty fn_1_1A456C
+	empty fn_1_1A4570
+t_1b98bc
+	free_self fn_1_1B98BC
+t_1bc394
+	empty fn_1_1BC394
+	empty fn_1_1BC398
+	empty fn_1_1BC39C
+t_1bc3a8
+	empty fn_1_1BC3A8
+t_1bf900
+	empty fn_1_1BF900
+t_1c4fdc
+	empty fn_1_1C4FDC
+	empty fn_1_1C4FE0
+	empty fn_1_1C4FE4
+	empty fn_1_1C4FE8
+	empty fn_1_1C4FEC
+t_1cd95c
+	empty fn_1_1CD95C
+t_1cdab4
+	empty fn_1_1CDAB4
+t_1cdd9c
+	empty fn_1_1CDD9C
+t_1cdfc4
+	empty fn_1_1CDFC4
+	empty fn_1_1CDFC8
+	empty fn_1_1CDFCC
+	empty fn_1_1CDFD0
+	empty fn_1_1CDFD4
+	empty fn_1_1CDFD8
+t_1ce094
+	empty fn_1_1CE094
+	empty fn_1_1CE098
+t_1d0bc8
+	empty fn_1_1D0BC8
+t_1d4698
+	empty fn_1_1D4698
+t_1e47ec
+	empty fn_1_1E47EC
+t_1e72e8
+	empty fn_1_1E72E8
+	empty fn_1_1E72EC
+	empty fn_1_1E72F0
+	empty fn_1_1E72F4
+t_1edb38
+	empty fn_1_1EDB38
+t_1edc40
+	empty fn_1_1EDC40
+t_1ee958
+	empty fn_1_1EE958
+	empty fn_1_1EE95C
+t_1eeab0
+	empty fn_1_1EEAB0
+t_1ef05c
+	empty fn_1_1EF05C
+	empty fn_1_1EF060
+t_1ef438
+	empty fn_1_1EF438
+t_1efa54
+	empty fn_1_1EFA54
+	empty fn_1_1EFA58
+t_1efdf8
+	empty fn_1_1EFDF8
+t_1efe44
+	empty fn_1_1EFE44
+t_1f08ac
+	empty fn_1_1F08AC
+t_1f40a8
+	empty fn_1_1F40A8
+t_1fa4d8
+	empty fn_1_1FA4D8
+t_1fd4f8
+	float_sinit_pad12 fn_1_1FD4F8
+t_1feb84
+	empty fn_1_1FEB84
+t_209f9c
+	empty fn_1_209F9C
+t_20c4b4
+	empty fn_1_20C4B4
+t_20d14c
+	empty fn_1_20D14C
+	empty fn_1_20D150
+t_213c84
+	empty fn_1_213C84
+t_216b84
+	empty fn_1_216B84
+t_21e788
+	empty fn_1_21E788
+t_21f6e4
+	empty fn_1_21F6E4
+	empty fn_1_21F6E8
+t_21fa24
+	empty fn_1_21FA24
+t_2262a4
+	empty fn_1_2262A4
+t_226c54
+	empty fn_1_226C54
+t_227150
+	empty fn_1_227150
+t_227628
+	empty fn_1_227628
+t_228854
+	empty fn_1_228854
+t_22ae1c
+	empty fn_1_22AE1C
+t_22d0bc
+	empty fn_1_22D0BC
+	empty fn_1_22D0C0
+t_22d2e8
+	empty fn_1_22D2E8
+t_22e864
+	empty fn_1_22E864
+t_22f57c
+	empty fn_1_22F57C
+t_22f590
+	empty fn_1_22F590
+	empty fn_1_22F594
+	empty fn_1_22F598
+t_230068
+	empty fn_1_230068
+t_232290
+	float_sinit_global fn_1_232290 epsilon=lbl_1_bss_60E50 max=lbl_1_bss_60E54 min=lbl_1_bss_60E58
+t_23475c
+	float_sinit_global fn_1_23475C epsilon=lbl_1_bss_60E70 max=lbl_1_bss_60E74 min=lbl_1_bss_60E78
+t_23508c
+	float_sinit fn_1_23508C
+t_2354b8
+	empty fn_1_2354B8
+t_2354c4
+	empty fn_1_2354C4
+t_235808
+	float_sinit fn_1_235808
+t_235f28
+	float_sinit fn_1_235F28
+t_2360dc
+	dtor fn_1_2360DC s1=lbl_1_data_33F7C s2=fn_80006E00
+t_237388
+	empty fn_1_237388
+	empty fn_1_23738C
+t_238bd4
+	empty fn_1_238BD4
+t_238c5c
+	empty fn_1_238C5C
+t_2390f8
+	empty fn_1_2390F8
+t_239bf4
+	empty fn_1_239BF4
+t_23a568
+	float_sinit fn_1_23A568
+t_23ac08
+	empty fn_1_23AC08
+	empty fn_1_23AC0C
+t_23ac5c
+	empty fn_1_23AC5C
+	empty fn_1_23AC60
+t_23b70c
+	float_sinit fn_1_23B70C
+t_23c460
+	float_sinit fn_1_23C460
+t_23c8d8
+	float_sinit fn_1_23C8D8
+t_23d718
+	empty fn_1_23D718
+t_23d760
+	empty fn_1_23D760
+t_23e048
+	dtor_vtable4 fn_1_23E048 s1=lbl_1_data_3471C s2=fn_80006E00
+t_23e708
+	empty fn_1_23E708
+t_23fc08
+	float_sinit fn_1_23FC08
+t_23fcec
+	float_sinit fn_1_23FCEC
+t_23ffec
+	float_sinit fn_1_23FFEC
+t_2417dc
+	empty fn_1_2417DC
+t_24245c
+	empty fn_1_24245C
+	empty fn_1_242460
+t_242590
+	empty fn_1_242590
+t_2425b4
+	float_sinit fn_1_2425B4
+t_2429c4
+	float_sinit fn_1_2429C4
+t_242c74
+	float_sinit fn_1_242C74
+t_24323c
+	float_sinit fn_1_24323C
+t_243c8c
+	empty fn_1_243C8C
+t_2444b4
+	float_sinit fn_1_2444B4
+t_244b5c
+	float_sinit fn_1_244B5C
+t_245344
+	float_sinit fn_1_245344
+t_245744
+	float_sinit fn_1_245744
+t_2462f8
+	float_sinit fn_1_2462F8
+t_246920
+	float_sinit fn_1_246920
+t_246b08
+	float_sinit fn_1_246B08
+t_247f74
+	empty fn_1_247F74
+	empty fn_1_247F78
+t_2482f8
+	float_sinit fn_1_2482F8
+t_248508
+	float_sinit fn_1_248508
+t_2493ec
+	empty fn_1_2493EC
+	empty fn_1_2493F0
+t_24b0d0
+	float_sinit fn_1_24B0D0
+t_24b428
+	float_sinit fn_1_24B428
+t_24bb84
+	float_sinit fn_1_24BB84
+t_24bd94
+	float_sinit fn_1_24BD94
+t_24c998
+	float_sinit fn_1_24C998
+t_24cbd0
+	float_sinit fn_1_24CBD0
+t_24e18c
+	float_sinit fn_1_24E18C
+t_24e374
+	float_sinit fn_1_24E374
+t_24f5b0
+	float_sinit fn_1_24F5B0
+t_250520
+	empty fn_1_250520
+	empty fn_1_250524
+t_250574
+	empty fn_1_250574
+	empty fn_1_250578
+t_252a88
+	float_sinit fn_1_252A88
+t_254408
+	empty fn_1_254408
+	empty fn_1_25440C
+t_25445c
+	empty fn_1_25445C
+	empty fn_1_254460
+t_2546b0
+	float_sinit_global fn_1_2546B0 epsilon=lbl_1_bss_66898 max=lbl_1_bss_6689C min=lbl_1_bss_668A0
+t_255778
+	float_sinit fn_1_255778
+t_255d08
+	float_sinit fn_1_255D08
+t_2561b8
+	float_sinit fn_1_2561B8
+t_2569d4
+	float_sinit fn_1_2569D4
+t_256e98
+	float_sinit fn_1_256E98
+t_257008
+	float_sinit fn_1_257008
+t_257054
+	float_sinit fn_1_257054
+t_257128
+	float_sinit fn_1_257128
+t_257624
+	float_sinit fn_1_257624
+t_25778c
+	float_sinit fn_1_25778C
+t_257ca4
+	float_sinit fn_1_257CA4
+t_257f08
+	float_sinit fn_1_257F08
+t_257f60
+	float_sinit fn_1_257F60
+t_2589d4
+	dtor fn_1_2589D4 s1=lbl_1_data_35578 s2=fn_80006E00
+t_258b54
+	float_sinit fn_1_258B54
+t_25927c
+	float_sinit fn_1_25927C
+t_259498
+	float_sinit fn_1_259498
+t_259f38
+	float_sinit fn_1_259F38
+t_259f68
+	float_sinit fn_1_259F68
+t_25a1f8
+	float_sinit fn_1_25A1F8
+t_25b124
+	float_sinit fn_1_25B124
+t_25b774
+	float_sinit fn_1_25B774
+t_25bf20
+	empty fn_1_25BF20
+	empty fn_1_25BF24
+t_25bf90
+	float_sinit fn_1_25BF90
+t_25fa5c
+	float_sinit fn_1_25FA5C
+t_25fb50
+	empty fn_1_25FB50
+	empty fn_1_25FB54
+t_25fd60
+	empty fn_1_25FD60
+t_25fda8
+	empty fn_1_25FDA8
+t_25fe9c
+	float_sinit fn_1_25FE9C
+t_2600f4
+	float_sinit fn_1_2600F4
+t_2605ec
+	float_sinit fn_1_2605EC
+t_2610ac
+	float_sinit fn_1_2610AC
+t_261484
+	float_sinit fn_1_261484
+t_261708
+	float_sinit fn_1_261708
+t_261fe8
+	float_sinit fn_1_261FE8
+t_262208
+	float_sinit_global fn_1_262208 epsilon=lbl_1_bss_66B10 max=lbl_1_bss_66B14 min=lbl_1_bss_66B18
+t_264300
+	float_sinit fn_1_264300
+t_2685a4
+	float_sinit fn_1_2685A4
+t_2688dc
+	float_sinit fn_1_2688DC
+t_26890c
+	float_sinit fn_1_26890C
+t_270d5c
+	empty fn_1_270D5C
+t_27af10
+	float_sinit fn_1_27AF10
+t_27b324
+	float_sinit fn_1_27B324
+t_27cf58
+	float_sinit_global fn_1_27CF58 epsilon=lbl_1_bss_66BB8 max=lbl_1_bss_66BBC min=lbl_1_bss_66BC0
+t_280cb4
+	float_sinit_global fn_1_280CB4 epsilon=lbl_1_bss_66BC8 max=lbl_1_bss_66BCC min=lbl_1_bss_66BD0
+t_280ef8
+	float_sinit fn_1_280EF8
+t_280fc4
+	float_sinit fn_1_280FC4
+t_281f74
+	float_sinit fn_1_281F74
+t_2824a4
+	float_sinit fn_1_2824A4
+t_284574
+	float_sinit_global fn_1_284574 epsilon=lbl_1_bss_66CA0 max=lbl_1_bss_66CA4 min=lbl_1_bss_66CA8
+t_285838
+	float_sinit_global fn_1_285838 epsilon=lbl_1_bss_66CB0 max=lbl_1_bss_66CB4 min=lbl_1_bss_66CB8
+t_287b84
+	float_sinit fn_1_287B84
+t_287e90
+	empty fn_1_287E90
+	float_sinit fn_1_287E94
+t_2886f4
+	empty fn_1_2886F4
+	empty fn_1_2886F8
+t_2889d8
+	empty fn_1_2889D8
+t_288bf4
+	empty fn_1_288BF4
+t_28a86c
+	float_sinit fn_1_28A86C
+t_28d728
+	float_sinit_global fn_1_28D728 epsilon=lbl_1_bss_66CF8 max=lbl_1_bss_66CFC min=lbl_1_bss_66D00
+t_28deb0
+	float_sinit fn_1_28DEB0
+t_28eb14
+	float_sinit_global fn_1_28EB14 epsilon=lbl_1_bss_66D18 max=lbl_1_bss_66D1C min=lbl_1_bss_66D20
+t_28f478
+	float_sinit_global fn_1_28F478 epsilon=lbl_1_bss_66D28 max=lbl_1_bss_66D2C min=lbl_1_bss_66D30
+t_293350
+	empty fn_1_293350
+t_293d4c
+	float_sinit_global fn_1_293D4C epsilon=lbl_1_bss_66D38 max=lbl_1_bss_66D3C min=lbl_1_bss_66D40
+t_294e5c
+	float_sinit fn_1_294E5C
+t_296144
+	float_sinit_global fn_1_296144 epsilon=lbl_1_bss_66D58 max=lbl_1_bss_66D5C min=lbl_1_bss_66D60
+t_297018
+	float_sinit fn_1_297018
+t_297048
+	float_sinit fn_1_297048
+t_2970dc
+	float_sinit fn_1_2970DC
+t_297de8
+	empty fn_1_297DE8
+	float_sinit fn_1_297DEC
+t_297e58
+	float_sinit fn_1_297E58
+t_299e7c
+	float_sinit fn_1_299E7C
+t_29a764
+	float_sinit fn_1_29A764
+t_29a7a0
+	empty fn_1_29A7A0
+t_29a87c
+	float_sinit fn_1_29A87C
+t_29a9d4
+	float_sinit fn_1_29A9D4
+t_29bbb0
+	float_sinit fn_1_29BBB0
+t_29cdb4
+	float_sinit fn_1_29CDB4
+t_29cde4
+	float_sinit fn_1_29CDE4
+t_29d204
+	float_sinit fn_1_29D204
+t_29d268
+	float_sinit fn_1_29D268
+t_29db98
+	float_sinit fn_1_29DB98
+t_29f47c
+	float_sinit fn_1_29F47C
+t_29f8b8
+	float_sinit fn_1_29F8B8
+t_29f9b0
+	float_sinit fn_1_29F9B0
+t_2a025c
+	float_sinit fn_1_2A025C
+t_2a0334
+	float_sinit fn_1_2A0334
+t_2a04c8
+	float_sinit fn_1_2A04C8
+t_2a06b8
+	float_sinit fn_1_2A06B8
+t_2a0e90
+	float_sinit fn_1_2A0E90
+t_2a0ec0
+	empty fn_1_2A0EC0
+t_2a1028
+	float_sinit fn_1_2A1028
+t_2a135c
+	float_sinit fn_1_2A135C
+t_2a1f30
+	float_sinit fn_1_2A1F30
+t_2a41e0
+	float_sinit fn_1_2A41E0
+t_2a465c
+	float_sinit fn_1_2A465C
+t_2a48f8
+	float_sinit fn_1_2A48F8
+t_2a5034
+	float_sinit fn_1_2A5034
+t_2a516c
+	float_sinit_global fn_1_2A516C epsilon=lbl_1_bss_67000 max=lbl_1_bss_67004 min=lbl_1_bss_67008
+t_2a52f8
+	empty fn_1_2A52F8
+t_2a5a6c
+	float_sinit fn_1_2A5A6C
+t_2a6aec
+	float_sinit fn_1_2A6AEC
+t_2a6ce8
+	float_sinit fn_1_2A6CE8
+t_2a6d58
+	empty fn_1_2A6D58
+	empty fn_1_2A6D5C
+	empty fn_1_2A6D60
+	empty fn_1_2A6D64
+	empty fn_1_2A6D68
+	empty fn_1_2A6D6C
+	empty fn_1_2A6D70
+	empty fn_1_2A6D74
+	empty fn_1_2A6D78
+	empty fn_1_2A6D7C
+t_2a8578
+	float_sinit_global fn_1_2A8578 epsilon=lbl_1_bss_67068 max=lbl_1_bss_6706C min=lbl_1_bss_67070
+t_2a8b78
+	float_sinit fn_1_2A8B78
+t_2aa094
+	float_sinit fn_1_2AA094
+t_2abe94
+	empty fn_1_2ABE94
+	float_sinit fn_1_2ABE98
+t_2ac258
+	float_sinit fn_1_2AC258
+t_2ad1b0
+	float_sinit fn_1_2AD1B0
+t_2aeab4
+	float_sinit_global fn_1_2AEAB4 epsilon=lbl_1_bss_67150 max=lbl_1_bss_67154 min=lbl_1_bss_67158
+t_2afaa4
+	float_sinit fn_1_2AFAA4
+t_2b0678
+	float_sinit fn_1_2B0678
+t_2b0fdc
+	float_sinit fn_1_2B0FDC
+t_2b1ab8
+	float_sinit fn_1_2B1AB8
+t_2b4224
+	empty fn_1_2B4224
+t_2b441c
+	dtor_derived fn_1_2B441C s1=lbl_1_data_38B38 s2=lbl_1_data_38AD0 s3=fn_80006E00
+t_2b4648
+	dtor fn_1_2B4648 s1=lbl_1_data_38AD0 s2=fn_80006E00
+	float_sinit fn_1_2B4690
+t_2b511c
+	dtor fn_1_2B511C s1=lbl_1_data_38B14 s2=fn_80006E00
+	float_sinit fn_1_2B5164
+t_2b51c0
+	float_sinit fn_1_2B51C0
+t_2b57d0
+	float_sinit fn_1_2B57D0
+t_2b7488
+	dtor_derived fn_1_2B7488 s1=lbl_1_data_38B58 s2=lbl_1_data_38B80 s3=fn_80006E00
+t_2b7528
+	dtor fn_1_2B7528 s1=lbl_1_data_38B80 s2=fn_80006E00
+	float_sinit fn_1_2B7570
+t_2b760c
+	float_sinit fn_1_2B760C
+t_2b9b4c
+	float_sinit fn_1_2B9B4C
+t_2ba3a4
+	float_sinit fn_1_2BA3A4
+t_2bb018
+	float_sinit_global fn_1_2BB018 epsilon=lbl_1_bss_673D0 max=lbl_1_bss_673D4 min=lbl_1_bss_673D8
+t_2ea998
+	empty fn_1_2EA998
+t_2ed2c4
+	empty fn_1_2ED2C4
+	empty fn_1_2ED2C8
+	empty fn_1_2ED2CC
+t_2edc34
+	float_sinit fn_1_2EDC34
+t_2f06ec
+	float_sinit fn_1_2F06EC
+t_2f0904
+	float_sinit fn_1_2F0904
+t_2f3140
+	float_sinit fn_1_2F3140

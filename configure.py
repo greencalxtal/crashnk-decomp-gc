@@ -16,6 +16,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from tools.find_twins import write_sources as write_twin_sources
 from tools.normalize_splits import (
     sync_generated_splits_back,
     write_generated_config,
@@ -568,6 +569,20 @@ config.libs = [
             Object(Matching, "rel/evt_apply_setters_a9228.cpp"),
         ],
     },
+]
+
+# Copies of solved functions: one generated source per unit of
+# config/GCNE7D/twins.txt (tools/find_twins.py, docs/PIPELINE.md).
+_twin_sources = config.build_dir / config.version / "twins"
+_rel_lib = next(lib for lib in config.libs if lib["lib"] == "rel")
+_rel_lib["objects"] += [
+    Object(Matching, name, src_dir=_twin_sources)
+    for name in write_twin_sources(_twin_sources)
+]
+config.reconfig_deps += [
+    Path("tools") / "find_twins.py",
+    Path("config") / config.version / "twins.txt",
+    *sorted(Path("src/rel/twins").glob("*.tpl")),
 ]
 
 config.extra_clang_flags = []
