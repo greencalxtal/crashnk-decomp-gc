@@ -299,4 +299,16 @@ extern "C" void fn_80054E54(void* object);
         return self;                  \
     }
 
+/* [GC] Instantiates a class in a pool, registering it first: the fast path
+ * uses the meta object once it is flagged registered, the slow path goes
+ * through the fallback that registers it. 14 copies. */
+#define IG_INSTANTIATE_LAZY(NAME, SLOT, FALLBACK) \
+    extern "C" igMetaObject* SLOT;                \
+    extern "C" void* FALLBACK(void* pool);        \
+    extern "C" void* NAME(void* pool) {           \
+        if (SLOT != 0 && (SLOT->_24 & 4))         \
+            return fn_800561D8(SLOT, pool);       \
+        return FALLBACK(pool);                   \
+    }
+
 #endif /* IG_TWINS_H */
