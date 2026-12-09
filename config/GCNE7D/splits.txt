@@ -1462,6 +1462,9 @@ ig/igMeta_8005B764.cpp:
 ig/igDirEntry_b960.cpp:
 	.text       start:0x8005B960 end:0x8005BAB8
 
+ig/igDirEntry_bab8.cpp:
+	.text       start:0x8005BAB8 end:0x8005BBB0
+
 ig/igMeta_8005C2D4.cpp:
 	.text       start:0x8005C2D4 end:0x8005C314
 
