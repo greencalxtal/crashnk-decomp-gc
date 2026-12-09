@@ -2104,6 +2104,9 @@ ig/igMeta_8005FCD0.cpp:
 ig/igMeta_8005FDF4.cpp:
 	.text       start:0x8005FDF4 end:0x8005FE40
 
+ig/igA_fe40.cpp:
+	.text       start:0x8005FE40 end:0x8005FF30
+
 ig/igMeta_800600C0.cpp:
 	.text       start:0x800600C0 end:0x800600E0
 
