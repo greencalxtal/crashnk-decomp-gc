@@ -242,11 +242,13 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
 - Twins, open after W2 (DOL adoption): `find_twins.py --apply` now takes a
   module, and the DOL adopted 359 copies (29,156 B: 350 `getmeta`, 9
   `gmo_fields_14`) for DOL 8.84 % matched. The other 2,458 DOL copies
-  (134,028 B) are blocked by the mwld 1.3.2 input-file limit (it leaks handles
-  and fails past ~8,190 opens, reached at ~380 twin units), not by matching;
-  the 74 `gmo_fields_14` copies that call a different meta init helper also
-  stay out. 148 float static initializers (7,104 B, 45 instruction variants)
-  still look like `float_sinit_pad12` with other pad sizes (not tried).
+  (134,028 B) were blocked by wibo 1.0.0's handle values (mwld 1.3.2
+  sign-extends HANDLE from 16 bits and fails at 0x8000), not by matching;
+  wibo 1.0.3 caps handles below 0x8000 and reuses freed ones, so the block is
+  gone. The 74 `gmo_fields_14` copies that call a different meta init helper
+  also stay out. 148 float static initializers (7,104 B, 45 instruction
+  variants) still look like `float_sinit_pad12` with other pad sizes (not
+  tried).
 - The port build (P0) must generate the twin sources first
   (`tools/find_twins.py --sources`).
 

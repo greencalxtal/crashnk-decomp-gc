@@ -7,7 +7,7 @@
 | dtk | 1.9.1 | `build/tools/dtk` |
 | binutils GC/Wii | 2.42 | `build/tools/binutils` |
 | CodeWarrior GC | `compilers_20251118` | `build/compilers/GC/{1.0…3.0a5.2}` |
-| wibo | 1.0.0 | `build/tools/wibo` |
+| wibo | 1.0.3 | `build/tools/wibo` |
 | objdiff-cli | 3.5.1 | `build/tools/objdiff-cli` |
 
 Instalación: `scripts/fetch_tools.sh`. El enlazador del DOL es `mwld GC/1.3.2`

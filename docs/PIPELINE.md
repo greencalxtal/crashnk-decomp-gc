@@ -119,10 +119,13 @@ python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
   incremental: running it again changes nothing.
 - **Limiting a run**: `--max-units N` adopts at most N units, largest first;
   `--template-only NAME` restricts the run to one template (repeatable). Both
-  are for the DOL: mwld 1.3.2 leaks input file handles and breaks once a handle
-  reaches 0x8000 (about 8,190 opens), which the DOL reaches at roughly 380
-  twin units (each costs a twin object plus the auto unit split in two). The
-  REL has no such limit with mwld 2.7.
+  are for the DOL: mwld 1.3.2 stores HANDLEs in a signed 16-bit field and
+  breaks once wibo hands out 0x8000 (about 8,190 allocations), which the DOL
+  reaches at roughly 380 twin units (each costs a twin object plus the auto
+  unit split in two). wibo 1.0.3 caps its legacy handle range at 0x7FFC and
+  reuses freed handles, so the limit is gone for this build; a run can still
+  exceed it if more than ~8,190 handles are open at once. The REL has no such
+  limit with mwld 2.7.
 - **Checking**: same instructions does not mean same source. `verify_units.py`
   masks relocated words, so only the retail hash proves that each copy refers
   to the right symbols: always finish with a full `ninja`.
@@ -150,13 +153,14 @@ of matched functions (163,184 B) in 50 groups. 359 (29,156 B) are adopted in
 
 | Template | Adopted | Group size | Not adopted | Reason |
 |---|---|---|---|---|
-| `getmeta` | 350 | 76 B | the rest | mwld 1.3.2 handle limit |
+| `getmeta` | 350 | 76 B | the rest | wibo 1.0.0 handle limit (fixed in 1.0.3) |
 | `gmo_fields_14` | 9 | 284 B | 74 | calls a different meta init helper (symbol 1 differs) |
 
-The DOL link is the limit, not matching: with the current one-object-per-unit
-cost it fails at about 380 twin units. Adopting whole auto units (no extra
-split object), a newer mwld, or a chunked partial link would adopt more; the
-remaining 2,458 copies (134,028 B) are listed in `dol_twins.txt`.
+The DOL link was the limit, not matching: with the one-object-per-unit cost it
+failed at about 380 twin units because mwld 1.3.2 sign-extends HANDLEs from 16
+bits and wibo 1.0.0 handed out monotonically increasing handles past 0x8000.
+wibo 1.0.3 keeps handles below 0x8000 and reuses freed ones, so the remaining
+copies can be adopted; they are listed in `dol_twins.txt`.
 
 The REL now links 1,787 units (627 before) with `mwld GC/2.7`; no linker limit
 was hit.
