@@ -1,13 +1,14 @@
 # Crash Nitro Kart (GCNE7D) Agent Guide
 
-Matching decompilation of Crash Nitro Kart (USA) for GameCube, built around
-`decomp-toolkit` (dtk) and Metrowerks CodeWarrior. The retail target is
+Decompilation (matching, with equivalent fallbacks) of Crash Nitro Kart (USA)
+for GameCube, and the base of a PS Vita port, built around `decomp-toolkit` (dtk) and Metrowerks CodeWarrior. The retail target is
 `GCNE7D`: `main.dol` (CodeWarrior runtime + Velocity engine) plus `main.rel`
 (the game code, REL v3, module id 1).
 
 [`PLAN.md`](PLAN.md) holds the verified facts, the phases and the work queue.
-Read it before starting work: one queue item per session. Do not add separate
-status, task or roadmap files.
+Read it before starting work: a coordinator session takes the next queue
+item and splits it into parallel worker tasks (PLAN.md "How to work"). Do not
+add separate status, task or roadmap files.
 
 ## Build and verify
 

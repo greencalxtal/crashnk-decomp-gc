@@ -1,32 +1,104 @@
-# PLAN: Crash Nitro Kart (GameCube, `GCNE7D`) matching decompilation
+# PLAN: Crash Nitro Kart (GameCube, `GCNE7D`) decomp and PS Vita port
 
-This is the only planning document: roadmap, current queue and open items.
+This is the only planning document: goal, method, queue and open items.
 Progress numbers live in `README.md` (from `ninja progress`); history lives in
-`git log`.
+`git log`. Rewritten on 2026-12-09 (plan v2, see section 0).
 
-## How to start a session
+## 0. Why the plan changed (2026-12-09)
 
-1. Take the **first unchecked item in the queue** below. One item per session.
-2. Read that subphase in section 4 and only the documents it names.
-3. It is done when its "Done when" holds **and** the common checks pass.
-4. Tick it here, remove it from the queue, update the README table if progress
-   moved, commit, push, stop.
+After 3 days and 63 commits the decomp stood at 2.53 % (DOL 5.7 %, REL game
+code 0.50 %, 15 KB of 3.09 MB). One small unit per session gives 0.5-2 KB of
+REL per session: thousands of sessions. The method, not the goal, was wrong.
 
-Prompt for a new chat: `Do the next item in the PLAN.md queue, then stop.`
+What the ports that run well on the Vita did (studied 2026-12-09):
 
-**Common checks** (every item that touches the build):
+| | Strikers Charged Vita | Galaxy Vita |
+|---|---|---|
+| Code base | `mscharged-decomp`, **100 % matched** | Petari, **100 % matched** (+ GalaxyQuest port base) |
+| How the game runs | native ARM build of the decomp source; it **replaced an older PowerPC-recompiled runtime** | native ARM build of the decomp source |
+| Renderer | VGX: GX on a patched vitaGL (Aurora-derived), shader pack precompiled on hardware | the same VGX family |
+| Build | Clang 18 ThinLTO `-O2`, ARMv7 NEON PGO, math-neon | Clang, PGO, armhf qemu harness for CI |
+| Clocks | 444 MHz by default; 500 MHz (PSVshell) and the 4th core (CapUnlocker) recommended | measured at 500 MHz + 4th core; 28 fps instead of 30 without the 4th core in the worst scene |
+| Result | 60 fps with dynamic resolution | 30 fps at up to 960x544, 45-60 in Performance mode |
 
-- `ninja` is green with both retail hashes; `ninja changes` shows no regression.
-- Every adopted unit is `MATCH` in `scripts/verify_units.py`. A unit that only
-  differs in trailing data padding is accepted if it links byte-exactly; say so.
+The facts that decide the plan:
+
+1. **A good Vita port is a native build of complete C/C++ source.** A
+   recompiled runtime was the stepping stone Strikers dropped; the Riders
+   recomp's own Vita study estimates 50-90 ms per game step at 444-500 MHz,
+   1.6-2.7x over budget. Recompilation is not the shipping path.
+2. **A complete decomp of this size is weeks, not years, at the right
+   throughput.** `mscharged-decomp` (5.07 MB, 17,689 functions; CNK is
+   5.06 MB, 22,049) went from empty to 100 % between 2026-08-21 and late
+   October 2026, 300 commits, one main author, by subsystem: each commit
+   reconstructs a whole system ("goalie, fielder and the scene manager").
+3. **Matching is the verification, not the goal.** It is the only automatic
+   oracle that a function is right. A function that resists matching gets
+   functionally equivalent C and the build moves on.
+4. **The port layer can be reused**: Galaxy Vita is public domain
+   (Unlicense), so its VGX renderer, vitaGL patches, platform layer, shader
+   pack tooling and armhf harness can be adopted with their notices.
+   GameCube and Wii share GX.
+
+Decisions:
+
+- Goal: CNK playable on the PS Vita, native, from decompiled source.
+  Target 30 fps steady in races at 444 MHz; 500 MHz + 4th core is an accepted
+  requirement for 60 fps or the heaviest tracks.
+- Throughput first: parallel workers by subsystem (section 4), daily merges,
+  a measured pace and a gate that forces a rethink if the pace is missed.
+- No full static recomp. `ppc2c` (the `crashwoc-vita` method) is kept only
+  for the last stubborn functions once the decomp is past ~95 %.
+
+## How to work
+
+**Coordinator session** (the one that reads this file): takes the queue item,
+splits it into worker tasks, launches workers, merges, measures, updates the
+queue and the pace table. Prompt: `Coordinate the next PLAN.md queue item.`
+
+**Worker session**: owns one subsystem or address range (30-100 KB of code)
+in its own worktree and branch. It works through the per-function loop
+(section 4.2) without stopping at each unit, commits per unit, and reports
+matched / equivalent / stubborn counts at the end. Workers never edit the same
+`splits*.txt` region; the coordinator assigns disjoint ranges.
+
+**Common checks** (before any merge to `main`):
+
+- `ninja` green with both retail hashes; `ninja changes` shows no regression.
+- Every matched unit is `MATCH` in `scripts/verify_units.py`.
+- Equivalent (non-matching) functions build with `--non-matching` and are
+  listed in `docs/EQUIVALENT.md` with their fuzzy score and a one-line reason.
 - No game bytes committed.
 
-**Stuck rule:** after one serious attempt (or 4 iterations without
-improvement), write what was tried under the item, commit and stop.
+**Stuck rule (per function, not per session):** 30 minutes or 6 compile
+iterations without improvement -> write the best C as an equivalent function,
+note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. F4.4 next REL translation unit
+1. **W0.1** Install `m2c` and `decomp-permuter` under `build/tools`; script
+   `tools/draft_unit.py <unit>` that writes an m2c first draft for every
+   function of a unit, with the context from `decompctx.py`.
+   Done when: one REL unit gets drafts for all its functions in one command.
+2. **W0.2** Carve the whole REL into translation units automatically
+   (per-TU `.ctors` initializers, vtables, `.rodata` / `.bss` ownership;
+   `docs/GAME_FIRST_UNITS.md` section 8). Write the result to
+   `splits_rel.txt` as auto units and a subsystem map (`docs/SUBSYSTEMS.md`:
+   range, size, evidence for the name).
+   Done when: every REL `.text` byte belongs to a carved unit and `ninja` is green.
+3. **W0.3** Non-matching build mode: `configure.py --non-matching` links
+   equivalent objects; `docs/EQUIVALENT.md` exists; `ninja progress` also
+   reports "functionally decompiled" = matched + equivalent.
+   Done when: one equivalent function links in that mode.
+4. **W0.4** Compiler spike for the REL (one session): the deferred rows
+   (section 4.4) with every GC compiler in `build/compilers/GC` and flag
+   variants, and the source-shape hypothesis (direct global access folds
+   `lis`+load; address taken or reused keeps `lis; addi`).
+   Done when: the rows match or the result is recorded and they go equivalent.
+5. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
+   `igObject*`, `igMeta*`, engine math) and the two largest REL subsystems
+   from `docs/SUBSYSTEMS.md`. Measure the pace (section 4.3).
+6. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -65,12 +137,14 @@ and the PS2 decomp.
 See `docs/REFERENCES.md`. The PS2 decomp (`YacaloX-Studios/cnk-decomp`) helps
 with names, structs and formats, not with matching.
 
+
 ## 2. Goal
 
-1. `ninja` rebuilds `main.dol` and `main.rel` with retail hashes, from C/C++.
-2. Matched coverage measured by `ninja progress` / `report.json`.
-3. Real names in `symbols*.txt` and logical units in `splits*.txt`.
-4. A Vita port, later.
+1. CNK playable on the PS Vita as a native build of decompiled source
+   (section 5), at 30 fps in races at 444 MHz (500 MHz + 4th core accepted).
+2. `ninja` rebuilds `main.dol` and `main.rel` with retail hashes; matched plus
+   equivalent code reaches 100 %, matched as high as the pace allows.
+3. Real names in `symbols*.txt` where the port needs them (classes, subsystems).
 
 ## 3. Decisions
 
@@ -84,141 +158,122 @@ with names, structs and formats, not with matching.
 - Linkers: DOL `mwld GC/1.3.2`, REL `mwld GC/2.7`.
 - The success criterion is the module hash, not only `.text`.
 - Work on `main`, small commits, push to `origin/main` (private).
-- Matching order: runtime/SDK, then engine, then math, then game.
+- Matching order: section 4.1.
 - No inline asm for matching.
 
-## 4. Phases
 
-### F0 Bootstrap (done)
+## 4. Decomp at scale (W phases)
 
-- [x] F0.1 ISO extraction (`scripts/extract_iso.py`)
-- [x] F0.2 Toolchain (`scripts/fetch_tools.sh`)
-- [x] F0.3 Repo scaffold (`configure.py`, `tools/`)
-- [x] F0.4 Initial splits and symbols
+### 4.1 Order
 
-### F1 Byte-exact baseline (done)
+By port value, not by address:
 
-- [x] F1.1 DOL and REL match retail (`docs/PIPELINE.md`, REL link facts)
-- [x] F1.2 `ninja baseline` / `ninja changes`
+1. Alchemy engine core in the DOL (`ig*` memory, object/meta system, math,
+   scene graph, IGB loading): everything else sits on it.
+2. REL game subsystems, largest first: kart physics, race logic, AI, track,
+   camera, HUD, front end, audio glue.
+3. SDK and MSL leftovers by source transfer (`docs/SDK_TRANSFER.md`,
+   `docs/MSL_TRANSFER.md`): bulk, one worker, mostly mechanical.
+4. Middleware (CRI, libpng, zlib) from public sources where they exist.
+5. CodeWarrior runtime and TRK last; the port replaces most of it.
 
-### F2 Compiler and flags (done)
+### 4.2 Per-function loop (worker)
 
-- [x] F2.1 Version sweep (`docs/TOOLCHAIN.md`)
-- [x] F2.2 Flags per code family (section 3). The exact version inside
-  2.5-2.7 is open; the three emit identical code, so nothing depends on it.
+1. `tools/draft_unit.py` -> m2c draft with context.
+2. Clean the draft into plausible source (types, inline accessors, loops).
+3. Compile and score with objdiff; iterate on code shape (tips in 4.4).
+4. Only register-allocation diffs left -> `decomp-permuter`, time-boxed.
+5. Not matched within the stuck rule -> equivalent function, logged.
+6. Name what is evident (strings, vtables, PS2 names); never guess names.
 
-### F3 Symbols (ongoing, supports F4; take an item when naming blocks matching)
+### 4.3 Pace and gate
 
-- [x] F3.1 DOL string-xref and `getMetaObject` renames (`docs/SYMBOLS.md`)
-- [x] F3.2 First REL symbols (event handlers, `getMetaObject`)
-- [ ] F3.3 Merge PS2 candidate names (`docs/PS2_TRANSFER.md` sections 4 and 6),
-  `sort_assign_rank` and `script_step*` first.
-  Done when: each candidate is applied or rejected with a reason.
-- [ ] F3.4 Re-attribute the 3 REL functions reverted for name collisions
-  (`docs/SYMBOLS.md`, coordinator follow-ups).
-  Done when: each has an evidence-backed name or a recorded rejection.
-- [ ] F3.5 Name classes and methods from engine vtables.
-  Done when: one class family is named and the build stays green.
-- [ ] F3.6 Check whether the REL uses common `.bss` (`docs/REFERENCES.md`).
-  Done when: the answer and its evidence are in `docs/PIPELINE.md`.
+Pace target: **60 KB of code per day** matched or equivalent (about
+`mscharged-decomp`'s rate; 4.9 MB left -> ~12 weeks). The coordinator logs
+each merge here.
 
-Long-term target: 60 % of functions named. Today most are still `fn_*`.
+| Date | Matched % | Equivalent % | KB/day (7-day avg) | Workers |
+|---|---|---|---|---|
+| 2026-12-09 | 2.53 | 0 | n/a (old method) | 1 |
 
-### F4 Matching by unit (current)
+**Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
+more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
+hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
 
-Read `docs/PIPELINE.md` for the adoption steps and integration rules.
+### 4.4 Open matching notes (carried over)
 
-#### Game (REL)
+- REL compiler: `GC/2.7`, C++, `-O4` without `,p`, `-sdata 0 -sdata2 0`.
+  See `docs/GAME_FIRST_UNITS.md` section 8 (per-TU static initializer) and
+  `src/rel/rel_a3e2c.cpp` (`fn_1_A416C`: auto-inlined helper, locals up
+  front, `int` instead of `s32`).
+- Shapes worth trying: locals in varying order, inline accessors
+  (`v.X()`, `array->get(i)`), a downcast to keep a pointer copy, reading a
+  struct through a reference to another vector type, compound operators
+  behind a `static inline` helper (`fn_1_A5884` in `rel_a5260.cpp`), callee
+  parameter widths (`u8`, not `s32`).
+- Deferred rows 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328: dtors, destroy
+  methods and initializers match GC/2.7; the constructors and `fn_1_A6008`
+  do not (retail folds `lis`+load where GC/2.7 emits `lis; addi; load`;
+  GC/3.0a3 reproduces `fn_1_A6008` at 25/26 words but emits `cmpwi` for
+  `cmplwi`). Queue item W0.4.
+- Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
+  `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`.
 
-Read `docs/GAME_FIRST_UNITS.md` section 8 (per-TU static initializer). As
-reference for register allocation, see how `fn_1_A416C` was matched in
-`src/rel/rel_a3e2c.cpp` (auto-inlined helper, locals declared up front, `int`
-instead of `s32`).
+### 4.5 Symbols (supports W)
 
-Also worth trying: locals declared up front in varying order, inline accessors
-(`v.X()`, `array->get(i)`) instead of member reads, a downcast to a subclass to
-keep a pointer copy, reading a struct through a reference to another vector
-type (keeps it in memory), compound operators behind a `static inline` helper
-(`fn_1_A5884` in `rel_a5260.cpp`), and the width of callee parameters (`u8`,
-not `s32`).
+- [ ] Merge PS2 candidate names (`docs/PS2_TRANSFER.md` sections 4 and 6).
+- [ ] Re-attribute the 3 REL functions reverted for name collisions
+  (`docs/SYMBOLS.md`).
+- [ ] Name engine classes and methods from vtables and `getMetaObject`.
+- [ ] Check whether the REL uses common `.bss` (`docs/REFERENCES.md`).
 
-- [x] F4.1 `src/rel/rel_a48a0.cpp`
-- [x] F4.2 `src/rel/rel_a5260.cpp`
-- F4.4 adopted so far: `src/rel/rel_a5b54.cpp`, `src/rel/rel_a6348.cpp`
-- [ ] **F4.4 Next REL translation unit**, one per session. Boundaries below are
-  inferred from 0x30-byte initializers; confirm them before carving.
+## 5. Vita port (P phases)
 
-  | `.text` | Functions | Bytes |
-  |---|---|---|
-  | 0xA5ED0..0xA60F4 | 6 | 548 |
-  | 0xA60F4..0xA6328 | 5 | 564 |
-  | 0xA6560..0xA66A0 | 5 | 320 |
+Model: `crashwoc-vita` (`port/` next to the decomp, `#ifdef PORT` only, the
+GameCube build untouched) with the renderer and platform pieces of
+`galaxy-vita` (public domain) and the build recipe of both Wii ports.
 
-  Deferred rows: 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328. Their braced
-  functions match GC/2.7 exactly (`fn_1_A5F64`, `fn_1_A5FAC`, `fn_1_A6070`,
-  `fn_1_A61C8`, the initializers), but the constructors and `fn_1_A6008` do
-  not: retail folds `lis`+load address pairs that GC/2.7 emits as
-  `lis; addi; load`, and GC/3.0a3 reproduces `fn_1_A6008` at 25/26 words (it
-  emits `cmpwi` where retail has `cmplwi`). No compiler in the repo
-  reproduces both halves, so the rows need a new source shape or a compiler
-  build the repo does not have.
+- [ ] **P0 Scaffold** `port/`: CMake, `-DPORT`, force-included prelude,
+  Linux x86-32 target (32-bit keeps the GameCube pointer layout), links
+  whatever is decompiled and stubs the rest with loud traps.
+  Done when: the engine core initialises in the PC build.
+- [ ] **P1 Reuse audit**: what of `galaxy-vita` (VGX renderer, vitaGL
+  patches, platform layer, shader pack and PGO tooling, armhf harness)
+  applies to a GameCube Dolphin-SDK game; what `crashwoc-vita` adds
+  (endian swaps at load, `gen_dol_data.py`, DTK audio, CARD on files).
+  Done when: a table of components, licence and adaptation cost exists.
+- [ ] **P2 Assets**: IGB/GFC/GOB loading with big-endian swaps at load time,
+  using the PS2 decomp's verified IGB layouts (`docs/PS2_TRANSFER.md`).
+- [ ] **P3 PC playable**: boot -> menus -> one race, sound, saves.
+  Reference for behaviour and pictures: Dolphin.
+- [ ] **P4 armhf harness** (qemu-arm, Cortex-A9) in CI: crashes, alignment,
+  instruction counts.
+- [ ] **P5 Vita bring-up**: vitaGL/VGX, memory budget, input, audio, saves.
+- [ ] **P6 Vita performance**: Clang ThinLTO `-O2`, NEON PGO, math-neon,
+  444 MHz requested at start, 500 MHz and 4th core detected and used
+  (audio and render prep off the game thread), precompiled shader pack,
+  dynamic resolution. Measure on hardware only.
+- [ ] **P7 Release**: installer from the player's disc image, LiveArea,
+  settings screen, notices for every reused component.
 
-  Done when: one unit is wired and its row is removed.
+## 6. CI and reporting
 
-#### Engine (DOL, `.text` 0x800094EC onwards)
+- [x] Progress report double count fixed (`ninja progress`: "DOL" and
+  "Modules").
+- [ ] Checkout in CI: the repository uses sha256 objects and
+  `actions/checkout@v4` initializes sha1 (`mismatched algorithms`).
+- [ ] CI build (needs the user: private `crashnk-decomp-orig` repo and a
+  `GH_PAT` secret).
+- [ ] Optional: list on decomp.fun (needs the CI build).
 
-- [x] F4.3 First engine unit: `src/ig/igArenaMemoryPool.cpp`
-  (`getMemorySize`; `cflags_engine`)
-- [ ] F4.5 `igMemory*` units
-- [ ] F4.6 `igObject*` units
-- [ ] F4.7 `igMeta*` units
-- [ ] F4.8 Engine math
-
-#### Runtime and SDK leftovers
-
-Method: `docs/MSL_TRANSFER.md`, `docs/SDK_TRANSFER.md`.
-
-- [ ] F4.9 MSL gaps in 0x80077A34..0x8007EA28 (`bsearch`, `fread`, `printf`,
-  `strtok`, ...; table in `docs/MSL_TRANSFER.md`). One unit per session.
-- [ ] F4.10 VI, PAD, AI (0x80171FD8..0x80175EC8)
-- [ ] F4.11 ARQ, AX, OS and others (0x80177A80..0x80181428). One library per
-  session.
-- [ ] F4.12 OS, CARD and others (0x8018274C..0x8018A5E4). One library per
-  session.
-- [ ] F4.13 CodeWarrior runtime and TRK (0x80005980..0x800094EC)
-
-#### Later
-
-- [ ] F4.14 Middleware and the rest of the DOL after 0x8018A5E4
-- [ ] F4.15 Game systems in the REL: karts, physics, AI, track, HUD, menus,
-  audio. Split into subphases once the units are identified.
-
-### F5 CI and reporting
-
-- [x] F5.1 Progress report double count: `ninja progress` shows only the
-  built-in "DOL" and "Modules" (REL) categories
-- [ ] F5.2 Checkout in CI. Every run so far has failed: the repository uses
-  sha256 objects and `actions/checkout@v4` initializes sha1
-  (`mismatched algorithms`).
-  Done when: the checkout step passes.
-- [ ] F5.3 CI build (needs the user: private `crashnk-decomp-orig` repo and a
-  `GH_PAT` secret; the repository has no secrets).
-  Done when: a run is green and uploads `report.json`.
-- [ ] F5.4 Optional: list the project on decomp.fun (needs F5.3 and the user).
-
-### F6 Vita port (not started)
-
-Needs a stable base of matching engine and runtime code.
-
-- [ ] F6.1 Feasibility review reusing the `crashwoc-vita` `ppc2c` pipeline
-- [ ] F6.2 `port/` scaffold pinned to a commit of this repo
-- [ ] F6.3 Split into subphases after F6.1
-
-## 5. Risks
+## 7. Risks
 
 | Risk | Mitigation |
 |---|---|
-| Register allocation stalls | Stuck rule; move to another unit |
-| About 22,000 functions | Work by unit and priority, never at random |
-| No symbols or DWARF | Name only with evidence |
-| Game assets / IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` stay gitignored |
+| Pace below target | Gate in 4.3; equivalent functions; more workers |
+| Merge conflicts between workers | Disjoint ranges; coordinator owns `splits*.txt` merges |
+| Equivalent code is subtly wrong | Logged in `docs/EQUIVALENT.md`; checked against Dolphin in P3 |
+| Vita CPU budget | Native code, PGO, 500 MHz + 4th core, measure from P5 on |
+| Alchemy engine has no reference source | Engine first; names from vtables and meta objects |
+| Licences of reused port code | P1 audit; keep every notice |
+| Game assets / IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` stay gitignored; port builds are personal |
