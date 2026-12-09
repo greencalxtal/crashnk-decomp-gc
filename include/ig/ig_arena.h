@@ -160,7 +160,7 @@ public:
     virtual void vf_150();
     virtual void vf_154();
     virtual void vf_158();
-    virtual igResult vf_15C(igArenaMemoryPool* pool);
+    virtual igResult vf_15C();
     virtual void* vf_160(void* ptr, igU32 size, igU32 align); /* realloc */
 
     igArenaState* _08;
