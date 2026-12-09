@@ -7123,8 +7123,11 @@ auto/tu_1de550.cpp:
 	.text       start:0x001DE550 end:0x001DE5DC
 	.ctors      start:0x0000061C end:0x00000620
 
-auto/tu_1de5dc.cpp:
-	.text       start:0x001DE5DC end:0x001DE890
+rel/rel_1de5dc.cpp:
+	.text       start:0x001DE5DC end:0x001DE670
+
+auto/tu_1de670.cpp:
+	.text       start:0x001DE670 end:0x001DE890
 
 rel/twins/t_1de890.cpp:
 	.text       start:0x001DE890 end:0x001DE8B8
