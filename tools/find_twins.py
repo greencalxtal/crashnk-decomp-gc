@@ -382,8 +382,12 @@ def skeleton(name):
     print(f"//@ reference: {name}")
     print(f"// {len(copies)} copies, {function.size} bytes each. Symbols: "
           + ", ".join(f"$s{i}={s}" for i, s in enumerate(unique(symbols), 1)))
-    print("// Add the declarations and types it needs (include/rel/twins.h), then")
-    print("// save as src/rel/twins/<name>.tpl and run --apply.")
+    if function.unit.startswith("rel/"):
+        header, tpl_dir = "include/rel/twins.h", "src/rel/twins"
+    else:
+        header, tpl_dir = "include/main/twins.h", "src/ig/twins"
+    print(f"// Add the declarations and types it needs ({header}), then")
+    print(f"// save as {tpl_dir}/<name>.tpl and run --apply.")
     print(body, end="")
 
 
