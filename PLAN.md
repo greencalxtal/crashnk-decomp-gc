@@ -64,6 +64,9 @@ in its own worktree and branch. It works through the per-function loop
 (section 4.2) without stopping at each unit, commits per unit, and reports
 matched / equivalent / stubborn counts at the end. Workers never edit the same
 `splits*.txt` region; the coordinator assigns disjoint ranges.
+`tools/find_twins.py --apply` acts on the whole REL: workers commit their
+templates (`src/rel/twins/*.tpl`), and only the coordinator commits the
+adoption (`twins.txt`, splits, symbols), after merging.
 
 **Common checks** (before any merge to `main`):
 
@@ -80,20 +83,15 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
-   same instructions once data symbols, call targets and local labels are
-   ignored, generates source for the copies of a solved one, and ranks the
-   unsolved groups for the workers by the bytes each would unlock.
-   Measured 2026-12-09 on the REL: 5,277 of 11,996 functions have a twin,
-   about 375 KB (12.1 %) is repeated copies, and 713 functions (about 26 KB)
-   are unmatched copies of matched ones. These are candidates, not matches.
-   Done when: the groups are listed and those 713 are matched in the build, or
-   the reason they cannot be is recorded.
-2. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
+1. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
    Alchemy engine core (`igMemory*`, `igObject*`, `igMeta*`, engine math), 1 on
    REL rendering and effects, 1 on REL GUI and menus (`docs/SUBSYSTEMS.md`).
    Measure the pace (section 4.3).
-3. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+   Twin groups (`tools/find_twins.py`, `docs/PIPELINE.md`): each of the top
+   unsolved ones goes to exactly one worker. The GUI worker owns `fn_1_1B228C`
+   and `fn_1_1B21D0` (45 copies each, 26 KB); the three widest (`fn_1_C084`,
+   `fn_1_17A7A0`, `fn_1_C018`, 70 KB) are assigned in the REL briefs.
+2. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -184,6 +182,7 @@ check whether the game runs its text-file parsers (from 0x24001C,
 4. Only register-allocation diffs left -> `decomp-permuter`, time-boxed.
 5. Not matched within the stuck rule -> equivalent function, logged.
 6. Name what is evident (strings, vtables, PS2 names); never guess names.
+7. A matched function with twins -> add its template (`docs/PIPELINE.md`).
 
 ### 4.3 Pace and gate
 
@@ -196,6 +195,7 @@ each merge here.
 | 2026-12-09 | 2.53 | 0 | n/a (old method) | 1 |
 | 2026-12-09 | 2.53 | 0.01 | n/a (W0.3, tooling) | 1 |
 | 2026-12-09 | 2.54 | 0.01 | n/a (W0.4, two equivalent rows) | 2 |
+| 2026-12-09 | 3.07 | 0.01 | n/a (W0.5, twins: +26 KB copies) | 1 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
 more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
@@ -227,7 +227,13 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
   (0x25260..0x25278 and 0x25618..0x25630, 12 bytes of pad before the float
   statics); both static initializers now match 100 %.
 - Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
-  `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`.
+  `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`, and
+  `rel/twins/*` (`config/GCNE7D/twins.txt`).
+- Twins, open after W0.5: 148 float static initializers (7,104 B, 45
+  instruction variants) look like `float_sinit_pad12` with other pad sizes
+  (not tried); the DOL's 292 candidates (1,904 B) need `--apply` for the DOL.
+- The port build (P0) must generate the twin sources first
+  (`tools/find_twins.py --sources`).
 
 ### 4.5 Symbols (supports W)
 
