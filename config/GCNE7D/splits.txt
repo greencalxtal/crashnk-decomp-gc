@@ -1112,6 +1112,9 @@ main/twins/t_8003c8bc.cpp:
 main/twins/t_8003ca0c.cpp:
 	.text       start:0x8003CA0C end:0x8003CA1C
 
+main/twins/t_8003cda4.cpp:
+	.text       start:0x8003CDA4 end:0x8003CDB4
+
 main/twins/t_8003ce4c.cpp:
 	.text       start:0x8003CE4C end:0x8003CECC
 
@@ -1457,11 +1460,17 @@ main/twins/t_80048730.cpp:
 main/twins/t_8004877c.cpp:
 	.text       start:0x8004877C end:0x8004878C
 
+main/twins/t_80048ab0.cpp:
+	.text       start:0x80048AB0 end:0x80048AC0
+
 main/twins/t_80048b18.cpp:
 	.text       start:0x80048B18 end:0x80048B20
 
 main/twins/t_80048b20.cpp:
 	.text       start:0x80048B20 end:0x80048B3C
+
+main/twins/t_80048b3c.cpp:
+	.text       start:0x80048B3C end:0x80048B7C
 
 main/twins/t_80048b7c.cpp:
 	.text       start:0x80048B7C end:0x80048B98
@@ -2509,11 +2518,17 @@ main/twins/t_80066ce4.cpp:
 main/twins/t_80066e44.cpp:
 	.text       start:0x80066E44 end:0x80066E54
 
+main/twins/t_80066e54.cpp:
+	.text       start:0x80066E54 end:0x80066E64
+
 main/twins/t_80066e94.cpp:
 	.text       start:0x80066E94 end:0x80066E9C
 
 main/twins/t_80066ed8.cpp:
 	.text       start:0x80066ED8 end:0x80066EE0
+
+main/twins/t_80066ee0.cpp:
+	.text       start:0x80066EE0 end:0x80066EF0
 
 main/twins/t_80067ab0.cpp:
 	.text       start:0x80067AB0 end:0x80067AB8
@@ -4224,6 +4239,9 @@ main/twins/t_80096968.cpp:
 main/twins/t_80096a84.cpp:
 	.text       start:0x80096A84 end:0x80096AD0
 
+main/twins/t_80096bc4.cpp:
+	.text       start:0x80096BC4 end:0x80096BEC
+
 main/twins/t_80096c28.cpp:
 	.text       start:0x80096C28 end:0x80096C40
 
@@ -4283,6 +4301,9 @@ main/twins/t_800980dc.cpp:
 
 main/twins/t_80098200.cpp:
 	.text       start:0x80098200 end:0x8009820C
+
+main/twins/t_80098248.cpp:
+	.text       start:0x80098248 end:0x80098270
 
 main/twins/t_80098270.cpp:
 	.text       start:0x80098270 end:0x80098284
@@ -4353,6 +4374,9 @@ main/twins/t_80098fd4.cpp:
 main/twins/t_80099130.cpp:
 	.text       start:0x80099130 end:0x8009913C
 
+main/twins/t_8009913c.cpp:
+	.text       start:0x8009913C end:0x80099164
+
 main/twins/t_80099260.cpp:
 	.text       start:0x80099260 end:0x80099270
 
@@ -4392,6 +4416,9 @@ main/twins/t_8009a00c.cpp:
 main/twins/t_8009a130.cpp:
 	.text       start:0x8009A130 end:0x8009A17C
 
+main/twins/t_8009a2e8.cpp:
+	.text       start:0x8009A2E8 end:0x8009A310
+
 main/twins/t_8009a3b8.cpp:
 	.text       start:0x8009A3B8 end:0x8009A3EC
 
@@ -4412,6 +4439,9 @@ main/twins/t_8009a608.cpp:
 
 main/twins/t_8009a770.cpp:
 	.text       start:0x8009A770 end:0x8009A77C
+
+main/twins/t_8009a7e8.cpp:
+	.text       start:0x8009A7E8 end:0x8009A810
 
 main/twins/t_8009a868.cpp:
 	.text       start:0x8009A868 end:0x8009A870
@@ -4440,6 +4470,9 @@ main/twins/t_8009aab8.cpp:
 main/twins/t_8009ab94.cpp:
 	.text       start:0x8009AB94 end:0x8009ABA0
 
+main/twins/t_8009ac0c.cpp:
+	.text       start:0x8009AC0C end:0x8009AC34
+
 main/twins/t_8009ac8c.cpp:
 	.text       start:0x8009AC8C end:0x8009AC94
 
@@ -4466,6 +4499,9 @@ main/twins/t_8009aedc.cpp:
 
 main/twins/t_8009aff8.cpp:
 	.text       start:0x8009AFF8 end:0x8009B004
+
+main/twins/t_8009b040.cpp:
+	.text       start:0x8009B040 end:0x8009B068
 
 main/twins/t_8009b068.cpp:
 	.text       start:0x8009B068 end:0x8009B06C
@@ -5940,6 +5976,9 @@ main/twins/t_800bebbc.cpp:
 main/twins/t_800bf624.cpp:
 	.text       start:0x800BF624 end:0x800BF644
 
+main/twins/t_800bf6bc.cpp:
+	.text       start:0x800BF6BC end:0x800BF70C
+
 main/twins/t_800bf70c.cpp:
 	.text       start:0x800BF70C end:0x800BF72C
 
@@ -6359,6 +6398,9 @@ ig/igMeta_800CCC1C.cpp:
 
 main/twins/t_800ccd28.cpp:
 	.text       start:0x800CCD28 end:0x800CCD74
+
+main/twins/t_800ccdc8.cpp:
+	.text       start:0x800CCDC8 end:0x800CCE18
 
 main/twins/t_800cd00c.cpp:
 	.text       start:0x800CD00C end:0x800CD034
@@ -6863,6 +6905,9 @@ main/twins/t_800ec1dc.cpp:
 
 main/twins/t_800ec228.cpp:
 	.text       start:0x800EC228 end:0x800EC248
+
+main/twins/t_800ec598.cpp:
+	.text       start:0x800EC598 end:0x800EC5A8
 
 main/twins/t_800ec758.cpp:
 	.text       start:0x800EC758 end:0x800EC798
@@ -8619,6 +8664,9 @@ main/twins/t_8012fbd8.cpp:
 main/twins/t_8012fd14.cpp:
 	.text       start:0x8012FD14 end:0x8012FD24
 
+main/twins/t_8012fd30.cpp:
+	.text       start:0x8012FD30 end:0x8012FD40
+
 main/twins/t_8012ff28.cpp:
 	.text       start:0x8012FF28 end:0x8012FF50
 
@@ -8669,6 +8717,9 @@ main/twins/t_80133a74.cpp:
 
 main/twins/t_80133a84.cpp:
 	.text       start:0x80133A84 end:0x80133AB0
+
+main/twins/t_80133e00.cpp:
+	.text       start:0x80133E00 end:0x80133E10
 
 main/twins/t_8013413c.cpp:
 	.text       start:0x8013413C end:0x80134164
@@ -10404,6 +10455,9 @@ main/twins/t_801cb2f0.cpp:
 main/twins/t_801cb2f8.cpp:
 	.text       start:0x801CB2F8 end:0x801CB300
 
+main/twins/t_801cb3d0.cpp:
+	.text       start:0x801CB3D0 end:0x801CB470
+
 main/twins/t_801cb648.cpp:
 	.text       start:0x801CB648 end:0x801CB650
 
@@ -10412,6 +10466,9 @@ main/twins/t_801cc54c.cpp:
 
 main/twins/t_801cc7e0.cpp:
 	.text       start:0x801CC7E0 end:0x801CC7E8
+
+main/twins/t_801cc7e8.cpp:
+	.text       start:0x801CC7E8 end:0x801CC888
 
 main/twins/t_801cca44.cpp:
 	.text       start:0x801CCA44 end:0x801CCA4C
@@ -10434,11 +10491,17 @@ main/twins/t_801cfcd8.cpp:
 main/twins/t_801cfeec.cpp:
 	.text       start:0x801CFEEC end:0x801CFEF4
 
+main/twins/t_801cfef4.cpp:
+	.text       start:0x801CFEF4 end:0x801CFF44
+
 main/twins/t_801cff9c.cpp:
 	.text       start:0x801CFF9C end:0x801CFFCC
 
 main/twins/t_801cfff8.cpp:
 	.text       start:0x801CFFF8 end:0x801D0008
+
+main/twins/t_801d0130.cpp:
+	.text       start:0x801D0130 end:0x801D01D0
 
 main/twins/t_801d01d0.cpp:
 	.text       start:0x801D01D0 end:0x801D01F0
@@ -10451,6 +10514,9 @@ main/twins/t_801d08b4.cpp:
 
 main/twins/t_801d17d8.cpp:
 	.text       start:0x801D17D8 end:0x801D17F8
+
+main/twins/t_801d1d28.cpp:
+	.text       start:0x801D1D28 end:0x801D1D78
 
 main/twins/t_801d1d78.cpp:
 	.text       start:0x801D1D78 end:0x801D1D80
@@ -10479,6 +10545,9 @@ main/twins/t_801da08c.cpp:
 main/twins/t_801da790.cpp:
 	.text       start:0x801DA790 end:0x801DA798
 
+main/twins/t_801da798.cpp:
+	.text       start:0x801DA798 end:0x801DA838
+
 main/twins/t_801da838.cpp:
 	.text       start:0x801DA838 end:0x801DA860
 
@@ -10487,6 +10556,9 @@ main/twins/t_801da970.cpp:
 
 main/twins/t_801daa44.cpp:
 	.text       start:0x801DAA44 end:0x801DAA4C
+
+main/twins/t_801dab08.cpp:
+	.text       start:0x801DAB08 end:0x801DAB58
 
 main/twins/t_801dab58.cpp:
 	.text       start:0x801DAB58 end:0x801DAB88
