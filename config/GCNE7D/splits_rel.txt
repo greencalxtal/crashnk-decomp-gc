@@ -7500,7 +7500,7 @@ auto/tu_1dce6c.cpp:
 rel/rel_1dcfe8.cpp:
 	.text       start:0x001DCFE8 end:0x001DD040
 
-auto/tu_1dd040.cpp:
+rel/rel_1dd040.cpp:
 	.text       start:0x001DD040 end:0x001DD080
 
 rel/rel_1dd080.cpp:
