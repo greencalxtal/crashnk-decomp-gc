@@ -361,6 +361,13 @@ def write_sources(out=SOURCES):
         if not path.is_file() or path.read_text() != text:
             path.write_text(text)
         names.append(name)
+    # The manifest is the only source of truth: the port build globs this
+    # directory, so a stale unit from an older manifest would be compiled too
+    # (duplicate definitions when a hand-written unit took the range over).
+    wanted = {Path(n).name for n in names}
+    for stale in sorted(Path(out).rglob("*.cpp")):
+        if stale.name not in wanted:
+            stale.unlink()
     return names
 
 
