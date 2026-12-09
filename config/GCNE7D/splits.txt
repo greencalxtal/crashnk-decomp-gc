@@ -1760,6 +1760,9 @@ ig/igMeta_8005412C.cpp:
 ig/igMeta_800545FC.cpp:
 	.text       start:0x800545FC end:0x8005463C
 
+ig/igA_5463c.cpp:
+	.text       start:0x8005463C end:0x80054760
+
 ig/igMeta_80054760.cpp:
 	.text       start:0x80054760 end:0x80054788
 
@@ -1907,6 +1910,9 @@ ig/igMeta_800575A0.cpp:
 ig/igMeta_800575B0.cpp:
 	.text       start:0x800575B0 end:0x80057600
 
+ig/igA_57600.cpp:
+	.text       start:0x80057600 end:0x80057644
+
 ig/igMeta_800577A8.cpp:
 	.text       start:0x800577A8 end:0x800577D0
 
@@ -1947,6 +1953,9 @@ ig/igNonRefCountedObjectList.cpp:
 
 ig/igMeta_8005894C.cpp:
 	.text       start:0x8005894C end:0x8005895C
+
+ig/igA_5895c.cpp:
+	.text       start:0x8005895C end:0x800589A4
 
 ig/igMeta_80058A2C.cpp:
 	.text       start:0x80058A2C end:0x80058A44
