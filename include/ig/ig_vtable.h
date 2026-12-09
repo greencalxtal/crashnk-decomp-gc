@@ -154,4 +154,73 @@ public:
     virtual void* v0x104();
 };
 
+/* Two-argument variant. */
+class igObjectVt2 {
+public:
+    virtual void* v0x008(void* a, void* b);
+    virtual void* v0x00C(void* a, void* b);
+    virtual void* v0x010(void* a, void* b);
+    virtual void* v0x014(void* a, void* b);
+    virtual void* v0x018(void* a, void* b);
+    virtual void* v0x01C(void* a, void* b);
+    virtual void* v0x020(void* a, void* b);
+    virtual void* v0x024(void* a, void* b);
+    virtual void* v0x028(void* a, void* b);
+    virtual void* v0x02C(void* a, void* b);
+    virtual void* v0x030(void* a, void* b);
+    virtual void* v0x034(void* a, void* b);
+    virtual void* v0x038(void* a, void* b);
+    virtual void* v0x03C(void* a, void* b);
+    virtual void* v0x040(void* a, void* b);
+    virtual void* v0x044(void* a, void* b);
+    virtual void* v0x048(void* a, void* b);
+    virtual void* v0x04C(void* a, void* b);
+    virtual void* v0x050(void* a, void* b);
+    virtual void* v0x054(void* a, void* b);
+    virtual void* v0x058(void* a, void* b);
+    virtual void* v0x05C(void* a, void* b);
+    virtual void* v0x060(void* a, void* b);
+    virtual void* v0x064(void* a, void* b);
+    virtual void* v0x068(void* a, void* b);
+    virtual void* v0x06C(void* a, void* b);
+    virtual void* v0x070(void* a, void* b);
+    virtual void* v0x074(void* a, void* b);
+    virtual void* v0x078(void* a, void* b);
+    virtual void* v0x07C(void* a, void* b);
+    virtual void* v0x080(void* a, void* b);
+    virtual void* v0x084(void* a, void* b);
+    virtual void* v0x088(void* a, void* b);
+    virtual void* v0x08C(void* a, void* b);
+    virtual void* v0x090(void* a, void* b);
+    virtual void* v0x094(void* a, void* b);
+    virtual void* v0x098(void* a, void* b);
+    virtual void* v0x09C(void* a, void* b);
+    virtual void* v0x0A0(void* a, void* b);
+    virtual void* v0x0A4(void* a, void* b);
+    virtual void* v0x0A8(void* a, void* b);
+    virtual void* v0x0AC(void* a, void* b);
+    virtual void* v0x0B0(void* a, void* b);
+    virtual void* v0x0B4(void* a, void* b);
+    virtual void* v0x0B8(void* a, void* b);
+    virtual void* v0x0BC(void* a, void* b);
+    virtual void* v0x0C0(void* a, void* b);
+    virtual void* v0x0C4(void* a, void* b);
+    virtual void* v0x0C8(void* a, void* b);
+    virtual void* v0x0CC(void* a, void* b);
+    virtual void* v0x0D0(void* a, void* b);
+    virtual void* v0x0D4(void* a, void* b);
+    virtual void* v0x0D8(void* a, void* b);
+    virtual void* v0x0DC(void* a, void* b);
+    virtual void* v0x0E0(void* a, void* b);
+    virtual void* v0x0E4(void* a, void* b);
+    virtual void* v0x0E8(void* a, void* b);
+    virtual void* v0x0EC(void* a, void* b);
+    virtual void* v0x0F0(void* a, void* b);
+    virtual void* v0x0F4(void* a, void* b);
+    virtual void* v0x0F8(void* a, void* b);
+    virtual void* v0x0FC(void* a, void* b);
+    virtual void* v0x100(void* a, void* b);
+    virtual void* v0x104(void* a, void* b);
+};
+
 #endif /* IG_VTABLE_H */

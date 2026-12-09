@@ -53,3 +53,6 @@ before its definition, GC/2.7 emits it at the end of the object instead of in
 source order, so the object's function order differs from retail even though
 each function matches. `-inline auto,deferred` was tried and reverses the whole
 object (it changes the code as well), so it is not the retail setting.
+| `ig/igMeta_80052CA4.cpp` | `fn_80052CA4` | 140 | 57.0 | field initialiser with the same calls and table offsets; GC/2.7 rematerialises the table base (`lis`/`addi`) instead of holding it in a callee-saved register across the calls, so the prologue saves two registers instead of three (0x94 vs 0x8C) |
+| `ig/igMeta_800607E0.cpp` | `fn_800607E0` | 140 | 57.0 | same shape as `fn_80052CA4` with another class table; same rematerialised base |
+| `ig/igMeta_8005B1E8.cpp` | `fn_8005B1E8` | 148 | 88.9 | same two vtable slots and the same `fn_80059848` call; the `lbz` of the flag and the argument copy are scheduled in the other order and one `add` takes its operands swapped |
