@@ -213,8 +213,7 @@ extern "C" void fn_80059028(void* object);
 
 /* [GC] Meta object helpers used by the field setup of a class: look a field
  * up by name (fn_80056688), turn a field into an editable one (fn_8005A4DC)
- * and put it back at an index of the class field list (fn_800565F4). */
-struct igMetaField {
+ * and put it back at an index of the class field list (fn_800565F4). */struct igMetaField {
     igU8 _00[0x1C];
     void* _1C;
     igU8 _20[0x18];
@@ -260,6 +259,33 @@ extern "C" void fn_800565F4(igMetaObject* meta, igS32 index, igMetaField* field)
         f->_38 = 0;                                                     \
         f->_1C = SETTER;                                                \
         fn_800565F4(meta, index, f);                                    \
+    }
+
+/* [GC] Lazy singleton: the first call creates the object through the pool of
+ * its class, registers it with the engine class table, sets its class index
+ * (short at +0x12) and finishes the construction. The DOL holds 44 copies
+ * with different class symbols. */
+struct igSingletonObject {
+    igU8 _00[0x12];
+    igU16 _12;
+};
+extern "C" void* lbl_802335F0; /* engine class table, count at +0xC */
+extern "C" void* fn_8004E1C0();
+extern "C" void fn_80046340(void* table, void* object);
+extern "C" void fn_80054E54(void* object);
+
+#define IG_SINGLETON(NAME, OBJECT, META)                                \
+    extern "C" igMetaObject* META;                                     \
+    extern "C" void* OBJECT;                                           \
+    extern "C" void NAME() {                                           \
+        if (OBJECT == 0) {                                            \
+            if ((OBJECT = fn_800561D8(META, fn_8004E1C0())) != 0) {    \
+                fn_80046340(lbl_802335F0, OBJECT);                     \
+                ((igSingletonObject*)OBJECT)->_12 =                   \
+                    (igU16)(*(igS32*)((char*)lbl_802335F0 + 0xC) - 1); \
+                fn_80054E54(OBJECT);                                  \
+            }                                                         \
+        }                                                             \
     }
 
 #endif /* IG_TWINS_H */
