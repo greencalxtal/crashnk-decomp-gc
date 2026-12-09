@@ -38,6 +38,12 @@ runtime/Runtime/Gecko_ExceptionPPC.cp:
 	.text       start:0x80009484 end:0x800094EC
 	.bss        start:0x8022E6C0 end:0x8022E6CC
 
+ig/igArenaMemoryPool_b.cpp:
+	.text       start:0x800194D0 end:0x80019768
+
+ig/igArenaMemoryPool_c.cpp:
+	.text       start:0x800199AC end:0x80019E8C
+
 ig/igArenaMemoryPool.cpp:
 	.text       start:0x8001B128 end:0x8001B280
 

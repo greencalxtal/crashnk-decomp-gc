@@ -329,9 +329,12 @@ cflags_rel = [
 ]
 
 # Alchemy engine (DOL): the DOL base flags without small data (no engine code
-# uses r13). Confirmed by ig/igArenaMemoryPool.cpp.
+# uses r13). `-O4` instead of `-O4,p`: with ,p mwcc saves three callee
+# registers with plain `stw`, retail uses `_savegpr_29` (ig/igArenaMemoryPool_c.cpp).
+# mwcc takes the first -O flag, so the base one is removed here.
 cflags_engine = [
-    *cflags_base,
+    *[flag for flag in cflags_base if flag != "-O4,p"],
+    "-O4",
     "-sdata 0",
     "-sdata2 0",
     "-Iinclude",
@@ -488,6 +491,8 @@ config.libs = [
         "mw_version": "GC/2.7",
         "cflags": cflags_engine,
         "objects": [
+            Object(Matching, "ig/igArenaMemoryPool_b.cpp"),
+            Object(Matching, "ig/igArenaMemoryPool_c.cpp"),
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
         ],
     },
