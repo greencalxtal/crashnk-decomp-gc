@@ -32,6 +32,7 @@ ninja build/GCNE7D/src/<unit>.o
 ninja build/GCNE7D/src/<unit>.ctx
 python3 tools/ai_lookup_unit.py <unit>
 python3 tools/ai_context.py <symbol>
+python3 tools/draft_unit.py <unit>   # m2c drafts, docs/PIPELINE.md
 ```
 
 ## Generated files (do not hand-edit)

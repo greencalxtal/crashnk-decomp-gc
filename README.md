@@ -52,4 +52,4 @@ ninja progress
 
 Toolchain (`dtk`, `mwcc`/CodeWarrior, binutils, wibo, objdiff-cli) is installed
 under `build/tools/` and `build/compilers/` (gitignored) by
-`tools/download_tool.py`.
+`scripts/fetch_tools.sh`, together with `m2c` and `decomp-permuter`.

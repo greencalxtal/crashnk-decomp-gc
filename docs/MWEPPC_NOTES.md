@@ -339,6 +339,8 @@ each version and diff the `.text` (see the header comment in that file).
 
 ## 5. decomp-permuter: setup status
 
+Now installed by `scripts/fetch_tools.sh` (`build/tools/decomp-permuter`, run
+with `build/tools/venv/bin/python`). The setup of the original round:
 Installed in `/tmp/opencode/permuter` (clone of
 `simonlindholm/decomp-permuter`) and driven with the retail compilers:
 `python3 -m venv /tmp/opencode/permvenv && permvenv/bin/pip install toml`

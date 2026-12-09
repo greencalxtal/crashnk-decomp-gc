@@ -76,29 +76,25 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. **W0.1** Install `m2c` and `decomp-permuter` under `build/tools`; script
-   `tools/draft_unit.py <unit>` that writes an m2c first draft for every
-   function of a unit, with the context from `decompctx.py`.
-   Done when: one REL unit gets drafts for all its functions in one command.
-2. **W0.2** Carve the whole REL into translation units automatically
+1. **W0.2** Carve the whole REL into translation units automatically
    (per-TU `.ctors` initializers, vtables, `.rodata` / `.bss` ownership;
    `docs/GAME_FIRST_UNITS.md` section 8). Write the result to
    `splits_rel.txt` as auto units and a subsystem map (`docs/SUBSYSTEMS.md`:
    range, size, evidence for the name).
    Done when: every REL `.text` byte belongs to a carved unit and `ninja` is green.
-3. **W0.3** Non-matching build mode: `configure.py --non-matching` links
+2. **W0.3** Non-matching build mode: `configure.py --non-matching` links
    equivalent objects; `docs/EQUIVALENT.md` exists; `ninja progress` also
    reports "functionally decompiled" = matched + equivalent.
    Done when: one equivalent function links in that mode.
-4. **W0.4** Compiler spike for the REL (one session): the deferred rows
+3. **W0.4** Compiler spike for the REL (one session): the deferred rows
    (section 4.4) with every GC compiler in `build/compilers/GC` and flag
    variants, and the source-shape hypothesis (direct global access folds
    `lis`+load; address taken or reused keeps `lis; addi`).
    Done when: the rows match or the result is recorded and they go equivalent.
-5. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
+4. **W1** First parallel wave: 4 workers, Alchemy engine core (`igMemory*`,
    `igObject*`, `igMeta*`, engine math) and the two largest REL subsystems
    from `docs/SUBSYSTEMS.md`. Measure the pace (section 4.3).
-6. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+5. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -179,7 +175,7 @@ By port value, not by address:
 
 ### 4.2 Per-function loop (worker)
 
-1. `tools/draft_unit.py` -> m2c draft with context.
+1. `tools/draft_unit.py <unit>` -> m2c draft with context (`docs/PIPELINE.md`).
 2. Clean the draft into plausible source (types, inline accessors, loops).
 3. Compile and score with objdiff; iterate on code shape (tips in 4.4).
 4. Only register-allocation diffs left -> `decomp-permuter`, time-boxed.

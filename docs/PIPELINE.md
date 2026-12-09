@@ -40,6 +40,33 @@ python3 scripts/verify_units.py --only rel
 
 Verdicts are written to `build/f2/unit_verdicts.json` (`MATCH` = empty list).
 
+## `tools/draft_unit.py`
+
+m2c first draft of every function of a unit (auto or adopted, DOL or REL).
+Run `ninja` first; the tools come from `scripts/fetch_tools.sh`.
+
+```sh
+python3 tools/draft_unit.py rel_a6348
+python3 tools/draft_unit.py auto_00_0013B304_text --context include/ig/ig_types.h
+python3 tools/draft_unit.py rel_a6348 -- -f fn_1_A63A4   # extra m2c arguments
+```
+
+Output: `build/GCNE7D/draft/<unit>.c` and `<unit>.ctx.c`. Drafts are derived
+from the game code: copy what you clean up into `src/`, never commit the draft.
+
+- The context is the unit's source plus every `--context` file, expanded by
+  `decompctx.py` and reduced to C (m2c cannot parse C++). Classes become
+  structs, virtual methods one `vtable` pointer; dropped declarations are
+  listed at the top of the `.ctx.c`.
+- `.rodata` / `.data` objects owned by other units are passed to m2c, so
+  constants and switch jump tables resolve.
+- The draft is a reading aid, not compilable source.
+
+decomp-permuter: `build/tools/venv/bin/python
+build/tools/decomp-permuter/permuter.py <dir>`, with `build/tools/binutils` on
+`PATH` and `<dir>` written by `tools/perm_setup.py`. Its parser is C only
+(workaround: `docs/GAME_FIRST_UNITS.md`).
+
 ## `scripts/adopt_unit.py`
 
 Validate one candidate unit and print its full integration recipe.
