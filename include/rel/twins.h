@@ -39,6 +39,11 @@ struct TwinOwned {
     TwinAllocator* allocator;   // 0x00
 };
 
+// TwinOwned plus a vtable at +4 (the base without virtuals comes first)
+struct TwinOwnedAction : TwinOwned {
+    virtual void destruct(short flags);     // vtable +0x08
+};
+
 struct TwinHolder30 {
     u8 pad0[0x30];
     void* member;               // 0x30
@@ -54,6 +59,21 @@ struct TwinList {
     void* allocator;            // 0x00
     s32 count;                  // 0x04
     void* items;                // 0x08
+};
+
+// Reference-counted object (count in the low 23 bits at +4) and an array of
+// such pointers with a vtable at +0x10 (the 45 copies in tu_1b1a94).
+struct TwinRefObj {
+    u32 vtable;     // 0x00
+    u32 refs;       // 0x04
+};
+
+struct TwinRefArray {
+    s32 count;          // 0x00
+    s32 f4;             // 0x04
+    s32 f8;             // 0x08
+    TwinRefObj** items; // 0x0C
+    void* vtable;       // 0x10
 };
 
 #endif

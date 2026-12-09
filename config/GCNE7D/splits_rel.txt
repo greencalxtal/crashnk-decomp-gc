@@ -115,7 +115,16 @@ rel/twins/t_00a954.cpp:
 	.text       start:0x0000A954 end:0x0000A99C
 
 auto/tu_00a99c.cpp:
-	.text       start:0x0000A99C end:0x0000C120
+	.text       start:0x0000A99C end:0x0000C018
+
+rel/boot_c018.cpp:
+	.text       start:0x0000C018 end:0x0000C084
+
+rel/boot_c084.cpp:
+	.text       start:0x0000C084 end:0x0000C0D8
+
+auto/tu_00c0d8.cpp:
+	.text       start:0x0000C0D8 end:0x0000C120
 
 rel/twins/t_00c120.cpp:
 	.text       start:0x0000C120 end:0x0000C150
@@ -3199,14 +3208,44 @@ auto/tu_1870c4.cpp:
 	.text       start:0x001870C4 end:0x001985F0
 	.ctors      start:0x000005A8 end:0x000005AC
 
-auto/tu_1985f0.cpp:
+rel/gui_1985f0.cpp:
 	.text       start:0x001985F0 end:0x00198814
 
 rel/twins/t_198814.cpp:
 	.text       start:0x00198814 end:0x00198818
 
-auto/tu_198818.cpp:
-	.text       start:0x00198818 end:0x001A01A8
+rel/gui_aspect_198818.cpp:
+	.text       start:0x00198818 end:0x0019889C
+
+rel/gui_aspect_19889c.cpp:
+	.text       start:0x0019889C end:0x001988EC
+
+auto/tu_1988ec.cpp:
+	.text       start:0x001988EC end:0x001989C0
+
+rel/gui_aspect_1989c0.cpp:
+	.text       start:0x001989C0 end:0x001989E8
+
+auto/tu_1989e8.cpp:
+	.text       start:0x001989E8 end:0x00198B3C
+
+rel/gui_aspect_198b3c.cpp:
+	.text       start:0x00198B3C end:0x00198BA0
+
+rel/gui_aspect_198ba0.cpp:
+	.text       start:0x00198BA0 end:0x00198C6C
+
+rel/gui_aspect_198c6c.cpp:
+	.text       start:0x00198C6C end:0x00198CAC
+
+auto/tu_198cac.cpp:
+	.text       start:0x00198CAC end:0x00198E6C
+
+rel/gui_aspect_198e6c.cpp:
+	.text       start:0x00198E6C end:0x00198F08
+
+auto/tu_198f08.cpp:
+	.text       start:0x00198F08 end:0x001A01A8
 
 rel/twins/t_1a01a8.cpp:
 	.text       start:0x001A01A8 end:0x001A01B0
@@ -3252,7 +3291,13 @@ rel/twins/t_1a456c.cpp:
 	.text       start:0x001A456C end:0x001A4574
 
 auto/tu_1a4574.cpp:
-	.text       start:0x001A4574 end:0x001AF858
+	.text       start:0x001A4574 end:0x001AB294
+
+rel/ui_1ab294.cpp:
+	.text       start:0x001AB294 end:0x001AB3F0
+
+auto/tu_1ab3f0.cpp:
+	.text       start:0x001AB3F0 end:0x001AF858
 	.ctors      start:0x000005BC end:0x000005C0
 
 auto/tu_1af858.cpp:
@@ -3264,7 +3309,16 @@ auto/tu_1b03b0.cpp:
 	.ctors      start:0x000005C4 end:0x000005C8
 
 auto/tu_1b1a94.cpp:
-	.text       start:0x001B1A94 end:0x001B8F28
+	.text       start:0x001B1A94 end:0x001B21D0
+
+rel/ui_1b21d0.cpp:
+	.text       start:0x001B21D0 end:0x001B228C
+
+rel/ui_1b228c.cpp:
+	.text       start:0x001B228C end:0x001B2418
+
+auto/tu_1b2418.cpp:
+	.text       start:0x001B2418 end:0x001B8F28
 	.ctors      start:0x000005C8 end:0x000005CC
 
 auto/tu_1b8f28.cpp:
