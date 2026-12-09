@@ -1634,6 +1634,9 @@ ig/igMeta_800519B0.cpp:
 ig/igMeta_80052560.cpp:
 	.text       start:0x80052560 end:0x8005256C
 
+ig/igA_5256c.cpp:
+	.text       start:0x8005256C end:0x800525D4
+
 ig/igMeta_800525D4.cpp:
 	.text       start:0x800525D4 end:0x80052610
 
@@ -1651,6 +1654,9 @@ ig/igMemoryPool_52764.cpp:
 
 ig/igMeta_800528DC.cpp:
 	.text       start:0x800528DC end:0x800528E8
+
+ig/igA_528e8.cpp:
+	.text       start:0x800528E8 end:0x800529C4
 
 ig/igMeta_800529C4.cpp:
 	.text       start:0x800529C4 end:0x800529D4
