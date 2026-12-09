@@ -44,6 +44,12 @@ struct TwinHolder30 {
     void* member;               // 0x30
 };
 
+// singleton object whose state word (+0x24) has bit 2 set once initialised
+struct TwinSingleton {
+    u8 pad0[0x24];
+    u32 state;                  // 0x24
+};
+
 struct TwinList {
     void* allocator;            // 0x00
     s32 count;                  // 0x04
