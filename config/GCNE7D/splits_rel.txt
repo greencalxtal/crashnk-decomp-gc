@@ -3409,7 +3409,13 @@ rel/rel_1d4aec.cpp:
 	.bss        start:0x00053060 end:0x000530EC
 
 auto/tu_1d634c.cpp:
-	.text       start:0x001D634C end:0x001DAC08
+	.text       start:0x001D634C end:0x001D7AA8
+
+rel/rel_1d7aa8.cpp:
+	.text       start:0x001D7AA8 end:0x001D7BBC
+
+auto/tu_1d7bbc.cpp:
+	.text       start:0x001D7BBC end:0x001DAC08
 	.ctors      start:0x00000610 end:0x00000614
 
 auto/tu_1dac08.cpp:
