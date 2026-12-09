@@ -115,7 +115,16 @@ rel/twins/t_00a954.cpp:
 	.text       start:0x0000A954 end:0x0000A99C
 
 auto/tu_00a99c.cpp:
-	.text       start:0x0000A99C end:0x0000C120
+	.text       start:0x0000A99C end:0x0000C018
+
+rel/boot_c018.cpp:
+	.text       start:0x0000C018 end:0x0000C084
+
+rel/boot_c084.cpp:
+	.text       start:0x0000C084 end:0x0000C0D8
+
+auto/tu_00c0d8.cpp:
+	.text       start:0x0000C0D8 end:0x0000C120
 
 rel/twins/t_00c120.cpp:
 	.text       start:0x0000C120 end:0x0000C150

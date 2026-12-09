@@ -39,6 +39,11 @@ struct TwinOwned {
     TwinAllocator* allocator;   // 0x00
 };
 
+// TwinOwned plus a vtable at +4 (the base without virtuals comes first)
+struct TwinOwnedAction : TwinOwned {
+    virtual void destruct(short flags);     // vtable +0x08
+};
+
 struct TwinHolder30 {
     u8 pad0[0x30];
     void* member;               // 0x30
