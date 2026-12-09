@@ -42,6 +42,7 @@ struct Stage {
 };
 
 static int g_failed_check;
+static size_t g_stage_traps; // stubs hit before the running stage began
 
 static void expect(bool ok, const char *msg)
 {
@@ -49,6 +50,14 @@ static void expect(bool ok, const char *msg)
         fprintf(stderr, "port: SELF-CHECK FAILED: %s\n", msg);
         g_failed_check = 1;
     }
+}
+
+// A result check that is skipped when the stage already hit a stub (survey
+// mode: a stub returns 0, which says nothing about the real function).
+static void expect_result(bool ok, const char *msg)
+{
+    if (port_trap_count() == g_stage_traps)
+        expect(ok, msg);
 }
 
 // 1. The platform layer: layout assumptions and endian helpers of the prelude.
@@ -96,7 +105,7 @@ static void stage_meta_registry(void *)
 {
     void *meta = igArenaMemoryPool_getMetaObject();
     printf("      igArenaMemoryPool meta object = %p\n", meta);
-    expect(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
+    expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
 }
 
 // 4. igMemory pools: the pool base class meta object.
@@ -104,7 +113,7 @@ static void stage_memory_pool_meta(void *)
 {
     void *meta = igMemoryPool_getMetaObject();
     printf("      igMemoryPool meta object = %p\n", meta);
-    expect(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
+    expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
 }
 
 // 5. The REL boot step "initIGMemPools".
@@ -163,6 +172,7 @@ int main(int argc, char **argv)
         printf("[%zu/%zu] %s: %s\n", i + 1, n, s.name, s.what);
         fflush(stdout);
         size_t traps_before = port_trap_count();
+        g_stage_traps = traps_before;
         int failed_before = g_failed_check;
         int unwound = port_guard(s.run, nullptr);
         if (unwound) {
