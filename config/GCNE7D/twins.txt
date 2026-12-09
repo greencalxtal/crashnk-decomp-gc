@@ -161,6 +161,8 @@ main/twins/t_80032658
 	forward_call fn_800326A0 s1=fn_8003234C
 	get_global fn_800326C0 s1=lbl_80232C98
 	empty fn_800326D0
+main/twins/t_800326dc
+	leaf_800326dc fn_800326DC
 main/twins/t_80036cdc
 	call_ret_arg fn_80036CDC s1=fn_80036E8C
 main/twins/t_80037090
@@ -193,6 +195,8 @@ main/twins/t_80038f04
 	register_metaobject fn_80038F04 s1=igExternalInfoEntry_getMetaObject s2=fn_80057158
 main/twins/t_80039048
 	getmeta fn_80039048 s1=lbl_80232F80 s2=fn_80038F04
+main/twins/t_80039354
+	leaf_80039354 fn_80039354
 main/twins/t_80039840
 	get_global fn_80039840 s1=lbl_80232F98
 main/twins/t_80039850
@@ -327,6 +331,10 @@ main/twins/t_8003d054
 	get_global fn_8003D054 s1=lbl_80233400
 	get_global fn_8003D064 s1=lbl_80233400
 	get_global fn_8003D074 s1=lbl_80233D00
+main/twins/t_8003d0b4
+	leaf_8003d0b4 fn_8003D0B4
+main/twins/t_8003d0ec
+	leaf_8003d0ec fn_8003D0EC
 main/twins/t_8003d118
 	empty fn_8003D118
 main/twins/t_8003d3c8
@@ -350,6 +358,10 @@ main/twins/t_8003e3c4
 	get_result fn_8003E3C4 s1=lbl_802339DC
 main/twins/t_8003e8a0
 	get_global fn_8003E8A0 s1=lbl_80233088
+main/twins/t_8003e96c
+	leaf_8003e96c fn_8003E96C
+main/twins/t_8003ea94
+	leaf_800326dc fn_8003EA94
 main/twins/t_8003eb68
 	get_result fn_8003EB68 s1=lbl_802339DC
 	get_result fn_8003EB78 s1=lbl_802339DC
@@ -527,6 +539,8 @@ main/twins/t_80048730
 	getmeta fn_80048730 s1=lbl_80233400 s2=fn_800485F4
 main/twins/t_8004877c
 	get_global fn_8004877C s1=lbl_80233D00
+main/twins/t_80048b18
+	leaf_800326dc fn_80048B18
 main/twins/t_8004a214
 	get_result fn_8004A214 s1=lbl_802339DC
 main/twins/t_8004ab20
@@ -674,6 +688,12 @@ main/twins/t_80066ce4
 	singleton fn_80066CE4 s1=lbl_802339EC s3=lbl_802339E8
 main/twins/t_80066e44
 	get_result fn_80066E44 s1=lbl_802339DC
+main/twins/t_80066e94
+	leaf_80066e94 fn_80066E94
+main/twins/t_80066ed8
+	leaf_8003d0b4 fn_80066ED8
+main/twins/t_80067ab0
+	leaf_8003e96c fn_80067AB0
 main/twins/t_80067b6c
 	get_global fn_80067B6C s1=lbl_802339F0
 main/twins/t_80067b84
@@ -688,6 +708,10 @@ main/twins/t_80067cac
 	register_metaobject fn_80067CAC s1=igStackMemoryPool_getMetaObject s2=fn_80057158
 main/twins/t_80067df8
 	getmeta fn_80067DF8 s1=lbl_802339F0 s2=fn_80067CAC
+main/twins/t_80068678
+	leaf_80066e94 fn_80068678
+main/twins/t_800687b0
+	leaf_8003e96c fn_800687B0
 main/twins/t_800687b8
 	get_global fn_800687B8 s1=lbl_80233A18
 main/twins/t_80068940
@@ -1052,6 +1076,8 @@ main/twins/t_80086b00
 	get_global fn_80086B00 s1=lbl_80239810
 main/twins/t_80086b10
 	call_with_flag fn_80086B10 s1=fn_800E41EC
+main/twins/t_80086b90
+	leaf_80086b90 fn_80086B90
 main/twins/t_80086b98
 	get_global fn_80086B98 s1=lbl_80239280
 main/twins/t_80086ba8
@@ -1202,6 +1228,8 @@ main/twins/t_80089ec8
 	get_global fn_80089ED8 s1=lbl_80239330
 main/twins/t_80089ee8
 	call_with_flag fn_80089EE8 s1=fn_800E40C8
+main/twins/t_80089f68
+	leaf_80086b90 fn_80089F68
 main/twins/t_80089f70
 	get_global fn_80089F70 s1=lbl_80239350
 main/twins/t_80089f80
@@ -1222,6 +1250,8 @@ main/twins/t_8008a580
 	getmeta fn_8008A580 s1=lbl_80239358 s2=fn_8008A43C
 main/twins/t_8008a6e0
 	call_with_flag fn_8008A6E0 s1=fn_800E42EC
+main/twins/t_8008a760
+	leaf_80086b90 fn_8008A760
 main/twins/t_8008a768
 	get_global fn_8008A768 s1=lbl_80239378
 main/twins/t_8008a778
@@ -1262,6 +1292,8 @@ main/twins/t_8008b5a4
 	register_metaobject fn_8008B618 s1=igCopyRenderDestinationAttr_getMetaObject s2=fn_80057158
 main/twins/t_8008b764
 	getmeta fn_8008B764 s1=lbl_802393A8 s2=fn_8008B618
+main/twins/t_8008ba1c
+	leaf_80086b90 fn_8008BA1C
 main/twins/t_8008ba70
 	get_global fn_8008BA70 s1=lbl_802393E0
 main/twins/t_8008ba80
@@ -1302,6 +1334,8 @@ main/twins/t_8008c644
 	auto_8003ed24 fn_8008C644 s1=fn_80088EC4 s2=fn_8008C59C s3=lbl_80239408 s4=igVisualAttribute_getMetaObject s5=fn_8008C7AC s6=fn_80086A54 s7=fn_8008C760 s8=lbl_802003F0
 main/twins/t_8008c760
 	getmeta fn_8008C760 s1=lbl_80239408 s2=fn_8008C61C
+main/twins/t_8008c89c
+	leaf_80086b90 fn_8008C89C
 main/twins/t_8008c8a4
 	call_with_flag fn_8008C8A4 s1=fn_800E46FC
 main/twins/t_8008c8d0
@@ -1318,6 +1352,8 @@ main/twins/t_8008cae4
 	getmeta fn_8008CAE4 s1=lbl_80239410 s2=fn_8008C9A0
 main/twins/t_8008cbbc
 	call_with_flag fn_8008CBBC s1=fn_800E4748
+main/twins/t_8008cc3c
+	leaf_80086b90 fn_8008CC3C
 main/twins/t_8008cc44
 	get_global fn_8008CC44 s1=lbl_80239418
 main/twins/t_8008cc54
@@ -1354,6 +1390,8 @@ main/twins/t_8008d5d4
 	get_global fn_8008D5D4 s1=lbl_802392B8
 main/twins/t_8008d6b0
 	call_with_flag fn_8008D6B0 s1=fn_800E4BA0
+main/twins/t_8008d70c
+	leaf_80086b90 fn_8008D70C
 main/twins/t_8008d714
 	get_global fn_8008D714 s1=lbl_80239438
 main/twins/t_8008d730
@@ -1375,6 +1413,8 @@ main/twins/t_8008dde0
 	getmeta fn_8008DDE0 s1=lbl_80239458 s2=fn_8008DC9C
 main/twins/t_8008df18
 	call_with_flag fn_8008DF18 s1=fn_800E47CC
+main/twins/t_8008df98
+	leaf_80086b90 fn_8008DF98
 main/twins/t_8008dfa0
 	get_global fn_8008DFA0 s1=lbl_80239470
 main/twins/t_8008dfb0
@@ -1480,6 +1520,8 @@ main/twins/t_80092438
 	get_global fn_80092448 s1=lbl_80239530
 main/twins/t_80092458
 	call_with_flag fn_80092458 s1=fn_800E17C0
+main/twins/t_800924d8
+	leaf_80086b90 fn_800924D8
 main/twins/t_800924e0
 	get_global fn_800924E0 s1=lbl_80239548
 main/twins/t_800924f0
@@ -1514,6 +1556,8 @@ main/twins/t_800933e8
 	empty fn_800933E8
 	empty fn_800933EC
 	get_global fn_800933F0 s1=lbl_80239578
+main/twins/t_80093400
+	leaf_80086b90 fn_80093400
 main/twins/t_80093408
 	create3_10 fn_80093408 s3=lbl_801FEB08 s4=lbl_801FE974 s5=lbl_80201D18
 main/twins/t_80093488
@@ -1547,8 +1591,12 @@ main/twins/t_80093e9c
 main/twins/t_80093ee8
 	get_global fn_80093EE8 s1=lbl_80239598
 	get_global fn_80093EF8 s1=lbl_80239590
+main/twins/t_80093f08
+	leaf_80039354 fn_80093F08
 main/twins/t_80093f10
 	get_global fn_80093F10 s1=lbl_80239990
+main/twins/t_80093f20
+	leaf_80093f20 fn_80093F20
 main/twins/t_80093f5c
 	call_with_flag fn_80093F5C s1=fn_800E4B08
 main/twins/t_80093fc8
@@ -1623,6 +1671,10 @@ main/twins/t_8009644c
 	field_store_c fn_8009644C
 main/twins/t_80096454
 	get_global fn_80096454 s1=lbl_80239648
+main/twins/t_80096464
+	leaf_8003d0b4 fn_80096464
+main/twins/t_800964a0
+	leaf_80039354 fn_800964A0
 main/twins/t_800964a8
 	register_fields fn_800964A8 s1=fn_80096568 s2=lbl_80239648 s3=fn_800561D8
 main/twins/t_800964e8
@@ -1633,6 +1685,8 @@ main/twins/t_800966ac
 	getmeta fn_800966AC s1=lbl_80239648 s2=fn_80096568
 main/twins/t_80096828
 	call_with_flag fn_80096828 s1=fn_800E4B18
+main/twins/t_800968a8
+	leaf_80086b90 fn_800968A8
 main/twins/t_800968b0
 	get_global fn_800968B0 s1=lbl_80239668
 main/twins/t_800968c0
@@ -1657,6 +1711,8 @@ main/twins/t_800976b4
 	virt_call_64_post fn_800976B4 s1=fn_80058A5C
 main/twins/t_8009777c
 	get_global fn_8009777C s1=lbl_80239688
+main/twins/t_8009778c
+	leaf_80039354 fn_8009778C
 main/twins/t_8009781c
 	create5_14 fn_8009781C s3=__vt__10igDataList s4=__vt__16igTList_801F1880 s5=__vt__12igObjectList s6=lbl_802031FC s7=lbl_802031A4
 main/twins/t_800978b4
@@ -1677,6 +1733,8 @@ main/twins/t_800980a8
 	virt_call_50_arg fn_800980A8
 main/twins/t_800980dc
 	empty fn_800980DC
+main/twins/t_80098200
+	leaf_80098200 fn_80098200
 main/twins/t_80098270
 	empty fn_80098270
 	get_global fn_80098274 s1=lbl_802396C8
@@ -1714,6 +1772,8 @@ main/twins/t_80098f88
 	getmeta fn_80098F88 s1=lbl_802396E8 s2=fn_80098E3C
 main/twins/t_80098fd4
 	get_global fn_80098FD4 s1=lbl_80239688
+main/twins/t_80099130
+	leaf_80098200 fn_80099130
 main/twins/t_80099260
 	get_global fn_80099260 s1=lbl_80239708
 main/twins/t_800992f4
@@ -1746,6 +1806,10 @@ main/twins/t_8009a4c4
 	register_metaobject fn_8009A4C4 s1=igTextureMatrixAttr_getMetaObject s2=fn_80057158
 main/twins/t_8009a608
 	getmeta fn_8009A608 s1=lbl_80239738 s2=fn_8009A4C4
+main/twins/t_8009a770
+	leaf_80098200 fn_8009A770
+main/twins/t_8009a868
+	leaf_80086b90 fn_8009A868
 main/twins/t_8009a870
 	virt_call_50_arg fn_8009A870
 main/twins/t_8009a8a4
@@ -1760,6 +1824,10 @@ main/twins/t_8009a99c
 	gmo_meta_any fn_8009A99C s1=fn_80088EC4 s2=fn_8009A8F4 s3=lbl_80239750 s4=igVisualAttribute_getMetaObject s5=fn_8009AB04 s6=fn_80086A54 s7=fn_8009AAB8 s8=lbl_80203DC0
 main/twins/t_8009aab8
 	getmeta fn_8009AAB8 s1=lbl_80239750 s2=fn_8009A974
+main/twins/t_8009ab94
+	leaf_80098200 fn_8009AB94
+main/twins/t_8009ac8c
+	leaf_80086b90 fn_8009AC8C
 main/twins/t_8009ac94
 	virt_call_50_arg fn_8009AC94
 main/twins/t_8009acc8
@@ -1774,6 +1842,8 @@ main/twins/t_8009adc0
 	gmo_meta_any igTextureStateAttr_getMetaObject s1=fn_80088EC4 s2=fn_8009AD18 s3=lbl_80239760 s4=igVisualAttribute_getMetaObject s5=fn_8009AF28 s6=fn_80086A54 s7=fn_8009AEDC s8=lbl_80203F00
 main/twins/t_8009aedc
 	getmeta fn_8009AEDC s1=lbl_80239760 s2=fn_8009AD98
+main/twins/t_8009aff8
+	leaf_80098200 fn_8009AFF8
 main/twins/t_8009b068
 	empty fn_8009B068
 main/twins/t_8009b06c
@@ -1832,6 +1902,8 @@ main/twins/t_8009ca80
 	getmeta fn_8009CA80 s1=lbl_802397C0 s2=fn_8009C934
 main/twins/t_8009cbfc
 	call_with_flag fn_8009CBFC s1=fn_800E4088
+main/twins/t_8009cc7c
+	leaf_80086b90 fn_8009CC7C
 main/twins/t_8009cc84
 	get_global fn_8009CC84 s1=lbl_802397E0
 main/twins/t_8009cc94
@@ -1920,12 +1992,18 @@ main/twins/t_8009f0d8
 	call_then_self fn_8009F0D8 s1=fn_80058A58 s2=fn_8009F090
 main/twins/t_8009f8f0
 	get_global fn_8009F8F0 s1=lbl_802398A8
+main/twins/t_8009f900
+	leaf_80093f20 fn_8009F900
 main/twins/t_8009f908
 	empty fn_8009F908
 main/twins/t_8009f90c
 	const2 fn_8009F90C
 main/twins/t_8009f914
 	empty fn_8009F914
+main/twins/t_8009f934
+	leaf_800326dc fn_8009F934
+main/twins/t_8009f944
+	leaf_8003e96c fn_8009F944
 main/twins/t_8009fb9c
 	get_global fn_8009FB9C s1=lbl_802398A0
 main/twins/t_8009fbac
@@ -1955,6 +2033,8 @@ main/twins/t_800a074c
 	return_one fn_800A0754
 main/twins/t_800a075c
 	empty fn_800A075C
+main/twins/t_800a0760
+	leaf_80066e94 fn_800A0760
 main/twins/t_800a0768
 	return_zero fn_800A0768
 main/twins/t_800a0784
@@ -2275,6 +2355,8 @@ main/twins/t_800a5e28
 	list_init fn_800A5E28 s1=lbl_802399C8 s2=lbl_8020729C s5=lbl_80239BEC s6=fn_800AF074 s7=lbl_802399CC
 main/twins/t_800a5f00
 	get_global fn_800A5F00 s1=lbl_802399C8
+main/twins/t_800a5f10
+	leaf_800a5f10 fn_800A5F10
 main/twins/t_800a5f4c
 	register_fields fn_800A5F4C s1=fn_800A600C s2=lbl_802399D0 s3=fn_800561D8
 main/twins/t_800a5f8c
@@ -2307,6 +2389,8 @@ main/twins/t_800a6510
 	list_init fn_800A6510 s1=lbl_802399D8 s2=lbl_80207424 s5=lbl_80239BEC s6=fn_800AF074 s7=lbl_802399DC
 main/twins/t_800a65e8
 	get_global fn_800A65E8 s1=lbl_802399D8
+main/twins/t_800a65f8
+	leaf_800a5f10 fn_800A65F8
 main/twins/t_800a66f8
 	empty fn_800A66F8
 main/twins/t_800a9014
@@ -2328,6 +2412,8 @@ main/twins/t_800a9404
 	singleton fn_800A9404 s1=lbl_80239A74 s3=lbl_80239A70
 main/twins/t_800a9634
 	virt_call_80 fn_800A9634
+main/twins/t_800a9660
+	leaf_800a5f10 fn_800A9660
 main/twins/t_800a9668
 	get_global fn_800A9668 s1=lbl_80239A80
 	get_global fn_800A9678 s1=lbl_80239A84
@@ -2389,6 +2475,8 @@ main/twins/t_800ad3ac
 	const8 fn_800AD3AC
 main/twins/t_800ad3b4
 	virt_call_80 fn_800AD3B4
+main/twins/t_800ad3e0
+	leaf_800a5f10 fn_800AD3E0
 main/twins/t_800ad3e8
 	get_global fn_800AD3E8 s1=lbl_80239AE8
 	get_global fn_800AD3F8 s1=lbl_80239AEC
@@ -2400,8 +2488,12 @@ main/twins/t_800ad650
 	getmeta fn_800AD650 s1=lbl_80239AE8 s2=fn_800AD50C
 main/twins/t_800ad69c
 	singleton fn_800AD69C s1=lbl_80239AEC s3=lbl_80239AE8
+main/twins/t_800adc58
+	leaf_80093f20 fn_800ADC58
 main/twins/t_800adc60
 	virt_call_80 fn_800ADC60
+main/twins/t_800adc8c
+	leaf_800a5f10 fn_800ADC8C
 main/twins/t_800adc94
 	get_global fn_800ADC94 s1=lbl_80239B50
 	get_global fn_800ADCA4 s1=lbl_80239B54
@@ -2430,8 +2522,12 @@ main/twins/t_800aeca0
 	get_global fn_800AECA0 s1=lbl_80239BE8
 main/twins/t_800aed3c
 	singleton fn_800AED3C s1=lbl_80239BDC s3=lbl_80239BD8
+main/twins/t_800aef14
+	leaf_800a5f10 fn_800AEF14
 main/twins/t_800aef1c
 	virt_call_80 fn_800AEF1C
+main/twins/t_800aef48
+	leaf_800a5f10 fn_800AEF48
 main/twins/t_800aef50
 	get_global fn_800AEF50 s1=lbl_80239BE8
 	get_global fn_800AEF60 s1=lbl_80239BEC
@@ -2750,6 +2846,8 @@ main/twins/t_800c000c
 	get_global fn_800C000C s1=lbl_8023AB90
 main/twins/t_800c0038
 	getmeta fn_800C0038 s1=lbl_8023AB90 s2=fn_800CD8A0
+main/twins/t_800c0084
+	leaf_80039354 fn_800C0084
 main/twins/t_800c1628
 	get_global fn_800C1628 s1=lbl_8023A670
 main/twins/t_800c177c
@@ -2767,6 +2865,8 @@ main/twins/t_800c1eb4
 	getmeta fn_800C1EB4 s1=lbl_8023A698 s2=fn_800C1D68
 main/twins/t_800c1f00
 	get_global fn_800C1F00 s1=lbl_8023AC60
+main/twins/t_800c209c
+	leaf_80039354 fn_800C209C
 main/twins/t_800c21d8
 	get_global fn_800C21D8 s1=lbl_8023A6D8
 main/twins/t_800c232c
@@ -2882,6 +2982,8 @@ main/twins/t_800c6134
 	getmeta fn_800C6134 s1=lbl_8023A9D8 s2=fn_800C5FF0
 main/twins/t_800c6180
 	singleton fn_800C6180 s1=lbl_8023A9DC s3=lbl_8023A9D8
+main/twins/t_800c6210
+	leaf_80093f20 fn_800C6210
 main/twins/t_800c6218
 	call_field34 fn_800C6218 s1=fn_800C623C
 main/twins/t_800c64fc
@@ -2899,6 +3001,8 @@ main/twins/t_800c6788
 	list_init fn_800C6788 s1=lbl_8023A9E8 s2=lbl_8020D310 s5=lbl_8023A9DC s6=fn_800C5FF0 s7=lbl_8023A9EC
 main/twins/t_800c6860
 	get_global fn_800C6860 s1=lbl_8023A9E8
+main/twins/t_800c6870
+	leaf_80093f20 fn_800C6870
 main/twins/t_800c69bc
 	register_metaobject fn_800C69BC s1=fn_800C69E4 s2=fn_80057158
 main/twins/t_800c69e4
@@ -3016,6 +3120,8 @@ main/twins/t_800cde5c
 	getmeta fn_800CDE5C s1=lbl_8023ABB0 s2=fn_800CDD20
 main/twins/t_800cdea8
 	store_hook fn_800CDEA8 s1=lbl_8023ABB0 s2=fn_800C18C8
+main/twins/t_800cf1bc
+	leaf_8003d0b4 fn_800CF1BC
 main/twins/t_800cf464
 	get_global fn_800CF464 s1=lbl_8023AC10
 main/twins/t_800d48c4
@@ -3032,6 +3138,8 @@ main/twins/t_800d4eb4
 	auto_80052b24 igParticleArray_getMetaObject s1=fn_800C7D3C s2=fn_800D4D00 s3=lbl_8023AC10 s4=fn_80058D54 s5=fn_800D5024 s6=fn_80010750 s7=lbl_802106D0 s8=fn_800D4FD8 s9=lbl_802106E8
 main/twins/t_800d4fd8
 	getmeta fn_800D4FD8 s1=lbl_8023AC10 s2=fn_800D4E8C
+main/twins/t_800d52cc
+	leaf_80039354 fn_800D52CC
 main/twins/t_800d6498
 	get_global fn_800D6498 s1=lbl_8023AC60
 main/twins/t_800d64a8
@@ -3091,6 +3199,8 @@ main/twins/t_800d9cf8
 	forward_call fn_800D9CF8 s1=fn_800D88E8
 main/twins/t_800da4e8
 	get_global fn_800DA4E8 s1=lbl_8023AD68
+main/twins/t_800da4f8
+	leaf_8003d0b4 fn_800DA4F8
 main/twins/t_800da500
 	empty fn_800DA500
 	empty fn_800DA504
@@ -3151,6 +3261,8 @@ main/twins/t_800de50c
 	getmeta fn_800DE50C s1=lbl_8023ADA8 s2=fn_800DE3D0
 main/twins/t_800df1c4
 	empty fn_800DF1C4
+main/twins/t_800df1d0
+	leaf_800326dc fn_800DF1D0
 main/twins/t_800df1e0
 	set_global fn_800DF1E0 s1=lbl_8023AFB0
 	set_global fn_800DF1EC s1=lbl_8023AFC0
@@ -3269,6 +3381,8 @@ main/twins/t_800ebf94
 	return_zero fn_800EBF94
 main/twins/t_800ebfc4
 	return_zero fn_800EBFC4
+main/twins/t_800ebfcc
+	leaf_80039354 fn_800EBFCC
 main/twins/t_800ebffc
 	empty fn_800EBFFC
 main/twins/t_800ec000
@@ -3659,6 +3773,14 @@ main/twins/t_80101d68
 	call_global fn_80101D68 s1=lbl_8023F7B8 s2=fn_80102090
 main/twins/t_80102050
 	pre_virt_call_70 fn_80102050 s1=fn_800FCF30
+main/twins/t_80103290
+	leaf_80103290 fn_80103290
+	leaf_80103290 fn_801032A0
+	leaf_80103290 fn_801032B0
+	leaf_80103290 fn_801032C0
+	leaf_80103290 fn_801032D0
+	leaf_80103290 fn_801032E0
+	leaf_80103290 fn_801032F0
 main/twins/t_801035fc
 	return_zero fn_801035FC
 	return_zero fn_80103604
@@ -3721,6 +3843,8 @@ main/twins/t_80106edc
 	register_metaobject fn_80106EDC s1=igCompiledGraph_getMetaObject s2=fn_80057158
 main/twins/t_80107028
 	getmeta fn_80107028 s1=lbl_8023F840 s2=fn_80106EDC
+main/twins/t_801079b0
+	leaf_8003d0b4 fn_801079B0
 main/twins/t_80108738
 	get_global fn_80108738 s1=lbl_8023F8A0
 main/twins/t_801087b4
@@ -3751,6 +3875,8 @@ main/twins/t_80109238
 main/twins/t_8010935c
 	getmeta fn_8010935C s1=lbl_8023F8D8 s2=fn_80109210
 	get_global fn_801093A8 s1=lbl_8023F8A0
+main/twins/t_80109478
+	leaf_8003d0ec fn_80109478
 main/twins/t_801095d8
 	register_metaobject fn_801095D8 s1=igCompressedTransformSequence1_5Data_getMetaObject s2=fn_80057158
 main/twins/t_80109724
@@ -4242,6 +4368,8 @@ main/twins/t_80127e54
 	getmeta fn_80127E54 s1=lbl_80241C00 s2=fn_80127D18
 main/twins/t_80128328
 	get_global fn_80128328 s1=lbl_80241C20
+main/twins/t_80128338
+	leaf_80066e94 fn_80128338
 main/twins/t_80128448
 	register_metaobject fn_80128448 s1=igSkeletonBoneInfo_getMetaObject s2=fn_80057158
 main/twins/t_8012858c
@@ -4954,6 +5082,8 @@ main/twins/t_80149374
 main/twins/t_80149498
 	getmeta fn_80149498 s1=lbl_80242710 s2=fn_8014934C
 	get_global fn_801494E4 s1=lbl_80242858
+main/twins/t_801496cc
+	leaf_8003d0b4 fn_801496CC
 main/twins/t_801496d4
 	get_global fn_801496D4 s1=lbl_80242730
 main/twins/t_80149898
@@ -5378,14 +5508,25 @@ main/twins/t_801960d0
 	empty fn_801960D0
 main/twins/t_8019921c
 	empty fn_8019921C
+main/twins/t_8019c5ac
+	leaf_8003e96c fn_8019C5AC
+main/twins/t_8019c5bc
+	leaf_80066e94 fn_8019C5BC
+	leaf_8003d0ec fn_8019C5C4
 main/twins/t_8019d7c8
 	forward_call fn_8019D7C8 s1=fn_801AC230
 	forward_call fn_8019D7E8 s1=fn_801AC2C0
+main/twins/t_801a163c
+	leaf_8003d0ec fn_801A163C
 main/twins/t_801a29c8
 	empty fn_801A29C8
 main/twins/t_801a2db0
 	empty fn_801A2DB0
 	empty fn_801A2DB4
+main/twins/t_801a5268
+	leaf_8003d0ec fn_801A5268
+main/twins/t_801a5348
+	leaf_8003d0b4 fn_801A5348
 main/twins/t_801a588c
 	forward_call fn_801A588C s1=fn_801AB860
 main/twins/t_801a5c8c
@@ -5425,6 +5566,8 @@ main/twins/t_801a942c
 	forward_call fn_801A944C s1=fn_801AA094
 main/twins/t_801aa6cc
 	register_metaobject fn_801AA6CC s1=lbl_801EAE28 s2=fn_801AB38C
+main/twins/t_801aa714
+	leaf_800326dc fn_801AA714
 main/twins/t_801ab050
 	register_metaobject fn_801AB050 s1=lbl_801EAE78 s2=fn_801AB38C
 main/twins/t_801ab38c
@@ -5438,6 +5581,8 @@ main/twins/t_801acdf4
 main/twins/t_801ae5c4
 	forward_call fn_801AE5C4 s1=fn_801AEA34
 	forward_call fn_801AE5E4 s1=fn_801ACD90
+main/twins/t_801ae634
+	leaf_801ae634 fn_801AE634
 main/twins/t_801af43c
 	get_global fn_801AF43C s1=lbl_80278FE4
 main/twins/t_801af8f8
@@ -5520,6 +5665,8 @@ main/twins/t_801d1d90
 	return_zero fn_801D1D98
 main/twins/t_801d547c
 	forward_call fn_801D547C s1=fn_801D516C
+main/twins/t_801d5c5c
+	leaf_801ae634 fn_801D5C5C
 main/twins/t_801d7e0c
 	forward_call fn_801D7E0C s1=fn_801D9A9C
 main/twins/t_801d931c
