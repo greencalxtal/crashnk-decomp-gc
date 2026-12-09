@@ -541,6 +541,10 @@ main/twins/t_8004877c
 	get_global fn_8004877C s1=lbl_80233D00
 main/twins/t_80048b18
 	leaf_800326dc fn_80048B18
+main/twins/t_80048b20
+	leaf_80048b20 fn_80048B20
+main/twins/t_80048b7c
+	leaf_80048b20 fn_80048B7C
 main/twins/t_8004a214
 	get_result fn_8004A214 s1=lbl_802339DC
 main/twins/t_8004ab20
@@ -3852,10 +3856,15 @@ main/twins/t_801087b4
 	return_zero fn_801087BC
 main/twins/t_801087c4
 	empty fn_801087C4
+main/twins/t_801087c8
+	leaf_801087c8 fn_801087C8
 main/twins/t_80108848
 	return_zero fn_80108848
 main/twins/t_80108850
 	empty fn_80108850
+main/twins/t_80108854
+	leaf_801087c8 fn_80108854
+	leaf_801087c8 fn_80108860
 main/twins/t_8010886c
 	empty fn_8010886C
 main/twins/t_801089ac
@@ -5600,6 +5609,8 @@ main/twins/t_801b1878
 main/twins/t_801b1bfc
 	empty fn_801B1BFC
 	empty fn_801B1C00
+main/twins/t_801b58e8
+	leaf_801b58e8 fn_801B58E8
 main/twins/t_801b5b34
 	empty fn_801B5B34
 main/twins/t_801b7d38
@@ -5635,6 +5646,8 @@ main/twins/t_801cfa78
 main/twins/t_801cfac4
 	forward_call fn_801CFAC4 s1=fn_801A5C8C
 	forward_call fn_801CFAE4 s1=fn_801A5CAC
+main/twins/t_801cfcd8
+	leaf_801b58e8 fn_801CFCD8
 main/twins/t_801cfeec
 	return_zero fn_801CFEEC
 main/twins/t_801cff9c
@@ -5669,6 +5682,8 @@ main/twins/t_801d5c5c
 	leaf_801ae634 fn_801D5C5C
 main/twins/t_801d7e0c
 	forward_call fn_801D7E0C s1=fn_801D9A9C
+main/twins/t_801d808c
+	leaf_801b58e8 fn_801D808C
 main/twins/t_801d931c
 	forward_call fn_801D931C s1=fn_801DE1CC
 main/twins/t_801da08c
