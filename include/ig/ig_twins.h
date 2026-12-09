@@ -36,6 +36,10 @@ extern "C" void fn_80059028(void* object);
     extern "C" igU32 SLOT;     \
     extern "C" igU32 NAME() { return SLOT; }
 
+/* [GC] `return constant;`: 8 bytes, e.g. element-size or flag getters. */
+#define IG_CONST(NAME, VALUE) \
+    extern "C" int NAME() { return VALUE; }
+
 /* Same, when SLOT is a class meta slot declared by another macro of the unit. */
 #define IG_GETTER_META(NAME, SLOT)  \
     extern "C" igMetaObject* SLOT;  \
@@ -119,6 +123,24 @@ extern "C" void fn_80059028(void* object);
         IG_META_RETURN(v, out)                                                       \
     }
 
+/* [GC] General getMetaObject: the five stack arguments of fn_80057240 are
+ * passed explicitly (0 or an expression); the caller declares any symbol it
+ * passes. Used for the combinations the two macros above do not cover. */
+#define IG_GMO_FULL(NAME, SLOT, PARENT, HOOK, GETMETA, STR, SIZE, ABS, A8, A9, A10, A11, A12) \
+    extern "C" igMetaObject* SLOT;                                                   \
+    extern "C" void PARENT(igMetaObject**);                                     \
+    extern "C" igU32 HOOK();                                                           \
+    extern "C" igMetaObject* GETMETA();                                              \
+    extern "C" char STR[];                                                           \
+    extern "C" void NAME(igMetaObject** out) {                                       \
+        igMetaObject* v[2];                                                          \
+        fn_80028178();                                                               \
+        fn_80057240(&v[0], ABS, &SLOT, PARENT, HOOK, GETMETA, STR, SIZE,             \
+                    (void*)(A8), (void*)(A9), (void*)(A10), (void*)(A11),            \
+                    (void*)(A12));                                                  \
+        IG_META_RETURN(v, out)                                                       \
+    }
+
 /* [GC] Instance creation of a class whose instances are `SIZE` bytes: allocate,
  * run the igObject constructor, then store the vtable of every class of the
  * inheritance chain, base first (the compiler keeps all of the stores).
@@ -154,6 +176,39 @@ extern "C" void fn_80059028(void* object);
             *(void**)obj = V3;                                     \
             *(void**)obj = V4;                                     \
             *(void**)obj = V5;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE1(NAME, SIZE, V1)                                 \
+    extern "C" char V1[];                                          \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE2(NAME, SIZE, V1, V2)                             \
+    extern "C" char V1[], V2[];                                    \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE4(NAME, SIZE, V1, V2, V3, V4)                     \
+    extern "C" char V1[], V2[], V3[], V4[];                        \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+            *(void**)obj = V3;                                     \
+            *(void**)obj = V4;                                     \
+    IG_CREATE_TAIL
+
+#define IG_CREATE6(NAME, SIZE, V1, V2, V3, V4, V5, V6)             \
+    extern "C" char V1[], V2[], V3[], V4[], V5[], V6[];            \
+    IG_CREATE_HEAD(NAME, SIZE)                                     \
+            *(void**)obj = V1;                                     \
+            *(void**)obj = V2;                                     \
+            *(void**)obj = V3;                                     \
+            *(void**)obj = V4;                                     \
+            *(void**)obj = V5;                                     \
+            *(void**)obj = V6;                                     \
     IG_CREATE_TAIL
 
 /* [GC] Meta object helpers used by the field setup of a class: look a field
