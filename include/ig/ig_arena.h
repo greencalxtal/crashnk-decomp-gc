@@ -38,15 +38,162 @@ IG_STATIC_ASSERT(sizeof(igArenaBlock) == 12, igarenablock_is_12_bytes);
 IG_STATIC_ASSERT(IG_OFFSETOF(igArenaBlock, w4) == 4, igarenablock_w4_at_4);
 
 #ifdef __cplusplus
-/* [GC] Partial layout: only the members read by getMemorySize. */
-class igArenaMemoryPool {
+#include "ig/ig_object.h"
+
+/* [GC] Memory pool lock object held by the pool at +0x10 (class unknown):
+ * the pool calls vtable +0x78 before a critical section and +0x70 after it.
+ * Both take the pool-side result by hidden pointer. */
+class igPoolLock : public igObject {
+public:
+    virtual void vf_050();
+    virtual void vf_054();
+    virtual void vf_058();
+    virtual void vf_05C();
+    virtual void vf_060();
+    virtual void vf_064();
+    virtual void vf_068();
+    virtual void vf_06C();
+    virtual igResult vf_070();          /* leave */
+    virtual void vf_074();
+    virtual igResult vf_078(igU8 wait); /* enter */
+};
+
+/* [GC] Arena pool state, 0x814 bytes at igArenaMemoryPool::_08 (a dlmalloc
+ * `malloc_state`: 95 bins of 20 bytes from +0x34 and the fields read by
+ * checkHeap/trim). Only the members used so far are named. */
+struct igArenaState {
+    igU32 _000;        /* bit 1 = "has fast chunks" flag family */
+    igU32 _004[0x1F8]; /* fast bins and regular bins */
+    igU32 _7E4;
+    igS32 _7E8;
+    igS32 _7EC;
+    igU32 _7F0;
+    igU32 _7F4;
+    igU32 _7F8;
+    igU32 _7FC;
+    igU32 _800;
+    igU32 _804;
+    igU32 _808;
+    igU32 _80C; /* lowest address seen */
+    igU32 _810; /* highest address seen */
+};
+
+IG_STATIC_ASSERT(sizeof(igArenaState) == 0x814, igarenastate_is_0x814_bytes);
+
+/* [GC] Alchemy memory pool backed by a dlmalloc-style arena allocator (retail
+ * sizeof == 0x90). The vtable has 94 slots (retail `__vt__igArenaMemoryPool`,
+ * not defined here); the ones this tree calls are declared below.
+ *
+ *   vf_0B4(size)               allocate
+ *   vf_0E4(ptr)                free  (= vf_160(ptr, -1, alignment))
+ *   vf_160(ptr, size, align)   the allocator core (fn_8001B618)
+ *
+ * Slots up to vf_050 are igObject's. */
+class igArenaMemoryPool : public igObject {
 public:
     igU32 getMemorySize(void* ptr) const;
 
-    igU8  _00[0x6C];
-    igS32 _6C; /* >= 1 enables the head sentinel check */
-    igU32 _70; /* bit 0 enables the debug-prefix path */
+    virtual void vf_050();
+    virtual void vf_054();
+    virtual void vf_058();
+    virtual void vf_05C();
+    virtual void vf_060();
+    virtual void vf_064();
+    virtual igU8 vf_068();
+    virtual void vf_06C();
+    virtual void vf_070();
+    virtual void vf_074();
+    virtual igU8 vf_078();
+    virtual igResult vf_07C(igU8 flag);
+    virtual void vf_080();
+    virtual void vf_084();
+    virtual void vf_088();
+    virtual void vf_08C();
+    virtual void vf_090();
+    virtual void vf_094();
+    virtual void vf_098();
+    virtual void vf_09C();
+    virtual void vf_0A0();
+    virtual void vf_0A4();
+    virtual void vf_0A8();
+    virtual void vf_0AC();
+    virtual void vf_0B0();
+    virtual void* vf_0B4(igU32 size); /* allocate */
+    virtual void vf_0B8();
+    virtual void vf_0BC();
+    virtual void vf_0C0();
+    virtual void vf_0C4();
+    virtual void vf_0C8();
+    virtual void vf_0CC();
+    virtual void vf_0D0();
+    virtual void vf_0D4();
+    virtual igResult vf_0D8(igU32 count, igU32* sizes, void** out, void* mem);
+    virtual void vf_0DC();
+    virtual void vf_0E0();
+    virtual void vf_0E4(void* ptr); /* free */
+    virtual void vf_0E8();
+    virtual void vf_0EC();
+    virtual void vf_0F0();
+    virtual void vf_0F4();
+    virtual void vf_0F8();
+    virtual void vf_0FC();
+    virtual void vf_100();
+    virtual void vf_104();
+    virtual void vf_108();
+    virtual void vf_10C();
+    virtual void vf_110();
+    virtual void vf_114();
+    virtual void vf_118();
+    virtual void vf_11C();
+    virtual void vf_120();
+    virtual void vf_124();
+    virtual void vf_128();
+    virtual void vf_12C();
+    virtual void vf_130();
+    virtual void vf_134();
+    virtual void vf_138();
+    virtual void vf_13C();
+    virtual void vf_140();
+    virtual void vf_144();
+    virtual void vf_148();
+    virtual void vf_14C();
+    virtual void vf_150();
+    virtual void vf_154();
+    virtual void vf_158();
+    virtual igResult vf_15C(igArenaMemoryPool* pool);
+    virtual void* vf_160(void* ptr, igU32 size, igU32 align); /* realloc */
+
+    igArenaState* _08;
+    igU8 _0C;                /* 1 = pool usable */
+    igPoolLock* _10;         /* may be null */
+    igS32 _14;
+    igU8 _18;
+    igU32 _1C;
+    igU64 _20;               /* byte counters (64 bit) */
+    igU64 _28;
+    igU64 _30;
+    igS32 _38;
+    igS32 _3C;
+    igS32 _40;
+    igU32 _44;
+    igU64 _48;
+    igU64 _50;               /* size limit, 0 = none */
+    igU32 _58;
+    igU16 _5C;               /* default alignment */
+    igU16 _5E;
+    igObject* _60;
+    igU32 _64;
+    igS32 _68;               /* debug level */
+    igS32 _6C;               /* >= 1 enables the head sentinel check */
+    igU32 _70;               /* bit 0 = debug prefix, bit 3 = lock */
+    igS32 _74;
+    igU64 _78;
+    igU64 _80;
+    igU32 _88;
+    igU32 _8C;
 };
+
+IG_STATIC_ASSERT(sizeof(igArenaMemoryPool) == 0x90, igarenamemorypool_is_0x90_bytes);
 #endif
 
 /* igMallocMemoryPool is a sibling allocator named by GCNE7D pool asserts

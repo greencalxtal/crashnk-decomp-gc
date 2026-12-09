@@ -3,6 +3,10 @@
 
 #include "stddef.h"
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void* memset(void* s, int c, size_t n);
 void* memcpy(void* dest, const void* src, size_t n);
 void* memmove(void* dest, const void* src, size_t n);
@@ -18,5 +22,9 @@ int strncmp(const char* s1, const char* s2, size_t n);
 char* strchr(const char* s, int c);
 char* strstr(const char* haystack, const char* needle);
 char* strlwr(char* s);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
