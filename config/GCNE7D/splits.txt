@@ -1996,6 +1996,9 @@ ig/igA_62e44.cpp:
 ig/igA_62f98.cpp:
 	.text       start:0x80062F98 end:0x80063050
 
+ig/igA_633c4.cpp:
+	.text       start:0x800633C4 end:0x800636A8
+
 ig/igA_636a8.cpp:
 	.text       start:0x800636A8 end:0x800636F4
 
