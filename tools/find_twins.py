@@ -382,6 +382,11 @@ def skeleton(name):
             depth += {"{": 1, "}": -1}.get(text[end], 0)
             end += 1
         body = text[m.start():end] + "\n"
+    else:
+        # a macro invocation names the function too (the engine shapes)
+        m = re.search(rf"^.*\b{re.escape(name)}\b.*$", text, re.M)
+        if m:
+            body = m[0].strip() + "\n"
     for number, symbol in enumerate(unique(symbols), 1):
         body = re.sub(rf"\b{re.escape(symbol)}\b", f"${{s{number}}}", body)
     body = re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
