@@ -11,7 +11,7 @@ Comparison is per section, word-masked where EITHER side has a relocation
 (same semantics as objdiff): a word with a reloc is only compared on its
 non-relocated bits.
 
-Prints MATCH / MISMATCH per unit with the first offending section and a
+Prints MATCH / MISMATCH / EQUIVALENT per unit with the first offending section and a
 byte-diff count, and writes the verdicts to build/f2/unit_verdicts.json.
 
 Usage: python3 scripts/verify_units.py [--only sdk|rel|msl|runtime]
@@ -122,11 +122,17 @@ def compare(base: Elf, target: Elf, sections):
         if a is None or b is None:
             bad.append((sect, f"missing in {'base' if a is None else 'target'}"))
             continue
+        # the retail carve may end in zero alignment padding that mwcc leaves out
+        pad = len(b) - len(a)
+        if sect != ".text" and 0 < pad < 8 and not any(b[len(a):]):
+            a += bytes(pad)
         if len(a) != len(b):
             bad.append((sect, f"size {len(a):#x} != {len(b):#x}"))
             continue
         ma, mb = masks_for(base, sect), masks_for(target, sect)
         ndiff = 0
+        if a[len(a) & ~3:] != b[len(b) & ~3:]:
+            ndiff += 1
         for i in range(len(a) // 4):
             m = ~(ma.get(i, 0) | mb.get(i, 0)) & 0xFFFFFFFF
             wa = struct.unpack_from(">I", a, i * 4)[0]
@@ -173,13 +179,21 @@ def carved_units():
     return units
 
 
+def equivalent_units():
+    """Units configure.py marks Equivalent(...): expected not to match."""
+    text = (ROOT / "configure.py").read_text()
+    return set(re.findall(r'^\s+Equivalent\("([^"]+)"', text, re.M))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["sdk", "rel", "msl", "runtime"])
     ap.add_argument("--json", type=Path, default=ROOT / "build/f2/unit_verdicts.json")
     args = ap.parse_args()
 
+    equivalent = equivalent_units()
     verdicts = {}
+    n_equivalent = 0
     for u in carved_units():
         name = u["name"]
         # carved but not reconstructed (tools/carve_rel.py): nothing to verify
@@ -200,12 +214,19 @@ def main():
             continue
         bad = compare(Elf(src), Elf(tgt), u["sections"] or [".text"])
         verdicts[name] = [f"{s}: {w}" for s, w in bad]
-        if bad:
+        if name in equivalent:
+            if bad:
+                n_equivalent += 1
+                del verdicts[name]
+                print(f"EQUIVALENT {name}")
+            else:
+                print(f"MATCH    {name} (marked Equivalent: make it Matching)")
+        elif bad:
             print(f"MISMATCH {name}: " + "; ".join(f"{s} {w}" for s, w in bad[:2]))
         else:
             print(f"MATCH    {name}")
     ok = sum(1 for v in verdicts.values() if not v)
-    print(f"\nmatched {ok} / {len(verdicts)}")
+    print(f"\nmatched {ok} / {len(verdicts)}, equivalent {n_equivalent}")
     args.json.parent.mkdir(parents=True, exist_ok=True)
     args.json.write_text(json.dumps(verdicts, indent=1))
 

@@ -70,7 +70,8 @@ matched / equivalent / stubborn counts at the end. Workers never edit the same
 - `ninja` green with both retail hashes; `ninja changes` shows no regression.
 - Every matched unit is `MATCH` in `scripts/verify_units.py`.
 - Equivalent (non-matching) functions build with `--non-matching` and are
-  listed in `docs/EQUIVALENT.md` with their fuzzy score and a one-line reason.
+  listed in `docs/EQUIVALENT.md` with their fuzzy score and a one-line reason
+  (rules there). Reconfigure without the flag afterwards.
 - No game bytes committed.
 
 **Stuck rule (per function, not per session):** 30 minutes or 6 compile
@@ -79,16 +80,12 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### Queue
 
-1. **W0.3** Non-matching build mode: `configure.py --non-matching` links
-   equivalent objects; `docs/EQUIVALENT.md` exists; `ninja progress` also
-   reports "functionally decompiled" = matched + equivalent.
-   Done when: one equivalent function links in that mode.
-2. **W0.4** Compiler spike for the REL (one session): the deferred rows
+1. **W0.4** Compiler spike for the REL (one session): the deferred rows
    (section 4.4) with every GC compiler in `build/compilers/GC` and flag
    variants, and the source-shape hypothesis (direct global access folds
    `lis`+load; address taken or reused keeps `lis; addi`).
    Done when: the rows match or the result is recorded and they go equivalent.
-3. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
+2. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
    same instructions once data symbols, call targets and local labels are
    ignored, generates source for the copies of a solved one, and ranks the
    unsolved groups for the workers by the bytes each would unlock.
@@ -97,11 +94,11 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    are unmatched copies of matched ones. These are candidates, not matches.
    Done when: the groups are listed and those 713 are matched in the build, or
    the reason they cannot be is recorded.
-4. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
+3. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
    Alchemy engine core (`igMemory*`, `igObject*`, `igMeta*`, engine math), 1 on
    REL rendering and effects, 1 on REL GUI and menus (`docs/SUBSYSTEMS.md`).
    Measure the pace (section 4.3).
-5. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+4. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
@@ -202,6 +199,7 @@ each merge here.
 | Date | Matched % | Equivalent % | KB/day (7-day avg) | Workers |
 |---|---|---|---|---|
 | 2026-12-09 | 2.53 | 0 | n/a (old method) | 1 |
+| 2026-12-09 | 2.53 | 0.01 | n/a (W0.3, tooling) | 1 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
 more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
@@ -218,11 +216,12 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
   struct through a reference to another vector type, compound operators
   behind a `static inline` helper (`fn_1_A5884` in `rel_a5260.cpp`), callee
   parameter widths (`u8`, not `s32`).
-- Deferred rows 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328: dtors, destroy
-  methods and initializers match GC/2.7; the constructors and `fn_1_A6008`
-  do not (retail folds `lis`+load where GC/2.7 emits `lis; addi; load`;
+- Deferred rows 0xA5ED0..0xA60F4 and 0xA60F4..0xA6328: dtors and destroy
+  methods match GC/2.7; the constructors and `fn_1_A6008` do not (retail
+  folds `lis`+load where GC/2.7 emits `lis; addi; load`;
   GC/3.0a3 reproduces `fn_1_A6008` at 25/26 words but emits `cmpwi` for
-  `cmplwi`). Queue item W0.4.
+  `cmplwi`). Queue item W0.4. The first row is the equivalent unit
+  `rel/rel_a5ed0.cpp`; the second has no source yet.
 - Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`.
 

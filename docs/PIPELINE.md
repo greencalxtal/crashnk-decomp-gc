@@ -108,6 +108,15 @@ with a DOL symbol it imports - this broke the REL link once).
 4. When it prints `MATCH`, keep the carve, rebuild fully
    (`ninja`) and confirm both retail hashes, then commit.
 
+## Equivalent units
+
+When a function resists matching but its unit is otherwise complete: add the
+carve and symbols as for a matching unit, write `Equivalent("<unit>")` instead
+of `Object(Matching, "<unit>")` in `configure.py`, and list the non-matching
+functions in `docs/EQUIVALENT.md` (rules and checks there). `ninja progress`
+prints "Functional" = matched + equivalent. `verify_units.py` reports such a
+unit as `EQUIVALENT`.
+
 ## `scripts/mwcc_rel_sweep.py`
 
 REL twin of `mwcc_sweep.py` (promoted from the game-round scratch): compiles a

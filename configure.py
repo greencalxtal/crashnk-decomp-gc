@@ -374,7 +374,13 @@ config.linker_version_by_module = {
 
 Matching = True                   # Object matches and should be linked
 NonMatching = False               # Object does not match and should not be linked
-Equivalent = config.non_matching  # Object should be linked when configured with --non-matching
+
+
+# Functionally decompiled but not byte-matching (docs/EQUIVALENT.md). The unit
+# must define all of its functions: it links only with --non-matching, and
+# `ninja progress` counts it as functionally decompiled in both modes.
+def Equivalent(name, **options):
+    return Object(config.non_matching, name, equivalent=True, **options)
 
 
 # Object is only matching for specific versions
@@ -551,6 +557,7 @@ config.libs = [
             Object(Matching, "rel/rel_a48a0.cpp"),
             Object(Matching, "rel/rel_a5260.cpp"),
             Object(Matching, "rel/rel_a5b54.cpp"),
+            Equivalent("rel/rel_a5ed0.cpp"),
             Object(Matching, "rel/evt_apply_setters_a6328.cpp"),
             Object(Matching, "rel/rel_a6348.cpp"),
             Object(Matching, "rel/evt_apply_setters_a66a0.cpp"),

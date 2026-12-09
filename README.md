@@ -26,8 +26,9 @@ match their retail SHA-1s):
 
 | metric | value |
 |---|---|
-| Code decompiled | **2.53 %** (127,964 / 5,062,240 bytes) |
-| Functions matched | 500 / 22,049 |
+| Code decompiled | **2.53 %** (128,212 / 5,062,240 bytes) |
+| Functions matched | 503 / 22,049 |
+| Matched or equivalent (`docs/EQUIVALENT.md`) | 2.54 % (506 functions) |
 | Source units complete | 93 / 847 |
 
 Run `ninja progress` after any build; the raw numbers come from

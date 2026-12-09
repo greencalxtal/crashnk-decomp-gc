@@ -2341,13 +2341,43 @@ def calculate_progress(config: ProjectConfig) -> None:
             f"    Data: {matched_data} / {total_data} bytes ({matched_data_percent:.2f}%)"
         )
 
+    # Units marked equivalent=True (configure.py): their functions that have
+    # code but do not match. A function missing from the source scores 0.
+    equivalent_units = {
+        Path(obj.name).with_suffix("").as_posix()
+        for lib in config.libs or []
+        for obj in lib["objects"]
+        if obj.options.get("equivalent")
+    }
+
+    def print_functional(category_id: Optional[str], measures: Dict[str, Any]) -> None:
+        code = measures.get("matched_code", 0)
+        functions = measures.get("matched_functions", 0)
+        for unit in report_data.get("units", []):
+            categories = unit.get("metadata", {}).get("progress_categories", [])
+            if unit["name"].split("/", 1)[-1] not in equivalent_units or (
+                category_id is not None and category_id not in categories
+            ):
+                continue
+            for function in unit.get("functions", []):
+                if 0 < function.get("fuzzy_match_percent", 0) < 100:
+                    code += int(function["size"])
+                    functions += 1
+        total = measures.get("total_code", 0)
+        percent = 100 * code / total if total else 0
+        progress_print(
+            f"    Functional: {percent:.2f}% ({code} bytes, {functions} functions matched or equivalent)"
+        )
+
     print_category("All", report_data["measures"])
+    print_functional(None, report_data["measures"])
     for category in report_data.get("categories", []):
         if config.print_progress_categories is True or (
             isinstance(config.print_progress_categories, list)
             and category["id"] in config.print_progress_categories
         ):
             print_category(category["name"], category["measures"])
+            print_functional(category["id"], category["measures"])
 
     if config.progress_use_fancy:
         measures = report_data["measures"]
