@@ -1,7 +1,7 @@
 # Written by tools/find_twins.py --apply; configure.py reads it.
 # unit, then one line per function: template function sN=symbol...
 main/twins/t_8002c284
-	gmo_fields_14 fn_8002C284 s2=fn_8002C1C4 s3=lbl_80232BE8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8002C3A0 s7=lbl_801F3450 s8=lbl_801F3458
+	gmo_fields_14 fn_8002C284 s1=fn_80028178 s2=fn_8002C1C4 s3=lbl_80232BE8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8002C3A0 s7=lbl_801F3450 s8=lbl_801F3458
 main/twins/t_8002c3a0
 	getmeta fn_8002C3A0 s1=lbl_80232BE8 s2=fn_8002C25C
 main/twins/t_8002c6d4
@@ -57,7 +57,7 @@ main/twins/t_80044670
 main/twins/t_800450cc
 	getmeta fn_800450CC s1=lbl_80233368 s2=fn_80044F80
 main/twins/t_800452fc
-	gmo_fields_14 fn_800452FC s2=fn_8004523C s3=lbl_80233378 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80045418 s7=lbl_801F7880 s8=lbl_801F7888
+	gmo_fields_14 fn_800452FC s1=fn_80028178 s2=fn_8004523C s3=lbl_80233378 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80045418 s7=lbl_801F7880 s8=lbl_801F7888
 main/twins/t_80045418
 	getmeta fn_80045418 s1=lbl_80233378 s2=fn_800452D4
 main/twins/t_800457f0
@@ -67,7 +67,7 @@ main/twins/t_80046afc
 main/twins/t_80046c84
 	getmeta fn_80046C84 s1=lbl_802333B8 s2=fn_80046B48
 main/twins/t_80046e08
-	gmo_fields_14 fn_80046E08 s2=fn_80046D48 s3=lbl_802333C0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80046F24 s7=lbl_801F7C48 s8=lbl_801F7C50
+	gmo_fields_14 fn_80046E08 s1=fn_80028178 s2=fn_80046D48 s3=lbl_802333C0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80046F24 s7=lbl_801F7C48 s8=lbl_801F7C50
 main/twins/t_80046f24
 	getmeta fn_80046F24 s1=lbl_802333C0 s2=fn_80046DE0
 main/twins/t_80047b2c
@@ -85,7 +85,7 @@ main/twins/t_8004ced0
 main/twins/t_8004d918
 	getmeta fn_8004D918 s1=lbl_80233490 s2=fn_8004D7D4
 main/twins/t_8004daec
-	gmo_fields_14 fn_8004DAEC s2=fn_8004DA2C s3=lbl_802334A0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8004DC08 s7=lbl_801F8AC8 s8=lbl_801F8AD0
+	gmo_fields_14 fn_8004DAEC s1=fn_80028178 s2=fn_8004DA2C s3=lbl_802334A0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8004DC08 s7=lbl_801F8AC8 s8=lbl_801F8AD0
 main/twins/t_8004dc08
 	getmeta fn_8004DC08 s1=lbl_802334A0 s2=fn_8004DAC4
 main/twins/t_8004df60
@@ -101,7 +101,7 @@ main/twins/t_8005b764
 main/twins/t_8005eee0
 	getmeta fn_8005EEE0 s1=lbl_802338D0 s2=fn_8005ED9C
 main/twins/t_8005f0e8
-	gmo_fields_14 fn_8005F0E8 s2=fn_8005F028 s3=lbl_802338E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8005F204 s7=lbl_801FAE80 s8=lbl_801FAE88
+	gmo_fields_14 fn_8005F0E8 s1=fn_80028178 s2=fn_8005F028 s3=lbl_802338E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8005F204 s7=lbl_801FAE80 s8=lbl_801FAE88
 main/twins/t_8005f204
 	getmeta fn_8005F204 s1=lbl_802338E8 s2=fn_8005F0C0
 main/twins/t_8005f554
@@ -117,7 +117,7 @@ main/twins/t_80060784
 main/twins/t_80063b6c
 	getmeta fn_80063B6C s1=lbl_80233958 s2=fn_80063A20
 main/twins/t_80063dbc
-	gmo_fields_14 fn_80063DBC s2=fn_80063CFC s3=lbl_80233968 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80063ED8 s7=lbl_801FB900 s8=lbl_801FB908
+	gmo_fields_14 fn_80063DBC s1=fn_80028178 s2=fn_80063CFC s3=lbl_80233968 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80063ED8 s7=lbl_801FB900 s8=lbl_801FB908
 main/twins/t_80063ed8
 	getmeta fn_80063ED8 s1=lbl_80233968 s2=fn_80063D94
 main/twins/t_800641f4
@@ -131,7 +131,7 @@ main/twins/t_80069138
 main/twins/t_8006b138
 	getmeta fn_8006B138 s1=lbl_80233AF0 s2=fn_8006AFF4
 main/twins/t_8006b350
-	gmo_fields_14 fn_8006B350 s2=fn_8006B290 s3=lbl_80233B00 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8006B46C s7=lbl_801FC740 s8=lbl_801FC748
+	gmo_fields_14 fn_8006B350 s1=fn_80028178 s2=fn_8006B290 s3=lbl_80233B00 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8006B46C s7=lbl_801FC740 s8=lbl_801FC748
 main/twins/t_8006b46c
 	getmeta fn_8006B46C s1=lbl_80233B00 s2=fn_8006B328
 main/twins/t_8006c2ec
@@ -145,11 +145,11 @@ main/twins/t_8006d920
 main/twins/t_8006e710
 	getmeta fn_8006E710 s1=lbl_80233B50 s2=fn_8006E5C4
 main/twins/t_800701a4
-	gmo_fields_14 fn_800701A4 s2=fn_800700E4 s3=lbl_80233C98 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800702C0 s7=lbl_801FD0A8 s8=lbl_801FD0B0
+	gmo_fields_14 fn_800701A4 s1=fn_80028178 s2=fn_800700E4 s3=lbl_80233C98 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800702C0 s7=lbl_801FD0A8 s8=lbl_801FD0B0
 main/twins/t_800702c0
 	getmeta fn_800702C0 s1=lbl_80233C98 s2=fn_8007017C
 main/twins/t_800703ec
-	gmo_fields_14 fn_800703EC s2=fn_8007032C s3=lbl_80233CA0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_80070508 s7=lbl_801FD170 s8=lbl_801FD178
+	gmo_fields_14 fn_800703EC s1=fn_80028178 s2=fn_8007032C s3=lbl_80233CA0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_80070508 s7=lbl_801FD170 s8=lbl_801FD178
 main/twins/t_80070508
 	getmeta fn_80070508 s1=lbl_80233CA0 s2=fn_800703C4
 main/twins/t_80070b10
@@ -174,14 +174,24 @@ main/twins/t_80087e3c
 	getmeta fn_80087E3C s1=lbl_802392A8 s2=fn_80087CE8
 main/twins/t_8008818c
 	getmeta fn_8008818C s1=lbl_802392B8 s2=fn_80088048
+main/twins/t_8008839c
+	gmo_fields_14 fn_8008839C s1=fn_80088EC4 s2=fn_800882DC s3=lbl_802392C8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800884B8 s7=lbl_801FED10 s8=lbl_801FED18
 main/twins/t_800884b8
 	getmeta fn_800884B8 s1=lbl_802392C8 s2=fn_80088374
+main/twins/t_800885e4
+	gmo_fields_14 fn_800885E4 s1=fn_80088EC4 s2=fn_80088524 s3=lbl_802392D0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_80088700 s7=lbl_801FEDD8 s8=lbl_801FEDE0
 main/twins/t_80088700
 	getmeta fn_80088700 s1=lbl_802392D0 s2=fn_800885BC
+main/twins/t_8008882c
+	gmo_fields_14 fn_8008882C s1=fn_80088EC4 s2=fn_8008876C s3=lbl_802392D8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80088948 s7=lbl_801FEEA8 s8=lbl_801FEEB0
 main/twins/t_80088948
 	getmeta fn_80088948 s1=lbl_802392D8 s2=fn_80088804
+main/twins/t_80088ab4
+	gmo_fields_14 fn_80088AB4 s1=fn_80088EC4 s2=fn_800889F4 s3=lbl_802392E0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80088BD0 s7=lbl_801FEF70 s8=lbl_801FEF78
 main/twins/t_80088bd0
 	getmeta fn_80088BD0 s1=lbl_802392E0 s2=fn_80088A8C
+main/twins/t_80088d3c
+	gmo_fields_14 fn_80088D3C s1=fn_80088EC4 s2=fn_80088C7C s3=lbl_802392E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80088E58 s7=lbl_801FF040 s8=lbl_801FF048
 main/twins/t_80088e58
 	getmeta fn_80088E58 s1=lbl_802392E8 s2=fn_80088D14
 main/twins/t_800893a4
@@ -190,6 +200,8 @@ main/twins/t_800897ec
 	getmeta fn_800897EC s1=lbl_80239320 s2=fn_800896A8
 main/twins/t_80089b54
 	getmeta fn_80089B54 s1=lbl_80239330 s2=fn_80089A10
+main/twins/t_80089d60
+	gmo_fields_14 fn_80089D60 s1=fn_80088EC4 s2=fn_80089CA0 s3=lbl_80239348 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80089E7C s7=lbl_801FF5F8 s8=lbl_801FF600
 main/twins/t_80089e7c
 	getmeta fn_80089E7C s1=lbl_80239348 s2=fn_80089D38
 main/twins/t_8008a184
@@ -238,10 +250,14 @@ main/twins/t_80090e24
 	getmeta fn_80090E24 s1=lbl_802394C0 s2=fn_80090CD8
 main/twins/t_800916c8
 	getmeta fn_800916C8 s1=lbl_802394E0 s2=fn_8009157C
+main/twins/t_80091b8c
+	gmo_fields_14 fn_80091B8C s1=fn_80088EC4 s2=fn_80091ACC s3=lbl_80239528 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80091CA8 s7=lbl_80201638 s8=lbl_80201640
 main/twins/t_80091ca8
 	getmeta fn_80091CA8 s1=lbl_80239528 s2=fn_80091B64
 main/twins/t_800920cc
 	getmeta fn_800920CC s1=lbl_80239530 s2=fn_80091F80
+main/twins/t_800922d0
+	gmo_fields_14 fn_800922D0 s1=fn_80088EC4 s2=fn_80092210 s3=lbl_80239540 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800923EC s7=lbl_80201858 s8=lbl_80201860
 main/twins/t_800923ec
 	getmeta fn_800923EC s1=lbl_80239540 s2=fn_800922A8
 main/twins/t_800926f4
@@ -254,6 +270,8 @@ main/twins/t_800935cc
 	getmeta fn_800935CC s1=lbl_80239578 s2=fn_80093488
 main/twins/t_80093b38
 	getmeta fn_80093B38 s1=lbl_80239590 s2=fn_800939EC
+main/twins/t_80093d80
+	gmo_fields_14 fn_80093D80 s1=fn_80088EC4 s2=fn_80093CC0 s3=lbl_80239598 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80093E9C s7=lbl_80201F50 s8=lbl_80201F58
 main/twins/t_80093e9c
 	getmeta fn_80093E9C s1=lbl_80239598 s2=fn_80093D58
 main/twins/t_8009419c
@@ -276,6 +294,8 @@ main/twins/t_80096a84
 	getmeta fn_80096A84 s1=lbl_80239668 s2=fn_80096940
 main/twins/t_80096e30
 	getmeta fn_80096E30 s1=lbl_80239670 s2=fn_80096CEC
+main/twins/t_800978dc
+	gmo_fields_14 fn_800978DC s1=fn_80088EC4 s2=fn_8009781C s3=lbl_80239680 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800979F8 s7=lbl_80203188 s8=lbl_80203190
 main/twins/t_800979f8
 	getmeta fn_800979F8 s1=lbl_80239680 s2=fn_800978B4
 main/twins/t_80097d60
@@ -326,6 +346,8 @@ main/twins/t_8009e4ac
 	getmeta fn_8009E4AC s1=lbl_802398A8 s2=fn_8009FF08
 main/twins/t_8009eb50
 	getmeta fn_8009EB50 s1=lbl_80239840 s2=fn_8009EA0C
+main/twins/t_8009ecd4
+	gmo_fields_14 fn_8009ECD4 s1=fn_8009EEB0 s2=fn_8009EC14 s3=lbl_80239888 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8009EDF0 s7=lbl_80205450 s8=lbl_80205458
 main/twins/t_8009edf0
 	getmeta fn_8009EDF0 s1=lbl_80239888 s2=fn_8009ECAC
 main/twins/t_8009f028
@@ -334,6 +356,8 @@ main/twins/t_800a09fc
 	getmeta fn_800A09FC s1=lbl_802398D8 s2=fn_800A08B0
 main/twins/t_800a0b98
 	getmeta fn_800A0B98 s1=lbl_80239920 s2=fn_800A11D0
+main/twins/t_800a0d38
+	gmo_fields_14 fn_800A0D38 s1=fn_8009EEB0 s2=fn_800A0C78 s3=lbl_80239908 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800A0E54 s7=lbl_80205D18 s8=lbl_80205D20
 main/twins/t_800a0e54
 	getmeta fn_800A0E54 s1=lbl_80239908 s2=fn_800A0D10
 main/twins/t_800a1004
@@ -344,6 +368,8 @@ main/twins/t_800a30cc
 	getmeta fn_800A30CC s1=lbl_80239938 s2=fn_800A2F88
 main/twins/t_800a3400
 	getmeta fn_800A3400 s1=lbl_80239940 s2=fn_800A32BC
+main/twins/t_800a3630
+	gmo_fields_14 fn_800A3630 s1=fn_800A6634 s2=fn_800A3570 s3=lbl_80239948 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800A374C s7=lbl_802067B0 s8=lbl_802067B8
 main/twins/t_800a374c
 	getmeta fn_800A374C s1=lbl_80239948 s2=fn_800A3608
 main/twins/t_800a39b4
@@ -372,6 +398,8 @@ main/twins/t_800a56a4
 	getmeta fn_800A56A4 s1=lbl_802399A8 s2=fn_800A5568
 main/twins/t_800a5938
 	getmeta fn_800A5938 s1=lbl_802399B0 s2=fn_800A57FC
+main/twins/t_800a5a90
+	gmo_fields_14 fn_800A5A90 s1=fn_800A6634 s2=fn_800A59D0 s3=lbl_802399C0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800A5BAC s7=lbl_802071C8 s8=lbl_802071D0
 main/twins/t_800a5bac
 	getmeta fn_800A5BAC s1=lbl_802399C0 s2=fn_800A5A68
 main/twins/t_800a5ddc
@@ -388,6 +416,8 @@ main/twins/t_800aa99c
 	getmeta fn_800AA99C s1=lbl_80239A88 s2=fn_800AA850
 main/twins/t_800abc70
 	getmeta fn_800ABC70 s1=lbl_80239A98 s2=fn_800ABB2C
+main/twins/t_800abe60
+	gmo_fields_14 fn_800ABE60 s1=fn_800A6634 s2=fn_800ABDA0 s3=lbl_80239AA8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800ABF7C s7=lbl_80207A48 s8=lbl_80207A50
 main/twins/t_800abf7c
 	getmeta fn_800ABF7C s1=lbl_80239AA8 s2=fn_800ABE38
 main/twins/t_800ad0cc
@@ -406,6 +436,8 @@ main/twins/t_800afbdc
 	getmeta fn_800AFBDC s1=lbl_80239C00 s2=fn_800AFA98
 main/twins/t_800b0020
 	getmeta fn_800B0020 s1=lbl_80239C10 s2=fn_800AFEDC
+main/twins/t_800b137c
+	gmo_fields_14 fn_800B137C s1=fn_800A6634 s2=fn_800B12BC s3=lbl_80239D48 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800B1498 s7=lbl_80208298 s8=lbl_802082A0
 main/twins/t_800b1498
 	getmeta fn_800B1498 s1=lbl_80239D48 s2=fn_800B1354
 main/twins/t_800b1648
@@ -418,10 +450,14 @@ main/twins/t_800ba0ec
 	getmeta fn_800BA0EC s1=lbl_8023A2B0 s2=fn_800B9FA8
 main/twins/t_800ba4a8
 	getmeta fn_800BA4A8 s1=lbl_8023A2D0 s2=fn_800BA364
+main/twins/t_800ba66c
+	gmo_fields_14 fn_800BA66C s1=fn_800C7D3C s2=fn_800BA5AC s3=lbl_8023A2D8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800BA788 s7=lbl_802090F8 s8=lbl_80209100
 main/twins/t_800ba788
 	getmeta fn_800BA788 s1=lbl_8023A2D8 s2=fn_800BA644
 main/twins/t_800baa6c
 	getmeta fn_800BAA6C s1=lbl_8023A2E0 s2=fn_800BA928
+main/twins/t_800bac74
+	gmo_fields_14 fn_800BAC74 s1=fn_800C7D3C s2=fn_800BABB4 s3=lbl_8023A2E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800BAD90 s7=lbl_802092F0 s8=lbl_802092F8
 main/twins/t_800bad90
 	getmeta fn_800BAD90 s1=lbl_8023A2E8 s2=fn_800BAC4C
 main/twins/t_800baf38
@@ -466,12 +502,18 @@ main/twins/t_800c4238
 	getmeta fn_800C4238 s1=lbl_8023A998 s2=fn_800C40FC
 main/twins/t_800c5324
 	getmeta fn_800C5324 s1=lbl_8023A9A0 s2=fn_800C51E0
+main/twins/t_800c54b8
+	gmo_fields_14 fn_800C54B8 s1=fn_800C7D3C s2=fn_800C53F8 s3=lbl_8023A9B0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800C55D4 s7=lbl_8020CBB0 s8=lbl_8020CBB8
 main/twins/t_800c55d4
 	getmeta fn_800C55D4 s1=lbl_8023A9B0 s2=fn_800C5490
+main/twins/t_800c5740
+	gmo_fields_14 fn_800C5740 s1=fn_800C7D3C s2=fn_800C5680 s3=lbl_8023A9B8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800C585C s7=lbl_8020CC88 s8=lbl_8020CC90
 main/twins/t_800c585c
 	getmeta fn_800C585C s1=lbl_8023A9B8 s2=fn_800C5718
 main/twins/t_800c5b5c
 	getmeta fn_800C5B5C s1=lbl_8023A9C0 s2=fn_800C5A18
+main/twins/t_800c5d4c
+	gmo_fields_14 fn_800C5D4C s1=fn_800C7D3C s2=fn_800C5C8C s3=lbl_8023A9D0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800C5E68 s7=lbl_8020CE58 s8=lbl_8020CE60
 main/twins/t_800c5e68
 	getmeta fn_800C5E68 s1=lbl_8023A9D0 s2=fn_800C5D24
 main/twins/t_800c6134
@@ -480,12 +522,16 @@ main/twins/t_800c673c
 	getmeta fn_800C673C s1=lbl_8023A9E8 s2=fn_800C65F8
 main/twins/t_800c6b00
 	getmeta fn_800C6B00 s1=lbl_8023A9F0 s2=fn_800C69BC
+main/twins/t_800c6cc0
+	gmo_fields_14 fn_800C6CC0 s1=fn_800C7D3C s2=fn_800C6C00 s3=lbl_8023AA00 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800C6DDC s7=lbl_8020D4B0 s8=lbl_8020D4B8
 main/twins/t_800c6ddc
 	getmeta fn_800C6DDC s1=lbl_8023AA00 s2=fn_800C6C98
 main/twins/t_800c700c
 	getmeta fn_800C700C s1=lbl_8023AA08 s2=fn_800C6EC8
 main/twins/t_800c7478
 	getmeta fn_800C7478 s1=lbl_8023AA10 s2=fn_800C732C
+main/twins/t_800c76c4
+	gmo_fields_14 fn_800C76C4 s1=fn_800C7D3C s2=fn_800C7604 s3=lbl_8023AA38 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800C77E0 s7=lbl_8020D828 s8=lbl_8020D830
 main/twins/t_800c77e0
 	getmeta fn_800C77E0 s1=lbl_8023AA38 s2=fn_800C769C
 main/twins/t_800c7980
@@ -524,6 +570,8 @@ main/twins/t_800dd26c
 	getmeta fn_800DD26C s1=lbl_8023AD38 s2=fn_800DD120
 main/twins/t_800dd614
 	getmeta fn_800DD614 s1=lbl_8023AD40 s2=fn_800DD4C8
+main/twins/t_800dd888
+	gmo_fields_14 fn_800DD888 s1=fn_800C7D3C s2=fn_800DD7C8 s3=lbl_8023AD60 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800DD9A4 s7=lbl_802118E0 s8=lbl_802118E8
 main/twins/t_800dd9a4
 	getmeta fn_800DD9A4 s1=lbl_8023AD60 s2=fn_800DD860
 main/twins/t_800ddcac
@@ -534,190 +582,134 @@ main/twins/t_800de50c
 	getmeta fn_800DE50C s1=lbl_8023ADA8 s2=fn_800DE3D0
 main/twins/t_800e0a1c
 	getmeta fn_800E0A1C s1=lbl_8023B008 s2=fn_800E08D0
+main/twins/t_800e11ec
+	gmo_fields_14 fn_800E11EC s1=fn_800C7D3C s2=fn_800E112C s3=lbl_8023B080 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_800E1308 s7=lbl_802126E8 s8=lbl_802126F0
 main/twins/t_800e1308
 	getmeta fn_800E1308 s1=lbl_8023B080 s2=fn_800E11C4
 main/twins/t_800eae90
 	getmeta fn_800EAE90 s1=lbl_8023E1A8 s2=fn_800EAD44
+main/twins/t_800eb1b8
+	gmo_fields_14 fn_800EB1B8 s1=fn_80125230 s2=fn_800EB0F8 s3=lbl_8023E1C0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800EB2D4 s7=lbl_802131E8 s8=lbl_802131F0
 main/twins/t_800eb2d4
 	getmeta fn_800EB2D4 s1=lbl_8023E1C0 s2=fn_800EB190
 main/twins/t_800eb76c
 	getmeta fn_800EB76C s1=lbl_8023E1C8 s2=fn_800EB620
+main/twins/t_800ec0c0
+	gmo_fields_14 fn_800EC0C0 s1=fn_80125230 s2=fn_800EC000 s3=lbl_8023E200 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800EC1DC s7=lbl_80213560 s8=lbl_80213568
 main/twins/t_800ec1dc
 	getmeta fn_800EC1DC s1=lbl_8023E200 s2=fn_800EC098
 main/twins/t_800eca08
 	getmeta fn_800ECA08 s1=lbl_8023E208 s2=fn_800EC8BC
+main/twins/t_800eccc0
+	gmo_fields_14 fn_800ECCC0 s1=fn_80125230 s2=fn_800ECC00 s3=lbl_8023E220 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800ECDDC s7=lbl_80213738 s8=lbl_80213740
 main/twins/t_800ecddc
 	getmeta fn_800ECDDC s1=lbl_8023E220 s2=fn_800ECC98
 main/twins/t_800efaf8
 	getmeta fn_800EFAF8 s1=lbl_8023E628 s2=fn_800EF9AC
+main/twins/t_800efda8
+	gmo_fields_14 fn_800EFDA8 s1=fn_80125230 s2=fn_800EFCE8 s3=lbl_8023E650 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800EFEC4 s7=lbl_80213A08 s8=lbl_80213A10
 main/twins/t_800efec4
 	getmeta fn_800EFEC4 s1=lbl_8023E650 s2=fn_800EFD80
+main/twins/t_800efff0
+	gmo_fields_14 fn_800EFFF0 s1=fn_80125230 s2=fn_800EFF30 s3=lbl_8023E658 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F010C s7=lbl_80213AE0 s8=lbl_80213AE8
 main/twins/t_800f010c
 	getmeta fn_800F010C s1=lbl_8023E658 s2=fn_800EFFC8
 main/twins/t_800f03a0
 	getmeta fn_800F03A0 s1=lbl_8023E660 s2=fn_800F025C
 main/twins/t_800f077c
 	getmeta fn_800F077C s1=lbl_8023E668 s2=fn_800F0628
+main/twins/t_800f0ba0
+	gmo_fields_14 fn_800F0BA0 s1=fn_80125230 s2=fn_800F0AE0 s3=lbl_8023E698 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F0CBC s7=lbl_80213F38 s8=lbl_80213F40
 main/twins/t_800f0cbc
 	getmeta fn_800F0CBC s1=lbl_8023E698 s2=fn_800F0B78
 main/twins/t_800f1a1c
 	getmeta fn_800F1A1C s1=lbl_8023E6B0 s2=fn_800F18D0
-main/twins/t_800f1ecc
-	getmeta fn_800F1ECC s1=lbl_8023E6C8 s2=fn_800F1D80
-main/twins/t_800f225c
-	getmeta fn_800F225C s1=lbl_8023E6E0 s2=fn_800F2118
-main/twins/t_800f2404
-	getmeta fn_800F2404 s1=lbl_8023E6E8 s2=fn_800F22C8
-main/twins/t_800f2640
-	getmeta fn_800F2640 s1=lbl_8023E6F0 s2=fn_800F250C
-main/twins/t_800f28f8
-	getmeta fn_800F28F8 s1=lbl_8023E6F8 s2=fn_800F27AC
-main/twins/t_800f2bf0
-	getmeta fn_800F2BF0 s1=lbl_8023E708 s2=fn_800F2AAC
-main/twins/t_800f2e08
-	getmeta fn_800F2E08 s1=lbl_8023E710 s2=fn_800F2CC4
-main/twins/t_800f30e4
-	getmeta fn_800F30E4 s1=lbl_8023E728 s2=fn_800F2F98
-main/twins/t_800f33dc
-	getmeta fn_800F33DC s1=lbl_8023E738 s2=fn_800F3298
-main/twins/t_800f3684
-	getmeta fn_800F3684 s1=lbl_8023E740 s2=fn_800F3538
-main/twins/t_800f3a24
-	getmeta fn_800F3A24 s1=lbl_8023E750 s2=fn_800F38E0
-main/twins/t_800f3d88
-	getmeta fn_800F3D88 s1=lbl_8023E758 s2=fn_800F3C3C
-main/twins/t_800f417c
-	getmeta fn_800F417C s1=lbl_8023E780 s2=fn_800F4038
-main/twins/t_800f45d4
-	getmeta fn_800F45D4 s1=lbl_8023EB30 s2=fn_800F4488
-main/twins/t_800f4b54
-	getmeta fn_800F4B54 s1=lbl_8023EBB0 s2=fn_800F4A10
-main/twins/t_800f4de8
-	getmeta fn_800F4DE8 s1=lbl_8023EBB8 s2=fn_800F4CA4
-main/twins/t_800f4f88
-	getmeta fn_800F4F88 s1=lbl_8023EBC0 s2=fn_800F4E44
-main/twins/t_800f5520
-	getmeta fn_800F5520 s1=lbl_8023EBC8 s2=fn_800F53D4
-main/twins/t_800f596c
-	getmeta fn_800F596C s1=lbl_8023EBE0 s2=fn_800F5828
-main/twins/t_800f5e48
-	getmeta fn_800F5E48 s1=lbl_8023EBE8 s2=fn_800F5CFC
-main/twins/t_800f613c
-	getmeta fn_800F613C s1=lbl_8023EBF8 s2=fn_800F5FF8
-main/twins/t_800f7f34
-	getmeta fn_800F7F34 s1=lbl_8023EC08 s2=fn_800F7DE8
-main/twins/t_800f8340
-	getmeta fn_800F8340 s1=lbl_8023EC30 s2=fn_800F81FC
-main/twins/t_800f8844
-	getmeta fn_800F8844 s1=lbl_8023EC38 s2=fn_800F86F0
-main/twins/t_800f8f48
-	getmeta fn_800F8F48 s1=lbl_8023EC80 s2=fn_800F8E04
-main/twins/t_800f9db4
-	getmeta fn_800F9DB4 s1=lbl_8023EC88 s2=fn_800F9C68
-main/twins/t_800fa4d4
-	getmeta fn_800FA4D4 s1=lbl_8023ECA0 s2=fn_800FA390
-main/twins/t_800fa95c
-	getmeta fn_800FA95C s1=lbl_8023ECA8 s2=fn_800FA810
-main/twins/t_800fba2c
-	getmeta fn_800FBA2C s1=lbl_8023F200 s2=fn_800FB8E8
-main/twins/t_8010113c
-	getmeta fn_8010113C s1=lbl_8023F728 s2=fn_80100FE8
-main/twins/t_80103898
-	getmeta fn_80103898 s1=lbl_8023F7C0 s2=fn_8010374C
-main/twins/t_80103c84
-	getmeta fn_80103C84 s1=lbl_8023F7E8 s2=fn_80103B40
-main/twins/t_801041ac
-	getmeta fn_801041AC s1=lbl_8023F7F0 s2=fn_80104058
-main/twins/t_801066ac
-	getmeta fn_801066AC s1=lbl_8023F828 s2=fn_80106560
-main/twins/t_80106a08
-	getmeta fn_80106A08 s1=lbl_8023F838 s2=fn_801068C4
-main/twins/t_80107028
-	getmeta fn_80107028 s1=lbl_8023F840 s2=fn_80106EDC
-main/twins/t_80108af8
-	getmeta fn_80108AF8 s1=lbl_8023F8A0 s2=fn_801089AC
-main/twins/t_8010935c
-	getmeta fn_8010935C s1=lbl_8023F8D8 s2=fn_80109210
-main/twins/t_80109724
-	getmeta fn_80109724 s1=lbl_8023F8E8 s2=fn_801095D8
-main/twins/t_8010c534
-	getmeta fn_8010C534 s1=lbl_80240328 s2=fn_8010C3F0
-main/twins/t_8010caec
-	getmeta fn_8010CAEC s1=lbl_80240880 s2=fn_80111128
-main/twins/t_8010cd14
-	getmeta fn_8010CD14 s1=lbl_80240380 s2=fn_8010CBD0
-main/twins/t_8010e688
-	getmeta fn_8010E688 s1=lbl_80240390 s2=fn_8010E534
-main/twins/t_80112184
-	getmeta fn_80112184 s1=lbl_802408A8 s2=fn_80112030
-main/twins/t_80112514
-	getmeta fn_80112514 s1=lbl_802408B8 s2=fn_801123D0
-main/twins/t_801129a0
-	getmeta fn_801129A0 s1=lbl_802408C0 s2=fn_80112854
-main/twins/t_80112ce8
-	getmeta fn_80112CE8 s1=lbl_802408D0 s2=fn_80112BA4
-main/twins/t_8011381c
-	getmeta fn_8011381C s1=lbl_802408D8 s2=fn_801136D0
-main/twins/t_80114044
-	getmeta fn_80114044 s1=lbl_802408E0 s2=fn_80113EF8
-main/twins/t_801146dc
-	getmeta fn_801146DC s1=lbl_802408E8 s2=fn_80114590
-main/twins/t_80114bd8
-	getmeta fn_80114BD8 s1=lbl_802408F8 s2=fn_80114A84
-main/twins/t_80116dd4
-	getmeta fn_80116DD4 s1=lbl_80240940 s2=fn_80116C88
-main/twins/t_801172c4
-	getmeta fn_801172C4 s1=lbl_80240948 s2=fn_80117178
-main/twins/t_80117c28
-	getmeta fn_80117C28 s1=lbl_80240950 s2=fn_80117ADC
-main/twins/t_80118164
-	getmeta fn_80118164 s1=lbl_80240970 s2=fn_80118020
-main/twins/t_80118428
-	getmeta fn_80118428 s1=lbl_80240978 s2=fn_801182E4
-main/twins/t_801189fc
-	getmeta fn_801189FC s1=lbl_80240980 s2=fn_801188B0
-main/twins/t_8011ab48
-	getmeta fn_8011AB48 s1=lbl_802409C0 s2=fn_8011A9FC
-main/twins/t_8011b65c
-	getmeta fn_8011B65C s1=lbl_802409E8 s2=fn_8011B510
-main/twins/t_8011ba1c
-	getmeta fn_8011BA1C s1=lbl_80240A08 s2=fn_8011B8D8
-main/twins/t_8011bcc4
-	getmeta fn_8011BCC4 s1=lbl_80240A10 s2=fn_8011BB78
-main/twins/t_8011d3bc
-	getmeta fn_8011D3BC s1=lbl_80240A60 s2=fn_8011D270
-main/twins/t_8011d778
-	getmeta fn_8011D778 s1=lbl_80240A78 s2=fn_8011D634
-main/twins/t_8011d9c0
-	getmeta fn_8011D9C0 s1=lbl_80240A80 s2=fn_8011D87C
-main/twins/t_8011dc08
-	getmeta fn_8011DC08 s1=lbl_80240A88 s2=fn_8011DAC4
-main/twins/t_8011eedc
-	getmeta fn_8011EEDC s1=lbl_80240E60 s2=fn_8011ED90
-main/twins/t_80121020
-	getmeta fn_80121020 s1=lbl_80241388 s2=fn_80120EEC
-main/twins/t_801212e8
-	getmeta fn_801212E8 s1=lbl_80241390 s2=fn_8012119C
-main/twins/t_8012162c
-	getmeta fn_8012162C s1=lbl_802413A0 s2=fn_801214E8
-main/twins/t_801217cc
-	getmeta fn_801217CC s1=lbl_802413A8 s2=fn_80121698
-main/twins/t_80121c0c
-	getmeta fn_80121C0C s1=lbl_802413B0 s2=fn_80121AC0
-main/twins/t_80123d34
-	getmeta fn_80123D34 s1=lbl_80241B30 s2=fn_80123BF8
-main/twins/t_80123fb4
-	getmeta fn_80123FB4 s1=lbl_80241B38 s2=fn_80123E70
-main/twins/t_801241f8
-	getmeta fn_801241F8 s1=lbl_80241B40 s2=fn_801240B4
-main/twins/t_8012443c
-	getmeta fn_8012443C s1=lbl_80241B48 s2=fn_801242F8
-main/twins/t_80124680
-	getmeta fn_80124680 s1=lbl_80241B50 s2=fn_8012453C
-main/twins/t_801248c4
-	getmeta fn_801248C4 s1=lbl_80241B58 s2=fn_80124780
-main/twins/t_80124b08
-	getmeta fn_80124B08 s1=lbl_80241B60 s2=fn_801249C4
+main/twins/t_800f2140
+	gmo_fields_14 fn_800F2140 s1=fn_80125230 s2=fn_800F2080 s3=lbl_8023E6E0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F225C s7=lbl_802142C0 s8=lbl_802142C8
+main/twins/t_800f2ad4
+	gmo_fields_14 fn_800F2AD4 s1=fn_80125230 s2=fn_800F2A14 s3=lbl_8023E708 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F2BF0 s7=lbl_80214508 s8=lbl_80214510
+main/twins/t_800f32c0
+	gmo_fields_14 fn_800F32C0 s1=fn_80125230 s2=fn_800F3200 s3=lbl_8023E738 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F33DC s7=lbl_80214778 s8=lbl_80214780
+main/twins/t_800f3908
+	gmo_fields_14 fn_800F3908 s1=fn_80125230 s2=fn_800F3848 s3=lbl_8023E750 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F3A24 s7=lbl_80214930 s8=lbl_80214938
+main/twins/t_800f4060
+	gmo_fields_14 fn_800F4060 s1=fn_80125230 s2=fn_800F3FA0 s3=lbl_8023E780 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F417C s7=lbl_80214BD0 s8=lbl_80214BD8
+main/twins/t_800f4a38
+	gmo_fields_14 fn_800F4A38 s1=fn_80125230 s2=fn_800F4978 s3=lbl_8023EBB0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F4B54 s7=lbl_80215190 s8=lbl_80215198
+main/twins/t_800f5850
+	gmo_fields_14 fn_800F5850 s1=fn_80125230 s2=fn_800F5790 s3=lbl_8023EBE0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F596C s7=lbl_802154E8 s8=lbl_802154F0
+main/twins/t_800f6020
+	gmo_fields_14 fn_800F6020 s1=fn_80125230 s2=fn_800F5F60 s3=lbl_8023EBF8 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_800F613C s7=lbl_802156E8 s8=lbl_802156F0
+main/twins/t_800f8224
+	gmo_fields_14 fn_800F8224 s1=fn_80125230 s2=fn_800F8164 s3=lbl_8023EC30 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_800F8340 s7=lbl_80215AD0 s8=lbl_80215AD8
+main/twins/t_800f8e2c
+	gmo_fields_14 fn_800F8E2C s1=fn_80125230 s2=fn_800F8D6C s3=lbl_8023EC80 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_800F8F48 s7=lbl_80215E30 s8=lbl_80215E38
+main/twins/t_80103b68
+	gmo_fields_14 fn_80103B68 s1=fn_80125230 s2=fn_80103AA8 s3=lbl_8023F7E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80103C84 s7=lbl_80216CE0 s8=lbl_80216CE8
+main/twins/t_801068ec
+	gmo_fields_14 fn_801068EC s1=fn_80125230 s2=fn_8010682C s3=lbl_8023F838 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80106A08 s7=lbl_802170A0 s8=lbl_802170A8
+main/twins/t_8010cbf8
+	gmo_fields_14 fn_8010CBF8 s1=fn_80125230 s2=fn_8010CB38 s3=lbl_80240380 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8010CD14 s7=lbl_80218188 s8=lbl_80218190
+main/twins/t_801123f8
+	gmo_fields_14 fn_801123F8 s1=fn_80125230 s2=fn_80112338 s3=lbl_802408B8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80112514 s7=lbl_80218750 s8=lbl_80218758
+main/twins/t_80112bcc
+	gmo_fields_14 fn_80112BCC s1=fn_80125230 s2=fn_80112B0C s3=lbl_802408D0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80112CE8 s7=lbl_802188C8 s8=lbl_802188D0
+main/twins/t_8011830c
+	gmo_fields_14 fn_8011830C s1=fn_80125230 s2=fn_8011824C s3=lbl_80240978 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80118428 s7=lbl_802193A0 s8=lbl_802193A8
+main/twins/t_8011b900
+	gmo_fields_14 fn_8011B900 s1=fn_80125230 s2=fn_8011B840 s3=lbl_80240A08 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8011BA1C s7=lbl_802199D0 s8=lbl_802199D8
+main/twins/t_8011d65c
+	gmo_fields_14 fn_8011D65C s1=fn_80125230 s2=fn_8011D59C s3=lbl_80240A78 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8011D778 s7=lbl_80219E60 s8=lbl_80219E68
+main/twins/t_8011d8a4
+	gmo_fields_14 fn_8011D8A4 s1=fn_80125230 s2=fn_8011D7E4 s3=lbl_80240A80 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8011D9C0 s7=lbl_80219F28 s8=lbl_80219F30
+main/twins/t_8011daec
+	gmo_fields_14 fn_8011DAEC s1=fn_80125230 s2=fn_8011DA2C s3=lbl_80240A88 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_8011DC08 s7=lbl_80219FF0 s8=lbl_80219FF8
+main/twins/t_80121510
+	gmo_fields_14 fn_80121510 s1=fn_80125230 s2=fn_80121450 s3=lbl_802413A0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8012162C s7=lbl_8021A408 s8=lbl_8021A410
+main/twins/t_80126414
+	gmo_fields_14 fn_80126414 s1=fn_80125230 s2=fn_80126354 s3=lbl_80241BC8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80126530 s7=lbl_8021B3C0 s8=lbl_8021B3C8
+main/twins/t_80128734
+	gmo_fields_14 fn_80128734 s1=fn_80125230 s2=fn_80128674 s3=lbl_80241C18 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80128850 s7=lbl_8021B9C8 s8=lbl_8021B9D0
+main/twins/t_80128d70
+	gmo_fields_14 fn_80128D70 s1=fn_80125230 s2=fn_80128CB0 s3=lbl_80241C30 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80128E8C s7=lbl_8021BBD0 s8=lbl_8021BBD8
+main/twins/t_801293e8
+	gmo_fields_14 fn_801293E8 s1=fn_80125230 s2=fn_80129328 s3=lbl_80241C48 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80129504 s7=lbl_8021BD88 s8=lbl_8021BD90
+main/twins/t_8012c2c4
+	gmo_fields_14 fn_8012C2C4 s1=fn_80125230 s2=fn_8012C204 s3=lbl_80241FF0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_8012C3E0 s7=lbl_8021C0A0 s8=lbl_8021C0A8
+main/twins/t_801351a4
+	gmo_fields_14 fn_801351A4 s1=fn_80125230 s2=fn_801350E4 s3=lbl_802422E0 s4=igNonRefCountedObjectStack_getMetaObject s5=fn_8009EE5C s6=fn_801352C0 s7=lbl_8021D980 s8=lbl_8021D988
+main/twins/t_8013541c
+	gmo_fields_14 fn_8013541C s1=fn_80125230 s2=fn_8013535C s3=lbl_802422E8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80135538 s7=lbl_8021DA48 s8=lbl_8021DA50
+main/twins/t_80135664
+	gmo_fields_14 fn_80135664 s1=fn_80125230 s2=fn_801355A4 s3=lbl_802422F0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_80135780 s7=lbl_8021DB10 s8=lbl_8021DB18
+main/twins/t_8013d698
+	gmo_fields_14 fn_8013D698 s1=fn_801405BC s2=fn_8013D5D8 s3=lbl_80242518 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8013D7B4 s7=lbl_8021E0A0 s8=lbl_8021E0A8
+main/twins/t_8013e990
+	gmo_fields_14 fn_8013E990 s1=fn_801405BC s2=fn_8013E8D0 s3=lbl_80242558 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8013EAAC s7=lbl_8021E410 s8=lbl_8021E418
+main/twins/t_8013ebd8
+	gmo_fields_14 fn_8013EBD8 s1=fn_801405BC s2=fn_8013EB18 s3=lbl_80242560 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_8013ECF4 s7=lbl_8021E4E0 s8=lbl_8021E4E8
+main/twins/t_801444a0
+	gmo_fields_14 fn_801444A0 s1=fn_8014A2CC s2=fn_801443E0 s3=lbl_80242630 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_801445BC s7=lbl_8021F210 s8=lbl_8021F218
+main/twins/t_80145fbc
+	gmo_fields_14 fn_80145FBC s1=fn_8014A2CC s2=fn_80145EFC s3=lbl_80242688 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_801460D8 s7=lbl_8021F6A8 s8=lbl_8021F6B0
+main/twins/t_8014a144
+	gmo_fields_14 fn_8014A144 s1=fn_8014A2CC s2=fn_8014A084 s3=lbl_80242758 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8014A260 s7=lbl_80220008 s8=lbl_80220010
+main/twins/t_8014e144
+	gmo_fields_14 fn_8014E144 s1=fn_8014A2CC s2=fn_8014E084 s3=lbl_80242838 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_8014E260 s7=lbl_80220B88 s8=lbl_80220B90
+main/twins/t_8015049c
+	gmo_fields_14 fn_8015049C s1=fn_8014A2CC s2=fn_801503DC s3=lbl_80242878 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_801505B8 s7=lbl_80221100 s8=lbl_80221108
+main/twins/t_80152208
+	gmo_fields_14 fn_80152208 s1=fn_8014A2CC s2=fn_80152148 s3=lbl_802428C8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80152324 s7=lbl_802216F0 s8=lbl_802216F8
+main/twins/t_80152450
+	gmo_fields_14 fn_80152450 s1=fn_8014A2CC s2=fn_80152390 s3=lbl_802428D0 s4=igNonRefCountedObjectList_getMetaObject s5=fn_80024198 s6=fn_8015256C s7=lbl_802217B8 s8=lbl_802217C0
+main/twins/t_80165974
+	gmo_fields_14 fn_80165974 s1=fn_801688C4 s2=fn_801658B4 s3=lbl_802428E0 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80165A90 s7=lbl_80224378 s8=lbl_80224380
+main/twins/t_8016854c
+	gmo_fields_14 fn_8016854C s1=fn_801688C4 s2=fn_8016848C s3=lbl_80242968 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80168668 s7=lbl_80224B20 s8=lbl_80224B28
+main/twins/t_801697e0
+	gmo_fields_14 fn_801697E0 s1=fn_801688C4 s2=fn_80169720 s3=lbl_802429A8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_801698FC s7=lbl_80224DF8 s8=lbl_80224E00
+main/twins/t_80169ba8
+	gmo_fields_14 fn_80169BA8 s1=fn_801688C4 s2=fn_80169AE8 s3=lbl_802429B8 s4=igObjectList_getMetaObject s5=fn_80023988 s6=fn_80169CC4 s7=lbl_80224EE0 s8=lbl_80224EE8
 t_000324
 	forward_call fn_1_324 s1=fn_1_445C
 t_000528
