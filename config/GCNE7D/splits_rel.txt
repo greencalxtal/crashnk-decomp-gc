@@ -7362,8 +7362,11 @@ auto/tu_1d7bbc.cpp:
 rel/twins/t_1d8044.cpp:
 	.text       start:0x001D8044 end:0x001D8054
 
-auto/tu_1d8054.cpp:
-	.text       start:0x001D8054 end:0x001D947C
+rel/rel_1d8054.cpp:
+	.text       start:0x001D8054 end:0x001D8070
+
+auto/tu_1d8070.cpp:
+	.text       start:0x001D8070 end:0x001D947C
 
 rel/rel_1d947c.cpp:
 	.text       start:0x001D947C end:0x001D9604
