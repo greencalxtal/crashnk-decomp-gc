@@ -45,16 +45,16 @@ class Item:
         return self.address + self.size
 
 
-def load_rel():
+def load_rel(build=BUILD):
     """Functions, data objects and .ctors words of the REL, from dtk's asm."""
-    config = json.loads((BUILD / "config.json").read_text())
+    config = json.loads((build / "config.json").read_text())
     module = next(m for m in config["modules"] if m["name"] == "main_rel")
     functions, objects, ctors = {}, {}, []
     for unit in module["units"]:
         stem = re.sub(r"\.(c|cpp|cp)$", "", unit["name"])
         section = current = None
         header = ctor_at = 0
-        for line in (BUILD / "main_rel/asm" / f"{stem}.s").read_text().splitlines():
+        for line in (build / "main_rel/asm" / f"{stem}.s").read_text().splitlines():
             if m := re.match(r"# 0x([0-9A-F]+)\.\.0x[0-9A-F]+ \| size", line):
                 header = int(m[1], 16)
             elif m := re.match(r"# \.\w+:0x[0-9A-F]+ \| 0x([0-9A-F]+) \| size: 0x([0-9A-F]+)", line):
@@ -123,10 +123,10 @@ def tu_boundaries(functions, objects, ctors):
     return cuts, order
 
 
-def parse_splits():
+def parse_splits(path=SPLITS):
     """(header, hand-written units, old auto units), each unit being
     {section: (start, end)} or, with attributes, (start, end, "align:4")."""
-    header, *blocks = re.split(r"\n\n+", SPLITS.read_text().strip())
+    header, *blocks = re.split(r"\n\n+", path.read_text().strip())
     units, old = {}, {}
     for block in blocks:
         name, *lines = block.splitlines()
@@ -166,7 +166,7 @@ def carve(order, cuts, ctors, functions, manual, old):
     return units
 
 
-def write_splits(header, units):
+def write_splits(header, units, path=SPLITS):
     blocks = [header]
     for name, sections in sorted(units.items(),
                                  key=lambda u: u[1].get(".text", (-1, -1))):
@@ -174,7 +174,7 @@ def write_splits(header, units):
         lines += [" ".join([f"\t{s:<11} start:0x{a:08X} end:0x{b:08X}", *attrs])
                   for s, (a, b, *attrs) in sections.items()]
         blocks.append("\n".join(lines))
-    SPLITS.write_text("\n\n".join(blocks) + "\n")
+    path.write_text("\n\n".join(blocks) + "\n")
 
 
 def describe(name, units, order, objects):
