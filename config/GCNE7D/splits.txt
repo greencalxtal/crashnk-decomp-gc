@@ -1654,6 +1654,9 @@ ig/igMeta_8005C970.cpp:
 ig/igA_c9dc.cpp:
 	.text       start:0x8005C9DC end:0x8005CA48
 
+ig/igA_ca48.cpp:
+	.text       start:0x8005CA48 end:0x8005CABC
+
 ig/igMeta_8005CCA4.cpp:
 	.text       start:0x8005CCA4 end:0x8005CD10
 
@@ -1816,6 +1819,9 @@ ig/igMeta_8005F554.cpp:
 ig/igA_f5a0.cpp:
 	.text       start:0x8005F5A0 end:0x8005F7FC
 
+ig/igA_f7fc.cpp:
+	.text       start:0x8005F7FC end:0x8005F970
+
 ig/igA_f970.cpp:
 	.text       start:0x8005F970 end:0x8005F9D8
 
@@ -1893,6 +1899,9 @@ ig/igMeta_800608FC.cpp:
 
 ig/igA_60904.cpp:
 	.text       start:0x80060904 end:0x80060938
+
+ig/igA_60938.cpp:
+	.text       start:0x80060938 end:0x80060980
 
 ig/igA_60980.cpp:
 	.text       start:0x80060980 end:0x800609C8
