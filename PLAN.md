@@ -88,11 +88,20 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    variants, and the source-shape hypothesis (direct global access folds
    `lis`+load; address taken or reused keeps `lis; addi`).
    Done when: the rows match or the result is recorded and they go equivalent.
-3. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
+3. **W0.5** Twin functions: `tools/find_twins.py` groups functions with the
+   same instructions once data symbols, call targets and local labels are
+   ignored, generates source for the copies of a solved one, and ranks the
+   unsolved groups for the workers by the bytes each would unlock.
+   Measured 2026-12-09 on the REL: 5,277 of 11,996 functions have a twin,
+   about 375 KB (12.1 %) is repeated copies, and 713 functions (about 26 KB)
+   are unmatched copies of matched ones. These are candidates, not matches.
+   Done when: the groups are listed and those 713 are matched in the build, or
+   the reason they cannot be is recorded.
+4. **W1** First parallel wave: 4 workers, each on a 30-100 KB range: 2 on the
    Alchemy engine core (`igMemory*`, `igObject*`, `igMeta*`, engine math), 1 on
    REL rendering and effects, 1 on REL GUI and menus (`docs/SUBSYSTEMS.md`).
    Measure the pace (section 4.3).
-4. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
+5. **P0** (in parallel with W1, one worker) Port scaffold: see section 5.
 
 ---
 
