@@ -29,7 +29,13 @@ auto/tu_003618.cpp:
 	.ctors      start:0x00000000 end:0x00000004
 
 auto/tu_003db0.cpp:
-	.text       start:0x00003DB0 end:0x00004C10
+	.text       start:0x00003DB0 end:0x00004030
+
+rel/rel_4030.cpp:
+	.text       start:0x00004030 end:0x000040A8
+
+auto/tu_0040a8.cpp:
+	.text       start:0x000040A8 end:0x00004C10
 
 rel/twins/t_004c10.cpp:
 	.text       start:0x00004C10 end:0x00004C14
