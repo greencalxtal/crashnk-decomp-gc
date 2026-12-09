@@ -288,4 +288,15 @@ extern "C" void fn_80054E54(void* object);
         }                                                             \
     }
 
+/* [GC] Constructor of a class with a vtable of its own: run the base
+ * constructor and store the class vtable, returning the object. 15 copies. */
+#define IG_CTOR(NAME, BASE, VTABLE)    \
+    extern "C" void BASE(void* self);  \
+    extern "C" char VTABLE[];          \
+    extern "C" void* NAME(void* self) { \
+        BASE(self);                   \
+        *(void**)self = VTABLE;       \
+        return self;                  \
+    }
+
 #endif /* IG_TWINS_H */
