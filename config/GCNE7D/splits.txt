@@ -2413,6 +2413,9 @@ ig/igA_61f38.cpp:
 ig/igA_62054.cpp:
 	.text       start:0x80062054 end:0x80062194
 
+ig/igA_62194.cpp:
+	.text       start:0x80062194 end:0x800622D8
+
 ig/igA_627b4.cpp:
 	.text       start:0x800627B4 end:0x80062850
 
