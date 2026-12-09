@@ -79,3 +79,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_5D7C8.cpp` | `fn_8005D7F0` | 40 | 99.5 | same element setter; one word differs in the index move |
 | `ig/igDirEntry_bab8.cpp` | `fn_8005BAB8` | 248 | 96.6 | same release loop, clear loop, capacity clamp and memset; GC/2.7 colours the count and loop index the other way round (r30/r29 vs retail r29/r30) |
 | `ig/igMeta_80020084.cpp` | `fn_80020084` | 240 | 96.7 | instance creation + delete of a 0x18-byte class with two igRef fields: the instruction sequence is exact (constructor, destructor with both releases) but the class vtable is an unnamed retail symbol (`lbl_801F1054`), and a C++ class can only reference its own `__vt__` |
+| `ig/igDirEntry_bbb0.cpp` | `fn_8005BBB0` | 196 | 98.6 | same release loop, `fn_80028808` call and clear loop; GC/2.7 colours the count and loop index the other way round |
