@@ -37,8 +37,11 @@ auto/tu_003db0.cpp:
 rel/rel_4030.cpp:
 	.text       start:0x00004030 end:0x000040A8
 
-auto/tu_0040a8.cpp:
-	.text       start:0x000040A8 end:0x000044EC
+rel/rel_40a8.cpp:
+	.text       start:0x000040A8 end:0x0000432C
+
+auto/tu_00432c.cpp:
+	.text       start:0x0000432C end:0x000044EC
 
 rel/rel_44ec.cpp:
 	.text       start:0x000044EC end:0x00004768
