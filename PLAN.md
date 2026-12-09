@@ -240,13 +240,15 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`, and
   `rel/twins/*` (`config/GCNE7D/twins.txt`).
 - Twins, open after W2 (DOL adoption): `find_twins.py --apply` takes a module,
-  and the DOL adopted 2,500 copies (130,044 B in 2,053 units, 13 templates)
-  for DOL 13.96 % matched. wibo 1.0.3 lifted the mwld 1.3.2 handle limit that
-  had stopped the first batches. 485 DOL copies (39,580 B) in 46 groups have
-  no template yet, and copies whose retail function carries an
-  `extab`/`extabindex` entry are refused (template source cannot emit it).
-  148 float static initializers (7,104 B, 45 instruction variants) still look
-  like `float_sinit_pad12` with other pad sizes (not tried).
+  and the DOL adopted 2,599 copies (138,468 B in 2,147 units, 22 templates)
+  for DOL 15.44 % matched. wibo 1.0.3 lifted the mwld 1.3.2 handle limit that
+  had stopped the first batches. 340 DOL copies (37,304 B) in 75 groups are
+  still candidates: most need a template that names every fixed helper, some
+  sit in hand-written units, and copies whose retail function carries an
+  `extab`/`extabindex` entry or lives in `.init` are refused (template source
+  can emit neither). 148 float static initializers (7,104 B, 45 instruction
+  variants) still look like `float_sinit_pad12` with other pad sizes (not
+  tried).
 - The port build (P0) must generate the twin sources first
   (`tools/find_twins.py --sources`).
 
