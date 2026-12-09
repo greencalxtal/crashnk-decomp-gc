@@ -3208,7 +3208,7 @@ rel/gui_1985f0.cpp:
 rel/twins/t_198814.cpp:
 	.text       start:0x00198814 end:0x00198818
 
-auto/tu_198818.cpp:
+rel/gui_aspect_198818.cpp:
 	.text       start:0x00198818 end:0x0019889C
 
 rel/gui_aspect_19889c.cpp:
@@ -3221,7 +3221,19 @@ rel/gui_aspect_1989c0.cpp:
 	.text       start:0x001989C0 end:0x001989E8
 
 auto/tu_1989e8.cpp:
-	.text       start:0x001989E8 end:0x00198E6C
+	.text       start:0x001989E8 end:0x00198B3C
+
+rel/gui_aspect_198b3c.cpp:
+	.text       start:0x00198B3C end:0x00198BA0
+
+auto/tu_198ba0.cpp:
+	.text       start:0x00198BA0 end:0x00198C6C
+
+rel/gui_aspect_198c6c.cpp:
+	.text       start:0x00198C6C end:0x00198CAC
+
+auto/tu_198cac.cpp:
+	.text       start:0x00198CAC end:0x00198E6C
 
 rel/gui_aspect_198e6c.cpp:
 	.text       start:0x00198E6C end:0x00198F08
