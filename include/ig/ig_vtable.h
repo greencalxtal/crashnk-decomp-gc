@@ -85,4 +85,73 @@ public:
     virtual void* v0x104(void* a);
 };
 
+/* Same table for calls that take no argument. */
+class igObjectVt0 {
+public:
+    virtual void* v0x008();
+    virtual void* v0x00C();
+    virtual void* v0x010();
+    virtual void* v0x014();
+    virtual void* v0x018();
+    virtual void* v0x01C();
+    virtual void* v0x020();
+    virtual void* v0x024();
+    virtual void* v0x028();
+    virtual void* v0x02C();
+    virtual void* v0x030();
+    virtual void* v0x034();
+    virtual void* v0x038();
+    virtual void* v0x03C();
+    virtual void* v0x040();
+    virtual void* v0x044();
+    virtual void* v0x048();
+    virtual void* v0x04C();
+    virtual void* v0x050();
+    virtual void* v0x054();
+    virtual void* v0x058();
+    virtual void* v0x05C();
+    virtual void* v0x060();
+    virtual void* v0x064();
+    virtual void* v0x068();
+    virtual void* v0x06C();
+    virtual void* v0x070();
+    virtual void* v0x074();
+    virtual void* v0x078();
+    virtual void* v0x07C();
+    virtual void* v0x080();
+    virtual void* v0x084();
+    virtual void* v0x088();
+    virtual void* v0x08C();
+    virtual void* v0x090();
+    virtual void* v0x094();
+    virtual void* v0x098();
+    virtual void* v0x09C();
+    virtual void* v0x0A0();
+    virtual void* v0x0A4();
+    virtual void* v0x0A8();
+    virtual void* v0x0AC();
+    virtual void* v0x0B0();
+    virtual void* v0x0B4();
+    virtual void* v0x0B8();
+    virtual void* v0x0BC();
+    virtual void* v0x0C0();
+    virtual void* v0x0C4();
+    virtual void* v0x0C8();
+    virtual void* v0x0CC();
+    virtual void* v0x0D0();
+    virtual void* v0x0D4();
+    virtual void* v0x0D8();
+    virtual void* v0x0DC();
+    virtual void* v0x0E0();
+    virtual void* v0x0E4();
+    virtual void* v0x0E8();
+    virtual void* v0x0EC();
+    virtual void* v0x0F0();
+    virtual void* v0x0F4();
+    virtual void* v0x0F8();
+    virtual void* v0x0FC();
+    virtual void* v0x100();
+    virtual void* v0x104();
+};
+
 #endif /* IG_VTABLE_H */
