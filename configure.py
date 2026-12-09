@@ -574,6 +574,7 @@ config.libs = [
             Object(Matching, "rel/gui_1985f0.cpp"),
             Object(Matching, "rel/gui_aspect_19889c.cpp"),
             Object(Matching, "rel/gui_aspect_1989c0.cpp"),
+            Object(Matching, "rel/gui_aspect_198e6c.cpp"),
             Object(Matching, "rel/boot_c084.cpp"),
         ],
     },

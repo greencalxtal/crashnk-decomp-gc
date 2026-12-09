@@ -3221,7 +3221,13 @@ rel/gui_aspect_1989c0.cpp:
 	.text       start:0x001989C0 end:0x001989E8
 
 auto/tu_1989e8.cpp:
-	.text       start:0x001989E8 end:0x001A01A8
+	.text       start:0x001989E8 end:0x00198E6C
+
+rel/gui_aspect_198e6c.cpp:
+	.text       start:0x00198E6C end:0x00198F08
+
+auto/tu_198f08.cpp:
+	.text       start:0x00198F08 end:0x001A01A8
 
 rel/twins/t_1a01a8.cpp:
 	.text       start:0x001A01A8 end:0x001A01B0
