@@ -1642,6 +1642,9 @@ ig/igObjectList.cpp:
 ig/igMeta_8005C970.cpp:
 	.text       start:0x8005C970 end:0x8005C9DC
 
+ig/igA_c9dc.cpp:
+	.text       start:0x8005C9DC end:0x8005CA48
+
 ig/igMeta_8005CCA4.cpp:
 	.text       start:0x8005CCA4 end:0x8005CD10
 
