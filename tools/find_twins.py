@@ -65,6 +65,7 @@ class Module:
         self.globals = {}           # name -> (section, address, size)
         self.scopes = {}            # name -> "global" / "local" / "weak"
         self.ctors = []             # (address, symbol) of .ctors words
+        self.extab = set()          # functions with a retail exception table
         self.data_refs = []         # (unit, symbol expression) of .4byte words
         for unit in units:
             self._read(asm_dir, re.sub(r"\.(c|cpp|cp)$", "", unit["name"], flags=re.I))
@@ -74,6 +75,7 @@ class Module:
         function = header = None
         section = range_start = None
         ctor_at = 0
+        extabindex = []
         for line in (asm_dir / f"{unit}.s").read_text().splitlines():
             if line.startswith("/*"):
                 m = re.match(r"/\* ([0-9A-F]+) [0-9A-F]+ .*?\*/\t(.*)", line)
@@ -93,7 +95,7 @@ class Module:
             elif m := re.match(r"# \.(\w+):0x[0-9A-F]+ \| 0x([0-9A-F]+) \| size: 0x([0-9A-F]+)", line):
                 header = (m[1], int(m[2], 16), int(m[3], 16))
             elif m := re.match(
-                    r"(?:\.section )?\.(text|ctors|dtors|rodata|data|bss|sdata2?|sbss2?|init|extab|extabindex)\b",
+                    r"(?:\.section\s+)?\.?(text|ctors|dtors|rodata|data|bss|sdata2?|sbss2?|init|extab|extabindex)\b",
                     line):
                 section = "." + m[1]
                 ctor_at = range_start
@@ -108,9 +110,13 @@ class Module:
             elif section == ".ctors" and (m := re.match(r"\s+\.4byte (\S+)", line)):
                 self.ctors.append((ctor_at, m[1]))
                 ctor_at += 4
+            elif section == ".extabindex" and (m := re.match(r"\s+\.4byte (\S+)", line)):
+                extabindex.append(m[1])
             elif m := re.match(r"\s+\.4byte ([A-Za-z_@\"].*)", line):
                 self.data_refs.append((unit, m[1].strip()))
         self.ctors.sort()
+        # extabindex entries are (function, size, exception table) triples
+        self.extab.update(extabindex[::3])
 
     def resolve(self, unit, expression):
         """(section, address) of `symbol[+0xN]` seen from `unit`, if data."""
@@ -684,6 +690,12 @@ def apply(module_name="rel", max_units=None, only_templates=()):
     for function in module.functions:
         template = by_key.get(normalize(function)[0])
         if template is None or not auto_unit(module_name, function.unit):
+            continue
+        if function.name in module.extab:
+            # the split hands the function's extab/extabindex to its unit, but
+            # template source has no exception handling to emit them
+            rejected.append((Candidate(function, template, {}),
+                             "retail function has an exception table"))
             continue
         args = arguments(by_name[template.reference], function, template,
                          owner[template.reference], module)
