@@ -1915,6 +1915,9 @@ ig/igA_c66c.cpp:
 ig/igA_c704.cpp:
 	.text       start:0x8005C704 end:0x8005C784
 
+ig/igA_c784.cpp:
+	.text       start:0x8005C784 end:0x8005C838
+
 ig/igMeta_8005C970.cpp:
 	.text       start:0x8005C970 end:0x8005C9DC
 
