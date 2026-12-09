@@ -1687,6 +1687,9 @@ ig/igMeta_8005D010.cpp:
 ig/igMeta_8005D020.cpp:
 	.text       start:0x8005D020 end:0x8005D060
 
+ig/igA_d060.cpp:
+	.text       start:0x8005D060 end:0x8005D144
+
 ig/igObjectRefArrayMetaField.cpp:
 	.text       start:0x8005D144 end:0x8005D408
 

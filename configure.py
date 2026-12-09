@@ -693,6 +693,7 @@ config.libs = [
             Equivalent("ig/igNamedObject.cpp"),
             Equivalent("ig/igNonRefCountedObjectList.cpp"),
             Equivalent("ig/igObjectList.cpp"),
+            Equivalent("ig/igA_d060.cpp"),
             Equivalent("ig/igObjectRefArrayMetaField.cpp"),
             Equivalent("ig/igObjectArray.cpp"),
             Object(Matching, "ig/igMeta_80050A64.cpp"),
