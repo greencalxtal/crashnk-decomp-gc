@@ -61,6 +61,8 @@ main/twins/t_8002c3ec
 	get_global fn_8002C3FC s1=lbl_80232BB0
 main/twins/t_8002c40c
 	pool_alloc fn_8002C40C s1=lbl_80232C04 s2=fn_8002CA94
+main/twins/t_8002c47c
+	bits_34_3 fn_8002C47C
 main/twins/t_8002c488
 	get_global fn_8002C488 s1=lbl_80232BF0
 	get_global fn_8002C498 s1=lbl_80232BF4
@@ -222,6 +224,8 @@ main/twins/t_800399cc
 	getmeta fn_800399CC s1=lbl_80232F98 s2=fn_80039890
 main/twins/t_80039b68
 	getmeta fn_80039B68 s1=lbl_80233000 s2=fn_8003BBB0
+main/twins/t_80039c6c
+	bits_34_2 fn_80039C6C
 main/twins/t_80039c78
 	pool_alloc fn_80039C78 s1=lbl_80232FE4 s2=fn_8003A334
 main/twins/t_80039ce8
@@ -460,6 +464,8 @@ main/twins/t_80045464
 	get_global fn_80045474 s1=lbl_80233368
 main/twins/t_80045484
 	pool_alloc fn_80045484 s1=lbl_80233394 s2=fn_80045CE0
+main/twins/t_800454f4
+	bits_34_2 fn_800454F4
 main/twins/t_80045570
 	get_global fn_80045570 s1=lbl_80233380
 	get_global fn_80045580 s1=lbl_80233384
@@ -538,6 +544,8 @@ main/twins/t_80047b2c
 	getmeta fn_80047B2C s1=lbl_802333C8 s2=fn_800479E0
 main/twins/t_80047d40
 	pool_alloc fn_80047D40 s1=lbl_802333FC s2=fn_800483D4
+main/twins/t_80047db0
+	bits_34_3 fn_80047DB0
 main/twins/t_80047dbc
 	get_global fn_80047DBC s1=lbl_802333E8
 	get_global fn_80047DCC s1=lbl_802333EC
@@ -1000,6 +1008,8 @@ main/twins/t_800713e8
 	singleton fn_800713E8 s1=lbl_80233D1C s3=lbl_80233D18
 main/twins/t_80071478
 	pool_alloc fn_80071478 s1=lbl_80233D34 s2=fn_80071C74
+main/twins/t_800714e8
+	bits_34_2 fn_800714E8
 main/twins/t_800714f4
 	get_global fn_800714F4 s1=lbl_80233D20
 	get_global fn_80071504 s1=lbl_80233D24
@@ -1039,6 +1049,8 @@ main/twins/t_80071dcc
 	singleton fn_80071DCC s1=lbl_80233D34 s3=lbl_80233D30
 main/twins/t_80071e5c
 	pool_alloc fn_80071E5C s1=lbl_80233D4C s2=fn_80072624
+main/twins/t_80071ecc
+	bits_34_3 fn_80071ECC
 main/twins/t_80071ed8
 	get_global fn_80071ED8 s1=lbl_80233D38
 	get_global fn_80071EE8 s1=lbl_80233D3C
@@ -5959,6 +5971,9 @@ main/twins/t_801ab050
 	register_metaobject fn_801AB050 s1=lbl_801EAE78 s2=fn_801AB38C
 main/twins/t_801ab38c
 	forward_call fn_801AB38C s1=fn_801ABF10
+main/twins/t_801ab840
+	global_pair_store fn_801AB840 s1=lbl_802761D8
+	global_pair_store fn_801AB850 s1=lbl_802761E0
 main/twins/t_801acd04
 	leaf_801a9134 fn_801ACD04 s1=lbl_802763E8 s2=lbl_802763EC
 main/twins/t_801acd90
@@ -5972,6 +5987,8 @@ main/twins/t_801acdf4
 main/twins/t_801ae5c4
 	forward_call fn_801AE5C4 s1=fn_801AEA34
 	forward_call fn_801AE5E4 s1=fn_801ACD90
+main/twins/t_801ae61c
+	nullcheck_field4 fn_801AE61C
 main/twins/t_801ae634
 	leaf_801ae634 fn_801AE634
 main/twins/t_801aed28
@@ -6183,6 +6200,8 @@ main/twins/t_801dfe60
 	forward_call fn_801DFE80 s1=fn_801AF4F8
 main/twins/t_801dfea8
 	forward_call fn_801DFEA8 s1=fn_801AF780
+main/twins/t_801e3d28
+	nullcheck_field4 fn_801E3D28
 main/twins/t_801e3f28
 	leaf_80114efc fn_801E3F28
 main/twins/t_801e60e8
