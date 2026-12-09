@@ -6247,7 +6247,7 @@ auto/tu_1a0290.cpp:
 rel/twins/t_1a02f0.cpp:
 	.text       start:0x001A02F0 end:0x001A0330
 
-auto/tu_1a0330.cpp:
+rel/rel_1a0330.cpp:
 	.text       start:0x001A0330 end:0x001A0390
 
 rel/twins/t_1a0390.cpp:
