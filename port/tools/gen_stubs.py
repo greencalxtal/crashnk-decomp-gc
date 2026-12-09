@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Generate loud stubs for every symbol the linked code needs and nobody defines.
+
+    python3 port/tools/gen_stubs.py --out stubs.c --report stubs.txt \\
+        --cxx g++ --arch-flags=-m32 --objects-file objects.txt
+
+Undefined = undefined in some object, minus defined in any object, minus
+exported by the host libraries (libc, libm, libstdc++, libgcc_s, found with
+`<cxx> -print-file-name`). When a host library cannot be found (no 32-bit
+multilib), only names that look like decomp symbols are stubbed.
+
+Each stub is either
+  - a function that calls port_trap("<symbol>") (prints the name, aborts), or
+  - a data object on its own PROT_NONE pages (any access reports the symbol),
+    sized from config/GCNE7D/symbols*.txt when the symbol is listed there.
+
+Function or data is decided by, in order: the symbols files (type:function /
+type:object), the name (fn_*, sub_* functions; lbl_*, __vt__* data; _ZTV/_ZTI/
+_ZTS data), then the relocations that reference it (a call means function).
+"""
+import argparse
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PAGE = 4096
+
+DECOMP_LIKE = re.compile(
+    r"^(fn_|lbl_|sub_|gap_|zz_|jumptable_|str_|float_|double_|__vt__|__sinit|_ZN[0-9]|_ZTV|_ZTI|_ZTS|_Z[0-9])")
+# Names the host toolchain provides even when the library lookup is not possible.
+HOST_LIKE = re.compile(r"^(__cxa_|__gxx_|_Unwind_|__stack_chk|__dso_handle|_GLOBAL_OFFSET_TABLE_|"
+                       r"_ZNSt|_ZNKSt|_ZSt|_ZTVN10__cxxabiv|_Znw|_Zna|_Zdl|_Zda|_ZTI[A-Za-z]|"
+                       r"__gmon_start__|_ITM_|_init|_fini|_start|__libc|__asan|__ubsan)")
+
+
+def sh(cmd):
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+def nm(path, extra=()):
+    r = sh(["nm", "-P", *extra, str(path)])
+    for line in r.stdout.splitlines():
+        parts = line.split()
+        if len(parts) >= 2:
+            yield parts[0], parts[1], (int(parts[3], 16) if len(parts) > 3 else 0)
+
+
+def load_symbols_files():
+    """name -> (kind, size) from the dtk symbols files."""
+    info = {}
+    pat = re.compile(r"^(\S+)\s*=\s*\S+;\s*//\s*(.*)$")
+    for f in sorted((ROOT / "config/GCNE7D").glob("symbols*.txt")):
+        for line in f.read_text().splitlines():
+            m = pat.match(line)
+            if not m:
+                continue
+            name, attrs = m.groups()
+            kind = re.search(r"type:(\w+)", attrs)
+            size = re.search(r"size:(0x[0-9A-Fa-f]+|\d+)", attrs)
+            if kind:
+                info[name] = (kind.group(1), int(size.group(1), 0) if size else 0)
+    return info
+
+
+def host_exports(cxx, arch):
+    """Set of symbols the host libraries export, or None if a library is missing."""
+    names, missing = set(), []
+    for lib in ("libc.so.6", "libm.so.6", "libstdc++.so.6", "libgcc_s.so.1"):
+        p = sh([cxx, *arch, f"-print-file-name={lib}"]).stdout.strip()
+        if not p or not Path(p).is_file():
+            missing.append(lib)
+            continue
+        for n, t, _ in nm(p, ("-D", "--defined-only")):
+            names.add(n.split("@")[0])
+    return names, missing
+
+
+def call_targets(objects, arch_is_32):
+    """Symbols that some object calls (PLT32/PC32 relocation in a code section)."""
+    calls, data_refs = set(), set()
+    for o in objects:
+        r = sh(["objdump", "-r", str(o)])
+        sect = ""
+        for line in r.stdout.splitlines():
+            m = re.match(r"RELOCATION RECORDS FOR \[(.*)\]", line)
+            if m:
+                sect = m.group(1)
+                continue
+            m = re.match(r"[0-9a-f]+\s+(R_\w+)\s+(\S+)", line)
+            if not m or not sect.startswith(".text"):
+                continue
+            typ, sym = m.groups()
+            sym = re.sub(r"[-+]0x[0-9a-f]+$", "", sym)
+            if typ in ("R_X86_64_PLT32", "R_386_PLT32"):
+                calls.add(sym)
+            elif typ in ("R_386_PC32",) and arch_is_32:
+                calls.add(sym)
+            else:
+                data_refs.add(sym)
+    return calls, data_refs
+
+
+def c_escape(s):
+    return s.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--report", required=True)
+    ap.add_argument("--cxx", default="g++")
+    ap.add_argument("--arch-flags", default="")
+    ap.add_argument("--objects-file", required=True, help="text file, one object path per line")
+    args = ap.parse_args()
+    arch = args.arch_flags.split()
+    names = [l.strip() for l in Path(args.objects_file).read_text().splitlines() if l.strip()]
+    objs = [Path(o) for o in names if Path(o).is_file()]
+    if not objs:
+        sys.exit("gen_stubs: no object files found in " + args.objects_file)
+
+    defined, undefined = set(), set()
+    for o in objs:
+        for n, t, _ in nm(o):
+            if t == "U":
+                undefined.add(n)
+            elif t in ("w", "v", "W", "V") and False:
+                pass
+            elif t.upper() not in ("U",) and t not in ("w", "v"):
+                defined.add(n)
+    # port_* is the port's own API (port_stub.h); the tables it declares come
+    # from the generated file itself.
+    need = {n for n in undefined - defined if not n.startswith("port_")}
+    host, missing = host_exports(args.cxx, arch)
+    note = ""
+    if missing:
+        note = f"host libraries not found ({', '.join(missing)}): stubbing decomp-like names only"
+        need = {n for n in need if DECOMP_LIKE.match(n) and not HOST_LIKE.match(n)}
+    else:
+        need = {n for n in need if n not in host and not HOST_LIKE.match(n)}
+
+    info = load_symbols_files()
+    calls, _ = call_targets(objs, "-m32" in arch)
+
+    fns, datas = [], []
+    for n in sorted(need):
+        kind, size = info.get(n, (None, 0))
+        if kind == "function":
+            fns.append(n)
+        elif kind == "object":
+            datas.append((n, size))
+        elif re.match(r"^(fn_|sub_)", n):
+            fns.append(n)
+        elif re.match(r"^(lbl_|__vt__|_ZTV|_ZTI|_ZTS|float_|double_|str_|jumptable_|gap_)", n):
+            datas.append((n, 0))
+        elif n in calls:
+            fns.append(n)
+        else:
+            datas.append((n, 0))
+
+    out = ["/* Generated by port/tools/gen_stubs.py. Do not edit. */",
+           '#include "port_stub.h"', ""]
+    out.append(f"/* {len(fns)} function stubs, {len(datas)} data stubs */")
+    out.append("")
+    for i, n in enumerate(fns):
+        # returns 0 so that survey mode (PORT_TRAP=continue) sees a null result
+        out.append(f'long long port_fn_{i}(void) __asm__("{c_escape(n)}");')
+        out.append(f'long long port_fn_{i}(void) {{ port_trap("{c_escape(n)}"); return 0; }}')
+    out.append("")
+    out.append("const char *const port_fn_stub_names[] = {")
+    out += [f'    "{c_escape(n)}",' for n in fns] or ["    0,"]
+    out.append("};")
+    out.append(f"const size_t port_fn_stub_count = {len(fns)};")
+    out.append("")
+    spans = []
+    for i, (n, size) in enumerate(datas):
+        span = max(PAGE, (max(size, 4) + PAGE - 1) // PAGE * PAGE)
+        spans.append(span)
+        out.append(f'char port_data_{i}[{span}] __asm__("{c_escape(n)}") '
+                   f'__attribute__((aligned({PAGE}), used, section(".bss.portdata")));')
+    out.append("")
+    out.append("const port_data_stub port_data_stubs[] = {")
+    for i, (n, size) in enumerate(datas):
+        out.append(f'    {{"{c_escape(n)}", port_data_{i}, {size or 4}, {spans[i]}}},')
+    if not datas:
+        out.append('    {0, 0, 0, 0},')
+    out.append("};")
+    out.append(f"const size_t port_data_stub_count = {len(datas)};")
+    Path(args.out).write_text("\n".join(out) + "\n")
+
+    rep = [f"# stubs: {len(fns)} functions (trap), {len(datas)} data (PROT_NONE)"]
+    if note:
+        rep.append(f"# {note}")
+    rep.append("")
+    rep.append("## functions")
+    rep += [f"{n}" for n in fns]
+    rep.append("")
+    rep.append("## data")
+    rep += [f"{n}\t{size or 4}" for n, size in datas]
+    Path(args.report).write_text("\n".join(rep) + "\n")
+    print(f"stubs: {len(fns)} functions, {len(datas)} data" + (f" ({note})" if note else ""))
+
+
+if __name__ == "__main__":
+    main()

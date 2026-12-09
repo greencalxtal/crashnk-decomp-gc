@@ -1,0 +1,169 @@
+/* port/src/port_runtime.c - trap runtime for the generated stubs, and the few
+ * symbols the port provides itself in place of the CodeWarrior/MSL runtime. */
+#define _GNU_SOURCE
+#include "port_stub.h"
+
+#include <setjmp.h>
+#include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+
+#define MAX_TRAPS 4096
+
+static port_trap_mode g_mode = PORT_TRAP_ABORT;
+static int g_mode_from_env;
+static sigjmp_buf *g_guard;
+static const char *g_blocker;
+static const char *g_names[MAX_TRAPS];
+static size_t g_count;
+
+static void load_env_mode(void)
+{
+    if (g_mode_from_env)
+        return;
+    g_mode_from_env = 1;
+    const char *e = getenv("PORT_TRAP");
+    if (!e)
+        return;
+    if (!strcmp(e, "stage"))
+        g_mode = PORT_TRAP_STAGE;
+    else if (!strcmp(e, "continue"))
+        g_mode = PORT_TRAP_CONTINUE;
+    else if (!strcmp(e, "abort"))
+        g_mode = PORT_TRAP_ABORT;
+    else
+        fprintf(stderr, "port: PORT_TRAP=%s ignored (abort|stage|continue)\n", e);
+}
+
+void port_trap_set_mode(port_trap_mode mode)
+{
+    g_mode_from_env = 1; /* an explicit call wins over the environment */
+    g_mode = mode;
+}
+
+port_trap_mode port_trap_get_mode(void)
+{
+    load_env_mode();
+    return g_mode;
+}
+
+static int remember(const char *name)
+{
+    for (size_t i = 0; i < g_count; i++)
+        if (g_names[i] == name || !strcmp(g_names[i], name))
+            return 0;
+    if (g_count < MAX_TRAPS)
+        g_names[g_count++] = name;
+    return 1;
+}
+
+size_t port_trap_count(void) { return g_count; }
+const char *port_trap_name(size_t i) { return i < g_count ? g_names[i] : NULL; }
+const char *port_last_blocker(void) { return g_blocker; }
+
+void port_trap(const char *symbol)
+{
+    load_env_mode();
+    void *caller = __builtin_return_address(0);
+    int first = remember(symbol);
+    if (g_mode == PORT_TRAP_CONTINUE) {
+        if (first)
+            fprintf(stderr, "port: [trap #%zu] %s (called from %p), continuing\n", g_count, symbol, caller);
+        return;
+    }
+    fprintf(stderr, "port: TRAP: %s is not decompiled yet (called from %p)\n", symbol, caller);
+    fflush(stderr);
+    if (g_mode == PORT_TRAP_STAGE && g_guard) {
+        g_blocker = symbol;
+        siglongjmp(*g_guard, 1);
+    }
+    abort();
+}
+
+int port_guard(void (*fn)(void *), void *arg)
+{
+    sigjmp_buf jb;
+    sigjmp_buf *prev = g_guard;
+    g_blocker = NULL;
+    if (sigsetjmp(jb, 1)) {
+        g_guard = prev;
+        return 1;
+    }
+    g_guard = &jb;
+    fn(arg);
+    g_guard = prev;
+    return 0;
+}
+
+/* --- data stubs ----------------------------------------------------------- */
+
+static const port_data_stub *find_data_stub(const void *addr)
+{
+    for (size_t i = 0; i < port_data_stub_count; i++) {
+        const port_data_stub *s = &port_data_stubs[i];
+        if (!s->name)
+            continue;
+        if ((const char *)addr >= (const char *)s->addr && (const char *)addr < (const char *)s->addr + s->span)
+            return s;
+    }
+    return NULL;
+}
+
+static void on_segv(int sig, siginfo_t *info, void *ctx)
+{
+    (void)ctx;
+    const port_data_stub *s = find_data_stub(info->si_addr);
+    if (s) {
+        fprintf(stderr, "port: TRAP: data %s (offset 0x%lx) is not provided yet\n", s->name,
+                (unsigned long)((const char *)info->si_addr - (const char *)s->addr));
+        fflush(stderr);
+        if (port_trap_get_mode() == PORT_TRAP_STAGE && g_guard) {
+            remember(s->name);
+            g_blocker = s->name;
+            /* the faulting page stays PROT_NONE; unblock the signal and unwind */
+            siglongjmp(*g_guard, 1);
+        }
+        abort();
+    }
+    fprintf(stderr, "port: fatal signal %d at %p (not a data stub)\n", sig, info->si_addr);
+    fflush(stderr);
+    signal(sig, SIG_DFL);
+    raise(sig);
+}
+
+/* Early constructor: runs before the static initializers of the decompiled
+ * units, so a static initializer reading a missing symbol is caught. */
+__attribute__((constructor(101))) void port_data_guard_install(void)
+{
+    static int done;
+    if (done)
+        return;
+    done = 1;
+    struct sigaction sa;
+    memset(&sa, 0, sizeof sa);
+    sa.sa_sigaction = on_segv;
+    sa.sa_flags = SA_SIGINFO | SA_NODEFER;
+    sigemptyset(&sa.sa_mask);
+    sigaction(SIGSEGV, &sa, NULL);
+    sigaction(SIGBUS, &sa, NULL);
+    const char *off = getenv("PORT_NO_DATA_GUARD");
+    if (off && *off == '1')
+        return;
+    for (size_t i = 0; i < port_data_stub_count; i++) {
+        const port_data_stub *s = &port_data_stubs[i];
+        if (s->name)
+            mprotect(s->addr, s->span, PROT_NONE);
+    }
+}
+
+/* --- symbols the port provides in place of the MSL/CodeWarrior runtime ------ */
+
+/* MSL <float.h> reads FLT_EPSILON/FLT_MAX/FLT_MIN through int arrays (see
+ * include/rel/float_statics.h); almost every REL unit's static initializer
+ * copies them, so they must exist before main. Values: IEEE single. */
+int __float_epsilon[1] = {0x34000000}; /* FLT_EPSILON = 2^-23 */
+int __float_max[1] = {0x7F7FFFFF};     /* FLT_MAX */
+int __float_min[1] = {0x00800000};     /* FLT_MIN */

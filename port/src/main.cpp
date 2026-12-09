@@ -1,0 +1,197 @@
+// port/src/main.cpp - engine core bring-up of the PC build (P0).
+//
+// Runs the init chain one stage at a time and says how far it gets. Every
+// function that is not decompiled yet is a generated trap stub (port_stub.h),
+// so the first stage that needs one stops there and names it.
+//
+//   crashnk_port              each stage stops at its first trap, the next
+//                             stage still runs (PORT_TRAP=stage)
+//   crashnk_port --survey     traps return 0 and the run goes on, listing every
+//                             stub a stage needs in call order (PORT_TRAP=continue)
+//   crashnk_port --abort      the first trap aborts the process (PORT_TRAP=abort)
+//
+// Exit status: 0 when every stage passes, 1 when a stage is blocked, 2 on a
+// failed self-check.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "port_stub.h"
+#include "ig/ig_arena.h"
+
+// --- engine entry points (symbols.txt names; stubs until decompiled) ----------
+extern "C" {
+// DOL 0x8001C578: builds the igArenaMemoryPool igMetaObject through fn_80057240
+// (the generic igMetaObject builder, "igMetaObject: " string).
+void *igArenaMemoryPool_getMetaObject(void);
+// DOL 0x80052638: same for igMemoryPool, the pool base class.
+void *igMemoryPool_getMetaObject(void);
+// REL .text 0x4030: the boot step that carries the "initIGMemPools" name
+// (lbl_1_data_CF0); called from the boot unit at 0x81C. `self` is a game
+// object whose layout is unknown (it touches +0x58..+0x80), so the stage
+// passes a zeroed block: enough to reach the first missing callee.
+void fn_1_4030(void *self);
+}
+
+struct Stage {
+    const char *name;
+    const char *what;
+    void (*run)(void *);
+    int self_check; // a failed check is a bug of the port, not a missing function
+};
+
+static int g_failed_check;
+
+static void expect(bool ok, const char *msg)
+{
+    if (!ok) {
+        fprintf(stderr, "port: SELF-CHECK FAILED: %s\n", msg);
+        g_failed_check = 1;
+    }
+}
+
+// 1. The platform layer: layout assumptions and endian helpers of the prelude.
+static void stage_platform(void *)
+{
+#if PORT_ILP32
+    expect(sizeof(void *) == 4 && sizeof(long) == 4, "ILP32 layout");
+#endif
+    unsigned char be[8] = {0x12, 0x34, 0x56, 0x78, 0x9A, 0xBC, 0xDE, 0xF0};
+    expect(port_load_be16(be) == 0x1234, "port_load_be16");
+    expect(port_load_be32(be) == 0x12345678u, "port_load_be32");
+    expect(port_load_be64(be) == 0x123456789ABCDEF0ull, "port_load_be64");
+    unsigned char buf[4];
+    port_store_bef32(buf, 1.0f);
+    expect(buf[0] == 0x3F && buf[1] == 0x80 && buf[2] == 0 && buf[3] == 0, "port_store_bef32 (1.0f = 3F800000)");
+    expect(port_load_bef32(buf) == 1.0f, "port_load_bef32");
+    extern int __float_epsilon[], __float_max[], __float_min[];
+    float eps, mx, mn;
+    memcpy(&eps, __float_epsilon, 4);
+    memcpy(&mx, __float_max, 4);
+    memcpy(&mn, __float_min, 4);
+    expect(eps == 1.1920929e-07f && mx == 3.4028235e+38f && mn == 1.17549435e-38f, "MSL float limits provided by the port");
+}
+
+// 2. Decompiled engine code that runs today: igArenaMemoryPool::getMemorySize
+// (src/ig/igArenaMemoryPool.cpp) on a synthetic block.
+static void stage_arena_getMemorySize(void *)
+{
+    alignas(16) static unsigned char heap[256];
+    unsigned char *payload = heap + 32;
+    igArenaBlock hdr;
+    memset(&hdr, 0, sizeof hdr);
+    hdr.size = 0x40;
+    hdr.bit = 0;
+    memcpy(payload - 4, &hdr, 4);
+    igArenaMemoryPool pool;
+    memset(&pool, 0, sizeof pool); // _70 = 0: no debug prefix
+    igU32 size = pool.getMemorySize(payload);
+    expect(size == 0x40, "igArenaMemoryPool::getMemorySize returned 0x40 for a 0x40-byte short-header block");
+    printf("      getMemorySize(payload) = 0x%X\n", (unsigned)size);
+}
+
+// 3. igMetaObject registry: the first class meta object the engine builds.
+static void stage_meta_registry(void *)
+{
+    void *meta = igArenaMemoryPool_getMetaObject();
+    printf("      igArenaMemoryPool meta object = %p\n", meta);
+    expect(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
+}
+
+// 4. igMemory pools: the pool base class meta object.
+static void stage_memory_pool_meta(void *)
+{
+    void *meta = igMemoryPool_getMetaObject();
+    printf("      igMemoryPool meta object = %p\n", meta);
+    expect(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
+}
+
+// 5. The REL boot step "initIGMemPools".
+static void stage_init_igmempools(void *)
+{
+    alignas(16) static unsigned char self[0x100];
+    memset(self, 0, sizeof self);
+    fn_1_4030(self);
+}
+
+static const Stage kStages[] = {
+    {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
+    {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
+    {"meta-registry", "igMetaObject registry: igArenaMemoryPool_getMetaObject", stage_meta_registry, 0},
+    {"pool-meta", "igMemoryPool_getMetaObject", stage_memory_pool_meta, 0},
+    {"initIGMemPools", "REL boot step fn_1_4030 (\"initIGMemPools\")", stage_init_igmempools, 0},
+};
+
+int main(int argc, char **argv)
+{
+    bool mode_set = false;
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--survey")) {
+            port_trap_set_mode(PORT_TRAP_CONTINUE);
+            mode_set = true;
+        } else if (!strcmp(argv[i], "--abort")) {
+            port_trap_set_mode(PORT_TRAP_ABORT);
+            mode_set = true;
+        } else if (!strcmp(argv[i], "--list")) {
+            printf("%zu function stubs, %zu data stubs\n", port_fn_stub_count, port_data_stub_count);
+            return 0;
+        } else {
+            fprintf(stderr, "usage: %s [--survey | --abort | --list]\n", argv[0]);
+            return 64;
+        }
+    }
+    if (!mode_set && !getenv("PORT_TRAP"))
+        port_trap_set_mode(PORT_TRAP_STAGE);
+
+    printf("crashnk_port: Crash Nitro Kart (GCNE7D) engine core bring-up\n");
+#if PORT_ILP32
+    printf("layout: ILP32 (pointer %zu bytes, long %zu bytes): GameCube struct layout\n", sizeof(void *), sizeof(long));
+#else
+    printf("WARNING: 64-bit host-dev smoke build (pointer %zu bytes): NOT the GameCube layout, "
+           "checks only that the scaffold links and traps work\n", sizeof(void *));
+#endif
+    printf("stubs: %zu functions (trap), %zu data (guard pages); trap mode: %s\n\n", port_fn_stub_count,
+           port_data_stub_count,
+           port_trap_get_mode() == PORT_TRAP_ABORT ? "abort" : port_trap_get_mode() == PORT_TRAP_STAGE ? "stage" : "continue");
+
+    const size_t n = sizeof kStages / sizeof kStages[0];
+    int passed = 0, blocked = 0;
+    const char *first_blocker = nullptr;
+    for (size_t i = 0; i < n; i++) {
+        const Stage &s = kStages[i];
+        printf("[%zu/%zu] %s: %s\n", i + 1, n, s.name, s.what);
+        fflush(stdout);
+        size_t traps_before = port_trap_count();
+        int failed_before = g_failed_check;
+        int unwound = port_guard(s.run, nullptr);
+        if (unwound) {
+            blocked++;
+            const char *b = port_last_blocker();
+            printf("      BLOCKED by %s\n", b ? b : "?");
+            if (!first_blocker)
+                first_blocker = b;
+        } else if (g_failed_check != failed_before) {
+            printf("      FAILED\n");
+        } else if (port_trap_count() != traps_before) {
+            blocked++;
+            printf("      BLOCKED (survey): %zu stub(s) hit\n", port_trap_count() - traps_before);
+            if (!first_blocker)
+                first_blocker = port_trap_name(traps_before);
+        } else {
+            passed++;
+            printf("      ok\n");
+        }
+    }
+
+    printf("\nengine core init: %d of %zu stages pass, %d blocked%s%s\n", passed, n, blocked,
+           first_blocker ? ", first blocker: " : "", first_blocker ? first_blocker : "");
+    if (port_trap_count()) {
+        printf("stubs hit, in order:\n");
+        for (size_t i = 0; i < port_trap_count(); i++)
+            printf("  %2zu. %s\n", i + 1, port_trap_name(i));
+    }
+    if (g_failed_check)
+        return 2;
+    return blocked ? 1 : 0;
+}
