@@ -7012,7 +7012,7 @@ auto/tu_1daaa8.cpp:
 	.text       start:0x001DAAA8 end:0x001DAC08
 	.ctors      start:0x00000610 end:0x00000614
 
-auto/tu_1dac08.cpp:
+rel/rel_1dac08.cpp:
 	.text       start:0x001DAC08 end:0x001DAC38
 
 rel/twins/t_1dac38.cpp:
