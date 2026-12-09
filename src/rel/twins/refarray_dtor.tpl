@@ -1,6 +1,7 @@
 //@ reference: fn_1_1B21D0
 // destructor of a reference-counted pointer array: releases every element,
 // frees the item buffer, deletes self when flags > 0
+#include "rel/twins.h"
 extern "C" void* ${s1}[];
 extern "C" void ${s2}(TwinRefObj* obj);
 extern "C" void ${s3}(void* ptr);
