@@ -2191,6 +2191,9 @@ ig/igA_f7fc.cpp:
 ig/igA_f970.cpp:
 	.text       start:0x8005F970 end:0x8005F9D8
 
+ig/igA_f9d8.cpp:
+	.text       start:0x8005F9D8 end:0x8005FB6C
+
 ig/igMeta_8005FB6C.cpp:
 	.text       start:0x8005FB6C end:0x8005FB9C
 
