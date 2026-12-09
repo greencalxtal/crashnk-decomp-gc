@@ -6,7 +6,10 @@ PORT` only, GameCube build untouched). Plan: `PLAN.md` section 5.
 
 State: `crashnk_port` builds, links and runs; the engine core does **not**
 initialise yet because the engine functions it needs are not decompiled.
-"Blockers" below lists them in order.
+"Blockers" below lists them in order. The whole engine object/meta range of
+the DOL is decompiled now, so the meta registration entry point is real code;
+what blocks it are the generic helpers behind it (`fn_80028178`,
+`fn_80057240`).
 
 ## Build
 
@@ -64,12 +67,17 @@ with their first error in `gen/report.txt`; they never stop the build. `src/` is
 never edited; when decompiled code needs a port-only change it goes in an
 `#ifdef PORT` guard.
 
-Today: 626 units compile (609 twin sources, 17 hand-written), 0 pending.
+Today: 1915 units compile (1751 twin sources, 164 hand-written), 3 pending
+(three twin forward-call thunks that declare the MSL `strcmp`/`strcpy`/`memcpy`
+as `extern "C" void ...()`, which conflicts with the host libc prototypes).
 
 - **Shims** (`SHIMS` in `gen_port.py`, textual, applied to a copy in `gen/`):
   `extern "C" extern` -> `extern "C"` (mwcc accepts it, g++ does not; the 6
-  `evt_apply_setters_*` units). Add a row when a new unit needs one, with the
-  reason.
+  `evt_apply_setters_*` units), and the MSL `memset(void*, int, u32)`
+  declaration of `ui_1b228c.cpp` -> `size_t` (on ILP32 `u32` is `unsigned
+  long` but the host libc uses `size_t` = `unsigned int`, a conflicting C
+  declaration on x86-32 and ARMv7). Add a row when a new unit needs one, with
+  the reason.
 - **Include overlay**: `include/` is the MSL/SDK tree (`stdio.h`, `string.h`,
   `stdlib.h`... would shadow the host libc), so units see only `dolphin/`,
   `ig/`, `rel/`, `macros.h`, `global.h` of it (symlinks in `gen/inc/`).
@@ -114,22 +122,31 @@ change).
 | # | Stage | Today |
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
-| 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: real engine code runs in the PC build |
-| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, builds the meta object through `fn_80057240`) | blocked |
-| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked |
-| 5 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked |
+| 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | blocked constructing the pool: `__ct__8igObjectFv` (`_ZN8igObjectC2Ev`, DOL `0x8005894C`) is not decompiled. In survey mode `getMemorySize` itself returns `0x40`, the expected value |
+| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80028178`, then `fn_80057240` |
+| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked: not decompiled (trap stub) |
+| 5 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked: not decompiled (trap stub) |
 
-**Blockers, in order**: `igArenaMemoryPool_getMetaObject`,
-`igMemoryPool_getMetaObject`, `fn_1_4030`. The `--survey` list is only the
-entry points: behind them wait `fn_80057240` (the generic igMetaObject builder,
-`docs/SYMBOLS.md`) and `fn_1_40A8`, `fn_1_44EC`, `fn_800DF1E0`, `fn_800DF1EC`
-(the callees of `fn_1_4030`), none decompiled yet. Next step once the engine-core
-workers merge: replace the three entry points in `main.cpp` by the real engine
-init call chain and re-run `--survey` for the next list.
+**Blockers, in order** (what `--survey` reports): `_ZN8igObjectC2Ev`
+(stage 2), `fn_80028178` and `fn_80057240` (stage 3), `igMemoryPool_getMetaObject`
+(stage 4), `fn_1_4030` (stage 5). Behind the stage-3 builder, the arguments of
+`igArenaMemoryPool_getMetaObject` name `igMemoryPool_getMetaObject` (parent),
+`fn_8001C6E8`/`fn_8001C69C` (decompiled) and `fn_8001C454`/`fn_8001C6F8` (not
+decompiled); behind `fn_1_4030` wait `fn_1_40A8`, `fn_1_44EC`, `fn_800DF1E0`,
+`fn_800DF1EC`, none decompiled yet. Next step once these are decompiled:
+nothing in `main.cpp` needs to change for stages 3-5, the stubs disappear at
+the next configure.
+
+`--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
+follows an unusable stub result ends that stage (reported as blocked) instead
+of killing the process.
 
 Done criterion of P0 ("the engine core initialises in the PC build") is **not
-met**: the scaffold builds, links and runs, and the missing symbols are
-documented above, as the task allows when the decompiled code is not enough yet.
+met**: the scaffold builds, links and runs, one stage passes and the missing
+symbols are documented above, as the task allows when the decompiled code is
+not enough yet. The second pass moved the meta-registry entry point from a stub
+to real decompiled code; the chain now stops in the shared helpers behind it,
+not in the class registration units themselves.
 
 ## Hazards for the next steps
 
@@ -149,14 +166,20 @@ documented above, as the task allows when the decompiled code is not enough yet.
 - **Static initializers**: every REL unit copies FLT_EPSILON/MAX/MIN at start-up
   (`include/rel/float_statics.h`); the port defines the three int arrays.
 
-## Verified here (2026-12-09)
+## Verified here (2026-12-09, second pass)
 
-- `PORT_ARCH=host-dev` (64-bit): configure, build (626 units + runtime + stubs),
-  link and run work; stage 2 runs decompiled engine code; stages 3-5 trap;
-  `--abort` aborts with the symbol name.
-- All 626 units compile with `g++ -m32 -ffreestanding -fsyntax-only` and as
-  objects against a stub libc header set, with the ILP32 static asserts active,
-  and `gen_stubs.py` produces the same stub list from the 32-bit objects.
+- `PORT_ARCH=host-dev` (64-bit): configure, build (1915 units + runtime +
+  stubs), link and run work. Stage 1 passes; stage 2 is blocked by the
+  `igObject` constructor; stage 3 runs the real `igArenaMemoryPool_getMetaObject`
+  and is blocked by `fn_80028178`; stages 4-5 trap at their entry points.
+  `--survey` reaches every stage and lists the stubs in call order;
+  `--abort` aborts at the first one.
+- All 1915 units compile with `g++ -m32 -fsyntax-only` against a stub 32-bit
+  libc header set (`/tmp`, not in the repo), with the ILP32 static asserts
+  active. That check is what found the `u32` vs `size_t` `memset` declaration
+  now shimmed.
+- The GameCube build stays green after the one `include/ig/ig_arena.h` change
+  (a static assert guarded for 64-bit hosts): both retail hashes OK.
 - **Not verified**: a real `-m32` link and run. This machine has no
   `gcc-multilib`/`g++-multilib`/`libc6-dev-i386` (only the 32-bit `libc6` runtime)
   and no sudo; the `x86-32` path of `CMakeLists.txt` and the 32-bit execution of

@@ -20,17 +20,24 @@
 #include "port_stub.h"
 #include "ig/ig_arena.h"
 
-// --- engine entry points (symbols.txt names; stubs until decompiled) ----------
+// --- engine entry points (symbols.txt names) ----------------------------------
+// Each getMetaObject returns its meta object through a hidden result pointer
+// (mwcc ABI: igMetaObject** in the first argument slot), as the IG_GMO_*
+// macros of include/ig/ig_twins.h declare it. igMetaObject is forward-declared
+// by ig/ig_object.h.
 extern "C" {
-// DOL 0x8001C578: builds the igArenaMemoryPool igMetaObject through fn_80057240
-// (the generic igMetaObject builder, "igMetaObject: " string).
-void *igArenaMemoryPool_getMetaObject(void);
-// DOL 0x80052638: same for igMemoryPool, the pool base class.
-void *igMemoryPool_getMetaObject(void);
-// REL .text 0x4030: the boot step that carries the "initIGMemPools" name
-// (lbl_1_data_CF0); called from the boot unit at 0x81C. `self` is a game
-// object whose layout is unknown (it touches +0x58..+0x80), so the stage
-// passes a zeroed block: enough to reach the first missing callee.
+// DOL 0x8001C578: decompiled (src/ig/igMeta_8001C578.cpp). Builds the
+// igArenaMemoryPool igMetaObject through fn_80057240 (the generic
+// igMetaObject builder, "igMetaObject: " string).
+void igArenaMemoryPool_getMetaObject(igMetaObject** out);
+// DOL 0x80052638: not decompiled yet (trap stub). Same shape for igMemoryPool,
+// the pool base class.
+void igMemoryPool_getMetaObject(igMetaObject** out);
+// REL .text 0x4030: not decompiled yet (trap stub). The boot step that carries
+// the "initIGMemPools" name (lbl_1_data_CF0); called from the boot unit at
+// 0x81C. `self` is a game object whose layout is unknown (it touches
+// +0x58..+0x80), so the stage passes a zeroed block: enough to reach the
+// first missing callee.
 void fn_1_4030(void *self);
 }
 
@@ -101,18 +108,21 @@ static void stage_arena_getMemorySize(void *)
 }
 
 // 3. igMetaObject registry: the first class meta object the engine builds.
+// Real decompiled code (igMeta_8001C578.cpp) from here on.
 static void stage_meta_registry(void *)
 {
-    void *meta = igArenaMemoryPool_getMetaObject();
-    printf("      igArenaMemoryPool meta object = %p\n", meta);
+    igMetaObject *meta = nullptr;
+    igArenaMemoryPool_getMetaObject(&meta);
+    printf("      igArenaMemoryPool meta object = %p\n", (void *)meta);
     expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
 }
 
 // 4. igMemory pools: the pool base class meta object.
 static void stage_memory_pool_meta(void *)
 {
-    void *meta = igMemoryPool_getMetaObject();
-    printf("      igMemoryPool meta object = %p\n", meta);
+    igMetaObject *meta = nullptr;
+    igMemoryPool_getMetaObject(&meta);
+    printf("      igMemoryPool meta object = %p\n", (void *)meta);
     expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
 }
 

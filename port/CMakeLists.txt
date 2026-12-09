@@ -97,7 +97,11 @@ add_custom_command(
           --out "${PORT_STUBS_C}" --report "${CMAKE_BINARY_DIR}/stubs.txt"
           --cxx "${CMAKE_CXX_COMPILER}" "--arch-flags=${PORT_ARCH_FLAGS}"
           --objects-file "${CMAKE_BINARY_DIR}/objects.txt"
-  DEPENDS port_game port_rt port_main "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_stubs.py"
+  # The object files, not the object-library targets: a target dependency does
+  # not order this command after the compilations, so a newly added unit could
+  # still be missing from the stub list (duplicate definitions at link).
+  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main>
+          "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_stubs.py"
           "${PORT_REPO}/config/GCNE7D/symbols.txt" "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
   COMMENT "Generating trap stubs for undefined symbols"
   VERBATIM)

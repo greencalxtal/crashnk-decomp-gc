@@ -193,7 +193,10 @@ public:
     igU32 _8C;
 };
 
+/* The retail size is an ILP32 fact: host-dev (64-bit) has wider pointers. */
+#if !defined(PORT) || PORT_ILP32
 IG_STATIC_ASSERT(sizeof(igArenaMemoryPool) == 0x90, igarenamemorypool_is_0x90_bytes);
+#endif
 #endif
 
 /* igMallocMemoryPool is a sibling allocator named by GCNE7D pool asserts

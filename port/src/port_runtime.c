@@ -19,6 +19,7 @@ static sigjmp_buf *g_guard;
 static const char *g_blocker;
 static const char *g_names[MAX_TRAPS];
 static size_t g_count;
+static size_t g_stage_start; /* first trap of the running port_guard() stage */
 
 static void load_env_mode(void)
 {
@@ -88,6 +89,7 @@ int port_guard(void (*fn)(void *), void *arg)
     sigjmp_buf jb;
     sigjmp_buf *prev = g_guard;
     g_blocker = NULL;
+    g_stage_start = g_count;
     if (sigsetjmp(jb, 1)) {
         g_guard = prev;
         return 1;
@@ -115,18 +117,30 @@ static const port_data_stub *find_data_stub(const void *addr)
 static void on_segv(int sig, siginfo_t *info, void *ctx)
 {
     (void)ctx;
+    int survey = g_guard && port_trap_get_mode() == PORT_TRAP_CONTINUE;
     const port_data_stub *s = find_data_stub(info->si_addr);
     if (s) {
         fprintf(stderr, "port: TRAP: data %s (offset 0x%lx) is not provided yet\n", s->name,
                 (unsigned long)((const char *)info->si_addr - (const char *)s->addr));
         fflush(stderr);
-        if (port_trap_get_mode() == PORT_TRAP_STAGE && g_guard) {
+        if ((port_trap_get_mode() == PORT_TRAP_STAGE || survey) && g_guard) {
             remember(s->name);
             g_blocker = s->name;
             /* the faulting page stays PROT_NONE; unblock the signal and unwind */
             siglongjmp(*g_guard, 1);
         }
         abort();
+    }
+    /* Survey mode lets a stub return an unusable value and keeps going: the
+     * fault is the end of this stage's chain, not a bug of the port. Report the
+     * last stub of the stage and unwind to port_guard(). */
+    if (survey) {
+        const char *last = g_count > g_stage_start ? g_names[g_count - 1] : NULL;
+        fprintf(stderr, "port: [survey] signal %d at %p after %s, stopping this stage\n", sig,
+                info->si_addr, last ? last : "(no stub)");
+        fflush(stderr);
+        g_blocker = last ? last : "fatal signal";
+        siglongjmp(*g_guard, 1);
     }
     fprintf(stderr, "port: fatal signal %d at %p (not a data stub)\n", sig, info->si_addr);
     fflush(stderr);

@@ -63,6 +63,11 @@ REPLACED = [
 SHIMS = [
     ("extern-c-extern", r"\.cpp$", r'extern\s+"C"\s+extern\b', 'extern "C"',
      'mwcc accepts `extern "C" extern`, g++ does not'),
+    ("memset-size-t", r"ui_1b228c\.cpp$",
+     r'extern "C" void\* memset\(void\* p, int c, u32 n\);',
+     'extern "C" void* memset(void* p, int c, size_t n);',
+     'MSL declares memset with u32; on ILP32 (x86-32, ARMv7) u32 is `unsigned long` '
+     'but the host libc uses size_t = `unsigned int`, a conflicting C declaration'),
 ]
 
 
