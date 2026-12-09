@@ -125,16 +125,16 @@ def tu_boundaries(functions, objects, ctors):
 
 def parse_splits():
     """(header, hand-written units, old auto units), each unit being
-    {section: (start, end)}."""
+    {section: (start, end)} or, with attributes, (start, end, "align:4")."""
     header, *blocks = re.split(r"\n\n+", SPLITS.read_text().strip())
     units, old = {}, {}
     for block in blocks:
         name, *lines = block.splitlines()
         name = name.rstrip(":")
         (old if name.startswith(AUTO) else units)[name] = {
-            m[1]: (int(m[2], 16), int(m[3], 16))
+            m[1]: (int(m[2], 16), int(m[3], 16), *([m[4]] if m[4] else []))
             for line in lines
-            if (m := re.match(r"\s+(\S+)\s+start:(0x\w+) end:(0x\w+)", line))
+            if (m := re.match(r"\s+(\S+)\s+start:(0x\w+) end:(0x\w+)\s*(.*)", line))
         }
     return header, units, old
 
@@ -171,8 +171,8 @@ def write_splits(header, units):
     for name, sections in sorted(units.items(),
                                  key=lambda u: u[1].get(".text", (-1, -1))):
         lines = [f"{name}:"]
-        lines += [f"\t{s:<11} start:0x{a:08X} end:0x{b:08X}"
-                  for s, (a, b) in sections.items()]
+        lines += [" ".join([f"\t{s:<11} start:0x{a:08X} end:0x{b:08X}", *attrs])
+                  for s, (a, b, *attrs) in sections.items()]
         blocks.append("\n".join(lines))
     SPLITS.write_text("\n\n".join(blocks) + "\n")
 

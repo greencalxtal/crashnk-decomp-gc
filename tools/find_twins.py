@@ -1,0 +1,626 @@
+#!/usr/bin/env python3
+"""Twin functions: same instructions once symbols and labels are ignored.
+
+    python3 tools/find_twins.py                  # list and rank the groups
+    python3 tools/find_twins.py --template FN    # start a template from FN
+    python3 tools/find_twins.py --apply          # adopt the copies of templates
+
+Run `ninja` first: the input is dtk's disassembly under build/GCNE7D.
+
+A template (src/rel/twins/*.tpl) is the source of one solved function with its
+name and symbols replaced by $name, $s1, $s2... (symbols numbered by first use
+in the retail code). --apply writes every function of the REL that has the
+same instructions as a template's reference, and still belongs to an auto
+unit, to config/GCNE7D/twins.txt, splits_rel.txt and symbols_rel.txt.
+configure.py turns the manifest into one source per unit under
+build/GCNE7D/twins/. Usage notes: docs/PIPELINE.md.
+"""
+
+import argparse
+import bisect
+import collections
+import json
+import re
+import string
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BUILD = ROOT / "build/GCNE7D"
+CONFIG = ROOT / "config/GCNE7D"
+MANIFEST = CONFIG / "twins.txt"
+SYMBOLS = CONFIG / "symbols_rel.txt"
+TEMPLATES = ROOT / "src/rel/twins"
+SOURCES = BUILD / "twins"
+OUT = BUILD / "twins/report"
+PREFIX = "rel/twins/"
+
+
+# --- disassembly ------------------------------------------------------------
+
+class Function:
+    def __init__(self, name, scope, unit):
+        self.name, self.scope, self.unit = name, scope, unit
+        self.code = []              # instruction text
+        self.labels = {}            # local label -> instruction index
+        self.address = None
+
+    @property
+    def size(self):
+        return 4 * len(self.code)
+
+
+class Module:
+    def __init__(self, asm_dir, units):
+        self.functions = []
+        self.objects = {}           # (unit, name) -> (section, address, size)
+        self.globals = {}           # name -> (section, address, size)
+        self.data_refs = []         # (unit, symbol expression) of .4byte words
+        for unit in units:
+            self._read(asm_dir, re.sub(r"\.(c|cpp|cp)$", "", unit["name"], flags=re.I))
+        self.functions.sort(key=lambda f: f.address)
+
+    def _read(self, asm_dir, unit):
+        function = header = None
+        for line in (asm_dir / f"{unit}.s").read_text().splitlines():
+            if line.startswith("/*"):
+                m = re.match(r"/\* ([0-9A-F]+) [0-9A-F]+ .*?\*/\t(.*)", line)
+                if function is not None and m:
+                    if function.address is None:
+                        function.address = int(m[1], 16)
+                    function.code.append(m[2].strip())
+            elif line.startswith(".fn "):
+                name, scope = line[4:].rsplit(", ", 1)
+                function = Function(name.strip('"'), scope, unit)
+            elif line.startswith(".endfn"):
+                self.functions.append(function)
+                function = None
+            elif m := re.match(r"# \.(\w+):0x[0-9A-F]+ \| 0x([0-9A-F]+) \| size: 0x([0-9A-F]+)", line):
+                header = (m[1], int(m[2], 16), int(m[3], 16))
+            elif m := re.match(r"\.obj (\"[^\"]+\"|[^,]+), (\w+)", line):
+                name = m[1].strip('"')
+                self.objects[unit, name] = header
+                if m[2] != "local":
+                    self.globals[name] = header
+            elif function is not None and line.startswith(".L"):
+                function.labels[line.rstrip(":")] = len(function.code)
+            elif m := re.match(r"\s+\.4byte ([A-Za-z_@\"].*)", line):
+                self.data_refs.append((unit, m[1].strip()))
+
+    def resolve(self, unit, expression):
+        """(section, address) of `symbol[+0xN]` seen from `unit`, if data."""
+        m = re.match(r"\"?([^\"+\-]+)\"?([+\-]0x[0-9A-Fa-f]+)?$", expression)
+        if not m:
+            return None
+        found = self.objects.get((unit, m[1])) or self.globals.get(m[1])
+        return found and (found[0], found[1] + int(m[2] or "0", 16))
+
+
+def load(module):
+    config = json.loads((BUILD / "config.json").read_text())
+    if module == "rel":
+        units = next(m for m in config["modules"] if m["name"] == "main_rel")["units"]
+        return Module(BUILD / "main_rel/asm", units)
+    return Module(BUILD / "asm", config["units"])
+
+
+REGISTER = re.compile(r"(r\d+|f\d+|qr\d|cr\d([a-z]{2})?|lt|gt|eq|un|so|sp|rtoc)$")
+NUMBER = re.compile(r"-?(0x[0-9a-fA-F]+|\d+)(\(r\d+\))?$")
+SYMBOL = re.compile(
+    r"(?P<sym>\"[^\"]*\"|[^@(+\-]+)(?P<add>[+\-]0x[0-9A-Fa-f]+)?"
+    r"(?P<kind>@\w+)?(?P<base>\(r\d+\))?$")
+OPERANDS = re.compile(r", (?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")
+# compiler helpers are part of the code shape, not a choice of the source
+KEPT = ("_savegpr", "_restgpr", "_savefpr", "_restfpr")
+
+
+def normalize(function):
+    """(key, symbols): the instructions without symbols and label names, and
+    every symbol operand (`name[+addend]`) in order of appearance."""
+    key, symbols = [], []
+    for index, text in enumerate(function.code):
+        mnemonic, _, operands = text.partition(" ")
+        out = []
+        for op in OPERANDS.split(operands) if operands else []:
+            if op in function.labels:
+                out.append(f"L{function.labels[op] - index:+d}")
+            elif mnemonic.startswith(".") or NUMBER.match(op) or REGISTER.match(op):
+                out.append(op)
+            elif (m := SYMBOL.match(op)) and not m["sym"].startswith(KEPT):
+                symbols.append(m["sym"].strip('"') + (m["add"] or ""))
+                out.append(f"S{m['kind'] or ''}{m['base'] or ''}")
+            else:
+                out.append(op)
+        key.append(f"{mnemonic} {', '.join(out)}")
+    return "\n".join(key), symbols
+
+
+def unique(items):
+    return list(dict.fromkeys(items))
+
+
+def matched_names(module):
+    """Functions objdiff scores 100 % in the current report."""
+    report = json.loads((BUILD / "report.json").read_text())
+    return {
+        (unit["name"].removeprefix("main_rel/").removeprefix("main/"), f["name"])
+        for unit in report["units"]
+        if unit["name"].startswith("main_rel/") == (module == "rel")
+        for f in unit.get("functions", [])
+        if f.get("fuzzy_match_percent") == 100
+    }
+
+
+def group(functions):
+    groups = collections.defaultdict(list)
+    for function in functions:
+        groups[normalize(function)[0]].append(function)
+    return list(groups.values())
+
+
+# --- listing ----------------------------------------------------------------
+
+def listing(module_name):
+    module = load(module_name)
+    matched = matched_names(module_name)
+    templated = set()
+    if module_name == "rel":
+        by_name = {f.name: f for f in module.functions}
+        templated = {normalize(by_name[t.reference])[0]
+                     for t in templates().values() if t.reference}
+
+    rows = []
+    for members in group(module.functions):
+        if len(members) < 2:
+            continue
+        done = [f for f in members if (f.unit, f.name) in matched]
+        size = members[0].size
+        open_ = [f for f in members if f not in done]
+        rows.append({
+            "size": size,
+            "members": len(members),
+            "matched": len(done),
+            "unlock": size * len(open_),
+            "template": normalize(members[0])[0] in templated,
+            "example": open_[0].name if open_ else members[0].name,
+            "solved_by": done[0].name if done else None,
+            "functions": [[f.name, f"0x{f.address:X}", f.unit,
+                           (f.unit, f.name) in matched] for f in members],
+        })
+    rows.sort(key=lambda r: (-r["unlock"], -r["size"]))
+    unsolved = [r for r in rows if not r["matched"]]
+    partial = [r for r in rows if r["matched"] and r["unlock"]]
+
+    summary = [
+        f"{module_name.upper()}: {len(module.functions)} functions, "
+        f"{len(rows)} twin groups holding {sum(r['members'] for r in rows)} functions, "
+        f"{sum(r['size'] * (r['members'] - 1) for r in rows)} bytes of repeated copies",
+        f"  candidates (unmatched copies of a matched function): "
+        f"{sum(r['members'] - r['matched'] for r in partial)} functions, "
+        f"{sum(r['unlock'] for r in partial)} bytes in {len(partial)} groups",
+        f"  unsolved groups: {len(unsolved)}, {sum(r['unlock'] for r in unsolved)} bytes",
+    ]
+
+    def table(title, selected):
+        lines = [title, f"{'unlock':>8} {'size':>6} {'copies':>6} {'matched':>7}  "
+                 f"{'unmatched copies span':<23}  example"]
+        for r in selected:
+            solved = f"  (as {r['solved_by']})" if r["solved_by"] else ""
+            spread = [int(f[1], 16) for f in r["functions"] if not f[3]]
+            span = f"0x{min(spread):06X}..0x{max(spread):06X}" if spread else "-"
+            lines.append(f"{r['unlock']:8} {r['size']:6} {r['members']:6} "
+                         f"{r['matched']:7}  {span:<23}  {r['example']}{solved}")
+        return lines
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{module_name}_twins.txt").write_text("\n".join(
+        summary
+        + table("\nUnsolved groups, by the bytes solving one unlocks", unsolved)
+        + table("\nGroups with a matched member and unmatched copies", partial)
+        + table("\nFully matched groups", [r for r in rows if not r["unlock"]])
+    ) + "\n")
+    (OUT / f"{module_name}_twins.json").write_text(json.dumps(rows, indent=1))
+    print("\n".join(summary))
+    print("\n".join(table("  top unsolved groups:", unsolved[:10])))
+    print(f"full list: {OUT.relative_to(ROOT)}/{module_name}_twins.{{txt,json}}\n")
+
+
+# --- templates and manifest -------------------------------------------------
+
+class Template:
+    """Directives are `//@ key: value` lines:
+
+    reference  the solved function the template comes from
+    pool       the function is the static initializer of the unit, and symbol
+               $sN is the base of its .bss pool of `pad` + 12 bytes
+    pool_global  name of the variant to use when other functions read the pool
+    """
+
+    def __init__(self, path):
+        self.name = path.stem
+        text = path.read_text()
+        self.meta = dict(re.findall(r"^//@ (\w+):\s*(.*?)\s*$", text, re.M))
+        self.body = re.sub(r"^//@.*\n", "", text, flags=re.M)
+        self.reference = self.meta.get("reference")
+        self.used = {int(n) for n in re.findall(r"\$\{?s(\d+)", self.body)}
+        self.pool = None
+        if "pool" in self.meta:
+            symbol, pad = self.meta["pool"].split()
+            self.pool = (int(symbol.removeprefix("$s")), int(pad, 0))
+
+
+def templates():
+    return {p.stem: Template(p) for p in sorted(TEMPLATES.glob("*.tpl"))}
+
+
+def read_manifest():
+    """{unit stem: [(template name, function name, {placeholder: value})]}"""
+    units, stem = {}, None
+    if MANIFEST.is_file():
+        for line in MANIFEST.read_text().splitlines():
+            if not line.strip() or line.startswith("#"):
+                continue
+            if not line.startswith("\t"):
+                stem = line.strip()
+                units[stem] = []
+                continue
+            template, name, *args = line.split()
+            units[stem].append((template, name, dict(a.split("=") for a in args)))
+    return units
+
+
+def write_manifest(units):
+    lines = ["# Written by tools/find_twins.py --apply; configure.py reads it.",
+             "# unit, then one line per function: template function sN=symbol..."]
+    for stem, entries in sorted(units.items()):
+        lines.append(stem)
+        for template, name, args in entries:
+            values = [f"{k}={v}" for k, v in args.items()]
+            lines.append("\t" + " ".join([template, name, *values]))
+    MANIFEST.write_text("\n".join(lines) + "\n")
+
+
+def write_sources(out=SOURCES):
+    """One source per manifest unit under `out`; returns the unit names."""
+    known = templates()
+    names = []
+    for stem, entries in sorted(read_manifest().items()):
+        parts = [f"// Generated from {MANIFEST.relative_to(ROOT).as_posix()} "
+                 f"by tools/find_twins.py. Do not edit.\n"]
+        # headers with statics must come before the first function
+        entries = sorted(entries, key=lambda e: known[e[0]].pool is None)
+        for template, function, args in entries:
+            body = string.Template(known[template].body).substitute(args, name=function)
+            parts.append(f"\n// {function}: {template}\n{body}")
+        name = f"{PREFIX}{stem}.cpp"
+        path = Path(out) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = "".join(parts)
+        if not path.is_file() or path.read_text() != text:
+            path.write_text(text)
+        names.append(name)
+    return names
+
+
+def skeleton(name):
+    """Print a template for a matched function of a hand-written unit."""
+    module = load("rel")
+    function = next((f for f in module.functions if f.name == name), None)
+    if function is None:
+        sys.exit(f"{name}: not a REL function")
+    key, symbols = normalize(function)
+    copies = [f for f in module.functions
+              if f is not function and normalize(f)[0] == key]
+    source = ROOT / "src" / f"{function.unit}.cpp"
+    text = source.read_text() if source.is_file() else ""
+    m = re.search(rf"^[^\n;]*\b{re.escape(name)}\s*\([^;{{]*\{{", text, re.M)
+    body = f"// write the body of {name} here\n"
+    if m:
+        depth, end = 1, m.end()
+        while depth and end < len(text):
+            depth += {"{": 1, "}": -1}.get(text[end], 0)
+            end += 1
+        body = text[m.start():end] + "\n"
+    for number, symbol in enumerate(unique(symbols), 1):
+        body = re.sub(rf"\b{re.escape(symbol)}\b", f"${{s{number}}}", body)
+    body = re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
+    print(f"//@ reference: {name}")
+    print(f"// {len(copies)} copies, {function.size} bytes each. Symbols: "
+          + ", ".join(f"$s{i}={s}" for i, s in enumerate(unique(symbols), 1)))
+    print("// Add the declarations and types it needs (include/rel/twins.h), then")
+    print("// save as src/rel/twins/<name>.tpl and run --apply.")
+    print(body, end="")
+
+
+# --- adoption ---------------------------------------------------------------
+
+class Candidate:
+    def __init__(self, function, template, args):
+        self.function, self.template, self.args = function, template, args
+        self.ctors = self.bss = None        # (start, end) the unit takes over
+        self.bss_symbols = []               # (address, name, scope)
+
+
+def arguments(reference, copy, template):
+    """Placeholder values for `copy`, or the reason it cannot use `template`."""
+    ref_symbols = normalize(reference)[1]
+    symbols = normalize(copy)[1]
+    mapping = {}
+    for ref, new in zip(ref_symbols, symbols):
+        if mapping.setdefault(ref, new) != new:
+            return "different symbol pattern"
+    args = {}
+    for number, ref in enumerate(unique(ref_symbols), 1):
+        new = mapping[ref]
+        if number in template.used:
+            if re.search(r"[+\-]0x", new) or not re.match(r"[A-Za-z_]\w*$", new):
+                return "operand is not a plain symbol"
+            args[f"s{number}"] = new
+        elif template.pool and number == template.pool[0]:
+            continue
+        elif new != ref:
+            return f"symbol {number} differs and the template does not take it"
+    return args
+
+
+def references_into(module, ranges, owners):
+    """For sorted, disjoint .bss `ranges`: offsets of each that code or data
+    other than its owner refers to."""
+    starts = [a for a, _ in ranges]
+    found = collections.defaultdict(set)
+
+    def note(address, owner):
+        i = bisect.bisect_right(starts, address) - 1
+        if i >= 0 and address < ranges[i][1] and owner is not owners[i]:
+            found[i].add(address - ranges[i][0])
+
+    for function in module.functions:
+        for symbol in normalize(function)[1]:
+            target = module.resolve(function.unit, symbol)
+            if target and target[0] == "bss":
+                note(target[1], function)
+    for unit, expression in module.data_refs:
+        target = module.resolve(unit, expression)
+        if target and target[0] == "bss":
+            note(target[1], None)
+    return found
+
+
+def static_pools(module, candidates, rejected):
+    """Fill in the .ctors word and .bss block of the static initializers."""
+    import carve_rel
+
+    ctors = {name: address for address, name in carve_rel.load_rel()[2]}
+    pooled, dropped = [], set()
+    for c in candidates:
+        if not c.template.pool:
+            if c.function.name in ctors:
+                rejected.append((c, "it is a static initializer (.ctors names it) "
+                                 "and the template emits none"))
+                dropped.add(c)
+            continue
+        number, pad = c.template.pool
+        symbol = unique(normalize(c.function)[1])[number - 1]
+        target = module.resolve(c.function.unit, symbol)
+        if not target or target[0] != "bss" or target[1] % 8:
+            rejected.append((c, "pool base is not an 8-aligned .bss symbol"))
+        elif c.function.name not in ctors:
+            rejected.append((c, "no .ctors word names it"))
+        else:
+            word = ctors[c.function.name]
+            c.ctors = (word, word + 4)
+            c.bss = (target[1], target[1] + pad + 12)
+            pooled.append(c)
+
+    pooled.sort(key=lambda c: c.bss)
+    for a, b in zip(pooled, pooled[1:]):
+        if a.bss[1] > b.bss[0]:
+            sys.exit(f"overlapping pools: {a.function.name}, {b.function.name}")
+    used = references_into(module, [c.bss for c in pooled],
+                           [c.function for c in pooled])
+    for i, c in enumerate(pooled):
+        _, pad = c.template.pool
+        base = c.bss[0]
+        floats = [base + pad + 4 * k for k in range(3)]
+        if i in used:
+            # other functions of the TU read the pool: globals with retail
+            # labels, which mwcc pools exactly like the statics
+            c.template = templates()[c.template.meta["pool_global"]]
+            names = [f"lbl_1_bss_{a:X}" for a in floats]
+            c.args = dict(zip(("epsilon", "max", "min"), names))
+            c.bss_symbols = [(a, n, "global", 4) for a, n in zip(floats, names)]
+            if pad:
+                c.args["pad"] = f"lbl_1_bss_{base:X}"
+                c.bss_symbols.insert(0, (base, c.args["pad"], "global", pad))
+        else:
+            c.bss_symbols = [
+                (a, n, "local", 4) for a, n in
+                zip(floats, ("sFloatEpsilon", "sFloatMax", "sFloatMin"))]
+            if pad:
+                c.bss_symbols.insert(0, (base, f"lbl_1_bss_{base:X}", "local", pad))
+    return [c for c in candidates
+            if c not in dropped and (not c.template.pool or c.bss)]
+
+
+def runs(candidates):
+    """Contiguous .text runs; a static initializer ends its run."""
+    out = []
+    for c in sorted(candidates, key=lambda c: c.function.address):
+        last = out[-1][-1] if out else None
+        if (last and not last.template.pool
+                and last.function.address + last.function.size == c.function.address
+                and last.function.unit == c.function.unit):
+            out[-1].append(c)
+        else:
+            out.append([c])
+    return out
+
+
+SYMBOL_LINE = re.compile(r"(\S+) = \.(\w+):0x([0-9A-F]+); // (.*)$")
+
+
+def edit_symbols(units):
+    """Name the static initializers and cut the .bss symbols at their pools."""
+    text, bss = [], {}
+    renames = {c.function.address: stem
+               for stem, run in units.items() for c in run if c.template.pool}
+    for line in SYMBOLS.read_text().splitlines():
+        m = SYMBOL_LINE.match(line)
+        if m and m[2] == "text" and int(m[3], 16) in renames:
+            stem = renames[int(m[3], 16)]
+            line = (f"__sinit_{stem}_cpp = .text:0x{int(m[3], 16):08X}; "
+                    f"// type:function size:0x30 scope:local")
+        if m and m[2] == "bss":
+            size = re.search(r"size:0x([0-9A-F]+)", m[4])
+            bss[int(m[3], 16)] = (line, int(size[1], 16) if size else 0)
+        else:
+            text.append(line)
+
+    for run in units.values():
+        for c in run:
+            if not c.bss:
+                continue
+            start, end = c.bss
+            starts = sorted(bss)
+            low = bisect.bisect_left(starts, start)
+            reach = 0
+            for address in starts[max(low - 1, 0):bisect.bisect_left(starts, end)]:
+                reach = max(reach, address + bss[address][1])
+                if address >= start:
+                    del bss[address]
+                elif address + bss[address][1] > start:
+                    sys.exit(f"a .bss symbol at 0x{address:X} crosses 0x{start:X}")
+            for address, name, scope, size in c.bss_symbols:
+                kind = "" if name.startswith("lbl_") else " data:float"
+                align = " align:8" if address == start else ""
+                bss[address] = (
+                    f"{name} = .bss:0x{address:08X}; // type:object "
+                    f"size:0x{size:X} scope:{scope}{align}{kind}", size)
+            if reach > end and end not in bss:
+                bss[end] = (f"lbl_1_bss_{end:X} = .bss:0x{end:08X}; // "
+                            f"type:object size:0x{reach - end:X}", reach - end)
+    SYMBOLS.write_text("\n".join(text + [bss[a][0] for a in sorted(bss)]) + "\n")
+
+
+def keep_gap_symbols(units):
+    """dtk takes a gap of under 8 bytes before an 8-aligned .bss split for
+    padding and emits no object for it, so a symbol in the gap is lost. An
+    align:4 hint on the following split keeps it."""
+    addresses = sorted(int(m[3], 16) for line in SYMBOLS.read_text().splitlines()
+                       if (m := SYMBOL_LINE.match(line)) and m[2] == "bss")
+    splits = sorted((u[".bss"][0], u[".bss"][1], name)
+                    for name, u in units.items() if ".bss" in u)
+    for (_, end, _), (start, stop, name) in zip(splits, splits[1:]):
+        inside = bisect.bisect_left(addresses, end)
+        if (0 < start - end < 8 and start % 8 == 0
+                and inside < len(addresses) and addresses[inside] < start):
+            units[name][".bss"] = (start, stop, "align:4")
+
+
+def apply():
+    import carve_rel
+
+    module = load("rel")
+    known = templates()
+    by_name = {f.name: f for f in module.functions}
+    by_key = {}
+    for template in known.values():
+        if template.reference is None:
+            continue
+        if template.reference not in by_name:
+            sys.exit(f"{template.name}: no function {template.reference}")
+        key = normalize(by_name[template.reference])[0]
+        if key in by_key:
+            sys.exit(f"{template.name} and {by_key[key].name} are the same group")
+        by_key[key] = template
+
+    candidates, rejected = [], []
+    for function in module.functions:
+        template = by_key.get(normalize(function)[0])
+        if template is None or not function.unit.startswith("auto/"):
+            continue
+        args = arguments(by_name[template.reference], function, template)
+        c = Candidate(function, template, {} if isinstance(args, str) else args)
+        if isinstance(args, str):
+            rejected.append((c, args))
+        else:
+            candidates.append(c)
+    candidates = static_pools(module, candidates, rejected)
+
+    manifest = read_manifest()
+    header, manual, old = carve_rel.parse_splits()
+    # a hand-written unit that now covers a twin unit takes over its functions
+    others = [u[".text"] for n, u in manual.items()
+              if not n.startswith(PREFIX) and ".text" in u]
+    for name in [n for n in manual if n.startswith(PREFIX)]:
+        start, end = manual[name][".text"]
+        if any(a < end and start < b for a, b in others):
+            del manual[name]
+            del manifest[name.removeprefix(PREFIX).removesuffix(".cpp")]
+
+    units = {}
+    for run in runs(candidates):
+        stem = f"t_{run[0].function.address:06x}"
+        units[stem] = run
+        manifest[stem] = [(c.template.name, c.function.name, c.args) for c in run]
+        sections = {".text": (run[0].function.address,
+                              run[-1].function.address + run[-1].function.size)}
+        if run[-1].bss:
+            sections[".ctors"] = run[-1].ctors
+            sections[".bss"] = run[-1].bss
+        manual[f"{PREFIX}{stem}.cpp"] = sections
+
+    write_manifest(manifest)
+    if units:
+        edit_symbols(units)
+    functions, objects, ctors = carve_rel.load_rel()
+    cuts, order = carve_rel.tu_boundaries(functions, objects, ctors)
+    auto = carve_rel.carve(order, cuts, ctors, functions, manual, old)
+    everything = {**manual, **auto}
+    keep_gap_symbols(everything)
+    carve_rel.write_splits(header, everything)
+
+    adopted = [c for run in units.values() for c in run]
+    print(f"added {len(adopted)} functions, "
+          f"{sum(c.function.size for c in adopted)} bytes, in {len(units)} units; "
+          f"manifest: {len(manifest)} units, {len(auto)} auto units")
+    for name, count in sorted(collections.Counter(
+            c.template.name for c in adopted).items()):
+        print(f"  {name}: {count}")
+    reasons = collections.defaultdict(list)
+    for c, reason in rejected:
+        reasons[reason].append(c)
+    for reason, group_ in reasons.items():
+        print(f"rejected, {reason}: {len(group_)} functions, "
+              f"{sum(c.function.size for c in group_)} bytes: "
+              + " ".join(c.function.name for c in group_[:8]))
+    if adopted:
+        print("now run: python3 configure.py && ninja")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--apply", action="store_true",
+                      help="adopt the copies of every template")
+    mode.add_argument("--template", metavar="FN",
+                      help="print a template skeleton for a matched function")
+    mode.add_argument("--sources", action="store_true",
+                      help="only regenerate the sources from the manifest")
+    ap.add_argument("--module", choices=["rel", "dol", "all"], default="all")
+    args = ap.parse_args()
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    if args.apply:
+        apply()
+    elif args.template:
+        skeleton(args.template)
+    elif args.sources:
+        print(f"{len(write_sources())} sources under {SOURCES.relative_to(ROOT)}")
+    else:
+        for name in ("rel", "dol") if args.module == "all" else (args.module,):
+            listing(name)
+
+
+if __name__ == "__main__":
+    main()
