@@ -658,6 +658,15 @@ ig/igMeta_80058FD8.cpp:
 ig/igMeta_80059028.cpp:
 	.text       start:0x80059028 end:0x80059048
 
+ig/igMetaField_a488.cpp:
+	.text       start:0x8005A488 end:0x8005A4DC
+
+ig/igMetaField_a4dc.cpp:
+	.text       start:0x8005A4DC end:0x8005A648
+
+ig/igMetaField_a648.cpp:
+	.text       start:0x8005A648 end:0x8005A7D0
+
 ig/igMeta_8005A7D0.cpp:
 	.text       start:0x8005A7D0 end:0x8005A814
 
