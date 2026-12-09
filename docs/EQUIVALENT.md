@@ -83,3 +83,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_62f98.cpp` | `fn_80062F98` | 184 | 97.4 | same release loop, clear loop and tail call; GC/2.7 colours self, the list and the index in r28/r30/r28 where retail uses r27/r28/r30 |
 | `ig/igA_636a8.cpp` | `fn_800636A8` | 76 | 85.5 | same static name table and per-class list lookup; GC/2.7 folds the base into the load (`add` + `lwz -40`) where retail scales the index and uses `lwzx` |
 | `ig/igA_616a8.cpp` | `fn_800616A8` | 120 | 50.2 | same registration calls and table offsets; GC/2.7 rematerialises the table base (`lis`/`addi`) at each use instead of holding it in `r31` across the calls, so the frame and every register differ |
+| `ig/igA_ef2c.cpp` | `fn_8005EF2C` | 144 | 57.4 | same registration calls, hook store and table offsets; GC/2.7 rematerialises the table base instead of holding it in `r31` across the calls (the same shape as `fn_800616A8`) |
