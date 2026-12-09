@@ -36,3 +36,4 @@ Always finish with the second line: both modes write the same `build/` outputs.
 | `rel/rel_1d4aec.cpp` | `fn_1_1D55DC` | 120 | 48.1 | retail holds the string-pool base in r31 across the calls (`addi r31,r4,@l` before the first call), GC/2.7 recomputes it at each use; the `.data` strings are not owned, so the base is an extern array (W1-R1) |
 | `rel/rel_1d4aec.cpp` | `fn_1_1D5DAC` | 312 | 82.6 | same string-base hoist as `fn_1_1D55DC` (W1-R1) |
 | `rel/rel_1d4aec.cpp` | `fn_1_1D58DC` | 216 | 97.3 | `cmplw` operand order in the hash search and the first-arg register of the meta pointer copy (W1-R1) |
+| `rel/rel_1d947c.cpp` | `fn_1_1D947C` | 160 | 96.2 | list insert: retail homes the `item` argument in a stack slot that is never read (the inlined find parameter) and keeps it in r31; GC/2.7 drops the dead store, the rest of the 39 instructions is identical (W1-R1) |

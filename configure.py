@@ -570,6 +570,7 @@ config.libs = [
             Object(Matching, "rel/rel_17a7a0.cpp"),
             Equivalent("rel/rel_1d4aec.cpp"),
             Object(Matching, "rel/rel_1d7aa8.cpp"),
+            Equivalent("rel/rel_1d947c.cpp"),
         ],
     },
 ]
