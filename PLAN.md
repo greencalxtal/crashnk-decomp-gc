@@ -239,16 +239,14 @@ hot code, `ppc2c` for the cold rest, as `crashwoc-vita` does).
 - Adopted REL units so far: `rel_a33cc`, `rel_a3e2c`, `rel_a451c`,
   `rel_a48a0`, `rel_a5260`, `rel_a5b54`, `rel_a6348`, `evt_*`, and
   `rel/twins/*` (`config/GCNE7D/twins.txt`).
-- Twins, open after W2 (DOL adoption): `find_twins.py --apply` now takes a
-  module, and the DOL adopted 355 copies (44,244 B: 83 `gmo_fields_14`, 272
-  `getmeta`) for DOL 9.60 % matched. The remaining 2,462 DOL copies (118,940 B)
-  were blocked by wibo 1.0.0's handle values (mwld 1.3.2 sign-extends HANDLE
-  from 16 bits and fails at 0x8000 after ~8,190 allocations), not by matching;
-  wibo 1.0.3 caps handles below 0x8000 and reuses freed ones, so the block is
-  gone (raising `ulimit -n` never mattered). The 74 `gmo_fields_14` copies that
-  call a different meta init helper still stay out. 148 float static
-  initializers (7,104 B, 45 instruction variants) still look like
-  `float_sinit_pad12` with other pad sizes (not tried).
+- Twins, open after W2 (DOL adoption): `find_twins.py --apply` takes a module,
+  and the DOL adopted 2,500 copies (130,044 B in 2,053 units, 13 templates)
+  for DOL 13.96 % matched. wibo 1.0.3 lifted the mwld 1.3.2 handle limit that
+  had stopped the first batches. 485 DOL copies (39,580 B) in 46 groups have
+  no template yet, and copies whose retail function carries an
+  `extab`/`extabindex` entry are refused (template source cannot emit it).
+  148 float static initializers (7,104 B, 45 instruction variants) still look
+  like `float_sinit_pad12` with other pad sizes (not tried).
 - The port build (P0) must generate the twin sources first
   (`tools/find_twins.py --sources`).
 
