@@ -4621,8 +4621,6 @@ main/twins/t_8012dc08
 	get_global fn_8012DC18 s1=lbl_802413A8
 main/twins/t_8012dc70
 	fwd_80127974 fn_8012DC70 s1=fn_800F9F40
-main/twins/t_8012dce0
-	fwd_80127974 fn_8012DCE0 s1=fn_800FA014
 main/twins/t_8012de44
 	get_global fn_8012DE44 s1=lbl_802420A0
 main/twins/t_8012de54
@@ -5232,8 +5230,6 @@ main/twins/t_801486e4
 main/twins/t_80148714
 	fwd_8006be44 fn_80148714 s1=fn_801490A4
 	fwd_8006be44 fn_80148738 s1=fn_801490F8
-main/twins/t_80148768
-	fwd_8006be44 fn_80148768 s1=fn_8014914C
 main/twins/t_80148854
 	get_global fn_80148854 s1=lbl_80242738
 main/twins/t_80148864
@@ -5661,8 +5657,6 @@ main/twins/t_8016a270
 	get_global fn_8016A270 s1=lbl_802429C8
 main/twins/t_8016a450
 	fwd_800095f0 fn_8016A450 s1=fn_80028F0C
-main/twins/t_8016a4a8
-	fwd_800095f0 fn_8016A4A8 s1=fn_8002954C
 main/twins/t_8016a4cc
 	get_global fn_8016A4CC s1=lbl_802429D0
 main/twins/t_8016a5d8
