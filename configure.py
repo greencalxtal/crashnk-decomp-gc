@@ -496,6 +496,8 @@ config.libs = [
             Object(Matching, "ig/igArenaMemoryPool_c.cpp"),
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
             Object(Matching, "ig/igMeta_80010750.cpp"),
+            Object(Matching, "ig/igMeta_8001C37C.cpp"),
+            Equivalent("ig/igMeta_800130FC.cpp"),
             Object(Matching, "ig/igMeta_80101E10.cpp"),
             Object(Matching, "ig/igMeta_80114F34.cpp"),
             Object(Matching, "ig/igMeta_80135F80.cpp"),

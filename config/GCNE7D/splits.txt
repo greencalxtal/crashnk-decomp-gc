@@ -77,6 +77,9 @@ ig/igMeta_80012F18.cpp:
 ig/igMeta_80012F64.cpp:
 	.text       start:0x80012F64 end:0x800130FC
 
+ig/igMeta_800130FC.cpp:
+	.text       start:0x800130FC end:0x80013458
+
 ig/igMeta_80014830.cpp:
 	.text       start:0x80014830 end:0x800149E8
 
@@ -109,6 +112,9 @@ ig/igMeta_8001B5A0.cpp:
 
 ig/igMeta_8001C204.cpp:
 	.text       start:0x8001C204 end:0x8001C2CC
+
+ig/igMeta_8001C37C.cpp:
+	.text       start:0x8001C37C end:0x8001C3B4
 
 ig/igMeta_8001C3B4.cpp:
 	.text       start:0x8001C3B4 end:0x8001C3FC
