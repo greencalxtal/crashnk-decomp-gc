@@ -65,6 +65,12 @@ ig/igArenaMemoryPool.cpp:
 ig/igMeta_8001B280.cpp:
 	.text       start:0x8001B280 end:0x8001B288
 
+ig/igMeta_8001B288.cpp:
+	.text       start:0x8001B288 end:0x8001B2F8
+
+ig/igMeta_8001B5A0.cpp:
+	.text       start:0x8001B5A0 end:0x8001B618
+
 ig/igMeta_8001C3B4.cpp:
 	.text       start:0x8001C3B4 end:0x8001C3FC
 
