@@ -7570,7 +7570,13 @@ rel/rel_1dd144.cpp:
 	.text       start:0x001DD144 end:0x001DD184
 
 auto/tu_1dd184.cpp:
-	.text       start:0x001DD184 end:0x001DE540
+	.text       start:0x001DD184 end:0x001DDBF4
+
+rel/rel_1ddbf4.cpp:
+	.text       start:0x001DDBF4 end:0x001DDCDC
+
+auto/tu_1ddcdc.cpp:
+	.text       start:0x001DDCDC end:0x001DE540
 
 rel/twins/t_1de540.cpp:
 	.text       start:0x001DE540 end:0x001DE550
