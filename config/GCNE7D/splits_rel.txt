@@ -3202,7 +3202,7 @@ auto/tu_1870c4.cpp:
 	.text       start:0x001870C4 end:0x001985F0
 	.ctors      start:0x000005A8 end:0x000005AC
 
-auto/tu_1985f0.cpp:
+rel/gui_1985f0.cpp:
 	.text       start:0x001985F0 end:0x00198814
 
 rel/twins/t_198814.cpp:
