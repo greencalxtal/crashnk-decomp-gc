@@ -1,0 +1,2 @@
+# Append-only tables: keep both sides' rows instead of conflicting.
+docs/EQUIVALENT.md merge=union
