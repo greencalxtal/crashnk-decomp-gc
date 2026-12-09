@@ -330,7 +330,7 @@ ig/igMeta_80022598.cpp:
 	.text       start:0x80022598 end:0x800225A8
 
 ig/igMeta_800225A8.cpp:
-	.text       start:0x800225A8 end:0x8002261C
+	.text       start:0x800225A8 end:0x80022704
 
 ig/igMeta_80022968.cpp:
 	.text       start:0x80022968 end:0x80022990
