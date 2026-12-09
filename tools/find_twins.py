@@ -364,18 +364,14 @@ def write_sources(out=SOURCES):
     return names
 
 
-def skeleton(name):
-    """Print a template for a matched function of a hand-written unit."""
-    module = next((m for m in (load("rel"), load("dol"))
-                   if any(f.name == name for f in m.functions)), None)
-    function = next((f for f in module.functions if f.name == name), None) if module else None
-    if function is None:
-        sys.exit(f"{name}: not a function of the REL or the DOL")
-    key, symbols = normalize(function)
-    copies = [f for f in module.functions
-              if f is not function and normalize(f)[0] == key]
+def body_of(function):
+    """The source of `function` (a function body or a macro invocation) with
+    its name and symbols replaced by ${name}, ${sN}."""
+    name = function.name
+    text = ""
     source = ROOT / "src" / f"{function.unit}.cpp"
-    text = source.read_text() if source.is_file() else ""
+    if source.is_file():
+        text = source.read_text()
     m = re.search(rf"^[^\n;]*\b{re.escape(name)}\s*\([^;{{]*\{{", text, re.M)
     body = f"// write the body of {name} here\n"
     if m:
@@ -400,9 +396,22 @@ def skeleton(name):
                 line += " " + extra.strip()
                 depth += extra.count("(") - extra.count(")")
             body = line + "\n"
-    for number, symbol in enumerate(unique(symbols), 1):
+    for number, symbol in enumerate(unique(normalize(function)[1]), 1):
         body = re.sub(rf"\b{re.escape(symbol)}\b", f"${{s{number}}}", body)
-    body = re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
+    return re.sub(rf"\b{re.escape(name)}\b", "${name}", body)
+
+
+def skeleton(name):
+    """Print a template for a matched function of a hand-written unit."""
+    module = next((m for m in (load("rel"), load("dol"))
+                   if any(f.name == name for f in m.functions)), None)
+    function = next((f for f in module.functions if f.name == name), None) if module else None
+    if function is None:
+        sys.exit(f"{name}: not a function of the REL or the DOL")
+    key, symbols = normalize(function)
+    copies = [f for f in module.functions
+              if f is not function and normalize(f)[0] == key]
+    body = body_of(function)
     print(f"//@ reference: {name}")
     print(f"// {len(copies)} copies, {function.size} bytes each. Symbols: "
           + ", ".join(f"$s{i}={s}" for i, s in enumerate(unique(symbols), 1)))
@@ -413,6 +422,97 @@ def skeleton(name):
     print(f"// Add the declarations and types it needs ({header}), then")
     print(f"// save as {tpl_dir}/<name>.tpl and run --apply.")
     print(body, end="")
+
+
+# --- drafting templates for the engine shapes --------------------------------
+
+# GMO macros: the first five parameters after NAME are declared by the macro,
+# the sixth is the instance size, the rest are passed through (void*) casts.
+GMO_MACROS = {
+    "IG_GMO_INIT": (True, 9),           # (..., SIZE, CREATE, INIT)
+    "IG_GMO_FIELDS": (True, 9),         # (..., SIZE, CREATE, FIELDS)
+    "IG_GMO_FULL": (True, 13),          # (..., SIZE, ABS, A8..A12)
+    "IG_GMO_FULL_NOSETUP": (False, 13),  # same, without the init call
+}
+
+
+def gmo_template(reference, line):
+    """Expanded template text for a GMO macro invocation, or None."""
+    m = re.match(r"(IG_GMO_\w+)\((.*)\)$", line.strip())
+    if not m or m[1] not in GMO_MACROS:
+        return None
+    setup, _ = GMO_MACROS[m[1]]
+    args = [a.strip() for a in m[2].split(", ")]
+    slot, parent, hook, getmeta, string, size = args[1:7]
+    trailing = args[7:]
+    if (not re.fullmatch(r"\$\{s\d+\}", slot)
+            or not re.fullmatch(r"\$\{s\d+\}", parent)
+            or not re.fullmatch(r"\$\{s\d+\}", hook)
+            or not re.fullmatch(r"\$\{s\d+\}", getmeta)
+            or not re.fullmatch(r"\$\{s\d+\}", string)
+            or not re.fullmatch(r"(0x[0-9A-Fa-f]+|\d+)", size)):
+        return None
+    if not re.fullmatch(r"(0|0x[0-9A-Fa-f]+|\d+|\$\{s\d+\})", trailing[0]):
+        return None
+    if not all(re.fullmatch(r"(0|\$\{s\d+\})", a) for a in trailing):
+        return None
+
+    def placeholder(sym):
+        return re.fullmatch(r"\$\{s\d+\}", sym) is not None
+
+    declared = []
+    if setup:
+        declared.append('extern "C" void ${s1}();')
+    declared += [
+        f'extern "C" igMetaObject* {slot};',
+        f'extern "C" void {parent}(igMetaObject**);',
+        f'extern "C" igU32 {hook}();',
+        f'extern "C" igMetaObject* {getmeta}();',
+        f'extern "C" char {string}[];',
+    ]
+    named = {slot, parent, hook, getmeta, string}
+    for arg in trailing:
+        if placeholder(arg) and arg not in named:
+            declared.append(f'extern "C" char {arg}[];')
+            named.add(arg)
+    call_args = [f"(void*)({a})" if placeholder(a) else a for a in trailing]
+    call_args[0] = trailing[0]     # ABS is passed without the cast
+    body = "\n".join(declared + [
+        f'extern "C" void ${{name}}(igMetaObject** out) {{',
+        "    igMetaObject* v[2];",
+        *(["    ${s1}();"] if setup else []),
+        f"    fn_80057240(&v[0], {call_args[0]}, &{slot}, {parent}, {hook}, {getmeta}, {string}, {size},",
+        "                " + ", ".join(call_args[1:]) + ");",
+        "    IG_META_RETURN(v, out)",
+        "}",
+    ])
+    return body + "\n"
+
+
+def draft_templates():
+    """Write a src/ig/twins template for every GMO-shaped group that has a
+    matched member. Returns the paths written."""
+    module = load("dol")
+    matched = matched_names("dol")
+    written = []
+    for members in group(module.functions):
+        done = [f for f in members if (f.unit, f.name) in matched]
+        if not done:
+            continue
+        for function in done:
+            body = gmo_template(function.name, body_of(function))
+            if body is None:
+                continue
+            path = TEMPLATES[1] / f"auto_{function.address:08x}.tpl"
+            text = (f"//@ reference: {function.name}\n"
+                    f"// getMetaObject expanded from {function.name} so every symbol is a\n"
+                    f"// placeholder. Generated by tools/find_twins.py --draft-templates.\n"
+                    f'#include "ig/ig_twins.h"\n{body}')
+            if not path.is_file() or path.read_text() != text:
+                path.write_text(text)
+            written.append(path)
+            break
+    return written
 
 
 # --- adoption ---------------------------------------------------------------
@@ -694,35 +794,38 @@ def apply(module_name="rel", max_units=None, only_templates=()):
         for f in m.functions:
             by_name.setdefault(f.name, f)
             owner.setdefault(f.name, m)
-    by_key = {}
+    by_key = collections.defaultdict(list)
     for template in known.values():
         if template.reference is None:
             continue
         if template.reference not in by_name:
             sys.exit(f"{template.name}: no function {template.reference}")
-        key = normalize(by_name[template.reference])[0]
-        if key in by_key:
-            sys.exit(f"{template.name} and {by_key[key].name} are the same group")
-        by_key[key] = template
+        by_key[normalize(by_name[template.reference])[0]].append(template)
 
     candidates, rejected = [], []
     for function in module.functions:
-        template = by_key.get(normalize(function)[0])
-        if template is None or not auto_unit(module_name, function.unit):
+        group_templates = by_key.get(normalize(function)[0])
+        if not group_templates or not auto_unit(module_name, function.unit):
             continue
         if function.name in module.extab:
             # the split hands the function's extab/extabindex to its unit, but
             # template source has no exception handling to emit them
-            rejected.append((Candidate(function, template, {}),
+            rejected.append((Candidate(function, group_templates[0], {}),
                              "retail function has an exception table"))
             continue
         if function.section != ".text":
             # a C object emits .text only; it cannot fill .init
-            rejected.append((Candidate(function, template, {}),
+            rejected.append((Candidate(function, group_templates[0], {}),
                              f"function is in {function.section}"))
             continue
-        args = arguments(by_name[template.reference], function, template,
-                         owner[template.reference], module)
+        # several templates may describe one group: an expanded one can take
+        # the copies the first leaves
+        args = "no template"
+        for template in group_templates:
+            args = arguments(by_name[template.reference], function, template,
+                             owner[template.reference], module)
+            if not isinstance(args, str):
+                break
         c = Candidate(function, template, {} if isinstance(args, str) else args)
         if isinstance(args, str):
             rejected.append((c, args))
@@ -807,6 +910,8 @@ def main():
                       help="print a template skeleton for a matched function")
     mode.add_argument("--sources", action="store_true",
                       help="only regenerate the sources from the manifest")
+    mode.add_argument("--draft-templates", action="store_true",
+                      help="write engine templates for the GMO-shaped groups")
     ap.add_argument("--module", choices=["rel", "dol", "all"], default="all")
     ap.add_argument("--max-units", type=int, metavar="N",
                     help="with --apply: adopt at most N units, largest first")
@@ -823,6 +928,8 @@ def main():
         skeleton(args.template)
     elif args.sources:
         print(f"{len(write_sources())} sources under {SOURCES.relative_to(ROOT)}")
+    elif args.draft_templates:
+        print(f"{len(draft_templates())} templates under {TEMPLATES[1].relative_to(ROOT)}")
     else:
         for name in ("rel", "dol") if args.module == "all" else (args.module,):
             listing(name)
