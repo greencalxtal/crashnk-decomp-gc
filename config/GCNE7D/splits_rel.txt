@@ -7569,7 +7569,7 @@ auto/tu_1ea9d0.cpp:
 rel/twins/t_1ead6c.cpp:
 	.text       start:0x001EAD6C end:0x001EAE54
 
-auto/tu_1eae54.cpp:
+rel/rel_1eae54.cpp:
 	.text       start:0x001EAE54 end:0x001EAE60
 
 rel/twins/t_1eae60.cpp:
