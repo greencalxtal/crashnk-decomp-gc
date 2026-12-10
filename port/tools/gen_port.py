@@ -47,7 +47,7 @@ DEFINES = ["PORT=1"]
 # Headers of include/ exposed to port sources. The rest of include/ (stdio.h,
 # string.h, stdlib.h, stdarg.h, stddef.h, stdbool.h, sdk/) is the MSL/SDK
 # tree and would shadow the host libc.
-OVERLAY = ["dolphin", "ig", "rel", "macros.h", "global.h"]
+OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h"]
 
 # Units never compiled by the port, with the reason.
 REPLACED = [

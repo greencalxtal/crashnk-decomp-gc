@@ -67,9 +67,9 @@ with their first error in `gen/report.txt`; they never stop the build. `src/` is
 never edited; when decompiled code needs a port-only change it goes in an
 `#ifdef PORT` guard.
 
-Today: 1915 units compile (1751 twin sources, 164 hand-written), 3 pending
-(three twin forward-call thunks that declare the MSL `strcmp`/`strcpy`/`memcpy`
-as `extern "C" void ...()`, which conflicts with the host libc prototypes).
+Today: 6273 units compile (5351 twin sources, 922 hand-written), 25 pending
+(libc declaration conflicts and two `sdk/msl/stdarg.h` includes, listed with
+their first error in `gen/report.txt`).
 
 - **Shims** (`SHIMS` in `gen_port.py`, textual, applied to a copy in `gen/`):
   `extern "C" extern` -> `extern "C"` (mwcc accepts it, g++ does not; the 6
@@ -80,7 +80,8 @@ as `extern "C" void ...()`, which conflicts with the host libc prototypes).
   the reason.
 - **Include overlay**: `include/` is the MSL/SDK tree (`stdio.h`, `string.h`,
   `stdlib.h`... would shadow the host libc), so units see only `dolphin/`,
-  `ig/`, `rel/`, `macros.h`, `global.h` of it (symlinks in `gen/inc/`).
+  `ig/`, `rel/`, `main/` (only `twins.h` lives there), `macros.h`, `global.h`
+  of it (symlinks in `gen/inc/`).
 - **Replaced, not linked**: `src/runtime` (CodeWarrior runtime, MSL C) and
   `src/sdk` (Dolphin SDK). The host libc/libstdc++ and the port platform layer
   replace them (P3, P5); they need mwcc (`asm` bodies, lvalue casts, SDK
@@ -118,36 +119,35 @@ change).
 
 ## Engine core bring-up
 
-`crashnk_port` runs five stages (`src/main.cpp`):
+`crashnk_port` runs six stages (`src/main.cpp`):
 
 | # | Stage | Today |
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
-| 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | blocked constructing the pool: `__ct__8igObjectFv` (`_ZN8igObjectC2Ev`, DOL `0x8005894C`) is not decompiled. In survey mode `getMemorySize` itself returns `0x40`, the expected value |
-| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80028178`, then `fn_80057240` |
-| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked: not decompiled (trap stub) |
-| 5 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked: not decompiled (trap stub) |
+| 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
+| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80057158`, then `fn_80057240` |
+| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked by the same `fn_80057240` meta builder |
+| 5 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked after `fn_80054CEC` (trap, then a signal 11); behind them wait the missing engine functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
+| 6 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 5 does not reach `fn_1_3DEC` |
 
-**Blockers, in order** (what `--survey` reports): `_ZN8igObjectC2Ev`
-(stage 2), `fn_80028178` and `fn_80057240` (stage 3), `igMemoryPool_getMetaObject`
-(stage 4), `fn_1_4030` (stage 5). Behind the stage-3 builder, the arguments of
-`igArenaMemoryPool_getMetaObject` name `igMemoryPool_getMetaObject` (parent),
-`fn_8001C6E8`/`fn_8001C69C` (decompiled) and `fn_8001C454`/`fn_8001C6F8` (not
-decompiled); behind `fn_1_4030` wait `fn_1_40A8`, `fn_1_44EC`, `fn_800DF1E0`,
-`fn_800DF1EC`, none decompiled yet. Next step once these are decompiled:
-nothing in `main.cpp` needs to change for stages 3-5, the stubs disappear at
-the next configure.
+**Blockers, in order** (what `--survey` reports): the meta builder
+`fn_80057158`/`fn_80057240` (stages 3-4), then in stage 5 `fn_8004E1C0`,
+`fn_80058F80`, `fn_8004B0E8`, `fn_800468DC`, `fn_80054CEC` and the memory system
+behind them. Stage 6 needs the boot manager that `fn_1_8` builds, so it stays
+blocked until stage 5 reaches `fn_1_3DEC` (allocator) and `fn_1_344`
+(manager constructor).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
 of killing the process.
 
 Done criterion of P0 ("the engine core initialises in the PC build") is **not
-met**: the scaffold builds, links and runs, one stage passes and the missing
-symbols are documented above, as the task allows when the decompiled code is
-not enough yet. The second pass moved the meta-registry entry point from a stub
-to real decompiled code; the chain now stops in the shared helpers behind it,
-not in the class registration units themselves.
+met**: the scaffold builds, links and runs, two of six stages pass and the
+missing symbols are documented above, as the task allows when the decompiled
+code is not enough yet. The fourth pass added the memory-subsystem stage: it
+runs the decompiled REL boot function `fn_1_208` for real instead of only
+trapping at the pool-table entry points, and its report names the next missing
+engine functions.
 
 ## Hazards for the next steps
 
@@ -185,3 +185,17 @@ not in the class registration units themselves.
   `gcc-multilib`/`g++-multilib`/`libc6-dev-i386` (only the 32-bit `libc6` runtime)
   and no sudo; the `x86-32` path of `CMakeLists.txt` and the 32-bit execution of
   `crashnk_port` are untested until those are installed.
+
+## Verified here (2026-12-10, fourth pass)
+
+- `PORT_ARCH=host-dev` (64-bit): configure, build, link and run work.
+  `--survey`: stages 1-2 pass, stage 3 is blocked by `fn_80057158` and
+  `fn_80057240`, stage 4 by `fn_80057240`, stage 5 (`fn_1_208`, new) by
+  `fn_80054CEC` and the memory system behind it, stage 6 (`fn_1_4030`) by a
+  fatal signal because `lbl_1_bss_730` is still null.
+- The include overlay now exposes `main/` (it holds only `twins.h`): 6273 units
+  compile instead of 1915, pending units drop from 1028 to 25, and function
+  stubs from 1835 to 1443.
+- The trap counter now counts every stub call, not only the first hit of each
+  distinct stub, so a stage that calls an already-listed stub again is reported
+  as blocked instead of failing its self-check (stage 4 before this change).

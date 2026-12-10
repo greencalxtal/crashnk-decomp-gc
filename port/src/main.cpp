@@ -33,9 +33,14 @@ void igArenaMemoryPool_getMetaObject(igMetaObject** out);
 // DOL 0x80052638: not decompiled yet (trap stub). Same shape for igMemoryPool,
 // the pool base class.
 void igMemoryPool_getMetaObject(igMetaObject** out);
-// REL .text 0x4030: not decompiled yet (trap stub). The boot step that carries
-// the "initIGMemPools" name (lbl_1_data_CF0); called from the boot unit at
-// 0x81C. `self` is a game object whose layout is unknown (it touches
+// REL .text 0x208: decompiled in src/rel/rel_8.cpp (equivalent). The memory
+// subsystem init that fn_1_8 runs before the pool table; it ends by creating
+// the global allocator at lbl_1_bss_894 (lbl_1_bss_760 + 0x134) through
+// fn_1_3DEC.
+void fn_1_208();
+// REL .text 0x4030: decompiled in src/rel/rel_4030.cpp. The boot step that
+// carries the "initIGMemPools" name (lbl_1_data_CF0); called from the boot
+// unit at 0x81C. `self` is a game object whose layout is unknown (it touches
 // +0x58..+0x80), so the stage passes a zeroed block: enough to reach the
 // first missing callee.
 void fn_1_4030(void *self);
@@ -63,7 +68,7 @@ static void expect(bool ok, const char *msg)
 // mode: a stub returns 0, which says nothing about the real function).
 static void expect_result(bool ok, const char *msg)
 {
-    if (port_trap_count() == g_stage_traps)
+    if (port_trap_calls() == g_stage_traps)
         expect(ok, msg);
 }
 
@@ -126,7 +131,14 @@ static void stage_memory_pool_meta(void *)
     expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
 }
 
-// 5. The REL boot step "initIGMemPools".
+// 5. The engine memory subsystem: fn_1_208 ends by creating the global
+// allocator (lbl_1_bss_894) that the pool table and everything after use.
+static void stage_memory_subsystem(void *)
+{
+    fn_1_208();
+}
+
+// 6. The REL boot step "initIGMemPools".
 static void stage_init_igmempools(void *)
 {
     alignas(16) static unsigned char self[0x100];
@@ -139,6 +151,7 @@ static const Stage kStages[] = {
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
     {"meta-registry", "igMetaObject registry: igArenaMemoryPool_getMetaObject", stage_meta_registry, 0},
     {"pool-meta", "igMemoryPool_getMetaObject", stage_memory_pool_meta, 0},
+    {"memory-subsystem", "REL boot: fn_1_208 (creates lbl_1_bss_894)", stage_memory_subsystem, 0},
     {"initIGMemPools", "REL boot step fn_1_4030 (\"initIGMemPools\")", stage_init_igmempools, 0},
 };
 
@@ -181,7 +194,7 @@ int main(int argc, char **argv)
         const Stage &s = kStages[i];
         printf("[%zu/%zu] %s: %s\n", i + 1, n, s.name, s.what);
         fflush(stdout);
-        size_t traps_before = port_trap_count();
+        size_t traps_before = port_trap_calls();
         g_stage_traps = traps_before;
         int failed_before = g_failed_check;
         int unwound = port_guard(s.run, nullptr);
@@ -193,9 +206,9 @@ int main(int argc, char **argv)
                 first_blocker = b;
         } else if (g_failed_check != failed_before) {
             printf("      FAILED\n");
-        } else if (port_trap_count() != traps_before) {
+        } else if (port_trap_calls() != traps_before) {
             blocked++;
-            printf("      BLOCKED (survey): %zu stub(s) hit\n", port_trap_count() - traps_before);
+            printf("      BLOCKED (survey): %zu stub(s) hit\n", port_trap_calls() - traps_before);
             if (!first_blocker)
                 first_blocker = port_trap_name(traps_before);
         } else {

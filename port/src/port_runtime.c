@@ -19,6 +19,7 @@ static sigjmp_buf *g_guard;
 static const char *g_blocker;
 static const char *g_names[MAX_TRAPS];
 static size_t g_count;
+static size_t g_calls; /* every stub call, including repeats of one stub */
 static size_t g_stage_start; /* first trap of the running port_guard() stage */
 
 static void load_env_mode(void)
@@ -62,12 +63,14 @@ static int remember(const char *name)
 }
 
 size_t port_trap_count(void) { return g_count; }
+size_t port_trap_calls(void) { return g_calls; }
 const char *port_trap_name(size_t i) { return i < g_count ? g_names[i] : NULL; }
 const char *port_last_blocker(void) { return g_blocker; }
 
 void port_trap(const char *symbol, void *caller)
 {
     load_env_mode();
+    g_calls++;
     int first = remember(symbol);
     if (g_mode == PORT_TRAP_CONTINUE) {
         if (first)
