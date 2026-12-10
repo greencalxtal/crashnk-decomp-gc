@@ -146,13 +146,13 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 297 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 265 |
-| `fn_1_4030` ("initIGMemPools" stage) | 281 | 17 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 296 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 264 |
+| `fn_1_4030` ("initIGMemPools" stage) | 281 | 16 |
 
 The `fn_1_4030` path in call order (REL `fn_1_*`, DOL `fn_800*`, then
 SDK/runtime), from the host-dev stub list of the tenth-pass port build:
-`fn_1_178AF4`, `fn_1_179630`, `fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`,
+`fn_1_178AF4`, `fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`,
 `fn_80006E00`, `fn_1_1792EC`, `fn_8003D81C`, `fn_1_23D1F4`, `fn_80195358`,
 `fn_80046208`, `fn_8004B2E0`, `fn_8004E358`, `fn_8004E494`, `__ieee754_pow`,
 `fn_80010360`, `fn_8004E544`.
