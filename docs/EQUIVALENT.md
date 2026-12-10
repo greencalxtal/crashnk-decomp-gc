@@ -354,3 +354,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_6c664.cpp` | `fn_1_6C664` | 16 | 85.0 | vtable install at +0; one word differs in how the table address is materialised |
 | `rel/rel_14497c.cpp` | `fn_1_14497C` | 36 | 88.9 | four-argument constructor; same stores and offsets, one address setup scheduled differently |
 | `rel/rel_f75c8.cpp` | `fn_1_F75C8` | 148 | 94.3 | refcounted member release, clear, dead second release and fn_1_8E10 call; same instructions, the retail reload of the cleared field is scheduled before the store |
+| `rel/rel_179630.cpp` | `fn_1_179630` | 132 | 87.9 | same 33 words except the vtable call: retail loads the vtable into r3 and the object into r4, GC/2.7 swaps them (callee in r4); the slot is a two-level table (retail `lwz r12,0(r3); lwz r12,0x2C(r12)`), which is reproduced exactly (N1-BOOT) |
