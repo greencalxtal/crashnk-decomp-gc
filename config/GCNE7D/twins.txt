@@ -8344,13 +8344,19 @@ t_14bf94
 	dtor_vtable4_3 fn_1_14C468 s1=lbl_1_data_1CBF0 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_14C4D4
 	dtor_vtable4_3 fn_1_14C528 s1=lbl_1_data_1CC04 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_14d034
+	destruct_free_vtable4_1 fn_1_14D034
 t_14f89c
 	return_zero fn_1_14F89C
+t_1513fc
+	destruct_free_vtable4_1 fn_1_1513FC
 t_1514f0
 	destruct_free_vtable4 fn_1_1514F0
 	dtor_vtable4_3 fn_1_151544 s1=lbl_1_data_1D328 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_1515B0
 	dtor_vtable4_3 fn_1_151604 s1=lbl_1_data_1D33C s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_151670
+	destruct_free_vtable4_1 fn_1_151670
 t_151764
 	destruct_free_vtable4 fn_1_151764
 	dtor_vtable4_3 fn_1_1517B8 s1=lbl_1_data_1D374 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -8362,6 +8368,8 @@ t_151764
 	dtor_vtable4_3 fn_1_1519F8 s1=lbl_1_data_1D3B0 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_151A64
 	dtor_vtable4_3 fn_1_151AB8 s1=lbl_1_data_1D3C4 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_151b24
+	destruct_free_vtable4_1 fn_1_151B24
 t_151c18
 	destruct_free_vtable4 fn_1_151C18
 	dtor_vtable4_3 fn_1_151C6C s1=lbl_1_data_1D3FC s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -8377,6 +8385,8 @@ t_151c18
 	dtor_vtable4_3 fn_1_15202C s1=lbl_1_data_1D460 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_152098
 	dtor_vtable4_3 fn_1_1520EC s1=lbl_1_data_1D474 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_152158
+	destruct_free_vtable4_1 fn_1_152158
 t_15224c
 	destruct_free_vtable4 fn_1_15224C
 	dtor_vtable4_3 fn_1_1522A0 s1=lbl_1_data_1D4AC s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -8390,6 +8400,8 @@ t_15224c
 	dtor_vtable4_3 fn_1_1525A0 s1=lbl_1_data_1D4FC s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_15260C
 	dtor_vtable4_3 fn_1_152660 s1=lbl_1_data_1D510 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_1526cc
+	destruct_free_vtable4_1 fn_1_1526CC
 t_1527c0
 	destruct_free_vtable4 fn_1_1527C0
 	dtor_vtable4_3 fn_1_152814 s1=lbl_1_data_1D548 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -8399,6 +8411,8 @@ t_1527c0
 	dtor_vtable4_3 fn_1_152994 s1=lbl_1_data_1D570 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_152A00
 	dtor_vtable4_3 fn_1_152A54 s1=lbl_1_data_1D584 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_152ac0
+	destruct_free_vtable4_1 fn_1_152AC0
 t_152bb4
 	destruct_free_vtable4 fn_1_152BB4
 	dtor_vtable4_3 fn_1_152C08 s1=lbl_1_data_1D5BC s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -8408,6 +8422,8 @@ t_152bb4
 	dtor_vtable4_3 fn_1_152D88 s1=lbl_1_data_1D5E4 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
 	destruct_free_vtable4 fn_1_152DF4
 	dtor_vtable4_3 fn_1_152E48 s1=lbl_1_data_1D5F8 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
+t_152eb4
+	destruct_free_vtable4_1 fn_1_152EB4
 t_152fa8
 	destruct_free_vtable4 fn_1_152FA8
 	dtor_vtable4_3 fn_1_152FFC s1=lbl_1_data_1D630 s2=lbl_1_data_1C844 s3=lbl_1_data_1C858 s4=fn_80006E00
@@ -11349,6 +11365,8 @@ t_2360b4
 	return_one fn_1_2360B4
 t_2360dc
 	dtor fn_1_2360DC s1=lbl_1_data_33F7C s2=fn_80006E00
+t_2364f4
+	set_labels_then_call fn_1_2364F4 s1=lbl_1_data_340A0 s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_2371a4
 	data_addr_getter fn_1_2371A4 s1=lbl_1_bss_61380
 t_237388
@@ -11372,6 +11390,8 @@ t_238c4c
 	return_zero fn_1_238C54
 t_238c5c
 	empty fn_1_238C5C
+t_238d88
+	set_labels_then_call fn_1_238D88 s1=lbl_1_data_341A4 s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_2390f0
 	return_zero fn_1_2390F0
 t_2390f8
@@ -11869,6 +11889,8 @@ t_258a24
 	data_addr_getter fn_1_258A24 s1=lbl_1_rodata_19CA0
 t_258b54
 	float_sinit fn_1_258B54
+t_258cbc
+	set_labels_then_call fn_1_258CBC s1=lbl_1_data_35668 s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_25927c
 	float_sinit fn_1_25927C
 t_259498
@@ -11946,6 +11968,8 @@ t_263718
 	release_owner fn_1_263718 s1=fn_1_2642C4 s2=fn_1_236D24 s3=fn_80006E00
 t_264300
 	float_sinit fn_1_264300
+t_2661ac
+	set_labels_then_call fn_1_2661AC s1=lbl_1_data_360FC s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_266c80
 	null_chain_member_free_then_call fn_1_266C80 s1=fn_1_236D24 s2=fn_1_236F64
 t_266cf0
