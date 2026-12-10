@@ -103,6 +103,10 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    the PC build links and runs, 1 of 5 init stages pass. Next blockers in
    order: `igObject` constructor (0x8005894C), `fn_80028178`,
    `igMemoryPool_getMetaObject`, `fn_1_4030`.
+   Status 2026-12-10: third pass merged, 2 of 5 stages pass (host-dev, 64-bit).
+   Stages 3 and 4 need `fn_80057158` and `fn_80057240`, then the
+   `igMemoryPool_getMetaObject` chain. Stage 5 faults because the REL boot code
+   that fills `lbl_1_bss_730` is not decompiled (next callee `fn_1_136A10`).
 
 ### W2 status (2026-12-10, for a fresh coordinator after compaction)
 
@@ -112,7 +116,7 @@ both retail hashes green (after merging `w2-rel` at 703a542).
 | Line | State |
 |---|---|
 | E2 objects/meta (DOL 0x80050000..0x80064000) | ~32 KB left, fresh worker running |
-| P0 port (section 5) | third pass running: ctor symbols, `.bss` data, stage report |
+| P0 port (section 5) | third pass merged, 2 of 5 stages pass |
 | REL Range A 0x1D4AEC..0x1EDB38 + B 0x1985F0..0x1B8000 | merged (18 units plus their twins); the handoff session has stopped |
 | E1 (DOL 0x80010000..0x80028000) | stopped, ~60 KB left, blocked families |
 | DOL twins | exhausted, ~80 KB blocked; stubborn groups in `docs/PIPELINE.md` |
