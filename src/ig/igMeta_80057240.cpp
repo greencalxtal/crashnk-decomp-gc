@@ -60,6 +60,12 @@ public:
         _p = o._p;
         return *this;
     }
+    MetaRef& operator=(MetaView* p) {
+        if (_p)
+            _p->release();
+        _p = p;
+        return *this;
+    }
 };
 typedef MetaRef (*MetaGetter)();
 
@@ -82,12 +88,11 @@ extern "C" MetaRef fn_80057240(
     igU32 (*defaultValue)(), igU32 a10, void (*fieldInit)(), void* a12,
     void** a13) {
     char buf[0x100];
-    CtxView* ctx = (CtxView*)lbl_802329D0;
     if (*pStatic == 0) {
         strcpy(buf, lbl_801FA1C8);
         if (name)
             strcat(buf, name);
-        *pStatic = (MetaView*)fn_800575B0(ctx->_34);
+        *pStatic = (MetaView*)fn_800575B0(((CtxView*)lbl_802329D0)->_34);
     }
     MetaView* meta = *pStatic;
     MetaRef tmp;
@@ -114,18 +119,19 @@ extern "C" MetaRef fn_80057240(
                     fieldInit();
                 fn_80057028(meta);
                 meta->_24 |= 2;
-                ctx = (CtxView*)lbl_802329D0;
-                if (ctx->_64 && ctx->_60 && ctx->_68 &&
-                    fn_8006CD8C(ctx->_68, name) != -1) {
+                if (((CtxView*)lbl_802329D0)->_64 &&
+                    ((CtxView*)lbl_802329D0)->_60 &&
+                    ((CtxView*)lbl_802329D0)->_68 &&
+                    fn_8006CD8C(((CtxView*)lbl_802329D0)->_68, name) != -1) {
                     void* slot;
-                    fn_80057110(&slot, meta, ctx->_60);
+                    fn_80057110(&slot, meta, ((CtxView*)lbl_802329D0)->_60);
                 }
             }
             fn_800567D0(meta);
             if (meta->_4C)
                 meta->_4C(meta);
             if (!tmp._p)
-                tmp._p = (MetaView*)fn_800463D4(((CtxView*)lbl_802329D0)->_34);
+                tmp = (MetaView*)fn_800463D4(((CtxView*)lbl_802329D0)->_34);
             if (a13) {
                 for (igS32 i = 0; a13[i]; i++)
                     fn_80046340((igObject*)tmp._p, a13[i]);
