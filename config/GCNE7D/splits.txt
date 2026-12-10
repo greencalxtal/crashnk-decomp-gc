@@ -21,6 +21,9 @@ runtime/Runtime/global_destructor_chain.c:
 	.dtors      start:0x801E6188 end:0x801E618C
 	.sbss       start:0x80297538 end:0x8029753C
 
+main/twins/t_80006ed8.cpp:
+	.text       start:0x80006ED8 end:0x80006EF0
+
 runtime/Runtime/ptmf.c:
 	.text       start:0x80007598 end:0x800075F0
 
@@ -37,6 +40,9 @@ runtime/Runtime/__init_cpp_exceptions.cpp:
 runtime/Runtime/Gecko_ExceptionPPC.cp:
 	.text       start:0x80009484 end:0x800094EC
 	.bss        start:0x8022E6C0 end:0x8022E6CC
+
+main/twins/t_800094ec.cpp:
+	.text       start:0x800094EC end:0x800094F8
 
 main/twins/t_800095f0.cpp:
 	.text       start:0x800095F0 end:0x80009614
@@ -1201,6 +1207,9 @@ main/twins/t_8003d7ec.cpp:
 
 main/twins/t_8003d9a4.cpp:
 	.text       start:0x8003D9A4 end:0x8003D9E0
+
+main/twins/t_8003d9e0.cpp:
+	.text       start:0x8003D9E0 end:0x8003DA40
 
 main/twins/t_8003dc10.cpp:
 	.text       start:0x8003DC10 end:0x8003DC14
@@ -4898,6 +4907,9 @@ main/twins/t_8009b5f0.cpp:
 
 main/twins/t_8009ba2c.cpp:
 	.text       start:0x8009BA2C end:0x8009BA3C
+
+main/twins/t_8009ba3c.cpp:
+	.text       start:0x8009BA3C end:0x8009BA48
 
 main/twins/t_8009ba48.cpp:
 	.text       start:0x8009BA48 end:0x8009BA58
@@ -9852,6 +9864,9 @@ main/twins/t_80144918.cpp:
 main/twins/t_80144974.cpp:
 	.text       start:0x80144974 end:0x80144984
 
+main/twins/t_80144984.cpp:
+	.text       start:0x80144984 end:0x80144990
+
 main/twins/t_80144abc.cpp:
 	.text       start:0x80144ABC end:0x80144ADC
 
@@ -10811,6 +10826,9 @@ sdk/ax/AXSPB.c:
 	.bss        start:0x8024C1A0 end:0x8024C1D8
 	.sbss       start:0x80297820 end:0x80297848
 
+main/twins/t_8017a420.cpp:
+	.text       start:0x8017A420 end:0x8017A42C
+
 main/twins/t_8017a664.cpp:
 	.text       start:0x8017A664 end:0x8017A668
 
@@ -11282,6 +11300,9 @@ main/twins/t_801dfe60.cpp:
 
 main/twins/t_801dfea8.cpp:
 	.text       start:0x801DFEA8 end:0x801DFEC8
+
+main/twins/t_801e2ea8.cpp:
+	.text       start:0x801E2EA8 end:0x801E2EB4
 
 main/twins/t_801e3d28.cpp:
 	.text       start:0x801E3D28 end:0x801E3D40

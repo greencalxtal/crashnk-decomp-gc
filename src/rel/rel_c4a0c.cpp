@@ -1,0 +1,36 @@
+// REL unit .text 0xC4A0C..0xC4A70 (from tu_0c4a0c).
+//
+// Calls virtual slot 7 of the object with 0x50; when the result is non-null,
+// passes it to fn_1_C4AC4 with the object and the argument, and returns that
+// result.
+//
+// Names are local placeholders: only offsets and call targets are verified
+// from retail.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+typedef int s32;
+
+struct VirtObj {
+    virtual void slot0();
+    virtual void slot1();
+    virtual void slot2();
+    virtual void slot3();
+    virtual void slot4();
+    virtual void* slot7(s32 arg);
+};
+
+extern "C" {
+void* fn_1_C4AC4(void* result, void* object, s32 arg);
+
+void* fn_1_C4A0C(void* arg0, s32 arg1) {
+    void* result = ((VirtObj*)arg0)->slot7(0x50);
+    if (result != 0) {
+        result = fn_1_C4AC4(result, arg0, arg1);
+    }
+    return result;
+}
+}
