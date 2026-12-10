@@ -7461,8 +7461,11 @@ auto/tu_1795ac.cpp:
 rel/rel_179630.cpp:
 	.text       start:0x00179630 end:0x001796B4
 
+rel/rel_1796b4.cpp:
+	.text       start:0x001796B4 end:0x001796E8
+
 auto/tu_1796b4.cpp:
-	.text       start:0x001796B4 end:0x0017A62C
+	.text       start:0x001796E8 end:0x0017A62C
 
 rel/twins/t_17a62c.cpp:
 	.text       start:0x0017A62C end:0x0017A654
