@@ -5967,8 +5967,11 @@ auto/tu_152f08.cpp:
 rel/twins/t_152fa8.cpp:
 	.text       start:0x00152FA8 end:0x00153368
 
-auto/tu_153368.cpp:
-	.text       start:0x00153368 end:0x00154248
+rel/rel_153368.cpp:
+	.text       start:0x00153368 end:0x001533E8
+
+auto/tu_1533e8.cpp:
+	.text       start:0x001533E8 end:0x00154248
 
 rel/twins/t_154248.cpp:
 	.text       start:0x00154248 end:0x00154494
