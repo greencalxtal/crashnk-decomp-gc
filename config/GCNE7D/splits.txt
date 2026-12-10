@@ -4090,6 +4090,9 @@ main/twins/t_80086a08.cpp:
 main/twins/t_80086a54.cpp:
 	.text       start:0x80086A54 end:0x80086A64
 
+ig/igA_80086A64.cpp:
+	.text       start:0x80086A64 end:0x80086B00
+
 main/twins/t_80086b00.cpp:
 	.text       start:0x80086B00 end:0x80086B10
 

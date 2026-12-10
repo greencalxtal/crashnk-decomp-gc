@@ -407,3 +407,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80068680.cpp` | `fn_80068680` | 304 | 44.7 | stream seek: store past-limit positions directly, else flush both cursors and move; same virtual slots (0x78/0x64/0x70) and arguments, register allocation and stack-slot reuse differ |
 | `ig/igA_800687C8.cpp` | `fn_800687C8` | 376 | 61.7 | factory: allocate 0x2C, construct, read context +0x390, release the +0x14/+0x10/+0x0C/+0x08 objects, delete; retail's repeated vtable stores are implicit here |
 | `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 58.9 | factory: allocate 0x40, run fn_8006A00C, read context +0x390, release the +0x0C string, delete; the dead vtable stores are elided |
+| `ig/igA_80086A64.cpp` | `fn_80086A64` | 156 | 73.2 | register one engine class and its field tables; same calls and arguments, GC/2.7 rematerialises the data-table base instead of holding it in r30 and colours the field index/meta differently |
