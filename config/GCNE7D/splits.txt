@@ -2015,6 +2015,9 @@ ig/igMeta_800552AC.cpp:
 ig/igMeta_800552B0.cpp:
 	.text       start:0x800552B0 end:0x800552E0
 
+ig/igA_552e0.cpp:
+	.text       start:0x800552E0 end:0x80055690
+
 ig/igMeta_80055690.cpp:
 	.text       start:0x80055690 end:0x800556B4
 

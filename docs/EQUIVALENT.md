@@ -218,3 +218,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_541bc.cpp` | `fn_800541BC` | 228 | 90.7 | name lookup over two parallel arrays; same strcmp walk, string release and result stores, register choice differs |
 | `ig/igA_541bc.cpp` | `fn_800542A0` | 136 | 79.7 | id lookup; same guard, element scan and out store, GC/2.7 keeps the out pointer in r3 (retail r31) and colours the index and data base differently |
 | `ig/igA_541bc.cpp` | `fn_80054328` | 724 | 75.6 | map entry builder (intern, array sizing, per-element ref assignments); same call sequence and refcount blocks, register colouring and the pool reload order differ |
+| `ig/igA_552e0.cpp` | `fn_800552E0` | 644 | 86.2 | gathers strings through stream vtable 0xD8, joins them with sprintf and interns the result; same slots, refcount blocks and loop, register colouring differs |
+| `ig/igA_552e0.cpp` | `fn_80055564` | 172 | 85.8 | writes a run of items through vtable 0xD4 accumulating the returned sizes; same calls and offsets, register choice differs |
+| `ig/igA_552e0.cpp` | `fn_80055650` | 64 | 62.2 | forwards to stream vtable 0xD8 at a byte offset; same one call, GC/2.7 swaps the this/argument registers (retail keeps self in r3 and saves an unused r31) |
