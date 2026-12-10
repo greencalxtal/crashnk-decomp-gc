@@ -10808,6 +10808,19 @@ t_1bfea8
 	fwd_3c fn_1_1BFEA8 s1=fn_1_1C0380
 t_1c35d4
 	forward_call fn_1_1C35D4 s1=fn_80058A3C
+t_1c38ec
+	register_pool_value fn_1_1C38EC s1=fn_80019CB0
+	register_pool_value fn_1_1C39A0 s1=fn_80019CE8
+	register_pool_value fn_1_1C3A54 s1=fn_80019D24
+	register_pool_value fn_1_1C3B08 s1=fn_80019DAC
+	register_pool_value fn_1_1C3BBC s1=fn_80019E30
+	register_pool_value fn_1_1C3C70 s1=fn_80019E60
+	register_pool_value fn_1_1C3D24 s1=fn_8001A68C
+t_1c3e74
+	register_pool_value fn_1_1C3E74 s1=fn_8004E890
+	register_pool_value fn_1_1C3F28 s1=fn_8004E970
+t_1c4398
+	register_pool_value fn_1_1C4398 s1=fn_8004F46C
 t_1c4d6c
 	get_global fn_1_1C4D6C s1=lbl_1_bss_4EB0C
 t_1c4e18
@@ -12669,6 +12682,8 @@ t_244000
 	data_addr_getter fn_1_244074 s1=lbl_1_rodata_181B8
 t_244080
 	get_global fn_1_244080 s1=lbl_1_data_34B70
+t_244090
+	field14_register_name fn_1_244090 s1=lbl_1_rodata_181E8 s2=fn_1_23FA88 s3=fn_1_2418B4 s4=fn_1_23FA04
 t_24441c
 	release_owner fn_1_24441C s1=fn_1_24447C s2=fn_1_236D24 s3=fn_80006E00
 t_2444b4
@@ -12677,6 +12692,8 @@ t_2444e4
 	data_addr_getter fn_1_2444E4 s1=lbl_1_rodata_18270
 t_2444f0
 	get_global fn_1_2444F0 s1=lbl_1_data_34BA0
+t_244500
+	field14_register_name fn_1_244500 s1=lbl_1_rodata_1827C s2=fn_1_23FA88 s3=fn_1_2418B4 s4=fn_1_23FA04
 t_244944
 	vptr0_base_call_then_field_call fn_1_244944 s1=lbl_1_data_34BA4 s2=fn_1_241A70 s3=fn_1_236F64
 t_2449ac
@@ -12687,6 +12704,8 @@ t_244b8c
 	data_addr_getter fn_1_244B8C s1=lbl_1_rodata_18308
 t_244b98
 	get_global fn_1_244B98 s1=lbl_1_data_34BD0
+t_244ba8
+	field14_register_name fn_1_244BA8 s1=lbl_1_rodata_18318 s2=fn_1_23FA88 s3=fn_1_2418B4 s4=fn_1_23FA04
 t_24510c
 	dtor_derived_field4 fn_1_24510C s1=lbl_1_data_34BFC s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_245170
@@ -12697,6 +12716,8 @@ t_245374
 	data_addr_getter fn_1_245374 s1=lbl_1_rodata_18428
 t_245380
 	get_global fn_1_245380 s1=lbl_1_data_34C20
+t_245390
+	field14_register_name fn_1_245390 s1=lbl_1_rodata_18438 s2=fn_1_23FA88 s3=fn_1_2418B4 s4=fn_1_23FA04
 t_24566c
 	vptr0_base_call_then_field_call fn_1_24566C s1=lbl_1_data_34C24 s2=fn_1_241A70 s3=fn_1_236F64
 t_245744

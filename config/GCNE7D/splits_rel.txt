@@ -10738,8 +10738,23 @@ auto/tu_1c35f4.cpp:
 rel/rel_1c3838.cpp:
 	.text       start:0x001C3838 end:0x001C38EC
 
-auto/tu_1c38ec.cpp:
-	.text       start:0x001C38EC end:0x001C4D6C
+rel/twins/t_1c38ec.cpp:
+	.text       start:0x001C38EC end:0x001C3DD8
+
+auto/tu_1c3dd8.cpp:
+	.text       start:0x001C3DD8 end:0x001C3E74
+
+rel/twins/t_1c3e74.cpp:
+	.text       start:0x001C3E74 end:0x001C3FDC
+
+auto/tu_1c3fdc.cpp:
+	.text       start:0x001C3FDC end:0x001C4398
+
+rel/twins/t_1c4398.cpp:
+	.text       start:0x001C4398 end:0x001C444C
+
+auto/tu_1c444c.cpp:
+	.text       start:0x001C444C end:0x001C4D6C
 
 rel/twins/t_1c4d6c.cpp:
 	.text       start:0x001C4D6C end:0x001C4D7C
@@ -15229,8 +15244,11 @@ rel/twins/t_244000.cpp:
 rel/twins/t_244080.cpp:
 	.text       start:0x00244080 end:0x00244090
 
-auto/tu_244090.cpp:
-	.text       start:0x00244090 end:0x0024441C
+rel/twins/t_244090.cpp:
+	.text       start:0x00244090 end:0x002440F8
+
+auto/tu_2440f8.cpp:
+	.text       start:0x002440F8 end:0x0024441C
 
 rel/twins/t_24441c.cpp:
 	.text       start:0x0024441C end:0x0024447C
@@ -15249,8 +15267,11 @@ rel/twins/t_2444e4.cpp:
 rel/twins/t_2444f0.cpp:
 	.text       start:0x002444F0 end:0x00244500
 
-auto/tu_244500.cpp:
-	.text       start:0x00244500 end:0x00244944
+rel/twins/t_244500.cpp:
+	.text       start:0x00244500 end:0x00244568
+
+auto/tu_244568.cpp:
+	.text       start:0x00244568 end:0x00244944
 
 rel/twins/t_244944.cpp:
 	.text       start:0x00244944 end:0x002449AC
@@ -15272,8 +15293,11 @@ rel/twins/t_244b8c.cpp:
 rel/twins/t_244b98.cpp:
 	.text       start:0x00244B98 end:0x00244BA8
 
-auto/tu_244ba8.cpp:
-	.text       start:0x00244BA8 end:0x0024510C
+rel/twins/t_244ba8.cpp:
+	.text       start:0x00244BA8 end:0x00244C10
+
+auto/tu_244c10.cpp:
+	.text       start:0x00244C10 end:0x0024510C
 
 rel/twins/t_24510c.cpp:
 	.text       start:0x0024510C end:0x00245170
@@ -15298,8 +15322,11 @@ rel/twins/t_245374.cpp:
 rel/twins/t_245380.cpp:
 	.text       start:0x00245380 end:0x00245390
 
-auto/tu_245390.cpp:
-	.text       start:0x00245390 end:0x0024566C
+rel/twins/t_245390.cpp:
+	.text       start:0x00245390 end:0x002453F8
+
+auto/tu_2453f8.cpp:
+	.text       start:0x002453F8 end:0x0024566C
 
 rel/twins/t_24566c.cpp:
 	.text       start:0x0024566C end:0x002456D4
