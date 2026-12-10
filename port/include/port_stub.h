@@ -36,6 +36,8 @@ const char *port_last_blocker(void);
 /* Distinct stubs hit so far, in first-hit order. */
 size_t port_trap_count(void);
 const char *port_trap_name(size_t index);
+/* Every stub call, including repeated calls of the same stub (survey mode). */
+size_t port_trap_calls(void);
 
 /* Generated tables (build/port/stubs.c). */
 typedef struct port_data_stub {
