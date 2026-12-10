@@ -6507,6 +6507,8 @@ t_01efb8
 	destruct_free_vtable4 fn_1_1EFB8
 t_01f00c
 	vptr_pair_then_free fn_1_1F00C s1=lbl_1_data_2658 s2=lbl_1_data_2270 s3=fn_80006E00
+t_01f068
+	ctor_vtable_overwrite fn_1_1F068 s1=lbl_1_data_23E8 s2=lbl_1_data_2638
 t_01f098
 	vptr_pair_then_free fn_1_1F098 s1=lbl_1_data_2638 s2=lbl_1_data_23E8 s3=fn_80006E00
 t_01f9d8
@@ -7102,6 +7104,8 @@ t_073fc8
 t_074068
 	vptr0_base_dtor_then_free fn_1_74068 s1=lbl_1_data_E44C s2=fn_1_6C674 s3=fn_80006E00
 	data_addr_getter fn_1_740C8 s1=lbl_1_data_E430
+t_0740d4
+	register_two_fields fn_1_740D4 s1=lbl_1_data_E43C s2=fn_1_184068 s3=lbl_1_data_E444
 t_074288
 	float_sinit_pad908 fn_1_74288
 t_0742b8
@@ -7123,6 +7127,8 @@ t_074a9c
 t_074b3c
 	vptr0_base_dtor_then_free fn_1_74B3C s1=lbl_1_data_E504 s2=fn_1_6C674 s3=fn_80006E00
 	data_addr_getter fn_1_74B9C s1=lbl_1_data_E4E8
+t_074ba8
+	register_two_fields fn_1_74BA8 s1=lbl_1_data_E4F4 s2=fn_1_184068 s3=lbl_1_data_E4FC
 t_074db8
 	float_sinit_pad908 fn_1_74DB8
 t_074de8
@@ -7165,36 +7171,48 @@ t_0778ec
 	float_sinit_pad148 fn_1_778EC
 t_0779e4
 	global_call_result9 fn_1_779E4 s1=lbl_1_bss_E78 s2=fn_1_77C64 s3=fn_1_6DD8
+t_077b40
+	word14_at_least fn_1_77B40
 t_077c64
 	data_addr_getter fn_1_77C64 s1=lbl_1_data_E7B0
 t_077c7c
 	float_sinit_pad16 fn_1_77C7C
 t_077e04
 	global_call_result9 fn_1_77E04 s1=lbl_1_bss_E78 s2=fn_1_787E0 s3=fn_1_6DD8
+t_0780a0
+	word14_at_least fn_1_780A0
 t_0787e0
 	data_addr_getter fn_1_787E0 s1=lbl_1_data_E7E8
 t_0787ec
 	float_sinit_pad16 fn_1_787EC
 t_0788e4
 	global_call_result9 fn_1_788E4 s1=lbl_1_bss_E78 s2=fn_1_78CB8 s3=fn_1_6DD8
+t_078a68
+	word14_at_least fn_1_78A68
 t_078cb8
 	data_addr_getter fn_1_78CB8 s1=lbl_1_data_E820
 t_078cd0
 	float_sinit_pad16 fn_1_78CD0
 t_078dc8
 	global_call_result9 fn_1_78DC8 s1=lbl_1_bss_E78 s2=fn_1_795B4 s3=fn_1_6DD8
+t_07900c
+	word14_at_least fn_1_7900C
 t_0795b4
 	data_addr_getter fn_1_795B4 s1=lbl_1_data_E858
 t_0795cc
 	float_sinit_pad16 fn_1_795CC
 t_07975c
 	global_call_result9 fn_1_7975C s1=lbl_1_bss_E78 s2=fn_1_7A27C s3=fn_1_6DD8
+t_07990c
+	word14_at_least fn_1_7990C
 t_07a27c
 	data_addr_getter fn_1_7A27C s1=lbl_1_data_E890
 t_07a294
 	float_sinit_pad148 fn_1_7A294
 t_07a38c
 	global_call_result9 fn_1_7A38C s1=lbl_1_bss_E78 s2=fn_1_7A7D0 s3=fn_1_6DD8
+t_07a570
+	word14_at_least fn_1_7A570
 t_07a7d0
 	data_addr_getter fn_1_7A7D0 s1=lbl_1_data_E8C8
 t_07a7dc
@@ -7211,6 +7229,8 @@ t_07ae0c
 	dtor fn_1_7AE0C s1=lbl_1_data_E930 s2=fn_80006E00
 t_07af5c
 	global_call_result9 fn_1_7AF5C s1=lbl_1_bss_E78 s2=fn_1_7B2F4 s3=fn_1_6DD8
+t_07b21c
+	word14_at_least fn_1_7B21C
 t_07b2f4
 	data_addr_getter fn_1_7B2F4 s1=lbl_1_data_E940
 t_07b300
@@ -10869,6 +10889,8 @@ t_1d4a60
 	fwd_801984c0 fn_1_1D4A84 s1=fn_1_12FE64
 t_1d4abc
 	float_sinit_pad680 fn_1_1D4ABC
+t_1d7bbc
+	lazy_register_ref fn_1_1D7BBC s1=fn_80100948 s2=lbl_1_bss_53260 s3=fn_1_1D5BD4 s4=fn_1_1D67A8 s5=fn_801361BC s6=fn_800590E4
 t_1d8038
 	set_global fn_1_1D8038 s1=lbl_1_data_28088
 t_1d8044
@@ -12410,6 +12432,8 @@ t_23d21c
 	forward_call fn_1_23D29C s1=fn_80019DAC
 	forward_call fn_1_23D2BC s1=fn_80019E30
 	forward_call fn_1_23D2DC s1=fn_80019E60
+t_23d334
+	call_fill16_copy_first fn_1_23D334 s1=fn_8001A608
 t_23d36c
 	forward_call fn_1_23D36C s1=fn_8001B02C
 	forward_call fn_1_23D38C s1=fn_8001A618
@@ -12423,6 +12447,9 @@ t_23d4dc
 	forward_call fn_1_23D55C s1=fn_8004958C
 	forward_call fn_1_23D57C s1=fn_800495EC
 	forward_call fn_1_23D59C s1=fn_80049B3C
+t_23d5bc
+	call_fill16_copy_first fn_1_23D5BC s1=fn_80049C18
+	call_fill16_copy_first fn_1_23D5F4 s1=fn_8004A214
 t_23d62c
 	forward_call fn_1_23D62C s1=fn_8004A448
 	forward_call fn_1_23D64C s1=fn_8004A224
@@ -12633,6 +12660,8 @@ t_247c8c
 t_247cfc
 	vptr0_base_call_then_field_call fn_1_247CFC s1=lbl_1_data_34DCC s2=fn_1_24C854 s3=fn_1_236F64
 	data_addr_getter fn_1_247D64 s1=lbl_1_bss_66620
+t_247d70
+	clear_element6_array fn_1_247D70
 t_247f74
 	empty fn_1_247F74
 	empty fn_1_247F78
@@ -13040,6 +13069,8 @@ t_277318
 	call_ret_arg fn_1_277318 s1=fn_1_26CA0C
 t_2779f8
 	call_ret_arg fn_1_2779F8 s1=fn_1_277A28
+t_27816c
+	clear_element_array fn_1_27816C
 t_27af10
 	float_sinit fn_1_27AF10
 t_27b1b0
