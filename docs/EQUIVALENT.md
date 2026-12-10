@@ -136,7 +136,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_576fc.cpp` | `fn_800576FC` | 172 | 90.2 | same allocation, constructor call, context-slot read and member destructor chain; GC/2.7 folds the string header access to `p-8`/`p-4` (the known difference) and colours the member address differently |
 | `ig/igA_55948.cpp` | `fn_80055948` | 252 | 97.6 | same +0xD8 aggregate-return call, returned name copy, variadic report and double release; GC/2.7 folds both string header accesses to `p-8`/`p-4` (the known difference), and the class destructor is emitted as a weak copy |
 | `ig/igA_57da0.cpp` | `fn_80057DA0` | 300 | 88.7 | same allocation, chained retail vtable stores, context-slot read and member destructor chain (igRef/igStringRef); GC/2.7 colours the member addresses into registers and folds the string header access to `p-8`/`p-4` (the known difference) |
-| `ig/igMeta_800130FC.cpp` | `fn_800130FC` | 860 | 50.7 | arena range validator: the control flow, constants and chunk walk follow retail, but mwcc allocates six callee-saved registers where retail uses eight (retail keeps the lbl_801EEB98 and lbl_80232898 table bases live); declaring those bases as locals flips the parameter assignment and scores lower |
+| `ig/igMeta_800130FC.cpp` | `fn_800130FC` | 860 | 73.4 | arena range validator: the control flow, constants and chunk walk follow retail, but mwcc allocates six callee-saved registers where retail uses eight (retail keeps the lbl_801EEB98 and lbl_80232898 table bases live); declaring those bases as locals flips the parameter assignment and scores lower |
 | `ig/igA_b4c0.cpp` | `fn_8005B4C0` | 352 | 89.0 | same allocation, chained retail vtable stores, context-slot read and igRef/igStringRef member teardown; GC/2.7 colours the member addresses into registers and folds the string header access to `p-8`/`p-4` (the known difference) |
 | `ig/igA_529e4.cpp` | `fn_800529E4` | 280 | 80.7 | same allocation, retail vtable chain, context-slot read and igRef/igStringRef teardown; GC/2.7 folds the string header access to `p-8`/`p-4` (the known difference) and elides some duplicated null checks of the inlined base destructors |
 | `ig/igMeta_8001A618.cpp` | `fn_8001A618` | 116 | 96.6 | arena block-size accounting: identical 29 instructions except the pinuse test, where mwcc emits `rlwinm` instead of the retail `extrwi` (same bit and flags); every bitfield and expression spelling tried gave `rlwinm` |
@@ -354,3 +354,47 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_6c664.cpp` | `fn_1_6C664` | 16 | 85.0 | vtable install at +0; one word differs in how the table address is materialised |
 | `rel/rel_14497c.cpp` | `fn_1_14497C` | 36 | 88.9 | four-argument constructor; same stores and offsets, one address setup scheduled differently |
 | `rel/rel_f75c8.cpp` | `fn_1_F75C8` | 148 | 94.3 | refcounted member release, clear, dead second release and fn_1_8E10 call; same instructions, the retail reload of the cleared field is scheduled before the store |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F3B8` | 444 | 63.2 | debug dump of the page-tag table; same loops, format offsets and sink vtable call, register allocation differs |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F574` | 360 | 68.9 | dump of one address window; same page walk, bounds and formats, different schedule |
+| `ig/igA_8006F790.cpp` | `fn_8006F790` | 24 | 90.0 | 2-bit tag read; same word index and shift |
+| `ig/igA_8006F790.cpp` | `fn_8006F7A8` | 40 | 94.0 | 2-bit tag write; same mask/insert |
+| `ig/igA_8006F790.cpp` | `fn_8006F7D0` | 96 | n/a | fill a run of tags; retail keeps the loop counter in the condition, no diff row was produced |
+| `ig/igA_8006F790.cpp` | `fn_8006F830` | 144 | 22.2 | compare a run against a value; same loop and early exits, mwcc hoists the count test |
+| `ig/igA_8006F790.cpp` | `fn_8006F8C0` | 96 | 21.0 | tag histogram; same table read and increment, different index registers |
+| `ig/igA_8006FA80.cpp` | `fn_8006FA80` | 76 | 99.4 | refresh the cached handle from vtable +0x9C; same call and store |
+| `ig/igA_8006FA80.cpp` | `fn_8006FACC` | 172 | 94.7 | locked push of a refcounted object; same lock pair, growth test and store |
+| `ig/igA_8006FA80.cpp` | `fn_8006FB78` | 180 | 91.8 | locked remove; same linear search, erase call and unlock |
+| `ig/igA_8006FA80.cpp` | `fn_8006FC2C` | 56 | 77.9 | lock enter with a hidden result; same vtable call |
+| `ig/igA_8006FA80.cpp` | `fn_8006FC64` | 152 | 72.1 | create the singleton, stamp it, publish and release one reference; same calls |
+| `ig/igA_8006FA80.cpp` | `fn_8006FCFC` | 188 | 78.5 | release the singleton and its cached object; same refcount masks and calls |
+| `ig/igA_800692B0.cpp` | `fn_800692B0` | 56 | 100.0 | lifecycle hook: reset the arena then notify; byte-identical source shape |
+| `ig/igA_800692B0.cpp` | `fn_800692E8` | 68 | 87.9 | notify then clear vtable slot +0x80; same calls |
+| `ig/igA_800692B0.cpp` | `fn_8006932C` | 176 | 92.3 | intern a string and swap it into *out; same lazy table, lookup and release |
+| `ig/igA_800692B0.cpp` | `fn_800693DC` | 200 | 89.7 | intern *str into an array slot; same table ensure, swap and release |
+| `ig/igA_800692B0.cpp` | `fn_800694A4` | 128 | 85.3 | refcounted slot assignment; same bump, release and store |
+| `ig/igA_800692B0.cpp` | `fn_80069524` | 36 | 100.0 | refcounting copy; byte-identical source shape |
+| `ig/igA_800699AC.cpp` | `fn_800699AC` | 204 | 87.8 | intern the string at self+0x20 into a slot; same table ensure, swap and release |
+| `ig/igA_800699AC.cpp` | `fn_80069A78` | 120 | 92.8 | build a string from self and install it; same calls |
+| `ig/igA_800699AC.cpp` | `fn_80069AF0` | 120 | 92.8 | identical body to fn_80069A78 |
+| `ig/igA_800699AC.cpp` | `fn_80069B68` | 216 | 65.2 | build two strings then compare them; same three calls, the null cases are computed exactly as retail |
+| `ig/igA_80069550.cpp` | `fn_80069550` | 168 | 90.2 | intern a key into self+0x20; same lazy table, swap and release |
+| `ig/igA_80069550.cpp` | `fn_800695F8` | 144 | 77.6 | aligned size of the interned string; same guard, build and release |
+| `ig/igA_80069550.cpp` | `fn_80069688` | 604 | 52.4 | intern a counted string, copying it when no NUL is inside the count; same scan, endian hook and return size |
+| `ig/igA_80069550.cpp` | `fn_800698E4` | 192 | 68.4 | serialise a string as [aligned size][text]; same null case, endian hook and padding |
+| `ig/igA_8006A9A4.cpp` | `fn_8006A9A4` | 88 | 63.4 | pick one of four format strings and append it; same selection tree |
+| `ig/igA_8006A9A4.cpp` | `fn_8006A9FC` | 140 | 100.0 | varargs entry: standard va_start save area, then fn_8006AA88; byte-identical |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AA88` | 140 | 85.6 | vsprintf into 2 KB then append (clamped to 0x7FF); same clamp and calls |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AB14` | 164 | 84.4 | trim trailing path separators and append the prefix; same backward scan |
+| `ig/igA_8006A9A4.cpp` | `fn_8006ABB8` | 208 | 73.6 | format a substring through a temp buffer and append it; same range checks and temp release |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AC88` | 480 | 78.4 | intern a path list then re-split the path on the separator; same loops, table and release |
+| `ig/igA_8006EB30.cpp` | `fn_8006EB30` | 244 | 80.8 | signed seek with a retry at 0 when the position call fails; same vtable slots and arguments |
+| `ig/igA_8006EB30.cpp` | `fn_8006EC24` | 464 | 74.8 | resolve a position and adjust it through the stream slots +0x30/+0x54/+0x58/+0x74/+0x50; same branches and arguments |
+| `ig/igA_8006EB30.cpp` | `fn_8006EDF4` | 228 | 62.4 | read a range into a result through +0x50/+0x74/+0x78; same position test and result global |
+| `ig/igA_8006EB30.cpp` | `fn_8006EED8` | 60 | 77.3 | read one byte through +0x74, mapping 0 to -1 |
+| `ig/igA_8006EB30.cpp` | `fn_8006EF14` | 32 | 87.5 | return a global pointer unless it is -1 |
+| `ig/igA_80065E98.cpp` | `fn_80065E98` | 156 | 87.8 | allocate and build a 0x48-byte object, take the default-value slot, destroy the temporary; same fields and calls |
+| `ig/igA_80065E98.cpp` | `fn_80065F34` | 616 | 86.7 | destructor releasing eleven fields in reverse order then deleting on a positive flag; same order and release kinds (object refcount vs string header) |
+| `ig/igA_80065520.cpp` | `fn_80065520` | 456 | 78.1 | remove one registry entry by name when its +0x30 count reaches 0; same lookup, container erase and releases |
+| `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
+| `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
+| `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |

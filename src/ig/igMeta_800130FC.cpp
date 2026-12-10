@@ -3,7 +3,7 @@
 // Flags: cflags_engine in configure.py (GC/2.7).
 //
 // Checks both ends of [p, end) against the pool bounds (vtable +0x174/+0x178),
-// reports each violation once, then walks the chunk chain. EQUIVALENT (50.7 %
+// reports each violation once, then walks the chunk chain. EQUIVALENT (73.4 %
 // instruction-exact): mwcc allocates six callee-saved registers where retail
 // uses eight (it keeps both report-table bases live), so the whole body shifts
 // by two registers; the control flow and every constant follow the retail asm.
@@ -25,6 +25,7 @@ extern "C" igU8 lbl_80232898[];
 extern "C" int fn_800643C8(const char* fmt, ...);
 
 static inline igU32 word(void* p, int off) { return *(igU32*)((char*)p + off); }
+static inline igU16 half(void* p, int off) { return *(igU16*)((char*)p + off); }
 static inline igU8 byte(void* p, int off) { return *(igU8*)((char*)p + off); }
 
 extern "C" void fn_800130FC(igResult* out, Pool2* pool, void* arg2, igU8* p, igU8* arg4) {
@@ -72,7 +73,7 @@ loop:
     if (p < arg4) {
         igU32 sz = (word(p, 0) >> 8) & 0xFFFFF;
         if ((byte(p, 3) & 1) == 1)
-            sz += (word(p, 8) << 16) & 0xFFF00000;
+            sz += ((igU32)half(p, 8) << 16) & 0xFFF00000;
         size = (igU8*)(((sz + 3) & 0xFFFFFFFC) + ((((word(p, 0) >> 4) & 7) + 1) * 4));
         igU8* next = p + (igU32)size;
         if ((igU32)size < 0x10) {
@@ -83,7 +84,7 @@ loop:
                 if (!(byte(next, 3) & 1))
                     nsz = (word(next, 0) >> 8) & 0xFFFFF;
                 else
-                    nsz = ((word(next, 0) >> 8) & 0xFFFFF) + ((word(next, 8) << 16) & 0xFFF00000);
+                    nsz = ((word(next, 0) >> 8) & 0xFFFFF) + (((igU32)half(next, 8) << 16) & 0xFFF00000);
                 if (nsz < 0x10 && (igU32)(arg4 - next) <= 0x20)
                     ok = 1;
             }
