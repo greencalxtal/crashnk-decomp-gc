@@ -8,7 +8,7 @@
 
 extern "C" {
 igU8 fn_80090780(void* self, igS32 arg);
-int fn_800B3740(igS32);
+int fn_800B3740(igS32, igS32);
 }
 
 // A container of object pointers (count at +8, array at +10).
@@ -36,7 +36,7 @@ extern "C" void fn_800909A8(EngineUpdater* self, igS32 arg) {
         if (self->id10 == -1)
             ret = fn_80090780(self, arg);
         if (self->id10 >= 0 && self->flag1C != 0)
-            ret = (igU8)fn_800B3740(arg);
+            ret = (igU8)fn_800B3740(arg, self->id10);
     }
     if (ret == 0 && self->flag1C != 0) {
         EngineList* list = self->list14;
