@@ -235,3 +235,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_565ac.cpp` | `fn_800566BC` | 124 | 96.6 | creator loop registering each returned field; same indirect calls and registration, one register differs |
 | `ig/igA_565ac.cpp` | `fn_80056738` | 152 | 88.4 | named field table walk (names, slots, offsets); same indices, calls and order, register colouring differs |
 | `ig/igA_565ac.cpp` | `fn_800567D0` | 396 | 68.6 | assigns the instance offset of every field (alignment, slot index, owner link, max size/end, ready flag); same operations in the same order, register allocation differs throughout |
+| `ig/igA_5e698.cpp` | `fn_8005E698` | 696 | 86.2 | classifies one IGB name (cached prefix lengths, intern, type tag, list insert); same calls in the same order, register allocation differs |

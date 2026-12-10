@@ -2566,6 +2566,12 @@ ig/igA_e4f8.cpp:
 ig/igA_e598.cpp:
 	.text       start:0x8005E598 end:0x8005E698
 
+ig/igA_5e698.cpp:
+	.text       start:0x8005E698 end:0x8005E950
+
+ig/igA_5e950.cpp:
+	.text       start:0x8005E950 end:0x8005EB80
+
 ig/igA_eb80.cpp:
 	.text       start:0x8005EB80 end:0x8005EC3C
 
