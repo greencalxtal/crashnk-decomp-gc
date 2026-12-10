@@ -79,7 +79,13 @@ rel/twins/t_006914.cpp:
 	.bss        start:0x000008A8 end:0x000008C0
 
 auto/tu_006944.cpp:
-	.text       start:0x00006944 end:0x00007A0C
+	.text       start:0x00006944 end:0x00006D24
+
+rel/rel_6d24.cpp:
+	.text       start:0x00006D24 end:0x00006DD8
+
+auto/tu_006dd8.cpp:
+	.text       start:0x00006DD8 end:0x00007A0C
 
 rel/twins/t_007a0c.cpp:
 	.text       start:0x00007A0C end:0x00007A80
