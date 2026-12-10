@@ -7428,7 +7428,7 @@ auto/tu_138d64.cpp:
 rel/rel_138f60.cpp:
 	.text       start:0x00138F60 end:0x00139724
 
-auto/tu_139724.cpp:
+rel/rel_139724.cpp:
 	.text       start:0x00139724 end:0x0013A2DC
 
 rel/rel_13a2dc.cpp:
