@@ -509,3 +509,11 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8008E1C0.cpp` | `fn_8008E238` | 160 | 91.75 | reference lookup copied into +0: same calls and refcount sequence (addRef on the stored copy, release of the temporary); register allocation differs |
 | `ig/igA_8008E598.cpp` | `fn_8008E598` | 72 | 99.44 | ten-register vtable call with two by-pointer results: one word differs in the local slot setup |
 | `ig/igA_8008E598.cpp` | `fn_8008E5E0` | 96 | 99.17 | two conditional vtable calls: one word differs in the member reload |
+| `ig/igA_8008C150.cpp` | `fn_8008C150` | 92 | 99.57 | virtual slot call then a flag probe: one word differs in the register holding the call result |
+| `ig/igA_8008D6DC.cpp` | `fn_8008D6DC` | 48 | 99.17 | forwarder through vtable +0x74 with a byte argument: one word differs in the vtable base register |
+| `ig/igA_800930EC.cpp` | `fn_800930EC` | 64 | 99.38 | forwarder through vtable +0x184: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_80093F88.cpp` | `fn_80093F88` | 64 | 99.38 | forwarder through vtable +0x1B8, byte result: same r12-vs-r5 vtable base choice |
+| `ig/igA_80094800.cpp` | `fn_80094800` | 64 | 99.38 | forwarder through vtable +0x23C: same r12-vs-r5 vtable base choice |
+| `ig/igA_80093860.cpp` | `fn_80093860` | 80 | 48.5 | static initializer of a global object: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
+| `ig/igA_80090AEC.cpp` | `fn_80090AEC` | 208 | 97.67 | holder teardown: same list walk with vtable +0x64 per element, the +0x2F4 call and the reference release; GC/2.7 colours the loop index and offset registers differently |
+| `ig/igA_80090BD0.cpp` | `fn_80090BD0` | 264 | 93.94 | factory of a 0x20-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the inlined releases differently |
