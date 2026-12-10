@@ -1513,6 +1513,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "ig/igMeta_80063F24.cpp"),
             Object(Matching, "ig/igMeta_80063F34.cpp"),
             Object(Matching, "ig/igMeta_80063F44.cpp"),
+            Object(Matching, "ig/igMeta_80063F84.cpp"),
         ],
     },
     {
