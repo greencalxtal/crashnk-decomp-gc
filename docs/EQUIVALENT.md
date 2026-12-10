@@ -583,3 +583,14 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_1030e0.cpp` | `fn_1_1030E0` | 96 | 100.0 | .text is byte-identical in objdiff but the linked REL hash differs when this object replaces the split one, so the unit stays Equivalent until the section/symbol difference is found |
 | `rel/rel_22000.cpp` | `fn_1_22000` | 60 | 100.0 | .text is byte-identical in objdiff but the linked REL hash differs when this object replaces the split one, so the unit stays Equivalent until the section/symbol difference is found |
 | `rel/rel_250e8.cpp` | `fn_1_250E8` | 84 | 100.0 | .text is byte-identical in objdiff but the linked REL hash differs when this object replaces the split one, so the unit stays Equivalent until the section/symbol difference is found |
+| `rel/rel_b8f44.cpp` | `fn_1_B8F44` | 116 | 93.1 | constructor: same base-constructor call and field stores; retail also loads the two dead arguments (r6=3, r7=0x24) before the call, GC/2.7 drops them |
+| `rel/rel_b8f44.cpp` | `fn_1_B8FB8` | 580 | 55.9 | same calls and arguments (two matrix queries, scaled position vector, event handles by id); GC/2.7 materialises the scale expression and the float constants in a different order and keeps a different callee-saved set |
+| `rel/rel_b8f44.cpp` | `fn_1_B91FC` | 180 | 77.8 | same release sequence and vtable +0x2C dispatch; GC/2.7 keeps the vtable base in r5 where retail reuses r12 |
+| `rel/rel_b9ef8.cpp` | `fn_1_B9EF8` | 80 | 80.0 | same two range tests and vtable +0x34 call; retail branches around the call with `bgt`+`b` where GC/2.7 emits `ble`, and the vtable base is r4 instead of r12 |
+| `rel/rel_ba1f0.cpp` | `fn_1_BA1F0` | 8 | n/a | adjustor thunk: retail tail-calls (`addi r3,r3,-0x30; b`), GC/2.7 emits a full call frame |
+| `rel/rel_bb54c.cpp` | `fn_1_BB54C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_bc06c.cpp` | `fn_1_BC06C` | 80 | 80.0 | same range-test shape as `fn_1_B9EF8` |
+| `rel/rel_bc180.cpp` | `fn_1_BC180` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_bd764.cpp` | `fn_1_BD764` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` (`fn_1_BD76C` matches) |
+| `rel/rel_be794.cpp` | `fn_1_BE794` | 80 | 80.0 | same range-test shape as `fn_1_B9EF8` |
+| `rel/rel_beb3c.cpp` | `fn_1_BEB3C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
