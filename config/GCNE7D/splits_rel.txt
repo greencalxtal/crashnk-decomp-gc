@@ -6256,7 +6256,7 @@ auto/tu_14f8a4.cpp:
 rel/twins/t_1513fc.cpp:
 	.text       start:0x001513FC end:0x00151450
 
-auto/tu_151450.cpp:
+rel/rel_151450.cpp:
 	.text       start:0x00151450 end:0x001514F0
 
 rel/twins/t_1514f0.cpp:
