@@ -963,6 +963,22 @@ def apply(module_name="rel", max_units=None, only_templates=()):
         for f in m.functions:
             by_name.setdefault(f.name, f)
             owner.setdefault(f.name, m)
+    # an adopted function can be renamed after its template was written (the
+    # float initializers become __sinit_t_<stem>_cpp), so a reference whose
+    # name is gone is looked up again by the address fn_<...> carries
+    by_address = collections.defaultdict(list)
+    for name in ("rel", "dol"):
+        m = module if name == module_name else load(name)
+        for f in m.functions:
+            by_address[f.address].append((f, m))
+    for template in known.values():
+        if template.reference is None or template.reference in by_name:
+            continue
+        m = re.fullmatch(r"fn_(?:1_)?([0-9A-F]+)", template.reference)
+        found = by_address.get(int(m[1], 16)) if m else None
+        if found:
+            by_name[template.reference] = found[0][0]
+            owner[template.reference] = found[0][1]
     by_key = collections.defaultdict(list)
     for template in known.values():
         if template.reference is None:
