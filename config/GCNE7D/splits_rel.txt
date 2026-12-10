@@ -922,8 +922,11 @@ auto/tu_020610.cpp:
 rel/rel_208dc.cpp:
 	.text       start:0x000208DC end:0x000208F0
 
-auto/tu_0208f0.cpp:
-	.text       start:0x000208F0 end:0x00020C8C
+rel/rel_208f0.cpp:
+	.text       start:0x000208F0 end:0x00020900
+
+auto/tu_020900.cpp:
+	.text       start:0x00020900 end:0x00020C8C
 
 rel/twins/t_020c8c.cpp:
 	.text       start:0x00020C8C end:0x00020CBC
