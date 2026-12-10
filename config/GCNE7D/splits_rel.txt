@@ -5796,8 +5796,11 @@ auto/tu_13b304.cpp:
 rel/twins/t_13bbf4.cpp:
 	.text       start:0x0013BBF4 end:0x0013BC3C
 
-auto/tu_13bc3c.cpp:
-	.text       start:0x0013BC3C end:0x0013C224
+rel/rel_13bc70.cpp:
+	.text       start:0x0013BC70 end:0x0013BC80
+
+auto/tu_13bc80.cpp:
+	.text       start:0x0013BC80 end:0x0013C224
 
 rel/twins/t_13c224.cpp:
 	.text       start:0x0013C224 end:0x0013C22C
