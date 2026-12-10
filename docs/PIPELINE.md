@@ -277,3 +277,33 @@ Each one cost a debugging cycle.
 - Two HA/LO relocations (`.text:0x135D2A`/`0x135D32`, target section 2 +
   0x24F0) point into an empty section in retail; `add_relocations` in
   `config.yml` recreates them against `dtk_pad2`.
+
+## Stubborn twin groups (seam exhausted, 2026-12-10)
+
+After the twin campaign the remaining DOL groups resist the approaches below;
+revisit only with a genuinely new idea.
+
+- **`fn_800D054C` / `fn_800D025C` / `fn_800D0E2C`** (~10 KB): the same source
+  shape (two draw loops, refcounted holder assignment, virtual calls at
+  0x84/0x8C vs 0x68/0x98/0xD0). Best hand draft scores 56/139 instructions;
+  decomp-permuter (three 15-minute rounds, base fed back each time) reached
+  91/138 retail words with the exact size and frame, but the loop-body
+  register allocation never converges. No member is matched yet, so there is
+  no template reference either.
+- **Create-with-destructor-chain factories** (~17 KB, `fn_8002C9D0`,
+  `fn_8002C4A8`, `fn_8001F49C`, ...): the `new` + read `globals->_390` +
+  `delete` expansion. The released member is a string handle (`{data,
+  refcount}` header 8 bytes before the pointer, destroyed through
+  `fn_8006BD54`/`fn_800590E4`), but mwcc folds the `addi r4,r3,-8` base
+  adjustment in every C shape tried, and the exact class hierarchy behind the
+  vtable stores is unknown. Real C++ classes cannot be templated because each
+  copy stores different vtable symbols.
+- **sda21 SDK/runtime copies** (`srand`, `__AXGetCommandListCycles`, ...):
+  retail addresses the globals through `r13`, but twin units always compile
+  with the engine flags (`-sdata 0`). Needs per-twin `cflags_sdk` support in
+  `configure.py`/`find_twins.py`.
+- **`fn_80007578`, `fn_80008910`**: retail functions carry `extab`/
+  `extabindex`; template source cannot emit them. Needs a companion
+  asm-backed unit for the exception table.
+- Functions in `.init` (a C object emits `.text` only) and `TRKNubWelcome`
+  (operand is not a plain symbol) stay refused.
