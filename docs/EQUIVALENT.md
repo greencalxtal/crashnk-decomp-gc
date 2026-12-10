@@ -381,3 +381,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8006EB30.cpp` | `fn_8006EF14` | 32 | 87.5 | return a global pointer unless it is -1 |
 | `ig/igA_80065E98.cpp` | `fn_80065E98` | 156 | 87.8 | allocate and build a 0x48-byte object, take the default-value slot, destroy the temporary; same fields and calls |
 | `ig/igA_80065E98.cpp` | `fn_80065F34` | 616 | 86.7 | destructor releasing eleven fields in reverse order then deleting on a positive flag; same order and release kinds (object refcount vs string header) |
+| `ig/igA_80065520.cpp` | `fn_80065520` | 456 | 78.1 | remove one registry entry by name when its +0x30 count reaches 0; same lookup, container erase and releases |
+| `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
+| `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
