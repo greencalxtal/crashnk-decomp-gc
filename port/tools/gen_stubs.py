@@ -124,6 +124,7 @@ def main():
     ap.add_argument("--cxx", default="g++")
     ap.add_argument("--arch-flags", default="")
     ap.add_argument("--objects-file", required=True, help="text file, one object path per line")
+    ap.add_argument("--provided", default="", help="file of symbol names already defined by generated data (gen_data.py)")
     args = ap.parse_args()
     arch = args.arch_flags.split()
     names = [l.strip() for l in Path(args.objects_file).read_text().splitlines() if l.strip()]
@@ -143,6 +144,9 @@ def main():
     # port_* is the port's own API (port_stub.h); the tables it declares come
     # from the generated file itself.
     need = {n for n in undefined - defined if not n.startswith("port_")}
+    if args.provided and Path(args.provided).is_file():
+        provided = {l.strip() for l in Path(args.provided).read_text().splitlines() if l.strip()}
+        need -= provided
     host, missing = host_exports(args.cxx, arch)
     note = ""
     if missing:

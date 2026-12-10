@@ -81,26 +81,74 @@ target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-ali
 target_include_directories(port_rt PRIVATE include)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
-add_library(port_main OBJECT src/main.cpp src/ig_object.cpp)
+add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp)
 target_compile_options(port_main PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++17 -fno-exceptions -fno-rtti -g -O1 -Wall -include "${PORT_PRELUDE}")
 target_include_directories(port_main PRIVATE include "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_main PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
 # --- stubs: every undefined symbol of the objects above, found after compiling ----
-set(PORT_STUBS_C "${CMAKE_BINARY_DIR}/stubs.c")
-# 600+ objects with long paths: pass them in a file, not on the command line
-file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/objects.txt"
+# Two object lists: the data generator runs on the compiled game/runtime/main
+# objects, the stub generator runs on those plus the generated data objects
+# (so a symbol only the data references still gets a stub).
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/objects-base.txt"
      CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n")
+file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/objects.txt"
+     CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_data>,\n>\n")
+
+# --- game data, from the user's own main.dol/main.rel (never committed) -----------
+set(PORT_DATA_C "${CMAKE_BINARY_DIR}/data.c")
+set(PORT_DATA_PROVIDED "${CMAKE_BINARY_DIR}/data_provided.txt")
+set(PORT_DOL "${PORT_REPO}/orig/GCNE7D/sys/main.dol")
+set(PORT_REL "${PORT_REPO}/orig/GCNE7D/sys/main.rel")
+set(PORT_DATA_DEPS
+  "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py"
+  "${PORT_REPO}/config/GCNE7D/symbols.txt" "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
+  "${PORT_REPO}/config/GCNE7D/splits_rel.txt")
+if(PORT_ARCH STREQUAL "x86-32")
+  set(PORT_POINTER_SIZE 4)
+else()
+  set(PORT_POINTER_SIZE 8)
+endif()
+foreach(dep "${PORT_DOL}" "${PORT_REL}")
+  if(EXISTS "${dep}")
+    list(APPEND PORT_DATA_DEPS "${dep}")
+  endif()
+endforeach()
+add_custom_command(
+  OUTPUT "${PORT_DATA_C}" "${PORT_DATA_PROVIDED}" "${CMAKE_BINARY_DIR}/data.txt"
+  COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py"
+          --out "${PORT_DATA_C}" --provided "${PORT_DATA_PROVIDED}"
+          --report "${CMAKE_BINARY_DIR}/data.txt"
+          --cxx "${CMAKE_CXX_COMPILER}" "--arch-flags=${PORT_ARCH_FLAGS}"
+          --objects-file "${CMAKE_BINARY_DIR}/objects-base.txt"
+          --dol "${PORT_DOL}" --rel "${PORT_REL}"
+          --symbols "${PORT_REPO}/config/GCNE7D/symbols.txt"
+          --symbols-rel "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
+          --splits-rel "${PORT_REPO}/config/GCNE7D/splits_rel.txt"
+          --pointer-size ${PORT_POINTER_SIZE}
+  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main>
+          ${PORT_DATA_DEPS}
+  COMMENT "Generating game data from main.dol/main.rel (build directory only)"
+  VERBATIM)
+add_library(port_data OBJECT "${PORT_DATA_C}")
+add_dependencies(port_data port_game port_rt port_main)
+target_compile_options(port_data PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w -fno-pic -fno-pie)
+target_include_directories(port_data PRIVATE include)
+target_compile_definitions(port_data PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
+
+set(PORT_STUBS_C "${CMAKE_BINARY_DIR}/stubs.c")
 add_custom_command(
   OUTPUT "${PORT_STUBS_C}" "${CMAKE_BINARY_DIR}/stubs.txt"
   COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_stubs.py"
           --out "${PORT_STUBS_C}" --report "${CMAKE_BINARY_DIR}/stubs.txt"
           --cxx "${CMAKE_CXX_COMPILER}" "--arch-flags=${PORT_ARCH_FLAGS}"
           --objects-file "${CMAKE_BINARY_DIR}/objects.txt"
+          --provided "${PORT_DATA_PROVIDED}"
   # The object files, not the object-library targets: a target dependency does
   # not order this command after the compilations, so a newly added unit could
   # still be missing from the stub list (duplicate definitions at link).
   DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main>
+          $<TARGET_OBJECTS:port_data> "${PORT_DATA_PROVIDED}"
           "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_stubs.py"
           "${PORT_REPO}/config/GCNE7D/symbols.txt" "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
   COMMENT "Generating trap stubs for undefined symbols"
@@ -110,12 +158,12 @@ add_library(port_stubs OBJECT "${PORT_STUBS_C}")
 # (so the stub list is complete), which only works once those targets are
 # built: order them explicitly or a parallel clean build runs the generator
 # before any object exists.
-add_dependencies(port_stubs port_game port_rt port_main)
+add_dependencies(port_stubs port_game port_rt port_main port_data)
 target_compile_options(port_stubs PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w)
 target_include_directories(port_stubs PRIVATE include)
 
 add_executable(crashnk_port $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt>
-               $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_stubs>)
+               $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_data> $<TARGET_OBJECTS:port_stubs>)
 set_target_properties(crashnk_port PROPERTIES LINKER_LANGUAGE CXX)
 target_link_options(crashnk_port PRIVATE ${PORT_ARCH_FLAGS} -no-pie)
 target_link_libraries(crashnk_port PRIVATE m)
