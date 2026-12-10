@@ -3025,6 +3025,9 @@ main/twins/t_80065e48.cpp:
 main/twins/t_80065e58.cpp:
 	.text       start:0x80065E58 end:0x80065E98
 
+ig/igA_80065E98.cpp:
+	.text       start:0x80065E98 end:0x8006619C
+
 main/twins/t_8006619c.cpp:
 	.text       start:0x8006619C end:0x800661C4
 
