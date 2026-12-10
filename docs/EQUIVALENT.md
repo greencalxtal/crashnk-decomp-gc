@@ -230,3 +230,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_56d98.cpp` | `fn_80056FB8` | 112 | 100.0 | counts fields whose ready byte is clear; same loop, one index register differs |
 | `ig/igA_56d98.cpp` | `fn_80057028` | 232 | 76.4 | stores and repairs the object's index in the context list; same indexOf calls and reload, register choice differs |
 | `ig/igA_56d98.cpp` | `fn_80057110` | 72 | 99.9 | result store guarded by the default value and the abstract flag; every path stores the failure global, one register differs |
+| `ig/igA_565ac.cpp` | `fn_800565F4` | 128 | 91.1 | registers a field at an index, growing the list when needed; same size probe, grow call and store, register choice differs |
+| `ig/igA_565ac.cpp` | `fn_80056688` | 52 | 83.8 | name lookup through fn_8004606C with the global table; same two loads and call, GC/2.7 materialises the table base differently |
+| `ig/igA_565ac.cpp` | `fn_800566BC` | 124 | 96.6 | creator loop registering each returned field; same indirect calls and registration, one register differs |
+| `ig/igA_565ac.cpp` | `fn_80056738` | 152 | 88.4 | named field table walk (names, slots, offsets); same indices, calls and order, register colouring differs |
+| `ig/igA_565ac.cpp` | `fn_800567D0` | 396 | 68.6 | assigns the instance offset of every field (alignment, slot index, owner link, max size/end, ready flag); same operations in the same order, register allocation differs throughout |
