@@ -4450,7 +4450,7 @@ rel/twins/t_0b8f14.cpp:
 	.ctors      start:0x00000338 end:0x0000033C
 	.bss        start:0x0002D510 end:0x0002D528
 
-auto/tu_0b8f44.cpp:
+rel/rel_b8f44.cpp:
 	.text       start:0x000B8F44 end:0x000B92B0
 
 rel/twins/t_0b92b0.cpp:
