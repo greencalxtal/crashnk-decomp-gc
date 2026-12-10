@@ -374,3 +374,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8006A9A4.cpp` | `fn_8006AB14` | 164 | 84.4 | trim trailing path separators and append the prefix; same backward scan |
 | `ig/igA_8006A9A4.cpp` | `fn_8006ABB8` | 208 | 73.6 | format a substring through a temp buffer and append it; same range checks and temp release |
 | `ig/igA_8006A9A4.cpp` | `fn_8006AC88` | 480 | 78.4 | intern a path list then re-split the path on the separator; same loops, table and release |
+| `ig/igA_8006EB30.cpp` | `fn_8006EB30` | 244 | 80.8 | signed seek with a retry at 0 when the position call fails; same vtable slots and arguments |
+| `ig/igA_8006EB30.cpp` | `fn_8006EC24` | 464 | 74.8 | resolve a position and adjust it through the stream slots +0x30/+0x54/+0x58/+0x74/+0x50; same branches and arguments |
+| `ig/igA_8006EB30.cpp` | `fn_8006EDF4` | 228 | 62.4 | read a range into a result through +0x50/+0x74/+0x78; same position test and result global |
+| `ig/igA_8006EB30.cpp` | `fn_8006EED8` | 60 | 77.3 | read one byte through +0x74, mapping 0 to -1 |
+| `ig/igA_8006EB30.cpp` | `fn_8006EF14` | 32 | 87.5 | return a global pointer unless it is -1 |
