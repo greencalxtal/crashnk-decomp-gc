@@ -418,3 +418,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800941E8.cpp` | `fn_800941E8` | 120 | 50.2 | register one engine class with one field creator and its name/slot/offset table; same calls and arguments, GC/2.7 rematerialises the table base instead of holding it and colours the index/meta differently |
 | `ig/igA_800941E8.cpp` | `fn_80094260` | 232 | 83.4 | timed submit: latch the clock pair when unset, convert the unsigned nanosecond delta to seconds and call vtable 0x64, closing 0x68 on failure; same calls and arguments, register allocation differs |
 | `ig/igA_800941E8.cpp` | `fn_800943C8` | 80 | 89.2 | compare the 0x88 vtable return against +0x28; same call and comparison, one register differs |
+| `ig/igA_80067E44.cpp` | `fn_80067E44` | 212 | 93.9 | register one engine class with nine field creators and one field whose +0x38 slot takes the lazily created default; same calls and arguments, register allocation differs |
+| `ig/igA_80067E44.cpp` | `fn_80067F18` | 172 | 98.8 | fill five stack outputs through vtable slots 0x50/0x5C/0x64 of the +0x0C/+0x10/+0x14 objects (the slot is called with the buffer as receiver and the object as argument); same calls and arguments, one word differs |
+| `ig/igA_80067E44.cpp` | `fn_80067FC4` | 92 | 90.7 | if vtable slot 0x58 reports a nonzero byte, run slot 0x54, then fn_800600C0; same calls, register choice differs |
+| `ig/igA_80067E44.cpp` | `fn_80068020` | 56 | 99.6 | allocate 4 x the +0x18 count into +0x24; one word differs |
+| `ig/igA_80067E44.cpp` | `fn_80068058` | 56 | 99.6 | free the +0x24 buffer and clear it; one word differs |
