@@ -1,8 +1,8 @@
 // Engine unit .text 0x800B2478..0x800B29EC: render-state setters of one
 // object, the entry-table accessors (index * 0x2C + field) and the light
 // parameter block (0x418..0x42A shorts/floats, color packed at 0x3F0 from the
-// four floats at 0x3F8 scaled by lbl_80207198, alpha at 0x408 scaled by
-// lbl_8020719C, and the GX state updates behind the 0x410 mask bookkeeping)
+// four floats at 0x3F8 scaled by lbl_801E7198, alpha at 0x408 scaled by
+// lbl_801E719C, and the GX state updates behind the 0x410 mask bookkeeping)
 // (19 functions, equivalent in docs/EQUIVALENT.md).
 // Reconstructed from the retail disassembly; every call's arguments were
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
@@ -10,8 +10,8 @@
 #include "ig/ig_object.h"
 
 extern "C" {
-extern igF32 lbl_80207198;
-extern igF32 lbl_8020719C;
+extern igF32 lbl_801E7198;
+extern igF32 lbl_801E719C;
 extern igU8 lbl_80239D58[];
 extern igU8 lbl_8023A278[];
 
@@ -65,7 +65,7 @@ static void publishColor(Self* self) {
     rgba[1] = (igU8)packed;
     rgba[2] = (igU8)(packed >> 8);
     rgba[3] = (igU8)(packed >> 24);
-    fn_8018FAFC(rgba, __cvt_fp2unsigned(lbl_8020719C * self->f408));
+    fn_8018FAFC(rgba, __cvt_fp2unsigned(lbl_801E719C * self->f408));
 }
 
 extern "C" void fn_800B2478(Self* self, igS16 a, igS16 b, igS16 c, igS16 d,
@@ -152,10 +152,10 @@ extern "C" void fn_800B2710(Self* self, igF32* v) {
     self->f3FC = v[1];
     self->f400 = v[2];
     self->f404 = v[3];
-    igU32 packed = ((igU32)(lbl_80207198 * self->f3FC) & 0xFF) << 8;
-    packed |= (igU32)(lbl_80207198 * self->f3F8) & 0xFF;
-    packed |= ((igU32)(lbl_80207198 * self->f400) & 0xFF) << 16;
-    packed |= ((igU32)(lbl_80207198 * self->f404) & 0xFF) << 24;
+    igU32 packed = ((igU32)(lbl_801E7198 * self->f3FC) & 0xFF) << 8;
+    packed |= (igU32)(lbl_801E7198 * self->f3F8) & 0xFF;
+    packed |= ((igU32)(lbl_801E7198 * self->f400) & 0xFF) << 16;
+    packed |= ((igU32)(lbl_801E7198 * self->f404) & 0xFF) << 24;
     self->f3F0 = packed;
     publishColor(self);
 }
