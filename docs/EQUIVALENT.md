@@ -354,3 +354,13 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8006FA80.cpp` | `fn_8006FC2C` | 56 | 77.9 | lock enter with a hidden result; same vtable call |
 | `ig/igA_8006FA80.cpp` | `fn_8006FC64` | 152 | 72.1 | create the singleton, stamp it, publish and release one reference; same calls |
 | `ig/igA_8006FA80.cpp` | `fn_8006FCFC` | 188 | 78.5 | release the singleton and its cached object; same refcount masks and calls |
+| `ig/igA_800692B0.cpp` | `fn_800692B0` | 56 | 100.0 | lifecycle hook: reset the arena then notify; byte-identical source shape |
+| `ig/igA_800692B0.cpp` | `fn_800692E8` | 68 | 87.9 | notify then clear vtable slot +0x80; same calls |
+| `ig/igA_800692B0.cpp` | `fn_8006932C` | 176 | 92.3 | intern a string and swap it into *out; same lazy table, lookup and release |
+| `ig/igA_800692B0.cpp` | `fn_800693DC` | 200 | 89.7 | intern *str into an array slot; same table ensure, swap and release |
+| `ig/igA_800692B0.cpp` | `fn_800694A4` | 128 | 85.3 | refcounted slot assignment; same bump, release and store |
+| `ig/igA_800692B0.cpp` | `fn_80069524` | 36 | 100.0 | refcounting copy; byte-identical source shape |
+| `ig/igA_800699AC.cpp` | `fn_800699AC` | 204 | 87.8 | intern the string at self+0x20 into a slot; same table ensure, swap and release |
+| `ig/igA_800699AC.cpp` | `fn_80069A78` | 120 | 92.8 | build a string from self and install it; same calls |
+| `ig/igA_800699AC.cpp` | `fn_80069AF0` | 120 | 92.8 | identical body to fn_80069A78 |
+| `ig/igA_800699AC.cpp` | `fn_80069B68` | 216 | 65.2 | build two strings then compare them; same three calls, the null cases are computed exactly as retail |
