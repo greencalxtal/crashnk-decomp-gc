@@ -146,14 +146,14 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 305 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 274 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 295 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 264 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
 the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
 reconstructed in `src/rel/rel_139724.cpp` together with `fn_1_139A64`). The
-counts above are the host-dev stub list of the eleventh-pass build; they
+counts above are the host-dev stub list of the latest build; they
 depend on which units the architecture compiles, so the `fn_1_8`/`fn_1_760`
 numbers move as units are added.
 
