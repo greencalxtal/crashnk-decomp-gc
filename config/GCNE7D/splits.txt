@@ -4636,6 +4636,9 @@ main/twins/t_8008d9d8.cpp:
 main/twins/t_8008da38.cpp:
 	.text       start:0x8008DA38 end:0x8008DABC
 
+ig/igA_8008DABC.cpp:
+	.text       start:0x8008DABC end:0x8008DC0C
+
 main/twins/t_8008dc0c.cpp:
 	.text       start:0x8008DC0C end:0x8008DC1C
 

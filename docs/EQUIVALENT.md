@@ -440,3 +440,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80094E30.cpp` | `fn_80094E30` | 240 | 74.9 | attribute registration: one meta field given a 4x4 identity default (16 floats from two rodata constants) and three names; the 20-float local and the field base are materialised in a different order |
 | `ig/igA_80094E30.cpp` | `fn_80094F20` | 360 | 99.8 | bind the renderer's array views (+0x28..+0x3C) and the derived +0x14 handle, adopt the +0x40 object; one word differs |
 | `ig/igA_80094E30.cpp` | `fn_80095088` | 264 | 87.0 | read the renderer handle (twice), the 0x30..0x3C descriptors and the 0x28 pair through vtable 0xBC..0xD8/0xC8; same calls and arguments, register allocation differs |
+| `ig/igA_8008DABC.cpp` | `fn_8008DB2C` | 224 | 93.6 | read the renderer's 0x3C8 handle, 0x3C0 float, 0x3D0 vec4 and 0x3D8/0x3E0 floats into the attribute; same calls and arguments, the two trailing floats are coloured in the other order |
