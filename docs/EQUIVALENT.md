@@ -499,3 +499,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8008A70C.cpp` | `fn_8008A70C` | 84 | 99.05 | forwarder through vtable +0x370: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
 | `ig/igA_8008AACC.cpp` | `fn_8008AAF8` | 64 | 99.38 | vtable read stored to +0x1C: one word differs in the reload of the stored pointer |
 | `ig/igA_8008AB80.cpp` | `fn_8008AB80` | 64 | 86.38 | vector copy into +0x0C then refresh call: same loads/stores/call, retail interleaves each load with its store, GC/2.7 groups them |
+| `ig/igA_8008AE10.cpp` | `fn_8008AF34` | 108 | 89.93 | vtable byte reader: same call and four stores; retail passes the four stack byte slots in reverse address order, GC/2.7 assigns different slots |
+| `ig/igA_8008BCD0.cpp` | `fn_8008BD6C` | 100 | 91.4 | type-checked teardown: same calls; register choice differs around the vtable target kept across the check |
+| `ig/igA_8008C1BC.cpp` | `fn_8008C1BC` | 72 | 98.89 | forward through global vtable: one word differs in the global reload |
+| `ig/igA_8008C1BC.cpp` | `fn_8008C204` | 120 | 82.3 | lazy global creation: same calls and arguments; retail keeps the argument in a callee-saved register and reuses the global address register, GC/2.7 rematerialises both |
+| `ig/igA_8008C7AC.cpp` | `fn_8008C848` | 84 | 99.05 | forwarder through vtable +0x398: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
