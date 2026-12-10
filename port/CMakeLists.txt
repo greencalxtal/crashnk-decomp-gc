@@ -81,7 +81,7 @@ target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-ali
 target_include_directories(port_rt PRIVATE include)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
-add_library(port_main OBJECT src/main.cpp)
+add_library(port_main OBJECT src/main.cpp src/ig_object.cpp)
 target_compile_options(port_main PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++17 -fno-exceptions -fno-rtti -g -O1 -Wall -include "${PORT_PRELUDE}")
 target_include_directories(port_main PRIVATE include "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_main PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
@@ -106,6 +106,11 @@ add_custom_command(
   COMMENT "Generating trap stubs for undefined symbols"
   VERBATIM)
 add_library(port_stubs OBJECT "${PORT_STUBS_C}")
+# The custom command above depends on the object *files* of the other targets
+# (so the stub list is complete), which only works once those targets are
+# built: order them explicitly or a parallel clean build runs the generator
+# before any object exists.
+add_dependencies(port_stubs port_game port_rt port_main)
 target_compile_options(port_stubs PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w)
 target_include_directories(port_stubs PRIVATE include)
 

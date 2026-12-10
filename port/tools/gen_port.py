@@ -7,7 +7,8 @@ Run by CMake at configure time (port/CMakeLists.txt); also usable by hand:
 
 What it does
   1. regenerates the twin sources (tools/find_twins.py --sources);
-  2. collects candidates: src/ig, src/rel and the twin sources;
+  2. collects candidates: the units of src/ig and src/rel that their splits
+     file lists, and the twin sources;
   3. applies the textual shims in SHIMS to a copy under <out>/gen/ (src/ is
      never edited; a shimmed file is listed in the report);
   4. compiles every candidate with the host compiler (-fsyntax-only, same
@@ -75,15 +76,32 @@ def sh(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, text=True, **kw)
 
 
+# Which splits file owns each source tree. A unit missing from its splits file
+# is not part of the GameCube build (a twin took its range over and the
+# hand-written file was left behind), so the port must not compile it either:
+# it would define the same symbols as the twin.
+SPLITS = [
+    ("src/ig", "config/GCNE7D/splits.txt", "ig/"),
+    ("src/rel", "config/GCNE7D/splits_rel.txt", "rel/"),
+]
+
+
+def split_units(path):
+    """Unit names of a splits file (top-level `unit:` lines)."""
+    return {l[:-1] for l in (ROOT / path).read_text().splitlines()
+            if l.endswith(":") and not l.startswith((" ", "\t"))}
+
+
 def collect():
     """Candidate sources: (path relative to ROOT or absolute, kind)."""
     r = sh([sys.executable, "tools/find_twins.py", "--sources"], cwd=ROOT)
     if r.returncode:
         sys.exit("find_twins.py --sources failed:\n" + r.stdout + r.stderr)
     out = []
-    for d in ("src/ig", "src/rel"):
+    for d, splits, prefix in SPLITS:
+        units = split_units(splits)
         for p in sorted((ROOT / d).rglob("*")):
-            if p.suffix in (".c", ".cpp"):
+            if p.suffix in (".c", ".cpp") and prefix + p.relative_to(ROOT / d).as_posix() in units:
                 out.append(p)
     twins = ROOT / "build/GCNE7D/twins"
     out += sorted(twins.rglob("*.cpp"))
