@@ -341,3 +341,16 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800658A4.cpp` | `fn_800658A4` | 736 | 10.7 | merge sub-objects by name; same calls and refcount sequence, different register allocation |
 | `ig/igA_800658A4.cpp` | `fn_80065B84` | 552 | 21.6 | rebuild the default object graph; same vtable slots and lookups |
 | `ig/igA_800658A4.cpp` | `fn_80065DAC` | 156 | 8.1 | resolve the name and finalise the object; same calls |
+| `rel/rel_432c.cpp` | `fn_1_432C` | 224 | 87.1 | manager teardown: same 11-slot release loop (vtable +0x7C through a hidden return buffer, fn_1_4A48, clear), allocator loop and fn_1_1367F4; GC/2.7 schedules the vtable load and the two loop counters differently |
+| `rel/rel_432c.cpp` | `fn_1_445C` | 144 | 81.6 | memory-system shutdown: same vtable +0xC call, rodata sum + 0xE78 deallocation and vtable +0x7C call; GC/2.7 rematerialises the lbl_1_bss_760 base after the calls instead of holding it in a saved register, so the prologue differs |
+| `rel/rel_4768.cpp` | `fn_1_4768` | 244 | 71.6 | handle-pool mode switch: same 11-handle loop, 4 allocator objects and mode store; GC/2.7 reorders the loop counters and vtable loads (same calls and offsets) |
+| `rel/rel_4768.cpp` | `fn_1_485C` | 492 | 68.3 | pool handle creation: same name format, heap-or-global allocation and five setup virtuals; the retail stack frame keeps the sprintf buffer and return buffers in different slots, so the whole function shifts |
+| `rel/rel_4768.cpp` | `fn_1_4A48` | 272 | 76.1 | pool handle destruction: same flag test, four virtuals, refcount release and optional deallocation; register allocation and schedule differ |
+| `rel/rel_4768.cpp` | `fn_1_4BD0` | 64 | 95.9 | one virtual on a pooled handle; one word differs in the null test schedule |
+| `rel/rel_901c.cpp` | `fn_1_901C` | 292 | 53.2 | table-slot registration: same full check, mode test, pool lookup, fn_1_6DD8 call and three parallel stores; GC/2.7 colours the five arguments into different saved registers and computes the slot offsets separately |
+| `rel/rel_901c.cpp` | `fn_1_9140` | 104 | 67.2 | two `strstr` tests on a path; same strings and short-circuit, GC/2.7 colours the base and result registers differently |
+| `rel/rel_7cf80.cpp` | `fn_1_7CF90` | 80 | 75.0 | constructor: same owner store, flag clear, three float stores and fn_1_7D01C call; GC/2.7 materialises the rodata address in an extra register for the shared `lfs` |
+| `rel/rel_7cf80.cpp` | `fn_1_7CF80`, `fn_1_7CF88` | 8 each | n/a | adjustor thunks (`this - 4` then tail call); GC/2.7 emits a full call frame instead of retail's `b`, so objdiff cannot align the two 2-instruction functions |
+| `rel/rel_6c664.cpp` | `fn_1_6C664` | 16 | 85.0 | vtable install at +0; one word differs in how the table address is materialised |
+| `rel/rel_14497c.cpp` | `fn_1_14497C` | 36 | 88.9 | four-argument constructor; same stores and offsets, one address setup scheduled differently |
+| `rel/rel_f75c8.cpp` | `fn_1_F75C8` | 148 | 94.3 | refcounted member release, clear, dead second release and fn_1_8E10 call; same instructions, the retail reload of the cleared field is scheduled before the store |
