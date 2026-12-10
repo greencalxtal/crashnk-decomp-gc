@@ -487,3 +487,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800878E8.cpp` | `fn_800878E8` | 320 | 88.36 | four lazy global registrations: retail copies the .rodata default table into the four stack slots first and then overwrites all of them; those dead loads/stores are dropped here, the rest of the sequence is identical |
 | `ig/igA_80087A38.cpp` | `fn_80087A38` | 136 | 96.32 | binary search: three words differ in the tail (retail materialises `lo+1` only on the not-found path and returns via `bgelr`); the search loop is identical |
 | `ig/igA_80087A38.cpp` | `fn_80087AC0` | 80 | 48.5 | static initializer of the cached global: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (the registration arguments match) |
+| `ig/igA_80088EC4.cpp` | `fn_80088EC4` | 68 | 98.82 | two-flag lazy-init guard: one word differs in the second flag test (`lbzu` vs reload) |
+| `ig/igA_80088EC4.cpp` | `fn_80088F08` | 92 | 99.57 | teardown: one word differs in register choice around the type-check call |
+| `ig/igA_80088F74.cpp` | `fn_80088F74` | 100 | 99.6 | field copy and cached-object vtable forward: one word differs in the cached pointer reload |
+| `ig/igA_80088F74.cpp` | `fn_80088FD8` | 192 | 91.35 | paired vtable forwards and lazy creation: same calls and arguments; retail keeps the argument object in a callee-saved register across both calls, GC/2.7 reloads it |
