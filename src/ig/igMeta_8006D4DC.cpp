@@ -1,6 +1,6 @@
 // Engine unit .text 0x8006D4DC..0x8006D5F0: meta field registration of a class
 // with two lazily created sub-fields. Arguments traced from the retail code:
-// meta = *lbl_80233B28; base = lbl_8020C9F0; n = fn_80056B18(meta);
+// meta = *lbl_80233B28; base = lbl_801FC9F0; n = fn_80056B18(meta);
 // fn_800566BC(meta, base+0x1C, 4); f = fn_80056674(meta, n+2);
 // f->0x34 = 1; f->0x38 = lazy(lbl_80232AA0); g = fn_80056674(meta, n+3);
 // g->0x38 = lazy(lbl_80232AF8);
@@ -11,7 +11,7 @@
 extern "C" {
 typedef struct Meta Meta;
 extern Meta* lbl_80233B28;
-extern char lbl_8020C9F0[];
+extern char lbl_801FC9F0[];
 extern void* lbl_802329D0;
 extern void* lbl_80232AA0;
 extern void* lbl_80232AF8;
@@ -23,7 +23,7 @@ void* fn_800575B0(void*);
 
 void fn_8006D4DC() {
     Meta* meta = lbl_80233B28;
-    char* base = lbl_8020C9F0;
+    char* base = lbl_801FC9F0;
     int n = fn_80056B18(meta);
     fn_800566BC(meta, base + 0x1C, 4);
     char* f = (char*)fn_80056674(meta, n + 2);
