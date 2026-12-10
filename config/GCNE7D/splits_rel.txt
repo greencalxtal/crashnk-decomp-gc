@@ -7984,7 +7984,7 @@ auto/tu_19c58c.cpp:
 rel/twins/t_19c604.cpp:
 	.text       start:0x0019C604 end:0x0019C644
 
-auto/tu_19c644.cpp:
+rel/rel_19c644.cpp:
 	.text       start:0x0019C644 end:0x0019C7B8
 
 rel/twins/t_19c7b8.cpp:
