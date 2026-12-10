@@ -326,4 +326,18 @@ struct TwinVec3At28 {
     TwinVec3 v;  // 0x28
 };
 
+// sub-object with a vptr and one more word, and an object holding one at +4,
+// a second vptr at +0xC and a flag byte at +0x10 (init_sub_vtable.tpl)
+struct TwinSub8 {
+    void* vptr;  // 0x00
+    void* f4;    // 0x04
+};
+
+struct TwinInitSubVtable {
+    void* p0;       // 0x00
+    TwinSub8 sub;   // 0x04
+    void* pC;       // 0x0C
+    u8 f10;         // 0x10
+};
+
 #endif
