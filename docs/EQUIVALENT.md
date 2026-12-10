@@ -309,3 +309,35 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_3618.cpp` | `fn_1_3618` | 564 | 97.3 | boot frame step: same calls, loops, vtable slots and arguments; the `0.0f`/`30.0f`/`2^52+2^31` constants live in this TU's `.rodata` at 0x8/0xC/0x10 (owned by the shared auto rodata unit), so mwcc pools its own copy for the double conversion, the boot list loads as `lwz r0; mr r31` instead of `lwz r31`, and the zero store uses `mr r30,r29` instead of `li r30,0` |
 | `rel/rel_8f94.cpp` | `fn_1_8F94` | 136 | 62.7 | clears four parallel 0x80-word arrays at `lbl_1_bss_F18` + 8/0x608/0xC08/0x1208 for the selected 0x200-byte slot: same stores (the four zero registers even match), but the pointer setup is reassociated (`base+offset` first, then the constant adds) and GC/2.7 keeps the four bases in volatile r3/r9/r10/r11 instead of retail's saved r10/r11/r12/r31; four shapes tried, all worse |
 | `rel/rel_9214.cpp` | `fn_1_9214` | 376 | 60.0 | work-queue range walk (fn_1_6EE4, slot callback, object/argument store, base-name scan, queue advance): same operations and offsets, but GC/2.7 colours the loader and the three parallel-table bases into different saved registers and folds `loader+count*4` into two `lwz` where retail materialises each base and uses `lwzx`, so the whole function shifts by register names |
+| `ig/igA_800649C8.cpp` | `fn_800649C8` | 440 | 12.0 | resource manager setup: same factory/refcount/container calls in the same order; GC/2.7 schedules the refcount blocks and the container append differently |
+| `ig/igA_800649C8.cpp` | `fn_80064B80` | 332 | 13.4 | lazy create, string intern and log flush; same calls and fields, register allocation differs |
+| `ig/igA_800649C8.cpp` | `fn_80064CCC` | 264 | 7.8 | teardown through two vtable slots; same calls and fields, different schedule |
+| `ig/igA_800649C8.cpp` | `fn_80064DD4` | 160 | 10.0 | destructor: same releases; mwcc inlines fn_80064CCC here while retail calls it (it lived in another TU), behaviour identical |
+| `ig/igA_800649C8.cpp` | `fn_80064E74` | 648 | 11.8 | clone the meta object at +0x34 and register the instance; same calls and field stores, schedule differs |
+| `ig/igA_800649C8.cpp` | `fn_800650FC` | 756 | 8.4 | the same clone with the extra locked vtable path; same branches and calls |
+| `ig/igA_800649C8.cpp` | `fn_800653F0` | 288 | 26.4 | "%s/%s" name through vtable +0x68; same calls, different register use and buffer addressing |
+| `ig/igA_80064240.cpp` | `fn_80064240` | 392 | 14.3 | registers three meta objects and their tables; same calls and arguments, register allocation differs |
+| `ig/igA_80064240.cpp` | `fn_800645A8` | 280 | 24.3 | report printer: same level table, format calls and stack-trace note; switch lowering differs |
+| `ig/igA_80064240.cpp` | `fn_80064748` | 384 | 44.8 | reads the report level from the config and maps five strings; same calls, one extra guard word |
+| `ig/igA_80064240.cpp` | `fn_800648F4` | 176 | 38.9 | name lookup: same strcmp/registry branch and addRef; GC/2.7 keeps fewer temporaries |
+| `ig/igA_8006B524.cpp` | `fn_8006B524` | 100 | 92.0 | table constructor; retail materialises the owner slot differently |
+| `ig/igA_8006B524.cpp` | `fn_8006B5DC` | 168 | 92.9 | create/delete the global instance; one refcount block scheduled differently |
+| `ig/igA_8006B524.cpp` | `fn_8006B684` | 172 | 74.4 | locked lookup wrapper; same calls, lock temporaries coloured differently |
+| `ig/igA_8006B524.cpp` | `fn_8006B730` | 200 | 78.0 | locked insert wrapper; same calls and field stores |
+| `ig/igA_8006B524.cpp` | `fn_8006B7F8` | 172 | 74.4 | locked erase wrapper; same calls |
+| `ig/igA_8006B524.cpp` | `fn_8006B8A4` | 220 | 76.4 | unlink one node; same list surgery and call |
+| `ig/igA_8006B524.cpp` | `fn_8006B980` | 188 | 70.2 | binary search; same loop, key compare and refcount bump, index registers differ |
+| `ig/igA_8006B524.cpp` | `fn_8006BA3C` | 112 | 7.4 | erase one entry and shrink the step; same memmove and fields, retail keeps the element pointer live across the count store |
+| `ig/igA_8006B524.cpp` | `fn_8006BAAC` | 188 | 89.4 | insert with growth; same memmoves and counters |
+| `ig/igA_800680A0.cpp` | `fn_800680A0` | 616 | 3.9 | push through two locked sub-objects; same calls and fields, the page-scan loop and register colours differ |
+| `ig/igA_800680A0.cpp` | `fn_80068308` | 76 | 68.4 | equals test through slot +0x6C; one word differs |
+| `ig/igA_800680A0.cpp` | `fn_80068354` | 272 | 47.1 | pop with two locks; same calls, different schedule |
+| `ig/igA_800680A0.cpp` | `fn_80068464` | 48 | 66.7 | forwards slot +0x6C; register choice |
+| `ig/igA_800680A0.cpp` | `fn_80068494` | 224 | 30.9 | ring reallocation with two memmove paths; same calls and fields, different schedule |
+| `ig/igA_800680A0.cpp` | `fn_80068574` | 260 | 46.2 | seek with a lock pair; same calls, the growth check is ordered differently |
+| `ig/igA_8006F054.cpp` | `fn_8006F054` | 268 | 47.8 | copy a range into the 64 MB page table, allocating pages on demand; same calls and arguments, different loop registers |
+| `ig/igA_8006F054.cpp` | `fn_8006F160` | 224 | 5.4 | range-present check; same loop and calls, page/offset registers differ |
+| `ig/igA_8006F054.cpp` | `fn_8006F240` | 320 | 10.8 | first-fit search over the page table; same page walk and calls |
+| `ig/igA_800658A4.cpp` | `fn_800658A4` | 736 | 10.7 | merge sub-objects by name; same calls and refcount sequence, different register allocation |
+| `ig/igA_800658A4.cpp` | `fn_80065B84` | 552 | 21.6 | rebuild the default object graph; same vtable slots and lookups |
+| `ig/igA_800658A4.cpp` | `fn_80065DAC` | 156 | 8.1 | resolve the name and finalise the object; same calls |
