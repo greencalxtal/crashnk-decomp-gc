@@ -7880,12 +7880,19 @@ t_0e7ea0
 	empty fn_1_E7EA0
 t_0e8d04
 	destruct_free_vtable4 fn_1_E8D04
+t_0e9180
+	get_first fn_1_E9180
+	get_first fn_1_E9188
 t_0e9294
 	leaf_8003d0b4 fn_1_E9294
 t_0e9364
 	get_global fn_1_E9364 s1=lbl_802408D8
 t_0e9374
 	leaf_800cf1b4 fn_1_E9374
+t_0e9400
+	get_first fn_1_E9400
+	get_first fn_1_E9408
+	get_first fn_1_E9410
 t_0e9418
 	get_global fn_1_E9418 s1=lbl_802396C8
 t_0e9438
@@ -7906,6 +7913,8 @@ t_0ecf04
 	leaf_8003d0b4 fn_1_ECF04
 t_0ecf20
 	get_global fn_1_ECF20 s1=lbl_802408A8
+t_0ecf30
+	get_first fn_1_ECF30
 t_0ed320
 	leaf_80100118 fn_1_ED320 s1=fn_800A6E3C
 t_0ee394
@@ -9542,18 +9551,24 @@ t_19c92c
 	singleton_get fn_1_19C92C s1=lbl_1_bss_4AB38 s2=fn_1_19C7E0 s3=fn_80057158
 t_19c9f8
 	register_fields fn_1_19C9F8 s1=fn_1_19CBAC s2=lbl_1_bss_4AB40 s3=fn_800561D8
+t_19ca38
+	obj_factory_get_field fn_1_19CA38 s1=__nw__8igObjectFUlP12igMemoryPool s2=__ct__8igObjectFv s3=lbl_8021FB28 s4=lbl_1_data_25E70 s5=lbl_802329D0 s6=fn_800590E4 s7=__dl__8igObjectFPv
 t_19cbac
 	register_metaobject fn_1_19CBAC s1=fn_1_19CBD4 s2=fn_80057158
 t_19cd20
 	singleton_get fn_1_19CD20 s1=lbl_1_bss_4AB40 s2=fn_1_19CBD4 s3=fn_80057158
 t_19cdec
 	register_fields fn_1_19CDEC s1=fn_1_19CFA0 s2=lbl_1_bss_4AB48 s3=fn_800561D8
+t_19ce2c
+	obj_factory_get_field fn_1_19CE2C s1=__nw__8igObjectFUlP12igMemoryPool s2=__ct__8igObjectFv s3=lbl_8021FB28 s4=lbl_1_data_25DC8 s5=lbl_802329D0 s6=fn_800590E4 s7=__dl__8igObjectFPv
 t_19cfa0
 	register_metaobject fn_1_19CFA0 s1=fn_1_19CFC8 s2=fn_80057158
 t_19d114
 	singleton_get fn_1_19D114 s1=lbl_1_bss_4AB48 s2=fn_1_19CFC8 s3=fn_80057158
 t_19d1e0
 	register_fields fn_1_19D1E0 s1=fn_1_19D394 s2=lbl_1_bss_4AB50 s3=fn_800561D8
+t_19d220
+	obj_factory_get_field fn_1_19D220 s1=__nw__8igObjectFUlP12igMemoryPool s2=__ct__8igObjectFv s3=lbl_8021FB28 s4=lbl_1_data_25EC4 s5=lbl_802329D0 s6=fn_800590E4 s7=__dl__8igObjectFPv
 t_19d394
 	register_metaobject fn_1_19D394 s1=fn_1_19D3BC s2=fn_80057158
 t_19d508
@@ -9584,6 +9599,8 @@ t_19e370
 	register_metaobject fn_1_19E370 s1=fn_1_19E398 s2=fn_80057158
 t_19e4dc
 	singleton_get fn_1_19E4DC s1=lbl_1_bss_4AB70 s2=fn_1_19E398 s3=fn_80057158
+t_19e530
+	obj_factory_get_field_2c fn_1_19E530 s1=__nw__8igObjectFUlP12igMemoryPool s2=__ct__8igObjectFv s3=lbl_80221670 s4=lbl_8021FB78 s5=lbl_8021EEF0 s6=lbl_1_data_25A64 s7=lbl_802329D0 s8=fn_800590E4 s9=__dl__8igObjectFPv
 t_19e798
 	singleton_get fn_1_19E798 s1=lbl_1_bss_4AB74 s2=fn_1_19E654 s3=fn_80057158
 	register_fields fn_1_19E7EC s1=fn_1_19E974 s2=lbl_1_bss_4AB78 s3=fn_800561D8
@@ -9794,92 +9811,180 @@ t_1b1aa0
 	get_global fn_1_1B1AA0 s1=lbl_1_bss_4CBF0
 t_1b2418
 	refarray_dtor fn_1_1B2418 s1=lbl_1_data_251D0 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b24d4
+	refarray_ctor fn_1_1B24D4 s1=lbl_1_data_251D0 s2=lbl_80241C00 s3=fn_80127D18 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80127AC8
 t_1b2660
 	refarray_dtor fn_1_1B2660 s1=lbl_1_data_251C4 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b271c
+	refarray_ctor fn_1_1B271C s1=lbl_1_data_251C4 s2=lbl_80241390 s3=fn_8012119C s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_8012106C
 t_1b28a8
 	refarray_dtor fn_1_1B28A8 s1=lbl_1_data_251B8 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b2964
+	refarray_ctor fn_1_1B2964 s1=lbl_1_data_251B8 s2=lbl_1_bss_4AB98 s3=fn_1_19F294 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19F1E0
 t_1b2af0
 	refarray_dtor fn_1_1B2AF0 s1=lbl_1_data_251AC s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b2bac
+	refarray_ctor fn_1_1B2BAC s1=lbl_1_data_251AC s2=lbl_80242090 s3=fn_8012D700 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_8012D5F8
 t_1b2d38
 	refarray_dtor fn_1_1B2D38 s1=lbl_1_data_251A0 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b2df4
+	refarray_ctor fn_1_1B2DF4 s1=lbl_1_data_251A0 s2=lbl_80242640 s3=fn_80145310 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80145268
 t_1b2f80
 	refarray_dtor fn_1_1B2F80 s1=lbl_1_data_25194 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b303c
+	refarray_ctor fn_1_1B303C s1=lbl_1_data_25194 s2=lbl_1_bss_4AB58 s3=fn_1_19D794 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19D5D4
 t_1b31c8
 	refarray_dtor fn_1_1B31C8 s1=lbl_1_data_25188 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b3284
+	refarray_ctor fn_1_1B3284 s1=lbl_1_data_25188 s2=lbl_80239548 s3=fn_800925B0 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_800924F0
 t_1b3410
 	refarray_dtor fn_1_1B3410 s1=lbl_1_data_2517C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b34cc
+	refarray_ctor fn_1_1B34CC s1=lbl_1_data_2517C s2=lbl_802395D0 s3=fn_80094CA0 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80094BD8
 t_1b3658
 	refarray_dtor fn_1_1B3658 s1=lbl_1_data_25170 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b3714
+	refarray_ctor fn_1_1B3714 s1=lbl_1_data_25170 s2=lbl_80239590 s3=fn_800939EC s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80093924
 t_1b38a0
 	refarray_dtor fn_1_1B38A0 s1=lbl_1_data_25164 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b395c
+	refarray_ctor fn_1_1B395C s1=lbl_1_data_25164 s2=lbl_80239760 s3=fn_8009AD98 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_8009ACD8
 t_1b3ae8
 	refarray_dtor fn_1_1B3AE8 s1=lbl_1_data_25158 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b3ba4
+	refarray_ctor fn_1_1B3BA4 s1=lbl_1_data_25158 s2=lbl_80239350 s3=fn_8008A040 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80089F80
 t_1b3d30
 	refarray_dtor fn_1_1B3D30 s1=lbl_1_data_2514C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b3dec
+	refarray_ctor fn_1_1B3DEC s1=lbl_1_data_2514C s2=lbl_80242648 s3=fn_8014556C s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80145498
 t_1b3f78
 	refarray_dtor fn_1_1B3F78 s1=lbl_1_data_25140 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b4034
+	refarray_ctor fn_1_1B4034 s1=lbl_1_data_25140 s2=lbl_1_bss_558F4 s3=fn_1_1E32C4 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_1E30D8
 t_1b41c0
 	refarray_dtor fn_1_1B41C0 s1=lbl_1_data_25134 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b427c
+	refarray_ctor fn_1_1B427C s1=lbl_1_data_25134 s2=lbl_1_bss_4ABB4 s3=fn_1_19F9C8 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19F828
 t_1b4408
 	refarray_dtor fn_1_1B4408 s1=lbl_1_data_25128 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b44c4
+	refarray_ctor fn_1_1B44C4 s1=lbl_1_data_25128 s2=lbl_802422C8 s3=fn_80134DAC s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80134B3C
 t_1b4650
 	refarray_dtor fn_1_1B4650 s1=lbl_1_data_2511C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b470c
+	refarray_ctor fn_1_1B470C s1=lbl_1_data_2511C s2=lbl_80242130 s3=fn_801301A8 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80130168
 t_1b4898
 	refarray_dtor fn_1_1B4898 s1=lbl_1_data_25110 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b4954
+	refarray_ctor fn_1_1B4954 s1=lbl_1_data_25110 s2=lbl_80239410 s3=fn_8008C9A0 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_8008C8E0
 t_1b4ae0
 	refarray_dtor fn_1_1B4AE0 s1=lbl_1_data_25104 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b4b9c
+	refarray_ctor fn_1_1B4B9C s1=lbl_1_data_25104 s2=lbl_8023EBE8 s3=fn_800F5CFC s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_800F5AD0
 t_1b4d28
 	refarray_dtor fn_1_1B4D28 s1=lbl_1_data_250F8 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b4de4
+	refarray_ctor fn_1_1B4DE4 s1=lbl_1_data_250F8 s2=lbl_1_bss_558F0 s3=fn_1_1E2F08 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_1E2D00
 t_1b4f70
 	refarray_dtor fn_1_1B4F70 s1=lbl_1_data_250EC s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b502c
+	refarray_ctor fn_1_1B502C s1=lbl_1_data_250EC s2=lbl_1_bss_55818 s3=fn_1_1E2318 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_1E20F8
 t_1b51b8
 	refarray_dtor fn_1_1B51B8 s1=lbl_1_data_250E0 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b5274
+	refarray_ctor fn_1_1B5274 s1=lbl_1_data_250E0 s2=lbl_802428B0 s3=fn_80151BC0 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80151B00
 t_1b5400
 	refarray_dtor fn_1_1B5400 s1=lbl_1_data_250D4 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b54bc
+	refarray_ctor fn_1_1B54BC s1=lbl_1_data_250D4 s2=lbl_80242738 s3=fn_80149C94 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80149AFC
 t_1b5648
 	refarray_dtor fn_1_1B5648 s1=lbl_1_data_250C8 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b5704
+	refarray_ctor fn_1_1B5704 s1=lbl_1_data_250C8 s2=lbl_1_bss_4AB48 s3=fn_1_19CFA0 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19CDEC
 t_1b5890
 	refarray_dtor fn_1_1B5890 s1=lbl_1_data_250BC s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b594c
+	refarray_ctor fn_1_1B594C s1=lbl_1_data_250BC s2=lbl_1_bss_4AB38 s3=fn_1_19C7B8 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19C604
 t_1b5ad8
 	refarray_dtor fn_1_1B5AD8 s1=lbl_1_data_250B0 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b5b94
+	refarray_ctor fn_1_1B5B94 s1=lbl_1_data_250B0 s2=lbl_1_bss_4AB40 s3=fn_1_19CBAC s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19C9F8
 t_1b5d20
 	refarray_dtor fn_1_1B5D20 s1=lbl_1_data_250A4 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b5ddc
+	refarray_ctor fn_1_1B5DDC s1=lbl_1_data_250A4 s2=lbl_1_bss_4AB50 s3=fn_1_19D394 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19D1E0
 t_1b5f68
 	refarray_dtor fn_1_1B5F68 s1=lbl_1_data_25098 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b6024
+	refarray_ctor fn_1_1B6024 s1=lbl_1_data_25098 s2=lbl_80242658 s3=fn_80145874 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80145798
 t_1b61b0
 	refarray_dtor fn_1_1B61B0 s1=lbl_1_data_2508C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b626c
+	refarray_ctor fn_1_1B626C s1=lbl_1_data_2508C s2=lbl_1_bss_4AA2C s3=fn_1_199620 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_199560
 t_1b63f8
 	refarray_dtor fn_1_1B63F8 s1=lbl_1_data_25080 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b64b4
+	refarray_ctor fn_1_1B64B4 s1=lbl_1_data_25080 s2=lbl_1_bss_4ABB0 s3=fn_1_19F658 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19F508
 t_1b6640
 	refarray_dtor fn_1_1B6640 s1=lbl_1_data_25074 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b66fc
+	refarray_ctor fn_1_1B66FC s1=lbl_1_data_25074 s2=lbl_802425B8 s3=fn_80140C08 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80140B54
 t_1b6888
 	refarray_dtor fn_1_1B6888 s1=lbl_1_data_25068 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b6944
+	refarray_ctor fn_1_1B6944 s1=lbl_1_data_25068 s2=lbl_1_bss_4AACC s3=fn_1_19BF0C s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19BCAC
 t_1b6ad0
 	refarray_dtor fn_1_1B6AD0 s1=lbl_1_data_2505C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b6b8c
+	refarray_ctor fn_1_1B6B8C s1=lbl_1_data_2505C s2=lbl_80242708 s3=fn_80148E74 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80148DC0
 t_1b6d18
 	refarray_dtor fn_1_1B6D18 s1=lbl_1_data_25050 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b6dd4
+	refarray_ctor fn_1_1B6DD4 s1=lbl_1_data_25050 s2=lbl_80242710 s3=fn_8014934C s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80149234
 t_1b6f60
 	refarray_dtor fn_1_1B6F60 s1=lbl_1_data_25044 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b701c
+	refarray_ctor fn_1_1B701C s1=lbl_1_data_25044 s2=lbl_1_bss_55908 s3=fn_1_1E36B4 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_1E35D8
 t_1b71a8
 	refarray_dtor fn_1_1B71A8 s1=lbl_1_data_25038 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b7264
+	refarray_ctor fn_1_1B7264 s1=lbl_1_data_25038 s2=lbl_1_bss_4AB5C s3=fn_1_19DB68 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19D964
 t_1b73f0
 	refarray_dtor fn_1_1B73F0 s1=lbl_1_data_2502C s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b74ac
+	refarray_ctor fn_1_1B74AC s1=lbl_1_data_2502C s2=lbl_1_bss_4AB24 s3=fn_1_19C3C4 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19C210
 t_1b7638
 	refarray_dtor fn_1_1B7638 s1=lbl_1_data_25020 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b76f4
+	refarray_ctor fn_1_1B76F4 s1=lbl_1_data_25020 s2=lbl_1_bss_4AB70 s3=fn_1_19E370 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19E1F0
 t_1b7880
 	refarray_dtor fn_1_1B7880 s1=lbl_1_data_25014 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b793c
+	refarray_ctor fn_1_1B793C s1=lbl_1_data_25014 s2=lbl_802428A8 s3=fn_801518D4 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80151808
 t_1b7ac8
 	refarray_dtor fn_1_1B7AC8 s1=lbl_1_data_25008 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b7b84
+	refarray_ctor fn_1_1B7B84 s1=lbl_1_data_25008 s2=lbl_1_bss_4AAB0 s3=fn_1_19B708 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19B48C
 t_1b7d10
 	refarray_dtor fn_1_1B7D10 s1=lbl_1_data_24FFC s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b7dcc
+	refarray_ctor fn_1_1B7DCC s1=lbl_1_data_24FFC s2=lbl_1_bss_4AA70 s3=fn_1_19B068 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19AF44
 t_1b7f58
 	refarray_dtor fn_1_1B7F58 s1=lbl_1_data_24FF0 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b8014
+	refarray_ctor fn_1_1B8014 s1=lbl_1_data_24FF0 s2=lbl_1_bss_4AB6C s3=fn_1_19E020 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19DEA0
 t_1b81a0
 	refarray_dtor fn_1_1B81A0 s1=lbl_1_data_24FE4 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b825c
+	refarray_ctor fn_1_1B825C s1=lbl_1_data_24FE4 s2=lbl_80242600 s3=fn_801439E8 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_80143928
 t_1b83e8
 	refarray_dtor fn_1_1B83E8 s1=lbl_1_data_24FD8 s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b84a4
+	refarray_ctor fn_1_1B84A4 s1=lbl_1_data_24FD8 s2=lbl_1_bss_4AB78 s3=fn_1_19E974 s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_19E7EC
 t_1b8630
 	refarray_dtor fn_1_1B8630 s1=lbl_1_data_24FCC s2=fn_800590E4 s3=fn_1_1B8E20 s4=fn_80006E00
+t_1b86ec
+	refarray_ctor fn_1_1B86EC s1=lbl_1_data_24FCC s2=lbl_1_bss_4AA3C s3=fn_1_19A28C s4=fn_1_1B8D58 s5=memset s6=lbl_1_bss_730 s7=fn_800590E4 s8=fn_1_199F9C
 t_1b8d58
 	forward_call fn_1_1B8D58 s1=fn_1_1D4668
 t_1b8e20
@@ -10890,6 +10995,8 @@ t_214798
 	get_global fn_1_214798 s1=lbl_1_bss_5D3F4
 t_2147e4
 	release_holder fn_1_2147E4 s1=fn_800590E4 s2=fn_80006E00
+t_214d4c
+	get_first fn_1_214D4C
 t_214ff0
 	leaf_800cf1b4 fn_1_214FF0
 t_215118
@@ -11825,6 +11932,8 @@ t_252354
 	data_addr_getter fn_1_2523BC s1=lbl_1_bss_66878
 t_2524f4
 	vptr_chain3_then_call fn_1_2524F4 s1=lbl_1_data_353F0 s2=lbl_1_data_349A0 s3=lbl_1_data_3CF0 s4=fn_1_236F64
+t_2528a4
+	get_first fn_1_2528A4
 t_252a18
 	clear_ptr fn_1_252A18
 t_252a88
@@ -11970,6 +12079,8 @@ t_264300
 	float_sinit fn_1_264300
 t_2661ac
 	set_labels_then_call fn_1_2661AC s1=lbl_1_data_360FC s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
+t_2665b4
+	get_first fn_1_2665B4
 t_266c80
 	null_chain_member_free_then_call fn_1_266C80 s1=fn_1_236D24 s2=fn_1_236F64
 t_266cf0
