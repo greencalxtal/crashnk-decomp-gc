@@ -186,4 +186,28 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_50a68.cpp` | `fn_80050A68` | 2344 | 84.6 | same config-read sequence, context stores, pool creation and string releases; GC/2.7 keeps 0x284 more bytes (string-reference temporaries and vtable call setup) |
 | `ig/igA_513b8.cpp` | `fn_800513B8` | 1108 | 79.4 | same pool block-statistics dump (block list walk, sorted array, per-block print) and collection sweep; GC/2.7 keeps the pool statistics block in a 0x40 smaller frame and folds two loop counters |
 | `ig/igA_513b8.cpp` | `fn_8005180C` | 420 | 81.0 | same de-duplicated collection walk and name formatting; the stack name buffer and the string copy differ by 60 bytes |
+| `ig/igMeta_800530DC.cpp` | `fn_800530DC` | 376 | 87.0 | slot rebind plus both array-flavour branches; same calls and control flow, GC/2.7 colours the source/destination bases and the loop index in different callee-saved registers |
+| `ig/igMeta_80053254.cpp` | `fn_80053254` | 144 | 73.2 | same preamble and slot rebind as the matched `fn_80053050`; GC/2.7 colours the base and the temporary differently around the tail call |
+| `ig/igMeta_800532E4.cpp` | `fn_800532E4` | 228 | 91.9 | same slot print, stride division and element walk; register choice and the u32 divide setup differ |
+| `ig/igMeta_800533C8.cpp` | `fn_800533C8` | 184 | 91.9 | same meta guard, element loop and two calls per element; register choice differs |
+| `ig/igMeta_80053480.cpp` | `fn_80053480` | 232 | 79.7 | same two meta vtable calls, allocation and igResult stores; GC/2.7 rematerialises the meta base and colours the result and pointer differently |
+| `ig/igMeta_80053568.cpp` | `fn_80053568` | 300 | 85.9 | same list addRef, name compare, index store and release; the release is scheduled differently on both exits |
+| `ig/igMeta_80053694.cpp` | `fn_80053694` | 344 | 77.6 | same three-branch dispatch and fn_8002B5E8 call sequence; register colouring differs |
+| `ig/igMeta_80057900.cpp` | `fn_80057900` | 660 | 57.4 | meta field registration from the lbl_801FA228 tables; same calls and indices, GC/2.7 schedules the field pointer reloads and the table base differently |
+| `ig/igMeta_80057B94.cpp` | `fn_80057B94` | 168 | 69.6 | string interning and old-value release; same pool lazily built and the same header release, register choice differs |
+| `ig/igMeta_80057C3C.cpp` | `fn_80057C3C` | 120 | 63.8 | entry lookup by identity in the list at +0x14; same walk and two calls, GC/2.7 strength-reduces the item index differently |
+| `ig/igMeta_80057CB4.cpp` | `fn_80057CB4` | 156 | 70.9 | entry lookup by name with a create fallback; same strcmp walk, register colouring differs |
+| `ig/igMeta_80058A78.cpp` | `fn_80058A78` | 240 | 76.2 | object init from a settings record plus vtable flush; same call sequence, GC/2.7 colours the saved values differently |
+| `ig/igMeta_80058B68.cpp` | `fn_80058B68` | 116 | 74.9 | the shortened init with the context arguments swapped; same calls, register choice differs |
+| `ig/igMeta_80058BDC.cpp` | `fn_80058BDC` | 208 | 85.7 | object reset and bookkeeping refresh; same four vtable slots and the holder increment, GC/2.7 schedules the vtable loads slightly differently |
+| `ig/igMeta_80058CAC.cpp` | `fn_80058CAC` | 168 | 71.4 | one-time default value, size and creator of a meta object; same allocation/read/delete, GC/2.7 folds the meta base reloads |
+| `ig/igMeta_80058D54.cpp` | `fn_80058D54` | 64 | 67.8 | returns the pool class meta through the hidden result slot; the header's igMetaObjectRef is one pointer and retail runs no refcount code, so the unit returns a plain pointer wrapper (same ABI), and GC/2.7 materialises the context base differently |
+| `ig/igMeta_80058D94.cpp` | `fn_80058D94` | 492 | 76.3 | two field registrations (name intern, string release, field setup); same call sequence and table offsets, register colouring differs |
+| `ig/igMeta_80052DFC.cpp` | `fn_80052DFC` | 136 | 70.0 | element-count growth for a serialized slot; same stride call, rounded-up divide and fn_80053480 call, GC/2.7 colours the meta and size differently |
+| `ig/igMeta_80052F8C.cpp` | `fn_80052F8C` | 196 | 93.7 | release walk over the array of a serialized slot; same guard, count and per-element release, one register choice differs |
+| `ig/igMeta_80054B30.cpp` | `fn_80054B30` | 220 | 92.9 | name intern, string-ref store/release and three field stores; same calls, register choice differs |
+| `ig/igMeta_80054C0C.cpp` | `fn_80054C0C` | 144 | 84.3 | element buffer sizing from the owner's stride; same two paths and calls, GC/7.2 keeps the buffer in a register where retail reloads it |
+| `ig/igMeta_8005A8D8.cpp` | `fn_8005A8D8` | 192 | 79.7 | addRef/release pair around the out-slot assignment; same sequence, GC/2.7 colours the object and the stored pointer differently |
+| `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
+| `ig/igMeta_80050970.cpp` | `fn_80050970` | 244 | 93.9 | clears the context object collection and releases non-current entries; same vtable slots, loop direction and calls, one register choice differs |
 | `ig/igMeta_8001CE00.cpp` | `fn_8001CE00` | 1080 | 95.6 | engine context init: same call order, arguments, string offsets and field stores; 8 bytes longer, the `ctx->_18` registry block keeps a different register and branch layout (retail reuses r31 for the registry, GC/2.7 reloads it) |
