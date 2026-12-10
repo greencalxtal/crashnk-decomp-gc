@@ -131,11 +131,17 @@ The separate Claude session on DOL 0x8001D258..0x8001E83C and the arena unit
 (16 new equivalent units, 39,340 B, none matched; scores in
 `docs/EQUIVALENT.md`). Open items from it:
 
-- The equivalent code has never run. Stress `malloc`/`free`/`realloc`/
-  `memalign` in the port before trusting the arena, starting with `free`
-  (`ig/igArena_16540.cpp`, 37.7 % fuzzy).
-- Unconfirmed bug: `src/ig/igMeta_800130FC.cpp` reads the high size bits of a
-  chunk as a word at +8; the other arena code reads a halfword (`lhz`).
+- `tools/arena_diff/run.py` runs the retail arena and ours side by side under
+  `qemu-ppc` and compares heap, state and results after every operation. They
+  are identical over 72 runs of 3,000 operations (9 pool configurations, 72 %
+  of the arena instructions executed). It found three bugs, now fixed: two
+  virtual calls through the wrong vtable slot (`igArena_14514`,
+  `igArena_149e8`) and a chunk overhead read as a word instead of a byte
+  (`igMeta_800130FC`). Run it after touching these units; the same approach
+  fits other self-contained equivalent code.
+- The arena C reads chunk headers by byte and by word and assumes big endian:
+  it will not work as it is on the Vita. Adapt the accessors or replace the
+  allocator in the port.
 - Matching lead: `#pragma optimization_level 1` + `#pragma peephole on`
   reproduces retail's string-header release in the 0x8001D258 unit. Not tried
   on `fn_80058140` or `fn_800564E0`.
