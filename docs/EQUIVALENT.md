@@ -211,3 +211,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
 | `ig/igMeta_80050970.cpp` | `fn_80050970` | 244 | 93.9 | clears the context object collection and releases non-current entries; same vtable slots, loop direction and calls, one register choice differs |
 | `ig/igMeta_8001CE00.cpp` | `fn_8001CE00` | 1080 | 95.6 | engine context init: same call order, arguments, string offsets and field stores; 8 bytes longer, the `ctx->_18` registry block keeps a different register and branch layout (retail reuses r31 for the registry, GC/2.7 reloads it) |
+| `rel/rel_1370f0.cpp` | `fn_1_1370F0` | 140 | 77.0 | body identical; GC/2.7 coalesces `base` and the object pointer into one register, retail keeps both (an extra `r29` copy and `_savegpr_29`) |
+| `ig/igA_45f98.cpp` | `fn_80045F98` | 212 | 99.8 | one word in the `memset` argument setup: the scaled index and the data pointer swap registers (`add r3,r3,r6` vs `add r3,r6,r3`), same values |
+| `ig/igA_46340.cpp` | `fn_80046340` | 132 | 93.9 | the `_restgpr_29` epilogue setup (`addi r11,r1,32`) is scheduled before the final store pair by retail and after it by GC/2.7; the rest is identical |
