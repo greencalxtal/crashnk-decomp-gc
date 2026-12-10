@@ -13113,8 +13113,11 @@ auto/tu_201c14.cpp:
 rel/twins/t_201e3c.cpp:
 	.text       start:0x00201E3C end:0x00201E5C
 
-auto/tu_201e5c.cpp:
-	.text       start:0x00201E5C end:0x002020C8
+rel/rel_201e5c.cpp:
+	.text       start:0x00201E5C end:0x00201EDC
+
+auto/tu_201edc.cpp:
+	.text       start:0x00201EDC end:0x002020C8
 
 rel/rel_2020c8.cpp:
 	.text       start:0x002020C8 end:0x00202108
@@ -16727,7 +16730,13 @@ rel/twins/t_25ac70.cpp:
 	.text       start:0x0025AC70 end:0x0025AC80
 
 auto/tu_25ac80.cpp:
-	.text       start:0x0025AC80 end:0x0025B124
+	.text       start:0x0025AC80 end:0x0025AED4
+
+rel/rel_25aed4.cpp:
+	.text       start:0x0025AED4 end:0x0025AF34
+
+auto/tu_25af34.cpp:
+	.text       start:0x0025AF34 end:0x0025B124
 
 rel/twins/t_25b124.cpp:
 	.text       start:0x0025B124 end:0x0025B154
