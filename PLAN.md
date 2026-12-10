@@ -126,6 +126,9 @@ defers the plan v3 stop below. Run `run_785b5d7a5813`, opencode workers:
 E2 (`w2-e2`), REL ranges (`n1-rel`), port boot code (`n1-boot`), README tool
 and near twins (`n1-tools`). The coordinator merges, runs
 `find_twins.py --apply`, checks both hashes and pushes.
+A separate Claude session, not dispatched by this Run, works in
+`greencalxtal/paralellize-workers-with-claude` on DOL 0x8001D258..0x8001E83C
+and the arena unit 0x80010760..0x800194D0: assign those to nobody else.
 
 Coordination conventions: a hand-written `ig/` unit wins over a twin unit
 covering the same range (drop the twin from `splits.txt` and `twins.txt`);
