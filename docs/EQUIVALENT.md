@@ -607,3 +607,9 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_c4fa0.cpp` | `fn_1_C4FA0` | 300 | 68.3 | type switch creating one of five named resources through fn_1_68E30, then configure and tail call; GC/2.7 rematerialises the name-table base per case and keeps 82 instructions against 75 |
 | `rel/rel_c43a4.cpp` | `fn_1_C43A4` | 124 | 96.8 | base constructor, two vtable/field stores, saved argument and handle release; one word differs: GC/2.7 loads the rodata float with an updating `lfsu` where retail uses plain `lfs` |
 | `rel/rel_c43a4.cpp` | `fn_1_C4420` | 136 | 97.1 | same shape with the two floats copied from lbl_1_bss_1ED2C; the same `lfsu`-for-`lfs` word |
+| `rel/rel_c51c4.cpp` | `fn_1_C51C4` | 104 | 96.2 | constructor: same base call (float lbl_1_rodata_15400, 47) and stores; retail schedules the rodata `lfs` before the frame stores, GC/2.7 after them |
+| `rel/rel_c5c80.cpp` | `fn_1_C5C80` | 104 | 96.3 | same base call, vtable/field stores and resource creation; GC/2.7 sets r6=0 for the dead fourth `fn_1_68E30` argument where retail leaves the address register in r6 |
+| `rel/rel_d4468.cpp` | `fn_1_D4468` | 104 | 84.6 | same two handle tests, clear stores and vtable +0x34 call with 0; GC/2.7 swaps the `cmplw` operands and keeps the vtable base in r5 instead of r12 |
+| `rel/rel_c699c.cpp` | `fn_1_C699C` | 108 | 88.9 | same vtable slot 0x1C allocation (272) and conditional init call; GC/2.7 colours the saved self/result registers differently around the vtable load |
+| `rel/rel_ca3cc.cpp` | `fn_1_CA3CC` | 108 | 88.9 | same shape as `fn_1_C699C` (256 bytes, `fn_1_CA500`) |
+| `rel/rel_c86c8.cpp` | `fn_1_C86C8` | 120 | 96.7 | id change test, cache store, resolve and forward; one word differs: `cmpw` in retail vs `cmplw` (equality only, same result) |
