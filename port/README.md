@@ -136,6 +136,30 @@ next configure; the list in `stubs.txt` only shrinks. Re-run `cmake` after
 merging decomp work (it also re-runs when `src/ig`, `src/rel` or `twins.txt`
 change).
 
+### Boot-path stubs
+
+Most of the function stubs are cold code: `port/tools/boot_stubs.py` walks the
+retail call graph (the split assembly of `main.dol`/`main.rel` under
+`build/GCNE7D/`) from a root and prints only the reached functions that are
+still stubs, in call order, with their retail size. It needs a checkout where
+the GameCube build has run once.
+
+| Root | Functions reached | Still stubs |
+|---|---|---|
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 297 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 259 |
+| `fn_1_4030` ("initIGMemPools" stage) | 281 | 29 |
+
+The `fn_1_4030` path in call order (REL `fn_1_*`, DOL `fn_800*`, then
+SDK/runtime), from the stub list of the ninth-pass port build; `fn_1_178AA4`
+and `fn_1_1795A0` are matched since then: `fn_1_178AA4`,
+`fn_1_178AF4`, `fn_1_17927C`, `fn_1_17929C`, `fn_1_1795A0`, `fn_1_179630`,
+`fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`, `fn_1_440C`, `fn_1_485C`,
+`fn_1_4A48`, `fn_1_4B58`, `fn_80006E00`, `fn_8003D81C`, `fn_80195358`,
+`fn_800561D8`, `fn_80046208`, `fn_8004B2E0`, `fn_8004E358`, `fn_8004E494`,
+`__cvt_dbl_usll`, `__ieee754_pow`, `DCInvalidateRange`, `OSGetArenaHi`,
+`OSGetArenaLo`, `OSSetArenaLo`, `fn_80010360`, `fn_8004E544`.
+
 ## Engine core bring-up
 
 `crashnk_port` runs seven stages (`src/main.cpp`):
