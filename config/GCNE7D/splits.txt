@@ -1760,6 +1760,9 @@ main/twins/t_80052dc8.cpp:
 ig/igA_52e84.cpp:
 	.text       start:0x80052E84 end:0x80052EE0
 
+ig/igA_52ee0.cpp:
+	.text       start:0x80052EE0 end:0x80052F8C
+
 ig/igMeta_80053B2C.cpp:
 	.text       start:0x80053B2C end:0x80053B3C
 
