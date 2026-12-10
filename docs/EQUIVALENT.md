@@ -613,3 +613,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_ad1b8.cpp` | `fn_1_AD1B8` | 116 | 95.7 | five-slot setter: same bounds, copy call and flag byte; the index scaling is scheduled differently |
 | `rel/rel_1c4d7c.cpp` | `fn_1_1C4D7C` | 156 | 88.2 | element release loop: same fetch call, refcount decrement and low-23-bit free test; GC/2.7 colours the loop index and item differently |
 | `rel/rel_2780ec.cpp` | `fn_1_2780EC` | 128 | 69.2 | 0x18-byte array teardown calling fn_1_2759A4(element, 0) from the end; same loop and count clear, the element pointer arithmetic is scheduled differently |
+| `rel/rel_ae8c4.cpp` | `fn_1_AE8D4` | 72 | 10.5 (unit) | unlink-from-list: same head check, `next` walk and unlink stores; mwcc rotates the loop and allocates the walk register differently (0x44 vs 0x48 bytes) |
+| `rel/rel_23c6c.cpp` | `fn_1_23C6C`, `fn_1_23C98` | 44, 92 | 67.6 (unit) | 0x20-byte pool clear/number loops: same base, stride, offsets and call; mwcc folds the +4/+8 field offset into a `stwx` address instead of `add` + `stw` with displacement |
+| `rel/rel_26a000.cpp` | `fn_1_26A064` | 104 | 71.2 (unit) | symmetric bit clear: same unsigned range checks, row indices and masks; mwcc emits `andc` where retail emits `nor` + `and` for the first row |
+| `rel/rel_26a000.cpp` | `fn_1_26A0CC` | 88 | 71.2 (unit) | bit test: same unsigned range checks, row index and mask; mwcc emits the byte-boolean idiom (`addic`/`subfe`/`clrlwi`) where retail emits `neg`/`or`/`srwi` |
