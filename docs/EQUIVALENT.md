@@ -290,3 +290,19 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igHeap_800731B0.cpp` | `fn_80073C2C` | 376 | 49.0 | consolidate all bins into the unsorted list; same loop and merges, register allocation and the bin-walk bound differ |
 | `ig/igHeap_800731B0.cpp` | `fn_80073DA4` | 612 | 83.6 | realloc: same in-place/next-merge/copy paths and calloc-style word copy; GC/2.7 schedules the header tests differently |
 | `ig/igHeap_800731B0.cpp` | `fn_80074008` | 184 | 95.8 | calloc: same allocation plus unrolled clear of up to nine words; the size test order differs by two words |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80066EF0`, `fn_80066FC0` | 60 each | 38.7 | 64-bit difference of the two 32-bit pointers at 0x20/0x1C; retail materialises it with the subfc/subfe sign-extension dance, GC/2.7 folds the same value to a short sequence |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80066F2C` | 76 | 95.5 | 64-bit sum of `(header & 0x7FFFFFFF)` until the current pointer reaches 0xC; same loop, carry chain scheduled differently |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80066F78` | 72 | 99.4 | `u64 at 0x10 - vtable[0xAC]()`; one word differs in the return pair order |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80066FFC` | 140 | 83.4 | allocate `unk18` bytes aligned to `unk8`, push the block header; same fields and stores, GC/2.7 hoists the mask differently |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067088` | 104 | 89.8 | the same allocation with the size as an argument; register choice differs |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_800670F0` | 136 | 73.2 | the same allocation with a minimum alignment; GC/2.7 orders the `max` clamp and the zero-size test differently |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067178` | 164 | 93.5 | `n * elem` zeroed allocation; same clamp and memset, one extra word in the alignment mask |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_8006721C` | 184 | 88.9 | the same zeroed allocation with a minimum alignment; same calls |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_800672D4` | 196 | 81.1 | vtable allocate/capacity/size + copy and release of the source; same four calls, different register colours |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067398` | 200 | 81.1 | the aligned variant through vtable +0xB8; same calls |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067460` | 424 | 50.5 | bulk allocate of `count` blocks: same size sum, alignment loop and two fallback paths; GC/2.7 keeps the header cursor and block cursor in swapped registers |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067608` | 524 | 59.8 | bulk allocate with per-block alignment; same loops and three paths, register allocation differs throughout |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_80067814` | 148 | 93.3 | find the block containing an offset and return the remaining size; same walk |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_800678A8` | 64 | 36.9 | range test `unkC <= arg1 <= unkC + u64 at 0x10`; retail builds the 64-bit sum then compares 64-bit, GC/2.7 folds it to a 32-bit compare |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_800678E8` | 224 | 77.0 | release `count` blocks and coalesce the busy tail; same list walk and markers |
+| `ig/igMemoryPool_80066EF0.cpp` | `fn_800679C8` | 232 | 87.9 | release one block, walking busy headers; same markers |

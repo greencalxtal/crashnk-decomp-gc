@@ -3097,6 +3097,9 @@ main/twins/t_80066ed8.cpp:
 main/twins/t_80066ee0.cpp:
 	.text       start:0x80066EE0 end:0x80066EF0
 
+ig/igMemoryPool_80066EF0.cpp:
+	.text       start:0x80066EF0 end:0x80067AB0
+
 main/twins/t_80067ab0.cpp:
 	.text       start:0x80067AB0 end:0x80067AB8
 
