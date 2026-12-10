@@ -458,3 +458,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80096E7C.cpp` | `fn_80096F84` | 108 | 90.4 | path basename scan: same loop, separator tests and returned pointer; GC/2.7 keeps a plain counter (`addic.; bne`) where retail uses `mtctr`/`bdnz` |
 | `ig/igA_80096E7C.cpp` | `fn_80096FF0` | 300 | 79.3 | name/field formatter: same 9 sprintf arguments, vtable 0xB4 length+1 allocation, strcpy and release; the image handle stays in a register instead of retail's stack slot, so the prologue and allocation differ |
 | `ig/igA_80096E7C.cpp` | `fn_8009711C` | 376 | 89.5 | field parser: same sscanf target slots, basename lookup, strcmp and eight field comparisons; register allocation and the comparison block layout differ |
+| `ig/igA_8008D1F0.cpp` | `fn_8008D27C` | 108 | 99.6 | container walk calling vtable 0x54 with the element and the argument; retail loads the vptr into r12, GC/2.7 into r5 |
+| `ig/igA_8008D1F0.cpp` | `fn_8008D2E8` | 108 | 99.6 | same walk through vtable 0x68; same vptr register difference |
