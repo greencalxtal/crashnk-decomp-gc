@@ -504,3 +504,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8008C1BC.cpp` | `fn_8008C1BC` | 72 | 98.89 | forward through global vtable: one word differs in the global reload |
 | `ig/igA_8008C1BC.cpp` | `fn_8008C204` | 120 | 82.3 | lazy global creation: same calls and arguments; retail keeps the argument in a callee-saved register and reuses the global address register, GC/2.7 rematerialises both |
 | `ig/igA_8008C7AC.cpp` | `fn_8008C848` | 84 | 99.05 | forwarder through vtable +0x398: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_8008D940.cpp` | `fn_8008D940` | 152 | 96.47 | one-field registration with three immediate words; same calls and constants, register choice differs in the immediate materialisation |
+| `ig/igA_8008D9E8.cpp` | `fn_8008D9E8` | 80 | 48.5 | static initializer of a global ref: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
+| `ig/igA_8008E1C0.cpp` | `fn_8008E238` | 160 | 91.75 | reference lookup copied into +0: same calls and refcount sequence (addRef on the stored copy, release of the temporary); register allocation differs |
+| `ig/igA_8008E598.cpp` | `fn_8008E598` | 72 | 99.44 | ten-register vtable call with two by-pointer results: one word differs in the local slot setup |
+| `ig/igA_8008E598.cpp` | `fn_8008E5E0` | 96 | 99.17 | two conditional vtable calls: one word differs in the member reload |
