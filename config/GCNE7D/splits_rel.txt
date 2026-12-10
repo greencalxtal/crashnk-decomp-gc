@@ -437,7 +437,13 @@ rel/twins/t_00f8b0.cpp:
 	.text       start:0x0000F8B0 end:0x0000F8D0
 
 auto/tu_00f8d0.cpp:
-	.text       start:0x0000F8D0 end:0x0000F9F4
+	.text       start:0x0000F8D0 end:0x0000F960
+
+rel/rel_f960.cpp:
+	.text       start:0x0000F960 end:0x0000F990
+
+auto/tu_00f990.cpp:
+	.text       start:0x0000F990 end:0x0000F9F4
 
 rel/twins/t_00f9f4.cpp:
 	.text       start:0x0000F9F4 end:0x0000FA04
@@ -1509,7 +1515,7 @@ auto/tu_02b954.cpp:
 rel/twins/t_02bed0.cpp:
 	.text       start:0x0002BED0 end:0x0002C164
 
-auto/tu_02c164.cpp:
+rel/rel_2c164.cpp:
 	.text       start:0x0002C164 end:0x0002C1E0
 
 rel/twins/t_02c1e0.cpp:
@@ -1845,7 +1851,10 @@ rel/twins/t_03fa34.cpp:
 	.bss        start:0x0000C610 end:0x0000C7DC
 
 auto/tu_03fa64.cpp:
-	.text       start:0x0003FA64 end:0x00040C08
+	.text       start:0x0003FA64 end:0x00040B98
+
+rel/rel_40b98.cpp:
+	.text       start:0x00040B98 end:0x00040C08
 
 rel/twins/t_040c08.cpp:
 	.text       start:0x00040C08 end:0x00040C28
@@ -1886,7 +1895,13 @@ rel/twins/t_042438.cpp:
 	.text       start:0x00042438 end:0x00042464
 
 auto/tu_042464.cpp:
-	.text       start:0x00042464 end:0x00042660
+	.text       start:0x00042464 end:0x00042508
+
+rel/rel_42508.cpp:
+	.text       start:0x00042508 end:0x00042540
+
+auto/tu_042540.cpp:
+	.text       start:0x00042540 end:0x00042660
 
 rel/twins/t_042660.cpp:
 	.text       start:0x00042660 end:0x000426BC
@@ -2026,8 +2041,11 @@ rel/twins/t_04a418.cpp:
 	.ctors      start:0x00000104 end:0x00000108
 	.bss        start:0x00010000 end:0x000101CC
 
-auto/tu_04a448.cpp:
-	.text       start:0x0004A448 end:0x0004AA58
+rel/rel_4a448.cpp:
+	.text       start:0x0004A448 end:0x0004A48C
+
+auto/tu_04a48c.cpp:
+	.text       start:0x0004A48C end:0x0004AA58
 
 rel/twins/t_04aa58.cpp:
 	.text       start:0x0004AA58 end:0x0004AA88
@@ -2334,7 +2352,13 @@ rel/twins/t_0668f0.cpp:
 	.bss        start:0x00014AA0 end:0x00014ABC
 
 auto/tu_066920.cpp:
-	.text       start:0x00066920 end:0x00067130
+	.text       start:0x00066920 end:0x00066928
+
+rel/rel_66928.cpp:
+	.text       start:0x00066928 end:0x00066994
+
+auto/tu_066994.cpp:
+	.text       start:0x00066994 end:0x00067130
 
 rel/twins/t_067130.cpp:
 	.text       start:0x00067130 end:0x000671B0
@@ -3613,7 +3637,13 @@ rel/twins/t_09bc68.cpp:
 	.text       start:0x0009BC68 end:0x0009BCA0
 
 auto/tu_09bca0.cpp:
-	.text       start:0x0009BCA0 end:0x0009C5F4
+	.text       start:0x0009BCA0 end:0x0009BD1C
+
+rel/rel_9bd1c.cpp:
+	.text       start:0x0009BD1C end:0x0009BD94
+
+auto/tu_09bd94.cpp:
+	.text       start:0x0009BD94 end:0x0009C5F4
 
 rel/twins/t_09c5f4.cpp:
 	.text       start:0x0009C5F4 end:0x0009C624
@@ -8794,7 +8824,10 @@ rel/twins/t_17de00.cpp:
 	.text       start:0x0017DE00 end:0x0017DE9C
 
 auto/tu_17de9c.cpp:
-	.text       start:0x0017DE9C end:0x0017E36C
+	.text       start:0x0017DE9C end:0x0017E2C8
+
+rel/rel_17e2c8.cpp:
+	.text       start:0x0017E2C8 end:0x0017E36C
 
 rel/twins/t_17e36c.cpp:
 	.text       start:0x0017E36C end:0x0017E398
@@ -9226,7 +9259,10 @@ rel/twins/t_1891fc.cpp:
 	.text       start:0x001891FC end:0x00189250
 
 auto/tu_189250.cpp:
-	.text       start:0x00189250 end:0x00189420
+	.text       start:0x00189250 end:0x00189364
+
+rel/rel_189364.cpp:
+	.text       start:0x00189364 end:0x00189420
 
 rel/twins/t_189420.cpp:
 	.text       start:0x00189420 end:0x00189448
@@ -17070,8 +17106,11 @@ auto/tu_25fd64.cpp:
 rel/twins/t_25fda8.cpp:
 	.text       start:0x0025FDA8 end:0x0025FDAC
 
-auto/tu_25fdac.cpp:
-	.text       start:0x0025FDAC end:0x0025FE34
+rel/rel_25fdac.cpp:
+	.text       start:0x0025FDAC end:0x0025FDF0
+
+auto/tu_25fdf0.cpp:
+	.text       start:0x0025FDF0 end:0x0025FE34
 
 rel/twins/t_25fe34.cpp:
 	.text       start:0x0025FE34 end:0x0025FE9C
@@ -17358,8 +17397,11 @@ auto/tu_275d60.cpp:
 rel/twins/t_276020.cpp:
 	.text       start:0x00276020 end:0x0027608C
 
-auto/tu_27608c.cpp:
-	.text       start:0x0027608C end:0x002761B8
+rel/rel_27608c.cpp:
+	.text       start:0x0027608C end:0x002760F4
+
+auto/tu_2760f4.cpp:
+	.text       start:0x002760F4 end:0x002761B8
 
 rel/rel_2761b8.cpp:
 	.text       start:0x002761B8 end:0x00276230
