@@ -2064,8 +2064,11 @@ rel/twins/t_06db44.cpp:
 rel/twins/t_06dbe4.cpp:
 	.text       start:0x0006DBE4 end:0x0006DC50
 
-auto/tu_06dc50.cpp:
-	.text       start:0x0006DC50 end:0x0006DDDC
+rel/rel_6dc50.cpp:
+	.text       start:0x0006DC50 end:0x0006DCA4
+
+auto/tu_06dca4.cpp:
+	.text       start:0x0006DCA4 end:0x0006DDDC
 
 rel/twins/t_06dddc.cpp:
 	.text       start:0x0006DDDC end:0x0006DE0C
