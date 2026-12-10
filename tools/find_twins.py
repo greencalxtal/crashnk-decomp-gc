@@ -133,6 +133,14 @@ class Module:
 _MODULES = {}
 
 
+def reference_names(function, module_name):
+    """Names a template may cite `function` by. Adopting a static initializer
+    renames it to __sinit_<unit>_cpp, so its original address name stays valid."""
+    yield function.name
+    if module_name == "rel" and function.name.startswith("__sinit_"):
+        yield f"fn_1_{function.address:X}"
+
+
 def load(module):
     if module not in _MODULES:
         config = json.loads((BUILD / "config.json").read_text())
@@ -204,11 +212,11 @@ def group(functions):
 def listing(module_name):
     module = load(module_name)
     matched = matched_names(module_name)
-    by_name = {f.name: f for f in module.functions}
-    for other in ("rel", "dol"):
-        if other != module_name:
-            for f in load(other).functions:
-                by_name.setdefault(f.name, f)
+    by_name = {}
+    for other in sorted(("rel", "dol"), key=lambda n: n != module_name):
+        for f in load(other).functions:
+            for name in reference_names(f, other):
+                by_name.setdefault(name, f)
     templated = {normalize(by_name[t.reference])[0]
                  for t in templates().values()
                  if t.reference and t.reference in by_name}
@@ -289,7 +297,8 @@ def solved_shapes(module_name, module):
     for function in module.functions:
         if (function.unit, function.name) in matched:
             shapes.setdefault(normalize(function)[0], function)
-    by_name = {f.name: f for f in module.functions}
+    by_name = {name: f for f in module.functions
+               for name in reference_names(f, module_name)}
     for template in templates().values():
         function = by_name.get(template.reference)
         if function is not None:
@@ -961,8 +970,9 @@ def apply(module_name="rel", max_units=None, only_templates=()):
     for name in ("rel", "dol"):
         m = module if name == module_name else load(name)
         for f in m.functions:
-            by_name.setdefault(f.name, f)
-            owner.setdefault(f.name, m)
+            for alias in reference_names(f, name):
+                by_name.setdefault(alias, f)
+                owner.setdefault(alias, m)
     by_key = collections.defaultdict(list)
     for template in known.values():
         if template.reference is None:
