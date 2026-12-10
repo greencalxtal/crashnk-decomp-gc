@@ -66,6 +66,23 @@ struct TwinOwnedAction4 : TwinOwned {
     virtual void destruct(short flags);     // vtable +0x18
 };
 
+// the same with twelve more slots before the destructor (vtable +0x38)
+struct TwinOwnedAction12 : TwinOwned {
+    virtual void v0();                      // vtable +0x08
+    virtual void v1();                      // vtable +0x0C
+    virtual void v2();                      // vtable +0x10
+    virtual void v3();                      // vtable +0x14
+    virtual void v4();                      // vtable +0x18
+    virtual void v5();                      // vtable +0x1C
+    virtual void v6();                      // vtable +0x20
+    virtual void v7();                      // vtable +0x24
+    virtual void v8();                      // vtable +0x28
+    virtual void v9();                      // vtable +0x2C
+    virtual void v10();                     // vtable +0x30
+    virtual void v11();                     // vtable +0x34
+    virtual void destruct(short flags);     // vtable +0x38
+};
+
 // the same with thirteen more slots before the destructor (vtable +0x3C)
 struct TwinOwnedAction13 : TwinOwned {
     virtual void v0();                      // vtable +0x08
