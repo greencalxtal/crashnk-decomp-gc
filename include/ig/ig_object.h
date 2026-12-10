@@ -19,7 +19,13 @@ class igMetaField;
 class igObject;
 class igContext;
 
+#ifdef PORT
+/* The port compiles with a host C++ ABI whose operator new takes size_t;
+ * on ILP32 both are 4 bytes, only the type name differs. */
+typedef size_t igSize;
+#else
 typedef unsigned long igSize;
+#endif
 
 /* [GC] Global engine context: the retail code reads a pointer from
  * lbl_802329D0 and then these members. */

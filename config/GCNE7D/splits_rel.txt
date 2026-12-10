@@ -22,7 +22,13 @@ rel/twins/t_000528.cpp:
 	.text       start:0x00000528 end:0x000005CC
 
 auto/tu_0005cc.cpp:
-	.text       start:0x000005CC end:0x00003614
+	.text       start:0x000005CC end:0x00000760
+
+rel/rel_760.cpp:
+	.text       start:0x00000760 end:0x0000105C
+
+auto/tu_00105c.cpp:
+	.text       start:0x0000105C end:0x00003614
 
 rel/twins/t_003614.cpp:
 	.text       start:0x00003614 end:0x00003618
@@ -77,7 +83,13 @@ rel/twins/t_006914.cpp:
 	.bss        start:0x000008A8 end:0x000008C0
 
 auto/tu_006944.cpp:
-	.text       start:0x00006944 end:0x00007A0C
+	.text       start:0x00006944 end:0x00006D24
+
+rel/rel_6d24.cpp:
+	.text       start:0x00006D24 end:0x00006DD8
+
+auto/tu_006dd8.cpp:
+	.text       start:0x00006DD8 end:0x00007A0C
 
 rel/twins/t_007a0c.cpp:
 	.text       start:0x00007A0C end:0x00007A80
