@@ -286,4 +286,33 @@ struct TwinChars {
     char* f0;           // 0x00
 };
 
+// fixed pool used by register_pool_value.tpl: item array at +0x90, count at
+// +0x94
+struct TwinRegisterPool {
+    char pad[0x90];
+    void** items;  // 0x90
+    s32 count;     // 0x94
+};
+
+// item searched by find_first_vcall_c.tpl: the virtual method called sits at
+// vtable +0xC
+struct TwinFindEntry {
+    virtual void v0();
+    virtual void* find(void* a, void* b);  // vtable +0xC
+};
+
+// container searched by find_first_vcall_c.tpl: item array at +0x10, count
+// at +0xC
+struct TwinFindContainer {
+    char pad[0xC];
+    s32 count;               // 0x0C
+    TwinFindEntry** items;   // 0x10
+};
+
+// object handled by field14_register_name.tpl: a 32-bit field at +0x14
+struct TwinField14 {
+    char pad[0x14];
+    s32 f14;  // 0x14
+};
+
 #endif
