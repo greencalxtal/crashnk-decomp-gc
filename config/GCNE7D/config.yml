@@ -40,6 +40,7 @@ modules:
   - fn_1_4A448      # nothing references this callback registration
   - fn_1_25FDAC     # nothing references this release helper
   - fn_1_F960       # nothing references this leaf wrapper
+  - fn_1_26CAB8     # nothing references this release helper
   # The retail REL has a lis/addi pair (HA+LO) to .text+0x24F0 that dtk's
   # relocation analysis drops (the target has no symbol of its own). Re-add
   # them explicitly: fn_1_2394 + 0x15C == .text+0x24F0.
