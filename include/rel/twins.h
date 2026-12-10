@@ -218,4 +218,12 @@ struct TwinRefArray {
     void* vtable;       // 0x10
 };
 
+// fixed pool used by register_pool_value.tpl: item array at +0x90, count at
+// +0x94
+struct TwinRegisterPool {
+    char pad[0x90];
+    void** items;  // 0x90
+    s32 count;     // 0x94
+};
+
 #endif
