@@ -6252,6 +6252,8 @@ t_006914
 	float_sinit_pad12 fn_1_6914
 t_007a0c
 	release_holder fn_1_7A0C s1=fn_800590E4 s2=fn_80006E00
+t_007c70
+	obj_setup_flag3 fn_1_7C70 s1=lbl_1_data_1A60 s2=fn_1_237544 s3=fn_1_236F64
 t_008d24
 	float_sinit_pad1048 fn_1_8D24
 t_009760
@@ -6341,6 +6343,8 @@ t_00fb60
 	return_one fn_1_FB68
 t_00fb70
 	empty fn_1_FB70
+t_01040c
+	subobject_call_64 fn_1_1040C s1=fn_800A6EFC
 t_010430
 	getmeta fn_1_10430 s1=lbl_1_bss_49760 s2=fn_1_17DE74
 t_010494
@@ -6368,6 +6372,8 @@ t_0128f8
 	release_holder fn_1_1296C s1=fn_800590E4 s2=fn_80006E00
 t_012b3c
 	get_global fn_1_12B3C s1=lbl_802334A8
+t_012c1c
+	calls_two_void fn_1_12C1C s1=fn_1_12C40 s2=fn_1_12C78
 t_012c40
 	calls_seven_void fn_1_12C40 s1=fn_1_12E0C s2=fn_1_1309C s3=fn_1_12F48 s4=fn_1_12D00 s5=fn_1_130BC s6=fn_1_13290 s7=fn_1_12FF0
 t_012e08
@@ -6762,6 +6768,9 @@ t_03631c
 	float_sinit_pad12 fn_1_3631C
 t_037df4
 	float_sinit fn_1_37DF4
+t_037f70
+	set_labels_then_call_10 fn_1_37F70 s1=lbl_1_data_3D08 s2=lbl_1_data_3CFC s3=lbl_1_data_3CF0 s4=fn_1_236F64
+	dtor_derived_free_size16 fn_1_37FE4 s1=lbl_1_data_3CFC s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_038170
 	release_pair fn_1_38170 s1=fn_1_38298 s2=fn_1_236F64
 	release_pair fn_1_381D4 s1=fn_1_38238 s2=fn_1_236F64
@@ -6796,6 +6805,8 @@ t_03b61c
 	float_sinit_pad448 fn_1_3B61C
 t_03b9b0
 	release_holder fn_1_3B9B0 s1=fn_800590E4 s2=fn_80006E00
+t_03bac8
+	calls_two_void fn_1_3BAC8 s1=fn_1_1C4D6C s2=fn_1_1BC1E0
 t_03f348
 	float_sinit_pad448 fn_1_3F348
 t_03fa34
@@ -6949,11 +6960,17 @@ t_063f7c
 t_0646c8
 	call_then_self fn_1_646C8 s1=fn_1_53AAC s2=fn_1_647E0
 	call_then_self fn_1_646FC s1=fn_1_57A18 s2=fn_1_647E0
+t_065c60
+	destruct_hoisted_alloc_free8 fn_1_65C60
 t_065cc0
 	get_global fn_1_65CC0 s1=lbl_80239A88
 	get_global fn_1_65CD0 s1=lbl_80239D50
 t_065ce0
 	float_sinit_pad36 fn_1_65CE0
+t_0665e0
+	evt_delayedaction_280 fn_1_665E0 s1=fn_1_65D18
+t_066848
+	destruct_hoisted_alloc_free8 fn_1_66848
 t_0668f0
 	float_sinit_pad16 fn_1_668F0
 t_0671b0
@@ -7192,6 +7209,13 @@ t_07ff74
 	fwd_800095f0 fn_1_7FF98 s1=fn_1_84A8C
 	fwd_800095f0 fn_1_7FFBC s1=fn_1_84AC4
 	fwd_800095f0 fn_1_7FFE0 s1=fn_1_84AEC
+t_08004c
+	fwd_38 fn_1_8004C s1=fn_1_891A0
+	fwd_38 fn_1_80070 s1=fn_1_870EC
+	fwd_38 fn_1_80094 s1=fn_1_86FA0
+	fwd_38 fn_1_800B8 s1=fn_1_87028
+t_080310
+	fwd_24 fn_1_80310 s1=fn_1_89D38
 t_080894
 	forward_member30 fn_1_80894 s1=fn_1_8A878
 t_0808b8
@@ -7514,6 +7538,10 @@ t_0acfb4
 	leaf_80066e94 fn_1_ACFC4
 t_0ad1b4
 	empty fn_1_AD1B4
+t_0addb8
+	fwd_0 fn_1_ADDB8 s1=fn_80166C24
+t_0ade3c
+	fwd_0 fn_1_ADE3C s1=fn_80166CB4
 t_0adf10
 	release_holder fn_1_ADF10 s1=fn_800590E4 s2=fn_80006E00
 	release_holder fn_1_ADF84 s1=fn_800590E4 s2=fn_80006E00
@@ -7708,6 +7736,9 @@ t_0c3aec
 	data_pair_then_free fn_1_C3AEC s1=lbl_1_data_11668 s2=fn_1_C2B08 s3=fn_80006E00
 t_0c4230
 	float_sinit_pad12 fn_1_C4230
+t_0c4260
+	evt_static_110 fn_1_C4260 s1=fn_1_C43A4
+	evt_delayedaction_110 fn_1_C42D4 s1=fn_1_C4420
 t_0c4350
 	destruct_free_vtable4 fn_1_C4350
 t_0c44a8
@@ -7775,6 +7806,8 @@ t_0c6840
 	base_dtor_then_free fn_1_C6840 s1=lbl_1_data_11870 s2=fn_1_C31D4 s3=fn_80006E00
 t_0c696c
 	float_sinit_pad12 fn_1_C696C
+t_0c6a08
+	evt_static_110 fn_1_C6A08 s1=fn_1_C6B30
 t_0c6a7c
 	destruct_free_vtable4 fn_1_C6A7C
 t_0c6c18
@@ -7799,6 +7832,8 @@ t_0c76a4
 	data_pair_call_then_free fn_1_C76A4 s1=lbl_1_data_118E8 s2=lbl_1_data_11764 s3=fn_1_C31D4 s4=fn_80006E00
 t_0c77cc
 	float_sinit_pad12 fn_1_C77CC
+t_0c77fc
+	evt_static_100 fn_1_C77FC s1=fn_1_C78C4
 t_0c7870
 	destruct_free_vtable4 fn_1_C7870
 t_0c7a00
@@ -7821,6 +7856,8 @@ t_0c827c
 	data_pair_call_then_free fn_1_C827C s1=lbl_1_data_1195C s2=lbl_1_data_11764 s3=fn_1_C31D4 s4=fn_80006E00
 t_0c8398
 	float_sinit_pad12 fn_1_C8398
+t_0c83c8
+	evt_delayedaction_80 fn_1_C83C8 s1=fn_1_C8498
 t_0c8444
 	destruct_free_vtable4 fn_1_C8444
 t_0c84f0
@@ -7898,6 +7935,8 @@ t_0ca244
 	base_dtor_then_free fn_1_CA244 s1=lbl_1_data_11AC8 s2=fn_1_C31D4 s3=fn_80006E00
 t_0ca39c
 	float_sinit_pad12 fn_1_CA39C
+t_0ca438
+	evt_static_100 fn_1_CA438 s1=fn_1_CA558
 t_0ca4ac
 	destruct_free_vtable4 fn_1_CA4AC
 t_0ca5d0
@@ -8520,14 +8559,24 @@ t_116fec
 	fwd_801984c0 fn_1_116FEC s1=fn_1_117010
 t_11c75c
 	leaf_800df1d8 fn_1_11C75C
+t_11f26c
+	evt_delayedaction_48 fn_1_11F26C s1=fn_1_11F2E8
 t_121ce0
 	leaf_8003e96c fn_1_121CE0
 t_122a7c
 	leaf_8003e96c fn_1_122A7C
+t_124674
+	evt_static_74 fn_1_124674 s1=fn_1_1246E8
+t_125184
+	evt_static_84 fn_1_125184 s1=fn_1_1251F8
+t_125918
+	subobject_call_778 fn_1_125918 s1=fn_1_12593C
 t_126590
 	leaf_8003e96c fn_1_126590
 t_12b4d4
 	leaf_8003e96c fn_1_12B4D4
+t_12ccf4
+	subobject_call_694 fn_1_12CCF4 s1=fn_1_12CD18
 t_132270
 	float_sinit_pad332 fn_1_132270
 t_1353d8
@@ -8588,6 +8637,8 @@ t_13b158
 	free_self fn_1_13B158
 t_13b18c
 	call_ret_arg fn_1_13B18C s1=fn_800A6E3C
+t_13b1bc
+	subobject_call_4 fn_1_13B1BC s1=fn_800A6E3C
 t_13b2d4
 	float_sinit_pad12 fn_1_13B2D4
 t_13bbf4
@@ -9190,6 +9241,8 @@ t_16a744
 	return_zero fn_1_16A744
 t_16a74c
 	dtor_vtable4 fn_1_16A74C s1=lbl_1_data_1E228 s2=fn_80006E00
+t_16a794
+	evt_static_48 fn_1_16A794 s1=fn_1_16A808
 t_16cd24
 	call_then_self fn_1_16CD24 s1=fn_1_16CD58 s2=fn_1_16CDCC
 t_16e09c
@@ -9260,6 +9313,8 @@ t_17afa8
 	leaf_80039354 fn_1_17AFA8
 t_17afb0
 	empty fn_1_17AFB0
+t_17afb4
+	calls_two_void fn_1_17AFB4 s1=fn_1_17B3E0 s2=fn_1_17B070
 t_17afd8
 	create5_14 fn_1_17AFD8 s3=__vt__10igDataList s4=lbl_1_data_1E620 s5=lbl_1_data_1E5C8 s6=lbl_1_data_1E570 s7=lbl_1_data_1E518
 t_17b070
@@ -9477,6 +9532,8 @@ t_18728c
 	register_metaobject fn_1_18728C s1=fn_1_1872B4 s2=fn_80057158
 t_187408
 	singleton_get fn_1_187408 s1=lbl_1_bss_49FCC s2=fn_1_1872B4 s3=fn_80057158
+t_18745c
+	fieldreg_18745c fn_1_18745C s1=lbl_1_bss_49FCC s2=lbl_1_data_20160 s3=fn_80056B18 s4=fn_800566BC s5=fn_80056674 s6=lbl_80233838 s8=fn_800575B0 s9=fn_80056738
 t_1875e4
 	register_metaobject fn_1_1875E4 s1=fn_1_18760C s2=fn_80057158
 t_187758
@@ -9959,10 +10016,14 @@ t_196a20
 	get_global fn_1_196A70 s1=lbl_1_bss_4A00C
 t_196a80
 	container_trim32 fn_1_196A80 s1=fn_800281F0
+t_196b1c
+	container_trim28 fn_1_196B1C s1=fn_800281F0
 t_196b50
 	container_trim32 fn_1_196B50 s1=fn_800281F0
 t_196bb8
 	container_trim32 fn_1_196BB8 s1=fn_800281F0
+t_196bec
+	container_trim28 fn_1_196BEC s1=fn_800281F0
 t_196c20
 	container_trim32 fn_1_196C20 s1=fn_800281F0
 	container_trim32 fn_1_196C54 s1=fn_800281F0
@@ -9995,6 +10056,8 @@ t_1994fc
 	singleton_get fn_1_1994FC s1=lbl_1_bss_4AA28 s2=fn_1_1993B8 s3=fn_80057158
 	get_global fn_1_199550 s1=lbl_80242840
 	register_fields fn_1_199560 s1=fn_1_199620 s2=lbl_1_bss_4AA2C s3=fn_800561D8
+t_1995a0
+	create3_12 fn_1_1995A0 s3=lbl_80221670 s4=lbl_8021FC50 s5=lbl_1_data_25B34
 t_199620
 	register_metaobject fn_1_199620 s1=fn_1_199648 s2=fn_80057158
 t_19978c
@@ -10231,6 +10294,8 @@ t_1a0d28
 	empty fn_1_1A0D28
 t_1a0f14
 	float_sinit_pad448 fn_1_1A0F14
+t_1a17d8
+	memcmp_10 fn_1_1A17D8 s1=memcmp
 t_1a1bf0
 	release_holder fn_1_1A1BF0 s1=fn_800590E4 s2=fn_80006E00
 t_1a1d1c
@@ -10538,6 +10603,8 @@ t_1b9d24
 	memcmp_eq_len8_arg0 fn_1_1B9D24 s1=memcmp
 t_1b9d5c
 	float_sinit_pad688 fn_1_1B9D5C
+t_1ba00c
+	memcmp_10 fn_1_1BA00C s1=memcmp
 t_1ba18c
 	float_sinit_pad92 fn_1_1BA18C
 t_1bb014
@@ -10556,10 +10623,14 @@ t_1bc3a8
 	empty fn_1_1BC3A8
 t_1bc588
 	return_zero fn_1_1BC588
+t_1bc590
+	fwd_24 fn_1_1BC590 s1=fn_1_1C4D7C
 t_1bf900
 	empty fn_1_1BF900
 t_1bf904
 	forward_call fn_1_1BF904 s1=fn_8014DC48
+t_1bfea8
+	fwd_3c fn_1_1BFEA8 s1=fn_1_1C0380
 t_1c35d4
 	forward_call fn_1_1C35D4 s1=fn_80058A3C
 t_1c4d6c
@@ -10630,12 +10701,23 @@ t_1c8554
 	memcmp_eq_len20_unused fn_1_1C8554 s1=memcmp
 t_1c9600
 	release_global_after fn_1_1C9600 s1=lbl_1_bss_4F7C8 s2=fn_800590E4
+t_1cab88
+	fwd_38 fn_1_1CAB88 s1=fn_1_1CC0B0
+	fwd_3c fn_1_1CABAC s1=fn_1_1CCB74
 t_1cd31c
 	float_sinit_pad688 fn_1_1CD31C
 t_1cd3d4
 	forward_call fn_1_1CD3D4 s1=fn_1_1CE3E8
+t_1cd3f4
+	call_arg0 fn_1_1CD3F4 s1=fn_80151E38
+t_1cd6f8
+	call_arg0 fn_1_1CD6F8 s1=fn_80151E38
 t_1cd95c
 	empty fn_1_1CD95C
+t_1cd96c
+	call_arg0 fn_1_1CD96C s1=fn_80151E38
+t_1cda90
+	call_arg0 fn_1_1CDA90 s1=fn_80151E38
 t_1cdab4
 	empty fn_1_1CDAB4
 t_1cdab8
@@ -10880,6 +10962,9 @@ t_1e47ec
 	empty fn_1_1E47EC
 t_1e47f0
 	float_sinit_pad884 fn_1_1E47F0
+t_1e5264
+	call_u8 fn_1_1E5264 s1=fn_80140ED4
+	call_u8 fn_1_1E5288 s1=fn_80140EA8
 t_1e543c
 	get_global fn_1_1E543C s1=lbl_1_bss_557EC
 t_1e544c
@@ -11195,6 +11280,8 @@ t_1fa660
 	get_global fn_1_1FA680 s1=lbl_1_bss_59E44
 t_1fa690
 	return_zero fn_1_1FA690
+t_1fa698
+	calls_two_void fn_1_1FA698 s1=fn_1_1FAB0C s2=fn_1_1FA794
 t_1fa6bc
 	register_fields fn_1_1FA6BC s1=fn_1_1FA794 s2=lbl_1_bss_5A580 s3=fn_800561D8
 t_1fa6fc
@@ -11354,6 +11441,8 @@ t_209348
 	return_zero fn_1_209348
 t_2093f0
 	release_ref_counted fn_1_2093F0 s1=fn_80100948 s2=lbl_1_bss_5C230 s3=fn_1_2093B4 s4=fn_801361BC s5=fn_800590E4
+t_209458
+	calls_two_void fn_1_209458 s1=fn_1_209C50 s2=fn_1_2096AC
 t_2096ac
 	register_metaobject fn_1_2096AC s1=vvTextInfo_getMetaObject s2=fn_80057158
 t_209828
@@ -11437,6 +11526,8 @@ t_20d328
 	get_global fn_1_20D328 s1=lbl_1_bss_5CA08
 t_20d718
 	get_global fn_1_20D718 s1=lbl_1_bss_5CA18
+t_20d728
+	calls_two_void fn_1_20D728 s1=fn_1_20D888 s2=fn_1_20DD48
 t_20d828
 	vptr0_base_dtor_then_free fn_1_20D828 s1=lbl_1_data_2EF64 s2=fn_1_1F72B8 s3=__dl__8igObjectFPv
 t_20d888
@@ -11599,6 +11690,8 @@ t_2131fc
 	fwd_801361bc fn_1_2131FC s1=fn_8005BAB8
 t_213b50
 	clear_bss_ptr fn_1_213B50 s1=lbl_1_bss_5D550 s2=fn_80058A3C
+t_213b88
+	fwd_24 fn_1_213B88 s1=fn_8005BE88
 t_213bac
 	get_global fn_1_213BAC s1=lbl_1_bss_5D4A4
 t_213c84
@@ -11623,6 +11716,8 @@ t_215618
 	forward_call fn_1_215618 s1=fn_1_213410
 t_215688
 	leaf_801a9134 fn_1_215688 s1=lbl_1_data_308A8 s2=lbl_1_data_308AC
+t_216b60
+	subobject_call_40c8 fn_1_216B60 s1=OSInitMutex
 t_216b84
 	empty fn_1_216B84
 t_216ddc
@@ -11630,6 +11725,8 @@ t_216ddc
 	forward_call fn_1_216DEC s1=fn_8004B0E8
 	forward_call fn_1_216E0C s1=fn_8004B2E0
 	forward_call fn_1_216E2C s1=fn_1_213C78
+t_216fa4
+	subobject_call_a4 fn_1_216FA4 s1=fn_801948CC
 t_216fc8
 	get_global fn_1_216FC8 s1=lbl_1_bss_5D520
 t_2180b8
@@ -12011,6 +12108,8 @@ t_22e278
 	singleton_get fn_1_22E278 s1=lbl_1_bss_60B04 s2=fn_1_22E12C s3=fn_80057158
 t_22e344
 	register_fields fn_1_22E344 s1=fn_1_22E404 s2=lbl_1_bss_60B0C s3=fn_800561D8
+t_22e384
+	create3_12 fn_1_22E384 s3=lbl_801FEB08 s4=lbl_1_data_2A2D0 s5=lbl_1_data_33B20
 t_22e404
 	register_metaobject fn_1_22E404 s1=vvOcclusionGamecubeBeginAttr_getMetaObject s2=fn_80057158
 t_22e570
@@ -12072,6 +12171,8 @@ t_230068
 	empty fn_1_230068
 t_230858
 	get_global fn_1_230858 s1=lbl_1_bss_60E48
+t_230b7c
+	obj_setup_flag3 fn_1_230B7C s1=lbl_1_data_33DCC s2=fn_1_237544 s3=fn_1_236F64
 t_2321f8
 	release_owner fn_1_2321F8 s1=fn_1_232258 s2=fn_1_236D24 s3=fn_80006E00
 t_232290
@@ -12128,10 +12229,16 @@ t_238498
 	dtor_derived_free_size0 fn_1_238498 s1=lbl_1_data_34160 s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_2388b0
 	const_m1 fn_1_2388B0
+t_2388b8
+	set_labels_then_call_0 fn_1_2388B8 s1=lbl_1_data_34114 s2=lbl_1_data_34160 s3=lbl_1_data_3CF0 s4=fn_1_236F64
+t_238af4
+	set_labels_then_call_3 fn_1_238AF4 s1=lbl_1_data_34144 s2=lbl_1_data_340F8 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_238bcc
 	return_zero fn_1_238BCC
 t_238bd4
 	empty fn_1_238BD4
+t_238bd8
+	set_labels_then_call_3 fn_1_238BD8 s1=lbl_1_data_34178 s2=lbl_1_data_340F8 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_238c4c
 	return_zero fn_1_238C4C
 	return_zero fn_1_238C54
@@ -12162,6 +12269,8 @@ t_23a1c0
 	leaf_800cf1b4 fn_1_23A1C0
 t_23a420
 	release_owner fn_1_23A420 s1=fn_1_23A480 s2=fn_1_236D24 s3=fn_80006E00
+t_23a4f4
+	set_labels_then_call_10 fn_1_23A4F4 s1=lbl_1_data_34258 s2=lbl_1_data_3CFC s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_23a568
 	float_sinit fn_1_23A568
 t_23ac08
@@ -12243,6 +12352,8 @@ t_23e708
 	empty fn_1_23E708
 t_23e9ec
 	destruct_free_vtable4_12 fn_1_23E9EC
+t_23edf0
+	calls_two_void fn_1_23EDF0 s1=fn_801E2B18 s2=fn_801A55B4
 t_23f1b8
 	return_zero fn_1_23F1B8
 	return_zero fn_1_23F1C0
@@ -12773,6 +12884,8 @@ t_268f4c
 	null_chain_member_free_then_call fn_1_268F4C s1=fn_1_236D24 s2=fn_1_236F64
 t_269028
 	null_chain_member_free_then_call fn_1_269028 s1=fn_1_236D24 s2=fn_1_236F64
+t_26a2f4
+	set_labels_then_call_10 fn_1_26A2F4 s1=lbl_1_data_36244 s2=lbl_1_data_3CFC s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_26ca54
 	release_pair fn_1_26CA54 s1=fn_1_2759A4 s2=fn_1_236F64
 t_26d2ec
@@ -12900,6 +13013,8 @@ t_297018
 	float_sinit fn_1_297018
 t_297048
 	float_sinit fn_1_297048
+t_297078
+	dtor_derived_free_size16 fn_1_297078 s1=lbl_1_data_36D7C s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_2970dc
 	float_sinit fn_1_2970DC
 t_2971f4
@@ -12932,6 +13047,8 @@ t_29a764
 	float_sinit fn_1_29A764
 t_29a7a0
 	empty fn_1_29A7A0
+t_29a7a4
+	set_labels_then_call_0 fn_1_29A7A4 s1=lbl_1_data_370E0 s2=lbl_1_data_37108 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 t_29a818
 	dtor_derived_free_size0 fn_1_29A818 s1=lbl_1_data_37108 s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_29a87c
