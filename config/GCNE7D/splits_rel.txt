@@ -12967,7 +12967,7 @@ auto/tu_2407d4.cpp:
 rel/rel_240904.cpp:
 	.text       start:0x00240904 end:0x00240978
 
-auto/tu_240978.cpp:
+rel/rel_240978.cpp:
 	.text       start:0x00240978 end:0x002409DC
 
 rel/twins/t_2409dc.cpp:
