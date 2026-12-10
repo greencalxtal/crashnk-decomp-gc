@@ -101,6 +101,17 @@ struct TwinOwnedAction13 : TwinOwned {
     virtual void destruct(short flags);     // vtable +0x3C
 };
 
+// script-event object of the evt_* units: doEvent is vtable slot 7
+// (offset +0x1C) because CodeWarrior prepends two destructor slots
+struct TwinEvtObject {
+    virtual s32 v0();
+    virtual s32 v1();
+    virtual s32 v2();
+    virtual s32 v3();
+    virtual s32 v4();
+    virtual s32 doEvent(s32 state);   // vtable +0x1C
+};
+
 struct TwinHolder30 {
     u8 pad0[0x30];
     void* member;               // 0x30
