@@ -146,16 +146,16 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 296 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 264 |
-| `fn_1_4030` ("initIGMemPools" stage) | 281 | 16 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 305 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 274 |
+| `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
-The `fn_1_4030` path in call order (REL `fn_1_*`, DOL `fn_800*`, then
-SDK/runtime), from the host-dev stub list of the tenth-pass port build:
-`fn_1_178AF4`, `fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`,
-`fn_80006E00`, `fn_1_1792EC`, `fn_8003D81C`, `fn_1_23D1F4`, `fn_80195358`,
-`fn_80046208`, `fn_8004B2E0`, `fn_8004E358`, `fn_8004E494`, `__ieee754_pow`,
-`fn_80010360`, `fn_8004E544`.
+The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
+the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
+reconstructed in `src/rel/rel_139724.cpp` together with `fn_1_139A64`). The
+counts above are the host-dev stub list of the eleventh-pass build; they
+depend on which units the architecture compiles, so the `fn_1_8`/`fn_1_760`
+numbers move as units are added.
 
 ## Engine core bring-up
 
@@ -378,3 +378,16 @@ New SDK/runtime replacements in `port/src/gc_replacements.c` (5 fewer stubs):
 the Dolphin arena (`OSGetArenaHi`/`OSGetArenaLo`/`OSSetArenaLo`) over one host
 allocation, `DCInvalidateRange` as a no-op, and `__cvt_dbl_usll` (the only
 linked caller passes a float, so the port takes float, not double).
+
+## Verified here (2026-12-10, eleventh pass): fn_1_4030 path closed
+
+- The whole 0x139724 TU is decompiled (`src/rel/rel_139724.cpp`, one
+  equivalent unit): `fn_1_139724` (strings), `fn_1_139844` (integers),
+  `fn_1_139A64` (recursive decimal normalisation), `fn_1_139E64` (floats) and
+  `fn_1_13A2BC` (bounded putc, matched). The formatter's algorithm was
+  reproduced from the asm, including its quirks (zero pad applied before left
+  justification, half-away-from-zero rounding, no exponent for `%e`/`%g`).
+- `python3 port/tools/boot_stubs.py --stubs build/port-dev/stubs.txt
+  --root fn_1_4030`: 281 functions reached, **0 still stubs**. The other
+  roots: `fn_1_8` 305 still stubs (from 318), `fn_1_760` 274 (from 286).
+- `cmake --build build/port-dev` rebuilds and links; no console was touched.
