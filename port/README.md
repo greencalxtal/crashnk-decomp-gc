@@ -133,7 +133,7 @@ change).
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_8001CE00` (DOL `0x8001CE00`, not decompiled); `--survey` then reaches `fn_80058F80` (the 0x80050000..0x80064000 worker's range). The retail MSL heap is the host libc, so the 0x39C-byte context is allocated and installed |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_80006E4C` (the singleton allocator). `fn_8001CE00` (the context initialiser) is now an equivalent unit, the retail MSL heap is the host libc, and the 0x39C-byte context is allocated and installed |
 | 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80058F80` (owned by the DOL 0x80050000..0x80064000 worker); the `.data` string `lbl_801FA1C8` that blocked it before is loaded now |
 | 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | same `fn_80058F80` blocker |
 | 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by a fatal signal at null: the singleton `lbl_802334F8` that `fn_8004E1C0` (now matched) calls is not initialised yet; behind it wait the rest of the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
@@ -230,3 +230,15 @@ engine-context stage before the meta registry ones.
   compile of a sample `((uint32_t)(uintptr_t)(tgt + 0x20))` emits
   `R_386_32 tgt` with addend 0x20. A full `-m32` link still needs the
   multilib headers this machine lacks.
+
+## Verified here (2026-12-10, sixth pass)
+
+- `fn_8001CE00` (the engine context initialiser that fills `lbl_80233850`,
+  `lbl_802334F8` and the other singleton slots) is an equivalent unit now
+  (95.6 % fuzzy, 8 bytes longer; row in `docs/EQUIVALENT.md`).
+- `lbl_80233850` is already provided by the `.bss` mechanism, not a guarded
+  data stub: `nm crashnk_port` shows it as `B` (`char port_bss_540[4]
+  __asm__("lbl_80233850")` in `.bss.portbss`). It reads null because the meta
+  registration that writes it has not run yet, not because it is missing.
+- `--survey`: stage 3 now runs the equivalent `fn_8001CE00` and blocks at
+  `fn_80006E4C` (the 0x140-byte singleton allocator); stages 4-7 unchanged.
