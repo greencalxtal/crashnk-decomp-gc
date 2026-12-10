@@ -408,3 +408,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800687C8.cpp` | `fn_800687C8` | 376 | 61.7 | factory: allocate 0x2C, construct, read context +0x390, release the +0x14/+0x10/+0x0C/+0x08 objects, delete; retail's repeated vtable stores are implicit here |
 | `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 58.9 | factory: allocate 0x40, run fn_8006A00C, read context +0x390, release the +0x0C string, delete; the dead vtable stores are elided |
 | `ig/igA_80086A64.cpp` | `fn_80086A64` | 156 | 73.2 | register one engine class and its field tables; same calls and arguments, GC/2.7 rematerialises the data-table base instead of holding it in r30 and colours the field index/meta differently |
+| `ig/igA_8008E698.cpp` | `fn_8008E698` | 216 | 99.8 | lazily create the +0x0C object and forward four arguments to vtable slot 0x54; one word differs (the vtable load uses an extra register) |
+| `ig/igA_8008E698.cpp` | `fn_8008E770` | 328 | 93.3 | reset the +0x30 object for one context id, size it from the +0x20 source and loop the per-item callback; same calls and arguments, register allocation differs |
+| `ig/igA_8008E698.cpp` | `fn_8008E8B8` | 320 | 77.9 | feed the +0x0C/+0x10/+0x14/+0x18/+0x1C/+0x30 members to the 0x800B3xxx draw helpers, with the mode-dependent 0x60 vtable call; same branches and arguments, register colours differ |
+| `ig/igA_8008E698.cpp` | `fn_8008E9F8` | 272 | 85.7 | set mode/count/stride, create the +0x30 object for modes 2/4/5 and resize it through vtable 0x50 when the count grows; same calls and arguments |
