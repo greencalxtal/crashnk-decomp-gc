@@ -656,3 +656,24 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_c9588.cpp` | `fn_1_C9588` | 172 | 87.5 | same shape with 0x32, lbl_1_data_11A38 and lbl_1_rodata_154A0; the same `lfs @l` folding difference (0xA8 vs 0xAC) |
 | `rel/rel_ca198.cpp` | `fn_1_CA198` | 172 | 87.5 | same shape with 0x2C, lbl_1_data_11AB8 and lbl_1_rodata_154A8; the same `lfs @l` folding difference (0xA8 vs 0xAC) |
 | `rel/rel_c82ec.cpp` | `fn_1_C82EC` | 172 | 90.7 | compares +0x40 against the +0x54 singleton limit, refreshes the inner object and scales it by the ratio, then the base update fn_1_C325C; same calls, arguments and stores, register allocation and schedule differ |
+| `rel/rel_c5d48.cpp` | `fn_1_C5D48` | 176 | 87.8 | lazy id lookup: same +0x40 read, fn_1_E82DC(pool, id, -1), inner 0xEC floats and 6C160 call; GC/2.7 reloads and colours the inner pointer differently |
+| `rel/rel_dbdf0.cpp` | `fn_1_DBDF0` | 180 | 77.8 | CFD30 constructor with 0x1D/1, +0xD0 argument and +0x88 = argument ? 0x2BF20 : 0x7FFFFFFF; same calls and stores, schedule differs |
+| `rel/rel_c7714.cpp` | `fn_1_C7714` | 184 | 91.3 | guarded update: +0x44 byte, +0x40 below the +0x14 singleton limit, inner refresh and 6C5CC ratio; same calls, one extra word in the frame |
+| `rel/rel_c93c0.cpp` | `fn_1_C93C0` | 128 | 95.8 | bit-stream read into the +0x40 byte; same cursor test, shift, mask and subic/subfe predicate, register allocation differs (fn_1_C9440 matches) |
+| `rel/rel_d2dc4.cpp` | `fn_1_D2E04` | 128 | 95.8 | bit-stream read into the +0x90 byte; same cursor test, shift, mask and subic/subfe predicate, register allocation differs (fn_1_D2DC4 matches) |
+| `rel/rel_d3644.cpp` | `fn_1_D3644` | 128 | 95.8 | bit-stream read into the +0x90 byte; same cursor test, shift, mask and subic/subfe predicate, register allocation differs (fn_1_D36C4 matches) |
+| `rel/rel_d3990.cpp` | `fn_1_D3990` | 196 | 77.5 | CFD30 constructor with 0x29/6 plus +0xD0/+0xD1, three 0xE0 floats and 0x5DC/0x2BF20; same calls and stores, GC/2.7 emits the rodata float three times where retail loads it once (0xD0 vs 0xC4) |
+| `rel/rel_c68a0.cpp` | `fn_1_C68A0` | 204 | 78.1 | lazy inner object by the +0x40 kind (descriptors at data_11858 + 0/8/0x10) then the base update; same switch and calls, register allocation differs |
+| `rel/rel_ca500.cpp` | `fn_1_CA558` | 120 | 98.8 | base constructor through fn_1_C3974 with 0x2D and the singleton +0x30 float, then +0x74/+0x7C from +0x38/+0x3C; one word differs (fn_1_CA500 matches) |
+| `rel/rel_c8c78.cpp` | `fn_1_C8C78` | 248 | 84.0 | id-change update: zero path refreshes with lbl_1_rodata_15498 and 6C160(3), nonzero path looks up fn_1_E82DC and copies its floats with 6C160(0); same calls, 8 bytes shorter |
+| `rel/rel_bd5e8.cpp` | `fn_1_BD5E8` | 172 | 75.1 | bit write gated by the (-x)&~x >> 31 predicate, kept exactly as retail computes it; same cursor test and set/clear stores, scheduling differs (fn_1_BD694 99.5) |
+| `rel/rel_dc44c.cpp` | `fn_1_DC44C` | 80 | 99.2 | vtable +0x34 call with 0 and the +0xD0 clear when the id matches; one register differs |
+| `rel/rel_dc44c.cpp` | `fn_1_DC49C` | 124 | 99.8 | four-step destructor chain at +4 and fn_80006E00 for a positive short argument; one word differs |
+| `rel/rel_dc44c.cpp` | `fn_1_DC518` | 60 | 98.3 | forwards +0x1C to vtable +0x30 of the second object and returns 1; one word differs |
+| `rel/rel_dfdd8.cpp` | `fn_1_DFDD8` | 272 | 64.4 | spawn path: virtual +0x30 check, +0x34 reset, +0x7C guard, vtable +0x1C allocation, vtable chain stores, fn_1_1698D0, counter bump and fn_1_27E48; same calls and arguments, the saved-register set differs (0x114 vs 0x110) |
+| `rel/rel_bec00.cpp` | `fn_1_BEC00` | 200 | 96.0 | two bit-stream reads into +0x70/+0x71; same cursor test, shift and predicate, the local helper is a call rather than inlined (0x118 vs 0x110) |
+| `rel/rel_bec00.cpp` | `fn_1_BECC8` | 72 | 88.6 | copies +0xB4/+0xB5 into +0x70/+0x71 after fn_1_B734C; one register differs |
+| `rel/rel_c9694.cpp` | `fn_1_C9694` | 284 | 70.5 | id-change update: +0x50 store, fn_1_1031B8 with the 154A0/154A4 floats, then the 0xF8/0xEC refresh with 6C160(3 or 0); same calls and arguments, GC/2.7 colours the inner pointer differently |
+| `rel/rel_df67c.cpp` | `fn_1_DF67C` | 180 | 74.6 | walks the +0xD4 slots and calls fn_1_A3778 with {1, source+0x78, self}, then vtable +0x34 with +0xE4; same calls and arguments, loop register allocation differs (fn_1_DF730 99.6) |
+| `rel/rel_df97c.cpp` | `fn_1_DF97C` | 300 | 81.6 | lazy allocation by kind from data_124D0 +4/+0x18/+0x2C, else the 0x114 float paths and fn_1_CFA64; same switch and calls, 0x140 vs 0x12C |
+| `rel/rel_bb3a0.cpp` | `fn_1_BB3A0` | 296 | 52.1 | writes the 0xA halfword through fn_1_AA38 and two bits (the +0xB8 byte and the (-x)&~x >> 31 predicate of +0xBC); same sequence, GC/2.7 schedules the two bit writes tighter (0x10C vs 0x128) |
