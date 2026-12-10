@@ -163,7 +163,10 @@ workers commit templates, the coordinator runs `tools/find_twins.py --apply`;
       Dolphin over boot -> menus -> race -> results. Classify every function
       as hot (runs every frame), cold (runs, rarely) or never run, and sum the
       bytes per subsystem in `docs/SUBSYSTEMS.md`.
-   2. **`ppc2c` probe without DWARF**: translate one cold unit with the
+   2. **`ppc2c` probe without DWARF** (done 2026-12-10, `docs/PPC2C_PROBE.md`:
+      `ppc2c` translates 96.8 % of the functions without C, but only the 41.1 %
+      of bytes that use 32-bit and float accesses can be expected to work on
+      little endian): translate one cold unit with the
       `crashwoc-vita` tool and measure what it costs here. There `ppc2c` keeps
       native memory and takes the data byte swaps and native call types from
       DWARF; CNK has no DWARF, so the types must come from our headers, and
