@@ -146,19 +146,16 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 297 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 259 |
-| `fn_1_4030` ("initIGMemPools" stage) | 281 | 29 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 296 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 264 |
+| `fn_1_4030` ("initIGMemPools" stage) | 281 | 16 |
 
 The `fn_1_4030` path in call order (REL `fn_1_*`, DOL `fn_800*`, then
-SDK/runtime), from the stub list of the ninth-pass port build; `fn_1_178AA4`
-and `fn_1_1795A0` are matched since then: `fn_1_178AA4`,
-`fn_1_178AF4`, `fn_1_17927C`, `fn_1_17929C`, `fn_1_1795A0`, `fn_1_179630`,
-`fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`, `fn_1_440C`, `fn_1_485C`,
-`fn_1_4A48`, `fn_1_4B58`, `fn_80006E00`, `fn_8003D81C`, `fn_80195358`,
-`fn_800561D8`, `fn_80046208`, `fn_8004B2E0`, `fn_8004E358`, `fn_8004E494`,
-`__cvt_dbl_usll`, `__ieee754_pow`, `DCInvalidateRange`, `OSGetArenaHi`,
-`OSGetArenaLo`, `OSSetArenaLo`, `fn_80010360`, `fn_8004E544`.
+SDK/runtime), from the host-dev stub list of the tenth-pass port build:
+`fn_1_178AF4`, `fn_1_1796B4`, `fn_1_179780`, `fn_1_179CDC`,
+`fn_80006E00`, `fn_1_1792EC`, `fn_8003D81C`, `fn_1_23D1F4`, `fn_80195358`,
+`fn_80046208`, `fn_8004B2E0`, `fn_8004E358`, `fn_8004E494`, `__ieee754_pow`,
+`fn_80010360`, `fn_8004E544`.
 
 ## Engine core bring-up
 
@@ -355,3 +352,29 @@ no deploy, no console:
 - Still stubbed in the linked ELF: 1728 functions (trap), 65 data objects and
   1108 `.bss` objects (zero-filled). The trap runtime and the stubs are what
   the next passes replace with decompiled units and the SCE platform layer.
+
+## Verified here (2026-12-10, tenth pass): where each stage faults
+
+The signal handler now prints the faulting instruction pointer (and, on
+x86-64, the general registers), so a blocked stage can be symbolized with
+`addr2line -e build/port-dev/crashnk_port -f -C <pc>` without a debugger.
+`--survey` of the host-dev build, 2 of 7 stages passing:
+
+| Stage | PC | Cause |
+|---|---|---|
+| 3 engine-context | `fn_8001CE00` (`igMeta_8001CE00.cpp:158`) | `lbl_802334F8->v7()`: the vtable slot read at +0x38 is zero. The loaded `.data` keeps mwcc's 4-byte pointer layout while the 64-bit host ABI reads 8-byte slots. |
+| 4 meta-registry | `fn_80058F80` (`igA_58f80.cpp:12`) | a crash inside that DOL function (0x80050000..0x80064000, another worker's range), not a stub. |
+| 5 pool-meta | `fn_80058F80` | same call as stage 4. |
+| 6 memory-subsystem | `(nil)` | a call through a zero vtable slot: `fn_8004E1C0` calls `v7` on `lbl_802334F8`, the same vtable problem as stage 3. |
+| 7 initIGMemPools | `fn_1_40A8` (`rel_40a8.cpp:94`) | `lbl_1_bss_730->field54`: `lbl_1_bss_730` is null because only `fn_1_8` creates the boot manager, after `fn_1_208` creates its allocator. The reported address is 0x58, not 0x54, because the 64-bit host realigns the member after the 0x54-byte pad. |
+
+So the five blocked stages have two causes: the 64-bit host cannot follow
+mwcc's 4-byte pointers and vtables (stages 3 and 6, and stage 7 through them),
+and one function of another worker's range crashes (stages 4-5). Neither is
+fixable without an ILP32 host toolchain; on a 32-bit build the vtable slots
+line up.
+
+New SDK/runtime replacements in `port/src/gc_replacements.c` (5 fewer stubs):
+the Dolphin arena (`OSGetArenaHi`/`OSGetArenaLo`/`OSSetArenaLo`) over one host
+allocation, `DCInvalidateRange` as a no-op, and `__cvt_dbl_usll` (the only
+linked caller passes a float, so the port takes float, not double).

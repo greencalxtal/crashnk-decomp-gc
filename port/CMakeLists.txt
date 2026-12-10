@@ -94,7 +94,7 @@ target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 set_target_properties(port_game PROPERTIES LINKER_LANGUAGE CXX POSITION_INDEPENDENT_CODE OFF)
 
 # --- port runtime and main ----------------------------------------------------------
-add_library(port_rt OBJECT src/port_runtime.c)
+add_library(port_rt OBJECT src/port_runtime.c src/gc_replacements.c)
 target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-aliasing -include "${PORT_PRELUDE}")
 target_include_directories(port_rt PRIVATE include)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})

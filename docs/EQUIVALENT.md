@@ -398,3 +398,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
 | `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
 | `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |
+| `rel/rel_179630.cpp` | `fn_1_179630` | 132 | 87.9 | same 33 words except the vtable call: retail loads the vtable into r3 and the object into r4, GC/2.7 swaps them (callee in r4); the slot is a two-level table (retail `lwz r12,0(r3); lwz r12,0x2C(r12)`), which is reproduced exactly (N1-BOOT) |
