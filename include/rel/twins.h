@@ -226,4 +226,19 @@ struct TwinRegisterPool {
     s32 count;     // 0x94
 };
 
+// item searched by find_first_vcall_c.tpl: the virtual method called sits at
+// vtable +0xC
+struct TwinFindEntry {
+    virtual void v0();
+    virtual void* find(void* a, void* b);  // vtable +0xC
+};
+
+// container searched by find_first_vcall_c.tpl: item array at +0x10, count
+// at +0xC
+struct TwinFindContainer {
+    char pad[0xC];
+    s32 count;               // 0x0C
+    TwinFindEntry** items;   // 0x10
+};
+
 #endif

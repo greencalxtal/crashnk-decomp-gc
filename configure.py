@@ -413,6 +413,27 @@ config.shift_jis = False
 #           Object(NonMatching, "runtime/__start.c"),
 #       ],
 #   },
+# Some REL TUs were compiled with `~~opt speed` (-O4,p): retail inlines the
+# r28-r31 saves instead of calling _savegpr (fn_1_23FD1C in tu_23fd1c has the
+# inline stw/lwz prologue). Everything else is the rel lib flag set.
+cflags_rel_speed = [
+    "-O4,p",
+    "-inline", "auto",
+    "-fp", "hardware",
+    "-Cpp_exceptions", "off",
+    "-RTTI", "off",
+    "-fp_contract", "on",
+    "-str", "reuse",
+    "-enum", "int",
+    "-proc", "gekko",
+    "-nodefaults",
+    "-align", "powerpc",
+    "-sdata", "0",
+    "-sdata2", "0",
+    "-lang", "c++",
+    "-Iinclude",
+]
+
 config.libs = [
     {
         "lib": "runtime",
@@ -1690,6 +1711,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "rel/rel_c50fc.cpp"),
             Object(Matching, "rel/rel_1c5148.cpp"),
             Object(Matching, "rel/rel_1c3838.cpp"),
+            Object(Matching, "rel/rel_23fd1c.cpp", cflags=cflags_rel_speed),
             Object(Matching, "rel/rel_12b4c.cpp"),
             Object(Matching, "rel/rel_7f828.cpp"),
             Object(Matching, "rel/rel_240978.cpp"),
