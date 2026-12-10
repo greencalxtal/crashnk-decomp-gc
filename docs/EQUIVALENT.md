@@ -403,3 +403,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80066AD0.cpp` | `fn_80066AD0` | 188 | 69.8 | factory: allocate 0x34, construct, read the context slot at +0x390, release the +0x0C string and delete; the vtable stores of the dying object are elided |
 | `ig/igA_80067B28.cpp` | `fn_80067B28` | 68 | 74.3 | forward (a, b, c, used, 0, limit - used, d) to the draw helper; same arguments, register allocation differs |
 | `ig/igA_80067BE4.cpp` | `fn_80067BE4` | 200 | 91.8 | pool factory: allocate, install vtable, read context +0x390, release the +0x28 object, free; retail tests the member address before the release |
+| `ig/igA_80068680.cpp` | `fn_80068680` | 304 | 44.7 | stream seek: store past-limit positions directly, else flush both cursors and move; same virtual slots (0x78/0x64/0x70) and arguments, register allocation and stack-slot reuse differ |
+| `ig/igA_800687C8.cpp` | `fn_800687C8` | 376 | 61.7 | factory: allocate 0x2C, construct, read context +0x390, release the +0x14/+0x10/+0x0C/+0x08 objects, delete; retail's repeated vtable stores are implicit here |
+| `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 58.9 | factory: allocate 0x40, run fn_8006A00C, read context +0x390, release the +0x0C string, delete; the dead vtable stores are elided |
