@@ -445,6 +445,8 @@ class Template:
     """Directives are `//@ key: value` lines:
 
     reference  the solved function the template comes from
+    cflags     compiler flag set for the twin units of this template (a name
+               configure.py maps to one of its cflags_* lists, e.g. `speed`)
     pool       the function is the static initializer of the unit, and symbol
                $sN is the base of its .bss pool of `pad` + 12 bytes
     pool_global  name of the variant to use when other functions read the pool
@@ -456,6 +458,7 @@ class Template:
         self.meta = dict(re.findall(r"^//@ (\w+):\s*(.*?)\s*$", text, re.M))
         self.body = re.sub(r"^//@.*\n", "", text, flags=re.M)
         self.reference = self.meta.get("reference")
+        self.cflags = self.meta.get("cflags")
         self.used = {int(n) for n in re.findall(r"\$\{?s(\d+)", self.body)}
         self.pool = None
         if "pool" in self.meta:
@@ -503,6 +506,23 @@ def write_manifest(units):
             values = [f"{k}={v}" for k, v in args.items()]
             lines.append("\t" + " ".join([template, name, *values]))
     MANIFEST.write_text("\n".join(lines) + "\n")
+
+
+def unit_cflags():
+    """{source name: cflags key} of the manifest units, from their templates.
+
+    configure.py maps the key to one of its cflags_* lists (for example
+    `speed` -> cflags_rel_speed). runs() keeps a unit's functions on one flag
+    set, so a unit never mixes keys."""
+    known = templates()
+    out = {}
+    for stem, entries in read_manifest().items():
+        keys = {known[t].cflags for t, _, _ in entries if known[t].cflags}
+        if len(keys) > 1:
+            sys.exit(f"{stem}: templates disagree on cflags: {sorted(keys)}")
+        if keys:
+            out[f"{stem}.cpp"] = keys.pop()
+    return out
 
 
 def write_sources(out=SOURCES):
@@ -822,6 +842,7 @@ def runs(candidates):
     for c in sorted(candidates, key=lambda c: c.function.address):
         last = out[-1][-1] if out else None
         if (last and not last.template.pool
+                and last.template.cflags == c.template.cflags
                 and last.function.section == c.function.section
                 and last.function.address + last.function.size == c.function.address):
             out[-1].append(c)
