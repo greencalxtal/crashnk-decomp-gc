@@ -7068,14 +7068,20 @@ auto/tu_178a08.cpp:
 	.text       start:0x00178A08 end:0x00178AA4
 	.ctors      start:0x0000059C end:0x000005A0
 
-auto/tu_178aa4.cpp:
+rel/rel_178aa4.cpp:
 	.text       start:0x00178AA4 end:0x00178AB8
 
 rel/twins/t_178ab8.cpp:
 	.text       start:0x00178AB8 end:0x00178AF4
 
 auto/tu_178af4.cpp:
-	.text       start:0x00178AF4 end:0x0017A62C
+	.text       start:0x00178AF4 end:0x001795A0
+
+rel/rel_1795a0.cpp:
+	.text       start:0x001795A0 end:0x001795AC
+
+auto/tu_1795ac.cpp:
+	.text       start:0x001795AC end:0x0017A62C
 
 rel/twins/t_17a62c.cpp:
 	.text       start:0x0017A62C end:0x0017A654
