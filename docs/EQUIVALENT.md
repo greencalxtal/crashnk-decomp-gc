@@ -752,3 +752,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 5.7 | tracked-projectile ctor/update/dtor: same calls, offsets and sound-event ids, the base ctor call omits retail's dead r6/r7 setup so every later word shifts |
 | `rel/rel_c8558.cpp` | `fn_1_C8558` | 336 | 6.0 | 3-bit stream writer: same buffer/cursor offsets, fit check and LSB-first bit extraction, the compiler keeps the loop tighter than retail's unrolled byte writes (0xE4 vs 0x150) |
 | `rel/rel_c9960.cpp` | `fn_1_C9960` | 336 | 6.0 | the same 3-bit writer at another address (identical retail code), same difference |
+| `rel/rel_c2bc0.cpp` | `fn_1_C2BC0`, `fn_1_C2CAC` | 408 | 9.8 | transform submit: same global +0x50 lookup, position delta and two stream submits; fn_1_C2CAC keeps only the four live output stores (its 4x4 matrix is dead in retail) |
+| `rel/rel_c2d88.cpp` | `fn_1_C2D88` | 352 | 1.1 | orientation ctor: same vtable, u16, float constant and cos/sin quaternion build from bss_68C50; intermediate base-vtable stores are dead and dropped |
+| `rel/rel_c2f58.cpp` | `fn_1_C2F58`, `fn_1_C30B8` | 420 | 0.0 | orientation update/copy: same calls, offsets and stream lengths, the dead matrix stores around fn_1_62AC0 are not reproduced |

@@ -4792,7 +4792,7 @@ auto/tu_0c28d8.cpp:
 rel/rel_c2bb8.cpp:
 	.text       start:0x000C2BB8 end:0x000C2BC0
 
-auto/tu_0c2bc0.cpp:
+rel/rel_c2bc0.cpp:
 	.text       start:0x000C2BC0 end:0x000C2D58
 
 rel/twins/t_0c2d58.cpp:
@@ -4800,7 +4800,7 @@ rel/twins/t_0c2d58.cpp:
 	.ctors      start:0x00000384 end:0x00000388
 	.bss        start:0x0002FBA8 end:0x0002FBC0
 
-auto/tu_0c2d88.cpp:
+rel/rel_c2d88.cpp:
 	.text       start:0x000C2D88 end:0x000C2EE8
 
 rel/twins/t_0c2ee8.cpp:
@@ -4809,7 +4809,7 @@ rel/twins/t_0c2ee8.cpp:
 rel/twins/t_0c2f54.cpp:
 	.text       start:0x000C2F54 end:0x000C2F58
 
-auto/tu_0c2f58.cpp:
+rel/rel_c2f58.cpp:
 	.text       start:0x000C2F58 end:0x000C30FC
 
 rel/twins/t_0c30fc.cpp:
