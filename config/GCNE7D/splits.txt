@@ -3256,6 +3256,9 @@ ig/igMeta_8006A7E4.cpp:
 ig/igMeta_8006A980.cpp:
 	.text       start:0x8006A980 end:0x8006A9A4
 
+ig/igA_8006A9A4.cpp:
+	.text       start:0x8006A9A4 end:0x8006AE68
+
 main/twins/t_8006ae68.cpp:
 	.text       start:0x8006AE68 end:0x8006AE88
 

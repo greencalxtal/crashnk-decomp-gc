@@ -368,3 +368,9 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80069550.cpp` | `fn_800695F8` | 144 | 77.6 | aligned size of the interned string; same guard, build and release |
 | `ig/igA_80069550.cpp` | `fn_80069688` | 604 | 52.4 | intern a counted string, copying it when no NUL is inside the count; same scan, endian hook and return size |
 | `ig/igA_80069550.cpp` | `fn_800698E4` | 192 | 68.4 | serialise a string as [aligned size][text]; same null case, endian hook and padding |
+| `ig/igA_8006A9A4.cpp` | `fn_8006A9A4` | 88 | 63.4 | pick one of four format strings and append it; same selection tree |
+| `ig/igA_8006A9A4.cpp` | `fn_8006A9FC` | 140 | 100.0 | varargs entry: standard va_start save area, then fn_8006AA88; byte-identical |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AA88` | 140 | 85.6 | vsprintf into 2 KB then append (clamped to 0x7FF); same clamp and calls |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AB14` | 164 | 84.4 | trim trailing path separators and append the prefix; same backward scan |
+| `ig/igA_8006A9A4.cpp` | `fn_8006ABB8` | 208 | 73.6 | format a substring through a temp buffer and append it; same range checks and temp release |
+| `ig/igA_8006A9A4.cpp` | `fn_8006AC88` | 480 | 78.4 | intern a path list then re-split the path on the separator; same loops, table and release |
