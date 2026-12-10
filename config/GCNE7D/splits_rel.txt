@@ -3640,8 +3640,11 @@ rel/twins/t_0c4d9c.cpp:
 rel/twins/t_0c4dcc.cpp:
 	.text       start:0x000C4DCC end:0x000C4E30
 
-auto/tu_0c4e30.cpp:
-	.text       start:0x000C4E30 end:0x000C4ED0
+rel/rel_c4e30.cpp:
+	.text       start:0x000C4E30 end:0x000C4E84
+
+auto/tu_0c4e84.cpp:
+	.text       start:0x000C4E84 end:0x000C4ED0
 
 rel/twins/t_0c4ed0.cpp:
 	.text       start:0x000C4ED0 end:0x000C4FA0

@@ -50,6 +50,13 @@ struct TwinOwnedAction1 : TwinOwned {
     virtual void destruct(short flags);     // vtable +0x0C
 };
 
+// the same with two more slots before the destructor (vtable +0x10)
+struct TwinOwnedAction2 : TwinOwned {
+    virtual void v0();                      // vtable +0x08
+    virtual void v1();                      // vtable +0x0C
+    virtual void destruct(short flags);     // vtable +0x10
+};
+
 struct TwinHolder30 {
     u8 pad0[0x30];
     void* member;               // 0x30
