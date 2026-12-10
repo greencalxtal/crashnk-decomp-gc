@@ -2264,8 +2264,11 @@ auto/tu_07dc84.cpp:
 	.text       start:0x0007DC84 end:0x0007EDF0
 	.ctors      start:0x000001E8 end:0x000001EC
 
-auto/tu_07edf0.cpp:
-	.text       start:0x0007EDF0 end:0x0007FF74
+rel/rel_7f828.cpp:
+	.text       start:0x0007F828 end:0x0007F84C
+
+auto/tu_07f84c.cpp:
+	.text       start:0x0007F84C end:0x0007FF74
 
 rel/twins/t_07ff74.cpp:
 	.text       start:0x0007FF74 end:0x00080004
