@@ -75,9 +75,9 @@ with their first error in `gen/report.txt`; they never stop the build. `src/` is
 never edited; when decompiled code needs a port-only change it goes in an
 `#ifdef PORT` guard.
 
-Today: 6273 units compile (5351 twin sources, 922 hand-written), 25 pending
-(libc declaration conflicts and two `sdk/msl/stdarg.h` includes, listed with
-their first error in `gen/report.txt`).
+Today on the 64-bit host-dev probe: 6504 units compile, 17 pending (libc
+declaration conflicts that only exist where `size_t` is 8 bytes; the real
+ILP32 targets are covered by the ARM sweep below).
 
 - **Shims** (`SHIMS` in `gen_port.py`, textual, applied to a copy in `gen/`):
   `extern "C" extern` -> `extern "C"` (mwcc accepts it, g++ does not; the 6
@@ -265,3 +265,32 @@ engine-context stage before the meta registry ones.
   the pointer words relocated the call reaches the stub of `fn_8004FC18`
   (v7); that function and the rest of the vtable are the next port work.
   Stages 4-7 are unchanged.
+
+## Verified here (2026-12-10, eighth pass): ARMv7 ILP32
+
+Compile only with the VitaSDK toolchain in `/home/gubabe/vitasdk`
+(`arm-vita-eabi-g++` 15.2.0), no link, no deploy, no console:
+
+```sh
+V=/home/gubabe/vitasdk/bin
+python3 port/tools/gen_port.py --out build/port-vita \
+    --cxx $V/arm-vita-eabi-g++ --cc $V/arm-vita-eabi-gcc \
+    --arch-flags="-march=armv7-a -mfpu=neon -mfloat-abi=hard" --no-x86-sse
+```
+
+- 6514 of 6521 candidate units compile (5486 twin sources, 1028
+  hand-written), 89 shimmed. The 7 pending are no-arg forward-call twin
+  thunks: they declare a libc function with no prototype (`extern "C" void
+  memcpy();`) and call it with no arguments, which needs a policy for what
+  that call should do on the host, not a header fix.
+- `gen_port.py`: the x86 SSE float flags are now `X86_SSE_FLAGS`, left out
+  with `--no-x86-sse`; new shims rewrite the libc size argument
+  (`u32`/`unsigned long`/`igU32` -> `size_t`), `strlen`'s return type,
+  the `strstr`/`strncpy` const arguments and `sdk/msl/stdarg.h` ->
+  `<stdarg.h>`.
+- `include/ig/ig_object.h`: `igSize` is `size_t` under `#ifdef PORT` (the
+  host C++ ABI's `operator new` takes `size_t`; on ILP32 both are 4 bytes).
+  The GameCube build is unchanged and both retail hashes stay OK.
+- `port/src/port_runtime.c` does not compile for the Vita: it uses
+  `sys/mman.h` for the guard-paged data stubs, which newlib lacks; the
+  platform layer (P5) has to provide that with the SCE memory API.

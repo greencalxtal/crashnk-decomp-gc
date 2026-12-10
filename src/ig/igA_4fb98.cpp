@@ -3,6 +3,13 @@
 // 0x2C4 bytes). The class layout is in igA_4f998.cpp. Retail names unknown;
 // the functions keep their fn_ symbols.
 // Flags: cflags_engine in configure.py (GC/2.7).
+#ifdef PORT
+#include <string.h>
+#else
+extern "C" void* memset(void*, int, unsigned long);
+extern "C" int strcmp(const char* a, const char* b);
+#endif
+
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
@@ -15,8 +22,6 @@ extern char s_igArenaMemoryPool[];
 extern char __vt__igArenaMemoryPool[];
 extern char __vt__igMallocMemoryPool[];
 extern void fn_80006E00(void* object);
-extern void* memset(void*, int, unsigned long);
-extern int strcmp(const char* a, const char* b);
 extern void* fn_8004E088(igU32 size, int zero, void* pool);
 extern void fn_800525D4(void* object);
 extern void fn_8004F5F8(void* object);

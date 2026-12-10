@@ -4,13 +4,18 @@
 // +0xA0 and a flag word at +0x13C (see igA_4fb34.cpp). Retail names unknown;
 // the functions keep their fn_ symbols.
 // Flags: cflags_engine in configure.py (GC/2.7).
+#ifdef PORT
+#include <string.h>
+#else
+extern "C" int strcmp(const char* a, const char* b);
+#endif
+
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
 extern "C" {
 extern char* lbl_802334E4;
 extern char lbl_801F8F9C[];
-extern int strcmp(const char* a, const char* b);
 }
 
 // An entry of the +4 array: an igObject-like value with the reference count
