@@ -601,3 +601,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8006E75C.cpp` | `fn_8006E75C` | 496 | 89.92 (unit) | class registration with nine fields and four lazily created value descriptors: same calls, table offsets and arguments; register allocation differs |
 | `ig/igA_8006FF54.cpp` | `fn_8006FF54` | 336 | 78.81 (unit) | class registration with two fields and a callback install: same calls, offsets and the fn_8003EE40/fn_800700C4 pair; register allocation differs |
 | `ig/igA_800706F0.cpp` | `fn_800706F0` | 308 | 76.62 (unit) | class registration with four callback fields and one default-value field: same calls, callback targets and table offsets; register allocation differs |
+| `ig/igA_80070C54.cpp` | `fn_80070C54` | 224 | 84.88 (unit) | factory of a 0x38-byte object with one string reference: same allocation, three vtable stores, string release and default-value load; register allocation differs |
+| `ig/igA_80070FF8.cpp` | `fn_80070FF8` | 96 | 99.83 | unsigned-byte parse through sscanf `%u%n`: one word differs |
+| `ig/igA_80070FF8.cpp` | `fn_80071058` | 152 | 60.55 | format a byte and intern it: same sprintf `%u`, pool init and fn_800468DC call; the 0x410 stack frame and register allocation differ |
+| `ig/igA_80071194.cpp` | `fn_80071194` | 196 | 87.20 (unit) | factory of a 0x34-byte object with one string reference: same allocation, vtable stores, string release and default-value load; register allocation differs |
+| `ig/igA_80071554.cpp` | `fn_80071554` | 212 | 84.02 (unit) | factory of a 0x38-byte object with one string reference: same allocation, three vtable stores, string release and default-value load; register allocation differs |
