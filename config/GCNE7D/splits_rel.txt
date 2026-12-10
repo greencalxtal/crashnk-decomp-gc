@@ -14570,8 +14570,11 @@ rel/twins/t_241ccc.cpp:
 rel/twins/t_241cd8.cpp:
 	.text       start:0x00241CD8 end:0x00241CE8
 
-auto/tu_241ce8.cpp:
-	.text       start:0x00241CE8 end:0x0024245C
+rel/rel_241ce8.cpp:
+	.text       start:0x00241CE8 end:0x00241D50
+
+auto/tu_241d50.cpp:
+	.text       start:0x00241D50 end:0x0024245C
 
 rel/twins/t_24245c.cpp:
 	.text       start:0x0024245C end:0x00242464

@@ -241,4 +241,10 @@ struct TwinFindContainer {
     TwinFindEntry** items;   // 0x10
 };
 
+// object handled by field14_register_name.tpl: a 32-bit field at +0x14
+struct TwinField14 {
+    char pad[0x14];
+    s32 f14;  // 0x14
+};
+
 #endif
