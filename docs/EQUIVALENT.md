@@ -767,3 +767,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_138ad4.cpp` | `fn_1_138AD4` | 28 | 98.6 | same two vtable stores; GC/2.7 materialises the second address before the first store |
 | `rel/rel_138b84.cpp` | `fn_1_138B84` | 28 | 98.6 | same two vtable stores; GC/2.7 materialises the second address before the first store |
 | `rel/rel_1d4668.cpp` | `fn_1_1D4668` | 48 | 52.5 | same arena arithmetic (align up, advance used, return old top); GC/2.7 emits `andc` for the mask where retail materialises `~align` with `nor`/`and`, and colours the pointers differently |
+| `rel/rel_7da04.cpp` | `fn_1_7DA04` | 52 | 66.3 | same ten-word clear, +0x6C copy and +0x74 byte clear; GC/2.7 emits the loop with a different induction and one extra word |
+| `rel/rel_84288.cpp` | `fn_1_84288` | 52 | 89.2 | same 1..6 bounds check and 7-wide byte lookup; GC/2.7 orders the index arithmetic differently |
+| `rel/rel_8468c.cpp` | `fn_1_8468C` | 64 | 83.8 | same guarded fn_1_84000 call and zero-byte test; the index arithmetic and compare form differ |
+| `rel/rel_76ae8.cpp` | `fn_1_76AE8` | 72 | 74.7 | same four-way descriptor choice from +0x54/+0x58 with the +4 default; GC/2.7 branches in a different order and reloads the global |
+| `rel/rel_116884.cpp` | `fn_1_116884` | 72 | 99.4 | same detach(-1) then vtable +0x2C call on the owned object; one register differs |
