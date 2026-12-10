@@ -9,13 +9,13 @@ Sections:
 rel/twins/t_000000.cpp:
 	.text       start:0x00000000 end:0x00000008
 
-auto/tu_000008.cpp:
+rel/rel_8.cpp:
 	.text       start:0x00000008 end:0x00000324
 
 rel/twins/t_000324.cpp:
 	.text       start:0x00000324 end:0x00000344
 
-auto/tu_000344.cpp:
+rel/rel_344.cpp:
 	.text       start:0x00000344 end:0x00000528
 
 rel/twins/t_000528.cpp:
@@ -31,7 +31,7 @@ auto/tu_003618.cpp:
 	.text       start:0x00003618 end:0x00003DB0
 	.ctors      start:0x00000000 end:0x00000004
 
-auto/tu_003db0.cpp:
+rel/rel_3db0.cpp:
 	.text       start:0x00003DB0 end:0x00003EF4
 
 rel/rel_3ef4.cpp:
