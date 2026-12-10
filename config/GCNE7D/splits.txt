@@ -1904,6 +1904,9 @@ ig/igMeta_80053694.cpp:
 ig/igA_537ec.cpp:
 	.text       start:0x800537EC end:0x80053808
 
+ig/igMeta_80053808.cpp:
+	.text       start:0x80053808 end:0x80053B2C
+
 ig/igMeta_80053B2C.cpp:
 	.text       start:0x80053B2C end:0x80053B3C
 
@@ -1931,8 +1934,14 @@ ig/igMeta_80053EE8.cpp:
 ig/igMeta_80053EF8.cpp:
 	.text       start:0x80053EF8 end:0x80053F08
 
+ig/igMeta_80053F08.cpp:
+	.text       start:0x80053F08 end:0x8005412C
+
 ig/igMeta_8005412C.cpp:
 	.text       start:0x8005412C end:0x800541BC
+
+ig/igA_541bc.cpp:
+	.text       start:0x800541BC end:0x800545FC
 
 ig/igMeta_800545FC.cpp:
 	.text       start:0x800545FC end:0x8005463C
@@ -2018,6 +2027,9 @@ ig/igMeta_800552AC.cpp:
 ig/igMeta_800552B0.cpp:
 	.text       start:0x800552B0 end:0x800552E0
 
+ig/igA_552e0.cpp:
+	.text       start:0x800552E0 end:0x80055690
+
 ig/igMeta_80055690.cpp:
 	.text       start:0x80055690 end:0x800556B4
 
@@ -2087,6 +2099,9 @@ ig/igMeta_800564E0.cpp:
 ig/igMeta_80056588.cpp:
 	.text       start:0x80056588 end:0x800565AC
 
+ig/igA_565ac.cpp:
+	.text       start:0x800565AC end:0x8005695C
+
 ig/igA_5695C.cpp:
 	.text       start:0x8005695C end:0x800569A0
 
@@ -2095,6 +2110,9 @@ ig/igMeta_800569A0.cpp:
 
 ig/igA_569A8.cpp:
 	.text       start:0x800569A8 end:0x800569BC
+
+ig/igA_569bc.cpp:
+	.text       start:0x800569BC end:0x80056AE8
 
 ig/igMeta_80056AE8.cpp:
 	.text       start:0x80056AE8 end:0x80056B18
@@ -2108,8 +2126,14 @@ ig/igMeta_80056B24.cpp:
 ig/igMeta_80056B54.cpp:
 	.text       start:0x80056B54 end:0x80056B84
 
+ig/igA_56b84.cpp:
+	.text       start:0x80056B84 end:0x80056D64
+
 ig/igMeta_80056D64.cpp:
 	.text       start:0x80056D64 end:0x80056D98
+
+ig/igA_56d98.cpp:
+	.text       start:0x80056D98 end:0x80057158
 
 ig/igMeta_80057158.cpp:
 	.text       start:0x80057158 end:0x80057240
@@ -2553,6 +2577,12 @@ ig/igA_e4f8.cpp:
 
 ig/igA_e598.cpp:
 	.text       start:0x8005E598 end:0x8005E698
+
+ig/igA_5e698.cpp:
+	.text       start:0x8005E698 end:0x8005E950
+
+ig/igA_5e950.cpp:
+	.text       start:0x8005E950 end:0x8005EB80
 
 ig/igA_eb80.cpp:
 	.text       start:0x8005EB80 end:0x8005EC3C

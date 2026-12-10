@@ -214,3 +214,29 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_1370f0.cpp` | `fn_1_1370F0` | 140 | 77.0 | body identical; GC/2.7 coalesces `base` and the object pointer into one register, retail keeps both (an extra `r29` copy and `_savegpr_29`) |
 | `ig/igA_45f98.cpp` | `fn_80045F98` | 212 | 99.8 | one word in the `memset` argument setup: the scaled index and the data pointer swap registers (`add r3,r3,r6` vs `add r3,r6,r3`), same values |
 | `ig/igA_46340.cpp` | `fn_80046340` | 132 | 93.9 | the `_restgpr_29` epilogue setup (`addi r11,r1,32`) is scheduled before the final store pair by retail and after it by GC/2.7; the rest is identical |
+| `ig/igMeta_80053808.cpp` | `fn_80053808` | 356 | 93.2 | word compare of two referenced objects with the vtable fallback; same calls and element loop, GC/2.7 walks the two pointers and colours the word index into a different callee-saved register (retail keeps both pointers plus a separate index) |
+| `ig/igMeta_80053808.cpp` | `fn_8005390C` | 232 | 96.4 | lookup that rebinds a serialized id and caches the class meta at +0x3C; same guards, singleton vtable call and stores, the id temporary stays in r0 where retail keeps it in r3 |
+| `ig/igMeta_80053808.cpp` | `fn_800539F4` | 196 | 97.0 | byte compare of two referenced objects; same length calls and byte loop, GC/2.7 walks the second pointer in r29 where retail keeps it in r3 |
+| `ig/igMeta_80053F08.cpp` | `fn_80053F08` | 548 | 65.7 | igMetaField meta initialiser: same call sequence, table offsets and field stores; GC/2.7 colours the meta, the list index and the table base into different callee-saved registers throughout |
+| `ig/igA_541bc.cpp` | `fn_800541BC` | 228 | 90.7 | name lookup over two parallel arrays; same strcmp walk, string release and result stores, register choice differs |
+| `ig/igA_541bc.cpp` | `fn_800542A0` | 136 | 79.7 | id lookup; same guard, element scan and out store, GC/2.7 keeps the out pointer in r3 (retail r31) and colours the index and data base differently |
+| `ig/igA_541bc.cpp` | `fn_80054328` | 724 | 75.6 | map entry builder (intern, array sizing, per-element ref assignments); same call sequence and refcount blocks, register colouring and the pool reload order differ |
+| `ig/igA_552e0.cpp` | `fn_800552E0` | 644 | 86.2 | gathers strings through stream vtable 0xD8, joins them with sprintf and interns the result; same slots, refcount blocks and loop, register colouring differs |
+| `ig/igA_552e0.cpp` | `fn_80055564` | 172 | 85.8 | writes a run of items through vtable 0xD4 accumulating the returned sizes; same calls and offsets, register choice differs |
+| `ig/igA_552e0.cpp` | `fn_80055650` | 64 | 62.2 | forwards to stream vtable 0xD8 at a byte offset; same one call, GC/2.7 swaps the this/argument registers (retail keeps self in r3 and saves an unused r31) |
+| `ig/igA_569bc.cpp` | `fn_800569BC` | 172 | 89.2 | recursive descent to the child that holds a target offset; same size accounting and recursion, GC/2.7 schedules the running size differently |
+| `ig/igA_569bc.cpp` | `fn_80056A68` | 128 | 91.5 | recursive subtree size (1 plus every child); same loop and recursion, register choice differs |
+| `ig/igA_56b84.cpp` | `fn_80056B84` | 292 | 91.2 | field-list rebuild from the parent's list, then reset and child release; same loads, refcount release and list calls, register colouring differs |
+| `ig/igA_56b84.cpp` | `fn_80056CA8` | 188 | 99.4 | class registration and child-tree walk; same calls in the same order, one register choice differs |
+| `ig/igA_56d98.cpp` | `fn_80056DF4` | 172 | 87.3 | addRef of the child list and of every field pointing back at self; same guards and increments, register colouring differs |
+| `ig/igA_56d98.cpp` | `fn_80056EA0` | 280 | 61.9 | registers a value and its parent chain in the context array; same searches, insertion and count reloads, GC/2.7 colours the indices differently |
+| `ig/igA_56d98.cpp` | `fn_80056FB8` | 112 | 99.96 | counts fields whose ready byte is clear; same loop, one index register differs |
+| `ig/igA_56d98.cpp` | `fn_80057028` | 232 | 76.4 | stores and repairs the object's index in the context list; same indexOf calls and reload, register choice differs |
+| `ig/igA_56d98.cpp` | `fn_80057110` | 72 | 99.9 | result store guarded by the default value and the abstract flag; every path stores the failure global, one register differs |
+| `ig/igA_565ac.cpp` | `fn_800565F4` | 128 | 91.1 | registers a field at an index, growing the list when needed; same size probe, grow call and store, register choice differs |
+| `ig/igA_565ac.cpp` | `fn_80056688` | 52 | 83.8 | name lookup through fn_8004606C with the global table; same two loads and call, GC/2.7 materialises the table base differently |
+| `ig/igA_565ac.cpp` | `fn_800566BC` | 124 | 96.6 | creator loop registering each returned field; same indirect calls and registration, one register differs |
+| `ig/igA_565ac.cpp` | `fn_80056738` | 152 | 88.4 | named field table walk (names, slots, offsets); same indices, calls and order, register colouring differs |
+| `ig/igA_565ac.cpp` | `fn_800567D0` | 396 | 68.6 | assigns the instance offset of every field (alignment, slot index, owner link, max size/end, ready flag); same operations in the same order, register allocation differs throughout |
+| `ig/igA_5e698.cpp` | `fn_8005E698` | 696 | 86.2 | classifies one IGB name (cached prefix lengths, intern, type tag, list insert); same calls in the same order, register allocation differs |
+| `ig/igA_5e950.cpp` | `fn_8005E950` | 560 | 70.1 | walks a named context section, builds the object and recurses per element; same call sequence and refcount blocks, GC/2.7 keeps the element and object references in different callee-saved registers |
