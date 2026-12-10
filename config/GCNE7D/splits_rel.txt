@@ -699,7 +699,7 @@ rel/twins/t_01e010.cpp:
 rel/twins/t_01e064.cpp:
 	.text       start:0x0001E064 end:0x0001E0C0
 
-auto/tu_01e0c0.cpp:
+rel/rel_1e0c0.cpp:
 	.text       start:0x0001E0C0 end:0x0001E0F0
 
 rel/twins/t_01e0f0.cpp:
