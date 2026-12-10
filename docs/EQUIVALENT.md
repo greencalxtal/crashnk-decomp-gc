@@ -548,3 +548,30 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_17934c.cpp` | `fn_1_17934C` | 224 | 95.2 | table allocator: same vtable slots, allocation size and cursor setup; GC/2.7 keeps rows/columns/rowBytes in r28/r30/r0 where retail uses r27/r28/r30 |
 | `rel/rel_102530.cpp` | `fn_1_102530` | 332 | 90.8 | destructor: same call order, refcount releases and ring walk; GC/2.7 reloads the members into r29 instead of r3 and inverts the entry null test |
 | `rel/rel_20470.cpp` | `fn_1_20470` | 392 | 91.0 | constructor: same sub-object builds, ring allocation/link and 0x284-byte allocation; the link loop keeps its counter in a different register |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FAF0` | 36 | 86.24 (unit) | ref-holding getter: same load/addRef of +0x30; register choice differs |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FB14` | 48 | 86.24 (unit) | vtable forward through +0x60 of the object at +0x30; same call, schedule differs |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FB44` | 504 | 86.24 (unit) | 0x34-byte object factory: same allocation, vtable chain, six reference releases and delete; GC/2.7 schedules the inlined releases differently |
+| `ig/igA_800906F4.cpp` | `fn_800906F4` | 140 | 86.46 (unit) | six-field registration: same calls and arguments; register allocation differs |
+| `ig/igA_800906F4.cpp` | `fn_80090780` | 440 | 86.46 (unit) | list update: same id lookup, skip test, per-item +0x54 calls, +0x74 dispatch and state stores; register allocation and loop rotation differ |
+| `ig/igA_800909A8.cpp` | `fn_800909A8` | 204 | 96.38 (unit) | id-driven list update: same state tests, helper calls and per-item +0x54 calls; one branch layout differs |
+| `ig/igA_80091E78.cpp` | `fn_80091E78` | 264 | 92.42 (unit) | 0x18-byte object factory: same allocation, vtable chain, two reference releases and delete; register choice differs |
+
+Fuzzy scores above are the objdiff unit score (per-function scores are not exposed by the batch tooling); a function listed here is not byte-identical to retail.
+| `ig/igA_80095558.cpp` | `fn_80095558` | 724 | 92.9 (unit) | fourteen-field meta registration: same fn_80056674/fn_800566BC/fn_80056738 calls with traced arguments and the same per-field stores; register allocation differs |
+| `ig/igA_80095558.cpp` | `fn_8009582C` | 92 | 92.9 (unit) | lazy mode getter: same base+offsets into lbl_802028C8 and fn_80054328(...,3); scheduling differs |
+| `ig/igA_80095558.cpp` | `fn_80095888` | 92 | 92.9 (unit) | lazy mode getter: same base+offsets into lbl_80202980 and fn_80054328(...,2); scheduling differs |
+| `ig/igA_80095558.cpp` | `fn_800958E4` | 52 | 92.9 (unit) | id forwarder: same +0xC load, sign test and fn_800B3740(arg, id); register choice differs |
+| `ig/igA_80095A5C.cpp` | `fn_80095A5C` | 212 | 94.34 (unit) | 0x14-byte object factory: same allocation, vtable chain, one reference release and delete; register choice differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095CC8` | 252 | 94.66 (unit) | two-field registration with a shared value; same calls and stores, register allocation differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095DCC` | 236 | 94.66 (unit) | node-state update: same +0x54/+0x64 vtable calls, +0x24/+0x10 tests and fn_800B1A98(arg, +0x14, 0); loop layout differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095EB8` | 204 | 94.66 (unit) | lazy-holder dispatch: same fn_8005A8B4/fn_80095278 pair, addRef/release pair and +0x5C call; register choice differs |
+| `ig/igA_8009600C.cpp` | `fn_8009600C` | 212 | 94.34 (unit) | 0x10-byte object factory: same allocation, vtable chain, one reference release and delete; register choice differs |
+| `ig/igA_80096278.cpp` | `fn_80096278` | 192 | 93.33 (unit) | registration with a lazily initialised shared value: same calls, stores and table offsets; register allocation differs |
+| `ig/igA_80096340.cpp` | `fn_800963B8` | 140 | 86.69 (unit) | two-slot forward pair: same +0x278/+0x74 and +0x280/+0x7C calls; register allocation differs |
+| `ig/igA_800966F8.cpp` | `fn_800966F8` | 304 | 75.2 (unit) | seven-field registration with three callback installs; same calls, table offsets and callback targets, register allocation differs |
+| `ig/igA_8006D254.cpp` | `fn_8006D254` | 240 | 91.67 (unit) | 0x18-byte object factory: same allocation, vtable, two releases and delete; register choice differs |
+| `ig/igA_8006D710.cpp` | `fn_8006D710` | 196 | 87.2 (unit) | 0x38-byte object factory with a string handle: same fn_80055B50 call, vtable chain, header count decrement and fn_8006BD54 destroy; schedule differs |
+| `ig/igA_80097AA4.cpp` | `fn_80097AA4` | 368 | 90.17 (unit) | 0x48-byte object factory: same allocation, vtable chain, four releases and delete; register choice differs |
+| `ig/igA_80097DAC.cpp` | `fn_80097DAC` | 764 | 91.88 (unit) | fifteen-field registration with four callbacks and three shared values; same calls, offsets and stores, register allocation differs |
+| `ig/igA_8006E9A4.cpp` | `fn_8006E9A4` | 120 | 95.8 (unit) | registered-slot clear loop: same 0x40 iteration, +0x80 vtable call per live slot and zero store; loop rotation differs |
+| `ig/igA_8006EA90.cpp` | `fn_8006EA90` | 124 | 81.77 (unit) | string duplicate through the +0x10 allocator with the default string: same strlen+1, allocation and strcpy; register choice differs |
