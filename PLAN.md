@@ -121,6 +121,12 @@ both retail hashes green (after merging `w2-rel` at 703a542).
 | E1 (DOL 0x80010000..0x80028000) | stopped, ~60 KB left, blocked families |
 | DOL twins | exhausted, ~80 KB blocked; stubborn groups in `docs/PIPELINE.md` |
 
+Night of 2026-12-10: the user asked the coordinator to keep working, which
+defers the plan v3 stop below. Run `run_785b5d7a5813`, opencode workers:
+E2 (`w2-e2`), REL ranges (`n1-rel`), port boot code (`n1-boot`), README tool
+and near twins (`n1-tools`). The coordinator merges, runs
+`find_twins.py --apply`, checks both hashes and pushes.
+
 Coordination conventions: a hand-written `ig/` unit wins over a twin unit
 covering the same range (drop the twin from `splits.txt` and `twins.txt`);
 workers commit templates, the coordinator runs `tools/find_twins.py --apply`;
