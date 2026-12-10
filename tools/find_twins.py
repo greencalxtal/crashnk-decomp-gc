@@ -2,6 +2,7 @@
 """Twin functions: same instructions once symbols and labels are ignored.
 
     python3 tools/find_twins.py                  # list and rank the groups
+    python3 tools/find_twins.py --near           # report near twins (edit distance)
     python3 tools/find_twins.py --template FN    # start a template from FN
     python3 tools/find_twins.py --apply          # adopt the copies of templates
 
@@ -266,6 +267,167 @@ def listing(module_name):
     print("\n".join(summary))
     print("\n".join(table("  top unsolved groups:", unsolved[:10])))
     print(f"full list: {OUT.relative_to(ROOT)}/{module_name}_twins.{{txt,json}}\n")
+
+
+# --- near band --------------------------------------------------------------
+#
+# The exact band groups functions whose normalized instructions are identical.
+# The near band reports the ones that are a few edits away from a solved
+# shape, so a function that is almost matched (a register allocation or one
+# instruction off) is visible as a candidate for a hand-written unit. It only
+# reports: a template cannot be applied to a function that is not identical.
+
+def mnemonic_counts(code):
+    return collections.Counter(text.partition(" ")[0] for text in code)
+
+
+def solved_shapes(module_name, module):
+    """One representative per normalized shape already solved in `module`:
+    a matched function, or the reference of a template."""
+    matched = matched_names(module_name)
+    shapes = {}
+    for function in module.functions:
+        if (function.unit, function.name) in matched:
+            shapes.setdefault(normalize(function)[0], function)
+    by_name = {f.name: f for f in module.functions}
+    for template in templates().values():
+        function = by_name.get(template.reference)
+        if function is not None:
+            shapes.setdefault(normalize(function)[0], function)
+    return list(shapes.values())
+
+
+def edit_distance(a, b, limit):
+    """Levenshtein distance between two instruction lists, None above limit.
+
+    Common prefix and suffix are trimmed first and the DP is banded to
+    |i - j| <= limit (Ukkonen), so a near miss costs O(len(a) * limit)."""
+    n, m = len(a), len(b)
+    if abs(n - m) > limit:
+        return None
+    start = 0
+    while start < n and start < m and a[start] == b[start]:
+        start += 1
+    end = 0
+    while end < n - start and end < m - start and a[n - 1 - end] == b[m - 1 - end]:
+        end += 1
+    a, b = a[start:n - end], b[start:m - end]
+    n, m = len(a), len(b)
+    if not n or not m:
+        distance = n + m
+        return distance if distance <= limit else None
+    inf = limit + 1
+    previous = [j if j <= limit else inf for j in range(m + 1)]
+    for i in range(1, n + 1):
+        low, high = max(1, i - limit), min(m, i + limit)
+        current = [inf] * (m + 1)
+        current[0] = i if i <= limit else inf
+        best = current[0]
+        item = a[i - 1]
+        for j in range(low, high + 1):
+            value = previous[j - 1] + (item != b[j - 1])
+            if previous[j] + 1 < value:
+                value = previous[j] + 1
+            if current[j - 1] + 1 < value:
+                value = current[j - 1] + 1
+            current[j] = value
+            if value < best:
+                best = value
+        if best > limit:
+            return None
+        previous = current
+    return previous[m] if previous[m] <= limit else None
+
+
+def near_listing(module_name, max_distance=8):
+    """Write the unsolved functions within `max_distance` edits of a solved
+    shape, ranked by distance then by the bytes the shape covers."""
+    module = load(module_name)
+    matched = matched_names(module_name)
+    shapes = solved_shapes(module_name, module)
+    reps = []
+    for function in shapes:
+        code = normalize(function)[0].split("\n")
+        reps.append((code, function, mnemonic_counts(code)))
+    reps.sort(key=lambda rep: len(rep[0]))
+    lengths = [len(rep[0]) for rep in reps]
+    solved_keys = {"\n".join(rep[0]) for rep in reps}
+
+    unsolved = [f for f in module.functions if (f.unit, f.name) not in matched]
+    rows, pairs = [], 0
+    for members in group(unsolved):
+        key = normalize(members[0])[0]
+        if key in solved_keys:
+            continue                    # exact twin of a solved shape: the exact band has it
+        code = key.split("\n")
+        counts = mnemonic_counts(code)
+        best = None
+        low = bisect.bisect_left(lengths, len(code) - max_distance)
+        high = bisect.bisect_right(lengths, len(code) + max_distance)
+        for rep_code, rep, rep_counts in reps[low:high]:
+            pairs += 1
+            # each edit changes the mnemonic multiset by at most 2
+            if (len(code) + len(rep_code)
+                    - 2 * sum(min(n, rep_counts[t]) for t, n in counts.items())
+                    > 2 * max_distance):
+                continue
+            distance = edit_distance(code, rep_code, max_distance)
+            if distance is not None and (best is None or distance < best[0] or (
+                    distance == best[0] and rep.size > best[1].size)):
+                best = (distance, rep)
+        if best is None:
+            continue
+        distance, rep = best
+        rows.append({
+            "distance": distance,
+            "size": members[0].size,
+            "copies": len(members),
+            "bytes": members[0].size * len(members),
+            "solved": {"name": rep.name, "unit": rep.unit,
+                       "address": f"0x{rep.address:X}"},
+            "example": {"name": members[0].name, "unit": members[0].unit,
+                        "address": f"0x{members[0].address:X}"},
+            "functions": [[f.name, f"0x{f.address:X}", f.unit] for f in members],
+        })
+    rows.sort(key=lambda r: (r["distance"], -r["bytes"], -r["size"]))
+
+    groups = collections.defaultdict(lambda: {"distance": 99, "bytes": 0, "copies": 0})
+    for row in rows:
+        g = groups[(row["solved"]["name"], row["solved"]["unit"])]
+        g["distance"] = min(g["distance"], row["distance"])
+        g["bytes"] += row["bytes"]
+        g["copies"] += row["copies"]
+    ranked = [{"solved": name, "unit": unit, **values}
+              for (name, unit), values in
+              sorted(groups.items(), key=lambda kv: (kv[1]["distance"], -kv[1]["bytes"]))]
+
+    summary = [
+        f"{module_name.upper()} near band (distance <= {max_distance}): "
+        f"{len(unsolved)} unsolved functions, {len(shapes)} solved shapes, "
+        f"{pairs} pairs within the size band",
+        f"  {len(rows)} near shapes, {sum(r['copies'] for r in rows)} functions, "
+        f"{sum(r['bytes'] for r in rows)} bytes",
+    ]
+    lines = [f"{'dist':>6} {'size':>6} {'copies':>6} {'bytes':>7}  "
+             f"{'unsolved example (unit)':<44}  solved shape (unit)"]
+    for row in rows[:40]:
+        e, s = row["example"], row["solved"]
+        lines.append(f"{row['distance']:6} {row['size']:6} {row['copies']:6} "
+                     f"{row['bytes']:7}  {e['name'] + ' (' + e['unit'] + ')':<44}  "
+                     f"{s['name']} ({s['unit']})")
+    lines.append("\nBest solved shapes, by the near functions around them")
+    lines.append(f"{'bytes':>7} {'copies':>6} {'dist':>6}  solved shape (unit)")
+    for g in ranked[:20]:
+        lines.append(f"{g['bytes']:7} {g['copies']:6} {g['distance']:6}  "
+                     f"{g['solved']} ({g['unit']})")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / f"{module_name}_near.txt").write_text(
+        "\n".join(summary + [""] + lines) + "\n")
+    (OUT / f"{module_name}_near.json").write_text(json.dumps(rows, indent=1))
+    print("\n".join(summary))
+    print("\n".join(lines[:14]))
+    print(f"full list: {OUT.relative_to(ROOT)}/{module_name}_near.{{txt,json}}\n")
 
 
 # --- templates and manifest -------------------------------------------------
@@ -919,6 +1081,10 @@ def main():
                       help="only regenerate the sources from the manifest")
     mode.add_argument("--draft-templates", action="store_true",
                       help="write engine templates for the GMO-shaped groups")
+    mode.add_argument("--near", action="store_true",
+                      help="report unsolved functions a few edits from a solved shape")
+    ap.add_argument("--near-distance", type=int, default=8, metavar="N",
+                    help="with --near: maximum instruction edits (default 8)")
     ap.add_argument("--module", choices=["rel", "dol", "all"], default="all")
     ap.add_argument("--max-units", type=int, metavar="N",
                     help="with --apply: adopt at most N units, largest first")
@@ -933,6 +1099,9 @@ def main():
             apply(name, args.max_units, args.template_only)
     elif args.template:
         skeleton(args.template)
+    elif args.near:
+        for name in ("rel", "dol") if args.module == "all" else (args.module,):
+            near_listing(name, args.near_distance)
     elif args.sources:
         print(f"{len(write_sources())} sources under {SOURCES.relative_to(ROOT)}")
     elif args.draft_templates:

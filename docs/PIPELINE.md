@@ -103,6 +103,8 @@ and local label names are ignored. Run `ninja` first.
 
 ```sh
 python3 tools/find_twins.py                    # list and rank (REL and DOL)
+python3 tools/find_twins.py --near             # near twins (edit distance)
+python3 tools/find_twins.py --near --module rel --near-distance 4
 python3 tools/find_twins.py --template fn_1_X  # start a template from a solved function
 python3 tools/find_twins.py --apply --module rel   # adopt every copy of every template
 python3 tools/find_twins.py --apply --module dol   # same for the DOL
@@ -116,6 +118,15 @@ python3 configure.py && ninja && python3 scripts/verify_units.py --only rel
   groups come first, ranked by `unlock` (size x unmatched members): the bytes
   that solving one member gives. Pick from the top; the span column shows the
   subsystems involved (`docs/SUBSYSTEMS.md`).
+- **Near band**: `--near` adds `{rel,dol}_near.{txt,json}`: every unsolved
+  function within `--near-distance` edits (default 8) of a solved shape (a
+  matched function or a template reference), ranked by edit distance and then
+  by the bytes the shape covers, with the shapes that have the most near
+  functions around them. Levenshtein runs over the normalized instructions
+  with a common prefix/suffix trim, a mnemonic-multiset lower bound and a
+  banded DP, so a full module takes seconds. It only reports: `--apply`
+  requires identical instructions, so a near miss is a hand-written unit, not
+  a template.
 - **Solving a group once**: match one member in a normal unit, then write a
   template: its source with `${name}` for the function and `${s1}`, `${s2}`...
   for the symbols, numbered by first use in the retail code (`--template`
