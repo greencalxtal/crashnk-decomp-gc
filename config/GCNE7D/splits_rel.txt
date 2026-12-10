@@ -89,7 +89,10 @@ rel/rel_9474.cpp:
 	.text       start:0x00009474 end:0x000094B0
 
 auto/tu_0094b0.cpp:
-	.text       start:0x000094B0 end:0x00009760
+	.text       start:0x000094B0 end:0x000096F4
+
+rel/rel_96f4.cpp:
+	.text       start:0x000096F4 end:0x00009760
 
 rel/twins/t_009760.cpp:
 	.text       start:0x00009760 end:0x000097BC
