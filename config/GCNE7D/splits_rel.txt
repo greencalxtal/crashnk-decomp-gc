@@ -9008,7 +9008,7 @@ auto/tu_1c50d0.cpp:
 rel/twins/t_1c5138.cpp:
 	.text       start:0x001C5138 end:0x001C5148
 
-auto/tu_1c5148.cpp:
+rel/rel_1c5148.cpp:
 	.text       start:0x001C5148 end:0x001C517C
 
 rel/twins/t_1c517c.cpp:
