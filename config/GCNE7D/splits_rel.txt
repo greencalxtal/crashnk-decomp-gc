@@ -7855,7 +7855,7 @@ auto/tu_19a46c.cpp:
 rel/twins/t_19a580.cpp:
 	.text       start:0x0019A580 end:0x0019A5C0
 
-auto/tu_19a5c0.cpp:
+rel/rel_19a5c0.cpp:
 	.text       start:0x0019A5C0 end:0x0019A6E4
 
 rel/twins/t_19a6e4.cpp:
