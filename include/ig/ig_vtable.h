@@ -180,6 +180,7 @@ public:
     virtual void* v0x134();
     virtual void* v0x138();
     virtual void* v0x13C();
+    virtual void* v0x140();
 };
 
 /* Two-argument variant. */
