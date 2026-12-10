@@ -86,7 +86,7 @@ with their first error in `gen/report.txt`; they never stop the build. `src/` is
 never edited; when decompiled code needs a port-only change it goes in an
 `#ifdef PORT` guard.
 
-Today on the 64-bit host-dev probe: 6504 units compile, 17 pending (libc
+Today on the 64-bit host-dev probe: 7682 units compile, 30 pending (libc
 declaration conflicts that only exist where `size_t` is 8 bytes; the real
 ILP32 targets are covered by the ARM sweep below).
 
@@ -146,9 +146,15 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 295 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 264 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 308 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 277 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
+
+The latest host-dev build has 1576 function stubs in total. The `fn_1_8`/`fn_1_760`
+counts were 295/264 at commit 823ddc8; units merged from `main` since then
+reference new stubs (+12), and two N1-BOOT equivalents changed the net by +1:
+`rel_680cc` removes two stubs and adds one (`fn_1_69124`), `rel_2696a8` removes
+one and adds three (`fn_1_231E50`, `fn_1_23A1C8`, `fn_1_2A6C20`).
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
 the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
