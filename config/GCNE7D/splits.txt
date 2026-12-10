@@ -4702,6 +4702,9 @@ main/twins/t_8008e668.cpp:
 ig/igA_8008E698.cpp:
 	.text       start:0x8008E698 end:0x8008EB08
 
+ig/igA_8008EB08.cpp:
+	.text       start:0x8008EB08 end:0x8008F014
+
 ig/igA_8008F014.cpp:
 	.text       start:0x8008F014 end:0x8008FAE0
 
