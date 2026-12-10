@@ -560,3 +560,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8009600C.cpp` | `fn_8009600C` | 212 | 94.34 (unit) | 0x10-byte object factory: same allocation, vtable chain, one reference release and delete; register choice differs |
 | `ig/igA_80096278.cpp` | `fn_80096278` | 192 | 93.33 (unit) | registration with a lazily initialised shared value: same calls, stores and table offsets; register allocation differs |
 | `ig/igA_80096340.cpp` | `fn_800963B8` | 140 | 86.69 (unit) | two-slot forward pair: same +0x278/+0x74 and +0x280/+0x7C calls; register allocation differs |
+| `ig/igA_800966F8.cpp` | `fn_800966F8` | 304 | 75.2 (unit) | seven-field registration with three callback installs; same calls, table offsets and callback targets, register allocation differs |
+| `ig/igA_8006D254.cpp` | `fn_8006D254` | 240 | 91.67 (unit) | 0x18-byte object factory: same allocation, vtable, two releases and delete; register choice differs |
+| `ig/igA_8006D710.cpp` | `fn_8006D710` | 196 | 87.2 (unit) | 0x38-byte object factory with a string handle: same fn_80055B50 call, vtable chain, header count decrement and fn_8006BD54 destroy; schedule differs |
+| `ig/igA_80097AA4.cpp` | `fn_80097AA4` | 368 | 90.17 (unit) | 0x48-byte object factory: same allocation, vtable chain, four releases and delete; register choice differs |
+| `ig/igA_80097DAC.cpp` | `fn_80097DAC` | 764 | 91.88 (unit) | fifteen-field registration with four callbacks and three shared values; same calls, offsets and stores, register allocation differs |
