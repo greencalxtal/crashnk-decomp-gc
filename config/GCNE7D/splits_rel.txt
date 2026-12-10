@@ -5776,7 +5776,10 @@ rel/twins/t_1449a0.cpp:
 	.text       start:0x001449A0 end:0x001449E8
 
 auto/tu_1449e8.cpp:
-	.text       start:0x001449E8 end:0x00144AA8
+	.text       start:0x001449E8 end:0x00144A54
+
+rel/rel_144a54.cpp:
+	.text       start:0x00144A54 end:0x00144AA8
 
 rel/twins/t_144aa8.cpp:
 	.text       start:0x00144AA8 end:0x00144B44
