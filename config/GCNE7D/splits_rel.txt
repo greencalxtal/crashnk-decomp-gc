@@ -396,8 +396,11 @@ rel/twins/t_01040c.cpp:
 rel/twins/t_010430.cpp:
 	.text       start:0x00010430 end:0x0001047C
 
-auto/tu_01047c.cpp:
-	.text       start:0x0001047C end:0x00010494
+rel/rel_1047c.cpp:
+	.text       start:0x0001047C end:0x00010484
+
+auto/tu_010484.cpp:
+	.text       start:0x00010484 end:0x00010494
 
 rel/twins/t_010494.cpp:
 	.text       start:0x00010494 end:0x0001052C
@@ -505,7 +508,13 @@ rel/twins/t_014290.cpp:
 	.text       start:0x00014290 end:0x00014298
 
 auto/tu_014298.cpp:
-	.text       start:0x00014298 end:0x0001462C
+	.text       start:0x00014298 end:0x000145B0
+
+rel/rel_145b0.cpp:
+	.text       start:0x000145B0 end:0x000145B8
+
+auto/tu_0145b8.cpp:
+	.text       start:0x000145B8 end:0x0001462C
 
 rel/twins/t_01462c.cpp:
 	.text       start:0x0001462C end:0x00014630
@@ -984,8 +993,11 @@ auto/tu_022e7c.cpp:
 rel/twins/t_023c28.cpp:
 	.text       start:0x00023C28 end:0x00023C64
 
-auto/tu_023c64.cpp:
-	.text       start:0x00023C64 end:0x00023CF4
+rel/rel_23c64.cpp:
+	.text       start:0x00023C64 end:0x00023C6C
+
+auto/tu_023c6c.cpp:
+	.text       start:0x00023C6C end:0x00023CF4
 
 rel/twins/t_023cf4.cpp:
 	.text       start:0x00023CF4 end:0x00023D30
@@ -1021,7 +1033,10 @@ rel/twins/t_02559c.cpp:
 	.bss        start:0x00007C38 end:0x00007C50
 
 auto/tu_0255cc.cpp:
-	.text       start:0x000255CC end:0x000258D8
+	.text       start:0x000255CC end:0x000258D0
+
+rel/rel_258d0.cpp:
+	.text       start:0x000258D0 end:0x000258D8
 
 rel/twins/t_0258d8.cpp:
 	.text       start:0x000258D8 end:0x000258E0
@@ -2651,7 +2666,13 @@ rel/twins/t_07d218.cpp:
 	.bss        start:0x0001E0B0 end:0x0001E118
 
 auto/tu_07d248.cpp:
-	.text       start:0x0007D248 end:0x0007D48C
+	.text       start:0x0007D248 end:0x0007D448
+
+rel/rel_7d448.cpp:
+	.text       start:0x0007D448 end:0x0007D450
+
+auto/tu_07d450.cpp:
+	.text       start:0x0007D450 end:0x0007D48C
 
 rel/rel_7d48c.cpp:
 	.text       start:0x0007D48C end:0x0007D494
@@ -2728,7 +2749,13 @@ rel/twins/t_081224.cpp:
 	.text       start:0x00081224 end:0x00081244
 
 auto/tu_081244.cpp:
-	.text       start:0x00081244 end:0x000837E4
+	.text       start:0x00081244 end:0x00083628
+
+rel/rel_83628.cpp:
+	.text       start:0x00083628 end:0x00083630
+
+auto/tu_083630.cpp:
+	.text       start:0x00083630 end:0x000837E4
 
 rel/twins/t_0837e4.cpp:
 	.text       start:0x000837E4 end:0x00083814
@@ -6316,7 +6343,13 @@ rel/twins/t_120358.cpp:
 	.text       start:0x00120358 end:0x00120360
 
 auto/tu_120360.cpp:
-	.text       start:0x00120360 end:0x0012132C
+	.text       start:0x00120360 end:0x00120828
+
+rel/rel_120828.cpp:
+	.text       start:0x00120828 end:0x00120830
+
+auto/tu_120830.cpp:
+	.text       start:0x00120830 end:0x0012132C
 
 rel/twins/t_12132c.cpp:
 	.text       start:0x0012132C end:0x00121334
@@ -6625,7 +6658,13 @@ rel/twins/t_138ba0.cpp:
 	.text       start:0x00138BA0 end:0x00138BFC
 
 auto/tu_138bfc.cpp:
-	.text       start:0x00138BFC end:0x0013A6D8
+	.text       start:0x00138BFC end:0x00138CE8
+
+rel/rel_138ce8.cpp:
+	.text       start:0x00138CE8 end:0x00138CF0
+
+auto/tu_138cf0.cpp:
+	.text       start:0x00138CF0 end:0x0013A6D8
 
 rel/twins/t_13a6d8.cpp:
 	.text       start:0x0013A6D8 end:0x0013A70C
@@ -8484,7 +8523,7 @@ rel/twins/t_18eba8.cpp:
 rel/twins/t_18ebfc.cpp:
 	.text       start:0x0018EBFC end:0x0018EC8C
 
-auto/tu_18ec8c.cpp:
+rel/rel_18ec8c.cpp:
 	.text       start:0x0018EC8C end:0x0018EC94
 
 rel/twins/t_18ec94.cpp:
@@ -14249,7 +14288,7 @@ rel/twins/t_23ac10.cpp:
 rel/twins/t_23ac30.cpp:
 	.text       start:0x0023AC30 end:0x0023AC54
 
-auto/tu_23ac54.cpp:
+rel/rel_23ac54.cpp:
 	.text       start:0x0023AC54 end:0x0023AC5C
 
 rel/twins/t_23ac5c.cpp:
@@ -14842,7 +14881,13 @@ rel/twins/t_24730c.cpp:
 	.text       start:0x0024730C end:0x0024731C
 
 auto/tu_24731c.cpp:
-	.text       start:0x0024731C end:0x00247C8C
+	.text       start:0x0024731C end:0x0024736C
+
+rel/rel_24736c.cpp:
+	.text       start:0x0024736C end:0x00247374
+
+auto/tu_247374.cpp:
+	.text       start:0x00247374 end:0x00247C8C
 
 rel/twins/t_247c8c.cpp:
 	.text       start:0x00247C8C end:0x00247CFC
@@ -15859,7 +15904,10 @@ rel/twins/t_2759a4.cpp:
 	.text       start:0x002759A4 end:0x00275B84
 
 auto/tu_275b84.cpp:
-	.text       start:0x00275B84 end:0x00276230
+	.text       start:0x00275B84 end:0x002761B8
+
+rel/rel_2761b8.cpp:
+	.text       start:0x002761B8 end:0x00276230
 
 rel/twins/t_276230.cpp:
 	.text       start:0x00276230 end:0x00276294
