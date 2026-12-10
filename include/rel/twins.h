@@ -315,4 +315,15 @@ struct TwinField14 {
     s32 f14;  // 0x14
 };
 
+// three floats, and an object with one such vector at +0x28
+// (store_vec3_28.tpl)
+struct TwinVec3 {
+    float x, y, z;
+};
+
+struct TwinVec3At28 {
+    char pad[0x28];
+    TwinVec3 v;  // 0x28
+};
+
 #endif
