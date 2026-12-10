@@ -13772,7 +13772,10 @@ rel/twins/t_23c304.cpp:
 	.text       start:0x0023C304 end:0x0023C364
 
 auto/tu_23c364.cpp:
-	.text       start:0x0023C364 end:0x0023C460
+	.text       start:0x0023C364 end:0x0023C424
+
+rel/rel_23c424.cpp:
+	.text       start:0x0023C424 end:0x0023C460
 
 rel/twins/t_23c460.cpp:
 	.text       start:0x0023C460 end:0x0023C490
