@@ -597,3 +597,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 76.16 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
 | `ig/igA_8009E4F8.cpp` | `fn_8009E4F8` | 92 | 78.83 | singleton getter: same lazy fn_80054328 initialisation of lbl_80239838 from three string offsets and return; register allocation differs |
 | `ig/igA_8009E4F8.cpp` | `fn_8009E67C` | 96 | 91.46 | callback gate: same default-true when the +0x20 callback is null, then the +0x5C vtable call; one register differs |
+| `ig/igA_8006E46C.cpp` | `fn_8006E46C` | 344 | 89.53 (unit) | factory of a 0x2C-byte object with four references: same allocation, vtable stores, four releases and the default-value load; register allocation differs |
+| `ig/igA_8006E75C.cpp` | `fn_8006E75C` | 496 | 89.92 (unit) | class registration with nine fields and four lazily created value descriptors: same calls, table offsets and arguments; register allocation differs |
+| `ig/igA_8006FF54.cpp` | `fn_8006FF54` | 336 | 78.81 (unit) | class registration with two fields and a callback install: same calls, offsets and the fn_8003EE40/fn_800700C4 pair; register allocation differs |
+| `ig/igA_800706F0.cpp` | `fn_800706F0` | 308 | 76.62 (unit) | class registration with four callback fields and one default-value field: same calls, callback targets and table offsets; register allocation differs |
