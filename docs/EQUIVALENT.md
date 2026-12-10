@@ -210,3 +210,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8005A8D8.cpp` | `fn_8005A8D8` | 192 | 79.7 | addRef/release pair around the out-slot assignment; same sequence, GC/2.7 colours the object and the stored pointer differently |
 | `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
 | `ig/igMeta_80050970.cpp` | `fn_80050970` | 244 | 93.9 | clears the context object collection and releases non-current entries; same vtable slots, loop direction and calls, one register choice differs |
+| `ig/igMeta_8001CE00.cpp` | `fn_8001CE00` | 1080 | 95.6 | engine context init: same call order, arguments, string offsets and field stores; 8 bytes longer, the `ctx->_18` registry block keeps a different register and branch layout (retail reuses r31 for the registry, GC/2.7 reloads it) |
