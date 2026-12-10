@@ -10888,7 +10888,7 @@ auto/tu_1f4bec.cpp:
 rel/twins/t_1f6dc4.cpp:
 	.text       start:0x001F6DC4 end:0x001F6DE4
 
-auto/tu_1f6de4.cpp:
+rel/rel_1f6de4.cpp:
 	.text       start:0x001F6DE4 end:0x001F6E48
 	.ctors      start:0x00000644 end:0x00000648
 
