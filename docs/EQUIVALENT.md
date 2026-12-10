@@ -613,3 +613,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_c699c.cpp` | `fn_1_C699C` | 108 | 88.9 | same vtable slot 0x1C allocation (272) and conditional init call; GC/2.7 colours the saved self/result registers differently around the vtable load |
 | `rel/rel_ca3cc.cpp` | `fn_1_CA3CC` | 108 | 88.9 | same shape as `fn_1_C699C` (256 bytes, `fn_1_CA500`) |
 | `rel/rel_c86c8.cpp` | `fn_1_C86C8` | 120 | 96.7 | id change test, cache store, resolve and forward; one word differs: `cmpw` in retail vs `cmplw` (equality only, same result) |
+| `rel/rel_d2cf8.cpp` | `fn_1_D2CF8`, `fn_1_D2D00` | 8 each | n/a | adjustor thunks (`fn_1_D29E4`, `fn_1_D29B4`), same shape as `fn_1_BA1F0` |
+| `rel/rel_d4558.cpp` | `fn_1_D4558`, `fn_1_D4560` | 8 each | n/a | adjustor thunks (`fn_1_D4468`, `fn_1_D4438`), same shape as `fn_1_BA1F0` |
+| `rel/rel_dc5d8.cpp` | `fn_1_DC5D8`, `fn_1_DC5E0` | 8 each | n/a | adjustor thunks (`fn_1_DC44C`, `fn_1_DC41C`), same shape as `fn_1_BA1F0` |
+| `rel/rel_dea14.cpp` | `fn_1_DEA14`, `fn_1_DEA1C` | 8 each | n/a | adjustor thunks (`fn_1_DE950`, `fn_1_DE944`), same shape as `fn_1_BA1F0` |
+| `rel/rel_cabf8.cpp` | `fn_1_CABF8` | 124 | 74.2 | constructor: same base call (45), vtable stores and resource creation; GC/2.7 folds the redundant self copy and colours the vtable temporaries differently |
