@@ -47,6 +47,17 @@ cmake -S port -B build/port-dev -DPORT_ARCH=host-dev && cmake --build build/port
 `host-dev` is a 64-bit smoke build: `sizeof(long)` is 8, so it does **not**
 have the GameCube layout and says so at start-up. Never judge behaviour with it.
 
+The PS Vita target is an ARMv7 ILP32 ELF built with the VitaSDK toolchain
+(compile and link only: it is not deployed from this scaffold):
+
+```sh
+export VITASDK=/path/to/vitasdk
+cmake -S port -B build/port-vita -DPORT_ARCH=vita-arm \
+    -DCMAKE_TOOLCHAIN_FILE=$VITASDK/share/vita.toolchain.cmake
+cmake --build build/port-vita -j
+# -> build/port-vita/crashnk_port, an ELF32 ARM EABI5 executable
+```
+
 ## What is in port/
 
 | Path | Role |
@@ -294,3 +305,29 @@ python3 port/tools/gen_port.py --out build/port-vita \
 - `port/src/port_runtime.c` does not compile for the Vita: it uses
   `sys/mman.h` for the guard-paged data stubs, which newlib lacks; the
   platform layer (P5) has to provide that with the SCE memory API.
+
+## Verified here (2026-12-10, ninth pass): ARMv7 ELF link
+
+`PORT_ARCH=vita-arm` (see "Build") with the VitaSDK toolchain
+(`arm-vita-eabi-g++` 15.2.0, `/home/gubabe/vitasdk`), compile and link only,
+no deploy, no console:
+
+- 6644 units compile (5597 twin sources, 1047 hand-written), 0 pending, 99
+  shimmed. The ELF links: `ELF 32-bit LSB executable, ARM, EABI5`, 560 KB
+  `.text`, 66 KB `.data`, 673 KB `.bss`, entry `0x81000151`.
+- `port_runtime.c` on the Vita: newlib has no `sys/mman.h`/`mprotect`, no
+  `sigjmp_buf` and no `SA_SIGINFO`. The data-guard pages are therefore not
+  armed (the stubs stay readable zero-filled memory, as with
+  `PORT_NO_DATA_GUARD=1` on the host) and the stage unwind uses plain
+  `setjmp`/`longjmp`. The host code path is unchanged.
+- New `gen_port.py` shims: no-arg forward-call twin thunks (they redeclare a
+  libc function without its prototype and call it with no arguments; the call
+  is cast to `void(*)(void)`, keeping the register passthrough of the retail
+  thunk) and tentative array definitions that mwcc accepts and C++ does not.
+- `gen_stubs.py` cannot inspect host libraries in a cross build, so it reads
+  the defined symbols of the target's static libraries (libc, libm,
+  libstdc++, libgcc and the psp2 `lib*_stub.a`) with the target `nm`, and it
+  knows the ARM call relocation types.
+- Still stubbed in the linked ELF: 1728 functions (trap), 65 data objects and
+  1108 `.bss` objects (zero-filled). The trap runtime and the stubs are what
+  the next passes replace with decompiled units and the SCE platform layer.

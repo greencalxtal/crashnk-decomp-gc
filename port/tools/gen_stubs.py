@@ -88,6 +88,32 @@ def host_exports(cxx, arch):
     return names, missing
 
 
+def target_exports(cxx, arch):
+    """Defined symbols of the target's static libraries (cross builds).
+
+    The host lookup above cannot see a cross toolchain's libc: ask the compiler
+    where its libc/libm/libstdc++/libgcc are, then read them (and the psp2
+    `lib*_stub.a` next to them) with the target nm. Empty when even libc is not
+    found, so the caller can fall back to the decomp-like name filter."""
+    libs = []
+    for lib in ("libc.a", "libm.a", "libstdc++.a", "libgcc.a", "libgcc_eh.a"):
+        p = sh([cxx, *arch, f"-print-file-name={lib}"]).stdout.strip()
+        if p and Path(p).is_file():
+            libs.append(Path(p))
+    if not libs:
+        return set()
+    libdir = libs[0].parent
+    libs += sorted(libdir.glob("lib*_stub.a"))
+    nmtool = sh([cxx, *arch, "-print-prog-name=nm"]).stdout.strip() or "nm"
+    names = set()
+    for lib in libs:
+        for line in sh([nmtool, "--defined-only", str(lib)]).stdout.splitlines():
+            parts = line.split()
+            if len(parts) >= 3:
+                names.add(parts[2].split("@")[0])
+    return names
+
+
 def call_targets(objects, arch_is_32):
     """Symbols that some object calls (PLT32/PC32 relocation in a code section)."""
     calls, data_refs = set(), set()
@@ -104,7 +130,8 @@ def call_targets(objects, arch_is_32):
                 continue
             typ, sym = m.groups()
             sym = re.sub(r"[-+]0x[0-9a-f]+$", "", sym)
-            if typ in ("R_X86_64_PLT32", "R_386_PLT32"):
+            if typ in ("R_X86_64_PLT32", "R_386_PLT32", "R_ARM_CALL", "R_ARM_JUMP24",
+                       "R_ARM_PC24", "R_ARM_THM_CALL", "R_ARM_THM_JUMP24", "R_ARM_PLT32"):
                 calls.add(sym)
             elif typ in ("R_386_PC32",) and arch_is_32:
                 calls.add(sym)
@@ -150,8 +177,13 @@ def main():
     host, missing = host_exports(args.cxx, arch)
     note = ""
     if missing:
-        note = f"host libraries not found ({', '.join(missing)}): stubbing decomp-like names only"
-        need = {n for n in need if DECOMP_LIKE.match(n) and not HOST_LIKE.match(n)}
+        target = target_exports(args.cxx, arch)
+        if target:
+            note = f"host libraries not found ({', '.join(missing)}): using the target libraries' symbols"
+            need = {n for n in need if n not in target and not HOST_LIKE.match(n)}
+        else:
+            note = f"host libraries not found ({', '.join(missing)}): stubbing decomp-like names only"
+            need = {n for n in need if DECOMP_LIKE.match(n) and not HOST_LIKE.match(n)}
     else:
         need = {n for n in need if n not in host and not HOST_LIKE.match(n)}
 
