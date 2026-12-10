@@ -16,9 +16,11 @@ public:
 };
 extern "C" SystemAllocator* lbl_80233B78;
 
-class TrimPool : public igArenaPoolRange {
+/* The release method sits below the range methods of igArenaPoolRange in the
+ * vtable, so it needs its own view of the pool. */
+class ReleasePool : public igArenaMemoryPool {
 public:
-    virtual void v93();
+    virtual void v87();                                  /* +0x164 */
     virtual igResult release(igU32 address, igS32 size); /* +0x168 */
 };
 
@@ -35,7 +37,7 @@ extern "C" void fn_80014E1C(igResult* out, igArenaMemoryPool* pool, Chunk* start
     } while (0)
 
 /* Releases [start, end) when every chunk in it is free. */
-extern "C" void fn_800149E8(igResult* out, TrimPool* pool, igS32 index, Chunk* start,
+extern "C" void fn_800149E8(igResult* out, igArenaPoolRange* pool, igS32 index, Chunk* start,
                             Chunk* end) {
     Chunk* top = ARENA_TOP(pool->_08);
     igU32 high = pool->highAddress();
@@ -96,7 +98,7 @@ extern "C" void fn_800149E8(igResult* out, TrimPool* pool, igS32 index, Chunk* s
         igU32 mask = ~(page - 1);
         igU32 first = (igU32)start & mask;
         igU32 last = ((igU32)end + (page - 1)) & mask;
-        pool->release(first, last - first);
+        ((ReleasePool*)pool)->release(first, last - first);
     }
     out->value = lbl_802339D8.value;
     return;

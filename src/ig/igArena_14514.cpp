@@ -13,18 +13,12 @@ extern "C" void fn_80011FA0(igArenaMemoryPool* pool);
 
 class TrimPool : public igArenaMemoryPool {
 public:
-    virtual void v87();
-    virtual void v88();
+    virtual void v87();                                  /* +0x164 */
+    virtual igResult release(igU32 address, igS32 size); /* +0x168 */
     virtual void v89();
     virtual void v90();
     virtual void v91();
     virtual void v92();
-    virtual void v93();
-    virtual igResult release(igU32 address, igS32 size); /* +0x168 */
-    virtual void v95();
-    virtual void v96();
-    virtual void v97();
-    virtual void v98();
     virtual void updateRange(igU32 address, igS32 size); /* +0x17C */
 };
 

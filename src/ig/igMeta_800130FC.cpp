@@ -74,7 +74,7 @@ loop:
         igU32 sz = (word(p, 0) >> 8) & 0xFFFFF;
         if ((byte(p, 3) & 1) == 1)
             sz += ((igU32)half(p, 8) << 16) & 0xFFF00000;
-        size = (igU8*)(((sz + 3) & 0xFFFFFFFC) + ((((word(p, 0) >> 4) & 7) + 1) * 4));
+        size = (igU8*)(((sz + 3) & 0xFFFFFFFC) + ((((byte(p, 0) >> 4) & 7) + 1) * 4));
         igU8* next = p + (igU32)size;
         if ((igU32)size < 0x10) {
             if ((igU32)(arg4 - p) <= 0x10) {
