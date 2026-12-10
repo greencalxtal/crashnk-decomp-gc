@@ -203,3 +203,9 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80058CAC.cpp` | `fn_80058CAC` | 168 | 71.4 | one-time default value, size and creator of a meta object; same allocation/read/delete, GC/2.7 folds the meta base reloads |
 | `ig/igMeta_80058D54.cpp` | `fn_80058D54` | 64 | 67.8 | returns the pool class meta through the hidden result slot; the header's igMetaObjectRef is one pointer and retail runs no refcount code, so the unit returns a plain pointer wrapper (same ABI), and GC/2.7 materialises the context base differently |
 | `ig/igMeta_80058D94.cpp` | `fn_80058D94` | 492 | 76.3 | two field registrations (name intern, string release, field setup); same call sequence and table offsets, register colouring differs |
+| `ig/igMeta_80052DFC.cpp` | `fn_80052DFC` | 136 | 70.0 | element-count growth for a serialized slot; same stride call, rounded-up divide and fn_80053480 call, GC/2.7 colours the meta and size differently |
+| `ig/igMeta_80052F8C.cpp` | `fn_80052F8C` | 196 | 93.7 | release walk over the array of a serialized slot; same guard, count and per-element release, one register choice differs |
+| `ig/igMeta_80054B30.cpp` | `fn_80054B30` | 220 | 92.9 | name intern, string-ref store/release and three field stores; same calls, register choice differs |
+| `ig/igMeta_80054C0C.cpp` | `fn_80054C0C` | 144 | 84.3 | element buffer sizing from the owner's stride; same two paths and calls, GC/7.2 keeps the buffer in a register where retail reloads it |
+| `ig/igMeta_8005A8D8.cpp` | `fn_8005A8D8` | 192 | 79.7 | addRef/release pair around the out-slot assignment; same sequence, GC/2.7 colours the object and the stored pointer differently |
+| `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
