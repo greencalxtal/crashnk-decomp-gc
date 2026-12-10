@@ -607,6 +607,8 @@ config.libs = [
             Equivalent("ig/igA_800AD72C.cpp"),
             Equivalent("ig/igA_800B0F38.cpp"),
             Equivalent("ig/igA_800B2478.cpp"),
+            Equivalent("ig/igA_800A19B0.cpp"),
+            Equivalent("ig/igA_800A1328.cpp"),
             Equivalent("ig/igA_8009E120.cpp"),
             Equivalent("ig/igA_8009D5EC.cpp"),
             Equivalent("ig/igA_8009D380.cpp"),
