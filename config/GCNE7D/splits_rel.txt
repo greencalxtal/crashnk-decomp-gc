@@ -88,8 +88,11 @@ rel/twins/t_006914.cpp:
 	.ctors      start:0x00000004 end:0x00000008
 	.bss        start:0x000008A8 end:0x000008C0
 
-auto/tu_006944.cpp:
-	.text       start:0x00006944 end:0x00006D24
+rel/rel_6944.cpp:
+	.text       start:0x00006944 end:0x00006980
+
+auto/tu_006980.cpp:
+	.text       start:0x00006980 end:0x00006D24
 
 rel/rel_6d24.cpp:
 	.text       start:0x00006D24 end:0x00006DD8
