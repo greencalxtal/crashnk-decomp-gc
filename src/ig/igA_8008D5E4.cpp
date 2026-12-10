@@ -6,9 +6,6 @@
 
 #include "ig/ig_object.h"
 
-#define VT(obj) (*(void***)(obj))
-typedef void (*FnSet)(void*, void*);
-
 extern "C" {
 extern igMetaObject* lbl_80239430;
 extern char lbl_80200888[];
@@ -42,8 +39,4 @@ extern "C" void fn_8008D5E4() {
     field->b34 = 1;
 
     fn_80056738(meta, base + 0x2C, base + 0x30, base + 0x34, n);
-}
-
-extern "C" void fn_8008D6DC(void* self, void* arg) {
-    ((FnSet)VT(self)[0x74 / 4])(self, (void*)*(igU8*)((char*)arg + 0x130));
 }
