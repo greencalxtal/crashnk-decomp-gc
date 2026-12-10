@@ -282,3 +282,11 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E1D4` | 220 | 64.0 | hash insert with grow-at-half; GC/2.7 colours probe index and slot pointer differently |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E2B0` | 364 | 74.6 | hash rebuild and stride computation; same calls, loop and register allocation differ |
 | `ig/igMeta_8006D5F8.cpp` | `fn_8006D61C` | 140 | 92.0 | intern through the lazy `lbl_802333A8` table: same calls, GC/7.2 tests the allocation result in place (`cmplwi`) where retail moves it to r0, and stores the null result early instead of sharing the tail store |
+| `ig/igHeap_800731B0.cpp` | `fn_800731B0` | 116 | 81.0 | bin index by normalising shifts and counting; same arithmetic, GC/2.7 keeps the running value and the shift total in swapped registers (r4/r5) |
+| `ig/igHeap_800731B0.cpp` | `fn_800732B4` | 716 | 85.3 | segment grow (sbrk, fencepost, old top release); same calls, branches and chunk fields, GC/2.7 colours the many locals differently |
+| `ig/igHeap_800731B0.cpp` | `fn_80073580` | 196 | 99.8 | trim: the `(topsize - pad) + page` sum lands in r0 in retail and r3 in GC/2.7; two words, same result |
+| `ig/igHeap_800731B0.cpp` | `fn_80073644` | 1152 | 23.0 | malloc: same fastbin/tree/bitmap/top algorithm and chunk fields; GC/2.7 does not merge the repeated split tails, so 338 instructions instead of 288 |
+| `ig/igHeap_800731B0.cpp` | `free` | 360 | 51.4 | fastbin insert, backward/forward coalesce and top path in the same order; GC/2.7 keeps different registers and does not share the tails |
+| `ig/igHeap_800731B0.cpp` | `fn_80073C2C` | 376 | 49.0 | consolidate all bins into the unsorted list; same loop and merges, register allocation and the bin-walk bound differ |
+| `ig/igHeap_800731B0.cpp` | `fn_80073DA4` | 612 | 83.6 | realloc: same in-place/next-merge/copy paths and calloc-style word copy; GC/2.7 schedules the header tests differently |
+| `ig/igHeap_800731B0.cpp` | `fn_80074008` | 184 | 95.8 | calloc: same allocation plus unrolled clear of up to nine words; the size test order differs by two words |

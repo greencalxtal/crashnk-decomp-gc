@@ -3772,6 +3772,9 @@ main/twins/t_80073110.cpp:
 main/twins/t_80073120.cpp:
 	.text       start:0x80073120 end:0x800731B0
 
+ig/igHeap_800731B0.cpp:
+	.text       start:0x800731B0 end:0x800740C0
+
 runtime/MSL_C/abort_exit.c:
 	.text       start:0x800740C0 end:0x8007424C
 	.bss        start:0x802340E8 end:0x802341E8
