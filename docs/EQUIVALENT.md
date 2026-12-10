@@ -250,3 +250,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8005606C.cpp` | `fn_800562CC` | 196 | 83.3 | the same instantiate path without the global-settings branch; register allocation and the vtable call setup differ |
 | `ig/igMeta_8005606C.cpp` | `fn_80056390` | 204 | 90.6 | instance setup from a meta object: same context registration, field copies and per-field loop; GC/2.7 orders the copies and colours the loop registers differently |
 | `ig/igMeta_8005606C.cpp` | `fn_8005645C` | 132 | 91.6 | recursive instance-size sum; same flag guard, list walk and accumulation, one register choice differs |
+| `ig/igMeta_80051FB8.cpp` | `fn_80051FB8` | 356 | 83.0 | applies a bit-flagged context entry to each distinct meta of an object list: same vtable slots, duplicate scan and guard; GC/2.7 colours the loop and mask registers differently and keeps a smaller frame |
