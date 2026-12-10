@@ -910,7 +910,7 @@ rel/twins/t_020440.cpp:
 	.ctors      start:0x00000070 end:0x00000074
 	.bss        start:0x00006CF8 end:0x00006D10
 
-auto/tu_020470.cpp:
+rel/rel_20470.cpp:
 	.text       start:0x00020470 end:0x000205F8
 
 rel/twins/t_0205f8.cpp:
@@ -6338,7 +6338,13 @@ rel/twins/t_102258.cpp:
 	.bss        start:0x000431B8 end:0x000431D0
 
 auto/tu_102288.cpp:
-	.text       start:0x00102288 end:0x00103140
+	.text       start:0x00102288 end:0x00102530
+
+rel/rel_102530.cpp:
+	.text       start:0x00102530 end:0x0010267C
+
+auto/tu_10267c.cpp:
+	.text       start:0x0010267C end:0x00103140
 
 rel/twins/t_103140.cpp:
 	.text       start:0x00103140 end:0x00103174
