@@ -710,3 +710,11 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AD72C.cpp` | `fn_800ADAA8` | 108 | 63.9 | fills the five 3-float vectors at lbl_80239AF0+0x20 from lbl_801E7160/64 (t,t,t / e,e,e / e,t,t / t,e,t / t,t,e); same stores, GC/2.7 materialises the addresses one by one |
 | `ig/igA_800AD72C.cpp` | `fn_800ADB14` | 116 | 99.7 | strided copy: stride = (u16 at 0x14 >> 2) & 0x3FFF, lazily creates the global at lbl_80232FE4 and calls its virtual 0xC4 with (global, dst, count*stride); one word differs (the lazy-init compare) |
 | `ig/igA_800AD72C.cpp` | `fn_800ADBB8` | 160 | 68.5 | sprintf of three floats into a 0x400 buffer, lazy string-table init at lbl_802333A8 (fn_80046988(16) then fn_8004679C) and the intern result through the out pointer; same calls, GC/2.7 lays out the buffer and the varargs marker differently |
+| `ig/igA_800B0F38.cpp` | `fn_800B0F38` | 92 | 99.6 | virtual slot 0x4C on self, then `fn_800B0B7C()` handler called with (self, arg); one word differs (a saved register) |
+| `ig/igA_800B0F38.cpp` | `fn_800B0F94` | 124 | 86.8 | slot 0x4C on the argument then on self, `fn_800B0AD4(selfResult, argResult)` handler called with (self, other); same calls, GC/2.7 keeps both results in other registers |
+| `ig/igA_800B0F38.cpp` | `fn_800B1010` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0B5C()` handler called with (self, arg); one saved register differs |
+| `ig/igA_800B0F38.cpp` | `fn_800B106C` | 124 | 86.8 | the pair form with `fn_800B0B18`; same calls as `fn_800B0F94`, different register allocation |
+| `ig/igA_800B0F38.cpp` | `fn_800B10E8` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0B9C()` handler called with (self, arg); one saved register differs |
+| `ig/igA_800B0F38.cpp` | `fn_800B1144` | 128 | 93.6 | slot 0x4C on self then `fn_800B0B9C()` once, looped over `count` 12-byte elements of the argument array; same loop, GC/2.7 keeps the counter and pointer in other registers |
+| `ig/igA_800B0F38.cpp` | `fn_800B11C4` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0BBC()` handler called with (self, arg); one saved register differs |
+| `ig/igA_800B0F38.cpp` | `fn_800B1220` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0BDC()` handler called with (self, arg); one saved register differs |
