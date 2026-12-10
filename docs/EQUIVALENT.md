@@ -493,3 +493,9 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80088F74.cpp` | `fn_80088FD8` | 192 | 91.35 | paired vtable forwards and lazy creation: same calls and arguments; retail keeps the argument object in a callee-saved register across both calls, GC/2.7 reloads it |
 | `ig/igA_800890A8.cpp` | `fn_80089110` | 44 | 97.73 | angle to byte: same float multiply and `fctiwz`, one word differs in the stack store of the converted value |
 | `ig/igA_80089838.cpp` | `fn_80089838` | 188 | 61.91 | three-field registration: same calls, arguments and stores; every callee-saved register is rotated (retail meta/base/n/field = r29/r30/r28/r31, GC/2.7 r30/r31/r29/r28) |
+| `ig/igA_80089F14.cpp` | `fn_80089F14` | 84 | 99.05 | forwarder through vtable +0x254: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_8008A248.cpp` | `fn_8008A2B8` | 124 | 98.87 | three vtable reads stored back; one word differs in register choice for the double return |
+| `ig/igA_8008A5CC.cpp` | `fn_8008A5CC` | 276 | 99.84 | six-field registration: one word differs in the vector default store order |
+| `ig/igA_8008A70C.cpp` | `fn_8008A70C` | 84 | 99.05 | forwarder through vtable +0x370: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_8008AACC.cpp` | `fn_8008AAF8` | 64 | 99.38 | vtable read stored to +0x1C: one word differs in the reload of the stored pointer |
+| `ig/igA_8008AB80.cpp` | `fn_8008AB80` | 64 | 86.38 | vector copy into +0x0C then refresh call: same loads/stores/call, retail interleaves each load with its store, GC/2.7 groups them |
