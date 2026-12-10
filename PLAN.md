@@ -103,6 +103,24 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
    the PC build links and runs, 1 of 5 init stages pass. Next blockers in
    order: `igObject` constructor (0x8005894C), `fn_80028178`,
    `igMemoryPool_getMetaObject`, `fn_1_4030`.
+
+### W2 status (2026-12-10, for a fresh coordinator after compaction)
+
+`main`: All 13.05 % matched, DOL 23.31 %, REL 5.72 % (5.92 % functional),
+both retail hashes green.
+
+| Line | State |
+|---|---|
+| E2 objects/meta (DOL 0x80050000..0x80064000) | ~32 KB left, fresh worker running |
+| P0 port (section 5) | third pass running: ctor symbols, `.bss` data, stage report |
+| REL Range A 0x1D4AEC..0x1EDB38 + B 0x1985F0..0x1B8000 | ~230 KB, haiku handoff session owns `w2-rel` |
+| E1 (DOL 0x80010000..0x80028000) | stopped, ~60 KB left, blocked families |
+| DOL twins | exhausted, ~80 KB blocked; stubborn groups in `docs/PIPELINE.md` |
+
+Coordination conventions: a hand-written `ig/` unit wins over a twin unit
+covering the same range (drop the twin from `splits.txt` and `twins.txt`);
+workers commit templates, the coordinator runs `tools/find_twins.py --apply`;
+`docs/EQUIVALENT.md` is append-only (`merge=union`).
 3. **Plan v3** (from the review of the
    [BFM-decomp wiki](https://github.com/Druthulu/BFM-decomp/wiki), 2026-12-09).
    Starts once the tasks running on 2026-12-09 have merged (`w2-e1`,
