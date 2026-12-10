@@ -540,3 +540,11 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8009595C.cpp` | `fn_8009595C` | 128 | 99.38 | state reset: same +0x2F4 call, release and clears; one word differs in the object register |
 | `ig/igA_8009646C.cpp` | `fn_8009647C` | 28 | 70.0 | three-word getter: same three loads and stores, GC/2.7 orders the pointer stores differently |
 | `ig/igA_800976F4.cpp` | `fn_800976F4` | 136 | 99.41 | state reset: same +0x1FC call, release and clears; one word differs in the object register |
+| `rel/rel_178dcc.cpp` | `fn_1_178DCC` | 208 | 98.0 | line scanner: same loop, token call and longest-count update; GC/2.7 keeps the cursor in r29 (retail r31) and tests the line start before the loop bound |
+| `rel/rel_178dcc.cpp` | `fn_1_178E9C` | 52 | 73.5 | newline count over the buffer: same countdown loop and byte test; GC/2.7 hoists the loop count into a different register |
+| `rel/rel_178dcc.cpp` | `fn_1_178ED0` | 260 | 63.9 | token scanner: same quote/comma/comment state and cap check; register allocation around the copy pointer and state byte differs throughout |
+| `rel/rel_178dcc.cpp` | `fn_1_178FD4` | 288 | 95.3 | numeric classifier: same digit/sign/dot tests and magnitude thresholds; one extra word around the stack buffer setup |
+| `rel/rel_178dcc.cpp` | `fn_1_1790F4` | 392 | 95.7 | token converter: same switch, conversion calls and copy sizes; two words scheduled differently in the s32 case |
+| `rel/rel_17934c.cpp` | `fn_1_17934C` | 224 | 95.2 | table allocator: same vtable slots, allocation size and cursor setup; GC/2.7 keeps rows/columns/rowBytes in r28/r30/r0 where retail uses r27/r28/r30 |
+| `rel/rel_102530.cpp` | `fn_1_102530` | 332 | 90.8 | destructor: same call order, refcount releases and ring walk; GC/2.7 reloads the members into r29 instead of r3 and inverts the entry null test |
+| `rel/rel_20470.cpp` | `fn_1_20470` | 392 | 91.0 | constructor: same sub-object builds, ring allocation/link and 0x284-byte allocation; the link loop keeps its counter in a different register |
