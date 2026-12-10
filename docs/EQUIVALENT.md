@@ -474,13 +474,16 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_20e74.cpp` | `fn_1_20E74` | 60 | 99.3 | vtable slot 0x10 dispatch on the object at lbl_1_bss_7178 with the +4 word as receiver; same call and arguments, GC/2.7 uses r5 for the intermediate vtable load where retail reuses r12 |
 | `rel/rel_1a0970.cpp` | `fn_1_1A0970` | 64 | 99.4 | vtable slot 0xC call with a two-word stack block {arg, self}; same call and arguments, GC/2.7 uses r5 for the vtable chain where retail reuses r12 |
 | `rel/rel_45734.cpp` | `fn_1_45734` | 92 | 43.9 | same readiness tests (word +0x67C set, byte +0x6A0 clear, object +0x698 absent or its +0x1C/+0x20/+0x24 zero); GC/2.7 branches to shared return blocks instead of conditional returns because it does not hoist the zero result (0x80 vs 0x5C) |
-| `ig/igA_80086B3C.cpp` | `fn_80086B3C` | 84 | 81.0 | forwarder: retail loads the argument vtable base twice through r12 (virtual-call codegen), GC/2.7 loads it into r5 and then moves to r12; same 21 instructions otherwise |
-| `ig/igA_80086E74.cpp` | `fn_80086E7C` | 80 | 90.0 | id reset: same calls; two words of register choice around the meta field id store |
-| `ig/igA_80086EDC.cpp` | `fn_80086EDC` | 72 | 77.8 | base id reset: same calls; four words differ in register choice/schedule around the meta load |
-| `ig/igA_80086EDC.cpp` | `fn_80086F24` | 140 | 71.4 | mirror-id assignment: retail hoists the registry pointer reload and keeps the counter in a register across the call; GC/2.7 rematerialises the base, one instruction shorter |
-| `ig/igA_80086FB4.cpp` | `fn_80086FB4` | 408 | 26.5 | key lookup returning a ref: retail copies the key through three igRef temporaries (102 words); the source keeps the same reference-counted lifetimes with one copy (68 words); calls and arguments identical |
-| `ig/igA_8008C504.cpp` | `fn_8008C504` | 84 | 81.0 | forwarder through vtable +0x3A0: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_8008CBE8.cpp` | `fn_8008CBE8` | 84 | 81.0 | forwarder through vtable +0x3A8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_8008DF44.cpp` | `fn_8008DF44` | 84 | 81.0 | forwarder through vtable +0x3B8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_80092484.cpp` | `fn_80092484` | 84 | 81.0 | forwarder through vtable +0x120: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_80096854.cpp` | `fn_80096854` | 84 | 81.0 | forwarder through vtable +0x270: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_80086B3C.cpp` | `fn_80086B3C` | 84 | 99.05 | forwarder: retail loads the argument vtable base twice through r12 (virtual-call codegen), GC/2.7 loads it into r5 and moves it to r12; one word differs |
+| `ig/igA_80086E74.cpp` | `fn_80086E7C` | 80 | 99.5 | id reset: same calls; one word of register choice around the meta field id store |
+| `ig/igA_80086EDC.cpp` | `fn_80086EDC` | 72 | 85.28 | base id reset: same calls; register choice/schedule around the meta load (4 words) |
+| `ig/igA_80086EDC.cpp` | `fn_80086F24` | 140 | 95.0 | mirror-id assignment: retail hoists the registry pointer reload and keeps the counter in a register across the call; GC/2.7 rematerialises the base |
+| `ig/igA_80086FB4.cpp` | `fn_80086FB4` | 408 | 65.47 | key lookup returning a ref: retail copies the key through three igRef temporaries; the source keeps the same reference-counted lifetimes with one copy; calls and arguments identical |
+| `ig/igA_8008C504.cpp` | `fn_8008C504` | 84 | 99.05 | forwarder through vtable +0x3A0: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_8008CBE8.cpp` | `fn_8008CBE8` | 84 | 99.05 | forwarder through vtable +0x3A8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_8008DF44.cpp` | `fn_8008DF44` | 84 | 99.05 | forwarder through vtable +0x3B8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_80092484.cpp` | `fn_80092484` | 84 | 99.05 | forwarder through vtable +0x120: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_80096854.cpp` | `fn_80096854` | 84 | 99.05 | forwarder through vtable +0x270: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
+| `ig/igA_800878E8.cpp` | `fn_800878E8` | 320 | 88.36 | four lazy global registrations: retail copies the .rodata default table into the four stack slots first and then overwrites all of them; those dead loads/stores are dropped here, the rest of the sequence is identical |
+| `ig/igA_80087A38.cpp` | `fn_80087A38` | 136 | 96.32 | binary search: three words differ in the tail (retail materialises `lo+1` only on the not-found path and returns via `bgelr`); the search loop is identical |
+| `ig/igA_80087A38.cpp` | `fn_80087AC0` | 80 | 48.5 | static initializer of the cached global: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (the registration arguments match) |
