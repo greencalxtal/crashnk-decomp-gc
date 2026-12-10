@@ -423,3 +423,10 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80067E44.cpp` | `fn_80067FC4` | 92 | 90.7 | if vtable slot 0x58 reports a nonzero byte, run slot 0x54, then fn_800600C0; same calls, register choice differs |
 | `ig/igA_80067E44.cpp` | `fn_80068020` | 56 | 99.6 | allocate 4 x the +0x18 count into +0x24; one word differs |
 | `ig/igA_80067E44.cpp` | `fn_80068058` | 56 | 99.6 | free the +0x24 buffer and clear it; one word differs |
+| `ig/igA_4b2e0.cpp` | `fn_8004B2E0` | 76 | 99.5 | same 19 instructions; retail loads the vtable into r12 before the +0xE4 load, GC/2.7 uses r5 as the intermediate (the call target is r12 in both) |
+| `ig/igA_8004E358.cpp` | `fn_8004E358` | 316 | 89.0 | same size, structure and calls; the first loop swaps the index and entry registers (retail i=r27, entry=r28; GC/2.7 the reverse), the second loop matches |
+| `ig/igA_8004E358.cpp` | `fn_8004E494` | 176 | 90.3 | virtual call at vtable +0x68: retail loads the vtable into r12, GC/2.7 into r4 (same two dependent loads); the rest is identical |
+| `rel/rel_1792ec.cpp` | `fn_1_1792EC` | 96 | 99.6 | same 25 instructions; retail loads the owner vtable into r12 before the +0x2C slot, GC/2.7 uses r5 as the intermediate |
+| `rel/rel_179780.cpp` | `fn_1_179780` | 304 | 73.5 | tagged-value read: the tag/offset extraction is confirmed (union of a 32-bit word with `tag:8; offset:24`), but GC/2.7 keeps it in one register while retail spills the tag byte and rebuilds the word with `rlwimi`, 0x40 bytes shorter overall |
+| `rel/rel_179cdc.cpp` | `fn_1_179CDC` | 440 | 67.1 | same table lookup, tag switch and string compare as `fn_1_179780`; same spill/rebuild difference, 0x18 bytes shorter |
+| `ig/igA_4b198.cpp` | `fn_8004B198` | 60 | 92.0 | forwards two arguments to virtual slot +0xBC of the singleton at lbl_802334E4; retail loads the singleton into r3 and the vtable into r12, GC/2.7 keeps them in two temporaries and copies to r3 (one extra `mr`) |

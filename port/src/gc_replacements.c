@@ -7,6 +7,7 @@
 
 #include <math.h>
 #include <stdlib.h>
+#include <strings.h>
 
 /* Dolphin SDK arena. One host allocation stands in for the GameCube's MEM1
  * arenas: fn_1_8 (the REL boot entry) carves the engine heap out of it with
@@ -58,4 +59,37 @@ void DCInvalidateRange(void *addr, unsigned long nBytes)
 unsigned long long __cvt_dbl_usll(float v)
 {
     return (unsigned long long)(double)v;
+}
+
+/* fdlibm pow (src/runtime/MSL_C/Math/e_pow.c); the host libm replaces it. */
+double __ieee754_pow(double x, double y)
+{
+    return pow(x, y);
+}
+
+/* MSL's case-insensitive string compare (stricmp over __upper_map). The host
+ * libc's C-locale strcasecmp is the same ordering. */
+int fn_8003D81C(const char *a, const char *b)
+{
+    return strcasecmp(a, b);
+}
+
+/* Dolphin ARAM allocator. The port has no ARAM (audio is the SCE layer, P5);
+ * the boot code only checks the return value and then tracks the block
+ * itself, so success while a host-side budget lasts is enough. */
+static unsigned char s_aram[16 << 20];
+static unsigned long s_aram_used;
+
+int fn_80195358(void *base, unsigned long size)
+{
+    (void)base;
+    if (size > sizeof(s_aram) - s_aram_used)
+        return 0;
+    s_aram_used += size;
+    return 1;
+}
+
+/* Debugger comm table entry (gDBCommTable.field04). No debugger on the port. */
+void fn_80010360(void)
+{
 }

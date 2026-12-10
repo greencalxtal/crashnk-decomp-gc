@@ -25,6 +25,14 @@ extern "C" void fn_8006F920()
 {
 }
 
+// fn_80006E00: the release side of the MSL heap (0x4C bytes: it calls free
+// inside an exception frame). The host libc owns the heap, so it is free.
+// Some callers pass a second size argument; it is ignored, as in retail.
+extern "C" void fn_80006E00(void* p)
+{
+    free(p);
+}
+
 // fn_80006E4C: the malloc entry the engine uses (0x8C bytes: it rounds a zero
 // size up to 4, retries through the out-of-memory handler and reports when
 // there is none). The host libc replaces the retail heap, so it is malloc.
