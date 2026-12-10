@@ -218,4 +218,72 @@ struct TwinRefArray {
     void* vtable;       // 0x10
 };
 
+// --- shapes of the near-twin units (distance-1 band) ------------------------
+
+// word move: copy +0x18 to +0x14
+struct TwinMove14_18 {
+    u8 pad0[0x14];
+    s32 f14;            // 0x14
+    s32 f18;            // 0x18
+};
+
+// array of words at +0x10
+struct TwinArray16 {
+    u8 pad0[0x10];
+    s32* items;         // 0x10
+};
+
+// one pointer at +0
+struct TwinObj0Ptr {
+    void* p;            // 0x00
+};
+
+// a word and a pointer
+struct TwinObj4Ptr {
+    s32 f0;             // 0x00
+    void* p;            // 0x04
+};
+
+// one pointer at +0x10
+struct TwinObj10Ptr {
+    u8 pad0[0x10];
+    void* p;            // 0x10
+};
+
+// one pointer at +0x30
+struct TwinObj30Ptr {
+    u8 pad0[0x30];
+    void* p;            // 0x30
+};
+
+// TwinOwnedAction12 with an int argument in the last slot (vtable +0x34)
+struct TwinOwnedAction12i : TwinOwned {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11(int);
+};
+
+// a string pointer at +0x8 of the wrapped object, and a bare char pointer
+struct TwinStr8 {
+    u8 pad0[8];
+    char* str;          // 0x08
+};
+
+struct TwinWrapStr8 {
+    TwinStr8* f0;       // 0x00
+};
+
+struct TwinChars {
+    char* f0;           // 0x00
+};
+
 #endif
