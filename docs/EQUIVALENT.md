@@ -184,3 +184,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_54cec.cpp` | `fn_80054CEC` | 124 | 61.3 | string-ref assignment (addRef new, release old, store); retail materialises the 8-byte header in `r4` and reads count/block through it, GC/2.7 folds every access onto `_p` (the known fold, see `fn_80058140`), 4 bytes shorter |
 | `ig/igA_4fe60.cpp` | `fn_8004FE60` | 232 | 99.4 | same instructions; retail keeps the context pointer in r6 and the old pool in r5, GC/2.7 colours them the other way round (6 words) |
 | `ig/igA_50a68.cpp` | `fn_80050A68` | 2344 | 84.6 | same config-read sequence, context stores, pool creation and string releases; GC/2.7 keeps 0x284 more bytes (string-reference temporaries and vtable call setup) |
+| `ig/igA_513b8.cpp` | `fn_800513B8` | 1108 | 79.4 | same pool block-statistics dump (block list walk, sorted array, per-block print) and collection sweep; GC/2.7 keeps the pool statistics block in a 0x40 smaller frame and folds two loop counters |
+| `ig/igA_513b8.cpp` | `fn_8005180C` | 420 | 81.0 | same de-duplicated collection walk and name formatting; the stack name buffer and the string copy differ by 60 bytes |
