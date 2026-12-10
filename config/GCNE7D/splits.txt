@@ -6049,6 +6049,9 @@ main/twins/t_8009e38c.cpp:
 main/twins/t_8009e4ac.cpp:
 	.text       start:0x8009E4AC end:0x8009E4F8
 
+ig/igA_8009E4F8.cpp:
+	.text       start:0x8009E4F8 end:0x8009E924
+
 main/twins/t_8009e924.cpp:
 	.text       start:0x8009E924 end:0x8009E934
 

@@ -587,3 +587,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80071934.cpp` | `fn_80071934` | 152 | 76.16 (unit) | unsigned-value text intern: same sprintf into a 0x404-byte buffer, lazy lbl_802333A8 pool init and fn_800468DC; register allocation and stack frame differ |
 | `ig/igA_800722D8.cpp` | `fn_800722D8` | 160 | 73.22 (unit) | 64-bit text intern: same sprintf with the two words in r5/r6, pool init and fn_800468DC; register allocation differs |
 | `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 76.16 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
+| `ig/igA_8009E4F8.cpp` | `fn_8009E4F8` | 92 | 78.83 | singleton getter: same lazy fn_80054328 initialisation of lbl_80239838 from three string offsets and return; register allocation differs |
+| `ig/igA_8009E4F8.cpp` | `fn_8009E67C` | 96 | 91.46 | callback gate: same default-true when the +0x20 callback is null, then the +0x5C vtable call; one register differs |
