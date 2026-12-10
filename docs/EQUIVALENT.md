@@ -341,3 +341,16 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800658A4.cpp` | `fn_800658A4` | 736 | 10.7 | merge sub-objects by name; same calls and refcount sequence, different register allocation |
 | `ig/igA_800658A4.cpp` | `fn_80065B84` | 552 | 21.6 | rebuild the default object graph; same vtable slots and lookups |
 | `ig/igA_800658A4.cpp` | `fn_80065DAC` | 156 | 8.1 | resolve the name and finalise the object; same calls |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F3B8` | 444 | 63.2 | debug dump of the page-tag table; same loops, format offsets and sink vtable call, register allocation differs |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F574` | 360 | 68.9 | dump of one address window; same page walk, bounds and formats, different schedule |
+| `ig/igA_8006F790.cpp` | `fn_8006F790` | 24 | 90.0 | 2-bit tag read; same word index and shift |
+| `ig/igA_8006F790.cpp` | `fn_8006F7A8` | 40 | 94.0 | 2-bit tag write; same mask/insert |
+| `ig/igA_8006F790.cpp` | `fn_8006F7D0` | 96 | n/a | fill a run of tags; retail keeps the loop counter in the condition, no diff row was produced |
+| `ig/igA_8006F790.cpp` | `fn_8006F830` | 144 | 22.2 | compare a run against a value; same loop and early exits, mwcc hoists the count test |
+| `ig/igA_8006F790.cpp` | `fn_8006F8C0` | 96 | 21.0 | tag histogram; same table read and increment, different index registers |
+| `ig/igA_8006FA80.cpp` | `fn_8006FA80` | 76 | 99.4 | refresh the cached handle from vtable +0x9C; same call and store |
+| `ig/igA_8006FA80.cpp` | `fn_8006FACC` | 172 | 94.7 | locked push of a refcounted object; same lock pair, growth test and store |
+| `ig/igA_8006FA80.cpp` | `fn_8006FB78` | 180 | 91.8 | locked remove; same linear search, erase call and unlock |
+| `ig/igA_8006FA80.cpp` | `fn_8006FC2C` | 56 | 77.9 | lock enter with a hidden result; same vtable call |
+| `ig/igA_8006FA80.cpp` | `fn_8006FC64` | 152 | 72.1 | create the singleton, stamp it, publish and release one reference; same calls |
+| `ig/igA_8006FA80.cpp` | `fn_8006FCFC` | 188 | 78.5 | release the singleton and its cached object; same refcount masks and calls |
