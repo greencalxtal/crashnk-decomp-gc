@@ -364,3 +364,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800699AC.cpp` | `fn_80069A78` | 120 | 92.8 | build a string from self and install it; same calls |
 | `ig/igA_800699AC.cpp` | `fn_80069AF0` | 120 | 92.8 | identical body to fn_80069A78 |
 | `ig/igA_800699AC.cpp` | `fn_80069B68` | 216 | 65.2 | build two strings then compare them; same three calls, the null cases are computed exactly as retail |
+| `ig/igA_80069550.cpp` | `fn_80069550` | 168 | 90.2 | intern a key into self+0x20; same lazy table, swap and release |
+| `ig/igA_80069550.cpp` | `fn_800695F8` | 144 | 77.6 | aligned size of the interned string; same guard, build and release |
+| `ig/igA_80069550.cpp` | `fn_80069688` | 604 | 52.4 | intern a counted string, copying it when no NUL is inside the count; same scan, endian hook and return size |
+| `ig/igA_80069550.cpp` | `fn_800698E4` | 192 | 68.4 | serialise a string as [aligned size][text]; same null case, endian hook and padding |
