@@ -13174,10 +13174,14 @@ t_258b54
 	float_sinit fn_1_258B54
 t_258cbc
 	set_labels_then_call fn_1_258CBC s1=lbl_1_data_35668 s2=lbl_1_data_34068 s3=lbl_1_data_3CF0 s4=fn_1_236F64
+t_259098
+	ternary_or_20 fn_1_259098
 t_25927c
 	float_sinit fn_1_25927C
 t_259498
 	float_sinit fn_1_259498
+t_259d14
+	ternary_or_20 fn_1_259D14
 t_259f38
 	float_sinit fn_1_259F38
 t_259f68

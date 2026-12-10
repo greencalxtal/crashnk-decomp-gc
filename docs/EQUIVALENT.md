@@ -592,3 +592,17 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_138cf0.cpp` | `fn_1_138CF0` | 104 | 67.2 | lazy virtual fetch through slot 0x98 with an 8-byte result buffer and an out word; the sret call shape and register choice differ |
 | `rel/rel_1449e8.cpp` | `fn_1_1449E8` | 108 | 84.4 | allocator slot 0x1C for 0x13C bytes then `fn_1_144AA8(object, self, a, b)`; same calls, register allocation differs |
 | `rel/rel_17a87c.cpp` | `fn_1_17A87C` | 104 | 71.0 | callback install: same context load, old-handler save, slot store and bss fields; GC/7.2 rematerialises the bss and context bases instead of keeping them |
+| `ig/igA_800872DC.cpp` | `fn_800872DC` | 1280 | 75.88 | sorted-container lookup: same two binary searches, key vtable slot +0x4C, refcounted create-or-find and list append with the same calls in the same order; the helpers stay out of line (retail inlines them) so register allocation and instruction count differ |
+| `ig/igA_80097298.cpp` | `fn_800972CC` | 684 | 61.7 | mode dispatch: same fn_800E78EC argument sets per mode branch (0/2/3), per-element fn_800E8A64 loop, +0x50 slot swap and the four trailing mode calls; register allocation and branch layout differ |
+| `ig/igA_80097298.cpp` | `fn_80097578` | 276 | 94.0 | element setter: same refcount swap, lazy fn_8005BAB8 grow and bounds-checked store; one register differs |
+| `ig/igA_80097298.cpp` | `fn_8009768C` | 40 | 72.5 | element getter: same +0x30 / list[index-1] load; GC/2.7 schedules the index scale differently |
+| `ig/igA_8006D96C.cpp` | `fn_8006D96C` | 264 | 71.73 (unit) | meta-field registration: same fn_80056B18/fn_800566BC/fn_80056688 calls, index scan and fn_800565F4/fn_80056674/fn_80056738 tail with the previous return kept in r3 for fn_8005A4DC/fn_80072D28/fn_80045A94; register allocation differs |
+| `ig/igA_8006DB14.cpp` | `fn_8006DB14` | 100 | 68.4 | cursor arithmetic: same two stores, unsigned div/mod count update; GC/2.7 keeps the quotient in a different register |
+| `ig/igA_8006DB14.cpp` | `fn_8006DB78` | 164 | 94.68 | buffer setup: same fn_800281F0 grow check, +0x74 vtable call and three fn_8006C978/fn_8006C980/fn_8006C988 pairs; one register differs |
+| `ig/igA_8006EF64.cpp` | `fn_8006EF64` | 232 | 96.47 | timing snapshot: same +0x30 vtable clock call, -1 fallback, 0x40-slot memset loop and six output stores; one word differs |
+| `ig/igA_800710F8.cpp` | `fn_800710F8` | 52 | 99.23 | byte forwarder to vtable slot 0x80 through a stack copy; one word differs in the stack address setup |
+| `ig/igA_80071934.cpp` | `fn_80071934` | 152 | 76.16 (unit) | unsigned-value text intern: same sprintf into a 0x404-byte buffer, lazy lbl_802333A8 pool init and fn_800468DC; register allocation and stack frame differ |
+| `ig/igA_800722D8.cpp` | `fn_800722D8` | 160 | 73.22 (unit) | 64-bit text intern: same sprintf with the two words in r5/r6, pool init and fn_800468DC; register allocation differs |
+| `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 76.16 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
+| `ig/igA_8009E4F8.cpp` | `fn_8009E4F8` | 92 | 78.83 | singleton getter: same lazy fn_80054328 initialisation of lbl_80239838 from three string offsets and return; register allocation differs |
+| `ig/igA_8009E4F8.cpp` | `fn_8009E67C` | 96 | 91.46 | callback gate: same default-true when the +0x20 callback is null, then the +0x5C vtable call; one register differs |
