@@ -579,3 +579,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80097298.cpp` | `fn_800972CC` | 684 | 61.7 | mode dispatch: same fn_800E78EC argument sets per mode branch (0/2/3), per-element fn_800E8A64 loop, +0x50 slot swap and the four trailing mode calls; register allocation and branch layout differ |
 | `ig/igA_80097298.cpp` | `fn_80097578` | 276 | 94.0 | element setter: same refcount swap, lazy fn_8005BAB8 grow and bounds-checked store; one register differs |
 | `ig/igA_80097298.cpp` | `fn_8009768C` | 40 | 72.5 | element getter: same +0x30 / list[index-1] load; GC/2.7 schedules the index scale differently |
+| `ig/igA_8006D96C.cpp` | `fn_8006D96C` | 264 | 71.73 (unit) | meta-field registration: same fn_80056B18/fn_800566BC/fn_80056688 calls, index scan and fn_800565F4/fn_80056674/fn_80056738 tail with the previous return kept in r3 for fn_8005A4DC/fn_80072D28/fn_80045A94; register allocation differs |
+| `ig/igA_8006DB14.cpp` | `fn_8006DB14` | 100 | 68.4 | cursor arithmetic: same two stores, unsigned div/mod count update; GC/2.7 keeps the quotient in a different register |
+| `ig/igA_8006DB14.cpp` | `fn_8006DB78` | 164 | 94.68 | buffer setup: same fn_800281F0 grow check, +0x74 vtable call and three fn_8006C978/fn_8006C980/fn_8006C988 pairs; one register differs |
+| `ig/igA_8006EF64.cpp` | `fn_8006EF64` | 232 | 96.47 | timing snapshot: same +0x30 vtable clock call, -1 fallback, 0x40-slot memset loop and six output stores; one word differs |
+| `ig/igA_800710F8.cpp` | `fn_800710F8` | 52 | 99.23 | byte forwarder to vtable slot 0x80 through a stack copy; one word differs in the stack address setup |
