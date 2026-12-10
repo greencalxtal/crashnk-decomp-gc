@@ -16,6 +16,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from tools.find_twins import unit_cflags as twin_unit_cflags
 from tools.find_twins import write_sources as write_twin_sources
 from tools.normalize_splits import (
     sync_generated_splits_back,
@@ -2053,10 +2054,22 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
 # units live under rel/twins/, the DOL units under main/twins/.
 _twin_sources = config.build_dir / config.version / "twins"
 _twin_names = write_twin_sources(_twin_sources)
+# A template may ask for another flag set with `//@ cflags: <key>` (its copies
+# need it, e.g. `speed` for a group retail compiled with -O4,p). The key is
+# mapped here to a cflags_* list; an unmapped key is an error, not a silent
+# fallback to the lib flags.
+_twin_cflags = twin_unit_cflags()
+_twin_flag_sets = {"speed": cflags_rel_speed}
+_twin_flags = {
+    name: _twin_flag_sets[key] for name, key in _twin_cflags.items() if key in _twin_flag_sets
+}
+if len(_twin_flags) != len(_twin_cflags):
+    _unknown = sorted(set(_twin_cflags.values()) - set(_twin_flag_sets))
+    sys.exit(f"unknown twin cflags key(s): {', '.join(_unknown)}")
 _rel_lib = next(lib for lib in config.libs if lib["lib"] == "rel")
 _engine_lib = next(lib for lib in config.libs if lib["lib"] == "engine")
 _rel_lib["objects"] += [
-    Object(Matching, name, src_dir=_twin_sources)
+    Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
     for name in _twin_names if not name.startswith("main/")
 ]
 _engine_lib["objects"] += [
