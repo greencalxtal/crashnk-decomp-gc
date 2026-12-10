@@ -26,13 +26,13 @@ match their retail SHA-1s):
 
 | metric | value |
 |---|---|
-| Code decompiled | **3.07 %** (155,480 / 5,062,240 bytes) |
-| Functions matched | 1,228 / 22,049 |
-| Matched or equivalent (`docs/EQUIVALENT.md`) | 3.08 % (1,231 functions) |
-| Source units complete | 702 / 2,009 |
+| Code decompiled | **13.67 %** (691,756 / 5,062,240 bytes) |
+| Functions matched | 8,653 / 22,049 |
+| Matched or equivalent (`docs/EQUIVALENT.md`) | 14.26 % (8,777 functions) |
+| Source units complete | 6,234 / 9,988 |
 
-Run `ninja progress` after any build; the raw numbers come from
-`build/GCNE7D/report.json` (objdiff format).
+After any build, `python3 tools/update_readme.py` rewrites this table from
+`build/GCNE7D/report.json` (objdiff format); `--check` fails when it drifts.
 
 The project is **not yet listed** on [decomp.fun](https://decomp.fun)
 (the successor of decomp.dev, which is no longer accepting new projects).

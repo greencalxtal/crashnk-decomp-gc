@@ -24,6 +24,20 @@ nearest auto object: build/GCNE7D/main_rel/obj/auto_00_000A20E4_text.o
    ...
 ```
 
+## `tools/update_readme.py`
+
+Write the progress table of `README.md` from `build/GCNE7D/report.json`, so
+the README cannot drift from the build.
+
+```sh
+python3 tools/update_readme.py          # update README.md in place
+python3 tools/update_readme.py --check  # exit 1 if it is out of date
+```
+
+It prints the same numbers as `ninja progress` (matched code and functions,
+plus the partial functions of the units marked `Equivalent(...)` in
+`configure.py`).
+
 ## `scripts/verify_units.py`
 
 Compare every carved unit's built C object against its dtk target object,
