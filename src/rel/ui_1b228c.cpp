@@ -1,7 +1,8 @@
 // REL unit .text 0x1B228C..0x1B2418: constructor of one instantiation of the
 // reference-counted pointer array of rel/ui_1b21d0.cpp (44 more copies in
-// tu_1b1a94). Equivalent, not matching: see docs/EQUIVALENT.md. Names are
-// placeholders: only offsets and callees are verified from the retail code.
+// tu_1b1a94). Matched: the loop takes the item slot by reference, which keeps
+// the array base in one register like retail. Names are placeholders: only
+// offsets and callees are verified from the retail code.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -79,18 +80,19 @@ extern "C" RefArray* fn_1_1B228C(RefArray* self, s32 n) {
             void* m = lbl_1_bss_730->member;
             tmp.release();
             RefObj* o = fn_1_19A8B4(m);
+            RefObj*& slot = self->items[i];
             tmp.ptr = o;
             if (o != 0) {
                 o->refs++;
             }
-            RefObj* old = self->items[i];
+            RefObj* old = slot;
             if (old != 0) {
                 old->refs--;
                 if ((old->refs & 0x7FFFFF) == 0) {
                     fn_800590E4(old);
                 }
             }
-            self->items[i] = o;
+            slot = o;
         }
         tmp.release();
     } else {
