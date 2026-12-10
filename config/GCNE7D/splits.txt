@@ -3058,11 +3058,17 @@ main/twins/t_80066cd4.cpp:
 main/twins/t_80066ce4.cpp:
 	.text       start:0x80066CE4 end:0x80066D74
 
+ig/igMeta_80066E3C.cpp:
+	.text       start:0x80066E3C end:0x80066E44
+
 main/twins/t_80066e44.cpp:
 	.text       start:0x80066E44 end:0x80066E54
 
 main/twins/t_80066e54.cpp:
 	.text       start:0x80066E54 end:0x80066E64
+
+ig/igMeta_80066E78.cpp:
+	.text       start:0x80066E78 end:0x80066E80
 
 main/twins/t_80066e80.cpp:
 	.text       start:0x80066E80 end:0x80066E94
@@ -3084,6 +3090,9 @@ ig/igMeta_80067AB8.cpp:
 
 main/twins/t_80067b6c.cpp:
 	.text       start:0x80067B6C end:0x80067B7C
+
+ig/igMeta_80067B7C.cpp:
+	.text       start:0x80067B7C end:0x80067B84
 
 main/twins/t_80067b84.cpp:
 	.text       start:0x80067B84 end:0x80067B8C
@@ -3256,6 +3265,9 @@ main/twins/t_8006c854.cpp:
 main/twins/t_8006c8a0.cpp:
 	.text       start:0x8006C8A0 end:0x8006C978
 
+ig/igMeta_8006C978.cpp:
+	.text       start:0x8006C978 end:0x8006C980
+
 main/twins/t_8006c980.cpp:
 	.text       start:0x8006C980 end:0x8006C988
 
@@ -3274,6 +3286,12 @@ main/twins/t_8006d36c.cpp:
 main/twins/t_8006d490.cpp:
 	.text       start:0x8006D490 end:0x8006D4DC
 
+ig/igMeta_8006D5F0.cpp:
+	.text       start:0x8006D5F0 end:0x8006D5F8
+
+ig/igMeta_8006D6A8.cpp:
+	.text       start:0x8006D6A8 end:0x8006D6B0
+
 main/twins/t_8006d6b0.cpp:
 	.text       start:0x8006D6B0 end:0x8006D6D0
 
@@ -3291,6 +3309,9 @@ main/twins/t_8006d920.cpp:
 
 main/twins/t_8006da74.cpp:
 	.text       start:0x8006DA74 end:0x8006DB04
+
+ig/igMeta_8006DB04.cpp:
+	.text       start:0x8006DB04 end:0x8006DB0C
 
 main/twins/t_8006db0c.cpp:
 	.text       start:0x8006DB0C end:0x8006DB14
@@ -3324,6 +3345,9 @@ ig/igMeta_8006EA68.cpp:
 
 ig/igMeta_8006EB0C.cpp:
 	.text       start:0x8006EB0C end:0x8006EB30
+
+ig/igMeta_8006EF34.cpp:
+	.text       start:0x8006EF34 end:0x8006EF44
 
 main/twins/t_8006ef44.cpp:
 	.text       start:0x8006EF44 end:0x8006EF64
@@ -3405,6 +3429,9 @@ main/twins/t_80070b5c.cpp:
 
 main/twins/t_80070b78.cpp:
 	.text       start:0x80070B78 end:0x80070BE8
+
+ig/igMeta_80070BE8.cpp:
+	.text       start:0x80070BE8 end:0x80070BF4
 
 main/twins/t_80070bf4.cpp:
 	.text       start:0x80070BF4 end:0x80070C14
