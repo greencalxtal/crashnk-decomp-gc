@@ -797,3 +797,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AEFB0.cpp` | `fn_800AEFB0` | 196 | 87.0 | sibling of `fn_800AD448` with the lbl_80207F74 vtable; same difference |
 | `ig/igA_800AF57C.cpp` | `fn_800AF57C` | 196 | 87.0 | sibling of `fn_800AD448` with the lbl_802080C0 vtable; same difference |
 | `ig/igA_800AEA28.cpp` | `fn_800AEA28` | 224 | 82.3 | factory + destructor chain with two vtables before the string release at +12; same calls, same string-header addressing difference |
+| `ig/igA_800AA9E8.cpp` | `fn_800AA9E8` | 144 | 55.5 | registers a global object with the tables at lbl_802078B8 and installs fn_800A669C at +0x34; same calls, GC/2.7 keeps the table base in a different register and saves three registers inline instead of _savegpr_29 |
+| `ig/igA_800AD118.cpp` | `fn_800AD118` | 184 | 42.1 | registers a global object with lbl_80207B10, sets a default vector via fn_800ADC60 and a float via fn_8003A1D4; same calls and arguments, register allocation and the vector store schedule differ |

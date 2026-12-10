@@ -7001,6 +7001,9 @@ ig/igMeta_800AA878.cpp:
 main/twins/t_800aa99c.cpp:
 	.text       start:0x800AA99C end:0x800AA9E8
 
+ig/igA_800AA9E8.cpp:
+	.text       start:0x800AA9E8 end:0x800AAA78
+
 main/twins/t_800aaa78.cpp:
 	.text       start:0x800AAA78 end:0x800AAAA8
 
@@ -7054,6 +7057,9 @@ ig/igMeta_800ACFA8.cpp:
 
 main/twins/t_800ad0cc.cpp:
 	.text       start:0x800AD0CC end:0x800AD118
+
+ig/igA_800AD118.cpp:
+	.text       start:0x800AD118 end:0x800AD1D0
 
 main/twins/t_800ad1d0.cpp:
 	.text       start:0x800AD1D0 end:0x800AD200
