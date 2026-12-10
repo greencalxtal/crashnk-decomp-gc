@@ -588,7 +588,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_139724.cpp` | `fn_1_139A64` | 1024 | 52.2 | three-level decimal normalisation with recursion; same loops, comparisons and stores, GC/2.7 pools the 0x4330 bias constant and colours the float registers differently |
 | `rel/rel_139724.cpp` | `fn_1_139E64` | 1112 | 49.3 | float conversion (integer digits, fraction digits, width/precision padding, no exponent); same calls and 0x137 digit cap, different float-register allocation |
 | `rel/rel_38434.cpp` | `fn_1_38434` | 644 | 80.7 | boot-manager constructor: same allocator slot calls, lazy singletons and free-list ring; the object fields are modelled by offset, GC/2.7 allocates registers differently |
-| `rel/rel_c51c4.cpp` | `fn_1_C51C4` | 104 | 61.5 | constructor: same `fn_1_C28D8` call with the rodata float and 0x2F, vtable pair and field stores; GC/2.7 materialises the vtable and float bases at different points |
 | `rel/rel_138cf0.cpp` | `fn_1_138CF0` | 104 | 67.2 | lazy virtual fetch through slot 0x98 with an 8-byte result buffer and an out word; the sret call shape and register choice differ |
 | `rel/rel_1449e8.cpp` | `fn_1_1449E8` | 108 | 84.4 | allocator slot 0x1C for 0x13C bytes then `fn_1_144AA8(object, self, a, b)`; same calls, register allocation differs |
 | `rel/rel_17a87c.cpp` | `fn_1_17A87C` | 104 | 71.0 | callback install: same context load, old-handler save, slot store and bss fields; GC/7.2 rematerialises the bss and context bases instead of keeping them |
@@ -613,3 +612,38 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_ad1b8.cpp` | `fn_1_AD1B8` | 116 | 95.7 | five-slot setter: same bounds, copy call and flag byte; the index scaling is scheduled differently |
 | `rel/rel_1c4d7c.cpp` | `fn_1_1C4D7C` | 156 | 88.2 | element release loop: same fetch call, refcount decrement and low-23-bit free test; GC/2.7 colours the loop index and item differently |
 | `rel/rel_2780ec.cpp` | `fn_1_2780EC` | 128 | 69.2 | 0x18-byte array teardown calling fn_1_2759A4(element, 0) from the end; same loop and count clear, the element pointer arithmetic is scheduled differently |
+| `rel/rel_b8f44.cpp` | `fn_1_B8F44` | 116 | 93.1 | constructor: same base-constructor call and field stores; retail also loads the two dead arguments (r6=3, r7=0x24) before the call, GC/2.7 drops them |
+| `rel/rel_b8f44.cpp` | `fn_1_B8FB8` | 580 | 55.9 | same calls and arguments (two matrix queries, scaled position vector, event handles by id); GC/2.7 materialises the scale expression and the float constants in a different order and keeps a different callee-saved set |
+| `rel/rel_b8f44.cpp` | `fn_1_B91FC` | 180 | 77.8 | same release sequence and vtable +0x2C dispatch; GC/2.7 keeps the vtable base in r5 where retail reuses r12 |
+| `rel/rel_b9ef8.cpp` | `fn_1_B9EF8` | 80 | 80.0 | same two range tests and vtable +0x34 call; retail branches around the call with `bgt`+`b` where GC/2.7 emits `ble`, and the vtable base is r4 instead of r12 |
+| `rel/rel_ba1f0.cpp` | `fn_1_BA1F0` | 8 | n/a | adjustor thunk: retail tail-calls (`addi r3,r3,-0x30; b`), GC/2.7 emits a full call frame |
+| `rel/rel_bb54c.cpp` | `fn_1_BB54C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_bc06c.cpp` | `fn_1_BC06C` | 80 | 80.0 | same range-test shape as `fn_1_B9EF8` |
+| `rel/rel_bc180.cpp` | `fn_1_BC180` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_bd764.cpp` | `fn_1_BD764` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` (`fn_1_BD76C` matches) |
+| `rel/rel_be794.cpp` | `fn_1_BE794` | 80 | 80.0 | same range-test shape as `fn_1_B9EF8` |
+| `rel/rel_beb3c.cpp` | `fn_1_BEB3C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_cf18c.cpp` | `fn_1_CF18C` | 56 | 71.4 | constructor with three inlined base-vtable stores: same 14 instructions, only the materialisation order of the CD54/11DF0 addresses and `li r6,0` differs |
+| `rel/rel_d10f0.cpp` | `fn_1_D10F0` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_d10f0.cpp` | `fn_1_D10F8` | 56 | 71.4 | same constructor shape as `fn_1_CF18C` (11E88 vtable) |
+| `rel/rel_df638.cpp` | `fn_1_DF638` | 60 | 87.5 | flag store and query call: same call and normalized byte result; GC/2.7 materialises the 0x80000000 constant twice (store constant in r5, argument in r4) where retail reuses r4, one word longer |
+| `rel/rel_e1b6c.cpp` | `fn_1_E1B6C` | 60 | 80.0 | constructor with three inlined base-vtable stores: same 15 instructions; retail hoists `li r6,15` before the second address build, GC/2.7 after it |
+| `rel/rel_e1e4c.cpp` | `fn_1_E1E4C` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 14, 12788) |
+| `rel/rel_e2564.cpp` | `fn_1_E2564` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 17, 127A0) |
+| `rel/rel_bd830.cpp` | `fn_1_BD830` | 128 | 78.8 | bit-array advance and read; same cursor/capacity test, shift and byte load; GC/2.7 keeps the mask and byte in other registers, one word longer |
+| `rel/rel_bd830.cpp` | `fn_1_BD8B0` | 24 | 83.3 | nonzero test of the word at +0x104 stored as a byte; GC/2.7 emits the same `neg`/`andc`/`srwi` idiom with one register choice differing |
+| `rel/rel_c1604.cpp` | `fn_1_C1604` | 216 | 81.5 | mask test, index switch (9: flush and reset the +0x80 pair, 0: arm a 1000-unit timer) and the two bit clears; GC/2.7 colours the switch temporaries differently and drops four dead words |
+| `rel/rel_c4fa0.cpp` | `fn_1_C4FA0` | 300 | 68.3 | type switch creating one of five named resources through fn_1_68E30, then configure and tail call; GC/2.7 rematerialises the name-table base per case and keeps 82 instructions against 75 |
+| `rel/rel_c43a4.cpp` | `fn_1_C43A4` | 124 | 96.8 | base constructor, two vtable/field stores, saved argument and handle release; one word differs: GC/2.7 loads the rodata float with an updating `lfsu` where retail uses plain `lfs` |
+| `rel/rel_c43a4.cpp` | `fn_1_C4420` | 136 | 97.1 | same shape with the two floats copied from lbl_1_bss_1ED2C; the same `lfsu`-for-`lfs` word |
+| `rel/rel_c51c4.cpp` | `fn_1_C51C4` | 104 | 96.2 | constructor: same base call (float lbl_1_rodata_15400, 47) and stores; retail schedules the rodata `lfs` before the frame stores, GC/2.7 after them |
+| `rel/rel_c5c80.cpp` | `fn_1_C5C80` | 104 | 96.3 | same base call, vtable/field stores and resource creation; GC/2.7 sets r6=0 for the dead fourth `fn_1_68E30` argument where retail leaves the address register in r6 |
+| `rel/rel_d4468.cpp` | `fn_1_D4468` | 104 | 84.6 | same two handle tests, clear stores and vtable +0x34 call with 0; GC/2.7 swaps the `cmplw` operands and keeps the vtable base in r5 instead of r12 |
+| `rel/rel_c699c.cpp` | `fn_1_C699C` | 108 | 88.9 | same vtable slot 0x1C allocation (272) and conditional init call; GC/2.7 colours the saved self/result registers differently around the vtable load |
+| `rel/rel_ca3cc.cpp` | `fn_1_CA3CC` | 108 | 88.9 | same shape as `fn_1_C699C` (256 bytes, `fn_1_CA500`) |
+| `rel/rel_c86c8.cpp` | `fn_1_C86C8` | 120 | 96.7 | id change test, cache store, resolve and forward; one word differs: `cmpw` in retail vs `cmplw` (equality only, same result) |
+| `rel/rel_d2cf8.cpp` | `fn_1_D2CF8`, `fn_1_D2D00` | 8 each | n/a | adjustor thunks (`fn_1_D29E4`, `fn_1_D29B4`), same shape as `fn_1_BA1F0` |
+| `rel/rel_d4558.cpp` | `fn_1_D4558`, `fn_1_D4560` | 8 each | n/a | adjustor thunks (`fn_1_D4468`, `fn_1_D4438`), same shape as `fn_1_BA1F0` |
+| `rel/rel_dc5d8.cpp` | `fn_1_DC5D8`, `fn_1_DC5E0` | 8 each | n/a | adjustor thunks (`fn_1_DC44C`, `fn_1_DC41C`), same shape as `fn_1_BA1F0` |
+| `rel/rel_dea14.cpp` | `fn_1_DEA14`, `fn_1_DEA1C` | 8 each | n/a | adjustor thunks (`fn_1_DE950`, `fn_1_DE944`), same shape as `fn_1_BA1F0` |
+| `rel/rel_cabf8.cpp` | `fn_1_CABF8` | 124 | 74.2 | constructor: same base call (45), vtable stores and resource creation; GC/2.7 folds the redundant self copy and colours the vtable temporaries differently |
