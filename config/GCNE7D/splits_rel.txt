@@ -12463,7 +12463,13 @@ rel/twins/t_2360dc.cpp:
 	.text       start:0x002360DC end:0x00236124
 
 auto/tu_236124.cpp:
-	.text       start:0x00236124 end:0x00237090
+	.text       start:0x00236124 end:0x00236370
+
+rel/rel_236370.cpp:
+	.text       start:0x00236370 end:0x002363E4
+
+auto/tu_2363e4.cpp:
+	.text       start:0x002363E4 end:0x00237090
 	.ctors      start:0x000006A0 end:0x000006A4
 
 auto/tu_237090.cpp:
