@@ -1634,6 +1634,9 @@ main/twins/t_8004b0a8.cpp:
 main/twins/t_8004b124.cpp:
 	.text       start:0x8004B124 end:0x8004B15C
 
+ig/igA_4b198.cpp:
+	.text       start:0x8004B198 end:0x8004B1D4
+
 main/twins/t_8004b2c0.cpp:
 	.text       start:0x8004B2C0 end:0x8004B2E0
 

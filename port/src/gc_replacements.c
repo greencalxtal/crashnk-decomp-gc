@@ -61,6 +61,12 @@ unsigned long long __cvt_dbl_usll(float v)
     return (unsigned long long)(double)v;
 }
 
+/* fdlibm pow (src/runtime/MSL_C/Math/e_pow.c); the host libm replaces it. */
+double __ieee754_pow(double x, double y)
+{
+    return pow(x, y);
+}
+
 /* MSL's case-insensitive string compare (stricmp over __upper_map). The host
  * libc's C-locale strcasecmp is the same ordering. */
 int fn_8003D81C(const char *a, const char *b)
