@@ -215,3 +215,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80053808.cpp` | `fn_8005390C` | 232 | 96.4 | lookup that rebinds a serialized id and caches the class meta at +0x3C; same guards, singleton vtable call and stores, the id temporary stays in r0 where retail keeps it in r3 |
 | `ig/igMeta_80053808.cpp` | `fn_800539F4` | 196 | 97.0 | byte compare of two referenced objects; same length calls and byte loop, GC/2.7 walks the second pointer in r29 where retail keeps it in r3 |
 | `ig/igMeta_80053F08.cpp` | `fn_80053F08` | 548 | 65.7 | igMetaField meta initialiser: same call sequence, table offsets and field stores; GC/2.7 colours the meta, the list index and the table base into different callee-saved registers throughout |
+| `ig/igA_541bc.cpp` | `fn_800541BC` | 228 | 90.7 | name lookup over two parallel arrays; same strcmp walk, string release and result stores, register choice differs |
+| `ig/igA_541bc.cpp` | `fn_800542A0` | 136 | 79.7 | id lookup; same guard, element scan and out store, GC/2.7 keeps the out pointer in r3 (retail r31) and colours the index and data base differently |
+| `ig/igA_541bc.cpp` | `fn_80054328` | 724 | 75.6 | map entry builder (intern, array sizing, per-element ref assignments); same call sequence and refcount blocks, register colouring and the pool reload order differ |
