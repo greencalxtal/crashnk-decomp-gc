@@ -30,6 +30,10 @@ extern "C" {
 // igArenaMemoryPool igMetaObject through fn_80057240 (the generic
 // igMetaObject builder, "igMetaObject: " string).
 void igArenaMemoryPool_getMetaObject(igMetaObject** out);
+// DOL 0x8001CA00: decompiled (src/ig/igMeta_8001CA00.cpp). Builds the engine
+// context lbl_802329D0 the first time it runs; fn_1_8 calls it as (3000)
+// before the memory subsystem.
+void fn_8001CA00(int arg);
 // DOL 0x80052638: not decompiled yet (trap stub). Same shape for igMemoryPool,
 // the pool base class.
 void igMemoryPool_getMetaObject(igMetaObject** out);
@@ -112,7 +116,16 @@ static void stage_arena_getMemorySize(void *)
     printf("      getMemorySize(payload) = 0x%X\n", (unsigned)size);
 }
 
-// 3. igMetaObject registry: the first class meta object the engine builds.
+// 3. The engine context: fn_8001CA00 builds the 0x39C-byte igContext that
+// lbl_802329D0 names (fn_1_8 calls it with 3000 early in the boot). The meta
+// registry reads it, so it runs before stages 4-5.
+static void stage_engine_context(void *)
+{
+    fn_8001CA00(3000);
+    expect_result(lbl_802329D0 != nullptr, "fn_8001CA00 created the engine context lbl_802329D0");
+}
+
+// 4. igMetaObject registry: the first class meta object the engine builds.
 // Real decompiled code (igMeta_8001C578.cpp) from here on.
 static void stage_meta_registry(void *)
 {
@@ -122,7 +135,7 @@ static void stage_meta_registry(void *)
     expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
 }
 
-// 4. igMemory pools: the pool base class meta object.
+// 5. igMemory pools: the pool base class meta object.
 static void stage_memory_pool_meta(void *)
 {
     igMetaObject *meta = nullptr;
@@ -131,14 +144,14 @@ static void stage_memory_pool_meta(void *)
     expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
 }
 
-// 5. The engine memory subsystem: fn_1_208 ends by creating the global
+// 6. The engine memory subsystem: fn_1_208 ends by creating the global
 // allocator (lbl_1_bss_894) that the pool table and everything after use.
 static void stage_memory_subsystem(void *)
 {
     fn_1_208();
 }
 
-// 6. The REL boot step "initIGMemPools".
+// 7. The REL boot step "initIGMemPools".
 static void stage_init_igmempools(void *)
 {
     alignas(16) static unsigned char self[0x100];
@@ -149,6 +162,7 @@ static void stage_init_igmempools(void *)
 static const Stage kStages[] = {
     {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
+    {"engine-context", "fn_8001CA00 builds the engine context lbl_802329D0", stage_engine_context, 0},
     {"meta-registry", "igMetaObject registry: igArenaMemoryPool_getMetaObject", stage_meta_registry, 0},
     {"pool-meta", "igMemoryPool_getMetaObject", stage_memory_pool_meta, 0},
     {"memory-subsystem", "REL boot: fn_1_208 (creates lbl_1_bss_894)", stage_memory_subsystem, 0},

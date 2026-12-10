@@ -6,10 +6,11 @@ PORT` only, GameCube build untouched). Plan: `PLAN.md` section 5.
 
 State: `crashnk_port` builds, links and runs; the engine core does **not**
 initialise yet because the engine functions it needs are not decompiled.
-"Blockers" below lists them in order. The whole engine object/meta range of
-the DOL is decompiled now, so the meta registration entry point is real code;
-what blocks it are the generic helpers behind it (`fn_80028178`,
-`fn_80057240`).
+"Blockers" below lists them in order. The DOL `.data`/`.rodata` objects the
+linked units reference are now loaded from the user's own `main.dol`/`main.rel`
+into the build directory (`gen_data.py`), so the meta registration chain runs
+on real game data; what blocks it now are the engine functions behind it
+(`fn_8001CE00`, then `fn_80058F80`).
 
 ## Build
 
@@ -27,9 +28,13 @@ cmake --build build/port-x86-32 -j
 ./build/port-x86-32/crashnk_port              # --survey | --abort | --list
 ```
 
-The port needs no game bytes and no retail image yet. `cmake` configure runs
-`tools/find_twins.py --sources` (the twin sources go to
-`build/GCNE7D/twins/`), so it needs only the checkout, not `ninja`.
+The port needs the decompiled sources, not the game image: `cmake` configure
+runs `tools/find_twins.py --sources` (the twin sources go to
+`build/GCNE7D/twins/`), so it needs only the checkout, not `ninja`. If
+`orig/GCNE7D/sys/main.dol` and `main.rel` exist (the user's own image, see the
+main README), the build also copies the `.data`/`.rodata` objects the linked
+units reference out of them into the build directory; without them those
+symbols stay guarded trap stubs and the port still builds and runs.
 
 If `-m32` is missing, configure stops and prints the packages to install.
 To check that a change compiles and links without the 32-bit toolchain:
@@ -50,12 +55,15 @@ have the GameCube layout and says so at start-up. Never judge behaviour with it.
 | `include/port_prelude.h` | `-include`d in every unit: `PORT`, ILP32 asserts, `_Static_assert` for C++, big-endian load/store helpers, `gc_*` fixed-width aliases |
 | `include/port_stub.h`, `src/port_runtime.c` | trap runtime, data-stub guard pages, the MSL float limits the port provides (`__float_epsilon/max/min`, checked against the DOL) |
 | `src/main.cpp` | engine-core bring-up: staged init that reports how far it gets |
+| `src/msl_heap.cpp` | the MSL heap entry point (`fn_80073644` = retail malloc) mapped to the host libc; `free` is the host symbol already |
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
+| `tools/gen_data.py` | `.data`/`.rodata` objects from the user's `main.dol`/`main.rel`, big-endian converted, pointers relocated by symbol |
 | `tools/gen_stubs.py` | trap stubs for every undefined symbol, generated after compiling |
 
 Generated, under the build directory (`build/` is gitignored): `gen/sources.cmake`
 (the list), `gen/report.txt` (compiled / shimmed / pending / replaced),
-`gen/inc/` (include overlay), `stubs.c`, `stubs.txt` (the stub list).
+`gen/inc/` (include overlay), `data.c` + `data_provided.txt` + `data.txt` (game
+data), `stubs.c`, `stubs.txt` (the stub list).
 
 ## Sources
 
@@ -119,36 +127,36 @@ change).
 
 ## Engine core bring-up
 
-`crashnk_port` runs six stages (`src/main.cpp`):
+`crashnk_port` runs seven stages (`src/main.cpp`):
 
 | # | Stage | Today |
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by the DOL `.data` string `lbl_801FA1C8` (read by `fn_80057240`); behind it the engine context `lbl_802329D0` is null until `fn_8001CA00` runs in the boot |
-| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked by the same `lbl_801FA1C8` / engine-context chain |
-| 5 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked after `fn_80054CEC` (trap, then a signal 11); behind them wait the missing engine functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
-| 6 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 5 does not reach `fn_1_3DEC` |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_8001CE00` (DOL `0x8001CE00`, not decompiled); with the retail MSL heap replaced by the host libc the 0x39C-byte context is allocated and installed |
+| 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80058F80` (owned by the DOL 0x80050000..0x80064000 worker); the `.data` string `lbl_801FA1C8` that blocked it before is loaded now |
+| 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | same `fn_80058F80` blocker |
+| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by `fn_8004E1C0` (trap), then the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
+| 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 6 does not reach `fn_1_3DEC` |
 
-**Blockers, in order** (what `--survey` reports): in stages 3-4 the DOL `.data`
-string `lbl_801FA1C8` (then the null engine context `lbl_802329D0`, which only
-`fn_8001CA00` creates during the `fn_1_8` boot), then in stage 5
-`fn_8004E1C0`, `fn_80058F80`, `fn_8004B0E8`, `fn_800468DC`, `fn_80054CEC` and the
-memory system behind them. Stage 6 needs the boot manager that `fn_1_8` builds,
-so it stays blocked until stage 5 reaches `fn_1_3DEC` (allocator) and
-`fn_1_344` (manager constructor).
+**Blockers, in order** (what `--survey` reports): in stage 3 `fn_8001CE00`, then
+in stages 4-5 `fn_80058F80` (the other worker's range), then in stage 6
+`fn_8004E1C0`, the engine memory functions behind it and the REL arena
+(`fn_1_136A30`, `fn_1_1370F0`) that `fn_1_3DEC` calls. Stage 7 needs the boot
+manager that `fn_1_8` builds, so it stays blocked until stage 6 reaches
+`fn_1_3DEC` (allocator) and `fn_1_344` (manager constructor).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
 of killing the process.
 
 Done criterion of P0 ("the engine core initialises in the PC build") is **not
-met**: the scaffold builds, links and runs, two of six stages pass and the
+met**: the scaffold builds, links and runs, two of seven stages pass and the
 missing symbols are documented above, as the task allows when the decompiled
-code is not enough yet. The fourth pass added the memory-subsystem stage: it
-runs the decompiled REL boot function `fn_1_208` for real instead of only
-trapping at the pool-table entry points, and its report names the next missing
-engine functions.
+code is not enough yet. The fifth pass loaded the game data the units reference
+(1,699 DOL/REL symbols, 55,507 bytes) from the user's own image into the build
+directory, replaced the retail MSL heap with the host libc, and added the
+engine-context stage before the meta registry ones.
 
 ## Hazards for the next steps
 
@@ -162,9 +170,11 @@ engine functions.
   anything that indexes a vtable by offset, or reads one from data, is not.
 - **`this == 0` and signed wrap** are tolerated by the flags above, not by `-O2`
   without them.
-- **Pointers in loaded data** stay 4 bytes on an ILP32 host: the loader must
-  relocate GameCube addresses to host pointers once (`port_addr_to_ptr`).
-  The Vita (ARMv7) is ILP32 too.
+- **Pointers in loaded data** stay 4 bytes on an ILP32 host: `gen_data.py`
+  replaces a DOL pointer word by an expression naming the target symbol, so the
+  host linker assigns the port address (a raw GameCube address would be
+  wrong); a REL pointer cannot be relocated until the REL load address is
+  known, so REL data stays numeric for now. The Vita (ARMv7) is ILP32 too.
 - **Static initializers**: every REL unit copies FLT_EPSILON/MAX/MIN at start-up
   (`include/rel/float_statics.h`); the port defines the three int arrays.
 
@@ -200,3 +210,23 @@ engine functions.
 - The trap counter now counts every stub call, not only the first hit of each
   distinct stub, so a stage that calls an already-listed stub again is reported
   as blocked instead of failing its self-check (stage 4 before this change).
+
+## Verified here (2026-12-10, fifth pass)
+
+- `PORT_ARCH=host-dev` (64-bit): configure, build, link and run work. The game
+  data the linked units reference comes from the user's own
+  `orig/GCNE7D/sys/main.dol` + `main.rel` (`gen_data.py`): 1,699 symbols,
+  55,507 bytes, data stubs drop from 1,699 to 4 (`_ZTV*` names the symbols
+  files do not place). `lbl_801FA1C8` is now the real string "igMetaObject: ".
+- `--survey` after the change: stages 1-2 pass; stage 3 (engine context,
+  new) traps at `fn_8001CE00`; stages 4-5 trap at `fn_80058F80` (the DOL
+  0x80050000..0x80064000 worker's range) because the context is installed
+  but not fully initialised; stage 6 traps at `fn_8004E1C0`; stage 7 still
+  ends in a fatal signal (`lbl_1_bss_730` null).
+- The retail MSL heap (`fn_80073644` = malloc) is replaced by the host libc
+  in `src/msl_heap.cpp`; `free` was already the host symbol, so the pair is
+  consistent.
+- ILP32 pointer initialisers are checked at the object level only: a -m32
+  compile of a sample `((uint32_t)(uintptr_t)(tgt + 0x20))` emits
+  `R_386_32 tgt` with addend 0x20. A full `-m32` link still needs the
+  multilib headers this machine lacks.

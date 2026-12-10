@@ -1,0 +1,473 @@
+#!/usr/bin/env python3
+"""Generate the port's game-data objects from the user's own main.dol / main.rel.
+
+    python3 port/tools/gen_data.py --out build/port/gen/data.c \\
+        --provided build/port/gen/data_provided.txt \\
+        --report build/port/gen/data.txt \\
+        --objects-file build/port/objects.txt \\
+        --dol orig/GCNE7D/sys/main.dol --rel orig/GCNE7D/sys/main.rel \\
+        --symbols config/GCNE7D/symbols.txt --symbols-rel config/GCNE7D/symbols_rel.txt \\
+        --splits-rel config/GCNE7D/splits_rel.txt
+
+What it does
+  1. reads the object files the port links and finds the data symbols they
+     reference but nobody defines (the same set gen_stubs.py would stub);
+  2. looks each one up in config/GCNE7D/symbols*.txt (REL names that are not
+     listed there carry their section and offset in the name, lbl_1_data_548);
+  3. copies its bytes out of the user's main.dol / main.rel (DOL: address from
+     the DOL header; REL: section-relative address plus the REL section table);
+  4. writes them as C definitions into the gitignored build directory, with
+     big-endian scalars converted to host order and 32-bit pointer words
+     replaced by expressions that name the target symbol, so the host linker
+     assigns the real port address (a raw GameCube address would be wrong).
+
+No game byte is ever written into the repository: the output lives under the
+port's build directory, and the tool runs only when the user's image exists.
+Without main.dol/main.rel it writes an empty data.c and the port falls back to
+the guarded data stubs of gen_stubs.py.
+
+Symbols whose section is .bss/.sbss/.sbss2 are left to gen_stubs.py: zero is
+the real content and needs no game bytes.
+"""
+import argparse
+import bisect
+import re
+import struct
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gen_stubs  # noqa: E402  (same directory; shared undefined-symbol scan)
+
+DECOMP_LIKE = gen_stubs.DECOMP_LIKE
+HOST_LIKE = gen_stubs.HOST_LIKE
+nm = gen_stubs.nm
+call_targets = gen_stubs.call_targets
+host_exports = gen_stubs.host_exports
+
+SYM_LINE = re.compile(r"^(\S+)\s*=\s*([.\w]+):(0x[0-9A-Fa-f]+|[0-9A-Fa-f]+);\s*//\s*(.*)$")
+REL_NAME = re.compile(r"^lbl_1_([a-z0-9]+)_([0-9A-Fa-f]+)$")
+SECTION_ALIASES = {
+    "text": ".text", "ctors": ".ctors", "dtors": ".dtors", "rodata": ".rodata",
+    "data": ".data", "bss": ".bss", "sdata": ".sdata", "sbss": ".sbss",
+    "sdata2": ".sdata2", "sbss2": ".sbss2",
+}
+BSS_SECTIONS = (".bss", ".sbss", ".sbss2")
+FILE_SECTIONS = (".ctors", ".dtors", ".rodata", ".data", ".sdata", ".sdata2",
+                 "extab", "extabindex")
+
+
+# --- the retail images ---------------------------------------------------------
+
+class DolImage:
+    """The boot DOL: a header with 7 text and 11 data segments, then bss."""
+
+    def __init__(self, path):
+        self.path = path
+        self.blob = Path(path).read_bytes()
+        h = self.blob
+        text_off = struct.unpack(">7I", h[0x00:0x1C])
+        data_off = struct.unpack(">11I", h[0x1C:0x48])
+        text_addr = struct.unpack(">7I", h[0x48:0x64])
+        data_addr = struct.unpack(">11I", h[0x64:0x90])
+        text_size = struct.unpack(">7I", h[0x90:0xAC])
+        data_size = struct.unpack(">11I", h[0xAC:0xD8])
+        self.bss_addr, self.bss_size = struct.unpack(">2I", h[0xD8:0xE0])
+        self.segments = []  # (addr, size, file offset)
+        for i in range(7):
+            if text_size[i]:
+                self.segments.append((text_addr[i], text_size[i], text_off[i]))
+        for i in range(11):
+            if data_size[i]:
+                self.segments.append((data_addr[i], data_size[i], data_off[i]))
+        self.segments.sort()
+
+    def locate(self, addr):
+        """(file offset) for a loaded address, None for bss, -1 for unmapped."""
+        for a, size, off in self.segments:
+            if a <= addr < a + size:
+                return off + (addr - a)
+        if self.bss_addr <= addr < self.bss_addr + self.bss_size:
+            return None
+        return -1
+
+    def mapped(self, addr):
+        return self.locate(addr) != -1
+
+
+class RelImage:
+    """The game REL: sections by index; names come from splits_rel.txt order."""
+
+    def __init__(self, path, splits_rel):
+        self.path = path
+        self.blob = Path(path).read_bytes()
+        h = self.blob
+        self.num_sections, info_off = struct.unpack(">2I", h[0x0C:0x14])
+        # OSModuleHeader: ... fixSize is the 19th word (0x48) when present
+        self.fix_size = struct.unpack(">I", h[0x48:0x4C])[0] if len(h) >= 0x4C else 0
+        entries = []
+        for i in range(self.num_sections):
+            off, size = struct.unpack(">2I", h[info_off + 8 * i:info_off + 8 * i + 8])
+            entries.append((off, size))
+        # Section names in file order from the Sections block of splits_rel.txt;
+        # the first entries of the retail table are empty, so assign the names
+        # to the non-empty entries in order.
+        names = []
+        in_sections = False
+        for line in Path(splits_rel).read_text().splitlines():
+            if line.startswith("Sections:"):
+                in_sections = True
+                continue
+            if in_sections:
+                m = re.match(r"\s+(\.\w+)\s+type:(\w+)", line)
+                if not m:
+                    break
+                names.append((m.group(1), m.group(2)))
+        self.sections = {}   # name -> (file offset, size, is_bss)
+        self.runtime = {}    # name -> runtime offset from the module base
+        rt = 0
+        it = iter(entries[3:])  # sections 0-2 are empty in the retail REL
+        for name, typ in names:
+            try:
+                off, size = next(it)
+            except StopIteration:
+                break
+            is_bss = typ == "bss"
+            self.sections[name] = (off, size, is_bss)
+            if not is_bss:
+                # the file keeps a 0xFC header prefix before .text (text entry
+                # is 0xFD in the table, one past it; every other entry agrees)
+                rt = (rt + 3) & ~3
+                self.runtime[name] = rt
+                rt += size
+        self.runtime[".bss"] = (rt + 15) & ~15
+
+    def locate(self, section, addr):
+        """File offset of a section-relative address, None for bss."""
+        sec = self.sections.get(section)
+        if not sec:
+            return -1
+        off, size, is_bss = sec
+        if addr < 0 or addr >= size:
+            return -1
+        return None if is_bss else off + addr
+
+
+# --- symbols ------------------------------------------------------------------
+
+class Sym:
+    __slots__ = ("name", "module", "section", "addr", "size", "attrs", "listed")
+
+    def __init__(self, name, module, section, addr, size, attrs, listed):
+        self.name, self.module, self.section = name, module, section
+        self.addr, self.size, self.attrs, self.listed = addr, size, attrs, listed
+
+    def data_width(self):
+        m = re.search(r"data:(\w+)", self.attrs)
+        t = m.group(1) if m else ""
+        if t == "string":
+            return 1
+        if t in ("byte", "1byte"):
+            return 1
+        if t == "2byte":
+            return 2
+        if t in ("4byte", "float"):
+            return 4
+        if t in ("8byte", "double"):
+            return 8
+        if self.size and self.size % 4:
+            return 1
+        return 4
+
+    def is_bss(self):
+        return self.section in BSS_SECTIONS
+
+
+def load_symbols(path, module, table):
+    for line in Path(path).read_text().splitlines():
+        m = SYM_LINE.match(line)
+        if not m:
+            continue
+        name, section, addr, attrs = m.groups()
+        sm = re.search(r"size:(0x[0-9A-Fa-f]+|\d+)", attrs)
+        size = int(sm.group(1), 0) if sm else 0
+        sec = section.split(":")[0]
+        # first definition wins (symbols_rel.txt may repeat dtk names)
+        table.setdefault(name, Sym(name, module, sec, int(addr, 16), size, attrs, True))
+
+
+def infer_rel_symbol(name, table):
+    """A REL data name that symbols_rel.txt does not list: lbl_1_data_548."""
+    m = REL_NAME.match(name)
+    if not m:
+        return None
+    section = SECTION_ALIASES.get(m.group(1))
+    if not section:
+        return None
+    s = Sym(name, "rel", section, int(m.group(2), 16), 0, "", False)
+    table[name] = s
+    return s
+
+
+def size_span(sym, siblings):
+    """Size for a symbol without one: up to the next symbol of its section."""
+    if sym.size:
+        return sym.size
+    i = bisect.bisect_right(siblings, (sym.addr, ""))
+    if i < len(siblings):
+        nxt = siblings[i][0]
+        if nxt > sym.addr:
+            return min(nxt - sym.addr, 0x10000)
+    return 4
+
+
+# --- code generation ------------------------------------------------------------
+
+class DataWriter:
+    def __init__(self, pointer_size=4):
+        self.pointer_size = pointer_size
+        self.lines = []
+        self.targets = {}   # asm symbol -> C identifier
+        self.n_target = 0
+        self.stats = {"symbols": 0, "bytes": 0, "ptr_words": 0, "ptr_unmapped": 0}
+
+    def target(self, name):
+        if name not in self.targets:
+            cid = f"gc_tgt_{self.n_target}"
+            self.n_target += 1
+            self.targets[name] = cid
+        return self.targets[name]
+
+    def pointer_expr(self, name, delta):
+        if self.pointer_size != 4:
+            return None  # a 64-bit host cannot hold a GameCube pointer in a data word
+        cid = self.target(name)
+        return f"((uint32_t)(uintptr_t)({cid}" + (f" + 0x{delta:X}" if delta else "") + "))"
+
+    def emit(self, sym, raw, resolver):
+        width = sym.data_width()
+        n = len(raw)
+        align = max(width, min(sym.addr & -sym.addr if sym.addr else width, 32))
+        if width == 1 or n < width:
+            vals = [f"0x{b:02X}" for b in raw]
+            typ = "uint8_t"
+            count = n
+        else:
+            count = n // width
+            vals = []
+            for i in range(count):
+                chunk = raw[i * width:(i + 1) * width]
+                v = int.from_bytes(chunk, "big")
+                if width == 4:
+                    tgt = resolver(v) if sym.section not in (".sdata2",) else None
+                    if tgt is not None:
+                        name, delta = tgt
+                        expr = self.pointer_expr(name, delta)
+                        if expr is not None:
+                            vals.append(expr)
+                            self.stats["ptr_words"] += 1
+                            continue
+                vals.append(f"0x{v:0{width * 2}X}")
+            typ = {2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}[width]
+        cid = f"gc_data_{self.stats['symbols']}"
+        arr = f"[{count}]" if count != 1 else ""
+        self.lines.append(f"{typ} {cid}{arr} __asm__(\"{sym.name}\") "
+                          f"__attribute__((aligned({align}))) = {{")
+        for i in range(0, len(vals), 8):
+            self.lines.append("    " + ", ".join(vals[i:i + 8]) + ",")
+        self.lines.append("};")
+        self.stats["symbols"] += 1
+        self.stats["bytes"] += n
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--provided", required=True, help="names defined by the generated data")
+    ap.add_argument("--report", required=True)
+    ap.add_argument("--cxx", default="g++")
+    ap.add_argument("--arch-flags", default="")
+    ap.add_argument("--objects-file", required=True)
+    ap.add_argument("--dol", default="orig/GCNE7D/sys/main.dol")
+    ap.add_argument("--rel", default="orig/GCNE7D/sys/main.rel")
+    ap.add_argument("--symbols", default="config/GCNE7D/symbols.txt")
+    ap.add_argument("--symbols-rel", default="config/GCNE7D/symbols_rel.txt")
+    ap.add_argument("--splits-rel", default="config/GCNE7D/splits_rel.txt")
+    ap.add_argument("--rel-base", default="", help="runtime load address of main.rel (hex); enables REL pointer relocation")
+    ap.add_argument("--pointer-size", type=int, default=4, choices=(4, 8),
+                    help="size of a pointer in the port build (4 = ILP32, the real layout; 8 = host-dev smoke build)")
+    args = ap.parse_args()
+    arch = args.arch_flags.split()
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    # 1. the symbols the linked objects reference and nobody defines
+    names = [l.strip() for l in Path(args.objects_file).read_text().splitlines() if l.strip()]
+    objs = [Path(o) for o in names if Path(o).is_file()]
+    if not objs:
+        sys.exit("gen_data: no object files found in " + args.objects_file)
+    defined, undefined = set(), set()
+    for o in objs:
+        for n, t, _ in nm(o):
+            if t == "U":
+                undefined.add(n)
+            elif t not in ("w", "v"):
+                defined.add(n)
+    need = {n for n in undefined - defined if not n.startswith("port_")}
+    host, missing = host_exports(args.cxx, arch)
+    if missing:
+        need = {n for n in need if DECOMP_LIKE.match(n) and not HOST_LIKE.match(n)}
+    else:
+        need = {n for n in need if n not in host and not HOST_LIKE.match(n)}
+    calls, _ = call_targets(objs, "-m32" in arch)
+
+    # 2. the symbol table: DOL absolute, REL section-relative
+    table = {}
+    load_symbols(args.symbols, "dol", table)
+    load_symbols(args.symbols_rel, "rel", table)
+    for n in sorted(need):
+        if n not in table:
+            infer_rel_symbol(n, table)
+
+    dol = DolImage(args.dol) if Path(args.dol).is_file() else None
+    rel = RelImage(args.rel, args.splits_rel) if Path(args.rel).is_file() else None
+    rel_base = int(args.rel_base, 0) if args.rel_base else None
+
+    # sorted symbol lists for nearest-symbol pointer resolution
+    dol_syms = sorted((s.addr, s.name) for s in table.values() if s.module == "dol")
+    dol_addrs = [a for a, _ in dol_syms]
+    rel_by_section = {}
+    for s in table.values():
+        if s.module == "rel":
+            rel_by_section.setdefault(s.section, []).append((s.addr, s.name))
+    for v in rel_by_section.values():
+        v.sort()
+
+    def resolve_dol(v):
+        if dol is None or not dol.mapped(v):
+            return None
+        i = bisect.bisect_right(dol_addrs, v) - 1
+        if i < 0:
+            return None
+        a, n = dol_syms[i]
+        return (n, v - a)
+
+    def resolve_rel(v):
+        if rel is None or rel_base is None or not (rel_base <= v < rel_base + rel.fix_size):
+            return None
+        off = v - rel_base
+        # find the section whose runtime range holds the offset
+        best = None
+        for sec, start in rel.runtime.items():
+            if sec == ".bss":
+                continue
+            size = rel.sections[sec][1]
+            if start <= off < start + size:
+                best = (sec, off - start)
+        if best is None:
+            return None
+        sec, saddr = best
+        lst = rel_by_section.get(sec, [])
+        addrs = [a for a, _ in lst]
+        i = bisect.bisect_right(addrs, saddr) - 1
+        if i < 0:
+            return None
+        a, n = lst[i]
+        return (n, saddr - a)
+
+    def resolver(v):
+        if v == 0:
+            return None
+        r = resolve_dol(v)
+        if r is None:
+            r = resolve_rel(v)
+        return r
+
+    # 3. emit
+    w = DataWriter(args.pointer_size)
+    provided = []
+    skipped = {"bss (gen_stubs zero-fills)": [], "no symbol info": [],
+               "no file bytes": [], "not data": []}
+    for n in sorted(need):
+        s = table.get(n)
+        if s is None:
+            skipped["no symbol info"].append(n)
+            continue
+        if s.is_bss():
+            skipped["bss (gen_stubs zero-fills)"].append(n)
+            continue
+        if s.section not in FILE_SECTIONS:
+            skipped["not data"].append(n)
+            continue
+        # a same-address symbol of the same section, for span inference
+        siblings = []
+        if s.module == "dol":
+            siblings = dol_syms
+        else:
+            siblings = sorted(rel_by_section.get(s.section, []))
+        size = size_span(s, siblings)
+        if s.module == "dol":
+            if dol is None:
+                skipped["no file bytes"].append(n)
+                continue
+            off = dol.locate(s.addr)
+            if off is None:
+                skipped["bss (gen_stubs zero-fills)"].append(n)
+                continue
+            if off < 0:
+                skipped["no file bytes"].append(n)
+                continue
+            raw = dol.blob[off:off + size]
+        else:
+            if rel is None:
+                skipped["no file bytes"].append(n)
+                continue
+            off = rel.locate(s.section, s.addr)
+            if off is None:
+                skipped["bss (gen_stubs zero-fills)"].append(n)
+                continue
+            if off < 0:
+                skipped["no file bytes"].append(n)
+                continue
+            raw = rel.blob[off:off + size]
+        if not raw:
+            skipped["no file bytes"].append(n)
+            continue
+        w.emit(s, raw, resolver)
+        provided.append(n)
+
+    # 4. write the files
+    hdr = ["/* Generated by port/tools/gen_data.py from the user's own main.dol/main.rel.",
+           " * Do not edit; do not commit (it contains game data). */",
+           "#include <stdint.h>", ""]
+    for name, cid in w.targets.items():
+        hdr.append(f'extern char {cid}[] __asm__("{name}");')
+    if w.targets:
+        hdr.append("")
+    out.write_text("\n".join(hdr + w.lines) + "\n")
+    Path(args.provided).write_text("\n".join(provided) + ("\n" if provided else ""))
+
+    rep = ["# data loaded from the user's main.dol/main.rel (generated, not committed)",
+           f"# provided: {len(provided)} symbols, {w.stats['bytes']} bytes, "
+           f"{w.stats['ptr_words']} pointer words relocated"
+           + (f" (REL base {rel_base:#x})" if rel_base is not None else " (REL pointers left numeric: no --rel-base)")]
+    if dol is None or rel is None:
+        rep.append(f"# main.dol: {'found' if dol else 'MISSING'}, main.rel: {'found' if rel else 'MISSING'}"
+                   " - missing modules are not loaded")
+    rep.append("")
+    rep.append("## provided")
+    rep += provided
+    rep.append("")
+    rep.append("## not provided (gen_stubs.py keeps them)")
+    for why, lst in skipped.items():
+        if lst:
+            rep.append(f"# {why}: {len(lst)}")
+            rep += lst
+    Path(args.report).write_text("\n".join(rep) + "\n")
+    print(f"data: {len(provided)} symbols, {w.stats['bytes']} bytes, "
+          f"{w.stats['ptr_words']} pointer words")
+
+
+if __name__ == "__main__":
+    main()
