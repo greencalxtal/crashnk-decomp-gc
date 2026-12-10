@@ -1751,6 +1751,9 @@ main/twins/t_8004fe5c.cpp:
 ig/igMeta_80050A64.cpp:
 	.text       start:0x80050A64 end:0x80050A68
 
+ig/igA_51390.cpp:
+	.text       start:0x80051390 end:0x800513B8
+
 ig/igMeta_800519B0.cpp:
 	.text       start:0x800519B0 end:0x80051AA0
 
@@ -1918,6 +1921,9 @@ ig/igA_54e54.cpp:
 
 ig/igMeta_80054EE8.cpp:
 	.text       start:0x80054EE8 end:0x80054EF8
+
+ig/igA_54ef8.cpp:
+	.text       start:0x80054EF8 end:0x80055178
 
 ig/igA_55178.cpp:
 	.text       start:0x80055178 end:0x800551F0
