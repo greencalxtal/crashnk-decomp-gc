@@ -606,3 +606,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 76.16 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
 | `ig/igA_8009E4F8.cpp` | `fn_8009E4F8` | 92 | 78.83 | singleton getter: same lazy fn_80054328 initialisation of lbl_80239838 from three string offsets and return; register allocation differs |
 | `ig/igA_8009E4F8.cpp` | `fn_8009E67C` | 96 | 91.46 | callback gate: same default-true when the +0x20 callback is null, then the +0x5C vtable call; one register differs |
+| `rel/rel_2578c.cpp` | `fn_1_2578C` | 220 | 91.5 | destructor: same four element releases, the two sub-object finish+slot-0x2C calls and the free; GC/2.7 colours the loop and object registers differently |
+| `rel/rel_2578c.cpp` | `fn_1_25868` | 104 | 97.5 | same slot-0x14 call on self+0xC and the same global-flag branch between fn_1_26078 and fn_1_25CF4; one register differs |
+| `rel/rel_382f8.cpp` | `fn_1_382F8` | 112 | 84.8 | array teardown from the end through vtable slot 8 with -1; same loop and count clear, GC/2.7 keeps the base and end in different registers |
+| `rel/rel_38700.cpp` | `fn_1_38700` | 112 | 77.8 | global boot-object destroy: same finish call, slot-0x2C call and global clear; GC/2.7 reloads the bss base instead of keeping it |
+| `rel/rel_ad1b8.cpp` | `fn_1_AD1B8` | 116 | 95.7 | five-slot setter: same bounds, copy call and flag byte; the index scaling is scheduled differently |
