@@ -611,3 +611,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_382f8.cpp` | `fn_1_382F8` | 112 | 84.8 | array teardown from the end through vtable slot 8 with -1; same loop and count clear, GC/2.7 keeps the base and end in different registers |
 | `rel/rel_38700.cpp` | `fn_1_38700` | 112 | 77.8 | global boot-object destroy: same finish call, slot-0x2C call and global clear; GC/2.7 reloads the bss base instead of keeping it |
 | `rel/rel_ad1b8.cpp` | `fn_1_AD1B8` | 116 | 95.7 | five-slot setter: same bounds, copy call and flag byte; the index scaling is scheduled differently |
+| `rel/rel_1c4d7c.cpp` | `fn_1_1C4D7C` | 156 | 88.2 | element release loop: same fetch call, refcount decrement and low-23-bit free test; GC/2.7 colours the loop index and item differently |
+| `rel/rel_2780ec.cpp` | `fn_1_2780EC` | 128 | 69.2 | 0x18-byte array teardown calling fn_1_2759A4(element, 0) from the end; same loop and count clear, the element pointer arithmetic is scheduled differently |
