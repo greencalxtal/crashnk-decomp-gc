@@ -575,3 +575,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80097DAC.cpp` | `fn_80097DAC` | 764 | 91.88 (unit) | fifteen-field registration with four callbacks and three shared values; same calls, offsets and stores, register allocation differs |
 | `ig/igA_8006E9A4.cpp` | `fn_8006E9A4` | 120 | 95.8 (unit) | registered-slot clear loop: same 0x40 iteration, +0x80 vtable call per live slot and zero store; loop rotation differs |
 | `ig/igA_8006EA90.cpp` | `fn_8006EA90` | 124 | 81.77 (unit) | string duplicate through the +0x10 allocator with the default string: same strlen+1, allocation and strcpy; register choice differs |
+| `ig/igA_800872DC.cpp` | `fn_800872DC` | 1280 | 75.88 | sorted-container lookup: same two binary searches, key vtable slot +0x4C, refcounted create-or-find and list append with the same calls in the same order; the helpers stay out of line (retail inlines them) so register allocation and instruction count differ |
