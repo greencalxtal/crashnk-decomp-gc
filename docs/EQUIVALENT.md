@@ -531,3 +531,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80094A60.cpp` | `fn_80094B34` | 88 | 85.07 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 0, +0x74), register allocation and temporary size differ |
 | `ig/igA_800951D0.cpp` | `fn_800951D0` | 148 | 99.46 | state reset: same +0xB0 call, release and clears; one word differs in the object register |
 | `ig/igA_800952B8.cpp` | `fn_800952B8` | 264 | 93.94 | factory of a 0x44-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the releases differently |
+| `ig/igA_80093764.cpp` | `fn_800937BC` | 112 | 85.07 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 1, +0x74), register allocation and temporary size differ |
+| `ig/igA_8009595C.cpp` | `fn_8009595C` | 128 | 99.38 | state reset: same +0x2F4 call, release and clears; one word differs in the object register |
+| `ig/igA_8009646C.cpp` | `fn_8009647C` | 28 | 70.0 | three-word getter: same three loads and stores, GC/2.7 orders the pointer stores differently |
+| `ig/igA_800976F4.cpp` | `fn_800976F4` | 136 | 99.41 | state reset: same +0x1FC call, release and clears; one word differs in the object register |
