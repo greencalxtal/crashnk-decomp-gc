@@ -755,3 +755,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_c2bc0.cpp` | `fn_1_C2BC0`, `fn_1_C2CAC` | 408 | 9.8 | transform submit: same global +0x50 lookup, position delta and two stream submits; fn_1_C2CAC keeps only the four live output stores (its 4x4 matrix is dead in retail) |
 | `rel/rel_c2d88.cpp` | `fn_1_C2D88` | 352 | 1.1 | orientation ctor: same vtable, u16, float constant and cos/sin quaternion build from bss_68C50; intermediate base-vtable stores are dead and dropped |
 | `rel/rel_c2f58.cpp` | `fn_1_C2F58`, `fn_1_C30B8` | 420 | 0.0 | orientation update/copy: same calls, offsets and stream lengths, the dead matrix stores around fn_1_62AC0 are not reproduced |
+| `rel/rel_c6ad0.cpp` | `fn_1_C6AD0`, `fn_1_C6B30` | 328 | 34.1 | effect ctor/update: same forwarded base args (0x2B, manager float), vtable stores, +0x74 mode select and virtual +0x20 call; the first function matches its first half, the update schedules differently |
+| `rel/rel_c78c4.cpp` | `fn_1_C78C4`, `fn_1_C7984` | 316 | 6.3 | effect ctor/dtor: same base call (0x30), manager fields, virtual call and refcount +-1; register allocation differs throughout |
+| `rel/rel_ca2a4.cpp` | `fn_1_CA2A4` | 248 | 41.9 | trail switch on +0x50: same cached compare, colour copy from fn_1_E82DC or the constant, +0xF8 flag, fn_1_184708 and fn_1_6C160(3 or 0) |
