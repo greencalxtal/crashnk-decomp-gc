@@ -17,3 +17,20 @@ extern "C" void* fn_80073644(size_t size)
 {
     return malloc(size);
 }
+
+// fn_8006F920: lazy heap setup. It calls fn_8003DA40 when lbl_80233B78 is
+// still null; that function marks the heap initialised and calls the MSL heap
+// setup at 0x8017AB9C. The host libc needs no setup, so this is a no-op.
+extern "C" void fn_8006F920()
+{
+}
+
+// fn_80006E4C: the malloc entry the engine uses (0x8C bytes: it rounds a zero
+// size up to 4, retries through the out-of-memory handler and reports when
+// there is none). The host libc replaces the retail heap, so it is malloc.
+// (The 0x140 the previous report mentioned is the size fn_8001CE00 asks for,
+// not this function's size.)
+extern "C" void* fn_80006E4C(size_t size)
+{
+    return malloc(size ? size : 4);
+}
