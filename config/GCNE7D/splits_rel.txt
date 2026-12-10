@@ -15307,7 +15307,13 @@ rel/twins/t_2779f8.cpp:
 	.text       start:0x002779F8 end:0x00277A28
 
 auto/tu_277a28.cpp:
-	.text       start:0x00277A28 end:0x0027AF10
+	.text       start:0x00277A28 end:0x002780B0
+
+rel/rel_2780b0.cpp:
+	.text       start:0x002780B0 end:0x002780EC
+
+auto/tu_2780ec.cpp:
+	.text       start:0x002780EC end:0x0027AF10
 
 rel/twins/t_27af10.cpp:
 	.text       start:0x0027AF10 end:0x0027AF40
