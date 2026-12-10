@@ -4375,7 +4375,7 @@ rel/twins/t_0b7600.cpp:
 rel/twins/t_0b769c.cpp:
 	.text       start:0x000B769C end:0x000B76BC
 
-auto/tu_0b76bc.cpp:
+rel/rel_b76bc.cpp:
 	.text       start:0x000B76BC end:0x000B7714
 
 rel/twins/t_0b7714.cpp:
