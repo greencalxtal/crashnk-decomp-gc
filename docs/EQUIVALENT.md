@@ -751,3 +751,15 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_680cc.cpp` | `fn_1_680CC` | 1280 | 87.6 | singleton manager constructor: same allocator stores, container setup and sixteen lazy creates (allocation through allocator vtable +0x1C, then the slot's constructor); GC/2.7 orders the repeated blocks and colours the temporaries differently |
 | `rel/rel_680cc.cpp` | `fn_1_685CC` | 1512 | 78.8 | singleton manager destructor: same sixteen teardowns in order (vtable +0x8 with -1, then the +4 object's vtable +0x2C with the singleton), container destroy and conditional delete; GC/7.2 colours the slot/object registers differently and merges the repeated tails (N1-BOOT) |
 | `rel/rel_2696a8.cpp` | `fn_1_2696A8` | 508 | 67.2 | container insert: same three-way lookup on the flag byte through arg+0x18 (0x80 selects the +0x38/+0x3C array, else +0x2C/+0x30 then +0x20/+0x24), same vtable +0x20 call with the owner float, counter bump, grow-by-one on the selected container, fn_1_2A6C20 validation and {owner, 0} key insert through fn_1_231E50; GC/2.7 colours the search, container and key registers differently (N1-BOOT) |
+| `rel/rel_25e74.cpp` | `fn_1_25E74` | 156 | 99.7 | same vtable +0x1C allocation and node stores; GC/2.7 sets the argument register two words differently |
+| `rel/rel_25e74.cpp` | `fn_1_25F10` | 96 | 99.6 | same vtable +0xC call and positive-argument delete; one register differs |
+| `rel/rel_8aaf8.cpp` | `fn_1_8AAF8` | 16 | 85.0 | same `cntlzw`/`srwi` zero test; GC/2.7 emits the compare form instead of the shifted mask |
+| `rel/rel_8aaf8.cpp` | `fn_1_8AB18` | 20 | 75.0 | same scaled index into the +0x10 array; GC/2.7 folds the add into the load addressing |
+| `rel/rel_1032d0.cpp` | `fn_1_1032D0` | 56 | 76.7 | same table[hi] dispatch with the low halfword argument; the unpack and load order differ |
+| `rel/rel_1032d0.cpp` | `fn_1_103308` | 64 | 85.2 | same guarded dispatch with the sign test; unpack and schedule differ |
+| `rel/rel_1389d4.cpp` | `fn_1_1389D4` | 92 | 99.6 | same field stores and two fill loops; one loop induction word differs |
+| `rel/rel_1389d4.cpp` | `fn_1_138A30` | 28 | 98.6 | same two pointer stores; GC/2.7 materialises the second address before the first store |
+| `rel/rel_2385c8.cpp` | `fn_1_2385C8` | 16 | 85.0 | same zero test on +8; GC/2.7 emits the compare form instead of the shifted mask |
+| `rel/rel_2385c8.cpp` | `fn_1_2385D8` | 136 | 95.6 | same vtable +0xC/+0x14 calls, error bit and clears; one saved register differs |
+| `rel/rel_138d64.cpp` | `fn_1_138D64` | 56 | 77.9 | same vtable +0x70 call with the stack result buffer; GC/2.7 keeps the vtable in an extra register |
+| `rel/rel_138d64.cpp` | `fn_1_138D9C` | 120 | 78.3 | same vtable +0x50/+0x58 chain and 64-bit 1000000 product; register allocation differs |
