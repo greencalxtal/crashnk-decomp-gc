@@ -423,3 +423,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80067E44.cpp` | `fn_80067FC4` | 92 | 90.7 | if vtable slot 0x58 reports a nonzero byte, run slot 0x54, then fn_800600C0; same calls, register choice differs |
 | `ig/igA_80067E44.cpp` | `fn_80068020` | 56 | 99.6 | allocate 4 x the +0x18 count into +0x24; one word differs |
 | `ig/igA_80067E44.cpp` | `fn_80068058` | 56 | 99.6 | free the +0x24 buffer and clear it; one word differs |
+| `ig/igMeta_8006C338.cpp` | `fn_8006C338` | 180 | 66.1 | class registration: same calls and arguments (fn_80056B18 count, fn_800566BC 3 names, field +0x26 cleared, fn_80071A18 0x4000/0x400, fn_80056738 3 names); GC/2.7 rematerialises the string base and colours the temporaries differently |
+| `ig/igMeta_8006C338.cpp` | `fn_8006C3EC` | 212 | 81.8 | array destroy: intern the empty string, release each slot, store, clear the count, fn_80058A5C; the pool ensure inlined at a different point |
+| `ig/igMeta_8006C338.cpp` | `fn_8006C4C0` | 280 | 92.4 | array resize: shrink releases and stores the new count, growth clamps to capacity or calls fn_800282F4(self, n, 4) then memsets the tail; register allocation differs |
