@@ -1814,6 +1814,9 @@ ig/igA_51eb4.cpp:
 ig/igMeta_80051FB8.cpp:
 	.text       start:0x80051FB8 end:0x8005211C
 
+ig/igA_5211C.cpp:
+	.text       start:0x8005211C end:0x8005247C
+
 ig/igA_5247c.cpp:
 	.text       start:0x8005247C end:0x80052560
 
