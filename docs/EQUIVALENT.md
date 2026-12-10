@@ -225,3 +225,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_569bc.cpp` | `fn_80056A68` | 128 | 91.5 | recursive subtree size (1 plus every child); same loop and recursion, register choice differs |
 | `ig/igA_56b84.cpp` | `fn_80056B84` | 292 | 91.2 | field-list rebuild from the parent's list, then reset and child release; same loads, refcount release and list calls, register colouring differs |
 | `ig/igA_56b84.cpp` | `fn_80056CA8` | 188 | 99.4 | class registration and child-tree walk; same calls in the same order, one register choice differs |
+| `ig/igA_56d98.cpp` | `fn_80056DF4` | 172 | 87.3 | addRef of the child list and of every field pointing back at self; same guards and increments, register colouring differs |
+| `ig/igA_56d98.cpp` | `fn_80056EA0` | 280 | 61.9 | registers a value and its parent chain in the context array; same searches, insertion and count reloads, GC/2.7 colours the indices differently |
+| `ig/igA_56d98.cpp` | `fn_80056FB8` | 112 | 100.0 | counts fields whose ready byte is clear; same loop, one index register differs |
+| `ig/igA_56d98.cpp` | `fn_80057028` | 232 | 76.4 | stores and repairs the object's index in the context list; same indexOf calls and reload, register choice differs |
+| `ig/igA_56d98.cpp` | `fn_80057110` | 72 | 99.9 | result store guarded by the default value and the abstract flag; every path stores the failure global, one register differs |
