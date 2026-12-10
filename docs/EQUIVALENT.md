@@ -661,3 +661,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_dc5d8.cpp` | `fn_1_DC5D8`, `fn_1_DC5E0` | 8 each | n/a | adjustor thunks (`fn_1_DC44C`, `fn_1_DC41C`), same shape as `fn_1_BA1F0` |
 | `rel/rel_dea14.cpp` | `fn_1_DEA14`, `fn_1_DEA1C` | 8 each | n/a | adjustor thunks (`fn_1_DE950`, `fn_1_DE944`), same shape as `fn_1_BA1F0` |
 | `rel/rel_cabf8.cpp` | `fn_1_CABF8` | 124 | 74.2 | constructor: same base call (45), vtable stores and resource creation; GC/2.7 folds the redundant self copy and colours the vtable temporaries differently |
+| `ig/igA_80098118.cpp` | `fn_80098118`, `fn_80098150`, `fn_80098194` | 232 | 75.9 | three forwarding methods of one object: same virtual slots (0x68/0x54), the same id reads (-1 when the sub-object is absent, reloaded after the virtual call) and the same `fn_800E8744(out, id, self+0x10)` argument order; GC/2.7 loads the vtable into r4 instead of reusing r12 and hoists the argument moves |
