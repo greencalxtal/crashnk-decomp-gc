@@ -398,3 +398,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
 | `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
 | `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |
+| `ig/igA_80066334.cpp` | `fn_80066334` | 796 | 68.6 | register one engine class and sixteen properties, creating default objects lazily; same entries, fields and calls, register allocation and address re-materialisation differ |
+| `ig/igA_8006684C.cpp` | `fn_8006684C` | 152 | 80.6 | format a 16-bit value into a 0x400 buffer and hash it through the lazily created string table; same calls and arguments, retail also tests the always-true buffer address |
+| `ig/igA_80066AD0.cpp` | `fn_80066AD0` | 188 | 69.8 | factory: allocate 0x34, construct, read the context slot at +0x390, release the +0x0C string and delete; the vtable stores of the dying object are elided |
+| `ig/igA_80067B28.cpp` | `fn_80067B28` | 68 | 74.3 | forward (a, b, c, used, 0, limit - used, d) to the draw helper; same arguments, register allocation differs |
+| `ig/igA_80067BE4.cpp` | `fn_80067BE4` | 200 | 91.8 | pool factory: allocate, install vtable, read context +0x390, release the +0x28 object, free; retail tests the member address before the release |
