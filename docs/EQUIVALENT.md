@@ -221,3 +221,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_552e0.cpp` | `fn_800552E0` | 644 | 86.2 | gathers strings through stream vtable 0xD8, joins them with sprintf and interns the result; same slots, refcount blocks and loop, register colouring differs |
 | `ig/igA_552e0.cpp` | `fn_80055564` | 172 | 85.8 | writes a run of items through vtable 0xD4 accumulating the returned sizes; same calls and offsets, register choice differs |
 | `ig/igA_552e0.cpp` | `fn_80055650` | 64 | 62.2 | forwards to stream vtable 0xD8 at a byte offset; same one call, GC/2.7 swaps the this/argument registers (retail keeps self in r3 and saves an unused r31) |
+| `ig/igA_569bc.cpp` | `fn_800569BC` | 172 | 89.2 | recursive descent to the child that holds a target offset; same size accounting and recursion, GC/2.7 schedules the running size differently |
+| `ig/igA_569bc.cpp` | `fn_80056A68` | 128 | 91.5 | recursive subtree size (1 plus every child); same loop and recursion, register choice differs |
