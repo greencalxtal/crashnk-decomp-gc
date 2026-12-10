@@ -1748,8 +1748,14 @@ main/twins/t_8004f740.cpp:
 main/twins/t_8004fe5c.cpp:
 	.text       start:0x8004FE5C end:0x8004FE60
 
+ig/igA_4fe60.cpp:
+	.text       start:0x8004FE60 end:0x8004FF48
+
 ig/igMeta_80050A64.cpp:
 	.text       start:0x80050A64 end:0x80050A68
+
+ig/igA_50a68.cpp:
+	.text       start:0x80050A68 end:0x80051390
 
 ig/igA_51390.cpp:
 	.text       start:0x80051390 end:0x800513B8

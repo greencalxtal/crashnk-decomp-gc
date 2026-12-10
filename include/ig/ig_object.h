@@ -25,9 +25,30 @@ typedef unsigned long igSize;
  * lbl_802329D0 and then these members. */
 class igContext {
 public:
-    igU8  _00[0x34];
-    void* _34;        /* argument of fn_800463D4 (meta registry) */
-    igU8  _38[0x390 - 0x38];
+    igU8  _00[0x30];
+    void* _30;        /* head of the memory pool list (fn_8004FE60) */
+    void* _34;        /* argument of fn_800463D4 (meta registry) / current pool */
+    void* _38;        /* config source object handed to fn_80062054 */
+    igU8  _3C[0x50 - 0x3C];
+    void* _50;        /* settings loaded by fn_80050A68 */
+    void* _54;
+    void* _58;
+    igU8  _5C;        /* memory pool list swapped flag (fn_8004FE60) */
+    igU8  _5D[0x60 - 0x5D];
+    void* _60;
+    igU8  _64[0x70 - 0x64];
+    igU8  _70;
+    igU8  _71;
+    igU8  _72;
+    igU8  _73;
+    igU8  _74;
+    igU8  _75[0x78 - 0x75];
+    igU32 _78;
+    igU32 _7C;
+    igU32 _80;
+    igU32 _84;
+    igU32 _88;
+    igU8  _8C[0x390 - 0x8C];
     igU32 _390;       /* byte offset inside an object of the default-value slot */
 };
 extern "C" igContext* lbl_802329D0;
