@@ -452,3 +452,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800901EC.cpp` | `fn_80090418` | 56 | 85.4 | forward the +0x0C handle through fn_800B3B88 on a stack copy; one word differs |
 | `ig/igA_800901EC.cpp` | `fn_80090450` | 68 | 83.4 | read the word returned by vtable 0x108 into +0x0C; register choice differs |
 | `ig/igA_8008B200.cpp` | `fn_8008B2C8` | 396 | 95.6 | per-pass submit switch: same cases, calls and arguments (r4 keeps the resolved handle in cases 2/4, the stack slot is self+0x28); retail colours self/arg/handle r29/r30/r31, GC/2.7 rotates them r31/r29/r30 |
+| `ig/igA_8008B7B0.cpp` | `fn_8008B988` | 140 | 93.1 | renderer bind pair: same vtable slots (0x388/0x390 read, 0x78/0x74 write) and arguments; retail loads the vptr into r12, GC/2.7 into r4/r5 |
