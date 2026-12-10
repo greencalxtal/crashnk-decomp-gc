@@ -177,3 +177,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_51390.cpp` | `fn_80051390` | 40 | 80.0 | same 10 instructions; retail issues the first `lwz` before the LR spill, GC/2.7 spills LR first (scheduler); both loads feed `strcmp` the same way |
 | `ig/igA_55a78.cpp` | `fn_80055A78` | 108 | 57.4 | same row-reversal loop (width from `_14`, `width >> 1` swaps, bdnz); GC/2.7 colours the volatile registers differently and keeps the high-side index in an extra register |
 | `ig/igA_55ae4.cpp` | `fn_80055AE4` | 56 | 71.4 | same 14 instructions; retail loads the pool base offset before the vtable, GC/2.7 hoists the vtable load and sinks the `add` |
+| `ig/igA_54cec.cpp` | `fn_80054CEC` | 124 | 61.3 | string-ref assignment (addRef new, release old, store); retail materialises the 8-byte header in `r4` and reads count/block through it, GC/2.7 folds every access onto `_p` (the known fold, see `fn_80058140`), 4 bytes shorter |
