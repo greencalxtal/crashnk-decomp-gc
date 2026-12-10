@@ -6036,7 +6036,7 @@ auto/tu_1533e8.cpp:
 rel/twins/t_153588.cpp:
 	.text       start:0x00153588 end:0x00153608
 
-auto/tu_153608.cpp:
+rel/rel_153608.cpp:
 	.text       start:0x00153608 end:0x001537A8
 
 rel/twins/t_1537a8.cpp:

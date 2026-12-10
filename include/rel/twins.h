@@ -117,6 +117,46 @@ struct TwinHolder30 {
     void* member;               // 0x30
 };
 
+// State dispatch (fn_1_153608 group): the allocator object has its vptr at 0
+// and alloc at vtable +0x1C (sixth virtual).
+struct TwinStateAllocator {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void* alloc(u32 size);   // vtable +0x1C
+};
+
+// handle payload: vptr at +4, release at vtable +0x0C, get at +0x10
+struct TwinStateInnerBase {
+    u32 pad0;                       // 0x00
+};
+struct TwinStateInner : TwinStateInnerBase {
+    virtual void v0();              // vtable +0x08
+    virtual void release();         // vtable +0x0C
+    virtual int get();              // vtable +0x10
+};
+
+struct TwinStateHandle {
+    u8 pad0[0xC];
+    TwinStateInner* fC;             // 0x0C
+    TwinStateInner* f10;            // 0x10
+};
+
+struct TwinStateSink {
+    u8 pad0[0x10];
+    void* f10;                      // 0x10
+};
+
+struct TwinStateCtx {
+    TwinStateAllocator* f0;         // 0x00
+    u32 f4;                         // 0x04
+    TwinStateSink* f8;              // 0x08
+    u32 fC;                         // 0x0C
+    TwinStateHandle* f10;           // 0x10
+};
+
 // singleton object whose state word (+0x24) has bit 2 set once initialised
 struct TwinSingleton {
     u8 pad0[0x24];
