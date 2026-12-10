@@ -19,6 +19,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 
 /* C++ has no _Static_assert keyword in g++; include/ig/ig_types.h uses it. */

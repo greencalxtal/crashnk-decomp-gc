@@ -63,6 +63,10 @@ REPLACED = [
 
 # Textual shims: (name, applies-to regex on the path, search regex, replacement, reason).
 # A shimmed copy goes to <out>/gen/<path>; src/ is untouched.
+# Libc functions a no-arg twin thunk forwards to: the host header declares them
+# with a prototype, the generated thunk without one (see the two fwd-call rows).
+FWD_LIBC = ("memcpy|memmove|memset|memcmp|memchr|strcmp|strncmp|strcpy|strncpy|strlen|"
+            "strchr|strrchr|strcat|strstr|sprintf|printf|atoi|atof|rand|srand|free|malloc|abort|exit")
 SHIMS = [
     ("extern-c-extern", r"\.cpp$", r'extern\s+"C"\s+extern\b', 'extern "C"',
      'mwcc accepts `extern "C" extern`, g++ does not'),
@@ -94,6 +98,20 @@ SHIMS = [
      r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igSize)([ \t]+strlen\()',
      r'\1\2size_t\3',
      'strlen returns size_t in the host libc; the decompiled declaration uses unsigned long'),
+    ("fwd-call-decl", r"twins/.*\.cpp$",
+     rf'extern\s+"C"\s+void\s+({FWD_LIBC})\(\);\s*\n',
+     '',
+     'a no-arg forward-call twin thunk redeclares a libc function without its prototype, '
+     'which C++ rejects (the host header already declares it)'),
+    ("fwd-call-cast", r"twins/.*\.cpp$",
+     rf'(?m)^([ \t]*)({FWD_LIBC})\(\);$',
+     r'\1((void (*)(void))\2)();',
+     'the same thunk calls it with no arguments: call through a void(*)(void) cast so the '
+     'arguments stay in the registers (the passthrough the retail thunk does)'),
+    ("tentative-array-extern", r"\.(cpp|c)$",
+     r'(?m)^void\* (lbl_\w+)\[\];$',
+     r'extern void* \1[];',
+     'mwcc accepts a tentative array definition at namespace scope; C++ needs the extern'),
 ]
 
 

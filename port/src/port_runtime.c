@@ -9,13 +9,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* The host arms the data-guard pages with mprotect() and reports a fault
+ * through a SA_SIGINFO handler. The Vita's newlib has no sys/mman.h/mprotect,
+ * no sigjmp_buf and no SA_SIGINFO, and SCE memory blocks are allocated with
+ * their access rights up front, so there the guard is simply not armed (the
+ * stub stays readable zero-filled memory, as with PORT_NO_DATA_GUARD=1 on the
+ * host) and stage unwinding uses plain setjmp/longjmp. */
+#if defined(PORT_VITA)
+typedef jmp_buf port_jmp_buf;
+#define port_setjmp(b) setjmp(b)
+#define port_longjmp(b, v) longjmp(b, v)
+#else
 #include <sys/mman.h>
+typedef sigjmp_buf port_jmp_buf;
+#define port_setjmp(b) sigsetjmp(b, 1)
+#define port_longjmp(b, v) siglongjmp(b, v)
+#endif
 
 #define MAX_TRAPS 4096
 
 static port_trap_mode g_mode = PORT_TRAP_ABORT;
 static int g_mode_from_env;
-static sigjmp_buf *g_guard;
+static port_jmp_buf *g_guard;
 static const char *g_blocker;
 static const char *g_names[MAX_TRAPS];
 static size_t g_count;
@@ -81,18 +97,18 @@ void port_trap(const char *symbol, void *caller)
     fflush(stderr);
     if (g_mode == PORT_TRAP_STAGE && g_guard) {
         g_blocker = symbol;
-        siglongjmp(*g_guard, 1);
+        port_longjmp(*g_guard, 1);
     }
     abort();
 }
 
 int port_guard(void (*fn)(void *), void *arg)
 {
-    sigjmp_buf jb;
-    sigjmp_buf *prev = g_guard;
+    port_jmp_buf jb;
+    port_jmp_buf *prev = g_guard;
     g_blocker = NULL;
     g_stage_start = g_count;
-    if (sigsetjmp(jb, 1)) {
+    if (port_setjmp(jb)) {
         g_guard = prev;
         return 1;
     }
@@ -104,6 +120,7 @@ int port_guard(void (*fn)(void *), void *arg)
 
 /* --- data stubs ----------------------------------------------------------- */
 
+#if !defined(PORT_VITA)
 static const port_data_stub *find_data_stub(const void *addr)
 {
     for (size_t i = 0; i < port_data_stub_count; i++) {
@@ -129,7 +146,7 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
             remember(s->name);
             g_blocker = s->name;
             /* the faulting page stays PROT_NONE; unblock the signal and unwind */
-            siglongjmp(*g_guard, 1);
+            port_longjmp(*g_guard, 1);
         }
         abort();
     }
@@ -142,13 +159,14 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
                 info->si_addr, last ? last : "(no stub)");
         fflush(stderr);
         g_blocker = last ? last : "fatal signal";
-        siglongjmp(*g_guard, 1);
+        port_longjmp(*g_guard, 1);
     }
     fprintf(stderr, "port: fatal signal %d at %p (not a data stub)\n", sig, info->si_addr);
     fflush(stderr);
     signal(sig, SIG_DFL);
     raise(sig);
 }
+#endif /* !PORT_VITA */
 
 /* Early constructor: runs before the static initializers of the decompiled
  * units, so a static initializer reading a missing symbol is caught. */
@@ -158,6 +176,9 @@ __attribute__((constructor(101))) void port_data_guard_install(void)
     if (done)
         return;
     done = 1;
+#if defined(PORT_VITA)
+    /* Nothing to arm: no mprotect() and no SA_SIGINFO handler on the Vita. */
+#else
     struct sigaction sa;
     memset(&sa, 0, sizeof sa);
     sa.sa_sigaction = on_segv;
@@ -173,6 +194,7 @@ __attribute__((constructor(101))) void port_data_guard_install(void)
         if (s->name)
             mprotect(s->addr, s->span, PROT_NONE);
     }
+#endif
 }
 
 /* --- symbols the port provides in place of the MSL/CodeWarrior runtime ------ */
