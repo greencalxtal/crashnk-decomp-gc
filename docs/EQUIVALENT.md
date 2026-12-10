@@ -209,3 +209,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80054C0C.cpp` | `fn_80054C0C` | 144 | 84.3 | element buffer sizing from the owner's stride; same two paths and calls, GC/7.2 keeps the buffer in a register where retail reloads it |
 | `ig/igMeta_8005A8D8.cpp` | `fn_8005A8D8` | 192 | 79.7 | addRef/release pair around the out-slot assignment; same sequence, GC/2.7 colours the object and the stored pointer differently |
 | `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
+| `ig/igMeta_80050970.cpp` | `fn_80050970` | 244 | 93.9 | clears the context object collection and releases non-current entries; same vtable slots, loop direction and calls, one register choice differs |

@@ -1754,6 +1754,9 @@ main/twins/t_8004fe5c.cpp:
 ig/igA_4fe60.cpp:
 	.text       start:0x8004FE60 end:0x8004FF48
 
+ig/igMeta_80050970.cpp:
+	.text       start:0x80050970 end:0x80050A64
+
 ig/igMeta_80050A64.cpp:
 	.text       start:0x80050A64 end:0x80050A68
 
