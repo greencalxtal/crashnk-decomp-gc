@@ -5824,6 +5824,9 @@ main/twins/t_8009a3ec.cpp:
 main/twins/t_8009a3fc.cpp:
 	.text       start:0x8009A3FC end:0x8009A43C
 
+ig/igA_8009A43C.cpp:
+	.text       start:0x8009A43C end:0x8009A4C4
+
 main/twins/t_8009a4c4.cpp:
 	.text       start:0x8009A4C4 end:0x8009A4EC
 
@@ -6409,6 +6412,9 @@ ig/igA_800A19B0.cpp:
 
 main/twins/t_800a2234.cpp:
 	.text       start:0x800A2234 end:0x800A2254
+
+ig/igA_800A2254.cpp:
+	.text       start:0x800A2254 end:0x800A22E0
 
 main/twins/t_800a22e0.cpp:
 	.text       start:0x800A22E0 end:0x800A2320
