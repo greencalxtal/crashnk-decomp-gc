@@ -2023,6 +2023,9 @@ ig/igMeta_80059028.cpp:
 ig/igMeta_80059048.cpp:
 	.text       start:0x80059048 end:0x800590E4
 
+ig/igObject_800590E4.cpp:
+	.text       start:0x800590E4 end:0x800591E4
+
 ig/igMeta_800591E4.cpp:
 	.text       start:0x800591E4 end:0x800592AC
 
