@@ -10762,7 +10762,7 @@ auto/tu_1f1a6c.cpp:
 rel/twins/t_1f2764.cpp:
 	.text       start:0x001F2764 end:0x001F2794
 
-auto/tu_1f2794.cpp:
+rel/rel_1f2794.cpp:
 	.text       start:0x001F2794 end:0x001F27FC
 
 rel/twins/t_1f27fc.cpp:
