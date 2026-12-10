@@ -3712,8 +3712,11 @@ rel/twins/t_0c5b98.cpp:
 	.ctors      start:0x000003A4 end:0x000003A8
 	.bss        start:0x000304B0 end:0x000304C8
 
-auto/tu_0c5bc8.cpp:
-	.text       start:0x000C5BC8 end:0x000C5CE8
+rel/rel_c5bc8.cpp:
+	.text       start:0x000C5BC8 end:0x000C5C2C
+
+auto/tu_0c5c2c.cpp:
+	.text       start:0x000C5C2C end:0x000C5CE8
 
 rel/twins/t_0c5ce8.cpp:
 	.text       start:0x000C5CE8 end:0x000C5D48
