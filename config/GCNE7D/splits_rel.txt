@@ -5178,7 +5178,7 @@ rel/rel_c8498.cpp:
 rel/twins/t_0c84f0.cpp:
 	.text       start:0x000C84F0 end:0x000C8558
 
-auto/tu_0c8558.cpp:
+rel/rel_c8558.cpp:
 	.text       start:0x000C8558 end:0x000C86A8
 
 rel/twins/t_0c86a8.cpp:
@@ -5304,7 +5304,7 @@ rel/rel_c98a8.cpp:
 rel/twins/t_0c98f8.cpp:
 	.text       start:0x000C98F8 end:0x000C9960
 
-auto/tu_0c9960.cpp:
+rel/rel_c9960.cpp:
 	.text       start:0x000C9960 end:0x000C9AB0
 
 rel/twins/t_0c9ab0.cpp:
