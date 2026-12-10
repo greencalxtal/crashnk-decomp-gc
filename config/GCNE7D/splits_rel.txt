@@ -2522,7 +2522,13 @@ rel/twins/t_07d218.cpp:
 	.bss        start:0x0001E0B0 end:0x0001E118
 
 auto/tu_07d248.cpp:
-	.text       start:0x0007D248 end:0x0007DC78
+	.text       start:0x0007D248 end:0x0007D48C
+
+rel/rel_7d48c.cpp:
+	.text       start:0x0007D48C end:0x0007D494
+
+auto/tu_07d494.cpp:
+	.text       start:0x0007D494 end:0x0007DC78
 
 rel/twins/t_07dc78.cpp:
 	.text       start:0x0007DC78 end:0x0007DC84
