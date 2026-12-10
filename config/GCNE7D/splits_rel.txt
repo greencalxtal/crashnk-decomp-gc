@@ -5601,7 +5601,13 @@ rel/twins/t_0f717c.cpp:
 	.bss        start:0x0003E088 end:0x0003E43C
 
 auto/tu_0f71ac.cpp:
-	.text       start:0x000F71AC end:0x000F8700
+	.text       start:0x000F71AC end:0x000F7710
+
+rel/rel_f7710.cpp:
+	.text       start:0x000F7710 end:0x000F7748
+
+auto/tu_0f7748.cpp:
+	.text       start:0x000F7748 end:0x000F8700
 
 rel/twins/t_0f8700.cpp:
 	.text       start:0x000F8700 end:0x000F8754
