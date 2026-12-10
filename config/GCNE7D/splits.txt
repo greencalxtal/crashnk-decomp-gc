@@ -3208,6 +3208,9 @@ main/twins/t_8006a31c.cpp:
 main/twins/t_8006a4a8.cpp:
 	.text       start:0x8006A4A8 end:0x8006A538
 
+ig/igMeta_8006A7E4.cpp:
+	.text       start:0x8006A7E4 end:0x8006A894
+
 ig/igMeta_8006A980.cpp:
 	.text       start:0x8006A980 end:0x8006A9A4
 
