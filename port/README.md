@@ -146,8 +146,8 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 310 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 279 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 308 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 277 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
@@ -389,5 +389,5 @@ linked caller passes a float, so the port takes float, not double).
   justification, half-away-from-zero rounding, no exponent for `%e`/`%g`).
 - `python3 port/tools/boot_stubs.py --stubs build/port-dev/stubs.txt
   --root fn_1_4030`: 281 functions reached, **0 still stubs**. The other
-  roots: `fn_1_8` 310 still stubs (from 318), `fn_1_760` 279 (from 286).
+  roots: `fn_1_8` 308 still stubs (from 318), `fn_1_760` 277 (from 286).
 - `cmake --build build/port-dev` rebuilds and links; no console was touched.
