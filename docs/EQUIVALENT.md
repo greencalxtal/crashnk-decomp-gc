@@ -236,3 +236,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_565ac.cpp` | `fn_80056738` | 152 | 88.4 | named field table walk (names, slots, offsets); same indices, calls and order, register colouring differs |
 | `ig/igA_565ac.cpp` | `fn_800567D0` | 396 | 68.6 | assigns the instance offset of every field (alignment, slot index, owner link, max size/end, ready flag); same operations in the same order, register allocation differs throughout |
 | `ig/igA_5e698.cpp` | `fn_8005E698` | 696 | 86.2 | classifies one IGB name (cached prefix lengths, intern, type tag, list insert); same calls in the same order, register allocation differs |
+| `ig/igA_5e950.cpp` | `fn_8005E950` | 560 | 70.1 | walks a named context section, builds the object and recurses per element; same call sequence and refcount blocks, GC/2.7 keeps the element and object references in different callee-saved registers |
