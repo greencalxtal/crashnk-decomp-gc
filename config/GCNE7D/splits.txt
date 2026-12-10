@@ -6251,6 +6251,9 @@ ig/igA_8009F074.cpp:
 main/twins/t_8009f0d8.cpp:
 	.text       start:0x8009F0D8 end:0x8009F10C
 
+ig/igA_8009F874.cpp:
+	.text       start:0x8009F874 end:0x8009F8F0
+
 main/twins/t_8009f8f0.cpp:
 	.text       start:0x8009F8F0 end:0x8009F900
 
