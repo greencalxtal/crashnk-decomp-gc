@@ -1851,7 +1851,7 @@ rel/twins/t_06c7dc.cpp:
 	.ctors      start:0x00000168 end:0x0000016C
 	.bss        start:0x00017080 end:0x00017098
 
-auto/tu_06c80c.cpp:
+rel/rel_6c80c.cpp:
 	.text       start:0x0006C80C end:0x0006C8AC
 
 rel/rel_6c8ac.cpp:
