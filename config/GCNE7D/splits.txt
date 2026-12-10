@@ -92,6 +92,9 @@ ig/igMeta_80012F64.cpp:
 ig/igMeta_800130FC.cpp:
 	.text       start:0x800130FC end:0x80013458
 
+ig/igArena_13458.cpp:
+	.text       start:0x80013458 end:0x80014514
+
 ig/igArena_14514.cpp:
 	.text       start:0x80014514 end:0x80014830
 
@@ -100,6 +103,9 @@ ig/igMeta_80014830.cpp:
 
 ig/igArena_149e8.cpp:
 	.text       start:0x800149E8 end:0x80014F24
+
+ig/igArena_14f24.cpp:
+	.text       start:0x80014F24 end:0x80016344
 
 ig/igArena_16344.cpp:
 	.text       start:0x80016344 end:0x80016540
@@ -112,6 +118,9 @@ ig/igArena_16ed4.cpp:
 
 ig/igArena_17570.cpp:
 	.text       start:0x80017570 end:0x80018974
+
+ig/igArena_18974.cpp:
+	.text       start:0x80018974 end:0x800194D0
 
 ig/igArenaMemoryPool_b.cpp:
 	.text       start:0x800194D0 end:0x80019768

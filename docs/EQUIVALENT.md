@@ -160,3 +160,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igArena_16540.cpp` | `fn_80016540` | 2452 | 37.7 | arena free; same paths, retail inlines the bitfield header writer with a different block order and register allocation |
 | `ig/igArena_16ed4.cpp` | `fn_80016ED4` | 1692 | 65.7 | consolidate; header size rewrite through masks |
 | `ig/igArena_17570.cpp` | `fn_80017570` | 5124 | 72.3 | arena realloc; same paths and calls, header writes through masks |
+| `ig/igArena_14f24.cpp` | `fn_80014F24` | 5152 | 70.1 | arena malloc: same search order and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
+| `ig/igArena_13458.cpp` | `fn_80013458` | 4284 | 70.1 | arena sysmalloc: same paths and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
+| `ig/igArena_18974.cpp` | `fn_80018974` | 2908 | 69.5 | arena memalign: same paths and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
