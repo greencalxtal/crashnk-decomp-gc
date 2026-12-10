@@ -106,14 +106,14 @@ note it, move on. A function never blocks a unit; a unit never blocks a worker.
 
 ### W2 status (2026-12-10, for a fresh coordinator after compaction)
 
-`main`: All 13.05 % matched, DOL 23.31 %, REL 5.72 % (5.92 % functional),
-both retail hashes green.
+`main`: All 13.67 % matched, DOL 23.32 %, REL 7.52 % (7.72 % functional),
+both retail hashes green (after merging `w2-rel` at 703a542).
 
 | Line | State |
 |---|---|
 | E2 objects/meta (DOL 0x80050000..0x80064000) | ~32 KB left, fresh worker running |
 | P0 port (section 5) | third pass running: ctor symbols, `.bss` data, stage report |
-| REL Range A 0x1D4AEC..0x1EDB38 + B 0x1985F0..0x1B8000 | ~230 KB, haiku handoff session owns `w2-rel` |
+| REL Range A 0x1D4AEC..0x1EDB38 + B 0x1985F0..0x1B8000 | merged (18 units plus their twins); the handoff session has stopped |
 | E1 (DOL 0x80010000..0x80028000) | stopped, ~60 KB left, blocked families |
 | DOL twins | exhausted, ~80 KB blocked; stubborn groups in `docs/PIPELINE.md` |
 
