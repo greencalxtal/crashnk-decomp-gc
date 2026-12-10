@@ -4907,7 +4907,7 @@ rel/twins/t_0c582c.cpp:
 rel/twins/t_0c5890.cpp:
 	.text       start:0x000C5890 end:0x000C58E4
 
-auto/tu_0c58e4.cpp:
+rel/rel_c58e4.cpp:
 	.text       start:0x000C58E4 end:0x000C5928
 
 rel/twins/t_0c5928.cpp:
@@ -4970,7 +4970,7 @@ rel/twins/t_0c62f0.cpp:
 rel/twins/t_0c6354.cpp:
 	.text       start:0x000C6354 end:0x000C63A8
 
-auto/tu_0c63a8.cpp:
+rel/rel_c63a8.cpp:
 	.text       start:0x000C63A8 end:0x000C63EC
 
 rel/twins/t_0c63ec.cpp:
@@ -5168,7 +5168,7 @@ rel/twins/t_0c8770.cpp:
 rel/twins/t_0c87d4.cpp:
 	.text       start:0x000C87D4 end:0x000C8828
 
-auto/tu_0c8828.cpp:
+rel/rel_c8828.cpp:
 	.text       start:0x000C8828 end:0x000C886C
 
 rel/twins/t_0c886c.cpp:
@@ -5228,7 +5228,7 @@ rel/twins/t_0c9264.cpp:
 rel/twins/t_0c92c8.cpp:
 	.text       start:0x000C92C8 end:0x000C931C
 
-auto/tu_0c931c.cpp:
+rel/rel_c931c.cpp:
 	.text       start:0x000C931C end:0x000C9360
 
 rel/twins/t_0c9360.cpp:
@@ -5419,7 +5419,7 @@ rel/twins/t_0cf15c.cpp:
 	.ctors      start:0x00000404 end:0x00000408
 	.bss        start:0x00033E48 end:0x00033E60
 
-auto/tu_0cf18c.cpp:
+rel/rel_cf18c.cpp:
 	.text       start:0x000CF18C end:0x000CF1C4
 
 rel/twins/t_0cf1c4.cpp:
@@ -5455,7 +5455,7 @@ rel/twins/t_0d10b8.cpp:
 	.ctors      start:0x00000410 end:0x00000414
 	.bss        start:0x000349B8 end:0x000349D0
 
-auto/tu_0d10f0.cpp:
+rel/rel_d10f0.cpp:
 	.text       start:0x000D10F0 end:0x000D1130
 
 rel/twins/t_0d1130.cpp:
@@ -5784,7 +5784,7 @@ auto/tu_0df474.cpp:
 rel/twins/t_0df5d0.cpp:
 	.text       start:0x000DF5D0 end:0x000DF638
 
-auto/tu_0df638.cpp:
+rel/rel_df638.cpp:
 	.text       start:0x000DF638 end:0x000DF674
 
 rel/rel_df674.cpp:
@@ -5954,7 +5954,7 @@ rel/twins/t_0e1b3c.cpp:
 	.ctors      start:0x0000049C end:0x000004A0
 	.bss        start:0x00039DA0 end:0x00039DB8
 
-auto/tu_0e1b6c.cpp:
+rel/rel_e1b6c.cpp:
 	.text       start:0x000E1B6C end:0x000E1BA8
 
 rel/twins/t_0e1ba8.cpp:
@@ -5974,7 +5974,7 @@ rel/twins/t_0e1e1c.cpp:
 	.ctors      start:0x000004A0 end:0x000004A4
 	.bss        start:0x00039E10 end:0x00039E28
 
-auto/tu_0e1e4c.cpp:
+rel/rel_e1e4c.cpp:
 	.text       start:0x000E1E4C end:0x000E1E88
 
 rel/twins/t_0e1e88.cpp:
@@ -5994,7 +5994,7 @@ rel/twins/t_0e2534.cpp:
 	.ctors      start:0x000004A4 end:0x000004A8
 	.bss        start:0x00039E30 end:0x00039E48
 
-auto/tu_0e2564.cpp:
+rel/rel_e2564.cpp:
 	.text       start:0x000E2564 end:0x000E25A0
 
 rel/twins/t_0e25a0.cpp:

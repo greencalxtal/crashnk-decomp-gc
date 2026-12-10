@@ -594,3 +594,10 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_bd764.cpp` | `fn_1_BD764` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` (`fn_1_BD76C` matches) |
 | `rel/rel_be794.cpp` | `fn_1_BE794` | 80 | 80.0 | same range-test shape as `fn_1_B9EF8` |
 | `rel/rel_beb3c.cpp` | `fn_1_BEB3C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_cf18c.cpp` | `fn_1_CF18C` | 56 | 71.4 | constructor with three inlined base-vtable stores: same 14 instructions, only the materialisation order of the CD54/11DF0 addresses and `li r6,0` differs |
+| `rel/rel_d10f0.cpp` | `fn_1_D10F0` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
+| `rel/rel_d10f0.cpp` | `fn_1_D10F8` | 56 | 71.4 | same constructor shape as `fn_1_CF18C` (11E88 vtable) |
+| `rel/rel_df638.cpp` | `fn_1_DF638` | 60 | 87.5 | flag store and query call: same call and normalized byte result; GC/2.7 materialises the 0x80000000 constant twice (store constant in r5, argument in r4) where retail reuses r4, one word longer |
+| `rel/rel_e1b6c.cpp` | `fn_1_E1B6C` | 60 | 80.0 | constructor with three inlined base-vtable stores: same 15 instructions; retail hoists `li r6,15` before the second address build, GC/2.7 after it |
+| `rel/rel_e1e4c.cpp` | `fn_1_E1E4C` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 14, 12788) |
+| `rel/rel_e2564.cpp` | `fn_1_E2564` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 17, 127A0) |
