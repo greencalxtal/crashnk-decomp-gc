@@ -1727,6 +1727,9 @@ main/twins/t_8004e0ac.cpp:
 main/twins/t_8004e108.cpp:
 	.text       start:0x8004E108 end:0x8004E158
 
+ig/igMeta_8004E1C0.cpp:
+	.text       start:0x8004E1C0 end:0x8004E1FC
+
 main/twins/t_8004e584.cpp:
 	.text       start:0x8004E584 end:0x8004E58C
 
