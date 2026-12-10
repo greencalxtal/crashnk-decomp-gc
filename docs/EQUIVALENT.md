@@ -549,3 +549,14 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80091E78.cpp` | `fn_80091E78` | 264 | 92.42 (unit) | 0x18-byte object factory: same allocation, vtable chain, two reference releases and delete; register choice differs |
 
 Fuzzy scores above are the objdiff unit score (per-function scores are not exposed by the batch tooling); a function listed here is not byte-identical to retail.
+| `ig/igA_80095558.cpp` | `fn_80095558` | 724 | 92.9 (unit) | fourteen-field meta registration: same fn_80056674/fn_800566BC/fn_80056738 calls with traced arguments and the same per-field stores; register allocation differs |
+| `ig/igA_80095558.cpp` | `fn_8009582C` | 92 | 92.9 (unit) | lazy mode getter: same base+offsets into lbl_802028C8 and fn_80054328(...,3); scheduling differs |
+| `ig/igA_80095558.cpp` | `fn_80095888` | 92 | 92.9 (unit) | lazy mode getter: same base+offsets into lbl_80202980 and fn_80054328(...,2); scheduling differs |
+| `ig/igA_80095558.cpp` | `fn_800958E4` | 52 | 92.9 (unit) | id forwarder: same +0xC load, sign test and fn_800B3740(arg, id); register choice differs |
+| `ig/igA_80095A5C.cpp` | `fn_80095A5C` | 212 | 94.34 (unit) | 0x14-byte object factory: same allocation, vtable chain, one reference release and delete; register choice differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095CC8` | 252 | 94.66 (unit) | two-field registration with a shared value; same calls and stores, register allocation differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095DCC` | 236 | 94.66 (unit) | node-state update: same +0x54/+0x64 vtable calls, +0x24/+0x10 tests and fn_800B1A98(arg, +0x14, 0); loop layout differs |
+| `ig/igA_80095CC8.cpp` | `fn_80095EB8` | 204 | 94.66 (unit) | lazy-holder dispatch: same fn_8005A8B4/fn_80095278 pair, addRef/release pair and +0x5C call; register choice differs |
+| `ig/igA_8009600C.cpp` | `fn_8009600C` | 212 | 94.34 (unit) | 0x10-byte object factory: same allocation, vtable chain, one reference release and delete; register choice differs |
+| `ig/igA_80096278.cpp` | `fn_80096278` | 192 | 93.33 (unit) | registration with a lazily initialised shared value: same calls, stores and table offsets; register allocation differs |
+| `ig/igA_80096340.cpp` | `fn_800963B8` | 140 | 86.69 (unit) | two-slot forward pair: same +0x278/+0x74 and +0x280/+0x7C calls; register allocation differs |
