@@ -5393,7 +5393,7 @@ rel/rel_ca924.cpp:
 rel/twins/t_0ca96c.cpp:
 	.text       start:0x000CA96C end:0x000CA9DC
 
-auto/tu_0ca9dc.cpp:
+rel/rel_ca9dc.cpp:
 	.text       start:0x000CA9DC end:0x000CAB10
 
 rel/twins/t_0cab10.cpp:
