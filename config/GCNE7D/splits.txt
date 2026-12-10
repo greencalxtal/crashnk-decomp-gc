@@ -1751,6 +1751,9 @@ main/twins/t_8004f730.cpp:
 main/twins/t_8004f740.cpp:
 	.text       start:0x8004F740 end:0x8004F750
 
+ig/igA_4fb34.cpp:
+	.text       start:0x8004FB34 end:0x8004FB98
+
 main/twins/t_8004fe5c.cpp:
 	.text       start:0x8004FE5C end:0x8004FE60
 
