@@ -357,8 +357,11 @@ auto/tu_012a3c.cpp:
 rel/twins/t_012b3c.cpp:
 	.text       start:0x00012B3C end:0x00012B4C
 
-auto/tu_012b4c.cpp:
-	.text       start:0x00012B4C end:0x00012C1C
+rel/rel_12b4c.cpp:
+	.text       start:0x00012B4C end:0x00012BA4
+
+auto/tu_012ba4.cpp:
+	.text       start:0x00012BA4 end:0x00012C1C
 	.ctors      start:0x00000030 end:0x00000034
 
 auto/tu_012c1c.cpp:
