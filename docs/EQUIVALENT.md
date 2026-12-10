@@ -399,3 +399,11 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
 | `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |
 | `rel/rel_179630.cpp` | `fn_1_179630` | 132 | 87.9 | same 33 words except the vtable call: retail loads the vtable into r3 and the object into r4, GC/2.7 swaps them (callee in r4); the slot is a two-level table (retail `lwz r12,0(r3); lwz r12,0x2C(r12)`), which is reproduced exactly (N1-BOOT) |
+| `ig/igA_80066334.cpp` | `fn_80066334` | 796 | 68.6 | register one engine class and sixteen properties, creating default objects lazily; same entries, fields and calls, register allocation and address re-materialisation differ |
+| `ig/igA_8006684C.cpp` | `fn_8006684C` | 152 | 80.6 | format a 16-bit value into a 0x400 buffer and hash it through the lazily created string table; same calls and arguments, retail also tests the always-true buffer address |
+| `ig/igA_80066AD0.cpp` | `fn_80066AD0` | 188 | 69.8 | factory: allocate 0x34, construct, read the context slot at +0x390, release the +0x0C string and delete; the vtable stores of the dying object are elided |
+| `ig/igA_80067B28.cpp` | `fn_80067B28` | 68 | 74.3 | forward (a, b, c, used, 0, limit - used, d) to the draw helper; same arguments, register allocation differs |
+| `ig/igA_80067BE4.cpp` | `fn_80067BE4` | 200 | 91.8 | pool factory: allocate, install vtable, read context +0x390, release the +0x28 object, free; retail tests the member address before the release |
+| `ig/igA_80068680.cpp` | `fn_80068680` | 304 | 44.7 | stream seek: store past-limit positions directly, else flush both cursors and move; same virtual slots (0x78/0x64/0x70) and arguments, register allocation and stack-slot reuse differ |
+| `ig/igA_800687C8.cpp` | `fn_800687C8` | 376 | 61.7 | factory: allocate 0x2C, construct, read context +0x390, release the +0x14/+0x10/+0x0C/+0x08 objects, delete; retail's repeated vtable stores are implicit here |
+| `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 58.9 | factory: allocate 0x40, run fn_8006A00C, read context +0x390, release the +0x0C string, delete; the dead vtable stores are elided |
