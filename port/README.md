@@ -133,18 +133,19 @@ change).
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_80006E4C` (the singleton allocator). `fn_8001CE00` (the context initialiser) is now an equivalent unit, the retail MSL heap is the host libc, and the 0x39C-byte context is allocated and installed |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | reaches `lbl_802334F8->v7()`: the heap entries `fn_8006F920`/`fn_80006E4C` are replaced by the host libc and the 0x140-byte singleton constructor `fn_8004FB34` is a matched unit; the vtable call cannot be followed on host-dev (see below) |
 | 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80058F80` (owned by the DOL 0x80050000..0x80064000 worker); the `.data` string `lbl_801FA1C8` that blocked it before is loaded now |
 | 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | same `fn_80058F80` blocker |
 | 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by a fatal signal at null: the singleton `lbl_802334F8` that `fn_8004E1C0` (now matched) calls is not initialised yet; behind it wait the rest of the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
 | 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 6 does not reach `fn_1_3DEC` |
 
-**Blockers, in order** (what `--survey` reports): in stage 3 `fn_8001CE00`, then
-in stages 4-5 `fn_80058F80` (the other worker's range), then in stage 6
-`fn_8004E1C0`, the engine memory functions behind it and the REL arena
-(`fn_1_136A30`, `fn_1_1370F0`) that `fn_1_3DEC` calls. Stage 7 needs the boot
-manager that `fn_1_8` builds, so it stays blocked until stage 6 reaches
-`fn_1_3DEC` (allocator) and `fn_1_344` (manager constructor).
+**Blockers, in order** (what `--survey` reports): in stage 3 the vtable call
+`lbl_802334F8->v7()` (the loaded mwcc vtable cannot be followed on host-dev, see
+the seventh pass below), then in stages 4-5 `fn_80058F80` (the other worker's
+range), then in stage 6 `fn_8004E1C0`, the engine memory functions behind it and
+the REL arena (`fn_1_136A30`, `fn_1_1370F0`) that `fn_1_3DEC` calls. Stage 7
+needs the boot manager that `fn_1_8` builds, so it stays blocked until stage 6
+reaches `fn_1_3DEC` (allocator) and `fn_1_344` (manager constructor).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -242,3 +243,25 @@ engine-context stage before the meta registry ones.
   registration that writes it has not run yet, not because it is missing.
 - `--survey`: stage 3 now runs the equivalent `fn_8001CE00` and blocks at
   `fn_80006E4C` (the 0x140-byte singleton allocator); stages 4-7 unchanged.
+
+## Verified here (2026-12-10, seventh pass)
+
+- `fn_80006E4C` is the MSL malloc entry (0x8C bytes in `symbols.txt`), not a
+  0x140-byte allocator: it rounds a zero size up to 4, retries through the
+  out-of-memory handler and reports when there is none. The 0x140 is the size
+  `fn_8001CE00` asks for. `fn_8006F920` is the lazy heap setup (it calls
+  `fn_8003DA40` when `lbl_80233B78` is null). Both resolve in
+  `port/src/msl_heap.cpp` now, like the heap itself.
+- `fn_8004FB34`, the constructor of that 0x140-byte object, is a matched DOL
+  unit (`src/ig/igA_4fb34.cpp`): it installs the class vtable
+  `lbl_801F9998`, clears one 39-word array and copies a second one from
+  `lbl_801F8F00`.
+- `--survey` after the change: stage 3 reaches `lbl_802334F8->v7()` and ends in
+  a fatal signal. The vtable call cannot be followed on host-dev: the loaded
+  `.data` keeps 4-byte GameCube addresses (gen_data relocates pointer words
+  only for a 4-byte pointer build) while the 64-bit host compiler reads
+  8-byte Itanium slots. On a real x86-32 build the Itanium slot layout
+  coincides with mwcc's for single inheritance (slots from offset 8), so with
+  the pointer words relocated the call reaches the stub of `fn_8004FC18`
+  (v7); that function and the rest of the vtable are the next port work.
+  Stages 4-7 are unchanged.
