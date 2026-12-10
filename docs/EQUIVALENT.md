@@ -587,3 +587,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_139724.cpp` | `fn_1_139844` | 544 | 37.7 | integer conversion (digits via unsigned division into a 20-byte buffer, sign/zero/space padding); same algorithm, different register allocation and constant pooling |
 | `rel/rel_139724.cpp` | `fn_1_139A64` | 1024 | 52.2 | three-level decimal normalisation with recursion; same loops, comparisons and stores, GC/2.7 pools the 0x4330 bias constant and colours the float registers differently |
 | `rel/rel_139724.cpp` | `fn_1_139E64` | 1112 | 49.3 | float conversion (integer digits, fraction digits, width/precision padding, no exponent); same calls and 0x137 digit cap, different float-register allocation |
+| `rel/rel_38434.cpp` | `fn_1_38434` | 644 | 80.7 | boot-manager constructor: same allocator slot calls, lazy singletons and free-list ring; the object fields are modelled by offset, GC/2.7 allocates registers differently |
