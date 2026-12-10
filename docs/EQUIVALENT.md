@@ -601,3 +601,9 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_e1b6c.cpp` | `fn_1_E1B6C` | 60 | 80.0 | constructor with three inlined base-vtable stores: same 15 instructions; retail hoists `li r6,15` before the second address build, GC/2.7 after it |
 | `rel/rel_e1e4c.cpp` | `fn_1_E1E4C` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 14, 12788) |
 | `rel/rel_e2564.cpp` | `fn_1_E2564` | 60 | 80.0 | same shape as `fn_1_E1B6C` (byte 17, 127A0) |
+| `rel/rel_bd830.cpp` | `fn_1_BD830` | 128 | 78.8 | bit-array advance and read; same cursor/capacity test, shift and byte load; GC/2.7 keeps the mask and byte in other registers, one word longer |
+| `rel/rel_bd830.cpp` | `fn_1_BD8B0` | 24 | 83.3 | nonzero test of the word at +0x104 stored as a byte; GC/2.7 emits the same `neg`/`andc`/`srwi` idiom with one register choice differing |
+| `rel/rel_c1604.cpp` | `fn_1_C1604` | 216 | 81.5 | mask test, index switch (9: flush and reset the +0x80 pair, 0: arm a 1000-unit timer) and the two bit clears; GC/2.7 colours the switch temporaries differently and drops four dead words |
+| `rel/rel_c4fa0.cpp` | `fn_1_C4FA0` | 300 | 68.3 | type switch creating one of five named resources through fn_1_68E30, then configure and tail call; GC/2.7 rematerialises the name-table base per case and keeps 82 instructions against 75 |
+| `rel/rel_c43a4.cpp` | `fn_1_C43A4` | 124 | 96.8 | base constructor, two vtable/field stores, saved argument and handle release; one word differs: GC/2.7 loads the rodata float with an updating `lfsu` where retail uses plain `lfs` |
+| `rel/rel_c43a4.cpp` | `fn_1_C4420` | 136 | 97.1 | same shape with the two floats copied from lbl_1_bss_1ED2C; the same `lfsu`-for-`lfs` word |
