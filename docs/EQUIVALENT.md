@@ -156,3 +156,16 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_1e258.cpp` | `fn_8001E258` | 1508 | 82.7 | engine exit and meta system teardown; retail strength-reduces the loop offsets into a second register, ours recomputes them |
 | `rel/rel_1366c8.cpp` | `fn_1_1368C4` | 316 | 96.7 | same 79 instructions and registers except the loop latch: retail emits `addi r29,r29,16; lwz r0,0(r29)`, GC/2.7 fuses them into `lwzu r0,16(r29)`; every other word matches (pool-array unit) |
 | `rel/rel_3ef4.cpp` | `fn_1_3EF4` | 316 | 94.5 | first table loop: same instructions and registers, mwcc schedules the `lwzx`/`add`/two `addi`s in a different order inside the body; the rest of the function matches word for word (pool-table init) |
+| `ig/igArena_10760.cpp` | `fn_80010760` | 1024 | 70.6 | arena set-up; the top chunk header is written with masks where retail uses bitfield inserts |
+| `ig/igArena_10b60.cpp` | `fn_80010B60`, `fn_80010ECC`, `fn_8001157C`, `fn_80011970`, `fn_80011EE0` | 876, 1712, 1012, 1392, 192 | 58.8-82.3 | chunk checks; same asserts in the same order, retail keeps the string and flag table bases in saved registers and reads the header through bitfields |
+| `ig/igArena_11fa0.cpp` | `fn_80011FA0` | 3264 | 64.2 | whole-arena check; same walk and asserts, register allocation and inlining of the pointer test differ |
+| `ig/igArena_12c60.cpp` | `fn_80012C60` | 596 | 95.1 | address range list; register allocation only |
+| `ig/igArena_14514.cpp` | `fn_80014514` | 796 | 75.7 | trim of the top chunk; header write through masks |
+| `ig/igArena_149e8.cpp` | `fn_800149E8`, `fn_80014E1C` | 1076, 264 | 63.0, 86.4 | range trim and bin unlink; register allocation and block order |
+| `ig/igArena_16344.cpp` | `fn_80016344` | 508 | 69.0 | chunk header writer; masks instead of bitfield inserts |
+| `ig/igArena_16540.cpp` | `fn_80016540` | 2452 | 37.7 | arena free; same paths, retail inlines the bitfield header writer with a different block order and register allocation |
+| `ig/igArena_16ed4.cpp` | `fn_80016ED4` | 1692 | 65.7 | consolidate; header size rewrite through masks |
+| `ig/igArena_17570.cpp` | `fn_80017570` | 5124 | 72.3 | arena realloc; same paths and calls, header writes through masks |
+| `ig/igArena_14f24.cpp` | `fn_80014F24` | 5152 | 70.1 | arena malloc: same search order and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
+| `ig/igArena_13458.cpp` | `fn_80013458` | 4284 | 70.1 | arena sysmalloc: same paths and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
+| `ig/igArena_18974.cpp` | `fn_80018974` | 2908 | 69.5 | arena memalign: same paths and calls; chunk headers are written with masks where retail uses `rlwimi`, and register allocation differs |
