@@ -2332,7 +2332,13 @@ rel/twins/t_07730c.cpp:
 	.text       start:0x0007730C end:0x00077374
 
 auto/tu_077374.cpp:
-	.text       start:0x00077374 end:0x00077860
+	.text       start:0x00077374 end:0x000775D4
+
+rel/rel_775d4.cpp:
+	.text       start:0x000775D4 end:0x000775E8
+
+auto/tu_0775e8.cpp:
+	.text       start:0x000775E8 end:0x00077860
 
 rel/twins/t_077860.cpp:
 	.text       start:0x00077860 end:0x0007786C
