@@ -126,9 +126,19 @@ defers the plan v3 stop below. Run `run_785b5d7a5813`, opencode workers:
 E2 (`w2-e2`), REL ranges (`n1-rel`), port boot code (`n1-boot`), README tool
 and near twins (`n1-tools`). The coordinator merges, runs
 `find_twins.py --apply`, checks both hashes and pushes.
-A separate Claude session, not dispatched by this Run, works in
-`greencalxtal/paralellize-workers-with-claude` on DOL 0x8001D258..0x8001E83C
-and the arena unit 0x80010760..0x800194D0: assign those to nobody else.
+The separate Claude session on DOL 0x8001D258..0x8001E83C and the arena unit
+0x80010760..0x800194D0 has finished and is merged: both ranges are covered
+(16 new equivalent units, 39,340 B, none matched; scores in
+`docs/EQUIVALENT.md`). Open items from it:
+
+- The equivalent code has never run. Stress `malloc`/`free`/`realloc`/
+  `memalign` in the port before trusting the arena, starting with `free`
+  (`ig/igArena_16540.cpp`, 37.7 % fuzzy).
+- Unconfirmed bug: `src/ig/igMeta_800130FC.cpp` reads the high size bits of a
+  chunk as a word at +8; the other arena code reads a halfword (`lhz`).
+- Matching lead: `#pragma optimization_level 1` + `#pragma peephole on`
+  reproduces retail's string-header release in the 0x8001D258 unit. Not tried
+  on `fn_80058140` or `fn_800564E0`.
 
 Coordination conventions: a hand-written `ig/` unit wins over a twin unit
 covering the same range (drop the twin from `splits.txt` and `twins.txt`);
