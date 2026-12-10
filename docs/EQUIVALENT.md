@@ -281,3 +281,4 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E08C` | 268 | 89.1 | append record and register; same calls, GC/2.7 materialises the buffer pointer differently |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E1D4` | 220 | 64.0 | hash insert with grow-at-half; GC/2.7 colours probe index and slot pointer differently |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E2B0` | 364 | 74.6 | hash rebuild and stride computation; same calls, loop and register allocation differ |
+| `ig/igMeta_8006D5F8.cpp` | `fn_8006D61C` | 140 | 92.0 | intern through the lazy `lbl_802333A8` table: same calls, GC/7.2 tests the allocation result in place (`cmplwi`) where retail moves it to r0, and stores the null result early instead of sharing the tail store |
