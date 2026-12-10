@@ -157,6 +157,13 @@ struct TwinStateCtx {
     TwinStateHandle* f10;           // 0x10
 };
 
+// Reference-counted object released by release_ref_counted.tpl: the count
+// lives in the low 23 bits at +4.
+struct TwinRefCounted {
+    u32 f0;         // 0x00
+    u32 refs;       // 0x04
+};
+
 // singleton object whose state word (+0x24) has bit 2 set once initialised
 struct TwinSingleton {
     u8 pad0[0x24];
