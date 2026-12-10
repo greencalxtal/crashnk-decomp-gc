@@ -340,4 +340,17 @@ struct TwinInitSubVtable {
     u8 f10;         // 0x10
 };
 
+// object whose +8 member receives the result of a call on its +0 member
+// (store_call_result_*.tpl)
+struct TwinStoreTarget {
+    char pad0[0x10];
+    void* f10;      // 0x10
+};
+
+struct TwinStoreObj {
+    void* f0;               // 0x00
+    char pad4[4];
+    TwinStoreTarget* f8;    // 0x08
+};
+
 #endif
