@@ -193,3 +193,13 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80053480.cpp` | `fn_80053480` | 232 | 79.7 | same two meta vtable calls, allocation and igResult stores; GC/2.7 rematerialises the meta base and colours the result and pointer differently |
 | `ig/igMeta_80053568.cpp` | `fn_80053568` | 300 | 85.9 | same list addRef, name compare, index store and release; the release is scheduled differently on both exits |
 | `ig/igMeta_80053694.cpp` | `fn_80053694` | 344 | 77.6 | same three-branch dispatch and fn_8002B5E8 call sequence; register colouring differs |
+| `ig/igMeta_80057900.cpp` | `fn_80057900` | 660 | 57.4 | meta field registration from the lbl_801FA228 tables; same calls and indices, GC/2.7 schedules the field pointer reloads and the table base differently |
+| `ig/igMeta_80057B94.cpp` | `fn_80057B94` | 168 | 69.6 | string interning and old-value release; same pool lazily built and the same header release, register choice differs |
+| `ig/igMeta_80057C3C.cpp` | `fn_80057C3C` | 120 | 63.8 | entry lookup by identity in the list at +0x14; same walk and two calls, GC/2.7 strength-reduces the item index differently |
+| `ig/igMeta_80057CB4.cpp` | `fn_80057CB4` | 156 | 70.9 | entry lookup by name with a create fallback; same strcmp walk, register colouring differs |
+| `ig/igMeta_80058A78.cpp` | `fn_80058A78` | 240 | 76.2 | object init from a settings record plus vtable flush; same call sequence, GC/2.7 colours the saved values differently |
+| `ig/igMeta_80058B68.cpp` | `fn_80058B68` | 116 | 74.9 | the shortened init with the context arguments swapped; same calls, register choice differs |
+| `ig/igMeta_80058BDC.cpp` | `fn_80058BDC` | 208 | 85.7 | object reset and bookkeeping refresh; same four vtable slots and the holder increment, GC/2.7 schedules the vtable loads slightly differently |
+| `ig/igMeta_80058CAC.cpp` | `fn_80058CAC` | 168 | 71.4 | one-time default value, size and creator of a meta object; same allocation/read/delete, GC/2.7 folds the meta base reloads |
+| `ig/igMeta_80058D54.cpp` | `fn_80058D54` | 64 | 67.8 | returns the pool class meta through the hidden result slot; the header's igMetaObjectRef is one pointer and retail runs no refcount code, so the unit returns a plain pointer wrapper (same ABI), and GC/2.7 materialises the context base differently |
+| `ig/igMeta_80058D94.cpp` | `fn_80058D94` | 492 | 76.3 | two field registrations (name intern, string release, field setup); same call sequence and table offsets, register colouring differs |
