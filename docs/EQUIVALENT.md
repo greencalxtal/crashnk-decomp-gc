@@ -540,3 +540,12 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8009595C.cpp` | `fn_8009595C` | 128 | 99.38 | state reset: same +0x2F4 call, release and clears; one word differs in the object register |
 | `ig/igA_8009646C.cpp` | `fn_8009647C` | 28 | 70.0 | three-word getter: same three loads and stores, GC/2.7 orders the pointer stores differently |
 | `ig/igA_800976F4.cpp` | `fn_800976F4` | 136 | 99.41 | state reset: same +0x1FC call, release and clears; one word differs in the object register |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FAF0` | 36 | 86.24 (unit) | ref-holding getter: same load/addRef of +0x30; register choice differs |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FB14` | 48 | 86.24 (unit) | vtable forward through +0x60 of the object at +0x30; same call, schedule differs |
+| `ig/igA_8008FAF0.cpp` | `fn_8008FB44` | 504 | 86.24 (unit) | 0x34-byte object factory: same allocation, vtable chain, six reference releases and delete; GC/2.7 schedules the inlined releases differently |
+| `ig/igA_800906F4.cpp` | `fn_800906F4` | 140 | 86.46 (unit) | six-field registration: same calls and arguments; register allocation differs |
+| `ig/igA_800906F4.cpp` | `fn_80090780` | 440 | 86.46 (unit) | list update: same id lookup, skip test, per-item +0x54 calls, +0x74 dispatch and state stores; register allocation and loop rotation differ |
+| `ig/igA_800909A8.cpp` | `fn_800909A8` | 204 | 96.38 (unit) | id-driven list update: same state tests, helper calls and per-item +0x54 calls; one branch layout differs |
+| `ig/igA_80091E78.cpp` | `fn_80091E78` | 264 | 92.42 (unit) | 0x18-byte object factory: same allocation, vtable chain, two reference releases and delete; register choice differs |
+
+Fuzzy scores above are the objdiff unit score (per-function scores are not exposed by the batch tooling); a function listed here is not byte-identical to retail.
