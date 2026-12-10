@@ -8,9 +8,8 @@ extern "C" igMetaObject* lbl_802337FC;
 
 extern "C" void fn_800591E4(igObject* self) {
     igMetaObject* meta = self->getMeta();
-    igContext* ctx = lbl_802329D0;
-    if ((meta && (meta->_flags & 4)) || *(igU8*)((char*)ctx + 0x14) == 0 ||
-        *(igU8*)ctx != 0) {
+    if ((meta && (meta->_flags & 4)) || *(igU8*)((char*)lbl_802329D0 + 0x14) == 0 ||
+        *(igU8*)lbl_802329D0 != 0) {
         igMetaList* fields = meta->_fields;
         igS32 end = fields->_count;
         igS32 i = lbl_802337FC->_fields->_count;
