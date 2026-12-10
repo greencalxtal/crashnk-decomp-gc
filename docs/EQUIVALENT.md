@@ -517,3 +517,17 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80093860.cpp` | `fn_80093860` | 80 | 48.5 | static initializer of a global object: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_80090AEC.cpp` | `fn_80090AEC` | 208 | 97.67 | holder teardown: same list walk with vtable +0x64 per element, the +0x2F4 call and the reference release; GC/2.7 colours the loop index and offset registers differently |
 | `ig/igA_80090BD0.cpp` | `fn_80090BD0` | 264 | 93.94 | factory of a 0x20-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the inlined releases differently |
+| `ig/igA_800912F4.cpp` | `fn_8009130C`, `fn_80091338`, `fn_80091364` | 40 each | 80.27 | vector setters: same four float stores and dirty flag; GC/7.2 schedules the loads and stores in a different order |
+| `ig/igA_800912F4.cpp` | `fn_80091390`, `fn_800913B4`, `fn_800913F8` | 32 each | 77.11 | three-float setters: same stores and flag, scheduling differs |
+| `ig/igA_80091438.cpp` | `fn_800914A8` | 336 | 96.23 | factory of a 0x94-byte object: same allocation, vtable chain, default-slot read, reference release and delete; GC/2.7 schedules the inlined release differently |
+| `ig/igA_80091D14.cpp` | `fn_80091D14` | 80 | 76.82 | sub-object dispatch: same null test, +0x10 check, +0x54 vtable call and fn_800E1A14 arguments (arg, sub+0x10, byte +0x14); register allocation differs |
+| `ig/igA_80091D14.cpp` | `fn_80091D84` | 68 | 90.56 | chained virtual call: same +0x130 call on the argument with sub+0x10, same +0x74 call on self; one register choice differs |
+| `ig/igA_80091D14.cpp` | `fn_80091DF0` | 36 | 99.29 | forwarder through +0x68: one word differs in the vtable base register |
+| `ig/igA_80092F68.cpp` | `fn_80092F68` | 344 | 46.34 | six-field registration: same calls and arguments (four default vectors through fn_800AEF1C), retail unrolls the four vector setups where the source loops |
+| `ig/igA_80093B84.cpp` | `fn_80093B84` | 252 | 47.92 | matrix-field registration: same calls (identity matrix through fn_800A9634) and handler install; register allocation and the stack matrix setup differ |
+| `ig/igA_80094434.cpp` | `fn_80094434` | 32 | 99.29 | forwarder through +0x8C: one word differs in the vtable base register |
+| `ig/igA_80094434.cpp` | `fn_8009446C` | 236 | 96.19 | factory of a 0x30-byte object: same allocation, vtable chain, default-slot read, reference release and delete; GC/2.7 colours the object registers differently |
+| `ig/igA_800946D8.cpp` | `fn_800946D8` | 304 | 93.33 | seven-field registration with a shared lazy global and two byte clears; same calls, arguments and offsets, register choice differs |
+| `ig/igA_80094A60.cpp` | `fn_80094B34` | 88 | 85.07 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 0, +0x74), register allocation and temporary size differ |
+| `ig/igA_800951D0.cpp` | `fn_800951D0` | 148 | 99.46 | state reset: same +0xB0 call, release and clears; one word differs in the object register |
+| `ig/igA_800952B8.cpp` | `fn_800952B8` | 264 | 93.94 | factory of a 0x44-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the releases differently |
