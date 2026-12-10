@@ -91,8 +91,11 @@ rel/twins/t_006914.cpp:
 rel/rel_6944.cpp:
 	.text       start:0x00006944 end:0x00006980
 
-auto/tu_006980.cpp:
-	.text       start:0x00006980 end:0x00006D24
+rel/rel_6980.cpp:
+	.text       start:0x00006980 end:0x00006ABC
+
+auto/tu_006abc.cpp:
+	.text       start:0x00006ABC end:0x00006D24
 
 rel/rel_6d24.cpp:
 	.text       start:0x00006D24 end:0x00006DD8
