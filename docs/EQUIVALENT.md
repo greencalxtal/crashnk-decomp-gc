@@ -223,3 +223,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_552e0.cpp` | `fn_80055650` | 64 | 62.2 | forwards to stream vtable 0xD8 at a byte offset; same one call, GC/2.7 swaps the this/argument registers (retail keeps self in r3 and saves an unused r31) |
 | `ig/igA_569bc.cpp` | `fn_800569BC` | 172 | 89.2 | recursive descent to the child that holds a target offset; same size accounting and recursion, GC/2.7 schedules the running size differently |
 | `ig/igA_569bc.cpp` | `fn_80056A68` | 128 | 91.5 | recursive subtree size (1 plus every child); same loop and recursion, register choice differs |
+| `ig/igA_56b84.cpp` | `fn_80056B84` | 292 | 91.2 | field-list rebuild from the parent's list, then reset and child release; same loads, refcount release and list calls, register colouring differs |
+| `ig/igA_56b84.cpp` | `fn_80056CA8` | 188 | 99.4 | class registration and child-tree walk; same calls in the same order, one register choice differs |
