@@ -441,3 +441,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80094E30.cpp` | `fn_80094F20` | 360 | 99.8 | bind the renderer's array views (+0x28..+0x3C) and the derived +0x14 handle, adopt the +0x40 object; one word differs |
 | `ig/igA_80094E30.cpp` | `fn_80095088` | 264 | 87.0 | read the renderer handle (twice), the 0x30..0x3C descriptors and the 0x28 pair through vtable 0xBC..0xD8/0xC8; same calls and arguments, register allocation differs |
 | `ig/igA_8008DABC.cpp` | `fn_8008DB2C` | 224 | 93.6 | read the renderer's 0x3C8 handle, 0x3C0 float, 0x3D0 vec4 and 0x3D8/0x3E0 floats into the attribute; same calls and arguments, the two trailing floats are coloured in the other order |
+| `ig/igA_800901EC.cpp` | `fn_800901EC` | 556 | 95.4 | nine-field attribute registration: six fields touched (pool values at +0x38 for n/n+1/n+5/n+7/n+8, name and fn_800C84E8 at n+2), three names grouped, meta+0x3C = fn_8008FE88; same calls, schedule differs |
+| `ig/igA_800901EC.cpp` | `fn_80090418` | 56 | 85.4 | forward the +0x0C handle through fn_800B3B88 on a stack copy; one word differs |
+| `ig/igA_800901EC.cpp` | `fn_80090450` | 68 | 83.4 | read the word returned by vtable 0x108 into +0x0C; register choice differs |
