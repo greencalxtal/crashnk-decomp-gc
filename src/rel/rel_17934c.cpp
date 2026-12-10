@@ -27,11 +27,11 @@ typedef int s32;
 // The allocator interface: the used slots are 0x1C, 0x28 and 0x2C.
 struct Allocator {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0C();
-    virtual void v10(); virtual void v14(); virtual void v18();
-    virtual void* alloc(u32 size);           // 0x1C
-    virtual void v20(); virtual void v24();  // 0x20, 0x24
-    virtual void* resize(void* p, u32 size); // 0x28
-    virtual void release(void* p);          // 0x2C
+    virtual void v10();                      // slots 0..4
+    virtual void* alloc(u32 size);           // slot 5: 0x1C
+    virtual void v18(); virtual void v1C();   // slots 6, 7
+    virtual void* resize(void* p, u32 size); // slot 8: 0x28
+    virtual void release(void* p);           // slot 9: 0x2C
 };
 
 struct Header {
