@@ -13037,7 +13037,7 @@ auto/tu_230868.cpp:
 rel/twins/t_2321f8.cpp:
 	.text       start:0x002321F8 end:0x00232258
 
-auto/tu_232258.cpp:
+rel/rel_232258.cpp:
 	.text       start:0x00232258 end:0x00232290
 
 rel/twins/t_232290.cpp:
