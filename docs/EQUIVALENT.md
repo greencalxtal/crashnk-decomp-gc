@@ -402,3 +402,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_4b2e0.cpp` | `fn_8004B2E0` | 76 | 99.5 | same 19 instructions; retail loads the vtable into r12 before the +0xE4 load, GC/2.7 uses r5 as the intermediate (the call target is r12 in both) |
 | `ig/igA_8004E358.cpp` | `fn_8004E358` | 316 | 89.0 | same size, structure and calls; the first loop swaps the index and entry registers (retail i=r27, entry=r28; GC/2.7 the reverse), the second loop matches |
 | `ig/igA_8004E358.cpp` | `fn_8004E494` | 176 | 90.3 | virtual call at vtable +0x68: retail loads the vtable into r12, GC/2.7 into r4 (same two dependent loads); the rest is identical |
+| `rel/rel_1792ec.cpp` | `fn_1_1792EC` | 96 | 99.6 | same 25 instructions; retail loads the owner vtable into r12 before the +0x2C slot, GC/2.7 uses r5 as the intermediate |
+| `rel/rel_179780.cpp` | `fn_1_179780` | 304 | 73.5 | tagged-value read: the tag/offset extraction is confirmed (union of a 32-bit word with `tag:8; offset:24`), but GC/2.7 keeps it in one register while retail spills the tag byte and rebuilds the word with `rlwimi`, 0x40 bytes shorter overall |
+| `rel/rel_179cdc.cpp` | `fn_1_179CDC` | 440 | 67.1 | same table lookup, tag switch and string compare as `fn_1_179780`; same spill/rebuild difference, 0x18 bytes shorter |

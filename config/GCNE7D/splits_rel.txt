@@ -7449,8 +7449,11 @@ auto/tu_178af4.cpp:
 rel/rel_17927c.cpp:
 	.text       start:0x0017927C end:0x001792EC
 
-auto/tu_1792ec.cpp:
-	.text       start:0x001792EC end:0x001795A0
+rel/rel_1792ec.cpp:
+	.text       start:0x001792EC end:0x0017934C
+
+auto/tu_17934c.cpp:
+	.text       start:0x0017934C end:0x001795A0
 
 rel/rel_1795a0.cpp:
 	.text       start:0x001795A0 end:0x001795AC
@@ -7464,8 +7467,20 @@ rel/rel_179630.cpp:
 rel/rel_1796b4.cpp:
 	.text       start:0x001796B4 end:0x001796E8
 
-auto/tu_1796b4.cpp:
-	.text       start:0x001796E8 end:0x0017A62C
+auto/tu_1796e8.cpp:
+	.text       start:0x001796E8 end:0x00179780
+
+rel/rel_179780.cpp:
+	.text       start:0x00179780 end:0x001798B0
+
+auto/tu_1798b0.cpp:
+	.text       start:0x001798B0 end:0x00179CDC
+
+rel/rel_179cdc.cpp:
+	.text       start:0x00179CDC end:0x00179E94
+
+auto/tu_179e94.cpp:
+	.text       start:0x00179E94 end:0x0017A62C
 
 rel/twins/t_17a62c.cpp:
 	.text       start:0x0017A62C end:0x0017A654
