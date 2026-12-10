@@ -565,6 +565,7 @@ config.libs = [
             Equivalent("ig/igA_8008E698.cpp"),
             Equivalent("ig/igA_8008EB08.cpp"),
             Equivalent("ig/igA_8008F014.cpp"),
+            Equivalent("ig/igA_80090E70.cpp"),
             Equivalent("ig/igA_800927B8.cpp"),
             Equivalent("ig/igA_8008BDE0.cpp"),
             Equivalent("ig/igA_800941E8.cpp"),
