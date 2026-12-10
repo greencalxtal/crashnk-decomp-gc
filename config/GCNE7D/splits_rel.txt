@@ -22,7 +22,13 @@ rel/twins/t_000528.cpp:
 	.text       start:0x00000528 end:0x000005CC
 
 auto/tu_0005cc.cpp:
-	.text       start:0x000005CC end:0x00003614
+	.text       start:0x000005CC end:0x00000760
+
+rel/rel_760.cpp:
+	.text       start:0x00000760 end:0x0000105C
+
+auto/tu_00105c.cpp:
+	.text       start:0x0000105C end:0x00003614
 
 rel/twins/t_003614.cpp:
 	.text       start:0x00003614 end:0x00003618
