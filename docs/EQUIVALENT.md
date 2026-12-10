@@ -584,3 +584,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8006DB14.cpp` | `fn_8006DB78` | 164 | 94.68 | buffer setup: same fn_800281F0 grow check, +0x74 vtable call and three fn_8006C978/fn_8006C980/fn_8006C988 pairs; one register differs |
 | `ig/igA_8006EF64.cpp` | `fn_8006EF64` | 232 | 96.47 | timing snapshot: same +0x30 vtable clock call, -1 fallback, 0x40-slot memset loop and six output stores; one word differs |
 | `ig/igA_800710F8.cpp` | `fn_800710F8` | 52 | 99.23 | byte forwarder to vtable slot 0x80 through a stack copy; one word differs in the stack address setup |
+| `ig/igA_80071934.cpp` | `fn_80071934` | 152 | 76.16 (unit) | unsigned-value text intern: same sprintf into a 0x404-byte buffer, lazy lbl_802333A8 pool init and fn_800468DC; register allocation and stack frame differ |
+| `ig/igA_800722D8.cpp` | `fn_800722D8` | 160 | 73.22 (unit) | 64-bit text intern: same sprintf with the two words in r5/r6, pool init and fn_800468DC; register allocation differs |
+| `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 76.16 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
