@@ -37,7 +37,6 @@ void fn_800A6750(void* p);
 void fn_80086E7C(void* self);
 void fn_8005A8B4(void* self);
 igObject* fn_800D6EAC();
-igF32 sqrtf(igF32 x);
 }
 
 /* Buffer vended by the source object. */
@@ -88,15 +87,33 @@ struct CountObj {
     char* _10;
 };
 
+/* Square root without libm: the retail DOL has no sqrtf symbol, it inlines
+ * frsqrte plus Newton steps. Bit-hack estimate, then Newton (each step doubles
+ * the correct bits, four are enough for single precision). */
+static inline igF32 sqrt_approx(igF32 x) {
+    union {
+        igF32 f;
+        igU32 u;
+    } v;
+    v.f = x;
+    v.u = 0x1FBD1DF5 + (v.u >> 1);
+    igF32 y = v.f;
+    y = 0.5f * (y + x / y);
+    y = 0.5f * (y + x / y);
+    y = 0.5f * (y + x / y);
+    y = 0.5f * (y + x / y);
+    return y;
+}
+
 /* Retail computes the length with a fast inverse square root; the result is
- * the Euclidean length, so the equivalent uses sqrtf. */
+ * the Euclidean length, so the equivalent uses sqrt_approx. */
 static inline void normalize3(char* v) {
     igF32 x = *(igF32*)(v + 0);
     igF32 y = *(igF32*)(v + 4);
     igF32 z = *(igF32*)(v + 8);
     igF32 len2 = x * x + y * y + z * z;
     if (len2 > lbl_801E6F00)
-        len2 = sqrtf(len2);
+        len2 = sqrt_approx(len2);
     if (len2 > lbl_801E6F1C) {
         igF32 s = lbl_801E6F18 / len2;
         *(igF32*)(v + 0) = x * s;

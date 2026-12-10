@@ -4,9 +4,11 @@
 // Reconstructed from the retail disassembly; every call's arguments were
 // traced in the asm.
 #include "ig/ig_object.h"
-#include "stdio.h"
 
 extern "C" {
+// MSL's sprintf has C linkage; include/stdio.h declares it without extern "C",
+// which would ask the linker for a mangled C++ name.
+int sprintf(char* s, const char* format, ...);
 extern char lbl_801FBF18[];
 extern void* lbl_802333A8;
 
