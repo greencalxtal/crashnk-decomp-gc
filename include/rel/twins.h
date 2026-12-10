@@ -112,6 +112,26 @@ struct TwinEvtObject {
     virtual s32 doEvent(s32 state);   // vtable +0x1C
 };
 
+// generic virtual interface with fifteen slots: v14 is at vtable +0x40
+// (CodeWarrior prepends two destructor slots)
+struct TwinVirt16 {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void v5();
+    virtual void v6();
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+};
+
 struct TwinHolder30 {
     u8 pad0[0x30];
     void* member;               // 0x30
