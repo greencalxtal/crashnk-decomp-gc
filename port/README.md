@@ -133,10 +133,10 @@ change).
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_8001CE00` (DOL `0x8001CE00`, not decompiled); with the retail MSL heap replaced by the host libc the 0x39C-byte context is allocated and installed |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | blocked by `fn_8001CE00` (DOL `0x8001CE00`, not decompiled); `--survey` then reaches `fn_80058F80` (the 0x80050000..0x80064000 worker's range). The retail MSL heap is the host libc, so the 0x39C-byte context is allocated and installed |
 | 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80058F80` (owned by the DOL 0x80050000..0x80064000 worker); the `.data` string `lbl_801FA1C8` that blocked it before is loaded now |
 | 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | same `fn_80058F80` blocker |
-| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by `fn_8004E1C0` (trap), then the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
+| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by a fatal signal at null: the singleton `lbl_802334F8` that `fn_8004E1C0` (now matched) calls is not initialised yet; behind it wait the rest of the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
 | 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 6 does not reach `fn_1_3DEC` |
 
 **Blockers, in order** (what `--survey` reports): in stage 3 `fn_8001CE00`, then
