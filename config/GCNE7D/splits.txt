@@ -1982,6 +1982,15 @@ ig/igMeta_80055934.cpp:
 ig/igA_55948.cpp:
 	.text       start:0x80055948 end:0x80055A44
 
+ig/igA_55a44.cpp:
+	.text       start:0x80055A44 end:0x80055A78
+
+ig/igA_55a78.cpp:
+	.text       start:0x80055A78 end:0x80055AE4
+
+ig/igA_55ae4.cpp:
+	.text       start:0x80055AE4 end:0x80055B1C
+
 ig/igMeta_80055B1C.cpp:
 	.text       start:0x80055B1C end:0x80055B50
 
