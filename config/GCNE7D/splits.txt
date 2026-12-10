@@ -2020,6 +2020,9 @@ ig/igMeta_80058FD8.cpp:
 ig/igMeta_80059028.cpp:
 	.text       start:0x80059028 end:0x80059048
 
+ig/igMeta_80059354.cpp:
+	.text       start:0x80059354 end:0x800593F0
+
 ig/igMeta_8005955C.cpp:
 	.text       start:0x8005955C end:0x800595EC
 
