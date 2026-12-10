@@ -125,17 +125,18 @@ change).
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80057158`, then `fn_80057240` |
-| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked by the same `fn_80057240` meta builder |
+| 3 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by the DOL `.data` string `lbl_801FA1C8` (read by `fn_80057240`); behind it the engine context `lbl_802329D0` is null until `fn_8001CA00` runs in the boot |
+| 4 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | blocked by the same `lbl_801FA1C8` / engine-context chain |
 | 5 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked after `fn_80054CEC` (trap, then a signal 11); behind them wait the missing engine functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
 | 6 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 5 does not reach `fn_1_3DEC` |
 
-**Blockers, in order** (what `--survey` reports): the meta builder
-`fn_80057158`/`fn_80057240` (stages 3-4), then in stage 5 `fn_8004E1C0`,
-`fn_80058F80`, `fn_8004B0E8`, `fn_800468DC`, `fn_80054CEC` and the memory system
-behind them. Stage 6 needs the boot manager that `fn_1_8` builds, so it stays
-blocked until stage 5 reaches `fn_1_3DEC` (allocator) and `fn_1_344`
-(manager constructor).
+**Blockers, in order** (what `--survey` reports): in stages 3-4 the DOL `.data`
+string `lbl_801FA1C8` (then the null engine context `lbl_802329D0`, which only
+`fn_8001CA00` creates during the `fn_1_8` boot), then in stage 5
+`fn_8004E1C0`, `fn_80058F80`, `fn_8004B0E8`, `fn_800468DC`, `fn_80054CEC` and the
+memory system behind them. Stage 6 needs the boot manager that `fn_1_8` builds,
+so it stays blocked until stage 5 reaches `fn_1_3DEC` (allocator) and
+`fn_1_344` (manager constructor).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -189,10 +190,10 @@ engine functions.
 ## Verified here (2026-12-10, fourth pass)
 
 - `PORT_ARCH=host-dev` (64-bit): configure, build, link and run work.
-  `--survey`: stages 1-2 pass, stage 3 is blocked by `fn_80057158` and
-  `fn_80057240`, stage 4 by `fn_80057240`, stage 5 (`fn_1_208`, new) by
-  `fn_80054CEC` and the memory system behind it, stage 6 (`fn_1_4030`) by a
-  fatal signal because `lbl_1_bss_730` is still null.
+  `--survey`: stages 1-2 pass, stages 3-4 are blocked by the DOL `.data` string
+  `lbl_801FA1C8` (and the null engine context behind it), stage 5
+  (`fn_1_208`, new) by `fn_80054CEC` and the memory system behind it, stage 6
+  (`fn_1_4030`) by a fatal signal because `lbl_1_bss_730` is still null.
 - The include overlay now exposes `main/` (it holds only `twins.h`): 6273 units
   compile instead of 1915, pending units drop from 1028 to 25, and function
   stubs from 1835 to 1443.
