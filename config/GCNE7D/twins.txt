@@ -8676,14 +8676,22 @@ t_153588
 	dtor_vtable4_member fn_1_153588 s1=lbl_1_data_1D360 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_1537a8
 	dtor_vtable4_member fn_1_1537A8 s1=lbl_1_data_1D3E8 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_153828
+	state_dispatch_alloc16 fn_1_153828 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D44C s4=lbl_1_data_1D410
 t_1539c8
 	dtor_vtable4_member fn_1_1539C8 s1=lbl_1_data_1D498 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_153a48
+	state_dispatch_alloc16 fn_1_153A48 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D4C0 s4=lbl_1_data_1D4C0
 t_153be8
 	dtor_vtable4_member fn_1_153BE8 s1=lbl_1_data_1D534 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_153e08
 	dtor_vtable4_member fn_1_153E08 s1=lbl_1_data_1D5A8 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_153e88
+	state_dispatch_alloc16 fn_1_153E88 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D5E4 s4=lbl_1_data_1D5D0
 t_154028
 	dtor_vtable4_member fn_1_154028 s1=lbl_1_data_1D61C s2=lbl_1_data_1C858 s3=fn_80006E00
+t_1540a8
+	state_dispatch_alloc16 fn_1_1540A8 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D644 s4=lbl_1_data_1D658
 t_154248
 	destruct_free_vtable4 fn_1_154248
 	destruct_free_vtable4 fn_1_15429C
@@ -8747,12 +8755,18 @@ t_158884
 	dtor_vtable4_member fn_1_158884 s1=lbl_1_data_1D6B4 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_158aa4
 	dtor_vtable4_member fn_1_158AA4 s1=lbl_1_data_1D6DC s2=lbl_1_data_1C858 s3=fn_80006E00
+t_158b24
+	state_dispatch_alloc16 fn_1_158B24 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D704 s4=lbl_1_data_1D718
 t_158cc4
 	dtor_vtable4_member fn_1_158CC4 s1=lbl_1_data_1D72C s2=lbl_1_data_1C858 s3=fn_80006E00
+t_158d44
+	state_dispatch_alloc16 fn_1_158D44 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D754 s4=lbl_1_data_1D754
 t_158ee4
 	dtor_vtable4_member fn_1_158EE4 s1=lbl_1_data_1D7F4 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_159104
 	dtor_vtable4_member fn_1_159104 s1=lbl_1_data_1D880 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_159184
+	state_dispatch_alloc16 fn_1_159184 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D8A8 s4=lbl_1_data_1D8BC
 t_159324
 	destruct_free_vtable4 fn_1_159324
 	destruct_free_vtable4 fn_1_159378
@@ -8828,6 +8842,8 @@ t_15edcc
 	dtor_vtable4_member fn_1_15EDCC s1=lbl_1_data_1D914 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_15efec
 	dtor_vtable4_member fn_1_15EFEC s1=lbl_1_data_1D93C s2=lbl_1_data_1C858 s3=fn_80006E00
+t_15f06c
+	state_dispatch_alloc16 fn_1_15F06C s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1D9F0 s4=lbl_1_data_1D964
 t_15f20c
 	dtor_vtable4_member fn_1_15F20C s1=lbl_1_data_1D9A0 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_15f42c
@@ -8836,10 +8852,14 @@ t_15f64c
 	dtor_vtable4_member fn_1_15F64C s1=lbl_1_data_1DA04 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_15f86c
 	dtor_vtable4_member fn_1_15F86C s1=lbl_1_data_1DA54 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_15f8ec
+	state_dispatch_alloc16 fn_1_15F8EC s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1DA7C s4=lbl_1_data_1DA7C
 t_15fa8c
 	dtor_vtable4_member fn_1_15FA8C s1=lbl_1_data_1DB1C s2=lbl_1_data_1C858 s3=fn_80006E00
 t_15fcac
 	dtor_vtable4_member fn_1_15FCAC s1=lbl_1_data_1DBA8 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_15fd2c
+	state_dispatch_alloc16 fn_1_15FD2C s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1DBD0 s4=lbl_1_data_1DBE4
 t_15fecc
 	destruct_free_vtable4 fn_1_15FECC
 	destruct_free_vtable4 fn_1_15FF20
@@ -8912,12 +8932,18 @@ t_164b34
 	dtor_vtable4_member fn_1_164B34 s1=lbl_1_data_1DC40 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_164d54
 	dtor_vtable4_member fn_1_164D54 s1=lbl_1_data_1DC68 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_164dd4
+	state_dispatch_alloc16 fn_1_164DD4 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1DC90 s4=lbl_1_data_1DCA4
 t_164f74
 	dtor_vtable4_member fn_1_164F74 s1=lbl_1_data_1DCB8 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_165194
 	dtor_vtable4_member fn_1_165194 s1=lbl_1_data_1DD30 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_165214
+	state_dispatch_alloc16 fn_1_165214 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1DD58 s4=lbl_1_data_1DD58
 t_1653b4
 	dtor_vtable4_member fn_1_1653B4 s1=lbl_1_data_1DDD0 s2=lbl_1_data_1C858 s3=fn_80006E00
+t_165434
+	state_dispatch_alloc16 fn_1_165434 s1=lbl_1_data_1C858 s2=lbl_1_data_1C844 s3=lbl_1_data_1DDF8 s4=lbl_1_data_1DE0C
 t_1655d4
 	dtor_vtable4_member fn_1_1655D4 s1=lbl_1_data_1DE70 s2=lbl_1_data_1C858 s3=fn_80006E00
 t_1657f4
