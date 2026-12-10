@@ -263,3 +263,14 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8006A66C.cpp` | `fn_8006A66C` | 300 | 90.5 | string-buffer insert/replace at a position: same branches, memcpy calls and lengths; GC/2.7 colours the saved registers one lower and keeps a 0x30 frame against retail's 0x20 |
 | `ig/igMeta_8006A798.cpp` | `fn_8006A798` | 76 | 96.6 | lowercase-in-place loop: same ctype test and store, GC/2.7 emits an `extsb` for the index where retail has one `clrlwi` (4 bytes) |
 | `ig/igMeta_8006D4DC.cpp` | `fn_8006D4DC` | 276 | 95.4 | field registration with two lazy globals: retail holds the `lbl_8020C9F0` base in `r31` across the calls, GC/2.7 rematerialises it (`lis`/`addi`) at the first use, 8 bytes longer |
+| `ig/igMeta_8006C988.cpp` | `fn_8006C988` | 92 | 90.8 | guard + vtable +0x58 call; GC/2.7 schedules the buffer reload differently |
+| `ig/igMeta_8006C988.cpp` | `fn_8006C9E4` | 184 | 81.3 | buffer and hash reset; GC/2.7 reorders the reloads around the two resize calls |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CAC8` | 76 | 83.4 | empty-string count loop; GC/2.7 keeps the counter and pointer in other registers |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CB14` | 276 | 86.6 | index-to-offset resolve; register allocation and branch layout differ |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CC28` | 76 | 89.5 | bounds-checked string pointer; GC/2.7 orders the two guards differently |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CC74` | 200 | 79.7 | append with capacity growth; GC/2.7 colours the saved length and buffer differently |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CD8C` | 300 | 91.6 | hash-then-linear name lookup; register allocation differs, same calls and probes |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CEB8` | 100 | 71.8 | next-string offset scan; GC/2.7 turns the counted loop into bdnz with another layout |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CF1C` | 116 | 69.1 | string hash modulo bucket count; GC/2.7 colours the accumulator and pointer differently |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CF90` | 220 | 64.0 | hash insert with grow-at-half; GC/2.7 colours the probe index and slot pointer differently |
+| `ig/igMeta_8006C988.cpp` | `fn_8006D06C` | 408 | 81.2 | hash rebuild; same calls, GC/2.7 schedules the loop and refcount release differently |
