@@ -491,3 +491,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80088EC4.cpp` | `fn_80088F08` | 92 | 99.57 | teardown: one word differs in register choice around the type-check call |
 | `ig/igA_80088F74.cpp` | `fn_80088F74` | 100 | 99.6 | field copy and cached-object vtable forward: one word differs in the cached pointer reload |
 | `ig/igA_80088F74.cpp` | `fn_80088FD8` | 192 | 91.35 | paired vtable forwards and lazy creation: same calls and arguments; retail keeps the argument object in a callee-saved register across both calls, GC/2.7 reloads it |
+| `ig/igA_800890A8.cpp` | `fn_80089110` | 44 | 97.73 | angle to byte: same float multiply and `fctiwz`, one word differs in the stack store of the converted value |
+| `ig/igA_80089838.cpp` | `fn_80089838` | 188 | 61.91 | three-field registration: same calls, arguments and stores; every callee-saved register is rotated (retail meta/base/n/field = r29/r30/r28/r31, GC/2.7 r30/r31/r29/r28) |
