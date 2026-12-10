@@ -157,3 +157,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igArena_14514.cpp` | `fn_80014514` | 796 | 75.7 | trim of the top chunk; header write through masks |
 | `ig/igArena_149e8.cpp` | `fn_800149E8`, `fn_80014E1C` | 1076, 264 | 63.0, 86.4 | range trim and bin unlink; register allocation and block order |
 | `ig/igArena_16344.cpp` | `fn_80016344` | 508 | 69.0 | chunk header writer; masks instead of bitfield inserts |
+| `ig/igArena_16540.cpp` | `fn_80016540` | 2452 | 37.7 | arena free; same paths, retail inlines the bitfield header writer with a different block order and register allocation |
+| `ig/igArena_16ed4.cpp` | `fn_80016ED4` | 1692 | 65.7 | consolidate; header size rewrite through masks |
+| `ig/igArena_17570.cpp` | `fn_80017570` | 5124 | 72.3 | arena realloc; same paths and calls, header writes through masks |

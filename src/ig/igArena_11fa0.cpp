@@ -17,46 +17,6 @@ extern "C" void fn_8001157C(igArenaPoolRange* pool, Chunk* p);
 #define FAST_BIN(m, i) ARENA_FIELD(m, Chunk*, 4 + (i) * 4)
 #define BIN_MAP(m, i) ARENA_FIELD(m, igU32, 0x7B4 + ((i) >> 5) * 4)
 
-/* A pointer that carries this pool's alignment tag and whose payload ends
- * inside the arena. */
-inline int looksLikeChunk(igArenaPoolRange* pool, Chunk* p) {
-    if ((igU32)p < pool->lowAddress())
-        return 0;
-    if ((igU32)p >= pool->highAddress())
-        return 0;
-    igU32 b = p[3];
-    igU32 tag;
-    if (!(b & 1))
-        tag = (b >> 2) & 0x3E;
-    else
-        tag = (((b >> 3) & 0x1F) + ((chunkWord(p, 8) >> 3) & 0x1FFE0)) * 2;
-    if (pool->_64 != tag)
-        return 0;
-    igU32 payload = (chunkWord(p, 0) >> 8) & 0xFFFFF;
-    if (b & 1)
-        payload += ((igU32)chunkHalf(p, 8) << 16) & 0xFFF00000;
-    if (payload >= 0x20000000)
-        return 0;
-    return (igU32)(p + payload) <= pool->highAddress();
-}
-
-/* dlmalloc's largebin_index with 8-byte small bins. */
-inline igU32 binIndex(igU32 size) {
-    if (size < 0x100)
-        return size >> 3;
-    igU32 x = size >> 8;
-    if (x >= 0x10000)
-        return ARENA_BIN_COUNT;
-    igU32 m = ((x - 0x100) >> 16) & 8;
-    x <<= m;
-    igU32 n = ((x - 0x1000) >> 16) & 4;
-    x <<= n;
-    igU32 k = ((x - 0x4000) >> 16) & 2;
-    x <<= k;
-    igU32 log = (13 - (m + n + k)) + ((x >> 14) & ~(x >> 15));
-    return log * 4 + ((size >> (log + 6)) & 3) + 32;
-}
-
 extern "C" void fn_80011FA0(igArenaPoolRange* pool) {
     igArenaState* m = pool->_08;
     igU32 fastTotal = 0;

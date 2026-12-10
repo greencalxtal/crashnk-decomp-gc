@@ -143,6 +143,24 @@ inline void arenaSetSize(Chunk* c, igU32 size) {
     }
 }
 
+/* Records the requested payload of a chunk of `size` bytes that is being
+ * handed out as it is. */
+inline void arenaSetRequest(Chunk* c, igU32 request, igU32 size) {
+    *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((request << 8) & 0x0FFFFF00);
+    if (request >= 0x100000) {
+        *(igU16*)(c + 8) = (*(igU16*)(c + 8) & ~0xFFF0) | ((request >> 16) & 0xFFF0);
+        if (!(c[3] & 1)) {
+            c[3] |= 0x01;
+            c[11] |= 0x01;
+            c[11] &= ~0x80;
+            c[11] &= ~0x40;
+            c[11] &= ~0x3E;
+            *(igU32*)(c + 8) &= ~0x000FFF00;
+        }
+    }
+    c[0] = (c[0] & ~0x70) | (((((size - ((request + 3) & ~3)) >> 2) - 1) << 4) & 0x70);
+}
+
 /* Takes a free chunk out of its bin. */
 inline void arenaUnlink(Chunk* c) {
     Chunk* fd = *(Chunk**)(c + ((c[3] & 1) ? 12 : 4));
@@ -170,6 +188,46 @@ public:
     virtual igU32 lowAddress();  /* +0x174 */
     virtual igU32 highAddress(); /* +0x178 */
 };
+
+/* A pointer that carries this pool's alignment tag and whose payload ends
+ * inside the arena. */
+inline int looksLikeChunk(igArenaPoolRange* pool, Chunk* p) {
+    if ((igU32)p < pool->lowAddress())
+        return 0;
+    if ((igU32)p >= pool->highAddress())
+        return 0;
+    igU32 b = p[3];
+    igU32 tag;
+    if (!(b & 1))
+        tag = (b >> 2) & 0x3E;
+    else
+        tag = (((b >> 3) & 0x1F) + ((chunkWord(p, 8) >> 3) & 0x1FFE0)) * 2;
+    if (pool->_64 != tag)
+        return 0;
+    igU32 payload = (chunkWord(p, 0) >> 8) & 0xFFFFF;
+    if (b & 1)
+        payload += ((igU32)chunkHalf(p, 8) << 16) & 0xFFF00000;
+    if (payload >= 0x20000000)
+        return 0;
+    return (igU32)(p + payload) <= pool->highAddress();
+}
+
+/* dlmalloc's largebin_index with 8-byte small bins. */
+inline igU32 binIndex(igU32 size) {
+    if (size < 0x100)
+        return size >> 3;
+    igU32 x = size >> 8;
+    if (x >= 0x10000)
+        return ARENA_BIN_COUNT;
+    igU32 m = ((x - 0x100) >> 16) & 8;
+    x <<= m;
+    igU32 n = ((x - 0x1000) >> 16) & 4;
+    x <<= n;
+    igU32 k = ((x - 0x4000) >> 16) & 2;
+    x <<= k;
+    igU32 log = (13 - (m + n + k)) + ((x >> 14) & ~(x >> 15));
+    return log * 4 + ((size >> (log + 6)) & 3) + 32;
+}
 
 /* A failed assert asks the debugger what to do: 2 means ignore from now on. */
 #define ARENA_REPORT(flag, ...)             \
