@@ -150,3 +150,10 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_1d258.cpp` | `fn_8001D3FC` | 1508 | 90.2 | engine start-up; same calls and control flow, register choice, argument load order and the singleton creation differ |
 | `ig/igA_1da3c.cpp` | `fn_8001DA3C` | 1580 | 90.5 | engine shutdown; loop induction variables and the cached owner of the cleared references use other registers |
 | `ig/igA_1e258.cpp` | `fn_8001E258` | 1508 | 82.7 | engine exit and meta system teardown; retail strength-reduces the loop offsets into a second register, ours recomputes them |
+| `ig/igArena_10760.cpp` | `fn_80010760` | 1024 | 70.6 | arena set-up; the top chunk header is written with masks where retail uses bitfield inserts |
+| `ig/igArena_10b60.cpp` | `fn_80010B60`, `fn_80010ECC`, `fn_8001157C`, `fn_80011970`, `fn_80011EE0` | 876, 1712, 1012, 1392, 192 | 58.8-82.3 | chunk checks; same asserts in the same order, retail keeps the string and flag table bases in saved registers and reads the header through bitfields |
+| `ig/igArena_11fa0.cpp` | `fn_80011FA0` | 3264 | 64.2 | whole-arena check; same walk and asserts, register allocation and inlining of the pointer test differ |
+| `ig/igArena_12c60.cpp` | `fn_80012C60` | 596 | 95.1 | address range list; register allocation only |
+| `ig/igArena_14514.cpp` | `fn_80014514` | 796 | 75.7 | trim of the top chunk; header write through masks |
+| `ig/igArena_149e8.cpp` | `fn_800149E8`, `fn_80014E1C` | 1076, 264 | 63.0, 86.4 | range trim and bin unlink; register allocation and block order |
+| `ig/igArena_16344.cpp` | `fn_80016344` | 508 | 69.0 | chunk header writer; masks instead of bitfield inserts |
