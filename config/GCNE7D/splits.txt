@@ -4120,6 +4120,9 @@ main/twins/t_80086b00.cpp:
 main/twins/t_80086b10.cpp:
 	.text       start:0x80086B10 end:0x80086B3C
 
+ig/igA_80086B3C.cpp:
+	.text       start:0x80086B3C end:0x80086B90
+
 main/twins/t_80086b90.cpp:
 	.text       start:0x80086B90 end:0x80086B98
 
@@ -4147,11 +4150,20 @@ main/twins/t_80086df8.cpp:
 main/twins/t_80086e70.cpp:
 	.text       start:0x80086E70 end:0x80086E74
 
+ig/igA_80086E74.cpp:
+	.text       start:0x80086E74 end:0x80086ECC
+
 main/twins/t_80086ecc.cpp:
 	.text       start:0x80086ECC end:0x80086EDC
 
+ig/igA_80086EDC.cpp:
+	.text       start:0x80086EDC end:0x80086FB0
+
 main/twins/t_80086fb0.cpp:
 	.text       start:0x80086FB0 end:0x80086FB4
+
+ig/igA_80086FB4.cpp:
+	.text       start:0x80086FB4 end:0x8008714C
 
 main/twins/t_8008714c.cpp:
 	.text       start:0x8008714C end:0x80087184
@@ -4528,6 +4540,9 @@ main/twins/t_8008c440.cpp:
 main/twins/t_8008c48c.cpp:
 	.text       start:0x8008C48C end:0x8008C504
 
+ig/igA_8008C504.cpp:
+	.text       start:0x8008C504 end:0x8008C558
+
 main/twins/t_8008c558.cpp:
 	.text       start:0x8008C558 end:0x8008C560
 
@@ -4575,6 +4590,9 @@ main/twins/t_8008cae4.cpp:
 
 main/twins/t_8008cbbc.cpp:
 	.text       start:0x8008CBBC end:0x8008CBE8
+
+ig/igA_8008CBE8.cpp:
+	.text       start:0x8008CBE8 end:0x8008CC3C
 
 main/twins/t_8008cc3c.cpp:
 	.text       start:0x8008CC3C end:0x8008CC44
@@ -4680,6 +4698,9 @@ main/twins/t_8008dde0.cpp:
 
 main/twins/t_8008df18.cpp:
 	.text       start:0x8008DF18 end:0x8008DF44
+
+ig/igA_8008DF44.cpp:
+	.text       start:0x8008DF44 end:0x8008DF98
 
 main/twins/t_8008df98.cpp:
 	.text       start:0x8008DF98 end:0x8008DFA0
@@ -4869,6 +4890,9 @@ main/twins/t_80092438.cpp:
 
 main/twins/t_80092458.cpp:
 	.text       start:0x80092458 end:0x80092484
+
+ig/igA_80092484.cpp:
+	.text       start:0x80092484 end:0x800924D8
 
 main/twins/t_800924d8.cpp:
 	.text       start:0x800924D8 end:0x800924E0
@@ -5175,6 +5199,9 @@ main/twins/t_800966ac.cpp:
 
 main/twins/t_80096828.cpp:
 	.text       start:0x80096828 end:0x80096854
+
+ig/igA_80096854.cpp:
+	.text       start:0x80096854 end:0x800968A8
 
 main/twins/t_800968a8.cpp:
 	.text       start:0x800968A8 end:0x800968B0
