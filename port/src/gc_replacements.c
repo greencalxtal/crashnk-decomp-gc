@@ -6,6 +6,8 @@
  * here, so the list stays short. */
 
 #include <math.h>
+#include <stdarg.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <strings.h>
 
@@ -92,4 +94,31 @@ int fn_80195358(void *base, unsigned long size)
 /* Debugger comm table entry (gDBCommTable.field04). No debugger on the port. */
 void fn_80010360(void)
 {
+}
+
+/* MSL atof(const char*): the string-to-double front end (0x8007CCE8 in the
+ * DOL). The host libc parses the same MSL grammar, including the ERANGE
+ * clamp the retail keeps, so it is the replacement. */
+double fn_8007CCE8(const char *s)
+{
+    return atof(s);
+}
+
+/* MSL strtol(s, NULL, 10) / atoi-shaped front end (0x8007DEFC in the DOL):
+ * saturates at INT_MAX/INT_MIN and sets ERANGE, which is what a 32-bit
+ * strtol returns here (long is 4 bytes on every ILP32 port target). */
+int fn_8007DEFC(const char *s)
+{
+    return (int)strtol(s, 0, 10);
+}
+
+/* Dolphin SDK debug print (OSError.h). The port has no debugger channel:
+ * print on the host's standard error like the SDK's own console print. */
+void OSReport(const char *fmt, ...)
+{
+    va_list ap;
+
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
 }
