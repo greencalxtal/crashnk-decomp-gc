@@ -4816,6 +4816,9 @@ ig/igMeta_800915A4.cpp:
 main/twins/t_800916c8.cpp:
 	.text       start:0x800916C8 end:0x80091714
 
+ig/igA_80091714.cpp:
+	.text       start:0x80091714 end:0x80091ACC
+
 main/twins/t_80091acc.cpp:
 	.text       start:0x80091ACC end:0x80091B64
 
