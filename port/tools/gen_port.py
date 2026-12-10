@@ -59,6 +59,8 @@ REPLACED = [
     ("src/runtime/__va_arg.c", "CodeWarrior va_arg: the host replaces it"),
     ("src/runtime/rand.c", "MSL rand: host libc (revisit if the game needs the exact sequence)"),
     ("src/sdk", "Dolphin SDK (OS, DVD, CARD, AX, SI...): the port platform layer replaces it (P3, P5)"),
+    ("src/ig/igHeap_800731B0.cpp", "the MSL heap: the host libc replaces it (port/src/msl_heap.cpp)"),
+    ("src/ig/igMeta_8006F920.cpp", "the lazy heap setup: a no-op on the host heap (port/src/msl_heap.cpp)"),
 ]
 
 # Textual shims: (name, applies-to regex on the path, search regex, replacement, reason).
@@ -135,6 +137,15 @@ def split_units(path):
             if l.endswith(":") and not l.startswith((" ", "\t"))}
 
 
+def replaced(rel):
+    """Is this unit (path relative to ROOT) provided by the port instead?"""
+    for entry, _why in REPLACED:
+        entry = entry.rstrip("/")
+        if rel == entry or rel.startswith(entry + "/"):
+            return True
+    return False
+
+
 def collect():
     """Candidate sources: (path relative to ROOT or absolute, kind)."""
     r = sh([sys.executable, "tools/find_twins.py", "--sources"], cwd=ROOT)
@@ -144,7 +155,8 @@ def collect():
     for d, splits, prefix in SPLITS:
         units = split_units(splits)
         for p in sorted((ROOT / d).rglob("*")):
-            if p.suffix in (".c", ".cpp") and prefix + p.relative_to(ROOT / d).as_posix() in units:
+            if p.suffix in (".c", ".cpp") and prefix + p.relative_to(ROOT / d).as_posix() in units \
+                    and not replaced(p.relative_to(ROOT).as_posix()):
                 out.append(p)
     twins = ROOT / "build/GCNE7D/twins"
     out += sorted(twins.rglob("*.cpp"))
