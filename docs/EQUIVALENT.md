@@ -154,3 +154,5 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_1d258.cpp` | `fn_8001D3FC` | 1508 | 90.2 | engine start-up; same calls and control flow, register choice, argument load order and the singleton creation differ |
 | `ig/igA_1da3c.cpp` | `fn_8001DA3C` | 1580 | 90.5 | engine shutdown; loop induction variables and the cached owner of the cleared references use other registers |
 | `ig/igA_1e258.cpp` | `fn_8001E258` | 1508 | 82.7 | engine exit and meta system teardown; retail strength-reduces the loop offsets into a second register, ours recomputes them |
+| `rel/rel_1366c8.cpp` | `fn_1_1368C4` | 316 | 96.7 | same 79 instructions and registers except the loop latch: retail emits `addi r29,r29,16; lwz r0,0(r29)`, GC/2.7 fuses them into `lwzu r0,16(r29)`; every other word matches (pool-array unit) |
+| `rel/rel_3ef4.cpp` | `fn_1_3EF4` | 316 | 94.5 | first table loop: same instructions and registers, mwcc schedules the `lwzx`/`add`/two `addi`s in a different order inside the body; the rest of the function matches word for word (pool-table init) |
