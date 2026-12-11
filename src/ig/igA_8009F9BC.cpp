@@ -104,6 +104,7 @@ extern "C" void fn_8009FA98(SelfMgr* self, void* arg) {
     }
 }
 
+#ifndef PORT
 // 0x8009FB9C: returns the global object pointer.
 extern "C" {
 extern void* lbl_802398A0;
@@ -112,3 +113,4 @@ extern void* lbl_802398A0;
 extern "C" void* fn_8009FB9C() {
     return lbl_802398A0;
 }
+#endif

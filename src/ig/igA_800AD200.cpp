@@ -82,7 +82,9 @@ extern "C" void fn_800AD310(void* out, void* unused, f32* v) {
     *(void**)out = result;
 }
 
+#ifndef PORT
 // 0x800AD3AC: element size getter.
 extern "C" igS32 fn_800AD3AC() {
     return 8;
 }
+#endif

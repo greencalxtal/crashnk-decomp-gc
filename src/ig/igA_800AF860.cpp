@@ -80,7 +80,9 @@ extern "C" void fn_800AFA0C() {
     lbl_80239BFC = (void*)fn_800AF968;
 }
 
+#ifndef PORT
 // 0x800AFA30: instance creation and immediate delete.
 extern "C" char lbl_802081DC[];
 
 IG_CREATE1(fn_800AFA30, 0x8, lbl_802081DC)
+#endif
