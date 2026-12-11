@@ -5167,7 +5167,7 @@ rel/twins/t_0bb8f8.cpp:
 	.ctors      start:0x00000350 end:0x00000354
 	.bss        start:0x0002DDA8 end:0x0002DDC0
 
-auto/tu_0bb928.cpp:
+rel/rel_bb928.cpp:
 	.text       start:0x000BB928 end:0x000BC040
 
 rel/twins/t_0bc040.cpp:

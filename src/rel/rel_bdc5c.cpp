@@ -135,7 +135,7 @@ void* fn_1_9BBF4(void* a, void* b, void* c, f32* d, f32 f1, f32 f2, f32 f3,
                  f32 f4);
 void fn_1_230F80(void* mgr, void* obj);
 void fn_1_B77C4(void* self, s32 a);
-void fn_1_B782C(void* self, f32 a, f32 b, f32 c);
+void fn_1_B782C(void* self);
 void fn_80006E00(void* self);
 
 void* fn_1_BDC5C(Bomb* self, void* a2, void* a3, Arg4* a4) {
@@ -217,7 +217,7 @@ void fn_1_BDE80(Bomb* self) {
         self->aimY = o->m34;
         self->aimZ = o->m38;
         self->aimW = o->m3C;
-        fn_1_B782C(o, o->m34, o->m38, o->m3C);
+        fn_1_B782C(self);
         return;
     }
     Transform* o = ((Mgr2*)((char*)self->obj70))->h->inner->tr;
@@ -231,6 +231,6 @@ void fn_1_BDE80(Bomb* self) {
     self->aimX += f3;
     self->aimY += f2;
     self->aimZ += f1;
-    fn_1_B782C(o, f1, f2, f3);
+    fn_1_B782C(self);
 }
 }
