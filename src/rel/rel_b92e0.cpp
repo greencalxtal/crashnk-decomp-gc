@@ -87,6 +87,7 @@ struct Obj {
     Sub* p70;      // 0x70
     void* p74;     // 0x74
     Sub* p78;      // 0x78
+    u8 pad7C[4];
     f32 f80;       // 0x80
     f32 f84;       // 0x84
     f32 f88;       // 0x88
@@ -357,7 +358,7 @@ s32 fn_1_B98C0(Obj* self, void* a2) {
     }
     if (ok == 0)
         return 0;
-    Inner* in = ((Sub*)self->p70)->p2C->p0;
+    Inner* in = ((Sub*)self->p70)->p2C->p0->p94;
     f32 m[16] = {0};
     m[0] = in->f40;
     m[4] = in->f50;
@@ -426,7 +427,7 @@ void fn_1_B9BE8(Obj* self, ArgObj* arg) {
     }
     if (ok == 0)
         return;
-    Inner* in = ((Sub*)self->p70)->p2C->p0;
+    Inner* in = ((Sub*)self->p70)->p2C->p0->p94;
     f32 m[16] = {0};
     m[0] = in->f40;
     m[4] = in->f50;

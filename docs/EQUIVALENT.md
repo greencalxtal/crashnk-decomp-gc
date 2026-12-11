@@ -1609,6 +1609,12 @@ batch above (`nm -u` equals each retail object's undefined set plus only
 | `rel/rel_5feec.cpp` | `fn_1_60484` | 588 | 63.0 | same state reset and widget clears at +0x38/+0x40/+0x3C; register allocation only |
 | `rel/rel_5feec.cpp` | `fn_1_606D0` | 1436 | 63.0 | same two-widget lean update with the 0.5 threshold hysteresis; the paired-single vector code is written as scalar C |
 | `rel/rel_5feec.cpp` | `fn_1_60C6C` | 728 | 63.0 | same lean fraction and fn_1_1DE3EC submit; the widget direction mix is scheduled differently |
+| `rel/rel_1a12e4.cpp` | `fn_1_1A12E4` | 268 | 89.3 | holder destructor: same vtable installs, element walk with `fn_1_1A0F44` and kind switch; the inlined double null test and the `_savegpr_28` frame shape differ |
+| `rel/rel_1ca3d4.cpp` | `fn_1_1CA3D4` | 236 | 98.8 | container destructor: same release loops and `fn_1_1CB97C`/`fn_1_1CC97C` destroys; the element pointer is reloaded once more than retail |
+| `rel/rel_1d4600.cpp` | `fn_1_1D4600` | 104 | 70.9 | boot helper: same `fn_1_136A10` fetch, vtable +0x2C call and three-word clear; the vtable call is a C function pointer instead of retail's `mtctr` sequence |
+| `rel/rel_59b08.cpp` | `fn_1_59B08` | 88 | 12.3 | index-to-mode map: same 27-entry result table (read from the retail jump table), written as a byte array instead of code-label jump table entries |
+| `rel/rel_106ec.cpp` | `fn_1_106EC` | 80 | 18.2 | per-index float store with the 0.99 clamp: same two stores and table base; GC/2.7 folds the address computation before the branch where retail repeats it in both arms |
+| `rel/rel_8020c.cpp` | `fn_1_8020C` | 88 | 97.3 | same lookup, null test and hand-off call; one argument move differs |
 | `rel/rel_5a3ac.cpp` | `fn_1_5A3AC` | 976 | n/a | per-frame HUD update: speed easing to the class table value, two transform submissions through fn_1_6C40C slots and the item timer; same offsets, calls and arguments, scalar float C (headless worker: objdiff TUI unavailable, score not measured) |
 | `rel/rel_5b378.cpp` | `fn_1_5B378` | 1056 | n/a | steering lean: mode-group switch, busy check, clamped lean ease and the two quaternion submissions; same calls and offsets (headless worker: score not measured) |
 | `rel/rel_5b378.cpp` | `fn_1_5B798` | 416 | n/a | ready predicate: twelve scene-flag early-outs, override pair, speed cap and the widget-id test; same tests in retail order (headless worker: score not measured) |
@@ -1698,3 +1704,30 @@ per unit because the prologue/frame and register colouring differ.
 | `rel/rel_1d6858.cpp` | `fn_1_1D6858` | 2292 | 53.6 | per-frame scene update: same calls, vtable slots, bss fields, pool appends and 4x4 copy; mwcc CSEs the `+0x388` index address across the read and the store and reorders a couple of loads (audit delta 8, no data-symbol difference) |
 | `rel/rel_1edc44.cpp` | `fn_1_1EDC44` | 2116 | 84.3 | render submission: same calls, pools, vtable slots and per-index fields; mwcc pools `100.0` and the int-to-float magic locally instead of referencing retail's `lbl_1_rodata_173E0/173E8` (audit delta 12) |
 | `rel/rel_2282ac.cpp` | `fn_1_2282AC` | 1264 | 67.3 | two-phase scene-entry submission: same calls, pools, high-water marks and +0x1C callbacks; the pool lookup helper folds one `lwz 0x44` away (audit delta 1) |
+| `rel/equiv_ebd24.cpp` | `fn_1_EBD24` | 1312 | 77.4 | HUD page panel: same calls, vtable slots (0x34 on +0, 0x2C/0x20 on +4), field offsets and page table; mwcc lays the 13-way state switch out as a local jump table and colours the temporaries differently |
+| `rel/equiv_9a54c.cpp` | `fn_1_9A54C` | 1192 | 38.6 | kart separation: same filtered intrusive-list walk, pair selection (4 parameter structs from +0x28/38/48/58 by the +0x38 flags) and perpendicular push; the reciprocal-sqrt refinement is written as sqrtf from `fake_tgmath.h` (same frsqrte + 3 Newton steps), so the constant pool and the dead Vec4 w lanes differ while the math is the same |
+| `rel/equiv_fb8b4.cpp` | `fn_1_FB8B4` | 2008 | 71.3 | HUD counter panel animation: same calls, vtable slots (0x20/0x2C on +0x20/+0x24 objects whose vtable is at +4), field offsets and vector updates; mwcc schedules the float temporaries differently (unit score) |
+| `rel/equiv_fb8b4.cpp` | `fn_1_FC08C` | 148 | 71.3 | HUD element destructor: same vtable installs (lbl_1_data_14D88 then lbl_1_data_13500) and +0x24 virtual releases, the conditional fn_80006E00 delete helper on a positive s16 flag (unit score) |
+| `rel/equiv_8bc78.cpp` | `fn_1_8BC78` | 2580 | 62.2 | kart physics update: same calls (fn_1_2E9D8, fn_1_8CA08, fn_1_8D224, the four fn_1_8D* sub-updates, fn_1_232BAC with its two vectors, fn_1_197278, fn_1_92BC4, the member-pointer state tick via __ptmf_test/__ptmf_scall), field offsets and float integration; mwcc schedules the normalisation and the fused multiplies differently |
+| `rel/equiv_9f420.cpp` | `fn_1_9F420` | 1292 | 77.0 | split timing entry update: same calls (fn_1_197F88/197A2C/197758/1979B0/1978E4/197AA4, fn_1_80334, fn_1_9FAF8, fn_1_91FA8, fn_1_9F92C), field offsets and int-to-float timer integration; only the loop shape and register colouring differ |
+| `rel/equiv_111718.cpp` | `fn_1_111718` | 3628 | 55.8 | HUD gauge state machine (7 states): same calls, vtable slot 0x34, field offsets, state transitions and matrix normalisation with sqrtf from `fake_tgmath.h`; mwcc schedules the matrix temporaries and float compares differently |
+| `rel/equiv_eb194.cpp` | `fn_1_EB194` | 1048 | 64.8 | HUD widget driver: same calls (fn_1_EC614 lookup, fn_1_68E30 create, fn_800AAE38/fn_1_6C3A8 setup, fn_1_EC244/fn_1_6C33C transform, the fn_1_1031B8 event and the 0x19C state switch), field offsets and scale/teardown compare; only the compare/branch order and register colouring differ |
+
+### Twin-group equivalents (2026-12-11, n1-tools)
+
+Exact twin groups with auto copies left, generated by
+`tools/gen_equiv_twins.py` from `src/rel/equiv_twins/*.tpl` after a
+`tools/find_twins.py` refresh. Each template is one faithful C member traced
+against the retail asm; every copy was checked instruction-identical with the
+same symbol equality pattern, audited with `tools/audit_equiv.py` (no missing
+call, vtable slot or field offset) and `nm -u`-checked.
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_2964c0.cpp` and 1 more unit | `fn_1_2964C0`, `fn_1_2A50AC` | 192 each | 55.5 | destructor chain: three base vtable stores at +0, base destructor body (this, 1), the member at +8 destroyed with 0, final vtable, then free(this, this->4, 0xD) when (short)flags > 0; every store, call argument and vtable slot traced, register allocation and scheduling differ |
+| `rel/equiv_1e08d0.cpp` and 3 more units | `fn_1_1E08D0`, `fn_1_20D338`, `fn_1_2147A8`, `fn_1_226E94` | 60 each | 100.0 | static initializer: zero the bss word of the object then register it (object, dtor, registration node); the .text is byte-identical, the .ctors word (owned by the split) is why the unit stays Equivalent |
+| `rel/equiv_2431e8.cpp` and 2 more units | `fn_1_2431E8`, `fn_1_24F55C`, `fn_1_2500F8` | 84 each | 90.0 | singleton release: vtable +0x08 call with 1 on the global object, then clear the global; retail's redundant second null test is folded, register choice differs |
+| `rel/equiv_24c218.cpp` and 1 more unit | `fn_1_24C218`, `fn_1_251094` | 184 each | 79.5 | factory: resource check on arg2 against a rodata name, 0x160-byte allocation (0x160, 0x1A), +4 size store, arg3 initialiser, vtable store, second initialiser, +0x150 clear and a global counter bump; the null return after the allocation is retail's throw-style new, every call and offset traced |
+| `rel/equiv_07e6a8.cpp` and 1 more unit | `fn_1_7E6A8`, `fn_1_AF8B0` | 180 each | 22.6 | five-float copy (+0 and the +0x10 block), read before any store as retail does; retail's frsp roundings are exact for single values and its dynamic-alloca scratch stores are dead, so the C is the five copies only |
+| `rel/equiv_09c624.cpp` and 1 more unit | `fn_1_9C624`, `fn_1_9CE48` | 108 each | 88.5 | factory: 0x90-byte allocation (0x90, 0x11), +4 size store, then the three arguments to the constructor; register allocation differs |
+| `rel/equiv_23892c.cpp` and 1 more unit | `fn_1_23892C`, `fn_1_2389E0` | 180 each | 100.0 | small-object factory: 0x2C-byte allocation (0x2C, 3), +4 size store, three vtable stores with nine zeroed words at +8..+0x28, then either return the object (+8 == 0) or call vtable +0x08 with 1 and return 0; .text is byte-identical, the .ctors word (owned by the split) is why the unit stays Equivalent |

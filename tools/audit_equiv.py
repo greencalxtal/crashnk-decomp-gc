@@ -28,6 +28,12 @@ pointer computed with `addi rD, rS, k` counts as slot k, not slot 0.
     python3 tools/audit_equiv.py --top 100
     python3 tools/audit_equiv.py --function fn_1_106E88 -v
     python3 tools/audit_equiv.py --unit equiv_twins --json build/audit.json
+    python3 tools/audit_equiv.py --since HEAD~5  # only units changed since a commit
+
+`--since <rev>` is the cheap pre-commit pass: it keeps only the units whose
+source changed since <rev> (git diff, so merged and uncommitted edits both
+count, plus untracked files), which is what a worker needs before committing
+instead of re-auditing every Equivalent unit in the tree.
 
 Run `python3 configure.py && ninja` first: the equivalent objects and the asm
 must be current.
@@ -64,6 +70,7 @@ WEIGHTS = {
     "data_extra": 2,
     "disp_missing": 1,
     "disp_extra": 1,
+    "field_gap": 2,
 }
 
 REG = re.compile(r"^(?:[rf]|cr|vs|vr)\d+$")
@@ -218,6 +225,100 @@ def parse_obj(path):
             elif not ins.sym:
                 ins.sym = sym
     return funcs
+
+
+_DATA_DIRECTIVES = None
+
+
+def data_directives():
+    """Symbol -> set of assembler directives of its data object.
+
+    Scans the generated data dumps once: a symbol emitted only as `.float` /
+    `.double` is a literal-pool constant, so a retail reference to it that our
+    object does not repeat is pooling noise, not a missing datum."""
+    global _DATA_DIRECTIVES
+    if _DATA_DIRECTIVES is not None:
+        return _DATA_DIRECTIVES
+    m = {}
+    for root in (ASM, REL_ASM):
+        if not root.exists():
+            continue
+        for f in root.rglob("*.s"):
+            if not any(k in f.name for k in ("_data", "_rodata", "_sdata")):
+                continue
+            cur = None
+            for line in f.read_text(errors="ignore").splitlines():
+                if mo := re.match(r"\.obj (\S+?),", line):
+                    cur = mo[1]
+                    m.setdefault(cur, set())
+                    continue
+                if line.startswith(".endobj"):
+                    cur = None
+                    continue
+                if cur is not None:
+                    t = line.strip()
+                    if t.startswith("."):
+                        m[cur].add(t.split()[0])
+    _DATA_DIRECTIVES = m
+    return m
+
+
+def noise_symbol(s):
+    """A retail-only data reference that cannot be a behaviour difference."""
+    if s.startswith(("jumptable_", "__ctype")):
+        return True
+    dirs = data_directives().get(s)
+    return bool(dirs) and dirs <= {".float", ".double"}
+
+
+TYPE_SIZE = {
+    "u8": 1, "s8": 1, "char": 1, "bool": 1,
+    "u16": 2, "s16": 2, "short": 2,
+    "u32": 4, "s32": 4, "int": 4, "unsigned": 4, "long": 4, "f32": 4,
+    "float": 4, "f64": 8, "double": 8,
+    "Vec3": 12, "Vec4": 16,
+}
+
+
+def parse_structs(path):
+    """struct name -> sorted [(offset, size, field)] from one source file.
+
+    Field offsets come from the explicit `// 0xNN` comments the units use;
+    otherwise the fields are laid out cumulatively. Unknown types count as
+    one word, arrays multiply by their count."""
+    text = path.read_text(errors="ignore")
+    structs = {}
+    for m in re.finditer(r"struct (\w+) \{(.*?)\n\};", text, re.S):
+        name, body = m[1], m[2]
+        off = 0
+        fields = []
+        for line in body.splitlines():
+            cm = re.search(r"//\s*0x([0-9A-Fa-f]+)", line)
+            decl = line.split("//")[0].strip()
+            if not decl:
+                continue
+            decl = re.sub(r"\bstatic\b|\bconst\b", "", decl).strip()
+            fm = re.match(
+                r"(?P<type>[\w:]+(?:\s*\*)?)\s*(?P<name>\w+)"
+                r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+            if not fm:
+                continue
+            typ = fm["type"].replace(" ", "")
+            if typ.endswith("*") or "*" in typ:
+                size = 4
+            else:
+                size = TYPE_SIZE.get(typ)
+            if size is None:
+                size = 4
+            if fm["count"]:
+                size *= int(fm["count"], 0)
+            if cm:
+                off = int(cm[1], 16)
+            fields.append((off, size, fm["name"]))
+            off += size
+        if fields:
+            structs[name] = sorted(fields)
+    return structs
 
 
 def mem_disp(ins):
@@ -461,7 +562,7 @@ def vtable_slots(insns):
                 break
         if ctr is None:
             continue
-        for j in range(j_ctr - 1, max(-1, j_ctr - 8), -1):
+        for j in range(j_ctr - 1, max(-1, j_ctr - 16), -1):
             prev = insns[j]
             mnem = base_mnemonic(prev.mnem)
             if mnem in CALLS:
@@ -489,7 +590,8 @@ def inline_span(body, mine):
     mwcc inlines a small function of the same TU (a destructor, an accessor)
     while retail kept the call: the body's mnemonic sequence then appears
     inside ours. 80 % of the body's instructions must line up, so a
-    coincidental shape does not count.
+    coincidental shape does not count. Reordering by the inliner breaks the
+    sequence but not the multiset, so a 90 % multiset overlap also counts.
     """
     if not body or len(body) < 6 or len(mine) < len(body):
         return None
@@ -498,11 +600,16 @@ def inline_span(body, mine):
     sm = SequenceMatcher(None, ft, xt, autojunk=False)
     blocks = [b for b in sm.get_matching_blocks() if b.size]
     if not blocks or sum(b.size for b in blocks) < 0.8 * len(ft):
-        return None
+        pool = Counter(xt)
+        common = sum(min(n, pool[m]) for m, n in Counter(ft).items())
+        if common < 0.9 * len(ft):
+            return None
+        return 0, len(mine)
     return blocks[0].b, blocks[-1].b + blocks[-1].size
 
 
-def audit_function(name, retail, mine, mine_all=None):
+def audit_function(name, retail, mine, mine_all=None, retail_all=None,
+                   structs=None, show_noise=False):
     score = 0
     details = []
 
@@ -513,17 +620,47 @@ def audit_function(name, retail, mine, mine_all=None):
 
     # Ours inlined a callee that retail kept as a call (mwcc inlines small
     # functions of the same TU): that call is not missing and its callees are
-    # not a mis-alignment. Only functions of our own object can be inlined.
+    # not a mis-alignment. Only functions of our own object can be inlined...
+    # unless the callee itself was inlined away: then its retail body from the
+    # same unit's asm is what to look for inside ours.
     inlined = {}
+    by_norm = {}
     if mine_all:
-        by_norm = {}
         for sym, body in mine_all.items():
             by_norm.setdefault(norm_call(sym), body)
-        for c in sorted({norm_call(i.call) for i in retail if i.call}
-                        - {norm_call(i.call) for i in mine if i.call}):
-            body = by_norm.get(c)
-            if inline_span(body, mine) is not None:
-                inlined[c] = {norm_call(i.call) for i in body if i.call}
+    retail_norm = {}
+    if retail_all:
+        for sym, body in retail_all.items():
+            retail_norm.setdefault(norm_call(sym), body)
+    for c in sorted({norm_call(i.call) for i in retail if i.call}
+                    - {norm_call(i.call) for i in mine if i.call}):
+        body = by_norm.get(c) or retail_norm.get(c)
+        if inline_span(body, mine) is not None:
+            inlined[c] = {norm_call(i.call) for i in body if i.call}
+
+    # Calls (and vtable slots, data references) made by a same-unit helper
+    # that our function calls are not missing: mwcc kept the helper out of
+    # line where retail inlined it into this function.
+    helper_calls = set()
+    helper_slots = set()
+    helper_data = set()
+    if mine_all:
+        seen = set()
+        queue = [i.call for i in mine if i.call in mine_all]
+        while queue and len(seen) < 16:
+            h = queue.pop()
+            if h in seen:
+                continue
+            seen.add(h)
+            helper_calls.add(norm_call(h))
+            for hi in mine_all[h]:
+                if hi.call:
+                    helper_calls.add(norm_call(hi.call))
+                    if hi.call in mine_all:
+                        queue.append(hi.call)
+                if hi.sym:
+                    helper_data.add(hi.sym)
+            helper_slots.update(vtable_slots(mine_all[h]))
 
     # Call names are compared by base name, and only the retail-only
     # direction is scored: ours-only calls are retail's inlined copies or an
@@ -531,18 +668,22 @@ def audit_function(name, retail, mine, mine_all=None):
     rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
     mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
-        if c in inlined:
+        if c in inlined or c in helper_calls:
             continue
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
     mdata = Counter(i.sym for i in mine if i.sym)
     for s in sorted(set(rdata) - set(mdata)):
+        if s in helper_data:
+            continue
+        if noise_symbol(s) and not show_noise:
+            continue
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
-    for r in sorted(rslots - mslots):
+    for r in sorted(rslots - mslots - helper_slots):
         add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
 
     reff = effective_disps(retail)
@@ -554,6 +695,40 @@ def audit_function(name, retail, mine, mine_all=None):
                     if m and not ins.vslot and m[2] not in (1, 13))
     for d in sorted(set(rdisp) - set(mdisp)):
         add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
+
+    # Struct-field gaps: an access inside a struct's span, between two of its
+    # fields, while the same function also hits fields of that struct: a field
+    # is probably missing from our model (which shifts everything after it).
+    if structs:
+        covered = set()
+        for fields in structs.values():
+            for off, size, _ in fields:
+                covered.update(range(off, off + size))
+        hit_structs = {}
+        for _, d in rdisp:
+            for sname, fields in structs.items():
+                lo = fields[0][0]
+                hi = max(o + sz for o, sz, _ in fields)
+                if lo <= d < hi and any(o <= d < o + sz for o, sz, _ in fields):
+                    hit_structs.setdefault(sname, set()).add(d)
+        gaps = set()
+        for _, d in rdisp:
+            if d in covered:
+                continue
+            for sname, fields in structs.items():
+                lo = fields[0][0]
+                hi = max(o + sz for o, sz, _ in fields)
+                if lo <= d < hi and len(hit_structs.get(sname, ())) >= 2:
+                    before = max((o for o, _, _ in fields if o < d), default=None)
+                    after = min((o for o, _, _ in fields if o > d), default=None)
+                    if d not in gaps:
+                        gaps.add(d)
+                        add("field_gap",
+                            f"retail access at {d:#x} falls in a gap of {sname} "
+                            f"({before:#x}..{after:#x}): a field may be missing"
+                            if before is not None and after is not None else
+                            f"retail access at {d:#x} past the fields of {sname}")
+                    break
 
     rconst = Counter()
     mconst = Counter()
@@ -571,8 +746,13 @@ def audit_function(name, retail, mine, mine_all=None):
         # only report a constant mismatch when ours calls the same target and
         # both sides know the value of an argument register that differs; a
         # call we never make is already scored, and a register ours computes
-        # (None) cannot contradict retail's constant.
+        # (None) cannot contradict retail's constant. A candidate that agrees
+        # wherever both are known (ours just computed the value) explains the
+        # retail call: one ternary can replace two constant call sites.
         same_target = [k for k in mconst if k[0] == key[0]]
+        if any(all(a is None or b is None or a == b
+                   for a, b in zip(key[1], k[1])) for k in same_target):
+            continue
         differing = []
         for k in same_target:
             bad = [(i, a, b) for i, (a, b) in enumerate(zip(key[1], k[1]))
@@ -589,7 +769,8 @@ def audit_function(name, retail, mine, mine_all=None):
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
-            if same_calls or norm_call(m.call) in inlined.get(norm_call(r.call), ()):
+            if same_calls or norm_call(r.call) in inlined \
+                    or norm_call(m.call) in inlined.get(norm_call(r.call), ()):
                 # same call multiset: the pair is a reordering, not a diff
                 continue
             add("call_diff", f"aligned call: retail {r.call}, ours {m.call}")
@@ -629,6 +810,21 @@ def fmt_args(args):
     return ", ".join("?" if a is None else hex(a) for a in args)
 
 
+def changed_sources(rev):
+    """Paths changed since `rev` (committed, merged and uncommitted) plus
+    untracked files, so a --since run sees a unit the worker just edited."""
+    diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", rev],
+                          capture_output=True, text=True)
+    if diff.returncode != 0:
+        raise SystemExit(f"git diff {rev} failed: {diff.stderr.strip()}")
+    paths = set(diff.stdout.split())
+    untracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
+        capture_output=True, text=True)
+    paths.update(untracked.stdout.split())
+    return paths
+
+
 def equivalent_units():
     text = CONFIGURE.read_text()
     out = []
@@ -653,6 +849,10 @@ def main():
     ap.add_argument("--json", default=None, help="write the full report here")
     ap.add_argument("-v", "--verbose", action="store_true",
                     help="list every detail of the reported functions")
+    ap.add_argument("--show-noise", action="store_true",
+                    help="also score literal-pool and jump-table references")
+    ap.add_argument("--since", metavar="REV", default=None,
+                    help="only units whose source changed since this commit")
     args = ap.parse_args()
 
     if not OBJDUMP.exists():
@@ -660,14 +860,20 @@ def main():
     rows = []
     missing = []
     nfuncs = 0
+    changed = changed_sources(args.since) if args.since else None
+    skipped_since = 0
     for src, asm, obj in equivalent_units():
         if args.unit and args.unit not in src:
+            continue
+        if changed is not None and f"src/{src}" not in changed:
+            skipped_since += 1
             continue
         if not asm.exists() or not obj.exists():
             missing.append((src, "asm" if not asm.exists() else "object"))
             continue
         retail = parse_asm(asm)
         mine = parse_obj(obj)
+        structs = parse_structs(ROOT / "src" / src)
         for name, rinsns in retail.items():
             if args.function and name != args.function:
                 continue
@@ -680,7 +886,9 @@ def main():
                              "retail_insns": len(rinsns), "object_insns": 0})
                 continue
             nfuncs += 1
-            score, details = audit_function(name, rinsns, minsns, mine)
+            score, details = audit_function(name, rinsns, minsns, mine,
+                                            retail_all=retail, structs=structs,
+                                            show_noise=args.show_noise)
             ratio = min(len(rinsns), len(minsns)) / max(len(rinsns), len(minsns))
             rows.append({"unit": src, "function": name, "score": score,
                          "rank": round(score * (0.3 + 0.7 * ratio), 1),
@@ -692,7 +900,9 @@ def main():
     shown = [r for r in rows if r["score"] >= args.min_score][:args.top]
     print(f"{len(rows)} functions audited in {len({r['unit'] for r in rows})} units, "
           f"{sum(1 for r in rows if r['score'] == 0)} clean, "
-          f"{sum(1 for r in rows if r['score'] > 0)} with a difference")
+          f"{sum(1 for r in rows if r['score'] > 0)} with a difference"
+          + (f" ({skipped_since} units unchanged since {args.since} skipped)"
+             if changed is not None else ""))
     if missing:
         print(f"{len(missing)} units skipped (no asm/object): "
               + ", ".join(s for s, _ in missing[:8]) + (" ..." if len(missing) > 8 else ""))
