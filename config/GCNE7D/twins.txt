@@ -8319,12 +8319,18 @@ t_0e11c8
 	destruct_free_vtable4 fn_1_E11C8
 t_0e121c
 	float_sinit_pad12 fn_1_E121C
+t_0e12b0
+	dtor34_pool_free fn_1_E12B0 s1=lbl_1_data_126C4 s2=lbl_1_bss_16CB0 s3=fn_1_69010 s4=fn_1_E07D8 s5=fn_80006E00
 t_0e14fc
 	float_sinit_pad12 fn_1_E14FC
+t_0e1590
+	dtor34_pool_free fn_1_E1590 s1=lbl_1_data_12718 s2=lbl_1_bss_16CB0 s3=fn_1_69010 s4=fn_1_E07D8 s5=fn_80006E00
 t_0e1868
 	destruct_free_vtable4 fn_1_E1868
 t_0e18bc
 	float_sinit_pad12 fn_1_E18BC
+t_0e1950
+	dtor34_pool_free fn_1_E1950 s1=lbl_1_data_12754 s2=lbl_1_bss_16CB0 s3=fn_1_69010 s4=fn_1_E07D8 s5=fn_80006E00
 t_0e1b3c
 	float_sinit_pad12 fn_1_E1B3C
 t_0e1ba8
@@ -9385,6 +9391,8 @@ t_16273c
 	return_zero fn_1_16273C
 t_162744
 	store_call_result_1 fn_1_162744 s1=fn_1_162784
+t_162cbc
+	store_call_result_7 fn_1_162CBC s1=fn_1_162CFC
 t_163334
 	store_call_result_4 fn_1_163334 s1=fn_1_163374
 t_1634b4
@@ -9490,6 +9498,12 @@ t_165bf4
 	data_addr_getter fn_1_165C0C s1=lbl_1_data_1DEE8
 t_165c88
 	dtor_vtable4 fn_1_165C88 s1=lbl_1_data_1DEEC s2=fn_80006E00
+t_166044
+	vcall78_then_vcall_d0_13 fn_1_166044
+t_1662b4
+	vcall78_then_vcall_d0_13 fn_1_1662B4
+	vcall78_then_vcall_d0_13 fn_1_166308
+	vcall78_then_vcall_d0_13 fn_1_16635C
 t_167548
 	leaf_8004a96c fn_1_167548
 t_1675c0
@@ -12838,6 +12852,8 @@ t_2428ac
 	dtor_derived_field4 fn_1_2428AC s1=lbl_1_data_34A4C s2=lbl_1_data_3CF0 s3=fn_1_236F64
 t_242910
 	vptr0_base_call_then_field_call fn_1_242910 s1=lbl_1_data_34A60 s2=fn_1_241A70 s3=fn_1_236F64
+t_242978
+	ctor_vtable0_store_f0 fn_1_242978 s1=fn_1_241B54 s2=lbl_1_data_34A60
 t_2429c4
 	float_sinit fn_1_2429C4
 t_2429f4
@@ -12934,6 +12950,8 @@ t_24684c
 	return_zero fn_1_246864
 t_24686c
 	vptr0_base_call_then_field_call fn_1_24686C s1=lbl_1_data_34CC8 s2=fn_1_241A70 s3=fn_1_236F64
+t_2468d4
+	ctor_vtable0_store_f0 fn_1_2468D4 s1=fn_1_241B54 s2=lbl_1_data_34CC8
 t_246920
 	float_sinit fn_1_246920
 t_246950
@@ -13107,6 +13125,8 @@ t_24dec4
 t_24e064
 	vptr_chain3_then_call fn_1_24E064 s1=lbl_1_data_351E0 s2=lbl_1_data_349A0 s3=lbl_1_data_3CF0 s4=fn_1_236F64
 	vptr0_base_call_then_field_call fn_1_24E0D8 s1=lbl_1_data_351F0 s2=fn_1_241A70 s3=fn_1_236F64
+t_24e140
+	ctor_vtable0_store_f0 fn_1_24E140 s1=fn_1_241B54 s2=lbl_1_data_351F0
 t_24e18c
 	float_sinit fn_1_24E18C
 t_24e1bc
