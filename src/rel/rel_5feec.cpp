@@ -342,7 +342,7 @@ extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
 
     for (s32 i = 0, off = 0; i < 2; i++, off += 0x1C) {
         u32 active = 0;
-        u8* k = (u8*)fn_1_4EDD8(&lbl_1_bss_12C5C, 0);
+        u8* k = (u8*)fn_1_4EDD8((void*)lbl_1_bss_12C5C, A<s32>(self, 0x8B0));
         f32 frac = A<f32>(k, 0x44);
         active = A<u8>(src, 0x38) == 0 && A<s32>(self, 0x8B0) != -1;
         if ((active && frac < 0.5f) || (!active && frac > 0.5f)) {
