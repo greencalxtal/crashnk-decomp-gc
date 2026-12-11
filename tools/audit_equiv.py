@@ -28,6 +28,12 @@ pointer computed with `addi rD, rS, k` counts as slot k, not slot 0.
     python3 tools/audit_equiv.py --top 100
     python3 tools/audit_equiv.py --function fn_1_106E88 -v
     python3 tools/audit_equiv.py --unit equiv_twins --json build/audit.json
+    python3 tools/audit_equiv.py --since HEAD~5  # only units changed since a commit
+
+`--since <rev>` is the cheap pre-commit pass: it keeps only the units whose
+source changed since <rev> (git diff, so merged and uncommitted edits both
+count, plus untracked files), which is what a worker needs before committing
+instead of re-auditing every Equivalent unit in the tree.
 
 Run `python3 configure.py && ninja` first: the equivalent objects and the asm
 must be current.
@@ -804,6 +810,21 @@ def fmt_args(args):
     return ", ".join("?" if a is None else hex(a) for a in args)
 
 
+def changed_sources(rev):
+    """Paths changed since `rev` (committed, merged and uncommitted) plus
+    untracked files, so a --since run sees a unit the worker just edited."""
+    diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", rev],
+                          capture_output=True, text=True)
+    if diff.returncode != 0:
+        raise SystemExit(f"git diff {rev} failed: {diff.stderr.strip()}")
+    paths = set(diff.stdout.split())
+    untracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
+        capture_output=True, text=True)
+    paths.update(untracked.stdout.split())
+    return paths
+
+
 def equivalent_units():
     text = CONFIGURE.read_text()
     out = []
@@ -830,6 +851,8 @@ def main():
                     help="list every detail of the reported functions")
     ap.add_argument("--show-noise", action="store_true",
                     help="also score literal-pool and jump-table references")
+    ap.add_argument("--since", metavar="REV", default=None,
+                    help="only units whose source changed since this commit")
     args = ap.parse_args()
 
     if not OBJDUMP.exists():
@@ -837,8 +860,13 @@ def main():
     rows = []
     missing = []
     nfuncs = 0
+    changed = changed_sources(args.since) if args.since else None
+    skipped_since = 0
     for src, asm, obj in equivalent_units():
         if args.unit and args.unit not in src:
+            continue
+        if changed is not None and f"src/{src}" not in changed:
+            skipped_since += 1
             continue
         if not asm.exists() or not obj.exists():
             missing.append((src, "asm" if not asm.exists() else "object"))
@@ -872,7 +900,9 @@ def main():
     shown = [r for r in rows if r["score"] >= args.min_score][:args.top]
     print(f"{len(rows)} functions audited in {len({r['unit'] for r in rows})} units, "
           f"{sum(1 for r in rows if r['score'] == 0)} clean, "
-          f"{sum(1 for r in rows if r['score'] > 0)} with a difference")
+          f"{sum(1 for r in rows if r['score'] > 0)} with a difference"
+          + (f" ({skipped_since} units unchanged since {args.since} skipped)"
+             if changed is not None else ""))
     if missing:
         print(f"{len(missing)} units skipped (no asm/object): "
               + ", ".join(s for s, _ in missing[:8]) + (" ..." if len(missing) > 8 else ""))
