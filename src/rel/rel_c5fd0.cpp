@@ -3,7 +3,9 @@
 // fn_1_C5FD0 runs the fn_1_C2BC0 base write and then writes two bits of
 // bswap(+0x70) into the bit stream (LSB first, index +2); fn_1_C6120 is the
 // spinning orientation update (same shape as fn_1_CA638: counter scale,
-// cos/sin half angle, axis through fn_1_5AF9C) ending in fn_1_C2BB8;
+// cos/sin half angle, axis through fn_1_5AF9C) ending in fn_1_C2BB8. The
+// rotation passed to fn_1_5AF9C is one aggregate: the cos scalar at +0x0 and
+// the sin-scaled axis at +0x10 (a dropped local there changes the result);
 // fn_1_C6260 sets one of the +0x138..+0x13A flags from the +0x70 case when bit
 // 1 of the other object's +0x38 is set and marks +0x60.
 //
@@ -60,6 +62,15 @@ struct Target {
     u8 b13A;       // 0x13A
 };
 
+// The rotation aggregate fn_1_5AF9C takes: the cos scalar at +0x0 and the
+// sin-scaled axis at +0x10 (fn_1_5B004 reads the scalar and lanes 0..2 of the
+// vector, i.e. +0x10..+0x18 of this struct).
+struct Rotation {
+    f32 scalar;    // 0x00
+    f32 pad4[3];
+    f32 vector[4]; // 0x10, the fourth word is never written
+};
+
 extern "C" {
 extern void* lbl_1_bss_84C0;
 extern Mgr* lbl_1_bss_3ECF0;
@@ -71,7 +82,7 @@ extern f64 lbl_1_rodata_15418;
 
 void fn_1_C2BC0(void* self, void* stream);
 void fn_1_C2BB8(void* self);
-void fn_1_5AF9C(f32* out, f32* vector, f32* other);
+void fn_1_5AF9C(f32* out, f32* vector, Rotation* rotation);
 f64 cos(f64 x);
 f64 sin(f64 x);
 
@@ -98,29 +109,30 @@ void fn_1_C5FD0(Spinner* self, Stream* s) {
 
 void fn_1_C6120(void* self) {
     f32 axis[4];
-    f32 q[4];
     f32 tmp[8];
-    f32 dead[4];
+    Rotation rotation;
 
     axis[0] = lbl_1_rodata_1540C;
     axis[1] = lbl_1_rodata_1540C;
     axis[2] = lbl_1_rodata_15410;
+    axis[3] = 0.0f;
 
     s32 n = ((Sub*)((Counter*)lbl_1_bss_84C0)->sub)->value;
     f32 step = lbl_1_rodata_15408 * (f32)n;
     f32 angle = lbl_1_rodata_15414 * (lbl_1_bss_3ECF0->f94 * step);
 
-    q[0] = (f32)cos(angle);
-    dead[0] = axis[0];
-    dead[1] = axis[1];
-    dead[2] = axis[2];
+    rotation.scalar = (f32)cos(angle);
+    rotation.vector[0] = axis[0];
+    rotation.vector[1] = axis[1];
+    rotation.vector[2] = axis[2];
+    rotation.vector[3] = axis[3];
 
     f32 s = (f32)sin(angle);
-    dead[0] *= s;
-    dead[1] *= s;
-    dead[2] *= s;
+    rotation.vector[0] *= s;
+    rotation.vector[1] *= s;
+    rotation.vector[2] *= s;
 
-    fn_1_5AF9C(tmp, (f32*)((u8*)self + 0x40), q);
+    fn_1_5AF9C(tmp, (f32*)((u8*)self + 0x40), &rotation);
     fn_1_C2BB8(self);
 }
 

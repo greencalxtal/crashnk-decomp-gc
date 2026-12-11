@@ -59,7 +59,9 @@ void fn_1_62AC0(void* stream, f32* out, u32 len, f32 a, f32 b);
 
 void fn_1_C2F58(Orient* self, void* stream) {
     f32 offset[3];
-    f32 m[4];
+    // fn_1_62AC0 fills the fourth lane of two 4-float groups (m[3], m[7]),
+    // so the buffer must be 8 floats; retail reads back m[0..3].
+    f32 m[8];
 
     fn_1_AE61C(offset, *(void**)((u8*)lbl_1_bss_28B0 + 0x17C));
     fn_1_28A70(stream, &self->posX, 0x10, lbl_1_rodata_15388,
