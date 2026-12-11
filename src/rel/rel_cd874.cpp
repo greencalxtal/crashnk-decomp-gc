@@ -96,7 +96,7 @@ u32 fn_1_7FF50(void* mgr, s32 a);
 int sprintf(char* buf, const char* fmt, ...);
 }
 
-void fn_1_CD874(Self* self) {
+extern "C" void fn_1_CD874(Self* self) {
     s32 count = self->f1C;
     if (count <= 0) {
         return;
@@ -132,7 +132,7 @@ void fn_1_CD874(Self* self) {
     }
 }
 
-s32 fn_1_CDA4C(Self* self) {
+extern "C" s32 fn_1_CDA4C(Self* self) {
     Sub* sub = self->f8;
     Mgr* mgr = (Mgr*)lbl_1_bss_1ED2C;
     fn_1_CC634(self);
@@ -169,7 +169,7 @@ s32 fn_1_CDA4C(Self* self) {
     return 1;
 }
 
-void fn_1_CDBAC(Self* self, s32 kind) {
+extern "C" void fn_1_CDBAC(Self* self, s32 kind) {
     Mgr* mgr = (Mgr*)lbl_1_bss_1ED2C;
     if (self->f8->b40) {
         if (fn_1_7FF50(mgr, 3) < 0xD) {

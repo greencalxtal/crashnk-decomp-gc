@@ -90,7 +90,7 @@ static u32 bswap32(u32 v) {
 }
 
 // Retail's bit stream object is the second argument.
-void fn_1_C1F24(Self* self, BitStream* bs) {
+extern "C" void fn_1_C1F24(Self* self, BitStream* bs) {
     self->f4 = bswap32(readBits(bs, 0x16));
     self->b20 = (u8)readBits(bs, 1);
     self->f8 = 0;

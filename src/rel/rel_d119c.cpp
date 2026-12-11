@@ -66,7 +66,7 @@ void fn_800A66FC(f32* mtx);
 void fn_800AAF98(const Vec4* q, f32* out);
 }
 
-void fn_1_D119C(Self* self, s32 delta) {
+extern "C" void fn_1_D119C(Self* self, s32 delta) {
     if (self->b41) {
         self->f80 -= delta;
         if (self->f80 < 0) {
