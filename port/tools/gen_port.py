@@ -97,7 +97,7 @@ SHIMS = [
      '#include <stdarg.h>',
      'the SDK stdarg header is not in the port include overlay; the host stdarg has the same va_list'),
     ("strlen-size-t", r"\.(cpp|c)$",
-     r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igSize)([ \t]+strlen\()',
+     r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igSize|unsigned)([ \t]+strlen\()',
      r'\1\2size_t\3',
      'strlen returns size_t in the host libc; the decompiled declaration uses unsigned long'),
     ("fwd-call-decl", r"twins/.*\.cpp$",

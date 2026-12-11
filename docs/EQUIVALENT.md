@@ -1081,3 +1081,17 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A8D18.cpp` | `fn_800A8D18` | 132 | 68.12 | 3x3 rotate: same three dot products per vector; fmadd order and register allocation differ |
 | `ig/igA_800A8D18.cpp` | `fn_800A8D9C` | 308 | 44.88 | point transform with w divide: same full-matrix products, 1.0 compare, epsilon clamp and reciprocal scale; fmadd chain order differs |
 | `ig/igA_800A8D18.cpp` | `fn_800A8ED0` | 208 | 74.04 | frustum extraction: same near/far factors from m[10]/m[14], zero guards and left/right, bottom/top scales from m[0]; schedule differs |
+| `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
+| `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
+| `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 92.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
+| `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 91.7 | same global object load and slot 0x5C call; register allocation differs |
+| `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 93.0 | same state test, early-out call and block arm; the block base is materialised differently |
+| `rel/rel_4cab0.cpp` | `fn_1_4CAB0` | 96 | 95.2 | same vtable call (slot 0x1C on arg0+0x14) and five-argument tail call; GC/2.7 reloads the vtable base |
+| `rel/rel_4cb10.cpp` | `fn_1_4CB10` | 120 | 67.5 | same block arm, static parameters, byte flag and word stores; GC/2.7 folds the bss base into the offsets where retail keeps it in a register |
+| `rel/rel_4cb88.cpp` | `fn_1_4CB88` | 36 | 93.3 | same two stores from the loader's timestamp; one register differs |
+| `rel/rel_6c754.cpp` | `fn_1_6C754` | 136 | 89.3 | same pair loop with clamp and five-argument vtable call (slot 0x14); GC/2.7 folds the pair base into the load offsets |
+| `rel/rel_23ad74.cpp` | `fn_1_23AD74` | 32 | 25.0 | same four stores (two zero words, the byte, then the inline-storage pointer); retail schedules the byte load before the zero stores |
+| `rel/rel_f31c.cpp` | `fn_1_F31C` | 168 | 94.4 | same resource-id compare, rebind and changed-flag test; register choice and one load schedule differ |
+| `rel/rel_f408.cpp` | `fn_1_F408` | 236 | 72.7 | same two manager allocations (0xE0/0xD20), helper creations, cross-links, global register and +0x960 flag; GC/2.7 colours the manager, handles and id differently and is 8 bytes shorter |
+| `rel/rel_5028.cpp` | `fn_1_5028` | 80 | 95.0 | same pending-byte test, list release and two clears; one word differs in the address materialisation |
+| `rel/rel_13b304.cpp` | `fn_1_13B304` | 132 | 99.7 | same element loop calling the +4 object's +0xC release and the conditional free; one word of loop addressing differs |
