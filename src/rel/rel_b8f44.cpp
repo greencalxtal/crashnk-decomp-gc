@@ -66,7 +66,7 @@ void fn_1_6C3A8(void* stream, void* vec);
 void fn_1_6C4C0(void* stream);
 s32 fn_1_1031B8(void* mgr, char* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
 void fn_1_1032D0(void* mgr, f32* pos, s32 a, void* b, f32 c, f32 d);
-void fn_1_103308(void);
+void fn_1_103308(void* scene, s32 handle);
 void fn_800A66FC(void* mat);
 void fn_800AAF98(void* obj, void* mat);
 
@@ -141,7 +141,7 @@ void fn_1_B91FC(Weapon* self) {
                 flag = 1;
             }
             if (flag) {
-                fn_1_103308();
+                fn_1_103308(lbl_1_bss_43CDC, self->unk44);
             }
         }
         fn_1_69010(lbl_1_bss_16CB0, self->unk3C);

@@ -3,7 +3,7 @@
 //
 // fn_1_DD23C: null guard, +0x4 vtable lbl_1_data_123C0, then
 //   - if +0x24 != -1 and the object at lbl_1_bss_43CDC->0x294 has bit 1 of +0x8
-//     set: fn_1_103308() and +0x24 = -1;
+//     set: fn_1_103308(scene, +0x24) and +0x24 = -1;
 //   - if +0x18: release it through fn_1_61130 or fn_1_611CC (selected by the
 //     +0x8 object's +0xA1 byte) with +0x14 and 0, then if fn_1_6BF4C(+0x14, 1)
 //     is false set the +0x60 byte of *(+0x14); +0x18 = 0;
@@ -48,7 +48,7 @@ extern "C" {
 extern char lbl_1_data_123C0[];
 extern WorldDD* lbl_1_bss_43CDC;
 
-void fn_1_103308();
+void fn_1_103308(void* scene, s32 handle);
 void fn_1_61130(void* a, void* b, u32 c);
 void fn_1_611CC(void* a, void* b, u32 c);
 u32 fn_1_6BF4C(void* a, u32 b);
@@ -64,7 +64,7 @@ void fn_1_DD23C(ObjDD* self) {
                 flag = 1;
             }
             if ((u8)flag != 0) {
-                fn_1_103308();
+                fn_1_103308(lbl_1_bss_43CDC, self->f24);
                 self->f24 = -1;
             }
         }
