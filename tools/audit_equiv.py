@@ -453,7 +453,26 @@ def vtable_slots(insns):
     return slots
 
 
-def audit_function(name, retail, mine):
+def inline_span(body, mine):
+    """(start, end) of the inlined copy of `body` in `mine`, or None.
+
+    mwcc inlines a small function of the same TU (a destructor, an accessor)
+    while retail kept the call: the body's mnemonic sequence then appears
+    inside ours. 80 % of the body's instructions must line up, so a
+    coincidental shape does not count.
+    """
+    if not body or len(body) < 6 or len(mine) < len(body):
+        return None
+    ft = [base_mnemonic(i.mnem) for i in body]
+    xt = [base_mnemonic(i.mnem) for i in mine]
+    sm = SequenceMatcher(None, ft, xt, autojunk=False)
+    blocks = [b for b in sm.get_matching_blocks() if b.size]
+    if not blocks or sum(b.size for b in blocks) < 0.8 * len(ft):
+        return None
+    return blocks[0].b, blocks[-1].b + blocks[-1].size
+
+
+def audit_function(name, retail, mine, mine_all=None):
     score = 0
     details = []
 
@@ -462,12 +481,28 @@ def audit_function(name, retail, mine):
         score += WEIGHTS[kind]
         details.append((WEIGHTS[kind], msg))
 
+    # Ours inlined a callee that retail kept as a call (mwcc inlines small
+    # functions of the same TU): that call is not missing and its callees are
+    # not a mis-alignment. Only functions of our own object can be inlined.
+    inlined = {}
+    if mine_all:
+        by_norm = {}
+        for sym, body in mine_all.items():
+            by_norm.setdefault(norm_call(sym), body)
+        for c in sorted({norm_call(i.call) for i in retail if i.call}
+                        - {norm_call(i.call) for i in mine if i.call}):
+            body = by_norm.get(c)
+            if inline_span(body, mine) is not None:
+                inlined[c] = {norm_call(i.call) for i in body if i.call}
+
     # Call names are compared by base name, and only the retail-only
     # direction is scored: ours-only calls are retail's inlined copies or an
     # MSL alias, a known false positive.
     rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
     mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
+        if c in inlined:
+            continue
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
@@ -523,6 +558,8 @@ def audit_function(name, retail, mine):
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
+            if norm_call(m.call) in inlined.get(norm_call(r.call), ()):
+                continue
             add("call_diff", f"aligned call: retail {r.call}, ours {m.call}")
         rsym = {s for s in operand_symbols(r.ops)} - {r.call}
         msym = {s for s in operand_symbols(m.ops)} - {m.call}
@@ -611,7 +648,7 @@ def main():
                              "retail_insns": len(rinsns), "object_insns": 0})
                 continue
             nfuncs += 1
-            score, details = audit_function(name, rinsns, minsns)
+            score, details = audit_function(name, rinsns, minsns, mine)
             ratio = min(len(rinsns), len(minsns)) / max(len(rinsns), len(minsns))
             rows.append({"unit": src, "function": name, "score": score,
                          "rank": round(score * (0.3 + 0.7 * ratio), 1),
