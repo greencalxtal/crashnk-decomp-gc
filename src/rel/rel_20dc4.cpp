@@ -18,6 +18,8 @@ struct InputInterface {
     virtual void v18();
     virtual void v1C();
     virtual void v20();
+    virtual void v24();
+    virtual void v28();
     virtual void v2C(void* a);            // vtable +0x2C (first virtual is at +8)
     virtual void v30(void* a, void* b);    // vtable +0x30
 };

@@ -42,6 +42,8 @@ struct VObject {
     virtual void v28();
     virtual void v2C();
     virtual void v30();
+    virtual void v34();
+    virtual void v38();
     virtual f32 v3C();
 };
 
@@ -55,6 +57,8 @@ struct VArg {
     virtual void v1C();
     virtual void v20();
     virtual void v24();
+    virtual void v28();
+    virtual void v2C();
     virtual f32 v30(s32 a);
 };
 
