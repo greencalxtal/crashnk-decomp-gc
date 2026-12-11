@@ -1182,7 +1182,7 @@ auto/tu_020eec.cpp:
 rel/twins/t_020f14.cpp:
 	.text       start:0x00020F14 end:0x00020F50
 
-auto/tu_020f50.cpp:
+rel/rel_20f50.cpp:
 	.text       start:0x00020F50 end:0x0002128C
 
 rel/rel_2128c.cpp:

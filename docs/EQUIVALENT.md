@@ -1181,3 +1181,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_25984.cpp` | `fn_1_25984` | 92 | 94.8 | budget remainder helper; the branch keeps the values in different registers |
 | `rel/rel_16887c.cpp` | `fn_1_16887C` | 292 | 67.5 | list-to-list destructor; same node surgery and virtual call, different register allocation |
 | `rel/rel_16887c.cpp` | `fn_1_1689A0` | 152 | 52.9 | list visitor dispatching slot 0x18; same loop and call, different schedule |
+| `rel/rel_20f50.cpp` | `fn_1_20F50` | 240 | 98.3 | controller poll: same vtable slots, change flag and repeat store; one register differs |
+| `rel/rel_20f50.cpp` | `fn_1_21040` | 588 | 60.8 | 27-entry input snapshot: same slots, constants and clamp order; the unrolled 4-float block is scheduled differently |
