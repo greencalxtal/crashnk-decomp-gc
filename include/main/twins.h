@@ -7,6 +7,18 @@
 // (instead of including ig/ig_twins.h) avoids clashing with the engine
 // headers' declarations of the same helpers.
 
+/* mwcc's vptr points at the first word of the vtable (two header words, slot
+ * n at 8 + 4n); the host C++ ABI's points past two header words. A view class
+ * of an mwcc vtable needs two dummy virtuals first under PORT, so its slot n
+ * is read at 8 + 4n. The GameCube build is unchanged. */
+#ifdef PORT
+#define TWIN_MWCC_VT_HEADER() \
+    virtual void _twinHeader0(); \
+    virtual void _twinHeader1()
+#else
+#define TWIN_MWCC_VT_HEADER()
+#endif
+
 typedef signed long s32;
 typedef unsigned long u32;
 typedef unsigned short u16;

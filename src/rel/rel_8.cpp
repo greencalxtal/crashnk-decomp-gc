@@ -69,8 +69,8 @@ void* fn_1_344(void* self, VObj* alloc);
 void fn_1_760(void* mgr, void* a, void* b);
 void fn_1_0();
 
-void fn_8004E1C0();
-void* fn_8005DC80();
+void* fn_8004E1C0();
+void* fn_8005DC80(void* arg);
 void* fn_80046988(u32 size);
 void* fn_8004679C(void* p);
 void* fn_800468DC(void* table, void* key);
@@ -136,8 +136,8 @@ void fn_1_8(void* a, void* b) {
 }
 
 void fn_1_208() {
-    fn_8004E1C0();
-    void* obj = fn_8005DC80();
+    void* pool = fn_8004E1C0();
+    void* obj = fn_8005DC80(pool);
     void* value;
     if (&lbl_1_data_548 != 0) {
         if (lbl_802333A8 == 0) {

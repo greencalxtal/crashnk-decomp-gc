@@ -487,8 +487,9 @@ pool semantics unverified.
 
 ## Verified here (2026-12-11, fourteenth pass): the arena constructor and allocator
 
-`--survey` is still **2 of 7** stages, but stage 3 now runs through the real
-arena set-up instead of stopping at its first two stubs:
+`--survey` is still **2 of 7** stages, but the memory subsystem now runs much
+deeper: stage 3 gets through the whole arena set-up and stage 6 through the
+`fn_1_208` string-table path.
 
 - `fn_8001ABD0` (igArenaMemoryPool constructor, mwcc slot 0x13C, 0x270 bytes)
   is a decompiled unit now, `src/ig/igArena_1abd0.cpp`, Equivalent at 97.4 %.
@@ -503,19 +504,37 @@ arena set-up instead of stopping at its first two stubs:
   object `lbl_80233074`. It now constructs that object with its retail
   constructor `fn_8003D9A4` (a twin unit installing the vtable
   `lbl_801F6A00`) and stores it, so the arena code calls the real vtable.
-- Two view classes under `src/ig` were missing the two mwcc header virtuals
-  under `PORT` (`IG_MWCC_VT_HEADER`): `igArena_10760.cpp`'s `SystemAllocator`
-  (`vf_038`) and `igArena_12c60.cpp`'s (`reallocate`, +0x18). They read slots
-  two words low and would call the wrong functions.
 - MSL stdio glue, since `__files` holds retail MSL FILEs: `fn_80074008`
   (calloc), `fn_800793F0` (vfprintf over an MSL FILE, written to the host
   stderr) and `fflush` (only host streams forwarded) are replaced in
   `port/src/gc_replacements.c`.
-- A bug in an Equivalent unit: `fn_8005606C` (`src/ig/igMeta_8005606C.cpp`)
-  called `fn_800589A4()` without the object, while retail passes `self`
-  (`r3` unchanged before the `bl`). It wrote the class vtable through whatever
-  was in `r3` - on the port a GOT entry, a read-only page.
 
-After these, stage 3 blocks at the `fn_80046460` stub (a factory in the
-0x80046460 gap), stages 4-6 at `fn_80058F80` (0x80050000..0x80064000, another
-worker's range) and stage 7 at the null `lbl_1_bss_730` as before.
+Bugs fixed in Equivalent units (found by crashes, checked against the retail
+asm):
+
+- `fn_8005606C` (`igMeta_8005606C.cpp`) called `fn_800589A4()` without the
+  object; retail passes `self` (`r3` unchanged before the `bl`). It wrote the
+  class vtable through whatever was in `r3` - a GOT entry on the port.
+- The mwcc vtable header was missing under `PORT` in the view classes of
+  `igArena_10760.cpp` (`vf_038`) and `igArena_12c60.cpp` (`reallocate`,
+  +0x18), and in the 9 twin view templates (`src/ig/twins/*.tpl`, through
+  `TWIN_MWCC_VT_HEADER` in `include/main/twins.h`): each read a slot two
+  words low. `fn_8006BB68` for example called slot 0xAC instead of 0xB4.
+- `fn_8004E1C0` (`igMeta_8004E1C0.cpp`, still 100 % matched) returned nothing
+  while retail leaves the slot result in `r3`; `fn_1_208` passes it straight
+  to `fn_8005DC80` as the pool. It now returns it, and `rel_8.cpp` passes it
+  explicitly instead of relying on register leakage.
+- The entry of the engine string table (`igA_8006B524.cpp`) stores its key
+  text inline at +8 (`addi r31, r27, 8` in `fn_8006B980`), not a pointer: the
+  old `char* key` read the first four key bytes as an address.
+
+New equivalent units: `fn_8004B0E8` (default-pool allocate, `igA_4b0e8.cpp`),
+`fn_8004679C`/`fn_8004683C`/`fn_80046898` (string-table constructor, teardown,
+`igA_4679C.cpp`), and the string-pool units `igA_468dc.cpp`,
+`igA_8006BBC0.cpp`, `igA_8006BE68.cpp`.
+
+Where it stops now: stage 3 at the `fn_80046460` stub (a factory in the
+0x80046460 gap), stages 4-5 at `fn_80058F80` (0x80050000..0x80064000, another
+worker's range), stage 6 in `fn_8005A8B4` (`igA_5a8b4.cpp:9`, reached from the
+`fn_1_208` string-field path) and stage 7 at the null `lbl_1_bss_730` as
+before.
