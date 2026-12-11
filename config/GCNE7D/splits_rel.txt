@@ -7367,7 +7367,13 @@ rel/twins/t_0ea9a4.cpp:
 	.text       start:0x000EA9A4 end:0x000EA9AC
 
 auto/tu_0ea9ac.cpp:
-	.text       start:0x000EA9AC end:0x000EBD24
+	.text       start:0x000EA9AC end:0x000EB194
+
+rel/equiv_eb194.cpp:
+	.text       start:0x000EB194 end:0x000EB5AC
+
+auto/tu_0eb5ac.cpp:
+	.text       start:0x000EB5AC end:0x000EBD24
 
 rel/equiv_ebd24.cpp:
 	.text       start:0x000EBD24 end:0x000EC244
