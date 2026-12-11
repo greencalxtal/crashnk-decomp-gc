@@ -6138,7 +6138,16 @@ rel/twins/t_0d20dc.cpp:
 	.text       start:0x000D20DC end:0x000D2144
 
 auto/tu_0d2144.cpp:
-	.text       start:0x000D2144 end:0x000D29B4
+	.text       start:0x000D2144 end:0x000D25C8
+
+rel/rel_d25c8.cpp:
+	.text       start:0x000D25C8 end:0x000D2674
+
+auto/tu_0d2674.cpp:
+	.text       start:0x000D2674 end:0x000D2914
+
+rel/rel_d2914.cpp:
+	.text       start:0x000D2914 end:0x000D29B4
 
 rel/twins/t_0d29b4.cpp:
 	.text       start:0x000D29B4 end:0x000D29E4
