@@ -7,9 +7,13 @@
 
 #include <math.h>
 #include <stdarg.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <strings.h>
+#include <time.h>
+
+#include "port_stub.h"
 
 /* Dolphin SDK arena. One host allocation stands in for the GameCube's MEM1
  * arenas: fn_1_8 (the REL boot entry) carves the engine heap out of it with
@@ -135,4 +139,45 @@ void OSReport(const char *fmt, ...)
     va_start(ap, fmt);
     vfprintf(stderr, fmt, ap);
     va_end(ap);
+}
+
+/* Dolphin OS timebase (OSGetTime). The port has no PowerPC timebase; the host
+ * monotonic clock is scaled to the console's 40.5 MHz timebase (162 MHz bus / 4)
+ * so OSTicksToMilliseconds and the game's tick arithmetic keep their meaning. */
+unsigned long long OSGetTime(void)
+{
+    struct timespec ts;
+    static unsigned long long s_base;
+    unsigned long long ns;
+
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    ns = (unsigned long long)ts.tv_sec * 1000000000ULL + (unsigned long long)ts.tv_nsec;
+    if (s_base == 0)
+        s_base = ns;
+    ns -= s_base;
+    /* 40.5 ticks per microsecond: ns * 405 / 10000. */
+    return ns / 10000ULL * 405ULL + (ns % 10000ULL) * 405ULL / 10000ULL;
+}
+
+/* Dolphin DVD drive status (dvd.h). The port loads everything from the host
+ * filesystem, so the drive always reads as idle/ready: DVD_STATE_END (0), the
+ * value the callers treat as "no pending transfer". */
+int DVDGetDriveStatus(void)
+{
+    return 0;
+}
+
+/* CodeWarrior runtime throw helper (0x800081C4 in the DOL, the va_list front
+ * end of the 0x8000834C exception dispatcher). The REL's string/vector error
+ * paths and MSL's out-of-memory paths call it with the exception object, a
+ * local object holding the message and that object's destructor. The port
+ * links no CodeWarrior EH runtime and the decompiled code has no cleanup
+ * tables, so an error that reaches it is fatal: destroy the local object the
+ * way the runtime would, then report it through the trap runtime. */
+void fn_800081C4(void *exception, void *object, void (*dtor)(void *))
+{
+    (void)exception;
+    if (dtor)
+        dtor(object);
+    port_trap("fn_800081C4", __builtin_return_address(0));
 }
