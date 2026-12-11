@@ -227,7 +227,7 @@ static void updateEvent(f32* kartPos, s32 id) {
                 lbl_1_rodata_152F0);
 }
 
-void* fn_1_BED94(Self* self, void* a, void* b, void* c) {
+extern "C" void* fn_1_BED94(Self* self, void* a, void* b, void* c) {
     self->f0 = a;
     self->kart = (Kart*)c;
     self->f8 = (FlagObj*)b;
@@ -258,7 +258,7 @@ void* fn_1_BED94(Self* self, void* a, void* b, void* c) {
     return self;
 }
 
-void* fn_1_BEEA4(Self* self, s16 flag) {
+extern "C" void* fn_1_BEEA4(Self* self, s16 flag) {
     if (self) {
         Entry* entries = (Entry*)self->f8C;
         for (u32 i = 0; i < self->f90; i++) {
@@ -314,7 +314,7 @@ void* fn_1_BEEA4(Self* self, s16 flag) {
     return self;
 }
 
-void fn_1_BF104(Self* self, Entry* entry) {
+extern "C" void fn_1_BF104(Self* self, Entry* entry) {
     Obj* obj = entry->obj;
     if ((obj->flags & 2) && self->kart->f8B0 == -1) {
         if (entry->active2C) {
