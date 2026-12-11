@@ -785,3 +785,15 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8009DEBC.cpp` | `fn_8009DEBC` | 60 | 71.7 | linear search of a 32-entry word array, returns the index or -1; same loop, GC/2.7 uses another induction form |
 | `ig/igA_8009DEBC.cpp` | `fn_8009DEF8` | 120 | 89.6 | calls virtual slot 0x50 of every element of the container at +8 with the argument; same loop and call, one register differs |
 | `ig/igA_8009E3D8.cpp` | `fn_8009E3D8` | 212 | 85.8 | registers lbl_80239828, lazily creates lbl_80233394 with `fn_80045CE0()`, sets three flags at +0x35/+0x40/+0x41 and installs fn_8009E4AC at +0x3C; same calls and stores, register allocation differs |
+| `rel/rel_b9f50.cpp` | `fn_1_B9F50` | 76 | n/a | release clear; split from a four-function unit scored 20.0 as a whole |
+| `rel/rel_ba018.cpp` | `fn_1_BA018`, `fn_1_BA064` | 340 | n/a | vtable +0x30 dispatch and the two-bit stream writer; split from the same unit |
+| `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 5.7 | tracked-projectile ctor/update/dtor: same calls, offsets and sound-event ids, the base ctor call omits retail's dead r6/r7 setup so every later word shifts |
+| `rel/rel_c8558.cpp` | `fn_1_C8558` | 336 | 6.0 | 3-bit stream writer: same buffer/cursor offsets, fit check and LSB-first bit extraction, the compiler keeps the loop tighter than retail's unrolled byte writes (0xE4 vs 0x150) |
+| `rel/rel_c9960.cpp` | `fn_1_C9960` | 336 | 6.0 | the same 3-bit writer at another address (identical retail code), same difference |
+| `rel/rel_c2bc0.cpp` | `fn_1_C2BC0`, `fn_1_C2CAC` | 408 | 9.8 | transform submit: same global +0x50 lookup, position delta and two stream submits; fn_1_C2CAC keeps only the four live output stores (its 4x4 matrix is dead in retail) |
+| `rel/rel_c2d88.cpp` | `fn_1_C2D88` | 352 | 1.1 | orientation ctor: same vtable, u16, float constant and cos/sin quaternion build from bss_68C50; intermediate base-vtable stores are dead and dropped |
+| `rel/rel_c2f58.cpp` | `fn_1_C2F58`, `fn_1_C30B8` | 420 | 0.0 | orientation update/copy: same calls, offsets and stream lengths, the dead matrix stores around fn_1_62AC0 are not reproduced |
+| `rel/rel_c6ad0.cpp` | `fn_1_C6AD0`, `fn_1_C6B30` | 328 | 34.1 | effect ctor/update: same forwarded base args (0x2B, manager float), vtable stores, +0x74 mode select and virtual +0x20 call; the first function matches its first half, the update schedules differently |
+| `rel/rel_c78c4.cpp` | `fn_1_C78C4`, `fn_1_C7984` | 316 | 6.3 | effect ctor/dtor: same base call (0x30), manager fields, virtual call and refcount +-1; register allocation differs throughout |
+| `rel/rel_ca2a4.cpp` | `fn_1_CA2A4` | 248 | 41.9 | trail switch on +0x50: same cached compare, colour copy from fn_1_E82DC or the constant, +0xF8 flag, fn_1_184708 and fn_1_6C160(3 or 0) |
+| `rel/rel_ca9dc.cpp` | `fn_1_CA9DC` | 308 | 5.2 | spin setup: same base call, angle scaling by manager +0x40 and the two constants, cos/sin quaternion around the 154D4/154D8 axis and fn_1_5AF9C call; retail's 4th components are uninitialized stack, written as 0 |
