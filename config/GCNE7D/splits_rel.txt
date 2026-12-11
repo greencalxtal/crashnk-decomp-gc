@@ -15130,8 +15130,11 @@ auto/tu_1f8484.cpp:
 rel/rel_1f8fd8.cpp:
 	.text       start:0x001F8FB8 end:0x001F9380
 
-auto/tu_1f9380.cpp:
-	.text       start:0x001F9380 end:0x001FA2B4
+rel/rel_1f9380.cpp:
+	.text       start:0x001F9380 end:0x001F96FC
+
+auto/tu_1f96fc.cpp:
+	.text       start:0x001F96FC end:0x001FA2B4
 
 rel/twins/t_1fa2b4.cpp:
 	.text       start:0x001FA2B4 end:0x001FA2E0
