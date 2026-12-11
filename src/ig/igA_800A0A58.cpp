@@ -12,7 +12,7 @@ typedef igU8 u8;
 extern "C" {
 extern void* lbl_802398D8;
 extern void* lbl_8023B010;
-extern void fn_800A0B98();
+extern void* fn_800A0B98();
 
 struct Table {
     u8 _00[0x1C];
@@ -56,4 +56,16 @@ extern "C" void fn_800A0A58() {
     fn_80045A94(fn_80056674(object, index + 8), -1);
     fn_80056738(object, &table->fC0, &table->fE8, &table->f110, index);
     *(void**)((char*)object + 0x40) = (void*)fn_800A0B98;
+}
+
+// 0x800A0B98: lazy meta getter for the class at lbl_80239920.
+extern "C" {
+extern void* lbl_80239920;
+extern void fn_800A11D0();
+}
+
+extern "C" void* fn_800A0B98() {
+    if (lbl_80239920 == 0 || (*(unsigned*)((char*)lbl_80239920 + 0x24) & 4) == 0)
+        fn_800A11D0();
+    return lbl_80239920;
 }

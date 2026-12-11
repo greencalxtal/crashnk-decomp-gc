@@ -55,3 +55,12 @@ extern "C" void fn_8009D888(igRef<igObject>* out, Self* self, void* arg, s32 fla
         out->_p = 0;
     }
 }
+
+// 0x8009DA48: returns the global object pointer.
+extern "C" {
+extern void* lbl_80239818;
+}
+
+extern "C" void* fn_8009DA48() {
+    return lbl_80239818;
+}

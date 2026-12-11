@@ -46,3 +46,13 @@ extern "C" void* fn_8009C84C() {
     }
     return result;
 }
+
+// 0x8009C934: registers the vertex blend matrix list attribute class.
+extern "C" {
+void fn_80057158(void (*getMetaObject)(igMetaObject**));
+void igVertexBlendMatrixListAttr_getMetaObject(igMetaObject** out);
+}
+
+extern "C" void fn_8009C934() {
+    fn_80057158(igVertexBlendMatrixListAttr_getMetaObject);
+}
