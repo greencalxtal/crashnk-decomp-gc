@@ -1510,3 +1510,20 @@ retail hashes stay green with the units linked from their target objects.
 | `rel/rel_7a80.cpp` | `fn_1_7A80` | 236 | 87.1 | object attach through `fn_1_13B96C`, manager slot `+0xB4`, link and release; same calls and vtable offsets, two words differ |
 | `rel/rel_1058fc.cpp` | `fn_1_1058FC` | 208 | 91.7 | pool teardown: release the owned object, walk the array backwards, clear; same slots and loop, two words differ in the loop bookkeeping |
 | `rel/rel_1b8878.cpp` | `fn_1_1B8878` | 208 | 69.8 | global teardown: singleton release through `+0x388` vtable and payload slot `+0x2C`, pool return, four fields cleared; same calls, GC/2.7 colours the chain differently |
+
+### Twin-group equivalents, round 3, second batch (2026-12-11, n1-tools)
+
+Eight more exact twin groups, 19 units, same generation and checks as the
+batch above (`nm -u` equals each retail object's undefined set plus only
+`_savegpr_*`/`_restgpr_*`; both retail hashes green).
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_201874.cpp` and 4 more units | `fn_1_201874`, `fn_1_202EC0`, `fn_1_206540`, `fn_1_208E34`, `fn_1_209350` (the group's sixth copy is matched in rel_1f6de4) | 100 each | 100.0 | static initializer: three vtable words into one object, its +4/+8 words set to 1 and registration with a destructor and a node; the .ctors word is emitted by the unit's own ctor_ref, so the object's fuzzy score is 100 but the unit stays Equivalent for the .ctors/.bss ownership |
+| `rel/equiv_25afd4.cpp` and 1 more unit | `fn_1_25AFD4`, `fn_1_2A1DE0` | 336 each | 72.3 | list-node insert: length_error message when the owner count is past -2, 0x14-byte node from fn_1_236CD0(0x14, 0xE), two words of the caller's value at node+0xC, node+8 = out | (node+8 & 1), link into out[0]/out[1] by the first byte flag, count bump, fn_1_23B41C(node, owner+4), optional owner+0xC store; returns the node; stack-address scratch stores at +0x20/+0x38 reproduced with local addresses, mwcc schedules differently |
+| `rel/equiv_19dee0.cpp` and 1 more unit | `fn_1_19DEE0`, `fn_1_19E230` | 320 each | 80.5 | create-then-destroy factory: 0x34-byte allocation, base ctor, five vtable stores with clears of +0x2C/+0x30, field read at o + (*global)->0x390, reverse vtable stores, two refcount releases and delete |
+| `rel/equiv_1961d8.cpp` and 1 more unit | `fn_1_1961D8`, `fn_1_20A018` | 300 each | 82.0 | create-then-destroy factory: 0x18-byte allocation, base ctor, three vtable stores with clears of +8/+0x14, field read at o + (*global)->0x390, reverse vtable stores, refcount release of +0x14, string release of +8 and delete |
+| `rel/equiv_25057c.cpp` and 1 more unit | `fn_1_25057C`, `fn_1_254464` | 268 each | 73.2 | ordered-tree lookup returning a (node, byte) pair: upper-bound walk at tree+4 keeping the last non-less node and its parent, then either (node, ${s2}) when the node's key is below the search key, or the result of a call with (tree, parent) and ${s1}; every branch and store traced |
+| `rel/equiv_1503f4.cpp` and 1 more unit | `fn_1_1503F4`, `fn_1_16296C` | 268 each | 90.2 | mode-select node builder: +0x34 == 0x12 gives counter 0xA and one vtable, otherwise counter 9 and another; the 0x10-byte node from the allocator vtable +0x1C gets allocator, ${s1}, middle object, counter and ${s2}, lands at mid+0x10; returns 1 |
+| `rel/equiv_27a72c.cpp` and 1 more unit | `fn_1_27A72C`, `fn_1_27A804` | 216 each | 69.1 | selection sort over 0x18-byte elements, descending by the key at each element's word 0: n-1 passes scanning for the largest and moving it to the front; the move copies only words 0/8/0xC/0x10 (retail loads three doubles and stores their high words), skipped when already in front; no symbol references |
+| `rel/equiv_268bfc.cpp` and 1 more unit | `fn_1_268BFC`, `fn_1_268DA4` | 216 each | 68.1 | destructor: ${s1} install, +0x30 member teardown through ${s2} when +0x34 is set, +0x24 container through ${s3}(..., 0), +8 sub-object through ${s4}(..., -1), ${s5} install, and a positive short flag deletes through ${s6}(self, self+4, 0xD); returns self |
