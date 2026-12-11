@@ -1427,3 +1427,6 @@ retail hashes green.
 | `rel/rel_138e14.cpp` | `fn_1_138E14` | 80 | 60.0 | creates the default object through fn_8006666C and calls vtable slot 0x50 on a stack temporary; GC/2.7 colours the temporary, the object and the vtable chain differently (12/20 words) |
 | `rel/rel_1b8d78.cpp` | `fn_1_1B8D78` | 84 | 90.5 | fetches the manager at lbl_1_bss_730+0x54 and calls its virtual slot 0x1C; two words differ in the vtable load chain |
 | `rel/rel_97ce0.cpp` | `fn_1_97CE0` | 116 | 17.2 | vector erase: the tail copy is a countdown `mtctr`/`bdnz` loop in retail (element count from the signed (end-pos)>>3); GC/2.7 schedules the pointer walk differently (0x70 vs 0x74 bytes) |
+| `rel/rel_13b864.cpp` | `fn_1_13B864` | 124 | 93.5 | vtable dispatch loop over the object array: two words differ in the vtable slot load and the argument setup |
+| `rel/rel_275be4.cpp` | `fn_1_275BE4` | 252 | 3.2 | ordered-map 64-bit key lookup: same tree walk, upper-bound keep and the two output flags; GC/2.7 keeps the key in different registers and emits a shorter frame (0xC4 vs 0xFC) |
+| `rel/rel_1cdec8.cpp` | `fn_1_1CDEC8` | 252 | 11.1 | destructor: same two refcounted releases, virtual slot 0x4C and named-member clear; GC/2.7 expands the two inlined releases differently (0x124 vs 0xFC) |
