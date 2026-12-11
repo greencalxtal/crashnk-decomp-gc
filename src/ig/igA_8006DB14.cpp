@@ -20,7 +20,6 @@ struct Cur {
     igU32 start10;   // 0x10
     igU32 end14;     // 0x14
     igU32 num18;     // 0x18
-    igU8 _1C[4];
     void* buf1C;     // 0x1C (has count at +8)
     igU8 _20[4];
     void* buf24;     // 0x24
