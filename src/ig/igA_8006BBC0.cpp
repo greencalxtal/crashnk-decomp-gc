@@ -41,13 +41,6 @@ struct Segment {
     igU8 field20;   // +20
 };
 
-struct MapOwner {
-    void* _0;
-    void* head;
-    void* _8;
-    void* pool; // +C
-};
-
 extern "C" void fn_8006BDC0(Segment* self);
 
 extern "C" Segment* fn_8006BBC0(Segment* self, Segment* parent, void* map, igU32 size) {
@@ -74,7 +67,10 @@ extern "C" Segment* fn_8006BC20(Segment* self, igS16 flags) {
 }
 
 extern "C" void fn_8006BDC0(Segment* self) {
-    void* pool = ((MapOwner*)self->map)->pool;
+    // The map's owner object keeps its allocator at +0xC (two dereferences:
+    // the map's first word is the owner, not a field of the map).
+    void* owner = *(void**)self->map;
+    void* pool = *(void**)((char*)owner + 0xC);
     igU32 base = (igU32)((igObjectVt*)pool)->v0x0B4((void*)self->size);
     self->base = base;
     igU32 end = self->base + self->size;
@@ -99,7 +95,8 @@ extern "C" char* fn_8006BC70(Segment* pool, igU32 size, Segment** out1, void** o
             igU32 segSize = pool->size;
             if (segSize < need)
                 segSize = need;
-            Segment* obj = (Segment*)fn_8006C0E8(0x24, ((MapOwner*)pool->map)->pool);
+            void* owner = *(void**)pool->map;
+            Segment* obj = (Segment*)fn_8006C0E8(0x24, *(void**)((char*)owner + 0xC));
             if (obj != 0)
                 obj = fn_8006BBC0(obj, seg, pool->map, segSize);
             seg->next = obj;
