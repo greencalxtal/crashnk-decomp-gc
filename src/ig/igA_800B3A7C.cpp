@@ -19,9 +19,10 @@ struct VObj {
 };
 
 struct Ref {
-    u8 _00[4];
+    void** vtable;   // +0
     s32 count;       // +4
-    u8 _08[0x30 - 8];
+    void* p8;        // +8
+    u8 _0C[0x30 - 0xC];
     s32 f30;         // +0x30
 };
 
@@ -202,4 +203,73 @@ extern "C" void fn_800B3D08(Self* arg0, s32 arg1, s32 arg2, s32 arg3) {
 block_29:
     fn_800B903C(arg0);
     fn_800B45CC(arg0);
+}
+
+// Batched draw of arg2 vertices of the primitive kind arg1: prepares the
+// vertex buffer, then sends each primitive with the per-kind renderer mode.
+extern "C" void fn_800B3F70(Self* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+    Ref* ref;
+    f32 temp_f1;
+    s32* var_r31;
+    s32 temp_r0;
+    s32 temp_r4;
+    s32 var_r25;
+    s32 var_r26;
+    s32 var_r30;
+
+    ref = arg0->ref42C;
+    var_r30 = arg3;
+    if (*(s32*) ((char*) ref->p8 + 4) != 0) {
+        ((void (*)(Ref*)) ref->vtable[0x58 / 4])(ref);
+    }
+    if (arg0->f518 != 0) {
+        fn_800E3DC0(arg0);
+    }
+    if (arg0->ref42C->f30 != 0) {
+        fn_800EA2E4(arg0->ref42C);
+    }
+    var_r31 = (s32*) ((char*) arg0->ref434->p8 + arg4 * 4);
+    fn_800B461C(arg0, 0, (f32*) ((char*) arg0->ref434->p8), 0.0f);
+    if (fn_800B8DA0(arg0, arg2, (s32) var_r31, 0, 0) != 0) {
+        switch (arg1) {
+        case 0:
+            var_r26 = 0;
+            while (var_r26 < arg2) {
+                fn_800B4F90(arg0, *var_r31, var_r30, 0xB0);
+                temp_r0 = *var_r31;
+                var_r26 += 1;
+                var_r31 += 1;
+                var_r30 += temp_r0;
+            }
+            break;
+        case 2:
+            var_r25 = 0;
+            while (var_r25 < arg2) {
+                temp_r4 = *var_r31;
+                temp_f1 = lbl_8023A278[3];
+                lbl_8023A278[3] = temp_f1 + (f32) (temp_r4 - 2);
+                fn_800B4F90(arg0, temp_r4, var_r30, 0xA0);
+                temp_r0 = *var_r31;
+                var_r25 += 1;
+                var_r31 += 1;
+                var_r30 += temp_r0;
+            }
+            break;
+        case 1:
+            var_r25 = 0;
+            while (var_r25 < arg2) {
+                temp_r4 = *var_r31;
+                temp_f1 = lbl_8023A278[3];
+                lbl_8023A278[3] = temp_f1 + (f32) (temp_r4 - 2);
+                fn_800B4F90(arg0, temp_r4, var_r30, 0x98);
+                temp_r0 = *var_r31;
+                var_r25 += 1;
+                var_r31 += 1;
+                var_r30 += temp_r0;
+            }
+            break;
+        }
+        fn_800B903C(arg0);
+        fn_800B45CC(arg0);
+    }
 }
