@@ -3481,7 +3481,10 @@ rel/twins/t_0771d0.cpp:
 	.bss        start:0x0001B990 end:0x0001B9B0
 
 auto/tu_077200.cpp:
-	.text       start:0x00077200 end:0x0007730C
+	.text       start:0x00077200 end:0x00077260
+
+rel/equiv_077260.cpp:
+	.text       start:0x00077260 end:0x0007730C
 
 rel/twins/t_07730c.cpp:
 	.text       start:0x0007730C end:0x00077374
@@ -3731,7 +3734,10 @@ rel/twins/t_07ae0c.cpp:
 	.text       start:0x0007AE0C end:0x0007AE54
 
 auto/tu_07ae54.cpp:
-	.text       start:0x0007AE54 end:0x0007AF5C
+	.text       start:0x0007AE54 end:0x0007AEB0
+
+rel/equiv_07aeb0.cpp:
+	.text       start:0x0007AEB0 end:0x0007AF5C
 
 rel/twins/t_07af5c.cpp:
 	.text       start:0x0007AF5C end:0x0007AFC4
@@ -4130,7 +4136,16 @@ rel/twins/t_086c14.cpp:
 	.text       start:0x00086C14 end:0x00086C20
 
 auto/tu_086c20.cpp:
-	.text       start:0x00086C20 end:0x00087710
+	.text       start:0x00086C20 end:0x00086FA0
+
+rel/equiv_086fa0.cpp:
+	.text       start:0x00086FA0 end:0x00087028
+
+rel/equiv_087028.cpp:
+	.text       start:0x00087028 end:0x000870B0
+
+auto/tu_0870b0.cpp:
+	.text       start:0x000870B0 end:0x00087710
 
 rel/rel_87710.cpp:
 	.text       start:0x00087710 end:0x00087758
@@ -18060,7 +18075,7 @@ rel/equiv_2407d4.cpp:
 	.text       start:0x002407D4 end:0x00240854
 	.ctors      start:0x000006CC end:0x000006D0
 
-auto/tu_240854.cpp:
+rel/equiv_240854.cpp:
 	.text       start:0x00240854 end:0x00240904
 
 rel/rel_240904.cpp:
@@ -18252,7 +18267,7 @@ rel/equiv_243abc.cpp:
 	.text       start:0x00243ABC end:0x00243B3C
 	.ctors      start:0x000006EC end:0x000006F0
 
-auto/tu_243b3c.cpp:
+rel/equiv_243b3c.cpp:
 	.text       start:0x00243B3C end:0x00243BEC
 
 rel/twins/t_243bec.cpp:
@@ -19908,7 +19923,7 @@ rel/rel_27608c.cpp:
 rel/rel_2760f4.cpp:
 	.text       start:0x002760F4 end:0x00276108
 
-auto/tu_276108.cpp:
+rel/equiv_276108.cpp:
 	.text       start:0x00276108 end:0x002761B8
 
 rel/rel_2761b8.cpp:
@@ -19929,7 +19944,7 @@ rel/twins/t_276554.cpp:
 rel/rel_2765bc.cpp:
 	.text       start:0x002765BC end:0x002765D0
 
-auto/tu_2765d0.cpp:
+rel/equiv_2765d0.cpp:
 	.text       start:0x002765D0 end:0x00276680
 
 rel/twins/t_276680.cpp:
