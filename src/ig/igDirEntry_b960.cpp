@@ -2,7 +2,7 @@
 #include "ig/ig_object.h"
 
 extern "C" void* memset(void*, igS32, igU32);
-extern "C" void fn_80028604();
+extern "C" void fn_80028604(void* self, igObject* value);
 extern "C" void fn_8002878C(void*, igS32, void**);
 
 extern "C" void fn_8005B960(void* self) {
@@ -26,7 +26,7 @@ extern "C" void fn_8005B9F8(void* self, igObject* value) {
         data[count] = value;
         return;
     }
-    fn_80028604();
+    fn_80028604(self, value);
 }
 
 extern "C" void fn_8005BA54(void* unused, void* self) {
