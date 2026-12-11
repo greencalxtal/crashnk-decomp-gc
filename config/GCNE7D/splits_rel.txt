@@ -5539,8 +5539,11 @@ auto/tu_0bed94.cpp:
 rel/equiv_0bfdd8.cpp:
 	.text       start:0x000BFDD8 end:0x000BFE84
 
-auto/tu_0bfe84.cpp:
-	.text       start:0x000BFE84 end:0x000C0768
+rel/rel_bfe84.cpp:
+	.text       start:0x000BFE84 end:0x000C009C
+
+auto/tu_c009c.cpp:
+	.text       start:0x000C009C end:0x000C0768
 
 rel/rel_c0768.cpp:
 	.text       start:0x000C0768 end:0x000C0770
