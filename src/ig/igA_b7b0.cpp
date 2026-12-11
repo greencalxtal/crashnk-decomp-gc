@@ -13,8 +13,8 @@ igS32 fn_800566BC(void* self, const char* name, igS32 n);
 void* fn_80056674(void* self, igS32 index);
 void* fn_80056688(void* self, const char* name);
 void fn_80069550(void* self, const char* name);
-void fn_8004E1C0();
-void* fn_8005DC80();
+void* fn_8004E1C0();
+void* fn_8005DC80(void* pool);
 void fn_80054B30(void* self, const char* a, const char* b, void* c, igS32 n);
 void fn_8005D548(void* self, igS32 a);
 void fn_800565F4(void* self, igS32 index, void* value);
@@ -48,8 +48,7 @@ extern "C" void fn_8005B7B0() {
         }
         off += 4;
     }
-    fn_8004E1C0();
-    void* handler = fn_8005DC80();
+    void* handler = fn_8005DC80(fn_8004E1C0());
     fn_80054B30(handler, lbl_801FA8F8 + 0xB8, lbl_8023382C, self, 0x18);
     *(void**)((char*)handler + 0x38) = lbl_802337FC;
     fn_8005D548(handler, 0);

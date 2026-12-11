@@ -69,13 +69,13 @@ void* fn_1_344(void* self, VObj* alloc);
 void fn_1_760(void* mgr, void* a, void* b);
 void fn_1_0();
 
-void fn_8004E1C0();
-void* fn_8005DC80();
+void* fn_8004E1C0();
+void* fn_8005DC80(void* pool);
 void* fn_80046988(u32 size);
 void* fn_8004679C(void* p);
 void* fn_800468DC(void* table, void* key);
 void fn_80054CEC(void* obj, void** value);
-void fn_80056D64(void* p);
+void fn_80056D64(void* meta, void* object);
 void fn_800590E4(void* p);
 void fn_8006BD54(void* p);
 void fn_1_3DB0();
@@ -137,8 +137,7 @@ int fn_1_8(void* a, void* b) {
 }
 
 void fn_1_208() {
-    fn_8004E1C0();
-    void* obj = fn_8005DC80();
+    void* obj = fn_8005DC80(fn_8004E1C0());
     void* value;
     if (&lbl_1_data_548 != 0) {
         if (lbl_802333A8 == 0) {
@@ -165,7 +164,7 @@ void fn_1_208() {
     }
     ((u8*)obj)[0x25] = 1;
     ((u8*)obj)[0x26] = 0;
-    fn_80056D64(lbl_80233368);
+    fn_80056D64(lbl_80233368, obj);
     if (obj != 0) {
         u32* ref = (u32*)((u8*)obj + 4);
         u32 n = *ref - 1;
