@@ -2419,7 +2419,13 @@ rel/rel_48a94.cpp:
 	.text       start:0x00048A94 end:0x00048B60
 
 auto/tu_048b60.cpp:
-	.text       start:0x00048B60 end:0x00049818
+	.text       start:0x00048B60 end:0x00048BC4
+
+rel/equiv_48bc4.cpp:
+	.text       start:0x00048BC4 end:0x0004918C
+
+auto/tu_04918c.cpp:
+	.text       start:0x0004918C end:0x00049818
 
 rel/twins/t_049818.cpp:
 	.text       start:0x00049818 end:0x00049848
