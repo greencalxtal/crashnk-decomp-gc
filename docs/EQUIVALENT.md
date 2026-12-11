@@ -1073,3 +1073,11 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A70D8.cpp` | `fn_800A7A00` | 356 | 33.6 | off-axis perspective: the same tan/atan calls with arguments traced in the asm and the fn_800A791C call; mwcc orders the branch temporaries differently |
 | `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 6.5 | basis matrix from p-q and s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus translation row; the shared basis helper stays one out-of-line function instead of retail's inlined copies |
 | `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 7.0 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper not inlined |
+| `ig/igA_800B0918.cpp` | `fn_800B0918` | 444 | 80.41 | ref-counted container copy: same count/resize, per-element `fn_80055FB0` and the addRef-before-release element assignment; register allocation differs (the unit's two hash lookups are 100.0) |
+| `ig/igA_800B33D4.cpp` | `fn_800B33D4` | 296 | 83.55 | id-pool allocate: same entries growth, 4-id free-list refill and `fn_800DF1D8` pop; register allocation differs |
+| `ig/igA_800B33D4.cpp` | `fn_800B34FC` | 444 | 89.18 | id-pool free: same membership scan, per-element vtable 0xE4 call with the ref releases, entry release and free-list push; register allocation differs |
+| `ig/igA_800B0158.cpp` | `fn_800B0158` | 1388 | 76.04 | callback-table growth: same manager check, per-table resize and 8 single-slot plus 3 squared-range callback fills; register allocation and loop rotation differ |
+| `ig/igA_800B3740.cpp` | `fn_800B3740` | 488 | 79.48 | pool-entry walk: same membership test, 0x1C-byte element copy, vtable 0xE0 call, +0x30 check, flag store, `fn_800B461C` submission and accumulator update; register allocation differs |
+| `ig/igA_800A8D18.cpp` | `fn_800A8D18` | 132 | 68.12 | 3x3 rotate: same three dot products per vector; fmadd order and register allocation differ |
+| `ig/igA_800A8D18.cpp` | `fn_800A8D9C` | 308 | 44.88 | point transform with w divide: same full-matrix products, 1.0 compare, epsilon clamp and reciprocal scale; fmadd chain order differs |
+| `ig/igA_800A8D18.cpp` | `fn_800A8ED0` | 208 | 74.04 | frustum extraction: same near/far factors from m[10]/m[14], zero guards and left/right, bottom/top scales from m[0]; schedule differs |
