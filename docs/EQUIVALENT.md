@@ -1512,3 +1512,7 @@ retail hashes green.
 | `rel/rel_238660.cpp` | `fn_1_238788` | 296 | 53.3 | buffered reader: mirror of the writer with the vtable +0x10 refill; same register-colouring difference |
 | `rel/rel_278378.cpp` | `fn_1_278378` | 32 | 22.5 | range object init: same five stores (two clears, the byte, the self+4 pointer); GC/2.7 orders the address computation differently, everything else identical |
 | `rel/rel_1795ac.cpp` | `fn_1_1795AC` | 132 | 90.1 | holder constructor: same vtable +0x1C allocation of 0x18, fn_1_17927C wrap and fn_1_17946C init; GC/2.7 colours the manager and the object in swapped registers |
+| `rel/rel_247bc.cpp` | `fn_1_247BC` | 64 | 99.4 | vtable +0x3C float into +0x9C: same call and store, one word differs in the argument copy |
+| `rel/rel_247bc.cpp` | `fn_1_247FC` | 40 | 100.0 | unsigned `>=` as a byte: every word matches; the unit is equivalent because of its sibling |
+| `rel/rel_4e498.cpp` | `fn_1_4E498` | 52 | 68.8 | forwarder to fn_1_4E4CC with the argument's +4 word: same call and arguments, GC/2.7 colours the saved self differently |
+| `rel/rel_59cfc.cpp` | `fn_1_59CFC` | 92 | 40.6 | id-to-string switch over lbl_1_data_B318: same targets, GC/2.7 emits the compare tree in another order |
