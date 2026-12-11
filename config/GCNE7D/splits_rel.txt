@@ -4294,7 +4294,13 @@ rel/rel_8af68.cpp:
 	.text       start:0x0008AF68 end:0x0008AFA0
 
 auto/tu_08afa0.cpp:
-	.text       start:0x0008AFA0 end:0x0008DF14
+	.text       start:0x0008AFA0 end:0x0008BC78
+
+rel/equiv_8bc78.cpp:
+	.text       start:0x0008BC78 end:0x0008C68C
+
+auto/tu_08c68c.cpp:
+	.text       start:0x0008C68C end:0x0008DF14
 
 rel/twins/t_08df14.cpp:
 	.text       start:0x0008DF14 end:0x0008DF38
