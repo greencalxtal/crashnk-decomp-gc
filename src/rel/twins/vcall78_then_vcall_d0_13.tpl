@@ -1,11 +1,11 @@
 //@ reference: fn_1_165FF0
 // calls virtual slot 0x78 of the object, then slot 0xD0 with 0x13, and
 // returns 0 (4 identical copies).
-struct TwinBase165ff0 {
+struct ${name}_Base {
     void* f0;                   // 0x00, the vptr follows it
 };
 
-struct TwinVcall78D0 : TwinBase165ff0 {
+struct ${name}_Obj : ${name}_Base {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
@@ -23,7 +23,7 @@ struct TwinVcall78D0 : TwinBase165ff0 {
     virtual void fD0(int);      // vtable 0xD0
 };
 
-extern "C" int ${name}(TwinVcall78D0* self) {
+extern "C" int ${name}(${name}_Obj* self) {
     self->f78();
     self->fD0(0x13);
     return 0;
