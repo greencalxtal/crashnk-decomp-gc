@@ -72,6 +72,7 @@ WEIGHTS = {
     "disp_missing": 1,
     "disp_shift": 5,
     "result_ptr": 8,
+    "param_unused": 6,
     "disp_extra": 1,
     "field_gap": 2,
 }
@@ -992,6 +993,18 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
 
     for kind, msg in arg_reg_diffs(retail, mine):
         add(kind, msg)
+
+    # A parameter retail reads that ours never touches (nor keeps intact for
+    # a call): our signature lacks it, and an argument the callers pass in
+    # r5 is read from r4 instead (or not at all).
+    rparams = call_arg_states(retail)[1]
+    msites, mparams = call_arg_states(mine)
+    mused = set(mparams)
+    for _, st in msites:
+        mused |= {r for r, v in st.items() if v == "in"}
+        break
+    for r in sorted(rparams - mused):
+        add("param_unused", f"retail reads parameter r{r}, ours never uses it")
 
     # Retail stores through the incoming r3 (a hidden result slot, or the
     # object), ours never does: typically a small struct returned by value
