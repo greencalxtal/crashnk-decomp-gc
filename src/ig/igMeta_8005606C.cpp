@@ -35,7 +35,7 @@ static inline void releaseString(char* p) {
 
 extern "C" void* fn_8005606C(void* object) {
     fn_800589A4();
-    FIELD(object, void*, 0x00) = lbl_801FA1D8;
+    FIELD(object, void*, 0x00) = &lbl_801FA1D8;
     FIELD(object, igU32, 0x1C) = 0;
     FIELD(object, igU32, 0x28) = 0;
     FIELD(object, igU32, 0x30) = 0;
