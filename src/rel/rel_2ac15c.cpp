@@ -20,7 +20,7 @@ extern float lbl_1_rodata_1C1F8;
 extern float lbl_1_rodata_1C188;
 extern "C" double floor(double);
 extern "C" double ceil(double);
-extern "C" float fabs(float);
+static inline float fabs(float x) { return __fabsf(x); }
 extern "C" void fn_1_2AAA98(u32, void*, void*);
 
 extern "C" void fn_1_2AC15C(Obj_2ac15c* self, void* arg, float delta) {

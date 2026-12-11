@@ -1,0 +1,81 @@
+//@ group: fn_1_25057C
+//@ reference: fn_1_25057C
+// 268 B, 2 copies. Ordered-tree lookup returning a (node, byte) pair: walks
+// the tree at tree+4 keeping the last node visited when the key was not less
+// (the maximum node <= key) and its parent. If that node is null the pair is
+// (null, ${s2}); if its key is below the searched key it is also (node,
+// ${s2}); otherwise ${s3}(tree, parent) is called and its result stored with
+// ${s1}. Every branch and store traced from the asm.
+#include "rel/twins.h"
+
+struct Eq25057CNode {
+    Eq25057CNode* f0;   // 0x00 left
+    Eq25057CNode* f4;   // 0x04 right
+    u8 pad8[4];
+    u32 fC;             // 0x0C key0
+    u32 f10;            // 0x10 key1
+};
+
+struct Eq25057CTree {
+    u32 f0;             // 0x00
+    Eq25057CNode* f4;   // 0x04 root
+};
+
+struct Eq25057CKey {
+    u32 f0;             // 0x00
+    u32 f4;             // 0x04
+};
+
+struct Eq25057COut {
+    void* f0;           // 0x00
+    u8 f4;              // 0x04
+};
+
+extern "C" {
+extern u8 ${s1};
+extern u8 ${s2};
+extern void* ${s3}(void* tree, void* parent);
+}
+
+extern "C" void ${name}(Eq25057COut* out, Eq25057CTree* tree, Eq25057CKey* key) {
+    u32 k0 = key->f0;
+    u32 k1 = key->f4;
+    Eq25057CNode* cur = tree->f4;
+    Eq25057CNode* y = 0;
+    Eq25057CNode* parent = (Eq25057CNode*)((char*)tree + 4);
+    while (cur != 0) {
+        parent = cur;
+        if (k0 < cur->fC || (k0 == cur->fC && k1 < cur->f10)) {
+            cur = cur->f0;
+        } else {
+            y = cur;
+            cur = cur->f4;
+        }
+    }
+    u8 less;
+    if (y == 0) {
+        goto store_y;
+    }
+    less = 0;
+    if (y->fC < k0) {
+        goto test;
+    }
+    if (y->fC != k0) {
+        goto call;
+    }
+    if (y->f10 >= k1) {
+        goto call;
+    }
+    less = 1;
+test:
+    if (less == 0) {
+        goto store_y;
+    }
+call:
+    out->f0 = ${s3}(tree, parent);
+    out->f4 = ${s1};
+    return;
+store_y:
+    out->f0 = y;
+    out->f4 = ${s2};
+}
