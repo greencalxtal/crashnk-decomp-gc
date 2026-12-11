@@ -948,3 +948,44 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_e1090.cpp` | `fn_1_E1090`, `fn_1_E110C`, `fn_1_E1180` | 312 | n/a | stream transform submit (two vector submits and flush), 4-float copy and mode-2 send returning stream+0x1C; no fuzzy score measured, the unit is small and the calls/offsets are verified |
 | `rel/rel_e1c14.cpp` | `fn_1_E1C14` | 428 | n/a | 32-bit stream read submitted as fn_1_25B08(fn_1_258D0(*lbl_1_bss_84C0), value); the byte-chunk read loop is transcribed instruction for instruction |
 | `rel/rel_e260c.cpp` | `fn_1_E260C` | 452 | n/a | 5-bit stream read plus one flag bit dispatching to fn_1_A1BD8/fn_1_A1D34(*lbl_1_bss_237EC, value); the read loops are transcribed instruction for instruction |
+| `ig/igA_8009E934.cpp` | `fn_8009E934` | 216 | 90.4 | factory: same 0x4C allocation, igObject constructor, the two vtable stores, the +0x390 slot read and the ref release at +8; mwcc schedules the destroy chain and keeps the result in a different register |
+| `ig/igA_8009A654.cpp` | `fn_8009A654` | 284 | 52.8 | table setup: same fn_80056B18/fn_800566BC(4)/fn_80056674/fn_800A9634(identity)/fn_80066930(-1)/fn_80056738 calls with the traced arguments and lbl_80203C50 offsets (+0x14, +0x54/+0x64/+0x74); register allocation differs |
+| `ig/igA_8009BCEC.cpp` | `fn_8009BCEC` | 144 | 57.4 | table setup: same fn_80056B18/fn_800566BC(2)/fn_80056674(+1)/callback store at +0x30/fn_80056738 calls with lbl_802042C0 offsets (+0x18, +0x30/+0x38/+0x40); register allocation differs |
+| `ig/igA_8009BCEC.cpp` | `fn_8009BDBC` | 36 | 88.9 | stores the 16-bit value at +0x4C then forwards it; one word differs |
+| `ig/igA_8009BCEC.cpp` | `fn_8009BDE0` | 60 | 93.0 | sign-extends the +0x4C halfword into the fn_80086E74 argument after fn_80086E7C; one word differs |
+| `ig/igA_8009BCEC.cpp` | `fn_8009BE1C` | 116 | 78.4 | identity matrix then vtable 0x330(obj, halfword+0xA, m) and 0x74(self, m); register allocation differs |
+| `ig/igA_8009C84C.cpp` | `fn_8009C84C` | 232 | 97.6 | factory: same 0x9C allocation, igObject constructor, three vtable stores, the ref at +0x18, two identity matrices at +0x1C/+0x5C and the +0x390 slot read; two words differ |
+| `ig/igA_8009CACC.cpp` | `fn_8009CACC` | 304 | 93.1 | table setup: same seven fn_800566BC entries, lazy fn_800575B0 object, element flag stores (0x26/0x2C/0x34/0x38) and fn_80045A94(-1); register allocation differs |
+| `ig/igA_8009D888.cpp` | `fn_8009D888` | 448 | 60.3 | ref-counted lookup: same fn_8005A8B4, fn_80055FB0, fn_8005A5AC class test, vtable 0x58/0x5C dispatch, addRef and two releases; mwcc copies and releases the igRef temporaries in a different order |
+| `ig/igA_8009F9BC.cpp` | `fn_8009F9E0` | 184 | 84.8 | four-slot loop: same fn_8009FDF4(0) create, vtable 0x78(index)/0x84(arg), fn_8005B9F8(self+8, obj) and release; register allocation differs |
+| `ig/igA_8009F9BC.cpp` | `fn_8009FA98` | 260 | 80.6 | pad read: same fn_80174784, PADClamp and per-controller vtable 0x8C(arg, &pad[index]) with index from 0x74 when the count is not 4; loop shape differs |
+| `ig/igA_800A0064.cpp` | `fn_800A0064` | 340 | 94.6 | table setup: same ten fn_800566BC entries, element type stores, lazy fn_800575B0 object, fn_80072D28(0xFFFF), four fn_800710F8(0) calls and fn_80056738; register allocation differs |
+| `ig/igA_800A0A58.cpp` | `fn_800A0A58` | 320 | 91.2 | table setup: same fn_800566BC(0xA), fn_80045A94(0x280/0x1C0/-1), lazy object, fn_8001F2FC(1), fn_80069550(0), fn_80056738 and the +0x40 callback store; register allocation differs |
+| `ig/igA_800A1050.cpp` | `fn_800A1050` | 228 | 88.0 | table setup: same fn_800566BC(1), lazy object at element +0x38, flag store at +0x34, fn_80056738 and the +0x3C callback; register allocation differs |
+| `ig/igA_800AA654.cpp` | `fn_800AA654` | 84 | 72.9 | interval test then fn_800A156C + fn_800B1144(out, m, 8); the float compare and stack slot order differ |
+| `ig/igA_800AA654.cpp` | `fn_800AA6A8` | 104 | 54.2 | v = src+8..10 + src->14 * dst+8..10 then fn_800AA618(dst, v); three fmadds in a different order |
+| `ig/igA_800AA654.cpp` | `fn_800AA710` | 116 | 53.5 | v = src+8..10 + src->20 * src->14/18/1C then fn_800AA618(src, v) and fn_800AA618(dst, v); three fmadds in a different order |
+| `ig/igA_800A9494.cpp` | `fn_800A9494` | 116 | 99.7 | count forwarder: same (self->14 >> 2) & 0x3FFF, lazy fn_8003A334 and vtable 0xC4(global, a, b*count); one word differs |
+| `ig/igA_800A9494.cpp` | `fn_800A9538` | 244 | 76.3 | sixteen-float sprintf into lbl_80207758 then manager interning via fn_80046988/fn_8004679C/fn_800468DC; variadic argument shuffling differs |
+| `ig/igA_800ABCBC.cpp` | `fn_800ABCBC` | 212 | 34.7 | table setup: same fn_80056B18/fn_800566BC(3)/fn_80056674/fn_800ADC60 vectors {x,x,x} and {x,y,x}/fn_80056738 calls; register allocation and float constant reuse differ |
+| `ig/igA_800AD200.cpp` | `fn_800AD200` | 44 | 43.6 | 2D lerp: same a + t*(b-a) fmadds for both components |
+| `ig/igA_800AD200.cpp` | `fn_800AD22C` | 64 | 65.1 | float static initializer for lbl_80239ACC ({a,a,b,a,a,b}); store order differs |
+| `ig/igA_800AD200.cpp` | `fn_800AD26C` | 116 | 99.7 | count forwarder, same as fn_800A9494; one word differs |
+| `ig/igA_800AD200.cpp` | `fn_800AD310` | 156 | 75.0 | two-float sprintf into lbl_80207BF0 then manager interning; variadic argument shuffling differs |
+| `ig/igA_800AEDCC.cpp` | `fn_800AEDCC` | 116 | 99.7 | count forwarder, same as fn_800A9494; one word differs |
+| `ig/igA_800AEDCC.cpp` | `fn_800AEE70` | 164 | 71.3 | four-float sprintf into lbl_80207F68 then manager interning; variadic argument shuffling differs |
+| `ig/igA_800B0BFC.cpp` | `fn_800B0BFC` | 96 | 68.8 | hash insert: same index (a*(a+2)-b or a+b*b), count checks and table store against lbl_80239D14 |
+| `ig/igA_800B0BFC.cpp` | `fn_800B0C5C` | 96 | 68.8 | same hash insert against lbl_80239D18 |
+| `ig/igA_800B0BFC.cpp` | `fn_800B0CBC` | 96 | 68.8 | same hash insert against lbl_80239D1C |
+| `ig/igA_800AF294.cpp` | `fn_800AF294` | 256 | 36.2 | byte-order read through a six-way mode switch (jump table); same byte assembly per mode, mwcc builds the switch differently |
+| `ig/igA_800AF294.cpp` | `fn_800AF394` | 224 | 78.1 | byte-order write through a six-way mode switch; same byte order per mode |
+| `ig/igA_800AF294.cpp` | `fn_800AF4A4` | 168 | 72.0 | four-byte sprintf into lbl_802080B0 then manager interning via fn_80046988/fn_8004679C/fn_800468DC; register allocation differs |
+| `ig/igA_800AF860.cpp` | `fn_800AF860` | 264 | 68.3 | weighted skinning: out = sum_j w_j * (pos * M_j + t_j) with the w > threshold skip; same three rows and stride, mwcc schedules the fmadd chains differently |
+| `ig/igA_800AFC58.cpp` | `fn_800AFC58` | 176 | 68.8 | skinning accumulator: out = src_i + sum_j w_j * M_j[i]; same 0xC stride and stores |
+| `ig/igA_800AFC58.cpp` | `fn_800AFD08` | 328 | 11.8 | unrolled-by-two skinning accumulator; retail uses paired singles (psq_l/ps_madds0) for the two-vertex block and a scalar tail, the equivalent C is scalar |
+| `ig/igA_800B009C.cpp` | `fn_800B009C` | 188 | 38.9 | fills twelve global slots from the creator calls after each fn_8004E1C0; same calls and stores, mwcc schedules the pairs differently |
+| `ig/igA_800B070C.cpp` | `fn_800B070C` | 524 | 15.8 | releases the twelve refs at lbl_80239C18+0xFC..0x128; retail unrolls each release with its own vtable load, the equivalent loops |
+| `ig/igA_800B36B8.cpp` | `fn_800B36B8` | 112 | 74.2 | id selection: same range check, linear scan of the ids array and the +0x448/+0x44C stores; register allocation differs |
+| `ig/igA_800B36B8.cpp` | `fn_800B3728` | 24 | 90.0 | clears the selected id and returns whether the flag byte is zero (retail cntlzw/srwi, mwcc compare); one word differs |
+| `ig/igA_800B3928.cpp` | `fn_800B3940` | 136 | 39.3 | registers five jump-table entries through fn_8002CE2C with the +0x28/+0x34/+0x38 offsets; register allocation differs |
+| `ig/igA_800B333C.cpp` | `fn_800B333C` | 144 | 79.3 | table destroy: same reverse vtable 0x2F4 loop, fn_8004B2E0 on the two arrays and fn_8004B32C on the table; register allocation differs |
