@@ -6623,7 +6623,7 @@ rel/rel_d7d44.cpp:
 rel/rel_d7de8.cpp:
 	.text       start:0x000D7DE8 end:0x000D7E7C
 
-auto/tu_0d7e7c.cpp:
+rel/rel_d7e7c.cpp:
 	.text       start:0x000D7E7C end:0x000D8150
 
 rel/rel_d8150.cpp:
