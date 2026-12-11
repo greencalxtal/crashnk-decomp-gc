@@ -6664,7 +6664,7 @@ rel/rel_e1e4c.cpp:
 rel/twins/t_0e1e88.cpp:
 	.text       start:0x000E1E88 end:0x000E1EF4
 
-auto/tu_0e1ef4.cpp:
+rel/rel_e1ef4.cpp:
 	.text       start:0x000E1EF4 end:0x000E24D8
 
 rel/twins/t_0e24d8.cpp:
