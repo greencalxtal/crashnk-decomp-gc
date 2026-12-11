@@ -66,6 +66,9 @@ def run(cmd, **kw):
 
 
 def main():
+    # A changed splits/config file regenerates build.ninja through the dtk
+    # split; the link inputs are only known after that.
+    run(["ninja", "build.ninja"])
     objs, vars_ = plf_inputs(REPO / "build.ninja")
     out = REPO / FAST
     out.mkdir(parents=True, exist_ok=True)
