@@ -347,3 +347,52 @@ Why:
   `docs/SUBSYSTEMS.md`), not a third-party library.
 - The hot REL rows (input, camera, HUD, VV rendering) are game code; they are
   covered by the equivalent units in `docs/EQUIVALENT.md`.
+
+## zlib 1.1.3: replace with zlib in the port
+
+The block `auto/tu_13f804` (REL `.text` 0x13F804..0x1448E8, 35 functions,
+0x50E4 bytes) is zlib 1.1.3, not game code: its state tables sit at `.data`
+0x1B398 and 0x1C7A0 and its error strings `"invalid distance code"` /
+`"invalid literal/length code"` at `.data` 0x1B460/0x1B47C. The two inflate
+jumptables at `.data` 0x1B434 and 0x1B494 point into `fn_1_141A78` (0xDC4,
+inflate) and `fn_1_1429A8` (0x93C, the fast code/length decoder).
+Do not decompile it: the port links the public zlib 1.1.3 (or a current zlib)
+instead. Functions, for the record:
+
+| function | address | size |
+|---|---|---|
+| `fn_1_13F804` | 0x13F804 | 0x2C |
+| `fn_1_13F830` | 0x13F830 | 0x330 |
+| `fn_1_13FB60` | 0x13FB60 | 0x258 |
+| `fn_1_13FDB8` | 0x13FDB8 | 0x184 |
+| `fn_1_13FF3C` | 0x13FF3C | 0x1BC |
+| `fn_1_1400F8` | 0x1400F8 | 0x410 |
+| `fn_1_140508` | 0x140508 | 0xDC |
+| `fn_1_1405E4` | 0x1405E4 | 0x27C |
+| `fn_1_140860` | 0x140860 | 0x68 |
+| `fn_1_1408C8` | 0x1408C8 | 0x338 |
+| `fn_1_140C00` | 0x140C00 | 0x43C |
+| `fn_1_14103C` | 0x14103C | 0x138 |
+| `fn_1_141174` | 0x141174 | 0x160 |
+| `fn_1_1412D4` | 0x1412D4 | 0x180 |
+| `fn_1_141454` | 0x141454 | 0xC8 |
+| `fn_1_14151C` | 0x14151C | 0x10 |
+| `fn_1_14152C` | 0x14152C | 0x2C |
+| `fn_1_141558` | 0x141558 | 0x18C |
+| `fn_1_1416E4` | 0x1416E4 | 0x13C |
+| `fn_1_141820` | 0x141820 | 0xC8 |
+| `fn_1_1418E8` | 0x1418E8 | 0x190 |
+| `fn_1_141A78` | 0x141A78 | 0xDC4 |
+| `fn_1_14283C` | 0x14283C | 0xF8 |
+| `fn_1_142934` | 0x142934 | 0x74 |
+| `fn_1_1429A8` | 0x1429A8 | 0x93C |
+| `fn_1_1432E4` | 0x1432E4 | 0x34 |
+| `fn_1_143318` | 0x143318 | 0x46C |
+| `fn_1_143784` | 0x143784 | 0x80 |
+| `fn_1_143804` | 0x143804 | 0x1DC |
+| `fn_1_1439E0` | 0x1439E0 | 0x5C0 |
+| `fn_1_143FA0` | 0x143FA0 | 0x4BC |
+| `fn_1_14445C` | 0x14445C | 0xF8 |
+| `fn_1_144554` | 0x144554 | 0x1DC |
+| `fn_1_144730` | 0x144730 | 0x30 |
+| `fn_1_144760` | 0x144760 | 0x188 |
