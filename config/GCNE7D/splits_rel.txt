@@ -2173,8 +2173,14 @@ rel/rel_3ba24.cpp:
 rel/twins/t_03bac8.cpp:
 	.text       start:0x0003BAC8 end:0x0003BAEC
 
-auto/tu_03baec.cpp:
-	.text       start:0x0003BAEC end:0x0003EBB0
+rel/equiv_3baec.cpp:
+	.text       start:0x0003BAEC end:0x0003D2A0
+
+rel/equiv_3d2a0.cpp:
+	.text       start:0x0003D2A0 end:0x0003E16C
+
+rel/equiv_3e16c.cpp:
+	.text       start:0x0003E16C end:0x0003EBB0
 
 rel/rel_3ebb0.cpp:
 	.text       start:0x0003EBB0 end:0x0003EBE4
@@ -2702,8 +2708,11 @@ rel/twins/t_053088.cpp:
 	.ctors      start:0x00000130 end:0x00000134
 	.bss        start:0x00013378 end:0x00013390
 
-auto/tu_0530b8.cpp:
-	.text       start:0x000530B8 end:0x00055648
+rel/equiv_530b8.cpp:
+	.text       start:0x000530B8 end:0x00053774
+
+auto/tu_053774.cpp:
+	.text       start:0x00053774 end:0x00055648
 
 rel/equiv_055648.cpp:
 	.text       start:0x00055648 end:0x000556F4
