@@ -5071,7 +5071,7 @@ rel/twins/t_0c28a8.cpp:
 	.ctors      start:0x00000380 end:0x00000384
 	.bss        start:0x0002F7D0 end:0x0002F7E8
 
-auto/tu_0c28d8.cpp:
+rel/rel_c28d8.cpp:
 	.text       start:0x000C28D8 end:0x000C2BB8
 
 rel/rel_c2bb8.cpp:
