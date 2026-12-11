@@ -8,13 +8,17 @@
 #include "ig/ig_vtable.h"
 
 extern "C" {
-igU8 lbl_80232898[];
-char lbl_801EFED8[];
+extern igU8 lbl_80232898[];
+extern char lbl_801EFED8[];
 igU64 lbl_801E63D8;
 igU32 lbl_801EEC38;
 int fn_80064468(const char* format, ...);
 void fn_800590E4(igObject* object);
+#ifdef PORT
+// <string.h> is part of the port prelude (size_t matches the host libc)
+#else
 void* memset(void*, int, unsigned long);
+#endif
 }
 
 // The system allocator singleton: slot 0x10 takes a size, slot 0x14 a size
