@@ -6428,6 +6428,8 @@ t_0160c4
 	destruct_free_vtable4 fn_1_160C4
 t_0163a0
 	empty fn_1_163A0
+t_0164f8
+	store_one_u8_14 fn_1_164F8
 t_01b810
 	destruct_free_vtable4 fn_1_1B810
 t_01bacc
@@ -6613,6 +6615,8 @@ t_02635c
 	return_zero fn_1_2635C
 t_026634
 	dtor fn_1_26634 s1=lbl_1_data_3418 s2=fn_80006E00
+t_02667c
+	singleton_release_2c fn_1_2667C s1=lbl_1_bss_967C s2=fn_1_2B22C
 t_026994
 	field_copy_8 fn_1_26994
 	field_copy_10 fn_1_269A0
@@ -6700,6 +6704,12 @@ t_02aa30
 	return_one fn_1_2AA30
 t_02aa38
 	float_sinit_pad148 fn_1_2AA38
+t_02affc
+	singleton_release_2c fn_1_2AFFC s1=lbl_1_bss_B1F0 s2=fn_1_37EA8
+	singleton_release_2c fn_1_2B06C s1=lbl_1_bss_9A2C s2=fn_1_302FC
+	singleton_release_2c fn_1_2B0DC s1=lbl_1_bss_36DB4 s2=fn_1_D7DE8
+	singleton_release_2c fn_1_2B14C s1=lbl_1_bss_36990 s2=fn_1_D53D8
+	singleton_release_2c fn_1_2B1BC s1=lbl_1_bss_22108 s2=fn_1_9ECE4
 t_02b494
 	field_copy_8 fn_1_2B494
 	field_copy_10 fn_1_2B4A0
@@ -6789,6 +6799,8 @@ t_036314
 	return_one fn_1_36314
 t_03631c
 	float_sinit_pad12 fn_1_3631C
+t_036b00
+	singleton_release_2c fn_1_36B00 s1=lbl_1_bss_60E68 s2=fn_1_230A30
 t_037df4
 	float_sinit fn_1_37DF4
 t_037f70
@@ -6811,6 +6823,14 @@ t_038abc
 	leaf_800bb6d8 fn_1_38ABC s1=lbl_1_bss_48F78 s2=fn_1_1699CC
 t_039218
 	forward_call fn_1_39218 s1=fn_1_1F6E88
+t_03940c
+	singleton_release_2c fn_1_3940C s1=lbl_1_bss_CBF0 s2=fn_1_3F488
+t_039530
+	singleton_release_2c fn_1_39530 s1=lbl_1_bss_D26C s2=fn_1_3FC08
+t_039638
+	singleton_release_2c fn_1_39638 s1=lbl_1_bss_BE8C s2=fn_1_3AD2C
+t_039848
+	singleton_release_2c fn_1_39848 s1=lbl_1_bss_12C5C s2=fn_1_4DAC4
 t_03a494
 	dtor_derived fn_1_3A494 s1=lbl_1_data_3F30 s2=lbl_1_data_3FB4 s3=fn_80006E00
 t_03a4f0
@@ -6820,6 +6840,8 @@ t_03a970
 	return_one fn_1_3A970
 t_03a978
 	float_sinit_pad12 fn_1_3A978
+t_03acbc
+	singleton_release_2c fn_1_3ACBC s1=lbl_1_bss_4F1B0 s2=fn_1_1C7130
 t_03ae28
 	empty fn_1_3AE28
 t_03af34
@@ -6946,6 +6968,9 @@ t_04cc78
 t_04d9cc
 	field_copy_10 fn_1_4D9CC
 	field_copy_8 fn_1_4D9D8
+t_04d9e4
+	singleton_release_2c fn_1_4D9E4 s1=lbl_1_bss_C50C s2=fn_1_3BA24
+	singleton_release_2c fn_1_4DA54 s1=lbl_1_bss_4AD4 s2=fn_1_13830
 t_04e088
 	field_copy_8 fn_1_4E088
 t_04e094
@@ -8366,6 +8391,8 @@ t_0e42a4
 	release_holder fn_1_E42A4 s1=fn_800590E4 s2=fn_80006E00
 	release_holder fn_1_E4318 s1=fn_800590E4 s2=fn_80006E00
 	release_holder fn_1_E438C s1=fn_800590E4 s2=fn_80006E00
+t_0e4a50
+	singleton_release_2c fn_1_E4A50 s1=lbl_1_bss_3B46C s2=fn_1_E9578
 t_0e6c20
 	base_dtor_then_free fn_1_E6C20 s1=lbl_1_data_13398 s2=fn_1_EEA84 s3=fn_80006E00
 t_0e6c80
