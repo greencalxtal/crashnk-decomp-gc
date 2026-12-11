@@ -812,3 +812,24 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AA9E8.cpp` | `fn_800AA9E8` | 144 | 55.5 | registers a global object with the tables at lbl_802078B8 and installs fn_800A669C at +0x34; same calls, GC/2.7 keeps the table base in a different register and saves three registers inline instead of _savegpr_29 |
 | `ig/igA_800AD118.cpp` | `fn_800AD118` | 184 | 42.1 | registers a global object with lbl_80207B10, sets a default vector via fn_800ADC60 and a float via fn_8003A1D4; same calls and arguments, register allocation and the vector store schedule differ |
 | `ig/igA_8009F874.cpp` | `fn_8009F8A8` | 72 | 88.7 | clears or sets the 16-bit id at +0x24 through fn_80174B30 when the mode argument is 0, passing whether the float differs from lbl_801E6F98; same calls and arguments, register choice differs (the other two accessors of the unit match) |
+| `rel/rel_25e74.cpp` | `fn_1_25E74` | 156 | 99.7 | same vtable +0x1C allocation and node stores; GC/2.7 sets the argument register two words differently |
+| `rel/rel_25e74.cpp` | `fn_1_25F10` | 96 | 99.6 | same vtable +0xC call and positive-argument delete; one register differs |
+| `rel/rel_8aaf8.cpp` | `fn_1_8AAF8` | 16 | 85.0 | same `cntlzw`/`srwi` zero test; GC/2.7 emits the compare form instead of the shifted mask |
+| `rel/rel_8aaf8.cpp` | `fn_1_8AB18` | 20 | 75.0 | same scaled index into the +0x10 array; GC/2.7 folds the add into the load addressing |
+| `rel/rel_1032d0.cpp` | `fn_1_1032D0` | 56 | 76.7 | same table[hi] dispatch with the low halfword argument; the unpack and load order differ |
+| `rel/rel_1032d0.cpp` | `fn_1_103308` | 64 | 85.2 | same guarded dispatch with the sign test; unpack and schedule differ |
+| `rel/rel_1389d4.cpp` | `fn_1_1389D4` | 92 | 99.6 | same field stores and two fill loops; one loop induction word differs |
+| `rel/rel_1389d4.cpp` | `fn_1_138A30` | 28 | 98.6 | same two pointer stores; GC/2.7 materialises the second address before the first store |
+| `rel/rel_2385c8.cpp` | `fn_1_2385C8` | 16 | 85.0 | same zero test on +8; GC/2.7 emits the compare form instead of the shifted mask |
+| `rel/rel_2385c8.cpp` | `fn_1_2385D8` | 136 | 95.6 | same vtable +0xC/+0x14 calls, error bit and clears; one saved register differs |
+| `rel/rel_138d64.cpp` | `fn_1_138D64` | 56 | 77.9 | same vtable +0x70 call with the stack result buffer; GC/2.7 keeps the vtable in an extra register |
+| `rel/rel_138d64.cpp` | `fn_1_138D9C` | 120 | 78.3 | same vtable +0x50/+0x58 chain and 64-bit 1000000 product; register allocation differs |
+| `rel/rel_ecd8.cpp` | `fn_1_ECD8` | 16 | 81.2 | same 0x1770-iteration delay loop; GC/2.7 emits `addic.`/`bne` where retail uses `mtctr`/`bdnz` |
+| `rel/rel_138ad4.cpp` | `fn_1_138AD4` | 28 | 98.6 | same two vtable stores; GC/2.7 materialises the second address before the first store |
+| `rel/rel_138b84.cpp` | `fn_1_138B84` | 28 | 98.6 | same two vtable stores; GC/2.7 materialises the second address before the first store |
+| `rel/rel_1d4668.cpp` | `fn_1_1D4668` | 48 | 52.5 | same arena arithmetic (align up, advance used, return old top); GC/2.7 emits `andc` for the mask where retail materialises `~align` with `nor`/`and`, and colours the pointers differently |
+| `rel/rel_7da04.cpp` | `fn_1_7DA04` | 52 | 66.3 | same ten-word clear, +0x6C copy and +0x74 byte clear; GC/2.7 emits the loop with a different induction and one extra word |
+| `rel/rel_84288.cpp` | `fn_1_84288` | 52 | 89.2 | same 1..6 bounds check and 7-wide byte lookup; GC/2.7 orders the index arithmetic differently |
+| `rel/rel_8468c.cpp` | `fn_1_8468C` | 64 | 83.8 | same guarded fn_1_84000 call and zero-byte test; the index arithmetic and compare form differ |
+| `rel/rel_76ae8.cpp` | `fn_1_76AE8` | 72 | 74.7 | same four-way descriptor choice from +0x54/+0x58 with the +4 default; GC/2.7 branches in a different order and reloads the global |
+| `rel/rel_116884.cpp` | `fn_1_116884` | 72 | 99.4 | same detach(-1) then vtable +0x2C call on the owned object; one register differs |
