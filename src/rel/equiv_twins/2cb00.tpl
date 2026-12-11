@@ -1,4 +1,5 @@
 //@ group: fn_1_2CB00
+//@ weapons: allow
 //@ reference: fn_1_2CB00
 // 23 copies, 172 B, no relocations at all: every copy is the same instruction
 // stream. Builds a 0x60-byte aligned stack frame, rounds four floats of the

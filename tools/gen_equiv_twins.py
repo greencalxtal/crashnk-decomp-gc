@@ -32,15 +32,6 @@ TPL = SRC / "equiv_twins"
 
 WEAPONS = (0x0B8F44, 0x0E3794)
 
-# group example function -> template file
-TEMPLATES = {
-    "fn_1_14D760": "14d760.tpl",
-    "fn_1_2CB00": "2cb00.tpl",
-    "fn_1_2407D4": "2407d4.tpl",
-    "fn_1_1888B0": "1888b0.tpl",
-    "fn_1_20E1D0": "20e1d0.tpl",
-}
-
 SYM = re.compile(
     r"(\.L_[0-9A-F]+|\b(?:fn|lbl|jumptable)_[\w$]+\b|\b_[A-Za-z][\w$]*\b|\b__[\w$]+\b)")
 LABEL = re.compile(r"^\.L_[0-9A-F]+:$")
@@ -63,6 +54,8 @@ class Copy:
         self.ctors = None
         self.skip = None
         self.group = None
+        self.tpl = None
+        self.tpl_text = None
 
     @property
     def end(self):
@@ -81,11 +74,15 @@ class Copy:
         return "?"
 
 
-def asm_path(fname):
-    """The asm file holding a function's retail block. After carving, the unit
-    that holds a function changes, so the function name is searched once in the
-    asm directory instead of trusting a stale report."""
+def asm_path(fname, unit=None):
+    """The asm file holding a function's retail block. The asm directory keeps
+    stale files of units that were carved away, so a unit name from the report
+    wins over the first file that mentions the function."""
     global _ASM_INDEX
+    if unit:
+        p = ASM / (re.sub(r"\.cpp$", "", unit) + ".s")
+        if p.exists():
+            return p
     if _ASM_INDEX is None:
         _ASM_INDEX = {}
         for p in ASM.rglob("*.s"):
@@ -104,10 +101,10 @@ def asm_path(fname):
 _ASM_INDEX = None
 
 
-def parse_function(fname):
+def parse_function(fname, unit=None):
     """(instructions with symbols normalised, raw symbol occurrence list,
     .ctors word address if the unit's .ctors names fname)."""
-    lines = asm_path(fname).read_text().splitlines()
+    lines = asm_path(fname, unit).read_text().splitlines()
     inside = False
     instrs, refs = [], []
     ctor = None
@@ -142,6 +139,21 @@ def pattern(refs):
     for r in refs:
         out.append(seen.setdefault(r, len(seen)))
     return tuple(out)
+
+
+def load_templates():
+    """group example -> [(template file, reference function)], from each
+    template's `//@ group:` and `//@ reference:` headers. A group may have
+    several templates when its copies split into different symbol equality
+    patterns (e.g. two vtables that are one in some copies)."""
+    out = {}
+    for p in sorted(TPL.glob("*.tpl")):
+        text = p.read_text()
+        g = re.search(r"^//@ group: (\S+)", text, re.M)
+        r = re.search(r"^//@ reference: (\S+)", text, re.M)
+        if g:
+            out.setdefault(g[1], []).append((p.name, r[1] if r else None))
+    return out
 
 
 def load_group(example):
@@ -195,40 +207,64 @@ def owned_ctors():
     return owned
 
 
-def collect(example, tpl_text):
+def collect(example, tpls):
+    """tpls: [(template name, template text, reference function name)]."""
     size, members = group_members(example)
-    ref = None
-    nslots = len({m[1] for m in re.finditer(r"\$\{(s\d+)\}", tpl_text)})
     copies = []
     for name, addr_s, unit in members:
         c = Copy(name, int(addr_s, 16), unit)
         c.size = size
         c.group = example
-        c.instrs, c.refs, c.ctors = parse_function(name)
+        # the manifest unit goes stale once a copy is carved; the split is
+        # the current owner of the address and has the fresh asm file.
+        c.instrs, c.refs, c.ctors = parse_function(name, current_owner(c.addr))
         c.refs = subst_refs(c.refs)
         c.distinct = list(dict.fromkeys(c.refs))
         copies.append(c)
-        if ref is None:
-            ref = c
+    by_name = {c.name: c for c in copies}
+    prepared = []
+    for tpl_name, tpl_text, ref_name in tpls:
+        nslots = len({m[1] for m in re.finditer(r"\$\{(s\d+)\}", tpl_text)})
+        prepared.append((tpl_name, tpl_text, by_name.get(ref_name), nslots))
     bad = []
     for c in copies:
-        if c.instrs != ref.instrs:
-            bad.append(f"{c.name}: instructions differ from {ref.name}")
-        if pattern(c.refs) != pattern(ref.refs):
-            bad.append(f"{c.name}: symbol equality pattern differs from {ref.name}")
-        if len(c.distinct) != nslots:
-            bad.append(f"{c.name}: {len(c.distinct)} symbols, template has {nslots}")
-        for i in range(min(len(c.distinct), len(ref.distinct))):
-            if c.kind(i) != ref.kind(i):
-                bad.append(f"{c.name}: symbol {i + 1} is {c.distinct[i]!r} "
-                           f"({c.kind(i)}), reference has {ref.distinct[i]!r} ({ref.kind(i)})")
+        for tpl_name, tpl_text, ref, nslots in prepared:
+            if ref is None:
+                continue
+            if c.instrs != ref.instrs:
+                continue
+            if pattern(c.refs) != pattern(ref.refs):
+                continue
+            if len(c.distinct) != nslots:
+                continue
+            if any(c.kind(i) != ref.kind(i) for i in range(len(c.distinct))):
+                continue
+            c.tpl = tpl_name
+            c.tpl_text = tpl_text
+            break
+        else:
+            detail = []
+            for tpl_name, tpl_text, ref, nslots in prepared:
+                if ref is None:
+                    detail.append(f"{tpl_name}: reference {ref} not in group")
+                    continue
+                if c.instrs != ref.instrs:
+                    detail.append(f"{tpl_name}: instructions differ from {ref.name}")
+                elif pattern(c.refs) != pattern(ref.refs):
+                    detail.append(f"{tpl_name}: symbol equality pattern differs from {ref.name}")
+                elif len(c.distinct) != nslots:
+                    detail.append(f"{tpl_name}: {len(c.distinct)} symbols, template has {nslots}")
+                else:
+                    detail.append(f"{tpl_name}: symbol kinds differ from {ref.name}")
+            bad.append(f"{c.name}: " + "; ".join(detail))
     if bad:
         raise SystemExit(f"{example}:\n  " + "\n  ".join(bad))
     # exclusions
     ctors = owned_ctors()
+    allow_weapons = any("//@ weapons: allow" in t[1] for t in prepared)
     for c in copies:
         owner = current_owner(c.addr)
-        if c.addr < WEAPONS[1] and c.end > WEAPONS[0]:
+        if c.addr < WEAPONS[1] and c.end > WEAPONS[0] and not allow_weapons:
             c.skip = "weapons range"
         elif owner and not owner.startswith("auto/") and not owner.startswith("rel/equiv_"):
             c.skip = f"already in {owner}"
@@ -267,16 +303,17 @@ def main():
     ap.add_argument("groups", nargs="*", help="only these group examples")
     args = ap.parse_args()
 
+    templates = load_templates()
     all_copies, units, skipped = [], [], []
-    for example, tpl_name in TEMPLATES.items():
+    for example, entries in templates.items():
         if args.groups and example not in args.groups:
             continue
-        tpl_text = (TPL / tpl_name).read_text()
-        copies, nslots = collect(example, tpl_text)
+        tpls = [(name, (TPL / name).read_text(), ref) for name, ref in entries]
+        copies, nslots = collect(example, tpls)
         all_copies += copies
         skipped += [c for c in copies if c.skip]
         for run in runs([c for c in copies if not c.skip]):
-            units.append((run, tpl_text))
+            units.append((run, run[0].tpl_text))
 
     print(f"{len(all_copies)} copies, {len(units)} units, {len(skipped)} skipped")
     for c in skipped:
@@ -293,7 +330,7 @@ def main():
         name = unit_name(run[0])
         body = "\n".join(expand(tpl_text, c) for c in run)
         header = (f"// Generated by tools/gen_equiv_twins.py from "
-                  f"src/rel/equiv_twins/{TEMPLATES[run[0].group]} -- do not edit.\n"
+                  f"src/rel/equiv_twins/{run[0].tpl} -- do not edit.\n"
                   f"// Equivalent twin copies: " +
                   ", ".join(f"{c.name} @{c.addr:#X}" for c in run) + "\n")
         (SRC / f"{name}.cpp").write_text(header + body)
