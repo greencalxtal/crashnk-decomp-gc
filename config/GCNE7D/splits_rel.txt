@@ -6252,7 +6252,10 @@ rel/twins/t_0d3a54.cpp:
 	.text       start:0x000D3A54 end:0x000D3ABC
 
 auto/tu_0d3abc.cpp:
-	.text       start:0x000D3ABC end:0x000D4438
+	.text       start:0x000D3ABC end:0x000D40E8
+
+rel/rel_d40e8.cpp:
+	.text       start:0x000D40E8 end:0x000D4438
 
 rel/twins/t_0d4438.cpp:
 	.text       start:0x000D4438 end:0x000D4468
