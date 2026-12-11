@@ -5451,7 +5451,7 @@ rel/rel_c43a4.cpp:
 rel/twins/t_0c44a8.cpp:
 	.text       start:0x000C44A8 end:0x000C4510
 
-auto/tu_0c4510.cpp:
+rel/rel_c4510.cpp:
 	.text       start:0x000C4510 end:0x000C49DC
 
 rel/twins/t_0c49dc.cpp:
