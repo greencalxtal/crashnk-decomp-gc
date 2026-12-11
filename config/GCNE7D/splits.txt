@@ -11878,6 +11878,9 @@ main/twins/t_80165e1c.cpp:
 main/twins/t_80166bcc.cpp:
 	.text       start:0x80166BCC end:0x80166BF0
 
+ig/igA_801672C8.cpp:
+	.text       start:0x801672C8 end:0x80167398
+
 main/twins/t_80167398.cpp:
 	.text       start:0x80167398 end:0x801673F8
 
@@ -12057,6 +12060,9 @@ main/twins/t_8016a1a4.cpp:
 
 main/twins/t_8016a270.cpp:
 	.text       start:0x8016A270 end:0x8016A280
+
+ig/igA_8016A280.cpp:
+	.text       start:0x8016A280 end:0x8016A3A0
 
 main/twins/t_8016a450.cpp:
 	.text       start:0x8016A450 end:0x8016A474
