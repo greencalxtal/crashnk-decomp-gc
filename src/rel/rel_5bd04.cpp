@@ -359,16 +359,16 @@ extern "C" void fn_1_5C6FC(void* self_) {
     if (*(s32*)B(lbl_1_bss_28B0, 0x24C) < 6 && mode_slot(mode) != 4) {
         if (*(u8*)B(src, 0x30) != 0) {
             u8 ok = 0;
-            if (*(s32*)B(w, 0x1E) == 1 && *(u8*)B(w, 0x1C) != 0) ok = 1;
+            if (*(u8*)B(w, 0x1E) == 1 && *(u8*)B(w, 0x1C) != 0) ok = 1;
             if (ok == 0) {
-                *(s16*)B(w, 0x18) = -1;
+                *(s32*)B(w, 0x18) = -1;
                 set_widget(w, 1, 1);
             }
         } else {
             u8 ok = 0;
             if (*(s8*)B(w, 0x1E) == 0 && *(u8*)B(w, 0x1C) != 0) ok = 1;
             if (ok == 0) {
-                *(s16*)B(w, 0x18) = -1;
+                *(s32*)B(w, 0x18) = -1;
                 set_widget(w, 0, 1);
             }
         }
