@@ -50,6 +50,7 @@ struct SelfC3 {
     u8 padD[3];
     u32 f10;       // 0x10
     void* f14;     // 0x14
+    u8 pad18[8];
     f32 f20;       // 0x20
     f32 f24;       // 0x24
     f32 f28;       // 0x28
@@ -68,7 +69,7 @@ extern char lbl_1_data_11650[];
 extern void* lbl_1_bss_16CB0;
 extern f32 lbl_1_rodata_15398;
 
-void fn_1_69010(void* mgr);
+void fn_1_69010(void* mgr, void* handle);
 void fn_80006E00(void* self);
 
 void* fn_1_C312C(SelfC3* self, void* a2, Src* a3, u8 a4) {
@@ -95,7 +96,7 @@ void* fn_1_C31D4(SelfC3* self, s16 count) {
     if (self != 0) {
         self->f4 = (Vtbl*)lbl_1_data_11650;
         if (self->f14 != 0)
-            fn_1_69010(lbl_1_bss_16CB0);
+            fn_1_69010(lbl_1_bss_16CB0, (void*)self->f14);
         if (self != 0)
             self->f4 = (Vtbl*)lbl_1_data_CC9C;
         if (count > 0)
