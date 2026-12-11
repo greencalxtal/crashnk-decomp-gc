@@ -2714,7 +2714,7 @@ rel/equiv_530b8.cpp:
 rel/equiv_53774.cpp:
 	.text       start:0x00053774 end:0x000542BC
 
-auto/tu_0542bc.cpp:
+rel/equiv_0542bc.cpp:
 	.text       start:0x000542BC end:0x000553C4
 
 rel/equiv_553c4.cpp:
