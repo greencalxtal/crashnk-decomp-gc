@@ -5565,7 +5565,13 @@ rel/twins/t_0c63ec.cpp:
 	.text       start:0x000C63EC end:0x000C644C
 
 rel/rel_c644c.cpp:
-	.text       start:0x000C644C end:0x000C6718
+	.text       start:0x000C644C end:0x000C65A4
+
+rel/twins/t_0c65a4.cpp:
+	.text       start:0x000C65A4 end:0x000C65E4
+
+rel/rel_c65e4.cpp:
+	.text       start:0x000C65E4 end:0x000C6718
 
 rel/twins/t_0c6718.cpp:
 	.text       start:0x000C6718 end:0x000C6748
