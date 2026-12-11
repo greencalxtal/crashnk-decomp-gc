@@ -1040,3 +1040,24 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_236f64.cpp` | `fn_1_236F64` | 216 | 59.8 | same size-class free-list push (+0x18 pool, +0x27C counters) and large-block callback branch; mwcc is 0xC longer |
 | `rel/rel_4dac.cpp` | `fn_1_4DAC` | 220 | 84.3 | same child release, global manager release and optional free; mwcc is 8 bytes shorter |
 | `rel/rel_effc.cpp` | `fn_1_EFFC` | 192 | 96.4 | same pending flush, queue pop, dispatch and listener notify; four bytes of call setup differ |
+| `rel/rel_e079c.cpp` | `fn_1_E079C` | 60 | 77.7 | base ctor: same three vtable stores and field clears; mwcc schedules the 35C8/125B0 address materialisation differently (retail hoists both `lis` before the second store, GC/2.7 stores each before loading the next), fn_1_E07D8 and fn_1_E0878 match |
+| `rel/rel_ca77c.cpp` | `fn_1_CA7C4` | 120 | 89.7 | crate spawn guard: same float threshold, three counter checks and fn_1_57B2C(arg, 1) + flag store; retail loads the threshold before the prologue store and keeps `ble`+`b` for the last check where GC/2.7 inverts it, fn_1_CA77C matches |
+| `rel/rel_e19c8.cpp` | `fn_1_E19C8` | 184 | 75.4 | emitter update: same base call, two stream submits, transform build and fn_1_1031B8 event with the +0x10 position and rodata floats; frame and register allocation differ |
+| `rel/rel_e19c8.cpp` | `fn_1_E1A80` | 116 | 25.6 | copies the four input floats to the output with frsp rounding (the double negation of the fourth is a no-op); retail also writes a dead 4x4 matrix to its stack frame, mwcc drops it |
+| `rel/rel_e19c8.cpp` | `fn_1_E1AF4` | 72 | 79.2 | stream mode (5, 0), update and +0x1C byte read; same calls, mwcc reloads the stream pointer differently |
+| `rel/rel_bc308.cpp` | `fn_1_BC308` | 116 | 96.6 | hazard stream ctor: same base call (a, b, 0, 0x27), vtable, +0x3C stream and +0x40 = -1; one extra zero materialisation |
+| `rel/rel_bc308.cpp` | `fn_1_BC37C` | 260 | 61.3 | stream update: same vector submits, mode and the two-event create/fn_1_1032D0 restart paths; register allocation differs throughout |
+| `rel/rel_bc308.cpp` | `fn_1_BC480` | 188 | 99.5 | destroying destructor: same vtable restore, stream release, event stop condition and slot-0x2C virtual tail call; one register choice differs |
+| `rel/rel_bc56c.cpp` | `fn_1_BC56C` | 140 | 68.9 | power-up stream ctor: same base call (a, b, 5, 0x28), vtable, fn_1_1061B0 member init and fn_1_68E30 stream; register allocation differs |
+| `rel/rel_bc56c.cpp` | `fn_1_BC5F8` | 244 | 75.1 | stream update: same vector submits, mode from object+0x70, fn_1_106270 event and +0x5C == 2 event; schedule differs |
+| `rel/rel_bc56c.cpp` | `fn_1_BC6EC` | 196 | 99.5 | destroying destructor: same vtable restore, stream release, +0x5C != 1 event, member reset and slot-0x2C tail virtual call; one register choice differs |
+| `rel/rel_c28d8.cpp` | `fn_1_C28D8` | 288 | 69.6 | power-up ctor: same fn_1_169C94(self, a, c, &v, f1, f2), fn_1_AE7C0, double vtable pair, float copies from b and fn_1_DABF4(this) creation; schedule differs |
+| `rel/rel_c28d8.cpp` | `fn_1_C29F8` | 272 | 65.5 | second ctor: same shape with the d argument to fn_1_169C94 and fn_1_DAE4C(this, c) creation; register allocation differs |
+| `rel/rel_c28d8.cpp` | `fn_1_C2B08` | 176 | 77.7 | destroying destructor: same vtable restores, +0x3C release, fn_1_AE80C/fn_1_169CFC cleanup and delete; schedule differs |
+| `rel/rel_e1608.cpp` | `fn_1_E1608` | 356 | 75.4 | emitter update: same base call, two position/transform submits, radius select from the engine global, stream creation and lbl_1_data_12700 event; schedule differs |
+| `rel/rel_e1608.cpp` | `fn_1_E176C` | 116 | 25.6 | four-float rounding copy, same as fn_1_E1A80; retail's dead 4x4 stack writes are dropped by mwcc |
+| `rel/rel_e1608.cpp` | `fn_1_E17E0` | 136 | 67.9 | stream mode (2, 0), +0x114 write, update and live/flag query; same calls, register allocation differs |
+| `rel/rel_e1328.cpp` | `fn_1_E1328` | 332 | 77.6 | emitter update: same base call, position submit, radius select from the engine global, stream creation and event; schedule differs |
+| `rel/rel_e1328.cpp` | `fn_1_E1474` | 136 | 67.9 | stream mode (2, 0), +0x114 write, update and live/flag query; same calls, register allocation differs |
+| `rel/rel_bd94c.cpp` | `fn_1_BD9A0` | 388 | 72.3 | race event stream update: same event restart, three-name stream create by object bytes, one-shot event and vector submits; register allocation differs |
+| `rel/rel_bd94c.cpp` | `fn_1_BDB24` | 264 | 99.6 | destroying destructor: same vtable restore, releases, flag-gated event and slot-0x2C tail call; one word differs |
