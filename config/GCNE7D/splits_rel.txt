@@ -6303,8 +6303,11 @@ rel/twins/t_0d5314.cpp:
 	.ctors      start:0x00000444 end:0x00000448
 	.bss        start:0x000365E0 end:0x000365F8
 
-auto/tu_0d5344.cpp:
-	.text       start:0x000D5344 end:0x000D5C0C
+rel/rel_d5344.cpp:
+	.text       start:0x000D5344 end:0x000D546C
+
+auto/tu_0d546c.cpp:
+	.text       start:0x000D546C end:0x000D5C0C
 
 rel/rel_d5c0c.cpp:
 	.text       start:0x000D5C0C end:0x000D5C44
