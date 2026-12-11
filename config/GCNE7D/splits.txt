@@ -1202,8 +1202,14 @@ ig/igMeta_8003C7A0.cpp:
 main/twins/t_8003c8bc.cpp:
 	.text       start:0x8003C8BC end:0x8003C908
 
+ig/igA_8003C9AC.cpp:
+	.text       start:0x8003C9AC end:0x8003CA0C
+
 main/twins/t_8003ca0c.cpp:
 	.text       start:0x8003CA0C end:0x8003CA1C
+
+ig/igA_8003CA1C.cpp:
+	.text       start:0x8003CA1C end:0x8003CB1C
 
 main/twins/t_8003cda4.cpp:
 	.text       start:0x8003CDA4 end:0x8003CDB4
