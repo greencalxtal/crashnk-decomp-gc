@@ -161,7 +161,7 @@ extern "C" void fn_1_5BD04(void* self_) {
     }
 
     void* w38 = *(void**)B(self, 0x38);
-    s32 mode = *(s32*)B(self, 0xC);
+    u8 mode = *(u8*)B(self, 0xC);
     s8 state = *(s8*)B(w38, 0x1E);
 
     switch (mode) {
@@ -324,7 +324,7 @@ extern "C" void fn_1_5C6FC(void* self_) {
         fn_1_6C5CC(w, &lbl_1_rodata_146D4, 0.5f);
     }
 
-    s32 mode = *(s32*)B(self, 0xC);
+    u8 mode = *(u8*)B(self, 0xC);
     if (mode_slot(mode) != 4) {
         set_widget(w, *(u8*)B(src, 0x30) != 0 ? 1 : 0, 0);
     } else {

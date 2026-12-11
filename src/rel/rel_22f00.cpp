@@ -97,6 +97,7 @@ struct PadShort {
 
 // The view fn_1_2341C gets of a port record: &port + 4.
 struct PortSub {
+    igU8 _00[4];
     igU16 flags08;  // +0x04 (port +0x08)
     igU8 _06[0x22];
     igU8 b2C;   // +0x28 (port +0x2C)

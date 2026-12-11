@@ -29,7 +29,6 @@ struct Member {
 
 struct Big {
     Member m0;   // 0x00
-    char pad04[4];
     Member mC;   // 0x0C
     Member m18;  // 0x18
     Member m24;  // 0x24
