@@ -43,7 +43,7 @@ struct Obj {
 extern "C" {
 extern char lbl_1_bss_3ECF0;
 extern float lbl_1_rodata_15460;
-void fn_1_184708(void* p);
+void fn_1_184708(void* p, void* obj);
 void fn_1_6C5CC(void* p, float f);
 void fn_1_C325C(void* self);
 
@@ -57,7 +57,7 @@ void fn_1_C7714(Obj* self) {
         inner->fEC = f;
         inner->fF0 = f;
         inner->fF4 = f;
-        fn_1_184708(inner->unk1C);
+        fn_1_184708(inner->unk1C, inner);
         fn_1_6C5CC(self->unk14, in->f40 / (*(Sub**)&lbl_1_bss_3ECF0)->f14);
     }
     fn_1_C325C(self);

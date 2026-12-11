@@ -41,7 +41,7 @@ extern char lbl_1_bss_16CB0;
 extern float lbl_1_rodata_154A0;
 void fn_1_C312C(void* self, void* a, void* b, int n);
 void* fn_1_68E30(void* pool, void* desc, int a, void* pool_addr);
-void fn_1_184708(void* p);
+void fn_1_184708(void* p, void* obj);
 void fn_1_6C160(void* p, int a, int b);
 
 Obj* fn_1_C9588(Obj* self, void* a, void* b) {
@@ -58,7 +58,7 @@ Obj* fn_1_C9588(Obj* self, void* a, void* b) {
     in->fEC = f;
     in->fF0 = f;
     in->fF4 = f;
-    fn_1_184708(in->unk1C);
+    fn_1_184708(in->unk1C, in);
     fn_1_6C160(self->unk14, 3, 0);
     return self;
 }

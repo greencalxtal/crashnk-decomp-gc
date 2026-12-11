@@ -50,7 +50,7 @@ extern "C" {
 extern char lbl_1_bss_3AEC0;
 extern float lbl_1_rodata_15498;
 Res* fn_1_E82DC(void* pool, u32 id, int a);
-void fn_1_184708(void* p);
+void fn_1_184708(void* p, void* obj);
 void fn_1_6C160(void* p, int a, int b);
 void fn_1_C325C(void* self);
 
@@ -67,7 +67,7 @@ void fn_1_C8C78(Obj* self) {
             in->fEC = f;
             in->fF0 = f;
             in->fF4 = f;
-            fn_1_184708(in->unk1C);
+            fn_1_184708(in->unk1C, in);
             fn_1_6C160(self->unk14, 3, 0);
         } else {
             Res* r = fn_1_E82DC(*(void**)&lbl_1_bss_3AEC0, self->unk50, -1);
@@ -77,7 +77,7 @@ void fn_1_C8C78(Obj* self) {
             in->fEC = r->f0;
             in->fF0 = r->f4;
             in->fF4 = r->f8;
-            fn_1_184708(in->unk1C);
+            fn_1_184708(in->unk1C, in);
             fn_1_6C160(self->unk14, 0, 0);
         }
     }
