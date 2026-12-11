@@ -29,7 +29,7 @@ extern u8 lbl_1_bss_7B90[];
 extern u8 lbl_1_bss_8000[];
 extern u8 lbl_1_bss_7FFD;
 extern u8 lbl_1_bss_84C0[];
-extern s32 lbl_1_bss_E78;
+extern void* lbl_1_bss_E78;
 extern u8 fn_1_23C28[];
 extern f32 lbl_1_rodata_140B8;
 extern f32 lbl_1_rodata_140BC;
@@ -42,7 +42,8 @@ extern "C" void fn_1_24224() {
 }
 
 extern "C" void fn_1_2425C(s32 arg0) {
-    void* table = fn_1_6EE4(&lbl_1_bss_E78, arg0, &lbl_1_bss_E78);
+    // r3 is the value of the global, r5 its address (retail: lwz r3, 0(r5)).
+    void* table = fn_1_6EE4(lbl_1_bss_E78, arg0, &lbl_1_bss_E78);
     fn_1_179780(table, 0, 0);
     s32 group = 0;
     s32 entry = 0;

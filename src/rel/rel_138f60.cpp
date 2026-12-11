@@ -183,15 +183,20 @@ s32 fn_1_138F60(char* dst, s32 size, const char* fmt, va_list ap) {
                 fn_1_139844(dst, &count, size, value, 10, width, precision,
                             flags | 0x40);
             } else if (c == 'x' || c == 'X') {
-                flags |= 0x20;
+                if (c == 'X')
+                    flags |= 0x20;
                 value = va_arg(args, int);
                 fn_1_139844(dst, &count, size, value, 16, width, precision,
                             flags | 0x40);
-            } else if (c == 'e' || c == 'E' || c == 'f' || c == 'F' ||
-                       c == 'g' || c == 'G') {
+            } else if (c == 'p') {
+                value = va_arg(args, int);
+                fn_1_139844(dst, &count, size, value, 16, width, precision,
+                            flags);
+            } else if (c == 'f') {
                 double d = va_arg(args, double);
                 fn_1_139E64(dst, &count, size, width, precision, flags, d);
-            } else if (c == 'a' || c == 'A') {
+            } else if (c == 'e' || c == 'E' || c == 'g' || c == 'G') {
+                // Retail consumes the argument but prints nothing for these.
                 (void)va_arg(args, double);
             } else if (c == 'c') {
                 value = va_arg(args, int);
@@ -218,6 +223,8 @@ s32 fn_1_138F60(char* dst, s32 size, const char* fmt, va_list ap) {
                     *(s32*)out = count;
             } else if (c == '%') {
                 fn_1_13A2BC(dst, &count, size, '%');
+            } else if (c == 'w') {
+                p++;  // retail skips one more character after "%w"
             }
 
             c = *p++;
