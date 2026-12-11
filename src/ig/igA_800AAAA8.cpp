@@ -73,7 +73,8 @@ extern "C" void fn_800AAAA8(V4* q, const M44* m) {
     temp_f2 = m->m[10];
     temp_f5 = temp_f3 + temp_f4;
     temp_f6 = temp_f2 + temp_f5;
-    if (temp_f6 == 0.0f) {
+    // The asm takes the trace path when trace >= 0 (cror eq,gt,eq; bne).
+    if (temp_f6 >= 0.0f) {
         var_f6 = 1.0f + temp_f6;
         if (var_f6 > 0.0f) {
             var_f6 = sqrt_approx(var_f6);
