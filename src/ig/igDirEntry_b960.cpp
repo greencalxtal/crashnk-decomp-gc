@@ -3,7 +3,7 @@
 
 extern "C" void* memset(void*, igS32, igU32);
 extern "C" void fn_80028604();
-extern "C" void fn_8002878C(igS32, void**);
+extern "C" void fn_8002878C(void*, igS32, void**);
 
 extern "C" void fn_8005B960(void* self) {
     igS32 count = *(igS32*)((char*)self + 8);
@@ -37,5 +37,5 @@ extern "C" void fn_8005BA54(void* unused, void* self) {
         if (object)
             object->addRef();
     }
-    fn_8002878C(*(igS32*)((char*)self + 8), *(void***)((char*)self + 0x10));
+    fn_8002878C(unused, *(igS32*)((char*)self + 8), *(void***)((char*)self + 0x10));
 }
