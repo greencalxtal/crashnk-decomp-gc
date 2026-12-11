@@ -62,6 +62,7 @@ struct Mgr {
 struct Self {
     u8 pad0[8];
     Sub* f8;  // 0x08
+    s32 fC;   // 0x0C
     s32 f10;  // 0x10
     s32 f14;  // 0x14
     s32 f18;  // 0x18
