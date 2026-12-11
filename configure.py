@@ -2735,6 +2735,8 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("rel/rel_938c.cpp"),
             Equivalent("rel/rel_3ae2c.cpp"),
             Equivalent("rel/rel_2374e8.cpp"),
+            Equivalent("rel/rel_37e24.cpp"),
+            Equivalent("rel/rel_5cc.cpp"),
         ],
     },
 ]

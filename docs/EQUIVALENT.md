@@ -1101,3 +1101,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_3ae2c.cpp` | `fn_1_3AE2C` | 264 | 48.5 | same 23 calls and 7 handler registrations with the same descriptors; mwcc rematerialises the descriptor base per call instead of keeping it in r31 (48 bytes longer) |
 | `rel/rel_2374e8.cpp` | `fn_1_2374E8` | 92 | 21.7 | same two vtable stores, fields and the 0x200/3/flag allocation; mwcc schedules the address materialisation and the call arguments differently |
 | `rel/rel_2374e8.cpp` | `fn_1_237544` | 176 | 50.0 | same vtable store, +0x10 release, guarded slot 8 call, base store and free; register allocation differs |
+| `rel/rel_37e24.cpp` | `fn_1_37F04` | 108 | 29.6 | same 0.001-scaled int conversion and fn_1_231134 call; mwcc materialises the two address bases in registers where retail folds the offsets into the loads |
+| `rel/rel_5cc.cpp` | `fn_1_5E8` | 376 | 16.0 | same front-end teardown, scene-manager release, three embedded vtable resets and conditional free; mwcc allocates the object and mode to the other registers and is 16 bytes longer |

@@ -21,7 +21,7 @@ rel/rel_344.cpp:
 rel/twins/t_000528.cpp:
 	.text       start:0x00000528 end:0x000005CC
 
-auto/tu_0005cc.cpp:
+rel/rel_5cc.cpp:
 	.text       start:0x000005CC end:0x00000760
 
 rel/rel_760.cpp:
@@ -1936,7 +1936,7 @@ rel/twins/t_037df4.cpp:
 	.ctors      start:0x000000CC end:0x000000D0
 	.bss        start:0x0000AE08 end:0x0000AE14
 
-auto/tu_037e24.cpp:
+rel/rel_37e24.cpp:
 	.text       start:0x00037E24 end:0x00037F70
 
 rel/twins/t_037f70.cpp:
