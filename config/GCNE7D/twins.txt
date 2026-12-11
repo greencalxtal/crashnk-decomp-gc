@@ -6542,6 +6542,9 @@ t_020440
 t_0205f8
 	field_copy_10 fn_1_205F8
 	field_copy_8 fn_1_20604
+t_020a74
+	set_byte_7200 fn_1_20A74
+	set_byte_7200 fn_1_20A80
 t_020c8c
 	float_sinit_pad20 fn_1_20C8C
 t_020d38
@@ -7393,6 +7396,8 @@ t_085b04
 	float_sinit_pad16 fn_1_85B04
 t_085b88
 	destruct_hoisted_alloc_free fn_1_85B88
+t_085be8
+	obj_ctor_owner_table fn_1_85BE8 s1=lbl_1_data_F0C0
 t_085cb0
 	call_global_9args fn_1_85CB0 s1=lbl_1_bss_E78 s2=lbl_1_data_F088 s3=fn_1_6DD8
 t_086038
@@ -7986,6 +7991,8 @@ t_0c6354
 	destruct_free_vtable4 fn_1_C6354
 t_0c63ec
 	base_dtor_then_free fn_1_C63EC s1=lbl_1_data_11838 s2=fn_1_C2EE8 s3=fn_80006E00
+t_0c65a4
+	call_then_copy_70_to_40 fn_1_C65A4 s1=fn_1_C30B8
 t_0c6718
 	float_sinit_pad12 fn_1_C6718
 t_0c6748
@@ -11443,6 +11450,8 @@ t_1e7d50
 	float_sinit_pad868_global fn_1_1E7D50 epsilon=lbl_1_bss_56A2C max=lbl_1_bss_56A30 min=lbl_1_bss_56A34 pad=lbl_1_bss_566C8
 t_1e8588
 	forward_call fn_1_1E8588 s1=fn_1_1E7484
+t_1e861c
+	clear_byte_1c fn_1_1E861C
 t_1e8628
 	get_global fn_1_1E8628 s1=lbl_1_bss_5668C
 	get_global fn_1_1E8638 s1=lbl_1_bss_5664C
@@ -12822,6 +12831,8 @@ t_23d6a0
 	get_global fn_1_23D6A0 s1=lbl_1_bss_6549C
 t_23d718
 	empty fn_1_23D718
+t_23d71c
+	clear_byte_8 fn_1_23D71C
 t_23d728
 	getter_u8_8 fn_1_23D728
 t_23d730
