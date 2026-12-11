@@ -42,7 +42,7 @@ void fn_8006A66C(void* self, const char* src, igU32 start, igU32 count);
 void fn_8006A538(void* self, const char* src, igU32 count);
 void fn_8005A8B4();
 void* fn_8006AF4C();
-char* fn_8005A858(void* self);
+char* fn_8005A858(void* self, const char* text);
 void fn_800296AC(void* list, void** item);
 void* fn_8004B2E0(void* p);
 igS32 vsprintf(char* buf, const char* fmt, va_list args);
@@ -145,7 +145,7 @@ extern "C" void fn_8006AC88(StrBuf* self, int sep, StrList* list) {
     }
     list->count = 0;
     if (self->buf != 0) {
-        char* base = fn_8005A858(self);
+        char* base = fn_8005A858(self, self->buf);
         signed char c = (signed char)sep;
         for (igU32 i = 0; i < self->len; i++) {
             if (c == (signed char)base[i])
