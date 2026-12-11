@@ -17,8 +17,23 @@
 
 #include "ig/ig_types.h"
 
+/* mwcc's object vptr points at the first word of the vtable, whose first two
+ * words are a header, so slot n sits at 8 + 4n. The host C++ ABI (Itanium, used
+ * by g++ on every PORT target) makes the vptr point past two header words
+ * (offset-to-top, typeinfo), so a view class of a mwcc vtable needs two dummy
+ * virtuals first: its slot n is then read at 8 + 4n from the mwcc table.
+ * Views here are never instantiated, so no host vtable is emitted from them. */
+#ifdef PORT
+#define IG_MWCC_VT_HEADER() \
+    virtual void _mwcc_header0(); \
+    virtual void _mwcc_header1()
+#else
+#define IG_MWCC_VT_HEADER()
+#endif
+
 class igObjectVt {
 public:
+    IG_MWCC_VT_HEADER();
     virtual void* v0x008(void* a);
     virtual void* v0x00C(void* a);
     virtual void* v0x010(void* a);
@@ -102,6 +117,7 @@ public:
 /* Same table for calls that take no argument. */
 class igObjectVt0 {
 public:
+    IG_MWCC_VT_HEADER();
     virtual void* v0x008();
     virtual void* v0x00C();
     virtual void* v0x010();
@@ -186,6 +202,7 @@ public:
 /* Two-argument variant. */
 class igObjectVt2 {
 public:
+    IG_MWCC_VT_HEADER();
     virtual void* v0x008(void* a, void* b);
     virtual void* v0x00C(void* a, void* b);
     virtual void* v0x010(void* a, void* b);
@@ -269,6 +286,7 @@ public:
 /* Three-argument variant. */
 class igObjectVt3 {
 public:
+    IG_MWCC_VT_HEADER();
     virtual void* v0x008(void* a, void* b, void* c);
     virtual void* v0x00C(void* a, void* b, void* c);
     virtual void* v0x010(void* a, void* b, void* c);

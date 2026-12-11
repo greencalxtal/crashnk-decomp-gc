@@ -401,3 +401,54 @@ linked caller passes a float, so the port takes float, not double).
   --root fn_1_4030`: 281 functions reached, **0 still stubs**. The other
   roots: `fn_1_8` 305 still stubs (from 318), `fn_1_760` 274 (from 286).
 - `cmake --build build/port-dev` rebuilds and links; no console was touched.
+
+## Verified here (2026-12-11, twelfth pass): the real ILP32 build and run
+
+The 32-bit toolchain is installed now (`gcc-multilib`, `g++-multilib`,
+`libc6-dev-i386`), so the default `PORT_ARCH=x86-32` was built, linked and run
+for the first time: `cmake -S port -B build/port-x86-32 && cmake --build
+build/port-x86-32 -j`. The earlier "Not verified: a real `-m32` link and run"
+(2026-12-09, second pass) is resolved.
+
+- Configure: **8725 units compile, 0 pending, 214 shimmed** (6100 twin
+  sources, 2625 hand-written). The 64-bit probe's 30 pending libc-declaration
+  conflicts are gone on ILP32, as expected. `data.c` from the user's own
+  `main.dol`/`main.rel`: 2639 symbols, 73516 bytes, 10546 relocated pointer
+  words; stubs: 1774 functions, 60 data, 1313 `.bss`.
+- `--survey`: **2 of 7 stages pass**, the same count as the host-dev probe but
+  for different reasons: the vtable-layout blocker is gone and every remaining
+  stage blocks on missing engine state (below).
+- **The mwcc vtable layout was the real slot problem, not pointer width.**
+  mwcc's object vptr points at the first word of the vtable (two header words,
+  slot n at `8+4n`); the host Itanium ABI's vptr points past two header words.
+  A view class of a mwcc vtable therefore needs two dummy virtuals first.
+  `include/ig/ig_vtable.h` (`IG_MWCC_VT_HEADER`, used by `igObjectVt`,
+  `igObjectVt0/2/3`) and the local singleton views in `igMeta_8001CE00.cpp`
+  and `igMeta_8004E1C0.cpp` have them under `#ifdef PORT`. Before the fix the
+  `fn_8001CE00` v7 call read mwcc word 7 (`fn_8004FB98`) instead of word 9
+  (`fn_8004FC18`, the retail slot at `0x24`), and `fn_8004E1C0` called mwcc
+  word 0 (a header word, null); after it, stage 3 runs the real
+  `fn_8004FC18` and stage 6 reaches the same null-pool fault as the others
+  instead of a wild call.
+- **The remaining first blocker is the engine default memory pool,
+  `lbl_802334E4`.** Stages 3-6 end in `fn_80058F80` (`igA_58f80.cpp:12`)
+  dereferencing it while it is null. In the retail boot it must be non-null
+  before `fn_8001CA00` runs, but no code linked in the port writes it: the two
+  writers in the image are `fn_8001E258` (called from `fn_8001CAD8`, the
+  context teardown at the end of `fn_1_8`) and `fn_8004FF48` (the pool
+  initialiser, mwcc slot 0x30 of the same singleton). The initialisation that
+  runs before the boot entry is not decompiled yet, so the port does not
+  invent it. Stage 3 additionally hits the `fn_8004F5F8` stub.
+- Stage 7 still blocks on `lbl_1_bss_730` being null (`rel_40a8.cpp:93`): the
+  boot manager `fn_1_344` is created by `fn_1_8` after `fn_1_208`, and the
+  stage calls `fn_1_4030` directly.
+- `port/src/port_runtime.c`: a fault now prints a `backtrace()` (symbolize
+  with `addr2line -e <binary> -f -C <address>`) and the i386 registers, since
+  no debugger is installed here; this is what found the vtable shift.
+- `fn_8004E088` (DOL 0x8004E088, retail `malloc(size + align)`) is a port
+  replacement now (`gc_replacements.c`) instead of a trap stub.
+- `boot_stubs.py --stubs build/port-x86-32/stubs.txt --root fn_1_8`: 4636
+  functions reached, 257 still stubs (the same order of magnitude as the
+  host-dev list; the list moves with every unit added).
+- The GameCube build stays green after the `ig_vtable.h` and unit edits (both
+  retail hashes OK; the changes are `#ifdef PORT` only).

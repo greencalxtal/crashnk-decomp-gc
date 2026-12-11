@@ -23,6 +23,7 @@ typedef jmp_buf port_jmp_buf;
 #else
 #include <sys/mman.h>
 #include <ucontext.h>
+#include <execinfo.h>
 typedef sigjmp_buf port_jmp_buf;
 #define port_setjmp(b) sigsetjmp(b, 1)
 #define port_longjmp(b, v) siglongjmp(b, v)
@@ -163,9 +164,24 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
     fprintf(stderr, "port: registers rax %p rbx %p rcx %p rdx %p rsi %p rdi %p rsp %p rbp %p\n",
             (void *)g[13], (void *)g[11], (void *)g[14], (void *)g[12], (void *)g[9],
             (void *)g[8], (void *)g[15], (void *)g[10]);
+#elif defined(__i386__)
+    const greg_t *g = ((ucontext_t *)ctx)->uc_mcontext.gregs;
+    /* glibc order: GS FS ES DS EDI ESI EBP ESP EBX EDX ECX EAX TRAPNO ERR EIP ... */
+    fprintf(stderr, "port: registers eax %p ebx %p ecx %p edx %p esi %p edi %p esp %p ebp %p\n",
+            (void *)g[11], (void *)g[8], (void *)g[10], (void *)g[9], (void *)g[5],
+            (void *)g[4], (void *)g[7], (void *)g[6]);
 #endif
     int survey = g_guard && port_trap_get_mode() == PORT_TRAP_CONTINUE;
     const port_data_stub *s = find_data_stub(info->si_addr);
+    /* The return-address chain from the fault, so a crash can be symbolized
+     * with addr2line when no debugger is available. Not async-signal-safe in
+     * theory (it walks .eh_frame); it is a diagnostic of a dying process. */
+    {
+        void *frames[32];
+        int n = backtrace(frames, 32);
+        fputs("port: backtrace (symbolize with addr2line -e <binary> -f -C):\n", stderr);
+        backtrace_symbols_fd(frames, n, 2);
+    }
     if (s) {
         fprintf(stderr, "port: TRAP: data %s (offset 0x%lx) is not provided yet\n", s->name,
                 (unsigned long)((const char *)info->si_addr - (const char *)s->addr));
