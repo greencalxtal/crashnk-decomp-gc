@@ -7692,7 +7692,7 @@ rel/twins/t_0f41ac.cpp:
 rel/equiv_f41dc.cpp:
 	.text       start:0x000F41DC end:0x000F49B0
 
-auto/tu_0f49b0.cpp:
+rel/equiv_f49b0.cpp:
 	.text       start:0x000F49B0 end:0x000F5720
 
 rel/equiv_f5720.cpp:
