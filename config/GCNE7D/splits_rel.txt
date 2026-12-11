@@ -4352,7 +4352,7 @@ auto/tu_09a25c.cpp:
 rel/rel_9a4e4.cpp:
 	.text       start:0x0009A4E4 end:0x0009A54C
 
-auto/tu_09a54c.cpp:
+rel/equiv_9a54c.cpp:
 	.text       start:0x0009A54C end:0x0009A9F4
 
 rel/twins/t_09a9f4.cpp:
@@ -7355,7 +7355,13 @@ rel/twins/t_0ea9a4.cpp:
 	.text       start:0x000EA9A4 end:0x000EA9AC
 
 auto/tu_0ea9ac.cpp:
-	.text       start:0x000EA9AC end:0x000EC708
+	.text       start:0x000EA9AC end:0x000EBD24
+
+rel/equiv_ebd24.cpp:
+	.text       start:0x000EBD24 end:0x000EC244
+
+auto/tu_0ec244.cpp:
+	.text       start:0x000EC244 end:0x000EC708
 
 rel/twins/t_0ec708.cpp:
 	.text       start:0x000EC708 end:0x000EC7B0
