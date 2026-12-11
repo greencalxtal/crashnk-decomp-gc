@@ -123,7 +123,7 @@ void fn_1_D1530(void* self, void* stream);
 void fn_1_4E498(void* range, void* list, s32 mask, u8 id);
 void fn_1_1B804(void** out, Node* n);
 void fn_1_28A70(void* stream, f32* out, u32 len, f32 a, f32 b);
-f32 sqrtf(f32 x);
+#include "fake_tgmath.h"
 
 void fn_1_D4604(Self46* self, s32 arg) {
     fn_1_D119C(self, arg);

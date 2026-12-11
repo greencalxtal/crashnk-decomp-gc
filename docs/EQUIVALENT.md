@@ -1355,6 +1355,11 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/equiv_274680.cpp` and 1 more unit | `fn_1_274680`, `fn_1_288FB0` | 276 each | 34.1 | erase one 8-byte element and shift the tail left (count-1 iterations, mwcc unrolls 8x), count decrement, position returned; mwcc does not unroll |
 | `rel/equiv_2590c4.cpp` and 1 more unit | `fn_1_2590C4`, `fn_1_259D40` | 260 each | 71.0 | mode-1 teardown: erase self from the two lists at +0x1C/+0x20 through fn_1_97CE0(list+8), vtable +0xC call, fn_1_2A6B1C(self, 1), both pointers cleared |
 | `rel/equiv_1c3fdc.cpp` and 2 more units | `fn_1_1C3FDC`, `fn_1_1C4098`, `fn_1_1C4218` | 188 each | 85.5 | id registration in the +0x90 table: backwards duplicate scan with last-empty recall, reuse or append under a 0x10000 cap; the 5th call argument is homed at 8(r1) in retail, passed in r7 here |
+| `rel/rel_21a5c.cpp` | `fn_1_21A5C` | 108 | 99.6 | hot census unit: state-3 check, then the value is handed to vtable slot 0x14 by address; retail loads the vtable base into r12 for the call, GC/2.7 loads it into r7 and moves |
+| `rel/rel_168bc0.cpp` | `fn_1_168BC0` | 204 | 99.9 | hot census unit: deleting destructor with the double handle release at +0x30; the only differing word is the branch target of the first null-guard (retail skips the clear store too, which is unreachable for a non-null object) |
+| `rel/rel_168bc0.cpp` | `fn_1_168C8C` | 104 | 83.6 | hot census unit: timestamp delta into vtable slot 0x24, accumulate at +0xC and visit; retail bounces the call result through r0 and loads the vtable base into r12, GC/2.7 moves r3 straight to r4 and schedules the loads differently |
+| `rel/rel_168bc0.cpp` | `fn_1_168CF4` | 112 | 81.6 | hot census unit: same body with the argument instead of the timestamp delta; same r0 bounce and vtable base register difference |
+| `rel/rel_168bc0.cpp` | `fn_1_168D64` | 72 | 99.3 | hot census unit: 64-bit clock from fn_1_4C3F8 divided by 1000000, low word stored at +0x2C, difference to the old stamp returned; only the epilogue load order differs |
 | `rel/rel_dd23c.cpp` | `fn_1_DD23C` | 268 | 65.7 | item/effect destructor (carved from tu_0dd23c): same vtable store, global-probe bit test, release branch through fn_1_61130/fn_1_611CC, fn_1_6BF4C tail, fn_1_CF9D4(self, 0) and final virtual slot 0x2C; register allocation of the probe and of the virtual call differs (0x108 vs 0x10C) |
 | `rel/rel_caf38.cpp` | `fn_1_CAF38` | 396 | 21.2 | item ctor (carved from tu_0caf38): 0x33-id setup call with the source floats, AE7C0 on +0x30, the B2F0 then 11B58 vtable blocks, CB0C4 into the +0x84 quaternion, +0x9C/+0xA0/+0xA4 from a6/a7/a5, flags, and the 0x2C-stride table entry (id + name at +8) copied to +0x44 and tested against 0x14/"velo"; the by-value Vec3 argument copy makes mwcc emit 109 words vs retail 99 (integer-register roundtrip for the copy) |
 | `rel/rel_cb200.cpp` | `fn_1_CB200` | 876 | 5.0 | proximity/aim check over the lbl_1_bss_967C list (carved from tu_0cb200): +0xA8/+0xAC gate, list walk with the +0x38 mask and +0x8 byte filters, distance normalise and 15.0f limit (rodata read from the split rodata object), dot with obj+0x78->0x2C->0, then the fn_1_9EAF4/fn_1_EA80 switch on +0xA9; retail's dead Vec4 stack copies are dropped and registers differ (147 vs 219 words) |
@@ -1373,3 +1378,17 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_de11c.cpp` | `fn_1_DE11C` | 104 | 89.4 | finish item: virtual +0x30 test, +0x34 clear, fn_1_DE72C, state 0xE4 = 3; one branch word differs |
 | `rel/rel_de11c.cpp` | `fn_1_DE184` | 416 | 93.1 | state select: mode 6 reacts to fn_1_7D48C == 10, else the 0xE8..0xEB guard and the 0xE4 switch (0 remembers 0xD0, 2 triggers +0x2C and finishes); retail passes garbage in r4/r5 to the self +0x2C call (we pass none, variadic slot), register colouring differs |
 | `rel/rel_de11c.cpp` | `fn_1_DE324` | 296 | 83.3 | teardown: early out on states 1/3, state-0 branch with the 0x84 test, virtual +0x30/+0x34, fn_1_DE72C and the other object's +0x34 when its 0x3C is not 5; branch layout differs |
+
+### Non-matching REL link cleanup (2026-12-11, w2-e2)
+
+After merging main, `python3 configure.py --non-matching && ninja` had three
+unresolved references left (the rest of the reported ~31 were already fixed):
+
+| Undefined | Unit | Cause and fix |
+|---|---|---|
+| `__dl__FPv` | `rel/rel_1d4aec.cpp` | weak deleting destructors mwcc emits for the local element classes `Ref`, `RefT`, `StrDeep`, `StrFlat` (they are never called: the objects live inside others). Each class now declares its own `operator delete` forwarding to `__dl__8igObjectFPv`, which the DOL defines |
+| `__copy` | `rel/rel_cb200.cpp` | `it2 = it` copied the 0xD-byte iterator as a struct, which mwcc turns into a `__copy` call; the four fields are copied one by one now |
+| `sqrtf` | `rel/rel_cb200.cpp`, `rel/rel_d4604.cpp`, `rel/rel_e024c.cpp` | they declared `sqrtf` instead of including `include/fake_tgmath.h`, the inline `__frsqrte` + Newton `sqrtf` that reproduces retail's sequence |
+
+The non-matching REL links after these changes; the matching build keeps both
+retail hashes green.

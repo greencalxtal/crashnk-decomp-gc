@@ -76,7 +76,7 @@ extern f32 lbl_1_rodata_1580C;
 void fn_1_2D79C(void* range, void* list, s32 mask, u8 id);
 void fn_1_2B4A0(void** out, Node* n);
 u8 fn_1_C15BC(void* self, s32 bit);
-f32 sqrtf(f32 x);
+#include "fake_tgmath.h"
 
 u32 fn_1_E024C(void* self, void* obj) {
     (*(void (**)(void*))(*(char**)obj + 0x28))(obj);
