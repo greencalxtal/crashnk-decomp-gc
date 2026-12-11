@@ -47,6 +47,7 @@ extern void fn_800E3978(void* a, s32 b, void* c);
 extern void fn_80086E74(void* a, s32 b);
 extern void fn_80086E7C(void* a);
 extern void fn_800A66FC(M44* m);
+extern void fn_800A6E3C(void* out, void* m);
 }
 
 extern "C" void fn_8009BCEC() {
@@ -82,4 +83,10 @@ extern "C" void fn_8009BE1C(void* self, void* obj) {
     fn_800A66FC(&m);
     ((Obj*)obj)->vt->f330(obj, *(u16*)((char*)self + 0x4C) + 0xA, &m);
     ((Obj*)self)->vt->f74(self, &m);
+}
+
+// 0x8009BE90: forwards the matrix argument to the normaliser, with the
+// object's +0xC vector as the destination.
+extern "C" void fn_8009BE90(void* self, void* m) {
+    fn_800A6E3C((char*)self + 0xC, m);
 }

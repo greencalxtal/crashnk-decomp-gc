@@ -43,3 +43,8 @@ extern "C" void fn_800ABCBC() {
     fn_800ADC60(e1, v1);
     fn_80056738(object, &table->f2C, &table->f38, &table->f44, index);
 }
+
+// 0x800ABD90: returns the global object pointer.
+extern "C" void* fn_800ABD90() {
+    return lbl_80239A98;
+}

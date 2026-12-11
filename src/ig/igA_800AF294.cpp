@@ -101,3 +101,8 @@ extern "C" void fn_800AF4A4(void* out, void* unused, u8* b) {
     }
     *(void**)out = result;
 }
+
+// 0x800AF54C: element size getter.
+extern "C" igS32 fn_800AF54C() {
+    return 4;
+}
