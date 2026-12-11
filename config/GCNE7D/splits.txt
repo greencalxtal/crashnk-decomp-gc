@@ -6458,6 +6458,9 @@ main/twins/t_800a24e0.cpp:
 main/twins/t_800a252c.cpp:
 	.text       start:0x800A252C end:0x800A253C
 
+ig/igA_800A253C.cpp:
+	.text       start:0x800A253C end:0x800A2608
+
 main/twins/t_800a2608.cpp:
 	.text       start:0x800A2608 end:0x800A2648
 

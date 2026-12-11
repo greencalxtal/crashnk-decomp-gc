@@ -897,3 +897,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A66FC.cpp` | `fn_800A6F18` | 160 | 97.4 | translation column += m*(v,1); same four fmadd chains, two words scheduled differently |
 | `ig/igA_800A66FC.cpp` | `fn_800A6FB8` | 208 | 26.9 | per-row scale by w*v; retail unrolls all four rows reloading w, mwcc keeps the loop |
 | `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | n/a | identity then diagonal scale; retail calls fn_800A66FC, mwcc inlines the identity (0xA4 vs 0x50), so objdiff cannot score the pair |
+| `ig/igA_800A253C.cpp` | `fn_800A253C` | 204 | 57.2 | table setup: same fn_80056B18/fn_800566BC/fn_80056674/fn_800ADC60/fn_80056738 calls with the traced arguments and the lbl_80206550 offsets (+8, +0x20/+0x28/+0x30); retail keeps the table base in r31 and uses _savegpr_29, mwcc rematerialises the base and needs only r30/r31 |
