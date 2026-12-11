@@ -9,9 +9,7 @@
 
 struct Eq257E14Vt {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();      // vtable +0x0C
+    virtual void v1();      // vtable +0x0C (mwcc puts 2 entries before the first)
 };
 
 struct Eq257E14Obj {
@@ -34,7 +32,7 @@ extern void ${s8}(Eq257E14Obj* self, void* p, int n);
 extern "C" Eq257E14Obj* ${name}(Eq257E14Obj* self, short flag) {
     if (self != 0) {
         self->vt = (Eq257E14Vt*)&${s1};
-        self->vt->v3();
+        self->vt->v1();
         ${s2}(self, 1);
         if (self != 0) {
             self->vt = (Eq257E14Vt*)&${s3};

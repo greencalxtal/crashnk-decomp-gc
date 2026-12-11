@@ -27,7 +27,7 @@ extern "C" void fn_8006F054(igResult* out, void* self, void* src, igU32 start, i
     for (igU32 p = firstPage; p <= lastPage; p++) {
         void* page = lbl_80233B7C[p & 0x3F];
         if (!page) {
-            page = ((void* (*)(void*, igU32))((void**)*(void**)self)[29])(self, 0x1000);
+            page = ((void* (*)(void*, igU32))((void**)*(void**)self)[31])(self, 0x1000);
             memset(page, 0, 0x1000);
             lbl_80233B7C[p & 0x3F] = page;
         }

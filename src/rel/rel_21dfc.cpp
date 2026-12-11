@@ -18,8 +18,6 @@ static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, off); }
 
 struct InputInterface {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

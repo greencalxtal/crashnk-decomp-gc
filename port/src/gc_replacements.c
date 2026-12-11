@@ -301,3 +301,51 @@ void fn_800081C4(void *exception, void *object, void (*dtor)(void *))
         dtor(object);
     port_trap("fn_800081C4", __builtin_return_address(0));
 }
+
+/* CodeWarrior float-to-unsigned helper (runtime.s 0x800075F0). The only
+ * linked caller (igA_800B2478) declares it igU32(igF32), so the parameter is
+ * float here: negatives clamp to 0, values at or above 2^32-1 to 0xFFFFFFFF,
+ * and values at or above 2^31 go through the +2^31 split retail uses (fctiwz
+ * truncates toward zero). */
+unsigned long __cvt_fp2unsigned(float v)
+{
+    if (v < 0.0f)
+        return 0;
+    if (v >= 4294967295.0f)
+        return 0xFFFFFFFFUL;
+    if (v >= 2147483648.0f)
+        return (unsigned long)(v - 2147483648.0f) + 0x80000000UL;
+    return (unsigned long)v;
+}
+
+/* Dolphin VI wait for vertical retrace (vi.c). The port has no video
+ * hardware to pace against; a no-op keeps the boot code's loop counters
+ * correct without the 60 Hz stall. */
+void VIWaitForRetrace(void)
+{
+}
+
+/* MSL fdlibm log (src/runtime/MSL_C/Math/e_log.c); the host libm replaces it. */
+double __ieee754_log(double x)
+{
+    return log(x);
+}
+
+/* CodeWarrior signed-long-long to float helper (runtime.s 0x800075F0 area).
+ * The only linked caller declares f32 __cvt_sll_flt(s64), so a host cast is
+ * the same round-to-nearest conversion. */
+float __cvt_sll_flt(long long v)
+{
+    return (float)v;
+}
+
+/* Dolphin OS thread resume (OSThread.c, DOL 0x80181FF0). The port runs the
+ * game on one host thread, so retail's run-queue and priority work has no
+ * meaning; keep the suspend-count bookkeeping and its clamp at zero
+ * (thread + 0x2CC) that the callers rely on. */
+void OSResumeThread(void *thread)
+{
+    long *suspend = (long *)((char *)thread + 0x2CC);
+    long count = *suspend - 1;
+    *suspend = count < 0 ? 0 : count;
+}

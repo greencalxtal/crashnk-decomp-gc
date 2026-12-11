@@ -49,7 +49,7 @@ DEFINES = ["PORT=1"]
 # Headers of include/ exposed to port sources. The rest of include/ (stdio.h,
 # string.h, stdlib.h, stdarg.h, stddef.h, stdbool.h, sdk/) is the MSL/SDK
 # tree and would shadow the host libc.
-OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h"]
+OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h", "fake_tgmath.h"]
 
 # Units never compiled by the port, with the reason.
 REPLACED = [
@@ -80,7 +80,7 @@ SHIMS = [
     ("libc-size-t", r"\.(cpp|c)$",
      r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?[A-Za-z_][\w \t\*]*?\b'
      r'(?:memset|memcpy|memmove|memcmp|strncpy|strlen)\()'
-     r'([^;{}\n]*?)\b(u32|unsigned long|unsigned int|igU32|igSize)\b([^;{}\n]*)\);',
+     r'([^;{}\n]*?)\b(u32|unsigned long|unsigned int|unsigned|igU32|igSize)\b([^;{}\n]*)\);',
      r'\1\2\3size_t\5);',
      'the decompiled declaration uses the mwcc size type (u32/unsigned long); the '
      'host libc uses size_t, which is `unsigned int` on ILP32 (a conflicting C declaration)'),
@@ -97,9 +97,13 @@ SHIMS = [
      '#include <stdarg.h>',
      'the SDK stdarg header is not in the port include overlay; the host stdarg has the same va_list'),
     ("strlen-size-t", r"\.(cpp|c)$",
-     r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igSize|unsigned)([ \t]+strlen\()',
+     r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igU32|igSize|unsigned|int)([ \t]+strlen\()',
      r'\1\2size_t\3',
      'strlen returns size_t in the host libc; the decompiled declaration uses unsigned long'),
+    ("declspec-ctors", r"\.(cpp|c)$",
+     r'__declspec\(section "\.ctors"\)',
+     '__attribute__((section(".ctors")))',
+     'mwcc `__declspec(section ...)` has no g++ spelling; the attribute selects the same section'),
     ("fwd-call-decl", r"twins/.*\.cpp$",
      rf'extern\s+"C"\s+void\s+({FWD_LIBC})\(\);\s*\n',
      '',
@@ -110,10 +114,29 @@ SHIMS = [
      r'\1((void (*)(void))\2)();',
      'the same thunk calls it with no arguments: call through a void(*)(void) cast so the '
      'arguments stay in the registers (the passthrough the retail thunk does)'),
+    ("fwd-call-cast-strchr", r"twins/.*\.cpp$",
+     r'(?m)^([ \t]*)\(\(void \(\*\)\(void\)\)(strchr|strrchr)\)\(\);$',
+     r'\1((void (*)(void))(char* (*)(char*, int))\2)();',
+     'strchr/strrchr are an overload set in C++: cast through the exact C signature to select it'),
+    ("fwd-call-cast-strstr", r"twins/.*\.cpp$",
+     r'(?m)^([ \t]*)\(\(void \(\*\)\(void\)\)strstr\)\(\);$',
+     r'\1((void (*)(void))(char* (*)(char*, const char*))strstr)();',
+     'strstr is an overload set in C++: cast through the exact C signature to select it'),
+    ("fwd-call-cast-memchr", r"twins/.*\.cpp$",
+     r'(?m)^([ \t]*)\(\(void \(\*\)\(void\)\)memchr\)\(\);$',
+     r'\1((void (*)(void))(void* (*)(void*, int, size_t))memchr)();',
+     'memchr is an overload set in C++: cast through the exact C signature to select it'),
     ("tentative-array-extern", r"\.(cpp|c)$",
      r'(?m)^void\* (lbl_\w+)\[\];$',
      r'extern void* \1[];',
      'mwcc accepts a tentative array definition at namespace scope; C++ needs the extern'),
+    ("libc-redecl", r"\.(cpp|c)$",
+     r'(?m)^[ \t]*(?:extern[ \t]+"C"[ \t]+)?(?:void|char|int|s32|igS32|u32|igU32|unsigned|size_t)'
+     r'(?:[ \t]+int)?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strncpy|memcpy|memset|memmove|memcmp)'
+     r'[ \t]*\([^;\n]*\);[ \t]*\n',
+     '',
+     'the host libc headers (force-included by the prelude) already declare these functions; '
+     'the decompiled prototypes differ in return type or const-ness, which C++ rejects'),
 ]
 
 

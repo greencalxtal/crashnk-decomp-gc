@@ -17,7 +17,7 @@ struct Eq226F44Obj {
     void** vt;  // 0x00
     u32 pad4;
     Eq226F44Ref* f68p;
-    u8 pad8[0x60];
+    u8 pad8[0x5C];
     Eq226F44Ref* f68;   // 0x68
 };
 

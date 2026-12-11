@@ -11,9 +11,7 @@
 #include "rel/twins.h"
 
 struct Eq2430B8ElemVt {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2(int one);   // vtable +0x08
+    virtual void v2(int one);   // vtable +0x08 (first declared virtual)
 };
 
 struct Eq2430B8Elem {

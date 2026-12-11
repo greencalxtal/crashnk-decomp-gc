@@ -40,13 +40,13 @@ typedef igU32 (*Fn6C)(void* self);
 typedef void* (*Fn50)(void* self);
 typedef void (*Fn58)(void* out, void* self, igU32 a, igU32 b);
 
-static inline Fn70 vt70(void* o) { return (Fn70)((void**)*(void**)o)[26]; }
-static inline Fn78 vt78(void* o) { return (Fn78)((void**)*(void**)o)[28]; }
-static inline Fn64 vt64(void* o) { return (Fn64)((void**)*(void**)o)[23]; }
-static inline Fn68 vt68(void* o) { return (Fn68)((void**)*(void**)o)[24]; }
-static inline Fn6C vt6C(void* o) { return (Fn6C)((void**)*(void**)o)[25]; }
-static inline Fn50 vt50(void* o) { return (Fn50)((void**)*(void**)o)[18]; }
-static inline Fn58 vt58(void* o) { return (Fn58)((void**)*(void**)o)[20]; }
+static inline Fn70 vt70(void* o) { return (Fn70)((void**)*(void**)o)[28]; }
+static inline Fn78 vt78(void* o) { return (Fn78)((void**)*(void**)o)[30]; }
+static inline Fn64 vt64(void* o) { return (Fn64)((void**)*(void**)o)[25]; }
+static inline Fn68 vt68(void* o) { return (Fn68)((void**)*(void**)o)[26]; }
+static inline Fn6C vt6C(void* o) { return (Fn6C)((void**)*(void**)o)[27]; }
+static inline Fn50 vt50(void* o) { return (Fn50)((void**)*(void**)o)[20]; }
+static inline Fn58 vt58(void* o) { return (Fn58)((void**)*(void**)o)[22]; }
 
 extern "C" void fn_800680A0(igResult* out, Ring* self, void* arg, igU8 flag) {
     void* g = lbl_80233C80;

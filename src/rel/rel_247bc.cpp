@@ -31,8 +31,6 @@ extern f32 lbl_1_rodata_140E8;
 // vtable at offset 0 of the argument; mwcc puts the first declared virtual at
 // vtable+8, so 13 dummies put v3C at the retail 0x3C.
 struct VObject {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -49,8 +47,6 @@ struct VObject {
 
 // vtable at offset 0 of the second interface; 10 dummies put v30 at 0x30.
 struct VArg {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

@@ -42,7 +42,7 @@ static inline void dropRef(igObject* p) {
 }
 
 static inline void* slot4C(void* o) {
-    return ((void* (*)(void*))((void**)*(void**)o)[17])(o);
+    return ((void* (*)(void*))((void**)*(void**)o)[19])(o);
 }
 
 extern "C" void fn_800658A4(void* self, void* a1, void* a2) {
