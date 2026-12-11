@@ -5268,7 +5268,7 @@ rel/rel_bdc5c.cpp:
 rel/twins/t_0be090.cpp:
 	.text       start:0x000BE090 end:0x000BE0D0
 
-auto/tu_0be0d0.cpp:
+rel/rel_be0d0.cpp:
 	.text       start:0x000BE0D0 end:0x000BE768
 
 rel/twins/t_0be768.cpp:
