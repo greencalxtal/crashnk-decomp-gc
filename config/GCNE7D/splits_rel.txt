@@ -1212,8 +1212,11 @@ rel/twins/t_021648.cpp:
 rel/rel_21668.cpp:
 	.text       start:0x00021668 end:0x00021670
 
-auto/tu_021670.cpp:
-	.text       start:0x00021670 end:0x00021934
+rel/rel_21670.cpp:
+	.text       start:0x00021670 end:0x00021728
+
+auto/tu_021728.cpp:
+	.text       start:0x00021728 end:0x00021934
 
 rel/twins/t_021934.cpp:
 	.text       start:0x00021934 end:0x0002197C

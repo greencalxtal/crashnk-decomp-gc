@@ -1193,3 +1193,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_13b304.cpp` | `fn_1_13B388` | 224 | 78.7 | singleton allocation, field init and two device meta registrations; same slots and stores, different register use |
 | `rel/rel_13b304.cpp` | `fn_1_13B468` | 264 | 79.5 | device state machine: same state classes, vtable slots 0x90/0x94 and restart-after-change loop; schedule differs |
 | `rel/rel_13b304.cpp` | `fn_1_13B570` | 68 | 62.1 | appends a (handler, argument) pair to the two six-entry tables; same stores and bound check, different addressing |
+| `rel/rel_21670.cpp` | `fn_1_21670` | 184 | 73.4 | maximum over one 20-byte group of the table at +0x158, with retail's duplicate call on the non-maximum path; register use differs |
