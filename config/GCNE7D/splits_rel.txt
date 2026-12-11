@@ -13936,7 +13936,13 @@ rel/twins/t_1db9e8.cpp:
 	.text       start:0x001DB9E8 end:0x001DBA08
 
 auto/tu_1dba08.cpp:
-	.text       start:0x001DBA08 end:0x001DC6FC
+	.text       start:0x001DBA08 end:0x001DBD08
+
+rel/rel_1dbd08.cpp:
+	.text       start:0x001DBD08 end:0x001DC1D0
+
+auto/tu_1dc1d0.cpp:
+	.text       start:0x001DC1D0 end:0x001DC6FC
 
 rel/twins/t_1dc6fc.cpp:
 	.text       start:0x001DC6FC end:0x001DC70C
