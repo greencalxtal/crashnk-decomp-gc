@@ -3954,8 +3954,11 @@ auto/tu_08196c.cpp:
 rel/rel_81ebc.cpp:
 	.text       start:0x00081EBC end:0x00081EC4
 
+rel/equiv_81ec4.cpp:
+	.text       start:0x00081EC4 end:0x00082618
+
 auto/tu_081ec4.cpp:
-	.text       start:0x00081EC4 end:0x00083138
+	.text       start:0x00082618 end:0x00083138
 
 rel/rel_83138.cpp:
 	.text       start:0x00083138 end:0x00083140
