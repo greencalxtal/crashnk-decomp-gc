@@ -56,14 +56,17 @@ extern "C" void fn_8005D51C(void* self, igS32 index, igObject** value) {
 
 extern "C" void fn_8005D484(void* self, igS32 index, igObject* value) {
     igObjectArray* a = (igObjectArray*)self;
-    igObject* old = a->_data[index];
+    // index is a byte offset into the data array (retail lwzx/stwx, no
+    // scaling): the callers pass the field's offset straight through.
+    igObject** slot = (igObject**)((char*)a->_data + index);
+    igObject* old = *slot;
     if (a->_flag3C || a->_flag35) {
         if (value)
             value->addRef();
         if (old)
             old->release();
     }
-    a->_data[index] = value;
+    *(igObject**)((char*)a->_data + index) = value;
 }
 
 extern "C" igS32 fn_8005D540() {
