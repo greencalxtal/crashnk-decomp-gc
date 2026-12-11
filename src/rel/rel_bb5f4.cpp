@@ -64,17 +64,20 @@ static inline u32 readBits(Stream* s, u32 n) {
     if (pos + n > s->count)
         return 0;
     u32 v = 0;
-    for (u32 i = 0; i < n; i++) {
-        u32 b = pos + i;
-        v = (v << 1) | ((s->data[b >> 3] >> (7 - (b & 7))) & 1);
-    }
+    for (u32 i = 0; i < n; i++)
+        v |= (u32)((s->data[(pos + i) >> 3] >> ((pos + i) & 7)) & 1) << i;
     s->index = pos + n;
     return v;
 }
 
+static inline u32 bswap32(u32 v) {
+    return (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) |
+           (v << 24);
+}
+
 void fn_1_BB5F4(Out* self, Stream* s) {
     fn_1_B71A8(self, s);
-    s16 v = (s16)readBits(s, 0x10);
+    s16 v = (s16)bswap32(readBits(s, 0x10));
     if (readBit(s))
         v = -v;
     self->s70 = v;

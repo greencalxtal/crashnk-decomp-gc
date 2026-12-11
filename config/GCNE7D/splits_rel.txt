@@ -5457,7 +5457,7 @@ rel/rel_c5ef0.cpp:
 rel/twins/t_0c5f68.cpp:
 	.text       start:0x000C5F68 end:0x000C5FD0
 
-auto/tu_0c5fd0.cpp:
+rel/rel_c5fd0.cpp:
 	.text       start:0x000C5FD0 end:0x000C62C0
 
 rel/twins/t_0c62c0.cpp:
@@ -5477,7 +5477,7 @@ rel/rel_c63a8.cpp:
 rel/twins/t_0c63ec.cpp:
 	.text       start:0x000C63EC end:0x000C644C
 
-auto/tu_0c644c.cpp:
+rel/rel_c644c.cpp:
 	.text       start:0x000C644C end:0x000C6718
 
 rel/twins/t_0c6718.cpp:
