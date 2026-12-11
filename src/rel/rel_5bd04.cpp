@@ -28,7 +28,7 @@ static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 
 extern "C" {
 void* fn_1_4EDD8(void*, s32);
-s32 fn_1_4F054(void*, s8);
+s32 fn_1_4F054(void*, void*, s8);
 u8 fn_1_5B798(void*);
 void fn_1_5B938(void*);
 u8 fn_1_6127C(void*);
@@ -40,7 +40,7 @@ void fn_1_6C43C(void*, s32);
 void* fn_1_6C4B4(void*);
 void fn_1_6C4C0(void*);
 void fn_1_6C5CC(void*, void*, f32);
-u8 fn_8005A5AC(s32);
+u8 fn_8005A5AC(u32 object, s32 meta);
 void fn_800A211C(void*, void*, f32);
 void fn_800A6EFC(void*, f32*);
 void fn_800A7610(f32*, f32);
@@ -124,7 +124,7 @@ extern "C" void fn_1_5BD04(void* self_) {
 
     if (*(u32*)B(self, 0x40) != 0) {
         u32 r30 = fn_1_6C3DC(*(void**)B(self, 0x40), 0);
-        if (r30 != 0 && fn_8005A5AC(lbl_802420A0) != 0) {
+        if (r30 != 0 && fn_8005A5AC(r30, lbl_802420A0) != 0) {
             // keep r30
         } else {
             r30 = 0;
@@ -308,7 +308,7 @@ pressure:
     }
 
     if ((s8)state != *(s8*)B(w38, 0x1E)) {
-        *(s32*)B(self, 0xC9C) = fn_1_4F054(&lbl_1_bss_12C5C, state);
+        *(s32*)B(self, 0xC9C) = fn_1_4F054((void*)lbl_1_bss_12C5C, w38, state);
     }
     fn_1_6C0D8(*(void**)B(self, 0x38));
     fn_1_6C4C0(*(void**)B(self, 0x3C));
@@ -539,7 +539,7 @@ extern "C" void fn_1_5CDEC(void* self_) {
                     u8 r5 = 0;
                     if (*(s32*)B(lbl_1_bss_28B0, 0x24C) < 6 && *(u8*)B(src, 0x38) == 0 &&
                         *(s32*)B(self, 0x8B0) != -1) {
-                        u8* e = (u8*)fn_1_4EDD8(&lbl_1_bss_12C5C, 0);
+                        u8* e = (u8*)fn_1_4EDD8((void*)lbl_1_bss_12C5C, *(s32*)B(self, 0x8B0));
                         f32 frac = *(f32*)B(e, 8) / *(f32*)B(e, 0xC);
                         if (frac == *(f32*)B(e, 0x44) && frac > 0.05f) r5 = 1;
                     }
