@@ -3,12 +3,17 @@
 
 Classes:
   hot    entered in at least --hot-share of the frame windows considered
-         (windows after --hot-from / before --hot-to seconds), i.e. runs
-         every frame of the part of the session that was measured;
+         (by default the windows taken during the race of an --auto run,
+         otherwise all of them; --hot-from / --hot-to select by time),
+         i.e. runs every frame of the part of the session that was measured;
   cold   entered at least once (entry breakpoint or PC sample), not hot;
-  never  never entered in this session.
+  never  never entered in any of the runs.
 
-Usage: tools/census/report.py <out dir> [--hot-from S] [--hot-to S]
+Several runs (for instance an --auto run and a --play session) can be
+merged: a function counts as entered if any run entered it.
+
+Usage: tools/census/report.py <out dir> [<out dir> ...] [--into DIR]
+                              [--hot-from S] [--hot-to S] [--hot-share F]
 """
 
 import argparse
@@ -28,7 +33,8 @@ DECOMPILED = ("matched", "equivalent", "matching-for")
 
 def load_records(path):
     rec = {"samples": defaultdict(int), "coverage": set(), "rounds": [],
-           "rel_base": None, "start": None, "end": None, "last_t": 0.0}
+           "rel_base": None, "start": None, "end": None, "last_t": 0.0,
+           "race_t": None, "path": str(path)}
     for line in Path(path).read_text().splitlines():
         try:
             r = json.loads(line)
@@ -48,7 +54,49 @@ def load_records(path):
             rec["rel_base"] = int(r["base"], 16)
         elif kind in ("start", "end"):
             rec[kind] = r
+        elif kind == "race":
+            rec["race_t"] = r["t"]
     return rec
+
+
+REL_SPAN = 0x400000   # main.rel with its bss is about 3.3 MB
+
+
+def merge_records(recs):
+    """Merge runs into one record.  REL addresses are moved to the load
+    address of the first run that has one (OSLink places the REL at the
+    same address in every boot, so this is normally a no-op)."""
+    base0 = next((r["rel_base"] for r in recs if r["rel_base"]), None)
+
+    def move(pc, base):
+        if base and base0 and base != base0 and base <= pc < base + REL_SPAN:
+            return pc - base + base0
+        return pc
+
+    out = {"samples": defaultdict(int), "coverage": set(), "rounds": [],
+           "rel_base": base0, "runs": recs}
+    for r in recs:
+        b = r["rel_base"]
+        for pc, n in r["samples"].items():
+            out["samples"][move(pc, b)] += n
+        out["coverage"] |= {move(pc, b) for pc in r["coverage"]}
+        for w in r["rounds"]:
+            out["rounds"].append(dict(w, hits={move(h, b) for h in w["hits"]},
+                                      run=r))
+    return out
+
+
+def window_used(w, hot_from, hot_to):
+    """Default (hot_from None): the race part of an --auto run, every window
+    of other runs."""
+    if not w.get("ok"):
+        return False
+    if hot_from is None:
+        race_t = w["run"]["race_t"]
+        lo = race_t if race_t is not None else 0.0
+    else:
+        lo = hot_from
+    return w["t"] >= lo and (hot_to is None or w["t"] <= hot_to)
 
 
 def table(rows, header):
@@ -67,7 +115,7 @@ def pct(a, b):
     return "%.1f%%" % (100.0 * a / b) if b else "-"
 
 
-def classify(space, rec, hot_from=0.0, hot_to=None, hot_share=0.9):
+def classify(space, rec, hot_from=None, hot_to=None, hot_share=0.9):
     """Return (funcs by address, class by address, per-function samples,
     per-function window count, windows considered)."""
     funcs = {f.addr: f for f in space.funcs if f.size}
@@ -80,8 +128,7 @@ def classify(space, rec, hot_from=0.0, hot_to=None, hot_share=0.9):
         else:
             unknown += n
     entered = set(samples) | {pc for pc in rec["coverage"] if pc in funcs}
-    windows = [r for r in rec["rounds"] if r.get("ok")
-               and r["t"] >= hot_from and (hot_to is None or r["t"] <= hot_to)]
+    windows = [w for w in rec["rounds"] if window_used(w, hot_from, hot_to)]
     in_windows = defaultdict(int)
     for r in windows:
         for h in r["hits"]:
@@ -135,34 +182,51 @@ def fmt_class_table(rows, label, sort_key=None):
                        "never KB (fns)", "run"))
 
 
-def build_report(out_dir, space, hot_from=0.0, hot_to=None, hot_share=0.9):
-    out_dir = Path(out_dir)
-    rec = load_records(out_dir / "samples.jsonl")
+def build_report(run_dirs, space, hot_from=None, hot_to=None, hot_share=0.9,
+                 into=None):
+    if isinstance(run_dirs, (str, Path)):
+        run_dirs = [run_dirs]
+    run_dirs = [Path(d) for d in run_dirs]
+    out_dir = Path(into) if into else run_dirs[0]
+    out_dir.mkdir(parents=True, exist_ok=True)
+    runs = [load_records(d / "samples.jsonl") for d in run_dirs]
+    rec = merge_records(runs)
     if rec["rel_base"] and not space.rel_base:
         space.set_rel_base(rec["rel_base"])
     funcs, cls, samples, in_win, windows, unknown = classify(
         space, rec, hot_from, hot_to, hot_share)
     total_samples = sum(rec["samples"].values())
-    start = rec["start"] or {}
     all_f = list(funcs.values())
+    if hot_from is None:
+        used = "the race of --auto runs, all windows of other runs"
+    else:
+        used = "t >= %.0f s%s" % (hot_from, "" if hot_to is None else ", t <= %.0f s" % hot_to)
 
     L = []
     L.append("# Execution census - Crash Nitro Kart (GCNE7D)")
     L.append("")
-    L.append("Generated %s by `tools/census/report.py` from `%s`." % (
-        time.strftime("%Y-%m-%d %H:%M"), out_dir / "samples.jsonl"))
+    L.append("Generated %s by `tools/census/report.py`." % time.strftime("%Y-%m-%d %H:%M"))
     L.append("")
-    L.append("## Run")
+    L.append("## Runs")
+    L.append("")
+    run_rows = []
+    for r in runs:
+        st = r["start"] or {}
+        run_rows.append((
+            "`%s`" % r["path"], st.get("mode", "?"), st.get("backend", "?"),
+            "%.0f" % r["last_t"],
+            "-" if r["race_t"] is None else "%.0f" % r["race_t"],
+            "`0x%08x`" % r["rel_base"] if r["rel_base"] else "unknown",
+            sum(r["samples"].values()),
+            len([a for a in r["coverage"] if a in funcs]),
+            "%d/%d" % (len([w for w in r["rounds"] if w.get("ok")]), len(r["rounds"]))))
+    L.append(table(run_rows, ("samples.jsonl", "mode", "video", "length (s)", "race from (s)",
+                              "REL base", "PC samples", "entered (breakpoints)",
+                              "frame windows ok/all")))
     L.append("")
     L.append(table([
-        ("mode", start.get("mode", "?")),
-        ("length", "%.0f s" % rec["last_t"]),
-        ("REL load address", "`0x%08x`" % rec["rel_base"] if rec["rel_base"] else "unknown"),
-        ("PC samples", total_samples),
-        ("functions entered (breakpoints)", len([a for a in rec["coverage"] if a in funcs])),
-        ("frame windows", "%d complete, %d used (t >= %.0f s%s)" % (
-            len([r for r in rec["rounds"] if r.get("ok")]), len(windows), hot_from,
-            "" if hot_to is None else ", t <= %.0f s" % hot_to)),
+        ("functions entered, all runs", len([a for a in funcs if cls[a] != "never"])),
+        ("frame windows used for hot", "%d (%s)" % (len(windows), used)),
         ("hot threshold", "entered in >= %.0f%% of the windows used" % (100 * hot_share)),
         ("samples outside any sized function", "%d (%s)" % (unknown, pct(unknown, total_samples))),
     ], ("", "")))
@@ -230,12 +294,13 @@ def build_report(out_dir, space, hot_from=0.0, hot_to=None, hot_share=0.9):
     if rec["rounds"]:
         L.append("## Frame windows")
         L.append("")
-        L.append("Time, functions armed, functions entered within one frame.")
+        L.append("Run, time, functions armed, functions entered within one frame.")
         L.append("")
-        L.append(table([("%.0f" % r["t"], r["armed"], len(r["hits"]),
-                         "yes" if r.get("ok") else "no (timeout)")
+        L.append(table([(runs.index(r["run"]) + 1, "%.0f" % r["t"], r["armed"], len(r["hits"]),
+                         ("yes" if window_used(r, hot_from, hot_to) else "no")
+                         if r.get("ok") else "no (timeout)")
                         for r in rec["rounds"]],
-                       ("t (s)", "armed", "entered", "complete")))
+                       ("run", "t (s)", "armed", "entered", "used for hot")))
         L.append("")
 
     (out_dir / "report.md").write_text("\n".join(L) + "\n")
@@ -254,15 +319,17 @@ def build_report(out_dir, space, hot_from=0.0, hot_to=None, hot_share=0.9):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("out", help="census output directory (holds samples.jsonl)")
+    ap.add_argument("out", nargs="+", help="census output directories (hold samples.jsonl)")
+    ap.add_argument("--into", default=None,
+                    help="where report.md and functions.tsv go (default: the first run)")
     ap.add_argument("--repo", default=str(Path(__file__).resolve().parents[2]))
-    ap.add_argument("--hot-from", type=float, default=0.0,
-                    help="ignore frame windows before this many seconds")
+    ap.add_argument("--hot-from", type=float, default=None,
+                    help="use frame windows from this many seconds on (all runs)")
     ap.add_argument("--hot-to", type=float, default=None)
     ap.add_argument("--hot-share", type=float, default=0.9)
     args = ap.parse_args()
     build_report(args.out, AddressSpace(args.repo), args.hot_from, args.hot_to,
-                 args.hot_share)
+                 args.hot_share, args.into)
 
 
 if __name__ == "__main__":
