@@ -15,10 +15,10 @@ extern igMetaObject* lbl_802339F0;
 extern char lbl_801FC168[];
 extern void* lbl_80232EC0;
 void* fn_800575B0(void* arg);
-void fn_80072D28(igS32 v);
+void fn_80072D28(void* field, igS32 v);
 void fn_800600C0(void* o);
-igU32 fn_8005A648(igU32 size);
-void fn_8005A814(void* p);
+igU32 fn_8005A648(void* self, igU32 size);
+void fn_8005A814(void* self, void* p);
 }
 
 extern "C" void fn_80067E44() {
@@ -26,8 +26,7 @@ extern "C" void fn_80067E44() {
     char* base = lbl_801FC168;
     igS32 n = fn_80056B18(meta);
     fn_800566BC(meta, base + 0x1C, 9);
-    fn_80056674(meta, n);
-    fn_80072D28(4);
+    fn_80072D28(fn_80056674(meta, n), 4);
     void* field = fn_80056674(meta, n + 8);
     if (lbl_80232EC0 == 0)
         lbl_80232EC0 = fn_800575B0(lbl_802329D0->_34);
@@ -56,10 +55,10 @@ extern "C" void fn_80067FC4(void* a) {
 }
 
 extern "C" void fn_80068020(void* self) {
-    *(igU32*)((char*)self + 0x24) = fn_8005A648(*(igU32*)((char*)self + 0x18) * 4);
+    *(igU32*)((char*)self + 0x24) = fn_8005A648(self, *(igU32*)((char*)self + 0x18) * 4);
 }
 
 extern "C" void fn_80068058(void* self) {
-    fn_8005A814(*(void**)((char*)self + 0x24));
+    fn_8005A814(self, *(void**)((char*)self + 0x24));
     *(igU32*)((char*)self + 0x24) = 0;
 }
