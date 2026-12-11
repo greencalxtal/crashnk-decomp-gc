@@ -5558,13 +5558,13 @@ rel/twins/t_0c30fc.cpp:
 rel/rel_c312c.cpp:
 	.text       start:0x000C312C end:0x000C325C
 
-auto/tu_0c325c.cpp:
+rel/rel_c325c.cpp:
 	.text       start:0x000C325C end:0x000C34B8
 
 rel/equiv_0c34b8.cpp:
 	.text       start:0x000C34B8 end:0x000C3564
 
-auto/tu_0c3564.cpp:
+rel/rel_c3564.cpp:
 	.text       start:0x000C3564 end:0x000C37F8
 
 rel/twins/t_0c37f8.cpp:
@@ -6230,7 +6230,10 @@ rel/twins/t_0cf230.cpp:
 	.text       start:0x000CF230 end:0x000CF234
 
 auto/tu_0cf234.cpp:
-	.text       start:0x000CF234 end:0x000CF918
+	.text       start:0x000CF234 end:0x000CF8AC
+
+rel/rel_cf8ac.cpp:
+	.text       start:0x000CF8AC end:0x000CF918
 
 rel/twins/t_0cf918.cpp:
 	.text       start:0x000CF918 end:0x000CF96C
@@ -6251,8 +6254,11 @@ rel/twins/t_0cfd00.cpp:
 rel/rel_cfd30.cpp:
 	.text       start:0x000CFD30 end:0x000CFE74
 
-auto/tu_0cfe74.cpp:
-	.text       start:0x000CFE74 end:0x000D0728
+rel/rel_cfe74.cpp:
+	.text       start:0x000CFE74 end:0x000D0128
+
+auto/tu_0d0128.cpp:
+	.text       start:0x000D0128 end:0x000D0728
 
 rel/equiv_0d0728.cpp:
 	.text       start:0x000D0728 end:0x000D07D4
@@ -6419,8 +6425,11 @@ rel/rel_d3990.cpp:
 rel/twins/t_0d3a54.cpp:
 	.text       start:0x000D3A54 end:0x000D3ABC
 
-auto/tu_0d3abc.cpp:
-	.text       start:0x000D3ABC end:0x000D40E8
+rel/rel_d3abc.cpp:
+	.text       start:0x000D3ABC end:0x000D3B60
+
+auto/tu_0d3b60.cpp:
+	.text       start:0x000D3B60 end:0x000D40E8
 
 rel/rel_d40e8.cpp:
 	.text       start:0x000D40E8 end:0x000D4438
@@ -6517,7 +6526,10 @@ rel/equiv_0d6a74.cpp:
 	.text       start:0x000D6A74 end:0x000D6B20
 
 auto/tu_0d6b20.cpp:
-	.text       start:0x000D6B20 end:0x000D7D14
+	.text       start:0x000D6B20 end:0x000D78AC
+
+rel/rel_d78ac.cpp:
+	.text       start:0x000D78AC end:0x000D7D14
 
 rel/twins/t_0d7d14.cpp:
 	.text       start:0x000D7D14 end:0x000D7D44
@@ -6616,7 +6628,13 @@ rel/twins/t_0dd4c8.cpp:
 	.text       start:0x000DD4C8 end:0x000DD530
 
 auto/tu_0dd530.cpp:
-	.text       start:0x000DD530 end:0x000DE898
+	.text       start:0x000DD530 end:0x000DE11C
+
+rel/rel_de11c.cpp:
+	.text       start:0x000DE11C end:0x000DE44C
+
+auto/tu_0de44c.cpp:
+	.text       start:0x000DE44C end:0x000DE898
 
 rel/equiv_0de898.cpp:
 	.text       start:0x000DE898 end:0x000DE944
