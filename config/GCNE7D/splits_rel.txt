@@ -5514,7 +5514,7 @@ rel/rel_c51c4.cpp:
 rel/twins/t_0c522c.cpp:
 	.text       start:0x000C522C end:0x000C5294
 
-auto/tu_0c5294.cpp:
+rel/rel_c5294.cpp:
 	.text       start:0x000C5294 end:0x000C57FC
 
 rel/twins/t_0c57fc.cpp:
