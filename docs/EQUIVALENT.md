@@ -1578,3 +1578,34 @@ batch above (`nm -u` equals each retail object's undefined set plus only
 | `rel/rel_5feec.cpp` | `fn_1_60484` | 588 | 63.0 | same state reset and widget clears at +0x38/+0x40/+0x3C; register allocation only |
 | `rel/rel_5feec.cpp` | `fn_1_606D0` | 1436 | 63.0 | same two-widget lean update with the 0.5 threshold hysteresis; the paired-single vector code is written as scalar C |
 | `rel/rel_5feec.cpp` | `fn_1_60C6C` | 728 | 63.0 | same lean fraction and fn_1_1DE3EC submit; the widget direction mix is scheduled differently |
+| `rel/rel_21c18.cpp` | `fn_1_21C18` | 80 | 85.0 | input-state reset: same state-byte/argument branch and fn_1_20DC4 forwarder; the else branch's dead float arguments are kept to mirror retail's loads (unit score) |
+| `rel/rel_21dfc.cpp` | `fn_1_21DFC` | 124 | 83.3 | controller manager query: same 0x2C slot loop and all-ok accumulator; register colouring differs (unit score) |
+| `rel/rel_21dfc.cpp` | `fn_1_21E78` | 184 | 83.3 | running max over slot 0x30, including retail's second call when the maximum wins; float compare schedule differs (unit score) |
+| `rel/rel_21dfc.cpp` | `fn_1_21F30` | 160 | 83.3 | 64-bit slot sum returned in r3/r4 without carry propagation, mirrored with two u32 sums (unit score) |
+| `rel/rel_21dfc.cpp` | `fn_1_21FD0` | 48 | 83.3 | single slot 0x38 call on the first interface; register choice only (unit score) |
+| `rel/rel_21728.cpp` | `fn_1_21728` | 180 | 83.4 | per-slot id walk counting the two fn_1_215AC results; both counters returned packed in u64 (unit score) |
+| `rel/rel_21728.cpp` | `fn_1_217DC` | 148 | 83.4 | same best-id/other query and optional outputs, including the fn_1_22CF4 pair; register colouring differs (unit score) |
+| `rel/rel_21728.cpp` | `fn_1_21870` | 112 | 83.4 | best float at +0x154 entry field over the +0x158 id list, -1 when empty; register colouring differs (unit score) |
+| `rel/rel_21728.cpp` | `fn_1_218E0` | 84 | 83.4 | constructor storing both class tables in retail order, the byte at +4 and the +0x14 init; register choice only (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_236D8` | 72 | 65.5 | rumble slot switch forwarder; same fn_80174B30 arguments (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_23720` | 136 | 65.5 | zero case forwards self and the slot index to fn_1_23810 (m2c dropped them), else fills the stack block and starts the handle (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_237A8` | 40 | 65.5 | guarded slot field stores; same offsets (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_237D0` | 64 | 65.5 | slot switch forwarder with mode 2/0; same argument order (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_23810` | 64 | 65.5 | guarded handle stop and clear; same offsets (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_23850` | 36 | 65.5 | guarded two-byte store; same offsets (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_23874` | 84 | 65.5 | stack parameter block: byte/word/halfword layout at 0,4,0xC,0xE,0x10,0x12,0x14 with the fctiwz of 255*f (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_238C8` | 352 | 65.5 | two handle blocks with the one-time guards at bss+0x550..0x56C and the fn_80082ED0/fn_8008306C/fn_80082D10 calls; block fields mirror the retail stack stores (unit score) |
+| `rel/rel_236d8.cpp` | `fn_1_23A28` | 44 | 65.5 | flag store and +0x159 init call; register choice only (unit score) |
+| `rel/rel_24224.cpp` | `fn_1_24224` | 56 | 70.8 | arena registration of the 0x23C28 callback; same four arguments (unit score) |
+| `rel/rel_24224.cpp` | `fn_1_2425C` | 324 | 70.8 | channel table build: while 8 groups, per-entry xyz stores from fn_1_1798B0, closing vtable 0x2C call, global enable; the group counter advances only on a zero (unit score) |
+| `rel/rel_24224.cpp` | `fn_1_243A0` | 600 | 70.8 | per-frame channel advance: 0x10-byte entries, 0x94-byte group tables, timer decay, position wrap and max tracking, final vtable 0x24 submit; float compare schedule differs (unit score) |
+| `rel/rel_24224.cpp` | `fn_1_245F8` | 84 | 70.8 | clears the 8 entries' byte at 0x1C+0x10*i then fn_1_24688; returns self (unit score) |
+| `rel/rel_26ec8.cpp` | `fn_1_26EC8` | 696 | 81.5 | pad slots and active-list sweep with the fn_1_26B3C/fn_1_269A0/fn_1_269AC iterator, filter mask and -1/byte exits, vtable 0x10/0x14 calls; register colouring differs (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_247BC` | 64 | 75.8 | vtable 0x3C result stored at +0x9C; register choice only (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_247FC` | 40 | 75.8 | unsigned compare of the global +0x194 against the argument +0x14; register choice only (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24824` | 308 | 75.8 | speed-source select, one-time guard, <=0/>=-threshold pair, bit-7 flag test and widget sum with max; the fcmpo/cror pairs written as plain C (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24958` | 460 | 75.8 | mode switch on the source +0x2C into the state field, then two guarded widget sums; same offsets and call-free body (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24B24` | 436 | 75.8 | mode clamp to 0xC and the guarded widget sum for a mode change; same offsets (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24CD8` | 432 | 75.8 | populates +8/+0xC from arg2+0x40, byte +1 edge detect and widget sum; the m2c-broken compare is the old/new +0xC pair from the asm (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24E88` | 320 | 75.8 | timer accumulate/reset with the magic-double u32->f32 conversion and two one-time guards, then the 0x30 slot test; same thresholds (unit score) |
+| `rel/rel_247bc.cpp` | `fn_1_24FC8` | 288 | 75.8 | mode-dependent byte selects, gated flag combine and widget sum; same offsets (unit score) |
