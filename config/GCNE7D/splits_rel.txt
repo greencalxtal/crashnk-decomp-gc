@@ -839,13 +839,13 @@ auto/tu_0163a4.cpp:
 rel/twins/t_0164f8.cpp:
 	.text       start:0x000164F8 end:0x00016504
 
-auto/tu_016504_lo.cpp:
+auto/tu_016504.cpp:
 	.text       start:0x00016504 end:0x00017D24
 
 rel/rel_17d24.cpp:
 	.text       start:0x00017D24 end:0x00017F40
 
-auto/tu_016504_hi.cpp:
+auto/tu_017f40.cpp:
 	.text       start:0x00017F40 end:0x0001B790
 
 rel/equiv_01b790.cpp:
@@ -2788,7 +2788,7 @@ rel/rel_5b378.cpp:
 rel/rel_5b938.cpp:
 	.text       start:0x0005B938 end:0x0005BD04
 
-auto/tu_05b378.cpp:
+auto/tu_05bd04.cpp:
 	.text       start:0x0005BD04 end:0x0005D324
 
 rel/rel_5d324.cpp:
@@ -3044,7 +3044,7 @@ auto/tu_06b418.cpp:
 rel/rel_6b550.cpp:
 	.text       start:0x0006B550 end:0x0006B644
 
-auto/tu_06b418_1.cpp:
+auto/tu_06b644.cpp:
 	.text       start:0x0006B644 end:0x0006BC74
 
 rel/twins/t_06bc74.cpp:
@@ -6377,7 +6377,7 @@ auto/tu_0cc634.cpp:
 rel/rel_cd800.cpp:
 	.text       start:0x000CD800 end:0x000CD874
 
-auto/tu_cd874.cpp:
+auto/tu_0cd874.cpp:
 	.text       start:0x000CD874 end:0x000CEE98
 
 rel/rel_cee98.cpp:
@@ -6690,7 +6690,7 @@ rel/rel_d53d8.cpp:
 rel/rel_d546c.cpp:
 	.text       start:0x000D546C end:0x000D5794
 
-auto/tu_d5794.cpp:
+auto/tu_0d5794.cpp:
 	.text       start:0x000D5794 end:0x000D5C0C
 
 rel/rel_d5c0c.cpp:
@@ -9143,8 +9143,11 @@ rel/equiv_14d760.cpp:
 rel/equiv_14d8a0.cpp:
 	.text       start:0x0014D8A0 end:0x0014DC7C
 
-auto/tu_14dc7c.cpp:
-	.text       start:0x0014DC7C end:0x0014DE80
+rel/equiv_14dc7c.cpp:
+	.text       start:0x0014DC7C end:0x0014DD50
+
+auto/tu_14dd50.cpp:
+	.text       start:0x0014DD50 end:0x0014DE80
 
 rel/equiv_14de80.cpp:
 	.text       start:0x0014DE80 end:0x0014DFC0
@@ -9531,7 +9534,13 @@ rel/equiv_15c244.cpp:
 	.text       start:0x0015C244 end:0x0015C384
 
 auto/tu_15c384.cpp:
-	.text       start:0x0015C384 end:0x0015C980
+	.text       start:0x0015C384 end:0x0015C770
+
+rel/equiv_15c770.cpp:
+	.text       start:0x0015C770 end:0x0015C844
+
+auto/tu_15c844.cpp:
+	.text       start:0x0015C844 end:0x0015C980
 
 rel/equiv_15c980.cpp:
 	.text       start:0x0015C980 end:0x0015CAC0
