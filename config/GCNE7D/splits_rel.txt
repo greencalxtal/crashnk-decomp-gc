@@ -507,7 +507,7 @@ rel/rel_10598.cpp:
 rel/rel_105c0.cpp:
 	.text       start:0x000105C0 end:0x000105E4
 
-auto/tu_105e4.cpp:
+auto/tu_0105e4.cpp:
 	.text       start:0x000105E4 end:0x00011140
 
 rel/twins/t_011140.cpp:
@@ -5823,7 +5823,7 @@ rel/twins/t_0d4ca8.cpp:
 	.ctors      start:0x00000438 end:0x0000043C
 	.bss        start:0x00035B28 end:0x00035B40
 
-auto/tu_0d4cd8.cpp:
+rel/rel_d4cd8.cpp:
 	.text       start:0x000D4CD8 end:0x000D4E18
 
 rel/twins/t_0d4e18.cpp:
