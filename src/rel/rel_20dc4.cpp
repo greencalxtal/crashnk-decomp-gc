@@ -11,8 +11,6 @@
 typedef unsigned char u8;
 
 struct InputInterface {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

@@ -11,8 +11,6 @@
 struct Eq1A09B0Self;
 
 struct Eq1A09B0Vt {
-    virtual void v0();   // +0x00
-    virtual void v1();   // +0x04
     virtual int test(Eq1A09B0Self* self, void* item, u8* elem);   // +0x08
 };
 

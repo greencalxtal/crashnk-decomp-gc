@@ -32,9 +32,9 @@ struct Eq25057COut {
 };
 
 extern "C" {
-extern u8 ${s1};
+extern void* ${s1}(void* tree, void* parent);
 extern u8 ${s2};
-extern void* ${s3}(void* tree, void* parent);
+extern u8 ${s3};
 }
 
 extern "C" void ${name}(Eq25057COut* out, Eq25057CTree* tree, Eq25057CKey* key) {
@@ -72,10 +72,10 @@ test:
         goto store_y;
     }
 call:
-    out->f0 = ${s3}(tree, parent);
-    out->f4 = ${s1};
+    out->f0 = ${s1}(tree, parent);
+    out->f4 = ${s2};
     return;
 store_y:
     out->f0 = y;
-    out->f4 = ${s2};
+    out->f4 = ${s3};
 }

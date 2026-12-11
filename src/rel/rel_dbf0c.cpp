@@ -35,6 +35,7 @@ struct Vtbl {
     // The same slots carry different signatures per class: fn2C takes only
     // self at one site and (self, id, 1, 1) at another; fn34 takes only self
     // from the other object but (self, 0) from this one.
+    u8 pad24[8];
     void (*fn2C)(void* self, ...);          // 0x2C
     u8 (*fn30)(void* self);                // 0x30
     void (*fn34)(void* self, ...);          // 0x34

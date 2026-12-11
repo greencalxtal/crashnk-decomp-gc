@@ -18,7 +18,7 @@ typedef signed int s32;
 #ifdef PORT
 #include <string.h>
 #else
-char* strstr(const char*, const char*);
+extern "C" char* strstr(const char*, const char*);
 #endif
 
 extern "C" {

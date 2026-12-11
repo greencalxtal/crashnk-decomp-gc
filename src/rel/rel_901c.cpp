@@ -31,7 +31,7 @@ extern void* lbl_1_bss_730;
 
 void* fn_1_136A10(void*, int);
 void fn_1_6DD8(u32, u32, void*, u32, u32, int, int, int, int);
-char* strstr(const char*, const char*);
+extern "C" char* strstr(const char*, const char*);
 unsigned long strlen(const char*);
 
 void fn_1_901C(u32 a, u32 b, u32 c, u32 d, u32 e) {

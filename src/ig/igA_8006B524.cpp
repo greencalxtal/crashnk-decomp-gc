@@ -54,12 +54,12 @@ extern "C" void fn_8006BA3C(Map* self, igU32 idx);
 
 static inline void lockOut(void* out, void* obj) {
     void* vt = *(void**)obj;
-    ((void (*)(void*, void*, igS32))((void**)vt)[28])(out, obj, 1);
+    ((void (*)(void*, void*, igS32))((void**)vt)[30])(out, obj, 1);
 }
 
 static inline void unlockOut(void* out, void* obj) {
     void* vt = *(void**)obj;
-    ((void (*)(void*, void*))((void**)vt)[26])(out, obj);
+    ((void (*)(void*, void*))((void**)vt)[28])(out, obj);
 }
 
 extern "C" Map* fn_8006B524(Map* self, Owner* owner, igU32 cap) {
@@ -68,7 +68,7 @@ extern "C" Map* fn_8006B524(Map* self, Owner* owner, igU32 cap) {
     self->step = 0;
     self->cap = cap;
     void* vt = *(void**)owner->vt;
-    self->items = (Entry**)((void* (*)(void*, igU32))((void**)vt)[43])(owner->vt, cap * 4);
+    self->items = (Entry**)((void* (*)(void*, igU32))((void**)vt)[45])(owner->vt, cap * 4);
     self->locked = 0;
     return self;
 }
@@ -88,7 +88,7 @@ extern "C" void fn_8006B5DC(igU8 create) {
             igObject* o = (igObject*)fn_8006666C(fn_8004E1C0());
             void* out;
             void* vt = *(void**)o;
-            ((void (*)(void*, void*))((void**)vt)[18])(&out, o);
+            ((void (*)(void*, void*))((void**)vt)[20])(&out, o);
             lbl_80233B08 = o;
         }
     } else {
