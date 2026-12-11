@@ -4529,7 +4529,13 @@ rel/rel_9ef18.cpp:
 	.text       start:0x0009EF18 end:0x0009EF70
 
 auto/tu_09ef70.cpp:
-	.text       start:0x0009EF70 end:0x0009FDD0
+	.text       start:0x0009EF70 end:0x0009F420
+
+rel/equiv_9f420.cpp:
+	.text       start:0x0009F420 end:0x0009F92C
+
+auto/tu_09f92c.cpp:
+	.text       start:0x0009F92C end:0x0009FDD0
 
 rel/twins/t_09fdd0.cpp:
 	.text       start:0x0009FDD0 end:0x0009FE24
