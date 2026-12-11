@@ -1469,3 +1469,17 @@ retail hashes green.
 | `rel/rel_5fda8.cpp` | `fn_1_5FDA8` | 212 | 65.2 | same case mapping (read from the retail jump-table relocations) and returned `lbl_1_data_B318` offsets; mwcc lays the two chained switches out differently |
 | `rel/rel_5fda8.cpp` | `fn_1_5FE7C` | 112 | 65.4 | same max/percent-10 computation and +0x908/+0x90C/+0x910 stores; mwcc strength-reduces the signed modulo differently |
 | `rel/rel_5d5a8.cpp` | `fn_1_5D5A8` | 288 | 88.9 | same enum switch (case table from the retail jump-table relocations), visibility flag, widget hide and four updater calls; mwcc lays the switch and the flag tests out differently |
+| `rel/rel_87710.cpp` | `fn_1_87710` | 72 | 94.2 | mode query then `+0xC` through `fn_1_84000`; same calls and branch, two words differ in the compare setup |
+| `rel/rel_10267c.cpp` | `fn_1_10267C` | 208 | 85.1 | ring-buffer opcode dispatch (four handlers, modulo index); same switch and calls, GC/2.7 colours the queue fields differently |
+| `rel/rel_12f91c.cpp` | `fn_1_12F91C` | 88 | 64.1 | nine-argument registrar call from the global registry; retail materialises the argument block from globals, GC/2.7 loads each argument in place |
+| `rel/rel_13717c.cpp` | `fn_1_13717C` | 128 | 83.1 | allocator helper: vtable slot `+0x1C` for 0x34 bytes, class vtable install, seven words cleared; same slot and stores, register allocation differs |
+| `rel/rel_1380c0.cpp` | `fn_1_1380C0` | 136 | 84.1 | the 0x38-byte variant of `fn_1_13717C`; same reason |
+| `rel/rel_176610.cpp` | `fn_1_176610` | 140 | 58.4 | destructor chain with three vtable writes at `+0x1C` and a conditional free; retail keeps the member address in a register across the writes, GC/2.7 rematerialises it |
+| `rel/rel_213d9c.cpp` | `fn_1_213D9C` | 108 | 100.0 | guarded flag update; every instruction equal to retail, kept Equivalent with the unit |
+| `rel/rel_2526b8.cpp` | `fn_1_2526B8` | 148 | 79.1 | base-16 rolling string hash with 28-bit fold, modulo and compare; same operations, GC/2.7 schedules the fold differently |
+| `rel/rel_258aa8.cpp` | `fn_1_258AA8` | 172 | 50.0 | small constructor with one 4-byte refcount allocation; retail keeps a full EH cleanup epilogue that GC/2.7 does not emit for the same source |
+| `rel/rel_246cc.cpp` | `fn_1_246CC` | 240 | 100.0 | mode-gated transform chain and cached float; every instruction equal to retail, kept Equivalent with the unit |
+| `rel/rel_2ac15c.cpp` | `fn_1_2AC15C` | 252 | 61.5 | fractional-accumulator normalisation (floor/ceil by range) then per-element call; same operations, float register allocation differs |
+| `rel/rel_7a80.cpp` | `fn_1_7A80` | 236 | 87.1 | object attach through `fn_1_13B96C`, manager slot `+0xB4`, link and release; same calls and vtable offsets, two words differ |
+| `rel/rel_1058fc.cpp` | `fn_1_1058FC` | 208 | 91.7 | pool teardown: release the owned object, walk the array backwards, clear; same slots and loop, two words differ in the loop bookkeeping |
+| `rel/rel_1b8878.cpp` | `fn_1_1B8878` | 208 | 69.8 | global teardown: singleton release through `+0x388` vtable and payload slot `+0x2C`, pool return, four fields cleared; same calls, GC/2.7 colours the chain differently |
