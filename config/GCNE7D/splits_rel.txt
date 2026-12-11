@@ -6099,7 +6099,7 @@ rel/twins/t_0cace4.cpp:
 	.ctors      start:0x000003FC end:0x00000400
 	.bss        start:0x00033A60 end:0x00033A78
 
-auto/tu_0cad14.cpp:
+rel/rel_cad14.cpp:
 	.text       start:0x000CAD14 end:0x000CAEC4
 
 rel/rel_caec4.cpp:
