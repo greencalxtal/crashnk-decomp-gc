@@ -5262,7 +5262,7 @@ rel/twins/t_0bdc2c.cpp:
 	.ctors      start:0x0000036C end:0x00000370
 	.bss        start:0x0002E9E0 end:0x0002E9F8
 
-auto/tu_0bdc5c.cpp:
+rel/rel_bdc5c.cpp:
 	.text       start:0x000BDC5C end:0x000BE090
 
 rel/twins/t_0be090.cpp:
