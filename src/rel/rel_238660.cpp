@@ -15,6 +15,7 @@ extern "C" void* memcpy(void*, const void*, u32);
 
 struct Stream {
     void** vt;   // +0
+    u32 pad0;    // +4
     u32 flags;   // +8
 };
 
