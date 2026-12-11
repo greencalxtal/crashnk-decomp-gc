@@ -19,10 +19,22 @@ extern "C" void* fn_80073644(size_t size)
 }
 
 // fn_8006F920: lazy heap setup. It calls fn_8003DA40 when lbl_80233B78 is
-// still null; that function marks the heap initialised and calls the MSL heap
-// setup at 0x8017AB9C. The host libc needs no setup, so this is a no-op.
+// still null; that function marks the heap initialised and points
+// lbl_80233B78 at the 4-byte system-allocator object lbl_80233074. The host
+// libc needs no heap setup, but the allocator object is still the one the
+// decompiled arena code calls through its vtable, so the port constructs it
+// with its retail constructor (fn_8003D9A4, a twin unit installing the
+// vtable lbl_801F6A00) instead of leaving lbl_80233B78 null.
+extern "C" char lbl_80233074[];
+extern "C" void* lbl_80233B78;
+extern "C" void fn_8003D9A4(void* object);
+
 extern "C" void fn_8006F920()
 {
+    if (lbl_80233B78 == 0) {
+        fn_8003D9A4(lbl_80233074);
+        lbl_80233B78 = lbl_80233074;
+    }
 }
 
 // fn_8006F950: the destroy side of the lazy heap setup (calls fn_8003DA98

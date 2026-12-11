@@ -484,3 +484,38 @@ the pool hands out null and the stage faults. After it, `fn_800468DC` on the
 A host-heap stand-in for `fn_8001B618` was tried and not kept: it moves stage 6
 past the null pool (to `fn_800468DC`) but leaves the arena constructor and the
 pool semantics unverified.
+
+## Verified here (2026-12-11, fourteenth pass): the arena constructor and allocator
+
+`--survey` is still **2 of 7** stages, but stage 3 now runs through the real
+arena set-up instead of stopping at its first two stubs:
+
+- `fn_8001ABD0` (igArenaMemoryPool constructor, mwcc slot 0x13C, 0x270 bytes)
+  is a decompiled unit now, `src/ig/igArena_1abd0.cpp`, Equivalent at 97.4 %.
+- `fn_8001B618` (slot 0x160, 0xBEC bytes) is a **port-only replacement**,
+  `port/src/arena_host.cpp`: it is a plain memory allocator, so the port maps
+  it to host `malloc`/`realloc`/`free` with the same
+  `(pool, ptr, size, align)` interface and emulates the short arena block
+  header that `igArenaMemoryPool::getMemorySize` reads. The GameCube build
+  keeps the retail object (`docs/EQUIVALENT.md`, "Port-only replacements").
+- The system allocator singleton `lbl_80233B78` was null: `fn_8006F920` is a
+  no-op in the port, so the retail lazy set-up never pointed it at the 4-byte
+  object `lbl_80233074`. It now constructs that object with its retail
+  constructor `fn_8003D9A4` (a twin unit installing the vtable
+  `lbl_801F6A00`) and stores it, so the arena code calls the real vtable.
+- Two view classes under `src/ig` were missing the two mwcc header virtuals
+  under `PORT` (`IG_MWCC_VT_HEADER`): `igArena_10760.cpp`'s `SystemAllocator`
+  (`vf_038`) and `igArena_12c60.cpp`'s (`reallocate`, +0x18). They read slots
+  two words low and would call the wrong functions.
+- MSL stdio glue, since `__files` holds retail MSL FILEs: `fn_80074008`
+  (calloc), `fn_800793F0` (vfprintf over an MSL FILE, written to the host
+  stderr) and `fflush` (only host streams forwarded) are replaced in
+  `port/src/gc_replacements.c`.
+- A bug in an Equivalent unit: `fn_8005606C` (`src/ig/igMeta_8005606C.cpp`)
+  called `fn_800589A4()` without the object, while retail passes `self`
+  (`r3` unchanged before the `bl`). It wrote the class vtable through whatever
+  was in `r3` - on the port a GOT entry, a read-only page.
+
+After these, stage 3 blocks at the `fn_80046460` stub (a factory in the
+0x80046460 gap), stages 4-6 at `fn_80058F80` (0x80050000..0x80064000, another
+worker's range) and stage 7 at the null `lbl_1_bss_730` as before.
