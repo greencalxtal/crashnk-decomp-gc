@@ -1802,3 +1802,4 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | File | Symbol | Reason |
 |---|---|---|
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
+| `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |

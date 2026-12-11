@@ -34,6 +34,7 @@ struct Mtx {
     f32 f10;  // 0x10
     f32 f14;
     f32 f18;
+    f32 pad1C;  // 0x1C
     f32 f20;  // 0x20
     f32 f24;
     f32 f28;

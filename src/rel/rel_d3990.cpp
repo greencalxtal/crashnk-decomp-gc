@@ -32,6 +32,7 @@ struct Obj {
     float fE0;        // 0xE0
     float fE4;        // 0xE4
     float fE8;        // 0xE8
+    u8 padEC[4];
     u32 unkF0;        // 0xF0
     u32 unkF4;        // 0xF4
 };
