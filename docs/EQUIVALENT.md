@@ -1073,3 +1073,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_e1328.cpp` | `fn_1_E1474` | 136 | 67.9 | stream mode (2, 0), +0x114 write, update and live/flag query; same calls, register allocation differs |
 | `rel/rel_bd94c.cpp` | `fn_1_BD9A0` | 388 | 72.3 | race event stream update: same event restart, three-name stream create by object bytes, one-shot event and vector submits; register allocation differs |
 | `rel/rel_bd94c.cpp` | `fn_1_BDB24` | 264 | 99.6 | destroying destructor: same vtable restore, releases, flag-gated event and slot-0x2C tail call; one word differs |
+| `ig/igA_800B0918.cpp` | `fn_800B0918` | 444 | 80.41 | ref-counted container copy: same count/resize, per-element `fn_80055FB0` and the addRef-before-release element assignment; register allocation differs (the unit's two hash lookups are 100.0) |
