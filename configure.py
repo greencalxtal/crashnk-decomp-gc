@@ -3227,6 +3227,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_5a830.cpp"),
     Equivalent("rel/rel_5b938.cpp"),
     Equivalent("rel/rel_5d324.cpp"),
+    Equivalent("rel/rel_5fb4c.cpp"),
 ]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
