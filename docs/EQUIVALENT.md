@@ -1178,3 +1178,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_20dc4.cpp` | `fn_1_20E40` | 52 | 70.4 | same branches and byte loads; the boolean tail returns a different register shape |
 | `rel/rel_2159c.cpp` | `fn_1_2159C`, `fn_1_215AC` | 16, 16 | 68.8 | same indexed loads through a 12-byte element; the address add is scheduled differently |
 | `rel/rel_2197c.cpp` | `fn_1_2197C` | 120 | 89.7 | destructor with the two vtable stores and the conditional delete; store order around the sub-object call differs |
+| `rel/rel_25984.cpp` | `fn_1_25984` | 92 | 94.8 | budget remainder helper; the branch keeps the values in different registers |
