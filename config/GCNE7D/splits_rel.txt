@@ -18051,7 +18051,7 @@ rel/equiv_2407d4.cpp:
 	.text       start:0x002407D4 end:0x00240854
 	.ctors      start:0x000006CC end:0x000006D0
 
-auto/tu_240854.cpp:
+rel/equiv_240854.cpp:
 	.text       start:0x00240854 end:0x00240904
 
 rel/rel_240904.cpp:
@@ -18243,7 +18243,7 @@ rel/equiv_243abc.cpp:
 	.text       start:0x00243ABC end:0x00243B3C
 	.ctors      start:0x000006EC end:0x000006F0
 
-auto/tu_243b3c.cpp:
+rel/equiv_243b3c.cpp:
 	.text       start:0x00243B3C end:0x00243BEC
 
 rel/twins/t_243bec.cpp:
