@@ -41,7 +41,7 @@ extern "C" void fn_1_37C78(void*, void*);
 extern "C" void fn_1_8B78C(void*, void*);
 extern "C" void fn_1_8CA08(void*);
 extern "C" void fn_1_8D224(void*);
-extern "C" s32 fn_1_232BAC(void*, void*, s32, s32);
+extern "C" s32 fn_1_232BAC(void*, void*, void*, s32, s32);
 extern "C" void fn_1_8C9C8(void*, s32, s32);
 extern "C" void fn_1_8D698(void*, f32);
 extern "C" void fn_1_8D960(void*, f32);
@@ -134,12 +134,17 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
             body = *(u8**)body;
             f32 k = lbl_1_rodata_14B04;
             u8* col = *(u8**)PTR(body, 0x94);
-            f32 v[4];
-            v[0] = F32(body, 0x20) * k + F32(col, 0x30);
-            v[1] = F32(body, 0x24) * k + F32(col, 0x34);
-            v[2] = F32(body, 0x28) * k + F32(col, 0x38);
-            v[3] = F32(col, 0x3C);
-            if (!fn_1_232BAC(PTR(lbl_1_bss_60E68, 0x74), v, 0, 0)) {
+            f32 va[4];
+            va[0] = F32(col, 0x30);
+            va[1] = F32(col, 0x34);
+            va[2] = F32(col, 0x38);
+            va[3] = F32(col, 0x3C);
+            f32 vb[4];
+            vb[0] = F32(body, 0x20) * k + F32(col, 0x30);
+            vb[1] = F32(body, 0x24) * k + F32(col, 0x34);
+            vb[2] = F32(body, 0x28) * k + F32(col, 0x38);
+            vb[3] = F32(col, 0x3C);
+            if (!fn_1_232BAC(PTR(lbl_1_bss_60E68, 0x74), va, vb, 0, 0)) {
                 F32(self, 0x528) = lbl_1_rodata_14AD0;
                 U8(self, 0x505) = 0;
                 fn_1_8C9C8(self, 9, 0);
