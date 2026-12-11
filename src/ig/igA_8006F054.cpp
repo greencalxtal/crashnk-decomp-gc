@@ -13,7 +13,7 @@ extern igU32 lbl_801FCD60;
 extern igU32 lbl_80233C7C;
 
 igU32 fn_8006F790(void* page, igU32 off);
-igU32 fn_8006F830(void* page, igU32 off, igU32 len, igU32 mode);
+igU32 fn_8006F830(void* page, igU32 off, igU32 len, igU32 expected, igU32 mask);
 void fn_8006F7D0(void* page, igU32 off, igU32 len, void* src);
 void* memset(void* p, int c, igU32 n);
 }
@@ -56,9 +56,12 @@ extern "C" igU32 fn_8006F160(void* unused, igU32 start, igU32 size) {
             continue;
         igU32 off = (p == firstPage) ? firstOff : 0;
         igU32 lim = (p == lastPage) ? lastOff : 0x4000;
-        if (fn_8006F790(page, off) != 1)
+        igU32 tag = fn_8006F790(page, off);
+        if (tag != 1)
             return 0;
-        igU32 n = fn_8006F830(page, off, size, lim - off);
+        // Retail passes the run limit as the expected tag and the tag as the
+        // mask (r6 = lim - off, r7 = tag); kept as is.
+        igU32 n = fn_8006F830(page, off, size, lim - off, tag);
         if (n >= size)
             return 1;
         size -= n;
@@ -66,7 +69,7 @@ extern "C" igU32 fn_8006F160(void* unused, igU32 start, igU32 size) {
     return 0;
 }
 
-extern "C" igU32 fn_8006F240(igU32 arg) {
+extern "C" igU32 fn_8006F240(void* self, igU32 arg) {
     igU32 minAddr = lbl_801FCD60;
     igU32 maxAddr = lbl_80233C7C;
     igU32 firstPage = minAddr >> 26;
@@ -83,15 +86,16 @@ extern "C" igU32 fn_8006F240(igU32 arg) {
             continue;
         while (off < lim) {
             igU32 n;
-            if (fn_8006F790(page, off) == 1) {
-                n = fn_8006F830(page, off, need, 3);
+            igU32 tag = fn_8006F790(page, off);
+            if (tag == 1) {
+                n = fn_8006F830(page, off, need, tag, 3);
                 if (!found)
                     base = pageBase + (off << 12);
                 found += n;
                 if (found >= need)
                     return base;
             } else {
-                n = fn_8006F830(page, off, 0x4000, 3);
+                n = fn_8006F830(page, off, 0x4000, tag, 3);
                 found = 0;
             }
             off += n;
