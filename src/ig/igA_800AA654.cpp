@@ -53,3 +53,15 @@ extern "C" void fn_800AA710(S* dst, S* src) {
     fn_800AA618(src, v);
     fn_800AA618(dst, v);
 }
+
+// 0x800AA784: forwards to the skinning helper.
+extern "C" {
+extern void fn_800A9C14();
+}
+
+extern "C" void fn_800AA784() {
+    fn_800A9C14();
+}
+
+// 0x800AA7A4: empty.
+extern "C" void fn_800AA7A4() {}

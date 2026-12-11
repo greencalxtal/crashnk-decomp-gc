@@ -57,3 +57,8 @@ extern "C" void fn_800A9538(void* out, void* unused, f32* v) {
     }
     *(void**)out = result;
 }
+
+// 0x800A962C: element size getter.
+extern "C" igS32 fn_800A962C() {
+    return 64;
+}
