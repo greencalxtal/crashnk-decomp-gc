@@ -1173,3 +1173,26 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800B4188.cpp` | `fn_800B45CC` | 80 | n/m | latches the pending value into the published slot |
 | `ig/igA_800B2D50.cpp` | `fn_800B2D50` | 220 | n/m | graphics object teardown: releases two matrix lists and eight cached objects, frees the cache block, base destructors |
 | `ig/igA_800B4F88.cpp` | `fn_800B4F88` | 8 | n/m | member accessor, returns self + 0x1C |
+| `rel/rel_b92e0.cpp` | `fn_1_B92E0` | 360 | 63.7 | missile ctor: same fn_1_B7744 args (0x24/3/8 and the two rodata floats), vtable pair stores, zero block, fn_1_231B68 "Missile" creation with the +0x34/+0x38 floats and fn_1_9C624; the +0x94 inner loads and the +0xB8 offset are the same, floating-point and register schedule differ |
+| `rel/rel_b92e0.cpp` | `fn_1_B9448` | 156 | 99.7 | destructor: same vtable pair, slot 0x30 on +0x70, fn_1_230F80 on +0x74, fn_1_B77C4 and the signed-short free; one register differs |
+| `rel/rel_b92e0.cpp` | `fn_1_B94E4` | 800 | 66.8 | update: same fn_1_C15BC(+0x88, 4) guard, dot product of the +0x10 matrix row with +0x80..+0x88, 1000.0f/100.0f scales, -1.5f cache and +0x30 translation adds; dead stack block stores omitted, schedule differs |
+| `rel/rel_b92e0.cpp` | `fn_1_B9804` | 188 | 70.4 | age update: same +0xB8 range test, 0.001f * +0x74 * (f32)(u32)+0x8 subtraction from +0x90 and clamp to +0x78; conversion and register choice differ |
+| `rel/rel_b92e0.cpp` | `fn_1_B98C0` | 636 | 49.3 | effect spawn: same basis fill from the +0x94 inner (+0x40 row, +0x50..+0x5C), cos/sin of pi/2 through fn_1_5AF9C, 0x38-byte allocation, vtable/kind chain stores and fn_1_E0280 by the +0x44 flag; matrix lanes retail leaves uninitialised are zeroed |
+| `rel/rel_b92e0.cpp` | `fn_1_B9B3C` | 172 | 18.3 | basis copy: same m[4..6] to out[0..2] and -m[0] to out[3]; the dead stack stores retail keeps are omitted |
+| `rel/rel_b92e0.cpp` | `fn_1_B9BE8` | 740 | 40.3 | effect spawn with target: same early-out on +0x40, basis and allocation, fn_1_E0280(e, arg, ...), fn_1_C1530(arg+0x88, 0x14, 0) or slot 0x2C(arg, +0x3C, +0x44) dispatch; uninitialised matrix lanes zeroed, schedule differs |
+| `rel/rel_c6ca0.cpp` | `fn_1_C6CA0` | 636 | 52.1 | colour write: same fn_1_C2BC0 base, +0xC limit clamp, 255/limit scale and bit-by-bit 8-bit write (source MSB first) plus the +0x70 flag bit; written as a plain bit loop |
+| `rel/rel_c6ca0.cpp` | `fn_1_C6F9C` | 208 | 95.6 | state/release: same state-6 fn_1_7D48C/fn_1_7D838 pair and the +0x100/+0x78/+0xA0/+0x90/+0x94 release gates around fn_1_577C0; compare order differs |
+| `rel/rel_c7228.cpp` | `fn_1_C7228` | 552 | 28.9 | intensity read: same fn_1_C2F58 base, 8-bit LSB-first stream read scaled by +0xC/255 into +0x40 and the +0x44 flag bit; read rewritten as a loop |
+| `rel/rel_c7228.cpp` | `fn_1_C7450` | 80 | 89.1 | copy: same fn_1_C30B8 pair then +0x74/+0x70 into +0x40/+0x44; one store order differs |
+| `rel/rel_c7228.cpp` | `fn_1_C74A0` | 144 | 91.4 | decay: same fn_1_C2F54, ms/1000 subtraction and clamp at 0; register choice differs |
+| `rel/rel_c7e58.cpp` | `fn_1_C7E58` | 480 | 28.7 | intensity read without flag: same fn_1_C2F58 base and 8-bit LSB-first read scaled by +0x50/255 into +0x40; read rewritten as a loop |
+| `rel/rel_c7e58.cpp` | `fn_1_C8078` | 144 | 91.4 | decay: same fn_1_C2F54, ms/1000 subtraction and clamp at 0; register choice differs |
+| `rel/rel_c8f20.cpp` | `fn_1_C8F20` | 160 | 83.4 | flag write: same fn_1_C2BC0 base and one-bit write from +0x70; bit expression differs |
+| `rel/rel_c8f20.cpp` | `fn_1_C8FC0` | 360 | 81.9 | event submit: same +0x2EE0 age test, +0x98..+0xD4 block copy into the stack record, +0xAC mask fold over the +0xF0 entries through fn_1_39360 and fn_1_27180 call, then fn_1_C2BB8; structure and schedule differ |
+| `rel/rel_c8f20.cpp` | `fn_1_C9128` | 268 | 90.0 | event object: same fn_1_272CC/fn_1_2C618 id test, 0xC-byte allocation, vtable/kind chain and fn_1_1698D0 submit, timestamp/id reset; register choice differs |
+| `rel/rel_c9ad0.cpp` | `fn_1_C9AD0` | 668 | 52.5 | item list rescan: same two fn_1_2D79C/fn_1_2B4A0 iterator passes, 0x2C-kind counting with the id compare, mask/kind skip test, second pass clearing +0x70/+0xC, fn_1_57228(id or 1) and +0xC set; loop shape rewritten from the gotos |
+| `rel/rel_cf99c.cpp` | `fn_1_CF99C` | 56 | 76.9 | ctor: same field stores (arg, lbl_1_data_CC9C, size, kind, 0x10, lbl_1_data_11E24, 0) in order; register choice differs |
+| `rel/rel_cf99c.cpp` | `fn_1_CF9D4` | 144 | 99.7 | dtor: same vtable pair, fn_1_69010 release of +0x14 and the signed-short free; one word differs |
+| `rel/rel_cf99c.cpp` | `fn_1_CFA64` | 292 | 57.1 | effect update: same world-state 6 debug call, +0x84 ms branch (1.0f when negative) into fn_1_184708 with the two rodata blocks, position/orientation submit through fn_1_6C33C/fn_1_6C3A8/fn_1_6C4C0/fn_1_6C0D8; block layout and schedule differ |
+| `rel/rel_cf99c.cpp` | `fn_1_CFB88` | 172 | 18.3 | basis copy: same m[4..6] to out[0..2] and -m[0] to out[3]; the dead stack stores retail keeps are omitted |
+| `rel/rel_cf99c.cpp` | `fn_1_CFC34` | 204 | 66.5 | crate event: same +0x1E state-2 test, "game:crate_smash" fn_1_1031B8 call with the +0xC/+0x10/+0x14 floats, fn_1_6C160(2, 0) and +0x114 = 5.0f; variadic promotion and schedule differ |
