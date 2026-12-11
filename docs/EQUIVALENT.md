@@ -1216,3 +1216,16 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_cf99c.cpp` | `fn_1_CFA64` | 292 | 57.1 | effect update: same world-state 6 debug call, +0x84 ms branch (1.0f when negative) into fn_1_184708 with the two rodata blocks, position/orientation submit through fn_1_6C33C/fn_1_6C3A8/fn_1_6C4C0/fn_1_6C0D8; block layout and schedule differ |
 | `rel/rel_cf99c.cpp` | `fn_1_CFB88` | 172 | 18.3 | basis copy: same m[4..6] to out[0..2] and -m[0] to out[3]; the dead stack stores retail keeps are omitted |
 | `rel/rel_cf99c.cpp` | `fn_1_CFC34` | 204 | 66.5 | crate event: same +0x1E state-2 test, "game:crate_smash" fn_1_1031B8 call with the +0xC/+0x10/+0x14 floats, fn_1_6C160(2, 0) and +0x114 = 5.0f; variadic promotion and schedule differ |
+| `rel/rel_3b64c.cpp` | `fn_1_3B64C` | 124 | 62.4 | five destructor-chain registrations; retail holds the data-table base in r31 across the calls, GC/2.7 rematerialises `lis`/`addi` at each use (known base-hoist class) |
+| `rel/rel_417cc.cpp` | `fn_1_417CC` | 236 | 94.2 | twelve registrations at a 0x10 stride; same r31 base hoist, everything else identical |
+| `rel/rel_1061b0.cpp` | `fn_1_1061B0` | 76 | 65.7 | retail folds the shared rodata float into `lfs @l(r5)`, GC/2.7 materialises its address with an extra `addi` (0x50 vs 0x4C); using a literal would add a `.rodata` object this carve does not own |
+| `rel/rel_1d024c.cpp` | `fn_1_1D024C` | 108 | 87.7 | four registrations; same r31 base hoist |
+| `rel/rel_1d2b78.cpp` | `fn_1_1D2B78` | 108 | 87.7 | four registrations at a 0xC stride; same r31 base hoist |
+| `rel/rel_4e2e4.cpp` | `fn_1_4E2E4` | 108 | 95.3 | intrusive list splice: same loads/stores and order; register allocation of the relink block differs (same size) |
+| `rel/rel_255ea8.cpp` | `fn_1_255EA8` | 156 | 67.2 | endian fix-up switch: same kind test and two callees; retail swaps through the float load/store pair, this swaps the bytes directly (0x84 vs 0x9C) |
+| `rel/rel_28a5c8.cpp` | `fn_1_28A5C8` | 180 | 56.7 | array teardown: same descending 0x10-stride loop, element release calls and count reset; the inlined destructor's repeated null guards are folded away (0x80 vs 0xB4) |
+| `rel/rel_d7de8.cpp` | `fn_1_D7DE8` | 148 | 99.7 | destructor: only the virtual-slot target register differs (retail loads `*(void**)obj` into r12, GC/2.7 into r5 then moves) |
+| `rel/rel_d53d8.cpp` | `fn_1_D53D8` | 148 | 99.7 | same destructor shape, same two-word register difference |
+| `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
+| `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
+| `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |

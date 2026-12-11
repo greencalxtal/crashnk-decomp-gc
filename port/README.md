@@ -146,15 +146,15 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 287 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 260 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 275 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 248 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
-The latest host-dev build has 1547 function stubs in total. The `fn_1_8` count
-is the number of reached stubs (200 of them leaves); a new unit removes its own
+The latest host-dev build has 1616 function stubs in total. The `fn_1_8` count
+is the number of reached stubs (186 of them leaves); a new unit removes its own
 stubs but exposes its callees, so the count moves both ways: the N1-BOOT round
-of 2026-12-11 covered 10 units (8 leaf functions gone) and exposed 20 callees,
-for a net 275 -> 287.
+of 2026-12-11 covered 30 units (8 matched, 22 equivalent) and exposed their
+callees, for a net 287 -> 275.
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
 the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
