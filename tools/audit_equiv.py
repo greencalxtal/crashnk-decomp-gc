@@ -71,6 +71,7 @@ WEIGHTS = {
     "data_extra": 2,
     "disp_missing": 1,
     "disp_shift": 5,
+    "result_ptr": 8,
     "disp_extra": 1,
     "field_gap": 2,
 }
@@ -713,6 +714,41 @@ def call_arg_states(insns):
     return out, params
 
 
+def stores_via_r3(insns):
+    """Stores whose base register still holds the incoming r3 (directly or
+    copied by mr), followed linearly: volatile copies die at a call."""
+    alias = {3}
+    n = 0
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if ins.call and IGNORE_CALL.match(ins.call):
+            continue             # _savegpr/_restgpr keep r3
+        if ins.call or mnem in ("bl", "bctrl", "blrl"):
+            alias = {r for r in alias if r >= 14}
+            continue
+        if mnem in STORES:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) in alias:
+                n += 1
+            elif not m and mnem.endswith("x") and any(r in alias for r in regs[1:3]):
+                n += 1           # stwx rS, rA, rB
+            continue
+        if mnem in NOWRITE or mnem in CALLS or not regs:
+            continue
+        dst = regs[0]
+        if mnem in ("mr", "or") and len(regs) >= 2 and regs[1] in alias \
+                and (mnem == "mr" or regs[1] == regs[-1]):
+            alias.add(dst)
+        elif ((mnem == "addi" and len(regs) >= 2 and regs[1] in alias)
+              or (mnem == "add" and any(r in alias for r in regs[1:3]))) \
+                and not ins.relocs:
+            alias.add(dst)       # a pointer into the same object
+        else:
+            alias.discard(dst)
+    return n
+
+
 _CALLEE_PARAMS = None
 
 
@@ -956,6 +992,13 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
 
     for kind, msg in arg_reg_diffs(retail, mine):
         add(kind, msg)
+
+    # Retail stores through the incoming r3 (a hidden result slot, or the
+    # object), ours never does: typically a small struct returned by value
+    # that GC/2.7 hands back in r3 while the callers pass a result pointer.
+    if stores_via_r3(retail) and not stores_via_r3(mine):
+        add("result_ptr", "retail stores through the incoming r3, ours never "
+                          "(a result returned by value instead of through the pointer?)")
 
     same_calls = rcalls == mcalls
     for r, m in align_with_leftovers(retail, mine):
