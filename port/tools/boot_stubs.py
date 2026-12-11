@@ -89,6 +89,10 @@ def main():
                     help='boot-path root (default fn_1_8), repeatable')
     ap.add_argument('--all', action='store_true',
                     help='list every reached function, not only stubs')
+    ap.add_argument('--leaves', action='store_true',
+                    help='only stubs whose callees are all covered (no stub callee)')
+    ap.add_argument('--max-deps', type=int, default=None, metavar='N',
+                    help='only stubs with at most N direct callees still stubs')
     args = ap.parse_args()
 
     build = os.path.join('build', args.version)
@@ -118,16 +122,28 @@ def main():
                 queue.append(callee)
 
     stub_hits = [n for n in order if n in stubs]
-    print('boot path from %s: %d functions reached, %d still stubs'
-          % (' '.join(roots), len(order), len(stub_hits)))
+
+    def stub_deps(name):
+        """Direct callees of `name` that are still stubs."""
+        return sum(1 for c in graph.get(name, ()) if c in stubs)
+
+    if args.leaves:
+        stub_hits = [n for n in stub_hits if stub_deps(n) == 0]
+    if args.max_deps is not None:
+        stub_hits = [n for n in stub_hits if stub_deps(n) <= args.max_deps]
+    print('boot path from %s: %d functions reached, %d still stubs%s'
+          % (' '.join(roots), len(order), len(stub_hits),
+             ' (filtered)' if args.leaves or args.max_deps is not None else ''))
     print()
+    shown = set(stub_hits)
     index = 0
     for name in order:
-        if not (args.all or name in stubs):
+        if not args.all and name not in shown:
             continue
         size = sizes.get(name)
-        print('%4d  %-24s %s' % (index, name,
-                                '0x%X' % size if size else '?'))
+        print('%4d  %-24s %-7s deps:%d' % (index, name,
+                                          '0x%X' % size if size else '?',
+                                          stub_deps(name)))
         index += 1
 
 
