@@ -38,8 +38,10 @@ struct Vec {
 
 struct Holder {
     void* vt;     // 0
+    char pad4[4];
     Vec* vec;     // 8
     void* lock;   // 0xC
+    char pad10[0x10];
     void* h20;    // 0x20
     igU32 unk24;  // 0x24
 };
