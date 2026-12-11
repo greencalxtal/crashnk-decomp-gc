@@ -83,7 +83,7 @@ extern "C" {
 
 extern void* lbl_1_bss_967C;
 
-f32 sqrtf(f32);
+#include "fake_tgmath.h"
 
 void fn_1_2D79C(void* out, void* src, u32 a, u32 b);
 void fn_1_2B4A0(u32* out, u32 word);
@@ -109,7 +109,10 @@ void fn_1_CB200(SelfCB* self) {
     }
     if (self->bA9) {
         fn_1_2D79C(&it, lbl_1_bss_967C, 4, 0xFF);
-        it2 = it;
+        it2.f0 = it.f0;
+        it2.f4 = it.f4;
+        it2.f8 = it.f8;
+        it2.fC = it.fC;
         cur = (NodeCB*)it.f4;
         id = it.f8;
         idHi = id + 0x10000;

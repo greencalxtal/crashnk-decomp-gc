@@ -40,6 +40,7 @@ void fn_80057158(void (*getMeta)(void*));
 // releases it.
 struct Ref {
     Rt* p;
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     Ref() { p = 0; }
     Ref(const Ref& o) {
         p = o.p;
@@ -66,6 +67,9 @@ extern "C" Ref fn_80057240(int zero, void* slot, void* parent, void* parentSlot,
 // destructor chain).
 struct RefT {
     Rt* p;
+    // The weak deleting destructor mwcc emits for this class is never
+    // called (the handle only lives inside objects); it must still resolve.
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     ~RefT() {
         Rt* o = p;
         if (o) {
@@ -78,6 +82,7 @@ struct RefT {
 // String handle: the pointer is 8 bytes past a header {data, refcount}.
 struct StrDeep {
     char* p;
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     ~StrDeep() {
         if (p) {
             Rt* h = fn_1_19FE2C(this);
@@ -89,6 +94,7 @@ struct StrDeep {
 };
 struct StrFlat {
     char* p;
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     ~StrFlat() {
         if (p) {
             Rt* h = (Rt*)(p - 8);

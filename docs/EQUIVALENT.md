@@ -1365,3 +1365,17 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_cb200.cpp` | `fn_1_CB200` | 876 | 5.0 | proximity/aim check over the lbl_1_bss_967C list (carved from tu_0cb200): +0xA8/+0xAC gate, list walk with the +0x38 mask and +0x8 byte filters, distance normalise and 15.0f limit (rodata read from the split rodata object), dot with obj+0x78->0x2C->0, then the fn_1_9EAF4/fn_1_EA80 switch on +0xA9; retail's dead Vec4 stack copies are dropped and registers differ (147 vs 219 words) |
 | `rel/rel_cfd30.cpp` | `fn_1_CFD30` | 324 | 13.6 | item ctor (carved from tu_0cfd30): fn_1_169C94(self, a2, a6, position, 700.0f, 3.0f, y, x), fn_1_AE7C0 on +0x30, B2F0 then 11E3C vtable blocks (+0x38 = 0x10, +0x3C = a7, +0x40 = fn_1_D5794(global, self, a5)), +0x60/+0x70..0x7C from the r6 block, +0x50..0x5C from the Vec4 and the zero clears; the by-value Vec3 argument copy is expanded differently (88 vs 81 words) |
 | `rel/rel_cad14.cpp` | `fn_1_CAD14` | 432 | 8.3 | effect transform setup (carved from tu_0cad14): output vector from self+0x10..0x18 with w=1.0f, fn_1_CAEC4 on +0x84, basis through fn_800A66FC, lazy lbl_1_bss_33A80 defaults 0.0f/-7.5f/5.0f, fn_800AAF98 + fn_800A8D9C and the accumulation into the output; dead stack copies dropped (94 vs 108 words) |
+
+### Non-matching REL link cleanup (2026-12-11, w2-e2)
+
+After merging main, `python3 configure.py --non-matching && ninja` had three
+unresolved references left (the rest of the reported ~31 were already fixed):
+
+| Undefined | Unit | Cause and fix |
+|---|---|---|
+| `__dl__FPv` | `rel/rel_1d4aec.cpp` | weak deleting destructors mwcc emits for the local element classes `Ref`, `RefT`, `StrDeep`, `StrFlat` (they are never called: the objects live inside others). Each class now declares its own `operator delete` forwarding to `__dl__8igObjectFPv`, which the DOL defines |
+| `__copy` | `rel/rel_cb200.cpp` | `it2 = it` copied the 0xD-byte iterator as a struct, which mwcc turns into a `__copy` call; the four fields are copied one by one now |
+| `sqrtf` | `rel/rel_cb200.cpp`, `rel/rel_d4604.cpp`, `rel/rel_e024c.cpp` | they declared `sqrtf` instead of including `include/fake_tgmath.h`, the inline `__frsqrte` + Newton `sqrtf` that reproduces retail's sequence |
+
+The non-matching REL links after these changes; the matching build keeps both
+retail hashes green.
