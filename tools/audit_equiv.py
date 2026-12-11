@@ -66,6 +66,7 @@ WEIGHTS = {
     "access_diff": 8,
     "arg_reg_diff": 6,
     "arg_reg_maybe": 3,
+    "arg_value_diff": 5,
     "disp_diff": 5,
     "li_diff": 3,
     "addi_diff": 2,
@@ -817,6 +818,112 @@ def arg_reg_diffs(retail, mine):
     return out
 
 
+def _call_sites(insns):
+    """(key, index) per call, keyed like call_arg_states."""
+    out = []
+    seen = Counter()
+    slot = None
+    for i, ins in enumerate(insns):
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if mnem == "lwz" and regs[:1] == [12]:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) == 12:
+                slot = int(m[1], 0)
+        key = None
+        if mnem == "bctrl":
+            key = f"vslot {slot:#x}" if slot is not None else "bctrl"
+            slot = None
+        elif mnem in ("bl", "b") and ins.call and not IGNORE_CALL.match(ins.call) \
+                and not ins.call.startswith(".L_"):
+            key = norm_call(ins.call)
+        if key is not None:
+            seen[key] += 1
+            out.append(((key, seen[key]), i))
+    return out
+
+
+def _arg_source(insns, i, reg, depth=0):
+    """What last wrote `reg` before instruction i, in this basic run: 'in'
+    (nothing: an incoming value), 'call', 'branch', or (mnemonic, disp,
+    base, index). A mr is followed to its source."""
+    for j in range(i - 1, -1, -1):
+        ins = insns[j]
+        mnem = base_mnemonic(ins.mnem)
+        if mnem in CALLS:
+            if mnem == "bl" and ins.call and IGNORE_CALL.match(ins.call):
+                continue
+            return "call" if mnem in ("bl", "bctrl") else "branch"
+        if mnem == "blr":
+            return "branch"
+        regs = registers(ins.ops)
+        if mnem in STORES or mnem in NOWRITE or not regs \
+                or not re.match(r"\s*r\d", ins.ops) or regs[0] != reg:
+            continue
+        if mnem == "stwu" or mnem.endswith("u") and mnem in LOADS:
+            return "other"
+        if mnem == "mr" and len(regs) > 1 and depth < 4:
+            return _arg_source(insns, j, regs[1], depth + 1)
+        m = MEM.search(ins.ops)
+        if m:
+            return (mnem, int(m[1], 0), int(m[2]), j)
+        if mnem in ("addi", "subi") and len(regs) > 1:
+            imm = immediate(ins.ops)
+            return (mnem, imm, regs[1], j)
+        if mnem in ("li", "lis"):
+            return ("li", immediate(ins.ops), None, j)
+        return (mnem, None, None, j)
+    return "in"
+
+
+def arg_value_diffs(retail, mine):
+    """Argument values that differ in kind at the same call.
+
+    Only three shapes, each a known bug class:
+    - ours passes the same value in r3 and r4 and retail does not (an object
+      given again to a method that already gets `this`);
+    - retail computes an address off a pointer (addi/subi, not the stack)
+      where ours loads through it, or the reverse (a header or field address
+      passed as its contents);
+    - retail loads an argument where ours passes a constant, or the reverse.
+    """
+    rstate = dict(call_arg_states(retail)[0])
+    mcalls = dict(_call_sites(mine))
+    out = []
+    for key, ri in _call_sites(retail):
+        mi = mcalls.get(key)
+        if mi is None:
+            continue
+        st = rstate.get(key, {})
+        rsrc = {r: _arg_source(retail, ri, r) for r in range(3, 9)}
+        msrc = {r: _arg_source(mine, mi, r) for r in range(3, 9)}
+
+        def same(a, b):
+            return isinstance(a, tuple) and isinstance(b, tuple) and a[3] == b[3]
+
+        if same(msrc[3], msrc[4]) and not same(rsrc[3], rsrc[4]) \
+                and st.get(4) == "set":
+            out.append(("arg_value_diff", f"call {key[0]} #{key[1]}: ours passes the "
+                                          f"r3 value again in r4, retail sets r4 apart"))
+            continue
+        for r in range(3, 9):
+            if r >= 4 and st.get(r) != "set":
+                continue
+            a, b = rsrc[r], msrc[r]
+            if not (isinstance(a, tuple) and isinstance(b, tuple)):
+                continue
+            ka = "addr" if a[0] in ("addi", "subi") and a[2] not in (1, None) else \
+                "load" if a[0] in LOADS and a[2] != 1 and a[0] != "lwzx" else \
+                "const" if a[0] == "li" and a[1] is not None else None
+            kb = "addr" if b[0] in ("addi", "subi") and b[2] not in (1, None) else \
+                "load" if b[0] in LOADS and b[2] != 1 and b[0] != "lwzx" else \
+                "const" if b[0] == "li" and b[1] is not None else None
+            if ka and kb and ka != kb and {ka, kb} != {"addr", "const"}:
+                out.append(("arg_value_diff", f"call {key[0]} #{key[1]}: r{r} retail "
+                                              f"{ka} ({a[0]} {a[1]}), ours {kb} ({b[0]} {b[1]})"))
+    return out
+
+
 def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                    structs=None, show_noise=False):
     score = 0
@@ -1000,6 +1107,8 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                 f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
 
     for kind, msg in arg_reg_diffs(retail, mine):
+        add(kind, msg)
+    for kind, msg in arg_value_diffs(retail, mine):
         add(kind, msg)
 
     # A parameter retail reads that ours never touches (nor keeps intact for
