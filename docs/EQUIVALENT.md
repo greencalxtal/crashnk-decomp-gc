@@ -1085,3 +1085,13 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A82D4.cpp` | `fn_800A83BC` | 844 | 58.36 | adjugate: the same 16 cofactor expressions over the input's 16 floats; retail spills float products through `stfd`/`lfd` pairs and mwcc schedules the products in a different order |
 | `ig/igA_800A82D4.cpp` | `fn_800A8708` | 252 | 86.06 | 4x4 determinant: same fully expanded cofactor expression; two products are scheduled apart |
 | `ig/igA_800A82D4.cpp` | `fn_800A8804` | 1300 | 26.96 | Gram-Schmidt with homogeneous divide, three rsqrt Newton chains, cross product and determinant sign fix; same calls/arguments and the same six output stores, scalar sqrt instead of the inlined paired-single rsqrt sequence |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAAA8` | 912 | 20.64 | matrix -> quaternion with largest-diagonal selection; same reads, branch structure, sqrt and four output stores in every path, mwcc schedules the products differently and the sqrt sequence is the bit-hack Newton one |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAE38` | 352 | 95.80 | Euler -> quaternion (half angles): same six cos/sin calls with the same arguments and the same four products |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAF98` | 248 | 90.81 | quaternion -> 4x4 matrix: same 2x products and identity tail; register allocation differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB090` | 192 | 95.31 | quaternion -> 3x3 matrix: same nine products; one register choice differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB150` | 272 | 84.93 | axis rotation -> Euler: same identity/axis-rotation calls, asin clamp to [-1,1] and the two atan2 pairs, cos test and zero branch; schedule differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB260` | 1048 | 48.33 | quaternion slerp: same dot, hemisphere flip and degree-6 polynomial weights (same constants in the same order), polynomial evaluation scheduled differently |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB678` | 164 | 76.34 | quaternion nlerp with the hemisphere flip: same dot test and four lerps |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB71C` | 292 | 69.21 | quaternion product: same four 0.5-scaled combinations; mwcc reuses the products differently |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB840` | 276 | 31.55 | segment start/delta/length with the normalise guard; same stores and 5e-7 test |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB954` | 368 | 27.64 | transforms the segment direction through the matrix (two fn_800AD8E4 calls with the same arguments) and renormalises; register allocation differs |
