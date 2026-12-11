@@ -37,7 +37,7 @@ void* fn_8005C2D4(void* a);
 void fn_800590E4(void* a);
 void fn_8005BE88(void* a, void* b);
 void fn_80136080(void* a, void* b);
-void fn_8005BBB0(s32 a, s32 b);
+void fn_8005BBB0(void* list, s32 a, s32 b);
 
 extern void* lbl_1_bss_53290;
 extern void* lbl_1_bss_53260;
@@ -333,7 +333,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
             fn_80136080(arg0, entry);
         }
         if (list690->count > saved) {
-            fn_8005BBB0(saved, list690->count - saved);
+            fn_8005BBB0(list690, saved, list690->count - saved);
         }
     }
 
