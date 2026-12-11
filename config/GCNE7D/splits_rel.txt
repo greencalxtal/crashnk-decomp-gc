@@ -6022,7 +6022,19 @@ rel/twins/t_0cace4.cpp:
 	.bss        start:0x00033A60 end:0x00033A78
 
 auto/tu_0cad14.cpp:
-	.text       start:0x000CAD14 end:0x000CB56C
+	.text       start:0x000CAD14 end:0x000CAEC4
+
+rel/rel_caec4.cpp:
+	.text       start:0x000CAEC4 end:0x000CAF38
+
+auto/tu_0caf38.cpp:
+	.text       start:0x000CAF38 end:0x000CB0C4
+
+rel/rel_cb0c4.cpp:
+	.text       start:0x000CB0C4 end:0x000CB200
+
+auto/tu_0cb200.cpp:
+	.text       start:0x000CB200 end:0x000CB56C
 
 rel/rel_cb56c.cpp:
 	.text       start:0x000CB56C end:0x000CB574
