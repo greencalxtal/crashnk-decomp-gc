@@ -999,3 +999,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A70D8.cpp` | `fn_800A786C` | 176 | 39.6 | projection from six bounds: same 1/(max-min) scales and -2/(far-near); mwcc rewrites 2*a as a+a and schedules differently |
 | `ig/igA_800A70D8.cpp` | `fn_800A791C` | 228 | 56.0 | projection with the near-plane scale: same products, division order, -1 entry and -2*near*far term; schedule differs |
 | `ig/igA_800A70D8.cpp` | `fn_800A7A00` | 356 | 33.6 | off-axis perspective: the same tan/atan calls with arguments traced in the asm and the fn_800A791C call; mwcc orders the branch temporaries differently |
+| `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 6.5 | basis matrix from p-q and s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus translation row; the shared basis helper stays one out-of-line function instead of retail's inlined copies |
+| `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 7.0 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper not inlined |
