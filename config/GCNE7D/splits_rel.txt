@@ -4625,7 +4625,7 @@ rel/twins/t_0a6e7c.cpp:
 	.ctors      start:0x000002A8 end:0x000002AC
 	.bss        start:0x00026C80 end:0x00026C98
 
-auto/tu_0a6f00.cpp:
+rel/equiv_0a6f00.cpp:
 	.text       start:0x000A6F00 end:0x000A6F94
 
 rel/twins/t_0a6f94.cpp:
@@ -4693,7 +4693,7 @@ rel/twins/t_0a79b0.cpp:
 	.ctors      start:0x000002B8 end:0x000002BC
 	.bss        start:0x00027B78 end:0x00027B90
 
-auto/tu_0a7a34.cpp:
+rel/equiv_0a7a34.cpp:
 	.text       start:0x000A7A34 end:0x000A7AC8
 
 rel/twins/t_0a7ac8.cpp:
@@ -4729,7 +4729,7 @@ rel/twins/t_0a8884.cpp:
 	.ctors      start:0x000002C4 end:0x000002C8
 	.bss        start:0x000286A0 end:0x000286B8
 
-auto/tu_0a8908.cpp:
+rel/equiv_0a8908.cpp:
 	.text       start:0x000A8908 end:0x000A899C
 
 rel/twins/t_0a899c.cpp:
