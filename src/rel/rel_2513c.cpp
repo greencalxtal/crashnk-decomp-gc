@@ -15,8 +15,6 @@ typedef unsigned int u32;
 typedef float f32;
 
 struct VSlot {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -29,8 +27,6 @@ struct VSlot {
 };
 
 struct VOwner {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual void v10();
