@@ -6250,7 +6250,7 @@ rel/rel_d4558.cpp:
 rel/twins/t_0d4568.cpp:
 	.text       start:0x000D4568 end:0x000D4604
 
-auto/tu_0d4604.cpp:
+rel/rel_d4604.cpp:
 	.text       start:0x000D4604 end:0x000D4C54
 
 rel/twins/t_0d4c54.cpp:
