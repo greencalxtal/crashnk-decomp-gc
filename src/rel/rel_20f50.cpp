@@ -15,8 +15,6 @@ typedef unsigned char u8;
 typedef float f32;
 
 struct InputInterface {
-    virtual void v00();
-    virtual void v04();
     virtual void v08();
     virtual void v0C();
     virtual int v10(void* dev);                                  // +0x10
