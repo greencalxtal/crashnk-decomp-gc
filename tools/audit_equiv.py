@@ -44,6 +44,7 @@ CONFIGURE = ROOT / "configure.py"
 WEIGHTS = {
     "call_diff": 6,
     "symbol_diff": 6,
+    "vtable_diff": 8,
     "disp_diff": 5,
     "li_diff": 3,
     "addi_diff": 2,
@@ -341,6 +342,47 @@ def effective_disps(insns):
     return out
 
 
+def vtable_slots(insns):
+    """Slot offset of every virtual/indirect call, in order.
+
+    A call is `lwz rN, off(rM)` (the method pointer) into the register moved
+    to ctr, then `mtctr rN`, then `bctrl`. The offset is the vtable slot (or
+    the function-pointer field): a wrong slot calls a different function even
+    when the rest of the code looks right.
+    """
+    slots = []
+    for i, ins in enumerate(insns):
+        if base_mnemonic(ins.mnem) != "bctrl":
+            continue
+        ctr = None
+        j_ctr = None
+        for j in range(i - 1, max(-1, i - 8), -1):
+            prev = insns[j]
+            mnem = base_mnemonic(prev.mnem)
+            if mnem == "mtctr":
+                m = re.search(r"r(\d+)", prev.ops)
+                ctr = int(m[1]) if m else None
+                j_ctr = j
+                break
+            if mnem in CALLS:
+                break
+        if ctr is None:
+            continue
+        for j in range(j_ctr - 1, max(-1, j_ctr - 8), -1):
+            prev = insns[j]
+            mnem = base_mnemonic(prev.mnem)
+            if mnem in CALLS:
+                break
+            if first_reg(prev.ops) != ctr:
+                continue
+            if mnem in ("lwz", "lwzx", "lwa"):
+                m = MEM.search(prev.ops)
+                if m:
+                    slots.append(int(m[1], 0))
+            break
+    return slots
+
+
 def audit_function(name, retail, mine):
     score = 0
     details = []
@@ -363,6 +405,13 @@ def audit_function(name, retail, mine):
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
     for s in sorted(set(mdata) - set(rdata)):
         add("data_extra", f"ours references {s} x{mdata[s]}, retail never")
+
+    rslots = set(vtable_slots(retail))
+    mslots = set(vtable_slots(mine))
+    for r in sorted(rslots - mslots):
+        add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
+    for m in sorted(mslots - rslots):
+        add("vtable_diff", f"virtual call slot: retail never, ours {m:#x}")
 
     reff = effective_disps(retail)
     meff = effective_disps(mine)
@@ -406,7 +455,8 @@ def audit_function(name, retail, mine):
             add("symbol_diff", f"aligned {r.mnem}: retail {sorted(rsym)}, ours {sorted(msym)}")
         rd = r.eff
         md = m.eff
-        if rd and md and rd[2] not in (1, 13) and md[2] not in (1, 13) and rd[1] != md[1]:
+        if rd and md and rd[2] not in (1, 13) and md[2] not in (1, 13) \
+                and rd[2] == md[2] and rd[1] != md[1]:
             add("disp_diff", f"aligned {r.mnem}: retail {rd[1]:#x}(r{rd[2]}), "
                              f"ours {md[1]:#x}(r{md[2]})")
         mnem = base_mnemonic(r.mnem)

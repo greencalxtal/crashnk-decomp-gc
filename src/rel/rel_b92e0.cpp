@@ -159,6 +159,7 @@ struct Effect {
 };
 
 struct Alloc2 {
+    u8 pad0[0x1C];
     void* (*fn1C)(void* self, s32 size);    // 0x1C
 };
 
