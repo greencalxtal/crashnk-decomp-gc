@@ -112,7 +112,7 @@ double cos(double);
 double sin(double);
 }
 
-int fn_1_BA86C(Self* self) {
+extern "C" int fn_1_BA86C(Self* self) {
     Engine* eng = (Engine*)lbl_1_bss_3ECE4;
     Timer* timer = (Timer*)((TimerHolder*)lbl_1_bss_84C0)->f4;
 

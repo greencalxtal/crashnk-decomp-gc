@@ -121,7 +121,7 @@ double cos(double);
 double sin(double);
 }
 
-void fn_1_D2674(Self* self, void* event) {
+extern "C" void fn_1_D2674(Self* self, void* event) {
     if (self->f84 != 0) {
         return;
     }
