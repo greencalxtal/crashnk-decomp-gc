@@ -127,7 +127,7 @@ extern "C" void* fn_800562CC(igMetaObject* meta, void* pool) {
 extern "C" void fn_80056390(void* object, igMetaObject* meta) {
     if (meta != 0) {
         if (FIELD(meta, void*, 0x34) == 0)
-            FIELD(meta, void*, 0x34) = fn_800463D4(FIELD(lbl_802329D0, void*, 0x34), 0);
+            FIELD(meta, void*, 0x34) = fn_800463D4(FIELD(lbl_802329D0, void*, 0x34), meta);
         fn_80046340(FIELD(meta, void*, 0x34), object);
         FIELD(object, void*, 0x38) = meta;
         FIELD(object, igU32, 0x60) = FIELD(meta, igU32, 0x60);
