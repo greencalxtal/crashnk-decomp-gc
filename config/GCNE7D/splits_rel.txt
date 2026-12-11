@@ -6053,7 +6053,7 @@ rel/twins/t_0d31a0.cpp:
 rel/twins/t_0d3208.cpp:
 	.text       start:0x000D3208 end:0x000D3228
 
-auto/tu_0d3228.cpp:
+rel/rel_d3228.cpp:
 	.text       start:0x000D3228 end:0x000D3504
 
 rel/twins/t_0d3504.cpp:
