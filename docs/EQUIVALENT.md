@@ -1392,3 +1392,8 @@ unresolved references left (the rest of the reported ~31 were already fixed):
 
 The non-matching REL links after these changes; the matching build keeps both
 retail hashes green.
+| `rel/rel_59d58.cpp` | `fn_1_59D58` | 40 | ~40 | one predicate: true when `0x16 <= b[0xC] < 0x1B`; mwcc emits a branchless range test where retail branches twice (score from a mnemonic diff; same result for every byte value) |
+| `rel/rel_59f14.cpp` | `fn_1_59F14` | 36 | ~89 | tail-forwarder: load `[self+0x3C]` and call `fn_1_6C4B4`; same instructions, different frame bookkeeping |
+| `rel/rel_5b004.cpp` | `fn_1_5B004` | 276 | ~29 | quaternion product with a 0.5 factor; same expression tree, mwcc keeps the intermediates in different FPRs so the sequence differs |
+| `rel/rel_5b004.cpp` | `fn_1_5B118` | 104 | ~42 | four floats converted through `fn_1_17E3C` then stored; same call and stores, different frame layout |
+| `rel/rel_5b004.cpp` | `fn_1_5B180` | 500 | ~55 | blend/clamp of two 3D vectors with a speed scale; same loads, stores, branches and `fn_800AB678` call, other register allocation |

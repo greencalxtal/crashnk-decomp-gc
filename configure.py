@@ -3089,6 +3089,12 @@ if len(_twin_flags) != len(_twin_cflags):
     sys.exit(f"unknown twin cflags key(s): {', '.join(_unknown)}")
 _rel_lib = next(lib for lib in config.libs if lib["lib"] == "rel")
 _engine_lib = next(lib for lib in config.libs if lib["lib"] == "engine")
+# Hot census functions (docs/CENSUS.md), equivalent units.
+_rel_lib["objects"] += [
+    Equivalent("rel/rel_59d58.cpp"),
+    Equivalent("rel/rel_59f14.cpp"),
+    Equivalent("rel/rel_5b004.cpp"),
+]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
     for name in _twin_names if not name.startswith("main/")
