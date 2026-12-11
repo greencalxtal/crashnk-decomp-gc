@@ -14,7 +14,8 @@ void* fn_800468DC(void* pool, const char* text);
 igS32 sprintf(char* buf, const char* fmt, ...);
 }
 
-extern "C" void fn_80072C88(void** out, igS16* value) {
+// r4 is the field (unused): the value pointer comes in r5.
+extern "C" void fn_80072C88(void** out, void* field, igU16* value) {
     char buf[0x404];
     sprintf(buf, lbl_801FDC58, *value);
     void* interned;

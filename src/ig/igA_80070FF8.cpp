@@ -28,7 +28,8 @@ extern "C" igS32 fn_80070FF8(void* unused, igU8* out, const char* text) {
     return consumed;
 }
 
-extern "C" void fn_80071058(void** out, igU8* value) {
+// r4 is the field (unused): the value pointer comes in r5.
+extern "C" void fn_80071058(void** out, void* field, igU8* value) {
     char buf[0x404];
     sprintf(buf, lbl_801FD5A8, *value);
     if (lbl_802333A8 == 0) {
