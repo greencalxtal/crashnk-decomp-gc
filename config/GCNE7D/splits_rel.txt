@@ -3635,7 +3635,13 @@ rel/rel_7d248.cpp:
 	.text       start:0x0007D248 end:0x0007D29C
 
 auto/tu_07d29c.cpp:
-	.text       start:0x0007D29C end:0x0007D448
+	.text       start:0x0007D29C end:0x0007D304
+
+rel/equiv_07d304.cpp:
+	.text       start:0x0007D304 end:0x0007D378
+
+auto/tu_07d378.cpp:
+	.text       start:0x0007D378 end:0x0007D448
 
 rel/rel_7d448.cpp:
 	.text       start:0x0007D448 end:0x0007D450
@@ -3949,8 +3955,11 @@ auto/tu_086918.cpp:
 rel/twins/t_08696c.cpp:
 	.text       start:0x0008696C end:0x000869CC
 
-auto/tu_0869cc.cpp:
-	.text       start:0x000869CC end:0x00086C14
+rel/equiv_0869cc.cpp:
+	.text       start:0x000869CC end:0x00086A40
+
+auto/tu_086a40.cpp:
+	.text       start:0x00086A40 end:0x00086C14
 
 rel/twins/t_086c14.cpp:
 	.text       start:0x00086C14 end:0x00086C20
@@ -3992,8 +4001,11 @@ auto/tu_0897e8.cpp:
 rel/twins/t_08983c.cpp:
 	.text       start:0x0008983C end:0x0008989C
 
-auto/tu_08989c.cpp:
-	.text       start:0x0008989C end:0x00089C48
+rel/equiv_08989c.cpp:
+	.text       start:0x0008989C end:0x00089910
+
+auto/tu_089910.cpp:
+	.text       start:0x00089910 end:0x00089C48
 
 rel/twins/t_089c48.cpp:
 	.text       start:0x00089C48 end:0x00089C54
@@ -4012,8 +4024,11 @@ rel/twins/t_089cd8.cpp:
 rel/rel_89d38.cpp:
 	.text       start:0x00089D38 end:0x00089D4C
 
-auto/tu_089d4c.cpp:
-	.text       start:0x00089D4C end:0x00089F40
+rel/equiv_089d4c.cpp:
+	.text       start:0x00089D4C end:0x00089DC0
+
+auto/tu_089dc0.cpp:
+	.text       start:0x00089DC0 end:0x00089F40
 
 rel/twins/t_089f40.cpp:
 	.text       start:0x00089F40 end:0x00089F4C
@@ -4029,8 +4044,11 @@ auto/tu_089f7c.cpp:
 rel/twins/t_089fd0.cpp:
 	.text       start:0x00089FD0 end:0x0008A030
 
-auto/tu_08a030.cpp:
-	.text       start:0x0008A030 end:0x0008A268
+rel/equiv_08a030.cpp:
+	.text       start:0x0008A030 end:0x0008A0A4
+
+auto/tu_08a0a4.cpp:
+	.text       start:0x0008A0A4 end:0x0008A268
 
 rel/twins/t_08a268.cpp:
 	.text       start:0x0008A268 end:0x0008A2B0
@@ -4049,8 +4067,11 @@ auto/tu_08a2ec.cpp:
 rel/twins/t_08a340.cpp:
 	.text       start:0x0008A340 end:0x0008A3A0
 
-auto/tu_08a3a0.cpp:
-	.text       start:0x0008A3A0 end:0x0008A4E4
+rel/equiv_08a3a0.cpp:
+	.text       start:0x0008A3A0 end:0x0008A414
+
+auto/tu_08a414.cpp:
+	.text       start:0x0008A414 end:0x0008A4E4
 
 rel/twins/t_08a4e4.cpp:
 	.text       start:0x0008A4E4 end:0x0008A52C
