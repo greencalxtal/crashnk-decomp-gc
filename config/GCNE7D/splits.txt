@@ -7091,6 +7091,9 @@ main/twins/t_800abf7c.cpp:
 main/twins/t_800abfc8.cpp:
 	.text       start:0x800ABFC8 end:0x800ABFE8
 
+ig/igA_800ABFE8.cpp:
+	.text       start:0x800ABFE8 end:0x800ACE64
+
 main/twins/t_800ace64.cpp:
 	.text       start:0x800ACE64 end:0x800ACE84
 
