@@ -16,8 +16,6 @@ struct Eq2590C4List {
 struct Eq2590C4Self;
 
 struct Eq2590C4Vt {
-    virtual void v0();   // 0x00
-    virtual void v1();   // 0x04
     virtual void v2();   // 0x08
     virtual void v3();   // 0x0C
 };
