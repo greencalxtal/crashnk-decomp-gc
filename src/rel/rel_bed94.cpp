@@ -106,6 +106,7 @@ struct Entry {
     s32 h1C;           // 0x1C
     s32 h20;           // 0x20
     s32 idx24;         // 0x24
+    u8 pad28[4];
     u8 active2C;       // 0x2C
     u8 changed2D;      // 0x2D
 };
@@ -127,6 +128,7 @@ struct Self {
     u8 pad18[8];
     Handle* f20;      // 0x20
     Handle* f24;      // 0x24
+    u8 pad28[4];
     void* slots2C[5]; // 0x2C..0x3C
     u8 list40[0x3C];  // 0x40..0x7C
     u32 f7C;          // 0x7C
@@ -166,7 +168,7 @@ void fn_1_61130(void* kart, void* handle, s32 a);
 s32 fn_1_1031B8(void* mgr, void* event, f32* pos, s32 a, s32 b, f32 c,
                f32 d);
 void fn_1_1032D0(void* mgr, s32 id, f32* pos, s32 a, f32 c, f32 d);
-void fn_1_103308(void* scene);
+void fn_1_103308(void* scene, s32 handle);
 void fn_1_104958(void* scene);
 void fn_1_104A24(void* scene);
 void fn_1_106EC(void* mgr, s32 id, f32 vol);
@@ -192,11 +194,11 @@ static void releaseEntry(Self* self, Entry* entry) {
         entry->h8 = 0;
     }
     if (entry->h1C != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene);
+        fn_1_103308(scene, entry->h1C);
         entry->h1C = -1;
     }
     if (entry->h20 != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene);
+        fn_1_103308(scene, entry->h20);
         entry->h20 = -1;
     }
     if ((obj->flags & 8) && self->kart->f8B0 != -1 && self->b10) {
@@ -269,12 +271,12 @@ extern "C" void* fn_1_BEEA4(Self* self, s16 flag) {
             }
             if (e->h1C != -1 && lbl_1_bss_43CDC->sub &&
                 (lbl_1_bss_43CDC->sub->flags8 & 2)) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, e->h1C);
                 e->h1C = -1;
             }
             if (e->h20 != -1 && lbl_1_bss_43CDC->sub &&
                 (lbl_1_bss_43CDC->sub->flags8 & 2)) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, e->h20);
                 e->h20 = -1;
             }
         }
@@ -303,7 +305,7 @@ extern "C" void* fn_1_BEEA4(Self* self, s16 flag) {
         if (self->b88) {
             fn_1_106EC(lbl_1_bss_4604, self->fA0, lbl_1_rodata_152F0);
             if (self->f94 != -1) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, self->f94);
                 self->f94 = -1;
             }
         }
