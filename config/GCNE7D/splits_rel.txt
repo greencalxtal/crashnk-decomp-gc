@@ -18371,7 +18371,10 @@ rel/twins/t_250574.cpp:
 	.text       start:0x00250574 end:0x0025057C
 
 auto/tu_25057c.cpp:
-	.text       start:0x0025057C end:0x00250790
+	.text       start:0x0025057C end:0x002506A8
+
+rel/equiv_2506a8.cpp:
+	.text       start:0x002506A8 end:0x00250790
 
 rel/equiv_250790.cpp:
 	.text       start:0x00250790 end:0x00250810
@@ -18554,7 +18557,7 @@ auto/tu_254464.cpp:
 rel/twins/t_254590.cpp:
 	.text       start:0x00254590 end:0x002545C8
 
-auto/tu_2545c8.cpp:
+rel/equiv_2545c8.cpp:
 	.text       start:0x002545C8 end:0x002546B0
 
 rel/twins/t_2546b0.cpp:
