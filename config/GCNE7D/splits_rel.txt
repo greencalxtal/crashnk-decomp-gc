@@ -6111,7 +6111,7 @@ rel/rel_caf38.cpp:
 rel/rel_cb0c4.cpp:
 	.text       start:0x000CB0C4 end:0x000CB200
 
-auto/tu_0cb200.cpp:
+rel/rel_cb200.cpp:
 	.text       start:0x000CB200 end:0x000CB56C
 
 rel/rel_cb56c.cpp:
@@ -6173,8 +6173,11 @@ rel/twins/t_0cfd00.cpp:
 	.ctors      start:0x0000040C end:0x00000410
 	.bss        start:0x000345B8 end:0x000345D0
 
-auto/tu_0cfd30.cpp:
-	.text       start:0x000CFD30 end:0x000D0728
+rel/rel_cfd30.cpp:
+	.text       start:0x000CFD30 end:0x000CFE74
+
+auto/tu_0cfe74.cpp:
+	.text       start:0x000CFE74 end:0x000D0728
 
 rel/equiv_0d0728.cpp:
 	.text       start:0x000D0728 end:0x000D07D4
