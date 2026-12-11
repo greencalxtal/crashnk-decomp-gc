@@ -140,6 +140,9 @@ ig/igMeta_8001A608.cpp:
 ig/igMeta_8001A618.cpp:
 	.text       start:0x8001A618 end:0x8001A68C
 
+ig/igArena_1abd0.cpp:
+	.text       start:0x8001ABD0 end:0x8001AE40
+
 ig/igMeta_8001B02C.cpp:
 	.text       start:0x8001B02C end:0x8001B060
 

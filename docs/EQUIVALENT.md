@@ -1728,3 +1728,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/equiv_07e6a8.cpp` and 1 more unit | `fn_1_7E6A8`, `fn_1_AF8B0` | 180 each | 22.6 | five-float copy (+0 and the +0x10 block), read before any store as retail does; retail's frsp roundings are exact for single values and its dynamic-alloca scratch stores are dead, so the C is the five copies only |
 | `rel/equiv_09c624.cpp` and 1 more unit | `fn_1_9C624`, `fn_1_9CE48` | 108 each | 88.5 | factory: 0x90-byte allocation (0x90, 0x11), +4 size store, then the three arguments to the constructor; register allocation differs |
 | `rel/equiv_23892c.cpp` and 1 more unit | `fn_1_23892C`, `fn_1_2389E0` | 180 each | 100.0 | small-object factory: 0x2C-byte allocation (0x2C, 3), +4 size store, three vtable stores with nine zeroed words at +8..+0x28, then either return the object (+8 == 0) or call vtable +0x08 with 1 and return 0; .text is byte-identical, the .ctors word (owned by the split) is why the unit stays Equivalent |
+| `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
+
+## Port-only replacements
+
+These are not decompiled units: the GameCube build still links the retail
+object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
+
+| File | Symbol | Reason |
+|---|---|---|
+| `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
