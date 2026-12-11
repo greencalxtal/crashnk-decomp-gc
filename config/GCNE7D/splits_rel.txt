@@ -6523,7 +6523,7 @@ auto/tu_0dc770.cpp:
 rel/rel_dd11c.cpp:
 	.text       start:0x000DD11C end:0x000DD23C
 
-auto/tu_0dd23c.cpp:
+rel/rel_dd23c.cpp:
 	.text       start:0x000DD23C end:0x000DD348
 
 rel/twins/t_0dd348.cpp:
@@ -6543,7 +6543,7 @@ auto/tu_0dd530.cpp:
 rel/equiv_0de898.cpp:
 	.text       start:0x000DE898 end:0x000DE944
 
-auto/tu_0de944.cpp:
+rel/rel_de944.cpp:
 	.text       start:0x000DE944 end:0x000DE990
 
 rel/twins/t_0de990.cpp:
