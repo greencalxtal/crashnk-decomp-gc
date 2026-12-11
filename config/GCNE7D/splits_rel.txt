@@ -7681,7 +7681,10 @@ rel/twins/t_0fb1ec.cpp:
 	.text       start:0x000FB1EC end:0x000FB228
 
 auto/tu_0fb228.cpp:
-	.text       start:0x000FB228 end:0x000FC120
+	.text       start:0x000FB228 end:0x000FB8B4
+
+rel/equiv_fb8b4.cpp:
+	.text       start:0x000FB8B4 end:0x000FC120
 
 rel/twins/t_0fc120.cpp:
 	.text       start:0x000FC120 end:0x000FC174
