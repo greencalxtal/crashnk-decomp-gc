@@ -34,9 +34,9 @@ struct Eq25057COut {
 };
 
 extern "C" {
-extern u8 fn_1_2545C8;
+extern void* fn_1_2545C8(void* tree, void* parent);
 extern u8 lbl_1_data_3543C;
-extern void* lbl_1_data_3543D(void* tree, void* parent);
+extern u8 lbl_1_data_3543D;
 }
 
 extern "C" void fn_1_254464(Eq25057COut* out, Eq25057CTree* tree, Eq25057CKey* key) {
@@ -74,10 +74,10 @@ test:
         goto store_y;
     }
 call:
-    out->f0 = lbl_1_data_3543D(tree, parent);
-    out->f4 = fn_1_2545C8;
+    out->f0 = fn_1_2545C8(tree, parent);
+    out->f4 = lbl_1_data_3543C;
     return;
 store_y:
     out->f0 = y;
-    out->f4 = lbl_1_data_3543C;
+    out->f4 = lbl_1_data_3543D;
 }
