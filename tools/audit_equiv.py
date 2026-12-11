@@ -272,52 +272,48 @@ def align_with_leftovers(a, b):
     then paired per mnemonic in order: that is where a shifted offset or a
     wrong constant shows up.
     """
-    ta = [i.token for i in a]
-    tb = [i.token for i in b]
-    sm = SequenceMatcher(None, ta, tb, autojunk=False)
+    # Scheduling moves an instruction out of order (retail keeps a load
+    # before a store, ours after), which makes an LCS pair the wrong ones and
+    # shifts every later pair. Memory tokens (mnemonic + displacement) are
+    # unambiguous, so pair them exactly first, in order.
     pairs = []
+    by_token_b = {}
+    for j, ins in enumerate(b):
+        if ":" in ins.token:
+            by_token_b.setdefault(ins.token, []).append(j)
+    used_b = set()
+    rest_a = []
+    for ins in a:
+        pool = by_token_b.get(ins.token) if ":" in ins.token else None
+        if pool:
+            j = pool.pop(0)
+            used_b.add(j)
+            pairs.append((ins, b[j]))
+        else:
+            rest_a.append(ins)
+    rest_b = [ins for j, ins in enumerate(b) if j not in used_b]
+
+    ta = [i.token for i in rest_a]
+    tb = [i.token for i in rest_b]
+    sm = SequenceMatcher(None, ta, tb, autojunk=False)
     blocks = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
-            pairs += [(a[i1 + k], b[j1 + k]) for k in range(i2 - i1)]
+            pairs += [(rest_a[i1 + k], rest_b[j1 + k]) for k in range(i2 - i1)]
         else:
-            blocks.append((a[i1:i2], b[j1:j2]))
-
-    # Scheduling moves an instruction out of LCS order (retail keeps a load
-    # before a store, ours after): pair the leftovers with the same token
-    # first, so a reordered instruction is not read as a different one.
-    left_a = [(k, ins) for k, (la, _) in enumerate(blocks) for ins in la]
-    left_b = [(k, ins) for k, (_, lb) in enumerate(blocks) for ins in lb]
-    by_token_b = {}
-    for idx, (_, ins) in enumerate(left_b):
-        by_token_b.setdefault(ins.token, []).append(idx)
-    used_b = set()
-    still_a = []
-    for k, ins in left_a:
-        # only a memory token carries more than the mnemonic: for the rest an
-        # "exact" pair would just be two `li`s of different regions
-        pool = by_token_b.get(ins.token) if ":" in ins.token else None
-        if pool:
-            idx = pool.pop(0)
-            used_b.add(idx)
-            pairs.append((ins, left_b[idx][1]))
-        else:
-            still_a.append((k, ins))
-    still_b = [(k, ins) for idx, (k, ins) in enumerate(left_b) if idx not in used_b]
+            blocks.append((rest_a[i1:i2], rest_b[j1:j2]))
 
     # The rest pairs inside its own replaced block, per mnemonic in order:
     # pairing across distant blocks invents differences between unrelated
     # regions (one switch body against another).
-    for k in range(len(blocks)):
+    for la, lb in blocks:
         by_mnem_a, by_mnem_b = {}, {}
-        for kk, ins in still_a:
-            if kk == k:
-                by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-        for kk, ins in still_b:
-            if kk == k:
-                by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-        for mnem, la in by_mnem_a.items():
-            pairs += list(zip(la, by_mnem_b.get(mnem, [])))
+        for ins in la:
+            by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for ins in lb:
+            by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for mnem, xs in by_mnem_a.items():
+            pairs += list(zip(xs, by_mnem_b.get(mnem, [])))
     return pairs
 
 
