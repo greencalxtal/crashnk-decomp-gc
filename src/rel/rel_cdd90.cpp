@@ -142,9 +142,7 @@ struct Self {
     s32 f1C;        // 0x1C
     u8 pad20[4];
     Handle* w24;    // 0x24
-    Handle* p28[5]; // 0x28..0x38
-    Widget** p30;   // 0x30 (icon object owned by the item display)
-    u8 pad34[8];
+    Handle* p28[5]; // 0x28..0x3C (p28[2] is the icon object slot p30)
     Handle* w3C;    // 0x3C
     u8 pad40[0xC];
     Handle* w4C;    // 0x4C
@@ -542,12 +540,12 @@ void fn_1_CE744(Self* self) {
             if (total == 4 && allow == 0) {
                 fn_1_CDBAC(self, 3);
             } else {
-                Widget** slot = self->p30;
+                Widget** slot = (Widget**)self->p28[2];
                 if (slot != 0) {
                     releaseSlot(&(*slot)->fCC);
                     releaseSlot(&(*slot)->fD0);
                     fn_1_69010(lbl_1_bss_16CB0, *slot);
-                    self->p30 = 0;
+                    self->p28[2] = 0;
                 }
             }
         } else {
