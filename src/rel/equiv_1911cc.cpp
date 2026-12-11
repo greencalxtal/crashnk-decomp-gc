@@ -22,7 +22,7 @@ extern void* fn_80046988(int size);
 extern void* fn_8004679C();
 extern void* fn_800468DC(void* pool, void* text);
 extern void fn_80054CEC(void* obj, void** name);
-extern void fn_8006BD54(void* block);
+extern void fn_8006BD54(void* block, void* header);
 extern void fn_80054E54(void* obj);
 extern void fn_8005B9F8(void* owner, void* obj);
 extern void fn_800590E4(void* obj);
@@ -47,7 +47,7 @@ static void eq18d6bc_b_register(void* owner, Eq18D6BCbObj* o, char* name, u32 mo
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                fn_8006BD54((void*)h[0]);
+                fn_8006BD54((void*)h[0], h);
             }
         }
         o->f8 = mode;

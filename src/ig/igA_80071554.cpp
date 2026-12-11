@@ -35,7 +35,7 @@ extern "C" igS32 fn_80071554() {
         if (obj->str0C != 0) {
             igStringHeader* h = (igStringHeader*)(obj->str0C - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
         igObject::operator delete(obj);
     }

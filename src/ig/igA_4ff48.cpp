@@ -40,7 +40,7 @@ void* fn_8001C948();
 void* fn_8001C8EC();
 void* fn_80056AE8();
 void fn_800590E4(igObject* object);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 void fn_80062D70(void* config, igS32 mode, const char* name, void* value,
                  void* out, igS32 def, igS32 flags);
 void fn_80062CBC(void* config, igS32 mode, const char* name, void* value,
@@ -299,6 +299,6 @@ extern "C" void fn_8004FF48(void* self) {
     if (sp48 != 0) {
         igStringHeader* header = (igStringHeader*)((char*)sp48 - 8);
         if (--header->count == 0)
-            fn_8006BD54(header->block);
+            fn_8006BD54(header->block, header);
     }
 }

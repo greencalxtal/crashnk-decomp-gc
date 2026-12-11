@@ -77,7 +77,7 @@ void* fn_800468DC(void* table, void* key);
 void fn_80054CEC(void* obj, void** value);
 void fn_80056D64(void* meta, void* object);
 void fn_800590E4(void* p);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* block, void* header);
 void fn_1_3DB0();
 void fn_1_3DEC();
 
@@ -159,7 +159,7 @@ void fn_1_208() {
         u32 n = *ref - 1;
         *(u32*)(hdr + 4) = n;
         if (n == 0) {
-            fn_8006BD54(*(void**)hdr);
+            fn_8006BD54(*(void**)hdr, hdr);
         }
     }
     ((u8*)obj)[0x25] = 1;

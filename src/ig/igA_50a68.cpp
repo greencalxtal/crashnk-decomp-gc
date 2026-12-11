@@ -32,7 +32,7 @@ extern "C" void fn_800622D8(void* config, int mode, const char* name,
                            void* out, const char* errName, int flags);
 extern "C" void fn_800627B4(void* config, int mode, const char* name,
                            igU8* out, igU8 def, int flags);
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* header);
 extern "C" void* fn_8006E42C(igU32 id);
 extern "C" int sprintf(char* buffer, const char* format, ...);
 

@@ -35,7 +35,7 @@ void* fn_800440B8(void* meta);
 void* fn_80046988(igU32 size);
 void* fn_8004679C();
 void* fn_800468DC(void* table, void* key, ...);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 void fn_800648F4(void** out, void* self, void* arg);
 }
 
@@ -96,7 +96,7 @@ static inline void releaseStr(char* s) {
     if (s) {
         igStringHeader* h = (igStringHeader*)(s - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 

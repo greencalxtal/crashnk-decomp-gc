@@ -7,7 +7,7 @@ extern "C" {
 void fn_800288A4(void* self, igS32 index);
 void fn_8005B9F8(void* self, igObject* value);
 void fn_8004612C(char** out, void* field, igObject* object);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 int strcmp(const char*, const char*);
 }
 
@@ -77,7 +77,7 @@ extern "C" igObject* fn_8005BF04(igObjectArray* self, void* field, const char* n
         if (p) {
             igS32* countp = (igS32*)(p - 4);
             if (--*countp == 0)
-                fn_8006BD54(*(void**)(p - 8));
+                fn_8006BD54(*(void**)(p - 8), p - 8);
         }
         if (p && strcmp(p, name) == 0)
             return elem;

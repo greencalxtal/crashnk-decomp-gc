@@ -39,7 +39,7 @@ static inline void releaseString(char* s) {
         return;
     igStringHeader* h = (igStringHeader*)(s - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName) {

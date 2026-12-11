@@ -35,7 +35,7 @@ extern char lbl_80218990;
 extern char lbl_80219D14;
 extern char lbl_1_data_1E2F8;
 extern void* fn_1_19FE2C(void* slot);
-extern void fn_8006BD54(void* block);
+extern void fn_8006BD54(void* block, void* header);
 extern void __dl__8igObjectFPv(void* obj);
 }
 
@@ -85,7 +85,7 @@ extern "C" void* fn_1_1F01E0(void* self_, short flags) {
                             u32 n = h->refs - 1;
                             h->refs = n;
                             if (n == 0) {
-                                fn_8006BD54((void*)h->f0);
+                                fn_8006BD54((void*)h->f0, h);
                             }
                         }
                     }

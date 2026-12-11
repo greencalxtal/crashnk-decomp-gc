@@ -16,7 +16,7 @@ igU8 fn_80062454(void* context, igS32 section, void* name, void* object,
                  igS32 flag);
 void fn_8002D680(void* out, void* list, igS32 index);
 void fn_8005E698(void* self, void* file, char* data);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 }
 
 // The parsed object: the element count is read at +8.
@@ -30,7 +30,7 @@ static void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 

@@ -7,7 +7,7 @@ extern char lbl_801FB518[];
 extern char lbl_801F9E04[];
 void fn_8005E220(void* a, ...);
 void fn_8005E4F8();
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 }
 
 static inline void releaseString(char* s) {
@@ -15,7 +15,7 @@ static inline void releaseString(char* s) {
         return;
     igStringHeader* h = (igStringHeader*)(s - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 class NameRef {

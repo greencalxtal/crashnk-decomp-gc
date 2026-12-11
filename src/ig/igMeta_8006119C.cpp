@@ -70,6 +70,6 @@ extern "C" void fn_8006119C(char** out, void*, igS32* id, igS32 count, void* obj
     if (interned) {
         igStringHeader* header = (igStringHeader*)(interned - 8);
         if (--header->count == 0)
-            fn_8006BD54(header->block);
+            fn_8006BD54(header->block, header);
     }
 }

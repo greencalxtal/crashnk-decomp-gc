@@ -20,7 +20,7 @@ void fn_8005B9F8(void* list, void* entry);
 void* fn_800468DC(void* table, void* key);
 void* fn_80046988(igU32 size);
 void* fn_8004679C();
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 igU32 strlen(const char* s);
 igS32 strncmp(const char* a, const char* b, igU32 n);
 void fn_8002D680(void* out, void* list, igS32 index);
@@ -65,7 +65,7 @@ static void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 

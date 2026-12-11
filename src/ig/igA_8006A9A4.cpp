@@ -35,7 +35,7 @@ extern void* lbl_802333A8;
 void* fn_80046988(igU32 size);
 void* fn_8004679C(void* mem);
 void* fn_800468DC(void* table, void* key);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* block, void* header);
 void fn_800590E4(void* p);
 void fn_8006A5D0(void* self, const char* str);
 void fn_8006A66C(void* self, const char* src, igU32 start, igU32 count);
@@ -59,7 +59,7 @@ static void ensureTable() {
 static void releaseStr(void* s) {
     StrObj* h = (StrObj*)((char*)s - 8);
     if (--h->ref == 0)
-        fn_8006BD54(h->vt);
+        fn_8006BD54(h->vt, h);
 }
 
 extern "C" void fn_8006A9A4(void* self, igU32 a, igU32 b) {

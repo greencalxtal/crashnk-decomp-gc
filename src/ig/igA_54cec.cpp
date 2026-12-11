@@ -11,7 +11,7 @@ extern "C" void fn_80054CEC(void* self, igStringRef* src) {
     if (dst->_p) {
         igStringHeader* h = (igStringHeader*)(dst->_p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     dst->_p = src->_p;
 }

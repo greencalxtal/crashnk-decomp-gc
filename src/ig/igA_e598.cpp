@@ -11,7 +11,7 @@ void* fn_8005A8B4(void* self);
 void* fn_8005EC4C();
 void fn_80057B94(void* obj, void* a);
 void fn_8005B9F8(void* list, void* value);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 }
 
 struct Entry : igObject {
@@ -34,7 +34,7 @@ extern "C" void fn_8005E598(void* self, void* a, const char* b, void* value) {
     if (entry->_0C) {
         igStringHeader* h = (igStringHeader*)(entry->_0C - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     entry->_0C = text;
     entry->_10 = value;

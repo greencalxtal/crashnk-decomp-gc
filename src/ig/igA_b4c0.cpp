@@ -5,7 +5,7 @@
 
 extern "C" {
 extern char __vt__13igNamedObject[];
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 extern char lbl_801F2F50[];
 extern char lbl_801FA868[];
 void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, void* pool);
@@ -40,7 +40,7 @@ extern "C" void* fn_8005B4C0() {
             if (s20) {
                 igStringHeader* h = (igStringHeader*)(s20 - 8);
                 if (--h->count == 0)
-                    fn_8006BD54(h->block);
+                    fn_8006BD54(h->block, h);
             }
         }
         if ((char*)obj + 0x1C) {
@@ -55,7 +55,7 @@ extern "C" void* fn_8005B4C0() {
             if (s8) {
                 igStringHeader* h = (igStringHeader*)(s8 - 8);
                 if (--h->count == 0)
-                    fn_8006BD54(h->block);
+                    fn_8006BD54(h->block, h);
             }
         }
         __dl__8igObjectFPv(obj);

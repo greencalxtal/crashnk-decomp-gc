@@ -5,7 +5,7 @@
 
 extern "C" {
 void* fn_80060A7C(void* self);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* header);
 extern char lbl_801FB1F0[];
 extern char lbl_801FB320[];
 extern char lbl_801FB55C[];
@@ -28,7 +28,7 @@ extern "C" igU32 fn_80060554() {
         if (s->_p) {
             igStringHeader* h = (igStringHeader*)(s->_p - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
         igObject::operator delete(o);
     }

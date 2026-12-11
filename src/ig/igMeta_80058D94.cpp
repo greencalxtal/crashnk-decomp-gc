@@ -45,7 +45,7 @@ static void releaseString(char* p) {
         return;
     igStringHeader* h = (igStringHeader*)(p - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 static void registerField(const char* name, igS32 nameOffset) {

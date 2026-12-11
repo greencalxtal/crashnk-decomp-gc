@@ -31,7 +31,7 @@ extern "C" void fn_80054B30(void* self, const char* name, igS32 a2, igS32 a3,
     if (value) {
         igStringHeader* h = (igStringHeader*)(value - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     *(igS32*)((char*)self + 0x1C) = a2;
     *(igS32*)((char*)self + 8) = a3;

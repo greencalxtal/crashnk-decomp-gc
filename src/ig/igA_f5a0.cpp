@@ -57,7 +57,7 @@ extern "C" void fn_8005F728(void* self) {
     if (*name) {
         igStringHeader* h = (igStringHeader*)(*name - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     *name = text;
     igObject** ref = (igObject**)((char*)self + 0xC);
