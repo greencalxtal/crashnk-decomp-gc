@@ -19899,7 +19899,7 @@ rel/rel_27608c.cpp:
 rel/rel_2760f4.cpp:
 	.text       start:0x002760F4 end:0x00276108
 
-auto/tu_276108.cpp:
+rel/equiv_276108.cpp:
 	.text       start:0x00276108 end:0x002761B8
 
 rel/rel_2761b8.cpp:
@@ -19920,7 +19920,7 @@ rel/twins/t_276554.cpp:
 rel/rel_2765bc.cpp:
 	.text       start:0x002765BC end:0x002765D0
 
-auto/tu_2765d0.cpp:
+rel/equiv_2765d0.cpp:
 	.text       start:0x002765D0 end:0x00276680
 
 rel/twins/t_276680.cpp:
