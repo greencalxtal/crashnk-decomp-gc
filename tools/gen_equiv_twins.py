@@ -54,6 +54,8 @@ class Copy:
         self.ctors = None
         self.skip = None
         self.group = None
+        self.tpl = None
+        self.tpl_text = None
 
     @property
     def end(self):
@@ -77,8 +79,10 @@ def asm_path(fname, unit=None):
     stale files of units that were carved away, so a unit name from the report
     wins over the first file that mentions the function."""
     global _ASM_INDEX
-    if unit and (ASM / f"{unit}.s").exists():
-        return ASM / f"{unit}.s"
+    if unit:
+        p = ASM / (re.sub(r"\.cpp$", "", unit) + ".s")
+        if p.exists():
+            return p
     if _ASM_INDEX is None:
         _ASM_INDEX = {}
         for p in ASM.rglob("*.s"):
@@ -138,12 +142,17 @@ def pattern(refs):
 
 
 def load_templates():
-    """group example -> template file, from each template's `//@ group:` header."""
+    """group example -> [(template file, reference function)], from each
+    template's `//@ group:` and `//@ reference:` headers. A group may have
+    several templates when its copies split into different symbol equality
+    patterns (e.g. two vtables that are one in some copies)."""
     out = {}
     for p in sorted(TPL.glob("*.tpl")):
-        m = re.search(r"^//@ group: (\S+)", p.read_text(), re.M)
-        if m:
-            out[m[1]] = p.name
+        text = p.read_text()
+        g = re.search(r"^//@ group: (\S+)", text, re.M)
+        r = re.search(r"^//@ reference: (\S+)", text, re.M)
+        if g:
+            out.setdefault(g[1], []).append((p.name, r[1] if r else None))
     return out
 
 
@@ -198,10 +207,9 @@ def owned_ctors():
     return owned
 
 
-def collect(example, tpl_text):
+def collect(example, tpls):
+    """tpls: [(template name, template text, reference function name)]."""
     size, members = group_members(example)
-    ref = None
-    nslots = len({m[1] for m in re.finditer(r"\$\{(s\d+)\}", tpl_text)})
     copies = []
     for name, addr_s, unit in members:
         c = Copy(name, int(addr_s, 16), unit)
@@ -213,25 +221,47 @@ def collect(example, tpl_text):
         c.refs = subst_refs(c.refs)
         c.distinct = list(dict.fromkeys(c.refs))
         copies.append(c)
-        if ref is None:
-            ref = c
+    by_name = {c.name: c for c in copies}
+    prepared = []
+    for tpl_name, tpl_text, ref_name in tpls:
+        nslots = len({m[1] for m in re.finditer(r"\$\{(s\d+)\}", tpl_text)})
+        prepared.append((tpl_name, tpl_text, by_name.get(ref_name), nslots))
     bad = []
     for c in copies:
-        if c.instrs != ref.instrs:
-            bad.append(f"{c.name}: instructions differ from {ref.name}")
-        if pattern(c.refs) != pattern(ref.refs):
-            bad.append(f"{c.name}: symbol equality pattern differs from {ref.name}")
-        if len(c.distinct) != nslots:
-            bad.append(f"{c.name}: {len(c.distinct)} symbols, template has {nslots}")
-        for i in range(min(len(c.distinct), len(ref.distinct))):
-            if c.kind(i) != ref.kind(i):
-                bad.append(f"{c.name}: symbol {i + 1} is {c.distinct[i]!r} "
-                           f"({c.kind(i)}), reference has {ref.distinct[i]!r} ({ref.kind(i)})")
+        for tpl_name, tpl_text, ref, nslots in prepared:
+            if ref is None:
+                continue
+            if c.instrs != ref.instrs:
+                continue
+            if pattern(c.refs) != pattern(ref.refs):
+                continue
+            if len(c.distinct) != nslots:
+                continue
+            if any(c.kind(i) != ref.kind(i) for i in range(len(c.distinct))):
+                continue
+            c.tpl = tpl_name
+            c.tpl_text = tpl_text
+            break
+        else:
+            detail = []
+            for tpl_name, tpl_text, ref, nslots in prepared:
+                if ref is None:
+                    detail.append(f"{tpl_name}: reference {ref} not in group")
+                    continue
+                if c.instrs != ref.instrs:
+                    detail.append(f"{tpl_name}: instructions differ from {ref.name}")
+                elif pattern(c.refs) != pattern(ref.refs):
+                    detail.append(f"{tpl_name}: symbol equality pattern differs from {ref.name}")
+                elif len(c.distinct) != nslots:
+                    detail.append(f"{tpl_name}: {len(c.distinct)} symbols, template has {nslots}")
+                else:
+                    detail.append(f"{tpl_name}: symbol kinds differ from {ref.name}")
+            bad.append(f"{c.name}: " + "; ".join(detail))
     if bad:
         raise SystemExit(f"{example}:\n  " + "\n  ".join(bad))
     # exclusions
     ctors = owned_ctors()
-    allow_weapons = "//@ weapons: allow" in tpl_text
+    allow_weapons = any("//@ weapons: allow" in t[1] for t in prepared)
     for c in copies:
         owner = current_owner(c.addr)
         if c.addr < WEAPONS[1] and c.end > WEAPONS[0] and not allow_weapons:
@@ -275,15 +305,15 @@ def main():
 
     templates = load_templates()
     all_copies, units, skipped = [], [], []
-    for example, tpl_name in templates.items():
+    for example, entries in templates.items():
         if args.groups and example not in args.groups:
             continue
-        tpl_text = (TPL / tpl_name).read_text()
-        copies, nslots = collect(example, tpl_text)
+        tpls = [(name, (TPL / name).read_text(), ref) for name, ref in entries]
+        copies, nslots = collect(example, tpls)
         all_copies += copies
         skipped += [c for c in copies if c.skip]
         for run in runs([c for c in copies if not c.skip]):
-            units.append((run, tpl_text))
+            units.append((run, run[0].tpl_text))
 
     print(f"{len(all_copies)} copies, {len(units)} units, {len(skipped)} skipped")
     for c in skipped:
@@ -300,7 +330,7 @@ def main():
         name = unit_name(run[0])
         body = "\n".join(expand(tpl_text, c) for c in run)
         header = (f"// Generated by tools/gen_equiv_twins.py from "
-                  f"src/rel/equiv_twins/{templates[run[0].group]} -- do not edit.\n"
+                  f"src/rel/equiv_twins/{run[0].tpl} -- do not edit.\n"
                   f"// Equivalent twin copies: " +
                   ", ".join(f"{c.name} @{c.addr:#X}" for c in run) + "\n")
         (SRC / f"{name}.cpp").write_text(header + body)
