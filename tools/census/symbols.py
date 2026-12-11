@@ -159,6 +159,11 @@ def parse_subsystems(path):
             continue
         out.append(Subsystem(cells[4].strip("`"), int(m.group(1), 16),
                              int(m.group(2), 16)))
+    # Several rows share a name ("Unidentified"): keep them apart.
+    names = [s.name for s in out]
+    for s in out:
+        if names.count(s.name) > 1:
+            s.name = "%s (%06X)" % (s.name, s.start)
     return out
 
 

@@ -42,10 +42,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from rsp import RSPError, REG_R3, connect_stub, handshake  # noqa: E402
 from symbols import AddressSpace  # noqa: E402
 
-# Default GameCube pad keyboard mapping of a fresh Dolphin profile:
-# Return = Start, x = A, z = B, shift = analog modifier.
-DEFAULT_KEYS = ("Return x Return x Return z "
-                + "shift+x " * 7)
+# Auto mode drives pad 1 through Dolphin's "Pipe" input device: a FIFO in
+# <user>/Pipes that takes lines like "PRESS A" / "RELEASE A" / "SET MAIN x y".
+# It needs no window focus.
+#
+# How many presses the logos, title, intro and "save options" screen take
+# depends on timing, so the script first presses A until a function of the
+# main menu runs (UNTIL:<function>; rel:1C7A6C is a MyMenu function first
+# entered when the main menu appears; A on the save screen saves).  Then
+# D_DOWN A = Single Player, A = Quick Race, A = Easy, A = first track,
+# A = first character; then A is held (accelerate).
+DEFAULT_SCRIPT = "UNTIL:rel:1C7A6C D_DOWN A A A A A"
+PIPE_BUTTONS = ("A", "B", "X", "Y", "Z", "START", "L", "R",
+                "D_UP", "D_DOWN", "D_LEFT", "D_RIGHT")
 FRAME_MARKER = "VISetNextFrameBuffer"
 LINK = "Link"          # OSLink / OSLinkFixed -> Link(module header in r3, ...)
 
@@ -57,6 +66,7 @@ class Census:
         self.args = args
         self.proc = proc
         self.out = open(out_path, "w")
+        self.out_dir = Path(out_path).parent
         self.out_lock = threading.Lock()
         self.t0 = time.time()
         self.samples = 0
@@ -69,9 +79,11 @@ class Census:
         self.last_scan = 0.0
         self.last_new = time.time()   # last time a new function was entered
         self.rel_base = None
+        self.race_t = None      # --auto: when the race (driving) started
         self.vi_addr = None     # VI retrace counter (60 per second at full speed)
         self.last_vi = 0.0
         self.vi_hist = []
+        self.vi_errors = 0
         self.link = space.dol_symbol(LINK)
         self.marker = space.dol_symbol(FRAME_MARKER)
 
@@ -175,6 +187,15 @@ class Census:
               % (base, self.space.rel_text_start, how), flush=True)
         if not self.args.no_breakpoints:
             self.arm_coverage(self.space.rel_funcs)
+
+    def resolve(self, spec):
+        """'rel:<.text offset>', a hex address or a main.dol symbol name."""
+        if spec.startswith("rel:"):
+            return self.space.rel_text_start + int(spec[4:], 16)
+        try:
+            return int(spec, 16)
+        except ValueError:
+            return self.space.dol_symbol(spec)
 
     def on_sample(self, pc):
         self.samples += 1
@@ -283,7 +304,10 @@ class Census:
         if not args.no_breakpoints:
             self.arm_coverage(self.space.dol_funcs)
         end = time.time() + duration if duration else None
-        next_round = time.time() + args.rounds_after
+        # --auto: frame windows only once the race runs (they slow the game
+        # down, and menu frames are not what "hot" is about).
+        race_gated = args.rounds_after is None and args.auto and args.drive
+        next_round = time.time() + (args.rounds_after or 0.0)
         rsp.cont()
         try:
             while end is None or time.time() < end:
@@ -302,14 +326,23 @@ class Census:
                         n = self.rsp.u32(self.vi_addr)
                         self.emit("vi", n=n)
                         self.vi_hist.append((now, n))
-                    except RSPError:
-                        self.vi_addr = None
+                        self.vi_errors = 0
+                    except (RSPError, ValueError) as exc:
+                        # The odd read fails (a stale stop reply); give up
+                        # only when it keeps failing.
+                        self.vi_errors += 1
+                        if self.vi_errors == 1:
+                            print("census: VI counter read failed: %s" % exc, flush=True)
+                        if self.vi_errors >= 10:
+                            self.vi_addr = None
                 if (self.rel_base is None and (args.no_breakpoints or now - self.t0 > 60)
                         and now - self.last_scan > 15):
                     self.last_scan = now
                     self.scan_rel_base()
                 if (not args.no_breakpoints and args.round_every > 0
-                        and self.rel_base is not None and now >= next_round):
+                        and self.rel_base is not None and now >= next_round
+                        and (not race_gated or (self.race_t is not None
+                                                and now >= self.race_t + 15))):
                     self.frame_round()
                     next_round = time.time() + args.round_every
                 rsp.cont()
@@ -394,8 +427,12 @@ def launch(args, user_dir, out_dir, socket_path):
         "-v", args.backend,
         "-C", "Dolphin.Interface.SkipNKitWarning=True",
         "-C", "Dolphin.Analytics.PermissionAsked=True",
+        "-C", "Dolphin.Interface.ConfirmStop=False",
         "-C", "Dolphin.General.GDBSocket=%s" % socket_path,
     ]
+    if args.auto:
+        # The pipe pad must be read while the (hidden) window has no focus.
+        cmd += ["-C", "Dolphin.Input.BackgroundInput=True"]
     if not args.no_breakpoints:
         # Without it the JIT compiles no breakpoint checks.  Debug mode also
         # shows the code widget, which refreshes on every pause: that makes
@@ -412,55 +449,193 @@ def launch(args, user_dir, out_dir, socket_path):
                             stderr=subprocess.DEVNULL)
 
 
-def game_windows(display):
-    out = subprocess.run(["xdotool", "search", "--name", "Crash Nitro Kart"],
-                         env=dict(os.environ, DISPLAY=display or ":0"),
-                         capture_output=True, text=True)
-    return out.stdout.split()
+class PadPipe:
+    """GameCube pad 1 driven through a Dolphin "Pipe" input device."""
+
+    NAME = "census"
+
+    def __init__(self, user_dir):
+        pipes = Path(user_dir) / "Pipes"
+        pipes.mkdir(parents=True, exist_ok=True)
+        path = pipes / self.NAME
+        if path.exists():
+            path.unlink()
+        os.mkfifo(path)
+        # Read-write so the open does not wait for Dolphin; Dolphin reads it
+        # without blocking.
+        self.fd = os.open(path, os.O_RDWR | os.O_NONBLOCK)
+        self.lock = threading.Lock()
+
+    @classmethod
+    def write_config(cls, user_dir):
+        lines = ["[GCPad1]", "Device = Pipe/0/%s" % cls.NAME]
+        for name, tok in (("Buttons/A", "A"), ("Buttons/B", "B"), ("Buttons/X", "X"),
+                          ("Buttons/Y", "Y"), ("Buttons/Z", "Z"), ("Buttons/Start", "START"),
+                          ("D-Pad/Up", "D_UP"), ("D-Pad/Down", "D_DOWN"),
+                          ("D-Pad/Left", "D_LEFT"), ("D-Pad/Right", "D_RIGHT"),
+                          ("Triggers/L", "L"), ("Triggers/R", "R")):
+            lines.append("%s = `Button %s`" % (name, tok))
+        lines += ["Triggers/L-Analog = `Button L`", "Triggers/R-Analog = `Button R`",
+                  "Main Stick/Up = `Axis MAIN Y +`", "Main Stick/Down = `Axis MAIN Y -`",
+                  "Main Stick/Left = `Axis MAIN X -`", "Main Stick/Right = `Axis MAIN X +`",
+                  "Main Stick/Modifier/Range = 50.0"]
+        cfg = Path(user_dir) / "Config"
+        cfg.mkdir(parents=True, exist_ok=True)
+        (cfg / "GCPadNew.ini").write_text("\n".join(lines) + "\n")
+
+    def send(self, line):
+        with self.lock:
+            os.write(self.fd, (line + "\n").encode())
+
+    def tap(self, button, secs=0.15):
+        self.send("PRESS " + button)
+        time.sleep(secs)
+        self.send("RELEASE " + button)
+
+    def stick(self, x, y=0.5):
+        self.send("SET MAIN %.2f %.2f" % (x, y))
+
+    def close(self):
+        os.close(self.fd)
 
 
-def input_thread(args, stop, census):
-    """Scripted key presses through xdotool (auto mode).
+def copy_user_pad_config(user_dir):
+    """--play: use the player's own pad mapping (read only; copied into the
+    census' private user directory)."""
+    for src in (Path.home() / ".var/app/org.DolphinEmu.dolphin-emu/config/dolphin-emu",
+                Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "dolphin-emu"):
+        if (src / "GCPadNew.ini").exists():
+            dst = Path(user_dir) / "Config"
+            dst.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src / "GCPadNew.ini", dst / "GCPadNew.ini")
+            print("census: pad mapping copied from %s" % src, flush=True)
+            return
+    print("census: no Dolphin pad mapping found; Dolphin's keyboard defaults apply",
+          flush=True)
 
-    Breakpoints slow the boot down by an amount that varies, so keys are not
-    timed: each one is pressed once no new function has been entered for
+
+def screenshot(args, out_dir, name):
+    """Grab the private display (--shots; needs a renderer, not Null)."""
+    if not args.shots:
+        return
+    shots = Path(out_dir) / "shots"
+    shots.mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "x11grab",
+                    "-video_size", "1280x720", "-i", args.display, "-frames:v", "1",
+                    "-y", str(shots / ("%s.png" % name))],
+                   capture_output=True)
+
+
+def input_thread(args, stop, census, pad):
+    """Scripted pad input (auto mode).
+
+    Breakpoints slow the boot down by an amount that varies, so presses are
+    not timed: each one waits until no new function has been entered for
     --key-quiet seconds (the game waits for input), and at least --key-delay
-    seconds after the previous one."""
-    keys = shlex.split(args.keys)
-    env = dict(os.environ, DISPLAY=args.display or ":0")
+    seconds after the previous one.  A or START that gets no reaction (no
+    new function within --key-retry seconds) is pressed again: screens
+    ignore input while they fade in.  After the script, A is held and the
+    kart is steered, hops and fires items in a fixed pseudo-random pattern
+    until the run ends."""
+    import random
     if stop.wait(args.key_start):
         return
-    win = None
-    for _ in range(120):
-        # Only a window that did not exist before this Dolphin started.
-        ids = [w for w in game_windows(args.display) if w not in args.old_windows]
-        if ids:
-            win = ids[-1]
-            break
-        if stop.wait(1):
-            return
-    if not win:
-        print("census: game window not found, no scripted input", flush=True)
-        return
-    for key in keys:
+
+    def wait_quiet():
         waited = 0.0
         while (time.time() - census.last_new < args.key_quiet
                and waited < args.key_max_wait):
             if stop.wait(0.25):
-                return
+                return False
             waited += 0.25
-        subprocess.run(["xdotool", "windowfocus", win], env=env)
-        subprocess.run(["xdotool", "key", "--clearmodifiers", key], env=env)
-        census.emit("key", key=key)
-        print("[%7.1fs] key %s" % (time.time() - census.t0, key), flush=True)
-        if stop.wait(args.key_delay):
+        return True
+
+    for button in args.script.split():
+        if button.startswith("UNTIL:"):
+            spec = button[6:]
+            while spec.startswith("rel:") and census.rel_base is None:
+                if stop.wait(0.5):
+                    return
+            target = census.resolve(spec)
+            if target is None:
+                print("census: %s: unknown function, skipped" % button, flush=True)
+                continue
+            for _ in range(args.until_tries):
+                if target in census.entered or not wait_quiet():
+                    break
+                el = time.time() - census.t0
+                screenshot(args, census.out_dir, "%06.1f-A" % el)
+                pressed = time.time()
+                pad.tap("A")
+                census.emit("key", key="A", until=spec)
+                print("[%7.1fs] pad A (until %s)" % (el, spec), flush=True)
+                if stop.wait(args.key_delay):
+                    return
+                while (census.last_new < pressed and target not in census.entered
+                       and time.time() - pressed < args.key_retry):
+                    if stop.wait(0.25):
+                        return
+            if target not in census.entered:
+                print("census: %s never ran; the script is lost, driving anyway"
+                      % spec, flush=True)
+            continue
+        if button not in PIPE_BUTTONS:
+            print("census: unknown pad button %r skipped" % button, flush=True)
+            continue
+        if not wait_quiet():
             return
-    if args.hold:
-        # Hold the accelerator for the rest of the run.
-        subprocess.run(["xdotool", "keydown", args.hold], env=env)
-        census.emit("key", key="hold " + args.hold)
-        stop.wait()
-        subprocess.run(["xdotool", "keyup", args.hold], env=env)
+        for attempt in range(args.key_tries if button in ("A", "START") else 1):
+            el = time.time() - census.t0
+            screenshot(args, census.out_dir, "%06.1f-%s" % (el, button))
+            pressed = time.time()
+            pad.tap(button)
+            census.emit("key", key=button, attempt=attempt + 1)
+            print("[%7.1fs] pad %s%s" % (el, button,
+                                       "" if attempt == 0 else " (again)"), flush=True)
+            if stop.wait(args.key_delay):
+                return
+            while census.last_new < pressed and time.time() - pressed < args.key_retry:
+                if stop.wait(0.25):
+                    return
+            if census.last_new >= pressed:
+                break
+    if not args.drive:
+        return
+    census.race_t = time.time()
+    census.emit("race")
+    print("[%7.1fs] pad: driving (A held)" % (time.time() - census.t0), flush=True)
+    pad.send("PRESS A")
+    rng = random.Random(1)
+    actions = ("left", "right", "left", "right", "hop", "X", "Y", "L", "B")
+    next_shot = time.time()
+    while not stop.wait(1.5):
+        if time.time() >= next_shot:
+            next_shot += 30
+            screenshot(args, census.out_dir, "%06.1f-race" % (time.time() - census.t0))
+        act = rng.choice(actions)
+        if act in ("left", "right"):
+            pad.stick(0.0 if act == "left" else 1.0)
+            stop.wait(0.4 + rng.random())
+            pad.stick(0.5)
+        elif act == "hop":
+            # Hop and power-slide.
+            pad.stick(rng.choice((0.0, 1.0)))
+            pad.send("PRESS R")
+            stop.wait(1.0)
+            pad.send("RELEASE R")
+            pad.stick(0.5)
+        elif act == "B":
+            # Brake/reverse briefly, which also gets the kart off a wall.
+            pad.send("RELEASE A")
+            pad.send("PRESS B")
+            pad.stick(rng.choice((0.0, 1.0)))
+            stop.wait(1.0)
+            pad.send("RELEASE B")
+            pad.stick(0.5)
+            pad.send("PRESS A")
+        else:
+            pad.tap(act)
+    pad.send("RELEASE A")
 
 
 def main():
@@ -482,32 +657,49 @@ def main():
     mode.add_argument("--play", action="store_true",
                       help="human plays; run until Dolphin is closed")
     mode.add_argument("--auto", action="store_true",
-                      help="drive inputs with xdotool up to a race")
+                      help="scripted pad input up to a race, on a private Xvfb")
     ap.add_argument("--duration", type=float, default=None,
                     help="seconds to run (default: until Dolphin exits; --auto: 300)")
     ap.add_argument("--interval", type=float, default=0.004,
                     help="seconds between PC samples")
     ap.add_argument("--no-breakpoints", action="store_true",
                     help="PC sampling only: no entry coverage, no frame windows")
-    ap.add_argument("--round-every", type=float, default=20.0,
-                    help="seconds between frame windows (0 = none)")
-    ap.add_argument("--rounds-after", type=float, default=0.0,
-                    help="no frame windows before this many seconds")
+    ap.add_argument("--round-every", type=float, default=None,
+                    help="seconds between frame windows (0 = none; default 20 for "
+                    "--auto, 0 for --play: a window stalls the game for seconds)")
+    ap.add_argument("--rounds-after", type=float, default=None,
+                    help="no frame windows before this many seconds "
+                    "(default: --auto, 15 s into the race; --play, once the REL is loaded)")
     ap.add_argument("--round-timeout", type=float, default=30.0)
-    ap.add_argument("--keys", default=DEFAULT_KEYS,
-                    help="xdotool key names pressed in order (--auto)")
+    ap.add_argument("--script", default=DEFAULT_SCRIPT,
+                    help="pad buttons pressed in order (--auto): "
+                    + " ".join(PIPE_BUTTONS) + ", or UNTIL:<function> to press A "
+                    "until that function runs (rel:<.text offset>, address or DOL name)")
     ap.add_argument("--key-start", type=float, default=10.0)
     ap.add_argument("--key-delay", type=float, default=2.0,
-                    help="minimum seconds between keys")
-    ap.add_argument("--key-quiet", type=float, default=2.0,
-                    help="press the next key once no new function ran for this long")
-    ap.add_argument("--key-max-wait", type=float, default=30.0)
-    ap.add_argument("--hold", default="x",
-                    help="key held down after the key sequence (--auto; '' = none)")
+                    help="minimum seconds between presses")
+    ap.add_argument("--key-quiet", type=float, default=3.0,
+                    help="press the next button once no new function ran for this long")
+    ap.add_argument("--key-max-wait", type=float, default=40.0)
+    ap.add_argument("--key-retry", type=float, default=12.0,
+                    help="press A/START again when no new function ran for this long")
+    ap.add_argument("--key-tries", type=int, default=4)
+    ap.add_argument("--until-tries", type=int, default=25,
+                    help="most A presses for an UNTIL:<function> step")
+    ap.add_argument("--shots", action="store_true",
+                    help="--auto: screenshots in <out>/shots before each press and "
+                    "every 30 s of the race (use --backend OGL)")
+    ap.add_argument("--no-drive", dest="drive", action="store_false",
+                    help="--auto: do not drive after the script")
+    ap.add_argument("--keyboard", action="store_true",
+                    help="--play: keep Dolphin's keyboard defaults instead of "
+                    "copying your own pad mapping")
     args = ap.parse_args()
 
     if args.duration is None:
         args.duration = 300.0 if args.auto else 0.0
+    if args.round_every is None:
+        args.round_every = 20.0 if args.auto else 0.0
     if args.backend is None:
         args.backend = "Null" if args.auto else "OGL"
     out_dir = Path(args.out).resolve()
@@ -520,7 +712,12 @@ def main():
         args.display, xvfb = start_xvfb()
         print("census: Xvfb on %s" % args.display, flush=True)
 
-    args.old_windows = set(game_windows(args.display)) if args.auto else set()
+    pad = None
+    if args.auto:
+        PadPipe.write_config(user_dir)
+        pad = PadPipe(user_dir)
+    elif not args.keyboard:
+        copy_user_pad_config(user_dir)
     space = AddressSpace(args.repo)
     socket_path = out_dir / "gdb.sock"
     try:
@@ -539,7 +736,7 @@ def main():
                     breakpoints=not args.no_breakpoints,
                     round_every=args.round_every)
         if args.auto:
-            threading.Thread(target=input_thread, args=(args, stop, census),
+            threading.Thread(target=input_thread, args=(args, stop, census, pad),
                              daemon=True).start()
         census.run(args.duration)
         census.emit("end", samples=census.samples, entered=len(census.entered),
@@ -559,6 +756,8 @@ def main():
                        capture_output=True)
         if xvfb is not None:
             xvfb.terminate()
+        if pad is not None:
+            pad.close()
 
     from report import build_report
     build_report(out_dir, AddressSpace(args.repo))
