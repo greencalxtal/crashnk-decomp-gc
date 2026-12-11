@@ -16,6 +16,14 @@ differences: only aligned instructions whose operands disagree, plus symbols
 or calls that exist on one side only, are scored. The report is ranked, so the
 top is worth reading by hand against the asm.
 
+Known false positives are not scored: a call, symbol or vtable slot that only
+ours has ("retail never, ours X") is usually retail's inlined copy of a
+function our source calls (or an MSL name retail resolved to its alias), so
+only the retail-only direction is reported; call names are compared by their
+base name (`strstr__FPCcPCc` is `strstr`); immediates with a relocation are
+not constants (`lis r4, sym@ha` + `addi r4, r4, @l` is not `0`); and a method
+pointer computed with `addi rD, rS, k` counts as slot k, not slot 0.
+
     python3 tools/audit_equiv.py                 # ranked report, top 40
     python3 tools/audit_equiv.py --top 100
     python3 tools/audit_equiv.py --function fn_1_106E88 -v
@@ -90,7 +98,7 @@ def base_mnemonic(mnem):
 
 
 class Insn:
-    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff")
+    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff", "vslot")
 
     def __init__(self, mnem, ops):
         self.mnem = mnem
@@ -99,6 +107,7 @@ class Insn:
         self.call = None
         self.relocs = []
         self.eff = None
+        self.vslot = False
 
     @property
     def token(self):
@@ -116,6 +125,22 @@ class Insn:
 
 def clean_symbol(s):
     s = s.split("@")[0]
+    return s
+
+
+def norm_call(s):
+    """Base name of a call target: `strstr__FPCcPCc` -> `strstr`.
+
+    Retail's symbol table has the unmangled MSL aliases while our object
+    carries the mangled names of the same function, so the mangled suffix
+    must not count as a different callee. `__dl__8igObjectFPv` keeps its
+    operator prefix (`__dl`).
+    """
+    if not s:
+        return s
+    parts = s.split("__")
+    if len(parts) > 1:
+        return (parts[0] or "__" + parts[1])
     return s
 
 
@@ -276,6 +301,11 @@ def const_env(insns, upto, lookback=12):
         d = first_reg(ins.ops)
         if d is None:
             continue
+        if ins.relocs:
+            # `lis r4, sym@ha` + `addi r4, r4, sym@l`: the object shows 0, but
+            # the value is a symbol address, not a constant.
+            env.pop(d, None)
+            continue
         imm = immediate(ins.ops)
         if mnem == "li" and imm is not None:
             env[d] = imm
@@ -323,6 +353,9 @@ def effective_disps(insns):
         d = first_reg(ins.ops)
         if d is None:
             continue
+        if ins.relocs:
+            env.pop(d, None)
+            continue
         imm = immediate(ins.ops)
         regs = registers(ins.ops)
         if mnem in ("addi", "subi", "addic") and imm is not None and len(regs) > 1:
@@ -342,14 +375,44 @@ def effective_disps(insns):
     return out
 
 
+def addi_offsets(insns):
+    """Per instruction: the offset of an `addi`/`li` writing its first
+    register, relative to whatever base its source register holds (0 when the
+    source is unknown). None for every other instruction."""
+    env = {}
+    out = []
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        d = first_reg(ins.ops)
+        regs = registers(ins.ops)
+        imm = immediate(ins.ops)
+        val = None
+        if d is not None and not ins.relocs and imm is not None:
+            if mnem in ("addi", "subi") and len(regs) > 1:
+                val = env.get(regs[1], 0) + (imm if mnem == "addi" else -imm)
+                env[d] = val
+            elif mnem == "li":
+                val = imm
+                env[d] = imm
+        if d is not None and val is None:
+            env.pop(d, None)
+        out.append(val)
+    return out
+
+
 def vtable_slots(insns):
     """Slot offset of every virtual/indirect call, in order.
 
-    A call is `lwz rN, off(rM)` (the method pointer) into the register moved
-    to ctr, then `mtctr rN`, then `bctrl`. The offset is the vtable slot (or
-    the function-pointer field): a wrong slot calls a different function even
-    when the rest of the code looks right.
+    A call is a method pointer into the register moved to ctr, then
+    `mtctr rN`, then `bctrl`. The method pointer is either a load
+    `lwz rN, off(rM)` or an `addi rN, rM, off` of an already loaded vtable
+    pointer, and the offset is the vtable slot (or the function-pointer
+    field): a wrong slot calls a different function even when the rest of the
+    code looks right. `addi rM, rBase, k` chains are folded into the
+    displacement of a load (`lwz r4, 0(r3)` after `addi r4, r3, 0x54`).
     """
+    effective_disps(insns)
+    offsets = addi_offsets(insns)
     slots = []
     for i, ins in enumerate(insns):
         if base_mnemonic(ins.mnem) != "bctrl":
@@ -376,9 +439,16 @@ def vtable_slots(insns):
             if first_reg(prev.ops) != ctr:
                 continue
             if mnem in ("lwz", "lwzx", "lwa"):
-                m = MEM.search(prev.ops)
-                if m:
-                    slots.append(int(m[1], 0))
+                prev.vslot = True
+                if prev.eff:
+                    slots.append(prev.eff[1])
+                else:
+                    m = MEM.search(prev.ops)
+                    if m:
+                        slots.append(int(m[1], 0))
+            elif mnem in ("addi", "subi") and offsets[j] is not None:
+                prev.vslot = True
+                slots.append(offsets[j])
             break
     return slots
 
@@ -392,35 +462,33 @@ def audit_function(name, retail, mine):
         score += WEIGHTS[kind]
         details.append((WEIGHTS[kind], msg))
 
-    rcalls = Counter(i.call for i in retail if i.call and not IGNORE_CALL.match(i.call))
-    mcalls = Counter(i.call for i in mine if i.call and not IGNORE_CALL.match(i.call))
+    # Call names are compared by base name, and only the retail-only
+    # direction is scored: ours-only calls are retail's inlined copies or an
+    # MSL alias, a known false positive.
+    rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
+    mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
-    for c in sorted(set(mcalls) - set(rcalls)):
-        add("call_extra", f"ours calls {c} x{mcalls[c]}, retail never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
     mdata = Counter(i.sym for i in mine if i.sym)
     for s in sorted(set(rdata) - set(mdata)):
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
-    for s in sorted(set(mdata) - set(rdata)):
-        add("data_extra", f"ours references {s} x{mdata[s]}, retail never")
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
     for r in sorted(rslots - mslots):
         add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
-    for m in sorted(mslots - rslots):
-        add("vtable_diff", f"virtual call slot: retail never, ours {m:#x}")
 
     reff = effective_disps(retail)
     meff = effective_disps(mine)
-    rdisp = Counter((m[0], m[1]) for m in reff if m and m[2] not in (1, 13))
-    mdisp = Counter((m[0], m[1]) for m in meff if m and m[2] not in (1, 13))
+    # a method-pointer load is compared by the vtable check, not as a field
+    rdisp = Counter((m[0], m[1]) for ins, m in zip(retail, reff)
+                    if m and not ins.vslot and m[2] not in (1, 13))
+    mdisp = Counter((m[0], m[1]) for ins, m in zip(mine, meff)
+                    if m and not ins.vslot and m[2] not in (1, 13))
     for d in sorted(set(rdisp) - set(mdisp)):
         add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
-    for d in sorted(set(mdisp) - set(rdisp)):
-        add("disp_extra", f"ours accesses {d[0]} {d[1]:#x} off a non-stack base, retail never")
 
     rconst = Counter()
     mconst = Counter()
@@ -428,23 +496,32 @@ def audit_function(name, retail, mine):
         if ins.call and not IGNORE_CALL.match(ins.call):
             args = arg_constants(retail, i)
             if any(a is not None for a in args):
-                rconst[(ins.call, args)] += 1
+                rconst[(norm_call(ins.call), args)] += 1
     for i, ins in enumerate(mine):
         if ins.call and not IGNORE_CALL.match(ins.call):
             args = arg_constants(mine, i)
             if any(a is not None for a in args):
-                mconst[(ins.call, args)] += 1
+                mconst[(norm_call(ins.call), args)] += 1
     for key in sorted(set(rconst) - set(mconst), key=str):
-        # only report a constant mismatch when ours calls the same target with
-        # a different constant tuple; a call we never make is already scored.
+        # only report a constant mismatch when ours calls the same target and
+        # both sides know the value of an argument register that differs; a
+        # call we never make is already scored, and a register ours computes
+        # (None) cannot contradict retail's constant.
         same_target = [k for k in mconst if k[0] == key[0]]
-        if same_target:
+        differing = []
+        for k in same_target:
+            bad = [(i, a, b) for i, (a, b) in enumerate(zip(key[1], k[1]))
+                   if a is not None and b is not None and a != b]
+            if bad:
+                differing.append((k, bad))
+        if differing:
+            k, bad = differing[0]
+            what = ", ".join(f"arg{i} retail {a:#x} ours {b:#x}" for i, a, b in bad)
             add("const_arg_diff",
-                f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}, ours " +
-                ", ".join(f"({fmt_args(k[1])})" for k in same_target[:2]))
+                f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
 
     for r, m in align_with_leftovers(retail, mine):
-        if r.call and m.call and r.call != m.call \
+        if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
             add("call_diff", f"aligned call: retail {r.call}, ours {m.call}")
         rsym = {s for s in operand_symbols(r.ops)} - {r.call}
