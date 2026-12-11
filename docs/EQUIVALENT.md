@@ -1497,3 +1497,14 @@ retail hashes green.
 | `rel/rel_5d324.cpp` | `fn_1_5D324` | 644 | n/a | creates/releases the two item icon objects at +0x50/+0x54 and syncs their widget state from scene flags and speed; same fn_1_68E30 ids and state calls (headless worker: score not measured) |
 | `rel/rel_5fb4c.cpp` | `fn_1_5FB4C` | 908 | n/a | speed slots: clamped speed factor and the eight fn_1_106270 enables keyed on scene->0x2C (fn_1_106270 takes only object and enable; the extra argument registers retail leaves set are caller leftovers) (headless worker: score not measured) |
 | `rel/rel_5fb4c.cpp` | `fn_1_5F8B8` | 660 | n/a | speed-class icon: mode-to-slot mapping from the retail jump table, class/state dispatch to the lbl_1_data_B318 icon strings and the fn_1_1031B8 submit (headless worker: score not measured) |
+| `rel/rel_5aa48.cpp` | `fn_1_5AA48` | 1192 | 49.9 | same field copies, speed factor, quaternion rotation, projection and fn_1_5B180 call; the float expression tree is scheduled differently and retail's 16-byte aligned frame uses a stwux prologue |
+| `rel/rel_5bd04.cpp` | `fn_1_5BD04` | 2552 | 72.8 | same state-machine dispatch, mode-to-slot switch tables, timer block and widget calls; mwcc lays the chained switches out differently |
+| `rel/rel_5bd04.cpp` | `fn_1_5C6FC` | 908 | 72.8 | same mode mapping and widget enable/disable calls with fn_1_6C3DC/widget arguments; branch layout differs |
+| `rel/rel_5bd04.cpp` | `fn_1_5CA88` | 868 | 72.8 | same lean accumulator, quaternion reads through the one-argument fn_1_6C4B4 and the three vector writes; mwcc colours the float temporaries differently |
+| `rel/rel_5bd04.cpp` | `fn_1_5CDEC` | 1336 | 72.8 | same widget-state priority chain and fn_1_4EDD8 fraction test; branch layout differs |
+| `rel/rel_5feec.cpp` | `fn_1_5FEEC` | 324 | 63.0 | same normalized direction and three pointer outputs; float temporaries coloured differently |
+| `rel/rel_5feec.cpp` | `fn_1_60030` | 220 | 63.0 | same three helper calls with the millisecond delta from lbl_1_bss_84C0 |
+| `rel/rel_5feec.cpp` | `fn_1_6010C` | 888 | 63.0 | same item-box scan, enable decision and fn_1_E3420 target choice; the iterator walk is laid out differently |
+| `rel/rel_5feec.cpp` | `fn_1_60484` | 588 | 63.0 | same state reset and widget clears at +0x38/+0x40/+0x3C; register allocation only |
+| `rel/rel_5feec.cpp` | `fn_1_606D0` | 1436 | 63.0 | same two-widget lean update with the 0.5 threshold hysteresis; the paired-single vector code is written as scalar C |
+| `rel/rel_5feec.cpp` | `fn_1_60C6C` | 728 | 63.0 | same lean fraction and fn_1_1DE3EC submit; the widget direction mix is scheduled differently |

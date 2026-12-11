@@ -2761,7 +2761,7 @@ rel/rel_5a830.cpp:
 rel/rel_5a978.cpp:
 	.text       start:0x0005A978 end:0x0005AA48
 
-auto/tu_05aa48.cpp:
+rel/rel_5aa48.cpp:
 	.text       start:0x0005AA48 end:0x0005AEF0
 
 rel/equiv_05aef0.cpp:
@@ -2782,7 +2782,7 @@ rel/rel_5b378.cpp:
 rel/rel_5b938.cpp:
 	.text       start:0x0005B938 end:0x0005BD04
 
-auto/tu_05b378.cpp:
+rel/rel_5bd04.cpp:
 	.text       start:0x0005BD04 end:0x0005D324
 
 rel/rel_5d324.cpp:
@@ -2800,7 +2800,7 @@ rel/rel_5fb4c.cpp:
 rel/rel_5fda8.cpp:
 	.text       start:0x0005FDA8 end:0x0005FEEC
 
-auto/tu_05feec.cpp:
+rel/rel_5feec.cpp:
 	.text       start:0x0005FEEC end:0x00060F44
 
 rel/twins/t_060f44.cpp:
