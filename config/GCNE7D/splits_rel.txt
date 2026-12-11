@@ -5983,7 +5983,7 @@ rel/twins/t_0df28c.cpp:
 	.ctors      start:0x00000464 end:0x00000468
 	.bss        start:0x00037E00 end:0x00037E18
 
-auto/tu_0df2bc.cpp:
+rel/rel_df2bc.cpp:
 	.text       start:0x000DF2BC end:0x000DF3EC
 
 rel/twins/t_0df3ec.cpp:
@@ -6135,7 +6135,7 @@ rel/twins/t_0e0f84.cpp:
 	.ctors      start:0x0000048C end:0x00000490
 	.bss        start:0x00039540 end:0x00039558
 
-auto/tu_0e0fb4.cpp:
+rel/rel_e0fb4.cpp:
 	.text       start:0x000E0FB4 end:0x000E1018
 
 rel/rel_e1018.cpp:
