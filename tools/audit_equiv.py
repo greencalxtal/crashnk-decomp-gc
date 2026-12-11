@@ -295,8 +295,15 @@ def align_with_leftovers(a, b):
 
 
 def const_env(insns, upto, lookback=12):
+    # A call clobbers the argument registers: a constant set before the last
+    # call is a caller leftover, not an argument of this call.
+    start = max(0, upto - lookback)
+    for j in range(upto - 1, start - 1, -1):
+        if insns[j].call:
+            start = j + 1
+            break
     env = {}
-    for ins in insns[max(0, upto - lookback):upto]:
+    for ins in insns[start:upto]:
         mnem = base_mnemonic(ins.mnem)
         d = first_reg(ins.ops)
         if d is None:
@@ -555,10 +562,12 @@ def audit_function(name, retail, mine, mine_all=None):
             add("const_arg_diff",
                 f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
 
+    same_calls = rcalls == mcalls
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
-            if norm_call(m.call) in inlined.get(norm_call(r.call), ()):
+            if same_calls or norm_call(m.call) in inlined.get(norm_call(r.call), ()):
+                # same call multiset: the pair is a reordering, not a diff
                 continue
             add("call_diff", f"aligned call: retail {r.call}, ours {m.call}")
         rsym = {s for s in operand_symbols(r.ops)} - {r.call}
