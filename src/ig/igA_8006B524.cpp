@@ -29,7 +29,7 @@ struct Node {
 struct Entry {
     igU32 _0;      // 0
     igS32 refs;    // 4
-    char* key;     // 8
+    char key[];    // 8, the key text is stored inline
 };
 
 struct Owner {
@@ -168,7 +168,7 @@ extern "C" igS32 fn_8006B980(Map* self, void* key, void** out1, igU32* out2) {
         igU32 idx = base + step;
         if (self->count >= idx) {
             Entry* e = self->items[idx - 1];
-            char* k = e->key;
+            char* k = e->key; // inline at +8
             igS32 c = strcmp((char*)key, k);
             if (!c) {
                 e->refs++;

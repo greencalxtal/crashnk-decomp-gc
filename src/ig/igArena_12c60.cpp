@@ -6,6 +6,7 @@
 // EQUIVALENT: same control flow, register allocation differs.
 
 #include "ig/ig_arena_chunk.h"
+#include "ig/ig_vtable.h"
 
 extern "C" igU8 lbl_80232907;
 extern "C" igU8 lbl_80232908;
@@ -15,6 +16,7 @@ extern "C" void* memcpy(void* dst, const void* src, unsigned long size);
 
 class SystemAllocator {
 public:
+    IG_MWCC_VT_HEADER();
     virtual void v0();
     virtual void v1();
     virtual void v2();

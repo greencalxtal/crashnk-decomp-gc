@@ -12,11 +12,13 @@ struct EngineSingleton {
     virtual void _portHeader0();
     virtual void _portHeader1();
 #endif
-    virtual void setMode(int mode);
+    virtual void* setMode(int mode);
 };
 
 extern "C" EngineSingleton* lbl_802334F8;
 
-extern "C" void fn_8004E1C0() {
-    lbl_802334F8->setMode(3);
+/* Returns the object the slot returns (the pool at +4[3]): the retail code
+ * leaves it in r3 and fn_1_208 passes it straight to fn_8005DC80. */
+extern "C" void* fn_8004E1C0() {
+    return lbl_802334F8->setMode(3);
 }

@@ -7,6 +7,7 @@
 // are written with masks.
 
 #include "ig/ig_arena_chunk.h"
+#include "ig/ig_vtable.h"
 
 extern "C" igU8 lbl_802328D4;
 extern "C" igU8 lbl_802328D5;
@@ -14,6 +15,7 @@ extern "C" void fn_8006F920();
 
 class SystemAllocator {
 public:
+    IG_MWCC_VT_HEADER();
 #define V(n) virtual void v##n();
     V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11)
 #undef V

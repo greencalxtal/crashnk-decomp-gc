@@ -1788,3 +1788,17 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1f8fd8.cpp` | `fn_1_1F8FD8` | 936 | 87.8 | scene-entry batch prep: same calls (fn_800A2254/fn_800A21B8/fn_800AD8E4/fn_8007B464 with the fn_1_1F8FB8 comparator, fn_800D84A4 on three render buffers, fn_1_1F9380 twice per entry), holder vtable slots 0x60/0x64/0x90 and the +0x3C mode switch over the +0x4C count/+0x50 entries (the 100%-matched fn_1_1F8FB8 is in the same unit); only stack-slot immediates differ (audit: addi to r1 only) |
 | `rel/rel_1f9380.cpp` | `fn_1_1F9380` | 892 | 74.3 | six-vertex quad emitter: same call (fn_1_13A57C sin/cos of the payload +0x20 angle), payload offsets (+0x08 table index, +0x18/+0x1C radii, +0x24 alpha, +0x28/+0x2C scale, +0x30 colour), the 0x20-byte table entry UV fields, the alpha clamp and byte-swapped colour, and the vertex/colour/UV cursor writes with their strides in retail's order (audit clean); register allocation and float scheduling differ |
 | `rel/rel_1f96fc.cpp` | `fn_1_1F96FC` | 616 | 74.9 | refcounted handle bookkeeping: same calls (fn_8012E2EC with the fn_80093924 callback, fn_800A66FC, fn_800282F4, fn_800F7BCC twice, fn_8012AF7C, fn_800590E4 releases, the object's +0x1C callback), pool offsets (+0x08/+0x10/+0x14), handle fields (+4 count, +8/+0xA s16 keys, +0xC payload) and the scene table chain (+0x10 holder, +0x44 index array, +0x34 scene); register allocation and the count load/store scheduling differ (audit: displacements only, no missing call or slot) |
+| `ig/igA_468dc.cpp` | `fn_800468DC` | 172 | 88.8 | string intern: table lookup, then the pool block, the copy and the map insert; the pool takes a segment and a chunk (four out-words), the code keeps them in locals and the schedule around the branches differs |
+
+| `ig/igA_4679C.cpp` | `fn_8004679C`, `fn_8004683C`, `fn_80046898` | 320 total | 76.2 | string-table constructor (map, pool root at 0x4000, owner pool), segment-list clear and teardown; same calls and offsets, register allocation and schedule differ || `ig/igA_8006BBC0.cpp` | `fn_8006BBC0`, `fn_8006BC20`, `fn_8006BC70`, `fn_8006BD54`, `fn_8006BDC0` | 644 total | 74.6 | string-pool segment: init from the owner pool's vtable +0xB4, first free chunk at the block end (two 16-bit tags per chunk), chunk take, string release and teardown; reconstructed from the disassembly, equivalent control flow with different register allocation |
+| `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
+| `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
+
+## Port-only replacements
+
+These are not decompiled units: the GameCube build still links the retail
+object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
+
+| File | Symbol | Reason |
+|---|---|---|
+| `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |

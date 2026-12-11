@@ -5,6 +5,7 @@
 #define TWIN_VIRT_F
 class TwinVirtF {
 public:
+    TWIN_MWCC_VT_HEADER();
     virtual void v0();
     virtual void v1();
     virtual void v2();

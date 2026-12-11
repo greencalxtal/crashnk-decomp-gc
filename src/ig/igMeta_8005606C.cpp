@@ -10,7 +10,7 @@ extern void* lbl_801FA1D8;
 extern void* lbl_802333A8;
 extern void* lbl_802334E4;
 
-void fn_800589A4();
+void fn_800589A4(void* self);
 void* fn_80046988(int size);
 void* fn_8004679C(void* memory);
 char* fn_800468DC(void* table, const char* text);
@@ -34,7 +34,7 @@ static inline void releaseString(char* p) {
 }
 
 extern "C" void* fn_8005606C(void* object) {
-    fn_800589A4();
+    fn_800589A4(object);
     FIELD(object, void*, 0x00) = lbl_801FA1D8;
     FIELD(object, igU32, 0x1C) = 0;
     FIELD(object, igU32, 0x28) = 0;
