@@ -989,3 +989,13 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800B36B8.cpp` | `fn_800B3728` | 24 | 90.0 | clears the selected id and returns whether the flag byte is zero (retail cntlzw/srwi, mwcc compare); one word differs |
 | `ig/igA_800B3928.cpp` | `fn_800B3940` | 136 | 39.3 | registers five jump-table entries through fn_8002CE2C with the +0x28/+0x34/+0x38 offsets; register allocation differs |
 | `ig/igA_800B333C.cpp` | `fn_800B333C` | 144 | 79.3 | table destroy: same reverse vtable 0x2F4 loop, fn_8004B2E0 on the two arrays and fn_8004B32C on the table; register allocation differs |
+| `ig/igA_800A70D8.cpp` | `fn_800A70F4` | 160 | 29.5 | 4x4 row scale: same per-row products; retail unrolls, the equivalent loop keeps the multiply order |
+| `ig/igA_800A70D8.cpp` | `fn_800A7194` | 160 | 36.9 | 4x4 scale of all four rows: same products, loop instead of retail's unrolled 12/16 stores |
+| `ig/igA_800A70D8.cpp` | `fn_800A730C` | 324 | 54.5 | axis-angle rotation: same sin/cos, 1-cos products and 9 stores (identity path stores the same 9 entries); retail interleaves the products |
+| `ig/igA_800A70D8.cpp` | `fn_800A7450` | 448 | 90.5 | Euler rotation: same three sin/cos branches and the same 9 entries; branch-local temporaries scheduled differently |
+| `ig/igA_800A70D8.cpp` | `fn_800A7610` | 60 | 0.0 | builds the matrix on the stack through fn_800A7234 then fn_800A68D8(arg0, &m); mwcc inlines fn_800A7234 where retail calls it |
+| `ig/igA_800A70D8.cpp` | `fn_800A764C` | 64 | 0.0 | same as fn_800A7610 with fn_800A67F4(arg0, arg0, &m); mwcc inlines fn_800A7234 where retail calls it |
+| `ig/igA_800A70D8.cpp` | `fn_800A76F8` | 372 | 74.2 | quaternion to 3x3: same length from frsqrte + three Newton steps and the same 9 entries; a few products contracted in another order |
+| `ig/igA_800A70D8.cpp` | `fn_800A786C` | 176 | 39.6 | projection from six bounds: same 1/(max-min) scales and -2/(far-near); mwcc rewrites 2*a as a+a and schedules differently |
+| `ig/igA_800A70D8.cpp` | `fn_800A791C` | 228 | 56.0 | projection with the near-plane scale: same products, division order, -1 entry and -2*near*far term; schedule differs |
+| `ig/igA_800A70D8.cpp` | `fn_800A7A00` | 356 | 33.6 | off-axis perspective: the same tan/atan calls with arguments traced in the asm and the fn_800A791C call; mwcc orders the branch temporaries differently |
