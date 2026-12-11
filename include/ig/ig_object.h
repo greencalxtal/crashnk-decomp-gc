@@ -83,7 +83,16 @@ public:
     static void operator delete(void* ptr);
 
     /* 18 virtual slots, vtable +0x08 .. +0x4C. Slots 0..16 are empty in
-     * igObject itself; the retail code names none of them. */
+     * igObject itself; the retail code names none of them. On the port the
+     * object is usually built by retail code and carries an mwcc vtable
+     * (vptr = table start, slot n at 8 + 4n) while the host ABI reads slot m
+     * at vptr + 4m from a vptr that points past two header words: two dummy
+     * virtuals make m = n + 2, so every derived class lands on the retail
+     * slot. The GameCube build is unchanged. */
+#ifdef PORT
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
     virtual void vf00();
     virtual void vf01();
     virtual void vf02();

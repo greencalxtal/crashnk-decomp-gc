@@ -119,15 +119,25 @@ struct Adopted {
 #define FIELD(p, type, off) (*(type*)((char*)(p) + (off)))
 
 /* Virtual slots reached by this unit, named by vtable offset (slot 0 is at
- * +0x08). */
+ * +0x08). The objects come from the game's data, so their vptr is mwcc's
+ * (table start, slot n at 8 + 4n): the host Itanium ABI needs the two header
+ * dummies first, exactly as IG_MWCC_VT_HEADER() does. */
 #define V(n) virtual void v##n();
 class Slot030 {
 public:
+#ifdef PORT
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
     V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9)
     virtual void vf_030();
 };
 class Slot060 {
 public:
+#ifdef PORT
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
     V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13)
     V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
     virtual void vf_060();
