@@ -35,6 +35,7 @@ struct IdEntry {
     u16 _02;
     s32 refCount;  // +4
     s32 count;     // +8
+    char pad0C[4];
     char* data;    // +0x10
 };
 
