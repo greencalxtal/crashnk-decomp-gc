@@ -1183,3 +1183,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_16887c.cpp` | `fn_1_1689A0` | 152 | 52.9 | list visitor dispatching slot 0x18; same loop and call, different schedule |
 | `rel/rel_20f50.cpp` | `fn_1_20F50` | 240 | 98.3 | controller poll: same vtable slots, change flag and repeat store; one register differs |
 | `rel/rel_20f50.cpp` | `fn_1_21040` | 588 | 60.8 | 27-entry input snapshot: same slots, constants and clamp order; the unrolled 4-float block is scheduled differently |
+| `rel/rel_2513c.cpp` | `fn_1_251A4` | 400 | 87.5 | four-slot refresh: same manager/slot calls, selectors and field clears; register allocation differs |
+| `rel/rel_2513c.cpp` | `fn_1_25334` | 272 | 80.8 | state change reset: same predicate, four vtable calls and slot clears; loop shape differs |
+| `rel/rel_2513c.cpp` | `fn_1_25444` | 188 | 88.7 | accumulate into slot 0x3C from the global table sum; same clamp, different register use |
+| `rel/rel_2513c.cpp` | `fn_1_25500` | 156 | 57.7 | active-state predicate from two global objects; same tests, branch layout differs |
