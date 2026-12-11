@@ -3,8 +3,10 @@
 // EQUIVALENT, not matching (docs/EQUIVALENT.md): the HUD speed-slot driver
 // (fn_1_5FB4C) and the speed-class icon selector (fn_1_5F8B8). Offsets, calls
 // and arguments from the retail disassembly (tu_05d6c8.s). fn_1_106270 takes
-// only (object, enable): the extra argument registers retail leaves set are
-// caller leftovers, so they are not passed here.
+// (object, enable, pos, b, scale) and hands the last three to fn_1_1031B8
+// when it creates the widget: fn_1_5FB4C passes its own third and fourth
+// arguments and the speed factor; in fn_1_5F8B8 retail leaves them as
+// whatever the caller had in r5/r6/f1, written here as 0.
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -12,9 +14,9 @@ typedef signed int s32;
 typedef float f32;
 
 extern "C" {
-void fn_1_106270(void*, s32);
+void fn_1_106270(void*, s32, void*, s32, f32);
 void* fn_1_4EDD8(void*, s32);
-void fn_1_1035B0(void*, s32, s32);
+void fn_1_1035B0(void*, void*, s32, s32);
 void fn_1_1031B8(void*, void*, void*, s32, s32, f32, f32);
 }
 
@@ -61,7 +63,7 @@ static s32 is(void* self, s32 cls, s32 id) {
 }
 
 // Speed slots: clamped speed factor, one slot enabled per speed class.
-extern "C" void fn_1_5FB4C(void* self, s32, s32, s32) {
+extern "C" void fn_1_5FB4C(void* self, s32, void* pos, s32 b) {
     void* scene = *(void**)B(self, 8);
     f32 x = *(f32*)B(scene, 0x6C) / 24.0f;
     if (x >= 1.0f) x = 1.0f;
@@ -73,14 +75,14 @@ extern "C" void fn_1_5FB4C(void* self, s32, s32, s32) {
     s32 cls = 0;
     if (*(s32*)B(self, 0x8B0) != -1 && 0.1f < t) cls = *(s32*)B(scene, 0x2C);
 
-    fn_1_106270(B(self, 0xA88), is(self, cls, 0xF));
-    fn_1_106270(B(self, 0xAAC), is(self, cls, 0x10));
-    fn_1_106270(B(self, 0xAD0), is(self, cls, 0x11));
-    fn_1_106270(B(self, 0xAF4), is(self, cls, 0x14) || is(self, cls, 0x12));
-    fn_1_106270(B(self, 0xB18), is(self, cls, 0x13));
-    fn_1_106270(B(self, 0xB3C), is(self, cls, 0x15));
-    fn_1_106270(B(self, 0xB60), is(self, cls, 0x16));
-    fn_1_106270(B(self, 0xB84), is(self, cls, 0x5));
+    fn_1_106270(B(self, 0xA88), is(self, cls, 0xF), pos, b, t);
+    fn_1_106270(B(self, 0xAAC), is(self, cls, 0x10), pos, b, t);
+    fn_1_106270(B(self, 0xAD0), is(self, cls, 0x11), pos, b, t);
+    fn_1_106270(B(self, 0xAF4), is(self, cls, 0x14) || is(self, cls, 0x12), pos, b, t);
+    fn_1_106270(B(self, 0xB18), is(self, cls, 0x13), pos, b, t);
+    fn_1_106270(B(self, 0xB3C), is(self, cls, 0x15), pos, b, t);
+    fn_1_106270(B(self, 0xB60), is(self, cls, 0x16), pos, b, t);
+    fn_1_106270(B(self, 0xB84), is(self, cls, 0x5), pos, b, t);
 }
 
 // Speed-class icon: picks the icon string for the current class/state.
@@ -88,7 +90,7 @@ extern "C" void fn_1_5F8B8(void* self, void* ui) {
     u8* data = lbl_1_data_B318;
     s32 en = 0;
     if (*(s32*)B(self, 0xCDC) == 1 && *(u8*)B(*(void**)B(self, 8), 0x38) != 0) en = 1;
-    fn_1_106270(B(self, 0x9D4), en);
+    fn_1_106270(B(self, 0x9D4), en, 0, 0, 0.0f);
 
     u8* icon = 0;
     s32 idx = *(s32*)B(self, 0x8B0);
@@ -98,7 +100,7 @@ extern "C" void fn_1_5F8B8(void* self, void* ui) {
         f32 f = *(f32*)B(p4, 0x4C8);
         if (f > 0.0f && *(u32*)B(self, 0xC60) != *(u32*)B(ent, 0x18)) {
             if (*(u32*)B(ent, 0x18) == 3) {
-                fn_1_1035B0(ui, mode_id(*(u8*)B(self, 0xC)), 2);
+                fn_1_1035B0(ui, B(self, 0x58), mode_id(*(u8*)B(self, 0xC)), 2);
             }
             s32 st = *(s32*)B(p4, 0x4C0);
             if (st == 6 || st == 9 || st == 10) {
