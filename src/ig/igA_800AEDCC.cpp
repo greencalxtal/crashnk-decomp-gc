@@ -57,7 +57,9 @@ extern "C" void fn_800AEE70(void* out, void* unused, f32* v) {
     *(void**)out = result;
 }
 
+#ifndef PORT
 // 0x800AEF14: element size getter.
 extern "C" igS32 fn_800AEF14() {
     return 16;
 }
+#endif

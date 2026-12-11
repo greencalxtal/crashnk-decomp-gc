@@ -60,6 +60,7 @@ extern "C" void fn_800A0064() {
     fn_80056738(object, &table->fE0, &table->f108, &table->f130, index);
 }
 
+#ifndef PORT
 // 0x800A01B8: returns the global object pointer.
 extern "C" {
 extern void* lbl_80239828;
@@ -68,3 +69,4 @@ extern void* lbl_80239828;
 extern "C" void* fn_800A01B8() {
     return lbl_80239828;
 }
+#endif

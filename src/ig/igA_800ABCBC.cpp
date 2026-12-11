@@ -44,7 +44,9 @@ extern "C" void fn_800ABCBC() {
     fn_80056738(object, &table->f2C, &table->f38, &table->f44, index);
 }
 
+#ifndef PORT
 // 0x800ABD90: returns the global object pointer.
 extern "C" void* fn_800ABD90() {
     return lbl_80239A98;
 }
+#endif

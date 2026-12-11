@@ -71,6 +71,7 @@ extern "C" void* fn_800A1134() {
     return lbl_80239918;
 }
 
+#ifndef PORT
 // 0x800A11D0: registers the class of lbl_80239920.
 extern "C" {
 extern void* lbl_80239920;
@@ -88,3 +89,4 @@ extern "C" void fn_800A1190(void* self) {
     fn_800A11D0();
     fn_800561D8(lbl_80239920, self);
 }
+#endif

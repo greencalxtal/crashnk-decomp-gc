@@ -58,6 +58,7 @@ extern "C" void fn_800A0A58() {
     *(void**)((char*)object + 0x40) = (void*)fn_800A0B98;
 }
 
+#ifndef PORT
 // 0x800A0B98: lazy meta getter for the class at lbl_80239920.
 extern "C" {
 extern void* lbl_80239920;
@@ -69,3 +70,4 @@ extern "C" void* fn_800A0B98() {
         fn_800A11D0();
     return lbl_80239920;
 }
+#endif
