@@ -8121,7 +8121,13 @@ rel/rel_110abc.cpp:
 	.text       start:0x00110ABC end:0x00110AC8
 
 auto/tu_110ac8.cpp:
-	.text       start:0x00110AC8 end:0x001135F8
+	.text       start:0x00110AC8 end:0x00111718
+
+rel/equiv_111718.cpp:
+	.text       start:0x00111718 end:0x00112544
+
+auto/tu_112544.cpp:
+	.text       start:0x00112544 end:0x001135F8
 
 rel/twins/t_1135f8.cpp:
 	.text       start:0x001135F8 end:0x00113628
