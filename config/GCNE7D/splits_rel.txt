@@ -5115,7 +5115,7 @@ rel/rel_ad1b8.cpp:
 rel/rel_ad22c.cpp:
 	.text       start:0x000AD22C end:0x000AD258
 
-auto/tu_0ad258.cpp:
+rel/equiv_0ad258.cpp:
 	.text       start:0x000AD258 end:0x000ADDB8
 
 rel/twins/t_0addb8.cpp:
