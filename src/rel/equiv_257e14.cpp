@@ -11,9 +11,7 @@
 
 struct Eq257E14Vt {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();      // vtable +0x0C
+    virtual void v1();      // vtable +0x0C (mwcc puts 2 entries before the first)
 };
 
 struct Eq257E14Obj {
@@ -36,7 +34,7 @@ extern void fn_1_236F64(Eq257E14Obj* self, void* p, int n);
 extern "C" Eq257E14Obj* fn_1_257E14(Eq257E14Obj* self, short flag) {
     if (self != 0) {
         self->vt = (Eq257E14Vt*)&lbl_1_data_35500;
-        self->vt->v3();
+        self->vt->v1();
         fn_1_2A6B1C(self, 1);
         if (self != 0) {
             self->vt = (Eq257E14Vt*)&lbl_1_data_33EE0;
