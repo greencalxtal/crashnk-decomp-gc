@@ -1448,3 +1448,5 @@ retail hashes green.
 | `rel/rel_246cc.cpp` | `fn_1_246CC` | 240 | 100.0 | mode-gated transform chain and cached float; every instruction equal to retail, kept Equivalent with the unit |
 | `rel/rel_2ac15c.cpp` | `fn_1_2AC15C` | 252 | 61.5 | fractional-accumulator normalisation (floor/ceil by range) then per-element call; same operations, float register allocation differs |
 | `rel/rel_7a80.cpp` | `fn_1_7A80` | 236 | 87.1 | object attach through `fn_1_13B96C`, manager slot `+0xB4`, link and release; same calls and vtable offsets, two words differ |
+| `rel/rel_1058fc.cpp` | `fn_1_1058FC` | 208 | 91.7 | pool teardown: release the owned object, walk the array backwards, clear; same slots and loop, two words differ in the loop bookkeeping |
+| `rel/rel_1b8878.cpp` | `fn_1_1B8878` | 208 | 69.8 | global teardown: singleton release through `+0x388` vtable and payload slot `+0x2C`, pool return, four fields cleared; same calls, GC/2.7 colours the chain differently |
