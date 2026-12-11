@@ -6948,7 +6948,13 @@ rel/twins/t_0e282c.cpp:
 	.bss        start:0x00039F78 end:0x00039F90
 
 auto/tu_0e285c.cpp:
-	.text       start:0x000E285C end:0x000E3764
+	.text       start:0x000E285C end:0x000E2DCC
+
+rel/rel_e2dcc.cpp:
+	.text       start:0x000E2DCC end:0x000E30AC
+
+auto/tu_0e30ac.cpp:
+	.text       start:0x000E30AC end:0x000E3764
 
 rel/twins/t_0e3764.cpp:
 	.text       start:0x000E3764 end:0x000E3794

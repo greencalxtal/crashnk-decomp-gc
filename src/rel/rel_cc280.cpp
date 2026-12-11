@@ -153,7 +153,7 @@ static void ref_assign(void** slot, void* value) {
     if (old != 0) {
         u32 count = *(u32*)((char*)old + 4) - 1;
         *(u32*)((char*)old + 4) = count;
-        if ((count & 0x1FF) == 0)
+        if ((count & 0x7FFFFF) == 0)
             fn_800590E4(old);
     }
     *slot = value;
