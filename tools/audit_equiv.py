@@ -8,7 +8,11 @@ build/GCNE7D/src/) and compares, per function:
   - the multiset of call targets,
   - the referenced data symbols,
   - load/store displacements off non-stack registers,
-  - constants loaded into argument registers before a call.
+  - constants loaded into argument registers before a call,
+  - argument registers per call site: one retail sets for the call (or an
+    incoming parameter it leaves untouched for it, a hidden pass-through)
+    where ours does not. These are leads: the scan is linear, so loops and
+    branch merges give false positives (arg_reg_maybe most of all).
 
 Instructions are aligned on their mnemonic first, so register allocation,
 scheduling and loop unrolling (a repeated block on one side) do not count as
@@ -54,6 +58,8 @@ WEIGHTS = {
     "symbol_diff": 6,
     "vtable_diff": 8,
     "access_diff": 8,
+    "arg_reg_diff": 6,
+    "arg_reg_maybe": 3,
     "disp_diff": 5,
     "li_diff": 3,
     "addi_diff": 2,
@@ -648,6 +654,123 @@ def inline_span(body, mine):
     return blocks[0].b, blocks[-1].b + blocks[-1].size
 
 
+NOWRITE = {"cmpw", "cmplw", "cmpwi", "cmplwi", "cmp", "cmpl", "cmpi", "cmpli",
+           "mtctr", "mtlr", "mtspr", "mtcrf", "mtxer", "tw", "twi", "dcbf",
+           "dcbst", "dcbz", "dcbi", "icbi", "sync", "isync", "fcmpu", "fcmpo"}
+
+
+def call_arg_states(insns):
+    """Per call site: key, and the state of r4..r10 at the call.
+
+    The state is 'in' (still the function's incoming value), 'set' (written
+    since the last call and not read again before the call: an argument for
+    it), 'tmp' (written and read: a temporary) or None (clobbered by an
+    earlier call). A linear scan:
+    branches are ignored, so a merge point can be misjudged. The key is the
+    callee's base name, or the vtable slot of a bctrl, with its occurrence
+    number, so the k-th call to the same target pairs across both sides.
+    """
+    state = {r: "in" for r in range(4, 11)}
+    params = set()
+    seen = Counter()
+    out = []
+    slot = None
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if mnem == "lwz" and regs[:1] == [12]:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) == 12:
+                slot = int(m[1], 0)
+        key = None
+        if mnem == "bctrl":
+            key = f"vslot {slot:#x}" if slot is not None else "bctrl"
+        elif mnem in ("bl", "b") and ins.call and not IGNORE_CALL.match(ins.call) \
+                and not ins.call.startswith(".L_"):
+            key = norm_call(ins.call)
+        if key is not None:
+            seen[key] += 1
+            out.append(((key, seen[key]), dict(state)))
+            for r in state:
+                state[r] = None
+            slot = None
+            continue
+        if mnem in CALLS:
+            continue
+        writes = mnem not in STORES and mnem not in NOWRITE and regs \
+            and not ins.ops.lstrip().startswith("cr")
+        dst = regs[0] if writes else None
+        srcs = regs[1:] if writes else regs
+        for r in srcs:
+            if r in state:
+                if state[r] == "in":
+                    params.add(r)
+                elif state[r] == "set":
+                    state[r] = "tmp"     # read again: a temporary
+        if dst in state:
+            state[dst] = "set"
+    return out, params
+
+
+_CALLEE_PARAMS = None
+
+
+def callee_params(name):
+    """Argument registers r4..r10 the retail function `name` reads before
+    writing them, or still holds untouched at its first call (it may pass
+    them on), by a linear scan; None when it is not in the retail asm."""
+    global _CALLEE_PARAMS
+    if _CALLEE_PARAMS is None:
+        _CALLEE_PARAMS = {}
+        for base in (ASM, REL_ASM):
+            for path in sorted(base.rglob("*.s")):
+                for fn, insns in parse_asm(path).items():
+                    sites, params = call_arg_states(insns)
+                    used = set(params)
+                    if sites:
+                        # still intact at its first call: maybe passed on
+                        used |= {r for r, st in sites[0][1].items() if st == "in"}
+                    _CALLEE_PARAMS[norm_call(fn)] = used
+    return _CALLEE_PARAMS.get(name)
+
+
+def arg_reg_diffs(retail, mine):
+    """Argument registers retail sets or passes through for a call, ours not.
+
+    - retail writes rK (K >= 4) right before a call and never reads it again,
+      ours leaves rK alone: an argument our declaration of the callee lacks
+      (the callee then reads a stale register).
+    - retail leaves an incoming parameter rK untouched up to a call (a hidden
+      pass-through argument), ours overwrites rK before it.
+
+    A direct callee that never reads rK in its retail code drops the finding;
+    a virtual call (vslot) cannot be checked and keeps it.
+    """
+    rsites, rparams = call_arg_states(retail)
+    msites, _ = call_arg_states(mine)
+    mmap = dict(msites)
+    out = []
+    for key, rs in rsites:
+        ms = mmap.get(key)
+        if ms is None:
+            continue
+        used = None if key[0].startswith(("vslot", "bctrl")) else callee_params(key[0])
+        for r in range(4, 11):
+            if used is not None and r not in used:
+                continue         # the callee never reads rK: not an argument
+            if rs[r] in ("set", "tmp") and ms[r] in (None, "in"):
+                # a missing argument only counts when ours sets no higher one
+                # either (else it is a different calling shape, scored elsewhere)
+                if not any(ms[q] in ("set", "tmp") for q in range(r + 1, 11)):
+                    kind = "arg_reg_diff" if rs[r] == "set" else "arg_reg_maybe"
+                    out.append((kind, f"call {key[0]} #{key[1]}: retail sets r{r} "
+                                      f"for it{'' if rs[r] == 'set' else ' (also used before)'}, ours not"))
+            elif rs[r] == "in" and r in rparams and ms[r] in ("set", "tmp"):
+                out.append(("arg_reg_diff", f"call {key[0]} #{key[1]}: retail passes "
+                                            f"incoming r{r} through, ours overwrites it"))
+    return out
+
+
 def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                    structs=None, show_noise=False):
     score = 0
@@ -818,6 +941,9 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
             what = ", ".join(f"arg{i} retail {a:#x} ours {b:#x}" for i, a, b in bad)
             add("const_arg_diff",
                 f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
+
+    for kind, msg in arg_reg_diffs(retail, mine):
+        add(kind, msg)
 
     same_calls = rcalls == mcalls
     for r, m in align_with_leftovers(retail, mine):
