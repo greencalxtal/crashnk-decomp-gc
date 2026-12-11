@@ -10271,7 +10271,13 @@ rel/twins/t_176bfc.cpp:
 	.text       start:0x00176BFC end:0x00176C14
 
 auto/tu_176c14.cpp:
-	.text       start:0x00176C14 end:0x00177674
+	.text       start:0x00176C14 end:0x001770B4
+
+rel/rel_1770b4.cpp:
+	.text       start:0x001770B4 end:0x00177380
+
+auto/tu_177380.cpp:
+	.text       start:0x00177380 end:0x00177674
 
 rel/twins/t_177674.cpp:
 	.text       start:0x00177674 end:0x001776C8

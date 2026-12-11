@@ -1809,3 +1809,4 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_1d6508.cpp` | `fn_1_1D6508` | 672 | 76.0 | list rebuild and node walk: same calls (fn_1_1DA200 around every step, fn_8005C2D4 source, fn_800590E4 releases, fn_1_1D8044 index, fn_8005BE88 per entry), refcount protocol (+4 count, freed when count & 0x1FF == 0), list layout (+8 count, +0x10 array), the +0x60 source field and node offsets (+0x1C/+0x28 lists, +0x2C/+0x30/+0x34 range); register allocation and the merged branch bodies differ (audit clean) |
+| `rel/rel_1770b4.cpp` | `fn_1_1770B4` | 716 | 72.2 | ring-buffer read: same memcpy calls, stream +0x94 with buffer (+4 data, +8 size) and +8 read/+0xC write cursors, the min(size-read, n) wrap split and the (read+n)%size advance inlined four times (4, 2, 4, then the 4-byte value read); the inlined copies schedule differently (audit: one aligned li) |
