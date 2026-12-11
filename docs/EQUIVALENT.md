@@ -1020,7 +1020,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_27f04.cpp` | `fn_1_27F04` | 96 | 52.7 | same vtable/scale stores, three floats and the payload pointer; retail keeps the vector loads ahead of the stores, mwcc interleaves load/store and needs one more instruction |
 | `rel/rel_20878.cpp` | `fn_1_20878` | 100 | 98.9 | same move-first-to-tail of the +0x740/+0x744 list with the count bump; four words of register choice differ |
 | `rel/rel_219f4.cpp` | `fn_1_219F4` | 104 | 99.6 | same helper reset/extent cache and virtual slot 0x14 call; two words differ in the call setup |
-| `rel/rel_6bdc.cpp` | `fn_1_6BDC` | 112 | 67.3 | same global release through fn_1_13B304 and vtable slot 0x2C; mwcc emits one extra instruction around the call |
 | `rel/rel_4c670.cpp` | `fn_1_4C670` | 124 | 96.8 | same manager flush, lazy open and overflow grow; register allocation of the two global fetches differs |
 | `rel/rel_a2378.cpp` | `fn_1_A2378` | 128 | 74.1 | same 0x58-stride name scan returning the record or null; the loop induction is 0x10 bytes longer in mwcc |
 | `rel/rel_278024.cpp` | `fn_1_278024` | 140 | 54.4 | same back-to-front destroy of the 0x34-byte array and count reset; retail's inlined destructor guard checks (three `addic.` before the call) are not reproduced |
