@@ -6295,7 +6295,7 @@ rel/rel_e152c.cpp:
 rel/twins/t_0e1590.cpp:
 	.text       start:0x000E1590 end:0x000E1608
 
-auto/tu_0e1608.cpp:
+rel/rel_e1608.cpp:
 	.text       start:0x000E1608 end:0x000E1868
 
 rel/twins/t_0e1868.cpp:
