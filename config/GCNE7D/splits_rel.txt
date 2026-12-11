@@ -2708,8 +2708,11 @@ rel/twins/t_053088.cpp:
 	.ctors      start:0x00000130 end:0x00000134
 	.bss        start:0x00013378 end:0x00013390
 
-auto/tu_0530b8.cpp:
-	.text       start:0x000530B8 end:0x00055648
+rel/equiv_530b8.cpp:
+	.text       start:0x000530B8 end:0x00053774
+
+auto/tu_053774.cpp:
+	.text       start:0x00053774 end:0x00055648
 
 rel/equiv_055648.cpp:
 	.text       start:0x00055648 end:0x000556F4
