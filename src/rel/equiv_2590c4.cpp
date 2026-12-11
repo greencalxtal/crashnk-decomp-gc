@@ -30,7 +30,7 @@ struct Eq2590C4Self {
 };
 
 extern "C" {
-u8* fn_1_97CE0(void* list);
+u8* fn_1_97CE0(void* list, u8* entry);
 void fn_1_2A6B1C(Eq2590C4Self* self, int one);
 }
 
@@ -41,7 +41,7 @@ extern "C" int fn_1_2590C4(Eq2590C4Self* self, void* a, void* b, int mode) {
             u8* p = self->f1C->items;
             while (p < end) {
                 if (*(u32*)p == (u32)self) {
-                    p = fn_1_97CE0((u8*)self->f1C + 8);
+                    p = fn_1_97CE0((u8*)self->f1C + 8, p);
                 } else {
                     p += 8;
                 }
@@ -53,7 +53,7 @@ extern "C" int fn_1_2590C4(Eq2590C4Self* self, void* a, void* b, int mode) {
             u8* p = self->f20->items;
             while (p < end) {
                 if (*(u32*)p == (u32)self) {
-                    p = fn_1_97CE0((u8*)self->f20 + 8);
+                    p = fn_1_97CE0((u8*)self->f20 + 8, p);
                 } else {
                     p += 8;
                 }

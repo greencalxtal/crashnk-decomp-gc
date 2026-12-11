@@ -10,9 +10,9 @@
 extern "C" {
 extern void* lbl_1_bss_4F7B8;   // global list object
 extern void* lbl_1_bss_730;   // global owner object
-extern void* fn_1_1C9874;   // first callback
-extern void* fn_1_1C99F4;   // second callback
-extern void fn_1_901C(void* item, void* a, void* b, void* c);
+extern char fn_1_1C9874[];   // first callback (its address is passed)
+extern char fn_1_1C99F4[];   // second callback
+extern void fn_1_901C(void* item, void* a, void* b, void* c, void* d);
 }
 
 extern "C" void fn_1_1C898C() {
@@ -21,7 +21,7 @@ extern "C" void fn_1_1C898C() {
         void* array = *(void**)((char*)list + 4);
         for (int i = 0; i < *(int*)((char*)list + 0x10); i++) {
             void* c = *(void**)((char*)lbl_1_bss_730 + 0x58);
-            fn_1_901C(*(void**)((char*)array + i * 0x20), fn_1_1C9874, fn_1_1C99F4, c);
+            fn_1_901C((char*)array + i * 0x20, fn_1_1C9874, fn_1_1C99F4, c, c);
         }
     }
 }
