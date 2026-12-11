@@ -1565,6 +1565,22 @@ retail hashes stay green with the units linked from their target objects.
 | `rel/rel_6b550.cpp` | `fn_1_6B550` | 244 | 1.6 | builds the two resource paths "chars/%s" and "karts/%s" from the character/kart ids and hands them to `fn_1_68BBC` with the names "player"/"kart" (kind 2, +0x18/+0x10 biases); every call and string offset traced, GC/2.7 uses a shorter frame and different registers (word match 1/61) |
 | `rel/rel_17d24.cpp` | `fn_1_17D24` | 280 | 0.0 | quaternion rotate of a vector, scalar factor (2w-1): retail keeps a 16-byte-aligned frame for the paired-single FPR saves and schedules the FMA chain tightly; the port's plain float version has a normal frame and different registers. Retail also stores an uninitialised FPR into v[3], the port writes 1.0f |
 | `rel/rel_17d24.cpp` | `fn_1_17E3C` | 260 | 0.0 | the same rotation with scalar factor (2w^2-1); same frame/FMA-schedule difference and the same uninitialised w store (port writes 1.0f) |
+| `rel/rel_5a3ac.cpp` | `fn_1_5A3AC` | 976 | n/a | per-frame HUD update: speed easing to the class table value, two transform submissions through fn_1_6C40C slots and the item timer; same offsets, calls and arguments, scalar float C (headless worker: objdiff TUI unavailable, score not measured) |
+| `rel/rel_5b378.cpp` | `fn_1_5B378` | 1056 | n/a | steering lean: mode-group switch, busy check, clamped lean ease and the two quaternion submissions; same calls and offsets (headless worker: score not measured) |
+| `rel/rel_5b378.cpp` | `fn_1_5B798` | 416 | n/a | ready predicate: twelve scene-flag early-outs, override pair, speed cap and the widget-id test; same tests in retail order (headless worker: score not measured) |
+| `rel/rel_5a830.cpp` | `fn_1_5A830` | 328 | n/a | player-list search for a node whose object (+0x14 == 0xE) has the local player's u16 id and a set +0x72 byte; the iterator sentinel and bucket filter follow retail (headless worker: score not measured) |
+| `rel/rel_5b938.cpp` | `fn_1_5B938` | 972 | n/a | item-box open/close animation: lazy static vectors in lbl_1_bss_13AE8, timer drive, fn_800AD840 scale interpolation and fn_1_184708 submission to two widgets (headless worker: score not measured) |
+| `rel/rel_5d324.cpp` | `fn_1_5D324` | 644 | n/a | creates/releases the two item icon objects at +0x50/+0x54 and syncs their widget state from scene flags and speed; same fn_1_68E30 ids and state calls (headless worker: score not measured) |
+| `rel/rel_5fb4c.cpp` | `fn_1_5FB4C` | 908 | n/a | speed slots: clamped speed factor and the eight fn_1_106270 enables keyed on scene->0x2C (fn_1_106270 takes only object and enable; the extra argument registers retail leaves set are caller leftovers) (headless worker: score not measured) |
+| `rel/rel_5fb4c.cpp` | `fn_1_5F8B8` | 660 | n/a | speed-class icon: mode-to-slot mapping from the retail jump table, class/state dispatch to the lbl_1_data_B318 icon strings and the fn_1_1031B8 submit (headless worker: score not measured) |
+| `rel/rel_238660.cpp` | `fn_1_238660` | 296 | 54.6 | buffered writer: same ring-buffer copy/flush loop and vtable +0xC flush; GC/2.7 keeps the stream and count in different callee-saved registers and lays the loop out differently |
+| `rel/rel_238660.cpp` | `fn_1_238788` | 296 | 53.3 | buffered reader: mirror of the writer with the vtable +0x10 refill; same register-colouring difference |
+| `rel/rel_278378.cpp` | `fn_1_278378` | 32 | 22.5 | range object init: same five stores (two clears, the byte, the self+4 pointer); GC/2.7 orders the address computation differently, everything else identical |
+| `rel/rel_1795ac.cpp` | `fn_1_1795AC` | 132 | 90.1 | holder constructor: same vtable +0x1C allocation of 0x18, fn_1_17927C wrap and fn_1_17946C init; GC/2.7 colours the manager and the object in swapped registers |
+| `rel/rel_247bc.cpp` | `fn_1_247BC` | 64 | 99.4 | vtable +0x3C float into +0x9C: same call and store, one word differs in the argument copy |
+| `rel/rel_247bc.cpp` | `fn_1_247FC` | 40 | 100.0 | unsigned `>=` as a byte: every word matches; the unit is equivalent because of its sibling |
+| `rel/rel_4e498.cpp` | `fn_1_4E498` | 52 | 68.8 | forwarder to fn_1_4E4CC with the argument's +4 word: same call and arguments, GC/2.7 colours the saved self differently |
+| `rel/rel_59cfc.cpp` | `fn_1_59CFC` | 92 | 40.6 | id-to-string switch over lbl_1_data_B318: same targets, GC/2.7 emits the compare tree in another order |
 
 ### Twin-group equivalents, round 3, second batch (2026-12-11, n1-tools)
 
@@ -1643,3 +1659,9 @@ batch above (`nm -u` equals each retail object's undefined set plus only
 | `rel/rel_247bc.cpp` | `fn_1_24CD8` | 432 | 75.8 | populates +8/+0xC from arg2+0x40, byte +1 edge detect and widget sum; the m2c-broken compare is the old/new +0xC pair from the asm (unit score) |
 | `rel/rel_247bc.cpp` | `fn_1_24E88` | 320 | 75.8 | timer accumulate/reset with the magic-double u32->f32 conversion and two one-time guards, then the 0x30 slot test; same thresholds (unit score) |
 | `rel/rel_247bc.cpp` | `fn_1_24FC8` | 288 | 75.8 | mode-dependent byte selects, gated flag combine and widget sum; same offsets (unit score) |
+| `rel/rel_1a12e4.cpp` | `fn_1_1A12E4` | 268 | 89.3 | holder destructor: same vtable installs, element walk with `fn_1_1A0F44` and kind switch; the inlined double null test and the `_savegpr_28` frame shape differ |
+| `rel/rel_1ca3d4.cpp` | `fn_1_1CA3D4` | 236 | 98.8 | container destructor: same release loops and `fn_1_1CB97C`/`fn_1_1CC97C` destroys; the element pointer is reloaded once more than retail |
+| `rel/rel_1d4600.cpp` | `fn_1_1D4600` | 104 | 70.9 | boot helper: same `fn_1_136A10` fetch, vtable +0x2C call and three-word clear; the vtable call is a C function pointer instead of retail's `mtctr` sequence |
+| `rel/rel_59b08.cpp` | `fn_1_59B08` | 88 | 12.3 | index-to-mode map: same 27-entry result table (read from the retail jump table), written as a byte array instead of code-label jump table entries |
+| `rel/rel_106ec.cpp` | `fn_1_106EC` | 80 | 18.2 | per-index float store with the 0.99 clamp: same two stores and table base; GC/2.7 folds the address computation before the branch where retail repeats it in both arms |
+| `rel/rel_8020c.cpp` | `fn_1_8020C` | 88 | 97.3 | same lookup, null test and hand-off call; one argument move differs |

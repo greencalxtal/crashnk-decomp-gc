@@ -14,7 +14,11 @@ extern "C" void* fn_800A2320() {
     igObject* object = (igObject*)igObject::operator new(0x20, (igMemoryPool*)0);
     if (object == 0)
         return 0;
+#ifdef PORT
+    ::new (object) igObject();
+#else
     object->igObject::igObject();
+#endif
     *(void**)object = &lbl_802065D8;
     *(void**)object = &lbl_80206588;
     igS32 offset = *(igS32*)((char*)lbl_802329D0 + 0x390);
