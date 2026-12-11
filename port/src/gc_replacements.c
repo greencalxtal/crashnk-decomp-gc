@@ -191,6 +191,39 @@ int fn_800795F4(const char *fmt, ...)
     return n;
 }
 
+/* MSL vfprintf over a FILE of the __files array (0x800793F0). The decompiled
+ * code passes __files + 0xA0, an MSL FILE, which the host stdio cannot use:
+ * the port writes the message to the host stderr instead. */
+void fn_800793F0(void *file, const char *fmt, va_list ap)
+{
+    (void)file;
+    vfprintf(stderr, fmt, ap);
+}
+
+/* MSL calloc entry (0x80074008, the MSL heap the port replaces). */
+void *fn_80074008(int n, int size)
+{
+    return calloc((size_t)n, (size_t)size);
+}
+
+/* MSL fflush over a FILE of the __files array. The handles the decompiled code
+ * passes are retail MSL FILEs, not host ones, so only the host streams are
+ * forwarded; anything else is ignored. */
+#ifdef __GLIBC__
+extern int _IO_fflush(FILE *);
+#endif
+int fflush(FILE *stream)
+{
+    if (stream == NULL || stream == stdin || stream == stdout || stream == stderr) {
+#ifdef __GLIBC__
+        return _IO_fflush(stream);
+#else
+        return 0;
+#endif
+    }
+    return 0;
+}
+
 /* CodeWarrior's double-to-unsigned-long-long helper. The only linked caller
  * (src/rel/rel_1db178.cpp) passes the value as a float in f1: on PowerPC the
  * FPU register holds it as a double, but the port's split float/double ABIs

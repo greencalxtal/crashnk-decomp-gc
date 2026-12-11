@@ -16,6 +16,7 @@ struct List {
     char pad[0x18];
     Node* tail;
     Node* cur;
+    char pad20[4];
     int count;
 };
 

@@ -25,6 +25,7 @@ struct BitStream {
     u8 pad0[4];
     u8* buffer;  // 0x04
     u32 count;   // 0x08
+    u8 pad0C[4];
     u32 bit;     // 0x10
 };
 

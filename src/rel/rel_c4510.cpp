@@ -63,6 +63,7 @@ struct Self {
     u8 b60;        // 0x60
     u8 pad61[0x70 - 0x61];
     void* f70;     // 0x70
+    u8 pad74[4];
     f32 f78;       // 0x78
     u8 pad7C[0x100 - 0x7C];
     u32 f100;      // 0x100

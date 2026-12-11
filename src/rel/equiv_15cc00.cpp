@@ -45,6 +45,7 @@ struct Eq14DFC0Inner {
     u8 f14;                     // 0x14
     u8 pad15[2];
     u8 f17;                     // 0x17
+    u8 pad18[4];
     void* f1C;                  // 0x1C
     u8 pad20[0x14];
     u32 f34;                    // 0x34

@@ -37,13 +37,13 @@ struct Vec {
 };
 
 struct Holder {
-    void* vt;          // 0
-    igU32 _4;          // 4
-    Vec* vec;          // 8
-    void* lock;        // 0xC
-    igU8 _10[0x10];    // 0x10
-    void* h20;         // 0x20
-    igU32 unk24;       // 0x24
+    void* vt;     // 0
+    char pad4[4];
+    Vec* vec;     // 8
+    void* lock;   // 0xC
+    char pad10[0x10];
+    void* h20;    // 0x20
+    igU32 unk24;  // 0x24
 };
 
 static void* vtCall(void* obj, int off) {

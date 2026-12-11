@@ -99,7 +99,7 @@ target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-ali
 target_include_directories(port_rt PRIVATE include)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
-add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp)
+add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp)
 target_compile_options(port_main PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++17 -fno-exceptions -fno-rtti -g -O1 -Wall -include "${PORT_PRELUDE}")
 target_include_directories(port_main PRIVATE include "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_main PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
