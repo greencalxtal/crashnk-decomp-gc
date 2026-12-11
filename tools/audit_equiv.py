@@ -70,6 +70,7 @@ WEIGHTS = {
     "data_missing": 4,
     "data_extra": 2,
     "disp_missing": 1,
+    "disp_shift": 5,
     "disp_extra": 1,
     "field_gap": 2,
 }
@@ -870,8 +871,19 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                     if m and not ins.vslot and m[2] not in (1, 13))
     mdisp = Counter((m[0], m[1]) for ins, m in zip(mine, meff)
                     if m and not ins.vslot and m[2] not in (1, 13))
-    for d in sorted(set(rdisp) - set(mdisp)):
-        add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
+    # A retail-only offset next to an ours-only offset of the same access
+    # (same mnemonic, within 8 bytes) is one field at the wrong offset in our
+    # struct model, not two unrelated accesses.
+    rmiss = set(rdisp) - set(mdisp)
+    mextra = set(mdisp) - set(rdisp)
+    for d in sorted(rmiss):
+        near = sorted((e for e in mextra if e[0] == d[0] and 0 < abs(e[1] - d[1]) <= 8),
+                      key=lambda e: abs(e[1] - d[1]))
+        if near:
+            add("disp_shift", f"retail {d[0]} {d[1]:#x}, ours {near[0][0]} "
+                              f"{near[0][1]:#x} instead: a field at the wrong offset?")
+        else:
+            add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
 
     # Struct-field gaps: an access inside a struct's span, between two of its
     # fields, while the same function also hits fields of that struct: a field

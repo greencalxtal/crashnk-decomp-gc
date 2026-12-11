@@ -20,6 +20,7 @@ Every test is logged in <out>/tests.jsonl; a finished search writes
 units ours: run `python3 configure.py && ninja` afterwards.
 """
 
+import signal
 import argparse
 import hashlib
 import json
@@ -130,6 +131,10 @@ def ddmin(test, cands, base=()):
 
 
 def main():
+    # A SIGTERM/SIGHUP unwinds like an exception, so the finally blocks stop
+    # Dolphin and Xvfb (subprocess.run kills its child on the way out).
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, lambda n, f: sys.exit(128 + n))
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default=str(REPO))
