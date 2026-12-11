@@ -4352,7 +4352,7 @@ auto/tu_09a25c.cpp:
 rel/rel_9a4e4.cpp:
 	.text       start:0x0009A4E4 end:0x0009A54C
 
-auto/tu_09a54c.cpp:
+rel/equiv_9a54c.cpp:
 	.text       start:0x0009A54C end:0x0009A9F4
 
 rel/twins/t_09a9f4.cpp:
