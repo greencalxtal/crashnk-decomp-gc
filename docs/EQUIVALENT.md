@@ -1176,3 +1176,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_21334.cpp` | `fn_1_21334` | 608 | 72.6 | per-frame input mapping (27 ranges, edge state, mode trigger); same calls and constants, register allocation and float compare sequence differ |
 | `rel/rel_20dc4.cpp` | `fn_1_20DC4`, `fn_1_20E00` | 60, 64 | 99.9 | two virtual forwarders into the global input interface; one word differs in each (this adjustment) |
 | `rel/rel_20dc4.cpp` | `fn_1_20E40` | 52 | 70.4 | same branches and byte loads; the boolean tail returns a different register shape |
+| `rel/rel_2159c.cpp` | `fn_1_2159C`, `fn_1_215AC` | 16, 16 | 68.8 | same indexed loads through a 12-byte element; the address add is scheduled differently |
