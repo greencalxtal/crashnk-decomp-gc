@@ -2061,8 +2061,14 @@ auto/tu_038b10.cpp:
 rel/twins/t_039218.cpp:
 	.text       start:0x00039218 end:0x00039238
 
-auto/tu_039238.cpp:
-	.text       start:0x00039238 end:0x00039360
+auto/tu_039238_lo.cpp:
+	.text       start:0x00039238 end:0x000392DC
+
+rel/rel_392dc.cpp:
+	.text       start:0x000392DC end:0x000392F0
+
+auto/tu_039238_hi.cpp:
+	.text       start:0x000392F0 end:0x00039360
 
 rel/rel_39360.cpp:
 	.text       start:0x00039360 end:0x00039374
@@ -10137,7 +10143,7 @@ rel/rel_17934c.cpp:
 rel/rel_1795a0.cpp:
 	.text       start:0x001795A0 end:0x001795AC
 
-auto/tu_1795ac.cpp:
+rel/rel_1795ac.cpp:
 	.text       start:0x001795AC end:0x00179630
 
 rel/rel_179630.cpp:
@@ -17424,7 +17430,7 @@ auto/tu_2384fc.cpp:
 rel/rel_2385c8.cpp:
 	.text       start:0x002385C8 end:0x00238660
 
-auto/tu_238660.cpp:
+rel/rel_238660.cpp:
 	.text       start:0x00238660 end:0x002388B0
 
 rel/twins/t_2388b0.cpp:
@@ -19653,8 +19659,11 @@ rel/twins/t_276020.cpp:
 rel/rel_27608c.cpp:
 	.text       start:0x0027608C end:0x002760F4
 
-auto/tu_2760f4.cpp:
-	.text       start:0x002760F4 end:0x002761B8
+rel/rel_2760f4.cpp:
+	.text       start:0x002760F4 end:0x00276108
+
+auto/tu_2760f4_hi.cpp:
+	.text       start:0x00276108 end:0x002761B8
 
 rel/rel_2761b8.cpp:
 	.text       start:0x002761B8 end:0x00276230
@@ -19671,8 +19680,11 @@ rel/equiv_27647c.cpp:
 rel/twins/t_276554.cpp:
 	.text       start:0x00276554 end:0x002765BC
 
-auto/tu_2765bc.cpp:
-	.text       start:0x002765BC end:0x00276680
+rel/rel_2765bc.cpp:
+	.text       start:0x002765BC end:0x002765D0
+
+auto/tu_2765bc_hi.cpp:
+	.text       start:0x002765D0 end:0x00276680
 
 rel/twins/t_276680.cpp:
 	.text       start:0x00276680 end:0x002766E4
@@ -19725,8 +19737,11 @@ auto/tu_2781a8.cpp:
 rel/equiv_2782f8.cpp:
 	.text       start:0x002782F8 end:0x00278378
 
-auto/tu_278378.cpp:
-	.text       start:0x00278378 end:0x002787CC
+rel/rel_278378.cpp:
+	.text       start:0x00278378 end:0x00278398
+
+auto/tu_278378_hi.cpp:
+	.text       start:0x00278398 end:0x002787CC
 
 rel/equiv_2787cc.cpp:
 	.text       start:0x002787CC end:0x00278C98
