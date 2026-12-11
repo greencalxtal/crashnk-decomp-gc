@@ -74,7 +74,7 @@ void* fn_1_1D7844(RefObj** h, int arg);
 int fn_1_2BA3D4(void* collision, Vec4* a, Vec3* b, int c);
 void fn_1_1D947C(Node* n, void* arg);
 int fn_1_1DA230(Container* c, Key* key);
-void fn_8002836C(Container* c, Key* key, int n, int size);
+void fn_8002836C(Container* c, int index, int n, Key* key, int size);
 void fn_800590E4(void* p);
 unsigned char fn_8005A5AC(void* a, void* b);
 extern Globals53298 lbl_1_bss_53298;
@@ -160,7 +160,7 @@ extern "C" int fn_1_1D80B0(RefObj* arg, Vec3* positions, int count) {
     Container* c = lbl_1_bss_53298.c660;
     int pos = fn_1_1DA230(c, &a);
     if (pos == c->count || c->entries[pos].ptr != a.ptr)
-        fn_8002836C(c, &a, 1, 0x58);
+        fn_8002836C(c, pos, 1, &a, 0x58);
 
     release(a.ptr);
     a.ptr = 0;
