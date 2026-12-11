@@ -32,7 +32,8 @@ struct Eq25057COut {
 };
 
 extern "C" {
-extern void* ${s1}(void* tree, void* parent);
+extern void* ${s1}(void* tree, void* parent, int goLeft, int leftmost,
+                Eq25057CKey* key);
 extern u8 ${s2};
 extern u8 ${s3};
 }
@@ -43,39 +44,25 @@ extern "C" void ${name}(Eq25057COut* out, Eq25057CTree* tree, Eq25057CKey* key) 
     Eq25057CNode* cur = tree->f4;
     Eq25057CNode* y = 0;
     Eq25057CNode* parent = (Eq25057CNode*)((char*)tree + 4);
+    int goLeft = 1;
+    int leftmost = 1;
     while (cur != 0) {
         parent = cur;
         if (k0 < cur->fC || (k0 == cur->fC && k1 < cur->f10)) {
             cur = cur->f0;
+            goLeft = 1;
         } else {
             y = cur;
             cur = cur->f4;
+            goLeft = 0;
+            leftmost = 0;
         }
     }
-    u8 less;
-    if (y == 0) {
-        goto store_y;
+    if (y == 0 || y->fC < key->f0 || (y->fC == key->f0 && y->f10 < key->f4)) {
+        out->f0 = ${s1}(tree, parent, goLeft, leftmost, key);
+        out->f4 = ${s2};
+    } else {
+        out->f0 = y;
+        out->f4 = ${s3};
     }
-    less = 0;
-    if (y->fC < k0) {
-        goto test;
-    }
-    if (y->fC != k0) {
-        goto call;
-    }
-    if (y->f10 >= k1) {
-        goto call;
-    }
-    less = 1;
-test:
-    if (less == 0) {
-        goto store_y;
-    }
-call:
-    out->f0 = ${s1}(tree, parent);
-    out->f4 = ${s2};
-    return;
-store_y:
-    out->f0 = y;
-    out->f4 = ${s3};
 }
