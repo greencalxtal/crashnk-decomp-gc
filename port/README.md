@@ -452,3 +452,35 @@ build/port-x86-32 -j`. The earlier "Not verified: a real `-m32` link and run"
   host-dev list; the list moves with every unit added).
 - The GameCube build stays green after the `ig_vtable.h` and unit edits (both
   retail hashes OK; the changes are `#ifdef PORT` only).
+
+## Verified here (2026-12-11, thirteenth pass): the pool writer is found
+
+The twelfth pass said the default pool `lbl_802334E4` had only two writers,
+`fn_8001E258` (teardown) and `fn_8004FF48`. That was incomplete: `fn_8004FF48`
+is mwcc slot 0x30 of the pool singleton, and the boot-path caller of that slot
+is the already-decompiled `fn_8001D3FC` (called at the end of `fn_8001CA00`).
+The store that actually runs first is in `fn_8004F5F8` (mwcc slot 0x24 of the
+same singleton, called from `fn_8004FC18`): it writes the pool to
+`lbl_802334C0+0x20/+0x24` (`lbl_802334E0`/`E4`) before `fn_8001CE00` first
+allocates through the default pool. `fn_8001D3FC`'s slot call is the second
+writer.
+
+What blocked it was the vtable shift, now fixed at the base: `igObject`
+carries the two mwcc header virtuals under `#ifdef PORT` (as `ig_vtable.h`
+views already did), and the standalone `Slot030`/`Slot060` views in
+`igA_1d258.cpp` too. Before, `fn_8001D3FC` called `fn_8004FE5C` instead of
+`fn_8004FF48`, and `igArenaMemoryPool::vf_160` called `fn_80012EB4` instead of
+`fn_8001B618`.
+
+New units: `fn_8004F5F8` (Equivalent, 35.9 %) and, matched, its helpers
+`fn_8004F750` (vector head), `fn_8004F888` (push_back), `fn_8004F920`/`5C`
+(pool allocate/release) and `fn_8004B1D4` (pool realloc).
+
+`--survey` is still **2 of 7**. The next blockers on the pool path are all in
+the `igArena` vtable: `fn_8001ABD0` (slot 0x13C, arena constructor, 0x270) and
+`fn_8001B618` (slot 0x160, arena allocator, 0xBEC) - with the allocator a stub
+the pool hands out null and the stage faults. After it, `fn_800468DC` on the
+`fn_1_208` path (stage 6); stage 7 still needs `lbl_1_bss_730` from `fn_1_344`.
+A host-heap stand-in for `fn_8001B618` was tried and not kept: it moves stage 6
+past the null pool (to `fn_800468DC`) but leaves the arena constructor and the
+pool semantics unverified.
