@@ -1050,3 +1050,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_4cb88.cpp` | `fn_1_4CB88` | 36 | 93.3 | same two stores from the loader's timestamp; one register differs |
 | `rel/rel_6c754.cpp` | `fn_1_6C754` | 136 | 89.3 | same pair loop with clamp and five-argument vtable call (slot 0x14); GC/2.7 folds the pair base into the load offsets |
 | `rel/rel_23ad74.cpp` | `fn_1_23AD74` | 32 | 25.0 | same four stores (two zero words, the byte, then the inline-storage pointer); retail schedules the byte load before the zero stores |
+| `rel/rel_f31c.cpp` | `fn_1_F31C` | 168 | 94.4 | same resource-id compare, rebind and changed-flag test; register choice and one load schedule differ |
+| `rel/rel_f408.cpp` | `fn_1_F408` | 236 | 72.7 | same two manager allocations (0xE0/0xD20), helper creations, cross-links, global register and +0x960 flag; GC/2.7 colours the manager, handles and id differently and is 8 bytes shorter |
+| `rel/rel_5028.cpp` | `fn_1_5028` | 80 | 95.0 | same pending-byte test, list release and two clears; one word differs in the address materialisation |
+| `rel/rel_13b304.cpp` | `fn_1_13B304` | 132 | 99.7 | same element loop calling the +4 object's +0xC release and the conditional free; one word of loop addressing differs |
