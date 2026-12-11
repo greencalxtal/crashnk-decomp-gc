@@ -5409,7 +5409,7 @@ auto/tu_0c0804.cpp:
 rel/rel_c1530.cpp:
 	.text       start:0x000C1530 end:0x000C1584
 
-auto/tu_0c1584.cpp:
+rel/rel_c1584.cpp:
 	.text       start:0x000C1584 end:0x000C15BC
 
 rel/rel_c15bc.cpp:
@@ -6105,7 +6105,7 @@ auto/tu_0cad14.cpp:
 rel/rel_caec4.cpp:
 	.text       start:0x000CAEC4 end:0x000CAF38
 
-auto/tu_0caf38.cpp:
+rel/rel_caf38.cpp:
 	.text       start:0x000CAF38 end:0x000CB0C4
 
 rel/rel_cb0c4.cpp:
