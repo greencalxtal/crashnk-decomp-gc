@@ -162,7 +162,10 @@ workers commit templates, the coordinator runs `tools/find_twins.py --apply`;
    1. **Execution census** (decides the hybrid): a per-function profile in
       Dolphin over boot -> menus -> race -> results. Classify every function
       as hot (runs every frame), cold (runs, rarely) or never run, and sum the
-      bytes per subsystem in `docs/SUBSYSTEMS.md`.
+      bytes per subsystem in `docs/SUBSYSTEMS.md`. Tool and a first automated
+      run merged 2026-12-11 (`tools/census/`, `docs/CENSUS.md`): 44.8 % of code
+      bytes entered over boot -> menus -> track load. Open: a human `--play`
+      session through a race and the results screen.
    2. **`ppc2c` probe without DWARF** (done 2026-12-10, `docs/PPC2C_PROBE.md`:
       `ppc2c` translates 96.8 % of the functions without C, but only the 41.1 %
       of bytes that use 32-bit and float accesses can be expected to work on
