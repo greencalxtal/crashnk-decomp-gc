@@ -7294,6 +7294,9 @@ main/twins/t_800b0020.cpp:
 main/twins/t_800b006c.cpp:
 	.text       start:0x800B006C end:0x800B009C
 
+ig/igA_800B009C.cpp:
+	.text       start:0x800B009C end:0x800B0158
+
 main/twins/t_800b06c4.cpp:
 	.text       start:0x800B06C4 end:0x800B06CC
 
@@ -7327,11 +7330,16 @@ main/twins/t_800b0700.cpp:
 main/twins/t_800b0704.cpp:
 	.text       start:0x800B0704 end:0x800B070C
 
+ig/igA_800B070C.cpp:
+	.text       start:0x800B070C end:0x800B0918
+
 main/twins/t_800b0b5c.cpp:
 	.text       start:0x800B0B5C end:0x800B0BFC
 
 ig/igA_800B0BFC.cpp:
 	.text       start:0x800B0BFC end:0x800B0D1C
+
+main/twins/t_800b0d1c.cpp:
 	.text       start:0x800B0D1C end:0x800B0F38
 
 ig/igA_800B0F38.cpp:

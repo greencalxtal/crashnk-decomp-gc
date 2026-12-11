@@ -933,3 +933,5 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AF860.cpp` | `fn_800AF860` | 264 | 68.3 | weighted skinning: out = sum_j w_j * (pos * M_j + t_j) with the w > threshold skip; same three rows and stride, mwcc schedules the fmadd chains differently |
 | `ig/igA_800AFC58.cpp` | `fn_800AFC58` | 176 | 68.8 | skinning accumulator: out = src_i + sum_j w_j * M_j[i]; same 0xC stride and stores |
 | `ig/igA_800AFC58.cpp` | `fn_800AFD08` | 328 | 11.8 | unrolled-by-two skinning accumulator; retail uses paired singles (psq_l/ps_madds0) for the two-vertex block and a scalar tail, the equivalent C is scalar |
+| `ig/igA_800B009C.cpp` | `fn_800B009C` | 188 | 38.9 | fills twelve global slots from the creator calls after each fn_8004E1C0; same calls and stores, mwcc schedules the pairs differently |
+| `ig/igA_800B070C.cpp` | `fn_800B070C` | 524 | 15.8 | releases the twelve refs at lbl_80239C18+0xFC..0x128; retail unrolls each release with its own vtable load, the equivalent loops |
