@@ -3282,7 +3282,7 @@ rel/twins/t_071794.cpp:
 rel/twins/t_071834.cpp:
 	.text       start:0x00071834 end:0x000718A0
 
-auto/tu_0718a0.cpp:
+rel/equiv_718a0.cpp:
 	.text       start:0x000718A0 end:0x00072148
 
 rel/twins/t_072148.cpp:
