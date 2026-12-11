@@ -276,21 +276,20 @@ def align_with_leftovers(a, b):
     tb = [i.token for i in b]
     sm = SequenceMatcher(None, ta, tb, autojunk=False)
     pairs = []
-    left_a, left_b = [], []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
             pairs += [(a[i1 + k], b[j1 + k]) for k in range(i2 - i1)]
-        else:
-            left_a += a[i1:i2]
-            left_b += b[j1:j2]
-    by_mnem_a, by_mnem_b = {}, {}
-    for ins in left_a:
-        by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-    for ins in left_b:
-        by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-    for mnem, la in by_mnem_a.items():
-        lb = by_mnem_b.get(mnem, [])
-        pairs += list(zip(la, lb))
+            continue
+        # pair the leftovers of this replaced block only, per mnemonic in
+        # order: pairing across distant blocks invents differences between
+        # unrelated instructions (a switch body against another switch body)
+        by_mnem_a, by_mnem_b = {}, {}
+        for ins in a[i1:i2]:
+            by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for ins in b[j1:j2]:
+            by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for mnem, la in by_mnem_a.items():
+            pairs += list(zip(la, by_mnem_b.get(mnem, [])))
     return pairs
 
 
