@@ -131,6 +131,14 @@ parser.add_argument(
     help="builds equivalent (but non-matching) or modded objects",
 )
 parser.add_argument(
+    "--equiv-retail",
+    dest="equiv_retail",
+    type=Path,
+    help="with --non-matching: file of Equivalent unit names (one per line, "
+    "'#' comments) that link the retail object instead of the source; used by "
+    "tools/runtest/unit_bisect.py",
+)
+parser.add_argument(
     "--warn",
     dest="warn",
     type=str,
@@ -385,8 +393,19 @@ NonMatching = False               # Object does not match and should not be link
 # Functionally decompiled but not byte-matching (docs/EQUIVALENT.md). The unit
 # must define all of its functions: it links only with --non-matching, and
 # `ninja progress` counts it as functionally decompiled in both modes.
+# --equiv-retail keeps the listed units on their retail object even with
+# --non-matching (runtime bisection, tools/runtest/README.md).
+_equiv_retail = set()
+if args.equiv_retail is not None:
+    for _line in args.equiv_retail.read_text().splitlines():
+        _line = _line.split("#", 1)[0].strip()
+        if _line:
+            _equiv_retail.add(_line)
+
+
 def Equivalent(name, **options):
-    return Object(config.non_matching, name, equivalent=True, **options)
+    return Object(config.non_matching and name not in _equiv_retail, name,
+                  equivalent=True, **options)
 
 
 # Object is only matching for specific versions
