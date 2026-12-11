@@ -264,3 +264,54 @@ The NKit image is accepted (`SkipNKitWarning`).  Use `--backend OGL` on a
 desktop (the default for `--play`).  The terminal logs every newly entered
 function live.  Add `--no-breakpoints` for pure PC sampling if input feels
 laggy.
+
+## Library or game code: classification of the hot and high-CPU functions (2026-12-11)
+
+Method: a function is **library** when it sits in a contiguous block whose
+neighbours are named library functions of one vendor, when it reads that
+vendor's own data or version strings, and when its only external calls are
+C/C++ runtime helpers. It is **game code** when its neighbours and callees are
+game/engine symbols. Addresses are DOL virtual addresses, or REL `.text`
+offsets.
+
+### CRI middleware: DOL 0x801AF290..0x801E6100 - library
+
+Functions classified (the cold rows of "Top functions by CPU time" plus their
+neighbours): `fn_801B00B0`, `fn_801B40F4`, `fn_801B4708`, `fn_801B85A0`,
+`fn_801BCA5C`, `fn_801BCE54`, `fn_801BD0D0`, `fn_801BD498`, `fn_801BD824`,
+`fn_801C1CBC`, `fn_801CA0F4`, `fn_801CA320`, `fn_801CA790`, `fn_801E5040`.
+
+Why:
+
+- The `.rodata` at 0x801EB8A8 holds `CRI MPS/GC Ver.1.669 Build:May 9 2003`;
+  `fn_801B00B0` loads the int-to-double magic and 1.0 constants at
+  0x801EB890/0x801EB898 immediately before that string.
+- The block lies between named CRI audio code (`ADXT_*`, `ADXF_*`, `cvFs*`,
+  `SFX_CnvFrmYUV422`, ending at 0x801AF1E8) and named CRI SFD movie-player
+  code (`mwPly*`, `mwSfd*`, `MWSFD_*`, from 0x801DE68C to 0x801E4018); the
+  tail rows up to `Hu_IsStub` (0x801E60E8) are CRI as well.
+- The only external calls in the block are `memcpy`, `memset` and `__div2i`.
+  The large functions are a bitstream/Huffman decoder (`fn_801C1CBC` reads a
+  32-bit bit buffer, indexes the nibble table at `r4+0x2C` and rebuilds
+  symbols) and a double accumulator (`fn_801BD824` stores 32 doubles into a
+  structure, then decodes a bitstream): typical codec internals.
+- No game or engine symbol references any of them.
+
+### Dolphin SDK / runtime - library
+
+- `SelectThread`, `OSDisableInterrupts`: named SDK, already matched.
+- `fn_80180584`, `fn_80180B80`: between `OSSetResetCallback` /
+  `WriteSramCallback` and `__OSLockSramEx` / `__OSUnlockSram` - SRAM and reset
+  code.
+- `fn_80082780`, `fn_80082DE4`: call `SIReadSteering` and walk the four
+  channels with a 0x1248-byte stride over `lbl_80234500` - SI/PAD input.
+- `fn_80177E98`: immediately before `__AXServiceCallbackStack` - AX.
+- `memcpy`, `memset`, `__div2i`: MSL/runtime, already matched or library.
+- `fn_80086574`: library (previous round).
+
+### Game code
+
+- REL `fn_1_13EF18`, `fn_1_13F3BC`: VV core file-system code (the subsystem of
+  `docs/SUBSYSTEMS.md`), not a third-party library.
+- The hot REL rows (input, camera, HUD, VV rendering) are game code; they are
+  covered by the equivalent units in `docs/EQUIVALENT.md`.
