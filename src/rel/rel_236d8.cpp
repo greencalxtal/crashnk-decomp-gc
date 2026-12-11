@@ -38,7 +38,7 @@ extern "C" void fn_1_236D8(s32 arg1, f32 f) {
     fn_80174B30(arg1, 0);
 }
 
-extern "C" void fn_1_23874(void* dst, f32 f);
+extern "C" void fn_1_23874(void* self, void* dst, f32 f);
 
 extern "C" void fn_1_23810(void* self, s32 idx);
 
@@ -49,7 +49,8 @@ extern "C" void fn_1_23720(void* self, s32 idx, f32 f) {
     }
     u8* e = (u8*)self + idx * 0x54;
     u8 block[0x18];
-    fn_1_23874(block, f);
+    // Retail passes self in r3 (unused) and the block in r4.
+    fn_1_23874(self, block, f);
     fn_80082F9C(A<void*>(e, 0x48), block);
     if (A<u8>(e, 0x4C) == 0) {
         A<u8>(e, 0x4C) = 1;
@@ -90,7 +91,7 @@ extern "C" void fn_1_23850(void* self, s32 idx, s8 arg2) {
     }
 }
 
-extern "C" void fn_1_23874(void* dst, f32 f) {
+extern "C" void fn_1_23874(void* self, void* dst, f32 f) {
     A<u8>(dst, 0x00) = 2;
     A<s32>(dst, 0x04) = -1;
     A<u8>(dst, 0x0C) = (s8)(255.0f * f);
