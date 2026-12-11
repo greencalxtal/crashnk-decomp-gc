@@ -37,6 +37,7 @@ struct Self {
     f32 f14;  // 0x14
     u8 pad18[8];
     u8 q20[0x20];  // 0x20..0x40
+    u8 pad40;      // 0x40
     u8 b41;        // 0x41
     u8 pad42[0xE];
     f32 f50;  // 0x50
