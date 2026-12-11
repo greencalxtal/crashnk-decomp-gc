@@ -8,11 +8,11 @@
 typedef unsigned int u32;
 
 extern void* lbl_1_bss_730;
-extern "C" void* fn_1_13B96C(void*, u32);
+extern "C" void* fn_1_13B96C(void* mgr, void* request, u32 flags);
 extern "C" void fn_1_13C8AC(void*, void*, void*);
 
 extern "C" void fn_1_7A80(void* self, void* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), *(u32*)((char*)a + 0x5C) | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, *(u32*)((char*)a + 0x5C) | 1);
     if (slot == 0) {
         *(u32*)((char*)a + 0x4C) = 4;
         return;

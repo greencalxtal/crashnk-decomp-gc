@@ -7,7 +7,8 @@ extern "C" {
 extern void* lbl_1_bss_56B98;
 }
 
-extern "C" void fn_1_106EC(float value, unsigned int index) {
+// r3 is the manager (unused): the slot index comes in r4, the value in f1.
+extern "C" void fn_1_106EC(void* mgr, unsigned int index, float value) {
     float* slot = (float*)((char*)lbl_1_bss_56B98 + index * 4 + 0xC);
     if (value > 0.99f)
         *slot = 1.0f;

@@ -30,7 +30,8 @@ void fn_80174B30(s32 a, s32 b);
 
 extern u8 lbl_1_bss_76C0[];
 
-extern "C" void fn_1_236D8(s32 arg1, f32 f) {
+// r3 is self (unused): the port comes in r4, the value in f1.
+extern "C" void fn_1_236D8(void* self, s32 arg1, f32 f) {
     if (f > 0.0f) {
         fn_80174B30(arg1, 1);
         return;
