@@ -1240,3 +1240,24 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
 | `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
 | `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |
+| `rel/rel_21334.cpp` | `fn_1_21334` | 608 | 72.6 | per-frame input mapping (27 ranges, edge state, mode trigger); same calls and constants, register allocation and float compare sequence differ |
+| `rel/rel_20dc4.cpp` | `fn_1_20DC4`, `fn_1_20E00` | 60, 64 | 99.9 | two virtual forwarders into the global input interface; one word differs in each (this adjustment) |
+| `rel/rel_20dc4.cpp` | `fn_1_20E40` | 52 | 70.4 | same branches and byte loads; the boolean tail returns a different register shape |
+| `rel/rel_2159c.cpp` | `fn_1_2159C`, `fn_1_215AC` | 16, 16 | 68.8 | same indexed loads through a 12-byte element; the address add is scheduled differently |
+| `rel/rel_2197c.cpp` | `fn_1_2197C` | 120 | 89.7 | destructor with the two vtable stores and the conditional delete; store order around the sub-object call differs |
+| `rel/rel_25984.cpp` | `fn_1_25984` | 92 | 94.8 | budget remainder helper; the branch keeps the values in different registers |
+| `rel/rel_16887c.cpp` | `fn_1_16887C` | 292 | 67.5 | list-to-list destructor; same node surgery and virtual call, different register allocation |
+| `rel/rel_16887c.cpp` | `fn_1_1689A0` | 152 | 52.9 | list visitor dispatching slot 0x18; same loop and call, different schedule |
+| `rel/rel_20f50.cpp` | `fn_1_20F50` | 240 | 98.3 | controller poll: same vtable slots, change flag and repeat store; one register differs |
+| `rel/rel_20f50.cpp` | `fn_1_21040` | 588 | 60.8 | 27-entry input snapshot: same slots, constants and clamp order; the unrolled 4-float block is scheduled differently |
+| `rel/rel_2513c.cpp` | `fn_1_251A4` | 400 | 87.5 | four-slot refresh: same manager/slot calls, selectors and field clears; register allocation differs |
+| `rel/rel_2513c.cpp` | `fn_1_25334` | 272 | 80.8 | state change reset: same predicate, four vtable calls and slot clears; loop shape differs |
+| `rel/rel_2513c.cpp` | `fn_1_25444` | 188 | 88.7 | accumulate into slot 0x3C from the global table sum; same clamp, different register use |
+| `rel/rel_2513c.cpp` | `fn_1_25500` | 156 | 57.7 | active-state predicate from two global objects; same tests, branch layout differs |
+| `ig/igA_8003C9AC.cpp` | `fn_8003C9AC` | 84 | 100.0 | OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |
+| `ig/igA_8003CA1C.cpp` | `fn_8003CA1C` | 144 | 99.7 | ticks -> seconds via slot 0x54, quotient + remainder/1e9; one word differs |
+| `ig/igA_8003CA1C.cpp` | `fn_8003CAAC` | 112 | 83.2 | cached elapsed value or base minus cached plus fresh slot 0x88 read; 64-bit add/sub order differs |
+| `rel/rel_13b304.cpp` | `fn_1_13B388` | 224 | 78.7 | singleton allocation, field init and two device meta registrations; same slots and stores, different register use |
+| `rel/rel_13b304.cpp` | `fn_1_13B468` | 264 | 79.5 | device state machine: same state classes, vtable slots 0x90/0x94 and restart-after-change loop; schedule differs |
+| `rel/rel_13b304.cpp` | `fn_1_13B570` | 68 | 62.1 | appends a (handler, argument) pair to the two six-entry tables; same stores and bound check, different addressing |
+| `rel/rel_21670.cpp` | `fn_1_21670` | 184 | 73.4 | maximum over one 20-byte group of the table at +0x158, with retail's duplicate call on the non-maximum path; register use differs |
