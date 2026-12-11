@@ -1427,3 +1427,8 @@ retail hashes green.
 | `rel/rel_5b004.cpp` | `fn_1_5B004` | 276 | ~29 | quaternion product with a 0.5 factor; same expression tree, mwcc keeps the intermediates in different FPRs so the sequence differs |
 | `rel/rel_5b004.cpp` | `fn_1_5B118` | 104 | ~42 | four floats converted through `fn_1_17E3C` then stored; same call and stores, different frame layout |
 | `rel/rel_5b004.cpp` | `fn_1_5B180` | 500 | ~55 | blend/clamp of two 3D vectors with a speed scale; same loads, stores, branches and `fn_800AB678` call, other register allocation |
+| `rel/rel_59fb8.cpp` | `fn_1_59FE8` | 964 | 96.3 | field-by-field object copy written as the exact retail load/store order; mwcc schedules the 240 loads and stores differently (fn_1_59FB8 in the same unit matches 100 %) |
+| `rel/rel_5a77c.cpp` | `fn_1_5A77C` | 180 | 94.0 | same global read, `fn_1_4ED20` call, busy check and the two state stores; mwcc lays the short-circuit and the repeated float compare out with a different branch structure |
+| `rel/rel_5a978.cpp` | `fn_1_5A978` | 208 | 85.4 | same id tracking at +0xC98/+0xC94, event call and published id; register colouring and branch layout differ |
+| `rel/rel_5fda8.cpp` | `fn_1_5FDA8` | 212 | 65.2 | same case mapping (read from the retail jump-table relocations) and returned `lbl_1_data_B318` offsets; mwcc lays the two chained switches out differently |
+| `rel/rel_5fda8.cpp` | `fn_1_5FE7C` | 112 | 65.4 | same max/percent-10 computation and +0x908/+0x90C/+0x910 stores; mwcc strength-reduces the signed modulo differently |

@@ -2713,8 +2713,23 @@ auto/tu_059f38.cpp:
 rel/rel_59fb0.cpp:
 	.text       start:0x00059FB0 end:0x00059FB8
 
-auto/tu_059fb8.cpp:
-	.text       start:0x00059FB8 end:0x0005AEF0
+rel/rel_59fb8.cpp:
+	.text       start:0x00059FB8 end:0x0005A3AC
+
+auto/tu_05a3ac.cpp:
+	.text       start:0x0005A3AC end:0x0005A77C
+
+rel/rel_5a77c.cpp:
+	.text       start:0x0005A77C end:0x0005A830
+
+auto/tu_05a830.cpp:
+	.text       start:0x0005A830 end:0x0005A978
+
+rel/rel_5a978.cpp:
+	.text       start:0x0005A978 end:0x0005AA48
+
+auto/tu_05aa48.cpp:
+	.text       start:0x0005AA48 end:0x0005AEF0
 
 rel/equiv_05aef0.cpp:
 	.text       start:0x0005AEF0 end:0x0005AF9C
@@ -2729,7 +2744,13 @@ rel/twins/t_05b374.cpp:
 	.text       start:0x0005B374 end:0x0005B378
 
 auto/tu_05b378.cpp:
-	.text       start:0x0005B378 end:0x00060F44
+	.text       start:0x0005B378 end:0x0005FDA8
+
+rel/rel_5fda8.cpp:
+	.text       start:0x0005FDA8 end:0x0005FEEC
+
+auto/tu_05feec.cpp:
+	.text       start:0x0005FEEC end:0x00060F44
 
 rel/twins/t_060f44.cpp:
 	.text       start:0x00060F44 end:0x00060F48
