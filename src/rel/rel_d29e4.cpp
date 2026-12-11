@@ -87,6 +87,15 @@ struct Radius {
     f32 r224;      // 0x224
 };
 
+// The rotation aggregate fn_1_5AF9C takes: the cos scalar at +0x0 and the
+// sin-scaled axis at +0x10 (fn_1_5B004 reads the scalar and lanes 0..2 of the
+// vector, i.e. +0x10..+0x18 of this struct).
+struct Rotation {
+    f32 scalar;    // 0x00
+    f32 pad4[3];
+    f32 vector[4]; // 0x10, the fourth word is never written
+};
+
 extern "C" {
 extern void* lbl_1_bss_730;
 extern void* lbl_1_bss_48F78;
@@ -102,7 +111,7 @@ extern f32 lbl_1_rodata_15650;
 
 f64 cos(f64 x);
 f64 sin(f64 x);
-void fn_1_5AF9C(f32* out, f32* vector, f32* other);
+void fn_1_5AF9C(f32* out, f32* vector, Rotation* rotation);
 void fn_1_D25C8(f32* out, f32* in);
 void* fn_1_136A10(void* pool, s32 arg);
 void fn_1_E0280(void* item, s32 arg, f32 radius);
@@ -116,11 +125,11 @@ void fn_1_D29E4(Obj* self, u32 id) {
 }
 
 void fn_1_D2A34(Self* self) {
-    f32 q[4];
+    f32 axis[4];
     f32 vec[8];
     f32 tmp[8];
     f32 block[4];
-    f32 dead[4];
+    Rotation rotation;
 
     vec[0] = self->a60;
     vec[4] = self->a70;
@@ -128,17 +137,23 @@ void fn_1_D2A34(Self* self) {
     vec[6] = self->a78;
     vec[7] = self->a7C;
 
-    q[0] = (f32)cos(lbl_1_rodata_15648);
-    dead[0] = lbl_1_rodata_15640;
-    dead[1] = lbl_1_rodata_15644;
-    dead[2] = lbl_1_rodata_15644;
+    axis[0] = lbl_1_rodata_15640;
+    axis[1] = lbl_1_rodata_15644;
+    axis[2] = lbl_1_rodata_15644;
+    axis[3] = 0.0f;
+
+    rotation.scalar = (f32)cos(lbl_1_rodata_15648);
+    rotation.vector[0] = axis[0];
+    rotation.vector[1] = axis[1];
+    rotation.vector[2] = axis[2];
+    rotation.vector[3] = axis[3];
 
     f32 s = (f32)sin(lbl_1_rodata_15648);
-    dead[0] *= s;
-    dead[1] *= s;
-    dead[2] *= s;
+    rotation.vector[0] *= s;
+    rotation.vector[1] *= s;
+    rotation.vector[2] *= s;
 
-    fn_1_5AF9C(tmp, vec, q);
+    fn_1_5AF9C(tmp, vec, &rotation);
 
     u8 bD4 = self->bD4;
     u32 dD8 = self->dD8;
