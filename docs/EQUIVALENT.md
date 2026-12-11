@@ -1594,3 +1594,6 @@ batch above (`nm -u` equals each retail object's undefined set plus only
 | `rel/rel_5feec.cpp` | `fn_1_60484` | 588 | 63.0 | same state reset and widget clears at +0x38/+0x40/+0x3C; register allocation only |
 | `rel/rel_5feec.cpp` | `fn_1_606D0` | 1436 | 63.0 | same two-widget lean update with the 0.5 threshold hysteresis; the paired-single vector code is written as scalar C |
 | `rel/rel_5feec.cpp` | `fn_1_60C6C` | 728 | 63.0 | same lean fraction and fn_1_1DE3EC submit; the widget direction mix is scheduled differently |
+| `rel/rel_1a12e4.cpp` | `fn_1_1A12E4` | 268 | 89.3 | holder destructor: same vtable installs, element walk with `fn_1_1A0F44` and kind switch; the inlined double null test and the `_savegpr_28` frame shape differ |
+| `rel/rel_1ca3d4.cpp` | `fn_1_1CA3D4` | 236 | 98.8 | container destructor: same release loops and `fn_1_1CB97C`/`fn_1_1CC97C` destroys; the element pointer is reloaded once more than retail |
+| `rel/rel_1d4600.cpp` | `fn_1_1D4600` | 104 | 70.9 | boot helper: same `fn_1_136A10` fetch, vtable +0x2C call and three-word clear; the vtable call is a C function pointer instead of retail's `mtctr` sequence |

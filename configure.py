@@ -3319,6 +3319,12 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_5bd04.cpp"),
     Equivalent("rel/rel_5feec.cpp"),
 ]
+# Boot-path leaves in the N1-BOOT ranges, equivalent units.
+_rel_lib["objects"] += [
+    Equivalent("rel/rel_1a12e4.cpp"),
+    Equivalent("rel/rel_1ca3d4.cpp"),
+    Equivalent("rel/rel_1d4600.cpp"),
+]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
     for name in _twin_names if not name.startswith("main/")
