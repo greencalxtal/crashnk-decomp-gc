@@ -15,7 +15,6 @@ struct Eq2BA3D4Self {
     u8* arr;        // 0x18
     u8 pad1C[4];
     u32 count;      // 0x20
-    u8 pad24[4];
     u8* items;      // 0x24
 };
 

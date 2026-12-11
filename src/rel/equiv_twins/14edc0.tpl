@@ -14,8 +14,6 @@ struct Eq14EDC0Allocator {
     virtual void v2();
     virtual void v3();
     virtual void v4();
-    virtual void v5();
-    virtual void v6();
     virtual void* alloc(u32 size);   // vtable +0x1C
 };
 

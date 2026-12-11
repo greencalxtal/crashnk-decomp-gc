@@ -18,7 +18,8 @@ struct Eq220DC0Mid {
     u32 f0;     // 0x00
     u32 f4;     // 0x04
     s32 f8;     // 0x08 count
-    u32* f10;   // 0x0C items
+    u32 fC;     // 0x0C
+    u32* f10;   // 0x10 items
 };
 
 struct Eq220DC0Self {
