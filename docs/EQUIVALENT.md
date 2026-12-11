@@ -1095,3 +1095,36 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_f408.cpp` | `fn_1_F408` | 236 | 72.7 | same two manager allocations (0xE0/0xD20), helper creations, cross-links, global register and +0x960 flag; GC/2.7 colours the manager, handles and id differently and is 8 bytes shorter |
 | `rel/rel_5028.cpp` | `fn_1_5028` | 80 | 95.0 | same pending-byte test, list release and two clears; one word differs in the address materialisation |
 | `rel/rel_13b304.cpp` | `fn_1_13B304` | 132 | 99.7 | same element loop calling the +4 object's +0xC release and the conditional free; one word of loop addressing differs |
+| `ig/igA_800A82D4.cpp` | `fn_800A82D4` | 232 | 0.0 | matrix inverse driver: same fn_800A83BC adjugate call, determinant epsilon test on `__float_min`, `1/det` scale of the adjugate into the output and the two status words; mwcc inlines the determinant into the driver where retail calls it out of line (no `noinline` pragma available) |
+| `ig/igA_800A82D4.cpp` | `fn_800A83BC` | 844 | 58.36 | adjugate: the same 16 cofactor expressions over the input's 16 floats; retail spills float products through `stfd`/`lfd` pairs and mwcc schedules the products in a different order |
+| `ig/igA_800A82D4.cpp` | `fn_800A8708` | 252 | 86.06 | 4x4 determinant: same fully expanded cofactor expression; two products are scheduled apart |
+| `ig/igA_800A82D4.cpp` | `fn_800A8804` | 1300 | 26.96 | Gram-Schmidt with homogeneous divide, three rsqrt Newton chains, cross product and determinant sign fix; same calls/arguments and the same six output stores, scalar sqrt instead of the inlined paired-single rsqrt sequence |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAAA8` | 912 | 21.37 | matrix -> quaternion with largest-diagonal selection; same reads, branch structure, sqrt and four output stores in every path, mwcc schedules the products differently and the sqrt sequence is the bit-hack Newton one |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAE38` | 352 | 95.80 | Euler -> quaternion (half angles): same six cos/sin calls with the same arguments and the same four products |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAF98` | 248 | 90.81 | quaternion -> 4x4 matrix: same 2x products and identity tail; register allocation differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB090` | 192 | 95.31 | quaternion -> 3x3 matrix: same nine products; one register choice differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB150` | 272 | 84.93 | axis rotation -> Euler: same identity/axis-rotation calls, asin clamp to [-1,1] and the two atan2 pairs, cos test and zero branch; schedule differs |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB260` | 1048 | 48.33 | quaternion slerp: same dot, hemisphere flip and degree-6 polynomial weights (same constants in the same order), polynomial evaluation scheduled differently |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB678` | 164 | 76.34 | quaternion nlerp with the hemisphere flip: same dot test and four lerps |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB71C` | 292 | 69.21 | quaternion product: same four 0.5-scaled combinations; mwcc reuses the products differently |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB840` | 276 | 31.55 | segment start/delta/length with the normalise guard; same stores and 5e-7 test |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB954` | 368 | 27.64 | transforms the segment direction through the matrix (two fn_800AD8E4 calls with the same arguments) and renormalises; register allocation differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC22C` | 304 | 52.30 | sphere radius scaled by the matrix and renormalised through `fn_800AD8E4` (3 args, the matrix traced in r5); same stores, mwcc schedules the squared row lengths differently |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC35C` | 148 | 77.38 | sphere vs AABB: same early-outs, per-axis squared excess and radius test; loop kept as the 3-iteration unrolled compare |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC3F0` | 96 | 95.63 | sphere vs plane: same centre dot normal, radius add and `<= 0` result; one register differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC450` | 124 | 82.26 | sphere vs sphere: same radii sum and squared centre distance; the radius sum is squared twice in retail, kept |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC4CC` | 332 | 32.61 | segment vs box slab: same normal dot, radius expansion and two clamped distance tests; retail keeps values in different registers |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 71.19 | sphere guard then `fn_800B0F94(arg1, arg0)` (arguments swapped in the asm) and boolean normalise |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC66C` | 260 | 69.38 | sphere vs box: same per-axis max/min squared distances and the `<= r2` / `< sum` results; register allocation differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC770` | 164 | 81.68 | sphere vs sphere with the exact-touch 2/1 results; same compares |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.83 | box vs box: same two `fn_800B0F38` calls (arg0, point or corner) and `fn_800B1010` fallback, 2/1/0 result |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC904` | 116 | 99.79 | point vs sphere: same radius guard and squared-distance test, one word differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 26.62 | segment vs sphere: same midpoint grow path, `fn_800A156C` + `fn_800B1144(..., 8)` path and radius store; the normalise chain is scheduled differently |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 41.37 | sphere merge: same adopt/grow/average branches and radius arithmetic; retail keeps the operands in other registers |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACC84` | 124 | 65.90 | sphere vs box: the same two `fn_800B10E8(arg0, ...)` calls (corner point traced); register choice differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACD00` | 356 | 33.48 | point vs sphere: same adopt-centre path and centre move along the delta; register allocation and schedule differ |
+| `ig/igA_800B3A7C.cpp` | `fn_800B3A7C` | 44 | 99.09 | virtual slot 0x10C on the object; one word differs in the vtable load |
+| `ig/igA_800B3A7C.cpp` | `fn_800B3AE8` | 152 | 64.29 | unpacks the ARGB word at +0x43C into four 1/255-scaled floats; the unsigned-int-to-float conversions are scheduled differently |
+| `ig/igA_800B3A7C.cpp` | `fn_800B3B94` | 20 | 59.0 | two stores to the out word (0, then +0x438); retail keeps the value in r4, mwcc reloads it |
+| `ig/igA_800B3A7C.cpp` | `fn_800B3D08` | 616 | 95.45 | primitive dispatch: same per-kind vertex counts, mode words, `fn_800B8DA0`/`fn_800B4F90` arguments and common `fn_800B903C`+`fn_800B45CC` tail; the float bump of the global is scheduled differently |
+| `ig/igA_800B3A7C.cpp` | `fn_800B3F70` | 536 | 89.21 | batched primitive draw: same vertex-buffer prepare, `fn_800B8DA0`/`fn_800B4F90` arguments, per-kind mode words and running vertex-count accumulation; the colour bump is scheduled differently |
