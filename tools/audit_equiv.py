@@ -556,7 +556,7 @@ def vtable_slots(insns):
                 break
         if ctr is None:
             continue
-        for j in range(j_ctr - 1, max(-1, j_ctr - 8), -1):
+        for j in range(j_ctr - 1, max(-1, j_ctr - 16), -1):
             prev = insns[j]
             mnem = base_mnemonic(prev.mnem)
             if mnem in CALLS:
@@ -632,26 +632,52 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
         if inline_span(body, mine) is not None:
             inlined[c] = {norm_call(i.call) for i in body if i.call}
 
+    # Calls (and vtable slots, data references) made by a same-unit helper
+    # that our function calls are not missing: mwcc kept the helper out of
+    # line where retail inlined it into this function.
+    helper_calls = set()
+    helper_slots = set()
+    helper_data = set()
+    if mine_all:
+        seen = set()
+        queue = [i.call for i in mine if i.call in mine_all]
+        while queue and len(seen) < 16:
+            h = queue.pop()
+            if h in seen:
+                continue
+            seen.add(h)
+            helper_calls.add(norm_call(h))
+            for hi in mine_all[h]:
+                if hi.call:
+                    helper_calls.add(norm_call(hi.call))
+                    if hi.call in mine_all:
+                        queue.append(hi.call)
+                if hi.sym:
+                    helper_data.add(hi.sym)
+            helper_slots.update(vtable_slots(mine_all[h]))
+
     # Call names are compared by base name, and only the retail-only
     # direction is scored: ours-only calls are retail's inlined copies or an
     # MSL alias, a known false positive.
     rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
     mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
-        if c in inlined:
+        if c in inlined or c in helper_calls:
             continue
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
     mdata = Counter(i.sym for i in mine if i.sym)
     for s in sorted(set(rdata) - set(mdata)):
+        if s in helper_data:
+            continue
         if noise_symbol(s) and not show_noise:
             continue
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
-    for r in sorted(rslots - mslots):
+    for r in sorted(rslots - mslots - helper_slots):
         add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
 
     reff = effective_disps(retail)
