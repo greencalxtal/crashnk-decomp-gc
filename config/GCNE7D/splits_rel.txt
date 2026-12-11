@@ -6347,8 +6347,11 @@ rel/twins/t_0d7d14.cpp:
 	.ctors      start:0x00000448 end:0x0000044C
 	.bss        start:0x000365F8 end:0x00036610
 
-auto/tu_0d7d44.cpp:
-	.text       start:0x000D7D44 end:0x000DB0B8
+rel/rel_d7d44.cpp:
+	.text       start:0x000D7D44 end:0x000D7E7C
+
+auto/tu_0d7e7c.cpp:
+	.text       start:0x000D7E7C end:0x000DB0B8
 
 rel/twins/t_0db0b8.cpp:
 	.text       start:0x000DB0B8 end:0x000DB0F0
