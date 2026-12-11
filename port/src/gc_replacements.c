@@ -71,6 +71,126 @@ void DCStoreRangeNoSync(void *addr, unsigned long nBytes)
     (void)nBytes;
 }
 
+/* Dolphin SDK heap allocator (src/sdk/os/OSAlloc.c, DOL 0x8017BC3C..0x8017C078).
+ * fn_1_8 carves the engine heap out of the arena with OSInitAlloc and
+ * OSCreateHeap, and the engine allocator then walks the same free-list cells,
+ * so the port keeps retail's 3-word heap table and cell protocol:
+ *
+ *   OSHeapDesc { long size; Cell* ptr; Cell* end; }   (0xC bytes)
+ *   Cell       { Cell* prev; Cell* next; long size; }  (0xC bytes)
+ *
+ * The statics are retail's lbl_802978A0 (table), lbl_802978A4 (count),
+ * lbl_802978A8 (first free block), lbl_802978AC (arena end) and
+ * lbl_80297450 (current heap, through fn_8017BC2C). */
+typedef struct OSHeapCell {
+    struct OSHeapCell *prev;
+    struct OSHeapCell *next;
+    long size;
+} OSHeapCell;
+
+typedef struct OSHeapDesc {
+    long size;
+    OSHeapCell *ptr;
+    OSHeapCell *end;
+} OSHeapDesc;
+
+static OSHeapDesc *s_heap_array;
+static int s_heap_count;
+static void *s_heap_start;
+static void *s_heap_end;
+static void *s_current_heap;
+
+void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
+{
+    int i;
+
+    s_heap_array = (OSHeapDesc *)arenaStart;
+    s_heap_count = maxHeaps;
+    for (i = 0; i < maxHeaps; i++) {
+        s_heap_array[i].size = -1;
+        s_heap_array[i].ptr = 0;
+        s_heap_array[i].end = 0;
+    }
+    s_heap_end = (void *)((unsigned long)arenaEnd & ~31u);
+    s_current_heap = (void *)-1;
+    s_heap_start = (void *)(((unsigned long)arenaStart + (unsigned long)maxHeaps * 0xC + 0x1f) & ~31u);
+    return s_heap_start;
+}
+
+void *OSCreateHeap(void *start, void *end)
+{
+    unsigned long cell = ((unsigned long)start + 0x1f) & ~31u;
+    unsigned long limit = (unsigned long)end & ~31u;
+    int i;
+
+    for (i = 0; i < s_heap_count; i++) {
+        OSHeapDesc *heap = &s_heap_array[i];
+        if (heap->size < 0) {
+            OSHeapCell *c = (OSHeapCell *)cell;
+            heap->size = (long)(limit - cell);
+            c->prev = 0;
+            c->next = 0;
+            c->size = heap->size;
+            heap->ptr = c;
+            heap->end = 0;
+            return c;
+        }
+    }
+    return (void *)-1;
+}
+
+/* Debug-only heap consistency walk. Its only caller (fn_1_13706C) ignores the
+ * result; the port keeps the same allocator, so a full walk would only repeat
+ * retail's diagnostics. Report "no error" (0) like a sound heap. */
+int OSCheckHeap(int heap)
+{
+    (void)heap;
+    return 0;
+}
+
+/* Retail accessor of lbl_80297450: returns the previous current heap. */
+void *fn_8017BC2C(void *heap)
+{
+    void *old = s_current_heap;
+    s_current_heap = heap;
+    return old;
+}
+
+/* Dolphin SI bus probe (SIGetType + SIDecodeType). The port has no SI
+ * hardware; 0 is SI_TYPE_NONE, and the PAD/input layer (P5) feeds the game
+ * instead of the SI devices. */
+int SIProbe(int chan)
+{
+    (void)chan;
+    return 0;
+}
+
+/* Dolphin reset callback registration (OSSSetResetCallback): store the
+ * callback and return the previous one. The port never resets the console;
+ * keeping the slot faithful is enough for the boot code's bookkeeping. */
+static void (*s_reset_callback)(void);
+
+void (*OSSetResetCallback(void (*callback)(void)))(void)
+{
+    void (*old)(void) = s_reset_callback;
+    s_reset_callback = callback;
+    return old;
+}
+
+/* MSL vfprintf to stderr (0x800795F4 in the DOL: the va_list front end over
+ * __pformatter and __FileWrite). The boot code prints its progress strings
+ * through it, so the host's vfprintf is the replacement. */
+int fn_800795F4(const char *fmt, ...)
+{
+    va_list ap;
+    int n;
+
+    va_start(ap, fmt);
+    n = vfprintf(stderr, fmt, ap);
+    va_end(ap);
+    return n;
+}
+
 /* CodeWarrior's double-to-unsigned-long-long helper. The only linked caller
  * (src/rel/rel_1db178.cpp) passes the value as a float in f1: on PowerPC the
  * FPU register holds it as a double, but the port's split float/double ABIs
