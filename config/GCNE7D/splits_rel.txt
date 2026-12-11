@@ -6209,8 +6209,11 @@ rel/twins/t_0cc250.cpp:
 	.ctors      start:0x00000400 end:0x00000404
 	.bss        start:0x00033A80 end:0x00033A98
 
-auto/tu_0cc280.cpp:
-	.text       start:0x000CC280 end:0x000CF114
+rel/rel_cc280.cpp:
+	.text       start:0x000CC280 end:0x000CC634
+
+auto/tu_0cc634.cpp:
+	.text       start:0x000CC634 end:0x000CF114
 
 rel/twins/t_0cf114.cpp:
 	.text       start:0x000CF114 end:0x000CF15C
