@@ -138,6 +138,8 @@ def main():
     ap.add_argument("--from-run", help="run dir: candidates = its ours_entered_units")
     ap.add_argument("--keep", default=None,
                     help="units always linked from source (a known-good set to test on top of)")
+    ap.add_argument("--keep-retail", default=None,
+                    help="units never linked from source (known bad, not fixed yet)")
     ap.add_argument("--fail-on", default="crash,hang,stuck",
                     help="verdicts that count as failing (crash, hang, stuck, error)")
     ap.add_argument("--goal", default="race")
@@ -169,7 +171,10 @@ def main():
     if args.keep:
         keep = [l.split("#")[0].strip() for l in Path(args.keep).read_text().splitlines()]
         keep = [k for k in keep if k]
-    cands = [c for c in cands if c in universe and c not in keep]
+    never = set()
+    if args.keep_retail:
+        never = {l.split("#")[0].strip() for l in Path(args.keep_retail).read_text().splitlines()}
+    cands = [c for c in cands if c in universe and c not in keep and c not in never]
     tester = Tester(args, universe)
     print("bisect: %d candidate units, %d kept" % (len(cands), len(keep)), flush=True)
     if not args.skip_checks:
