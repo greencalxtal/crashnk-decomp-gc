@@ -1194,7 +1194,7 @@ auto/tu_021294.cpp:
 rel/rel_212e0.cpp:
 	.text       start:0x000212E0 end:0x00021334
 
-auto/tu_021334.cpp:
+rel/rel_21334.cpp:
 	.text       start:0x00021334 end:0x00021594
 
 rel/rel_21594.cpp:
