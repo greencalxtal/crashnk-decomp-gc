@@ -159,6 +159,10 @@ def main():
     elif args.from_run:
         res = json.loads((Path(args.from_run) / "result.json").read_text())
         cands = res.get("ours_entered_units") or universe
+        # Units in the crash backtrace go first, so the first half tested
+        # holds them.
+        bt = (res.get("detail") or {}).get("ours_in_backtrace") or []
+        cands = [u for u in bt if u in cands] + [u for u in cands if u not in bt]
     else:
         cands = universe
     keep = []

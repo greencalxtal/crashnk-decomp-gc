@@ -45,6 +45,7 @@ WEIGHTS = {
     "call_diff": 6,
     "symbol_diff": 6,
     "vtable_diff": 8,
+    "access_diff": 8,
     "disp_diff": 5,
     "li_diff": 3,
     "addi_diff": 2,
@@ -383,6 +384,51 @@ def vtable_slots(insns):
     return slots
 
 
+def symbol_accesses(insns, retail):
+    """Counter of (symbol, kind): how each data symbol's low half is used.
+    kind is 'addr' (the address is kept), 'load' or 'store'.  An address made
+    by `addi rX, sym@l` whose next use is as the base of a load or store
+    counts as that access (GC/2.7 does not fold extern loads, retail does).
+    A symbol loaded where retail keeps its address (or the reverse) is an
+    `extern T x` vs `extern T x[]` mix-up: a vtable pointer stored as the
+    vtable's first word, a table read as its first element."""
+    out = Counter()
+    for i, ins in enumerate(insns):
+        mnem = base_mnemonic(ins.mnem)
+        if retail:
+            m = re.search(r"([A-Za-z_.$][\w$.]*)@l\b", ins.ops)
+            sym = m[1] if m else None
+        else:
+            sym = next((s for t, s in ins.relocs if t.endswith("ADDR16_LO")), None)
+        if not sym or sym.startswith(".L_"):
+            continue
+        if mnem in LOADS:
+            out[(sym, "load")] += 1
+            continue
+        if mnem in STORES:
+            out[(sym, "store")] += 1
+            continue
+        if mnem not in ("addi", "addic", "ori"):
+            continue
+        dst = first_reg(ins.ops)
+        kind = "addr"
+        for nxt in insns[i + 1:i + 10]:
+            nm = base_mnemonic(nxt.mnem)
+            mm = MEM.search(nxt.ops)
+            regs = registers(nxt.ops)
+            if mm and int(mm[2]) == dst and nm in LOADS | STORES:
+                if nm in STORES and regs and regs[0] == dst:
+                    break            # the address itself is stored
+                kind = "load" if nm in LOADS else "store"
+                break
+            if dst in regs:
+                break                # used another way, or redefined
+            if nm in CALLS or nm in ("blr", "bctr"):
+                break
+        out[(sym, kind)] += 1
+    return out
+
+
 def audit_function(name, retail, mine):
     score = 0
     details = []
@@ -405,6 +451,20 @@ def audit_function(name, retail, mine):
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
     for s in sorted(set(mdata) - set(rdata)):
         add("data_extra", f"ours references {s} x{mdata[s]}, retail never")
+
+    racc = symbol_accesses(retail, True)
+    macc = symbol_accesses(mine, False)
+    rkinds, mkinds = {}, {}
+    for (sym, kind) in racc:
+        rkinds.setdefault(sym, set()).add(kind)
+    for (sym, kind) in macc:
+        mkinds.setdefault(sym, set()).add(kind)
+    for sym in sorted(set(rkinds) & set(mkinds)):
+        r = rkinds[sym] & {"addr", "load"}
+        m = mkinds[sym] & {"addr", "load"}
+        if r and m and r != m:
+            add("access_diff", f"{sym}: retail {'/'.join(sorted(rkinds[sym]))}, "
+                               f"ours {'/'.join(sorted(mkinds[sym]))}")
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
