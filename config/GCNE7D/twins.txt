@@ -6309,6 +6309,8 @@ t_00e4a4
 	forward_call fn_1_E4A4 s1=fn_1_EBC4
 t_00e738
 	float_sinit_pad12_global fn_1_E738 epsilon=lbl_1_bss_2F54 max=lbl_1_bss_2F58 min=lbl_1_bss_2F5C pad=lbl_1_bss_2F48
+t_00ebd0
+	switch_subobject fn_1_EBD0
 t_00ece8
 	leaf_800cf1b4 fn_1_ECE8
 t_00ecf0
@@ -6943,8 +6945,12 @@ t_04ac10
 	float_sinit_pad448 fn_1_4AC10
 t_04b34c
 	float_sinit_pad448 fn_1_4B34C
+t_04c054
+	register_callback fn_1_4C054 s1=fn_1_4BEEC s2=lbl_1_data_A3B4 s3=fn_1_1A0970
 t_04c0c8
 	float_sinit_pad448 fn_1_4C0C8
+t_04c0f8
+	register_callback fn_1_4C0F8 s1=fn_1_4C128 s2=lbl_1_data_A484 s3=fn_1_1A0970
 t_04c28c
 	float_sinit_pad448 fn_1_4C28C
 t_04c3f0
@@ -7076,6 +7082,8 @@ t_06bc74
 	float_sinit_pad12 fn_1_6BC74
 t_06bd00
 	leaf_80036e50 fn_1_6BD00 s1=fn_80006E00
+t_06c40c
+	node_call_1c fn_1_6C40C s1=fn_1_183FE0
 t_06c634
 	float_sinit_pad12 fn_1_6C634
 t_06c674
@@ -7524,6 +7532,8 @@ t_09fe9c
 	base_dtor_then_free fn_1_9FE9C s1=lbl_1_data_FFD8 s2=fn_1_A01CC s3=fn_80006E00
 t_09fefc
 	float_sinit_pad148 fn_1_9FEFC
+t_09ff98
+	free_via_allocator fn_1_9FF98 s1=fn_1_A0074
 t_0a0178
 	float_sinit_pad148 fn_1_A0178
 t_0a01cc
@@ -8145,6 +8155,8 @@ t_0cc1fc
 	destruct_free_vtable4 fn_1_CC1FC
 t_0cc250
 	float_sinit_pad12_global fn_1_CC250 epsilon=lbl_1_bss_33A8C max=lbl_1_bss_33A90 min=lbl_1_bss_33A94 pad=lbl_1_bss_33A80
+t_0cf114
+	free_via_allocator fn_1_CF114 s1=fn_1_CC350
 t_0cf15c
 	float_sinit_pad12_global fn_1_CF15C epsilon=lbl_1_bss_33E54 max=lbl_1_bss_33E58 min=lbl_1_bss_33E5C pad=lbl_1_bss_33E48
 t_0cf1c4
@@ -9590,6 +9602,8 @@ t_16a74c
 	dtor_vtable4 fn_1_16A74C s1=lbl_1_data_1E228 s2=fn_80006E00
 t_16a794
 	evt_static_48 fn_1_16A794 s1=fn_1_16A808
+t_16ad88
+	free_via_allocator fn_1_16AD88 s1=fn_1_16ADD0
 t_16af98
 	field_copy_10 fn_1_16AF98
 	field_copy_8 fn_1_16AFA4
@@ -10779,8 +10793,12 @@ t_1adb18
 	return_zero fn_1_1ADB18
 t_1ade98
 	forward_call fn_1_1ADE98 s1=fn_1_1C7C8C
+t_1af19c
+	release_array fn_1_1AF19C s1=fn_1_1AF370 s2=fn_1_1B8E20
 t_1af828
 	float_sinit_pad1080 fn_1_1AF828
+t_1b02cc
+	register_callback fn_1_1B02CC s1=fn_1_1B028C s2=lbl_1_data_24D7C s3=fn_1_1A0970
 t_1b03e8
 	clear_ptr fn_1_1B03E8
 t_1b0e84
@@ -11136,6 +11154,8 @@ t_1cdfc4
 t_1ce094
 	empty fn_1_1CE094
 	empty fn_1_1CE098
+t_1ce33c
+	clear_list_calls fn_1_1CE33C s1=fn_80142630
 t_1ce394
 	count_loop_calls fn_1_1CE394 s1=fn_801433C0 s2=fn_8014339C
 t_1ce440
@@ -11156,6 +11176,8 @@ t_1d4450
 	data_addr_getter fn_1_1D4450 s1=lbl_1_bss_52858
 t_1d446c
 	add_88 fn_1_1D446C
+t_1d4538
+	register_callback fn_1_1D4538 s1=fn_1_1D4474 s2=lbl_1_data_27B38 s3=fn_1_1A0970
 t_1d4568
 	float_sinit_pad884 fn_1_1D4568
 t_1d4698
@@ -11716,6 +11738,8 @@ t_1faea8
 	get_global fn_1_1FAEC8 s1=lbl_1_bss_5A584
 t_1fb9f0
 	release_ref_counted fn_1_1FB9F0 s1=fn_80100948 s2=lbl_1_bss_5A584 s3=fn_1_1FB9B4 s4=fn_801361BC s5=fn_800590E4
+t_1fba64
+	release_global_inside fn_1_1FBA64 s1=lbl_1_bss_5A5B0 s2=fn_800590E4
 t_1fbabc
 	get_global fn_1_1FBABC s1=lbl_1_bss_5A584
 t_1fbacc
@@ -11783,6 +11807,8 @@ t_200fbc
 	release_ref_counted fn_1_200FBC s1=fn_80100948 s2=lbl_1_bss_5B5C8 s3=fn_1_201024 s4=fn_801361BC s5=fn_800590E4
 t_2011b0
 	release_ref_counted fn_1_2011B0 s1=fn_80100948 s2=lbl_1_bss_5B5BC s3=fn_1_201024 s4=fn_801361BC s5=fn_800590E4
+t_2017f4
+	release_global_inside fn_1_2017F4 s1=lbl_1_bss_5B608 s2=fn_800590E4
 t_20184c
 	get_global fn_1_20184C s1=lbl_1_bss_5B5BC
 t_20185c
@@ -11823,6 +11849,8 @@ t_2063d0
 	vv_setup_register fn_1_2063D0 s1=lbl_1_bss_5BE0C s2=fn_80100948 s3=lbl_1_bss_5BD9C s4=fn_1_206398 s5=fn_801361BC s6=fn_800590E4
 t_206450
 	field_get_34 fn_1_206450
+t_206458
+	release_global_inside fn_1_206458 s1=lbl_1_bss_5BE18 s2=fn_800590E4
 t_206530
 	get_global fn_1_206530 s1=lbl_1_bss_5BD9C
 t_2065a4
@@ -12240,6 +12268,8 @@ t_21ab58
 	get_global fn_1_21AB58 s1=lbl_1_bss_5D90C
 t_21ab68
 	swap_call_void fn_1_21AB68 s1=fn_1_21ABCC
+t_21b114
+	release_global_inside fn_1_21B114 s1=lbl_1_bss_5E018 s2=fn_800590E4
 t_21bf4c
 	get_global fn_1_21BF4C s1=lbl_1_bss_5D94C
 t_21bf9c
@@ -12701,6 +12731,8 @@ t_2390f0
 	return_zero fn_1_2390F0
 t_2390f8
 	empty fn_1_2390F8
+t_239310
+	vformat_wrap fn_1_239310 s1=vsnprintf
 t_239428
 	forward_call fn_1_239428 s1=strcmp
 	forward_call fn_1_239448 s1=strncmp
