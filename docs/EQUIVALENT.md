@@ -1128,3 +1128,12 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_f408.cpp` | `fn_1_F408` | 236 | 72.7 | same two manager allocations (0xE0/0xD20), helper creations, cross-links, global register and +0x960 flag; GC/2.7 colours the manager, handles and id differently and is 8 bytes shorter |
 | `rel/rel_5028.cpp` | `fn_1_5028` | 80 | 95.0 | same pending-byte test, list release and two clears; one word differs in the address materialisation |
 | `rel/rel_13b304.cpp` | `fn_1_13B304` | 132 | 99.7 | same element loop calling the +4 object's +0xC release and the conditional free; one word of loop addressing differs |
+| `ig/igA_800B4188.cpp` | `fn_800B4188` | 252 | n/m | paired-single weighted skinning accumulation; scalar C with the same per-vertex sums and the same stored xyz |
+| `ig/igA_800B4188.cpp` | `fn_800B4284` | 140 | n/m | paired-single 4x4 transform of a vertex list; scalar C |
+| `ig/igA_800B4188.cpp` | `fn_800B4310` | 88 | n/m | paired-single 3x4 transform of one vertex; scalar C |
+| `ig/igA_800B4188.cpp` | `fn_800B4368` | 140 | n/m | per-element wrapper around `fn_800B4310` |
+| `ig/igA_800B4188.cpp` | `fn_800B43F4` | 236 | n/m | three-element wrapper around `fn_800B4310` |
+| `ig/igA_800B4188.cpp` | `fn_800B44E0` | 236 | n/m | GX attribute-stream setup, one call per attribute kind in the flags word |
+| `ig/igA_800B4188.cpp` | `fn_800B45CC` | 80 | n/m | latches the pending value into the published slot |
+| `ig/igA_800B2D50.cpp` | `fn_800B2D50` | 220 | n/m | graphics object teardown: releases two matrix lists and eight cached objects, frees the cache block, base destructors |
+| `ig/igA_800B4F88.cpp` | `fn_800B4F88` | 8 | n/m | member accessor, returns self + 0x1C |
