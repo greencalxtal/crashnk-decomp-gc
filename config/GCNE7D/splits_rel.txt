@@ -5355,7 +5355,7 @@ rel/rel_c1604.cpp:
 rel/rel_c16dc.cpp:
 	.text       start:0x000C16DC end:0x000C16EC
 
-auto/tu_0c16ec.cpp:
+rel/rel_c16ec.cpp:
 	.text       start:0x000C16EC end:0x000C1EA4
 
 rel/twins/t_0c1ea4.cpp:
