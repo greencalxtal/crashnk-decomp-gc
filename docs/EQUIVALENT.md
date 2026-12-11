@@ -1435,3 +1435,16 @@ retail hashes green.
 | `rel/rel_13b864.cpp` | `fn_1_13B864` | 124 | 93.5 | vtable dispatch loop over the object array: two words differ in the vtable slot load and the argument setup |
 | `rel/rel_275be4.cpp` | `fn_1_275BE4` | 252 | 3.2 | ordered-map 64-bit key lookup: same tree walk, upper-bound keep and the two output flags; GC/2.7 keeps the key in different registers and emits a shorter frame (0xC4 vs 0xFC) |
 | `rel/rel_1cdec8.cpp` | `fn_1_1CDEC8` | 252 | 11.1 | destructor: same two refcounted releases, virtual slot 0x4C and named-member clear; GC/2.7 expands the two inlined releases differently (0x124 vs 0xFC) |
+| `rel/rel_106e48.cpp` | `fn_1_106EE4`, `fn_1_106F40` | 92 each | 100.0 | 12-entry release loops; every instruction equal to retail, kept Equivalent with the unit |
+| `rel/rel_87710.cpp` | `fn_1_87710` | 72 | 94.2 | mode query then `+0xC` through `fn_1_84000`; same calls and branch, two words differ in the compare setup |
+| `rel/rel_10267c.cpp` | `fn_1_10267C` | 208 | 85.1 | ring-buffer opcode dispatch (four handlers, modulo index); same switch and calls, GC/2.7 colours the queue fields differently |
+| `rel/rel_12f91c.cpp` | `fn_1_12F91C` | 88 | 64.1 | nine-argument registrar call from the global registry; retail materialises the argument block from globals, GC/2.7 loads each argument in place |
+| `rel/rel_13717c.cpp` | `fn_1_13717C` | 128 | 83.1 | allocator helper: vtable slot `+0x1C` for 0x34 bytes, class vtable install, seven words cleared; same slot and stores, register allocation differs |
+| `rel/rel_1380c0.cpp` | `fn_1_1380C0` | 136 | 84.1 | the 0x38-byte variant of `fn_1_13717C`; same reason |
+| `rel/rel_176610.cpp` | `fn_1_176610` | 140 | 58.4 | destructor chain with three vtable writes at `+0x1C` and a conditional free; retail keeps the member address in a register across the writes, GC/2.7 rematerialises it |
+| `rel/rel_213d9c.cpp` | `fn_1_213D9C` | 108 | 100.0 | guarded flag update; every instruction equal to retail, kept Equivalent with the unit |
+| `rel/rel_2526b8.cpp` | `fn_1_2526B8` | 148 | 79.1 | base-16 rolling string hash with 28-bit fold, modulo and compare; same operations, GC/2.7 schedules the fold differently |
+| `rel/rel_258aa8.cpp` | `fn_1_258AA8` | 172 | 50.0 | small constructor with one 4-byte refcount allocation; retail keeps a full EH cleanup epilogue that GC/2.7 does not emit for the same source |
+| `rel/rel_246cc.cpp` | `fn_1_246CC` | 240 | 100.0 | mode-gated transform chain and cached float; every instruction equal to retail, kept Equivalent with the unit |
+| `rel/rel_2ac15c.cpp` | `fn_1_2AC15C` | 252 | 61.5 | fractional-accumulator normalisation (floor/ceil by range) then per-element call; same operations, float register allocation differs |
+| `rel/rel_7a80.cpp` | `fn_1_7A80` | 236 | 87.1 | object attach through `fn_1_13B96C`, manager slot `+0xB4`, link and release; same calls and vtable offsets, two words differ |
