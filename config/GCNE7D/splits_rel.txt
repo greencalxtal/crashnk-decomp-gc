@@ -10182,7 +10182,7 @@ rel/rel_172d70.cpp:
 rel/rel_172df4.cpp:
 	.text       start:0x00172DF4 end:0x001730E0
 
-auto/tu_1730e0.cpp:
+rel/rel_1730e0.cpp:
 	.text       start:0x001730E0 end:0x0017350C
 
 rel/equiv_17350c.cpp:
