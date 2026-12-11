@@ -28,6 +28,12 @@ pointer computed with `addi rD, rS, k` counts as slot k, not slot 0.
     python3 tools/audit_equiv.py --top 100
     python3 tools/audit_equiv.py --function fn_1_106E88 -v
     python3 tools/audit_equiv.py --unit equiv_twins --json build/audit.json
+    python3 tools/audit_equiv.py --since HEAD~5  # only units changed since a commit
+
+`--since <rev>` is the cheap pre-commit pass: it keeps only the units whose
+source changed since <rev> (git diff, so merged and uncommitted edits both
+count, plus untracked files), which is what a worker needs before committing
+instead of re-auditing every Equivalent unit in the tree.
 
 Run `python3 configure.py && ninja` first: the equivalent objects and the asm
 must be current.
@@ -556,7 +562,7 @@ def vtable_slots(insns):
                 break
         if ctr is None:
             continue
-        for j in range(j_ctr - 1, max(-1, j_ctr - 8), -1):
+        for j in range(j_ctr - 1, max(-1, j_ctr - 16), -1):
             prev = insns[j]
             mnem = base_mnemonic(prev.mnem)
             if mnem in CALLS:
@@ -632,26 +638,52 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
         if inline_span(body, mine) is not None:
             inlined[c] = {norm_call(i.call) for i in body if i.call}
 
+    # Calls (and vtable slots, data references) made by a same-unit helper
+    # that our function calls are not missing: mwcc kept the helper out of
+    # line where retail inlined it into this function.
+    helper_calls = set()
+    helper_slots = set()
+    helper_data = set()
+    if mine_all:
+        seen = set()
+        queue = [i.call for i in mine if i.call in mine_all]
+        while queue and len(seen) < 16:
+            h = queue.pop()
+            if h in seen:
+                continue
+            seen.add(h)
+            helper_calls.add(norm_call(h))
+            for hi in mine_all[h]:
+                if hi.call:
+                    helper_calls.add(norm_call(hi.call))
+                    if hi.call in mine_all:
+                        queue.append(hi.call)
+                if hi.sym:
+                    helper_data.add(hi.sym)
+            helper_slots.update(vtable_slots(mine_all[h]))
+
     # Call names are compared by base name, and only the retail-only
     # direction is scored: ours-only calls are retail's inlined copies or an
     # MSL alias, a known false positive.
     rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
     mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
-        if c in inlined:
+        if c in inlined or c in helper_calls:
             continue
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
     mdata = Counter(i.sym for i in mine if i.sym)
     for s in sorted(set(rdata) - set(mdata)):
+        if s in helper_data:
+            continue
         if noise_symbol(s) and not show_noise:
             continue
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
-    for r in sorted(rslots - mslots):
+    for r in sorted(rslots - mslots - helper_slots):
         add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
 
     reff = effective_disps(retail)
@@ -778,6 +810,21 @@ def fmt_args(args):
     return ", ".join("?" if a is None else hex(a) for a in args)
 
 
+def changed_sources(rev):
+    """Paths changed since `rev` (committed, merged and uncommitted) plus
+    untracked files, so a --since run sees a unit the worker just edited."""
+    diff = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", rev],
+                          capture_output=True, text=True)
+    if diff.returncode != 0:
+        raise SystemExit(f"git diff {rev} failed: {diff.stderr.strip()}")
+    paths = set(diff.stdout.split())
+    untracked = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "--others", "--exclude-standard"],
+        capture_output=True, text=True)
+    paths.update(untracked.stdout.split())
+    return paths
+
+
 def equivalent_units():
     text = CONFIGURE.read_text()
     out = []
@@ -804,6 +851,8 @@ def main():
                     help="list every detail of the reported functions")
     ap.add_argument("--show-noise", action="store_true",
                     help="also score literal-pool and jump-table references")
+    ap.add_argument("--since", metavar="REV", default=None,
+                    help="only units whose source changed since this commit")
     args = ap.parse_args()
 
     if not OBJDUMP.exists():
@@ -811,8 +860,13 @@ def main():
     rows = []
     missing = []
     nfuncs = 0
+    changed = changed_sources(args.since) if args.since else None
+    skipped_since = 0
     for src, asm, obj in equivalent_units():
         if args.unit and args.unit not in src:
+            continue
+        if changed is not None and f"src/{src}" not in changed:
+            skipped_since += 1
             continue
         if not asm.exists() or not obj.exists():
             missing.append((src, "asm" if not asm.exists() else "object"))
@@ -846,7 +900,9 @@ def main():
     shown = [r for r in rows if r["score"] >= args.min_score][:args.top]
     print(f"{len(rows)} functions audited in {len({r['unit'] for r in rows})} units, "
           f"{sum(1 for r in rows if r['score'] == 0)} clean, "
-          f"{sum(1 for r in rows if r['score'] > 0)} with a difference")
+          f"{sum(1 for r in rows if r['score'] > 0)} with a difference"
+          + (f" ({skipped_since} units unchanged since {args.since} skipped)"
+             if changed is not None else ""))
     if missing:
         print(f"{len(missing)} units skipped (no asm/object): "
               + ", ".join(s for s, _ in missing[:8]) + (" ..." if len(missing) > 8 else ""))
