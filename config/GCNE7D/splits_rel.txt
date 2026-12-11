@@ -10119,7 +10119,13 @@ rel/rel_16bef0.cpp:
 	.text       start:0x0016BEF0 end:0x0016BF0C
 
 auto/tu_16bf0c.cpp:
-	.text       start:0x0016BF0C end:0x0016C880
+	.text       start:0x0016BF0C end:0x0016C1C8
+
+rel/rel_16c1c8.cpp:
+	.text       start:0x0016C1C8 end:0x0016C620
+
+auto/tu_16c620.cpp:
+	.text       start:0x0016C620 end:0x0016C880
 
 rel/equiv_16c880.cpp:
 	.text       start:0x0016C880 end:0x0016CD24
