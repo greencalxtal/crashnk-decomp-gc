@@ -1040,3 +1040,13 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_236f64.cpp` | `fn_1_236F64` | 216 | 59.8 | same size-class free-list push (+0x18 pool, +0x27C counters) and large-block callback branch; mwcc is 0xC longer |
 | `rel/rel_4dac.cpp` | `fn_1_4DAC` | 220 | 84.3 | same child release, global manager release and optional free; mwcc is 8 bytes shorter |
 | `rel/rel_effc.cpp` | `fn_1_EFFC` | 192 | 96.4 | same pending flush, queue pop, dispatch and listener notify; four bytes of call setup differ |
+| `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
+| `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
+| `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 92.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
+| `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 91.7 | same global object load and slot 0x5C call; register allocation differs |
+| `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 93.0 | same state test, early-out call and block arm; the block base is materialised differently |
+| `rel/rel_4cab0.cpp` | `fn_1_4CAB0` | 96 | 95.2 | same vtable call (slot 0x1C on arg0+0x14) and five-argument tail call; GC/2.7 reloads the vtable base |
+| `rel/rel_4cb10.cpp` | `fn_1_4CB10` | 120 | 67.5 | same block arm, static parameters, byte flag and word stores; GC/2.7 folds the bss base into the offsets where retail keeps it in a register |
+| `rel/rel_4cb88.cpp` | `fn_1_4CB88` | 36 | 93.3 | same two stores from the loader's timestamp; one register differs |
+| `rel/rel_6c754.cpp` | `fn_1_6C754` | 136 | 89.3 | same pair loop with clamp and five-argument vtable call (slot 0x14); GC/2.7 folds the pair base into the load offsets |
+| `rel/rel_23ad74.cpp` | `fn_1_23AD74` | 32 | 25.0 | same four stores (two zero words, the byte, then the inline-storage pointer); retail schedules the byte load before the zero stores |
