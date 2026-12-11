@@ -146,19 +146,19 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 282 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 255 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 275 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 248 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
-The latest host-dev build has 1640 function stubs in total. The `fn_1_8` count
-is the number of reached stubs (193 of them leaves); a new unit removes its own
+The latest host-dev build has 1632 function stubs in total. The `fn_1_8` count
+is the number of reached stubs (184 of them leaves); a new unit removes its own
 stubs but exposes its callees, so the count moves both ways: the N1-BOOT round
 of 2026-12-11 covered 37 units (4 matched, 33 equivalent), removing their 37
 stubs and exposing 31 callees, for a net 277 -> 271. The follow-up N1-BOOT
 round added 7 equivalent units (`fn_1_1AF214`, `fn_1_1DA8F8`, `fn_1_1AE9F8`,
 `fn_1_1D80B0`, `fn_1_1D8454`, `fn_1_1AF370`, `fn_1_1DA4C4`) and the port-layer
 replacements `OSGetTime`, `DVDGetDriveStatus` and `fn_800081C4`: `fn_1_8`
-286 -> 282, `fn_1_760` 259 -> 255, `fn_1_4030` 3 -> 0.
+286 -> 282, `fn_1_760` 259 -> 255, `fn_1_4030` 3 -> 0. The next N1-BOOT round added 13 units (5 matched, 8 equivalent: `fn_1_800DC`, `fn_1_2921D8`, `fn_1_3F488`, `fn_1_42F8C`, `fn_1_108620`/`fn_1_108680`, `fn_1_4ED10`, `fn_1_4EDD8`, `fn_1_138E14`, `fn_1_1B8D78`, `fn_1_97CE0`, `fn_1_13B864`, `fn_1_275BE4`, `fn_1_1CDEC8`): `fn_1_8` 282 -> 275, `fn_1_760` 255 -> 248, `fn_1_4030` stays 0.
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
 the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
