@@ -13812,7 +13812,10 @@ rel/rel_1d4aec.cpp:
 	.bss        start:0x00053060 end:0x000530EC
 
 auto/tu_1d634c.cpp:
-	.text       start:0x001D634C end:0x001D67A8
+	.text       start:0x001D634C end:0x001D6508
+
+rel/rel_1d6508.cpp:
+	.text       start:0x001D6508 end:0x001D67A8
 
 rel/rel_1d67a8.cpp:
 	.text       start:0x001D67A8 end:0x001D6858

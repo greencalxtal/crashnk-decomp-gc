@@ -1803,3 +1803,9 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
 | `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |
+
+### Hot REL units (2026-12-12, n1-rel)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_1d6508.cpp` | `fn_1_1D6508` | 672 | 76.0 | list rebuild and node walk: same calls (fn_1_1DA200 around every step, fn_8005C2D4 source, fn_800590E4 releases, fn_1_1D8044 index, fn_8005BE88 per entry), refcount protocol (+4 count, freed when count & 0x1FF == 0), list layout (+8 count, +0x10 array), the +0x60 source field and node offsets (+0x1C/+0x28 lists, +0x2C/+0x30/+0x34 range); register allocation and the merged branch bodies differ (audit clean) |
