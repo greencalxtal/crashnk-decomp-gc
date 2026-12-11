@@ -2176,7 +2176,7 @@ rel/twins/t_03bac8.cpp:
 rel/equiv_3baec.cpp:
 	.text       start:0x0003BAEC end:0x0003D2A0
 
-auto/tu_03d2a0.cpp:
+rel/equiv_3d2a0.cpp:
 	.text       start:0x0003D2A0 end:0x0003E16C
 
 rel/equiv_3e16c.cpp:
