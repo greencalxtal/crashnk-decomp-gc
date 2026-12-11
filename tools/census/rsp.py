@@ -35,6 +35,8 @@ class RSP:
             self.sock = socket.create_connection((host, port), timeout=timeout)
             self.sock.settimeout(timeout)
         self.buf = b""
+        from collections import deque
+        self.trace = deque(maxlen=40)   # last packets, for error reports
         self.last_stop = None
 
     # -- low level -----------------------------------------------------
@@ -55,11 +57,13 @@ class RSP:
                     data = self.buf[i + 1:j]
                     self.buf = self.buf[j + 3:]
                     self.sock.sendall(b"+")
+                    self.trace.append(b"< " + data[:40])
                     return data
             try:
                 chunk = self.sock.recv(65536)
             except socket.timeout:
-                raise TimeoutError("no reply from GDB stub (pending: %r)" % self.buf)
+                raise TimeoutError("no reply from GDB stub (pending: %r; last: %s)"
+                                   % (self.buf, b" | ".join(self.trace).decode("latin-1")))
             if not chunk:
                 raise RSPError("GDB stub closed the connection")
             self.buf += chunk
@@ -69,6 +73,7 @@ class RSP:
             payload = payload.encode()
         chk = sum(payload) & 0xFF
         self.sock.sendall(b"$" + payload + b"#" + ("%02x" % chk).encode())
+        self.trace.append(b"> " + payload[:40])
         if not wait:
             return None
         while True:
@@ -89,6 +94,7 @@ class RSP:
 
     def interrupt(self):
         self.sock.sendall(b"\x03")
+        self.trace.append(b"> ^C")
 
     def cont(self):
         self.cmd("c", wait=False)

@@ -57,6 +57,7 @@ class Census:
         self.args = args
         self.proc = proc
         self.out = open(out_path, "w")
+        self.out_lock = threading.Lock()
         self.t0 = time.time()
         self.samples = 0
         self.rounds = 0
@@ -66,7 +67,11 @@ class Census:
         self.logged = set()
         self.last_log = 0.0
         self.last_scan = 0.0
+        self.last_new = time.time()   # last time a new function was entered
         self.rel_base = None
+        self.vi_addr = None     # VI retrace counter (60 per second at full speed)
+        self.last_vi = 0.0
+        self.vi_hist = []
         self.link = space.dol_symbol(LINK)
         self.marker = space.dol_symbol(FRAME_MARKER)
 
@@ -76,9 +81,10 @@ class Census:
         if pc is not None:
             rec["pc"] = "0x%08x" % pc
         rec.update(extra)
-        self.out.write(json.dumps(rec) + "\n")
-        if kind != "sample":
-            self.out.flush()
+        with self.out_lock:
+            self.out.write(json.dumps(rec) + "\n")
+            if kind != "sample":
+                self.out.flush()
 
     def close(self):
         self.out.close()
@@ -87,14 +93,20 @@ class Census:
         now = time.time()
         if force or now - self.last_log >= 10:
             self.last_log = now
-            print("[%7.1fs] samples=%d (%.0f/s) entered=%d rounds=%d rel_base=%s"
+            speed = "-"
+            recent = [v for v in self.vi_hist if v[0] >= now - 10.5]
+            if len(recent) >= 2 and recent[-1][0] > recent[0][0]:
+                speed = "%.0f%%" % (100.0 * (recent[-1][1] - recent[0][1])
+                                    / (recent[-1][0] - recent[0][0]) / 59.94)
+            print("[%7.1fs] samples=%d (%.0f/s) entered=%d rounds=%d speed=%s rel_base=%s"
                   % (now - self.t0, self.samples,
                      self.samples / max(now - self.t0, 1e-9),
-                     len(self.entered), self.rounds,
+                     len(self.entered), self.rounds, speed,
                      "-" if self.rel_base is None else "%08x" % self.rel_base),
                   flush=True)
 
     def _log_new(self, addr):
+        self.last_new = time.time()
         if not self.args.play or addr in self.logged:
             return
         self.logged.add(addr)
@@ -125,8 +137,16 @@ class Census:
                 n += 1
         print("census: armed %d entry breakpoints" % n, flush=True)
 
-    def halt_pc(self, timeout=10):
-        """Make sure the CPU is halted and return its PC."""
+    def halt_pc(self, stopped, timeout=10):
+        """Return the PC of the halted CPU.  `stopped`: a stop packet has
+        just arrived; otherwise the running CPU is interrupted first.  The
+        stub can repeat stop packets, so a stop packet that is not answered
+        to the PC probe is taken as stale and the CPU interrupted."""
+        if stopped:
+            try:
+                return self.rsp._drain_pc(1.0)
+            except TimeoutError:
+                pass
         self.rsp.interrupt()
         return self.rsp._drain_pc(timeout)
 
@@ -143,6 +163,11 @@ class Census:
             self.set_rel_base(base, "Link")
 
     def set_rel_base(self, base, how):
+        try:
+            # VIWaitForRetrace: lwz r30, -0x7BDC(r13) is retraceCount.
+            self.vi_addr = self.rsp.reg(13) - 0x7BDC
+        except RSPError:
+            pass
         self.rel_base = base
         self.space.set_rel_base(base)
         self.emit("rel_base", base="0x%08x" % base, how=how)
@@ -216,7 +241,7 @@ class Census:
         while time.time() - start < self.args.round_timeout:
             if rsp.wait_stop(timeout=0.5) is None:
                 continue
-            pc = self.halt_pc()
+            pc = self.halt_pc(True)
             was_pending = pc in self.pending
             if was_pending:
                 self.on_entry(pc)
@@ -237,7 +262,7 @@ class Census:
                 hits.add(pc)
             rsp.cont()
         if not ok:
-            self.halt_pc()
+            self.halt_pc(False)
         for f in cand_set:
             self.bp_off(f)
         for m in (a, b):
@@ -265,12 +290,20 @@ class Census:
                 if self.proc is not None and self.proc.poll() is not None:
                     break
                 stopped = rsp.wait_stop(timeout=args.interval) is not None
-                pc = self.halt_pc()
+                pc = self.halt_pc(stopped)
                 if pc in self.pending:
                     self.on_entry(pc)
                 if not stopped:
                     self.on_sample(pc)
                 now = time.time()
+                if self.vi_addr and now - self.last_vi >= 1.0:
+                    self.last_vi = now
+                    try:
+                        n = self.rsp.u32(self.vi_addr)
+                        self.emit("vi", n=n)
+                        self.vi_hist.append((now, n))
+                    except RSPError:
+                        self.vi_addr = None
                 if (self.rel_base is None and (args.no_breakpoints or now - self.t0 > 60)
                         and now - self.last_scan > 15):
                     self.last_scan = now
@@ -285,6 +318,8 @@ class Census:
             pass
         except (RSPError, TimeoutError, OSError) as exc:
             if self.proc is None or self.proc.poll() is None:
+                import traceback
+                traceback.print_exc()
                 print("census: stopped: %s" % exc, flush=True)
         self._status(force=True)
 
@@ -327,17 +362,47 @@ def start_xvfb():
     raise SystemExit("census: could not start Xvfb")
 
 
+DEBUG_WIDGETS = ("code", "registers", "threads", "watch", "breakpoints", "memory",
+                 "network", "jit", "assembler")
+
+
+def hide_debugger_widgets(qt_ini):
+    """Set debugger/show*=false in Dolphin's Qt.ini, keeping other keys."""
+    lines = qt_ini.read_text().splitlines() if qt_ini.exists() else []
+    out, section = [], None
+    for line in lines:
+        if line.startswith("["):
+            section = line.strip()
+        elif section == "[debugger]" and line.startswith("show"):
+            continue
+        out.append(line)
+    keys = ["show%s=false" % w for w in DEBUG_WIDGETS]
+    if "[debugger]" in out:
+        i = out.index("[debugger]") + 1
+        out[i:i] = keys
+    else:
+        out += ["", "[debugger]"] + keys
+    qt_ini.parent.mkdir(parents=True, exist_ok=True)
+    qt_ini.write_text("\n".join(out) + "\n")
+
+
+
 def launch(args, user_dir, out_dir, socket_path):
     cmd = detect_dolphin(args.image, user_dir, out_dir) + [
         "-u", str(user_dir),
         "-e", str(args.image),
         "-v", args.backend,
         "-C", "Dolphin.Interface.SkipNKitWarning=True",
+        "-C", "Dolphin.Analytics.PermissionAsked=True",
         "-C", "Dolphin.General.GDBSocket=%s" % socket_path,
     ]
     if not args.no_breakpoints:
-        # Without it the JIT compiles no breakpoint checks.
+        # Without it the JIT compiles no breakpoint checks.  Debug mode also
+        # shows the code widget, which refreshes on every pause: that makes
+        # sampling crawl and soon deadlocks Dolphin, so hide it (this is the
+        # census' own user directory).
         cmd += ["-C", "Dolphin.Interface.DebugModeEnabled=True"]
+        hide_debugger_widgets(Path(user_dir) / "Config" / "Qt.ini")
     cmd += shlex.split(args.dolphin_args)
     env = dict(os.environ)
     if args.display:
@@ -347,33 +412,53 @@ def launch(args, user_dir, out_dir, socket_path):
                             stderr=subprocess.DEVNULL)
 
 
-def input_thread(args, stop):
-    """Scripted key presses through xdotool (auto mode)."""
+def game_windows(display):
+    out = subprocess.run(["xdotool", "search", "--name", "Crash Nitro Kart"],
+                         env=dict(os.environ, DISPLAY=display or ":0"),
+                         capture_output=True, text=True)
+    return out.stdout.split()
+
+
+def input_thread(args, stop, census):
+    """Scripted key presses through xdotool (auto mode).
+
+    Breakpoints slow the boot down by an amount that varies, so keys are not
+    timed: each one is pressed once no new function has been entered for
+    --key-quiet seconds (the game waits for input), and at least --key-delay
+    seconds after the previous one."""
     keys = shlex.split(args.keys)
     env = dict(os.environ, DISPLAY=args.display or ":0")
-    time.sleep(args.key_start)
+    if stop.wait(args.key_start):
+        return
     win = None
-    for _ in range(60):
-        if stop.is_set():
-            return
-        out = subprocess.run(["xdotool", "search", "--name", "Crash Nitro Kart"],
-                             env=env, capture_output=True, text=True)
-        ids = out.stdout.split()
+    for _ in range(120):
+        # Only a window that did not exist before this Dolphin started.
+        ids = [w for w in game_windows(args.display) if w not in args.old_windows]
         if ids:
-            win = ids[0]
+            win = ids[-1]
             break
-        time.sleep(1)
+        if stop.wait(1):
+            return
     if not win:
         print("census: game window not found, no scripted input", flush=True)
         return
-    subprocess.run(["xdotool", "windowfocus", win], env=env)
     for key in keys:
+        waited = 0.0
+        while (time.time() - census.last_new < args.key_quiet
+               and waited < args.key_max_wait):
+            if stop.wait(0.25):
+                return
+            waited += 0.25
+        subprocess.run(["xdotool", "windowfocus", win], env=env)
+        subprocess.run(["xdotool", "key", "--clearmodifiers", key], env=env)
+        census.emit("key", key=key)
+        print("[%7.1fs] key %s" % (time.time() - census.t0, key), flush=True)
         if stop.wait(args.key_delay):
             return
-        subprocess.run(["xdotool", "key", "--clearmodifiers", key], env=env)
     if args.hold:
         # Hold the accelerator for the rest of the run.
         subprocess.run(["xdotool", "keydown", args.hold], env=env)
+        census.emit("key", key="hold " + args.hold)
         stop.wait()
         subprocess.run(["xdotool", "keyup", args.hold], env=env)
 
@@ -404,15 +489,19 @@ def main():
                     help="seconds between PC samples")
     ap.add_argument("--no-breakpoints", action="store_true",
                     help="PC sampling only: no entry coverage, no frame windows")
-    ap.add_argument("--round-every", type=float, default=3.0,
+    ap.add_argument("--round-every", type=float, default=20.0,
                     help="seconds between frame windows (0 = none)")
     ap.add_argument("--rounds-after", type=float, default=0.0,
                     help="no frame windows before this many seconds")
-    ap.add_argument("--round-timeout", type=float, default=3.0)
+    ap.add_argument("--round-timeout", type=float, default=30.0)
     ap.add_argument("--keys", default=DEFAULT_KEYS,
                     help="xdotool key names pressed in order (--auto)")
     ap.add_argument("--key-start", type=float, default=10.0)
-    ap.add_argument("--key-delay", type=float, default=3.0)
+    ap.add_argument("--key-delay", type=float, default=2.0,
+                    help="minimum seconds between keys")
+    ap.add_argument("--key-quiet", type=float, default=2.0,
+                    help="press the next key once no new function ran for this long")
+    ap.add_argument("--key-max-wait", type=float, default=30.0)
     ap.add_argument("--hold", default="x",
                     help="key held down after the key sequence (--auto; '' = none)")
     args = ap.parse_args()
@@ -431,6 +520,7 @@ def main():
         args.display, xvfb = start_xvfb()
         print("census: Xvfb on %s" % args.display, flush=True)
 
+    args.old_windows = set(game_windows(args.display)) if args.auto else set()
     space = AddressSpace(args.repo)
     socket_path = out_dir / "gdb.sock"
     try:
@@ -449,7 +539,8 @@ def main():
                     breakpoints=not args.no_breakpoints,
                     round_every=args.round_every)
         if args.auto:
-            threading.Thread(target=input_thread, args=(args, stop), daemon=True).start()
+            threading.Thread(target=input_thread, args=(args, stop, census),
+                             daemon=True).start()
         census.run(args.duration)
         census.emit("end", samples=census.samples, entered=len(census.entered),
                     rounds=census.rounds)
