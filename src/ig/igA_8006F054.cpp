@@ -22,8 +22,8 @@ extern "C" void fn_8006F054(igResult* out, void* self, void* src, igU32 start, i
     igU32 end = start + size;
     igU32 firstPage = start >> 26;
     igU32 lastPage = end >> 26;
-    igU32 firstOff = (start >> 6) & 0x3FFF;
-    igU32 lastOff = (end >> 6) & 0x3FFF;
+    igU32 firstOff = (start >> 12) & 0x3FFF;
+    igU32 lastOff = (end >> 12) & 0x3FFF;
     for (igU32 p = firstPage; p <= lastPage; p++) {
         void* page = lbl_80233B7C[p & 0x3F];
         if (!page) {
@@ -48,8 +48,8 @@ extern "C" igU32 fn_8006F160(void* unused, igU32 start, igU32 size) {
     igU32 end = start + size;
     igU32 firstPage = start >> 26;
     igU32 lastPage = end >> 26;
-    igU32 firstOff = (start >> 6) & 0x3FFF;
-    igU32 lastOff = (end >> 6) & 0x3FFF;
+    igU32 firstOff = (start >> 12) & 0x3FFF;
+    igU32 lastOff = (end >> 12) & 0x3FFF;
     for (igU32 p = firstPage; p <= lastPage; p++) {
         void* page = lbl_80233B7C[p & 0x3F];
         if (!page)
@@ -78,9 +78,9 @@ extern "C" igU32 fn_8006F240(void* self, igU32 arg) {
     igU32 found = 0;
     igU32 base = minAddr;
     for (igU32 p = firstPage; p <= lastPage; p++) {
-        igU32 off = (p == firstPage) ? ((minAddr >> 6) & 0x3FFF) : 0;
+        igU32 off = (p == firstPage) ? ((minAddr >> 12) & 0x3FFF) : 0;
         igU32 pageBase = p << 26;
-        igU32 lim = (p == lastPage) ? ((maxAddr >> 6) & 0x3FFF) : 0x4000;
+        igU32 lim = (p == lastPage) ? ((maxAddr >> 12) & 0x3FFF) : 0x4000;
         void* page = lbl_80233B7C[p & 0x3F];
         if (!page)
             continue;
