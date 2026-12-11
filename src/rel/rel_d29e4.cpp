@@ -46,6 +46,7 @@ struct Self {
     f32 z;         // 0x18
     u8 pad1C[0x60 - 0x1C];
     f32 a60;       // 0x60
+    u8 pad64[0x70 - 0x64];
     f32 a70;       // 0x70
     f32 a74;       // 0x74
     f32 a78;       // 0x78
