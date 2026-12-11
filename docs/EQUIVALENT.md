@@ -1187,3 +1187,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_2513c.cpp` | `fn_1_25334` | 272 | 80.8 | state change reset: same predicate, four vtable calls and slot clears; loop shape differs |
 | `rel/rel_2513c.cpp` | `fn_1_25444` | 188 | 88.7 | accumulate into slot 0x3C from the global table sum; same clamp, different register use |
 | `rel/rel_2513c.cpp` | `fn_1_25500` | 156 | 57.7 | active-state predicate from two global objects; same tests, branch layout differs |
+| `ig/igA_8003C9AC.cpp` | `fn_8003C9AC` | 84 | 100.0 | OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |

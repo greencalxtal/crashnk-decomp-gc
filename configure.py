@@ -514,6 +514,8 @@ config.libs = [
         "mw_version": "GC/2.7",
         "cflags": cflags_engine,
         "objects": [
+            Equivalent("ig/igA_8003C9AC.cpp"),
+            Equivalent("ig/igA_8003CA1C.cpp"),
             Object(Matching, "ig/igArenaMemoryPool_b.cpp"),
             Object(Matching, "ig/igArenaMemoryPool_c.cpp"),
             Object(Matching, "ig/igArenaMemoryPool.cpp"),
