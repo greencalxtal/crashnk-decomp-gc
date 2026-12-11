@@ -7,12 +7,12 @@ extern "C" {
 extern void fn_80059048();
 }
 
-extern "C" void fn_8004E358();
-extern "C" igS32 fn_8004E494();
+extern "C" void* fn_8004E358(void* base);
+extern "C" igS32 fn_8004E494(void* entry);
 extern "C" void fn_800591E4(void* self);
 extern "C" void fn_800592AC(void* self);
 extern "C" void fn_800593F0(void* self);
-extern "C" void fn_8005A608(void* self, igS32 a, igS32 b, igContext* ctx, igS32 value);
+extern "C" void* fn_8005A608(void* self);
 extern "C" void fn_80046340(void* list, void* object);
 
 // Bookkeeping record returned by vtable slot 0x4C.
@@ -28,9 +28,8 @@ extern "C" void fn_80058A78(void* self, void* settings) {
     *(igU32*)((char*)self + 4) = 0;
     *(igU32*)((char*)self + 4) = (*(igU32*)((char*)self + 4) & ~0x7FFFFF) | 1;
     *(igU8*)((char*)self + 5) &= ~0x80;
-    fn_8005A608(self, 1, 0, lbl_802329D0, value);
-    fn_8004E358();
-    *(igU8*)((char*)self + 4) = (igU8)fn_8004E494();   // the top byte only
+    // base of the allocation -> its pool entry -> the entry's id (a byte)
+    *(igU8*)((char*)self + 4) = (igU8)fn_8004E494(fn_8004E358(fn_8005A608(self)));
     fn_800591E4(self);
     fn_800592AC(self);
     fn_800593F0(self);
