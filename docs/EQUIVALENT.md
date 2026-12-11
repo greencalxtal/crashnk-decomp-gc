@@ -1150,3 +1150,26 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_2374e8.cpp` | `fn_1_237544` | 176 | 50.0 | same vtable store, +0x10 release, guarded slot 8 call, base store and free; register allocation differs |
 | `rel/rel_37e24.cpp` | `fn_1_37F04` | 108 | 29.6 | same 0.001-scaled int conversion and fn_1_231134 call; mwcc materialises the two address bases in registers where retail folds the offsets into the loads |
 | `rel/rel_5cc.cpp` | `fn_1_5E8` | 376 | 16.0 | same front-end teardown, scene-manager release, three embedded vtable resets and conditional free; mwcc allocates the object and mode to the other registers and is 16 bytes longer |
+| `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
+| `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
+| `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 92.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
+| `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 91.7 | same global object load and slot 0x5C call; register allocation differs |
+| `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 93.0 | same state test, early-out call and block arm; the block base is materialised differently |
+| `rel/rel_4cab0.cpp` | `fn_1_4CAB0` | 96 | 95.2 | same vtable call (slot 0x1C on arg0+0x14) and five-argument tail call; GC/2.7 reloads the vtable base |
+| `rel/rel_4cb10.cpp` | `fn_1_4CB10` | 120 | 67.5 | same block arm, static parameters, byte flag and word stores; GC/2.7 folds the bss base into the offsets where retail keeps it in a register |
+| `rel/rel_4cb88.cpp` | `fn_1_4CB88` | 36 | 93.3 | same two stores from the loader's timestamp; one register differs |
+| `rel/rel_6c754.cpp` | `fn_1_6C754` | 136 | 89.3 | same pair loop with clamp and five-argument vtable call (slot 0x14); GC/2.7 folds the pair base into the load offsets |
+| `rel/rel_23ad74.cpp` | `fn_1_23AD74` | 32 | 25.0 | same four stores (two zero words, the byte, then the inline-storage pointer); retail schedules the byte load before the zero stores |
+| `rel/rel_f31c.cpp` | `fn_1_F31C` | 168 | 94.4 | same resource-id compare, rebind and changed-flag test; register choice and one load schedule differ |
+| `rel/rel_f408.cpp` | `fn_1_F408` | 236 | 72.7 | same two manager allocations (0xE0/0xD20), helper creations, cross-links, global register and +0x960 flag; GC/2.7 colours the manager, handles and id differently and is 8 bytes shorter |
+| `rel/rel_5028.cpp` | `fn_1_5028` | 80 | 95.0 | same pending-byte test, list release and two clears; one word differs in the address materialisation |
+| `rel/rel_13b304.cpp` | `fn_1_13B304` | 132 | 99.7 | same element loop calling the +4 object's +0xC release and the conditional free; one word of loop addressing differs |
+| `ig/igA_800B4188.cpp` | `fn_800B4188` | 252 | n/m | paired-single weighted skinning accumulation; scalar C with the same per-vertex sums and the same stored xyz |
+| `ig/igA_800B4188.cpp` | `fn_800B4284` | 140 | n/m | paired-single 4x4 transform of a vertex list; scalar C |
+| `ig/igA_800B4188.cpp` | `fn_800B4310` | 88 | n/m | paired-single 3x4 transform of one vertex; scalar C |
+| `ig/igA_800B4188.cpp` | `fn_800B4368` | 140 | n/m | per-element wrapper around `fn_800B4310` |
+| `ig/igA_800B4188.cpp` | `fn_800B43F4` | 236 | n/m | three-element wrapper around `fn_800B4310` |
+| `ig/igA_800B4188.cpp` | `fn_800B44E0` | 236 | n/m | GX attribute-stream setup, one call per attribute kind in the flags word |
+| `ig/igA_800B4188.cpp` | `fn_800B45CC` | 80 | n/m | latches the pending value into the published slot |
+| `ig/igA_800B2D50.cpp` | `fn_800B2D50` | 220 | n/m | graphics object teardown: releases two matrix lists and eight cached objects, frees the cache block, base destructors |
+| `ig/igA_800B4F88.cpp` | `fn_800B4F88` | 8 | n/m | member accessor, returns self + 0x1C |

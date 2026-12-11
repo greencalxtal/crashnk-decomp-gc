@@ -65,3 +65,12 @@ extern "C" void fn_8009CACC() {
     e6->f26 = 0;
     fn_80056738(object, &table->fD8, &table->fF4, &table->f110, index);
 }
+
+// 0x8009CBFC: forwards the second argument with the byte at +0xC.
+extern "C" {
+void fn_800E4088(void* a, unsigned char b);
+}
+
+extern "C" void fn_8009CBFC(void* self, void* arg) {
+    fn_800E4088(arg, *(unsigned char*)((char*)self + 0xC));
+}

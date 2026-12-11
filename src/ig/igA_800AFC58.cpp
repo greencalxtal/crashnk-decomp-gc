@@ -4,6 +4,7 @@
 // Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
+#include "ig/ig_twins.h"
 
 typedef igF32 f32;
 typedef igU8 u8;
@@ -84,3 +85,8 @@ extern "C" void fn_800AFE50() {
     lbl_80239C08 = (void*)fn_800AFC58;
     lbl_80239C0C = (void*)fn_800AFD08;
 }
+
+// 0x800AFE74: instance creation and immediate delete.
+extern "C" char lbl_80208244[];
+
+IG_CREATE1(fn_800AFE74, 0x8, lbl_80208244)

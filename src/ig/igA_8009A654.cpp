@@ -54,3 +54,8 @@ extern "C" void fn_8009A654() {
     fn_80066930(e2, -1);
     fn_80056738(object, &table->f54, &table->f64, &table->f74, index);
 }
+
+// 0x8009A770: copies the word at +0x10 into the halfword at +0xA.
+extern "C" void fn_8009A770(void* self) {
+    *(unsigned short*)((char*)self + 0xA) = *(int*)((char*)self + 0x10);
+}
