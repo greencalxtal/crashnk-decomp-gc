@@ -339,6 +339,17 @@ float __cvt_sll_flt(long long v)
     return (float)v;
 }
 
+/* Engine block allocator (DOL 0x8004E088, 0x24 bytes). Its retail code is
+ * `add r3, r4, r3; b fn_80073644` (the MSL malloc): the size plus the
+ * alignment argument, which the callers pass as 0. The pool argument is not
+ * read here (the pool is used by the callers for bookkeeping). The MSL heap is
+ * the host libc in the port (msl_heap.cpp), so this is the same call. */
+void *fn_8004E088(unsigned long size, long align, void *pool)
+{
+    (void)pool;
+    return malloc((size_t)(size + align));
+}
+
 /* Dolphin OS thread resume (OSThread.c, DOL 0x80181FF0). The port runs the
  * game on one host thread, so retail's run-queue and priority work has no
  * meaning; keep the suspend-count bookkeeping and its clamp at zero
