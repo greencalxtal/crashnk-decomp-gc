@@ -6281,7 +6281,7 @@ rel/rel_e124c.cpp:
 rel/twins/t_0e12b0.cpp:
 	.text       start:0x000E12B0 end:0x000E1328
 
-auto/tu_0e1328.cpp:
+rel/rel_e1328.cpp:
 	.text       start:0x000E1328 end:0x000E14FC
 
 rel/twins/t_0e14fc.cpp:
