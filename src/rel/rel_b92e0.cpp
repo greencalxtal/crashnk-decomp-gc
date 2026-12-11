@@ -13,7 +13,9 @@
 // (1,0,0) axis by cos/sin of pi/2 through fn_1_5AF9C, allocate a 0x38-byte
 // object through the lbl_1_bss_730 allocator and fill it with vtable
 // lbl_1_data_11118, position, basis, the +0x40 object and the +0x44 flag.
-// fn_1_B9B3C copies the basis row and the negated +0x0 lane out.
+// fn_1_B9B3C copies the basis row and the negated +0x0 lane out. The
+// rotation passed to fn_1_5AF9C is one aggregate: the cos scalar at +0x0 and
+// the sin-scaled (1,0,0) axis at +0x10.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail (build/GCNE7D/main_rel/asm/auto/tu_0b92e0.s).
@@ -110,6 +112,12 @@ struct Sub2b {
     u8 pad0[8];
     s32 unk8;      // 0x08
     s32 unkC;      // 0x0C
+};
+
+struct Rotation {
+    f32 scalar;    // 0x00
+    f32 pad4[3];
+    f32 vector[4]; // 0x10
 };
 
 struct World {
@@ -217,7 +225,7 @@ void* fn_1_9C624(void* a, void* b, void* c);
 u8 fn_1_C15BC(void* p, s32 a);
 void fn_1_230F80(void* mgr, void* obj);
 void fn_80006E00(void* p);
-void fn_1_5AF9C(f32* out, f32* vector, f32* other);
+void fn_1_5AF9C(f32* out, f32* vector, Rotation* rotation);
 f64 cos(f64 x);
 f64 sin(f64 x);
 void* fn_1_136A10(void* a, s32 b);
@@ -355,15 +363,17 @@ s32 fn_1_B98C0(Obj* self, void* a2) {
     m[5] = in->f54;
     m[6] = in->f58;
     m[7] = in->f5C;
-    f32 axis[4] = {0, 0, 0, 0};
-    f32 q[4] = {1.0f, 0.0f, 0.0f, 0.0f};
-    axis[0] = (f32)cos(lbl_1_rodata_15228);
+    Rotation rot;
+    rot.scalar = (f32)cos(lbl_1_rodata_15228);
+    rot.vector[0] = 1.0f;
+    rot.vector[1] = 0.0f;
+    rot.vector[2] = 0.0f;
     f32 s = (f32)sin(lbl_1_rodata_15228);
-    q[0] *= s;
-    q[1] *= s;
-    q[2] *= s;
+    rot.vector[0] *= s;
+    rot.vector[1] *= s;
+    rot.vector[2] *= s;
     f32 out[8];
-    fn_1_5AF9C(out, m, axis);
+    fn_1_5AF9C(out, m, &rot);
     u8 b44 = self->b44;
     Obj* p40 = self->p40;
     f32 v[4];
@@ -422,15 +432,17 @@ void fn_1_B9BE8(Obj* self, ArgObj* arg) {
     m[5] = in->f54;
     m[6] = in->f58;
     m[7] = in->f5C;
-    f32 axis[4] = {0, 0, 0, 0};
-    f32 q[4] = {1.0f, 0.0f, 0.0f, 0.0f};
-    axis[0] = (f32)cos(lbl_1_rodata_15228);
+    Rotation rot;
+    rot.scalar = (f32)cos(lbl_1_rodata_15228);
+    rot.vector[0] = 1.0f;
+    rot.vector[1] = 0.0f;
+    rot.vector[2] = 0.0f;
     f32 s = (f32)sin(lbl_1_rodata_15228);
-    q[0] *= s;
-    q[1] *= s;
-    q[2] *= s;
+    rot.vector[0] *= s;
+    rot.vector[1] *= s;
+    rot.vector[2] *= s;
     f32 out[8];
-    fn_1_5AF9C(out, m, axis);
+    fn_1_5AF9C(out, m, &rot);
     u8 b44 = self->b44;
     Obj* p40 = self->p40;
     f32 v[4];
