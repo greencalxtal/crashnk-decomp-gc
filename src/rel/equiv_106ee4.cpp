@@ -2,8 +2,8 @@
 // Equivalent twin copies: fn_1_106EE4 @0X106EE4
 //@ group: fn_1_106E88
 //@ reference: fn_1_106E88
-// 92 B, 3 copies. Twelve-slot pointer sweep: for i in 0..11 load word i of the
-// object and call the release helper on it when it is not null.
+// 92 B, 3 copies. Twelve-slot pointer sweep: for i in 0..11 load word i + 1 of the
+// object (offset +4) and call the release helper on it when it is not null.
 #include "rel/twins.h"
 
 extern "C" {
@@ -12,7 +12,7 @@ extern void fn_1_108620(void* p);
 
 extern "C" void fn_1_106EE4(void* self) {
     for (int i = 0; i < 12; i++) {
-        void* p = ((void**)self)[i];
+        void* p = ((void**)self)[i + 1];
         if (p != 0) {
             fn_1_108620(p);
         }
