@@ -4124,7 +4124,16 @@ rel/twins/t_086c14.cpp:
 	.text       start:0x00086C14 end:0x00086C20
 
 auto/tu_086c20.cpp:
-	.text       start:0x00086C20 end:0x00087710
+	.text       start:0x00086C20 end:0x00086FA0
+
+rel/equiv_086fa0.cpp:
+	.text       start:0x00086FA0 end:0x00087028
+
+rel/equiv_087028.cpp:
+	.text       start:0x00087028 end:0x000870B0
+
+auto/tu_0870b0.cpp:
+	.text       start:0x000870B0 end:0x00087710
 
 rel/rel_87710.cpp:
 	.text       start:0x00087710 end:0x00087758
