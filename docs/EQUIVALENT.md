@@ -1150,3 +1150,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_2374e8.cpp` | `fn_1_237544` | 176 | 50.0 | same vtable store, +0x10 release, guarded slot 8 call, base store and free; register allocation differs |
 | `rel/rel_37e24.cpp` | `fn_1_37F04` | 108 | 29.6 | same 0.001-scaled int conversion and fn_1_231134 call; mwcc materialises the two address bases in registers where retail folds the offsets into the loads |
 | `rel/rel_5cc.cpp` | `fn_1_5E8` | 376 | 16.0 | same front-end teardown, scene-manager release, three embedded vtable resets and conditional free; mwcc allocates the object and mode to the other registers and is 16 bytes longer |
+| `rel/rel_3b64c.cpp` | `fn_1_3B64C` | 124 | 62.4 | five destructor-chain registrations; retail holds the data-table base in r31 across the calls, GC/2.7 rematerialises `lis`/`addi` at each use (known base-hoist class) |
+| `rel/rel_417cc.cpp` | `fn_1_417CC` | 236 | 94.2 | twelve registrations at a 0x10 stride; same r31 base hoist, everything else identical |
+| `rel/rel_1061b0.cpp` | `fn_1_1061B0` | 76 | 65.7 | retail folds the shared rodata float into `lfs @l(r5)`, GC/2.7 materialises its address with an extra `addi` (0x50 vs 0x4C); using a literal would add a `.rodata` object this carve does not own |
+| `rel/rel_1d024c.cpp` | `fn_1_1D024C` | 108 | 87.7 | four registrations; same r31 base hoist |
+| `rel/rel_1d2b78.cpp` | `fn_1_1D2B78` | 108 | 87.7 | four registrations at a 0xC stride; same r31 base hoist |
