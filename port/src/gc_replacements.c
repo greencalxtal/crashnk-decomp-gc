@@ -318,6 +318,27 @@ unsigned long __cvt_fp2unsigned(float v)
     return (unsigned long)v;
 }
 
+/* Dolphin VI wait for vertical retrace (vi.c). The port has no video
+ * hardware to pace against; a no-op keeps the boot code's loop counters
+ * correct without the 60 Hz stall. */
+void VIWaitForRetrace(void)
+{
+}
+
+/* MSL fdlibm log (src/runtime/MSL_C/Math/e_log.c); the host libm replaces it. */
+double __ieee754_log(double x)
+{
+    return log(x);
+}
+
+/* CodeWarrior signed-long-long to float helper (runtime.s 0x800075F0 area).
+ * The only linked caller declares f32 __cvt_sll_flt(s64), so a host cast is
+ * the same round-to-nearest conversion. */
+float __cvt_sll_flt(long long v)
+{
+    return (float)v;
+}
+
 /* Dolphin OS thread resume (OSThread.c, DOL 0x80181FF0). The port runs the
  * game on one host thread, so retail's run-queue and priority work has no
  * meaning; keep the suspend-count bookkeeping and its clamp at zero

@@ -15,7 +15,11 @@ extern "C" void* fn_8009DA98() {
     igObject* object = (igObject*)igObject::operator new(0xC, (igMemoryPool*)0);
     if (object == 0)
         return 0;
+#ifdef PORT
+    ::new (object) igObject();
+#else
     object->igObject::igObject();
+#endif
     *(void**)object = &lbl_801FEB80;
     *(void**)object = &lbl_80204AD0;
     *(void**)((char*)object + 8) = 0;
