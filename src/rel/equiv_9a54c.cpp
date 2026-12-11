@@ -82,11 +82,11 @@ extern "C" void fn_1_9A54C(void* self_) {
     for (s32 i = 0; i < count; i++) {
         u8* a = arr[i];
         u8* abase = (u8*)PTR(PTR(PTR(a, 0x78), 0x2C), 0);
-        u8* avec = abase + 0x94;
+        u8* avec = (u8*)PTR(abase, 0x94);
         for (s32 j = i + 1; j < count; j++) {
             u8* b = arr[j];
             u8* bbase = (u8*)PTR(PTR(PTR(b, 0x78), 0x2C), 0);
-            u8* bvec = bbase + 0x94;
+            u8* bvec = (u8*)PTR(bbase, 0x94);
             u8* prm = self + 0x28;
             if ((U32(a, 0x38) & 2) == 0) {
                 prm += 0x10;
