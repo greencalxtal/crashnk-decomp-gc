@@ -23,10 +23,13 @@ void fn_80098E30();
 
 class Sub : public igObject {
 public:
+    void* f08;    // 0x08
     igObject* f0C; // 0x0C
     igU8 _10[0x20];
     igObject* f30; // 0x30
+    igU8 _34[4];
     igObject* f38; // 0x38
+    igU8 _3C[4];
     igObject* f40; // 0x40
     igU8 _44[0x04];
     igU8 f48[0x20]; // 0x48: container
