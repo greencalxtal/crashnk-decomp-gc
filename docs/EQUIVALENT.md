@@ -1077,3 +1077,4 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800B33D4.cpp` | `fn_800B33D4` | 296 | 83.55 | id-pool allocate: same entries growth, 4-id free-list refill and `fn_800DF1D8` pop; register allocation differs |
 | `ig/igA_800B33D4.cpp` | `fn_800B34FC` | 444 | 89.18 | id-pool free: same membership scan, per-element vtable 0xE4 call with the ref releases, entry release and free-list push; register allocation differs |
 | `ig/igA_800B0158.cpp` | `fn_800B0158` | 1388 | 76.04 | callback-table growth: same manager check, per-table resize and 8 single-slot plus 3 squared-range callback fills; register allocation and loop rotation differ |
+| `ig/igA_800B3740.cpp` | `fn_800B3740` | 488 | 79.48 | pool-entry walk: same membership test, 0x1C-byte element copy, vtable 0xE0 call, +0x30 check, flag store, `fn_800B461C` submission and accumulator update; register allocation differs |
