@@ -1766,3 +1766,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/equiv_530b8.cpp` | `fn_1_530B8` | 1008 | 78.1 | menu screen constructor: same fn_1_169C94 base init (vec + two rodata floats), fn_1_AE7C0 on +0x30, two vtable bases at +4/+0x30, the full field initialiser block (floats at +0x5C..+0x6C/+0xB8/+0xC4/+0x168, -1 at +0xB4, zeroed pointers through +0x16D), the scene-object vtable call at +0xC0, child creation (fn_1_8AEF4, fn_1_9FF2C, fn_1_AE9D4, fn_1_C07A0), the +0x369 branch with the 0x200-bit pool (VFN 0x40, memset) and the two memset calls; mwcc orders the store sequence differently |
 | `rel/equiv_530b8.cpp` | `fn_1_534A8` | 120 | 89.3 | non-deleting destructor: same vtable restores, fn_1_AE80C(+0x30, 0), fn_1_169CFC and the a1 > 0 fn_80006E00; register choice differs |
 | `rel/equiv_530b8.cpp` | `fn_1_53520` | 596 | 72.8 | deleting destructor: same vtable restores, fn_1_2D79C list walk over lbl_1_bss_967C (fn_1_2B4A0 cursor, key/tag/guard tests, self clear at +0x40), the lbl_1_bss_950+0x369 vtable 0x2C releases, fn_1_9FF98/fn_1_8AF68/fn_1_AE9F4/fn_1_C07C8 cleanup and fn_80006E00; mwcc restructures the nested walk |
+
+### Hot front-end units (2026-12-11, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_53774.cpp` | `fn_1_53774` | 768 | n/a | nearest-entity count: same list iterator calls, key/tag/guard tests and squared-radius compare; mwcc spills the vector temporaries to the stack in retail, ours keeps them in registers |
+| `rel/equiv_53774.cpp` | `fn_1_53AAC` | 364 | n/a | position setter: same fn_1_8B334/fn_1_307C4/fn_1_564B4/fn_1_573D4/fn_1_57B2C/fn_1_D8A7C/fn_1_56EDC/fn_1_570C8 calls and field offsets; retail stores the three floats through a stack temporary as words, ours stores them directly |
+| `rel/equiv_53774.cpp` | `fn_1_53C40` | 324 | n/a | descriptor copy + gauge clamp: same +0x5C..+0x77 stores, +0x160/+0x164/+0x3E0/+0x42C/+0x4C8 tests and rodata constants; retail unrolls the 8-byte copy, ours is a loop |
+| `rel/equiv_53774.cpp` | `fn_1_53D84` | 1336 | n/a | per-frame HUD update: same calls, field offsets, max0 decay chain, countdown and gauge blend; mwcc schedules the float update chain and the timer branches differently |
