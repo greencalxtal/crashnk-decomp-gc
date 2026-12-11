@@ -6309,7 +6309,10 @@ rel/rel_cd800.cpp:
 	.text       start:0x000CD800 end:0x000CD874
 
 auto/tu_cd874.cpp:
-	.text       start:0x000CD874 end:0x000CEFB4
+	.text       start:0x000CD874 end:0x000CEE98
+
+rel/rel_cee98.cpp:
+	.text       start:0x000CEE98 end:0x000CEFB4
 
 rel/rel_cefb4.cpp:
 	.text       start:0x000CEFB4 end:0x000CF114
