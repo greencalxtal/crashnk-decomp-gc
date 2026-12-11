@@ -13,7 +13,8 @@ REL addresses are `.text` offsets (`fn_1_<offset>`); `main.rel` loaded at
 ## Method
 
 Dolphin 2609b (flatpak) runs the NKit image on a private Xvfb display, Null
-video backend, with its own user directory (the user's Dolphin settings,
+video backend (the `play` run: OGL on the user's screen), with its own user
+directory (the user's Dolphin settings,
 memory cards and save states are not touched).  The tool drives Dolphin's
 PowerPC GDB stub over a Unix socket:
 
@@ -40,23 +41,28 @@ PowerPC GDB stub over a Unix socket:
 
 ## Scenario
 
-Two automated runs, merged (`report.py final demo --into merged`):
+Two automated runs and one played by hand, merged
+(`report.py final demo play --into merged`):
 
 | run | what it covers | length | entered |
 |---|---|---|---|
 | `final` | boot, logos, title, intro, "save options" (saves to a fresh card in the run's own directory), main menu, Single Player -> Quick Race -> Easy -> Inferno Island -> Crash, then 18 minutes of the race (the kart bumps along walls; a screenshot-checked test run was still on lap 1 after 5 minutes, with one item crate picked up) | 1,200 s | 12,499 functions |
 | `demo` | no input: boot, title, the attract-mode DEMO race (another track, every kart AI-driven, ~60 s) and back to the title | 360 s | 11,771 functions |
+| `play` | `--play`, OGL backend, a human with a pad: boot to the menus, one race played to the end, the results screen (first reached ~390 s in), then back to the menus | 570 s | 12,946 functions |
 
-Together: 12,829 functions entered, 62.0 % of the code bytes.  Hot comes
-from the 33 frame windows of the `final` race only.
+Together: 13,459 functions entered, 66.0 % of the code bytes.  Hot comes
+from the 33 frame windows of the `final` race only (a `--play` run takes no
+frame windows); the `play` run adds coverage: 630 functions (198 KB) that
+neither automated run entered, mostly HUD (41 KB), weapons and items
+(37 KB), post-race screens (35 KB) and game-mode dispatch (17 KB).
 
 ## Totals
 
 | module | KB | hot KB (fns) | cold KB (fns) | never KB (fns) | run |
 |---|---|---|---|---|---|
-| **all** | 4943.6 | 330.9 (1000) | 2733.6 (11829) | 1879.1 (9220) | 62.0% |
-| main.dol | 1923.2 | 141.4 (512) | 1081.9 (5501) | 699.9 (4040) | 63.6% |
-| main.rel | 3020.4 | 189.5 (488) | 1651.8 (6328) | 1179.1 (5180) | 61.0% |
+| **all** | 4943.6 | 330.9 (1000) | 2931.6 (12459) | 1681.1 (8590) | 66.0% |
+| main.dol | 1923.2 | 141.4 (512) | 1092.5 (5545) | 689.3 (3996) | 64.2% |
+| main.rel | 3020.4 | 189.5 (488) | 1839.1 (6914) | 991.8 (4594) | 67.2% |
 
 ## By subsystem
 
@@ -66,40 +72,40 @@ their top folder; `(no unit)` is DOL code not split into units yet.
 
 | subsystem | KB | hot KB (fns) | cold KB (fns) | never KB (fns) | run |
 |---|---|---|---|---|---|
-| dol: (no unit) | 1292.0 | 119.1 (361) | 648.5 (2222) | 524.4 (1869) | 59.4% |
+| dol: (no unit) | 1292.0 | 119.1 (361) | 658.3 (2258) | 514.7 (1833) | 60.2% |
 | dol: ig | 319.5 | 4.4 (36) | 227.0 (1137) | 88.1 (647) | 72.4% |
-| dol: main | 202.4 | 0.9 (43) | 144.5 (1965) | 57.0 (1385) | 71.8% |
-| dol: runtime | 37.4 | 4.5 (25) | 23.3 (53) | 9.5 (31) | 74.6% |
-| dol: sdk | 72.0 | 12.5 (47) | 38.5 (124) | 20.9 (108) | 70.9% |
-| rel: Boot, shell, track loading, ghosts | 82.8 | 7.1 (15) | 57.2 (228) | 18.5 (139) | 77.7% |
-| rel: Camera | 48.4 | 0.8 (9) | 45.4 (152) | 2.2 (11) | 95.5% |
+| dol: main | 202.4 | 0.9 (43) | 144.6 (1970) | 56.8 (1380) | 71.9% |
+| dol: runtime | 37.4 | 4.5 (25) | 24.1 (55) | 8.8 (29) | 76.5% |
+| dol: sdk | 72.0 | 12.5 (47) | 38.5 (125) | 20.9 (107) | 70.9% |
+| rel: Boot, shell, track loading, ghosts | 82.8 | 7.1 (15) | 57.5 (231) | 18.2 (136) | 78.0% |
+| rel: Camera | 48.4 | 0.8 (9) | 46.5 (155) | 1.1 (8) | 97.7% |
 | rel: Input and controls | 28.4 | 9.5 (45) | 13.5 (91) | 5.3 (71) | 81.1% |
-| rel: Unidentified (027E34) | 65.5 | 4.2 (14) | 44.1 (133) | 17.2 (78) | 73.8% |
-| rel: Front end: menu logic, saves, network setup | 127.6 | 13.2 (51) | 71.5 (276) | 42.9 (208) | 66.4% |
+| rel: Unidentified (027E34) | 65.5 | 4.2 (14) | 55.2 (164) | 6.1 (47) | 90.7% |
+| rel: Front end: menu logic, saves, network setup | 127.6 | 13.2 (51) | 78.6 (299) | 35.8 (185) | 71.9% |
 | rel: Unidentified race code | 57.7 | 28.6 (35) | 23.4 (52) | 5.6 (32) | 90.3% |
-| rel: AI tables and unidentified | 23.7 | 1.2 (16) | 14.0 (41) | 8.6 (43) | 63.7% |
-| rel: Actor classes | 36.1 | 3.3 (2) | 28.5 (81) | 4.3 (23) | 88.0% |
-| rel: AI difficulty | 29.8 | 0.9 (1) | 23.5 (121) | 5.4 (26) | 81.9% |
-| rel: Game progression and unlocks | 55.2 | 4.2 (20) | 32.8 (170) | 18.2 (120) | 67.0% |
-| rel: Kart physics | 89.6 | 6.3 (9) | 60.1 (129) | 23.1 (88) | 74.2% |
+| rel: AI tables and unidentified | 23.7 | 1.2 (16) | 14.1 (42) | 8.5 (42) | 64.1% |
+| rel: Actor classes | 36.1 | 3.3 (2) | 29.8 (84) | 3.0 (20) | 91.6% |
+| rel: AI difficulty | 29.8 | 0.9 (1) | 25.9 (126) | 2.9 (21) | 90.1% |
+| rel: Game progression and unlocks | 55.2 | 4.2 (20) | 34.0 (172) | 17.0 (118) | 69.2% |
+| rel: Kart physics | 89.6 | 6.3 (9) | 70.8 (160) | 12.5 (57) | 86.1% |
 | rel: Obstacles, hazards, track events, animation | 45.0 | 1.6 (5) | 9.6 (71) | 33.8 (224) | 24.9% |
-| rel: Game modes and scene dispatch | 50.1 | 3.4 (5) | 7.9 (47) | 38.9 (92) | 22.5% |
-| rel: Weapons, items, power-ups | 170.1 | 20.8 (21) | 44.0 (197) | 105.3 (535) | 38.1% |
-| rel: HUD | 122.7 | 11.9 (22) | 49.3 (140) | 61.6 (248) | 49.8% |
-| rel: Game audio | 28.8 | 2.8 (8) | 20.2 (74) | 5.8 (26) | 80.0% |
-| rel: HUD: speedometer, minimap, loading | 49.0 | 5.2 (3) | 25.2 (53) | 18.7 (67) | 61.8% |
-| rel: Post-race screens and leaderboards | 126.6 | 0.0 (0) | 17.6 (24) | 109.1 (217) | 13.9% |
+| rel: Game modes and scene dispatch | 50.1 | 3.4 (5) | 24.6 (94) | 22.1 (45) | 55.9% |
+| rel: Weapons, items, power-ups | 170.1 | 20.8 (21) | 80.7 (361) | 68.6 (371) | 59.7% |
+| rel: HUD | 122.7 | 11.9 (22) | 89.8 (272) | 21.0 (116) | 82.9% |
+| rel: Game audio | 28.8 | 2.8 (8) | 22.4 (82) | 3.6 (18) | 87.6% |
+| rel: HUD: speedometer, minimap, loading | 49.0 | 5.2 (3) | 31.5 (72) | 12.4 (48) | 74.7% |
+| rel: Post-race screens and leaderboards | 126.6 | 0.0 (0) | 52.8 (84) | 73.9 (157) | 41.7% |
 | rel: REL runtime and GBA link | 3.9 | 0.0 (0) | 2.8 (13) | 1.1 (14) | 70.8% |
-| rel: VV core: errors, file systems, zlib, memory card | 265.7 | 8.7 (45) | 145.5 (578) | 111.4 (606) | 58.1% |
+| rel: VV core: errors, file systems, zlib, memory card | 265.7 | 8.7 (45) | 145.6 (579) | 111.4 (605) | 58.1% |
 | rel: Level data and scene object classes | 126.8 | 8.2 (15) | 102.6 (546) | 16.0 (238) | 87.4% |
-| rel: GUI (`MyMenu*`), front-end screens, cut-scenes | 241.2 | 0.0 (2) | 210.4 (765) | 30.9 (257) | 87.2% |
-| rel: VV rendering, effects and sound classes | 374.0 | 29.9 (87) | 263.1 (1238) | 80.9 (535) | 78.4% |
+| rel: GUI (`MyMenu*`), front-end screens, cut-scenes | 241.2 | 0.0 (2) | 217.1 (780) | 24.1 (242) | 90.0% |
+| rel: VV rendering, effects and sound classes | 374.0 | 29.9 (87) | 268.2 (1266) | 75.9 (507) | 79.7% |
 | rel: Unidentified (2322C0) | 19.5 | 0.9 (3) | 15.4 (73) | 3.2 (24) | 83.8% |
 | rel: Havok: serialisation | 22.1 | 1.8 (6) | 12.9 (79) | 7.5 (66) | 66.3% |
-| rel: VV memory pool wrappers and video playback | 13.8 | 0.0 (0) | 8.9 (61) | 4.9 (57) | 64.4% |
-| rel: Havok physics | 492.0 | 13.4 (44) | 183.7 (721) | 295.0 (978) | 40.0% |
+| rel: VV memory pool wrappers and video playback | 13.8 | 0.0 (0) | 11.0 (69) | 2.8 (49) | 79.7% |
+| rel: Havok physics | 492.0 | 13.4 (44) | 183.8 (722) | 294.9 (977) | 40.1% |
 | rel: qhull | 203.0 | 0.0 (0) | 111.8 (155) | 91.2 (134) | 55.1% |
-| rel: Unidentified (2EDC64) | 21.3 | 1.7 (5) | 7.0 (19) | 12.6 (23) | 41.0% |
+| rel: Unidentified (2EDC64) | 21.3 | 1.7 (5) | 7.2 (20) | 12.4 (22) | 41.8% |
 
 Reading the table: the front end, GUI, level data and rendering classes run
 almost entirely; Post-race screens (109 KB never) are the results and
@@ -111,10 +117,10 @@ race meets: one track and few item pickups.
 
 | state | KB | hot KB (fns) | cold KB (fns) | never KB (fns) | run |
 |---|---|---|---|---|---|
-| not-decompiled | 3142.1 | 187.4 (495) | 1751.6 (7937) | 1203.0 (6191) | 61.7% |
-| not-split | 1292.0 | 119.1 (361) | 648.5 (2222) | 524.4 (1869) | 59.4% |
-| matched | 299.3 | 18.6 (111) | 199.5 (1197) | 81.3 (818) | 72.8% |
-| equivalent | 210.2 | 5.9 (33) | 134.0 (473) | 70.3 (342) | 66.6% |
+| not-decompiled | 3142.1 | 187.4 (495) | 1937.4 (8498) | 1017.3 (5630) | 67.6% |
+| not-split | 1292.0 | 119.1 (361) | 658.3 (2258) | 514.7 (1833) | 60.2% |
+| matched | 299.3 | 18.6 (111) | 200.7 (1219) | 80.0 (796) | 73.3% |
+| equivalent | 210.2 | 5.9 (33) | 135.2 (484) | 69.1 (331) | 67.1% |
 
 States come from `configure.py` (`Matching` = matched, `Equivalent`,
 `MatchingFor`, `NonMatching` = not-decompiled); `not-split` is DOL code with
@@ -224,60 +230,59 @@ equivalent):
 
 ## Top functions by CPU time
 
-PC samples over both runs (214,242).  `SelectThread` is the OS idle loop:
+PC samples over the three runs (313,298).  `SelectThread` is the OS idle loop:
 at full speed the game waits for the next retrace most of the time.
 
 | function | size | samples | CPU | class | subsystem | state |
 |---|---|---|---|---|---|---|
-| SelectThread | 0x228 | 135312 | 63.2% | hot | dol: sdk | matched |
-| fn_800B4F90 | 0x3c30 | 5559 | 2.6% | hot | dol: (no unit) | not-split |
-| fn_800B4188 | 0xfc | 4123 | 1.9% | hot | dol: (no unit) | not-split |
-| fn_800B4368 | 0x8c | 3315 | 1.5% | hot | dol: (no unit) | not-split |
-| fn_801B00B0 | 0x388 | 3232 | 1.5% | cold | dol: (no unit) | not-split |
-| fn_800B4284 | 0x8c | 1945 | 0.9% | hot | dol: (no unit) | not-split |
-| fn_8010D2B8 | 0xbe0 | 1628 | 0.8% | hot | dol: (no unit) | not-split |
-| fn_801BD824 | 0x4498 | 1461 | 0.7% | cold | dol: (no unit) | not-split |
-| fn_800F61D0 | 0x9c | 1228 | 0.6% | hot | dol: (no unit) | not-split |
-| fn_801C1CBC | 0x4230 | 1226 | 0.6% | cold | dol: (no unit) | not-split |
-| DCFlushRange | 0x30 | 1167 | 0.5% | hot | dol: (no unit) | not-split |
-| OSDisableInterrupts | 0x14 | 1119 | 0.5% | hot | dol: sdk | matched |
-| fn_801BCA5C | 0x3f8 | 1054 | 0.5% | cold | dol: (no unit) | not-split |
-| fn_800E6714 | 0x1174 | 1006 | 0.5% | hot | dol: (no unit) | not-split |
-| fn_801CA0F4 | 0x22c | 987 | 0.5% | cold | dol: (no unit) | not-split |
-| fn_1_13F3BC | 0xb4 | 953 | 0.4% | cold | rel: VV core: errors, file systems, zlib, memory card | not-decompiled |
-| fn_8003D81C | 0xe4 | 935 | 0.4% | hot | dol: (no unit) | not-split |
-| fn_8010DE98 | 0x194 | 926 | 0.4% | hot | dol: (no unit) | not-split |
-| fn_801E5040 | 0x2a8 | 860 | 0.4% | cold | dol: (no unit) | not-split |
-| fn_1_13EF18 | 0x1d0 | 858 | 0.4% | cold | rel: VV core: errors, file systems, zlib, memory card | not-decompiled |
-| fn_801BCE54 | 0x27c | 826 | 0.4% | cold | dol: (no unit) | not-split |
-| fn_800B461C | 0x96c | 710 | 0.3% | hot | dol: (no unit) | not-split |
-| fn_800F7BCC | 0xe0 | 708 | 0.3% | hot | dol: (no unit) | not-split |
-| fn_800E40C0 | 0x8 | 642 | 0.3% | hot | dol: (no unit) | not-split |
-| fn_1_84800 | 0x258 | 629 | 0.3% | hot | rel: Game progression and unlocks | not-decompiled |
+| SelectThread | 0x228 | 205464 | 65.6% | hot | dol: sdk | matched |
+| fn_800B4F90 | 0x3c30 | 7977 | 2.5% | hot | dol: (no unit) | not-split |
+| fn_800B4188 | 0xfc | 6796 | 2.2% | hot | dol: (no unit) | not-split |
+| fn_800B4368 | 0x8c | 3916 | 1.2% | hot | dol: (no unit) | not-split |
+| fn_801B00B0 | 0x388 | 3569 | 1.1% | cold | dol: (no unit) | not-split |
+| fn_800B4284 | 0x8c | 2269 | 0.7% | hot | dol: (no unit) | not-split |
+| fn_800E6714 | 0x1174 | 1752 | 0.6% | hot | dol: (no unit) | not-split |
+| fn_8010D2B8 | 0xbe0 | 1676 | 0.5% | hot | dol: (no unit) | not-split |
+| OSDisableInterrupts | 0x14 | 1639 | 0.5% | hot | dol: sdk | matched |
+| DCFlushRange | 0x30 | 1629 | 0.5% | hot | dol: (no unit) | not-split |
+| fn_801BD824 | 0x4498 | 1575 | 0.5% | cold | dol: (no unit) | not-split |
+| fn_800F61D0 | 0x9c | 1488 | 0.5% | hot | dol: (no unit) | not-split |
+| fn_1_13F3BC | 0xb4 | 1397 | 0.4% | cold | rel: VV core: errors, file systems, zlib, memory card | not-decompiled |
+| fn_801C1CBC | 0x4230 | 1376 | 0.4% | cold | dol: (no unit) | not-split |
+| fn_1_13EF18 | 0x1d0 | 1228 | 0.4% | cold | rel: VV core: errors, file systems, zlib, memory card | not-decompiled |
+| fn_801BCA5C | 0x3f8 | 1146 | 0.4% | cold | dol: (no unit) | not-split |
+| fn_800B461C | 0x96c | 1111 | 0.4% | hot | dol: (no unit) | not-split |
+| fn_801CA0F4 | 0x22c | 1091 | 0.3% | cold | dol: (no unit) | not-split |
+| fn_800B3740 | 0x1e8 | 1045 | 0.3% | hot | dol: (no unit) | not-split |
+| fn_8003D81C | 0xe4 | 1039 | 0.3% | hot | dol: (no unit) | not-split |
+| fn_801E5040 | 0x2a8 | 962 | 0.3% | cold | dol: (no unit) | not-split |
+| fn_8010DE98 | 0x194 | 942 | 0.3% | hot | dol: (no unit) | not-split |
+| fn_801BCE54 | 0x27c | 913 | 0.3% | cold | dol: (no unit) | not-split |
+| fn_8018F18C | 0xf0 | 885 | 0.3% | hot | dol: (no unit) | not-split |
+| memcpy | 0x50 | 850 | 0.3% | hot | dol: (no unit) | not-split |
 
 ## What was not exercised
 
-- **Results screen, leaderboards, a finished race.**  The scripted kart
-  does not finish the race, so "Post-race screens and leaderboards" is 86 %
-  never.
-  A human session covers it (below).
+- **Most of the post-race code**: one results screen ran (the `play`
+  run), but leaderboards, records, cup standings and unlock screens did
+  not; "Post-race screens and leaderboards" is still 58 % never.
 - **Other modes and screens**: Adventure, Team Race, Cup, time trials and
   ghosts, Multiplayer (split screen), Best Times, Options, Extras, the GBA
   link.
-- **Other tracks and characters**: Inferno Island with Crash, plus the demo
-  track; no other track load, no other kart stats.
-- **Most items and hazards**: weapons and obstacles run only for the few
-  pickups on lap 1.
+- **Other tracks and characters**: Inferno Island with Crash, the demo
+  track and the track of the `play` race; most tracks and karts never load.
+- **Most items and hazards**: weapons are 40 % never and obstacles and
+  track events 75 % never: each track uses only its own hazards.
 - **Error paths**: disc errors, memory card errors (one save on a fresh
   card did run), resets.
 - **Hot is per scenario**: "hot" means every frame of a race; menu-only
   per-frame code is cold here.  The 90 % threshold allows a function to miss
   3 of 33 windows (some code alternates frames).
 
-## Covering the race end and the results screen
+## Reproducing the runs
 
-One command, played by a human with their own pad mapping (copied read only;
-nothing in the user's Dolphin directory changes):
+The `play` run: one command, played by a human with their own pad mapping
+(copied read only; nothing in the user's Dolphin directory changes):
 
 ```sh
 tools/census/census.py --play --image "/mnt/linux_games/roms/gamecube/Crash Nitro Kart (USA)/Crash Nitro Kart (USA).nkit.iso" --out /var/tmp/cnk-census/play
@@ -290,7 +295,7 @@ Merge with the automated runs and rebuild this document's tables:
 python3 tools/census/report.py /var/tmp/cnk-census/final /var/tmp/cnk-census/demo /var/tmp/cnk-census/play --into /var/tmp/cnk-census/merged
 ```
 
-Reproduce the automated runs:
+The automated runs:
 
 ```sh
 tools/census/census.py --auto --image <image> --out /var/tmp/cnk-census/final --duration 1200
