@@ -46,8 +46,22 @@ void OSSetArenaLo(void *lo)
     s_arena_lo = (char *)lo;
 }
 
-/* Cache maintenance: the host CPU is coherent. */
+/* Cache maintenance: the host CPU is coherent. DCFlushRange reappeared on the
+ * fn_1_4030 path when the DOL unit igA_800B1708 (0x800B1708..0x800B2470) was
+ * merged: it calls DCFlushRange after writing display-list buffers. */
 void DCInvalidateRange(void *addr, unsigned long nBytes)
+{
+    (void)addr;
+    (void)nBytes;
+}
+
+void DCFlushRange(void *addr, unsigned long nBytes)
+{
+    (void)addr;
+    (void)nBytes;
+}
+
+void DCStoreRangeNoSync(void *addr, unsigned long nBytes)
 {
     (void)addr;
     (void)nBytes;
