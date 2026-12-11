@@ -51,6 +51,7 @@ DEFAULT_DISC = "/var/tmp/cnk-rv/disc-retail"
 
 CRASH_FUNCS = ("__OSUnhandledException", "OSPanic", "PPCHalt")
 FRAME_MARKER = "VISetNextFrameBuffer"
+RETRACE_COUNT = "lbl_802976A4"   # VI.c retraceCount
 LINK = "Link"
 
 # Milestones, in order.  `rel:` = retail REL .text offset (see docs/CENSUS.md).
@@ -109,8 +110,11 @@ class Runner:
         self.hb_addr = space.symbol(FRAME_MARKER)
         self.hb_armed = False
         self.hb_armed_at = 0.0
+        self.hb_armed_vi = 0
+        self.vi_addr = None       # VI retrace counter: emulated time
         self.hb_next = 0.0
         self.last_periodic = 0.0
+        self.last_status = time.time()
         self.last_frame = None
         self.frames = 0
         self.verdict = None
@@ -350,20 +354,50 @@ class Runner:
             self.last_new = time.time()
             self.hit_milestone(name)
 
+    def retraces(self):
+        """VI retrace count (60 per emulated second), or None."""
+        if self.vi_addr is None:
+            # retraceCount (VI.c), lbl_802976A4 in retail; read in
+            # VIWaitForRetrace.  Its address in this build comes from the ELF.
+            self.vi_addr = self.space.dol_data.get(RETRACE_COUNT)
+            if self.vi_addr is None:
+                return None
+        try:
+            return self.rsp.u32(self.vi_addr)
+        except (RSPError, ValueError):
+            return None
+
     def periodic(self, pc):
         now = time.time()
+        vi = self.retraces()
+        if now - self.last_status >= 30:
+            self.last_status = now
+            self.say("status: frames=%d entered=%d vi=%s" % (self.frames, len(self.entered), vi))
         if self.hb_addr and not self.hb_armed and now >= self.hb_next:
             self.bp_on(self.hb_addr)
             self.hb_armed = True
             self.hb_armed_at = now
+            self.hb_armed_vi = vi
             self.hb_next = now + 2.0
         # The heartbeat is armed every 2 s and disarmed by the next game
-        # frame; armed and not hit for --hang-secs is a hang.  The boot before
-        # the first frame and track loads get --hang-secs too.
-        if self.hb_armed and now - self.hb_armed_at > self.args.hang_secs:
+        # frame.  Armed and not hit for --hang-secs of emulated time (VI
+        # retraces, so a loaded host does not count) is a hang; so is
+        # --hang-wall seconds of wall time (no retrace either: interrupts off).
+        if not self.hb_armed:
+            return
+        if self.hb_armed_vi is None:
+            self.hb_armed_vi = vi
+        emu = None
+        if vi is not None and self.hb_armed_vi is not None:
+            emu = (vi - self.hb_armed_vi) / 59.94
+            if not 0 <= emu < 3600:
+                emu = None
+        if (emu is not None and emu > self.args.hang_secs) or \
+                now - self.hb_armed_at > self.args.hang_wall:
             spin = self.sample_spin()
             self.verdict = "hang"
-            self.detail = {"why": "no VISetNextFrameBuffer for %d s" % self.args.hang_secs,
+            self.detail = {"why": "no VISetNextFrameBuffer for %.0f s emulated, %.0f s wall"
+                           % (emu or 0, now - self.hb_armed_at),
                            "spin": spin,
                            "last_milestone": max(self.milestones, key=self.milestones.get)
                            if self.milestones else None}
@@ -583,7 +617,10 @@ def add_args(ap):
     ap.add_argument("--goal", default="race",
                     help="milestone that ends a passing run (race: --race-secs of driving)")
     ap.add_argument("--race-secs", type=float, default=60.0)
-    ap.add_argument("--hang-secs", type=float, default=90.0)
+    ap.add_argument("--hang-secs", type=float, default=30.0,
+                    help="emulated seconds without a game frame that count as a hang")
+    ap.add_argument("--hang-wall", type=float, default=600.0,
+                    help="wall seconds without a game frame that count as a hang")
     ap.add_argument("--key-start", type=float, default=10.0)
     ap.add_argument("--key-delay", type=float, default=2.0)
     ap.add_argument("--key-quiet", type=float, default=3.0)

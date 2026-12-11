@@ -64,6 +64,13 @@ class BuiltSpace:
         rel_text = self.rel_sections.get(".text", 0)
         self.rel_funcs = [Func(rel_text + v, s, n, "rel")
                           for n, v, s in nm_functions(nm, build_dir / "main_rel" / "main_rel.plf")]
+        self.dol_data = {}
+        out = subprocess.run([str(nm), "--defined-only", str(build_dir / "main.elf")],
+                             capture_output=True, text=True, check=True).stdout
+        for line in out.splitlines():
+            parts = line.split()
+            if len(parts) == 3:
+                self.dol_data[parts[2]] = int(parts[0], 16)
         self.by_name = {}
         for f in self.dol_funcs + self.rel_funcs:
             self.by_name.setdefault(f.name, f)

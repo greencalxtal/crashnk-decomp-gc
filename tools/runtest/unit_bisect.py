@@ -142,7 +142,7 @@ def main():
                     help="verdicts that count as failing (crash, hang, stuck, error)")
     ap.add_argument("--goal", default="race")
     ap.add_argument("--race-secs", type=float, default=60.0)
-    ap.add_argument("--hang-secs", type=float, default=90.0)
+    ap.add_argument("--hang-secs", type=float, default=30.0)
     ap.add_argument("--timeout", type=float, default=900.0)
     ap.add_argument("--repeat", type=int, default=1,
                     help="runs per subset before it counts as passing")
