@@ -1783,3 +1783,17 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/equiv_f41dc.cpp` | `fn_1_F45A0` | 1040 | 82.6 | per-frame fade: same fn_1_4EDD8/4EDC8 lookups, +0x3E0 state gates, vtable 0x2C calls, +0x70 popup pair, table interpolation at +0x74/+0x78 and matrix calls fn_800A66FC/72A0/6E80/68D8; mwcc folds the table base addresses into the index |
 | `rel/equiv_f5720.cpp` | `fn_1_F5720` | 964 | 68.1 | track-map polyline: same node-list walk, allocation through vtable 0x1C, point dedup by Manhattan distance, angle loop with atan and the +0x74/+0x78 buffer split; mwcc schedules the float compares differently |
 | `rel/equiv_f5720.cpp` | `fn_1_F5AE4` | 360 | 36.4 | map widget constructor: same fn_1_EFBC4 base, vtable store, two fn_80007024 sub-object inits, +0x74..+0x9C float defaults, fn_1_E56D0 object, vtable 0x10/0xC calls, fn_1_9F9C + fn_1_EDD8C; register allocation differs |
+
+### Hot race/HUD/progression units (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_0542bc.cpp` | `fn_1_542BC` | 4360 | 46.0 | replay/ghost state serialiser: all 29 inlined bit writes (same field offsets and conditions, including the two float-compare bits and the two `mfcr` tests), then the same fn_1_360E0/fn_1_AA38/fn_1_55778/fn_1_28194/fn_1_556F4/fn_1_55648/fn_1_2EDA4/fn_1_553C4/fn_1_C0804 call sequence with the same widths, constants and vector block; mwcc schedules the bit writes differently and the prologue saves LR through r12 because retail's 0xA0 frame is 16-byte aligned |
+| `rel/equiv_f49b0.cpp` | `fn_1_F49B0` | 3440 | 86.3 | HUD meter/bar update: same resource-manager calls with the seven retail name symbols, same field offsets, refcount sequences (count +4, name header -8) and virtual teardown at slot 0x2C; one name-handle release folds the header base register (same effective addresses) |
+| `rel/equiv_81ec4.cpp` | `fn_1_81EC4` | 1876 | 81.3 | progression notification update: same four token-list walks, the 0x2C-stride entry fields, the 0x44-byte command descriptor and the fn_1_27180/f_1_121C4 dispatch; mwcc emits `lwzx` where retail used displaced `lwz` for the entry fields and pairs one `li` differently |
+| `rel/equiv_a9fc4.cpp` | `fn_1_A9FC4` | 172 | 65.8 | 0x14-record pool constructor: same allocator vtable slot 0x1C calls and field stores; one `li` pairs differently |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA070` | 180 | 99.1 | record pool release: same ring walk `(pos + 1) % cap`, slot-0x2C release and fn_80006E00 on a positive count; register choice differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA124` | 200 | 99.8 | animation CSV loader: same two rodata names, fn_1_13A2DC/fn_1_6EE4/fn_1_179630/slot-0x2C chain; one schedule difference |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA1EC` | 360 | 81.1 | lazy animation table creation plus fn_1_6DD8 registration; same slots 0x1C, same 0xCC stride and name buffer; register allocation differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA354` | 1748 | 56.0 | animation entry fill: same fn_1_1798B0 field order (+3,+2,+1,+6,+5,+4,+7), sqrtf Newton-Raphson normalisation, cos/sin quaternion, optional +0xA5/+0xAC/+0xB0/+0xB4/+0xB8 fields, 0xBC handle release and fn_1_AAAC0 sub-entry marking; mwcc pairs the four quaternion stores into `psq_st` and schedules the float blocks differently, and the FPR-save prologue differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AAA28` | 152 | 63.1 | animation event callback: same fn_1_69100 and per-entry `strcmp` loop over the 0xCC table setting +0xA4; register allocation differs |
