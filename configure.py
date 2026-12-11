@@ -3214,6 +3214,11 @@ _rel_lib = next(lib for lib in config.libs if lib["lib"] == "rel")
 _engine_lib = next(lib for lib in config.libs if lib["lib"] == "engine")
 # Hot census functions (docs/CENSUS.md), equivalent units.
 _rel_lib["objects"] += [
+    Equivalent("rel/rel_59fb8.cpp"),
+    Equivalent("rel/rel_5a77c.cpp"),
+    Equivalent("rel/rel_5a978.cpp"),
+    Equivalent("rel/rel_5fda8.cpp"),
+    Equivalent("rel/rel_5d5a8.cpp"),
     Equivalent("rel/rel_59d58.cpp"),
     Equivalent("rel/rel_59f14.cpp"),
     Equivalent("rel/rel_5b004.cpp"),

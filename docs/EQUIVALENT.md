@@ -1463,3 +1463,9 @@ retail hashes green.
 | `rel/rel_e2dcc.cpp` | `fn_1_E2F74` | 312 | 87.5 | buffer fill: same virtual 0x60/0x64 calls and 0x108-step triple copy from lbl_80239B10; mwcc orders the address computation and the loop bookkeeping differently |
 | `rel/rel_df1a0.cpp` | `fn_1_DF1A0` | 152 | 75.3 | mode-field copy after fn_1_D1C78(self, desc); the 0x90 flag and 0xA3 compare are written as `== 1` / `== 2`, mwcc materialises the two booleans in a different order and register set |
 | `rel/rel_db0f0.cpp` | `fn_1_DB0F0` | 408 | 76.5 | quad placement: same fn_1_17E3C rotation, 0x60-byte aligned frame, scale/add and fn_1_232BAC hit path; mwcc schedules the float temporaries and the frame stores differently |
+| `rel/rel_59fb8.cpp` | `fn_1_59FE8` | 964 | 96.3 | field-by-field object copy written as the exact retail load/store order; mwcc schedules the 240 loads and stores differently (fn_1_59FB8 in the same unit matches 100 %) |
+| `rel/rel_5a77c.cpp` | `fn_1_5A77C` | 180 | 94.0 | same global read, `fn_1_4ED20` call, busy check and the two state stores; mwcc lays the short-circuit and the repeated float compare out with a different branch structure |
+| `rel/rel_5a978.cpp` | `fn_1_5A978` | 208 | 85.4 | same id tracking at +0xC98/+0xC94, event call and published id; register colouring and branch layout differ |
+| `rel/rel_5fda8.cpp` | `fn_1_5FDA8` | 212 | 65.2 | same case mapping (read from the retail jump-table relocations) and returned `lbl_1_data_B318` offsets; mwcc lays the two chained switches out differently |
+| `rel/rel_5fda8.cpp` | `fn_1_5FE7C` | 112 | 65.4 | same max/percent-10 computation and +0x908/+0x90C/+0x910 stores; mwcc strength-reduces the signed modulo differently |
+| `rel/rel_5d5a8.cpp` | `fn_1_5D5A8` | 288 | 88.9 | same enum switch (case table from the retail jump-table relocations), visibility flag, widget hide and four updater calls; mwcc lays the switch and the flag tests out differently |
