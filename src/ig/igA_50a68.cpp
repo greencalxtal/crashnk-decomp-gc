@@ -157,7 +157,7 @@ extern "C" void fn_80050A68(AppSettings* settings, void* arg1) {
         PoolObject* object = (PoolObject*)fn_800370A0(id);
         fn_800326D4(object, sp38);
         ((igObjectVt*)object)->v0x050(object);
-        ((igObjectVt2*)head)->v0x138(head, object);
+        ((igObjectVt*)head)->v0x138(object);
         releasePoolObject(object);
         fn_8004B0E8(4);
         fn_8004B2E0();
@@ -166,26 +166,26 @@ extern "C" void fn_80050A68(AppSettings* settings, void* arg1) {
             PoolObject* other = (PoolObject*)fn_800370A0(id);
             fn_800326D4(other, 0x6000);
             ((igObjectVt*)other)->v0x050(other);
-            ((igObjectVt2*)current)->v0x138(current, other);
+            ((igObjectVt*)current)->v0x138(other);
             releasePoolObject(other);
         }
         for (igS32 i = 0; i < 0x27; i++) {
             if (i == 2)
                 continue;
-            void* entry = ((igObjectVt2*)settings)->v0x008(settings, (void*)i);
+            void* entry = ((igObjectVt*)settings)->v0x008((void*)i);
             if (entry != 0 && ((igObjectVt0*)entry)->v0x134() == 0) {
                 if (spC != 0 && i != 0) {
                     PoolObject* other = (PoolObject*)fn_800370A0(id);
                     igS32 value = sp38;
                     sprintf(sp50, names + 0x50C,
-                            ((igObjectVt2*)settings)->v0x014(settings, (void*)i));
+                            ((igObjectVt*)settings)->v0x014((void*)i));
                     fn_80062054(lbl_802329D0->_38, 2, sp50, &value, (void*)value, 0);
                     fn_800326D4(other, value);
                     ((igObjectVt*)other)->v0x050(other);
-                    ((igObjectVt2*)entry)->v0x138(entry, other);
+                    ((igObjectVt*)entry)->v0x138(other);
                     releasePoolObject(other);
                 } else {
-                    ((igObjectVt2*)entry)->v0x138(entry, object);
+                    ((igObjectVt*)entry)->v0x138(object);
                 }
             }
         }

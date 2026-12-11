@@ -34,7 +34,7 @@ extern "C" void fn_80058A78(void* self, void* settings) {
     fn_800592AC(self);
     fn_800593F0(self);
     ((igObjectVt*)self)->v0x028(self);
-    ((igObjectVt2*)self)->v0x020(self, (void*)0);
+    ((igObjectVt*)self)->v0x020((void*)0);
     Holder* holder = (Holder*)((igObjectVt*)self)->v0x04C(self);
     if (holder) {
         holder->count++;
