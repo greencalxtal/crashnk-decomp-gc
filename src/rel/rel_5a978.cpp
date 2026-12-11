@@ -20,7 +20,7 @@ extern "C" u8 lbl_1_data_B960;
 extern "C" float lbl_1_rodata_1468C;
 extern "C" float lbl_1_rodata_14690;
 extern "C" void fn_1_1031B8(s32 a, void* b, s32 c, s32 d, s32 e, float f1, float f2);
-extern "C" void* fn_1_392DC(s32 a);
+extern "C" void* fn_1_392DC(s32 a, s32 index);
 
 extern "C" void fn_1_5A978(void* self) {
     void* child = *(void**)P(self, 8);
@@ -39,7 +39,7 @@ extern "C" void fn_1_5A978(void* self) {
     }
     U32(self, 0xC98) = U32(child, 0x24);
     if (*(s32*)P(self, 0x8B0) != -1) {
-        void* q = fn_1_392DC((s32)lbl_1_bss_B834);
+        void* q = fn_1_392DC((s32)lbl_1_bss_B834, *(s32*)P(self, 0x8B0));
         U32(q, 4) = U32(child, 0x24);
     }
 }
