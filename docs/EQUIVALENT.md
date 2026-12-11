@@ -1190,3 +1190,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8003C9AC.cpp` | `fn_8003C9AC` | 84 | 100.0 | OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |
 | `ig/igA_8003CA1C.cpp` | `fn_8003CA1C` | 144 | 99.7 | ticks -> seconds via slot 0x54, quotient + remainder/1e9; one word differs |
 | `ig/igA_8003CA1C.cpp` | `fn_8003CAAC` | 112 | 83.2 | cached elapsed value or base minus cached plus fresh slot 0x88 read; 64-bit add/sub order differs |
+| `rel/rel_13b304.cpp` | `fn_1_13B388` | 224 | 78.7 | singleton allocation, field init and two device meta registrations; same slots and stores, different register use |
+| `rel/rel_13b304.cpp` | `fn_1_13B468` | 264 | 79.5 | device state machine: same state classes, vtable slots 0x90/0x94 and restart-after-change loop; schedule differs |
+| `rel/rel_13b304.cpp` | `fn_1_13B570` | 68 | 62.1 | appends a (handler, argument) pair to the two six-entry tables; same stores and bound check, different addressing |

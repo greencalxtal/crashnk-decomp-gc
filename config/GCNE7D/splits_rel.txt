@@ -8199,10 +8199,7 @@ rel/twins/t_13b2d4.cpp:
 	.bss        start:0x00048BC8 end:0x00048BE0
 
 rel/rel_13b304.cpp:
-	.text       start:0x0013B304 end:0x0013B388
-
-auto/tu_13b388.cpp:
-	.text       start:0x0013B388 end:0x0013B5B4
+	.text       start:0x0013B304 end:0x0013B5B4
 
 rel/rel_13b5b4.cpp:
 	.text       start:0x0013B5B4 end:0x0013B630
