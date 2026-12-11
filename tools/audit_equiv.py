@@ -714,8 +714,13 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
         # only report a constant mismatch when ours calls the same target and
         # both sides know the value of an argument register that differs; a
         # call we never make is already scored, and a register ours computes
-        # (None) cannot contradict retail's constant.
+        # (None) cannot contradict retail's constant. A candidate that agrees
+        # wherever both are known (ours just computed the value) explains the
+        # retail call: one ternary can replace two constant call sites.
         same_target = [k for k in mconst if k[0] == key[0]]
+        if any(all(a is None or b is None or a == b
+                   for a, b in zip(key[1], k[1])) for k in same_target):
+            continue
         differing = []
         for k in same_target:
             bad = [(i, a, b) for i, (a, b) in enumerate(zip(key[1], k[1]))
