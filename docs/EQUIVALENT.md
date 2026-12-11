@@ -922,3 +922,15 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_2348c8.cpp` | `fn_1_2348C8` | 112 | 92.9 | same ceil of the double constant driving +0x14 and the fractional part +0x18; constant load order differs |
 | `rel/rel_2419f0.cpp` | `fn_1_2419F0` | 128 | 82.6 | same two virtual queries, formatted buffer and length store; call setup and buffer handling differ |
 | `rel/rel_26a124.cpp` | `fn_1_26A124` | 124 | 78.8 | same +0x14/+0x50 ordering swap and 64-bit key hand-off to fn_1_275BE4; the key assembly differs |
+| `ig/igA_800A66FC.cpp` | `fn_800A66FC` | 84 | 13.3 | identity matrix: same 21 instructions and store order, mwcc colours the 1.0f/0.0f constants into f0/f1 swapped (retail f1=1.0f, f0=0.0f); both declaration orders tried |
+| `ig/igA_800A66FC.cpp` | `fn_800A67F4` | 228 | 25.6 | 4x4 matrix multiply; retail uses paired singles (psq_l/ps_muls0/ps_madds1), the equivalent C is a scalar triple loop with the same a*b product |
+| `ig/igA_800A66FC.cpp` | `fn_800A68D8` | 276 | 2.9 | m = b*m: retail keeps the 4x4 loop unrolled with the transpose written to the stack and copied back through fn_800A6E3C; equivalent loop computes the same product |
+| `ig/igA_800A66FC.cpp` | `fn_800A69EC` | 1104 | 70.8 | 16-component epsilon compare; equivalent `&&` chain over fabs(b-a) < eps, retail unrolls with one stack temp per component and returns 1/0 |
+| `ig/igA_800A66FC.cpp` | `fn_800A6E3C` | 68 | 22.4 | 16-float copy; retail moves two floats per psq_l/psq_st pair, equivalent scalar loop copies the same 16 floats |
+| `ig/igA_800A66FC.cpp` | `fn_800A6E80` | 96 | 71.5 | identity with translation column; same 24 stores, retail schedules the two translation loads before the identity block |
+| `ig/igA_800A66FC.cpp` | `fn_800A6EE0` | 28 | 70.6 | set translation column; retail interleaves the three loads and stores, mwcc pairs each load with its store |
+| `ig/igA_800A66FC.cpp` | `fn_800A6EFC` | 28 | 70.6 | read translation column; same three loads/stores, interleaving differs |
+| `ig/igA_800A66FC.cpp` | `fn_800A6F18` | 160 | 97.4 | translation column += m*(v,1); same four fmadd chains, two words scheduled differently |
+| `ig/igA_800A66FC.cpp` | `fn_800A6FB8` | 208 | 26.9 | per-row scale by w*v; retail unrolls all four rows reloading w, mwcc keeps the loop |
+| `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | n/a | identity then diagonal scale; retail calls fn_800A66FC, mwcc inlines the identity (0xA4 vs 0x50), so objdiff cannot score the pair |
+| `ig/igA_800A253C.cpp` | `fn_800A253C` | 204 | 57.2 | table setup: same fn_80056B18/fn_800566BC/fn_80056674/fn_800ADC60/fn_80056738 calls with the traced arguments and the lbl_80206550 offsets (+8, +0x20/+0x28/+0x30); retail keeps the table base in r31 and uses _savegpr_29, mwcc rematerialises the base and needs only r30/r31 |
