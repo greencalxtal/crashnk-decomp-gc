@@ -29,8 +29,7 @@ struct FieldEx {
     igU16 _14;       // size
     igU8 _16[0x18 - 0x16];
     void* _18;       // owning meta object
-    igU8 _1C[0x24 - 0x1C];
-    igU32 _24;
+    igU8 _1C[0x25 - 0x1C];
     igU8 _25;        // ready flag
 };
 
