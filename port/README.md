@@ -146,8 +146,8 @@ the GameCube build has run once.
 
 | Root | Functions reached | Still stubs |
 |---|---|---|
-| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 276 |
-| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 249 |
+| `fn_1_8` (REL boot entry, `rel_8.cpp`) | 4636 | 282 |
+| `fn_1_760` (boot step, `rel_760.cpp`) | 4421 | 260 |
 | `fn_1_4030` ("initIGMemPools" stage) | 281 | 0 |
 
 The latest host-dev build has 1634 function stubs in total. The `fn_1_8` count

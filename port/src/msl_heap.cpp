@@ -25,6 +25,13 @@ extern "C" void fn_8006F920()
 {
 }
 
+// fn_8006F950: the destroy side of the lazy heap setup (calls fn_8003DA98
+// when lbl_80233B78 is set). The host libc owns the heap, so it is a no-op,
+// like fn_8006F920 above.
+extern "C" void fn_8006F950()
+{
+}
+
 // fn_80006E00: the release side of the MSL heap (0x4C bytes: it calls free
 // inside an exception frame). The host libc owns the heap, so it is free.
 // Some callers pass a second size argument; it is ignored, as in retail.
