@@ -7043,7 +7043,7 @@ auto/tu_0e285c.cpp:
 rel/rel_e2dcc.cpp:
 	.text       start:0x000E2DCC end:0x000E30AC
 
-auto/tu_0e30ac.cpp:
+rel/rel_e30ac.cpp:
 	.text       start:0x000E30AC end:0x000E3764
 
 rel/twins/t_0e3764.cpp:
