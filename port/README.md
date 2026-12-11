@@ -158,7 +158,7 @@ stubs and exposing 31 callees, for a net 277 -> 271. The follow-up N1-BOOT
 round added 7 equivalent units (`fn_1_1AF214`, `fn_1_1DA8F8`, `fn_1_1AE9F8`,
 `fn_1_1D80B0`, `fn_1_1D8454`, `fn_1_1AF370`, `fn_1_1DA4C4`) and the port-layer
 replacements `OSGetTime`, `DVDGetDriveStatus` and `fn_800081C4`: `fn_1_8`
-286 -> 282, `fn_1_760` 259 -> 255, `fn_1_4030` 3 -> 0. The next N1-BOOT round added 13 units (5 matched, 8 equivalent: `fn_1_800DC`, `fn_1_2921D8`, `fn_1_3F488`, `fn_1_42F8C`, `fn_1_108620`/`fn_1_108680`, `fn_1_4ED10`, `fn_1_4EDD8`, `fn_1_138E14`, `fn_1_1B8D78`, `fn_1_97CE0`, `fn_1_13B864`, `fn_1_275BE4`, `fn_1_1CDEC8`): `fn_1_8` 282 -> 275, `fn_1_760` 255 -> 248, `fn_1_4030` stays 0. The 2026-12-11 boot-path batch added 13 equivalent units (`fn_1_106EE4`, `fn_1_106F40`, `fn_1_87710`, `fn_1_10267C`, `fn_1_12F91C`, `fn_1_13717C`, `fn_1_1380C0`, `fn_1_176610`, `fn_1_213D9C`, `fn_1_2526B8`, `fn_1_258AA8`, `fn_1_246CC`, `fn_1_2AC15C`, `fn_1_7A80`): `fn_1_8` 275 -> 276, `fn_1_760` 248 -> 249, `fn_1_4030` stays 0; the count rises because the new units expose more callees than they define, while the leaf count falls 184 -> 176. The 2026-12-11 leaf round added ten units (three matched: the element accessor `fn_1_392DC` and the two three-word clears `fn_1_2760F4`/`fn_1_2765BC`; seven equivalent: `fn_1_238660`/`fn_1_238788`, `fn_1_278378`, `fn_1_1795AC`, `fn_1_247BC`/`fn_1_247FC`, `fn_1_4E498`, `fn_1_59CFC`), port shims for mwcc `__declspec(section)`, the libc redeclarations and `fake_tgmath.h`/`__frsqrte`, and the `OSResumeThread`/`__cvt_fp2unsigned` replacements: `fn_1_8` 284 -> 258 (171 leaves), `fn_1_760` 240, `fn_1_4030` stays 0.
+286 -> 282, `fn_1_760` 259 -> 255, `fn_1_4030` 3 -> 0. The next N1-BOOT round added 13 units (5 matched, 8 equivalent: `fn_1_800DC`, `fn_1_2921D8`, `fn_1_3F488`, `fn_1_42F8C`, `fn_1_108620`/`fn_1_108680`, `fn_1_4ED10`, `fn_1_4EDD8`, `fn_1_138E14`, `fn_1_1B8D78`, `fn_1_97CE0`, `fn_1_13B864`, `fn_1_275BE4`, `fn_1_1CDEC8`): `fn_1_8` 282 -> 275, `fn_1_760` 255 -> 248, `fn_1_4030` stays 0. The 2026-12-11 boot-path batch added 13 equivalent units (`fn_1_106EE4`, `fn_1_106F40`, `fn_1_87710`, `fn_1_10267C`, `fn_1_12F91C`, `fn_1_13717C`, `fn_1_1380C0`, `fn_1_176610`, `fn_1_213D9C`, `fn_1_2526B8`, `fn_1_258AA8`, `fn_1_246CC`, `fn_1_2AC15C`, `fn_1_7A80`): `fn_1_8` 275 -> 276, `fn_1_760` 248 -> 249, `fn_1_4030` stays 0; the count rises because the new units expose more callees than they define, while the leaf count falls 184 -> 176. The 2026-12-11 leaf round added ten units (three matched: the element accessor `fn_1_392DC` and the two three-word clears `fn_1_2760F4`/`fn_1_2765BC`; seven equivalent: `fn_1_238660`/`fn_1_238788`, `fn_1_278378`, `fn_1_1795AC`, `fn_1_247BC`/`fn_1_247FC`, `fn_1_4E498`, `fn_1_59CFC`), port shims for mwcc `__declspec(section)`, the libc redeclarations and `fake_tgmath.h`/`__frsqrte`, and the `OSResumeThread`/`__cvt_fp2unsigned` replacements: `fn_1_8` 284 -> 258 (171 leaves), `fn_1_760` 240, `fn_1_4030` stays 0. The 2026-12-11 N1-BOOT continuation unblocked the last four pending port units (igObject construction through the global placement new, the strrchr overload cast), replaced the SDK leaves `VIWaitForRetrace`, `__ieee754_log` and `__cvt_sll_flt`, and added seven REL units (`fn_1_1A12E4`, `fn_1_1CA3D4`, `fn_1_1D4600`, `fn_1_59B08`, `fn_1_6C3A8` matched, `fn_1_106EC`, `fn_1_8020C`): `fn_1_8` 258 -> 263 (175 leaves), `fn_1_760` 240 -> 245, `fn_1_4030` stays 0; the count rises because the new units expose more callees than they define.
 
 The `fn_1_4030` path is closed: its last stubs were the formatter helpers of
 the 0x139724 TU (`fn_1_139724`, `fn_1_139844`, `fn_1_139E64`, `fn_1_13A2BC`,
@@ -401,3 +401,54 @@ linked caller passes a float, so the port takes float, not double).
   --root fn_1_4030`: 281 functions reached, **0 still stubs**. The other
   roots: `fn_1_8` 305 still stubs (from 318), `fn_1_760` 274 (from 286).
 - `cmake --build build/port-dev` rebuilds and links; no console was touched.
+
+## Verified here (2026-12-11, twelfth pass): the real ILP32 build and run
+
+The 32-bit toolchain is installed now (`gcc-multilib`, `g++-multilib`,
+`libc6-dev-i386`), so the default `PORT_ARCH=x86-32` was built, linked and run
+for the first time: `cmake -S port -B build/port-x86-32 && cmake --build
+build/port-x86-32 -j`. The earlier "Not verified: a real `-m32` link and run"
+(2026-12-09, second pass) is resolved.
+
+- Configure: **8725 units compile, 0 pending, 214 shimmed** (6100 twin
+  sources, 2625 hand-written). The 64-bit probe's 30 pending libc-declaration
+  conflicts are gone on ILP32, as expected. `data.c` from the user's own
+  `main.dol`/`main.rel`: 2639 symbols, 73516 bytes, 10546 relocated pointer
+  words; stubs: 1774 functions, 60 data, 1313 `.bss`.
+- `--survey`: **2 of 7 stages pass**, the same count as the host-dev probe but
+  for different reasons: the vtable-layout blocker is gone and every remaining
+  stage blocks on missing engine state (below).
+- **The mwcc vtable layout was the real slot problem, not pointer width.**
+  mwcc's object vptr points at the first word of the vtable (two header words,
+  slot n at `8+4n`); the host Itanium ABI's vptr points past two header words.
+  A view class of a mwcc vtable therefore needs two dummy virtuals first.
+  `include/ig/ig_vtable.h` (`IG_MWCC_VT_HEADER`, used by `igObjectVt`,
+  `igObjectVt0/2/3`) and the local singleton views in `igMeta_8001CE00.cpp`
+  and `igMeta_8004E1C0.cpp` have them under `#ifdef PORT`. Before the fix the
+  `fn_8001CE00` v7 call read mwcc word 7 (`fn_8004FB98`) instead of word 9
+  (`fn_8004FC18`, the retail slot at `0x24`), and `fn_8004E1C0` called mwcc
+  word 0 (a header word, null); after it, stage 3 runs the real
+  `fn_8004FC18` and stage 6 reaches the same null-pool fault as the others
+  instead of a wild call.
+- **The remaining first blocker is the engine default memory pool,
+  `lbl_802334E4`.** Stages 3-6 end in `fn_80058F80` (`igA_58f80.cpp:12`)
+  dereferencing it while it is null. In the retail boot it must be non-null
+  before `fn_8001CA00` runs, but no code linked in the port writes it: the two
+  writers in the image are `fn_8001E258` (called from `fn_8001CAD8`, the
+  context teardown at the end of `fn_1_8`) and `fn_8004FF48` (the pool
+  initialiser, mwcc slot 0x30 of the same singleton). The initialisation that
+  runs before the boot entry is not decompiled yet, so the port does not
+  invent it. Stage 3 additionally hits the `fn_8004F5F8` stub.
+- Stage 7 still blocks on `lbl_1_bss_730` being null (`rel_40a8.cpp:93`): the
+  boot manager `fn_1_344` is created by `fn_1_8` after `fn_1_208`, and the
+  stage calls `fn_1_4030` directly.
+- `port/src/port_runtime.c`: a fault now prints a `backtrace()` (symbolize
+  with `addr2line -e <binary> -f -C <address>`) and the i386 registers, since
+  no debugger is installed here; this is what found the vtable shift.
+- `fn_8004E088` (DOL 0x8004E088, retail `malloc(size + align)`) is a port
+  replacement now (`gc_replacements.c`) instead of a trap stub.
+- `boot_stubs.py --stubs build/port-x86-32/stubs.txt --root fn_1_8`: 4636
+  functions reached, 257 still stubs (the same order of magnitude as the
+  host-dev list; the list moves with every unit added).
+- The GameCube build stays green after the `ig_vtable.h` and unit edits (both
+  retail hashes OK; the changes are `#ifdef PORT` only).

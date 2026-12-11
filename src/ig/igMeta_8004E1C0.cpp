@@ -6,6 +6,12 @@
 #include "ig/ig_types.h"
 
 struct EngineSingleton {
+#ifdef PORT
+    /* The host C++ ABI's vptr points past two header words, mwcc's at the
+     * table start: the dummies put setMode at mwcc offset 8 (retail slot 0). */
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
     virtual void setMode(int mode);
 };
 

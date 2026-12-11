@@ -161,7 +161,7 @@ extern "C" void fn_1_5BD04(void* self_) {
     }
 
     void* w38 = *(void**)B(self, 0x38);
-    s32 mode = *(s32*)B(self, 0xC);
+    u8 mode = *(u8*)B(self, 0xC);
     s8 state = *(s8*)B(w38, 0x1E);
 
     switch (mode) {
@@ -324,7 +324,7 @@ extern "C" void fn_1_5C6FC(void* self_) {
         fn_1_6C5CC(w, &lbl_1_rodata_146D4, 0.5f);
     }
 
-    s32 mode = *(s32*)B(self, 0xC);
+    u8 mode = *(u8*)B(self, 0xC);
     if (mode_slot(mode) != 4) {
         set_widget(w, *(u8*)B(src, 0x30) != 0 ? 1 : 0, 0);
     } else {
@@ -359,16 +359,16 @@ extern "C" void fn_1_5C6FC(void* self_) {
     if (*(s32*)B(lbl_1_bss_28B0, 0x24C) < 6 && mode_slot(mode) != 4) {
         if (*(u8*)B(src, 0x30) != 0) {
             u8 ok = 0;
-            if (*(s32*)B(w, 0x1E) == 1 && *(u8*)B(w, 0x1C) != 0) ok = 1;
+            if (*(u8*)B(w, 0x1E) == 1 && *(u8*)B(w, 0x1C) != 0) ok = 1;
             if (ok == 0) {
-                *(s16*)B(w, 0x18) = -1;
+                *(s32*)B(w, 0x18) = -1;
                 set_widget(w, 1, 1);
             }
         } else {
             u8 ok = 0;
             if (*(s8*)B(w, 0x1E) == 0 && *(u8*)B(w, 0x1C) != 0) ok = 1;
             if (ok == 0) {
-                *(s16*)B(w, 0x18) = -1;
+                *(s32*)B(w, 0x18) = -1;
                 set_widget(w, 0, 1);
             }
         }

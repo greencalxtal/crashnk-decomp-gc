@@ -32,6 +32,12 @@ struct CtxInit {
 
 // The singleton at lbl_802334F8: virtual slots at 8 + 4*n (mwcc layout).
 struct EngineSingleton {
+#ifdef PORT
+    /* mwcc's vptr points at the table start, the host ABI's past two header
+     * words: the dummies make the host read slot n at mwcc offset 8 + 4n. */
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
     virtual void v0();
     virtual void v1();
     virtual void v2();

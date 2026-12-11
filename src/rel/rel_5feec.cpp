@@ -395,7 +395,10 @@ extern "C" void fn_1_60C6C(void* self_, f32* dir, f32 dt, f32 a, f32 b) {
     v[1] = m[1];
     v[2] = m[2] + A<f32>(lbl_1_bss_13AE8, 0x7DC);
     A<f32>(dir, 8) = 0.0f;
-    f32 k = ((hi - lo) * (0.0f / 2.1474836e9f)) + lo;
+    struct VTable { u8 pad[0x2C]; u32 (*fn)(void*); };
+    u8* vtobj = B(lbl_1_bss_13AE8, 0x760);
+    u32 r = (*(VTable**)vtobj)->fn(vtobj);
+    f32 k = ((hi - lo) * ((f32)r / 2.1474836e9f)) + lo;
     v[0] += m[0] * k;
     v[1] += m[1] * k;
     v[2] += 0.0f * k;

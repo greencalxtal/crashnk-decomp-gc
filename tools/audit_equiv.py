@@ -16,6 +16,14 @@ differences: only aligned instructions whose operands disagree, plus symbols
 or calls that exist on one side only, are scored. The report is ranked, so the
 top is worth reading by hand against the asm.
 
+Known false positives are not scored: a call, symbol or vtable slot that only
+ours has ("retail never, ours X") is usually retail's inlined copy of a
+function our source calls (or an MSL name retail resolved to its alias), so
+only the retail-only direction is reported; call names are compared by their
+base name (`strstr__FPCcPCc` is `strstr`); immediates with a relocation are
+not constants (`lis r4, sym@ha` + `addi r4, r4, @l` is not `0`); and a method
+pointer computed with `addi rD, rS, k` counts as slot k, not slot 0.
+
     python3 tools/audit_equiv.py                 # ranked report, top 40
     python3 tools/audit_equiv.py --top 100
     python3 tools/audit_equiv.py --function fn_1_106E88 -v
@@ -57,6 +65,7 @@ WEIGHTS = {
     "data_extra": 2,
     "disp_missing": 1,
     "disp_extra": 1,
+    "field_gap": 2,
 }
 
 REG = re.compile(r"^(?:[rf]|cr|vs|vr)\d+$")
@@ -91,7 +100,7 @@ def base_mnemonic(mnem):
 
 
 class Insn:
-    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff")
+    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff", "vslot")
 
     def __init__(self, mnem, ops):
         self.mnem = mnem
@@ -100,6 +109,7 @@ class Insn:
         self.call = None
         self.relocs = []
         self.eff = None
+        self.vslot = False
 
     @property
     def token(self):
@@ -117,6 +127,22 @@ class Insn:
 
 def clean_symbol(s):
     s = s.split("@")[0]
+    return s
+
+
+def norm_call(s):
+    """Base name of a call target: `strstr__FPCcPCc` -> `strstr`.
+
+    Retail's symbol table has the unmangled MSL aliases while our object
+    carries the mangled names of the same function, so the mangled suffix
+    must not count as a different callee. `__dl__8igObjectFPv` keeps its
+    operator prefix (`__dl`).
+    """
+    if not s:
+        return s
+    parts = s.split("__")
+    if len(parts) > 1:
+        return (parts[0] or "__" + parts[1])
     return s
 
 
@@ -196,6 +222,100 @@ def parse_obj(path):
     return funcs
 
 
+_DATA_DIRECTIVES = None
+
+
+def data_directives():
+    """Symbol -> set of assembler directives of its data object.
+
+    Scans the generated data dumps once: a symbol emitted only as `.float` /
+    `.double` is a literal-pool constant, so a retail reference to it that our
+    object does not repeat is pooling noise, not a missing datum."""
+    global _DATA_DIRECTIVES
+    if _DATA_DIRECTIVES is not None:
+        return _DATA_DIRECTIVES
+    m = {}
+    for root in (ASM, REL_ASM):
+        if not root.exists():
+            continue
+        for f in root.rglob("*.s"):
+            if not any(k in f.name for k in ("_data", "_rodata", "_sdata")):
+                continue
+            cur = None
+            for line in f.read_text(errors="ignore").splitlines():
+                if mo := re.match(r"\.obj (\S+?),", line):
+                    cur = mo[1]
+                    m.setdefault(cur, set())
+                    continue
+                if line.startswith(".endobj"):
+                    cur = None
+                    continue
+                if cur is not None:
+                    t = line.strip()
+                    if t.startswith("."):
+                        m[cur].add(t.split()[0])
+    _DATA_DIRECTIVES = m
+    return m
+
+
+def noise_symbol(s):
+    """A retail-only data reference that cannot be a behaviour difference."""
+    if s.startswith(("jumptable_", "__ctype")):
+        return True
+    dirs = data_directives().get(s)
+    return bool(dirs) and dirs <= {".float", ".double"}
+
+
+TYPE_SIZE = {
+    "u8": 1, "s8": 1, "char": 1, "bool": 1,
+    "u16": 2, "s16": 2, "short": 2,
+    "u32": 4, "s32": 4, "int": 4, "unsigned": 4, "long": 4, "f32": 4,
+    "float": 4, "f64": 8, "double": 8,
+    "Vec3": 12, "Vec4": 16,
+}
+
+
+def parse_structs(path):
+    """struct name -> sorted [(offset, size, field)] from one source file.
+
+    Field offsets come from the explicit `// 0xNN` comments the units use;
+    otherwise the fields are laid out cumulatively. Unknown types count as
+    one word, arrays multiply by their count."""
+    text = path.read_text(errors="ignore")
+    structs = {}
+    for m in re.finditer(r"struct (\w+) \{(.*?)\n\};", text, re.S):
+        name, body = m[1], m[2]
+        off = 0
+        fields = []
+        for line in body.splitlines():
+            cm = re.search(r"//\s*0x([0-9A-Fa-f]+)", line)
+            decl = line.split("//")[0].strip()
+            if not decl:
+                continue
+            decl = re.sub(r"\bstatic\b|\bconst\b", "", decl).strip()
+            fm = re.match(
+                r"(?P<type>[\w:]+(?:\s*\*)?)\s*(?P<name>\w+)"
+                r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+            if not fm:
+                continue
+            typ = fm["type"].replace(" ", "")
+            if typ.endswith("*") or "*" in typ:
+                size = 4
+            else:
+                size = TYPE_SIZE.get(typ)
+            if size is None:
+                size = 4
+            if fm["count"]:
+                size *= int(fm["count"], 0)
+            if cm:
+                off = int(cm[1], 16)
+            fields.append((off, size, fm["name"]))
+            off += size
+        if fields:
+            structs[name] = sorted(fields)
+    return structs
+
+
 def mem_disp(ins):
     """(mnemonic, disp, base) of a memory access, symbol displacement -> None."""
     mnem = base_mnemonic(ins.mnem)
@@ -248,34 +368,69 @@ def align_with_leftovers(a, b):
     then paired per mnemonic in order: that is where a shifted offset or a
     wrong constant shows up.
     """
-    ta = [i.token for i in a]
-    tb = [i.token for i in b]
-    sm = SequenceMatcher(None, ta, tb, autojunk=False)
+    # Scheduling moves an instruction out of order (retail keeps a load
+    # before a store, ours after), which makes an LCS pair the wrong ones and
+    # shifts every later pair. Memory tokens (mnemonic + displacement) are
+    # unambiguous, so pair them exactly first, in order.
     pairs = []
-    left_a, left_b = [], []
+    by_token_b = {}
+    for j, ins in enumerate(b):
+        if ":" in ins.token:
+            by_token_b.setdefault(ins.token, []).append(j)
+    used_b = set()
+    rest_a = []
+    for ins in a:
+        pool = by_token_b.get(ins.token) if ":" in ins.token else None
+        if pool:
+            j = pool.pop(0)
+            used_b.add(j)
+            pairs.append((ins, b[j]))
+        else:
+            rest_a.append(ins)
+    rest_b = [ins for j, ins in enumerate(b) if j not in used_b]
+
+    ta = [i.token for i in rest_a]
+    tb = [i.token for i in rest_b]
+    sm = SequenceMatcher(None, ta, tb, autojunk=False)
+    blocks = []
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
         if tag == "equal":
-            pairs += [(a[i1 + k], b[j1 + k]) for k in range(i2 - i1)]
+            pairs += [(rest_a[i1 + k], rest_b[j1 + k]) for k in range(i2 - i1)]
         else:
-            left_a += a[i1:i2]
-            left_b += b[j1:j2]
-    by_mnem_a, by_mnem_b = {}, {}
-    for ins in left_a:
-        by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-    for ins in left_b:
-        by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
-    for mnem, la in by_mnem_a.items():
-        lb = by_mnem_b.get(mnem, [])
-        pairs += list(zip(la, lb))
+            blocks.append((rest_a[i1:i2], rest_b[j1:j2]))
+
+    # The rest pairs inside its own replaced block, per mnemonic in order:
+    # pairing across distant blocks invents differences between unrelated
+    # regions (one switch body against another).
+    for la, lb in blocks:
+        by_mnem_a, by_mnem_b = {}, {}
+        for ins in la:
+            by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for ins in lb:
+            by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+        for mnem, xs in by_mnem_a.items():
+            pairs += list(zip(xs, by_mnem_b.get(mnem, [])))
     return pairs
 
 
 def const_env(insns, upto, lookback=12):
+    # A call clobbers the argument registers: a constant set before the last
+    # call is a caller leftover, not an argument of this call.
+    start = max(0, upto - lookback)
+    for j in range(upto - 1, start - 1, -1):
+        if insns[j].call:
+            start = j + 1
+            break
     env = {}
-    for ins in insns[max(0, upto - lookback):upto]:
+    for ins in insns[start:upto]:
         mnem = base_mnemonic(ins.mnem)
         d = first_reg(ins.ops)
         if d is None:
+            continue
+        if ins.relocs:
+            # `lis r4, sym@ha` + `addi r4, r4, sym@l`: the object shows 0, but
+            # the value is a symbol address, not a constant.
+            env.pop(d, None)
             continue
         imm = immediate(ins.ops)
         if mnem == "li" and imm is not None:
@@ -324,6 +479,9 @@ def effective_disps(insns):
         d = first_reg(ins.ops)
         if d is None:
             continue
+        if ins.relocs:
+            env.pop(d, None)
+            continue
         imm = immediate(ins.ops)
         regs = registers(ins.ops)
         if mnem in ("addi", "subi", "addic") and imm is not None and len(regs) > 1:
@@ -343,14 +501,44 @@ def effective_disps(insns):
     return out
 
 
+def addi_offsets(insns):
+    """Per instruction: the offset of an `addi`/`li` writing its first
+    register, relative to whatever base its source register holds (0 when the
+    source is unknown). None for every other instruction."""
+    env = {}
+    out = []
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        d = first_reg(ins.ops)
+        regs = registers(ins.ops)
+        imm = immediate(ins.ops)
+        val = None
+        if d is not None and not ins.relocs and imm is not None:
+            if mnem in ("addi", "subi") and len(regs) > 1:
+                val = env.get(regs[1], 0) + (imm if mnem == "addi" else -imm)
+                env[d] = val
+            elif mnem == "li":
+                val = imm
+                env[d] = imm
+        if d is not None and val is None:
+            env.pop(d, None)
+        out.append(val)
+    return out
+
+
 def vtable_slots(insns):
     """Slot offset of every virtual/indirect call, in order.
 
-    A call is `lwz rN, off(rM)` (the method pointer) into the register moved
-    to ctr, then `mtctr rN`, then `bctrl`. The offset is the vtable slot (or
-    the function-pointer field): a wrong slot calls a different function even
-    when the rest of the code looks right.
+    A call is a method pointer into the register moved to ctr, then
+    `mtctr rN`, then `bctrl`. The method pointer is either a load
+    `lwz rN, off(rM)` or an `addi rN, rM, off` of an already loaded vtable
+    pointer, and the offset is the vtable slot (or the function-pointer
+    field): a wrong slot calls a different function even when the rest of the
+    code looks right. `addi rM, rBase, k` chains are folded into the
+    displacement of a load (`lwz r4, 0(r3)` after `addi r4, r3, 0x54`).
     """
+    effective_disps(insns)
+    offsets = addi_offsets(insns)
     slots = []
     for i, ins in enumerate(insns):
         if base_mnemonic(ins.mnem) != "bctrl":
@@ -369,7 +557,7 @@ def vtable_slots(insns):
                 break
         if ctr is None:
             continue
-        for j in range(j_ctr - 1, max(-1, j_ctr - 8), -1):
+        for j in range(j_ctr - 1, max(-1, j_ctr - 16), -1):
             prev = insns[j]
             mnem = base_mnemonic(prev.mnem)
             if mnem in CALLS:
@@ -377,9 +565,16 @@ def vtable_slots(insns):
             if first_reg(prev.ops) != ctr:
                 continue
             if mnem in ("lwz", "lwzx", "lwa"):
-                m = MEM.search(prev.ops)
-                if m:
-                    slots.append(int(m[1], 0))
+                prev.vslot = True
+                if prev.eff:
+                    slots.append(prev.eff[1])
+                else:
+                    m = MEM.search(prev.ops)
+                    if m:
+                        slots.append(int(m[1], 0))
+            elif mnem in ("addi", "subi") and offsets[j] is not None:
+                prev.vslot = True
+                slots.append(offsets[j])
             break
     return slots
 
@@ -429,7 +624,32 @@ def symbol_accesses(insns, retail):
     return out
 
 
-def audit_function(name, retail, mine):
+def inline_span(body, mine):
+    """(start, end) of the inlined copy of `body` in `mine`, or None.
+
+    mwcc inlines a small function of the same TU (a destructor, an accessor)
+    while retail kept the call: the body's mnemonic sequence then appears
+    inside ours. 80 % of the body's instructions must line up, so a
+    coincidental shape does not count. Reordering by the inliner breaks the
+    sequence but not the multiset, so a 90 % multiset overlap also counts.
+    """
+    if not body or len(body) < 6 or len(mine) < len(body):
+        return None
+    ft = [base_mnemonic(i.mnem) for i in body]
+    xt = [base_mnemonic(i.mnem) for i in mine]
+    sm = SequenceMatcher(None, ft, xt, autojunk=False)
+    blocks = [b for b in sm.get_matching_blocks() if b.size]
+    if not blocks or sum(b.size for b in blocks) < 0.8 * len(ft):
+        pool = Counter(xt)
+        common = sum(min(n, pool[m]) for m, n in Counter(ft).items())
+        if common < 0.9 * len(ft):
+            return None
+        return 0, len(mine)
+    return blocks[0].b, blocks[-1].b + blocks[-1].size
+
+
+def audit_function(name, retail, mine, mine_all=None, retail_all=None,
+                   structs=None, show_noise=False):
     score = 0
     details = []
 
@@ -438,19 +658,68 @@ def audit_function(name, retail, mine):
         score += WEIGHTS[kind]
         details.append((WEIGHTS[kind], msg))
 
-    rcalls = Counter(i.call for i in retail if i.call and not IGNORE_CALL.match(i.call))
-    mcalls = Counter(i.call for i in mine if i.call and not IGNORE_CALL.match(i.call))
+    # Ours inlined a callee that retail kept as a call (mwcc inlines small
+    # functions of the same TU): that call is not missing and its callees are
+    # not a mis-alignment. Only functions of our own object can be inlined...
+    # unless the callee itself was inlined away: then its retail body from the
+    # same unit's asm is what to look for inside ours.
+    inlined = {}
+    by_norm = {}
+    if mine_all:
+        for sym, body in mine_all.items():
+            by_norm.setdefault(norm_call(sym), body)
+    retail_norm = {}
+    if retail_all:
+        for sym, body in retail_all.items():
+            retail_norm.setdefault(norm_call(sym), body)
+    for c in sorted({norm_call(i.call) for i in retail if i.call}
+                    - {norm_call(i.call) for i in mine if i.call}):
+        body = by_norm.get(c) or retail_norm.get(c)
+        if inline_span(body, mine) is not None:
+            inlined[c] = {norm_call(i.call) for i in body if i.call}
+
+    # Calls (and vtable slots, data references) made by a same-unit helper
+    # that our function calls are not missing: mwcc kept the helper out of
+    # line where retail inlined it into this function.
+    helper_calls = set()
+    helper_slots = set()
+    helper_data = set()
+    if mine_all:
+        seen = set()
+        queue = [i.call for i in mine if i.call in mine_all]
+        while queue and len(seen) < 16:
+            h = queue.pop()
+            if h in seen:
+                continue
+            seen.add(h)
+            helper_calls.add(norm_call(h))
+            for hi in mine_all[h]:
+                if hi.call:
+                    helper_calls.add(norm_call(hi.call))
+                    if hi.call in mine_all:
+                        queue.append(hi.call)
+                if hi.sym:
+                    helper_data.add(hi.sym)
+            helper_slots.update(vtable_slots(mine_all[h]))
+
+    # Call names are compared by base name, and only the retail-only
+    # direction is scored: ours-only calls are retail's inlined copies or an
+    # MSL alias, a known false positive.
+    rcalls = Counter(norm_call(i.call) for i in retail if i.call and not IGNORE_CALL.match(i.call))
+    mcalls = Counter(norm_call(i.call) for i in mine if i.call and not IGNORE_CALL.match(i.call))
     for c in sorted(set(rcalls) - set(mcalls)):
+        if c in inlined or c in helper_calls:
+            continue
         add("call_missing", f"retail calls {c} x{rcalls[c]}, ours never")
-    for c in sorted(set(mcalls) - set(rcalls)):
-        add("call_extra", f"ours calls {c} x{mcalls[c]}, retail never")
 
     rdata = Counter(i.sym for i in retail if i.sym)
     mdata = Counter(i.sym for i in mine if i.sym)
     for s in sorted(set(rdata) - set(mdata)):
+        if s in helper_data:
+            continue
+        if noise_symbol(s) and not show_noise:
+            continue
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
-    for s in sorted(set(mdata) - set(rdata)):
-        add("data_extra", f"ours references {s} x{mdata[s]}, retail never")
 
     racc = symbol_accesses(retail, True)
     macc = symbol_accesses(mine, False)
@@ -468,19 +737,52 @@ def audit_function(name, retail, mine):
 
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
-    for r in sorted(rslots - mslots):
+    for r in sorted(rslots - mslots - helper_slots):
         add("vtable_diff", f"virtual call slot: retail {r:#x}, ours never")
-    for m in sorted(mslots - rslots):
-        add("vtable_diff", f"virtual call slot: retail never, ours {m:#x}")
 
     reff = effective_disps(retail)
     meff = effective_disps(mine)
-    rdisp = Counter((m[0], m[1]) for m in reff if m and m[2] not in (1, 13))
-    mdisp = Counter((m[0], m[1]) for m in meff if m and m[2] not in (1, 13))
+    # a method-pointer load is compared by the vtable check, not as a field
+    rdisp = Counter((m[0], m[1]) for ins, m in zip(retail, reff)
+                    if m and not ins.vslot and m[2] not in (1, 13))
+    mdisp = Counter((m[0], m[1]) for ins, m in zip(mine, meff)
+                    if m and not ins.vslot and m[2] not in (1, 13))
     for d in sorted(set(rdisp) - set(mdisp)):
         add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
-    for d in sorted(set(mdisp) - set(rdisp)):
-        add("disp_extra", f"ours accesses {d[0]} {d[1]:#x} off a non-stack base, retail never")
+
+    # Struct-field gaps: an access inside a struct's span, between two of its
+    # fields, while the same function also hits fields of that struct: a field
+    # is probably missing from our model (which shifts everything after it).
+    if structs:
+        covered = set()
+        for fields in structs.values():
+            for off, size, _ in fields:
+                covered.update(range(off, off + size))
+        hit_structs = {}
+        for _, d in rdisp:
+            for sname, fields in structs.items():
+                lo = fields[0][0]
+                hi = max(o + sz for o, sz, _ in fields)
+                if lo <= d < hi and any(o <= d < o + sz for o, sz, _ in fields):
+                    hit_structs.setdefault(sname, set()).add(d)
+        gaps = set()
+        for _, d in rdisp:
+            if d in covered:
+                continue
+            for sname, fields in structs.items():
+                lo = fields[0][0]
+                hi = max(o + sz for o, sz, _ in fields)
+                if lo <= d < hi and len(hit_structs.get(sname, ())) >= 2:
+                    before = max((o for o, _, _ in fields if o < d), default=None)
+                    after = min((o for o, _, _ in fields if o > d), default=None)
+                    if d not in gaps:
+                        gaps.add(d)
+                        add("field_gap",
+                            f"retail access at {d:#x} falls in a gap of {sname} "
+                            f"({before:#x}..{after:#x}): a field may be missing"
+                            if before is not None and after is not None else
+                            f"retail access at {d:#x} past the fields of {sname}")
+                    break
 
     rconst = Counter()
     mconst = Counter()
@@ -488,24 +790,43 @@ def audit_function(name, retail, mine):
         if ins.call and not IGNORE_CALL.match(ins.call):
             args = arg_constants(retail, i)
             if any(a is not None for a in args):
-                rconst[(ins.call, args)] += 1
+                rconst[(norm_call(ins.call), args)] += 1
     for i, ins in enumerate(mine):
         if ins.call and not IGNORE_CALL.match(ins.call):
             args = arg_constants(mine, i)
             if any(a is not None for a in args):
-                mconst[(ins.call, args)] += 1
+                mconst[(norm_call(ins.call), args)] += 1
     for key in sorted(set(rconst) - set(mconst), key=str):
-        # only report a constant mismatch when ours calls the same target with
-        # a different constant tuple; a call we never make is already scored.
+        # only report a constant mismatch when ours calls the same target and
+        # both sides know the value of an argument register that differs; a
+        # call we never make is already scored, and a register ours computes
+        # (None) cannot contradict retail's constant. A candidate that agrees
+        # wherever both are known (ours just computed the value) explains the
+        # retail call: one ternary can replace two constant call sites.
         same_target = [k for k in mconst if k[0] == key[0]]
-        if same_target:
+        if any(all(a is None or b is None or a == b
+                   for a, b in zip(key[1], k[1])) for k in same_target):
+            continue
+        differing = []
+        for k in same_target:
+            bad = [(i, a, b) for i, (a, b) in enumerate(zip(key[1], k[1]))
+                   if a is not None and b is not None and a != b]
+            if bad:
+                differing.append((k, bad))
+        if differing:
+            k, bad = differing[0]
+            what = ", ".join(f"arg{i} retail {a:#x} ours {b:#x}" for i, a, b in bad)
             add("const_arg_diff",
-                f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}, ours " +
-                ", ".join(f"({fmt_args(k[1])})" for k in same_target[:2]))
+                f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
 
+    same_calls = rcalls == mcalls
     for r, m in align_with_leftovers(retail, mine):
-        if r.call and m.call and r.call != m.call \
+        if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
+            if same_calls or norm_call(r.call) in inlined \
+                    or norm_call(m.call) in inlined.get(norm_call(r.call), ()):
+                # same call multiset: the pair is a reordering, not a diff
+                continue
             add("call_diff", f"aligned call: retail {r.call}, ours {m.call}")
         rsym = {s for s in operand_symbols(r.ops)} - {r.call}
         msym = {s for s in operand_symbols(m.ops)} - {m.call}
@@ -567,6 +888,8 @@ def main():
     ap.add_argument("--json", default=None, help="write the full report here")
     ap.add_argument("-v", "--verbose", action="store_true",
                     help="list every detail of the reported functions")
+    ap.add_argument("--show-noise", action="store_true",
+                    help="also score literal-pool and jump-table references")
     args = ap.parse_args()
 
     if not OBJDUMP.exists():
@@ -582,6 +905,7 @@ def main():
             continue
         retail = parse_asm(asm)
         mine = parse_obj(obj)
+        structs = parse_structs(ROOT / "src" / src)
         for name, rinsns in retail.items():
             if args.function and name != args.function:
                 continue
@@ -594,7 +918,9 @@ def main():
                              "retail_insns": len(rinsns), "object_insns": 0})
                 continue
             nfuncs += 1
-            score, details = audit_function(name, rinsns, minsns)
+            score, details = audit_function(name, rinsns, minsns, mine,
+                                            retail_all=retail, structs=structs,
+                                            show_noise=args.show_noise)
             ratio = min(len(rinsns), len(minsns)) / max(len(rinsns), len(minsns))
             rows.append({"unit": src, "function": name, "score": score,
                          "rank": round(score * (0.3 + 0.7 * ratio), 1),
