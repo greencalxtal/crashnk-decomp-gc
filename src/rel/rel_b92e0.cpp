@@ -217,7 +217,7 @@ void fn_1_B7744(void* self, void* a2, s32 a3, void* a4, s32 a5, s32 a6,
                 void* a7, f32 f1, f32 f2);
 void fn_1_B77C4(void* self, s32 a);
 void fn_1_B6EBC(void* self, f32 v);
-void fn_1_B6EC4(void* self);
+void fn_1_B6EC4(void* self, const f32* v);
 void fn_1_B782C(void* self);
 void fn_1_B79AC(void* self);
 void fn_1_B9F48(void* self, s32 a);
@@ -287,7 +287,7 @@ void fn_1_B94E4(Obj* self, void* unused) {
             f32 dot = m->f10 * self->f80 + m->f14 * self->f84 +
                       m->f18 * self->f88;
             if (dot < 0.0f) {
-                fn_1_B6EC4(self);
+                fn_1_B6EC4(self, &m->f10);
                 fn_1_B9F48(self, 0);
                 m = ((Sub*)self->p70)->p2C->p0;
                 self->fA0 = m->f10;
