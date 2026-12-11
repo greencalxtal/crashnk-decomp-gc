@@ -700,8 +700,9 @@ def call_arg_states(insns):
             continue
         if mnem in CALLS:
             continue
+        # only a GPR first operand is a written GPR (lfs f1, 0(r5) reads r5)
         writes = mnem not in STORES and mnem not in NOWRITE and regs \
-            and not ins.ops.lstrip().startswith("cr")
+            and re.match(r"\s*r\d", ins.ops) is not None
         dst = regs[0] if writes else None
         srcs = regs[1:] if writes else regs
         for r in srcs:
@@ -735,7 +736,8 @@ def stores_via_r3(insns):
             elif not m and mnem.endswith("x") and any(r in alias for r in regs[1:3]):
                 n += 1           # stwx rS, rA, rB
             continue
-        if mnem in NOWRITE or mnem in CALLS or not regs:
+        if mnem in NOWRITE or mnem in CALLS or not regs \
+                or re.match(r"\s*r\d", ins.ops) is None:
             continue
         dst = regs[0]
         if mnem in ("mr", "or") and len(regs) >= 2 and regs[1] in alias \
