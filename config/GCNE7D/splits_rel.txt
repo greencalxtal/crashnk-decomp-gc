@@ -8014,7 +8014,7 @@ rel/rel_1058fc.cpp:
 rel/rel_1059cc.cpp:
 	.text       start:0x001059CC end:0x00105ACC
 
-auto/tu_105acc.cpp:
+rel/equiv_105acc.cpp:
 	.text       start:0x00105ACC end:0x00106180
 
 rel/twins/t_106180.cpp:
