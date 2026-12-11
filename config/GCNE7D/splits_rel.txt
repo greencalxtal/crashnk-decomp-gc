@@ -5595,7 +5595,10 @@ rel/twins/t_0c1ee8.cpp:
 	.text       start:0x000C1EE8 end:0x000C1F24
 
 auto/tu_0c1f24.cpp:
-	.text       start:0x000C1F24 end:0x000C28A8
+	.text       start:0x000C1F24 end:0x000C26BC
+
+rel/rel_c26bc.cpp:
+	.text       start:0x000C26BC end:0x000C28A8
 
 rel/twins/t_0c28a8.cpp:
 	.text       start:0x000C28A8 end:0x000C28D8
