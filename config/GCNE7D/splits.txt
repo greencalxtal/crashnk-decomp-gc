@@ -6953,6 +6953,9 @@ ig/igA_800A70D8.cpp:
 ig/igA_800A7B64.cpp:
 	.text       start:0x800A7B64 end:0x800A82D4
 
+ig/igA_800A82D4.cpp:
+	.text       start:0x800A82D4 end:0x800A8D18
+
 ig/igA_800A8D18.cpp:
 	.text       start:0x800A8D18 end:0x800A8FA0
 
