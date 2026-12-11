@@ -16313,7 +16313,13 @@ rel/twins/t_216fc8.cpp:
 	.text       start:0x00216FC8 end:0x00216FD8
 
 auto/tu_216fd8.cpp:
-	.text       start:0x00216FD8 end:0x002180B8
+	.text       start:0x00216FD8 end:0x0021736C
+
+rel/rel_21736c.cpp:
+	.text       start:0x0021736C end:0x00217A8C
+
+auto/tu_217a8c.cpp:
+	.text       start:0x00217A8C end:0x002180B8
 
 rel/twins/t_2180b8.cpp:
 	.text       start:0x002180B8 end:0x002180D8
