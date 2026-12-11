@@ -15,7 +15,7 @@ extern "C" u8 lbl_1_data_23150[];
 extern "C" void* lbl_802422C8;
 extern "C" void* lbl_802329D0;
 
-extern "C" void* fn_80056B18();
+extern "C" void* fn_80056B18(void* meta);
 extern "C" void fn_800566BC(void* a, void* b, int c);
 extern "C" void* fn_80056674(void* a, void* b);
 extern "C" void* fn_800575B0(void* a);
@@ -24,7 +24,7 @@ extern "C" void fn_80056738(void* a, void* b, void* c, void* d, void* e);
 extern "C" void fn_1_198BA0() {
     void* a = lbl_1_bss_4A4EC;
     u8* d = lbl_1_data_23150;
-    void* x = fn_80056B18();
+    void* x = fn_80056B18(a);
     fn_800566BC(a, d + 0x18, 1);
     void* q = fn_80056674(a, x);
     if (lbl_802422C8 == 0) {

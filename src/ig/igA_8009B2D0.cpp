@@ -10,7 +10,7 @@ extern void* lbl_80239770;
 extern char lbl_80204038[];
 extern void* lbl_80239688;
 
-void* fn_80056B18();
+void* fn_80056B18(void* meta);
 void fn_800566BC(void* object, void* table, igS32 count);
 void* fn_80056674(void* object, void* value);
 void fn_80056738(void* object, void* a, void* b, void* c, void* value);
@@ -21,7 +21,7 @@ void fn_8009AFF8();
 extern "C" void fn_8009B2D0() {
     void* object = lbl_80239770;
     char* base = lbl_80204038;
-    void* value = fn_80056B18();
+    void* value = fn_80056B18(object);
     fn_800566BC(object, base + 0x1C, 2);
     void* item = fn_80056674(object, value);
     if (lbl_80239688 == 0)
