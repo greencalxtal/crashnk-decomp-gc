@@ -2755,13 +2755,13 @@ rel/rel_59fb0.cpp:
 rel/rel_59fb8.cpp:
 	.text       start:0x00059FB8 end:0x0005A3AC
 
-auto/tu_05a3ac.cpp:
+rel/rel_5a3ac.cpp:
 	.text       start:0x0005A3AC end:0x0005A77C
 
 rel/rel_5a77c.cpp:
 	.text       start:0x0005A77C end:0x0005A830
 
-auto/tu_05a830.cpp:
+rel/rel_5a830.cpp:
 	.text       start:0x0005A830 end:0x0005A978
 
 rel/rel_5a978.cpp:
@@ -2782,14 +2782,26 @@ rel/rel_5b004.cpp:
 rel/twins/t_05b374.cpp:
 	.text       start:0x0005B374 end:0x0005B378
 
+rel/rel_5b378.cpp:
+	.text       start:0x0005B378 end:0x0005B938
+
+rel/rel_5b938.cpp:
+	.text       start:0x0005B938 end:0x0005BD04
+
 auto/tu_05b378.cpp:
-	.text       start:0x0005B378 end:0x0005D5A8
+	.text       start:0x0005BD04 end:0x0005D324
+
+rel/rel_5d324.cpp:
+	.text       start:0x0005D324 end:0x0005D5A8
 
 rel/rel_5d5a8.cpp:
 	.text       start:0x0005D5A8 end:0x0005D6C8
 
 auto/tu_05d6c8.cpp:
-	.text       start:0x0005D6C8 end:0x0005FDA8
+	.text       start:0x0005D6C8 end:0x0005F8B8
+
+rel/rel_5fb4c.cpp:
+	.text       start:0x0005F8B8 end:0x0005FDA8
 
 rel/rel_5fda8.cpp:
 	.text       start:0x0005FDA8 end:0x0005FEEC
