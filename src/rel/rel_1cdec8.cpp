@@ -11,7 +11,7 @@ extern "C" {
 extern char lbl_1_data_26DA0;
 void fn_800590E4(void*);
 void fn_1_1CE494(void*);
-void* fn_80056688(void*);
+void* fn_80056688(void* meta, void* name);
 void fn_1_1CDEC8(char* self);
 }
 
@@ -32,8 +32,8 @@ extern "C" void fn_1_1CDEC8(char* self) {
         release(*(void**)(self + 0x0C));
     *(void**)(self + 0x0C) = 0;
     fn_1_1CE494(*(void**)(self + 0x10));
-    ((void (*)(char*))(*(void***)self)[0x4C / 4])(self);
-    char* table = (char*)fn_80056688(&lbl_1_data_26DA0);
+    void* meta = ((void* (*)(char*))(*(void***)self)[0x4C / 4])(self);
+    char* table = (char*)fn_80056688(meta, &lbl_1_data_26DA0);
     int offset = *(int*)(table + 8);
     void* member = *(void**)(self + offset);
     if (member != 0)
