@@ -12363,7 +12363,7 @@ rel/twins/t_1af19c.cpp:
 rel/rel_1af214.cpp:
 	.text       start:0x001AF214 end:0x001AF370
 
-auto/tu_1af214.cpp:
+rel/rel_1af370.cpp:
 	.text       start:0x001AF370 end:0x001AF828
 
 rel/twins/t_1af828.cpp:
@@ -13335,7 +13335,10 @@ rel/rel_1da18c.cpp:
 	.text       start:0x001DA18C end:0x001DA230
 
 auto/tu_1da230.cpp:
-	.text       start:0x001DA230 end:0x001DA8F8
+	.text       start:0x001DA230 end:0x001DA4C4
+
+rel/rel_1da4c4.cpp:
+	.text       start:0x001DA4C4 end:0x001DA8F8
 
 rel/rel_1da8f8.cpp:
 	.text       start:0x001DA8F8 end:0x001DAA48
