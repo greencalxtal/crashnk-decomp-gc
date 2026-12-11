@@ -14983,7 +14983,13 @@ rel/twins/t_1f4bdc.cpp:
 	.text       start:0x001F4BDC end:0x001F4BEC
 
 auto/tu_1f4bec.cpp:
-	.text       start:0x001F4BEC end:0x001F5880
+	.text       start:0x001F4BEC end:0x001F5004
+
+rel/rel_1f5004.cpp:
+	.text       start:0x001F5004 end:0x001F5768
+
+auto/tu_1f5768.cpp:
+	.text       start:0x001F5768 end:0x001F5880
 
 rel/twins/t_1f5880.cpp:
 	.text       start:0x001F5880 end:0x001F58E8
