@@ -49,7 +49,7 @@ struct SelfC325C {
 };
 
 extern "C" {
-float sqrtf(float);
+#include "fake_tgmath.h"
 
 void fn_1_6C33C(void* handle, f32* v);
 void fn_1_C34B8(f32* out, const f32* in);
