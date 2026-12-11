@@ -1,0 +1,20 @@
+// REL unit .text 0x219F4..0x21A5C (inside auto/tu_02197c): reset the embedded
+// helper at +0x14, cache its extent and re-run the object's virtual reset.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+extern "C" {
+void fn_1_20CBC(void* helper);
+int fn_1_20EB0(void* helper);
+}
+
+extern "C" void fn_1_219F4(char* self) {
+    fn_1_20CBC(self + 0x14);
+    *(int*)(self + 0x8) = fn_1_20EB0(self + 0x14);
+    *(int*)(self + 0xC) = 0;
+    *(int*)(self + 0x10) = 0;
+    ((void (*)(void*, int, int, int))(*(void***)self)[0x14 / 4])(self, 0, 0, 0);
+}
