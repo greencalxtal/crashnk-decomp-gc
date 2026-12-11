@@ -2782,7 +2782,7 @@ rel/rel_5b378.cpp:
 rel/rel_5b938.cpp:
 	.text       start:0x0005B938 end:0x0005BD04
 
-auto/tu_05b378.cpp:
+auto/tu_05bd04.cpp:
 	.text       start:0x0005BD04 end:0x0005D324
 
 rel/rel_5d324.cpp:
@@ -6360,13 +6360,19 @@ rel/rel_cc280.cpp:
 	.text       start:0x000CC280 end:0x000CC634
 
 auto/tu_0cc634.cpp:
-	.text       start:0x000CC634 end:0x000CD800
+	.text       start:0x000CC634 end:0x000CCACC
+
+rel/rel_ccacc.cpp:
+	.text       start:0x000CCACC end:0x000CD800
 
 rel/rel_cd800.cpp:
 	.text       start:0x000CD800 end:0x000CD874
 
-auto/tu_cd874.cpp:
-	.text       start:0x000CD874 end:0x000CEE98
+auto/tu_0cd874.cpp:
+	.text       start:0x000CD874 end:0x000CDD90
+
+rel/rel_cdd90.cpp:
+	.text       start:0x000CDD90 end:0x000CEE98
 
 rel/rel_cee98.cpp:
 	.text       start:0x000CEE98 end:0x000CEFB4
@@ -6678,7 +6684,7 @@ rel/rel_d53d8.cpp:
 rel/rel_d546c.cpp:
 	.text       start:0x000D546C end:0x000D5794
 
-auto/tu_d5794.cpp:
+auto/tu_0d5794.cpp:
 	.text       start:0x000D5794 end:0x000D5C0C
 
 rel/rel_d5c0c.cpp:
