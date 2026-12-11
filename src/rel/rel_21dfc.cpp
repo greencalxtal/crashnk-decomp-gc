@@ -27,8 +27,6 @@ struct InputInterface {
     virtual void v18();
     virtual void v1C();
     virtual void v20();
-    virtual void v24();
-    virtual void v28();
     virtual u8 v2C();                 // +0x2C
     virtual f32 v30(void* arg);        // +0x30
     virtual u64 v34(void* arg);        // +0x34
