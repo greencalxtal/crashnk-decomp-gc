@@ -29,7 +29,7 @@ struct Node {
 struct Entry {
     igU32 _0;      // 0
     igS32 refs;    // 4
-    char* key;     // 8
+    char key[4];   // 8: the key string is stored inline
 };
 
 struct Owner {
