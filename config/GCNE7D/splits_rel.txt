@@ -6348,7 +6348,7 @@ rel/rel_dbdf0.cpp:
 rel/twins/t_0dbea4.cpp:
 	.text       start:0x000DBEA4 end:0x000DBF0C
 
-auto/tu_0dbf0c.cpp:
+rel/rel_dbf0c.cpp:
 	.text       start:0x000DBF0C end:0x000DC41C
 
 rel/twins/t_0dc41c.cpp:
