@@ -112,7 +112,9 @@ extern "C" void fn_800567D0(igMetaObject* meta) {
             maxSize = size;
         if (field->_25) {
             count++;
-            igS32 v = (igS32)((size - 1) & ~(base - field->_14));
+            // Grows downwards: the field goes below the previous one,
+            // aligned down to its own size.
+            igS32 v = (igS32)((base - field->_14) & ~(size - 1));
             field->_08 = v;
             base = v;
         } else {
@@ -139,8 +141,7 @@ extern "C" void fn_800567D0(igMetaObject* meta) {
 
     m->_5C = (igU16)maxSize;
     if (m->_48 != -1) {
-        igS32 v = ~(base & (maxSize2 - 1));
-        m->_20 = (igU32)-v;
+        m->_20 = (igU32)-(base & ~(maxSize2 - 1));
     }
     m->_24 |= 4;
     fn_8001E968(lbl_802329D0, meta);
