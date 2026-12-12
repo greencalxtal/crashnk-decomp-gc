@@ -1809,6 +1809,116 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 67.8 | meta registration + singleton install: same lazy register, fn_801361BC probe and slot 0x74 call; GC/2.7 keeps the counted local in a callee-saved register where retail spills it to a stack slot (W3 vendor) |
 | `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 67.8 | meta registration + singleton install (twin of fn_1_1E03A8 with other globals): same spill difference (W3 vendor) |
 | `ig/igA_8016A280.cpp` | `fn_8016A280` | 288 | 98.5 | swaps one object list into another with refcounts, then notifies slot 0x68 on every element; holder/dest reloads per iteration, the unsigned count (`cmplw` loop tests) and the refcount sequence match retail, only the callee-saved rotation of self/i/offset differs (retail r29/r30/r28, GC/2.7 r30/r28/r29; a permuter round did not beat it) (W4) |
+| `rel/rel_161d54.cpp` | `fn_1_161D54` | 1004 | 94.6 | mode 4/5 dispatch (the fn_1_14D8A0 family): mode 4 `+0x17`/`+0x60` test with the `+0x34` store or the `1DC54`/`1DD6C` chain, mode 5 writes 4 to `+0x4C` and builds the `1DD44` pair, default `fn_1_145A60` gate returning 0xF; retail tests the node with `mr.` into r6, GC/2.7 uses `cmplwi` on r3 |
+| `rel/rel_162274.cpp` | `fn_1_162274` | 428 | 90.4 | modes 7/4/5 single-node builds (`1DDBC`/`1DC54`/`1DD44`, mode 5 writes 2 to `+0x4C`), default returns 5; node null test and register allocation differ (`fn_1_162420` matches) |
+| `rel/rel_1628c4.cpp` | `fn_1_1628C4` | 168 | 91.9 | zeroes `+0x4C`, builds the `1DD44` node and returns 8 (the `rel_14fe04` shape); retail keeps the node in r6 across the fill, ours in r3 |
+| `rel/rel_162b10.cpp` | `fn_1_162B10` | 428 | 90.4 | modes 7/4/5 single-node builds (`1DDBC`/`1DC54`/`1DD44`, mode 5 writes 2 to `+0x4C`), default returns 0xA; node null test and register allocation differ |
+| `rel/rel_162e3c.cpp` | `fn_1_162E3C` | 268 | 97.8 | builds the `1DD80` node (5 at `+0xC`) when the `+0x34` word is 0x12, else `1DD6C`; node null test differs |
+| `rel/rel_162e3c.cpp` | `fn_1_162F48` | 1004 | 94.6 | mode 1/2 dispatch (161D54 family): mode 1 `+0x17`/`+0x60` test with the `+0x34` store or the `1DCCC`/`1DD6C` chain, mode 2 writes 3 to `+0x4C` and builds the `1DD44` pair, default gate returning 6; node null test is `cmplwi` where retail moves the node to r6 |
+| `rel/rel_1659ec.cpp` | `fn_1_165A24` | 96 | 87.3 | checksum mix loop: same mix/fold sequence; GC/2.7 keeps a counted compare where retail strength-reduces the loop to `bdnz` (the other two functions match) |
+| `rel/rel_165a98.cpp` | `fn_1_165A98` | 288 | 77.2 | slot 0xB4/0xB8/0x88/0x8C gate chain to slot 0xD0 codes 4/0x10/0xB, else slot 0x34; same size and calls, callee-saved register allocation differs |
+| `rel/rel_165be0.cpp` | `fn_1_165BE0` | 20 | 79.0 | returns `+0xC != -1`; GC/2.7 emits a 6-word compare where retail uses the 5-word `subfic`/`subfe` sequence |
+| `rel/rel_165c18.cpp` | `fn_1_165C18` | 112 | 91.8 | object init (`1DEEC` vtable at +4, flag byte, -1 words) plus slot 0x68 call; frame and register scheduling differ |
+| `rel/rel_165cd0.cpp` | `fn_1_165CD0` | 96 | 71.4 | slot 0x78 retry loop until 0 (return 1) or -1 (return 0); loop block order and register allocation differ |
+| `rel/rel_165cd0.cpp` | `fn_1_165D30` | 92 | 99.6 | 0x118 alloc through slot 0x1C, construct via fn_1_167684, cache in lbl_1_bss_48EE0; one word differs |
+| `rel/rel_165cd0.cpp` | `fn_1_165D8C` | 96 | 99.2 | slot 0xCC(self,-1) then free through slot 0x2C of self+0, cache cleared; one word differs |
+| `rel/rel_165cd0.cpp` | `fn_1_165DEC` | 184 | 64.7 | guarded open: slot 0xB4 gate, state 2 at +0x30, args at +0xC/+0x10, byte at +8 or fn_1_165CD0 tail; register allocation differs |
+| `rel/rel_165cd0.cpp` | `fn_1_165EA4` | 324 | 80.3 | guarded close: slot 0xB4/0xB8/0x78 gates, CARDUnmount, state cleared, slot 0xD4 on error; register allocation differs |
+| `rel/rel_166098.cpp` | `fn_1_166098` | 112 | 99.6 | name copy to +0x69, index clear, slot 0x20; one word differs |
+| `rel/rel_166098.cpp` | `fn_1_166108` | 428 | 89.1 | card entry enumeration (fn_1_167AA8/CARDGetAttributes/fn_8018B898 chain, 0x30-byte entries); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1663B0` | 316 | 85.9 | CARDDeleteAsync wrapper (state 0xA) under the slot 0xB4/0xB8 guards; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1664EC` | 388 | 73.6 | alignment gate `(arg2 & 3) == 3`, fn_8018A864 probe, slot 0x68 + fn_1_167CD4; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166670` | 484 | 77.0 | slot 0x88/0x8C size gate, CARDCreateAsync (state 0xC), slot 0x9C size; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166854` | 316 | 81.6 | fn_1_167C50 mount path (state 0xF); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166990` | 276 | 82.1 | callback kick with args at +0x50/+0x54 (state 0xD); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166AA4` | 304 | 83.7 | slot 0x6C kick with args at +0x50/+0x54 (state 0xE); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166BD4` | 500 | 88.1 | seek clamp by mode (add / cap-minus / set, clamped to slot 0x4C cap), fn_8018B070 reseek (state 0x10); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166DC8` | 240 | 82.5 | fn_8018B898 file-info read, returns the +0x20 word; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166EB8` | 460 | 82.6 | attribute rewrite (clear bit 2, set 0x10/8 from entry bytes), fn_8018BF4C (state 0x11); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167084` | 340 | 83.0 | attribute query into entry bytes 0-5; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1671D8` | 312 | 83.1 | CARDFormatAsync on the singleton (state 0x13); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167310` | 204 | 94.4 | fn_1_167C50 path under inverted guards (state 0x14); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1673DC` | 116 | 92.4 | both channels -1 -> slot 0x78 + slot 0xD4(-3); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167450` | 240 | 87.4 | probe state machine (state 2: CARDProbeEx, 0x2000 size tick or error cleanup, -1 reset); compare scheduling differs |
+| `rel/rel_167550.cpp` | `fn_1_167550` | 112 | 99.6 | slot 0xB4 gate + CARDGetMemSize, returns `(size << 17) & 0xFFF00000` as u16; vtable load register differs (2 words) |
+| `rel/rel_1675d0.cpp` | `fn_1_1675D0` | 76 | 82.1 | round arg up to slot 0xA4 block multiple; `add` operand order and result move scheduling differ |
+| `rel/rel_1675d0.cpp` | `fn_1_16761C` | 72 | 81.7 | block count of the same round-up; same operand-order difference |
+| `rel/rel_167684.cpp` | `fn_1_167700` | 224 | 81.5 | guarded teardown (slots 0x70/0x3C/0x10, fn_1_165C88, fn_80006E00); register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_1677E0` | 60 | 91.7 | seek-window setup under the 32-alignment and size gates; register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_167960` | 140 | 88.0 | copies +0x64 to +0xC8 under the slot 0xB8/+0x68 guard; register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_1679EC` | 140 | 88.0 | copies +0x64 to +0xCC under the same guard; register allocation differs |
+| `rel/rel_167a90.cpp` | `fn_1_167AA8` | 424 | 18.3 | wildcard filename search (`*`/`?` with star backtracking, disk-ID gate via fn_8018B898 + memcmp); same calls and accesses, goto block layout and register allocation differ |
+| `rel/rel_167a90.cpp` | `fn_1_167C50` | 132 | 90.2 | write kick: CARDWriteAsync at +0xB4 or fn_1_167D2C(chan,0) continuation; register allocation differs |
+| `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 71.0 | async completion state machine on the +0x30 state and the result argument (mount/check, create, streaming read/write, status commit, format); retail reloads the singleton and vtables per access, ours caches the singleton, and switch tails are shared |
+| `rel/rel_167a90.cpp` | `fn_1_168718` | 52 | 73.1 | mount callback clearing channels/state on the singleton; retail reloads the singleton per store |
+| `rel/rel_167a90.cpp` | `fn_1_16874C` | 280 | 72.5 | 12-byte node pool ring build (alloc via slot 0x1C, self-linked head, sentinel links); loop register allocation differs |
+| `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 47.6 | intrusive-list walk calling slot 0x10 per node object; retail keeps the cursor in a stack slot and reloads it per iteration, ours keeps it in a register |
+| `rel/rel_1690b4.cpp` | `fn_1_1690B4` | 144 | 94.3 | lazy singleton build (slot 0x1C alloc 0x9F0 + fn_1_1764A8); alloc-result test register differs (4 words) |
+| `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 66.1 | mode-gated sub-object builds (fn_1_1724E0/fn_1_16A300/fn_1_16ED98 with stack args) plus singleton stamps; same calls/accesses, callee-saved register allocation and frame differ |
+| `rel/rel_1694f8.cpp` | `fn_1_169540` | 244 | 95.5 | singleton stamps + slot 0x1C/0x20 pokes + rate adaptation toward `min(delta, 0x32)`; a few words of scheduling differ (`fn_1_1694F8` matches) |
+| `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 53.9 | bitstream reset + bulk/bitwise copy into the destination stream; same accesses, register allocation and bulk-loop shape differ (`fn_1_16963C` matches) |
+| `rel/rel_169840.cpp` | `fn_1_169840` | 108 | 95.6 | move-to-front list node relink via `self->4->0x30` list; a few words of scheduling differ |
+| `rel/rel_169a6c.cpp` | `fn_1_169A6C` | 132 | 91.9 | iterator advance via fn_1_169A60/fn_1_169A54, returns following node's +0x88 word; scheduling differs |
+| `rel/rel_169a6c.cpp` | `fn_1_169AF0` | 104 | 95.4 | move-to-front list relink (self in r4, value in r5); a few words differ |
+| `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 82.7 | key-matching nodes moved to front with count decrement (self in r4); register allocation differs |
+| `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 53.6 | float attenuation curve with clamped ratios; float register allocation and scheduling differ |
+| `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 50.7 | tagged bitstream copy with slot 0xC reset on tag mismatch; bit-copy register allocation differs |
+| `rel/rel_16a1c0.cpp` | `fn_1_16A1C0` | 72 | 88.6 | float compare against the +0x18 square; bool conversion differs (2 words, no `mfcr` idiom) |
+| `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 50.9 | constructor: two pool rings, 0xA0 blob via fn_1_1776D0, sound object via fn_1_176E10 or slot-0x10 probe + fn_1_16A794; retail reloads fields/globals per access, ours caches them (the other three functions match) |
+| `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 79.0 | config copy + vtable chain + active byte, two 0x2BC0 buffer chains; alloc scheduling differs |
+| `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 70.5 | teardown: list drains with move-to-front relinks, slot 0x2C frees, singleton clears; register allocation differs |
+| `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 88.8 | buffer-chain teardown through slot 0x2C, slot 0xC call, vtable chain stores; helper outlining differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16AFB0` | 384 | 89.8 | packet node + stream allocs, fn_1_16B130 handoff, slot 0x2C frees; scheduling differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 62.8 | ship packet via fn_1_16FEA0 into the list, slot 0xC notify, header write; register allocation differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 61.5 | iterator advance + 8-bit header record via fn_1_16B4CC/fn_1_1778AC/fn_1_170B24; bit-writer register allocation differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 45.1 | stream reset + 6-byte header (four 8-bit writes); bit-writer bulk path scheduling differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16BA30` | 1216 | 55.9 | three type/code records, slot 0x10 notify, shipped-node drain and free; bit-writer register allocation differs |
+| `rel/rel_16bf0c.cpp` | `fn_1_16BF0C` | 132 | 89.8 | key removal from the word array via memmove shift; loop form differs |
+| `rel/rel_16bf0c.cpp` | `fn_1_16BF90` | 568 | 93.6 | per-frame ship decision over the iterator node and singleton clock; indexed entry load addressing differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C620` | 144 | 99.9 | 0x80 block flush + tag byte at state 2; one word differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C6B0` | 180 | 48.3 | list walk calling slot 0x14 per node with the clock delta; register allocation differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C764` | 284 | 69.5 | entry-array dispatch through slots 0x10/0x18/0x24 to fn_1_16C880; indexed-load addressing differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CDCC` | 308 | 65.8 | list drain through slots 0x20/0x18 with move-to-front relinks; register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CF00` | 1368 | 63.3 | 16/8/16-bit header dispatch via fn_1_16E020, slot 0x14 create or slot 0xC update, list insert; bit-reader register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D458` | 284 | 95.0 | record create/update via slots 0x14/0x10 with list insert; a few words differ |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 60.9 | count byte + id loop touching slots 0x20/0x18 for found entries; bit-reader register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 62.0 | 16/8-bit header create via slot 0x28 or packet skip; bit-reader register allocation differs |
+| `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 59.3 | stream-object array build plus spare-stream bit copy and singleton publish; bit-copy register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E18C` | 604 | 78.6 | ring peek/consume with slot 0x14 dispatch and fn_1_16E860 send; register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E3E8` | 616 | 51.5 | peek/consume loop dispatching through slot 0x18; register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E650` | 528 | n/a | peek/consume loop dispatching through slot 0x18 until the ring drains; objdiff produced no row for this function |
+| `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 90.4 | header+payload ring push (duplicated when fn_1_16ED14 fires); scheduling differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 98.4 | timer slot 0x20 call plus scaled timestamp return; two words differ |
+| `rel/rel_16e18c.cpp` | `fn_1_16EC08` | 268 | 81.5 | timer gate over slot 0x20 with expiry stamp at +0x34; scheduling differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16ED14` | 84 | 80.0 | slot 0x20 result compared against the +0x1C float; compare conversion differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F22C` | 60 | n/a | two-call wrapper (fn_1_16F5EC on the 490B0 pair, then fn_1_16FE14); objdiff produced no row for this function |
+| `rel/rel_16f22c.cpp` | `fn_1_16F268` | 52 | 77.7 | slot word read guarded by count and used byte; scheduling differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F29C` | 580 | 15.0 | slot claim via fn_1_16F4E0 + fn_1_177758 stamp, stream bit-copy in; bit-copy layout differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F4E0` | 268 | 64.5 | slot scan (pair match, else oldest/free slot); register allocation differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F5EC` | 2088 | 44.9 | session header build: stream copy, timestamp pokes at fixed bit offsets, fn_1_16E3E8 ship; bit-writer layout differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16FE14` | 92 | 64.7 | slot expiry sweep (age >= 0xBB8 clears the used byte); singleton load form differs |
+| `rel/rel_171f98.cpp` | `fn_1_171F98` | 332 | 71.5 | ring-read loop searching the list by header pair word; register allocation differs |
+| `rel/rel_171f98.cpp` | `fn_1_1720E4` | 972 | 62.2 | type/sub-type bit-read dispatch to fn_1_16F29C/fn_1_16F5EC/fn_1_173BA8; bit-reader register allocation differs |
+| `rel/rel_1724e0.cpp` | `fn_1_1724E0` | 1228 | 59.6 | second sound-object constructor (two pool rings, fn_1_1782E0 blob, fn_1_176E10/0x8C paths, 0x80 config copies); register allocation differs |
+| `rel/rel_1724e0.cpp` | `fn_1_1729AC` | 936 | 78.6 | teardown: iterator drains, slot 0x2C frees, fn_1_178390 blob release, singleton clears; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_16FEA0` | 876 | 47.7 | packet object constructor (16 stream slots, two pools); loop register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_17020C` | 628 | 81.7 | teardown draining both pools and freeing the 16 stream slots; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_170480` | 1700 | 57.2 | packet header parse (8/24/7/1/16-bit fields, sequence window); bit-reader register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_170B24` | 1392 | 53.0 | reply header write at fixed bit offsets and fn_1_16E3E8 ship; bit-writer layout differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171094` | 1516 | 42.2 | queued entry append loop (0x0B byte, indices, stream copy); bit-writer layout differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171680` | 108 | 71.4 | pending-entry test over the indexed stream slot; addressing differs |
+| `rel/rel_16fea0.cpp` | `fn_1_1716EC` | 128 | 58.9 | pool search by 16-bit id; register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_17176C` | 252 | 54.8 | nearest-element squared-distance scan; float register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171868` | 160 | 45.6 | timer-driven sends at codes 7/9 and 10; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_1719B0` | 640 | 71.1 | interval adaptation from incoming packets with fn_1_171C30 sends; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171C30` | 824 | 51.4 | header record write (code byte + timestamp) and ship via fn_1_170B24; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_17384C` | 860 | 60.2 | 16/8-bit header create via slot 0x20 or packet skip; bit-reader register allocation differs |
+| `rel/rel_17384c.cpp` | `fn_1_173BA8` | 2676 | 50.2 | packet alloc via fn_1_16FEA0 + type-2 record, else three keepalive records; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_17461C` | 312 | 82.6 | stale-entry expiry walk via fn_1_175C7C; iterator advance scheduling differs |
+| `rel/rel_17384c.cpp` | `fn_1_174754` | 624 | 20.8 | pool dispatch (fn_1_16D458/fn_1_1749C4 or fn_1_169D44 attenuation test with slot 0x14 create); register allocation differs |
+| `rel/rel_17384c.cpp` | `fn_1_1749C4` | 1532 | 45.8 | type-4 record write with length backpatch through fn_1_169E50; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_174FC0` | 108 | 70.7 | used-flag clear walk over the pool; one store differs |
+| `rel/rel_17384c.cpp` | `fn_1_17502C` | 248 | 72.7 | array dispatch through slots 0x10/0x18 to fn_1_175124; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
