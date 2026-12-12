@@ -14,7 +14,7 @@ int fn_1_8C04(char* self, int index) {
     if (obj == 0)
         return 0;
     int n = *(int*)((char*)lbl_1_bss_730 + 0xA70);
-    int kind = (*(int (*)(void*))(*(char**)(obj + 4) + 0x90))(obj);
+    int kind = (*(int (**)(void*))(*(char**)(obj + 4) + 0x90))(obj);
     int off = n * 0x14 + index * 4;
     switch (kind) {
     case 0x1:
