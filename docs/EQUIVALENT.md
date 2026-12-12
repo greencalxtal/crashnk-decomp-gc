@@ -1820,6 +1820,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dba08.cpp` | `fn_1_1DBBF8` | 272 | 78.7 | config defaults: same stores from the four rodata floats; GC/2.7 colours/loads the float temporaries differently (one word longer) (W4 vendor) |
 | `rel/rel_1e052c.cpp` | `fn_1_1E052C` | 752 | 92.6 | curve update and mask writes: same stamp evaluation, dirty-flag logic, three masked float writes per entry and vector push/pop; GC/2.7 lays the entry loop out as indexed compares where retail uses a counted `bdnz` loop with reloaded list pointers (W4 vendor) |
 | `rel/rel_1e052c.cpp` | `fn_1_1E081C` | 180 | 94.5 | cached pair accessor: same words and stores; register colouring (list/count in r3/r4 swapped) and store scheduling differ (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC1D0` | 356 | 82.2 | smoke transform: same node resolution, matrix calls and flag-bit bracket; register colouring (arg0/arg1 swapped, frame 0x90 vs 0x80) and the last-item addressing differ (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC334` | 104 | 81.2 | callback registration: same lazy register and release; GC/2.7 keeps the counted local in r31 where retail homes it to a stack slot (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC39C` | 732 | 91.7 | texture loads: same slot calls, fields and fn_80097578 handoffs for both smokes; counted locals in registers vs retail stack slots (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC678` | 132 | 81.2 | texture release: same decrements and nulls; GC/2.7 reuses the decremented value where retail reloads the count after the store (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
