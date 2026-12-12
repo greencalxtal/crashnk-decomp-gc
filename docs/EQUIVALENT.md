@@ -1794,6 +1794,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
 | `rel/rel_1d8728.cpp` | `fn_1_1D8728` | 776 | 77.5 | keyed-table binary search by handle pointer: same probes, entry copies and refcount blocks; GC/2.7 colours the saved registers differently (`_savegpr_23` vs retail `_savegpr_22`) and schedules the initial id fill differently (W3 vendor) |
+| `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | static initializer: float limits into the lbl_1_bss_53298 pool, fn_80007024 table build, five __register_global_object calls; GC/2.7 schedules the address materialisations differently and drops the dead destructor tails (the equiv-twin sinit class) (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
