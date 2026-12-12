@@ -13,7 +13,7 @@ extern char lbl_1_bss_48F78[];
 
 extern "C" void fn_1_5028(char* self) {
     if (*(unsigned char*)(self + 4) != 0) {
-        fn_1_169420(lbl_1_bss_48F78);
+        fn_1_169420(*(void**)lbl_1_bss_48F78);
         *(int*)(self + 0x360) = 0;
         *(unsigned char*)(self + 4) = 0;
     }
