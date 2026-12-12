@@ -20809,8 +20809,11 @@ rel/twins/t_2a0d6c.cpp:
 rel/twins/t_2a0d78.cpp:
 	.text       start:0x002A0D78 end:0x002A0D80
 
-auto/tu_2a0d80.cpp:
-	.text       start:0x002A0D80 end:0x002A0E90
+rel/equiv_2a0d80.cpp:
+	.text       start:0x002A0D80 end:0x002A0E08
+
+rel/equiv_2a0e08.cpp:
+	.text       start:0x002A0E08 end:0x002A0E90
 
 rel/twins/t_2a0e90.cpp:
 	.text       start:0x002A0E90 end:0x002A0EC0
