@@ -1870,3 +1870,10 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/equiv_10cb94.cpp` | `fn_1_10D364` | 188 | 77.4 | lap time format: +0x1A4 seconds split by 60 into fn_1_13A2DC, or the 0x1E4 string with fn_1_9F9C(base+0xC4, base+0x1EC) |
 | `rel/equiv_10cb94.cpp` | `fn_1_10D420` | 176 | 78.9 | best time format: +0x1A0 value into the 0x208 string, same else path |
 | `rel/equiv_10cb94.cpp` | `fn_1_10D4D0` | 176 | 78.9 | speed format: +0x19C value into the 0x208 string, same else path |
+
+### Hot speedometer HUD units, second batch (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_10ae50.cpp` | `fn_1_10AE50` | 1380 | 67.8 | HUD banner text: the mode/state string selection over lbl_1_data_162D8, two fn_1_13A2DC strings with the fn_1_10D364/10D420/10D4D0 formatters, a fn_800DE390 drawable configured through slot 0x54, the fn_800A66FC/fn_800A6E80 M44 and fn_1_1E4830 with the 15EE0 colour words; mwcc orders the scale constants and the switch differently |
+| `rel/equiv_10b3b4.cpp` | `fn_1_10B3B4` | 1960 | 65.0 | minimap draw setup: the fn_8014xxxx render objects, the 0x18..0x24 float block and slots 0x54/0x50, five fn_80144990 quaternion corners from the 15EE0 floats, texture binds through fn_8005B9F8, the list walk with slot 0x58/0xDC/0x9C and ten handle releases; mwcc folds the int-to-float conversion (no 2^52 lfd) |
