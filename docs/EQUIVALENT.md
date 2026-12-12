@@ -1866,6 +1866,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 50.9 | constructor: two pool rings, 0xA0 blob via fn_1_1776D0, sound object via fn_1_176E10 or slot-0x10 probe + fn_1_16A794; retail reloads fields/globals per access, ours caches them (the other three functions match) |
 | `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 79.0 | config copy + vtable chain + active byte, two 0x2BC0 buffer chains; alloc scheduling differs |
 | `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 70.5 | teardown: list drains with move-to-front relinks, slot 0x2C frees, singleton clears; register allocation differs |
+| `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 88.8 | buffer-chain teardown through slot 0x2C, slot 0xC call, vtable chain stores; helper outlining differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
