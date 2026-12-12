@@ -1809,6 +1809,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 67.8 | meta registration + singleton install: same lazy register, fn_801361BC probe and slot 0x74 call; GC/2.7 keeps the counted local in a callee-saved register where retail spills it to a stack slot (W3 vendor) |
 | `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 67.8 | meta registration + singleton install (twin of fn_1_1E03A8 with other globals): same spill difference (W3 vendor) |
 | `rel/rel_1da230.cpp` | `fn_1_1DA230` | 660 | 88.6 | keyed-table lower_bound by handle pointer: same probes, entry copies and duplicated release blocks; GC/2.7 colours the saved registers differently (`_savegpr_24` vs retail `_savegpr_22`, entries rematerialised in the loop) and emits a weak `__dt__3KeyFv` the retail TU inlines away (W4 vendor) |
+| `rel/rel_1d9f04.cpp` | `fn_1_1D9F04` | 476 | 99.1 | scene-list clear: same walk, counted temporary, five handle releases and nulls; one branch word inverted (`bne` to the zeroing vs retail `beq`+`b`) and a weak `__dt__4HoldFv` (W4 vendor) |
+| `rel/rel_1d9f04.cpp` | `fn_1_1DA0E0` | 172 | 97.2 | list release-and-zero: identical instruction sequence except the list/index registers swap (r30/r28 vs retail r28/r30) and the two zero `li`s swap order (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

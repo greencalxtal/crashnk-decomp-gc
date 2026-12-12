@@ -13877,7 +13877,7 @@ auto/tu_1d9614.cpp:
 rel/twins/t_1d9e90.cpp:
 	.text       start:0x001D9E90 end:0x001D9F04
 
-auto/tu_1d9f04.cpp:
+rel/rel_1d9f04.cpp:
 	.text       start:0x001D9F04 end:0x001DA18C
 
 rel/rel_1da18c.cpp:
