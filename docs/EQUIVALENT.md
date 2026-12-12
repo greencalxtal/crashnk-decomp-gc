@@ -1867,6 +1867,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 79.0 | config copy + vtable chain + active byte, two 0x2BC0 buffer chains; alloc scheduling differs |
 | `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 70.5 | teardown: list drains with move-to-front relinks, slot 0x2C frees, singleton clears; register allocation differs |
 | `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 88.8 | buffer-chain teardown through slot 0x2C, slot 0xC call, vtable chain stores; helper outlining differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16AFB0` | 384 | 89.8 | packet node + stream allocs, fn_1_16B130 handoff, slot 0x2C frees; scheduling differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 62.8 | ship packet via fn_1_16FEA0 into the list, slot 0xC notify, header write; register allocation differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 61.5 | iterator advance + 8-bit header record via fn_1_16B4CC/fn_1_1778AC/fn_1_170B24; bit-writer register allocation differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 45.1 | stream reset + 6-byte header (four 8-bit writes); bit-writer bulk path scheduling differs |
+| `rel/rel_16afb0.cpp` | `fn_1_16BA30` | 1216 | 55.9 | three type/code records, slot 0x10 notify, shipped-node drain and free; bit-writer register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
