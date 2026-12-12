@@ -1822,3 +1822,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 81.2 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; register choice differs |
 | `rel/equiv_105acc.cpp` | `fn_1_106088` | 40 | 88.9 | wrapper: fn_1_104DD4(0, 0, 1) |
 | `rel/equiv_105acc.cpp` | `fn_1_1060B0` | 208 | 90.9 | third handle-array release with fn_1_106A44 on each element; register allocation differs |
+
+### Hot audio fade unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_1061fc.cpp` | `fn_1_1061FC` | 116 | 96.2 | sound handle destructor: same vtable base lbl_1_data_15D40, +0x8 id guard with fn_1_103308 and fn_80006E00; register choice differs |
+| `rel/equiv_1061fc.cpp` | `fn_1_106270` | 436 | 90.6 | per-frame fade: same +0x8 id creation through fn_1_1031B8, +0xC rate accumulation against the manager clock at +0x20, state at +0x1C (2/3/4/5/6/1) and fn_1_1032D0/fn_1_103308 calls; register allocation differs |
