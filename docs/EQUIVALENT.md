@@ -1877,3 +1877,9 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `rel/equiv_10ae50.cpp` | `fn_1_10AE50` | 1380 | 67.8 | HUD banner text: the mode/state string selection over lbl_1_data_162D8, two fn_1_13A2DC strings with the fn_1_10D364/10D420/10D4D0 formatters, a fn_800DE390 drawable configured through slot 0x54, the fn_800A66FC/fn_800A6E80 M44 and fn_1_1E4830 with the 15EE0 colour words; mwcc orders the scale constants and the switch differently |
 | `rel/equiv_10b3b4.cpp` | `fn_1_10B3B4` | 1960 | 65.0 | minimap draw setup: the fn_8014xxxx render objects, the 0x18..0x24 float block and slots 0x54/0x50, five fn_80144990 quaternion corners from the 15EE0 floats, texture binds through fn_8005B9F8, the list walk with slot 0x58/0xDC/0x9C and ten handle releases; mwcc folds the int-to-float conversion (no 2^52 lfd) |
+
+### Hot HUD text drawable unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_10ad5c.cpp` | `fn_1_10AD5C` | 244 | 88.5 | HUD text drawable creation through fn_1_10A750 with the two 0xFF00 colour masks, the +0x18 handle swap with its refcount pair, fn_1_1E4284 and the +4/+8 field reset; register choice differs |
