@@ -128,6 +128,13 @@ structure and the same destructor (`fn_8008B5A4`); the difference must
 be upstream, in the initializer's arguments or the allocator slot 0x1C
 result.  Kept on retail until understood.
 
+## Open anomaly: igA_80086FB4
+Three faithful rewritings of the igRef choreography (simplified, scoped
+and explicit-release) all crash identically (jump to a heap address in
+fn_800561D8) in the single-unit test, and the audit aligns the function
+with retail except for leftover-register noise.  Treated like the
+layout anomalies above: kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
