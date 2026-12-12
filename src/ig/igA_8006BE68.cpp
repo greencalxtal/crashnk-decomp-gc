@@ -83,12 +83,13 @@ extern "C" void* fn_8006BE68(Segment* seg, igU32 size) {
 extern "C" void fn_8006BF98(Segment* seg, igU32 chunk, igU32 size) {
     igU32 cur = seg->field18;
     igU32 rounded = size + 3;
-    igU32 used = rounded & 0x3FFF4;
+    igU32 used = rounded & 0x3FFFC;
     igU32 end = chunk + used;
     igU16 words = (igU16)(rounded >> 2);
     igU32 prev = 0; // block before the one being walked
     igU32 prev2 = 0; // block before `prev`
     igU32 next = cur;
+    igU32 merged = used; // size of the free chunk after merging
 
     if (cur == 0 || end < cur) {
         seg->field18 = end;
@@ -109,17 +110,17 @@ extern "C" void fn_8006BF98(Segment* seg, igU32 chunk, igU32 size) {
     if (prev != 0) {
         tagBack(prev) = (igU16)((end - prev) >> 2);
         if (end - used == prev) {
-            fn_8006BF54(seg, prev2, prev, end);
+            merged = fn_8006BF54(seg, prev2, prev, end);
             prev = prev2;
         }
     }
     if (next != 0) {
         if (next - ((igU32)tagOwn(next) << 2) == end) {
-            fn_8006BF54(seg, prev, end, next);
+            merged = fn_8006BF54(seg, prev, end, next);
         }
     }
-    if (seg->field1C >= 0 && (igU32)seg->field1C < used)
-        seg->field1C = (igS32)used;
-    if (used == seg->size)
+    if (seg->field1C >= 0 && seg->field1C < (igS32)merged)
+        seg->field1C = (igS32)merged;
+    if (merged == seg->size)
         seg->field20 = 1;
 }
