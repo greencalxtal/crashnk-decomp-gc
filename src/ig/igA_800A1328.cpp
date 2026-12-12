@@ -45,21 +45,23 @@ void fn_800A2280();
 void fn_800A2298();
 }
 
-static void initIfNeeded(void* object, void (*init)()) {
-    if (object == 0)
-        return;
-    if ((*(igU32*)((char*)object + 0x24) & 4) != 0)
-        return;
-    init();
+static inline void initIfNeeded(void* object, void (*init)()) {
+    if (object == 0 || (*(igU32*)((char*)object + 0x24) & 4) == 0)
+        init();
 }
 
 extern "C" void fn_800A1328() {
-    void* object = lbl_80239928;
-    fn_800B0BFC(object, object, (void*)fn_800A1A44);
-    initIfNeeded(lbl_80239A88, fn_800AA850);
-    fn_800B0BFC(lbl_80239928, lbl_80239A88, (void*)fn_800A1ACC);
-    initIfNeeded(lbl_80239AB0, fn_800ACF80);
-    fn_800B0BFC(lbl_80239928, lbl_80239AB0, (void*)fn_800A19B0);
+    fn_800B0BFC(lbl_80239928, lbl_80239928, (void*)fn_800A1A44);
+    {
+        void* object = lbl_80239928;
+        initIfNeeded(lbl_80239A88, fn_800AA850);
+        fn_800B0BFC(object, lbl_80239A88, (void*)fn_800A1ACC);
+    }
+    {
+        void* object = lbl_80239928;
+        initIfNeeded(lbl_80239AB0, fn_800ACF80);
+        fn_800B0BFC(object, lbl_80239AB0, (void*)fn_800A19B0);
+    }
     fn_800B0CBC(lbl_80239928, lbl_80239928, (void*)fn_800A1CE8);
     fn_800B0CBC(lbl_80239928, lbl_80239A88, (void*)fn_800A1C98);
     fn_800B0CBC(lbl_80239928, lbl_80239AB0, (void*)fn_800A1DDC);
