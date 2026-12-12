@@ -29,7 +29,7 @@ void fn_1_138D64(char* self) {
 
 void fn_1_138D9C(unsigned int arg) {
     int result[2];
-    void* obj = *(void**)lbl_80233C80;
+    void* obj = lbl_80233C80;
     void* inner = ((void* (*)(void*))(*(void***)obj)[0x14])(obj);
     unsigned long long value = 1000000ULL * arg;
     ((void (*)(void*, void*, unsigned int, unsigned int))
