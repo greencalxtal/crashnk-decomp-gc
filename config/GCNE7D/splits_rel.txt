@@ -10188,7 +10188,7 @@ rel/twins/t_16ed68.cpp:
 	.ctors      start:0x0000057C end:0x00000580
 	.bss        start:0x00048FD0 end:0x00048FE8
 
-auto/tu_16ed98.cpp:
+rel/rel_16ed98.cpp:
 	.text       start:0x0016ED98 end:0x0016F0E0
 
 rel/rel_16f0e0.cpp:

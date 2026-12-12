@@ -1882,6 +1882,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16cdcc.cpp` | `fn_1_16D458` | 284 | 95.0 | record create/update via slots 0x14/0x10 with list insert; a few words differ |
 | `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 60.9 | count byte + id loop touching slots 0x20/0x18 for found entries; bit-reader register allocation differs |
 | `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 62.0 | 16/8-bit header create via slot 0x28 or packet skip; bit-reader register allocation differs |
+| `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 59.3 | stream-object array build plus spare-stream bit copy and singleton publish; bit-copy register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
