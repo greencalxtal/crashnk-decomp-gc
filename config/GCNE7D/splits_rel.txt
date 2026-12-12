@@ -14037,7 +14037,7 @@ auto/tu_1dd184.cpp:
 rel/rel_1ddbf4.cpp:
 	.text       start:0x001DDBF4 end:0x001DDCDC
 
-auto/tu_1ddcdc.cpp:
+rel/rel_1ddcdc.cpp:
 	.text       start:0x001DDCDC end:0x001DE540
 
 rel/twins/t_1de540.cpp:

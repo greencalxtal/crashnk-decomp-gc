@@ -1827,6 +1827,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 88.2 | collision refresh and window reset: same calls and stores; register colouring and the counted-local homing differ (W4 vendor) |
 | `rel/rel_1d9614.cpp` | `fn_1_1D9718` | 268 | 98.4 | entry walk into the pending list: same loops and brackets; a few scheduling words differ (W4 vendor) |
 | `rel/rel_1d9614.cpp` | `fn_1_1D9824` | 1644 | 76.4 | scene-state rebuild: same recounts, index records and five handle reassignments; GC/2.7 inlines the assignment helper and schedules the counted temporaries differently (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDCDC` | 576 | 70.5 | rain spawn: same pool pop, slot74 call, vector push/pop and refresh; register colouring and counted-local homing differ (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDF1C` | 328 | 76.7 | quad-strip flush: same two stream buffers, list walk and slot90 finish; buffer/local scheduling differs (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 48.4 | six-vertex emission: same alpha clamp, colour pack and corner combinations; GC/2.7 CSEs the node/pointer reloads retail repeats per vertex (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 89.9 | node-pool init: same field copies, allocation and list linking; scheduling differs (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE3EC` | 340 | 75.0 | node consume/splice: same unlink/relink sequence and rotation writes; register colouring differs (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
