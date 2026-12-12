@@ -1856,6 +1856,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 66.1 | mode-gated sub-object builds (fn_1_1724E0/fn_1_16A300/fn_1_16ED98 with stack args) plus singleton stamps; same calls/accesses, callee-saved register allocation and frame differ |
 | `rel/rel_1694f8.cpp` | `fn_1_169540` | 244 | 95.5 | singleton stamps + slot 0x1C/0x20 pokes + rate adaptation toward `min(delta, 0x32)`; a few words of scheduling differ (`fn_1_1694F8` matches) |
 | `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 53.9 | bitstream reset + bulk/bitwise copy into the destination stream; same accesses, register allocation and bulk-loop shape differ (`fn_1_16963C` matches) |
+| `rel/rel_169840.cpp` | `fn_1_169840` | 108 | 95.6 | move-to-front list node relink via `self->4->0x30` list; a few words of scheduling differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
