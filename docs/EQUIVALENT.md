@@ -1900,6 +1900,17 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_171f98.cpp` | `fn_1_1720E4` | 972 | 62.2 | type/sub-type bit-read dispatch to fn_1_16F29C/fn_1_16F5EC/fn_1_173BA8; bit-reader register allocation differs |
 | `rel/rel_1724e0.cpp` | `fn_1_1724E0` | 1228 | 59.6 | second sound-object constructor (two pool rings, fn_1_1782E0 blob, fn_1_176E10/0x8C paths, 0x80 config copies); register allocation differs |
 | `rel/rel_1724e0.cpp` | `fn_1_1729AC` | 936 | 78.6 | teardown: iterator drains, slot 0x2C frees, fn_1_178390 blob release, singleton clears; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_16FEA0` | 876 | 47.7 | packet object constructor (16 stream slots, two pools); loop register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_17020C` | 628 | 81.7 | teardown draining both pools and freeing the 16 stream slots; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_170480` | 1700 | 57.2 | packet header parse (8/24/7/1/16-bit fields, sequence window); bit-reader register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_170B24` | 1392 | 53.0 | reply header write at fixed bit offsets and fn_1_16E3E8 ship; bit-writer layout differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171094` | 1516 | 42.2 | queued entry append loop (0x0B byte, indices, stream copy); bit-writer layout differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171680` | 108 | 71.4 | pending-entry test over the indexed stream slot; addressing differs |
+| `rel/rel_16fea0.cpp` | `fn_1_1716EC` | 128 | 58.9 | pool search by 16-bit id; register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_17176C` | 252 | 54.8 | nearest-element squared-distance scan; float register allocation differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171868` | 160 | 45.6 | timer-driven sends at codes 7/9 and 10; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_1719B0` | 640 | 71.1 | interval adaptation from incoming packets with fn_1_171C30 sends; scheduling differs |
+| `rel/rel_16fea0.cpp` | `fn_1_171C30` | 824 | 51.4 | header record write (code byte + timestamp) and ship via fn_1_170B24; bit-writer layout differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
