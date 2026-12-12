@@ -1839,6 +1839,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1663b0.cpp` | `fn_1_167310` | 204 | 94.4 | fn_1_167C50 path under inverted guards (state 0x14); register allocation differs |
 | `rel/rel_1663b0.cpp` | `fn_1_1673DC` | 116 | 92.4 | both channels -1 -> slot 0x78 + slot 0xD4(-3); register allocation differs |
 | `rel/rel_1663b0.cpp` | `fn_1_167450` | 240 | 87.4 | probe state machine (state 2: CARDProbeEx, 0x2000 size tick or error cleanup, -1 reset); compare scheduling differs |
+| `rel/rel_167550.cpp` | `fn_1_167550` | 112 | 99.6 | slot 0xB4 gate + CARDGetMemSize, returns `(size << 17) & 0xFFF00000` as u16; vtable load register differs (2 words) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
