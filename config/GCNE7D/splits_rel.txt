@@ -9800,7 +9800,7 @@ rel/equiv_161838.cpp:
 rel/equiv_161978.cpp:
 	.text       start:0x00161978 end:0x00161D54
 
-auto/tu_161d54.cpp:
+rel/rel_161d54.cpp:
 	.text       start:0x00161D54 end:0x00162140
 
 rel/equiv_162140.cpp:
