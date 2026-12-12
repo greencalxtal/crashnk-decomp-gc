@@ -13883,7 +13883,7 @@ auto/tu_1d9f04.cpp:
 rel/rel_1da18c.cpp:
 	.text       start:0x001DA18C end:0x001DA230
 
-auto/tu_1da230.cpp:
+rel/rel_1da230.cpp:
 	.text       start:0x001DA230 end:0x001DA4C4
 
 rel/rel_1da4c4.cpp:
