@@ -1807,6 +1807,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dfdd4.cpp` | `fn_1_1DFDD4` | 92 | 78.8 | lazy pooled value through fn_80054328: same guard and arguments; GC/2.7 rematerialises the string-table base at each use (the fields-init class) (fn_1_1DFE30 itself matches) (W3 vendor) |
 | `rel/rel_1e00f0.cpp` | `fn_1_1E00F0` | 372 | 93.2 | vvAlphaInterpolator meta field setup: same calls, pooled values, handler store and float defaults; GC/2.7 rematerialises the string-table base (the fields-init class) (W3 vendor) |
 | `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 67.8 | meta registration + singleton install: same lazy register, fn_801361BC probe and slot 0x74 call; GC/2.7 keeps the counted local in a callee-saved register where retail spills it to a stack slot (W3 vendor) |
+| `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 67.8 | meta registration + singleton install (twin of fn_1_1E03A8 with other globals): same spill difference (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
