@@ -11,7 +11,7 @@
 // goes to lbl_1_bss_1520[idx][count], its +0 word is patched from
 // lbl_1_bss_F20, its +4 word is the file name of that pointer, and
 // lbl_1_bss_2120[idx][count] gets the destructor fn_1_F75C8 before the count
-// advances. It finally releases self and returns the second node.
+// advances. It finally releases self and returns the first node.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
@@ -116,6 +116,6 @@ void* fn_1_F71AC(Obj* self) {
     lbl_1_data_1B2C[i] = count + 1;
 
     release(self);
-    return b;
+    return a;
 }
 } // extern "C"
