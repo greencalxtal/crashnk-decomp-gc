@@ -2398,5 +2398,50 @@
     "auto/tu_1ba044"
    ]
   ]
+ },
+ "fn_1_25ACF4": {
+  "size": 176,
+  "members": [
+   [
+    "fn_1_25ACF4",
+    "0x25ACF4",
+    "auto/tu_25ac80"
+   ],
+   [
+    "fn_1_2A184C",
+    "0x2A184C",
+    "auto/tu_2a16d0"
+   ]
+  ]
+ },
+ "fn_1_14FE04": {
+  "size": 168,
+  "members": [
+   [
+    "fn_1_14FE04",
+    "0x14FE04",
+    "auto/tu_14fe04"
+   ],
+   [
+    "fn_1_1628C4",
+    "0x1628C4",
+    "auto/tu_1628c4"
+   ]
+  ]
+ },
+ "fn_1_2A0D80": {
+  "size": 136,
+  "members": [
+   [
+    "fn_1_2A0D80",
+    "0x2A0D80",
+    "auto/tu_2a0d80"
+   ],
+   [
+    "fn_1_2A0E08",
+    "0x2A0E08",
+    "auto/tu_2a0d80"
+   ]
+  ]
  }
 }
