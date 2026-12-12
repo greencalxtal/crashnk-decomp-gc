@@ -1857,6 +1857,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1694f8.cpp` | `fn_1_169540` | 244 | 95.5 | singleton stamps + slot 0x1C/0x20 pokes + rate adaptation toward `min(delta, 0x32)`; a few words of scheduling differ (`fn_1_1694F8` matches) |
 | `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 53.9 | bitstream reset + bulk/bitwise copy into the destination stream; same accesses, register allocation and bulk-loop shape differ (`fn_1_16963C` matches) |
 | `rel/rel_169840.cpp` | `fn_1_169840` | 108 | 95.6 | move-to-front list node relink via `self->4->0x30` list; a few words of scheduling differ |
+| `rel/rel_169a6c.cpp` | `fn_1_169A6C` | 132 | 91.9 | iterator advance via fn_1_169A60/fn_1_169A54, returns following node's +0x88 word; scheduling differs |
+| `rel/rel_169a6c.cpp` | `fn_1_169AF0` | 104 | 95.4 | move-to-front list relink (self in r4, value in r5); a few words differ |
+| `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 82.7 | key-matching nodes moved to front with count decrement (self in r4); register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
