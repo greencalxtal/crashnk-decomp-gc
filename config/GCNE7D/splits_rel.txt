@@ -14089,7 +14089,7 @@ auto/tu_1deee4.cpp:
 rel/twins/t_1df1ac.cpp:
 	.text       start:0x001DF1AC end:0x001DF1D4
 
-auto/tu_1df1d4.cpp:
+rel/rel_1df1d4.cpp:
 	.text       start:0x001DF1D4 end:0x001DF330
 
 rel/twins/t_1df330.cpp:
