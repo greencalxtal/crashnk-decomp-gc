@@ -20,9 +20,9 @@ struct Node {
 
 extern "C" igS32 fn_80056A68(Node* self);
 
-extern "C" igS32 fn_800569BC(Node* self, igS32 target) {
+extern "C" Node* fn_800569BC(Node* self, igS32 target) {
     if (!target)
-        return 0;
+        return self;
     Children* children = self->_34;
     if (!children)
         return 0;
