@@ -30,7 +30,7 @@ extern "C" void fn_1_F408(char* self) {
         second = fn_1_58768(second, manager, first, (unsigned char)id);
     *(void**)(self + 0xC) = second;
     *(void**)((char*)first + 0x1C) = second;
-    fn_1_4E2E4(lbl_1_bss_12C5C, second);
+    fn_1_4E2E4(*(void**)lbl_1_bss_12C5C, second);
     *(int*)((char*)second + 0x960) = 1;
     fn_1_F4F4(self, second);
 }
