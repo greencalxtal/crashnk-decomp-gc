@@ -10,8 +10,8 @@
 extern "C" {
 extern igU8 lbl_80232898[];
 extern char lbl_801EFED8[];
-igU64 lbl_801E63D8;
-igU32 lbl_801EEC38;
+extern igU64 lbl_801E63D8;
+extern igU32 lbl_801EEC38;
 int fn_80064468(const char* format, ...);
 void fn_800590E4(igObject* object);
 #ifdef PORT
