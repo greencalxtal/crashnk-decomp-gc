@@ -1804,6 +1804,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dce6c.cpp` | `fn_1_1DCE6C` | 380 | 90.5 | ripple object init: same texture probe, virtual slots 0x74/0x78/0x7C/0x80 and fn_80097578 handoff; GC/2.7 keeps the manager handle in r31 where retail spills it to a stack slot (W3 vendor) |
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 66.5 | static initializer: float limits, three chained vtable stores and __register_global_object; GC/2.7 schedules the address materialisations differently (the equiv-twin sinit class) (W3 vendor) |
 | `rel/rel_1dea68.cpp` | `fn_1_1DEA68` | 384 | 95.5 | vvAlphaController meta field setup: same calls, pooled values and fn_1_1DE614 handler store; GC/2.7 rematerialises the string-table base (the fields-init class) (W3 vendor) |
+| `rel/rel_1dfdd4.cpp` | `fn_1_1DFDD4` | 92 | 78.8 | lazy pooled value through fn_80054328: same guard and arguments; GC/2.7 rematerialises the string-table base at each use (the fields-init class) (fn_1_1DFE30 itself matches) (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
