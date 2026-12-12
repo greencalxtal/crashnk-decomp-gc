@@ -16,8 +16,8 @@ void fn_1_2419F0(char* self);
 }
 
 void fn_1_2419F0(char* self) {
-    int a = (*(int (*)(char*))(*(char**)self + 0x20))(self);
-    int b = (*(int (*)(char*))(*(char**)self + 0x1C))(self);
+    int a = (*(int (**)(char*))(*(char**)self + 0x20))(self);
+    int b = (*(int (**)(char*))(*(char**)self + 0x1C))(self);
     char buf[0xD8];
     fn_1_23939C(buf, lbl_1_rodata_17E38, b, a);
     *(int*)(self + 0x14) = fn_1_23960C(buf);
