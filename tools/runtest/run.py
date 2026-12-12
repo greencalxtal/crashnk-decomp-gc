@@ -504,6 +504,7 @@ def launch(args, disc, user_dir, out_dir, socket_path):
         "-C", "Dolphin.Analytics.PermissionAsked=True",
         "-C", "Dolphin.Interface.ConfirmStop=False",
         "-C", "Dolphin.Interface.UsePanicHandlers=False",
+        "-C", "Dolphin.Audio.Mute=True",
         "-C", "Dolphin.Core.MMU=%s" % ("True" if args.mmu else "False"),
         "-C", "Dolphin.General.GDBSocket=%s" % socket_path,
         "-C", "Dolphin.Input.BackgroundInput=True",
