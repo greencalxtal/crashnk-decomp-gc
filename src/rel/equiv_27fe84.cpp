@@ -15,7 +15,40 @@
 // set to the base then the derived class and reset in reverse at the end.
 #include "rel/twins.h"
 
+// The d-element's sub-object is copied as 0x64 bytes (through +0x60); the
+// c-element is a 0x60-byte type without the last word. Both hold a byte at
+// +0x40 (retail: lbz/stb, never a word copy) and floats elsewhere in the
+// 0x44..0x54 block.
 struct Eq27F9A0Sub {
+    float f0;       // 0x00
+    float f4;       // 0x04
+    float f8;       // 0x08
+    float fC;       // 0x0C
+    float f10;      // 0x10
+    float f14;      // 0x14
+    float f18;      // 0x18
+    float f1C;      // 0x1C
+    float f20;      // 0x20
+    float f24;      // 0x24
+    float f28;      // 0x28
+    float f2C;      // 0x2C
+    float f30;      // 0x30
+    float f34;      // 0x34
+    float f38;      // 0x38
+    float f3C;      // 0x3C
+    u8 f40;         // 0x40
+    u8 pad41[3];
+    float f44;      // 0x44
+    float f48;      // 0x48
+    float f4C;      // 0x4C
+    float f50;      // 0x50
+    float f54;      // 0x54
+    u32 f58;        // 0x58
+    u32 f5C;        // 0x5C
+    u32 f60;        // 0x60
+};
+
+struct Eq27F9A0CElem {
     float f0;       // 0x00
     float f4;       // 0x04
     float f8;       // 0x08
@@ -49,10 +82,6 @@ struct Eq27F9A0Elem {
     u32 f8;                // 0x08
     u32 fC;                // 0x0C
     Eq27F9A0Sub sub;       // 0x10
-    u32 f70;               // 0x70
-    u32 f74;               // 0x74
-    u32 f78;               // 0x78
-    u32 f7C;               // 0x7C
 };
 
 struct Eq27F9A0List {
@@ -84,13 +113,29 @@ extern void fn_1_28EE64(void* obj);
 extern void fn_1_2F1DAC(float* out, void* matrix, void* vec);
 extern float lbl_1_rodata_1AB74;
 extern void fn_1_274AA0(Eq27F9A0List* list, void* pos, u32 n, Eq27F9A0Elem* value);
-extern void fn_1_273BD4(Eq27F9A0List* list, void* pos, u32 n, Eq27F9A0Sub* value);
+extern void fn_1_273BD4(Eq27F9A0List* list, void* pos, u32 n, Eq27F9A0CElem* value);
 }
 
 static void copy_sub(Eq27F9A0Sub* d, const Eq27F9A0Sub* s) {
-    u32* dw = (u32*)d;
-    const u32* sw = (const u32*)s;
-    for (u32 i = 0; i < sizeof(Eq27F9A0Sub) / 4; i++) dw[i] = sw[i];
+    d->f0 = s->f0;   d->f4 = s->f4;   d->f8 = s->f8;   d->fC = s->fC;
+    d->f10 = s->f10; d->f14 = s->f14; d->f18 = s->f18; d->f1C = s->f1C;
+    d->f20 = s->f20; d->f24 = s->f24; d->f28 = s->f28; d->f2C = s->f2C;
+    d->f30 = s->f30; d->f34 = s->f34; d->f38 = s->f38; d->f3C = s->f3C;
+    d->f40 = s->f40;
+    d->f44 = s->f44; d->f48 = s->f48; d->f4C = s->f4C;
+    d->f50 = s->f50; d->f54 = s->f54;
+    d->f58 = s->f58; d->f5C = s->f5C; d->f60 = s->f60;
+}
+
+static void copy_celem(Eq27F9A0CElem* d, const Eq27F9A0CElem* s) {
+    d->f0 = s->f0;   d->f4 = s->f4;   d->f8 = s->f8;   d->fC = s->fC;
+    d->f10 = s->f10; d->f14 = s->f14; d->f18 = s->f18; d->f1C = s->f1C;
+    d->f20 = s->f20; d->f24 = s->f24; d->f28 = s->f28; d->f2C = s->f2C;
+    d->f30 = s->f30; d->f34 = s->f34; d->f38 = s->f38; d->f3C = s->f3C;
+    d->f40 = s->f40;
+    d->f44 = s->f44; d->f48 = s->f48; d->f4C = s->f4C;
+    d->f50 = s->f50; d->f54 = s->f54;
+    d->f58 = s->f58; d->f5C = s->f5C;
 }
 
 extern "C" void fn_1_27FE84(Eq27F9A0A* a, Eq27F9A0B* b, Eq27F9A0List* c,
@@ -104,8 +149,8 @@ extern "C" void fn_1_27FE84(Eq27F9A0A* a, Eq27F9A0B* b, Eq27F9A0List* c,
     w.f8 = src->f8;
     w.fC = src->fC;
     copy_sub(&w.sub, &src->sub);
-    Eq27F9A0Sub sub;
-    copy_sub(&sub, &src->sub);
+    Eq27F9A0CElem sub;
+    copy_celem(&sub, (Eq27F9A0CElem*)&src->sub);
     float thresh = threshold;
     float limit = lbl_1_rodata_1ABC4 * (thresh * thresh);
     float sx = src->sub.f10;
@@ -113,7 +158,7 @@ extern "C" void fn_1_27FE84(Eq27F9A0A* a, Eq27F9A0B* b, Eq27F9A0List* c,
     float sz = src->sub.f18;
     int ok = 1;
     for (u32 i = c->count; i != 0; i--) {
-        Eq27F9A0Sub* e = (Eq27F9A0Sub*)(c->array + (i - 1) * 0x60);
+        Eq27F9A0CElem* e = (Eq27F9A0CElem*)(c->array + (i - 1) * 0x60);
         fn_1_28EE64(a->f0);
         float v[4];
         fn_1_2F1DAC(v, (u8*)a->f0 + 0x150, (u8*)e + 0x20);
@@ -128,8 +173,8 @@ extern "C" void fn_1_27FE84(Eq27F9A0A* a, Eq27F9A0B* b, Eq27F9A0List* c,
         float dist = t[0] * b->f1E0 + t[1] * b->f1E4 + t[2] * b->f1E8 - b->f1F0;
         if (dist >= thresh) {
             u32 cnt = c->count;
-            Eq27F9A0Sub* last = (Eq27F9A0Sub*)(c->array + (cnt - 1) * 0x60);
-            copy_sub(e, last);
+            Eq27F9A0CElem* last = (Eq27F9A0CElem*)(c->array + (cnt - 1) * 0x60);
+            copy_celem(e, last);
             c->count = cnt - 1;
             continue;
         }

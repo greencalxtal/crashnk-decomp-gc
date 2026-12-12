@@ -1804,13 +1804,6 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
 | `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |
 
-### Hot REL units (2026-12-12, n1-rel)
-
-| Unit | Function | Bytes | Fuzzy % | Reason |
-|---|---|---|---|---|
-| `rel/rel_1d6508.cpp` | `fn_1_1D6508` | 672 | 76.0 | list rebuild and node walk: same calls (fn_1_1DA200 around every step, fn_8005C2D4 source, fn_800590E4 releases, fn_1_1D8044 index, fn_8005BE88 per entry), refcount protocol (+4 count, freed when count & 0x1FF == 0), list layout (+8 count, +0x10 array), the +0x60 source field and node offsets (+0x1C/+0x28 lists, +0x2C/+0x30/+0x34 range); register allocation and the merged branch bodies differ (audit clean) |
-| `rel/rel_1770b4.cpp` | `fn_1_1770B4` | 716 | 72.2 | ring-buffer read: same memcpy calls, stream +0x94 with buffer (+4 data, +8 size) and +8 read/+0xC write cursors, the min(size-read, n) wrap split and the (read+n)%size advance inlined four times (4, 2, 4, then the 4-byte value read); the inlined copies schedule differently (audit: one aligned li) |
-| `rel/rel_217aa0.cpp` | `fn_1_217AA0` | 856 | 79.2 | effect/sound parameter update: same calls (fn_800AD8E4 vector, fn_80082228 angle), sqrtf from fake_tgmath inlined twice like retail, the arg0 +0x3C/+0x40 clamp and +0x10*+0x14*+0x08->0x10 ratio, the 63.5 spherical pair, the +0x30..+0x38 / arg1 +0x4C..+0x5C projection with the 343.0 ratio, and the [0,4] clamp; the branchy duplicated clamp compares schedule differently (audit: aligned lfs/lwz/addi offsets) |
 ### Hot race/HUD/progression units (2026-12-12, w2-e2)
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
@@ -1866,3 +1859,34 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_185d38.cpp` | `fn_1_185D38` | 792 | 91.2 | effect emitter: same 64-bit key compare against lbl_1_bss_49D50 (payload +0x48 or entry +0xE0), fn_800A6EFC position accumulation in lbl_1_bss_49DB8, the +0x50..+0x58 push/pop, fn_800FD42C/fn_800FD4C4 around fn_1_184BC8 (or the +0x118 payload when +0x158), and the +0x38->+0x20 pending-list flush with the two s16 indices into +0x44, the +0x1C callback and fn_800F7BCC; one aligned load pairs differently (audit: a -4 displacement) |
 | `rel/rel_1d75b0.cpp` | `fn_1_1D75B0` | 660 | 69.1 | visibility search: same fn_8005A5AC validations against lbl_1_bss_53290/lbl_1_bss_53260, the +0x1C index-then-scan for +0x20, the +0x3C lazy handle (fn_1_1DA200, +0x40 refcount ++/--, fn_1_1D7844, the count & 0x1FF fn_800590E4 release), the {+0,+8,+4} point and {1,0,0} minimum into fn_1_2BA3D4 and the +0x28 child walk; retail's 16-byte-aligned dynamic frame (stwux) is not reproduced, so the prologue/epilogue save/restore words differ, and its fourth vector float is an uninitialised f31 (mine stores 0.0f, the callee's use of it is unverified) |
 | `rel/rel_214a84.cpp` | `fn_1_214A84` | 660 | 63.3 | recursive scene-tree scale update: same +0x1C*+0x20 scale, parent*scale, 0.0001 threshold on |+0x10-new| (mwcc's sign-bit-clear fabsf inline at three levels, the fn_1_214D18 call at the fourth), the count-cached four-level descent with the +0x18 vectors, fn_1_E9428 at level 3, fn_1_214D4C/fn_1_214D3C at level 4 and fn_1_E9374 for its children's recursion; the level-4/5 block schedules differently, so several aligned lfs operands pair differently (audit: retail-only effective displacements) |
+### Hot REL units (2026-12-12, n1-rel)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_1d6508.cpp` | `fn_1_1D6508` | 672 | 76.0 | list rebuild and node walk: same calls (fn_1_1DA200 around every step, fn_8005C2D4 source, fn_800590E4 releases, fn_1_1D8044 index, fn_8005BE88 per entry), refcount protocol (+4 count, freed when count & 0x1FF == 0), list layout (+8 count, +0x10 array), the +0x60 source field and node offsets (+0x1C/+0x28 lists, +0x2C/+0x30/+0x34 range); register allocation and the merged branch bodies differ (audit clean) |
+| `rel/rel_1770b4.cpp` | `fn_1_1770B4` | 716 | 72.2 | ring-buffer read: same memcpy calls, stream +0x94 with buffer (+4 data, +8 size) and +8 read/+0xC write cursors, the min(size-read, n) wrap split and the (read+n)%size advance inlined four times (4, 2, 4, then the 4-byte value read); the inlined copies schedule differently (audit: one aligned li) |
+| `rel/rel_217aa0.cpp` | `fn_1_217AA0` | 856 | 79.2 | effect/sound parameter update: same calls (fn_800AD8E4 vector, fn_80082228 angle), sqrtf from fake_tgmath inlined twice like retail, the arg0 +0x3C/+0x40 clamp and +0x10*+0x14*+0x08->0x10 ratio, the 63.5 spherical pair, the +0x30..+0x38 / arg1 +0x4C..+0x5C projection with the 343.0 ratio, and the [0,4] clamp; the branchy duplicated clamp compares schedule differently (audit: aligned lfs/lwz/addi offsets) |
+| `rel/equiv_25acf4.cpp` and 1 more unit | `fn_1_25ACF4`, `fn_1_2A184C` | 176 each | 71.6 | ordered-tree lookup/insert: same calls, tree/node offsets and r5/r6 flags; mwcc schedules the walk differently, generated from 25acf4.tpl |
+| `rel/equiv_14fe04.cpp` and 1 more unit | `fn_1_14FE04`, `fn_1_1628C4` | 168 each | 61.7 | vtable-slot-0x1C factory: same deep +0x4C clear, owner/class-table stores and +0x10 publish; only the two `li` loads are scheduled in the other order, generated from 14fe04.tpl |
+| `rel/equiv_2a0d80.cpp` and 1 more unit | `fn_1_2A0D80`, `fn_1_2A0E08` | 136 each | 76.9 | word-vector grow: same alloc/copy/free calls, 4-byte alignment and signed count test; mwcc schedules the capacity multiply and the stores differently, generated from 2a0d80.tpl |
+
+### Hot HUD container units (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4AC0` | 904 | 78.5 | HUD container teardown: child release at +0x338 through vtable slots 0x8 and 0x2C, the 0x1A-word and 0x14-record table clears, then twelve handle releases at +0x570..+0x10; register allocation and the loop offsets differ |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4E48` | 1500 | 66.6 | HUD text builder: the position/lap/time string switch over the 0xB64-byte lbl_1_data_127D0 blob, handle at +0x494 and two fn_1_6DD8 text elements with fn_1_136A10; retail compiles the two switches as jump tables (jumptable_1_data_1329C/132B8), mwcc here as compare chains |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E5424` | 380 | 99.2 | HUD layout parser: fn_1_6EE4 list, the 0x35-entry lbl_1_data_12B28 table matched by fn_8003D81C, start/end fields at +4/+8; one schedule difference |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55A0` | 80 | 99.5 | list re-bind: fn_1_6EE4 into +0x8 then fn_1_E55F0 when +0x4 is set |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55F0` | 224 | 90.1 | HUD refresh: fn_1_E73F4/fn_1_E7760, the +0x550 handle at +0x14 validated by fn_8005A5AC against lbl_1_bss_4A4EC and freed through fn_1_198818, then the element scan setting +0x590 on the lbl_1_data_132D8 name |
+| `rel/equiv_e56d0.cpp` | `fn_1_E56D0` | 5456 | 74.9 | HUD element factory: 58 name branches over lbl_1_data_127D0, each creating the child through the manager vtable slot 0x1C and finishing it through fn_1_ED4FC/EE5E8/EFBC4 etc. (every vtable base, field offset and store width taken from the disassembly, byte fields included), then appending to +0x14 and incrementing +0x334; register allocation and shared-tail layout differ |
+
+### Hot speedometer HUD unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_10cb94.cpp` | `fn_1_10CB94` | 1644 | 63.3 | speedometer quad setup: handle at +0, the fn_800CC6E4 child, vtable slots 0x54/0x1D0/0x200/0x210 on the render system, four unk68 corner calls with the 0x15F40/0x15F4C UV constants and four 0xBC UV writes; mwcc folds the int-to-float scale conversion (retail keeps the 2^52 magic) and pairs the scale li differently |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D200` | 356 | 66.5 | blink update: timer at +8 minus the lbl_1_bss_84C0 chain, the E78 +0x5DC8/+0x5DD0 gate, toggle at +4 selecting the two lbl_1_rodata_15EE0 periods and the render-system slot 0x64/0x2AC/0x2A4/0x58/0x5C/0x2A8 sequence; register choice differs |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D364` | 188 | 77.4 | lap time format: +0x1A4 seconds split by 60 into fn_1_13A2DC, or the 0x1E4 string with fn_1_9F9C(base+0xC4, base+0x1EC) |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D420` | 176 | 78.9 | best time format: +0x1A0 value into the 0x208 string, same else path |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D4D0` | 176 | 78.9 | speed format: +0x19C value into the 0x208 string, same else path |
