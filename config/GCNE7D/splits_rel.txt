@@ -10022,7 +10022,7 @@ rel/rel_169024.cpp:
 rel/twins/t_169060.cpp:
 	.text       start:0x00169060 end:0x001690B4
 
-auto/tu_1690b4.cpp:
+rel/rel_1690b4.cpp:
 	.text       start:0x001690B4 end:0x00169144
 
 rel/rel_169144.cpp:

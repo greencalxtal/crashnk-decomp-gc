@@ -1852,6 +1852,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_167a90.cpp` | `fn_1_168718` | 52 | 73.1 | mount callback clearing channels/state on the singleton; retail reloads the singleton per store |
 | `rel/rel_167a90.cpp` | `fn_1_16874C` | 280 | 72.5 | 12-byte node pool ring build (alloc via slot 0x1C, self-linked head, sentinel links); loop register allocation differs |
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 47.6 | intrusive-list walk calling slot 0x10 per node object; retail keeps the cursor in a stack slot and reloads it per iteration, ours keeps it in a register |
+| `rel/rel_1690b4.cpp` | `fn_1_1690B4` | 144 | 94.3 | lazy singleton build (slot 0x1C alloc 0x9F0 + fn_1_1764A8); alloc-result test register differs (4 words) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
