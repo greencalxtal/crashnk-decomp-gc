@@ -3,15 +3,13 @@
 // Reconstructed from the retail disassembly; every call's arguments were
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): the loop bodies and the
-// reference-count sequence are the retail ones; only register allocation and
-// the address materialisation of the list base differ.
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): the holder/dest reloads,
+// the unsigned count loop tests and the reference-count sequence are the
+// retail ones; only the callee-saved rotation of self/i/offset differs
+// (retail r29/r30/r28, here r30/r28/r29; item, dest and count agree).
 
 #include "ig/ig_object.h"
-
-typedef void (*Fn68)(igObject*);
-
-#define VT(obj) (*(void***)(obj))
+#include "ig/ig_vtable.h"
 
 struct ObjList {
     igU8 _00[8];
@@ -34,15 +32,13 @@ struct Self {
 extern "C" void fn_8005BAB8(ObjList* list, igS32 count);
 
 extern "C" void fn_8016A280(Self* self) {
-    Holder* holder = self->holder;
-    ObjList* dest = self->dest;
-    ObjList* src = holder->list;
-    igS32 count = src->count;
+    igU32 count = self->holder->list->count;
 
-    fn_8005BAB8(dest, count);
+    fn_8005BAB8(self->dest, count);
 
     for (igS32 i = 0; i < count; i++) {
-        igObject* item = src->data[i];
+        igObject* item = self->holder->list->data[i];
+        ObjList* dest = self->dest;
         if (item != 0)
             item->addRef();
         igObject* old = dest->data[i];
@@ -53,9 +49,9 @@ extern "C" void fn_8016A280(Self* self) {
     }
 
     for (igS32 i = 0; i < count; i++) {
-        igObject* o = dest->data[i];
-        ((Fn68)VT(o)[0x68 / 4])(o);
+        igObject* o = self->dest->data[i];
+        ((igObjectVt0*)o)->v0x068();
     }
 
-    fn_8005BAB8(dest, 0);
+    fn_8005BAB8(self->dest, 0);
 }
