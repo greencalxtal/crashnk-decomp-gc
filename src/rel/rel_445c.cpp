@@ -35,7 +35,7 @@ void fn_80195458(void*, u32);
 void fn_1_445C() {
     MemSystem* m = &lbl_1_bss_760;
     void* arena = m->field134;
-    (*(VFn0)(*(u8**)arena + 0xC))(arena);
+    (*(VFn0*)(*(u8**)arena + 0xC))(arena);
 
     int total = 0;
     for (int i = 0; i < 4; i++)
@@ -44,6 +44,6 @@ void fn_1_445C() {
 
     void* obj = m->field128;
     u8 ret[0x18];
-    (*(VFnRet)(*(u8**)obj + 0x7C))(ret, obj, 0);
+    (*(VFnRet*)(*(u8**)obj + 0x7C))(ret, obj, 0);
 }
 } // extern "C"
