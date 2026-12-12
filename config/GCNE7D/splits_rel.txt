@@ -10927,7 +10927,13 @@ rel/rel_184314.cpp:
 	.text       start:0x00184314 end:0x00184708
 
 auto/tu_184708.cpp:
-	.text       start:0x00184708 end:0x00186954
+	.text       start:0x00184708 end:0x00185D38
+
+rel/rel_185d38.cpp:
+	.text       start:0x00185D38 end:0x00186050
+
+auto/tu_186050.cpp:
+	.text       start:0x00186050 end:0x00186954
 
 rel/twins/t_186954.cpp:
 	.text       start:0x00186954 end:0x00186974
