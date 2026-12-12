@@ -14007,7 +14007,7 @@ rel/rel_1dca98.cpp:
 rel/twins/t_1dcbf4.cpp:
 	.text       start:0x001DCBF4 end:0x001DCC48
 
-auto/tu_1dcc48.cpp:
+rel/rel_1dcc48.cpp:
 	.text       start:0x001DCC48 end:0x001DCE4C
 
 rel/twins/t_1dce4c.cpp:

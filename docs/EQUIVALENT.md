@@ -1800,6 +1800,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1db530.cpp` | `fn_1_1DB530` | 476 | 98.1 | vvCarSmoke instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
 | `rel/rel_1db8ec.cpp` | `fn_1_X001DB8EC` | 168 | 52.4 | vvCarSmoke meta field setup: same calls, kind/flag stores and field naming; GC/2.7 rematerialises the string-table base where retail holds it in r31 (the fields-init class) (W3 vendor) |
 | `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 98.1 | vvWRippleStorage instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
+| `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 96.7 | vvWRippleStorage meta field setup: same calls, float defaults and lazy pooled values; GC/2.7 keys three words differently around the field setters (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
