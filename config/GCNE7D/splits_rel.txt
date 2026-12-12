@@ -14062,7 +14062,7 @@ rel/rel_1de8b8.cpp:
 rel/twins/t_1dea14.cpp:
 	.text       start:0x001DEA14 end:0x001DEA68
 
-auto/tu_1dea68.cpp:
+rel/rel_1dea68.cpp:
 	.text       start:0x001DEA68 end:0x001DEBE8
 
 rel/twins/t_1debe8.cpp:
