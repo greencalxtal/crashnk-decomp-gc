@@ -16,7 +16,7 @@ void fn_1_396DC(char* self) {
     fn_1_169A48(lbl_1_bss_48F78, 0);
     void* owner = *(void**)self;
     void* tok = lbl_1_bss_48F78;
-    char* r = (char*)(*(void* (*)(void*, int))(*(char**)owner + 0x1C))(owner, 0xC);
+    char* r = (char*)(*(void* (**)(void*, int))(*(char**)owner + 0x1C))(owner, 0xC);
     if (r != 0) {
         *(void**)r = owner;
         *(void**)(r + 4) = &lbl_1_data_1D70;
