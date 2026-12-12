@@ -9326,7 +9326,7 @@ auto/tu_14fa24.cpp:
 rel/equiv_14fb4c.cpp:
 	.text       start:0x0014FB4C end:0x0014FE04
 
-auto/tu_14fe04.cpp:
+rel/equiv_14fe04.cpp:
 	.text       start:0x0014FE04 end:0x0014FEAC
 
 rel/equiv_14feac.cpp:
@@ -9818,7 +9818,7 @@ rel/twins/t_162744.cpp:
 rel/equiv_162784.cpp:
 	.text       start:0x00162784 end:0x001628C4
 
-auto/tu_1628c4.cpp:
+rel/equiv_1628c4.cpp:
 	.text       start:0x001628C4 end:0x0016296C
 
 rel/equiv_16296c.cpp:
