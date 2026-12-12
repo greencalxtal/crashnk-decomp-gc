@@ -709,14 +709,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AD72C.cpp` | `fn_800ADAA8` | 108 | 63.9 | fills the five 3-float vectors at lbl_80239AF0+0x20 from lbl_801E7160/64 (t,t,t / e,e,e / e,t,t / t,e,t / t,t,e); same stores, GC/2.7 materialises the addresses one by one |
 | `ig/igA_800AD72C.cpp` | `fn_800ADB14` | 116 | 99.7 | strided copy: stride = (u16 at 0x14 >> 2) & 0x3FFF, lazily creates the global at lbl_80232FE4 and calls its virtual 0xC4 with (global, dst, count*stride); one word differs (the lazy-init compare) |
 | `ig/igA_800AD72C.cpp` | `fn_800ADBB8` | 160 | 68.5 | sprintf of three floats into a 0x400 buffer, lazy string-table init at lbl_802333A8 (fn_80046988(16) then fn_8004679C) and the intern result through the out pointer; same calls, GC/2.7 lays out the buffer and the varargs marker differently |
-| `ig/igA_800B0F38.cpp` | `fn_800B0F38` | 92 | 99.6 | virtual slot 0x4C on self, then `fn_800B0B7C()` handler called with (self, arg); one word differs (a saved register) |
-| `ig/igA_800B0F38.cpp` | `fn_800B0F94` | 124 | 86.8 | slot 0x4C on the argument then on self, `fn_800B0AD4(selfResult, argResult)` handler called with (self, other); same calls, GC/2.7 keeps both results in other registers |
-| `ig/igA_800B0F38.cpp` | `fn_800B1010` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0B5C()` handler called with (self, arg); one saved register differs |
-| `ig/igA_800B0F38.cpp` | `fn_800B106C` | 124 | 86.8 | the pair form with `fn_800B0B18`; same calls as `fn_800B0F94`, different register allocation |
-| `ig/igA_800B0F38.cpp` | `fn_800B10E8` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0B9C()` handler called with (self, arg); one saved register differs |
-| `ig/igA_800B0F38.cpp` | `fn_800B1144` | 128 | 93.6 | slot 0x4C on self then `fn_800B0B9C()` once, looped over `count` 12-byte elements of the argument array; same loop, GC/2.7 keeps the counter and pointer in other registers |
-| `ig/igA_800B0F38.cpp` | `fn_800B11C4` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0BBC()` handler called with (self, arg); one saved register differs |
-| `ig/igA_800B0F38.cpp` | `fn_800B1220` | 92 | 99.6 | slot 0x4C on self, then `fn_800B0BDC()` handler called with (self, arg); one saved register differs |
+| `ig/igA_800B0F38.cpp` | `fn_800B0F94` | 124 | 93.5 | slot 0x4C on the argument then on self, `fn_800B0AD4(selfResult, argResult)` handler called with (self, other); same calls and registers, GC/2.7 hoists the second vtable load above the first result's save (W3) |
+| `ig/igA_800B0F38.cpp` | `fn_800B0F94` | 124 | 93.5 | slot 0x4C on the argument then on self, `fn_800B0AD4(selfResult, argResult)` handler called with (self, other); same calls and registers, GC/2.7 hoists the second vtable load above the first result's save (W3) |
 | `ig/igA_8009BA80.cpp` | `fn_8009BA80` | 80 | 48.5 | static initializer of a global object: clears lbl_80239794 and calls `__register_global_object(&lbl_80239794, fn_8008DA38, &lbl_80239788)`; retail's inlined registration keeps a dead conditional store (`stw r0,4(r4)` with r4=0) that the C shape cannot express (same as the fn_8008D9E8 sibling) |
 | `ig/igA_8009CC28.cpp` | `fn_8009CC28` | 84 | 94.5 | calls virtual slot 0x340 of the argument (raw vptr index 0xD0) then slot 0x74 of self with the result; same calls, GC/2.7 schedules the second vptr load differently |
 | `ig/igA_8009EEB0.cpp` | `fn_8009EEB0` | 68 | 98.8 | guarded two-flag update: signed test of lbl_80239891 resets lbl_80239890, unsigned test sets it; retail keeps `lbzu` (load with update) for the second test where GC/2.7 reloads |
@@ -1137,7 +1131,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 71.19 | sphere guard then `fn_800B0F94(arg1, arg0)` (arguments swapped in the asm) and boolean normalise |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC66C` | 260 | 69.38 | sphere vs box: same per-axis max/min squared distances and the `<= r2` / `< sum` results; register allocation differs |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC770` | 164 | 81.68 | sphere vs sphere with the exact-touch 2/1 results; same compares |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.83 | box vs box: same two `fn_800B0F38` calls (arg0, point or corner) and `fn_800B1010` fallback, 2/1/0 result |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC904` | 116 | 99.79 | point vs sphere: same radius guard and squared-distance test, one word differs |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 26.62 | segment vs sphere: same midpoint grow path, `fn_800A156C` + `fn_800B1144(..., 8)` path and radius store; the normalise chain is scheduled differently |
 | `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 41.37 | sphere merge: same adopt/grow/average branches and radius arithmetic; retail keeps the operands in other registers |
