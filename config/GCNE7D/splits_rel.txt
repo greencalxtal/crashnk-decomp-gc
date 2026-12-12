@@ -9956,7 +9956,7 @@ rel/rel_167550.cpp:
 rel/twins/t_1675c0.cpp:
 	.text       start:0x001675C0 end:0x001675D0
 
-auto/tu_1675d0.cpp:
+rel/rel_1675d0.cpp:
 	.text       start:0x001675D0 end:0x00167664
 
 rel/twins/t_167664.cpp:
