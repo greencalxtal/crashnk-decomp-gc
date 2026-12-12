@@ -1811,6 +1811,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_161d54.cpp` | `fn_1_161D54` | 1004 | 94.6 | mode 4/5 dispatch (the fn_1_14D8A0 family): mode 4 `+0x17`/`+0x60` test with the `+0x34` store or the `1DC54`/`1DD6C` chain, mode 5 writes 4 to `+0x4C` and builds the `1DD44` pair, default `fn_1_145A60` gate returning 0xF; retail tests the node with `mr.` into r6, GC/2.7 uses `cmplwi` on r3 |
 | `rel/rel_162274.cpp` | `fn_1_162274` | 428 | 90.4 | modes 7/4/5 single-node builds (`1DDBC`/`1DC54`/`1DD44`, mode 5 writes 2 to `+0x4C`), default returns 5; node null test and register allocation differ (`fn_1_162420` matches) |
 | `rel/rel_1628c4.cpp` | `fn_1_1628C4` | 168 | 91.9 | zeroes `+0x4C`, builds the `1DD44` node and returns 8 (the `rel_14fe04` shape); retail keeps the node in r6 across the fill, ours in r3 |
+| `rel/rel_162b10.cpp` | `fn_1_162B10` | 428 | 90.4 | modes 7/4/5 single-node builds (`1DDBC`/`1DC54`/`1DD44`, mode 5 writes 2 to `+0x4C`), default returns 0xA; node null test and register allocation differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

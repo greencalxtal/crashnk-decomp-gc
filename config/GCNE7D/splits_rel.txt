@@ -9827,7 +9827,7 @@ rel/equiv_16296c.cpp:
 rel/equiv_162a78.cpp:
 	.text       start:0x00162A78 end:0x00162B10
 
-auto/tu_162b10.cpp:
+rel/rel_162b10.cpp:
 	.text       start:0x00162B10 end:0x00162CBC
 
 rel/twins/t_162cbc.cpp:
