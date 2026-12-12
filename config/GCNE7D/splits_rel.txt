@@ -17142,7 +17142,10 @@ rel/twins/t_228854.cpp:
 	.text       start:0x00228854 end:0x00228858
 
 auto/tu_228858.cpp:
-	.text       start:0x00228858 end:0x00228AD0
+	.text       start:0x00228858 end:0x002288FC
+
+rel/rel_2288fc.cpp:
+	.text       start:0x002288FC end:0x00228AD0
 
 rel/twins/t_228ad0.cpp:
 	.text       start:0x00228AD0 end:0x00228AE0
