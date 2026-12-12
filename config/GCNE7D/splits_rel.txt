@@ -13920,7 +13920,7 @@ rel/rel_1daed4.cpp:
 rel/twins/t_1db028.cpp:
 	.text       start:0x001DB028 end:0x001DB08C
 
-auto/tu_1db08c.cpp:
+rel/rel_1db08c.cpp:
 	.text       start:0x001DB08C end:0x001DB148
 
 rel/twins/t_1db148.cpp:
