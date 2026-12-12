@@ -12,8 +12,8 @@
 // from retail.
 
 struct Node {
-    Node* prev;    // 0x00
-    Node* next;    // 0x04
+    Node* next;    // 0x00
+    Node* prev;    // 0x04
 };
 
 struct Vos {
@@ -69,10 +69,10 @@ extern "C" void* fn_1_16887C(void* self, int flags) {
         cur->prev->next = cur->next;
         cur->next->prev = cur->prev;
         Node* tail = *(Node**)(p + 0x1C);
-        cur->prev = tail;
-        cur->next = tail->next;
-        tail->next->prev = cur;
-        tail->next = cur;
+        cur->next = tail;
+        cur->prev = tail->prev;
+        tail->prev->next = cur;
+        tail->prev = cur;
         *(Node**)(p + 0x1C) = cur;
         *(int*)(p + 0x24) = *(int*)(p + 0x24) - 1;
     }
@@ -94,7 +94,8 @@ extern "C" void fn_1_1689A0(void* self, void* arg) {
             break;
         }
         Elem* e = (Elem*)*(void**)((char*)n + 8);
-        e->base.v18(arg);
+        void** v = *(void***)((char*)e + 4);
+        ((void (*)(void*, void*))v[0x18 / 4])(e, arg);
         n = n->next;
     }
 }
