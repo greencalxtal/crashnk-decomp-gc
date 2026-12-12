@@ -975,7 +975,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AA654.cpp` | `fn_800AA654` | 84 | 72.9 | interval test then fn_800A156C + fn_800B1144(out, m, 8); the float compare and stack slot order differ |
 | `ig/igA_800AA654.cpp` | `fn_800AA6A8` | 104 | 54.2 | v = src+8..10 + src->14 * dst+8..10 then fn_800AA618(dst, v); three fmadds in a different order |
 | `ig/igA_800AA654.cpp` | `fn_800AA710` | 116 | 53.5 | v = src+8..10 + src->20 * src->14/18/1C then fn_800AA618(src, v) and fn_800AA618(dst, v); three fmadds in a different order |
-| `ig/igA_800A9494.cpp` | `fn_800A9494` | 116 | 99.7 | count forwarder: same (self->14 >> 2) & 0x3FFF, lazy fn_8003A334 and vtable 0xC4(global, a, b*count); one word differs |
 | `ig/igA_800A9494.cpp` | `fn_800A9538` | 244 | 76.3 | sixteen-float sprintf into lbl_80207758 then manager interning via fn_80046988/fn_8004679C/fn_800468DC; variadic argument shuffling differs |
 | `ig/igA_800ABCBC.cpp` | `fn_800ABCBC` | 212 | 34.7 | table setup: same fn_80056B18/fn_800566BC(3)/fn_80056674/fn_800ADC60 vectors {x,x,x} and {x,y,x}/fn_80056738 calls; register allocation and float constant reuse differ |
 | `ig/igA_800AD200.cpp` | `fn_800AD200` | 44 | 43.6 | 2D lerp: same a + t*(b-a) fmadds for both components |
