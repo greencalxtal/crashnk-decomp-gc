@@ -1797,6 +1797,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | static initializer: float limits into the lbl_1_bss_53298 pool, fn_80007024 table build, five __register_global_object calls; GC/2.7 schedules the address materialisations differently and drops the dead destructor tails (the equiv-twin sinit class) (W3 vendor) |
 | `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 77.8 | manual destroy chain (vtable walk-down, RefT releases, StrDeep via fn_1_19FE2C, conditional free): same stores and calls; GC/2.7 lays the member-release tails out differently (fn_1_1DAC78 itself matches) (W3 vendor) |
 | `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 59.6 | meta field setup: same calls and arguments; GC/2.7 rematerialises the string-table base at each use where retail holds it in r31 and does not re-set the unused fn_80048270 argument (the fields-init class) (W3 vendor) |
+| `rel/rel_1db530.cpp` | `fn_1_1DB530` | 476 | 98.1 | vvCarSmoke instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -13947,7 +13947,7 @@ rel/twins/t_1db4c0.cpp:
 rel/twins/t_1db4f0.cpp:
 	.text       start:0x001DB4F0 end:0x001DB530
 
-auto/tu_1db530.cpp:
+rel/rel_1db530.cpp:
 	.text       start:0x001DB530 end:0x001DB70C
 
 rel/twins/t_1db70c.cpp:
