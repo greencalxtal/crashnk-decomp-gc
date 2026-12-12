@@ -43,6 +43,12 @@ modules:
   - fn_1_26CAB8     # nothing references this release helper
   - fn_1_258D30     # nothing references this release helper
   - fn_1_294064     # nothing references this release helper
+  - fn_1_257F38     # nothing references this free helper
+  - fn_1_257038     # nothing references this init helper
+  - fn_1_249F9C     # nothing references this ring-index helper
+  - fn_1_243C7C     # nothing references this accessor
+  - fn_1_242688     # nothing references this state setter
+  - fn_1_23F1C8     # nothing references this pair store
   # The retail REL has a lis/addi pair (HA+LO) to .text+0x24F0 that dtk's
   # relocation analysis drops (the target has no symbol of its own). Re-add
   # them explicitly: fn_1_2394 + 0x15C == .text+0x24F0.
