@@ -9686,7 +9686,7 @@ rel/equiv_15cac0.cpp:
 rel/equiv_15cc00.cpp:
 	.text       start:0x0015CC00 end:0x0015D150
 
-auto/tu_15d150.cpp:
+rel/rel_15d150.cpp:
 	.text       start:0x0015D150 end:0x0015D38C
 
 rel/twins/t_15d38c.cpp:
