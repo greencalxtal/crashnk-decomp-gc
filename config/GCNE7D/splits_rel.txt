@@ -9923,7 +9923,7 @@ rel/rel_165c18.cpp:
 rel/twins/t_165c88.cpp:
 	.text       start:0x00165C88 end:0x00165CD0
 
-auto/tu_165cd0.cpp:
+rel/rel_165cd0.cpp:
 	.text       start:0x00165CD0 end:0x00165FE8
 
 rel/rel_165fe8.cpp:
