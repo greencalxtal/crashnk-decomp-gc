@@ -1803,3 +1803,49 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
 | `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |
+
+### Hot race/HUD/progression units (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_0542bc.cpp` | `fn_1_542BC` | 4360 | 46.0 | replay/ghost state serialiser: all 29 inlined bit writes (same field offsets and conditions, including the two float-compare bits and the two `mfcr` tests), then the same fn_1_360E0/fn_1_AA38/fn_1_55778/fn_1_28194/fn_1_556F4/fn_1_55648/fn_1_2EDA4/fn_1_553C4/fn_1_C0804 call sequence with the same widths, constants and vector block; mwcc schedules the bit writes differently and the prologue saves LR through r12 because retail's 0xA0 frame is 16-byte aligned |
+| `rel/equiv_f49b0.cpp` | `fn_1_F49B0` | 3440 | 86.3 | HUD meter/bar update: same resource-manager calls with the seven retail name symbols, same field offsets, refcount sequences (count +4, name header -8) and virtual teardown at slot 0x2C; one name-handle release folds the header base register (same effective addresses) |
+| `rel/equiv_81ec4.cpp` | `fn_1_81EC4` | 1876 | 81.3 | progression notification update: same four token-list walks, the 0x2C-stride entry fields, the 0x44-byte command descriptor and the fn_1_27180/f_1_121C4 dispatch; mwcc emits `lwzx` where retail used displaced `lwz` for the entry fields and pairs one `li` differently |
+| `rel/equiv_a9fc4.cpp` | `fn_1_A9FC4` | 172 | 65.8 | 0x14-record pool constructor: same allocator vtable slot 0x1C calls and field stores; one `li` pairs differently |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA070` | 180 | 99.1 | record pool release: same ring walk `(pos + 1) % cap`, slot-0x2C release and fn_80006E00 on a positive count; register choice differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA124` | 200 | 99.8 | animation CSV loader: same two rodata names, fn_1_13A2DC/fn_1_6EE4/fn_1_179630/slot-0x2C chain; one schedule difference |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA1EC` | 360 | 81.1 | lazy animation table creation plus fn_1_6DD8 registration; same slots 0x1C, same 0xCC stride and name buffer; register allocation differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA354` | 1748 | 56.0 | animation entry fill: same fn_1_1798B0 field order (+3,+2,+1,+6,+5,+4,+7), sqrtf Newton-Raphson normalisation, cos/sin quaternion, optional +0xA5/+0xAC/+0xB0/+0xB4/+0xB8 fields, 0xBC handle release and fn_1_AAAC0 sub-entry marking; mwcc pairs the four quaternion stores into `psq_st` and schedules the float blocks differently, and the FPR-save prologue differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AAA28` | 152 | 63.1 | animation event callback: same fn_1_69100 and per-entry `strcmp` loop over the 0xCC table setting +0xA4; register allocation differs |
+
+### Hot HUD/audio units, second batch (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_ea9ac.cpp` | `fn_1_EA9AC` | 216 | 81.7 | crystal HUD drawable creation: same fn_1_68E30 handle, +0x108 flag, fn_800AAE38 matrix, fn_1_6C3A8 and the "items/crystal" test through lbl_1_data_135F0; register allocation differs |
+| `rel/equiv_ea9ac.cpp` | `fn_1_EAA84` | 488 | 60.7 | constructor: same base init, two vtable bases (lbl_1_data_138F8/138C0), owned handle at +0x5C, the full +0xE4..+0x158 parameter block, fn_1_E56D0 text child with the four rodata floats, slot-0x10 call and the +0x98 allocator slot 0x1C; mwcc loads the rodata floats directly instead of through the retail address registers |
+| `rel/equiv_ea9ac.cpp` | `fn_1_EAC6C` | 364 | 80.9 | destructor: same vtable restores, +0xE4/+0x60 child releases, handle release at +0x5C and fn_1_EFC8C; one store to +0x5C is kept differently |
+| `rel/equiv_ea9ac.cpp` | `fn_1_EADD8` | 956 | 74.6 | name-to-field callback: same strcmp chain over lbl_1_data_13528 at the same offsets, same +0xE8 modes, child virtual calls at slots 0xC and the fn_1_EA394/EA3EC/EA52C field writers; register allocation differs |
+| `rel/equiv_fb228.cpp` | `fn_1_FB228` | 108 | 68.0 | CSV registration: same fn_1_136A10(lbl_1_bss_730+0x54, 1) and fn_1_6DD8 with lbl_1_data_14C60; register choice differs |
+| `rel/equiv_fb228.cpp` | `fn_1_FB294` | 940 | 98.9 | item parameter load: the same 0x26 sequential fn_1_1798B0 reads into +0x4..+0x94, radians for the five angle fields; one schedule difference |
+| `rel/equiv_fb228.cpp` | `fn_1_FB640` | 340 | 81.4 | row-name dispatch: same lbl_1_data_14C78 offsets, field writers and the two child slot-0xC forwards; register allocation differs |
+| `rel/equiv_fb228.cpp` | `fn_1_FB794` | 96 | 99.2 | update forwarder: slot 0x10 on both children; register choice differs |
+| `rel/equiv_fb228.cpp` | `fn_1_FB7F4` | 92 | 90.4 | show forwarder: slot 0x14 on both children then fn_1_FB850(self, 0) |
+| `rel/equiv_fb228.cpp` | `fn_1_FB850` | 100 | 92.8 | visibility setter: byte +0x6C and slot-0x2C calls on both children |
+| `rel/equiv_105acc.cpp` | `fn_1_105ACC` | 216 | 90.6 | handle-array release: same allocator call, descending loop with the element slot-8 call and slot-0x2C releases; register allocation differs |
+| `rel/equiv_105acc.cpp` | `fn_1_105BA4` | 140 | 87.4 | destructor: same vtable base lbl_1_data_15CA0, +0x4 handle release and fn_80006E00; register choice differs |
+| `rel/equiv_105acc.cpp` | `fn_1_105C30` | 244 | 94.7 | second handle-array release plus the +0x2F4 object teardown (fn_1_13AE44 then slot 0x2C); register allocation differs |
+| `rel/equiv_105acc.cpp` | `fn_1_105D24` | 116 | 92.1 | bank search: same +0x2B4 guard, fn_80077A34 over +0x2AC with fn_1_104B20 and the (result - base) / 4 index |
+| `rel/equiv_105acc.cpp` | `fn_1_105D98` | 160 | 99.5 | formatted bank search: same fn_1_105FAC buffer, +0x2BC guard and fn_80077A34 with fn_1_104B48 |
+| `rel/equiv_105acc.cpp` | `fn_1_105E38` | 372 | 63.8 | parameter name rebuild: same five lbl_1_data_15888 offsets, 0xA0 buffer format, fn_1_213748 with fn_1_214DD0 and the +0x2D8 handle swap; register allocation and scheduling differ |
+| `rel/equiv_105acc.cpp` | `fn_1_105FAC` | 72 | 100.0 | entry name format: fn_1_13A2DC(buf, size, lbl_1_data_15C94, lbl_1_data_15C24[index], a, b), returns 1 |
+| `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 81.2 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; register choice differs |
+| `rel/equiv_105acc.cpp` | `fn_1_106088` | 40 | 88.9 | wrapper: fn_1_104DD4(0, 0, 1) |
+| `rel/equiv_105acc.cpp` | `fn_1_1060B0` | 208 | 90.9 | third handle-array release with fn_1_106A44 on each element; register allocation differs |
+
+### Hot audio fade unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_1061fc.cpp` | `fn_1_1061FC` | 116 | 96.2 | sound handle destructor: same vtable base lbl_1_data_15D40, +0x8 id guard with fn_1_103308 and fn_80006E00; register choice differs |
+| `rel/equiv_1061fc.cpp` | `fn_1_106270` | 436 | 90.6 | per-frame fade: same +0x8 id creation through fn_1_1031B8, +0xC rate accumulation against the manager clock at +0x20, state at +0x1C (2/3/4/5/6/1) and fn_1_1032D0/fn_1_103308 calls; register allocation differs |
