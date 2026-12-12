@@ -221,7 +221,7 @@ extern "C" void fn_1_1EDC44(void* arg0) {
 
             VtObj* obj54b = self->field54;
             if (obj54b != 0) {
-                ((void (*)(void*))obj54b->vt[0x54 / 4])(*(void**)((char*)self->field0C + 0x3C));
+                ((void (*)(void*, void*))obj54b->vt[0x54 / 4])(obj54b, *(void**)((char*)self->field0C + 0x3C));
             }
 
             Pool* pool224 = *(Pool**)((char*)list + off + 0x224);
@@ -267,7 +267,7 @@ extern "C" void fn_1_1EDC44(void* arg0) {
 
             VtObj* obj54c = self->field54;
             if (obj54c != 0) {
-                ((void (*)(void*))obj54c->vt[0x58 / 4])(*(void**)((char*)self->field0C + 0x3C));
+                ((void (*)(void*, void*))obj54c->vt[0x58 / 4])(obj54c, *(void**)((char*)self->field0C + 0x3C));
                 VtObj* obj54d = self->field54;
                 ((void (*)(void*, void*))obj54d->vt[0x5C / 4])(obj54d, self->field0C);
             }
