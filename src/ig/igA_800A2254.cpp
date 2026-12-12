@@ -36,12 +36,15 @@ extern "C" igS32 fn_800A2280(FloatBox* box) {
     return box->_08 > box->_14;
 }
 
+// At optimization level 1, b-group products first (retail order).
+#pragma optimization_level 1
 extern "C" void fn_800A2298(FloatBox* box, igF32* out) {
     igF32 scale = lbl_801E6FD0;
-    igF32 x = scale * box->_08 + scale * box->_14;
-    igF32 y = scale * box->_0C + scale * box->_18;
-    igF32 z = scale * box->_10 + scale * box->_1C;
+    igF32 x = scale * box->_14 + scale * box->_08;
+    igF32 y = scale * box->_18 + scale * box->_0C;
+    igF32 z = scale * box->_1C + scale * box->_10;
     out[0] = x;
     out[1] = y;
     out[2] = z;
 }
+#pragma optimization_level 4
