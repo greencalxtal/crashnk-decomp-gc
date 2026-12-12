@@ -1919,6 +1919,40 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_17384c.cpp` | `fn_1_1749C4` | 1532 | 45.8 | type-4 record write with length backpatch through fn_1_169E50; bit-writer layout differs |
 | `rel/rel_17384c.cpp` | `fn_1_174FC0` | 108 | 70.7 | used-flag clear walk over the pool; one store differs |
 | `rel/rel_17384c.cpp` | `fn_1_17502C` | 248 | 72.7 | array dispatch through slots 0x10/0x18 to fn_1_175124; register allocation differs |
+| `rel/rel_1da230.cpp` | `fn_1_1DA230` | 660 | 88.6 | keyed-table lower_bound by handle pointer: same probes, entry copies and duplicated release blocks; GC/2.7 colours the saved registers differently (`_savegpr_24` vs retail `_savegpr_22`, entries rematerialised in the loop) and emits a weak `__dt__3KeyFv` the retail TU inlines away (W4 vendor) |
+| `rel/rel_1d9f04.cpp` | `fn_1_1D9F04` | 476 | 99.1 | scene-list clear: same walk, counted temporary, five handle releases and nulls; one branch word inverted (`bne` to the zeroing vs retail `beq`+`b`) and a weak `__dt__4HoldFv` (W4 vendor) |
+| `rel/rel_1d9f04.cpp` | `fn_1_1DA0E0` | 172 | 97.2 | list release-and-zero: identical instruction sequence except the list/index registers swap (r30/r28 vs retail r28/r30) and the two zero `li`s swap order (W4 vendor) |
+| `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 100.0 | instantiate: `.text` is byte-identical in objdiff but GC/2.7 also emits the weak chain/member destructors (`__dt__6ChainCFv` etc.) that retail inlines away, so the linked REL hash differs and the unit stays Equivalent (W4 vendor) |
+| `rel/rel_1deee4.cpp` | `fn_1_1DEEE4`, `fn_1_1DEF98` | 180, 532 | 100.0 | instantiate + deleting destructor: both functions byte-identical in objdiff (the create function's score is 99.98 on one relocated word) but GC/2.7 also emits the weak chain/member destructors, so the linked REL hash differs (W4 vendor) |
+| `rel/rel_1df384.cpp` | `fn_1_1DF384` | 688 | 96.9 | meta field setup: same calls, pooled values, handler store and defaults; GC/2.7 rematerialises the string-table base at the fn_80056B18/fn_800566BC uses (the fields-init class) and sets the unused fn_80048270 argument (W4 vendor) |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 86.3 | callback install: same lazy-init checks, fn_801361BC registration and table capture; GC/2.7 keeps the counted local in a register where retail homes it to a stack slot (W4 vendor) |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 92.2 | timer timestamp: same stamp/delta computation, flag byte and callback; register colouring and the slot60 argument setup differ (W4 vendor) |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 92.0 | config build and object init: same field overrides, handle copy and calls; float register allocation differs (W4 vendor) |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBBF8` | 272 | 78.7 | config defaults: same stores from the four rodata floats; GC/2.7 colours/loads the float temporaries differently (one word longer) (W4 vendor) |
+| `rel/rel_1e052c.cpp` | `fn_1_1E052C` | 752 | 92.6 | curve update and mask writes: same stamp evaluation, dirty-flag logic, three masked float writes per entry and vector push/pop; GC/2.7 lays the entry loop out as indexed compares where retail uses a counted `bdnz` loop with reloaded list pointers (W4 vendor) |
+| `rel/rel_1e052c.cpp` | `fn_1_1E081C` | 180 | 94.5 | cached pair accessor: same words and stores; register colouring (list/count in r3/r4 swapped) and store scheduling differ (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC1D0` | 356 | 82.2 | smoke transform: same node resolution, matrix calls and flag-bit bracket; register colouring (arg0/arg1 swapped, frame 0x90 vs 0x80) and the last-item addressing differ (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC334` | 104 | 81.2 | callback registration: same lazy register and release; GC/2.7 keeps the counted local in r31 where retail homes it to a stack slot (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC39C` | 732 | 91.7 | texture loads: same slot calls, fields and fn_80097578 handoffs for both smokes; counted locals in registers vs retail stack slots (W4 vendor) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC678` | 132 | 81.2 | texture release: same decrements and nulls; GC/2.7 reuses the decremented value where retail reloads the count after the store (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 88.2 | collision refresh and window reset: same calls and stores; register colouring and the counted-local homing differ (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9718` | 268 | 98.4 | entry walk into the pending list: same loops and brackets; a few scheduling words differ (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9824` | 1644 | 76.4 | scene-state rebuild: same recounts, index records and five handle reassignments; GC/2.7 inlines the assignment helper and schedules the counted temporaries differently (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDCDC` | 576 | 70.5 | rain spawn: same pool pop, slot74 call, vector push/pop and refresh; register colouring and counted-local homing differ (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDF1C` | 328 | 76.7 | quad-strip flush: same two stream buffers, list walk and slot90 finish; buffer/local scheduling differs (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 48.4 | six-vertex emission: same alpha clamp, colour pack and corner combinations; GC/2.7 CSEs the node/pointer reloads retail repeats per vertex (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 89.9 | node-pool init: same field copies, allocation and list linking; scheduling differs (W4 vendor) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE3EC` | 340 | 75.0 | node consume/splice: same unlink/relink sequence and rotation writes; register colouring differs (W4 vendor) |
+| `rel/rel_1d8a74.cpp` | `fn_1_1D8A74` | 2568 | 54.1 | hit-id revalidation: same lookup, per-id fn_1_1D75B0/rescan, container-entry rewrite and notifications; GC/2.7 lays the duplicated scan/update blocks out with different register allocation and reloads (W4 vendor) |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E0B24` | 1140 | 85.8 | alpha update: same curve evaluation, stamp tracking, masked writes and vector push/pop; register colouring differs (W4 vendor) |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E0F98` | 272 | 74.1 | list rebuild: same walk, identity slot74 and appends; scheduling differs (W4 vendor) |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E10A8` | 304 | 82.8 | list clears: same release/zero/count sequence for both lists; scheduling differs (W4 vendor) |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E11D8` | 1144 | 80.4 | recursive scene walk: same cast checks, appends, swaps and recursion from the draft (helper signatures in the 0xE9xxx range are placeholders); register colouring differs (W4 vendor) |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E1650` | 84 | 83.8 | item swap: same bounds checks and swap; scheduling differs (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 72.0 | quad-strip mesh build: same six-corner pattern and slot calls; register colouring and mesh reloads differ (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 64.5 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD610` | 1032 | 76.0 | conditional factory assembly: same mask/value gates (full-word compares per asm), factory calls and releases; scheduling differs (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DDA18` | 476 | 40.7 | object-graph wiring: same DD610/DD470 calls, counted assignments and fn_80112E94 links; GC/2.7 expands the counted-local patterns retail shares (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
