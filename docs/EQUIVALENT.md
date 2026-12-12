@@ -1911,6 +1911,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16fea0.cpp` | `fn_1_171868` | 160 | 45.6 | timer-driven sends at codes 7/9 and 10; scheduling differs |
 | `rel/rel_16fea0.cpp` | `fn_1_1719B0` | 640 | 71.1 | interval adaptation from incoming packets with fn_1_171C30 sends; scheduling differs |
 | `rel/rel_16fea0.cpp` | `fn_1_171C30` | 824 | 51.4 | header record write (code byte + timestamp) and ship via fn_1_170B24; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_17384C` | 860 | 60.2 | 16/8-bit header create via slot 0x20 or packet skip; bit-reader register allocation differs |
+| `rel/rel_17384c.cpp` | `fn_1_173BA8` | 2676 | 50.2 | packet alloc via fn_1_16FEA0 + type-2 record, else three keepalive records; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_17461C` | 312 | 82.6 | stale-entry expiry walk via fn_1_175C7C; iterator advance scheduling differs |
+| `rel/rel_17384c.cpp` | `fn_1_174754` | 624 | 20.8 | pool dispatch (fn_1_16D458/fn_1_1749C4 or fn_1_169D44 attenuation test with slot 0x14 create); register allocation differs |
+| `rel/rel_17384c.cpp` | `fn_1_1749C4` | 1532 | 45.8 | type-4 record write with length backpatch through fn_1_169E50; bit-writer layout differs |
+| `rel/rel_17384c.cpp` | `fn_1_174FC0` | 108 | 70.7 | used-flag clear walk over the pool; one store differs |
+| `rel/rel_17384c.cpp` | `fn_1_17502C` | 248 | 72.7 | array dispatch through slots 0x10/0x18 to fn_1_175124; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
