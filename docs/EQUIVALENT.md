@@ -829,7 +829,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8009FE34.cpp` | `fn_8009FE34` | 212 | 96.2 | factory + destructor chain with a refcounted member at +0x28; one register differs in the release |
 | `ig/igA_800A07A0.cpp` | `fn_800A07A8` | 264 | 95.2 | factory + destructor chain with a string at +0x24 and a refcounted member at +0x18; same sequence, register allocation differs |
 | `ig/igA_8009AB04.cpp` | `fn_8009AB04` | 144 | 55.5 | registers a global object with the tables at lbl_80203DC0 and installs fn_8009A770 at +0x30; retail keeps the table base in r31 across the call (saving r29-r31 through _savegpr_29), GC/2.7 sinks the table address after the call and saves two registers inline |
-| `ig/igA_800AD448.cpp` | `fn_800AD448` | 196 | 87.0 | factory + destructor chain (0x34-byte object, string at +12); same calls, GC/2.7 addresses the string header through `p` instead of `p-8` |
 | `ig/igA_800ADCF4.cpp` | `fn_800ADCF4` | 196 | 87.0 | sibling of `fn_800AD448` with the lbl_80207D0C vtable; same difference |
 | `ig/igA_800AEFB0.cpp` | `fn_800AEFB0` | 196 | 87.0 | sibling of `fn_800AD448` with the lbl_80207F74 vtable; same difference |
 | `ig/igA_800AF57C.cpp` | `fn_800AF57C` | 196 | 87.0 | sibling of `fn_800AD448` with the lbl_802080C0 vtable; same difference |
