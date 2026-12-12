@@ -14050,7 +14050,7 @@ rel/rel_1de550.cpp:
 rel/rel_1de5dc.cpp:
 	.text       start:0x001DE5DC end:0x001DE670
 
-auto/tu_1de670.cpp:
+rel/rel_1de670.cpp:
 	.text       start:0x001DE670 end:0x001DE890
 
 rel/twins/t_1de890.cpp:

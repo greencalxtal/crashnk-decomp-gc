@@ -1811,6 +1811,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1da230.cpp` | `fn_1_1DA230` | 660 | 88.6 | keyed-table lower_bound by handle pointer: same probes, entry copies and duplicated release blocks; GC/2.7 colours the saved registers differently (`_savegpr_24` vs retail `_savegpr_22`, entries rematerialised in the loop) and emits a weak `__dt__3KeyFv` the retail TU inlines away (W4 vendor) |
 | `rel/rel_1d9f04.cpp` | `fn_1_1D9F04` | 476 | 99.1 | scene-list clear: same walk, counted temporary, five handle releases and nulls; one branch word inverted (`bne` to the zeroing vs retail `beq`+`b`) and a weak `__dt__4HoldFv` (W4 vendor) |
 | `rel/rel_1d9f04.cpp` | `fn_1_1DA0E0` | 172 | 97.2 | list release-and-zero: identical instruction sequence except the list/index registers swap (r30/r28 vs retail r28/r30) and the two zero `li`s swap order (W4 vendor) |
+| `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 100.0 | instantiate: `.text` is byte-identical in objdiff but GC/2.7 also emits the weak chain/member destructors (`__dt__6ChainCFv` etc.) that retail inlines away, so the linked REL hash differs and the unit stays Equivalent (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
