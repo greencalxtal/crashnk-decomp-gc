@@ -9350,7 +9350,7 @@ rel/rel_150680.cpp:
 rel/equiv_151008.cpp:
 	.text       start:0x00151008 end:0x00151148
 
-auto/tu_151148.cpp:
+rel/rel_151148.cpp:
 	.text       start:0x00151148 end:0x0015127C
 
 rel/twins/t_15127c.cpp:
