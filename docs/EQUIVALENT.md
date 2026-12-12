@@ -1817,6 +1817,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_15c0c4.cpp` | `fn_1_15C0C4` | 168 | 85.9 | zeroes `+0x4C`, builds the `1DA68` node and returns 0x14; register allocation differs |
 | `rel/rel_15c0c4.cpp` | `fn_1_15C16C` | 152 | 84.4 | builds the `1DA90` node (1 at `+0xC`) and returns 0x15; the `equiv_145034` shape, register allocation differs |
 | `rel/rel_15c384.cpp` | `fn_1_15C384` | 1004 | 84.2 | mode 1/2/default dispatch (the `equiv_14edc0` family): `+0x17`/`+0x60` test, `+0x34` store, three-node chains (`1DA18`/`1DA68` + `1DA90` + `1C93C` linker), the `fn_1_145A60` default gate returning 0x12; switch layout differs |
+| `rel/rel_15c908.cpp` | `fn_1_15C908` | 120 | 99.7 | builds through `fn_1_15CAC0`/`fn_1_15C980` by the `+0x14` and `+0x68->8` byte tests, returning 0x19/0x1D; two words differ in the inner-object load chain (retail a load through r4) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

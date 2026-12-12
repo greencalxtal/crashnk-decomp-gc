@@ -9674,7 +9674,7 @@ rel/equiv_15c770.cpp:
 rel/equiv_15c844.cpp:
 	.text       start:0x0015C844 end:0x0015C908
 
-auto/tu_15c908.cpp:
+rel/rel_15c908.cpp:
 	.text       start:0x0015C908 end:0x0015C980
 
 rel/equiv_15c980.cpp:
