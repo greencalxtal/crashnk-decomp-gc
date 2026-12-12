@@ -178,7 +178,7 @@ extern "C" void fn_8004FF48(void* self) {
         fn_80062054(ctx->_38, 2, names + 0x29C, &sp38, 0, 0);
         if (sp38 > 0) {
             igU32 result;
-            ((SlotResult1Fn)SLOT(mainPool, 0x144))(&result, mainPool);
+            ((SlotResult2Fn)SLOT(mainPool, 0x144))(&result, mainPool, sp38);
         }
     }
 
@@ -188,7 +188,7 @@ extern "C" void fn_8004FF48(void* self) {
             fn_80062054(ctx->_38, 2, names + 0x2B0, &sp2C, 0, 0);
             if (sp2C > 0) {
                 igU32 result;
-                ((SlotResult1Fn)SLOT(extra, 0x144))(&result, extra);
+                ((SlotResult2Fn)SLOT(extra, 0x144))(&result, extra, sp2C);
             }
         }
         ((SlotVoidFn)SLOT(extra, 0x6C))(extra);
