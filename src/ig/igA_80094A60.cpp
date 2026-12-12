@@ -40,7 +40,7 @@ extern "C" void fn_80094B04(void* self, igS32 handle) {
 }
 
 extern "C" void fn_80094B34(void** self, void** arg) {
-    igU8 buf[8];
+    igF32 buf[16];
     fn_800A66FC(buf);
     ((void (*)(void*, igS32, void*))(*(void***)arg)[0x330 / 4])(arg, 0, buf);
     ((void (*)(void*, void*))(*(void***)self)[0x74 / 4])(self, buf);
