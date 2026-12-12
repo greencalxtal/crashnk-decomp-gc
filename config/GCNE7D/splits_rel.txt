@@ -8145,7 +8145,13 @@ rel/twins/t_10ace8.cpp:
 	.text       start:0x0010ACE8 end:0x0010AD5C
 
 auto/tu_10ad5c.cpp:
-	.text       start:0x0010AD5C end:0x0010CB94
+	.text       start:0x0010AD5C end:0x0010AE50
+
+rel/equiv_10ae50.cpp:
+	.text       start:0x0010AE50 end:0x0010B3B4
+
+auto/tu_10b3b4.cpp:
+	.text       start:0x0010B3B4 end:0x0010CB94
 
 rel/equiv_10cb94.cpp:
 	.text       start:0x0010CB94 end:0x0010D580
