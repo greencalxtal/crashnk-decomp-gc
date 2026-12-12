@@ -9725,7 +9725,7 @@ rel/rel_15f28c.cpp:
 rel/twins/t_15f42c.cpp:
 	.text       start:0x0015F42C end:0x0015F4AC
 
-auto/tu_15f4ac.cpp:
+rel/rel_15f4ac.cpp:
 	.text       start:0x0015F4AC end:0x0015F64C
 
 rel/twins/t_15f64c.cpp:
