@@ -9227,7 +9227,7 @@ rel/equiv_14be48.cpp:
 rel/twins/t_14bf94.cpp:
 	.text       start:0x0014BF94 end:0x0014C594
 
-auto/tu_14c594.cpp:
+rel/rel_14c594.cpp:
 	.text       start:0x0014C594 end:0x0014CC1C
 
 rel/equiv_14cc1c.cpp:

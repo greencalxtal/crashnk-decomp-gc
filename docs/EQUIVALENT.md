@@ -1793,6 +1793,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+| `rel/rel_14c594.cpp` | `fn_1_14C594` | 184 | 99.9 | buffer scrub: `memset` plus two `fn_1_13A368` copies and space replacement of every `lbl_1_data_1D218` occurrence in both buffers; two words differ in register choice |
+| `rel/rel_14c594.cpp` | `fn_1_14C670` | 164 | 80.4 | mode-0 size computation: `+0xCC`/`+0xD0` base (0x40/0x1840/0xE40), `+0xFC` array walk (+0x400/+0x800 per entry), `+0x13C` bonus; loop form and scheduling differ |
+| `rel/rel_14c594.cpp` | `fn_1_14C714`, `fn_1_14C748` | 52 each | 95.4 | mode-0 return 1, else forward mode-1 to `fn_1_1451D0` / `fn_1_145200`; one word differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C77C` | 68 | 96.5 | mode-0 copy of `lbl_1_data_1D21C` through `fn_1_13A368`, else forward to `fn_1_1452C4`; register choice differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C7C0`, `fn_1_14C9F0` | 60 each | 96.0 | mode-0 clears `+0x3C` (returning 1 / the third argument), else forward to `fn_1_1453A0` / `fn_1_1453D8`; register choice differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C7FC` | 500 | 89.2 | `+0x3C` state machine (states 0/1/2/3-10/11 with retry) driving the `+0x1C` object's `fn_1_167960`/`fn_1_167A84`/`fn_1_1679EC`/`fn_1_167A78`/`fn_1_167A90` calls and the `+0x64`/`+0x1C` vtable calls on a stack buffer; switch layout and register allocation differ |
+| `rel/rel_14c594.cpp` | `fn_1_14CA2C` | 340 | 91.3 | the same state machine without the object calls; switch layout differs |
+| `rel/rel_14c594.cpp` | `fn_1_14CB80` | 156 | 92.6 | stores the argument at `+0x50`, 1 at `+0x4C`, builds the `lbl_1_data_1D328` node (0xFF at `+0xC`) and installs it at `+0xC`; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
