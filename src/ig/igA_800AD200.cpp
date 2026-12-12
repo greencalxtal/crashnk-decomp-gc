@@ -5,6 +5,7 @@
 // Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
+#include "ig/ig_vtable.h"
 
 typedef igF32 f32;
 typedef igS32 s32;
@@ -13,11 +14,6 @@ typedef igU8 u8;
 
 struct V2 {
     f32 x, y;
-};
-
-struct Vt {
-    u8 _00[0xC4];
-    void (*fC4)(void* self, void* a, s32 b);
 };
 
 extern "C" {
@@ -57,7 +53,7 @@ extern "C" void fn_800AD26C(void* self, void* a, s32 b) {
     s32 count = (n >> 2) & 0x3FFF;
     if (!lbl_80232FE4)
         fn_8003A334();
-    ((Vt*)*(void**)lbl_80232FE4)->fC4(lbl_80232FE4, a, b * count);
+    ((igObjectVt2*)lbl_80232FE4)->v0x0C4(a, (void*)(b * count));
 }
 
 extern "C" void fn_800AD2E0(void* a, void* b, void* c) {
