@@ -1824,6 +1824,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dc1d0.cpp` | `fn_1_1DC334` | 104 | 81.2 | callback registration: same lazy register and release; GC/2.7 keeps the counted local in r31 where retail homes it to a stack slot (W4 vendor) |
 | `rel/rel_1dc1d0.cpp` | `fn_1_1DC39C` | 732 | 91.7 | texture loads: same slot calls, fields and fn_80097578 handoffs for both smokes; counted locals in registers vs retail stack slots (W4 vendor) |
 | `rel/rel_1dc1d0.cpp` | `fn_1_1DC678` | 132 | 81.2 | texture release: same decrements and nulls; GC/2.7 reuses the decremented value where retail reloads the count after the store (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 88.2 | collision refresh and window reset: same calls and stores; register colouring and the counted-local homing differ (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9718` | 268 | 98.4 | entry walk into the pending list: same loops and brackets; a few scheduling words differ (W4 vendor) |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9824` | 1644 | 76.4 | scene-state rebuild: same recounts, index records and five handle reassignments; GC/2.7 inlines the assignment helper and schedules the counted temporaries differently (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
