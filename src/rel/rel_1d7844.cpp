@@ -55,7 +55,7 @@ unsigned fn_1_1D7844(Src** arg0, int* arg1) {
     }
     if (fn_1_23623C() == 0)
         fn_1_236124();
-    unsigned result = fn_1_2BAF4C(verts, src->count, 1, &lbl_1_rodata_172C8, 0.0001f);
+    unsigned result = fn_1_2BAF4C(verts, src->count, 1, &lbl_1_rodata_172C8, lbl_1_rodata_172C8);
     if (arg1 != 0)
         *arg1 = 0;
     if (result == 0) {
