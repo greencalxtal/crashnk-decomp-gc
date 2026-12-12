@@ -14056,7 +14056,7 @@ auto/tu_1de670.cpp:
 rel/twins/t_1de890.cpp:
 	.text       start:0x001DE890 end:0x001DE8B8
 
-auto/tu_1de8b8.cpp:
+rel/rel_1de8b8.cpp:
 	.text       start:0x001DE8B8 end:0x001DEA14
 
 rel/twins/t_1dea14.cpp:
