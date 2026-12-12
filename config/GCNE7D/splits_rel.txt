@@ -9245,7 +9245,7 @@ rel/rel_14cde4.cpp:
 rel/rel_14cea4.cpp:
 	.text       start:0x0014CEA4 end:0x0014CECC
 
-auto/tu_14cecc.cpp:
+rel/rel_14cecc.cpp:
 	.text       start:0x0014CECC end:0x0014D034
 
 rel/twins/t_14d034.cpp:
