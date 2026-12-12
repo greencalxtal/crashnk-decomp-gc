@@ -120,14 +120,6 @@ calling `fn_800B0BFC` with a garbage value read from `lbl_80239928`
 (0x7E26B258, an unmapped address).  Kept on retail until the layout
 sensitivity is understood.
 
-## Open anomaly: igA_80098C64
-The container init in `fn_80007024` appears never to create elements
-(the destructor callback is invoked with a null inner pointer and an
-uninitialised flag argument).  Retail and ours have the same container
-structure and the same destructor (`fn_8008B5A4`); the difference must
-be upstream, in the initializer's arguments or the allocator slot 0x1C
-result.  Kept on retail until understood.
-
 ## Open anomaly: igA_80086FB4
 Three faithful rewritings of the igRef choreography (simplified, scoped
 and explicit-release) all crash identically (jump to a heap address in
