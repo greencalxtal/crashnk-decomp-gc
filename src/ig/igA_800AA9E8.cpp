@@ -16,12 +16,14 @@ void fn_80056738(void* object, void* a, void* b, void* c, void* value);
 void fn_800A669C();
 }
 
+#pragma optimization_level 1
 extern "C" void fn_800AA9E8() {
-    void* object = lbl_80239A88;
     char* table = lbl_802078B8;
+    void* object = lbl_80239A88;
     void* value = fn_80056B18(object);
     fn_800566BC(object, table + 8, 3);
     void* item = fn_80056674(object, (char*)value + 2);
     *(void**)((char*)item + 0x34) = (void*)fn_800A669C;
     fn_80056738(object, table + 0x2C, table + 0x38, table + 0x44, value);
 }
+#pragma optimization_level 4

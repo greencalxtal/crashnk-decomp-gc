@@ -17,7 +17,7 @@ struct WideObject {
     void* vtable;
     igU32 refCount;
     igU8 _08[0x10];
-    igObject* member;
+    igRef<igObject> member;
     igU8 _1C[8];
     igStringRef string;
 };
@@ -38,15 +38,14 @@ extern "C" void* fn_800A07A8() {
         object->vtable = lbl_802056EC;
         object->vtable = lbl_80205B80;
         object->vtable = lbl_802059A0;
-        object->member = 0;
+        object->member._p = 0;
         object->string._p = 0;
     }
     void* result = *(void**)((char*)object + lbl_802329D0->_390);
     if (object != 0) {
         object->vtable = lbl_802059A0;
         object->string.~igStringRef();
-        if (object->member != 0)
-            object->member->release();
+        object->member.~igRef();
         igObject::operator delete(object);
     }
     return result;

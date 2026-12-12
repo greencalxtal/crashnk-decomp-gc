@@ -5,6 +5,7 @@
 // Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
+#include "ig/ig_vtable.h"
 
 typedef igF32 f32;
 typedef igS32 s32;
@@ -13,11 +14,6 @@ typedef igU8 u8;
 
 struct V2 {
     f32 x, y;
-};
-
-struct Vt {
-    u8 _00[0xC4];
-    void (*fC4)(void* self, void* a, s32 b);
 };
 
 extern "C" {
@@ -35,9 +31,16 @@ extern void* fn_800468DC(void* manager, char* text);
 extern "C" int sprintf(char* buffer, const char* format, ...);
 }
 
+static inline f32 idF(f32 v) { return v; }
+static inline f32 addT(f32 a, f32 t, f32 d) { return a + t * d; }
+
 extern "C" void fn_800AD200(V2* out, V2* a, V2* b, f32 t) {
-    out->x = a->x + t * (b->x - a->x);
-    out->y = a->y + t * (b->y - a->y);
+    f32 ax = a->x;
+    f32 ay = a->y;
+    f32 dx = idF(b->x) - ax;
+    f32 dy = idF(b->y) - ay;
+    out->x = addT(ax, t, dx);
+    out->y = addT(ay, t, dy);
 }
 
 extern "C" void fn_800AD22C() {
@@ -57,7 +60,7 @@ extern "C" void fn_800AD26C(void* self, void* a, s32 b) {
     s32 count = (n >> 2) & 0x3FFF;
     if (!lbl_80232FE4)
         fn_8003A334();
-    ((Vt*)*(void**)lbl_80232FE4)->fC4(lbl_80232FE4, a, b * count);
+    ((igObjectVt2*)lbl_80232FE4)->v0x0C4(a, (void*)(b * count));
 }
 
 extern "C" void fn_800AD2E0(void* a, void* b, void* c) {

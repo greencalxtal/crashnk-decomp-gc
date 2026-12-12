@@ -45,21 +45,23 @@ void fn_800A2280();
 void fn_800A2298();
 }
 
-static void initIfNeeded(void* object, void (*init)()) {
-    if (object == 0)
-        return;
-    if ((*(igU32*)((char*)object + 0x24) & 4) != 0)
-        return;
-    init();
+static inline void initIfNeeded(void* object, void (*init)()) {
+    if (object == 0 || (*(igU32*)((char*)object + 0x24) & 4) == 0)
+        init();
 }
 
 extern "C" void fn_800A1328() {
-    void* object = lbl_80239928;
-    fn_800B0BFC(object, object, (void*)fn_800A1A44);
-    initIfNeeded(lbl_80239A88, fn_800AA850);
-    fn_800B0BFC(lbl_80239928, lbl_80239A88, (void*)fn_800A1ACC);
-    initIfNeeded(lbl_80239AB0, fn_800ACF80);
-    fn_800B0BFC(lbl_80239928, lbl_80239AB0, (void*)fn_800A19B0);
+    fn_800B0BFC(lbl_80239928, lbl_80239928, (void*)fn_800A1A44);
+    {
+        void* object = lbl_80239928;
+        initIfNeeded(lbl_80239A88, fn_800AA850);
+        fn_800B0BFC(object, lbl_80239A88, (void*)fn_800A1ACC);
+    }
+    {
+        void* object = lbl_80239928;
+        initIfNeeded(lbl_80239AB0, fn_800ACF80);
+        fn_800B0BFC(object, lbl_80239AB0, (void*)fn_800A19B0);
+    }
     fn_800B0CBC(lbl_80239928, lbl_80239928, (void*)fn_800A1CE8);
     fn_800B0CBC(lbl_80239928, lbl_80239A88, (void*)fn_800A1C98);
     fn_800B0CBC(lbl_80239928, lbl_80239AB0, (void*)fn_800A1DDC);
@@ -111,10 +113,18 @@ extern "C" void fn_800A156C(igF32* self, igF32* out) {
 
 // Index bit 2/1/0 selects the x/y/z source among the pairs
 // (self[2], self[5]), (self[3], self[6]), (self[4], self[7]).
+// At optimization level 1 (retail case-block scheduling).
+#pragma optimization_level 1
 extern "C" void fn_800A15E8(igF32* self, igU32 index, igF32* out) {
-    if (index > 7)
-        return;
-    out[0] = (index & 4) ? self[2] : self[5];
-    out[1] = (index & 2) ? self[3] : self[6];
-    out[2] = (index & 1) ? self[4] : self[7];
+    switch (index) {
+    case 7: { igF32 a = self[2]; igF32 b = self[3]; out[0] = a; igF32 c = self[4]; out[1] = b; out[2] = c; break; }
+    case 6: { igF32 a = self[2]; igF32 b = self[3]; out[0] = a; igF32 c = self[7]; out[1] = b; out[2] = c; break; }
+    case 5: { igF32 a = self[2]; igF32 b = self[6]; out[0] = a; igF32 c = self[4]; out[1] = b; out[2] = c; break; }
+    case 4: { igF32 a = self[2]; igF32 b = self[6]; out[0] = a; igF32 c = self[7]; out[1] = b; out[2] = c; break; }
+    case 3: { igF32 a = self[5]; igF32 b = self[3]; out[0] = a; igF32 c = self[4]; out[1] = b; out[2] = c; break; }
+    case 2: { igF32 a = self[5]; igF32 b = self[3]; out[0] = a; igF32 c = self[7]; out[1] = b; out[2] = c; break; }
+    case 1: { igF32 a = self[5]; igF32 b = self[6]; out[0] = a; igF32 c = self[4]; out[1] = b; out[2] = c; break; }
+    case 0: { igF32 a = self[5]; igF32 b = self[6]; out[0] = a; igF32 c = self[7]; out[1] = b; out[2] = c; break; }
+    }
 }
+#pragma optimization_level 4

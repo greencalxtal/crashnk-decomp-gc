@@ -5,9 +5,12 @@
 
 #include "ig/ig_types.h"
 
+static inline void scale3(igF32* out, igF32 s, igF32 a, igF32 b, igF32 c) {
+    out[0] = s * a;
+    out[1] = s * b;
+    out[2] = s * c;
+}
+
 extern "C" void fn_800AA7B0(igF32* self, igF32* out) {
-    igF32 s = self[5];
-    out[0] = s * self[2];
-    out[1] = s * self[3];
-    out[2] = s * self[4];
+    scale3(out, self[5], self[2], self[3], self[4]);
 }
