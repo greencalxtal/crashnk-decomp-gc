@@ -1815,6 +1815,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_162e3c.cpp` | `fn_1_162E3C` | 268 | 97.8 | builds the `1DD80` node (5 at `+0xC`) when the `+0x34` word is 0x12, else `1DD6C`; node null test differs |
 | `rel/rel_162e3c.cpp` | `fn_1_162F48` | 1004 | 94.6 | mode 1/2 dispatch (161D54 family): mode 1 `+0x17`/`+0x60` test with the `+0x34` store or the `1DCCC`/`1DD6C` chain, mode 2 writes 3 to `+0x4C` and builds the `1DD44` pair, default gate returning 6; node null test is `cmplwi` where retail moves the node to r6 |
 | `rel/rel_1659ec.cpp` | `fn_1_165A24` | 96 | 87.3 | checksum mix loop: same mix/fold sequence; GC/2.7 keeps a counted compare where retail strength-reduces the loop to `bdnz` (the other two functions match) |
+| `rel/rel_165a98.cpp` | `fn_1_165A98` | 288 | 77.2 | slot 0xB4/0xB8/0x88/0x8C gate chain to slot 0xD0 codes 4/0x10/0xB, else slot 0x34; same size and calls, callee-saved register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

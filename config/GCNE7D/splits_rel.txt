@@ -9902,7 +9902,7 @@ rel/rel_165a84.cpp:
 rel/twins/t_165a90.cpp:
 	.text       start:0x00165A90 end:0x00165A98
 
-auto/tu_165a98.cpp:
+rel/rel_165a98.cpp:
 	.text       start:0x00165A98 end:0x00165BB8
 
 rel/twins/t_165bb8.cpp:
