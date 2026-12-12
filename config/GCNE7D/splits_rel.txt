@@ -13995,7 +13995,7 @@ rel/rel_1dc84c.cpp:
 rel/twins/t_1dc854.cpp:
 	.text       start:0x001DC854 end:0x001DC894
 
-auto/tu_1dc894.cpp:
+rel/rel_1dc894.cpp:
 	.text       start:0x001DC894 end:0x001DCA70
 
 rel/twins/t_1dca70.cpp:
