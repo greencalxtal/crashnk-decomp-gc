@@ -1818,6 +1818,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 92.2 | timer timestamp: same stamp/delta computation, flag byte and callback; register colouring and the slot60 argument setup differ (W4 vendor) |
 | `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 92.0 | config build and object init: same field overrides, handle copy and calls; float register allocation differs (W4 vendor) |
 | `rel/rel_1dba08.cpp` | `fn_1_1DBBF8` | 272 | 78.7 | config defaults: same stores from the four rodata floats; GC/2.7 colours/loads the float temporaries differently (one word longer) (W4 vendor) |
+| `rel/rel_1e052c.cpp` | `fn_1_1E052C` | 752 | 92.6 | curve update and mask writes: same stamp evaluation, dirty-flag logic, three masked float writes per entry and vector push/pop; GC/2.7 lays the entry loop out as indexed compares where retail uses a counted `bdnz` loop with reloaded list pointers (W4 vendor) |
+| `rel/rel_1e052c.cpp` | `fn_1_1E081C` | 180 | 94.5 | cached pair accessor: same words and stores; register colouring (list/count in r3/r4 swapped) and store scheduling differ (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

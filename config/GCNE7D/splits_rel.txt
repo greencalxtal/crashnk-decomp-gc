@@ -14164,7 +14164,7 @@ rel/rel_1e03a8.cpp:
 rel/twins/t_1e04d4.cpp:
 	.text       start:0x001E04D4 end:0x001E052C
 
-auto/tu_1e052c.cpp:
+rel/rel_1e052c.cpp:
 	.text       start:0x001E052C end:0x001E08D0
 
 rel/equiv_1e08d0.cpp:
