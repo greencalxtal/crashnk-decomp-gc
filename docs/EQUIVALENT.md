@@ -1849,3 +1849,14 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `rel/equiv_1061fc.cpp` | `fn_1_1061FC` | 116 | 96.2 | sound handle destructor: same vtable base lbl_1_data_15D40, +0x8 id guard with fn_1_103308 and fn_80006E00; register choice differs |
 | `rel/equiv_1061fc.cpp` | `fn_1_106270` | 436 | 90.6 | per-frame fade: same +0x8 id creation through fn_1_1031B8, +0xC rate accumulation against the manager clock at +0x20, state at +0x1C (2/3/4/5/6/1) and fn_1_1032D0/fn_1_103308 calls; register allocation differs |
+
+### Hot HUD container units (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4AC0` | 904 | 78.5 | HUD container teardown: child release at +0x338 through vtable slots 0x8 and 0x2C, the 0x1A-word and 0x14-record table clears, then twelve handle releases at +0x570..+0x10; register allocation and the loop offsets differ |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4E48` | 1500 | 66.6 | HUD text builder: the position/lap/time string switch over the 0xB64-byte lbl_1_data_127D0 blob, handle at +0x494 and two fn_1_6DD8 text elements with fn_1_136A10; retail compiles the two switches as jump tables (jumptable_1_data_1329C/132B8), mwcc here as compare chains |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E5424` | 380 | 99.2 | HUD layout parser: fn_1_6EE4 list, the 0x35-entry lbl_1_data_12B28 table matched by fn_8003D81C, start/end fields at +4/+8; one schedule difference |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55A0` | 80 | 99.5 | list re-bind: fn_1_6EE4 into +0x8 then fn_1_E55F0 when +0x4 is set |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55F0` | 224 | 90.1 | HUD refresh: fn_1_E73F4/fn_1_E7760, the +0x550 handle at +0x14 validated by fn_8005A5AC against lbl_1_bss_4A4EC and freed through fn_1_198818, then the element scan setting +0x590 on the lbl_1_data_132D8 name |
+| `rel/equiv_e56d0.cpp` | `fn_1_E56D0` | 5456 | 74.9 | HUD element factory: 58 name branches over lbl_1_data_127D0, each creating the child through the manager vtable slot 0x1C and finishing it through fn_1_ED4FC/EE5E8/EFBC4 etc. (every vtable base, field offset and store width taken from the disassembly, byte fields included), then appending to +0x14 and incrementing +0x334; register allocation and shared-tail layout differ |
