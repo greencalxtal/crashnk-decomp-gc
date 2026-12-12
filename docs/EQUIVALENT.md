@@ -1838,6 +1838,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e0b24.cpp` | `fn_1_1E10A8` | 304 | 82.8 | list clears: same release/zero/count sequence for both lists; scheduling differs (W4 vendor) |
 | `rel/rel_1e0b24.cpp` | `fn_1_1E11D8` | 1144 | 80.4 | recursive scene walk: same cast checks, appends, swaps and recursion from the draft (helper signatures in the 0xE9xxx range are placeholders); register colouring differs (W4 vendor) |
 | `rel/rel_1e0b24.cpp` | `fn_1_1E1650` | 84 | 83.8 | item swap: same bounds checks and swap; scheduling differs (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 72.0 | quad-strip mesh build: same six-corner pattern and slot calls; register colouring and mesh reloads differ (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 64.5 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD610` | 1032 | 76.0 | conditional factory assembly: same mask/value gates (full-word compares per asm), factory calls and releases; scheduling differs (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DDA18` | 476 | 40.7 | object-graph wiring: same DD610/DD470 calls, counted assignments and fn_80112E94 links; GC/2.7 expands the counted-local patterns retail shares (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
