@@ -1849,3 +1849,10 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `rel/equiv_1061fc.cpp` | `fn_1_1061FC` | 116 | 96.2 | sound handle destructor: same vtable base lbl_1_data_15D40, +0x8 id guard with fn_1_103308 and fn_80006E00; register choice differs |
 | `rel/equiv_1061fc.cpp` | `fn_1_106270` | 436 | 90.6 | per-frame fade: same +0x8 id creation through fn_1_1031B8, +0xC rate accumulation against the manager clock at +0x20, state at +0x1C (2/3/4/5/6/1) and fn_1_1032D0/fn_1_103308 calls; register allocation differs |
+### Hot REL units (2026-12-12, n1-rel)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_1d6508.cpp` | `fn_1_1D6508` | 672 | 76.0 | list rebuild and node walk: same calls (fn_1_1DA200 around every step, fn_8005C2D4 source, fn_800590E4 releases, fn_1_1D8044 index, fn_8005BE88 per entry), refcount protocol (+4 count, freed when count & 0x1FF == 0), list layout (+8 count, +0x10 array), the +0x60 source field and node offsets (+0x1C/+0x28 lists, +0x2C/+0x30/+0x34 range); register allocation and the merged branch bodies differ (audit clean) |
+| `rel/rel_1770b4.cpp` | `fn_1_1770B4` | 716 | 72.2 | ring-buffer read: same memcpy calls, stream +0x94 with buffer (+4 data, +8 size) and +8 read/+0xC write cursors, the min(size-read, n) wrap split and the (read+n)%size advance inlined four times (4, 2, 4, then the 4-byte value read); the inlined copies schedule differently (audit: one aligned li) |
+| `rel/rel_217aa0.cpp` | `fn_1_217AA0` | 856 | 79.2 | effect/sound parameter update: same calls (fn_800AD8E4 vector, fn_80082228 angle), sqrtf from fake_tgmath inlined twice like retail, the arg0 +0x3C/+0x40 clamp and +0x10*+0x14*+0x08->0x10 ratio, the 63.5 spherical pair, the +0x30..+0x38 / arg1 +0x4C..+0x5C projection with the 343.0 ratio, and the [0,4] clamp; the branchy duplicated clamp compares schedule differently (audit: aligned lfs/lwz/addi offsets) |
