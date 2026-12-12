@@ -1,0 +1,100 @@
+# Runtime verification of the Equivalent units
+
+Equivalent units do not byte-match retail, so the normal build links the
+retail objects and their C never runs. `tools/runtest` (see its README)
+links them (`configure.py --non-matching`), boots the result in Dolphin
+from a copy of the disc, drives the census pad script (boot, main menu,
+Single Player -> Quick Race -> first track, race) and bisects a failure to
+the unit that causes it. This file records what has been found and which
+units have been exercised without failing.
+
+## Loop
+
+```sh
+python3 tools/runtest/hunt.py --out /var/tmp/cnk-rv/huntN   # build, run, bisect
+python3 tools/runtest/stop.py /var/tmp/cnk-rv/huntN         # stop it cleanly
+python3 configure.py && ninja                               # back to matching
+```
+
+`hunt.py` leaves `build.ninja` in `--non-matching` mode; run
+`python3 configure.py` before checking the hashes. Do not edit sources
+while a hunt or a bisection runs: every test recompiles.
+
+A bisection names the unit that makes *a* run fail, which is not always the
+unit behind the first crash: when several units are broken, the subsets
+crash in different places. Fix the named unit, rerun, repeat.
+
+## Static checks: `tools/audit_equiv.py`
+
+The audit aligns each Equivalent function with retail and scores the
+differences that change behaviour rather than codegen. The checks that
+found real bugs, by kind:
+
+| detail | what it means |
+|---|---|
+| `arg_reg_diff` | retail sets (or passes through) an argument register before a call and ours does not, or the reverse |
+| `arg_value_diff` | the register holds something else: the same value in r3 and r4 (object passed twice), an address where retail loads the global, a constant where retail loads |
+| `global access` | retail loads a global and ours takes its address, or the reverse |
+| `vslot` | a virtual call through another slot or with another argument count |
+| `unused param` | retail reads an incoming parameter that ours never uses |
+| `no store via r3` | retail stores through `this`, ours never does |
+
+The rows are leads, not verdicts: register temporaries left over from
+address computations (`r8 = &lbl` before a call that takes seven
+arguments) and float constants loaded through a base register score too.
+
+## Bug classes found
+
+Every fix is its own commit on `greencalxtal/runtime-verify`, with the
+retail instructions that show the bug in its message. The classes, most
+common first:
+
+1. **Missing or shifted call arguments.** m2c drafts declare callees with
+   too few parameters, or read a leftover `lis rN, sym@ha` as an argument.
+   Retail often passes a value straight through (r4 untouched since entry),
+   which C has to write explicitly.
+2. **`&global` where retail loads the global.** A pointer global declared
+   `extern char lbl[]` and used as `lbl + off`; the fix is
+   `*(char**)lbl + off`. A quick check: a symbol declared as an array
+   in one unit and as a pointer in others, with retail only reading word 0.
+3. **The object passed twice to a virtual call.** `igObjectVtN` methods
+   already pass `this`; `((igObjectVtN*)o)->vX(o, ...)` shifts every
+   argument one register up.
+4. **Struct padding.** A missing field moves every later member.
+5. **fn_8006BD54(block, header).** The string release helper takes the
+   header in r4 as well as the block; 78 units passed only the block.
+6. **Constructors called on the manager instead of the allocation**, and
+   callbacks declared as `void*` variables (the call passes the code word,
+   not the function address).
+7. **Wrong constants and masks**: `0x30` for `lis r4, 0x30` (0x300000),
+   `0x1FF` for `clrlwi 9` (0x7FFFFF), `0x3FFF4` for `rlwinm 14,29`
+   (0x3FFFC).
+8. **A vtable call missing its last argument.** `vf_144` takes the size
+   (`fn_80019A34` stores r5 at `self+0x58`); when the C call has fewer
+   arguments the compiler leaves the vtable address loaded for the call in
+   r5, so the pool is sized with that. `igA_4ff48.cpp` did this for
+   `defaultPoolPreSize` and `nonTrackedPoolPreSize`: the default pool's
+   first 4-byte allocation returned null and the boot crashed in
+   `fn_80039148`. Check every `SlotResult1Fn`-style call against the retail
+   `lwz r5` before the `bctrl`.
+9. **A one-star function-pointer cast on a vtable slot.** `(T (*)(...))(vt + N)`
+   is a function pointer to the *slot address*; `(*fp)(...)` is `fp(...)` in
+   C, so the call enters the vtable data. Cast to a pointer to function
+   pointer (`T (**)(...)`) or index the vtable. Found in rel_1449e8 and then
+   in 8 more REL units in one sweep; grep for `(*(` with a single `(*)(` in
+   the type.
+
+## Merging main
+
+Other agents keep editing Equivalent units on main. Resolve conflicts hunk
+by hunk and check every change main brings to a unit this branch fixed
+against the retail asm: a merge that took main's whole file reintroduced
+three fixed bugs (rel_8, igMeta_8005606C, rel_238660).
+
+## Exercised units
+
+Units a passing run entered with every Equivalent unit linked from source
+(`ours_entered_units` in its `result.json`). Filled in from the last
+passing run.
+
+_Pending: the boot does not reach the main menu with every unit ours yet._
