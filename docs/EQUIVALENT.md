@@ -1880,3 +1880,5 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/equiv_2471e8.cpp` | `fn_1_2471E8` | 164 | 91.5 | factory: the 0x108-byte sibling of `fn_1_246734` (`fn_1_24319C`, vtable 34D7C, +0x104); same code shape |
 | `rel/equiv_24731c.cpp` | `fn_1_24731C` | 80 | 100.0 | lazy init: same +0xEC guard, `fn_1_2481AC(self->0x154, arg)` and +0x150 return |
 | `rel/equiv_2481ac.cpp` | `fn_1_2481AC` | 116 | 100.0 | lazy init: same +0xEC guard, `fn_1_23A750(global, self->0xF4)`, `fn_1_23A71C(arg, self->0xF4)` and +0xF4 return |
+| `rel/equiv_24ca60.cpp` | `fn_1_24CA60` | 204 | 76.9 | Havok registry constructor: same vtable pair (3CF0, 35150), three clears and the `fn_1_247D64`/`fn_1_24C18C`/`fn_1_251008` appends through `fn_1_23A1C8`; mwcc schedules the append argument setup differently |
+| `rel/equiv_24d2b4.cpp` | `fn_1_24D2B4` | 280 | 93.0 | two-name factory: same `fn_1_2526B8` probes on 18D40/18E2C, `fn_1_236D64(0x100,0x1A)` + size word, `fn_1_242978`, vtable 35164, `fn_1_2419F0` and the +0xFC/+0xF4/+0xF8 clears; mwcc merges the two identical bodies differently |
