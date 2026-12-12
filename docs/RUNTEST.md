@@ -52,7 +52,9 @@ common first:
 1. **Missing or shifted call arguments.** m2c drafts declare callees with
    too few parameters, or read a leftover `lis rN, sym@ha` as an argument.
    Retail often passes a value straight through (r4 untouched since entry),
-   which C has to write explicitly.
+   which C has to write explicitly. A callee declared `f()` (no prototype)
+   makes it worse: the compiler is free to leave any register in r3, e.g.
+   `self->len` loaded for a bounds check. Declare every argument and pass it.
 2. **`&global` where retail loads the global.** A pointer global declared
    `extern char lbl[]` and used as `lbl + off`; the fix is
    `*(char**)lbl + off`. A quick check: a symbol declared as an array
@@ -90,6 +92,18 @@ Other agents keep editing Equivalent units on main. Resolve conflicts hunk
 by hunk and check every change main brings to a unit this branch fixed
 against the retail asm: a merge that took main's whole file reintroduced
 three fixed bugs (rel_8, igMeta_8005606C, rel_238660).
+
+## Open anomaly: igObject_d548
+
+`igObject_d548.cpp` links a `.text` section of the same size with the same
+relocations as retail; the final `main.dol` differs from the all-retail one
+in 5 bytes, all register-allocation choices in `fn_8005D5B8`
+(`r4/r3` where retail uses `r5/r4`; the refcount increment is the same).
+The build with those 5 bytes crashes deterministically in `memcpy`
+(bad source pointer while `igIGBFile::readFile` parses a file), the
+all-retail build passes. The interpreter is too slow to test the same
+binary (it hangs in `__div2i` before the REL loads). Until this is
+understood the unit is kept on its retail object (`--equiv-retail`).
 
 ## Exercised units
 
