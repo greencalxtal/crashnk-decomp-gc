@@ -1854,6 +1854,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 47.6 | intrusive-list walk calling slot 0x10 per node object; retail keeps the cursor in a stack slot and reloads it per iteration, ours keeps it in a register |
 | `rel/rel_1690b4.cpp` | `fn_1_1690B4` | 144 | 94.3 | lazy singleton build (slot 0x1C alloc 0x9F0 + fn_1_1764A8); alloc-result test register differs (4 words) |
 | `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 66.1 | mode-gated sub-object builds (fn_1_1724E0/fn_1_16A300/fn_1_16ED98 with stack args) plus singleton stamps; same calls/accesses, callee-saved register allocation and frame differ |
+| `rel/rel_1694f8.cpp` | `fn_1_169540` | 244 | 95.5 | singleton stamps + slot 0x1C/0x20 pokes + rate adaptation toward `min(delta, 0x32)`; a few words of scheduling differ (`fn_1_1694F8` matches) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
