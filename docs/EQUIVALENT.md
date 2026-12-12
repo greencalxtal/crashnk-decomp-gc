@@ -1797,6 +1797,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igMeta_8001B060.cpp` | `fn_8001B060` | 200 | 81.3 | arena pool accept callback: same block-marker test, header walk and pool-slot id computation; GC/2.7 schedules the header loads and colours the id temporaries differently |
 | `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | 16-byte buffer owner constructor: same base constructor, vtable store, context lookup, slot 0xB4 allocation and member stores; one register choice differs |
 | `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | meta registry entry from the pool: same two branches, meta flag test, pool allocation, registration and 0x45EC8 construction; GC/2.7 keeps the meta pointer and the call results in different callee-saved registers, and the else branch's constructor call drops retail's unused r4/r5 arguments |
+| `ig/igA_1f3e4.cpp` | `fn_8001F3E4` | 184 | 72.7 | the 0x34-byte sibling of `fn_80046460` (same registry shape through `lbl_80232A00` and `fn_8001F3A8`/`fn_8001F2B0`); same register-colouring and unused-argument differences |
 
 ## Port-only replacements
 
