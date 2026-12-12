@@ -13914,7 +13914,7 @@ rel/rel_1dac78.cpp:
 rel/twins/t_1daeac.cpp:
 	.text       start:0x001DAEAC end:0x001DAED4
 
-auto/tu_1daed4.cpp:
+rel/rel_1daed4.cpp:
 	.text       start:0x001DAED4 end:0x001DB028
 
 rel/twins/t_1db028.cpp:
