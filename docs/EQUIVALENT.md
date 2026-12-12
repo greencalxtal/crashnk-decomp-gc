@@ -1883,6 +1883,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 60.9 | count byte + id loop touching slots 0x20/0x18 for found entries; bit-reader register allocation differs |
 | `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 62.0 | 16/8-bit header create via slot 0x28 or packet skip; bit-reader register allocation differs |
 | `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 59.3 | stream-object array build plus spare-stream bit copy and singleton publish; bit-copy register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E18C` | 604 | 78.6 | ring peek/consume with slot 0x14 dispatch and fn_1_16E860 send; register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E3E8` | 616 | 51.5 | peek/consume loop dispatching through slot 0x18; register allocation differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E650` | 528 | n/a | peek/consume loop dispatching through slot 0x18 until the ring drains; objdiff produced no row for this function |
+| `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 90.4 | header+payload ring push (duplicated when fn_1_16ED14 fires); scheduling differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 98.4 | timer slot 0x20 call plus scaled timestamp return; two words differ |
+| `rel/rel_16e18c.cpp` | `fn_1_16EC08` | 268 | 81.5 | timer gate over slot 0x20 with expiry stamp at +0x34; scheduling differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16ED14` | 84 | 80.0 | slot 0x20 result compared against the +0x1C float; compare conversion differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

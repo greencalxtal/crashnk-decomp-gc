@@ -10180,7 +10180,7 @@ rel/twins/t_16e15c.cpp:
 	.ctors      start:0x00000578 end:0x0000057C
 	.bss        start:0x00048FB8 end:0x00048FD0
 
-auto/tu_16e18c.cpp:
+rel/rel_16e18c.cpp:
 	.text       start:0x0016E18C end:0x0016ED68
 
 rel/twins/t_16ed68.cpp:
