@@ -11,7 +11,7 @@ extern igU32 lbl_802333A8;
 }
 
 extern "C" igU32 fn_80046988(igS32 size);
-extern "C" igU32 fn_8004679C();
+extern "C" igU32 fn_8004679C(void* self);
 extern "C" char* fn_800468DC(igU32 pool, const char* value, ...);
 extern "C" void* fn_80071A74(igS32 value);
 extern "C" void fn_80071A18(void* field, igS32 value);
@@ -34,7 +34,7 @@ static char* intern(const char* value) {
     if (lbl_802333A8 == 0) {
         igU32 pool = fn_80046988(0x10);
         if (pool)
-            pool = fn_8004679C();
+            pool = fn_8004679C((void*)pool);
         lbl_802333A8 = pool;
     }
     return fn_800468DC(lbl_802333A8, value, &lbl_802333A8);

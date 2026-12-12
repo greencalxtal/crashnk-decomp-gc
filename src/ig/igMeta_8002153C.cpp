@@ -4,6 +4,13 @@
 
 class VirtualTarget {
 public:
+#ifdef PORT
+    // mwcc's vptr points at the first word of the vtable (two header words
+    // before slot 0); the host ABI's points past them. Two dummy virtuals put
+    // slot n back at 8 + 4n, so dispatch is read at mwcc's +0x80.
+    virtual void _portHeader0();
+    virtual void _portHeader1();
+#endif
 #define VIRTUAL(n) virtual void method##n();
     VIRTUAL(0) VIRTUAL(1) VIRTUAL(2) VIRTUAL(3) VIRTUAL(4) VIRTUAL(5)
     VIRTUAL(6) VIRTUAL(7) VIRTUAL(8) VIRTUAL(9) VIRTUAL(10) VIRTUAL(11)

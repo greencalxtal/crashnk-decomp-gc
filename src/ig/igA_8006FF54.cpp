@@ -60,7 +60,16 @@ extern "C" void fn_8006FF54() {
     field->value38 = lbl_802339E0;
     field->attr34 = 1;
 
+#ifdef PORT
+    // The port copies only the data objects some unit references, so the
+    // retail layout around lbl_801FD058 is not preserved (the table words at
+    // +0x38 live inside lbl_801FD088). Address them through their symbols.
+    extern char lbl_801FD088[];
+    char* tables = lbl_801FD088;
+    fn_80056738(meta, tables + 0x08, tables + 0x10, tables + 0x18, n);
+#else
     fn_80056738(meta, base + 0x38, base + 0x40, base + 0x48, n);
+#endif
     obj->cb3C = fn_8003EE40;
     fn_80056B24(fn_800700C4, lbl_80233C88);
 }
