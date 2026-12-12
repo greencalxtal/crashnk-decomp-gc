@@ -146,6 +146,9 @@ ig/igArena_1abd0.cpp:
 ig/igMeta_8001B02C.cpp:
 	.text       start:0x8001B02C end:0x8001B060
 
+ig/igMeta_8001B060.cpp:
+	.text       start:0x8001B060 end:0x8001B128
+
 ig/igArenaMemoryPool.cpp:
 	.text       start:0x8001B128 end:0x8001B280
 
@@ -1454,6 +1457,9 @@ main/twins/t_80045e28.cpp:
 main/twins/t_80045e38.cpp:
 	.text       start:0x80045E38 end:0x80045EC8
 
+ig/igA_45ec8.cpp:
+	.text       start:0x80045EC8 end:0x80045F2C
+
 ig/igA_45f98.cpp:
 	.text       start:0x80045F98 end:0x8004606C
 
@@ -1468,6 +1474,9 @@ main/twins/t_800463c4.cpp:
 
 main/twins/t_800463d4.cpp:
 	.text       start:0x800463D4 end:0x80046460
+
+ig/igA_46460.cpp:
+	.text       start:0x80046460 end:0x80046518
 
 main/twins/t_80046578.cpp:
 	.text       start:0x80046578 end:0x800465A0

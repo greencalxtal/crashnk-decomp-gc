@@ -6,8 +6,8 @@
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void* fn_8004E358();
+extern "C" void* fn_8004E358(void* arg);
 
 extern "C" igU32 fn_8004B34C(void* data) {
-    return (igU32)((igObjectVt*)fn_8004E358())->v0x128(data);
+    return (igU32)((igObjectVt*)fn_8004E358(data))->v0x128(data);
 }
