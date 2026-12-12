@@ -13953,7 +13953,7 @@ rel/rel_1db530.cpp:
 rel/twins/t_1db70c.cpp:
 	.text       start:0x001DB70C end:0x001DB734
 
-auto/tu_1db734.cpp:
+rel/rel_1db734.cpp:
 	.text       start:0x001DB734 end:0x001DB888
 
 rel/twins/t_1db888.cpp:
