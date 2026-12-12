@@ -15587,7 +15587,13 @@ rel/rel_205430.cpp:
 	.text       start:0x00205430 end:0x00205744
 
 auto/tu_205744.cpp:
-	.text       start:0x00205744 end:0x002063D0
+	.text       start:0x00205744 end:0x00205E50
+
+rel/rel_205e50.cpp:
+	.text       start:0x00205E50 end:0x00205FD8
+
+auto/tu_205fd8.cpp:
+	.text       start:0x00205FD8 end:0x002063D0
 
 rel/twins/t_2063d0.cpp:
 	.text       start:0x002063D0 end:0x00206450
