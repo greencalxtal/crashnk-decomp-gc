@@ -1812,6 +1812,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_150680.cpp` | `fn_1_150C68` | 188 | 76.3 | increments the selected entry's `+8` word and builds `1D374`; register allocation differs |
 | `rel/rel_150680.cpp` | `fn_1_150D24` | 740 | 58.5 | selected-entry counter walk, `+0x54` advance, table rescan accumulating `+0x60`/`+0x64`, `1D4D4`/`1D3B0` builds by the `+0x8C`/`+0x88` comparisons or the `fn_1_151008` chain install; loop register allocation differs throughout |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 81.4 | accumulator reset, entry-table walk with the `+0x80`/`+0x30` calls accumulating into `+0x58`/`+0x5C`, selected-entry clear, `fn_1_151008` chain install; loop register allocation differs |
+| `rel/rel_157090.cpp` | `fn_1_157090` | 588 | 86.5 | the `15D150` shape with the `+0x4C` zeroing in the mode-5 build (`1D740`/`1D77C`/`1D844`/`1D768`); register allocation differs |
+| `rel/rel_157090.cpp` | `fn_1_1572DC` | 168 | 85.9 | zeroes `+0x4C`, builds the `1D740` node (0x18) and returns 4; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

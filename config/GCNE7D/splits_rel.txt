@@ -9536,7 +9536,7 @@ rel/twins/t_156f10.cpp:
 rel/equiv_156f50.cpp:
 	.text       start:0x00156F50 end:0x00157090
 
-auto/tu_157090.cpp:
+rel/rel_157090.cpp:
 	.text       start:0x00157090 end:0x00157384
 
 rel/rel_157384.cpp:
