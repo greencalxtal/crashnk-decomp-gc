@@ -15,11 +15,11 @@ extern void* lbl_802392B8;
 extern igS16 lbl_80239288;
 }
 
-/* Meta field object: id at +8, flag byte at +0x1A. */
+/* Meta field object: id at +8 (a signed 16-bit value), flag byte at +0x1A. */
 struct Field {
     igU8 _00[8];
-    igS32 id;       // 0x08
-    igU8 _0C[0x1A - 0x0C];
+    igS16 id;       // 0x08
+    igU8 _0A[0x1A - 0x0A];
     igU8 flag;      // 0x1A
 };
 
