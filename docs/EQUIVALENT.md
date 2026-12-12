@@ -1877,6 +1877,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16c620.cpp` | `fn_1_16C620` | 144 | 99.9 | 0x80 block flush + tag byte at state 2; one word differs |
 | `rel/rel_16c620.cpp` | `fn_1_16C6B0` | 180 | 48.3 | list walk calling slot 0x14 per node with the clock delta; register allocation differs |
 | `rel/rel_16c620.cpp` | `fn_1_16C764` | 284 | 69.5 | entry-array dispatch through slots 0x10/0x18/0x24 to fn_1_16C880; indexed-load addressing differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CDCC` | 308 | 65.8 | list drain through slots 0x20/0x18 with move-to-front relinks; register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CF00` | 1368 | 63.3 | 16/8/16-bit header dispatch via fn_1_16E020, slot 0x14 create or slot 0xC update, list insert; bit-reader register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D458` | 284 | 95.0 | record create/update via slots 0x14/0x10 with list insert; a few words differ |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 60.9 | count byte + id loop touching slots 0x20/0x18 for found entries; bit-reader register allocation differs |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 62.0 | 16/8-bit header create via slot 0x28 or packet skip; bit-reader register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

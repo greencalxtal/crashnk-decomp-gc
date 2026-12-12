@@ -10157,7 +10157,7 @@ rel/twins/t_16cd24.cpp:
 rel/rel_16cd58.cpp:
 	.text       start:0x0016CD58 end:0x0016CDCC
 
-auto/tu_16cdcc.cpp:
+rel/rel_16cdcc.cpp:
 	.text       start:0x0016CDCC end:0x0016DCE0
 
 rel/equiv_16dce0.cpp:
