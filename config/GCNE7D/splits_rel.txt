@@ -9869,7 +9869,7 @@ rel/twins/t_164dd4.cpp:
 rel/twins/t_164f74.cpp:
 	.text       start:0x00164F74 end:0x00164FF4
 
-auto/tu_164ff4.cpp:
+rel/rel_164ff4.cpp:
 	.text       start:0x00164FF4 end:0x00165194
 
 rel/twins/t_165194.cpp:
