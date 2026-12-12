@@ -6,7 +6,7 @@ extern "C" void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, igU32 flag, void*
 extern "C" void __ct__8igObjectFv(void*);
 extern "C" void __dl__8igObjectFPv(void*);
 extern "C" void fn_800590E4(void*);
-extern "C" void* lbl_801FB8B0;
+extern "C" char lbl_801FB8B0[]; // the vtable
 extern "C" char* lbl_802329D0;
 
 static inline void release(void* object) {
