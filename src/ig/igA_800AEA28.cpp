@@ -18,10 +18,15 @@ struct RefObject {
     igU32 refCount;
     igU32 _08;
     igStringRef string;
+    ~RefObject() { vtable = lbl_801F9E10; }
+};
+
+struct MidObject : RefObject {
+    ~MidObject() { vtable = lbl_80207F74; }
 };
 
 extern "C" void* fn_800AEA28() {
-    RefObject* object = (RefObject*)igObject::operator new(0x38, (igMemoryPool*)0);
+    MidObject* object = (MidObject*)igObject::operator new(0x38, (igMemoryPool*)0);
     if (object != 0) {
         fn_80055B50(object);
         object->vtable = lbl_80207F74;
@@ -30,9 +35,7 @@ extern "C" void* fn_800AEA28() {
     void* result = *(void**)((char*)object + lbl_802329D0->_390);
     if (object != 0) {
         object->vtable = lbl_80207E48;
-        object->vtable = lbl_80207F74;
-        object->vtable = lbl_801F9E10;
-        object->string.~igStringRef();
+        object->~MidObject();
         igObject::operator delete(object);
     }
     return result;
