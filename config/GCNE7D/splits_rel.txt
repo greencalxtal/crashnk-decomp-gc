@@ -13908,7 +13908,7 @@ rel/rel_1dac08.cpp:
 rel/twins/t_1dac38.cpp:
 	.text       start:0x001DAC38 end:0x001DAC78
 
-auto/tu_1dac78.cpp:
+rel/rel_1dac78.cpp:
 	.text       start:0x001DAC78 end:0x001DAEAC
 
 rel/twins/t_1daeac.cpp:
