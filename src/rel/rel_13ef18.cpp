@@ -39,7 +39,8 @@ extern "C" unsigned int fn_1_13EF18(VVFile* self, int* handle,
         fn_1_13BC68(self, 3);
         return 0;
     }
-    unsigned int avail = self->pos38 - self->pos40;
+    unsigned int avail = *(unsigned int*)((char*)handle + 0x38) -
+                         *(unsigned int*)((char*)handle + 0x40);
     unsigned int n = len;
     if (avail < n)
         n = avail;
