@@ -1874,6 +1874,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16afb0.cpp` | `fn_1_16BA30` | 1216 | 55.9 | three type/code records, slot 0x10 notify, shipped-node drain and free; bit-writer register allocation differs |
 | `rel/rel_16bf0c.cpp` | `fn_1_16BF0C` | 132 | 89.8 | key removal from the word array via memmove shift; loop form differs |
 | `rel/rel_16bf0c.cpp` | `fn_1_16BF90` | 568 | 93.6 | per-frame ship decision over the iterator node and singleton clock; indexed entry load addressing differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C620` | 144 | 99.9 | 0x80 block flush + tag byte at state 2; one word differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C6B0` | 180 | 48.3 | list walk calling slot 0x14 per node with the clock delta; register allocation differs |
+| `rel/rel_16c620.cpp` | `fn_1_16C764` | 284 | 69.5 | entry-array dispatch through slots 0x10/0x18/0x24 to fn_1_16C880; indexed-load addressing differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
