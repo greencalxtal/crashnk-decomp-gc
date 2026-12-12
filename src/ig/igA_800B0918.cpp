@@ -25,14 +25,15 @@ void* fn_800B127C(void* arg);
 // retail addRef-before-release order (so an element assigned to itself
 // survives). `dst` is a container whose data pointer sits at +0x10.
 static void assignElement(igContainer* dst, s32 i, igObject* obj) {
-    igObject** data = (igObject**)((char*)dst + 0x10);
     igObject* copy = obj;
     if (copy) copy->addRef();
     if (obj) obj->release();
     if (copy) copy->addRef();
+    igObject** data = *(igObject***)((char*)dst + 0x10);
     igObject* old = data[i];
     if (old) old->release();
-    if (dst->_08 != 0 && i >= 0 && i < dst->_08) data[i] = copy;
+    if (dst->_08 != 0 && i >= 0 && i < dst->_08)
+        (*(igObject***)((char*)dst + 0x10))[i] = copy;
     if (copy) copy->release();
 }
 
