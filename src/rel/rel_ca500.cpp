@@ -36,7 +36,7 @@ extern "C" {
 extern char lbl_1_bss_3ECF0;
 extern char lbl_1_data_11AE0;
 void fn_1_C3828(void* self, void* a, void* b, void* c, int n, void* sub, float f);
-void fn_1_C3974(void* self, void* a, void* b, void* c, int n, void* sub, float f);
+void fn_1_C3974(void* self, void* a, void* b, void* c, void* d, int n, float f);
 
 Obj* fn_1_CA500(Obj* self, void* a, void* b, void* c) {
     Sub* sub = *(Sub**)&lbl_1_bss_3ECF0;
@@ -47,10 +47,10 @@ Obj* fn_1_CA500(Obj* self, void* a, void* b, void* c) {
     return self;
 }
 
-Obj* fn_1_CA558(Obj* self, void* a, void* b, void* c) {
+Obj* fn_1_CA558(Obj* self, void* a, void* b, void* c, void* d) {
     Sub* sub = *(Sub**)&lbl_1_bss_3ECF0;
 
-    fn_1_C3974(self, a, b, c, 0x2D, sub, sub->f30);
+    fn_1_C3974(self, a, b, c, d, 0x2D, sub->f30);
     self->unk4 = &lbl_1_data_11AE0;
     self->unk30 = (char*)&lbl_1_data_11AE0 + 0x10;
     self->f74 = (*(Sub**)&lbl_1_bss_3ECF0)->f38;
