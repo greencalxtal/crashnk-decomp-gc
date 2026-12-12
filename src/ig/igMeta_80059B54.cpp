@@ -92,12 +92,12 @@ extern "C" igS32 fn_80059B54(igObject* self, Layout* layout, void* object,
             }
         }
     }
+    igS32 result = layout->_04;
     if (flag) {
         if (!lbl_80233394)
             fn_80045CE0();
         ((igObjectVt2*)lbl_80233394)->v0x0C4(layout, (void*)2);
     }
-    igS32 result = layout->_04;
     ((igObjectVt0*)self)->v0x038();
     return result;
 }
