@@ -52,7 +52,8 @@ void fn_1_FC8C(char* self) {
 
     void* g = *(void**)((char*)lbl_1_bss_730 + 0x7C);
     void* obj = *(void**)(self + 8);
-    void* vr = (*(void* (**)(void*))(*(char**)obj + 0x4C))(obj);
+    void* inner = *(void**)obj;
+    void* vr = (*(void* (**)(void*))(*(char**)inner + 0x4C))(inner);
     void* m = fn_80056688(vr, &lbl_1_data_2174);
     void* keep = 0;
     if (m != 0 && fn_8005A5AC(m, *(void**)&lbl_80233850) != 0)
