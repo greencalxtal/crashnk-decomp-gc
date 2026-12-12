@@ -102,7 +102,7 @@ void fn_1_8(void* a, void* b) {
         fn_800795F4(data + 0x438, (u8*)arenaHi - (u8*)arenaLo);
     }
 
-    fn_1_215688(0x4000, 0x30);
+    fn_1_215688(0x4000, 0x300000);
     fn_1_4CC64(a, b);
 
     lbl_801FAC9A = 0;

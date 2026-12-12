@@ -35,6 +35,7 @@ struct Ref {
 struct Pool {
     u8 pad00[8];
     s32 f08;   // 0x08
+    u32 f0C;   // 0x0C
     Ref** f10;  // 0x10
     s32 f14;   // 0x14
 };
@@ -54,9 +55,11 @@ struct Arg0 {
 };
 
 struct ObjTable {
+    u8 pad00[8];
     s32 f08;    // 0x08
     s32 f0C;    // 0x0C
     void** f10;  // 0x10
+    u8 pad14[8];
     void (*f1C)(void*, s32);  // 0x1C
 };
 

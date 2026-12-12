@@ -239,6 +239,13 @@ L_D78C:
             SHOW(S32(e, 0x10), 0);
     }
     {
+        void* m = fn_1_9F9C(A + 0x9D0, (void*)ENTRY(0x54));
+        if (m)
+            fn_1_4B730(A + 0xB40, m);
+        else
+            fn_1_4B730(A + 0xB40, A + 0x9CC);
+    }
+    {
         u8* e = ENTRY_BASE(0x54);
         u8 f = FLAG4(S32(e, 4));
         SHOW(S32(e, 0x10), f);
