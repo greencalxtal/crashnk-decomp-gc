@@ -20296,13 +20296,13 @@ auto/tu_288648.cpp:
 rel/twins/t_2886f4.cpp:
 	.text       start:0x002886F4 end:0x002886FC
 
-auto/tu_2886fc.cpp:
+rel/equiv_2886fc.cpp:
 	.text       start:0x002886FC end:0x002889D8
 
 rel/twins/t_2889d8.cpp:
 	.text       start:0x002889D8 end:0x002889DC
 
-auto/tu_2889dc.cpp:
+rel/equiv_2889dc.cpp:
 	.text       start:0x002889DC end:0x00288BF4
 
 rel/twins/t_288bf4.cpp:
@@ -21077,7 +21077,7 @@ rel/equiv_2aa8e0.cpp:
 rel/rel_2aaa90.cpp:
 	.text       start:0x002AAA90 end:0x002AAA98
 
-auto/tu_2aaa98.cpp:
+rel/equiv_2aaa98.cpp:
 	.text       start:0x002AAA98 end:0x002AAEB4
 
 rel/rel_2aaeb4.cpp:
