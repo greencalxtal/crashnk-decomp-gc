@@ -39,7 +39,7 @@ u32 fn_1_6C3DC(void*, s32);
 void fn_1_6C43C(void*, s32);
 void* fn_1_6C4B4(void*);
 void fn_1_6C4C0(void*);
-void fn_1_6C5CC(void*, void*, f32);
+void fn_1_6C5CC(void*, f32);
 u8 fn_8005A5AC(u32 object, s32 meta);
 void fn_800A211C(void*, void*, f32);
 void fn_800A6EFC(void*, f32*);
@@ -142,7 +142,7 @@ extern "C" void fn_1_5BD04(void* self_) {
     }
 
     if (*(u8*)B(self, 0x960) != 0) {
-        fn_1_6C5CC(*(void**)B(self, 0x38), &lbl_1_rodata_146D4, 0.5f);
+        fn_1_6C5CC(*(void**)B(self, 0x38), lbl_1_rodata_146D4);
     }
 
     if (*(s32*)B(lbl_1_bss_28B0, 0x24C) == 0) {
@@ -321,7 +321,7 @@ extern "C" void fn_1_5C6FC(void* self_) {
     if (w == 0) return;
 
     if (*(u8*)B(self, 0x960) != 0) {
-        fn_1_6C5CC(w, &lbl_1_rodata_146D4, 0.5f);
+        fn_1_6C5CC(w, lbl_1_rodata_146D4);
     }
 
     u8 mode = *(u8*)B(self, 0xC);
@@ -481,7 +481,7 @@ extern "C" void fn_1_5CDEC(void* self_) {
 
     if (*(u8*)B(src, 0xB1) == 0 && state == 0xE &&
         *(u8*)B(lbl_1_bss_1ED2C, 0x194) == 0 && *(s32*)B(lbl_1_bss_1ED2C, 0x60) == -1) {
-        fn_1_6C43C(0, 0);
+        fn_1_6C43C(*(void**)B(self, 0x3C), 0);
     }
 
     if (*(u8*)B(src, 0xB1) != 0 ||
