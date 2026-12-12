@@ -1846,6 +1846,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_167684.cpp` | `fn_1_1677E0` | 60 | 91.7 | seek-window setup under the 32-alignment and size gates; register allocation differs |
 | `rel/rel_167684.cpp` | `fn_1_167960` | 140 | 88.0 | copies +0x64 to +0xC8 under the slot 0xB8/+0x68 guard; register allocation differs |
 | `rel/rel_167684.cpp` | `fn_1_1679EC` | 140 | 88.0 | copies +0x64 to +0xCC under the same guard; register allocation differs |
+| `rel/rel_167a90.cpp` | `fn_1_167AA8` | 424 | 18.3 | wildcard filename search (`*`/`?` with star backtracking, disk-ID gate via fn_8018B898 + memcmp); same calls and accesses, goto block layout and register allocation differ |
+| `rel/rel_167a90.cpp` | `fn_1_167C50` | 132 | 90.2 | write kick: CARDWriteAsync at +0xB4 or fn_1_167D2C(chan,0) continuation; register allocation differs |
+| `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 71.0 | async completion state machine on the +0x30 state and the result argument (mount/check, create, streaming read/write, status commit, format); retail reloads the singleton and vtables per access, ours caches the singleton, and switch tails are shared |
+| `rel/rel_167a90.cpp` | `fn_1_168718` | 52 | 73.1 | mount callback clearing channels/state on the singleton; retail reloads the singleton per store |
+| `rel/rel_167a90.cpp` | `fn_1_16874C` | 280 | 72.5 | 12-byte node pool ring build (alloc via slot 0x1C, self-linked head, sentinel links); loop register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
