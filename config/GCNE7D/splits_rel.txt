@@ -9320,7 +9320,7 @@ rel/rel_14f8a4.cpp:
 rel/equiv_14f8e4.cpp:
 	.text       start:0x0014F8E4 end:0x0014FA24
 
-auto/tu_14fa24.cpp:
+rel/rel_14fa24.cpp:
 	.text       start:0x0014FA24 end:0x0014FB4C
 
 rel/equiv_14fb4c.cpp:
