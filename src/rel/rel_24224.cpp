@@ -85,7 +85,7 @@ extern "C" void fn_1_243A0(void* self, void* arg1, f32 farg0) {
     if (lbl_1_bss_7FFD == 0) return;
     f32 v0 = lbl_1_rodata_140C0[0];
     f32 v1 = lbl_1_rodata_140C0[1];
-    f32 dt = 0.001f * (f32)A<s32>(*(void**)(lbl_1_bss_84C0 + 0xC), 8);
+    f32 dt = 0.001f * (f32)A<s32>(*(void**)(*(u8**)lbl_1_bss_84C0 + 0xC), 8);
     u8 carry = 0;
     for (s32 i = 0; i < 8; i++) {
         ChannelEntry* e = (ChannelEntry*)((u8*)self + i * 0x10);
