@@ -1816,6 +1816,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1df384.cpp` | `fn_1_1DF384` | 688 | 96.9 | meta field setup: same calls, pooled values, handler store and defaults; GC/2.7 rematerialises the string-table base at the fn_80056B18/fn_800566BC uses (the fields-init class) and sets the unused fn_80048270 argument (W4 vendor) |
 | `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 86.3 | callback install: same lazy-init checks, fn_801361BC registration and table capture; GC/2.7 keeps the counted local in a register where retail homes it to a stack slot (W4 vendor) |
 | `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 92.2 | timer timestamp: same stamp/delta computation, flag byte and callback; register colouring and the slot60 argument setup differ (W4 vendor) |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 92.0 | config build and object init: same field overrides, handle copy and calls; float register allocation differs (W4 vendor) |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBBF8` | 272 | 78.7 | config defaults: same stores from the four rodata floats; GC/2.7 colours/loads the float temporaries differently (one word longer) (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
