@@ -981,7 +981,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AD200.cpp` | `fn_800AD22C` | 64 | 65.1 | float static initializer for lbl_80239ACC ({a,a,b,a,a,b}); store order differs |
 | `ig/igA_800AD200.cpp` | `fn_800AD26C` | 116 | 99.7 | count forwarder, same as fn_800A9494; one word differs |
 | `ig/igA_800AD200.cpp` | `fn_800AD310` | 156 | 75.0 | two-float sprintf into lbl_80207BF0 then manager interning; variadic argument shuffling differs |
-| `ig/igA_800AEDCC.cpp` | `fn_800AEDCC` | 116 | 99.7 | count forwarder, same as fn_800A9494; one word differs |
 | `ig/igA_800AEDCC.cpp` | `fn_800AEE70` | 164 | 71.3 | four-float sprintf into lbl_80207F68 then manager interning; variadic argument shuffling differs |
 | `ig/igA_800B0BFC.cpp` | `fn_800B0BFC` | 96 | 68.8 | hash insert: same index (a*(a+2)-b or a+b*b), count checks and table store against lbl_80239D14 |
 | `ig/igA_800B0BFC.cpp` | `fn_800B0C5C` | 96 | 68.8 | same hash insert against lbl_80239D18 |
