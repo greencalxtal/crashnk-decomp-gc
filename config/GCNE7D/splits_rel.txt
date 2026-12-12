@@ -10093,7 +10093,7 @@ rel/rel_169c94.cpp:
 rel/twins/t_169cfc.cpp:
 	.text       start:0x00169CFC end:0x00169D44
 
-auto/tu_169d44.cpp:
+rel/rel_169d44.cpp:
 	.text       start:0x00169D44 end:0x0016A190
 
 rel/twins/t_16a190.cpp:
