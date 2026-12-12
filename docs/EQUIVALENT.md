@@ -1851,6 +1851,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 71.0 | async completion state machine on the +0x30 state and the result argument (mount/check, create, streaming read/write, status commit, format); retail reloads the singleton and vtables per access, ours caches the singleton, and switch tails are shared |
 | `rel/rel_167a90.cpp` | `fn_1_168718` | 52 | 73.1 | mount callback clearing channels/state on the singleton; retail reloads the singleton per store |
 | `rel/rel_167a90.cpp` | `fn_1_16874C` | 280 | 72.5 | 12-byte node pool ring build (alloc via slot 0x1C, self-linked head, sentinel links); loop register allocation differs |
+| `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 47.6 | intrusive-list walk calling slot 0x10 per node object; retail keeps the cursor in a stack slot and reloads it per iteration, ours keeps it in a register |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
