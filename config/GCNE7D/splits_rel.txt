@@ -8025,7 +8025,7 @@ rel/twins/t_106180.cpp:
 rel/rel_1061b0.cpp:
 	.text       start:0x001061B0 end:0x001061FC
 
-auto/tu_1061fc.cpp:
+rel/equiv_1061fc.cpp:
 	.text       start:0x001061FC end:0x00106424
 
 rel/twins/t_106424.cpp:
