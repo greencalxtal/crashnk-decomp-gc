@@ -57,15 +57,21 @@ struct Request {
 
 static inline void** vt(void* o) { return *(void***)o; }
 
-// Releases the reference-counted object held in a slot: vtable +0x38.
+// Releases the reference-counted object held in a slot: vtable (at
+// object+4) +0x38.
 static inline void release_slot(void* o, void* slot) {
-    if (o != 0)
-        ((void (*)(void*, void*))vt(o)[0x38 / 4])(o, slot);
+    if (o != 0) {
+        void** v = *(void***)((char*)o + 4);
+        ((void (*)(void*, void*))v[0x38 / 4])(o, slot);
+    }
 }
 
-// vtable +0x2C destroy.
+// vtable +0x2C destroy through the object's first word: slot from
+// **o, this = *o, argument = o.
 static inline void destroy(void* o, void* arg) {
-    ((void (*)(void*, void*))vt(o)[0x2C / 4])(o, arg);
+    void* self = *(void**)o;
+    void** v = *(void***)self;
+    ((void (*)(void*, void*))v[0x2C / 4])(self, arg);
 }
 
 // Payload of the object in a slot: vtable (at object+4) +0x3C.
@@ -97,7 +103,7 @@ extern "C" void fn_1_7CD8(void* self, Request* a) {
     void* buf = ((void* (*)(void*, u32))vt(alloc)[0x1C / 4])(alloc, 0x20C);
     if (buf != 0)
         buf = fn_1_178AA4(buf, alloc);
-    void* mgr = *(void**)((char*)self + 0x40);
+    void* mgr = *(void**)((char*)a + 0x40);
     void* holder = ((void* (*)(void*, u32))vt(mgr)[0x1C / 4])(mgr, 0x18);
     if (holder != 0)
         holder = fn_1_17927C(holder, mgr);
@@ -107,15 +113,15 @@ extern "C" void fn_1_7CD8(void* self, Request* a) {
         destroy(holder, holder);
         fn_1_178AB8(buf, -1);
         destroy(buf, buf);
-        destroy(alloc, handle);
+        ((void (*)(void*, void*))vt(alloc)[0x2C / 4])(alloc, handle);
         a->state = 4;
         return;
     }
     fn_1_178AB8(buf, -1);
     destroy(buf, buf);
-    destroy(alloc, handle);
+    ((void (*)(void*, void*))vt(alloc)[0x2C / 4])(alloc, handle);
 
-    mgr = *(void**)((char*)self + 0x40);
+    mgr = *(void**)((char*)a + 0x40);
     void* x = ((void* (*)(void*, u32))vt(mgr)[0x1C / 4])(mgr, 8);
     if (x != 0)
         x = fn_1_1795A0(x, mgr, holder);
@@ -136,12 +142,12 @@ extern "C" void fn_1_7F9C(void* self, Request* a) {
         return;
     }
     void* payload = payload_of(slot);
-    void* mgr = *(void**)((char*)self + 0x40);
+    void* mgr = *(void**)((char*)a + 0x40);
     void* handle = ((void* (*)(void*, void*))vt(mgr)[0x1C / 4])(mgr, payload);
     fn_1_13C8AC(slot, handle, payload);
     release_slot(*(void**)slot, slot);
 
-    mgr = *(void**)((char*)self + 0x40);
+    mgr = *(void**)((char*)a + 0x40);
     void* x = ((void* (*)(void*, u32))vt(mgr)[0x1C / 4])(mgr, 8);
     if (x != 0)
         x = fn_1_1795AC(x, mgr, handle, payload);
@@ -162,12 +168,12 @@ extern "C" void fn_1_80F0(void* self, Request* a) {
         return;
     }
     void* payload = payload_of(slot);
-    void* mgr = *(void**)((char*)self + 0x40);
+    void* mgr = *(void**)((char*)a + 0x40);
     void* handle = ((void* (*)(void*, void*))vt(mgr)[0x1C / 4])(mgr, payload);
     fn_1_13C8AC(slot, handle, payload);
     release_slot(*(void**)slot, slot);
 
-    mgr = *(void**)((char*)self + 0x40);
+    mgr = *(void**)((char*)a + 0x40);
     void* x = ((void* (*)(void*, u32))vt(mgr)[0x1C / 4])(mgr, 0x18);
     if (x != 0)
         x = fn_1_17A134(x, mgr, handle, payload);
@@ -187,7 +193,7 @@ extern "C" void fn_1_8204(void* self, Request* a) {
     fn_1_13C8AC(slot, handle, payload);
     release_slot(*(void**)slot, slot);
 
-    void* x = fn_1_1B9840(*(void**)((char*)self + 0x40), handle, payload);
+    void* x = fn_1_1B9840(*(void**)((char*)a + 0x40), handle, payload);
     mgr = *(void**)((char*)lbl_1_bss_730 + 0x80);
     ((void (*)(void*, void*))vt(mgr)[0xE4 / 4])(mgr, handle);
     a->result = x;
@@ -201,7 +207,7 @@ extern "C" void fn_1_8324(void* self, Request* a) {
         return;
     }
     void* payload = payload_of(slot);
-    void* mgr = *(void**)((char*)self + 0x44);
+    void* mgr = *(void**)((char*)a + 0x44);
     void* handle = ((void* (*)(void*, void*, u32))vt(mgr)[0xB8 / 4])(mgr, payload, 0x20);
     fn_1_13C8AC(slot, handle, payload);
     release_slot(*(void**)slot, slot);
@@ -216,7 +222,7 @@ extern "C" void fn_1_8404(void* self, Request* a) {
         return;
     }
     void* payload = payload_of(slot);
-    void* mgr = *(void**)((char*)self + 0x44);
+    void* mgr = *(void**)((char*)a + 0x44);
     void* handle = ((void* (*)(void*, void*))vt(mgr)[0xB4 / 4])(mgr, payload);
     fn_1_13C8AC(slot, handle, payload);
     release_slot(*(void**)slot, slot);
