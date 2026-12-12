@@ -9344,7 +9344,7 @@ rel/rel_150500.cpp:
 rel/equiv_150540.cpp:
 	.text       start:0x00150540 end:0x00150680
 
-auto/tu_150680.cpp:
+rel/rel_150680.cpp:
 	.text       start:0x00150680 end:0x00151008
 
 rel/equiv_151008.cpp:

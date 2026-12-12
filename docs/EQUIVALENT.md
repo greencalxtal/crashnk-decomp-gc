@@ -1806,6 +1806,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_14fa24.cpp` | `fn_1_14FA24` | 296 | 92.2 | mode 4/5 single-node builds (`1D328`/`1D4AC`), mode 5 writes 5 to `+0x4C` first, every path returns 0xD; fill-block register allocation differs |
 | `rel/rel_14fe04.cpp` | `fn_1_14FE04` | 168 | 91.9 | zeroes `+0x4C`, builds the `1D4AC` node (the `equiv_14dc7c` shape without its tail) and returns 8; retail keeps the node in r6 across the fill, ours in r3, and the fill scheduling differs |
 | `rel/rel_14ff44.cpp` | `fn_1_14FF44` | 1200 | 82.1 | mode 4/5 chains (`1D328`/`1D4AC`), mode 7 `+0x17`/`+0x60` test with the `+0x34` store or the `1D5F8` chain, default 0xA; block order and register allocation differ |
+| `rel/rel_150680.cpp` | `fn_1_150680` | 620 | 61.6 | entry scan by the `+6` byte with the `+8` test, the count stored at `+0x54`, the `+0x80` call, `1D424`/`1D3FC` builds by the `+0xC` byte and the end-of-table `1D4AC` build; loop register allocation differs throughout |
+| `rel/rel_150680.cpp` | `fn_1_1508EC` | 384 | 83.1 | scan by the `+5` byte, `+8`/`+0xD` tests, the `1D584` build or the `1D3C4` end build; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150A6C` | 508 | 79.2 | mode 0x12 increments the selected entry's `+8` word and sets `+0xC`, mode 5 accumulates the `+0x30` result into `+0x64` when `+4` is set; `1D374`/`1D460` builds; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150C68` | 188 | 76.3 | increments the selected entry's `+8` word and builds `1D374`; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150D24` | 740 | 58.5 | selected-entry counter walk, `+0x54` advance, table rescan accumulating `+0x60`/`+0x64`, `1D4D4`/`1D3B0` builds by the `+0x8C`/`+0x88` comparisons or the `fn_1_151008` chain install; loop register allocation differs throughout |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
