@@ -21,7 +21,7 @@ extern "C" void fn_1_4C6EC(void) {
             fn_1_396DC();
             return;
         }
-        char* block = lbl_1_bss_28B0 + 0x5C;
+        char* block = *(char**)lbl_1_bss_28B0 + 0x5C;
         *(int*)(block + 8) = lbl_1_data_AAA4[0];
         fn_1_9550(*(void**)(block + 0x10), block);
     }
