@@ -10109,7 +10109,7 @@ rel/twins/t_16a208.cpp:
 	.ctors      start:0x00000574 end:0x00000578
 	.bss        start:0x00048FA0 end:0x00048FB8
 
-auto/tu_16a238.cpp:
+rel/rel_16a238.cpp:
 	.text       start:0x0016A238 end:0x0016A744
 
 rel/twins/t_16a744.cpp:

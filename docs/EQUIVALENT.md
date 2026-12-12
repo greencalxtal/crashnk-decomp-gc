@@ -1863,6 +1863,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 53.6 | float attenuation curve with clamped ratios; float register allocation and scheduling differ |
 | `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 50.7 | tagged bitstream copy with slot 0xC reset on tag mismatch; bit-copy register allocation differs |
 | `rel/rel_16a1c0.cpp` | `fn_1_16A1C0` | 72 | 88.6 | float compare against the +0x18 square; bool conversion differs (2 words, no `mfcr` idiom) |
+| `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 50.9 | constructor: two pool rings, 0xA0 blob via fn_1_1776D0, sound object via fn_1_176E10 or slot-0x10 probe + fn_1_16A794; retail reloads fields/globals per access, ours caches them (the other three functions match) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
