@@ -591,7 +591,7 @@ config.libs = [
             Equivalent("ig/igA_800A07A0.cpp"),
             Equivalent("ig/igA_8009AB04.cpp"),
             Object(Matching, "ig/igA_800AD448.cpp"),
-            Equivalent("ig/igA_800ADCF4.cpp"),
+            Object(Matching, "ig/igA_800ADCF4.cpp"),
             Equivalent("ig/igA_800AEFB0.cpp"),
             Equivalent("ig/igA_800AF57C.cpp"),
             Equivalent("ig/igA_800AEA28.cpp"),
