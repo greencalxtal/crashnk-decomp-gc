@@ -15,7 +15,7 @@ void* fn_80056688(void* self, const char* name);
 void fn_80069550(void* self, const char* name);
 void* fn_8004E1C0();
 void* fn_8005DC80(void* pool);
-void fn_80054B30(void* self, const char* a, const char* b, void* c, igS32 n);
+void fn_80054B30(void* self, const char* a, const char* b, igS32 n, void* c);
 void fn_8005D548(void* self, igS32 a);
 void fn_800565F4(void* self, igS32 index, void* value);
 void fn_80045A94(void* self, igS32 a);
@@ -49,7 +49,7 @@ extern "C" void fn_8005B7B0() {
         off += 4;
     }
     void* handler = fn_8005DC80(fn_8004E1C0());
-    fn_80054B30(handler, lbl_801FA8F8 + 0xB8, lbl_8023382C, self, 0x18);
+    fn_80054B30(handler, lbl_801FA8F8 + 0xB8, lbl_8023382C, 0x18, self);
     *(void**)((char*)handler + 0x38) = lbl_802337FC;
     fn_8005D548(handler, 0);
     *(igU8*)((char*)handler + 0x26) = 0;
