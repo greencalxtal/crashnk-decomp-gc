@@ -1890,6 +1890,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 98.4 | timer slot 0x20 call plus scaled timestamp return; two words differ |
 | `rel/rel_16e18c.cpp` | `fn_1_16EC08` | 268 | 81.5 | timer gate over slot 0x20 with expiry stamp at +0x34; scheduling differs |
 | `rel/rel_16e18c.cpp` | `fn_1_16ED14` | 84 | 80.0 | slot 0x20 result compared against the +0x1C float; compare conversion differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F22C` | 60 | n/a | two-call wrapper (fn_1_16F5EC on the 490B0 pair, then fn_1_16FE14); objdiff produced no row for this function |
+| `rel/rel_16f22c.cpp` | `fn_1_16F268` | 52 | 77.7 | slot word read guarded by count and used byte; scheduling differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F29C` | 580 | 15.0 | slot claim via fn_1_16F4E0 + fn_1_177758 stamp, stream bit-copy in; bit-copy layout differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F4E0` | 268 | 64.5 | slot scan (pair match, else oldest/free slot); register allocation differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16F5EC` | 2088 | 44.9 | session header build: stream copy, timestamp pokes at fixed bit offsets, fn_1_16E3E8 ship; bit-writer layout differs |
+| `rel/rel_16f22c.cpp` | `fn_1_16FE14` | 92 | 64.7 | slot expiry sweep (age >= 0xBB8 clears the used byte); singleton load form differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
