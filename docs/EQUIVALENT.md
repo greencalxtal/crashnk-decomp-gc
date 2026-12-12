@@ -1862,6 +1862,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 82.7 | key-matching nodes moved to front with count decrement (self in r4); register allocation differs |
 | `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 53.6 | float attenuation curve with clamped ratios; float register allocation and scheduling differ |
 | `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 50.7 | tagged bitstream copy with slot 0xC reset on tag mismatch; bit-copy register allocation differs |
+| `rel/rel_16a1c0.cpp` | `fn_1_16A1C0` | 72 | 88.6 | float compare against the +0x18 square; bool conversion differs (2 words, no `mfcr` idiom) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
