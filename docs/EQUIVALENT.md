@@ -1793,6 +1793,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+| `rel/rel_1d8728.cpp` | `fn_1_1D8728` | 776 | 77.5 | keyed-table binary search by handle pointer: same probes, entry copies and refcount blocks; GC/2.7 colours the saved registers differently (`_savegpr_23` vs retail `_savegpr_22`) and schedules the initial id fill differently (W3 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
