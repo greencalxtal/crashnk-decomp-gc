@@ -9656,7 +9656,7 @@ rel/twins/t_15bf44.cpp:
 rel/equiv_15bf84.cpp:
 	.text       start:0x0015BF84 end:0x0015C0C4
 
-auto/tu_15c0c4.cpp:
+rel/rel_15c0c4.cpp:
 	.text       start:0x0015C0C4 end:0x0015C204
 
 rel/rel_15c204.cpp:
