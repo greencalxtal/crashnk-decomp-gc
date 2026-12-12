@@ -1802,6 +1802,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_14c594.cpp` | `fn_1_14CA2C` | 340 | 91.3 | the same state machine without the object calls; switch layout differs |
 | `rel/rel_14c594.cpp` | `fn_1_14CB80` | 156 | 92.6 | stores the argument at `+0x50`, 1 at `+0x4C`, builds the `lbl_1_data_1D328` node (0xFF at `+0xC`) and installs it at `+0xC`; register allocation differs |
 | `rel/rel_14cde4.cpp` | `fn_1_14CDF4` | 176 | 89.2 | stores the argument at `+0x68`, calls vtable `+0x1C` with base+0x610, then `fn_1_14CECC`/`fn_1_14CEDC`/`fn_1_14CF20`, and returns the `+0x68` object's vtable `+0x38` result (self when null); base hoisting and branch layout differ, 8 bytes longer |
+| `rel/rel_14f44c.cpp` | `fn_1_14F44C` | 1104 | 84.0 | mode 4/5/6 three-node chains (`lbl_1_data_1D328`/`1D3B0`/`1D4E8` + `1D460` + `1C93C` linker), default `fn_1_145A60` gate returning 0x16; block order and register allocation differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
