@@ -9836,7 +9836,7 @@ rel/twins/t_162cbc.cpp:
 rel/equiv_162cfc.cpp:
 	.text       start:0x00162CFC end:0x00162E3C
 
-auto/tu_162e3c.cpp:
+rel/rel_162e3c.cpp:
 	.text       start:0x00162E3C end:0x00163334
 
 rel/twins/t_163334.cpp:
