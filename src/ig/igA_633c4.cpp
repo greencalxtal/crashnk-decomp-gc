@@ -58,8 +58,9 @@ extern "C" FieldEntry* fn_800633C4(FieldContext* self, igS32 id, const char* nam
     }
     if (create) {
         if (freeIndex < 0) {
-            fn_8005BAB8(list, list->_08 * 2);
-            freeIndex = list->_08;
+            igS32 oldCount = list->_08;
+            fn_8005BAB8(list, oldCount * 2);
+            freeIndex = oldCount; // the first new slot
         }
         void* created = fn_8005A8B4(self);
         if (found)
