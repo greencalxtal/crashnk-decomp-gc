@@ -14025,7 +14025,7 @@ rel/rel_1dd040.cpp:
 rel/rel_1dd080.cpp:
 	.text       start:0x001DD080 end:0x001DD10C
 
-auto/tu_1dd10c.cpp:
+rel/rel_1dd10c.cpp:
 	.text       start:0x001DD10C end:0x001DD144
 
 rel/rel_1dd144.cpp:
