@@ -6,9 +6,9 @@
 #include "ig/ig_vtable.h"
 
 extern "C" void fn_800A0BF4(void* self) {
-    void* container = *(void**)((char*)self + 8);
-    igS32 count = *(igS32*)((char*)container + 8);
+    igS32 count = *(igS32*)((char*)*(void**)((char*)self + 8) + 8);
     for (igS32 i = 0; i < count; i++) {
+        void* container = *(void**)((char*)self + 8);
         igObjectVt* element =
             *(igObjectVt**)((char*)(*(void**)((char*)container + 0x10)) + i * 4);
         element->v0x050(self);
