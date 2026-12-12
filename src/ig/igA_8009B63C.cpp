@@ -59,7 +59,7 @@ struct InitData {
     s32 f20;
 };
 
-static InitData lbl_80204178;
+extern InitData lbl_80204178;
 
 extern "C" void fn_8009B63C(void) {
     s32 r30 = lbl_80239780;
