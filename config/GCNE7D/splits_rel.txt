@@ -14131,7 +14131,7 @@ rel/twins/t_1dfb74.cpp:
 rel/twins/t_1dfc0c.cpp:
 	.text       start:0x001DFC0C end:0x001DFC34
 
-auto/tu_1dfc34.cpp:
+rel/rel_1dfc34.cpp:
 	.text       start:0x001DFC34 end:0x001DFD80
 
 rel/twins/t_1dfd80.cpp:
