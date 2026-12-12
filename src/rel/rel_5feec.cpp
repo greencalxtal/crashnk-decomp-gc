@@ -49,7 +49,7 @@ extern u8 lbl_1_bss_13AE8[];
 extern s32 lbl_1_bss_3A794;
 extern void* lbl_1_bss_84C0;
 extern void* lbl_1_bss_B834;
-static f32 lbl_1_data_CBB0 = 0.5f;
+extern f32 lbl_1_data_CBB0;
 
 static s32 mode_slot(s32 mode) {
     switch (mode) {
