@@ -31,9 +31,16 @@ extern void* fn_800468DC(void* manager, char* text);
 extern "C" int sprintf(char* buffer, const char* format, ...);
 }
 
+static inline f32 idF(f32 v) { return v; }
+static inline f32 addT(f32 a, f32 t, f32 d) { return a + t * d; }
+
 extern "C" void fn_800AD200(V2* out, V2* a, V2* b, f32 t) {
-    out->x = a->x + t * (b->x - a->x);
-    out->y = a->y + t * (b->y - a->y);
+    f32 ax = a->x;
+    f32 ay = a->y;
+    f32 dx = idF(b->x) - ax;
+    f32 dy = idF(b->y) - ay;
+    out->x = addT(ax, t, dx);
+    out->y = addT(ay, t, dy);
 }
 
 extern "C" void fn_800AD22C() {

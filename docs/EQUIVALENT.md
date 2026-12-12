@@ -977,7 +977,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800AA654.cpp` | `fn_800AA710` | 116 | 53.5 | v = src+8..10 + src->20 * src->14/18/1C then fn_800AA618(src, v) and fn_800AA618(dst, v); three fmadds in a different order |
 | `ig/igA_800A9494.cpp` | `fn_800A9538` | 244 | 76.3 | sixteen-float sprintf into lbl_80207758 then manager interning via fn_80046988/fn_8004679C/fn_800468DC; variadic argument shuffling differs |
 | `ig/igA_800ABCBC.cpp` | `fn_800ABCBC` | 212 | 34.7 | table setup: same fn_80056B18/fn_800566BC(3)/fn_80056674/fn_800ADC60 vectors {x,x,x} and {x,y,x}/fn_80056738 calls; register allocation and float constant reuse differ |
-| `ig/igA_800AD200.cpp` | `fn_800AD200` | 44 | 43.6 | 2D lerp: same a + t*(b-a) fmadds for both components |
 | `ig/igA_800AD200.cpp` | `fn_800AD22C` | 64 | 65.1 | float static initializer for lbl_80239ACC ({a,a,b,a,a,b}); store order differs |
 | `ig/igA_800AD200.cpp` | `fn_800AD310` | 156 | 75.0 | two-float sprintf into lbl_80207BF0 then manager interning; variadic argument shuffling differs |
 | `ig/igA_800AEDCC.cpp` | `fn_800AEE70` | 164 | 71.3 | four-float sprintf into lbl_80207F68 then manager interning; variadic argument shuffling differs |
