@@ -1859,3 +1859,24 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/equiv_25acf4.cpp` and 1 more unit | `fn_1_25ACF4`, `fn_1_2A184C` | 176 each | 71.6 | ordered-tree lookup/insert: same calls, tree/node offsets and r5/r6 flags; mwcc schedules the walk differently, generated from 25acf4.tpl |
 | `rel/equiv_14fe04.cpp` and 1 more unit | `fn_1_14FE04`, `fn_1_1628C4` | 168 each | 61.7 | vtable-slot-0x1C factory: same deep +0x4C clear, owner/class-table stores and +0x10 publish; only the two `li` loads are scheduled in the other order, generated from 14fe04.tpl |
 | `rel/equiv_2a0d80.cpp` and 1 more unit | `fn_1_2A0D80`, `fn_1_2A0E08` | 136 each | 76.9 | word-vector grow: same alloc/copy/free calls, 4-byte alignment and signed count test; mwcc schedules the capacity multiply and the stores differently, generated from 2a0d80.tpl |
+
+### Hot HUD container units (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4AC0` | 904 | 78.5 | HUD container teardown: child release at +0x338 through vtable slots 0x8 and 0x2C, the 0x1A-word and 0x14-record table clears, then twelve handle releases at +0x570..+0x10; register allocation and the loop offsets differ |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E4E48` | 1500 | 66.6 | HUD text builder: the position/lap/time string switch over the 0xB64-byte lbl_1_data_127D0 blob, handle at +0x494 and two fn_1_6DD8 text elements with fn_1_136A10; retail compiles the two switches as jump tables (jumptable_1_data_1329C/132B8), mwcc here as compare chains |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E5424` | 380 | 99.2 | HUD layout parser: fn_1_6EE4 list, the 0x35-entry lbl_1_data_12B28 table matched by fn_8003D81C, start/end fields at +4/+8; one schedule difference |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55A0` | 80 | 99.5 | list re-bind: fn_1_6EE4 into +0x8 then fn_1_E55F0 when +0x4 is set |
+| `rel/equiv_e4ac0.cpp` | `fn_1_E55F0` | 224 | 90.1 | HUD refresh: fn_1_E73F4/fn_1_E7760, the +0x550 handle at +0x14 validated by fn_8005A5AC against lbl_1_bss_4A4EC and freed through fn_1_198818, then the element scan setting +0x590 on the lbl_1_data_132D8 name |
+| `rel/equiv_e56d0.cpp` | `fn_1_E56D0` | 5456 | 74.9 | HUD element factory: 58 name branches over lbl_1_data_127D0, each creating the child through the manager vtable slot 0x1C and finishing it through fn_1_ED4FC/EE5E8/EFBC4 etc. (every vtable base, field offset and store width taken from the disassembly, byte fields included), then appending to +0x14 and incrementing +0x334; register allocation and shared-tail layout differ |
+
+### Hot speedometer HUD unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_10cb94.cpp` | `fn_1_10CB94` | 1644 | 63.3 | speedometer quad setup: handle at +0, the fn_800CC6E4 child, vtable slots 0x54/0x1D0/0x200/0x210 on the render system, four unk68 corner calls with the 0x15F40/0x15F4C UV constants and four 0xBC UV writes; mwcc folds the int-to-float scale conversion (retail keeps the 2^52 magic) and pairs the scale li differently |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D200` | 356 | 66.5 | blink update: timer at +8 minus the lbl_1_bss_84C0 chain, the E78 +0x5DC8/+0x5DD0 gate, toggle at +4 selecting the two lbl_1_rodata_15EE0 periods and the render-system slot 0x64/0x2AC/0x2A4/0x58/0x5C/0x2A8 sequence; register choice differs |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D364` | 188 | 77.4 | lap time format: +0x1A4 seconds split by 60 into fn_1_13A2DC, or the 0x1E4 string with fn_1_9F9C(base+0xC4, base+0x1EC) |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D420` | 176 | 78.9 | best time format: +0x1A0 value into the 0x208 string, same else path |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D4D0` | 176 | 78.9 | speed format: +0x19C value into the 0x208 string, same else path |
