@@ -1813,6 +1813,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d9f04.cpp` | `fn_1_1DA0E0` | 172 | 97.2 | list release-and-zero: identical instruction sequence except the list/index registers swap (r30/r28 vs retail r28/r30) and the two zero `li`s swap order (W4 vendor) |
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 100.0 | instantiate: `.text` is byte-identical in objdiff but GC/2.7 also emits the weak chain/member destructors (`__dt__6ChainCFv` etc.) that retail inlines away, so the linked REL hash differs and the unit stays Equivalent (W4 vendor) |
 | `rel/rel_1deee4.cpp` | `fn_1_1DEEE4`, `fn_1_1DEF98` | 180, 532 | 100.0 | instantiate + deleting destructor: both functions byte-identical in objdiff (the create function's score is 99.98 on one relocated word) but GC/2.7 also emits the weak chain/member destructors, so the linked REL hash differs (W4 vendor) |
+| `rel/rel_1df384.cpp` | `fn_1_1DF384` | 688 | 96.9 | meta field setup: same calls, pooled values, handler store and defaults; GC/2.7 rematerialises the string-table base at the fn_80056B18/fn_800566BC uses (the fields-init class) and sets the unused fn_80048270 argument (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

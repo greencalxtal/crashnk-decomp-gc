@@ -14095,7 +14095,7 @@ rel/rel_1df1d4.cpp:
 rel/twins/t_1df330.cpp:
 	.text       start:0x001DF330 end:0x001DF384
 
-auto/tu_1df384.cpp:
+rel/rel_1df384.cpp:
 	.text       start:0x001DF384 end:0x001DF634
 
 rel/twins/t_1df634.cpp:
