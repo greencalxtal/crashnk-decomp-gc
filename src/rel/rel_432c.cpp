@@ -39,14 +39,14 @@ void fn_1_432C(Manager* self) {
         if (o != 0) {
             fn_1_4BD0(self, i);
             u8 ret[0x20];
-            (*(VFnRet)(*(u8**)o + 0x7C))(ret, o, 0);
+            (*(VFnRet*)(*(u8**)o + 0x7C))(ret, o, 0);
             fn_1_4A48(self, i, 1);
             self->handles[i] = 0;
         }
     }
     for (int j = 0; j < 4; j++) {
         void* p = fn_1_136A10(self->field54, j);
-        (*(VFn1)(*(u8**)p + 0x7C))(p, 1);
+        (*(VFn1*)(*(u8**)p + 0x7C))(p, 1);
     }
     fn_1_1367F4(self->field54, 1);
 }
