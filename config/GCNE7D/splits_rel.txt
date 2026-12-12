@@ -14143,7 +14143,7 @@ rel/rel_1dfdd4.cpp:
 rel/twins/t_1dff20.cpp:
 	.text       start:0x001DFF20 end:0x001DFF48
 
-auto/tu_1dff48.cpp:
+rel/rel_1dff48.cpp:
 	.text       start:0x001DFF48 end:0x001E009C
 
 rel/twins/t_1e009c.cpp:
