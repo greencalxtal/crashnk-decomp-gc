@@ -1794,6 +1794,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+| `ig/igMeta_8001B060.cpp` | `fn_8001B060` | 200 | 81.3 | arena pool accept callback: same block-marker test, header walk and pool-slot id computation; GC/2.7 schedules the header loads and colours the id temporaries differently |
+| `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | 16-byte buffer owner constructor: same base constructor, vtable store, context lookup, slot 0xB4 allocation and member stores; one register choice differs |
+| `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | meta registry entry from the pool: same two branches, meta flag test, pool allocation, registration and 0x45EC8 construction; GC/2.7 keeps the meta pointer and the call results in different callee-saved registers, and the else branch's constructor call drops retail's unused r4/r5 arguments |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

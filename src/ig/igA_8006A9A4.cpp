@@ -40,7 +40,7 @@ void fn_800590E4(void* p);
 void fn_8006A5D0(void* self, const char* str);
 void fn_8006A66C(void* self, const char* src, igU32 start, igU32 count);
 void fn_8006A538(void* self, const char* src, igU32 count);
-void fn_8005A8B4();
+void* fn_8005A8B4(void* self);
 void* fn_8006AF4C();
 char* fn_8005A858(void* self);
 void fn_800296AC(void* list, void** item);
@@ -113,7 +113,7 @@ extern "C" int fn_8006ABB8(StrBuf* self, igU32 index, igU32 len) {
     igU32 size = self->len;
     if (index > size - 1 || index + len > size)
         return 0;
-    fn_8005A8B4();
+    fn_8005A8B4(self);
     void* tmp = fn_8006AF4C();
     char* base = self->buf;
     fn_8006A5D0(tmp, base + index + len);
