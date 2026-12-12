@@ -1767,6 +1767,32 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+| `rel/rel_14c594.cpp` | `fn_1_14C594` | 184 | 99.9 | buffer scrub: `memset` plus two `fn_1_13A368` copies and space replacement of every `lbl_1_data_1D218` occurrence in both buffers; two words differ in register choice |
+| `rel/rel_14c594.cpp` | `fn_1_14C670` | 164 | 80.4 | mode-0 size computation: `+0xCC`/`+0xD0` base (0x40/0x1840/0xE40), `+0xFC` array walk (+0x400/+0x800 per entry), `+0x13C` bonus; loop form and scheduling differ |
+| `rel/rel_14c594.cpp` | `fn_1_14C714`, `fn_1_14C748` | 52 each | 95.4 | mode-0 return 1, else forward mode-1 to `fn_1_1451D0` / `fn_1_145200`; one word differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C77C` | 68 | 96.5 | mode-0 copy of `lbl_1_data_1D21C` through `fn_1_13A368`, else forward to `fn_1_1452C4`; register choice differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C7C0`, `fn_1_14C9F0` | 60 each | 96.0 | mode-0 clears `+0x3C` (returning 1 / the third argument), else forward to `fn_1_1453A0` / `fn_1_1453D8`; register choice differs |
+| `rel/rel_14c594.cpp` | `fn_1_14C7FC` | 500 | 89.2 | `+0x3C` state machine (states 0/1/2/3-10/11 with retry) driving the `+0x1C` object's `fn_1_167960`/`fn_1_167A84`/`fn_1_1679EC`/`fn_1_167A78`/`fn_1_167A90` calls and the `+0x64`/`+0x1C` vtable calls on a stack buffer; switch layout and register allocation differ |
+| `rel/rel_14c594.cpp` | `fn_1_14CA2C` | 340 | 91.3 | the same state machine without the object calls; switch layout differs |
+| `rel/rel_14c594.cpp` | `fn_1_14CB80` | 156 | 92.6 | stores the argument at `+0x50`, 1 at `+0x4C`, builds the `lbl_1_data_1D328` node (0xFF at `+0xC`) and installs it at `+0xC`; register allocation differs |
+| `rel/rel_14cde4.cpp` | `fn_1_14CDF4` | 176 | 89.2 | stores the argument at `+0x68`, calls vtable `+0x1C` with base+0x610, then `fn_1_14CECC`/`fn_1_14CEDC`/`fn_1_14CF20`, and returns the `+0x68` object's vtable `+0x38` result (self when null); base hoisting and branch layout differ, 8 bytes longer |
+| `rel/rel_14f44c.cpp` | `fn_1_14F44C` | 1104 | 84.0 | mode 4/5/6 three-node chains (`lbl_1_data_1D328`/`1D3B0`/`1D4E8` + `1D460` + `1C93C` linker), default `fn_1_145A60` gate returning 0x16; block order and register allocation differ |
+| `rel/rel_14fa24.cpp` | `fn_1_14FA24` | 296 | 92.2 | mode 4/5 single-node builds (`1D328`/`1D4AC`), mode 5 writes 5 to `+0x4C` first, every path returns 0xD; fill-block register allocation differs |
+| `rel/rel_14fe04.cpp` | `fn_1_14FE04` | 168 | 91.9 | zeroes `+0x4C`, builds the `1D4AC` node (the `equiv_14dc7c` shape without its tail) and returns 8; retail keeps the node in r6 across the fill, ours in r3, and the fill scheduling differs |
+| `rel/rel_14ff44.cpp` | `fn_1_14FF44` | 1200 | 82.1 | mode 4/5 chains (`1D328`/`1D4AC`), mode 7 `+0x17`/`+0x60` test with the `+0x34` store or the `1D5F8` chain, default 0xA; block order and register allocation differ |
+| `rel/rel_150680.cpp` | `fn_1_150680` | 620 | 61.6 | entry scan by the `+6` byte with the `+8` test, the count stored at `+0x54`, the `+0x80` call, `1D424`/`1D3FC` builds by the `+0xC` byte and the end-of-table `1D4AC` build; loop register allocation differs throughout |
+| `rel/rel_150680.cpp` | `fn_1_1508EC` | 384 | 83.1 | scan by the `+5` byte, `+8`/`+0xD` tests, the `1D584` build or the `1D3C4` end build; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150A6C` | 508 | 79.2 | mode 0x12 increments the selected entry's `+8` word and sets `+0xC`, mode 5 accumulates the `+0x30` result into `+0x64` when `+4` is set; `1D374`/`1D460` builds; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150C68` | 188 | 76.3 | increments the selected entry's `+8` word and builds `1D374`; register allocation differs |
+| `rel/rel_150680.cpp` | `fn_1_150D24` | 740 | 58.5 | selected-entry counter walk, `+0x54` advance, table rescan accumulating `+0x60`/`+0x64`, `1D4D4`/`1D3B0` builds by the `+0x8C`/`+0x88` comparisons or the `fn_1_151008` chain install; loop register allocation differs throughout |
+| `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 81.4 | accumulator reset, entry-table walk with the `+0x80`/`+0x30` calls accumulating into `+0x58`/`+0x5C`, selected-entry clear, `fn_1_151008` chain install; loop register allocation differs |
+| `rel/rel_157090.cpp` | `fn_1_157090` | 588 | 86.5 | the `15D150` shape with the `+0x4C` zeroing in the mode-5 build (`1D740`/`1D77C`/`1D844`/`1D768`); register allocation differs |
+| `rel/rel_157090.cpp` | `fn_1_1572DC` | 168 | 85.9 | zeroes `+0x4C`, builds the `1D740` node (0x18) and returns 4; register allocation differs |
+| `rel/rel_15c0c4.cpp` | `fn_1_15C0C4` | 168 | 85.9 | zeroes `+0x4C`, builds the `1DA68` node and returns 0x14; register allocation differs |
+| `rel/rel_15c0c4.cpp` | `fn_1_15C16C` | 152 | 84.4 | builds the `1DA90` node (1 at `+0xC`) and returns 0x15; the `equiv_145034` shape, register allocation differs |
+| `rel/rel_15c384.cpp` | `fn_1_15C384` | 1004 | 84.2 | mode 1/2/default dispatch (the `equiv_14edc0` family): `+0x17`/`+0x60` test, `+0x34` store, three-node chains (`1DA18`/`1DA68` + `1DA90` + `1C93C` linker), the `fn_1_145A60` default gate returning 0x12; switch layout differs |
+| `rel/rel_15c908.cpp` | `fn_1_15C908` | 120 | 99.7 | builds through `fn_1_15CAC0`/`fn_1_15C980` by the `+0x14` and `+0x68->8` byte tests, returning 0x19/0x1D; two words differ in the inner-object load chain (retail a load through r4) |
+| `rel/rel_15d150.cpp` | `fn_1_15D150` | 572 | 86.1 | mode word at inner+0x34: mode 5 compares the `+0x30`/`+0x88` results then the `+0x8C` test (`1D978` vs `1DAA4`), 0x12 builds `1DB6C`, otherwise `1DA90`; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
