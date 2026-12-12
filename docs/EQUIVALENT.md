@@ -1825,6 +1825,20 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_165cd0.cpp` | `fn_1_165EA4` | 324 | 80.3 | guarded close: slot 0xB4/0xB8/0x78 gates, CARDUnmount, state cleared, slot 0xD4 on error; register allocation differs |
 | `rel/rel_166098.cpp` | `fn_1_166098` | 112 | 99.6 | name copy to +0x69, index clear, slot 0x20; one word differs |
 | `rel/rel_166098.cpp` | `fn_1_166108` | 428 | 89.1 | card entry enumeration (fn_1_167AA8/CARDGetAttributes/fn_8018B898 chain, 0x30-byte entries); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1663B0` | 316 | 85.9 | CARDDeleteAsync wrapper (state 0xA) under the slot 0xB4/0xB8 guards; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1664EC` | 388 | 73.6 | alignment gate `(arg2 & 3) == 3`, fn_8018A864 probe, slot 0x68 + fn_1_167CD4; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166670` | 484 | 77.0 | slot 0x88/0x8C size gate, CARDCreateAsync (state 0xC), slot 0x9C size; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166854` | 316 | 81.6 | fn_1_167C50 mount path (state 0xF); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166990` | 276 | 82.1 | callback kick with args at +0x50/+0x54 (state 0xD); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166AA4` | 304 | 83.7 | slot 0x6C kick with args at +0x50/+0x54 (state 0xE); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166BD4` | 500 | 88.1 | seek clamp by mode (add / cap-minus / set, clamped to slot 0x4C cap), fn_8018B070 reseek (state 0x10); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166DC8` | 240 | 82.5 | fn_8018B898 file-info read, returns the +0x20 word; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_166EB8` | 460 | 82.6 | attribute rewrite (clear bit 2, set 0x10/8 from entry bytes), fn_8018BF4C (state 0x11); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167084` | 340 | 83.0 | attribute query into entry bytes 0-5; register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1671D8` | 312 | 83.1 | CARDFormatAsync on the singleton (state 0x13); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167310` | 204 | 94.4 | fn_1_167C50 path under inverted guards (state 0x14); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_1673DC` | 116 | 92.4 | both channels -1 -> slot 0x78 + slot 0xD4(-3); register allocation differs |
+| `rel/rel_1663b0.cpp` | `fn_1_167450` | 240 | 87.4 | probe state machine (state 2: CARDProbeEx, 0x2000 size tick or error cleanup, -1 reset); compare scheduling differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

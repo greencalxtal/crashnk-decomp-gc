@@ -9941,7 +9941,7 @@ rel/rel_166098.cpp:
 rel/twins/t_1662b4.cpp:
 	.text       start:0x001662B4 end:0x001663B0
 
-auto/tu_1663b0.cpp:
+rel/rel_1663b0.cpp:
 	.text       start:0x001663B0 end:0x00167540
 
 rel/rel_167540.cpp:
