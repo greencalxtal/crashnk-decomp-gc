@@ -1823,6 +1823,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_165cd0.cpp` | `fn_1_165D8C` | 96 | 99.2 | slot 0xCC(self,-1) then free through slot 0x2C of self+0, cache cleared; one word differs |
 | `rel/rel_165cd0.cpp` | `fn_1_165DEC` | 184 | 64.7 | guarded open: slot 0xB4 gate, state 2 at +0x30, args at +0xC/+0x10, byte at +8 or fn_1_165CD0 tail; register allocation differs |
 | `rel/rel_165cd0.cpp` | `fn_1_165EA4` | 324 | 80.3 | guarded close: slot 0xB4/0xB8/0x78 gates, CARDUnmount, state cleared, slot 0xD4 on error; register allocation differs |
+| `rel/rel_166098.cpp` | `fn_1_166098` | 112 | 99.6 | name copy to +0x69, index clear, slot 0x20; one word differs |
+| `rel/rel_166098.cpp` | `fn_1_166108` | 428 | 89.1 | card entry enumeration (fn_1_167AA8/CARDGetAttributes/fn_8018B898 chain, 0x30-byte entries); register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
