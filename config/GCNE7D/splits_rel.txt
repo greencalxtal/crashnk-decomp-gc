@@ -7270,7 +7270,7 @@ rel/twins/t_0e4a50.cpp:
 rel/equiv_e4ac0.cpp:
 	.text       start:0x000E4AC0 end:0x000E56D0
 
-auto/tu_0e56d0.cpp:
+rel/equiv_e56d0.cpp:
 	.text       start:0x000E56D0 end:0x000E6C20
 
 rel/twins/t_0e6c20.cpp:
