@@ -17844,7 +17844,7 @@ auto/tu_239bf8.cpp:
 rel/twins/t_23a1c0.cpp:
 	.text       start:0x0023A1C0 end:0x0023A1C8
 
-auto/tu_23a1c8.cpp:
+rel/equiv_23a1c8.cpp:
 	.text       start:0x0023A1C8 end:0x0023A420
 
 rel/twins/t_23a420.cpp:
@@ -19691,7 +19691,7 @@ rel/twins/t_2610ac.cpp:
 	.ctors      start:0x000007F4 end:0x000007F8
 	.bss        start:0x00066AC0 end:0x00066ACC
 
-auto/tu_2610dc.cpp:
+rel/equiv_2610dc.cpp:
 	.text       start:0x002610DC end:0x00261484
 
 rel/twins/t_261484.cpp:
