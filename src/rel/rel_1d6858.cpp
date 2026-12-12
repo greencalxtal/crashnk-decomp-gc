@@ -26,9 +26,9 @@ void fn_800A6E3C(void* dst, void* src);
 void fn_800A82D4(void* dst, void* a, void* b);
 void fn_800A6EFC(void* a, void* b);
 u8 fn_800A69EC(void* a, void* b);
-void fn_1_1D8038();
-void fn_1_1D73FC(void* a, void* b);
-void fn_1_1D75B0(void* a, void* b);
+void fn_1_1D8038(s32 index);
+s32 fn_1_1D73FC(void* a, void* b);
+s32 fn_1_1D75B0(void* a, void* b, s32 index);
 s32 fn_1_1D8044();
 void fn_1_1D6508(void* a);
 void fn_1_1D714C(void* a, void* b);
@@ -179,16 +179,13 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
     }
 
     if (lbl_1_data_28090 != -1) {
-        fn_1_1D8038();
+        fn_1_1D8038(lbl_1_data_28090);
     } else if (state->indices[state->counter] == -1) {
-        fn_1_1D73FC(v54, arg1);
-        fn_1_1D8038();
+        fn_1_1D8038(fn_1_1D73FC(v54, arg1));
     } else {
-        fn_1_1D75B0(v54, arg1);
-        fn_1_1D8038();
+        fn_1_1D8038(fn_1_1D75B0(v54, arg1, state->indices[state->counter]));
         if (fn_1_1D8044() == -1) {
-            fn_1_1D73FC(v54, arg1);
-            fn_1_1D8038();
+            fn_1_1D8038(fn_1_1D73FC(v54, arg1));
         }
     }
     state->indices[state->counter] = fn_1_1D8044();
