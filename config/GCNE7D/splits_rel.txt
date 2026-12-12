@@ -10210,7 +10210,7 @@ rel/twins/t_171f68.cpp:
 	.ctors      start:0x00000584 end:0x00000588
 	.bss        start:0x00049000 end:0x00049018
 
-auto/tu_171f98.cpp:
+rel/rel_171f98.cpp:
 	.text       start:0x00171F98 end:0x001724B0
 
 rel/twins/t_1724b0.cpp:

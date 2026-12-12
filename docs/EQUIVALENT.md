@@ -1896,6 +1896,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16f22c.cpp` | `fn_1_16F4E0` | 268 | 64.5 | slot scan (pair match, else oldest/free slot); register allocation differs |
 | `rel/rel_16f22c.cpp` | `fn_1_16F5EC` | 2088 | 44.9 | session header build: stream copy, timestamp pokes at fixed bit offsets, fn_1_16E3E8 ship; bit-writer layout differs |
 | `rel/rel_16f22c.cpp` | `fn_1_16FE14` | 92 | 64.7 | slot expiry sweep (age >= 0xBB8 clears the used byte); singleton load form differs |
+| `rel/rel_171f98.cpp` | `fn_1_171F98` | 332 | 71.5 | ring-read loop searching the list by header pair word; register allocation differs |
+| `rel/rel_171f98.cpp` | `fn_1_1720E4` | 972 | 62.2 | type/sub-type bit-read dispatch to fn_1_16F29C/fn_1_16F5EC/fn_1_173BA8; bit-reader register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
