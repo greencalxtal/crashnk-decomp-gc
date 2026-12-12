@@ -9806,7 +9806,7 @@ rel/rel_161d54.cpp:
 rel/equiv_162140.cpp:
 	.text       start:0x00162140 end:0x00162274
 
-auto/tu_162274.cpp:
+rel/rel_162274.cpp:
 	.text       start:0x00162274 end:0x0016273C
 
 rel/twins/t_16273c.cpp:

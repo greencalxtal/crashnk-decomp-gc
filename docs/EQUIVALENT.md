@@ -1809,6 +1809,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 67.8 | meta registration + singleton install: same lazy register, fn_801361BC probe and slot 0x74 call; GC/2.7 keeps the counted local in a callee-saved register where retail spills it to a stack slot (W3 vendor) |
 | `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 67.8 | meta registration + singleton install (twin of fn_1_1E03A8 with other globals): same spill difference (W3 vendor) |
 | `rel/rel_161d54.cpp` | `fn_1_161D54` | 1004 | 94.6 | mode 4/5 dispatch (the fn_1_14D8A0 family): mode 4 `+0x17`/`+0x60` test with the `+0x34` store or the `1DC54`/`1DD6C` chain, mode 5 writes 4 to `+0x4C` and builds the `1DD44` pair, default `fn_1_145A60` gate returning 0xF; retail tests the node with `mr.` into r6, GC/2.7 uses `cmplwi` on r3 |
+| `rel/rel_162274.cpp` | `fn_1_162274` | 428 | 90.4 | modes 7/4/5 single-node builds (`1DDBC`/`1DC54`/`1DD44`, mode 5 writes 2 to `+0x4C`), default returns 5; node null test and register allocation differ (`fn_1_162420` matches) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
