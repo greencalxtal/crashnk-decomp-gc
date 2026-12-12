@@ -10218,7 +10218,7 @@ rel/twins/t_1724b0.cpp:
 	.ctors      start:0x00000588 end:0x0000058C
 	.bss        start:0x00049018 end:0x00049030
 
-auto/tu_1724e0.cpp:
+rel/rel_1724e0.cpp:
 	.text       start:0x001724E0 end:0x00172D54
 
 rel/rel_172d54.cpp:

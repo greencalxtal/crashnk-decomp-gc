@@ -1898,6 +1898,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_16f22c.cpp` | `fn_1_16FE14` | 92 | 64.7 | slot expiry sweep (age >= 0xBB8 clears the used byte); singleton load form differs |
 | `rel/rel_171f98.cpp` | `fn_1_171F98` | 332 | 71.5 | ring-read loop searching the list by header pair word; register allocation differs |
 | `rel/rel_171f98.cpp` | `fn_1_1720E4` | 972 | 62.2 | type/sub-type bit-read dispatch to fn_1_16F29C/fn_1_16F5EC/fn_1_173BA8; bit-reader register allocation differs |
+| `rel/rel_1724e0.cpp` | `fn_1_1724E0` | 1228 | 59.6 | second sound-object constructor (two pool rings, fn_1_1782E0 blob, fn_1_176E10/0x8C paths, 0x80 config copies); register allocation differs |
+| `rel/rel_1724e0.cpp` | `fn_1_1729AC` | 936 | 78.6 | teardown: iterator drains, slot 0x2C frees, fn_1_178390 blob release, singleton clears; scheduling differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
