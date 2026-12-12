@@ -13862,7 +13862,7 @@ rel/rel_1d8728.cpp:
 rel/rel_1d8a30.cpp:
 	.text       start:0x001D8A30 end:0x001D8A74
 
-auto/tu_1d8a74.cpp:
+rel/rel_1d8a74.cpp:
 	.text       start:0x001D8A74 end:0x001D947C
 
 rel/rel_1d947c.cpp:

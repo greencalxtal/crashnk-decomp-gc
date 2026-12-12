@@ -1832,6 +1832,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 48.4 | six-vertex emission: same alpha clamp, colour pack and corner combinations; GC/2.7 CSEs the node/pointer reloads retail repeats per vertex (W4 vendor) |
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 89.9 | node-pool init: same field copies, allocation and list linking; scheduling differs (W4 vendor) |
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE3EC` | 340 | 75.0 | node consume/splice: same unlink/relink sequence and rotation writes; register colouring differs (W4 vendor) |
+| `rel/rel_1d8a74.cpp` | `fn_1_1D8A74` | 2568 | 54.1 | hit-id revalidation: same lookup, per-id fn_1_1D75B0/rescan, container-entry rewrite and notifications; GC/2.7 lays the duplicated scan/update blocks out with different register allocation and reloads (W4 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
