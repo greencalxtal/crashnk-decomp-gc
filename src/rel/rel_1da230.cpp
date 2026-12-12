@@ -1,9 +1,9 @@
 // REL unit .text 0x1DA230..0x1DA4C4 (VV rendering: lower_bound search of the
 // 0x58-byte keyed table by handle pointer).
 //
-// Same Key/Container layout as rel_1d8728. The local Key's destructor
-// releases ptr (each return path also releases and nulls it explicitly, as
-// retail's duplicated release blocks show). Each probe copies entries[mid]
+// Same Key/Container layout as rel_1d8728. Each return path releases
+// and nulls the local's ptr explicitly, as retail's duplicated release
+// blocks show. Each probe copies entries[mid]
 // into the local (keeping the new handle, releasing the old, copying the
 // ids), compares ptr with the target key->ptr and narrows [lo, hi]. When
 // the range collapses, entries[lo] is compared directly: lo+1 when below
@@ -33,7 +33,6 @@ struct Key {
     RefObj* ptr;
     int ids[20];
     int count;
-    ~Key() { releaseRef(ptr); }
 };
 
 struct Container {

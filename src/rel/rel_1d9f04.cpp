@@ -40,7 +40,7 @@ struct Hold {
         p = x;
         keepRef(p);
     }
-    ~Hold() { releaseRef(p); }
+    void release() { releaseRef(p); }
 };
 
 struct List {
@@ -99,6 +99,7 @@ extern "C" void fn_1_1D9F04(Obj* self) {
         Hold h((RefObj*)entry);
         if (h.p)
             fn_1_1DA0E0((Node*)h.p);
+        h.release();
     }
 
     releaseRef(state->f660);
