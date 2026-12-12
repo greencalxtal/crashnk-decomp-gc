@@ -9278,7 +9278,7 @@ rel/equiv_14dc7c.cpp:
 rel/equiv_14dd50.cpp:
 	.text       start:0x0014DD50 end:0x0014DE14
 
-auto/tu_14de14.cpp:
+rel/rel_14de14.cpp:
 	.text       start:0x0014DE14 end:0x0014DE80
 
 rel/equiv_14de80.cpp:
