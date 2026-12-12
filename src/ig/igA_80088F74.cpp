@@ -10,7 +10,7 @@
 
 extern "C" {
 extern igObject* lbl_802392F8;
-extern void* lbl_801FF108;
+extern char lbl_801FF108[];
 void fn_800E4130(void* arg, igU32 a, igU32 b);
 }
 
