@@ -94,7 +94,6 @@ against the retail asm: a merge that took main's whole file reintroduced
 three fixed bugs (rel_8, igMeta_8005606C, rel_238660).
 
 ## Open anomaly: igObject_d548
-
 `igObject_d548.cpp` links a `.text` section of the same size with the same
 relocations as retail; the final `main.dol` differs from the all-retail one
 in 5 bytes, all register-allocation choices in `fn_8005D5B8`
@@ -104,6 +103,14 @@ The build with those 5 bytes crashes deterministically in `memcpy`
 all-retail build passes. The interpreter is too slow to test the same
 binary (it hangs in `__div2i` before the REL loads). Until this is
 understood the unit is kept on its retail object (`--equiv-retail`).
+
+## Open anomaly: rel_13b304
+
+The VV file-device unit compiles to the same `.text` size as retail and
+its four functions read as equivalent to the retail asm, but linking it
+from source deadlocks the boot: all threads idle in `SelectThread`
+after the device state machine ran. It is kept on retail as well while
+the cause is unknown.
 
 ## Exercised units
 
