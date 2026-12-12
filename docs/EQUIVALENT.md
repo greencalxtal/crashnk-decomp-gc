@@ -1817,6 +1817,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1659ec.cpp` | `fn_1_165A24` | 96 | 87.3 | checksum mix loop: same mix/fold sequence; GC/2.7 keeps a counted compare where retail strength-reduces the loop to `bdnz` (the other two functions match) |
 | `rel/rel_165a98.cpp` | `fn_1_165A98` | 288 | 77.2 | slot 0xB4/0xB8/0x88/0x8C gate chain to slot 0xD0 codes 4/0x10/0xB, else slot 0x34; same size and calls, callee-saved register allocation differs |
 | `rel/rel_165be0.cpp` | `fn_1_165BE0` | 20 | 79.0 | returns `+0xC != -1`; GC/2.7 emits a 6-word compare where retail uses the 5-word `subfic`/`subfe` sequence |
+| `rel/rel_165c18.cpp` | `fn_1_165C18` | 112 | 91.8 | object init (`1DEEC` vtable at +4, flag byte, -1 words) plus slot 0x68 call; frame and register scheduling differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
