@@ -1856,3 +1856,9 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `rel/equiv_1061fc.cpp` | `fn_1_1061FC` | 116 | 96.2 | sound handle destructor: same vtable base lbl_1_data_15D40, +0x8 id guard with fn_1_103308 and fn_80006E00; register choice differs |
 | `rel/equiv_1061fc.cpp` | `fn_1_106270` | 436 | 90.6 | per-frame fade: same +0x8 id creation through fn_1_1031B8, +0xC rate accumulation against the manager clock at +0x20, state at +0x1C (2/3/4/5/6/1) and fn_1_1032D0/fn_1_103308 calls; register allocation differs |
+
+### Hot Level data / scene object unit (2026-12-12, n1-rel)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_184314.cpp` | `fn_1_184314` | 1012 | 77.7 | 64-bit timestamp/delta accumulator: same virtual slots 0x5C/0xF8, `fn_8005A5AC` with `lbl_80242298`, the +0x50 owner's +0x18/+0x1C/+0x20 list chain, the +0x40 negation, `__div2i` by 100, `__cvt_sll_flt`/`__cvt_dbl_usll` and the -1.0f reset; mwcc emits a shorter signed 64x32 multiply and colours the temporaries differently (audit clean) |

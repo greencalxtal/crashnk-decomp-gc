@@ -3957,7 +3957,7 @@ rel/rel_81ebc.cpp:
 rel/equiv_81ec4.cpp:
 	.text       start:0x00081EC4 end:0x00082618
 
-auto/tu_081ec4.cpp:
+auto/tu_082618.cpp:
 	.text       start:0x00082618 end:0x00083138
 
 rel/rel_83138.cpp:
@@ -10921,7 +10921,13 @@ rel/rel_184040.cpp:
 	.text       start:0x00184040 end:0x00184068
 
 auto/tu_184068.cpp:
-	.text       start:0x00184068 end:0x00186954
+	.text       start:0x00184068 end:0x00184314
+
+rel/rel_184314.cpp:
+	.text       start:0x00184314 end:0x00184708
+
+auto/tu_184708.cpp:
+	.text       start:0x00184708 end:0x00186954
 
 rel/twins/t_186954.cpp:
 	.text       start:0x00186954 end:0x00186974
