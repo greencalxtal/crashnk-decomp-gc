@@ -2,12 +2,12 @@
 #include "ig/ig_twins.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void* fn_8005A8B4();
+extern "C" void* fn_8005A8B4(void* self);
 extern "C" void fn_8005A488(void*, void*, igS32);
 
 extern "C" igMetaField* fn_8005A4DC(void* field, igU32 flag) {
     void* object = fn_800561D8((igMetaObject*)((igObjectVt0*)field)->v0x04C(),
-                               fn_8005A8B4());
+                               fn_8005A8B4(field));
     fn_8005A488(object, field, (igS32)flag);
     return (igMetaField*)object;
 }
