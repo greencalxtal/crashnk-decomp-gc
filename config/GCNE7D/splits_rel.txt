@@ -13936,7 +13936,7 @@ rel/rel_1db248.cpp:
 	.text       start:0x001DB248 end:0x001DB2B8
 	.ctors      start:0x00000614 end:0x00000618
 
-auto/tu_1db2b8.cpp:
+rel/rel_1db2b8.cpp:
 	.text       start:0x001DB2B8 end:0x001DB4C0
 
 rel/twins/t_1db4c0.cpp:
