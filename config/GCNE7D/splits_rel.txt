@@ -9332,7 +9332,7 @@ rel/rel_14fe04.cpp:
 rel/equiv_14feac.cpp:
 	.text       start:0x0014FEAC end:0x0014FF44
 
-auto/tu_14ff44.cpp:
+rel/rel_14ff44.cpp:
 	.text       start:0x0014FF44 end:0x001503F4
 
 rel/equiv_1503f4.cpp:

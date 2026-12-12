@@ -1805,6 +1805,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_14f44c.cpp` | `fn_1_14F44C` | 1104 | 84.0 | mode 4/5/6 three-node chains (`lbl_1_data_1D328`/`1D3B0`/`1D4E8` + `1D460` + `1C93C` linker), default `fn_1_145A60` gate returning 0x16; block order and register allocation differ |
 | `rel/rel_14fa24.cpp` | `fn_1_14FA24` | 296 | 92.2 | mode 4/5 single-node builds (`1D328`/`1D4AC`), mode 5 writes 5 to `+0x4C` first, every path returns 0xD; fill-block register allocation differs |
 | `rel/rel_14fe04.cpp` | `fn_1_14FE04` | 168 | 91.9 | zeroes `+0x4C`, builds the `1D4AC` node (the `equiv_14dc7c` shape without its tail) and returns 8; retail keeps the node in r6 across the fill, ours in r3, and the fill scheduling differs |
+| `rel/rel_14ff44.cpp` | `fn_1_14FF44` | 1200 | 82.1 | mode 4/5 chains (`1D328`/`1D4AC`), mode 7 `+0x17`/`+0x60` test with the `+0x34` store or the `1D5F8` chain, default 0xA; block order and register allocation differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
