@@ -124,7 +124,7 @@ extern "C" s32 fn_1_178ED0(Parser* self, u8* p, u8* out, u32* outLen, u32 cap) {
     return s - p;
 }
 
-extern "C" s32 fn_1_178FD4(u8* s, u32 len) {
+extern "C" s32 fn_1_178FD4(void* self, u8* s, u32 len) {
     s32 dots = 0;
     u32 i;
     char buf[0x20];
