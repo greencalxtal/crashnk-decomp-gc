@@ -1842,6 +1842,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_167550.cpp` | `fn_1_167550` | 112 | 99.6 | slot 0xB4 gate + CARDGetMemSize, returns `(size << 17) & 0xFFF00000` as u16; vtable load register differs (2 words) |
 | `rel/rel_1675d0.cpp` | `fn_1_1675D0` | 76 | 82.1 | round arg up to slot 0xA4 block multiple; `add` operand order and result move scheduling differ |
 | `rel/rel_1675d0.cpp` | `fn_1_16761C` | 72 | 81.7 | block count of the same round-up; same operand-order difference |
+| `rel/rel_167684.cpp` | `fn_1_167700` | 224 | 81.5 | guarded teardown (slots 0x70/0x3C/0x10, fn_1_165C88, fn_80006E00); register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_1677E0` | 60 | 91.7 | seek-window setup under the 32-alignment and size gates; register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_167960` | 140 | 88.0 | copies +0x64 to +0xC8 under the slot 0xB8/+0x68 guard; register allocation differs |
+| `rel/rel_167684.cpp` | `fn_1_1679EC` | 140 | 88.0 | copies +0x64 to +0xCC under the same guard; register allocation differs |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
