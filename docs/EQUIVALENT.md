@@ -1860,3 +1860,13 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/equiv_e4ac0.cpp` | `fn_1_E55A0` | 80 | 99.5 | list re-bind: fn_1_6EE4 into +0x8 then fn_1_E55F0 when +0x4 is set |
 | `rel/equiv_e4ac0.cpp` | `fn_1_E55F0` | 224 | 90.1 | HUD refresh: fn_1_E73F4/fn_1_E7760, the +0x550 handle at +0x14 validated by fn_8005A5AC against lbl_1_bss_4A4EC and freed through fn_1_198818, then the element scan setting +0x590 on the lbl_1_data_132D8 name |
 | `rel/equiv_e56d0.cpp` | `fn_1_E56D0` | 5456 | 74.9 | HUD element factory: 58 name branches over lbl_1_data_127D0, each creating the child through the manager vtable slot 0x1C and finishing it through fn_1_ED4FC/EE5E8/EFBC4 etc. (every vtable base, field offset and store width taken from the disassembly, byte fields included), then appending to +0x14 and incrementing +0x334; register allocation and shared-tail layout differ |
+
+### Hot speedometer HUD unit (2026-12-12, w2-e2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_10cb94.cpp` | `fn_1_10CB94` | 1644 | 63.3 | speedometer quad setup: handle at +0, the fn_800CC6E4 child, vtable slots 0x54/0x1D0/0x200/0x210 on the render system, four unk68 corner calls with the 0x15F40/0x15F4C UV constants and four 0xBC UV writes; mwcc folds the int-to-float scale conversion (retail keeps the 2^52 magic) and pairs the scale li differently |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D200` | 356 | 66.5 | blink update: timer at +8 minus the lbl_1_bss_84C0 chain, the E78 +0x5DC8/+0x5DD0 gate, toggle at +4 selecting the two lbl_1_rodata_15EE0 periods and the render-system slot 0x64/0x2AC/0x2A4/0x58/0x5C/0x2A8 sequence; register choice differs |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D364` | 188 | 77.4 | lap time format: +0x1A4 seconds split by 60 into fn_1_13A2DC, or the 0x1E4 string with fn_1_9F9C(base+0xC4, base+0x1EC) |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D420` | 176 | 78.9 | best time format: +0x1A0 value into the 0x208 string, same else path |
+| `rel/equiv_10cb94.cpp` | `fn_1_10D4D0` | 176 | 78.9 | speed format: +0x19C value into the 0x208 string, same else path |
