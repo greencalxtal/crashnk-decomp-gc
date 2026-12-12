@@ -14180,7 +14180,7 @@ rel/rel_1e09a0.cpp:
 rel/twins/t_1e0acc.cpp:
 	.text       start:0x001E0ACC end:0x001E0B24
 
-auto/tu_1e0b24.cpp:
+rel/rel_1e0b24.cpp:
 	.text       start:0x001E0B24 end:0x001E16A4
 
 rel/twins/t_1e16a4.cpp:
