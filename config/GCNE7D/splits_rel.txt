@@ -14621,7 +14621,7 @@ auto/tu_1eb030.cpp:
 rel/twins/t_1eb554.cpp:
 	.text       start:0x001EB554 end:0x001EB57C
 
-auto/tu_1eb57c.cpp:
+rel/rel_1eb57c.cpp:
 	.text       start:0x001EB57C end:0x001EB6D0
 
 rel/twins/t_1eb6d0.cpp:
