@@ -17007,7 +17007,7 @@ rel/equiv_227098.cpp:
 rel/twins/t_227150.cpp:
 	.text       start:0x00227150 end:0x00227154
 
-auto/tu_227154.cpp:
+rel/rel_227154.cpp:
 	.text       start:0x00227154 end:0x0022740C
 
 rel/twins/t_22740c.cpp:
