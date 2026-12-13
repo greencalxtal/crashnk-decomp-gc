@@ -3265,6 +3265,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2592ac.cpp` | `fn_1_2593F8` | 60 | 80.7 | twin of fn_1_2592AC; scheduling differs (W10 vendor) |
 | `rel/rel_2592ac.cpp` | `fn_1_259434` | 100 | 80.4 | float copy skipping +0xC; scheduling differs (W10 vendor) |
 | `rel/rel_26a1a0.cpp` | `fn_1_26A1E0` | 276 | 64.0 | record iteration with fn_1_270D60 pair copies and slot+0xC stamp struct (1B400/1B408 words); scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_258D58` | 308 | 69.0 | base ctor: fn_1_2349E8, stamp 355E4, 19CB4 floats, dual body registration via fn_1_2A6C20/fn_1_231E50; scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_258E8C` | 236 | 99.7 | destructor vtable chain 355E4/33EC4/33E84/3CF0 with slot+0xC and fn_1_2321F8; scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_258F78` | 60 | 99.3 | slot+0x1C(self,0) when *(self+0x14) set; scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_258FB4` | 80 | 99.5 | slot+0x8 on *(self+0x14) then clear; scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_259004` | 108 | 91.9 | pair defaults from fn_1_258B84 holder+8 when +0x1C/+0x20 null; scheduling differs (W10 vendor) |
+| `rel/rel_258d58.cpp` | `fn_1_259070` | 40 | 72.3 | count of non-null bodies at +0x1C/+0x20; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

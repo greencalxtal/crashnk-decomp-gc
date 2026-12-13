@@ -19411,7 +19411,7 @@ rel/twins/t_258cbc.cpp:
 rel/rel_258d30.cpp:
 	.text       start:0x00258D30 end:0x00258D58
 
-auto/tu_258d58.cpp:
+rel/rel_258d58.cpp:
 	.text       start:0x00258D58 end:0x00259098
 
 rel/twins/t_259098.cpp:
