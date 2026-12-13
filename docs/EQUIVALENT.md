@@ -3055,6 +3055,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_242ca4.cpp` | `fn_1_242EA0` | 536 | 73.6 | BEGIN_CONSTRAINT parse loop (lbl_1_bss_664F4 singleton, fn_1_2429F4 resolve, fn_1_2416E0 recover, slots 0x28/0x30/0x34/0x20), RB collection resolve + fn_1_2886FC link; scheduling differs (W9 vendor) |
 | `rel/rel_243290.cpp` | `fn_1_243290` | 956 | 88.4 | Dashpot serialize: BEGIN_ACTION/Dashpot pair, COLLECTION/STRENGTH/DAMPING/TWO_BODIES/BODY_A/LOCAL_POINT_A/BODY_B/LOCAL_POINT_B-or-WORLD_POINT_A nodes, return-chained fn_1_2561E8; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_243290.cpp` | `fn_1_24364C` | 1020 | 87.8 | parse back: COLLECTION rigid check, STRENGTH/DAMPING/TWO_BODIES reads, fn_1_2531E4 bodies, LOCAL_POINT_A/B vec3s, fn_1_259634/fn_1_2594C8 alloc (alloc first arg), fn_1_2886FC link; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_243c90.cpp` | `fn_1_243C90` | 452 | 91.8 | Deactivator parse: COLLECTION rigid check into +0xF4, ENERGY/PERIOD floats, SAMPLES via fn_1_255F44, END_ACTION; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
