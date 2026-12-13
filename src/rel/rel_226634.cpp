@@ -114,11 +114,11 @@ extern "C" void fn_1_226634(void* arg0_, void* arg1_) {
     void* item = *(void**)((char*)validated + lbl_1_bss_58960 * 4 + 0x34);
     local.fC = *(s32*)((char*)item + 0xC);
     fn_1_1E92BC(validated, &local, 1, item, 0, 3);
-    f32 rand1 = (f32)(((u64 (**)(void*))*(void**)*lbl_1_bss_5F654)[0x54 / 4](*lbl_1_bss_5F654)) / 4294967296.0f;
+    f32 rand1 = (f32)(((u32 (**)(void*))*(void**)*lbl_1_bss_5F654)[0x54 / 4](*lbl_1_bss_5F654)) / 4294967296.0f;
     f32 f30v = *(f32*)(arg0 + 0x30);
     f32 coeffA = 2.0f * rand1 - 1.0f;
     f32 termA = f30v * ((*(f32*)(arg0 + 0x38) * coeffA) + 1.0f);
-    f32 rand2 = (f32)(((u64 (**)(void*))*(void**)*lbl_1_bss_5F654)[0x54 / 4](*lbl_1_bss_5F654)) / 4294967296.0f;
+    f32 rand2 = (f32)(((u32 (**)(void*))*(void**)*lbl_1_bss_5F654)[0x54 / 4](*lbl_1_bss_5F654)) / 4294967296.0f;
     f32 coeffB = 2.0f * rand2 - 1.0f;
     f32 termB = f30v * ((*(f32*)(arg0 + 0x38) * coeffB) + 1.0f);
     f32 negTermA = -termA;
