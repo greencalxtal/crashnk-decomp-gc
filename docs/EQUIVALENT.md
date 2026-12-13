@@ -2958,6 +2958,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_238c60.cpp` | `fn_1_238CF4` | 148 | 84.2 | vtable chain + fn_80006E4C(0xC, &34068-family, arg0) head alloc; scheduling differs (W9 vendor) |
 | `rel/rel_239468.cpp` | `fn_1_239468` | 292 | 52.7 | case-insensitive compare over strlen(arg0): A-Z folded (+0x20) per char, -1/0/1 result; scheduling differs (W9 vendor) |
 | `rel/rel_239654.cpp` | `fn_1_239654` | 76 | 0.0 | in-place ASCII lowercasing until NUL; objdiff reports no fuzzy for this symbol (audit leads are loop-rotation artifacts) (W9 vendor) |
+| `rel/rel_239b44.cpp` | `fn_1_239B44` | 176 | 99.8 | teardown with global slot-8 release (lbl_1_bss_66478 vs 66474 compare), fn_1_23C698(arg0,0); one-word schedule diff (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -17815,7 +17815,7 @@ rel/equiv_239a38.cpp:
 rel/twins/t_239b08.cpp:
 	.text       start:0x00239B08 end:0x00239B44
 
-auto/tu_239b44.cpp:
+rel/rel_239b44.cpp:
 	.text       start:0x00239B44 end:0x00239BF4
 
 rel/twins/t_239bf4.cpp:
