@@ -2625,6 +2625,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a2a8c.cpp` | `fn_1_1A349C` | 24 | 100.0 | glob->b64=1 (kept Equivalent with unit) (W8 rel-gui) |
 | `rel/rel_1a2a8c.cpp` | `fn_1_1A34B4` | 232 | 86.6 | b11 clear, b64 gate, fn_1_1BE8E4(var->f3C); scheduling differs (W8 rel-gui) |
 | `rel/rel_1a2a8c.cpp` | `fn_1_1A359C` | 2000 | 72.3 | advance: table id lookup x2, sscanf index, C022C mask walk, install fn_1_1BE8E4, slot50/pre_race/A5AC dispatch, two A1C64 paths (BB4C4); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A4574` | 180 | 60.8 | screen-entry name search (reloads glob per iteration like retail); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A4628` | 5724 | 78.6 | screen creation reader: meta field byte store, BB218 append-if-absent, screen table + sub-list reads (AE8B0/AE358/AE204, flag sub-objects), C022C/9090 arrays; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5C84` | 108 | 100.0 | register chain fn_801483D8/48368/48448(self,*d)/484B8 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5CF0` | 360 | 85.3 | destructor: vt 24BE4, +0x1C list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5E58` | 264 | 83.2 | destructor: vt 24BF4, +0x44 list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

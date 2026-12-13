@@ -12661,7 +12661,7 @@ rel/twins/t_1a44f8.cpp:
 rel/twins/t_1a456c.cpp:
 	.text       start:0x001A456C end:0x001A4574
 
-auto/tu_1a4574.cpp:
+rel/rel_1a4574.cpp:
 	.text       start:0x001A4574 end:0x001A5F60
 
 rel/rel_1a5f60.cpp:
