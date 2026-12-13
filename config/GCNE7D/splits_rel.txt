@@ -14847,7 +14847,7 @@ rel/equiv_1f01e0.cpp:
 rel/twins/t_1f03c0.cpp:
 	.text       start:0x001F03C0 end:0x001F03E8
 
-auto/tu_1f03e8.cpp:
+rel/rel_1f03e8.cpp:
 	.text       start:0x001F03E8 end:0x001F0544
 
 rel/twins/t_1f0544.cpp:
