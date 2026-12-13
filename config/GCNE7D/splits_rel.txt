@@ -13346,7 +13346,7 @@ rel/twins/t_1bf900.cpp:
 rel/twins/t_1bf904.cpp:
 	.text       start:0x001BF904 end:0x001BF924
 
-auto/tu_1bf924.cpp:
+rel/rel_1bf924.cpp:
 	.text       start:0x001BF924 end:0x001BFEA8
 
 rel/twins/t_1bfea8.cpp:
