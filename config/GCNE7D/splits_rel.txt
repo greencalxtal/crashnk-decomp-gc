@@ -16562,7 +16562,7 @@ rel/twins/t_21ab58.cpp:
 rel/twins/t_21ab68.cpp:
 	.text       start:0x0021AB68 end:0x0021AB94
 
-auto/tu_21ab94.cpp:
+rel/rel_21ab94.cpp:
 	.text       start:0x0021AB94 end:0x0021B114
 
 rel/twins/t_21b114.cpp:
