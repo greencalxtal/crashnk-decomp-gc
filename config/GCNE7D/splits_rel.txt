@@ -13307,7 +13307,7 @@ auto/tu_1bbc64.cpp:
 rel/rel_1bc1e0.cpp:
 	.text       start:0x001BC1E0 end:0x001BC1E8
 
-auto/tu_1bc1e8.cpp:
+rel/rel_1bc1e8.cpp:
 	.text       start:0x001BC1E8 end:0x001BC394
 
 rel/twins/t_1bc394.cpp:
