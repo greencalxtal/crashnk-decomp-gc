@@ -15122,7 +15122,7 @@ rel/rel_1f7a44.cpp:
 rel/twins/t_1f7b90.cpp:
 	.text       start:0x001F7B90 end:0x001F7C24
 
-auto/tu_1f7c24.cpp:
+rel/rel_1f7c24.cpp:
 	.text       start:0x001F7C24 end:0x001F7C8C
 
 rel/twins/t_1f7c8c.cpp:
