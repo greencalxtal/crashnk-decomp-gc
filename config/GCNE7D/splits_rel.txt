@@ -11689,7 +11689,7 @@ rel/twins/t_192100.cpp:
 rel/twins/t_1921bc.cpp:
 	.text       start:0x001921BC end:0x001921E4
 
-auto/tu_1921e4.cpp:
+rel/rel_1921e4.cpp:
 	.text       start:0x001921E4 end:0x00192338
 
 rel/twins/t_192338.cpp:
