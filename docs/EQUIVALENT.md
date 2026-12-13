@@ -2601,6 +2601,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B18D4` | 152 | 61.9 | name lookup: strcmp(arg,pname), fn_80077A34(key,array,count,0x14,cmp); scheduling differs (W8 rel-gui) |
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B196C` | 148 | 99.9 | suffix strip (.tga/.png) + fn_1_135B20 lookup; scheduling differs (W8 rel-gui) |
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B1A00` | 148 | 68.2 | global init + .ctors entry: float bounds, two __register_global_object calls; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6530` | 888 | 69.8 | recursive node walk: fn_1_1B9770 state pairs {code,next}, code-2 child restore/recurse transliterated; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A68A8` | 168 | 88.7 | last-node loop until code 1 (returns next) or non-2 (-1); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6950` | 648 | 60.2 | node install: fn_1_1A8340(obj,f2C), fn_1_1A9D40, shared A1C64/BDDB4 block, BF924 register; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6BD8` | 140 | 94.0 | addref'd *arg0 through fn_1_1BF924(glob+4,&copy); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6C64` | 28 | 100.0 | reset f18/f1C=-1, b20/b21=0 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6C80` | 540 | 76.5 | gated install: fn_1_1B9A90(self+0x2C,a1,a3) then 6950 body; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6E9C` | 440 | 71.4 | advance logic: slots 0xA0/0x5C, B9BBC history pair, INT_MAX sentinel, CA628 dispatch; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A7054` | 236 | 71.3 | glob ref through fn_1_1BFEA8(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A7140` | 1556 | 79.6 | per-frame update: B0488(idx,float) probes, A1C64 triple check, BDDB4 blocks, A0CB8(*f2C,f44), CA4C0/C6CD8(*4F1B0), f50 slots 7/6, BFECC; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

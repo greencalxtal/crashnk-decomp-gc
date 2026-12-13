@@ -12688,7 +12688,7 @@ rel/rel_1a63c4.cpp:
 rel/rel_1a64d4.cpp:
 	.text       start:0x001A64D4 end:0x001A6530
 
-auto/tu_1a6530.cpp:
+rel/rel_1a6530.cpp:
 	.text       start:0x001A6530 end:0x001A7754
 
 rel/rel_1a7754.cpp:
