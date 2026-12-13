@@ -17806,7 +17806,7 @@ rel/rel_239654.cpp:
 rel/twins/t_2396a0.cpp:
 	.text       start:0x002396A0 end:0x002396E0
 
-auto/tu_2396e0.cpp:
+rel/rel_2396e0.cpp:
 	.text       start:0x002396E0 end:0x00239A38
 
 rel/equiv_239a38.cpp:
