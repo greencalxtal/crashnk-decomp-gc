@@ -2966,6 +2966,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23a480.cpp` | `fn_1_23A480` | 116 | 26.6 | backward vtable-chain reset over 0x2C-stride entries + count clear; loop shape differs (W9 vendor) |
 | `rel/rel_23ac64.cpp` | `fn_1_23AC64` | 76 | 99.5 | conditional fn_1_23A838(arg0) + self-link clear; one-word schedule diff (W9 vendor) |
 | `rel/rel_23ad94.cpp` | `fn_1_23AD94` | 184 | 81.7 | linked-list unlink (next-chain tail walk or masked-link fixpoint), fn_1_23AEB0/fn_1_236D24 release, count decrement; scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239BF8` | 268 | 62.5 | teardown chain (34214 level with fn_1_23A420 on +0x1C); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239D04` | 52 | 84.2 | pair copy + fn_1_239D38(arg0, &local); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239D38` | 1100 | 74.0 | entry sweep: per-kind vector length (0x60/0x70/0x80/0x90), cror range checks as >=/<=, fabs>=1.0 wrap with floor/ceil, lexicographic pair compare; scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_23A184` | 20 | 60.0 | pair copy (word + float bit copy); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_23A198` | 20 | 60.0 | pair copy twin; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
