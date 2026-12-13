@@ -3080,6 +3080,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_247374.cpp` | `fn_1_247518` | 668 | 84.6 | parse: fn_1_24C69C, GEOMETRY resolve via fn_1_254E00, CONVEX gate >=0x8C, fn_1_2919C0 build with 68C00 defaults overwritten by arg0 fields, fn_1_24C62C; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_247374.cpp` | `fn_1_2477B4` | 528 | 87.8 | warnings: large-geometry (>=130) for convex, fn_1_2BA824/fn_1_247B5C/fn_1_2B8118 concave checks, mass/volume warning; scheduling differs (W9 vendor) |
 | `rel/rel_247374.cpp` | `fn_1_247B5C` | 304 | 73.2 | solver struct defaults: zero words, rodata floats at +0x98/9C/A0, fn_1_247D70/E40 sub-objects, -1 fields; scheduling differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247DAC` | 148 | 88.2 | clear 6-byte vector: empty destroy loop, zero count, free buffer, conditional free; scheduling differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247E40` | 128 | 72.9 | reverse-free +8 pointers of 12-byte elements, zero count; addressing differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247EC0` | 180 | 85.7 | reverse-destroy 12-byte elements via fn_1_247F78/fn_1_247F74 + free +8, zero count, free buffer; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

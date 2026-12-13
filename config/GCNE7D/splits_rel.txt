@@ -18604,7 +18604,7 @@ rel/twins/t_247cfc.cpp:
 rel/twins/t_247d70.cpp:
 	.text       start:0x00247D70 end:0x00247DAC
 
-auto/tu_247dac.cpp:
+rel/rel_247dac.cpp:
 	.text       start:0x00247DAC end:0x00247F74
 
 rel/twins/t_247f74.cpp:
