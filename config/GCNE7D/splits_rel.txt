@@ -14235,7 +14235,7 @@ rel/rel_1e2340.cpp:
 rel/twins/t_1e2494.cpp:
 	.text       start:0x001E2494 end:0x001E24E8
 
-auto/tu_1e24e8.cpp:
+rel/rel_1e24e8.cpp:
 	.text       start:0x001E24E8 end:0x001E27B0
 
 rel/twins/t_1e27b0.cpp:
