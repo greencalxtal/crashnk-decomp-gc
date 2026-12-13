@@ -15837,7 +15837,7 @@ rel/rel_20c554.cpp:
 rel/twins/t_20ca1c.cpp:
 	.text       start:0x0020CA1C end:0x0020CA74
 
-auto/tu_20ca74.cpp:
+rel/rel_20ca74.cpp:
 	.text       start:0x0020CA74 end:0x0020D144
 
 rel/twins/t_20d144.cpp:
