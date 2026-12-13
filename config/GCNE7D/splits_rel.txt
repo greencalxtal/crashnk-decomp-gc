@@ -17360,7 +17360,7 @@ auto/tu_22e5c4.cpp:
 rel/twins/t_22e6b4.cpp:
 	.text       start:0x0022E6B4 end:0x0022E6DC
 
-auto/tu_22e6dc.cpp:
+rel/rel_22e6dc.cpp:
 	.text       start:0x0022E6DC end:0x0022E828
 
 rel/twins/t_22e828.cpp:
