@@ -19262,7 +19262,7 @@ auto/tu_2557a8.cpp:
 rel/rel_255c2c.cpp:
 	.text       start:0x00255C2C end:0x00255C78
 
-auto/tu_255c78.cpp:
+rel/rel_255c78.cpp:
 	.text       start:0x00255C78 end:0x00255D08
 
 rel/twins/t_255d08.cpp:
