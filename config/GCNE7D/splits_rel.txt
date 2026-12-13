@@ -15671,7 +15671,7 @@ rel/rel_2096d4.cpp:
 rel/twins/t_209828.cpp:
 	.text       start:0x00209828 end:0x0020987C
 
-auto/tu_20987c.cpp:
+rel/rel_20987c.cpp:
 	.text       start:0x0020987C end:0x00209C50
 
 rel/twins/t_209c50.cpp:
