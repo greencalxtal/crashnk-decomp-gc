@@ -13733,7 +13733,7 @@ rel/rel_1d42c4.cpp:
 rel/twins/t_1d430c.cpp:
 	.text       start:0x001D430C end:0x001D431C
 
-auto/tu_1d431c.cpp:
+rel/rel_1d431c.cpp:
 	.text       start:0x001D431C end:0x001D4450
 	.ctors      start:0x00000600 end:0x00000604
 
