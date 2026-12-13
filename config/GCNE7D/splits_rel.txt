@@ -19399,7 +19399,7 @@ rel/twins/t_258b54.cpp:
 	.ctors      start:0x000007C0 end:0x000007C4
 	.bss        start:0x000669A8 end:0x000669B4
 
-auto/tu_258b84.cpp:
+rel/rel_258b84.cpp:
 	.text       start:0x00258B84 end:0x00258C94
 
 rel/rel_258c94.cpp:
