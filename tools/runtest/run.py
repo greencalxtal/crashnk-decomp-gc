@@ -497,6 +497,15 @@ def launch(args, disc, user_dir, out_dir, socket_path):
     cmd = detect_dolphin(str(Path(disc) / "sys" / "main.dol"), user_dir, out_dir)
     if cmd[:2] == ["flatpak", "run"]:
         cmd = cmd[:2] + ["--filesystem=%s" % Path(disc).resolve()] + cmd[2:]
+        # This Dolphin build has no Null audio backend (Cubeb/Pulse
+        # only), so silence it by pointing Pulse/PipeWire/ALSA at
+        # nonexistent endpoints inside the sandbox.
+        cmd = cmd[:2] + [
+            "--env=PULSE_SERVER=/nonexistent-pulse-socket",
+            "--env=PIPEWIRE_REMOTE=/nonexistent",
+            "--env=ALSA_CONFIG_PATH=/dev/null",
+            "--env=SDL_AUDIODRIVER=dummy",
+        ] + cmd[2:]
     cmd += [
         "-u", str(user_dir),
         "-e", str(Path(disc) / "sys" / "main.dol"),
@@ -515,6 +524,10 @@ def launch(args, disc, user_dir, out_dir, socket_path):
     hide_debugger_widgets(Path(user_dir) / "Config" / "Qt.ini")
     env = dict(os.environ)
     env["DISPLAY"] = args.display
+    env["PULSE_SERVER"] = "/nonexistent-pulse-socket"
+    env["PIPEWIRE_REMOTE"] = "/nonexistent"
+    env["ALSA_CONFIG_PATH"] = "/dev/null"
+    env["SDL_AUDIODRIVER"] = "dummy"
     return subprocess.Popen(cmd, env=env, stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL), cmd
 
