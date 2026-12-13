@@ -13469,7 +13469,7 @@ rel/twins/t_1c5274.cpp:
 rel/twins/t_1c52a8.cpp:
 	.text       start:0x001C52A8 end:0x001C52D8
 
-auto/tu_1c52d8.cpp:
+rel/rel_1c52d8.cpp:
 	.text       start:0x001C52D8 end:0x001C5310
 
 rel/twins/t_1c5310.cpp:
