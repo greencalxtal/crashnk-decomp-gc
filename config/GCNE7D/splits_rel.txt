@@ -11458,7 +11458,7 @@ rel/equiv_18e918.cpp:
 rel/twins/t_18ea34.cpp:
 	.text       start:0x0018EA34 end:0x0018EA5C
 
-auto/tu_18ea5c.cpp:
+rel/rel_18ea5c.cpp:
 	.text       start:0x0018EA5C end:0x0018EBA8
 
 rel/twins/t_18eba8.cpp:
