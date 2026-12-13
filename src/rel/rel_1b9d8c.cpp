@@ -7,7 +7,7 @@
 //     cursor and calls vtable slot 3 (+0xC) of the list with
 //     (list, &buf). Returns 1.
 //   fn_1_1B9EE0(arg0, arg1): append-if-absent on a 0x10-byte element
-//     array copying the first 8 bytes (same shape as fn_1_1A625C).
+//     array copying all 16 bytes (same shape as fn_1_1A625C).
 //
 // EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls/stores;
 // register allocation/scheduling differs (W7 rel-audio).
@@ -86,9 +86,7 @@ extern "C" s32 fn_1_1B9D8C(Reader* arg0) {
 }
 
 struct Item {
-    u32 w0;  // 0x00
-    u32 w4;  // 0x04
-    u8 pad8[8];
+    u32 w[4];  // 0x10
 };
 
 struct Vt {
@@ -115,8 +113,10 @@ extern "C" s32 fn_1_1B9EE0(Self* self, Item* item) {
     }
     if (ok == 0) return 0;
     Item* dst = (Item*)(self->f4 + self->f10 * 0x10);
-    dst->w0 = item->w0;
-    dst->w4 = item->w4;
+    dst->w[0] = item->w[0];
+    dst->w[1] = item->w[1];
+    dst->w[2] = item->w[2];
+    dst->w[3] = item->w[3];
     self->f10++;
     return 1;
 }
