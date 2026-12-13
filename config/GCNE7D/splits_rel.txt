@@ -12885,7 +12885,7 @@ auto/tu_1af858.cpp:
 rel/twins/t_1b02cc.cpp:
 	.text       start:0x001B02CC end:0x001B02FC
 
-auto/tu_1b02fc.cpp:
+rel/rel_1b02fc.cpp:
 	.text       start:0x001B02FC end:0x001B03B0
 	.ctors      start:0x000005C0 end:0x000005C4
 
