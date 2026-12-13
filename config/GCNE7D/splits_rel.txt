@@ -10369,7 +10369,7 @@ rel/rel_179780.cpp:
 rel/rel_1798b0.cpp:
 	.text       start:0x001798B0 end:0x00179A40
 
-auto/tu_179a40.cpp:
+rel/rel_179a40.cpp:
 	.text       start:0x00179A40 end:0x00179B38
 
 rel/rel_179b38.cpp:
