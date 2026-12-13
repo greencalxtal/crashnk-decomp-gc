@@ -10,6 +10,9 @@
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, stores
+// and arguments verified against the retail disassembly; GC/2.7
+// register allocation/scheduling differs (see the fuzzy rows).
 
 typedef unsigned char u8;
 typedef signed char s8;
