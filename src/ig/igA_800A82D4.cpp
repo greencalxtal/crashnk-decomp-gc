@@ -373,6 +373,7 @@ extern "C" void fn_800A8804(const M44* in, M44* out, u8 reset) {
 
 // Inverts src into dst; *status gets the success word, or the failure word
 // when |det| < FLT_MIN (dst is then left untouched).
+#pragma dont_inline on
 extern "C" void fn_800A82D4(s32* status, M44* dst, const M44* src) {
     M44 adj;
     f32 det;
@@ -391,3 +392,4 @@ extern "C" void fn_800A82D4(s32* status, M44* dst, const M44* src) {
     }
     *status = lbl_802339D8;
 }
+#pragma dont_inline off
