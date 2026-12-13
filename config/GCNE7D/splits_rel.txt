@@ -13693,7 +13693,7 @@ auto/tu_1d0bcc.cpp:
 rel/twins/t_1d257c.cpp:
 	.text       start:0x001D257C end:0x001D259C
 
-auto/tu_1d259c.cpp:
+rel/rel_1d259c.cpp:
 	.text       start:0x001D259C end:0x001D2B78
 
 rel/rel_1d2b78.cpp:
