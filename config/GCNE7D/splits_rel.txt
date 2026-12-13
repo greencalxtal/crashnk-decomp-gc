@@ -17533,7 +17533,7 @@ rel/rel_232664.cpp:
 rel/twins/t_232f94.cpp:
 	.text       start:0x00232F94 end:0x00232FF8
 
-auto/tu_232ff8.cpp:
+rel/rel_232ff8.cpp:
 	.text       start:0x00232FF8 end:0x0023327C
 
 rel/twins/t_23327c.cpp:

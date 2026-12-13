@@ -2884,6 +2884,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_232664.cpp` | `fn_1_232BAC` | 616 | 35.0 | descriptor register: ambient f31 float taken as extra float parameter (retail callers pass it in f31), f3 threaded to fn_1_2332E0; alloca frame and scheduling differ (W9 vendor) |
 | `rel/rel_232664.cpp` | `fn_1_232E14` | 244 | 38.1 | descriptor teardown stores; scheduling/register allocation differs (W9 vendor) |
 | `rel/rel_232664.cpp` | `fn_1_232F08` | 140 | 77.9 | descriptor init: fn_1_2330B0(arg0, arg1) passthrough restored, rodata float stores; scheduling differs (W9 vendor) |
+| `rel/rel_232ff8.cpp` | `fn_1_232FF8` | 184 | 40.4 | descriptor teardown stores + fn_1_236F64(arg0, +4 word, 0x13); scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_232ff8.cpp` | `fn_1_2330B0` | 460 | 56.2 | descriptor field copy (src vectors to +0x20/+0x50 and +0xA0/+0xD0, vtables, byte clears); same loads/stores (snapshot locals vs retail interleaved loads); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
