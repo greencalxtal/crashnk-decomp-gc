@@ -15217,7 +15217,7 @@ rel/twins/t_1fa6fc.cpp:
 rel/twins/t_1fa794.cpp:
 	.text       start:0x001FA794 end:0x001FA7BC
 
-auto/tu_1fa7bc.cpp:
+rel/rel_1fa7bc.cpp:
 	.text       start:0x001FA7BC end:0x001FA908
 
 rel/twins/t_1fa908.cpp:
