@@ -56,10 +56,14 @@ struct G53298 {
     u8 f650;         // 0x650 (byte)
     char pad651[0xF];
     RefObj* f660;    // 0x660
-    RefObj* f670;
-    RefObj* f680;
-    RefObj* f690;
-    RefObj* f6A0;
+    char pad664[0xC];
+    RefObj* f670;    // 0x670
+    char pad674[0xC];
+    RefObj* f680;    // 0x680
+    char pad684[0xC];
+    RefObj* f690;    // 0x690
+    char pad694[0xC];
+    RefObj* f6A0;    // 0x6A0
     s32 f6A4;        // 0x6A4
     s32 f6A8;        // 0x6A8
 };
