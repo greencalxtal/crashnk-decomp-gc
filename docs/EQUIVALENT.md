@@ -2990,6 +2990,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23bb18.cpp` | `fn_1_23BD40` | 112 | 80.1 | list resize: grow via fn_1_1DA4C4(buf+cap*16, n, &local, buf), shrink via fn_1_23C364; scheduling differs (W9 vendor) |
 | `rel/rel_23bb18.cpp` | `fn_1_23BDB0` | 1032 | 64.9 | vector<6-byte>::insert: length-error abort, tail shift with value adjustment, doubling realloc; scheduling differs (W9 vendor) |
 | `rel/rel_23bb18.cpp` | `fn_1_23C1B8` | 332 | 67.9 | vector reserve with length-error abort and swap-release; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C490` | 520 | 98.2 | component ctor: vtable stores, fn_1_236D64 allocs with reuse-as-result pattern, reloads from arg0 slots for initialisers/linking; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C698` | 148 | 83.5 | teardown: slot0 of +0x1C object via vtable+8, conditional fn_1_236F64 free; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C72C` | 340 | 58.6 | normalises arg3's strided vec4 (+0/+0x10/+0x14/+0x18) into aligned local, frsqrte sqrt, fn_1_29117C(arg1,arg2,local, vz*inv, vy*inv, inv, vx/len); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
