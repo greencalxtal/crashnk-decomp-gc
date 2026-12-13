@@ -11845,7 +11845,7 @@ rel/twins/t_194784.cpp:
 rel/twins/t_1947d8.cpp:
 	.text       start:0x001947D8 end:0x00194894
 
-auto/tu_194894.cpp:
+rel/rel_194894.cpp:
 	.text       start:0x00194894 end:0x00194E98
 
 rel/twins/t_194e98.cpp:
