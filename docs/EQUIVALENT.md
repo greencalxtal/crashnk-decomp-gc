@@ -3039,6 +3039,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_240a00.cpp` | `fn_1_240A00` | 1424 | 86.3 | carwheel serialize: chassis matrix transform (fmadds associations from asm), BEGIN_CONSTRAINT/Carwheel pair, TWO_BODIED/chassis/wheel nodes, fn_1_2F1D44 axes, suspension/spin floats; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_240a00.cpp` | `fn_1_240F90` | 1240 | 79.5 | parse back: >=0x532 TWO_BODIED gate, fn_1_2531E4 bodies, fn_1_255C2C vec3s, fn_1_261738 alloc, field stores (+0x2C..0x58), fn_1_261850/fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_2416e0.cpp` | `fn_1_2416E0` | 252 | 86.0 | recover helper: slot 0x8(*lbl_1_bss_6647C,arg1), fn_1_252930(arg3)/fn_1_255D38(arg2) search, fn_1_23939C report; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_241830` | 132 | 90.6 | lazy default: fn_1_236D64(0x14,0xD)+fn_1_23A598(alloc) into lbl_1_bss_66478, select arg0 or default into lbl_1_bss_66474; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_2418B4` | 252 | 73.3 | CLASS push via fn_1_23FA88, "<no_name>" repair (fn_1_23F88C/fn_1_236D24/fn_1_23960C), slot 0xC fan-out over lbl_1_bss_6648C list, pop test; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_2419B0` | 64 | 93.1 | slot 0x8 on *lbl_1_bss_6647C when present; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
