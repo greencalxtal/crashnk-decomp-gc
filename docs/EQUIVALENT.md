@@ -2047,6 +2047,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1ed3ac.cpp` | `fn_1_1ED3AC` | 444 | 89.7 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
 | `rel/rel_1ed3ac.cpp` | `fn_1_1ED568` | 388 | 84.2 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
 
+| `rel/rel_1f06d8.cpp` | `fn_1_1F06D8` | 468 | 79.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
