@@ -13671,7 +13671,7 @@ rel/twins/t_1ce52c.cpp:
 	.ctors      start:0x000005F4 end:0x000005F8
 	.bss        start:0x000502B8 end:0x00050574
 
-auto/tu_1ce55c.cpp:
+rel/rel_1ce55c.cpp:
 	.text       start:0x001CE55C end:0x001D024C
 
 rel/rel_1d024c.cpp:
