@@ -3,9 +3,6 @@
 // table at lbl_1_data_1E678 (+0x330/+0x318/+0x324, count 3) and returns
 // it. Same lazy-pooled shape as the fields-init units.
 //
-// EQUIVALENT: same calls and arguments; GC/2.7 rematerialises the
-// name-table base per use (the fields-init class, cf. rel_1db8ec).
-//
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
