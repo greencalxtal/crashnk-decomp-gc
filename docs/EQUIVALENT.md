@@ -3049,6 +3049,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_241d50.cpp` | `fn_1_241FEC` | 1136 | 86.6 | recursive teardown: leaf fn_1_241FEC/242590/242534/24252C/242508, mid 242484/242464, root 242460/241D50/24245C/fn_1_236D24 mirrored for +0/+4 subtrees; scheduling differs (W9 vendor) |
 | `rel/rel_242594.cpp` | `fn_1_242594` | 32 | 49.9 | zeroes arg0+0/+4, byte store *arg1 at +8 then word overwrite arg0+4 at +8 (both stores kept); instruction scheduling differs (W9 vendor) |
 | `rel/rel_242a8c.cpp` | `fn_1_242A8C` | 324 | 98.0 | ctor: vtable stamps (3CF0 then 34A98), zero +8/+0xC/+0x10, six fn_1_23A1C8 appends of getter results; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242CA4` | 44 | 89.5 | slot 0x34 on *arg0; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242CD0` | 276 | 60.3 | CONSTRAINT SOLVER push, "Drag" scan via slot 0x1C/fn_1_239428, warning, slot 0x24 fan-out over FC list, pop; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242DE4` | 188 | 50.9 | slot 0x2C fan-out over FC list + RB_COLLECTION write (fn_1_256DA8 chained); scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242EA0` | 536 | 73.6 | BEGIN_CONSTRAINT parse loop (lbl_1_bss_664F4 singleton, fn_1_2429F4 resolve, fn_1_2416E0 recover, slots 0x28/0x30/0x34/0x20), RB collection resolve + fn_1_2886FC link; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
