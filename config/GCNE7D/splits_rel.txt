@@ -15659,7 +15659,7 @@ rel/twins/t_2093f0.cpp:
 rel/twins/t_209458.cpp:
 	.text       start:0x00209458 end:0x0020947C
 
-auto/tu_20947c.cpp:
+rel/rel_20947c.cpp:
 	.text       start:0x0020947C end:0x002096AC
 
 rel/twins/t_2096ac.cpp:
