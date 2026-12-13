@@ -3042,6 +3042,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2417e0.cpp` | `fn_1_241830` | 132 | 90.6 | lazy default: fn_1_236D64(0x14,0xD)+fn_1_23A598(alloc) into lbl_1_bss_66478, select arg0 or default into lbl_1_bss_66474; scheduling differs (W9 vendor) |
 | `rel/rel_2417e0.cpp` | `fn_1_2418B4` | 252 | 73.3 | CLASS push via fn_1_23FA88, "<no_name>" repair (fn_1_23F88C/fn_1_236D24/fn_1_23960C), slot 0xC fan-out over lbl_1_bss_6648C list, pop test; scheduling differs (W9 vendor) |
 | `rel/rel_2417e0.cpp` | `fn_1_2419B0` | 64 | 93.1 | slot 0x8 on *lbl_1_bss_6647C when present; scheduling differs (W9 vendor) |
+| `rel/rel_241a70.cpp` | `fn_1_241A70` | 228 | 97.0 | destructor: vtable stamps 349B0/33EC4/33E84/3CF0, fn_1_236D24(+0x14), fn_1_2528AC(+0xE0,-1), fn_1_2A6B1C, fn_1_2321F8, fn_1_236F64 free; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

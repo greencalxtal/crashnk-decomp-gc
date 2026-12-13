@@ -18191,7 +18191,7 @@ rel/rel_2417e0.cpp:
 rel/rel_2419f0.cpp:
 	.text       start:0x002419F0 end:0x00241A70
 
-auto/tu_241a70.cpp:
+rel/rel_241a70.cpp:
 	.text       start:0x00241A70 end:0x00241B54
 
 rel/rel_241b54.cpp:
