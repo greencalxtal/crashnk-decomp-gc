@@ -13219,7 +13219,7 @@ rel/twins/t_1b8ef8.cpp:
 	.ctors      start:0x000005C8 end:0x000005CC
 	.bss        start:0x0004CBF8 end:0x0004CEB4
 
-auto/tu_1b8f28.cpp:
+rel/rel_1b8f28.cpp:
 	.text       start:0x001B8F28 end:0x001B9810
 
 rel/twins/t_1b9810.cpp:
