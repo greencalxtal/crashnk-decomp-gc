@@ -105,7 +105,8 @@ static inline s32 read32(Reader* r) {
     return v;
 }
 
-static inline void* allocByKind(s32 kind, s32 size) {
+#pragma dont_inline on
+static void* allocByKind(s32 kind, s32 size) {
     void* p = 0;
     switch (kind) {
     case 0: p = fn_1_1B8D78(size); break;
@@ -115,13 +116,14 @@ static inline void* allocByKind(s32 kind, s32 size) {
     return p;
 }
 
-static inline void releaseByKind(s32 kind, void* p) {
+static void releaseByKind(s32 kind, void* p) {
     switch (kind) {
     case 0: fn_1_1B8DCC(p); break;
     case 1: fn_1_1B8E20(p); break;
     case 2: fn_1_1B8EB8(p); break;
     }
 }
+#pragma dont_inline reset
 
 extern "C" ListObj* fn_1_1B0520(Reader* arg0) {
     ListObj* result = 0;
@@ -170,7 +172,8 @@ struct ByteBuf {
     s32 top;       // 0x10
 };
 
-static inline u8 popByte(ByteBuf* b) {
+#pragma dont_inline on
+static u8 popByte(ByteBuf* b) {
     u8 v = 0;
     s32 top = b->top;
     if ((top >= 0) && (top < b->size)) {
@@ -180,13 +183,14 @@ static inline u8 popByte(ByteBuf* b) {
     return v;
 }
 
-static inline void pushByte(ByteBuf* b, u8 v) {
+static void pushByte(ByteBuf* b, u8 v) {
     s32 top = b->top;
     if ((top >= -1) && (top < b->size - 1)) {
         b->top = top + 1;
         b->ptr[b->top] = v;
     }
 }
+#pragma dont_inline reset
 
 struct EvalEntry {
     s32 f0;   // 0x00 kind
@@ -316,7 +320,8 @@ extern "C" u8 fn_1_1B06CC(EvalList* arg0, KeyObj* arg1) {
     return result;
 }
 
-extern "C" s32 fn_1_1B0C08(void* arg1, void* arg2) {
+extern "C" s32 fn_1_1B0C08(void* unused, void* arg1, void* arg2) {
+    (void)unused;
     return memcmp(arg1, arg2, 1) == 0;
 }
 
@@ -338,8 +343,13 @@ extern "C" void fn_1_1B0C40(Rec* arg0, Reader* arg1) {
     arg1->cursor += 0x10;
     memcpy((char*)arg0 + 0x1C, arg1->cursor, 4);
     arg1->cursor += 4;
-    memcpy((char*)arg0 + 0x20, arg1->cursor, 4);
-    arg1->cursor += 4;
+    if (arg0->f1C != 0) {
+        memcpy((char*)arg0 + 0x20, arg1->cursor, 4);
+        arg1->cursor += 4;
+    } else {
+        memcpy((char*)arg0 + 0x20, arg1->cursor, 4);
+        arg1->cursor += 4;
+    }
     s32 v = read32(arg1);
     arg0->b48 = (v == 1);
 }
