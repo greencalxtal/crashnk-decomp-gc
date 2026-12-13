@@ -16954,7 +16954,7 @@ rel/twins/t_225f50.cpp:
 rel/twins/t_225f60.cpp:
 	.text       start:0x00225F60 end:0x00225F68
 
-auto/tu_225f68.cpp:
+rel/rel_225f68.cpp:
 	.text       start:0x00225F68 end:0x00225FCC
 	.ctors      start:0x00000680 end:0x00000684
 
