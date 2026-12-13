@@ -3015,6 +3015,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23e1c4.cpp` | `fn_1_23E3A4` | 60 | 99.3 | slot 0xB4 of *(*lbl_1_bss_730+0x58), args ignored; scheduling differs (W9 vendor) |
 | `rel/rel_23e1c4.cpp` | `fn_1_23E3E0` | 60 | 99.3 | slot 0xE4 twin, args ignored; scheduling differs (W9 vendor) |
 | `rel/rel_23e1c4.cpp` | `fn_1_23E41C` | 116 | 89.4 | singleton null/state==0 early-outs then fn_801E39C0(*singleton)!=0 as u8; load scheduling differs (W9 vendor) |
+| `rel/rel_23e4c0.cpp` | `fn_1_23E4C0` | 360 | 61.8 | YUV quad convert: width>0x180 skew offset, >>16 sums into +0x162C page, 0xFF alpha; scheduling differs (W9 vendor) |
+| `rel/rel_23e4c0.cpp` | `fn_1_23E628` | 224 | 61.2 | coefficient table build: 0x100 s32 rows (0x19895/0x20469/0x644B/0xD01F/0x12A15 multipliers) + byte pages at +0x14AC; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

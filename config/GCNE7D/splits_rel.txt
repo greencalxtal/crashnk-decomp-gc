@@ -18038,7 +18038,7 @@ rel/twins/t_23e490.cpp:
 	.ctors      start:0x000006B4 end:0x000006B8
 	.bss        start:0x000654A8 end:0x00065770
 
-auto/tu_23e4c0.cpp:
+rel/rel_23e4c0.cpp:
 	.text       start:0x0023E4C0 end:0x0023E708
 
 rel/twins/t_23e708.cpp:
