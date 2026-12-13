@@ -3072,6 +3072,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24634c.cpp` | `fn_1_24634C` | 376 | 94.7 | Drag serialize: BEGIN_ACTION/Drag pair, LINEAR_DRAG/ANGULAR_DRAG floats (+0x1C/+0x20), END_ACTION; scheduling differs (W9 vendor) |
 | `rel/rel_24634c.cpp` | `fn_1_2464C4` | 380 | 86.9 | Drag parse: LINEAR/ANGULAR floats, 0x24 alloc via fn_1_259F98(alloc,...), register, slot 0x40 + fn_1_2886FC fan-out over F0 list; scheduling differs (W9 vendor) |
 | `rel/rel_246734.cpp` | `fn_1_246734` | 164 | 91.5 | Drag factory: fn_1_2526B8 name test, 0xF8 alloc, fn_1_23FCA0(alloc,arg2) init, vtable 34C84 stamp, fn_1_2419F0 register, zero +0xF4; scheduling differs (W9 vendor) |
+| `rel/rel_2469e8.cpp` | `fn_1_2469E8` | 124 | 94.8 | ctor: vtable stamps (3CF0 then 34D10), zero +8/+0xC/+0x10, one fn_1_23A1C8 append of fn_1_25014C result; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

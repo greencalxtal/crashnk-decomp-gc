@@ -18519,7 +18519,7 @@ rel/twins/t_246920.cpp:
 rel/twins/t_246950.cpp:
 	.text       start:0x00246950 end:0x002469E8
 
-auto/tu_2469e8.cpp:
+rel/rel_2469e8.cpp:
 	.text       start:0x002469E8 end:0x00246A64
 
 rel/equiv_246a64.cpp:
