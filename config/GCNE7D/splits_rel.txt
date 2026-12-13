@@ -11869,7 +11869,7 @@ rel/twins/t_1951f0.cpp:
 rel/twins/t_195270.cpp:
 	.text       start:0x00195270 end:0x00195298
 
-auto/tu_195298.cpp:
+rel/rel_195298.cpp:
 	.text       start:0x00195298 end:0x001953E4
 
 rel/twins/t_1953e4.cpp:
