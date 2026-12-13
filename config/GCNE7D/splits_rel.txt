@@ -15650,7 +15650,7 @@ rel/equiv_209350.cpp:
 	.text       start:0x00209350 end:0x002093B4
 	.ctors      start:0x00000668 end:0x0000066C
 
-auto/tu_2093b4.cpp:
+rel/rel_2093b4.cpp:
 	.text       start:0x002093B4 end:0x002093F0
 
 rel/twins/t_2093f0.cpp:
