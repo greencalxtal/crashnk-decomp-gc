@@ -126,9 +126,11 @@ static inline char* resolveChain(char* obj34, void* lblOff) {
     return *(char**)(node + 0x14);
 }
 
+extern "C" {
 void fn_1_2253FC(void* arg0);
 u8 fn_1_225398(void* arg0);
 void fn_1_2250EC(void* arg0, u32 arg1, s32 arg2);
+}
 
 extern "C" void fn_1_224930(void* arg0_, void* arg1_) {
     char* arg0 = (char*)arg0_;

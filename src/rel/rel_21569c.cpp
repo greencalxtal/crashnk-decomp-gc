@@ -102,8 +102,10 @@ extern "C" void fn_1_215B1C(void) {
     }
 }
 
+extern "C" {
 void fn_1_215C64(void* arg0, void* dst, u32 len);
 void fn_1_215D84(void* arg0, u32 sector);
+}
 
 extern "C" u32 fn_1_215B74(void* arg0_, void* dst_, u32 len, u8 wrap) {
     char* arg0 = (char*)arg0_;

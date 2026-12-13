@@ -44,7 +44,7 @@ void fn_1_21A398(void);
 void fn_1_21B3B8(f32* out, f32* a, f32* b);
 }
 
-void fn_1_21BB64(void* arg0, void* arg1, void* arg2, void* arg3);
+extern "C" void fn_1_21BB64(void* arg0, void* arg1, void* arg2, void* arg3);
 
 struct RefObj {
     void* vt;   // +0x00
