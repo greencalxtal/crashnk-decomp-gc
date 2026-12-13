@@ -12056,7 +12056,7 @@ rel/gui_aspect_198ba0.cpp:
 rel/gui_aspect_198c6c.cpp:
 	.text       start:0x00198C6C end:0x00198CAC
 
-auto/tu_198cac.cpp:
+rel/rel_198cac.cpp:
 	.text       start:0x00198CAC end:0x00198E6C
 
 rel/gui_aspect_198e6c.cpp:
