@@ -17779,7 +17779,7 @@ rel/twins/t_2390f0.cpp:
 rel/twins/t_2390f8.cpp:
 	.text       start:0x002390F8 end:0x002390FC
 
-auto/tu_2390fc.cpp:
+rel/rel_2390fc.cpp:
 	.text       start:0x002390FC end:0x00239310
 
 rel/twins/t_239310.cpp:

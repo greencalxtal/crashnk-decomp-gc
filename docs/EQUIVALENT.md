@@ -3130,6 +3130,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_238dfc.cpp` | `fn_1_238EC8` | 136 | 98.2 | creator: alloc 0x44/3, fn_1_238F50(made,...), fn_1_2374E8(arg0,res,1); scheduling differs (W9 vendor) |
 | `rel/rel_238dfc.cpp` | `fn_1_238F50` | 304 | 80.4 | init: fn_1_238584(self), sentinel fields, owned byte-copy buffer (fn_1_236F64 old buf/count args), +0xC alias; scheduling differs (W9 vendor) |
 | `rel/rel_238dfc.cpp` | `fn_1_239080` | 112 | 58.8 | fn_1_2391C8(arg0+0x2C,*(arg0+0x30)-1,&local,arg0) + conditional free, returns arg2; scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2390FC` | 204 | 74.2 | teardown: vtable stamps 341B0->340F8->3CF0, buffer pair frees fn_1_236F64(buf,count&0x7FFFFFFF,4), fn_1_236F64(arg0,*(arg0+4),3) if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2391C8` | 236 | 41.9 | gap-buffer insert: grow fn_1_236A84(arg0,need*2,1), backward byte copies (compiler pre-decrements pointers vs retail post-decrement); scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2392B4` | 92 | 100.0 | format wrapper fn_1_2396A0(&va,arg3,0xC) + vsnprintf; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
