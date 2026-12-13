@@ -12637,7 +12637,7 @@ rel/rel_1a1d54.cpp:
 rel/rel_1a23ac.cpp:
 	.text       start:0x001A23AC end:0x001A23D0
 
-auto/tu_1a23d0.cpp:
+rel/rel_1a23d0.cpp:
 	.text       start:0x001A23D0 end:0x001A29F0
 
 rel/rel_1a29f0.cpp:
