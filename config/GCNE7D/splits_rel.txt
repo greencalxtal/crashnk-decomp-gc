@@ -13524,7 +13524,7 @@ auto/tu_1c8a20.cpp:
 rel/rel_1c912c.cpp:
 	.text       start:0x001C912C end:0x001C93F0
 
-auto/tu_1c93f0.cpp:
+rel/rel_1c93f0.cpp:
 	.text       start:0x001C93F0 end:0x001C9600
 
 rel/twins/t_1c9600.cpp:
