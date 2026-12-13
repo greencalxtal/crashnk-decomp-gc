@@ -9,19 +9,19 @@
 
 name: Build
 
-# Cost control (private repo, GitHub Free: $12/month included compute,
-# i.e. 2,000 min on the 2-core Linux runner at $0.006/min). The local
-# `ninja` gate before every merge (PLAN.md) is the per-branch check, so
-# CI only re-verifies main and publishes the progress report:
-# - push to main only (not every worker branch, not pull_request, which
-#   would also double the run for the merge commit itself),
+# This repository is public, so standard GitHub-hosted runners are free
+# and unmetered (only larger runners bill). The private
+# crashnk-decomp-orig repo and its GH_PAT secret are unaffected: nothing
+# game-derived lives here. Coverage:
+# - every branch push builds (a branch push also covers its same-repo
+#   PRs; fork PRs get no automatic run because they cannot receive the
+#   GH_PAT secret needed to fetch the orig files),
 # - docs-only pushes skip the build (no code changed),
-# - a newer push to main cancels the run it supersedes,
-# - hard timeout so a hung run cannot eat the monthly budget.
-# Run workflow_dispatch manually to build any other ref on demand.
+# - a newer push to the same ref cancels the run it supersedes,
+# - hard timeout so a hung run cannot hang forever.
+# The caches below are for latency now, not cost.
 on:
   push:
-    branches: [main]
     paths-ignore:
       - '**.md'
       - 'docs/**'
