@@ -1963,6 +1963,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 
 | `rel/rel_1e2980.cpp` | `fn_1_1E2980` | 288 | 94.0 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
 
+| `rel/rel_1e34a4.cpp` | `fn_1_1E34A4` | 308 | 94.4 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
