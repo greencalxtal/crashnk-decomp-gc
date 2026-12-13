@@ -40,7 +40,9 @@ extern "C" int fn_1_1AEF4C(Eq1A09B0Self* self, Eq1A09B0Item* item) {
     int i = 0;
     int off = 0;
     while (i < self->f10) {
-        if (self->f8->test(self, item, (u8*)self->f4 + off)) {
+        int (*test)(Eq1A09B0Self*, Eq1A09B0Item*, u8*) =
+            (int (*)(Eq1A09B0Self*, Eq1A09B0Item*, u8*))((void**)self->f8)[2];
+        if (test(self, item, (u8*)self->f4 + off)) {
             found = 0;
             break;
         }
