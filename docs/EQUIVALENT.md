@@ -3204,6 +3204,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2390fc.cpp` | `fn_1_2390FC` | 204 | 74.2 | teardown: vtable stamps 341B0->340F8->3CF0, buffer pair frees fn_1_236F64(buf,count&0x7FFFFFFF,4), fn_1_236F64(arg0,*(arg0+4),3) if s16>0; scheduling differs (W9 vendor) |
 | `rel/rel_2390fc.cpp` | `fn_1_2391C8` | 236 | 41.9 | gap-buffer insert: grow fn_1_236A84(arg0,need*2,1), backward byte copies (compiler pre-decrements pointers vs retail post-decrement); scheduling differs (W9 vendor) |
 | `rel/rel_2390fc.cpp` | `fn_1_2392B4` | 92 | 100.0 | format wrapper fn_1_2396A0(&va,arg3,0xC) + vsnprintf; scheduling differs (W9 vendor) |
+| `rel/rel_250688.cpp` | `fn_1_250688` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +8; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
