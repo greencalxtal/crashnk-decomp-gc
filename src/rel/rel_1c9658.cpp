@@ -67,7 +67,7 @@ static inline u32 search9658(void* p, void* arg0) {
     return 0;
 }
 
-extern "C" void fn_1_1C9658(void* arg0) {
+extern "C" u32 fn_1_1C9658(void* arg0) {
     u32 result = 0;
     s32 outer;
 
@@ -81,6 +81,7 @@ extern "C" void fn_1_1C9658(void* arg0) {
             break;
         }
     }
+    return result;
 }
 
 extern "C" s32 fn_1_1C97A8(s32 unused, u32* a, u32* b) {
