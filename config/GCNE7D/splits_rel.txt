@@ -16709,7 +16709,7 @@ rel/rel_21e2a8.cpp:
 rel/twins/t_21e3f4.cpp:
 	.text       start:0x0021E3F4 end:0x0021E448
 
-auto/tu_21e448.cpp:
+rel/rel_21e448.cpp:
 	.text       start:0x0021E448 end:0x0021E4D8
 
 rel/twins/t_21e4d8.cpp:
