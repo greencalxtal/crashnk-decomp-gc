@@ -197,6 +197,7 @@ extern "C" void fn_80064CCC(ObjA* self) {
     }
 }
 
+#pragma dont_inline on
 extern "C" void fn_80064DD4(ObjA* self) {
     if (self->flag18 == 1)
         fn_80064CCC(self);
@@ -211,6 +212,7 @@ extern "C" void fn_80064DD4(ObjA* self) {
     fn_80058A5C(self);
 }
 
+#pragma dont_inline off
 extern "C" igObject* fn_800653F0(ObjB* self, ObjB* inst);
 
 extern "C" igObject* fn_80064E74(ObjB* self, void* arg1) {
