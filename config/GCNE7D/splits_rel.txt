@@ -15445,7 +15445,7 @@ rel/equiv_201874.cpp:
 rel/twins/t_2018d8.cpp:
 	.text       start:0x002018D8 end:0x002018F8
 
-auto/tu_2018f8.cpp:
+rel/rel_2018f8.cpp:
 	.text       start:0x002018F8 end:0x002019D4
 
 rel/twins/t_2019d4.cpp:
