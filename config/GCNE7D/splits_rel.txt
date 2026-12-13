@@ -12122,7 +12122,7 @@ rel/twins/t_199d3c.cpp:
 rel/twins/t_199dd4.cpp:
 	.text       start:0x00199DD4 end:0x00199DFC
 
-auto/tu_199dfc.cpp:
+rel/rel_199dfc.cpp:
 	.text       start:0x00199DFC end:0x00199F48
 
 rel/twins/t_199f48.cpp:
