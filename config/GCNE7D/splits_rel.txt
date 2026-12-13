@@ -14663,7 +14663,7 @@ auto/tu_1ebfb8.cpp:
 rel/twins/t_1ec21c.cpp:
 	.text       start:0x001EC21C end:0x001EC244
 
-auto/tu_1ec244.cpp:
+rel/rel_1ec244.cpp:
 	.text       start:0x001EC244 end:0x001EC390
 
 rel/twins/t_1ec390.cpp:
