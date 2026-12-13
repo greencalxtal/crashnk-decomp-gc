@@ -22,7 +22,7 @@ extern float lbl_1_rodata_17B50;
 extern float lbl_1_rodata_17B54;
 extern void* lbl_1_bss_43CDC;
 extern s32 lbl_1_bss_65938;
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 extern char lbl_1_data_34760[];
 extern char lbl_1_data_3478C[];
 
@@ -96,7 +96,7 @@ extern "C" void fn_1_23EAFC() {
 
 extern "C" s32 fn_1_23EB9C(void* arg0_, s32 arg1) {
     char* arg0 = (char*)arg0_;
-    if (*lbl_1_bss_65944 != 0) {
+    if (lbl_1_bss_65944 != 0) {
         ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0xC / 4](arg0_);
     }
     fn_1_13A2DC(arg0 + 8, 0x80, lbl_1_data_34760, (void*)arg1);
@@ -119,7 +119,7 @@ extern "C" s32 fn_1_23EB9C(void* arg0_, s32 arg1) {
     *(s32*)(bufB + 0x18) = pool;
     lbl_1_bss_65938 = pool;
     void* single = fn_801E05B8(bufB);
-    *lbl_1_bss_65944 = single;
+    lbl_1_bss_65944 = single;
     ((void (**)(void*, void*))*(void**)single)[0x18 / 4](single, arg0 + 8);
     void* srcObj = *(void**)((char*)lbl_1_bss_43CDC + 0x2E8);
     f32 var_f1;
@@ -128,14 +128,14 @@ extern "C" s32 fn_1_23EB9C(void* arg0_, s32 arg1) {
     } else {
         var_f1 = lbl_1_rodata_17B4C;
     }
-    void* singleObj = *(void**)*lbl_1_bss_65944;
+    void* singleObj = *(void**)lbl_1_bss_65944;
     if (var_f1 < lbl_1_rodata_17B50) {
-        ((void (**)(void*, s32, void*))*(void**)singleObj)[0x2C / 4](
-            *lbl_1_bss_65944, -0x3C0, singleObj);
+        ((void (**)(void*, s32, void*))singleObj)[0x2C / 4](
+            lbl_1_bss_65944, -0x3C0, singleObj);
     } else {
         f32 scaled = lbl_1_rodata_17B54 * (f32)fn_80082228();
-        ((void (**)(void*, s32, void*))*(void**)singleObj)[0x2C / 4](
-            *lbl_1_bss_65944, (s32)scaled, singleObj);
+        ((void (**)(void*, s32, void*))singleObj)[0x2C / 4](
+            lbl_1_bss_65944, (s32)scaled, singleObj);
     }
     fn_1_23EE14(arg0_);
     ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0xC / 4](arg0_);
@@ -145,10 +145,10 @@ extern "C" s32 fn_1_23EB9C(void* arg0_, s32 arg1) {
 extern "C" s32 fn_1_23ED74(void* arg0_) {
     char* arg0 = (char*)arg0_;
     ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0x40 / 4](arg0_);
-    void* obj = *(void**)*lbl_1_bss_65944;
-    ((void (**)(void*, void*))*(void**)obj)[0x14 / 4](
-        *lbl_1_bss_65944, obj);
-    *lbl_1_bss_65944 = 0;
+    void* obj = *(void**)lbl_1_bss_65944;
+    ((void (**)(void*, void*))obj)[0x14 / 4](
+        lbl_1_bss_65944, obj);
+    lbl_1_bss_65944 = 0;
     fn_1_23E3E0(0, lbl_1_bss_65938, (void*)&lbl_1_bss_65944);
     lbl_1_bss_65938 = 0;
     return 1;
