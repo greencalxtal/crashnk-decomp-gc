@@ -42,6 +42,7 @@ struct ObjC {
 struct SelfA4 {
     u8 pad00[0xC];
     ObjC* fC;         // +0x0C
+    void* pad10;      // +0x10
     Rt* arr14[4];     // +0x14
     u8 pad24[0x224 - 0x24];
     Rt* arr224[4];    // +0x224
