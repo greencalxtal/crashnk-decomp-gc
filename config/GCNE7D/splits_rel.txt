@@ -11611,7 +11611,7 @@ rel/equiv_190e2c.cpp:
 rel/twins/t_190f48.cpp:
 	.text       start:0x00190F48 end:0x00190F70
 
-auto/tu_190f70.cpp:
+rel/rel_190f70.cpp:
 	.text       start:0x00190F70 end:0x001910BC
 
 rel/twins/t_1910bc.cpp:
