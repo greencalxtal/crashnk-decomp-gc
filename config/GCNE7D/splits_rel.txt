@@ -12862,7 +12862,7 @@ rel/rel_1aee34.cpp:
 rel/equiv_1aef4c.cpp:
 	.text       start:0x001AEF4C end:0x001AF068
 
-auto/tu_1af068.cpp:
+rel/rel_1af068.cpp:
 	.text       start:0x001AF068 end:0x001AF19C
 
 rel/twins/t_1af19c.cpp:
