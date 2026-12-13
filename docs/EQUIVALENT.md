@@ -3044,6 +3044,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2417e0.cpp` | `fn_1_2419B0` | 64 | 93.1 | slot 0x8 on *lbl_1_bss_6647C when present; scheduling differs (W9 vendor) |
 | `rel/rel_241a70.cpp` | `fn_1_241A70` | 228 | 97.0 | destructor: vtable stamps 349B0/33EC4/33E84/3CF0, fn_1_236D24(+0x14), fn_1_2528AC(+0xE0,-1), fn_1_2A6B1C, fn_1_2321F8, fn_1_236F64 free; scheduling differs (W9 vendor) |
 | `rel/rel_241be4.cpp` | `fn_1_241BE4` | 120 | 67.4 | .ctors initializer: float-limit globals (__float_epsilon/max/min) at lbl_1_bss_66468+0/+4/+8, zero +0x24/+0x28/+0x2C, __register_global_object(base+0x24, fn_1_241C5C, base+0x18, &epsilon, base, max, epsilon); scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241DB4` | 288 | 75.0 | collision-group parse loop: fn_1_2559BC/fn_1_2526B8 gate, GROUP blocks via fn_1_255CC0, fn_1_27B294 link, END_ENABLED_COLLISION_GROUPS check; scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241F74` | 120 | 99.9 | stamp 349DC, fn_1_242594(+0xF4,...), fn_1_2419F0, +0xF0=arg1, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241FEC` | 1136 | 86.6 | recursive teardown: leaf fn_1_241FEC/242590/242534/24252C/242508, mid 242484/242464, root 242460/241D50/24245C/fn_1_236D24 mirrored for +0/+4 subtrees; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
