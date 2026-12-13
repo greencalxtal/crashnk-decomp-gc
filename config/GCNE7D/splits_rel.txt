@@ -13273,7 +13273,7 @@ auto/tu_1ba1bc.cpp:
 rel/twins/t_1bb014.cpp:
 	.text       start:0x001BB014 end:0x001BB04C
 
-auto/tu_1bb04c.cpp:
+rel/rel_1bb04c.cpp:
 	.text       start:0x001BB04C end:0x001BB1E8
 
 rel/twins/t_1bb1e8.cpp:
