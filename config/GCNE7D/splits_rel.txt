@@ -15381,7 +15381,7 @@ auto/tu_20008c.cpp:
 rel/twins/t_2002ac.cpp:
 	.text       start:0x002002AC end:0x002002D4
 
-auto/tu_2002d4.cpp:
+rel/rel_2002d4.cpp:
 	.text       start:0x002002D4 end:0x00200430
 
 rel/twins/t_200430.cpp:
