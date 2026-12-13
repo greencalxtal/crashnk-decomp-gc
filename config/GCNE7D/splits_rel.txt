@@ -17900,7 +17900,7 @@ auto/tu_23bb18.cpp:
 rel/twins/t_23c304.cpp:
 	.text       start:0x0023C304 end:0x0023C364
 
-auto/tu_23c364.cpp:
+rel/rel_23c364.cpp:
 	.text       start:0x0023C364 end:0x0023C424
 
 rel/rel_23c424.cpp:
