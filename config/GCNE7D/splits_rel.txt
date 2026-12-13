@@ -18903,7 +18903,7 @@ rel/twins/t_24cc0c.cpp:
 rel/twins/t_24cc1c.cpp:
 	.text       start:0x0024CC1C end:0x0024CC24
 
-auto/tu_24cc24.cpp:
+rel/rel_24cc24.cpp:
 	.text       start:0x0024CC24 end:0x0024D1C0
 
 rel/twins/t_24d1c0.cpp:
