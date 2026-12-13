@@ -10777,7 +10777,7 @@ rel/rel_180230.cpp:
 rel/twins/t_180384.cpp:
 	.text       start:0x00180384 end:0x001803E8
 
-auto/tu_1803e8.cpp:
+rel/rel_1803e8.cpp:
 	.text       start:0x001803E8 end:0x00180818
 
 rel/twins/t_180818.cpp:
