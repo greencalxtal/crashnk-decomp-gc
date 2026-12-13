@@ -112,6 +112,8 @@ struct Vt136 {
 
 struct IgResult {
     u32 value;
+    IgResult() {}
+    IgResult(const IgResult& other) : value(other.value) {}
 };
 
 struct Event53 {
