@@ -12482,7 +12482,7 @@ auto/tu_19f548.cpp:
 rel/twins/t_19f658.cpp:
 	.text       start:0x0019F658 end:0x0019F680
 
-auto/tu_19f680.cpp:
+rel/rel_19f680.cpp:
 	.text       start:0x0019F680 end:0x0019F7C4
 
 rel/twins/t_19f7c4.cpp:
