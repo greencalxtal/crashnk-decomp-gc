@@ -10816,7 +10816,7 @@ rel/rel_181344.cpp:
 rel/twins/t_181498.cpp:
 	.text       start:0x00181498 end:0x001814EC
 
-auto/tu_1814ec.cpp:
+rel/rel_1814ec.cpp:
 	.text       start:0x001814EC end:0x001818F8
 
 rel/twins/t_1818f8.cpp:
