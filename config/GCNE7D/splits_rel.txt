@@ -13289,7 +13289,7 @@ rel/twins/t_1bb494.cpp:
 	.ctors      start:0x000005DC end:0x000005E0
 	.bss        start:0x0004E000 end:0x0004E1CC
 
-auto/tu_1bb4c4.cpp:
+rel/rel_1bb4c4.cpp:
 	.text       start:0x001BB4C4 end:0x001BBBE8
 
 rel/rel_1bbbe8.cpp:
