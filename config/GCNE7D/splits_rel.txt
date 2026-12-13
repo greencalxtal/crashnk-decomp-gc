@@ -11806,7 +11806,7 @@ rel/twins/t_193e7c.cpp:
 rel/twins/t_193f38.cpp:
 	.text       start:0x00193F38 end:0x00193F60
 
-auto/tu_193f60.cpp:
+rel/rel_193f60.cpp:
 	.text       start:0x00193F60 end:0x001940B4
 
 rel/twins/t_1940b4.cpp:
