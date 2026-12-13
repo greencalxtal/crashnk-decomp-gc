@@ -12016,7 +12016,7 @@ rel/rel_196fb0.cpp:
 rel/twins/t_1976e8.cpp:
 	.text       start:0x001976E8 end:0x00197758
 
-auto/tu_197758.cpp:
+rel/rel_197758.cpp:
 	.text       start:0x00197758 end:0x0019851C
 
 rel/twins/t_19851c.cpp:
