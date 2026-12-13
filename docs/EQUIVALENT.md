@@ -3023,6 +3023,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23ea40.cpp` | `fn_1_23EAFC` | 160 | 97.1 | SFD init twin of fn_1_23E70C (callbacks, 59.94f rate struct via lbl_1_rodata_17B48); scheduling differs (W9 vendor) |
 | `rel/rel_23ea40.cpp` | `fn_1_23EB9C` | 472 | 83.7 | singleton open: slot 0xC/0x2C pumps on *(arg0+4), work calc (arg0+0x90/+0x94), fn_801E05B8, slot 0x18 seed, rate gate slot 0x2C (-0x3C0 or 200*fn_80082228); scheduling differs (W9 vendor) |
 | `rel/rel_23ea40.cpp` | `fn_1_23ED74` | 124 | 73.2 | teardown: slot 0x40 pump, slot 0x14 singleton, clear, fn_1_23E3E0(0,65938,&65944), zero 65938; scheduling differs (W9 vendor) |
+| `rel/rel_23ee14.cpp` | `fn_1_23EE14` | 824 | 64.0 | frame pump: fn_1_10598(&sp8,*4604,&8022C544), slot 0x8C gated by fn_8005A5AC, fn_80056688 framebuffers, 0x80 halfword fill, crop math, VI/mwPly loop with +0x18B0 callback; scheduling differs (W9 vendor) |
+| `rel/rel_23ee14.cpp` | `fn_1_23F14C` | 108 | 88.0 | audio channel when singleton present or slot 0x20 state==2: mwPlySetAudioCh(*singleton, *(arg0+0x18B8)+1); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
