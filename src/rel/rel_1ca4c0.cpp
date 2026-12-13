@@ -92,7 +92,7 @@ void fn_1_1CB2FC(void* a);
 void fn_1_1CCC3C(void* a);
 void fn_1_1CB4F0(void* a, s32 b);
 void fn_1_1CCC54(void* a, s32 b);
-void fn_1_1CC2B4(void* a);
+void fn_1_1CC2B4(void* a, void* b);
 void fn_1_1A6C80(void* a, s32 b, s32 c, u8 d);
 void fn_1_1A2D64(void);
 void* fn_1_1A2CC4(void* a);
@@ -273,6 +273,6 @@ extern "C" void fn_1_1CA9EC(Self* self) {
 extern "C" void fn_1_1CAB38(Self* self, void* arg1) {
     if (arg1 != 0 && *(u32*)((char*)arg1 + 0x30) == 0 &&
         *(s32*)((char*)lbl_1_bss_28B0 + 0x60) == 7) {
-        fn_1_1CC2B4(self->f38);
+        fn_1_1CC2B4(self->f38, arg1);
     }
 }
