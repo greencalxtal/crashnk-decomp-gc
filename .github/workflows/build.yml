@@ -9,14 +9,32 @@
 
 name: Build
 
+# Cost control (private repo, GitHub Free: $12/month included compute,
+# i.e. 2,000 min on the 2-core Linux runner at $0.006/min). The local
+# `ninja` gate before every merge (PLAN.md) is the per-branch check, so
+# CI only re-verifies main and publishes the progress report:
+# - push to main only (not every worker branch, not pull_request, which
+#   would also double the run for the merge commit itself),
+# - docs-only pushes skip the build (no code changed),
+# - a newer push to main cancels the run it supersedes,
+# - hard timeout so a hung run cannot eat the monthly budget.
+# Run workflow_dispatch manually to build any other ref on demand.
 on:
   push:
-  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -45,18 +63,32 @@ jobs:
           mkdir -p orig
           cp -a orig_repo/orig/GCNE7D orig/
 
-      - name: Install toolchain
-        run: scripts/fetch_tools.sh
+      # Restore caches BEFORE fetching anything: scripts/fetch_tools.sh
+      # skips whatever is already present, so a tools hit saves the
+      # download of dtk/wibo/binutils/compilers on every run. The tools
+      # cache is keyed by the fetch script itself (the pins live there);
+      # the build cache is per-commit with a prefix fallback to the
+      # previous run's objects.
+      - name: Cache toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/tools
+            build/compilers
+          key: ${{ runner.os }}-tools-${{ hashFiles('scripts/fetch_tools.sh') }}
 
       - name: Cache build
         uses: actions/cache@v4
         with:
           path: |
-            build
+            build/${{ matrix.version }}
             .ninja_deps
             .ninja_log
           key: ${{ runner.os }}-${{ matrix.version }}-${{ github.sha }}
           restore-keys: ${{ runner.os }}-${{ matrix.version }}-
+
+      - name: Install toolchain
+        run: scripts/fetch_tools.sh
 
       - name: Build
         run: |
@@ -68,3 +100,4 @@ jobs:
         with:
           name: ${{ matrix.version }}_report
           path: build/${{ matrix.version }}/report.json
+          retention-days: 30
