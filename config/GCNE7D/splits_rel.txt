@@ -10719,7 +10719,7 @@ rel/twins/t_17f2ec.cpp:
 rel/twins/t_17f384.cpp:
 	.text       start:0x0017F384 end:0x0017F3AC
 
-auto/tu_17f3ac.cpp:
+rel/rel_17f3ac.cpp:
 	.text       start:0x0017F3AC end:0x0017F4F8
 
 rel/twins/t_17f4f8.cpp:
