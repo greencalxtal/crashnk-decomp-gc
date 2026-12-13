@@ -3304,6 +3304,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_260a00.cpp` | `fn_1_260FB0` | 252 | 57.6 | unlink: arg3 in r6 ==1 erases arg0 from body1/body2 pair lists via fn_1_97CE0(list,elem), slot-3 call, fn_1_2A6B1C(arg0,1), nulls +0x1C/+0x20; scheduling differs (W10 vendor) |
 | `rel/rel_2610dc.cpp` | `fn_1_2610DC` | 236 | 65.5 | ctor: fn_1_239B08, stamp lbl_1_data_35F0C, reciprocal floats +0x1C/+0x20, ceil differences +0x24..30, byte +0x34=1; scheduling differs (W10 vendor) |
 | `rel/rel_2610dc.cpp` | `fn_1_2612A8` | 476 | 78.4 | expands arg0 bounds from arg2 when corner sums exceed +0x1C/+0x20, tests entries via fn_1_2929A4 + slot+0x1C; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264928` | 120 | 95.4 | slot+0x14 lookup/insert via fn_1_26675C/fn_1_26668C, hit count +0x48; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_2649A0` | 224 | 84.8 | slot+0x14 acquire (alloc 4/0x15 via fn_1_283378) + release with erase when counters zero; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264A80` | 328 | 86.2 | slot+0x14/+0x18/+0x1C combined acquire/release over arg0+0x1C tree; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264BF0` | 120 | 95.4 | slot+0x18 lookup/insert (alloc 8/0x15 via fn_1_2671AC); scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264C68` | 224 | 84.8 | slot+0x18 acquire/release with erase when counters zero; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264D48` | 352 | 86.3 | slot+0x1C acquire/release (slot+0x8 destroy) with erase; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264ED0` | 120 | 95.4 | slot+0x1C lookup/insert; scheduling differs (W10 vendor) |
+| `rel/rel_264928.cpp` | `fn_1_264F48` | 244 | 85.9 | slot+0x1C acquire/destroy wrapper over the tree; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

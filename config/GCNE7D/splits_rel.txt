@@ -19756,7 +19756,7 @@ rel/rel_264850.cpp:
 rel/rel_2648c4.cpp:
 	.text       start:0x002648C4 end:0x00264928
 
-auto/tu_264928.cpp:
+rel/rel_264928.cpp:
 	.text       start:0x00264928 end:0x0026503C
 
 rel/twins/t_26503c.cpp:
