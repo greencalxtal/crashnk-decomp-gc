@@ -2049,6 +2049,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 
 | `rel/rel_1f06d8.cpp` | `fn_1_1F06D8` | 468 | 79.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
 
+| `rel/rel_1f295c.cpp` | `fn_1_1F295C` | 240 | 91.5 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
