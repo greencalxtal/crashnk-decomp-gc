@@ -16120,7 +16120,7 @@ rel/rel_211490.cpp:
 rel/twins/t_2115dc.cpp:
 	.text       start:0x002115DC end:0x00211630
 
-auto/tu_211630.cpp:
+rel/rel_211630.cpp:
 	.text       start:0x00211630 end:0x0021187C
 
 rel/twins/t_21187c.cpp:
