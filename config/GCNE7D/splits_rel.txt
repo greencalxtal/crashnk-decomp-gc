@@ -15460,7 +15460,7 @@ rel/rel_201a5c.cpp:
 rel/twins/t_201bb0.cpp:
 	.text       start:0x00201BB0 end:0x00201C14
 
-auto/tu_201c14.cpp:
+rel/rel_201c14.cpp:
 	.text       start:0x00201C14 end:0x00201E3C
 
 rel/twins/t_201e3c.cpp:
