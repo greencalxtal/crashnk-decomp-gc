@@ -11746,7 +11746,7 @@ rel/rel_192efc.cpp:
 rel/twins/t_193050.cpp:
 	.text       start:0x00193050 end:0x001930A4
 
-auto/tu_1930a4.cpp:
+rel/rel_1930a4.cpp:
 	.text       start:0x001930A4 end:0x00193170
 
 rel/twins/t_193170.cpp:
