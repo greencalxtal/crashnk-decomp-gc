@@ -18883,7 +18883,7 @@ rel/twins/t_24c998.cpp:
 rel/twins/t_24c9c8.cpp:
 	.text       start:0x0024C9C8 end:0x0024CA60
 
-auto/tu_24ca60.cpp:
+rel/rel_24ca60.cpp:
 	.text       start:0x0024CA60 end:0x0024CB2C
 
 rel/equiv_24cb2c.cpp:
