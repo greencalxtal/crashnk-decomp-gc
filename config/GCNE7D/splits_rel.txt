@@ -15423,7 +15423,7 @@ rel/rel_201024.cpp:
 rel/twins/t_2011b0.cpp:
 	.text       start:0x002011B0 end:0x00201218
 
-auto/tu_201218.cpp:
+rel/rel_201218.cpp:
 	.text       start:0x00201218 end:0x002017F4
 
 rel/twins/t_2017f4.cpp:
