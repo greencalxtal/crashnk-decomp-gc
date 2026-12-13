@@ -86,7 +86,7 @@ struct Inner {
 struct SubEntry {
     u8 pad0[0x10];
     void* f10;  // 0x10
-    u8 pad14[0x56];
+    u8 pad14[0x5A];
     u8 b6E;     // 0x6E
     u8 pad6F[0x1C];
     u8 b8C;     // 0x8C (unused here)
@@ -132,10 +132,8 @@ extern "C" s32 fn_1_1BF924(void* arg0, void** arg1) {
     for (s32 i = 0; i < fn_801433C0(*arg1); i++) {
         void* entry = fn_801433D0(*arg1, i);
         if (fn_8005A5AC(entry, (s32)(u32)lbl_1_bss_4AA70) != 0) {
-            Inner* inner = (Inner*)((char*)entry + 0x10);
             void* sub = *(void**)((char*)entry + 0x10);
-            (void)inner;
-            InnerList* list = (InnerList*)((char*)sub + 0x30);
+            InnerList* list = *(InnerList**)((char*)sub + 0x30);
             for (s32 j = 0; j < list->count; j++) {
                 SubEntry* se = (SubEntry*)list->array[j];
                 if ((fn_8005A5AC(se, lbl_1_bss_4AACC) != 0) && (se->b6E != 0)) {
