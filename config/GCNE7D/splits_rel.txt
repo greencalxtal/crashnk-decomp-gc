@@ -17973,7 +17973,7 @@ rel/rel_23d3ac.cpp:
 rel/twins/t_23d3e0.cpp:
 	.text       start:0x0023D3E0 end:0x0023D3F0
 
-auto/tu_23d3f0.cpp:
+rel/rel_23d3f0.cpp:
 	.text       start:0x0023D3F0 end:0x0023D478
 
 rel/twins/t_23d478.cpp:
