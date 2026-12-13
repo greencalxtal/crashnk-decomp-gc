@@ -11740,7 +11740,7 @@ rel/twins/t_192e18.cpp:
 rel/twins/t_192ed4.cpp:
 	.text       start:0x00192ED4 end:0x00192EFC
 
-auto/tu_192efc.cpp:
+rel/rel_192efc.cpp:
 	.text       start:0x00192EFC end:0x00193050
 
 rel/twins/t_193050.cpp:
