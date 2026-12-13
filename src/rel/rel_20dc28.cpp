@@ -1,9 +1,6 @@
 // REL unit .text 0x20DC28 (fn_1_20DC28): instantiate via igObject pool allocation.
 // Generated from the retail ctor/dtor store and release sequence (manual Obj shape
 // as in rel_1dac78.cpp); body verified call-by-call against the retail asm.
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same allocation, stores,
-// releases and calls; GC/2.7 lays the nested destructor checks out
-// differently from retail's class-destructor chain.
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
