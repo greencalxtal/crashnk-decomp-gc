@@ -3282,6 +3282,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_254bec.cpp` | `fn_1_254E84` | 1420 | 97.0 | world parse: slot+0x8 sweeps, BEGIN_WORLD/VERSION/WORLD_SCALE, token loop creating subspace/geometry/marker entries; scheduling differs (W10 vendor) |
 | `rel/rel_254bec.cpp` | `fn_1_255410` | 696 | 96.1 | world destructor: slot+0x8 sweeps, singleton teardown calls, buffer frees under addic tests, fn_1_241A70; scheduling differs (W10 vendor) |
 | `rel/rel_254bec.cpp` | `fn_1_2556C8` | 176 | 88.1 | ctor: fn_1_241B54, stamp 35484, zeroed arrays, fn_1_2419F0, 19B00 float at +0x130, counter 35480++; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256A04` | 120 | 85.1 | pending-indent emit ("  " per level from 19BD8) then clear byte +0x74; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256A7C` | 104 | 95.8 | text newline (19BDC) in mode 0, depth += arg1, pending-indent set; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256AE4` | 228 | 80.6 | bool write: TRUE /FALSE text (19BE0/19BE8) or fn_1_237F08 byte; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256BC8` | 248 | 82.4 | float write: fn_1_238074 text or byte-swapped fn_1_2381C4 binary; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256CC0` | 232 | 83.0 | int write: fn_1_238008 text or byte-swapped binary; scheduling differs (W10 vendor) |
+| `rel/rel_256a04.cpp` | `fn_1_256DA8` | 240 | 87.1 | string write: fn_1_252590 sanitized dup + free in text mode, raw + terminator byte binary; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

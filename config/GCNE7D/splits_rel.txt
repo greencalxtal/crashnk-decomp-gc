@@ -19298,7 +19298,7 @@ rel/twins/t_2569d4.cpp:
 	.ctors      start:0x00000798 end:0x0000079C
 	.bss        start:0x00066900 end:0x0006690C align:4
 
-auto/tu_256a04.cpp:
+rel/rel_256a04.cpp:
 	.text       start:0x00256A04 end:0x00256E98
 
 rel/twins/t_256e98.cpp:
