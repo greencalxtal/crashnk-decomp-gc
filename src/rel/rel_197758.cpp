@@ -74,7 +74,8 @@ struct IntList {
 
 struct Walker {
     u8 pad0[0x30];
-    s32 f30;     // 0x30
+    u8 f30;      // 0x30
+    u8 pad31[3];
     s32 mode;    // 0x34
     u8 flag;     // 0x38
     u8 pad39[3];
