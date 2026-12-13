@@ -12098,7 +12098,7 @@ rel/rel_199648.cpp:
 rel/twins/t_19978c.cpp:
 	.text       start:0x0019978C end:0x00199830
 
-auto/tu_199830.cpp:
+rel/rel_199830.cpp:
 	.text       start:0x00199830 end:0x00199A50
 
 rel/twins/t_199a50.cpp:
