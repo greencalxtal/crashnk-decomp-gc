@@ -3251,6 +3251,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2557a8.cpp` | `fn_1_255B18` | 276 | 52.4 | angle+vec3 read, cos/sin(0.5*angle) scaling with ambient stack float at +0x1C; register allocation differs (W10 vendor) |
 | `rel/rel_2650a0.cpp` | `fn_1_2650A0` | 416 | 80.0 | container insert: fn_1_26675C lookup, 0x60 element create via fn_1_284C00, fn_1_26668C append, fn_1_231E50 register; scheduling differs (W10 vendor) |
 | `rel/rel_266220.cpp` | `fn_1_266220` | 400 | 90.4 | destructor: cursor walk fn_1_23A7E4, slot+0x8, fn_1_266E50/fn_1_266D50(owner,node) tree destroys under addic tests, vtable chain; scheduling differs (W10 vendor) |
+| `rel/rel_266414.cpp` | `fn_1_266414` | 96 | 98.3 | span max: max(0x1C, (joint+0x24+count10*6)-arg0, (joint+0x18+countC(u16)*0x10)-arg0); scheduling differs (W10 vendor) |
+| `rel/rel_266414.cpp` | `fn_1_2664A4` | 156 | 91.4 | unrolled vertex fetch: three u16 indices (lhz) into 16-byte records, four floats each; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
