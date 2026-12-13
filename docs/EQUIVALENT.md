@@ -1953,6 +1953,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 64.5 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD610` | 1032 | 76.0 | conditional factory assembly: same mask/value gates (full-word compares per asm), factory calls and releases; scheduling differs (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DDA18` | 476 | 40.7 | object-graph wiring: same DD610/DD470 calls, counted assignments and fn_80112E94 links; GC/2.7 expands the counted-local patterns retail shares (W4 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E172C` | 180 | 72.6 | list append of masked targets: same loads through +0x10 and fn_8005B9F8 call; register colouring differs (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 98.6 | holder store loop: same addref/release and +0x10 store; a few register words differ (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 80.1 | tail-list rebuild: same fn_8005A8B4/fn_1_1DFB34/fn_800281F0 calls and filter loop; GC/2.7 keeps the two locals in registers where retail homes them in stack slots (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 75.5 | static initializer: same float-limit stores and __register_global_object call; address materialisation scheduling differs (W5 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
