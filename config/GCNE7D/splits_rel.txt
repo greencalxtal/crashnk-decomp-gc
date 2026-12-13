@@ -19657,7 +19657,7 @@ rel/twins/t_2605ec.cpp:
 	.ctors      start:0x000007F0 end:0x000007F4
 	.bss        start:0x00066AA8 end:0x00066AB4
 
-auto/tu_26061c.cpp:
+rel/rel_26061c.cpp:
 	.text       start:0x0026061C end:0x0026090C
 
 rel/equiv_26090c.cpp:
