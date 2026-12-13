@@ -3047,6 +3047,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_241d50.cpp` | `fn_1_241DB4` | 288 | 75.0 | collision-group parse loop: fn_1_2559BC/fn_1_2526B8 gate, GROUP blocks via fn_1_255CC0, fn_1_27B294 link, END_ENABLED_COLLISION_GROUPS check; scheduling differs (W9 vendor) |
 | `rel/rel_241d50.cpp` | `fn_1_241F74` | 120 | 99.9 | stamp 349DC, fn_1_242594(+0xF4,...), fn_1_2419F0, +0xF0=arg1, counter++; scheduling differs (W9 vendor) |
 | `rel/rel_241d50.cpp` | `fn_1_241FEC` | 1136 | 86.6 | recursive teardown: leaf fn_1_241FEC/242590/242534/24252C/242508, mid 242484/242464, root 242460/241D50/24245C/fn_1_236D24 mirrored for +0/+4 subtrees; scheduling differs (W9 vendor) |
+| `rel/rel_242594.cpp` | `fn_1_242594` | 32 | 49.9 | zeroes arg0+0/+4, byte store *arg1 at +8 then word overwrite arg0+4 at +8 (both stores kept); instruction scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
