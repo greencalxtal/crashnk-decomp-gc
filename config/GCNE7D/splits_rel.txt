@@ -11266,7 +11266,7 @@ auto/tu_18bc10.cpp:
 rel/twins/t_18bce8.cpp:
 	.text       start:0x0018BCE8 end:0x0018BD10
 
-auto/tu_18bd10.cpp:
+rel/rel_18bd10.cpp:
 	.text       start:0x0018BD10 end:0x0018BE5C
 
 rel/twins/t_18be5c.cpp:
