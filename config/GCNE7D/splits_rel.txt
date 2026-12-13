@@ -18112,7 +18112,7 @@ rel/twins/t_23fcec.cpp:
 rel/rel_23fd1c.cpp:
 	.text       start:0x0023FD1C end:0x0023FDB4
 
-auto/tu_23fdb4.cpp:
+rel/rel_23fdb4.cpp:
 	.text       start:0x0023FDB4 end:0x0023FF48
 
 rel/equiv_23ff48.cpp:

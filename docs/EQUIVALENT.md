@@ -3033,6 +3033,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23f88c.cpp` | `fn_1_23F88C` | 376 | 57.9 | entry flush loop (flag byte at +i+0x10, word at +i*4+0x1C), padded 0x20 alloc append via fn_1_23A1C8; scheduling differs (W9 vendor) |
 | `rel/rel_23f88c.cpp` | `fn_1_23FA04` | 132 | 77.9 | pop last entry: fn_1_236D24(word), flag-byte test/restore at +count+0x10; indexed addressing differs (W9 vendor) |
 | `rel/rel_23f88c.cpp` | `fn_1_23FA88` | 384 | 59.8 | append formatted entry: "%s" vs "%s : %s" by combined length >0xBE, padded alloc, word/flag stores; scheduling differs (W9 vendor) |
+| `rel/rel_23fdb4.cpp` | `fn_1_23FDB4` | 404 | 98.4 | ctor: vtable stamps (3CF0 then 348F0), zero +8/+0xC/+0x10, eight fn_1_23A1C8 appends of getter results; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
