@@ -3232,6 +3232,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25ac80.cpp` | `fn_1_25AC80` | 116 | 88.6 | arg3(r6)==1 slot +0x24 call, slot +0xC + fn_1_2A6B1C when *(self+0x24) null, returns 0; scheduling differs (W10 vendor) |
 | `rel/rel_25ac80.cpp` | `fn_1_25ACF4` | 176 | 41.8 | tree find-or-insert: descend +0/+4 recording prev/found, exact key returns found+0xC else fn_1_25AFD4(arg0,prev,flags,&tmp) returns arg0+0xC; loop rotation differs (W10 vendor) |
 | `rel/rel_25ae08.cpp` | `fn_1_25AE08` | 204 | 41.1 | word-array erase at arg1: shift following words left, count--, return arg1; GC/2.7 emits a simple ctr loop where retail inlines an 8-word chunk copy (W10 vendor) |
+| `rel/rel_25b154.cpp` | `fn_1_25B154` | 268 | 56.8 | ctor: fn_1_239B08, vtable 359B4, zero +0x2C..+0x40, two (s32)(f32)ceil(lbl_1_rodata_19F08) pairs at +0x48/+0x54 with lbl_1_rodata_19F10 differences at +0x4C/+0x58, table floats 358E8 at +0x1C; scheduling differs (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
