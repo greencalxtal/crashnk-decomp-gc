@@ -17649,7 +17649,7 @@ rel/rel_236448.cpp:
 rel/twins/t_2364f4.cpp:
 	.text       start:0x002364F4 end:0x00236568
 
-auto/tu_236568.cpp:
+rel/rel_236568.cpp:
 	.text       start:0x00236568 end:0x00236D24
 
 rel/rel_236d24.cpp:

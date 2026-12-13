@@ -2927,6 +2927,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_235898.cpp` | `fn_1_235CC4` | 64 | 97.2 | key search over +0x28 list by +0x94 word; scheduling differs (W9 vendor) |
 | `rel/rel_235898.cpp` | `fn_1_235D04` | 56 | 99.3 | slot 0x24 forward (r3/r4/r5 registers); scheduling differs (W9 vendor) |
 | `rel/rel_235898.cpp` | `fn_1_235D3C` | 492 | 79.1 | entry unregister + append: fn_1_2351FC(alloc, arg1) restored; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236568` | 980 | 69.7 | duplicate-name assert: lazy singleton inlined at 4 sites (macro), logger chain threaded through fn_1_237F48/237F08/238008 returns, null-store trap; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_23693C` | 144 | 73.6 | assert tail only, logger chain threading; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_2369CC` | 184 | 73.6 | teardown chain (34094/340A0/34068/3CF0), cap*8 free; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236A84` | 128 | 99.7 | list grow: fn_1_2396A0(new, old, count*elem) memcpy restored; one-word schedule diff (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236B04` | 296 | 82.6 | pool init: class byte table + size table loops; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236C2C` | 164 | 59.0 | chunk free loop via slot 0x10/0xC; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
