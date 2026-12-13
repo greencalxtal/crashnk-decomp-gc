@@ -2889,6 +2889,29 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1c9658.cpp` | `fn_1_1C9658` | 336 | 82.8 | dual table search (bounds-checked entry, 3D81C); helper inlined, scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 81.0 | comparator (*a==*b || strcmp(a+4,b+4)==0); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | static initializer (.ctors via ctor_ref); float load scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 80.9 | stream reader (memcpy cursor reads, 1A2AF4/A7450/A7194 matrix calls, slot90/88); scheduling differs (fn_1_1C7B2C matches) (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 93.8 | product hi/lo + slot90 via 7C8C + 12E94; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 97.1 | byte51 gate + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 97.1 | byte51 gate (clear) + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 86.9 | BAB18/9658 + strcpy/strcat buffer build; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 84.5 | dual table teardown (26434 then 2642C, switch by +0xC); scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 97.9 | CE394/CDB88 chain + bounds-checked arr7C clear + BE7C0 loop; scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd450.cpp` | `fn_1_1CD5AC` | 332 | 99.2 | list clear + 51084 reverse loop + CE33C; scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 98.9 | triple release + dual list clear + 151E38 (fn_1_1CD754 matches) (W9 rel-audio) |
+| `rel/rel_1ce09c.cpp` | `fn_1_1CE108` | 172 | 94.4 | reverse slot8C clear via 80136720/2C (fn_1_1CE09C/CE0B0 match) (W9 rel-audio) |
+| `rel/rel_1ce09c.cpp` | `fn_1_1CE1B4` | 392 | 96.6 | 48528/483D8/48448/48368 chain + bounds arr7C clear + BE7C0 loop (W9 rel-audio) |
+| `rel/rel_1d259c.cpp` | `fn_1_1D259C` | 132 | 73.6 | obj50 slot1C/14/C via table; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d259c.cpp` | `fn_1_1D2620` | 1368 | 70.6 | index search + signed-disk walk + time formatting switches; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d2be4.cpp` | `fn_1_1D2BE4` | 1276 | 71.6 | timer/index state machine (dt magic, cror >=1.5 test, via slots, DC28/DC94 tail); scheduling differs (W9 rel-audio) |
+| `rel/rel_1d2be4.cpp` | `fn_1_1D30E0` | 84 | 92.4 | slot20 == 2 bool; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d2be4.cpp` | `fn_1_1D3134` | 260 | 57.1 | static initializer (.ctors via ctor_ref); float load scheduling differs (W9 rel-audio) |
+| `rel/rel_1d32b4.cpp` | `fn_1_1D32B4` | 952 | 77.5 | factory builder chain (1-arg 94BD8/134B3C, A786C rodata floats, slot74/58/78); scheduling differs (W9 rel-audio) |
+| `rel/rel_1d634c.cpp` | `fn_1_1D634C` | 444 | 96.0 | table init loop + interleaved releases; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d634c.cpp` | `fn_1_1D6508` | 672 | 83.6 | 53938 replace + list clear + child walk via 8044/BE88; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d73fc.cpp` | `fn_1_1D73FC` | 436 | 74.1 | A5AC-filtered scan + lazy 3C init + 2BA3D4 test; vec4 w left from f31 as in retail, scheduling differs (W9 rel-audio) |
+| `rel/rel_1d73fc.cpp` | `fn_1_1D75B0` | 660 | 74.8 | entry select/search + child descent via 2BA3D4; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d7c58.cpp` | `fn_1_1D7C58` | 240 | 78.1 | 10-entry table init + 1361BC register; scheduling differs (W9 rel-audio) |
+| `rel/rel_1d7c58.cpp` | `fn_1_1D7D48` | 752 | 85.7 | 53938 list merge (A5AC filters, grow via 282F4); scheduling differs (W9 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
