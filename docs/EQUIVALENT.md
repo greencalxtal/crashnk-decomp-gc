@@ -2861,6 +2861,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 74.4 | builder: 19 created objects (creator context fn_8005A8B4(arg0) chained into each), slot58/74/78 stamps, fn_8005B9F8 groups, slot54 registration, ref releases; same calls/stores/args as retail; GC/2.7 scheduling/register allocation differs (W9 vendor) |
 | `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 79.8 | object init: byte flag at +4, copied/normalised vectors (sqrt approx), list fields via fn_1_2322C0() (no args); same stores/calls as retail; GC/2.7 scheduling differs (W9 vendor) |
 | `rel/rel_230868.cpp` | `fn_1_230A30` | 272 | 99.9 | list drain/free + singleton teardown: slot 0x14 takes only this (HA-only r4/r5 in retail are dead bases); one-word schedule difference (W9 vendor) |
+| `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 84.8 | record registration: +0x68 table grow via fn_1_236A84(self+0x68), byte flag, fn_1_2315E0 five-arg tail; same calls/stores/args as retail; GC/2.7 scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_230be4.cpp` | `fn_1_230F80` | 436 | 90.0 | record removal: fn_1_23121C second-arg object releases, entry shift-down; same calls/stores as retail; loop addi scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
