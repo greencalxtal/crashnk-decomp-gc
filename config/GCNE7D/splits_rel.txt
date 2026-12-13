@@ -18995,7 +18995,7 @@ rel/twins/t_24f5ec.cpp:
 rel/twins/t_24f5fc.cpp:
 	.text       start:0x0024F5FC end:0x0024F604
 
-auto/tu_24f604.cpp:
+rel/rel_24f604.cpp:
 	.text       start:0x0024F604 end:0x002500F8
 
 rel/equiv_2500f8.cpp:

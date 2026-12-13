@@ -3117,6 +3117,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24e3c0.cpp` | `fn_1_24E658` | 132 | 83.5 | find by fn_1_239428(entry+0x14,arg1)==0; scheduling differs (W9 vendor) |
 | `rel/rel_24e3c0.cpp` | `fn_1_24E6DC` | 1328 | 87.2 | BEGIN_RIGID_BODY serialize: quat buffer with retail garbage holes, ACTIVE bit5, DISPLAY_BODY via fn_1_257158, slot +0x34 loop; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24e3c0.cpp` | `fn_1_24EC0C` | 2020 | 90.1 | parse: alloc 0x2B0 + fn_1_28F4A8(alloc), DISPLAY_BODY entries, BEGIN_PRIMITIVE loop (fn_1_24C9C8, slot +0x30/+0x38 mass accum), field stores, fn_1_290890/fn_1_293394, array walk, final slot +0x1C flag call; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F604` | 204 | 85.8 | collection serialize: RIGIDBODY COLLECTION, slot +0x24 loop + +0x100 object, return fn_1_23FA04==0; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F6D0` | 120 | 78.5 | find via fn_1_24E5D0 over FC/F8 array; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F748` | 120 | 78.5 | find via fn_1_24E658 over FC/F8 array; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F7C0` | 72 | 92.5 | ctr-loop compare of entry +0x100 field; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F808` | 204 | 86.9 | fn_1_239428 match, retry with fn_1_239654() string (fn_1_23960C first), freeing temp both paths; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F8D4` | 520 | 81.9 | BEGIN_COLLECTION: slot +0x2C on +0x100, REFRESH_RATE rodata float, rigidbody loop, NO_COLLISION walk fn_1_23A7E4, END_COLLECTION flag 1; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24FADC` | 1112 | 80.2 | parse: alloc 0xA8 + fn_1_293D7C(alloc), ODE_SOLVER fn_1_24BBB4 + Euler fallback, slot +0x28, REFRESH_RATE, BEGIN_RIGID_BODY loop, NO_COLLISION via slot +0x30 ids + fn_1_25057C, nested fn_1_27B1D4 walk; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24FF34` | 320 | 66.2 | teardown: slot +0x08 calls, fn_1_250158 when +0x10C nonzero, fn_1_236D24(+0xFC), fn_1_24686C, fn_1_236F64 if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_250074` | 132 | 99.9 | constructor: fn_1_2468D4(self), vtable 35264, fn_1_250688(self+0x108,&a,&b), fn_1_2419F0, counter 35260++; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
