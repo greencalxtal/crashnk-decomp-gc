@@ -12164,7 +12164,7 @@ rel/rel_19a8f4.cpp:
 rel/twins/t_19a9e4.cpp:
 	.text       start:0x0019A9E4 end:0x0019AA44
 
-auto/tu_19aa44.cpp:
+rel/rel_19aa44.cpp:
 	.text       start:0x0019AA44 end:0x0019AC40
 
 rel/twins/t_19ac40.cpp:
