@@ -16394,7 +16394,7 @@ rel/rel_216fd8.cpp:
 rel/rel_21736c.cpp:
 	.text       start:0x0021736C end:0x00217A8C
 
-auto/tu_217a8c.cpp:
+rel/rel_217a8c.cpp:
 	.text       start:0x00217A8C end:0x002180B8
 
 rel/twins/t_2180b8.cpp:
