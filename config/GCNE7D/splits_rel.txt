@@ -19813,7 +19813,7 @@ rel/twins/t_266d50.cpp:
 rel/equiv_266db0.cpp:
 	.text       start:0x00266DB0 end:0x00266E30
 
-auto/tu_266e30.cpp:
+rel/rel_266e30.cpp:
 	.text       start:0x00266E30 end:0x00266E50
 
 rel/twins/t_266e50.cpp:

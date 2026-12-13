@@ -3219,6 +3219,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2528ac.cpp` | `fn_1_252930` | 232 | 71.0 | string dup + rolling hash + flag byte triple init; GC/2.7 CSEs the loop byte load and schedules the flag test differently (W10 vendor) |
 | `rel/rel_254570.cpp` | `fn_1_254570` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +8; same scheduling difference as fn_1_250688 (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
+| `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
