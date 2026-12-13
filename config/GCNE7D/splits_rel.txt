@@ -17874,7 +17874,7 @@ rel/equiv_23acb0.cpp:
 rel/rel_23ad74.cpp:
 	.text       start:0x0023AD74 end:0x0023AD94
 
-auto/tu_23ad94.cpp:
+rel/rel_23ad94.cpp:
 	.text       start:0x0023AD94 end:0x0023AE4C
 
 rel/equiv_23ae4c.cpp:

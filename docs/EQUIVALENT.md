@@ -2965,6 +2965,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 68.0 | vector<s32>::insert: length_error abort (lbl_1_data_34238), backward shift with value adjustment, doubling realloc via fn_1_236CD0/fn_1_236D24; scheduling differs (W9 vendor) |
 | `rel/rel_23a480.cpp` | `fn_1_23A480` | 116 | 26.6 | backward vtable-chain reset over 0x2C-stride entries + count clear; loop shape differs (W9 vendor) |
 | `rel/rel_23ac64.cpp` | `fn_1_23AC64` | 76 | 99.5 | conditional fn_1_23A838(arg0) + self-link clear; one-word schedule diff (W9 vendor) |
+| `rel/rel_23ad94.cpp` | `fn_1_23AD94` | 184 | 81.7 | linked-list unlink (next-chain tail walk or masked-link fixpoint), fn_1_23AEB0/fn_1_236D24 release, count decrement; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
