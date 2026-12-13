@@ -12500,7 +12500,7 @@ rel/rel_19f9f0.cpp:
 rel/twins/t_19fb34.cpp:
 	.text       start:0x0019FB34 end:0x0019FBD8
 
-auto/tu_19fbd8.cpp:
+rel/rel_19fbd8.cpp:
 	.text       start:0x0019FBD8 end:0x0019FE38
 
 rel/twins/t_19fe38.cpp:
