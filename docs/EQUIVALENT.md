@@ -3272,6 +3272,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_258d58.cpp` | `fn_1_259004` | 108 | 91.9 | pair defaults from fn_1_258B84 holder+8 when +0x1C/+0x20 null; scheduling differs (W10 vendor) |
 | `rel/rel_258d58.cpp` | `fn_1_259070` | 40 | 72.3 | count of non-null bodies at +0x1C/+0x20; scheduling differs (W10 vendor) |
 | `rel/rel_255f44.cpp` | `fn_1_256054` | 184 | 99.8 | stream destructor: stamps 354B0/35400/3CF0, slot+0x8 close when +0x74 set, fn_1_236F64 free; scheduling differs (W10 vendor) |
+| `rel/rel_260124.cpp` | `fn_1_2601AC` | 48 | 48.3 | zero bytes +0/+1, rodata floats 1A2C0/1A2C4 at +4/+8/+0xC; scheduling differs (W10 vendor) |
+| `rel/rel_260124.cpp` | `fn_1_2601DC` | 312 | 80.9 | bundle build + fn_1_29F4AC(made-pairs,args,stack arg6) + fn_1_259434/fn_1_2593F8 copies; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

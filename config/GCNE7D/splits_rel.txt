@@ -19640,7 +19640,7 @@ rel/twins/t_2600f4.cpp:
 	.ctors      start:0x000007EC end:0x000007F0
 	.bss        start:0x00066A90 end:0x00066A9C
 
-auto/tu_260124.cpp:
+rel/rel_260124.cpp:
 	.text       start:0x00260124 end:0x00260378
 
 rel/twins/t_260378.cpp:
