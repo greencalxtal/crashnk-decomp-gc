@@ -2125,6 +2125,131 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1f0bd8.cpp` | `fn_1_1F0BD8` | 784 | 62.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1f0bd8.cpp` | `fn_1_1F0EE8` | 1120 | 67.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 
+| `rel/rel_17b5c0.cpp` | `fn_1_17B5C0` | 204 | 91.6 | meta field setup: same calls, lazy pooled value and field stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 61.5 | meta field setup: same calls and field byte clears; GC/2.7 rematerialises the string-table base and rotates meta/base/index registers (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17d794.cpp` | `fn_1_17D794` | 180 | 61.5 | meta field setup: same calls and field byte clears; GC/2.7 rematerialises the string-table base and rotates meta/base/index registers (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17f0e8.cpp` | `fn_1_17F0E8` | 204 | 91.6 | meta field setup: same calls, lazy pooled value and field stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_1755C8` | 276 | 76.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_1756DC` | 1440 | 66.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_175C7C` | 1132 | 67.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_1760E8` | 428 | 75.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_176294` | 116 | 80.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1755c8.cpp` | `fn_1_176308` | 368 | 61.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1764a8.cpp` | `fn_1_1764A8` | 360 | 60.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17669c.cpp` | `fn_1_17669C` | 200 | 73.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17669c.cpp` | `fn_1_176764` | 504 | 88.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17698c.cpp` | `fn_1_17698C` | 316 | 72.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17698c.cpp` | `fn_1_176AC8` | 308 | 83.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_176C14` | 104 | 95.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_176C7C` | 244 | 60.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_176D70` | 160 | 39.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_176E10` | 360 | 55.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_176F78` | 316 | 25.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_1770B4` | 716 | 71.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_177380` | 112 | 9.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176c14.cpp` | `fn_1_1773F0` | 644 | 80.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_177758` | 324 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_1778AC` | 636 | 69.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_177B28` | 400 | 73.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_177E24` | 164 | 76.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_177EC8` | 580 | 74.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_178154` | 240 | 61.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_177758.cpp` | `fn_1_178244` | 108 | 68.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 87.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_1783d0.cpp` | `fn_1_1783D0` | 332 | 67.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1783d0.cpp` | `fn_1_17851C` | 672 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1783d0.cpp` | `fn_1_1787BC` | 376 | 79.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1783d0.cpp` | `fn_1_178934` | 108 | 84.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179a40.cpp` | `fn_1_179A40` | 248 | 91.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_179F34` | 184 | 50.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_179FEC` | 164 | 69.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A090` | 164 | 69.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A134` | 84 | 62.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A188` | 100 | 100.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A1EC` | 164 | 45.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A290` | 184 | 78.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A348` | 76 | 87.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A394` | 312 | 61.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_179f34.cpp` | `fn_1_17A4CC` | 352 | 92.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17a924.cpp` | `fn_1_17A924` | 280 | 62.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17a924.cpp` | `fn_1_17AA94` | 344 | 90.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17ad7c.cpp` | `fn_1_17ADBC` | 68 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17ae08.cpp` | `fn_1_17AEA8` | 156 | 93.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17b248.cpp` | `fn_1_17B248` | 408 | 97.9 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17bd40.cpp` | `fn_1_17BD40` | 288 | 94.0 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_17bd40.cpp` | `fn_1_17BE60` | 192 | 95.8 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_17c928.cpp` | `fn_1_17C928` | 180 | 95.6 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 96.8 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.2 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_17cdc8.cpp` | `fn_1_17CF54` | 184 | 88.8 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_17d038.cpp` | `fn_1_17D038` | 628 | 74.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17db44.cpp` | `fn_1_17DB44` | 188 | 95.7 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17db44.cpp` | `fn_1_17DC00` | 512 | 98.3 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17de9c.cpp` | `fn_1_17DFF8` | 720 | 91.8 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_17e398.cpp` | `fn_1_17E398` | 584 | 88.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_17ea18.cpp` | `fn_1_17EA18` | 288 | 94.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17ec08.cpp` | `fn_1_17EC08` | 220 | 84.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17ed24.cpp` | `fn_1_17ED24` | 492 | 98.3 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17f258.cpp` | `fn_1_17F258` | 148 | 80.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17f80c.cpp` | `fn_1_17F80C` | 288 | 94.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17fb8c.cpp` | `fn_1_17FB8C` | 488 | 98.2 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17ff4c.cpp` | `fn_1_17FF4C` | 140 | 48.7 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_17ff4c.cpp` | `fn_1_17FFD8` | 560 | 98.5 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_1803e8.cpp` | `fn_1_1803E8` | 572 | 97.0 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
+| `rel/rel_1809e8.cpp` | `fn_1_1809E8` | 672 | 97.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_180ee8.cpp` | `fn_1_180EE8` | 208 | 96.2 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_180ee8.cpp` | `fn_1_180FB8` | 868 | 99.0 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_1814ec.cpp` | `fn_1_1814EC` | 1036 | 91.8 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_181ab4.cpp` | `fn_1_181AB4` | 96 | 99.0 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181b20.cpp` | `fn_1_181B20` | 96 | 99.0 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181b8c.cpp` | `fn_1_181B8C` | 144 | 98.8 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181b8c.cpp` | `fn_1_181C1C` | 128 | 98.6 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.8 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181b8c.cpp` | `fn_1_181E14` | 92 | 86.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181e78.cpp` | `fn_1_181E78` | 88 | 93.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_181ed4.cpp` | `fn_1_181ED4` | 88 | 93.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_1820cc.cpp` | `fn_1_1820CC` | 860 | 85.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_182448` | 632 | 75.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_1826C0` | 684 | 74.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_18296C` | 552 | 81.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_182B94` | 92 | 81.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_182BF0` | 788 | 82.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_182F04` | 876 | 82.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_183270` | 448 | 61.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_182448.cpp` | `fn_1_183430` | 312 | 79.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_18356c.cpp` | `fn_1_18356C` | 592 | 64.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_18356c.cpp` | `fn_1_1837BC` | 652 | 66.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_18356c.cpp` | `fn_1_183A48` | 644 | 56.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_18356c.cpp` | `fn_1_183CCC` | 788 | 58.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_184068` | 308 | 82.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_18419C` | 376 | 65.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_184314` | 1012 | 43.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_184708` | 492 | 79.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_1848F4` | 724 | 80.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_184BC8` | 4280 | 59.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_185CC0` | 120 | 97.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_185D38` | 792 | 70.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_186050` | 2256 | 38.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_18698c.cpp` | `fn_1_18698C` | 124 | 78.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_18698c.cpp` | `fn_1_186A08` | 144 | 74.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186af0.cpp` | `fn_1_186DBC` | 28 | 62.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186af0.cpp` | `fn_1_186DD8` | 84 | 80.4 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186E54` | 92 | 90.6 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186EB0` | 68 | 75.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186F1C` | 84 | 80.4 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186FB8` | 12 | 96.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186FC4` | 12 | 96.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_186e54.cpp` | `fn_1_186FD0` | 88 | 68.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
+| `rel/rel_187528.cpp` | `fn_1_187528` | 188 | 95.4 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
+| `rel/rel_1877ac.cpp` | `fn_1_1877AC` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_187ab0.cpp` | `fn_1_187AB0` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_188148.cpp` | `fn_1_188148` | 224 | 92.3 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_1884b4.cpp` | `fn_1_1884B4` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_188c60.cpp` | `fn_1_188C60` | 904 | 74.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_189250.cpp` | `fn_1_189250` | 276 | 88.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_1895f0.cpp` | `fn_1_1895F0` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_189d7c.cpp` | `fn_1_189D7C` | 1328 | 73.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
