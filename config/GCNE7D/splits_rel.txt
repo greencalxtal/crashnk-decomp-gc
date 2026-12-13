@@ -11653,7 +11653,7 @@ rel/twins/t_19174c.cpp:
 rel/twins/t_1917cc.cpp:
 	.text       start:0x001917CC end:0x001917F4
 
-auto/tu_1917f4.cpp:
+rel/rel_1917f4.cpp:
 	.text       start:0x001917F4 end:0x00191940
 
 rel/twins/t_191940.cpp:
