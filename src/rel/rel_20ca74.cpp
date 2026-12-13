@@ -26,6 +26,7 @@ struct List {
 struct Glob730 {
     u8 pad00[0x58];
     u32 f58;          // +0x58
+    u8 pad5C[4];      // +0x5C
     u32 f60;          // +0x60
 };
 
@@ -66,6 +67,7 @@ struct CreatedA {
 
 struct Self {
     void** vt;        // +0x00
+    u8 pad04[0x24 - 4];
     Rt* f24;          // +0x24 (slot54 object, field view below)
     u8 pad28[0x34 - 0x28];
     Rt* f34;          // +0x34
