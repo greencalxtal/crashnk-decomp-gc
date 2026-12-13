@@ -47,9 +47,11 @@ extern "C" void fn_1_1CD178(void* arg0) {
     if (obj != 0) {
         if (fn_1_1796E8(obj) < 1 || fn_1_179734(obj) != 2) {
             void** vt;
+            void* realObj;
             fn_1_179630(obj, -1);
-            vt = *(void***)obj;
-            ((void (*)(void*, void*))vt[0x2C / 4])(*(void**)obj, obj);
+            realObj = *(void**)obj;
+            vt = *(void***)realObj;
+            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
             return;
         }
         for (i = 0; i < (s32)fn_1_1796E8(obj); i++) {
@@ -65,9 +67,11 @@ extern "C" void fn_1_1CD178(void* arg0) {
         }
         {
             void** vt;
+            void* realObj;
             fn_1_179630(obj, -1);
-            vt = *(void***)obj;
-            ((void (*)(void*, void*))vt[0x2C / 4])(*(void**)obj, obj);
+            realObj = *(void**)obj;
+            vt = *(void***)realObj;
+            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
         }
     }
 }
