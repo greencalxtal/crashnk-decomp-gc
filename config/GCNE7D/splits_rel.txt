@@ -11836,7 +11836,7 @@ rel/equiv_1944f4.cpp:
 rel/twins/t_194610.cpp:
 	.text       start:0x00194610 end:0x00194638
 
-auto/tu_194638.cpp:
+rel/rel_194638.cpp:
 	.text       start:0x00194638 end:0x00194784
 
 rel/twins/t_194784.cpp:
