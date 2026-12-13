@@ -16923,7 +16923,7 @@ auto/tu_223654.cpp:
 rel/equiv_224794.cpp:
 	.text       start:0x00224794 end:0x00224930
 
-auto/tu_224930.cpp:
+rel/rel_224930.cpp:
 	.text       start:0x00224930 end:0x00225590
 
 rel/twins/t_225590.cpp:
