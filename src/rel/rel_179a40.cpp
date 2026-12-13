@@ -5,10 +5,9 @@
 // the cell type byte is 5, otherwise 0 (the multi-case switch returns
 // 0 for every other type, with the default also clearing the result).
 //
-// EQUIVALENT: same calls/loads and switch; GC/2.7 stores the packed
-// cell word directly where retail assigns it through the bitfield
-// struct bytewise (stb+rlwimi), and reads the type byte from the
-// first stack copy instead of the second.
+// EQUIVALENT: same calls/loads and switch; the packed cell is
+// type:8 | offset:24 (type in the top byte, offset in the low 24
+// bits), and only type 5 returns values + offset.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -39,8 +38,7 @@ struct Obj {
 };
 
 struct Cell {
-    u32 off : 24;
-    u32 type : 8;
+    u32 word;
 };
 
 extern u32 lbl_1_data_1E2C0;
@@ -54,24 +52,9 @@ extern "C" s32 fn_1_179A40(Obj* obj, s32 arg1, s32 arg2) {
     if (ok == 0) {
         return 0;
     }
-    u32 cellWord = inner->items[arg2 + arg1 * inner->header->width];
-    Cell cell = *(Cell*)&cellWord;
-    Cell cell2 = cell;
-    s32 result = (s32)(inner->values + cell2.off);
-    switch ((s8)cell2.type) {
-    case 1:
-        return 0;
-    case 3:
-        return 0;
-    default:
-        result = 0;
-    case 5:
+    u32 word = inner->items[arg2 + arg1 * inner->header->width];
+    s32 result = (s32)(inner->values + (word & 0x00FFFFFFu));
+    if ((s8)(word >> 24) == 5)
         return result;
-    case 4:
-        return 0;
-    case 2:
-        return 0;
-    case 0:
-        return 0;
-    }
+    return 0;
 }
