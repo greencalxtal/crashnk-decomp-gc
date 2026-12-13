@@ -1,5 +1,6 @@
 // REL unit .text 0x1FEC74..0x1FFA4C: teardown (fn_1_1FEC74),
-// static pool build (fn_1_1FECE8/fn_1_1FEE0C), the Bezier patch
+// static pool build (fn_1_1FECE8/fn_1_1FEE0C), patch slot
+// setup (fn_1_1FEEB0), the Bezier patch
 // builder (fn_1_1FF1F4), its driver (fn_1_1FF7A8) and the
 // bucket append/remove pair (fn_1_1FFA4C). Verified against the
 // retail disassembly.
@@ -100,6 +101,7 @@ void fn_800282F4(void* vec, s32 n, s32 elem);
 void fn_800F7BCC(void* ctx, void* list, s32 idx);
 void* fn_8004E1C0();
 void fn_80058A30(void* arg0);
+void fn_8005B9F8(void* list, Rt* item);
 void fn_80112E94(void* a, void* b);
 void fn_800A66FC(f32* mat);
 void fn_800A67F4(f32* out, f32* a, f32* b);
@@ -113,6 +115,7 @@ void fn_1_1E92BC(void* obj, MixStruct* m, s32 a);
 void fn_1_1E92FC(void* obj, MixStruct* m, s32 a);
 void fn_1_1E7AFC(f32* a, f32* b, s32* c);
 void fn_1_1E7568(void* obj, void* a, void* b, s32 zero);
+void fn_1_1E933C(void* obj, s32 a);
 double sin(double x);
 double cos(double x);
 extern PoolAE68 lbl_1_bss_5AE68;
@@ -190,6 +193,81 @@ extern "C" void fn_1_1FEE0C() {
     ((VtE4*)*(void***)fn_8004E1C0())->slotE4(fn_8004E1C0(), c);
     pool->f398 = 0;
     pool->f39C = 0;
+}
+
+
+struct Vt74x {
+    u8 pad000[0x74];
+    void (*slot74)(void* self, void* key, s32 a, s32 b, s32 c);  // +0x74
+    u8 pad78[0x90 - 0x78];
+    void (*slot90)(void* self, s32 a, s32 b, s32 c);             // +0x90
+    void (*slot94)(void* self, s32 a, s32 b);                    // +0x94
+    void (*slot98)(void* self, s32 idx, s32 val, void* extra);   // +0x98
+};
+
+struct Vt1C {
+    u8 pad000[0x1C];
+    s32 (*slot1C)(void* self, s32 a);          // +0x1C
+};
+
+static inline void call98(Self* arg0, s32 idx, s32 val, void* extra) {
+    Rt* child = *(Rt**)((char*)arg0->f14 + 0xC);
+    ((Vt74x*)child->vt)->slot98(child, idx, val, extra);
+}
+
+extern "C" void fn_1_1FEEB0(Self* arg0, Rt* arg1) {
+    keepRef(arg1);
+    releaseRef((Rt*)arg0->f1C);
+    arg0->f1C = arg1;
+    s32 sp8 = 0x10005;
+    ((Vt74x*)arg0->f14->vt)->slot74(arg0->f14, &sp8, 0x20, 0, *(s32*)((char*)arg1 + 0x3C));
+    ((Vt74x*)arg0->f14->vt)->slot90(arg0->f14, 4, 2, 0);
+    for (s32 i = 0; i < 2; i++)
+        ((Vt74x*)arg0->f14->vt)->slot94(arg0->f14, i, 0x10);
+    for (s32 i = 0; i < 0x20; i++)
+        call98(arg0, i, -1, 0);
+    s32 r30 = 0;
+    for (s32 r28 = 0; r28 < 2; r28++) {
+        call98(arg0, r30, -0x100, 0);
+        s32 k = 0;
+        s32 r29 = 0;
+        for (;;) {
+            call98(arg0, r30 + (r29 + 1), -0x100, 0);
+            k++;
+            r29 += 2;
+            if (k > 2)
+                break;
+        }
+        s32 k2 = 0;
+        s32 r29b = 0;
+        for (; k2 < 2; k2++) {
+            s32 tt = r30 + r29b;
+            call98(arg0, tt, -0x100, 0);
+            call98(arg0, tt + 1, -0x100, 0);
+            call98(arg0, tt + 2, -0x100, 0);
+            call98(arg0, tt + 7, -0x100, 0);
+            call98(arg0, tt + 6, -0x100, 0);
+            call98(arg0, tt + 5, -0x100, 0);
+            r29b += 8;
+        }
+        s32 base8 = r30 + 8;
+        s32 k3 = 0;
+        s32 r29c = 0;
+        for (;;) {
+            call98(arg0, base8 + (r29c + 2), -0x100, 0);
+            k3++;
+            r29c += 2;
+            if (k3 > 2)
+                break;
+        }
+        call98(arg0, base8 + ((k3 * 2) + 1), -0x100, arg0->f14);
+        r30 += 0x10;
+    }
+    fn_1_1E933C(arg0->f14, -1);
+    fn_8005B9F8(*(void**)((char*)arg0->f18 + 0x20), arg0->f14);
+    void* poolObj = fn_1_136A10(((Glob730*)lbl_1_bss_730)->f54, 1);
+    *(s32*)((char*)arg0 + 8) = ((Vt1C*)*(void***)poolObj)->slot1C(poolObj, 0x38);
+    *(u8*)((char*)arg0 + 0xC) = 1;
 }
 
 struct PatchRec {
