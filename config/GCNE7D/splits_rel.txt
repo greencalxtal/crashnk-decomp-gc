@@ -10432,7 +10432,7 @@ auto/tu_17ad7c.cpp:
 rel/twins/t_17ae00.cpp:
 	.text       start:0x0017AE00 end:0x0017AE08
 
-auto/tu_17ae08.cpp:
+rel/rel_17ae08.cpp:
 	.text       start:0x0017AE08 end:0x0017AF88
 
 rel/twins/t_17af88.cpp:
