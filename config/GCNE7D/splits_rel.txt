@@ -16899,7 +16899,7 @@ rel/rel_222dcc.cpp:
 rel/twins/t_222f5c.cpp:
 	.text       start:0x00222F5C end:0x00222F9C
 
-auto/tu_222f9c.cpp:
+rel/rel_222f9c.cpp:
 	.text       start:0x00222F9C end:0x002232AC
 
 rel/twins/t_2232ac.cpp:
