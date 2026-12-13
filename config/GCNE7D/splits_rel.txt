@@ -15898,7 +15898,7 @@ rel/twins/t_20dce8.cpp:
 rel/twins/t_20dd48.cpp:
 	.text       start:0x0020DD48 end:0x0020DD70
 
-auto/tu_20dd70.cpp:
+rel/rel_20dd70.cpp:
 	.text       start:0x0020DD70 end:0x0020DECC
 
 rel/twins/t_20decc.cpp:
