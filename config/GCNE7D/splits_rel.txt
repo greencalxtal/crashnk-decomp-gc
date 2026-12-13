@@ -15369,7 +15369,7 @@ rel/twins/t_1ffe2c.cpp:
 rel/twins/t_1ffec4.cpp:
 	.text       start:0x001FFEC4 end:0x001FFEEC
 
-auto/tu_1ffeec.cpp:
+rel/rel_1ffeec.cpp:
 	.text       start:0x001FFEEC end:0x00200038
 
 rel/twins/t_200038.cpp:
