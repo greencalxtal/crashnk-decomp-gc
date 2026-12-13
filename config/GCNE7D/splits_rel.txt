@@ -14979,7 +14979,7 @@ auto/tu_1f37c8.cpp:
 rel/twins/t_1f3884.cpp:
 	.text       start:0x001F3884 end:0x001F38AC
 
-auto/tu_1f38ac.cpp:
+rel/rel_1f38ac.cpp:
 	.text       start:0x001F38AC end:0x001F3A08
 
 rel/twins/t_1f3a08.cpp:
