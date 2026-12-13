@@ -13618,7 +13618,7 @@ rel/rel_1cdb88.cpp:
 rel/twins/t_1cdbe0.cpp:
 	.text       start:0x001CDBE0 end:0x001CDC18
 
-auto/tu_1cdc18.cpp:
+rel/rel_1cdc18.cpp:
 	.text       start:0x001CDC18 end:0x001CDCC8
 
 rel/twins/t_1cdcc8.cpp:
