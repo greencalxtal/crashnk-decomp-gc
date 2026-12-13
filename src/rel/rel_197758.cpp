@@ -85,8 +85,17 @@ struct Walker {
 
 extern "C" {
 void fn_800AD76C(void* v, void* b);
-double fabs(double x);
 extern void* lbl_1_bss_4A280;
+}
+
+static inline float fabs_(float x) {
+    union {
+        float f;
+        u32 u;
+    } v;
+    v.f = x;
+    v.u &= 0x7FFFFFFF;
+    return v.f;
 }
 
 static inline float dotVec(Vec* a, Vec* b) {
@@ -274,7 +283,7 @@ extern "C" s32 fn_1_197F88(SplineSet* arg0, Vec* arg1, s32* arg2, s32* arg3) {
     fn_800AD76C(&tan, &sample->normal);
     s32 score = 0;
     float align = (diff.z * tan.z) + ((diff.x * tan.x) + (diff.y * tan.y));
-    if (fabs(align) < 2.0f) {
+    if (fabs_(align) < 2.0f) {
         score = 1;
     }
     if (fn_1_197E7C(spline, bestSeg, arg1) != 0) {
@@ -305,7 +314,7 @@ extern "C" s32 fn_1_197F88(SplineSet* arg0, Vec* arg1, s32* arg2, s32* arg3) {
         fn_800AD76C(&tan2, &s2->normal);
         s32 score2 = 0;
         float align2 = (diff2.z * tan2.z) + ((diff2.x * tan2.x) + (diff2.y * tan2.y));
-        if (fabs(align2) < 2.0f) {
+        if (fabs_(align2) < 2.0f) {
             score2 = 1;
         }
         if (fn_1_197E7C(sp, seg, arg1) != 0) {
