@@ -11094,7 +11094,7 @@ rel/rel_188fe8.cpp:
 rel/twins/t_189080.cpp:
 	.text       start:0x00189080 end:0x001890A8
 
-auto/tu_1890a8.cpp:
+rel/rel_1890a8.cpp:
 	.text       start:0x001890A8 end:0x001891FC
 
 rel/twins/t_1891fc.cpp:
