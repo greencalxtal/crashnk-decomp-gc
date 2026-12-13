@@ -56,6 +56,7 @@ extern char lbl_1_data_1E2F8[];
 extern char lbl_80219D14[];
 extern char lbl_80218990[];
 extern char lbl_1_data_30FD8[];
+extern f32 lbl_1_rodata_17840;
 }
 
 extern "C" void* fn_1_219474() {
@@ -75,10 +76,11 @@ extern "C" void* fn_1_219474() {
         if (t != 0) {
             t->refs++;
         }
-        o->f24 = 0.0f;
-        o->f28 = 0.0f;
-        o->f2C = 0.0f;
-        o->f34 = 0.0f;
+        f32 zero = lbl_1_rodata_17840;
+        o->f24 = zero;
+        o->f28 = zero;
+        o->f2C = zero;
+        o->f34 = zero;
     }
     void* result = *(void**)((char*)o + *(u32*)((char*)lbl_802329D0 + 0x390));
     if (o != 0) {
