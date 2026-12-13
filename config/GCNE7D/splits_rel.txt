@@ -15015,7 +15015,7 @@ rel/rel_1f3f90.cpp:
 rel/twins/t_1f40a8.cpp:
 	.text       start:0x001F40A8 end:0x001F40AC
 
-auto/tu_1f40ac.cpp:
+rel/rel_1f40ac.cpp:
 	.text       start:0x001F40AC end:0x001F4128
 
 rel/twins/t_1f4128.cpp:
