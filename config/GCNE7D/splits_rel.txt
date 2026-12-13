@@ -19724,7 +19724,7 @@ rel/equiv_263250.cpp:
 rel/equiv_2632ec.cpp:
 	.text       start:0x002632EC end:0x002636B8
 
-auto/tu_2636b8.cpp:
+rel/rel_2636b8.cpp:
 	.text       start:0x002636B8 end:0x00263718
 
 rel/twins/t_263718.cpp:
