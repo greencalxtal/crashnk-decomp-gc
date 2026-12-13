@@ -12856,7 +12856,7 @@ rel/rel_1ae9f8.cpp:
 rel/rel_1aed28.cpp:
 	.text       start:0x001AED28 end:0x001AEE34
 
-auto/tu_1aee34.cpp:
+rel/rel_1aee34.cpp:
 	.text       start:0x001AEE34 end:0x001AEF4C
 
 rel/equiv_1aef4c.cpp:
