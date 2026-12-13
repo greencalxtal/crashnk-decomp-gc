@@ -18,9 +18,9 @@ void fn_1_215FF8(void* item, void* ctx2);
 u8 fn_1_216D08(void* queue, void* cmd);
 void fn_1_2161DC(void* item, void* data, void* word2, void* ctx2);
 void fn_1_216860();
-void fn_1_21690C(void* arg);
+void fn_1_21690C(void* item, void* arg);
 void fn_1_2169C4();
-void fn_1_216AE8(void* arg);
+void fn_1_216AE8(void* item, void* arg);
 }
 
 struct Cmd {
@@ -49,23 +49,27 @@ extern "C" s32 fn_1_215128() {
                 fn_1_216860();
                 break;
             case 2:
-                fn_1_21690C(cmd.word2);
+                fn_1_21690C(item, cmd.word2);
                 break;
             case 3:
                 fn_1_2169C4();
                 break;
             case 4:
-                fn_1_216AE8(cmd.word2);
+                fn_1_216AE8(item, cmd.word2);
                 break;
             }
         }
-        void* obj = *(void**)lbl_80233C80;
-        void* obj2 = ((void* (**)(void*))*(void**)obj)[0x50 / 4](obj);
+        void* obj = lbl_80233C80;
+        void** vt1 = *(void***)obj;
+        void* obj2 = ((void* (*)(void*))vt1[0x50 / 4])(obj);
         char local[8];
-        ((void (**)(void*, void*, int, int))*(void**)obj2)[0x58 / 4](local, obj2, 0, 100000000);
+        void** vt2 = *(void***)obj2;
+        ((void (*)(void*, void*, int, int))vt2[0x58 / 4])(local, obj2, 0, 100000000);
     }
-    void* obj = *(void**)lbl_80233C80;
-    void* obj2 = ((void* (**)(void*))*(void**)obj)[0x50 / 4](obj);
-    ((void (**)(void*, int))*(void**)obj2)[0x5C / 4](obj2, 0);
+    void* obj = lbl_80233C80;
+    void** vt1 = *(void***)obj;
+    void* obj2 = ((void* (*)(void*))vt1[0x50 / 4])(obj);
+    void** vt2 = *(void***)obj2;
+    ((void (*)(void*, int))vt2[0x5C / 4])(obj2, 0);
     return 0;
 }
