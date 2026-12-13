@@ -12,7 +12,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 extern void* lbl_1_bss_48BE0;
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 extern void* lbl_1_bss_730;
 extern s32 lbl_1_bss_E78;
 extern char lbl_1_data_346B4[];
@@ -47,12 +47,12 @@ extern "C" s32 fn_1_23E1C4(void* arg0_, s32 arg1) {
     if (handle == 0) {
         return 0;
     }
-    s32 size = fn_1_23E3A4(0, 0xA03F);
-    if (size == 0) {
+    void* bufp = (void*)(s32)fn_1_23E3A4(0, 0xA03F);
+    if (bufp == 0) {
         return 0;
     }
-    memset((void*)0, 0, 0xA000);
-    s32 rounded = (size + 0x3F) & ~0x3F;
+    memset(bufp, 0, 0xA000);
+    s32 rounded = (s32)(((u32)bufp + 0x3F) & ~0x3Fu);
     ADXF_ReadNw(handle, 0x14, rounded);
     while (ADXF_GetStat(handle) != 3) {
         fn_801A5CCC();
@@ -61,7 +61,7 @@ extern "C" s32 fn_1_23E1C4(void* arg0_, s32 arg1) {
     }
     ADXF_Stop(handle);
     mwPlyGetHdrInf(rounded, 0xA000, arg0 + 0x88);
-    fn_1_23E3E0(0, size);
+    fn_1_23E3E0(0, (s32)bufp);
     return *(s32*)(arg0 + 0x88) != 0;
 }
 
@@ -100,13 +100,13 @@ extern "C" void fn_1_23E3E0(int a, s32 b) {
 }
 
 extern "C" u8 fn_1_23E41C() {
-    void* single = *lbl_1_bss_65944;
+    void* single = lbl_1_bss_65944;
     if (single == 0) {
         return 1;
     }
     void* obj = *(void**)single;
-    if (((s32 (**)(void*, void*))*(void**)obj)[0x20 / 4](single, obj) == 0) {
+    if (((s32 (**)(void*, void*))obj)[0x20 / 4](single, obj) == 0) {
         return 1;
     }
-    return (u8)(fn_801E39C0(*lbl_1_bss_65944) != 0);
+    return (u8)(fn_801E39C0(lbl_1_bss_65944) != 0);
 }
