@@ -14907,7 +14907,7 @@ auto/tu_1f1a6c.cpp:
 rel/rel_1f26c4.cpp:
 	.text       start:0x001F26C4 end:0x001F270C
 
-auto/tu_1f270c.cpp:
+rel/rel_1f270c.cpp:
 	.text       start:0x001F270C end:0x001F2764
 
 rel/twins/t_1f2764.cpp:
