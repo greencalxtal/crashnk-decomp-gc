@@ -12646,13 +12646,13 @@ rel/rel_1a29f0.cpp:
 rel/rel_1a2a14.cpp:
 	.text       start:0x001A2A14 end:0x001A2A8C
 
-auto/tu_1a2a8c.cpp:
+rel/rel_1a2a8c.cpp:
 	.text       start:0x001A2A8C end:0x001A3D6C
 
 rel/twins/t_1a3d6c.cpp:
 	.text       start:0x001A3D6C end:0x001A3D74
 
-auto/tu_1a3d74.cpp:
+rel/rel_1a3d74.cpp:
 	.text       start:0x001A3D74 end:0x001A44F8
 
 rel/twins/t_1a44f8.cpp:
@@ -12661,7 +12661,7 @@ rel/twins/t_1a44f8.cpp:
 rel/twins/t_1a456c.cpp:
 	.text       start:0x001A456C end:0x001A4574
 
-auto/tu_1a4574.cpp:
+rel/rel_1a4574.cpp:
 	.text       start:0x001A4574 end:0x001A5F60
 
 rel/rel_1a5f60.cpp:
@@ -12688,19 +12688,19 @@ rel/rel_1a63c4.cpp:
 rel/rel_1a64d4.cpp:
 	.text       start:0x001A64D4 end:0x001A6530
 
-auto/tu_1a6530.cpp:
+rel/rel_1a6530.cpp:
 	.text       start:0x001A6530 end:0x001A7754
 
 rel/rel_1a7754.cpp:
 	.text       start:0x001A7754 end:0x001A782C
 
-auto/tu_1a782c.cpp:
+rel/rel_1a782c.cpp:
 	.text       start:0x001A782C end:0x001A81E8
 
 rel/rel_1a81e8.cpp:
 	.text       start:0x001A81E8 end:0x001A823C
 
-auto/tu_1a823c.cpp:
+rel/rel_1a823c.cpp:
 	.text       start:0x001A823C end:0x001AB294
 
 rel/ui_1ab294.cpp:
@@ -12879,7 +12879,7 @@ rel/twins/t_1af828.cpp:
 	.ctors      start:0x000005BC end:0x000005C0
 	.bss        start:0x0004BA38 end:0x0004BE7C
 
-auto/tu_1af858.cpp:
+rel/rel_1af858.cpp:
 	.text       start:0x001AF858 end:0x001B02CC
 
 rel/twins/t_1b02cc.cpp:
@@ -12904,7 +12904,7 @@ rel/equiv_1b0d50.cpp:
 rel/twins/t_1b0e84.cpp:
 	.text       start:0x001B0E84 end:0x001B0EBC
 
-auto/tu_1b0ebc.cpp:
+rel/rel_1b0ebc.cpp:
 	.text       start:0x001B0EBC end:0x001B1A94
 	.ctors      start:0x000005C4 end:0x000005C8
 
@@ -13337,7 +13337,7 @@ rel/rel_1bddb4.cpp:
 rel/twins/t_1bdde0.cpp:
 	.text       start:0x001BDDE0 end:0x001BDE0C
 
-auto/tu_1bde0c.cpp:
+rel/rel_1bde0c.cpp:
 	.text       start:0x001BDE0C end:0x001BF900
 
 rel/twins/t_1bf900.cpp:
@@ -13352,7 +13352,7 @@ rel/rel_1bf924.cpp:
 rel/twins/t_1bfea8.cpp:
 	.text       start:0x001BFEA8 end:0x001BFECC
 
-auto/tu_1bfecc.cpp:
+rel/rel_1bfecc.cpp:
 	.text       start:0x001BFECC end:0x001C35D4
 
 rel/twins/t_1c35d4.cpp:

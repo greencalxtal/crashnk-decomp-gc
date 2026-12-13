@@ -2783,6 +2783,81 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_22e904.cpp` | `fn_1_22F150` | 616 | 69.8 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e904.cpp` | `fn_1_22F3B8` | 420 | 71.7 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 
+| `rel/rel_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 98.8 | GUI screen-manager construction: stack-resident RefBox locals reproduce retail frame/calls (fn_800A7F1C/6FB8/786C args checked per call site); MWCC also emits the weak RefBox destructor, register allocation differs slightly (W8 rel-gui) |
+| `rel/rel_1a782c.cpp` | `fn_1_1A782C` | 2492 | 85.7 | GUI screen-manager destructor: same calls/stores (fn_1_1A8340(self,f2C), kind switches, container pop loop); scheduling/register allocation differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AF858` | 740 | 72.6 | text cache build: same calls/stores (fn_1_1796E8(handle), fn_1_3888/fn_1_13A2DC sprintf); scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AFB3C` | 220 | 87.9 | text cache teardown: slot 0x2C on handle, cache release loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AFC18` | 1284 | 73.1 | per-line layout: fn_1_F765C(cell), strtoul(cell4,0), fn_8003D81C(cell,src), mode switch, 2-arg matrix calls; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1B011C` | 368 | 82.2 | timer advance: unsigned delta convert, 500.0 threshold loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1B028C` | 64 | 100.0 | timer reset + layout call (byte-identical fuzzy; kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B0EBC` | 684 | 77.8 | texture object creation: single-arg fn_80097A64/fn_800CC6E4, slots 0x64..0x80 with this, string release fn_8006BD54(block,header); scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1168` | 696 | 86.4 | mode-switch list build: case 2 calls fn_1_1B0EBC, kind alloc switch, fn_1_136B8 loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1420` | 372 | 93.0 | list teardown: per-entry release (0x14 stride), kind switch passes array; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1594` | 384 | 99.4 | cursor reader: fn_1_1A03F0(self,reader), gated +0x20/+0x50 words, BA1BC index; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1714` | 412 | 99.4 | cursor reader variant: unconditional +0x50..+0x5C words; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B18B0` | 36 | 100.0 | search comparator fn_8003D81C(a, b+4) (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B18D4` | 152 | 61.9 | name lookup: strcmp(arg,pname), fn_80077A34(key,array,count,0x14,cmp); scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B196C` | 148 | 99.9 | suffix strip (.tga/.png) + fn_1_135B20 lookup; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1A00` | 148 | 68.2 | global init + .ctors entry: float bounds, two __register_global_object calls; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6530` | 888 | 69.8 | recursive node walk: fn_1_1B9770 state pairs {code,next}, code-2 child restore/recurse transliterated; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A68A8` | 168 | 88.7 | last-node loop until code 1 (returns next) or non-2 (-1); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6950` | 648 | 60.2 | node install: fn_1_1A8340(obj,f2C), fn_1_1A9D40, shared A1C64/BDDB4 block, BF924 register; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6BD8` | 140 | 94.0 | addref'd *arg0 through fn_1_1BF924(glob+4,&copy); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6C64` | 28 | 100.0 | reset f18/f1C=-1, b20/b21=0 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6C80` | 540 | 76.5 | gated install: fn_1_1B9A90(self+0x2C,a1,a3) then 6950 body; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A6E9C` | 440 | 71.4 | advance logic: slots 0xA0/0x5C, B9BBC history pair, INT_MAX sentinel, CA628 dispatch; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A7054` | 236 | 71.3 | glob ref through fn_1_1BFEA8(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a6530.cpp` | `fn_1_1A7140` | 1556 | 79.6 | per-frame update: B0488(idx,float) probes, A1C64 triple check, BDDB4 blocks, A0CB8(*f2C,f44), CA4C0/C6CD8(*4F1B0), f50 slots 7/6, BFECC; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2A8C` | 104 | 87.5 | bounds-checked string-table index lookup; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2AF4` | 68 | 86.5 | point scale by (glob+4)/640,(glob+8)/480; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2B38` | 284 | 66.4 | name lookup in string table (arg returned when missing); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2C54` | 112 | 75.5 | glob->f2C == fn_1_1A4574(arg,0) with arg passed through r3; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2CC4` | 160 | 63.6 | glob->f2C->f4 copy with addref/release dance; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2D64` | 264 | 68.2 | idle gate -> fn_1_1BDDB4(spC) block; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2E6C` | 112 | 100.0 | *4FD8C+4 gate, fn_1_1A2EDC(1,1,arg1), fn_1_1A4574(arg0,glob+0x1C) (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2EDC` | 324 | 89.0 | idle setter + pre_race-suppressed fn_1_1031B8 event; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A3020` | 260 | 90.5 | back setter (f18=1) + pre_race event; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A3124` | 88 | 81.1 | idle setter f18=arg+2; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A317C` | 304 | 71.6 | fn_1_1A1C64(holder,glob44,0,0,0) gate -> BDDB4(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A32AC` | 496 | 77.5 | triple fn_1_1A1C64 check (arg0/arg1/-outIdx) -> BDDB4(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A349C` | 24 | 100.0 | glob->b64=1 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A34B4` | 232 | 86.6 | b11 clear, b64 gate, fn_1_1BE8E4(var->f3C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A359C` | 2000 | 72.3 | advance: table id lookup x2, sscanf index, C022C mask walk, install fn_1_1BE8E4, slot50/pre_race/A5AC dispatch, two A1C64 paths (BB4C4); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A4574` | 180 | 60.8 | screen-entry name search (reloads glob per iteration like retail); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A4628` | 5724 | 78.6 | screen creation reader: meta field byte store, BB218 append-if-absent, screen table + sub-list reads (AE8B0/AE358/AE204, flag sub-objects), C022C/9090 arrays; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5C84` | 108 | 100.0 | register chain fn_801483D8/48368/48448(self,*d)/484B8 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5CF0` | 360 | 85.3 | destructor: vt 24BE4, +0x1C list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a4574.cpp` | `fn_1_1A5E58` | 264 | 83.2 | destructor: vt 24BF4, +0x44 list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDE0C` | 64 | 96.2 | bit test ((1<<idx)&fn_1_1B1AA0(holder))==0; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDE4C` | 296 | 92.6 | state switch via fn_80148DA4(arg0), A32AC probes, F1B4 events; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDF74` | 128 | 96.2 | per-slot BDFF4 dispatch (b8C slots / +0x68 single); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDFF4` | 1696 | 52.3 | clone-copy transform: memcpy template copies (+4..0x58/0x48), offset adds, BC5B4/BC8E4 draws, text-measure alignment, >=500x400 skip; copy form differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE694` | 236 | 99.0 | screen install: C7A6C/CAB38, f68 swap, BE7C0/BDFF4 dispatch; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE780` | 64 | 96.2 | C7ACC(word) gate + CAB88(*4FD8C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE7C0` | 224 | 100.0 | slot install with A1E28 bracketing (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE8A0` | 68 | 87.3 | bit test via fn_1_1B1AA0(holder); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE8E4` | 704 | 78.2 | slot refresh (slot58 gate, 486D8 validity, BFCA8 replace) / scroll window via C014C/C02C0; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BEBA4` | 3348 | 86.5 | directional focus: spatial best-candidate search (abs-float-convert diffs), BFCA8 index step, scroll window adjust; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | slot 0x6C dispatch vs fn_80142B78 by *4AB7C compare; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A823C` | 260 | 81.3 | kind 3/4 list destroy (vt chain 24838/24828/2481C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A8340` | 668 | 85.5 | screen teardown: A5AC validation, CC-copy loop, index find, swap via BFC38/ADF28/BFBC8, list drain; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A85DC` | 5988 | 75.3 | 45-group walk (max-raise + CDxxx/CE1xx per element) + trailing-ref trim loops; macro-expanded, scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A9D40` | 5340 | 81.5 | runtime screen builder: meta getters at 502AC offsets, per-entry sub-object construction (flag-gated), texture colour setup, index stamping; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1AB21C` | 120 | 93.3 | ref swap addref/release/assign; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1BFECC` | 640 | 89.8 | registry walk: zeroed buffer, A2A68 chain, threshold flushes (CF1E4/D2BE4/D36D8/B011C/D480C/CABD0); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C014C` | 72 | 92.7 | id index search over +0x30 list; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0194` | 152 | 100.0 | A5AC-filtered strcmp lookup over 433D0 entries; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C022C` | 148 | 100.0 | idx-th A5AC-passing 433D0 entry; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C02C0` | 192 | 92.2 | slot-0x78 value swap + B264 apply (id 0 clears); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0380` | 268 | 91.0 | mode-1 apply from +0x28 slot, C35F4(BDAAC) register, clear + BE8E4; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C048C` | 264 | 80.5 | E3C4C + gated text fetch (BAB18/B18D4/B196C/B8EB8), E39E8 + E830 rect set; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0594` | 3148 | 59.2 | pool-pop builder (502AC offsets 1E4/1F8/20C/220/234/248), F765C/E4350/E4284, 44ADC, B9F8 pushes, A23D0/E3DB0/A5AC assign; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C11E0` | 3552 | 59.4 | pool-pop builder (25C/270/284/20C/298/220/2AC), E830/A2AF4/E7E4, 44990 colour defaults, slot74/58 pushes, A23D0 tail; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C1FC0` | 2324 | 60.6 | pool-pop builder (270/20C/220/2FC/310), 2878C append, C483C/44ADC, A23D0 tail; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C28D4` | 2024 | 59.0 | composite builder: conditional +28/+2C/+30 copies, C11E0/C0594/C1FC0 delegation, A5C84 register chain, field copies to +6E; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C30BC` | 744 | 78.6 | limit clamp, id remap (34/38/40/44), slot78+B264 apply, 50FCC/51084 replay; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C33A4` | 436 | 79.2 | single-index remap + slot78/B264 apply; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C3558` | 124 | 85.6 | 14AFAC + assign +24 into *(+8)+C; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
