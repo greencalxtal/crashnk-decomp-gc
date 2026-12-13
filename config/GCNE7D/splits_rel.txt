@@ -13552,7 +13552,7 @@ rel/rel_1ca4c0.cpp:
 rel/twins/t_1cab88.cpp:
 	.text       start:0x001CAB88 end:0x001CABD0
 
-auto/tu_1cabd0.cpp:
+rel/rel_1cabd0.cpp:
 	.text       start:0x001CABD0 end:0x001CD178
 	.ctors      start:0x000005EC end:0x000005F0
 
