@@ -10250,7 +10250,7 @@ rel/twins/t_176478.cpp:
 	.ctors      start:0x0000058C end:0x00000590
 	.bss        start:0x00049030 end:0x00049048
 
-auto/tu_1764a8.cpp:
+rel/rel_1764a8.cpp:
 	.text       start:0x001764A8 end:0x00176610
 
 rel/rel_176610.cpp:
