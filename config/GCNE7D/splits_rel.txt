@@ -11434,7 +11434,7 @@ rel/twins/t_18e234.cpp:
 rel/twins/t_18e288.cpp:
 	.text       start:0x0018E288 end:0x0018E344
 
-auto/tu_18e344.cpp:
+rel/rel_18e344.cpp:
 	.text       start:0x0018E344 end:0x0018E5F8
 
 rel/twins/t_18e5f8.cpp:
