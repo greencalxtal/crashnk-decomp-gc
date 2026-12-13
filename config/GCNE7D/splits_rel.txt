@@ -15346,7 +15346,7 @@ rel/rel_1febb4.cpp:
 rel/rel_1fec40.cpp:
 	.text       start:0x001FEC40 end:0x001FEC74
 
-auto/tu_1fec74.cpp:
+rel/rel_1fec74.cpp:
 	.text       start:0x001FEC74 end:0x001FFD84
 
 rel/twins/t_1ffd84.cpp:
