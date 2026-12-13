@@ -3063,6 +3063,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_244c10.cpp` | `fn_1_244C10` | 1276 | 90.8 | display-light parse: TYPE dispatch POINT/SPOT/AMBIENT/DIRECTIONAL via fn_1_257038(alloc,type), ON/COLOR/POSITION/DIRECTION/HOTSPOT/FALLOFF/CASTS_SHADOWS, SHADOW_PLANE gate >=0xA0, ATTACHED rigid-body registration; scheduling differs (W9 vendor) |
 | `rel/rel_24524c.cpp` | `fn_1_2452B8` | 140 | 95.1 | destructor: stamps 34C0C/34BFC/3CF0, fn_1_236D24(+0xC), fn_1_236F64 free; scheduling differs (W9 vendor) |
 | `rel/rel_2453f8.cpp` | `fn_1_2453F8` | 628 | 84.5 | display-material parse: 0x20 alloc via fn_1_2570FC, DIFFUSE vec, FILENAME refcounted-string intern, TEXTURE_AMOUNT gate >=0x82, TEXCOORD_GENERATOR/SPHERICAL gate >=0x96; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245790` | 140 | 46.7 | FC-list name search via fn_1_239428(arg1, entry+0x14), -1 miss; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_24581C` | 292 | 63.3 | DISPLAY_WORLD push + slot 0x24 fan-out over FC/108/114 lists + pop; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245940` | 1236 | 84.5 | display-world parse loop: camera/material/body/light blocks appended to arg0 lists and obj118 sublists, END_DISPLAY_WORLD exit; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245E14` | 192 | 72.9 | camera build: copy from/to/up vec4s, fov/near/far defaults (18550/185C0/185C4), fn_1_245ED4 look-at; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245ED4` | 448 | 51.7 | look-at: frsqrte normalize with NaN classification, cross-product basis into +0x20..2C; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_246094` | 460 | 77.3 | stamp 34C54, slot 0x8(1) fan-out over three lists, sublist frees (236D24), fn_1_241A70 + free; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
