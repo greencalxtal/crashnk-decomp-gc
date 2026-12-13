@@ -155,7 +155,6 @@ extern "C" s32 fn_1_1F9FBC(Self* arg0, u32 arg1) {
     if (arg1 == 0)
         return 0;
     arg0->f2C = arg0->f2C + arg1;
-    fn_8005A8B4(arg0);
     ChunkObj* chunk = (ChunkObj*)fn_1_1F7BE4(fn_8005A8B4(arg0));
     fn_8005B9F8(arg0->f38, chunk);
     chunk->count8 = arg1;
