@@ -17141,7 +17141,7 @@ auto/tu_22aaac.cpp:
 rel/twins/t_22ad24.cpp:
 	.text       start:0x0022AD24 end:0x0022AD54
 
-auto/tu_22ad54.cpp:
+rel/rel_22ad54.cpp:
 	.text       start:0x0022AD54 end:0x0022AE1C
 
 rel/twins/t_22ae1c.cpp:
