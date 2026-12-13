@@ -127,6 +127,13 @@ fn_800561D8) in the single-unit test, and the audit aligns the function
 with retail except for leftover-register noise.  Treated like the
 layout anomalies above: kept on retail until the cause is found.
 
+## Open anomaly: rel_22f00
+The SI pad translation matches retail instruction by instruction in
+the spots checked (probe codes 0x08000000/0x09000000/0x8B100000,
+field offsets, dispatch), and with the probe-code fix the boot gets
+past the `booted` milestone but crashes later in retail audio code.
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source

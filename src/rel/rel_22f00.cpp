@@ -157,7 +157,7 @@ extern "C" void fn_1_22F00(Self* self) {
         probe[i] = r;
 
         igU8 notify;
-        if (r == 0x800) {
+        if (r == (igS32)0x08000000) {
             p->state04 = 1;
             if (p->h44 == 0xFFFFFFFFu) {
                 fn_80082AC8(i, &p->h44);
@@ -185,7 +185,7 @@ extern "C" void fn_1_22F00(Self* self) {
                 }
             }
             notify = 0;
-        } else if (r == 0x900 || r == 0x8B10) {
+        } else if (r == (igS32)0x09000000 || r == (igS32)0x8B100000) {
             p->state04 = 0;
             igS8 status = pf->status;
             p->b2C = status == 0 || status == -3;
