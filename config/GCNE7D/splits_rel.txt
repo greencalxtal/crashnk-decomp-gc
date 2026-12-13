@@ -17348,7 +17348,7 @@ rel/twins/t_22e384.cpp:
 rel/twins/t_22e404.cpp:
 	.text       start:0x0022E404 end:0x0022E42C
 
-auto/tu_22e42c.cpp:
+rel/rel_22e42c.cpp:
 	.text       start:0x0022E42C end:0x0022E570
 
 rel/twins/t_22e570.cpp:
