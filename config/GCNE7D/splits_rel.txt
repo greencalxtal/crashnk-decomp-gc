@@ -19215,7 +19215,7 @@ rel/twins/t_25445c.cpp:
 rel/equiv_254464.cpp:
 	.text       start:0x00254464 end:0x00254570
 
-auto/tu_254570.cpp:
+rel/rel_254570.cpp:
 	.text       start:0x00254570 end:0x00254590
 
 rel/twins/t_254590.cpp:
