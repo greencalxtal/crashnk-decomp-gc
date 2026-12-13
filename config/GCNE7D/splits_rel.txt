@@ -15068,7 +15068,7 @@ rel/rel_1f6de4.cpp:
 	.text       start:0x001F6DE4 end:0x001F6E48
 	.ctors      start:0x00000644 end:0x00000648
 
-auto/tu_1f6e48.cpp:
+rel/rel_1f6e48.cpp:
 	.text       start:0x001F6E48 end:0x001F6E88
 
 rel/rel_1f6e88.cpp:
