@@ -17740,7 +17740,7 @@ rel/equiv_23892c.cpp:
 rel/equiv_2389e0.cpp:
 	.text       start:0x002389E0 end:0x00238A94
 
-auto/tu_238a94.cpp:
+rel/rel_238a94.cpp:
 	.text       start:0x00238A94 end:0x00238AF4
 
 rel/twins/t_238af4.cpp:
