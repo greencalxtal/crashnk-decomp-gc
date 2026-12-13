@@ -18050,7 +18050,7 @@ rel/rel_23e70c.cpp:
 rel/twins/t_23e9ec.cpp:
 	.text       start:0x0023E9EC end:0x0023EA40
 
-auto/tu_23ea40.cpp:
+rel/rel_23ea40.cpp:
 	.text       start:0x0023EA40 end:0x0023EDF0
 
 rel/twins/t_23edf0.cpp:

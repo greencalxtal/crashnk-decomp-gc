@@ -3020,6 +3020,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23e70c.cpp` | `fn_1_23E70C` | 260 | 89.8 | init: fn_801DFF20 pool callbacks, fn_801A588C(&fn_1_23E708,0), fn_801A5DF0(0x4100,0x2000,2), SFD structs (59.94f rate, work calc), lbl_1_bss_65938=fn_1_23E3A4(0,work); scheduling differs (W9 vendor) |
 | `rel/rel_23e70c.cpp` | `fn_1_23E810` | 252 | 82.8 | table build + work calc, *lbl_1_bss_65944=fn_801E05B8(&buf), fn_1_13A2DC(arg0+8,0x80,"./video/%s",arg1), slot 0x3C pump; scheduling differs (W9 vendor) |
 | `rel/rel_23e70c.cpp` | `fn_1_23E90C` | 156 | 68.0 | teardown: slots 0x1C/0x14 of singleton, slot 0x40 pump on *(arg0+4), clear singleton, re-register callbacks; scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23EAFC` | 160 | 97.1 | SFD init twin of fn_1_23E70C (callbacks, 59.94f rate struct via lbl_1_rodata_17B48); scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23EB9C` | 472 | 83.7 | singleton open: slot 0xC/0x2C pumps on *(arg0+4), work calc (arg0+0x90/+0x94), fn_801E05B8, slot 0x18 seed, rate gate slot 0x2C (-0x3C0 or 200*fn_80082228); scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23ED74` | 124 | 73.2 | teardown: slot 0x40 pump, slot 0x14 singleton, clear, fn_1_23E3E0(0,65938,&65944), zero 65938; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
