@@ -12512,7 +12512,7 @@ rel/rel_19fe60.cpp:
 rel/twins/t_19ffac.cpp:
 	.text       start:0x0019FFAC end:0x001A0010
 
-auto/tu_1a0010.cpp:
+rel/rel_1a0010.cpp:
 	.text       start:0x001A0010 end:0x001A00F4
 
 rel/twins/t_1a00f4.cpp:
