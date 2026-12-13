@@ -17064,7 +17064,7 @@ rel/twins/t_228ad0.cpp:
 rel/twins/t_228ae0.cpp:
 	.text       start:0x00228AE0 end:0x00228B0C
 
-auto/tu_228b0c.cpp:
+rel/rel_228b0c.cpp:
 	.text       start:0x00228B0C end:0x00228CF4
 
 rel/twins/t_228cf4.cpp:
