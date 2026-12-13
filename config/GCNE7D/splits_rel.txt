@@ -19663,7 +19663,7 @@ rel/rel_26061c.cpp:
 rel/equiv_26090c.cpp:
 	.text       start:0x0026090C end:0x00260A00
 
-auto/tu_260a00.cpp:
+rel/rel_260a00.cpp:
 	.text       start:0x00260A00 end:0x002610AC
 
 rel/twins/t_2610ac.cpp:

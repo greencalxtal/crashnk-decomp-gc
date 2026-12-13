@@ -3299,6 +3299,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25b340.cpp` | `fn_1_25B42C` | 160 | 71.5 | pair sweep: builds pair from arg2, gated by fn_1_25B50C, calls vtable slot 7 on each +0x30/+0x34 entry; scheduling differs (W10 vendor) |
 | `rel/rel_25b340.cpp` | `fn_1_25B4CC` | 64 | 86.5 | forwards pair to arg0 vtable slot 7; scheduling differs (W10 vendor) |
 | `rel/rel_25b340.cpp` | `fn_1_25B50C` | 608 | 69.0 | expand-and-test / flag scan over +0x38 list with fn_1_2929A4 and slot-7 calls; two locals' frame slots swapped; scheduling differs (W10 vendor) |
+| `rel/rel_260a00.cpp` | `fn_1_260A00` | 1408 | 64.1 | spring projection: fn_1_2F1DAC transforms, sqrtApprox-normalized delta, fn_1_290968 retransform, clamped impulse into both bodies +0x90..98 with slot+0x1C wakeups; aligned-frame prologue/scheduling differs (W10 vendor) |
+| `rel/rel_260a00.cpp` | `fn_1_260F80` | 24 | 78.3 | returns body count 1 + (*(arg0+0x20)!=0); scheduling differs (W10 vendor) |
+| `rel/rel_260a00.cpp` | `fn_1_260FB0` | 252 | 57.6 | unlink: arg3 in r6 ==1 erases arg0 from body1/body2 pair lists via fn_1_97CE0(list,elem), slot-3 call, fn_1_2A6B1C(arg0,1), nulls +0x1C/+0x20; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
