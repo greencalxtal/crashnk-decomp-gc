@@ -58,7 +58,7 @@ extern "C" void* fn_1_17D50C();
 extern "C" void fn_800FA0E8(s32 n);
 extern "C" void fn_8005BAB8(void* cont, s32 n);
 extern "C" void* fn_800F041C();
-extern "C" void fn_800EE400(void* obj);
+extern "C" void fn_800EE400(void* created, void* f10);
 extern "C" void fn_8004B2E0(u32 n);
 extern "C" void fn_80053480(void* out, void* field, void* obj, s32 a, void* b);
 extern "C" void* fn_800F1C84();
@@ -120,6 +120,7 @@ struct Node448 {
     void** vt;        // +0x00
     u8 pad04[0x20 - 0x04];
     Sub* sub20;       // +0x20
+    u8 pad24[4];      // +0x24
     s32 f28;          // +0x28
     BitCont* bits;    // +0x2C
 };
@@ -127,15 +128,17 @@ struct Node448 {
 struct Obj448 {
     u8 pad00[0x20];
     Sub* cont20;      // +0x20
+    u8 pad24[4];      // +0x24
     Rt* handle28;     // +0x28
     u8 f34pad[0x34 - 0x2C];
-    s32 f34;          // +0x34
-    u8 pad38[0x4C - 0x38];
+    s8 f34;             // +0x34 (byte store in retail)
+    u8 pad35[0x4C - 0x35];
     Sub* cont4C;      // +0x4C
     Obj448* child50;  // +0x50
     u8 pad54[0x5C - 0x54];
     s32 f5C;          // +0x5C
-    s32 f60;          // +0x60
+    u8 f60;           // +0x60 (byte store in retail)
+    u8 pad61[3];
 };
 
 typedef void (*Slot8CFn)(void* self, void* arg);
@@ -146,8 +149,8 @@ extern "C" void fn_1_182448(Obj448* obj, u8 arg1, s8 arg2) {
     Sub* cont20 = obj->cont20;
     for (s32 i = 0; i < cont20->count; i++) {
         Node448* node = (Node448*)cont20->items[i];
-        BitCont* bits = node->bits;
-        for (s32 j = 0; j < bits->bitCount; j++) {
+        for (s32 j = 0; j < node->bits->bitCount; j++) {
+            BitCont* bits = node->bits;
             u32 word = *(u32*)((char*)bits->words + (((u32)j >> 3) & 0x1FFFFFFC));
             if (((1 << (j & 0x1F)) & word) != 0) {
                 node->f28 = j;
@@ -175,7 +178,8 @@ extern "C" void fn_1_182448(Obj448* obj, u8 arg1, s8 arg2) {
         fn_1_1820CC(obj, arg2);
         if (obj->child50 != 0) {
             Obj448* deep = *(Obj448**)((char*)obj->child50 + 8);
-            fn_1_1820CC(*(void**)((char*)deep + 0xC), arg2);
+            Obj448* deep2 = *(Obj448**)((char*)deep + 0xC);
+            fn_1_1820CC(*(void**)((char*)deep2 + 0xC), arg2);
         }
         void* ctx = fn_8005A8B4(obj);
         Rt* old28 = obj->handle28;
@@ -315,7 +319,7 @@ extern "C" s32 fn_1_18296C(Obj6C0* obj, Out96C* arg1) {
 struct ObjBF0 {
     u8 pad00[0x8];
     Rt* f08;          // +0x08
-    u8 pad0C[0x10 - 0x0C];
+    Rt* f0C;          // +0x0C
     void* f10;        // +0x10
     Sub* cont14;      // +0x14
 };
@@ -341,7 +345,7 @@ extern "C" s32 fn_1_182B94(void* objv) {
 }
 
 extern "C" void fn_1_182BF0(ObjBF0* obj, EntryBF0* arg1) {
-    Rt* a = obj->f08;
+    Rt* a = obj->f0C;
     rtAddref(a);
     Rt* old30 = *(Rt**)((char*)arg1 + 0x30);
     rtRelease(old30);
@@ -354,7 +358,7 @@ extern "C" void fn_1_182BF0(ObjBF0* obj, EntryBF0* arg1) {
     if (*(void**)((char*)arg1 + 0x20) == 0) {
         fn_8005A8B4(obj);
         Rt* created = (Rt*)fn_800F041C();
-        fn_800EE400(obj->f10);
+        fn_800EE400(created, obj->f10);
         rtAddref(created);
         Rt* old20 = *(Rt**)((char*)arg1 + 0x20);
         rtRelease(old20);
@@ -404,6 +408,7 @@ struct ObjF04 {
     void* vt;         // +0x00
     u8 pad04[0x20 - 0x04];
     Sub* cont20;      // +0x20
+    u8 pad24[4];      // +0x24
     s32 f28;          // +0x28
     BitCont* bits;    // +0x2C
     Sub* cont30;      // +0x30

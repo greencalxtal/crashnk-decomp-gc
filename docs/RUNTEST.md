@@ -134,6 +134,16 @@ field offsets, dispatch), and with the probe-code fix the boot gets
 past the `booted` milestone but crashes later in retail audio code.
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_182448
+Fixed against retail asm: byte stores at +0x34/+0x60, the missing
++0x24 word in Obj448/Node448/ObjF04 (all offsets were -4),
+ObjBF0's first field is at +0xC, fn_800EE400 takes (created, f10),
+and the child50 cleanup dereferences +0xC twice.  The single-unit
+boot still crashes in fn_1_182F04 reading obj+0x2C with obj=0x40
+loaded from *(obj+0x18) in fn_1_182B94, a path whose audits are
+clean and whose preceding fn_1_182448 executes only three stores.
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
