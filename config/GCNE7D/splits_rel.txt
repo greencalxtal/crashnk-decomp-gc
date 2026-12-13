@@ -15910,7 +15910,7 @@ rel/rel_20df30.cpp:
 rel/twins/t_20e088.cpp:
 	.text       start:0x0020E088 end:0x0020E0A8
 
-auto/tu_20e0a8.cpp:
+rel/rel_20e0a8.cpp:
 	.text       start:0x0020E0A8 end:0x0020E1B0
 
 rel/twins/t_20e1b0.cpp:
