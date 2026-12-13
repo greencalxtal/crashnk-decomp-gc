@@ -3292,6 +3292,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_257158.cpp` | `fn_1_257190` | 720 | 96.4 | destructor: stamp 354C0, fn_1_236F64 on *(+0x14) 0x40/0x18, five array sweeps, buffer frees under addic tests, vtable chain; scheduling differs (W10 vendor) |
 | `rel/rel_257158.cpp` | `fn_1_2574E0` | 96 | 94.0 | array resize to arg1 via fn_1_23A1C8 grow / fn_1_257540 shrink; scheduling differs (W10 vendor) |
 | `rel/rel_257158.cpp` | `fn_1_257540` | 228 | 83.2 | in-array word shift with chunked copy, count update at +4; loop form differs (W10 vendor) |
+| `rel/rel_26893c.cpp` | `fn_1_26893C` | 704 | 75.9 | big zero-init ctor: fn_1_2325D4, stamp 36280, word zeroing around fn_1_275CE0 outs, sub-object inits, ambient f31 at +0x19C; compiler condenses zero stores differently (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
