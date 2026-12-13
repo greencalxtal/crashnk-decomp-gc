@@ -17124,7 +17124,7 @@ rel/twins/t_229c94.cpp:
 rel/twins/t_229ce8.cpp:
 	.text       start:0x00229CE8 end:0x00229D08
 
-auto/tu_229d08.cpp:
+rel/rel_229d08.cpp:
 	.text       start:0x00229D08 end:0x0022AA6C
 
 rel/twins/t_22aa6c.cpp:
