@@ -11938,7 +11938,7 @@ rel/rel_19632c.cpp:
 rel/twins/t_196480.cpp:
 	.text       start:0x00196480 end:0x001964D4
 
-auto/tu_1964d4.cpp:
+rel/rel_1964d4.cpp:
 	.text       start:0x001964D4 end:0x001965A0
 
 rel/twins/t_1965a0.cpp:
