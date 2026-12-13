@@ -15803,7 +15803,7 @@ rel/rel_20ba24.cpp:
 rel/twins/t_20bb78.cpp:
 	.text       start:0x0020BB78 end:0x0020BBDC
 
-auto/tu_20bbdc.cpp:
+rel/rel_20bbdc.cpp:
 	.text       start:0x0020BBDC end:0x0020BCCC
 
 rel/twins/t_20bccc.cpp:
