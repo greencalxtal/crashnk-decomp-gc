@@ -10293,7 +10293,7 @@ rel/twins/t_1782b0.cpp:
 	.ctors      start:0x00000594 end:0x00000598
 	.bss        start:0x00049070 end:0x00049088
 
-auto/tu_1782e0.cpp:
+rel/rel_1782e0.cpp:
 	.text       start:0x001782E0 end:0x00178390
 
 rel/twins/t_178390.cpp:
