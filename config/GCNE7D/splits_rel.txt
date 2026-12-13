@@ -14633,7 +14633,7 @@ rel/rel_1eb724.cpp:
 rel/twins/t_1eb848.cpp:
 	.text       start:0x001EB848 end:0x001EB888
 
-auto/tu_1eb888.cpp:
+rel/rel_1eb888.cpp:
 	.text       start:0x001EB888 end:0x001EB9D0
 
 rel/twins/t_1eb9d0.cpp:
