@@ -2921,6 +2921,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_235f58.cpp` | `fn_1_235FF4` | 76 | 96.3 | size dispatch to fn_8004B15C / slot 0x20; scheduling differs (W9 vendor) |
 | `rel/rel_235f58.cpp` | `fn_1_236040` | 116 | 99.3 | slot 0x58 test then slot 0x2C or fn_8004B2E0; scheduling differs (W9 vendor) |
 | `rel/rel_236d64.cpp` | `fn_1_236D64` | 512 | 30.8 | size-class pool allocator: free-list pop, chunk grow via slot 8 (0x2040), pre-carve loop, large requests to pool slot 8; same calls/stores (audit alignment leads only), register allocation differs throughout (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235974` | 84 | 77.6 | registry-gated forward: fn_1_2312F0(global, key, name, 1) passthroughs restored; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_2359C8` | 248 | 92.0 | name-match sweep: fn_1_231510 name, strlen in both branches, first fn_1_235D3C result kept; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235AC0` | 472 | 84.7 | entry removal + global re-register: byte bit7 test at +0x18 (lbz/extlwi), slot 0x24/8 calls; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235CC4` | 64 | 97.2 | key search over +0x28 list by +0x94 word; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235D04` | 56 | 99.3 | slot 0x24 forward (r3/r4/r5 registers); scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235D3C` | 492 | 79.1 | entry unregister + append: fn_1_2351FC(alloc, arg1) restored; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
