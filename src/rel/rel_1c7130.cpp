@@ -46,6 +46,7 @@ struct Self {
     RefObj* f14;     // 0x14
     char pad18[8];   // array base for 06FAC at +0x18
     RefObj* f20;     // 0x20
+    char pad24[4];
     RefObj* f28;     // 0x28
 };
 
