@@ -2953,6 +2953,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2381e8.cpp` | `fn_1_238234` | 192 | 21.6 | find-or-create via slot 0xC, fn_1_238584(alloc) passthrough restored; register allocation differs (W9 vendor) |
 | `rel/rel_2381e8.cpp` | `fn_1_2382F4` | 224 | 36.5 | find-or-create via slot 0x10 with retail's dead slot8 branch preserved; register allocation differs (W9 vendor) |
 | `rel/rel_2381e8.cpp` | `fn_1_2383D4` | 196 | 94.5 | small registered object creation + list append; scheduling differs (W9 vendor) |
+| `rel/rel_2384fc.cpp` | `fn_1_2384FC` | 136 | 93.2 | registry release loop + count clear; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
