@@ -15788,7 +15788,7 @@ rel/rel_20b544.cpp:
 rel/twins/t_20b690.cpp:
 	.text       start:0x0020B690 end:0x0020B6E4
 
-auto/tu_20b6e4.cpp:
+rel/rel_20b6e4.cpp:
 	.text       start:0x0020B6E4 end:0x0020B9F0
 
 rel/twins/t_20b9f0.cpp:
