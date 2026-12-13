@@ -2979,6 +2979,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23a5ec.cpp` | `fn_1_23A838` | 976 | 99.1 | recursive tree teardown (retail-unrolled 3 levels): fn_1_23AC30(prev, node, 1) r5 restored; one-word schedule diffs (W9 vendor) |
 | `rel/rel_23c364.cpp` | `fn_1_23C364` | 192 | 74.1 | vector erase-range over 16-byte elements: forward copy, empty spin loop kept, count adjust; scheduling differs (W9 vendor) |
 | `rel/rel_23c948.cpp` | `fn_1_23C948` | 336 | 97.6 | pool object create/release: fn_800525D4(obj) passthrough, fn_800590E4(p) releases restored; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23AEB0` | 1156 | 77.1 | RB-tree erase: successor splice with colour-bit parent words, rebalance loop with fn_1_23B60C/fn_1_23B68C rotations; scheduling differs (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B334` | 232 | 99.8 | tree insert node alloc (fn_1_236CD0 0x10/0xE), length-error abort; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B41C` | 496 | 78.4 | insert rebalance (while parent red, uncle cases, rotations); scheduling differs (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B60C` | 128 | 99.4 | rotate-left; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B68C` | 128 | 99.4 | rotate-right twin; one-word schedule diff (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
