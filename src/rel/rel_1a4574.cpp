@@ -204,7 +204,7 @@ void fn_1_1C7978(void* obj, void* reader);
 void fn_1_1C7ACC(void* obj);
 void fn_1_1BAB9C(void* obj, void* reader);
 void* fn_1_1A5F60();
-s32 fn_1_1D4854(void* self);
+s32 fn_1_1D4854(void* self, char* name);
 void* fn_1_1B9090(void* reader);
 void fn_1_1B98BC(void* reader);
 void* fn_80140864(void* a);
@@ -540,7 +540,7 @@ extern "C" void fn_1_1A4628(Scr* arg0, void* arg1, void* arg2) {
                 u8 ok = 1;
                 for (s32 j = 0; j < obj44->f10; j++) {
                     void* elem = (char*)obj44->f4 + j * 0xC;
-                    if (((s32 (*)(void*, void*, void*))(*(void***)obj44->f8)[2])(obj44, &item, elem) != 0) {
+                    if (((s32 (*)(void*, void*, void*))((void***)obj44->f8)[2])(obj44, &item, elem) != 0) {
                         ok = 0;
                         break;
                     }
@@ -611,7 +611,7 @@ extern "C" void fn_1_1A4628(Scr* arg0, void* arg1, void* arg2) {
             } else if (strcmp(name, lbl_1_data_24950 + 0x16C) == 0) {
                 entry->f6C = 2;
             } else if (strncmp(name, lbl_1_data_24950 + 0x17C, 9) == 0) {
-                entry->f70 = fn_1_1D4854(lbl_1_bss_53058);
+                entry->f70 = fn_1_1D4854(lbl_1_bss_53058, name);
             } else if (strcmp(name, lbl_1_data_24950 + 0x188) == 0) {
                 entry->f74 = 0;
             }
