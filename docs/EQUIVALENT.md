@@ -2646,6 +2646,20 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a823c.cpp` | `fn_1_1A85DC` | 5988 | 75.3 | 45-group walk (max-raise + CDxxx/CE1xx per element) + trailing-ref trim loops; macro-expanded, scheduling differs (W8 rel-gui) |
 | `rel/rel_1a823c.cpp` | `fn_1_1A9D40` | 5340 | 81.5 | runtime screen builder: meta getters at 502AC offsets, per-entry sub-object construction (flag-gated), texture colour setup, index stamping; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a823c.cpp` | `fn_1_1AB21C` | 120 | 93.3 | ref swap addref/release/assign; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1BFECC` | 640 | 89.8 | registry walk: zeroed buffer, A2A68 chain, threshold flushes (CF1E4/D2BE4/D36D8/B011C/D480C/CABD0); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C014C` | 72 | 92.7 | id index search over +0x30 list; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0194` | 152 | 100.0 | A5AC-filtered strcmp lookup over 433D0 entries; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C022C` | 148 | 100.0 | idx-th A5AC-passing 433D0 entry; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C02C0` | 192 | 92.2 | slot-0x78 value swap + B264 apply (id 0 clears); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0380` | 268 | 91.0 | mode-1 apply from +0x28 slot, C35F4(BDAAC) register, clear + BE8E4; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C048C` | 264 | 80.5 | E3C4C + gated text fetch (BAB18/B18D4/B196C/B8EB8), E39E8 + E830 rect set; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0594` | 3148 | 59.2 | pool-pop builder (502AC offsets 1E4/1F8/20C/220/234/248), F765C/E4350/E4284, 44ADC, B9F8 pushes, A23D0/E3DB0/A5AC assign; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C11E0` | 3552 | 59.4 | pool-pop builder (25C/270/284/20C/298/220/2AC), E830/A2AF4/E7E4, 44990 colour defaults, slot74/58 pushes, A23D0 tail; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C1FC0` | 2324 | 60.6 | pool-pop builder (270/20C/220/2FC/310), 2878C append, C483C/44ADC, A23D0 tail; igRef locals spelled out, scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C28D4` | 2024 | 59.0 | composite builder: conditional +28/+2C/+30 copies, C11E0/C0594/C1FC0 delegation, A5C84 register chain, field copies to +6E; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C30BC` | 744 | 78.6 | limit clamp, id remap (34/38/40/44), slot78+B264 apply, 50FCC/51084 replay; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C33A4` | 436 | 79.2 | single-index remap + slot78/B264 apply; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C3558` | 124 | 85.6 | 14AFAC + assign +24 into *(+8)+C; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

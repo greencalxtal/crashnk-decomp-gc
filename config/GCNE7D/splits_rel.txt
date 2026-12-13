@@ -13352,7 +13352,7 @@ rel/rel_1bf924.cpp:
 rel/twins/t_1bfea8.cpp:
 	.text       start:0x001BFEA8 end:0x001BFECC
 
-auto/tu_1bfecc.cpp:
+rel/rel_1bfecc.cpp:
 	.text       start:0x001BFECC end:0x001C35D4
 
 rel/twins/t_1c35d4.cpp:
