@@ -128,7 +128,7 @@ void fn_800282F4(void* vec, s32 n, s32 elem);
 void fn_800F7BCC(void* ctx, void* list, s32 idx);
 void fn_80112E94(void* a, void* b);
 void* fn_1_136A10(u32 pool, s32 flag);
-void* fn_1_1FCDDC(void* obj);
+void* fn_1_1FCDDC(void* obj, void* poolObj);
 void fn_1_1FCE6C(void* obj, s16 flag);
 void fn_1_1FD344(void* obj, f32 dt);
 void fn_1_1FEEB0(void* a, void* b);
@@ -180,7 +180,7 @@ extern "C" void fn_1_1FDCF8(Self* arg0, u8 arg1) {
         void* poolObj = fn_1_136A10(lbl_1_bss_730->f54, 1);
         void* v = ((Vt1C*)*(void***)poolObj)->slot1C(poolObj, 0x40);
         if (v != 0)
-            v = fn_1_1FCDDC(poolObj);
+            v = fn_1_1FCDDC(v, poolObj);
         arg0->f5C = (Rt*)v;
         call74Seq(arg0);
     }
