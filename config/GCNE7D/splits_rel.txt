@@ -16875,7 +16875,7 @@ rel/rel_2226ec.cpp:
 rel/twins/t_222848.cpp:
 	.text       start:0x00222848 end:0x002228AC
 
-auto/tu_2228ac.cpp:
+rel/rel_2228ac.cpp:
 	.text       start:0x002228AC end:0x00222A28
 
 rel/twins/t_222a28.cpp:
