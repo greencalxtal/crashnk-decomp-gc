@@ -105,8 +105,9 @@ static inline Var* block8A20(char* namePtr, void* buf) {
         }
         fn_1_179630(obj, -1);
         {
-            void** vt = *(void***)obj;
-            ((void (*)(void*, void*))vt[0x2C / 4])(*(void**)obj, obj);
+            void* realObj = *(void**)obj;
+            void** vt = *(void***)realObj;
+            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
         }
     }
     return var;
