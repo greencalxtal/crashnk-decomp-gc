@@ -15235,7 +15235,7 @@ rel/rel_1fab34.cpp:
 rel/twins/t_1fac90.cpp:
 	.text       start:0x001FAC90 end:0x001FACE4
 
-auto/tu_1face4.cpp:
+rel/rel_1face4.cpp:
 	.text       start:0x001FACE4 end:0x001FAE4C
 
 rel/twins/t_1fae4c.cpp:
