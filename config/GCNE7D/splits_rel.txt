@@ -12004,7 +12004,7 @@ rel/twins/t_196c88.cpp:
 rel/twins/t_196cbc.cpp:
 	.text       start:0x00196CBC end:0x00196CF0
 
-auto/tu_196cf0.cpp:
+rel/rel_196cf0.cpp:
 	.text       start:0x00196CF0 end:0x00196F40
 
 rel/twins/t_196f40.cpp:
