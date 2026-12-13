@@ -2895,6 +2895,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2332e0.cpp` | `fn_1_2345EC` | 120 | 87.5 | byte set + >= compare (cror) copies to +0x90/+0x120; scheduling differs (W9 vendor) |
 | `rel/rel_2332e0.cpp` | `fn_1_234664` | 76 | 63.9 | field copy with word/float widths; scheduling differs (W9 vendor) |
 | `rel/rel_2332e0.cpp` | `fn_1_2346B0` | 108 | 49.9 | point update + fn_1_2334E8(arg0); retail f7 float taken as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_234808.cpp` | `fn_1_234808` | 192 | 59.6 | teardown chain (33EE0/33EC4/33E84): fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

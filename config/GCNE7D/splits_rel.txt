@@ -17559,7 +17559,7 @@ rel/rel_23478c.cpp:
 rel/rel_2347ac.cpp:
 	.text       start:0x002347AC end:0x00234808
 
-auto/tu_234808.cpp:
+rel/rel_234808.cpp:
 	.text       start:0x00234808 end:0x002348C8
 
 rel/rel_2348c8.cpp:
