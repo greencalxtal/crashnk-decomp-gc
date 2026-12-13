@@ -1959,6 +1959,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 75.5 | static initializer: same float-limit stores and __register_global_object call; address materialisation scheduling differs (W5 vendor) |
 | `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 98.2 | curve evaluation: same wrap/clamp, segment search and lerp; float register colouring only (W5 vendor) |
 
+| `rel/rel_1e2014.cpp` | `fn_1_1E2014` | 228 | 85.8 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
