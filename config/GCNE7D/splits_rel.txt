@@ -10470,7 +10470,7 @@ auto/tu_17b248.cpp:
 rel/twins/t_17b3e0.cpp:
 	.text       start:0x0017B3E0 end:0x0017B408
 
-auto/tu_17b408.cpp:
+rel/rel_17b408.cpp:
 	.text       start:0x0017B408 end:0x0017B55C
 
 rel/twins/t_17b55c.cpp:
