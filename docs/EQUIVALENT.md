@@ -2913,6 +2913,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_236124.cpp` | `fn_1_236124` | 204 | 71.3 | lazy descriptortable build: five variadic fn_1_2380DC registrations (second with key words 0x11C1/0x01317F17); scheduling differs (W9 vendor) |
 | `rel/rel_23624c.cpp` | `fn_1_23624C` | 148 | 89.3 | lazy singleton: fn_1_2362E0(alloc) passthrough restored, byte flag guard; scheduling differs (W9 vendor) |
 | `rel/rel_23624c.cpp` | `fn_1_2362E0` | 144 | 94.4 | vtable chain + two fn_1_237E44 sub-objects via variadic fn_1_238234; scheduling differs (W9 vendor) |
+| `rel/rel_236448.cpp` | `fn_1_236448` | 172 | 71.7 | teardown chain (34050/3405C/34068/3CF0) with fn_1_237E68(-1) resets; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

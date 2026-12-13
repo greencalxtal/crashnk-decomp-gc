@@ -17643,7 +17643,7 @@ rel/rel_236370.cpp:
 rel/twins/t_2363e4.cpp:
 	.text       start:0x002363E4 end:0x00236448
 
-auto/tu_236448.cpp:
+rel/rel_236448.cpp:
 	.text       start:0x00236448 end:0x002364F4
 
 rel/twins/t_2364f4.cpp:
