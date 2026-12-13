@@ -2997,6 +2997,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23d064.cpp` | `fn_1_23D064` | 204 | 91.6 | meta field setup over lbl_1_data_342F0+0x90, lazy lbl_802339E0 id; GC/2.7 rematerialises the data base (fields-init class) (W9 vendor) |
 | `rel/rel_23d064.cpp` | `fn_1_23D130` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x94) with stack out-slot; one-word schedule diff (W9 vendor) |
 | `rel/rel_23d064.cpp` | `fn_1_23D174` | 68 | 99.4 | fn_8001B5A0(arg0) then vtable slot 0x54 of *(arg0+0x94); one-word schedule diff (W9 vendor) |
+| `rel/rel_23d3ac.cpp` | `fn_1_23D3AC` | 52 | 76.9 | byte store at arg1+0x90 then fn_80019768(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
