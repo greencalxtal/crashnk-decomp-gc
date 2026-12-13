@@ -16622,7 +16622,7 @@ rel/rel_21cc24.cpp:
 rel/twins/t_21cf48.cpp:
 	.text       start:0x0021CF48 end:0x0021CF88
 
-auto/tu_21cf88.cpp:
+rel/rel_21cf88.cpp:
 	.text       start:0x0021CF88 end:0x0021D17C
 
 rel/twins/t_21d17c.cpp:
