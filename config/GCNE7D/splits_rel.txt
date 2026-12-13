@@ -13824,7 +13824,7 @@ rel/rel_1d6858.cpp:
 rel/rel_1d714c.cpp:
 	.text       start:0x001D714C end:0x001D73FC
 
-auto/tu_1d73fc.cpp:
+rel/rel_1d73fc.cpp:
 	.text       start:0x001D73FC end:0x001D7844
 
 rel/rel_1d7844.cpp:
