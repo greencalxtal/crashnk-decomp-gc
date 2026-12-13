@@ -16288,7 +16288,7 @@ auto/tu_214034.cpp:
 rel/rel_214160.cpp:
 	.text       start:0x00214160 end:0x0021423C
 
-auto/tu_21423c.cpp:
+rel/rel_21423c.cpp:
 	.text       start:0x0021423C end:0x00214288
 
 rel/rel_214288.cpp:
