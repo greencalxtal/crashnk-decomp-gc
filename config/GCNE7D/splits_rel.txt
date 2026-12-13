@@ -18614,7 +18614,7 @@ rel/equiv_247f7c.cpp:
 	.text       start:0x00247F7C end:0x00247FFC
 	.ctors      start:0x0000071C end:0x00000720
 
-auto/tu_247ffc.cpp:
+rel/rel_247ffc.cpp:
 	.text       start:0x00247FFC end:0x002480B8
 
 rel/twins/t_2480b8.cpp:

@@ -3083,6 +3083,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_247dac.cpp` | `fn_1_247DAC` | 148 | 88.2 | clear 6-byte vector: empty destroy loop, zero count, free buffer, conditional free; scheduling differs (W9 vendor) |
 | `rel/rel_247dac.cpp` | `fn_1_247E40` | 128 | 72.9 | reverse-free +8 pointers of 12-byte elements, zero count; addressing differs (W9 vendor) |
 | `rel/rel_247dac.cpp` | `fn_1_247EC0` | 180 | 85.7 | reverse-destroy 12-byte elements via fn_1_247F78/fn_1_247F74 + free +8, zero count, free buffer; scheduling differs (W9 vendor) |
+| `rel/rel_247ffc.cpp` | `fn_1_247FFC` | 188 | 92.5 | GeometricPrimitive factory: name test, 0x160 alloc, fn_1_24C8CC(alloc,arg2) init, vtable 34DCC stamp, fn_1_2419F0 register, zero +0x150/+0x154, counter++; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
