@@ -15631,7 +15631,7 @@ rel/equiv_208e34.cpp:
 	.text       start:0x00208E34 end:0x00208E98
 	.ctors      start:0x00000664 end:0x00000668
 
-auto/tu_208e98.cpp:
+rel/rel_208e98.cpp:
 	.text       start:0x00208E98 end:0x00208F80
 
 rel/twins/t_208f80.cpp:
