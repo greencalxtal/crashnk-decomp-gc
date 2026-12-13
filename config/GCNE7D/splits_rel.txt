@@ -14768,13 +14768,13 @@ rel/rel_1eebf4.cpp:
 rel/twins/t_1eeca8.cpp:
 	.text       start:0x001EECA8 end:0x001EECB8
 
-auto/tu_1eecb8.cpp:
+rel/rel_1eecb8.cpp:
 	.text       start:0x001EECB8 end:0x001EF05C
 
 rel/twins/t_1ef05c.cpp:
 	.text       start:0x001EF05C end:0x001EF064
 
-auto/tu_1ef064.cpp:
+rel/rel_1ef064.cpp:
 	.text       start:0x001EF064 end:0x001EF438
 
 rel/twins/t_1ef438.cpp:
