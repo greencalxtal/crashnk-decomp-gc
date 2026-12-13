@@ -13433,7 +13433,7 @@ rel/twins/t_1c4fdc.cpp:
 rel/twins/t_1c4ff0.cpp:
 	.text       start:0x001C4FF0 end:0x001C5030
 
-auto/tu_1c5030.cpp:
+rel/rel_1c5030.cpp:
 	.text       start:0x001C5030 end:0x001C50A0
 
 rel/twins/t_1c50a0.cpp:
