@@ -2933,6 +2933,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_236568.cpp` | `fn_1_236A84` | 128 | 99.7 | list grow: fn_1_2396A0(new, old, count*elem) memcpy restored; one-word schedule diff (W9 vendor) |
 | `rel/rel_236568.cpp` | `fn_1_236B04` | 296 | 82.6 | pool init: class byte table + size table loops; scheduling differs (W9 vendor) |
 | `rel/rel_236568.cpp` | `fn_1_236C2C` | 164 | 59.0 | chunk free loop via slot 0x10/0xC; scheduling differs (W9 vendor) |
+| `rel/rel_2371b8.cpp` | `fn_1_237200` | 204 | 93.8 | entry release loop + head free; scheduling differs (W9 vendor) |
+| `rel/rel_2371b8.cpp` | `fn_1_2372CC` | 140 | 87.9 | entry append with grow check; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
