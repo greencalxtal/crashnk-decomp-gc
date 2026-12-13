@@ -184,9 +184,14 @@ extern "C" void fn_800A6FB8(M44* m, V3* v) {
 }
 
 // Identity, then scale the diagonal by t.
+#pragma dont_inline on
 extern "C" void fn_800A7088(M44* m, V3* t) {
     fn_800A66FC(m);
-    m->m[0] = t->x;
-    m->m[5] = t->y;
-    m->m[10] = t->z;
+    f32 x = t->x;
+    f32 y = t->y;
+    m->m[0] = x;
+    f32 z = t->z;
+    m->m[5] = y;
+    m->m[10] = z;
 }
+#pragma dont_inline off
