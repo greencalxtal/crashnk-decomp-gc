@@ -3097,6 +3097,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24b11c.cpp` | `fn_1_24B1C8` | 260 | 63.2 | parse: BEGIN_MARKER loop, alloc 0x140 + fn_1_24B074(made,arg0) + fn_1_24AE90, append fn_1_23A1C8 at FC+F8*4, END_MARKER_LIST check; scheduling differs (W9 vendor) |
 | `rel/rel_24b47c.cpp` | `fn_1_24B47C` | 560 | 87.4 | Motor serialize: BEGIN_ACTION/Motor pair, RIGID_BODY, AXIS vec4, ANGULAR_SPEED/GAIN floats, END_ACTION flag 1; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24b47c.cpp` | `fn_1_24B6AC` | 528 | 85.2 | parse: RIGID_BODY via fn_1_2531E4 (no null check), AXIS vec, alloc-first fn_1_257A9C(angular,gain,lbl_1_bss_666EC), fn_1_2886FC tail; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24be0c.cpp` | `fn_1_24BE0C` | 420 | 76.3 | PlanarPrimitive serialize: BEGIN_PRIMITIVE pair, fn_1_24C418(arg0,arg1,oldDepth), PLANE chained fn_1_256BC8 floats from +0x150 obj, fn_1_24C39C, END_PRIMITIVE; scheduling differs (W9 vendor) |
+| `rel/rel_24be0c.cpp` | `fn_1_24BFB0` | 372 | 76.0 | parse: fn_1_24C69C, PLANE floats, fn_1_2919C0(body,&def{type=3}) to +0x150, +0x54 stamp, fn_1_24C62C; def +0x5C is retail ambient f31 (uninitialized local here), dead rodata inits dropped (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
