@@ -10540,7 +10540,7 @@ rel/rel_17bd40.cpp:
 rel/twins/t_17bf20.cpp:
 	.text       start:0x0017BF20 end:0x0017BF80
 
-auto/tu_17bf80.cpp:
+rel/rel_17bf80.cpp:
 	.text       start:0x0017BF80 end:0x0017C19C
 
 rel/twins/t_17c19c.cpp:
