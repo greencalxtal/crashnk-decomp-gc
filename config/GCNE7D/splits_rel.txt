@@ -16436,7 +16436,7 @@ rel/rel_218ab8.cpp:
 rel/twins/t_218b8c.cpp:
 	.text       start:0x00218B8C end:0x00218BAC
 
-auto/tu_218bac.cpp:
+rel/rel_218bac.cpp:
 	.text       start:0x00218BAC end:0x00218DF4
 
 rel/twins/t_218df4.cpp:
