@@ -15612,7 +15612,7 @@ rel/twins/t_20748c.cpp:
 rel/twins/t_20749c.cpp:
 	.text       start:0x0020749C end:0x002074A4
 
-auto/tu_2074a4.cpp:
+rel/rel_2074a4.cpp:
 	.text       start:0x002074A4 end:0x00207588
 
 rel/twins/t_207588.cpp:
