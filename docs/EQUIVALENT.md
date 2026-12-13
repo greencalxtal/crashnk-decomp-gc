@@ -3229,6 +3229,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_259f98.cpp` | `fn_1_259F98` | 92 | 95.2 | fn_1_2348C8(self), vtable 357A8 stamp, float args at +0x1C/+0x20; scheduling differs (W10 vendor) |
 | `rel/rel_259f98.cpp` | `fn_1_259FF4` | 308 | 64.3 | entry walk fn_1_2AA8D8/fn_1_2AA8E0, type-1 entries add -self fields into elem +0x80..+0x98; float scheduling differs (W10 vendor) |
 | `rel/rel_25a228.cpp` | `fn_1_25A228` | 264 | 87.9 | ctor: fn_1_25A4E4, vtable 35884 stamp, 0x1C/0x28/0x60 sub-objects via fn_1_25AFB4(made+8,&a,&b), fn_1_2A06E8, fn_1_25B154, fn_1_25B340 prime; scheduling differs (W10 vendor) |
+| `rel/rel_25ac80.cpp` | `fn_1_25AC80` | 116 | 88.6 | arg3(r6)==1 slot +0x24 call, slot +0xC + fn_1_2A6B1C when *(self+0x24) null, returns 0; scheduling differs (W10 vendor) |
+| `rel/rel_25ac80.cpp` | `fn_1_25ACF4` | 176 | 41.8 | tree find-or-insert: descend +0/+4 recording prev/found, exact key returns found+0xC else fn_1_25AFD4(arg0,prev,flags,&tmp) returns arg0+0xC; loop rotation differs (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
