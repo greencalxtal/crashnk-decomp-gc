@@ -2866,6 +2866,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 96.5 | record find: same loop/compare; index/offset registers rotated vs retail (r6/r7 vs r7/r5) (W9 vendor) |
 | `rel/rel_2311d8.cpp` | `fn_1_23121C` | 116 | 83.1 | child+self slot8 release (object in second arg register): same loads/stores/calls; vtable temp register and dead duplicate beq differ (W9 vendor) |
 | `rel/rel_2312f0.cpp` | `fn_1_2312F0` | 396 | 24.3 | name lookup: record find, strcmp/fn_8003D81C(name, entry word) both branches, fn_1_253160 probe loop; same calls/stores/args as retail (audit clean), GC/2.7 callee-saved rotation differs throughout (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2315E0` | 468 | 56.9 | name-selected value apply through slot 0x38: same calls/stores (fn_1_253160 takes (probe, item); r5-r7 are dead leftovers); scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2317B4` | 160 | 84.4 | forwarding pair to fn_1_27B294/fn_1_27B2B8 with reloaded +0x14; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231854` | 56 | 70.7 | forward to fn_1_27B2DC on +0x64->+0x14; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_23188C` | 300 | 84.3 | list removal mirror: fn_1_27B13C(obj14, arg1) two-arg call restored; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2319E4` | 344 | 86.9 | list append mirror with fn_1_231E50 inserts; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231B68` | 676 | 49.8 | descriptor build: fn_1_2F2114 takes entry f1 plus 11 default floats, fn_1_28F4A8(obj) passthrough, fn_1_2921D8(obj, +0x20 word); scheduling/local layout differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231E50` | 936 | 0.0 | vector<8-byte>::insert: fprintf/abort length path, doubling realloc via fn_1_236CD0, tail move/backward shift/fill with self-reference adjustment (adapted from equiv_2632ec shape); objdiff reports no fuzzy for this symbol (audit aligns 234/239 insns) (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
