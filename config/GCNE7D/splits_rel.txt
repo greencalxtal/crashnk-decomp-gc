@@ -14510,7 +14510,7 @@ auto/tu_1e8bb8.cpp:
 rel/twins/t_1e8e0c.cpp:
 	.text       start:0x001E8E0C end:0x001E8E34
 
-auto/tu_1e8e34.cpp:
+rel/rel_1e8e34.cpp:
 	.text       start:0x001E8E34 end:0x001E8F88
 
 rel/twins/t_1e8f88.cpp:
