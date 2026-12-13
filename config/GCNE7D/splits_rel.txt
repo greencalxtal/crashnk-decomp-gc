@@ -11076,7 +11076,7 @@ rel/equiv_1888b0.cpp:
 rel/twins/t_1889cc.cpp:
 	.text       start:0x001889CC end:0x001889F4
 
-auto/tu_1889f4.cpp:
+rel/rel_1889f4.cpp:
 	.text       start:0x001889F4 end:0x00188B40
 
 rel/twins/t_188b40.cpp:
