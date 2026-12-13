@@ -14949,7 +14949,7 @@ rel/rel_1f2e38.cpp:
 rel/twins/t_1f2f84.cpp:
 	.text       start:0x001F2F84 end:0x001F2FE8
 
-auto/tu_1f2fe8.cpp:
+rel/rel_1f2fe8.cpp:
 	.text       start:0x001F2FE8 end:0x001F3164
 
 rel/twins/t_1f3164.cpp:
