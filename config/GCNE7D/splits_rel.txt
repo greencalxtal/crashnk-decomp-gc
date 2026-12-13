@@ -19144,7 +19144,7 @@ rel/rel_252568.cpp:
 rel/rel_2526b8.cpp:
 	.text       start:0x002526B8 end:0x0025274C
 
-auto/tu_25274c.cpp:
+rel/rel_25274c.cpp:
 	.text       start:0x0025274C end:0x00252764
 
 rel/twins/t_252764.cpp:
