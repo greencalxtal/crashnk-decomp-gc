@@ -15149,7 +15149,7 @@ rel/rel_1f8144.cpp:
 rel/twins/t_1f82a0.cpp:
 	.text       start:0x001F82A0 end:0x001F82F4
 
-auto/tu_1f82f4.cpp:
+rel/rel_1f82f4.cpp:
 	.text       start:0x001F82F4 end:0x001F8414
 
 rel/twins/t_1f8414.cpp:
