@@ -14358,7 +14358,7 @@ rel/rel_1e5148.cpp:
 rel/twins/t_1e5264.cpp:
 	.text       start:0x001E5264 end:0x001E52AC
 
-auto/tu_1e52ac.cpp:
+rel/rel_1e52ac.cpp:
 	.text       start:0x001E52AC end:0x001E543C
 
 rel/twins/t_1e543c.cpp:
