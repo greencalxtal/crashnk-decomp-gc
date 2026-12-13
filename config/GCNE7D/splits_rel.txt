@@ -17088,7 +17088,7 @@ rel/rel_229220.cpp:
 rel/twins/t_229374.cpp:
 	.text       start:0x00229374 end:0x002293C8
 
-auto/tu_2293c8.cpp:
+rel/rel_2293c8.cpp:
 	.text       start:0x002293C8 end:0x002295AC
 
 rel/equiv_2295ac.cpp:
