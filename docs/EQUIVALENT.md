@@ -3226,6 +3226,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_264330.cpp` | `fn_1_264330` | 152 | 94.2 | lazy singleton: 0x70 object via fn_1_265FBC, publish to lbl_1_bss_66B44, fn_1_2372CC register; scheduling differs (W10 vendor) |
 | `rel/rel_257654.cpp` | `fn_1_257654` | 312 | 62.8 | float transform over +0/+10/+14/+18 fields with 0.5f factor; retail stores the ambient f0 at +0x1C (caller leaves it there) and schedules the expression tree differently (W10 vendor) |
 | `rel/rel_257cd4.cpp` | `fn_1_257CD4` | 320 | 70.7 | conjugate float transform (negated middle fields of arg2), 0.5f from lbl_1_rodata_19C28; ambient f0 store at +0x1C and scheduling differ as in fn_1_257654 (W10 vendor) |
+| `rel/rel_259f98.cpp` | `fn_1_259F98` | 92 | 95.2 | fn_1_2348C8(self), vtable 357A8 stamp, float args at +0x1C/+0x20; scheduling differs (W10 vendor) |
+| `rel/rel_259f98.cpp` | `fn_1_259FF4` | 308 | 64.3 | entry walk fn_1_2AA8D8/fn_1_2AA8E0, type-1 entries add -self fields into elem +0x80..+0x98; float scheduling differs (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
