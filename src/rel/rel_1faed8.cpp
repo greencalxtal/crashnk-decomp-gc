@@ -83,8 +83,6 @@ struct ArgED8 {
     void* f0;    // +0x00
     void* f4;    // +0x04
     u32 f8;      // +0x08
-    u8 byte9;    // +0x09
-    u8 byteA;    // +0x0A
     u8 byteC;    // +0x0C
     u8 byteD;    // +0x0D
     u8 byteE;    // +0x0E
@@ -102,6 +100,7 @@ struct Arg4D0 {
     f32 f2C;   // +0x2C
     f32 f30;   // +0x30
     u32 f34;   // +0x34
+    u8 pad38[4];   // +0x38
     void* arr3C; // +0x3C
     f32 f40;   // +0x40
     Rt* f44;   // +0x44
@@ -271,6 +270,7 @@ struct Self328 {
 };
 
 struct Ctx328 {
+    u8 pad00[0x10];
     void* f10Holder;  // +0x10
     u8 pad14[0x44 - 0x14];
     s32* arr44;       // +0x44
@@ -336,9 +336,9 @@ extern "C" s32 fn_1_1FB4D0(Self* arg0, Arg4D0* arg1) {
     }
     if (arg0->fC == 0) {
         Rt* sp8 = fn_800ACECC(fn_8005A8B4(arg0));
-        ((Vec3*)sp8)->x = arg0->f20;
-        ((Vec3*)sp8)->y = arg0->f24;
-        ((Vec3*)sp8)->z = arg0->f28;
+        *(f32*)((char*)sp8 + 8) = arg0->f20;
+        *(f32*)((char*)sp8 + 0xC) = arg0->f24;
+        *(f32*)((char*)sp8 + 0x10) = arg0->f28;
         f32 mx = arg0->f1C->f18;
         if (!(mx > arg0->f1C->f1C))
             mx = arg0->f1C->f1C;
@@ -361,9 +361,9 @@ extern "C" void fn_1_1FB714(Self* arg0, u8 arg1) {
         }
         if (arg0->fC == 0) {
             Rt* sp8 = fn_800ACECC(fn_8005A8B4(arg0));
-            ((Vec3*)sp8)->x = arg0->f20;
-            ((Vec3*)sp8)->y = arg0->f24;
-            ((Vec3*)sp8)->z = arg0->f28;
+            *(f32*)((char*)sp8 + 8) = arg0->f20;
+            *(f32*)((char*)sp8 + 0xC) = arg0->f24;
+            *(f32*)((char*)sp8 + 0x10) = arg0->f28;
             f32 mx = arg0->f1C->f18;
             if (!(mx > arg0->f1C->f1C))
                 mx = arg0->f1C->f1C;
