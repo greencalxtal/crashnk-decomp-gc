@@ -2054,12 +2054,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_184068.cpp` | `fn_1_18419C` | 376 | 65.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_184068.cpp` | `fn_1_184314` | 1012 | 43.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_184068.cpp` | `fn_1_184708` | 492 | 79.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_184068.cpp` | `fn_1_1848F4` | 724 | 54.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_184068.cpp` | `fn_1_184BC8` | 4280 | 59.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_184068.cpp` | `fn_1_185C94` | 44 | 99.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_1848F4` | 724 | 80.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_184BC8` | 4280 | 59.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_184068.cpp` | `fn_1_185CC0` | 120 | 97.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_184068.cpp` | `fn_1_185D38` | 792 | 70.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_184068.cpp` | `fn_1_186050` | 2256 | 35.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_184068.cpp` | `fn_1_186050` | 2256 | 38.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_18698c.cpp` | `fn_1_18698C` | 124 | 78.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_18698c.cpp` | `fn_1_186A08` | 144 | 74.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186af0.cpp` | `fn_1_186DBC` | 28 | 62.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |

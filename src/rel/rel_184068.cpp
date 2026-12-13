@@ -60,7 +60,7 @@ extern "C" void fn_8012DC94(void* a, void* b);
 extern "C" void fn_801173DC(void* obj, const void* a, float b);
 extern "C" void* fn_80117ADC();
 extern "C" s32 fn_801362B8(void* arg1, void* arg0);
-extern "C" s32 fn_80132F74(void* a, void* b, void* c);
+extern "C" s32 fn_80132F74(void* a, void* b, void* c, s32 d, s32 e, s32 f, s32* g, s32 h);
 extern "C" s32 fn_801334C8(void* a, void* b, s32 c, s32 d, s32* e, s32 f);
 extern "C" u64 __cvt_dbl_usll(double v);
 extern "C" float __cvt_sll_flt(u32 hi, u32 lo);
@@ -71,11 +71,11 @@ extern "C" void fn_800FD42C(void* a, void* b, ...);
 extern "C" void fn_800FD4C4(void* a);
 extern "C" void* fn_1_E9180(void** sub);
 extern "C" u32 fn_1_E9188(void** sub);
-extern "C" u32 fn_1_E9190(void** sub);
-extern "C" void* fn_1_E9350(void** sub, u32 index);
+extern "C" s32 fn_1_E9190(void* sub);
+extern "C" void* fn_1_E9350(void* sub, u32 index);
 extern "C" void** fn_1_E9364();
-extern "C" u32 fn_1_E9374();
-extern "C" void** fn_1_E9428(s32 a, u32 b);
+extern "C" u32 fn_1_E9374(void* list);
+extern "C" void* fn_1_E9428(void* sub, u32 index);
 extern "C" s64 fn_1_18419C(void* arg0, s32 arg1);
 extern "C" void fn_800EF6B8(void* obj, void* a, s32 b, s32 c, s32 d);
 
@@ -138,6 +138,7 @@ extern void** lbl_802408D8;
 extern void** lbl_80240950;
 extern void** lbl_80242298;
 extern float lbl_1_rodata_16FF0;
+extern float lbl_1_rodata_17020;
 extern float lbl_1_rodata_16FF4;
 extern float lbl_1_rodata_17004;
 
@@ -341,6 +342,7 @@ struct Arg314 {
     float f5C;        // +0x5C
     u8 pad60[0x64 - 0x60];
     float v64[16];    // +0x64..+0xA3 (matrix block)
+    u32 padA4;        // +0xA4
     s32 fA8;          // +0xA8
     u32 fAC;          // +0xAC
     float fB0;        // +0xB0
@@ -565,7 +567,7 @@ struct Obj8F4 {
 extern "C" void* fn_1_1848F4(void* arg0, void* arg1);
 
 extern "C" void* fn_1_1848F4(void* arg0, void* arg1) {
-    if (fn_8005A5AC(arg0, 0) != 0) {
+    if (fn_8005A5AC(arg0, arg1) != 0) {
         return arg0;
     }
     if (fn_8005A5AC(arg0, lbl_802408D8) != 0) {
@@ -578,7 +580,43 @@ extern "C" void* fn_1_1848F4(void* arg0, void* arg1) {
             if (fn_8005A5AC(child, arg1) != 0) {
                 found = child;
             } else if (fn_8005A5AC(child, lbl_802408D8) != 0) {
-                found = fn_1_1848F4(child, arg1);
+                Sub* cont2 = *(Sub**)((char*)child + 0x1C);
+                s32 count2 = cont2 != 0 ? cont2->count : 0;
+                for (s32 j = 0; j < count2 && found == 0; j++) {
+                    void* gc = cont2->items[j];
+                    if (fn_8005A5AC(gc, arg1) != 0) {
+                        found = gc;
+                    } else if (fn_8005A5AC(gc, lbl_802408D8) != 0) {
+                        Sub* cont3 = *(Sub**)((char*)gc + 0x1C);
+                        s32 count3 = cont3 != 0 ? cont3->count : 0;
+                        for (s32 k = 0; k < count3 && found == 0; k++) {
+                            void* ggc = cont3->items[k];
+                            if (fn_8005A5AC(ggc, arg1) != 0) {
+                                found = ggc;
+                            } else if (fn_8005A5AC(ggc, lbl_802408D8) != 0) {
+                                s32 count4 = 0;
+                                if (fn_1_E9188((void**)((char*)ggc + 0x1C)) != 0) {
+                                    count4 = fn_1_E9374(fn_1_E9180((void**)((char*)ggc + 0x1C)));
+                                }
+                                for (s32 m = 0; m < count4 && found == 0; m++) {
+                                    void* deep = fn_1_E9428(*(void**)((char*)ggc + 0x1C), m);
+                                    if (fn_8005A5AC(deep, arg1) != 0) {
+                                        found = deep;
+                                    } else if (fn_8005A5AC(deep, fn_1_E9364()) != 0) {
+                                        s32 cnt = fn_1_E9190(deep);
+                                        for (s32 o = 0; o < cnt && found == 0; o++) {
+                                            void* sub = fn_1_E9350(deep, o);
+                                            void* rec = fn_1_1848F4(sub, arg1);
+                                            if (rec != 0) {
+                                                found = rec;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
             }
             if (found != 0) {
                 return found;
@@ -1128,12 +1166,14 @@ typedef s64 (*SlotF0Fn)(void* self);
 typedef s64 (*SlotF8Fn3)(void* self, s32 a, void* b);
 typedef void* (*Slot9C2Fn)(void* self, s32 a, void* b);
 
-extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 arg5, s32* arg6, s32 arg7) {
+typedef s32 (*Slot90Fn)(void* self);
+
+extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg3, s32 arg4, s32 arg5, s32* arg6, s32 arg7) {
     Pool498B0* pool = &lbl_1_bss_498B0;
     void** obj = arg0;
-    if (((SlotE4Fn*)((void**)*obj)[0])[0xE4 / 4](*obj, (void*)&lbl_1_bss_498B0) & 1) {
+    if (((SlotE4Fn*)((void**)*obj)[0])[0xE4 / 4](*obj, arg1) & 1) {
         if (((SlotE4Fn*)((void**)*obj)[0])[0xE4 / 4](*obj, obj) & 2) {
-            return fn_80132F74(obj, arg1, arg2);
+            return fn_80132F74(obj, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
         }
         s64 t0 = ((SlotF0Fn*)((void**)*obj)[0])[0xF0 / 4](*obj);
         Sub* cont38 = *(Sub**)((char*)*obj + 0x38);
@@ -1145,7 +1185,6 @@ extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 ar
         s64 lastPair = (((s64)last->f4 << 32) | (u32)last->f0);
         s64 base = ((SlotF8Fn3*)((void**)*obj)[0])[0xF8 / 4](*obj, (s32)cont38->count, (void*)cont38->items);
         s64 lowPair = firstPair + base;
-        s64 highPair = lastPair + base;
         s64 t3 = ((SlotF8Fn3*)((void**)*obj)[0])[0xF8 / 4](*obj, 0, 0);
         if (t3 == 0) {
             Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
@@ -1154,8 +1193,9 @@ extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 ar
             arg2->z = v->z;
             return 1;
         }
+        s32 mode = *(s32*)((char*)*obj + 0x24);
+        s64 sum;
         if (lowPair < 0) {
-            s32 mode = *(s32*)((char*)*obj + 0x24);
             if (mode == 1) {
                 Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, lastIdx, 0);
                 arg2->x = v->x;
@@ -1163,7 +1203,7 @@ extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 ar
                 arg2->z = v->z;
                 return 1;
             }
-            if (mode == 3 || mode == 0) {
+            if (mode == 3 || mode == 0 || mode == 2) {
                 if (pool->f4E0 == 0) {
                     pool->f4DC = 0;
                     pool->f4D8 = 0;
@@ -1178,61 +1218,36 @@ extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 ar
                 s64 den = t3;
                 s64 remHi;
                 s64 remLo;
+                s32 q;
                 if (pool->f4DC == (s32)num && pool->f4D8 == (s32)(num >> 32) && pool->f4EC == (s32)den && pool->f4E8 == (s32)(den >> 32)) {
                     remHi = pool->f4F8;
                     remLo = pool->f4FC;
+                    q = pool->f4F4;
                 } else {
                     pool->f4DC = (s32)num;
                     pool->f4D8 = (s32)(num >> 32);
                     pool->f4EC = (s32)den;
                     pool->f4E8 = (s32)(den >> 32);
-                    u64 q = (u64)num / (u64)den;
-                    pool->f4F4 = (s32)q;
-                    s64 r = (s64)num - (s64)q * den;
+                    u64 qq = (u64)num / (u64)den;
+                    q = (s32)qq;
+                    pool->f4F4 = q;
+                    s64 r = (s64)num - (s64)qq * den;
                     pool->f4FC = (s32)r;
                     remLo = r;
                     remHi = (s32)(r >> 32);
                     pool->f4F8 = (s32)remHi;
                 }
-                s64 sum = firstPair + remLo + ((remHi) << 32);
-                if (*arg6 != 1 && sum < 0) {
-                    *arg6 = 1;
+                remHi &= 0xFFFFFFFFLL;
+                remLo &= 0xFFFFFFFFLL;
+                if (mode == 2) {
+                    sum = (q & 1) ? (lowPair - remLo - (remHi << 32)) : (firstPair + remLo + (remHi << 32));
+                } else {
+                    sum = firstPair + remLo + (remHi << 32);
+                    if (*arg6 != 1 && sum < 0) {
+                        *arg6 = 1;
+                    }
                 }
-                if (lastPair >= 0) {
-                    s32 idx = *arg6;
-                    if (idx < 0) {
-                        idx = 0;
-                    }
-                    while (idx < cont38->count) {
-                        EntryCC0* kc = (EntryCC0*)cont38->items + idx;
-                        s64 kv = (((s64)kc->f4 << 32) | (u32)kc->f0);
-                        if (kv >= 0) {
-                            break;
-                        }
-                        idx++;
-                    }
-                    *arg6 = idx;
-                    EntryCC0* e0 = (EntryCC0*)cont38->items + (idx - 1);
-                    EntryCC0* e1 = (EntryCC0*)cont38->items + idx;
-                    s64 span = (((s64)e1->f4 << 32) | (u32)e1->f0) - (((s64)e0->f4 << 32) | (u32)e0->f0);
-                    float ratio = span == 0 ? 0.0f : (float)(sum - (((s64)e0->f4 << 32) | (u32)e0->f0)) / (float)span;
-                    *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
-                    void* cont3C = *(void**)((char*)*obj + 0x3C);
-                    if (cont3C == 0) {
-                        void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
-                        fn_800AD840(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, idx - 1, 0), a, ratio);
-                    } else {
-                        void* items3C = *(void**)((char*)cont3C + 0x10);
-                        void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, (idx * 2 + 1) * 0xC, items3C);
-                        fn_800AD9F4(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, idx - 1, 0), (char*)items3C + idx * 0x18, (char*)items3C + (idx * 2 + 1) * 0xC, a, ratio);
-                    }
-                    return 1;
-                }
-            }
-            if (mode == 2) {
-                return 1;
-            }
-            {
+            } else {
                 Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
                 arg2->x = v->x;
                 arg2->y = v->y;
@@ -1240,10 +1255,73 @@ extern "C" s32 fn_1_186050(void** arg0, void* arg1, Vec3* arg2, s32 arg4, s32 ar
                 return 1;
             }
         } else {
-            Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
-            arg2->x = v->x;
-            arg2->y = v->y;
-            arg2->z = v->z;
+            if (delta < 0) {
+                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
+                arg2->x = v->x;
+                arg2->y = v->y;
+                arg2->z = v->z;
+                return 1;
+            }
+            sum = delta;
+        }
+        if (lastPair < 0) {
+            if (mode == 3) {
+                s32 idx = lastIdx;
+                s64 span = lowPair - lastPair;
+                float spanF = (float)span;
+                float ratio = spanF < lbl_1_rodata_17020 ? 0.0f : (float)(sum - lastPair) / spanF;
+                *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
+                void* cont3C = *(void**)((char*)*obj + 0x3C);
+                if (cont3C == 0) {
+                    void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
+                    fn_800AD840(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, idx, 0), a, ratio);
+                } else {
+                    void* items3C = *(void**)((char*)cont3C + 0x10);
+                    void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, (idx * 2 + 1) * 0xC, items3C);
+                    fn_800AD9F4(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, idx, 0), (char*)items3C + idx * 0x18, (char*)items3C + (idx * 2 + 1) * 0xC, a, ratio);
+                }
+                return 1;
+            }
+            {
+                s32 slotVal = ((Slot90Fn*)((void**)*obj)[0])[0x90 / 4](*obj);
+                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, slotVal - 1, 0);
+                arg2->x = v->x;
+                arg2->y = v->y;
+                arg2->z = v->z;
+                return 1;
+            }
+        }
+        {
+            s32 idx = *arg6;
+            if (idx < 0) {
+                idx = 0;
+            }
+            while (idx < cont38->count) {
+                EntryCC0* kc = (EntryCC0*)cont38->items + idx;
+                s64 kv = (((s64)kc->f4 << 32) | (u32)kc->f0);
+                if (kv >= 0) {
+                    break;
+                }
+                idx++;
+            }
+            *arg6 = idx;
+            EntryCC0* e0 = (EntryCC0*)cont38->items + (idx - 1);
+            EntryCC0* e1 = (EntryCC0*)cont38->items + idx;
+            s64 e0Pair = (((s64)e0->f4 << 32) | (u32)e0->f0);
+            s64 span = (((s64)e1->f4 << 32) | (u32)e1->f0) - e0Pair;
+            float spanF = (float)span;
+            float ratio = spanF < lbl_1_rodata_17020 ? 0.0f : (float)(sum - e0Pair) / spanF;
+            *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
+            void* cont3C = *(void**)((char*)*obj + 0x3C);
+            s32 var15 = idx - 1;
+            if (cont3C == 0) {
+                void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, 0, 0);
+                fn_800AD840(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, var15, 0), a, ratio);
+            } else {
+                void* items3C = *(void**)((char*)cont3C + 0x10);
+                void* a = ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, (var15 * 2 + 1) * 0xC, items3C);
+                fn_800AD9F4(arg2, ((Slot9C2Fn*)((void**)*obj)[0])[0x9C / 4](*obj, var15, 0), (char*)items3C + var15 * 0x18, (char*)items3C + (var15 * 2 + 1) * 0xC, a, ratio);
+            }
             return 1;
         }
     } else {
