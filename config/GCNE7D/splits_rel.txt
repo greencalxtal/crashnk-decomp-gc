@@ -10770,7 +10770,7 @@ auto/tu_17ff4c.cpp:
 rel/twins/t_180208.cpp:
 	.text       start:0x00180208 end:0x00180230
 
-auto/tu_180230.cpp:
+rel/rel_180230.cpp:
 	.text       start:0x00180230 end:0x00180384
 
 rel/twins/t_180384.cpp:
