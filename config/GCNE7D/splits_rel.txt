@@ -12263,7 +12263,7 @@ rel/rel_19c250.cpp:
 rel/twins/t_19c3c4.cpp:
 	.text       start:0x0019C3C4 end:0x0019C3EC
 
-auto/tu_19c3ec.cpp:
+rel/rel_19c3ec.cpp:
 	.text       start:0x0019C3EC end:0x0019C538
 
 rel/twins/t_19c538.cpp:
