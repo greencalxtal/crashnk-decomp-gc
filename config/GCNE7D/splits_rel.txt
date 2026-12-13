@@ -19100,7 +19100,7 @@ rel/twins/t_2511cc.cpp:
 rel/twins/t_2511dc.cpp:
 	.text       start:0x002511DC end:0x002511E4
 
-auto/tu_2511e4.cpp:
+rel/rel_2511e4.cpp:
 	.text       start:0x002511E4 end:0x00251B38
 
 rel/twins/t_251b38.cpp:
