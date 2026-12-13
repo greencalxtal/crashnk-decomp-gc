@@ -3264,6 +3264,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2592ac.cpp` | `fn_1_2592E8` | 272 | 53.3 | builds four float quads from src fields (4th elements uninitialized in retail) into copies for fn_1_2A028C; register allocation differs (W10 vendor) |
 | `rel/rel_2592ac.cpp` | `fn_1_2593F8` | 60 | 80.7 | twin of fn_1_2592AC; scheduling differs (W10 vendor) |
 | `rel/rel_2592ac.cpp` | `fn_1_259434` | 100 | 80.4 | float copy skipping +0xC; scheduling differs (W10 vendor) |
+| `rel/rel_26a1a0.cpp` | `fn_1_26A1E0` | 276 | 64.0 | record iteration with fn_1_270D60 pair copies and slot+0xC stamp struct (1B400/1B408 words); scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
