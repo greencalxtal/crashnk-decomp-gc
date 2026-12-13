@@ -14268,7 +14268,7 @@ auto/tu_1e2d40.cpp:
 rel/twins/t_1e2f08.cpp:
 	.text       start:0x001E2F08 end:0x001E2F30
 
-auto/tu_1e2f30.cpp:
+rel/rel_1e2f30.cpp:
 	.text       start:0x001E2F30 end:0x001E3074
 
 rel/twins/t_1e3074.cpp:
