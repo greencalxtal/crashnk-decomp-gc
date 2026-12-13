@@ -15530,7 +15530,7 @@ rel/rel_204ee4.cpp:
 rel/rel_204eec.cpp:
 	.text       start:0x00204EEC end:0x00204EF8
 
-auto/tu_204ef8.cpp:
+rel/rel_204ef8.cpp:
 	.text       start:0x00204EF8 end:0x002063D0
 
 rel/twins/t_2063d0.cpp:
