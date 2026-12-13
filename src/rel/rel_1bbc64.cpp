@@ -47,8 +47,8 @@ u32 fn_80046988(s32 size);
 u32 fn_8004679C();
 void fn_8006BD54(void* block, void* header);
 void fn_800590E4(void* p);
-void* fn_80056688(const char* name);
-u8 fn_8005A5AC(s32 v);
+void* fn_80056688(void* meta, const char* name);
+u8 fn_8005A5AC(void* p, s32 v);
 void fn_1_1CA9EC(void* a);
 void fn_8016680C(void* a, void* b);
 void fn_80166874(void* a, void* b);
@@ -140,9 +140,9 @@ extern "C" void fn_1_1BBC64(Overlay* arg0, void* arg1, void* arg2) {
     lbl_1_bss_5F658 = 1;
     void* node = scr->f68;
     void** vt = *(void***)node;
-    ((void (*)(void*))vt[0x4C / 4])(node);
-    void* var = fn_80056688(lbl_1_data_25500 + 0x104);
-    if ((var == 0) || (fn_8005A5AC(lbl_80233D30) == 0)) {
+    void* res19 = ((void* (*)(void*))vt[0x4C / 4])(node);
+    void* var = fn_80056688(res19, lbl_1_data_25500 + 0x104);
+    if ((var == 0) || (fn_8005A5AC(var, lbl_80233D30) == 0)) {
         var = 0;
     }
     s32 off = *(s32*)((char*)var + 8);
