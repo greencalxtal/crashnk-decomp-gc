@@ -19420,7 +19420,7 @@ rel/twins/t_259098.cpp:
 rel/equiv_2590c4.cpp:
 	.text       start:0x002590C4 end:0x002591C8
 
-auto/tu_2591c8.cpp:
+rel/rel_2591c8.cpp:
 	.text       start:0x002591C8 end:0x0025927C
 
 rel/twins/t_25927c.cpp:
