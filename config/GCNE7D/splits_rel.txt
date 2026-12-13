@@ -16183,7 +16183,7 @@ auto/tu_212554.cpp:
 rel/twins/t_2126a0.cpp:
 	.text       start:0x002126A0 end:0x002126C8
 
-auto/tu_2126c8.cpp:
+rel/rel_2126c8.cpp:
 	.text       start:0x002126C8 end:0x00212814
 
 rel/twins/t_212814.cpp:
