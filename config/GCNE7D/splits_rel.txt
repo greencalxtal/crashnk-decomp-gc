@@ -13518,7 +13518,7 @@ rel/rel_1c886c.cpp:
 rel/equiv_1c898c.cpp:
 	.text       start:0x001C898C end:0x001C8A20
 
-auto/tu_1c8a20.cpp:
+rel/rel_1c8a20.cpp:
 	.text       start:0x001C8A20 end:0x001C912C
 
 rel/rel_1c912c.cpp:
