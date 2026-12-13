@@ -2865,6 +2865,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_230be4.cpp` | `fn_1_230F80` | 436 | 90.0 | record removal: fn_1_23121C second-arg object releases, entry shift-down; same calls/stores as retail; loop addi scheduling differs (W9 vendor) |
 | `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 96.5 | record find: same loop/compare; index/offset registers rotated vs retail (r6/r7 vs r7/r5) (W9 vendor) |
 | `rel/rel_2311d8.cpp` | `fn_1_23121C` | 116 | 83.1 | child+self slot8 release (object in second arg register): same loads/stores/calls; vtable temp register and dead duplicate beq differ (W9 vendor) |
+| `rel/rel_2312f0.cpp` | `fn_1_2312F0` | 396 | 24.3 | name lookup: record find, strcmp/fn_8003D81C(name, entry word) both branches, fn_1_253160 probe loop; same calls/stores/args as retail (audit clean), GC/2.7 callee-saved rotation differs throughout (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
