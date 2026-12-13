@@ -89,7 +89,6 @@ extern "C" void fn_1_20C568() {
     Rt* sp18 = 0;
     Rt* sp14 = 0;
     Rt* sp10 = 0;
-    fn_8004E1C0();
     Rt* spC = (Rt*)fn_80100948(fn_8004E1C0());
     if (lbl_1_bss_5C9F4 == 0 || (((Holder*)lbl_1_bss_5C9F4)->f24 & 4) == 0)
         fn_1_20A84C();
