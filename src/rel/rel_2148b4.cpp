@@ -15,8 +15,8 @@ void fn_800281F0(void* vec, s32 n, s32 elem);
 void fn_800282F4(void* vec, s32 n, s32 elem);
 void fn_800288A4(void* vec, s32 n);
 void* fn_1_E9428(void* list, s32 idx);
-void* fn_1_214D3C(s32 idx);
-void fn_1_214D4C(void* list);
+void* fn_1_214D3C(void* list, s32 idx);
+void* fn_1_214D4C(void** listField);
 s32 fn_1_E9374(void* list);
 f32 fn_1_214D18(f32 v);
 }
@@ -138,16 +138,14 @@ extern "C" void fn_1_214A84(void* arg0_, f32 farg0) {
                 item->scale = prod3;
                 s32 count4 = item->list->count;
                 for (s32 i4 = 0; i4 < count4; i4++) {
-                    fn_1_214D4C(item->list);
-                    Node* node = (Node*)fn_1_214D3C(i4);
+                    Node* node = (Node*)fn_1_214D3C(fn_1_214D4C((void**)&item->list), i4);
                     f32 prod4 = item->scale * (node->f1C * node->f20);
                     node->dirty = fn_1_214D18(node->scale - prod4) > lbl_1_rodata_17790;
                     node->scale = prod4;
-                    fn_1_214D4C(node->list);
+                    fn_1_214D4C((void**)&node->list);
                     s32 count5 = fn_1_E9374(node->list);
                     for (s32 i5 = 0; i5 < count5; i5++) {
-                        fn_1_214D4C(node->list);
-                        Node* child2 = (Node*)fn_1_214D3C(i5);
+                        Node* child2 = (Node*)fn_1_214D3C(fn_1_214D4C((void**)&node->list), i5);
                         fn_1_214A84(child2, node->scale);
                     }
                 }
