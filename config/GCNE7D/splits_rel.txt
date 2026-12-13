@@ -19276,7 +19276,7 @@ rel/rel_255d38.cpp:
 rel/rel_255ea8.cpp:
 	.text       start:0x00255EA8 end:0x00255F44
 
-auto/tu_255f44.cpp:
+rel/rel_255f44.cpp:
 	.text       start:0x00255F44 end:0x002561B8
 
 rel/twins/t_2561b8.cpp:
