@@ -2585,6 +2585,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bf924.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1bf924.cpp` | `fn_1_1BFC38` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 67.1 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 98.8 | GUI screen-manager construction: stack-resident RefBox locals reproduce retail frame/calls (fn_800A7F1C/6FB8/786C args checked per call site); MWCC also emits the weak RefBox destructor, register allocation differs slightly (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
