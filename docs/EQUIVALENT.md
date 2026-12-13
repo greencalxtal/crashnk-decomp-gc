@@ -2630,6 +2630,17 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a4574.cpp` | `fn_1_1A5C84` | 108 | 100.0 | register chain fn_801483D8/48368/48448(self,*d)/484B8 (kept Equivalent with unit) (W8 rel-gui) |
 | `rel/rel_1a4574.cpp` | `fn_1_1A5CF0` | 360 | 85.3 | destructor: vt 24BE4, +0x1C list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a4574.cpp` | `fn_1_1A5E58` | 264 | 83.2 | destructor: vt 24BF4, +0x44 list teardown, fn_1_1A0468; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDE0C` | 64 | 96.2 | bit test ((1<<idx)&fn_1_1B1AA0(holder))==0; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDE4C` | 296 | 92.6 | state switch via fn_80148DA4(arg0), A32AC probes, F1B4 events; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDF74` | 128 | 96.2 | per-slot BDFF4 dispatch (b8C slots / +0x68 single); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BDFF4` | 1696 | 52.3 | clone-copy transform: memcpy template copies (+4..0x58/0x48), offset adds, BC5B4/BC8E4 draws, text-measure alignment, >=500x400 skip; copy form differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE694` | 236 | 99.0 | screen install: C7A6C/CAB38, f68 swap, BE7C0/BDFF4 dispatch; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE780` | 64 | 96.2 | C7ACC(word) gate + CAB88(*4FD8C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE7C0` | 224 | 100.0 | slot install with A1E28 bracketing (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE8A0` | 68 | 87.3 | bit test via fn_1_1B1AA0(holder); scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BE8E4` | 704 | 78.2 | slot refresh (slot58 gate, 486D8 validity, BFCA8 replace) / scroll window via C014C/C02C0; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BEBA4` | 3348 | 86.5 | directional focus: spatial best-candidate search (abs-float-convert diffs), BFCA8 index step, scroll window adjust; scheduling differs (W8 rel-gui) |
+| `rel/rel_1bde0c.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | slot 0x6C dispatch vs fn_80142B78 by *4AB7C compare; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
