@@ -2935,6 +2935,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_236568.cpp` | `fn_1_236C2C` | 164 | 59.0 | chunk free loop via slot 0x10/0xC; scheduling differs (W9 vendor) |
 | `rel/rel_2371b8.cpp` | `fn_1_237200` | 204 | 93.8 | entry release loop + head free; scheduling differs (W9 vendor) |
 | `rel/rel_2371b8.cpp` | `fn_1_2372CC` | 140 | 87.9 | entry append with grow check; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237618` | 368 | 61.1 | int token reader: whitespace skip, digit/sign validation, terminator set with CR consume; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237788` | 440 | 62.1 | float token reader: '.' allowed first/second, fn_8007CCE8 conversion; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237940` | 128 | 63.0 | whitespace skipper into caller buffer; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_2379C0` | 524 | 64.3 | bounded token reader (two paths by first-read success), terminator table lbl_1_data_340C8, strncpy 0x64 tail; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237BCC` | 100 | 98.8 | short reader via fn_1_237618 + fn_8007DEFC; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237C30` | 100 | 92.6 | int reader twin; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
