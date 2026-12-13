@@ -13648,7 +13648,7 @@ rel/rel_1cdfdc.cpp:
 rel/twins/t_1ce094.cpp:
 	.text       start:0x001CE094 end:0x001CE09C
 
-auto/tu_1ce09c.cpp:
+rel/rel_1ce09c.cpp:
 	.text       start:0x001CE09C end:0x001CE33C
 
 rel/twins/t_1ce33c.cpp:
