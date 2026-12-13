@@ -11917,7 +11917,7 @@ rel/twins/t_195e80.cpp:
 rel/twins/t_195f3c.cpp:
 	.text       start:0x00195F3C end:0x00195F64
 
-auto/tu_195f64.cpp:
+rel/rel_195f64.cpp:
 	.text       start:0x00195F64 end:0x001960B8
 
 rel/twins/t_1960b8.cpp:
