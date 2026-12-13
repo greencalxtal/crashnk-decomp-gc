@@ -11791,7 +11791,7 @@ rel/twins/t_193b24.cpp:
 rel/twins/t_193be0.cpp:
 	.text       start:0x00193BE0 end:0x00193C08
 
-auto/tu_193c08.cpp:
+rel/rel_193c08.cpp:
 	.text       start:0x00193C08 end:0x00193D5C
 
 rel/twins/t_193d5c.cpp:
