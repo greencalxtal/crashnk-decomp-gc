@@ -19646,7 +19646,7 @@ auto/tu_260124.cpp:
 rel/twins/t_260378.cpp:
 	.text       start:0x00260378 end:0x002603D8
 
-auto/tu_2603d8.cpp:
+rel/rel_2603d8.cpp:
 	.text       start:0x002603D8 end:0x00260584
 
 rel/twins/t_260584.cpp:
