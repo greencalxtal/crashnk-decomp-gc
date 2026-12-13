@@ -3008,6 +3008,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23d764.cpp` | `fn_1_23DA64` | 748 | 88.8 | frame convert: fn_801DE9E8(*singleton,&frame), slot 0x20 gate ==2, mwPlyFxSetOutBufSize, fn_1_136A10 pool slots 0x1C/0x2C, manual block-copy fallback, fn_800C916C, slot 0x200 gate; scheduling differs (W9 vendor) |
 | `rel/rel_23d764.cpp` | `fn_1_23DD50` | 36 | 69.4 | base ctor stores: +0=arg1, +4=&lbl_1_data_3471C, *lbl_1_bss_65944=0, +0xA8=0; scheduling differs (W9 vendor) |
 | `rel/rel_23d764.cpp` | `fn_1_23DD74` | 332 | 89.7 | derived ctor: vtable 3471C then 346C8, slot nulling + dead releases, 18B8=fn_800CC6E4(*(*lbl_1_bss_730+0x58)); scheduling differs (W9 vendor) |
+| `rel/rel_23e090.cpp` | `fn_1_23E090` | 80 | 84.2 | fn_801DEF8C(*singleton) + slot 0x28 singleton (arg 1); scheduling differs (W9 vendor) |
+| `rel/rel_23e090.cpp` | `fn_1_23E0E0` | 212 | 79.7 | slot 0x20 poll loop (0x1C kick), pump via *(arg0+4)+0x18 fn ptr while state not 0/4; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
