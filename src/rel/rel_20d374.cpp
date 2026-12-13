@@ -28,8 +28,8 @@ struct Arg374 {
     u8 byteC;   // +0x0C
 };
 
-static inline void group374(VtBig* vt, void* self, s32 n, s32 a458, s32 b458, s32 c458, s32 d458, s32 a440, s32 b440, s32 c440, s32 d440, s32 e440) {
-    vt->slot440(self, n, a440, b440, c440, d440, e440);
+static inline void group374(VtBig* vt, void* self, s32 n, s32 a458, s32 b458, s32 c458, s32 d458, s32 a440, s32 b440, s32 c440, s32 d440) {
+    vt->slot440(self, n, a440, b440, c440, d440);
     vt->slot450(self, n, 0, 0, 0, 1);
     vt->slot468(self, n, 3);
     vt->slot458(self, n, a458, b458, c458, d458);
