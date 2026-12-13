@@ -18179,7 +18179,7 @@ rel/twins/t_241608.cpp:
 rel/twins/t_24167c.cpp:
 	.text       start:0x0024167C end:0x002416E0
 
-auto/tu_2416e0.cpp:
+rel/rel_2416e0.cpp:
 	.text       start:0x002416E0 end:0x002417DC
 
 rel/twins/t_2417dc.cpp:
