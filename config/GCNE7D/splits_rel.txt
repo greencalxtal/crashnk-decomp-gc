@@ -11704,7 +11704,7 @@ rel/twins/t_192458.cpp:
 rel/twins/t_1924d8.cpp:
 	.text       start:0x001924D8 end:0x00192500
 
-auto/tu_192500.cpp:
+rel/rel_192500.cpp:
 	.text       start:0x00192500 end:0x0019264C
 
 rel/twins/t_19264c.cpp:
