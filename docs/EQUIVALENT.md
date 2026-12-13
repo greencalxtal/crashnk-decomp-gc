@@ -2096,6 +2096,54 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1f18b0.cpp` | `fn_1_1F18F0` | 260 | 92.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1f40ac.cpp` | `fn_1_1F40D4` | 84 | 99.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 
+| `rel/rel_1e732c.cpp` | `fn_1_1E732C` | 344 | 70.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7568` | 604 | 66.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E77C4` | 548 | 78.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E79E8` | 48 | 86.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7A2C` | 208 | 72.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7AFC` | 476 | 57.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7D9C` | 180 | 67.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7E50` | 156 | 87.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7EEC` | 188 | 57.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7FA8` | 480 | 78.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E8188` | 1024 | 80.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8648` | 780 | 51.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8954` | 372 | 73.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8AC8` | 144 | 61.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E8FEC` | 204 | 91.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E90B8` | 384 | 99.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E9238` | 132 | 72.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92BC` | 64 | 98.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92FC` | 64 | 98.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E933C` | 252 | 93.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E94E8` | 560 | 88.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE4A4` | 976 | 78.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE874` | 228 | 99.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EECB8` | 828 | 80.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EEFF4` | 104 | 96.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF064` | 428 | 69.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF210` | 416 | 62.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF3B0` | 136 | 37.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFA5C` | 316 | 64.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFB98` | 332 | 65.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFCE4` | 276 | 42.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f13bc.cpp` | `fn_1_1F143C` | 1108 | 66.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F1A6C` | 1592 | 59.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F20A4` | 612 | 62.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F2308` | 208 | 73.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F23D8` | 128 | 78.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F2458` | 620 | 63.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4130` | 156 | 99.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F41CC` | 260 | 62.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4330` | 108 | 62.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F439C` | 176 | 99.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 84.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 47.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 89.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F49C4` | 480 | 94.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4bec.cpp` | `fn_1_1F4BEC` | 56 | 99.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
