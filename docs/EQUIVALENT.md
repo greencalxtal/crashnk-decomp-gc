@@ -2488,6 +2488,103 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_20fb90.cpp` | `fn_1_20FC5C` | 92 | 78.8 | meta field setup + instantiate/accessor: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 77.1 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 
+| `rel/rel_1a0010.cpp` | `fn_1_1A0010` | 228 | 78.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W7 rel-audio) |
+| `rel/rel_1a03f0.cpp` | `fn_1_1A0468` | 272 | 83.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a03f0.cpp` | `fn_1_1A0578` | 96 | 75.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a0b04.cpp` | `fn_1_1A0B04` | 436 | 67.2 | key-swap search: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a0d2c.cpp` | `fn_1_1A0D2C` | 48 | 77.5 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 54.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 24.3 | kind-switch release: same calls/stores; the shared release helper inlines differently than retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 80.9 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 63.0 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a1810.cpp` | `fn_1_1A1810` | 992 | 61.2 | node interpreter: same calls/stores; register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1a1c64.cpp` | `fn_1_1A1C64` | 184 | 97.0 | same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1a1d54.cpp` | `fn_1_1A1DB8` | 112 | 95.5 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1a1d54.cpp` | `fn_1_1A1E28` | 432 | 31.4 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1a1d54.cpp` | `fn_1_1A1FD8` | 408 | 43.3 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1a1d54.cpp` | `fn_1_1A2170` | 572 | 50.8 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1a23d0.cpp` | `fn_1_1A23D0` | 1568 | 59.1 | pool pops + sorted inserts: same calls/stores; igRef locals spelled out explicitly, scheduling differs (W7 rel-audio) |
+| `rel/rel_1a6088.cpp` | `fn_1_1A6088` | 264 | 83.2 | destructors: same calls/stores (cf. rel_1aed28); register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1a625c.cpp` | `fn_1_1A625C` | 304 | 44.2 | append-if-absent: same calls/stores; retail spills the finder's stack references and copies backwards (cf. rel_1a63c4) (W7 rel-audio) |
+| `rel/rel_1ad038.cpp` | `fn_1_1AD038` | 120 | 93.3 | igRef assignment: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1ad8b4.cpp` | `fn_1_1AD8B4` | 292 | 64.6 | append-if-absent: same calls/stores; retail spills the finder's stack references (cf. rel_1a63c4) (W7 rel-audio) |
+| `rel/rel_1ada00.cpp` | `fn_1_1ADA00` | 280 | 79.6 | destructor: same calls/stores (cf. rel_1aed28); register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1adb20.cpp` | `fn_1_1ADB20` | 376 | 84.8 | destructors: same calls/stores (cf. rel_1aed28); register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1adb20.cpp` | `fn_1_1ADCD8` | 448 | 80.2 | destructors: same calls/stores (cf. rel_1aed28); register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE204` | 340 | 84.5 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE358` | 152 | 80.4 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE3F0` | 332 | 81.7 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE53C` | 352 | 85.8 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE69C` | 276 | 84.1 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE7B0` | 256 | 83.1 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ae204.cpp` | `fn_1_1AE8B0` | 328 | 84.1 | array constructors: same stores in the same order; GC/2.7 scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1aee34.cpp` | `fn_1_1AEE34` | 280 | 79.6 | destructor: same calls/stores (cf. rel_1aed28); register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1af068.cpp` | `fn_1_1AF068` | 308 | 63.9 | append-if-absent: same calls/stores; retail spills the finder's stack references (cf. rel_1a63c4) (W7 rel-audio) |
+| `rel/rel_1b02fc.cpp` | `fn_1_1B02FC` | 180 | 59.6 | static init: same calls/stores; retail has a dead conditional store after the registration word that no C shape reproduces (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B03F4` | 104 | 29.4 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B0488` | 152 | 79.5 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B0520` | 428 | 82.7 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B06CC` | 1340 | 35.8 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B0C08` | 56 | 95.7 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b03f4.cpp` | `fn_1_1B0C40` | 272 | 98.9 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 53.8 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 99.5 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C78` | 1368 | 49.9 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b8e40.cpp` | `fn_1_1B8E40` | 120 | 87.1 | bump allocator: same stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1b8f28.cpp` | `fn_1_1B9090` | 788 | 78.7 | thunks + interpreter: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b8f28.cpp` | `fn_1_1B93A4` | 972 | 75.9 | thunks + interpreter: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b8f28.cpp` | `fn_1_1B9770` | 160 | 97.6 | thunks + interpreter: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9840.cpp` | `fn_1_1B9840` | 124 | 84.7 | buffer create: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1b98f0.cpp` | `fn_1_1B98F0` | 208 | 96.2 | singleton create: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9a90.cpp` | `fn_1_1B9A90` | 60 | 91.3 | history stack: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9a90.cpp` | `fn_1_1B9AE4` | 216 | 73.8 | history stack: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9a90.cpp` | `fn_1_1B9BBC` | 92 | 72.5 | history stack: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9a90.cpp` | `fn_1_1B9C18` | 144 | 71.5 | history stack: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9a90.cpp` | `fn_1_1B9CA8` | 124 | 75.1 | history stack: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9d8c.cpp` | `fn_1_1B9D8C` | 340 | 94.5 | list reader + append: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b9d8c.cpp` | `fn_1_1B9EE0` | 300 | 59.9 | list reader + append: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1ba114.cpp` | `fn_1_1BA114` | 120 | 86.7 | entry lookup: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BA1BC` | 444 | 88.4 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BA378` | 764 | 93.7 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BA674` | 1188 | 16.9 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BAB9C` | 464 | 88.2 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BAD6C` | 408 | 73.6 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1ba1bc.cpp` | `fn_1_1BAF04` | 272 | 61.6 | readers + tag expansion: same calls/stores; the expansion factored into one helper vs retail's duplicated bodies (W7 rel-audio) |
+| `rel/rel_1bb04c.cpp` | `fn_1_1BB04C` | 232 | 89.5 | teardown + dict lookup: same calls/stores; register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1bb04c.cpp` | `fn_1_1BB134` | 180 | 95.6 | teardown + dict lookup: same calls/stores; register allocation/scheduling differs (W7 rel-audio) |
+| `rel/rel_1bb218.cpp` | `fn_1_1BB218` | 364 | 90.8 | list constructors: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bb218.cpp` | `fn_1_1BB384` | 72 | 88.3 | list constructors: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bb218.cpp` | `fn_1_1BB3CC` | 200 | 62.8 | list constructors: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bb4c4.cpp` | `fn_1_1BB4C4` | 68 | 28.2 | notify + pool triple: same calls/stores; igRef locals spelled out, scheduling differs (W7 rel-audio) |
+| `rel/rel_1bb4c4.cpp` | `fn_1_1BB508` | 1520 | 63.1 | notify + pool triple: same calls/stores; igRef locals spelled out, scheduling differs (W7 rel-audio) |
+| `rel/rel_1bb4c4.cpp` | `fn_1_1BBAF8` | 240 | 84.5 | notify + pool triple: same calls/stores; igRef locals spelled out, scheduling differs (W7 rel-audio) |
+| `rel/rel_1bbc64.cpp` | `fn_1_1BBC64` | 768 | 78.4 | overlay show/hide: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bbc64.cpp` | `fn_1_1BBF64` | 636 | 80.6 | overlay show/hide: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc1e8.cpp` | `fn_1_1BC1E8` | 324 | 77.3 | dispatch loop: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc1e8.cpp` | `fn_1_1BC32C` | 104 | 92.1 | dispatch loop: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc3ac.cpp` | `fn_1_1BC3AC` | 72 | 99.4 | entry select: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc3ac.cpp` | `fn_1_1BC3F4` | 404 | 72.7 | entry select: same calls/stores; register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BC5B4` | 652 | 79.2 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BC840` | 164 | 85.7 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BC8E4` | 500 | 80.2 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BCAD8` | 604 | 50.8 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BCD34` | 100 | 91.8 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BCD98` | 96 | 91.5 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BCDF8` | 148 | 88.5 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BCE8C` | 536 | 74.7 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD0A4` | 92 | 99.6 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD100` | 404 | 73.0 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD2C8` | 208 | 97.6 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD398` | 996 | 79.4 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD77C` | 316 | 78.3 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BD8B8` | 360 | 86.3 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BDA20` | 140 | 48.1 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BDAAC` | 276 | 93.9 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bc5b4.cpp` | `fn_1_1BDBC0` | 500 | 86.4 | GUI widget draw/update: same calls/stores transliterated from the draft; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bf924.cpp` | `fn_1_1BF924` | 676 | 65.7 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFC38` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 67.1 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
