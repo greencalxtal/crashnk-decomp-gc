@@ -53,12 +53,12 @@ struct RecList {
 
 struct Vt4C {
     u8 pad000[0x4C];
-    void (*slot4C)(void* self);               // +0x4C
+    void* (*slot4C)(void* self);               // +0x4C (getMeta)
 };
 
 extern "C" {
 unsigned char fn_8005A5AC(void* object, void* meta);
-void* fn_80056688(const char* name);
+void* fn_80056688(void* meta, const char* name);
 Metrics* fn_8009768C(s32 a, s32 b);
 extern char lbl_1_data_29BA0[];
 extern void* lbl_80233850;
@@ -66,8 +66,8 @@ extern void* lbl_802425E0;
 }
 
 extern "C" void fn_1_1E52AC(Arg52* arg0) {
-    ((Vt4C*)*(void***)arg0)->slot4C(arg0);
-    FieldObj* field = (FieldObj*)fn_80056688(lbl_1_data_29BA0);
+    void* meta = ((Vt4C*)*(void***)arg0)->slot4C(arg0);
+    FieldObj* field = (FieldObj*)fn_80056688(meta, lbl_1_data_29BA0);
     if (field == 0 || fn_8005A5AC(field, lbl_80233850) == 0)
         field = 0;
     RecList* list = (RecList*)*(void**)((char*)arg0 + field->f8);
