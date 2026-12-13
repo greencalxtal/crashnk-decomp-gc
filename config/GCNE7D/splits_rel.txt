@@ -19428,7 +19428,7 @@ rel/twins/t_25927c.cpp:
 	.ctors      start:0x000007C4 end:0x000007C8
 	.bss        start:0x000669B8 end:0x000669C4 align:4
 
-auto/tu_2592ac.cpp:
+rel/rel_2592ac.cpp:
 	.text       start:0x002592AC end:0x00259498
 
 rel/twins/t_259498.cpp:

@@ -3260,6 +3260,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26061c.cpp` | `fn_1_26076C` | 416 | 78.1 | two-body variant registering both bodies (second ctx word 0x100); scheduling differs (W10 vendor) |
 | `rel/rel_2614b4.cpp` | `fn_1_2614B4` | 140 | 79.6 | stiff-spring ctor: fn_1_258D58(self,a,b,3), stamp 35FB8, array at +0x30, 1A460/1A464 floats; scheduling differs (W10 vendor) |
 | `rel/rel_2614b4.cpp` | `fn_1_261540` | 352 | 78.0 | bundle transfer variant with fn_1_29FA4C create; aligned-frame scheduling differs (W10 vendor) |
+| `rel/rel_2592ac.cpp` | `fn_1_2592AC` | 60 | 80.7 | 0x18-byte copy (bytes +0/+1, floats +4..+0x14); scheduling differs (W10 vendor) |
+| `rel/rel_2592ac.cpp` | `fn_1_2592E8` | 272 | 53.3 | builds four float quads from src fields (4th elements uninitialized in retail) into copies for fn_1_2A028C; register allocation differs (W10 vendor) |
+| `rel/rel_2592ac.cpp` | `fn_1_2593F8` | 60 | 80.7 | twin of fn_1_2592AC; scheduling differs (W10 vendor) |
+| `rel/rel_2592ac.cpp` | `fn_1_259434` | 100 | 80.4 | float copy skipping +0xC; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
