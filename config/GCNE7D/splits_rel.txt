@@ -16703,7 +16703,7 @@ auto/tu_21e188.cpp:
 rel/twins/t_21e280.cpp:
 	.text       start:0x0021E280 end:0x0021E2A8
 
-auto/tu_21e2a8.cpp:
+rel/rel_21e2a8.cpp:
 	.text       start:0x0021E2A8 end:0x0021E3F4
 
 rel/twins/t_21e3f4.cpp:
