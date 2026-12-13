@@ -19,7 +19,7 @@ struct Self {
 };
 
 extern "C" {
-void fn_8001B02C(void* self);
+void fn_8001B02C(void* self, void* ptr);
 }
 
 extern "C" void fn_1_1C3DD8(Self* self, u32 value) {
@@ -39,5 +39,5 @@ extern "C" void fn_1_1C3DD8(Self* self, u32 value) {
     }
     self->f94 = 0;
 done:
-    fn_8001B02C(self);
+    fn_8001B02C(self, (void*)value);
 }
