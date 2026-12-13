@@ -15229,7 +15229,7 @@ auto/tu_1fa9ac.cpp:
 rel/twins/t_1fab0c.cpp:
 	.text       start:0x001FAB0C end:0x001FAB34
 
-auto/tu_1fab34.cpp:
+rel/rel_1fab34.cpp:
 	.text       start:0x001FAB34 end:0x001FAC90
 
 rel/twins/t_1fac90.cpp:
