@@ -16373,7 +16373,7 @@ rel/twins/t_216b60.cpp:
 rel/twins/t_216b84.cpp:
 	.text       start:0x00216B84 end:0x00216B88
 
-auto/tu_216b88.cpp:
+rel/rel_216b88.cpp:
 	.text       start:0x00216B88 end:0x00216DDC
 
 rel/twins/t_216ddc.cpp:
