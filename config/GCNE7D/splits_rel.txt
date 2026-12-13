@@ -11016,7 +11016,7 @@ rel/twins/t_187b7c.cpp:
 rel/twins/t_187c14.cpp:
 	.text       start:0x00187C14 end:0x00187C3C
 
-auto/tu_187c3c.cpp:
+rel/rel_187c3c.cpp:
 	.text       start:0x00187C3C end:0x00187D90
 
 rel/twins/t_187d90.cpp:
