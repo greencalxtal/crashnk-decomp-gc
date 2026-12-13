@@ -15564,7 +15564,7 @@ auto/tu_20660c.cpp:
 rel/twins/t_206794.cpp:
 	.text       start:0x00206794 end:0x002067BC
 
-auto/tu_2067bc.cpp:
+rel/rel_2067bc.cpp:
 	.text       start:0x002067BC end:0x00206918
 
 rel/twins/t_206918.cpp:
