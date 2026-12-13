@@ -3093,6 +3093,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24a180.cpp` | `fn_1_24A180` | 1304 | 81.3 | LimitedPointToPoint serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, LOCAL_POS/ROT via fn_1_2F20C8+fn_1_2F22B4, TWIST/PARALLEL/PERPENDICULAR limits (fn_1_256BC8 self=fn_1_2561E8 return); scheduling differs (W9 vendor) |
 | `rel/rel_24a180.cpp` | `fn_1_24A698` | 1480 | 76.7 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_255B18 quats + fn_1_2F2114 3x3, limits, alloc-first fn_1_25FA8C, field stores, fn_1_258F78; scheduling differs (W9 vendor) |
 | `rel/rel_24ae90.cpp` | `fn_1_24AE90` | 380 | 83.1 | marker parse: TRANSLATION vec, ROTATION quat via fn_1_2F2114 3x3, unrolled stores to +0x100.., END_MARKER; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24b11c.cpp` | `fn_1_24B11C` | 172 | 83.3 | marker list serialize: fn_1_23FA88(MARKER_LIST,+0x14 id), fn_1_2418B4, vtable slot +0x24 loop over +0xFC array, return fn_1_23FA04==0; scheduling differs (W9 vendor) |
+| `rel/rel_24b11c.cpp` | `fn_1_24B1C8` | 260 | 63.2 | parse: BEGIN_MARKER loop, alloc 0x140 + fn_1_24B074(made,arg0) + fn_1_24AE90, append fn_1_23A1C8 at FC+F8*4, END_MARKER_LIST check; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
