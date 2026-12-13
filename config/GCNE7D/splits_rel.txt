@@ -12182,7 +12182,7 @@ rel/rel_19acf4.cpp:
 rel/twins/t_19ae40.cpp:
 	.text       start:0x0019AE40 end:0x0019AEA4
 
-auto/tu_19aea4.cpp:
+rel/rel_19aea4.cpp:
 	.text       start:0x0019AEA4 end:0x0019AF44
 
 rel/twins/t_19af44.cpp:
