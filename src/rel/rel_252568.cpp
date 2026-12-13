@@ -9,8 +9,9 @@
 // via mr r3,r4; arg0 in r3 is discarded); for each byte until
 // NUL (first byte loaded at .25C0 after the call): if (u8)<0x21
 // store 0x80.
-// fn_1_2525DC(arg0): for each byte while (s8)!=0: if ==0x80
-// store 0x20. (r3 holds 0x20 constant; r4 is the string.)
+// fn_1_2525DC(ignored, arg1): for each byte of arg1 (r4; r3 is
+// overwritten with the 0x20 constant) while (s8)!=0: if ==0x80
+// store 0x20.
 // fn_1_252604(arg0, arg1): static init lbl_1_bss_66890=1 /
 // lbl_1_bss_6688C=0x7FFFFFFF (lis 0x8000; subi 1) when byte==0.
 // Hash: h = h*16 + (s32)(s8)*p; fold top nibble: if (h &
@@ -89,8 +90,10 @@ extern "C" void fn_1_252590(void* ignored, char* arg1) {
     }
 }
 
-extern "C" void fn_1_2525DC(u8* arg0) {
+extern "C" void fn_1_2525DC(void* ignored, u8* arg0) {
     u8* p = arg0;
+
+    (void)ignored;
     u8 c = *p;
 
     while ((s8)c != 0) {
