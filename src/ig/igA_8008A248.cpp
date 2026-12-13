@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 #define VT(obj) (*(void***)(obj))
 
@@ -35,7 +36,7 @@ extern "C" void fn_8008A248(Owner* self, void* arg) {
 }
 
 extern "C" void fn_8008A2B8(Owner* self, void* arg) {
-    self->w38 = (igU32)((FnGet)VT(arg)[0x2D0 / 4])(arg);
-    self->f30 = ((FnGetF)VT(arg)[0x2C8 / 4])(arg);
-    self->w3C = (igU32)((FnGet)VT(arg)[0x2C0 / 4])(arg);
+    self->w38 = (igU32)((igObjectVtBig0*)arg)->v0x2D0();
+    self->f30 = ((igObjectVtBigF0*)arg)->v0x2C8();
+    self->w3C = (igU32)((igObjectVtBig0*)arg)->v0x2C0();
 }
