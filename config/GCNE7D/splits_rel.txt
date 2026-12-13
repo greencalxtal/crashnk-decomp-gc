@@ -16863,7 +16863,7 @@ auto/tu_2222d0.cpp:
 rel/twins/t_222444.cpp:
 	.text       start:0x00222444 end:0x00222484
 
-auto/tu_222484.cpp:
+rel/rel_222484.cpp:
 	.text       start:0x00222484 end:0x002226C4
 
 rel/twins/t_2226c4.cpp:
