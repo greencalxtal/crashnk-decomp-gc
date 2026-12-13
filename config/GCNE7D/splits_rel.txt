@@ -18082,7 +18082,7 @@ rel/rel_23f260.cpp:
 rel/rel_23f6c4.cpp:
 	.text       start:0x0023F6C4 end:0x0023F6CC
 
-auto/tu_23f6cc.cpp:
+rel/rel_23f6cc.cpp:
 	.text       start:0x0023F6CC end:0x0023F85C
 
 rel/twins/t_23f85c.cpp:

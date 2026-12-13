@@ -3029,6 +3029,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23f260.cpp` | `fn_1_23F484` | 208 | 87.1 | pair ctor: +0=pool, fn_1_13B7E8/fn_1_23EAFC, alloc 0x18C0 via slot 0x1C, fn_1_23EA40(alloc,pool), slot 0x44(0,6), +0x18B0=&fn_1_23F6CC; scheduling differs (W9 vendor) |
 | `rel/rel_23f260.cpp` | `fn_1_23F554` | 124 | 99.6 | teardown: fn_1_23EDF0(arg0), fn_1_13B864, slot 0x28 on *(arg0+4), clear +4, conditional fn_80006E00; scheduling differs (W9 vendor) |
 | `rel/rel_23f260.cpp` | `fn_1_23F610` | 180 | 83.7 | refresh: +0x30 from lbl_1_bss_84C0 chain + +0x2C, byte +0x28 clear, slots 0x44/0x8 on *(arg0+4); scheduling differs (W9 vendor) |
+| `rel/rel_23f6cc.cpp` | `fn_1_23F6FC` | 352 | 93.8 | stamp check: slot 0x34 pair on *(arg0+4) vs arg1 gate, five singleton resets, 4-channel fn_1_208DC scan with slot 0x34(0xF); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
