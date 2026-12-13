@@ -19239,7 +19239,7 @@ rel/equiv_254a54.cpp:
 	.text       start:0x00254A54 end:0x00254AD4
 	.ctors      start:0x00000788 end:0x0000078C
 
-auto/tu_254ad4.cpp:
+rel/rel_254ad4.cpp:
 	.text       start:0x00254AD4 end:0x00254B5C
 
 rel/twins/t_254b5c.cpp:
