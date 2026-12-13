@@ -12092,7 +12092,7 @@ rel/twins/t_1995a0.cpp:
 rel/twins/t_199620.cpp:
 	.text       start:0x00199620 end:0x00199648
 
-auto/tu_199648.cpp:
+rel/rel_199648.cpp:
 	.text       start:0x00199648 end:0x0019978C
 
 rel/twins/t_19978c.cpp:
