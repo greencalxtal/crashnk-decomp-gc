@@ -3112,6 +3112,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24d464.cpp` | `fn_1_24D464` | 1496 | 82.4 | Ragdoll serialize: reference matrix (identity fallback from rodata), pivot transform, TWIST/PLANE axes via fn_1_2F1D44, six limits; vec[3]s are retail ambient f0 (uninitialized locals here); aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24d464.cpp` | `fn_1_24DA3C` | 1160 | 91.2 | parse: TWO_BODIED >=0x532, fn_1_2531E4 bodies, alloc-first fn_1_260124 (null ref body in else), fn_1_2601DC 7-arg, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24dfb8.cpp` | `fn_1_24DFB8` | 172 | 91.7 | Ragdoll factory: alloc 0x100, fn_1_242978(alloc,arg2), vtable 351AC, fn_1_2419F0 1-arg, zero FC/F8(x2); scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E3C0` | 528 | 88.4 | rigidbody serialize: density/elasticity/friction warnings (variadic fn_1_23939C with float arg, flags-byte bit gates), slot +0x24 loop; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E5D0` | 136 | 80.7 | find by slot +0x38 id; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E658` | 132 | 83.5 | find by fn_1_239428(entry+0x14,arg1)==0; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E6DC` | 1328 | 87.2 | BEGIN_RIGID_BODY serialize: quat buffer with retail garbage holes, ACTIVE bit5, DISPLAY_BODY via fn_1_257158, slot +0x34 loop; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24EC0C` | 2020 | 90.1 | parse: alloc 0x2B0 + fn_1_28F4A8(alloc), DISPLAY_BODY entries, BEGIN_PRIMITIVE loop (fn_1_24C9C8, slot +0x30/+0x38 mass accum), field stores, fn_1_290890/fn_1_293394, array walk, final slot +0x1C flag call; aligned-frame prologue differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
