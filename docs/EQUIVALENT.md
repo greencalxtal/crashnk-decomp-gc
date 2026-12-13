@@ -2904,6 +2904,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_234a24.cpp` | `fn_1_234C60` | 288 | 86.9 | kind-5 callback: fn_1_235478(holder, key) and slot 0x24 with local struct; scheduling differs (W9 vendor) |
 | `rel/rel_234a24.cpp` | `fn_1_234D80` | 664 | 49.7 | kind-2 callback: fn_1_235478 holder/key pairs restored from registers, slot 0x28/0x2C calls, negated locals; scheduling differs (W9 vendor) |
 | `rel/rel_234a24.cpp` | `fn_1_235018` | 116 | 33.0 | slot 0x20 forward: arg2 in r5 (dummy r4), double bit-trick via stack temp, struct by value; scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_2350BC` | 100 | 93.2 | list init: fn_1_2347AC(arg0, registry word, r5 passthrough) restored, byte clear +0x28; scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_2351FC` | 120 | 86.3 | entry init (vtable stores, zero vectors, +0x94 = arg1); scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_235274` | 216 | 31.7 | append: fn_1_23147C(global, key, index) passthroughs, fn_1_287CB8(found, 1), fn_1_2351FC(alloc, found); register allocation differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_23534C` | 156 | 66.8 | remove by index: fn_1_287CB8(entry94, 0), word clear +0x28; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
