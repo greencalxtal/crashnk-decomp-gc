@@ -3060,6 +3060,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2440f8.cpp` | `fn_1_2440F8` | 540 | 67.5 | NO_COLLISION parse loop: RIGID_BODY/PRIMITIVE lookup via fn_1_25274C, fn_1_254BEC slot 0x28 resolve, fn_1_27B1D4 link, END_DISABLED_COLLISIONS_LIST check; scheduling differs (W9 vendor) |
 | `rel/rel_244568.cpp` | `fn_1_244568` | 944 | 84.2 | display-body parse: header ints, VERTEX_COLORS gate >=0x517, geometry/vertex/face loops with fn_1_255C2C/fn_1_255F44/fn_1_255CC0 (>=0x516 tail), default color 1.0; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_244a1c.cpp` | `fn_1_244A1C` | 320 | 84.4 | vector reserve (4-byte elements): length-error abort >0x3FFFFFFF, grow via fn_1_236CD0(size*4,0xE), 8-word unrolled copy + remainder, free old; scheduling differs (W9 vendor) |
+| `rel/rel_244c10.cpp` | `fn_1_244C10` | 1276 | 90.8 | display-light parse: TYPE dispatch POINT/SPOT/AMBIENT/DIRECTIONAL via fn_1_257038(alloc,type), ON/COLOR/POSITION/DIRECTION/HOTSPOT/FALLOFF/CASTS_SHADOWS, SHADOW_PLANE gate >=0xA0, ATTACHED rigid-body registration; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
