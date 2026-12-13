@@ -17847,7 +17847,7 @@ rel/twins/t_23a568.cpp:
 rel/rel_23a598.cpp:
 	.text       start:0x0023A598 end:0x0023A5EC
 
-auto/tu_23a5ec.cpp:
+rel/rel_23a5ec.cpp:
 	.text       start:0x0023A5EC end:0x0023AC08
 
 rel/twins/t_23ac08.cpp:

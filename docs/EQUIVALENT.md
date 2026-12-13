@@ -2971,6 +2971,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_239bf8.cpp` | `fn_1_239D38` | 1100 | 74.0 | entry sweep: per-kind vector length (0x60/0x70/0x80/0x90), cror range checks as >=/<=, fabs>=1.0 wrap with floor/ceil, lexicographic pair compare; scheduling differs (W9 vendor) |
 | `rel/rel_239bf8.cpp` | `fn_1_23A184` | 20 | 60.0 | pair copy (word + float bit copy); scheduling differs (W9 vendor) |
 | `rel/rel_239bf8.cpp` | `fn_1_23A198` | 20 | 60.0 | pair copy twin; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A5EC` | 164 | 75.5 | teardown chain: fn_1_23A690(arg0) head passthrough, fn_1_23A838(arg0+8, node) conditional; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A690` | 140 | 66.7 | list drain via fn_1_2A6B1C(nodeC,1) + slot8 + fn_1_23A7E4 advance; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A71C` | 52 | 99.7 | forward to fn_1_23ACB0(&local, arg0+8, &val, arg0); one-word diff (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A77C` | 104 | 96.2 | find-or-unlink via fn_1_23AE4C sentinel compare; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A7E4` | 84 | 55.0 | masked-link cursor advance (next-chain / &~1 fixpoint); scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A838` | 976 | 99.1 | recursive tree teardown (retail-unrolled 3 levels): fn_1_23AC30(prev, node, 1) r5 restored; one-word schedule diffs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
