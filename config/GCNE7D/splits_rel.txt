@@ -17040,7 +17040,7 @@ rel/rel_227e44.cpp:
 rel/twins/t_227fa0.cpp:
 	.text       start:0x00227FA0 end:0x00227FF4
 
-auto/tu_227ff4.cpp:
+rel/rel_227ff4.cpp:
 	.text       start:0x00227FF4 end:0x0022826C
 
 rel/twins/t_22826c.cpp:
