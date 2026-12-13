@@ -12889,7 +12889,7 @@ rel/rel_1b02fc.cpp:
 	.text       start:0x001B02FC end:0x001B03B0
 	.ctors      start:0x000005C0 end:0x000005C4
 
-auto/tu_1b03b0.cpp:
+rel/rel_1b03b0.cpp:
 	.text       start:0x001B03B0 end:0x001B03E8
 
 rel/twins/t_1b03e8.cpp:
