@@ -15405,7 +15405,7 @@ rel/rel_200780.cpp:
 rel/twins/t_2008dc.cpp:
 	.text       start:0x002008DC end:0x00200930
 
-auto/tu_200930.cpp:
+rel/rel_200930.cpp:
 	.text       start:0x00200930 end:0x00200AEC
 
 rel/twins/t_200aec.cpp:
