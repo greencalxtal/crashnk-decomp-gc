@@ -12917,7 +12917,7 @@ rel/twins/t_1b1aa0.cpp:
 rel/rel_1b1ab0.cpp:
 	.text       start:0x001B1AB0 end:0x001B1AC4
 
-auto/tu_1b1ac4.cpp:
+rel/rel_1b1ac4.cpp:
 	.text       start:0x001B1AC4 end:0x001B21D0
 
 rel/ui_1b21d0.cpp:
