@@ -3242,6 +3242,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25fecc.cpp` | `fn_1_25FF48` | 324 | 75.5 | bundle variant with fn_1_297174 create; aligned-frame scheduling differs (W10 vendor) |
 | `rel/rel_2603d8.cpp` | `fn_1_2603D8` | 48 | 48.3 | zero bytes +0/+1, rodata floats 1A2C0/1A2C4 at +4/+8/+0xC; scheduling differs (W10 vendor) |
 | `rel/rel_2603d8.cpp` | `fn_1_260408` | 380 | 78.2 | bundle build with slot+0x34 or 0x100 create via fn_1_29DE5C; aligned-frame scheduling differs (W10 vendor) |
+| `rel/rel_262238.cpp` | `fn_1_2622C4` | 212 | 84.1 | fn_1_2636B8 index adjust then fmadds triples from arg2 array into 12-byte records at *(arg1+8); scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
