@@ -3254,6 +3254,23 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d0bcc.cpp` | `fn_1_1D1D5C` | 576 | 21.4 | 12-test 8003D81C/9F9C chain written as a loop (retail unrolled); scheduling differs (W10 rel-audio) |
 | `rel/rel_1d0bcc.cpp` | `fn_1_1D204C` | 940 | 60.3 | 80004 records, time format divwu chain (60000/1000/10), 5-slot fan-out; scheduling differs (W10 rel-audio) |
 | `rel/rel_1d0bcc.cpp` | `fn_1_1D23F8` | 388 | 71.7 | mode switch counts (13/12, 6/5 bool tricks), 4BE4C, 1D1950 loop; scheduling differs (W10 rel-audio) |
+| `rel/rel_250688.cpp` | `fn_1_250688` | 32 | 22.5 | key node init: byte store overwritten by ptr store at +8; scheduling differs (W10 rel-audio) |
+| `rel/rel_250810.cpp` | `fn_1_250810` | 120 | 77.6 | RBCollection factory: 236D64 alloc + 250074(alloc) (arg2 r4 pass-through ignored); scheduling differs (W10 rel-audio) |
+| `rel/rel_250c70.cpp` | `fn_1_250DBC` | 484 | 37.6 | SphericalPrimitive parse: def struct defaults (68C00) all overwritten by arg0 fields - dead stores dropped; scheduling differs (W10 rel-audio) |
+| `rel/rel_2511e4.cpp` | `fn_1_2511E4` | 1176 | 85.5 | Spring serialize: chained 2561E8/256DA8/256920/256BC8/256AE4 pattern; scheduling differs (W10 rel-audio) |
+| `rel/rel_2511e4.cpp` | `fn_1_25167C` | 1212 | 83.7 | Spring parse: 253268 slot1C/239428 collection resolve, alloc-first 26076C/26061C; scheduling differs (W10 rel-audio) |
+| `rel/rel_251c2c.cpp` | `fn_1_251C2C` | 176 | 91.8 | Spring factory: 23FCA0(made,arg2), vtable stamp, 2419F0; scheduling differs (W10 rel-audio) |
+| `rel/rel_251d74.cpp` | `fn_1_251D74` | 676 | 90.8 | StiffSpring serialize: chained pattern with 256920/256BC8 chain self; scheduling differs (W10 rel-audio) |
+| `rel/rel_251d74.cpp` | `fn_1_252018` | 828 | 85.1 | StiffSpring parse: double-deref 2531E4, alloc-first 2614B4, field stores; scheduling differs (W10 rel-audio) |
+| `rel/rel_252568.cpp` | `fn_1_252568` | 40 | 99.9 | vtable stamp (3CF0 then 35400), +8=0x550; scheduling differs (W10 rel-audio) |
+| `rel/rel_252568.cpp` | `fn_1_252590` | 76 | 24.9 | 23960C copy then <0x21 -> 0x80 sanitize loop; scheduling differs (W10 rel-audio) |
+| `rel/rel_252568.cpp` | `fn_1_2525DC` | 40 | 61.5 | 0x80 -> 0x20 sanitize loop (string in r4); scheduling differs (W10 rel-audio) |
+| `rel/rel_252568.cpp` | `fn_1_252604` | 152 | 84.5 | hash fold + != compare vs arg0+4; scheduling differs (W10 rel-audio) |
+| `rel/rel_252568.cpp` | `fn_1_25269C` | 28 | 78.6 | hash-word inequality (subf/or/srwi31); scheduling differs (W10 rel-audio) |
+| `rel/rel_25274c.cpp` | `fn_1_25274C` | 24 | 70.8 | id inequality predicate; scheduling differs (W10 rel-audio) |
+| `rel/rel_25277c.cpp` | `fn_1_2527CC` | 216 | 91.3 | 236D24(old) with arg, 23960C copy + hash store; scheduling differs (W10 rel-audio) |
+| `rel/rel_2528ac.cpp` | `fn_1_252910` | 32 | 92.5 | key init: zero/id+(arg2==1) byte; scheduling differs (W10 rel-audio) |
+| `rel/rel_2528ac.cpp` | `fn_1_252930` | 232 | 77.1 | 23960C copy + hash + flag byte, returns arg0; scheduling differs (W10 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
