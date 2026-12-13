@@ -15283,7 +15283,7 @@ rel/rel_1fbf30.cpp:
 rel/twins/t_1fc08c.cpp:
 	.text       start:0x001FC08C end:0x001FC0E0
 
-auto/tu_1fc0e0.cpp:
+rel/rel_1fc0e0.cpp:
 	.text       start:0x001FC0E0 end:0x001FC61C
 
 rel/twins/t_1fc61c.cpp:
