@@ -15846,7 +15846,7 @@ rel/twins/t_20d144.cpp:
 rel/twins/t_20d14c.cpp:
 	.text       start:0x0020D14C end:0x0020D154
 
-auto/tu_20d154.cpp:
+rel/rel_20d154.cpp:
 	.text       start:0x0020D154 end:0x0020D328
 
 rel/twins/t_20d328.cpp:
