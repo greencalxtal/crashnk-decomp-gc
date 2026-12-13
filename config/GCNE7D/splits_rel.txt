@@ -15506,7 +15506,7 @@ auto/tu_203204.cpp:
 rel/twins/t_2033c4.cpp:
 	.text       start:0x002033C4 end:0x002033EC
 
-auto/tu_2033ec.cpp:
+rel/rel_2033ec.cpp:
 	.text       start:0x002033EC end:0x00203548
 
 rel/twins/t_203548.cpp:
