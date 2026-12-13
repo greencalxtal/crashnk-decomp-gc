@@ -17622,7 +17622,7 @@ auto/tu_235f58.cpp:
 rel/twins/t_2360b4.cpp:
 	.text       start:0x002360B4 end:0x002360BC
 
-auto/tu_2360bc.cpp:
+rel/rel_2360bc.cpp:
 	.text       start:0x002360BC end:0x002360DC
 
 rel/twins/t_2360dc.cpp:
