@@ -42,10 +42,24 @@ extern "C" void fn_800AD72C(igF32* out, igF32* a, igF32* b) {
 }
 
 extern "C" void fn_800AD76C(igF32* v, igF32* b) {
-    igF32 a0 = v[0], a1 = v[1], a2 = v[2];
-    v[0] = a1 * b[2] - a2 * b[1];
-    v[1] = a2 * b[0] - a0 * b[2];
-    v[2] = a0 * b[1] - a1 * b[0];
+    igF32 y2;
+    igF32 y0;
+    igF32 x0;
+    igF32 y1;
+    igF32 x2;
+    igF32 x1;
+    x2 = v[2];
+    y1 = b[1];
+    x0 = v[0];
+    y2 = b[2];
+    igF32 p0 = x2 * y1;
+    x1 = v[1];
+    y0 = b[0];
+    igF32 p1 = x0 * y2;
+    v[0] = x1 * y2 - p0;
+    igF32 p2 = x1 * y0;
+    v[1] = x2 * y0 - p1;
+    v[2] = x0 * y1 - p2;
 }
 
 // 3-bit octant index: bit 2/1 set when x/y are below the threshold, bit 0 when
