@@ -184,6 +184,14 @@ inside fn_8005A5AC on a list entry whose vtable slot 0x4C is
 null; fn_1_1BCAD8 also has unresolved offset diffs (+0x4C).
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_1c9a88
+fn_1_1CA240 matches retail allocation-for-allocation, but in
+the single-unit boot the AID interrupt fires during it and
+fn_1_2152B0 crashes reading the owner table at
+lbl_1_bss_5D550+0x38 (still null at that point).  Looks like a
+timing shift from the preceding config-reader code.
+Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
