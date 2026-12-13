@@ -3109,6 +3109,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24cc24.cpp` | `fn_1_24CC24` | 608 | 88.2 | PointToPoint serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, LOCAL_POINT_A/B direct FC+0x30/+0x40 vecs via chained fn_1_256920; scheduling differs (W9 vendor) |
 | `rel/rel_24cc24.cpp` | `fn_1_24CE84` | 828 | 89.2 | parse: TAU dead read <0x528, TWO_BODIED >=0x532, fn_1_2531E4 bodies (no else-null), alloc-first fn_1_25FECC, vec4 stores, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24d2b4.cpp` | `fn_1_24D2B4` | 280 | 93.0 | PointToPoint/FatPointToPoint factory: alloc 0x100, fn_1_242978(alloc,arg2), vtable 35164, fn_1_2419F0 1-arg, zero FC/F4/F8; scheduling differs (W9 vendor) |
+| `rel/rel_24d464.cpp` | `fn_1_24D464` | 1496 | 82.4 | Ragdoll serialize: reference matrix (identity fallback from rodata), pivot transform, TWIST/PLANE axes via fn_1_2F1D44, six limits; vec[3]s are retail ambient f0 (uninitialized locals here); aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24d464.cpp` | `fn_1_24DA3C` | 1160 | 91.2 | parse: TWO_BODIED >=0x532, fn_1_2531E4 bodies, alloc-first fn_1_260124 (null ref body in else), fn_1_2601DC 7-arg, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
