@@ -12317,7 +12317,7 @@ rel/twins/t_19ce2c.cpp:
 rel/twins/t_19cfa0.cpp:
 	.text       start:0x0019CFA0 end:0x0019CFC8
 
-auto/tu_19cfc8.cpp:
+rel/rel_19cfc8.cpp:
 	.text       start:0x0019CFC8 end:0x0019D114
 
 rel/twins/t_19d114.cpp:
