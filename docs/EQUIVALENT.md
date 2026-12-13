@@ -2915,6 +2915,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23624c.cpp` | `fn_1_2362E0` | 144 | 94.4 | vtable chain + two fn_1_237E44 sub-objects via variadic fn_1_238234; scheduling differs (W9 vendor) |
 | `rel/rel_236448.cpp` | `fn_1_236448` | 172 | 71.7 | teardown chain (34050/3405C/34068/3CF0) with fn_1_237E68(-1) resets; scheduling differs (W9 vendor) |
 | `rel/rel_23703c.cpp` | `fn_1_23703C` | 84 | 94.7 | global object registration: self-link +0xC, 0x8000001B stamp, __register_global_object args from registers; scheduling differs (W9 vendor) |
+| `rel/rel_237090.cpp` | `fn_1_237090` | 276 | 65.7 | global teardown: size-class free-list push (magic 0x03425234) or pool slot 0x10/0xC dispatch; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
