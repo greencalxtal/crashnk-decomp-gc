@@ -17713,7 +17713,7 @@ rel/rel_237dcc.cpp:
 rel/twins/t_2381a0.cpp:
 	.text       start:0x002381A0 end:0x002381E8
 
-auto/tu_2381e8.cpp:
+rel/rel_2381e8.cpp:
 	.text       start:0x002381E8 end:0x00238498
 
 rel/twins/t_238498.cpp:

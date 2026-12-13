@@ -2950,6 +2950,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_237dcc.cpp` | `fn_1_238008` | 108 | 83.6 | %i format (lbl_1_data_340E0) write; scheduling differs (W9 vendor) |
 | `rel/rel_237dcc.cpp` | `fn_1_238074` | 104 | 85.5 | %f format (lbl_1_data_340E8, crset) write; scheduling differs (W9 vendor) |
 | `rel/rel_237dcc.cpp` | `fn_1_2380DC` | 196 | 93.7 | variadic forwarder: va_list built by compiler preamble, fn_1_2392B4(buf,0xFF,fmt,&ap); scheduling differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_238234` | 192 | 21.6 | find-or-create via slot 0xC, fn_1_238584(alloc) passthrough restored; register allocation differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_2382F4` | 224 | 36.5 | find-or-create via slot 0x10 with retail's dead slot8 branch preserved; register allocation differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_2383D4` | 196 | 94.5 | small registered object creation + list append; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
