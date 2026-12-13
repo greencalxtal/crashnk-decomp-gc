@@ -18359,7 +18359,7 @@ rel/equiv_243ec8.cpp:
 	.text       start:0x00243EC8 end:0x00243F48
 	.ctors      start:0x000006F0 end:0x000006F4
 
-auto/tu_243f48.cpp:
+rel/rel_243f48.cpp:
 	.text       start:0x00243F48 end:0x00244000
 
 rel/twins/t_244000.cpp:
