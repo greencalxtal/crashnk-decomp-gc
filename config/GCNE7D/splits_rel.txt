@@ -14229,7 +14229,7 @@ auto/tu_1e2138.cpp:
 rel/twins/t_1e2318.cpp:
 	.text       start:0x001E2318 end:0x001E2340
 
-auto/tu_1e2340.cpp:
+rel/rel_1e2340.cpp:
 	.text       start:0x001E2340 end:0x001E2494
 
 rel/twins/t_1e2494.cpp:
