@@ -3275,6 +3275,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_260124.cpp` | `fn_1_2601AC` | 48 | 48.3 | zero bytes +0/+1, rodata floats 1A2C0/1A2C4 at +4/+8/+0xC; scheduling differs (W10 vendor) |
 | `rel/rel_260124.cpp` | `fn_1_2601DC` | 312 | 80.9 | bundle build + fn_1_29F4AC(made-pairs,args,stack arg6) + fn_1_259434/fn_1_2593F8 copies; scheduling differs (W10 vendor) |
 | `rel/rel_262018.cpp` | `fn_1_262018` | 496 | 54.8 | 8-corner box expand: bit-selected corners through fn_1_2F1E90, reset to +/-lbl_1_bss_66B14 with ambient w, pair min/max sweep; loop form differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_254BEC` | 120 | 84.5 | finder over +0xF8 array via fn_1_2530DC slot+0x30 result; scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_254C64` | 120 | 84.5 | finder via fn_1_2531E4; scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_254CDC` | 292 | 89.1 | WORLD serialize: fn_1_23FA88 tag, slot+0x24 sweeps over three arrays; scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_254E00` | 132 | 85.9 | name finder over +0x104 array via fn_1_239428(entry+0x14); scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_254E84` | 1420 | 97.0 | world parse: slot+0x8 sweeps, BEGIN_WORLD/VERSION/WORLD_SCALE, token loop creating subspace/geometry/marker entries; scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_255410` | 696 | 96.1 | world destructor: slot+0x8 sweeps, singleton teardown calls, buffer frees under addic tests, fn_1_241A70; scheduling differs (W10 vendor) |
+| `rel/rel_254bec.cpp` | `fn_1_2556C8` | 176 | 88.1 | ctor: fn_1_241B54, stamp 35484, zeroed arrays, fn_1_2419F0, 19B00 float at +0x130, counter 35480++; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

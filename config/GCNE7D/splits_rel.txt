@@ -19248,7 +19248,7 @@ rel/twins/t_254b5c.cpp:
 rel/twins/t_254bdc.cpp:
 	.text       start:0x00254BDC end:0x00254BEC
 
-auto/tu_254bec.cpp:
+rel/rel_254bec.cpp:
 	.text       start:0x00254BEC end:0x00255778
 
 rel/twins/t_255778.cpp:
