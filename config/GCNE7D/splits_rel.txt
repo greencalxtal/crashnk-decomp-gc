@@ -13233,7 +13233,7 @@ rel/rel_1b9840.cpp:
 rel/twins/t_1b98bc.cpp:
 	.text       start:0x001B98BC end:0x001B98F0
 
-auto/tu_1b98f0.cpp:
+rel/rel_1b98f0.cpp:
 	.text       start:0x001B98F0 end:0x001B99C0
 
 rel/equiv_1b99c0.cpp:
