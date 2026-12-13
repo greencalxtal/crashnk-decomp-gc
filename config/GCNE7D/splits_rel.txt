@@ -10936,7 +10936,7 @@ rel/rel_186af0.cpp:
 rel/twins/t_186e4c.cpp:
 	.text       start:0x00186E4C end:0x00186E54
 
-auto/tu_186e54.cpp:
+rel/rel_186e54.cpp:
 	.text       start:0x00186E54 end:0x00187028
 
 rel/twins/t_187028.cpp:
