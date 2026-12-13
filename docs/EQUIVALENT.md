@@ -2641,6 +2641,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bde0c.cpp` | `fn_1_1BE8E4` | 704 | 78.2 | slot refresh (slot58 gate, 486D8 validity, BFCA8 replace) / scroll window via C014C/C02C0; scheduling differs (W8 rel-gui) |
 | `rel/rel_1bde0c.cpp` | `fn_1_1BEBA4` | 3348 | 86.5 | directional focus: spatial best-candidate search (abs-float-convert diffs), BFCA8 index step, scroll window adjust; scheduling differs (W8 rel-gui) |
 | `rel/rel_1bde0c.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | slot 0x6C dispatch vs fn_80142B78 by *4AB7C compare; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A823C` | 260 | 81.3 | kind 3/4 list destroy (vt chain 24838/24828/2481C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A8340` | 668 | 85.5 | screen teardown: A5AC validation, CC-copy loop, index find, swap via BFC38/ADF28/BFBC8, list drain; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A85DC` | 5988 | 75.3 | 45-group walk (max-raise + CDxxx/CE1xx per element) + trailing-ref trim loops; macro-expanded, scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1A9D40` | 5340 | 81.5 | runtime screen builder: meta getters at 502AC offsets, per-entry sub-object construction (flag-gated), texture colour setup, index stamping; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a823c.cpp` | `fn_1_1AB21C` | 120 | 93.3 | ref swap addref/release/assign; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
