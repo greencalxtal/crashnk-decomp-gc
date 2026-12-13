@@ -10279,7 +10279,7 @@ rel/twins/t_177674.cpp:
 rel/twins/t_1776c8.cpp:
 	.text       start:0x001776C8 end:0x001776D0
 
-auto/tu_1776d0.cpp:
+rel/rel_1776d0.cpp:
 	.text       start:0x001776D0 end:0x0017771C
 
 rel/twins/t_17771c.cpp:
