@@ -13540,7 +13540,7 @@ rel/rel_1c9874.cpp:
 rel/equiv_1c99f4.cpp:
 	.text       start:0x001C99F4 end:0x001C9A88
 
-auto/tu_1c9a88.cpp:
+rel/rel_1c9a88.cpp:
 	.text       start:0x001C9A88 end:0x001CA3D4
 
 rel/rel_1ca3d4.cpp:
