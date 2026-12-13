@@ -112,7 +112,6 @@ extern "C" void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
 extern "C" void __ct__8igObjectFv(void* self);
 extern "C" void __dl__8igObjectFPv(void* self);
 extern void* lbl_1_data_1F514[];
-extern void* lbl_802329D0;
 
 extern "C" void* fn_1_180624() {
     Obj* obj = (Obj*)__nw__8igObjectFUlP12igMemoryPool(0x24, 0);
