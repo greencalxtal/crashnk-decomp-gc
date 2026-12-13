@@ -15074,7 +15074,7 @@ rel/rel_1f6e48.cpp:
 rel/rel_1f6e88.cpp:
 	.text       start:0x001F6E88 end:0x001F6EE4
 
-auto/tu_1f6ee4.cpp:
+rel/rel_1f6ee4.cpp:
 	.text       start:0x001F6EE4 end:0x001F6F18
 
 rel/rel_1f6f18.cpp:
