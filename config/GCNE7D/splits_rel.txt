@@ -14901,7 +14901,7 @@ rel/twins/t_1f19f4.cpp:
 rel/twins/t_1f1a5c.cpp:
 	.text       start:0x001F1A5C end:0x001F1A6C
 
-auto/tu_1f1a6c.cpp:
+rel/rel_1f1a6c.cpp:
 	.text       start:0x001F1A6C end:0x001F26C4
 
 rel/rel_1f26c4.cpp:
