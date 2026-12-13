@@ -11482,7 +11482,7 @@ auto/tu_18eea0.cpp:
 rel/twins/t_18ef08.cpp:
 	.text       start:0x0018EF08 end:0x0018EF30
 
-auto/tu_18ef30.cpp:
+rel/rel_18ef30.cpp:
 	.text       start:0x0018EF30 end:0x0018F07C
 
 rel/twins/t_18f07c.cpp:
