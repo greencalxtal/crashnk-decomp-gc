@@ -12588,7 +12588,7 @@ rel/equiv_1a09b0.cpp:
 rel/twins/t_1a0acc.cpp:
 	.text       start:0x001A0ACC end:0x001A0B04
 
-auto/tu_1a0b04.cpp:
+rel/rel_1a0b04.cpp:
 	.text       start:0x001A0B04 end:0x001A0D28
 
 rel/twins/t_1a0d28.cpp:
