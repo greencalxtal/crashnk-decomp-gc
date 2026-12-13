@@ -14482,7 +14482,7 @@ rel/rel_1e7d80.cpp:
 rel/rel_1e7d94.cpp:
 	.text       start:0x001E7D94 end:0x001E7D9C
 
-auto/tu_1e7d9c.cpp:
+rel/rel_1e7d9c.cpp:
 	.text       start:0x001E7D9C end:0x001E8588
 
 rel/twins/t_1e8588.cpp:
