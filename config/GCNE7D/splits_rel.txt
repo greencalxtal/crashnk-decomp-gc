@@ -13757,7 +13757,7 @@ rel/twins/t_1d4568.cpp:
 	.ctors      start:0x00000604 end:0x00000608
 	.bss        start:0x00052238 end:0x000525B8
 
-auto/tu_1d4598.cpp:
+rel/rel_1d4598.cpp:
 	.text       start:0x001D4598 end:0x001D4600
 
 rel/rel_1d4600.cpp:
