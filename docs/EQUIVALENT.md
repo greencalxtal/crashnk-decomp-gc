@@ -3235,6 +3235,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25b154.cpp` | `fn_1_25B154` | 268 | 56.8 | ctor: fn_1_239B08, vtable 359B4, zero +0x2C..+0x40, two (s32)(f32)ceil(lbl_1_rodata_19F08) pairs at +0x48/+0x54 with lbl_1_rodata_19F10 differences at +0x4C/+0x58, table floats 358E8 at +0x1C; scheduling differs (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
+| `rel/rel_255d38.cpp` | `fn_1_255D38` | 368 | 88.2 | stream search: case0 triple fetch loop with fn_1_25274C match count, case1 8-byte pattern partial-match count; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

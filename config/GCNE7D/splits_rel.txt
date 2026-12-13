@@ -19270,7 +19270,7 @@ rel/twins/t_255d08.cpp:
 	.ctors      start:0x00000790 end:0x00000794
 	.bss        start:0x000668E0 end:0x000668EC align:4
 
-auto/tu_255d38.cpp:
+rel/rel_255d38.cpp:
 	.text       start:0x00255D38 end:0x00255EA8
 
 rel/rel_255ea8.cpp:
