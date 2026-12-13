@@ -14241,7 +14241,7 @@ auto/tu_1e24e8.cpp:
 rel/twins/t_1e27b0.cpp:
 	.text       start:0x001E27B0 end:0x001E27D8
 
-auto/tu_1e27d8.cpp:
+rel/rel_1e27d8.cpp:
 	.text       start:0x001E27D8 end:0x001E292C
 
 rel/twins/t_1e292c.cpp:
