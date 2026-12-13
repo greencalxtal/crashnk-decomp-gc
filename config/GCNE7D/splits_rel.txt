@@ -12080,7 +12080,7 @@ auto/tu_1992ac.cpp:
 rel/twins/t_199390.cpp:
 	.text       start:0x00199390 end:0x001993B8
 
-auto/tu_1993b8.cpp:
+rel/rel_1993b8.cpp:
 	.text       start:0x001993B8 end:0x001994FC
 
 rel/twins/t_1994fc.cpp:
