@@ -16087,7 +16087,7 @@ rel/rel_210cf4.cpp:
 rel/twins/t_210e40.cpp:
 	.text       start:0x00210E40 end:0x00210E94
 
-auto/tu_210e94.cpp:
+rel/rel_210e94.cpp:
 	.text       start:0x00210E94 end:0x00211054
 
 rel/twins/t_211054.cpp:
