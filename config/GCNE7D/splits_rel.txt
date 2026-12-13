@@ -11923,7 +11923,7 @@ rel/rel_195f64.cpp:
 rel/twins/t_1960b8.cpp:
 	.text       start:0x001960B8 end:0x0019610C
 
-auto/tu_19610c.cpp:
+rel/rel_19610c.cpp:
 	.text       start:0x0019610C end:0x001961D8
 
 rel/equiv_1961d8.cpp:
