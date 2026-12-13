@@ -3126,6 +3126,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24f604.cpp` | `fn_1_24FADC` | 1112 | 80.2 | parse: alloc 0xA8 + fn_1_293D7C(alloc), ODE_SOLVER fn_1_24BBB4 + Euler fallback, slot +0x28, REFRESH_RATE, BEGIN_RIGID_BODY loop, NO_COLLISION via slot +0x30 ids + fn_1_25057C, nested fn_1_27B1D4 walk; scheduling differs (W9 vendor) |
 | `rel/rel_24f604.cpp` | `fn_1_24FF34` | 320 | 66.2 | teardown: slot +0x08 calls, fn_1_250158 when +0x10C nonzero, fn_1_236D24(+0xFC), fn_1_24686C, fn_1_236F64 if s16>0; scheduling differs (W9 vendor) |
 | `rel/rel_24f604.cpp` | `fn_1_250074` | 132 | 99.9 | constructor: fn_1_2468D4(self), vtable 35264, fn_1_250688(self+0x108,&a,&b), fn_1_2419F0, counter 35260++; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238DFC` | 204 | 77.7 | teardown: vtable stamp chain, +8 sub-object free (fn_1_236F64+fn_80006E00), fn_1_236F64(arg0,*(arg0+4),0xB) if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238EC8` | 136 | 98.2 | creator: alloc 0x44/3, fn_1_238F50(made,...), fn_1_2374E8(arg0,res,1); scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238F50` | 304 | 80.4 | init: fn_1_238584(self), sentinel fields, owned byte-copy buffer (fn_1_236F64 old buf/count args), +0xC alias; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_239080` | 112 | 58.8 | fn_1_2391C8(arg0+0x2C,*(arg0+0x30)-1,&local,arg0) + conditional free, returns arg2; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

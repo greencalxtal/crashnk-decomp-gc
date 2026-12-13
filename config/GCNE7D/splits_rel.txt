@@ -17770,7 +17770,7 @@ rel/rel_238c60.cpp:
 rel/twins/t_238d88.cpp:
 	.text       start:0x00238D88 end:0x00238DFC
 
-auto/tu_238dfc.cpp:
+rel/rel_238dfc.cpp:
 	.text       start:0x00238DFC end:0x002390F0
 
 rel/twins/t_2390f0.cpp:
