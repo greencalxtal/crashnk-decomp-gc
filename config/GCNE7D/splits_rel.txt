@@ -10464,7 +10464,7 @@ rel/rel_17b098.cpp:
 rel/twins/t_17b1e4.cpp:
 	.text       start:0x0017B1E4 end:0x0017B248
 
-auto/tu_17b248.cpp:
+rel/rel_17b248.cpp:
 	.text       start:0x0017B248 end:0x0017B3E0
 
 rel/twins/t_17b3e0.cpp:
