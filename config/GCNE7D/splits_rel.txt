@@ -18018,7 +18018,7 @@ rel/twins/t_23d740.cpp:
 rel/twins/t_23d760.cpp:
 	.text       start:0x0023D760 end:0x0023D764
 
-auto/tu_23d764.cpp:
+rel/rel_23d764.cpp:
 	.text       start:0x0023D764 end:0x0023E048
 
 rel/twins/t_23e048.cpp:

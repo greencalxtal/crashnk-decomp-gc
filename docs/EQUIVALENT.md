@@ -3001,6 +3001,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23d3f0.cpp` | `fn_1_23D3F0` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x6C) with stack out-slot; one-word schedule diff (W9 vendor) |
 | `rel/rel_23d3f0.cpp` | `fn_1_23D434` | 68 | 99.4 | fn_80058A30(arg0) then vtable slot 0x54 of *(arg0+0x6C); one-word schedule diff (W9 vendor) |
 | `rel/rel_23d66c.cpp` | `fn_1_23D66C` | 52 | 76.9 | byte store at arg1+0x68 then fn_80048874(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D764` | 80 | 89.2 | fn_1_13B7E8(*lbl_1_bss_48BE0) + slot 0x28(*lbl_1_bss_65944, 0, **lbl_1_bss_65944); scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D7B4` | 80 | 89.2 | slot 0x28 singleton call with arg 1 + fn_1_13B864(*lbl_1_bss_48BE0); scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D804` | 424 | 99.7 | source swap: fn_80097578(18AC,18B4,0), slot 0x64, refcount add/release chain, fn_8009768C derive, slot 0x50; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D9AC` | 184 | 95.1 | slot 0x28 singleton (arg 1), fn_1_13B864, then 18AC teardown block; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DA64` | 748 | 88.8 | frame convert: fn_801DE9E8(*singleton,&frame), slot 0x20 gate ==2, mwPlyFxSetOutBufSize, fn_1_136A10 pool slots 0x1C/0x2C, manual block-copy fallback, fn_800C916C, slot 0x200 gate; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DD50` | 36 | 69.4 | base ctor stores: +0=arg1, +4=&lbl_1_data_3471C, *lbl_1_bss_65944=0, +0xA8=0; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DD74` | 332 | 89.7 | derived ctor: vtable 3471C then 346C8, slot nulling + dead releases, 18B8=fn_800CC6E4(*(*lbl_1_bss_730+0x58)); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
