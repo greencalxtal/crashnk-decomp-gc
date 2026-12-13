@@ -16589,7 +16589,7 @@ rel/rel_21c05c.cpp:
 rel/twins/t_21c1a8.cpp:
 	.text       start:0x0021C1A8 end:0x0021C23C
 
-auto/tu_21c23c.cpp:
+rel/rel_21c23c.cpp:
 	.text       start:0x0021C23C end:0x0021C314
 
 rel/twins/t_21c314.cpp:
