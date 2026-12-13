@@ -20,7 +20,7 @@ extern s32 lbl_1_bss_7178;
 extern void* lbl_1_bss_730;
 extern void* lbl_1_bss_84C0;
 extern char lbl_1_data_347E0[];
-extern void fn_1_23F6CC();
+extern "C" void fn_1_23F6CC(s32 arg0, s32 arg1);
 
 extern "C" {
 u8 fn_1_23F260(void* arg0, s32 arg1);
