@@ -17336,7 +17336,7 @@ rel/rel_22e12c.cpp:
 rel/twins/t_22e278.cpp:
 	.text       start:0x0022E278 end:0x0022E2CC
 
-auto/tu_22e2cc.cpp:
+rel/rel_22e2cc.cpp:
 	.text       start:0x0022E2CC end:0x0022E344
 
 rel/twins/t_22e344.cpp:
