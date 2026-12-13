@@ -16610,7 +16610,7 @@ rel/equiv_21c85c.cpp:
 rel/twins/t_21ca3c.cpp:
 	.text       start:0x0021CA3C end:0x0021CA64
 
-auto/tu_21ca64.cpp:
+rel/rel_21ca64.cpp:
 	.text       start:0x0021CA64 end:0x0021CBC0
 
 rel/twins/t_21cbc0.cpp:
