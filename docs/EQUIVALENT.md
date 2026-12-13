@@ -1929,6 +1929,202 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 64.5 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD610` | 1032 | 76.0 | conditional factory assembly: same mask/value gates (full-word compares per asm), factory calls and releases; scheduling differs (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DDA18` | 476 | 40.7 | object-graph wiring: same DD610/DD470 calls, counted assignments and fn_80112E94 links; GC/2.7 expands the counted-local patterns retail shares (W4 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E172C` | 180 | 72.6 | list append of masked targets: same loads through +0x10 and fn_8005B9F8 call; register colouring differs (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 98.6 | holder store loop: same addref/release and +0x10 store; a few register words differ (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 80.1 | tail-list rebuild: same fn_8005A8B4/fn_1_1DFB34/fn_800281F0 calls and filter loop; GC/2.7 keeps the two locals in registers where retail homes them in stack slots (W5 vendor) |
+| `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 75.5 | static initializer: same float-limit stores and __register_global_object call; address materialisation scheduling differs (W5 vendor) |
+| `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 98.2 | curve evaluation: same wrap/clamp, segment search and lerp; float register colouring only (W5 vendor) |
+
+| `rel/rel_1e2014.cpp` | `fn_1_1E2014` | 228 | 85.8 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e2980.cpp` | `fn_1_1E2980` | 288 | 94.0 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e34a4.cpp` | `fn_1_1E34A4` | 308 | 94.4 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e388c.cpp` | `fn_1_1E388C` | 204 | 91.6 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e57cc.cpp` | `fn_1_1E57CC` | 976 | 97.0 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e6394.cpp` | `fn_1_1E6394` | 1496 | 96.4 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e712c.cpp` | `fn_1_1E712C` | 252 | 93.2 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e9b18.cpp` | `fn_1_1E9B18` | 372 | 95.4 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 96.6 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 94.1 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1ed8bc.cpp` | `fn_1_1ED8BC` | 300 | 94.3 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f0598.cpp` | `fn_1_1F0598` | 224 | 91.3 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f0a88.cpp` | `fn_1_1F0A88` | 304 | 94.3 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f2fe8.cpp` | `fn_1_X001F2FE8` | 380 | 95.5 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f359c.cpp` | `fn_1_X001F359C` | 460 | 96.3 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f3a5c.cpp` | `fn_1_X001F3A5C` | 396 | 85.8 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1f3e80.cpp` | `fn_1_X001F3E80` | 256 | 82.9 | meta field setup: same registration calls, table offsets and lazy pooled values; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C2C` | 92 | 78.8 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C88` | 436 | 86.1 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e2138.cpp` | `fn_1_1E2138` | 480 | 88.3 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e24e8.cpp` | `fn_1_1E24E8` | 448 | 96.2 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1e24e8.cpp` | `fn_1_1E26A8` | 264 | 93.9 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e2d40.cpp` | `fn_1_1E2D40` | 456 | 86.8 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e3118.cpp` | `fn_1_1E3118` | 428 | 88.8 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e5be8.cpp` | `fn_1_1E5BE8` | 336 | 95.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+| `rel/rel_1e5be8.cpp` | `fn_1_1E5D38` | 1068 | 85.7 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e6bc4.cpp` | `fn_1_1E6BC4` | 180 | 59.7 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1e6bc4.cpp` | `fn_1_1E6D40` | 532 | 81.9 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e8bb8.cpp` | `fn_1_1E8BB8` | 596 | 88.5 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e9808.cpp` | `fn_1_1E9808` | 304 | 92.1 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e9ccc.cpp` | `fn_1_1E9CCC` | 352 | 87.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 90.3 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ea714.cpp` | `fn_1_1EA714` | 244 | 83.5 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EA9D0` | 160 | 54.9 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EAB50` | 540 | 86.6 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 98.2 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 87.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1eb888.cpp` | `fn_1_1EB888` | 328 | 82.7 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ebbb0.cpp` | `fn_1_1EBBB0` | 192 | 91.0 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1ebbb0.cpp` | `fn_1_1EBC70` | 376 | 89.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ebfb8.cpp` | `fn_1_1EBFB8` | 368 | 95.3 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1ebfb8.cpp` | `fn_1_1EC128` | 244 | 83.5 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ec3e4.cpp` | `fn_1_1EC3E4` | 120 | 40.5 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1ec3e4.cpp` | `fn_1_1EC4C0` | 196 | 91.8 | deleting destructor in the chain: same vtable store, release sequence and flag-gated free; GC/2.7 omits the nested per-level null re-tests (W5 vendor) |
+| `rel/rel_1ec3e4.cpp` | `fn_1_1EC584` | 196 | 91.8 | deleting destructor in the chain: same vtable store, release sequence and flag-gated free; GC/2.7 omits the nested per-level null re-tests (W5 vendor) |
+| `rel/rel_1ec3e4.cpp` | `fn_1_1EC648` | 1356 | 84.1 | deleting destructor in the chain: same vtable store, release sequence and flag-gated free; GC/2.7 omits the nested per-level null re-tests (W5 vendor) |
+| `rel/rel_1ec3e4.cpp` | `fn_1_1ECBDC` | 276 | 95.1 | base constructor: same vtable stores, member clears and fn_800A66FC sub-object calls; scheduling differs (W5 vendor) |
+
+| `rel/rel_1eced0.cpp` | `fn_1_1ECED0` | 288 | 94.0 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1eced0.cpp` | `fn_1_1ECFF0` | 480 | 88.0 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED3AC` | 444 | 89.7 | meta field setup: same registration calls and table offsets; GC/2.7 rematerialises the string-table base instead of holding it in a callee-saved register (W5 vendor) |
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED568` | 388 | 84.2 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1f06d8.cpp` | `fn_1_1F06D8` | 468 | 79.4 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1f295c.cpp` | `fn_1_1F295C` | 240 | 91.5 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1f2c5c.cpp` | `fn_1_1F2C5C` | 436 | 82.0 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1f31a4.cpp` | `fn_1_1F31A4` | 544 | 86.8 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1f37c8.cpp` | `fn_1_1F37C8` | 188 | 95.7 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
+
+| `rel/rel_1e39e8.cpp` | `fn_1_1E39E8` | 180 | 84.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3A9C` | 100 | 38.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3B00` | 92 | 99.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3B5C` | 96 | 99.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3BBC` | 144 | 62.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3C4C` | 356 | 71.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3E1C` | 120 | 85.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3E94` | 280 | 81.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3FAC` | 212 | 69.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E4080` | 172 | 89.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E412C` | 104 | 83.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E41F4` | 72 | 99.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E423C` | 72 | 87.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E4284` | 204 | 90.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E4350` | 260 | 90.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E4454` | 152 | 89.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E44EC` | 176 | 93.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E459C` | 576 | 76.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e5148.cpp` | `fn_1_1E5148` | 284 | 90.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e52ac.cpp` | `fn_1_1E52AC` | 400 | 95.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e547c.cpp` | `fn_1_1E547C` | 284 | 67.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d80.cpp` | `fn_1_1E7D80` | 20 | 96.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 77.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e974c.cpp` | `fn_1_1E974C` | 48 | 81.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eda18.cpp` | `fn_1_1EDA60` | 216 | 82.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ee960.cpp` | `fn_1_1EE960` | 304 | 64.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 72.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 82.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 60.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef44c.cpp` | `fn_1_1EF44C` | 80 | 48.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef55c.cpp` | `fn_1_1EF55C` | 332 | 50.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efe0c.cpp` | `fn_1_1EFE0C` | 56 | 41.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efe48.cpp` | `fn_1_1EFE48` | 76 | 92.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efe48.cpp` | `fn_1_1EFE94` | 296 | 91.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1effcc.cpp` | `fn_1_1EFFCC` | 136 | 99.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f18b0.cpp` | `fn_1_1F18B0` | 64 | 57.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f18b0.cpp` | `fn_1_1F18F0` | 260 | 92.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f40ac.cpp` | `fn_1_1F40D4` | 84 | 99.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+
+| `rel/rel_1e732c.cpp` | `fn_1_1E732C` | 344 | 70.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7568` | 604 | 66.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E77C4` | 548 | 78.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E79E8` | 48 | 86.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7A2C` | 208 | 72.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7AFC` | 476 | 57.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7D9C` | 180 | 67.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7E50` | 156 | 87.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7EEC` | 188 | 57.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7FA8` | 480 | 78.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E8188` | 1024 | 80.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8648` | 780 | 51.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8954` | 372 | 73.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8AC8` | 144 | 61.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E8FEC` | 204 | 91.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E90B8` | 384 | 99.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E9238` | 132 | 72.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92BC` | 64 | 98.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92FC` | 64 | 98.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E933C` | 252 | 93.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E94E8` | 560 | 88.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE4A4` | 976 | 78.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE874` | 228 | 99.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EECB8` | 828 | 80.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EEFF4` | 104 | 96.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF064` | 428 | 69.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF210` | 416 | 62.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF3B0` | 136 | 37.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFA5C` | 316 | 64.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFB98` | 332 | 65.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1efa5c.cpp` | `fn_1_1EFCE4` | 276 | 42.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f13bc.cpp` | `fn_1_1F143C` | 1108 | 66.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F1A6C` | 1592 | 59.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F20A4` | 612 | 62.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F2308` | 208 | 73.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F23D8` | 128 | 78.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f1a6c.cpp` | `fn_1_1F2458` | 620 | 63.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4130` | 156 | 99.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F41CC` | 260 | 62.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4330` | 108 | 62.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F439C` | 176 | 99.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 84.1 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 47.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 89.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4130.cpp` | `fn_1_1F49C4` | 480 | 94.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4bec.cpp` | `fn_1_1F4BEC` | 56 | 99.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+
+| `rel/rel_1ef6b8.cpp` | `fn_1_1EF6B8` | 860 | 73.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef6b8.cpp` | `fn_1_1EFA14` | 64 | 87.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f0bd8.cpp` | `fn_1_1F0BD8` | 784 | 62.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f0bd8.cpp` | `fn_1_1F0EE8` | 1120 | 67.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
