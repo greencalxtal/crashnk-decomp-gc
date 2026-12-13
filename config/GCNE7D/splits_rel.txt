@@ -17426,7 +17426,7 @@ rel/equiv_22f888.cpp:
 rel/twins/t_22fa3c.cpp:
 	.text       start:0x0022FA3C end:0x0022FA64
 
-auto/tu_22fa64.cpp:
+rel/rel_22fa64.cpp:
 	.text       start:0x0022FA64 end:0x0022FBA8
 
 rel/twins/t_22fba8.cpp:
