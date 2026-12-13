@@ -162,6 +162,7 @@ extern "C" void fn_800A72A0(M4* out, f32 x, f32 y, f32 z) {
     setLastColumn(out);
 }
 
+#pragma dont_inline on
 extern "C" void fn_800A7610(void* arg0, const f32* axis, f32 angle) {
     M4 m;
     fn_800A7234(&m, axis, angle);
@@ -174,6 +175,7 @@ extern "C" void fn_800A764C(void* arg0, const f32* axis, f32 angle) {
     fn_800A67F4(arg0, arg0, &m);
 }
 
+#pragma dont_inline off
 extern "C" void fn_800A76F8(M4* out, const f32* q);
 
 extern "C" void fn_800A768C(M4* out, const f32* q) {
