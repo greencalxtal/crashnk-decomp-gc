@@ -11139,7 +11139,7 @@ rel/equiv_1899dc.cpp:
 rel/twins/t_189af8.cpp:
 	.text       start:0x00189AF8 end:0x00189B20
 
-auto/tu_189b20.cpp:
+rel/rel_189b20.cpp:
 	.text       start:0x00189B20 end:0x00189C6C
 
 rel/twins/t_189c6c.cpp:
