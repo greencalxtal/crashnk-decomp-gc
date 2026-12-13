@@ -1953,6 +1953,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 64.5 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD610` | 1032 | 76.0 | conditional factory assembly: same mask/value gates (full-word compares per asm), factory calls and releases; scheduling differs (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DDA18` | 476 | 40.7 | object-graph wiring: same DD610/DD470 calls, counted assignments and fn_80112E94 links; GC/2.7 expands the counted-local patterns retail shares (W4 vendor) |
+| `rel/rel_17b5c0.cpp` | `fn_1_17B5C0` | 204 | 91.6 | meta field setup: same calls, lazy pooled value and field stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 61.5 | meta field setup: same calls and field byte clears; GC/2.7 rematerialises the string-table base and rotates meta/base/index registers (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17d794.cpp` | `fn_1_17D794` | 180 | 61.5 | meta field setup: same calls and field byte clears; GC/2.7 rematerialises the string-table base and rotates meta/base/index registers (the fields-init class) (W5 rel-audio) |
+| `rel/rel_17f0e8.cpp` | `fn_1_17F0E8` | 204 | 91.6 | meta field setup: same calls, lazy pooled value and field stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
