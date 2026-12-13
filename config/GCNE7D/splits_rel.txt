@@ -10986,7 +10986,7 @@ auto/tu_187528.cpp:
 rel/twins/t_1875e4.cpp:
 	.text       start:0x001875E4 end:0x0018760C
 
-auto/tu_18760c.cpp:
+rel/rel_18760c.cpp:
 	.text       start:0x0018760C end:0x00187758
 
 rel/twins/t_187758.cpp:
