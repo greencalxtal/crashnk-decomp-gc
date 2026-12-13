@@ -15417,7 +15417,7 @@ auto/tu_200b2c.cpp:
 rel/twins/t_200fbc.cpp:
 	.text       start:0x00200FBC end:0x00201024
 
-auto/tu_201024.cpp:
+rel/rel_201024.cpp:
 	.text       start:0x00201024 end:0x002011B0
 
 rel/twins/t_2011b0.cpp:
