@@ -2877,6 +2877,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23233c.cpp` | `fn_1_23239C` | 288 | 87.6 | teardown chain: fn_1_2A6B1C 2-arg, fn_1_2321F8(arg0+0x10,0) restored, fn_1_236F64 cap*4; scheduling differs (W9 vendor) |
 | `rel/rel_23233c.cpp` | `fn_1_2324BC` | 120 | 89.8 | vtable installs + fn_1_2325D4(arg0+8) single-arg; scheduling differs (W9 vendor) |
 | `rel/rel_23233c.cpp` | `fn_1_232534` | 160 | 90.0 | teardown: fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232664` | 344 | 88.3 | deeper teardown chain (33E30 level): fn_1_2321F8(arg0+0x10,0) and 2-arg fn_1_2A6B1C restored; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_2327BC` | 384 | 88.0 | registry add mirror: fn_1_231290(global, key) second arg is the key passthrough, not &global; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_23293C` | 344 | 85.7 | registry remove mirror; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232A94` | 280 | 84.3 | mask-overlap test via fn_1_231854(global, i+1, j+1); scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232BAC` | 616 | 35.0 | descriptor register: ambient f31 float taken as extra float parameter (retail callers pass it in f31), f3 threaded to fn_1_2332E0; alloca frame and scheduling differ (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232E14` | 244 | 38.1 | descriptor teardown stores; scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232F08` | 140 | 77.9 | descriptor init: fn_1_2330B0(arg0, arg1) passthrough restored, rodata float stores; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
