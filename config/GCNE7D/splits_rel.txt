@@ -17082,7 +17082,7 @@ auto/tu_228ec4.cpp:
 rel/twins/t_2291f8.cpp:
 	.text       start:0x002291F8 end:0x00229220
 
-auto/tu_229220.cpp:
+rel/rel_229220.cpp:
 	.text       start:0x00229220 end:0x00229374
 
 rel/twins/t_229374.cpp:
