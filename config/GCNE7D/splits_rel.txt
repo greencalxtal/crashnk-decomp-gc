@@ -15223,7 +15223,7 @@ rel/rel_1fa7bc.cpp:
 rel/twins/t_1fa908.cpp:
 	.text       start:0x001FA908 end:0x001FA9AC
 
-auto/tu_1fa9ac.cpp:
+rel/rel_1fa9ac.cpp:
 	.text       start:0x001FA9AC end:0x001FAB0C
 
 rel/twins/t_1fab0c.cpp:
