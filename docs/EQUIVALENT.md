@@ -2859,6 +2859,36 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bfecc.cpp` | `fn_1_1C33A4` | 436 | 79.2 | single-index remap + slot78/B264 apply; scheduling differs (W8 rel-gui) |
 | `rel/rel_1bfecc.cpp` | `fn_1_1C3558` | 124 | 85.6 | 14AFAC + assign +24 into *(+8)+C; scheduling differs (W8 rel-gui) |
 | `rel/rel_1c3dd8.cpp` | `fn_1_1C3DD8` | 156 | 92.8 | zero value in +0x90 table + trim trailing zeros + fn_8001B02C(self); same 39 instructions and size, GC/2.7 register colouring differs (i/offset in r5/r8 vs retail r8/r5, second loop r6/r4/r5 vs r7/r5/r6) (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C444C` | 172 | 85.6 | pool90 table zero+trim; register colouring differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C44F8` | 56 | 41.8 | slot64(self+0x14, self+0x8); register allocation differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C4530` | 212 | 96.0 | release/clear three ref fields + slot64; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C4604` | 204 | 99.4 | A6E3C/FD04C setup + slot70/58/6C assign; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C46D0` | 364 | 85.6 | slot2B0/31C/330 setup + global slot50/54/58/5C chain; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C483C` | 172 | 90.4 | reverse release loop via fn_8011302C + fn_80112E94; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C48E8` | 616 | 86.1 | slot5C start + slotEC + signed-min duration/1.0f fade; s64 arithmetic spelled with explicit hi/lo slots differs in scheduling (W9 rel-audio) |
+| `rel/rel_1c444c.cpp` | `fn_1_1C4B50` | 540 | 69.3 | clamp01 fade + 2*a+b adjust (dead result in retail) + vec lerp; float scheduling differs (W9 rel-audio) |
+| `rel/rel_1d4aa8.cpp` | `fn_1_1D4AA8` | 20 | 18.8 | indexed word fetch at +0x6C; compiler folds offset into lwzx instead of add+lwz (W9 rel-audio) |
+| `rel/rel_1d4a40.cpp` | `fn_1_1D4A4C` | 20 | 18.8 | indexed word fetch at +0x48; same lwzx fold (fn_1_1D4A40 matches) (W9 rel-audio) |
+| `rel/rel_1d4598.cpp` | `fn_1_1D4598` | 104 | 91.3 | global52990 init + fn_136A10 + slot1C; compiler rematerialises global address at final store (W9 rel-audio) |
+| `rel/rel_1d42c4.cpp` | `fn_1_1D42C4` | 72 | 99.4 | guarded teardown; one register differs (r0 vs r4 for the -1 test) (W9 rel-audio) |
+| `rel/rel_1d4474.cpp` | `fn_1_1D4474` | 196 | 73.3 | data publish + strstr guard + 9550 calls; base rematerialised instead of kept in r31 (W9 rel-audio) |
+| `rel/rel_1d49cc.cpp` | `fn_1_1D49CC` | 80 | 97.0 | scatter four source arrays into entries; offset init li vs mr (W9 rel-audio) |
+| `rel/rel_1cdc18.cpp` | `fn_1_1CDC18` | 176 | 94.7 | list release + clear (ctr loop); register colouring differs (W9 rel-audio) |
+| `rel/rel_1cdce8.cpp` | `fn_1_1CDCE8` | 180 | 96.8 | fn_1C4D7C + list release/clear; register colouring differs (W9 rel-audio) |
+| `rel/rel_1cdfdc.cpp` | `fn_1_1CDFDC` | 184 | 98.2 | fn_1C483C(self,0) + list release/clear; register colouring differs (W9 rel-audio) |
+| `rel/rel_1d431c.cpp` | `fn_1_1D431C` | 308 | 73.9 | static float initializer (.ctors via ctor_ref); rodata loads CSEd/scheduled differently, same stores (W9 rel-audio) |
+| `rel/rel_1cd990.cpp` | `fn_1_1CD990` | 196 | 81.1 | field resets + release f70; store scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd990.cpp` | `fn_1_1CDA54` | 48 | 67.9 | copy three words from rodata 801E6200; lwzu fold differs (W9 rel-audio) |
+| `rel/rel_1c886c.cpp` | `fn_1_1C886C` | 288 | 93.2 | dual pool scan via fn_901C; register rotation in inlined helper (W9 rel-audio) |
+| `rel/rel_1cddc0.cpp` | `fn_1_1CDE1C` | 172 | 98.0 | list release/clear; register colouring (fn_1_1CDDC0 matches) (W9 rel-audio) |
+| `rel/rel_1c9874.cpp` | `fn_1_1C9874` | 384 | 82.9 | scene-graph node refine (5BF04 3-arg, A5AC filters, ref dance); scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd178.cpp` | `fn_1_1CD178` | 352 | 97.7 | csv table load (memset 0xB4, 179B38 x2, strcmp inner); scheduling differs (fn_1_1CD2D8 matches) (W9 rel-audio) |
+| `rel/rel_1d401c.cpp` | `fn_1_1D401C` | 272 | 88.1 | lookup loop (1A2B38 1-arg, 13A2DC variadic, 9FF4); scheduling differs (W9 rel-audio) |
+| `rel/rel_1d401c.cpp` | `fn_1_1D412C` | 268 | 82.6 | aligned-frame branch setup + slot28 via *(obj+4) table; no aligned prologue in ours (W9 rel-audio) |
+| `rel/rel_1c93f0.cpp` | `fn_1_1C93F0` | 528 | 76.8 | butanim bind (6EE4 3-arg, 5BF04 tmp pass-through, A5AC filters, global assign); scheduling/dead releases differ (W9 rel-audio) |
+| `rel/rel_1c9658.cpp` | `fn_1_1C9658` | 336 | 82.8 | dual table search (bounds-checked entry, 3D81C); helper inlined, scheduling differs (W9 rel-audio) |
+| `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 81.0 | comparator (*a==*b || strcmp(a+4,b+4)==0); scheduling differs (W9 rel-audio) |
+| `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | static initializer (.ctors via ctor_ref); float load scheduling differs (W9 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
