@@ -19839,7 +19839,7 @@ rel/twins/t_2685a4.cpp:
 	.ctors      start:0x0000080C end:0x00000810
 	.bss        start:0x00066B38 end:0x00066B44
 
-auto/tu_2685d4.cpp:
+rel/rel_2685d4.cpp:
 	.text       start:0x002685D4 end:0x002688DC
 
 rel/twins/t_2688dc.cpp:
