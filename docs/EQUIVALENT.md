@@ -3017,6 +3017,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23e1c4.cpp` | `fn_1_23E41C` | 116 | 89.4 | singleton null/state==0 early-outs then fn_801E39C0(*singleton)!=0 as u8; load scheduling differs (W9 vendor) |
 | `rel/rel_23e4c0.cpp` | `fn_1_23E4C0` | 360 | 61.8 | YUV quad convert: width>0x180 skew offset, >>16 sums into +0x162C page, 0xFF alpha; scheduling differs (W9 vendor) |
 | `rel/rel_23e4c0.cpp` | `fn_1_23E628` | 224 | 61.2 | coefficient table build: 0x100 s32 rows (0x19895/0x20469/0x644B/0xD01F/0x12A15 multipliers) + byte pages at +0x14AC; scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E70C` | 260 | 89.8 | init: fn_801DFF20 pool callbacks, fn_801A588C(&fn_1_23E708,0), fn_801A5DF0(0x4100,0x2000,2), SFD structs (59.94f rate, work calc), lbl_1_bss_65938=fn_1_23E3A4(0,work); scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E810` | 252 | 82.8 | table build + work calc, *lbl_1_bss_65944=fn_801E05B8(&buf), fn_1_13A2DC(arg0+8,0x80,"./video/%s",arg1), slot 0x3C pump; scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E90C` | 156 | 68.0 | teardown: slots 0x1C/0x14 of singleton, slot 0x40 pump on *(arg0+4), clear singleton, re-register callbacks; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
