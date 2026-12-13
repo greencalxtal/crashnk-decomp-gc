@@ -15494,7 +15494,7 @@ rel/twins/t_202f64.cpp:
 rel/twins/t_202ffc.cpp:
 	.text       start:0x00202FFC end:0x00203024
 
-auto/tu_203024.cpp:
+rel/rel_203024.cpp:
 	.text       start:0x00203024 end:0x00203170
 
 rel/twins/t_203170.cpp:
