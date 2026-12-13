@@ -12299,7 +12299,7 @@ rel/twins/t_19ca38.cpp:
 rel/twins/t_19cbac.cpp:
 	.text       start:0x0019CBAC end:0x0019CBD4
 
-auto/tu_19cbd4.cpp:
+rel/rel_19cbd4.cpp:
 	.text       start:0x0019CBD4 end:0x0019CD20
 
 rel/twins/t_19cd20.cpp:
