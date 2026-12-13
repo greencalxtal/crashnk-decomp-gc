@@ -15411,7 +15411,7 @@ rel/rel_200930.cpp:
 rel/twins/t_200aec.cpp:
 	.text       start:0x00200AEC end:0x00200B2C
 
-auto/tu_200b2c.cpp:
+rel/rel_200b2c.cpp:
 	.text       start:0x00200B2C end:0x00200FBC
 
 rel/twins/t_200fbc.cpp:
