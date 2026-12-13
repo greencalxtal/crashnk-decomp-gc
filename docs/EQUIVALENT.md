@@ -3025,6 +3025,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23ea40.cpp` | `fn_1_23ED74` | 124 | 73.2 | teardown: slot 0x40 pump, slot 0x14 singleton, clear, fn_1_23E3E0(0,65938,&65944), zero 65938; scheduling differs (W9 vendor) |
 | `rel/rel_23ee14.cpp` | `fn_1_23EE14` | 824 | 64.0 | frame pump: fn_1_10598(&sp8,*4604,&8022C544), slot 0x8C gated by fn_8005A5AC, fn_80056688 framebuffers, 0x80 halfword fill, crop math, VI/mwPly loop with +0x18B0 callback; scheduling differs (W9 vendor) |
 | `rel/rel_23ee14.cpp` | `fn_1_23F14C` | 108 | 88.0 | audio channel when singleton present or slot 0x20 state==2: mwPlySetAudioCh(*singleton, *(arg0+0x18B8)+1); scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F260` | 548 | 74.3 | video open: fn_1_23E2B8(arg0) probe, fn_8003D900/fn_1_13A2DC name select, pool alloc fn_1_23F484 chain, fn_800E02FC slots 0x2B0/0x2AC/0x2A8, fn_1_9550 wiring, conditional teardown; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F484` | 208 | 87.1 | pair ctor: +0=pool, fn_1_13B7E8/fn_1_23EAFC, alloc 0x18C0 via slot 0x1C, fn_1_23EA40(alloc,pool), slot 0x44(0,6), +0x18B0=&fn_1_23F6CC; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F554` | 124 | 99.6 | teardown: fn_1_23EDF0(arg0), fn_1_13B864, slot 0x28 on *(arg0+4), clear +4, conditional fn_80006E00; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F610` | 180 | 83.7 | refresh: +0x30 from lbl_1_bss_84C0 chain + +0x2C, byte +0x28 clear, slots 0x44/0x8 on *(arg0+4); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
