@@ -18,10 +18,10 @@ extern "C" int fn_1_179E94(char* self, int row, int col) {
     if (*(void**)info != (void*)lbl_1_data_1E2C0) {
         return 0;
     }
-    unsigned width = *(unsigned*)(info + 0x8);
-    if ((unsigned)col >= width) {
+    int width = *(int*)(info + 0x8);
+    if (col >= width) {
         return 1;
     }
-    unsigned value = *(unsigned*)(*(char**)(desc + 0x10) + ((unsigned)row * width + (unsigned)col) * 4);
-    return ((signed char)(value >> 16)) == 0;
+    unsigned value = *(unsigned*)(*(char**)(desc + 0x10) + ((unsigned)row * (unsigned)width + (unsigned)col) * 4);
+    return ((signed char)(value >> 24)) == 0;
 }
