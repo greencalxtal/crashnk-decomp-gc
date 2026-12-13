@@ -15143,7 +15143,7 @@ rel/equiv_1f7efc.cpp:
 rel/twins/t_1f811c.cpp:
 	.text       start:0x001F811C end:0x001F8144
 
-auto/tu_1f8144.cpp:
+rel/rel_1f8144.cpp:
 	.text       start:0x001F8144 end:0x001F82A0
 
 rel/twins/t_1f82a0.cpp:
