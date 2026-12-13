@@ -19110,7 +19110,7 @@ rel/equiv_251bac.cpp:
 	.text       start:0x00251BAC end:0x00251C2C
 	.ctors      start:0x00000778 end:0x0000077C
 
-auto/tu_251c2c.cpp:
+rel/rel_251c2c.cpp:
 	.text       start:0x00251C2C end:0x00251CDC
 
 rel/twins/t_251cdc.cpp:

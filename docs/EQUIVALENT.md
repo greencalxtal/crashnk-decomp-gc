@@ -3208,6 +3208,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_250c70.cpp` | `fn_1_250DBC` | 484 | 99.9 | SphericalPrimitive parse: every other word matches (aligned def frame, fn_1_2919C0 body/def); GC/2.7 loads made (+0x150) before the +0x140 value where retail loads +0x140 first, two words swapped (W10 vendor) |
 | `rel/rel_2511e4.cpp` | `fn_1_2511E4` | 1176 | 93.0 | Spring serialize: BEGIN_ACTION/COLLECTION/BODY_A/POINT_A vecs, HAS_TWO_BODIES>=0x546, RESTITUTION/REST_LENGTH/DAMPING, ON_* bytes, END_ACTION; aligned-frame prologue and local offsets differ (W10 vendor) |
 | `rel/rel_2511e4.cpp` | `fn_1_25167C` | 1212 | 93.3 | Spring parse: collection slot+0x1C type check vs fn_1_239428, fn_1_2531E4 body lookups, point vecs, flag bytes +0x10/+0x11/+0x12, joint via fn_1_26076C/fn_1_26061C(made first), fn_1_23A71C(*lbl_1_bss_66474); aligned-frame prologue and scheduling differ (W10 vendor) |
+| `rel/rel_251c2c.cpp` | `fn_1_251C2C` | 176 | 91.0 | Spring factory: fn_1_2526B8 "Spring" test, 0x104 alloc, fn_1_23FCA0(made,arg2), vtable 35374 stamp, fn_1_2419F0, zeroes F4..100; GC/2.7 coalesces the made/obj copies retail keeps in r31+r29 (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
