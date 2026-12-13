@@ -29,9 +29,9 @@ void* fn_1_1C022C(void* holder, s32 idx);
 void fn_1_1BE8E4(void* a);
 void fn_800590E4(void* a);
 void fn_1_1BBF64(void* a);
-u8 fn_1_1A7140();
+u8 fn_1_1A7140(u32 arg);
 void fn_1_1A7054();
-void fn_8014B264(void* a);
+void fn_8014B264(void* a, u32 b);
 s32 fn_8014B8F4(void* a, s32 b, s32 c, s32 d);
 }
 
@@ -62,7 +62,7 @@ struct Cur {
 };
 
 extern "C" void fn_1_1BC3AC(char* arg0) {
-    if ((*(u32*)(arg0 + 0x10) != 0) && (fn_1_1A7140() == 0)) {
+    if ((*(u32*)(arg0 + 0x10) != 0) && (fn_1_1A7140(*(u32*)(arg0 + 0x10)) == 0)) {
         fn_1_1BBF64(arg0);
     }
 }
@@ -107,7 +107,7 @@ extern "C" s32 fn_1_1BC3F4(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
                 sel = cur->f68;
             }
             if (sel != 0) {
-                fn_8014B264(*(void**)((char*)arg0 + 0xC));
+                fn_8014B264(*(void**)((char*)arg0 + 0xC), sel);
                 s32 r = fn_8014B8F4(arg0, arg1, arg2, arg3);
                 fn_1_1A7054();
                 return r;
