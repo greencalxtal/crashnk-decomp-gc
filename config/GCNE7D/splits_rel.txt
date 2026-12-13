@@ -17616,7 +17616,7 @@ rel/twins/t_235f28.cpp:
 	.ctors      start:0x0000069C end:0x000006A0
 	.bss        start:0x00060EC0 end:0x00060ECC
 
-auto/tu_235f58.cpp:
+rel/rel_235f58.cpp:
 	.text       start:0x00235F58 end:0x002360B4
 
 rel/twins/t_2360b4.cpp:

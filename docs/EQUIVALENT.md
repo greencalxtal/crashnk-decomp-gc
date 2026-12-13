@@ -2916,6 +2916,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_236448.cpp` | `fn_1_236448` | 172 | 71.7 | teardown chain (34050/3405C/34068/3CF0) with fn_1_237E68(-1) resets; scheduling differs (W9 vendor) |
 | `rel/rel_23703c.cpp` | `fn_1_23703C` | 84 | 94.7 | global object registration: self-link +0xC, 0x8000001B stamp, __register_global_object args from registers; scheduling differs (W9 vendor) |
 | `rel/rel_237090.cpp` | `fn_1_237090` | 276 | 65.7 | global teardown: size-class free-list push (magic 0x03425234) or pool slot 0x10/0xC dispatch; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235F58` | 84 | 99.5 | slot 0x1C query + fn_1_2360BC(result, arg0) init; vtable temp in r5 vs retail r12 (GC/3.0a3 tried, worse) (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235FAC` | 72 | 99.4 | fn_1_2360DC(arg0, -1) + slot 0x2C; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235FF4` | 76 | 96.3 | size dispatch to fn_8004B15C / slot 0x20; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_236040` | 116 | 99.3 | slot 0x58 test then slot 0x2C or fn_8004B2E0; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
