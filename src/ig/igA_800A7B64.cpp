@@ -41,6 +41,7 @@ static inline void normalize3(f32* v) {
 }
 
 // v1 and v2 are normalized, crossed, and v2 is replaced by (v2 x v1 x v1).
+#pragma always_inline on
 static inline void buildBasis(M4* out, f32* v1, f32* v2, const f32* t) {
     f32 x[3];
     normalize3(v1);
@@ -88,3 +89,4 @@ extern "C" void fn_800A7F1C(M4* out, const f32* t, const f32* q, const f32* s) {
     d[2] = -q[2];
     buildBasis(out, d, (f32*)s, t);
 }
+#pragma always_inline off
