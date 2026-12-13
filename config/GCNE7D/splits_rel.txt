@@ -15991,7 +15991,7 @@ auto/tu_20f8b0.cpp:
 rel/twins/t_20f9c0.cpp:
 	.text       start:0x0020F9C0 end:0x0020F9E8
 
-auto/tu_20f9e8.cpp:
+rel/rel_20f9e8.cpp:
 	.text       start:0x0020F9E8 end:0x0020FB3C
 
 rel/twins/t_20fb3c.cpp:
