@@ -382,7 +382,14 @@ extern "C" void fn_800A82D4(s32* status, M44* dst, const M44* src) {
 
     fn_800A83BC(dst, src, &adj);
     det = fn_800A8708(src);
-    if ((f32) fabsf_(det) < __float_min) {
+    f32 adet;
+    {
+        union { f32 f; u32 u; } v;
+        v.f = det;
+        v.u &= 0x7FFFFFFF;
+        adet = v.f;
+    }
+    if (adet < __float_min) {
         *status = lbl_802339DC;
         return;
     }
