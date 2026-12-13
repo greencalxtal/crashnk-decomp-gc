@@ -19072,7 +19072,7 @@ rel/twins/t_250bb4.cpp:
 rel/twins/t_250c34.cpp:
 	.text       start:0x00250C34 end:0x00250C44
 
-auto/tu_250c44.cpp:
+rel/rel_250c44.cpp:
 	.text       start:0x00250C44 end:0x00250C68
 
 rel/twins/t_250c68.cpp:
