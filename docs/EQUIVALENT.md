@@ -3000,6 +3000,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23d3ac.cpp` | `fn_1_23D3AC` | 52 | 76.9 | byte store at arg1+0x90 then fn_80019768(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
 | `rel/rel_23d3f0.cpp` | `fn_1_23D3F0` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x6C) with stack out-slot; one-word schedule diff (W9 vendor) |
 | `rel/rel_23d3f0.cpp` | `fn_1_23D434` | 68 | 99.4 | fn_80058A30(arg0) then vtable slot 0x54 of *(arg0+0x6C); one-word schedule diff (W9 vendor) |
+| `rel/rel_23d66c.cpp` | `fn_1_23D66C` | 52 | 76.9 | byte store at arg1+0x68 then fn_80048874(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
