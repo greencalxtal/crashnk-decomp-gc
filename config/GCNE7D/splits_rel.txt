@@ -16769,7 +16769,7 @@ auto/tu_220368.cpp:
 rel/twins/t_220934.cpp:
 	.text       start:0x00220934 end:0x00220954
 
-auto/tu_220954.cpp:
+rel/rel_220954.cpp:
 	.text       start:0x00220954 end:0x00220B14
 
 rel/twins/t_220b14.cpp:
