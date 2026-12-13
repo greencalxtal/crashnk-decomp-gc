@@ -16932,7 +16932,7 @@ rel/twins/t_225590.cpp:
 rel/twins/t_2255a0.cpp:
 	.text       start:0x002255A0 end:0x002255A8
 
-auto/tu_2255a8.cpp:
+rel/rel_2255a8.cpp:
 	.text       start:0x002255A8 end:0x00225690
 	.ctors      start:0x0000067C end:0x00000680
 
