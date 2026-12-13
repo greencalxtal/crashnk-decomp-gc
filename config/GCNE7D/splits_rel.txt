@@ -19229,7 +19229,7 @@ rel/twins/t_2546b0.cpp:
 	.ctors      start:0x00000784 end:0x00000788
 	.bss        start:0x00066898 end:0x000668A4
 
-auto/tu_2546e0.cpp:
+rel/rel_2546e0.cpp:
 	.text       start:0x002546E0 end:0x002549E0
 
 rel/twins/t_2549e0.cpp:

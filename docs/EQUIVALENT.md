@@ -3243,6 +3243,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2603d8.cpp` | `fn_1_2603D8` | 48 | 48.3 | zero bytes +0/+1, rodata floats 1A2C0/1A2C4 at +4/+8/+0xC; scheduling differs (W10 vendor) |
 | `rel/rel_2603d8.cpp` | `fn_1_260408` | 380 | 78.2 | bundle build with slot+0x34 or 0x100 create via fn_1_29DE5C; aligned-frame scheduling differs (W10 vendor) |
 | `rel/rel_262238.cpp` | `fn_1_2622C4` | 212 | 84.1 | fn_1_2636B8 index adjust then fmadds triples from arg2 array into 12-byte records at *(arg1+8); scheduling differs (W10 vendor) |
+| `rel/rel_2546e0.cpp` | `fn_1_2546E0` | 548 | 82.8 | TKFile geometry dump: BEGIN_GEOMETRY/TKFile tags, fn_1_23939C %s.tk path, fn_1_238008/238074/237F9C row writes; scheduling differs (W10 vendor) |
+| `rel/rel_2546e0.cpp` | `fn_1_254904` | 220 | 86.1 | TKFile load via fn_1_23B73C with 19A1C float seed triple, fn_1_23A71C register; aligned-frame scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
