@@ -10381,7 +10381,7 @@ rel/rel_179cdc.cpp:
 rel/rel_179e94.cpp:
 	.text       start:0x00179E94 end:0x00179F34
 
-auto/tu_179f34.cpp:
+rel/rel_179f34.cpp:
 	.text       start:0x00179F34 end:0x0017A62C
 
 rel/twins/t_17a62c.cpp:
