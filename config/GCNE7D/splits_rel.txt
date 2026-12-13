@@ -16763,7 +16763,7 @@ rel/twins/t_22031c.cpp:
 rel/twins/t_22033c.cpp:
 	.text       start:0x0022033C end:0x00220368
 
-auto/tu_220368.cpp:
+rel/rel_220368.cpp:
 	.text       start:0x00220368 end:0x00220934
 
 rel/twins/t_220934.cpp:
