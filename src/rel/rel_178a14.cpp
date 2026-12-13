@@ -28,12 +28,12 @@ struct Entry {
 static Entry s0(0x0100007F, 0x2FFF);
 static Entry s1(0x0200007F, 0x2FFF);
 static Entry s2(0xFFFFFFFF, 0x2FFF);
-static Entry s3(0, 0x2FFF);
+Entry lbl_1_bss_490B8(0, 0x2FFF);
 
 extern "C" void fn_1_178A14(short value) {
     lbl_1_data_1E2B0 = (u16)value;
     s0.f4 = (u16)value;
     s1.f4 = (u16)value;
     s2.f4 = (u16)value;
-    s3.f4 = (u16)value;
+    lbl_1_bss_490B8.f4 = (u16)value;
 }
