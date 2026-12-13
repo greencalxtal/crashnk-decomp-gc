@@ -168,6 +168,13 @@ never completes).  Call registers, header copy offsets and loop
 bounds all match retail; remaining audit diffs are unrolling
 artifacts.  Kept on retail until the cause is found.
 
+## Open anomaly: rel_1b8f28
+The node interpreter fn_1_1B93A4 (and its case-1 fixup scan)
+matches retail case by case; the single-unit boot still crashes
+downstream in fn_1_1A7140 (via fn_1_1BC3AC) and never reaches
+the fn_1_1B06CC evaluator call that the retail boot makes.
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
