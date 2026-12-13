@@ -10900,7 +10900,7 @@ rel/rel_1820cc.cpp:
 rel/twins/t_182428.cpp:
 	.text       start:0x00182428 end:0x00182448
 
-auto/tu_182448.cpp:
+rel/rel_182448.cpp:
 	.text       start:0x00182448 end:0x00183568
 
 rel/twins/t_183568.cpp:
