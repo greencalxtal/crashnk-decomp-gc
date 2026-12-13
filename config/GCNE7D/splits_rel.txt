@@ -17940,7 +17940,7 @@ rel/rel_23cc68.cpp:
 rel/twins/t_23ce84.cpp:
 	.text       start:0x0023CE84 end:0x0023CEAC
 
-auto/tu_23ceac.cpp:
+rel/rel_23ceac.cpp:
 	.text       start:0x0023CEAC end:0x0023D000
 
 rel/twins/t_23d000.cpp:
