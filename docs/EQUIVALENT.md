@@ -1957,6 +1957,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 98.6 | holder store loop: same addref/release and +0x10 store; a few register words differ (W5 vendor) |
 | `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 80.1 | tail-list rebuild: same fn_8005A8B4/fn_1_1DFB34/fn_800281F0 calls and filter loop; GC/2.7 keeps the two locals in registers where retail homes them in stack slots (W5 vendor) |
 | `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 75.5 | static initializer: same float-limit stores and __register_global_object call; address materialisation scheduling differs (W5 vendor) |
+| `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 98.2 | curve evaluation: same wrap/clamp, segment search and lerp; float register colouring only (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
