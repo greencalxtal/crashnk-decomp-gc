@@ -15979,7 +15979,7 @@ rel/twins/t_20f610.cpp:
 rel/twins/t_20f6a8.cpp:
 	.text       start:0x0020F6A8 end:0x0020F6D0
 
-auto/tu_20f6d0.cpp:
+rel/rel_20f6d0.cpp:
 	.text       start:0x0020F6D0 end:0x0020F81C
 
 rel/twins/t_20f81c.cpp:
