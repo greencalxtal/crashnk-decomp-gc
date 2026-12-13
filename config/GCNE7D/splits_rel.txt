@@ -16003,7 +16003,7 @@ auto/tu_20fb90.cpp:
 rel/twins/t_20fcb8.cpp:
 	.text       start:0x0020FCB8 end:0x0020FD20
 
-auto/tu_20fd20.cpp:
+rel/rel_20fd20.cpp:
 	.text       start:0x0020FD20 end:0x0020FE6C
 
 rel/twins/t_20fe6c.cpp:
