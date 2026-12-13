@@ -187,7 +187,7 @@ static inline void storeTimePair(Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5) {
 
 static inline void scaledStore(SearchEntry* entry, s32 hi, s32 lo) {
     u64 pair = ((u64)(u32)hi << 32) | (u32)lo;
-    u64 res = __cvt_dbl_usll((double)(pair << 14) * (double)entry->f38);
+    u64 res = __cvt_dbl_usll((double)(u32)(pair << 14) * (double)entry->f38);
     s64 neg = -(s64)(res << 18);
     entry->f40 = (s32)(neg >> 32);
     entry->f44 = (s32)neg;
@@ -267,7 +267,7 @@ extern "C" void fn_1_183A48(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s3
                         for (s32 i = 0; i < sub18->count; i++) {
                             SearchEntry* e = (SearchEntry*)sub18->items[i];
                             u64 pair = ((u64)(u32)arg1->f38 << 32) | (u32)arg1->f3C;
-                            u64 res = __cvt_dbl_usll((double)(pair << 14) * (double)e->f38);
+                            u64 res = __cvt_dbl_usll((double)(u32)(pair << 14) * (double)e->f38);
                             s64 neg = (s64)(res << 18);
                             e->f44 = arg1->f174 - (s32)(res << 18);
                             e->f40 = arg1->f170 - (s32)(((res << 18) & ~0x3FFFFULL) | ((u32)res >> 14));
