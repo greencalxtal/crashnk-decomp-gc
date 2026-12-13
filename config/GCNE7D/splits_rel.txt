@@ -17833,7 +17833,7 @@ rel/rel_23a1c8.cpp:
 rel/twins/t_23a420.cpp:
 	.text       start:0x0023A420 end:0x0023A480
 
-auto/tu_23a480.cpp:
+rel/rel_23a480.cpp:
 	.text       start:0x0023A480 end:0x0023A4F4
 
 rel/twins/t_23a4f4.cpp:
