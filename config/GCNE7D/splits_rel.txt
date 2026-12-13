@@ -17309,7 +17309,7 @@ auto/tu_22d8e0.cpp:
 rel/twins/t_22dce0.cpp:
 	.text       start:0x0022DCE0 end:0x0022DD48
 
-auto/tu_22dd48.cpp:
+rel/rel_22dd48.cpp:
 	.text       start:0x0022DD48 end:0x0022DE94
 
 rel/twins/t_22de94.cpp:
