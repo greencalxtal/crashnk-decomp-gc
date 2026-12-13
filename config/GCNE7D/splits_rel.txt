@@ -19543,7 +19543,7 @@ rel/rel_25b154.cpp:
 rel/twins/t_25b260.cpp:
 	.text       start:0x0025B260 end:0x0025B340
 
-auto/tu_25b340.cpp:
+rel/rel_25b340.cpp:
 	.text       start:0x0025B340 end:0x0025B76C
 
 rel/rel_25b76c.cpp:

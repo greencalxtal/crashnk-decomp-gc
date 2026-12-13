@@ -3296,6 +3296,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2685d4.cpp` | `fn_1_2685E4` | 760 | 46.3 | box from transformed points: fn_1_2F1DAC triples, fn_1_285868 bounds, sqrtf-normalized size (frsqrte Newton via sqrtApprox helper, __float_nan for negative), half-sums; scheduling differs (W10 vendor) |
 | `rel/rel_25788c.cpp` | `fn_1_25788C` | 528 | 57.1 | projects arg0 fields via fn_1_2F1D44 twice, scales by arg0+0x34, clamps sqrtf length (frsqrte Newton via sqrtApprox helper + __float_nan, no fpclassify tail) to arg0+0x38, accumulates into *(arg0+0x1C)+0x90..98; scheduling differs (W10 vendor) |
 | `rel/rel_25788c.cpp` | `fn_1_257A9C` | 520 | 54.1 | ctor: fn_1_2348C8, stamp lbl_1_data_354E0, vec from arg2, floats f0/f1/f2 to +0x30/34/38, sqrtf-normalizes +0x20 vec (sqrtApprox helper); scheduling differs (W10 vendor) |
+| `rel/rel_25b340.cpp` | `fn_1_25B42C` | 160 | 71.5 | pair sweep: builds pair from arg2, gated by fn_1_25B50C, calls vtable slot 7 on each +0x30/+0x34 entry; scheduling differs (W10 vendor) |
+| `rel/rel_25b340.cpp` | `fn_1_25B4CC` | 64 | 86.5 | forwards pair to arg0 vtable slot 7; scheduling differs (W10 vendor) |
+| `rel/rel_25b340.cpp` | `fn_1_25B50C` | 608 | 69.0 | expand-and-test / flag scan over +0x38 list with fn_1_2929A4 and slot-7 calls; two locals' frame slots swapped; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
