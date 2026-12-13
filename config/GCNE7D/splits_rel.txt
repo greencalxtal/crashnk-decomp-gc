@@ -15399,7 +15399,7 @@ auto/tu_20058c.cpp:
 rel/twins/t_200758.cpp:
 	.text       start:0x00200758 end:0x00200780
 
-auto/tu_200780.cpp:
+rel/rel_200780.cpp:
 	.text       start:0x00200780 end:0x002008DC
 
 rel/twins/t_2008dc.cpp:
