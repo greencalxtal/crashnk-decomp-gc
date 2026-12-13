@@ -14352,7 +14352,7 @@ rel/rel_1e4820.cpp:
 rel/rel_1e4830.cpp:
 	.text       start:0x001E4830 end:0x001E5148
 
-auto/tu_1e5148.cpp:
+rel/rel_1e5148.cpp:
 	.text       start:0x001E5148 end:0x001E5264
 
 rel/twins/t_1e5264.cpp:
