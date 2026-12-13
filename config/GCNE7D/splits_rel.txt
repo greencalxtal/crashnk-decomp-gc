@@ -19357,7 +19357,7 @@ rel/twins/t_257ca4.cpp:
 	.ctors      start:0x000007B4 end:0x000007B8
 	.bss        start:0x00066970 end:0x0006697C align:4
 
-auto/tu_257cd4.cpp:
+rel/rel_257cd4.cpp:
 	.text       start:0x00257CD4 end:0x00257E14
 
 rel/equiv_257e14.cpp:
