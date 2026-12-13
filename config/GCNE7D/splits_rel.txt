@@ -10992,7 +10992,7 @@ rel/rel_18760c.cpp:
 rel/twins/t_187758.cpp:
 	.text       start:0x00187758 end:0x001877AC
 
-auto/tu_1877ac.cpp:
+rel/rel_1877ac.cpp:
 	.text       start:0x001877AC end:0x00187824
 
 rel/twins/t_187824.cpp:
