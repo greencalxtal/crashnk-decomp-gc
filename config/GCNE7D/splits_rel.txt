@@ -13727,7 +13727,7 @@ auto/tu_1d401c.cpp:
 rel/rel_1d4238.cpp:
 	.text       start:0x001D4238 end:0x001D42C4
 
-auto/tu_1d42c4.cpp:
+rel/rel_1d42c4.cpp:
 	.text       start:0x001D42C4 end:0x001D430C
 
 rel/twins/t_1d430c.cpp:
