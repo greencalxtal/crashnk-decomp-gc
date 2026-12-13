@@ -2886,6 +2886,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_232664.cpp` | `fn_1_232F08` | 140 | 77.9 | descriptor init: fn_1_2330B0(arg0, arg1) passthrough restored, rodata float stores; scheduling differs (W9 vendor) |
 | `rel/rel_232ff8.cpp` | `fn_1_232FF8` | 184 | 40.4 | descriptor teardown stores + fn_1_236F64(arg0, +4 word, 0x13); scheduling/register allocation differs (W9 vendor) |
 | `rel/rel_232ff8.cpp` | `fn_1_2330B0` | 460 | 56.2 | descriptor field copy (src vectors to +0x20/+0x50 and +0xA0/+0xD0, vtables, byte clears); same loads/stores (snapshot locals vs retail interleaved loads); scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2332E0` | 116 | 66.7 | descriptor init: fn_1_233354(arg0, vecA, vecB, f3) passthroughs restored; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_233354` | 404 | 56.6 | vec4 descriptor build: normalised delta, f3 stored +0x4C, fn_1_2334E8(arg0); scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2334E8` | 148 | 96.4 | component min/max bounds; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_23357C` | 768 | 72.9 | triangle point test: cross/dot loop, centroid radius test; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_23387C` | 1172 | 54.0 | segment-face test: fn_1_28EE64(obj) single-arg, fn_1_2F1D44, mfcr sign logic as signed comparisons, cror as >= test, ambient f31 as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_233D10` | 2268 | 73.6 | item sweep: mask tests, AABB, fn_1_2F1DAC (not 2F1D44), fn_1_28CA70 float regs f1-f7, fn_1_23387C calls; ambient f31 as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2345EC` | 120 | 87.5 | byte set + >= compare (cror) copies to +0x90/+0x120; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_234664` | 76 | 63.9 | field copy with word/float widths; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2346B0` | 108 | 49.9 | point update + fn_1_2334E8(arg0); retail f7 float taken as parameter; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
