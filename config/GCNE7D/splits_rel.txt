@@ -16803,7 +16803,7 @@ auto/tu_22110c.cpp:
 rel/twins/t_22111c.cpp:
 	.text       start:0x0022111C end:0x00221150
 
-auto/tu_221150.cpp:
+rel/rel_221150.cpp:
 	.text       start:0x00221150 end:0x00221494
 
 rel/twins/t_221494.cpp:
