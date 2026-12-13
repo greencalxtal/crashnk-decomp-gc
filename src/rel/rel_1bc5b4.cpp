@@ -56,7 +56,7 @@ u8 fn_1_1BE8A0();
 void* fn_1_1BFCA8(void* a, s32 b, s32 c, u8 d, s32 e);
 void fn_1_1C7B2C(void* a, s32 b);
 void fn_1_1C7BA8(void* a);
-void** fn_1_1C7C8C(void* a);
+void* fn_1_1C7C8C(void* a);
 void* fn_1_1C7CA0(void* a);
 void fn_1_1CAB38(void* a, void* b);
 void fn_1_1E39E8(void* a, void* b);
@@ -427,13 +427,13 @@ struct E8CInner {
 extern "C" void fn_1_1BCE8C(char* arg0) {
     if ((*(void**)(arg0 + 0x28) != 0) && (*(void**)(arg0 + 0x30) != 0)) {
         void* t30 = *(void**)(arg0 + 0x70);
-        void** slotA = fn_1_1C7C8C(*(void**)(arg0 + 0x30));
-        u64 ret = ((u64 (*)(void*))(*(void***)slotA)[0x94 / 4])(*slotA);
+        void* slotA = fn_1_1C7C8C(*(void**)(arg0 + 0x30));
+        u64 ret = ((u64 (*)(void*))(*(void***)slotA)[0x94 / 4])(slotA);
         void** vt30 = *(void***)t30;
-        ((void (*)(void*, u64, u32))vt30[0x90 / 4])(t30, ret, (u32)ret);
+        ((void (*)(void*, u64, u32))vt30[0x90 / 4])(t30, ret, (u32)(ret >> 32));
         void* t302 = *(void**)(arg0 + 0x70);
-        void** slotB = fn_1_1C7C8C(*(void**)(arg0 + 0x30));
-        ((void (*)(void*))(*(void***)slotB)[0x8C / 4])(*slotB);
+        void* slotB = fn_1_1C7C8C(*(void**)(arg0 + 0x30));
+        ((void (*)(void*))(*(void***)slotB)[0x8C / 4])(slotB);
         void** vt302 = *(void***)t302;
         ((void (*)(void*))vt302[0x88 / 4])(t302);
         void* t4 = *(void***)((char*)*(void**)(arg0 + 0x70) + 0x1C);
@@ -674,14 +674,14 @@ extern "C" void fn_1_1BD398(char* arg0, void** arg1, char* arg2, u8 arg3) {
             vec[1] = vf;
             vec[2] = vf;
             fn_800A70F4((char*)f20 + 0x20, vec);
-            void** slot = fn_1_1C7C8C(a30);
-            void* objS = *slot;
+            void* slot = fn_1_1C7C8C(a30);
+            void* objS = slot;
             ((void (*)(void*, void*, void*, void*))(*(void***)objS)[0x90 / 4])(objS, a30b, *(void**)((char*)a30b + 0x48), *(void**)((char*)a30b + 0x4C));
-            void** slot2 = fn_1_1C7C8C(a30b);
-            void* objS2 = *slot2;
+            void* slot2 = fn_1_1C7C8C(a30b);
+            void* objS2 = slot2;
             f32 f31v = ((f32 (*)(void*))(*(void***)objS2)[0x8C / 4])(objS2);
-            void** slot3 = fn_1_1C7C8C(a30);
-            void* objS3 = *slot3;
+            void* slot3 = fn_1_1C7C8C(a30);
+            void* objS3 = slot3;
             ((void (*)(void*, f32))(*(void***)objS3)[0x88 / 4])(objS3, f31v);
         }
     }
@@ -759,13 +759,12 @@ extern "C" void fn_1_1BD8B8(char* arg0) {
 }
 
 extern "C" void fn_1_1BDA20(char* arg0) {
-    if (fn_8005A5AC(0, *(s32*)lbl_1_bss_4AB48) != 0) {
+    if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
         void* obj802 = *lbl_80233CF8;
         u64 ret = ((u64 (*)(void*))(*(void***)obj802)[0x5C / 4])(obj802);
         s64 nv = -(s64)ret;
-        void** slot2 = fn_1_1C7C8C(*(void**)(arg0 + 0x24));
-        void* obj2 = *slot2;
-        ((void (*)(void*, s32, s32))(*(void***)obj2)[0x90 / 4])(obj2, (s32)(nv >> 32), (s32)nv);
+        void* obj2 = fn_1_1C7C8C(*(void**)(arg0 + 0x24));
+        ((void (*)(void*, u64, u32))(*(void***)obj2)[0x90 / 4])(obj2, (u64)nv, (u32)nv);
     }
 }
 

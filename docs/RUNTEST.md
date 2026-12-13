@@ -175,6 +175,15 @@ downstream in fn_1_1A7140 (via fn_1_1BC3AC) and never reaches
 the fn_1_1B06CC evaluator call that the retail boot makes.
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_1bc5b4
+Fixed: fn_1_1BDA20 passed 0 instead of arg0 to fn_8005A5AC,
+fn_1_1C7C8C returns the object directly (all call sites
+dereferenced it once too many), and the slot90 third argument
+is the u64 high word.  The boot still crashes in fn_1_1BD8B8
+inside fn_8005A5AC on a list entry whose vtable slot 0x4C is
+null; fn_1_1BCAD8 also has unresolved offset diffs (+0x4C).
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
