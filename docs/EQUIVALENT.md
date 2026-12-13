@@ -3090,6 +3090,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_248fec.cpp` | `fn_1_2491D4` | 504 | 87.8 | parse: vertex array (fn_800071D4 ctor with fn_1_2493F0), fn_1_255C2C reads, index triples reversed via fn_1_255C78, fn_1_2ED7D4/fn_1_2ED510 upload, fn_80006EF0 register; scheduling differs (W9 vendor) |
 | `rel/rel_24966c.cpp` | `fn_1_24966C` | 732 | 84.7 | KeyFrame serialize: BEGIN_ACTION/KeyFrame pair, RIGID_BODY, BEGIN_KEYFRAME loop via fn_1_249F9C chunks (TIME/POSITION/ORIENTATION), END_ACTION; scheduling differs (W9 vendor) |
 | `rel/rel_24966c.cpp` | `fn_1_249948` | 1504 | 68.8 | parse: RIGID_BODY via fn_1_2531E4, first keyframe via alloc-first fn_1_25BFC0 (packed pos/matrix struct, second ptr at +16), BEGIN_KEYFRAME loop via fn_1_25C590, END_ACTION check; retail's redundant triple stack copies collapsed (W9 vendor) |
+| `rel/rel_24a180.cpp` | `fn_1_24A180` | 1304 | 81.3 | LimitedPointToPoint serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, LOCAL_POS/ROT via fn_1_2F20C8+fn_1_2F22B4, TWIST/PARALLEL/PERPENDICULAR limits (fn_1_256BC8 self=fn_1_2561E8 return); scheduling differs (W9 vendor) |
+| `rel/rel_24a180.cpp` | `fn_1_24A698` | 1480 | 76.7 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_255B18 quats + fn_1_2F2114 3x3, limits, alloc-first fn_1_25FA8C, field stores, fn_1_258F78; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
