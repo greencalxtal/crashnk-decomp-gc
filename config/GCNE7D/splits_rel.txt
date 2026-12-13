@@ -19256,7 +19256,7 @@ rel/twins/t_255778.cpp:
 	.ctors      start:0x0000078C end:0x00000790
 	.bss        start:0x000668D0 end:0x000668DC
 
-auto/tu_2557a8.cpp:
+rel/rel_2557a8.cpp:
 	.text       start:0x002557A8 end:0x00255C2C
 
 rel/rel_255c2c.cpp:

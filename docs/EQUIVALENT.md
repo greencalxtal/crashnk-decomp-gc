@@ -3245,6 +3245,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_262238.cpp` | `fn_1_2622C4` | 212 | 84.1 | fn_1_2636B8 index adjust then fmadds triples from arg2 array into 12-byte records at *(arg1+8); scheduling differs (W10 vendor) |
 | `rel/rel_2546e0.cpp` | `fn_1_2546E0` | 548 | 82.8 | TKFile geometry dump: BEGIN_GEOMETRY/TKFile tags, fn_1_23939C %s.tk path, fn_1_238008/238074/237F9C row writes; scheduling differs (W10 vendor) |
 | `rel/rel_2546e0.cpp` | `fn_1_254904` | 220 | 86.1 | TKFile load via fn_1_23B73C with 19A1C float seed triple, fn_1_23A71C register; aligned-frame scheduling differs (W10 vendor) |
+| `rel/rel_2557a8.cpp` | `fn_1_2557A8` | 180 | 95.1 | bool token read: text TRUE compare or binary byte via fn_1_237940; scheduling differs (W10 vendor) |
+| `rel/rel_2557a8.cpp` | `fn_1_25585C` | 352 | 99.2 | token expect check with fn_1_23939C formatted abort via fn_1_2417DC(fn_1_23960C(msg)); scheduling differs (W10 vendor) |
+| `rel/rel_2557a8.cpp` | `fn_1_255A80` | 152 | 53.3 | float split into int/frac via floor/ceil by sign (fn_1_255EA8 read); scheduling differs (W10 vendor) |
+| `rel/rel_2557a8.cpp` | `fn_1_255B18` | 276 | 52.4 | angle+vec3 read, cos/sin(0.5*angle) scaling with ambient stack float at +0x1C; register allocation differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
