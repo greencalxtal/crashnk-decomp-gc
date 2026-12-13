@@ -58,6 +58,7 @@ LINK = "Link"
 # Milestones, in order.  `rel:` = retail REL .text offset (see docs/CENSUS.md).
 MILESTONES = [
     ("rel_linked", LINK),
+    ("booted", "rel:48A88"),      # late boot, after meta registration
     ("main_menu", "rel:1C7A6C"),      # MyMenu* function, main menu shown
     ("track", "rel:9F0C0"),           # kart physics: the race scene runs (intro, countdown)
     ("race", "rel:247BC"),            # player kart input: the race has started

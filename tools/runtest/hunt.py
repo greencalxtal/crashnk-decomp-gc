@@ -74,13 +74,13 @@ def main():
         return 1
     goal = args.bisect_goal
     if goal is None:
-        order = ["rel_linked", "main_menu", "track", "race"]
+        order = ["rel_linked", "booted", "main_menu", "track", "race"]
         reached = [m for m in order if m in res["milestones"]]
         nxt = order[min(len(reached), len(order) - 1)]
         goal = nxt if nxt != "race" else "race"
     bis = [sys.executable, "-u", str(HERE / "unit_bisect.py"), "--out", str(out / "bisect"),
            "--from-run", str(out / "run"), "--goal", goal,
-           "--race-secs", str(args.race_secs)]
+           "--race-secs", str(args.race_secs), "--run-args", "--backend Null"]
     if args.equiv_retail:
         bis += ["--keep-retail", args.equiv_retail]
     return subprocess.run(bis).returncode
