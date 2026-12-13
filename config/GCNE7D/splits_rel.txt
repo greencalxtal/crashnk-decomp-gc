@@ -19876,7 +19876,7 @@ rel/rel_268fbc.cpp:
 rel/twins/t_269028.cpp:
 	.text       start:0x00269028 end:0x00269098
 
-auto/tu_269098.cpp:
+rel/rel_269098.cpp:
 	.text       start:0x00269098 end:0x002696A8
 
 rel/rel_2696a8.cpp:

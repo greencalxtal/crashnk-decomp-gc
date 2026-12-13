@@ -3312,6 +3312,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_264928.cpp` | `fn_1_264D48` | 352 | 86.3 | slot+0x1C acquire/release (slot+0x8 destroy) with erase; scheduling differs (W10 vendor) |
 | `rel/rel_264928.cpp` | `fn_1_264ED0` | 120 | 95.4 | slot+0x1C lookup/insert; scheduling differs (W10 vendor) |
 | `rel/rel_264928.cpp` | `fn_1_264F48` | 244 | 85.9 | slot+0x1C acquire/destroy wrapper over the tree; scheduling differs (W10 vendor) |
+| `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 92.2 | destructor: stamp lbl_1_data_36280, fn_1_97CE0 erase loops over three body arrays, sub-object teardowns, fn_1_236D24 buffers under addic tests, fn_1_38298/fn_1_38238 containers, fn_1_275B84(self,pair) at +0x50; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
