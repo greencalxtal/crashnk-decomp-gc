@@ -3211,6 +3211,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_251c2c.cpp` | `fn_1_251C2C` | 176 | 91.0 | Spring factory: fn_1_2526B8 "Spring" test, 0x104 alloc, fn_1_23FCA0(made,arg2), vtable 35374 stamp, fn_1_2419F0, zeroes F4..100; GC/2.7 coalesces the made/obj copies retail keeps in r31+r29 (W10 vendor) |
 | `rel/rel_251d74.cpp` | `fn_1_251D74` | 676 | 94.1 | StiffSpring serialize: TWO_BODIED u32 bool, joint vecs at +0x30/+0x40 via fn_1_256920(p,vec), SPRING_LENGTH +0x2C; aligned-frame prologue and scheduling differ (W10 vendor) |
 | `rel/rel_251d74.cpp` | `fn_1_252018` | 828 | 93.2 | StiffSpring parse: >=0x532 flag byte, fn_1_2531E4 on *(*(arg0+F0)+F0), joint via fn_1_2614B4(made,A100,B100/0), field stores +0x2C..+0x4C, fn_1_258F78; aligned-frame prologue and scheduling differ (W10 vendor) |
+| `rel/rel_252568.cpp` | `fn_1_252590` | 76 | 93.7 | bytes <0x21 in fn_1_23960C(arg1) string become 0x80; GC/2.7 keeps the pointer in r3 where retail copies it to r5 (W10 vendor) |
+| `rel/rel_252568.cpp` | `fn_1_252604` | 152 | 77.8 | rolling-hash != compare (fn_1_2526B8 shape); GC/2.7 CSEs the per-iteration byte load retail reloads (W10 vendor) |
+| `rel/rel_252568.cpp` | `fn_1_25269C` | 28 | 81.4 | +4 words unequal; GC/2.7 emits addic/subfe/clrlwi for != where retail emits subf/or/srwi (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
