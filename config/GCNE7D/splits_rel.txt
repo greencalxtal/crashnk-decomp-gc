@@ -15728,7 +15728,7 @@ rel/equiv_20a460.cpp:
 rel/twins/t_20a614.cpp:
 	.text       start:0x0020A614 end:0x0020A63C
 
-auto/tu_20a63c.cpp:
+rel/rel_20a63c.cpp:
 	.text       start:0x0020A63C end:0x0020A790
 
 rel/twins/t_20a790.cpp:
