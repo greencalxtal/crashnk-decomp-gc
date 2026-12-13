@@ -11554,7 +11554,7 @@ rel/equiv_190008.cpp:
 rel/twins/t_190124.cpp:
 	.text       start:0x00190124 end:0x0019014C
 
-auto/tu_19014c.cpp:
+rel/rel_19014c.cpp:
 	.text       start:0x0019014C end:0x00190298
 
 rel/twins/t_190298.cpp:
