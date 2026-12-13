@@ -2873,6 +2873,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2315e0.cpp` | `fn_1_2319E4` | 344 | 86.9 | list append mirror with fn_1_231E50 inserts; scheduling differs (W9 vendor) |
 | `rel/rel_2315e0.cpp` | `fn_1_231B68` | 676 | 49.8 | descriptor build: fn_1_2F2114 takes entry f1 plus 11 default floats, fn_1_28F4A8(obj) passthrough, fn_1_2921D8(obj, +0x20 word); scheduling/local layout differs (W9 vendor) |
 | `rel/rel_2315e0.cpp` | `fn_1_231E50` | 936 | 0.0 | vector<8-byte>::insert: fprintf/abort length path, doubling realloc via fn_1_236CD0, tail move/backward shift/fill with self-reference adjustment (adapted from equiv_2632ec shape); objdiff reports no fuzzy for this symbol (audit aligns 234/239 insns) (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_23233C` | 96 | 95.2 | ctor chain: fn_1_2324BC(arg0) passthrough restored, slot 0xC on +8 subobject; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_23239C` | 288 | 87.6 | teardown chain: fn_1_2A6B1C 2-arg, fn_1_2321F8(arg0+0x10,0) restored, fn_1_236F64 cap*4; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_2324BC` | 120 | 89.8 | vtable installs + fn_1_2325D4(arg0+8) single-arg; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_232534` | 160 | 90.0 | teardown: fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
