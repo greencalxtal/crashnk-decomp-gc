@@ -2929,6 +2929,281 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1c9a88.cpp` | `fn_1_1C9A88` | 232 | 99.2 | ext-append path lookup (8E94); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9a88.cpp` | `fn_1_1C9B70` | 1744 | 96.5 | 20-entry strcmp/sscanf config chain (1796E8/179B38, slot2C cleanup); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9a88.cpp` | `fn_1_1CA240` | 404 | 89.2 | pool init loops (1B8D58 1-arg, CB888/CC468 ctors on alloc ptr); scheduling differs (W9 rel-audio) |
+| `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 74.4 | builder: 19 created objects (creator context fn_8005A8B4(arg0) chained into each), slot58/74/78 stamps, fn_8005B9F8 groups, slot54 registration, ref releases; same calls/stores/args as retail; GC/2.7 scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 79.8 | object init: byte flag at +4, copied/normalised vectors (sqrt approx), list fields via fn_1_2322C0() (no args); same stores/calls as retail; GC/2.7 scheduling differs (W9 vendor) |
+| `rel/rel_230868.cpp` | `fn_1_230A30` | 272 | 99.9 | list drain/free + singleton teardown: slot 0x14 takes only this (HA-only r4/r5 in retail are dead bases); one-word schedule difference (W9 vendor) |
+| `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 84.8 | record registration: +0x68 table grow via fn_1_236A84(self+0x68), byte flag, fn_1_2315E0 five-arg tail; same calls/stores/args as retail; GC/2.7 scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_230be4.cpp` | `fn_1_230F80` | 436 | 90.0 | record removal: fn_1_23121C second-arg object releases, entry shift-down; same calls/stores as retail; loop addi scheduling differs (W9 vendor) |
+| `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 96.5 | record find: same loop/compare; index/offset registers rotated vs retail (r6/r7 vs r7/r5) (W9 vendor) |
+| `rel/rel_2311d8.cpp` | `fn_1_23121C` | 116 | 83.1 | child+self slot8 release (object in second arg register): same loads/stores/calls; vtable temp register and dead duplicate beq differ (W9 vendor) |
+| `rel/rel_2312f0.cpp` | `fn_1_2312F0` | 396 | 24.3 | name lookup: record find, strcmp/fn_8003D81C(name, entry word) both branches, fn_1_253160 probe loop; same calls/stores/args as retail (audit clean), GC/2.7 callee-saved rotation differs throughout (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2315E0` | 468 | 56.9 | name-selected value apply through slot 0x38: same calls/stores (fn_1_253160 takes (probe, item); r5-r7 are dead leftovers); scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2317B4` | 160 | 84.4 | forwarding pair to fn_1_27B294/fn_1_27B2B8 with reloaded +0x14; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231854` | 56 | 70.7 | forward to fn_1_27B2DC on +0x64->+0x14; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_23188C` | 300 | 84.3 | list removal mirror: fn_1_27B13C(obj14, arg1) two-arg call restored; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_2319E4` | 344 | 86.9 | list append mirror with fn_1_231E50 inserts; scheduling differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231B68` | 676 | 49.8 | descriptor build: fn_1_2F2114 takes entry f1 plus 11 default floats, fn_1_28F4A8(obj) passthrough, fn_1_2921D8(obj, +0x20 word); scheduling/local layout differs (W9 vendor) |
+| `rel/rel_2315e0.cpp` | `fn_1_231E50` | 936 | 0.0 | vector<8-byte>::insert: fprintf/abort length path, doubling realloc via fn_1_236CD0, tail move/backward shift/fill with self-reference adjustment (adapted from equiv_2632ec shape); objdiff reports no fuzzy for this symbol (audit aligns 234/239 insns) (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_23233C` | 96 | 95.2 | ctor chain: fn_1_2324BC(arg0) passthrough restored, slot 0xC on +8 subobject; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_23239C` | 288 | 87.6 | teardown chain: fn_1_2A6B1C 2-arg, fn_1_2321F8(arg0+0x10,0) restored, fn_1_236F64 cap*4; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_2324BC` | 120 | 89.8 | vtable installs + fn_1_2325D4(arg0+8) single-arg; scheduling differs (W9 vendor) |
+| `rel/rel_23233c.cpp` | `fn_1_232534` | 160 | 90.0 | teardown: fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232664` | 344 | 88.3 | deeper teardown chain (33E30 level): fn_1_2321F8(arg0+0x10,0) and 2-arg fn_1_2A6B1C restored; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_2327BC` | 384 | 88.0 | registry add mirror: fn_1_231290(global, key) second arg is the key passthrough, not &global; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_23293C` | 344 | 85.7 | registry remove mirror; scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232A94` | 280 | 84.3 | mask-overlap test via fn_1_231854(global, i+1, j+1); scheduling differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232BAC` | 616 | 35.0 | descriptor register: ambient f31 float taken as extra float parameter (retail callers pass it in f31), f3 threaded to fn_1_2332E0; alloca frame and scheduling differ (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232E14` | 244 | 38.1 | descriptor teardown stores; scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_232664.cpp` | `fn_1_232F08` | 140 | 77.9 | descriptor init: fn_1_2330B0(arg0, arg1) passthrough restored, rodata float stores; scheduling differs (W9 vendor) |
+| `rel/rel_232ff8.cpp` | `fn_1_232FF8` | 184 | 40.4 | descriptor teardown stores + fn_1_236F64(arg0, +4 word, 0x13); scheduling/register allocation differs (W9 vendor) |
+| `rel/rel_232ff8.cpp` | `fn_1_2330B0` | 460 | 56.2 | descriptor field copy (src vectors to +0x20/+0x50 and +0xA0/+0xD0, vtables, byte clears); same loads/stores (snapshot locals vs retail interleaved loads); scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2332E0` | 116 | 66.7 | descriptor init: fn_1_233354(arg0, vecA, vecB, f3) passthroughs restored; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_233354` | 404 | 56.6 | vec4 descriptor build: normalised delta, f3 stored +0x4C, fn_1_2334E8(arg0); scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2334E8` | 148 | 96.4 | component min/max bounds; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_23357C` | 768 | 72.9 | triangle point test: cross/dot loop, centroid radius test; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_23387C` | 1172 | 54.0 | segment-face test: fn_1_28EE64(obj) single-arg, fn_1_2F1D44, mfcr sign logic as signed comparisons, cror as >= test, ambient f31 as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_233D10` | 2268 | 73.6 | item sweep: mask tests, AABB, fn_1_2F1DAC (not 2F1D44), fn_1_28CA70 float regs f1-f7, fn_1_23387C calls; ambient f31 as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2345EC` | 120 | 87.5 | byte set + >= compare (cror) copies to +0x90/+0x120; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_234664` | 76 | 63.9 | field copy with word/float widths; scheduling differs (W9 vendor) |
+| `rel/rel_2332e0.cpp` | `fn_1_2346B0` | 108 | 49.9 | point update + fn_1_2334E8(arg0); retail f7 float taken as parameter; scheduling differs (W9 vendor) |
+| `rel/rel_234808.cpp` | `fn_1_234808` | 192 | 59.6 | teardown chain (33EE0/33EC4/33E84): fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
+| `rel/rel_234938.cpp` | `fn_1_234938` | 176 | 63.1 | teardown chain (33EC4/33E84): fn_1_2A6B1C(arg0,1) passthrough restored, fn_1_236F64 0xD; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234A24` | 232 | 61.8 | teardown chain with byte-flagged fn_1_234B5C(arg0) call restored; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234B0C` | 80 | 94.9 | registry mark: fn_1_2886FC(obj14, arg0, 0), byte store +0x1C; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234B5C` | 76 | 94.6 | registry unmark mirror; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234BA8` | 184 | 80.3 | callback registration (kinds 2 and 5 from rodata words); scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234C60` | 288 | 86.9 | kind-5 callback: fn_1_235478(holder, key) and slot 0x24 with local struct; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234D80` | 664 | 49.7 | kind-2 callback: fn_1_235478 holder/key pairs restored from registers, slot 0x28/0x2C calls, negated locals; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_235018` | 116 | 33.0 | slot 0x20 forward: arg2 in r5 (dummy r4), double bit-trick via stack temp, struct by value; scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_2350BC` | 100 | 93.2 | list init: fn_1_2347AC(arg0, registry word, r5 passthrough) restored, byte clear +0x28; scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_2351FC` | 120 | 86.3 | entry init (vtable stores, zero vectors, +0x94 = arg1); scheduling differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_235274` | 216 | 31.7 | append: fn_1_23147C(global, key, index) passthroughs, fn_1_287CB8(found, 1), fn_1_2351FC(alloc, found); register allocation differs (W9 vendor) |
+| `rel/rel_2350bc.cpp` | `fn_1_23534C` | 156 | 66.8 | remove by index: fn_1_287CB8(entry94, 0), word clear +0x28; scheduling differs (W9 vendor) |
+| `rel/rel_2354c8.cpp` | `fn_1_2354C8` | 448 | 56.0 | bit-trick float (arg2 in r5, dummy r4), slot 0x20 forward, negated-vector accumulation; scheduling differs (W9 vendor) |
+| `rel/rel_2354c8.cpp` | `fn_1_235688` | 384 | 75.1 | direction normalize: fn_1_8B9C8(arg0) passthrough restored, cror as <= threshold copy; scheduling differs (W9 vendor) |
+| `rel/rel_236124.cpp` | `fn_1_236124` | 204 | 71.3 | lazy descriptortable build: five variadic fn_1_2380DC registrations (second with key words 0x11C1/0x01317F17); scheduling differs (W9 vendor) |
+| `rel/rel_23624c.cpp` | `fn_1_23624C` | 148 | 89.3 | lazy singleton: fn_1_2362E0(alloc) passthrough restored, byte flag guard; scheduling differs (W9 vendor) |
+| `rel/rel_23624c.cpp` | `fn_1_2362E0` | 144 | 94.4 | vtable chain + two fn_1_237E44 sub-objects via variadic fn_1_238234; scheduling differs (W9 vendor) |
+| `rel/rel_236448.cpp` | `fn_1_236448` | 172 | 71.7 | teardown chain (34050/3405C/34068/3CF0) with fn_1_237E68(-1) resets; scheduling differs (W9 vendor) |
+| `rel/rel_23703c.cpp` | `fn_1_23703C` | 84 | 94.7 | global object registration: self-link +0xC, 0x8000001B stamp, __register_global_object args from registers; scheduling differs (W9 vendor) |
+| `rel/rel_237090.cpp` | `fn_1_237090` | 276 | 65.7 | global teardown: size-class free-list push (magic 0x03425234) or pool slot 0x10/0xC dispatch; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235F58` | 84 | 99.5 | slot 0x1C query + fn_1_2360BC(result, arg0) init; vtable temp in r5 vs retail r12 (GC/3.0a3 tried, worse) (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235FAC` | 72 | 99.4 | fn_1_2360DC(arg0, -1) + slot 0x2C; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_235FF4` | 76 | 96.3 | size dispatch to fn_8004B15C / slot 0x20; scheduling differs (W9 vendor) |
+| `rel/rel_235f58.cpp` | `fn_1_236040` | 116 | 99.3 | slot 0x58 test then slot 0x2C or fn_8004B2E0; scheduling differs (W9 vendor) |
+| `rel/rel_236d64.cpp` | `fn_1_236D64` | 512 | 30.8 | size-class pool allocator: free-list pop, chunk grow via slot 8 (0x2040), pre-carve loop, large requests to pool slot 8; same calls/stores (audit alignment leads only), register allocation differs throughout (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235974` | 84 | 77.6 | registry-gated forward: fn_1_2312F0(global, key, name, 1) passthroughs restored; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_2359C8` | 248 | 92.0 | name-match sweep: fn_1_231510 name, strlen in both branches, first fn_1_235D3C result kept; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235AC0` | 472 | 84.7 | entry removal + global re-register: byte bit7 test at +0x18 (lbz/extlwi), slot 0x24/8 calls; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235CC4` | 64 | 97.2 | key search over +0x28 list by +0x94 word; scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235D04` | 56 | 99.3 | slot 0x24 forward (r3/r4/r5 registers); scheduling differs (W9 vendor) |
+| `rel/rel_235898.cpp` | `fn_1_235D3C` | 492 | 79.1 | entry unregister + append: fn_1_2351FC(alloc, arg1) restored; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236568` | 980 | 69.7 | duplicate-name assert: lazy singleton inlined at 4 sites (macro), logger chain threaded through fn_1_237F48/237F08/238008 returns, null-store trap; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_23693C` | 144 | 73.6 | assert tail only, logger chain threading; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_2369CC` | 184 | 73.6 | teardown chain (34094/340A0/34068/3CF0), cap*8 free; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236A84` | 128 | 99.7 | list grow: fn_1_2396A0(new, old, count*elem) memcpy restored; one-word schedule diff (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236B04` | 296 | 82.6 | pool init: class byte table + size table loops; scheduling differs (W9 vendor) |
+| `rel/rel_236568.cpp` | `fn_1_236C2C` | 164 | 59.0 | chunk free loop via slot 0x10/0xC; scheduling differs (W9 vendor) |
+| `rel/rel_2371b8.cpp` | `fn_1_237200` | 204 | 93.8 | entry release loop + head free; scheduling differs (W9 vendor) |
+| `rel/rel_2371b8.cpp` | `fn_1_2372CC` | 140 | 87.9 | entry append with grow check; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237618` | 368 | 61.1 | int token reader: whitespace skip, digit/sign validation, terminator set with CR consume; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237788` | 440 | 62.1 | float token reader: '.' allowed first/second, fn_8007CCE8 conversion; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237940` | 128 | 63.0 | whitespace skipper into caller buffer; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_2379C0` | 524 | 64.3 | bounded token reader (two paths by first-read success), terminator table lbl_1_data_340C8, strncpy 0x64 tail; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237BCC` | 100 | 98.8 | short reader via fn_1_237618 + fn_8007DEFC; scheduling differs (W9 vendor) |
+| `rel/rel_237618.cpp` | `fn_1_237C30` | 100 | 92.6 | int reader twin; scheduling differs (W9 vendor) |
+| `rel/rel_237cdc.cpp` | `fn_1_237CDC` | 204 | 53.8 | terminator-delimited reader (CR consumes one extra byte), NUL-terminated; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237DCC` | 120 | 98.0 | stream ctor: fn_1_2382F4(arg1,1), fn_1_236CD0(0x200,3,&lbl340D0), byte store +0xC; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237E44` | 36 | 98.9 | byte-stream init (byte store +0xC); scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237E68` | 160 | 84.8 | teardown with byte-flag slot8 release; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237F48` | 84 | 52.0 | string write via fn_1_2395CC length; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237F9C` | 108 | 86.1 | %u format (lbl_1_data_340E4) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_238008` | 108 | 83.6 | %i format (lbl_1_data_340E0) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_238074` | 104 | 85.5 | %f format (lbl_1_data_340E8, crset) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_2380DC` | 196 | 93.7 | variadic forwarder: va_list built by compiler preamble, fn_1_2392B4(buf,0xFF,fmt,&ap); scheduling differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_238234` | 192 | 21.6 | find-or-create via slot 0xC, fn_1_238584(alloc) passthrough restored; register allocation differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_2382F4` | 224 | 36.5 | find-or-create via slot 0x10 with retail's dead slot8 branch preserved; register allocation differs (W9 vendor) |
+| `rel/rel_2381e8.cpp` | `fn_1_2383D4` | 196 | 94.5 | small registered object creation + list append; scheduling differs (W9 vendor) |
+| `rel/rel_2384fc.cpp` | `fn_1_2384FC` | 136 | 93.2 | registry release loop + count clear; scheduling differs (W9 vendor) |
+| `rel/rel_238c60.cpp` | `fn_1_238C60` | 148 | 89.3 | lazy singleton (0xC alloc, fn_1_238CF4 init, fn_1_2372CC register); scheduling differs (W9 vendor) |
+| `rel/rel_238c60.cpp` | `fn_1_238CF4` | 148 | 84.2 | vtable chain + fn_80006E4C(0xC, &34068-family, arg0) head alloc; scheduling differs (W9 vendor) |
+| `rel/rel_239468.cpp` | `fn_1_239468` | 292 | 52.7 | case-insensitive compare over strlen(arg0): A-Z folded (+0x20) per char, -1/0/1 result; scheduling differs (W9 vendor) |
+| `rel/rel_239654.cpp` | `fn_1_239654` | 76 | 0.0 | in-place ASCII lowercasing until NUL; objdiff reports no fuzzy for this symbol (audit leads are loop-rotation artifacts) (W9 vendor) |
+| `rel/rel_239b44.cpp` | `fn_1_239B44` | 176 | 99.8 | teardown with global slot-8 release (lbl_1_bss_66478 vs 66474 compare), fn_1_23C698(arg0,0); one-word schedule diff (W9 vendor) |
+| `rel/rel_2396e0.cpp` | `fn_1_23970C` | 92 | 99.2 | clamped alloc with header words; one-word schedule diff (W9 vendor) |
+| `rel/rel_2396e0.cpp` | `fn_1_239768` | 68 | 99.4 | OSGetTime scaled conversion (s64 division by 0x0269FB20, float add); one-word schedule diff (W9 vendor) |
+| `rel/rel_2396e0.cpp` | `fn_1_239820` | 456 | 89.4 | rigid-body member setup: fn_1_23C490(arg0,0,0x11C1) in caller, RigidBodyCollection search, fn_1_293D7C/fn_1_2399E8 passthroughs; scheduling differs (W9 vendor) |
+| `rel/rel_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 68.0 | vector<s32>::insert: length_error abort (lbl_1_data_34238), backward shift with value adjustment, doubling realloc via fn_1_236CD0/fn_1_236D24; scheduling differs (W9 vendor) |
+| `rel/rel_23a480.cpp` | `fn_1_23A480` | 116 | 26.6 | backward vtable-chain reset over 0x2C-stride entries + count clear; loop shape differs (W9 vendor) |
+| `rel/rel_23ac64.cpp` | `fn_1_23AC64` | 76 | 99.5 | conditional fn_1_23A838(arg0) + self-link clear; one-word schedule diff (W9 vendor) |
+| `rel/rel_23ad94.cpp` | `fn_1_23AD94` | 184 | 81.7 | linked-list unlink (next-chain tail walk or masked-link fixpoint), fn_1_23AEB0/fn_1_236D24 release, count decrement; scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239BF8` | 268 | 62.5 | teardown chain (34214 level with fn_1_23A420 on +0x1C); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239D04` | 52 | 84.2 | pair copy + fn_1_239D38(arg0, &local); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_239D38` | 1100 | 74.0 | entry sweep: per-kind vector length (0x60/0x70/0x80/0x90), cror range checks as >=/<=, fabs>=1.0 wrap with floor/ceil, lexicographic pair compare; scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_23A184` | 20 | 60.0 | pair copy (word + float bit copy); scheduling differs (W9 vendor) |
+| `rel/rel_239bf8.cpp` | `fn_1_23A198` | 20 | 60.0 | pair copy twin; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A5EC` | 164 | 75.5 | teardown chain: fn_1_23A690(arg0) head passthrough, fn_1_23A838(arg0+8, node) conditional; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A690` | 140 | 66.7 | list drain via fn_1_2A6B1C(nodeC,1) + slot8 + fn_1_23A7E4 advance; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A71C` | 52 | 99.7 | forward to fn_1_23ACB0(&local, arg0+8, &val, arg0); one-word diff (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A77C` | 104 | 96.2 | find-or-unlink via fn_1_23AE4C sentinel compare; scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A7E4` | 84 | 55.0 | masked-link cursor advance (next-chain / &~1 fixpoint); scheduling differs (W9 vendor) |
+| `rel/rel_23a5ec.cpp` | `fn_1_23A838` | 976 | 99.1 | recursive tree teardown (retail-unrolled 3 levels): fn_1_23AC30(prev, node, 1) r5 restored; one-word schedule diffs (W9 vendor) |
+| `rel/rel_23c364.cpp` | `fn_1_23C364` | 192 | 74.1 | vector erase-range over 16-byte elements: forward copy, empty spin loop kept, count adjust; scheduling differs (W9 vendor) |
+| `rel/rel_23c948.cpp` | `fn_1_23C948` | 336 | 97.6 | pool object create/release: fn_800525D4(obj) passthrough, fn_800590E4(p) releases restored; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23AEB0` | 1156 | 77.1 | RB-tree erase: successor splice with colour-bit parent words, rebalance loop with fn_1_23B60C/fn_1_23B68C rotations; scheduling differs (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B334` | 232 | 99.8 | tree insert node alloc (fn_1_236CD0 0x10/0xE), length-error abort; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B41C` | 496 | 78.4 | insert rebalance (while parent red, uncle cases, rotations); scheduling differs (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B60C` | 128 | 99.4 | rotate-left; one-word schedule diff (W9 vendor) |
+| `rel/rel_23aeb0.cpp` | `fn_1_23B68C` | 128 | 99.4 | rotate-right twin; one-word schedule diff (W9 vendor) |
+| `rel/rel_23b73c.cpp` | `fn_1_23B73C` | 288 | 75.1 | name-token dispatch: fn_1_23970C(len) buffer, last-byte 'l' test, refcount decrement at alloc+8; scheduling differs (W9 vendor) |
+| `rel/rel_23b73c.cpp` | `fn_1_23B85C` | 600 | 62.6 | vertex/index build: fn_1_2EDBD8(alloc) passthrough, scaled vec3 entries with ambient f28 as 4th component, fn_1_23BDB0 triangle packing; scheduling differs (W9 vendor) |
+| `rel/rel_23bb18.cpp` | `fn_1_23BB18` | 552 | 65.0 | vertex build twin of fn_1_23B85C with fixed 3-short face reads, ambient f28 component; scheduling differs (W9 vendor) |
+| `rel/rel_23bb18.cpp` | `fn_1_23BD40` | 112 | 80.1 | list resize: grow via fn_1_1DA4C4(buf+cap*16, n, &local, buf), shrink via fn_1_23C364; scheduling differs (W9 vendor) |
+| `rel/rel_23bb18.cpp` | `fn_1_23BDB0` | 1032 | 64.9 | vector<6-byte>::insert: length-error abort, tail shift with value adjustment, doubling realloc; scheduling differs (W9 vendor) |
+| `rel/rel_23bb18.cpp` | `fn_1_23C1B8` | 332 | 67.9 | vector reserve with length-error abort and swap-release; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C490` | 520 | 98.2 | component ctor: vtable stores, fn_1_236D64 allocs with reuse-as-result pattern, reloads from arg0 slots for initialisers/linking; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C698` | 148 | 83.5 | teardown: slot0 of +0x1C object via vtable+8, conditional fn_1_236F64 free; scheduling differs (W9 vendor) |
+| `rel/rel_23c490.cpp` | `fn_1_23C72C` | 340 | 58.6 | normalises arg3's strided vec4 (+0/+0x10/+0x14/+0x18) into aligned local, frsqrte sqrt, fn_1_29117C(arg1,arg2,local, vz*inv, vy*inv, inv, vx/len); scheduling differs (W9 vendor) |
+| `rel/rel_23cc68.cpp` | `fn_1_23CC68` | 204 | 91.6 | meta field setup: fn_80056B18/fn_800566BC/fn_80056674/fn_80056738 over lbl_1_data_342F0, lazy lbl_802339E0 id, +0x38 word/+0x34 byte stores; GC/2.7 rematerialises the data base (fields-init class) (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D064` | 204 | 91.6 | meta field setup over lbl_1_data_342F0+0x90, lazy lbl_802339E0 id; GC/2.7 rematerialises the data base (fields-init class) (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D130` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x94) with stack out-slot; one-word schedule diff (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D174` | 68 | 99.4 | fn_8001B5A0(arg0) then vtable slot 0x54 of *(arg0+0x94); one-word schedule diff (W9 vendor) |
+| `rel/rel_23d3ac.cpp` | `fn_1_23D3AC` | 52 | 76.9 | byte store at arg1+0x90 then fn_80019768(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
+| `rel/rel_23d3f0.cpp` | `fn_1_23D3F0` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x6C) with stack out-slot; one-word schedule diff (W9 vendor) |
+| `rel/rel_23d3f0.cpp` | `fn_1_23D434` | 68 | 99.4 | fn_80058A30(arg0) then vtable slot 0x54 of *(arg0+0x6C); one-word schedule diff (W9 vendor) |
+| `rel/rel_23d66c.cpp` | `fn_1_23D66C` | 52 | 76.9 | byte store at arg1+0x68 then fn_80048874(arg0, arg1, arg2); retail saves r31 unused, ours does not (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D764` | 80 | 89.2 | fn_1_13B7E8(*lbl_1_bss_48BE0) + slot 0x28(*lbl_1_bss_65944, 0, **lbl_1_bss_65944); scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D7B4` | 80 | 89.2 | slot 0x28 singleton call with arg 1 + fn_1_13B864(*lbl_1_bss_48BE0); scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D804` | 424 | 99.7 | source swap: fn_80097578(18AC,18B4,0), slot 0x64, refcount add/release chain, fn_8009768C derive, slot 0x50; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23D9AC` | 184 | 95.1 | slot 0x28 singleton (arg 1), fn_1_13B864, then 18AC teardown block; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DA64` | 748 | 88.8 | frame convert: fn_801DE9E8(*singleton,&frame), slot 0x20 gate ==2, mwPlyFxSetOutBufSize, fn_1_136A10 pool slots 0x1C/0x2C, manual block-copy fallback, fn_800C916C, slot 0x200 gate; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DD50` | 36 | 69.4 | base ctor stores: +0=arg1, +4=&lbl_1_data_3471C, *lbl_1_bss_65944=0, +0xA8=0; scheduling differs (W9 vendor) |
+| `rel/rel_23d764.cpp` | `fn_1_23DD74` | 332 | 89.7 | derived ctor: vtable 3471C then 346C8, slot nulling + dead releases, 18B8=fn_800CC6E4(*(*lbl_1_bss_730+0x58)); scheduling differs (W9 vendor) |
+| `rel/rel_23e090.cpp` | `fn_1_23E090` | 80 | 84.2 | fn_801DEF8C(*singleton) + slot 0x28 singleton (arg 1); scheduling differs (W9 vendor) |
+| `rel/rel_23e090.cpp` | `fn_1_23E0E0` | 212 | 79.7 | slot 0x20 poll loop (0x1C kick), pump via *(arg0+4)+0x18 fn ptr while state not 0/4; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E1C4` | 244 | 89.1 | ADXF open/read/pump: fn_1_23E3A4(0,0xA03F) size, memset(0,0,0xA000), round-up, GetStat==3 loop with fn_1_6D24(*lbl_1_bss_E78), mwPlyGetHdrInf into arg0+0x88; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E2B8` | 236 | 98.3 | 3-dir probe: dirs copied from lbl_1_rodata_17B30, fn_1_13A2DC "video/%s/%s", ".sfd" suffix via fn_1_13A40C, fn_1_13B8E0(*lbl_1_bss_48BE0,...); scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E3A4` | 60 | 99.3 | slot 0xB4 of *(*lbl_1_bss_730+0x58), args ignored; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E3E0` | 60 | 99.3 | slot 0xE4 twin, args ignored; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E41C` | 116 | 89.4 | singleton null/state==0 early-outs then fn_801E39C0(*singleton)!=0 as u8; load scheduling differs (W9 vendor) |
+| `rel/rel_23e4c0.cpp` | `fn_1_23E4C0` | 360 | 61.8 | YUV quad convert: width>0x180 skew offset, >>16 sums into +0x162C page, 0xFF alpha; scheduling differs (W9 vendor) |
+| `rel/rel_23e4c0.cpp` | `fn_1_23E628` | 224 | 61.2 | coefficient table build: 0x100 s32 rows (0x19895/0x20469/0x644B/0xD01F/0x12A15 multipliers) + byte pages at +0x14AC; scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E70C` | 260 | 89.8 | init: fn_801DFF20 pool callbacks, fn_801A588C(&fn_1_23E708,0), fn_801A5DF0(0x4100,0x2000,2), SFD structs (59.94f rate, work calc), lbl_1_bss_65938=fn_1_23E3A4(0,work); scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E810` | 252 | 82.8 | table build + work calc, *lbl_1_bss_65944=fn_801E05B8(&buf), fn_1_13A2DC(arg0+8,0x80,"./video/%s",arg1), slot 0x3C pump; scheduling differs (W9 vendor) |
+| `rel/rel_23e70c.cpp` | `fn_1_23E90C` | 156 | 68.0 | teardown: slots 0x1C/0x14 of singleton, slot 0x40 pump on *(arg0+4), clear singleton, re-register callbacks; scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23EAFC` | 160 | 97.1 | SFD init twin of fn_1_23E70C (callbacks, 59.94f rate struct via lbl_1_rodata_17B48); scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23EB9C` | 472 | 83.7 | singleton open: slot 0xC/0x2C pumps on *(arg0+4), work calc (arg0+0x90/+0x94), fn_801E05B8, slot 0x18 seed, rate gate slot 0x2C (-0x3C0 or 200*fn_80082228); scheduling differs (W9 vendor) |
+| `rel/rel_23ea40.cpp` | `fn_1_23ED74` | 124 | 73.2 | teardown: slot 0x40 pump, slot 0x14 singleton, clear, fn_1_23E3E0(0,65938,&65944), zero 65938; scheduling differs (W9 vendor) |
+| `rel/rel_23ee14.cpp` | `fn_1_23EE14` | 824 | 64.0 | frame pump: fn_1_10598(&sp8,*4604,&8022C544), slot 0x8C gated by fn_8005A5AC, fn_80056688 framebuffers, 0x80 halfword fill, crop math, VI/mwPly loop with +0x18B0 callback; scheduling differs (W9 vendor) |
+| `rel/rel_23ee14.cpp` | `fn_1_23F14C` | 108 | 88.0 | audio channel when singleton present or slot 0x20 state==2: mwPlySetAudioCh(*singleton, *(arg0+0x18B8)+1); scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F260` | 548 | 74.3 | video open: fn_1_23E2B8(arg0) probe, fn_8003D900/fn_1_13A2DC name select, pool alloc fn_1_23F484 chain, fn_800E02FC slots 0x2B0/0x2AC/0x2A8, fn_1_9550 wiring, conditional teardown; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F484` | 208 | 87.1 | pair ctor: +0=pool, fn_1_13B7E8/fn_1_23EAFC, alloc 0x18C0 via slot 0x1C, fn_1_23EA40(alloc,pool), slot 0x44(0,6), +0x18B0=&fn_1_23F6CC; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F554` | 124 | 99.6 | teardown: fn_1_23EDF0(arg0), fn_1_13B864, slot 0x28 on *(arg0+4), clear +4, conditional fn_80006E00; scheduling differs (W9 vendor) |
+| `rel/rel_23f260.cpp` | `fn_1_23F610` | 180 | 83.7 | refresh: +0x30 from lbl_1_bss_84C0 chain + +0x2C, byte +0x28 clear, slots 0x44/0x8 on *(arg0+4); scheduling differs (W9 vendor) |
+| `rel/rel_23f6cc.cpp` | `fn_1_23F6FC` | 352 | 93.8 | stamp check: slot 0x34 pair on *(arg0+4) vs arg1 gate, five singleton resets, 4-channel fn_1_208DC scan with slot 0x34(0xF); scheduling differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23F88C` | 376 | 57.9 | entry flush loop (flag byte at +i+0x10, word at +i*4+0x1C), padded 0x20 alloc append via fn_1_23A1C8; scheduling differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23FA04` | 132 | 77.9 | pop last entry: fn_1_236D24(word), flag-byte test/restore at +count+0x10; indexed addressing differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23FA88` | 384 | 59.8 | append formatted entry: "%s" vs "%s : %s" by combined length >0xBE, padded alloc, word/flag stores; scheduling differs (W9 vendor) |
+| `rel/rel_23fdb4.cpp` | `fn_1_23FDB4` | 404 | 98.4 | ctor: vtable stamps (3CF0 then 348F0), zero +8/+0xC/+0x10, eight fn_1_23A1C8 appends of getter results; scheduling differs (W9 vendor) |
+| `rel/rel_240040.cpp` | `fn_1_240040` | 868 | 88.7 | AngularDashpot serialize: BEGIN_ACTION pair + COLLECTION/STRENGTH/DAMPING/TWO_BODIES/BODY_A/B/ROTATION nodes with return-chained fn_1_2561E8 self, fn_1_256DA8/256BC8/256AE4/256704 values; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_240040.cpp` | `fn_1_2403A4` | 956 | 88.5 | parse back: COLLECTION rigid check via fn_1_253268/slot 0x1C/fn_1_239428, STRENGTH/DAMPING/TWO_BODIES reads, fn_1_257F90/fn_1_258098 dashpot alloc, fn_1_23A71C register, fn_1_2886FC link; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_240a00.cpp` | `fn_1_240A00` | 1424 | 86.3 | carwheel serialize: chassis matrix transform (fmadds associations from asm), BEGIN_CONSTRAINT/Carwheel pair, TWO_BODIED/chassis/wheel nodes, fn_1_2F1D44 axes, suspension/spin floats; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_240a00.cpp` | `fn_1_240F90` | 1240 | 79.5 | parse back: >=0x532 TWO_BODIED gate, fn_1_2531E4 bodies, fn_1_255C2C vec3s, fn_1_261738 alloc, field stores (+0x2C..0x58), fn_1_261850/fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_2416e0.cpp` | `fn_1_2416E0` | 252 | 86.0 | recover helper: slot 0x8(*lbl_1_bss_6647C,arg1), fn_1_252930(arg3)/fn_1_255D38(arg2) search, fn_1_23939C report; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_241830` | 132 | 90.6 | lazy default: fn_1_236D64(0x14,0xD)+fn_1_23A598(alloc) into lbl_1_bss_66478, select arg0 or default into lbl_1_bss_66474; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_2418B4` | 252 | 73.3 | CLASS push via fn_1_23FA88, "<no_name>" repair (fn_1_23F88C/fn_1_236D24/fn_1_23960C), slot 0xC fan-out over lbl_1_bss_6648C list, pop test; scheduling differs (W9 vendor) |
+| `rel/rel_2417e0.cpp` | `fn_1_2419B0` | 64 | 93.1 | slot 0x8 on *lbl_1_bss_6647C when present; scheduling differs (W9 vendor) |
+| `rel/rel_241a70.cpp` | `fn_1_241A70` | 228 | 97.0 | destructor: vtable stamps 349B0/33EC4/33E84/3CF0, fn_1_236D24(+0x14), fn_1_2528AC(+0xE0,-1), fn_1_2A6B1C, fn_1_2321F8, fn_1_236F64 free; scheduling differs (W9 vendor) |
+| `rel/rel_241be4.cpp` | `fn_1_241BE4` | 120 | 67.4 | .ctors initializer: float-limit globals (__float_epsilon/max/min) at lbl_1_bss_66468+0/+4/+8, zero +0x24/+0x28/+0x2C, __register_global_object(base+0x24, fn_1_241C5C, base+0x18, &epsilon, base, max, epsilon); scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241DB4` | 288 | 75.0 | collision-group parse loop: fn_1_2559BC/fn_1_2526B8 gate, GROUP blocks via fn_1_255CC0, fn_1_27B294 link, END_ENABLED_COLLISION_GROUPS check; scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241F74` | 120 | 99.9 | stamp 349DC, fn_1_242594(+0xF4,...), fn_1_2419F0, +0xF0=arg1, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_241d50.cpp` | `fn_1_241FEC` | 1136 | 86.6 | recursive teardown: leaf fn_1_241FEC/242590/242534/24252C/242508, mid 242484/242464, root 242460/241D50/24245C/fn_1_236D24 mirrored for +0/+4 subtrees; scheduling differs (W9 vendor) |
+| `rel/rel_242594.cpp` | `fn_1_242594` | 32 | 49.9 | zeroes arg0+0/+4, byte store *arg1 at +8 then word overwrite arg0+4 at +8 (both stores kept); instruction scheduling differs (W9 vendor) |
+| `rel/rel_242a8c.cpp` | `fn_1_242A8C` | 324 | 98.0 | ctor: vtable stamps (3CF0 then 34A98), zero +8/+0xC/+0x10, six fn_1_23A1C8 appends of getter results; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242CA4` | 44 | 89.5 | slot 0x34 on *arg0; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242CD0` | 276 | 60.3 | CONSTRAINT SOLVER push, "Drag" scan via slot 0x1C/fn_1_239428, warning, slot 0x24 fan-out over FC list, pop; scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242DE4` | 188 | 50.9 | slot 0x2C fan-out over FC list + RB_COLLECTION write (fn_1_256DA8 chained); scheduling differs (W9 vendor) |
+| `rel/rel_242ca4.cpp` | `fn_1_242EA0` | 536 | 73.6 | BEGIN_CONSTRAINT parse loop (lbl_1_bss_664F4 singleton, fn_1_2429F4 resolve, fn_1_2416E0 recover, slots 0x28/0x30/0x34/0x20), RB collection resolve + fn_1_2886FC link; scheduling differs (W9 vendor) |
+| `rel/rel_243290.cpp` | `fn_1_243290` | 956 | 88.4 | Dashpot serialize: BEGIN_ACTION/Dashpot pair, COLLECTION/STRENGTH/DAMPING/TWO_BODIES/BODY_A/LOCAL_POINT_A/BODY_B/LOCAL_POINT_B-or-WORLD_POINT_A nodes, return-chained fn_1_2561E8; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_243290.cpp` | `fn_1_24364C` | 1020 | 87.8 | parse back: COLLECTION rigid check, STRENGTH/DAMPING/TWO_BODIES reads, fn_1_2531E4 bodies, LOCAL_POINT_A/B vec3s, fn_1_259634/fn_1_2594C8 alloc (alloc first arg), fn_1_2886FC link; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_243c90.cpp` | `fn_1_243C90` | 452 | 91.8 | Deactivator parse: COLLECTION rigid check into +0xF4, ENERGY/PERIOD floats, SAMPLES via fn_1_255F44, END_ACTION; scheduling differs (W9 vendor) |
+| `rel/rel_243f48.cpp` | `fn_1_243F48` | 184 | 92.4 | Deactivator factory: fn_1_2526B8 name test, 0xF8 alloc, fn_1_23FCA0(alloc,arg2) init, vtable 34B2C stamp, fn_1_2419F0 register, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_2440f8.cpp` | `fn_1_2440F8` | 540 | 67.5 | NO_COLLISION parse loop: RIGID_BODY/PRIMITIVE lookup via fn_1_25274C, fn_1_254BEC slot 0x28 resolve, fn_1_27B1D4 link, END_DISABLED_COLLISIONS_LIST check; scheduling differs (W9 vendor) |
+| `rel/rel_244568.cpp` | `fn_1_244568` | 944 | 84.2 | display-body parse: header ints, VERTEX_COLORS gate >=0x517, geometry/vertex/face loops with fn_1_255C2C/fn_1_255F44/fn_1_255CC0 (>=0x516 tail), default color 1.0; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_244a1c.cpp` | `fn_1_244A1C` | 320 | 84.4 | vector reserve (4-byte elements): length-error abort >0x3FFFFFFF, grow via fn_1_236CD0(size*4,0xE), 8-word unrolled copy + remainder, free old; scheduling differs (W9 vendor) |
+| `rel/rel_244c10.cpp` | `fn_1_244C10` | 1276 | 90.8 | display-light parse: TYPE dispatch POINT/SPOT/AMBIENT/DIRECTIONAL via fn_1_257038(alloc,type), ON/COLOR/POSITION/DIRECTION/HOTSPOT/FALLOFF/CASTS_SHADOWS, SHADOW_PLANE gate >=0xA0, ATTACHED rigid-body registration; scheduling differs (W9 vendor) |
+| `rel/rel_24524c.cpp` | `fn_1_2452B8` | 140 | 95.1 | destructor: stamps 34C0C/34BFC/3CF0, fn_1_236D24(+0xC), fn_1_236F64 free; scheduling differs (W9 vendor) |
+| `rel/rel_2453f8.cpp` | `fn_1_2453F8` | 628 | 84.5 | display-material parse: 0x20 alloc via fn_1_2570FC, DIFFUSE vec, FILENAME refcounted-string intern, TEXTURE_AMOUNT gate >=0x82, TEXCOORD_GENERATOR/SPHERICAL gate >=0x96; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245790` | 140 | 46.7 | FC-list name search via fn_1_239428(arg1, entry+0x14), -1 miss; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_24581C` | 292 | 63.3 | DISPLAY_WORLD push + slot 0x24 fan-out over FC/108/114 lists + pop; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245940` | 1236 | 84.5 | display-world parse loop: camera/material/body/light blocks appended to arg0 lists and obj118 sublists, END_DISPLAY_WORLD exit; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245E14` | 192 | 72.9 | camera build: copy from/to/up vec4s, fov/near/far defaults (18550/185C0/185C4), fn_1_245ED4 look-at; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_245ED4` | 448 | 51.7 | look-at: frsqrte normalize with NaN classification, cross-product basis into +0x20..2C; scheduling differs (W9 vendor) |
+| `rel/rel_245790.cpp` | `fn_1_246094` | 460 | 77.3 | stamp 34C54, slot 0x8(1) fan-out over three lists, sublist frees (236D24), fn_1_241A70 + free; scheduling differs (W9 vendor) |
+| `rel/rel_24634c.cpp` | `fn_1_24634C` | 376 | 94.7 | Drag serialize: BEGIN_ACTION/Drag pair, LINEAR_DRAG/ANGULAR_DRAG floats (+0x1C/+0x20), END_ACTION; scheduling differs (W9 vendor) |
+| `rel/rel_24634c.cpp` | `fn_1_2464C4` | 380 | 86.9 | Drag parse: LINEAR/ANGULAR floats, 0x24 alloc via fn_1_259F98(alloc,...), register, slot 0x40 + fn_1_2886FC fan-out over F0 list; scheduling differs (W9 vendor) |
+| `rel/rel_246734.cpp` | `fn_1_246734` | 164 | 91.5 | Drag factory: fn_1_2526B8 name test, 0xF8 alloc, fn_1_23FCA0(alloc,arg2) init, vtable 34C84 stamp, fn_1_2419F0 register, zero +0xF4; scheduling differs (W9 vendor) |
+| `rel/rel_2469e8.cpp` | `fn_1_2469E8` | 124 | 94.8 | ctor: vtable stamps (3CF0 then 34D10), zero +8/+0xC/+0x10, one fn_1_23A1C8 append of fn_1_25014C result; scheduling differs (W9 vendor) |
+| `rel/rel_246e88.cpp` | `fn_1_246E88` | 336 | 95.2 | FastConstraintSolver serialize: BEGIN_ACTION pair, fn_1_242DE4 block, DEACTIVATION_THRESHOLD via fn_1_25AC40, END_ACTION; scheduling differs (W9 vendor) |
+| `rel/rel_246e88.cpp` | `fn_1_246FD8` | 284 | 87.0 | parse: 0x2C alloc via fn_1_25A228, register, fn_1_242EA0, DEACTIVATION_THRESHOLD gate >=0x53C into fn_1_25AC18; scheduling differs (W9 vendor) |
+| `rel/rel_2471e8.cpp` | `fn_1_2471E8` | 164 | 91.5 | FastConstraintSolver factory: name test, 0x108 alloc, fn_1_24319C(alloc,arg2) init, vtable 34D7C stamp, fn_1_2419F0 register, zero +0x104; scheduling differs (W9 vendor) |
+| `rel/rel_247374.cpp` | `fn_1_247374` | 420 | 83.2 | GeometricPrimitive serialize: BEGIN_PRIMITIVE pair, fn_1_24C418, GEOMETRY, CONVEX (==0x400 via +0x14), fn_1_24C39C, END_PRIMITIVE; scheduling differs (W9 vendor) |
+| `rel/rel_247374.cpp` | `fn_1_247518` | 668 | 84.6 | parse: fn_1_24C69C, GEOMETRY resolve via fn_1_254E00, CONVEX gate >=0x8C, fn_1_2919C0 build with 68C00 defaults overwritten by arg0 fields, fn_1_24C62C; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_247374.cpp` | `fn_1_2477B4` | 528 | 87.8 | warnings: large-geometry (>=130) for convex, fn_1_2BA824/fn_1_247B5C/fn_1_2B8118 concave checks, mass/volume warning; scheduling differs (W9 vendor) |
+| `rel/rel_247374.cpp` | `fn_1_247B5C` | 304 | 73.2 | solver struct defaults: zero words, rodata floats at +0x98/9C/A0, fn_1_247D70/E40 sub-objects, -1 fields; scheduling differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247DAC` | 148 | 88.2 | clear 6-byte vector: empty destroy loop, zero count, free buffer, conditional free; scheduling differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247E40` | 128 | 72.9 | reverse-free +8 pointers of 12-byte elements, zero count; addressing differs (W9 vendor) |
+| `rel/rel_247dac.cpp` | `fn_1_247EC0` | 180 | 85.7 | reverse-destroy 12-byte elements via fn_1_247F78/fn_1_247F74 + free +8, zero count, free buffer; scheduling differs (W9 vendor) |
+| `rel/rel_247ffc.cpp` | `fn_1_247FFC` | 188 | 92.5 | GeometricPrimitive factory: name test, 0x160 alloc, fn_1_24C8CC(alloc,arg2) init, vtable 34DCC stamp, fn_1_2419F0 register, zero +0x150/+0x154, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_24855c.cpp` | `fn_1_24855C` | 1140 | 87.6 | Hinge serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, WORLD_HINGE_POS matrix transform, WORLD_HINGE_DIR, IS_LIMITED+limits; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24855c.cpp` | `fn_1_2489D0` | 1032 | 81.2 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_25B7A4 alloc, fn_1_25B8AC setup, limited field stores, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_248fec.cpp` | `fn_1_248FEC` | 488 | 86.8 | inline geometry serialize: BEGIN_GEOMETRY pair, vertex vec4 loop (fn_1_256920 w/ vertex ptr), index u16 triple loop, END_GEOMETRY; scheduling differs (W9 vendor) |
+| `rel/rel_248fec.cpp` | `fn_1_2491D4` | 504 | 87.8 | parse: vertex array (fn_800071D4 ctor with fn_1_2493F0), fn_1_255C2C reads, index triples reversed via fn_1_255C78, fn_1_2ED7D4/fn_1_2ED510 upload, fn_80006EF0 register; scheduling differs (W9 vendor) |
+| `rel/rel_24966c.cpp` | `fn_1_24966C` | 732 | 84.7 | KeyFrame serialize: BEGIN_ACTION/KeyFrame pair, RIGID_BODY, BEGIN_KEYFRAME loop via fn_1_249F9C chunks (TIME/POSITION/ORIENTATION), END_ACTION; scheduling differs (W9 vendor) |
+| `rel/rel_24966c.cpp` | `fn_1_249948` | 1504 | 68.8 | parse: RIGID_BODY via fn_1_2531E4, first keyframe via alloc-first fn_1_25BFC0 (packed pos/matrix struct, second ptr at +16), BEGIN_KEYFRAME loop via fn_1_25C590, END_ACTION check; retail's redundant triple stack copies collapsed (W9 vendor) |
+| `rel/rel_24a180.cpp` | `fn_1_24A180` | 1304 | 81.3 | LimitedPointToPoint serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, LOCAL_POS/ROT via fn_1_2F20C8+fn_1_2F22B4, TWIST/PARALLEL/PERPENDICULAR limits (fn_1_256BC8 self=fn_1_2561E8 return); scheduling differs (W9 vendor) |
+| `rel/rel_24a180.cpp` | `fn_1_24A698` | 1480 | 76.7 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_255B18 quats + fn_1_2F2114 3x3, limits, alloc-first fn_1_25FA8C, field stores, fn_1_258F78; scheduling differs (W9 vendor) |
+| `rel/rel_24ae90.cpp` | `fn_1_24AE90` | 380 | 83.1 | marker parse: TRANSLATION vec, ROTATION quat via fn_1_2F2114 3x3, unrolled stores to +0x100.., END_MARKER; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24b11c.cpp` | `fn_1_24B11C` | 172 | 83.3 | marker list serialize: fn_1_23FA88(MARKER_LIST,+0x14 id), fn_1_2418B4, vtable slot +0x24 loop over +0xFC array, return fn_1_23FA04==0; scheduling differs (W9 vendor) |
+| `rel/rel_24b11c.cpp` | `fn_1_24B1C8` | 260 | 63.2 | parse: BEGIN_MARKER loop, alloc 0x140 + fn_1_24B074(made,arg0) + fn_1_24AE90, append fn_1_23A1C8 at FC+F8*4, END_MARKER_LIST check; scheduling differs (W9 vendor) |
+| `rel/rel_24b47c.cpp` | `fn_1_24B47C` | 560 | 87.4 | Motor serialize: BEGIN_ACTION/Motor pair, RIGID_BODY, AXIS vec4, ANGULAR_SPEED/GAIN floats, END_ACTION flag 1; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24b47c.cpp` | `fn_1_24B6AC` | 528 | 85.2 | parse: RIGID_BODY via fn_1_2531E4 (no null check), AXIS vec, alloc-first fn_1_257A9C(angular,gain,lbl_1_bss_666EC), fn_1_2886FC tail; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24be0c.cpp` | `fn_1_24BE0C` | 420 | 76.3 | PlanarPrimitive serialize: BEGIN_PRIMITIVE pair, fn_1_24C418(arg0,arg1,oldDepth), PLANE chained fn_1_256BC8 floats from +0x150 obj, fn_1_24C39C, END_PRIMITIVE; scheduling differs (W9 vendor) |
+| `rel/rel_24be0c.cpp` | `fn_1_24BFB0` | 372 | 76.0 | parse: fn_1_24C69C, PLANE floats, fn_1_2919C0(body,&def{type=3}) to +0x150, +0x54 stamp, fn_1_24C62C; def +0x5C is retail ambient f31 (uninitialized local here), dead rodata inits dropped (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C344` | 44 | 99.1 | vtable slot +0x38 thunk; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C370` | 44 | 99.1 | vtable slot +0x3C thunk; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C39C` | 124 | 96.8 | COLLISIONS_DISABLED serialize: fn_1_256AE4(arg1,byte +0xF0) not chained; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C418` | 532 | 89.0 | MASS/ROTATION/TRANSLATION from slot+0x38 result, COLLISION_MASK >=0x546 via fn_1_2569A4(arg1,mask); vec[3] is retail ambient f31 (uninitialized local here); aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C62C` | 112 | 96.4 | COLLISIONS_DISABLED parse into arg0+0xF0; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C69C` | 440 | 85.4 | parse: MASS to +0xF8, ROTATION quat, TRANSLATION, COLLISION_MASK to +0x140 gated >=0x546, unrolled stores to +0x100; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C854` | 120 | 72.2 | vtable stamps 350E0->35120, fn_1_241A70(self,0), fn_1_236F64(self,*(self+4),0x1A) if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_24cc24.cpp` | `fn_1_24CC24` | 608 | 88.2 | PointToPoint serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, LOCAL_POINT_A/B direct FC+0x30/+0x40 vecs via chained fn_1_256920; scheduling differs (W9 vendor) |
+| `rel/rel_24cc24.cpp` | `fn_1_24CE84` | 828 | 89.2 | parse: TAU dead read <0x528, TWO_BODIED >=0x532, fn_1_2531E4 bodies (no else-null), alloc-first fn_1_25FECC, vec4 stores, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24d2b4.cpp` | `fn_1_24D2B4` | 280 | 93.0 | PointToPoint/FatPointToPoint factory: alloc 0x100, fn_1_242978(alloc,arg2), vtable 35164, fn_1_2419F0 1-arg, zero FC/F4/F8; scheduling differs (W9 vendor) |
+| `rel/rel_24d464.cpp` | `fn_1_24D464` | 1496 | 82.4 | Ragdoll serialize: reference matrix (identity fallback from rodata), pivot transform, TWIST/PLANE axes via fn_1_2F1D44, six limits; vec[3]s are retail ambient f0 (uninitialized locals here); aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24d464.cpp` | `fn_1_24DA3C` | 1160 | 91.2 | parse: TWO_BODIED >=0x532, fn_1_2531E4 bodies, alloc-first fn_1_260124 (null ref body in else), fn_1_2601DC 7-arg, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24dfb8.cpp` | `fn_1_24DFB8` | 172 | 91.7 | Ragdoll factory: alloc 0x100, fn_1_242978(alloc,arg2), vtable 351AC, fn_1_2419F0 1-arg, zero FC/F8(x2); scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E3C0` | 528 | 88.4 | rigidbody serialize: density/elasticity/friction warnings (variadic fn_1_23939C with float arg, flags-byte bit gates), slot +0x24 loop; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E5D0` | 136 | 80.7 | find by slot +0x38 id; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E658` | 132 | 83.5 | find by fn_1_239428(entry+0x14,arg1)==0; scheduling differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24E6DC` | 1328 | 87.2 | BEGIN_RIGID_BODY serialize: quat buffer with retail garbage holes, ACTIVE bit5, DISPLAY_BODY via fn_1_257158, slot +0x34 loop; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24e3c0.cpp` | `fn_1_24EC0C` | 2020 | 90.1 | parse: alloc 0x2B0 + fn_1_28F4A8(alloc), DISPLAY_BODY entries, BEGIN_PRIMITIVE loop (fn_1_24C9C8, slot +0x30/+0x38 mass accum), field stores, fn_1_290890/fn_1_293394, array walk, final slot +0x1C flag call; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F604` | 204 | 85.8 | collection serialize: RIGIDBODY COLLECTION, slot +0x24 loop + +0x100 object, return fn_1_23FA04==0; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F6D0` | 120 | 78.5 | find via fn_1_24E5D0 over FC/F8 array; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F748` | 120 | 78.5 | find via fn_1_24E658 over FC/F8 array; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F7C0` | 72 | 92.5 | ctr-loop compare of entry +0x100 field; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F808` | 204 | 86.9 | fn_1_239428 match, retry with fn_1_239654() string (fn_1_23960C first), freeing temp both paths; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24F8D4` | 520 | 81.9 | BEGIN_COLLECTION: slot +0x2C on +0x100, REFRESH_RATE rodata float, rigidbody loop, NO_COLLISION walk fn_1_23A7E4, END_COLLECTION flag 1; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24FADC` | 1112 | 80.2 | parse: alloc 0xA8 + fn_1_293D7C(alloc), ODE_SOLVER fn_1_24BBB4 + Euler fallback, slot +0x28, REFRESH_RATE, BEGIN_RIGID_BODY loop, NO_COLLISION via slot +0x30 ids + fn_1_25057C, nested fn_1_27B1D4 walk; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_24FF34` | 320 | 66.2 | teardown: slot +0x08 calls, fn_1_250158 when +0x10C nonzero, fn_1_236D24(+0xFC), fn_1_24686C, fn_1_236F64 if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_24f604.cpp` | `fn_1_250074` | 132 | 99.9 | constructor: fn_1_2468D4(self), vtable 35264, fn_1_250688(self+0x108,&a,&b), fn_1_2419F0, counter 35260++; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238DFC` | 204 | 77.7 | teardown: vtable stamp chain, +8 sub-object free (fn_1_236F64+fn_80006E00), fn_1_236F64(arg0,*(arg0+4),0xB) if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238EC8` | 136 | 98.2 | creator: alloc 0x44/3, fn_1_238F50(made,...), fn_1_2374E8(arg0,res,1); scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_238F50` | 304 | 80.4 | init: fn_1_238584(self), sentinel fields, owned byte-copy buffer (fn_1_236F64 old buf/count args), +0xC alias; scheduling differs (W9 vendor) |
+| `rel/rel_238dfc.cpp` | `fn_1_239080` | 112 | 58.8 | fn_1_2391C8(arg0+0x2C,*(arg0+0x30)-1,&local,arg0) + conditional free, returns arg2; scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2390FC` | 204 | 74.2 | teardown: vtable stamps 341B0->340F8->3CF0, buffer pair frees fn_1_236F64(buf,count&0x7FFFFFFF,4), fn_1_236F64(arg0,*(arg0+4),3) if s16>0; scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2391C8` | 236 | 41.9 | gap-buffer insert: grow fn_1_236A84(arg0,need*2,1), backward byte copies (compiler pre-decrements pointers vs retail post-decrement); scheduling differs (W9 vendor) |
+| `rel/rel_2390fc.cpp` | `fn_1_2392B4` | 92 | 100.0 | format wrapper fn_1_2396A0(&va,arg3,0xC) + vsnprintf; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
