@@ -18952,7 +18952,7 @@ rel/twins/t_24e18c.cpp:
 rel/twins/t_24e1bc.cpp:
 	.text       start:0x0024E1BC end:0x0024E254
 
-auto/tu_24e254.cpp:
+rel/rel_24e254.cpp:
 	.text       start:0x0024E254 end:0x0024E2D0
 
 rel/equiv_24e2d0.cpp:
