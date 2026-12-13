@@ -15454,7 +15454,7 @@ rel/twins/t_2019d4.cpp:
 rel/twins/t_201a34.cpp:
 	.text       start:0x00201A34 end:0x00201A5C
 
-auto/tu_201a5c.cpp:
+rel/rel_201a5c.cpp:
 	.text       start:0x00201A5C end:0x00201BB0
 
 rel/twins/t_201bb0.cpp:
