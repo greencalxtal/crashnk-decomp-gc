@@ -15339,7 +15339,7 @@ rel/twins/t_1feb88.cpp:
 rel/twins/t_1feb94.cpp:
 	.text       start:0x001FEB94 end:0x001FEBB4
 
-auto/tu_1febb4.cpp:
+rel/rel_1febb4.cpp:
 	.text       start:0x001FEBB4 end:0x001FEC40
 	.ctors      start:0x00000650 end:0x00000654
 
