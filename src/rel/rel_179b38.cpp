@@ -25,7 +25,7 @@ void fn_1_179B38(char* self, int row, int col, char* out, int ctx) {
     int stride = *(int*)(desc + 8);
     char* base = *(char**)(owner + 0x14);
     unsigned word = *(unsigned*)(table + (row * stride + col) * 4);
-    char* payload = base + (word >> 8);
+    char* payload = base + (word & 0x00FFFFFFu);
     switch ((signed char)(word >> 24)) {
     case 0:
         *out = 0;
