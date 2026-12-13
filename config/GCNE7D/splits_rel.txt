@@ -19138,7 +19138,7 @@ rel/equiv_252448.cpp:
 rel/twins/t_2524f4.cpp:
 	.text       start:0x002524F4 end:0x00252568
 
-auto/tu_252568.cpp:
+rel/rel_252568.cpp:
 	.text       start:0x00252568 end:0x002526B8
 
 rel/rel_2526b8.cpp:
