@@ -17070,7 +17070,7 @@ auto/tu_228b0c.cpp:
 rel/twins/t_228cf4.cpp:
 	.text       start:0x00228CF4 end:0x00228D1C
 
-auto/tu_228d1c.cpp:
+rel/rel_228d1c.cpp:
 	.text       start:0x00228D1C end:0x00228E70
 
 rel/twins/t_228e70.cpp:
