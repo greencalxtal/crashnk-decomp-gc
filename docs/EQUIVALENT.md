@@ -2592,6 +2592,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1af858.cpp` | `fn_1_1AFC18` | 1284 | 73.1 | per-line layout: fn_1_F765C(cell), strtoul(cell4,0), fn_8003D81C(cell,src), mode switch, 2-arg matrix calls; scheduling differs (W8 rel-gui) |
 | `rel/rel_1af858.cpp` | `fn_1_1B011C` | 368 | 82.2 | timer advance: unsigned delta convert, 500.0 threshold loop; scheduling differs (W8 rel-gui) |
 | `rel/rel_1af858.cpp` | `fn_1_1B028C` | 64 | 100.0 | timer reset + layout call (byte-identical fuzzy; kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B0EBC` | 684 | 77.8 | texture object creation: single-arg fn_80097A64/fn_800CC6E4, slots 0x64..0x80 with this, string release fn_8006BD54(block,header); scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1168` | 696 | 86.4 | mode-switch list build: case 2 calls fn_1_1B0EBC, kind alloc switch, fn_1_136B8 loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1420` | 372 | 93.0 | list teardown: per-entry release (0x14 stride), kind switch passes array; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1594` | 384 | 99.4 | cursor reader: fn_1_1A03F0(self,reader), gated +0x20/+0x50 words, BA1BC index; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1714` | 412 | 99.4 | cursor reader variant: unconditional +0x50..+0x5C words; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B18B0` | 36 | 100.0 | search comparator fn_8003D81C(a, b+4) (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B18D4` | 152 | 61.9 | name lookup: strcmp(arg,pname), fn_80077A34(key,array,count,0x14,cmp); scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B196C` | 148 | 99.9 | suffix strip (.tga/.png) + fn_1_135B20 lookup; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1A00` | 148 | 68.2 | global init + .ctors entry: float bounds, two __register_global_object calls; scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

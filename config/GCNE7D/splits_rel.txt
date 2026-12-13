@@ -12904,7 +12904,7 @@ rel/equiv_1b0d50.cpp:
 rel/twins/t_1b0e84.cpp:
 	.text       start:0x001B0E84 end:0x001B0EBC
 
-auto/tu_1b0ebc.cpp:
+rel/rel_1b0ebc.cpp:
 	.text       start:0x001B0EBC end:0x001B1A94
 	.ctors      start:0x000005C4 end:0x000005C8
 
