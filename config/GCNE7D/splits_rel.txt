@@ -18030,7 +18030,7 @@ rel/rel_23e090.cpp:
 rel/twins/t_23e1b4.cpp:
 	.text       start:0x0023E1B4 end:0x0023E1C4
 
-auto/tu_23e1c4.cpp:
+rel/rel_23e1c4.cpp:
 	.text       start:0x0023E1C4 end:0x0023E490
 
 rel/twins/t_23e490.cpp:

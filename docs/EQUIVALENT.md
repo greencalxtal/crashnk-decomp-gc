@@ -3010,6 +3010,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23d764.cpp` | `fn_1_23DD74` | 332 | 89.7 | derived ctor: vtable 3471C then 346C8, slot nulling + dead releases, 18B8=fn_800CC6E4(*(*lbl_1_bss_730+0x58)); scheduling differs (W9 vendor) |
 | `rel/rel_23e090.cpp` | `fn_1_23E090` | 80 | 84.2 | fn_801DEF8C(*singleton) + slot 0x28 singleton (arg 1); scheduling differs (W9 vendor) |
 | `rel/rel_23e090.cpp` | `fn_1_23E0E0` | 212 | 79.7 | slot 0x20 poll loop (0x1C kick), pump via *(arg0+4)+0x18 fn ptr while state not 0/4; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E1C4` | 244 | 89.1 | ADXF open/read/pump: fn_1_23E3A4(0,0xA03F) size, memset(0,0,0xA000), round-up, GetStat==3 loop with fn_1_6D24(*lbl_1_bss_E78), mwPlyGetHdrInf into arg0+0x88; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E2B8` | 236 | 98.3 | 3-dir probe: dirs copied from lbl_1_rodata_17B30, fn_1_13A2DC "video/%s/%s", ".sfd" suffix via fn_1_13A40C, fn_1_13B8E0(*lbl_1_bss_48BE0,...); scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E3A4` | 60 | 99.3 | slot 0xB4 of *(*lbl_1_bss_730+0x58), args ignored; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E3E0` | 60 | 99.3 | slot 0xE4 twin, args ignored; scheduling differs (W9 vendor) |
+| `rel/rel_23e1c4.cpp` | `fn_1_23E41C` | 116 | 89.4 | singleton null/state==0 early-outs then fn_801E39C0(*singleton)!=0 as u8; load scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
