@@ -14516,7 +14516,7 @@ rel/rel_1e8e34.cpp:
 rel/twins/t_1e8f88.cpp:
 	.text       start:0x001E8F88 end:0x001E8FEC
 
-auto/tu_1e8fec.cpp:
+rel/rel_1e8fec.cpp:
 	.text       start:0x001E8FEC end:0x001E9718
 
 rel/twins/t_1e9718.cpp:
