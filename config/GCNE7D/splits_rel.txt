@@ -12476,7 +12476,7 @@ rel/rel_19f46c.cpp:
 rel/twins/t_19f4f8.cpp:
 	.text       start:0x0019F4F8 end:0x0019F548
 
-auto/tu_19f548.cpp:
+rel/rel_19f548.cpp:
 	.text       start:0x0019F548 end:0x0019F658
 
 rel/twins/t_19f658.cpp:
