@@ -30,7 +30,7 @@ typedef signed int s32;
 extern "C" {
 extern char lbl_1_data_24ED0[];
 extern char lbl_1_data_251E8[];
-extern void** lbl_1_data_26880;
+extern void* lbl_1_data_26880[];
 extern void* lbl_1_bss_28B0;
 extern void* lbl_1_bss_730;
 extern u8 lbl_1_bss_4CBF8[];

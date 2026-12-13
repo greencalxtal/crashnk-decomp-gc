@@ -144,6 +144,14 @@ loaded from *(obj+0x18) in fn_1_182B94, a path whose audits are
 clean and whose preceding fn_1_182448 executes only three stores.
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_1b1ac4
+lbl_1_data_26880 is an array of 45 words, not a pointer variable
+(double dereference crashed at fn_1_1B1C78 entry; fixed).  With
+that fixed, the boot reaches `booted` but crashes later in retail
+meta teardown (fn_800591E4 via fn_800561D8) on an object whose
+items[] are garbage; call/store sequences match retail exactly.
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
