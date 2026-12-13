@@ -11497,7 +11497,7 @@ rel/equiv_18f148.cpp:
 rel/twins/t_18f238.cpp:
 	.text       start:0x0018F238 end:0x0018F260
 
-auto/tu_18f260.cpp:
+rel/rel_18f260.cpp:
 	.text       start:0x0018F260 end:0x0018F3B4
 
 rel/twins/t_18f3b4.cpp:
