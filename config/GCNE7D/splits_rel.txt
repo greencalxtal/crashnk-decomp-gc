@@ -13512,7 +13512,7 @@ auto/tu_1c858c.cpp:
 rel/equiv_1c87d8.cpp:
 	.text       start:0x001C87D8 end:0x001C886C
 
-auto/tu_1c886c.cpp:
+rel/rel_1c886c.cpp:
 	.text       start:0x001C886C end:0x001C898C
 
 rel/equiv_1c898c.cpp:
