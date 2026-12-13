@@ -2863,6 +2863,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_230868.cpp` | `fn_1_230A30` | 272 | 99.9 | list drain/free + singleton teardown: slot 0x14 takes only this (HA-only r4/r5 in retail are dead bases); one-word schedule difference (W9 vendor) |
 | `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 84.8 | record registration: +0x68 table grow via fn_1_236A84(self+0x68), byte flag, fn_1_2315E0 five-arg tail; same calls/stores/args as retail; GC/2.7 scheduling/register allocation differs (W9 vendor) |
 | `rel/rel_230be4.cpp` | `fn_1_230F80` | 436 | 90.0 | record removal: fn_1_23121C second-arg object releases, entry shift-down; same calls/stores as retail; loop addi scheduling differs (W9 vendor) |
+| `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 96.5 | record find: same loop/compare; index/offset registers rotated vs retail (r6/r7 vs r7/r5) (W9 vendor) |
+| `rel/rel_2311d8.cpp` | `fn_1_23121C` | 116 | 83.1 | child+self slot8 release (object in second arg register): same loads/stores/calls; vtable temp register and dead duplicate beq differ (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

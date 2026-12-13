@@ -17483,7 +17483,7 @@ rel/rel_230be4.cpp:
 rel/rel_231134.cpp:
 	.text       start:0x00231134 end:0x002311D8
 
-auto/tu_2311d8.cpp:
+rel/rel_2311d8.cpp:
 	.text       start:0x002311D8 end:0x00231290
 
 rel/rel_231290.cpp:
