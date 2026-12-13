@@ -173,14 +173,16 @@ struct ByteBuf {
 };
 
 #pragma dont_inline on
-static u8 popByte(ByteBuf* b) {
-    u8 v = 0;
+static u8 popByte(ByteBuf* b, u8* leftover) {
+    // Retail keeps the target register unchanged when the stack is
+    // empty/out of range, so the previous pop result (or the
+    // caller's leftover register byte) is returned.
     s32 top = b->top;
     if ((top >= 0) && (top < b->size)) {
-        v = b->ptr[top];
+        *leftover = b->ptr[top];
         b->top = top - 1;
     }
-    return v;
+    return *leftover;
 }
 
 static void pushByte(ByteBuf* b, u8 v) {
@@ -225,18 +227,20 @@ struct KeyObj {
     FixList* f0;  // 0x00
 };
 
-extern "C" u8 fn_1_1B06CC(EvalList* arg0, KeyObj* arg1) {
+extern "C" u8 fn_1_1B06CC(EvalList* arg0, FixList* arg1) {
     ByteBuf buf;
     buf.size = 0x20;
     buf.ptr = (u8*)allocByKind(2, 0x20);
     buf.vt = lbl_1_data_24D90;
     buf.kind = 2;
     buf.top = -1;
+    u8 v31 = 0;
+    u8 v30 = 0;
     for (s32 i = 0; i < arg0->count; i++) {
         EvalEntry* e = &arg0->array[i];
         if (e->f0 == 1) {
-            u8 v31 = popByte(&buf);
-            u8 v30 = popByte(&buf);
+            popByte(&buf, &v31);
+            popByte(&buf, &v30);
             u8 res = 0;
             if (e->f4 == 0) {
                 if ((v30 != 0) && (v31 != 0)) {
@@ -252,7 +256,7 @@ extern "C" u8 fn_1_1B06CC(EvalList* arg0, KeyObj* arg1) {
             u8 found = 0;
             s32 savedVal = 0;
             u8 hasVal = 0;
-            FixList* fl = arg1->f0;
+            FixList* fl = arg1;
             for (s32 j = 0; j < fl->count; j++) {
                 FixEntry* fe = &fl->array[j];
                 s32 matched = 0;

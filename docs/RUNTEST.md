@@ -152,6 +152,15 @@ meta teardown (fn_800591E4 via fn_800561D8) on an object whose
 items[] are garbage; call/store sequences match retail exactly.
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_1b03f4
+fn_1_1B06CC's second argument is the FixList itself, not a
+pointer to it (dereferencing it read the capacity word as a
+pointer).  With that fixed the evaluator runs but the boot
+stalls downstream in retail code (fn_1_1C0380 never returns;
+fn_1_1B045C and friends never entered), suggesting the returned
+byte still differs in some underflow/leftover case.  Kept on
+retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
