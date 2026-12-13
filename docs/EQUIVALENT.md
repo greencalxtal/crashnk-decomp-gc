@@ -3214,6 +3214,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_252568.cpp` | `fn_1_252590` | 76 | 93.7 | bytes <0x21 in fn_1_23960C(arg1) string become 0x80; GC/2.7 keeps the pointer in r3 where retail copies it to r5 (W10 vendor) |
 | `rel/rel_252568.cpp` | `fn_1_252604` | 152 | 77.8 | rolling-hash != compare (fn_1_2526B8 shape); GC/2.7 CSEs the per-iteration byte load retail reloads (W10 vendor) |
 | `rel/rel_252568.cpp` | `fn_1_25269C` | 28 | 81.4 | +4 words unequal; GC/2.7 emits addic/subfe/clrlwi for != where retail emits subf/or/srwi (W10 vendor) |
+| `rel/rel_25277c.cpp` | `fn_1_2527CC` | 216 | 84.0 | string dup + rolling hash store: GC/2.7 CSEs the per-iteration byte load retail reloads, one instruction shorter (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

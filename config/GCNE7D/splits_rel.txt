@@ -19156,7 +19156,7 @@ rel/rel_25276c.cpp:
 rel/twins/t_252774.cpp:
 	.text       start:0x00252774 end:0x0025277C
 
-auto/tu_25277c.cpp:
+rel/rel_25277c.cpp:
 	.text       start:0x0025277C end:0x002528A4
 
 rel/twins/t_2528a4.cpp:
