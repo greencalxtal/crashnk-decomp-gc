@@ -13477,7 +13477,7 @@ rel/twins/t_1c5310.cpp:
 	.ctors      start:0x000005E0 end:0x000005E4
 	.bss        start:0x0004E4C8 end:0x0004E934
 
-auto/tu_1c5340.cpp:
+rel/rel_1c5340.cpp:
 	.text       start:0x001C5340 end:0x001C7124
 
 rel/twins/t_1c7124.cpp:
