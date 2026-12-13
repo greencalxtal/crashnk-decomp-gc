@@ -3057,6 +3057,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_243290.cpp` | `fn_1_24364C` | 1020 | 87.8 | parse back: COLLECTION rigid check, STRENGTH/DAMPING/TWO_BODIES reads, fn_1_2531E4 bodies, LOCAL_POINT_A/B vec3s, fn_1_259634/fn_1_2594C8 alloc (alloc first arg), fn_1_2886FC link; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_243c90.cpp` | `fn_1_243C90` | 452 | 91.8 | Deactivator parse: COLLECTION rigid check into +0xF4, ENERGY/PERIOD floats, SAMPLES via fn_1_255F44, END_ACTION; scheduling differs (W9 vendor) |
 | `rel/rel_243f48.cpp` | `fn_1_243F48` | 184 | 92.4 | Deactivator factory: fn_1_2526B8 name test, 0xF8 alloc, fn_1_23FCA0(alloc,arg2) init, vtable 34B2C stamp, fn_1_2419F0 register, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_2440f8.cpp` | `fn_1_2440F8` | 540 | 67.5 | NO_COLLISION parse loop: RIGID_BODY/PRIMITIVE lookup via fn_1_25274C, fn_1_254BEC slot 0x28 resolve, fn_1_27B1D4 link, END_DISABLED_COLLISIONS_LIST check; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
