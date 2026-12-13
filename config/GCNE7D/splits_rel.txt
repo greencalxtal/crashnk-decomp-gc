@@ -14573,7 +14573,7 @@ rel/twins/t_1ea2ec.cpp:
 rel/twins/t_1ea304.cpp:
 	.text       start:0x001EA304 end:0x001EA32C
 
-auto/tu_1ea32c.cpp:
+rel/rel_1ea32c.cpp:
 	.text       start:0x001EA32C end:0x001EA480
 
 rel/twins/t_1ea480.cpp:
