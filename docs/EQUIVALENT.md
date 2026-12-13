@@ -2587,6 +2587,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 67.1 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 98.8 | GUI screen-manager construction: stack-resident RefBox locals reproduce retail frame/calls (fn_800A7F1C/6FB8/786C args checked per call site); MWCC also emits the weak RefBox destructor, register allocation differs slightly (W8 rel-gui) |
 | `rel/rel_1a782c.cpp` | `fn_1_1A782C` | 2492 | 85.7 | GUI screen-manager destructor: same calls/stores (fn_1_1A8340(self,f2C), kind switches, container pop loop); scheduling/register allocation differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AF858` | 740 | 72.6 | text cache build: same calls/stores (fn_1_1796E8(handle), fn_1_3888/fn_1_13A2DC sprintf); scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AFB3C` | 220 | 87.9 | text cache teardown: slot 0x2C on handle, cache release loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1AFC18` | 1284 | 73.1 | per-line layout: fn_1_F765C(cell), strtoul(cell4,0), fn_8003D81C(cell,src), mode switch, 2-arg matrix calls; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1B011C` | 368 | 82.2 | timer advance: unsigned delta convert, 500.0 threshold loop; scheduling differs (W8 rel-gui) |
+| `rel/rel_1af858.cpp` | `fn_1_1B028C` | 64 | 100.0 | timer reset + layout call (byte-identical fuzzy; kept Equivalent with unit) (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

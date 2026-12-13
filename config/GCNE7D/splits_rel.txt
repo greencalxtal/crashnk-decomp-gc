@@ -12879,7 +12879,7 @@ rel/twins/t_1af828.cpp:
 	.ctors      start:0x000005BC end:0x000005C0
 	.bss        start:0x0004BA38 end:0x0004BE7C
 
-auto/tu_1af858.cpp:
+rel/rel_1af858.cpp:
 	.text       start:0x001AF858 end:0x001B02CC
 
 rel/twins/t_1b02cc.cpp:
