@@ -18592,7 +18592,7 @@ rel/rel_24731c.cpp:
 rel/rel_24736c.cpp:
 	.text       start:0x0024736C end:0x00247374
 
-auto/tu_247374.cpp:
+rel/rel_247374.cpp:
 	.text       start:0x00247374 end:0x00247C8C
 
 rel/twins/t_247c8c.cpp:
