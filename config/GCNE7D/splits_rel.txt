@@ -13556,7 +13556,7 @@ auto/tu_1cabd0.cpp:
 	.text       start:0x001CABD0 end:0x001CD178
 	.ctors      start:0x000005EC end:0x000005F0
 
-auto/tu_1cd178.cpp:
+rel/rel_1cd178.cpp:
 	.text       start:0x001CD178 end:0x001CD31C
 
 rel/twins/t_1cd31c.cpp:
