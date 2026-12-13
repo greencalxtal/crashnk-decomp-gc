@@ -17444,7 +17444,7 @@ rel/twins/t_22fd34.cpp:
 rel/twins/t_22fd94.cpp:
 	.text       start:0x0022FD94 end:0x0022FDBC
 
-auto/tu_22fdbc.cpp:
+rel/rel_22fdbc.cpp:
 	.text       start:0x0022FDBC end:0x0022FF10
 
 rel/twins/t_22ff10.cpp:
