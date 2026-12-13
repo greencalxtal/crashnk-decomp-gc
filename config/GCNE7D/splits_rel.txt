@@ -16754,7 +16754,7 @@ rel/rel_21f9b8.cpp:
 rel/twins/t_21fa24.cpp:
 	.text       start:0x0021FA24 end:0x0021FA28
 
-auto/tu_21fa28.cpp:
+rel/rel_21fa28.cpp:
 	.text       start:0x0021FA28 end:0x0022031C
 
 rel/twins/t_22031c.cpp:
