@@ -3075,6 +3075,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2469e8.cpp` | `fn_1_2469E8` | 124 | 94.8 | ctor: vtable stamps (3CF0 then 34D10), zero +8/+0xC/+0x10, one fn_1_23A1C8 append of fn_1_25014C result; scheduling differs (W9 vendor) |
 | `rel/rel_246e88.cpp` | `fn_1_246E88` | 336 | 95.2 | FastConstraintSolver serialize: BEGIN_ACTION pair, fn_1_242DE4 block, DEACTIVATION_THRESHOLD via fn_1_25AC40, END_ACTION; scheduling differs (W9 vendor) |
 | `rel/rel_246e88.cpp` | `fn_1_246FD8` | 284 | 87.0 | parse: 0x2C alloc via fn_1_25A228, register, fn_1_242EA0, DEACTIVATION_THRESHOLD gate >=0x53C into fn_1_25AC18; scheduling differs (W9 vendor) |
+| `rel/rel_2471e8.cpp` | `fn_1_2471E8` | 164 | 91.5 | FastConstraintSolver factory: name test, 0x108 alloc, fn_1_24319C(alloc,arg2) init, vtable 34D7C stamp, fn_1_2419F0 register, zero +0x104; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
