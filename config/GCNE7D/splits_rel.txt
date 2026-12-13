@@ -19568,7 +19568,7 @@ rel/twins/t_25bf90.cpp:
 	.ctors      start:0x000007E0 end:0x000007E4
 	.bss        start:0x00066A50 end:0x00066A5C align:4
 
-auto/tu_25bfc0.cpp:
+rel/rel_25bfc0.cpp:
 	.text       start:0x0025BFC0 end:0x0025C348
 
 rel/equiv_25c348.cpp:
