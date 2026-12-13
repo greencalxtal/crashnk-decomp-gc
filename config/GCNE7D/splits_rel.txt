@@ -17553,7 +17553,7 @@ rel/twins/t_23475c.cpp:
 	.ctors      start:0x00000690 end:0x00000694
 	.bss        start:0x00060E70 end:0x00060E7C
 
-auto/tu_23478c.cpp:
+rel/rel_23478c.cpp:
 	.text       start:0x0023478C end:0x002347AC
 
 rel/rel_2347ac.cpp:
