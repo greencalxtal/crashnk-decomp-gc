@@ -2962,6 +2962,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2396e0.cpp` | `fn_1_23970C` | 92 | 99.2 | clamped alloc with header words; one-word schedule diff (W9 vendor) |
 | `rel/rel_2396e0.cpp` | `fn_1_239768` | 68 | 99.4 | OSGetTime scaled conversion (s64 division by 0x0269FB20, float add); one-word schedule diff (W9 vendor) |
 | `rel/rel_2396e0.cpp` | `fn_1_239820` | 456 | 89.4 | rigid-body member setup: fn_1_23C490(arg0,0,0x11C1) in caller, RigidBodyCollection search, fn_1_293D7C/fn_1_2399E8 passthroughs; scheduling differs (W9 vendor) |
+| `rel/rel_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 68.0 | vector<s32>::insert: length_error abort (lbl_1_data_34238), backward shift with value adjustment, doubling realloc via fn_1_236CD0/fn_1_236D24; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
