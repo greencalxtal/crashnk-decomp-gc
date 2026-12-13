@@ -12010,7 +12010,7 @@ rel/rel_196cf0.cpp:
 rel/twins/t_196f40.cpp:
 	.text       start:0x00196F40 end:0x00196FB0
 
-auto/tu_196fb0.cpp:
+rel/rel_196fb0.cpp:
 	.text       start:0x00196FB0 end:0x001976E8
 
 rel/twins/t_1976e8.cpp:
