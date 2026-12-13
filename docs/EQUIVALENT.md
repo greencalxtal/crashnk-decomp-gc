@@ -3258,6 +3258,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 66.9 | tree find-or-insert returning node+0xC via fn_1_267888 with zeroed ctx; loop rotation differs (W10 vendor) |
 | `rel/rel_26061c.cpp` | `fn_1_26061C` | 336 | 82.5 | one-body spring joint ctor: fn_1_2348C8, stamp 35E30, vec/param/flag stores, fn_1_2A6C20+fn_1_231E50 register; scheduling differs (W10 vendor) |
 | `rel/rel_26061c.cpp` | `fn_1_26076C` | 416 | 78.1 | two-body variant registering both bodies (second ctx word 0x100); scheduling differs (W10 vendor) |
+| `rel/rel_2614b4.cpp` | `fn_1_2614B4` | 140 | 79.6 | stiff-spring ctor: fn_1_258D58(self,a,b,3), stamp 35FB8, array at +0x30, 1A460/1A464 floats; scheduling differs (W10 vendor) |
+| `rel/rel_2614b4.cpp` | `fn_1_261540` | 352 | 78.0 | bundle transfer variant with fn_1_29FA4C create; aligned-frame scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
