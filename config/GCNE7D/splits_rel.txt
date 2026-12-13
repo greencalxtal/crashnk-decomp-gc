@@ -13208,7 +13208,7 @@ rel/rel_1b8dcc.cpp:
 rel/twins/t_1b8e20.cpp:
 	.text       start:0x001B8E20 end:0x001B8E40
 
-auto/tu_1b8e40.cpp:
+rel/rel_1b8e40.cpp:
 	.text       start:0x001B8E40 end:0x001B8EB8
 
 rel/rel_1b8eb8.cpp:
