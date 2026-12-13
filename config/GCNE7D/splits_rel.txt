@@ -12631,7 +12631,7 @@ rel/twins/t_1a1d24.cpp:
 	.ctors      start:0x000005B8 end:0x000005BC
 	.bss        start:0x0004B570 end:0x0004B73C
 
-auto/tu_1a1d54.cpp:
+rel/rel_1a1d54.cpp:
 	.text       start:0x001A1D54 end:0x001A23AC
 
 rel/rel_1a23ac.cpp:
