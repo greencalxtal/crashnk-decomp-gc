@@ -18197,7 +18197,7 @@ rel/rel_241a70.cpp:
 rel/rel_241b54.cpp:
 	.text       start:0x00241B54 end:0x00241BE4
 
-auto/tu_241be4.cpp:
+rel/rel_241be4.cpp:
 	.text       start:0x00241BE4 end:0x00241C5C
 	.ctors      start:0x000006D4 end:0x000006D8
 
