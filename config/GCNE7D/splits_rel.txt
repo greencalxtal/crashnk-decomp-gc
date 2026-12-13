@@ -17655,7 +17655,7 @@ auto/tu_236568.cpp:
 rel/rel_236d24.cpp:
 	.text       start:0x00236D24 end:0x00236D64
 
-auto/tu_236d64.cpp:
+rel/rel_236d64.cpp:
 	.text       start:0x00236D64 end:0x00236F64
 
 rel/rel_236f64.cpp:

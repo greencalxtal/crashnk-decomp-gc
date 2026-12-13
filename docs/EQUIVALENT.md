@@ -2920,6 +2920,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_235f58.cpp` | `fn_1_235FAC` | 72 | 99.4 | fn_1_2360DC(arg0, -1) + slot 0x2C; scheduling differs (W9 vendor) |
 | `rel/rel_235f58.cpp` | `fn_1_235FF4` | 76 | 96.3 | size dispatch to fn_8004B15C / slot 0x20; scheduling differs (W9 vendor) |
 | `rel/rel_235f58.cpp` | `fn_1_236040` | 116 | 99.3 | slot 0x58 test then slot 0x2C or fn_8004B2E0; scheduling differs (W9 vendor) |
+| `rel/rel_236d64.cpp` | `fn_1_236D64` | 512 | 30.8 | size-class pool allocator: free-list pop, chunk grow via slot 8 (0x2040), pre-carve loop, large requests to pool slot 8; same calls/stores (audit alignment leads only), register allocation differs throughout (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
