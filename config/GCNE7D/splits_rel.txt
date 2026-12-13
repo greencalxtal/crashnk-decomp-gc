@@ -18231,7 +18231,7 @@ rel/twins/t_242508.cpp:
 rel/twins/t_24252c.cpp:
 	.text       start:0x0024252C end:0x00242534
 
-auto/tu_242534.cpp:
+rel/rel_242534.cpp:
 	.text       start:0x00242534 end:0x00242590
 
 rel/twins/t_242590.cpp:
