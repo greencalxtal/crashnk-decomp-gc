@@ -14497,7 +14497,7 @@ rel/twins/t_1e861c.cpp:
 rel/twins/t_1e8628.cpp:
 	.text       start:0x001E8628 end:0x001E8648
 
-auto/tu_1e8648.cpp:
+rel/rel_1e8648.cpp:
 	.text       start:0x001E8648 end:0x001E8B58
 	.ctors      start:0x0000063C end:0x00000640
 
