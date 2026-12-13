@@ -14534,7 +14534,7 @@ rel/rel_1e977c.cpp:
 rel/twins/t_1e97c8.cpp:
 	.text       start:0x001E97C8 end:0x001E9808
 
-auto/tu_1e9808.cpp:
+rel/rel_1e9808.cpp:
 	.text       start:0x001E9808 end:0x001E9938
 
 rel/twins/t_1e9938.cpp:
