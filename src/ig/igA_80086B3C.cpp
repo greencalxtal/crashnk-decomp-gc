@@ -5,6 +5,7 @@
 // in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 typedef void* (*FnGet)(void*);
 typedef void (*FnSet)(void*, void*);
@@ -12,6 +13,5 @@ typedef void (*FnSet)(void*, void*);
 #define VF(obj, off) (*(void**)((char*)*(void**)(obj) + (off)))
 
 extern "C" void fn_80086B3C(void* self, void* arg) {
-    void* value = ((FnGet)VF(arg, 0x358))(arg);
-    ((FnSet)VF(self, 0x74))(self, value);
+    ((igObjectVtBig*)self)->v0x074(((igObjectVtBig*)arg)->v0x358(arg));
 }

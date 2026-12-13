@@ -5,6 +5,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 #define VT(obj) (*(void***)(obj))
 
@@ -28,13 +29,13 @@ extern "C" void fn_80088F74(Owner* self, void* arg) {
     fn_800E4130(arg, self->w0C, self->w10);
     if (lbl_802392F8) {
         *(igU32*)((char*)lbl_802392F8 + 0x14) = self->w14;
-        ((void (*)(void*))VT(lbl_802392F8)[0x6C / 4])(lbl_802392F8);
+        ((igObjectVt0*)lbl_802392F8)->v0x06C();
     }
 }
 
 extern "C" void fn_80088FD8(void* self, void* arg) {
-    ((FnSet)VT(self)[0x74 / 4])(self, ((FnGet)VT(arg)[0x25C / 4])(arg));
-    ((FnSet)VT(self)[0x78 / 4])(self, ((FnGet)VT(arg)[0x264 / 4])(arg));
+    ((igObjectVtBig*)self)->v0x074(((igObjectVtBig0*)arg)->v0x25C());
+    ((igObjectVtBig*)self)->v0x078(((igObjectVtBig0*)arg)->v0x264());
     if (!lbl_802392F8)
-        lbl_802392F8 = (igObject*)((void* (*)(void*, void*))VT(arg)[0x5C / 4])(arg, lbl_801FF108);
+        lbl_802392F8 = (igObject*)((igObjectVt*)arg)->v0x05C(lbl_801FF108);
 }
