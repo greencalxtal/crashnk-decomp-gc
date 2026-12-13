@@ -18760,7 +18760,7 @@ rel/twins/t_24ae00.cpp:
 rel/twins/t_24ae80.cpp:
 	.text       start:0x0024AE80 end:0x0024AE90
 
-auto/tu_24ae90.cpp:
+rel/rel_24ae90.cpp:
 	.text       start:0x0024AE90 end:0x0024B00C
 
 rel/twins/t_24b00c.cpp:
