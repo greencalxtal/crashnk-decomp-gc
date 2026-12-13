@@ -16634,7 +16634,7 @@ rel/rel_21d1a4.cpp:
 rel/twins/t_21d300.cpp:
 	.text       start:0x0021D300 end:0x0021D354
 
-auto/tu_21d354.cpp:
+rel/rel_21d354.cpp:
 	.text       start:0x0021D354 end:0x0021D5A4
 
 rel/twins/t_21d5a4.cpp:
