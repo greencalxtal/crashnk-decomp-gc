@@ -14402,7 +14402,7 @@ rel/twins/t_1e61d8.cpp:
 rel/twins/t_1e6208.cpp:
 	.text       start:0x001E6208 end:0x001E6230
 
-auto/tu_1e6230.cpp:
+rel/rel_1e6230.cpp:
 	.text       start:0x001E6230 end:0x001E6384
 
 rel/twins/t_1e6384.cpp:
