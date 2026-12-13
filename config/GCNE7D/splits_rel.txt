@@ -16075,7 +16075,7 @@ rel/rel_210a90.cpp:
 rel/twins/t_210bdc.cpp:
 	.text       start:0x00210BDC end:0x00210C30
 
-auto/tu_210c30.cpp:
+rel/rel_210c30.cpp:
 	.text       start:0x00210C30 end:0x00210C8C
 
 rel/twins/t_210c8c.cpp:
