@@ -19526,7 +19526,7 @@ rel/rel_25aed4.cpp:
 rel/equiv_25af34.cpp:
 	.text       start:0x0025AF34 end:0x0025AFB4
 
-auto/tu_25afb4.cpp:
+rel/rel_25afb4.cpp:
 	.text       start:0x0025AFB4 end:0x0025AFD4
 
 rel/equiv_25afd4.cpp:
