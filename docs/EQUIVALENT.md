@@ -2144,6 +2144,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1f4bec.cpp` | `fn_1_1F4BEC` | 56 | 99.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 
+| `rel/rel_1ef6b8.cpp` | `fn_1_1EF6B8` | 860 | 73.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1ef6b8.cpp` | `fn_1_1EFA14` | 64 | 87.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f0bd8.cpp` | `fn_1_1F0BD8` | 784 | 62.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1f0bd8.cpp` | `fn_1_1F0EE8` | 1120 | 67.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
