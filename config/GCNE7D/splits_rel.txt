@@ -11902,7 +11902,7 @@ rel/twins/t_195b64.cpp:
 rel/twins/t_195c20.cpp:
 	.text       start:0x00195C20 end:0x00195C48
 
-auto/tu_195c48.cpp:
+rel/rel_195c48.cpp:
 	.text       start:0x00195C48 end:0x00195D94
 
 rel/twins/t_195d94.cpp:
