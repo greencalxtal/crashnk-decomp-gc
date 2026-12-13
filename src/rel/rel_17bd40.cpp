@@ -81,7 +81,7 @@ struct Obj {
 extern "C" {
 void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
 void __ct__8igObjectFv(void* self);
-void fn_800A66FC(void* sub, void* table, int zero);
+void fn_800A66FC(void* sub);
 void fn_1_17BF20(void* obj, int flag, void* ctx);
 extern void* lbl_1_data_1FDB8[];
 extern void* lbl_8021D328[];
@@ -105,7 +105,7 @@ void* fn_1_17BE60() {
         obj->f44 = 0;
         obj->f60 = 0;
         obj->vt = lbl_1_data_1FFBC;
-        fn_800A66FC(obj->sub70, lbl_8021D440, 0);
+        fn_800A66FC(obj->sub70);
     }
     void* result = *(void**)((char*)obj + *(u32*)((char*)lbl_802329D0 + 0x390));
     fn_1_17BF20(obj, 1, (void*)lbl_802329D0);
