@@ -16069,7 +16069,7 @@ rel/twins/t_2109d0.cpp:
 rel/twins/t_210a68.cpp:
 	.text       start:0x00210A68 end:0x00210A90
 
-auto/tu_210a90.cpp:
+rel/rel_210a90.cpp:
 	.text       start:0x00210A90 end:0x00210BDC
 
 rel/twins/t_210bdc.cpp:
