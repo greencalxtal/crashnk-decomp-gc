@@ -16,6 +16,7 @@ struct Elem {
 };
 
 struct Self {
+    char pad0[4];
     char* f4;  // 0x4
 };
 
