@@ -19475,7 +19475,7 @@ auto/tu_25a228.cpp:
 rel/rel_25a330.cpp:
 	.text       start:0x0025A330 end:0x0025A358
 
-auto/tu_25a358.cpp:
+rel/rel_25a358.cpp:
 	.text       start:0x0025A358 end:0x0025A380
 
 rel/rel_25a380.cpp:
