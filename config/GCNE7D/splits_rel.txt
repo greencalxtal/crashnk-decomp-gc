@@ -12766,7 +12766,7 @@ rel/twins/t_1ac010.cpp:
 rel/twins/t_1ac148.cpp:
 	.text       start:0x001AC148 end:0x001AC1BC
 
-auto/tu_1ac1bc.cpp:
+rel/rel_1ac1bc.cpp:
 	.text       start:0x001AC1BC end:0x001AC250
 
 rel/twins/t_1ac250.cpp:
