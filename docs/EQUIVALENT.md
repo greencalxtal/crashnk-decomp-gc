@@ -3030,6 +3030,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23f260.cpp` | `fn_1_23F554` | 124 | 99.6 | teardown: fn_1_23EDF0(arg0), fn_1_13B864, slot 0x28 on *(arg0+4), clear +4, conditional fn_80006E00; scheduling differs (W9 vendor) |
 | `rel/rel_23f260.cpp` | `fn_1_23F610` | 180 | 83.7 | refresh: +0x30 from lbl_1_bss_84C0 chain + +0x2C, byte +0x28 clear, slots 0x44/0x8 on *(arg0+4); scheduling differs (W9 vendor) |
 | `rel/rel_23f6cc.cpp` | `fn_1_23F6FC` | 352 | 93.8 | stamp check: slot 0x34 pair on *(arg0+4) vs arg1 gate, five singleton resets, 4-channel fn_1_208DC scan with slot 0x34(0xF); scheduling differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23F88C` | 376 | 57.9 | entry flush loop (flag byte at +i+0x10, word at +i*4+0x1C), padded 0x20 alloc append via fn_1_23A1C8; scheduling differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23FA04` | 132 | 77.9 | pop last entry: fn_1_236D24(word), flag-byte test/restore at +count+0x10; indexed addressing differs (W9 vendor) |
+| `rel/rel_23f88c.cpp` | `fn_1_23FA88` | 384 | 59.8 | append formatted entry: "%s" vs "%s : %s" by combined length >0xBE, padded alloc, word/flag stores; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

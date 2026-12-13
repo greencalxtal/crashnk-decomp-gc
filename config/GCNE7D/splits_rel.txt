@@ -18090,7 +18090,7 @@ rel/twins/t_23f85c.cpp:
 	.ctors      start:0x000006BC end:0x000006C0
 	.bss        start:0x00065DE8 end:0x00066068
 
-auto/tu_23f88c.cpp:
+rel/rel_23f88c.cpp:
 	.text       start:0x0023F88C end:0x0023FC08
 
 rel/twins/t_23fc08.cpp:
