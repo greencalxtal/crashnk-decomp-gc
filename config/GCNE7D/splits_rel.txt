@@ -12506,7 +12506,7 @@ auto/tu_19fbd8.cpp:
 rel/twins/t_19fe38.cpp:
 	.text       start:0x0019FE38 end:0x0019FE60
 
-auto/tu_19fe60.cpp:
+rel/rel_19fe60.cpp:
 	.text       start:0x0019FE60 end:0x0019FFAC
 
 rel/twins/t_19ffac.cpp:
