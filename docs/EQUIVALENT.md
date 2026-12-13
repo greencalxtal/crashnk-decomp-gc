@@ -3288,6 +3288,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_256a04.cpp` | `fn_1_256BC8` | 248 | 82.4 | float write: fn_1_238074 text or byte-swapped fn_1_2381C4 binary; scheduling differs (W10 vendor) |
 | `rel/rel_256a04.cpp` | `fn_1_256CC0` | 232 | 83.0 | int write: fn_1_238008 text or byte-swapped binary; scheduling differs (W10 vendor) |
 | `rel/rel_256a04.cpp` | `fn_1_256DA8` | 240 | 87.1 | string write: fn_1_252590 sanitized dup + free in text mode, raw + terminator byte binary; scheduling differs (W10 vendor) |
+| `rel/rel_257158.cpp` | `fn_1_257158` | 56 | 97.1 | entry finder at +0x38 array by first word; scheduling differs (W10 vendor) |
+| `rel/rel_257158.cpp` | `fn_1_257190` | 720 | 96.4 | destructor: stamp 354C0, fn_1_236F64 on *(+0x14) 0x40/0x18, five array sweeps, buffer frees under addic tests, vtable chain; scheduling differs (W10 vendor) |
+| `rel/rel_257158.cpp` | `fn_1_2574E0` | 96 | 94.0 | array resize to arg1 via fn_1_23A1C8 grow / fn_1_257540 shrink; scheduling differs (W10 vendor) |
+| `rel/rel_257158.cpp` | `fn_1_257540` | 228 | 83.2 | in-array word shift with chunked copy, count update at +4; loop form differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
