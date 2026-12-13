@@ -83,13 +83,11 @@ static inline int cellType(CellObj* obj, s32 row, s32 col) {
     if (inner == 0 || lbl_1_data_1E2C0 != inner->header->magic) {
         return -1;
     }
-    if ((u32)col >= inner->header->width) {
+    if (col >= (s32)inner->header->width) {
         return -1;
     }
     u32 cellWord = inner->items[col + row * inner->header->width];
-    CellBits cell = *(CellBits*)&cellWord;
-    CellBits cell2 = cell;
-    return (s8)cell2.type;
+    return (s8)(cellWord >> 24);
 }
 
 extern "C" s32 fn_1_179F34(CellObj* obj, s32 row, u32 col) {
@@ -193,7 +191,7 @@ extern "C" s32 fn_1_17A1EC(HashObj* obj, const u8* name) {
             break;
         }
         s32 next = entry->next;
-        if ((u32)(next + 0x10000) == 0xFFFFFFFFU) {
+        if ((u32)(next + 0x10000) == 0xFFFFU) {
             value = -1;
             break;
         }
@@ -213,7 +211,7 @@ extern "C" s32 fn_1_17A290(HashObj* obj, const u8* name) {
             break;
         }
         s32 next = entry->next;
-        if ((u32)(next + 0x10000) == 0xFFFFFFFFU) {
+        if ((u32)(next + 0x10000) == 0xFFFFU) {
             value = -1;
             break;
         }
