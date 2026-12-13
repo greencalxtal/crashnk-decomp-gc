@@ -3253,6 +3253,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_266220.cpp` | `fn_1_266220` | 400 | 90.4 | destructor: cursor walk fn_1_23A7E4, slot+0x8, fn_1_266E50/fn_1_266D50(owner,node) tree destroys under addic tests, vtable chain; scheduling differs (W10 vendor) |
 | `rel/rel_266414.cpp` | `fn_1_266414` | 96 | 98.3 | span max: max(0x1C, (joint+0x24+count10*6)-arg0, (joint+0x18+countC(u16)*0x10)-arg0); scheduling differs (W10 vendor) |
 | `rel/rel_266414.cpp` | `fn_1_2664A4` | 156 | 91.4 | unrolled vertex fetch: three u16 indices (lhz) into 16-byte records, four floats each; scheduling differs (W10 vendor) |
+| `rel/rel_2665bc.cpp` | `fn_1_2665BC` | 104 | 74.4 | destroy *arg0 via fn_1_266ED0(arg0,*arg0) then fn_1_266F5C store; scheduling differs (W10 vendor) |
+| `rel/rel_2665bc.cpp` | `fn_1_266624` | 104 | 96.1 | lookup via fn_1_2667C0, end-marker check arg0+4, fn_1_267A20 touch; scheduling differs (W10 vendor) |
+| `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 66.9 | tree find-or-insert returning node+0xC via fn_1_267888 with zeroed ctx; loop rotation differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

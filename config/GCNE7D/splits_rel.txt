@@ -19792,7 +19792,7 @@ rel/rel_266414.cpp:
 rel/twins/t_2665b4.cpp:
 	.text       start:0x002665B4 end:0x002665BC
 
-auto/tu_2665bc.cpp:
+rel/rel_2665bc.cpp:
 	.text       start:0x002665BC end:0x0026675C
 
 rel/equiv_26675c.cpp:
