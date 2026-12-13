@@ -19600,7 +19600,7 @@ rel/rel_25fa8c.cpp:
 rel/twins/t_25fb50.cpp:
 	.text       start:0x0025FB50 end:0x0025FB58
 
-auto/tu_25fb58.cpp:
+rel/rel_25fb58.cpp:
 	.text       start:0x0025FB58 end:0x0025FD00
 
 rel/rel_25fd00.cpp:
