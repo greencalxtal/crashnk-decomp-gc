@@ -2250,6 +2250,68 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_189250.cpp` | `fn_1_189250` | 276 | 88.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_1895f0.cpp` | `fn_1_1895F0` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_189d7c.cpp` | `fn_1_189D7C` | 1328 | 73.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
+| `rel/rel_18a538.cpp` | `fn_1_18A538` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18a960.cpp` | `fn_1_18A960` | 540 | 96.8 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18b16c.cpp` | `fn_1_18B16C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18b804.cpp` | `fn_1_18B804` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18beb0.cpp` | `fn_1_18BEB0` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18c508.cpp` | `fn_1_18C508` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18c80c.cpp` | `fn_1_18C80C` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18cb64.cpp` | `fn_1_18CB64` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18cb64.cpp` | `fn_1_18CC30` | 92 | 78.8 | pooled string-table value getter: same lazy fn_80054328 build; scheduling/register allocation differs (W6 rel-audio) |
+| `rel/rel_18cf18.cpp` | `fn_1_18CF18` | 228 | 82.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18db64.cpp` | `fn_1_18DB64` | 288 | 94.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18e344.cpp` | `fn_1_18E344` | 692 | 74.2 | named entry additions: same calls/stores; helper inlining differs in size (cf. rel_189d7c) (W6 rel-audio) |
+| `rel/rel_18f0d0.cpp` | `fn_1_18F0D0` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18f408.cpp` | `fn_1_18F408` | 288 | 94.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18f81c.cpp` | `fn_1_18F81C` | 372 | 95.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_18fc1c.cpp` | `fn_1_18FC1C` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_1903a8.cpp` | `fn_1_1903A8` | 904 | 74.1 | named entry additions: same calls/stores; helper inlining differs in size (cf. rel_189d7c) (W6 rel-audio) |
+| `rel/rel_190a3c.cpp` | `fn_1_190A3C` | 208 | 90.7 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_191680.cpp` | `fn_1_191680` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_191e0c.cpp` | `fn_1_191E0C` | 692 | 74.2 | named entry additions: same calls/stores; helper inlining differs in size (cf. rel_189d7c) (W6 rel-audio) |
+| `rel/rel_19238c.cpp` | `fn_1_19238C` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_192b18.cpp` | `fn_1_192B18` | 704 | 74.7 | named entry additions: same calls/stores; helper inlining differs in size (cf. rel_189d7c) (W6 rel-audio) |
+| `rel/rel_1930a4.cpp` | `fn_1_1930A4` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_193db0.cpp` | `fn_1_193DB0` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_194108.cpp` | `fn_1_194108` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_194894.cpp` | `fn_1_194894` | 1540 | 73.0 | named entry additions: same calls/stores; helper inlining differs in size (cf. rel_189d7c) (W6 rel-audio) |
+| `rel/rel_195124.cpp` | `fn_1_195124` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_195de8.cpp` | `fn_1_195DE8` | 152 | 44.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19610c.cpp` | `fn_1_19610C` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_1964d4.cpp` | `fn_1_1964D4` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_196cf0.cpp` | `fn_1_196CF0` | 220 | 95.6 | find/remove item by id: same calls/stores; register colouring differs (W6 rel-audio) |
+| `rel/rel_196cf0.cpp` | `fn_1_196DCC` | 372 | 98.9 | find/remove item by id: same calls/stores; register colouring differs (W6 rel-audio) |
+| `rel/rel_196fb0.cpp` | `fn_1_196FB0` | 180 | 52.0 | spline query: same arithmetic associations/calls; scheduling and register allocation differ (W6 rel-audio) |
+| `rel/rel_196fb0.cpp` | `fn_1_197064` | 532 | 58.5 | spline query: same arithmetic associations/calls; scheduling and register allocation differ (W6 rel-audio) |
+| `rel/rel_196fb0.cpp` | `fn_1_197278` | 1136 | 68.5 | spline query: same arithmetic associations/calls; scheduling and register allocation differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_197758` | 396 | 49.3 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_1978E4` | 204 | 72.8 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_1979B0` | 124 | 40.5 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_197A2C` | 120 | 24.4 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_197AA4` | 984 | 57.4 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_197E7C` | 268 | 53.1 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_197F88` | 1080 | 22.3 | spline search: same calls/associations/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W6 rel-audio) |
+| `rel/rel_197758.cpp` | `fn_1_1983C0` | 324 | n/a | walker advance: same calls/stores (audit clean); no fuzzy in report (indirect random call) (W6 rel-audio) |
+| `rel/rel_198cac.cpp` | `fn_1_198CAC` | 448 | 98.8 | instantiate: same calls/stores; retail keeps a second copy of this in r30 (mr + save/restore), GC/2.7 coalesces the alias (W6 rel-audio) |
+| `rel/rel_1990c0.cpp` | `fn_1_1990C0` | 428 | 96.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_199c30.cpp` | `fn_1_199C30` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19a46c.cpp` | `fn_1_19A46C` | 276 | 93.8 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19aa44.cpp` | `fn_1_19AA44` | 508 | 98.9 | destructor: same size/calls/stores; GC/2.7 colours self/flag into r31/r30 where retail uses r30/r31 (W6 rel-audio) |
+| `rel/rel_19aea4.cpp` | `fn_1_19AEA4` | 160 | 76.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19b238.cpp` | `fn_1_19B238` | 596 | 90.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19b8e8.cpp` | `fn_1_19B8E8` | 264 | 93.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19c0ec.cpp` | `fn_1_19C0EC` | 292 | 84.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19c58c.cpp` | `fn_1_19C58C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19c980.cpp` | `fn_1_19C980` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19cd74.cpp` | `fn_1_19CD74` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19d168.cpp` | `fn_1_19D168` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19d55c.cpp` | `fn_1_19D55C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 95.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19eb4c.cpp` | `fn_1_19EB4C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19f154.cpp` | `fn_1_19F154` | 140 | 76.7 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19f46c.cpp` | `fn_1_19F46C` | 140 | 48.7 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19fbd8.cpp` | `fn_1_19FBD8` | 596 | 99.2 | instantiate: same calls/stores; retail keeps a second copy of this in r30 (mr + save/restore), GC/2.7 coalesces the alias (W6 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
