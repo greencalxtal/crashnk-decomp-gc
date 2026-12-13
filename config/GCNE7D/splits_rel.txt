@@ -10256,7 +10256,7 @@ rel/rel_1764a8.cpp:
 rel/rel_176610.cpp:
 	.text       start:0x00176610 end:0x0017669C
 
-auto/tu_17669c.cpp:
+rel/rel_17669c.cpp:
 	.text       start:0x0017669C end:0x0017695C
 
 rel/twins/t_17695c.cpp:
