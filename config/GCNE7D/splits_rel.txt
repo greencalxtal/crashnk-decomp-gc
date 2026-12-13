@@ -12395,7 +12395,7 @@ rel/equiv_19e230.cpp:
 rel/twins/t_19e370.cpp:
 	.text       start:0x0019E370 end:0x0019E398
 
-auto/tu_19e398.cpp:
+rel/rel_19e398.cpp:
 	.text       start:0x0019E398 end:0x0019E4DC
 
 rel/twins/t_19e4dc.cpp:
