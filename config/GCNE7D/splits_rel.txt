@@ -14886,7 +14886,7 @@ auto/tu_1f0bd8.cpp:
 rel/twins/t_1f1348.cpp:
 	.text       start:0x001F1348 end:0x001F13BC
 
-auto/tu_1f13bc.cpp:
+rel/rel_1f13bc.cpp:
 	.text       start:0x001F13BC end:0x001F1890
 
 rel/twins/t_1f1890.cpp:
