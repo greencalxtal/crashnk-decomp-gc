@@ -19780,7 +19780,7 @@ rel/twins/t_2660d4.cpp:
 rel/twins/t_2661ac.cpp:
 	.text       start:0x002661AC end:0x00266220
 
-auto/tu_266220.cpp:
+rel/rel_266220.cpp:
 	.text       start:0x00266220 end:0x002663B0
 
 rel/twins/t_2663b0.cpp:
