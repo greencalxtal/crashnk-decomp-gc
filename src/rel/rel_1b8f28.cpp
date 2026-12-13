@@ -279,6 +279,9 @@ extern "C" Wrap* fn_1_1B9090(Reader* arg0) {
                 memcpy(buf, arg0->cursor, 8);
                 arg0->cursor += 8;
                 break;
+            case 7:
+            case 11:
+                break;
             }
             ListObj* list = wrap->f0;
             void** vt = *(void***)((char*)list + 8);
