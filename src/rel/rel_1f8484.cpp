@@ -38,6 +38,7 @@ struct Entry {
 struct Cache {
     void** vt;        // +0x00
     u32 rc;           // +0x04
+    u8 pad08[4];      // +0x08
     Rt* fC;           // +0x0C
 };
 
@@ -79,13 +80,16 @@ struct Self {
     void** vt;        // +0x00
     u8 pad04[0x20 - 4];
     List* f20;        // +0x20
+    u8 pad24[0x2C - 0x24];
     u32 f2C;          // +0x2C
     u32 count30;      // +0x30
     u8* arr34;        // +0x34
     List* f38;        // +0x38
     u32 f3C;          // +0x3C
     Rt* f40;          // +0x40
+    u8 pad44[4];      // +0x44
     u32 f48;          // +0x48
+    u8 pad4C[4];      // +0x4C
     u8* f50;          // +0x50
 };
 
