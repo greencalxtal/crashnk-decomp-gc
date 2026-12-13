@@ -11164,7 +11164,7 @@ rel/twins/t_18a2ac.cpp:
 rel/twins/t_18a368.cpp:
 	.text       start:0x0018A368 end:0x0018A390
 
-auto/tu_18a390.cpp:
+rel/rel_18a390.cpp:
 	.text       start:0x0018A390 end:0x0018A4E4
 
 rel/twins/t_18a4e4.cpp:
