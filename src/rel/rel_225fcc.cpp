@@ -28,7 +28,7 @@ void fn_1_2232AC();
 int fn_1_225FCC(void* self, void* ctx);
 extern void* lbl_8023F728;
 extern void* lbl_1_bss_5F0E4;
-extern void** lbl_1_bss_5F654;
+extern RefObj* lbl_1_bss_5F654;
 }
 
 extern "C" int fn_1_225FCC(void* arg0_, void* arg1_) {
@@ -47,13 +47,13 @@ extern "C" int fn_1_225FCC(void* arg0_, void* arg1_) {
 
 extern "C" void fn_1_22607C() {
     int v = fn_8004E1C0();
-    RefObj* old = *(RefObj**)lbl_1_bss_5F654;
+    RefObj* old = lbl_1_bss_5F654;
     if (old != 0) {
         old->refs--;
         if ((old->refs & 0x7FFFFF) == 0) fn_800590E4(old);
     }
     RefObj* temp = (RefObj*)fn_8013FA4C(v);
-    *lbl_1_bss_5F654 = temp;
+    lbl_1_bss_5F654 = temp;
     ((void (**)(void*, int))temp->vt)[0x50 / 4](temp, 0x1234);
     fn_8004E1C0();
     RefObj* holder = (RefObj*)fn_80100948();
