@@ -311,7 +311,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_800649C8.cpp` | `fn_800649C8` | 440 | 12.0 | resource manager setup: same factory/refcount/container calls in the same order; GC/2.7 schedules the refcount blocks and the container append differently |
 | `ig/igA_800649C8.cpp` | `fn_80064B80` | 332 | 13.4 | lazy create, string intern and log flush; same calls and fields, register allocation differs |
 | `ig/igA_800649C8.cpp` | `fn_80064CCC` | 264 | 7.8 | teardown through two vtable slots; same calls and fields, different schedule |
-| `ig/igA_800649C8.cpp` | `fn_80064DD4` | 160 | 10.0 | destructor: same releases; mwcc inlines fn_80064CCC here while retail calls it (it lived in another TU), behaviour identical |
+| `ig/igA_800649C8.cpp` | `fn_80064DD4` | 160 | 66.6 | destructor: same releases; `#pragma dont_inline` keeps the fn_80064CCC call (was inlined at 10.0), register allocation still differs |
 | `ig/igA_800649C8.cpp` | `fn_80064E74` | 648 | 11.8 | clone the meta object at +0x34 and register the instance; same calls and field stores, schedule differs |
 | `ig/igA_800649C8.cpp` | `fn_800650FC` | 756 | 8.4 | the same clone with the extra locked vtable path; same branches and calls |
 | `ig/igA_800649C8.cpp` | `fn_800653F0` | 288 | 26.4 | "%s/%s" name through vtable +0x68; same calls, different register use and buffer addressing |
@@ -464,8 +464,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80096E7C.cpp` | `fn_80096F84` | 108 | 90.4 | path basename scan: same loop, separator tests and returned pointer; GC/2.7 keeps a plain counter (`addic.; bne`) where retail uses `mtctr`/`bdnz` |
 | `ig/igA_80096E7C.cpp` | `fn_80096FF0` | 300 | 79.3 | name/field formatter: same 9 sprintf arguments, vtable 0xB4 length+1 allocation, strcpy and release; the image handle stays in a register instead of retail's stack slot, so the prologue and allocation differ |
 | `ig/igA_80096E7C.cpp` | `fn_8009711C` | 376 | 89.5 | field parser: same sscanf target slots, basename lookup, strcmp and eight field comparisons; register allocation and the comparison block layout differ |
-| `ig/igA_8008D1F0.cpp` | `fn_8008D27C` | 108 | 99.6 | container walk calling vtable 0x54 with the element and the argument; retail loads the vptr into r12, GC/2.7 into r5 |
-| `ig/igA_8008D1F0.cpp` | `fn_8008D2E8` | 108 | 99.6 | same walk through vtable 0x68; same vptr register difference |
 | `rel/rel_178af4.cpp` | `fn_1_178AF4` | 728 | 74.9 | text-table parser: same line/column counts, tokenise, classify, pack type<<24|offset into cells, refill the row to the width and rebuild through fn_1_17942C when the last used column is narrower; GC/2.7 keeps the loop counters in different registers and lays the two fill loops out differently |
 | `rel/rel_f71ac.cpp` | `fn_1_F71AC` | 1052 | 69.8 | registration callback: two 0x10-byte nodes, each filters the next object out of self+0x10's list and the next element of its +0x14 list by class, holds it with a refcount; the first payload +8 is filed in lbl_1_bss_F20, the second node goes to lbl_1_bss_1520, its +0 word patched from F20, +4 gets the file name and lbl_1_bss_2120 gets the destructor before the count advances; same calls and arguments, register allocation differs |
 | `rel/rel_89d38.cpp` | `fn_1_89D38` | 20 | 18.8 | element getter of the array at +0xC with a -0x54 byte offset; retail keeps base+index and loads at -0x54(r3), GC/2.7 folds the offset into the index register (`addi r0,r4,-84; lwzx`), same load |
@@ -473,16 +471,10 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_20e74.cpp` | `fn_1_20E74` | 60 | 99.3 | vtable slot 0x10 dispatch on the object at lbl_1_bss_7178 with the +4 word as receiver; same call and arguments, GC/2.7 uses r5 for the intermediate vtable load where retail reuses r12 |
 | `rel/rel_1a0970.cpp` | `fn_1_1A0970` | 64 | 99.4 | vtable slot 0xC call with a two-word stack block {arg, self}; same call and arguments, GC/2.7 uses r5 for the vtable chain where retail reuses r12 |
 | `rel/rel_45734.cpp` | `fn_1_45734` | 92 | 43.9 | same readiness tests (word +0x67C set, byte +0x6A0 clear, object +0x698 absent or its +0x1C/+0x20/+0x24 zero); GC/2.7 branches to shared return blocks instead of conditional returns because it does not hoist the zero result (0x80 vs 0x5C) |
-| `ig/igA_80086B3C.cpp` | `fn_80086B3C` | 84 | 99.05 | forwarder: retail loads the argument vtable base twice through r12 (virtual-call codegen), GC/2.7 loads it into r5 and moves it to r12; one word differs |
 | `ig/igA_80086E74.cpp` | `fn_80086E7C` | 80 | 99.5 | id reset: same calls; one word of register choice around the meta field id store |
 | `ig/igA_80086EDC.cpp` | `fn_80086EDC` | 72 | 85.28 | base id reset: same calls; register choice/schedule around the meta load (4 words) |
 | `ig/igA_80086EDC.cpp` | `fn_80086F24` | 140 | 95.0 | mirror-id assignment: retail hoists the registry pointer reload and keeps the counter in a register across the call; GC/2.7 rematerialises the base |
 | `ig/igA_80086FB4.cpp` | `fn_80086FB4` | 408 | 65.47 | key lookup returning a ref: retail copies the key through three igRef temporaries; the source keeps the same reference-counted lifetimes with one copy; calls and arguments identical |
-| `ig/igA_8008C504.cpp` | `fn_8008C504` | 84 | 99.05 | forwarder through vtable +0x3A0: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_8008CBE8.cpp` | `fn_8008CBE8` | 84 | 99.05 | forwarder through vtable +0x3A8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_8008DF44.cpp` | `fn_8008DF44` | 84 | 99.05 | forwarder through vtable +0x3B8: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_80092484.cpp` | `fn_80092484` | 84 | 99.05 | forwarder through vtable +0x120: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_80096854.cpp` | `fn_80096854` | 84 | 99.05 | forwarder through vtable +0x270: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
 | `ig/igA_800878E8.cpp` | `fn_800878E8` | 320 | 88.36 | four lazy global registrations: retail copies the .rodata default table into the four stack slots first and then overwrites all of them; those dead loads/stores are dropped here, the rest of the sequence is identical |
 | `ig/igA_80087A38.cpp` | `fn_80087A38` | 136 | 96.32 | binary search: three words differ in the tail (retail materialises `lo+1` only on the not-found path and returns via `bgelr`); the search loop is identical |
 | `ig/igA_80087A38.cpp` | `fn_80087AC0` | 80 | 48.5 | static initializer of the cached global: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (the registration arguments match) |
@@ -492,17 +484,14 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80088F74.cpp` | `fn_80088FD8` | 192 | 91.35 | paired vtable forwards and lazy creation: same calls and arguments; retail keeps the argument object in a callee-saved register across both calls, GC/2.7 reloads it |
 | `ig/igA_800890A8.cpp` | `fn_80089110` | 44 | 97.73 | angle to byte: same float multiply and `fctiwz`, one word differs in the stack store of the converted value |
 | `ig/igA_80089838.cpp` | `fn_80089838` | 188 | 61.91 | three-field registration: same calls, arguments and stores; every callee-saved register is rotated (retail meta/base/n/field = r29/r30/r28/r31, GC/2.7 r30/r31/r29/r28) |
-| `ig/igA_80089F14.cpp` | `fn_80089F14` | 84 | 99.05 | forwarder through vtable +0x254: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
 | `ig/igA_8008A248.cpp` | `fn_8008A2B8` | 124 | 98.87 | three vtable reads stored back; one word differs in register choice for the double return |
 | `ig/igA_8008A5CC.cpp` | `fn_8008A5CC` | 276 | 99.84 | six-field registration: one word differs in the vector default store order |
-| `ig/igA_8008A70C.cpp` | `fn_8008A70C` | 84 | 99.05 | forwarder through vtable +0x370: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
 | `ig/igA_8008AACC.cpp` | `fn_8008AAF8` | 64 | 99.38 | vtable read stored to +0x1C: one word differs in the reload of the stored pointer |
 | `ig/igA_8008AB80.cpp` | `fn_8008AB80` | 64 | 86.38 | vector copy into +0x0C then refresh call: same loads/stores/call, retail interleaves each load with its store, GC/2.7 groups them |
 | `ig/igA_8008AE10.cpp` | `fn_8008AF34` | 108 | 89.93 | vtable byte reader: same call and four stores; retail passes the four stack byte slots in reverse address order, GC/2.7 assigns different slots |
 | `ig/igA_8008BCD0.cpp` | `fn_8008BD6C` | 100 | 91.4 | type-checked teardown: same calls; register choice differs around the vtable target kept across the check |
 | `ig/igA_8008C1BC.cpp` | `fn_8008C1BC` | 72 | 98.89 | forward through global vtable: one word differs in the global reload |
 | `ig/igA_8008C1BC.cpp` | `fn_8008C204` | 120 | 82.3 | lazy global creation: same calls and arguments; retail keeps the argument in a callee-saved register and reuses the global address register, GC/2.7 rematerialises both |
-| `ig/igA_8008C7AC.cpp` | `fn_8008C848` | 84 | 99.05 | forwarder through vtable +0x398: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
 | `ig/igA_8008D940.cpp` | `fn_8008D940` | 152 | 96.47 | one-field registration with three immediate words; same calls and constants, register choice differs in the immediate materialisation |
 | `ig/igA_8008D9E8.cpp` | `fn_8008D9E8` | 80 | 48.5 | static initializer of a global ref: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_8008E1C0.cpp` | `fn_8008E238` | 160 | 91.75 | reference lookup copied into +0: same calls and refcount sequence (addRef on the stored copy, release of the temporary); register allocation differs |
@@ -514,10 +503,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_2394.cpp` | `fn_1_2394` | 904 | 73.2 | boot registration: same calls in order (mode 2, one callback pair, ten named tables through the manager allocator, four singleton builders); GC/7.2's argument setup around the repeated `fn_1_136A10`/`fn_1_6DD8` pairs is scheduled differently |
 | `rel/rel_208f0.cpp` | `fn_1_208F0` | 16 | 68.8 | array element store at +0x728: same address and value; retail scales the index into r0 then stores at displacement 0x728, GC/2.7 folds the offset into the index (`addi`) and uses `stwx` |
 | `ig/igA_8008C150.cpp` | `fn_8008C150` | 92 | 99.57 | virtual slot call then a flag probe: one word differs in the register holding the call result |
-| `ig/igA_8008D6DC.cpp` | `fn_8008D6DC` | 48 | 99.17 | forwarder through vtable +0x74 with a byte argument: one word differs in the vtable base register |
-| `ig/igA_800930EC.cpp` | `fn_800930EC` | 64 | 99.38 | forwarder through vtable +0x184: same r12-vs-r5 vtable base choice as `fn_80086B3C` |
-| `ig/igA_80093F88.cpp` | `fn_80093F88` | 64 | 99.38 | forwarder through vtable +0x1B8, byte result: same r12-vs-r5 vtable base choice |
-| `ig/igA_80094800.cpp` | `fn_80094800` | 64 | 99.38 | forwarder through vtable +0x23C: same r12-vs-r5 vtable base choice |
 | `ig/igA_80093860.cpp` | `fn_80093860` | 80 | 48.5 | static initializer of a global object: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_80090AEC.cpp` | `fn_80090AEC` | 208 | 97.67 | holder teardown: same list walk with vtable +0x64 per element, the +0x2F4 call and the reference release; GC/2.7 colours the loop index and offset registers differently |
 | `ig/igA_80090BD0.cpp` | `fn_80090BD0` | 264 | 93.94 | factory of a 0x20-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the inlined releases differently |
@@ -526,10 +511,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80091438.cpp` | `fn_800914A8` | 336 | 96.23 | factory of a 0x94-byte object: same allocation, vtable chain, default-slot read, reference release and delete; GC/2.7 schedules the inlined release differently |
 | `ig/igA_80091D14.cpp` | `fn_80091D14` | 80 | 76.82 | sub-object dispatch: same null test, +0x10 check, +0x54 vtable call and fn_800E1A14 arguments (arg, sub+0x10, byte +0x14); register allocation differs |
 | `ig/igA_80091D14.cpp` | `fn_80091D84` | 68 | 90.56 | chained virtual call: same +0x130 call on the argument with sub+0x10, same +0x74 call on self; one register choice differs |
-| `ig/igA_80091D14.cpp` | `fn_80091DF0` | 36 | 99.29 | forwarder through +0x68: one word differs in the vtable base register |
 | `ig/igA_80092F68.cpp` | `fn_80092F68` | 344 | 46.34 | six-field registration: same calls and arguments (four default vectors through fn_800AEF1C), retail unrolls the four vector setups where the source loops |
 | `ig/igA_80093B84.cpp` | `fn_80093B84` | 252 | 47.92 | matrix-field registration: same calls (identity matrix through fn_800A9634) and handler install; register allocation and the stack matrix setup differ |
-| `ig/igA_80094434.cpp` | `fn_80094434` | 32 | 99.29 | forwarder through +0x8C: one word differs in the vtable base register |
 | `ig/igA_80094434.cpp` | `fn_8009446C` | 236 | 96.19 | factory of a 0x30-byte object: same allocation, vtable chain, default-slot read, reference release and delete; GC/2.7 colours the object registers differently |
 | `ig/igA_800946D8.cpp` | `fn_800946D8` | 304 | 93.33 | seven-field registration with a shared lazy global and two byte clears; same calls, arguments and offsets, register choice differs |
 | `ig/igA_80094A60.cpp` | `fn_80094B34` | 88 | 85.07 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 0, +0x74), register allocation and temporary size differ |
@@ -938,7 +921,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A66FC.cpp` | `fn_800A6EFC` | 28 | 70.6 | read translation column; same three loads/stores, interleaving differs |
 | `ig/igA_800A66FC.cpp` | `fn_800A6F18` | 160 | 97.4 | translation column += m*(v,1); same four fmadd chains, two words scheduled differently |
 | `ig/igA_800A66FC.cpp` | `fn_800A6FB8` | 208 | 26.9 | per-row scale by w*v; retail unrolls all four rows reloading w, mwcc keeps the loop |
-| `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | n/a | identity then diagonal scale; retail calls fn_800A66FC, mwcc inlines the identity (0xA4 vs 0x50), so objdiff cannot score the pair |
+| `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | 99.4 | identity then diagonal scale; `#pragma dont_inline` keeps the fn_800A66FC call, only the x/y load order differs |
 | `ig/igA_800A253C.cpp` | `fn_800A253C` | 204 | 92.2 | table setup: same calls and lbl_80206550 offsets (+8, +0x20/+0x28/+0x30) through a `char*` base; only the two `__float_max` load/address instruction pairs swap order (W3) |
 | `rel/rel_d4cd8.cpp` | `fn_1_D4CD8`, `fn_1_D4D48` | 320 | 2.7 | stream ctor/update: same base call (a, b, 0x1C), stream creation/start and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze rounding sequence, so the schedule differs throughout |
 | `rel/rel_df2bc.cpp` | `fn_1_DF2BC`, `fn_1_DF31C` | 304 | 2.7 | stream ctor/update, same shape as `rel_d4cd8.cpp`: same forwarded base call (a, b, 0x20), stream creation and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze sequence |
@@ -1039,14 +1022,12 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A70D8.cpp` | `fn_800A7194` | 160 | 36.9 | 4x4 scale of all four rows: same products, loop instead of retail's unrolled 12/16 stores |
 | `ig/igA_800A70D8.cpp` | `fn_800A730C` | 324 | 54.5 | axis-angle rotation: same sin/cos, 1-cos products and 9 stores (identity path stores the same 9 entries); retail interleaves the products |
 | `ig/igA_800A70D8.cpp` | `fn_800A7450` | 448 | 90.5 | Euler rotation: same three sin/cos branches and the same 9 entries; branch-local temporaries scheduled differently |
-| `ig/igA_800A70D8.cpp` | `fn_800A7610` | 60 | 0.0 | builds the matrix on the stack through fn_800A7234 then fn_800A68D8(arg0, &m); mwcc inlines fn_800A7234 where retail calls it |
-| `ig/igA_800A70D8.cpp` | `fn_800A764C` | 64 | 0.0 | same as fn_800A7610 with fn_800A67F4(arg0, arg0, &m); mwcc inlines fn_800A7234 where retail calls it |
 | `ig/igA_800A70D8.cpp` | `fn_800A76F8` | 372 | 74.2 | quaternion to 3x3: same length from frsqrte + three Newton steps and the same 9 entries; a few products contracted in another order |
 | `ig/igA_800A70D8.cpp` | `fn_800A786C` | 176 | 39.6 | projection from six bounds: same 1/(max-min) scales and -2/(far-near); mwcc rewrites 2*a as a+a and schedules differently |
 | `ig/igA_800A70D8.cpp` | `fn_800A791C` | 228 | 56.0 | projection with the near-plane scale: same products, division order, -1 entry and -2*near*far term; schedule differs |
 | `ig/igA_800A70D8.cpp` | `fn_800A7A00` | 356 | 33.6 | off-axis perspective: the same tan/atan calls with arguments traced in the asm and the fn_800A791C call; mwcc orders the branch temporaries differently |
-| `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 6.5 | basis matrix from p-q and s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus translation row; the shared basis helper stays one out-of-line function instead of retail's inlined copies |
-| `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 7.0 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper not inlined |
+| `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 69.6 | basis matrix from p-q and s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus translation row; `#pragma always_inline` inlines the basis helper (was out of line at 6.5), frame and float scheduling still differ |
+| `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 71.4 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper inlined via `#pragma always_inline` (was 7.0) |
 | `ig/igA_800B0918.cpp` | `fn_800B0918` | 444 | 80.41 | ref-counted container copy: same count/resize, per-element `fn_80055FB0` and the addRef-before-release element assignment; register allocation differs (the unit's two hash lookups are 100.0) |
 | `ig/igA_800B33D4.cpp` | `fn_800B33D4` | 296 | 83.55 | id-pool allocate: same entries growth, 4-id free-list refill and `fn_800DF1D8` pop; register allocation differs |
 | `ig/igA_800B33D4.cpp` | `fn_800B34FC` | 444 | 89.18 | id-pool free: same membership scan, per-element vtable 0xE4 call with the ref releases, entry release and free-list push; register allocation differs |
@@ -1100,7 +1081,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/equiv_14648c.cpp` and 4 more units | `fn_1_14648C`, `fn_1_1469B0`, `fn_1_146DF8`, `fn_1_148768`, `fn_1_14BE48` | 332 each | 63.9 | no dispatch: two 0x10-byte nodes and one 0x18-byte node through allocator vtable +0x1C, the big node pointing at both small ones and installed at self->8->0x10; the second node has one fewer vtable store; register allocation differs |
 | `rel/equiv_155088.cpp` and 2 more units | `fn_1_155088`, `fn_1_15A0BC`, `fn_1_162140` | 308 each | 61.0 | two-node dispatch: mode 4 allocates one node with +0xC = 1, mode 5 first writes 5 to +0x4C then the same node with another leaf vtable, every other mode returns 0xD; one vtable store sequence differs in colour |
 | `rel/equiv_1a0660.cpp` and 2 more units | `fn_1_1A0660`, `fn_1_1B0D50`, `fn_1_1C8420` | 308 each | 19.7 | append-if-absent on a 0x14-byte element array: null and full checks (signed capacity compare), vtable slot 2 called with (self, item, element) per entry, early reject on a nonzero result, else 0x14-byte copy at the end and count++; mwcc does not reproduce retail's guard-stack stores |
-| `ig/igA_800A82D4.cpp` | `fn_800A82D4` | 232 | 0.0 | matrix inverse driver: same fn_800A83BC adjugate call, determinant epsilon test on `__float_min`, `1/det` scale of the adjugate into the output and the two status words; mwcc inlines the determinant into the driver where retail calls it out of line (no `noinline` pragma available) |
+| `ig/igA_800A82D4.cpp` | `fn_800A82D4` | 232 | 59.8 | matrix inverse driver: same fn_800A83BC adjugate call, determinant epsilon test on `__float_min`, `1/det` scale of the adjugate into the output and the two status words; `#pragma dont_inline` keeps the determinant call (was inlined, 0.0), the fabs spelling and the 4x4 loop nest still differ |
 | `ig/igA_800A82D4.cpp` | `fn_800A83BC` | 844 | 58.36 | adjugate: the same 16 cofactor expressions over the input's 16 floats; retail spills float products through `stfd`/`lfd` pairs and mwcc schedules the products in a different order |
 | `ig/igA_800A82D4.cpp` | `fn_800A8708` | 252 | 86.06 | 4x4 determinant: same fully expanded cofactor expression; two products are scheduled apart |
 | `ig/igA_800A82D4.cpp` | `fn_800A8804` | 1300 | 26.96 | Gram-Schmidt with homogeneous divide, three rsqrt Newton chains, cross product and determinant sign fix; same calls/arguments and the same six output stores, scalar sqrt instead of the inlined paired-single rsqrt sequence |

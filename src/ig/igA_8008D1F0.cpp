@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 #define VT(obj) (*(void***)(obj))
 
@@ -54,7 +55,7 @@ extern "C" void fn_8008D27C(Owner* self, void* arg) {
     Node** end = p + list->count;
     while (p < end) {
         Node* node = *p;
-        ((FnCall)VT(node)[0x54 / 4])(node, arg);
+        ((igObjectVt*)node)->v0x054(arg);
         p++;
     }
 }
@@ -65,7 +66,7 @@ extern "C" void fn_8008D2E8(Owner* self, void* arg) {
     Node** end = p + list->count;
     while (p < end) {
         Node* node = *p;
-        ((FnCall)VT(node)[0x68 / 4])(node, arg);
+        ((igObjectVt*)node)->v0x068(arg);
         p++;
     }
 }
