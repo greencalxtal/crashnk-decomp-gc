@@ -2978,6 +2978,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23a5ec.cpp` | `fn_1_23A7E4` | 84 | 55.0 | masked-link cursor advance (next-chain / &~1 fixpoint); scheduling differs (W9 vendor) |
 | `rel/rel_23a5ec.cpp` | `fn_1_23A838` | 976 | 99.1 | recursive tree teardown (retail-unrolled 3 levels): fn_1_23AC30(prev, node, 1) r5 restored; one-word schedule diffs (W9 vendor) |
 | `rel/rel_23c364.cpp` | `fn_1_23C364` | 192 | 74.1 | vector erase-range over 16-byte elements: forward copy, empty spin loop kept, count adjust; scheduling differs (W9 vendor) |
+| `rel/rel_23c948.cpp` | `fn_1_23C948` | 336 | 97.6 | pool object create/release: fn_800525D4(obj) passthrough, fn_800590E4(p) releases restored; one-word schedule diff (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

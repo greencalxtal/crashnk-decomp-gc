@@ -17922,7 +17922,7 @@ rel/twins/t_23c8d8.cpp:
 rel/twins/t_23c908.cpp:
 	.text       start:0x0023C908 end:0x0023C948
 
-auto/tu_23c948.cpp:
+rel/rel_23c948.cpp:
 	.text       start:0x0023C948 end:0x0023CA98
 
 rel/twins/t_23ca98.cpp:
