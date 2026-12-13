@@ -19741,7 +19741,7 @@ rel/twins/t_264300.cpp:
 	.ctors      start:0x00000808 end:0x0000080C
 	.bss        start:0x00066B20 end:0x00066B2C align:4
 
-auto/tu_264330.cpp:
+rel/rel_264330.cpp:
 	.text       start:0x00264330 end:0x002643C8
 
 rel/rel_2643c8.cpp:

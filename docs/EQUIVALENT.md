@@ -3223,6 +3223,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2591c8.cpp` | `fn_1_2591C8` | 180 | 99.7 | destructor vtable chain 3565C/35668/34068/3CF0 with slot+0x8 call on *(arg0+8), fn_1_236F64(arg0,*(arg0+4),0xB) for arg1>0; scheduling differs in three words (W10 vendor) |
 | `rel/rel_2636b8.cpp` | `fn_1_2636B8` | 96 | 97.5 | 12-byte element array adjust: arg1>count fn_1_263EA8(arg0,arr+count*12,arg1-count,&tmp,arr), arg1<count fn_1_263CE8(arg0,arr+arg1*12,arr+count*12,arr); scheduling differs (W10 vendor) |
 | `rel/rel_258b84.cpp` | `fn_1_258B84` | 272 | 88.2 | lazy singleton: 0xC holder stamped 3CF0/34068/35668/3565C, 0x2B0 object via fn_1_28F4A8 at holder+8, fn_1_290C98 prime, fn_1_2372CC register; scheduling differs (W10 vendor) |
+| `rel/rel_264330.cpp` | `fn_1_264330` | 152 | 94.2 | lazy singleton: 0x70 object via fn_1_265FBC, publish to lbl_1_bss_66B44, fn_1_2372CC register; scheduling differs (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
