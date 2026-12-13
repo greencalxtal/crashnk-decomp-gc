@@ -15,7 +15,7 @@ typedef signed short s16;
 
 extern void* lbl_1_bss_28B0;
 extern void* lbl_1_bss_48BE0;
-extern void** lbl_1_bss_663EC;
+extern void* lbl_1_bss_663EC;
 extern s32 lbl_1_bss_7178;
 extern void* lbl_1_bss_730;
 extern void* lbl_1_bss_84C0;
@@ -59,17 +59,17 @@ extern "C" u8 fn_1_23F260(void* arg0_, s32 arg1) {
         fn_1_13A2DC(sp8, 0x40, lbl_1_data_347E0 + 0xC8, arg0_);
     }
     void* pool = fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 1);
-    if (*lbl_1_bss_663EC == 0) {
+    if (lbl_1_bss_663EC == 0) {
         void* alloc = ((void* (**)(void*, int))*(void**)pool)[0x1C / 4](
             pool, 0x34);
         void* made = alloc;
         if (alloc != 0) {
             made = fn_1_23F484(alloc, pool);
         }
-        *lbl_1_bss_663EC = made;
+        lbl_1_bss_663EC = made;
     }
-    fn_1_23F5D0(*lbl_1_bss_663EC, sp8);
-    fn_1_23F6C4(*lbl_1_bss_663EC, arg1);
+    fn_1_23F5D0(lbl_1_bss_663EC, sp8);
+    fn_1_23F6C4(lbl_1_bss_663EC, arg1);
     void* obj28 = lbl_1_bss_28B0;
     void* saved60 = *(void**)((char*)obj28 + 0x60);
     void* mgr = fn_800E02FC(obj28);
@@ -81,16 +81,16 @@ extern "C" u8 fn_1_23F260(void* arg0_, s32 arg1) {
     fn_1_94B0(obj28);
     fn_1_20910(lbl_1_bss_7178, 1);
     fn_1_20A80(lbl_1_bss_7178);
-    fn_1_23F610(*lbl_1_bss_663EC);
+    fn_1_23F610(lbl_1_bss_663EC);
     *(void**)((char*)obj28 + 0x64) = saved60;
     fn_1_9550(*(void**)((char*)obj28 + 0x6C), (char*)obj28 + 0x5C);
-    u8 result = *(u8*)((char*)*lbl_1_bss_663EC + 0x28);
-    if (*lbl_1_bss_663EC != 0) {
-        void* first = *(void**)*lbl_1_bss_663EC;
-        fn_1_23F554(*lbl_1_bss_663EC, -1);
+    u8 result = *(u8*)((char*)lbl_1_bss_663EC + 0x28);
+    if (lbl_1_bss_663EC != 0) {
+        void* first = *(void**)lbl_1_bss_663EC;
+        fn_1_23F554(lbl_1_bss_663EC, -1);
         ((void (**)(void*, void*))*(void**)first)[0x2C / 4](
-            first, *lbl_1_bss_663EC);
-        *lbl_1_bss_663EC = 0;
+            first, lbl_1_bss_663EC);
+        lbl_1_bss_663EC = 0;
     }
     return result;
 }
@@ -109,7 +109,7 @@ extern "C" void* fn_1_23F484(void* arg0_, void* arg1_) {
     }
     *(void**)(arg0 + 4) = made;
     void* inner = *(void**)(arg0 + 4);
-    ((void (**)(void*, int, int))*(void**)inner)[0x44 / 4](inner, 0, 6);
+    ((void (**)(void*, int, int))*(void**)((char*)inner + 4))[0x44 / 4](inner, 0, 6);
     *(void**)((char*)inner + 0x18AC) = 0;
     *(void**)((char*)inner + 0x18B0) = (void*)fn_1_23F6CC;
     *(void**)(arg0 + 0x2C) = 0;
@@ -123,7 +123,7 @@ extern "C" void* fn_1_23F554(void* arg0_, s16 arg1) {
         fn_1_23EDF0(arg0_);
         fn_1_13B864(lbl_1_bss_48BE0);
         void* inner = *(void**)(arg0 + 4);
-        ((void (**)(void*))*(void**)inner)[0x28 / 4](inner);
+        ((void (**)(void*))*(void**)((char*)inner + 4))[0x28 / 4](inner);
         *(void**)(arg0 + 4) = 0;
         if (arg1 > 0) {
             fn_80006E00(arg0_);
@@ -151,9 +151,9 @@ extern "C" void fn_1_23F610(void* arg0_) {
     }
     *(u8*)(arg0 + 0x28) = 0;
     void* inner = *(void**)(arg0 + 4);
-    ((void (**)(void*, void*, int))*(void**)inner)[0x44 / 4](
+    ((void (**)(void*, void*, int))*(void**)((char*)inner + 4))[0x44 / 4](
         inner, *(void**)((char*)lbl_1_bss_730 + 0xA70), 6);
-    u8 opened = ((u8 (**)(void*, void*))*(void**)inner)[0x8 / 4](
+    u8 opened = ((u8 (**)(void*, void*))*(void**)((char*)inner + 4))[0x8 / 4](
         inner, arg0 + 8);
     if (opened == 0) {
         *(u8*)(arg0 + 0x28) = 1;
