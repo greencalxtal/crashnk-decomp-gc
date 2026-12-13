@@ -18698,7 +18698,7 @@ rel/equiv_249468.cpp:
 	.text       start:0x00249468 end:0x002494E8
 	.ctors      start:0x0000072C end:0x00000730
 
-auto/tu_2494e8.cpp:
+rel/rel_2494e8.cpp:
 	.text       start:0x002494E8 end:0x00249570
 
 rel/twins/t_249570.cpp:
