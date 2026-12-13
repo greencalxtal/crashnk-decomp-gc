@@ -15752,7 +15752,7 @@ rel/twins/t_20abb4.cpp:
 rel/twins/t_20ac00.cpp:
 	.text       start:0x0020AC00 end:0x0020AC40
 
-auto/tu_20ac40.cpp:
+rel/rel_20ac40.cpp:
 	.text       start:0x0020AC40 end:0x0020ADF8
 
 rel/twins/t_20adf8.cpp:
