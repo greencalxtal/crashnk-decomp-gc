@@ -13506,7 +13506,7 @@ rel/equiv_1c8420.cpp:
 rel/twins/t_1c8554.cpp:
 	.text       start:0x001C8554 end:0x001C858C
 
-auto/tu_1c858c.cpp:
+rel/rel_1c858c.cpp:
 	.text       start:0x001C858C end:0x001C87D8
 
 rel/equiv_1c87d8.cpp:
