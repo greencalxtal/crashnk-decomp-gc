@@ -12620,7 +12620,7 @@ rel/rel_1a1810.cpp:
 rel/twins/t_1a1bf0.cpp:
 	.text       start:0x001A1BF0 end:0x001A1C64
 
-auto/tu_1a1c64.cpp:
+rel/rel_1a1c64.cpp:
 	.text       start:0x001A1C64 end:0x001A1D1C
 
 rel/twins/t_1a1d1c.cpp:
