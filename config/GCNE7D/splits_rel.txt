@@ -19162,7 +19162,7 @@ rel/rel_25277c.cpp:
 rel/twins/t_2528a4.cpp:
 	.text       start:0x002528A4 end:0x002528AC
 
-auto/tu_2528ac.cpp:
+rel/rel_2528ac.cpp:
 	.text       start:0x002528AC end:0x00252A18
 
 rel/twins/t_252a18.cpp:

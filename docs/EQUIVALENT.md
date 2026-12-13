@@ -3215,6 +3215,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_252568.cpp` | `fn_1_252604` | 152 | 77.8 | rolling-hash != compare (fn_1_2526B8 shape); GC/2.7 CSEs the per-iteration byte load retail reloads (W10 vendor) |
 | `rel/rel_252568.cpp` | `fn_1_25269C` | 28 | 81.4 | +4 words unequal; GC/2.7 emits addic/subfe/clrlwi for != where retail emits subf/or/srwi (W10 vendor) |
 | `rel/rel_25277c.cpp` | `fn_1_2527CC` | 216 | 84.0 | string dup + rolling hash store: GC/2.7 CSEs the per-iteration byte load retail reloads, one instruction shorter (W10 vendor) |
+| `rel/rel_2528ac.cpp` | `fn_1_252910` | 32 | 92.5 | triple init: 0 at +0, arg1 at +4, (arg2==1) byte at +8; GC/2.7 schedules the cntlzw idiom differently (W10 vendor) |
+| `rel/rel_2528ac.cpp` | `fn_1_252930` | 232 | 71.0 | string dup + rolling hash + flag byte triple init; GC/2.7 CSEs the loop byte load and schedules the flag test differently (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
