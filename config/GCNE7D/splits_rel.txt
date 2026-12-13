@@ -17934,7 +17934,7 @@ rel/rel_23cac0.cpp:
 rel/twins/t_23cc14.cpp:
 	.text       start:0x0023CC14 end:0x0023CC68
 
-auto/tu_23cc68.cpp:
+rel/rel_23cc68.cpp:
 	.text       start:0x0023CC68 end:0x0023CE84
 
 rel/twins/t_23ce84.cpp:
