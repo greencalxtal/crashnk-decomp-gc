@@ -15922,7 +15922,7 @@ rel/equiv_20e1d0.cpp:
 rel/equiv_20e288.cpp:
 	.text       start:0x0020E288 end:0x0020E340
 
-auto/tu_20e340.cpp:
+rel/rel_20e340.cpp:
 	.text       start:0x0020E340 end:0x0020E3B4
 
 rel/twins/t_20e3b4.cpp:
