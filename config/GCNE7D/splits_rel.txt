@@ -18567,7 +18567,7 @@ rel/twins/t_246e70.cpp:
 rel/rel_246e80.cpp:
 	.text       start:0x00246E80 end:0x00246E88
 
-auto/tu_246e88.cpp:
+rel/rel_246e88.cpp:
 	.text       start:0x00246E88 end:0x002470F4
 
 rel/twins/t_2470f4.cpp:
