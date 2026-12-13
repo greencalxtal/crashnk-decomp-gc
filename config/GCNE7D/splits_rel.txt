@@ -13715,7 +13715,7 @@ rel/rel_1d32b4.cpp:
 rel/rel_1d366c.cpp:
 	.text       start:0x001D366C end:0x001D36D8
 
-auto/tu_1d36d8.cpp:
+rel/rel_1d36d8.cpp:
 	.text       start:0x001D36D8 end:0x001D3FEC
 
 rel/twins/t_1d3fec.cpp:
