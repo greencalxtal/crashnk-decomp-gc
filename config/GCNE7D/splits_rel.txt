@@ -17135,7 +17135,7 @@ rel/twins/t_22aa7c.cpp:
 	.ctors      start:0x00000688 end:0x0000068C
 	.bss        start:0x0005FCD8 end:0x000604C8
 
-auto/tu_22aaac.cpp:
+rel/rel_22aaac.cpp:
 	.text       start:0x0022AAAC end:0x0022AD24
 
 rel/twins/t_22ad24.cpp:
