@@ -17055,7 +17055,7 @@ rel/equiv_22879c.cpp:
 rel/twins/t_228854.cpp:
 	.text       start:0x00228854 end:0x00228858
 
-auto/tu_228858.cpp:
+rel/rel_228858.cpp:
 	.text       start:0x00228858 end:0x00228AD0
 
 rel/twins/t_228ad0.cpp:
