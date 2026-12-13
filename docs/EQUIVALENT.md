@@ -3086,6 +3086,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_247ffc.cpp` | `fn_1_247FFC` | 188 | 92.5 | GeometricPrimitive factory: name test, 0x160 alloc, fn_1_24C8CC(alloc,arg2) init, vtable 34DCC stamp, fn_1_2419F0 register, zero +0x150/+0x154, counter++; scheduling differs (W9 vendor) |
 | `rel/rel_24855c.cpp` | `fn_1_24855C` | 1140 | 87.6 | Hinge serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, WORLD_HINGE_POS matrix transform, WORLD_HINGE_DIR, IS_LIMITED+limits; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24855c.cpp` | `fn_1_2489D0` | 1032 | 81.2 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_25B7A4 alloc, fn_1_25B8AC setup, limited field stores, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_248fec.cpp` | `fn_1_248FEC` | 488 | 86.8 | inline geometry serialize: BEGIN_GEOMETRY pair, vertex vec4 loop (fn_1_256920 w/ vertex ptr), index u16 triple loop, END_GEOMETRY; scheduling differs (W9 vendor) |
+| `rel/rel_248fec.cpp` | `fn_1_2491D4` | 504 | 87.8 | parse: vertex array (fn_800071D4 ctor with fn_1_2493F0), fn_1_255C2C reads, index triples reversed via fn_1_255C78, fn_1_2ED7D4/fn_1_2ED510 upload, fn_80006EF0 register; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

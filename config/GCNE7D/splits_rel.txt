@@ -18682,7 +18682,7 @@ rel/equiv_248ecc.cpp:
 rel/twins/t_248f78.cpp:
 	.text       start:0x00248F78 end:0x00248FEC
 
-auto/tu_248fec.cpp:
+rel/rel_248fec.cpp:
 	.text       start:0x00248FEC end:0x002493CC
 
 rel/twins/t_2493cc.cpp:
