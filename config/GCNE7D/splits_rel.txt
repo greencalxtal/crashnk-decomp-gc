@@ -15301,7 +15301,7 @@ rel/rel_1fc704.cpp:
 rel/twins/t_1fc850.cpp:
 	.text       start:0x001FC850 end:0x001FC8A4
 
-auto/tu_1fc8a4.cpp:
+rel/rel_1fc8a4.cpp:
 	.text       start:0x001FC8A4 end:0x001FCA54
 
 rel/twins/t_1fca54.cpp:
