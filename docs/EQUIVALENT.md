@@ -3084,6 +3084,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_247dac.cpp` | `fn_1_247E40` | 128 | 72.9 | reverse-free +8 pointers of 12-byte elements, zero count; addressing differs (W9 vendor) |
 | `rel/rel_247dac.cpp` | `fn_1_247EC0` | 180 | 85.7 | reverse-destroy 12-byte elements via fn_1_247F78/fn_1_247F74 + free +8, zero count, free buffer; scheduling differs (W9 vendor) |
 | `rel/rel_247ffc.cpp` | `fn_1_247FFC` | 188 | 92.5 | GeometricPrimitive factory: name test, 0x160 alloc, fn_1_24C8CC(alloc,arg2) init, vtable 34DCC stamp, fn_1_2419F0 register, zero +0x150/+0x154, counter++; scheduling differs (W9 vendor) |
+| `rel/rel_24855c.cpp` | `fn_1_24855C` | 1140 | 87.6 | Hinge serialize: BEGIN_CONSTRAINT pair, TWO_BODIED, RIGID_BODY_A/B, WORLD_HINGE_POS matrix transform, WORLD_HINGE_DIR, IS_LIMITED+limits; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24855c.cpp` | `fn_1_2489D0` | 1032 | 81.2 | parse: TWO_BODIED gate >=0x532, fn_1_2531E4 bodies, fn_1_25B7A4 alloc, fn_1_25B8AC setup, limited field stores, fn_1_258F78; aligned-frame prologue differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
