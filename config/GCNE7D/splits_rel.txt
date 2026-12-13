@@ -11677,7 +11677,7 @@ rel/twins/t_191cfc.cpp:
 rel/twins/t_191d50.cpp:
 	.text       start:0x00191D50 end:0x00191E0C
 
-auto/tu_191e0c.cpp:
+rel/rel_191e0c.cpp:
 	.text       start:0x00191E0C end:0x001920C0
 
 rel/twins/t_1920c0.cpp:
