@@ -17450,7 +17450,7 @@ rel/rel_22fdbc.cpp:
 rel/twins/t_22ff10.cpp:
 	.text       start:0x0022FF10 end:0x0022FF20
 
-auto/tu_22ff20.cpp:
+rel/rel_22ff20.cpp:
 	.text       start:0x0022FF20 end:0x0022FF74
 
 rel/twins/t_22ff74.cpp:
