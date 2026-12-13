@@ -2941,6 +2941,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_237618.cpp` | `fn_1_2379C0` | 524 | 64.3 | bounded token reader (two paths by first-read success), terminator table lbl_1_data_340C8, strncpy 0x64 tail; scheduling differs (W9 vendor) |
 | `rel/rel_237618.cpp` | `fn_1_237BCC` | 100 | 98.8 | short reader via fn_1_237618 + fn_8007DEFC; scheduling differs (W9 vendor) |
 | `rel/rel_237618.cpp` | `fn_1_237C30` | 100 | 92.6 | int reader twin; scheduling differs (W9 vendor) |
+| `rel/rel_237cdc.cpp` | `fn_1_237CDC` | 204 | 53.8 | terminator-delimited reader (CR consumes one extra byte), NUL-terminated; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
