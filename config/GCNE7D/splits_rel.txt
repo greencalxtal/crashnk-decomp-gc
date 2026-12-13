@@ -16778,7 +16778,7 @@ rel/twins/t_220b14.cpp:
 rel/twins/t_220b34.cpp:
 	.text       start:0x00220B34 end:0x00220B3C
 
-auto/tu_220b3c.cpp:
+rel/rel_220b3c.cpp:
 	.text       start:0x00220B3C end:0x00220BAC
 	.ctors      start:0x00000678 end:0x0000067C
 
