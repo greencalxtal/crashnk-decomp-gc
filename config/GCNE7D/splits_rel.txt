@@ -17707,7 +17707,7 @@ rel/rel_237cdc.cpp:
 rel/twins/t_237da8.cpp:
 	.text       start:0x00237DA8 end:0x00237DCC
 
-auto/tu_237dcc.cpp:
+rel/rel_237dcc.cpp:
 	.text       start:0x00237DCC end:0x002381A0
 
 rel/twins/t_2381a0.cpp:

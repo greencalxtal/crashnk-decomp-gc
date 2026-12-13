@@ -2942,6 +2942,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_237618.cpp` | `fn_1_237BCC` | 100 | 98.8 | short reader via fn_1_237618 + fn_8007DEFC; scheduling differs (W9 vendor) |
 | `rel/rel_237618.cpp` | `fn_1_237C30` | 100 | 92.6 | int reader twin; scheduling differs (W9 vendor) |
 | `rel/rel_237cdc.cpp` | `fn_1_237CDC` | 204 | 53.8 | terminator-delimited reader (CR consumes one extra byte), NUL-terminated; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237DCC` | 120 | 98.0 | stream ctor: fn_1_2382F4(arg1,1), fn_1_236CD0(0x200,3,&lbl340D0), byte store +0xC; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237E44` | 36 | 98.9 | byte-stream init (byte store +0xC); scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237E68` | 160 | 84.8 | teardown with byte-flag slot8 release; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237F48` | 84 | 52.0 | string write via fn_1_2395CC length; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_237F9C` | 108 | 86.1 | %u format (lbl_1_data_340E4) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_238008` | 108 | 83.6 | %i format (lbl_1_data_340E0) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_238074` | 104 | 85.5 | %f format (lbl_1_data_340E8, crset) write; scheduling differs (W9 vendor) |
+| `rel/rel_237dcc.cpp` | `fn_1_2380DC` | 196 | 93.7 | variadic forwarder: va_list built by compiler preamble, fn_1_2392B4(buf,0xFF,fmt,&ap); scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
