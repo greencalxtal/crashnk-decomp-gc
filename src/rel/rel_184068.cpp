@@ -179,7 +179,6 @@ struct Pool498B0 {
 extern Pool498B0 lbl_1_bss_498B0;
 extern float lbl_1_data_1FFB4;
 extern float lbl_1_data_1FFB8;
-extern float __frsqrte(float v);
 typedef void (*Slot1CFn)(void* self, void* a);
 
 struct Table34 {
