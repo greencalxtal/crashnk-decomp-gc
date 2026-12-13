@@ -2858,6 +2858,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bfecc.cpp` | `fn_1_1C30BC` | 744 | 78.6 | limit clamp, id remap (34/38/40/44), slot78+B264 apply, 50FCC/51084 replay; scheduling differs (W8 rel-gui) |
 | `rel/rel_1bfecc.cpp` | `fn_1_1C33A4` | 436 | 79.2 | single-index remap + slot78/B264 apply; scheduling differs (W8 rel-gui) |
 | `rel/rel_1bfecc.cpp` | `fn_1_1C3558` | 124 | 85.6 | 14AFAC + assign +24 into *(+8)+C; scheduling differs (W8 rel-gui) |
+| `rel/rel_1c3dd8.cpp` | `fn_1_1C3DD8` | 156 | 92.8 | zero value in +0x90 table + trim trailing zeros + fn_8001B02C(self); same 39 instructions and size, GC/2.7 register colouring differs (i/offset in r5/r8 vs retail r8/r5, second loop r6/r4/r5 vs r7/r5/r6) (W9 rel-audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
