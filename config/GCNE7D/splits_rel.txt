@@ -14301,7 +14301,7 @@ auto/tu_1e3618.cpp:
 rel/twins/t_1e36b4.cpp:
 	.text       start:0x001E36B4 end:0x001E36DC
 
-auto/tu_1e36dc.cpp:
+rel/rel_1e36dc.cpp:
 	.text       start:0x001E36DC end:0x001E3828
 
 rel/twins/t_1e3828.cpp:
