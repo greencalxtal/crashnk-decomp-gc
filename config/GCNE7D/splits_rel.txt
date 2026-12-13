@@ -10572,7 +10572,7 @@ rel/twins/t_17c688.cpp:
 rel/twins/t_17c720.cpp:
 	.text       start:0x0017C720 end:0x0017C748
 
-auto/tu_17c748.cpp:
+rel/rel_17c748.cpp:
 	.text       start:0x0017C748 end:0x0017C894
 
 rel/twins/t_17c894.cpp:
