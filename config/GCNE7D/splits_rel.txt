@@ -14681,7 +14681,7 @@ rel/rel_1ecd18.cpp:
 rel/twins/t_1ece6c.cpp:
 	.text       start:0x001ECE6C end:0x001ECED0
 
-auto/tu_1eced0.cpp:
+rel/rel_1eced0.cpp:
 	.text       start:0x001ECED0 end:0x001ED1D0
 
 rel/twins/t_1ed1d0.cpp:
