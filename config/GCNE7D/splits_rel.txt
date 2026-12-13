@@ -19762,7 +19762,7 @@ auto/tu_264928.cpp:
 rel/twins/t_26503c.cpp:
 	.text       start:0x0026503C end:0x002650A0
 
-auto/tu_2650a0.cpp:
+rel/rel_2650a0.cpp:
 	.text       start:0x002650A0 end:0x00265240
 
 rel/twins/t_265240.cpp:
