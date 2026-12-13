@@ -15518,7 +15518,7 @@ rel/rel_20359c.cpp:
 rel/twins/t_20387c.cpp:
 	.text       start:0x0020387C end:0x002038BC
 
-auto/tu_2038bc.cpp:
+rel/rel_2038bc.cpp:
 	.text       start:0x002038BC end:0x00204EDC
 
 rel/rel_204edc.cpp:
