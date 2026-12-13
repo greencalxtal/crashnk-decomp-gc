@@ -16958,7 +16958,7 @@ rel/rel_225f68.cpp:
 	.text       start:0x00225F68 end:0x00225FCC
 	.ctors      start:0x00000680 end:0x00000684
 
-auto/tu_225fcc.cpp:
+rel/rel_225fcc.cpp:
 	.text       start:0x00225FCC end:0x00226194
 
 rel/equiv_226194.cpp:
