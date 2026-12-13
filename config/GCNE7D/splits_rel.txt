@@ -15500,7 +15500,7 @@ rel/rel_203024.cpp:
 rel/twins/t_203170.cpp:
 	.text       start:0x00203170 end:0x00203204
 
-auto/tu_203204.cpp:
+rel/rel_203204.cpp:
 	.text       start:0x00203204 end:0x002033C4
 
 rel/twins/t_2033c4.cpp:
