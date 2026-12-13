@@ -10623,7 +10623,7 @@ rel/rel_17d5e4.cpp:
 rel/twins/t_17d730.cpp:
 	.text       start:0x0017D730 end:0x0017D794
 
-auto/tu_17d794.cpp:
+rel/rel_17d794.cpp:
 	.text       start:0x0017D794 end:0x0017D848
 
 rel/twins/t_17d848.cpp:
