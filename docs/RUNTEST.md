@@ -161,6 +161,13 @@ fn_1_1B045C and friends never entered), suggesting the returned
 byte still differs in some underflow/leftover case.  Kept on
 retail until the remaining divergence is found.
 
+## Open anomaly: rel_21569c
+The ARQ wait in fn_1_215A44 spins forever in the single-unit
+test (the fn_1_2159F4 callback fires once, then a later request
+never completes).  Call registers, header copy offsets and loop
+bounds all match retail; remaining audit diffs are unrolling
+artifacts.  Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
