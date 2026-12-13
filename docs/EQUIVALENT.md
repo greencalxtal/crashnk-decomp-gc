@@ -2897,6 +2897,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2332e0.cpp` | `fn_1_2346B0` | 108 | 49.9 | point update + fn_1_2334E8(arg0); retail f7 float taken as parameter; scheduling differs (W9 vendor) |
 | `rel/rel_234808.cpp` | `fn_1_234808` | 192 | 59.6 | teardown chain (33EE0/33EC4/33E84): fn_1_2A6B1C(arg0,1) passthrough restored; scheduling differs (W9 vendor) |
 | `rel/rel_234938.cpp` | `fn_1_234938` | 176 | 63.1 | teardown chain (33EC4/33E84): fn_1_2A6B1C(arg0,1) passthrough restored, fn_1_236F64 0xD; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234A24` | 232 | 61.8 | teardown chain with byte-flagged fn_1_234B5C(arg0) call restored; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234B0C` | 80 | 94.9 | registry mark: fn_1_2886FC(obj14, arg0, 0), byte store +0x1C; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234B5C` | 76 | 94.6 | registry unmark mirror; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234BA8` | 184 | 80.3 | callback registration (kinds 2 and 5 from rodata words); scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234C60` | 288 | 86.9 | kind-5 callback: fn_1_235478(holder, key) and slot 0x24 with local struct; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_234D80` | 664 | 49.7 | kind-2 callback: fn_1_235478 holder/key pairs restored from registers, slot 0x28/0x2C calls, negated locals; scheduling differs (W9 vendor) |
+| `rel/rel_234a24.cpp` | `fn_1_235018` | 116 | 33.0 | slot 0x20 forward: arg2 in r5 (dummy r4), double bit-trick via stack temp, struct by value; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
