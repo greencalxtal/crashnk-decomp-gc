@@ -12832,7 +12832,7 @@ rel/rel_1ad9e0.cpp:
 rel/twins/t_1ad9f8.cpp:
 	.text       start:0x001AD9F8 end:0x001ADA00
 
-auto/tu_1ada00.cpp:
+rel/rel_1ada00.cpp:
 	.text       start:0x001ADA00 end:0x001ADB18
 
 rel/twins/t_1adb18.cpp:
