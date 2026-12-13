@@ -11302,7 +11302,7 @@ rel/rel_18c368.cpp:
 rel/twins/t_18c4b4.cpp:
 	.text       start:0x0018C4B4 end:0x0018C508
 
-auto/tu_18c508.cpp:
+rel/rel_18c508.cpp:
 	.text       start:0x0018C508 end:0x0018C580
 
 rel/twins/t_18c580.cpp:
