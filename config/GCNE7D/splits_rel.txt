@@ -13663,7 +13663,7 @@ rel/rel_1ce3e8.cpp:
 rel/twins/t_1ce440.cpp:
 	.text       start:0x001CE440 end:0x001CE494
 
-auto/tu_1ce494.cpp:
+rel/rel_1ce494.cpp:
 	.text       start:0x001CE494 end:0x001CE52C
 
 rel/twins/t_1ce52c.cpp:
