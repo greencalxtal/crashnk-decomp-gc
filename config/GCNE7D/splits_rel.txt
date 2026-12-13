@@ -19388,7 +19388,7 @@ rel/twins/t_258a1c.cpp:
 rel/twins/t_258a24.cpp:
 	.text       start:0x00258A24 end:0x00258A30
 
-auto/tu_258a30.cpp:
+rel/rel_258a30.cpp:
 	.text       start:0x00258A30 end:0x00258AA8
 
 rel/rel_258aa8.cpp:

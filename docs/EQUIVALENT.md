@@ -3219,6 +3219,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2528ac.cpp` | `fn_1_252930` | 232 | 71.0 | string dup + rolling hash + flag byte triple init; GC/2.7 CSEs the loop byte load and schedules the flag test differently (W10 vendor) |
 | `rel/rel_254570.cpp` | `fn_1_254570` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +8; same scheduling difference as fn_1_250688 (W10 vendor) |
 | `rel/rel_257084.cpp` | `fn_1_257084` | 120 | 99.8 | holder release at +0x14 (refcount *(hdr+8)-1, fn_1_2396E0 when negative; addic test on arg0+0x14 per retail) + fn_1_236F64(arg0,0x20,0x18) for arg1>0; one word differs in scheduling (W10 vendor) |
+| `rel/rel_258a30.cpp` | `fn_1_258A30` | 120 | 99.8 | refcount release: decrement ***holder, at zero fn_80006B40(*(arg0)) + fn_80006E00(*(arg0+4)), arg1>0 frees arg0 via fn_80006E00; one word differs in scheduling (W10 vendor) |
 | `rel/rel_25afb4.cpp` | `fn_1_25AFB4` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; GC/2.7 hoists the addi and sinks the lbz, same instructions (W10 vendor) |
 | `rel/rel_266e30.cpp` | `fn_1_266E30` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +0xC; same scheduling difference as fn_1_25AFB4 (W10 vendor) |
 ## Port-only replacements
