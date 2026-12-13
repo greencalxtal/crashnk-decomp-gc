@@ -13793,7 +13793,7 @@ auto/tu_1d49cc.cpp:
 rel/twins/t_1d4a1c.cpp:
 	.text       start:0x001D4A1C end:0x001D4A40
 
-auto/tu_1d4a40.cpp:
+rel/rel_1d4a40.cpp:
 	.text       start:0x001D4A40 end:0x001D4A60
 
 rel/twins/t_1d4a60.cpp:
