@@ -13681,7 +13681,7 @@ auto/tu_1d02b8.cpp:
 	.text       start:0x001D02B8 end:0x001D0AB8
 	.ctors      start:0x000005F8 end:0x000005FC
 
-auto/tu_1d0ab8.cpp:
+rel/rel_1d0ab8.cpp:
 	.text       start:0x001D0AB8 end:0x001D0BC8
 
 rel/twins/t_1d0bc8.cpp:
