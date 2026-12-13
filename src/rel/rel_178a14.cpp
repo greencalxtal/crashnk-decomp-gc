@@ -25,15 +25,15 @@ struct Entry {
     Entry(u32 a, u16 b) : f0(a), f4(b) {}
 };
 
-static Entry s0(0x0100007F, 0x2FFF);
-static Entry s1(0x0200007F, 0x2FFF);
-static Entry s2(0xFFFFFFFF, 0x2FFF);
+Entry lbl_1_bss_490A0(0x0100007F, 0x2FFF);
+Entry lbl_1_bss_490A8(0x0200007F, 0x2FFF);
+Entry lbl_1_bss_490B0(0xFFFFFFFF, 0x2FFF);
 Entry lbl_1_bss_490B8(0, 0x2FFF);
 
 extern "C" void fn_1_178A14(short value) {
     lbl_1_data_1E2B0 = (u16)value;
-    s0.f4 = (u16)value;
-    s1.f4 = (u16)value;
-    s2.f4 = (u16)value;
+    lbl_1_bss_490A0.f4 = (u16)value;
+    lbl_1_bss_490A8.f4 = (u16)value;
+    lbl_1_bss_490B0.f4 = (u16)value;
     lbl_1_bss_490B8.f4 = (u16)value;
 }
