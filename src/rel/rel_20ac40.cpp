@@ -4,9 +4,6 @@
 // fn_1_20AE10 base teardown). Verified against the retail
 // disassembly: fn_80007024 takes (ptr, ctor, dtor, 4, 2) with the
 // ctor in r4 and the dtor in r5. Shapes as in rel_1e5be8.cpp.
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same allocation,
-// stores, array ctor/dtor calls and releases; GC/2.7 scheduling
-// differs.
 
 typedef unsigned char u8;
 typedef unsigned long u32;
