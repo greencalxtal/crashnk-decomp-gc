@@ -2994,6 +2994,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23c490.cpp` | `fn_1_23C698` | 148 | 83.5 | teardown: slot0 of +0x1C object via vtable+8, conditional fn_1_236F64 free; scheduling differs (W9 vendor) |
 | `rel/rel_23c490.cpp` | `fn_1_23C72C` | 340 | 58.6 | normalises arg3's strided vec4 (+0/+0x10/+0x14/+0x18) into aligned local, frsqrte sqrt, fn_1_29117C(arg1,arg2,local, vz*inv, vy*inv, inv, vx/len); scheduling differs (W9 vendor) |
 | `rel/rel_23cc68.cpp` | `fn_1_23CC68` | 204 | 91.6 | meta field setup: fn_80056B18/fn_800566BC/fn_80056674/fn_80056738 over lbl_1_data_342F0, lazy lbl_802339E0 id, +0x38 word/+0x34 byte stores; GC/2.7 rematerialises the data base (fields-init class) (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D064` | 204 | 91.6 | meta field setup over lbl_1_data_342F0+0x90, lazy lbl_802339E0 id; GC/2.7 rematerialises the data base (fields-init class) (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D130` | 68 | 99.4 | fn_80058A38(arg0) then vtable slot 0x50 of *(arg0+0x94) with stack out-slot; one-word schedule diff (W9 vendor) |
+| `rel/rel_23d064.cpp` | `fn_1_23D174` | 68 | 99.4 | fn_8001B5A0(arg0) then vtable slot 0x54 of *(arg0+0x94); one-word schedule diff (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
