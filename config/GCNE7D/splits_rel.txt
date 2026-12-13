@@ -11812,7 +11812,7 @@ rel/rel_193f60.cpp:
 rel/twins/t_1940b4.cpp:
 	.text       start:0x001940B4 end:0x00194108
 
-auto/tu_194108.cpp:
+rel/rel_194108.cpp:
 	.text       start:0x00194108 end:0x001941D4
 
 rel/twins/t_1941d4.cpp:
