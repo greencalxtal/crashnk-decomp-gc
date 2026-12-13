@@ -1,5 +1,8 @@
 // REL unit .text 0x209FA0 (fn_1_209FA0): if the word at arg0+0x30 is
 // nonzero, call vtable slot 0xE4 on the fn_8005A8B4() singleton with it.
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same slot call and
+// arguments; GC/2.7 loads the vtable through r12 where retail uses
+// a different register for the slot load.
 // Verified against the retail disassembly.
 
 typedef unsigned char u8;

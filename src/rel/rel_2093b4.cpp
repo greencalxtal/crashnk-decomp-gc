@@ -1,4 +1,7 @@
 // REL unit .text 0x2093B4 (fn_1_2093B4): vtable slot 0x88 forward.
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same slot call and
+// arguments; GC/2.7 loads the vtable through r12 where retail uses
+// a different register for the slot load.
 // Verified against the retail disassembly: slot called on arg1 with
 // (arg1, arg0), returns 0.
 

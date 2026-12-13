@@ -16,7 +16,6 @@ struct ArgE340 {
     u8 byte58;             // +0x58
     u8 pad59[0x7C - 0x59];
     u32 f7C;               // +0x7C
-    u8 pad80[0x80 - 0x80];
     u32 f80;               // +0x80
 };
 
