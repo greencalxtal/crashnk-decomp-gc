@@ -12670,7 +12670,7 @@ rel/rel_1a5f60.cpp:
 rel/rel_1a5f98.cpp:
 	.text       start:0x001A5F98 end:0x001A6088
 
-auto/tu_1a6088.cpp:
+rel/rel_1a6088.cpp:
 	.text       start:0x001A6088 end:0x001A6224
 
 rel/rel_1a6224.cpp:
