@@ -14943,7 +14943,7 @@ auto/tu_1f2c5c.cpp:
 rel/twins/t_1f2e10.cpp:
 	.text       start:0x001F2E10 end:0x001F2E38
 
-auto/tu_1f2e38.cpp:
+rel/rel_1f2e38.cpp:
 	.text       start:0x001F2E38 end:0x001F2F84
 
 rel/twins/t_1f2f84.cpp:
