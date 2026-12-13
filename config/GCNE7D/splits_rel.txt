@@ -12044,7 +12044,7 @@ auto/tu_1988ec.cpp:
 rel/gui_aspect_1989c0.cpp:
 	.text       start:0x001989C0 end:0x001989E8
 
-auto/tu_1989e8.cpp:
+rel/rel_1989e8.cpp:
 	.text       start:0x001989E8 end:0x00198B3C
 
 rel/gui_aspect_198b3c.cpp:
