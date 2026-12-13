@@ -12347,7 +12347,7 @@ rel/rel_19d55c.cpp:
 rel/twins/t_19d5d4.cpp:
 	.text       start:0x0019D5D4 end:0x0019D614
 
-auto/tu_19d614.cpp:
+rel/rel_19d614.cpp:
 	.text       start:0x0019D614 end:0x0019D720
 
 rel/twins/t_19d720.cpp:
