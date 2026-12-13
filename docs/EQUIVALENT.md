@@ -2984,6 +2984,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23aeb0.cpp` | `fn_1_23B41C` | 496 | 78.4 | insert rebalance (while parent red, uncle cases, rotations); scheduling differs (W9 vendor) |
 | `rel/rel_23aeb0.cpp` | `fn_1_23B60C` | 128 | 99.4 | rotate-left; one-word schedule diff (W9 vendor) |
 | `rel/rel_23aeb0.cpp` | `fn_1_23B68C` | 128 | 99.4 | rotate-right twin; one-word schedule diff (W9 vendor) |
+| `rel/rel_23b73c.cpp` | `fn_1_23B73C` | 288 | 75.1 | name-token dispatch: fn_1_23970C(len) buffer, last-byte 'l' test, refcount decrement at alloc+8; scheduling differs (W9 vendor) |
+| `rel/rel_23b73c.cpp` | `fn_1_23B85C` | 600 | 62.6 | vertex/index build: fn_1_2EDBD8(alloc) passthrough, scaled vec3 entries with ambient f28 as 4th component, fn_1_23BDB0 triangle packing; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
