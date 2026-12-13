@@ -35,7 +35,6 @@ struct List {
 struct Self {
     char pad0[0x20];
     s32 f20;          // 0x20
-    char pad24[4];
     s32 f24;          // 0x24
     RefObj* f28;      // 0x28
     RefObj* f2C;      // 0x2C
