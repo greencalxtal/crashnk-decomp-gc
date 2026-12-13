@@ -15637,7 +15637,7 @@ rel/rel_208e98.cpp:
 rel/twins/t_208f80.cpp:
 	.text       start:0x00208F80 end:0x00209000
 
-auto/tu_209000.cpp:
+rel/rel_209000.cpp:
 	.text       start:0x00209000 end:0x00209338
 
 rel/twins/t_209338.cpp:
