@@ -55,7 +55,18 @@ struct RefObj {
     u32 refs;  // 0x04
 };
 
-static s32 fn_1_1B9AE4(List* list, Entry* item, u32 id, u8 flag, void* unused) {
+extern "C" s32 fn_1_1B9AE4(List* list, Entry* item, u32 id, u8 flag, void* unused);
+
+extern "C" void fn_1_1B9A90(Entry* arg0, u32 arg1, u8 arg2) {
+    fn_1_1B9AE4(lbl_1_bss_4DA90, arg0, arg1, arg2, arg0);
+}
+
+extern "C" void fn_1_1B9ACC() {
+    lbl_1_bss_4DA90->top = -1;
+}
+
+#pragma dont_inline on
+extern "C" s32 fn_1_1B9AE4(List* list, Entry* item, u32 id, u8 flag, void* unused) {
     (void)unused;
     s32 top = list->top;
     s32 result = 0;
@@ -80,14 +91,7 @@ static s32 fn_1_1B9AE4(List* list, Entry* item, u32 id, u8 flag, void* unused) {
     }
     return result;
 }
-
-extern "C" void fn_1_1B9A90(Entry* arg0, u32 arg1, u8 arg2) {
-    fn_1_1B9AE4(lbl_1_bss_4DA90, arg0, arg1, arg2, arg0);
-}
-
-extern "C" void fn_1_1B9ACC() {
-    lbl_1_bss_4DA90->top = -1;
-}
+#pragma dont_inline reset
 
 extern "C" void fn_1_1B9BBC(Entry* arg0) {
     arg0->val = -1;
