@@ -12838,7 +12838,7 @@ rel/rel_1ada00.cpp:
 rel/twins/t_1adb18.cpp:
 	.text       start:0x001ADB18 end:0x001ADB20
 
-auto/tu_1adb20.cpp:
+rel/rel_1adb20.cpp:
 	.text       start:0x001ADB20 end:0x001ADE98
 
 rel/twins/t_1ade98.cpp:
