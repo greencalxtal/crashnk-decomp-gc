@@ -3034,6 +3034,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_23f88c.cpp` | `fn_1_23FA04` | 132 | 77.9 | pop last entry: fn_1_236D24(word), flag-byte test/restore at +count+0x10; indexed addressing differs (W9 vendor) |
 | `rel/rel_23f88c.cpp` | `fn_1_23FA88` | 384 | 59.8 | append formatted entry: "%s" vs "%s : %s" by combined length >0xBE, padded alloc, word/flag stores; scheduling differs (W9 vendor) |
 | `rel/rel_23fdb4.cpp` | `fn_1_23FDB4` | 404 | 98.4 | ctor: vtable stamps (3CF0 then 348F0), zero +8/+0xC/+0x10, eight fn_1_23A1C8 appends of getter results; scheduling differs (W9 vendor) |
+| `rel/rel_240040.cpp` | `fn_1_240040` | 868 | 88.7 | AngularDashpot serialize: BEGIN_ACTION pair + COLLECTION/STRENGTH/DAMPING/TWO_BODIES/BODY_A/B/ROTATION nodes with return-chained fn_1_2561E8 self, fn_1_256DA8/256BC8/256AE4/256704 values; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_240040.cpp` | `fn_1_2403A4` | 956 | 88.5 | parse back: COLLECTION rigid check via fn_1_253268/slot 0x1C/fn_1_239428, STRENGTH/DAMPING/TWO_BODIES reads, fn_1_257F90/fn_1_258098 dashpot alloc, fn_1_23A71C register, fn_1_2886FC link; aligned-frame prologue differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

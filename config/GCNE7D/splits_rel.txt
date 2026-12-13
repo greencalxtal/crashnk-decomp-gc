@@ -18132,7 +18132,7 @@ rel/twins/t_240028.cpp:
 rel/rel_240038.cpp:
 	.text       start:0x00240038 end:0x00240040
 
-auto/tu_240040.cpp:
+rel/rel_240040.cpp:
 	.text       start:0x00240040 end:0x00240760
 
 rel/twins/t_240760.cpp:
