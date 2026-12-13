@@ -99,7 +99,7 @@ extern f32 lbl_1_rodata_170F0;
 extern f32 lbl_1_rodata_170F4;
 extern f32 lbl_1_rodata_17128;
 
-void fn_8004F544(void* self);
+void fn_8004F544(void* self, void* ptr);
 void fn_800590E4(void* p);
 void fn_800A66FC(void* a);
 void fn_800A6E3C(void* a, void* b);
@@ -180,7 +180,7 @@ done:
 
 extern "C" void fn_1_1C444C(Pool90* self, u32 value) {
     trimPool90(self, value);
-    fn_8004F544(self);
+    fn_8004F544(self, (void*)value);
 }
 
 extern "C" void fn_1_1C44F8(Self* self) {
