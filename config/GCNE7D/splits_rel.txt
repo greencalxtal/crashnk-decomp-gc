@@ -18869,7 +18869,7 @@ rel/equiv_24c218.cpp:
 rel/twins/t_24c2d0.cpp:
 	.text       start:0x0024C2D0 end:0x0024C344
 
-auto/tu_24c344.cpp:
+rel/rel_24c344.cpp:
 	.text       start:0x0024C344 end:0x0024C930
 
 rel/twins/t_24c930.cpp:

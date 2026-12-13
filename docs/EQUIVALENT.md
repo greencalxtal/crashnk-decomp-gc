@@ -3099,6 +3099,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_24b47c.cpp` | `fn_1_24B6AC` | 528 | 85.2 | parse: RIGID_BODY via fn_1_2531E4 (no null check), AXIS vec, alloc-first fn_1_257A9C(angular,gain,lbl_1_bss_666EC), fn_1_2886FC tail; aligned-frame prologue differs (W9 vendor) |
 | `rel/rel_24be0c.cpp` | `fn_1_24BE0C` | 420 | 76.3 | PlanarPrimitive serialize: BEGIN_PRIMITIVE pair, fn_1_24C418(arg0,arg1,oldDepth), PLANE chained fn_1_256BC8 floats from +0x150 obj, fn_1_24C39C, END_PRIMITIVE; scheduling differs (W9 vendor) |
 | `rel/rel_24be0c.cpp` | `fn_1_24BFB0` | 372 | 76.0 | parse: fn_1_24C69C, PLANE floats, fn_1_2919C0(body,&def{type=3}) to +0x150, +0x54 stamp, fn_1_24C62C; def +0x5C is retail ambient f31 (uninitialized local here), dead rodata inits dropped (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C344` | 44 | 99.1 | vtable slot +0x38 thunk; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C370` | 44 | 99.1 | vtable slot +0x3C thunk; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C39C` | 124 | 96.8 | COLLISIONS_DISABLED serialize: fn_1_256AE4(arg1,byte +0xF0) not chained; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C418` | 532 | 89.0 | MASS/ROTATION/TRANSLATION from slot+0x38 result, COLLISION_MASK >=0x546 via fn_1_2569A4(arg1,mask); vec[3] is retail ambient f31 (uninitialized local here); aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C62C` | 112 | 96.4 | COLLISIONS_DISABLED parse into arg0+0xF0; scheduling differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C69C` | 440 | 85.4 | parse: MASS to +0xF8, ROTATION quat, TRANSLATION, COLLISION_MASK to +0x140 gated >=0x546, unrolled stores to +0x100; aligned-frame prologue differs (W9 vendor) |
+| `rel/rel_24c344.cpp` | `fn_1_24C854` | 120 | 72.2 | vtable stamps 350E0->35120, fn_1_241A70(self,0), fn_1_236F64(self,*(self+4),0x1A) if s16>0; scheduling differs (W9 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
