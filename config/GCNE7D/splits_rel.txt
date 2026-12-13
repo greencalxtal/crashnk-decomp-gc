@@ -16785,7 +16785,7 @@ rel/rel_220b3c.cpp:
 rel/twins/t_220bac.cpp:
 	.text       start:0x00220BAC end:0x00220C20
 
-auto/tu_220c20.cpp:
+rel/rel_220c20.cpp:
 	.text       start:0x00220C20 end:0x00220DC0
 
 rel/equiv_220dc0.cpp:
