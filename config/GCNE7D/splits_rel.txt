@@ -17894,7 +17894,7 @@ rel/rel_23b73c.cpp:
 rel/twins/t_23bab4.cpp:
 	.text       start:0x0023BAB4 end:0x0023BB18
 
-auto/tu_23bb18.cpp:
+rel/rel_23bb18.cpp:
 	.text       start:0x0023BB18 end:0x0023C304
 
 rel/twins/t_23c304.cpp:
