@@ -2610,6 +2610,21 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a6530.cpp` | `fn_1_1A6E9C` | 440 | 71.4 | advance logic: slots 0xA0/0x5C, B9BBC history pair, INT_MAX sentinel, CA628 dispatch; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A7054` | 236 | 71.3 | glob ref through fn_1_1BFEA8(spC); scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A7140` | 1556 | 79.6 | per-frame update: B0488(idx,float) probes, A1C64 triple check, BDDB4 blocks, A0CB8(*f2C,f44), CA4C0/C6CD8(*4F1B0), f50 slots 7/6, BFECC; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2A8C` | 104 | 87.5 | bounds-checked string-table index lookup; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2AF4` | 68 | 86.5 | point scale by (glob+4)/640,(glob+8)/480; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2B38` | 284 | 66.4 | name lookup in string table (arg returned when missing); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2C54` | 112 | 75.5 | glob->f2C == fn_1_1A4574(arg,0) with arg passed through r3; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2CC4` | 160 | 63.6 | glob->f2C->f4 copy with addref/release dance; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2D64` | 264 | 68.2 | idle gate -> fn_1_1BDDB4(spC) block; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2E6C` | 112 | 100.0 | *4FD8C+4 gate, fn_1_1A2EDC(1,1,arg1), fn_1_1A4574(arg0,glob+0x1C) (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A2EDC` | 324 | 89.0 | idle setter + pre_race-suppressed fn_1_1031B8 event; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A3020` | 260 | 90.5 | back setter (f18=1) + pre_race event; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A3124` | 88 | 81.1 | idle setter f18=arg+2; scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A317C` | 304 | 71.6 | fn_1_1A1C64(holder,glob44,0,0,0) gate -> BDDB4(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A32AC` | 496 | 77.5 | triple fn_1_1A1C64 check (arg0/arg1/-outIdx) -> BDDB4(spC); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A349C` | 24 | 100.0 | glob->b64=1 (kept Equivalent with unit) (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A34B4` | 232 | 86.6 | b11 clear, b64 gate, fn_1_1BE8E4(var->f3C); scheduling differs (W8 rel-gui) |
+| `rel/rel_1a2a8c.cpp` | `fn_1_1A359C` | 2000 | 72.3 | advance: table id lookup x2, sscanf index, C022C mask walk, install fn_1_1BE8E4, slot50/pre_race/A5AC dispatch, two A1C64 paths (BB4C4); scheduling differs (W8 rel-gui) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
