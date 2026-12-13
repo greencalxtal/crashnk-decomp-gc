@@ -19701,7 +19701,7 @@ rel/twins/t_261fe8.cpp:
 	.ctors      start:0x00000800 end:0x00000804
 	.bss        start:0x00066AF8 end:0x00066B04
 
-auto/tu_262018.cpp:
+rel/rel_262018.cpp:
 	.text       start:0x00262018 end:0x00262208
 
 rel/twins/t_262208.cpp:
