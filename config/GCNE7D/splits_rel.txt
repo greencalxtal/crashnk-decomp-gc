@@ -19322,7 +19322,7 @@ rel/twins/t_257054.cpp:
 	.ctors      start:0x000007A4 end:0x000007A8
 	.bss        start:0x00066930 end:0x0006693C align:4
 
-auto/tu_257084.cpp:
+rel/rel_257084.cpp:
 	.text       start:0x00257084 end:0x00257128
 
 rel/twins/t_257128.cpp:
