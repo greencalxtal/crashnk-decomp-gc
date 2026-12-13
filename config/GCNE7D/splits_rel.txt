@@ -15856,7 +15856,7 @@ rel/equiv_20d338.cpp:
 	.text       start:0x0020D338 end:0x0020D374
 	.ctors      start:0x00000670 end:0x00000674
 
-auto/tu_20d374.cpp:
+rel/rel_20d374.cpp:
 	.text       start:0x0020D374 end:0x0020D70C
 
 rel/twins/t_20d70c.cpp:
