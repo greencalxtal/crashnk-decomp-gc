@@ -29,24 +29,9 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef signed long s32;
 
-struct Base {
-    void* f0;         // +0x00 (vtable pointer follows at +0x04)
-};
-
-struct Inner : Base {
-    virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual s32 slot14(void* a, s32 code);            // +0x14
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void slot38(void* holder);                // +0x38
+struct Inner {
+    void* f0;         // +0x00
+    void** vt;        // +0x04 (vtable pointer)
 };
 
 typedef void (*Slot50Fn)(void* buf, void* self, s32 code);
@@ -77,22 +62,22 @@ extern "C" void fn_1_17A924(s32* out, Obj* obj, s32 code) {
     if (code == 0) {
         mapped = 0x21;
     } else if (code == 1) {
-        mapped = 0x31;
-    } else if (code == 2) {
         mapped = 6;
-    } else if (code == 3) {
-        mapped = 0x16;
-    } else if (code == 4) {
+    } else if (code == 2) {
         mapped = 0x0A;
-    } else if (code == 5) {
-        mapped = 0x1A;
-    } else {
+    } else if (code == 3) {
         mapped = 0x23;
+    } else if (code == 4) {
+        mapped = 0x31;
+    } else if (code == 5) {
+        mapped = 0x16;
+    } else {
+        mapped = 0x1A;
     }
     Inner* inner = lbl_1_bss_49184;
     void* result;
     if (inner != 0) {
-        result = (void*)inner->slot14(obj->f0C, mapped);
+        result = (void*)((s32 (*)(void*, void*, s32))inner->vt[0x14 / 4])(inner, obj->f0C, mapped);
     } else {
         result = fn_1_13B96C(lbl_1_bss_49180, obj->f0C, mapped);
     }
@@ -105,7 +90,7 @@ extern "C" void fn_1_17AA3C(Obj* obj) {
     if (holder != 0) {
         Inner* inner = (Inner*)*holder;
         if (inner != 0) {
-            inner->slot38((void*)holder);
+            ((void (*)(void*, void*))inner->vt[0x38 / 4])(inner, holder);
         }
         obj->f18 = 0;
     }
