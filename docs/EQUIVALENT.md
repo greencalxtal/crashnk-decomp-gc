@@ -3428,6 +3428,19 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25d990.cpp` | `fn_1_25EEC4` | 2328 | 53.2 | insert fill: in-place head/suffix shift or grow+copy+fill; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25F7DC` | 616 | 66.5 | push-back word: fn_1_249F9C slot store or grow+copy; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25FA44` | 24 | 47.3 | returns 0x3FFFFFFF max size (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 83.3 | sweep: fn_1_26AAC4 twice around fn_1_27089C, B0/BC pair dedupe with fn_1_274680 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26A4D4` | 588 | 66.6 | broadphase: slot-10 fills into arg0+0x1D0 list, fn_1_26AFE4 per pair, new-record tolerance scan (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26A720` | 932 | 58.0 | pair build: fn_1_262B38 overlap, key-ordered pair, fn_1_263250 lookup, fn_1_2632EC append (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26AAC4` | 1312 | 49.9 | pair flush: B0/BC membership gates, fn_1_383CC clear, new-record appends (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26AFE4` | 424 | 90.5 | type-pair switch on arg1+arg2 type sum, six-arg passthrough (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26B18C` | 428 | 76.4 | callback gate at arg0+0xAC, slot-2 hook fills for arg3+0x48..54 with body fallbacks (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26B338` | 288 | 98.7 | unk1EC/1E8/1E4 presence dispatch to fn_1_2713A8/271A40/271ED4 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26B458` | 908 | 15.5 | fn_1_27F04C distance, fn_1_276294 contact, negated vec record, fn_1_26B18C swapped gate (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26B828` | 924 | 9.8 | fn_1_275D60 contact, fn_1_27CF88 distance, record append + fn_1_28039C (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26BC08` | 896 | 5.7 | fn_1_27F2D8 distance, fn_1_276294 contact, record append + fn_1_27F9A0 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26BF88` | 2192 | 13.1 | tri-list test: slot-10 fill, fn_1_27E040 distance, degenerate merge via fn_1_26C818 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26C818` | 380 | 64.8 | record merge: nearest within tol^2 and dot>0.8 copy, else fn_1_273BD4 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26C994` | 120 | 80.0 | deleting dtor: fn_1_2759A4 at +0x24, fn_1_236F64(arg0,0x30,0x13) (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
