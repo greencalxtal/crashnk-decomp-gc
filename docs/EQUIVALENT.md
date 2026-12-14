@@ -3363,6 +3363,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_267aa0.cpp` | `fn_1_268188` | 484 | 59.6 | centroid + variance over u16-triple items with 1/3f and magic count scaling; scheduling differs (W10 vendor) |
 | `rel/rel_267aa0.cpp` | `fn_1_26836C` | 268 | 67.8 | vector construct from range with "vector length error" throw; scheduling differs (W10 vendor) |
 | `rel/rel_267aa0.cpp` | `fn_1_268478` | 300 | 81.6 | vector assign from range with "vector::assign length error" throw and realloc; scheduling differs (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263778` | 288 | 85.3 | median-of-3 partial sort (min to arg0, max to arg1) via precomputed mfcr flags; scheduling differs (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263898` | 448 | 76.2 | ascending Hoare partition (pivot via arg2+4, entry-flag degenerate tails); scheduling differs (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263A58` | 496 | 67.0 | descending Hoare partition (mirrored compares); scheduling differs (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263C48` | 160 | 86.4 | selection sort over 12-byte elements; scheduling differs (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263CE8` | 448 | 21.0 | erase range for 0x60-byte elements: unrolled move loop differs from retail unroll form; empty tail loop mirrored (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263EA8` | 1052 | 66.1 | vector insert_n for 12-byte elements with length throw, fast/grow paths, fn_1_263718 cleanup; EH pad stores skipped (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
