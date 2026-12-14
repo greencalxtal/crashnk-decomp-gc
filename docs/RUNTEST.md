@@ -254,6 +254,16 @@ passed once and failed the next run, so the culprit assignment
 is not fully trustworthy.  Kept on retail until the cause is
 found.
 
+## Recurring crash chain: fn_800A67F4 via fn_1_1FF7A8
+Several hunts crash in the matrix multiply fn_800A67F4 (ours,
+igA_800A66FC) reading the second matrix, called by fn_1_1FF7A8
+(rel_1fec74) with pointers identical to retail
+(r3=mat, r4=node+0xC, r5=arg1+0x110).  The bisect names a
+different unit each run (rel_1c7ca0, rel_1f9964, rel_1e8fec,
+rel_201218...), so no single unit is proven guilty; the resolved
+chunk node (or arg1+0x110) is garbage in some runs.  Units named
+so far are kept on retail; the chain needs a targeted repro.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
