@@ -3549,6 +3549,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | dispatch on (arg2,arg3) to fn_1_288524/fn_1_288848, returns 0 (W11 audio) |
 | `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 71.4 | unlink arg1/arg0 from each other's lists (fn_1_288FB0/fn_1_97CE0) (W11 audio) |
 | `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 81.5 | slot 0x1C notify per item with fn_1_288638 context, store arg1 pair (W11 audio) |
+| `rel/rel_2820e8.cpp` | `fn_1_2820E8` | 692 | 70.5 | AABB overlap scan + flagged-item erase (fn_1_25AE08) + bounds expand on arg1 (W11 audio) |
+| `rel/rel_2820e8.cpp` | `fn_1_28239C` | 264 | 65.0 | mode==1 unlink: fn_1_97CE0 sweep + swap-remove from +0x1C list (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
