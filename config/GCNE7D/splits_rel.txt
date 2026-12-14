@@ -19690,7 +19690,7 @@ rel/twins/t_261708.cpp:
 	.ctors      start:0x000007FC end:0x00000800
 	.bss        start:0x00066AE0 end:0x00066AEC align:4
 
-auto/tu_261738.cpp:
+rel/rel_261738.cpp:
 	.text       start:0x00261738 end:0x00261F80
 
 rel/twins/t_261f80.cpp:

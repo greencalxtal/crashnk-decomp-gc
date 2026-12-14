@@ -3343,6 +3343,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2561e8.cpp` | `fn_1_256920` | 80 | 80.0 | emits arg1[0..2] via three fn_1_256BC8 calls; scheduling differs (W10 vendor) |
 | `rel/rel_26cafc.cpp` | `fn_1_26CAFC` | 576 | 39.4 | backward merge over 0x60-byte elements: fn_1_2F1DAC pair distance test, midpoint/dot keep path, swap-remove with last element; scheduling differs (W10 vendor) |
 | `rel/rel_26cafc.cpp` | `fn_1_26CD3C` | 1456 | 57.0 | contact builder: fn_1_275874 point lists, slot-9 test with fn_1_2632EC appends, per-point fn_1_26B18C test and fn_1_274AA0 record appends; scheduling differs (W10 vendor) |
+| `rel/rel_261738.cpp` | `fn_1_261738` | 280 | 58.8 | ctor: fn_1_258D58 base mode 5, stamp lbl_1_data_36068, two fn_80007024 arrays, identity float fields; scheduling differs (W10 vendor) |
+| `rel/rel_261738.cpp` | `fn_1_261850` | 1236 | 48.0 | basis builder: fn_1_259004 matrices, fn_1_2F1884 composes, transforms into +0x60..+0xBC, double cross product + sqrtApprox normalize with ambient at +0xAC; scheduling differs (W10 vendor) |
+| `rel/rel_261738.cpp` | `fn_1_261D24` | 604 | 64.9 | params builder: two fn_1_2592AC setups, fn_80007024 arrays, field copies, slot-13 call or fn_1_2986CC create; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
