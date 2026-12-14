@@ -3575,6 +3575,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2881f8.cpp` | `fn_1_2881F8` | 524 | 47.1 | deleting dtor: slot 0xC/0x48, sub-list releases, vt chain (W11 audio) |
 | `rel/rel_2881f8.cpp` | `fn_1_288404` | 288 | 82.0 | link arg1 into +0x20/+0x2C lists with fn_1_231E50 record (W11 audio) |
 | `rel/rel_2881f8.cpp` | `fn_1_288524` | 276 | 90.1 | unlink arg1 via fn_1_25AE08 both lists + fn_1_97CE0 sweep (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28D758` | 696 | 77.9 | AABB overlap + fn_1_280CE4 segment test + slot 0xC record emit (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28DA10` | 76 | 40.8 | vec4 pair build from arg1 + mesh bounds (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28DA5C` | 528 | 58.1 | box expand via fn_1_262018 + fn_1_2F1884/fn_1_2F1E90, uninitialized w (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

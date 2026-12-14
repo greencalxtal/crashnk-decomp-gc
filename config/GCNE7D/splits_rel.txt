@@ -20343,7 +20343,7 @@ rel/twins/t_28d728.cpp:
 	.ctors      start:0x00000850 end:0x00000854
 	.bss        start:0x00066CF8 end:0x00066D04
 
-auto/tu_28d758.cpp:
+rel/rel_28d758.cpp:
 	.text       start:0x0028D758 end:0x0028DC6C
 
 rel/equiv_28dc6c.cpp:
