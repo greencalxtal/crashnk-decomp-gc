@@ -20323,7 +20323,7 @@ rel/twins/t_28a86c.cpp:
 	.ctors      start:0x0000084C end:0x00000850
 	.bss        start:0x00066CE0 end:0x00066CEC align:4
 
-auto/tu_28a89c.cpp:
+rel/rel_28a89c.cpp:
 	.text       start:0x0028A89C end:0x0028AC40
 
 rel/twins/t_28ac40.cpp:
