@@ -20089,7 +20089,7 @@ rel/equiv_27a2f4.cpp:
 rel/equiv_27a4d8.cpp:
 	.text       start:0x0027A4D8 end:0x0027A6BC
 
-auto/tu_27a6bc.cpp:
+rel/rel_27a6bc.cpp:
 	.text       start:0x0027A6BC end:0x0027A72C
 
 rel/equiv_27a72c.cpp:
