@@ -3559,6 +3559,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2968e0.cpp` | `fn_1_2968E0` | 100 | 78.2 | BST predecessor-slot search (+4 root, +0/+0xC links); scheduling differs (W11 vendor) |
 | `rel/rel_2968e0.cpp` | `fn_1_296944` | 140 | 91.4 | recursive BST free (children +0/+4, fn_1_296AB4 sub cleanup, fn_1_236D24); auto_inline off vs retail unroll, scheduling differs (W11 vendor) |
 | `rel/rel_2968e0.cpp` | `fn_1_2969D0` | 32 | 22.5 | node init: zeroed links, flag byte at +8, +0xC self-slot; scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296B14` | 412 | 62.7 | insert alloc 0x1C with value copy via fn_1_296DF8, length_error throw; EH landing pads omitted (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296CB0` | 328 | 75.1 | insert alloc 0x10 with word copy, length_error throw; EH landing pads omitted (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296DF8` | 156 | 64.8 | value clone: fn_1_296EB4 child clone, parent/lowbit links, leftmost walk; scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296E94` | 32 | 22.5 | empty node init (+8 self-slot overwrite); scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296EB4` | 356 | 2.1 | recursive node clone with parent/lowbit links and value copy; EH landing pads omitted, objdiff near-zero after pad removal (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

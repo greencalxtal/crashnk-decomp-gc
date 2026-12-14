@@ -20529,7 +20529,7 @@ rel/equiv_2969f0.cpp:
 rel/twins/t_296ab4.cpp:
 	.text       start:0x00296AB4 end:0x00296B14
 
-auto/tu_296b14.cpp:
+rel/rel_296b14.cpp:
 	.text       start:0x00296B14 end:0x00297018
 
 rel/twins/t_297018.cpp:
