@@ -199,6 +199,14 @@ fn_1_1CCD08/fn_1_1CAC08 match retail branch for branch.  The
 boot timeline diverges seconds earlier than the retail run.
 Kept on retail until the cause is found.
 
+## Open anomaly: rel_23e1c4
+Fixed: fn_1_23E3A4 returns the pool buffer (memset target was
+NULL).  In the bisect the boot still diverges in the ADXF
+cluster: retail fn_1_23E090 crashes on the still-null singleton
+after the main menu, and the full hunt dies in fn_1_218310 on a
+null stream — both look like init-order/timing shifts from this
+unit's stream-open path.  Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
