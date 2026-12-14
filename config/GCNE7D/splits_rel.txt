@@ -20071,7 +20071,7 @@ rel/equiv_2782f8.cpp:
 rel/rel_278378.cpp:
 	.text       start:0x00278378 end:0x00278398
 
-auto/tu_278398.cpp:
+rel/rel_278398.cpp:
 	.text       start:0x00278398 end:0x002787CC
 
 rel/equiv_2787cc.cpp:

@@ -3533,6 +3533,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 80.8 | ctor: vt chain, zero fields, fn_1_288DF0/fn_1_288E64 inits, ceil(1AD50) entries (W11 audio) |
 | `rel/rel_2732d8.cpp` | `fn_1_273344` | 408 | 68.5 | rand range helper: 31-bit candidates + rejection by bit width; switch/schedule differs (W11 audio) |
 | `rel/rel_2781a8.cpp` | `fn_1_2781A8` | 336 | 72.3 | ordered-map node insert (0x18 alloc, key at +0x10, fn_1_23B41C rebalance); guard/schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2784B8` | 92 | 72.5 | last-element accessor after fn_1_278C98 on the garbage flag byte; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278514` | 92 | 72.5 | last-element accessor after fn_1_2787CC on the garbage flag byte; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278570` | 92 | 44.3 | zero vec fields then fn_1_279164 over src data with garbage flag copy (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2785CC` | 136 | 72.4 | heap sift-up from last element; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278654` | 116 | 54.9 | pop adjust: swap for n==2 else fn_1_27A6BC sift with last value (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2786C8` | 260 | 40.6 | heapify parents top-down via fn_1_27A6BC; loop shape differs (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
