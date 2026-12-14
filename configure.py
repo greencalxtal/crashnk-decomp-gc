@@ -2656,6 +2656,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "rel/rel_1d445c.cpp"),
             Equivalent("rel/rel_1d4aa8.cpp"),
             Object(Matching, "rel/rel_23fd1c.cpp", cflags=cflags_rel_speed),
+            Object(Matching, "rel/rel_2b100c.cpp", cflags=cflags_rel_speed),
             Object(Matching, "rel/rel_241ce8.cpp"),
             Object(Matching, "rel/rel_12b4c.cpp"),
             Object(Matching, "rel/rel_7f828.cpp"),
@@ -4684,7 +4685,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_24224.cpp"),
     Equivalent("rel/rel_26ec8.cpp"),
     Equivalent("rel/rel_247bc.cpp"),
-    Equivalent("rel/rel_2b06a8.cpp"),
+    Equivalent("rel/rel_2b06a8.cpp", cflags=cflags_rel_speed),
 ]
 # Boot-path leaves in the N1-BOOT ranges, equivalent units.
 _rel_lib["objects"] += [
