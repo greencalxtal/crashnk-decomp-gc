@@ -20106,7 +20106,7 @@ rel/twins/t_27af10.cpp:
 	.ctors      start:0x00000818 end:0x0000081C
 	.bss        start:0x00066B78 end:0x00066B84 align:4
 
-auto/tu_27af40.cpp:
+rel/rel_27af40.cpp:
 	.text       start:0x0027AF40 end:0x0027AFB8
 
 rel/twins/t_27afb8.cpp:
