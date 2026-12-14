@@ -3531,6 +3531,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_29408c.cpp` | `fn_1_2940FC` | 128 | 74.0 | per-item +0x1B0-scaled vec3 accumulate into +0x80 over the +0x34 array gated by +0x18 bits; scheduling differs (W11 vendor) |
 | `rel/rel_294184.cpp` | `fn_1_294184` | 176 | 82.8 | gated pair loop: fn_1_2574E0 over +0x94/+0xA0 elements with +0x4C/+0x58 source words, +0xC->+0 copies; scheduling differs (W11 vendor) |
 | `rel/rel_294184.cpp` | `fn_1_294234` | 140 | 88.0 | same pair loop with zero values after fn_1_288A9C(arg0); scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_29435C` | 180 | 47.1 | slot-0x54 stride dispatch over +0x34 array to fn_1_291498/fn_1_2396C0 by +0x18 bits; scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_294410` | 196 | 55.0 | same dispatch via fn_1_291764 plus stride accumulate into *arg2; scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_2944D4` | 160 | 72.1 | slot-0x64(arg0,arg2), slot-0x4C(arg0,arg1 pair,pair0), slot-0x58(arg0,arg3,&out0); scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
