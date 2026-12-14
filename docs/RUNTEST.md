@@ -223,6 +223,12 @@ somewhere upstream; the same crash recurs across hunts
 104/111/114/117 while bisect singles pass or hang.
 Kept on retail until the cause is found.
 
+## Open anomaly: rel_1b0ebc
+fn_1_1B1168/fn_1_1B1A00/fn_1_1B18D4 match retail (registration
+offsets, list search, comparator); the bisect single still
+crashes downstream in retail fn_1_1D0E24 reading the object
+returned by fn_1_1B18D4.  Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
