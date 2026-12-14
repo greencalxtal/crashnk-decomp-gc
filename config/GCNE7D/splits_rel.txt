@@ -19945,7 +19945,7 @@ auto/tu_271a40.cpp:
 rel/rel_27329c.cpp:
 	.text       start:0x0027329C end:0x002732D8
 
-auto/tu_2732d8.cpp:
+rel/rel_2732d8.cpp:
 	.text       start:0x002732D8 end:0x002734DC
 
 rel/equiv_2734dc.cpp:
