@@ -20291,7 +20291,7 @@ rel/twins/t_288bf4.cpp:
 rel/equiv_288bf8.cpp:
 	.text       start:0x00288BF8 end:0x00288DF0
 
-auto/tu_288df0.cpp:
+rel/rel_288df0.cpp:
 	.text       start:0x00288DF0 end:0x00288FB0
 
 rel/equiv_288fb0.cpp:
