@@ -3519,6 +3519,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_293394.cpp` | `fn_1_293394` | 88 | 93.6 | fn_1_28F20C on each s32 element of the +0x290 array; scheduling differs (W11 vendor) |
 | `rel/rel_2934cc.cpp` | `fn_1_2934CC` | 48 | 99.2 | slot-2 call on the +0x1E0 object; scheduling differs (W11 vendor) |
 | `rel/rel_2934cc.cpp` | `fn_1_2934FC` | 96 | 76.6 | fn_1_2F1DAC(arg0+0xA0 transform, arg1) into stack vec4, slot-5 call on +0x1E0 object; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293564` | 232 | 26.7 | slot-3 fill of +0x1E0 object into stack vec8, copy, fn_1_262018(bufB, arg1+0x60, bufA[6]), store to arg0; loop/register form differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_29364C` | 716 | 73.7 | gated slot-3 fill, fn_1_28EE64, fn_1_262018, fn_1_293918/fn_1_2F1884/fn_1_2F1DAC into arg0+0x40, else-branch slot-4 defaults; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293918` | 68 | 85.8 | vec4 copy arg1->arg0 (8 floats); scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_29395C` | 468 | 69.9 | fn_1_293B30 defaults into stack temp, fn_1_236D64(0x1F0) alloc, fn_1_28EB44(created, field14, arg1, f, arg0+0x60), stamp+field copies; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293C20` | 300 | 71.9 | vector assign of [arg1,arg2) 8-byte elements with length_error throw (fn_1_258AA8/fn_800081C4); scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
