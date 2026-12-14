@@ -3346,6 +3346,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_261738.cpp` | `fn_1_261738` | 280 | 58.8 | ctor: fn_1_258D58 base mode 5, stamp lbl_1_data_36068, two fn_80007024 arrays, identity float fields; scheduling differs (W10 vendor) |
 | `rel/rel_261738.cpp` | `fn_1_261850` | 1236 | 48.0 | basis builder: fn_1_259004 matrices, fn_1_2F1884 composes, transforms into +0x60..+0xBC, double cross product + sqrtApprox normalize with ambient at +0xAC; scheduling differs (W10 vendor) |
 | `rel/rel_261738.cpp` | `fn_1_261D24` | 604 | 64.9 | params builder: two fn_1_2592AC setups, fn_80007024 arrays, field copies, slot-13 call or fn_1_2986CC create; scheduling differs (W10 vendor) |
+| `rel/rel_2594c8.cpp` | `fn_1_2594C8` | 364 | 79.8 | spring ctor: fn_1_2348C8 base, stamp lbl_1_data_35700, fn_80007024 array, vec4 fields + bss vec, fn_1_231E50 append; scheduling differs (W10 vendor) |
+| `rel/rel_2594c8.cpp` | `fn_1_259634` | 416 | 74.4 | spring ctor (two bodies): same fields from arg2/arg4, two fn_1_231E50 appends; scheduling differs (W10 vendor) |
+| `rel/rel_2594c8.cpp` | `fn_1_2597D4` | 1300 | 61.7 | spring solver: flag-byte gated slot-7 wakeups, 151x magic-int delta, fn_1_2F1DAC transforms, cross torque + fn_1_2909D8 impulses; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

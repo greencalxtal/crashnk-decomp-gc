@@ -19436,7 +19436,7 @@ rel/twins/t_259498.cpp:
 	.ctors      start:0x000007C8 end:0x000007CC
 	.bss        start:0x000669D8 end:0x000669E4
 
-auto/tu_2594c8.cpp:
+rel/rel_2594c8.cpp:
 	.text       start:0x002594C8 end:0x00259D14
 
 rel/twins/t_259d14.cpp:
