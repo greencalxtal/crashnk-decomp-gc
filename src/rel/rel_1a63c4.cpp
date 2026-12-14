@@ -27,37 +27,32 @@ struct Entry {
 };
 
 struct Container {
-    s32 count;                      // 0x00
-    Entry** array;                  // 0x04
-    Base base;                      // 0x08
+    s32 capacity;                   // 0x00
+    u32* keys;                      // 0x04
+    void* vt8;                      // 0x08
     u32 pad0C;                      // 0x0C
-    s32 capacity;                   // 0x10
+    s32 count;                      // 0x10
 };
-
-template <class T>
-static inline bool findKey(Container& self, T* entry, bool& absent) {
-    for (s32 i = 0; i < self.capacity; i++) {
-        if (self.base.v2(entry, self.array[i])) {
-            absent = false;
-            return true;
-        }
-    }
-    return false;
-}
 
 extern "C" bool fn_1_1A63C4(Container* self, Entry* entry) {
     if (entry == 0) {
         return false;
     }
-    if (self->count <= self->capacity) {
+    if (self->capacity <= self->count) {
         return false;
     }
     bool absent = true;
-    findKey(*self, entry, absent);
+    for (s32 i = 0; i < self->count; i++) {
+        if (((bool (**)(Container*, Entry*, u32*))self->vt8)[0x8 / 4](
+                self, entry, &self->keys[i])) {
+            absent = false;
+            break;
+        }
+    }
     if (!absent) {
         return false;
     }
-    self->array[self->capacity] = entry;
-    self->capacity++;
+    self->keys[self->count] = entry->key;
+    self->count++;
     return true;
 }
