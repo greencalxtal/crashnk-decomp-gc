@@ -21287,7 +21287,7 @@ auto/tu_2bb204.cpp:
 rel/twins/t_2ea998.cpp:
 	.text       start:0x002EA998 end:0x002EA99C
 
-auto/tu_2ea99c.cpp:
+rel/rel_2ea99c.cpp:
 	.text       start:0x002EA99C end:0x002ED2C4
 
 rel/twins/t_2ed2c4.cpp:

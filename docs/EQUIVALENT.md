@@ -3885,3 +3885,15 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_2ede8c.cpp` | `fn_1_2EFC20` | 1300 | 51.4 | circumcircle plus the three diameter spheres, same updates; sqrt refinement and register use differ (W12-B) |
 | `rel/rel_2ede8c.cpp` | `fn_1_2F0134` | 696 | 39.2 | triangle circumcenter with the same u,v dot-product formula and degenerate fallback; operation order and registers differ (W12-B) |
 | `rel/rel_2ede8c.cpp` | `fn_1_2F03EC` | 96 | 63.6 | TU static initializer (float limits, srand(0x16F), seed flag); MWCC folds the first store into stfsu and pools the second global, same stores (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EA99C` | 1360 | 89.4 | qhull summary walk over facets/vertices: same branches, field offsets, calls and stat accumulators; loop rotation and register colouring differ (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EAEEC` | 48 | 77.9 | clears z[1..0xDB]: same downward byte loop; GC/2.7 folds the base into the pointer and uses `addic.` for the countdown (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EAF1C` | 848 | 50.2 | statistics registration: every id/name/short/byte entry and the print list verified against retail; register allocation and save style differ (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EB26C` | 1044 | 48.2 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EB680` | 788 | 36.9 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EB994` | 1140 | 46.2 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EBE08` | 684 | 58.9 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EC0B4` | 520 | 64.6 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EC2BC` | 936 | 53.0 | statistics registration: same tables (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EC664` | 1244 | 46.3 | statistics registration: same tables and print list (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2ECB40` | 1152 | 42.9 | statistics registration: same tables and print list (verified); register allocation differs (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2ECFC0` | 772 | 58.9 | statistics registration: same tables (verified); register allocation differs (W12-B) |

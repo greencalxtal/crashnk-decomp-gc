@@ -4621,6 +4621,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "rel/rel_d8150.cpp"),
             Equivalent("rel/rel_2ed2d0.cpp", cflags=cflags_rel_speed_stmw),
             Equivalent("rel/rel_2ede8c.cpp", cflags=cflags_rel_speed_stmw),
+            Equivalent("rel/rel_2ea99c.cpp", cflags=cflags_rel_speed_stmw),
         ],
     },
 ]
