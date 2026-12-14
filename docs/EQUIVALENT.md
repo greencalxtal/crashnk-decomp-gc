@@ -3871,3 +3871,5 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_283378.cpp` | `fn_1_284468` | 268 | 68.9 | slab test through fn_1_28262C and leaf append; call shape differs (W11 audio) |
 | `rel/rel_280ff4.cpp` | `fn_1_280FF4` | 836 | 34.4 | ray cast through fn_1_286F28 and hit-record fill; sqrt comes from fake_tgmath and the float schedule differs (W11 audio) |
 | `rel/rel_280ff4.cpp` | `fn_1_281338` | 1564 | 58.1 | triangle/edge acceptance walk with fn_1_2F1D44; loop shape and register use differ (W11 audio) |
+| `rel/rel_2b06a8.cpp` | `fn_1_2B06A8` | 284 | 55.9 | four fixed-point conversions: retail evaluates all four float expressions before storing `out[4..7]`, GC/2.7 interleaves each store with its conversion; float locals with `out[0]` last is the best of the shapes tried (W12 REL-A) |
+| `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 22.2 | same opcode dispatch (jump table 0x00-0x6F), segment clip tests, 10-word shadow context, 16-entry register file and vertex pushes; callee-saved colouring differs (retail keeps ctx/op in r28/r30, GC/2.7 swaps them), so most words differ by register only (W12 REL-A) |

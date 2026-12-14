@@ -21132,7 +21132,7 @@ rel/twins/t_2b0678.cpp:
 	.ctors      start:0x00000918 end:0x0000091C
 	.bss        start:0x00067170 end:0x0006717C align:4
 
-auto/tu_2b06a8.cpp:
+rel/rel_2b06a8.cpp:
 	.text       start:0x002B06A8 end:0x002B0FDC
 
 rel/twins/t_2b0fdc.cpp:
