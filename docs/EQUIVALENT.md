@@ -3636,3 +3636,13 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_28ca70.cpp` | `fn_1_28D2D8` | 268 | 67.4 | recursive node walk; dont_inline reproduces the two self calls, register use differs (W11 audio) |
 | `rel/rel_28ca70.cpp` | `fn_1_28D3E4` | 208 | 72.2 | point transform + corner pair + fn_1_28D4B4; temp object dtor store order differs (W11 audio) |
 | `rel/rel_28ca70.cpp` | `fn_1_28D4B4` | 628 | 61.4 | slab clip of a segment against the box; same tests, float compare layout differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283378` | 448 | 32.1 | index-array build + root bvh + bounds; the bss plane base is rematerialised and the list loop is not unrolled (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283538` | 92 | 95.4 | deleting dtor: one call setup word differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283594` | 880 | 51.1 | bvh node build with split; branch layout and register colouring differ (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283904` | 436 | 65.0 | centroid/variance pass over the triangle list; float schedule differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283AB8` | 396 | 72.0 | partition triangles by centroid axis vs pivot; loop shape differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283CA0` | 824 | 15.5 | recursive bounds merge (min of mins, max of maxes, write back); retail unrolls and my loop is much shorter (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283FD8` | 104 | 74.4 | root rebuild forwarder; call setup differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284040` | 548 | 40.1 | hierarchical node build; 7-float init loop and bit-driven child creation differ (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284264` | 516 | 73.2 | 7-slab box overlap walk, appends leaf index; register use differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284468` | 268 | 68.9 | slab test through fn_1_28262C and leaf append; call shape differs (W11 audio) |

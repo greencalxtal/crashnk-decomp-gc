@@ -20223,7 +20223,7 @@ auto/tu_2829ec.cpp:
 	.text       start:0x002829EC end:0x00283378
 	.ctors      start:0x00000838 end:0x0000083C
 
-auto/tu_283378.cpp:
+rel/rel_283378.cpp:
 	.text       start:0x00283378 end:0x00284574
 
 rel/twins/t_284574.cpp:
