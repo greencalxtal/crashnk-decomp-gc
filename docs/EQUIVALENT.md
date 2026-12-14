@@ -3354,6 +3354,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_257f90.cpp` | `fn_1_2581F8` | 1440 | 54.2 | spring solver: flag-byte gated slot-7 wakeups, 200x magic-int delta, fn_1_257654/fn_1_257CD4 transforms with ambient params, inertia torque, fn_1_2909D8 impulses; scheduling differs (W10 vendor) |
 | `rel/rel_257f90.cpp` | `fn_1_258798` | 24 | 78.3 | returns body count 1 + (*(arg0+0x20)!=0); scheduling differs (W10 vendor) |
 | `rel/rel_257f90.cpp` | `fn_1_2587C8` | 252 | 57.6 | unlink: arg3(r6)==1 erases arg0 from both body lists via fn_1_97CE0, slot-3 call, fn_1_2A6B1C, nulls bodies; scheduling differs (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_267AA0` | 892 | 60.1 | recursive KD-tree builder: fn_1_236CD0 buffer + fn_800071D4 init, fn_1_284C00 params, fn_1_267E1C node init, median split recursion; scheduling differs (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_267E1C` | 72 | 3.9 | node init calling fn_1_267E64(node+0x10, params): mwcc inlines the copy loop here so objdiff scores it near-zero (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_267E64` | 164 | 9.0 | params copy: stamp chain 3CF0/3616C plus 16-float field copy; loop form differs from retail unroll (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_267F08` | 464 | 71.0 | median split: fn_1_268188 centroid/variance, axis pick, centroid-vs-sum appends; scheduling differs (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_2680D8` | 84 | 0.0 | element assign via fn_1_268478 with garbage byte local: objdiff unscorable after reorder (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_26812C` | 92 | 0.0 | element construct zeroing fields then fn_1_26836C: objdiff unscorable after reorder (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_268188` | 484 | 59.6 | centroid + variance over u16-triple items with 1/3f and magic count scaling; scheduling differs (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_26836C` | 268 | 67.8 | vector construct from range with "vector length error" throw; scheduling differs (W10 vendor) |
+| `rel/rel_267aa0.cpp` | `fn_1_268478` | 300 | 81.6 | vector assign from range with "vector::assign length error" throw and realloc; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
