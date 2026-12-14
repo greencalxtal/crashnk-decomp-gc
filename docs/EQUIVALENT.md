@@ -3578,6 +3578,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28d758.cpp` | `fn_1_28D758` | 696 | 77.9 | AABB overlap + fn_1_280CE4 segment test + slot 0xC record emit (W11 audio) |
 | `rel/rel_28d758.cpp` | `fn_1_28DA10` | 76 | 40.8 | vec4 pair build from arg1 + mesh bounds (W11 audio) |
 | `rel/rel_28d758.cpp` | `fn_1_28DA5C` | 528 | 58.1 | box expand via fn_1_262018 + fn_1_2F1884/fn_1_2F1E90, uninitialized w (W11 audio) |
+| `rel/rel_27a8dc.cpp` | `fn_1_27A8DC` | 492 | 47.9 | vector alloc+copy of 0x60 elements with length guard (W11 audio) |
+| `rel/rel_27a8dc.cpp` | `fn_1_27AAC8` | 1096 | 38.4 | vector assign: shrink/append in place or grow+copy (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

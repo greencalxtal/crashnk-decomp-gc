@@ -20098,7 +20098,7 @@ rel/equiv_27a72c.cpp:
 rel/equiv_27a804.cpp:
 	.text       start:0x0027A804 end:0x0027A8DC
 
-auto/tu_27a8dc.cpp:
+rel/rel_27a8dc.cpp:
 	.text       start:0x0027A8DC end:0x0027AF10
 
 rel/twins/t_27af10.cpp:
