@@ -29,10 +29,9 @@ void fn_1_1F9380(void* arg0, void* entry, u32* count, s32** out1,
 }
 
 struct Entry {
-    f32 f00;  // 0x00
-    f32 f04;  // 0x04
-    f32 f08;  // 0x08
-    u8 pad0C[4];
+    f32 f00;        // 0x00
+    f32 f04;        // 0x04
+    f32 f08;        // 0x08
     void* payload;  // 0x0C
 };
 
