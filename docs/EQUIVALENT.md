@@ -3376,6 +3376,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2531e4.cpp` | `fn_1_253AD0` | 484 | 94.5 | deleting dtor: stamp lbl_1_data_35414, slot-2 sweeps, fn_1_253FE0, fn_1_236D24 frees, fn_1_236F64 free; scheduling differs (W10 vendor) |
 | `rel/rel_2531e4.cpp` | `fn_1_253CB4` | 160 | 95.0 | ctor: fn_1_241B54 base, stamp, zeroed fields, fn_1_2419F0, counter increment; scheduling differs (W10 vendor) |
 | `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 63.8 | vector assign-from-range (8-byte elements) with fprintf+abort length error and empty destroy tail loop; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_265268` | 120 | 95.6 | slot getter (+0x20/+0x34 counters); scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_2652E0` | 268 | 72.6 | slot release: decrement +0x34, fn_1_266CF0+fn_1_236F64 vec free, counter-zero erase; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_2653EC` | 652 | 73.9 | miss ctor building per-vertex edge lists (fn_1_2668D4 inserts), fn_1_266C00 resize; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_265678` | 880 | 85.4 | deserialize: flag-gated sections via fn_1_237424/73F4/7474 reads and fn_1_283FD8/fn_1_2665BC fills; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_2659E8` | 448 | 50.8 | hash insert: 33-polynomial %100000007 over s8 name bytes, fn_1_2667C0 lookup, deserialize on miss; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_265BA8` | 272 | 26.8 | hash erase via fn_1_266624 over the same polynomial hash; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_265E24` | 408 | 57.6 | unlink: hash erase, fn_1_97CE0 list erase, field frees, counter check returns 2; scheduling differs (W10 vendor) |
+| `rel/rel_265268.cpp` | `fn_1_265FBC` | 240 | 91.1 | ctor: stamp chain, fn_1_2325D4, fn_1_266E30/fn_1_266EB0 inits, zeroed counters; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
