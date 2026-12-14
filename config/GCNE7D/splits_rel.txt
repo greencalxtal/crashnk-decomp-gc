@@ -20465,7 +20465,7 @@ rel/rel_29408c.cpp:
 rel/rel_29417c.cpp:
 	.text       start:0x0029417C end:0x00294184
 
-auto/tu_294184.cpp:
+rel/rel_294184.cpp:
 	.text       start:0x00294184 end:0x002942C0
 
 rel/equiv_2942c0.cpp:

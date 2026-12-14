@@ -3529,6 +3529,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_293f64.cpp` | `fn_1_293F64` | 256 | 98.3 | slot-2 release of +0x80, kind switch allocating 8-byte stamped or 0x38 fn_1_2F30D4 objects; scheduling differs (W11 vendor) |
 | `rel/rel_29408c.cpp` | `fn_1_29408C` | 112 | 73.2 | flag byte at +0xA4, +0xA5 from slot-4 predicate on +0x80 object with flag passthrough; scheduling differs (W11 vendor) |
 | `rel/rel_29408c.cpp` | `fn_1_2940FC` | 128 | 74.0 | per-item +0x1B0-scaled vec3 accumulate into +0x80 over the +0x34 array gated by +0x18 bits; scheduling differs (W11 vendor) |
+| `rel/rel_294184.cpp` | `fn_1_294184` | 176 | 82.8 | gated pair loop: fn_1_2574E0 over +0x94/+0xA0 elements with +0x4C/+0x58 source words, +0xC->+0 copies; scheduling differs (W11 vendor) |
+| `rel/rel_294184.cpp` | `fn_1_294234` | 140 | 88.0 | same pair loop with zero values after fn_1_288A9C(arg0); scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
