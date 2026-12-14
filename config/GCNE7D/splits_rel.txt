@@ -21293,7 +21293,7 @@ auto/tu_2ea99c.cpp:
 rel/twins/t_2ed2c4.cpp:
 	.text       start:0x002ED2C4 end:0x002ED2D0
 
-auto/tu_2ed2d0.cpp:
+rel/rel_2ed2d0.cpp:
 	.text       start:0x002ED2D0 end:0x002EDC34
 
 rel/twins/t_2edc34.cpp:

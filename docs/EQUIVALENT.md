@@ -3871,3 +3871,7 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_283378.cpp` | `fn_1_284468` | 268 | 68.9 | slab test through fn_1_28262C and leaf append; call shape differs (W11 audio) |
 | `rel/rel_280ff4.cpp` | `fn_1_280FF4` | 836 | 34.4 | ray cast through fn_1_286F28 and hit-record fill; sqrt comes from fake_tgmath and the float schedule differs (W11 audio) |
 | `rel/rel_280ff4.cpp` | `fn_1_281338` | 1564 | 58.1 | triangle/edge acceptance walk with fn_1_2F1D44; loop shape and register use differ (W11 audio) |
+| `rel/rel_2ed2d0.cpp` | `fn_1_2ED308` | 520 | 91.0 | pool allocator entry: same calls, branches and field offsets; the base of the byte flag global is reused for its store (`lbzu` vs `lbz` + separate `lis`) and the phi registers around the fn_1_2BF428 path are swapped (W12-B) |
+| `rel/rel_2ed2d0.cpp` | `fn_1_2ED510` | 708 | 67.1 | 6-byte element append: same grow/copy/free calls and 8x unrolled copy; GC/2.7 colours total and the element pointer into r27/r31 where retail uses r26/r3 and rotates the halfword loads differently (W12-B) |
+| `rel/rel_2ed2d0.cpp` | `fn_1_2ED7D4` | 760 | 77.6 | 16-byte element append: same grow/copy/free calls and 8x unrolled float copy; register colouring differs (elems in r31 vs retail r30, n in r30 vs r31) (W12-B) |
+| `rel/rel_2ed2d0.cpp` | `fn_1_2EDACC` | 268 | 93.8 | destructor chain: every vtable stamp, release and the final 0x12 free is present; GC/2.7 puts self in r31 and the flag in r30 (retail r30/r31) and schedules one null check before the vtable store (W12-B) |
