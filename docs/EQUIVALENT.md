@@ -3552,6 +3552,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_296174.cpp` | `fn_1_2961E8` | 284 | 69.9 | dtor: stamp, slot-2 sweep over +0x20 array, fn_1_236D24 free, fn_1_296944(+8,fieldC), fn_1_297078, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
 | `rel/rel_296174.cpp` | `fn_1_296304` | 208 | 90.6 | dtor stamp chain, fn_1_2A6B1C(self,1), fn_1_2321F8 at +8, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
 | `rel/rel_296174.cpp` | `fn_1_2963D4` | 160 | 78.0 | 0x18 alloc + fn_1_296474 init, fn_1_23A1C8 append, fn_1_2965E4; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2965E4` | 64 | 92.4 | fn_1_2966E0(arg0+8,&key) slot +4 into fn_1_2969F0; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_296624` | 144 | 77.7 | fn_1_2968E0 iterator walk, slot-0x1C calls, fn_1_23A7E4 advance; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2966E0` | 284 | 74.8 | BST find-or-insert (+4 root, +0/+0xC links), fn_1_296E94/fn_1_296DF8/fn_1_296B14 on miss with fn_1_296AB4(obj,word) cleanups; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2967FC` | 120 | 83.2 | conditional fn_1_296AB4(arg0+4,word8) cleanup and fn_80006E00; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
