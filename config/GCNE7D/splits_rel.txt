@@ -19182,7 +19182,7 @@ rel/twins/t_252ab8.cpp:
 rel/twins/t_252ac4.cpp:
 	.text       start:0x00252AC4 end:0x00252AD4
 
-auto/tu_252ad4.cpp:
+rel/rel_252ad4.cpp:
 	.text       start:0x00252AD4 end:0x00253160
 
 rel/rel_253160.cpp:

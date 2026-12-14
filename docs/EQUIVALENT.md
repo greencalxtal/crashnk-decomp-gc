@@ -3324,6 +3324,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.7 | tree lower_bound by lexicographic key (cntlzw unsigned compares, last-left-turn candidate); scheduling differs (W10 vendor) |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 47.5 | vector<u16> insert of count copies with length_error throw, fast-path memmove or grow via fn_1_236CD0; broadcast-loop unrolling differs (W10 vendor) |
 | `rel/rel_2667c0.cpp` | `fn_1_266C00` | 128 | 96.2 | resize via fn_1_2673D8 grow / fn_1_2672D8 shrink; scheduling differs (W10 vendor) |
+| `rel/rel_252ad4.cpp` | `fn_1_252AD4` | 1544 | 76.8 | subspace validation: fn_1_23FA88 dump, gravity sqrtApprox warnings, RigidBodyCollection name-dup scan, interpenetration pass over fn_1_254570 pair list; scheduling differs (W10 vendor) |
+| `rel/rel_252ad4.cpp` | `fn_1_2530DC` | 132 | 85.6 | first-match slot-14 search over the +0x100 array; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
