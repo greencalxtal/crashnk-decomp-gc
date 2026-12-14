@@ -3545,6 +3545,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_287bb4.cpp` | `fn_1_287D60` | 76 | 60.5 | set +0x18 bit 0x20 from arg1, slot 0x1C(arg1==0,1) (W11 audio) |
 | `rel/rel_287bb4.cpp` | `fn_1_287DAC` | 192 | 55.5 | deleting dtor: vt chain, fn_1_2A6B1C(arg0,1), fn_1_2321F8(arg0+8,0) (W11 audio) |
 | `rel/rel_287bb4.cpp` | `fn_1_287E6C` | 36 | 64.4 | set +0x18 bit 0x80, clear 0x40 (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_2886FC` | 192 | 91.3 | append to arg0+0x74 list, rebuild, conditional fn_1_231E50 record append (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | dispatch on (arg2,arg3) to fn_1_288524/fn_1_288848, returns 0 (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 71.4 | unlink arg1/arg0 from each other's lists (fn_1_288FB0/fn_1_97CE0) (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 81.5 | slot 0x1C notify per item with fn_1_288638 context, store arg1 pair (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
