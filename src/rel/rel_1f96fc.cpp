@@ -35,6 +35,7 @@ struct Ref {
 struct Pool {
     u8 pad00[8];
     s32 f08;   // 0x08
+    u8 pad0C[4];
     Ref** f10;  // 0x10
     s32 f14;   // 0x14
 };
@@ -54,9 +55,11 @@ struct Arg0 {
 };
 
 struct ObjTable {
+    u8 pad00[8];
     s32 f08;    // 0x08
     s32 f0C;    // 0x0C
     void** f10;  // 0x10
+    u8 pad14[8];
     void (*f1C)(void*, s32);  // 0x1C
 };
 
@@ -65,6 +68,7 @@ struct Scene {
     struct SceneHolder* f10;  // 0x10
     u8 pad14[0x1C];
     s32 f30;  // 0x30
+    u8 pad34[0x10];
     s32* f44;  // 0x44
 };
 
