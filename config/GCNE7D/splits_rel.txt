@@ -21069,7 +21069,7 @@ rel/rel_2ab914.cpp:
 rel/rel_2ab91c.cpp:
 	.text       start:0x002AB91C end:0x002AB924
 
-auto/tu_2ab924.cpp:
+rel/rel_2ab924.cpp:
 	.text       start:0x002AB924 end:0x002ABE94
 
 rel/twins/t_2abe94.cpp:
