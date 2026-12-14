@@ -21245,8 +21245,11 @@ auto/tu_2b763c.cpp:
 rel/twins/t_2b94d4.cpp:
 	.text       start:0x002B94D4 end:0x002B94DC
 
-auto/tu_2b94dc.cpp:
-	.text       start:0x002B94DC end:0x002B9B4C
+rel/rel_2b94dc.cpp:
+	.text       start:0x002B94DC end:0x002B9840
+
+auto/tu_2b9840.cpp:
+	.text       start:0x002B9840 end:0x002B9B4C
 
 rel/twins/t_2b9b4c.cpp:
 	.text       start:0x002B9B4C end:0x002B9B7C
