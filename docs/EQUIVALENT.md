@@ -3557,6 +3557,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | copy pair into +0x5C/+0x60 and toggle record at +0x40 (W11 audio) |
 | `rel/rel_288df0.cpp` | `fn_1_288E64` | 176 | 64.5 | resize 0x10 list via fn_1_28A12C/fn_1_28A018 with zeroed temp (W11 audio) |
 | `rel/rel_288df0.cpp` | `fn_1_288F14` | 132 | 75.8 | deleting dtor: fn_1_236D24(*(arg0+0xC)), fn_1_236F64(arg0,0x10,0xF) (W11 audio) |
+| `rel/rel_28a67c.cpp` | `fn_1_28A67C` | 84 | 56.9 | vector assign wrapper (self-check then fn_1_28A6D0) (W11 audio) |
+| `rel/rel_28a67c.cpp` | `fn_1_28A6D0` | 412 | 59.6 | vector assign: grow via fn_1_236CD0 when needed, copy, set size (W11 audio) |
+| `rel/rel_28dee0.cpp` | `fn_1_28DEE0` | 520 | 62.4 | fn_1_28EB44 setup, vec4 copy + __frsqrte normalize, slot 0x20 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

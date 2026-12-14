@@ -20315,7 +20315,7 @@ rel/twins/t_28a590.cpp:
 rel/rel_28a5c8.cpp:
 	.text       start:0x0028A5C8 end:0x0028A67C
 
-auto/tu_28a67c.cpp:
+rel/rel_28a67c.cpp:
 	.text       start:0x0028A67C end:0x0028A86C
 
 rel/twins/t_28a86c.cpp:
@@ -20363,7 +20363,7 @@ rel/twins/t_28deb0.cpp:
 	.ctors      start:0x00000854 end:0x00000858
 	.bss        start:0x00066D08 end:0x00066D14 align:4
 
-auto/tu_28dee0.cpp:
+rel/rel_28dee0.cpp:
 	.text       start:0x0028DEE0 end:0x0028E16C
 
 rel/twins/t_28e16c.cpp:
