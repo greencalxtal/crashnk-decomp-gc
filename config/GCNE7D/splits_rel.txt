@@ -20596,7 +20596,7 @@ rel/twins/t_297e58.cpp:
 rel/twins/t_297e88.cpp:
 	.text       start:0x00297E88 end:0x00297EA8
 
-auto/tu_297ea8.cpp:
+rel/rel_297ea8.cpp:
 	.text       start:0x00297EA8 end:0x002987B4
 
 rel/rel_2987b4.cpp:
