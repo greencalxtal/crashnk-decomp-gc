@@ -18,10 +18,9 @@ extern char lbl_1_data_35B44[];
 extern float lbl_1_rodata_1A028;
 extern f32 lbl_1_bss_68C50[];
 
+extern "C" {
 double floor(double);
 double ceil(double);
-
-extern "C" {
 void* fn_1_25BFC0(void* arg0, void* arg1, void* arg2, void* arg3,
                   void* arg4, s32 arg5);
 void* fn_1_25C2CC(void* arg0, s16 arg1);
