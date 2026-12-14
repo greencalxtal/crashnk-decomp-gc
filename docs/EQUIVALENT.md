@@ -3521,6 +3521,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_27a6bc.cpp` | `fn_1_27A6BC` | 112 | 94.6 | heap sift-down insert of *arg3; register allocation for idx/child differs (W11 audio) |
 | `rel/rel_277900.cpp` | `fn_1_277900` | 148 | 74.1 | resize 0x18 list: grow via fn_1_279C44+temp, shrink via fn_1_279AB8; scheduling differs (W11 audio) |
 | `rel/rel_277900.cpp` | `fn_1_277994` | 100 | 84.0 | deleting dtor: fn_1_2759A4(arg0,0), fn_80006E00 for s16 flag>0 (W11 audio) |
+| `rel/rel_277200.cpp` | `fn_1_277200` | 164 | 60.5 | resize 0x34 list: grow via fn_1_2794AC+temp, release tmp+0x24 handle, shrink via fn_1_2792E0 (W11 audio) |
+| `rel/rel_277200.cpp` | `fn_1_2772A4` | 116 | 75.9 | deleting dtor: fn_1_2759A4(arg0+0x24,0), fn_80006E00 for s16 flag>0 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

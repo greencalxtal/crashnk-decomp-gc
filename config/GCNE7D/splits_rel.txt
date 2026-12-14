@@ -20023,7 +20023,7 @@ auto/tu_2766e4.cpp:
 rel/equiv_277164.cpp:
 	.text       start:0x00277164 end:0x00277200
 
-auto/tu_277200.cpp:
+rel/rel_277200.cpp:
 	.text       start:0x00277200 end:0x00277318
 
 rel/twins/t_277318.cpp:
