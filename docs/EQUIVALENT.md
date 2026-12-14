@@ -3409,6 +3409,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26f81c.cpp` | `fn_1_27089C` | 380 | 62.6 | flag sweep calling fn_1_270A54, then fn_1_262EAC; scheduling differs (W10 vendor) |
 | `rel/rel_26f81c.cpp` | `fn_1_270A18` | 60 | 100.0 | wrapper fn_1_270A54 + fn_1_262EAC(self,1,0) (W10 vendor) |
 | `rel/rel_26f81c.cpp` | `fn_1_270A54` | 776 | 60.3 | recursive unlink: slot-7 call, fn_1_23A1C8 append, fn_1_2632EC pair insert; scheduling differs (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26D35C` | 1484 | 41.3 | tri-list contact test: slot-10 fill, fn_1_280FF4 distance, fn_1_26B18C gate, record append; scheduling differs (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 34.2 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; scheduling differs (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26E7A4` | 264 | 32.4 | record builder: stamp chain, pair words, vec word copy with byte at +0x50 (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26E8AC` | 108 | 96.3 | list deleting dtor: fn_1_236F64 if cap positive, fn_80006E00 if arg1>0 (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
