@@ -3570,6 +3570,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28a89c.cpp` | `fn_1_28A914` | 208 | 61.2 | deleting dtor: vt 3683C/3663C/33E84, fn_1_2A6B1C twice (W11 audio) |
 | `rel/rel_28a89c.cpp` | `fn_1_28A9E4` | 352 | 72.7 | deleting dtor with singleton releases fn_1_264330/264468 family (W11 audio) |
 | `rel/rel_28a89c.cpp` | `fn_1_28AB44` | 252 | 60.4 | alloc 0x200 + fn_1_28A8A4 + conditional fn_1_28AFDC family + fn_1_28F3D0 (W11 audio) |
+| `rel/rel_27f564.cpp` | `fn_1_27F564` | 656 | 64.7 | slot 0x38 projection + dot excess vs arg1 bounds, arg2 record fill (W11 audio) |
+| `rel/rel_27f564.cpp` | `fn_1_27F7F4` | 428 | 51.9 | best-vertex search through +0x1F4 index groups (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -20149,7 +20149,7 @@ rel/equiv_27f04c.cpp:
 rel/equiv_27f2d8.cpp:
 	.text       start:0x0027F2D8 end:0x0027F564
 
-auto/tu_27f564.cpp:
+rel/rel_27f564.cpp:
 	.text       start:0x0027F564 end:0x0027F9A0
 
 rel/equiv_27f9a0.cpp:
