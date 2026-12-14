@@ -3604,6 +3604,229 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2824d4.cpp` | `fn_1_282588` | 164 | 40.7 | same 7-plane interval fold for one vertex (dot -/+ k*|n|^2 with a swap): loop scheduling and the plane base differ (W11 audio) |
 | `rel/rel_2824d4.cpp` | `fn_1_28262C` | 360 | 47.8 | slab test of a segment against the 7 planes with the normalisation branches; same tests and early exits, different register use and loop schedule (W11 audio) |
 | `rel/rel_2824d4.cpp` | `fn_1_282794` | 600 | 55.1 | 8 box corners transformed by fn_1_2F1F24(arg2,arg1+0x20) and folded onto the 7 planes; the corner loop is not unrolled like retail (W11 audio) |
+| `rel/rel_292080.cpp` | `fn_1_292080` | 124 | 79.1 | walk +0x290 array calling fn_1_23A1C8(arg1, arg1->f8+arg1->f4*4, 1, item); scheduling differs (W11 vendor) |
+| `rel/rel_292080.cpp` | `fn_1_2920FC` | 132 | 76.1 | copy lbl_1_bss_68C50 quad twice to +0x60..7C, rodata float to +0x80..98, fn_1_287D60(arg0, arg1 passthrough); scheduling differs (W11 vendor) |
+| `rel/rel_292080.cpp` | `fn_1_2921A8` | 48 | 87.9 | byte store at +0x58 of each +0x290 array element; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292208` | 960 | 66.5 | quaternion/position integrate by farg0: fn_1_5B004 product, frsqrte normalise, unset f31 at +0x5C as 0.0f, fn_1_290890(arg0); scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_2925C8` | 848 | 70.0 | integrate with previous-pose copy at +0x150, fn_1_290890+fn_1_293394 refresh, farg6 stored at +0x3C; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_2929A4` | 1364 | 65.6 | bounding-volume update from +0x290 array slot-0x28 fits, tolerance tests vs arg4 fields, returns inside flag; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292EF8` | 88 | 47.0 | reset bounds to lbl_1_bss_66D3C (unset f0 lanes as 0.0f) when both flags set, fn_1_287C34(arg0,arg1,arg2) byte passthrough; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292F50` | 1024 | 53.2 | element arrays via fn_1_236CD0+fn_800071D4(block,ctor,0,size,count), slot-0x30 fill, fn_1_290A30 average, covariance via fn_1_2F10CC/fn_1_2F1188, fn_1_28FF3C, frees; scheduling differs (W11 vendor) |
+| `rel/rel_293394.cpp` | `fn_1_293394` | 88 | 93.6 | fn_1_28F20C on each s32 element of the +0x290 array; scheduling differs (W11 vendor) |
+| `rel/rel_2934cc.cpp` | `fn_1_2934CC` | 48 | 99.2 | slot-2 call on the +0x1E0 object; scheduling differs (W11 vendor) |
+| `rel/rel_2934cc.cpp` | `fn_1_2934FC` | 96 | 76.6 | fn_1_2F1DAC(arg0+0xA0 transform, arg1) into stack vec4, slot-5 call on +0x1E0 object; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293564` | 232 | 26.7 | slot-3 fill of +0x1E0 object into stack vec8, copy, fn_1_262018(bufB, arg1+0x60, bufA[6]), store to arg0; loop/register form differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_29364C` | 716 | 73.7 | gated slot-3 fill, fn_1_28EE64, fn_1_262018, fn_1_293918/fn_1_2F1884/fn_1_2F1DAC into arg0+0x40, else-branch slot-4 defaults; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293918` | 68 | 85.8 | vec4 copy arg1->arg0 (8 floats); scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_29395C` | 468 | 69.9 | fn_1_293B30 defaults into stack temp, fn_1_236D64(0x1F0) alloc, fn_1_28EB44(created, field14, arg1, f, arg0+0x60), stamp+field copies; scheduling differs (W11 vendor) |
+| `rel/rel_293564.cpp` | `fn_1_293C20` | 300 | 71.9 | vector assign of [arg1,arg2) 8-byte elements with length_error throw (fn_1_258AA8/fn_800081C4); scheduling differs (W11 vendor) |
+| `rel/rel_293d7c.cpp` | `fn_1_293D7C` | 164 | 63.0 | ctor: fn_1_287EC4(arg0,1), stamps at +0/+0x14, zeroed +0x80..A5 with rodata float at +0x88, fn_1_293F64/fn_1_288E64 inits; scheduling differs (W11 vendor) |
+| `rel/rel_293d7c.cpp` | `fn_1_293E20` | 224 | 80.0 | deleting dtor: stamps, slot-2 on +0x80 object, fn_1_2894F0 cleanups, fn_1_2881F8, fn_1_236F64(arg0,field4,8) when flag>0; scheduling differs (W11 vendor) |
+| `rel/rel_293f64.cpp` | `fn_1_293F64` | 256 | 98.3 | slot-2 release of +0x80, kind switch allocating 8-byte stamped or 0x38 fn_1_2F30D4 objects; scheduling differs (W11 vendor) |
+| `rel/rel_29408c.cpp` | `fn_1_29408C` | 112 | 73.2 | flag byte at +0xA4, +0xA5 from slot-4 predicate on +0x80 object with flag passthrough; scheduling differs (W11 vendor) |
+| `rel/rel_29408c.cpp` | `fn_1_2940FC` | 128 | 74.0 | per-item +0x1B0-scaled vec3 accumulate into +0x80 over the +0x34 array gated by +0x18 bits; scheduling differs (W11 vendor) |
+| `rel/rel_294184.cpp` | `fn_1_294184` | 176 | 82.8 | gated pair loop: fn_1_2574E0 over +0x94/+0xA0 elements with +0x4C/+0x58 source words, +0xC->+0 copies; scheduling differs (W11 vendor) |
+| `rel/rel_294184.cpp` | `fn_1_294234` | 140 | 88.0 | same pair loop with zero values after fn_1_288A9C(arg0); scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_29435C` | 180 | 47.1 | slot-0x54 stride dispatch over +0x34 array to fn_1_291498/fn_1_2396C0 by +0x18 bits; scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_294410` | 196 | 55.0 | same dispatch via fn_1_291764 plus stride accumulate into *arg2; scheduling differs (W11 vendor) |
+| `rel/rel_29435c.cpp` | `fn_1_2944D4` | 160 | 72.1 | slot-0x64(arg0,arg2), slot-0x4C(arg0,arg1 pair,pair0), slot-0x58(arg0,arg3,&out0); scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294610` | 88 | 95.0 | fn_1_292918 over every +0x34 array item; scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294668` | 304 | 60.3 | history record at +0x40 slot +0x68 (fabs int-diff + float diff), fn_1_292918/fn_1_292208 integrate items; scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294798` | 1732 | 53.2 | +0x88-step interpolation between history slots (slot 0x60/0x94/0xA0/0x4C/0x58 updates, slot-3 fills on +0x80, floor/ceil carry, +0x68 toggle); scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294EB4` | 320 | 28.8 | stamps, fn_1_28EB44(arg0,0x1000,arg1,farg1,arg2), +0x1E0 store, vec8 blend via fn_1_294FF4; scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294FF4` | 172 | 46.7 | vec4 halves averaged around scaled sums (unset f11 lanes as 0.0f); scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294E8C`, `fn_1_294E94`, `fn_1_294E9C`, `fn_1_294EA4`, `fn_1_294EAC` | 8 each | 0.0 | this-adjustment thunks (arg0-0x14): C call/return instead of retail tail branch, objdiff unscorable (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295180` | 148 | 77.0 | factory: fn_1_236D64(0x1F0,8), fn_1_294EB4(tmp,arg1,arg0+0x60,f1e0,f134), fn_1_28F3D0, field copies; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295214` | 532 | 75.9 | pose build from slot fills, fn_1_28EE64/fn_1_262018, frsqrte normalise with __float_nan; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295428` | 1912 | 70.3 | large pose/volume builder with slot-3 fills, fn_1_2F1DAC transforms, __float_nan fallbacks; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295BA0` | 240 | 62.3 | gate snapshot over +0x34 array; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295C90` | 372 | 65.9 | item integrate loop; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295E04` | 468 | 58.5 | item integrate loop variant; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295FD8` | 240 | 91.8 | deleting dtor stamp chain, fn_1_2A6B1C(self,1) twice, fn_1_236F64(arg0,field4,8); scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_2960C8` | 116 | 61.8 | fn_1_2F1DAC transform, radius test vs +0x1E0 squared; scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_296174` | 116 | 80.6 | ctor stamps, fn_1_2969D0 at +8, zeroed +0x18..20; scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_2961E8` | 284 | 69.9 | dtor: stamp, slot-2 sweep over +0x20 array, fn_1_236D24 free, fn_1_296944(+8,fieldC), fn_1_297078, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_296304` | 208 | 90.6 | dtor stamp chain, fn_1_2A6B1C(self,1), fn_1_2321F8 at +8, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_2963D4` | 160 | 78.0 | 0x18 alloc + fn_1_296474 init, fn_1_23A1C8 append, fn_1_2965E4; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2965E4` | 64 | 92.4 | fn_1_2966E0(arg0+8,&key) slot +4 into fn_1_2969F0; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_296624` | 144 | 77.7 | fn_1_2968E0 iterator walk, slot-0x1C calls, fn_1_23A7E4 advance; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2966E0` | 284 | 74.8 | BST find-or-insert (+4 root, +0/+0xC links), fn_1_296E94/fn_1_296DF8/fn_1_296B14 on miss with fn_1_296AB4(obj,word) cleanups; scheduling differs (W11 vendor) |
+| `rel/rel_2965e4.cpp` | `fn_1_2967FC` | 120 | 83.2 | conditional fn_1_296AB4(arg0+4,word8) cleanup and fn_80006E00; scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_2968E0` | 100 | 78.2 | BST predecessor-slot search (+4 root, +0/+0xC links); scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_296944` | 140 | 91.4 | recursive BST free (children +0/+4, fn_1_296AB4 sub cleanup, fn_1_236D24); auto_inline off vs retail unroll, scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_2969D0` | 32 | 22.5 | node init: zeroed links, flag byte at +8, +0xC self-slot; scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296B14` | 412 | 62.7 | insert alloc 0x1C with value copy via fn_1_296DF8, length_error throw; EH landing pads omitted (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296CB0` | 328 | 75.1 | insert alloc 0x10 with word copy, length_error throw; EH landing pads omitted (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296DF8` | 156 | 64.8 | value clone: fn_1_296EB4 child clone, parent/lowbit links, leftmost walk; scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296E94` | 32 | 22.5 | empty node init (+8 self-slot overwrite); scheduling differs (W11 vendor) |
+| `rel/rel_296b14.cpp` | `fn_1_296EB4` | 356 | 2.1 | recursive node clone with parent/lowbit links and value copy; EH landing pads omitted, objdiff near-zero after pad removal (W11 vendor) |
+| `rel/rel_297214.cpp` | `fn_1_297214` | 68 | 85.8 | eight-float field copy arg1->arg0; scheduling differs (W11 vendor) |
+| `rel/rel_297260.cpp` | `fn_1_297260` | 656 | 74.7 | scheduling differs (W11 vendor) |
+| `rel/rel_297260.cpp` | `fn_1_2974F0` | 92 | 65.3 | scheduling differs (W11 vendor) |
+| `rel/rel_297260.cpp` | `fn_1_29754C` | 1416 | 30.6 | scheduling differs (W11 vendor) |
+| `rel/rel_297260.cpp` | `fn_1_297AD4` | 124 | 41.0 | scheduling differs (W11 vendor) |
+| `rel/rel_297260.cpp` | `fn_1_297B50` | 376 | 32.2 | scheduling differs (W11 vendor) |
+| `rel/rel_297ea8.cpp` | `fn_1_297EA8` | 2084 | 62.4 | field copies, frsqrte vec3 normalise, fn_1_297B50/fn_1_2A0364/fn_1_2A0400 blends (unset stack lanes as zero); scheduling differs (W11 vendor) |
+| `rel/rel_2987bc.cpp` | `fn_1_2987BC` | 2748 | 48.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2987bc.cpp` | `fn_1_299278` | 1052 | 37.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2987bc.cpp` | `fn_1_299694` | 1176 | 21.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2987bc.cpp` | `fn_1_299B2C` | 580 | 65.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2987bc.cpp` | `fn_1_299D70` | 104 | 25.9 | scheduling differs (W11 vendor) |
+| `rel/rel_299eac.cpp` | `fn_1_299EAC` | 536 | 51.9 | scheduling differs (W11 vendor) |
+| `rel/rel_299eac.cpp` | `fn_1_29A0C4` | 264 | 72.3 | scheduling differs (W11 vendor) |
+| `rel/rel_299eac.cpp` | `fn_1_29A1CC` | 804 | 26.6 | scheduling differs (W11 vendor) |
+| `rel/rel_299eac.cpp` | `fn_1_29A4F0` | 192 | 63.8 | scheduling differs (W11 vendor) |
+| `rel/rel_299eac.cpp` | `fn_1_29A5B0` | 436 | 50.0 | scheduling differs (W11 vendor) |
+| `rel/rel_29a8ac.cpp` | `fn_1_29A8AC` | 148 | 64.7 | ctor: fn_1_2A0F58(arg0,0,arg2,arg3,-1,arg5), stamps, +0x14=arg1, fn_1_2A092C(field14,arg0,arg5); scheduling differs (W11 vendor) |
+| `rel/rel_29aa24.cpp` | `fn_1_29AA24` | 1312 | 48.8 | scheduling differs (W11 vendor) |
+| `rel/rel_29aa24.cpp` | `fn_1_29AF44` | 216 | 96.8 | scheduling differs (W11 vendor) |
+| `rel/rel_29b024.cpp` | `fn_1_29B024` | 2068 | 40.2 | scheduling differs (W11 vendor) |
+| `rel/rel_29b024.cpp` | `fn_1_29B838` | 616 | 65.3 | scheduling differs (W11 vendor) |
+| `rel/rel_29b024.cpp` | `fn_1_29BAA0` | 108 | 31.2 | scheduling differs (W11 vendor) |
+| `rel/rel_29bc00.cpp` | `fn_1_29BC00` | 308 | 89.7 | word/float field copy arg1->arg0; scheduling differs (W11 vendor) |
+| `rel/rel_29bddc.cpp` | `fn_1_29BDDC` | 1208 | 77.3 | scheduling differs (W11 vendor) |
+| `rel/rel_29bddc.cpp` | `fn_1_29C294` | 200 | 45.9 | scheduling differs (W11 vendor) |
+| `rel/rel_29bddc.cpp` | `fn_1_29C35C` | 2384 | 37.8 | scheduling differs (W11 vendor) |
+| `rel/rel_29bddc.cpp` | `fn_1_29CD10` | 32 | 98.8 | scheduling differs (W11 vendor) |
+| `rel/rel_29bddc.cpp` | `fn_1_29CD30` | 132 | 97.0 | scheduling differs (W11 vendor) |
+| `rel/rel_29ce14.cpp` | `fn_1_29CE44` | 292 | 59.6 | scheduling differs (W11 vendor) |
+| `rel/rel_29ce14.cpp` | `fn_1_29CF68` | 292 | 59.6 | scheduling differs (W11 vendor) |
+| `rel/rel_29ce14.cpp` | `fn_1_29D08C` | 376 | 0.0 | rotation build via cos/sin and fn_1_29CE44; objdiff unscorable after reorder (W11 vendor) |
+| `rel/rel_29d234.cpp` | `fn_1_29D234` | 52 | 95.4 | zero-init with 1.0f at +0xC; scheduling differs (W11 vendor) |
+| `rel/rel_29d298.cpp` | `fn_1_29D298` | 876 | 63.6 | scheduling differs (W11 vendor) |
+| `rel/rel_29d298.cpp` | `fn_1_29D604` | 1428 | 68.1 | scheduling differs (W11 vendor) |
+| `rel/rel_29dbc8.cpp` | `fn_1_29DBEC` | 624 | 69.3 | scheduling differs (W11 vendor) |
+| `rel/rel_29dbc8.cpp` | `fn_1_29DE5C` | 176 | 81.9 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29DF14` | 224 | 44.7 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29DFF4` | 1348 | 39.2 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29E538` | 708 | 47.8 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29E7FC` | 200 | 44.0 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29E8C4` | 2768 | 34.4 | scheduling differs (W11 vendor) |
+| `rel/rel_29df14.cpp` | `fn_1_29F3F8` | 132 | 97.0 | scheduling differs (W11 vendor) |
+| `rel/rel_29f4ac.cpp` | `fn_1_29F4AC` | 1036 | 61.1 | two fn_1_297B50 builds, frsqrte vec3 normalises, cross-multiply into arg0 via fn_1_2A0464/fn_1_2A0384; scheduling differs (W11 vendor) |
+| `rel/rel_29f8e8.cpp` | `fn_1_29F8E8` | 200 | 64.6 | quat-to-3x3 rotation matrix build; scheduling differs (W11 vendor) |
+| `rel/rel_29fa00.cpp` | `fn_1_29FA00` | 76 | 87.3 | scheduling differs (W11 vendor) |
+| `rel/rel_29fa00.cpp` | `fn_1_29FA4C` | 128 | 7.7 | scheduling differs (W11 vendor) |
+| `rel/rel_29fad4.cpp` | `fn_1_29FAD4` | 468 | 83.9 | scheduling differs (W11 vendor) |
+| `rel/rel_29fad4.cpp` | `fn_1_29FCA8` | 92 | 60.3 | scheduling differs (W11 vendor) |
+| `rel/rel_29fad4.cpp` | `fn_1_29FD04` | 1204 | 31.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a028c.cpp` | `fn_1_2A028C` | 100 | 89.4 | four vec3 row copies into arg0 matrix; scheduling differs (W11 vendor) |
+| `rel/rel_2a0384.cpp` | `fn_1_2A0384` | 124 | 40.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0384.cpp` | `fn_1_2A0400` | 100 | 60.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0384.cpp` | `fn_1_2A0464` | 100 | 60.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a04f8.cpp` | `fn_1_2A04F8` | 448 | 66.0 | larger-axis cross product normalised into arg0; scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A071C` | 228 | 90.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A080C` | 156 | 51.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A08A8` | 132 | 57.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A092C` | 252 | 74.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A0A28` | 620 | 30.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A0C94` | 108 | 92.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a06e8.cpp` | `fn_1_2A0D00` | 108 | 92.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0d80.cpp` | `fn_1_2A0D80` | 136 | 76.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0d80.cpp` | `fn_1_2A0E08` | 136 | 76.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0ec4.cpp` | `fn_1_2A0EC4` | 148 | 91.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0ec4.cpp` | `fn_1_2A0F58` | 76 | 66.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a0ec4.cpp` | `fn_1_2A0FA4` | 132 | 90.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1058.cpp` | `fn_1_2A1058` | 580 | 38.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1058.cpp` | `fn_1_2A129C` | 192 | 83.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2a138c.cpp` | `fn_1_2A138C` | 208 | 71.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a138c.cpp` | `fn_1_2A145C` | 380 | 40.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a16d0.cpp` | `fn_1_2A16D0` | 140 | 92.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a16d0.cpp` | `fn_1_2A175C` | 240 | 75.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a16d0.cpp` | `fn_1_2A184C` | 176 | 84.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1d88.cpp` | `fn_1_2A1D88` | 32 | 22.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A1FD0` | 164 | 84.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A2074` | 1572 | 65.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A2698` | 164 | 82.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A273C` | 1128 | 69.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A2BA4` | 1916 | 68.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A3320` | 1516 | 67.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a1f60.cpp` | `fn_1_2A390C` | 204 | 88.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a3a38.cpp` | `fn_1_2A3A38` | 344 | 50.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a3a38.cpp` | `fn_1_2A3B90` | 1556 | 57.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a3a38.cpp` | `fn_1_2A41A4` | 60 | 72.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a4210.cpp` | `fn_1_2A425C` | 156 | 93.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a4210.cpp` | `fn_1_2A42F8` | 748 | 0.0 | objdiff unscorable (W11 vendor) |
+| `rel/rel_2a4210.cpp` | `fn_1_2A45E4` | 120 | 54.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a468c.cpp` | `fn_1_2A468C` | 428 | 60.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a468c.cpp` | `fn_1_2A4838` | 88 | 63.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a4928.cpp` | `fn_1_2A4928` | 312 | 77.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a4928.cpp` | `fn_1_2A4B38` | 860 | 15.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2a4928.cpp` | `fn_1_2A4E94` | 372 | 0.0 | objdiff unscorable (W11 vendor) |
+| `rel/rel_2a5064.cpp` | `fn_1_2A5064` | 72 | 77.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a519c.cpp` | `fn_1_2A519C` | 96 | 95.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a519c.cpp` | `fn_1_2A51FC` | 252 | 86.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2a52fc.cpp` | `fn_1_2A52FC` | 640 | 61.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a52fc.cpp` | `fn_1_2A557C` | 644 | 34.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a52fc.cpp` | `fn_1_2A5800` | 620 | 80.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a5a9c.cpp` | `fn_1_2A5AE8` | 144 | 92.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2a5a9c.cpp` | `fn_1_2A5B78` | 480 | 0.0 | objdiff unscorable (W11 vendor) |
+| `rel/rel_2a5a9c.cpp` | `fn_1_2A5D58` | 1420 | 68.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2a5a9c.cpp` | `fn_1_2A62E4` | 112 | 78.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2a63b4.cpp` | `fn_1_2A63B4` | 520 | 18.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a63b4.cpp` | `fn_1_2A65BC` | 1268 | 53.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2a63b4.cpp` | `fn_1_2A6AB0` | 60 | 72.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6b1c.cpp` | `fn_1_2A6B1C` | 260 | 65.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6b1c.cpp` | `fn_1_2A6C20` | 200 | 0.0 | objdiff unscorable (W11 vendor) |
+| `rel/rel_2a6d18.cpp` | `fn_1_2A6D18` | 48 | 99.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6de4.cpp` | `fn_1_2A6DE4` | 116 | 69.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6e58.cpp` | `fn_1_2A6E58` | 1100 | 66.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A7358` | 1044 | 46.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A776C` | 764 | 38.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A7A68` | 1292 | 30.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A7F74` | 364 | 89.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A80E0` | 476 | 40.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A82BC` | 432 | 44.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a72d0.cpp` | `fn_1_2A846C` | 268 | 86.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a85a8.cpp` | `fn_1_2A85C8` | 168 | 89.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2a85a8.cpp` | `fn_1_2A8670` | 168 | 88.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a85a8.cpp` | `fn_1_2A8718` | 360 | 85.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2a88b8.cpp` | `fn_1_2A88B8` | 156 | 47.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a88b8.cpp` | `fn_1_2A8954` | 252 | 9.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a88b8.cpp` | `fn_1_2A8A50` | 296 | 76.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2a8be4.cpp` | `fn_1_2A8C28` | 1336 | 67.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2a8be4.cpp` | `fn_1_2A9160` | 2052 | 57.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2a8be4.cpp` | `fn_1_2A9964` | 1108 | 42.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2a9e20.cpp` | `fn_1_2A9E20` | 188 | 56.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a9e20.cpp` | `fn_1_2A9EDC` | 440 | 74.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa0c4.cpp` | `fn_1_2AA0C4` | 372 | 70.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa3d8.cpp` | `fn_1_2AA3D8` | 468 | 84.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa3d8.cpp` | `fn_1_2AA5AC` | 212 | 66.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa3d8.cpp` | `fn_1_2AA680` | 212 | 66.4 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa3d8.cpp` | `fn_1_2AA754` | 168 | 43.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa3d8.cpp` | `fn_1_2AA7FC` | 168 | 43.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa8ac.cpp` | `fn_1_2AA8AC` | 36 | 75.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa8e0.cpp` | `fn_1_2AA8F0` | 248 | 82.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2aa8e0.cpp` | `fn_1_2AA9E8` | 168 | 43.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaa98.cpp` | `fn_1_2AAA98` | 456 | 62.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaa98.cpp` | `fn_1_2AAC60` | 112 | 95.0 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaa98.cpp` | `fn_1_2AACD0` | 116 | 99.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaa98.cpp` | `fn_1_2AAD44` | 96 | 88.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaa98.cpp` | `fn_1_2AADA4` | 272 | 73.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AAF54` | 256 | 34.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AB054` | 304 | 68.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AB184` | 100 | 38.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AB1E8` | 300 | 67.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AB314` | 1108 | 33.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2aaf54.cpp` | `fn_1_2AB768` | 136 | 21.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2ab924.cpp` | `fn_1_2AB974` | 272 | 62.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2ab924.cpp` | `fn_1_2ABA84` | 124 | 86.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2ab924.cpp` | `fn_1_2ABB00` | 148 | 48.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2ab924.cpp` | `fn_1_2ABB94` | 696 | 42.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2ab924.cpp` | `fn_1_2ABE4C` | 72 | 83.3 | scheduling differs (W11 vendor) |
+| `rel/rel_2abec8.cpp` | `fn_1_2ABEC8` | 232 | 76.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2ac020.cpp` | `fn_1_2AC020` | 248 | 85.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2ac288.cpp` | `fn_1_2AC288` | 124 | 10.6 | scheduling differs (W11 vendor) |
+| `rel/rel_2ac288.cpp` | `fn_1_2AC304` | 1416 | 57.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2ac288.cpp` | `fn_1_2AC88C` | 2340 | 33.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 49.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 47.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 14.5 | scheduling differs (W11 vendor) |
+| `rel/rel_2aeae4.cpp` | `fn_1_2AEAE4` | 120 | 24.8 | scheduling differs (W11 vendor) |
+| `rel/rel_2aeae4.cpp` | `fn_1_2AEB5C` | 1416 | 57.2 | scheduling differs (W11 vendor) |
+| `rel/rel_2aeae4.cpp` | `fn_1_2AF0E4` | 2496 | 31.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 39.9 | projection wrapper: two points through the matrix at mat+0x10, six fixed-point bounds plus w packed into a 14-word context; same stores and order, GC/2.7 schedules the conversions between them differently |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 65.0 | bytecode interpreter: jump-table dispatch over 0x00-0x6F, segment clip tests, shadow context copy and 16-entry register file, vertex push through fn_1_236A84; every case, field offset and call traced from the asm, the frame and register allocation differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

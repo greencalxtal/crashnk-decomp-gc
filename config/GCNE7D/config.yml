@@ -46,6 +46,7 @@ modules:
   - fn_1_257F38     # nothing references this leaf (rel_257f38)
   - fn_1_25A358     # nothing references this leaf (rel_25a358)
   - fn_1_25A3EC     # nothing references this leaf (rel_25a3ec)
+  - fn_1_2A163C     # nothing references this free wrapper (rel_2a163c)
   # The retail REL has a lis/addi pair (HA+LO) to .text+0x24F0 that dtk's
   # relocation analysis drops (the target has no symbol of its own). Re-add
   # them explicitly: fn_1_2394 + 0x15C == .text+0x24F0.
