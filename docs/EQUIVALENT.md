@@ -3670,6 +3670,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2a63b4.cpp` | `fn_1_2A63B4` | 520 | 18.0 | scheduling differs (W11 vendor) |
 | `rel/rel_2a63b4.cpp` | `fn_1_2A65BC` | 1268 | 53.0 | scheduling differs (W11 vendor) |
 | `rel/rel_2a63b4.cpp` | `fn_1_2A6AB0` | 60 | 72.7 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6b1c.cpp` | `fn_1_2A6B1C` | 260 | 65.1 | scheduling differs (W11 vendor) |
+| `rel/rel_2a6b1c.cpp` | `fn_1_2A6C20` | 200 | 0.0 | objdiff unscorable (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
