@@ -20433,7 +20433,7 @@ rel/rel_293394.cpp:
 rel/equiv_2933ec.cpp:
 	.text       start:0x002933EC end:0x002934CC
 
-auto/tu_2934cc.cpp:
+rel/rel_2934cc.cpp:
 	.text       start:0x002934CC end:0x0029355C
 
 rel/twins/t_29355c.cpp:

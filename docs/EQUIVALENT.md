@@ -3517,6 +3517,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_292208.cpp` | `fn_1_292EF8` | 88 | 47.0 | reset bounds to lbl_1_bss_66D3C (unset f0 lanes as 0.0f) when both flags set, fn_1_287C34(arg0,arg1,arg2) byte passthrough; scheduling differs (W11 vendor) |
 | `rel/rel_292208.cpp` | `fn_1_292F50` | 1024 | 53.2 | element arrays via fn_1_236CD0+fn_800071D4(block,ctor,0,size,count), slot-0x30 fill, fn_1_290A30 average, covariance via fn_1_2F10CC/fn_1_2F1188, fn_1_28FF3C, frees; scheduling differs (W11 vendor) |
 | `rel/rel_293394.cpp` | `fn_1_293394` | 88 | 93.6 | fn_1_28F20C on each s32 element of the +0x290 array; scheduling differs (W11 vendor) |
+| `rel/rel_2934cc.cpp` | `fn_1_2934CC` | 48 | 99.2 | slot-2 call on the +0x1E0 object; scheduling differs (W11 vendor) |
+| `rel/rel_2934cc.cpp` | `fn_1_2934FC` | 96 | 76.6 | fn_1_2F1DAC(arg0+0xA0 transform, arg1) into stack vec4, slot-5 call on +0x1E0 object; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
