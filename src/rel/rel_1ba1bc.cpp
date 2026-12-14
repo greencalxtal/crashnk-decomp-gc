@@ -99,9 +99,16 @@ static inline ListObj* makeList(s32 count, char* vt1, char* vt2, char* vt3, s32 
     return obj;
 }
 
-static inline void callSlot3(ListObj* list, s32* kind) {
+// The list append copies the two adjacent words {kind, val}; keep
+// them in one struct so the compiler cannot separate them.
+struct Tag {
+    s32 kind;
+    s32 val;
+};
+
+static inline void callSlot3(ListObj* list, Tag* tag) {
     void** vt = *(void***)((char*)list + 8);
-    ((void (*)(ListObj*, s32*))vt[3])(list, kind);
+    ((void (*)(ListObj*, Tag*))vt[3])(list, tag);
 }
 
 extern "C" ListObj* fn_1_1BA1BC(Reader* arg0) {
@@ -111,19 +118,19 @@ extern "C" ListObj* fn_1_1BA1BC(Reader* arg0) {
         result = makeList(count, lbl_1_data_24B9C, lbl_1_data_24BA8, lbl_1_data_24BB8, 8);
     }
     for (s32 i = 0; i < count; i++) {
-        s32 kind = -1;
-        s32 val = -1;
-        kind = read32(arg0);
-        switch (kind) {
+        Tag tag;
+        tag.kind = -1;
+        tag.val = -1;
+        tag.kind = read32(arg0);
+        switch (tag.kind) {
         case 1:
-            val = read32(arg0);
+            tag.val = read32(arg0);
             break;
         case 0:
-            val = fn_1_1BB134(read32(arg0));
+            tag.val = fn_1_1BB134(read32(arg0));
             break;
         }
-        (void)val;
-        callSlot3(result, &kind);
+        callSlot3(result, &tag);
     }
     return result;
 }
@@ -136,19 +143,19 @@ extern "C" void fn_1_1BA378(char* arg0, Reader* arg1) {
         list = makeList(count, lbl_1_data_24B9C, lbl_1_data_24BA8, lbl_1_data_24BB8, 8);
     }
     for (s32 i = 0; i < count; i++) {
-        s32 kind = -1;
-        s32 val = -1;
-        kind = read32(arg1);
-        switch (kind) {
+        Tag tag;
+        tag.kind = -1;
+        tag.val = -1;
+        tag.kind = read32(arg1);
+        switch (tag.kind) {
         case 1:
-            val = read32(arg1);
+            tag.val = read32(arg1);
             break;
         case 0:
-            val = fn_1_1BB134(read32(arg1));
+            tag.val = fn_1_1BB134(read32(arg1));
             break;
         }
-        (void)val;
-        callSlot3(list, &kind);
+        callSlot3(list, &tag);
     }
     *(ListObj**)(arg0 + 0x58) = list;
     memcpy(arg0 + 0x1C, arg1->cursor, 0x10);
