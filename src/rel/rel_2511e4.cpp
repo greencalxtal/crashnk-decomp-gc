@@ -1,56 +1,24 @@
-// REL unit .text 0x2511E4..0x251B38 (from tu_2511e4).
-//
-// fn_1_2511E4(arg0, arg1): Spring serialize. Local vecs from
-// *(arg0+0xF4): vecE0 = (+0x30..+0x3C), vecD0 = (+0x40..+0x4C);
-// hasTwo = (*(arg0+0x100)!=0) (neg/or/srwi). BEGIN_ACTION /
-// Spring chained (fn_1_2561E8 returns arg1), fn_1_256DA8(arg1,
-// *(arg0+0x14)); depth++ at arg1+0x78; COLLECTION:
-// 256DA8(chain, *(*(arg0+0xF8)+0x14)); BODY_A: 256DA8(chain,
-// *(*(arg0+0xFC)+0x14)); POINT_A: fn_1_256920(chain, &vecE0)
-// (2-arg; m2c dropped the chain self). Gate *(arg1+8)>=0x546:
-// HAS_TWO_BODIES fn_1_256AE4(chain, hasTwo) (2-arg), then BODY_B
-// only if hasTwo; else BODY_B unconditionally (256DA8 chain,
-// *(*(arg0+0x100)+0x14)). POINT_B: 256920(chain,&vecD0).
-// RESTITUTION/REST_LENGTH/DAMPING: fn_1_256BC8(chain,
-// *(f32*)(*(arg0+0xF4)+0x54/+0x50/+0x58)) (r3 is the chain
-// return - m2c passed the struct). ON_COMPRESSION/EXTENSION:
-// 256AE4(chain, byte +0x5C/+0x5D). Depth--, END_ACTION flag 1.
-// fn_1_25167C(arg0, arg1): parse. fn_1_255FD4(arg1, arg0+0x18);
-// fn_1_2417E0(arg0, arg0+0x18). COLLECTION: res =
-// fn_1_253268(*(arg0+0xF0), arg0+0x18); *(arg0+0xF8) = (res &&
-// fn_1_239428(&ro19490 "RigidBodyCollection", slot1C(res))==0)
-// ? res : 0 (slot1C via *res+0x1C; m2c had a 3-arg 239428);
-// if null fn_1_2417DC(ro194A4). BODY_A: *(arg0+0xFC) =
-// fn_1_2531E4(*(arg0+0xF0), arg0+0x18), null -> 2417DC(ro194D4).
-// POINT_A fn_1_255C2C(arg1,&vecC0). Gate >=0x546: HAS_TWO_BODIES
-// byte fn_1_2557A8(arg1,&hasTwo) (init 1). If hasTwo: BODY_B
-// read, *(arg0+0x100)=2531E4 (null warning). POINT_B vecB0.
-// RESTITUTION/REST_LENGTH/DAMPING via fn_1_255EA8 (sp1C/sp18/
-// sp14). Bytes onComp(sp+0x11)/onExt(sp+0x10) init 1; gate
-// >=0x8C reads both. Alloc-first: if hasTwo byte (sp+0x12):
-// made=236D64(0x70,0x11), *(made+4)=0x70; if made: result =
-// fn_1_26076C(made, *(*(arg0+0xFC)+0x100), &vecC0,
-// *(*(arg0+0x100)+0x100), &vecB0, onComp, onExt, restLen,
-// restitution, damping) (r3=alloc - m2c dropped it and used
-// one byte twice). Else fn_1_26061C(made, &vecB0,
-// *(*(arg0+0xFC)+0x100), &vecC0, onComp, onExt, ...).
-// *(arg0+0xF4)=result. fn_1_23A71C(*lbl_1_bss_66474, result)
-// (r3 is the loaded global value). END_ACTION flag 0.
-// fn_1_2886FC(*(*(arg0+0xF8)+0x104), result, 0).
-//
-// EQUIVALENT (docs/EQUIVALENT.md): same calls/args/offsets/stores;
-// scheduling differs.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// REL unit .text 0x2511E4..0x251B38: fn_1_2511E4 serializes
+// the Spring action (BEGIN_ACTION/Spring pair, COLLECTION,
+// BODY_A, POINT_A vec from joint+0x30, HAS_TWO_BODIES when
+// version>=0x546, BODY_B, POINT_B vec from joint+0x40,
+// RESTITUTION/REST_LENGTH/DAMPING floats at joint
+// +0x54/+0x50/+0x58, ON_COMPRESSION/ON_EXTENSION bytes at
+// +0x5C/+0x5D, END_ACTION flag 1); fn_1_25167C parses it
+// (collection type-checked against "RigidBodyCollection"
+// via slot +0x1C, body lookups through fn_1_2531E4, point
+// vecs through fn_1_255C2C, ON_* bytes into flag bytes
+// +0x11/+0x10 with +0x12 as HAS_TWO_BODIES, then the
+// 0x70 joint through fn_1_26076C/fn_1_26061C by flag +0x12,
+// fn_1_23A71C on the global list, fn_1_2886FC on
+// *(collection+0x104)). Arguments verified against the
+// retail registers (chained p returns, ctor made-first).
 
 typedef unsigned char u8;
+typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-extern "C" {
 extern char lbl_1_rodata_193F0[];
 extern char lbl_1_rodata_193F8[];
 extern char lbl_1_rodata_19408[];
@@ -70,276 +38,279 @@ extern char lbl_1_rodata_194A4[];
 extern char lbl_1_rodata_194D4[];
 extern void* lbl_1_bss_66474;
 
-void fn_1_252930(void* out, char* str, s32 n);
+typedef char* (*SlotNameFn)(void* self);
+
+struct Vec4S {
+    f32 v[4];
+};
+
+extern "C" {
+void fn_1_2511E4(void* arg0, void* arg1);
+void fn_1_25167C(void* arg0, void* arg1);
+void fn_1_252930(void* out, const char* str, int n);
 void* fn_1_2561E8(void* self, void* str);
-void fn_1_2528AC(void* str, s32 n);
-void fn_1_256A7C(void* self, s32 n);
+void fn_1_2528AC(void* str, int n);
+void fn_1_256A7C(void* self, int n);
 void fn_1_256DA8(void* self, void* val);
-void fn_1_256AE4(void* self, s32 val);
-void fn_1_256920(void* self, void* vec);
-void fn_1_256BC8(void* self, f32 v);
+void* fn_1_256920(void* self, void* vec);
+void* fn_1_256AE4(void* self, u32 val);
+void* fn_1_256BC8(void* self, f32 val);
 void fn_1_255FD4(void* a, void* b);
 void fn_1_2417E0(void* a, void* b);
 void fn_1_25585C(void* a, void* b);
-void fn_1_2557A8(void* a, u8* out);
-void fn_1_255EA8(void* a, f32* out);
-void fn_1_255C2C(void* a, void* out);
-void* fn_1_253268(void* a, void* b);
-void* fn_1_2531E4(void* a, void* b);
-s32 fn_1_239428(char* a, char* b);
-void fn_1_2417DC(char* msg);
+void fn_1_2417DC(const char* msg);
+void* fn_1_253268(void* coll, void* nameObj);
+void* fn_1_2531E4(void* coll, void* nameObj);
+s32 fn_1_239428(void* a, void* b);
+void fn_1_255C2C(void* self, void* vec);
+void fn_1_2557A8(void* self, u8* out);
+void fn_1_255EA8(void* self, f32* out);
 void* fn_1_236D64(int size, int align);
-void* fn_1_26076C(void* self, void* a, void* b, void* c, void* d, u8 e,
-                  u8 f, f32 g, f32 h, f32 i);
-void* fn_1_26061C(void* self, void* a, void* b, void* c, u8 d, u8 e,
-                  f32 f, f32 g, f32 h);
-void fn_1_23A71C(void* a, void* b);
-void fn_1_2886FC(void* a, void* b, s32 c);
+void* fn_1_26076C(void* made, void* bodyA100, void* vecA, void* bodyB100,
+                  void* vecB, u8 comp, u8 ext, f32 restLength,
+                  f32 restitution, f32 damping);
+void* fn_1_26061C(void* made, void* vecB, void* bodyA100, void* vecA,
+                  u8 comp, u8 ext, f32 restLength, f32 restitution,
+                  f32 damping);
+void fn_1_23A71C(void* list, void* obj);
+void fn_1_2886FC(void* a, void* b, int zero);
 }
 
-extern "C" void fn_1_2511E4(void* arg0, void* arg1) {
-    char* spB8[0xC];
-    char* spAC[0xC];
-    char spA0[0xC];
-    char sp94[0xC];
-    char sp88[0xC];
-    char sp7C[0xC];
-    char sp70[0xC];
-    char sp64[0xC];
-    char sp58[0xC];
-    char sp4C[0xC];
-    char sp40[0xC];
-    char sp34[0xC];
-    char sp28[0xC];
-    char sp1C[0xC];
-    char sp10[0xC];
-    f32 vecE0[4];
-    f32 vecD0[4];
-    void* spring = *(void**)((char*)arg0 + 0xF4);
-    void* p;
-    s32 hasTwo = (*(void**)((char*)arg0 + 0x100) != 0) ? 1 : 0;
-
-    vecE0[0] = *(f32*)((char*)spring + 0x30);
-    vecE0[1] = *(f32*)((char*)spring + 0x34);
-    vecE0[2] = *(f32*)((char*)spring + 0x38);
-    vecE0[3] = *(f32*)((char*)spring + 0x3C);
-    vecD0[0] = *(f32*)((char*)spring + 0x40);
-    vecD0[1] = *(f32*)((char*)spring + 0x44);
-    vecD0[2] = *(f32*)((char*)spring + 0x48);
-    vecD0[3] = *(f32*)((char*)spring + 0x4C);
-    fn_1_252930(spB8, lbl_1_rodata_193F8, 0);
-    fn_1_252930(spAC, lbl_1_rodata_193F0, 0);
-    p = fn_1_2561E8(arg1, spB8);
-    p = fn_1_2561E8(p, spAC);
-    fn_1_256DA8(p, *(void**)((char*)arg0 + 0x14));
-    fn_1_2528AC(spAC, -1);
-    fn_1_2528AC(spB8, -1);
+extern "C" void fn_1_2511E4(void* arg0_, void* arg1) {
+    char* arg0 = (char*)arg0_;
+    Vec4S vecA __attribute__((aligned(16)));
+    Vec4S vecB __attribute__((aligned(16)));
+    vecA.v[0] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x30);
+    vecA.v[1] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x34);
+    vecA.v[2] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x38);
+    vecA.v[3] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x3C);
+    vecB.v[0] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x40);
+    vecB.v[1] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x44);
+    vecB.v[2] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x48);
+    vecB.v[3] = *(f32*)(*(char**)(arg0 + 0xF4) + 0x4C);
+    u32 hasTwo = *(void**)(arg0 + 0x100) != 0;
+    u32 bufB8[3];
+    u32 bufAC[3];
+    fn_1_252930(bufB8, lbl_1_rodata_193F8, 0);
+    fn_1_252930(bufAC, lbl_1_rodata_193F0, 0);
+    void* p = fn_1_2561E8(arg1, bufB8);
+    p = fn_1_2561E8(p, bufAC);
+    fn_1_256DA8(p, *(void**)(arg0 + 0x14));
+    fn_1_2528AC(bufAC, -1);
+    fn_1_2528AC(bufB8, -1);
     fn_1_256A7C(arg1, 0);
     *(s32*)((char*)arg1 + 0x78) = *(s32*)((char*)arg1 + 0x78) + 1;
-    fn_1_252930(spA0, lbl_1_rodata_19408, 0);
-    p = fn_1_2561E8(arg1, spA0);
-    fn_1_256DA8(p, *(void**)((char*)*(void**)((char*)arg0 + 0xF8) + 0x14));
-    fn_1_2528AC(spA0, -1);
+    u32 bufA0[3];
+    fn_1_252930(bufA0, lbl_1_rodata_19408, 0);
+    p = fn_1_2561E8(arg1, bufA0);
+    fn_1_256DA8(p, *(void**)(*(char**)(arg0 + 0xF8) + 0x14));
+    fn_1_2528AC(bufA0, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp94, lbl_1_rodata_19414, 0);
-    p = fn_1_2561E8(arg1, sp94);
-    fn_1_256DA8(p, *(void**)((char*)*(void**)((char*)arg0 + 0xFC) + 0x14));
-    fn_1_2528AC(sp94, -1);
+    u32 buf94[3];
+    fn_1_252930(buf94, lbl_1_rodata_19414, 0);
+    p = fn_1_2561E8(arg1, buf94);
+    fn_1_256DA8(p, *(void**)(*(char**)(arg0 + 0xFC) + 0x14));
+    fn_1_2528AC(buf94, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp88, lbl_1_rodata_1941C, 0);
-    p = fn_1_2561E8(arg1, sp88);
-    fn_1_256920(p, vecE0);
-    fn_1_2528AC(sp88, -1);
+    u32 buf88[3];
+    fn_1_252930(buf88, lbl_1_rodata_1941C, 0);
+    p = fn_1_2561E8(arg1, buf88);
+    fn_1_256920(p, vecA.v);
+    fn_1_2528AC(buf88, -1);
     fn_1_256A7C(arg1, 0);
     if (*(s32*)((char*)arg1 + 8) >= 0x546) {
-        fn_1_252930(sp7C, lbl_1_rodata_19424, 0);
-        p = fn_1_2561E8(arg1, sp7C);
+        u32 buf7C[3];
+        fn_1_252930(buf7C, lbl_1_rodata_19424, 0);
+        p = fn_1_2561E8(arg1, buf7C);
         fn_1_256AE4(p, hasTwo);
-        fn_1_2528AC(sp7C, -1);
+        fn_1_2528AC(buf7C, -1);
         fn_1_256A7C(arg1, 0);
         if (hasTwo != 0) {
-            fn_1_252930(sp70, lbl_1_rodata_19434, 0);
-            p = fn_1_2561E8(arg1, sp70);
-            fn_1_256DA8(p, *(void**)((char*)*(void**)((char*)arg0 + 0x100) + 0x14));
-            fn_1_2528AC(sp70, -1);
+            u32 buf70[3];
+            fn_1_252930(buf70, lbl_1_rodata_19434, 0);
+            p = fn_1_2561E8(arg1, buf70);
+            fn_1_256DA8(p, *(void**)(*(char**)(arg0 + 0x100) + 0x14));
+            fn_1_2528AC(buf70, -1);
             fn_1_256A7C(arg1, 0);
         }
     } else {
-        fn_1_252930(sp64, lbl_1_rodata_19434, 0);
-        p = fn_1_2561E8(arg1, sp64);
-        fn_1_256DA8(p, *(void**)((char*)*(void**)((char*)arg0 + 0x100) + 0x14));
-        fn_1_2528AC(sp64, -1);
+        u32 buf64[3];
+        fn_1_252930(buf64, lbl_1_rodata_19434, 0);
+        p = fn_1_2561E8(arg1, buf64);
+        fn_1_256DA8(p, *(void**)(*(char**)(arg0 + 0x100) + 0x14));
+        fn_1_2528AC(buf64, -1);
         fn_1_256A7C(arg1, 0);
     }
-    fn_1_252930(sp58, lbl_1_rodata_1943C, 0);
-    p = fn_1_2561E8(arg1, sp58);
-    fn_1_256920(p, vecD0);
-    fn_1_2528AC(sp58, -1);
+    u32 buf58[3];
+    fn_1_252930(buf58, lbl_1_rodata_1943C, 0);
+    p = fn_1_2561E8(arg1, buf58);
+    fn_1_256920(p, vecB.v);
+    fn_1_2528AC(buf58, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp4C, lbl_1_rodata_19444, 0);
-    p = fn_1_2561E8(arg1, sp4C);
-    fn_1_256BC8(p, *(f32*)((char*)spring + 0x54));
-    fn_1_2528AC(sp4C, -1);
+    u32 buf4C[3];
+    fn_1_252930(buf4C, lbl_1_rodata_19444, 0);
+    p = fn_1_2561E8(arg1, buf4C);
+    p = fn_1_256BC8(p, *(f32*)(*(char**)(arg0 + 0xF4) + 0x54));
+    fn_1_2528AC(buf4C, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp40, lbl_1_rodata_19450, 0);
-    p = fn_1_2561E8(arg1, sp40);
-    fn_1_256BC8(p, *(f32*)((char*)spring + 0x50));
-    fn_1_2528AC(sp40, -1);
+    u32 buf40[3];
+    fn_1_252930(buf40, lbl_1_rodata_19450, 0);
+    p = fn_1_2561E8(arg1, buf40);
+    p = fn_1_256BC8(p, *(f32*)(*(char**)(arg0 + 0xF4) + 0x50));
+    fn_1_2528AC(buf40, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp34, lbl_1_rodata_1945C, 0);
-    p = fn_1_2561E8(arg1, sp34);
-    fn_1_256BC8(p, *(f32*)((char*)spring + 0x58));
-    fn_1_2528AC(sp34, -1);
+    u32 buf34[3];
+    fn_1_252930(buf34, lbl_1_rodata_1945C, 0);
+    p = fn_1_2561E8(arg1, buf34);
+    p = fn_1_256BC8(p, *(f32*)(*(char**)(arg0 + 0xF4) + 0x58));
+    fn_1_2528AC(buf34, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp28, lbl_1_rodata_19464, 0);
-    p = fn_1_2561E8(arg1, sp28);
-    fn_1_256AE4(p, *(u8*)((char*)spring + 0x5C));
-    fn_1_2528AC(sp28, -1);
+    u32 buf28[3];
+    fn_1_252930(buf28, lbl_1_rodata_19464, 0);
+    p = fn_1_2561E8(arg1, buf28);
+    fn_1_256AE4(p, *(u8*)(*(char**)(arg0 + 0xF4) + 0x5C));
+    fn_1_2528AC(buf28, -1);
     fn_1_256A7C(arg1, 0);
-    fn_1_252930(sp1C, lbl_1_rodata_19474, 0);
-    p = fn_1_2561E8(arg1, sp1C);
-    fn_1_256AE4(p, *(u8*)((char*)spring + 0x5D));
-    fn_1_2528AC(sp1C, -1);
+    u32 buf1C[3];
+    fn_1_252930(buf1C, lbl_1_rodata_19474, 0);
+    p = fn_1_2561E8(arg1, buf1C);
+    fn_1_256AE4(p, *(u8*)(*(char**)(arg0 + 0xF4) + 0x5D));
+    fn_1_2528AC(buf1C, -1);
     fn_1_256A7C(arg1, 0);
     *(s32*)((char*)arg1 + 0x78) = *(s32*)((char*)arg1 + 0x78) - 1;
-    fn_1_252930(sp10, lbl_1_rodata_19484, 1);
-    p = fn_1_2561E8(arg1, sp10);
-    fn_1_2528AC(sp10, -1);
+    u32 buf10[3];
+    fn_1_252930(buf10, lbl_1_rodata_19484, 1);
+    p = fn_1_2561E8(arg1, buf10);
+    fn_1_2528AC(buf10, -1);
     fn_1_256A7C(arg1, 0);
-    (void)p;
 }
 
-extern "C" void fn_1_25167C(void* arg0, void* arg1) {
-    u8 hasTwo = 1;
-    u8 onComp = 1;
-    u8 onExt = 1;
+extern "C" void fn_1_25167C(void* arg0_, void* arg1) {
+    char* arg0 = (char*)arg0_;
+    u8 flagExt;
+    u8 flagComp;
+    u8 flagHasTwo;
+    flagHasTwo = 1;
+    f32 vecA[4] __attribute__((aligned(16)));
+    f32 vecB[4] __attribute__((aligned(16)));
     f32 restitution;
     f32 restLength;
     f32 damping;
-    f32 vecC0[4];
-    f32 vecB0[4];
-    char spA4[0xC];
-    char sp98[0xC];
-    char sp8C[0xC];
-    char sp80[0xC];
-    char sp74[0xC];
-    char sp68[0xC];
-    char sp5C[0xC];
-    char sp50[0xC];
-    char sp44[0xC];
-    char sp38[0xC];
-    char sp2C[0xC];
-    char sp20[0xC];
-    void* res;
-    void* result;
-    void* made;
-
-    fn_1_255FD4(arg1, (char*)arg0 + 0x18);
-    fn_1_2417E0(arg0, (char*)arg0 + 0x18);
-    fn_1_252930(spA4, lbl_1_rodata_19408, 0);
-    fn_1_25585C(arg1, spA4);
-    fn_1_2528AC(spA4, -1);
-    fn_1_255FD4(arg1, (char*)arg0 + 0x18);
-    res = fn_1_253268(*(void**)((char*)arg0 + 0xF0), (char*)arg0 + 0x18);
-    if (res != 0) {
-        void** vt = *(void***)res;
-        char* nm = ((char* (*)(void*))vt[0x1C / 4])(res);
-
-        if (fn_1_239428(lbl_1_rodata_19490, nm) == 0) {
-            *(void**)((char*)arg0 + 0xF8) = res;
-        } else {
-            *(void**)((char*)arg0 + 0xF8) = 0;
-        }
+    fn_1_255FD4(arg1, arg0 + 0x18);
+    fn_1_2417E0(arg0_, arg0 + 0x18);
+    u32 bufA4[3];
+    fn_1_252930(bufA4, lbl_1_rodata_19408, 0);
+    fn_1_25585C(arg1, bufA4);
+    fn_1_2528AC(bufA4, -1);
+    fn_1_255FD4(arg1, arg0 + 0x18);
+    void* temp = fn_1_253268(*(void**)(arg0 + 0xF0), arg0 + 0x18);
+    if (temp != 0 &&
+        fn_1_239428(lbl_1_rodata_19490,
+                    ((SlotNameFn*)(*(char**)temp))[7](temp)) == 0) {
+        *(void**)(arg0 + 0xF8) = temp;
     } else {
-        *(void**)((char*)arg0 + 0xF8) = 0;
+        *(void**)(arg0 + 0xF8) = 0;
     }
-    if (*(void**)((char*)arg0 + 0xF8) == 0) {
+    if (*(void**)(arg0 + 0xF8) == 0) {
         fn_1_2417DC(lbl_1_rodata_194A4);
     }
-    fn_1_252930(sp98, lbl_1_rodata_19414, 0);
-    fn_1_25585C(arg1, sp98);
-    fn_1_2528AC(sp98, -1);
-    fn_1_255FD4(arg1, (char*)arg0 + 0x18);
-    *(void**)((char*)arg0 + 0xFC) =
-        fn_1_2531E4(*(void**)((char*)arg0 + 0xF0), (char*)arg0 + 0x18);
-    if (*(void**)((char*)arg0 + 0xFC) == 0) {
+    u32 buf98[3];
+    fn_1_252930(buf98, lbl_1_rodata_19414, 0);
+    fn_1_25585C(arg1, buf98);
+    fn_1_2528AC(buf98, -1);
+    fn_1_255FD4(arg1, arg0 + 0x18);
+    *(void**)(arg0 + 0xFC) = fn_1_2531E4(*(void**)(arg0 + 0xF0), arg0 + 0x18);
+    if (*(void**)(arg0 + 0xFC) == 0) {
         fn_1_2417DC(lbl_1_rodata_194D4);
     }
-    fn_1_252930(sp8C, lbl_1_rodata_1941C, 0);
-    fn_1_25585C(arg1, sp8C);
-    fn_1_2528AC(sp8C, -1);
-    fn_1_255C2C(arg1, vecC0);
+    u32 buf8C[3];
+    fn_1_252930(buf8C, lbl_1_rodata_1941C, 0);
+    fn_1_25585C(arg1, buf8C);
+    fn_1_2528AC(buf8C, -1);
+    fn_1_255C2C(arg1, vecA);
     if (*(s32*)((char*)arg1 + 8) >= 0x546) {
-        fn_1_252930(sp80, lbl_1_rodata_19424, 0);
-        fn_1_25585C(arg1, sp80);
-        fn_1_2528AC(sp80, -1);
-        fn_1_2557A8(arg1, &hasTwo);
+        u32 buf80[3];
+        fn_1_252930(buf80, lbl_1_rodata_19424, 0);
+        fn_1_25585C(arg1, buf80);
+        fn_1_2528AC(buf80, -1);
+        fn_1_2557A8(arg1, &flagHasTwo);
     }
-    if (hasTwo != 0) {
-        fn_1_252930(sp74, lbl_1_rodata_19434, 0);
-        fn_1_25585C(arg1, sp74);
-        fn_1_2528AC(sp74, -1);
-        fn_1_255FD4(arg1, (char*)arg0 + 0x18);
-        *(void**)((char*)arg0 + 0x100) =
-            fn_1_2531E4(*(void**)((char*)arg0 + 0xF0), (char*)arg0 + 0x18);
-        if (*(void**)((char*)arg0 + 0x100) == 0) {
+    if (flagHasTwo != 0) {
+        u32 buf74[3];
+        fn_1_252930(buf74, lbl_1_rodata_19434, 0);
+        fn_1_25585C(arg1, buf74);
+        fn_1_2528AC(buf74, -1);
+        fn_1_255FD4(arg1, arg0 + 0x18);
+        *(void**)(arg0 + 0x100) =
+            fn_1_2531E4(*(void**)(arg0 + 0xF0), arg0 + 0x18);
+        if (*(void**)(arg0 + 0x100) == 0) {
             fn_1_2417DC(lbl_1_rodata_194D4);
         }
     }
-    fn_1_252930(sp68, lbl_1_rodata_1943C, 0);
-    fn_1_25585C(arg1, sp68);
-    fn_1_2528AC(sp68, -1);
-    fn_1_255C2C(arg1, vecB0);
-    fn_1_252930(sp5C, lbl_1_rodata_19444, 0);
-    fn_1_25585C(arg1, sp5C);
-    fn_1_2528AC(sp5C, -1);
+    u32 buf68[3];
+    fn_1_252930(buf68, lbl_1_rodata_1943C, 0);
+    fn_1_25585C(arg1, buf68);
+    fn_1_2528AC(buf68, -1);
+    fn_1_255C2C(arg1, vecB);
+    u32 buf5C[3];
+    fn_1_252930(buf5C, lbl_1_rodata_19444, 0);
+    fn_1_25585C(arg1, buf5C);
+    fn_1_2528AC(buf5C, -1);
     fn_1_255EA8(arg1, &restitution);
-    fn_1_252930(sp50, lbl_1_rodata_19450, 0);
-    fn_1_25585C(arg1, sp50);
-    fn_1_2528AC(sp50, -1);
+    u32 buf50[3];
+    fn_1_252930(buf50, lbl_1_rodata_19450, 0);
+    fn_1_25585C(arg1, buf50);
+    fn_1_2528AC(buf50, -1);
     fn_1_255EA8(arg1, &restLength);
-    fn_1_252930(sp44, lbl_1_rodata_1945C, 0);
-    fn_1_25585C(arg1, sp44);
-    fn_1_2528AC(sp44, -1);
+    u32 buf44[3];
+    fn_1_252930(buf44, lbl_1_rodata_1945C, 0);
+    fn_1_25585C(arg1, buf44);
+    fn_1_2528AC(buf44, -1);
     fn_1_255EA8(arg1, &damping);
+    flagComp = 1;
+    flagExt = 1;
     if (*(s32*)((char*)arg1 + 8) >= 0x8C) {
-        fn_1_252930(sp38, lbl_1_rodata_19464, 0);
-        fn_1_25585C(arg1, sp38);
-        fn_1_2528AC(sp38, -1);
-        fn_1_2557A8(arg1, &onComp);
-        fn_1_252930(sp2C, lbl_1_rodata_19474, 0);
-        fn_1_25585C(arg1, sp2C);
-        fn_1_2528AC(sp2C, -1);
-        fn_1_2557A8(arg1, &onExt);
+        u32 buf38[3];
+        fn_1_252930(buf38, lbl_1_rodata_19464, 0);
+        fn_1_25585C(arg1, buf38);
+        fn_1_2528AC(buf38, -1);
+        fn_1_2557A8(arg1, &flagComp);
+        u32 buf2C[3];
+        fn_1_252930(buf2C, lbl_1_rodata_19474, 0);
+        fn_1_25585C(arg1, buf2C);
+        fn_1_2528AC(buf2C, -1);
+        fn_1_2557A8(arg1, &flagExt);
     }
-    if (hasTwo != 0) {
-        made = fn_1_236D64(0x70, 0x11);
-        *(s32*)((char*)made + 4) = 0x70;
-        result = made;
-        if (made != 0) {
-            result = fn_1_26076C(
-                made,
-                *(void**)((char*)*(void**)((char*)arg0 + 0xFC) + 0x100),
-                vecC0,
-                *(void**)((char*)*(void**)((char*)arg0 + 0x100) + 0x100),
-                vecB0, onComp, onExt, restLength, restitution, damping);
+    if (flagHasTwo != 0) {
+        char* made = (char*)fn_1_236D64(0x70, 0x11);
+        *(s32*)(made + 4) = 0x70;
+        void* var = made;
+        if (var != 0) {
+            var = fn_1_26076C(var,
+                              *(void**)(*(char**)(arg0 + 0xFC) + 0x100),
+                              vecA,
+                              *(void**)(*(char**)(arg0 + 0x100) + 0x100),
+                              vecB, flagComp, flagExt, restLength,
+                              restitution, damping);
         }
+        *(void**)(arg0 + 0xF4) = var;
     } else {
-        made = fn_1_236D64(0x70, 0x11);
-        *(s32*)((char*)made + 4) = 0x70;
-        result = made;
-        if (made != 0) {
-            result = fn_1_26061C(
-                made, vecB0,
-                *(void**)((char*)*(void**)((char*)arg0 + 0xFC) + 0x100),
-                vecC0, onComp, onExt, restLength, restitution, damping);
+        char* made = (char*)fn_1_236D64(0x70, 0x11);
+        *(s32*)(made + 4) = 0x70;
+        void* var = made;
+        if (var != 0) {
+            var = fn_1_26061C(var, vecB,
+                              *(void**)(*(char**)(arg0 + 0xFC) + 0x100),
+                              vecA, flagComp, flagExt, restLength,
+                              restitution, damping);
         }
+        *(void**)(arg0 + 0xF4) = var;
     }
-    *(void**)((char*)arg0 + 0xF4) = result;
-    fn_1_23A71C(lbl_1_bss_66474, result);
-    fn_1_252930(sp20, lbl_1_rodata_19484, 0);
-    fn_1_25585C(arg1, sp20);
-    fn_1_2528AC(sp20, -1);
-    fn_1_2886FC(*(void**)((char*)*(void**)((char*)arg0 + 0xF8) + 0x104),
-                result, 0);
+    fn_1_23A71C(lbl_1_bss_66474, *(void**)(arg0 + 0xF4));
+    u32 buf20[3];
+    fn_1_252930(buf20, lbl_1_rodata_19484, 0);
+    fn_1_25585C(arg1, buf20);
+    fn_1_2528AC(buf20, -1);
+    fn_1_2886FC(*(void**)(*(char**)(arg0 + 0xF8) + 0x104),
+                *(void**)(arg0 + 0xF4), 0);
 }
