@@ -20913,7 +20913,7 @@ rel/twins/t_2a5034.cpp:
 	.ctors      start:0x000008E0 end:0x000008E4
 	.bss        start:0x00066FF0 end:0x00066FFC align:4
 
-auto/tu_2a5064.cpp:
+rel/rel_2a5064.cpp:
 	.text       start:0x002A5064 end:0x002A50AC
 
 rel/equiv_2a50ac.cpp:
