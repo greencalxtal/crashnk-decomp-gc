@@ -3349,6 +3349,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2594c8.cpp` | `fn_1_2594C8` | 364 | 79.8 | spring ctor: fn_1_2348C8 base, stamp lbl_1_data_35700, fn_80007024 array, vec4 fields + bss vec, fn_1_231E50 append; scheduling differs (W10 vendor) |
 | `rel/rel_2594c8.cpp` | `fn_1_259634` | 416 | 74.4 | spring ctor (two bodies): same fields from arg2/arg4, two fn_1_231E50 appends; scheduling differs (W10 vendor) |
 | `rel/rel_2594c8.cpp` | `fn_1_2597D4` | 1300 | 61.7 | spring solver: flag-byte gated slot-7 wakeups, 151x magic-int delta, fn_1_2F1DAC transforms, cross torque + fn_1_2909D8 impulses; scheduling differs (W10 vendor) |
+| `rel/rel_257f90.cpp` | `fn_1_257F90` | 264 | 70.4 | spring ctor: fn_1_2348C8 base, stamp lbl_1_data_35500, vec4 fields, fn_1_231E50 append; scheduling differs (W10 vendor) |
+| `rel/rel_257f90.cpp` | `fn_1_258098` | 352 | 67.9 | spring ctor (two bodies): same fields, two fn_1_231E50 appends; scheduling differs (W10 vendor) |
+| `rel/rel_257f90.cpp` | `fn_1_2581F8` | 1440 | 54.2 | spring solver: flag-byte gated slot-7 wakeups, 200x magic-int delta, fn_1_257654/fn_1_257CD4 transforms with ambient params, inertia torque, fn_1_2909D8 impulses; scheduling differs (W10 vendor) |
+| `rel/rel_257f90.cpp` | `fn_1_258798` | 24 | 78.3 | returns body count 1 + (*(arg0+0x20)!=0); scheduling differs (W10 vendor) |
+| `rel/rel_257f90.cpp` | `fn_1_2587C8` | 252 | 57.6 | unlink: arg3(r6)==1 erases arg0 from both body lists via fn_1_97CE0, slot-3 call, fn_1_2A6B1C, nulls bodies; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
