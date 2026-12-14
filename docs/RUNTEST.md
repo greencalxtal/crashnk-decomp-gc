@@ -229,6 +229,14 @@ offsets, list search, comparator); the bisect single still
 crashes downstream in retail fn_1_1D0E24 reading the object
 returned by fn_1_1B18D4.  Kept on retail until the cause is found.
 
+## Open anomaly: rel_1c5340
+All 15 functions are implemented and audit against retail with
+only scheduling/leftover-register diffs; the bisect single still
+crashes later with a jump to 0x3f800000 (a float used as a code
+pointer) inside the render chain after fn_1_1C5340.  The entered
+trace diverges from the passing run right after fn_1_1C5340.
+Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
