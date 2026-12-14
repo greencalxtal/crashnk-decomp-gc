@@ -3511,6 +3511,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_292080.cpp` | `fn_1_292080` | 124 | 79.1 | walk +0x290 array calling fn_1_23A1C8(arg1, arg1->f8+arg1->f4*4, 1, item); scheduling differs (W11 vendor) |
 | `rel/rel_292080.cpp` | `fn_1_2920FC` | 132 | 76.1 | copy lbl_1_bss_68C50 quad twice to +0x60..7C, rodata float to +0x80..98, fn_1_287D60(arg0, arg1 passthrough); scheduling differs (W11 vendor) |
 | `rel/rel_292080.cpp` | `fn_1_2921A8` | 48 | 87.9 | byte store at +0x58 of each +0x290 array element; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292208` | 960 | 66.5 | quaternion/position integrate by farg0: fn_1_5B004 product, frsqrte normalise, unset f31 at +0x5C as 0.0f, fn_1_290890(arg0); scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_2925C8` | 848 | 70.0 | integrate with previous-pose copy at +0x150, fn_1_290890+fn_1_293394 refresh, farg6 stored at +0x3C; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_2929A4` | 1364 | 65.6 | bounding-volume update from +0x290 array slot-0x28 fits, tolerance tests vs arg4 fields, returns inside flag; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292EF8` | 88 | 47.0 | reset bounds to lbl_1_bss_66D3C (unset f0 lanes as 0.0f) when both flags set, fn_1_287C34(arg0,arg1,arg2) byte passthrough; scheduling differs (W11 vendor) |
+| `rel/rel_292208.cpp` | `fn_1_292F50` | 1024 | 53.2 | element arrays via fn_1_236CD0+fn_800071D4(block,ctor,0,size,count), slot-0x30 fill, fn_1_290A30 average, covariance via fn_1_2F10CC/fn_1_2F1188, fn_1_28FF3C, frees; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
