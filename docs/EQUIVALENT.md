@@ -3540,6 +3540,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_294e8c.cpp` | `fn_1_294EB4` | 320 | 28.8 | stamps, fn_1_28EB44(arg0,0x1000,arg1,farg1,arg2), +0x1E0 store, vec8 blend via fn_1_294FF4; scheduling differs (W11 vendor) |
 | `rel/rel_294e8c.cpp` | `fn_1_294FF4` | 172 | 46.7 | vec4 halves averaged around scaled sums (unset f11 lanes as 0.0f); scheduling differs (W11 vendor) |
 | `rel/rel_294e8c.cpp` | `fn_1_294E8C`, `fn_1_294E94`, `fn_1_294E9C`, `fn_1_294EA4`, `fn_1_294EAC` | 8 each | 0.0 | this-adjustment thunks (arg0-0x14): C call/return instead of retail tail branch, objdiff unscorable (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295180` | 148 | 77.0 | factory: fn_1_236D64(0x1F0,8), fn_1_294EB4(tmp,arg1,arg0+0x60,f1e0,f134), fn_1_28F3D0, field copies; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295214` | 532 | 75.9 | pose build from slot fills, fn_1_28EE64/fn_1_262018, frsqrte normalise with __float_nan; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295428` | 1912 | 70.3 | large pose/volume builder with slot-3 fills, fn_1_2F1DAC transforms, __float_nan fallbacks; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295BA0` | 240 | 62.3 | gate snapshot over +0x34 array; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295C90` | 372 | 65.9 | item integrate loop; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295E04` | 468 | 58.5 | item integrate loop variant; scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_295FD8` | 240 | 91.8 | deleting dtor stamp chain, fn_1_2A6B1C(self,1) twice, fn_1_236F64(arg0,field4,8); scheduling differs (W11 vendor) |
+| `rel/rel_295180.cpp` | `fn_1_2960C8` | 116 | 61.8 | fn_1_2F1DAC transform, radius test vs +0x1E0 squared; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
