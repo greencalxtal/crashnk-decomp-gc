@@ -21287,13 +21287,13 @@ auto/tu_2bb204.cpp:
 rel/twins/t_2ea998.cpp:
 	.text       start:0x002EA998 end:0x002EA99C
 
-auto/tu_2ea99c.cpp:
+rel/rel_2ea99c.cpp:
 	.text       start:0x002EA99C end:0x002ED2C4
 
 rel/twins/t_2ed2c4.cpp:
 	.text       start:0x002ED2C4 end:0x002ED2D0
 
-auto/tu_2ed2d0.cpp:
+rel/rel_2ed2d0.cpp:
 	.text       start:0x002ED2D0 end:0x002EDC34
 
 rel/twins/t_2edc34.cpp:
@@ -21304,7 +21304,7 @@ rel/twins/t_2edc34.cpp:
 rel/equiv_2edc64.cpp:
 	.text       start:0x002EDC64 end:0x002EDE8C
 
-auto/tu_2ede8c.cpp:
+rel/rel_2ede8c.cpp:
 	.text       start:0x002EDE8C end:0x002F044C
 	.ctors      start:0x00000950 end:0x00000954
 
