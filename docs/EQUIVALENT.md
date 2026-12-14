@@ -3338,6 +3338,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25b7a4.cpp` | `fn_1_25B7A4` | 264 | 93.2 | ctor: fn_1_258D58 base, stamp lbl_1_data_35A60, three fn_80007024 arrays, identity float fields; scheduling differs (W10 vendor) |
 | `rel/rel_25b7a4.cpp` | `fn_1_25B8AC` | 1096 | 51.5 | basis builder: fn_1_259004 matrices, fabs<0.57 cross branch, sqrtApprox normalize, fn_1_2F179C/DAC/D44 transforms; scheduling differs (W10 vendor) |
 | `rel/rel_25b7a4.cpp` | `fn_1_25BCF4` | 556 | 68.4 | params builder: fn_80007024 arrays, arg0 field copies, fn_1_2592AC setup, slot-13 call or fn_1_29AF44 create; scheduling differs (W10 vendor) |
+| `rel/rel_2561e8.cpp` | `fn_1_2566A8` | 92 | 68.4 | emits (s32)arg1[0] + arg1[1] via fn_1_256BC8 with magic-number int-to-double conversion; scheduling differs (W10 vendor) |
+| `rel/rel_2561e8.cpp` | `fn_1_256704` | 540 | 48.0 | scaled-vec builder: fn_80082188 gate, sqrtApprox of 1-x^2 with sign flip, ambient 4th lane, four fn_1_256BC8 emits; scheduling differs (W10 vendor) |
+| `rel/rel_2561e8.cpp` | `fn_1_256920` | 80 | 80.0 | emits arg1[0..2] via three fn_1_256BC8 calls; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

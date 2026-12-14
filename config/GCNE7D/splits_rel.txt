@@ -19284,7 +19284,7 @@ rel/twins/t_2561b8.cpp:
 	.ctors      start:0x00000794 end:0x00000798
 	.bss        start:0x000668F0 end:0x000668FC align:4
 
-auto/tu_2561e8.cpp:
+rel/rel_2561e8.cpp:
 	.text       start:0x002561E8 end:0x00256970
 
 rel/rel_256970.cpp:
