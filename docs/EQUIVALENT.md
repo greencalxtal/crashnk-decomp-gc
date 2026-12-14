@@ -3596,6 +3596,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_29ce14.cpp` | `fn_1_29CE44` | 292 | 59.6 | scheduling differs (W11 vendor) |
 | `rel/rel_29ce14.cpp` | `fn_1_29CF68` | 292 | 59.6 | scheduling differs (W11 vendor) |
 | `rel/rel_29ce14.cpp` | `fn_1_29D08C` | 376 | 0.0 | rotation build via cos/sin and fn_1_29CE44; objdiff unscorable after reorder (W11 vendor) |
+| `rel/rel_29d234.cpp` | `fn_1_29D234` | 52 | 95.4 | zero-init with 1.0f at +0xC; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
