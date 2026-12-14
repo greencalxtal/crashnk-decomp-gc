@@ -20846,7 +20846,7 @@ rel/rel_2a163c.cpp:
 rel/twins/t_2a1664.cpp:
 	.text       start:0x002A1664 end:0x002A16D0
 
-auto/tu_2a16d0.cpp:
+rel/rel_2a16d0.cpp:
 	.text       start:0x002A16D0 end:0x002A18FC
 
 rel/equiv_2a18fc.cpp:
