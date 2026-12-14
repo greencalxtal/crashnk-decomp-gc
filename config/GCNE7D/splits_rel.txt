@@ -21030,7 +21030,7 @@ rel/twins/t_2aa238.cpp:
 rel/twins/t_2aa288.cpp:
 	.text       start:0x002AA288 end:0x002AA3D8
 
-auto/tu_2aa3d8.cpp:
+rel/rel_2aa3d8.cpp:
 	.text       start:0x002AA3D8 end:0x002AA8A4
 
 rel/rel_2aa8a4.cpp:
