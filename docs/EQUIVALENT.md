@@ -3599,6 +3599,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_280368.cpp` | `fn_1_280A84` | 268 | 53.5 | best vertex by dot over mesh verts (W11 audio) |
 | `rel/rel_280368.cpp` | `fn_1_280B90` | 144 | 60.1 | best of three vec3s by dot (W11 audio) |
 | `rel/rel_280368.cpp` | `fn_1_280C20` | 148 | 75.2 | slot 0x38 result store into indexed vec4 slot (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_2824D4` | 8 | 0.0 | compiler-generated this-adjustor thunk (-8 into fn_1_23239C, r4 forwarded); a C body always gets a frame and `bl`, retail is a bare `subi` + `b` (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_2824DC` | 172 | 44.4 | folds three vertices onto the 7 planes into 7 min/max pairs; the bss plane base is rematerialised per iteration and the nested loops are shaped differently (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_282588` | 164 | 40.7 | same 7-plane interval fold for one vertex (dot -/+ k*|n|^2 with a swap): loop scheduling and the plane base differ (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_28262C` | 360 | 47.8 | slab test of a segment against the 7 planes with the normalisation branches; same tests and early exits, different register use and loop schedule (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_282794` | 600 | 55.1 | 8 box corners transformed by fn_1_2F1F24(arg2,arg1+0x20) and folded onto the 7 planes; the corner loop is not unrolled like retail (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
