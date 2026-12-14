@@ -3590,6 +3590,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28e194.cpp` | `fn_1_28E194` | 384 | 78.4 | plane-distance segment test with slot 0xC emit (W11 audio) |
 | `rel/rel_28e194.cpp` | `fn_1_28E314` | 656 | 56.5 | axis-direction box build with exact fcmpu cases (W11 audio) |
 | `rel/rel_28e194.cpp` | `fn_1_28E5A4` | 1044 | 46.1 | axis-refined box from plane distance (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F4A8` | 876 | 57.5 | ctor: fn_1_287BB4 base, cos/sin fields, fn_1_2396A0 matrices (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F814` | 304 | 42.1 | clone: alloc + copy-ctor + slot 0x2C list rebuild (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F944` | 852 | 15.5 | copy ctor: field copies + fn_1_2396A0 matrices (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28FC98` | 120 | 73.4 | base copy ctor via fn_1_28FD10 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
