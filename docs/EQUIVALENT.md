@@ -3565,6 +3565,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_27afe0.cpp` | `fn_1_27B13C` | 116 | 63.2 | forward +0x290 list entries to fn_1_2698A4(*(arg0+0x14),entry) (W11 audio) |
 | `rel/rel_28f234.cpp` | `fn_1_28F234` | 412 | 62.5 | slot 0x34 gate, scaled matrix into fn_1_2396A0, copy out (W11 audio) |
 | `rel/rel_28f234.cpp` | `fn_1_28F3D0` | 168 | 21.9 | copy +0x138 byte and 18 words at +0xF0 when set; retail unrolls (W11 audio) |
+| `rel/rel_28dd54.cpp` | `fn_1_28DD54` | 308 | 63.1 | alloc 0x1F0, fn_1_28EB44 with BSS float table + 11 float args, stamp 366E8 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
