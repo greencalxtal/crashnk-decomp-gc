@@ -270,6 +270,14 @@ flag at +0x19; audit diffs are stack-base artifacts), but the
 boot crashes inside retail fn_800B461C+0x6C reading
 *(*(self+0x42C)+8)+4.  Kept on retail until the cause is found.
 
+## Open anomaly: rel/equiv_1495b4
+Generated twin (gen_equiv_twins.py, template 149144.tpl) that
+matches retail instruction for instruction, yet the allocator
+slot call jumps to 0x00083130 (= 0x80083130 minus its DOL base
+bit) in the single-unit boot.  Something stores a truncated
+function pointer into that vtable; the twin itself is correct.
+Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
