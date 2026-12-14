@@ -3508,6 +3508,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26a368.cpp` | `fn_1_26BF88` | 2192 | 13.1 | tri-list test: slot-10 fill, fn_1_27E040 distance, degenerate merge via fn_1_26C818 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C818` | 380 | 64.8 | record merge: nearest within tol^2 and dot>0.8 copy, else fn_1_273BD4 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C994` | 120 | 80.0 | deleting dtor: fn_1_2759A4 at +0x24, fn_1_236F64(arg0,0x30,0x13) (W10 vendor) |
+| `rel/rel_270d60.cpp` | `fn_1_270D60` | 164 | 66.1 | pair-list append-if-absent at arg0+0xB0; loop/register scheduling differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270E04` | 48 | 90.4 | mode==1 dispatch to fn_1_2698A4(arg0,arg1), returns 0; scheduling differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270E34` | 196 | 64.3 | clear arg0+0xE0, copy pairs whose +0x18 targets lack byte bit 0x40 at +0x18, clear arg0+0xC8 (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270EF8` | 792 | 19.6 | sorted pair merge diff: s64-key emits vs unordered-pair dedupe, stamp vt chain 3CF0/3CFC/36244/36238 through slot 0xC, fn_1_253D54 tail; loop shape differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271210` | 132 | 62.4 | deleting dtor: vt chain 36238/36244/3CFC/3CF0 at +0, fn_1_236F64(arg0,*(arg0+4),0x10) for arg1>0 (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 36.5 | emit 0x80 records at arg0+0x100 (count arg0+0xFC) through slot 0xC with vt 3D08 stamp (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 76.7 | triangle-pair test: fn_1_27261C candidates, fn_1_2685E4(...,0.001f ambient) per pair, fn_1_26B18C gate + fn_1_274AA0 append (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271778` | 652 | 79.2 | tree descent: fn_1_2AC288/fn_1_2AEAE4 leaf lists, append to arg3/arg4 lists, recurse on children (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
