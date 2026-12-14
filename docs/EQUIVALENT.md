@@ -3508,6 +3508,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26a368.cpp` | `fn_1_26BF88` | 2192 | 13.1 | tri-list test: slot-10 fill, fn_1_27E040 distance, degenerate merge via fn_1_26C818 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C818` | 380 | 64.8 | record merge: nearest within tol^2 and dot>0.8 copy, else fn_1_273BD4 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C994` | 120 | 80.0 | deleting dtor: fn_1_2759A4 at +0x24, fn_1_236F64(arg0,0x30,0x13) (W10 vendor) |
+| `rel/rel_292080.cpp` | `fn_1_292080` | 124 | 79.1 | walk +0x290 array calling fn_1_23A1C8(arg1, arg1->f8+arg1->f4*4, 1, item); scheduling differs (W11 vendor) |
+| `rel/rel_292080.cpp` | `fn_1_2920FC` | 132 | 76.1 | copy lbl_1_bss_68C50 quad twice to +0x60..7C, rodata float to +0x80..98, fn_1_287D60(arg0, arg1 passthrough); scheduling differs (W11 vendor) |
+| `rel/rel_292080.cpp` | `fn_1_2921A8` | 48 | 87.9 | byte store at +0x58 of each +0x290 array element; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -20412,7 +20412,7 @@ auto/tu_28fd4c.cpp:
 rel/twins/t_292030.cpp:
 	.text       start:0x00292030 end:0x00292080
 
-auto/tu_292080.cpp:
+rel/rel_292080.cpp:
 	.text       start:0x00292080 end:0x002921D8
 
 rel/rel_2921d8.cpp:
