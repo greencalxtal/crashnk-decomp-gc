@@ -19554,7 +19554,7 @@ rel/twins/t_25b774.cpp:
 	.ctors      start:0x000007DC end:0x000007E0
 	.bss        start:0x00066A40 end:0x00066A4C
 
-auto/tu_25b7a4.cpp:
+rel/rel_25b7a4.cpp:
 	.text       start:0x0025B7A4 end:0x0025BF20
 
 rel/twins/t_25bf20.cpp:

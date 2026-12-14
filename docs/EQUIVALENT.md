@@ -3335,6 +3335,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2672d8.cpp` | `fn_1_267808` | 128 | 78.6 | vector clear: reverse fn_1_236D24 on +0x8 fields under addic tests, count=0; scheduling differs (W10 vendor) |
 | `rel/rel_2672d8.cpp` | `fn_1_267888` | 408 | 54.3 | tree insert node: length_error throw over 0xFFFFFFFE, fn_1_236CD0 alloc, 11-word payload copy, parent slot store, fn_1_23B41C link; scheduling differs (W10 vendor) |
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 94.3 | unregister-body sweep: byte clear at +0x184, flag-selected container scans with fn_1_25AE08/fn_1_274680/fn_1_275578/fn_1_274918 erases, pair zero-out, fn_1_97CE0 final erase; scheduling differs (W10 vendor) |
+| `rel/rel_25b7a4.cpp` | `fn_1_25B7A4` | 264 | 93.2 | ctor: fn_1_258D58 base, stamp lbl_1_data_35A60, three fn_80007024 arrays, identity float fields; scheduling differs (W10 vendor) |
+| `rel/rel_25b7a4.cpp` | `fn_1_25B8AC` | 1096 | 51.5 | basis builder: fn_1_259004 matrices, fabs<0.57 cross branch, sqrtApprox normalize, fn_1_2F179C/DAC/D44 transforms; scheduling differs (W10 vendor) |
+| `rel/rel_25b7a4.cpp` | `fn_1_25BCF4` | 556 | 68.4 | params builder: fn_80007024 arrays, arg0 field copies, fn_1_2592AC setup, slot-13 call or fn_1_29AF44 create; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
