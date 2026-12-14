@@ -21201,7 +21201,7 @@ rel/twins/t_2b511c.cpp:
 	.ctors      start:0x0000092C end:0x00000930
 	.bss        start:0x00067360 end:0x0006736C align:4
 
-auto/tu_2b5194.cpp:
+rel/rel_2b5194.cpp:
 	.text       start:0x002B5194 end:0x002B51C0
 
 rel/twins/t_2b51c0.cpp:
