@@ -3548,6 +3548,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_295180.cpp` | `fn_1_295E04` | 468 | 58.5 | item integrate loop variant; scheduling differs (W11 vendor) |
 | `rel/rel_295180.cpp` | `fn_1_295FD8` | 240 | 91.8 | deleting dtor stamp chain, fn_1_2A6B1C(self,1) twice, fn_1_236F64(arg0,field4,8); scheduling differs (W11 vendor) |
 | `rel/rel_295180.cpp` | `fn_1_2960C8` | 116 | 61.8 | fn_1_2F1DAC transform, radius test vs +0x1E0 squared; scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_296174` | 116 | 80.6 | ctor stamps, fn_1_2969D0 at +8, zeroed +0x18..20; scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_2961E8` | 284 | 69.9 | dtor: stamp, slot-2 sweep over +0x20 array, fn_1_236D24 free, fn_1_296944(+8,fieldC), fn_1_297078, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_296304` | 208 | 90.6 | dtor stamp chain, fn_1_2A6B1C(self,1), fn_1_2321F8 at +8, fn_1_236F64(arg0,field4,0x10); scheduling differs (W11 vendor) |
+| `rel/rel_296174.cpp` | `fn_1_2963D4` | 160 | 78.0 | 0x18 alloc + fn_1_296474 init, fn_1_23A1C8 append, fn_1_2965E4; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

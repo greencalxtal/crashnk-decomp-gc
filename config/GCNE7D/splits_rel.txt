@@ -20502,7 +20502,7 @@ rel/twins/t_296144.cpp:
 	.ctors      start:0x00000868 end:0x0000086C
 	.bss        start:0x00066D58 end:0x00066D64 align:4
 
-auto/tu_296174.cpp:
+rel/rel_296174.cpp:
 	.text       start:0x00296174 end:0x002964C0
 
 rel/equiv_2964c0.cpp:
