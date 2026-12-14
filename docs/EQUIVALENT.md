@@ -3587,6 +3587,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28eb44.cpp` | `fn_1_28EE64` | 316 | 38.5 | lazy transform rebuild on +0x294 token change (W11 audio) |
 | `rel/rel_28eb44.cpp` | `fn_1_28EFA0` | 336 | 41.9 | translate +0x84 point and +0x40 center by arg1 (W11 audio) |
 | `rel/rel_28eb44.cpp` | `fn_1_28F120` | 236 | 58.9 | recenter box around transformed center (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E194` | 384 | 78.4 | plane-distance segment test with slot 0xC emit (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E314` | 656 | 56.5 | axis-direction box build with exact fcmpu cases (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E5A4` | 1044 | 46.1 | axis-refined box from plane distance (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

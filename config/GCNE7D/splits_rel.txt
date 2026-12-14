@@ -20369,7 +20369,7 @@ rel/rel_28dee0.cpp:
 rel/twins/t_28e16c.cpp:
 	.text       start:0x0028E16C end:0x0028E194
 
-auto/tu_28e194.cpp:
+rel/rel_28e194.cpp:
 	.text       start:0x0028E194 end:0x0028E9B8
 
 rel/equiv_28e9b8.cpp:
