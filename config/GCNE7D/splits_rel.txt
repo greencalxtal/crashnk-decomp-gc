@@ -21060,7 +21060,7 @@ rel/rel_2aaeb4.cpp:
 rel/twins/t_2aaedc.cpp:
 	.text       start:0x002AAEDC end:0x002AAF54
 
-auto/tu_2aaf54.cpp:
+rel/rel_2aaf54.cpp:
 	.text       start:0x002AAF54 end:0x002AB914
 
 rel/rel_2ab914.cpp:
