@@ -3537,6 +3537,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_294610.cpp` | `fn_1_294610` | 88 | 95.0 | fn_1_292918 over every +0x34 array item; scheduling differs (W11 vendor) |
 | `rel/rel_294610.cpp` | `fn_1_294668` | 304 | 60.3 | history record at +0x40 slot +0x68 (fabs int-diff + float diff), fn_1_292918/fn_1_292208 integrate items; scheduling differs (W11 vendor) |
 | `rel/rel_294610.cpp` | `fn_1_294798` | 1732 | 53.2 | +0x88-step interpolation between history slots (slot 0x60/0x94/0xA0/0x4C/0x58 updates, slot-3 fills on +0x80, floor/ceil carry, +0x68 toggle); scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294EB4` | 320 | 28.8 | stamps, fn_1_28EB44(arg0,0x1000,arg1,farg1,arg2), +0x1E0 store, vec8 blend via fn_1_294FF4; scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294FF4` | 172 | 46.7 | vec4 halves averaged around scaled sums (unset f11 lanes as 0.0f); scheduling differs (W11 vendor) |
+| `rel/rel_294e8c.cpp` | `fn_1_294E8C`, `fn_1_294E94`, `fn_1_294E9C`, `fn_1_294EA4`, `fn_1_294EAC` | 8 each | 0.0 | this-adjustment thunks (arg0-0x14): C call/return instead of retail tail branch, objdiff unscorable (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

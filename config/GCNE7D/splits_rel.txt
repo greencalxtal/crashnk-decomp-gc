@@ -20485,7 +20485,7 @@ rel/twins/t_294e5c.cpp:
 	.ctors      start:0x00000864 end:0x00000868
 	.bss        start:0x00066D48 end:0x00066D54 align:4
 
-auto/tu_294e8c.cpp:
+rel/rel_294e8c.cpp:
 	.text       start:0x00294E8C end:0x002950A0
 
 rel/equiv_2950a0.cpp:
