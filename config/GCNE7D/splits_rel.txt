@@ -19969,7 +19969,7 @@ rel/twins/t_275b84.cpp:
 rel/rel_275be4.cpp:
 	.text       start:0x00275BE4 end:0x00275CE0
 
-auto/tu_275ce0.cpp:
+rel/rel_275ce0.cpp:
 	.text       start:0x00275CE0 end:0x00275D00
 
 rel/twins/t_275d00.cpp:
