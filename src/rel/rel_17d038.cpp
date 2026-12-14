@@ -43,6 +43,7 @@ struct NodeEntry {
 struct Node {
     u8 pad00[8];
     s32 count;        // +0x08
+    u8 pad0C[4];
     void** items;     // +0x10
     void* fallback;   // +0x14
     s32 curIndex;     // +0x18
