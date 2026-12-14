@@ -20427,7 +20427,7 @@ rel/twins/t_293350.cpp:
 rel/twins/t_293354.cpp:
 	.text       start:0x00293354 end:0x00293394
 
-auto/tu_293394.cpp:
+rel/rel_293394.cpp:
 	.text       start:0x00293394 end:0x002933EC
 
 rel/equiv_2933ec.cpp:
