@@ -3729,6 +3729,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2aeae4.cpp` | `fn_1_2AEAE4` | 120 | 24.8 | scheduling differs (W11 vendor) |
 | `rel/rel_2aeae4.cpp` | `fn_1_2AEB5C` | 1416 | 57.2 | scheduling differs (W11 vendor) |
 | `rel/rel_2aeae4.cpp` | `fn_1_2AF0E4` | 2496 | 31.9 | scheduling differs (W11 vendor) |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 39.9 | projection wrapper: two points through the matrix at mat+0x10, six fixed-point bounds plus w packed into a 14-word context; same stores and order, GC/2.7 schedules the conversions between them differently |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 65.0 | bytecode interpreter: jump-table dispatch over 0x00-0x6F, segment clip tests, shadow context copy and 16-entry register file, vertex push through fn_1_236A84; every case, field offset and call traced from the asm, the frame and register allocation differ |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
