@@ -264,6 +264,12 @@ rel_201218...), so no single unit is proven guilty; the resolved
 chunk node (or arg1+0x110) is garbage in some runs.  Units named
 so far are kept on retail; the chain needs a targeted repro.
 
+## Open anomaly: igA_800B3740
+The pool-entry loop matches retail (elem copy is 0x1C bytes with
+flag at +0x19; audit diffs are stack-base artifacts), but the
+boot crashes inside retail fn_800B461C+0x6C reading
+*(*(self+0x42C)+8)+4.  Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
