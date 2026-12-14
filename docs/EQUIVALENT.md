@@ -3608,6 +3608,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_29df14.cpp` | `fn_1_29E8C4` | 2768 | 34.4 | scheduling differs (W11 vendor) |
 | `rel/rel_29df14.cpp` | `fn_1_29F3F8` | 132 | 97.0 | scheduling differs (W11 vendor) |
 | `rel/rel_29f4ac.cpp` | `fn_1_29F4AC` | 1036 | 61.1 | two fn_1_297B50 builds, frsqrte vec3 normalises, cross-multiply into arg0 via fn_1_2A0464/fn_1_2A0384; scheduling differs (W11 vendor) |
+| `rel/rel_29f8e8.cpp` | `fn_1_29F8E8` | 200 | 64.6 | quat-to-3x3 rotation matrix build; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
