@@ -37,6 +37,7 @@ struct Self {
     u32 count30;      // +0x30
     Key* arr34;       // +0x34
     void* f38;        // +0x38 (chunk list)
+    u8 pad3C[0x4C - 0x3C];
     u32 f4C;          // +0x4C
     u8 byte50[0x54 - 0x50];
     u8 byte54;        // +0x54
