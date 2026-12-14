@@ -3613,3 +3613,17 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
 | `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |
+| `rel/rel_279164.cpp` | `fn_1_279164` | 380 | 56.5 | vector ctor from range: length-error path, unrolled word copy; register colouring and loop shape differ (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2792E0` | 244 | 58.0 | 0x34 erase range: move tail then destroy, count update; schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2793D4` | 216 | 46.2 | 0x34 element move: word copy, nested list assign, +0x30; helper split differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2794AC` | 992 | 22.5 | 0x34 insert with growth: copied branch structure (uninitialized fill/copy + shift + fill), not matched (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27988C` | 216 | 43.7 | 0x34 reverse move of [first,last) to end at dst; loop schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279964` | 92 | 42.9 | placement construct wrapper with exception guard frame; frame shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279A04` | 180 | 5.9 | 0x34 element deep construct: 9 words, nested list construct, +0x30; list construct call shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279AB8` | 232 | 59.7 | 0x18 erase range; move tail then destroy, count update; schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279BA0` | 164 | 69.4 | 0x18 element move: list assign + 0xC/0x10/0x14; register use differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279C44` | 924 | 21.2 | 0x18 insert with growth: same structure as the 0x34 insert, not matched (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279FE0` | 164 | 70.3 | 0x18 reverse move; loop schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A084` | 92 | 42.9 | placement construct wrapper (0x18) with exception guard frame; frame shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A124` | 120 | 34.4 | 0x18 deep construct: zero list, list construct, +0xC/+0x10; call shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A19C` | 344 | 69.6 | tree node insert: alloc 0x20, payload at +0x10, child link, count, fn_1_23B41C, leftmost; colour bit merge differs (W11 audio) |
