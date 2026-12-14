@@ -45,10 +45,10 @@ extern "C" void fn_1_23F6FC(void* arg0_, s32 arg1, s32 arg2) {
     char* arg0 = (char*)arg0_;
     void* inner = *(void**)(arg0 + 4);
     void* temp30 = lbl_1_bss_84C0;
-    Pair pr = ((Pair (**)(void*, s32))*(void**)inner)[0x34 / 4](inner, arg1);
+    Pair pr = ((Pair (**)(void*, s32))*(void**)((char*)inner + 4))[0x34 / 4](inner, arg1);
     if (*(s32*)((char*)pr.a + 0x1C) <= arg1) {
         void* inner2 = *(void**)(arg0 + 4);
-        ((void (**)(void*))*(void**)inner2)[0x14 / 4](inner2);
+        ((void (**)(void*))*(void**)((char*)inner2 + 4))[0x14 / 4](inner2);
         return;
     }
     fn_1_25868(temp30);
@@ -70,7 +70,7 @@ extern "C" void fn_1_23F6FC(void* arg0_, s32 arg1, s32 arg2) {
                 if (pr2.a != 0) {
                     fn_1_48A88(var);
                     void* inner3 = *(void**)(arg0 + 4);
-                    ((void (**)(void*))*(void**)inner3)[0x14 / 4](inner3);
+                    ((void (**)(void*))*(void**)((char*)inner3 + 4))[0x14 / 4](inner3);
                     *(unsigned char*)(arg0 + 0x28) = 1;
                     return;
                 }
