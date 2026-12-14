@@ -20520,7 +20520,7 @@ rel/rel_2965e4.cpp:
 rel/twins/t_296874.cpp:
 	.text       start:0x00296874 end:0x002968E0
 
-auto/tu_2968e0.cpp:
+rel/rel_2968e0.cpp:
 	.text       start:0x002968E0 end:0x002969F0
 
 rel/equiv_2969f0.cpp:

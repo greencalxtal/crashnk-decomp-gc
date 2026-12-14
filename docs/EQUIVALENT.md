@@ -3556,6 +3556,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2965e4.cpp` | `fn_1_296624` | 144 | 77.7 | fn_1_2968E0 iterator walk, slot-0x1C calls, fn_1_23A7E4 advance; scheduling differs (W11 vendor) |
 | `rel/rel_2965e4.cpp` | `fn_1_2966E0` | 284 | 74.8 | BST find-or-insert (+4 root, +0/+0xC links), fn_1_296E94/fn_1_296DF8/fn_1_296B14 on miss with fn_1_296AB4(obj,word) cleanups; scheduling differs (W11 vendor) |
 | `rel/rel_2965e4.cpp` | `fn_1_2967FC` | 120 | 83.2 | conditional fn_1_296AB4(arg0+4,word8) cleanup and fn_80006E00; scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_2968E0` | 100 | 78.2 | BST predecessor-slot search (+4 root, +0/+0xC links); scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_296944` | 140 | 91.4 | recursive BST free (children +0/+4, fn_1_296AB4 sub cleanup, fn_1_236D24); auto_inline off vs retail unroll, scheduling differs (W11 vendor) |
+| `rel/rel_2968e0.cpp` | `fn_1_2969D0` | 32 | 22.5 | node init: zeroed links, flag byte at +8, +0xC self-slot; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
