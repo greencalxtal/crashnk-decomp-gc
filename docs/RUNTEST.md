@@ -215,6 +215,14 @@ first frame buffer from fn_1_23EE14; the gate object from
 fn_1_10598/slot 0x8C matches retail registers.
 Kept on retail until the remaining divergence is found.
 
+## Open anomaly: rel_218310
+fn_1_218310 dereferences the stream at *(arg0+8), which is null
+when fn_1_217090 reaches it in the full hunt (but set in
+single-unit tests).  The ADXF/stream init order differs
+somewhere upstream; the same crash recurs across hunts
+104/111/114/117 while bisect singles pass or hang.
+Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
