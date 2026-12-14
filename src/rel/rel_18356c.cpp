@@ -34,7 +34,7 @@ extern "C" void fn_800EF004(void* obj);
 extern "C" void fn_800EF6B8(void* obj, void* a, s32 b, s32 c, s32 d);
 extern "C" void fn_800EF5A4(void* obj, void* a, s32 b, s32 c, s32 d, void* e, s32 f, void* g, float h, float i);
 extern "C" u64 __cvt_dbl_usll(double v);
-extern "C" s64 fn_1_18419C(s32 arg);
+extern "C" s64 fn_1_18419C(void* obj, s32 arg);
 extern void* lbl_8023E668;
 extern float lbl_1_rodata_16FF0;
 extern float lbl_1_rodata_17000;
@@ -173,9 +173,9 @@ struct SearchEntry {
     s32 f44;          // +0x44
 };
 
-static inline void storeTimePair(Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5) {
+static inline void storeTimePair(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5) {
     arg1->f20 = arg2;
-    u64 t = (u64)fn_1_18419C(arg2);
+    u64 t = (u64)fn_1_18419C(arg0, arg2);
     arg1->fAC = (s32)t;
     arg1->fA8 = (s32)t;
     u64 prod = (((u64)(u32)arg4 << 32) | (u32)arg5) * 1000000ULL;
@@ -196,12 +196,12 @@ static inline void scaledStore(SearchEntry* entry, s32 hi, s32 lo) {
 extern "C" s32 fn_1_183CCC(void* arg0, s32 arg1, s32 arg2, s32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 flag);
 
 extern "C" void fn_1_1837BC(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 flag) {
-    storeTimePair(arg1, arg2, arg4, arg5);
+    storeTimePair(arg0, arg1, arg2, arg4, arg5);
     if (flag != 0) {
         Holder50* holder = (Holder50*)arg0->f50obj;
         if (holder != 0) {
             Sub* cont58 = arg0->cont58;
-            s32 idx = arg2 >= cont58->count ? arg2 : *(s32*)cont58->items[arg2];
+            s32 idx = arg2 >= cont58->count ? arg2 : ((s32*)cont58->items)[arg2];
             Sub* cont1C = holder->list1C;
             if (idx < cont1C->count) {
                 void* target = cont1C->items[idx];
@@ -230,7 +230,7 @@ extern "C" void fn_1_1837BC(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s3
                 }
             }
             Sub* cont58b = arg0->cont58;
-            s32 idx2 = arg2 >= cont58b->count ? arg2 : *(s32*)cont58b->items[arg2];
+            s32 idx2 = arg2 >= cont58b->count ? arg2 : ((s32*)cont58b->items)[arg2];
             Sub* cont1Cb = holder->list1C;
             s32 v170 = 0;
             s32 v174 = 0;
@@ -252,7 +252,7 @@ extern "C" void fn_1_1837BC(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s3
 }
 
 extern "C" void fn_1_183A48(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 flag) {
-    storeTimePair(arg1, arg2, arg4, arg5);
+    storeTimePair(arg0, arg1, arg2, arg4, arg5);
     if (flag != 0) {
         Holder50* holder = (Holder50*)arg0->f50obj;
         if (holder != 0) {
@@ -277,10 +277,10 @@ extern "C" void fn_1_183A48(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s3
                 }
             }
             Sub* cont58 = arg0->cont58;
-            s32 idx = arg2 >= cont58->count ? arg2 : *(s32*)cont58->items[arg2];
+            s32 idx = arg2 >= cont58->count ? arg2 : ((s32*)cont58->items)[arg2];
             fn_1_183CCC(holder, arg1->f54, idx, arg4, (u32)arg5, arg6, arg7, flag);
             Sub* cont58b = arg0->cont58;
-            s32 idx2 = arg2 >= cont58b->count ? arg2 : *(s32*)cont58b->items[arg2];
+            s32 idx2 = arg2 >= cont58b->count ? arg2 : ((s32*)cont58b->items)[arg2];
             Sub* cont1C = holder->list1C;
             s32 v170 = 0;
             s32 v174 = 0;
