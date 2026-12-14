@@ -20710,7 +20710,7 @@ rel/twins/t_29d268.cpp:
 	.ctors      start:0x000008A0 end:0x000008A4
 	.bss        start:0x00066E90 end:0x00066E9C
 
-auto/tu_29d298.cpp:
+rel/rel_29d298.cpp:
 	.text       start:0x0029D298 end:0x0029DB98
 
 rel/twins/t_29db98.cpp:
