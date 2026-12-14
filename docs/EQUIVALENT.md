@@ -3532,6 +3532,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28ea98.cpp` | `fn_1_28EA98` | 124 | 73.6 | transformed dot vs arg0+0x1F0 threshold via mfcr bit; float schedule differs (W11 audio) |
 | `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 80.8 | ctor: vt chain, zero fields, fn_1_288DF0/fn_1_288E64 inits, ceil(1AD50) entries (W11 audio) |
 | `rel/rel_2732d8.cpp` | `fn_1_273344` | 408 | 68.5 | rand range helper: 31-bit candidates + rejection by bit width; switch/schedule differs (W11 audio) |
+| `rel/rel_2781a8.cpp` | `fn_1_2781A8` | 336 | 72.3 | ordered-map node insert (0x18 alloc, key at +0x10, fn_1_23B41C rebalance); guard/schedule differs (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
