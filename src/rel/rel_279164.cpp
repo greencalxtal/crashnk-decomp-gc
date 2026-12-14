@@ -50,8 +50,8 @@ void fn_1_23B41C(void* node, void* tree);
 void* fn_80006D70(u32 size);
 void fn_800081C4(char* msg, Guard* g, void* dtor);
 }
-unsigned long strlen(const char*);
-char* strcpy(char*, const char*);
+extern "C" unsigned long strlen(const char*);
+extern "C" char* strcpy(char*, const char*);
 
 extern "C" char* fn_1_2793D4(char* src, char* end, char* dst);
 extern "C" char* fn_1_27988C(char* src, char* last, char* dstEnd);
