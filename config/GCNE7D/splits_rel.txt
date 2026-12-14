@@ -20616,7 +20616,7 @@ rel/twins/t_299e7c.cpp:
 	.ctors      start:0x00000880 end:0x00000884
 	.bss        start:0x00066DC8 end:0x00066DD4
 
-auto/tu_299eac.cpp:
+rel/rel_299eac.cpp:
 	.text       start:0x00299EAC end:0x0029A764
 
 rel/twins/t_29a764.cpp:
