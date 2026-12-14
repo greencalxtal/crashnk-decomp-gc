@@ -21110,7 +21110,7 @@ rel/twins/t_2aeab4.cpp:
 	.ctors      start:0x00000910 end:0x00000914
 	.bss        start:0x00067150 end:0x0006715C align:4
 
-auto/tu_2aeae4.cpp:
+rel/rel_2aeae4.cpp:
 	.text       start:0x002AEAE4 end:0x002AFAA4
 
 rel/twins/t_2afaa4.cpp:
