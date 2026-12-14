@@ -3551,6 +3551,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 81.5 | slot 0x1C notify per item with fn_1_288638 context, store arg1 pair (W11 audio) |
 | `rel/rel_2820e8.cpp` | `fn_1_2820E8` | 692 | 70.5 | AABB overlap scan + flagged-item erase (fn_1_25AE08) + bounds expand on arg1 (W11 audio) |
 | `rel/rel_2820e8.cpp` | `fn_1_28239C` | 264 | 65.0 | mode==1 unlink: fn_1_97CE0 sweep + swap-remove from +0x1C list (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_2889DC` | 192 | 74.0 | sum slot 0x54 over +0x24 items, fn_1_2574E0 into two record arrays (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288A9C` | 136 | 77.6 | same with sum 0 (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288B24` | 156 | 73.1 | collect +0x28 items with +0x18 bit 0x40 into +0x2C list (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | copy pair into +0x5C/+0x60 and toggle record at +0x40 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
