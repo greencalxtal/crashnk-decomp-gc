@@ -18,7 +18,7 @@ typedef signed short s16;
 typedef float f32;
 
 extern void* lbl_1_bss_4604;
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 extern char lbl_8022C544[];
 extern s32 lbl_80233930;
 extern s32 lbl_8023A728;
@@ -117,7 +117,7 @@ extern "C" s32 fn_1_23EE14(void* arg0_) {
         fn_801A5CCC();
         ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0x4C / 4](arg0_);
         FrameInfo frame;
-        fn_801DE9E8(*lbl_1_bss_65944, &frame);
+        fn_801DE9E8(lbl_1_bss_65944, &frame);
         if (frame.buf != 0) {
             if (var_r30 != 0) {
                 VISetBlack(0);
@@ -130,18 +130,18 @@ extern "C" s32 fn_1_23EE14(void* arg0_) {
                 var_r23 = temp_r26;
             }
             var_r31++;
-            mwPlyFxSetOutBufSize(*lbl_1_bss_65944, *(s32*)(arg0 + 0x90),
+            mwPlyFxSetOutBufSize(lbl_1_bss_65944, *(s32*)(arg0 + 0x90),
                                  *(s32*)(arg0 + 0x94));
             char* dst22 = var_r23 + offset24;
-            mwPlyFxCnvFrmYUV422(*lbl_1_bss_65944, &frame, dst22);
-            mwPlyRelCurFrm(*lbl_1_bss_65944);
+            mwPlyFxCnvFrmYUV422(lbl_1_bss_65944, &frame, dst22);
+            mwPlyRelCurFrm(lbl_1_bss_65944);
             VISetNextFrameBuffer(var_r23);
             DCFlushRangeNoSync(dst22, flushSize);
             VIFlush();
         }
-        void* singleObj = *(void**)*lbl_1_bss_65944;
-        s32 state = ((s32 (**)(void*, void*))*(void**)singleObj)[0x20 / 4](
-            *lbl_1_bss_65944, singleObj);
+        void* singleObj = *(void**)lbl_1_bss_65944;
+        s32 state = ((s32 (**)(void*, void*))singleObj)[0x20 / 4](
+            lbl_1_bss_65944, singleObj);
         if (state == 3) {
             break;
         }
@@ -159,10 +159,10 @@ extern "C" s32 fn_1_23EE14(void* arg0_) {
 
 extern "C" void fn_1_23F14C(void* arg0_) {
     char* arg0 = (char*)arg0_;
-    void* single = *lbl_1_bss_65944;
+    void* single = lbl_1_bss_65944;
     if (single != 0 ||
         ((s32 (**)(void*, void*))*(void**)single)[0x20 / 4](
             single, *(void**)single) == 2) {
-        mwPlySetAudioCh(*lbl_1_bss_65944, *(s32*)(arg0 + 0x18B8) + 1);
+        mwPlySetAudioCh(lbl_1_bss_65944, *(s32*)(arg0 + 0x18B8) + 1);
     }
 }

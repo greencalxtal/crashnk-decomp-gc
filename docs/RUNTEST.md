@@ -207,6 +207,14 @@ after the main menu, and the full hunt dies in fn_1_218310 on a
 null stream — both look like init-order/timing shifts from this
 unit's stream-open path.  Kept on retail until the cause is found.
 
+## Open anomaly: rel_23ee14
+Fixed: lbl_1_bss_65944 is void* (slot 0x20 in the frame pump
+indexed the vtable through an extra dereference).  The boot
+still crashes inside retail fn_80056688 while looking up the
+first frame buffer from fn_1_23EE14; the gate object from
+fn_1_10598/slot 0x8C matches retail registers.
+Kept on retail until the remaining divergence is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
