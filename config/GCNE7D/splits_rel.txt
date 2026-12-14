@@ -20392,7 +20392,7 @@ rel/twins/t_28f20c.cpp:
 rel/twins/t_28f22c.cpp:
 	.text       start:0x0028F22C end:0x0028F234
 
-auto/tu_28f234.cpp:
+rel/rel_28f234.cpp:
 	.text       start:0x0028F234 end:0x0028F478
 
 rel/twins/t_28f478.cpp:
