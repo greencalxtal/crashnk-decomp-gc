@@ -23,7 +23,7 @@ void* fn_1_2118C8();
 void* fn_1_211F24(s32 arg);
 void fn_1_215A44(void* buf, s32 a, void* b, int size);
 u8 fn_1_217E6C(void* obj, u32 size, void* src, int flag, void* arg);
-u8 fn_1_218310(void* arg);
+u8 fn_1_218310(void* arg0, void* arg1);
 void fn_1_218480(void* arg);
 u32 fn_1_2184B0(void* stream, void* dst, u32 len, int zero, int one);
 void* fn_8005A8B4(void* arg);
@@ -59,7 +59,7 @@ extern "C" s32 fn_1_217090(void* arg0_, void* arg1) {
     char* arg0 = (char*)arg0_;
     fn_8005A8B4(arg0);
     RefObj* sp8 = (RefObj*)fn_1_2118C8();
-    if (fn_1_218310(arg1) == 0) {
+    if (fn_1_218310(sp8, arg1) == 0) {
         if (sp8 != 0) {
             sp8->refs--;
             if ((sp8->refs & 0x7FFFFF) == 0) fn_800590E4(sp8);
