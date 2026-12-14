@@ -20180,7 +20180,7 @@ auto/tu_280f28.cpp:
 rel/rel_280f88.cpp:
 	.text       start:0x00280F88 end:0x00280F90
 
-auto/tu_280f90.cpp:
+rel/rel_280f90.cpp:
 	.text       start:0x00280F90 end:0x00280FB4
 
 rel/rel_280fb4.cpp:

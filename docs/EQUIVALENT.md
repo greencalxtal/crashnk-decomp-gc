@@ -3517,6 +3517,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 76.7 | triangle-pair test: fn_1_27261C candidates, fn_1_2685E4(...,0.001f ambient) per pair, fn_1_26B18C gate + fn_1_274AA0 append (W11 audio) |
 | `rel/rel_270d60.cpp` | `fn_1_271778` | 652 | 79.2 | tree descent: fn_1_2AC288/fn_1_2AEAE4 leaf lists, append to arg3/arg4 lists, recurse on children (W11 audio) |
 | `rel/rel_275ce0.cpp` | `fn_1_275CE0` | 32 | 42.5 | zero +0/+4, byte store at +8 overwritten by arg0+4 pointer store; schedule differs (W11 audio) |
+| `rel/rel_280f90.cpp` | `fn_1_280F90` | 36 | 96.4 | copy four floats arg1+0x20.. to arg0+0..; float register pairing/schedule differs (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
