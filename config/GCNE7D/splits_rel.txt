@@ -20675,7 +20675,7 @@ rel/twins/t_29bbb0.cpp:
 rel/twins/t_29bbe0.cpp:
 	.text       start:0x0029BBE0 end:0x0029BC00
 
-auto/tu_29bc00.cpp:
+rel/rel_29bc00.cpp:
 	.text       start:0x0029BC00 end:0x0029BDD4
 
 rel/rel_29bdd4.cpp:
