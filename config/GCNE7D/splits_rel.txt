@@ -20252,7 +20252,7 @@ rel/twins/t_287e90.cpp:
 	.ctors      start:0x00000848 end:0x0000084C
 	.bss        start:0x00066CD0 end:0x00066CDC align:4
 
-auto/tu_287ec4.cpp:
+rel/rel_287ec4.cpp:
 	.text       start:0x00287EC4 end:0x00288068
 
 rel/twins/t_288068.cpp:
