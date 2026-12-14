@@ -20602,7 +20602,7 @@ rel/rel_297ea8.cpp:
 rel/rel_2987b4.cpp:
 	.text       start:0x002987B4 end:0x002987BC
 
-auto/tu_2987bc.cpp:
+rel/rel_2987bc.cpp:
 	.text       start:0x002987BC end:0x00299DD8
 
 rel/twins/t_299dd8.cpp:
