@@ -3398,6 +3398,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2623fc.cpp` | `fn_1_262DAC` | 256 | 78.4 | ordered pair emit with dedupe search via fn_1_263250; scheduling differs (W10 vendor) |
 | `rel/rel_2623fc.cpp` | `fn_1_262EAC` | 372 | 82.1 | list migration by flag byte with swap-remove and unk185 dirty marking; scheduling differs (W10 vendor) |
 | `rel/rel_2623fc.cpp` | `fn_1_263020` | 560 | 62.5 | quicksort: insertion cutoff, cycling pseudo-random pivots via bss counter, partition + recurse-smaller; scheduling differs (W10 vendor) |
+| `rel/rel_25c454.cpp` | `fn_1_25C454` | 316 | 99.8 | deleting dtor: stamp 35B44 + slot-3, fn_1_25DA3C subobject, base stamp chain; scheduling differs (W10 vendor) |
+| `rel/rel_25c454.cpp` | `fn_1_25C590` | 2600 | 35.0 | contact-frame build over the arg0+0x24 grid: fn_1_25DCB0 params, fn_1_249F9C cell fetches, sqrtApprox normalizations, ambient lanes; scheduling differs (W10 vendor) |
+| `rel/rel_25c454.cpp` | `fn_1_25CFB8` | 2504 | 31.5 | segment insert: key-ordered cell search, t interpolation, fn_1_C35D8 splice, fn_1_290890/293394 refresh; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

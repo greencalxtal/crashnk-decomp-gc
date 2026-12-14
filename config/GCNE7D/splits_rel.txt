@@ -19577,7 +19577,7 @@ rel/equiv_25c348.cpp:
 rel/twins/t_25c418.cpp:
 	.text       start:0x0025C418 end:0x0025C454
 
-auto/tu_25c454.cpp:
+rel/rel_25c454.cpp:
 	.text       start:0x0025C454 end:0x0025D980
 
 rel/twins/t_25d980.cpp:
