@@ -20270,7 +20270,7 @@ rel/rel_288638.cpp:
 rel/rel_288640.cpp:
 	.text       start:0x00288640 end:0x00288648
 
-auto/tu_288648.cpp:
+rel/rel_288648.cpp:
 	.text       start:0x00288648 end:0x002886F4
 
 rel/twins/t_2886f4.cpp:

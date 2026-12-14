@@ -3527,6 +3527,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_275d60.cpp` | `fn_1_275D60` | 488 | 73.3 | map/free-list lookup-insert for 0x34 elements; frame/scheduling differs (W11 audio) |
 | `rel/rel_276294.cpp` | `fn_1_276294` | 488 | 73.3 | map/free-list lookup-insert for 0x18 elements (twin of fn_1_275D60); frame/scheduling differs (W11 audio) |
 | `rel/rel_280f28.cpp` | `fn_1_280F28` | 96 | 74.8 | stamp vt chain + rodata floats 0.3/0.4/0.1/0.05; load schedule differs (W11 audio) |
+| `rel/rel_288648.cpp` | `fn_1_288648` | 44 | 99.1 | slot 0x44 call on arg0; one-word schedule differs (W11 audio) |
+| `rel/rel_288648.cpp` | `fn_1_288674` | 128 | 93.3 | toggle +0x68, slot 0x10 on sub-object, copy indexed record to +0x5C/+0x60 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
