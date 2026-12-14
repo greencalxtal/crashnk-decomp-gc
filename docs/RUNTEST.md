@@ -237,6 +237,14 @@ pointer) inside the render chain after fn_1_1C5340.  The entered
 trace diverges from the passing run right after fn_1_1C5340.
 Kept on retail until the cause is found.
 
+## Open anomaly: rel_2282ac
+fn_1_2282AC's append/retire pairs, callback tests and pool
+growth match retail branch for branch (audit clean apart from
+leftover registers).  The single-unit boot still crashes deep in
+engine code reached through fn_801362B8(arg0, arg1), which gets
+the same arguments as retail.  Kept on retail until the cause
+is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
