@@ -20338,7 +20338,7 @@ auto/tu_28ac68.cpp:
 rel/twins/t_28c9f8.cpp:
 	.text       start:0x0028C9F8 end:0x0028CA70
 
-auto/tu_28ca70.cpp:
+rel/rel_28ca70.cpp:
 	.text       start:0x0028CA70 end:0x0028D728
 
 rel/twins/t_28d728.cpp:

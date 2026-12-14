@@ -3627,3 +3627,12 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_279164.cpp` | `fn_1_27A084` | 92 | 42.9 | placement construct wrapper (0x18) with exception guard frame; frame shape differs (W11 audio) |
 | `rel/rel_279164.cpp` | `fn_1_27A124` | 120 | 34.4 | 0x18 deep construct: zero list, list construct, +0xC/+0x10; call shape differs (W11 audio) |
 | `rel/rel_279164.cpp` | `fn_1_27A19C` | 344 | 69.6 | tree node insert: alloc 0x20, payload at +0x10, child link, count, fn_1_23B41C, leftmost; colour bit merge differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CA70` | 68 | 68.7 | calls fn_1_2B06A8(local, self[0x1E4], a, b); frame and argument setup differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CAB4` | 540 | 27.2 | matrix row validation + reset/rescale; the integer NaN/Inf class test is two float compares, so most words differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CCD0` | 384 | 80.9 | AABB of transformed points; the uninitialized w slot is kept, loop schedule differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CE50` | 880 | 79.2 | box rebuild from vertices + matrix from +0xE0; register colouring and branch layout differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D1C0` | 192 | 85.2 | deleting dtor with the vtable chain; one word-level schedule difference (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D280` | 88 | 54.1 | forwarder through fn_1_2665B4; call setup differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D2D8` | 268 | 67.4 | recursive node walk; dont_inline reproduces the two self calls, register use differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D3E4` | 208 | 72.2 | point transform + corner pair + fn_1_28D4B4; temp object dtor store order differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D4B4` | 628 | 61.4 | slab clip of a segment against the box; same tests, float compare layout differs (W11 audio) |
