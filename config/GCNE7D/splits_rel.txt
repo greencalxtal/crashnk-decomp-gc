@@ -21223,7 +21223,7 @@ auto/tu_2b5800.cpp:
 rel/twins/t_2b7488.cpp:
 	.text       start:0x002B7488 end:0x002B74E4
 
-auto/tu_2b74e4.cpp:
+rel/rel_2b74e4.cpp:
 	.text       start:0x002B74E4 end:0x002B7528
 
 rel/twins/t_2b7528.cpp:

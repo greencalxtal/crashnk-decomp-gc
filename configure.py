@@ -4687,6 +4687,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_247bc.cpp"),
     Equivalent("rel/rel_2b06a8.cpp", cflags=cflags_rel_speed),
     Equivalent("rel/rel_2b1afc.cpp", cflags=cflags_rel_speed),
+    Equivalent("rel/rel_2b74e4.cpp"),
 ]
 # Boot-path leaves in the N1-BOOT ranges, equivalent units.
 _rel_lib["objects"] += [
