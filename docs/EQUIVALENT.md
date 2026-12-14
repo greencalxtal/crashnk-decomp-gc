@@ -3330,6 +3330,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25a520.cpp` | `fn_1_25A82C` | 372 | 71.7 | register: fn_1_23A1C8 append, slot-7 call, fn_1_231E50 pair append, two refcount bumps via fn_1_25ADA4; scheduling differs (W10 vendor) |
 | `rel/rel_25a520.cpp` | `fn_1_25A9A0` | 380 | 68.4 | unregister: fn_1_97CE0(list,elem) erase loop, slot-8 call, fn_1_25AE08, two refcount drops; scheduling differs (W10 vendor) |
 | `rel/rel_25a520.cpp` | `fn_1_25AB1C` | 228 | 61.0 | bounds set: fn_1_2AA680 once via +0x18 byte, fn_1_25B76C gate, params struct to fn_1_2A0A28; scheduling differs (W10 vendor) |
+| `rel/rel_2672d8.cpp` | `fn_1_2672D8` | 256 | 70.5 | vector erase range: fn_1_2680D8 move-left, reverse fn_1_236D24 frees, count shrink; scheduling differs (W10 vendor) |
+| `rel/rel_2672d8.cpp` | `fn_1_2673D8` | 1072 | 73.1 | vector insert_n: length_error throw over 0x15555555, fast-path construct/fill or grow via fn_1_236CD0 + tmp swap; retail EH landing pads/hub stores not reproduced (W10 vendor) |
+| `rel/rel_2672d8.cpp` | `fn_1_267808` | 128 | 78.6 | vector clear: reverse fn_1_236D24 on +0x8 fields under addic tests, count=0; scheduling differs (W10 vendor) |
+| `rel/rel_2672d8.cpp` | `fn_1_267888` | 408 | 54.3 | tree insert node: length_error throw over 0xFFFFFFFE, fn_1_236CD0 alloc, 11-word payload copy, parent slot store, fn_1_23B41C link; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

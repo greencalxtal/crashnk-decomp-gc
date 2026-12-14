@@ -19825,7 +19825,7 @@ rel/rel_266eb0.cpp:
 rel/twins/t_267268.cpp:
 	.text       start:0x00267268 end:0x002672D8
 
-auto/tu_2672d8.cpp:
+rel/rel_2672d8.cpp:
 	.text       start:0x002672D8 end:0x00267A20
 
 rel/equiv_267a20.cpp:
