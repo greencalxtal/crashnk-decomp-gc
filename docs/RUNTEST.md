@@ -245,6 +245,15 @@ engine code reached through fn_801362B8(arg0, arg1), which gets
 the same arguments as retail.  Kept on retail until the cause
 is found.
 
+## Open anomaly: rel_1c7ca0
+fn_1_1C7E10 has the same instruction count as retail and the
+audit only reports scheduling/reload noise, but the boot still
+crashes later in fn_800A67F4 (matrix helper) via fn_1_1FF7A8.
+The bisect can be non-deterministic here: a same-size subset
+passed once and failed the next run, so the culprit assignment
+is not fully trustworthy.  Kept on retail until the cause is
+found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
