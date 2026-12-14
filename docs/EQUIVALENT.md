@@ -3524,6 +3524,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_277200.cpp` | `fn_1_277200` | 164 | 60.5 | resize 0x34 list: grow via fn_1_2794AC+temp, release tmp+0x24 handle, shrink via fn_1_2792E0 (W11 audio) |
 | `rel/rel_277200.cpp` | `fn_1_2772A4` | 116 | 75.9 | deleting dtor: fn_1_2759A4(arg0+0x24,0), fn_80006E00 for s16 flag>0 (W11 audio) |
 | `rel/rel_281fa4.cpp` | `fn_1_281FA4` | 308 | 74.3 | AABB overlap scan over arg0+0x1C list with slot 0x30/0x1C calls; scheduling differs (W11 audio) |
+| `rel/rel_275d60.cpp` | `fn_1_275D60` | 488 | 73.3 | map/free-list lookup-insert for 0x34 elements; frame/scheduling differs (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
