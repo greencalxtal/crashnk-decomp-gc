@@ -3334,6 +3334,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2672d8.cpp` | `fn_1_2673D8` | 1072 | 73.1 | vector insert_n: length_error throw over 0x15555555, fast-path construct/fill or grow via fn_1_236CD0 + tmp swap; retail EH landing pads/hub stores not reproduced (W10 vendor) |
 | `rel/rel_2672d8.cpp` | `fn_1_267808` | 128 | 78.6 | vector clear: reverse fn_1_236D24 on +0x8 fields under addic tests, count=0; scheduling differs (W10 vendor) |
 | `rel/rel_2672d8.cpp` | `fn_1_267888` | 408 | 54.3 | tree insert node: length_error throw over 0xFFFFFFFE, fn_1_236CD0 alloc, 11-word payload copy, parent slot store, fn_1_23B41C link; scheduling differs (W10 vendor) |
+| `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 94.3 | unregister-body sweep: byte clear at +0x184, flag-selected container scans with fn_1_25AE08/fn_1_274680/fn_1_275578/fn_1_274918 erases, pair zero-out, fn_1_97CE0 final erase; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
