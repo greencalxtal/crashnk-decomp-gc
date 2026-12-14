@@ -7,7 +7,7 @@
 
 typedef signed int s32;
 
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 
 extern "C" {
 s32 fn_1_23E090();
@@ -16,19 +16,19 @@ void fn_801DEF8C(void* arg);
 }
 
 static inline void* singleObj() {
-    return *(void**)*lbl_1_bss_65944;
+    return *(void**)lbl_1_bss_65944;
 }
 static inline s32 singletonState() {
     void* obj = singleObj();
-    return ((s32 (**)(void*, void*))*(void**)obj)[0x20 / 4](
-        *lbl_1_bss_65944, obj);
+    return ((s32 (**)(void*, void*))obj)[0x20 / 4](
+        lbl_1_bss_65944, obj);
 }
 
 extern "C" s32 fn_1_23E090() {
-    fn_801DEF8C(*lbl_1_bss_65944);
+    fn_801DEF8C(lbl_1_bss_65944);
     void* temp = singleObj();
-    ((void (**)(void*, int, void*))*(void**)temp)[0x28 / 4](
-        *lbl_1_bss_65944, 1, temp);
+    ((void (**)(void*, int, void*))temp)[0x28 / 4](
+        lbl_1_bss_65944, 1, temp);
     return 1;
 }
 
@@ -37,8 +37,8 @@ extern "C" s32 fn_1_23E0E0(void* arg0_) {
     s32 state = singletonState();
     if (state != 0) {
         void* obj = singleObj();
-        ((void (**)(void*, void*))*(void**)obj)[0x1C / 4](
-            *lbl_1_bss_65944, obj);
+        ((void (**)(void*, void*))obj)[0x1C / 4](
+            lbl_1_bss_65944, obj);
     }
     state = singletonState();
     while (state != 0 && state != 4) {
