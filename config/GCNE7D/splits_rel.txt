@@ -20658,7 +20658,7 @@ rel/rel_29aa24.cpp:
 rel/rel_29b01c.cpp:
 	.text       start:0x0029B01C end:0x0029B024
 
-auto/tu_29b024.cpp:
+rel/rel_29b024.cpp:
 	.text       start:0x0029B024 end:0x0029BB0C
 
 rel/twins/t_29bb0c.cpp:
