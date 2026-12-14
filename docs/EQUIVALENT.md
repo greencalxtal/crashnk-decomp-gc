@@ -3594,6 +3594,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28f4a8.cpp` | `fn_1_28F814` | 304 | 42.1 | clone: alloc + copy-ctor + slot 0x2C list rebuild (W11 audio) |
 | `rel/rel_28f4a8.cpp` | `fn_1_28F944` | 852 | 15.5 | copy ctor: field copies + fn_1_2396A0 matrices (W11 audio) |
 | `rel/rel_28f4a8.cpp` | `fn_1_28FC98` | 120 | 73.4 | base copy ctor via fn_1_28FD10 (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280368` | 52 | 61.7 | vec3 add (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_28039C` | 1768 | 42.7 | contact sweep: transform points, fn_1_274AA0 append / swap-remove, fn_1_273BD4 template (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280A84` | 268 | 53.5 | best vertex by dot over mesh verts (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280B90` | 144 | 60.1 | best of three vec3s by dot (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280C20` | 148 | 75.2 | slot 0x38 result store into indexed vec4 slot (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

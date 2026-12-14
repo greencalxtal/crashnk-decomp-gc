@@ -20158,7 +20158,7 @@ rel/equiv_27f9a0.cpp:
 rel/equiv_27fe84.cpp:
 	.text       start:0x0027FE84 end:0x00280368
 
-auto/tu_280368.cpp:
+rel/rel_280368.cpp:
 	.text       start:0x00280368 end:0x00280CB4
 
 rel/twins/t_280cb4.cpp:
