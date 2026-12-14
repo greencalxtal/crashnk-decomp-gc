@@ -192,6 +192,13 @@ lbl_1_bss_5D550+0x38 (still null at that point).  Looks like a
 timing shift from the preceding config-reader code.
 Kept on retail until the cause is found.
 
+## Open anomaly: rel_1cabd0
+pushCCD08 overflows the pool array (idx reaches 100+) in the
+single-unit boot before fn_1_1CA958 (the reset) is ever entered;
+fn_1_1CCD08/fn_1_1CAC08 match retail branch for branch.  The
+boot timeline diverges seconds earlier than the retail run.
+Kept on retail until the cause is found.
+
 ## Exercised units
 
 Units a passing run entered with every Equivalent unit linked from source
