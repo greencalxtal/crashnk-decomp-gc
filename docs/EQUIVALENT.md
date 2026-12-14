@@ -3413,6 +3413,21 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 34.2 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; scheduling differs (W10 vendor) |
 | `rel/rel_26d35c.cpp` | `fn_1_26E7A4` | 264 | 32.4 | record builder: stamp chain, pair words, vec word copy with byte at +0x50 (W10 vendor) |
 | `rel/rel_26d35c.cpp` | `fn_1_26E8AC` | 108 | 96.3 | list deleting dtor: fn_1_236F64 if cap positive, fn_80006E00 if arg1>0 (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25D990` | 172 | 28.8 | unregister: scan arg1+8 list, fn_1_97CE0 erase match, slot-3 call, fn_1_2A6B1C; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25DA3C` | 432 | 39.5 | grid teardown: fn_1_25E728 iterators, fn_1_25E7D4 range reset, chunk free loop; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25DBEC` | 196 | 86.8 | pop-front: start/size adjust, trailing chunk frees when size hits 0 (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25DCB0` | 832 | 64.1 | push-back cell: length check, fn_1_25E49C chunk alloc, field copy skipping +0x24..+0x2C, head trim loop; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25DFF0` | 96 | 95.8 | deleting dtor: free map at +0xC, fn_80006E00 if arg1>0 (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E100` | 500 | 55.4 | reserve: length throw, circular map pointer copy to new array; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E2F4` | 424 | 53.9 | resize: grow via fn_1_25EEC4 fill, shrink via fn_1_25EBF4 erase; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E49C` | 652 | 12.9 | chunk alloc loop: swap with tmp deque at capacity, fn_1_25E100 grow, fn_1_25E980 assign copy, fn_1_25F7DC push; EH landing pad omitted (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E728` | 172 | 75.1 | grid iterator build: chunk number/slot/elem/end/index fields (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E7D4` | 428 | 0.9 | range reset: retail loops have no side effects (trivial element dtors); empty body, iterators by value in retail (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25E980` | 628 | 59.4 | assign: copy [a,b) words into deque, realloc when len>cap; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25EBF4` | 720 | 51.6 | erase [a,b): shift smaller side, used -= n; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25EEC4` | 2328 | 53.2 | insert fill: in-place head/suffix shift or grow+copy+fill; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25F7DC` | 616 | 66.5 | push-back word: fn_1_249F9C slot store or grow+copy; scheduling differs (W10 vendor) |
+| `rel/rel_25d990.cpp` | `fn_1_25FA44` | 24 | 47.3 | returns 0x3FFFFFFF max size (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
