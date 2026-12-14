@@ -18,7 +18,7 @@ extern f32 lbl_1_rodata_1B7A0;
 extern f32 lbl_1_rodata_1B7B0;
 
 
-double sin(double x);
+extern "C" double sin(double x);
 
 extern "C" {
 void fn_1_29D298(void *arg0, void *arg1, void*arg2, void*arg3, void*arg4, void*arg5, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5);

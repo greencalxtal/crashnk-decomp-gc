@@ -20,8 +20,8 @@ extern f32 lbl_1_rodata_1B7E8;
 extern f32 lbl_1_rodata_1B7F0;
 
 
-double cos(double x);
-double sin(double x);
+extern "C" double cos(double x);
+extern "C" double sin(double x);
 static inline f32 fabsf(f32 x) { return __fabsf(x); }
 
 extern "C" {

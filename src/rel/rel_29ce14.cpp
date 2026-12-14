@@ -16,8 +16,8 @@ typedef double f64;
 
 
 
-double cos(double x);
-double sin(double x);
+extern "C" double cos(double x);
+extern "C" double sin(double x);
 
 extern "C" {
 void fn_1_29CE14(void*arg0);

@@ -27,8 +27,8 @@ extern char lbl_1_data_35568;
 extern char lbl_1_rodata_1B144[];
 extern char lbl_1_rodata_1B158[];
 
-unsigned int strlen(const char* s);
-char* strcpy(char* dst, const char* src);
+extern "C" unsigned int strlen(const char* s);
+extern "C" char* strcpy(char* dst, const char* src);
 extern char lbl_1_data_35578;
 extern char lbl_1_data_36900;
 
