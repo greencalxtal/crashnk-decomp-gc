@@ -3341,6 +3341,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2561e8.cpp` | `fn_1_2566A8` | 92 | 68.4 | emits (s32)arg1[0] + arg1[1] via fn_1_256BC8 with magic-number int-to-double conversion; scheduling differs (W10 vendor) |
 | `rel/rel_2561e8.cpp` | `fn_1_256704` | 540 | 48.0 | scaled-vec builder: fn_80082188 gate, sqrtApprox of 1-x^2 with sign flip, ambient 4th lane, four fn_1_256BC8 emits; scheduling differs (W10 vendor) |
 | `rel/rel_2561e8.cpp` | `fn_1_256920` | 80 | 80.0 | emits arg1[0..2] via three fn_1_256BC8 calls; scheduling differs (W10 vendor) |
+| `rel/rel_26cafc.cpp` | `fn_1_26CAFC` | 576 | 39.4 | backward merge over 0x60-byte elements: fn_1_2F1DAC pair distance test, midpoint/dot keep path, swap-remove with last element; scheduling differs (W10 vendor) |
+| `rel/rel_26cafc.cpp` | `fn_1_26CD3C` | 1456 | 57.0 | contact builder: fn_1_275874 point lists, slot-9 test with fn_1_2632EC appends, per-point fn_1_26B18C test and fn_1_274AA0 record appends; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -19909,7 +19909,7 @@ rel/twins/t_26ca54.cpp:
 rel/rel_26cab8.cpp:
 	.text       start:0x0026CAB8 end:0x0026CAFC
 
-auto/tu_26cafc.cpp:
+rel/rel_26cafc.cpp:
 	.text       start:0x0026CAFC end:0x0026D2EC
 
 rel/twins/t_26d2ec.cpp:
