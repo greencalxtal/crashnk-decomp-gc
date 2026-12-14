@@ -3580,6 +3580,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_28d758.cpp` | `fn_1_28DA5C` | 528 | 58.1 | box expand via fn_1_262018 + fn_1_2F1884/fn_1_2F1E90, uninitialized w (W11 audio) |
 | `rel/rel_27a8dc.cpp` | `fn_1_27A8DC` | 492 | 47.9 | vector alloc+copy of 0x60 elements with length guard (W11 audio) |
 | `rel/rel_27a8dc.cpp` | `fn_1_27AAC8` | 1096 | 38.4 | vector assign: shrink/append in place or grow+copy (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EB44` | 260 | 75.8 | ctor: fn_1_28EC48 base, vt 3683C, copy 12 floats from arg3 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EC48` | 204 | 59.2 | base ctor: vt 3663C, +/-66D2C box, id counter (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28ED14` | 148 | 44.9 | copy 12 floats from arg1 to +0x60, fn_1_28EDA8, fn_1_292F50 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EDA8` | 188 | 20.7 | transform +0x60 via fn_1_2F1884 into +0xA0 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EE64` | 316 | 38.5 | lazy transform rebuild on +0x294 token change (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EFA0` | 336 | 41.9 | translate +0x84 point and +0x40 center by arg1 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28F120` | 236 | 58.9 | recenter box around transformed center (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

@@ -20383,7 +20383,7 @@ rel/twins/t_28eb14.cpp:
 	.ctors      start:0x00000858 end:0x0000085C
 	.bss        start:0x00066D18 end:0x00066D24 align:4
 
-auto/tu_28eb44.cpp:
+rel/rel_28eb44.cpp:
 	.text       start:0x0028EB44 end:0x0028F20C
 
 rel/twins/t_28f20c.cpp:
