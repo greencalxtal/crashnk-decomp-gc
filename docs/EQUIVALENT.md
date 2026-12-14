@@ -3534,6 +3534,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_29435c.cpp` | `fn_1_29435C` | 180 | 47.1 | slot-0x54 stride dispatch over +0x34 array to fn_1_291498/fn_1_2396C0 by +0x18 bits; scheduling differs (W11 vendor) |
 | `rel/rel_29435c.cpp` | `fn_1_294410` | 196 | 55.0 | same dispatch via fn_1_291764 plus stride accumulate into *arg2; scheduling differs (W11 vendor) |
 | `rel/rel_29435c.cpp` | `fn_1_2944D4` | 160 | 72.1 | slot-0x64(arg0,arg2), slot-0x4C(arg0,arg1 pair,pair0), slot-0x58(arg0,arg3,&out0); scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294610` | 88 | 95.0 | fn_1_292918 over every +0x34 array item; scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294668` | 304 | 60.3 | history record at +0x40 slot +0x68 (fabs int-diff + float diff), fn_1_292918/fn_1_292208 integrate items; scheduling differs (W11 vendor) |
+| `rel/rel_294610.cpp` | `fn_1_294798` | 1732 | 53.2 | +0x88-step interpolation between history slots (slot 0x60/0x94/0xA0/0x4C/0x58 updates, slot-3 fills on +0x80, floor/ceil carry, +0x68 toggle); scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
