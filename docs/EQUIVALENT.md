@@ -3564,6 +3564,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_296b14.cpp` | `fn_1_296DF8` | 156 | 64.8 | value clone: fn_1_296EB4 child clone, parent/lowbit links, leftmost walk; scheduling differs (W11 vendor) |
 | `rel/rel_296b14.cpp` | `fn_1_296E94` | 32 | 22.5 | empty node init (+8 self-slot overwrite); scheduling differs (W11 vendor) |
 | `rel/rel_296b14.cpp` | `fn_1_296EB4` | 356 | 2.1 | recursive node clone with parent/lowbit links and value copy; EH landing pads omitted, objdiff near-zero after pad removal (W11 vendor) |
+| `rel/rel_297214.cpp` | `fn_1_297214` | 68 | 85.8 | eight-float field copy arg1->arg0; scheduling differs (W11 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

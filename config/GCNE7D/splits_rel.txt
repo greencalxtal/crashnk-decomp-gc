@@ -20559,7 +20559,7 @@ rel/rel_297174.cpp:
 rel/twins/t_2971f4.cpp:
 	.text       start:0x002971F4 end:0x00297214
 
-auto/tu_297214.cpp:
+rel/rel_297214.cpp:
 	.text       start:0x00297214 end:0x00297258
 
 rel/rel_297258.cpp:
