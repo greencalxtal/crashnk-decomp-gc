@@ -20261,7 +20261,7 @@ rel/twins/t_288068.cpp:
 rel/rel_288194.cpp:
 	.text       start:0x00288194 end:0x002881F8
 
-auto/tu_2881f8.cpp:
+rel/rel_2881f8.cpp:
 	.text       start:0x002881F8 end:0x00288638
 
 rel/rel_288638.cpp:
