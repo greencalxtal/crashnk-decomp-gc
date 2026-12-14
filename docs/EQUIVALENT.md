@@ -3318,6 +3318,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_266eb0.cpp` | `fn_1_266ED0` | 140 | 0.0 | recursive tree destroy (+4/+0 recurse, stamp chain 3616C/3CF0, fn_1_236F64 free): mwcc unrolls the recursion once so objdiff scores nothing (W10 vendor) |
 | `rel/rel_266eb0.cpp` | `fn_1_266F5C` | 552 | 92.8 | node builder: fn_1_236D64 0xC0/0x13 alloc, stamps, bss vec, fn_1_237424 bit-split recursion, fn_1_285740, arg3 transform branch; frame layout differs (W10 vendor) |
 | `rel/rel_266eb0.cpp` | `fn_1_2671AC` | 188 | 85.6 | list builder: appends arg2+6*i items via fn_1_23A1C8, fn_1_267AA0 finish, buffer free; scheduling differs (W10 vendor) |
+| `rel/rel_2643f0.cpp` | `fn_1_2643F0` | 120 | 95.6 | slot getter: fn_1_26675C lookup, bump +0x24 counter, return +0x10; scheduling differs (W10 vendor) |
+| `rel/rel_2643f0.cpp` | `fn_1_264468` | 220 | 84.6 | slot release: decrement +0x24, free +0x10 at zero, fn_1_266DB0 erase when counters zero; scheduling differs (W10 vendor) |
+| `rel/rel_2643f0.cpp` | `fn_1_264544` | 780 | 80.3 | miss constructor: fn_1_236D64 object with stamp chain, fn_1_2B50E8 setup, fn_1_280FB4/BC/88 params, fn_1_26668C insert, slot-2 activation, fn_1_231E50 append; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
