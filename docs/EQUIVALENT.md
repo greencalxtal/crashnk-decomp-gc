@@ -3384,6 +3384,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_265268.cpp` | `fn_1_265BA8` | 272 | 26.8 | hash erase via fn_1_266624 over the same polynomial hash; scheduling differs (W10 vendor) |
 | `rel/rel_265268.cpp` | `fn_1_265E24` | 408 | 57.6 | unlink: hash erase, fn_1_97CE0 list erase, field frees, counter check returns 2; scheduling differs (W10 vendor) |
 | `rel/rel_265268.cpp` | `fn_1_265FBC` | 240 | 91.1 | ctor: stamp chain, fn_1_2325D4, fn_1_266E30/fn_1_266EB0 inits, zeroed counters; scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26E990` | 100 | 15.2 | 12-float copy loop (retail unrolls); scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26E9F4` | 120 | 72.2 | slot-15 gate dispatching to fn_1_26EA6C; scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26EA6C` | 2788 | 41.5 | contact solver: three candidate-list branches, per-triangle distance tests, fn_1_274AA0 record appends; scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26F550` | 224 | 83.5 | fallback append: user callback gate, fn_1_2632EC pair appends; scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26F630` | 104 | 83.9 | vec3 fetch from arg1+0x174 with ambient fourth lane; scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26F698` | 100 | 18.3 | triple-vec copy loop (retail unrolls); scheduling differs (W10 vendor) |
+| `rel/rel_26e990.cpp` | `fn_1_26F6FC` | 228 | 32.3 | triangle fetch: fn_80007024 init then masked-index vec copies; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
