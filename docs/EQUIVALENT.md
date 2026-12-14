@@ -3369,6 +3369,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_263778.cpp` | `fn_1_263C48` | 160 | 86.4 | selection sort over 12-byte elements; scheduling differs (W10 vendor) |
 | `rel/rel_263778.cpp` | `fn_1_263CE8` | 448 | 21.0 | erase range for 0x60-byte elements: unrolled move loop differs from retail unroll form; empty tail loop mirrored (W10 vendor) |
 | `rel/rel_263778.cpp` | `fn_1_263EA8` | 1052 | 66.1 | vector insert_n for 12-byte elements with length throw, fast/grow paths, fn_1_263718 cleanup; EH pad stores skipped (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_2531E4` | 132 | 85.6 | slot-12 first-match search over the +0x100 array; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_253268` | 132 | 83.5 | name find via fn_1_239428 over the +0x100 array; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_2532EC` | 1844 | 85.8 | subspace parser: token reads (fn_1_252930/fn_1_25585C/fn_1_255EA8), factory singletons, resolver/action/collection dispatch loop; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_253A20` | 176 | 99.3 | singleton cleanup: slot-2 calls + nulls at bss66898 +0xC/+0x10/+0x14; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_253AD0` | 484 | 94.5 | deleting dtor: stamp lbl_1_data_35414, slot-2 sweeps, fn_1_253FE0, fn_1_236D24 frees, fn_1_236F64 free; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_253CB4` | 160 | 95.0 | ctor: fn_1_241B54 base, stamp, zeroed fields, fn_1_2419F0, counter increment; scheduling differs (W10 vendor) |
+| `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 63.8 | vector assign-from-range (8-byte elements) with fprintf+abort length error and empty destroy tail loop; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
