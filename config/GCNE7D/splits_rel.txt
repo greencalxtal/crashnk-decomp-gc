@@ -21154,7 +21154,7 @@ rel/twins/t_2b1ae8.cpp:
 rel/twins/t_2b1af0.cpp:
 	.text       start:0x002B1AF0 end:0x002B1AFC
 
-auto/tu_2b1afc.cpp:
+rel/rel_2b1afc.cpp:
 	.text       start:0x002B1AFC end:0x002B1C54
 
 rel/twins/t_2b1c54.cpp:
