@@ -3401,6 +3401,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25c454.cpp` | `fn_1_25C454` | 316 | 99.8 | deleting dtor: stamp 35B44 + slot-3, fn_1_25DA3C subobject, base stamp chain; scheduling differs (W10 vendor) |
 | `rel/rel_25c454.cpp` | `fn_1_25C590` | 2600 | 35.0 | contact-frame build over the arg0+0x24 grid: fn_1_25DCB0 params, fn_1_249F9C cell fetches, sqrtApprox normalizations, ambient lanes; scheduling differs (W10 vendor) |
 | `rel/rel_25c454.cpp` | `fn_1_25CFB8` | 2504 | 31.5 | segment insert: key-ordered cell search, t interpolation, fn_1_C35D8 splice, fn_1_290890/293394 refresh; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_26F81C` | 104 | 39.8 | midpoint vec3 of *(arg1+0x10) and *(arg1+0); scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_26F884` | 792 | 42.2 | gated contact test: fn_1_27F564 distance, callback fallback, fn_1_26B18C + fn_1_274AA0 record append; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_26FB9C` | 1156 | 57.5 | segment-sphere test: fn_1_26CA0C setup, fn_1_27E8AC distance, fn_1_2F1DAC transforms, fn_1_26B18C gate; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_270020` | 1576 | 51.6 | sphere-sphere test with fn_1_26CA0C/fn_1_27D7DC fallback and fn_1_26B18C gate; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_270648` | 596 | 61.0 | record scan with pair dedupe/append via fn_1_23A1C8/fn_1_2632EC; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_27089C` | 380 | 62.6 | flag sweep calling fn_1_270A54, then fn_1_262EAC; scheduling differs (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_270A18` | 60 | 100.0 | wrapper fn_1_270A54 + fn_1_262EAC(self,1,0) (W10 vendor) |
+| `rel/rel_26f81c.cpp` | `fn_1_270A54` | 776 | 60.3 | recursive unlink: slot-7 call, fn_1_23A1C8 append, fn_1_2632EC pair insert; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
