@@ -20798,7 +20798,7 @@ rel/twins/t_2a06b8.cpp:
 	.ctors      start:0x000008C0 end:0x000008C4
 	.bss        start:0x00066F50 end:0x00066F5C
 
-auto/tu_2a06e8.cpp:
+rel/rel_2a06e8.cpp:
 	.text       start:0x002A06E8 end:0x002A0D6C
 
 rel/twins/t_2a0d6c.cpp:
