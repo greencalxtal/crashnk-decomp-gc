@@ -20944,7 +20944,7 @@ rel/rel_2a5a9c.cpp:
 rel/twins/t_2a6354.cpp:
 	.text       start:0x002A6354 end:0x002A63B4
 
-auto/tu_2a63b4.cpp:
+rel/rel_2a63b4.cpp:
 	.text       start:0x002A63B4 end:0x002A6AEC
 
 rel/twins/t_2a6aec.cpp:
