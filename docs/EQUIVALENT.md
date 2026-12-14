@@ -3321,6 +3321,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2643f0.cpp` | `fn_1_2643F0` | 120 | 95.6 | slot getter: fn_1_26675C lookup, bump +0x24 counter, return +0x10; scheduling differs (W10 vendor) |
 | `rel/rel_2643f0.cpp` | `fn_1_264468` | 220 | 84.6 | slot release: decrement +0x24, free +0x10 at zero, fn_1_266DB0 erase when counters zero; scheduling differs (W10 vendor) |
 | `rel/rel_2643f0.cpp` | `fn_1_264544` | 780 | 80.3 | miss constructor: fn_1_236D64 object with stamp chain, fn_1_2B50E8 setup, fn_1_280FB4/BC/88 params, fn_1_26668C insert, slot-2 activation, fn_1_231E50 append; scheduling differs (W10 vendor) |
+| `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.7 | tree lower_bound by lexicographic key (cntlzw unsigned compares, last-left-turn candidate); scheduling differs (W10 vendor) |
+| `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 47.5 | vector<u16> insert of count copies with length_error throw, fast-path memmove or grow via fn_1_236CD0; broadcast-loop unrolling differs (W10 vendor) |
+| `rel/rel_2667c0.cpp` | `fn_1_266C00` | 128 | 96.2 | resize via fn_1_2673D8 grow / fn_1_2672D8 shrink; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
