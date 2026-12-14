@@ -3875,3 +3875,13 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_2ed2d0.cpp` | `fn_1_2ED510` | 708 | 67.1 | 6-byte element append: same grow/copy/free calls and 8x unrolled copy; GC/2.7 colours total and the element pointer into r27/r31 where retail uses r26/r3 and rotates the halfword loads differently (W12-B) |
 | `rel/rel_2ed2d0.cpp` | `fn_1_2ED7D4` | 760 | 77.6 | 16-byte element append: same grow/copy/free calls and 8x unrolled float copy; register colouring differs (elems in r31 vs retail r30, n in r30 vs r31) (W12-B) |
 | `rel/rel_2ed2d0.cpp` | `fn_1_2EDACC` | 268 | 93.8 | destructor chain: every vtable stamp, release and the final 0x12 free is present; GC/2.7 puts self in r31 and the flag in r30 (retail r30/r31) and schedules one null check before the vtable store (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EDE8C` | 2540 | 28.3 | mesh mass properties: same triangle loop, growth/copy/free calls, area-weighted centroid and 3x3 accumulation; MWCC restructures the loops and fp association (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EE878` | 1944 | 39.3 | smallest-enclosing-sphere wrapper: same 0/1/2/3/4+ branches, LCG shuffle, bbox pass and radius min; register colouring and loop shape differ (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EF010` | 208 | 89.2 | recursive boundary walk over the point array; same calls and distance test, frame alignment and register colouring differ (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EF0E0` | 200 | 88.7 | same walk with one fixed boundary point; register colouring differs (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EF1A8` | 216 | 89.6 | same walk with two fixed boundary points; register colouring differs (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EF280` | 640 | 79.5 | four circumsphere trials with the same calls and center/radius updates; retail forms the squared distance with fmadds, GC/2.7 with separate fmuls/fadds (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EF500` | 1824 | 39.7 | four-point circumsphere rewritten as a direct 3x3 solve, same 0.0001 threshold, centroid + max-distance fallback; fp order differs (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2EFC20` | 1300 | 51.4 | circumcircle plus the three diameter spheres, same updates; sqrt refinement and register use differ (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2F0134` | 696 | 39.2 | triangle circumcenter with the same u,v dot-product formula and degenerate fallback; operation order and registers differ (W12-B) |
+| `rel/rel_2ede8c.cpp` | `fn_1_2F03EC` | 96 | 63.6 | TU static initializer (float limits, srand(0x16F), seed flag); MWCC folds the first store into stfsu and pools the second global, same stores (W12-B) |
