@@ -20035,7 +20035,7 @@ rel/equiv_277348.cpp:
 rel/equiv_277774.cpp:
 	.text       start:0x00277774 end:0x00277900
 
-auto/tu_277900.cpp:
+rel/rel_277900.cpp:
 	.text       start:0x00277900 end:0x002779F8
 
 rel/twins/t_2779f8.cpp:
