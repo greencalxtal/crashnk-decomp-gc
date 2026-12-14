@@ -20375,7 +20375,7 @@ auto/tu_28e194.cpp:
 rel/equiv_28e9b8.cpp:
 	.text       start:0x0028E9B8 end:0x0028EA98
 
-auto/tu_28ea98.cpp:
+rel/rel_28ea98.cpp:
 	.text       start:0x0028EA98 end:0x0028EB14
 
 rel/twins/t_28eb14.cpp:
