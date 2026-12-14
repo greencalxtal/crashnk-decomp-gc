@@ -3508,6 +3508,102 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26a368.cpp` | `fn_1_26BF88` | 2192 | 13.1 | tri-list test: slot-10 fill, fn_1_27E040 distance, degenerate merge via fn_1_26C818 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C818` | 380 | 64.8 | record merge: nearest within tol^2 and dot>0.8 copy, else fn_1_273BD4 (W10 vendor) |
 | `rel/rel_26a368.cpp` | `fn_1_26C994` | 120 | 80.0 | deleting dtor: fn_1_2759A4 at +0x24, fn_1_236F64(arg0,0x30,0x13) (W10 vendor) |
+| `rel/rel_270d60.cpp` | `fn_1_270D60` | 164 | 66.1 | pair-list append-if-absent at arg0+0xB0; loop/register scheduling differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270E04` | 48 | 90.4 | mode==1 dispatch to fn_1_2698A4(arg0,arg1), returns 0; scheduling differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270E34` | 196 | 64.3 | clear arg0+0xE0, copy pairs whose +0x18 targets lack byte bit 0x40 at +0x18, clear arg0+0xC8 (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_270EF8` | 792 | 19.6 | sorted pair merge diff: s64-key emits vs unordered-pair dedupe, stamp vt chain 3CF0/3CFC/36244/36238 through slot 0xC, fn_1_253D54 tail; loop shape differs (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271210` | 132 | 62.4 | deleting dtor: vt chain 36238/36244/3CFC/3CF0 at +0, fn_1_236F64(arg0,*(arg0+4),0x10) for arg1>0 (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 36.5 | emit 0x80 records at arg0+0x100 (count arg0+0xFC) through slot 0xC with vt 3D08 stamp (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 76.7 | triangle-pair test: fn_1_27261C candidates, fn_1_2685E4(...,0.001f ambient) per pair, fn_1_26B18C gate + fn_1_274AA0 append (W11 audio) |
+| `rel/rel_270d60.cpp` | `fn_1_271778` | 652 | 79.2 | tree descent: fn_1_2AC288/fn_1_2AEAE4 leaf lists, append to arg3/arg4 lists, recurse on children (W11 audio) |
+| `rel/rel_275ce0.cpp` | `fn_1_275CE0` | 32 | 42.5 | zero +0/+4, byte store at +8 overwritten by arg0+4 pointer store; schedule differs (W11 audio) |
+| `rel/rel_280f90.cpp` | `fn_1_280F90` | 36 | 96.4 | copy four floats arg1+0x20.. to arg0+0..; float register pairing/schedule differs (W11 audio) |
+| `rel/rel_27a6bc.cpp` | `fn_1_27A6BC` | 112 | 94.6 | heap sift-down insert of *arg3; register allocation for idx/child differs (W11 audio) |
+| `rel/rel_277900.cpp` | `fn_1_277900` | 148 | 74.1 | resize 0x18 list: grow via fn_1_279C44+temp, shrink via fn_1_279AB8; scheduling differs (W11 audio) |
+| `rel/rel_277900.cpp` | `fn_1_277994` | 100 | 84.0 | deleting dtor: fn_1_2759A4(arg0,0), fn_80006E00 for s16 flag>0 (W11 audio) |
+| `rel/rel_277200.cpp` | `fn_1_277200` | 164 | 60.5 | resize 0x34 list: grow via fn_1_2794AC+temp, release tmp+0x24 handle, shrink via fn_1_2792E0 (W11 audio) |
+| `rel/rel_277200.cpp` | `fn_1_2772A4` | 116 | 75.9 | deleting dtor: fn_1_2759A4(arg0+0x24,0), fn_80006E00 for s16 flag>0 (W11 audio) |
+| `rel/rel_281fa4.cpp` | `fn_1_281FA4` | 308 | 74.3 | AABB overlap scan over arg0+0x1C list with slot 0x30/0x1C calls; scheduling differs (W11 audio) |
+| `rel/rel_275d60.cpp` | `fn_1_275D60` | 488 | 73.3 | map/free-list lookup-insert for 0x34 elements; frame/scheduling differs (W11 audio) |
+| `rel/rel_276294.cpp` | `fn_1_276294` | 488 | 73.3 | map/free-list lookup-insert for 0x18 elements (twin of fn_1_275D60); frame/scheduling differs (W11 audio) |
+| `rel/rel_280f28.cpp` | `fn_1_280F28` | 96 | 74.8 | stamp vt chain + rodata floats 0.3/0.4/0.1/0.05; load schedule differs (W11 audio) |
+| `rel/rel_288648.cpp` | `fn_1_288648` | 44 | 99.1 | slot 0x44 call on arg0; one-word schedule differs (W11 audio) |
+| `rel/rel_288648.cpp` | `fn_1_288674` | 128 | 93.3 | toggle +0x68, slot 0x10 on sub-object, copy indexed record to +0x5C/+0x60 (W11 audio) |
+| `rel/rel_28ea98.cpp` | `fn_1_28EA98` | 124 | 73.6 | transformed dot vs arg0+0x1F0 threshold via mfcr bit; float schedule differs (W11 audio) |
+| `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 80.8 | ctor: vt chain, zero fields, fn_1_288DF0/fn_1_288E64 inits, ceil(1AD50) entries (W11 audio) |
+| `rel/rel_2732d8.cpp` | `fn_1_273344` | 408 | 68.5 | rand range helper: 31-bit candidates + rejection by bit width; switch/schedule differs (W11 audio) |
+| `rel/rel_2781a8.cpp` | `fn_1_2781A8` | 336 | 72.3 | ordered-map node insert (0x18 alloc, key at +0x10, fn_1_23B41C rebalance); guard/schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2784B8` | 92 | 72.5 | last-element accessor after fn_1_278C98 on the garbage flag byte; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278514` | 92 | 72.5 | last-element accessor after fn_1_2787CC on the garbage flag byte; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278570` | 92 | 44.3 | zero vec fields then fn_1_279164 over src data with garbage flag copy (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2785CC` | 136 | 72.4 | heap sift-up from last element; schedule differs (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_278654` | 116 | 54.9 | pop adjust: swap for n==2 else fn_1_27A6BC sift with last value (W11 audio) |
+| `rel/rel_278398.cpp` | `fn_1_2786C8` | 260 | 40.6 | heapify parents top-down via fn_1_27A6BC; loop shape differs (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287BB4` | 128 | 67.1 | ctor: vt 36454, float 1ACF8 at +0x14, flag word bit ops at +0x18 (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287C34` | 132 | 78.0 | set +0x18 bit 0x40 from arg1, conditional fn_1_288638/fn_1_2AB8CC(obj,arg0,arg1) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287CB8` | 168 | 81.2 | counter at +0x1C inc/dec clamp with slot 0x1C notification (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287D60` | 76 | 60.5 | set +0x18 bit 0x20 from arg1, slot 0x1C(arg1==0,1) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287DAC` | 192 | 55.5 | deleting dtor: vt chain, fn_1_2A6B1C(arg0,1), fn_1_2321F8(arg0+8,0) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287E6C` | 36 | 64.4 | set +0x18 bit 0x80, clear 0x40 (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_2886FC` | 192 | 91.3 | append to arg0+0x74 list, rebuild, conditional fn_1_231E50 record append (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | dispatch on (arg2,arg3) to fn_1_288524/fn_1_288848, returns 0 (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 71.4 | unlink arg1/arg0 from each other's lists (fn_1_288FB0/fn_1_97CE0) (W11 audio) |
+| `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 81.5 | slot 0x1C notify per item with fn_1_288638 context, store arg1 pair (W11 audio) |
+| `rel/rel_2820e8.cpp` | `fn_1_2820E8` | 692 | 70.5 | AABB overlap scan + flagged-item erase (fn_1_25AE08) + bounds expand on arg1 (W11 audio) |
+| `rel/rel_2820e8.cpp` | `fn_1_28239C` | 264 | 65.0 | mode==1 unlink: fn_1_97CE0 sweep + swap-remove from +0x1C list (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_2889DC` | 192 | 74.0 | sum slot 0x54 over +0x24 items, fn_1_2574E0 into two record arrays (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288A9C` | 136 | 77.6 | same with sum 0 (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288B24` | 156 | 73.1 | collect +0x28 items with +0x18 bit 0x40 into +0x2C list (W11 audio) |
+| `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | copy pair into +0x5C/+0x60 and toggle record at +0x40 (W11 audio) |
+| `rel/rel_288df0.cpp` | `fn_1_288E64` | 176 | 64.5 | resize 0x10 list via fn_1_28A12C/fn_1_28A018 with zeroed temp (W11 audio) |
+| `rel/rel_288df0.cpp` | `fn_1_288F14` | 132 | 75.8 | deleting dtor: fn_1_236D24(*(arg0+0xC)), fn_1_236F64(arg0,0x10,0xF) (W11 audio) |
+| `rel/rel_28a67c.cpp` | `fn_1_28A67C` | 84 | 56.9 | vector assign wrapper (self-check then fn_1_28A6D0) (W11 audio) |
+| `rel/rel_28a67c.cpp` | `fn_1_28A6D0` | 412 | 59.6 | vector assign: grow via fn_1_236CD0 when needed, copy, set size (W11 audio) |
+| `rel/rel_28dee0.cpp` | `fn_1_28DEE0` | 520 | 62.4 | fn_1_28EB44 setup, vec4 copy + __frsqrte normalize, slot 0x20 (W11 audio) |
+| `rel/rel_27afe0.cpp` | `fn_1_27AFE0` | 232 | 67.1 | deleting dtor: slot 0x8 on +0x14, vt chain, fn_1_2A6B1C/fn_1_2321F8 (W11 audio) |
+| `rel/rel_27afe0.cpp` | `fn_1_27B0C8` | 116 | 63.2 | forward +0x290 list entries to fn_1_2696A8(*(arg0+0x14),entry) (W11 audio) |
+| `rel/rel_27afe0.cpp` | `fn_1_27B13C` | 116 | 63.2 | forward +0x290 list entries to fn_1_2698A4(*(arg0+0x14),entry) (W11 audio) |
+| `rel/rel_28f234.cpp` | `fn_1_28F234` | 412 | 62.5 | slot 0x34 gate, scaled matrix into fn_1_2396A0, copy out (W11 audio) |
+| `rel/rel_28f234.cpp` | `fn_1_28F3D0` | 168 | 21.9 | copy +0x138 byte and 18 words at +0xF0 when set; retail unrolls (W11 audio) |
+| `rel/rel_28dd54.cpp` | `fn_1_28DD54` | 308 | 63.1 | alloc 0x1F0, fn_1_28EB44 with BSS float table + 11 float args, stamp 366E8 (W11 audio) |
+| `rel/rel_280ce4.cpp` | `fn_1_280CE4` | 532 | 79.0 | segment slot 0x20/0x1C test with fabs>0.99 branch and interpolation (W11 audio) |
+| `rel/rel_28a89c.cpp` | `fn_1_28A914` | 208 | 61.2 | deleting dtor: vt 3683C/3663C/33E84, fn_1_2A6B1C twice (W11 audio) |
+| `rel/rel_28a89c.cpp` | `fn_1_28A9E4` | 352 | 72.7 | deleting dtor with singleton releases fn_1_264330/264468 family (W11 audio) |
+| `rel/rel_28a89c.cpp` | `fn_1_28AB44` | 252 | 60.4 | alloc 0x200 + fn_1_28A8A4 + conditional fn_1_28AFDC family + fn_1_28F3D0 (W11 audio) |
+| `rel/rel_27f564.cpp` | `fn_1_27F564` | 656 | 64.7 | slot 0x38 projection + dot excess vs arg1 bounds, arg2 record fill (W11 audio) |
+| `rel/rel_27f564.cpp` | `fn_1_27F7F4` | 428 | 51.9 | best-vertex search through +0x1F4 index groups (W11 audio) |
+| `rel/rel_2881f8.cpp` | `fn_1_2881F8` | 524 | 47.1 | deleting dtor: slot 0xC/0x48, sub-list releases, vt chain (W11 audio) |
+| `rel/rel_2881f8.cpp` | `fn_1_288404` | 288 | 82.0 | link arg1 into +0x20/+0x2C lists with fn_1_231E50 record (W11 audio) |
+| `rel/rel_2881f8.cpp` | `fn_1_288524` | 276 | 90.1 | unlink arg1 via fn_1_25AE08 both lists + fn_1_97CE0 sweep (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28D758` | 696 | 77.9 | AABB overlap + fn_1_280CE4 segment test + slot 0xC record emit (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28DA10` | 76 | 40.8 | vec4 pair build from arg1 + mesh bounds (W11 audio) |
+| `rel/rel_28d758.cpp` | `fn_1_28DA5C` | 528 | 58.1 | box expand via fn_1_262018 + fn_1_2F1884/fn_1_2F1E90, uninitialized w (W11 audio) |
+| `rel/rel_27a8dc.cpp` | `fn_1_27A8DC` | 492 | 47.9 | vector alloc+copy of 0x60 elements with length guard (W11 audio) |
+| `rel/rel_27a8dc.cpp` | `fn_1_27AAC8` | 1096 | 38.4 | vector assign: shrink/append in place or grow+copy (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EB44` | 260 | 75.8 | ctor: fn_1_28EC48 base, vt 3683C, copy 12 floats from arg3 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EC48` | 204 | 59.2 | base ctor: vt 3663C, +/-66D2C box, id counter (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28ED14` | 148 | 44.9 | copy 12 floats from arg1 to +0x60, fn_1_28EDA8, fn_1_292F50 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EDA8` | 188 | 20.7 | transform +0x60 via fn_1_2F1884 into +0xA0 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EE64` | 316 | 38.5 | lazy transform rebuild on +0x294 token change (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28EFA0` | 336 | 41.9 | translate +0x84 point and +0x40 center by arg1 (W11 audio) |
+| `rel/rel_28eb44.cpp` | `fn_1_28F120` | 236 | 58.9 | recenter box around transformed center (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E194` | 384 | 78.4 | plane-distance segment test with slot 0xC emit (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E314` | 656 | 56.5 | axis-direction box build with exact fcmpu cases (W11 audio) |
+| `rel/rel_28e194.cpp` | `fn_1_28E5A4` | 1044 | 46.1 | axis-refined box from plane distance (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F4A8` | 876 | 57.5 | ctor: fn_1_287BB4 base, cos/sin fields, fn_1_2396A0 matrices (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F814` | 304 | 42.1 | clone: alloc + copy-ctor + slot 0x2C list rebuild (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28F944` | 852 | 15.5 | copy ctor: field copies + fn_1_2396A0 matrices (W11 audio) |
+| `rel/rel_28f4a8.cpp` | `fn_1_28FC98` | 120 | 73.4 | base copy ctor via fn_1_28FD10 (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280368` | 52 | 61.7 | vec3 add (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_28039C` | 1768 | 42.7 | contact sweep: transform points, fn_1_274AA0 append / swap-remove, fn_1_273BD4 template (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280A84` | 268 | 53.5 | best vertex by dot over mesh verts (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280B90` | 144 | 60.1 | best of three vec3s by dot (W11 audio) |
+| `rel/rel_280368.cpp` | `fn_1_280C20` | 148 | 75.2 | slot 0x38 result store into indexed vec4 slot (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_2824D4` | 8 | 0.0 | compiler-generated this-adjustor thunk (-8 into fn_1_23239C, r4 forwarded); a C body always gets a frame and `bl`, retail is a bare `subi` + `b` (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_2824DC` | 172 | 44.4 | folds three vertices onto the 7 planes into 7 min/max pairs; the bss plane base is rematerialised per iteration and the nested loops are shaped differently (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_282588` | 164 | 40.7 | same 7-plane interval fold for one vertex (dot -/+ k*|n|^2 with a swap): loop scheduling and the plane base differ (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_28262C` | 360 | 47.8 | slab test of a segment against the 7 planes with the normalisation branches; same tests and early exits, different register use and loop schedule (W11 audio) |
+| `rel/rel_2824d4.cpp` | `fn_1_282794` | 600 | 55.1 | 8 box corners transformed by fn_1_2F1F24(arg2,arg1+0x20) and folded onto the 7 planes; the corner loop is not unrolled like retail (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
@@ -3517,3 +3613,38 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|
 | `port/src/arena_host.cpp` | `fn_8001B618` | the 0xBEC-byte igArena allocator core (slot 0x160) is a plain memory allocator; the port maps it to host `malloc`/`realloc`/`free` with the same `(pool, ptr, size, align)` interface and emulates the short arena block header that `igArenaMemoryPool::getMemorySize` reads |
 | `rel/equiv_1b99c0.cpp` and 1 more unit | `fn_1_1B99C0`, `fn_1_1BA044` | 208 each | n/a | global boot-object destructor: three base vtable stores at +8, the +4 buffer freed through the allocator selected by the +0xC kind (0/1/2), +4 and +0 cleared, then the final free and the global slot cleared; instructions identical to retail apart from symbols (redundant null re-tests included), generated from 1b99c0.tpl |
+| `rel/rel_279164.cpp` | `fn_1_279164` | 380 | 56.5 | vector ctor from range: length-error path, unrolled word copy; register colouring and loop shape differ (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2792E0` | 244 | 58.0 | 0x34 erase range: move tail then destroy, count update; schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2793D4` | 216 | 46.2 | 0x34 element move: word copy, nested list assign, +0x30; helper split differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_2794AC` | 992 | 22.5 | 0x34 insert with growth: copied branch structure (uninitialized fill/copy + shift + fill), not matched (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27988C` | 216 | 43.7 | 0x34 reverse move of [first,last) to end at dst; loop schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279964` | 92 | 42.9 | placement construct wrapper with exception guard frame; frame shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279A04` | 180 | 5.9 | 0x34 element deep construct: 9 words, nested list construct, +0x30; list construct call shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279AB8` | 232 | 59.7 | 0x18 erase range; move tail then destroy, count update; schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279BA0` | 164 | 69.4 | 0x18 element move: list assign + 0xC/0x10/0x14; register use differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279C44` | 924 | 21.2 | 0x18 insert with growth: same structure as the 0x34 insert, not matched (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_279FE0` | 164 | 70.3 | 0x18 reverse move; loop schedule differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A084` | 92 | 42.9 | placement construct wrapper (0x18) with exception guard frame; frame shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A124` | 120 | 34.4 | 0x18 deep construct: zero list, list construct, +0xC/+0x10; call shape differs (W11 audio) |
+| `rel/rel_279164.cpp` | `fn_1_27A19C` | 344 | 69.6 | tree node insert: alloc 0x20, payload at +0x10, child link, count, fn_1_23B41C, leftmost; colour bit merge differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CA70` | 68 | 68.7 | calls fn_1_2B06A8(local, self[0x1E4], a, b); frame and argument setup differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CAB4` | 540 | 27.2 | matrix row validation + reset/rescale; the integer NaN/Inf class test is two float compares, so most words differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CCD0` | 384 | 80.9 | AABB of transformed points; the uninitialized w slot is kept, loop schedule differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28CE50` | 880 | 79.2 | box rebuild from vertices + matrix from +0xE0; register colouring and branch layout differ (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D1C0` | 192 | 85.2 | deleting dtor with the vtable chain; one word-level schedule difference (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D280` | 88 | 54.1 | forwarder through fn_1_2665B4; call setup differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D2D8` | 268 | 67.4 | recursive node walk; dont_inline reproduces the two self calls, register use differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D3E4` | 208 | 72.2 | point transform + corner pair + fn_1_28D4B4; temp object dtor store order differs (W11 audio) |
+| `rel/rel_28ca70.cpp` | `fn_1_28D4B4` | 628 | 61.4 | slab clip of a segment against the box; same tests, float compare layout differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283378` | 448 | 32.1 | index-array build + root bvh + bounds; the bss plane base is rematerialised and the list loop is not unrolled (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283538` | 92 | 95.4 | deleting dtor: one call setup word differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283594` | 880 | 51.1 | bvh node build with split; branch layout and register colouring differ (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283904` | 436 | 65.0 | centroid/variance pass over the triangle list; float schedule differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283AB8` | 396 | 72.0 | partition triangles by centroid axis vs pivot; loop shape differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283CA0` | 824 | 15.5 | recursive bounds merge (min of mins, max of maxes, write back); retail unrolls and my loop is much shorter (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_283FD8` | 104 | 74.4 | root rebuild forwarder; call setup differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284040` | 548 | 40.1 | hierarchical node build; 7-float init loop and bit-driven child creation differ (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284264` | 516 | 73.2 | 7-slab box overlap walk, appends leaf index; register use differs (W11 audio) |
+| `rel/rel_283378.cpp` | `fn_1_284468` | 268 | 68.9 | slab test through fn_1_28262C and leaf append; call shape differs (W11 audio) |
+| `rel/rel_280ff4.cpp` | `fn_1_280FF4` | 836 | 34.4 | ray cast through fn_1_286F28 and hit-record fill; sqrt comes from fake_tgmath and the float schedule differs (W11 audio) |
+| `rel/rel_280ff4.cpp` | `fn_1_281338` | 1564 | 58.1 | triangle/edge acceptance walk with fn_1_2F1D44; loop shape and register use differ (W11 audio) |
