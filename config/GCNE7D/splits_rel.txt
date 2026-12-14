@@ -20782,7 +20782,7 @@ rel/twins/t_2a0334.cpp:
 rel/twins/t_2a0364.cpp:
 	.text       start:0x002A0364 end:0x002A0384
 
-auto/tu_2a0384.cpp:
+rel/rel_2a0384.cpp:
 	.text       start:0x002A0384 end:0x002A04C8
 
 rel/twins/t_2a04c8.cpp:
