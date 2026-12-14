@@ -21179,7 +21179,7 @@ auto/tu_2b4228.cpp:
 rel/twins/t_2b441c.cpp:
 	.text       start:0x002B441C end:0x002B4478
 
-auto/tu_2b4478.cpp:
+rel/rel_2b4478.cpp:
 	.text       start:0x002B4478 end:0x002B456C
 
 rel/twins/t_2b456c.cpp:

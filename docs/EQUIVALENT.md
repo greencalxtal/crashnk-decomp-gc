@@ -3877,3 +3877,7 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_2b74e4.cpp` | `fn_1_2B74E4` | 68 | 88.2 | three inlined base constructors each store their vtable at +0 before the fields are zeroed; only the first address register differs (retail keeps it in r6, GC/2.7 reuses the third one's r4) (W12 REL-A) |
 | `rel/rel_2b75a0.cpp` | `fn_1_2B75A0` | 108 | 85.2 | parameter record defaults with mode 1/0 overrides; same 27 instructions, the fp constant load is scheduled after the `li` pair (W12 REL-A) |
 | `rel/rel_2b45a8.cpp` | `fn_1_2B45A8` | 160 | 70.0 | constructor chaining the +4 record, the +0x18 float record and the constant fields; the second record call passes the mode in r4 like retail, the 0.2 constant reload and the store order differ (W12 REL-A) |
+| `rel/rel_2b4478.cpp` | `fn_1_2B4478` | 80 | 90.0 | vtable slot 3 call plus the 0x1B4000-based address from this->f8; one register differs in the address build (W12 REL-A) |
+| `rel/rel_2b4478.cpp` | `fn_1_2B44C8` | 68 | 52.9 | copies the 3 floats at src+0, skips src+0xC, then the 4 floats at +0x10 and the word at +0x20 into this+0x30; identical instructions, the load/store pairs are not software-pipelined like retail (W12 REL-A) |
+| `rel/rel_2b4478.cpp` | `fn_1_2B450C` | 52 | 53.8 | six floats to this+0x18; identical instructions, retail alternates f1/f0 across the pipelined load/store pairs (W12 REL-A) |
+| `rel/rel_2b4478.cpp` | `fn_1_2B4540` | 44 | 63.6 | float at +4 then four words at +8..+0x14; identical instructions, one load register differs (W12 REL-A) |
