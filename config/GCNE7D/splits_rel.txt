@@ -20194,8 +20194,11 @@ rel/twins/t_280fc4.cpp:
 	.ctors      start:0x0000082C end:0x00000830
 	.bss        start:0x00066BE8 end:0x00066BF4 align:4
 
-auto/tu_280ff4.cpp:
-	.text       start:0x00280FF4 end:0x00281F74
+rel/rel_280ff4.cpp:
+	.text       start:0x00280FF4 end:0x00281954
+
+auto/tu_281954.cpp:
+	.text       start:0x00281954 end:0x00281F74
 
 rel/twins/t_281f74.cpp:
 	.text       start:0x00281F74 end:0x00281FA4
