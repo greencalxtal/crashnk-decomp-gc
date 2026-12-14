@@ -21173,7 +21173,7 @@ auto/tu_2b3e04.cpp:
 rel/twins/t_2b4224.cpp:
 	.text       start:0x002B4224 end:0x002B4228
 
-auto/tu_2b4228.cpp:
+rel/rel_2b4228.cpp:
 	.text       start:0x002B4228 end:0x002B441C
 
 rel/twins/t_2b441c.cpp:

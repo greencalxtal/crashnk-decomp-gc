@@ -4687,6 +4687,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_247bc.cpp"),
     Equivalent("rel/rel_2b06a8.cpp", cflags=cflags_rel_speed),
     Equivalent("rel/rel_2b1afc.cpp", cflags=cflags_rel_speed),
+    Equivalent("rel/rel_2b4228.cpp"),
     Equivalent("rel/rel_2b4478.cpp"),
     Object(Matching, "rel/rel_2b5194.cpp"),
     Equivalent("rel/rel_2b45a8.cpp"),
