@@ -3326,6 +3326,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2667c0.cpp` | `fn_1_266C00` | 128 | 96.2 | resize via fn_1_2673D8 grow / fn_1_2672D8 shrink; scheduling differs (W10 vendor) |
 | `rel/rel_252ad4.cpp` | `fn_1_252AD4` | 1544 | 76.8 | subspace validation: fn_1_23FA88 dump, gravity sqrtApprox warnings, RigidBodyCollection name-dup scan, interpenetration pass over fn_1_254570 pair list; scheduling differs (W10 vendor) |
 | `rel/rel_252ad4.cpp` | `fn_1_2530DC` | 132 | 85.6 | first-match slot-14 search over the +0x100 array; scheduling differs (W10 vendor) |
+| `rel/rel_25a520.cpp` | `fn_1_25A520` | 452 | 94.2 | deleting dtor: stamp 35884 + slot-3 call, fn_1_25AED4 pair-free, fn_1_236F64 frees, base stamp chain; scheduling differs (W10 vendor) |
+| `rel/rel_25a520.cpp` | `fn_1_25A82C` | 372 | 71.7 | register: fn_1_23A1C8 append, slot-7 call, fn_1_231E50 pair append, two refcount bumps via fn_1_25ADA4; scheduling differs (W10 vendor) |
+| `rel/rel_25a520.cpp` | `fn_1_25A9A0` | 380 | 68.4 | unregister: fn_1_97CE0(list,elem) erase loop, slot-8 call, fn_1_25AE08, two refcount drops; scheduling differs (W10 vendor) |
+| `rel/rel_25a520.cpp` | `fn_1_25AB1C` | 228 | 61.0 | bounds set: fn_1_2AA680 once via +0x18 byte, fn_1_25B76C gate, params struct to fn_1_2A0A28; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail

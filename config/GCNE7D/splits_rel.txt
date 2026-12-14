@@ -19490,7 +19490,7 @@ rel/equiv_25a414.cpp:
 rel/twins/t_25a4e4.cpp:
 	.text       start:0x0025A4E4 end:0x0025A520
 
-auto/tu_25a520.cpp:
+rel/rel_25a520.cpp:
 	.text       start:0x0025A520 end:0x0025AC00
 
 rel/twins/t_25ac00.cpp:
