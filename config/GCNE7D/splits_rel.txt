@@ -20202,7 +20202,7 @@ rel/twins/t_281f74.cpp:
 	.ctors      start:0x00000830 end:0x00000834
 	.bss        start:0x00066BF8 end:0x00066C04 align:4
 
-auto/tu_281fa4.cpp:
+rel/rel_281fa4.cpp:
 	.text       start:0x00281FA4 end:0x002820D8
 
 rel/twins/t_2820d8.cpp:
