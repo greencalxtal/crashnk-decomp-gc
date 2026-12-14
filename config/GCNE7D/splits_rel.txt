@@ -20878,7 +20878,7 @@ rel/rel_2a1f60.cpp:
 rel/twins/t_2a39d8.cpp:
 	.text       start:0x002A39D8 end:0x002A3A38
 
-auto/tu_2a3a38.cpp:
+rel/rel_2a3a38.cpp:
 	.text       start:0x002A3A38 end:0x002A41E0
 
 rel/twins/t_2a41e0.cpp:
