@@ -19715,7 +19715,7 @@ rel/rel_262238.cpp:
 rel/twins/t_262398.cpp:
 	.text       start:0x00262398 end:0x002623FC
 
-auto/tu_2623fc.cpp:
+rel/rel_2623fc.cpp:
 	.text       start:0x002623FC end:0x00263250
 
 rel/equiv_263250.cpp:

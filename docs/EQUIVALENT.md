@@ -3391,6 +3391,13 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26e990.cpp` | `fn_1_26F630` | 104 | 83.9 | vec3 fetch from arg1+0x174 with ambient fourth lane; scheduling differs (W10 vendor) |
 | `rel/rel_26e990.cpp` | `fn_1_26F698` | 100 | 18.3 | triple-vec copy loop (retail unrolls); scheduling differs (W10 vendor) |
 | `rel/rel_26e990.cpp` | `fn_1_26F6FC` | 228 | 32.3 | triangle fetch: fn_80007024 init then masked-index vec copies; scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_2623FC` | 608 | 59.4 | sweep pair finder over built list + arg0 arrays (cror >= inner matches, membership-gated second list); scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_26265C` | 412 | 54.6 | sweep pair finder over arg0's own arrays; scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_262828` | 784 | 7.1 | bitmask field test over 32 fields at +0x104: loop form vs retail unroll (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_262B38` | 628 | 62.1 | overlap test: same-body/flag gates, AABB, type-0x400 transforms via fn_1_284CA0, mask test, user callback; scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_262DAC` | 256 | 78.4 | ordered pair emit with dedupe search via fn_1_263250; scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_262EAC` | 372 | 82.1 | list migration by flag byte with swap-remove and unk185 dirty marking; scheduling differs (W10 vendor) |
+| `rel/rel_2623fc.cpp` | `fn_1_263020` | 560 | 62.5 | quicksort: insertion cutoff, cycling pseudo-random pivots via bss counter, partition + recurse-smaller; scheduling differs (W10 vendor) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
