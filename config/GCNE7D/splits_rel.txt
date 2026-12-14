@@ -21036,7 +21036,7 @@ rel/rel_2aa3d8.cpp:
 rel/rel_2aa8a4.cpp:
 	.text       start:0x002AA8A4 end:0x002AA8AC
 
-auto/tu_2aa8ac.cpp:
+rel/rel_2aa8ac.cpp:
 	.text       start:0x002AA8AC end:0x002AA8D0
 
 rel/twins/t_2aa8d0.cpp:
