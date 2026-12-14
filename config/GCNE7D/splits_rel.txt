@@ -20453,7 +20453,7 @@ rel/rel_293d7c.cpp:
 rel/twins/t_293f00.cpp:
 	.text       start:0x00293F00 end:0x00293F64
 
-auto/tu_293f64.cpp:
+rel/rel_293f64.cpp:
 	.text       start:0x00293F64 end:0x00294064
 
 rel/rel_294064.cpp:
