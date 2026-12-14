@@ -3539,6 +3539,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_278398.cpp` | `fn_1_2785CC` | 136 | 72.4 | heap sift-up from last element; schedule differs (W11 audio) |
 | `rel/rel_278398.cpp` | `fn_1_278654` | 116 | 54.9 | pop adjust: swap for n==2 else fn_1_27A6BC sift with last value (W11 audio) |
 | `rel/rel_278398.cpp` | `fn_1_2786C8` | 260 | 40.6 | heapify parents top-down via fn_1_27A6BC; loop shape differs (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287BB4` | 128 | 67.1 | ctor: vt 36454, float 1ACF8 at +0x14, flag word bit ops at +0x18 (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287C34` | 132 | 78.0 | set +0x18 bit 0x40 from arg1, conditional fn_1_288638/fn_1_2AB8CC(obj,arg0,arg1) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287CB8` | 168 | 81.2 | counter at +0x1C inc/dec clamp with slot 0x1C notification (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287D60` | 76 | 60.5 | set +0x18 bit 0x20 from arg1, slot 0x1C(arg1==0,1) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287DAC` | 192 | 55.5 | deleting dtor: vt chain, fn_1_2A6B1C(arg0,1), fn_1_2321F8(arg0+8,0) (W11 audio) |
+| `rel/rel_287bb4.cpp` | `fn_1_287E6C` | 36 | 64.4 | set +0x18 bit 0x80, clear 0x40 (W11 audio) |
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
