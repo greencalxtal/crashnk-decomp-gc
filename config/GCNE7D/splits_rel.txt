@@ -20969,7 +20969,7 @@ rel/twins/t_2a6d58.cpp:
 rel/rel_2a6d80.cpp:
 	.text       start:0x002A6D80 end:0x002A6DE4
 
-auto/tu_2a6de4.cpp:
+rel/rel_2a6de4.cpp:
 	.text       start:0x002A6DE4 end:0x002A6E58
 	.ctors      start:0x000008F4 end:0x000008F8
 
