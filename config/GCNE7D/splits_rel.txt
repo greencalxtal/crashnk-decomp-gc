@@ -20166,7 +20166,7 @@ rel/twins/t_280cb4.cpp:
 	.ctors      start:0x00000824 end:0x00000828
 	.bss        start:0x00066BC8 end:0x00066BD4 align:4
 
-auto/tu_280ce4.cpp:
+rel/rel_280ce4.cpp:
 	.text       start:0x00280CE4 end:0x00280EF8
 
 rel/twins/t_280ef8.cpp:
