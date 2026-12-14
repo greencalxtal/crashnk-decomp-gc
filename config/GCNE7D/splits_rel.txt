@@ -20930,7 +20930,7 @@ rel/rel_2a519c.cpp:
 rel/twins/t_2a52f8.cpp:
 	.text       start:0x002A52F8 end:0x002A52FC
 
-auto/tu_2a52fc.cpp:
+rel/rel_2a52fc.cpp:
 	.text       start:0x002A52FC end:0x002A5A6C
 
 rel/twins/t_2a5a6c.cpp:
