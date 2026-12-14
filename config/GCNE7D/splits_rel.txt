@@ -20872,7 +20872,7 @@ rel/twins/t_2a1f30.cpp:
 	.ctors      start:0x000008D0 end:0x000008D4
 	.bss        start:0x00066FB0 end:0x00066FBC
 
-auto/tu_2a1f60.cpp:
+rel/rel_2a1f60.cpp:
 	.text       start:0x002A1F60 end:0x002A39D8
 
 rel/twins/t_2a39d8.cpp:
