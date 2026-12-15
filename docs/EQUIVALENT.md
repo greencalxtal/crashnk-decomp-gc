@@ -1959,3 +1959,9 @@ byte (100%) and are not listed.
 | `auto/tu_0846cc.cpp` | `fn_1_84A58` | 52 | 95.4 | same fn_1_84000(self+8, index*2) zero test; return-value conversion scheduling differs |
 | `auto/tu_0846cc.cpp` | `fn_1_84A8C` | 56 | 95.7 | same fn_1_84000(self+8, index*2+1) zero test; return-value conversion scheduling differs |
 | `auto/tu_0846cc.cpp` | `fn_1_84BD0` | 72 | 99.4 | same fn_1_840F4 calls on +8 then +4 and sum; register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84C98` | 108 | 99.6 | same slot-0x2C call on the +0 object with the +8 table, fn_80006E00 gate; register scheduling differs |
+| `auto/tu_084c80.cpp` | `fn_1_84D6C` | 52 | 65.8 | same byte select (index*0xF-1 plus both pointer values) and 0xFF-to-0 map; GC/2.7 folds the -1 into the lbz displacement instead of retail subi+lbzx |
+| `auto/tu_084c80.cpp` | `fn_1_84DA0` | 100 | 80.4 | same 0xF-scan for the smallest non-zero byte and return index+1; table word reloaded in the loop, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E04` | 148 | 78.9 | same fn_1_84800(progress, i+1, mapped byte) per cell; table word reloaded per iteration, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E98` | 72 | 97.8 | same first-non-0xFF scan over the 0xF row; row recomputation hoisted |
+| `auto/tu_084c80.cpp` | `fn_1_84EE0` | 576 | 86.7 | same CSV load (fn_1_6EE4/fn_1_179780/fn_1_179B38), 0xFF fill, 0x2C-stride name search and slot-0x20 allocation; register allocation/scheduling differ |
