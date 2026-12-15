@@ -1907,3 +1907,13 @@ byte (100%) and are not listed.
 | `ig/igMeta_801AFBAC.cpp` | `fn_801B046C` | 592 | 29.4 | zeroes `lbl_80279D88`, rebuilds the matrix, then for each of 64 rows pushes the diagonal `1/table[v]` vector through `fn_801AFE60` and scatters floats into the shuffled row; retail unrolls by 4 (build) and 2 (scatter), loops here |
 | `ig/igMeta_801AFBAC.cpp` | `fn_801B06E4` | 260 | 44.9 | scatters the 64 doubles at `lbl_80279B88` to floats at shuffled indices; retail pairs two index conversions per iteration |
 | `ig/igMeta_801AFBAC.cpp` | `fn_801B07E8` | 380 | 29.1 | publishes the version-string pointer to `lbl_80279B80`, fills `lbl_80279B88` with the `lbl_801EB850` outer product in 16-entry blocks, then calls `fn_801B046C`; retail unrolls the 8 constant loads/multiplies per lane |
+### CRI MPS copy block (2026-12-15, card 24)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801bce54.cpp` | `fn_801BCE54` | 636 | 9.7 | six-plane copy/add: retail uses `lfd`/`stfd` chunk copies and paired-single saturating adds with `dcbz` cache ops (and tests the sign bit of a left-shifted flags word per plane); plain byte-copy and saturating byte-add loops reproduce the copies/adds without the cache ops |
+| `cri/cri_801bce54.cpp` | `fn_801BD0D0` | 392 | 28.4 | same init-hook call (+0x290/+0x308), table loads (lbl_8027F920/lbl_8027F940 indexed by the +0x19C count and rectangle low bits), context stores (+0xCC+0x18/0x20/0x24/0x28) and step calls (audit score 2, one aligned `addi`); register allocation and scheduling differ throughout |
+| `cri/cri_801bce54.cpp` | `fn_801BD258` | 216 | 85.4 | two fn_801BD0D0 setups (+0x234/+0x2C0, +0x244/+0x2E4), plane-table fixups from +0x264, fn_801BCA5C tail call; same calls and displacements, aligned `addi` pairing differs (audit 8) |
+| `cri/cri_801bce54.cpp` | `fn_801BD330`, `fn_801BD3E4` | 180, 180 | 89.7 | one fn_801BD0D0 setup, plane fixups, fn_801BCE54 tail call; same calls/displacements, one aligned `addi` pairs differently (audit 2 each) |
+| `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 2.1 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain byte loops copy the same 16-byte rows at the same strides |
+| `cri/cri_801bce54.cpp` | `fn_801BD614` | 196 | 31.0 | direct init-hook call (+0x290/+0x308, geometry +0x264, caller's r7 forwarded), plane fixups, fn_801BD498 call with the +0x40 word; same calls/displacements (audit 12, aligned-pairing artifacts), register allocation differs (retail keeps self/planes/geometry in r30/r31/r29) |
