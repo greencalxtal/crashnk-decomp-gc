@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIGURE_PY = ROOT / "configure.py"
-DEFAULT_VERSION = "GCBE7D"
+DEFAULT_VERSION = "GCNE7D"
 DEFAULT_TOOLCHAIN = "prodg35"
 
 # Flags known to affect CSE, register allocation, and scheduling in GCC 2.95.2
@@ -168,7 +168,7 @@ def resolve_source_path(unit_stem: str) -> Path | None:
 
 def resolve_object_path(unit_stem: str) -> str:
     """Resolve the ninja build target for a unit."""
-    # Convention: build/GCBE7D/src/<stem>.o
+    # Convention: build/GCNE7D/src/<stem>.o
     stem = unit_stem.replace(".c", "").replace(".s", "")
     return f"build/{DEFAULT_VERSION}/src/{stem}.o"
 

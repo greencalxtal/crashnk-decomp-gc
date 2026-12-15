@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_VERSION = "GCBE7D"
+DEFAULT_VERSION = "GCNE7D"
 
 # Variables known to be assigned to callee-saved registers in MoveGameCamera
 # Format: (variable_name, target_register, description)

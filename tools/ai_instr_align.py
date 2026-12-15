@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_VERSION = "GCBE7D"
+DEFAULT_VERSION = "GCNE7D"
 OBJDUMP = None
 
 # Find objdump

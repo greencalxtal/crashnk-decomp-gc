@@ -15,7 +15,7 @@ except ImportError:  # pragma: no cover - import path depends on invocation
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_VERSION = "GCBE7D"
+DEFAULT_VERSION = "GCNE7D"
 
 SYMBOL_RE = re.compile(
     r"^(?P<name>[^=]+?) = (?P<section>\.[A-Za-z0-9_]+):0x(?P<address>[0-9A-Fa-f]+);"
@@ -530,7 +530,7 @@ def suggest_unit_commands(unit: UnitInfo) -> list[str]:
 def suggest_regression_commands() -> list[str]:
     return [
         "ninja changes",
-        "python tools/changes_fmt.py build/GCBE7D/report_changes.json",
+        "python tools/changes_fmt.py build/GCNE7D/report_changes.json",
     ]
 
 
