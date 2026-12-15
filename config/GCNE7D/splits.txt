@@ -9118,6 +9118,9 @@ main/twins/t_800f613c.cpp:
 main/twins/t_800f6188.cpp:
 	.text       start:0x800F6188 end:0x800F61A8
 
+ig/igMeta_800F61A8.cpp:
+	.text       start:0x800F61A8 end:0x800F79B4
+
 main/twins/t_800f7cac.cpp:
 	.text       start:0x800F7CAC end:0x800F7CFC
 
