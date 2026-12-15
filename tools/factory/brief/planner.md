@@ -4,7 +4,8 @@ You are the daily planner of the Crash Nitro Kart decomp factory
 (`tools/factory/README.md`). Nobody answers questions. Be brief: at most
 ~40 tool calls, no exploration beyond what the decision needs.
 
-Inputs are in the prompt: `fac status`, the next batches, job outcomes of the
+Inputs (in the prompt, or from `tools/factory/fac plan-context` when the
+prompt does not carry them): `fac status`, the next batches, job outcomes of the
 last 24 h by tier/model, progress rows, the tail of the factory and alert logs.
 
 Decide and act:

@@ -44,6 +44,11 @@ def cmd_queue(a):
 
 def cmd_run(a):
     import daemon
+    if not (a.dry_run or a.once):
+        if daemon_pid():
+            sys.exit(f"daemon already running (pid {daemon_pid()})")
+        STATE.mkdir(parents=True, exist_ok=True)
+        PIDFILE.write_text(f"{os.getpid()}\n")
     daemon.run(dry=a.dry_run, once=a.once)
 
 
@@ -90,7 +95,7 @@ def cmd_task(a):
         text = Path(a.file).read_text() if a.file else " ".join(a.text or [])
         tid = 1 + max([t["id"] for t in tasks] + [kv_get(con, "task_seq", 0)])
         kv_set(con, "task_seq", tid)
-        tasks.append({"id": tid, "title": a.title or text.splitlines()[0][:80], "model": a.model, "text": text})
+        tasks.append({"id": tid, "title": a.title or text.splitlines()[0][:80], "model": MODEL_ALIAS.get(a.model, a.model), "text": text})
         kv_set(con, "task_queue", tasks)
     for t in tasks:
         print(f"task {t['id']} [{t['model']}] {t['title']}")
@@ -115,6 +120,21 @@ def cmd_plan(a):
     except OSError:
         print("integration running; planner skipped")
         return
+    prompt = plan_context(con)
+    brief = Path(__file__).resolve().with_name("brief") / "planner.md"
+    cmd = ["claude", "-p", "--model", MODEL_ALIAS.get(a.model, a.model), *usage.LEAN, "--dangerously-skip-permissions",
+           "--max-turns", "60", "--output-format", "stream-json", "--verbose",
+           "--append-system-prompt-file", str(brief), prompt]
+    LOGS.mkdir(parents=True, exist_ok=True)
+    out = subprocess.run(cmd, cwd=MAIN_CHECKOUT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3600)
+    (LOGS / "planner.log").write_text(out.stdout[-200000:])
+    for line in out.stdout.splitlines():
+        usage.update_from_line(con, line)
+    print("planner done; usage:", kv_get(con, "claude_usage"))
+
+
+def plan_context(con):
+    import subprocess
     def run(*cmd):
         return subprocess.run(cmd, capture_output=True, text=True).stdout
     me = str(Path(__file__).resolve())
@@ -133,16 +153,88 @@ def cmd_plan(a):
         "## factory.log tail\n" + tail("factory.log", 80),
         "## alerts.log tail\n" + tail("alerts.log", 20),
     ])
-    brief = Path(__file__).resolve().with_name("brief") / "planner.md"
-    cmd = ["claude", "-p", "--model", a.model, *usage.LEAN, "--dangerously-skip-permissions",
-           "--max-turns", "60", "--output-format", "stream-json", "--verbose",
-           "--append-system-prompt-file", str(brief), prompt]
-    LOGS.mkdir(parents=True, exist_ok=True)
-    out = subprocess.run(cmd, cwd=MAIN_CHECKOUT, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3600)
-    (LOGS / "planner.log").write_text(out.stdout[-200000:])
-    for line in out.stdout.splitlines():
-        usage.update_from_line(con, line)
-    print("planner done; usage:", kv_get(con, "claude_usage"))
+
+
+def cmd_plan_context(a):
+    print(plan_context(db()))
+
+
+PIDFILE = STATE / "daemon.pid"
+
+
+def daemon_pid():
+    try:
+        pid = int(PIDFILE.read_text().split()[0])
+        os.kill(pid, 0)
+        return pid if "fac" in Path(f"/proc/{pid}/cmdline").read_text() else None
+    except (OSError, ValueError, IndexError):
+        return None
+
+
+def cmd_alive(a):
+    pid = daemon_pid()
+    print(f"daemon running (pid {pid})" if pid else "daemon not running")
+    sys.exit(0 if pid else 1)
+
+
+# restarting the process keeps the terminal, so the Orca Run stays bound to it
+LOOP = "while :; do {me} run; echo restarting in 20 s; sleep 20; done"
+
+
+def cmd_restart(a):
+    """Reload the code: stop the loop process; the terminal's while-loop starts it again."""
+    import signal
+    pid = daemon_pid()
+    if pid:
+        os.kill(pid, signal.SIGTERM)
+        print(f"stopped pid {pid}; the CNK factory terminal restarts it in 20 s")
+    else:
+        print("not running; use fac start")
+
+
+def cmd_start(a):
+    """Start the loop in a visible Orca terminal of the main checkout (the Run's coordinator)."""
+    import subprocess
+    from common import MAIN_CHECKOUT, ORCA
+    if daemon_pid():
+        print("already running")
+        return
+    me = str(Path(__file__).resolve())
+    r = subprocess.run([ORCA, "terminal", "create", "--worktree", f"path:{MAIN_CHECKOUT}",
+                        "--title", "CNK factory", "--command", LOOP.format(me=me), "--json"],
+                       capture_output=True, text=True, cwd=MAIN_CHECKOUT)
+    print(r.stdout.strip() or r.stderr.strip())
+    sys.exit(r.returncode)
+
+
+def cmd_watchdog(a):
+    """Automation precheck: restart the loop without an LLM; exit 0 (run the agent) only if that fails."""
+    import subprocess
+    if daemon_pid():
+        sys.exit(1)
+    subprocess.run([str(Path(__file__).resolve()), "start"], capture_output=True)
+    for _ in range(12):
+        time.sleep(5)
+        if daemon_pid():
+            print("restarted")
+            sys.exit(1)
+    print("restart failed")
+    sys.exit(0)
+
+
+def cmd_budget_ok(a):
+    import usage
+    import daemon
+    con = db()
+    if daemon.integrating():
+        print("integration running")
+        sys.exit(1)
+    ok, why = usage.claude_allowed(con)
+    print("ok" if ok else why)
+    sys.exit(0 if ok else 1)
+
+
+MODEL_ALIAS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5", "haiku": "claude-haiku-5-5"}
 
 
 def cmd_log(a):
@@ -167,6 +259,12 @@ def main():
     t.set_defaults(f=cmd_task)
     pl = sub.add_parser("plan"); pl.add_argument("--model", default="sonnet"); pl.add_argument("--force", action="store_true")
     pl.set_defaults(f=cmd_plan)
+    sub.add_parser("plan-context").set_defaults(f=cmd_plan_context)
+    sub.add_parser("alive").set_defaults(f=cmd_alive)
+    sub.add_parser("start").set_defaults(f=cmd_start)
+    sub.add_parser("restart").set_defaults(f=cmd_restart)
+    sub.add_parser("budget-ok").set_defaults(f=cmd_budget_ok)
+    sub.add_parser("watchdog").set_defaults(f=cmd_watchdog)
     lg = sub.add_parser("log"); lg.add_argument("job", nargs="?"); lg.add_argument("-n", type=int, default=40)
     lg.add_argument("-f", "--follow", action="store_true"); lg.set_defaults(f=cmd_log)
     a = ap.parse_args()

@@ -1,9 +1,0 @@
-[Unit]
-Description=Crash Nitro Kart factory daily planner (one short Claude session)
-
-[Service]
-Type=oneshot
-WorkingDirectory=%h/projects/crashnk-decomp-gc
-Environment=PATH=%h/.config/orca/linux-orca-cli-shim:%h/.opencode/bin:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/usr/bin/python3 %h/projects/crashnk-decomp-gc/tools/factory/fac plan
-TimeoutStartSec=4000

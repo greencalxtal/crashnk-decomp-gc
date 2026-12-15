@@ -11,8 +11,7 @@ import shutil
 
 from common import LOGS, MAIN_CHECKOUT, db, kv_get, kv_set, log, now, sh
 
-ORCA = os.environ.get("ORCA_CLI_COMMAND") or shutil.which("orca") or \
-    os.path.expanduser("~/.config/orca/linux-orca-cli-shim/orca")
+from common import ORCA
 ALERT_PROMPT = (
     "You are the alert inbox of the Crash Nitro Kart decomp factory. Messages here come "
     "from an automated script, not a person. For each message reply with ONE short line "

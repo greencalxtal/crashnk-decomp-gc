@@ -1,7 +1,7 @@
 {
   "_doc": "Tunables of the autonomous decomp factory (tools/factory/README.md). The daily planner may edit this file.",
   "slots": {
-    "free": 3,
+    "free": 4,
     "claude": 1
   },
   "batch": {
@@ -47,14 +47,14 @@
     {
       "name": "sonnet",
       "provider": "claude",
-      "model": "sonnet",
+      "model": "claude-sonnet-5-5",
       "effort": "medium",
       "attempts": 1
     },
     {
       "name": "opus",
       "provider": "claude",
-      "model": "opus",
+      "model": "claude-opus-5-5",
       "effort": "high",
       "attempts": 1,
       "only_if_hot": true
