@@ -1890,3 +1890,20 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_185d38.cpp` | `fn_1_185D38` | 792 | 91.2 | effect emitter: same 64-bit key compare against lbl_1_bss_49D50 (payload +0x48 or entry +0xE0), fn_800A6EFC position accumulation in lbl_1_bss_49DB8, the +0x50..+0x58 push/pop, fn_800FD42C/fn_800FD4C4 around fn_1_184BC8 (or the +0x118 payload when +0x158), and the +0x38->+0x20 pending-list flush with the two s16 indices into +0x44, the +0x1C callback and fn_800F7BCC; one aligned load pairs differently (audit: a -4 displacement) |
 | `rel/rel_1d75b0.cpp` | `fn_1_1D75B0` | 660 | 69.1 | visibility search: same fn_8005A5AC validations against lbl_1_bss_53290/lbl_1_bss_53260, the +0x1C index-then-scan for +0x20, the +0x3C lazy handle (fn_1_1DA200, +0x40 refcount ++/--, fn_1_1D7844, the count & 0x1FF fn_800590E4 release), the {+0,+8,+4} point and {1,0,0} minimum into fn_1_2BA3D4 and the +0x28 child walk; retail's 16-byte-aligned dynamic frame (stwux) is not reproduced, so the prologue/epilogue save/restore words differ, and its fourth vector float is an uninitialised f31 (mine stores 0.0f, the callee's use of it is unverified) |
 | `rel/rel_214a84.cpp` | `fn_1_214A84` | 660 | 63.3 | recursive scene-tree scale update: same +0x1C*+0x20 scale, parent*scale, 0.0001 threshold on |+0x10-new| (mwcc's sign-bit-clear fabsf inline at three levels, the fn_1_214D18 call at the fourth), the count-cached four-level descent with the +0x18 vectors, fn_1_E9428 at level 3, fn_1_214D4C/fn_1_214D3C at level 4 and fn_1_E9374 for its children's recursion; the level-4/5 block schedules differently, so several aligned lfs operands pair differently (audit: retail-only effective displacements) |
+
+### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
+
+Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
+`Equivalent` because of `fn_801B00B0`; `fn_801AFE60`, `fn_801AFF88`,
+`fn_801B008C`, `fn_801B0438`, `fn_801B045C` and `fn_801B06BC` match byte for
+byte (100%) and are not listed.
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFBAC` | 692 | 26.5 | 8x8x8 matrix product twice (second result stored transposed) with the same k-ascending fmadd accumulation; retail fully unrolls with two accumulators per pair, scalar triple loop here |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFE88` | 256 | 60.6 | builds the DCT matrix (row scale sqrt(2)/4 then 0.5, `cos(i*(pi/8)*(j+0.5))`) plus its transpose and stores the version-string pointer at +0x400; retail uses the 2^52 int-to-double magic and unrolled stores, mwcc folds conversions differently |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFF9C` | 240 | 42.9 | 64-byte index shuffle through the divmod-by-8 permutation (including the retail >=256 trap loop); helper spells out the compiler's divmod sequence in scalar form, pair loop restructured |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B00B0` | 904 | 3.3 | six-channel two-stage paired transform: constants sqrt(2)/2.6131260/1.0823922/0.7653668 from `lbl_8022D7C8` appear as float literals, ps_merge store order and the striding second-stage loads reproduced lane by lane, ps_sel +/-0.5 bias and GQR7 s16 quantization as a saturating truncating cast; scalar loop code cannot reproduce the paired-single instruction stream |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B046C` | 592 | 29.4 | zeroes `lbl_80279D88`, rebuilds the matrix, then for each of 64 rows pushes the diagonal `1/table[v]` vector through `fn_801AFE60` and scatters floats into the shuffled row; retail unrolls by 4 (build) and 2 (scatter), loops here |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B06E4` | 260 | 44.9 | scatters the 64 doubles at `lbl_80279B88` to floats at shuffled indices; retail pairs two index conversions per iteration |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B07E8` | 380 | 29.1 | publishes the version-string pointer to `lbl_80279B80`, fills `lbl_80279B88` with the `lbl_801EB850` outer product in 16-entry blocks, then calls `fn_801B046C`; retail unrolls the 8 constant loads/multiplies per lane |
