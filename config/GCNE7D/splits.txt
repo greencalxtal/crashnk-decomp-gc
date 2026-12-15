@@ -12287,6 +12287,18 @@ sdk/gx/GXFrameBuf.c:
 	.text       start:0x8018F4BC end:0x80190080
 	.sdata2     start:0x80298200 end:0x80298210
 
+sdk/gx/GXBump.c:
+	.text       start:0x80191D70 end:0x80191D94
+
+sdk/gx/GXTev.c:
+	.text       start:0x80191D94 end:0x80192490
+	.data       start:0x8022CC00 end:0x8022CC78
+
+sdk/gx/GXPixel.c:
+	.text       start:0x80192490 end:0x801929D8
+	.data       start:0x8022CC78 end:0x8022CC98
+	.sdata2     start:0x80298288 end:0x802982C0
+
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
