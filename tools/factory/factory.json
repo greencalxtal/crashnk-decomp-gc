@@ -10,7 +10,12 @@
     "max_functions": 24,
     "max_gap_bytes": 256
   },
-  "class_weight": {"hot": 8, "cold": 3, "never": 1, "unknown": 2},
+  "class_weight": {
+    "hot": 8,
+    "cold": 3,
+    "never": 1,
+    "unknown": 2
+  },
   "priority_subsystems": [
     "Boot, shell, track loading, ghosts",
     "Input and controls",
@@ -22,21 +27,50 @@
     "VV core: errors, file systems, zlib, memory card",
     "Level data and scene object classes"
   ],
-  "skip_units": ["auto/tu_13f804"],
+  "skip_units": [
+    "auto/tu_13f804"
+  ],
   "skip_subsystems": [],
   "tiers": [
-    {"name": "free", "provider": "opencode", "model": "opencode/muse-ember-1.1-free", "attempts": 2},
-    {"name": "go", "provider": "opencode", "model": "opencode-go/deepseek-v4.1-flash", "attempts": 1},
-    {"name": "sonnet", "provider": "claude", "model": "sonnet", "effort": "medium", "attempts": 1},
-    {"name": "opus", "provider": "claude", "model": "opus", "effort": "high", "attempts": 1, "only_if_hot": true}
+    {
+      "name": "free",
+      "provider": "opencode",
+      "model": "opencode/muse-ember-1.1-free",
+      "attempts": 2
+    },
+    {
+      "name": "go",
+      "provider": "opencode",
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "attempts": 1
+    },
+    {
+      "name": "sonnet",
+      "provider": "claude",
+      "model": "sonnet",
+      "effort": "medium",
+      "attempts": 1
+    },
+    {
+      "name": "opus",
+      "provider": "claude",
+      "model": "opus",
+      "effort": "high",
+      "attempts": 1,
+      "only_if_hot": true
+    }
   ],
   "provider_fallback": {
-    "opencode/muse-ember-1.1-free": ["opencode/deepseek-v4.1-flash-free", "opencode/subq-savant-1.4-free"]
+    "opencode/muse-ember-1.1-free": [
+      "opencode/deepseek-v4.1-flash-free",
+      "opencode/subq-savant-1.4-free"
+    ]
   },
   "worker": {
     "max_minutes": 120,
     "stall_minutes": 25,
-    "claude_max_turns": 250
+    "claude_max_turns": 250,
+    "task_max_minutes": 240
   },
   "budget": {
     "claude_weekly_cap_pct": 70,

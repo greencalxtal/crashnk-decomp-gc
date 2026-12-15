@@ -77,7 +77,8 @@ def launch(con, job):
     cards = STATE / "cards"
     cards.mkdir(parents=True, exist_ok=True)
     prompt = cards / f"j{job['id']}.md"
-    minutes = cfg()["worker"]["max_minutes"] - 15
+    w = cfg()["worker"]
+    minutes = (w.get("task_max_minutes", 240) if job["kind"] == "task" else w["max_minutes"]) - 15
     prompt.write_text(card.render(job, minutes))
     brief = cards / "worker-brief.md"
     brief.write_text(card.brief())

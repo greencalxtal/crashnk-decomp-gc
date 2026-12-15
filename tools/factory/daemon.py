@@ -40,8 +40,9 @@ def reap(con):
             continue
         age = now() - (j["started"] or now())
         idle = now() - workers.last_activity(j)
-        if age > 60 * w["max_minutes"] or idle > 60 * w["stall_minutes"]:
-            why = "time budget" if age > 60 * w["max_minutes"] else f"no activity for {idle // 60} min"
+        limit = 60 * (w.get("task_max_minutes", 240) if j["kind"] == "task" else w["max_minutes"])
+        if age > limit or idle > 60 * w["stall_minutes"]:
+            why = "time budget" if age > limit else f"no activity for {idle // 60} min"
             workers.kill(j, why)
             workers.finish(con, j, "killed")
 
@@ -135,6 +136,21 @@ def dispatch(con, dry=False):
             con.commit()
             break
         launched += 1
+    # 2. queued tool tasks (Claude only, budget permitting)
+    tasks = kv_get(con, "task_queue", [])
+    while tasks and slots["claude"] and claude_ok:
+        t = tasks[0]
+        tier = next((i for i, x in enumerate(tiers()) if x["provider"] == "claude" and x["model"] == t["model"]), None)
+        if tier is None:
+            tasks.pop(0)
+            continue
+        job = {"kind": "task", "module": "task", "start": t["id"], "end": t["id"] + 1, "funcs": [],
+               "bytes": 0, "cls": "task", "tier": tier, "subsystem": t["title"], "text": t["text"]}
+        if not _start(con, job, tiers()[tier], slots, claude_ok, True, dry):
+            break
+        tasks.pop(0)
+        launched += 1
+    kv_set(con, "task_queue", tasks)
     if not slots["opencode"] and not slots["claude"]:
         return launched
     parked = set(kv_get(con, "parked", []))
@@ -183,6 +199,8 @@ def _start(con, job, t, slots, claude_ok, fresh, dry):
         (job["kind"], slot, job["module"], job["start"], job["end"], json.dumps(job["funcs"]),
          job["bytes"], job["cls"], job["tier"], prov, model, job.get("branch"), job.get("parent"), now()))
     jid = cur.lastrowid
+    if job.get("text"):
+        con.execute("update jobs set note=? where id=?", (job["text"][:20000], jid))
     job["id"] = jid
     job["slot"] = slot
     job["branch"] = job.get("branch") or f"factory/j{jid}"

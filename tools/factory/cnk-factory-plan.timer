@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily factory planner
+
+[Timer]
+OnCalendar=*-*-* 08:30
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

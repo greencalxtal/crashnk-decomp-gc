@@ -22,6 +22,10 @@ def equivalent_notes(funcs, limit=12):
 
 
 def render(job, minutes):
+    if job.get("kind") == "task":
+        return (f"# Tool task {job['id']}: {job.get('subsystem')}\n\n{job.get('text') or job.get('note') or ''}\n\n"
+                f"Time budget: {minutes} minutes. Commit on your branch; the integrator merges it "
+                f"if both retail hashes stay green. Finish with a short report.\n")
     funcs = job["funcs"]
     rows = "\n".join(
         f"| `{f['name']}` | 0x{f['addr']:X} | {f['size']} | {f['cls']} | {f['unit'] or '(none)'} |"
