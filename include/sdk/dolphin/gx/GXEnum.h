@@ -45,6 +45,12 @@ typedef enum _GXFBClamp {
   GX_CLAMP_BOTTOM,
 } GXFBClamp;
 
+typedef enum _GXCopyMode {
+  GX_COPY_PROGRESSIVE = 0,
+  GX_COPY_INTLC_EVEN = 2,
+  GX_COPY_INTLC_ODD = 3,
+} GXCopyMode;
+
 typedef enum _GXZFmt16 {
   GX_ZC_LINEAR,
   GX_ZC_NEAR,

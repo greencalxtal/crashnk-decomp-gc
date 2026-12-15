@@ -17,6 +17,7 @@ void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc sr
                        GXBool normalize, u32 postmtx);
 void GXSetLineWidth(u8 width, GXTexOffset texOffsets);
 void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets);
+void GXGetPointSize(u8* pointSize, GXTexOffset* texOffsets);
 void GXEnableTexOffsets(GXTexCoordID coord, GXBool line_enable, GXBool point_enable);
 void GXSetArray(GXAttr attr, const void* data, u8 stride);
 void GXInvalidateVtxCache(void);

@@ -36,8 +36,8 @@ extern "C" char lbl_802399F0[];
 extern "C" f32 lbl_1_rodata_15030;
 extern "C" f32 lbl_1_rodata_15034;
 
-extern "C" void fn_8018F4BC(s32, s32, u16, u16);
-extern "C" void fn_8018F5DC(u16, u16);
+extern "C" void GXSetDispCopySrc(s32, s32, u16, u16);
+extern "C" void GXSetDispCopyDst(u16, u16);
 extern "C" void* fn_800DE390(s32);
 extern "C" void fn_800A66FC(void*);
 extern "C" void fn_800A786C(void*, f32, f32, f32, f32, f32, f32);
@@ -72,8 +72,8 @@ extern "C" void fn_1_AD258(void* self) {
         float m[16];
         s32 i;
 
-        fn_8018F4BC(0, 0, (u16)S32(self, 0xC), (u16)S32(self, 0x10));
-        fn_8018F5DC((u16)S32(self, 0xC), (u16)S32(self, 0x10));
+        GXSetDispCopySrc(0, 0, (u16)S32(self, 0xC), (u16)S32(self, 0x10));
+        GXSetDispCopyDst((u16)S32(self, 0xC), (u16)S32(self, 0x10));
         scene = (void*)((void* (*)(void*))VFN(PTR(self, 4), 0x8C))(PTR(self, 4));
 
         fx = (f32)(u32)S32(lbl_1_bss_4604, 0x38);
