@@ -54,6 +54,10 @@ def get_changes(changes_file: str) -> Tuple[list[Change], list[Change]]:
 
     for unit in changes_json.get("units", []):
         unit_name = unit["name"]
+        if "to" not in unit:
+            # Unit removed by a re-carve (its range moved to a new unit):
+            # not a regression of the code it held.
+            continue
         for key in UNIT_KEYS_TO_DIFF:
             diff_key(unit_name, unit, key)
         # Ignore sections
