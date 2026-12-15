@@ -62,7 +62,10 @@ extern "C" void fn_1_10AE50(void* out, u8* a, s32 b, void* c);
 extern "C" void fn_1_1E4284(void* a, s32 b, s32 c, f32 d);
 extern "C" void fn_1_1E4830(void* a, void* b, void* c, f32 d, f32 e, void* f);
 
-extern "C" void fn_1_10AD5C(void* arg0, s32 arg1) {
+// Retail home is the tu_10ad5c unit (0x10AD5C), outside this unit's
+// 0x10CB94..0x10D580 range: keep it static so the --non-matching link
+// does not duplicate the auto object's global definition.
+static void fn_1_10AD5C(void* arg0, s32 arg1) {
     void* h = 0;
 
     fn_1_10A750(&h, arg0, lbl_1_data_163B0, S(arg0, 0x1C), 0xFF0000FF, 0xFF00FFFF, arg1);

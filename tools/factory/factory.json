@@ -39,12 +39,6 @@
       "attempts": 2
     },
     {
-      "name": "go",
-      "provider": "opencode",
-      "model": "opencode-go/deepseek-v4.1-flash",
-      "attempts": 1
-    },
-    {
       "name": "sonnet",
       "provider": "claude",
       "model": "claude-sonnet-5-5",
