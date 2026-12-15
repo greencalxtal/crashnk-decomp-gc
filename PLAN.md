@@ -390,6 +390,22 @@ GameCube build untouched) with the renderer and platform pieces of
 - [ ] **P7 Release**: installer from the player's disc image, LiveArea,
   settings screen, notices for every reused component.
 
+### Borrowed from the PS2 recomp port (`crash-nitro-kart-pc`, analysed 2026-12-13)
+
+Only their engineering lessons are adopted here (measured there on an
+i7-9750H + RTX 2060; every number must be re-measured on Vita hardware).
+Ordered by how much each accelerates decomp/port work, not by port phase:
+
+| Priority | Lesson | Destination / trigger |
+|---|---|---|
+| **High** | Scripted headless input (`--press player:frame:button`) plus in-race load state for short runs, modelled on their MIT `pad_test.cpp`. The embedded retail menu snapshot itself does not transfer (our native state is not retail RAM; Dolphin savestates already cover the retail side) — revisit only if the port gains its own serialization in P3. | Extend the P0 host build now; formalised in the P4 armhf harness. Gives deterministic boot->menu->race regression over `boot_stubs.py` roots (e.g. `fn_1_8`, ~258 stubs) and equivalent units without manual Dolphin play: this is the main decomp-verification accelerator in this set. |
+| **High** | Per-frame log (their `PS2_FRAME_LOG`/`PS2_DRAW_TIME` split: wall/cpu, waits, shapes/draw parts) adapted as: GX calls converted, stubs hit, paint/audio waits. | P0/P3, from the first frame the port completes. Makes P3 progress measurable and ranks hot stubs and GX conversions, feeding the decomp order (census-style) instead of guessing it. |
+| **High (note, zero cost)** | Measurement protocol: measure from an in-race state over ~360 frames, never boot->race over ~8,900 (15 % thermal drift inside one session); alternate builds A/B/A/B in one session and compare medians; never measure with threads off; never compare headless fps against windowed fps. | Rules for P5/P6, written down now so no perf claim rests on a single run. |
+| **Medium (note, zero cost)** | Negative threading results already paid for there: a submit thread made the frame worse (17.6 -> 19.9 ms) and thread pinning by affinity changed nothing; the core that paid was a render-prep helper thread (22.4 -> 19.4 ms). | P6 threading decision: do not re-run the submit-thread experiment; first candidate for the 4th core is batch/render prep, then verify on hardware. |
+| **Medium** | Batching checklist from their GS optimisations, translated to GX/VGX: index repeated state setups instead of full compares, reject out-of-viewport work before building its converted record, page-table (8 KiB) texture-dependency lookups instead of range walks. Expected gain is smaller than on GS because GX is already batched by the engine. | Checklist items in the P1 reuse audit; implement in P5 only if profiling shows the cost. |
+| **Low (product, P3/P5)** | Fast-load pacing: same picture for 8 refreshes with no active video -> run unthrottled (loading measured ~405 fps, ~14x faster than the limiter); on picture change, drop queued sound and reset the pacing clock. | Platform/pacing layer in P3. No development acceleration today (no pacing loop exists yet, port is pre-menu); pure load-time win later. |
+| **Low (perf only, P6)** | Paired singles: the census already shows a small hot set (skinning/transform `fn_800B4188`/`4284`/`4310` among the top CPU samples) and scalar equivalents already exist for them (`docs/EQUIVALENT.md`), so never extend `ppc2c` for this (7.5 % of bytes, `docs/PPC2C_PROBE.md`). | Only a P6 NEON/math-neon pass over those equivalents, and only if hardware profiling still ranks them. Correctness is already covered; this buys CPU, not progress. |
+
 ## 6. CI and reporting
 
 - [x] Progress report double count fixed (`ninja progress`: "DOL" and
