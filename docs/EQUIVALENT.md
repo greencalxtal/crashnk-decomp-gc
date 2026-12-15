@@ -1964,3 +1964,10 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### HUD widget pulse and element state machine (2026-12-16, card 64)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_eb5ac.cpp` | `fn_1_EB5AC` | 944 | 76.2 | HUD widget pulse: same calls (fn_1_EC524 flag test, fn_1_1031B8 event, fn_800AAE38/fn_1_6C3A8 orientation, fn_1_6C4B4/fn_800A70F4 scale), field offsets (+0xE4/+0x60 draw pick, +0xEC timer, +0xF0 toggle, +0x150 cooldown), 3000 ms cooldown and flag clears at +0x1D8, and the <= 0 reset compare; mwcc colours self/draw and schedules the int-to-float dt and clamp-arithmetic differently (audit clean) |
+| `rel/equiv_eb5ac.cpp` | `fn_1_EB95C` | 968 | 92.7 | HUD element position state machine: same calls (fn_1_4EDC8 lookup, fn_1_EC3D4 active test, fn_800AD840 lerp between the +0x108/+0x128 vectors with the +0x100 progress, fn_1_ED0E8 publish), +0x2C vtable visibility on self and the +0xF4 child, all six state transitions and timer compares; only float register choices in the subtract/fmadds sequences differ (audit clean) |
