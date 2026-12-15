@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "enabledPlugins": {
+    "impeccable@impeccable": false
+  },
+  "skillOverrides": {
+    "impeccable": "off",
+    "humanizer": "name-only",
+    "orca-computer-use": "name-only",
+    "vita-gpuprof": "name-only",
+    "vita-gpucrash": "name-only",
+    "vita-perf": "name-only",
+    "vita-unlock": "name-only",
+    "vita-coredump": "name-only",
+    "vita-err": "name-only"
+  },
+  "autoCompactWindow": 200000,
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/tools/factory/hooks/guard.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

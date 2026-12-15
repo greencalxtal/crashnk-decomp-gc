@@ -1,0 +1,62 @@
+# Factory worker brief (Crash Nitro Kart GCNE7D decomp)
+
+You are an unattended worker. Nobody answers questions: decide, act, finish.
+Your working directory is your own git worktree and branch. Read `AGENTS.md`
+(short). Do NOT read `PLAN.md` or `docs/EQUIVALENT.md` whole: grep them.
+
+## Goal
+
+Decompile the functions of your task card into C/C++ that builds, in this
+order of preference: byte-matching (`Object(Matching, ...)`), otherwise
+functionally equivalent (`Equivalent(...)` + one row per non-matching function
+in `docs/EQUIVALENT.md`). Throughput beats perfection: the port needs correct
+C for every function, matching is a bonus.
+
+## Loop per unit
+
+1. Look up the range: `python3 tools/ai_lookup_unit.py <unit or address>`,
+   `python3 tools/ai_context.py <symbol>`. Check `splits*.txt` before carving.
+   Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
+   zlib/libpng/qhull (public sources, `docs/REFERENCES.md`) are transferred,
+   not decompiled from scratch.
+2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
+   plausible source (types, inline accessors, loops).
+3. Compile ONLY the unit while iterating: `ninja build/GCNE7D/src/<path>.o`
+   (a full REL link takes 6-14 minutes). Audit equivalents with
+   `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
+4. Stuck rule per function: 6 compile iterations or 20 minutes without
+   improvement -> keep the best behaviour-preserving C as equivalent, log its
+   row, move on. A function never blocks the batch.
+5. `git commit` per unit (message: `<module>: <unit> matched|equivalent (N B)`).
+
+Before you finish: one full `python3 configure.py && ninja` (both retail hashes
+must stay green) and one `python3 configure.py --non-matching && ninja` (must
+link), then `python3 configure.py` again. Fix or revert what breaks them.
+
+## Hard rules (each one broke a past build)
+
+- Hand units: `src/rel/rel_<addr>.cpp` (REL) or the DOL folder the carve
+  suggests; register them in `configure.py`; equivalents get rows in
+  `docs/EQUIVALENT.md` (append only; unit, function, bytes, fuzzy %, reason).
+- Declare retail functions you call with `extern "C"` and their exact symbol
+  names; trace every call's arguments; document reads of uninitialised
+  registers in a comment.
+- mwcc vtables: a virtual declared after N dummies sits at offset 8+4N (a
+  method at retail offset 0x30 needs exactly 9 dummies v08..v28 before it).
+- Include `include/fake_tgmath.h` instead of declaring `sqrtf`.
+- Never commit game bytes (`orig/`, `build/`, `*.dol`, `*.rel`, `*.iso`).
+- Never push, never merge or rebase onto `main`, never edit outside your
+  worktree. Never run builds in the background: your session ending while a
+  build runs loses the work.
+- Twins: a matched function with twins -> add its template
+  (`src/rel/twins/*.tpl` or `src/ig/twins/*.tpl`, `docs/PIPELINE.md`); do NOT
+  run `tools/find_twins.py --apply` (the integrator does).
+- Endianness/port: the C must not depend on the GameCube's byte order where
+  avoidable (no reading a word as bytes through casts).
+
+## Finish
+
+Stop when the card is done, when the time budget on the card is used, or when
+you cannot make progress. Commit what works first. Your last message is a
+short report: units, functions matched / equivalent / skipped, bytes, and one
+line per skipped function saying why.

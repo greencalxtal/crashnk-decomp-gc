@@ -68,6 +68,20 @@ then rerun `python3 configure.py`.
   root `CLAUDE.md`: Claude Code 2.1+ reads `AGENTS.md` when `CLAUDE.md` is absent.
 - If a tool requires `CLAUDE.md`, make it a one-line `@AGENTS.md` import, never a copy.
 
+## Autonomous factory
+
+`tools/factory/` (README there) runs the decomp unattended: queue from the
+census, workers on OpenCode/Claude, gate, merge and push. Workers get a task
+card and `tools/factory/brief/worker.md`; they do not read `PLAN.md` or
+`docs/EQUIVALENT.md` whole (grep them). Check `tools/factory/fac status`
+before starting manual work on a range.
+
+# Compact instructions
+
+Keep: the task or card, the files and units touched, the best objdiff score
+and the attempts already tried, open errors, and the next step. Drop: build
+logs, file dumps, assembly listings already acted on.
+
 ## Repo-specific notes
 
 - **Never commit game bytes.** `orig/`, `build/`, `*.dol`, `*.rel`, `*.iso`,

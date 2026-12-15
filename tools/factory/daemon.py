@@ -1,0 +1,276 @@
+"""The factory loop: reap, watchdog, follow-ups, integrate, dispatch, digest."""
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import notify
+import usage
+import workers
+import workqueue
+from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now
+
+LEASING = ("running", "done", "conflict", "rejected", "parked")
+REAL_ATTEMPT = ("integrated", "empty", "killed", "failed", "rejected", "conflict", "superseded", "parked")
+COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60}
+
+
+def jobs(con, where="1", args=()):
+    return [dict(r) for r in con.execute(f"select * from jobs where {where}", args)]
+
+
+def leases(con):
+    return [(j["module"], j["start"], j["end"]) for j in jobs(con, f"status in {LEASING}")]
+
+
+# ---------------------------------------------------------------- reaping
+def reap(con):
+    w = cfg()["worker"]
+    for j in jobs(con, "status='running'"):
+        if not j["pid"] or not workers.alive(j["pid"]):
+            status = workers.finish(con, j, "exited")
+            if status in COOLDOWN:
+                cool = kv_get(con, "cooldown", {})
+                cool[j["model"]] = now() + COOLDOWN[status]
+                kv_set(con, "cooldown", cool)
+                if status == "provider_limit":
+                    notify.send(f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo.",
+                                key=f"limit-{j['model']}", every_hours=12)
+            continue
+        age = now() - (j["started"] or now())
+        idle = now() - workers.last_activity(j)
+        if age > 60 * w["max_minutes"] or idle > 60 * w["stall_minutes"]:
+            why = "time budget" if age > 60 * w["max_minutes"] else f"no activity for {idle // 60} min"
+            workers.kill(j, why)
+            workers.finish(con, j, "killed")
+
+
+# ---------------------------------------------------------------- follow-ups
+def tiers():
+    return cfg()["tiers"]
+
+
+def model_for(con, tier):
+    cool = kv_get(con, "cooldown", {})
+    cands = [tier["model"]] + cfg().get("provider_fallback", {}).get(tier["model"], [])
+    for m in cands:
+        if cool.get(m, 0) < now():
+            return m
+    return None
+
+
+def follow_ups(con):
+    """rejected/conflict -> a fix job one tier up on the same branch; else park."""
+    for j in jobs(con, "status in ('rejected','conflict')"):
+        nxt = min(j["tier"] + 1, len(tiers()) - 1)
+        kind = "fix" if j["status"] == "rejected" else "conflict"
+        depth = len(jobs(con, "parent=?", (j["id"],)))
+        chain = _chain_len(con, j)
+        if chain >= 3:
+            con.execute("update jobs set status='parked' where id=?", (j["id"],))
+            con.commit()
+            notify.send(f"Rama {j['branch']} aparcada: falló el gate 3 veces ({kind}). Revisión manual o del planificador.",
+                        key=f"park-{j['branch']}", every_hours=48)
+            continue
+        if depth:
+            continue
+        child = dict(j, kind=kind, tier=nxt, parent=j["id"], error=j["note"] or "")
+        con.execute("update jobs set status='superseded' where id=?", (j["id"],))
+        con.commit()
+        _queue_job(con, child, fresh=False)
+
+
+def _chain_len(con, j):
+    n = 0
+    while j and j.get("parent"):
+        n += 1
+        r = jobs(con, "id=?", (j["parent"],))
+        j = r[0] if r else None
+    return n
+
+
+# ---------------------------------------------------------------- dispatch
+def free_slots(con):
+    busy = {j["slot"] for j in jobs(con, "status='running'")}
+    s = cfg()["slots"]
+    out = {"opencode": [f"free{i}" for i in range(1, s["free"] + 1) if f"free{i}" not in busy],
+           "claude": [f"claude{i}" for i in range(1, s["claude"] + 1) if f"claude{i}" not in busy]}
+    return out
+
+
+_pending_launch = []
+
+
+def _queue_job(con, job, fresh=True):
+    _pending_launch.append((job, fresh))
+
+
+def choose_tier(con, b, hist):
+    for i, t in enumerate(tiers()):
+        used = sum(1 for h in hist if h["tier"] == i)
+        if used >= t.get("attempts", 1):
+            continue
+        if t.get("only_if_hot") and b.cls != "hot":
+            continue
+        return i, t
+    return None, None
+
+
+def history(con, module, start, end):
+    return [h for h in jobs(con, f"module=? and start<? and \"end\">? and status in {REAL_ATTEMPT}",
+                            (module, end, start)) if h["kind"] == "decomp"]
+
+
+def dispatch(con, dry=False):
+    slots = free_slots(con)
+    claude_ok, claude_why = (False, "no slot") if not slots["claude"] else usage.claude_allowed(con)
+    launched = 0
+    # 1. follow-up jobs first (they hold a branch)
+    while _pending_launch:
+        job, fresh = _pending_launch.pop(0)
+        t = tiers()[job["tier"]]
+        if not _start(con, job, t, slots, claude_ok, fresh, dry):
+            con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
+            con.commit()
+            break
+        launched += 1
+    if not slots["opencode"] and not slots["claude"]:
+        return launched
+    parked = set(kv_get(con, "parked", []))
+    for b in workqueue.ranked(leases(con)):
+        if not slots["opencode"] and not (slots["claude"] and claude_ok):
+            break
+        if b.key() in parked:
+            continue
+        hist = history(con, b.module, b.start, b.end)
+        i, t = choose_tier(con, b, hist)
+        if t is None:
+            parked.add(b.key())
+            kv_set(con, "parked", sorted(parked))
+            continue
+        job = {"kind": "decomp", "module": b.module, "start": b.start, "end": b.end,
+               "funcs": b.funcs, "bytes": b.bytes, "cls": b.cls, "tier": i,
+               "subsystem": b.subsystem,
+               "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:160]}" for h in hist]}
+        if _start(con, job, t, slots, claude_ok, True, dry):
+            launched += 1
+    if not claude_ok and slots["claude"]:
+        kv_set(con, "claude_blocked", claude_why)
+    return launched
+
+
+def _start(con, job, t, slots, claude_ok, fresh, dry):
+    prov = t["provider"]
+    if prov == "claude" and not claude_ok:
+        return False
+    if not slots[prov]:
+        return False
+    model = model_for(con, t)
+    if not model:
+        return False
+    job.update(provider=prov, model=model, effort=t.get("effort"), tier_name=t["name"])
+    if isinstance(job.get("funcs"), str):
+        job["funcs"] = json.loads(job["funcs"])
+    if dry:
+        print(f"would start {job['kind']} {job['module']} 0x{job['start']:X} {job['bytes']} B {job['cls']} on {model}")
+        slots[prov].pop(0)
+        return True
+    slot = slots[prov].pop(0)
+    cur = con.execute(
+        "insert into jobs (kind, slot, module, start, \"end\", funcs, bytes, cls, tier, provider, model, status, branch, parent, started)"
+        " values (?,?,?,?,?,?,?,?,?,?,?, 'running', ?, ?, ?)",
+        (job["kind"], slot, job["module"], job["start"], job["end"], json.dumps(job["funcs"]),
+         job["bytes"], job["cls"], job["tier"], prov, model, job.get("branch"), job.get("parent"), now()))
+    jid = cur.lastrowid
+    job["id"] = jid
+    job["slot"] = slot
+    job["branch"] = job.get("branch") or f"factory/j{jid}"
+    con.execute("update jobs set branch=? where id=?", (job["branch"], jid))
+    con.commit()
+    try:
+        workers.launch(con, job)
+    except Exception as e:  # noqa: BLE001
+        con.execute("update jobs set status='failed', note=?, ended=? where id=?", (str(e)[-800:], now(), jid))
+        con.commit()
+        log(f"j{jid} failed to launch: {e}")
+        notify.send(f"No puedo lanzar workers: {str(e)[:200]}", key="launch-fail", every_hours=6)
+        return False
+    return True
+
+
+# ---------------------------------------------------------------- integration
+def maybe_integrate(con):
+    c = cfg()["integrate"]
+    ready = jobs(con, "status='done'")
+    last = kv_get(con, "last_integrate", 0)
+    running = kv_get(con, "integrate_pid")
+    if running and workers.alive(running):
+        return
+    if len(ready) < c["min_ready_jobs"] or now() - last < 60 * c["every_minutes"]:
+        return
+    LOGS.mkdir(parents=True, exist_ok=True)
+    out = open(LOGS / "integrate.log", "a")
+    p = subprocess.Popen([sys.executable, str(Path(__file__).with_name("integrate.py"))],
+                         cwd=MAIN_CHECKOUT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
+    kv_set(con, "integrate_pid", p.pid)
+    kv_set(con, "last_integrate", now())
+    log(f"integration started (pid {p.pid}, {len(ready)} ready jobs)")
+
+
+# ---------------------------------------------------------------- digest
+def digest(con, force=False):
+    today = time.strftime("%Y-%m-%d")
+    if not force and (time.localtime().tm_hour < 21 or kv_get(con, "digest_day") == today):
+        return
+    day = now() - 86400
+    rows = jobs(con, "ended>?", (day,))
+    by = {}
+    for r in rows:
+        by.setdefault(r["status"], 0)
+        by[r["status"]] += 1
+    prog = [dict(r) for r in con.execute("select * from progress where t>? order by t", (day - 3600,))]
+    delta = ""
+    if len(prog) >= 2:
+        delta = (f"matched {prog[0]['matched']:.2f}→{prog[-1]['matched']:.2f} %, "
+                 f"total {prog[0]['equivalent']:.2f}→{prog[-1]['equivalent']:.2f} %")
+    u = kv_get(con, "claude_usage", {})
+    parked = len(kv_get(con, "parked", []))
+    msg = (f"Resumen 24 h: {delta or 'sin integraciones'}. Trabajos: {json.dumps(by)}. "
+           f"Claude: semana {u.get('seven_day', '?')} %, 5 h {u.get('five_hour', '?')} %. Rangos aparcados: {parked}.")
+    notify.send(msg, key=f"digest-{today}", every_hours=20)
+    kv_set(con, "digest_day", today)
+
+
+def tick(con, dry=False):
+    reap(con)
+    follow_ups(con)
+    if not dry:
+        maybe_integrate(con)
+    n = dispatch(con, dry)
+    if not dry:
+        digest(con)
+    if not jobs(con, "status='running'"):
+        idle_since = kv_get(con, "idle_since") or now()
+        kv_set(con, "idle_since", idle_since)
+        if now() - idle_since > 2 * 3600:
+            notify.send("La fábrica lleva 2 h sin ningún worker activo (límites o fallo de lanzamiento).",
+                        key="idle", every_hours=12)
+    else:
+        kv_set(con, "idle_since", None)
+    return n
+
+
+def run(dry=False, once=False):
+    STATE.mkdir(parents=True, exist_ok=True)
+    con = db()
+    log("factory started" + (" (dry run)" if dry else ""))
+    while True:
+        try:
+            tick(con, dry)
+        except Exception as e:  # noqa: BLE001
+            log(f"tick error: {e!r}")
+            notify.send(f"Error en el bucle de la fábrica: {e!r}"[:300], key="tick-error", every_hours=6)
+        if once or dry:
+            return
+        time.sleep(60)

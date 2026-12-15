@@ -58,7 +58,19 @@ Decisions:
 
 ## How to work
 
-**Coordinator session** (the one that reads this file): takes the queue item,
+**Default since 2026-12-15: the factory** (`tools/factory/README.md`). A
+deterministic loop replaces the coordinator session: it builds the queue from
+the census and the repo state, leases disjoint ranges, sends task cards to the
+cheapest model that can do them (OpenCode free model -> OpenCode Go -> Claude
+Sonnet -> Claude Opus for hot code), gates, merges and pushes `main`, and
+posts alerts to the Orca chat "CNK factory alerts". Claude stays under 70 % of
+the Pro plan's weekly limit (`tools/factory/usage.py`). Why: in W1/W2 the
+coordinator sessions used 52 % of all Claude tokens (2 sessions at ~190k context, 962-1010 calls each),
+and 70 of the 78 worker escalations were stalls a script can handle.
+A daily Claude planner session reads `fac status` and the digest, updates the
+queue tunables (`tools/factory/factory.json`) and this file.
+
+**Coordinator session** (manual fallback; the one that reads this file): takes the queue item,
 splits it into worker tasks, launches workers, merges, measures, updates the
 queue and the pace table. Prompt: `Coordinate the next PLAN.md queue item.`
 
@@ -174,7 +186,22 @@ workers commit templates, the coordinator runs `tools/find_twins.py --apply`;
       native memory and takes the data byte swaps and native call types from
       DWARF; CNK has no DWARF, so the types must come from our headers, and
       narrow accesses through untyped pointers read the wrong byte.
-   3. **Decide the cut** with the user from 1 and 2: hot -> native decomp
+   3. **Decided 2026-12-15: no hybrid.** Everything is decompiled natively
+      (matched or equivalent); `ppc2c` is not a shipping path. Reasons: without
+      DWARF only 41 % of the bytes translate correctly on little endian (item
+      2), while equivalent C now comes at ~350 KB/day from free-model workers
+      (2026-12-11), and translated code is slower on the Vita. Order: hot code
+      (306 KB left), then cold code on the port's boot path, then the rest of
+      cold by subsystem, never-run code last (factory `class_weight` and
+      `priority_subsystems`). Matching effort only where it pays: twin
+      templates and hot functions. Trap stubs only for code shown unreachable
+      on the Vita (GBA link, network setup, debug), after census runs on more
+      tracks and modes. The new bottleneck is verification of equivalent code
+      (`arena_diff` found 3 bugs in 39 KB): a differential oracle runs the retail
+      function and our compiled PowerPC object under `qemu-ppc` on the same
+      inputs (both big endian, no translation), generalising `arena_diff` and
+      `tools/ppc2c_probe/fuzz.py`; it is the next tooling item.
+      Original wording: **Decide the cut** with the user from 1 and 2: hot -> native decomp
       (matched or equivalent); cold -> the cheaper of a quick equivalent and
       `ppc2c`; never run -> trap stub. If `ppc2c` is cheap, running both
       versions of a function on the same inputs becomes the oracle that

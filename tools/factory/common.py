@@ -1,0 +1,97 @@
+"""Shared paths, settings, state database and process helpers of the factory."""
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]          # the main checkout
+MAIN_CHECKOUT = Path(os.environ.get("CNK_MAIN", REPO))
+STATE = Path(os.environ.get("CNK_FACTORY_STATE",
+                            Path.home() / ".local/state/cnk-factory"))
+SLOTS_DIR = Path(os.environ.get("CNK_FACTORY_SLOTS",
+                                Path.home() / "orca/workspaces/crashnk-decomp-gc"))
+LOGS = STATE / "logs"
+CONFIG = Path(__file__).with_name("factory.json")
+BRIEF = Path(__file__).with_name("brief")
+
+
+def cfg():
+    return json.loads(CONFIG.read_text())
+
+
+def now():
+    return int(time.time())
+
+
+def log(msg):
+    line = time.strftime("%Y-%m-%d %H:%M:%S ") + msg
+    print(line, flush=True)
+    LOGS.mkdir(parents=True, exist_ok=True)
+    with open(LOGS / "factory.log", "a") as f:
+        f.write(line + "\n")
+
+
+SCHEMA = """
+create table if not exists jobs (
+  id integer primary key,
+  kind text not null,            -- decomp | fix | conflict
+  slot text,
+  module text, start integer, "end" integer,
+  funcs text,                    -- json list of {name,addr,size,cls}
+  bytes integer,
+  cls text,
+  tier integer, provider text, model text,
+  status text not null,          -- running | done | failed | killed | integrated | rejected | conflict | empty
+  branch text, worktree text, pid integer, log text,
+  started integer, ended integer,
+  commits integer default 0,
+  note text,
+  parent integer
+);
+create table if not exists kv (key text primary key, value text);
+create table if not exists progress (
+  t integer, matched real, equivalent real, code_bytes integer, note text
+);
+"""
+
+
+def db():
+    STATE.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(STATE / "factory.db", timeout=30)
+    con.row_factory = sqlite3.Row
+    con.executescript(SCHEMA)
+    return con
+
+
+def kv_get(con, key, default=None):
+    r = con.execute("select value from kv where key=?", (key,)).fetchone()
+    return json.loads(r[0]) if r else default
+
+
+def kv_set(con, key, value):
+    con.execute("insert or replace into kv values (?,?)", (key, json.dumps(value)))
+    con.commit()
+
+
+def sh(cmd, cwd=None, check=False, timeout=None, env=None, capture=True):
+    """Run a shell command; return (code, combined output)."""
+    p = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env,
+                       stdout=subprocess.PIPE if capture else None,
+                       stderr=subprocess.STDOUT if capture else None,
+                       text=True, timeout=timeout)
+    out = p.stdout or ""
+    if check and p.returncode:
+        raise RuntimeError(f"command failed ({p.returncode}): {cmd}\n{out[-2000:]}")
+    return p.returncode, out
+
+
+def git(args, cwd=MAIN_CHECKOUT, check=True, timeout=600):
+    return sh(["git"] + args, cwd=cwd, check=check, timeout=timeout)[1].strip()
+
+
+def die(msg):
+    print(msg, file=sys.stderr)
+    sys.exit(1)

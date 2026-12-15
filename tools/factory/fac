@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""fac: control the autonomous decomp factory (tools/factory/README.md)."""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from common import LOGS, STATE, db, kv_get, kv_set, now  # noqa: E402
+
+
+def cmd_status(a):
+    con = db()
+    run = [dict(r) for r in con.execute("select * from jobs where status='running'")]
+    print(f"running ({len(run)}):")
+    for j in run:
+        age = (now() - j["started"]) // 60
+        print(f"  j{j['id']:<5} {j['slot']:8} {j['model']:34} {j['kind']:8} {j['module']} 0x{j['start']:X} "
+              f"{j['bytes']:6} B {j['cls']:5} {age:4} min")
+    counts = {r[0]: r[1] for r in con.execute("select status, count(*) from jobs group by 1")}
+    print("jobs:", json.dumps(counts))
+    print("claude:", kv_get(con, "claude_usage"), "|", kv_get(con, "claude_blocked") or "")
+    cool = {k: v for k, v in (kv_get(con, "cooldown", {}) or {}).items() if v > now()}
+    if cool:
+        print("cooldown:", {k: f"{(v - now()) // 60} min" for k, v in cool.items()})
+    print("parked ranges:", len(kv_get(con, "parked", [])))
+    p = [dict(r) for r in con.execute("select * from progress order by t desc limit 1")]
+    if p:
+        print(f"last integration: {time.strftime('%m-%d %H:%M', time.localtime(p[0]['t']))} "
+              f"matched {p[0]['matched']:.2f} % total {p[0]['equivalent']:.2f} %")
+
+
+def cmd_queue(a):
+    import workqueue
+    import daemon
+    bs = workqueue.ranked(daemon.leases(db()))
+    print(f"{len(bs)} batches, {sum(b.bytes for b in bs) / 1024:.0f} KB pending")
+    for b in bs[: a.n]:
+        print(f"{workqueue.score(b):6.2f} {b.key():24} {b.cls:6} {b.bytes:6} B {len(b.funcs):3} fns  {b.subsystem}")
+
+
+def cmd_run(a):
+    import daemon
+    daemon.run(dry=a.dry_run, once=a.once)
+
+
+def cmd_integrate(a):
+    import integrate
+    integrate.run()
+
+
+def cmd_usage(a):
+    import usage
+    con = db()
+    print(usage.reading(con, fresh=True))
+    print(usage.claude_allowed(con))
+
+
+def cmd_alerts_setup(a):
+    import notify
+    print(notify.setup(a.model))
+
+
+def cmd_notify(a):
+    import notify
+    print(notify.send(" ".join(a.text), key=f"manual-{now()}"))
+
+
+def cmd_census_import(a):
+    import workqueue
+    print(workqueue.import_census(a.tsv), "functions")
+
+
+def cmd_park(a):
+    con = db()
+    parked = set(kv_get(con, "parked", []))
+    if a.clear:
+        parked -= set(a.clear) if a.clear != ["all"] else parked
+        kv_set(con, "parked", sorted(parked))
+    print("\n".join(sorted(parked)) or "(none)")
+
+
+def cmd_log(a):
+    f = LOGS / (f"j{a.job}.log" if a.job else "factory.log")
+    os.execvp("tail", ["tail", "-n", str(a.n)] + (["-f"] if a.follow else []) + [str(f)])
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="fac", description=__doc__)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("status").set_defaults(f=cmd_status)
+    q = sub.add_parser("queue"); q.add_argument("n", nargs="?", type=int, default=20); q.set_defaults(f=cmd_queue)
+    r = sub.add_parser("run"); r.add_argument("--dry-run", action="store_true"); r.add_argument("--once", action="store_true"); r.set_defaults(f=cmd_run)
+    sub.add_parser("integrate").set_defaults(f=cmd_integrate)
+    sub.add_parser("usage").set_defaults(f=cmd_usage)
+    s = sub.add_parser("alerts-setup"); s.add_argument("--model", default="opencode/muse-ember-1.1-free"); s.set_defaults(f=cmd_alerts_setup)
+    n = sub.add_parser("notify"); n.add_argument("text", nargs="+"); n.set_defaults(f=cmd_notify)
+    c = sub.add_parser("census-import"); c.add_argument("tsv"); c.set_defaults(f=cmd_census_import)
+    p = sub.add_parser("park"); p.add_argument("--clear", nargs="*"); p.set_defaults(f=cmd_park)
+    lg = sub.add_parser("log"); lg.add_argument("job", nargs="?"); lg.add_argument("-n", type=int, default=40)
+    lg.add_argument("-f", "--follow", action="store_true"); lg.set_defaults(f=cmd_log)
+    a = ap.parse_args()
+    a.f(a)
+
+
+if __name__ == "__main__":
+    main()

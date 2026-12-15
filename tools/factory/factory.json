@@ -1,0 +1,51 @@
+{
+  "_doc": "Tunables of the autonomous decomp factory (tools/factory/README.md). The daily planner may edit this file.",
+  "slots": {
+    "free": 3,
+    "claude": 1
+  },
+  "batch": {
+    "target_bytes": 6144,
+    "max_bytes": 12288,
+    "max_functions": 24,
+    "max_gap_bytes": 256
+  },
+  "class_weight": {"hot": 8, "cold": 3, "never": 1, "unknown": 2},
+  "priority_subsystems": [
+    "Boot, shell, track loading, ghosts",
+    "Input and controls",
+    "Kart physics",
+    "Unidentified race code",
+    "Camera",
+    "HUD",
+    "VV rendering, effects and sound classes",
+    "VV core: errors, file systems, zlib, memory card",
+    "Level data and scene object classes"
+  ],
+  "skip_units": ["auto/tu_13f804"],
+  "skip_subsystems": [],
+  "tiers": [
+    {"name": "free", "provider": "opencode", "model": "opencode/muse-ember-1.1-free", "attempts": 2},
+    {"name": "go", "provider": "opencode", "model": "opencode-go/deepseek-v4.1-flash", "attempts": 1},
+    {"name": "sonnet", "provider": "claude", "model": "sonnet", "effort": "medium", "attempts": 1},
+    {"name": "opus", "provider": "claude", "model": "opus", "effort": "high", "attempts": 1, "only_if_hot": true}
+  ],
+  "provider_fallback": {
+    "opencode/muse-ember-1.1-free": ["opencode/deepseek-v4.1-flash-free", "opencode/subq-savant-1.4-free"]
+  },
+  "worker": {
+    "max_minutes": 120,
+    "stall_minutes": 25,
+    "claude_max_turns": 250
+  },
+  "budget": {
+    "claude_weekly_cap_pct": 70,
+    "claude_five_hour_cap_pct": 80,
+    "probe_every_minutes": 60
+  },
+  "integrate": {
+    "min_ready_jobs": 1,
+    "max_jobs_per_batch": 6,
+    "every_minutes": 45
+  }
+}
