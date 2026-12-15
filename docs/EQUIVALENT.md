@@ -1964,3 +1964,9 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### igSimpleUserInfo matrix fill igMeta_80127EA0 (2026-12-16, card 67)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_80127EA0.cpp` | `fn_80127EA0` | 624 | 96.5 | igSimpleUserInfo vslot-0x4C matrix fill: count from vslot 0x54, per-index copy or source*dst[parent] (entry +0xC), second multiply into dst2[entry +0x10] through the +0x14 cursor, and the mapping-object path (stamp from vslot 0x5C on arg1, refresh via vslot 0x90, then replace/premultiply/postmultiply/keep-translation by entry type 2/0/1/3 into a stack temporary); same instructions, calls and offsets, GC/2.7 colours self/parameters into different registers and adds one move in the vslot-0x90 argument setup (157 vs 156 insns; audit's lone `lwz 0x80` is its linear env tracking across the exclusive branches -- retail reuses r15 as the plain-path offset, the path-B load itself is disp 0) |
