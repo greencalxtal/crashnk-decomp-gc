@@ -73,7 +73,7 @@ def command(job, prompt_file, brief_file):
 
 def launch(con, job):
     path = ensure_slot(job["slot"])
-    prepare_branch(path, job["branch"], fresh=job["kind"] == "decomp")
+    prepare_branch(path, job["branch"], fresh=job["kind"] in ("decomp", "task"))
     cards = STATE / "cards"
     cards.mkdir(parents=True, exist_ok=True)
     prompt = cards / f"j{job['id']}.md"
