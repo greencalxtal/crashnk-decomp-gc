@@ -54,6 +54,16 @@ def get_changes(changes_file: str) -> Tuple[list[Change], list[Change]]:
 
     for unit in changes_json.get("units", []):
         unit_name = unit["name"]
+        # Auto-generated units are dtk placeholders for not-yet-carved
+        # retail bytes: target and base are the same object, so they
+        # always report 100% matched/complete data and carry no code
+        # measures. Carving a hand unit over the head of such a region
+        # renames or removes the auto unit (its name embeds its start
+        # address), which objdiff reports as a 100% -> 0% data drop.
+        # That is the carve taking over the bytes, not a regression, so
+        # skip auto-generated units (and their functions) entirely.
+        if unit.get("metadata", {}).get("auto_generated"):
+            continue
         for key in UNIT_KEYS_TO_DIFF:
             diff_key(unit_name, unit, key)
         # Ignore sections

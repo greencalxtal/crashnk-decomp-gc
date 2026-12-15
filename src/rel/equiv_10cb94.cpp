@@ -63,7 +63,9 @@ extern "C" void fn_1_1E4284(void* a, s32 b, s32 c, f32 d);
 extern "C" void fn_1_1E4830(void* a, void* b, void* c, f32 d, f32 e, void* f);
 
 // fn_1_10AD5C (0x10AD5C..0x10CB94) belongs to the preceding auto unit
-// auto/tu_10ad5c.cpp, not this unit (0x10CB94..); declaring it here only.
+// auto/tu_10ad5c.cpp, not this unit (0x10CB94..0x10D580), and nothing
+// here calls it: declare it only, so the --non-matching link does not
+// duplicate the auto object's global definition.
 extern "C" void fn_1_10AD5C(void* arg0, s32 arg1);
 
 extern "C" void fn_1_10CB94(void*** arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
