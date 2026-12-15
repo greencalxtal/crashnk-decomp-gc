@@ -1901,8 +1901,9 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `ig/igA_801CA0F4.cpp` | `fn_801CAC50` | 1632 | 5.5 | plain 16-byte row copy into the split layout with retail's stride rounding kept (alignment 0/4/2-6 round stride down to 8/4/2, odd alignments raw); byte loop instead of retail's lfd/lwz/lhz/lbz alignment dispatch (audit: retail-only lfd/stfd/lwz access displacements) |
 | `ig/igA_801CA0F4.cpp` | `fn_801CB2B0` | 44 | 64.8 | copies the 16 zero bytes at lbl_801EBC48 to ctx+0x34..0x43; same lwz/stw offsets, mwcc folds the base with lwzu where retail uses lis/addi/lwz (audit: that one lwz displacement) |
 
-Note: the `--non-matching` link is already broken on the base branch
-(`igArena_1abd0` multiply-defines `lbl_801E63D8`/`lbl_801EEC38` against the
-auto rodata/data units, and `equiv_10cb94` multiply-defines `fn_1_10AD5C`);
-verified by rebuilding with this unit stashed. This unit's only undefined
-symbols are `_savegpr/_restgpr` and `lbl_801EBC48`.
+Note: gate fix (fac-free2 card 28 retry) -- the `--non-matching` link was
+broken on the base branch pre-existing this unit: `igArena_1abd0` defined
+`lbl_801E63D8`/`lbl_801EEC38` (now `extern`, owned by the auto rodata/data
+units) and `rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared;
+it belongs to `auto/tu_10ad5c.cpp`). This unit's only undefined symbols are
+`_savegpr/_restgpr` and `lbl_801EBC48`.
