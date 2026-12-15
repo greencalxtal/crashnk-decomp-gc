@@ -40,9 +40,9 @@ extern void* fn_800CC6E4(void);
 extern s32 fn_800DF1D8(void);
 extern void fn_800E7FD8(void* tex);
 extern void fn_8018EB64(void);
-extern void fn_8018F54C(u16 a, u16 b, u16 c, u16 d);
-extern void fn_8018F618(u16 a, u16 b, u32 fmt, u8 flag);
-extern void fn_8018FF04(u32 addr, s32 arg);
+extern void GXSetTexCopySrc(u16 a, u16 b, u16 c, u16 d);
+extern void GXSetTexCopyDst(u16 a, u16 b, u32 fmt, u8 flag);
+extern void GXCopyTex(u32 addr, s32 arg);
 extern void* memset(void* dst, s32 val, u32 size);
 }
 
@@ -234,9 +234,9 @@ extern "C" s32 fn_800B1B5C(CacheObj* self, s32 unused, s32 index, u16 a,
     u8 flag = 0;
     if ((s32)(c / 2) == (s32)tex->f20 && (s32)(d / 2) == (s32)tex->f24)
         flag = 1;
-    fn_8018F54C(a, b, c, d);
-    fn_8018F618((u16)tex->f20, (u16)tex->f24, tex->f04, flag);
-    fn_8018FF04(tex->f34, 0);
+    GXSetTexCopySrc(a, b, c, d);
+    GXSetTexCopyDst((u16)tex->f20, (u16)tex->f24, tex->f04, flag);
+    GXCopyTex(tex->f34, 0);
     GXPixModeSync();
     GXInvalidateTexAll();
     return 1;
@@ -247,15 +247,15 @@ extern "C" s32 fn_800B1C34(CacheObj* self, s32 unused, s32 index, u16 a,
     TexRec* tex = (TexRec*)(((Sub*)self->sub)->data + index * 0xA4);
     if (tex->f88 != 0)
         fn_800E7FD8(tex);
-    fn_8018F54C(a, b, c, d);
+    GXSetTexCopySrc(a, b, c, d);
     s32 n = 0;
     for (; n < 0x14; n++)
         if ((s32)tex->f00 == tbl(n)->f00)
             break;
     if (n == 0x14)
         return 0;
-    fn_8018F618((u16)tex->f20, (u16)tex->f24, (u32)tbl(n)->f10, 0);
-    fn_8018FF04(tex->f34, 0);
+    GXSetTexCopyDst((u16)tex->f20, (u16)tex->f24, (u32)tbl(n)->f10, 0);
+    GXCopyTex(tex->f34, 0);
     GXPixModeSync();
     GXInvalidateTexAll();
     return 1;
@@ -334,7 +334,7 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
 
 extern "C" s32 fn_800B1FB8(void* unused0, void* unused1, TexObj* obj, u16 a,
                            u16 b, u16 c, u16 d) {
-    fn_8018F54C(a, b, c, d);
+    GXSetTexCopySrc(a, b, c, d);
     s32 idx = obj->f2C;
     if (idx == -1)
         idx = 0x12;
@@ -344,12 +344,12 @@ extern "C" s32 fn_800B1FB8(void* unused0, void* unused1, TexObj* obj, u16 a,
             break;
     if (n == 0x14)
         return 0;
-    fn_8018F618(c, d, (u32)tbl(n)->f10, 0);
+    GXSetTexCopyDst(c, d, (u32)tbl(n)->f10, 0);
     if (obj->f34 == 0 || obj->f30 == 0)
         ((void (*)(void*))VT(obj)[0x70 / 4])(obj);
     DCStoreRangeNoSync(obj->f34, obj->f30);
     PPCSync();
-    fn_8018FF04(obj->f34, 0);
+    GXCopyTex(obj->f34, 0);
     GXPixModeSync();
     GXDrawDone();
     GXInvalidateTexAll();
@@ -403,12 +403,12 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
         fn_8005A8B4(obj), size, 0x20);
     if (buf == 0)
         return 0;
-    fn_8018F618(width, height, (u32)f08, 0);
-    fn_8018F54C(a, b, width, height);
+    GXSetTexCopyDst(width, height, (u32)f08, 0);
+    GXSetTexCopySrc(a, b, width, height);
     DCFlushRange(buf, size);
     fn_8018EB64();
     GXDrawDone();
-    fn_8018FF04(buf, 0);
+    GXCopyTex(buf, 0);
     fn_8018EB64();
     GXPixModeSync();
     GXDrawDone();
