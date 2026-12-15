@@ -1954,3 +1954,13 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### DOL frustum-cull unit igA_8010D00C (2026-12-15, fac-free2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 59.8 | eight box corners transformed by the +0x1DC matrix basis rows with the same fold order per corner; mwcc schedules the paired loads/stores and colours the float temporaries differently (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 16.2 | clip-plane classification: all-negative-w early-out, per-corner six-bit sign masks accumulated OR/AND over the eight corners, and the lbl_80218260-scaled retry returning 5; same constants and returns 1/2/3/5, but mwcc's register allocation for the unrolled sign-bit extractions differs throughout (audit: one aligned li) |
+| `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 72.3 | meta-slot entry lookup through +0x44/+0x10 with the index/last/fallback picker, +0x21C/+0x220 cache check refreshing via fn_8010D00C, corner transform and classify; register allocation and scheduling differ (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 91.3 | modes 1/5 swap the lbl_8023F720 dispatch object into the +0x1C holder with addRef/release both ways and dispatch through the +0x10 table, mode 3 dispatches directly; only scheduling of the return-value setup differs (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 77.6 | flag 0x200 gate, virtual slot 0x4C answer equal to lbl_80239928 selecting the +0x0C object or the reset +0x1D8 box rebuilt by fn_800B106C, then fn_8010DE98/fn_8010E02C; defined before its callees so mwcc cannot inline them (retail calls), register allocation differs (audit clean) |
