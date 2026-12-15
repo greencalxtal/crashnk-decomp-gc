@@ -1794,6 +1794,22 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+### Matrix-stack state unit (task card 23)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800E327C.cpp` | `fn_800E327C` | 92 | 69.1 | stack capacity getter: same +0x450/+0x454/+0x458 selection and +0xC loads; mwcc rechecks `index >= 2` in the default block and lays the case blocks out in a different order |
+| `ig/igA_800E327C.cpp` | `fn_800E32D8` | 352 | 89.8 | push-duplicate: same count/capacity grow through `fn_800282F4` and the `fn_800A6E3C` copy to `data[count]`; switch dispatch and the r30/r31 allocation in two cases differ (audit: the 0xA compare) |
+| `ig/igA_800E327C.cpp` | `fn_800E3438` | 188 | 99.6 | position/normal load: same 12-element gather, `GXLoadPosMtxImm`, `PSMTXInverse` test and transposed normal load; one store scheduled differently |
+| `ig/igA_800E327C.cpp` | `fn_800E34F4` | 264 | 53.7 | matrix transpose plus row average: same transpose, third-row `(row2-row3)*0.5` and the zero test on `m[15]` selecting `fn_80192CD8` id 0/1; mwcc unrolls the transpose loop where retail keeps a ctr-indexed loop (53 vs 66 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E35FC`, `fn_800E3608` | 12 each | 60.0 | byte at `base+offset+0x503` store/load; mwcc folds 0x503 into the index register (`addi`+`stbx`/`lbzx`) where retail adds base+offset and uses the displacement (`stb`/`lbz` 0x503) |
+| `ig/igA_800E327C.cpp` | `fn_800E3614` | 268 | 89.4 | pop: same count decrement, copy of the new top to a stack temporary and the case-0 `fn_800E34F4` reload, dirty bits 0x400/0x40; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3978` | 548 | 80.0 | push matrix: same lazy `fn_800E3720` identity load behind `lbl_8023B4D0/D1`, grow-or-replace-top through `fn_800A6E3C`, dirty bits 0x400/0x40; dispatch differs and mwcc elides the count reload in the count==0 branch (132 vs 137 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E3B9C`, `fn_800E3C54` | 184 each | 84.6 | same `fn_8013ED60`/`fn_8013EE54` calls, case-0 `fn_800E34F4` reload and dirty bits 0x400/0x40; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3D0C` | 180 | 84.2 | copy top matrix: same stack selection and `fn_800A6E3C` copy; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3EF4` | 284 | 76.6 | same virtual calls (slots 0x30C x3 with 0/1/2, 0x2D4 with 640x480 and 0.0f/1.0f, 0x2E0, 0x36C, 0x350) and `fn_800E43A8`, dirty set to -1; vtable-load register and float-argument schedule differ (69 vs 71 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E4010` | 120 | 93.2 | same `fn_800DF858`, virtual slot 0x36C call, 16 `fn_800E9928` calls and `fn_800B33CC`; schedule around the virtual call differs |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
