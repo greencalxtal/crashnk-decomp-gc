@@ -1265,6 +1265,9 @@ main/twins/t_8003d7a0.cpp:
 main/twins/t_8003d7ec.cpp:
 	.text       start:0x8003D7EC end:0x8003D81C
 
+ig/igA_8003D81C.cpp:
+	.text       start:0x8003D81C end:0x8003D9A4
+
 main/twins/t_8003d9a4.cpp:
 	.text       start:0x8003D9A4 end:0x8003D9E0
 
@@ -7510,6 +7513,9 @@ ig/igA_800B3A7C.cpp:
 ig/igA_800B4188.cpp:
 	.text       start:0x800B4188 end:0x800B461C
 
+ig/igA_800B461C.cpp:
+	.text       start:0x800B461C end:0x800B4F88
+
 ig/igA_800B4F88.cpp:
 	.text       start:0x800B4F88 end:0x800B4F90
 
@@ -10729,6 +10735,9 @@ main/twins/t_801361bc.cpp:
 main/twins/t_801362b0.cpp:
 	.text       start:0x801362B0 end:0x801362B8
 
+ig/igMeta_801362B8.cpp:
+	.text       start:0x801362B8 end:0x80136344
+
 main/twins/t_80136344.cpp:
 	.text       start:0x80136344 end:0x80136354
 
@@ -12268,6 +12277,16 @@ sdk/card/CARDFormat.c:
 main/twins/t_8018aa30.cpp:
 	.text       start:0x8018AA30 end:0x8018AA38
 
+sdk/gx/GXMisc.c:
+	.text       start:0x8018F06C end:0x8018F0EC
+
+sdk/gx/GXGeometry.c:
+	.text       start:0x8018F0EC end:0x8018F4BC
+
+sdk/gx/GXFrameBuf.c:
+	.text       start:0x8018F4BC end:0x80190080
+	.sdata2     start:0x80298200 end:0x80298210
+
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
@@ -12481,7 +12500,7 @@ cri/cri_801bce54.cpp:
 main/twins/t_801bd700.cpp:
 	.text       start:0x801BD700 end:0x801BD704
 
-ig/igA_801CA0F4.cpp:
+cri/cri_801ca0f4.cpp:
 	.text       start:0x801CA0F4 end:0x801CB2DC
 
 main/twins/t_801cb2dc.cpp:

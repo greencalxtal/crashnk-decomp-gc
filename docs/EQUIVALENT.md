@@ -1217,6 +1217,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800B4188.cpp` | `fn_800B45CC` | 80 | n/m | latches the pending value into the published slot |
 | `ig/igA_800B2D50.cpp` | `fn_800B2D50` | 220 | n/m | graphics object teardown: releases two matrix lists and eight cached objects, frees the cache block, base destructors |
 | `ig/igA_800B4F88.cpp` | `fn_800B4F88` | 8 | n/m | member accessor, returns self + 0x1C |
+| `ig/igA_800B461C.cpp` | `fn_800B461C` | 2412 | 72.8 | GX attribute prepare: same vtable +0x340/+0x58 queries, 8-slot mode cache and round-robin via fn_800B44E0, fn_8018DAE0/GXSetArray attribute enables (pos/norm/colour/texcoord), optional fn_800B4188/fn_800B4284 skinning into the fn_800B9204 buffer with DCFlushRange, colour-word setup via fn_8019040C/fn_80190500/fn_80190638 and the +0x554 mask; retail reloads the +0x34 flags word after every ori and keeps the redundant null-check arms and four separate colour temp slots that GC/2.7 folds (564 vs 603 insns, same 48 bl + 6 bctrl sites) |
 | `rel/rel_b92e0.cpp` | `fn_1_B92E0` | 360 | 63.7 | missile ctor: same fn_1_B7744 args (0x24/3/8 and the two rodata floats), vtable pair stores, zero block, fn_1_231B68 "Missile" creation with the +0x34/+0x38 floats and fn_1_9C624; the +0x94 inner loads and the +0xB8 offset are the same, floating-point and register schedule differ |
 | `rel/rel_b92e0.cpp` | `fn_1_B9448` | 156 | 99.7 | destructor: same vtable pair, slot 0x30 on +0x70, fn_1_230F80 on +0x74, fn_1_B77C4 and the signed-short free; one register differs |
 | `rel/rel_b92e0.cpp` | `fn_1_B94E4` | 800 | 66.8 | update: same fn_1_C15BC(+0x88, 4) guard, dot product of the +0x10 matrix row with +0x80..+0x88, 1000.0f/100.0f scales, -1.5f cache and +0x30 translation adds; dead stack block stores omitted, schedule differs |
@@ -1907,22 +1908,17 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_1d75b0.cpp` | `fn_1_1D75B0` | 660 | 69.1 | visibility search: same fn_8005A5AC validations against lbl_1_bss_53290/lbl_1_bss_53260, the +0x1C index-then-scan for +0x20, the +0x3C lazy handle (fn_1_1DA200, +0x40 refcount ++/--, fn_1_1D7844, the count & 0x1FF fn_800590E4 release), the {+0,+8,+4} point and {1,0,0} minimum into fn_1_2BA3D4 and the +0x28 child walk; retail's 16-byte-aligned dynamic frame (stwux) is not reproduced, so the prologue/epilogue save/restore words differ, and its fourth vector float is an uninitialised f31 (mine stores 0.0f, the callee's use of it is unverified) |
 | `rel/rel_214a84.cpp` | `fn_1_214A84` | 660 | 63.3 | recursive scene-tree scale update: same +0x1C*+0x20 scale, parent*scale, 0.0001 threshold on |+0x10-new| (mwcc's sign-bit-clear fabsf inline at three levels, the fn_1_214D18 call at the fourth), the count-cached four-level descent with the +0x18 vectors, fn_1_E9428 at level 3, fn_1_214D4C/fn_1_214D3C at level 4 and fn_1_E9374 for its children's recursion; the level-4/5 block schedules differently, so several aligned lfs operands pair differently (audit: retail-only effective displacements) |
 
-### DOL CRI helpers unit (2026-12-15, fac-free2)
-
-| Unit | Function | Bytes | Fuzzy % | Reason |
-|---|---|---|---|---|
-| `ig/igA_801CA0F4.cpp` | `fn_801CA0F4` | 556 | 17.5 | four-term neighbour average `(a[i]+a[i+1]+b[i]+b[i+1]+2)>>2` over 16 strided rows into the split dst layout (+0x18 dst, +0x20 stride, +0x24/+0x28 sources); byte loop instead of retail's SWAR word packing (audit: retail lwz/stw displacements absent) |
-| `ig/igA_801CA0F4.cpp` | `fn_801CA320` | 1136 | 5.8 | neighbour average `(a[i]+a[i+1])/2`, same layout; retail dispatches on src&3 with SWAR averages of shifted words, byte loop here (audit: retail-only lwz/shift displacements from the alignment cases) |
-| `ig/igA_801CA0F4.cpp` | `fn_801CA790` | 1216 | 8.7 | two-source average `(a[i]+b[i])/2`, same layout; retail dispatches on srcA&3, byte loop here (audit: retail-only lwz displacements) |
-| `ig/igA_801CA0F4.cpp` | `fn_801CAC50` | 1632 | 5.5 | plain 16-byte row copy into the split layout with retail's stride rounding kept (alignment 0/4/2-6 round stride down to 8/4/2, odd alignments raw); byte loop instead of retail's lfd/lwz/lhz/lbz alignment dispatch (audit: retail-only lfd/stfd/lwz access displacements) |
-| `ig/igA_801CA0F4.cpp` | `fn_801CB2B0` | 44 | 64.8 | copies the 16 zero bytes at lbl_801EBC48 to ctx+0x34..0x43; same lwz/stw offsets, mwcc folds the base with lwzu where retail uses lis/addi/lwz (audit: that one lwz displacement) |
-
-Note: gate fix (fac-free2 card 28 retry) -- the `--non-matching` link was
-broken on the base branch pre-existing this unit: `igArena_1abd0` defined
-`lbl_801E63D8`/`lbl_801EEC38` (now `extern`, owned by the auto rodata/data
-units) and `rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared;
-it belongs to `auto/tu_10ad5c.cpp`). This unit's only undefined symbols are
-`_savegpr/_restgpr` and `lbl_801EBC48`.
+Merge note (card 53): this branch and origin/main both implemented
+0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
+main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded
+averages `(a+b+1)>>1`, higher fuzzy scores) and the branch duplicate is
+dropped so each symbol is defined once; see the
+"CRI MPS/GC conversion kernels" rows below. The branch gate fix stands:
+the `--non-matching` link was broken on the base branch pre-existing
+that unit -- `igArena_1abd0` defined `lbl_801E63D8`/`lbl_801EEC38`
+(now `extern`, owned by the auto rodata/data units) and
+`rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared; it
+belongs to `auto/tu_10ad5c.cpp`).
 ### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
 
 Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
@@ -1949,6 +1945,16 @@ byte (100%) and are not listed.
 | `cri/cri_801bce54.cpp` | `fn_801BD330`, `fn_801BD3E4` | 180, 180 | 89.7 | one fn_801BD0D0 setup, plane fixups, fn_801BCE54 tail call; same calls/displacements, one aligned `addi` pairs differently (audit 2 each) |
 | `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 2.1 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain byte loops copy the same 16-byte rows at the same strides |
 | `cri/cri_801bce54.cpp` | `fn_801BD614` | 196 | 31.0 | direct init-hook call (+0x290/+0x308, geometry +0x264, caller's r7 forwarded), plane fixups, fn_801BD498 call with the +0x40 word; same calls/displacements (audit 12, aligned-pairing artifacts), register allocation differs (retail keeps self/planes/geometry in r30/r31/r29) |
+### CRI MPS/GC conversion kernels (2026-12-15, card 36)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801ca0f4.cpp` | `fn_801CA0F4` | 556 | 17.8 | rounded 2x2 average `(a[k]+a[k+1]+b[k]+b[k+1]+2)>>2` over 16 stride rows into the dst scatter (two 8-byte halves, +0x40 apart, +0x80 after every eighth row; audit 29, the difference is retail's unrolled `lbz` offsets and `rlwinm`/`rlwimi` packing vs the byte loop; no calls or data symbols on either side) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA320` | 1136 | 6.5 | rounded neighbour average `(s[k]+s[k+1]+1)>>1` (the SWAR `(a&b)+(((a^b)&0xFEFEFEFE)>>1)+((a^b)&0x01010101)` per word): retail's `src&3` dispatch only picks load widths, the byte semantics are case-invariant; audit 36 is the missing unrolled word displacements |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA790` | 1216 | 9.1 | rounded two-source average `(a[k]+b[k]+1)>>1` under the same dst scatter and `src&3` alignment dispatch; retail unrolls four SWAR averages per row (audit 52, word displacements only, no calls/symbols differ) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CAC50` | 1632 | 7.6 | plain 16x16 byte copy under the same dst scatter, dispatched on `src&7` via jumptable_8022E498 with the retail effective-stride masking preserved (case 0 `&~7`, case 4 `&~3`, cases 2/6 `&~1`, odd cases unmasked); retail's five alignment variants are `lfd`/`stw`-unrolled or word-realigning loops (audit 127, displacements only) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CB2B0` | 44 | 94.4 | copies the four words at `lbl_801EBC48` (all zero in retail .rodata) to ctx+0x34..0x43; same loads/stores (audit clean), mwcc swaps the first two load registers/schedule |
+
 ### Slot manager unit igMeta_800F61A8 (2026-12-15, card 13)
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
