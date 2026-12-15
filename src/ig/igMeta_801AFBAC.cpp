@@ -39,32 +39,27 @@ extern const char* fn_801AFF88(void);
 
 // ---------------------------------------------------------------------------
 // Index shuffle shared by fn_801AFF9C, fn_801B046C and fn_801B06E4.
-// Retail inlines the compiler's divmod-by-8 sequence for one expression;
-// spelled out, for v >= 0 (every in-unit caller): with q = v/8 and
-// r = v%8, the result is q*8 + (r == 0 ? 0 : 2*(8-r)) when q is even and
-// (q-1)*8 + (r == 0 ? 1 : 2*(8-r)+1) when q is odd -- a permutation of
+// Retail inlines the compiler's divmod-by-8 sequence for one expression.
+// For v >= 0 (every in-unit caller) it is q*8 + 2*(v%8) when q = v/8 is
+// even and (q-1)*8 + 2*(v%8) + 1 when q is odd -- i.e. the low nibble of
+// v rotated left by one, the high bits unchanged: a permutation of
 // 0..63 for v in 0..63. The code below follows the retail instruction
-// sequence step for step (including the srawi carry into addze), and the
-// retail trap loop when the result leaves [0, 256).
+// sequence step for step (truncating v/8, then the subf/rotlwi/add
+// chain), and the retail trap loop when the result leaves [0, 256).
 static s32 dct_index(s32 v) {
     u32 uv = (u32)v;
-    s32 sign = (v < 0) ? 1 : 0;
-    // Arithmetic >>3, then addze of the srawi carry (sign bit AND the
-    // last bit shifted out, bit 2).
-    s32 q = (v >= 0) ? v / 8 : -((s32)(0u - uv) + 7) / 8;
-    s32 r8 = q + ((sign && (uv & 4u)) ? 1 : 0);
-    // sign - (v << 29), rotated left 3.
-    u32 x = (u32)sign - (uv << 29);
+    u32 sign = (v < 0) ? 1u : 0u;
+    s32 q = v / 8; /* C truncation matches the srawi+addze sequence */
+    u32 x = (uv << 29) - sign;
     x = (x << 3) | (x >> 29);
-    s32 r5 = (x & 0x80000000u) ? (s32)((long long)x - 4294967296ll) : (s32)x;
-    r5 += sign;
-    if ((r8 & 1) == 0) {
-        r5 <<= 1;
+    u32 r5 = x + sign;
+    if ((u32)q & 1u) {
+        r5 = (r5 << 1) + 1u;
+        q -= 1;
     } else {
-        r5 = (r5 << 1) + 1;
-        r8 -= 1;
+        r5 <<= 1;
     }
-    s32 res = r5 + (r8 << 3);
+    s32 res = (s32)(r5 + ((u32)q << 3));
     if (res < 0 || res >= 256) {
         for (;;) {
         }
