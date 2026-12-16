@@ -1964,3 +1964,15 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### Havok serialisation units (2026-12-16, card 209)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239BF8` | 268 | 51.1 | destructor chain: same vtable stores, fn_1_23A420 on the +0x1C array, fn_1_2A6B1C(self, 1), fn_1_2321F8 on the +8 subobject and the finaliser; retail re-tests this after every store (inlined base destructors), ours collapses the always-true tests (audit: those redundant li/addi) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239D04` | 52 | 79.2 | copies the 8-byte Vec2 to a temporary and forwards it; retail copies it as two word loads then two word stores, ours interleaves the int and float copies (audit: that lwz 0x4) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239D38` | 1100 | 85.0 | array walk with the type-selected 3/4-component vector lengths, [min,max] gate, fractional-position normalisation through floor/ceil and the +0x28 vtable callback; same calls, offsets and constants, mwcc contracts the squares into fmadds and allocates registers differently (audit: literal-pool offsets only) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_23A184` | 20 | 60.0 | int+float pair copy; same 5 instructions but retail hoists both loads before both stores, mwcc here interleaves them (audit: the lfs/stfs pair) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_23A198` | 20 | 60.0 | identical body to fn_1_23A184 (second copy of the pair-copy helper); same scheduling difference (audit: the lfs/stfs pair) |
+| `rel/auto/tu_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 87.9 | 4-byte array insert: overflow abort, capacity doubling capped at 0x3FFFFFFF from fn_1_236CD0, prefix/n/new/suffix copy and fn_1_236D24 of the old block, or the in-place tail shift with the value re-pointed inside the range; audit clean, register allocation and the branch layout differ |
+| `rel/auto/tu_23a480.cpp` | `fn_1_23A480` | 116 | 54.1 | clears the 0x2C-byte element array by running the three vtable teardown stores backwards and resetting the size; retail's counted bdnz loop (and its repeated null tests per store) is not reproduced by our simpler pointer loop (audit: the element store) |

@@ -3459,6 +3459,13 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_106ec.cpp"),
     Equivalent("rel/rel_8020c.cpp"),
 ]
+# Havok serialisation units (card 209), sources under src/rel/auto.
+_rel_lib["objects"] += [
+    Equivalent("auto/tu_239b44.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_239bf8.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_23a1c8.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_23a480.cpp", src_dir="src/rel"),
+]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
     for name in _twin_names if not name.startswith("main/")
