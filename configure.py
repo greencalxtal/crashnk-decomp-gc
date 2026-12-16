@@ -479,6 +479,7 @@ config.libs = [
             Object(Matching, "runtime/MSL_C/misc_io.c"),
             Object(Matching, "runtime/MSL_C/printf_write.c"),
             Object(Matching, "runtime/MSL_C/printf_round.c"),
+            Equivalent("runtime/MSL_C/printf_fmt.c"),
             Object(Matching, "runtime/MSL_C/signal.c"),
             Object(Matching, "runtime/MSL_C/string_strstr.c"),
             Object(Matching, "runtime/MSL_C/Math/e_atan2.c"),
