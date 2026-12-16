@@ -7529,6 +7529,9 @@ main/twins/t_800b8bc0.cpp:
 main/twins/t_800b8d80.cpp:
 	.text       start:0x800B8D80 end:0x800B8DA0
 
+ig/igA_800B8DA0.cpp:
+	.text       start:0x800B8DA0 end:0x800B90AC
+
 main/twins/t_800b90ac.cpp:
 	.text       start:0x800B90AC end:0x800B90B4
 
