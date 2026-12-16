@@ -1976,3 +1976,16 @@ byte (100%) and are not listed.
 | `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 77.2 | selector lookups, matrix refresh, box extent, fn_8010D054 + fn_8010D2B8; same calls and accesses (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 63.6 | dispatch on visibility 1/3/5 with the +0x1C reference swap; same calls (audit: only an aligned li constant differs from branch layout) |
 | `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 0 | box from child (getMeta match) or float_max reset + fn_800B106C, then DE98/E02C or direct dispatch; same calls (audit: only an aligned li constant differs from branch layout) |
+| `auto/tu_0846cc.cpp` | `fn_1_846CC` | 308 | 95.6 | same fn_1_84000 calls, row stride 0xF and switch arms; register allocation/scheduling differ |
+| `auto/tu_0846cc.cpp` | `fn_1_84800` | 600 | 93.1 | same nested-switch counting and fn_1_84000 calls; register allocation/scheduling differ |
+| `auto/tu_0846cc.cpp` | `fn_1_84A58` | 52 | 95.4 | same fn_1_84000(self+8, index*2) zero test; return-value conversion scheduling differs |
+| `auto/tu_0846cc.cpp` | `fn_1_84A8C` | 56 | 95.7 | same fn_1_84000(self+8, index*2+1) zero test; return-value conversion scheduling differs |
+| `auto/tu_0846cc.cpp` | `fn_1_84BD0` | 72 | 99.4 | same fn_1_840F4 calls on +8 then +4 and sum; register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84C98` | 108 | 99.6 | same slot-0x2C call on the +0 object with the +8 table, fn_80006E00 gate; register scheduling differs |
+| `auto/tu_084c80.cpp` | `fn_1_84D6C` | 52 | 65.8 | same byte select (index*0xF-1 plus both pointer values) and 0xFF-to-0 map; GC/2.7 folds the -1 into the lbz displacement instead of retail subi+lbzx |
+| `auto/tu_084c80.cpp` | `fn_1_84DA0` | 100 | 80.4 | same 0xF-scan for the smallest non-zero byte and return index+1; table word reloaded in the loop, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E04` | 148 | 78.9 | same fn_1_84800(progress, i+1, mapped byte) per cell; table word reloaded per iteration, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E98` | 72 | 97.8 | same first-non-0xFF scan over the 0xF row; row recomputation hoisted |
+| `auto/tu_084c80.cpp` | `fn_1_84EE0` | 576 | 86.7 | same CSV load (fn_1_6EE4/fn_1_179780/fn_1_179B38), 0xFF fill, 0x2C-stride name search and slot-0x20 allocation; register allocation/scheduling differ |
+| `auto/tu_085150.cpp` | `fn_1_85150` | 84 | 99.5 | same slot-0x1C call with 0x28 and fn_1_858A4(result, self) fallback; register allocation differs |
+| `auto/tu_085204.cpp` | `fn_1_8526C` | 896 | 67.9 | same CSV load, four mode-string compares at F020+0x2C..0x48, per-record stores and float columns; GC/2.7 keeps a record pointer instead of retail's separate byte offsets, register allocation/scheduling differ |
