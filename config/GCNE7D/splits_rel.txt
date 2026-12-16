@@ -2622,7 +2622,7 @@ auto/tu_04e4cc.cpp:
 rel/rel_4ed10.cpp:
 	.text       start:0x0004ED10 end:0x0004ED20
 
-auto/tu_04ed20.cpp:
+rel/rel_4ed20.cpp:
 	.text       start:0x0004ED20 end:0x0004EDD8
 
 rel/rel_4edd8.cpp:
