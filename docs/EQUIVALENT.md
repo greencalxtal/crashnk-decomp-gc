@@ -1810,6 +1810,15 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_800E327C.cpp` | `fn_800E3D0C` | 180 | 84.2 | copy top matrix: same stack selection and `fn_800A6E3C` copy; switch dispatch/register allocation differ |
 | `ig/igA_800E327C.cpp` | `fn_800E3EF4` | 284 | 76.6 | same virtual calls (slots 0x30C x3 with 0/1/2, 0x2D4 with 640x480 and 0.0f/1.0f, 0x2E0, 0x36C, 0x350) and `fn_800E43A8`, dirty set to -1; vtable-load register and float-argument schedule differ (69 vs 71 instructions) |
 | `ig/igA_800E327C.cpp` | `fn_800E4010` | 120 | 93.2 | same `fn_800DF858`, virtual slot 0x36C call, 16 `fn_800E9928` calls and `fn_800B33CC`; schedule around the virtual call differs |
+| `ig/igA_800E1F50.cpp` | `fn_800E1F50` | 96 | 57.0 | entry direction copy: same +48 vec3 through the +0x4E8 list (168-byte stride), negated when the +96 type word is zero; index arithmetic and load schedule differ |
+| `ig/igA_800E1F50.cpp` | `fn_800E1FBC` | 44 | 62.1 | entry attenuation vec3 copy from +84; same loads and stores, schedule differs |
+| `ig/igA_800E1F50.cpp` | `fn_800E2000` | 52 | 44.5 | light v5 setter plus dirty 0x100: same four stores and light-pointer reloads; retail keeps two source loads ahead of the stores, GC/2.7 one |
+| `ig/igA_800E1F50.cpp` | `fn_800E2034` | 40 | 37.9 | light v5 getter: same four loads/stores through a hoisted light pointer; register allocation and schedule differ |
+| `ig/igA_800E1F50.cpp` | `fn_800E205C` | 3632 | 70.2 | GX light setup (dirty 0x100): same slot allocation through `fn_800E5598`, per-type (0/1/2) diffuse/specular `GXInitLight*` calls traced in the asm, colour clamps and TEV stage setup; switch dispatch trees and register allocation differ (837 vs 908 instructions; audit 8: aligned cmpwi constants from dispatch order, the +0x234 light-object base fold) |
+| `ig/igA_800E1F50.cpp` | `fn_800E2EE4`, `fn_800E2F4C`, `fn_800E2FB4`, `fn_800E301C` | 64 each | 73.6 | light vec4 setters plus dirty 0x200: same stores and light-pointer reloads; source-load schedule differs as in `fn_800E2000` |
+| `ig/igA_800E1F50.cpp` | `fn_800E2F24`, `fn_800E2F8C`, `fn_800E2FF4`, `fn_800E305C` | 40 each | 98.8 | light vec4 getters: same loads through a hoisted light pointer and stores; retail loads the four floats in reverse into f3..f0, one word of schedule |
+| `ig/igA_800E1F50.cpp` | `fn_800E30A8` | 216 | 67.4 | light-state bulk setter: same four vec4 stores (args r5/r4/r7/r6 to +4/+20/+36/+52) plus the f1 float at +68 and dirty 0x200; load/store schedule differs |
+| `ig/igA_800E1F50.cpp` | `fn_800E31D4` | 168 | 83.1 | stack grow dispatch: same +0x450/+0x454/+0x458 selection and `fn_800281F0(stack, count, 64)` when count reaches the +8 count; mwcc folds the index<10 test into an unsigned compare (audit: cmpwi 0xa vs 0x0), as in the `igA_800E327C` rows |
 
 ## Port-only replacements
 
