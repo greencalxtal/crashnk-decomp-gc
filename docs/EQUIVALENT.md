@@ -2024,3 +2024,9 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |
+
+### Hot race-HUD voice-cue unit (2026-12-15, card 58)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_5d6c8.cpp` | `fn_1_5D6C8` | 8688 | 40.1 | per-frame HUD voice-cue driver: delta/clamped-speed widgets at +0xC38/+0xC4C, the +0x968..+0xCE0 enable widgets, mode-id cues fn_1_1035B0 and one-shots fn_1_1031B8/fn_1_103380/fn_1_1032D0/fn_1_103308 on lbl_1_data_B318 names, group-4 lap cues timed by the +0x10/+0xC counter, and the tail overtake scan over the lbl_1_bss_14254 list (fn_1_E340/fn_1_1F9D8 begin/end, lap diff vs 0.02/0.01, angle vs 2.1); the character->voice and character->group switches are factored into outlined helpers where retail inlines a jump table at every site, enable conditions are single combined expressions, and the unsigned int->float 2^52 magic folds differently (audit 42, aligned li/addi/lbz pairing artifacts only; no call, symbol, vtable or displacement differences) |
