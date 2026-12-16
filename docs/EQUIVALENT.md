@@ -2082,3 +2082,8 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `ig/igA_800B8DA0.cpp` | `fn_800B8DA0` | 668 | 79.4 | vertex-buffer allocation: same calls (fn_8018EB64, the flags & 0x2F0 rejection with the lbl_8023A29D/E byte pair, pool vtable slot +0xB8 allocation, DCFlushRange(buf, aligned), fn_800282F4 grow by 0x1C, fn_80192ACC commit), field offsets (+0x448 index, +0x444/+0xC table, +0x554 format flags, +0x42C/+0x34 kind, +0x6AC mode, +0x550 byte) and the 0x1C entry stores; mwcc colours self/table/channels and schedules the flag walk differently (audit clean). fn_800B903C in the same unit matches at 100%, so it has no row |
+### Shader-processor unit igMeta_80126C10 (2026-12-16, card 75)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_80126C10.cpp` | `fn_80126C2C` | 660 | 91.7 | push/check/pop walk over the arg2 +0x24 lists with the +0x2C bitset test, fn_800282F4 grow, fn_800F7BCC per push/pop, fn_801362B8/fn_80136080 ==2 checks and the +0x1C entry callback on a matching last value; same instructions and calls throughout, register allocation differs (retail spills the pushed ref to the stack, _savegpr_16 vs _savegpr_15, and computes the last-index offset as (count-1)<<2; audit clean). fn_80126C10 (28 B) matches at 100 % |
