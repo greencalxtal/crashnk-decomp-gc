@@ -97,7 +97,7 @@ void fn_800B90B4(Self*, s32, u32, s32);
 u32* fn_800B9204(Self*);
 void fn_8018DAE0(s32, s32);
 void fn_8018DFA8();
-void fn_8018E7D8();
+void GXInvalidateVtxCache();
 void fn_8019040C(s32, void*);
 void fn_80190500(s32, void*);
 void fn_80190638(s32, s32, s32, s32, s32, s32, s32);
@@ -271,7 +271,7 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
                 }
             }
             DCFlushRange(buf, stride * (s32)ref->vertCount * 0xC);
-            fn_8018E7D8();
+            GXInvalidateVtxCache();
         } else {
             fn_8018DAE0(9, 1);
             mask |= 0x10;
