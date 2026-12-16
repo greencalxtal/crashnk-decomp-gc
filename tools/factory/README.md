@@ -37,6 +37,15 @@ This retry applies only to opencode workers. When the retries are used up the mo
 budget (`usage.claude_allowed`) or its model is cooled, Claude tiers are skipped and the unit keeps going on
 the free ladder without an attempt limit. A range with no tier left is parked (`fac park`).
 
+**Claude fallback when the free models are out.** If every free model is cooled down (usage limit, repeated
+errors) or missing (`Model not found` cools the model for 12 h at once, no retries), the free tier is skipped
+(`fallback` in `factory.json`). Simple units run on `claude-haiku-5-5` at the CLI default effort (the `haiku`
+tier is `fallback_only`, appended last so old tier indices stay valid; no `--effort` flag is passed); complex
+units (batch >= 4 KB, a function >= 1.2 KB, or an earlier real attempt) run on `claude-sonnet-5-5` at medium effort,
+then Opus if hot, as usual. A fix after a failed gate escalates Haiku -> Sonnet. Idle free slots are lent to
+these Claude jobs (at most `max_claude_jobs` running), still gated by `usage.claude_allowed`. While neither free
+nor Claude is available a unit waits instead of being parked.
+
 ## Orca
 
 | What | Where in the Orca GUI |

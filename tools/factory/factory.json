@@ -52,8 +52,26 @@
       "effort": "high",
       "attempts": 1,
       "only_if_hot": true
+    },
+    {
+      "name": "haiku",
+      "provider": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": null,
+      "attempts": 1,
+      "fallback_only": true
     }
   ],
+  "fallback": {
+    "_doc": "When every free model is cooled down (usage limit, repeated errors, model not found), simple units run on Haiku (CLI default effort) and complex ones on Sonnet (medium). Haiku is a fallback_only tier: never a normal escalation step, and appended last so tier indices of old jobs stay valid. Idle free slots are lent to Claude jobs, up to max_claude_jobs running at once. A unit is complex (Sonnet) when the batch is >= min_bytes, a function is >= min_function_bytes, or it already had min_failed_attempts real attempts.",
+    "enabled": true,
+    "max_claude_jobs": 3,
+    "sonnet_if": {
+      "min_bytes": 4096,
+      "min_function_bytes": 1200,
+      "min_failed_attempts": 1
+    }
+  },
   "provider_fallback": {
     "opencode/muse-ember-1.1-free": [
       "opencode/subq-savant-1.4-free",

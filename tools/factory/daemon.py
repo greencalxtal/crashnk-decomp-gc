@@ -15,7 +15,8 @@ from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now
 
 LEASING = ("running", "done", "conflict", "rejected", "parked")
 REAL_ATTEMPT = ("integrated", "empty", "killed", "failed", "rejected", "conflict", "superseded", "parked")
-COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60}
+COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60, "model_missing": 12 * 3600}
+WAIT = -1   # choose_tier: nothing usable right now, but the unit is not exhausted (do not park it)
 PROVIDER_FAIL = ("provider_limit", "provider_error")
 
 
@@ -51,14 +52,16 @@ def _record_cooldown(con, j, status):
     """Retry the same model first; cool it down (and fall back) only once retries are used up."""
     if status not in COOLDOWN:
         return
-    if j["provider"] == "opencode":
+    if status == "model_missing":
+        msg = f"{j['model']} no está disponible (modelo no encontrado); lo aparto {COOLDOWN[status] // 3600} h."
+    elif j["provider"] == "opencode":
         r = cfg().get("provider_retry", {})
         max_r = r.get("max_retries", 3)
         fails = len(model_streak(unit_streak(con, j["module"], j["start"], j["end"])))
         if fails <= max_r:
             log(f"j{j['id']} {status} on {j['model']}: retry {fails}/{max_r} after backoff")
             return
-        msg = f"{j['model']} ha fallado {fails} veces seguidas ({status}); paso al siguiente modelo gratuito."
+        msg = f"{j['model']} ha fallado {fails} veces seguidas ({status}); paso al siguiente modelo."
     else:
         msg = f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo."
     cool = kv_get(con, "cooldown", {})
@@ -154,6 +157,13 @@ def tiers():
     return cfg()["tiers"]
 
 
+def next_tier(ts, cur):
+    """One tier up.  A fallback-only tier (Haiku) escalates to the first regular Claude tier and is never a target."""
+    if ts[cur].get("fallback_only"):
+        return next((i for i, t in enumerate(ts) if t["provider"] == "claude" and not t.get("fallback_only")), cur)
+    return next((i for i in range(cur + 1, len(ts)) if not ts[i].get("fallback_only")), cur)
+
+
 def model_for(con, tier):
     cool = kv_get(con, "cooldown", {})
     cands = [tier["model"]] + cfg().get("provider_fallback", {}).get(tier["model"], [])
@@ -172,7 +182,7 @@ def follow_ups(con):
         if j["status"] == "conflict":
             nxt = cur_tier
         else:
-            nxt = min(cur_tier + 1, len(ts) - 1)
+            nxt = next_tier(ts, cur_tier)
             if ts[nxt]["provider"] == "claude" and not claude_ok:
                 nxt = cur_tier
         kind = "fix" if j["status"] == "rejected" else "conflict"
@@ -207,6 +217,13 @@ def free_slots(con):
     s = cfg()["slots"]
     out = {"opencode": [f"free{i}" for i in range(1, s["free"] + 1) if f"free{i}" not in busy],
            "claude": [f"claude{i}" for i in range(1, s["claude"] + 1) if f"claude{i}" not in busy]}
+    fb = cfg().get("fallback", {})
+    if fb.get("enabled") and free_down(con):
+        # The free models are out: lend idle free slots to Claude jobs, up to max_claude_jobs in total.
+        running = sum(1 for j in jobs(con, "status='running'") if j["provider"] == "claude")
+        extra = max(0, fb.get("max_claude_jobs", 3) - running - len(out["claude"]))
+        for _ in range(min(extra, len(out["opencode"]))):
+            out["claude"].append(out["opencode"].pop())
     return out
 
 
@@ -225,9 +242,34 @@ def free_tier():
     return next(((i, t) for i, t in enumerate(tiers()) if t["provider"] == "opencode"), (None, None))
 
 
+def free_down(con):
+    """True when every model of the free tier (with its fallbacks) is cooled down."""
+    _, t = free_tier()
+    return t is not None and model_for(con, t) is None
+
+
+def is_complex(b, hist):
+    """Sonnet instead of Haiku: big batch, a big function, or an earlier attempt that did not land."""
+    c = cfg().get("fallback", {}).get("sonnet_if", {})
+    big = max((f["size"] for f in b.funcs), default=0)
+    return (b.bytes >= c.get("min_bytes", 4096) or big >= c.get("min_function_bytes", 1200)
+            or len(hist) >= c.get("min_failed_attempts", 1))
+
+
 def choose_tier(con, b, hist, claude_ok):
     ts = tiers()
-    for i, t in enumerate(ts):
+    fb = cfg().get("fallback", {}).get("enabled", False)
+    down = fb and free_down(con)
+    simple = not is_complex(b, hist)
+    order = list(range(len(ts)))
+    if down and simple:                   # Haiku goes before the regular Claude tiers
+        order.sort(key=lambda i: not ts[i].get("fallback_only"))
+    for i in order:
+        t = ts[i]
+        if t.get("fallback_only") and not (down and simple):
+            continue                      # Haiku only stands in for the free tier, on simple units
+        if t["provider"] == "opencode" and model_for(con, t) is None:
+            continue                      # every free model is cooled down or missing
         if t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok):
             continue
         used = sum(1 for h in hist if h["tier"] == i)
@@ -236,8 +278,14 @@ def choose_tier(con, b, hist, claude_ok):
         if t.get("only_if_hot") and b.cls != "hot":
             continue
         return i, t
+    if down:
+        # Claude is out too, or the Claude tiers are used up.  Park only when the free tier is spent as well.
+        i, t = free_tier()
+        if sum(1 for h in hist if h["tier"] == i) < t.get("attempts", 1) or not claude_ok:
+            return WAIT, None
+        return None, None
     # Claude is out of budget or cooled down: keep the unit moving on the free models
-    if any(t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok) for t in ts):
+    if any(t["provider"] == "claude" and not t.get("fallback_only") and not claude_tier_usable(con, t, claude_ok) for t in ts):
         return free_tier()
     return None, None
 
@@ -287,12 +335,14 @@ def dispatch(con, dry=False):
             continue
         hist = history(con, b.module, b.start, b.end)
         i, t = choose_tier(con, b, hist, claude_ok)
+        if i == WAIT:
+            continue
         if t is None:
             parked.add(b.key())
             kv_set(con, "parked", sorted(parked))
             continue
         pinned = None
-        streak = model_streak(unit_streak(con, b.module, b.start, b.end))
+        streak = model_streak(unit_streak(con, b.module, b.start, b.end)) if t["provider"] == "opencode" else []
         if streak:
             r = cfg().get("provider_retry", {})
             backoff = r.get("backoff_minutes", [2])
