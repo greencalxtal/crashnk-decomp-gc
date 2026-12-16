@@ -2024,3 +2024,14 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |
+| `ig/igA_80132688.cpp` | `fn_80132688` | 168 | 90 | same calls and accesses (audit clean): quaternion key copy / fn_800AB260 / fn_800AB678 by +0x4A; only register colouring differs |
+| `ig/igA_80132688.cpp` | `fn_80132730` | 460 | 90 | same calls and accesses (audit clean): cursor search of the s64 time vector, 18-bit-shifted float fraction; carry-chain 64-bit compares scheduled differently |
+| `ig/igA_80132688.cpp` | `fn_801328FC` | 184 | 90 | same calls and accesses (audit clean): uniform-track index = t/step, fmod fraction; register colouring differs |
+| `ig/igA_80132688.cpp` | `fn_801329B4` | 1180 | 60 | same calls and vtable slots; retail inlines the locate step, ours is the same logic via the LOCATE macro with a different block layout (audit: only li/ok-flag noise) |
+| `ig/igA_80132688.cpp` | `fn_80132E50` | 112 | 90 | same calls and accesses (audit clean): start time + first key via vtable +0xD4 |
+| `ig/igA_80132688.cpp` | `fn_80132EC0` | 128 | 90 | same calls and accesses (audit clean): start time + vtable +0x70 length + duration |
+| `ig/igA_80132688.cpp` | `fn_80132F40` | 52 | 95 | same calls and accesses (audit clean): forward to vtable +0x64 with &cursor |
+| `ig/igA_80132688.cpp` | `fn_80132F74` | 1312 | 60 | same calls and vtable slots (+0x9C vec3 snap, fn_801322E4 + fn_80132688 blend); LOCATE macro block layout differs from retail's inlined copy |
+| `ig/igA_80132688.cpp` | `fn_80133494` | 52 | 95 | same calls and accesses (audit clean): forward to vtable +0x5C with &cursor |
+| `ig/igA_80132688.cpp` | `fn_801334C8` | 1324 | 60 | same calls and vtable slots (+0xA8 vec4 snap, fn_80132688 blend); LOCATE macro block layout differs |
+| `ig/igA_80132688.cpp` | `fn_801339F4` | 128 | 90 | same calls and accesses (audit clean): pose vec3 == lbl_80239B10 and +0x3C/+0x40/+0x44 zero |
