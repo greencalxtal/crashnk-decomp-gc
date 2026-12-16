@@ -2091,3 +2091,9 @@ byte (100%) and are not listed.
 | `rel/rel_4ed20.cpp` | `fn_1_4ED20` | 168 | 84.0 | minimum squared distance from a point to the four 0x14-stride array entries at +0x20 (following element+0 then +8, vector at +0xC); same 42 instructions including the by-value Vec3 copy/frsp sequence, but GC/2.7 rotates the FP register allocation for pos/differences, folds the slot load to `lwz 0x20` instead of `lwzx`, and schedules the prologue `li`/`stwu` differently (audit: the aligned li) |
 | `ig/igA_80100904.cpp` | `fn_80100904` | 68 | 99.4 | same 17 instructions and length: retail materialises the last-element byte offset in r0 (`subi r0,r3,8; add r3,r4,r0`), GC/2.7 folds it into the scaled-index register (`addi r3,r3,-8; add r3,r4,r3`); the count is re-read in the array branch like retail (audit clean) |
 | `ig/igMeta_8012DC28.cpp` | `fn_8012DC28` | 72 | 99.4 | set one bit in the bitmap at owner+0x20 (limit +8, bits +0x10), guarded by limit==0 / word index <0 / >= limit; same 18 instructions, schedule and size as retail, only the mask/load destinations swap registers (GC/2.7: slw r0,r3,r0 + lwzx r3; retail: slw r3,r3,r0 + lwzx r0); declaration/operand order, named bit/word-index variables, struct-field access and -O4,p/-O3/-O4,s tried, all canonicalise to the same allocation (audit clean) |
+
+### Handle flag getter and counter check (2026-12-16, card 118)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_6c468.cpp` | `fn_1_6C478` | 60 | 97.0 | returns whether the object's two 64-bit counters at +0xD8/+0xE0 sum to the handle's saved word at +0x44 (bool return; the low-word `addc` consumes entry carry exactly as retail); same instructions, MWCC rotates saved/counter-high registers r4/r5/r6 (audit clean) |
