@@ -3145,7 +3145,7 @@ rel/twins/t_06c40c.cpp:
 rel/rel_6c43c.cpp:
 	.text       start:0x0006C43C end:0x0006C468
 
-auto/tu_06c468.cpp:
+rel/rel_6c468.cpp:
 	.text       start:0x0006C468 end:0x0006C4B4
 
 rel/rel_6c4b4.cpp:
