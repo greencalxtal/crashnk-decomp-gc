@@ -343,9 +343,12 @@ u8 __MIXAIVolumeTable[50] = {
 
 MIXChannel __MIXChannel[64];
 
-int __MIXDvdStreamAttenCurrent;
-int __MIXDvdStreamAttenUser;
+// mwcc lays .sbss out in reverse declaration order; this order puts
+// __MIXDvdStreamAttenCurrent at 0x802975C8, __MIXDvdStreamAttenUser at
+// 0x802975CC and __MIXSoundMode at 0x802975D0, as in the retail image.
 u32 __MIXSoundMode;
+int __MIXDvdStreamAttenUser;
+int __MIXDvdStreamAttenCurrent;
 
 // The retail SDK object does not keep out-of-line copies of the fully inlined
 // helpers; `inline` reproduces that with mwcc GC/1.2.5n.

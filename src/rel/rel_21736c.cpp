@@ -28,7 +28,7 @@ void MIXSetSPan(void* channel, s32 span);
 void AXFreeVoice(void* voice);
 void* AXAcquireVoice(u32 priority, void (*callback)(), void* context);
 void AXSetVoiceSrcRatio(void* voice, f32 ratio);
-void fn_8016B458(void* voice, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
+void MIXInitChannel(void* voice, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 void fn_1_216FD8();
 void fn_1_217AA0(void* self, void* info, s32* out0, s32* out1, s32* out2,
                 f32* out3);
@@ -194,7 +194,7 @@ extern "C" s32 fn_1_21736C(Sound* self) {
             ratio = scale;
         }
         enabled = OSDisableInterrupts() != 0;
-        fn_8016B458(self->f4C, 0, in, -0x3C0, -0x3C0, pan, span, 0);
+        MIXInitChannel(self->f4C, 0, in, -0x3C0, -0x3C0, pan, span, 0);
         Voice* voice = self->f4C;
         voice->f1C |= 0x160000 | 0x102D;
         self->f4C->f140 = 1;
