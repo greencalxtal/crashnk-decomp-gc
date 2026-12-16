@@ -139,6 +139,22 @@ def parse_decomp_states(configure_py):
             put(m.group(1), "equivalent")
         for m in _MF_RE.finditer(line):
             put(m.group(1), "matching-for")
+    # Twin units are added in configure.py by a comprehension over the
+    # generated sources (Object(Matching, name, ...) for name in
+    # _twin_names), so the literal regexes above never see them and they
+    # would all read as not-decompiled. Every unit in the twins manifest
+    # is a Matching object there, so count them as matched: bare stems
+    # are REL units, main/... stems are DOL units (see canonical_stem in
+    # tools/find_twins.py).
+    twins = Path(configure_py).resolve().parent / "config" / "GCNE7D" / "twins.txt"
+    if twins.is_file():
+        for line in twins.read_text(errors="replace").splitlines():
+            if not line.strip() or line.startswith(("#", "\t")):
+                continue
+            stem = line.strip()
+            if "/" not in stem:
+                stem = f"rel/twins/{stem}"
+            put(f"{stem}.cpp", "matched")
     return states
 
 
