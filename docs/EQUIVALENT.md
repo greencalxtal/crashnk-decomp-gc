@@ -1964,3 +1964,10 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+| `ig/igA_800B8DA0.cpp` | `fn_800B8DA0` | 668 | 79.45 | vertex-buffer allocation: same +0x554 flag-bit strides/counts, manager vtable+0xB8 alloc, DCFlushRange, entry record and fn_80192ACC tail; register allocation and scheduling differ (audit clean) |
+
+### Vertex buffer allocation igA_800B8DA0 (2026-12-16, card 69)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800B8DA0.cpp` | `fn_800B8DA0` | 668 | 79.4 | vertex-buffer allocation: same calls (fn_8018EB64, the flags & 0x2F0 rejection with the lbl_8023A29D/E byte pair, pool vtable slot +0xB8 allocation, DCFlushRange(buf, aligned), fn_800282F4 grow by 0x1C, fn_80192ACC commit), field offsets (+0x448 index, +0x444/+0xC table, +0x554 format flags, +0x42C/+0x34 kind, +0x6AC mode, +0x550 byte) and the 0x1C entry stores; mwcc colours self/table/channels and schedules the flag walk differently (audit clean). fn_800B903C in the same unit matches at 100%, so it has no row |
