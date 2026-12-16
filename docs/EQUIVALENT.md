@@ -2024,3 +2024,9 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |
+
+### Scene object pair fn_1_184068 / fn_1_18419C (2026-12-16, card 331)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_184068.cpp` | `fn_1_18419C` | 376 | n/a | 64-bit accumulator over the +0x48 groups (0xF8 virtual called twice on the update path, `acc < f()` then `acc = f()`): same 171 words as retail; retail keeps acc in r28:r29 and the index in r31 while GC/2.7 colours them r29:r30 and r28, and the null-element join and the `fn_8005A5AC` branch sense differ (instruction-level diff ratio 67 %, not an objdiff score) |
