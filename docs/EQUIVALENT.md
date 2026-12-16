@@ -2018,3 +2018,9 @@ byte (100%) and are not listed.
 | `cri/cri_801bb2c0.cpp` | `fn_801BC448` | 1420 | 5.2 | plane copies: group 1 four rows of two 8-byte chunks (stride stepC*16, halves stepC*8 apart, step = halfC/8 signed-div idiom), group 2 sixteen 16-byte rows (stride stepE*8); retail uses lfd/stfd chunks with dcbz on the aligned path, plain byte copies here (audit 4, float load/store displacements only) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BC9D4` | 136 | 0.0 | countdown loop (entry decrement first, so count 1 runs zero passes): hook at self+0x290(counter - self+0x308, stack out, self+0x234, self+0x244, forwarded r7) then fn_801BC448; same calls/displacements, one aligned addi pairing differs (audit 4) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BCA5C` | 1016 | 6.4 | six planes from table+4 {dst,stride}: dst s16[k] = srcA8[k] + srcB8[k] + bias(lbl_801EBC28) (+ srcC16[k] when the per-plane left-shifted flags sign bit is set), s16-saturating, sources advance 8/half-plane (srcC 0x80/plane always); retail's paired-single qr4/qr5 loads, adds and aligned/misaligned unrolled variants vs the byte loops (audit 63) |
+
+### Boot state step fn_1_12A0 (2026-12-15, card 54)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |

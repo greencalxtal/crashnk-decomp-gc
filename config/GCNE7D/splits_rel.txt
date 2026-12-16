@@ -33,7 +33,7 @@ rel/rel_105c.cpp:
 rel/rel_1254.cpp:
 	.text       start:0x00001254 end:0x000012A0
 
-auto/tu_0012a0.cpp:
+rel/rel_12a0.cpp:
 	.text       start:0x000012A0 end:0x00002384
 
 rel/rel_2384.cpp:
