@@ -126,5 +126,23 @@
         "if": {}
       }
     ]
+  },
+  "boost": {
+    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; 2026-12-22 14:00 CET = the weekly Claude reset). Keys here override the same keys above while active. Requested 2026-12-16: the user is away from 2026-12-18 to 2026-12-21.",
+    "until": 1797944400,
+    "slots": {
+      "free": 6,
+      "claude": 6
+    },
+    "budget": {
+      "claude_weekly_cap_pct": 90,
+      "claude_five_hour_cap_pct": 95,
+      "paced": false,
+      "probe_every_minutes": 15
+    },
+    "integrate": {
+      "every_minutes": 20,
+      "max_jobs_per_batch": 10
+    }
   }
 }

@@ -55,6 +55,11 @@ used up. A failed gate escalates one step the same way (back to Claude when it h
 SubQ spent or cooled the unit waits, it is not parked; a model that is missing (`Model not found`) cools for 12 h and
 the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rate limits and 5xx. There are 4 Claude slots (`fac-claude1..4`) and 4 free ones; the weekly cap (`budget.claude_weekly_cap_pct`) is what limits throughput.
 
+**Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep) until its `until` epoch, then
+the file's normal values apply again with no action. Current boost (until 2026-12-22 14:00 CET, the weekly Claude
+reset): 6 Claude + 6 free slots, weekly cap 90 % without pacing, 5 h cap 95 %, usage probe every 15 min,
+integration every 20 min with up to 10 jobs per batch. Remove the key to end it early.
+
 ## Orca
 
 | What | Where in the Orca GUI |
