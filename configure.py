@@ -1917,6 +1917,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         "cflags": cflags_sdk,
         "objects": [
             Object(Matching, "sdk/si/SIBios.c"),
+            Object(Matching, "sdk/si/SISamplingRate.c"),
             Object(Matching, "sdk/ax/AXAux.c"),
             Object(Matching, "sdk/ax/AXCL.c"),
             Object(Matching, "sdk/ax/AXSPB.c"),
