@@ -1964,3 +1964,8 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+### Shader-processor unit igMeta_80126C10 (2026-12-16, card 75)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_80126C10.cpp` | `fn_80126C2C` | 660 | 91.7 | push/check/pop walk over the arg2 +0x24 lists with the +0x2C bitset test, fn_800282F4 grow, fn_800F7BCC per push/pop, fn_801362B8/fn_80136080 ==2 checks and the +0x1C entry callback on a matching last value; same instructions and calls throughout, register allocation differs (retail spills the pushed ref to the stack, _savegpr_16 vs _savegpr_15, and computes the last-index offset as (count-1)<<2; audit clean). fn_80126C10 (28 B) matches at 100 % |

@@ -10246,6 +10246,9 @@ main/twins/t_80126aac.cpp:
 main/twins/t_80126bd0.cpp:
 	.text       start:0x80126BD0 end:0x80126C10
 
+ig/igMeta_80126C10.cpp:
+	.text       start:0x80126C10 end:0x80126EC0
+
 main/twins/t_80126ec0.cpp:
 	.text       start:0x80126EC0 end:0x80126F28
 
