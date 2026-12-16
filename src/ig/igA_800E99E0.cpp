@@ -309,17 +309,21 @@ extern "C" void fn_800E9F98(Self* self, Attr* desc) {
     case 1:
         if (self->flags & 0x00400000) {
             Layout* meta = ((Layout* (*)(Self*))self->vt[0x58 / 4])(self);
+            u32 p;
             if (meta->flags & 0x00400000)
-                desc->ptr = (u32)self->data->stream + index * 36;
+                p = (u32)self->data->stream + index * 36;
             else
-                desc->ptr = (u32)self->data->stream + index * 12;
+                p = (u32)self->data->stream + index * 12;
+            desc->ptr = p;
             desc->size = 36;
         } else {
             Layout* meta = ((Layout* (*)(Self*))self->vt[0x58 / 4])(self);
+            u32 p;
             if (meta->flags & 0x00400000)
-                desc->ptr = (u32)self->data->stream + index * 36;
+                p = (u32)self->data->stream + index * 36;
             else
-                desc->ptr = (u32)self->data->stream + index * 12;
+                p = (u32)self->data->stream + index * 12;
+            desc->ptr = p;
             desc->size = 12;
         }
         break;
@@ -347,20 +351,24 @@ extern "C" void fn_800E9F98(Self* self, Attr* desc) {
     }
     case 6: {
         Layout* meta = ((Layout* (*)(Self*))self->vt[0x58 / 4])(self);
+        u32 p;
         if (meta->flags & 0x00400000)
-            desc->ptr = (u32)self->data->stream + index * 36;
+            p = (u32)self->data->stream + index * 36;
         else
-            desc->ptr = (u32)self->data->stream + index * 12;
+            p = (u32)self->data->stream + index * 12;
+        desc->ptr = p;
         desc->size = 12;
         break;
     }
     case 7:
         if (self->flags & 0x00400000) {
             Layout* meta = ((Layout* (*)(Self*))self->vt[0x58 / 4])(self);
+            u32 p;
             if (meta->flags & 0x00400000)
-                desc->ptr = (u32)self->data->stream + (index * 3 + 1) * 12;
+                p = (u32)self->data->stream + (index * 3 + 1) * 12;
             else
-                desc->ptr = 0;
+                p = 0;
+            desc->ptr = p;
             desc->size = 36;
         } else {
             desc->ptr = 0;
@@ -370,10 +378,12 @@ extern "C" void fn_800E9F98(Self* self, Attr* desc) {
     case 8:
         if (self->flags & 0x00800000) {
             Layout* meta = ((Layout* (*)(Self*))self->vt[0x58 / 4])(self);
+            u32 p;
             if (meta->flags & 0x00800000)
-                desc->ptr = (u32)self->data->stream + (index * 3 + 2) * 12;
+                p = (u32)self->data->stream + (index * 3 + 2) * 12;
             else
-                desc->ptr = 0;
+                p = 0;
+            desc->ptr = p;
             desc->size = 36;
         } else {
             desc->ptr = 0;
