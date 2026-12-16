@@ -8572,6 +8572,9 @@ main/twins/t_800e14c4.cpp:
 ig/igA_800E327C.cpp:
 	.text       start:0x800E327C end:0x800E4130
 
+ig/igA_800E4130.cpp:
+	.text       start:0x800E4130 end:0x800E46A0
+
 main/twins/t_800e47c4.cpp:
 	.text       start:0x800E47C4 end:0x800E47CC
 
