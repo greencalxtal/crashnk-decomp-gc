@@ -2024,3 +2024,13 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |
+
+### CRI MPS MPEG decoder block fn_801B34B8..fn_801B4E7C (2026-12-16, card 333)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801b34b8.cpp` | `fn_801B34B8`, `fn_801B39EC` | 312, 348 | 19.4, 7.4 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines `lha`/`lbzx`/`stb` |
+| `cri/cri_801b34b8.cpp` | `fn_801B35F0` | 572 | 64.7 | motion-compensation dispatch: same callback at +0x290, same table index maths and context stores; register colouring and scheduling differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B382C`, `fn_801B38B0`, `fn_801B3910`, `fn_801B3970` | 132, 96, 96, 124 | 74.3, 76.7, 76.7, 72.1 | same calls and arguments; frame setup and `addi` order differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B3B84`, `fn_801B3C80`, `fn_801B3CC0`, `fn_801B3C60` | 220, 64, 140, 32 | 29.7, 87.4, 75.4, 99.1 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
+| `cri/cri_801b34b8.cpp` | `fn_801B3D4C`, `fn_801B40F4`, `fn_801B48D0`, `fn_801B4708` | 936, 1556, 1452, 412 | 65.6, 66.1, 64.2, 61.0 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
