@@ -12221,6 +12221,10 @@ sdk/dvd/fstload.c:
 	.sdata      start:0x802973E0 end:0x802973F0
 	.sbss       start:0x80297690 end:0x802976A0
 
+sdk/pad/Padclamp.c:
+	.text       start:0x801739C8 end:0x80173C0C
+	.rodata     start:0x801E86C0 end:0x801E86D0
+
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
