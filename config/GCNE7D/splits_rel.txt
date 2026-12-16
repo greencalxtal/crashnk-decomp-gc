@@ -2869,11 +2869,11 @@ rel/equiv_061130.cpp:
 rel/equiv_0611cc.cpp:
 	.text       start:0x000611CC end:0x00061268
 
-auto/tu_061268.cpp:
+rel/rel_061268.cpp:
 	.text       start:0x00061268 end:0x00061418
 	.ctors      start:0x00000138 end:0x0000013C
 
-auto/tu_061418.cpp:
+rel/rel_061418.cpp:
 	.text       start:0x00061418 end:0x00061600
 
 rel/twins/t_061600.cpp:
@@ -2882,7 +2882,7 @@ rel/twins/t_061600.cpp:
 rel/twins/t_06165c.cpp:
 	.text       start:0x0006165C end:0x000616A4
 
-auto/tu_0616a4.cpp:
+rel/rel_0616a4.cpp:
 	.text       start:0x000616A4 end:0x00061AB4
 
 rel/equiv_061ab4.cpp:

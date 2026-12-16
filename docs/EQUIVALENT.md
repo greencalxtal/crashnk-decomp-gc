@@ -2024,3 +2024,12 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12a0.cpp` | `fn_1_12A0` | 4324 | 92.0 | boot state switch on mgr+0x60 (cases 0..15): same calls, arguments, vtable +0x1C/+0x2C slots and field offsets per case, next-state words queued from lbl_1_data_488; only register colouring (arg0/e78 swapped vs retail) and five hoisted `dat+off` name-address addis differ (audit 1081/1087 insns) |
+
+### Race object helpers 0x61268..0x61AB4 (2026-12-16, card 330)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_061268.cpp` | `fn_1_612E0` | 172 | 70 | switch on byte +0xC mapped to 0x1A/0x1B/0x14; same results, mwcc emits a different table/branch layout (audit 29/43 insns) |
+| `rel/rel_061268.cpp` | `fn_1_6138C` | 140 | 95 | static initializer of lbl_1_bss_13AE8; same stores and __register_global_object call, address-add order differs |
+| `rel/rel_061418.cpp` | `fn_1_61418` | 488 | 85 | object constructor; retail copies the three 2500.0f words through stack slots, ours stores floats directly (audit 111/122 insns) |
+| `rel/rel_0616a4.cpp` | `fn_1_61774` | 832 | 60 | per-frame integrator: same calls and float math; retail frame holds dead struct copies and the _savefpr psq prologue, register colouring differs |
