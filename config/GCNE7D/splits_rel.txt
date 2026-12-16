@@ -9066,7 +9066,13 @@ rel/rel_13f77c.cpp:
 	.text       start:0x0013F77C end:0x0013F804
 
 auto/tu_13f804.cpp:
-	.text       start:0x0013F804 end:0x001448E8
+	.text       start:0x0013F804 end:0x0014283C
+
+rel/rel_14283c.cpp:
+	.text       start:0x0014283C end:0x0014445C
+
+auto/tu_14445c.cpp:
+	.text       start:0x0014445C end:0x001448E8
 
 rel/twins/t_1448e8.cpp:
 	.text       start:0x001448E8 end:0x00144910

@@ -225,6 +225,19 @@ voidpf fn_1_1448E8(voidpf, uInt, uInt);
 void fn_1_144910(voidpf, voidpf);
 }
 
+// fn_1_143784 = zlib 1.1.3 inflateEnd
+extern "C" int fn_1_143784(z_streamp z)
+{
+  if (z == Z_NULL || z->state == Z_NULL || z->zfree == Z_NULL)
+    return Z_STREAM_ERROR;
+  if (z->state->blocks != Z_NULL)
+    fn_1_14283C(z->state->blocks, z);
+  ZFREE(z, z->state);
+  z->state = Z_NULL;
+  Tracev((stderr, "fn_1_1439E0: end\n"));
+  return Z_OK;
+}
+
 // fn_1_14283C = zlib 1.1.3 inflate_blocks_free
 extern "C" int fn_1_14283C(inflate_blocks_statef *s, z_streamp z)
 {
@@ -578,18 +591,6 @@ extern "C" int fn_1_143318(uInt bl, uInt bd, inflate_huft *tl, inflate_huft *td,
   return Z_OK;
 }
 
-// fn_1_143784 = zlib 1.1.3 inflateEnd
-extern "C" int fn_1_143784(z_streamp z)
-{
-  if (z == Z_NULL || z->state == Z_NULL || z->zfree == Z_NULL)
-    return Z_STREAM_ERROR;
-  if (z->state->blocks != Z_NULL)
-    fn_1_14283C(z->state->blocks, z);
-  ZFREE(z, z->state);
-  z->state = Z_NULL;
-  Tracev((stderr, "fn_1_1439E0: end\n"));
-  return Z_OK;
-}
 #pragma auto_inline on
 
 // fn_1_1439E0 = zlib 1.1.3 inflate

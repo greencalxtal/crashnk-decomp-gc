@@ -2006,3 +2006,12 @@ byte (100%) and are not listed.
 | `ig/igA_8012AE14.cpp` | `fn_8012B714` | 220 | 82.8 | same calls and accesses (audit clean): scene-table last element (lbl_80239590 used directly) pushed onto owner+0x24's vector, then the source +0x1C vector appended; retail reloads the holder base for the second call and uses the cntlzw/extrwi last-element test, arg registers are swapped |
 | `ig/igA_8012AE14.cpp` | `fn_8012B8F8` | 484 | 88.5 | same calls and accesses (audit clean): deferred-group end copies the first +0x1C element's +0x14/+0x18, routes the deferred entry by +0x71/+0x72 and releases it; register allocation and block layout differ (ours is 5 instructions shorter) |
 | `cri/cri_801bd824.cpp` | `fn_801BD824` | 17560 | 6.7 | MPEG-1 style block decoder (run/level VLC to dequantised floats): retail jumps through a 256-entry table (jumptable_8022D898) to 86 hand-unrolled one/two-coefficient handlers; ours expresses them as a generated `kFast[256]` parameter table (bits, zig-zag offsets, multiplier 2*level+1, sign, loop/exit) plus one loop, with the generic long-code decoder and escape code shared by the first symbol and handlers 0x00..0x07/0x20..0x27 (audit differences are the unrolled copies and retail's stfd zero-fill); bitstream words read bytewise |
+| `rel/rel_14283c.cpp` | `fn_1_14283C` | 248 | 100.0 | zlib 1.1.3 inflate_blocks_free with inflate_blocks_reset inlined; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_142934` | 116 | 100.0 | zlib 1.1.3 inflate_codes_new; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_1429A8` | 2364 | 100.0 | zlib 1.1.3 inflate_codes; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_1432E4` | 52 | 100.0 | zlib 1.1.3 inflate_codes_free; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_143318` | 1132 | 100.0 | zlib 1.1.3 inflate_fast; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_143784` | 128 | 100.0 | zlib 1.1.3 inflateEnd; byte-identical |
+| `rel/rel_14283c.cpp` | `fn_1_143804` | 476 | 49.1 | zlib 1.1.3 inflateInit_ (inflateInit2_ with w=15); same calls, the error-path inline of inflateEnd inflates the size (0x2AC vs 0x1DC) |
+| `rel/rel_14283c.cpp` | `fn_1_1439E0` | 1472 | 100.0 | zlib 1.1.3 inflate; one aligned instruction differs (99.99) |
+| `rel/rel_14283c.cpp` | `fn_1_143FA0` | 1212 | 95.0 | zlib 1.1.3 huft_build; register allocation differs |
