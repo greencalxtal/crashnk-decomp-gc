@@ -56,8 +56,21 @@
   ],
   "provider_fallback": {
     "opencode/muse-ember-1.1-free": [
-      "opencode/deepseek-v4.1-flash-free",
-      "opencode/subq-savant-1.4-free"
+      "opencode/subq-savant-1.4-free",
+      "opencode/deepseek-v4.1-flash-free"
+    ],
+    "opencode/subq-savant-1.4-free": [
+      "opencode/muse-ember-1.1-free",
+      "opencode/deepseek-v4.1-flash-free"
+    ]
+  },
+  "provider_retry": {
+    "_doc": "Opencode workers only. A unit that fails with a rate limit or server error is retried on the same model after backoff_minutes[k] (k = failures so far). After max_retries retries the model cools down and provider_fallback takes over.",
+    "max_retries": 3,
+    "backoff_minutes": [
+      2,
+      5,
+      10
     ]
   },
   "worker": {
