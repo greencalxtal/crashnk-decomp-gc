@@ -1964,3 +1964,20 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### Engine render-state unit (2026-12-16)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800E4B5C.cpp` | `fn_800E4B5C` | 48 | 25.0 | dst-alpha setter: same two field stores and `GXSetDstAlpha` call; mwcc truncates the enable into r0 before the stores, retail stores first and truncates into r3 |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4BC8` | 352 | 12.5 | meta-field binding constructor: same base-ctor call, three getMeta + find-by-name sequences and addRef/release copies; register allocation (self/arg/name base) and the name-base hoist differ |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4D28` | 516 | 90.7 | point-size/texture setup: same GX calls, point-size conversion, flag test and field stores; slots of the 0x188 object's long vtable go through a raw slot view, retail loads the vptr into r12 |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4F2C` | 288 | 91.7 | teardown twin of `fn_800E4D28`: same calls and stores; the same vtable-view vptr difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E50CC` | 36 | 77.8 | point-size setter: same stores and `stfsx`; retail stores the size before loading the scale constant, mwcc loads the constant first |
+| `ig/igA_800E4B5C.cpp` | `fn_800E50F0` | 220 | 89.1 | handle assignment plus two-way dispatch: same addRef/release and fallback call; the slot 0x54 virtual loads the vptr into a scratch register first |
+| `ig/igA_800E4B5C.cpp` | `fn_800E51CC` | 60 | 33.3 | mode/flag predicate with the same bit extracts after the MSB-numbered `extrwi` fix; branch polarity and the mode register differ |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5250` | 72 | 88.9 | vtable-slot forwarder: same `rlwinm.` flag test and virtual/fallback pair; the prologue schedules the handle load after the LR store |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5328` | 72 | 88.9 | vtable-slot forwarder: same shape as `fn_800E5250`, same prologue scheduling difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5370` | 72 | 88.9 | vtable-slot forwarder with a second forwarded argument (retail keeps it in r5); same prologue scheduling difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E540C` | 104 | 92.3 | vector getter: same branch on the handle flag, virtual call or default float pair; only the prologue schedule differs |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5474` | 92 | 78.3 | vector getter returning the default table: same branch and calls; mwcc keeps the handle in r6 where retail uses r7, plus the prologue schedule |
