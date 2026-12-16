@@ -1,4 +1,5 @@
 """The factory loop: reap, watchdog, follow-ups, integrate, dispatch, digest."""
+import itertools
 import json
 import re
 import subprocess
@@ -15,6 +16,7 @@ from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now
 LEASING = ("running", "done", "conflict", "rejected", "parked")
 REAL_ATTEMPT = ("integrated", "empty", "killed", "failed", "rejected", "conflict", "superseded", "parked")
 COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60}
+PROVIDER_FAIL = ("provider_limit", "provider_error")
 
 
 def jobs(con, where="1", args=()):
@@ -26,14 +28,44 @@ def leases(con):
 
 
 # ---------------------------------------------------------------- reaping
+def unit_streak(con, module, start, end):
+    """Consecutive opencode provider failures of a unit, newest first (any other outcome ends the run)."""
+    rows = con.execute('select id, status, provider, model, ended from jobs where module=? and start=? and "end"=?'
+                       ' and status != \'running\' order by id desc', (module, start, end)).fetchall()
+    out = []
+    for r in rows:
+        if r["status"] not in PROVIDER_FAIL or r["provider"] != "opencode":
+            break
+        out.append(dict(r))
+    return out
+
+
+def model_streak(streak):
+    """The failures on the newest model only (they reset when the unit moves to a fallback)."""
+    if not streak:
+        return []
+    return list(itertools.takewhile(lambda r: r["model"] == streak[0]["model"], streak))
+
+
 def _record_cooldown(con, j, status):
-    if status in COOLDOWN:
-        cool = kv_get(con, "cooldown", {})
-        cool[j["model"]] = now() + COOLDOWN[status]
-        kv_set(con, "cooldown", cool)
-        if status == "provider_limit":
-            notify.send(f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo.",
-                        key=f"limit-{j['model']}", every_hours=12)
+    """Retry the same model first; cool it down (and fall back) only once retries are used up."""
+    if status not in COOLDOWN:
+        return
+    if j["provider"] == "opencode":
+        r = cfg().get("provider_retry", {})
+        max_r = r.get("max_retries", 3)
+        fails = len(model_streak(unit_streak(con, j["module"], j["start"], j["end"])))
+        if fails <= max_r:
+            log(f"j{j['id']} {status} on {j['model']}: retry {fails}/{max_r} after backoff")
+            return
+        msg = f"{j['model']} ha fallado {fails} veces seguidas ({status}); paso al siguiente modelo gratuito."
+    else:
+        msg = f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo."
+    cool = kv_get(con, "cooldown", {})
+    cool[j["model"]] = now() + COOLDOWN[status]
+    kv_set(con, "cooldown", cool)
+    log(f"{j['model']} cooled down for {COOLDOWN[status] // 60} min ({status})")
+    notify.send(msg, key=f"fallback-{j['model']}", every_hours=1)
 
 
 def reap(con):
@@ -185,14 +217,28 @@ def _queue_job(con, job, fresh=True):
     _pending_launch.append((job, fresh))
 
 
-def choose_tier(con, b, hist):
-    for i, t in enumerate(tiers()):
+def claude_tier_usable(con, t, claude_ok):
+    return claude_ok and model_for(con, t) is not None
+
+
+def free_tier():
+    return next(((i, t) for i, t in enumerate(tiers()) if t["provider"] == "opencode"), (None, None))
+
+
+def choose_tier(con, b, hist, claude_ok):
+    ts = tiers()
+    for i, t in enumerate(ts):
+        if t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok):
+            continue
         used = sum(1 for h in hist if h["tier"] == i)
         if used >= t.get("attempts", 1):
             continue
         if t.get("only_if_hot") and b.cls != "hot":
             continue
         return i, t
+    # Claude is out of budget or cooled down: keep the unit moving on the free models
+    if any(t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok) for t in ts):
+        return free_tier()
     return None, None
 
 
@@ -208,6 +254,8 @@ def dispatch(con, dry=False):
     # 1. follow-up jobs first (they hold a branch)
     while _pending_launch:
         job, fresh = _pending_launch.pop(0)
+        if tiers()[job["tier"]]["provider"] == "claude" and not claude_tier_usable(con, tiers()[job["tier"]], claude_ok):
+            job["tier"], _ = free_tier()
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
             con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
@@ -238,29 +286,43 @@ def dispatch(con, dry=False):
         if b.key() in parked:
             continue
         hist = history(con, b.module, b.start, b.end)
-        i, t = choose_tier(con, b, hist)
+        i, t = choose_tier(con, b, hist, claude_ok)
         if t is None:
             parked.add(b.key())
             kv_set(con, "parked", sorted(parked))
             continue
+        pinned = None
+        streak = model_streak(unit_streak(con, b.module, b.start, b.end))
+        if streak:
+            r = cfg().get("provider_retry", {})
+            backoff = r.get("backoff_minutes", [2])
+            wait = backoff[min(len(streak), len(backoff)) - 1] * 60
+            if now() - streak[0]["ended"] < wait:
+                continue                      # still backing off after the last provider failure
+            if len(streak) <= r.get("max_retries", 3):
+                pinned = streak[0]["model"]   # retry the same model
         job = {"kind": "decomp", "module": b.module, "start": b.start, "end": b.end,
                "funcs": b.funcs, "bytes": b.bytes, "cls": b.cls, "tier": i,
                "subsystem": b.subsystem,
                "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:160]}" for h in hist]}
-        if _start(con, job, t, slots, claude_ok, True, dry):
+        if _start(con, job, t, slots, claude_ok, True, dry, pinned=pinned):
             launched += 1
     if not claude_ok and slots["claude"]:
         kv_set(con, "claude_blocked", claude_why)
     return launched
 
 
-def _start(con, job, t, slots, claude_ok, fresh, dry):
+def _start(con, job, t, slots, claude_ok, fresh, dry, pinned=None):
     prov = t["provider"]
     if prov == "claude" and not claude_ok:
         return False
     if not slots[prov]:
         return False
-    model = model_for(con, t)
+    cool = kv_get(con, "cooldown", {})
+    if pinned and cool.get(pinned, 0) < now():
+        model = pinned
+    else:
+        model = model_for(con, t)
     if not model:
         return False
     job.update(provider=prov, model=model, effort=t.get("effort"), tier_name=t["name"])

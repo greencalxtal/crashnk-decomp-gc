@@ -16,6 +16,9 @@ LIMIT_PATTERNS = [
     (re.compile(r"Free usage limit reached|monthly usage limit reached|usage limit reached", re.I), "provider_limit"),
     (re.compile(r"You've hit your .*limit|rate_limit|error type rate_limit", re.I), "provider_limit"),
     (re.compile(r"Endpoint is unavailable|server_error|ECONNRESET|overloaded", re.I), "provider_error"),
+    (re.compile(r"Internal server error|Bad gateway|Service unavailable|Gateway time-?out|"
+                r"HTTP/?\s*5\d\d|status(?: code)?\s*[:=]?\s*5\d\d|Too many requests|"
+                r"status(?: code)?\s*[:=]?\s*429", re.I), "provider_error"),
 ]
 
 

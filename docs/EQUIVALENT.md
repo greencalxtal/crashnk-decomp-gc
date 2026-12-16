@@ -1908,6 +1908,23 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 | `rel/rel_1d75b0.cpp` | `fn_1_1D75B0` | 660 | 69.1 | visibility search: same fn_8005A5AC validations against lbl_1_bss_53290/lbl_1_bss_53260, the +0x1C index-then-scan for +0x20, the +0x3C lazy handle (fn_1_1DA200, +0x40 refcount ++/--, fn_1_1D7844, the count & 0x1FF fn_800590E4 release), the {+0,+8,+4} point and {1,0,0} minimum into fn_1_2BA3D4 and the +0x28 child walk; retail's 16-byte-aligned dynamic frame (stwux) is not reproduced, so the prologue/epilogue save/restore words differ, and its fourth vector float is an uninitialised f31 (mine stores 0.0f, the callee's use of it is unverified) |
 | `rel/rel_214a84.cpp` | `fn_1_214A84` | 660 | 63.3 | recursive scene-tree scale update: same +0x1C*+0x20 scale, parent*scale, 0.0001 threshold on |+0x10-new| (mwcc's sign-bit-clear fabsf inline at three levels, the fn_1_214D18 call at the fourth), the count-cached four-level descent with the +0x18 vectors, fn_1_E9428 at level 3, fn_1_214D4C/fn_1_214D3C at level 4 and fn_1_E9374 for its children's recursion; the level-4/5 block schedules differently, so several aligned lfs operands pair differently (audit: retail-only effective displacements) |
 
+### GX material unit (2026-12-15, card 12)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 84.9 | texture-slot assignment: same leading-enable count, kept/new slot masks, the 20-slot free search with GXInitTexObjCI (wrap tables lbl_80212D24, mipmap bool, slot as tlut) + fn_80190FB4, stamp-bump overflow reassign loop and the two fn_80190F18 map loops through lbl_8023B750; register allocation differs (audit: one lwzx-vs-lwz 0x88 access) |
+| `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 84.5 | GX material setup: same Tev op/in tables off lbl_80212A50, ind-mode switch with the 0x18-byte fn_80191738 copy, the three coord-gen passes (matrix copy/identity, row patches, PSMTXScale/Trans/Concat, GXLoadTexMtxImm/Nrm and GXSetTexCoordGen2 argument sets per genMode 0/1/2/3/5/6/7), ind-stage and TevOrder loops, tail stage and empty-material fallbacks; GXSetTexCoordGen2 li constants pair differently across the switch cases (audit: 6, all in fn_800E6714) |
+Merge note (card 53): this branch and origin/main both implemented
+0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
+main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded
+averages `(a+b+1)>>1`, higher fuzzy scores) and the branch duplicate is
+dropped so each symbol is defined once; see the
+"CRI MPS/GC conversion kernels" rows below. The branch gate fix stands:
+the `--non-matching` link was broken on the base branch pre-existing
+that unit -- `igArena_1abd0` defined `lbl_801E63D8`/`lbl_801EEC38`
+(now `extern`, owned by the auto rodata/data units) and
+`rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared; it
+belongs to `auto/tu_10ad5c.cpp`).
 ### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
 
 Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
@@ -1934,6 +1951,16 @@ byte (100%) and are not listed.
 | `cri/cri_801bce54.cpp` | `fn_801BD330`, `fn_801BD3E4` | 180, 180 | 89.7 | one fn_801BD0D0 setup, plane fixups, fn_801BCE54 tail call; same calls/displacements, one aligned `addi` pairs differently (audit 2 each) |
 | `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 2.1 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain byte loops copy the same 16-byte rows at the same strides |
 | `cri/cri_801bce54.cpp` | `fn_801BD614` | 196 | 31.0 | direct init-hook call (+0x290/+0x308, geometry +0x264, caller's r7 forwarded), plane fixups, fn_801BD498 call with the +0x40 word; same calls/displacements (audit 12, aligned-pairing artifacts), register allocation differs (retail keeps self/planes/geometry in r30/r31/r29) |
+### CRI MPS/GC conversion kernels (2026-12-15, card 36)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801ca0f4.cpp` | `fn_801CA0F4` | 556 | 17.8 | rounded 2x2 average `(a[k]+a[k+1]+b[k]+b[k+1]+2)>>2` over 16 stride rows into the dst scatter (two 8-byte halves, +0x40 apart, +0x80 after every eighth row; audit 29, the difference is retail's unrolled `lbz` offsets and `rlwinm`/`rlwimi` packing vs the byte loop; no calls or data symbols on either side) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA320` | 1136 | 6.5 | rounded neighbour average `(s[k]+s[k+1]+1)>>1` (the SWAR `(a&b)+(((a^b)&0xFEFEFEFE)>>1)+((a^b)&0x01010101)` per word): retail's `src&3` dispatch only picks load widths, the byte semantics are case-invariant; audit 36 is the missing unrolled word displacements |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA790` | 1216 | 9.1 | rounded two-source average `(a[k]+b[k]+1)>>1` under the same dst scatter and `src&3` alignment dispatch; retail unrolls four SWAR averages per row (audit 52, word displacements only, no calls/symbols differ) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CAC50` | 1632 | 7.6 | plain 16x16 byte copy under the same dst scatter, dispatched on `src&7` via jumptable_8022E498 with the retail effective-stride masking preserved (case 0 `&~7`, case 4 `&~3`, cases 2/6 `&~1`, odd cases unmasked); retail's five alignment variants are `lfd`/`stw`-unrolled or word-realigning loops (audit 127, displacements only) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CB2B0` | 44 | 94.4 | copies the four words at `lbl_801EBC48` (all zero in retail .rodata) to ctx+0x34..0x43; same loads/stores (audit clean), mwcc swaps the first two load registers/schedule |
+
 ### Slot manager unit igMeta_800F61A8 (2026-12-15, card 13)
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
@@ -1964,3 +1991,28 @@ byte (100%) and are not listed.
 | `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 72.3 | meta-slot entry lookup through +0x44/+0x10 with the index/last/fallback picker, +0x21C/+0x220 cache check refreshing via fn_8010D00C, corner transform and classify; register allocation and scheduling differ (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 91.3 | modes 1/5 swap the lbl_8023F720 dispatch object into the +0x1C holder with addRef/release both ways and dispatch through the +0x10 table, mode 3 dispatches directly; only scheduling of the return-value setup differs (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 77.6 | flag 0x200 gate, virtual slot 0x4C answer equal to lbl_80239928 selecting the +0x0C object or the reset +0x1D8 box rebuilt by fn_800B106C, then fn_8010DE98/fn_8010E02C; defined before its callees so mwcc cannot inline them (retail calls), register allocation differs (audit clean) |
+| `ig/igMeta_80136080.cpp` | `fn_80136080` | 204 | 92.2 | handler dispatch: flag byte at +8 gates the handler at +0xC (0/meta-match falls through to the +0x1C table dispatch indexed by obj+0x18, other non-2 returns 0, 2 goes through the lbl_80240A60 meta check to fn_801362B8 mapped 2->2 else 0); same 51 instructions, GC/2.7 schedules the entry `mr r29,r3`/`mr r30,r4` before the flag load where retail loads the flag first (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 14.9 | 8 box corners = matrix * (min + extent axes), same operations in a different schedule (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 31.3 | frustum outcode test (w-behind, OR/AND of 6 sign bits, scaled inner test), loop-free; retail round-trips each sign through the stack (audit: only an aligned li constant differs) |
+| `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 77.2 | selector lookups, matrix refresh, box extent, fn_8010D054 + fn_8010D2B8; same calls and accesses (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 63.6 | dispatch on visibility 1/3/5 with the +0x1C reference swap; same calls (audit: only an aligned li constant differs from branch layout) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 0 | box from child (getMeta match) or float_max reset + fn_800B106C, then DE98/E02C or direct dispatch; same calls (audit: only an aligned li constant differs from branch layout) |
+| `auto/tu_0846cc.cpp` | `fn_1_846CC` | 308 | 95.6 | same fn_1_84000 calls, row stride 0xF and switch arms; register allocation/scheduling differ |
+| `auto/tu_0846cc.cpp` | `fn_1_84800` | 600 | 93.1 | same nested-switch counting and fn_1_84000 calls; register allocation/scheduling differ |
+| `auto/tu_0846cc.cpp` | `fn_1_84A58` | 52 | 95.4 | same fn_1_84000(self+8, index*2) zero test; return-value conversion scheduling differs |
+| `auto/tu_0846cc.cpp` | `fn_1_84A8C` | 56 | 95.7 | same fn_1_84000(self+8, index*2+1) zero test; return-value conversion scheduling differs |
+| `auto/tu_0846cc.cpp` | `fn_1_84BD0` | 72 | 99.4 | same fn_1_840F4 calls on +8 then +4 and sum; register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84C98` | 108 | 99.6 | same slot-0x2C call on the +0 object with the +8 table, fn_80006E00 gate; register scheduling differs |
+| `auto/tu_084c80.cpp` | `fn_1_84D6C` | 52 | 65.8 | same byte select (index*0xF-1 plus both pointer values) and 0xFF-to-0 map; GC/2.7 folds the -1 into the lbz displacement instead of retail subi+lbzx |
+| `auto/tu_084c80.cpp` | `fn_1_84DA0` | 100 | 80.4 | same 0xF-scan for the smallest non-zero byte and return index+1; table word reloaded in the loop, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E04` | 148 | 78.9 | same fn_1_84800(progress, i+1, mapped byte) per cell; table word reloaded per iteration, register allocation differs |
+| `auto/tu_084c80.cpp` | `fn_1_84E98` | 72 | 97.8 | same first-non-0xFF scan over the 0xF row; row recomputation hoisted |
+| `auto/tu_084c80.cpp` | `fn_1_84EE0` | 576 | 86.7 | same CSV load (fn_1_6EE4/fn_1_179780/fn_1_179B38), 0xFF fill, 0x2C-stride name search and slot-0x20 allocation; register allocation/scheduling differ |
+| `auto/tu_085150.cpp` | `fn_1_85150` | 84 | 99.5 | same slot-0x1C call with 0x28 and fn_1_858A4(result, self) fallback; register allocation differs |
+| `auto/tu_085204.cpp` | `fn_1_8526C` | 896 | 67.9 | same CSV load, four mode-string compares at F020+0x2C..0x48, per-record stores and float columns; GC/2.7 keeps a record pointer instead of retail's separate byte offsets, register allocation/scheduling differ |
+| `ig/igA_8012AE14.cpp` | `fn_8012AF7C` | 1220 | 85.3 | same calls and accesses (audit clean): fast path to the holder vector, pooled-entry allocation/reuse, squared-distance store and the deferred/+0x18/+0x1C routing; GC/2.7 rematerialises the lbl_80241C50 lazy-global bases and colours the callee-saved set differently |
+| `ig/igA_8012AE14.cpp` | `fn_8012B440` | 460 | 98.1 | same calls and accesses (audit clean): meta-offset entry append with refcount assign, or the 1/2/many list append; only the callee-saved colouring is rotated (r28/r30 and r29/r30 swaps) |
+| `ig/igA_8012AE14.cpp` | `fn_8012B60C` | 264 | 88.2 | same calls and accesses (audit clean): lazy lbl_80241FB8 meta, scene-table last element into entry+0x14, fn_800F6D38, then fn_8012B440; retail's cntlzw/extrwi last-element test and lazy-global materialisation differ |
+| `ig/igA_8012AE14.cpp` | `fn_8012B714` | 220 | 82.8 | same calls and accesses (audit clean): scene-table last element (lbl_80239590 used directly) pushed onto owner+0x24's vector, then the source +0x1C vector appended; retail reloads the holder base for the second call and uses the cntlzw/extrwi last-element test, arg registers are swapped |
+| `ig/igA_8012AE14.cpp` | `fn_8012B8F8` | 484 | 88.5 | same calls and accesses (audit clean): deferred-group end copies the first +0x1C element's +0x14/+0x18, routes the deferred entry by +0x71/+0x72 and releases it; register allocation and block layout differ (ours is 5 instructions shorter) |
+| `cri/cri_801bd824.cpp` | `fn_801BD824` | 17560 | 6.7 | MPEG-1 style block decoder (run/level VLC to dequantised floats): retail jumps through a 256-entry table (jumptable_8022D898) to 86 hand-unrolled one/two-coefficient handlers; ours expresses them as a generated `kFast[256]` parameter table (bits, zig-zag offsets, multiplier 2*level+1, sign, loop/exit) plus one loop, with the generic long-code decoder and escape code shared by the first symbol and handlers 0x00..0x07/0x20..0x27 (audit differences are the unrolled copies and retail's stfd zero-fill); bitstream words read bytewise |
