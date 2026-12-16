@@ -2030,3 +2030,25 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_5d6c8.cpp` | `fn_1_5D6C8` | 8688 | 40.1 | per-frame HUD voice-cue driver: delta/clamped-speed widgets at +0xC38/+0xC4C, the +0x968..+0xCE0 enable widgets, mode-id cues fn_1_1035B0 and one-shots fn_1_1031B8/fn_1_103380/fn_1_1032D0/fn_1_103308 on lbl_1_data_B318 names, group-4 lap cues timed by the +0x10/+0xC counter, and the tail overtake scan over the lbl_1_bss_14254 list (fn_1_E340/fn_1_1F9D8 begin/end, lap diff vs 0.02/0.01, angle vs 2.1); the character->voice and character->group switches are factored into outlined helpers where retail inlines a jump table at every site, enable conditions are single combined expressions, and the unsigned int->float 2^52 magic folds differently (audit 42, aligned li/addi/lbz pairing artifacts only; no call, symbol, vtable or displacement differences) |
+
+### Slot-reference owner unit igMeta_800FCF50 (2026-12-16, card 60)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_800FCF50.cpp` | `fn_800FCF88` | 196 | 99.9 | same calls and clears in the same order; one-word schedule difference (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD04C` | 76 | 99.6 | fn_800A6E3C(self+0x64, arg) then fn_800A82D4(local, self+0xA4, arg); one-word schedule difference (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD168` | 708 | 69.9 | assign +0x3C, then factory replacements for +0x24/+0x20 (null case) or wrapped objects with the retail igRef addRef/release transfer spelled out; fn_800FD098(self, _24, _20) when changed; register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD42C` | 152 | 94.7 | pool grow, vtable +0x74(arg, index), fn_800F77D4; the pool-alloc sequence is a shared inline helper (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD4F4` | 504 | 70.9 | two lazy-meta vtable +0x5C calls on the entry defaults (or fn_800FD42C in the null case, inlined by GC/2.7 where retail calls it), optional vtable +0x74, v0x05C pair stored into the +0x150 ref, entry append and fn_800F7BCC; register allocation differs (audit: one aligned addi) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD6EC` | 120 | 97.5 | append the (first, second) pair to the +0xF0 array with 8-byte elements; schedule difference only (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD764` | 220 | 78.5 | fn_800FD4C4, optional vtable +0x78, entry callback/pop and fn_800F7BCC, fn_80136150; register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD854` | 88 | 90.9 | strcmp of the two +8 name pointers with the lbl_801FC674 empty-string fallback; schedule difference only (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD8AC` | 336 | 80.1 | named-map insert: fn_80028924 find, else fn_800289FC + fn_800286D8 into +0x104/+0x108 with a fn_8011D55C value, then fn_8005B9F8; igRef stack temporaries spelled out, register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FD9FC` | 436 | 89.2 | named-map pop: release the popped stack top, fn_800288A4 removal and null the slot, parallel +0x104/+0x108 removal when the stack empties, key not released on the not-found path (as retail); register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FDBB0` | 304 | 72.5 | key built through fn_8005A8B4(self), empty name (+0xC == 0) or not-found returns null after releasing the key, else the stack top; register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FDCE0` | 188 | 80.8 | bit test over the _20 words for each _1C value, fn_80136080 result 1 returns 0 / 2 returns 2; the word index is spelled words[i >> 5] where retail computes the byte offset ((i >> 3) & ~3) (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FDD9C` | 116 | 92.1 | flag bit 0x20 early-out, paired v0x05C result passed as the (ignored) extra register arguments of fn_80119898 (its asm reads only r3), tail fn_800FF100 (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FDE10` | 152 | 94.0 | same paired v0x05C into fn_8011A52C (only r3 read), fn_800F77D4 before and fn_800F787C after the fn_800FF100 tail (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FDEA8` | 624 | 85.1 | entry default through fn_800AD8E4, frsqrte-Newton sqrt (lbl_801E7B58/60 constants), distance bands at +0x58/+0x5C into fn_8011BF54 modes 0-3, tail fn_800FF100; the switch checks case 1 first and the lbl_80239590 global load is folded into the lwz offset (audit: those two) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FE118` | 1484 | 72.9 | mode dispatch (0 / 1-8 / 9-16 / 17+) over the three pools with prototype copy via fn_800A67F4 or vtable +0x74, registration and the +0x64 assignment shared as helpers; register allocation differs (audit clean) |
+| `ig/igMeta_800FCF50.cpp` | `fn_800FE6E4` | 280 | 64.4 | same mode dispatch as fn_800FE118, entry callback/pop and fn_800F7BCC, returns 2 only when fn_801362B8(owner) is 2; cmpwi check order and register allocation differ (audit: that cmpwi pair) |
