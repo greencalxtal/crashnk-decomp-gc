@@ -4061,6 +4061,10 @@ runtime/MSL_C/printf_write.c:
 runtime/MSL_C/printf_round.c:
 	.text       start:0x8007A600 end:0x8007A72C
 
+runtime/MSL_C/printf_fmt.c:
+	.text       start:0x8007A72C end:0x8007B5D0
+	.data       start:0x801FE348 end:0x801FE574
+
 runtime/rand.c:
 	.text       start:0x8007B5D0 end:0x8007B5F8
 	.sdata      start:0x80297340 end:0x80297344
