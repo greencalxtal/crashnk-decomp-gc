@@ -3451,6 +3451,7 @@ _rel_lib["objects"] += [
 ]
 # Boot-path leaves in the N1-BOOT ranges, equivalent units.
 _rel_lib["objects"] += [
+    Equivalent("auto/tu_0121c4.cpp"),
     Equivalent("rel/rel_1a12e4.cpp"),
     Equivalent("rel/rel_1ca3d4.cpp"),
     Equivalent("rel/rel_1d4600.cpp"),

@@ -1964,3 +1964,12 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### Rain/shell boot unit auto/tu_0121c4 (2026-12-16, card 207)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `auto/tu_0121c4.cpp` | `fn_1_121E4` | 488 | 96.7 | same 122 instructions; only the 0x466C/0x4668 lazy-init stores pick the other register for the 1/0 constants (same values, same order) |
+| `auto/tu_0121c4.cpp` | `fn_1_123CC` | 416 | 73.1 | same calls, vtable slots and loop; the while-loop vtable load goes through a temp register before r12, and the index/item pair is allocated r28/r29 swapped (audit clean, register choice only) |
+| `auto/tu_0121c4.cpp` | `fn_1_1256C` | 640 | 49.4 | same calls and stores; the 0x3C-stride parameter walk is written through the 8-byte header view (retail base is params-8), so mwcc fuses the last store with the pointer bump (stfsu) and schedules the li/addi argument loads differently (audit: li/addi scheduling only) |
+| `auto/tu_0121c4.cpp` | `fn_1_127EC` | 132 | 51.5 | same 15 field stores; retail loads each float once from its own rodata symbol, GC/2.7 reloads from the pooled literal block because the extern constants cannot be cached across the stores |
