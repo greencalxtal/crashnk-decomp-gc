@@ -293,7 +293,7 @@ int fn_801E4444(void* arg0) {
                 if ((signed char)U8AT(arg0, 0x72) == 0) {
                     fn_801E2F10(arg0, 0);
                 }
-                if (I32AT(arg0, 0x70) == 1 && fn_801CE3F4(I32AT(arg0, 0x40)) != 0) {
+                if (U8AT(arg0, 0x70) == 1 && fn_801CE3F4(I32AT(arg0, 0x40)) != 0) {
                     fn_801DF184(lbl_801EDB08 + 0x88);
                 }
                 if ((signed char)U8AT(arg0, 0x72) == 0) {
@@ -305,7 +305,7 @@ int fn_801E4444(void* arg0) {
             if ((signed char)U8AT(arg0, 0x72) == 0) {
                 fn_801E2F10(arg0, 0);
             }
-            if (I32AT(arg0, 0x70) == 1 && fn_801CE3F4(I32AT(arg0, 0x40)) != 0) {
+            if (U8AT(arg0, 0x70) == 1 && fn_801CE3F4(I32AT(arg0, 0x40)) != 0) {
                 fn_801DF184(lbl_801EDB08 + 0x88);
             }
         }
