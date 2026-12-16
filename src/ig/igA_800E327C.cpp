@@ -66,7 +66,7 @@ extern void fn_800DF858();
 extern void fn_8013ED60(MatrixStack* stack, igS32 value);
 extern void fn_8013EE54(MatrixStack* stack, igS32 value);
 extern void fn_80192CD8(M44* mtx, igS32 id);
-extern void fn_80192EEC(igS32 id);
+extern void GXSetCurrentMtx(igS32 id);
 extern void fn_800B33CC(MatrixState* self, igS32 value);
 extern void fn_800E9928(MatrixState* self, igS32 index, igS32 value);
 extern void fn_800E205C(MatrixState* self);
@@ -169,7 +169,7 @@ extern "C" void fn_800E3438(M44* src) {
     mtx[2][2] = src->m[10];
     mtx[2][3] = src->m[14];
     GXLoadPosMtxImm(mtx, 0);
-    fn_80192EEC(0);
+    GXSetCurrentMtx(0);
     if (PSMTXInverse(mtx, inv) == 1) {
         PSMTXTranspose(inv, invT);
         GXLoadNrmMtxImm(invT, 0);
@@ -280,7 +280,7 @@ extern "C" void fn_800E38D4(MatrixState* self) {
         fn_800E3438(&self->stack1->data[self->stack1->count - 1]);
     }
     fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
-    fn_80192EEC(0);
+    GXSetCurrentMtx(0);
     self->dirty &= ~0x400U;
 }
 

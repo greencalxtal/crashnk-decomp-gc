@@ -4,8 +4,8 @@
 // The state object is the same class as in igA_800E327C/igA_800B461C;
 // only the fields touched here are modelled. Reconstructed from the
 // retail disassembly; every call's arguments were traced in the asm
-// (fn_80190384/fn_8019040C/fn_80190500 read only their first two
-// arguments, fn_801905F4 only its first; registers past those are
+// (fn_80190384/GXSetChanAmbColor/GXSetChanMatColor read only their first two
+// arguments, GXSetNumChans only its first; registers past those are
 // leftovers the callees never read).
 
 #include "ig/ig_types.h"
@@ -154,10 +154,10 @@ extern igS8 fn_800E5598(SlotCtx* ctx, igS32 index);
 extern void fn_801900D4(void* lt, igF32 x, igF32 y, igF32 z);
 extern void fn_80190274(void* lt, igF32 x, igF32 y, igF32 z);
 extern void fn_80190384(void* lt, void* color);
-extern void fn_8019040C(igS32 stage, void* color);
-extern void fn_80190500(igS32 stage, void* color);
-extern void fn_801905F4(igS32 stage);
-extern void fn_80190638(igS32 stage, igS32 a, igS32 b, igS32 c, igS32 d, igS32 e, igS32 f);
+extern void GXSetChanAmbColor(igS32 stage, void* color);
+extern void GXSetChanMatColor(igS32 stage, void* color);
+extern void GXSetNumChans(igS32 stage);
+extern void GXSetChanCtrl(igS32 stage, igS32 a, igS32 b, igS32 c, igS32 d, igS32 e, igS32 f);
 }
 
 static inline LightEntry* entryAt(State* self, igS32 index) {
@@ -427,7 +427,7 @@ extern "C" void fn_800E205C(State* self) {
         colour[1] = clamp1Byte(ambG);
         colour[2] = clamp1Byte(ambB);
         colour[3] = clamp1Byte(light->v1[3]);
-        fn_8019040C(0, colour);
+        GXSetChanAmbColor(0, colour);
 
         // Retail computes the v1 bytes into the colour buffer here,
         // then passes the 0xFFFFFFFF word instead; the bytes are
@@ -437,45 +437,45 @@ extern "C" void fn_800E205C(State* self) {
         colour[2] = clamp1Byte(light->v1[2]);
         colour[3] = 0;
         white = lbl_801E74B0;
-        fn_80190500(0, &white);
+        GXSetChanMatColor(0, &white);
 
         colour[0] = 0;
         colour[1] = 0;
         colour[2] = 0;
         colour[3] = clamp1Byte(light->v1[3]);
-        fn_8019040C(2, colour);
-        fn_80190500(2, colour);
-        fn_80190638(2, 0, 0, 0, 0, 2, 2);
-        fn_80190638(3, 0, 0, 0, 0, 2, 2);
+        GXSetChanAmbColor(2, colour);
+        GXSetChanMatColor(2, colour);
+        GXSetChanCtrl(2, 0, 0, 0, 0, 2, 2);
+        GXSetChanCtrl(3, 0, 0, 0, 0, 2, 2);
 
         switch (mode) {
         case 0:
-            fn_80190638(0, 1, 0, 0, diffuseMask, 2, 1);
+            GXSetChanCtrl(0, 1, 0, 0, diffuseMask, 2, 1);
             break;
         case 1:
-            fn_80190638(0, 1, 1, 0, diffuseMask, 2, 1);
+            GXSetChanCtrl(0, 1, 1, 0, diffuseMask, 2, 1);
             break;
         case 2:
-            fn_80190638(0, 1, 0, 1, diffuseMask, 2, 1);
+            GXSetChanCtrl(0, 1, 0, 1, diffuseMask, 2, 1);
             break;
         case 3:
-            fn_80190638(0, 1, 0, 1, diffuseMask, 2, 1);
+            GXSetChanCtrl(0, 1, 0, 1, diffuseMask, 2, 1);
             break;
         case 5:
-            fn_80190638(0, 1, 1, 0, diffuseMask, 2, 1);
+            GXSetChanCtrl(0, 1, 1, 0, diffuseMask, 2, 1);
             break;
         }
 
         if (hasSpecular != 0) {
             igU32 zero = lbl_801E74B4;
-            fn_8019040C(5, &zero);
+            GXSetChanAmbColor(5, &zero);
             white = lbl_801E74B0;
-            fn_80190500(5, &white);
-            fn_80190638(3, 0, 0, 0, 0, 2, 2);
-            fn_80190638(1, 1, 0, 0, specularMask, 2, 0);
-            fn_801905F4(2);
+            GXSetChanMatColor(5, &white);
+            GXSetChanCtrl(3, 0, 0, 0, 0, 2, 2);
+            GXSetChanCtrl(1, 1, 0, 0, specularMask, 2, 0);
+            GXSetNumChans(2);
         } else {
-            fn_801905F4(1);
+            GXSetNumChans(1);
         }
         self->f440 = diffuseMask | specularMask;
         return;
@@ -483,13 +483,13 @@ extern "C" void fn_800E205C(State* self) {
 
     self->f440 = 0;
     white = lbl_801E74B8;
-    fn_801905F4(1);
-    fn_80190638(4, 0, 1, 1, 0, 0, 2);
-    fn_8019040C(4, &white);
-    fn_80190500(4, &white);
-    fn_80190638(5, 0, 1, 1, 0, 0, 2);
-    fn_8019040C(5, &white);
-    fn_80190500(5, &white);
+    GXSetNumChans(1);
+    GXSetChanCtrl(4, 0, 1, 1, 0, 0, 2);
+    GXSetChanAmbColor(4, &white);
+    GXSetChanMatColor(4, &white);
+    GXSetChanCtrl(5, 0, 1, 1, 0, 0, 2);
+    GXSetChanAmbColor(5, &white);
+    GXSetChanMatColor(5, &white);
     self->f440 = 0;
     if (self->f4EE != 0) {
         self->f4EE = 0;

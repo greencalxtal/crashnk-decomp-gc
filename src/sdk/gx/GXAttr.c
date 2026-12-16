@@ -13,7 +13,7 @@
 
 #include <dolphin/gx/__gx.h>
 
-static void __GXXfVtxSpecs(void) {
+void __GXXfVtxSpecs(void) {
     u32 nCols = 0;
     u32 nNrm;
     u32 nTex;

@@ -95,12 +95,12 @@ void fn_800B43F4(void*, s32, void*, void*, void*, s32, void*);
 void fn_800B44E0(void*, s32, u32);
 void fn_800B90B4(Self*, s32, u32, s32);
 u32* fn_800B9204(Self*);
-void fn_8018DAE0(s32, s32);
-void fn_8018DFA8();
-void fn_8018E7D8();
-void fn_8019040C(s32, void*);
-void fn_80190500(s32, void*);
-void fn_80190638(s32, s32, s32, s32, s32, s32, s32);
+void GXSetVtxDesc(s32, s32);
+void GXClearVtxDesc();
+void GXInvalidateVtxCache();
+void GXSetChanAmbColor(s32, void*);
+void GXSetChanMatColor(s32, void*);
+void GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
 void GXSetArray(s32, void*, s32);
 void DCFlushRange(void*, s32);
 }
@@ -202,11 +202,11 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
     else
         callMode = ref->vertCount < 0xFF ? 2 : 3;
 
-    fn_8018DFA8();
+    GXClearVtxDesc();
 
     u32 mask = 0;
     if (self->f558 != 0) {
-        fn_8018DAE0(9, 1);
+        GXSetVtxDesc(9, 1);
         mask |= 1;
         if (mode & 0x40) {
             u32 w = refFlagsWord(ref);
@@ -249,56 +249,56 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
                 fn_800B4284(skinPos, (s32)ref->vertCount, self->mats,
                             ref->indices, nWeights, buf);
 
-            fn_8018DAE0(9, callMode);
+            GXSetVtxDesc(9, callMode);
             GXSetArray(9, buf, 0xC);
             mask |= 1;
             if (skinNorm == 0) {
-                fn_8018DAE0(0xA, 0);
+                GXSetVtxDesc(0xA, 0);
             } else {
                 void* buf2 = (char*)buf + ref->vertCount * 0xC;
                 if (has80 != 0) {
                     fn_800B43F4(skinNorm, (s32)ref->vertCount, self->mats,
                                 ref->weights, ref->indices, nWeights, buf2);
-                    fn_8018DAE0(0x19, callMode);
+                    GXSetVtxDesc(0x19, callMode);
                     GXSetArray(0xA, buf2, 0x24);
                     mask |= 0x100;
                 } else {
                     fn_800B4368(skinNorm, (s32)ref->vertCount, self->mats,
                                 ref->weights, ref->indices, nWeights, buf2);
-                    fn_8018DAE0(0xA, callMode);
+                    GXSetVtxDesc(0xA, callMode);
                     GXSetArray(0xA, buf2, 0xC);
                     mask |= 2;
                 }
             }
             DCFlushRange(buf, stride * (s32)ref->vertCount * 0xC);
-            fn_8018E7D8();
+            GXInvalidateVtxCache();
         } else {
-            fn_8018DAE0(9, 1);
+            GXSetVtxDesc(9, 1);
             mask |= 0x10;
             if (normPtr == 0) {
-                fn_8018DAE0(0xA, 0);
+                GXSetVtxDesc(0xA, 0);
             } else if (mode & 0x80) {
-                fn_8018DAE0(0x19, 1);
+                GXSetVtxDesc(0x19, 1);
                 mask |= 0x200;
             } else {
-                fn_8018DAE0(0xA, 1);
+                GXSetVtxDesc(0xA, 1);
                 mask |= 0x20;
             }
         }
     } else {
-        fn_8018DAE0(9, callMode);
+        GXSetVtxDesc(9, callMode);
         if (!useAlt)
             GXSetArray(9, posPtr, 0xC);
         mask |= 1;
         if ((ref->flags & 2) == 0) {
-            fn_8018DAE0(0xA, 0);
+            GXSetVtxDesc(0xA, 0);
         } else if (mode & 0x80) {
-            fn_8018DAE0(0x19, callMode);
+            GXSetVtxDesc(0x19, callMode);
             if (!useAlt)
                 GXSetArray(0xA, normPtr, 0x24);
             mask |= 0x100;
         } else {
-            fn_8018DAE0(0xA, callMode);
+            GXSetVtxDesc(0xA, callMode);
             if (!useAlt)
                 GXSetArray(0xA, normPtr, 0xC);
             mask |= 2;
@@ -306,12 +306,12 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
     }
 
     if (ref->flags & 4) {
-        fn_8018DAE0(0xB, callMode);
+        GXSetVtxDesc(0xB, callMode);
         if (!useAlt)
             GXSetArray(0xB, colPtr, 4);
         mask |= 4;
     } else {
-        fn_8018DAE0(0xB, 0);
+        GXSetVtxDesc(0xB, 0);
         // Retail stores the colour word's bytes low-first on the stack
         // (B, G, R, A for an ARGB word) and passes that word by pointer.
         u8 colourBytes[4];
@@ -321,35 +321,35 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
         colourBytes[3] = (u8)(self->colour >> 24);
         if (self->f4EC != 0) {
             if (self->f4F4 == 1 || self->f4F4 == 5) {
-                fn_8019040C(0, colourBytes);
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanAmbColor(0, colourBytes);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             } else if (self->f4F4 == 2 || self->f4F4 == 3) {
-                fn_80190500(0, colourBytes);
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanMatColor(0, colourBytes);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             } else if (self->f4F4 == 0 || self->f4F4 == 4) {
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             }
         } else {
-            fn_80190500(4, colourBytes);
-            fn_80190500(5, colourBytes);
-            fn_80190638(4, 0, 1, 0, 0, 0, 2);
-            fn_80190638(5, 0, 1, 0, 0, 0, 2);
+            GXSetChanMatColor(4, colourBytes);
+            GXSetChanMatColor(5, colourBytes);
+            GXSetChanCtrl(4, 0, 1, 0, 0, 0, 2);
+            GXSetChanCtrl(5, 0, 1, 0, 0, 0, 2);
             self->f518 |= 0x100;
         }
     }
 
     if (self->f558 != 0) {
-        fn_8018DAE0(0xD, 1);
+        GXSetVtxDesc(0xD, 1);
     } else {
         u32 nTex = (ref->flags >> 3) & 7;
         if (nTex == 0) {
-            fn_8018DAE0(0xD, 0);
+            GXSetVtxDesc(0xD, 0);
         } else {
             for (u32 i = 0; i < nTex; i++) {
-                fn_8018DAE0((s32)i + 0xD, callMode);
+                GXSetVtxDesc((s32)i + 0xD, callMode);
                 if (!useAlt)
                     GXSetArray((s32)i + 0xD, self->ref42C->data->tex[i], 8);
             }
