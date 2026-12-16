@@ -76,8 +76,8 @@ void fn_1_23A420(Arr239D38* self, short flag);
 void fn_1_2A6B1C(Obj239BF8* self, int one);
 void fn_1_2321F8(void* p, int zero);
 void fn_1_236F64(Obj239BF8* self, void* p, int n);
-void fn_1_23A198(Vec2* dst, Vec2* src);
-void fn_1_23A184(Vec2* dst, Vec2* src);
+void fn_1_23A198(Vec2* dst, const Vec2* src);
+void fn_1_23A184(Vec2* dst, const Vec2* src);
 Elem239D38* fn_1_23A1C0(Arr239D38* self);
 Elem239D38* fn_1_23A1AC(Arr239D38* self);
 void fn_1_239D38(Obj239BF8* self, Vec2* v);
@@ -165,12 +165,12 @@ extern "C" void fn_1_239D38(Obj239BF8* self, Vec2* v) {
     }
 }
 
-extern "C" void fn_1_23A184(Vec2* dst, Vec2* src) {
+extern "C" void fn_1_23A184(Vec2* dst, const Vec2* src) {
     dst->x = src->x;
     dst->y = src->y;
 }
 
-extern "C" void fn_1_23A198(Vec2* dst, Vec2* src) {
+extern "C" void fn_1_23A198(Vec2* dst, const Vec2* src) {
     dst->x = src->x;
     dst->y = src->y;
 }
