@@ -12225,6 +12225,13 @@ sdk/pad/Padclamp.c:
 	.text       start:0x801739C8 end:0x80173C0C
 	.rodata     start:0x801E86C0 end:0x801E86D0
 
+sdk/pad/Pad.c:
+	.text       start:0x80173C0C end:0x8017561C
+	.data       start:0x80226828 end:0x80226880
+	.bss        start:0x80244530 end:0x80244580
+	.sdata      start:0x80297400 end:0x80297420
+	.sbss       start:0x802976F8 end:0x80297728
+
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
