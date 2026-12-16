@@ -2537,7 +2537,7 @@ rel/rel_4c49c.cpp:
 rel/rel_4c518.cpp:
 	.text       start:0x0004C518 end:0x0004C5A4
 
-auto/tu_04c5a4.cpp:
+rel/rel_4c5a4.cpp:
 	.text       start:0x0004C5A4 end:0x0004C61C
 
 rel/rel_4c61c.cpp:
