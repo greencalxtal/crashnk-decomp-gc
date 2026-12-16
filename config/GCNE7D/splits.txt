@@ -9541,6 +9541,9 @@ ig/igMeta_8010CDDC.cpp:
 main/twins/t_8010cfec.cpp:
 	.text       start:0x8010CFEC end:0x8010D00C
 
+ig/igA_8010D00C.cpp:
+	.text       start:0x8010D00C end:0x8010E2E8
+
 main/twins/t_8010e2e8.cpp:
 	.text       start:0x8010E2E8 end:0x8010E2F8
 
