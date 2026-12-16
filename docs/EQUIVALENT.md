@@ -1914,6 +1914,17 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 84.9 | texture-slot assignment: same leading-enable count, kept/new slot masks, the 20-slot free search with GXInitTexObjCI (wrap tables lbl_80212D24, mipmap bool, slot as tlut) + fn_80190FB4, stamp-bump overflow reassign loop and the two fn_80190F18 map loops through lbl_8023B750; register allocation differs (audit: one lwzx-vs-lwz 0x88 access) |
 | `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 84.5 | GX material setup: same Tev op/in tables off lbl_80212A50, ind-mode switch with the 0x18-byte fn_80191738 copy, the three coord-gen passes (matrix copy/identity, row patches, PSMTXScale/Trans/Concat, GXLoadTexMtxImm/Nrm and GXSetTexCoordGen2 argument sets per genMode 0/1/2/3/5/6/7), ind-stage and TevOrder loops, tail stage and empty-material fallbacks; GXSetTexCoordGen2 li constants pair differently across the switch cases (audit: 6, all in fn_800E6714) |
+Merge note (card 53): this branch and origin/main both implemented
+0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
+main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded
+averages `(a+b+1)>>1`, higher fuzzy scores) and the branch duplicate is
+dropped so each symbol is defined once; see the
+"CRI MPS/GC conversion kernels" rows below. The branch gate fix stands:
+the `--non-matching` link was broken on the base branch pre-existing
+that unit -- `igArena_1abd0` defined `lbl_801E63D8`/`lbl_801EEC38`
+(now `extern`, owned by the auto rodata/data units) and
+`rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared; it
+belongs to `auto/tu_10ad5c.cpp`).
 ### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
 
 Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
@@ -1995,3 +2006,9 @@ byte (100%) and are not listed.
 | `auto/tu_084c80.cpp` | `fn_1_84EE0` | 576 | 86.7 | same CSV load (fn_1_6EE4/fn_1_179780/fn_1_179B38), 0xFF fill, 0x2C-stride name search and slot-0x20 allocation; register allocation/scheduling differ |
 | `auto/tu_085150.cpp` | `fn_1_85150` | 84 | 99.5 | same slot-0x1C call with 0x28 and fn_1_858A4(result, self) fallback; register allocation differs |
 | `auto/tu_085204.cpp` | `fn_1_8526C` | 896 | 67.9 | same CSV load, four mode-string compares at F020+0x2C..0x48, per-record stores and float columns; GC/2.7 keeps a record pointer instead of retail's separate byte offsets, register allocation/scheduling differ |
+| `ig/igA_8012AE14.cpp` | `fn_8012AF7C` | 1220 | 85.3 | same calls and accesses (audit clean): fast path to the holder vector, pooled-entry allocation/reuse, squared-distance store and the deferred/+0x18/+0x1C routing; GC/2.7 rematerialises the lbl_80241C50 lazy-global bases and colours the callee-saved set differently |
+| `ig/igA_8012AE14.cpp` | `fn_8012B440` | 460 | 98.1 | same calls and accesses (audit clean): meta-offset entry append with refcount assign, or the 1/2/many list append; only the callee-saved colouring is rotated (r28/r30 and r29/r30 swaps) |
+| `ig/igA_8012AE14.cpp` | `fn_8012B60C` | 264 | 88.2 | same calls and accesses (audit clean): lazy lbl_80241FB8 meta, scene-table last element into entry+0x14, fn_800F6D38, then fn_8012B440; retail's cntlzw/extrwi last-element test and lazy-global materialisation differ |
+| `ig/igA_8012AE14.cpp` | `fn_8012B714` | 220 | 82.8 | same calls and accesses (audit clean): scene-table last element (lbl_80239590 used directly) pushed onto owner+0x24's vector, then the source +0x1C vector appended; retail reloads the holder base for the second call and uses the cntlzw/extrwi last-element test, arg registers are swapped |
+| `ig/igA_8012AE14.cpp` | `fn_8012B8F8` | 484 | 88.5 | same calls and accesses (audit clean): deferred-group end copies the first +0x1C element's +0x14/+0x18, routes the deferred entry by +0x71/+0x72 and releases it; register allocation and block layout differ (ours is 5 instructions shorter) |
+| `cri/cri_801bd824.cpp` | `fn_801BD824` | 17560 | 6.7 | MPEG-1 style block decoder (run/level VLC to dequantised floats): retail jumps through a 256-entry table (jumptable_8022D898) to 86 hand-unrolled one/two-coefficient handlers; ours expresses them as a generated `kFast[256]` parameter table (bits, zig-zag offsets, multiplier 2*level+1, sign, loop/exit) plus one loop, with the generic long-code decoder and escape code shared by the first symbol and handlers 0x00..0x07/0x20..0x27 (audit differences are the unrolled copies and retail's stfd zero-fill); bitstream words read bytewise |
