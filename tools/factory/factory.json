@@ -1,8 +1,8 @@
 {
   "_doc": "Tunables of the autonomous decomp factory (tools/factory/README.md). The daily planner may edit this file.",
   "slots": {
-    "free": 4,
-    "claude": 1
+    "free": 0,
+    "claude": 4
   },
   "batch": {
     "target_bytes": 6144,
@@ -36,7 +36,8 @@
       "name": "free",
       "provider": "opencode",
       "model": "opencode/muse-ember-1.1-free",
-      "attempts": 2
+      "attempts": 2,
+      "disabled": true
     },
     {
       "name": "sonnet",
@@ -58,20 +59,9 @@
       "provider": "claude",
       "model": "claude-haiku-5-5",
       "effort": null,
-      "attempts": 1,
-      "fallback_only": true
+      "attempts": 1
     }
   ],
-  "fallback": {
-    "_doc": "When every free model is cooled down (usage limit, repeated errors, model not found), simple units run on Haiku (CLI default effort) and complex ones on Sonnet (medium). Haiku is a fallback_only tier: never a normal escalation step, and appended last so tier indices of old jobs stay valid. Idle free slots are lent to Claude jobs, up to max_claude_jobs running at once. A unit is complex (Sonnet) when the batch is >= min_bytes, a function is >= min_function_bytes, or it already had min_failed_attempts real attempts.",
-    "enabled": true,
-    "max_claude_jobs": 3,
-    "sonnet_if": {
-      "min_bytes": 4096,
-      "min_function_bytes": 1200,
-      "min_failed_attempts": 1
-    }
-  },
   "provider_fallback": {
     "opencode/muse-ember-1.1-free": [
       "opencode/subq-savant-1.4-free",
@@ -106,5 +96,44 @@
     "min_ready_jobs": 1,
     "max_jobs_per_batch": 6,
     "every_minutes": 45
+  },
+  "routing": {
+    "_doc": "Deterministic routing, Claude only (the free tier is disabled; remove 'disabled' from tiers[0] and set slots.free to use it again). The start tier of a batch is the first rule whose 'if' conditions all hold (AND): min_bytes (batch size), min_function_bytes (largest function), min_attempts (earlier real attempts on the range), cls (batch class). Then the unit climbs 'ladder' as attempts are used up (tier.attempts; opus only for hot). Same batch and history, same tier. Claude out of budget: the unit waits, it is not parked.",
+    "ladder": [
+      "haiku",
+      "sonnet",
+      "opus"
+    ],
+    "rules": [
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_attempts": 1
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_bytes": 4096
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_function_bytes": 1200
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "cls": "hot",
+          "min_bytes": 2048
+        }
+      },
+      {
+        "tier": "haiku",
+        "if": {}
+      }
+    ]
   }
 }

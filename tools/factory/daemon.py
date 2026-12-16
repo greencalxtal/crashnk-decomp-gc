@@ -158,10 +158,13 @@ def tiers():
 
 
 def next_tier(ts, cur):
-    """One tier up.  A fallback-only tier (Haiku) escalates to the first regular Claude tier and is never a target."""
-    if ts[cur].get("fallback_only"):
-        return next((i for i, t in enumerate(ts) if t["provider"] == "claude" and not t.get("fallback_only")), cur)
-    return next((i for i in range(cur + 1, len(ts)) if not ts[i].get("fallback_only")), cur)
+    """One step up the routing ladder (haiku -> sonnet -> opus).  A tier outside the ladder (the disabled free
+    tier of old jobs) goes to the first ladder tier above Haiku."""
+    ladder = cfg()["routing"]["ladder"]
+    idx = {t["name"]: i for i, t in enumerate(ts)}
+    name = ts[cur]["name"]
+    pos = ladder.index(name) if name in ladder else 0
+    return idx[ladder[min(pos + 1, len(ladder) - 1)]]
 
 
 def model_for(con, tier):
@@ -180,7 +183,7 @@ def follow_ups(con):
     for j in jobs(con, "status in ('rejected','conflict')"):
         cur_tier = min(j["tier"], len(ts) - 1)
         if j["status"] == "conflict":
-            nxt = cur_tier
+            nxt = next_tier(ts, cur_tier) if ts[cur_tier].get("disabled") else cur_tier
         else:
             nxt = next_tier(ts, cur_tier)
             if ts[nxt]["provider"] == "claude" and not claude_ok:
@@ -217,13 +220,6 @@ def free_slots(con):
     s = cfg()["slots"]
     out = {"opencode": [f"free{i}" for i in range(1, s["free"] + 1) if f"free{i}" not in busy],
            "claude": [f"claude{i}" for i in range(1, s["claude"] + 1) if f"claude{i}" not in busy]}
-    fb = cfg().get("fallback", {})
-    if fb.get("enabled") and free_down(con):
-        # The free models are out: lend idle free slots to Claude jobs, up to max_claude_jobs in total.
-        running = sum(1 for j in jobs(con, "status='running'") if j["provider"] == "claude")
-        extra = max(0, fb.get("max_claude_jobs", 3) - running - len(out["claude"]))
-        for _ in range(min(extra, len(out["opencode"]))):
-            out["claude"].append(out["opencode"].pop())
     return out
 
 
@@ -234,59 +230,35 @@ def _queue_job(con, job, fresh=True):
     _pending_launch.append((job, fresh))
 
 
-def claude_tier_usable(con, t, claude_ok):
-    return claude_ok and model_for(con, t) is not None
-
-
-def free_tier():
-    return next(((i, t) for i, t in enumerate(tiers()) if t["provider"] == "opencode"), (None, None))
-
-
-def free_down(con):
-    """True when every model of the free tier (with its fallbacks) is cooled down."""
-    _, t = free_tier()
-    return t is not None and model_for(con, t) is None
-
-
-def is_complex(b, hist):
-    """Sonnet instead of Haiku: big batch, a big function, or an earlier attempt that did not land."""
-    c = cfg().get("fallback", {}).get("sonnet_if", {})
+def route(b, hist):
+    """Deterministic start tier for a batch: the first rule of routing.rules whose conditions all hold.
+    Inputs: bytes, largest function, class and the number of earlier real attempts on the range."""
     big = max((f["size"] for f in b.funcs), default=0)
-    return (b.bytes >= c.get("min_bytes", 4096) or big >= c.get("min_function_bytes", 1200)
-            or len(hist) >= c.get("min_failed_attempts", 1))
+    for r in cfg()["routing"]["rules"]:
+        c = r.get("if", {})
+        if (b.bytes >= c.get("min_bytes", 0) and big >= c.get("min_function_bytes", 0)
+                and len(hist) >= c.get("min_attempts", 0) and c.get("cls", b.cls) == b.cls):
+            return r["tier"]
+    return cfg()["routing"]["ladder"][0]
 
 
 def choose_tier(con, b, hist, claude_ok):
+    """Start at the routed tier and climb the ladder; a tier is skipped once its attempts are used up.
+    Claude out of budget -> WAIT (the unit is not parked).  Nothing left on the ladder -> (None, None)."""
     ts = tiers()
-    fb = cfg().get("fallback", {}).get("enabled", False)
-    down = fb and free_down(con)
-    simple = not is_complex(b, hist)
-    order = list(range(len(ts)))
-    if down and simple:                   # Haiku goes before the regular Claude tiers
-        order.sort(key=lambda i: not ts[i].get("fallback_only"))
-    for i in order:
-        t = ts[i]
-        if t.get("fallback_only") and not (down and simple):
-            continue                      # Haiku only stands in for the free tier, on simple units
-        if t["provider"] == "opencode" and model_for(con, t) is None:
-            continue                      # every free model is cooled down or missing
-        if t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok):
+    idx = {t["name"]: i for i, t in enumerate(ts)}
+    ladder = cfg()["routing"]["ladder"]
+    for name in ladder[ladder.index(route(b, hist)):]:
+        i, t = idx[name], ts[idx[name]]
+        if t.get("disabled") or (t.get("only_if_hot") and b.cls != "hot"):
             continue
-        used = sum(1 for h in hist if h["tier"] == i)
-        if used >= t.get("attempts", 1):
+        if sum(1 for h in hist if h["tier"] == i) >= t.get("attempts", 1):
             continue
-        if t.get("only_if_hot") and b.cls != "hot":
-            continue
-        return i, t
-    if down:
-        # Claude is out too, or the Claude tiers are used up.  Park only when the free tier is spent as well.
-        i, t = free_tier()
-        if sum(1 for h in hist if h["tier"] == i) < t.get("attempts", 1) or not claude_ok:
+        if not claude_ok:
             return WAIT, None
-        return None, None
-    # Claude is out of budget or cooled down: keep the unit moving on the free models
-    if any(t["provider"] == "claude" and not t.get("fallback_only") and not claude_tier_usable(con, t, claude_ok) for t in ts):
-        return free_tier()
+        if model_for(con, t) is None:
+            continue                      # that model is cooled down (limit, model not found)
+        return i, t
     return None, None
 
 
@@ -302,8 +274,8 @@ def dispatch(con, dry=False):
     # 1. follow-up jobs first (they hold a branch)
     while _pending_launch:
         job, fresh = _pending_launch.pop(0)
-        if tiers()[job["tier"]]["provider"] == "claude" and not claude_tier_usable(con, tiers()[job["tier"]], claude_ok):
-            job["tier"], _ = free_tier()
+        if tiers()[job["tier"]].get("disabled"):
+            job["tier"] = next_tier(tiers(), job["tier"])
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
             con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
