@@ -2068,3 +2068,9 @@ byte (100%) and are not listed.
 |---|---|---|---|---|
 | `rel/equiv_eb5ac.cpp` | `fn_1_EB5AC` | 944 | 76.2 | HUD widget pulse: same calls (fn_1_EC524 flag test, fn_1_1031B8 event, fn_800AAE38/fn_1_6C3A8 orientation, fn_1_6C4B4/fn_800A70F4 scale), field offsets (+0xE4/+0x60 draw pick, +0xEC timer, +0xF0 toggle, +0x150 cooldown), 3000 ms cooldown and flag clears at +0x1D8, and the <= 0 reset compare; mwcc colours self/draw and schedules the int-to-float dt and clamp-arithmetic differently (audit clean) |
 | `rel/equiv_eb5ac.cpp` | `fn_1_EB95C` | 968 | 92.7 | HUD element position state machine: same calls (fn_1_4EDC8 lookup, fn_1_EC3D4 active test, fn_800AD840 lerp between the +0x108/+0x128 vectors with the +0x100 progress, fn_1_ED0E8 publish), +0x2C vtable visibility on self and the +0xF4 child, all six state transitions and timer compares; only float register choices in the subtract/fmadds sequences differ (audit clean) |
+
+### igSimpleUserInfo matrix fill igMeta_80127EA0 (2026-12-16, card 67)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_80127EA0.cpp` | `fn_80127EA0` | 624 | 96.5 | igSimpleUserInfo vslot-0x4C matrix fill: count from vslot 0x54, per-index copy or source*dst[parent] (entry +0xC), second multiply into dst2[entry +0x10] through the +0x14 cursor, and the mapping-object path (stamp from vslot 0x5C on arg1, refresh via vslot 0x90, then replace/premultiply/postmultiply/keep-translation by entry type 2/0/1/3 into a stack temporary); same instructions, calls and offsets, GC/2.7 colours self/parameters into different registers and adds one move in the vslot-0x90 argument setup (157 vs 156 insns; audit's lone `lwz 0x80` is its linear env tracking across the exclusive branches -- retail reuses r15 as the plain-path offset, the path-B load itself is disp 0) |
