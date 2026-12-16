@@ -12177,6 +12177,9 @@ main/twins/t_8016b2b8.cpp:
 main/twins/t_8016b2c0.cpp:
 	.text       start:0x8016B2C0 end:0x8016B2C8
 
+sdk/mix/mix.c:
+	.text       start:0x8016B2C8 end:0x8016B44C
+
 main/twins/t_8016b44c.cpp:
 	.text       start:0x8016B44C end:0x8016B450
 
