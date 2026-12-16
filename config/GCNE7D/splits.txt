@@ -4190,6 +4190,11 @@ sdk/si/SIBios.c:
 	.sdata      start:0x80297390 end:0x80297394
 	.sbss       start:0x80297598 end:0x802975A4
 
+sdk/si/SISamplingRate.c:
+	.text       start:0x80085F14 end:0x8008601C
+	.data       start:0x801FE810 end:0x801FE8A8
+	.sbss       start:0x802975A8 end:0x802975B0
+
 main/twins/t_8008601c.cpp:
 	.text       start:0x8008601C end:0x80086020
 
