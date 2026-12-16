@@ -1964,3 +1964,24 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+### Engine ordering pass igA_80129570 (2026-12-16, card 192)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_80129570.cpp` | `fn_80129570` | 80 | 95.2 | table comparator; GC/2.7 materialises the global as `lis; addi; lwz` where retail folds it to `lis; lwz`, and schedules the two index loads in the other order (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_801295C0` | 60 | 93.8 | same global addressing and index order as `fn_80129570`; the `divw 12` is identical (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_801295FC` | 108 | 100.0 | index delta first, float tie-break; same instructions, only register numbers differ (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_80129668` | 212 | 98.1 | releases the +0x64/+0x20 list entries and clears it; four bytes shorter, register allocation only (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012973C` | 44 | 100.0 | forwards self->_08->_0C to fn_800F6B40; same 11 instructions with other registers (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_80129768` | 1344 | 94.6 | dependency walk over the package graph; retail reloads the list pointer at each guarded access (18 more instructions), every aligned instruction has the same operands (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_80129CA8` | 1032 | 93.0 | quicksort partition; the same guarded swaps and pivot scans, retail repeats list loads (18 more instructions), operands align (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012A0B0` | 156 | 100.0 | two-element sort path; same instructions, other registers (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012A14C` | 288 | 97.3 | insertion sort; the swap is written as an explicit `slot[-1]` pair so the retail `stw -4(base)` shape is reproduced (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012A26C` | 332 | 94.3 | five vtable calls plus two list appends; same call slots (0x74/0x78) and accesses (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012A3B8` | 2468 | 95.9 | the ordering pass itself; one aligned `lwz` pairs retail's list capacity (+0xC) with ours (+0x8) after alignment drift, every struct offset was re-checked against the draft and the frame is 16 bytes larger (audit 617/643) |
+| `ig/igA_80129570.cpp` | `fn_8012AD5C` | 184 | 100.0 | appends _24 and _28 to the +0x08 list; same instructions, other registers (audit clean) |
+
+Fuzzy is the audit-normalised instruction ratio (aligned matching instructions over
+the retail count, registers renamed), not a raw objdiff word score: these functions
+differ almost entirely in register allocation, which makes the literal word score
+near zero even for identical instruction sequences.
