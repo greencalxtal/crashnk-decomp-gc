@@ -26,6 +26,16 @@ def leases(con):
 
 
 # ---------------------------------------------------------------- reaping
+def _record_cooldown(con, j, status):
+    if status in COOLDOWN:
+        cool = kv_get(con, "cooldown", {})
+        cool[j["model"]] = now() + COOLDOWN[status]
+        kv_set(con, "cooldown", cool)
+        if status == "provider_limit":
+            notify.send(f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo.",
+                        key=f"limit-{j['model']}", every_hours=12)
+
+
 def reap(con):
     w = cfg()["worker"]
     mail = read_mail(con)
@@ -35,13 +45,7 @@ def reap(con):
             continue
         if not j["pid"] or not workers.alive(j["pid"]):
             status = workers.finish(con, j, "exited")
-            if status in COOLDOWN:
-                cool = kv_get(con, "cooldown", {})
-                cool[j["model"]] = now() + COOLDOWN[status]
-                kv_set(con, "cooldown", cool)
-                if status == "provider_limit":
-                    notify.send(f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo.",
-                                key=f"limit-{j['model']}", every_hours=12)
+            _record_cooldown(con, j, status)
             continue
         age = now() - (j["started"] or now())
         idle = now() - workers.last_activity(j)
@@ -83,7 +87,8 @@ def reap_orca(con, j, w, mail):
     state = workers.orca_state(j)
     if stopped or state != "running":
         workers.orca_collect(j)
-        workers.finish(con, j, "exited")
+        status = workers.finish(con, j, "exited")
+        _record_cooldown(con, j, status)
         return
     limit = 60 * (w.get("task_max_minutes", 240) if j["kind"] == "task" else w["max_minutes"])
     age = now() - (j["started"] or now())
@@ -93,7 +98,8 @@ def reap_orca(con, j, w, mail):
     if limited and j["provider"] == "opencode":
         workers.orca_stop(j, "provider usage limit")
         workers.orca_collect(j)
-        workers.finish(con, j, "exited")
+        status = workers.finish(con, j, "exited")
+        _record_cooldown(con, j, status)
         return
     if age > limit:
         workers.orca_stop(j, "time budget")
@@ -127,8 +133,16 @@ def model_for(con, tier):
 
 def follow_ups(con):
     """rejected/conflict -> a fix job one tier up on the same branch; else park."""
+    ts = tiers()
+    claude_ok, _ = usage.claude_allowed(con)
     for j in jobs(con, "status in ('rejected','conflict')"):
-        nxt = min(j["tier"] + 1, len(tiers()) - 1)
+        cur_tier = min(j["tier"], len(ts) - 1)
+        if j["status"] == "conflict":
+            nxt = cur_tier
+        else:
+            nxt = min(cur_tier + 1, len(ts) - 1)
+            if ts[nxt]["provider"] == "claude" and not claude_ok:
+                nxt = cur_tier
         kind = "fix" if j["status"] == "rejected" else "conflict"
         depth = len(jobs(con, "parent=?", (j["id"],)))
         chain = _chain_len(con, j)

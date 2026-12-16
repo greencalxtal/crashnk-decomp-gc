@@ -1217,6 +1217,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800B4188.cpp` | `fn_800B45CC` | 80 | n/m | latches the pending value into the published slot |
 | `ig/igA_800B2D50.cpp` | `fn_800B2D50` | 220 | n/m | graphics object teardown: releases two matrix lists and eight cached objects, frees the cache block, base destructors |
 | `ig/igA_800B4F88.cpp` | `fn_800B4F88` | 8 | n/m | member accessor, returns self + 0x1C |
+| `ig/igA_800B461C.cpp` | `fn_800B461C` | 2412 | 72.8 | GX attribute prepare: same vtable +0x340/+0x58 queries, 8-slot mode cache and round-robin via fn_800B44E0, fn_8018DAE0/GXSetArray attribute enables (pos/norm/colour/texcoord), optional fn_800B4188/fn_800B4284 skinning into the fn_800B9204 buffer with DCFlushRange, colour-word setup via fn_8019040C/fn_80190500/fn_80190638 and the +0x554 mask; retail reloads the +0x34 flags word after every ori and keeps the redundant null-check arms and four separate colour temp slots that GC/2.7 folds (564 vs 603 insns, same 48 bl + 6 bctrl sites) |
 | `rel/rel_b92e0.cpp` | `fn_1_B92E0` | 360 | 63.7 | missile ctor: same fn_1_B7744 args (0x24/3/8 and the two rodata floats), vtable pair stores, zero block, fn_1_231B68 "Missile" creation with the +0x34/+0x38 floats and fn_1_9C624; the +0x94 inner loads and the +0xB8 offset are the same, floating-point and register schedule differ |
 | `rel/rel_b92e0.cpp` | `fn_1_B9448` | 156 | 99.7 | destructor: same vtable pair, slot 0x30 on +0x70, fn_1_230F80 on +0x74, fn_1_B77C4 and the signed-short free; one register differs |
 | `rel/rel_b92e0.cpp` | `fn_1_B94E4` | 800 | 66.8 | update: same fn_1_C15BC(+0x88, 4) guard, dot product of the +0x10 matrix row with +0x80..+0x88, 1000.0f/100.0f scales, -1.5f cache and +0x30 translation adds; dead stack block stores omitted, schedule differs |
@@ -1794,6 +1795,22 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_8006BE68.cpp` | `fn_8006BE68`, `fn_8006BF54`, `fn_8006BF98` | 640 total | 41.7 | string-pool chunk search, merge and free over the backward-tag list; the logic follows the disassembly (largest-chunk cache at +0x1C, coalescing both neighbours) but mwcc's register allocation and branch layout differ throughout |
 | `ig/igArena_1abd0.cpp` | `fn_8001ABD0` | 624 | 97.4 | igArenaMemoryPool constructor (slot 0x13C): same calls, offsets, header words and frame; the `_48` default value is loaded from `lbl_801E63D8` late (retail loads the two words around the `_18` store) and `this`/the flags base take r30/r31 swapped |
 
+### Matrix-stack state unit (task card 23)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800E327C.cpp` | `fn_800E327C` | 92 | 69.1 | stack capacity getter: same +0x450/+0x454/+0x458 selection and +0xC loads; mwcc rechecks `index >= 2` in the default block and lays the case blocks out in a different order |
+| `ig/igA_800E327C.cpp` | `fn_800E32D8` | 352 | 89.8 | push-duplicate: same count/capacity grow through `fn_800282F4` and the `fn_800A6E3C` copy to `data[count]`; switch dispatch and the r30/r31 allocation in two cases differ (audit: the 0xA compare) |
+| `ig/igA_800E327C.cpp` | `fn_800E3438` | 188 | 99.6 | position/normal load: same 12-element gather, `GXLoadPosMtxImm`, `PSMTXInverse` test and transposed normal load; one store scheduled differently |
+| `ig/igA_800E327C.cpp` | `fn_800E34F4` | 264 | 53.7 | matrix transpose plus row average: same transpose, third-row `(row2-row3)*0.5` and the zero test on `m[15]` selecting `fn_80192CD8` id 0/1; mwcc unrolls the transpose loop where retail keeps a ctr-indexed loop (53 vs 66 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E35FC`, `fn_800E3608` | 12 each | 60.0 | byte at `base+offset+0x503` store/load; mwcc folds 0x503 into the index register (`addi`+`stbx`/`lbzx`) where retail adds base+offset and uses the displacement (`stb`/`lbz` 0x503) |
+| `ig/igA_800E327C.cpp` | `fn_800E3614` | 268 | 89.4 | pop: same count decrement, copy of the new top to a stack temporary and the case-0 `fn_800E34F4` reload, dirty bits 0x400/0x40; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3978` | 548 | 80.0 | push matrix: same lazy `fn_800E3720` identity load behind `lbl_8023B4D0/D1`, grow-or-replace-top through `fn_800A6E3C`, dirty bits 0x400/0x40; dispatch differs and mwcc elides the count reload in the count==0 branch (132 vs 137 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E3B9C`, `fn_800E3C54` | 184 each | 84.6 | same `fn_8013ED60`/`fn_8013EE54` calls, case-0 `fn_800E34F4` reload and dirty bits 0x400/0x40; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3D0C` | 180 | 84.2 | copy top matrix: same stack selection and `fn_800A6E3C` copy; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3EF4` | 284 | 76.6 | same virtual calls (slots 0x30C x3 with 0/1/2, 0x2D4 with 640x480 and 0.0f/1.0f, 0x2E0, 0x36C, 0x350) and `fn_800E43A8`, dirty set to -1; vtable-load register and float-argument schedule differ (69 vs 71 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E4010` | 120 | 93.2 | same `fn_800DF858`, virtual slot 0x36C call, 16 `fn_800E9928` calls and `fn_800B33CC`; schedule around the virtual call differs |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
@@ -1895,4 +1912,59 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igA_800B461C.cpp` | `fn_800B461C` | 2412 | 80.93 | GX vertex-array setup: same vtable slots 0x340/0x58, override-object resolution at +0x10/+0x14, mesh+0x34 format-word rebuild (bits from the slot-0x58 flags word), the 8-slot format cache at +0x528..+0x550 via fn_800B44E0, the skinning paths through fn_800B4188/4284/4368/43F4 into the +0x470 bounce buffer with DCFlushRange, the colour-mode dispatch on +0x4F4 (fn_8019040C/fn_80190500/fn_80190638) and the attribute 13+ loop; mwcc schedules the mode/element-size selects and the colour-mode compare chain differently and folds retail's two identical normal-pointer reload arms (audit: 20, aligned li/cmpwi/addi only) |
+### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
+
+Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
+`Equivalent` because of `fn_801B00B0`; `fn_801AFE60`, `fn_801AFF88`,
+`fn_801B008C`, `fn_801B0438`, `fn_801B045C` and `fn_801B06BC` match byte for
+byte (100%) and are not listed.
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFBAC` | 692 | 26.5 | 8x8x8 matrix product twice (second result stored transposed) with the same k-ascending fmadd accumulation; retail fully unrolls with two accumulators per pair, scalar triple loop here |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFE88` | 256 | 60.6 | builds the DCT matrix (row scale sqrt(2)/4 then 0.5, `cos(i*(pi/8)*(j+0.5))`) plus its transpose and stores the version-string pointer at +0x400; retail uses the 2^52 int-to-double magic and unrolled stores, mwcc folds conversions differently |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFF9C` | 240 | 42.9 | 64-byte index shuffle through the divmod-by-8 permutation (including the retail >=256 trap loop); helper spells out the compiler's divmod sequence in scalar form, pair loop restructured |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B00B0` | 904 | 3.3 | six-channel two-stage paired transform: constants sqrt(2)/2.6131260/1.0823922/0.7653668 from `lbl_8022D7C8` appear as float literals, ps_merge store order and the striding second-stage loads reproduced lane by lane, ps_sel +/-0.5 bias and GQR7 s16 quantization as a saturating truncating cast; scalar loop code cannot reproduce the paired-single instruction stream |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B046C` | 592 | 29.4 | zeroes `lbl_80279D88`, rebuilds the matrix, then for each of 64 rows pushes the diagonal `1/table[v]` vector through `fn_801AFE60` and scatters floats into the shuffled row; retail unrolls by 4 (build) and 2 (scatter), loops here |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B06E4` | 260 | 44.9 | scatters the 64 doubles at `lbl_80279B88` to floats at shuffled indices; retail pairs two index conversions per iteration |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801B07E8` | 380 | 29.1 | publishes the version-string pointer to `lbl_80279B80`, fills `lbl_80279B88` with the `lbl_801EB850` outer product in 16-entry blocks, then calls `fn_801B046C`; retail unrolls the 8 constant loads/multiplies per lane |
+### CRI MPS copy block (2026-12-15, card 24)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801bce54.cpp` | `fn_801BCE54` | 636 | 9.7 | six-plane copy/add: retail uses `lfd`/`stfd` chunk copies and paired-single saturating adds with `dcbz` cache ops (and tests the sign bit of a left-shifted flags word per plane); plain byte-copy and saturating byte-add loops reproduce the copies/adds without the cache ops |
+| `cri/cri_801bce54.cpp` | `fn_801BD0D0` | 392 | 28.4 | same init-hook call (+0x290/+0x308), table loads (lbl_8027F920/lbl_8027F940 indexed by the +0x19C count and rectangle low bits), context stores (+0xCC+0x18/0x20/0x24/0x28) and step calls (audit score 2, one aligned `addi`); register allocation and scheduling differ throughout |
+| `cri/cri_801bce54.cpp` | `fn_801BD258` | 216 | 85.4 | two fn_801BD0D0 setups (+0x234/+0x2C0, +0x244/+0x2E4), plane-table fixups from +0x264, fn_801BCA5C tail call; same calls and displacements, aligned `addi` pairing differs (audit 8) |
+| `cri/cri_801bce54.cpp` | `fn_801BD330`, `fn_801BD3E4` | 180, 180 | 89.7 | one fn_801BD0D0 setup, plane fixups, fn_801BCE54 tail call; same calls/displacements, one aligned `addi` pairs differently (audit 2 each) |
+| `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 2.1 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain byte loops copy the same 16-byte rows at the same strides |
+| `cri/cri_801bce54.cpp` | `fn_801BD614` | 196 | 31.0 | direct init-hook call (+0x290/+0x308, geometry +0x264, caller's r7 forwarded), plane fixups, fn_801BD498 call with the +0x40 word; same calls/displacements (audit 12, aligned-pairing artifacts), register allocation differs (retail keeps self/planes/geometry in r30/r31/r29) |
+### CRI MPS/GC conversion kernels (2026-12-15, card 36)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801ca0f4.cpp` | `fn_801CA0F4` | 556 | 17.8 | rounded 2x2 average `(a[k]+a[k+1]+b[k]+b[k+1]+2)>>2` over 16 stride rows into the dst scatter (two 8-byte halves, +0x40 apart, +0x80 after every eighth row; audit 29, the difference is retail's unrolled `lbz` offsets and `rlwinm`/`rlwimi` packing vs the byte loop; no calls or data symbols on either side) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA320` | 1136 | 6.5 | rounded neighbour average `(s[k]+s[k+1]+1)>>1` (the SWAR `(a&b)+(((a^b)&0xFEFEFEFE)>>1)+((a^b)&0x01010101)` per word): retail's `src&3` dispatch only picks load widths, the byte semantics are case-invariant; audit 36 is the missing unrolled word displacements |
+| `cri/cri_801ca0f4.cpp` | `fn_801CA790` | 1216 | 9.1 | rounded two-source average `(a[k]+b[k]+1)>>1` under the same dst scatter and `src&3` alignment dispatch; retail unrolls four SWAR averages per row (audit 52, word displacements only, no calls/symbols differ) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CAC50` | 1632 | 7.6 | plain 16x16 byte copy under the same dst scatter, dispatched on `src&7` via jumptable_8022E498 with the retail effective-stride masking preserved (case 0 `&~7`, case 4 `&~3`, cases 2/6 `&~1`, odd cases unmasked); retail's five alignment variants are `lfd`/`stw`-unrolled or word-realigning loops (audit 127, displacements only) |
+| `cri/cri_801ca0f4.cpp` | `fn_801CB2B0` | 44 | 94.4 | copies the four words at `lbl_801EBC48` (all zero in retail .rodata) to ctx+0x34..0x43; same loads/stores (audit clean), mwcc swaps the first two load registers/schedule |
+
+### Slot manager unit igMeta_800F61A8 (2026-12-15, card 13)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_800F61A8.cpp` | `fn_800F61D0` | 156 | 47.1 | entry reset walk, pending/deferred counts cleared, fn_800F758C, pool cursor cleared; loop counter materialised as a byte offset (addi 4) where retail keeps both index and offset; same calls and accesses (audit: that addi) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F626C` | 216 | 92.5 | lazy lbl_8023EC04 list append and the fn_800627B4 "simpleLightManagementState" s8 fetch/store on the ref +0x3C; the li 7 / li 0 argument loads are scheduled in the opposite order (audit: that li pair) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6344` | 200 | 87.5 | linear find in lbl_8023EC04, fn_800288A4 removal, release-and-null the list at count 0, fn_80058A3C; same calls and accesses, register allocation differs (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F640C` | 88 | 95.5 | release lbl_8023EC00 if set, then null it; same calls and accesses, register allocation differs (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6464` | 336 | 91.3 | gated by lbl_802157C0 and the lbl_802392B8 meta check, fn_8005695C test, +0x1A byte, lazy lbl_8023EC00, linear find, fn_8005B9F8 append, then fn_800F65B4(mgr, ref) per lbl_8023EC04 entry; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F65B4` | 900 | 83.8 | offsets-table grow at +0x44/+0x48, fn_80123AE8 count or +0x38-object vtable +0x50/+0x70 count (min 1), both parallel lists resized, per-item wrapper from fn_800F7CBC(fn_8005A8B4(mgr)) assigned into +0x14/+0x1C/+0x24 and both lists with the retail addRef/release order spelled out; two aligned addi constants pair differently (audit: those addi) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6938` | 520 | 60.6 | assign +0x38/+0x34 with addRef/release, manager vtable +0x50 call, both lists released and zeroed with counts cleared, +0xC zeroed, then fn_800F65B4(mgr, ref) per lbl_8023EC00 entry; same calls and accesses, the two clear loops are fused (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6B40` | 464 | 66.0 | pending (+0x18) indices resolved through the +0x10 entries and their indexed/last/default values into the out list, deferred (+0x2C) prefix copied first when +0x3C is set, changed values only (+0x24 updated), both counts reset via the fn_800282F4 resize-if-needed pattern; one aligned addi differs (audit: that addi) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6D38` | 632 | 71.9 | out list rebuilt from the +0x1C pending indices (index into +0x20, value into out, +0x28 cleared when unchanged), counts set, then +0x1C/+0x20 swapped through counted temporaries and +0x08 cleared; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F6FB0` | 792 | 70.3 | key at ref +0x10, deferred append when +0x3C==1, else sorted find in +0x24 or insert via fn_80087A38/fn_800286D8 into +0x24/+0x28, wrapper +0x10 assigned and vtable +0x74 called, entry append (with +0x18 mark when the flag is set) and fn_800F7BCC; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F72C8` | 708 | 74.8 | mode-1 pool path (fn_8012E2EC growth, wrapper +0x10 assign, vtable +0x74 with ref +0x14==0, deferred append) or sorted find then pop: +0x1C callback on the last value (only when it is the ref, in the flagged path), count decrement, +0x18 reset at equality, fn_800F7BCC; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F758C` | 196 | 71.2 | per sorted key, the entry's wrapper (+0x14) has its +0x10 released and nulled, index from the lbl_80239530 meta word at +8 through +0x44; +0x24/+0x28 counts cleared; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F7650` | 388 | 77.0 | null key returns 0; sorted find in +0x24, lazy lbl_80239530 meta ensure (fn_80091F80), entry value by the indexed/last/default rule, returns its +0x14 byte; one aligned li (-1 vs 0) differs (audit: that li) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
+| `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |

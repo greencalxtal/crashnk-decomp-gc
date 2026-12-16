@@ -17,9 +17,9 @@ extern igU8 lbl_8023A278[];
 
 void fn_801930DC(void*, igF32, igF32, igF32, igF32);
 igU32 __cvt_fp2unsigned(igF32);
-void fn_8018F5DC(igU32, igU32);
-void fn_8018FDA8(void*, igU32);
-void fn_8018FAFC(const void*, igU32);
+void GXSetDispCopyDst(igU32, igU32);
+void GXCopyDisp(void*, igU32);
+void GXSetCopyClear(const void*, igU32);
 void GXSetColorUpdate(igU8);
 void GXSetAlphaUpdate(igU8);
 void GXSetZMode(igU8, igU8, igU8);
@@ -57,7 +57,7 @@ struct Self {
 
 // Publish the packed color at 0x3F0: the retail code stores the four bytes in
 // big-endian order (R, R, G, A as it builds them) and hands them to
-// fn_8018FAFC with the alpha factor at 0x408.
+// GXSetCopyClear with the alpha factor at 0x408.
 static void publishColor(Self* self) {
     igU32 packed = self->f3F0;
     igU8 rgba[4];
@@ -65,7 +65,7 @@ static void publishColor(Self* self) {
     rgba[1] = (igU8)packed;
     rgba[2] = (igU8)(packed >> 8);
     rgba[3] = (igU8)(packed >> 24);
-    fn_8018FAFC(rgba, __cvt_fp2unsigned(lbl_801E719C * self->f408));
+    GXSetCopyClear(rgba, __cvt_fp2unsigned(lbl_801E719C * self->f408));
 }
 
 extern "C" void fn_800B2478(Self* self, igS16 a, igS16 b, igS16 c, igS16 d,
@@ -137,12 +137,12 @@ extern "C" void fn_800B25B0(Self* self, igU32 mask) {
     if (mask & 2)
         self->f40C = self->f408;
 
-    fn_8018F5DC(0, 0);
+    GXSetDispCopyDst(0, 0);
     GXSetColorUpdate((mask & 1) ? 1 : 0);
     GXSetAlphaUpdate((mask & 1) ? 1 : 0);
     GXSetZMode(1, 7, (mask & 2) ? 1 : 0);
-    fn_8018FDA8((void*)(((igU32)lbl_80239D58 + 31) & ~31u), 1);
-    fn_8018F5DC((igU16)self->f428, (igU16)self->f42A);
+    GXCopyDisp((void*)(((igU32)lbl_80239D58 + 31) & ~31u), 1);
+    GXSetDispCopyDst((igU16)self->f428, (igU16)self->f42A);
     self->f518 |= 1;
     self->f518 |= 2;
 }

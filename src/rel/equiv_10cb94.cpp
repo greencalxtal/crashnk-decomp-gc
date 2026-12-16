@@ -47,8 +47,8 @@ extern "C" void** fn_800E02FC();
 extern "C" void fn_800A66FC(void* a, void* b, void* c, void* d, f32 e, f32 f, f32 g, f32 h, f32 i);
 extern "C" void fn_800A6E80(void* a, void* b, void* c, f32 d);
 extern "C" void fn_800A786C(void* a, void* b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h);
-extern "C" void fn_8018F4BC(s32 a, s32 b, u16 c, s32 d);
-extern "C" void fn_8018F5DC(u16 a, s32 b);
+extern "C" void GXSetDispCopySrc(s32 a, s32 b, u16 c, s32 d);
+extern "C" void GXSetDispCopyDst(u16 a, s32 b);
 extern "C" void fn_1_13A2DC(void* dst, void* size, void* fmt, ...);
 extern "C" void fn_1_13A368(void* dst, void* fmt, s32 n);
 extern "C" s32 fn_1_9F9C(void* a, void* b);
@@ -62,7 +62,10 @@ extern "C" void fn_1_10AE50(void* out, u8* a, s32 b, void* c);
 extern "C" void fn_1_1E4284(void* a, s32 b, s32 c, f32 d);
 extern "C" void fn_1_1E4830(void* a, void* b, void* c, f32 d, f32 e, void* f);
 
-extern "C" void fn_1_10AD5C(void* arg0, s32 arg1) {
+// Retail home is the tu_10ad5c unit (0x10AD5C), outside this unit's
+// 0x10CB94..0x10D580 range: keep it static so the --non-matching link
+// does not duplicate the auto object's global definition.
+static void fn_1_10AD5C(void* arg0, s32 arg1) {
     void* h = 0;
 
     fn_1_10A750(&h, arg0, lbl_1_data_163B0, S(arg0, 0x1C), 0xFF0000FF, 0xFF00FFFF, arg1);
