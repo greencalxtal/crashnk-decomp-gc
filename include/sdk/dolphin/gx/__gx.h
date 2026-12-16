@@ -16,6 +16,21 @@
 #define GX_WRITE_U32(v) (GXWGFifo.u32 = (v))
 #define GX_WRITE_F32(v) (GXWGFifo.f32 = (v))
 
+#define GX_WRITE_XF_REG(addr, value) \
+    do { \
+        GX_WRITE_U8(0x10); \
+        GX_WRITE_U32(0x1000 + (addr)); \
+        GX_WRITE_U32(value); \
+    } while (0)
+#define GX_WRITE_XF_REG_2(addr, value) GX_WRITE_U32(value)
+#define GX_WRITE_XF_REG_F(addr, value) GX_WRITE_F32(value)
+#define GX_WRITE_SOME_REG4(a, b, c, addr) \
+    do { \
+        GX_WRITE_U8(a); \
+        GX_WRITE_U8(b); \
+        GX_WRITE_U32(c); \
+    } while (0)
+
 #define GX_WRITE_RAS_REG(value) \
     do { \
         GX_WRITE_U8(0x61); \
@@ -116,10 +131,27 @@ typedef struct __GXData_struct {
 } GXData;
 
 extern GXData* const gx;
+#define __GXData gx
 extern u16* __peReg;
 
 #define GX_GET_PE_REG(offset) (__peReg[(offset)])
 #define GX_SET_PE_REG(offset, val) (__peReg[(offset)] = (val))
+
+/* GXFifo */
+typedef struct __GXFifoObj {
+    u8* base;
+    u8* top;
+    u32 size;
+    u32 hiWatermark;
+    u32 loWatermark;
+    void* rdPtr;
+    void* wrPtr;
+    s32 count;
+    u8 bind_cpu;
+    u8 bind_gp;
+} __GXFifoObj;
+
+void __GXSaveCPUFifoAux(__GXFifoObj* realFifo);
 
 /* GXAttr */
 void __GXSetVCD(void);

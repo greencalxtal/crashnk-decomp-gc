@@ -1964,3 +1964,15 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+| `sdk/gx/GXDisplayList.c` | `GXBeginDisplayList` | 200 | - | 2003 drop differs from the dolsdk2004 source (0xCC vs 0xC8); same algorithm and state fields, ported from dolsdk2004 |
+| `sdk/gx/GXDisplayList.c` | `GXEndDisplayList` | 212 | - | 2003 drop differs from the dolsdk2004 source (0xC4 vs 0xD4); same algorithm, ported from dolsdk2004 |
+| `sdk/gx/GXDisplayList.c` | `GXCallDisplayList` | 112 | - | same algorithm, different code words from the dolsdk2004 source |
+| `sdk/gx/GXTransform.c` | `GXSetProjection` | 180 | - | 2003 drop GXTransform.o differs from the dolsdk2004 source; behaviour ported from dolsdk2004 |
+| `sdk/gx/GXTransform.c` | `GXSetProjectionv` | 192 | - | 2003 drop differs (0x9C vs 0xC0); same projection state update |
+| `sdk/gx/GXTransform.c` | `GXLoadPosMtxImm` | 80 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXLoadNrmMtxImm` | 80 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXLoadTexMtxImm` | 180 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXSetViewportJitter` | 260 | - | 2003 drop inlines __GXSetViewport; C version writes the same XF register |
+| `sdk/gx/GXTransform.c` | `GXGetViewportv` | 36 | - | same fields read, different schedule |
+| `sdk/gx/GXTransform.c` | `GXSetScissor` | 144 | - | same SU scissor registers, different schedule |
+| `sdk/gx/GXTransform.c` | `GXSetScissorBoxOffset` | 64 | - | same offset register, different schedule |

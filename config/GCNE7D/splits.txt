@@ -12290,6 +12290,12 @@ sdk/gx/GXFrameBuf.c:
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
+sdk/gx/GXDisplayList.c:
+	.text       start:0x80192ACC end:0x80192CD8
+
+sdk/gx/GXTransform.c:
+	.text       start:0x80192CD8 end:0x8019327C
+
 main/twins/t_80194fd4.cpp:
 	.text       start:0x80194FD4 end:0x80194FFC
 
