@@ -2088,3 +2088,12 @@ byte (100%) and are not listed.
 |---|---|---|---|---|
 | `ig/igMeta_80126C10.cpp` | `fn_80126C2C` | 660 | 91.7 | push/check/pop walk over the arg2 +0x24 lists with the +0x2C bitset test, fn_800282F4 grow, fn_800F7BCC per push/pop, fn_801362B8/fn_80136080 ==2 checks and the +0x1C entry callback on a matching last value; same instructions and calls throughout, register allocation differs (retail spills the pushed ref to the stack, _savegpr_16 vs _savegpr_15, and computes the last-index offset as (count-1)<<2; audit clean). fn_80126C10 (28 B) matches at 100 % |
 | `ig/igA_800EBBF0.cpp` | `fn_800EBBF0` | 932 | 91.8 | +0xFC matrix copies and +0xFD vector pushes with the vtable +0x50/+0x54/+0x58/+0x5C/+0x60/+0x68 calls in retail order; 2 instructions shorter (retail cntlzw/extrwi count test and lwzx items[count-1] vs cmplwi and folded lwz -4) and self/arg1 held in swapped r30/r31 (audit clean) |
+| `rel/equiv_8afa0.cpp` | `fn_1_8AFA0` | 740 | 98.0 | constructor: same calls, kind select 6/7/8, world body-list swap-erase; retail stwux stack realignment prologue and register allocation differ |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B284` | 32 | 99.0 | element reset callback; stores scheduled the same, only reloc/reg order may differ |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B2A4` | 144 | 98.0 | deleting destructor; same call order |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B334` | 1112 | 87.0 | placement: same calls and offsets; retail f31 spill, stwux realignment and FP scheduling not reproduced |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B78C` | 68 | 98.0 | quaternion store then fn_1_8B7D0 |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B7D0` | 336 | 95.0 | normalise: sqrtf expands to the frsqrte Newton sequence; retail stores a stale f0 at +0x8C, ours copies +0x7C |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B920` | 168 | 96.0 | matrix store; call-argument address setup order differs |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B9C8` | 312 | 93.0 | basis vectors: same fn_1_2F1D44 calls; stack temporaries laid out differently, no stwux realignment |
+| `rel/equiv_8afa0.cpp` | `fn_1_8BB00` | 376 | 92.0 | push along forward axis: same calls; stwux realignment and temporary order differ |
