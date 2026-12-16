@@ -1964,3 +1964,10 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+
+### Slot manager unit igMeta_800F79B4 (2026-12-16, card 196)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_800F79B4.cpp` | `fn_800F7A50` | 188 | 77.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], mark +0x18 when unset, append the ref (resize-if-needed) and fn_800F7BCC; same calls and accesses, register allocation differs (audit clean) |
+| `ig/igMeta_800F79B4.cpp` | `fn_800F7BCC` | 224 | 99.0 | append the index to the +0x18 and +0x1C pending lists once each (+0x20/+0x28 flags), then set the +0x08 dirty byte; same calls and accesses, the first append's array/count registers are swapped (audit clean) |
