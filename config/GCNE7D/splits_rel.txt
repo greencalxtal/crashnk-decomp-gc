@@ -1938,7 +1938,10 @@ rel/twins/t_033138.cpp:
 	.text       start:0x00033138 end:0x000331A4
 
 auto/tu_0331a4.cpp:
-	.text       start:0x000331A4 end:0x0003416C
+	.text       start:0x000331A4 end:0x00034100
+
+rel/rel_34100.cpp:
+	.text       start:0x00034100 end:0x0003416C
 
 rel/rel_3416c.cpp:
 	.text       start:0x0003416C end:0x00034178
