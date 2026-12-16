@@ -1914,6 +1914,17 @@ object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
 |---|---|---|---|---|
 | `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 84.9 | texture-slot assignment: same leading-enable count, kept/new slot masks, the 20-slot free search with GXInitTexObjCI (wrap tables lbl_80212D24, mipmap bool, slot as tlut) + fn_80190FB4, stamp-bump overflow reassign loop and the two fn_80190F18 map loops through lbl_8023B750; register allocation differs (audit: one lwzx-vs-lwz 0x88 access) |
 | `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 84.5 | GX material setup: same Tev op/in tables off lbl_80212A50, ind-mode switch with the 0x18-byte fn_80191738 copy, the three coord-gen passes (matrix copy/identity, row patches, PSMTXScale/Trans/Concat, GXLoadTexMtxImm/Nrm and GXSetTexCoordGen2 argument sets per genMode 0/1/2/3/5/6/7), ind-stage and TevOrder loops, tail stage and empty-material fallbacks; GXSetTexCoordGen2 li constants pair differently across the switch cases (audit: 6, all in fn_800E6714) |
+Merge note (card 53): this branch and origin/main both implemented
+0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
+main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded
+averages `(a+b+1)>>1`, higher fuzzy scores) and the branch duplicate is
+dropped so each symbol is defined once; see the
+"CRI MPS/GC conversion kernels" rows below. The branch gate fix stands:
+the `--non-matching` link was broken on the base branch pre-existing
+that unit -- `igArena_1abd0` defined `lbl_801E63D8`/`lbl_801EEC38`
+(now `extern`, owned by the auto rodata/data units) and
+`rel/equiv_10cb94.cpp` defined `fn_1_10AD5C` (now only declared; it
+belongs to `auto/tu_10ad5c.cpp`).
 ### CRI DCT/GC unit (2026-12-15, task_7e2e3734803e)
 
 Unit `ig/igMeta_801AFBAC.cpp` (0x801AFBAC..0x801B0964, CRI DCT codec) stays
