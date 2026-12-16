@@ -3127,7 +3127,7 @@ auto/tu_06c198.cpp:
 rel/rel_6c2fc.cpp:
 	.text       start:0x0006C2FC end:0x0006C33C
 
-auto/tu_06c33c.cpp:
+rel/rel_6c33c.cpp:
 	.text       start:0x0006C33C end:0x0006C3A8
 
 rel/rel_6c3a8.cpp:
