@@ -28,10 +28,14 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 
 Each range escalates after its attempts at a tier are used up:
 `opencode/muse-ember-1.1-free` (x2) -> `opencode-go/deepseek-v4.1-flash`
--> `claude-sonnet-5-5` -> `claude-opus-5-5` (hot code only). A model that hits its usage
-limit cools down (6 h) and its `provider_fallback` models take over; that is
-not counted as an attempt. A range with no tier left is parked
-(`fac park`).
+-> `claude-sonnet-5-5` -> `claude-opus-5-5` (hot code only). Provider failures are not
+counted as attempts. A unit that hits a rate limit or a server error (5xx, overloaded)
+is retried on the same model after backoff (`provider_retry`: 2, 5, 10 min, 3 retries).
+This retry applies only to opencode workers. When the retries are used up the model cools down
+(6 h for limits, 20 min for errors) and its `provider_fallback` models take over (muse-ember -> subq-savant
+-> deepseek). Claude limits keep the old behaviour: the model cools down at once. When Claude is out of
+budget (`usage.claude_allowed`) or its model is cooled, Claude tiers are skipped and the unit keeps going on
+the free ladder without an attempt limit. A range with no tier left is parked (`fac park`).
 
 ## Orca
 
