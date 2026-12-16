@@ -1806,7 +1806,7 @@ auto/tu_02d2d8.cpp:
 rel/rel_2d79c.cpp:
 	.text       start:0x0002D79C end:0x0002D7D0
 
-auto/tu_02d7d0.cpp:
+rel/rel_2d7d0.cpp:
 	.text       start:0x0002D7D0 end:0x0002D83C
 
 rel/rel_2d83c.cpp:
