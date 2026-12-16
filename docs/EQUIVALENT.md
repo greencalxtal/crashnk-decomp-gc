@@ -1811,6 +1811,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_800E327C.cpp` | `fn_800E3EF4` | 284 | 76.6 | same virtual calls (slots 0x30C x3 with 0/1/2, 0x2D4 with 640x480 and 0.0f/1.0f, 0x2E0, 0x36C, 0x350) and `fn_800E43A8`, dirty set to -1; vtable-load register and float-argument schedule differ (69 vs 71 instructions) |
 | `ig/igA_800E327C.cpp` | `fn_800E4010` | 120 | 93.2 | same `fn_800DF858`, virtual slot 0x36C call, 16 `fn_800E9928` calls and `fn_800B33CC`; schedule around the virtual call differs |
 
+### Havok animation channel unit (task card 251)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `auto/tu_2aaa98.cpp` | `fn_1_2AAA98` | 456 | 83.9 | resync + per-sample broadcast: same fn_1_2AA8D8/fn_1_2AA8E0 pair, fn_1_264330/fn_1_265CB8 debug-print no-op, fabsf/floor/ceil wrap and slot-0x30 call, then fn_1_2AB768; mwcc colours t/1.0f as f31/f30 swapped, keeps the loop counters in r27/r29 instead of r28/r29, and drops the frsp after fabs; retail also pre-initialises one word of the slot-0x30 return buffer |
+| `auto/tu_2aaa98.cpp` | `fn_1_2AAC60` | 112 | 85.7 | same +0x70 null test and fn_1_27B270/fn_1_27B204/fn_1_27B30C probe returning `+0x4 != 0`; retail's non-zero test is the `(x \| -x) >> 31` idiom (source form not reproduced) and the null case branches to the shared epilogue instead of an early return |
+| `auto/tu_2aaa98.cpp` | `fn_1_2AADA4` | 272 | 96.3 | resolver factory: same kind switch (0 -> 0x28 NaiveResolver vtable lbl_1_data_37C24, 1 -> 0x38, 2 -> 0x44, 3 -> 0x34), +0x4 size store and per-kind constructor, then fn_1_2AAD44; only the r30/r31 colouring of self and the allocation temporary differs |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
