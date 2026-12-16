@@ -1,7 +1,7 @@
 // Engine unit .text 0x800B4F90..0x800B8BC0: the primitive renderer.
 // Sends `count` vertices starting at `start` to the GX FIFO (direct stores
 // to 0xCC008000) in the vertex format held in the object's format word
-// (+0x554), after the opcode word `mode` is pushed via fn_8018F18C.
+// (+0x554), after the opcode word `mode` is pushed via GXBegin.
 //
 // Three emission paths, selected by object state:
 //   - chunked quads (byte at +0x558 set): vertices are converted in chunks
@@ -114,7 +114,7 @@ void fn_800A6E3C(void*, void*, void*);
 void fn_800A8D9C(void*, void*, void*, s32);
 void fn_800B4188(Vec3*, s32, f32*, f32*, u8*, s32, Vec3*);
 void fn_800B4284(Vec3*, s32, f32*, u8*, s32, Vec3*);
-void fn_8018F18C(s32, s32, s32);
+void GXBegin(s32, s32, s32);
 void fn_800B8BC0();
 AllocObj* fn_8005A8B4(Self*);
 }
@@ -292,7 +292,7 @@ extern "C" void fn_800B4F90(Self* a, s32 count, s32 start, s32 mode) {
                         ox = *(f32*)(a->unk42C->unk8->unk3C + (cur + j) * 4);
                         oy = ox;
                     }
-                    fn_8018F18C(0x98, a->unk550, 4);
+                    GXBegin(0x98, a->unk550, 4);
                     fifoF(p->unk0 - ox);
                     fifoF(p->unk4 + oy);
                     fifoF(p->unk8);
@@ -351,7 +351,7 @@ extern "C" void fn_800B4F90(Self* a, s32 count, s32 start, s32 mode) {
         if (count >= 0xFFFF) {
             count = 0xFFFE;
         }
-        fn_8018F18C(mode, a->unk550, (u16)count);
+        GXBegin(mode, a->unk550, (u16)count);
         if ((fmt & 0x40000000) != 0) {
             s32 texcount = (s32)((ref->unk34 >> 3) & 7);
 
@@ -468,7 +468,7 @@ extern "C" void fn_800B4F90(Self* a, s32 count, s32 start, s32 mode) {
             count = 0xFFFE;
         }
         fmt = a->unk554;
-        fn_8018F18C(mode, a->unk550, (u16)count);
+        GXBegin(mode, a->unk550, (u16)count);
         boneStride = 0;
         if ((u8)flagWord != 0) {
             boneStride = (s32)((*ref->unk0->unk58(ref) >> 4) & 0xF);
