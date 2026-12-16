@@ -707,7 +707,7 @@ rel/rel_130bc.cpp:
 rel/twins/t_013290.cpp:
 	.text       start:0x00013290 end:0x000132C8
 
-auto/tu_0132c8.cpp:
+rel/rel_132c8.cpp:
 	.text       start:0x000132C8 end:0x00013EA0
 
 rel/rel_13ea0.cpp:
