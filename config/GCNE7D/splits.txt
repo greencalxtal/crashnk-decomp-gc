@@ -12735,4 +12735,4 @@ main/twins/t_801e6110.cpp:
 	.text       start:0x801E6110 end:0x801E6118
 
 runtime/__mem.c:
-	.init       start:0x80003100 end:0x80003238
+	.init       start:0x80003100 end:0x8000328C
