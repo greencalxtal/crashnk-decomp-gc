@@ -2052,3 +2052,10 @@ byte (100%) and are not listed.
 | `ig/igMeta_800FCF50.cpp` | `fn_800FDEA8` | 624 | 85.1 | entry default through fn_800AD8E4, frsqrte-Newton sqrt (lbl_801E7B58/60 constants), distance bands at +0x58/+0x5C into fn_8011BF54 modes 0-3, tail fn_800FF100; the switch checks case 1 first and the lbl_80239590 global load is folded into the lwz offset (audit: those two) |
 | `ig/igMeta_800FCF50.cpp` | `fn_800FE118` | 1484 | 72.9 | mode dispatch (0 / 1-8 / 9-16 / 17+) over the three pools with prototype copy via fn_800A67F4 or vtable +0x74, registration and the +0x64 assignment shared as helpers; register allocation differs (audit clean) |
 | `ig/igMeta_800FCF50.cpp` | `fn_800FE6E4` | 280 | 64.4 | same mode dispatch as fn_800FE118, entry callback/pop and fn_800F7BCC, returns 2 only when fn_801362B8(owner) is 2; cmpwi check order and register allocation differ (audit: that cmpwi pair) |
+
+### HUD widget pulse and element state machine (2026-12-16, card 64)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/equiv_eb5ac.cpp` | `fn_1_EB5AC` | 944 | 76.2 | HUD widget pulse: same calls (fn_1_EC524 flag test, fn_1_1031B8 event, fn_800AAE38/fn_1_6C3A8 orientation, fn_1_6C4B4/fn_800A70F4 scale), field offsets (+0xE4/+0x60 draw pick, +0xEC timer, +0xF0 toggle, +0x150 cooldown), 3000 ms cooldown and flag clears at +0x1D8, and the <= 0 reset compare; mwcc colours self/draw and schedules the int-to-float dt and clamp-arithmetic differently (audit clean) |
+| `rel/equiv_eb5ac.cpp` | `fn_1_EB95C` | 968 | 92.7 | HUD element position state machine: same calls (fn_1_4EDC8 lookup, fn_1_EC3D4 active test, fn_800AD840 lerp between the +0x108/+0x128 vectors with the +0x100 progress, fn_1_ED0E8 publish), +0x2C vtable visibility on self and the +0xF4 child, all six state transitions and timer compares; only float register choices in the subtract/fmadds sequences differ (audit clean) |

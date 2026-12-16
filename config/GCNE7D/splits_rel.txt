@@ -7426,7 +7426,7 @@ rel/equiv_ea9ac.cpp:
 rel/equiv_eb194.cpp:
 	.text       start:0x000EB194 end:0x000EB5AC
 
-auto/tu_0eb5ac.cpp:
+rel/equiv_eb5ac.cpp:
 	.text       start:0x000EB5AC end:0x000EBD24
 
 rel/equiv_ebd24.cpp:
