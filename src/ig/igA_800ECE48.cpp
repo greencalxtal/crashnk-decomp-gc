@@ -616,7 +616,8 @@ extern "C" void fn_800EE1DC(Self* self, u8 value) {
 
 // Read a 4x4 matrix from the player (vtable 0x50), then split it into a
 // quaternion and a translation.
-extern "C" s32 fn_800EE1E4(Self* self, V4* outQuat, V3* outTrans, s32 a4, s32 a5) {
+extern "C" s32 fn_800EE1E4(Self* self, V4* outQuat, V3* outTrans, s32 unused, s32 a4,
+                          s32 a5) {
     M44 m;
     s32 ret = ((s32 (*)(Self*, M44*, s32, s32))self->vtable[0x50 / 4])(self, &m, a4, a5);
     fn_800AAAA8(outQuat, &m);
@@ -633,8 +634,8 @@ extern "C" s32 fn_800EE258(Self* self, V4* outQuat) {
 }
 
 // Same as fn_800EE1E4 through the 0x54 entry point, with two extra args.
-extern "C" s32 fn_800EE2AC(Self* self, V4* outQuat, V3* outTrans, s32 a4, s32 a5, s32 a6,
-                          s32 a7) {
+extern "C" s32 fn_800EE2AC(Self* self, V4* outQuat, V3* outTrans, s32 unused, s32 a4,
+                          s32 a5, s32 a6, s32 a7) {
     M44 m;
     s32 ret = ((s32 (*)(Self*, M44*, s32, s32, s32, s32))self->vtable[0x54 / 4])(self, &m, a4,
                                                                               a5, a6, a7);
