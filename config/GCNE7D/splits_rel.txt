@@ -181,7 +181,7 @@ rel/rel_7228.cpp:
 rel/rel_72b4.cpp:
 	.text       start:0x000072B4 end:0x000073CC
 
-auto/tu_0073cc.cpp:
+rel/rel_73cc.cpp:
 	.text       start:0x000073CC end:0x00007A0C
 
 rel/twins/t_007a0c.cpp:
