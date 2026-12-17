@@ -28,10 +28,37 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 
 Each range escalates after its attempts at a tier are used up:
 `opencode/muse-ember-1.1-free` (x2) -> `opencode-go/deepseek-v4.1-flash`
--> `claude-sonnet-5-5` -> `claude-opus-5-5` (hot code only). A model that hits its usage
-limit cools down (6 h) and its `provider_fallback` models take over; that is
-not counted as an attempt. A range with no tier left is parked
-(`fac park`).
+-> `claude-sonnet-5-5` -> `claude-opus-5-5` (hot code only). Provider failures are not
+counted as attempts. A unit that hits a rate limit or a server error (5xx, overloaded)
+is retried on the same model after backoff (`provider_retry`: 2, 5, 10 min, 3 retries).
+This retry applies only to opencode workers. When the retries are used up the model cools down
+(6 h for limits, 20 min for errors) and its `provider_fallback` models take over (muse-ember -> subq-savant
+-> deepseek). Claude limits keep the old behaviour: the model cools down at once. When Claude is out of
+budget (`usage.claude_allowed`) or its model is cooled, Claude tiers are skipped and the unit keeps going on
+the free ladder without an attempt limit. A range with no tier left is parked (`fac park`).
+
+**Routing (Claude first, SubQ Savant free when Claude is out).** `tiers[0]` is `opencode/subq-savant-1.4-free`
+(`only_when_claude_out`, no other free model in `provider_fallback`). It takes a unit only while Claude has no budget
+(`usage.claude_allowed`) or its models are cooled down; otherwise Claude does the work. The start tier of a batch is deterministic: the first rule of `routing.rules` in `factory.json` whose conditions
+all hold (same batch and history, same tier):
+
+| Order | Condition | Start tier |
+|---|---|---|
+| 1 | an earlier real attempt on the range | `claude-sonnet-5-5`, effort medium |
+| 2 | batch >= 4096 B | Sonnet |
+| 3 | a function >= 1200 B | Sonnet |
+| 4 | hot and batch >= 2048 B | Sonnet |
+| 5 | anything else | `claude-haiku-5-5`, CLI default effort (no `--effort` flag) |
+
+The unit then climbs `routing.ladder` (haiku -> sonnet -> opus, opus only for hot code) as each tier's attempts are
+used up. A failed gate escalates one step the same way (back to Claude when it has budget again). With Claude out and
+SubQ spent or cooled the unit waits, it is not parked; a model that is missing (`Model not found`) cools for 12 h and
+the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rate limits and 5xx. There are 4 Claude slots (`fac-claude1..4`) and 4 free ones; the weekly cap (`budget.claude_weekly_cap_pct`) is what limits throughput.
+
+**Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep) until its `until` epoch, then
+the file's normal values apply again with no action. Current boost (until 2026-12-22 14:00 CET, the weekly Claude
+reset): 6 Claude + 6 free slots, weekly cap 90 % without pacing, 5 h cap 95 %, usage probe every 15 min,
+integration every 20 min with up to 10 jobs per batch. Remove the key to end it early.
 
 ## Orca
 
