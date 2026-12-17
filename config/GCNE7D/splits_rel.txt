@@ -267,7 +267,7 @@ auto/tu_009994.cpp:
 rel/rel_9ab4.cpp:
 	.text       start:0x00009AB4 end:0x00009ABC
 
-auto/tu_009abc.cpp:
+rel/rel_9abc.cpp:
 	.text       start:0x00009ABC end:0x00009BA8
 
 rel/twins/t_009ba8.cpp:
