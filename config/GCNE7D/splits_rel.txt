@@ -535,7 +535,7 @@ rel/twins/t_00f8a8.cpp:
 rel/twins/t_00f8b0.cpp:
 	.text       start:0x0000F8B0 end:0x0000F8D0
 
-auto/tu_00f8d0.cpp:
+rel/rel_f8d0.cpp:
 	.text       start:0x0000F8D0 end:0x0000F960
 
 rel/rel_f960.cpp:
