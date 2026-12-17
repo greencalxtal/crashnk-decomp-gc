@@ -325,7 +325,7 @@ auto/tu_00a7fc.cpp:
 rel/twins/t_00a810.cpp:
 	.text       start:0x0000A810 end:0x0000A814
 
-auto/tu_00a814.cpp:
+rel/rel_a814.cpp:
 	.text       start:0x0000A814 end:0x0000A828
 
 rel/twins/t_00a828.cpp:
