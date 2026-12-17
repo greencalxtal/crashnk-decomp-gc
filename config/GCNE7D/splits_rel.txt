@@ -101,7 +101,7 @@ auto/tu_004c14.cpp:
 rel/rel_4dac.cpp:
 	.text       start:0x00004DAC end:0x00004E88
 
-auto/tu_004e88.cpp:
+rel/rel_4e88.cpp:
 	.text       start:0x00004E88 end:0x00005028
 
 rel/rel_5028.cpp:
