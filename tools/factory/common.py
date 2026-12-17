@@ -19,7 +19,15 @@ BRIEF = Path(__file__).with_name("brief")
 
 
 def cfg():
-    return json.loads(CONFIG.read_text())
+    """factory.json; while now < boost.until the keys under "boost" override it (one level deep), then it expires."""
+    c = json.loads(CONFIG.read_text())
+    b = c.get("boost") or {}
+    if b and time.time() < b.get("until", 0):
+        for k, v in b.items():
+            if k in ("until", "_doc"):
+                continue
+            c[k] = {**c.get(k, {}), **v} if isinstance(v, dict) else v
+    return c
 
 
 def now():
