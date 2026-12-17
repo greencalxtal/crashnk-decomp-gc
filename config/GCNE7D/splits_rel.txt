@@ -4582,7 +4582,7 @@ auto/tu_09ef70.cpp:
 rel/equiv_9f420.cpp:
 	.text       start:0x0009F420 end:0x0009F92C
 
-auto/tu_09f92c.cpp:
+rel/equiv_9f92c.cpp:
 	.text       start:0x0009F92C end:0x0009FDD0
 
 rel/twins/t_09fdd0.cpp:
