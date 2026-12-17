@@ -666,11 +666,11 @@ rel/rel_12870.cpp:
 rel/twins/t_0128f8.cpp:
 	.text       start:0x000128F8 end:0x000129E0
 
-auto/tu_0129e0.cpp:
+rel/rel_129e0.cpp:
 	.text       start:0x000129E0 end:0x00012A3C
 	.ctors      start:0x0000002C end:0x00000030
 
-auto/tu_012a3c.cpp:
+rel/rel_12a3c.cpp:
 	.text       start:0x00012A3C end:0x00012B3C
 
 rel/twins/t_012b3c.cpp:
