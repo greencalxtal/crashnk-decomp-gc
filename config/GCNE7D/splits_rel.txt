@@ -107,7 +107,7 @@ auto/tu_004e88.cpp:
 rel/rel_5028.cpp:
 	.text       start:0x00005028 end:0x00005078
 
-auto/tu_005078.cpp:
+rel/rel_5078.cpp:
 	.text       start:0x00005078 end:0x000050B0
 
 rel/rel_50b0.cpp:
