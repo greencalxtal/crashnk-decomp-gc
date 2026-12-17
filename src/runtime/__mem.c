@@ -1,5 +1,6 @@
 typedef unsigned int u32;
 
+void fn_8000DE90(void* dest, int val, u32 count);
 
 __declspec(section ".init") static void __fill_mem(void* dest, int val, u32 count);
 
@@ -73,6 +74,29 @@ __declspec(section ".init") void* memcpy(void* dest, const void* src, u32 count)
         while (--count) {
             *--cdest = *--csrc;
         }
+    }
+    return dest;
+}
+
+// Second memset copy (docs/MSL_TRANSFER.md): same wrapper shape as memset
+// above, but calls the .text copy of __fill_mem at 0x8000DE90. Its only
+// retail caller (TRK buffer init at 0x8000A548) passes (ptr + 0x10, 0, 0x880).
+__declspec(section ".init") void* fn_80003238(void* dest, int val, u32 count) {
+    fn_8000DE90(dest, val, count);
+    return dest;
+}
+
+// Forward-only byte copy: the src >= dest branch of memcpy above, standalone
+// (no direction test). TRK callers pass (dest, src, count) and ignore the
+// return value, but retail keeps dest in r3 throughout, so it returns dest.
+__declspec(section ".init") void* fn_80003268(void* dest, const void* src, u32 count) {
+    const char* csrc = (const char*)src;
+    char* cdest = (char*)dest;
+    csrc--;
+    cdest--;
+    count++;
+    while (--count) {
+        *++cdest = *++csrc;
     }
     return dest;
 }
