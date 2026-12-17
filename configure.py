@@ -1991,6 +1991,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         ],
         "objects": [
             Object(Matching, "rel/evt_handlers_a.cpp"),
+            Object(Matching, "rel/rel_27b300.cpp"),
             Object(Matching, "rel/rel_a33cc.cpp"),
             Object(Matching, "rel/rel_a3e2c.cpp"),
             Object(Matching, "rel/rel_a451c.cpp"),
