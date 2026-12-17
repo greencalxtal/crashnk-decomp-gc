@@ -160,7 +160,7 @@ rel/rel_6ee4.cpp:
 rel/rel_6f94.cpp:
 	.text       start:0x00006F94 end:0x00006FE4
 
-auto/tu_006fe4.cpp:
+rel/rel_6fe4.cpp:
 	.text       start:0x00006FE4 end:0x00007100
 
 rel/rel_7100.cpp:
