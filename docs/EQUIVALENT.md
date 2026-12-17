@@ -2099,3 +2099,10 @@ byte (100%) and are not listed.
 | `rel/rel_6c468.cpp` | `fn_1_6C478` | 60 | 97.0 | returns whether the object's two 64-bit counters at +0xD8/+0xE0 sum to the handle's saved word at +0x44 (bool return; the low-word `addc` consumes entry carry exactly as retail); same instructions, MWCC rotates saved/counter-high registers r4/r5/r6 (audit clean) |
 | `rel/rel_101df8.cpp` | `fn_1_101DF8` | 940 | 60.6 | HUD target lookup: same vtable+0x2C call, fn_1_4EDD8/fn_1_4EDC8 pair, mask-0x40 list walk with the fn_1_1B804 end sentinel and filter inner walk, frsqrte/Newton normalise and dot test, ldict.dct resolution through fn_1_9F9C (empty key at lbl_1_data_1584C otherwise) and the fn_8003D81C-gated fn_1_EDD8C/fn_1_ED0E8 submit; retail materialises the target/pos/dir Vec3s (and copy temps) on the stack and keeps only f31 callee-saved, ours keeps the diff in f29-f31 (audit clean) |
 | `ig/igA_801173DC.cpp` | `fn_801173DC` | 832 | 99.2 | LOD level pick by squared distance: binary search in +0x20, +0x1C object array ref swap, +0x40 bias re-squaring; fn_8011771C (reset) matches, the only differences are the FPR names in the inlined frsqrte square root (retail x=f4/half=f3/three=f2, GC/2.7 x=f2/half=f4/three=f3), same instructions otherwise |
+
+### REL unit rel_11510 (2026-12-17, card 452)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_11510.cpp` | `fn_1_11510` | 108 | 99.6 | vtable call at +0x2C: retail loads the vtable pointer into r12, GC/2.7 loads it into r5 (2 of 27 words); same instructions and call shape (W0.4) |
+| `rel/rel_11510.cpp` | `fn_1_1157C` | 960 | 84.2 | stack layout (name buffer at 0x14 vs retail 0x18), register allocation (self in r27 vs r30) and the schedule around the fn_800451FC/fn_80064E74 calls differ; 228 words vs retail 240, same call sequence and refcount releases (W0.4) |
