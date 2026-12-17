@@ -2105,6 +2105,6 @@ byte (100%) and are not listed.
 | `rel/rel_e7ea4.cpp` | `fn_1_E84B4` | 400 | 67.3 | world-to-screen projection with two fn_800AD8E4 calls and |x|,|y|>=1 reject; int-to-float conversion sequences differ (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E8644` | 484 | 79.5 | HUD widget toggle: three name+id child lookups inlined, vtable+0x2C call and fn_1_10F990; string table lbl_1_data_127D0 offsets 0xBB4/0xBC0/0x244 (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E8828` | 292 | 85.1 | per-slot value by mode (lbl_1_bss_28B0 +0x180 == 4, switch on +0x184); switch layout differs (audit clean) |
-| `rel/rel_e7ea4.cpp` | `fn_1_E894C` | 72 | 94.4 | value of the slot found by fn_1_E8BF0; the id argument is passed through from the caller's r4 in retail, 0 here (audit clean) |
+| `rel/rel_e7ea4.cpp` | `fn_1_E894C` | 72 | 94.4 | value of the slot found by fn_1_E8BF0; id taken as second argument (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E89E4` | 204 | 98.8 | sum of slot values sharing the group of slot id; register naming only (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E8AB0` | 320 | 97.3 | is-max test (group sum when lbl_1_bss_28B0+0x18C set); register naming only (audit clean) |

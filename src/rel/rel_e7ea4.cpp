@@ -331,9 +331,8 @@ extern "C" s32 fn_1_E8828(Hud* h, s32 id) {
     }
 }
 
-extern "C" s32 fn_1_E894C(Hud* h) {
-    // second arg (id) passes through unchanged from the caller's r4 in retail
-    s32 i = fn_1_E8BF0(h, 0);
+extern "C" s32 fn_1_E894C(Hud* h, s32 id) {
+    s32 i = fn_1_E8BF0(h, id);
     if (i < 0) return 0;
     return h->value[i];
 }
