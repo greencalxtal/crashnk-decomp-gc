@@ -1714,6 +1714,11 @@ per unit because the prologue/frame and register colouring differ.
 | `rel/equiv_8bc78.cpp` | `fn_1_8BC78` | 2580 | 62.2 | kart physics update: same calls (fn_1_2E9D8, fn_1_8CA08, fn_1_8D224, the four fn_1_8D* sub-updates, fn_1_232BAC with its two vectors, fn_1_197278, fn_1_92BC4, the member-pointer state tick via __ptmf_test/__ptmf_scall), field offsets and float integration; mwcc schedules the normalisation and the fused multiplies differently |
 | `rel/equiv_9f420.cpp` | `fn_1_9F420` | 1292 | 77.0 | split timing entry update: same calls (fn_1_197F88/197A2C/197758/1979B0/1978E4/197AA4, fn_1_80334, fn_1_9FAF8, fn_1_91FA8, fn_1_9F92C), field offsets and int-to-float timer integration; only the loop shape and register colouring differ |
 | `rel/equiv_111718.cpp` | `fn_1_111718` | 3628 | 55.8 | HUD gauge state machine (7 states): same calls, vtable slot 0x34, field offsets, state transitions and matrix normalisation with sqrtf from `fake_tgmath.h`; mwcc schedules the matrix temporaries and float compares differently |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7D9C` | 180 | 70.4 | same calls, vtable slots and field offsets; retail stores the zero-offset data words with `stw 0x0` off a non-stack base, mwcc emits `stwu r5,0(r3)` for the same stores (audit_equiv flags it; a local `unsigned int*` did not change the emitted form) |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7E50` | 156 | 89.2 | same flag word and vtable calls (slots 0xBC, 0xD8, 0x2B0); instruction-level diff not recorded in this pass |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7EEC` | 188 | 60.1 | same slot-selected update path as `fn_1_1E7D9C`; instruction-level diff not recorded in this pass |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E7FA8` | 480 | 84.5 | same table-entry push/pop sequence and calls; instruction-level diff not recorded in this pass |
+| `rel/rel_1e7d9c.cpp` | `fn_1_1E8188` | 1024 | 77.3 | same init sequence of calls, vtable slots and field offsets; instruction-level diff not recorded in this pass |
 | `rel/equiv_eb194.cpp` | `fn_1_EB194` | 1048 | 64.8 | HUD widget driver: same calls (fn_1_EC614 lookup, fn_1_68E30 create, fn_800AAE38/fn_1_6C3A8 setup, fn_1_EC244/fn_1_6C33C transform, the fn_1_1031B8 event and the 0x19C state switch), field offsets and scale/teardown compare; only the compare/branch order and register colouring differ |
 
 ### Twin-group equivalents (2026-12-11, n1-tools)
