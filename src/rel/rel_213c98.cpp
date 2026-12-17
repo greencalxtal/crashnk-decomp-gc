@@ -2,9 +2,14 @@
 // on one object. Each stores a value into a field and sets one bit of the
 // flags word at +0x0C (the bit is set, the others are kept).
 //
-// Retail (GC/2.7) uses lfs/stfs from the argument registers only; no calls.
-// The clamp at 0x213CB0 reads its two bounds (-1.0f, 1.0f) from the REL
-// .rodata objects lbl_1_rodata_176F8 / lbl_1_rodata_176FC.
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): the five setters and copies
+// are byte-identical to retail. fn_1_213CB0 (the clamp to [-1, 1]) has the
+// same behaviour, NaN included, but MWCC keeps the result in f1 where retail
+// uses f0 and reloads the upper bound in the taken branch.
+//
+// No calls. The clamp bounds are the REL's shared rodata constants, read via
+// volatile externs: literals would emit a private 8-byte .rodata and grow the
+// REL (rodata 0x26800 -> 0x26808, every later section moves).
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -13,6 +18,13 @@
 
 typedef unsigned int u32;
 typedef float f32;
+
+// The clamp bounds are the REL's shared constants, not literals: a literal
+// would make this object emit its own .rodata (8 bytes) and move the REL.
+extern "C" {
+extern const volatile f32 lbl_1_rodata_176F8;   // 1.0f
+extern const volatile f32 lbl_1_rodata_176FC;   // -1.0f
+}
 
 struct Vec3_213c98 {
     f32 x;
@@ -42,11 +54,13 @@ extern "C" void fn_1_213C98(Obj_213c98* self, f32 v) {
 // compares: lower bound first, upper bound second; NaN falls through to the
 // upper-bound branch (the bounds are -1.0f and 1.0f).
 extern "C" void fn_1_213CB0(Obj_213c98* self, f32 v) {
-    f32 t = (-1.0f > v) ? -1.0f : v;
-    if (1.0f < t) {
-        t = 1.0f;
+    f32 lo = lbl_1_rodata_176FC;
+    f32 hi = lbl_1_rodata_176F8;
+    f32 t = (lo > v) ? lo : v;
+    if (hi < t) {
+        t = lbl_1_rodata_176F8;
     } else {
-        t = (-1.0f > v) ? -1.0f : v;
+        t = (lbl_1_rodata_176FC > v) ? lbl_1_rodata_176FC : v;
     }
     self->f20 = t;
     self->flags = (self->flags & ~8u) | 8;
