@@ -136,7 +136,7 @@ rel/rel_6944.cpp:
 rel/rel_6980.cpp:
 	.text       start:0x00006980 end:0x00006ABC
 
-auto/tu_006abc.cpp:
+rel/rel_6abc.cpp:
 	.text       start:0x00006ABC end:0x00006BDC
 
 rel/rel_6bdc.cpp:
