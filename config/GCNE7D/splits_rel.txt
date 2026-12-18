@@ -1490,7 +1490,7 @@ rel/rel_26364.cpp:
 	.ctors      start:0x00000080 end:0x00000084
 	.bss        start:0x000084C8 end:0x000084E4
 
-auto/tu_026394.cpp:
+rel/rel_26394.cpp:
 	.text       start:0x00026394 end:0x00026634
 
 rel/twins/t_026634.cpp:
