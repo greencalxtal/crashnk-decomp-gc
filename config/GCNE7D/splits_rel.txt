@@ -4381,8 +4381,11 @@ auto/tu_09838c.cpp:
 rel/twins/t_098488.cpp:
 	.text       start:0x00098488 end:0x000984C4
 
-auto/tu_0984c4.cpp:
-	.text       start:0x000984C4 end:0x0009A170
+rel/rel_984c4.cpp:
+	.text       start:0x000984C4 end:0x00099DF4
+
+auto/tu_099df4.cpp:
+	.text       start:0x00099DF4 end:0x0009A170
 
 rel/twins/t_09a170.cpp:
 	.text       start:0x0009A170 end:0x0009A1A0
