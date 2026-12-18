@@ -33,7 +33,7 @@ rel/rel_105c.cpp:
 rel/rel_1254.cpp:
 	.text       start:0x00001254 end:0x000012A0
 
-auto/tu_0012a0.cpp:
+rel/rel_12a0.cpp:
 	.text       start:0x000012A0 end:0x00002384
 
 rel/rel_2384.cpp:
@@ -1806,7 +1806,7 @@ auto/tu_02d2d8.cpp:
 rel/rel_2d79c.cpp:
 	.text       start:0x0002D79C end:0x0002D7D0
 
-auto/tu_02d7d0.cpp:
+rel/rel_2d7d0.cpp:
 	.text       start:0x0002D7D0 end:0x0002D83C
 
 rel/rel_2d83c.cpp:
@@ -1938,7 +1938,10 @@ rel/twins/t_033138.cpp:
 	.text       start:0x00033138 end:0x000331A4
 
 auto/tu_0331a4.cpp:
-	.text       start:0x000331A4 end:0x0003416C
+	.text       start:0x000331A4 end:0x00034100
+
+rel/rel_34100.cpp:
+	.text       start:0x00034100 end:0x0003416C
 
 rel/rel_3416c.cpp:
 	.text       start:0x0003416C end:0x00034178
@@ -2537,7 +2540,7 @@ rel/rel_4c49c.cpp:
 rel/rel_4c518.cpp:
 	.text       start:0x0004C518 end:0x0004C5A4
 
-auto/tu_04c5a4.cpp:
+rel/rel_4c5a4.cpp:
 	.text       start:0x0004C5A4 end:0x0004C61C
 
 rel/rel_4c61c.cpp:
@@ -2622,7 +2625,7 @@ auto/tu_04e4cc.cpp:
 rel/rel_4ed10.cpp:
 	.text       start:0x0004ED10 end:0x0004ED20
 
-auto/tu_04ed20.cpp:
+rel/rel_4ed20.cpp:
 	.text       start:0x0004ED20 end:0x0004EDD8
 
 rel/rel_4edd8.cpp:
@@ -2845,7 +2848,7 @@ rel/rel_5d324.cpp:
 rel/rel_5d5a8.cpp:
 	.text       start:0x0005D5A8 end:0x0005D6C8
 
-auto/tu_05d6c8.cpp:
+rel/rel_5d6c8.cpp:
 	.text       start:0x0005D6C8 end:0x0005F8B8
 
 rel/rel_5fb4c.cpp:
@@ -3127,7 +3130,7 @@ auto/tu_06c198.cpp:
 rel/rel_6c2fc.cpp:
 	.text       start:0x0006C2FC end:0x0006C33C
 
-auto/tu_06c33c.cpp:
+rel/rel_6c33c.cpp:
 	.text       start:0x0006C33C end:0x0006C3A8
 
 rel/rel_6c3a8.cpp:
@@ -3145,7 +3148,7 @@ rel/twins/t_06c40c.cpp:
 rel/rel_6c43c.cpp:
 	.text       start:0x0006C43C end:0x0006C468
 
-auto/tu_06c468.cpp:
+rel/rel_6c468.cpp:
 	.text       start:0x0006C468 end:0x0006C4B4
 
 rel/rel_6c4b4.cpp:
@@ -7426,7 +7429,7 @@ rel/equiv_ea9ac.cpp:
 rel/equiv_eb194.cpp:
 	.text       start:0x000EB194 end:0x000EB5AC
 
-auto/tu_0eb5ac.cpp:
+rel/equiv_eb5ac.cpp:
 	.text       start:0x000EB5AC end:0x000EBD24
 
 rel/equiv_ebd24.cpp:
@@ -7949,7 +7952,7 @@ rel/twins/t_101dc8.cpp:
 	.ctors      start:0x00000510 end:0x00000514
 	.bss        start:0x00042BE8 end:0x00042C04
 
-auto/tu_101df8.cpp:
+rel/rel_101df8.cpp:
 	.text       start:0x00101DF8 end:0x001021A4
 
 rel/twins/t_1021a4.cpp:

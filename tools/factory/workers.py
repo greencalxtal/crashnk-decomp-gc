@@ -13,9 +13,14 @@ from common import LOGS, MAIN_CHECKOUT, SLOTS_DIR, STATE, cfg, git, kv_get, kv_s
 
 LINKS = ["orig/GCNE7D/sys", "build/tools", "build/compilers"]
 LIMIT_PATTERNS = [
+    (re.compile(r"ProviderModelNotFoundError|Model not found|model_not_found|Unknown model|"
+                r"issue with the selected model|may not exist or you may not have access", re.I), "model_missing"),
     (re.compile(r"Free usage limit reached|monthly usage limit reached|usage limit reached", re.I), "provider_limit"),
     (re.compile(r"You've hit your .*limit|rate_limit|error type rate_limit", re.I), "provider_limit"),
     (re.compile(r"Endpoint is unavailable|server_error|ECONNRESET|overloaded", re.I), "provider_error"),
+    (re.compile(r"Internal server error|Bad gateway|Service unavailable|Gateway time-?out|"
+                r"HTTP/?\s*5\d\d|status(?: code)?\s*[:=]?\s*5\d\d|Too many requests|"
+                r"status(?: code)?\s*[:=]?\s*429", re.I), "provider_error"),
 ]
 
 
@@ -63,7 +68,8 @@ def command(job, prompt_file, brief_file):
         return ["opencode", "run", "--model", job["model"], "--auto", "--archived",
                 "--title", f"cnk factory j{job['id']}", text]
     w = cfg()["worker"]
-    return ["claude", "-p", "--model", job["model"], "--effort", job.get("effort") or "medium",
+    effort = ["--effort", job["effort"]] if job.get("effort") else []   # no effort set: the CLI default
+    return ["claude", "-p", "--model", job["model"], *effort,
             *usage.LEAN, "--dangerously-skip-permissions",
             "--max-turns", str(w["claude_max_turns"]),
             "--output-format", "stream-json", "--verbose",
@@ -171,10 +177,8 @@ def finish(con, job, status_hint):
     kind, tail = classify_log(job)
     if commits:
         status = "done"
-    elif kind == "provider_limit":
-        status = "provider_limit"
-    elif kind == "provider_error":
-        status = "provider_error"
+    elif kind in ("provider_limit", "provider_error", "model_missing"):
+        status = kind
     else:
         status = "empty" if status_hint == "exited" else status_hint
     note = tail.strip().splitlines()[-1][:300] if tail.strip() else ""

@@ -183,6 +183,9 @@ class ProjectConfig:
         self.warn_missing_config: bool = False  # Warn on missing unit configuration
         self.warn_missing_source: bool = False  # Warn on missing source file
         self.rel_strip_partial: bool = True  # Generate PLFs with -strip_partial
+        # Link through tools/chunk_link.py: partial-link runs of objects into
+        # cached chunks first (mwld link time is quadratic in object count)
+        self.chunked_link: bool = False
         self.rel_empty_file: Optional[str] = (
             None  # Object name for generating empty RELs
         )
@@ -879,6 +882,23 @@ def generate_build_ninja(
         )
     n.newline()
 
+    if linker_family == "mw" and config.chunked_link:
+        chunk_link = config.tools_dir / "chunk_link.py"
+        n.comment("Two-level link: cached partial-linked chunks, then the real link")
+        n.rule(
+            name="chunklink",
+            command=(
+                f'$python {chunk_link} --cmd "{wrapper_cmd}{linker}" '
+                f'--chunk-flags "$chunkflags" --flags "$ldflags" --cache $chunkcache '
+                f"--keep pad_sections.o -o $out $out.rsp"
+            ),
+            description="LINK (chunked) $out",
+            rspfile="$out.rsp",
+            rspfile_content="$in_newline",
+        )
+        n.newline()
+        linker_implicit.append(chunk_link)
+
     n.comment("Generate DOL")
     n.rule(
         name="elf2dol",
@@ -1164,9 +1184,16 @@ def generate_build_ninja(
                         elf_map = None
                     link_implicit = [self.ldscript, *linker_implicit]
                     link_variables = {"ldflags": elf_ldflags}
+                    if config.chunked_link:
+                        # before ldflags: ninja expands $ldflags in edge order
+                        link_variables = {
+                            "chunkflags": "$ldflags -r",
+                            "chunkcache": serialize_path(build_path / "chunks"),
+                            **link_variables,
+                        }
                 n.build(
                     outputs=elf_path,
-                    rule="link",
+                    rule="chunklink" if config.chunked_link and linker_family == "mw" else "link",
                     inputs=self.inputs,
                     implicit=link_implicit,
                     implicit_outputs=elf_map,
@@ -1191,22 +1218,30 @@ def generate_build_ninja(
                 else:
                     preplf_map = None
                     plf_map = None
+                rel_rule = "link"
+                chunk_vars: Dict[str, str] = {}
+                if config.chunked_link:
+                    rel_rule = "chunklink"
+                    chunk_vars = {
+                        "chunkflags": "$ldflags -sdata 0 -sdata2 0 -r",
+                        "chunkcache": serialize_path(build_path / self.name / "chunks"),
+                    }
                 n.build(
                     outputs=preplf_path,
-                    rule="link",
+                    rule=rel_rule,
                     inputs=self.inputs,
                     implicit=linker_implicit,
                     implicit_outputs=preplf_map,
-                    variables={"ldflags": preplf_ldflags, "mw_version": Path(self.mw_version())},
+                    variables={**chunk_vars, "ldflags": preplf_ldflags, "mw_version": Path(self.mw_version())},
                     order_only="post-compile",
                 )
                 n.build(
                     outputs=plf_path,
-                    rule="link",
+                    rule=rel_rule,
                     inputs=self.inputs,
                     implicit=[self.ldscript, preplf_path, *linker_implicit],
                     implicit_outputs=plf_map,
-                    variables={"ldflags": plf_ldflags, "mw_version": Path(self.mw_version())},
+                    variables={**chunk_vars, "ldflags": plf_ldflags, "mw_version": Path(self.mw_version())},
                     order_only="post-compile",
                 )
             n.newline()
