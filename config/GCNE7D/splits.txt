@@ -12239,6 +12239,13 @@ sdk/dvd/fstload.c:
 	.sdata      start:0x802973E0 end:0x802973F0
 	.sbss       start:0x80297690 end:0x802976A0
 
+sdk/vi/vi.c:
+	.text       start:0x80171FD8 end:0x801739C8
+	.data       start:0x80226458 end:0x80226828
+	.bss        start:0x802443E8 end:0x80244530
+	.sdata      start:0x802973F0 end:0x80297400
+	.sbss       start:0x802976A0 end:0x802976F8
+
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
