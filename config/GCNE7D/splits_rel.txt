@@ -1452,7 +1452,7 @@ rel/rel_25aa0.cpp:
 rel/rel_25b00.cpp:
 	.text       start:0x00025B00 end:0x00025B08
 
-auto/tu_025b08.cpp:
+rel/rel_25b08.cpp:
 	.text       start:0x00025B08 end:0x00025E64
 
 rel/twins/t_025e64.cpp:
