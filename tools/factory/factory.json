@@ -141,8 +141,8 @@
       "probe_every_minutes": 15
     },
     "integrate": {
-      "every_minutes": 20,
-      "max_jobs_per_batch": 10
+      "every_minutes": 10,
+      "max_jobs_per_batch": 25
     }
   }
 }
