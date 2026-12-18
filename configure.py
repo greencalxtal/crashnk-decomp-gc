@@ -400,6 +400,8 @@ def MatchingFor(*versions):
 config.warn_missing_config = False
 config.warn_missing_source = False
 config.rel_strip_partial = True
+# chunked two-level link (tools/chunk_link.py), see origin/main
+config.chunked_link = True
 config.shift_jis = False
 
 # C/C++ objects go here as they are written. Until then every unit links from
@@ -3490,6 +3492,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_59b08.cpp"),
     Object(Matching, "rel/rel_6c3a8.cpp"),
     Equivalent("rel/rel_106ec.cpp"),
+    Equivalent("rel/rel_105e4.cpp"),
     Equivalent("rel/rel_8020c.cpp"),
 ]
 _rel_lib["objects"] += [
