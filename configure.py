@@ -1968,6 +1968,8 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "sdk/gx/GXFrameBuf.c"),
             Equivalent("sdk/gx/GXDisplayList.c"),
             Equivalent("sdk/gx/GXTransform.c"),
+            Equivalent("sdk/gx/GXPerf.c"),
+            Equivalent("sdk/axfx/axfx.c"),
         ],
     },
     {

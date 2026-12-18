@@ -133,9 +133,28 @@ typedef struct __GXData_struct {
 extern GXData* const gx;
 #define __GXData gx
 extern u16* __peReg;
+extern u16* __cpReg;
 
-#define GX_GET_PE_REG(offset) (__peReg[(offset)])
-#define GX_SET_PE_REG(offset, val) (__peReg[(offset)] = (val))
+#define GX_GET_PE_REG(offset) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)))
+#define GX_SET_PE_REG(offset, val) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)) = (val))
+#define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)))
+#define GX_SET_CP_REG(offset, val) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)) = (val))
+
+static inline u32 __GXReadPECounterU32(u32 regAddrL, u32 regAddrH) {
+    u32 ctrH0;
+    u32 ctrH1;
+    u32 ctrL;
+
+    ctrH0 = GX_GET_PE_REG(regAddrH);
+
+    do {
+        ctrH1 = ctrH0;
+        ctrL = GX_GET_PE_REG(regAddrL);
+        ctrH0 = GX_GET_PE_REG(regAddrH);
+    } while (ctrH0 != ctrH1);
+
+    return (ctrH0 << 0x10) | ctrL;
+}
 
 /* GXFifo */
 typedef struct __GXFifoObj {

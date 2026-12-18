@@ -12355,6 +12355,12 @@ sdk/gx/GXDisplayList.c:
 sdk/gx/GXTransform.c:
 	.text       start:0x80192CD8 end:0x8019327C
 
+sdk/gx/GXPerf.c:
+	.text       start:0x8019327C end:0x80193C3C
+
+sdk/axfx/axfx.c:
+	.text       start:0x80193C3C end:0x80193C98
+
 main/twins/t_80194fd4.cpp:
 	.text       start:0x80194FD4 end:0x80194FFC
 
