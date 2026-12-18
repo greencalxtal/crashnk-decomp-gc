@@ -45,7 +45,7 @@ typedef void *voidpf;
 #define DEF_WBITS 15
 #define ZLIB_VERSION "1.1.3"
 #define FAR
-#define BMAX 16
+#define BMAX 15
 #define MANY 1440
 #define MAXBITS 15
 #define N_MAX 288
@@ -239,6 +239,7 @@ extern "C" int fn_1_143784(z_streamp z)
 }
 
 // fn_1_14283C = zlib 1.1.3 inflate_blocks_free
+#pragma dont_inline on
 extern "C" int fn_1_14283C(inflate_blocks_statef *s, z_streamp z)
 {
   // inflate_blocks_reset(s, z, Z_NULL), inlined as in retail
@@ -258,6 +259,7 @@ extern "C" int fn_1_14283C(inflate_blocks_statef *s, z_streamp z)
   Tracev((stderr, "fn_1_1439E0:   blocks freed\n"));
   return Z_OK;
 }
+#pragma dont_inline reset
 
 // fn_1_142934 = zlib 1.1.3 inflate_codes_new
 extern "C" inflate_codes_statef *fn_1_142934(uInt bl, uInt bd, inflate_huft *tl, inflate_huft *td, z_streamp z)

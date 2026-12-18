@@ -2021,9 +2021,9 @@ byte (100%) and are not listed.
 | `rel/rel_14283c.cpp` | `fn_1_1432E4` | 52 | 100.0 | zlib 1.1.3 inflate_codes_free; byte-identical |
 | `rel/rel_14283c.cpp` | `fn_1_143318` | 1132 | 100.0 | zlib 1.1.3 inflate_fast; byte-identical |
 | `rel/rel_14283c.cpp` | `fn_1_143784` | 128 | 100.0 | zlib 1.1.3 inflateEnd; byte-identical |
-| `rel/rel_14283c.cpp` | `fn_1_143804` | 476 | 49.1 | zlib 1.1.3 inflateInit_ (inflateInit2_ with w=15); same calls, the error-path inline of inflateEnd inflates the size (0x2AC vs 0x1DC) |
-| `rel/rel_14283c.cpp` | `fn_1_1439E0` | 1472 | 100.0 | zlib 1.1.3 inflate; one aligned instruction differs (99.99) |
-| `rel/rel_14283c.cpp` | `fn_1_143FA0` | 1212 | 95.0 | zlib 1.1.3 huft_build; register allocation differs |
+| `rel/rel_14283c.cpp` | `fn_1_143804` | 476 | 92.3 | zlib 1.1.3 inflateInit_ (inflateInit2_ with w=15); inflateEnd is inlined as in retail and inflate_blocks_free stays a call (`#pragma dont_inline`, as retail), the remaining delta is the `mode = nowrap ? 7 : 0` ternary: retail branches, mwcc here folds it branchless (0x1E8 vs 0x1DC) |
+| `rel/rel_14283c.cpp` | `fn_1_1439E0` | 1472 | 100.0 | zlib 1.1.3 inflate; five message-pointer `addi` offsets differ by 0x54 because the unit's string data is placed later in the linked data section than retail's (99.99) |
+| `rel/rel_14283c.cpp` | `fn_1_143FA0` | 1212 | 95.1 | zlib 1.1.3 huft_build with BMAX 15 (retail's c[15]/u[15] bounds confirm it); same instruction shapes and stack layout, register allocation differs (0x4C0 vs 0x4BC) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BB2C0` | 180 | 88.2 | fills lbl_8027F388 (0x1106/0x1205/0x1A05/0x105, 0x803x4, 0x202x8, 0xA01x16; the cmpwi-guarded last run is unconditional retail-side); same stores/displacements, constant load order differs (audit 18) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BB374` | 956 | 42.2 | fills lbl_8027F408 (128 entries) and lbl_8027F3C8 (32): 0x240 run with 0x23B/0x22B slots, decreasing-base `v\|0xB`, `v\|0xA` pairs, masked 8-entry groups (0xF0 down) and the 0x90/0x80 tails; every entry verified against a simulation of the retail stores (audit 194, aligned li/sth scheduling and store displacements only, no call/symbol differences) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BB730` | 964 | 44.5 | same skeleton for lbl_8027F548/lbl_8027F508 with the alternate masks (0xA80B pairs, 0x880A/0xA809 groups, 0xA808 tail); entries verified against retail-store simulation (audit 74, displacements/scheduling only) |
