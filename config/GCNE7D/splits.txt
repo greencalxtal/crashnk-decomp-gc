@@ -11460,6 +11460,9 @@ main/twins/t_80147c00.cpp:
 main/twins/t_80147c5c.cpp:
 	.text       start:0x80147C5C end:0x80147C6C
 
+ig/igA_80147C6C.cpp:
+	.text       start:0x80147C6C end:0x80147DD4
+
 main/twins/t_80147dd4.cpp:
 	.text       start:0x80147DD4 end:0x80147DFC
 
