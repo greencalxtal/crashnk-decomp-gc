@@ -4481,7 +4481,7 @@ auto/tu_09c6c8.cpp:
 rel/twins/t_09c734.cpp:
 	.text       start:0x0009C734 end:0x0009C7AC
 
-auto/tu_09c7ac.cpp:
+rel/equiv_09c7ac.cpp:
 	.text       start:0x0009C7AC end:0x0009CE18
 
 rel/twins/t_09ce18.cpp:
