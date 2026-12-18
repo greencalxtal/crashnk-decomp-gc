@@ -1353,7 +1353,7 @@ auto/tu_023a60.cpp:
 rel/rel_23b28.cpp:
 	.text       start:0x00023B28 end:0x00023B30
 
-auto/tu_023b30.cpp:
+rel/rel_23b30.cpp:
 	.text       start:0x00023B30 end:0x00023C28
 
 rel/twins/t_023c28.cpp:
