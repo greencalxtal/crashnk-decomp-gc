@@ -7540,6 +7540,9 @@ ig/igA_800B8DA0.cpp:
 main/twins/t_800b90ac.cpp:
 	.text       start:0x800B90AC end:0x800B90B4
 
+ig/igA_800B90B4.cpp:
+	.text       start:0x800B90B4 end:0x800B92A8
+
 main/twins/t_800b92a8.cpp:
 	.text       start:0x800B92A8 end:0x800B92D0
 
