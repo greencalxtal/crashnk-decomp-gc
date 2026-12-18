@@ -1819,6 +1819,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_800E1F50.cpp` | `fn_800E2F24`, `fn_800E2F8C`, `fn_800E2FF4`, `fn_800E305C` | 40 each | 98.8 | light vec4 getters: same loads through a hoisted light pointer and stores; retail loads the four floats in reverse into f3..f0, one word of schedule |
 | `ig/igA_800E1F50.cpp` | `fn_800E30A8` | 216 | 67.4 | light-state bulk setter: same four vec4 stores (args r5/r4/r7/r6 to +4/+20/+36/+52) plus the f1 float at +68 and dirty 0x200; load/store schedule differs |
 | `ig/igA_800E1F50.cpp` | `fn_800E31D4` | 168 | 83.1 | stack grow dispatch: same +0x450/+0x454/+0x458 selection and `fn_800281F0(stack, count, 64)` when count reaches the +8 count; mwcc folds the index<10 test into an unsigned compare (audit: cmpwi 0xa vs 0x0), as in the `igA_800E327C` rows |
+| `rel/rel_272cc.cpp` | `fn_1_27318` | 248 | 83.9 | append-entry: same index/count/type gates (type 0..26), 16-byte copy into the entry, value and type stores, count bump, sink call gated by +0x08 and +0x88 with type sent as 0 when +0x89 is set, then fn_1_2A288(self+0x3A0); GC/2.7 keeps the arguments in other callee-saved registers and orders the type test as beq/blt/bgt, same accepted set |
+| `rel/rel_272cc.cpp` | `fn_1_27410` | 200 | 95.4 | flag setter: same sink, +0x88 and nonzero-a gating, per-entry fn_1_2C680 call (type word 0 when b is nonzero, value word from +0x10) and the +0x88/+0x89 stores; the slot, entry-offset and b values sit in r29/r30/r31 in a different permutation |
 
 ## Port-only replacements
 
