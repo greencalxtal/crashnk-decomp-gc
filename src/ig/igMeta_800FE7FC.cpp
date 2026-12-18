@@ -313,13 +313,38 @@ extern "C" s32 fn_800FE98C(Host* host, void* arg) {
 
 #pragma dont_inline reset
 
+class Vt80 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29();
+    virtual void vf80(); // +0x80
+};
+
+class Vt74 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26();
+    virtual void vf74(void* a, void* b); // +0x74
+};
+
 struct Arg1_1CList {
     u8 _00[0x1C];
     Arr* _1C;
 };
 
 extern "C" s32 fn_800FEA88(Host* host, void* arg) {
-    ((FnV0)VT(arg)[0x80 / 4])(arg);
+    ((Vt80*)arg)->vf80();
     Mgr* mgr = host->_34;
     Arr* list = ((Arg1_1CList*)arg)->_1C;
     for (s32 i = 0; i < list->_08; i++) {
@@ -327,7 +352,7 @@ extern "C" s32 fn_800FEA88(Host* host, void* arg) {
         s32 off = lbl_80240924->_08;
         s32 index;
         void* wrapper = poolTake(host->_48, (void*)fn_80093924, &index);
-        ((FnV3)VT(wrapper)[0x74 / 4])(wrapper, (char*)item + off, (void*)index);
+        ((Vt74*)wrapper)->vf74((char*)item + off, (void*)index);
         fn_800F77D4(mgr, wrapper);
         fn_800FE98C(host, item);
         fn_800F787C(mgr, wrapper);
