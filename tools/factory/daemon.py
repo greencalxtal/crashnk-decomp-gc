@@ -15,7 +15,8 @@ from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now
 
 LEASING = ("running", "done", "conflict", "rejected", "parked")
 REAL_ATTEMPT = ("integrated", "empty", "killed", "failed", "rejected", "conflict", "superseded", "parked")
-COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60}
+COOLDOWN = {"provider_limit": 6 * 3600, "provider_error": 20 * 60, "model_missing": 12 * 3600}
+WAIT = -1   # choose_tier: nothing usable right now, but the unit is not exhausted (do not park it)
 PROVIDER_FAIL = ("provider_limit", "provider_error")
 
 
@@ -51,14 +52,16 @@ def _record_cooldown(con, j, status):
     """Retry the same model first; cool it down (and fall back) only once retries are used up."""
     if status not in COOLDOWN:
         return
-    if j["provider"] == "opencode":
+    if status == "model_missing":
+        msg = f"{j['model']} no está disponible (modelo no encontrado); lo aparto {COOLDOWN[status] // 3600} h."
+    elif j["provider"] == "opencode":
         r = cfg().get("provider_retry", {})
         max_r = r.get("max_retries", 3)
         fails = len(model_streak(unit_streak(con, j["module"], j["start"], j["end"])))
         if fails <= max_r:
             log(f"j{j['id']} {status} on {j['model']}: retry {fails}/{max_r} after backoff")
             return
-        msg = f"{j['model']} ha fallado {fails} veces seguidas ({status}); paso al siguiente modelo gratuito."
+        msg = f"{j['model']} ha fallado {fails} veces seguidas ({status}); paso al siguiente modelo."
     else:
         msg = f"{j['model']} ha llegado a su límite de uso; paso al siguiente modelo."
     cool = kv_get(con, "cooldown", {})
@@ -154,6 +157,16 @@ def tiers():
     return cfg()["tiers"]
 
 
+def next_tier(ts, cur):
+    """One step up the routing ladder (haiku -> sonnet -> opus).  A tier outside the ladder (the disabled free
+    tier of old jobs) goes to the first ladder tier above Haiku."""
+    ladder = cfg()["routing"]["ladder"]
+    idx = {t["name"]: i for i, t in enumerate(ts)}
+    name = ts[cur]["name"]
+    pos = ladder.index(name) if name in ladder else 0
+    return idx[ladder[min(pos + 1, len(ladder) - 1)]]
+
+
 def model_for(con, tier):
     cool = kv_get(con, "cooldown", {})
     cands = [tier["model"]] + cfg().get("provider_fallback", {}).get(tier["model"], [])
@@ -170,9 +183,9 @@ def follow_ups(con):
     for j in jobs(con, "status in ('rejected','conflict')"):
         cur_tier = min(j["tier"], len(ts) - 1)
         if j["status"] == "conflict":
-            nxt = cur_tier
+            nxt = next_tier(ts, cur_tier) if ts[cur_tier].get("disabled") else cur_tier
         else:
-            nxt = min(cur_tier + 1, len(ts) - 1)
+            nxt = next_tier(ts, cur_tier)
             if ts[nxt]["provider"] == "claude" and not claude_ok:
                 nxt = cur_tier
         kind = "fix" if j["status"] == "rejected" else "conflict"
@@ -217,28 +230,50 @@ def _queue_job(con, job, fresh=True):
     _pending_launch.append((job, fresh))
 
 
-def claude_tier_usable(con, t, claude_ok):
-    return claude_ok and model_for(con, t) is not None
+def route(b, hist):
+    """Deterministic start tier for a batch: the first rule of routing.rules whose conditions all hold.
+    Inputs: bytes, largest function, class and the number of earlier real attempts on the range."""
+    big = max((f["size"] for f in b.funcs), default=0)
+    for r in cfg()["routing"]["rules"]:
+        c = r.get("if", {})
+        if (b.bytes >= c.get("min_bytes", 0) and big >= c.get("min_function_bytes", 0)
+                and len(hist) >= c.get("min_attempts", 0) and c.get("cls", b.cls) == b.cls):
+            return r["tier"]
+    return cfg()["routing"]["ladder"][0]
 
 
-def free_tier():
-    return next(((i, t) for i, t in enumerate(tiers()) if t["provider"] == "opencode"), (None, None))
+def claude_out_tier(con, hist):
+    """The free tier flagged only_when_claude_out (SubQ Savant): used while Claude has no budget or is cooled down."""
+    for i, t in enumerate(tiers()):
+        if t.get("only_when_claude_out") and not t.get("disabled") and model_for(con, t) is not None \
+                and sum(1 for h in hist if h["tier"] == i) < t.get("attempts", 1):
+            return i, t
+    return None, None
 
 
 def choose_tier(con, b, hist, claude_ok):
+    """Start at the routed tier and climb the ladder; a tier is skipped once its attempts are used up.
+    Claude out of budget or cooled down (not merely busy) -> the free tier (only_when_claude_out), else WAIT (never park)."""
     ts = tiers()
-    for i, t in enumerate(ts):
-        if t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok):
+    idx = {t["name"]: i for i, t in enumerate(ts)}
+    ladder = cfg()["routing"]["ladder"]
+    blocked = False
+    for name in ladder[ladder.index(route(b, hist)):]:
+        i, t = idx[name], ts[idx[name]]
+        if t.get("disabled") or (t.get("only_if_hot") and b.cls != "hot"):
             continue
-        used = sum(1 for h in hist if h["tier"] == i)
-        if used >= t.get("attempts", 1):
+        if sum(1 for h in hist if h["tier"] == i) >= t.get("attempts", 1):
             continue
-        if t.get("only_if_hot") and b.cls != "hot":
+        if not claude_ok:
+            blocked = True
+            break
+        if model_for(con, t) is None:
+            blocked = True                # that model is cooled down (limit, model not found)
             continue
         return i, t
-    # Claude is out of budget or cooled down: keep the unit moving on the free models
-    if any(t["provider"] == "claude" and not claude_tier_usable(con, t, claude_ok) for t in ts):
-        return free_tier()
+    if blocked:
+        i, t = claude_out_tier(con, hist)
+        return (i, t) if t else (WAIT, None)
     return None, None
 
 
@@ -249,13 +284,17 @@ def history(con, module, start, end):
 
 def dispatch(con, dry=False):
     slots = free_slots(con)
-    claude_ok, claude_why = (False, "no slot") if not slots["claude"] else usage.claude_allowed(con)
+    claude_ok, claude_why = usage.claude_allowed(con)   # budget only: a busy Claude slot is not "Claude out"
     launched = 0
     # 1. follow-up jobs first (they hold a branch)
     while _pending_launch:
         job, fresh = _pending_launch.pop(0)
-        if tiers()[job["tier"]]["provider"] == "claude" and not claude_tier_usable(con, tiers()[job["tier"]], claude_ok):
-            job["tier"], _ = free_tier()
+        if tiers()[job["tier"]].get("disabled"):
+            job["tier"] = next_tier(tiers(), job["tier"])
+        if tiers()[job["tier"]]["provider"] == "claude" and (not claude_ok or model_for(con, tiers()[job["tier"]]) is None):
+            fi, ft = claude_out_tier(con, [])
+            if ft:
+                job["tier"] = fi
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
             con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
@@ -281,18 +320,22 @@ def dispatch(con, dry=False):
         return launched
     parked = set(kv_get(con, "parked", []))
     for b in workqueue.ranked(leases(con)):
+        if claude_ok and not slots["claude"]:
+            break                         # Claude has budget but all its slots are busy: wait, never use the free tier
         if not slots["opencode"] and not (slots["claude"] and claude_ok):
             break
         if b.key() in parked:
             continue
         hist = history(con, b.module, b.start, b.end)
         i, t = choose_tier(con, b, hist, claude_ok)
+        if i == WAIT:
+            continue
         if t is None:
             parked.add(b.key())
             kv_set(con, "parked", sorted(parked))
             continue
         pinned = None
-        streak = model_streak(unit_streak(con, b.module, b.start, b.end))
+        streak = model_streak(unit_streak(con, b.module, b.start, b.end)) if t["provider"] == "opencode" else []
         if streak:
             r = cfg().get("provider_retry", {})
             backoff = r.get("backoff_minutes", [2])
@@ -307,7 +350,7 @@ def dispatch(con, dry=False):
                "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:160]}" for h in hist]}
         if _start(con, job, t, slots, claude_ok, True, dry, pinned=pinned):
             launched += 1
-    if not claude_ok and slots["claude"]:
+    if not claude_ok:
         kv_set(con, "claude_blocked", claude_why)
     return launched
 

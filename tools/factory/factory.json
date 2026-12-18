@@ -2,7 +2,7 @@
   "_doc": "Tunables of the autonomous decomp factory (tools/factory/README.md). The daily planner may edit this file.",
   "slots": {
     "free": 4,
-    "claude": 1
+    "claude": 4
   },
   "batch": {
     "target_bytes": 6144,
@@ -35,8 +35,9 @@
     {
       "name": "free",
       "provider": "opencode",
-      "model": "opencode/muse-ember-1.1-free",
-      "attempts": 2
+      "model": "opencode/subq-savant-1.4-free",
+      "attempts": 2,
+      "only_when_claude_out": true
     },
     {
       "name": "sonnet",
@@ -52,18 +53,16 @@
       "effort": "high",
       "attempts": 1,
       "only_if_hot": true
+    },
+    {
+      "name": "haiku",
+      "provider": "claude",
+      "model": "claude-haiku-5-5",
+      "effort": null,
+      "attempts": 1
     }
   ],
-  "provider_fallback": {
-    "opencode/muse-ember-1.1-free": [
-      "opencode/subq-savant-1.4-free",
-      "opencode/deepseek-v4.1-flash-free"
-    ],
-    "opencode/subq-savant-1.4-free": [
-      "opencode/muse-ember-1.1-free",
-      "opencode/deepseek-v4.1-flash-free"
-    ]
-  },
+  "provider_fallback": {},
   "provider_retry": {
     "_doc": "Opencode workers only. A unit that fails with a rate limit or server error is retried on the same model after backoff_minutes[k] (k = failures so far). After max_retries retries the model cools down and provider_fallback takes over.",
     "max_retries": 3,
@@ -88,5 +87,62 @@
     "min_ready_jobs": 1,
     "max_jobs_per_batch": 6,
     "every_minutes": 45
+  },
+  "routing": {
+    "_doc": "Deterministic routing. The start tier of a batch is the first rule whose 'if' conditions all hold (AND): min_bytes (batch size), min_function_bytes (largest function), min_attempts (earlier real attempts on the range), cls (batch class). Then the unit climbs 'ladder' as attempts are used up (tier.attempts; opus only for hot). Same batch and history, same tier. When Claude has no budget (usage.claude_allowed) or its model is cooled down, the tier flagged only_when_claude_out (SubQ Savant, free) takes the unit; with that spent or cooled the unit waits, it is never parked for it.",
+    "ladder": [
+      "haiku",
+      "sonnet",
+      "opus"
+    ],
+    "rules": [
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_attempts": 1
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_bytes": 4096
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "min_function_bytes": 1200
+        }
+      },
+      {
+        "tier": "sonnet",
+        "if": {
+          "cls": "hot",
+          "min_bytes": 2048
+        }
+      },
+      {
+        "tier": "haiku",
+        "if": {}
+      }
+    ]
+  },
+  "boost": {
+    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; 2026-12-22 14:00 CET = the weekly Claude reset). Keys here override the same keys above while active. Requested 2026-12-16: the user is away from 2026-12-18 to 2026-12-21.",
+    "until": 1797944400,
+    "slots": {
+      "free": 6,
+      "claude": 6
+    },
+    "budget": {
+      "claude_weekly_cap_pct": 90,
+      "claude_five_hour_cap_pct": 95,
+      "paced": false,
+      "probe_every_minutes": 15
+    },
+    "integrate": {
+      "every_minutes": 10,
+      "max_jobs_per_batch": 25
+    }
   }
 }
