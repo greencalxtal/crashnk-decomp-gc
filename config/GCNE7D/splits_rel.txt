@@ -2631,7 +2631,7 @@ rel/rel_4ed20.cpp:
 rel/rel_4edd8.cpp:
 	.text       start:0x0004EDD8 end:0x0004EDE8
 
-auto/tu_04ede8.cpp:
+rel/rel_4ede8.cpp:
 	.text       start:0x0004EDE8 end:0x0004F450
 
 rel/twins/t_04f450.cpp:
