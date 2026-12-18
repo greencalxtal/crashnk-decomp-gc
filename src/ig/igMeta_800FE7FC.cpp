@@ -228,41 +228,6 @@ public:
     virtual void vf88(void* arg); // +0x88
 };
 
-extern "C" void fn_800FE7FC(void* arg0, void* arg1) {
-    ((Vt88*)arg1)->vf88(arg0);
-}
-
-#pragma dont_inline on
-extern "C" s32 fn_800FE834(Host* host, void* arg) {
-    Mgr* mgr = host->_34;
-    Entry* entry = mgrEntry(mgr, lbl_80239590);
-    u8 mat[0x40];
-    void* matPtr;
-    void* vcallArg;
-    if (entry->_08 != 0) {
-        void* value = entry->_10[entry->_08 - 1];
-        matPtr = (char*)value + 0xC;
-        vcallArg = value;
-    } else {
-        fn_800A66FC(mat);
-        matPtr = mat;
-        /* Retail leaves the value register untouched here: r4 still holds
-         * fn_800A66FC's leftover. Do not initialise vcallArg. */
-    }
-    unsigned long long pair = ((FnLL)VT(host)[0x5C / 4])(host, vcallArg);
-    /* Retail forwards the pair in r7:r8 and leaves r6 holding mgr. */
-    fn_801167A4(arg, host, matPtr, mgr, (void*)(u32)(pair >> 32), (void*)(u32)pair);
-    return 0;
-}
-
-#pragma dont_inline reset
-
-extern "C" s32 fn_800FE920(void* arg0, Host* arg1) {
-    void* tmp = fn_800FE118(arg1, arg0);
-    fn_800A6E3C((char*)arg1 + lbl_8024091C->_08, tmp);
-    return fn_800FE6E4(tmp, arg1, arg0);
-}
-
 class Vt5C {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -287,6 +252,43 @@ public:
     virtual void v32(); virtual void v33();
     virtual void vf90(void* a, void* b, void* c); // +0x90
 };
+
+extern "C" void fn_800FE7FC(void* arg0, void* arg1) {
+    ((Vt88*)arg1)->vf88(arg0);
+}
+
+#pragma dont_inline on
+extern "C" s32 fn_800FE834(Host* host, void* arg) {
+    Mgr* mgr = host->_34;
+    s32 slot = mgr->_44[lbl_80239590->_08];
+    Entry* entry = (Entry*)mgr->_10->_10[slot];
+    u8 mat[0x40];
+    void* matPtr;
+    void* vcallArg;
+    unsigned long long pair;
+    if (entry->_08 != 0) {
+        void* value = entry->_10[entry->_08 - 1];
+        matPtr = (char*)value + 0xC;
+        pair = ((Vt5C*)host)->vf5C(value);
+    } else {
+        fn_800A66FC(mat);
+        matPtr = mat;
+        /* Retail leaves the value register untouched here: r4 still holds
+         * fn_800A66FC's leftover. Do not initialise vcallArg. */
+        pair = ((Vt5C*)host)->vf5C(vcallArg);
+    }
+    /* Retail forwards the pair in r7:r8 and leaves r6 holding mgr. */
+    fn_801167A4(arg, host, matPtr, mgr, (void*)(u32)(pair >> 32), (void*)(u32)pair);
+    return 0;
+}
+
+#pragma dont_inline reset
+
+extern "C" s32 fn_800FE920(void* arg0, Host* arg1) {
+    void* tmp = fn_800FE118(arg1, arg0);
+    fn_800A6E3C((char*)arg1 + lbl_8024091C->_08, tmp);
+    return fn_800FE6E4(tmp, arg1, arg0);
+}
 
 #pragma dont_inline on
 extern "C" s32 fn_800FE98C(Host* host, void* arg) {
