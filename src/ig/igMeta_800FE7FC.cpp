@@ -215,9 +215,21 @@ static inline void appendEntry(Entry* entry, void* value) {
     entry->_10[count] = value;
 }
 
+class Vt88 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void vf88(void* arg); // +0x88
+};
+
 extern "C" void fn_800FE7FC(void* arg0, void* arg1) {
-    FnV2 fn = *(FnV2*)((char*)*(void**)arg1 + 0x88);
-    fn(arg1, arg0);
+    ((Vt88*)arg1)->vf88(arg0);
 }
 
 #pragma dont_inline on
@@ -251,16 +263,44 @@ extern "C" s32 fn_800FE920(void* arg0, Host* arg1) {
     return fn_800FE6E4(tmp, arg1, arg0);
 }
 
+class Vt5C {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20();
+    virtual unsigned long long vf5C(void* arg); // +0x5C
+};
+
+class Vt90 {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
+    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+    virtual void v32(); virtual void v33();
+    virtual void vf90(void* a, void* b, void* c); // +0x90
+};
+
 #pragma dont_inline on
 extern "C" s32 fn_800FE98C(Host* host, void* arg) {
-    unsigned long long pair = ((FnLL)VT(host)[0x5C / 4])(host, arg);
-    ((FnV4)VT(arg)[0x90 / 4])(arg, (void*)(u32)pair, (void*)(u32)(pair >> 32), (void*)(u32)pair);
+    unsigned long long pair = ((Vt5C*)host)->vf5C(arg);
+    ((Vt90*)arg)->vf90((void*)(u32)pair, (void*)(u32)(pair >> 32), (void*)(u32)pair);
     Mgr* mgr = host->_34;
     Entry* entry = mgrEntry(mgr, lbl_80239590);
     void* value = 0;
-    if (entry->_08 != 0)
-        value = entry->_10[entry->_08 - 1];
-    void* matPtr = value ? (char*)value + 0xC : 0;
+    u32 n = (u32)entry->_08;
+    if (n)
+        value = entry->_10[n - 1];
+    void* matPtr = 0;
+    if (value)
+        matPtr = (char*)value + 0xC;
     void* dst = (char*)arg + lbl_80240924->_08;
     if (matPtr)
         fn_800A6E3C(dst, matPtr);
