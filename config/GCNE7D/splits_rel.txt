@@ -4359,8 +4359,11 @@ auto/tu_08df38.cpp:
 rel/rel_94c10.cpp:
 	.text       start:0x00094C10 end:0x00094C48
 
-auto/tu_094c48.cpp:
-	.text       start:0x00094C48 end:0x00097CC8
+rel/rel_94c48.cpp:
+	.text       start:0x00094C48 end:0x000973E4
+
+auto/tu_0973e4.cpp:
+	.text       start:0x000973E4 end:0x00097CC8
 
 rel/twins/t_097cc8.cpp:
 	.text       start:0x00097CC8 end:0x00097CD8
