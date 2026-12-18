@@ -12336,6 +12336,11 @@ sdk/card/CARDFormat.c:
 main/twins/t_8018aa30.cpp:
 	.text       start:0x8018AA30 end:0x8018AA38
 
+sdk/gx/GXAttr.c:
+	.text       start:0x8018DE84 end:0x8018E6B0
+	.data       start:0x8022C398 end:0x8022C420
+	.sdata      start:0x802974A8 end:0x802974B8
+
 sdk/gx/GXMisc.c:
 	.text       start:0x8018EFE8 end:0x8018F0EC
 
