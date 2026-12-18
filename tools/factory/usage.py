@@ -64,9 +64,9 @@ def claude_allowed(con):
         return False, f"5h window at {r['five_hour']}%"
     remaining = max(0, r.get("seven_day_reset", now() + WEEK) - now())
     elapsed = min(1.0, max(0.0, (WEEK - remaining) / WEEK))
-    budget = b["claude_weekly_cap_pct"] * min(1.0, elapsed + 1 / 7)
+    budget = b["claude_weekly_cap_pct"] * (min(1.0, elapsed + 1 / 7) if b.get("paced", True) else 1.0)
     if r["seven_day"] >= budget:
-        return False, f"week at {r['seven_day']}% (paced budget {budget:.0f}%)"
+        return False, f"week at {r['seven_day']}% (budget {budget:.0f}%)"
     return True, f"week {r['seven_day']}% of paced {budget:.0f}%, 5h {r.get('five_hour')}%"
 
 

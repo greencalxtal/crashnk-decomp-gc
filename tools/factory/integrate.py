@@ -15,7 +15,7 @@ import notify
 from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, git, log, now, sh
 
 REPO = MAIN_CHECKOUT
-BUILD_TIMEOUT = 3 * 3600
+BUILD_TIMEOUT = 45 * 60  # a full build takes ~15 s with the chunked link
 
 
 def build(non_matching=False):
@@ -105,6 +105,7 @@ def run():
         notify.send("La copia principal no está en main; la integración espera.", key="not-main")
         return
     if git(["status", "--porcelain", "--untracked-files=no"]):
+        log("main checkout has uncommitted changes; integration waits")
         notify.send("La copia principal tiene cambios sin commit; la integración espera.", key="dirty-main")
         return
     git(["fetch", "-q", "origin"], check=False)
@@ -114,6 +115,20 @@ def run():
     if not jobs:
         return
     base = git(["rev-parse", "HEAD"])
+    try:
+        train(con, jobs, base)
+    except Exception as e:  # noqa: BLE001
+        # never leave main dirty or with ungated merges (2026-12-17: a build
+        # timeout in twin adoption stopped every integration for 9 h)
+        log(f"integration crashed: {e!r}; resetting main to {base[:10]}")
+        git(["merge", "--abort"], check=False)
+        git(["reset", "-q", "--hard", base], check=False)
+        git(["clean", "-fdq", "src", "config"], check=False)
+        notify.send(f"La integración falló ({type(e).__name__}); main se ha restaurado.", key="integrate-crash")
+        build()
+
+
+def train(con, jobs, base):
     merged = []
     for j in jobs:
         ok, out = merge(j["branch"])

@@ -5858,7 +5858,7 @@ main/twins/t_8016b44c
 main/twins/t_80177b80
 	empty fn_80177B80
 main/twins/t_8017a420
-	data_addr_getter __AXGetPBs s1=lbl_8024C1E0
+	data_addr_getter __AXGetPBs s1=__AXPB
 main/twins/t_8017a664
 	empty fn_8017A664
 main/twins/t_8017ecc4

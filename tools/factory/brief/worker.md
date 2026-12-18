@@ -21,8 +21,9 @@ C for every function, matching is a bonus.
    not decompiled from scratch.
 2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
    plausible source (types, inline accessors, loops).
-3. Compile ONLY the unit while iterating: `ninja build/GCNE7D/src/<path>.o`
-   (a full REL link takes 6-14 minutes). Audit equivalents with
+3. Compile the unit while iterating: `ninja build/GCNE7D/src/<path>.o`.
+   A full `ninja` (both links + hash check) takes under a minute thanks to
+   the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
 4. Stuck rule per function: 6 compile iterations or 20 minutes without
    improvement -> keep the best behaviour-preserving C as equivalent, log its
