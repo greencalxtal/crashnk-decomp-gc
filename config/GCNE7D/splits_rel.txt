@@ -4371,12 +4371,9 @@ rel/twins/t_097cd8.cpp:
 rel/rel_97ce0.cpp:
 	.text       start:0x00097CE0 end:0x00097D54
 
-auto/tu_097d54.cpp:
-	.text       start:0x00097D54 end:0x0009838C
+rel/equiv_97d54.cpp:
+	.text       start:0x00097D54 end:0x00098488
 	.ctors      start:0x00000228 end:0x0000022C
-
-auto/tu_09838c.cpp:
-	.text       start:0x0009838C end:0x00098488
 
 rel/twins/t_098488.cpp:
 	.text       start:0x00098488 end:0x000984C4
