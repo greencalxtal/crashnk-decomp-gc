@@ -400,6 +400,10 @@ def MatchingFor(*versions):
 config.warn_missing_config = False
 config.warn_missing_source = False
 config.rel_strip_partial = True
+# mwld link time is quadratic in the object count (7,250 REL objects: ~7 min
+# per link, twice per build).  tools/chunk_link.py partial-links cached chunks
+# first; the output is byte-identical (hash check), see its docstring.
+config.chunked_link = True
 config.shift_jis = False
 
 # C/C++ objects go here as they are written. Until then every unit links from
