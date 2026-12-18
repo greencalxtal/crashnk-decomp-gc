@@ -301,7 +301,7 @@ rel/equiv_9ea8.cpp:
 	.text       start:0x00009EA8 end:0x00009F40
 	.ctors      start:0x0000000C end:0x00000010
 
-auto/tu_009f40.cpp:
+rel/equiv_9f40.cpp:
 	.text       start:0x00009F40 end:0x0000A3B4
 
 rel/twins/t_00a3b4.cpp:
