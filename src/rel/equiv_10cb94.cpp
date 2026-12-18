@@ -62,22 +62,11 @@ extern "C" void fn_1_10AE50(void* out, u8* a, s32 b, void* c);
 extern "C" void fn_1_1E4284(void* a, s32 b, s32 c, f32 d);
 extern "C" void fn_1_1E4830(void* a, void* b, void* c, f32 d, f32 e, void* f);
 
-// Retail home is the tu_10ad5c unit (0x10AD5C), outside this unit's
-// 0x10CB94..0x10D580 range: keep it static so the --non-matching link
-// does not duplicate the auto object's global definition.
-static void fn_1_10AD5C(void* arg0, s32 arg1) {
-    void* h = 0;
-
-    fn_1_10A750(&h, arg0, lbl_1_data_163B0, S(arg0, 0x1C), 0xFF0000FF, 0xFF00FFFF, arg1);
-    if (h != 0)
-        HREF(h) += 1;
-    REL(P(arg0, 0x18));
-    P(arg0, 0x18) = h;
-    REL(h);
-    fn_1_1E4284(P(arg0, 0x18), S(arg0, 0x1C), 0, 1.0f);
-    S(arg0, 4) = 0;
-    S(arg0, 8) = 0;
-}
+// fn_1_10AD5C (0x10AD5C..0x10CB94) belongs to the preceding auto unit
+// auto/tu_10ad5c.cpp, not this unit (0x10CB94..0x10D580), and nothing
+// here calls it: declare it only, so the --non-matching link does not
+// duplicate the auto object's global definition.
+extern "C" void fn_1_10AD5C(void* arg0, s32 arg1);
 
 extern "C" void fn_1_10CB94(void*** arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4,
                             void** arg5, s32 arg6) {
