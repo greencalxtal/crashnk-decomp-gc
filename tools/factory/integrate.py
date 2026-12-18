@@ -11,11 +11,12 @@ import os
 import subprocess
 import sys
 
+import automerge
 import notify
-from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, git, log, now, sh
+from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, git, kv_get, kv_set, log, now, sh
 
 REPO = MAIN_CHECKOUT
-BUILD_TIMEOUT = 45 * 60  # a full build takes ~15 s with the chunked link
+BUILD_TIMEOUT = 20 * 60  # a full build takes ~15 s with the chunked link
 
 
 def build(non_matching=False):
@@ -57,8 +58,14 @@ def gate():
 
 
 def merge(branch):
-    code, out = sh(["git", "merge", "--no-ff", "--no-edit", branch], cwd=REPO, timeout=600)
+    code, out = sh(["git", "-c", "merge.conflictStyle=diff3", "merge", "--no-ff", "--no-edit", branch],
+                   cwd=REPO, timeout=600)
     if code:
+        # parallel workers add neighbouring units: take both sides (the gate
+        # still has to pass); a conflict with a real edit stays a conflict job
+        if automerge.resolve(REPO):
+            log(f"{branch}: additive conflicts resolved")
+            return True, out
         sh(["git", "merge", "--abort"], cwd=REPO)
         return False, out
     return True, out
@@ -162,9 +169,19 @@ def train(con, jobs, base):
             build()
             return
     for mod in twins_touched(base):
+        if kv_get(con, f"twins_hang_{mod}", 0) > now() - 12 * 3600:
+            log(f"twin adoption for {mod} skipped: it hung the link less than 12 h ago")
+            continue
         code, out = sh(["python3", "tools/find_twins.py", "--apply", "--module", mod], cwd=REPO, timeout=3600)
         if code == 0 and git(["status", "--porcelain"]):
-            ok, t = gate()
+            try:
+                ok, t = gate()
+            except subprocess.TimeoutExpired:
+                # adopted twins made mwld 1.3.2 hang in the DOL link twice
+                # (2026-12-17, 2026-12-18): drop them, keep the batch
+                ok = False
+                kv_set(con, f"twins_hang_{mod}", now())
+                con.commit()
             if ok:
                 git(["add", "-A", "config", "src", "configure.py"])
                 git(["commit", "-q", "-m", f"twins: adopt {mod} copies (factory)"])
