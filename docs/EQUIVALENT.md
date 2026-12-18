@@ -2115,6 +2115,3 @@ byte (100%) and are not listed.
 | `sdk/gx/GXPerf.c` | `GXClearGPMetric` | 16 | 100 | same unit: .text byte-identical, jump-table data placement keeps it equivalent |
 | `sdk/gx/GXPerf.c` | `GXReadPixMetric` | 312 | 100 | same unit: .text byte-identical (volatile PE register reads), no separate match entry |
 | `sdk/gx/GXPerf.c` | `GXClearPixMetric` | 48 | 100 | same unit: .text byte-identical |
-| `sdk/axfx/axfx.c` | `__AXFXAllocFunction` | 40 | 100 | .text byte-identical (92/92 B for the unit); the __AXFXAlloc/__AXFXFree hook pointers in .sdata (0x802974F8) and __OSCurrHeap are outside the carve, so the matching link has no definitions for them |
-| `sdk/axfx/axfx.c` | `__AXFXFreeFunction` | 40 | 100 | same unit: .text byte-identical |
-| `sdk/axfx/axfx.c` | `AXFXSetHooks` | 12 | 100 | same unit: .text byte-identical |

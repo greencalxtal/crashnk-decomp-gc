@@ -134,11 +134,13 @@ extern GXData* const gx;
 #define __GXData gx
 extern u16* __peReg;
 extern u16* __cpReg;
+extern u32* __piReg;
 
 #define GX_GET_PE_REG(offset) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)))
 #define GX_SET_PE_REG(offset, val) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)) = (val))
 #define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)))
 #define GX_SET_CP_REG(offset, val) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)) = (val))
+#define GX_GET_PI_REG(offset) (*(volatile u32*)((volatile u32*)(__piReg) + (offset)))
 
 static inline u32 __GXReadPECounterU32(u32 regAddrL, u32 regAddrH) {
     u32 ctrH0;

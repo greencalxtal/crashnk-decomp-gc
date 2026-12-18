@@ -49,7 +49,6 @@ void GXBeginDisplayList(void* list, u32 size) {
     GXSaveCPUFifo((GXFifoObj*)CPUFifo);
     OldCPUFifo = CPUFifo;
     GXSetCPUFifo((GXFifoObj*)&DisplayListFifo);
-    GXResetWriteGatherPipe();
 }
 
 u32 GXEndDisplayList(void) {
@@ -59,7 +58,9 @@ u32 GXEndDisplayList(void) {
 
     CHECK_GXBEGIN(195, "GXEndDisplayList");
     ASSERTMSGLINE(196, __GXData->inDispList == TRUE, "GXEndDisplayList: no display list in progress");
-    GXFlush();
+    if (__GXData->dirtyState != 0) {
+        __GXSetDirtyState();
+    }
     ov = (GX_GET_PI_REG(5) >> 26) & 1;
     __GXSaveCPUFifoAux(&DisplayListFifo);
     ASSERTMSGLINE(213, !ov, "GXEndDisplayList: display list commands overflowed buffer");
