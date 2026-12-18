@@ -171,9 +171,7 @@ typedef void (*FnV3)(void* self, void* a, void* b);
 typedef void (*FnV4)(void* self, void* a, void* b, void* c);
 typedef void (*FnV0)(void* self);
 
-static inline Entry* mgrEntry(Mgr* mgr, Meta* meta) {
-    return (Entry*)mgr->_10->_10[mgr->_44[meta->_08]];
-}
+#define mgrEntry(mgr, meta) ((Entry*)(mgr)->_10->_10[(mgr)->_44[(meta)->_08]])
 
 static inline void* entryValue(Entry* entry) {
     if (entry->_18 >= 0)
@@ -218,7 +216,8 @@ static inline void appendEntry(Entry* entry, void* value) {
 }
 
 extern "C" void fn_800FE7FC(void* arg0, void* arg1) {
-    ((FnV2)VT(arg1)[0x88 / 4])(arg1, arg0);
+    FnV2 fn = *(FnV2*)((char*)*(void**)arg1 + 0x88);
+    fn(arg1, arg0);
 }
 
 #pragma dont_inline on
@@ -235,10 +234,8 @@ extern "C" s32 fn_800FE834(Host* host, void* arg) {
     } else {
         fn_800A66FC(mat);
         matPtr = mat;
-        /* Retail sets no second register for this call in the empty
-         * branch (r4 holds fn_800A66FC's leftover); the entry pointer
-         * is the value r4 held before that call. */
-        vcallArg = entry;
+        /* Retail leaves the value register untouched here: r4 still holds
+         * fn_800A66FC's leftover. Do not initialise vcallArg. */
     }
     unsigned long long pair = ((FnLL)VT(host)[0x5C / 4])(host, vcallArg);
     /* Retail forwards the pair in r7:r8 and leaves r6 holding mgr. */
