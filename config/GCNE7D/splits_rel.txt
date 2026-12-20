@@ -114,7 +114,10 @@ rel/rel_50b0.cpp:
 	.text       start:0x000050B0 end:0x000050D8
 
 auto/tu_0050d8.cpp:
-	.text       start:0x000050D8 end:0x000067EC
+	.text       start:0x000050D8 end:0x0000635C
+
+rel/rel_635c.cpp:
+	.text       start:0x0000635C end:0x000067EC
 
 rel/twins/t_0067ec.cpp:
 	.text       start:0x000067EC end:0x000067F0
