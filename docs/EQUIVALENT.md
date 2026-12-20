@@ -2208,3 +2208,9 @@ byte (100%) and are not listed.
 | `rel/rel_205744.cpp` | `fn_1_2061F8` | 416 | 87.9 | timed emitter update: vtable 0x5C microsecond clock /1000000 to seconds, lbl_1_data_2DBE8 frame reset of the 5BE20/5BE24 counters, +0xFC/+0x114 delta clamp, vtable 0xAC then 0x84 calls; register allocation differs |
 | `rel/rel_205744.cpp` | `fn_1_206398` | 56 | 99.3 | forwarder: calls other->vtable[0x88](self); trivial register difference |
 | `rel/rel_2064b0.cpp` | `fn_1_206508` | 40 | 73.0 | stores the three squared thresholds into lbl_1_data_2DBD8; mwcc folds the base into the stfs displacement where retail keeps a separate addi base (audit: that one) |
+
+### Scene object pair fn_1_184068 / fn_1_18419C (2026-12-16, card 331)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_184068.cpp` | `fn_1_18419C` | 376 | n/a | 64-bit accumulator over the +0x48 groups (0xF8 virtual called twice on the update path, `acc < f()` then `acc = f()`): same 171 words as retail; retail keeps acc in r28:r29 and the index in r31 while GC/2.7 colours them r29:r30 and r28, and the null-element join and the `fn_8005A5AC` branch sense differ (instruction-level diff ratio 67 %, not an objdiff score) |

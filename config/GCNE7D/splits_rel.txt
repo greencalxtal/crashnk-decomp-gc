@@ -10932,7 +10932,7 @@ auto/tu_18356c.cpp:
 rel/rel_184040.cpp:
 	.text       start:0x00184040 end:0x00184068
 
-auto/tu_184068.cpp:
+rel/rel_184068.cpp:
 	.text       start:0x00184068 end:0x00184314
 
 rel/rel_184314.cpp:
