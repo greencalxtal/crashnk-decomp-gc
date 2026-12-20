@@ -19,7 +19,15 @@ BRIEF = Path(__file__).with_name("brief")
 
 
 def cfg():
-    return json.loads(CONFIG.read_text())
+    """factory.json; while now < boost.until the keys under "boost" override it (one level deep), then it expires."""
+    c = json.loads(CONFIG.read_text())
+    b = c.get("boost") or {}
+    if b and time.time() < b.get("until", 0):
+        for k, v in b.items():
+            if k in ("until", "_doc"):
+                continue
+            c[k] = {**c.get(k, {}), **v} if isinstance(v, dict) else v
+    return c
 
 
 def now():
@@ -96,11 +104,22 @@ def kv_set(con, key, value):
 
 def sh(cmd, cwd=None, check=False, timeout=None, env=None, capture=True):
     """Run a shell command; return (code, combined output)."""
-    p = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env,
-                       stdout=subprocess.PIPE if capture else None,
-                       stderr=subprocess.STDOUT if capture else None,
-                       text=True, timeout=timeout)
-    out = p.stdout or ""
+    # own process group, killed whole on timeout: subprocess.run would kill
+    # only ninja and leave a hung mwld spinning (2026-12-18, 26 min orphan)
+    p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env,
+                         stdout=subprocess.PIPE if capture else None,
+                         stderr=subprocess.STDOUT if capture else None,
+                         text=True, start_new_session=True)
+    try:
+        out, _ = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, 9)
+        except OSError:
+            pass
+        p.communicate()
+        raise
+    out = out or ""
     if check and p.returncode:
         raise RuntimeError(f"command failed ({p.returncode}): {cmd}\n{out[-2000:]}")
     return p.returncode, out

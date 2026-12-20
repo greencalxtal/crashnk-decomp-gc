@@ -153,6 +153,7 @@ def plan_context(con):
         "## factory.log tail\n" + tail("factory.log", 80),
         "## alerts.log tail\n" + tail("alerts.log", 20),
     ])
+    return prompt
 
 
 def cmd_plan_context(a):
@@ -237,6 +238,56 @@ def cmd_budget_ok(a):
 MODEL_ALIAS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5", "haiku": "claude-haiku-5-5"}
 
 
+def cmd_claim(a):
+    """Reserve batches for subagents of a Claude session: worktree, branch and card ready; no process is started."""
+    import daemon
+    import usage
+    import workers
+    con = db()
+    ok, why = usage.claude_allowed(con)
+    if not ok:
+        print("no Claude budget:", why)
+        sys.exit(1)
+    workers.CLAIM_ONLY = True
+    last = con.execute("select coalesce(max(id), 0) from jobs").fetchone()[0]
+    # a cooldown records a limit hit; a reading under the caps says it is over
+    kv_set(con, "cooldown", {m: t for m, t in kv_get(con, "cooldown", {}).items() if not m.startswith("claude-")})
+    daemon.follow_ups(con)
+    daemon.dispatch(con, slots={"opencode": [], "claude": daemon.free_slots(con)["claude"][:a.n]})
+    for j in con.execute("select * from jobs where id>? and status='running'", (last,)):
+        print(f"\n# j{j['id']}: {j['kind']}, {j['bytes']} B {j['cls']}, model {j['model']}\n"
+              f"Work only in the git worktree {j['worktree']} (cd there in every command; branch {j['branch']} is checked out). "
+              f"Read {Path(__file__).resolve().with_name('brief') / 'worker.md'} and follow it; "
+              f"your task card is {STATE / 'cards' / ('j%d.md' % j['id'])}.")
+
+
+def cmd_finish(a):
+    """End a claimed job: with commits it becomes `done` and the next integration takes it."""
+    import workers
+    con = db()
+    j = con.execute("select * from jobs where id=? and status='running'", (a.job,)).fetchone()
+    if not j:
+        sys.exit(f"j{a.job} is not running")
+    print(workers.finish(con, dict(j), "exited", " ".join(a.note)))
+
+
+def cmd_submit(a):
+    """Queue an existing branch for the integration train (the only way into main)."""
+    from common import MAIN_CHECKOUT, sh
+    con = db()
+    for b in a.branch:
+        if sh(["git", "rev-parse", "-q", "--verify", b], cwd=MAIN_CHECKOUT)[0]:
+            sys.exit(f"no branch {b}")
+        old = con.execute("select * from jobs where branch=? order by id desc limit 1", (b,)).fetchone()
+        if old:
+            con.execute("update jobs set status='done', commits=max(commits, 1) where id=?", (old["id"],))
+        else:
+            con.execute('insert into jobs (kind, module, start, "end", funcs, bytes, cls, tier, status, branch, commits, started, ended)'
+                        " values ('task', 'task', 0, 0, '[]', 0, 'task', 1, 'done', ?, 1, ?, ?)", (b, now(), now()))
+        print("queued", b)
+    con.commit()
+
+
 def cmd_log(a):
     f = LOGS / (f"j{a.job}.log" if a.job else "factory.log")
     os.execvp("tail", ["tail", "-n", str(a.n)] + (["-f"] if a.follow else []) + [str(f)])
@@ -264,6 +315,9 @@ def main():
     sub.add_parser("start").set_defaults(f=cmd_start)
     sub.add_parser("restart").set_defaults(f=cmd_restart)
     sub.add_parser("budget-ok").set_defaults(f=cmd_budget_ok)
+    cl = sub.add_parser("claim"); cl.add_argument("n", nargs="?", type=int, default=1); cl.set_defaults(f=cmd_claim)
+    fi = sub.add_parser("finish"); fi.add_argument("job", type=int); fi.add_argument("note", nargs="*"); fi.set_defaults(f=cmd_finish)
+    su = sub.add_parser("submit"); su.add_argument("branch", nargs="+"); su.set_defaults(f=cmd_submit)
     sub.add_parser("watchdog").set_defaults(f=cmd_watchdog)
     lg = sub.add_parser("log"); lg.add_argument("job", nargs="?"); lg.add_argument("-n", type=int, default=40)
     lg.add_argument("-f", "--follow", action="store_true"); lg.set_defaults(f=cmd_log)
