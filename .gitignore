@@ -39,3 +39,7 @@ __pycache__/
 # Local notes/scratch
 .ai/
 .DS_Store
+
+# graphify: 84 MB graph rebuilt locally with `graphify update .`
+graphify-out/
+*.graphify-bak
