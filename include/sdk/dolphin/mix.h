@@ -1,3 +1,9 @@
+// Dolphin SDK: MIX public header (upstream include/dolphin/mix.h, dolsdk2004).
+// Source: doldecomp/dolsdk2004 include/dolphin/mix.h (CC0). Only the parts the
+// units in src/sdk/mix use are kept; the rest of the MIX API is added with them.
+//
+// Lives under include/sdk so the src/sdk units can include it as <dolphin/mix.h>.
+//
 #ifndef _DOLPHIN_MIX_H_
 #define _DOLPHIN_MIX_H_
 
@@ -13,6 +19,7 @@ extern "C" {
 #define MIX_SOUND_MODE_SURROUND 2
 #define MIX_SOUND_MODE_DPL2 3
 
+// One MIX channel, 0x60 bytes. Stride of lbl_802429E8[] (64 entries).
 typedef struct MIXChannel {
     /* 0x00 */ AXVPB* axvpb;
     /* 0x04 */ u32 mode;

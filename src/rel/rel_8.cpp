@@ -54,7 +54,7 @@ void OSSetArenaLo(void* lo);
 void* OSInitAlloc(void* lo, void* hi, int align);
 void* OSCreateHeap(void* start, void* end);
 void fn_800795F4(const char* fmt, ...);
-void fn_8017BC2C(void* heap);
+void OSSetCurrentHeap(void* heap);
 void fn_1_215688(u32 a, u32 b);
 void fn_1_4CC64(void* a, void* b);
 void fn_80052560(void* p);
@@ -96,7 +96,7 @@ void fn_1_8(void* a, void* b) {
         if (heap == (void*)-1) {
             fn_800795F4(data + 0x41C);
         } else {
-            fn_8017BC2C(heap);
+            OSSetCurrentHeap(heap);
         }
     } else {
         fn_800795F4(data + 0x438, (u8*)arenaHi - (u8*)arenaLo);
