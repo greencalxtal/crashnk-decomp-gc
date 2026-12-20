@@ -2475,3 +2475,12 @@ near zero even for identical instruction sequences.
 | `ig/igA_800F4FD4.cpp` | `fn_800F5094` | 352 | 94.3 | owner tear-down: prologue and loops 2-4 (fn_80128EF8, fn_80136080, fn_800FD9FC) match; loop 1 (fn_800FD8AC over the _18 keys and _1C values, null key replaced by lbl_801FC674) differs only in register assignment (retail: _18 array in r4, _1C in r3, value in r5) |
 | `ig/igA_800F4FD4.cpp` | `fn_800F51F4` | 480 | 93.7 | temporary 0x20-byte instance build and teardown: same allocation, igObject constructor, lbl_802329D0->_390 read, member release order and fn_8006BD54 string release; differs in the string-release register (retail loads obj->_08 into r3 and emits an addic. r0,r31,8 member-address check) |
 | `rel/rel_21d30.cpp` | `fn_1_21D30` | 44 | 99.1 | constructor of a derived class with an inlined base: base vtable, byte flag at +4, derived vtable over it, zero at +0x28; same instructions and store order, MWCC uses r5 for the first lis/addi address temporary where retail uses r6 (audit clean) |
+| `auto/tu_10703c.cpp` | `fn_1_10703C` | 656 | 90 | same config reads, calls and stores; retail keeps a running index in a register, ours uses constant offsets |
+| `auto/tu_10703c.cpp` | `fn_1_1075A4` | 1084 | 97 | same switch/fade/start logic; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_1072CC` | 200 | 98 | same RNG vcall and kind switch; register allocation differs |
+| `auto/tu_10703c.cpp` | `fn_1_107394` | 152 | 97 | same strtok loop; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_10742C` | 220 | 97 | same init and calls; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_107508` | 156 | 95 | same dtor chain; retail null-checks repeatedly |
+| `auto/tu_10703c.cpp` | `fn_1_1079E0` | 440 | 97 | same init and segment math; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_107B98` | 172 | 95 | same dtor chain; retail null-checks repeatedly |
+| `auto/tu_10703c.cpp` | `fn_1_107C44` | 292 | 85 | same clamp-to-segment math; retail inlines the clamp three times; tick arg is an uninitialised r5 read (we pass 0) |
