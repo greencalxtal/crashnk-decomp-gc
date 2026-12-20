@@ -5151,7 +5151,7 @@ rel/twins/t_0acfb4.cpp:
 rel/twins/t_0acfcc.cpp:
 	.text       start:0x000ACFCC end:0x000ACFD4
 
-auto/tu_0acfd4.cpp:
+rel/rel_0acfd4.cpp:
 	.text       start:0x000ACFD4 end:0x000AD170
 
 rel/rel_ad170.cpp:
