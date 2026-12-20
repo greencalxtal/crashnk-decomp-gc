@@ -87,6 +87,11 @@ def gate():
     return True, out[-1500:]
 
 
+def save_baseline(con):
+    sh(["ninja", "baseline"], cwd=REPO, timeout=1800)
+    kv_set(con, "baseline_commit", git(["rev-parse", "HEAD"]))
+
+
 def merge(branch):
     code, out = sh(["git", "-c", "merge.conflictStyle=diff3", "merge", "--no-ff", "--no-edit", branch],
                    cwd=REPO, timeout=600)
@@ -166,9 +171,9 @@ def run():
     git(["clean", "-fdq", "src", "config"])
     base = git(["rev-parse", "HEAD"])
     try:
-        if not BASELINE.exists():
-            build()
-            sh(["ninja", "baseline"], cwd=REPO, timeout=1800)
+        if not BASELINE.exists() or kv_get(con, "baseline_commit") != base:
+            build()   # main moved outside the train (or a push failed): measure what is really there
+            save_baseline(con)
         train(con, jobs, base)
     except Exception as e:  # noqa: BLE001
         # nothing was pushed; the next run starts again from origin/main
@@ -179,29 +184,30 @@ def run():
 def settle(con, jobs):
     """Merge and gate `jobs` on HEAD, halving a batch that fails.  Returns the ones that stay."""
     tip = git(["rev-parse", "HEAD"])
-    merged = []
+    merged, clashed = [], []
     for j in jobs:
         ok, out = merge(j["branch"])
-        if ok:
-            merged.append(j)
-        else:
+        (merged if ok else clashed).append((j, out))
+    merged = [j for j, _ in merged]
+    ok, tail = gate() if merged else (True, "")
+    if ok:
+        for j, out in clashed:
             con.execute("update jobs set status='conflict', note=? where id=?", (out[-1500:], j["id"]))
             con.commit()
             log(f"j{j['id']} conflicts with main")
-    if not merged:
-        return []
-    ok, tail = gate()
-    if ok:
         return merged
     git(["reset", "-q", "--hard", tip])
+    # a clash may have been with a branch that the reset just dropped: merge it again afterwards
+    retry = [j for j, _ in clashed]
     if len(merged) == 1:
         con.execute("update jobs set status='rejected', note=? where id=?", (tail[-6000:], merged[0]["id"]))
         con.commit()
         log(f"j{merged[0]['id']} rejected by the gate")
-        return []
+        return settle(con, retry) if retry else []
     log(f"gate failed for {len(merged)} jobs; splitting")
     mid = len(merged) // 2
-    return settle(con, merged[:mid]) + settle(con, merged[mid:])
+    kept = settle(con, merged[:mid]) + settle(con, merged[mid:])
+    return kept + (settle(con, retry) if retry else [])
 
 
 def train(con, jobs, base):
@@ -227,12 +233,12 @@ def train(con, jobs, base):
                 git(["clean", "-fdq", "src", "config"])
                 log(f"twin adoption for {mod} failed the gate; left for the planner")
     build()  # a rejected half leaves the report of another tree
-    sh(["ninja", "baseline"], cwd=REPO, timeout=1800)
     sh(["python3", "tools/update_readme.py"], cwd=REPO)
     if git(["status", "--porcelain", "README.md"]):
         git(["add", "README.md"])
         git(["commit", "-q", "-m", "docs: refresh README progress"])
     push()
+    save_baseline(con)  # only now: a failed push must not leave unpushed matches in the baseline
     update_main_checkout()
     for j in merged:
         con.execute("update jobs set status='integrated' where id=?", (j["id"],))

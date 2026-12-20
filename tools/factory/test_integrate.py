@@ -16,8 +16,9 @@ worse = report(("ab", False, 8, [("round", "1", 99.0)]))
 assert len(integrate.lost(old, worse)) == 3  # worse, gone, data
 
 
-def settle(bad, conflicts=()):
-    """Run settle() against a fake repo in which the gate fails while a `bad` branch is merged."""
+def settle(bad, conflicts=(), clash=None):
+    """Run settle() against a fake repo in which the gate fails while a `bad` branch is merged.
+    `conflicts` never merge; `clash` maps a branch to the one it conflicts with while that is merged."""
     head, status = [], {}
 
     class Con:
@@ -33,7 +34,7 @@ def settle(bad, conflicts=()):
         return list(head)
 
     def merge(branch):
-        if branch in conflicts:
+        if branch in conflicts or (clash or {}).get(branch) in head:
             return False, "conflict"
         head.append(branch)
         return True, ""
@@ -47,4 +48,6 @@ def settle(bad, conflicts=()):
 
 assert settle([]) == ([0, 1, 2, 3, 4, 5, 6], {})
 assert settle([2, 5], [6]) == ([0, 1, 3, 4], {2: "rejected", 5: "rejected", 6: "conflict"})
+# 6 clashes with 2, which the gate then throws out: 6 gets merged again instead of parked
+assert settle([2], clash={6: 2}) == ([0, 1, 3, 4, 5, 6], {2: "rejected"})
 print("ok")
