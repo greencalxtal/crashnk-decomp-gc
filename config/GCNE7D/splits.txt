@@ -12571,6 +12571,9 @@ main/twins/t_801bd700.cpp:
 cri/cri_801bd824.cpp:
 	.text       start:0x801BD824 end:0x801C1CBC
 
+cri/cri_801c1cbc.cpp:
+	.text       start:0x801C1CBC end:0x801C5EEC
+
 cri/cri_801ca0f4.cpp:
 	.text       start:0x801CA0F4 end:0x801CB2DC
 
