@@ -3841,7 +3841,7 @@ auto/tu_07d494.cpp:
 rel/rel_7d864.cpp:
 	.text       start:0x0007D864 end:0x0007D86C
 
-auto/tu_07d86c.cpp:
+rel/rel_7d86c.cpp:
 	.text       start:0x0007D86C end:0x0007DA04
 
 rel/rel_7da04.cpp:
