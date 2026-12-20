@@ -58,15 +58,15 @@ struct PadStatus {
 extern "C" {
 extern void PADClamp(PadStatus* status);
 extern void fn_80058A58();
-extern void fn_8017456C();
+extern void PADInit();
 extern void* fn_8009FDF4(s32 index);
 extern void fn_8005B9F8(void* a, void* b);
-extern void fn_80174784(void* out);
+extern void PADRead(void* out);
 }
 
 extern "C" void fn_8009F9BC() {
     fn_80058A58();
-    fn_8017456C();
+    PADInit();
 }
 
 extern "C" void fn_8009F9E0(Self* self, void* arg) {
@@ -86,7 +86,7 @@ extern "C" void fn_8009F9E0(Self* self, void* arg) {
 
 extern "C" void fn_8009FA98(SelfMgr* self, void* arg) {
     PadStatus pad[4];
-    fn_80174784(pad);
+    PADRead(pad);
     PADClamp(pad);
     Mgr* mgr = self->mgr;
     s32 count = mgr->count;
