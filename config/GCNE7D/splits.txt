@@ -8597,6 +8597,8 @@ ig/igA_800E327C.cpp:
 ig/igA_800E4130.cpp:
 	.text       start:0x800E4130 end:0x800E46A0
 
+ig/igA_800E46A0.cpp:
+	.text       start:0x800E46A0 end:0x800E47C4
 main/twins/t_800e47c4.cpp:
 	.text       start:0x800E47C4 end:0x800E47CC
 
