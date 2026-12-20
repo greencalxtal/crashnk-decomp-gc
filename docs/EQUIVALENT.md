@@ -1279,6 +1279,12 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_8003C9AC.cpp` | `fn_8003C9AC` | 84 | 100.0 | OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |
 | `ig/igA_8003CA1C.cpp` | `fn_8003CA1C` | 144 | 99.7 | ticks -> seconds via slot 0x54, quotient + remainder/1e9; one word differs |
 | `ig/igA_8003CA1C.cpp` | `fn_8003CAAC` | 112 | 83.2 | cached elapsed value or base minus cached plus fresh slot 0x88 read; 64-bit add/sub order differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CB1C` | 144 | 99.7 | ns ticks (slot 0x5C) -> seconds; one word differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CBAC` | 84 | 99.3 | resume timer: re-read clock (slot 0x88) into base; vtable load register differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CC00` | 116 | 98.1 | pause timer: elapsed += now - base; register allocation differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CC74` | 92 | 99.3 | reset elapsed to limit, re-read base when running; vtable load register differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CCEC` | 88 | 99.5 | restart: running, elapsed = limit, base = clock; vtable load register differs |
+| `ig/igA_8003CB1C.cpp` | `fn_8003CD44` | 84 | 90.2 | set slot 0x78 from seconds * 1e9; call setup order differs (retail loads vtable into r12 first) |
 | `rel/rel_13b304.cpp` | `fn_1_13B388` | 224 | 78.7 | singleton allocation, field init and two device meta registrations; same slots and stores, different register use |
 | `rel/rel_13b304.cpp` | `fn_1_13B468` | 264 | 79.5 | device state machine: same state classes, vtable slots 0x90/0x94 and restart-after-change loop; schedule differs |
 | `rel/rel_13b304.cpp` | `fn_1_13B570` | 68 | 62.1 | appends a (handler, argument) pair to the two six-entry tables; same stores and bound check, different addressing |
