@@ -2056,6 +2056,23 @@ near zero even for identical instruction sequences.
 | `ig/igA_800E99E0.cpp` | `fn_800E9EE4` | 56 | 85.4 | unpack handle i through fn_800AE3C0(v,0,data->+0x08[index]); only the prologue/load scheduling differs (audit clean) |
 | `ig/igA_800E99E0.cpp` | `fn_800E9F98` | 832 | 83.0 | attribute descriptor fill: same 9-way type switch (positions, stream normal/colour with the 36/12 stride rule, 4-byte handles, texcoord rows, two matrix bases with their component counts, and the two interleaved components with their 0 fallback), same +0x0C default count and +0x18 clear; mwcc rotates the four live registers (self/desc/selector/index: retail r28/r29/r30/r31, ours r29/r30/r28/r31) so most instructions pair differently (audit clean) |
 | `ig/igA_800E99E0.cpp` | `fn_800EA2E4` | 332 | 98.2 | dirty flush: same meta +0x58 call, the seven range tests (pos, stream with the *3 for bit 22, handles, the two matrix bases with their nibble counts, the texcoord pointer loop and the +0x3C range) each followed by DCStoreRangeNoSync with the same length, then PPCSync/fn_8018E7D8 and dirty=0; mwcc puts self in r30 and the meta word in r31 (retail r31/r30), one mullw operand order differs (audit clean) |
+
+### Engine render-state unit (2026-12-16)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_800E4B5C.cpp` | `fn_800E4B5C` | 48 | 25.0 | dst-alpha setter: same two field stores and `GXSetDstAlpha` call; mwcc truncates the enable into r0 before the stores, retail stores first and truncates into r3 |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4BC8` | 352 | 12.5 | meta-field binding constructor: same base-ctor call, three getMeta + find-by-name sequences and addRef/release copies; register allocation (self/arg/name base) and the name-base hoist differ |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4D28` | 516 | 90.7 | point-size/texture setup: same GX calls, point-size conversion, flag test and field stores; slots of the 0x188 object's long vtable go through a raw slot view, retail loads the vptr into r12 |
+| `ig/igA_800E4B5C.cpp` | `fn_800E4F2C` | 288 | 91.7 | teardown twin of `fn_800E4D28`: same calls and stores; the same vtable-view vptr difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E50CC` | 36 | 77.8 | point-size setter: same stores and `stfsx`; retail stores the size before loading the scale constant, mwcc loads the constant first |
+| `ig/igA_800E4B5C.cpp` | `fn_800E50F0` | 220 | 89.1 | handle assignment plus two-way dispatch: same addRef/release and fallback call; the slot 0x54 virtual loads the vptr into a scratch register first |
+| `ig/igA_800E4B5C.cpp` | `fn_800E51CC` | 60 | 33.3 | mode/flag predicate with the same bit extracts after the MSB-numbered `extrwi` fix; branch polarity and the mode register differ |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5250` | 72 | 88.9 | vtable-slot forwarder: same `rlwinm.` flag test and virtual/fallback pair; the prologue schedules the handle load after the LR store |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5328` | 72 | 88.9 | vtable-slot forwarder: same shape as `fn_800E5250`, same prologue scheduling difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5370` | 72 | 88.9 | vtable-slot forwarder with a second forwarded argument (retail keeps it in r5); same prologue scheduling difference |
+| `ig/igA_800E4B5C.cpp` | `fn_800E540C` | 104 | 92.3 | vector getter: same branch on the handle flag, virtual call or default float pair; only the prologue schedule differs |
+| `ig/igA_800E4B5C.cpp` | `fn_800E5474` | 92 | 78.3 | vector getter returning the default table: same branch and calls; mwcc keeps the handle in r6 where retail uses r7, plus the prologue schedule |
 | `ig/igMeta_80136080.cpp` | `fn_80136080` | 204 | 92.2 | handler dispatch: flag byte at +8 gates the handler at +0xC (0/meta-match falls through to the +0x1C table dispatch indexed by obj+0x18, other non-2 returns 0, 2 goes through the lbl_80240A60 meta check to fn_801362B8 mapped 2->2 else 0); same 51 instructions, GC/2.7 schedules the entry `mr r29,r3`/`mr r30,r4` before the flag load where retail loads the flag first (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 14.9 | 8 box corners = matrix * (min + extent axes), same operations in a different schedule (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 31.3 | frustum outcode test (w-behind, OR/AND of 6 sign bits, scaled inner test), loop-free; retail round-trips each sign through the stack (audit: only an aligned li constant differs) |
