@@ -10163,7 +10163,7 @@ auto/tu_16bf0c.cpp:
 rel/rel_16c1c8.cpp:
 	.text       start:0x0016C1C8 end:0x0016C620
 
-auto/tu_16c620.cpp:
+rel/rel_16c620.cpp:
 	.text       start:0x0016C620 end:0x0016C880
 
 rel/equiv_16c880.cpp:
