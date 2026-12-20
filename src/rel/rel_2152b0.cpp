@@ -31,12 +31,12 @@ struct Owner {
 extern "C" {
 extern Owner* lbl_1_bss_5D550;
 int DVDGetDriveStatus(void);
-void fn_8016C3EC(void);
+void MIXUpdateSettings(void);
 void fn_1_216A54(Entry* entry, int arg);
 }
 
 extern "C" void fn_1_2152B0(void) {
-    fn_8016C3EC();
+    MIXUpdateSettings();
     Table* table = lbl_1_bss_5D550->table;
 
     int seenA = 0;  // r29: the 0x4 bit

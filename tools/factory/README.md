@@ -7,7 +7,7 @@ can do it, validates, merges and pushes. LLMs only write C.
 ```
 queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> push
                                      ^                          |
-                                     +-- fix / conflict jobs ---+   alerts -> Orca chat
+                                     +-- fix / conflict jobs ---+
 ```
 
 ## Pieces
@@ -16,12 +16,12 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 |---|---|
 | `workqueue.py` | Pending functions (symbols, splits, `configure.py` states) grouped into contiguous batches of ~6 KB, ranked by census class (hot > cold > never), CPU samples and `priority_subsystems`. Recomputed from the repo every time. |
 | `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
-| `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. Inside Orca each job is an Orca worker (`orchestration worker-start --spec-file` into the slot): a Task and a worker in the GUI. Outside Orca it falls back to `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
-| `daemon.py` | Loop every 60 s: reap (Orca `worker-show` + the Run's mail via `orchestration check`: `worker_done`, escalations; a quiet worker is nudged once, then stopped; time budget), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. It is the Run's coordinator, in the terminal "CNK factory". |
-| `integrate.py` | In the main checkout (inside Orca: the terminal "CNK integrate"): merge finished branches, gate (both retail hashes, `--non-matching` link, no regressions vs baseline), bisect a failing batch, adopt twins, refresh README, push. |
+| `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. `fac claim` only prepares the slot and the card for a subagent; the daemon starts `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
+| `daemon.py` | Loop every 60 s: reap (process gone, time budget, no activity), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. |
+| `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
-| `notify.py` | Alerts to the Orca chat "CNK factory alerts" (OpenCode, free model) and `alerts.log`. |
-| `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md and large screenshots. |
+| `notify.py` | Alerts to `<state>/logs/alerts.log`, deduplicated per key. |
+| `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md, large screenshots, the retired daemon, and pushes of build inputs to main outside the train. Test: `python3 tools/factory/hooks/test_guard.py`. |
 | `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget, integration cadence. |
 
 ## Model ladder (`factory.json` `tiers`)
@@ -60,16 +60,18 @@ the file's normal values apply again with no action. Current boost (until 2026-1
 reset): 6 Claude + 6 free slots, weekly cap 90 % without pacing, 5 h cap 95 %, usage probe every 15 min,
 integration every 20 min with up to 10 jobs per batch. Remove the key to end it early.
 
-## Orca
+## Claude Desktop (since 2026-12-20)
 
-| What | Where in the Orca GUI |
-|---|---|
-| The loop | terminal "CNK factory" (main checkout); `fac start` opens it, `fac restart` reloads the code in the same terminal (the Run stays bound to it) |
-| Jobs | the Run's Tasks and workers (`j<id> decomp: ...`), in the `fac-*` worktrees |
-| Integration | terminal "CNK integrate" (main checkout) |
-| Alerts | chat "CNK factory alerts" |
-| `[cnk] factory watchdog` | automation, every 20 min; precheck `fac watchdog` restarts the loop without an LLM and only lets Haiku run when that fails |
-| `[cnk] daily planner` | automation, 08:30; precheck `fac budget-ok` (Claude budget, no integration running); Sonnet follows `brief/planner.md` |
+Orca is retired and its code removed; `hooks/guard.py` refuses `fac run` (the headless daemon).
+A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the same queue with subagents:
+
+```sh
+tools/factory/fac claim 3        # budget check, follow-ups first, then the next batches: slot worktree, branch, card
+# one subagent per claimed job (model from the claim output), told to work in its worktree and follow brief/worker.md
+tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
+tools/factory/fac integrate      # the gate and the only way into main
+tools/factory/fac submit BRANCH  # queue a hand-made branch for the train
+```
 
 ## Use
 
@@ -77,15 +79,11 @@ integration every 20 min with up to 10 jobs per batch. Remove the key to end it 
 tools/factory/fac status          # running jobs, counts, Claude usage, last integration
 tools/factory/fac queue 20        # next batches
 tools/factory/fac run --dry-run   # what would start now
-tools/factory/fac start|restart|alive
 tools/factory/fac log [JOB] -f    # loop log or one worker's log (python3 tools/factory/view.py JOB: readable Claude stream)
 tools/factory/fac usage           # fresh Claude plan reading
 tools/factory/fac task add --model sonnet|opus --title T --file card.md   # tool task for a Claude slot
 tools/factory/fac park [--clear KEY|all]
 ```
-
-Outside Orca, `cnk-factory.service` (systemd user unit) runs the same loop
-headless; do not run both.
 
 State (db, logs, cards) lives in `~/.local/state/cnk-factory/`, outside the
 repo. The census input is `config/GCNE7D/census.tsv` (names, class, samples;

@@ -25,17 +25,17 @@ void fn_80082ED0(void* a, void* b, void* c, ...);
 void fn_80082F9C(void* a, void* b);
 void fn_8008306C(void* p);
 void fn_80083128(void* p);
-void fn_80174B30(s32 a, s32 b);
+void PADControlMotor(s32 a, s32 b);
 }
 
 extern u8 lbl_1_bss_76C0[];
 
 extern "C" void fn_1_236D8(s32 arg1, f32 f) {
     if (f > 0.0f) {
-        fn_80174B30(arg1, 1);
+        PADControlMotor(arg1, 1);
         return;
     }
-    fn_80174B30(arg1, 0);
+    PADControlMotor(arg1, 0);
 }
 
 extern "C" void fn_1_23874(void* self, void* dst, f32 f);
@@ -69,10 +69,10 @@ extern "C" void fn_1_237A8(void* self, s32 idx, f32 f1, f32 f2) {
 
 extern "C" void fn_1_237D0(s32 idx, u8 flag) {
     if (flag != 0) {
-        fn_80174B30(idx, 2);
+        PADControlMotor(idx, 2);
         return;
     }
-    fn_80174B30(idx, 0);
+    PADControlMotor(idx, 0);
 }
 
 extern "C" void fn_1_23810(void* self, s32 idx) {
