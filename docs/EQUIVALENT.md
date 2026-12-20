@@ -2142,3 +2142,12 @@ byte (100%) and are not listed.
 | `rel/auto/tu_239bf8.cpp` | `fn_1_239D38` | 1100 | 85.0 | array walk with the type-selected 3/4-component vector lengths, [min,max] gate, fractional-position normalisation through floor/ceil and the +0x28 vtable callback; same calls, offsets and constants, mwcc contracts the squares into fmadds and allocates registers differently (audit: literal-pool offsets only) |
 | `rel/auto/tu_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 87.9 | 4-byte array insert: overflow abort, capacity doubling capped at 0x3FFFFFFF from fn_1_236CD0, prefix/n/new/suffix copy and fn_1_236D24 of the old block, or the in-place tail shift with the value re-pointed inside the range; audit clean, register allocation and the branch layout differ |
 | `rel/auto/tu_23a480.cpp` | `fn_1_23A480` | 116 | 54.1 | clears the 0x2C-byte element array by running the three vtable teardown stores backwards and resetting the size; retail's counted bdnz loop (and its repeated null tests per store) is not reproduced by our simpler pointer loop (audit: the element store) |
+
+### Rain/shell boot unit auto/tu_0121c4 (2026-12-16, card 207)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `auto/tu_0121c4.cpp` | `fn_1_121E4` | 488 | 96.7 | same 122 instructions; only the 0x466C/0x4668 lazy-init stores pick the other register for the 1/0 constants (same values, same order) |
+| `auto/tu_0121c4.cpp` | `fn_1_123CC` | 416 | 73.1 | same calls, vtable slots and loop; the while-loop vtable load goes through a temp register before r12, and the index/item pair is allocated r28/r29 swapped (audit clean, register choice only) |
+| `auto/tu_0121c4.cpp` | `fn_1_1256C` | 640 | 49.4 | same calls and stores; the 0x3C-stride parameter walk is written through the 8-byte header view (retail base is params-8), so mwcc fuses the last store with the pointer bump (stfsu) and schedules the li/addi argument loads differently (audit: li/addi scheduling only) |
+| `auto/tu_0121c4.cpp` | `fn_1_127EC` | 132 | 51.5 | same 15 field stores; retail loads each float once from its own rodata symbol, GC/2.7 reloads from the pooled literal block because the extern constants cannot be cached across the stores |
