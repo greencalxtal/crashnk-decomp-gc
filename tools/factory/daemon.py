@@ -223,20 +223,18 @@ def dispatch(con, dry=False, slots=None):
     # 1. follow-up jobs first (they hold a branch)
     while _pending_launch:
         job, fresh = _pending_launch.pop(0)
-        if tiers()[job["tier"]].get("disabled"):
-            job["tier"] = next_tier(tiers(), job["tier"])
+        if tiers()[job["tier"]].get("disabled") or not slots[tiers()[job["tier"]]["provider"]]:
+            job["tier"] = next_tier(tiers(), job["tier"])   # no slots for that provider (fac claim has no opencode)
         if tiers()[job["tier"]]["provider"] == "claude" and (not claude_ok or model_for(con, tiers()[job["tier"]]) is None):
             fi, ft = claude_out_tier(con, [])
             if ft:
                 job["tier"] = fi
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
-            # back to rejected/conflict, this one and the rest: a follow-up left in memory was lost on restart
-            for j in [job] + [j for j, _ in _pending_launch]:
-                con.execute("update jobs set status=? where id=?", ("rejected" if j["kind"] == "fix" else "conflict", j["parent"]))
-            _pending_launch.clear()
+            # back to rejected/conflict: a follow-up left in memory was lost on restart; the rest still get their turn
+            con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
             con.commit()
-            break
+            continue
         launched += 1
     # 2. queued tool tasks (Claude only, budget permitting)
     tasks = kv_get(con, "task_queue", [])
