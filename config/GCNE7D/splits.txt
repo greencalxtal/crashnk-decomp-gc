@@ -7537,6 +7537,9 @@ ig/igA_800B461C.cpp:
 ig/igA_800B4F88.cpp:
 	.text       start:0x800B4F88 end:0x800B4F90
 
+ig/igA_800B4F90.cpp:
+	.text       start:0x800B4F90 end:0x800B8BC0
+
 main/twins/t_800b8bc0.cpp:
 	.text       start:0x800B8BC0 end:0x800B8BC4
 
