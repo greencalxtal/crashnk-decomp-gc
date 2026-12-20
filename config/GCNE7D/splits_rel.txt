@@ -615,7 +615,7 @@ auto/tu_0105e4.cpp:
 rel/rel_106ec.cpp:
 	.text       start:0x000106EC end:0x0001073C
 
-auto/tu_01073c.cpp:
+rel/rel_1073c.cpp:
 	.text       start:0x0001073C end:0x00011140
 
 rel/twins/t_011140.cpp:
