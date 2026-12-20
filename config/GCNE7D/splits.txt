@@ -8771,6 +8771,9 @@ main/twins/t_800ecddc.cpp:
 main/twins/t_800ece28.cpp:
 	.text       start:0x800ECE28 end:0x800ECE48
 
+ig/igA_800ECE48.cpp:
+	.text       start:0x800ECE48 end:0x800EE328
+
 main/twins/t_800ee328.cpp:
 	.text       start:0x800EE328 end:0x800EE354
 
