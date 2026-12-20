@@ -6272,6 +6272,8 @@ t_009ba8
 	empty fn_1_9BAC
 t_009d04
 	empty fn_1_9D04
+t_009d08
+	shift_word4_word8 fn_1_9D08
 t_009e40
 	empty fn_1_9E40
 t_009e44
@@ -6285,6 +6287,8 @@ t_00a3b4
 t_00a4f8
 	dtor_derived fn_1_A4F8 s1=lbl_1_data_1CE0 s2=lbl_1_data_1C04 s3=fn_80006E00
 	dtor_derived fn_1_A554 s1=lbl_1_data_1CFC s2=lbl_1_data_1C04 s3=fn_80006E00
+t_00a7fc
+	shift_word4_word8 fn_1_A7FC
 t_00a810
 	empty fn_1_A810
 t_00a828
