@@ -561,7 +561,7 @@ rel/rel_fb74.cpp:
 	.ctors      start:0x00000028 end:0x0000002C
 	.bss        start:0x00003868 end:0x00003A34
 
-auto/tu_00fba4.cpp:
+rel/rel_fba4.cpp:
 	.text       start:0x0000FBA4 end:0x0000FC08
 
 rel/rel_fc08.cpp:
