@@ -291,7 +291,7 @@ rel/twins/t_009e40.cpp:
 rel/twins/t_009e44.cpp:
 	.text       start:0x00009E44 end:0x00009E54
 
-auto/tu_009e54.cpp:
+rel/rel_9e54.cpp:
 	.text       start:0x00009E54 end:0x00009E6C
 
 rel/twins/t_009e6c.cpp:
