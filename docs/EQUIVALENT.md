@@ -2657,3 +2657,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_564b4.cpp` | `fn_1_564B4` | 432 | 98.7 | list scan: same logic; sret iterator address is materialised before the rodata base instead of after |
 | `rel/rel_564b4.cpp` | `fn_1_57184` | 164 | 99.5 | same instructions; lis of rodata_14674 and bss_36DB4 are scheduled in the opposite order |
 | `rel/rel_564b4.cpp` | `fn_1_56F18` | 432 | 99.8 | list scan: same logic; one register swap around the counter increment |
+| `auto/tu_2a88b8.cpp` | `fn_1_2A8954` | 252 | 93.0 | union-find reset: same calls, fill and pair loop; only the register choice of the fill loop and the li/lwz/stw order of the list clear differ |
+| `auto/tu_2a88b8.cpp` | `fn_1_2A8A50` | 296 | 91.2 | next-class extraction: same loops and stores; retail saves r27..r31 with stmw, mwcc emits _savegpr_27 |
+| `auto/tu_2a8be4.cpp` | `fn_1_2A8C28` | 1336 | 84.1 | time step to target: same listener loops, vtable slots (0x1C/0x20/0x28/0x2C/0x3C/0x40/0x4C), calls and time carry; the time compare and the sub-step Time temporaries schedule differently, frame 0x80 vs 0xA0, _savegpr instead of stmw |
+| `auto/tu_2a8be4.cpp` | `fn_1_2A9160` | 2052 | 79.2 | island contact merge: same calls, field copies and swap-removal loops; retail's inlined find loops and register allocation differ, retail passes an uninitialised stack byte to fn_1_253D54 |
