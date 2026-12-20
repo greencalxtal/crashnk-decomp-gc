@@ -2229,3 +2229,5 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `sdk/mix/mix.c` | `__MIXSetPan` | 188 | 51.7 | pan/span to per-channel l/r/f/b (and l1/r1 under DPL2) from the MIX pan tables; same reads, branches and stores, behaviour identical, but addressing differs: retail keeps one table base in a register and folds the displacement into lha/lwz, ours hoists a base per branch and emits addi+lwzx on the int pan table, so register allocation and the instruction count (176 vs 188 B) differ |
+| `ig/igA_8010013C.cpp` | `fn_8010013C` | 296 | 94.1 | same 74 instructions and call order; GC/2.7 permutes the registers of the list, manager and argument (retail r28/r31/r29) and schedules the self/argument copies before the list and manager loads |
+| `ig/igA_8010013C.cpp` | `fn_80100264` | 276 | 96.3 | same 69 instructions and call order; the two object registers and the saved manager pointer are numbered differently (retail keeps the first object in r29 and the manager pointer in r30) |
