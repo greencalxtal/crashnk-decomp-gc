@@ -20183,7 +20183,7 @@ auto/tu_27b1f8.cpp:
 rel/twins/t_27b204.cpp:
 	.text       start:0x0027B204 end:0x0027B300
 
-auto/tu_27b300.cpp:
+rel/rel_27b300.cpp:
 	.text       start:0x0027B300 end:0x0027B324
 
 rel/twins/t_27b324.cpp:
