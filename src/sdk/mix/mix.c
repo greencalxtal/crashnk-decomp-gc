@@ -37,18 +37,18 @@ void __MIXSetPan(MIXChannel* channel) {
     span = channel->span;
     ispan = 127 - span;
 
-    if (lbl_802975D0 == MIX_SOUND_MODE_DPL2) {
-        channel->l = lbl_802254C0.dpl2Front[pan];
-        channel->r = lbl_802254C0.dpl2Front[ipan];
-        channel->f = lbl_802254C0.dpl2Front[ispan];
-        channel->b = lbl_802254C0.dpl2Front[span];
-        channel->l1 = lbl_802254C0.dpl2Rear[ipan];
-        channel->r1 = lbl_802254C0.dpl2Rear[pan];
+    if (__MIXSoundMode == MIX_SOUND_MODE_DPL2) {
+        channel->l = __MIX_DPL2_front[pan];
+        channel->r = __MIX_DPL2_front[ipan];
+        channel->f = __MIX_DPL2_front[ispan];
+        channel->b = __MIX_DPL2_front[span];
+        channel->l1 = __MIX_DPL2_rear[ipan];
+        channel->r1 = __MIX_DPL2_rear[pan];
     } else {
-        channel->l = lbl_802254C0.panTable[pan];
-        channel->r = lbl_802254C0.panTable[ipan];
-        channel->f = lbl_802254C0.panTable[ispan];
-        channel->b = lbl_802254C0.panTable[span];
+        channel->l = __MIXPanTable[pan];
+        channel->r = __MIXPanTable[ipan];
+        channel->f = __MIXPanTable[ispan];
+        channel->b = __MIXPanTable[span];
     }
 }
 
@@ -56,10 +56,10 @@ void MIXInit(void) {
     int i;
 
     for (i = 0; i < 64; i++) {
-        __MIXResetChannel(&lbl_802429E8[i]);
+        __MIXResetChannel(&__MIXChannel[i]);
     }
 
-    lbl_802975C8 = 0;
-    lbl_802975CC = 0;
-    lbl_802975D0 = MIX_SOUND_MODE_STEREO;
+    __MIXDvdStreamAttenCurrent = 0;
+    __MIXDvdStreamAttenUser = 0;
+    __MIXSoundMode = MIX_SOUND_MODE_STEREO;
 }

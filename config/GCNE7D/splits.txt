@@ -12264,6 +12264,12 @@ sdk/mix/mix.c:
 main/twins/t_8016b44c.cpp:
 	.text       start:0x8016B44C end:0x8016B450
 
+sdk/mix/mix_ctl.c:
+	.text       start:0x8016B450 end:0x8016D468
+	.data       start:0x802254C0 end:0x80226080
+	.bss        start:0x802429E8 end:0x802441E8
+	.sbss       start:0x802975C8 end:0x802975D4
+
 sdk/mtx/mtx.c:
 	.text       start:0x8016D468 end:0x8016D79C
 
