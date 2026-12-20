@@ -2371,3 +2371,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_1073c.cpp` | `fn_1_10BB0` | 24 | 0.0 | returns lbl_1_bss_58FB8 + (i<<6) + 0x124 (audit clean) |
 | `rel/rel_1073c.cpp` | `fn_1_10BC8` | 644 | 0.0 | track igb load: igb path lookup, swaps the first matching list item for a fresh node sharing its +0x14 sub-object, then allocates the +8 box and registers it (audit clean) |
 | `rel/rel_1073c.cpp` | `fn_1_10E4C` | 756 | 0.0 | scene render-state init: six state objects through vtable slots 0x74/0x78/0x80 and fn_8005B9F8, then fn_80112E94 and ordered releases (audit clean) |
+| `auto/tu_10d5b0.cpp` | `fn_1_10D5B0` | 1196 | 48.7 | HUD pop-up constructor: same calls, vtable slots and refcount handling; retail keeps the six engine handles as stack Ref slots, here volatile locals approximate that (larger code) |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DA5C` | 416 | 56.7 | destructor: same member releases and vtable restores; retail inlines Ref dtors with an address-of-member non-null test that C folds away |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DC18` | 624 | 90.1 | event handler for size/player: same switch remap and vector stores; scheduling differs |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DE88` | 976 | 70.0 | state selector (hot): same condition chain and table row lookup; branch layout and register allocation differ |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E258` | 80 | 95.0 | vec4 setter; same stores and conditional fn_1_EC9BC call |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E2A8` | 680 | 83.9 | six-state timer (hot): same fallthrough state chain, vtable +0x2C/+0x28 calls; float compare scheduling differs |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E550` | 136 | 84.1 | state start: same stores and vtable +0x28 call; scheduling differs |
