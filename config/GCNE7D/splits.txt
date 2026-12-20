@@ -12359,6 +12359,28 @@ main/twins/t_8017a420.cpp:
 main/twins/t_8017a664.cpp:
 	.text       start:0x8017A664 end:0x8017A668
 
+sdk/os/OSAlarm.c:
+	.text       start:0x8017B358 end:0x8017BA08
+	.sbss       start:0x80297898 end:0x802978A0
+
+sdk/os/OSAlloc.c:
+	.text       start:0x8017BA08 end:0x8017C078
+	.data       start:0x8022A5E8 end:0x8022A904
+	.sdata      start:0x80297450 end:0x80297458
+	.sbss       start:0x802978A0 end:0x802978B0
+
+sdk/os/OSArena.c:
+	.text       start:0x8017C078 end:0x8017C0E4
+	.sdata      start:0x80297458 end:0x80297460
+	.sbss       start:0x802978B0 end:0x802978B8
+
+sdk/os/OSAudioSystem.c:
+	.text       start:0x8017C0E4 end:0x8017C378
+	.data       start:0x8022A980 end:0x8022AA00
+
+sdk/os/OSCache.c:
+	.text       start:0x8017C378 end:0x8017C470
+
 sdk/os/OSContext.c:
 	.text       start:0x8017C7DC end:0x8017D04C
 	.data       start:0x8022AC30 end:0x8022AE08

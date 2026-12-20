@@ -2094,6 +2094,16 @@ near zero even for identical instruction sequences.
 | `ig/igMeta_800FF9F4` | `fn_800FF9F4` | 176 | 76.7 | fn_8012973C(host +0x44, mgr), fn_80105698 state: 0 flushes arg +0x20 list through fn_8002878C, 1/4 return 0, else fn_801362B8 mapped 2-or-0; aligned li scheduling differs (audit 3) |
 | `ig/igMeta_800FFAA4` | `fn_800FFAA4` | 180 | 87.4 | fn_800F6FB0(mgr, ref, 0) per arg +0x20 ref, fn_801362B8 discarded, fn_800F72C8(mgr, ref, 0) in reverse; same calls/accesses (audit clean) |
 | `ig/igMeta_800FFB58` | `fn_800FFB58` | 280 | 78.7 | arg +0x34 floats transformed by fn_800AD8E4 with entry-value matrix +0xC, squared length (zz left in f2 as fn_801173DC's second float arg) gate, then fn_80136080 mapped 2-or-0; aligned li scheduling differs (audit 3) |
+
+### DOL frustum-cull unit igA_8010D00C (2026-12-15, fac-free2)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 59.8 | eight box corners transformed by the +0x1DC matrix basis rows with the same fold order per corner; mwcc schedules the paired loads/stores and colours the float temporaries differently (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 16.2 | clip-plane classification: all-negative-w early-out, per-corner six-bit sign masks accumulated OR/AND over the eight corners, and the lbl_80218260-scaled retry returning 5; same constants and returns 1/2/3/5, but mwcc's register allocation for the unrolled sign-bit extractions differs throughout (audit: one aligned li) |
+| `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 72.3 | meta-slot entry lookup through +0x44/+0x10 with the index/last/fallback picker, +0x21C/+0x220 cache check refreshing via fn_8010D00C, corner transform and classify; register allocation and scheduling differ (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 91.3 | modes 1/5 swap the lbl_8023F720 dispatch object into the +0x1C holder with addRef/release both ways and dispatch through the +0x10 table, mode 3 dispatches directly; only scheduling of the return-value setup differs (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 77.6 | flag 0x200 gate, virtual slot 0x4C answer equal to lbl_80239928 selecting the +0x0C object or the reset +0x1D8 box rebuilt by fn_800B106C, then fn_8010DE98/fn_8010E02C; defined before its callees so mwcc cannot inline them (retail calls), register allocation differs (audit clean) |
 | `ig/igMeta_80136080.cpp` | `fn_80136080` | 204 | 92.2 | handler dispatch: flag byte at +8 gates the handler at +0xC (0/meta-match falls through to the +0x1C table dispatch indexed by obj+0x18, other non-2 returns 0, 2 goes through the lbl_80240A60 meta check to fn_801362B8 mapped 2->2 else 0); same 51 instructions, GC/2.7 schedules the entry `mr r29,r3`/`mr r30,r4` before the flag load where retail loads the flag first (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 14.9 | 8 box corners = matrix * (min + extent axes), same operations in a different schedule (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 31.3 | frustum outcode test (w-behind, OR/AND of 6 sign bits, scaled inner test), loop-free; retail round-trips each sign through the stack (audit: only an aligned li constant differs) |
