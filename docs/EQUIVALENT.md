@@ -2392,3 +2392,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_e7ea4.cpp` | `fn_1_E894C` | 72 | 94.4 | value of the slot found by fn_1_E8BF0; id taken as second argument (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E89E4` | 204 | 98.8 | sum of slot values sharing the group of slot id; register naming only (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E8AB0` | 320 | 97.3 | is-max test (group sum when lbl_1_bss_28B0+0x18C set); register naming only (audit clean) |
+| `rel/rel_013ed8.cpp` | `fn_1_13ED8` | 684 | 40.0 | segment query: widens start/end xyz to w=1 4-vectors, f1>0 selects fn_1_233D10 (after a dead normalised end-start direction) else fn_1_232BAC on world (*lbl_1_bss_60E68+0x74) with r5 passed through, on hit copies world +0x30..+0x38 to out; retail keeps dead Vec4 copies on the stack (f30/f31 saved, 0xD0 frame) and widens through frsp, ours drops them (audit differences are only the frame save offsets) |
