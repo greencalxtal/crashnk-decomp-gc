@@ -2168,3 +2168,12 @@ byte (100%) and are not listed.
 | `auto/tu_0121c4.cpp` | `fn_1_127EC` | 132 | 51.5 | same 15 field stores; retail loads each float once from its own rodata symbol, GC/2.7 reloads from the pooled literal block because the extern constants cannot be cached across the stores |
 | `auto/tu_014870.cpp` | `fn_1_14870` | 124 | 90.0 | same vtable pair at +4 (lbl_1_data_2270 then lbl_1_data_2260), ready byte, fn_1_14AC0 defaults and two fn_1_14934 row loads; register allocation around the vtable stores differs |
 | `auto/tu_014ac0.cpp` | `fn_1_14AC0` | 64 | 54.1 | same four float stores from lbl_1_rodata_13E00..13E0C; GC/2.7 folds the constant bases into the lfs displacements and schedules the loads differently |
+
+### Race object helpers 0x61268..0x61AB4 (2026-12-16, card 330)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_061268.cpp` | `fn_1_612E0` | 172 | 70 | switch on byte +0xC mapped to 0x1A/0x1B/0x14; same results, mwcc emits a different table/branch layout (audit 29/43 insns) |
+| `rel/rel_061268.cpp` | `fn_1_6138C` | 140 | 95 | static initializer of lbl_1_bss_13AE8; same stores and __register_global_object call, address-add order differs |
+| `rel/rel_061418.cpp` | `fn_1_61418` | 488 | 85 | object constructor; retail copies the three 2500.0f words through stack slots, ours stores floats directly (audit 111/122 insns) |
+| `rel/rel_0616a4.cpp` | `fn_1_61774` | 832 | 60 | per-frame integrator: same calls and float math; retail frame holds dead struct copies and the _savefpr psq prologue, register colouring differs |
