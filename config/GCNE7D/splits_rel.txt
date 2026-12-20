@@ -19730,7 +19730,7 @@ rel/twins/t_2610ac.cpp:
 	.ctors      start:0x000007F4 end:0x000007F8
 	.bss        start:0x00066AC0 end:0x00066ACC
 
-auto/tu_2610dc.cpp:
+rel/rel_2610dc.cpp:
 	.text       start:0x002610DC end:0x00261484
 
 rel/twins/t_261484.cpp:
