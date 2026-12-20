@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import LOGS, STATE, db, kv_get, kv_set, now  # noqa: E402
+from common import LOGS, STATE, cfg, db, kv_get, kv_set, now  # noqa: E402
 
 
 def cmd_status(a):
@@ -203,12 +203,17 @@ def cmd_claim(a):
     if not ok:
         print("no Claude budget:", why)
         sys.exit(1)
+    # shortcut: ~7 % of the 5h window per worker (measured 2026-12-20); recheck if workers get bigger
+    room = cfg()["budget"]["claude_five_hour_cap_pct"] - usage.reading(con).get("five_hour", 0)
+    n = min(a.n, max(1, int(room // 7)))
+    if n < a.n:
+        print(f"5h window has room for {n} worker(s), claiming {n}")
     workers.CLAIM_ONLY = True
     last = con.execute("select coalesce(max(id), 0) from jobs").fetchone()[0]
     # a cooldown records a limit hit; a reading under the caps says it is over
     kv_set(con, "cooldown", {m: t for m, t in kv_get(con, "cooldown", {}).items() if not m.startswith("claude-")})
     daemon.follow_ups(con)
-    daemon.dispatch(con, slots={"opencode": [], "claude": daemon.free_slots(con)["claude"][:a.n]})
+    daemon.dispatch(con, slots={"opencode": [], "claude": daemon.free_slots(con)["claude"][:n]})
     for j in con.execute("select * from jobs where id>? and status='running'", (last,)):
         print(f"\n# j{j['id']}: {j['kind']}, {j['bytes']} B {j['cls']}, model {j['model']}\n"
               f"Work only in the git worktree {j['worktree']} (cd there in every command; branch {j['branch']} is checked out). "
