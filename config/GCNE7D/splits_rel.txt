@@ -7438,7 +7438,7 @@ rel/equiv_eb5ac.cpp:
 rel/equiv_ebd24.cpp:
 	.text       start:0x000EBD24 end:0x000EC244
 
-auto/tu_0ec244.cpp:
+rel/equiv_ec244.cpp:
 	.text       start:0x000EC244 end:0x000EC708
 
 rel/twins/t_0ec708.cpp:
