@@ -6272,8 +6272,6 @@ t_009ba8
 	empty fn_1_9BAC
 t_009d04
 	empty fn_1_9D04
-t_009d08
-	shift_word4_word8 fn_1_9D08
 t_009e40
 	empty fn_1_9E40
 t_009e44
