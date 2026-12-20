@@ -66,30 +66,14 @@ create table if not exists progress (
 """
 
 
-ORCA = os.environ.get("ORCA_CLI_COMMAND") or str(Path.home() / ".config/orca/linux-orca-cli-shim/orca")
-
 
 def db():
     STATE.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(STATE / "factory.db", timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
-    cols = {r[1] for r in con.execute("pragma table_info(jobs)")}
-    for c in ("dispatch", "task", "nudges"):
-        if c not in cols:
-            con.execute(f"alter table jobs add column {c} {'integer default 0' if c == 'nudges' else 'text'}")
     con.commit()
     return con
-
-
-def orca(*args, timeout=120):
-    """Run the Orca CLI (never bare `orca`: outside Orca it is the screen reader)."""
-    import json as _json
-    code, out = sh([ORCA, *args, "--json"], cwd=MAIN_CHECKOUT, timeout=timeout)
-    try:
-        return code, _json.loads(out[out.index("{"):])
-    except ValueError:
-        return code or 1, {"raw": out}
 
 
 def kv_get(con, key, default=None):

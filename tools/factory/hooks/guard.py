@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 EQUIV = re.compile(r"(^|[\s;&|(])(cat|less|more|bat|head\s+-n\s*\d{4,}|sed\s+-n\s+'?1,\$?p)\s+[^;&|]*docs/EQUIVALENT\.md")
-PUSH = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?push\b[^;&|\n]*[\s:]main\b")
+PUSH = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?push\b([^;&|\n]*)")
 CD = re.compile(r"\bcd\s+([^\s;&|]+)")
 DAEMON = re.compile(r"(?m)(?:^|[;&|(])\s*(?:[^\s'\"]*/)?fac\s+(start|restart|watchdog|run)\b(?!\s+--dry-run)")
 BUILD_INPUTS = ["src", "include", "asm", "config", "configure.py"]
@@ -35,8 +35,17 @@ def ungated(cmd, cwd):
         return []
     for d in CD.findall(cmd[:m.start()]) + [m.group(1) or "."]:
         cwd = os.path.join(cwd, os.path.expanduser(d.strip("'\"")))
+    cwd = cwd if os.path.isdir(cwd) else None
+    words = [w for w in m.group(2).split() if not w.startswith("-") and not re.search(r"[<>]", w)]
+    # no refspec (bare `git push`, `git push origin`) pushes the current branch
+    dsts = {r.lstrip("+").split(":")[-1].removeprefix("refs/heads/") for r in words[1:] or ["HEAD"]}
+    if "HEAD" in dsts:
+        dsts.add(subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=cwd,
+                                capture_output=True, text=True).stdout.strip())
+    if "main" not in dsts:
+        return []
     r = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD", "--", *BUILD_INPUTS],
-                       cwd=cwd if os.path.isdir(cwd) else None, capture_output=True, text=True)
+                       cwd=cwd, capture_output=True, text=True)
     return r.stdout.split()
 
 

@@ -16,11 +16,11 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 |---|---|
 | `workqueue.py` | Pending functions (symbols, splits, `configure.py` states) grouped into contiguous batches of ~6 KB, ranked by census class (hot > cold > never), CPU samples and `priority_subsystems`. Recomputed from the repo every time. |
 | `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
-| `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. Inside Orca each job is an Orca worker (`orchestration worker-start --spec-file` into the slot): a Task and a worker in the GUI. Outside Orca it falls back to `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
-| `daemon.py` | Loop every 60 s: reap (Orca `worker-show` + the Run's mail via `orchestration check`: `worker_done`, escalations; a quiet worker is nudged once, then stopped; time budget), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. It is the Run's coordinator, in the terminal "CNK factory". |
+| `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. `fac claim` only prepares the slot and the card for a subagent; the daemon starts `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
+| `daemon.py` | Loop every 60 s: reap (process gone, time budget, no activity), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. |
 | `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
-| `notify.py` | Alerts to the Orca chat "CNK factory alerts" (OpenCode, free model) and `alerts.log`. |
+| `notify.py` | Alerts to `<state>/logs/alerts.log`, deduplicated per key. |
 | `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md, large screenshots, the retired daemon, and pushes of build inputs to main outside the train. Test: `python3 tools/factory/hooks/test_guard.py`. |
 | `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget, integration cadence. |
 
@@ -62,7 +62,7 @@ integration every 20 min with up to 10 jobs per batch. Remove the key to end it 
 
 ## Claude Desktop (since 2026-12-20)
 
-Orca and the `fac start` daemon are retired (`hooks/guard.py` refuses `fac start|restart|watchdog|run`).
+Orca is retired and its code removed; `hooks/guard.py` refuses `fac run` (the headless daemon).
 A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the same queue with subagents:
 
 ```sh
