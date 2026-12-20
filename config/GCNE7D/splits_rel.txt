@@ -322,7 +322,7 @@ rel/rel_a7e8.cpp:
 rel/rel_a7f0.cpp:
 	.text       start:0x0000A7F0 end:0x0000A7FC
 
-rel/twins/t_00a7fc.cpp:
+rel/rel_a7fc.cpp:
 	.text       start:0x0000A7FC end:0x0000A810
 
 rel/twins/t_00a810.cpp:
