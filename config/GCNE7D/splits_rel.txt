@@ -7502,7 +7502,7 @@ auto/tu_0ed4fc.cpp:
 rel/rel_edc8c.cpp:
 	.text       start:0x000EDC8C end:0x000EDCC4
 
-auto/tu_0edcc4.cpp:
+rel/rel_edcc4.cpp:
 	.text       start:0x000EDCC4 end:0x000EE394
 
 rel/twins/t_0ee394.cpp:
