@@ -17653,7 +17653,7 @@ rel/twins/t_2354bc.cpp:
 rel/twins/t_2354c4.cpp:
 	.text       start:0x002354C4 end:0x002354C8
 
-auto/tu_2354c8.cpp:
+rel/rel_2354c8.cpp:
 	.text       start:0x002354C8 end:0x00235808
 
 rel/twins/t_235808.cpp:
