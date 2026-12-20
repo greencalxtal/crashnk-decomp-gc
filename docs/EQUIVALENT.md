@@ -2580,3 +2580,12 @@ near zero even for identical instruction sequences.
 | `rel/equiv_8c68c.cpp` | `fn_1_8D698` | 712 | 99.3 | input latch: same fields and edge flags; one scheduling difference |
 | `rel/equiv_8c68c.cpp` | `fn_1_8D960` | 1000 | 96.8 | acceleration table blend: same lerp, clamps and modifier multiplies; minor scheduling differences |
 | `rel/equiv_8c68c.cpp` | `fn_1_8DD48` | 328 | 78.4 | surface sample update: same fn_8005A5AC/fn_1_197064 calls and position vector; retail keeps extra spill copies of the position |
+| `rel/rel_929f4.cpp` | `fn_1_929F4` | 464 | 0 | bump timer decay and hop lift; retail keeps r31 in a 64-byte aligned frame and spills the Vec4 temps, ours drops the dead stores |
+| `rel/rel_929f4.cpp` | `fn_1_92BC4` | 1024 | 0 | two-axis rotate-toward-direction (cross, acos, scaled sums) submitted via fn_1_8B78C; retail reads an uninitialised f9 as the cross w and spills dead Vec4 temps, ours omits them |
+| `rel/rel_929f4.cpp` | `fn_1_92FC4` | 520 | 0 | tangential push into +0x3B0 gated by the rodata_180 surface table; same maths, retail spills dead Vec4 temps |
+| `rel/rel_929f4.cpp` | `fn_1_931CC` | 404 | 0 | contact record lookup/refresh at +0x564 and push into +0x3B0; retail copies the position through several dead stack temps |
+| `rel/rel_929f4.cpp` | `fn_1_93360` | 60 | 0 | slide timer reset (audit clean) |
+| `rel/rel_929f4.cpp` | `fn_1_9339C` | 380 | 0 | slide timer update with min/max clamps (audit clean apart from branch layout) |
+| `rel/rel_929f4.cpp` | `fn_1_93518` | 220 | 0 | speed multiplier from acos(1-t) ramp (audit clean apart from branch layout) |
+| `rel/rel_929f4.cpp` | `fn_1_935F4` | 2760 | 0 | surface contact event handler (types 1..0x1D, 0x1B bounce); retail saves f26-f31 with psq_st and spills dead Vec4 temps; two redundant flag-byte compares at +0x428 omitted |
+| `rel/rel_929f4.cpp` | `fn_1_940BC` | 312 | 0 | kart pair check for contact kinds 6/8 (switch order differs, same results) |
