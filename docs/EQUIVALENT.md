@@ -2214,3 +2214,12 @@ byte (100%) and are not listed.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_184068.cpp` | `fn_1_18419C` | 376 | n/a | 64-bit accumulator over the +0x48 groups (0xF8 virtual called twice on the update path, `acc < f()` then `acc = f()`): same 171 words as retail; retail keeps acc in r28:r29 and the index in r31 while GC/2.7 colours them r29:r30 and r28, and the null-element join and the `fn_8005A5AC` branch sense differ (instruction-level diff ratio 67 %, not an objdiff score) |
+| `rel/equiv_8afa0.cpp` | `fn_1_8AFA0` | 740 | 98.0 | constructor: same calls, kind select 6/7/8, world body-list swap-erase; retail stwux stack realignment prologue and register allocation differ |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B284` | 32 | 99.0 | element reset callback; stores scheduled the same, only reloc/reg order may differ |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B2A4` | 144 | 98.0 | deleting destructor; same call order |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B334` | 1112 | 87.0 | placement: same calls and offsets; retail f31 spill, stwux realignment and FP scheduling not reproduced |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B78C` | 68 | 98.0 | quaternion store then fn_1_8B7D0 |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B7D0` | 336 | 95.0 | normalise: sqrtf expands to the frsqrte Newton sequence; retail stores a stale f0 at +0x8C, ours copies +0x7C |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B920` | 168 | 96.0 | matrix store; call-argument address setup order differs |
+| `rel/equiv_8afa0.cpp` | `fn_1_8B9C8` | 312 | 93.0 | basis vectors: same fn_1_2F1D44 calls; stack temporaries laid out differently, no stwux realignment |
+| `rel/equiv_8afa0.cpp` | `fn_1_8BB00` | 376 | 92.0 | push along forward axis: same calls; stwux realignment and temporary order differ |
