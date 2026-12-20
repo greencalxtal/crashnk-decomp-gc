@@ -2,6 +2,7 @@
 import re
 
 from common import BRIEF, MAIN_CHECKOUT, sh
+from workqueue import symbols
 
 LIB_HINTS = {
     "qhull": "qhull is public source: transfer it (docs/REFERENCES.md), do not decompile from scratch.",
@@ -27,8 +28,11 @@ def render(job, minutes):
                 f"Time budget: {minutes} minutes. Commit on your branch; the integrator merges it "
                 f"if both retail hashes stay green. Finish with a short report.\n")
     funcs = job["funcs"]
+    # the queue keys REL code by file offset; symbols_rel.txt and splits_rel.txt use .text-relative addresses
+    off = 0 if job["module"] != "rel" else dict(
+        (n, o) for n, o, _ in symbols.read_rel_header(MAIN_CHECKOUT / "orig/GCNE7D/sys/main.rel"))[".text"]
     rows = "\n".join(
-        f"| `{f['name']}` | 0x{f['addr']:X} | {f['size']} | {f['cls']} | {f['unit'] or '(none)'} |"
+        f"| `{f['name']}` | 0x{f['addr'] - off:X} | {f['size']} | {f['cls']} | {f['unit'] or '(none)'} |"
         for f in funcs)
     hints = [v for k, v in LIB_HINTS.items() if k in (job.get("subsystem") or "")]
     notes = equivalent_notes(funcs)
@@ -42,7 +46,7 @@ def render(job, minutes):
         f"# Task card {job['id']} ({kind}, tier {job['tier_name']})",
         "",
         head,
-        f"Module `{job['module']}`, range 0x{job['start']:X}..0x{job['end']:X}, "
+        f"Module `{job['module']}`, range 0x{job['start'] - off:X}..0x{job['end'] - off:X}, "
         f"{job['bytes']} bytes, class {job['cls']}, subsystem: {job.get('subsystem') or '-'}.",
         f"Time budget: {minutes} minutes, then commit and stop.",
         "",
