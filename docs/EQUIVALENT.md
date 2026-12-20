@@ -2188,3 +2188,13 @@ byte (100%) and are not listed.
 | `ig/igA_80132688.cpp` | `fn_80133494` | 52 | 95 | same calls and accesses (audit clean): forward to vtable +0x5C with &cursor |
 | `ig/igA_80132688.cpp` | `fn_801334C8` | 1324 | 60 | same calls and vtable slots (+0xA8 vec4 snap, fn_80132688 blend); LOCATE macro block layout differs |
 | `ig/igA_80132688.cpp` | `fn_801339F4` | 128 | 90 | same calls and accesses (audit clean): pose vec3 == lbl_80239B10 and +0x3C/+0x40/+0x44 zero |
+
+### CRI MPS MPEG decoder block fn_801B34B8..fn_801B4E7C (2026-12-16, card 333)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `cri/cri_801b34b8.cpp` | `fn_801B34B8`, `fn_801B39EC` | 312, 348 | 19.4, 7.4 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines `lha`/`lbzx`/`stb` |
+| `cri/cri_801b34b8.cpp` | `fn_801B35F0` | 572 | 64.7 | motion-compensation dispatch: same callback at +0x290, same table index maths and context stores; register colouring and scheduling differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B382C`, `fn_801B38B0`, `fn_801B3910`, `fn_801B3970` | 132, 96, 96, 124 | 74.3, 76.7, 76.7, 72.1 | same calls and arguments; frame setup and `addi` order differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B3B84`, `fn_801B3C80`, `fn_801B3CC0`, `fn_801B3C60` | 220, 64, 140, 32 | 29.7, 87.4, 75.4, 99.1 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
+| `cri/cri_801b34b8.cpp` | `fn_801B3D4C`, `fn_801B40F4`, `fn_801B48D0`, `fn_801B4708` | 936, 1556, 1452, 412 | 65.6, 66.1, 64.2, 61.0 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
