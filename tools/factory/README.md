@@ -18,7 +18,7 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 | `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
 | `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. Inside Orca each job is an Orca worker (`orchestration worker-start --spec-file` into the slot): a Task and a worker in the GUI. Outside Orca it falls back to `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
 | `daemon.py` | Loop every 60 s: reap (Orca `worker-show` + the Run's mail via `orchestration check`: `worker_done`, escalations; a quiet worker is nudged once, then stopped; time budget), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. It is the Run's coordinator, in the terminal "CNK factory". |
-| `integrate.py` | In the main checkout (inside Orca: the terminal "CNK integrate"): merge finished branches, gate (both retail hashes, `--non-matching` link, no regressions vs baseline), bisect a failing batch, adopt twins, refresh README, push. |
+| `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
 | `notify.py` | Alerts to the Orca chat "CNK factory alerts" (OpenCode, free model) and `alerts.log`. |
 | `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md and large screenshots. |
@@ -66,7 +66,7 @@ integration every 20 min with up to 10 jobs per batch. Remove the key to end it 
 |---|---|
 | The loop | terminal "CNK factory" (main checkout); `fac start` opens it, `fac restart` reloads the code in the same terminal (the Run stays bound to it) |
 | Jobs | the Run's Tasks and workers (`j<id> decomp: ...`), in the `fac-*` worktrees |
-| Integration | terminal "CNK integrate" (main checkout) |
+| Integration | terminal "CNK integrate" (works in `fac-integrate`) |
 | Alerts | chat "CNK factory alerts" |
 | `[cnk] factory watchdog` | automation, every 20 min; precheck `fac watchdog` restarts the loop without an LLM and only lets Haiku run when that fails |
 | `[cnk] daily planner` | automation, 08:30; precheck `fac budget-ok` (Claude budget, no integration running); Sonnet follows `brief/planner.md` |

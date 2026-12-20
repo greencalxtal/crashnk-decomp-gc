@@ -153,6 +153,7 @@ def plan_context(con):
         "## factory.log tail\n" + tail("factory.log", 80),
         "## alerts.log tail\n" + tail("alerts.log", 20),
     ])
+    return prompt
 
 
 def cmd_plan_context(a):

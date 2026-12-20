@@ -32,7 +32,7 @@ def ensure_slot(name):
     path = slot_path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        git(["worktree", "add", "--detach", str(path), "main"])
+        git(["worktree", "add", "--detach", str(path), "origin/main"])
     for rel in LINKS:
         dst = path / rel
         if not dst.exists():
