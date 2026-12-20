@@ -3503,6 +3503,10 @@ _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
     for name in _twin_names if not name.startswith("main/")
 ]
+_rel_lib["objects"] += [
+    Equivalent("rel/rel_637f0.cpp"),
+    Equivalent("rel/rel_63fac.cpp"),
+]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)
     for name in _twin_names if name.startswith("main/")

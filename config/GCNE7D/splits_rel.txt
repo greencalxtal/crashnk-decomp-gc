@@ -2892,14 +2892,17 @@ rel/equiv_061ab4.cpp:
 	.text       start:0x00061AB4 end:0x00061B60
 
 auto/tu_061b60.cpp:
-	.text       start:0x00061B60 end:0x00063F7C
+	.text       start:0x00061B60 end:0x000637F0
+
+rel/rel_637f0.cpp:
+	.text       start:0x000637F0 end:0x00063F7C
 
 rel/twins/t_063f7c.cpp:
 	.text       start:0x00063F7C end:0x00063FAC
 	.ctors      start:0x0000013C end:0x00000140
 	.bss        start:0x000142F0 end:0x00014308
 
-auto/tu_063fac.cpp:
+rel/rel_63fac.cpp:
 	.text       start:0x00063FAC end:0x00064108
 
 rel/rel_64108.cpp:
