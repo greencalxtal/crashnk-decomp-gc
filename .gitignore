@@ -22,6 +22,7 @@ build/compilers/
 # Generated build files
 .ninja_deps
 .ninja_log
+.ninja_lock
 build.ninja
 objdiff.json
 compile_commands.json

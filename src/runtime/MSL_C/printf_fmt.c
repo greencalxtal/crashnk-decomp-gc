@@ -138,7 +138,7 @@ void fn_8007B464(void* base, unsigned int count, int size, int (*cmp)(void*, voi
 	}
 }
 
-const char* parse_format_8007AF60(const char* format_string, va_list* arg, print_format* format)
+static const char* parse_format(const char* format_string, va_list* arg, print_format* format)
 {
 	print_format f;
 	const char* s = format_string;
@@ -373,7 +373,7 @@ const char* parse_format_8007AF60(const char* format_string, va_list* arg, print
 	return ((const char*)s + 1);
 }
 
-char* long2str_8007AD40(long num, char* buff, print_format* format)
+static char* long2str(long num, char* buff, print_format* format)
 {
 	unsigned long unsigned_num, base;
 	char* p;
@@ -477,7 +477,7 @@ char* long2str_8007AD40(long num, char* buff, print_format* format)
 	return p;
 }
 
-char* longlong2str_8007AA64(long long num, char* pBuf, print_format* format)
+static char* longlong2str(long long num, char* pBuf, print_format* format)
 {
 	unsigned long long unsigned_num, base;
 	char* p;
@@ -579,7 +579,7 @@ char* longlong2str_8007AA64(long long num, char* pBuf, print_format* format)
 	return p;
 }
 
-char* double2hex_8007A72C(long double num, char* buff, print_format format)
+static char* double2hex(long double num, char* buff, print_format format)
 {
 	char *p, *q;
 	char working_byte;
@@ -651,7 +651,7 @@ char* double2hex_8007A72C(long double num, char* buff, print_format format)
 
 	exp = snum - 0x3FF;
 
-	p = long2str_8007AD40(exp, buff, &exp_format);
+	p = long2str(exp, buff, &exp_format);
 	if (format.conversion_char == 'a')
 		*--p = 'p';
 	else
@@ -1019,7 +1019,7 @@ int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* WriteProc
 		}
 
 		format_ptr = curr_format;
-		format_ptr = parse_format_8007AF60(format_ptr, (va_list*)arg, &format);
+		format_ptr = parse_format(format_ptr, (va_list*)arg, &format);
 
 		switch (format.conversion_char) {
 		case 'd':
@@ -1041,11 +1041,11 @@ int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* WriteProc
 			}
 
 			if ((format.argument_options == long_long_argument)) {
-				if (!(buff_ptr = ((char* (*)(long long, char*, print_format))longlong2str_8007AA64)(long_long_num, buff + 512, format))) {
+				if (!(buff_ptr = ((char* (*)(long long, char*, print_format))longlong2str)(long_long_num, buff + 512, format))) {
 					goto conversion_error;
 				}
 			} else {
-				if (!(buff_ptr = ((char* (*)(long, char*, print_format))long2str_8007AD40)(long_num, buff + 512, format))) {
+				if (!(buff_ptr = ((char* (*)(long, char*, print_format))long2str)(long_num, buff + 512, format))) {
 					goto conversion_error;
 				}
 			}
@@ -1074,11 +1074,11 @@ int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* WriteProc
 			}
 
 			if ((format.argument_options == long_long_argument)) {
-				if (!(buff_ptr = ((char* (*)(long long, char*, print_format))longlong2str_8007AA64)(long_long_num, buff + 512, format))) {
+				if (!(buff_ptr = ((char* (*)(long long, char*, print_format))longlong2str)(long_long_num, buff + 512, format))) {
 					goto conversion_error;
 				}
 			} else {
-				if (!(buff_ptr = ((char* (*)(long, char*, print_format))long2str_8007AD40)(long_num, buff + 512, format))) {
+				if (!(buff_ptr = ((char* (*)(long, char*, print_format))long2str)(long_num, buff + 512, format))) {
 					goto conversion_error;
 				}
 			}
@@ -1113,7 +1113,7 @@ int __pformatter(void* (*WriteProc)(void*, const char*, size_t), void* WriteProc
 				long_double_num = va_arg(arg, double);
 			}
 
-			if (!(buff_ptr = double2hex_8007A72C(long_double_num, buff + 512, format))) {
+			if (!(buff_ptr = double2hex(long_double_num, buff + 512, format))) {
 				goto conversion_error;
 			}
 
