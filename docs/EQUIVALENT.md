@@ -2254,3 +2254,4 @@ byte (100%) and are not listed.
 | `ig/igA_800281F0.cpp` | `fn_80028808` | 156 | 97.2 | 4-byte range remove; retail `blt; b exit` branch shape for the index test |
 | `ig/igA_800281F0.cpp` | `fn_800288A4` | 128 | 96.6 | 4-byte remove; retail `blt; b exit` branch shape for the index test |
 | `ig/igA_800281F0.cpp` | `fn_800289FC` | 216 | 92.6 | binary search returning the insertion index; same loop, final compare/return register allocation differs |
+| `rel/rel_214d18.cpp` | `fn_1_214D18` | 36 | 15.6 | out-of-line float |x| called by fn_1_214A84 at level 4; retail stores the float, read-modify-writes its first (big-endian) byte with a zero sign bit (rlwimi) and reloads it, 9 instructions, which depends on GameCube byte order; equivalent `fabsf(x)` (single `fabs f1,f1` + blr) clears the same sign bit, endian-neutral for the little-endian port |
