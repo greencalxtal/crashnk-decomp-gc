@@ -15211,7 +15211,7 @@ auto/tu_1f9964.cpp:
 rel/twins/t_1fa2b4.cpp:
 	.text       start:0x001FA2B4 end:0x001FA2E0
 
-auto/tu_1fa2e0.cpp:
+rel/rel_1fa2e0.cpp:
 	.text       start:0x001FA2E0 end:0x001FA4A4
 
 rel/twins/t_1fa4a4.cpp:
