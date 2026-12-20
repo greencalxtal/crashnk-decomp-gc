@@ -14,7 +14,7 @@ typedef igU8 u8;
 struct Vt {
     u8 _00[0x74];
     u16 (*f74)(void* self);
-    void (*f78)(void* self, s32 index);
+    void (*f78)(void* self, u16 index);
     u8 _7C[0x08];
     void (*f84)(void* self, void* arg);
     u8 _88[0x04];
@@ -58,48 +58,48 @@ struct PadStatus {
 extern "C" {
 extern void PADClamp(PadStatus* status);
 extern void fn_80058A58();
-extern void fn_8017456C();
+extern void PADInit();
 extern void* fn_8009FDF4(s32 index);
 extern void fn_8005B9F8(void* a, void* b);
-extern void fn_80174784(void* out);
+extern void PADRead(void* out);
 }
 
 extern "C" void fn_8009F9BC() {
     fn_80058A58();
-    fn_8017456C();
+    PADInit();
 }
 
 extern "C" void fn_8009F9E0(Self* self, void* arg) {
     for (u16 i = 0; i < 4; i++) {
         igObject* obj = (igObject*)fn_8009FDF4(0);
-        Vt* vt = *(Vt**)obj;
-        vt->f78(obj, i);
-        vt->f84(obj, arg);
+        (*(Vt**)obj)->f78(obj, i);
+        (*(Vt**)obj)->f84(obj, arg);
         fn_8005B9F8(self->f08, obj);
-        if (obj) {
+        if (obj != 0) {
             obj->_refCount--;
-            if ((obj->_refCount & 0x7FFFFF) == 0)
+            if ((obj->_refCount & 0x7FFFFF) == 0) {
                 fn_800590E4(obj);
+            }
         }
     }
 }
 
 extern "C" void fn_8009FA98(SelfMgr* self, void* arg) {
     PadStatus pad[4];
-    fn_80174784(pad);
+    PADRead(pad);
     PADClamp(pad);
-    Mgr* mgr = self->mgr;
-    s32 count = mgr->count;
+    s32 count = self->mgr->count;
     if (count == 4) {
         for (s32 i = 0; i < 4; i++) {
-            Ctrl* ctrl = mgr->ctrls[i];
+            Ctrl* ctrl = self->mgr->ctrls[i];
             ctrl->vt->f8C(ctrl, arg, &pad[i]);
         }
     } else {
+        PadStatus* base = pad;
         for (s32 i = 0; i < count; i++) {
-            Ctrl* ctrl = mgr->ctrls[i];
+            Ctrl* ctrl = self->mgr->ctrls[i];
             u16 index = ctrl->vt->f74(ctrl);
-            ctrl->vt->f8C(ctrl, arg, &pad[index]);
+            ctrl->vt->f8C(ctrl, arg, &base[index]);
         }
     }
 }
