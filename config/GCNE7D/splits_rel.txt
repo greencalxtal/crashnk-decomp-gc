@@ -588,7 +588,7 @@ rel/twins/t_010430.cpp:
 rel/rel_1047c.cpp:
 	.text       start:0x0001047C end:0x00010484
 
-auto/tu_010484.cpp:
+rel/twins/t_010484.cpp:
 	.text       start:0x00010484 end:0x00010494
 
 rel/twins/t_010494.cpp:
@@ -597,7 +597,7 @@ rel/twins/t_010494.cpp:
 rel/twins/t_01052c.cpp:
 	.text       start:0x0001052C end:0x00010530
 
-auto/tu_010530.cpp:
+rel/twins/t_010530.cpp:
 	.text       start:0x00010530 end:0x00010540
 
 rel/twins/t_010540.cpp:
