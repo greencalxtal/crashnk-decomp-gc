@@ -24,8 +24,8 @@ void GXSetBlendMode(bool, igU32, igU32, igU32);
 void GXSetColorUpdate(bool);
 void GXSetAlphaUpdate(bool);
 void GXSetClipMode(bool);
-void fn_8019288C(bool);
-void fn_801921B0(igS32, igS32, igS32, igS32, igS32);
+void GXSetZCompLoc(bool);
+void GXSetAlphaCompare(igS32, igS32, igS32, igS32, igS32);
 void fn_80193100(igS32, igS32, igS32, igS32);
 }
 
@@ -42,7 +42,7 @@ struct Self {
     igS16 f428;     // 0x428
     igS16 f42A;     // 0x42A
     igU8 _42C[0x474 - 0x42C];
-    igU8 f474;      // 0x474, blend enable (fn_8019288C gets !f474)
+    igU8 f474;      // 0x474, blend enable (GXSetZCompLoc gets !f474)
     igU8 _475[0x478 - 0x475];
     igS32 f478;     // 0x478, blend mode index
     igF32 f47C;     // 0x47C, blend alpha
@@ -113,9 +113,9 @@ extern "C" igF32 fn_800E424C(Self* self) {
 
 extern "C" void fn_800E4254(Self* self) {
     self->dirty &= ~4u;
-    fn_8019288C(self->f474 == 0);
+    GXSetZCompLoc(self->f474 == 0);
     igS32 mode = (self->f474 != 0) ? (igS32)lbl_80212840[self->f478] : 7;
-    fn_801921B0(mode, (igS32)(lbl_801E74F8 * self->f47C), 0, 7, 0);
+    GXSetAlphaCompare(mode, (igS32)(lbl_801E74F8 * self->f47C), 0, 7, 0);
 }
 
 extern "C" void fn_800E42EC(Self* self, igU32 value) {
