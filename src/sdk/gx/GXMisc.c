@@ -7,7 +7,8 @@
 //
 // Build: mwcc GC/1.2.5n with the SDK flag set in docs/SDK_TRANSFER.md.
 // Verified: __GXPEInit is byte-identical to the 2001 SDK object
-//     (docs/sdk_confirmations.txt).
+//     (docs/sdk_confirmations.txt), and GXFinishInterruptHandler
+//     matches the 2001 SDK source at the same size (132 B).
 // Data: none of its own in this carve.
 //
 #include <dolphin/base/PPCArch.h>

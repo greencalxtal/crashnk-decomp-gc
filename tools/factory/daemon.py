@@ -1,7 +1,6 @@
 """The factory loop: reap, watchdog, follow-ups, integrate, dispatch, digest."""
 import itertools
 import json
-import re
 import subprocess
 import sys
 import time
@@ -73,11 +72,7 @@ def _record_cooldown(con, j, status):
 
 def reap(con):
     w = cfg()["worker"]
-    mail = read_mail(con)
     for j in jobs(con, "status='running'"):
-        if j.get("dispatch"):
-            reap_orca(con, j, w, mail.get(j["dispatch"], []))
-            continue
         if not j["pid"] or not workers.alive(j["pid"]):
             status = workers.finish(con, j, "exited")
             _record_cooldown(con, j, status)
@@ -88,67 +83,6 @@ def reap(con):
         if age > limit or idle > 60 * w["stall_minutes"]:
             why = "time budget" if age > limit else f"no activity for {idle // 60} min"
             workers.kill(j, why)
-            workers.finish(con, j, "killed")
-
-
-def read_mail(con):
-    """Take the Run's mail (worker_done, escalations) and group it by dispatch."""
-    rid = kv_get(con, "orca_run")
-    if not rid or not workers.in_orca():
-        return {}
-    code, d = workers.orca("orchestration", "check", "--run", rid)
-    out = {}
-    for m in _messages(d):
-        txt = json.dumps(m)
-        disp = re.search(r"ctx_[0-9a-f]{8,}", txt)
-        if disp:
-            out.setdefault(disp.group(0), []).append(m)
-    return out
-
-
-def _messages(d):
-    if isinstance(d, dict):
-        if "subject" in d and ("type" in d or "body" in d):
-            yield d
-        for v in d.values():
-            yield from _messages(v)
-    elif isinstance(d, list):
-        for v in d:
-            yield from _messages(v)
-
-
-def reap_orca(con, j, w, mail):
-    stopped = any(m.get("stopReason") in ("exited",) or m.get("type") == "worker_done" for m in mail)
-    state = workers.orca_state(j)
-    if stopped or state != "running":
-        workers.orca_collect(j)
-        status = workers.finish(con, j, "exited")
-        _record_cooldown(con, j, status)
-        return
-    limit = 60 * (w.get("task_max_minutes", 240) if j["kind"] == "task" else w["max_minutes"])
-    age = now() - (j["started"] or now())
-    esc = [m for m in mail if m.get("type") == "escalation"]
-    quiet = any(re.search(r"quiet|no progress", str(m.get("subject", "")), re.I) for m in esc)
-    limited = any(re.search(r"usage limit", str(m.get("subject", "")), re.I) for m in esc)
-    if limited and j["provider"] == "opencode":
-        workers.orca_stop(j, "provider usage limit")
-        workers.orca_collect(j)
-        status = workers.finish(con, j, "exited")
-        _record_cooldown(con, j, status)
-        return
-    if age > limit:
-        workers.orca_stop(j, "time budget")
-        workers.orca_collect(j)
-        workers.finish(con, j, "killed")
-        return
-    if quiet:
-        if (j.get("nudges") or 0) < 1:
-            workers.orca_nudge(j, "Factory: you went quiet. Commit what works, continue with the card, and send worker_done when the card is done or the time budget is used.")
-            con.execute("update jobs set nudges=coalesce(nudges,0)+1 where id=?", (j["id"],))
-            con.commit()
-        else:
-            workers.orca_stop(j, "quiet twice")
-            workers.orca_collect(j)
             workers.finish(con, j, "killed")
 
 
@@ -242,12 +176,22 @@ def route(b, hist):
     return cfg()["routing"]["ladder"][0]
 
 
+def claude_out_tier(con, hist):
+    """The free tier flagged only_when_claude_out (SubQ Savant): used while Claude has no budget or is cooled down."""
+    for i, t in enumerate(tiers()):
+        if t.get("only_when_claude_out") and not t.get("disabled") and model_for(con, t) is not None \
+                and sum(1 for h in hist if h["tier"] == i) < t.get("attempts", 1):
+            return i, t
+    return None, None
+
+
 def choose_tier(con, b, hist, claude_ok):
     """Start at the routed tier and climb the ladder; a tier is skipped once its attempts are used up.
-    Claude out of budget -> WAIT (the unit is not parked).  Nothing left on the ladder -> (None, None)."""
+    Claude out of budget or cooled down (not merely busy) -> the free tier (only_when_claude_out), else WAIT (never park)."""
     ts = tiers()
     idx = {t["name"]: i for i, t in enumerate(ts)}
     ladder = cfg()["routing"]["ladder"]
+    blocked = False
     for name in ladder[ladder.index(route(b, hist)):]:
         i, t = idx[name], ts[idx[name]]
         if t.get("disabled") or (t.get("only_if_hot") and b.cls != "hot"):
@@ -255,10 +199,15 @@ def choose_tier(con, b, hist, claude_ok):
         if sum(1 for h in hist if h["tier"] == i) >= t.get("attempts", 1):
             continue
         if not claude_ok:
-            return WAIT, None
+            blocked = True
+            break
         if model_for(con, t) is None:
-            continue                      # that model is cooled down (limit, model not found)
+            blocked = True                # that model is cooled down (limit, model not found)
+            continue
         return i, t
+    if blocked:
+        i, t = claude_out_tier(con, hist)
+        return (i, t) if t else (WAIT, None)
     return None, None
 
 
@@ -267,18 +216,25 @@ def history(con, module, start, end):
                             (module, end, start)) if h["kind"] == "decomp"]
 
 
-def dispatch(con, dry=False):
-    slots = free_slots(con)
-    claude_ok, claude_why = (False, "no slot") if not slots["claude"] else usage.claude_allowed(con)
+def dispatch(con, dry=False, slots=None):
+    slots = slots or free_slots(con)
+    claude_ok, claude_why = usage.claude_allowed(con)   # budget only: a busy Claude slot is not "Claude out"
     launched = 0
     # 1. follow-up jobs first (they hold a branch)
     while _pending_launch:
         job, fresh = _pending_launch.pop(0)
         if tiers()[job["tier"]].get("disabled"):
             job["tier"] = next_tier(tiers(), job["tier"])
+        if tiers()[job["tier"]]["provider"] == "claude" and (not claude_ok or model_for(con, tiers()[job["tier"]]) is None):
+            fi, ft = claude_out_tier(con, [])
+            if ft:
+                job["tier"] = fi
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
-            con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
+            # back to rejected/conflict, this one and the rest: a follow-up left in memory was lost on restart
+            for j in [job] + [j for j, _ in _pending_launch]:
+                con.execute("update jobs set status=? where id=?", ("rejected" if j["kind"] == "fix" else "conflict", j["parent"]))
+            _pending_launch.clear()
             con.commit()
             break
         launched += 1
@@ -301,6 +257,8 @@ def dispatch(con, dry=False):
         return launched
     parked = set(kv_get(con, "parked", []))
     for b in workqueue.ranked(leases(con)):
+        if claude_ok and not slots["claude"]:
+            break                         # Claude has budget but all its slots are busy: wait, never use the free tier
         if not slots["opencode"] and not (slots["claude"] and claude_ok):
             break
         if b.key() in parked:
@@ -326,10 +284,10 @@ def dispatch(con, dry=False):
         job = {"kind": "decomp", "module": b.module, "start": b.start, "end": b.end,
                "funcs": b.funcs, "bytes": b.bytes, "cls": b.cls, "tier": i,
                "subsystem": b.subsystem,
-               "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:160]}" for h in hist]}
+               "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:400]}" for h in hist]}
         if _start(con, job, t, slots, claude_ok, True, dry, pinned=pinned):
             launched += 1
-    if not claude_ok and slots["claude"]:
+    if not claude_ok:
         kv_set(con, "claude_blocked", claude_why)
     return launched
 
@@ -392,10 +350,6 @@ def maybe_integrate(con):
     if integrating():
         return
     LOGS.mkdir(parents=True, exist_ok=True)
-    if workers.in_orca() and integrate_in_terminal(con):
-        kv_set(con, "last_integrate", now())
-        log(f"integration started in the CNK integrate terminal ({len(ready)} ready jobs)")
-        return
     out = open(LOGS / "integrate.log", "a")
     p = subprocess.Popen([sys.executable, str(Path(__file__).with_name("integrate.py"))],
                          cwd=MAIN_CHECKOUT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
@@ -413,24 +367,6 @@ def integrating():
             return True
         fcntl.flock(f, fcntl.LOCK_UN)
     return False
-
-
-def integrate_in_terminal(con):
-    """Run the train in a visible Orca terminal of the main checkout (reused between runs)."""
-    cmd = f"{sys.executable} {Path(__file__).with_name('integrate.py')} 2>&1 | tee -a {LOGS / 'integrate.log'}"
-    h = kv_get(con, "integrate_terminal")
-    if h:
-        code, d = workers.orca("terminal", "send", "--terminal", h, "--text", cmd, "--enter")
-        if code == 0 and d.get("ok"):
-            return True
-    code, d = workers.orca("terminal", "create", "--worktree", f"path:{MAIN_CHECKOUT}",
-                           "--title", "CNK integrate", "--command", cmd)
-    h = ((d.get("result") or {}).get("terminal") or {}).get("handle")
-    if code or not h:
-        log(f"integrate terminal failed: {json.dumps(d)[:300]}")
-        return False
-    kv_set(con, "integrate_terminal", h)
-    return True
 
 
 # ---------------------------------------------------------------- digest

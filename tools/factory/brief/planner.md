@@ -24,7 +24,7 @@ Decide and act:
 4. If a decision needs the human (money, accounts, goals), send ONE line with
    `tools/factory/fac notify "..."` in Spanish. Technical decisions are yours.
 
-Commit only `tools/factory/factory.json`, `PLAN.md` and task cards, in the main
+Run `git pull --ff-only` first. Commit only `tools/factory/factory.json`, `PLAN.md` and task cards, in the main
 checkout, with a message starting `factory: plan`, then push with
 `GH_TOKEN=$(gh auth token --user greencalxtal) git push origin main`. Leave the
 checkout clean. Never touch worker branches or `src/`.

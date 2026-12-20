@@ -174,6 +174,7 @@ void __GXPEInit(void);
 
 /* GXTexture */
 void __GXSetSUTexRegs(void);
+void __GXFlushTextureState(void);
 void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles);
 
 #endif
