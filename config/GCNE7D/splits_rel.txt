@@ -8874,7 +8874,7 @@ rel/rel_139724.cpp:
 rel/rel_13a2dc.cpp:
 	.text       start:0x0013A2DC end:0x0013A3B0
 
-auto/tu_13a3b0.cpp:
+rel/rel_13a3b0.cpp:
 	.text       start:0x0013A3B0 end:0x0013A638
 
 rel/rel_13a638.cpp:
