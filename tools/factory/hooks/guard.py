@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""PreToolUse guard: refuse the reads that blew up past sessions' context.
+"""PreToolUse guard: refuse what went wrong in past sessions.
 
 - docs/EQUIVALENT.md is ~100k tokens: grep it instead of reading it whole.
 - Screenshots over 300 KB: downscale before reading.
+- Pushing build inputs to main by hand: 24 ungated merges went out that way on
+  2026-12-20.  Branches go in through `fac submit` + `fac integrate`.
+- Starting the Orca daemon: automation lives in Claude Desktop since 2026-12-20.
 """
 import json
 import os
 import re
+import subprocess
 import sys
 
 EQUIV = re.compile(r"(^|[\s;&|(])(cat|less|more|bat|head\s+-n\s*\d{4,}|sed\s+-n\s+'?1,\$?p)\s+[^;&|]*docs/EQUIVALENT\.md")
+PUSH = re.compile(r"\bgit\s+(?:-C\s+(\S+)\s+)?push\b[^;&|\n]*[\s:]main\b")
+CD = re.compile(r"\bcd\s+([^\s;&|]+)")
+DAEMON = re.compile(r"(?m)(?:^|[;&|(])\s*(?:[^\s'\"]*/)?fac\s+(start|restart|watchdog|run)\b(?!\s+--dry-run)")
+BUILD_INPUTS = ["src", "include", "asm", "config", "configure.py"]
 IMG = (".png", ".jpg", ".jpeg", ".xwd", ".bmp")
 
 
@@ -20,6 +28,18 @@ def deny(reason):
     sys.exit(0)
 
 
+def ungated(cmd, cwd):
+    """Build inputs that `cmd` would push to main."""
+    m = PUSH.search(cmd)
+    if not m:
+        return []
+    for d in CD.findall(cmd[:m.start()]) + [m.group(1) or "."]:
+        cwd = os.path.join(cwd, os.path.expanduser(d.strip("'\"")))
+    r = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD", "--", *BUILD_INPUTS],
+                       cwd=cwd if os.path.isdir(cwd) else None, capture_output=True, text=True)
+    return r.stdout.split()
+
+
 def main():
     try:
         d = json.load(sys.stdin)
@@ -28,6 +48,11 @@ def main():
     tool, inp = d.get("tool_name"), d.get("tool_input") or {}
     if tool == "Bash" and EQUIV.search(inp.get("command", "")):
         deny("docs/EQUIVALENT.md is ~100k tokens. Use `grep -n <unit|function> docs/EQUIVALENT.md` instead.")
+    if tool == "Bash" and DAEMON.search(inp.get("command", "")):
+        deny("The Orca daemon is retired: use `fac claim`, subagents, `fac finish` and `fac integrate` (tools/factory/README.md).")
+    if tool == "Bash" and (files := ungated(inp.get("command", ""), d.get("cwd") or ".")):
+        deny(f"{len(files)} build inputs would reach main without the gate ({files[0]}...). Commit them on a branch, "
+             "then `tools/factory/fac submit <branch>` and `tools/factory/fac integrate`.")
     if tool == "Read":
         p = inp.get("file_path", "")
         if p.endswith("docs/EQUIVALENT.md") and not inp.get("limit"):

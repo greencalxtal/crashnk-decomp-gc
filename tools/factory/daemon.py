@@ -282,8 +282,8 @@ def history(con, module, start, end):
                             (module, end, start)) if h["kind"] == "decomp"]
 
 
-def dispatch(con, dry=False):
-    slots = free_slots(con)
+def dispatch(con, dry=False, slots=None):
+    slots = slots or free_slots(con)
     claude_ok, claude_why = usage.claude_allowed(con)   # budget only: a busy Claude slot is not "Claude out"
     launched = 0
     # 1. follow-up jobs first (they hold a branch)
@@ -297,7 +297,10 @@ def dispatch(con, dry=False):
                 job["tier"] = fi
         t = tiers()[job["tier"]]
         if not _start(con, job, t, slots, claude_ok, fresh, dry):
-            con.execute("update jobs set status=? where id=?", ("rejected" if job["kind"] == "fix" else "conflict", job["parent"]))
+            # back to rejected/conflict, this one and the rest: a follow-up left in memory was lost on restart
+            for j in [job] + [j for j, _ in _pending_launch]:
+                con.execute("update jobs set status=? where id=?", ("rejected" if j["kind"] == "fix" else "conflict", j["parent"]))
+            _pending_launch.clear()
             con.commit()
             break
         launched += 1
@@ -347,7 +350,7 @@ def dispatch(con, dry=False):
         job = {"kind": "decomp", "module": b.module, "start": b.start, "end": b.end,
                "funcs": b.funcs, "bytes": b.bytes, "cls": b.cls, "tier": i,
                "subsystem": b.subsystem,
-               "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:160]}" for h in hist]}
+               "history": [f"tier {h['tier']} {h['model']}: {h['status']}, {h['commits']} commits; {(h['note'] or '')[:400]}" for h in hist]}
         if _start(con, job, t, slots, claude_ok, True, dry, pinned=pinned):
             launched += 1
     if not claude_ok:
