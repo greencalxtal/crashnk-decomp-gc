@@ -1820,6 +1820,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_800E1F50.cpp` | `fn_800E30A8` | 216 | 67.4 | light-state bulk setter: same four vec4 stores (args r5/r4/r7/r6 to +4/+20/+36/+52) plus the f1 float at +68 and dirty 0x200; load/store schedule differs |
 | `ig/igA_800E1F50.cpp` | `fn_800E31D4` | 168 | 83.1 | stack grow dispatch: same +0x450/+0x454/+0x458 selection and `fn_800281F0(stack, count, 64)` when count reaches the +8 count; mwcc folds the index<10 test into an unsigned compare (audit: cmpwi 0xa vs 0x0), as in the `igA_800E327C` rows |
 
+### Havok animation channel unit (task card 251)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `auto/tu_2aaa98.cpp` | `fn_1_2AAA98` | 456 | 83.9 | resync + per-sample broadcast: same fn_1_2AA8D8/fn_1_2AA8E0 pair, fn_1_264330/fn_1_265CB8 debug-print no-op, fabsf/floor/ceil wrap and slot-0x30 call, then fn_1_2AB768; mwcc colours t/1.0f as f31/f30 swapped, keeps the loop counters in r27/r29 instead of r28/r29, and drops the frsp after fabs; retail also pre-initialises one word of the slot-0x30 return buffer |
+| `auto/tu_2aaa98.cpp` | `fn_1_2AAC60` | 112 | 85.7 | same +0x70 null test and fn_1_27B270/fn_1_27B204/fn_1_27B30C probe returning `+0x4 != 0`; retail's non-zero test is the `(x \| -x) >> 31` idiom (source form not reproduced) and the null case branches to the shared epilogue instead of an early return |
+| `auto/tu_2aaa98.cpp` | `fn_1_2AADA4` | 272 | 96.3 | resolver factory: same kind switch (0 -> 0x28 NaiveResolver vtable lbl_1_data_37C24, 1 -> 0x38, 2 -> 0x44, 3 -> 0x34), +0x4 size store and per-kind constructor, then fn_1_2AAD44; only the r30/r31 colouring of self and the allocation temporary differs |
+
 ## Port-only replacements
 
 These are not decompiled units: the GameCube build still links the retail
