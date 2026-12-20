@@ -39,7 +39,7 @@ extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
 extern void* fn_800CC6E4(void);
 extern s32 fn_800DF1D8(void);
 extern void fn_800E7FD8(void* tex);
-extern void fn_8018EB64(void);
+extern void GXFlush(void);
 extern void GXSetTexCopySrc(u16 a, u16 b, u16 c, u16 d);
 extern void GXSetTexCopyDst(u16 a, u16 b, u32 fmt, u8 flag);
 extern void GXCopyTex(u32 addr, s32 arg);
@@ -406,10 +406,10 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
     GXSetTexCopyDst(width, height, (u32)f08, 0);
     GXSetTexCopySrc(a, b, width, height);
     DCFlushRange(buf, size);
-    fn_8018EB64();
+    GXFlush();
     GXDrawDone();
     GXCopyTex(buf, 0);
-    fn_8018EB64();
+    GXFlush();
     GXPixModeSync();
     GXDrawDone();
     if (f04 != type) {

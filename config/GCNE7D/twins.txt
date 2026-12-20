@@ -5858,7 +5858,7 @@ main/twins/t_8016b44c
 main/twins/t_80177b80
 	empty fn_80177B80
 main/twins/t_8017a420
-	data_addr_getter __AXGetPBs s1=lbl_8024C1E0
+	data_addr_getter __AXGetPBs s1=__AXPB
 main/twins/t_8017a664
 	empty fn_8017A664
 main/twins/t_8017ecc4
@@ -6272,6 +6272,8 @@ t_009ba8
 	empty fn_1_9BAC
 t_009d04
 	empty fn_1_9D04
+t_009d08
+	shift_word4_word8 fn_1_9D08
 t_009e40
 	empty fn_1_9E40
 t_009e44
@@ -6285,6 +6287,8 @@ t_00a3b4
 t_00a4f8
 	dtor_derived fn_1_A4F8 s1=lbl_1_data_1CE0 s2=lbl_1_data_1C04 s3=fn_80006E00
 	dtor_derived fn_1_A554 s1=lbl_1_data_1CFC s2=lbl_1_data_1C04 s3=fn_80006E00
+t_00a7fc
+	shift_word4_word8 fn_1_A7FC
 t_00a810
 	empty fn_1_A810
 t_00a828
@@ -6349,11 +6353,15 @@ t_01040c
 	subobject_call_64 fn_1_1040C s1=fn_800A6EFC
 t_010430
 	getmeta fn_1_10430 s1=lbl_1_bss_49760 s2=fn_1_17DE74
+t_010484
+	store_3f fn_1_10484
 t_010494
 	getmeta fn_1_10494 s1=lbl_802422C8 s2=fn_80134DAC
 	getmeta fn_1_104E0 s1=lbl_1_bss_49760 s2=fn_1_17DE74
 t_01052c
 	empty fn_1_1052C
+t_010530
+	store_3f fn_1_10530
 t_010540
 	getmeta fn_1_10540 s1=lbl_802422C8 s2=fn_80134DAC
 t_011140

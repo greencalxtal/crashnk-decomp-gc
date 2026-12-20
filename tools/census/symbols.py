@@ -6,6 +6,9 @@ Everything here is read from the repository's own config files:
 * ``config/GCNE7D/symbols_rel.txt`` - REL symbols, section-relative
 * ``config/GCNE7D/splits*.txt``     - unit ownership of address ranges
 * ``configure.py``                 - matching / equivalent / not decompiled
+* ``config/GCNE7D/twins.txt``      - twin units configure.py registers as
+                                     matching (via a comprehension, so they
+                                     never appear as literal Object(...) calls)
 * ``docs/SUBSYSTEMS.md``           - REL .text ranges by subsystem
 """
 
@@ -123,7 +126,7 @@ _MF_RE = re.compile(r'MatchingFor\([^)]*\)\s*,\s*"([^"]+)"')
 _STATE_ORDER = ["not-decompiled", "matching-for", "equivalent", "matched"]
 
 
-def parse_decomp_states(configure_py):
+def parse_decomp_states(configure_py, twins_txt=None):
     """unit -> 'matched' | 'equivalent' | 'matching-for' | 'not-decompiled'."""
     states = {}
 
@@ -139,17 +142,14 @@ def parse_decomp_states(configure_py):
             put(m.group(1), "equivalent")
         for m in _MF_RE.finditer(line):
             put(m.group(1), "matching-for")
-    # Twin units are added in configure.py by a comprehension over the
-    # generated sources (Object(Matching, name, ...) for name in
-    # _twin_names), so the literal regexes above never see them and they
-    # would all read as not-decompiled. Every unit in the twins manifest
-    # is a Matching object there, so count them as matched: bare stems
-    # are REL units, main/... stems are DOL units (see canonical_stem in
-    # tools/find_twins.py).
-    twins = Path(configure_py).resolve().parent / "config" / "GCNE7D" / "twins.txt"
-    if twins.is_file():
-        for line in twins.read_text(errors="replace").splitlines():
-            if not line.strip() or line.startswith(("#", "\t")):
+    if twins_txt is not None and Path(twins_txt).is_file():
+        # Twin units are registered in configure.py by comprehension over
+        # twins.txt, so the regexes above never see them; without this they
+        # all look not-decompiled and the work queue re-dispatches them.
+        # Manifest keys mirror tools/find_twins.py: DOL units carry their
+        # path (main/twins/t_...), REL units are bare stems (t_...).
+        for line in Path(twins_txt).read_text(errors="replace").splitlines():
+            if not line.strip() or line.startswith("#") or line[0].isspace():
                 continue
             stem = line.strip()
             if "/" not in stem:
@@ -201,7 +201,8 @@ class AddressSpace:
         self.rel_units = parse_splits(cfg / "splits_rel.txt", REL,
                                       text_offset=self.rel_sections.get(".text", 0))
 
-        self.states = parse_decomp_states(repo / "configure.py")
+        self.states = parse_decomp_states(repo / "configure.py",
+                                          repo / "config" / "GCNE7D" / "twins.txt")
         self.subsystems = parse_subsystems(repo / "docs" / "SUBSYSTEMS.md")
         self._resort()
 
