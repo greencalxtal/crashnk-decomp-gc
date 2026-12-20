@@ -12329,6 +12329,16 @@ sdk/os/OSInterrupt.c:
 main/twins/t_8017ecc4.cpp:
 	.text       start:0x8017ECC4 end:0x8017ECCC
 
+sdk/os/OSRtc.c:
+	.text       start:0x8018081C end:0x80181220
+	.bss        start:0x8025D6A0 end:0x8025D6F8
+
+sdk/os/OSSemaphore.c:
+	.text       start:0x80181220 end:0x801813A4
+
+sdk/os/OSSync.c:
+	.text       start:0x801813A4 end:0x80181428
+
 sdk/os/OSThread.c:
 	.text       start:0x80181428 end:0x8018274C
 	.bss        start:0x8025D6F8 end:0x8025E0F0
