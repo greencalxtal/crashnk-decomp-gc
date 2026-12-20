@@ -1995,6 +1995,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "sdk/vi/vi.c"),
             Object(Matching, "sdk/pad/Padclamp.c"),
             Object(Matching, "sdk/pad/Pad.c"),
+            Equivalent("sdk/mtx/mtx.c"),
         ],
     },
     {
