@@ -2132,3 +2132,13 @@ byte (100%) and are not listed.
 | `cri/cri_801e3f30.cpp` | `fn_801E52E8` | 268 | 68.3 | same five 256-entry plane tables from the coefficient block; constant load order and register allocation differ |
 | `cri/cri_801e3f30.cpp` | `fn_801E53F4` | 552 | 57.9 | same coefficient scaling into three float planes; retail processes the block with paired singles |
 | `cri/cri_801e3f30.cpp` | `fn_801E561C` | 628 | 52.6 | same clamped Y/U/V packing into four byte planes; retail unrolls with paired singles |
+
+### Havok serialisation units (2026-12-16, card 209)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239BF8` | 268 | 51.1 | destructor chain: same vtable stores, fn_1_23A420 on the +0x1C array, fn_1_2A6B1C(self, 1), fn_1_2321F8 on the +8 subobject and the finaliser; retail re-tests this after every store (inlined base destructors), ours collapses the always-true tests (audit: those redundant li/addi) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239D04` | 52 | 79.2 | copies the 8-byte Vec2 to a temporary and forwards it; retail copies it as two word loads then two word stores, ours interleaves the int and float copies (audit: that lwz 0x4) |
+| `rel/auto/tu_239bf8.cpp` | `fn_1_239D38` | 1100 | 85.0 | array walk with the type-selected 3/4-component vector lengths, [min,max] gate, fractional-position normalisation through floor/ceil and the +0x28 vtable callback; same calls, offsets and constants, mwcc contracts the squares into fmadds and allocates registers differently (audit: literal-pool offsets only) |
+| `rel/auto/tu_23a1c8.cpp` | `fn_1_23A1C8` | 600 | 87.9 | 4-byte array insert: overflow abort, capacity doubling capped at 0x3FFFFFFF from fn_1_236CD0, prefix/n/new/suffix copy and fn_1_236D24 of the old block, or the in-place tail shift with the value re-pointed inside the range; audit clean, register allocation and the branch layout differ |
+| `rel/auto/tu_23a480.cpp` | `fn_1_23A480` | 116 | 54.1 | clears the 0x2C-byte element array by running the three vtable teardown stores backwards and resetting the size; retail's counted bdnz loop (and its repeated null tests per store) is not reproduced by our simpler pointer loop (audit: the element store) |
