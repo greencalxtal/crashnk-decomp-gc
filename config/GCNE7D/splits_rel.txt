@@ -2064,7 +2064,7 @@ rel/twins/t_038abc.cpp:
 rel/rel_38ae8.cpp:
 	.text       start:0x00038AE8 end:0x00038B10
 
-auto/tu_038b10.cpp:
+rel/equiv_038b10.cpp:
 	.text       start:0x00038B10 end:0x00039218
 
 rel/twins/t_039218.cpp:
