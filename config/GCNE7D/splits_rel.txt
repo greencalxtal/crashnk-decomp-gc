@@ -1281,7 +1281,7 @@ rel/rel_21a5c.cpp:
 rel/twins/t_021ac8.cpp:
 	.text       start:0x00021AC8 end:0x00021AEC
 
-auto/tu_021aec.cpp:
+rel/rel_21aec.cpp:
 	.text       start:0x00021AEC end:0x00021BAC
 
 rel/twins/t_021bac.cpp:
