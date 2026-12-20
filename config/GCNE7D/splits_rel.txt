@@ -4409,7 +4409,7 @@ rel/twins/t_09a1a0.cpp:
 	.ctors      start:0x00000230 end:0x00000234
 	.bss        start:0x000204A0 end:0x000204AC
 
-auto/tu_09a1d0.cpp:
+rel/rel_9a1d0.cpp:
 	.text       start:0x0009A1D0 end:0x0009A224
 
 rel/twins/t_09a224.cpp:
