@@ -213,7 +213,7 @@ rel/twins/t_008d24.cpp:
 	.ctors      start:0x00000008 end:0x0000000C
 	.bss        start:0x00000958 end:0x00000D7C
 
-auto/tu_008d54.cpp:
+rel/rel_8d54.cpp:
 	.text       start:0x00008D54 end:0x00008F94
 
 rel/rel_8f94.cpp:
