@@ -2416,3 +2416,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_fba4.cpp` | `fn_1_FBA4` | 100 | 84.0 | name split: strchr for `_`, one more `_` search, fn_1_22D004 lookup on lbl_1_bss_60990, byte +0x1C = 1 on -1; same 25 instructions and relocations, MWCC picks r3 for the global in the -1 branch (retail r4; local, alias and direct forms all give r3), and the fuzzy figure is an instruction-count estimate (objdiff needs a TTY here) (audit clean) |
 | `rel/rel_6fe4.cpp` | `fn_1_6FE4` | 284 | 93.8 | track-first entry comparator: same strstr("gfx/track") flags, type-9 ordering, strcmp tail and _savegpr_28/_restgpr_28 frame as retail; retail keeps the entry pointers in r29 (a) and r28 (b) and copies a before the type load, ours swaps them to r28/r29 (audit clean) |
 | `rel/rel_7b6c.cpp` | `fn_1_7B6C` | 260 | 83.0 | request setup: two allocations (0x28, 0x134) through fn_1_236D64, fn_1_2397AC/fn_1_2556C8, vtable +0xE4 call on the manager swapped into lbl_802334E4 and restored through fn_1_237544; same calls, offsets and 0x30 frame, MWCC swaps the r28/r29 roles of the request and result and uses r5 for the vtable (fuzzy estimated from the instruction diff, audit clean) |
+
+### REL unit rel_11510 (2026-12-17, card 452)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_11510.cpp` | `fn_1_11510` | 108 | 99.6 | vtable call at +0x2C: retail loads the vtable pointer into r12, GC/2.7 loads it into r5 (2 of 27 words); same instructions and call shape (W0.4) |
+| `rel/rel_11510.cpp` | `fn_1_1157C` | 960 | 84.2 | stack layout (name buffer at 0x14 vs retail 0x18), register allocation (self in r27 vs r30) and the schedule around the fn_800451FC/fn_80064E74 calls differ; 228 words vs retail 240, same call sequence and refcount releases (W0.4) |

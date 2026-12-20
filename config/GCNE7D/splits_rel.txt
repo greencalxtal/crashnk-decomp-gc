@@ -627,7 +627,7 @@ auto/tu_011310.cpp:
 rel/rel_11458.cpp:
 	.text       start:0x00011458 end:0x00011510
 
-auto/tu_011510.cpp:
+rel/rel_11510.cpp:
 	.text       start:0x00011510 end:0x00011974
 
 rel/twins/t_011974.cpp:
