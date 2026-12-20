@@ -1305,7 +1305,7 @@ rel/rel_21d30.cpp:
 rel/twins/t_021d5c.cpp:
 	.text       start:0x00021D5C end:0x00021DB8
 
-auto/tu_021db8.cpp:
+rel/rel_21db8.cpp:
 	.text       start:0x00021DB8 end:0x00021DD8
 
 rel/twins/t_021dd8.cpp:
