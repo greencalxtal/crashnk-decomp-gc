@@ -2589,3 +2589,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_929f4.cpp` | `fn_1_93518` | 220 | 0 | speed multiplier from acos(1-t) ramp (audit clean apart from branch layout) |
 | `rel/rel_929f4.cpp` | `fn_1_935F4` | 2760 | 0 | surface contact event handler (types 1..0x1D, 0x1B bounce); retail saves f26-f31 with psq_st and spills dead Vec4 temps; two redundant flag-byte compares at +0x428 omitted |
 | `rel/rel_929f4.cpp` | `fn_1_940BC` | 312 | 0 | kart pair check for contact kinds 6/8 (switch order differs, same results) |
+| `rel/rel_94c48.cpp` | `fn_1_94C48` | 3936 | 59.0 | kart state bit-stream writer: same field order (+0x3A0 8 bits, +0x3E0/+0x4C0/+0x430 4 bits, clamped scaled floats, fn_1_95BA8 sub-struct, fn_1_28194 vec, state 5/6 and 1/0xD branches, flag bit +0x458); the inlined byte-swapped bit copy is mirrored, mwcc orders immediates and blocks slightly differently |
+| `rel/rel_94c48.cpp` | `fn_1_95BA8` | 1336 | 59.0 | three clamped 8-bit floats (100*2.55, 10*25.5, 10*25.5) through the same inlined bit copy; scheduling differs |
+| `rel/rel_94c48.cpp` | `fn_1_960E0` | 4868 | 72.0 | inverse reader: same +0x3A0-change side effects (fn_1_99DF4/99E58, +0xA8/+0xAC lookups via fn_1_196CF0/fn_8005A5AC), field order, scales and sign bits; u32->f32 conversions and block order differ from retail |
