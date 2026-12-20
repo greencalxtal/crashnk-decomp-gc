@@ -2378,3 +2378,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_10d5b0.cpp` | `fn_1_10E258` | 80 | 95.0 | vec4 setter; same stores and conditional fn_1_EC9BC call |
 | `auto/tu_10d5b0.cpp` | `fn_1_10E2A8` | 680 | 83.9 | six-state timer (hot): same fallthrough state chain, vtable +0x2C/+0x28 calls; float compare scheduling differs |
 | `auto/tu_10d5b0.cpp` | `fn_1_10E550` | 136 | 84.1 | state start: same stores and vtable +0x28 call; scheduling differs |
+| `rel/equiv_9f92c.cpp` | `fn_1_9F92C` | 460 | 51.4 | same loads, field offsets, float tests and min/max clamp of obj+0x40; retail keeps a dead 0x30-byte frame (stack copies of the position vector and two 1.0f slots, never read), which forces mwcc's dynamic-alignment prologue, and fuses the dot product differently; the copies are not reproduced |
+| `rel/equiv_9f92c.cpp` | `fn_1_9FAF8` | 400 | 89.3 | same fn_1_197F88/fn_1_1978E4 calls, fn_1_80334 best-lap call and offsets; the 0.8 * self+0x2C threshold is computed once and the compare/branch shape differs |
+| `rel/equiv_9f92c.cpp` | `fn_1_9FC88` | 328 | 95.4 | same two-phase exchange sort (+0x18 ascending, then rank pass over +0x15/+0x14/+0x38); the first copy loop folds the offset into `lwz 8(rN)` where retail uses `addi`+`lwzx`, and the i/rank registers are swapped |
