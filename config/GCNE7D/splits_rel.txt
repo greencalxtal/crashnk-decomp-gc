@@ -273,7 +273,7 @@ rel/rel_9abc.cpp:
 rel/twins/t_009ba8.cpp:
 	.text       start:0x00009BA8 end:0x00009BB0
 
-auto/tu_009bb0.cpp:
+rel/rel_9bb0.cpp:
 	.text       start:0x00009BB0 end:0x00009D04
 
 rel/twins/t_009d04.cpp:
