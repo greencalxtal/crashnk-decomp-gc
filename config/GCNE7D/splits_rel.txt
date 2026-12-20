@@ -4341,7 +4341,7 @@ rel/rel_8ac70.cpp:
 rel/twins/t_08aeb8.cpp:
 	.text       start:0x0008AEB8 end:0x0008AEF4
 
-auto/tu_08aef4.cpp:
+rel/rel_8aef4.cpp:
 	.text       start:0x0008AEF4 end:0x0008AF68
 
 rel/rel_8af68.cpp:
