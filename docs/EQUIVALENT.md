@@ -2108,3 +2108,10 @@ byte (100%) and are not listed.
 | `rel/rel_637f0.cpp` | `fn_1_637F0` | 500 | 32.9 | reads an n-bit little-endian bit field at +0xC from the +4 data pointer (bounds-checked against +0x10) and maps it linearly into [lo, hi]; retail assembles the field byte-by-byte in a 4-byte stack buffer with an aligned fast path and byte-swaps the word, this reads the same bits directly (all callers pass 8 or 16 bits) |
 | `rel/rel_637f0.cpp` | `fn_1_639E4` | 1416 | 60.9 | sample initialiser: mode-dependent flags from cfg+0x3E0, orientation vector normalised through the inline frsqrte sqrtf, basis matrix via fn_1_61AB4, dot product at +0x80, fn_1_C2838 on +0x88, then the +0xB0..+0xDC field copies; same calls and offsets, retail re-reads cfg+0x3E0 per test and copies the vector words through the stack |
 | `rel/rel_63fac.cpp` | `fn_1_63FAC` | 348 | 91.2 | constructor: base fn_1_530B8 with the eighth word argument forced to 5, vtable words at +4/+0x30, igObject at +0x1BC, fields from the global race settings; same calls and offsets, one extra addi materialising the 0.0f pool address (audit clean) |
+
+### Slot manager unit igMeta_800F79B4 (2026-12-16, card 196)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `ig/igMeta_800F79B4.cpp` | `fn_800F7A50` | 188 | 77.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], mark +0x18 when unset, append the ref (resize-if-needed) and fn_800F7BCC; same calls and accesses, register allocation differs (audit clean) |
+| `ig/igMeta_800F79B4.cpp` | `fn_800F7BCC` | 224 | 99.0 | append the index to the +0x18 and +0x1C pending lists once each (+0x20/+0x28 flags), then set the +0x08 dirty byte; same calls and accesses, the first append's array/count registers are swapped (audit clean) |
