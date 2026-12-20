@@ -261,7 +261,7 @@ rel/twins/t_009884.cpp:
 rel/twins/t_0098f0.cpp:
 	.text       start:0x000098F0 end:0x00009994
 
-auto/tu_009994.cpp:
+rel/rel_9994.cpp:
 	.text       start:0x00009994 end:0x00009AB4
 
 rel/rel_9ab4.cpp:
