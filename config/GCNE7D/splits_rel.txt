@@ -1224,7 +1224,7 @@ rel/rel_20e74.cpp:
 rel/rel_20eb0.cpp:
 	.text       start:0x00020EB0 end:0x00020EEC
 
-auto/tu_020eec.cpp:
+rel/rel_20eec.cpp:
 	.text       start:0x00020EEC end:0x00020F14
 
 rel/twins/t_020f14.cpp:
