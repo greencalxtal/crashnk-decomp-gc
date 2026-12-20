@@ -1299,7 +1299,7 @@ rel/rel_21d1c.cpp:
 rel/rel_21d24.cpp:
 	.text       start:0x00021D24 end:0x00021D30
 
-auto/tu_021d30.cpp:
+rel/rel_21d30.cpp:
 	.text       start:0x00021D30 end:0x00021D5C
 
 rel/twins/t_021d5c.cpp:
