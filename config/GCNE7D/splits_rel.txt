@@ -10334,7 +10334,7 @@ rel/twins/t_1789a0.cpp:
 	.ctors      start:0x00000598 end:0x0000059C
 	.bss        start:0x00049088 end:0x000490A0
 
-auto/tu_1789d0.cpp:
+rel/rel_1789d0.cpp:
 	.text       start:0x001789D0 end:0x00178A00
 
 rel/twins/t_178a00.cpp:
