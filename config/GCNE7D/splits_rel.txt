@@ -4591,7 +4591,7 @@ auto/tu_09ede4.cpp:
 rel/rel_9ef18.cpp:
 	.text       start:0x0009EF18 end:0x0009EF70
 
-auto/tu_09ef70.cpp:
+rel/rel_9ef70.cpp:
 	.text       start:0x0009EF70 end:0x0009F420
 
 rel/equiv_9f420.cpp:

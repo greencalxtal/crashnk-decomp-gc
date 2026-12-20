@@ -2608,3 +2608,15 @@ near zero even for identical instruction sequences.
 | `rel/equiv_97d54.cpp` | `fn_1_97D54` | 1592 | n/a | TU static initializer: retail builds Vec3-pair temporaries on the stack and copies them into the 0x21C-byte block at `lbl_1_bss_1FE18+0x444`; only the final stores are kept (dead stack temporaries dropped), source words from `lbl_801E6200` / `lbl_1_data_F850`; audit_equiv clean |
 | `rel/equiv_97d54.cpp` | `fn_1_9838C` | 180 | n/a | constructor with three `fn_80007024` array-ctor calls and three memsets; audit_equiv clean |
 | `rel/equiv_97d54.cpp` | `fn_1_98440` | 72 | n/a | one `fn_80007024` Vec3 array construct at +0x9C; audit_equiv clean |
+
+### REL 0x9EF70 slot table (2026-12-18, card 521)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_9ef70.cpp` | `fn_1_9EF70` | 80 | 76.1 | per-function fuzzy score not reported (76.1 is the unit score): first-free-slot insert over owner slots 0..7 at +8, then fn_1_9F190 init of the new slot object; same calls and control flow, MWCC schedules the slot loop and frees r3/r4 differently (audit: codegen-only) |
+| `rel/rel_9ef70.cpp` | `fn_1_9EFC0` | 160 | 80.1 | remove-slot: find the matching slot, shift later slots down and zero slot 7, then decrement the +0x18 counter of every remaining slot whose counter is above the removed one's; same instructions and calls, register allocation and loop shape differ (audit: codegen-only) |
+| `rel/rel_9ef70.cpp` | `fn_1_9F060` | 48 | 99.2 | forwards to the holder at owner+0x28 via vtable slot m3; same 12 instructions, only two words differ: MWCC loads the vtable pointer into r4 where retail uses r12 (`lwz r12,4(r3)` / `lwz r12,12(r12)`); tried two struct-field variants, neither changed the register choice |
+| `rel/rel_9ef70.cpp` | `fn_1_9F090` | 48 | 99.2 | identical to fn_1_9F060 but calls vtable slot m4; same register-choice difference (MWCC r4 vs retail r12) in two words |
+| `rel/rel_9ef70.cpp` | `fn_1_9F0C0` | 208 | 73.2 | per-slot teardown: first loop calls fn_1_9F420 on each non-null slot, then fn_1_9FC88, then the second loop clears the +0x48 flag, calls fn_1_A00D4 and fn_1_306D8 with the (+0x38>>1)&1 and +0x2C arguments; same calls in the same order, scheduling and register use of the loops differ (audit: codegen-only) |
+| `rel/rel_9ef70.cpp` | `fn_1_9F190` | 212 | 78.7 | slot-object init: zeroes the +0x15..+0x6C fields to the retail constants (0.0f, 8, -1, 1, zeroed words at +0x50..+0x68) and, when owner+4 is set, fills +0x1C/+0x20 from fn_1_197F88; same field writes and call, FPR and GPR assignment differs (audit: codegen-only) |
+| `rel/rel_9ef70.cpp` | `fn_1_9F264` | 444 | 83.6 | update-slot value: reads the s32 array at owner+4+0x10 through fn_1_1978E4, then the 0.8*window threshold test on the step counter at +0x24, the fn_1_80334 call on a new peak, and the +0x28/+0x30/+0x38/+0x40 float updates; same control flow and calls, register allocation and FP scheduling differ (audit: codegen-only) |
