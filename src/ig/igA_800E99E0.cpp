@@ -94,7 +94,7 @@ extern Data* fn_8005A6D8(Self* self, s32 a, s32 b);
 extern void* fn_800D8D14(Self* self);
 extern void DCStoreRangeNoSync(void* addr, u32 len);
 extern void PPCSync();
-extern void fn_8018E7D8();
+extern void GXInvalidateVtxCache();
 }
 
 // 0x800E99E0: stream setup. Returns 0 when already set up, else the address
@@ -431,7 +431,7 @@ extern "C" void fn_800EA2E4(Self* self) {
     if (n20 != 0)
         DCStoreRangeNoSync(self->data->f3C, self->count * 4);
     PPCSync();
-    fn_8018E7D8();
+    GXInvalidateVtxCache();
     self->dirty = 0;
 }
 

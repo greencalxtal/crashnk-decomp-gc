@@ -17,7 +17,7 @@ extern "C" {
 extern f32 lbl_801E7230;  // 0.0f (.rodata)
 extern f32 lbl_801E7234;  // 1.0f (.rodata)
 extern f32 lbl_8023A278;  // .bss float, incremented once per swap
-extern void fn_8018EC74(s32 val);
+extern void GXSetDrawSync(s32 val);
 extern void GXSetZMode(s32 compare_enable, s32 func, s32 update_enable);
 extern void GXSetColorUpdate(s32 update_enable);
 extern void GXSetAlphaUpdate(s32 update_enable);
@@ -89,7 +89,7 @@ extern "C" void fn_800B8C0C(SwapObj* self) {
         t = (f32)v;
         ((SubVt*)self->sub)->vf24(v);
     }
-    fn_8018EC74(0xAB);
+    GXSetDrawSync(0xAB);
     if (self->flag != 0) {
         ((SelfVt*)self)->vf23(t, t - self->f40);
         ((SelfVt*)self)->vf24(t);
