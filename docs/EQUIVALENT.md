@@ -1824,6 +1824,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `ig/igA_800E1F50.cpp` | `fn_800E2F24`, `fn_800E2F8C`, `fn_800E2FF4`, `fn_800E305C` | 40 each | 98.8 | light vec4 getters: same loads through a hoisted light pointer and stores; retail loads the four floats in reverse into f3..f0, one word of schedule |
 | `ig/igA_800E1F50.cpp` | `fn_800E30A8` | 216 | 67.4 | light-state bulk setter: same four vec4 stores (args r5/r4/r7/r6 to +4/+20/+36/+52) plus the f1 float at +68 and dirty 0x200; load/store schedule differs |
 | `ig/igA_800E1F50.cpp` | `fn_800E31D4` | 168 | 83.1 | stack grow dispatch: same +0x450/+0x454/+0x458 selection and `fn_800281F0(stack, count, 64)` when count reaches the +8 count; mwcc folds the index<10 test into an unsigned compare (audit: cmpwi 0xa vs 0x0), as in the `igA_800E327C` rows |
+| `rel/rel_22d2fc.cpp` | `fn_1_22D2FC` | 464 | 38.8 | manager list walk into the holder's slot array with id dedupe, ref inc/dec and vcall +0x74 per slot; same calls in the same order (audit clean); ours is 468 B vs retail 464 B (not investigated); word-mask proxy 45/116, not objdiff |
+| `rel/rel_22d2fc.cpp` | `fn_1_22D534` | 172 | 9.3 | startup: fn_1_22BFC0 and fn_1_22BAE0 gated on the +0x24 mask-4 bit, two fn_801361E0 registrations; ours has two extra instructions from global address reloads (180 B vs 172 B); word-mask proxy 4/43, not objdiff |
+| `rel/rel_22d2fc.cpp` | `fn_1_22D5E0` | 204 | 33.3 | same size; fn_8005A5AC gate, then slot-drain loop fn_8005A8B4 -> fn_80091E38 -> fn_8005B9F8 with release of res; register choice and ordering differ (audit clean); word-mask proxy 17/51, not objdiff |
+| `rel/rel_22d2fc.cpp` | `fn_1_X0022D6AC` | 476 | 6.3 | per-object dispatch: fn_8005A5AC gate, addref/release of p8 and p28, fn_8003D81C branch into fn_80112E94 or fn_8012DD04 loops over self->f1C; calls and refcount order audited clean, but ours is 448 B vs retail 476 B and the branch layout was not investigated; word-mask proxy 7/112, not objdiff |
 
 ### Havok animation channel unit (task card 251)
 
