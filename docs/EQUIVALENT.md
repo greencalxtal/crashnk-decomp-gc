@@ -2652,3 +2652,8 @@ near zero even for identical instruction sequences.
 | `sdk/os/OSReset.c` | `OSSetResetCallback` | 116 | 100.0 | every instruction equal; the statics it reads are defined in this unit, so sda21 uses base r0 where retail uses r13 (bytes differ, behaviour equal) |
 | `sdk/os/OSReset.c` | `fn_80180584` | 664 | 27.5 | reset-button state machine: same branches, stamps and threshold formulas (0x431BDE83 and 0x10624DD3 scalings, 100 us and 40 ms windows, boot flag byte 0x800030E3); the 64-bit stamp helpers and signed compares go through __shl2i/__shr2u calls, so the schedule and the code size (764 vs 664 B) differ |
 | `rel/rel_635c.cpp` | `fn_1_635C` | 1168 | 22.3 | bit-stream string reader: 16-bit LE length (LSB-first bits), copy of min(n, max-1) 8-bit bytes into the 16-byte buffer, skip of the rest, NUL terminator, zero bytes and no cursor move past the bit length; retail copies in byte-chunks (292 vs 83 insns), so the schedule and code size differ |
+| `rel/rel_564b4.cpp` | `fn_1_569D8` | 1284 | 77.3 | target scan with sqrtf distance: same control flow and calls; retail also spills dead vec4 temps and saves f31, which the C does not reproduce |
+| `rel/rel_564b4.cpp` | `fn_1_567B0` | 552 | 97.5 | list scan: same logic; register allocation of the iterator and counters differs |
+| `rel/rel_564b4.cpp` | `fn_1_564B4` | 432 | 98.7 | list scan: same logic; sret iterator address is materialised before the rodata base instead of after |
+| `rel/rel_564b4.cpp` | `fn_1_57184` | 164 | 99.5 | same instructions; lis of rodata_14674 and bss_36DB4 are scheduled in the opposite order |
+| `rel/rel_564b4.cpp` | `fn_1_56F18` | 432 | 99.8 | list scan: same logic; one register swap around the counter increment |
