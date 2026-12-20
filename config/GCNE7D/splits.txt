@@ -12346,6 +12346,9 @@ sdk/gx/GXFrameBuf.c:
 	.text       start:0x8018F4BC end:0x80190080
 	.sdata2     start:0x80298200 end:0x80298210
 
+sdk/gx/GXTexture.c:
+	.text       start:0x80191170 end:0x801912E0
+
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
