@@ -828,15 +828,17 @@ def changed_sources(rev):
 def equivalent_units():
     text = CONFIGURE.read_text()
     out = []
-    for m in re.finditer(r'Equivalent\("([^"]+)"\)', text):
+    for m in re.finditer(r'Equivalent\("([^"]+)"(?:,\s*src_dir="([^"]*)")?\)', text):
         src = m[1]
+        src_dir = m[2] or ""
         stem = re.sub(r"\.(?:cpp|c|cp)$", "", src)
-        if src.startswith("rel/"):
+        if src.startswith("rel/") or "rel" in src_dir:
             asm = REL_ASM / (stem + ".s")
         else:
             asm = ASM / (stem + ".s")
         obj = OBJ / (stem + ".o")
-        out.append((src, asm, obj))
+        src_path = ROOT / src_dir / src if src_dir else ROOT / "src" / src
+        out.append((src, src_path, asm, obj))
     return out
 
 
@@ -862,7 +864,7 @@ def main():
     nfuncs = 0
     changed = changed_sources(args.since) if args.since else None
     skipped_since = 0
-    for src, asm, obj in equivalent_units():
+    for src, src_path, asm, obj in equivalent_units():
         if args.unit and args.unit not in src:
             continue
         if changed is not None and f"src/{src}" not in changed:
@@ -873,7 +875,7 @@ def main():
             continue
         retail = parse_asm(asm)
         mine = parse_obj(obj)
-        structs = parse_structs(ROOT / "src" / src)
+        structs = parse_structs(src_path)
         for name, rinsns in retail.items():
             if args.function and name != args.function:
                 continue

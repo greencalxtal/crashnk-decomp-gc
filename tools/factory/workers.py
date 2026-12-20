@@ -11,6 +11,7 @@ import card
 import usage
 from common import LOGS, MAIN_CHECKOUT, SLOTS_DIR, STATE, cfg, git, kv_get, kv_set, log, now, orca, sh
 
+CLAIM_ONLY = False   # set by `fac claim`: prepare the slot and the card, start no process
 LINKS = ["orig/GCNE7D/sys", "build/tools", "build/compilers"]
 LIMIT_PATTERNS = [
     (re.compile(r"ProviderModelNotFoundError|Model not found|model_not_found|Unknown model|"
@@ -32,7 +33,7 @@ def ensure_slot(name):
     path = slot_path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        git(["worktree", "add", "--detach", str(path), "main"])
+        git(["worktree", "add", "--detach", str(path), "origin/main"])
     for rel in LINKS:
         dst = path / rel
         if not dst.exists():
@@ -88,6 +89,11 @@ def launch(con, job):
     prompt.write_text(card.render(job, minutes))
     brief = cards / "worker-brief.md"
     brief.write_text(card.brief())
+    if CLAIM_ONLY:
+        con.execute("update jobs set worktree=? where id=?", (str(path), job["id"]))
+        con.commit()
+        log(f"j{job['id']} claimed on {job['slot']} for {job['model']}: {job['module']} 0x{job['start']:X} {job['bytes']} B")
+        return None
     LOGS.mkdir(parents=True, exist_ok=True)
     logf = LOGS / f"j{job['id']}.log"
     if in_orca():
@@ -149,7 +155,21 @@ def kill(job, why):
     log(f"j{job['id']} killed: {why}")
 
 
+def save_patch(job):
+    """Keep uncommitted work (new files too) that the next prepare_branch() would discard; returns its path."""
+    git(["add", "-AN", "src", "include", "config", "configure.py", "docs", "tools"], cwd=job["worktree"], check=False)
+    diff = sh(["git", "diff", "HEAD"], cwd=job["worktree"])[1]      # unstripped: a patch may end in a blank context line
+    if not diff.strip():
+        return None
+    p = STATE / "patches" / f"j{job['id']}.patch"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(diff)
+    return p
+
+
 def classify_log(job):
+    if not job["log"]:      # claimed by a subagent: there is no log file
+        return None, ""
     try:
         tail = Path(job["log"]).read_text(errors="replace")[-20000:]
     except OSError:
@@ -160,16 +180,13 @@ def classify_log(job):
     return None, tail
 
 
-def finish(con, job, status_hint):
-    """Called when the process is gone: count commits, classify, free the slot."""
-    commits = 0
+def finish(con, job, status_hint, note=""):
+    """Called when the worker is gone: count commits, classify, free the slot."""
+    commits, patch = 0, None
     if job["worktree"]:
         out = git(["rev-list", "--count", f"origin/main..{job['branch']}"], cwd=job["worktree"], check=False)
         commits = int(out) if out.isdigit() else 0
-        # uncommitted work is discarded on the next prepare; warn in the note
-        dirty = git(["status", "--porcelain", "--untracked-files=no"], cwd=job["worktree"], check=False)
-    else:
-        dirty = ""
+        patch = save_patch(job)
     if job["provider"] == "claude" and job["log"]:
         for line in Path(job["log"]).read_text(errors="replace").splitlines():
             if '"rate_limit_event"' in line:
@@ -181,9 +198,9 @@ def finish(con, job, status_hint):
         status = kind
     else:
         status = "empty" if status_hint == "exited" else status_hint
-    note = tail.strip().splitlines()[-1][:300] if tail.strip() else ""
-    if dirty:
-        note = "uncommitted changes discarded; " + note
+    note = note or (tail.strip().splitlines()[-1][:300] if tail.strip() else "")
+    if patch:
+        note = f"uncommitted work in {patch}; {note}"
     con.execute("update jobs set status=?, ended=?, commits=?, note=? where id=?",
                 (status, now(), commits, note, job["id"]))
     con.commit()
