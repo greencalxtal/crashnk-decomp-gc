@@ -282,11 +282,8 @@ rel/rel_9bb0.cpp:
 rel/twins/t_009d04.cpp:
 	.text       start:0x00009D04 end:0x00009D08
 
-rel/twins/t_009d08.cpp:
-	.text       start:0x00009D08 end:0x00009D1C
-
-auto/tu_009d1c.cpp:
-	.text       start:0x00009D1C end:0x00009E40
+rel/rel_9d08.cpp:
+	.text       start:0x00009D08 end:0x00009E40
 
 rel/twins/t_009e40.cpp:
 	.text       start:0x00009E40 end:0x00009E44
