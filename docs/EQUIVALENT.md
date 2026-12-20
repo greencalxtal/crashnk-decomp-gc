@@ -2404,3 +2404,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_8d54.cpp` | `fn_1_8E10` | 132 | n/a | as `fn_1_8D8C` with vtable+0x2C and the same flag; same branch-layout difference (33 of 34 insns aligned) |
 | `rel/rel_8d54.cpp` | `fn_1_8E94` | 256 | n/a | three-table node lookup: `fn_1_9140` flag, byte enable per table, count from `lbl_1_data_1B2C`, `strcmp` against +0 or +4 by flag, returns the node or NULL; same calls and order, but GC/2.7 saves r22-r31 (`_savegpr_22`) where retail saves r21-r31, so the registers and prologue differ |
 | `rel/rel_6abc.cpp` | `fn_1_6ABC` | 288 | 98.6 | boot step: pool lookup of key +0xBF4, pumps the boot manager (fn_1_86EC states 1/2, 3 on exit) until fn_1_13CBFC returns nonzero, then the 0xB4 vtable call with +0xBE8, fn_1_13E134(obj,1) and fn_1_13B6EC(pool,0,key); same calls and order, audit 72/73 insns (retail schedules the state-1 `li r3` before the branch and keeps self in r26; ours reloads self+4 per call, same register-normalised instructions) |
+
+### Owner smoke-callback unit (2026-12-17, card 444)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC1D0` | 356 | 99.4 | owner callback dispatch: same 89 instructions and the same vtable slot 0x88 call with the node flag set and cleared; GC/2.7 swaps r3/r4 in the callback argument setup and loads the vtable through r6 where retail uses r12 (audit clean) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC334` | 104 | 90.3 | retail materialises the `lbl_1_bss_54288` address once into r5/r6 and the function address into r4/r5 before reloading the handle; GC/2.7 routes both addresses through r3 and adds one `addi`, 27 instead of 26 instructions (W1-R1) |
+| `rel/rel_1dc1d0.cpp` | `fn_1_1DC39C` | 732 | 55.7 | the two smoke-emitter blocks (`carsmoke.png`, `carsmokeb.png`) have the same calls and immediates in the same order; retail references the file-name strings in `.data` (`lbl_1_data_28590`/`285A8`) and ours uses `.rodata` literals (audit flags it). Retail is 183 instructions with a 0x10 frame and lr save, GC/2.7 is 161 with `_savegpr`; the 22-instruction gap is not analysed |
