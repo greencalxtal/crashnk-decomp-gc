@@ -1538,7 +1538,7 @@ rel/rel_27264.cpp:
 rel/rel_272a8.cpp:
 	.text       start:0x000272A8 end:0x000272CC
 
-auto/tu_0272cc.cpp:
+rel/rel_272cc.cpp:
 	.text       start:0x000272CC end:0x0002756C
 
 rel/rel_2756c.cpp:
