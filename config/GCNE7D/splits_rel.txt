@@ -729,7 +729,7 @@ rel/twins/t_014184.cpp:
 	.ctors      start:0x00000038 end:0x0000003C
 	.bss        start:0x00004AE0 end:0x00004AF8
 
-auto/tu_0141b4.cpp:
+rel/rel_141b4.cpp:
 	.text       start:0x000141B4 end:0x00014290
 
 rel/twins/t_014290.cpp:
