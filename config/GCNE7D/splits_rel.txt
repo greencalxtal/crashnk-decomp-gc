@@ -2730,7 +2730,13 @@ rel/equiv_055648.cpp:
 	.text       start:0x00055648 end:0x000556F4
 
 auto/tu_0556f4.cpp:
-	.text       start:0x000556F4 end:0x0005739C
+	.text       start:0x000556F4 end:0x000564B4
+
+rel/rel_564b4.cpp:
+	.text       start:0x000564B4 end:0x00057348
+
+auto/tu_057348.cpp:
+	.text       start:0x00057348 end:0x0005739C
 
 rel/rel_5739c.cpp:
 	.text       start:0x0005739C end:0x000573D4
