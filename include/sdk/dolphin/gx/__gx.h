@@ -22,6 +22,13 @@
         GX_WRITE_U32(value); \
     } while (0)
 
+#define GX_WRITE_XF_REG(addr, value) \
+    do { \
+        GX_WRITE_U8(0x10); \
+        GX_WRITE_U32(0x1000 + (addr)); \
+        GX_WRITE_U32(value); \
+    } while (0)
+
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 #define SET_REG_FIELD(line, reg, size, shift, val) \
     do { \
@@ -141,6 +148,7 @@ void __GXPEInit(void);
 
 /* GXTexture */
 void __GXSetSUTexRegs(void);
+void __GXFlushTextureState(void);
 void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles);
 
 #endif
