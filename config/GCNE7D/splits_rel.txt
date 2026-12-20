@@ -612,7 +612,7 @@ rel/rel_10598.cpp:
 rel/rel_105c0.cpp:
 	.text       start:0x000105C0 end:0x000105E4
 
-auto/tu_0105e4.cpp:
+rel/rel_105e4.cpp:
 	.text       start:0x000105E4 end:0x000106EC
 
 rel/rel_106ec.cpp:

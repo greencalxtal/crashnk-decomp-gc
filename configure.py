@@ -404,6 +404,7 @@ config.rel_strip_partial = True
 # per link, twice per build).  tools/chunk_link.py partial-links cached chunks
 # first; the output is byte-identical (hash check), see its docstring.
 config.chunked_link = True
+# chunked two-level link (tools/chunk_link.py), see origin/main
 config.shift_jis = False
 
 # C/C++ objects go here as they are written. Until then every unit links from
@@ -3613,6 +3614,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_59b08.cpp"),
     Object(Matching, "rel/rel_6c3a8.cpp"),
     Equivalent("rel/rel_106ec.cpp"),
+    Equivalent("rel/rel_105e4.cpp"),
     Equivalent("rel/rel_1073c.cpp"),
     Equivalent("rel/rel_8020c.cpp"),
 ]
