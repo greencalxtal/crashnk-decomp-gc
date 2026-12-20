@@ -4432,7 +4432,7 @@ auto/tu_09acfc.cpp:
 rel/twins/t_09adec.cpp:
 	.text       start:0x0009ADEC end:0x0009ADF0
 
-auto/tu_09adf0.cpp:
+rel/equiv_09adf0.cpp:
 	.text       start:0x0009ADF0 end:0x0009BB1C
 
 rel/twins/t_09bb1c.cpp:
