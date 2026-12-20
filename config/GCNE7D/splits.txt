@@ -665,6 +665,9 @@ ig/igMeta_80028178.cpp:
 ig/igMeta_800281E8.cpp:
 	.text       start:0x800281E8 end:0x800281F0
 
+ig/igA_800281F0.cpp:
+	.text       start:0x800281F0 end:0x80028AD4
+
 ig/igMeta_80028AD4.cpp:
 	.text       start:0x80028AD4 end:0x80028B14
 

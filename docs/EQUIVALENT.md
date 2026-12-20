@@ -2246,3 +2246,11 @@ byte (100%) and are not listed.
 | `rel/rel_228b0c.cpp` | `fn_1_228B0C` | 488 | 90.0 | vvSmartParticleArray instantiate: new, base ctor, five zeroed handles, array init via fn_80007024, read of the class-size word, array/handle destruction; one instruction shorter (small-immediate argument setup differs; audit: aligned li) |
 | `rel/rel_228d1c.cpp` | `vvSmartParticleArray_getMetaObject` | 340 | 90.0 | meta registration through fn_80057240 with the same eight arguments and slot +0x378; retail copies the handle through an extra temporary (4 extra instructions: refcount inc/dec pair) |
 | `rel/rel_229220.cpp` | `vvTexturedParticleArray_getMetaObject` | 340 | 90.0 | same as the smart variant with slot +0x398, size 0x58 |
+| `ig/igA_800281F0.cpp` | `fn_800281F0` | 260 | 95.8 | realloc of the list storage; same calls and arguments, register allocation of the pool/size temporaries differs and the copy-length min is scheduled differently |
+| `ig/igA_800281F0.cpp` | `fn_8002836C` | 184 | 96.8 | array insert; same calls; the early-out branches compile to `ble; b exit` in retail vs a direct conditional branch |
+| `ig/igA_800281F0.cpp` | `fn_800284A4` | 132 | 96.7 | array remove; retail emits `blt; b exit` for the last range test, a direct branch here |
+| `ig/igA_800281F0.cpp` | `fn_80028654` | 132 | 92.6 | linear search from start index; retail loads the data pointer into r7 before copying arg 6, list/count registers differ |
+| `ig/igA_800281F0.cpp` | `fn_800286D8` | 180 | 92.2 | 4-byte insert; early-out branch shape and register numbering of the moved block differ |
+| `ig/igA_800281F0.cpp` | `fn_80028808` | 156 | 97.2 | 4-byte range remove; retail `blt; b exit` branch shape for the index test |
+| `ig/igA_800281F0.cpp` | `fn_800288A4` | 128 | 96.6 | 4-byte remove; retail `blt; b exit` branch shape for the index test |
+| `ig/igA_800281F0.cpp` | `fn_800289FC` | 216 | 92.6 | binary search returning the insertion index; same loop, final compare/return register allocation differs |
