@@ -345,7 +345,7 @@ rel/rel_a8f8.cpp:
 rel/twins/t_00a954.cpp:
 	.text       start:0x0000A954 end:0x0000A99C
 
-auto/tu_00a99c.cpp:
+rel/rel_a99c.cpp:
 	.text       start:0x0000A99C end:0x0000C018
 
 rel/boot_c018.cpp:
