@@ -2695,7 +2695,7 @@ rel/twins/t_05182c.cpp:
 	.ctors      start:0x00000128 end:0x0000012C
 	.bss        start:0x00012C68 end:0x00012C80
 
-auto/tu_05185c.cpp:
+rel/equiv_5185c.cpp:
 	.text       start:0x0005185C end:0x00051B10
 
 rel/twins/t_051b10.cpp:

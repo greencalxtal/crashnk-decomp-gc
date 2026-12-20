@@ -3540,6 +3540,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/equiv_53774.cpp"),
     Equivalent("rel/equiv_553c4.cpp"),
     Equivalent("rel/equiv_0542bc.cpp"),
+    Equivalent("rel/equiv_5185c.cpp"),
     Equivalent("rel/equiv_f49b0.cpp"),
     Equivalent("rel/equiv_81ec4.cpp"),
     Equivalent("rel/equiv_a9fc4.cpp"),
