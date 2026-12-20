@@ -2115,3 +2115,20 @@ byte (100%) and are not listed.
 |---|---|---|---|---|
 | `ig/igMeta_800F79B4.cpp` | `fn_800F7A50` | 188 | 77.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], mark +0x18 when unset, append the ref (resize-if-needed) and fn_800F7BCC; same calls and accesses, register allocation differs (audit clean) |
 | `ig/igMeta_800F79B4.cpp` | `fn_800F7BCC` | 224 | 99.0 | append the index to the +0x18 and +0x1C pending lists once each (+0x20/+0x28 flags), then set the +0x08 dirty byte; same calls and accesses, the first append's array/count registers are swapped (audit clean) |
+| `cri/cri_801e3f30.cpp` | `fn_801E3F60` | 184 | 87.1 | same handle/state stores and calls; mwcc colours the player pointer and the cached handle to swapped callee-saved registers and folds the final `!= 1` with a different boolean idiom |
+| `cri/cri_801e3f30.cpp` | `fn_801E40C0` | 224 | 80.3 | same global gate, hook calls and 8-entry server loop; the loop index and base pointer get swapped registers and the `!= 1` result uses a different boolean idiom |
+| `cri/cri_801e3f30.cpp` | `fn_801E41A0` | 144 | 94.1 | same handle check and release; the +0x58 handle address is materialised where retail uses the member displacement |
+| `cri/cri_801e3f30.cpp` | `fn_801E4290` | 244 | 86.6 | same two paths around fn_801DF2C4/fn_801DF2A4/handle release and fn_801E40C0; register allocation differs |
+| `cri/cri_801e3f30.cpp` | `fn_801E4384` | 192 | 87.2 | same token save, handle release and fn_801DF2A4 restore; register allocation differs |
+| `cri/cri_801e3f30.cpp` | `fn_801E4444` | 728 | 86.6 | same player state machine (cases 1/2, error strings, stream starts, sub-handle calls); schedule and register allocation differ |
+| `cri/cri_801e3f30.cpp` | `fn_801E471C` | 400 | 62.0 | same vtable-driven handle release and CRI refcount drop; mwcc collapses the repeated validity chains into direct branches where retail materialises each result |
+| `cri/cri_801e3f30.cpp` | `fn_801E48AC` | 296 | 53.7 | same guarded release and fn_801D18A8 call with the +0xC0 sub-block; validity chains collapsed as above |
+| `cri/cri_801e3f30.cpp` | `fn_801E49D4` | 140 | 69.3 | same guarded vtable slot 0x24 call on the handle; validity chain collapsed |
+| `cri/cri_801e3f30.cpp` | `fn_801E4A60` | 160 | 74.1 | same guarded vtable slot 0x1C call returning its result; validity chain collapsed |
+| `cri/cri_801e3f30.cpp` | `fn_801E4B00` | 140 | 70.4 | same guarded vtable slot 0x18 call; validity chain collapsed |
+| `cri/cri_801e3f30.cpp` | `fn_801E4B8C` | 144 | 63.1 | same guarded vtable slot 0x14 call with the +0xC argument; validity chain collapsed |
+| `cri/cri_801e3f30.cpp` | `fn_801E4C1C` | 1060 | 44.7 | YUV 4:2:0 to RGB; retail unrolls with paired-single loads and table lookups, the C is a plain scalar loop over the same planes, masks and `stwu` row stores |
+| `cri/cri_801e3f30.cpp` | `fn_801E5040` | 680 | 43.4 | same converter with the packed-output masks; scalar loop vs retail's unrolled paired-single form (one `lwzu` is a split load+update) |
+| `cri/cri_801e3f30.cpp` | `fn_801E52E8` | 268 | 68.3 | same five 256-entry plane tables from the coefficient block; constant load order and register allocation differ |
+| `cri/cri_801e3f30.cpp` | `fn_801E53F4` | 552 | 57.9 | same coefficient scaling into three float planes; retail processes the block with paired singles |
+| `cri/cri_801e3f30.cpp` | `fn_801E561C` | 628 | 52.6 | same clamped Y/U/V packing into four byte planes; retail unrolls with paired singles |
