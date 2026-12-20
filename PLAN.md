@@ -335,6 +335,7 @@ each merge here.
 | 2026-12-09 | 6.22 | 0.10 | n/a (W1 merges + 121 KB twins) | 5 |
 | 2026-12-17 | 16.85 | 16.11 | n/a (planner: sonnet 17 done/3 empty, haiku 7/3, opus 0/3 on cooldown, free tier mostly provider_limit; claude 7d 40 %) | 3 |
 | 2026-12-20 | 16.87 | 16.12 | 0 new (factory down 12-18..12-20; claude 7d 70 % = cap, sonnet/haiku cooled 6 h; 172 jobs ready, integration pending; plan-context None bug re-queued as tool task) | 1 |
+| 2026-12-21 | 18.15 | 16.95 | ~16 (about +66 KB since 12-17; 12-20 evening integrated j558..j563, 12-21 j565 sdk/mix tail matched; j564 conflicts with main; claude 5h 93 %, 7d 82 %) | 1 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
 more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
