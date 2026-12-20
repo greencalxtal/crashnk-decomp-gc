@@ -2560,3 +2560,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_7d86c.cpp` | `fn_1_7D86C` | 124 | 92.7 | mode switch: mode 0 calls fn_1_7DC84 and returns 1, mode 1 and others return 0; stores +0x3C and (+0x38)<<5 through the out pointers; same blocks and calls, GC/2.7 puts the return value in r0 and orders the two field loads differently (audit clean) |
 | `rel/rel_7d86c.cpp` | `fn_1_7D8E8` | 68 | 85.5 | same mode switch and field stores without the fn_1_7DC84 call; retail keeps the return value in r7 and loads +0x3C before +0x38, MWCC allocates r0 and schedules the shift earlier (audit clean) |
 | `rel/rel_7d86c.cpp` | `fn_1_7D92C` | 216 | 98.1 | one-shot teardown: +0x40 flag guard, global +0x54 switch (4: both flags = self+0x3C != 0, 6: first only, others none), fn_1_7E75C/fn_1_7E988 calls, fn_1_4ABF0 release of +0x3C and flag set; MWCC adds one clrlwi on the first flag before copying it to the second (audit clean) |
+
+### REL 0x2A52FC block: index fill, transform apply, vector grow (2026-12-18, card 514)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `rel/rel_2a52fc.cpp` | `fn_1_2A52FC` | 640 | 81.0 | flag-selected index fill (table at +0x24 or arg+8, count at +0x20/+4) then vtable+0x1C call and fn_1_2A52F8; the fill is unrolled by eight with the table pointer reloaded per store, as retail does, and the tail loop finishes; remaining difference is MWCC register and schedule choice in the prologue and the fill body (audit: 0 clean) |
+| `rel/rel_2a52fc.cpp` | `fn_1_2A557C` | 644 | 44.4 | applies the two transform blocks: pos += s*v at +0x60 and the cross-product/transposed-matrix update of +0x70..0x78 for the parent and child entries, gated on flags &0xA0; retail keeps a larger stack frame with lfd/lfs spill slots that MWCC does not reproduce, so the frame and FPR assignment differ (audit: stack frame layout only) |
+| `rel/rel_2a52fc.cpp` | `fn_1_2A5800` | 620 | 84.3 | vector<0x80-byte element> reserve: length_error guard through fn_800081C4, allocation through fn_1_236CD0, element copy inlined per field (vt 3CF0/3D14, floats f10[16], b50, f54[5], w68/w6C/w70), swap and fn_1_38238 release; retail keeps saved registers r27..r31 and an `addi` 0x14 base that MWCC folds away, and loads the string pointer with lwz 0x10/0x18 off a non-stack base that ours does not (audit: 155/156 insns) |
