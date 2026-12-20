@@ -2432,3 +2432,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_9bb0.cpp` | `fn_1_9BB0` | 100 | 28.0 | fn_1_9E54 gate, word +4 zero test, +0xC >= 3, flag (+0xC == 7) into fn_1_AE91C on the fn_1_9E44 list; same calls and arguments, but MWCC keeps self in r30 and the state in r31 (extra r30 save and restore, 8 B) where retail keeps self in r31; fuzzy is the positional instruction match, not objdiff |
 | `rel/rel_9bb0.cpp` | `fn_1_9C7C` | 116 | 37.9 | fn_1_A85C(+0x14, self, +0x10) then the fn_1_9BB0 tail; same instructions and calls, same r30 extra save as fn_1_9BB0 (8 B); fuzzy is the positional instruction match, not objdiff |
 | `rel/rel_141b4.cpp` | `fn_1_141B4` | 68 | 94.0 | constructor: sets vtable (lbl_1_data_2250), +4=0, +8=-1, +0x34=0, +0x38=0 and zeroes the ten child pointers at +0xC; same instructions, MWCC keeps the vtable address in r0 (retail r4) after lis/addi; fn_1_141F8 (deleting destructor) matches in the same unit |
+
+### Refcounted bitmap slot and object reset (card 475)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `auto/tu_011aa4.cpp` | `fn_1_11AA4` | 548 | 69.8 | first clear bit of the record bitmap (+0x24 record), then the list entry at +0x20 (new item via fn_8005A8B4/fn_1_17DB04 past the last bit, else reuse with addref), vtable+0x70 call and bit set under the limit test; same calls and refcount releases in order, but mwcc keeps the bit loop as a CTR loop (retail re-reads the count each pass) and folds the local ref into a register instead of the 0x8(r1) slot (audit: auto/ REL units are not resolved by audit_equiv, which only reads DOL asm for them) |
+| `auto/tu_011aa4.cpp` | `fn_1_11CC8` | 568 | 93.5 | object reset: scalar zeroing, release-and-clear of +0x1C/+0xCC/+0xD0, the +0x10C vector fill through fn_800A6EFC/fn_800A211C, fn_800A66FC and the float defaults, then addref of +0x110 and swap into +0xC; same shape, differences are the float literal base (retail reloads each literal with lis/lfs, mwcc hoists one base) and release scheduling |
