@@ -16326,7 +16326,7 @@ rel/rel_213fe0.cpp:
 rel/twins/t_214004.cpp:
 	.text       start:0x00214004 end:0x00214034
 
-auto/tu_214034.cpp:
+rel/rel_214034.cpp:
 	.text       start:0x00214034 end:0x00214160
 
 rel/rel_214160.cpp:
