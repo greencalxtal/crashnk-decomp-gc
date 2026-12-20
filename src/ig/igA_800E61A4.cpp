@@ -152,9 +152,9 @@ extern void fn_80191738(s32 a, void* mtx, s32 b);
 extern void fn_80191898(s32 a, s32 b, s32 c);
 extern void fn_80191A14(s32 a, s32 b);
 extern void fn_80191B28(s32 a);
-extern void fn_8018EAB8(s32 a);
-extern void fn_80190F18(void* obj, s32 id);
-extern void fn_80190FB4(void* obj, s32 slot);
+extern void GXSetNumTexGens(s32 a);
+extern void GXLoadTexObj(void* obj, s32 id);
+extern void GXLoadTlut(void* obj, s32 slot);
 extern void fn_801920C4(s32 stage, s32 a, s32 b);
 extern void fn_80192118(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void fn_80192288(s32 stage, s32 coord, s32 map, s32 chan);
@@ -282,7 +282,7 @@ extern "C" void fn_800E6308(Material* self) {
                     GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width, (igU16)tex->height,
                                    tex->format, lbl_80212D24[tex->wrapS], lbl_80212D24[tex->wrapT],
                                    tex->mipmap != 0, cursor);
-                    fn_80190FB4(tex->obj6C, cursor);
+                    GXLoadTlut(tex->obj6C, cursor);
                     break;
                 }
                 cursor++;
@@ -311,7 +311,7 @@ extern "C" void fn_800E6308(Material* self) {
                         GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width,
                                        (igU16)tex->height, tex->format, lbl_80212D24[tex->wrapS],
                                        lbl_80212D24[tex->wrapT], tex->mipmap != 0, cursor2);
-                        fn_80190FB4(tex->obj6C, cursor2);
+                        GXLoadTlut(tex->obj6C, cursor2);
                         break;
                     }
                     cursor2++;
@@ -328,7 +328,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 
     s32 k;
@@ -343,7 +343,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j + 16)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 }
 
@@ -619,10 +619,10 @@ extern "C" void fn_800E6714(Material* self) {
             GXSetTevDirect(stage);
             self->count++;
         }
-        fn_8018EAB8(lbl_8023B6F0.counter);
+        GXSetNumTexGens(lbl_8023B6F0.counter);
         fn_80192460(self->count != 0 ? self->count : 1);
     } else {
-        fn_8018EAB8(1);
+        GXSetNumTexGens(1);
         GXSetTexCoordGen2(0, 1, 0, 60, 0, 125);
         fn_80192288(0, 255, 255, 4);
         GXSetTevOp(0, 4);

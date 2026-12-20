@@ -1,8 +1,5 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "enabledPlugins": {
-    "impeccable@impeccable": false
-  },
   "skillOverrides": {
     "impeccable": "off",
     "humanizer": "name-only",
@@ -14,7 +11,6 @@
     "vita-coredump": "name-only",
     "vita-err": "name-only"
   },
-  "autoCompactWindow": 200000,
   "hooks": {
     "PreToolUse": [
       {
@@ -26,7 +22,44 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard search",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard read",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "graphify hook-guard compact",
+            "timeout": 10
+          }
+        ]
       }
     ]
-  }
+  },
+  "enabledPlugins": {
+    "impeccable@impeccable": false,
+    "ponytail@ponytail": true
+  },
+  "autoCompactWindow": 200000
 }

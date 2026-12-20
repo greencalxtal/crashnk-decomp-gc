@@ -66,30 +66,14 @@ create table if not exists progress (
 """
 
 
-ORCA = os.environ.get("ORCA_CLI_COMMAND") or str(Path.home() / ".config/orca/linux-orca-cli-shim/orca")
-
 
 def db():
     STATE.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(STATE / "factory.db", timeout=30)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
-    cols = {r[1] for r in con.execute("pragma table_info(jobs)")}
-    for c in ("dispatch", "task", "nudges"):
-        if c not in cols:
-            con.execute(f"alter table jobs add column {c} {'integer default 0' if c == 'nudges' else 'text'}")
     con.commit()
     return con
-
-
-def orca(*args, timeout=120):
-    """Run the Orca CLI (never bare `orca`: outside Orca it is the screen reader)."""
-    import json as _json
-    code, out = sh([ORCA, *args, "--json"], cwd=MAIN_CHECKOUT, timeout=timeout)
-    try:
-        return code, _json.loads(out[out.index("{"):])
-    except ValueError:
-        return code or 1, {"raw": out}
 
 
 def kv_get(con, key, default=None):
@@ -104,11 +88,22 @@ def kv_set(con, key, value):
 
 def sh(cmd, cwd=None, check=False, timeout=None, env=None, capture=True):
     """Run a shell command; return (code, combined output)."""
-    p = subprocess.run(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env,
-                       stdout=subprocess.PIPE if capture else None,
-                       stderr=subprocess.STDOUT if capture else None,
-                       text=True, timeout=timeout)
-    out = p.stdout or ""
+    # own process group, killed whole on timeout: subprocess.run would kill
+    # only ninja and leave a hung mwld spinning (2026-12-18, 26 min orphan)
+    p = subprocess.Popen(cmd, shell=isinstance(cmd, str), cwd=cwd, env=env,
+                         stdout=subprocess.PIPE if capture else None,
+                         stderr=subprocess.STDOUT if capture else None,
+                         text=True, start_new_session=True)
+    try:
+        out, _ = p.communicate(timeout=timeout)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(p.pid, 9)
+        except OSError:
+            pass
+        p.communicate()
+        raise
+    out = out or ""
     if check and p.returncode:
         raise RuntimeError(f"command failed ({p.returncode}): {cmd}\n{out[-2000:]}")
     return p.returncode, out

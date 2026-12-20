@@ -67,7 +67,7 @@ struct Self {
     igU8 area15C[4];  // 0x15C
 };
 
-// The 12-byte controller block initialised by fn_80174784.
+// The 12-byte controller block initialised by PADRead.
 struct PadFull {
     igU16 buttons;  // +0
     igS8 s2;        // +2
@@ -113,8 +113,8 @@ void fn_80082C90(igU32 handle);
 void fn_800831E4(igU32 handle);
 void fn_80082AC8(igS32 chan, igU32* handle);
 void fn_80082DE4(PadShort* pads);
-void fn_80174784(PadFull* pads);
-void fn_8017446C(igU32 mask);
+void PADRead(PadFull* pads);
+void PADReset(igU32 mask);
 
 void fn_1_22F00(Self* self);
 void fn_1_2341C(void* unused, PortSub* port);
@@ -138,7 +138,7 @@ extern "C" void fn_1_22F00(Self* self) {
     PadShort pad[4];
     igU32 pressed = 0;
 
-    fn_80174784(full);
+    PADRead(full);
     fn_80082DE4(pad);
 
     for (igS32 i = 0; i < 4; i++) {
@@ -225,7 +225,7 @@ extern "C" void fn_1_22F00(Self* self) {
     if (self->b15A)
         fn_1_24034(&self->area15C);
     if (pressed)
-        fn_8017446C(pressed);
+        PADReset(pressed);
 }
 
 extern "C" void fn_1_2341C(void* unused, PortSub* port) {
