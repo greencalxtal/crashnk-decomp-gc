@@ -7,7 +7,7 @@ can do it, validates, merges and pushes. LLMs only write C.
 ```
 queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> push
                                      ^                          |
-                                     +-- fix / conflict jobs ---+   alerts -> Orca chat
+                                     +-- fix / conflict jobs ---+
 ```
 
 ## Pieces
@@ -21,7 +21,7 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 | `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
 | `notify.py` | Alerts to the Orca chat "CNK factory alerts" (OpenCode, free model) and `alerts.log`. |
-| `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md and large screenshots. |
+| `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md, large screenshots, the retired daemon, and pushes of build inputs to main outside the train. Test: `python3 tools/factory/hooks/test_guard.py`. |
 | `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget, integration cadence. |
 
 ## Model ladder (`factory.json` `tiers`)
@@ -60,16 +60,18 @@ the file's normal values apply again with no action. Current boost (until 2026-1
 reset): 6 Claude + 6 free slots, weekly cap 90 % without pacing, 5 h cap 95 %, usage probe every 15 min,
 integration every 20 min with up to 10 jobs per batch. Remove the key to end it early.
 
-## Orca
+## Claude Desktop (since 2026-12-20)
 
-| What | Where in the Orca GUI |
-|---|---|
-| The loop | terminal "CNK factory" (main checkout); `fac start` opens it, `fac restart` reloads the code in the same terminal (the Run stays bound to it) |
-| Jobs | the Run's Tasks and workers (`j<id> decomp: ...`), in the `fac-*` worktrees |
-| Integration | terminal "CNK integrate" (works in `fac-integrate`) |
-| Alerts | chat "CNK factory alerts" |
-| `[cnk] factory watchdog` | automation, every 20 min; precheck `fac watchdog` restarts the loop without an LLM and only lets Haiku run when that fails |
-| `[cnk] daily planner` | automation, 08:30; precheck `fac budget-ok` (Claude budget, no integration running); Sonnet follows `brief/planner.md` |
+Orca and the `fac start` daemon are retired (`hooks/guard.py` refuses `fac start|restart|watchdog|run`).
+A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the same queue with subagents:
+
+```sh
+tools/factory/fac claim 3        # budget check, follow-ups first, then the next batches: slot worktree, branch, card
+# one subagent per claimed job (model from the claim output), told to work in its worktree and follow brief/worker.md
+tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
+tools/factory/fac integrate      # the gate and the only way into main
+tools/factory/fac submit BRANCH  # queue a hand-made branch for the train
+```
 
 ## Use
 
@@ -77,15 +79,11 @@ integration every 20 min with up to 10 jobs per batch. Remove the key to end it 
 tools/factory/fac status          # running jobs, counts, Claude usage, last integration
 tools/factory/fac queue 20        # next batches
 tools/factory/fac run --dry-run   # what would start now
-tools/factory/fac start|restart|alive
 tools/factory/fac log [JOB] -f    # loop log or one worker's log (python3 tools/factory/view.py JOB: readable Claude stream)
 tools/factory/fac usage           # fresh Claude plan reading
 tools/factory/fac task add --model sonnet|opus --title T --file card.md   # tool task for a Claude slot
 tools/factory/fac park [--clear KEY|all]
 ```
-
-Outside Orca, `cnk-factory.service` (systemd user unit) runs the same loop
-headless; do not run both.
 
 State (db, logs, cards) lives in `~/.local/state/cnk-factory/`, outside the
 repo. The census input is `config/GCNE7D/census.tsv` (names, class, samples;
