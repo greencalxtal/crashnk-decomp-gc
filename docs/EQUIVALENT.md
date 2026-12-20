@@ -2223,3 +2223,9 @@ byte (100%) and are not listed.
 | `rel/equiv_8afa0.cpp` | `fn_1_8B920` | 168 | 96.0 | matrix store; call-argument address setup order differs |
 | `rel/equiv_8afa0.cpp` | `fn_1_8B9C8` | 312 | 93.0 | basis vectors: same fn_1_2F1D44 calls; stack temporaries laid out differently, no stwux realignment |
 | `rel/equiv_8afa0.cpp` | `fn_1_8BB00` | 376 | 92.0 | push along forward axis: same calls; stwux realignment and temporary order differ |
+
+### MIX pan and init sdk/mix/mix.c (2026-12-16, card 377)
+
+| Unit | Function | Bytes | Fuzzy % | Reason |
+|---|---|---|---|---|
+| `sdk/mix/mix.c` | `__MIXSetPan` | 188 | 51.7 | pan/span to per-channel l/r/f/b (and l1/r1 under DPL2) from the MIX pan tables; same reads, branches and stores, behaviour identical, but addressing differs: retail keeps one table base in a register and folds the displacement into lha/lwz, ours hoists a base per branch and emits addi+lwzx on the int pan table, so register allocation and the instruction count (176 vs 188 B) differ |
