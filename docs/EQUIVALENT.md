@@ -2747,3 +2747,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_59b60.cpp` | `fn_1_59BB8` | 92 | 64.4 | mode (0..26) to class 1/2/3 by range compares; same results for every input, retail branch layout (shared return blocks) differs |
 | `rel/rel_59d80.cpp` | `fn_1_59DE8` | 300 | 63.9 | listener matrix setup (+0xC90 override, +0xC84 flag, scaled offset vector from fn_1_59F14 added to +0x58); same calls and offsets; retail also keeps stack copies of the vector (dead stores) and interleaves fmuls/fadds differently |
 | `rel/rel_59f38.cpp` | `fn_1_59F38` | 120 | 72.7 | spawn record copy into +0x88/+0x8B0..+0x8CF; same loads and stores, load/store scheduling differs |
+| `rel/rel_64170.cpp` | `fn_1_64170` | 1160 | 87.6 | AI driver per-frame update (node window advance, plane/direction rebuild, stuck timer, helper calls); same calls, offsets and constants; retail keeps the by-value vector temporaries on the stack and schedules the float chain differently |
+| `rel/rel_64170.cpp` | `fn_1_645F8` | 208 | 90.7 | AI driver reset (flags, timers, fn_1_80264 scale); same stores and calls; register assignment and store order differ |
+| `rel/rel_64730.cpp` | `fn_1_647E0` | 436 | 67.0 | re-seed of node window and plane; same calls and offsets; retail keeps by-value Vec temporaries as dead stack stores |
+| `rel/rel_64730.cpp` | `fn_1_64994` | 436 | 59.2 | look-ahead vector (normalised velocity or body direction times +0x1E0); same math; retail keeps stack copies of the vectors |
+| `rel/rel_64730.cpp` | `fn_1_64B48` | 272 | 35.9 | within-reach test of two squared distances; same compares; retail keeps stack copies of the vectors and a callee-saved float |
+| `rel/rel_64730.cpp` | `fn_1_64D34` | 308 | 80.8 | steering axis clamp per kart state; same results; float register assignment differs |
+| `rel/rel_64730.cpp` | `fn_1_64E68` | 140 | 69.3 | throttle/brake axes; same results; float register assignment and load order differ |
+| `rel/rel_64730.cpp` | `fn_1_64F4C` | 1116 | 55.8 | steering angle between plane-projected vectors (acos of normalised dot, sign from cross product); same calls and math; retail keeps by-value vector temporaries and schedules differently |
