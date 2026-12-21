@@ -97,10 +97,10 @@ void fn_800B90B4(Self*, s32, u32, s32);
 u32* fn_800B9204(Self*);
 void fn_8018DAE0(s32, s32);
 void fn_8018DFA8();
-void fn_8018E7D8();
-void fn_8019040C(s32, void*);
-void fn_80190500(s32, void*);
-void fn_80190638(s32, s32, s32, s32, s32, s32, s32);
+void GXInvalidateVtxCache();
+void GXSetChanAmbColor(s32, void*);
+void GXSetChanMatColor(s32, void*);
+void GXSetChanCtrl(s32, s32, s32, s32, s32, s32, s32);
 void GXSetArray(s32, void*, s32);
 void DCFlushRange(void*, s32);
 }
@@ -271,7 +271,7 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
                 }
             }
             DCFlushRange(buf, stride * (s32)ref->vertCount * 0xC);
-            fn_8018E7D8();
+            GXInvalidateVtxCache();
         } else {
             fn_8018DAE0(9, 1);
             mask |= 0x10;
@@ -321,22 +321,22 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
         colourBytes[3] = (u8)(self->colour >> 24);
         if (self->f4EC != 0) {
             if (self->f4F4 == 1 || self->f4F4 == 5) {
-                fn_8019040C(0, colourBytes);
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanAmbColor(0, colourBytes);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             } else if (self->f4F4 == 2 || self->f4F4 == 3) {
-                fn_80190500(0, colourBytes);
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanMatColor(0, colourBytes);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             } else if (self->f4F4 == 0 || self->f4F4 == 4) {
-                fn_80190638(0, 1, 0, 0, self->f440, 2, 1);
+                GXSetChanCtrl(0, 1, 0, 0, self->f440, 2, 1);
                 self->f518 |= 0x100;
             }
         } else {
-            fn_80190500(4, colourBytes);
-            fn_80190500(5, colourBytes);
-            fn_80190638(4, 0, 1, 0, 0, 0, 2);
-            fn_80190638(5, 0, 1, 0, 0, 0, 2);
+            GXSetChanMatColor(4, colourBytes);
+            GXSetChanMatColor(5, colourBytes);
+            GXSetChanCtrl(4, 0, 1, 0, 0, 0, 2);
+            GXSetChanCtrl(5, 0, 1, 0, 0, 0, 2);
             self->f518 |= 0x100;
         }
     }

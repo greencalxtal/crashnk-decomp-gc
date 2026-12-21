@@ -81,7 +81,7 @@ void DCStoreRangeNoSync(void *addr, unsigned long nBytes)
  *
  * The statics are retail's lbl_802978A0 (table), lbl_802978A4 (count),
  * lbl_802978A8 (first free block), lbl_802978AC (arena end) and
- * lbl_80297450 (current heap, through fn_8017BC2C). */
+ * __OSCurrHeap (current heap, through OSSetCurrentHeap). */
 typedef struct OSHeapCell {
     struct OSHeapCell *prev;
     struct OSHeapCell *next;
@@ -148,8 +148,8 @@ int OSCheckHeap(int heap)
     return 0;
 }
 
-/* Retail accessor of lbl_80297450: returns the previous current heap. */
-void *fn_8017BC2C(void *heap)
+/* Retail accessor of __OSCurrHeap: returns the previous current heap. */
+void *OSSetCurrentHeap(void *heap)
 {
     void *old = s_current_heap;
     s_current_heap = heap;
