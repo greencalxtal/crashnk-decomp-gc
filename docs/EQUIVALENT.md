@@ -2735,3 +2735,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_140c00.cpp` | `fn_1_141174` | 352 | 79.1 | name lookup (lowercase via __lower_map, crc32, scan of the 0xC-byte name table); retail keeps vv base in r31 and re-addresses the name buffer, ours hoists it into r30; result flag via branch vs ours via subfe |
 | `rel/rel_140c00.cpp` | `fn_1_1412D4` | 384 | 94.5 | cache block count setter (frees old blocks, allocates n 0x10000-byte blocks); same calls; register assignment differs |
 | `rel/rel_140c00.cpp` | `fn_1_141454` | 200 | 67.3 | aux buffer setter (0x40-aligned allocation); same calls and stores; retail keeps &vv.aux in r30 and &vv.mem as a separate pointer for the free call, ours folds them into displacements |
+| `rel/rel_5950c.cpp` | `fn_1_59550` | 1216 | 88.6 | race object destructor (list unlink of self from lbl_1_bss_14254, free of the list when empty, manager releases through fn_1_69010, 22 sub-object destructors); same calls, offsets and branch structure; the inlined list erase differs in load scheduling (tail loaded earlier in retail) |
+| `rel/rel_59b60.cpp` | `fn_1_59B60` | 44 | 94.5 | mode class == 2 wrapper around fn_1_59BB8; same calls; minor scheduling difference |
+| `rel/rel_59b60.cpp` | `fn_1_59B8C` | 44 | 94.5 | mode class == 3 wrapper around fn_1_59BB8; same calls; minor scheduling difference |
+| `rel/rel_59b60.cpp` | `fn_1_59BB8` | 92 | 64.4 | mode (0..26) to class 1/2/3 by range compares; same results for every input, retail branch layout (shared return blocks) differs |
+| `rel/rel_59d80.cpp` | `fn_1_59DE8` | 300 | 63.9 | listener matrix setup (+0xC90 override, +0xC84 flag, scaled offset vector from fn_1_59F14 added to +0x58); same calls and offsets; retail also keeps stack copies of the vector (dead stores) and interleaves fmuls/fadds differently |
+| `rel/rel_59f38.cpp` | `fn_1_59F38` | 120 | 72.7 | spawn record copy into +0x88/+0x8B0..+0x8CF; same loads and stores, load/store scheduling differs |

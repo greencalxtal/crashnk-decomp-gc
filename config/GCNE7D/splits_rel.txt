@@ -2785,13 +2785,13 @@ auto/tu_058268.cpp:
 rel/twins/t_059508.cpp:
 	.text       start:0x00059508 end:0x0005950C
 
-auto/tu_05950c.cpp:
+rel/rel_5950c.cpp:
 	.text       start:0x0005950C end:0x00059B08
 
 rel/rel_59b08.cpp:
 	.text       start:0x00059B08 end:0x00059B60
 
-auto/tu_059b60.cpp:
+rel/rel_59b60.cpp:
 	.text       start:0x00059B60 end:0x00059CFC
 
 rel/rel_59cfc.cpp:
@@ -2800,13 +2800,13 @@ rel/rel_59cfc.cpp:
 rel/rel_59d58.cpp:
 	.text       start:0x00059D58 end:0x00059D80
 
-auto/tu_059d80.cpp:
+rel/rel_59d80.cpp:
 	.text       start:0x00059D80 end:0x00059F14
 
 rel/rel_59f14.cpp:
 	.text       start:0x00059F14 end:0x00059F38
 
-auto/tu_059f38.cpp:
+rel/rel_59f38.cpp:
 	.text       start:0x00059F38 end:0x00059FB0
 
 rel/rel_59fb0.cpp:
