@@ -2741,3 +2741,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_973e4.cpp` | `fn_1_978CC` | 288 | 95.8 | sets +0x3A0 id, fn_1_99DF4/99E58 registration, +0xA8/+0xAC handle lookups; branch layout differs slightly |
 | `rel/rel_973e4.cpp` | `fn_1_979EC` | 548 | 39.2 | field initialiser (same stores and values, same order); mwcc store/load scheduling and register use differ |
 | `rel/rel_973e4.cpp` | `fn_1_97C10` | 184 | 91.1 | removes entries equal to self from the child lists (fn_1_97CE0); block order differs |
+| `rel/rel_5950c.cpp` | `fn_1_59550` | 1216 | 88.6 | race object destructor (list unlink of self from lbl_1_bss_14254, free of the list when empty, manager releases through fn_1_69010, 22 sub-object destructors); same calls, offsets and branch structure; the inlined list erase differs in load scheduling (tail loaded earlier in retail) |
+| `rel/rel_59b60.cpp` | `fn_1_59B60` | 44 | 94.5 | mode class == 2 wrapper around fn_1_59BB8; same calls; minor scheduling difference |
+| `rel/rel_59b60.cpp` | `fn_1_59B8C` | 44 | 94.5 | mode class == 3 wrapper around fn_1_59BB8; same calls; minor scheduling difference |
+| `rel/rel_59b60.cpp` | `fn_1_59BB8` | 92 | 64.4 | mode (0..26) to class 1/2/3 by range compares; same results for every input, retail branch layout (shared return blocks) differs |
+| `rel/rel_59d80.cpp` | `fn_1_59DE8` | 300 | 63.9 | listener matrix setup (+0xC90 override, +0xC84 flag, scaled offset vector from fn_1_59F14 added to +0x58); same calls and offsets; retail also keeps stack copies of the vector (dead stores) and interleaves fmuls/fadds differently |
+| `rel/rel_59f38.cpp` | `fn_1_59F38` | 120 | 72.7 | spawn record copy into +0x88/+0x8B0..+0x8CF; same loads and stores, load/store scheduling differs |
