@@ -60,6 +60,9 @@ def claude_allowed(con):
     r = reading(con)
     if not r or "seven_day" not in r:
         return False, "no usage reading"
+    if now() - r["t"] > 3 * 60 * b["probe_every_minutes"]:
+        # the probe failed (e.g. CLI login expired): do not spend on a stale figure
+        return False, f"usage reading {(now() - r['t']) // 3600} h old (probe failing)"
     if r.get("five_hour", 0) >= b["claude_five_hour_cap_pct"]:
         return False, f"5h window at {r['five_hour']}%"
     remaining = max(0, r.get("seven_day_reset", now() + WEEK) - now())
