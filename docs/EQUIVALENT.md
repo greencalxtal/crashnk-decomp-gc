@@ -2724,3 +2724,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_9ede4.cpp` | `fn_1_9EDE4` | 308 | 98.6 | handle rebind; retail keeps an empty then-branch (`b` over the `li r30,0`) after the fn_8005A5AC test, mwcc drops it in ours (one instruction shorter, later offsets shift) |
 | `rel/rel_38fc.cpp` | `fn_1_3C0C` | 136 | 98.2 | lerp(a, b, rand/2^31); same ops, only the float register numbering differs (retail holds b-a in f3, ours in f0) |
 | `rel/rel_38fc.cpp` | `fn_1_3D04` | 124 | 76.3 | a*(2*rand/2^31)-a; same ops and constants, retail forms rodata addresses with lis+@l loads, ours keeps addi base registers and a different load schedule |
+| `sdk/gx/GXDstAlpha.c` | `GXSetDstAlpha` | 60 | 59.7 | cmode1 low byte = alpha and bit 8 = enable, same stores and gx->bpSentNot; retail masks both arguments with clrlwi before the rlwimi inserts, mwcc drops those masks (15 vs 14 insns, the same `0x61` FIFO write) |
