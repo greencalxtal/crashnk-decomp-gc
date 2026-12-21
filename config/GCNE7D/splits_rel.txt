@@ -4398,7 +4398,7 @@ rel/rel_94c10.cpp:
 rel/rel_94c48.cpp:
 	.text       start:0x00094C48 end:0x000973E4
 
-auto/tu_0973e4.cpp:
+rel/rel_973e4.cpp:
 	.text       start:0x000973E4 end:0x00097CC8
 
 rel/twins/t_097cc8.cpp:
