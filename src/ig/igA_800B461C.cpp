@@ -96,7 +96,7 @@ void fn_800B44E0(void*, s32, u32);
 void fn_800B90B4(Self*, s32, u32, s32);
 u32* fn_800B9204(Self*);
 void fn_8018DAE0(s32, s32);
-void fn_8018DFA8();
+void GXClearVtxDesc();
 void GXInvalidateVtxCache();
 void GXSetChanAmbColor(s32, void*);
 void GXSetChanMatColor(s32, void*);
@@ -202,7 +202,7 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
     else
         callMode = ref->vertCount < 0xFF ? 2 : 3;
 
-    fn_8018DFA8();
+    GXClearVtxDesc();
 
     u32 mask = 0;
     if (self->f558 != 0) {

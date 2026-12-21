@@ -155,8 +155,8 @@ typedef struct __GXData_struct {
     u32 perfSel;             /* 0x4EC */
     u8 inDispList;           /* 0x4F0 */
     u8 dlSaveContext;        /* 0x4F1 */
-    u8 abtWaitPECopy;        /* 0x4F2 */
-    u8 dirtyVAT;             /* 0x4F3 */
+    u8 dirtyVAT;             /* 0x4F2 (2003 drop: no abtWaitPECopy) */
+    u8 padding4F3;
     u32 dirtyState;          /* 0x4F4 */
 } GXData;
 

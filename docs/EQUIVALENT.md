@@ -2261,6 +2261,7 @@ near zero even for identical instruction sequences.
 | `sdk/gx/GXPerf.c` | `GXClearGPMetric` | 16 | 100 | same unit: .text byte-identical, jump-table data placement keeps it equivalent |
 | `sdk/gx/GXPerf.c` | `GXReadPixMetric` | 312 | 100 | same unit: .text byte-identical (volatile PE register reads), no separate match entry |
 | `sdk/gx/GXPerf.c` | `GXClearPixMetric` | 48 | 100 | same unit: .text byte-identical |
+| `sdk/gx/GXAttrVLim.c` | `__GXCalculateVLim` | 292 | 92.9 | vertex-size sum over vcdLo/vcdHi with the three .sdata size tables; same loads and tables, retail loads vatA[0] bit 9 (normal count, x3 multiplier) later and compares signed (cmpwi), mwcc here schedules the extract earlier and compares unsigned (audit clean) |
 | `rel/equiv_08df38.cpp` | `fn_1_8DF38` | 64 | 92.2 | flag set/clear of the drift-slide entry (0x494/0x495, 0x498 timer); same stores, only the instruction scheduling of the flag select differs (audit clean) |
 | `rel/equiv_08df38.cpp` | `fn_1_8E03C` | 748 | 57.7 | state-entry setup: up-vector projection with frsqrte-free sqrtf normalise, acos of the clamped dot, sign flip by the +0x30 axis, then fn_1_9297C/91224/90DCC; mwcc orders the vector temporaries and fused multiply-adds differently and drops the dead w copies |
 | `rel/equiv_08df38.cpp` | `fn_1_8E328` | 220 | 89.5 | state entry: fn_1_2319B8 + 37C78/8B78C with the lbl_1_bss_68C50 vec4 copies; stack frame/prologue differ (audit clean) |
