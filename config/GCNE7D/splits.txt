@@ -12533,6 +12533,9 @@ sdk/gx/GXPixel.c:
 	.data       start:0x8022CC78 end:0x8022CC98
 	.sdata2     start:0x80298288 end:0x802982C0
 
+sdk/gx/GXDstAlpha.c:
+	.text       start:0x801929D8 end:0x80192A14
+
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
