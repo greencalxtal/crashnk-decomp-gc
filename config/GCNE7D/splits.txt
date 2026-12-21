@@ -12481,6 +12481,14 @@ sdk/gx/GXAttr_a.c:
 	.text       start:0x8018D988 end:0x8018DE30
 	.data       start:0x8022C330 end:0x8022C398
 
+sdk/gx/GXAttrVLim.c:
+	.text       start:0x8018DE84 end:0x8018DFA8
+	.sdata      start:0x802974A8 end:0x802974B8
+
+sdk/gx/GXAttrFmt.c:
+	.text       start:0x8018DFA8 end:0x8018E6B0
+	.data       start:0x8022C398 end:0x8022C420
+
 sdk/gx/GXAttr.c:
 	.text       start:0x8018E74C end:0x8018EAF8
 	.data       start:0x8022C420 end:0x8022C490
@@ -12527,6 +12535,15 @@ sdk/gx/GXPixel.c:
 
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
+
+sdk/gx/GXDisplayList.c:
+	.text       start:0x80192ACC end:0x80192CD8
+
+sdk/gx/GXTransform.c:
+	.text       start:0x80192CD8 end:0x8019327C
+
+sdk/gx/GXPerf.c:
+	.text       start:0x8019327C end:0x80193C3C
 
 main/twins/t_80194fd4.cpp:
 	.text       start:0x80194FD4 end:0x80194FFC

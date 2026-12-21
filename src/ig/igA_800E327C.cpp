@@ -65,7 +65,7 @@ extern void fn_800A6E3C(M44* dst, M44* src);
 extern void fn_800DF858();
 extern void fn_8013ED60(MatrixStack* stack, igS32 value);
 extern void fn_8013EE54(MatrixStack* stack, igS32 value);
-extern void fn_80192CD8(M44* mtx, igS32 id);
+extern void GXSetProjection(M44* mtx, igS32 id);
 extern void GXSetCurrentMtx(igS32 id);
 extern void fn_800B33CC(MatrixState* self, igS32 value);
 extern void fn_800E9928(MatrixState* self, igS32 index, igS32 value);
@@ -178,7 +178,7 @@ extern "C" void fn_800E3438(M44* src) {
 
 // Transposes the matrix, replaces its third row with half the
 // difference of the third and fourth rows, and loads it through
-// fn_80192CD8 with id 0 when the source's last element is zero,
+// GXSetProjection with id 0 when the source's last element is zero,
 // else id 1.
 extern "C" void fn_800E34F4(M44* src) {
     M44 mtx;
@@ -193,9 +193,9 @@ extern "C" void fn_800E34F4(M44* src) {
         mtx.m[8 + i] = (mtx.m[8 + i] - mtx.m[12 + i]) * lbl_801E74E8;
     }
     if (src->m[15] == lbl_801E74EC) {
-        fn_80192CD8(&mtx, 0);
+        GXSetProjection(&mtx, 0);
     } else {
-        fn_80192CD8(&mtx, 1);
+        GXSetProjection(&mtx, 1);
     }
 }
 

@@ -15,7 +15,7 @@ struct V3 {
 };
 
 extern "C" {
-void fn_8018DFE0(s32 a, s32 b, s32 c, s32 d, s32 e);
+void GXSetVtxAttrFmt(s32 a, s32 b, s32 c, s32 d, s32 e);
 s32 fn_800E5BC4();
 }
 
@@ -97,17 +97,17 @@ extern "C" void fn_800B43F4(V3* src, s32 count, f32* mats, f32* weights,
 // Attribute stream setup: one call per attribute kind present in `flags`.
 extern "C" void fn_800B44E0(void* unused, s32 stream, u32 flags) {
     if (flags & 1)
-        fn_8018DFE0(stream, 9, 1, 4, 0);
+        GXSetVtxAttrFmt(stream, 9, 1, 4, 0);
     if (flags & 2) {
         if (flags & 0x80)
-            fn_8018DFE0(stream, 0x19, 1, 4, 0);
+            GXSetVtxAttrFmt(stream, 0x19, 1, 4, 0);
         else
-            fn_8018DFE0(stream, 0xA, 0, 4, 0);
+            GXSetVtxAttrFmt(stream, 0xA, 0, 4, 0);
     }
     if (flags & 4)
-        fn_8018DFE0(stream, 0xB, 1, 5, 0);
+        GXSetVtxAttrFmt(stream, 0xB, 1, 5, 0);
     for (u32 i = 0; i < ((flags >> 3) & 7); i++)
-        fn_8018DFE0(stream, i + 0xD, 1, 4, 0);
+        GXSetVtxAttrFmt(stream, i + 0xD, 1, 4, 0);
 }
 
 // Latch the pending value into the slot the object published.

@@ -16,7 +16,7 @@ extern char lbl_8023A278[];
 void fn_800B461C(void* self, void* out);
 void fn_800E3DC0(void* self);
 void fn_800EA2E4(void* obj);
-void fn_80192C68(s32 a, s32 b, f32 c, f32 d, f32 e);
+void GXCallDisplayList(s32 a, s32 b, f32 c, f32 d, f32 e);
 }
 
 struct Entry {
@@ -79,7 +79,7 @@ extern "C" s32 fn_800B3740(void* self, s32 id) {
         f32 n0 = g0 + (f32)sub.f0;
         *(f32*)(lbl_8023A278 + 8) = n0;
         *(f32*)(lbl_8023A278 + 0xC) = g1 + (f32)sub.f1;
-        fn_80192C68(sub.id0, sub.id1, g1, n0, g0);
+        GXCallDisplayList(sub.id0, sub.id1, g1, n0, g0);
     }
     *(u8*)((char*)self + 0x44D) = 0;
     return 1;

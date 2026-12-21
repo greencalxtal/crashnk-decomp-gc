@@ -2034,6 +2034,18 @@ byte (100%) and are not listed.
 | `ig/igMeta_800F61A8.cpp` | `fn_800F77D4` | 168 | 75.9 | index = ref s16 at +0xA plus +0x44[ref s16 at +8], append the ref to that entry (resize-if-needed) and fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F787C` | 160 | 74.6 | same index as fn_800F77D4, +0x1C callback on the last value with manager +0x30, count decrement, fn_800F7BCC; same calls and accesses (audit clean) |
 | `ig/igMeta_800F61A8.cpp` | `fn_800F791C` | 152 | 73.2 | index = +0x44[ref word at +8] (retail reads the full word here, unlike the s16 pair in fn_800F77D4/fn_800F787C), then the same callback/pop/fn_800F7BCC; same calls and accesses (audit clean) |
+| `sdk/gx/GXDisplayList.c` | `GXBeginDisplayList` | 200 | - | 2003 drop differs from the dolsdk2004 source (0xCC vs 0xC8); same algorithm and state fields, ported from dolsdk2004 |
+| `sdk/gx/GXDisplayList.c` | `GXEndDisplayList` | 212 | - | 2003 drop differs from the dolsdk2004 source (0xC4 vs 0xD4); same algorithm, ported from dolsdk2004 |
+| `sdk/gx/GXDisplayList.c` | `GXCallDisplayList` | 112 | - | same algorithm, different code words from the dolsdk2004 source |
+| `sdk/gx/GXTransform.c` | `GXSetProjection` | 180 | - | 2003 drop GXTransform.o differs from the dolsdk2004 source; behaviour ported from dolsdk2004 |
+| `sdk/gx/GXTransform.c` | `GXSetProjectionv` | 192 | - | 2003 drop differs (0x9C vs 0xC0); same projection state update |
+| `sdk/gx/GXTransform.c` | `GXLoadPosMtxImm` | 80 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXLoadNrmMtxImm` | 80 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXLoadTexMtxImm` | 180 | - | retail uses paired-single stores; C FIFO writes reproduce the same data |
+| `sdk/gx/GXTransform.c` | `GXSetViewportJitter` | 260 | - | 2003 drop inlines __GXSetViewport; C version writes the same XF register |
+| `sdk/gx/GXTransform.c` | `GXSetViewport` | 36 | - | wrapper calling GXSetViewportJitter(..., 1); was mislabelled GXGetViewportv |
+| `sdk/gx/GXTransform.c` | `GXSetScissor` | 144 | - | same SU scissor registers, different schedule |
+| `sdk/gx/GXTransform.c` | `GXSetScissorBoxOffset` | 64 | - | same offset register, different schedule |
 
 ### CRI bitstream/sample decoder (2026-12-15, card 34)
 
@@ -2246,6 +2258,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_4ede8.cpp` | `fn_1_4F16C` | 144 | 76.4 | flag the first unflagged node whose key matches arg1: retail walks the list with fn_1_4D9D8/fn_1_4D9CC iterator calls in a different loop shape, so the call sequence differs (audit: one aligned call differs); same result on every path |
 | `rel/rel_4ede8.cpp` | `fn_1_4F2AC` | 388 | 85.1 | battle state 12/13 check: four-slot sum, killpoint vs lifelost cue; cue names are literal strings because lbl_1_data_ABD0/ABE4 are not in symbols_rel.txt (audit: those two data refs and one cmpwi register); same branches |
 | `ig/igA_801173DC.cpp` | `fn_801173DC` | 832 | 99.2 | LOD level pick by squared distance: binary search in +0x20, +0x1C object array ref swap, +0x40 bias re-squaring; fn_8011771C (reset) matches, the only differences are the FPR names in the inlined frsqrte square root (retail x=f4/half=f3/three=f2, GC/2.7 x=f2/half=f4/three=f3), same instructions otherwise |
+| `sdk/gx/GXPerf.c` | `GXSetGPMetric` | 2120 | 100 | .text byte-identical to retail (2496/2496 B for the unit); the switch jump tables live in retail .data at 0x8022CC98/0x8022CCF4 outside the carve, so the object cannot link as a full match |
+| `sdk/gx/GXPerf.c` | `GXClearGPMetric` | 16 | 100 | same unit: .text byte-identical, jump-table data placement keeps it equivalent |
+| `sdk/gx/GXPerf.c` | `GXReadPixMetric` | 312 | 100 | same unit: .text byte-identical (volatile PE register reads), no separate match entry |
+| `sdk/gx/GXPerf.c` | `GXClearPixMetric` | 48 | 100 | same unit: .text byte-identical |
+| `sdk/gx/GXAttrVLim.c` | `__GXCalculateVLim` | 292 | 92.9 | vertex-size sum over vcdLo/vcdHi with the three .sdata size tables; same loads and tables, retail loads vatA[0] bit 9 (normal count, x3 multiplier) later and compares signed (cmpwi), mwcc here schedules the extract earlier and compares unsigned (audit clean) |
 | `rel/equiv_08df38.cpp` | `fn_1_8DF38` | 64 | 92.2 | flag set/clear of the drift-slide entry (0x494/0x495, 0x498 timer); same stores, only the instruction scheduling of the flag select differs (audit clean) |
 | `rel/equiv_08df38.cpp` | `fn_1_8E03C` | 748 | 57.7 | state-entry setup: up-vector projection with frsqrte-free sqrtf normalise, acos of the clamped dot, sign flip by the +0x30 axis, then fn_1_9297C/91224/90DCC; mwcc orders the vector temporaries and fused multiply-adds differently and drops the dead w copies |
 | `rel/equiv_08df38.cpp` | `fn_1_8E328` | 220 | 89.5 | state entry: fn_1_2319B8 + 37C78/8B78C with the lbl_1_bss_68C50 vec4 copies; stack frame/prologue differ (audit clean) |
