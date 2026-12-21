@@ -3793,13 +3793,19 @@ rel/twins/t_07b300.cpp:
 	.bss        start:0x0001D970 end:0x0001DA10
 
 auto/tu_07b330.cpp:
-	.text       start:0x0007B330 end:0x0007C30C
+	.text       start:0x0007B330 end:0x0007B8EC
+
+rel/rel_7b8ec.cpp:
+	.text       start:0x0007B8EC end:0x0007C30C
 
 rel/rel_7c30c.cpp:
 	.text       start:0x0007C30C end:0x0007C344
 
-auto/tu_07c344.cpp:
-	.text       start:0x0007C344 end:0x0007CF50
+rel/rel_7c344.cpp:
+	.text       start:0x0007C344 end:0x0007C768
+
+auto/tu_07c768.cpp:
+	.text       start:0x0007C768 end:0x0007CF50
 
 rel/twins/t_07cf50.cpp:
 	.text       start:0x0007CF50 end:0x0007CF80
