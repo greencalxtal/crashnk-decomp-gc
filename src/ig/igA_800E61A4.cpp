@@ -152,13 +152,13 @@ extern void fn_80191738(s32 a, void* mtx, s32 b);
 extern void fn_80191898(s32 a, s32 b, s32 c);
 extern void fn_80191A14(s32 a, s32 b);
 extern void fn_80191B28(s32 a);
-extern void fn_8018EAB8(s32 a);
-extern void fn_80190F18(void* obj, s32 id);
-extern void fn_80190FB4(void* obj, s32 slot);
-extern void fn_801920C4(s32 stage, s32 a, s32 b);
-extern void fn_80192118(s32 a, s32 b, s32 c, s32 d, s32 e);
-extern void fn_80192288(s32 stage, s32 coord, s32 map, s32 chan);
-extern void fn_80192460(s32 a);
+extern void GXSetNumTexGens(s32 a);
+extern void GXLoadTexObj(void* obj, s32 id);
+extern void GXLoadTlut(void* obj, s32 slot);
+extern void GXSetTevSwapMode(s32 stage, s32 a, s32 b);
+extern void GXSetTevSwapModeTable(s32 a, s32 b, s32 c, s32 d, s32 e);
+extern void GXSetTevOrder(s32 stage, s32 coord, s32 map, s32 chan);
+extern void GXSetNumTevStages(s32 a);
 extern void fn_800E790C(void* self, void* a4, void* a5, void* a6, void* a7, void* a8, s32 a9);
 extern void GXInitTexObjCI(void* obj, void* data, igU16 width, igU16 height, s32 format,
                            s32 wrapS, s32 wrapT, s32 mipmap, s32 tlut);
@@ -230,7 +230,7 @@ extern "C" void fn_800E6224(Material* self, s32 idx, s32 a, s32 b, s32 c, s32 d)
 
 extern "C" void fn_800E6248(Material* self) {
     for (s32 i = 0; i < 4; i++) {
-        fn_80192118(lbl_80212E64[i], lbl_80212E74[(s8)self->direct[0][i]],
+        GXSetTevSwapModeTable(lbl_80212E64[i], lbl_80212E74[(s8)self->direct[0][i]],
                     lbl_80212E74[(s8)self->direct[1][i]], lbl_80212E74[(s8)self->direct[2][i]],
                     lbl_80212E74[(s8)self->direct[3][i]]);
     }
@@ -282,7 +282,7 @@ extern "C" void fn_800E6308(Material* self) {
                     GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width, (igU16)tex->height,
                                    tex->format, lbl_80212D24[tex->wrapS], lbl_80212D24[tex->wrapT],
                                    tex->mipmap != 0, cursor);
-                    fn_80190FB4(tex->obj6C, cursor);
+                    GXLoadTlut(tex->obj6C, cursor);
                     break;
                 }
                 cursor++;
@@ -311,7 +311,7 @@ extern "C" void fn_800E6308(Material* self) {
                         GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width,
                                        (igU16)tex->height, tex->format, lbl_80212D24[tex->wrapS],
                                        lbl_80212D24[tex->wrapT], tex->mipmap != 0, cursor2);
-                        fn_80190FB4(tex->obj6C, cursor2);
+                        GXLoadTlut(tex->obj6C, cursor2);
                         break;
                     }
                     cursor2++;
@@ -328,7 +328,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 
     s32 k;
@@ -343,7 +343,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j + 16)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 }
 
@@ -365,7 +365,7 @@ extern "C" void fn_800E6714(Material* self) {
         for (s32 i = 0; i < self->count; i++) {
             s32 stage = lbl_801E7548[i];
             if (self->enable[i] != 0) {
-                fn_801920C4(stage, TBL(0x414)[self->indMap[i]], TBL(0x414)[self->indCoord[i]]);
+                GXSetTevSwapMode(stage, TBL(0x414)[self->indMap[i]], TBL(0x414)[self->indCoord[i]]);
                 GXSetTevColorOp(stage, TBL(0x318)[self->colOpOp[i]], TBL(0x340)[self->colOpBias[i]],
                                 TBL(0x34C)[self->colOpScale[i]], self->colOpClamp[i] != 0,
                                 TBL(0x35C)[self->colOpReg[i]]);
@@ -602,9 +602,9 @@ extern "C" void fn_800E6714(Material* self) {
             s32 ti = self->texIdx[i];
             if (ti != -1) {
                 Tex* tex = &self->texPool->tex[ti];
-                fn_80192288(stage, coord, tex->mapId, chan);
+                GXSetTevOrder(stage, coord, tex->mapId, chan);
             } else {
-                fn_80192288(stage, coord, 255, chan);
+                GXSetTevOrder(stage, coord, 255, chan);
             }
         }
 
@@ -615,27 +615,27 @@ extern "C" void fn_800E6714(Material* self) {
             GXSetTevColorIn(stage, 15, 0, 12, 15);
             GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(stage, 7, 7, 7, 0);
-            fn_80192288(stage, 255, 255, 5);
+            GXSetTevOrder(stage, 255, 255, 5);
             GXSetTevDirect(stage);
             self->count++;
         }
-        fn_8018EAB8(lbl_8023B6F0.counter);
-        fn_80192460(self->count != 0 ? self->count : 1);
+        GXSetNumTexGens(lbl_8023B6F0.counter);
+        GXSetNumTevStages(self->count != 0 ? self->count : 1);
     } else {
-        fn_8018EAB8(1);
+        GXSetNumTexGens(1);
         GXSetTexCoordGen2(0, 1, 0, 60, 0, 125);
-        fn_80192288(0, 255, 255, 4);
+        GXSetTevOrder(0, 255, 255, 4);
         GXSetTevOp(0, 4);
         if (hasExtra != 0) {
             GXSetTevDirect(1);
-            fn_80192288(1, 255, 255, 5);
+            GXSetTevOrder(1, 255, 255, 5);
             GXSetTevColorOp(1, 0, 0, 0, 1, 0);
             GXSetTevColorIn(1, 15, 10, 12, 0);
             GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
             GXSetTevAlphaIn(1, 7, 7, 7, 0);
-            fn_80192460(2);
+            GXSetNumTevStages(2);
         } else {
-            fn_80192460(1);
+            GXSetNumTevStages(1);
         }
         fn_80191B28(0);
     }

@@ -22,6 +22,36 @@
         GX_WRITE_U32(value); \
     } while (0)
 
+#define GX_WRITE_XF_REG(addr, value) \
+    do { \
+        GX_WRITE_U8(0x10); \
+        GX_WRITE_U32(0x1000 + (addr)); \
+        GX_WRITE_U32(value); \
+    } while (0)
+
+#define GX_WRITE_SOME_REG2(a, b, c, addr) \
+    do { \
+        long regAddr; \
+        GX_WRITE_U8(a); \
+        GX_WRITE_U8(b); \
+        GX_WRITE_U32(c); \
+        regAddr = addr; \
+        if (regAddr >= 0 && regAddr < 4) { \
+            gx->indexBase[regAddr] = c; \
+        } \
+    } while (0)
+#define GX_WRITE_SOME_REG3(a, b, c, addr) \
+    do { \
+        long regAddr; \
+        GX_WRITE_U8(a); \
+        GX_WRITE_U8(b); \
+        GX_WRITE_U32(c); \
+        regAddr = addr; \
+        if (regAddr >= 0 && regAddr < 4) { \
+            gx->indexStride[regAddr] = c; \
+        } \
+    } while (0)
+
 #define GET_REG_FIELD(reg, size, shift) (((reg) >> (shift)) & ((1 << (size)) - 1))
 #define SET_REG_FIELD(line, reg, size, shift, val) \
     do { \
@@ -122,12 +152,16 @@ extern u16* __peReg;
 #define GX_SET_PE_REG(offset, val) (__peReg[(offset)] = (val))
 
 /* GXAttr */
+void __GXSetMatrixIndex(GXAttr matIdxAttr);
+void __GXCleanGPFifo(void);
+extern u32* __piReg;
 void __GXSetVCD(void);
 void __GXSetVAT(void);
 void __GXCalculateVLim(void);
 
 /* GXBump */
 void __GXUpdateBPMask(void);
+void __GXFlushTextureState(void);
 
 /* GXGeometry */
 void __GXSetDirtyState(void);
@@ -141,6 +175,7 @@ void __GXPEInit(void);
 
 /* GXTexture */
 void __GXSetSUTexRegs(void);
+void __GXFlushTextureState(void);
 void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles);
 
 #endif

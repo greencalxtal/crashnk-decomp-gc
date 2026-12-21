@@ -6349,11 +6349,15 @@ t_01040c
 	subobject_call_64 fn_1_1040C s1=fn_800A6EFC
 t_010430
 	getmeta fn_1_10430 s1=lbl_1_bss_49760 s2=fn_1_17DE74
+t_010484
+	store_3f fn_1_10484
 t_010494
 	getmeta fn_1_10494 s1=lbl_802422C8 s2=fn_80134DAC
 	getmeta fn_1_104E0 s1=lbl_1_bss_49760 s2=fn_1_17DE74
 t_01052c
 	empty fn_1_1052C
+t_010530
+	store_3f fn_1_10530
 t_010540
 	getmeta fn_1_10540 s1=lbl_802422C8 s2=fn_80134DAC
 t_011140

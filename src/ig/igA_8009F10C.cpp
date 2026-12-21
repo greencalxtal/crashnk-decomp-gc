@@ -18,8 +18,8 @@ extern igF32 lbl_801E6FA0;  // 170.0f
 extern igF32 lbl_801E6FA4;  // 15.0f
 extern igF64 lbl_801E6FB0;  // u8 -> float conversion bias
 extern igF32 lbl_801E6FB8;  // 1.0f
-extern void fn_8017446C(igU32 mask);
-extern void fn_80174784(void* out);
+extern void PADReset(igU32 mask);
+extern void PADRead(void* out);
 extern igS32 fn_8009DEAC(void* self, igS32 index);
 extern igS32 fn_8009DEBC(void);
 extern void fn_8009F090(void* self);
@@ -48,7 +48,7 @@ struct UpdObj {
 
 extern "C" void fn_8009F10C(UpdObj* self, void* arg1) {
     igVec3f scratch;
-    fn_80174784(&scratch);
+    PADRead(&scratch);
     ((void (*)(void*, void*, void*))VT(self)[0x8C / 4])(
         self, arg1, (char*)&scratch + self->id24 * 0x0C);
 }
@@ -58,7 +58,7 @@ extern "C" void fn_8009F170(UpdObj* self, void* arg1, igU8* arg2) {
     igU8 flag = self->flag30;
 
     if (mode == -1) {
-        fn_8017446C(0x80000000U >> self->id24);
+        PADReset(0x80000000U >> self->id24);
         fn_8009F090(self);
         if (flag && arg1)
             ((void (*)(void*, igU32, void*))VT(arg1)[0x88 / 4])(
