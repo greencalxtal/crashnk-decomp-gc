@@ -2689,3 +2689,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_2a88b8.cpp` | `fn_1_2A8A50` | 296 | 91.2 | next-class extraction: same loops and stores; retail saves r27..r31 with stmw, mwcc emits _savegpr_27 |
 | `auto/tu_2a8be4.cpp` | `fn_1_2A8C28` | 1336 | 84.1 | time step to target: same listener loops, vtable slots (0x1C/0x20/0x28/0x2C/0x3C/0x40/0x4C), calls and time carry; the time compare and the sub-step Time temporaries schedule differently, frame 0x80 vs 0xA0, _savegpr instead of stmw |
 | `auto/tu_2a8be4.cpp` | `fn_1_2A9160` | 2052 | 79.2 | island contact merge: same calls, field copies and swap-removal loops; retail's inlined find loops and register allocation differ, retail passes an uninitialised stack byte to fn_1_253D54 |
+| `auto/tu_0aab9c.cpp` | `fn_1_AAC38` | 220 | 85.4 | ring-queue pop and replay: same fields and calls; register choice and load order of the queue item differ |
+| `auto/tu_0aab9c.cpp` | `fn_1_AAD14` | 448 | 80.9 | play request: same calls, list walk and ref-count swap; register allocation and the id compare differ |
+| `auto/tu_0aab9c.cpp` | `fn_1_AAF60` | 392 | 87.4 | entry load: same call sequence and ref-count swap; scheduling of the sound-ref block differs |
+| `auto/tu_0aab9c.cpp` | `fn_1_AB0E8` | 408 | 79.8 | listener transform: same calls and stores; retail reads four uninitialised stack floats (zeroed here) and schedules the copies differently |
+| `auto/tu_0aab9c.cpp` | `fn_1_AB280` | 164 | 86.6 | set-array-by-name: same strcmp loop and stores; loop rotation differs |
+| `auto/tu_0aab9c.cpp` | `fn_1_AB324` | 468 | 93.1 | reload all entries: same calls; scheduling of the inlined entry load differs |
+| `auto/tu_0aab9c.cpp` | `fn_1_AB4F8` | 1148 | 96.4 | per-frame update: same control flow and calls; scheduling of the inlined entry loads differs |
+| `auto/tu_0aab9c.cpp` | `fn_1_AB974` | 332 | 96.2 | free entries: same calls and vtable free; element-pointer bump order in the destructor loop differs |
