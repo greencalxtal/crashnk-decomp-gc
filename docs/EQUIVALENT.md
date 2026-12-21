@@ -2707,3 +2707,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_90774.cpp` | `fn_1_91384` | 1524 | 67.0 | force accumulation (engine/brake/push); retail spills dead Vec4 temps and reads an uninitialised w for fn_1_197278, ours omits them |
 | `auto/tu_09aa24.cpp` | `fn_1_9AA24` | 612 | 82.6 | kart sub-object constructor; same calls, list walk and swap-remove; mwcc colours registers differently (self in r26 vs r25) |
 | `auto/tu_09acfc.cpp` | `fn_1_9ACFC` | 240 | 50.8 | retail copies the event and kart positions into dead stack Vec4s (16-aligned frame, stwux); mwcc drops those stores in ours |
+| `rel/rel_9297c.cpp` | `fn_1_9297C` | 120 | 73.3 | kart state reset: -1.0 and 2.0*+0x274 stores, optional virtual call on +0x38 with a zero arg; same stores and call; retail keeps self in r31 before the first store and loads the vtable through r12, ours uses r3 and r5 (22 of 30 words equal, rest reordered) |

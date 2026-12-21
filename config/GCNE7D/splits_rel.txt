@@ -4378,7 +4378,10 @@ rel/rel_90774.cpp:
 	.text       start:0x00090774 end:0x00091978
 
 auto/tu_091978.cpp:
-	.text       start:0x00091978 end:0x000929F4
+	.text       start:0x00091978 end:0x0009297C
+
+rel/rel_9297c.cpp:
+	.text       start:0x0009297C end:0x000929F4
 
 rel/rel_929f4.cpp:
 	.text       start:0x000929F4 end:0x000941F4
