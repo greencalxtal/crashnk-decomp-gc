@@ -184,8 +184,12 @@ extern "C" f32 fn_1_62868(BitStream* s, u32 nbits, f32 scale) {
         raw = 0;
     } else {
         u32 dst = 0;
-        u32 word = 0;
+#ifdef PORT
+        u8 tmp[4] = {0, 0, 0, 0};  // byte-order independent
+#else
+        u32 word = 0;  // retail matching form (big-endian word view)
         u8* tmp = (u8*)&word;
+#endif
         u32 left = nbits - 1;
         if ((src & 7) == 0 && (left >> 3) != 0) {
             u32 n = left >> 3;
@@ -225,9 +229,13 @@ extern "C" f32 fn_1_62868(BitStream* s, u32 nbits, f32 scale) {
             left -= chunk;
         }
         s->bit = nbits + s->bit - 1;
+#ifdef PORT
+        raw = tmp[0] | (tmp[1] << 8) | (tmp[2] << 16) | ((u32)tmp[3] << 24);
+#else
         // retail swaps the big-endian buffer word by hand
         raw = (word >> 24) + (((word >> 8) & 0xFF00) + ((word << 8) & 0xFF0000) + (word << 24));
         word = raw;
+#endif
     }
     u32 neg = read1(s);
     f32 v = (f32)raw * (scale / (f32)((1 << (nbits - 1)) - 1));
