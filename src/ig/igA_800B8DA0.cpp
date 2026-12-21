@@ -8,8 +8,8 @@
 //   fn_8005A8B4(self) -> manager, vtable+0xB8(this, roundedSize, 0x20)
 //   DCFlushRange(buf, roundedSize)
 //   fn_800282F4(list, count+1, 0x1C) on list growth
-//   fn_80192ACC(buf, roundedSize, entry)  (callee reads only buf/size)
-//   fn_80192B94()  (no register input survives into the callee; r3 holds
+//   GXBeginDisplayList(buf, roundedSize, entry)  (callee reads only buf/size)
+//   GXEndDisplayList()  (no register input survives into the callee; r3 holds
 //                   the entry's self only as a leftover, the callee
 //                   overwrites r3 with the GX state pointer at entry)
 // EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, vtable slot,
@@ -81,8 +81,8 @@ extern void DCFlushRange(void* addr, s32 size);
 extern void fn_800282F4(void* obj, s32 count, s32 size);
 extern void* fn_8005A8B4(void* self);
 extern void GXFlush(void);
-extern void fn_80192ACC(void* buf, s32 size, void* entry);
-extern s32 fn_80192B94(void);
+extern void GXBeginDisplayList(void* buf, s32 size, void* entry);
+extern s32 GXEndDisplayList(void);
 extern u8 lbl_8023A29D;
 extern s8 lbl_8023A29E;
 }
@@ -206,7 +206,7 @@ extern "C" u8 fn_800B8DA0(Self* self, s32 arg1, s32* arg2, s32 arg3, s32 arg4) {
     entry->ref = ref;
     entry->field18 = (u8) compCount;
     entry->field19 = (u8) self->field550;
-    fn_80192ACC(buf, rounded, entry);
+    GXBeginDisplayList(buf, rounded, entry);
     return 1;
 }
 
@@ -218,7 +218,7 @@ extern "C" void fn_800B903C(Self* self) {
     if (self->index448 >= 0 && self->flag44C == 0) {
         s32 offset;
 
-        value = fn_80192B94();
+        value = GXEndDisplayList();
         list = self->table444->lists[self->index448];
         offset = (list->count - 1) * 0x1C;
         *(s32*) ((char*) &list->entries[0] + offset + 4) = value;

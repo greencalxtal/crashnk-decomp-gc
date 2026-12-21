@@ -26,7 +26,7 @@ void GXSetAlphaUpdate(bool);
 void GXSetClipMode(bool);
 void GXSetZCompLoc(bool);
 void GXSetAlphaCompare(igS32, igS32, igS32, igS32, igS32);
-void fn_80193100(igS32, igS32, igS32, igS32);
+void GXSetScissor(igS32, igS32, igS32, igS32);
 }
 
 struct Self {
@@ -284,13 +284,13 @@ extern "C" void fn_800E43E0(Self* self) {
     self->dirty &= ~0x10u;
     switch (self->f60) {
     case 1:
-        fn_80193100(IG_MAX(0, IG_MIN(self->f428 - 1, self->f490)),
+        GXSetScissor(IG_MAX(0, IG_MIN(self->f428 - 1, self->f490)),
                     IG_MAX(0, IG_MIN(self->f42A - 1, self->f494)),
                     IG_MAX(1, IG_MIN(self->f428 - self->f490, self->f498)),
                     IG_MAX(1, IG_MIN(self->f42A - self->f494, self->f49C)));
         break;
     case 0:
-        fn_80193100(IG_MAX(0, IG_MIN(self->f428 - 1, self->f418)),
+        GXSetScissor(IG_MAX(0, IG_MIN(self->f428 - 1, self->f418)),
                     IG_MAX(0, IG_MIN(self->f42A - 1, self->f41A)),
                     IG_MAX(1, IG_MIN(self->f428 - self->f418, self->f41C)),
                     IG_MAX(1, IG_MIN(self->f42A - self->f41A, self->f41E)));

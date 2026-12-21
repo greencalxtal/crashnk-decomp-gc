@@ -16,6 +16,21 @@
 #define GX_WRITE_U32(v) (GXWGFifo.u32 = (v))
 #define GX_WRITE_F32(v) (GXWGFifo.f32 = (v))
 
+#define GX_WRITE_XF_REG(addr, value) \
+    do { \
+        GX_WRITE_U8(0x10); \
+        GX_WRITE_U32(0x1000 + (addr)); \
+        GX_WRITE_U32(value); \
+    } while (0)
+#define GX_WRITE_XF_REG_2(addr, value) GX_WRITE_U32(value)
+#define GX_WRITE_XF_REG_F(addr, value) GX_WRITE_F32(value)
+#define GX_WRITE_SOME_REG4(a, b, c, addr) \
+    do { \
+        GX_WRITE_U8(a); \
+        GX_WRITE_U8(b); \
+        GX_WRITE_U32(c); \
+    } while (0)
+
 #define GX_WRITE_RAS_REG(value) \
     do { \
         GX_WRITE_U8(0x61); \
@@ -146,10 +161,48 @@ typedef struct __GXData_struct {
 } GXData;
 
 extern GXData* const gx;
+#define __GXData gx
 extern u16* __peReg;
+extern u16* __cpReg;
+extern u32* __piReg;
 
-#define GX_GET_PE_REG(offset) (__peReg[(offset)])
-#define GX_SET_PE_REG(offset, val) (__peReg[(offset)] = (val))
+#define GX_GET_PE_REG(offset) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)))
+#define GX_SET_PE_REG(offset, val) (*(volatile u16*)((volatile u16*)(__peReg) + (offset)) = (val))
+#define GX_GET_CP_REG(offset) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)))
+#define GX_SET_CP_REG(offset, val) (*(volatile u16*)((volatile u16*)(__cpReg) + (offset)) = (val))
+#define GX_GET_PI_REG(offset) (*(volatile u32*)((volatile u32*)(__piReg) + (offset)))
+
+static inline u32 __GXReadPECounterU32(u32 regAddrL, u32 regAddrH) {
+    u32 ctrH0;
+    u32 ctrH1;
+    u32 ctrL;
+
+    ctrH0 = GX_GET_PE_REG(regAddrH);
+
+    do {
+        ctrH1 = ctrH0;
+        ctrL = GX_GET_PE_REG(regAddrL);
+        ctrH0 = GX_GET_PE_REG(regAddrH);
+    } while (ctrH0 != ctrH1);
+
+    return (ctrH0 << 0x10) | ctrL;
+}
+
+/* GXFifo */
+typedef struct __GXFifoObj {
+    u8* base;
+    u8* top;
+    u32 size;
+    u32 hiWatermark;
+    u32 loWatermark;
+    void* rdPtr;
+    void* wrPtr;
+    s32 count;
+    u8 bind_cpu;
+    u8 bind_gp;
+} __GXFifoObj;
+
+void __GXSaveCPUFifoAux(__GXFifoObj* realFifo);
 
 /* GXAttr */
 void __GXSetMatrixIndex(GXAttr matIdxAttr);
