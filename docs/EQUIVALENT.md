@@ -2705,3 +2705,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_90774.cpp` | `fn_1_9123C` | 300 | 76.8 | grip vector pick/scale/ramp blend; same maths, register and scheduling differences |
 | `rel/rel_90774.cpp` | `fn_1_91368` | 28 | 14.3 | retail only compares +0x42C with +0x2E4/+0x2E8 and returns via cr0 (no r3 value); ours is empty, nothing observable in C |
 | `rel/rel_90774.cpp` | `fn_1_91384` | 1524 | 67.0 | force accumulation (engine/brake/push); retail spills dead Vec4 temps and reads an uninitialised w for fn_1_197278, ours omits them |
+| `auto/tu_09aa24.cpp` | `fn_1_9AA24` | 612 | 82.6 | kart sub-object constructor; same calls, list walk and swap-remove; mwcc colours registers differently (self in r26 vs r25) |
+| `auto/tu_09acfc.cpp` | `fn_1_9ACFC` | 240 | 50.8 | retail copies the event and kart positions into dead stack Vec4s (16-aligned frame, stwux); mwcc drops those stores in ours |
