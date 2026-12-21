@@ -20,17 +20,6 @@
 
 #include <dolphin/gx/__gx.h>
 
-typedef struct __GXFifoObj {
-    u8* base;          /* 0x00 */
-    u8* top;           /* 0x04 */
-    u32 size;          /* 0x08 */
-    u32 hiWatermark;   /* 0x0C */
-    u32 loWatermark;   /* 0x10 */
-    void* rdPtr;       /* 0x14 */
-    void* wrPtr;       /* 0x18 */
-    s32 count;         /* 0x1C */
-} __GXFifoObj;
-
 #define PHYSICAL(x) (((u32)(x)) & 0x3FFFFFFF)
 
 extern u16* __cpReg;

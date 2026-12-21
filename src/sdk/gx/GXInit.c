@@ -29,7 +29,6 @@ void GXPokeAlphaRead(u32 mode);
 void GXPokeAlphaUpdate(GXBool enable);
 void GXPokeDstAlpha(GXBool enable, u8 alpha);
 void GXPokeZMode(GXBool enable, GXCompare comp, GXBool update);
-void GXSetGPMetric(u32 perf0, u32 perf1);
 void GXClearGPMetric(void);
 extern GXTexRegion* __GXDefaultTexRegionCallback(GXTexObj* obj, GXTexMapID id);
 extern void* __GXDefaultTlutRegionCallback(u32 id);
