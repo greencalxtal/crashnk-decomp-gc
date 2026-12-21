@@ -2763,3 +2763,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_64730.cpp` | `fn_1_64D34` | 308 | 80.8 | steering axis clamp per kart state; same results; float register assignment differs |
 | `rel/rel_64730.cpp` | `fn_1_64E68` | 140 | 69.3 | throttle/brake axes; same results; float register assignment and load order differ |
 | `rel/rel_64730.cpp` | `fn_1_64F4C` | 1116 | 55.8 | steering angle between plane-projected vectors (acos of normalised dot, sign from cross product); same calls and math; retail keeps by-value vector temporaries and schedules differently |
+| `auto/tu_026c48.cpp` | `fn_1_26C48` | 300 | 80.5 | input control table walk: lbl_967C handle cache, per-entry sub-record calls (fn_1_2C680) with the same argument values; register allocation and loop scheduling differ |
+| `auto/tu_026c48.cpp` | `fn_1_26D74` | 228 | 69.0 | iterator walk over obj+0x3A4 with vtable slot 0x14 and reset of the entry table; same calls and offsets; loop layout and register allocation differ |
+| `auto/tu_026c48.cpp` | `fn_1_26E58` | 64 | 99.4 | release lbl_48F78 when entry idx is active; same calls and offsets; only the frame and the address computation order differ |
+| `auto/tu_026c48.cpp` | `fn_1_26E98` | 40 | 100.0 | copy 0x10 bytes from r4 into obj+0xC through fn_1_13A368; objdiff reports byte-exact, the unit stays Equivalent because its siblings do not match |
