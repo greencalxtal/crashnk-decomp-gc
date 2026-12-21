@@ -51,13 +51,13 @@ rel/twins/t_003614.cpp:
 rel/rel_3618.cpp:
 	.text       start:0x00003618 end:0x0000384C
 
-auto/tu_00384c.cpp:
+rel/rel_384c.cpp:
 	.text       start:0x0000384C end:0x000038F0
 
 rel/rel_38f0.cpp:
 	.text       start:0x000038F0 end:0x000038FC
 
-auto/tu_0038fc.cpp:
+rel/rel_38fc.cpp:
 	.text       start:0x000038FC end:0x00003D80
 
 rel/twins/t_003d80.cpp:
