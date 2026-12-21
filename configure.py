@@ -3735,6 +3735,7 @@ _rel_lib["objects"] += [
     for name in _twin_names if not name.startswith("main/")
 ]
 _rel_lib["objects"] += [
+    Equivalent("rel/rel_62ac0.cpp"),
     Equivalent("rel/rel_637f0.cpp"),
     Equivalent("rel/rel_63fac.cpp"),
 ]
