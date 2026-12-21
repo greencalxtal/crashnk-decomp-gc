@@ -2747,3 +2747,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_59b60.cpp` | `fn_1_59BB8` | 92 | 64.4 | mode (0..26) to class 1/2/3 by range compares; same results for every input, retail branch layout (shared return blocks) differs |
 | `rel/rel_59d80.cpp` | `fn_1_59DE8` | 300 | 63.9 | listener matrix setup (+0xC90 override, +0xC84 flag, scaled offset vector from fn_1_59F14 added to +0x58); same calls and offsets; retail also keeps stack copies of the vector (dead stores) and interleaves fmuls/fadds differently |
 | `rel/rel_59f38.cpp` | `fn_1_59F38` | 120 | 72.7 | spawn record copy into +0x88/+0x8B0..+0x8CF; same loads and stores, load/store scheduling differs |
+| `rel/rel_7b8ec.cpp` | `fn_1_7B8EC` | 1480 | 75.6 | AI controller destructor; same virtual deletes, list clears (three inlined unlink loops) and final free; register allocation and inlined list-erase scheduling differ |
+| `rel/rel_7b8ec.cpp` | `fn_1_7BF5C` | 944 | 96.1 | per-frame event dispatch / arming; same calls and branch order; minor scheduling and branch-layout differences |
+| `rel/rel_7c344.cpp` | `fn_1_7C344` | 340 | 98.6 | attach actor: free-chain node push, count-scaled fields; same stores, minor scheduling |
+| `rel/rel_7c344.cpp` | `fn_1_7C498` | 720 | 82.7 | detach actor: three inlined list remove-all loops; same logic, register and branch layout differ |
