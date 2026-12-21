@@ -2779,7 +2779,7 @@ rel/twins/t_058234.cpp:
 	.ctors      start:0x00000134 end:0x00000138
 	.bss        start:0x000136F0 end:0x00013708
 
-auto/tu_058268.cpp:
+rel/rel_58268.cpp:
 	.text       start:0x00058268 end:0x00059508
 
 rel/twins/t_059508.cpp:

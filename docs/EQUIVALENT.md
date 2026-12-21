@@ -2747,3 +2747,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_59b60.cpp` | `fn_1_59BB8` | 92 | 64.4 | mode (0..26) to class 1/2/3 by range compares; same results for every input, retail branch layout (shared return blocks) differs |
 | `rel/rel_59d80.cpp` | `fn_1_59DE8` | 300 | 63.9 | listener matrix setup (+0xC90 override, +0xC84 flag, scaled offset vector from fn_1_59F14 added to +0x58); same calls and offsets; retail also keeps stack copies of the vector (dead stores) and interleaves fmuls/fadds differently |
 | `rel/rel_59f38.cpp` | `fn_1_59F38` | 120 | 72.7 | spawn record copy into +0x88/+0x8B0..+0x8CF; same loads and stores, load/store scheduling differs |
+| `rel/rel_58268.cpp` | `fn_1_58268` | 8 | 0.0 | adjustor thunk, `this - 0x30` tail call to fn_1_5821C; GC/2.7 emits a call frame instead of retail's `b` |
+| `rel/rel_58268.cpp` | `fn_1_58270` | 8 | 0.0 | adjustor thunk, `this - 0x30` tail call to fn_1_57614; GC/2.7 emits a call frame instead of retail's `b` |
+| `rel/rel_58268.cpp` | `fn_1_58278` | 1224 | 82.7 | race HUD widget set-up (8 optional widgets by flag/mask bits, refcount release after each); same calls, vtable slots and branches; register/stack allocation differs |
+| `rel/rel_58268.cpp` | `fn_1_58768` | 3488 | 71.9 | race object constructor (field init, 21 fn_1_1061B0 widgets, slot list insert into lbl_1_bss_14254, name formatting, spawn/fx setup); same calls and stores; scheduling and stale-register args (fn_80007024, fn_1_1DC854 r5..r7) differ |
