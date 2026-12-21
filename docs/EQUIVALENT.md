@@ -2751,3 +2751,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_7b8ec.cpp` | `fn_1_7BF5C` | 944 | 96.1 | per-frame event dispatch / arming; same calls and branch order; minor scheduling and branch-layout differences |
 | `rel/rel_7c344.cpp` | `fn_1_7C344` | 340 | 98.6 | attach actor: free-chain node push, count-scaled fields; same stores, minor scheduling |
 | `rel/rel_7c344.cpp` | `fn_1_7C498` | 720 | 82.7 | detach actor: three inlined list remove-all loops; same logic, register and branch layout differ |
+| `rel/rel_58268.cpp` | `fn_1_58268` | 8 | 0.0 | adjustor thunk, `this - 0x30` tail call to fn_1_5821C; GC/2.7 emits a call frame instead of retail's `b` |
+| `rel/rel_58268.cpp` | `fn_1_58270` | 8 | 0.0 | adjustor thunk, `this - 0x30` tail call to fn_1_57614; GC/2.7 emits a call frame instead of retail's `b` |
+| `rel/rel_58268.cpp` | `fn_1_58278` | 1224 | 82.7 | race HUD widget set-up (8 optional widgets by flag/mask bits, refcount release after each); same calls, vtable slots and branches; register/stack allocation differs |
+| `rel/rel_58268.cpp` | `fn_1_58768` | 3488 | 71.9 | race object constructor (field init, 21 fn_1_1061B0 widgets, slot list insert into lbl_1_bss_14254, name formatting, spawn/fx setup); same calls and stores; scheduling and stale-register args (fn_80007024, fn_1_1DC854 r5..r7) differ |
