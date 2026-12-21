@@ -2903,7 +2903,7 @@ rel/equiv_061ab4.cpp:
 rel/rel_61b60.cpp:
 	.text       start:0x00061B60 end:0x00062AC0
 
-auto/tu_062ac0.cpp:
+rel/rel_62ac0.cpp:
 	.text       start:0x00062AC0 end:0x000637F0
 
 rel/rel_637f0.cpp:
@@ -9108,7 +9108,13 @@ rel/rel_13f77c.cpp:
 	.text       start:0x0013F77C end:0x0013F804
 
 auto/tu_13f804.cpp:
-	.text       start:0x0013F804 end:0x0014283C
+	.text       start:0x0013F804 end:0x00140C00
+
+rel/rel_140c00.cpp:
+	.text       start:0x00140C00 end:0x00141A78
+
+auto/tu_141a78.cpp:
+	.text       start:0x00141A78 end:0x0014283C
 
 rel/rel_14283c.cpp:
 	.text       start:0x0014283C end:0x0014445C

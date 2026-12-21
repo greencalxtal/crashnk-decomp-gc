@@ -3534,6 +3534,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("rel/rel_292208.cpp", cflags=cflags_rel_speed),
             Equivalent("rel/rel_61b60.cpp"),
             Equivalent("rel/rel_138e14.cpp"),
+            Equivalent("rel/rel_140c00.cpp"),
             Equivalent("rel/rel_1b8d78.cpp"),
             Object(Matching, "rel/rel_3f488.cpp"),
             Object(Matching, "rel/rel_42f8c.cpp"),
@@ -3736,6 +3737,7 @@ _rel_lib["objects"] += [
     for name in _twin_names if not name.startswith("main/")
 ]
 _rel_lib["objects"] += [
+    Equivalent("rel/rel_62ac0.cpp"),
     Equivalent("rel/rel_637f0.cpp"),
     Equivalent("rel/rel_63fac.cpp"),
 ]
