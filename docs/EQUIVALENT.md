@@ -2735,3 +2735,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_140c00.cpp` | `fn_1_141174` | 352 | 79.1 | name lookup (lowercase via __lower_map, crc32, scan of the 0xC-byte name table); retail keeps vv base in r31 and re-addresses the name buffer, ours hoists it into r30; result flag via branch vs ours via subfe |
 | `rel/rel_140c00.cpp` | `fn_1_1412D4` | 384 | 94.5 | cache block count setter (frees old blocks, allocates n 0x10000-byte blocks); same calls; register assignment differs |
 | `rel/rel_140c00.cpp` | `fn_1_141454` | 200 | 67.3 | aux buffer setter (0x40-aligned allocation); same calls and stores; retail keeps &vv.aux in r30 and &vv.mem as a separate pointer for the free call, ours folds them into displacements |
+| `rel/rel_973e4.cpp` | `fn_1_973E4` | 1256 | 22.0 | reads 3 bytes from the bit stream into 3 floats (100/255, 10/255, 10/255 scales); retail inlines the byte-swapped bit-copy loop three times, ours assembles each byte directly |
+| `rel/rel_973e4.cpp` | `fn_1_978CC` | 288 | 95.8 | sets +0x3A0 id, fn_1_99DF4/99E58 registration, +0xA8/+0xAC handle lookups; branch layout differs slightly |
+| `rel/rel_973e4.cpp` | `fn_1_979EC` | 548 | 39.2 | field initialiser (same stores and values, same order); mwcc store/load scheduling and register use differ |
+| `rel/rel_973e4.cpp` | `fn_1_97C10` | 184 | 91.1 | removes entries equal to self from the child lists (fn_1_97CE0); block order differs |
