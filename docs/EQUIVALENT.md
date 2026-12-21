@@ -2705,3 +2705,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_90774.cpp` | `fn_1_9123C` | 300 | 76.8 | grip vector pick/scale/ramp blend; same maths, register and scheduling differences |
 | `rel/rel_90774.cpp` | `fn_1_91368` | 28 | 14.3 | retail only compares +0x42C with +0x2E4/+0x2E8 and returns via cr0 (no r3 value); ours is empty, nothing observable in C |
 | `rel/rel_90774.cpp` | `fn_1_91384` | 1524 | 67.0 | force accumulation (engine/brake/push); retail spills dead Vec4 temps and reads an uninitialised w for fn_1_197278, ours omits them |
+| `rel/rel_9297c.cpp` | `fn_1_9297C` | 120 | 73.3 | kart state reset: -1.0 and 2.0*+0x274 stores, optional virtual call on +0x38 with a zero arg; same stores and call; retail keeps self in r31 before the first store and loads the vtable through r12, ours uses r3 and r5 (22 of 30 words equal, rest reordered) |
