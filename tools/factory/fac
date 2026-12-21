@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from common import LOGS, STATE, db, kv_get, kv_set, now  # noqa: E402
+from common import LOGS, STATE, cfg, db, kv_get, kv_set, now  # noqa: E402
 
 
 def cmd_status(a):
@@ -62,11 +62,6 @@ def cmd_usage(a):
     con = db()
     print(usage.reading(con, fresh=True))
     print(usage.claude_allowed(con))
-
-
-def cmd_alerts_setup(a):
-    import notify
-    print(notify.setup(a.model))
 
 
 def cmd_notify(a):
@@ -153,6 +148,7 @@ def plan_context(con):
         "## factory.log tail\n" + tail("factory.log", 80),
         "## alerts.log tail\n" + tail("alerts.log", 20),
     ])
+    return prompt
 
 
 def cmd_plan_context(a):
@@ -177,50 +173,6 @@ def cmd_alive(a):
     sys.exit(0 if pid else 1)
 
 
-# restarting the process keeps the terminal, so the Orca Run stays bound to it
-LOOP = "while :; do {me} run; echo restarting in 20 s; sleep 20; done"
-
-
-def cmd_restart(a):
-    """Reload the code: stop the loop process; the terminal's while-loop starts it again."""
-    import signal
-    pid = daemon_pid()
-    if pid:
-        os.kill(pid, signal.SIGTERM)
-        print(f"stopped pid {pid}; the CNK factory terminal restarts it in 20 s")
-    else:
-        print("not running; use fac start")
-
-
-def cmd_start(a):
-    """Start the loop in a visible Orca terminal of the main checkout (the Run's coordinator)."""
-    import subprocess
-    from common import MAIN_CHECKOUT, ORCA
-    if daemon_pid():
-        print("already running")
-        return
-    me = str(Path(__file__).resolve())
-    r = subprocess.run([ORCA, "terminal", "create", "--worktree", f"path:{MAIN_CHECKOUT}",
-                        "--title", "CNK factory", "--command", LOOP.format(me=me), "--json"],
-                       capture_output=True, text=True, cwd=MAIN_CHECKOUT)
-    print(r.stdout.strip() or r.stderr.strip())
-    sys.exit(r.returncode)
-
-
-def cmd_watchdog(a):
-    """Automation precheck: restart the loop without an LLM; exit 0 (run the agent) only if that fails."""
-    import subprocess
-    if daemon_pid():
-        sys.exit(1)
-    subprocess.run([str(Path(__file__).resolve()), "start"], capture_output=True)
-    for _ in range(12):
-        time.sleep(5)
-        if daemon_pid():
-            print("restarted")
-            sys.exit(1)
-    print("restart failed")
-    sys.exit(0)
-
 
 def cmd_budget_ok(a):
     import usage
@@ -237,6 +189,65 @@ def cmd_budget_ok(a):
 MODEL_ALIAS = {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5", "haiku": "claude-haiku-5-5"}
 
 
+def cmd_claim(a):
+    """Reserve batches for subagents of a Claude session: worktree, branch and card ready; no process is started."""
+    import daemon
+    import fcntl
+    import usage
+    import workers
+    STATE.mkdir(parents=True, exist_ok=True)
+    lock = open(STATE / "claim.lock", "w")
+    fcntl.flock(lock, fcntl.LOCK_EX)   # a second claim would see the same free slots and reset a worktree in use
+    con = db()
+    ok, why = usage.claude_allowed(con)
+    if not ok:
+        print("no Claude budget:", why)
+        sys.exit(1)
+    # shortcut: ~7 % of the 5h window per worker (measured 2026-12-20); recheck if workers get bigger
+    room = cfg()["budget"]["claude_five_hour_cap_pct"] - usage.reading(con).get("five_hour", 0)
+    n = min(a.n, max(1, int(room // 7)))
+    if n < a.n:
+        print(f"5h window has room for {n} worker(s), claiming {n}")
+    workers.CLAIM_ONLY = True
+    last = con.execute("select coalesce(max(id), 0) from jobs").fetchone()[0]
+    # a cooldown records a limit hit; a reading under the caps says it is over
+    kv_set(con, "cooldown", {m: t for m, t in kv_get(con, "cooldown", {}).items() if not m.startswith("claude-")})
+    daemon.follow_ups(con)
+    daemon.dispatch(con, slots={"opencode": [], "claude": daemon.free_slots(con)["claude"][:n]})
+    for j in con.execute("select * from jobs where id>? and status='running'", (last,)):
+        print(f"\n# j{j['id']}: {j['kind']}, {j['bytes']} B {j['cls']}, model {j['model']}\n"
+              f"Work only in the git worktree {j['worktree']} (cd there in every command; branch {j['branch']} is checked out). "
+              f"Read {Path(__file__).resolve().with_name('brief') / 'worker.md'} and follow it; "
+              f"your task card is {STATE / 'cards' / ('j%d.md' % j['id'])}.")
+
+
+def cmd_finish(a):
+    """End a claimed job: with commits it becomes `done` and the next integration takes it."""
+    import workers
+    con = db()
+    j = con.execute("select * from jobs where id=? and status='running'", (a.job,)).fetchone()
+    if not j:
+        sys.exit(f"j{a.job} is not running")
+    print(workers.finish(con, dict(j), "exited", " ".join(a.note)))
+
+
+def cmd_submit(a):
+    """Queue an existing branch for the integration train (the only way into main)."""
+    from common import MAIN_CHECKOUT, sh
+    con = db()
+    for b in a.branch:
+        if sh(["git", "rev-parse", "-q", "--verify", b], cwd=MAIN_CHECKOUT)[0]:
+            sys.exit(f"no branch {b}")
+        old = con.execute("select * from jobs where branch=? order by id desc limit 1", (b,)).fetchone()
+        if old:
+            con.execute("update jobs set status='done', commits=max(commits, 1) where id=?", (old["id"],))
+        else:
+            con.execute('insert into jobs (kind, module, start, "end", funcs, bytes, cls, tier, status, branch, commits, started, ended)'
+                        " values ('task', 'task', 0, 0, '[]', 0, 'task', 1, 'done', ?, 1, ?, ?)", (b, now(), now()))
+        print("queued", b)
+    con.commit()
+
+
 def cmd_log(a):
     f = LOGS / (f"j{a.job}.log" if a.job else "factory.log")
     os.execvp("tail", ["tail", "-n", str(a.n)] + (["-f"] if a.follow else []) + [str(f)])
@@ -250,7 +261,6 @@ def main():
     r = sub.add_parser("run"); r.add_argument("--dry-run", action="store_true"); r.add_argument("--once", action="store_true"); r.set_defaults(f=cmd_run)
     sub.add_parser("integrate").set_defaults(f=cmd_integrate)
     sub.add_parser("usage").set_defaults(f=cmd_usage)
-    s = sub.add_parser("alerts-setup"); s.add_argument("--model", default="opencode/muse-ember-1.1-free"); s.set_defaults(f=cmd_alerts_setup)
     n = sub.add_parser("notify"); n.add_argument("text", nargs="+"); n.set_defaults(f=cmd_notify)
     c = sub.add_parser("census-import"); c.add_argument("tsv"); c.set_defaults(f=cmd_census_import)
     p = sub.add_parser("park"); p.add_argument("--clear", nargs="*"); p.set_defaults(f=cmd_park)
@@ -261,10 +271,10 @@ def main():
     pl.set_defaults(f=cmd_plan)
     sub.add_parser("plan-context").set_defaults(f=cmd_plan_context)
     sub.add_parser("alive").set_defaults(f=cmd_alive)
-    sub.add_parser("start").set_defaults(f=cmd_start)
-    sub.add_parser("restart").set_defaults(f=cmd_restart)
     sub.add_parser("budget-ok").set_defaults(f=cmd_budget_ok)
-    sub.add_parser("watchdog").set_defaults(f=cmd_watchdog)
+    cl = sub.add_parser("claim"); cl.add_argument("n", nargs="?", type=int, default=1); cl.set_defaults(f=cmd_claim)
+    fi = sub.add_parser("finish"); fi.add_argument("job", type=int); fi.add_argument("note", nargs="*"); fi.set_defaults(f=cmd_finish)
+    su = sub.add_parser("submit"); su.add_argument("branch", nargs="+"); su.set_defaults(f=cmd_submit)
     lg = sub.add_parser("log"); lg.add_argument("job", nargs="?"); lg.add_argument("-n", type=int, default=40)
     lg.add_argument("-f", "--follow", action="store_true"); lg.set_defaults(f=cmd_log)
     a = ap.parse_args()

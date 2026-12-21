@@ -95,15 +95,15 @@ def pending_functions(repo=MAIN_CHECKOUT):
 
 
 def batches(funcs=None):
-    """Contiguous runs of pending functions, cut at done code, subsystem changes and size."""
+    """Runs of pending functions, cut at gaps over max_gap_bytes (done code
+    counts as gap, it no longer cuts by itself), subsystem changes and size.
+    Cutting at every done function left ~3,000 batches of median 400 B
+    (2026-12-18), one worker session each."""
     conf = cfg()["batch"]
     funcs = funcs if funcs is not None else pending_functions()
     out, cur = [], None
     for f in funcs:
         if not f["pending"]:
-            if cur:
-                out.append(cur)
-                cur = None
             continue
         cut = (cur is None or cur.module != f["module"] or cur.subsystem != f["subsystem"]
                or f["addr"] - cur.end > conf["max_gap_bytes"]

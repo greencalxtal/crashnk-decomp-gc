@@ -2,14 +2,14 @@
 // Source: doldecomp/dolsdk2004 src/gx/GXFrameBuf.c (CC0-style SDK source).
 //
 // Adapted for Crash Nitro Kart (GCNE7D): this carve is
-//     GXSetDispCopySrc..GXCopyTex (0x8018F4BC..0x80190080).  The
+//     GXSetDispCopySrc..GXClearBoundingBox (0x8018F4BC..0x801900B8).  The
 //     GXRenderModeObj table, GXAdjustForOverscan and GXGetNumXfbLines
 //     are not in this text range in the 2003 drop, so they are not
 //     defined here; __GXGetNumXfbLines is the static helper inlined
 //     into GXGetYScaleFactor/GXSetDispCopyYScale.
 //
 // Build: mwcc GC/1.2.5n with the SDK flag set in docs/SDK_TRANSFER.md.
-// Verified: .text 0x8018F4BC..0x80190080, .sdata2 0x80298200..0x80298210
+// Verified: .text 0x8018F4BC..0x801900B8, .sdata2 0x80298200..0x80298210
 //     (256.0f and the float->unsigned conversion magic used by
 //     GXGetYScaleFactor/GXSetDispCopyYScale).
 //
@@ -445,5 +445,16 @@ void GXCopyTex(void* dest, GXBool clear) {
         GX_WRITE_RAS_REG(gx->peCtrl);
     }
 
+    gx->bpSentNot = 0;
+}
+
+void GXClearBoundingBox(void) {
+    u32 reg;
+
+    CHECK_GXBEGIN(0, "GXClearBoundingBox");
+    reg = 0x550003FF;
+    GX_WRITE_RAS_REG(reg);
+    reg = 0x560003FF;
+    GX_WRITE_RAS_REG(reg);
     gx->bpSentNot = 0;
 }
