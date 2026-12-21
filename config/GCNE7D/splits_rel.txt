@@ -2920,14 +2920,17 @@ rel/rel_63fac.cpp:
 rel/rel_64108.cpp:
 	.text       start:0x00064108 end:0x00064170
 
-auto/tu_064170.cpp:
+rel/rel_64170.cpp:
 	.text       start:0x00064170 end:0x000646C8
 
 rel/twins/t_0646c8.cpp:
 	.text       start:0x000646C8 end:0x00064730
 
-auto/tu_064730.cpp:
-	.text       start:0x00064730 end:0x00065C60
+rel/rel_64730.cpp:
+	.text       start:0x00064730 end:0x000653A8
+
+auto/tu_0653a8.cpp:
+	.text       start:0x000653A8 end:0x00065C60
 
 rel/twins/t_065c60.cpp:
 	.text       start:0x00065C60 end:0x00065CC0

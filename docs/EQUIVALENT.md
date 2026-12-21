@@ -2755,3 +2755,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_58268.cpp` | `fn_1_58270` | 8 | 0.0 | adjustor thunk, `this - 0x30` tail call to fn_1_57614; GC/2.7 emits a call frame instead of retail's `b` |
 | `rel/rel_58268.cpp` | `fn_1_58278` | 1224 | 82.7 | race HUD widget set-up (8 optional widgets by flag/mask bits, refcount release after each); same calls, vtable slots and branches; register/stack allocation differs |
 | `rel/rel_58268.cpp` | `fn_1_58768` | 3488 | 71.9 | race object constructor (field init, 21 fn_1_1061B0 widgets, slot list insert into lbl_1_bss_14254, name formatting, spawn/fx setup); same calls and stores; scheduling and stale-register args (fn_80007024, fn_1_1DC854 r5..r7) differ |
+| `rel/rel_64170.cpp` | `fn_1_64170` | 1160 | 87.6 | AI driver per-frame update (node window advance, plane/direction rebuild, stuck timer, helper calls); same calls, offsets and constants; retail keeps the by-value vector temporaries on the stack and schedules the float chain differently |
+| `rel/rel_64170.cpp` | `fn_1_645F8` | 208 | 90.7 | AI driver reset (flags, timers, fn_1_80264 scale); same stores and calls; register assignment and store order differ |
+| `rel/rel_64730.cpp` | `fn_1_647E0` | 436 | 67.0 | re-seed of node window and plane; same calls and offsets; retail keeps by-value Vec temporaries as dead stack stores |
+| `rel/rel_64730.cpp` | `fn_1_64994` | 436 | 59.2 | look-ahead vector (normalised velocity or body direction times +0x1E0); same math; retail keeps stack copies of the vectors |
+| `rel/rel_64730.cpp` | `fn_1_64B48` | 272 | 35.9 | within-reach test of two squared distances; same compares; retail keeps stack copies of the vectors and a callee-saved float |
+| `rel/rel_64730.cpp` | `fn_1_64D34` | 308 | 80.8 | steering axis clamp per kart state; same results; float register assignment differs |
+| `rel/rel_64730.cpp` | `fn_1_64E68` | 140 | 69.3 | throttle/brake axes; same results; float register assignment and load order differ |
+| `rel/rel_64730.cpp` | `fn_1_64F4C` | 1116 | 55.8 | steering angle between plane-projected vectors (acos of normalised dot, sign from cross product); same calls and math; retail keeps by-value vector temporaries and schedules differently |
