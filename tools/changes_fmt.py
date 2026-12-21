@@ -118,6 +118,9 @@ def get_changes(changes_file: str) -> Tuple[list[Change], list[Change]]:
         if unit.get("metadata", {}).get("auto_generated"):
             continue
         pair = renamed.get(unit_name)
+        if "to" not in unit and pair is None:
+            # Unit removed by a re-carve: not a regression.
+            continue
         unit_obj = (
             {"from": unit.get("from", {}), "to": pair.get("to", {})}
             if pair is not None

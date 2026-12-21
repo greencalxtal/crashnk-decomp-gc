@@ -94,14 +94,20 @@ def plan(objs, infos, keep):
     return groups
 
 
-def run(cmd, flags, out, inputs):
+CHUNK_TIMEOUT = 180  # a chunk links in a few seconds; see build() below
+
+
+def run(cmd, flags, out, inputs, timeout=None):
     fd, rsp = tempfile.mkstemp(prefix="cl_", suffix=".rsp",
                                dir=os.path.dirname(out) or ".")
     with os.fdopen(fd, "w") as f:
         f.write("\n".join(inputs) + "\n")
     try:
         p = subprocess.run([*shlex.split(cmd), *shlex.split(flags), "-o", out, "@" + rsp],
-                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                           timeout=timeout)
+    except subprocess.TimeoutExpired as e:
+        return -1, f"timed out after {timeout} s\n{e.output or ''}"
     finally:
         os.unlink(rsp)
     return p.returncode, p.stdout
@@ -147,12 +153,14 @@ def main():
         tmpdir = os.path.join(a.cache, f"tmp{os.getpid()}_{os.path.basename(path)[2:-2]}")
         os.makedirs(tmpdir, exist_ok=True)
         tmp = os.path.join(tmpdir, os.path.basename(path))
-        code, log = run(a.cmd, a.chunk_flags, tmp, g)
+        code, log = run(a.cmd, a.chunk_flags, tmp, g, timeout=CHUNK_TIMEOUT)
         if code or not os.path.exists(tmp):
             # mwld 1.3.2 crashes (SIGSEGV) on -r of some object sets that it
             # links fine flat (seen 2026-12-18 on auto_03_80152748_text.o,
             # t_80154b30.o, auto_03_80154B50_text.o): remember the chunk as
-            # bad and link its members directly, which keeps the flat layout
+            # bad and link its members directly, which keeps the flat layout.
+            # It can also spin forever on -r (2026-12-18: 20 min at 100 % CPU
+            # in the integration gate), hence the timeout.
             with open(path[:-2] + ".bad", "w") as f:
                 f.write(f"exit {code}\n{log}")
         else:
