@@ -2708,3 +2708,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_09aa24.cpp` | `fn_1_9AA24` | 612 | 82.6 | kart sub-object constructor; same calls, list walk and swap-remove; mwcc colours registers differently (self in r26 vs r25) |
 | `auto/tu_09acfc.cpp` | `fn_1_9ACFC` | 240 | 50.8 | retail copies the event and kart positions into dead stack Vec4s (16-aligned frame, stwux); mwcc drops those stores in ours |
 | `rel/rel_9297c.cpp` | `fn_1_9297C` | 120 | 73.3 | kart state reset: -1.0 and 2.0*+0x274 stores, optional virtual call on +0x38 with a zero arg; same stores and call; retail keeps self in r31 before the first store and loads the vtable through r12, ours uses r3 and r5 (22 of 30 words equal, rest reordered) |
+| `rel/rel_91978.cpp` | `fn_1_91978` | 348 | 73.0 | clamped drag impulse on the body; retail has the 16-byte-aligned stwux frame and a dead copy of the direction vector (word 0x5C), same impulse and state resets |
+| `rel/rel_91978.cpp` | `fn_1_91AD4` | 880 | 53.0 | plane-limit and tangent-velocity impulses; retail builds aligned vec4 temporaries (dead word copies, stwux frame) and an inline frsqrte normalise, ours uses sqrtf; same arithmetic |
+| `rel/rel_91978.cpp` | `fn_1_91EB4` | 220 | 94.5 | two handle lookups validated by fn_8005A5AC; same calls, minor register allocation differences |
+| `rel/rel_91978.cpp` | `fn_1_91FA8` | 144 | 76.1 | state change helper: clears driver bit 0xD, stores +0x505, calls fn_1_8C9C8(k,9,0), fn_1_53A74; same calls, register allocation differs |
+| `rel/rel_91978.cpp` | `fn_1_92038` | 448 | 92.3 | boost table apply (idx*12 at +0x1E4); same stores and virtual slot 0x34 call, max/min select branches differ |
+| `rel/rel_91978.cpp` | `fn_1_921F8` | 124 | 92.5 | boost table clamp-apply; same stores, max select branch layout differs |
+| `rel/rel_91978.cpp` | `fn_1_92274` | 1800 | 76.6 | per-frame boost update: timer, spin rotation (cos/sin, fn_1_17E3C, fn_1_37C78), speed multipliers, impulse; retail aligned stwux frame and dead vec4 word copies, state-in-{5,6} flag materialised differently |
