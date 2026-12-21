@@ -149,9 +149,9 @@ extern void fn_800A66FC(M44* m);
 extern void fn_800A6E3C(M44* dst, M44* src);
 extern void fn_800A67F4(M44* out, M44* a, M44* b);
 extern void fn_80191738(s32 a, void* mtx, s32 b);
-extern void fn_80191898(s32 a, s32 b, s32 c);
+extern void GXSetIndTexCoordScale(s32 a, s32 b, s32 c);
 extern void fn_80191A14(s32 a, s32 b);
-extern void fn_80191B28(s32 a);
+extern void GXSetNumIndStages(s32 a);
 extern void GXSetNumTexGens(s32 a);
 extern void GXLoadTexObj(void* obj, s32 id);
 extern void GXLoadTlut(void* obj, s32 slot);
@@ -586,11 +586,11 @@ extern "C" void fn_800E6714(Material* self) {
                 Tex* tex = &self->texPool->tex[self->indTexIdx[j]];
                 if (tex->mapId != -1) {
                     fn_80191A14(j, coord);
-                    fn_80191898(j, 0, 0);
+                    GXSetIndTexCoordScale(j, 0, 0);
                 }
             }
         }
-        fn_80191B28(indUsed);
+        GXSetNumIndStages(indUsed);
 
         u8 hasIndChan = 0;
         for (s32 i = 0; i < self->count; i++) {
@@ -637,7 +637,7 @@ extern "C" void fn_800E6714(Material* self) {
         } else {
             GXSetNumTevStages(1);
         }
-        fn_80191B28(0);
+        GXSetNumIndStages(0);
     }
     self->flags &= ~0x40u;
 }

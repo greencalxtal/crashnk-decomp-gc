@@ -4,7 +4,7 @@
 // Adapted for Crash Nitro Kart (GCNE7D): this carve is
 //     0x80192CD8..0x8019327C = GXSetProjection, GXSetProjectionv,
 //     GXLoadPosMtxImm, GXLoadNrmMtxImm, GXSetCurrentMtx, GXLoadTexMtxImm,
-//     GXSetViewportJitter, GXGetViewportv, GXSetScissor,
+//     GXSetViewportJitter, GXSetViewport, GXSetScissor,
 //     GXSetScissorBoxOffset, GXSetClipMode, __GXSetMatrixIndex (the 2003
 //     drop's GXTransform.o; the function order is the retail order).
 //
@@ -299,19 +299,9 @@ void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz,
     __GXData->bpSentNot = 1;
 }
 
-void GXGetViewportv(f32* vp) {
-    ASSERTMSGLINE(968, vp, "GXGet*: invalid null pointer");
-
-#if DEBUG
-    vp[0] = __GXData->vpLeft;
-    vp[1] = __GXData->vpTop;
-    vp[2] = __GXData->vpWd;
-    vp[3] = __GXData->vpHt;
-    vp[4] = __GXData->vpNearz;
-    vp[5] = __GXData->vpFarz;
-#else
-    Copy6Floats(&__GXData->vpLeft, vp);
-#endif
+// 0x801930DC: retail is the GXSetViewport wrapper (li r3,1; bl GXSetViewportJitter).
+void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz) {
+    GXSetViewportJitter(left, top, wd, ht, nearz, farz, 1);
 }
 
 void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht) {
