@@ -1,8 +1,8 @@
-// REL unit .text 0x8C68C..0x8DF14 (cold census, Kart physics): the kart state
+// REL unit .text 0x8C68C..0x8DE90 (cold census, Kart physics): the kart state
 // machine switch (fn_1_8C68C / fn_1_8C9C8), the per-frame pickup and trigger
 // volume scan (fn_1_8CA08), the ground probe (fn_1_8D224), the input latch
 // (fn_1_8D698), the speed/acceleration table blend (fn_1_8D960), the surface
-// sample update (fn_1_8DD48) and a countdown (fn_1_8DE90).
+// sample update (fn_1_8DD48). fn_1_8DE90 lives in rel_8de90.cpp.
 //
 // EQUIVALENT, not matching (see the equivalents table): same calls, call
 // arguments and field offsets as retail; mwcc register allocation, the
@@ -576,26 +576,4 @@ extern "C" void fn_1_8DD48(void* self) {
         }
         S32(self, 0x46C) = fn_1_197064(h2, S32(self, 0x46C), pos);
     }
-}
-
-extern "C" void fn_1_8DE90(void* self, f32 dt) {
-    f32 t = F32(self, 0x550);
-    if (t <= dt) {
-        F32(self, 0x550) = 0.0f;
-        return;
-    }
-    F32(self, 0x550) = t - dt;
-    if (F32(self, 0x4C8) > 0.0f) {
-        s32 state = S32(self, 0x3E0);
-        if (state != 7 && state != 9) {
-            u8 r = 0;
-            if (state == 4 && F32(self, 0x490) > 0.0f) {
-                r = 1;
-            }
-            if (r == 0) {
-                return;
-            }
-        }
-    }
-    F32(self, 0x550) = 0.0f;
 }
