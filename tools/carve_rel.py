@@ -208,6 +208,9 @@ def main():
     functions, objects, ctors = load_rel()
     cuts, order = tu_boundaries(functions, objects, ctors)
     header, manual, old = parse_splits()
+    # an auto unit with a source file is hand-owned: its range must not be re-carved
+    for name in [n for n in old if (ROOT / "src/rel" / n).exists()]:
+        manual[name] = old.pop(name)
     auto = carve(order, cuts, ctors, functions, manual, old)
     units = {**manual, **auto}
 
