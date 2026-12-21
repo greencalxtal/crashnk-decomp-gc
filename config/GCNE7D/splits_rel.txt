@@ -15075,31 +15075,31 @@ auto/tu_1f37c8.cpp:
 rel/twins/t_1f3884.cpp:
 	.text       start:0x001F3884 end:0x001F38AC
 
-auto/tu_1f38ac.cpp:
+rel/rel_1f38ac.cpp:
 	.text       start:0x001F38AC end:0x001F3A08
 
 rel/twins/t_1f3a08.cpp:
 	.text       start:0x001F3A08 end:0x001F3A5C
 
-auto/tu_1f3a5c.cpp:
+rel/rel_1f3a5c.cpp:
 	.text       start:0x001F3A5C end:0x001F3BE8
 
 rel/twins/t_1f3be8.cpp:
 	.text       start:0x001F3BE8 end:0x001F3C48
 
-auto/tu_1f3c48.cpp:
+rel/rel_1f3c48.cpp:
 	.text       start:0x001F3C48 end:0x001F3CB0
 
 rel/twins/t_1f3cb0.cpp:
 	.text       start:0x001F3CB0 end:0x001F3CD8
 
-auto/tu_1f3cd8.cpp:
+rel/rel_1f3cd8.cpp:
 	.text       start:0x001F3CD8 end:0x001F3E2C
 
 rel/twins/t_1f3e2c.cpp:
 	.text       start:0x001F3E2C end:0x001F3E80
 
-auto/tu_1f3e80.cpp:
+rel/rel_1f3e80.cpp:
 	.text       start:0x001F3E80 end:0x001F3F80
 
 rel/twins/t_1f3f80.cpp:
@@ -15111,14 +15111,17 @@ rel/rel_1f3f90.cpp:
 rel/twins/t_1f40a8.cpp:
 	.text       start:0x001F40A8 end:0x001F40AC
 
-auto/tu_1f40ac.cpp:
+rel/rel_1f40ac.cpp:
 	.text       start:0x001F40AC end:0x001F4128
 
 rel/twins/t_1f4128.cpp:
 	.text       start:0x001F4128 end:0x001F4130
 
-auto/tu_1f4130.cpp:
-	.text       start:0x001F4130 end:0x001F4BA4
+rel/rel_1f4130.cpp:
+	.text       start:0x001F4130 end:0x001F49C4
+
+auto/tu_1f49c4.cpp:
+	.text       start:0x001F49C4 end:0x001F4BA4
 
 rel/twins/t_1f4ba4.cpp:
 	.text       start:0x001F4BA4 end:0x001F4BB4

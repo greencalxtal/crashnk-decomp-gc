@@ -2772,3 +2772,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_026c48.cpp` | `fn_1_26D74` | 228 | 69.0 | iterator walk over obj+0x3A4 with vtable slot 0x14 and reset of the entry table; same calls and offsets; loop layout and register allocation differ |
 | `auto/tu_026c48.cpp` | `fn_1_26E58` | 64 | 99.4 | release lbl_48F78 when entry idx is active; same calls and offsets; only the frame and the address computation order differ |
 | `auto/tu_026c48.cpp` | `fn_1_26E98` | 40 | 100.0 | copy 0x10 bytes from r4 into obj+0xC through fn_1_13A368; objdiff reports byte-exact, the unit stays Equivalent because its siblings do not match |
+| `rel/rel_1f3a5c.cpp` | `fn_1_X001F3A5C` | 396 | 97.1 | vvFireComet meta-field registration; same calls; only saved-register assignment of the meta pointer differs |
+| `rel/rel_1f3e80.cpp` | `fn_1_X001F3E80` | 256 | 98.0 | vvFireWork meta-field registration; same calls; only saved-register assignment differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F41CC` | 260 | 96.6 | pool init; same calls and stores; arg register order and branch layout differ |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4330` | 108 | 95.9 | pool reset (never called); zero register reuse differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F439C` | 176 | 99.5 | free-slot release; one register differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
+| `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
