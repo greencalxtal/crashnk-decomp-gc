@@ -2712,3 +2712,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_09bd94.cpp` | `fn_1_9BD94` | 440 | 53.3 | tangent push: project +0x70 vector off the body normal, add normal*scale, submit via fn_1_8B78C; retail keeps dead Vec4 temps (separate fmuls/fsubs, 16-aligned frame), ours fuses to fnmsubs/fmadds |
 | `auto/tu_09bd94.cpp` | `fn_1_9BF4C` | 1704 | 68.6 | kart sub-object update: normalise +0x70 direction, tuning-driven virtual calls (slots 0x38-0x48), acos gate, impulse clamp added to body velocity; retail has dead Vec4 stack stores and a 16-aligned frame, plus float-register scheduling differences |
 | `auto/tu_09c6c8.cpp` | `fn_1_9C6C8` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
+| `rel/rel_91978.cpp` | `fn_1_91978` | 348 | 73.0 | clamped drag impulse on the body; retail has the 16-byte-aligned stwux frame and a dead copy of the direction vector (word 0x5C), same impulse and state resets |
+| `rel/rel_91978.cpp` | `fn_1_91AD4` | 880 | 53.0 | plane-limit and tangent-velocity impulses; retail builds aligned vec4 temporaries (dead word copies, stwux frame) and an inline frsqrte normalise, ours uses sqrtf; same arithmetic |
+| `rel/rel_91978.cpp` | `fn_1_91EB4` | 220 | 94.5 | two handle lookups validated by fn_8005A5AC; same calls, minor register allocation differences |
+| `rel/rel_91978.cpp` | `fn_1_91FA8` | 144 | 76.1 | state change helper: clears driver bit 0xD, stores +0x505, calls fn_1_8C9C8(k,9,0), fn_1_53A74; same calls, register allocation differs |
+| `rel/rel_91978.cpp` | `fn_1_92038` | 448 | 92.3 | boost table apply (idx*12 at +0x1E4); same stores and virtual slot 0x34 call, max/min select branches differ |
+| `rel/rel_91978.cpp` | `fn_1_921F8` | 124 | 92.5 | boost table clamp-apply; same stores, max select branch layout differs |
+| `rel/rel_91978.cpp` | `fn_1_92274` | 1800 | 76.6 | per-frame boost update: timer, spin rotation (cos/sin, fn_1_17E3C, fn_1_37C78), speed multipliers, impulse; retail aligned stwux frame and dead vec4 word copies, state-in-{5,6} flag materialised differently |
