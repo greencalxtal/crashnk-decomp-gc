@@ -2900,7 +2900,7 @@ rel/rel_0616a4.cpp:
 rel/equiv_061ab4.cpp:
 	.text       start:0x00061AB4 end:0x00061B60
 
-auto/tu_061b60.cpp:
+rel/rel_61b60.cpp:
 	.text       start:0x00061B60 end:0x00062AC0
 
 rel/rel_62ac0.cpp:
