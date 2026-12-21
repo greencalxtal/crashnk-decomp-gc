@@ -4408,7 +4408,7 @@ rel/twins/t_098488.cpp:
 rel/rel_984c4.cpp:
 	.text       start:0x000984C4 end:0x00099DF4
 
-auto/tu_099df4.cpp:
+rel/rel_99df4.cpp:
 	.text       start:0x00099DF4 end:0x0009A170
 
 rel/twins/t_09a170.cpp:
