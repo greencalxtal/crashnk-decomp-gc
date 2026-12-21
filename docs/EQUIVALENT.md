@@ -2763,3 +2763,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_64730.cpp` | `fn_1_64D34` | 308 | 80.8 | steering axis clamp per kart state; same results; float register assignment differs |
 | `rel/rel_64730.cpp` | `fn_1_64E68` | 140 | 69.3 | throttle/brake axes; same results; float register assignment and load order differ |
 | `rel/rel_64730.cpp` | `fn_1_64F4C` | 1116 | 55.8 | steering angle between plane-projected vectors (acos of normalised dot, sign from cross product); same calls and math; retail keeps by-value vector temporaries and schedules differently |
+| `rel/rel_1f3a5c.cpp` | `fn_1_X001F3A5C` | 396 | 97.1 | vvFireComet meta-field registration; same calls; only saved-register assignment of the meta pointer differs |
+| `rel/rel_1f3e80.cpp` | `fn_1_X001F3E80` | 256 | 98.0 | vvFireWork meta-field registration; same calls; only saved-register assignment differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F41CC` | 260 | 96.6 | pool init; same calls and stores; arg register order and branch layout differ |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4330` | 108 | 95.9 | pool reset (never called); zero register reuse differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F439C` | 176 | 99.5 | free-slot release; one register differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
+| `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
+| `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
