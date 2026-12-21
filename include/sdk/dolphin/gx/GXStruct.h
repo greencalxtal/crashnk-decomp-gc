@@ -72,7 +72,7 @@ typedef struct _GXTlutRegion {
 } GXTlutRegion;
 
 typedef struct _GXFogAdjTable {
-	u16 fogVals[10]; // _00
+	u16 r[10];
 } GXFogAdjTable;
 
 #ifdef __cplusplus

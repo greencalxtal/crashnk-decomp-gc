@@ -80,7 +80,7 @@ extern "C" {
 extern void DCFlushRange(void* addr, s32 size);
 extern void fn_800282F4(void* obj, s32 count, s32 size);
 extern void* fn_8005A8B4(void* self);
-extern void fn_8018EB64(void);
+extern void GXFlush(void);
 extern void GXBeginDisplayList(void* buf, s32 size, void* entry);
 extern s32 GXEndDisplayList(void);
 extern u8 lbl_8023A29D;
@@ -107,7 +107,7 @@ extern "C" u8 fn_800B8DA0(Self* self, s32 arg1, s32* arg2, s32 arg3, s32 arg4) {
     if (self->index448 < 0) {
         return 1;
     }
-    fn_8018EB64();
+    GXFlush();
     list = self->table444->lists[self->index448];
     compCount = 0;
     stride = 0;

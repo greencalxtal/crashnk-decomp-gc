@@ -3,7 +3,7 @@
 // fn_1_22D28 is a constructor taking self and returning it: it installs the
 // two vtables (lbl_1_data_328C then lbl_1_data_3254), clears +0x158, builds
 // the sub-objects at +0x159 (fn_1_23C98) and +0x15C (fn_1_23F8C), runs the
-// two SDK/engine initialisers fn_8017456C and fn_80082A2C, then fills four
+// two SDK/engine initialisers PADInit and fn_80082A2C, then fills four
 // 0x54-byte slots: id -1 at +0x44, a flag at +0x48 set when SIProbe(i) is
 // 0x800, and the float at lbl_1_rodata_14088 at +0x54.
 //
@@ -35,7 +35,7 @@ extern float lbl_1_rodata_14088;
 
 void fn_1_23C98(void* p);
 void fn_1_23F8C(void* p);
-void fn_8017456C(void);
+void PADInit(void);
 void fn_80082A2C(void);
 int SIProbe(int channel);
 
@@ -49,7 +49,7 @@ Obj* fn_1_22D28(Obj* self) {
     fn_1_23C98(&self->field159);
     self->field15A = 0;
     fn_1_23F8C(self->field15C);
-    fn_8017456C();
+    PADInit();
     fn_80082A2C();
 
     f = lbl_1_rodata_14088;
