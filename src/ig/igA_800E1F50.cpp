@@ -4,7 +4,7 @@
 // The state object is the same class as in igA_800E327C/igA_800B461C;
 // only the fields touched here are modelled. Reconstructed from the
 // retail disassembly; every call's arguments were traced in the asm
-// (fn_80190384/GXSetChanAmbColor/GXSetChanMatColor read only their first two
+// (GXInitLightColor/GXSetChanAmbColor/GXSetChanMatColor read only their first two
 // arguments, GXSetNumChans only its first; registers past those are
 // leftovers the callees never read).
 
@@ -151,9 +151,9 @@ extern void fn_800A66FC(M44f* m);
 extern void fn_800AD880(igF32* out, igF32* a, igF32* m);
 extern void fn_800AD8E4(igF32* out, igF32* a, igF32* m);
 extern igS8 fn_800E5598(SlotCtx* ctx, igS32 index);
-extern void fn_801900D4(void* lt, igF32 x, igF32 y, igF32 z);
-extern void fn_80190274(void* lt, igF32 x, igF32 y, igF32 z);
-extern void fn_80190384(void* lt, void* color);
+extern void GXInitLightAttnK(void* lt, igF32 x, igF32 y, igF32 z);
+extern void GXInitLightPos(void* lt, igF32 x, igF32 y, igF32 z);
+extern void GXInitLightColor(void* lt, void* color);
 extern void GXSetChanAmbColor(igS32 stage, void* color);
 extern void GXSetChanMatColor(igS32 stage, void* color);
 extern void GXSetNumChans(igS32 stage);
@@ -322,7 +322,7 @@ extern "C" void fn_800E205C(State* self) {
                     outVec[0] *= lbl_801E74BC;
                     outVec[1] *= lbl_801E74BC;
                     outVec[2] *= lbl_801E74BC;
-                    fn_80190274(lt, outVec[0], outVec[1], outVec[2]);
+                    GXInitLightPos(lt, outVec[0], outVec[1], outVec[2]);
                     GXInitLightAttn(lt, lbl_801E74A8, lbl_801E74A4, lbl_801E74A4,
                                     lbl_801E74A8, lbl_801E74A4, lbl_801E74A4);
                     break;
@@ -331,7 +331,7 @@ extern "C" void fn_800E205C(State* self) {
                     vec[1] = entry->dirB[1];
                     vec[2] = entry->dirB[2];
                     fn_800AD8E4(outVec, vec, entry->mtx);
-                    fn_80190274(lt, outVec[0], outVec[1], outVec[2]);
+                    GXInitLightPos(lt, outVec[0], outVec[1], outVec[2]);
                     GXInitLightSpot(lt, lbl_801E74C0, 3);
                     GXInitLightAttn(lt, lbl_801E74A8, lbl_801E74A4, lbl_801E74A4,
                                     entry->attn[0], entry->attn[1], entry->attn[2]);
@@ -341,21 +341,21 @@ extern "C" void fn_800E205C(State* self) {
                     vec[1] = entry->dirB[1];
                     vec[2] = entry->dirB[2];
                     fn_800AD8E4(outVec, vec, entry->mtx);
-                    fn_80190274(lt, outVec[0], outVec[1], outVec[2]);
+                    GXInitLightPos(lt, outVec[0], outVec[1], outVec[2]);
                     vec[0] = entry->dirA[0];
                     vec[1] = entry->dirA[1];
                     vec[2] = entry->dirA[2];
                     fn_800AD880(outVec, vec, entry->mtx);
                     GXInitLightDir(lt, outVec[0], outVec[1], outVec[2]);
                     GXInitLightSpot(lt, (igF32)(lbl_801E74C8 * (igF64)entry->f4C), 3);
-                    fn_801900D4(lt, entry->attn[0], entry->attn[1], entry->attn[2]);
+                    GXInitLightAttnK(lt, entry->attn[0], entry->attn[1], entry->attn[2]);
                     break;
                 }
                 colour[0] = clamp255Byte(diffR);
                 colour[1] = clamp255Byte(diffG);
                 colour[2] = clamp255Byte(diffB);
                 colour[3] = clamp255Byte(light->v1[3]);
-                fn_80190384(lt, colour);
+                GXInitLightColor(lt, colour);
                 GXLoadLightObjImm(lt, lbl_8023B774.table[(igS32)entry->slotDiffuse]);
             }
 
@@ -413,7 +413,7 @@ extern "C" void fn_800E205C(State* self) {
                 colour[1] = clamp255Byte(specG);
                 colour[2] = clamp255Byte(specB);
                 colour[3] = clamp255Byte(light->v1[3]);
-                fn_80190384(lt, colour);
+                GXInitLightColor(lt, colour);
                 GXLoadLightObjImm(lt, lbl_8023B774.table[(igS32)entry->slotSpecular]);
             }
         }

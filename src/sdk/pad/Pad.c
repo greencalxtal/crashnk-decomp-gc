@@ -804,7 +804,8 @@ BOOL __PADRumbleDisabled;
 u32 __PADUnknown720;
 u32 __PADSpec;
 
-BOOL __PADDisableRumble(BOOL disable)
+// Retail ai.c AIRegisterDMACallback (first function of the AI range); the "rumble flag" is its callback slot.
+BOOL AIRegisterDMACallback(BOOL disable)
 {
     BOOL enabled;
     BOOL prev;

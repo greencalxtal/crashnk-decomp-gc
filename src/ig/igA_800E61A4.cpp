@@ -153,8 +153,8 @@ extern void GXSetIndTexCoordScale(s32 a, s32 b, s32 c);
 extern void fn_80191A14(s32 a, s32 b);
 extern void GXSetNumIndStages(s32 a);
 extern void GXSetNumTexGens(s32 a);
-extern void fn_80190F18(void* obj, s32 id);
-extern void fn_80190FB4(void* obj, s32 slot);
+extern void GXLoadTexObj(void* obj, s32 id);
+extern void GXLoadTlut(void* obj, s32 slot);
 extern void GXSetTevSwapMode(s32 stage, s32 a, s32 b);
 extern void GXSetTevSwapModeTable(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void GXSetTevOrder(s32 stage, s32 coord, s32 map, s32 chan);
@@ -282,7 +282,7 @@ extern "C" void fn_800E6308(Material* self) {
                     GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width, (igU16)tex->height,
                                    tex->format, lbl_80212D24[tex->wrapS], lbl_80212D24[tex->wrapT],
                                    tex->mipmap != 0, cursor);
-                    fn_80190FB4(tex->obj6C, cursor);
+                    GXLoadTlut(tex->obj6C, cursor);
                     break;
                 }
                 cursor++;
@@ -311,7 +311,7 @@ extern "C" void fn_800E6308(Material* self) {
                         GXInitTexObjCI(tex->texObj, tex->data, (igU16)tex->width,
                                        (igU16)tex->height, tex->format, lbl_80212D24[tex->wrapS],
                                        lbl_80212D24[tex->wrapT], tex->mipmap != 0, cursor2);
-                        fn_80190FB4(tex->obj6C, cursor2);
+                        GXLoadTlut(tex->obj6C, cursor2);
                         break;
                     }
                     cursor2++;
@@ -328,7 +328,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 
     s32 k;
@@ -343,7 +343,7 @@ extern "C" void fn_800E6308(Material* self) {
             continue;
         Tex* tex = &self->texPool->tex[ti];
         tex->mapId = lbl_8023B750.values[fn_800E5598(&lbl_8023B750, j + 16)];
-        fn_80190F18(tex->texObj, tex->mapId);
+        GXLoadTexObj(tex->texObj, tex->mapId);
     }
 }
 

@@ -7537,8 +7537,14 @@ ig/igA_800B461C.cpp:
 ig/igA_800B4F88.cpp:
 	.text       start:0x800B4F88 end:0x800B4F90
 
+ig/igA_800B4F90.cpp:
+	.text       start:0x800B4F90 end:0x800B8BC0
+
 main/twins/t_800b8bc0.cpp:
 	.text       start:0x800B8BC0 end:0x800B8BC4
+
+ig/igA_800B8BC4.cpp:
+	.text       start:0x800B8BC4 end:0x800B8D80
 
 main/twins/t_800b8d80.cpp:
 	.text       start:0x800B8D80 end:0x800B8DA0
@@ -7548,6 +7554,9 @@ ig/igA_800B8DA0.cpp:
 
 main/twins/t_800b90ac.cpp:
 	.text       start:0x800B90AC end:0x800B90B4
+
+ig/igA_800B90B4.cpp:
+	.text       start:0x800B90B4 end:0x800B92A8
 
 main/twins/t_800b92a8.cpp:
 	.text       start:0x800B92A8 end:0x800B92D0
@@ -8636,6 +8645,9 @@ main/twins/t_800e4b50.cpp:
 main/twins/t_800e4b54.cpp:
 	.text       start:0x800E4B54 end:0x800E4B5C
 
+ig/igA_800E4B5C.cpp:
+	.text       start:0x800E4B5C end:0x800E54D0
+
 main/twins/t_800e54d0.cpp:
 	.text       start:0x800E54D0 end:0x800E54E0
 
@@ -8671,6 +8683,9 @@ main/twins/t_800e914c.cpp:
 
 main/twins/t_800e99dc.cpp:
 	.text       start:0x800E99DC end:0x800E99E0
+
+ig/igA_800E99E0.cpp:
+	.text       start:0x800E99E0 end:0x800EA480
 
 main/twins/t_800eab38.cpp:
 	.text       start:0x800EAB38 end:0x800EAB48
@@ -9117,6 +9132,9 @@ ig/igMeta_800F4E6C.cpp:
 main/twins/t_800f4f88.cpp:
 	.text       start:0x800F4F88 end:0x800F4FD4
 
+ig/igA_800F4FD4.cpp:
+	.text       start:0x800F4FD4 end:0x800F53D4
+
 main/twins/t_800f53d4.cpp:
 	.text       start:0x800F53D4 end:0x800F53FC
 
@@ -9317,6 +9335,9 @@ main/twins/t_800fcf30.cpp:
 
 ig/igMeta_800FCF50.cpp:
 	.text       start:0x800FCF50 end:0x800FE7FC
+
+ig/igMeta_800FE7FC.cpp:
+	.text       start:0x800FE7FC end:0x800FFC70
 
 main/twins/t_800ffc70.cpp:
 	.text       start:0x800FFC70 end:0x800FFCD0
@@ -11499,6 +11520,9 @@ main/twins/t_80147c00.cpp:
 main/twins/t_80147c5c.cpp:
 	.text       start:0x80147C5C end:0x80147C6C
 
+ig/igA_80147C6C.cpp:
+	.text       start:0x80147C6C end:0x80147DD4
+
 main/twins/t_80147dd4.cpp:
 	.text       start:0x80147DD4 end:0x80147DFC
 
@@ -12240,6 +12264,15 @@ sdk/mix/mix.c:
 main/twins/t_8016b44c.cpp:
 	.text       start:0x8016B44C end:0x8016B450
 
+sdk/mix/mix_ctl.c:
+	.text       start:0x8016B450 end:0x8016D468
+	.data       start:0x802254C0 end:0x80226080
+	.bss        start:0x802429E8 end:0x802441E8
+	.sbss       start:0x802975C8 end:0x802975D4
+
+sdk/mtx/mtx.c:
+	.text       start:0x8016D468 end:0x8016D79C
+
 sdk/dvd/dvdlow.c:
 	.text       start:0x8016D79C end:0x8016E5DC
 	.bss        start:0x802441E8 end:0x802442C0
@@ -12318,6 +12351,11 @@ sdk/ax/AXCL.c:
 	.bss        start:0x80247380 end:0x80247980
 	.sbss       start:0x802977E8 end:0x80297800
 
+sdk/ax/AXOut.c:
+	.text       start:0x80178F2C end:0x801795EC
+	.bss        start:0x80247980 end:0x8024C1A0
+	.sbss       start:0x80297800 end:0x80297820
+
 sdk/ax/AXSPB.c:
 	.text       start:0x801795EC end:0x80179AB4
 	.bss        start:0x8024C1A0 end:0x8024C1D8
@@ -12334,6 +12372,28 @@ main/twins/t_8017a420.cpp:
 
 main/twins/t_8017a664.cpp:
 	.text       start:0x8017A664 end:0x8017A668
+
+sdk/os/OSAlarm.c:
+	.text       start:0x8017B358 end:0x8017BA08
+	.sbss       start:0x80297898 end:0x802978A0
+
+sdk/os/OSAlloc.c:
+	.text       start:0x8017BA08 end:0x8017C078
+	.data       start:0x8022A5E8 end:0x8022A904
+	.sdata      start:0x80297450 end:0x80297458
+	.sbss       start:0x802978A0 end:0x802978B0
+
+sdk/os/OSArena.c:
+	.text       start:0x8017C078 end:0x8017C0E4
+	.sdata      start:0x80297458 end:0x80297460
+	.sbss       start:0x802978B0 end:0x802978B8
+
+sdk/os/OSAudioSystem.c:
+	.text       start:0x8017C0E4 end:0x8017C378
+	.data       start:0x8022A980 end:0x8022AA00
+
+sdk/os/OSCache.c:
+	.text       start:0x8017C378 end:0x8017C470
 
 sdk/os/OSContext.c:
 	.text       start:0x8017C7DC end:0x8017D04C
@@ -12352,6 +12412,10 @@ sdk/os/OSInterrupt.c:
 
 main/twins/t_8017ecc4.cpp:
 	.text       start:0x8017ECC4 end:0x8017ECCC
+
+sdk/os/OSReset.c:
+	.text       start:0x80180510 end:0x8018081C
+	.sbss       start:0x802978E0 end:0x80297918
 
 sdk/os/OSRtc.c:
 	.text       start:0x8018081C end:0x80181220
@@ -12413,22 +12477,53 @@ sdk/gx/GXInit.c:
 sdk/gx/GXFifo.c:
 	.text       start:0x8018D194 end:0x8018D988
 
-sdk/gx/GXAttr.c:
+sdk/gx/GXAttr_a.c:
 	.text       start:0x8018D988 end:0x8018DE30
 	.data       start:0x8022C330 end:0x8022C398
 
+sdk/gx/GXAttr.c:
+	.text       start:0x8018E74C end:0x8018EAF8
+	.data       start:0x8022C420 end:0x8022C490
+
 sdk/gx/GXMisc.c:
-	.text       start:0x8018EFE8 end:0x8018F0EC
+	.text       start:0x8018EAF8 end:0x8018F0EC
+	.sbss       start:0x80297998 end:0x802979AC
 
 sdk/gx/GXGeometry.c:
 	.text       start:0x8018F0EC end:0x8018F4BC
 
 sdk/gx/GXFrameBuf.c:
-	.text       start:0x8018F4BC end:0x80190080
+	.text       start:0x8018F4BC end:0x801900B8
 	.sdata2     start:0x80298200 end:0x80298210
 
+sdk/gx/GXLight.c:
+	.text       start:0x801900B8 end:0x80190390
+	.data       start:0x8022C9B8 end:0x8022C9D8
+	.sdata2     start:0x80298210 end:0x80298258
+
+sdk/gx/GXLightImm.c:
+	.text       start:0x80190390 end:0x8019040C
+
+sdk/gx/GXLightChan.c:
+	.text       start:0x8019040C end:0x80190704
+
 sdk/gx/GXTexture.c:
-	.text       start:0x80191170 end:0x801912E0
+	.text       start:0x80190704 end:0x801912E0
+	.data       start:0x8022C9D8 end:0x8022CC00
+	.sdata      start:0x802974B8 end:0x802974F8
+	.sdata2     start:0x80298258 end:0x80298280
+
+sdk/gx/GXBump.c:
+	.text       start:0x80191D70 end:0x80191D94
+
+sdk/gx/GXTev.c:
+	.text       start:0x80191D94 end:0x80192490
+	.data       start:0x8022CC00 end:0x8022CC78
+
+sdk/gx/GXPixel.c:
+	.text       start:0x80192490 end:0x801929D8
+	.data       start:0x8022CC78 end:0x8022CC98
+	.sdata2     start:0x80298288 end:0x802982C0
 
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
@@ -12639,6 +12734,9 @@ main/twins/t_801b5b34.cpp:
 
 main/twins/t_801b7d38.cpp:
 	.text       start:0x801B7D38 end:0x801B7D3C
+
+cri/cri_801b7d3c.cpp:
+	.text       start:0x801B7D3C end:0x801B999C
 
 cri/cri_801bb2c0.cpp:
 	.text       start:0x801BB2C0 end:0x801BCE54

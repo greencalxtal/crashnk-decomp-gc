@@ -31,7 +31,12 @@ with tempfile.TemporaryDirectory() as repo:
     assert denied("GH_TOKEN=x git push origin main 2>&1 | tail -1", repo)
     assert denied(f"cd {repo} && git push origin HEAD:main", "/")
     assert denied(f"git -C {repo} push origin HEAD:main", "/")
+    git("branch", "-M", "main")
+    assert denied("git push", repo)                        # current branch is main
+    assert denied("git push origin HEAD 2>&1", repo)
+    assert denied("git push -u origin +main", repo)
     assert not denied("git push origin factory/j1", repo)
+    assert not denied("git push origin main:factory/j1", repo)
     assert not denied("git log origin/main", repo)
     assert denied("tools/factory/fac start", repo)
     assert not denied("tools/factory/fac run --dry-run", repo)
