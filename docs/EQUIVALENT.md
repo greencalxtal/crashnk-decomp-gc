@@ -2780,3 +2780,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `auto/tu_01b8b8.cpp` | `fn_1_1B8B8` | 180 | 93.6 | camera blend of two floats; same formula, no fused multiply; factor register and literal reload differ |
+| `auto/tu_01b8b8.cpp` | `fn_1_1B96C` | 352 | 64.6 | vector version; retail keeps dead stack temporaries of the vector operators, ours does not |
+| `auto/tu_01bafc.cpp` | `fn_1_1BAFC` | 400 | 91.8 | parameter block constructor; same stores and calls; vtable store address setup differs |
+| `auto/tu_01be50.cpp` | `fn_1_1BF24` | 284 | 99.4 | camera switch test; two saved registers swapped |
+| `auto/tu_01be50.cpp` | `fn_1_1C040` | 1008 | 98.8 | camera scoring; register assignment differs |
+| `auto/tu_01c4e8.cpp` | `fn_1_1C4E8` | 244 | 86.6 | parameter block constructor; same as `fn_1_1BAFC` |
+| `auto/tu_01c718.cpp` | `fn_1_1C718` | 464 | 58.2 | rail camera update; retail keeps extra vector copies on the stack; `pos.z` sum is not fused (1 ulp) |
+| `auto/tu_01c944.cpp` | `fn_1_1C944` | 200 | 90.6 | rail path binding; register assignment differs |
+| `auto/tu_01c944.cpp` | `fn_1_1CA0C` | 488 | 73.5 | first path point in range; retail keeps extra vector copies on the stack |
+| `auto/tu_01c944.cpp` | `fn_1_1CBF4` | 408 | 68.5 | current path point in range; retail keeps extra vector copies on the stack |
