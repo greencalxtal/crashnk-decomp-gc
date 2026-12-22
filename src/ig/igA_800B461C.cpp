@@ -154,7 +154,7 @@ extern "C" void fn_800B461C(Self* self, Alt* alt) {
         }
         if (w & 4)
             ref->flags |= 4;
-        ref->flags |= (w >> 19) & 0x78;
+        ref->flags |= (w >> 13) & 0x78;
         if ((w >> 20) & 3)
             ref->flags |= 0x40;
     }
