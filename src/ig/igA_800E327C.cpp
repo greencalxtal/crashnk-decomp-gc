@@ -62,7 +62,7 @@ extern void PSMTXTranspose(const Mtx34 src, Mtx34 dst);
 
 extern void fn_800282F4(MatrixStack* stack, igS32 count, igS32 size);
 extern void fn_800A6E3C(M44* dst, M44* src);
-extern void fn_800DF858();
+extern void fn_800DF858(void*, void*);
 extern void fn_8013ED60(MatrixStack* stack, igS32 value);
 extern void fn_8013EE54(MatrixStack* stack, igS32 value);
 extern void GXSetProjection(M44* mtx, igS32 id);
@@ -447,9 +447,9 @@ extern "C" void fn_800E3EF4(MatrixState* self) {
     vcall350(self, -1);
 }
 
-extern "C" void fn_800E4010(MatrixState* self) {
+extern "C" void fn_800E4010(MatrixState* self, void* arg) {
     igS32 i;
-    fn_800DF858();
+    fn_800DF858(self, arg);
     vcall36C(self, 1);
     for (i = 0; i < 0x10; i++) {
         fn_800E9928(self, i, 0);

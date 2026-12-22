@@ -57,11 +57,11 @@ extern "C" void fn_800AA710(S* dst, S* src) {
 #ifndef PORT
 // 0x800AA784: forwards to the skinning helper.
 extern "C" {
-extern void fn_800A9C14();
+extern void fn_800A9C14(void*, void*);
 }
 
-extern "C" void fn_800AA784() {
-    fn_800A9C14();
+extern "C" void fn_800AA784(void* self, void* arg) {
+    fn_800A9C14(self, arg);
 }
 
 // 0x800AA7A4: empty.

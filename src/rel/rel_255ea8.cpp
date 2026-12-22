@@ -3,13 +3,13 @@
 // reads 4 bytes and byte-swaps them in place.
 
 extern "C" {
-void fn_1_237C94(void*);
+void fn_1_237C94(void*, char*);
 void fn_1_237DA8(void*, int);
 
 char* fn_1_255EA8(char* self, char* value) {
     int kind = *(int*)(self + 0xC);
     if (kind == 0) {
-        fn_1_237C94(*(void**)(self + 0x78));
+        fn_1_237C94(*(void**)(self + 0x78), value);
     } else if (kind == 1) {
         fn_1_237DA8(*(void**)(self + 0x78), 4);
         unsigned char* b = (unsigned char*)value;

@@ -8,8 +8,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" void fn_1_BC0BC(void*);
+extern "C" void fn_1_BC0BC(void*, void*);
 
-extern "C" void fn_1_BC180(char* self) {
-    fn_1_BC0BC(self - 48);
+extern "C" void fn_1_BC180(char* self, void* a2) {
+    fn_1_BC0BC(self - 48, a2);
 }

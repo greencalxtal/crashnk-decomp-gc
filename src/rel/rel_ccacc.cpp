@@ -174,7 +174,7 @@ u8 fn_1_7FF08(Manager* manager, u32 a, s32 index);
 s32 fn_1_801E8(Manager* manager, u32 b, s32 index);
 u32 fn_1_1031B8(void* manager, const char* name, const Vec3* pos, s32 a,
                 s32 b, f32 f1, f32 f2);
-void fn_1_184708(u32 id, f32 value);
+void fn_1_184708(void* self, void* arg);
 void fn_1_CD800(f32* out, const f32* in);
 void fn_1_6C33C(Handle* w, const Vec3* v);
 void fn_1_6C3A8(Handle* w, const f32* m);
@@ -191,7 +191,7 @@ static void setColor(Handle* w, f32 r, f32 g, f32 b, f32 value) {
     o->fEC = r;
     o->fF0 = g;
     o->fF4 = b;
-    fn_1_184708(o->f1C, value);
+    fn_1_184708((void*)o->f1C, o);
 }
 
 void fn_1_CCACC(Self* self) {

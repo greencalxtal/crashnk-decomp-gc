@@ -60,7 +60,7 @@ extern "C" void fn_1_57184(void* self);
 extern "C" void fn_1_573D4(void* self, s32 a);
 extern "C" void fn_1_579A8(void* self, s32 a);
 extern "C" void fn_1_57B2C(void* self, s32 a);
-extern "C" void fn_1_8B334(s32 a);
+extern "C" void fn_1_8B334(s32 a, f32*, void*);
 extern "C" void fn_1_944E4(void* a, s32 b);
 extern "C" void fn_1_B52BC(s32 a);
 extern "C" void fn_1_C1530(void* a, s32 b, s32 c);
@@ -165,12 +165,12 @@ extern "C" void fn_1_53A74(void* self) {
 
 // 0x53AAC: place the object at a world position and update its option/RNG
 // bookkeeping for the current race state.
-extern "C" void fn_1_53AAC(u8* self, f32* pos) {
+extern "C" void fn_1_53AAC(u8* self, f32* pos, void* arg2) {
     f32 f2;
     f32 f1;
     f32 f0;
 
-    fn_1_8B334(S32(self, 0x78));
+    fn_1_8B334(S32(self, 0x78), pos, arg2);
     f2 = pos[0];
     f1 = pos[1];
     f0 = pos[2];

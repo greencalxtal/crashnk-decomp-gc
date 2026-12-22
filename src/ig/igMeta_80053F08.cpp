@@ -8,7 +8,7 @@ extern igU8 lbl_80233518[];  // class block: meta object at +0x98, names after
 extern void* lbl_802335F8;    // igMetaField class meta
 extern igU8 lbl_801F9C38[];   // registration tables
 
-void fn_8001F2FC(igS32 value);
+void fn_8001F2FC(void* field, igS32 value);
 void fn_8002153C(igS32 value);
 void fn_80031D30(void* object, void* name);
 void* fn_80031EB0(void*);
@@ -86,10 +86,8 @@ extern "C" void fn_80053F08() {
     field->_38 = lbl_802335F8;
     field->_3C = 0;
     field->_28 = 1;
-    fn_80056674(meta, first + 2, 0, lbl_802335F8);
-    fn_8001F2FC(1);
-    fn_80056674(meta, first + 3);
-    fn_8001F2FC(1);
+    fn_8001F2FC(fn_80056674(meta, first + 2, 0, lbl_802335F8), 1);
+    fn_8001F2FC(fn_80056674(meta, first + 3), 1);
 
     value = fn_80056688(meta, lbl_801F9C38 + 0x108);
     index = findIndex(meta, value);
@@ -100,8 +98,7 @@ extern "C" void fn_80053F08() {
     aux->_1C = (void*)(lbl_80233518 + 0xB4);
     fn_800565F4(meta, index, aux);
 
-    fn_80056674(meta, first + 4);
-    fn_8001F2FC(1);
+    fn_8001F2FC(fn_80056674(meta, first + 4), 1);
     fn_80056674(meta, first + 5);
     fn_80045A94(0, -1);
     field = (Field*)fn_80056674(meta, first + 6);

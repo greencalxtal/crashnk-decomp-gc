@@ -67,7 +67,7 @@ extern void* lbl_1_bss_453FC;    // word: nonzero asks fn_1_10D200 to run
 extern void* lbl_802329D4;       // DOL global: loader state G
 extern char lbl_1_data_19B4[];   // name constant in .data
 extern void fn_1_6FE4();
-extern void fn_80064CCC();
+extern void fn_80064CCC(void*);
 extern void fn_1_10D200(void* arg0, u8 arg1);
 extern void fn_1_12A3C();
 extern void fn_1_12BA4(void** out);
@@ -165,7 +165,7 @@ extern "C" void fn_1_73CC(LoaderObj* self) {
 
     LoadState* g = (LoadState*)lbl_802329D4;
     if (g->f18 != 0) {
-        fn_80064CCC();
+        fn_80064CCC(g);
     }
 
     // Post-load pass: a finished handler entry (kind 2 first runs fn_1_7B6C)

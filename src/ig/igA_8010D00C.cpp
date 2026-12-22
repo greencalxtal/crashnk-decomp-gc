@@ -13,7 +13,7 @@
 typedef unsigned int u32;
 typedef unsigned char u8;
 
-extern "C" void fn_800A67F4(void* matrix);
+extern "C" void fn_800A67F4(void* matrix, u32, u32);
 
 /* Retail reads the sign through a stack float; a union keeps the same
  * store/load shape and does not depend on byte order. */
@@ -106,7 +106,7 @@ extern "C" void fn_800B106C(float* box, igObject* obj);
 
 /* Rebuilds the cached matrix and remembers the entries it came from. */
 extern "C" void fn_8010D00C(igCullObject* self, u32 a, u32 b) {
-    fn_800A67F4(self->_1DC);
+    fn_800A67F4(self->_1DC, a, b);
     self->_21C = a;
     self->_220 = b;
 }

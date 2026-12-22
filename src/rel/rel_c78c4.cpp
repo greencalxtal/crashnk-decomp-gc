@@ -53,17 +53,17 @@ extern void* lbl_1_bss_730;
 extern Counted* lbl_1_bss_36DB4;
 extern u32 lbl_1_data_11900;
 
-void fn_1_C3974(void* self, void* a, void* b, void* c, s32 d, f32 e);
+void fn_1_C3974(void* self, void* a, void* b, void* c, void* d, s32 e, f32 f);
 void fn_1_C3AEC(void* self, s32 flags);
 void fn_80006E00(void* self);
 
-void* fn_1_C78C4(void* self, void* a, void* b, void* c) {
+void* fn_1_C78C4(void* self, void* a, void* b, void* c, void* d) {
     Obj* o = (Obj*)self;
     Mgr* mgr = lbl_1_bss_3ECF0;
     void* sub;
     f32 r;
 
-    fn_1_C3974(self, a, b, c, 0x30, mgr->unk4C);
+    fn_1_C3974(self, a, b, c, d, 0x30, mgr->unk4C);
     o->vt = &lbl_1_data_11900;
     o->vt30 = (u8*)&lbl_1_data_11900 + 0x10;
     o->unk74 = mgr->unk50;

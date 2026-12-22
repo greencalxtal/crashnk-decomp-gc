@@ -13,7 +13,7 @@
 extern "C" igContext* lbl_802329D0;
 extern "C" igU8 lbl_80232915;
 extern "C" char lbl_801EF910[];
-extern "C" igS32 fn_8004E494();
+extern "C" igS32 fn_8004E494(void*);
 extern "C" void fn_80016ED4(igArenaMemoryPool* pool);
 extern "C" void fn_800149E8(igS32* out, igArenaMemoryPool* pool, igS32 index, igU32 start, igU32 end);
 extern "C" int fn_800643C8(const char* fmt, ...);
@@ -24,7 +24,7 @@ extern "C" int fn_80014830(igArenaMemoryPool* pool) {
     int i;
     int result = 0;
     if (*(igU8*)lbl_802329D0 != 0)
-        pool->_64 = fn_8004E494();
+        pool->_64 = fn_8004E494(pool);
     fn_80016ED4(pool);
     if (pool->_50 != 0)
         return 0;

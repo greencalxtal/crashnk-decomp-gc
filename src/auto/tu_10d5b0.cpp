@@ -56,9 +56,9 @@ extern "C" f32 lbl_1_rodata_15F70;
 extern "C" f32 lbl_1_rodata_15F74;
 extern "C" f32 lbl_1_rodata_15F78;
 
-extern "C" void fn_1_EC7E0(void*);
+extern "C" void fn_1_EC7E0(void*, void*);
 extern "C" void fn_1_ECF48(void*, void*, void*);
-extern "C" void fn_1_EC9BC(void*);
+extern "C" void fn_1_EC9BC(void*, void*);
 extern "C" void fn_1_ED0E8(void*, void*);
 extern "C" void fn_1_EA394(void*, void*);
 extern "C" void fn_1_EA4AC(void*, void*);
@@ -114,8 +114,8 @@ struct Ref {
     operator void*() { return p; }
 };
 
-extern "C" void* fn_1_10D5B0(void* self) {
-    fn_1_EC7E0(self);
+extern "C" void* fn_1_10D5B0(void* self, void* mgr) {
+    fn_1_EC7E0(self, mgr);
     PTR(self, 4) = lbl_1_data_16510;
     PTR(self, 0x58) = 0;
     PTR(self, 0x5C) = 0;
@@ -401,7 +401,7 @@ extern "C" void fn_1_10E258(void* self, void* v) {
     F32(self, 0x54) = F32(v, 0xC);
     void* o = PTR(PTR(self, 0x58), 8);
     if (o != 0) {
-        fn_1_EC9BC(o);
+        fn_1_EC9BC(o, v);
     }
 }
 

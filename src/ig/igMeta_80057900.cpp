@@ -17,8 +17,8 @@ extern "C" void fn_80056738(igMetaObject* meta, void* names, void* slots,
 extern "C" igS32 fn_80056B18(igMetaObject* meta, void* table);
 extern "C" void fn_80069550(igMetaField* field, igS32 value);
 extern "C" void fn_80045A94(igS32 value);
-extern "C" void fn_8001F2FC(igS32 value);
-extern "C" void fn_80072D28(igS32 value);
+extern "C" void fn_8001F2FC(void* field, igS32 value);
+extern "C" void fn_80072D28(void* field, igS32 value);
 
 // Runtime meta field: only the members this initialiser writes.
 struct MetaField {
@@ -45,8 +45,7 @@ extern "C" void fn_80057900(void) {
     field(meta, first + 1)->_26 = 0;
     fn_80045A94(-1);
 
-    fn_80056674(meta, first + 5);
-    fn_8001F2FC(1);
+    fn_8001F2FC(fn_80056674(meta, first + 5), 1);
     fn_80056674(meta, first + 7);
     fn_80069550((igMetaField*)0, 0);
 
@@ -84,8 +83,7 @@ extern "C" void fn_80057900(void) {
     field(meta, first + 0x14)->_26 = 0;
     field(meta, first + 0x15)->_26 = 0;
     field(meta, first + 0x16)->_26 = 0;
-    fn_80056674(meta, first + 0x17);
-    fn_80072D28(4);
+    fn_80072D28(fn_80056674(meta, first + 0x17), 4);
     field(meta, first + 0x18)->_26 = 0;
     fn_80056738(meta, lbl_801FA228 + 0x1D4, lbl_801FA228 + 0x238,
                 lbl_801FA228 + 0x29C, first);

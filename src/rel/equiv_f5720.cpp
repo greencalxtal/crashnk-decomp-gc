@@ -33,7 +33,7 @@ extern "C" f32 lbl_1_rodata_15B68;
 extern "C" f32 lbl_1_rodata_15B6C;
 extern "C" f32 lbl_1_rodata_15B70;
 
-extern "C" void fn_1_EFBC4(void* self);
+extern "C" void fn_1_EFBC4(void* self, void* mgr);
 extern "C" void fn_80007024(void* p, void* fn, void* arg, s32 a, s32 b);
 extern "C" void* fn_1_E56D0(void* a);
 extern "C" s32 fn_1_9F9C(void* a, void* b);
@@ -144,9 +144,9 @@ extern "C" void fn_1_F5720(void* self, void** arg1, void* arg2) {
 }
 
 // 0xF5AE4: constructor of the HUD map widget.
-extern "C" void fn_1_F5AE4(u8* self) {
+extern "C" void fn_1_F5AE4(u8* self, void* mgr) {
     void* obj;
-    fn_1_EFBC4(self);
+    fn_1_EFBC4(self, mgr);
     PTR(self, 4) = lbl_1_data_14798;
     S32(self, 0x5C) = 0;
     S32(self, 0x60) = 0;

@@ -88,8 +88,8 @@ extern const f32 lbl_1_rodata_146A8;
 extern const f32 lbl_1_rodata_146AC;
 extern const f32 lbl_1_rodata_146B0;
 
-void fn_1_5821C(void* p);
-void fn_1_57614(void* p);
+void fn_1_5821C(void* p, void*);
+void fn_1_57614(void* p, void*);
 void fn_1_59508(void* p);
 void fn_1_5950C(void* p);
 void fn_800590E4(void*);
@@ -133,9 +133,9 @@ void fn_1_1DE2B8(s32 h, Fx* fx);
 u8 fn_1_1DD040(s32 v);
 }
 
-extern "C" void fn_1_58268(void* self) { fn_1_5821C((u8*)self - 0x30); }
+extern "C" void fn_1_58268(void* self, void* a2) { fn_1_5821C((u8*)self - 0x30, a2); }
 
-extern "C" void fn_1_58270(void* self) { fn_1_57614((u8*)self - 0x30); }
+extern "C" void fn_1_58270(void* self, void* a2) { fn_1_57614((u8*)self - 0x30, a2); }
 
 // Owning reference: retail keeps each one on the stack and releases it at scope end.
 struct Ref {

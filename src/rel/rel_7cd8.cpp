@@ -25,7 +25,7 @@ extern "C" {
 extern void* lbl_1_bss_730;
 extern char lbl_1_data_D58[];
 
-void* fn_1_13B96C(void*, u32);
+void* fn_1_13B96C(void*, void*, u32);
 void fn_1_13C8AC(void*, void*, void*);
 void* fn_1_136A10(void*, int);
 void* fn_1_178AA4(void*, void*);
@@ -78,7 +78,7 @@ static inline void* payload_of(void* slot) {
 }
 
 extern "C" void fn_1_7CD8(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;
@@ -130,7 +130,7 @@ extern "C" void fn_1_7CD8(void* self, Request* a) {
 }
 
 extern "C" void fn_1_7F9C(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;
@@ -156,7 +156,7 @@ extern "C" void fn_1_7F9C(void* self, Request* a) {
 }
 
 extern "C" void fn_1_80F0(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;
@@ -176,7 +176,7 @@ extern "C" void fn_1_80F0(void* self, Request* a) {
 }
 
 extern "C" void fn_1_8204(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;
@@ -195,7 +195,7 @@ extern "C" void fn_1_8204(void* self, Request* a) {
 }
 
 extern "C" void fn_1_8324(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;
@@ -210,7 +210,7 @@ extern "C" void fn_1_8324(void* self, Request* a) {
 }
 
 extern "C" void fn_1_8404(void* self, Request* a) {
-    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a->flags | 1);
+    void* slot = fn_1_13B96C(*(void**)((char*)self + 4), a, a->flags | 1);
     if (slot == 0) {
         a->state = 4;
         return;

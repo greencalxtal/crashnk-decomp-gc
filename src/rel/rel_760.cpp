@@ -66,7 +66,7 @@ extern void* lbl_1_bss_28B0;
 extern u32 lbl_1_bss_734;
 extern u8 lbl_1_data_588[];
 
-void fn_1_3EF4();
+void fn_1_3EF4(void*);
 void* fn_1_136A10(void* pool, int zero);
 void fn_1_144944(void* alloc, void* a, void* b);
 u32 fn_8004B198(int a, int b);
@@ -137,7 +137,7 @@ void fn_8004B2E0(u32 flag);
     }
 
 extern "C" void fn_1_760(BootMgr* mgr, void* a, void* b) {
-    fn_1_3EF4();
+    fn_1_3EF4(mgr);
     VObj* alloc = (VObj*)fn_1_136A10(mgr->_54, 0);
     fn_1_144944(alloc, a, b);
     lbl_1_bss_734 = fn_8004B198(1, 1);

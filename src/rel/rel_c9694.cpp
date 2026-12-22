@@ -44,7 +44,7 @@ extern char lbl_1_data_11A48;
 extern float lbl_1_rodata_154A0;
 extern float lbl_1_rodata_154A4;
 void fn_1_1031B8(void* pool, void* desc, int a, int b, int c, float f1, float f2);
-void fn_1_184708(void* p);
+void fn_1_184708(void* self, void* arg);
 void fn_1_6C160(void* p, int a, int b);
 void fn_1_C325C(void* self);
 
@@ -63,7 +63,7 @@ void fn_1_C9694(Obj* self) {
             in->fEC = lbl_1_rodata_154A0;
             in->fF0 = lbl_1_rodata_154A0;
             in->fF4 = lbl_1_rodata_154A0;
-            fn_1_184708(in->unk1C);
+            fn_1_184708((void*)in->unk1C, in);
             fn_1_6C160(self->unk14, 3, 0);
         } else {
             in = *(Inner**)self->unk14;
@@ -71,7 +71,7 @@ void fn_1_C9694(Obj* self) {
             in->fEC = lbl_1_rodata_154A0;
             in->fF0 = lbl_1_rodata_154A0;
             in->fF4 = lbl_1_rodata_154A0;
-            fn_1_184708(in->unk1C);
+            fn_1_184708((void*)in->unk1C, in);
             fn_1_6C160(self->unk14, 0, 0);
         }
     }

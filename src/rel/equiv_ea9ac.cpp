@@ -58,9 +58,9 @@ extern "C" void fn_1_6C3A8(void* a, void* b);
 extern "C" void fn_1_EA394(void* a, void* out);
 extern "C" void fn_1_EA3EC(void* a, void* field);
 extern "C" void fn_1_EA52C(void* a, void* field);
-extern "C" void fn_1_EFBC4(void);
+extern "C" void fn_1_EFBC4(void* self, void* mgr);
 extern "C" void fn_1_EFC8C(void* a, s32 b);
-extern "C" void fn_1_EFDCC(void* a);
+extern "C" void fn_1_EFDCC(void*, void*, void*);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b);
 extern "C" void fn_800590E4(void*);
@@ -89,8 +89,8 @@ extern "C" void fn_1_EA9AC(void* self) {
     fn_1_6C0D8(P(self, 0x60));
 }
 
-extern "C" void* fn_1_EAA84(void* self) {
-    fn_1_EFBC4();
+extern "C" void* fn_1_EAA84(void* self, void* mgr) {
+    fn_1_EFBC4(self, mgr);
     P(self, 0x4) = lbl_1_data_138F8;
     P(self, 0x5C) = 0;
     W(self, 0x60) = 0;
@@ -166,7 +166,7 @@ extern "C" void* fn_1_EAC6C(void* self, s16 arg1) {
 
 extern "C" void fn_1_EADD8(void* self, void* arg1, void* arg2) {
     s32 sp8;
-    fn_1_EFDCC(lbl_1_data_13528);
+    fn_1_EFDCC(self, arg1, arg2);
     if (fn_8003D81C(arg1, lbl_1_data_13528 + 0xC0) == 0) {
         fn_1_13A3B0((u8*)self + 0x64, arg2, 0x80, 0x80);
     }

@@ -38,9 +38,9 @@ extern "C" f32 lbl_1_rodata_15B44;
 extern "C" f32 lbl_1_rodata_15B48;
 extern "C" f32 lbl_1_rodata_15B4C;
 
-extern "C" void fn_1_ED344(void* self);
+extern "C" void fn_1_ED344(void* self, u8);
 extern "C" void fn_1_EFC8C(void* self, s32 a);
-extern "C" void fn_1_EFDCC(void* self);
+extern "C" void fn_1_EFDCC(void* self, char*, void*);
 extern "C" s32 fn_1_1031B8(void* mgr, void* name, s32 a, s32 b, s32 c, f32 f1,
                          f32 f2);
 extern "C" void fn_1_103308(void* mgr, s32 id);
@@ -95,7 +95,7 @@ extern "C" void* fn_1_F41DC(void* self, s16 a1) {
 // 0xF4384: show/hide the screen id at +0x80 from the fade value and the
 // on/off flag.
 extern "C" void fn_1_F4384(void* self, u8 arg) {
-    fn_1_ED344(self);
+    fn_1_ED344(self, arg);
     if (arg) {
         if (FL(self, 0x84) > lbl_1_rodata_15B3C) {
             if (FL(self, 0x84) < FL(self, 0x88)) {
@@ -127,7 +127,7 @@ extern "C" void fn_1_F4384(void* self, u8 arg) {
 
 // 0xF450C: option callback, toggles the +0x5C flag from the option name.
 extern "C" void fn_1_F450C(void* self, char* name, void* value) {
-    fn_1_EFDCC(self);
+    fn_1_EFDCC(self, name, value);
     if (strcmp(name, (char*)lbl_1_data_145A8 + 0xF0) == 0) {
         if (fn_8003D81C(value, lbl_1_data_145A8 + 0xFC) == 0)
             U8(self, 0x5C) = 1;

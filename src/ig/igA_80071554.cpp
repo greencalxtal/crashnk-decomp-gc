@@ -10,7 +10,7 @@ extern "C" {
 extern void* lbl_801FD6B0[];
 extern void* lbl_801FD7E4[];
 extern void* lbl_801F9E10[];
-void fn_80071AC4();
+void fn_80071AC4(void*);
 }
 
 struct EngineObj38 {
@@ -24,7 +24,7 @@ struct EngineObj38 {
 extern "C" igS32 fn_80071554() {
     EngineObj38* obj = (EngineObj38*)igObject::operator new(0x38, 0);
     if (obj != 0) {
-        fn_80071AC4();
+        fn_80071AC4(obj);
         obj->vtable = lbl_801FD6B0;
     }
     igS32 value = *(igS32*)((char*)obj + lbl_802329D0->_390);

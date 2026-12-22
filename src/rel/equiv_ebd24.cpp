@@ -45,7 +45,7 @@ extern "C" f32 fn_1_6C0D8(void*);
 extern "C" void fn_8011318C(void*, void*);
 extern "C" void fn_1_69010(void*, void*);
 extern "C" void* fn_1_20900(void*, s32);
-extern "C" s32 fn_1_6C2FC(void*);
+extern "C" s32 fn_1_6C2FC(void*, void*);
 extern "C" void fn_1_6C054(void*, void*, s32, s32, f32);
 extern "C" void fn_1_ED1D4(void*, void*);
 extern "C" void fn_1_EB95C(void*);
@@ -136,7 +136,7 @@ extern "C" void fn_1_EBD24(void* self) {
     }
 
     if (PTR(self, 0x60) != 0) {
-        s32 count = fn_1_6C2FC(PTR(PTR(self, 0x60), 0x40));
+        s32 count = fn_1_6C2FC(PTR(self, 0x60), PTR(PTR(self, 0x60), 0x40));
         if (count != 0) {
             s32 base = U32(self, 0x148);
             s32 frames = U32(PTR(lbl_1_bss_84C0, 4), 0xC);

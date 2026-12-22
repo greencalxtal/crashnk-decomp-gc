@@ -18,7 +18,7 @@ struct Eq268BFCObj {
 
 extern "C" {
 extern char lbl_1_data_362D0;
-extern void fn_1_275D00(void* p);
+extern void fn_1_275D00(void* p, void*);
 extern void fn_1_275B24(void* p, int v);
 extern void fn_1_268CD4(void* p, int v);
 extern char lbl_1_data_3CF0;
@@ -31,7 +31,7 @@ extern "C" void* fn_1_268BFC(Eq268BFCObj* self, short flags) {
     }
     self->vt = (u32)&lbl_1_data_362D0;
     if (self->f34 != 0) {
-        fn_1_275D00((char*)self + 0x30);
+        fn_1_275D00((char*)self + 0x30, *(void**)((char*)self + 0x34));
     }
     fn_1_275B24((char*)self + 0x24, 0);
     fn_1_268CD4((char*)self + 8, -1);

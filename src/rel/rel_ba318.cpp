@@ -62,7 +62,7 @@ extern void* lbl_1_bss_12C5C;
 extern Mgr* lbl_1_bss_43CDC;
 extern FrameHolder* lbl_1_bss_84C0;
 
-void fn_1_B7600(void* self);
+void fn_1_B7600(void* self, void* a, void* b, s32 c, s32 d);
 void fn_1_B763C(void* self, s32 flags);
 void fn_1_B769C(void* self, void* p);
 void* fn_1_68E30(void* pool, void* name, s32 a, s32 b);
@@ -77,10 +77,10 @@ s32 fn_1_1031B8(void* mgr, void* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
 void fn_1_1032D0(void* mgr, s32 id, f32* pos, s32 a, f32 c, f32 d);
 void fn_1_103308(void* mgr, s32 id);
 
-void* fn_1_BA318(void* arg0) {
+void* fn_1_BA318(void* arg0, void* a, void* b) {
     Weapon* self = (Weapon*)arg0;
 
-    fn_1_B7600(self);
+    fn_1_B7600(self, a, b, 0xE, 0x25);
     *(void**)((u8*)self + 4) = &lbl_1_data_11200;
     self->unk40 = 0;
     self->unk44 = -1;

@@ -13,7 +13,7 @@ extern "C" void fn_800591E4(void* self);
 extern "C" void fn_800592AC(void* self);
 extern "C" void fn_800593F0(void* self);
 extern "C" void* fn_8005A608(void* self);
-extern "C" void fn_80046340(void* self);
+extern "C" void fn_80046340(void*, void*);
 
 // Bookkeeping record returned by vtable slot 0x4C.
 struct Holder {
@@ -38,6 +38,6 @@ extern "C" void fn_80058A78(void* self, void* settings) {
     if (holder) {
         holder->count++;
         if (holder->owner)
-            fn_80046340(self);
+            fn_80046340(holder->owner, self);
     }
 }

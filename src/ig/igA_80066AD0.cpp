@@ -16,12 +16,12 @@ struct Obj {
     igU8 _10[0x24];
 };
 
-extern "C" Obj* fn_800669DC();
+extern "C" Obj* fn_800669DC(void*);
 
 extern "C" igS32 fn_80066AD0() {
     Obj* o = (Obj*)igObject::operator new(0x34, (igMemoryPool*)0);
     if (o)
-        o = fn_800669DC();
+        o = fn_800669DC(o);
     igS32 v = *(igS32*)((char*)o + lbl_802329D0->_390);
     if (o) {
         o->_0C.~igStringRef();

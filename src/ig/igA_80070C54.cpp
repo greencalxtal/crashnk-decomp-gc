@@ -10,7 +10,7 @@ extern "C" {
 extern void* lbl_801FD5AC[];
 extern void* lbl_801FD478[];
 extern void* lbl_801F9E10[];
-void fn_80055B50();
+void fn_80055B50(void*);
 }
 
 // Layout of the 0x38-byte engine object: igObject followed by a string
@@ -26,7 +26,7 @@ struct EngineObj38 {
 extern "C" igS32 fn_80070C54() {
     EngineObj38* obj = (EngineObj38*)igObject::operator new(0x38, 0);
     if (obj != 0) {
-        fn_80055B50();
+        fn_80055B50(obj);
         obj->vtable = lbl_801FD5AC;
         obj->vtable = lbl_801FD478;
     }

@@ -21,7 +21,7 @@ extern igF32 lbl_801E6FB8;  // 1.0f
 extern void PADReset(igU32 mask);
 extern void PADRead(void* out);
 extern igS32 fn_8009DEAC(void* self, igS32 index);
-extern igS32 fn_8009DEBC(void);
+extern igS32 fn_8009DEBC(void*, igS32);
 extern void fn_8009F090(void* self);
 extern igU32 fn_8009F6A8(void* self, igU16 value);
 }
@@ -165,7 +165,7 @@ extern "C" igU32 fn_8009F6A8(void* self, igU16 value) {
 }
 
 extern "C" igF32 fn_8009F704(UpdObj* self, igS32 arg1) {
-    igS32 index = self->flag0C ? fn_8009DEBC() : arg1;
+    igS32 index = self->flag0C ? fn_8009DEBC(self, arg1) : arg1;
     switch (index) {
     case 10:
         return (igF32)self->b2C / lbl_801E6FA0;

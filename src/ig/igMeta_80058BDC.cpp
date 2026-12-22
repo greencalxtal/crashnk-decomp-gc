@@ -3,7 +3,7 @@
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void fn_80046340(void* self);
+extern "C" void fn_80046340(void*, void*);
 
 struct Holder {
     igU8 _00[0x2C];
@@ -21,6 +21,6 @@ extern "C" void fn_80058BDC(void* self, void* other) {
     if (holder) {
         holder->count++;
         if (holder->owner)
-            fn_80046340(self);
+            fn_80046340(holder->owner, self);
     }
 }

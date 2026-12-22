@@ -81,8 +81,8 @@ struct Self {
 
 extern "C" {
 void fn_800AD8E4(f32* out, f32* a, f32* b);
-void fn_1_205E50(Self* self, f32 dt);
-void fn_1_205744(Self* self, f32 dt);
+void fn_1_205E50(Self* self, void* a, f32 dt);
+void fn_1_205744(Self* self, void* a, f32 dt);
 void fn_1_2058D0(Self* self);
 extern A8* lbl_80239590;
 extern f32 lbl_1_data_2DBD8[];
@@ -137,7 +137,7 @@ s32 fn_1_205430(Self* self, Arg1* arg1, s32 arg2, f32 dt) {
     if (self->f7C != 0 || self->f8C != 0) {
         Node* head = (Node*)&self->f38;
         for (Node* n = self->f38; n != head; n = n->next) {
-            fn_1_205E50(self, dt);
+            fn_1_205E50(self, *(void**)((char*)self + 0x38), dt);
         }
         if (self->f4D != 0) {
             self->f50 += dt;
@@ -156,7 +156,7 @@ s32 fn_1_205430(Self* self, Arg1* arg1, s32 arg2, f32 dt) {
     } else {
         Node* head = (Node*)&self->f38;
         for (Node* n = self->f38; n != head; n = n->next) {
-            fn_1_205744(self, dt);
+            fn_1_205744(self, *(void**)((char*)self + 0x38), dt);
         }
         if (self->f4D != 0) {
             self->f50 += dt;

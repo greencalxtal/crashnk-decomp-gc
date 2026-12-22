@@ -20,11 +20,11 @@ struct Obj {
 
 extern "C" {
 extern f32 lbl_1_rodata_172D0;
-void fn_1_203E28(void* p);
+void fn_1_203E28(void* p, void*);
 
-void fn_1_1DB9B4(void* arg0) {
+void fn_1_1DB9B4(void* arg0, void* a2) {
     *(u32*)((u8*)arg0 + 0x118) = 0;
     *(f32*)((u8*)arg0 + 0x11C) = lbl_1_rodata_172D0;
-    fn_1_203E28(arg0);
+    fn_1_203E28(arg0, a2);
 }
 }

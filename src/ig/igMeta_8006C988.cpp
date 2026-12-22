@@ -44,7 +44,7 @@ void fn_80028424(Buffer*, int, const char*, int);
 void fn_800590E4(void*);
 int fn_8005A8B4(StringTable*);
 void* fn_8002642C(int);
-void fn_8006C980();
+void fn_8006C980(void*, int);
 int strlen(const char*);
 int strcmp(const char*, const char*);
 }
@@ -261,7 +261,7 @@ extern "C" int fn_8006CF90(StringTable* self, int flag, int value) {
 }
 
 extern "C" void fn_8006D06C(StringTable* self, int arg) {
-    fn_8006C980();
+    fn_8006C980(self, arg);
     if (arg != 0) {
         if (!self->hash) {
             int n = fn_8005A8B4(self);

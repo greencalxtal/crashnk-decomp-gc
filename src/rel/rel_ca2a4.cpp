@@ -55,7 +55,7 @@ extern "C" {
 extern void* lbl_1_bss_3AEC0;
 extern f32 lbl_1_rodata_154A8;
 
-void fn_1_184708(u32 handle);
+void fn_1_184708(void* self, void* arg);
 void fn_1_6C160(void* object, s32 a, s32 b);
 Color* fn_1_E82DC(void* mgr, u32 id, s32 arg);
 void fn_1_C325C(void* self);
@@ -72,7 +72,7 @@ void* fn_1_CA2A4(Emitter* self) {
             inner->r = lbl_1_rodata_154A8;
             inner->g = lbl_1_rodata_154A8;
             inner->b = lbl_1_rodata_154A8;
-            fn_1_184708(inner->unk1C);
+            fn_1_184708((void*)inner->unk1C, inner);
             fn_1_6C160(self->inner, 3, 0);
         } else {
             Color* color = fn_1_E82DC(lbl_1_bss_3AEC0, self->unk50, -1);
@@ -81,7 +81,7 @@ void* fn_1_CA2A4(Emitter* self) {
             inner->r = color->r;
             inner->g = color->g;
             inner->b = color->b;
-            fn_1_184708(inner->unk1C);
+            fn_1_184708((void*)inner->unk1C, inner);
             fn_1_6C160(self->inner, 0, 0);
         }
     }

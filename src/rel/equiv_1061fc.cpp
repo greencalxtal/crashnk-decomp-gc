@@ -23,8 +23,8 @@ extern "C" s32 lbl_1_bss_43CDC;
 extern "C" void* lbl_1_bss_84C0;
 extern "C" u8 lbl_1_data_15D40[];
 
-extern "C" s32 fn_1_1031B8(s32 a, s32 b, s32 c, f32 d);
-extern "C" void fn_1_1032D0(s32 a, s32 b, ...);
+extern "C" s32 fn_1_1031B8(s32 a, s32 b, void* pos, s32 c, s32 d, f32 scale, f32 alpha);
+extern "C" void fn_1_1032D0(s32 a, s32 b, void* pos, s32 c, f32 scale, f32 alpha);
 extern "C" void fn_1_103308(s32 a, ...);
 extern "C" void fn_80006E00(void* a);
 
@@ -32,18 +32,18 @@ extern "C" void* fn_1_1061FC(void* self, s16 arg1) {
     if (self != 0) {
         P(self, 0) = lbl_1_data_15D40;
         if (S(self, 0x8) != -1)
-            fn_1_103308(lbl_1_bss_43CDC);
+            fn_1_103308(lbl_1_bss_43CDC, S(self, 0x8));
         if (arg1 > 0)
             fn_80006E00(self);
     }
     return self;
 }
 
-extern "C" void fn_1_106270(void* self, u8 arg1) {
+extern "C" void fn_1_106270(void* self, u8 arg1, void* pos, s32 arg3, f32 scale) {
     s32 now = W(P(lbl_1_bss_84C0, 0x4), 0xC);
     if (arg1 != 0) {
         if (S(self, 0x8) == -1) {
-            S(self, 0x8) = fn_1_1031B8(lbl_1_bss_43CDC, S(self, 0x4), 1, F(self, 0xC));
+            S(self, 0x8) = fn_1_1031B8(lbl_1_bss_43CDC, S(self, 0x4), pos, arg3, 1, scale, F(self, 0xC));
             S(self, 0x1C) = 2;
         } else {
             f32 t = F(self, 0xC);
@@ -56,7 +56,7 @@ extern "C" void fn_1_106270(void* self, u8 arg1) {
             } else {
                 S(self, 0x1C) = 4;
             }
-            fn_1_1032D0(lbl_1_bss_43CDC, S(self, 0x8), F(self, 0xC));
+            fn_1_1032D0(lbl_1_bss_43CDC, S(self, 0x8), pos, arg3, scale, F(self, 0xC));
         }
     } else if (S(self, 0x8) != -1) {
         F(self, 0xC) = -(F(self, 0x14) * (f32)(now - S(self, 0x20)) - F(self, 0xC));
@@ -66,7 +66,7 @@ extern "C" void fn_1_106270(void* self, u8 arg1) {
             F(self, 0xC) = F(self, 0x18);
             S(self, 0x1C) = 6;
         } else {
-            fn_1_1032D0(lbl_1_bss_43CDC, S(self, 0x8));
+            fn_1_1032D0(lbl_1_bss_43CDC, S(self, 0x8), pos, arg3, scale, F(self, 0xC));
             S(self, 0x1C) = 5;
         }
     } else {

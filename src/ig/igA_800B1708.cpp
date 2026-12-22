@@ -37,7 +37,7 @@ extern void* fn_8005A8B4(void* obj);
 extern void fn_800C93D8(void* obj, s32 kind, void* handle);
 extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
 extern void* fn_800CC6E4(void*);
-extern s32 fn_800DF1D8(void);
+extern s32 fn_800DF1D8(void*);
 extern void fn_800E7FD8(void* tex);
 extern void GXFlush(void);
 extern void GXSetTexCopySrc(u16 a, u16 b, u16 c, u16 d);
@@ -115,7 +115,7 @@ static inline TblRec* tbl(s32 i) {
 
 extern "C" void fn_800B1708(CacheObj* self) {
     EntryPool* pool;
-    void* ent = fn_8004B124(0x10, fn_800DF1D8());
+    void* ent = fn_8004B124(0x10, fn_800DF1D8(self));
     if (ent != 0) {
         EntryPool* p;
         pool = (EntryPool*)fn_8004B38C();

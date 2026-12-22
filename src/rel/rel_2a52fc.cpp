@@ -54,7 +54,7 @@ extern void fn_1_2588C4(void*);
 extern void fn_800081C4(char* msg, void* guard, void (*dtor)(void*));
 extern void* fn_1_236CD0(u32 size, int align);
 extern void fn_1_38238(void* vec, s32 flag);
-extern void fn_1_2A145C(void* it);
+extern void fn_1_2A145C(void* it, char*);
 extern u8 fn_1_2A175C(void* it, void* sub);
 extern void fn_1_2A16D0(void* it, s32 flag);
 extern void fn_1_2A52F8(void* p);
@@ -109,7 +109,7 @@ extern "C" void fn_1_2A52FC(char* self, char* arg, f32 f1) {
     F32_AT(self, 0x14) = f1;
     if (*(u8*)(self + 0x18) != 0) {
         u8 it[0x1C];
-        fn_1_2A145C(it);
+        fn_1_2A145C(it, arg);
         while (fn_1_2A175C(it, self + 0x1C) != 0) {
             count = *(s32*)(self + 0x20);
             if (count > 0) {

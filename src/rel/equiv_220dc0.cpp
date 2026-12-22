@@ -35,7 +35,7 @@ struct Eq220DC0Global {
 };
 
 extern "C" {
-extern void fn_801115F0();
+extern void fn_801115F0(void*);
 extern Eq220DC0Global* lbl_1_bss_58950;
 extern void fn_1_1E8E0C();
 extern u8 fn_8005A5AC(void* a, void* b);
@@ -57,7 +57,7 @@ static void eq220dc0_release(Eq220DC0Ref* r) {
 }
 
 extern "C" void fn_1_220DC0(Eq220DC0Self* self) {
-    fn_801115F0();
+    fn_801115F0(self);
     Eq220DC0Ref* tmp = (Eq220DC0Ref*)self->f20->f10[0];
     if (tmp != 0) {
         tmp->refs = tmp->refs + 1;
