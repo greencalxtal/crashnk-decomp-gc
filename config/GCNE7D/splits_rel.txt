@@ -855,7 +855,13 @@ rel/rel_17d24.cpp:
 	.text       start:0x00017D24 end:0x00017F40
 
 auto/tu_017f40.cpp:
-	.text       start:0x00017F40 end:0x0001B790
+	.text       start:0x00017F40 end:0x0001A2F0
+
+rel/rel_1a2f0.cpp:
+	.text       start:0x0001A2F0 end:0x0001A754
+
+rel/rel_1a754.cpp:
+	.text       start:0x0001A754 end:0x0001B790
 
 rel/equiv_01b790.cpp:
 	.text       start:0x0001B790 end:0x0001B804
