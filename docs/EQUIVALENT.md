@@ -2837,3 +2837,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | reports every contact to the listener; same loads, stores and call, the two argument moves are scheduled before the pair loads |
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
 | `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
+| `ig/igA_800E8840.cpp` | `fn_800E8A64` | 764 | 99.8 | image upload of a texture entry; same instructions and calls, only the callee-saved registers of `self`/pool and the image format are swapped (r28/r27) |
+| `ig/igA_800E916C.cpp` | `fn_800E916C` | 28 | 95.4 | texcoord-gen getter; same two loads and two stores, the loads are swapped and the base register differs |
