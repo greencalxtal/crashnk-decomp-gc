@@ -30,7 +30,7 @@ void PADControlMotor(s32 a, s32 b);
 
 extern u8 lbl_1_bss_76C0[];
 
-extern "C" void fn_1_236D8(s32 arg1, f32 f) {
+extern "C" void fn_1_236D8(void* self, s32 arg1, f32 f) {
     if (f > 0.0f) {
         PADControlMotor(arg1, 1);
         return;
@@ -67,7 +67,7 @@ extern "C" void fn_1_237A8(void* self, s32 idx, f32 f1, f32 f2) {
     }
 }
 
-extern "C" void fn_1_237D0(s32 idx, u8 flag) {
+extern "C" void fn_1_237D0(void* self, s32 idx, u8 flag) {
     if (flag != 0) {
         PADControlMotor(idx, 2);
         return;

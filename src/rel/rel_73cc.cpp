@@ -88,7 +88,7 @@ extern void fn_1_8204(void* self, void* entry);
 extern void fn_1_8324(void* self, void* entry);
 extern void fn_1_8404(void* self, void* entry);
 
-void fn_1_7840(LoadEntry* e);
+void fn_1_7840(LoaderObj* self, LoadEntry* e);
 void fn_1_76A8(LoaderObj* self, LoadEntry* e);
 void fn_1_73CC(LoaderObj* self);
 }
@@ -134,7 +134,7 @@ extern "C" void fn_1_73CC(LoaderObj* self) {
     LoadEntry* cur = entry_at(self, self->cursor);
     if (cur->state == 1) {
         if (cur->kind == 1) {
-            fn_1_7840(cur);
+            fn_1_7840(self, cur);
         } else {
             cur->state = 4;
         }
@@ -260,7 +260,7 @@ extern "C" void fn_1_76A8(LoaderObj* self, LoadEntry* e) {
 // Finish a load on entry e. Name-constant entries take the payload from
 // fn_1_12BA4; the others ask fn_80065510 and use the payload's virtual slot
 // 0x6C, then drop the G links.
-extern "C" void fn_1_7840(LoadEntry* e) {
+extern "C" void fn_1_7840(LoaderObj* self, LoadEntry* e) {
     if (strcmp((const char*)e, lbl_1_data_19B4) == 0) {
         void* tmp = 0;
         fn_1_12BA4(&tmp);

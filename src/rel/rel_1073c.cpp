@@ -161,11 +161,11 @@ extern "C" void fn_1_10B60(void) {
     ((void (*)(void*))((void**)*o)[0x6C / 4])(o);
 }
 
-extern "C" void* fn_1_10B98(int i) {
+extern "C" void* fn_1_10B98(void* self, int i) {
     return lbl_1_bss_58FB8 + (i << 6) + 0x24;
 }
 
-extern "C" void* fn_1_10BB0(int i) {
+extern "C" void* fn_1_10BB0(void* self, int i) {
     return lbl_1_bss_58FB8 + (i << 6) + 0x124;
 }
 

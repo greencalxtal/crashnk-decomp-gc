@@ -18,9 +18,9 @@ template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, of
 extern "C" {
 s32 fn_1_215AC(void* self, s32 id);
 void fn_1_215BC(void* p, s32 v);
-void fn_1_20C84(void* p);
+void* fn_1_20C84(void* p);
 s32 fn_1_20EB0(void* p);
-s32 fn_1_22CF4(s32 a, s32 b);
+s32 fn_1_22CF4(void* p, s32 a, s32 b);
 }
 
 extern u8 lbl_1_data_26F8[];
@@ -55,8 +55,7 @@ extern "C" void fn_1_217DC(InputSlots* self, s32 slot, s32* out2, s32* out3, s32
     if (out2 != 0) *out2 = a;
     if (out3 != 0) *out3 = b;
     if (out4 != 0) {
-        fn_1_20C84(lbl_1_bss_7178);
-        *out4 = fn_1_22CF4(a, b);
+        *out4 = fn_1_22CF4(fn_1_20C84(lbl_1_bss_7178), a, b);
     }
 }
 

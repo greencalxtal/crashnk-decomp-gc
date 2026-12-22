@@ -14,7 +14,7 @@ void* fn_800468DC(void* pool, const char* text);
 igS32 sprintf(char* buf, const char* fmt, ...);
 }
 
-extern "C" void fn_80072C88(void** out, igS16* value) {
+extern "C" void fn_80072C88(void** out, void* field, igS16* value) {
     char buf[0x404];
     sprintf(buf, lbl_801FDC58, *value);
     void* interned;

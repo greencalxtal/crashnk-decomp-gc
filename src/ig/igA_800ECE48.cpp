@@ -158,7 +158,7 @@ void* fn_800F0178(void* pool);
 void* fn_800F4BC0(void* pool);
 void fn_800590E4(void* object);
 
-void fn_800F41E8(void* entry, u32 timeHigh, u32 timeLow);
+void fn_800F41E8(void* entry, u64 now);
 void fn_800EE938(Self* self);
 void fn_800EF240(Self* self, E2* entry);
 
@@ -281,9 +281,8 @@ extern "C" void fn_800ED0F4(Self* self, E2* entry) {
 }
 
 // Advance every playback entry by one update step.
-// timeHigh/timeLow are the current 64-bit fixed-point time (18 fraction bits).
-extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
-    u64 now = ((u64)timeHigh << 32) | timeLow;
+// now is the current 64-bit fixed-point time (18 fraction bits).
+extern "C" s32 fn_800ED200(Self* self, u64 now) {
     List* list = self->p18;
     s32 count = list->count;
     if (count == 0)
@@ -292,7 +291,7 @@ extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
     for (s32 i = 0; i < count; i++) {
         E2* e = (E2*)list->items[i];
         if (e->state14 == 0 || e->flag1C != 0)
-            fn_800F41E8(e, timeHigh, timeLow);
+            fn_800F41E8(e, now);
     }
 
     u32 t = (u32)(now >> 18);
@@ -313,7 +312,7 @@ extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
             if (e->start48 != 0) {
                 u64 delta = (u64)((f64)t * e->scale38);
                 e->dur40 = e->len60 - delta;
-                fn_800F41E8(e, timeHigh, timeLow);
+                fn_800F41E8(e, now);
                 e->start48 = now;
                 e->state14 = 0;
                 if (type == 2) {
@@ -339,7 +338,7 @@ extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
                     e->v58 = (u64)(d / 3);
                     u64 delta = (u64)((f64)t * e->scale38);
                     e->dur40 = 0 - delta;
-                    fn_800F41E8(e, timeHigh, timeLow);
+                    fn_800F41E8(e, now);
                     e->start48 = now;
                     e->state14 = 0;
                     if (st == 2)
@@ -389,7 +388,7 @@ extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
                         e->v58 = ev->v10;
                         u64 delta = (u64)((f64)t * e->scale38);
                         e->dur40 = e->len60 - delta;
-                        fn_800F41E8(e, timeHigh, timeLow);
+                        fn_800F41E8(e, now);
                         e->start48 = now;
                         e->state14 = 0;
                         if (type == 2)
@@ -402,7 +401,7 @@ extern "C" s32 fn_800ED200(Self* self, u32 timeHigh, u32 timeLow) {
                 if (e->t30 == e->seq18->time28) {
                     u64 delta = (u64)((f64)t * e->scale38);
                     e->dur40 = e->len60 - delta;
-                    fn_800F41E8(e, timeHigh, timeLow);
+                    fn_800F41E8(e, now);
                     e->start48 = now;
                     e->state14 = 0;
                     if (type == 2)
@@ -492,7 +491,7 @@ extern "C" void* fn_800EDCB8(Self* self, void** source) {
     s32 count = ((s32 (*)(Obj*))self->p0C->vtable[0x54 / 4])(self->p0C);
     if (self->valid30 != 0 && self->t28 == now)
         return self->p20;
-    if (fn_800ED200(self, (u32)(now >> 32), (u32)now) == 0)
+    if (fn_800ED200(self, now) == 0)
         return self->p20;
 
     if (self->p18->count == 1) {

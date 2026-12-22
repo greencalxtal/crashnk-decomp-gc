@@ -36,7 +36,7 @@ void fn_1_D5C0C(void* mgr, void* handle);
 void fn_1_AE80C(void* p, s32 z);
 void fn_1_169CFC(void* p, s32 z);
 void fn_80006E00(void* p);
-s32 fn_1_2DD7C(void* list, s32 kind, void* ctx, void** out, float range, s32 stride, s32 mask);
+s32 fn_1_2DD7C(void* mgr, void** out, s32 max, float* center, unsigned int mask, u8 type, float radius);
 void fn_1_D0BB0(void* self);
 }
 
@@ -113,14 +113,14 @@ s32 fn_1_CFF2C(ItemCFF2C* self) {
 
     if (self->f80 > 0) {
         void* list = *(void**)&lbl_1_bss_967C;
-        void* entries[4];
+        void* entries[32];
         self->f80 -= delta;
         if (self->f80 < 0) {
-            if (fn_1_2DD7C(list, 1, self->ctx10, entries, lbl_1_rodata_155DC, 4, 0xFF) != 0) {
+            if (fn_1_2DD7C(list, entries, 1, (float*)self->ctx10, 4, 0xFF, lbl_1_rodata_155DC) != 0) {
                 self->f80 = 1;
             } else {
-                s32 n = fn_1_2DD7C(list, 0x20, self->ctx10, entries, lbl_1_rodata_155E0, 0x10,
-                                  0xFF);
+                s32 n = fn_1_2DD7C(list, entries, 0x20, (float*)self->ctx10, 0x10, 0xFF,
+                                  lbl_1_rodata_155E0);
                 bool alive = false;
                 for (s32 i = 0; i < n; i++) {
                     if (*(s32*)((u8*)entries[i] + 0x3C) != 0) {

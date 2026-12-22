@@ -72,7 +72,7 @@ extern const f32 lbl_1_rodata_152F0;
 extern const f32 lbl_1_rodata_152F4;
 extern const f32 lbl_1_rodata_15300;
 
-void fn_1_106EC(void* mgr, f32 vol);
+void fn_1_106EC(void* mgr, s32 id, f32 vol);
 u32 fn_1_1031B8(void* mgr, void* data, VecBFE* v, f32 a, f32 b, int c,
                int d);
 void fn_1_1032D0(void* mgr, s32 handle, VecBFE* v, f32 a, f32 b, int c);
@@ -97,7 +97,7 @@ void fn_1_BFE84(SelfBFE* self) {
         } else {
             vol = lbl_1_rodata_15300;
         }
-        fn_1_106EC(*(void**)&lbl_1_bss_4604, vol);
+        fn_1_106EC(*(void**)&lbl_1_bss_4604, in->f8B0, vol);
         v.x = in->x;
         v.y = in->y;
         v.z = in->z;
@@ -119,7 +119,7 @@ void fn_1_BFE84(SelfBFE* self) {
         if (self->b88 == 0) {
             return;
         }
-        fn_1_106EC(*(void**)&lbl_1_bss_4604, lbl_1_rodata_152F0);
+        fn_1_106EC(*(void**)&lbl_1_bss_4604, in->f8B0, lbl_1_rodata_152F0);
         set159(&in->f40, 0);
         set159(&in->f38, 0);
         set159(&in->f44, 0);

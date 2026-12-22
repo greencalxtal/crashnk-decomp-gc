@@ -65,7 +65,7 @@ s32 fn_1_2C544(u32 self, u8 mode, u32 id);
 void fn_1_2DA04(void* self, s32 idx);
 void fn_1_2A288(void* self, s32 extra);
 void fn_1_2A2D8(void* self);
-void fn_1_2BD40(u32 v);
+void fn_1_2BD40(u32 v, void* self);
 void fn_1_9ABC(void* sink, s32 id, void* rec);
 }
 
@@ -207,7 +207,7 @@ extern "C" void fn_1_27B04(void* unused, void* self) {
         VCALL_V(PTR(self, 4), 0xC)(self);
         return;
     default:
-        fn_1_2BD40(lbl_1_bss_967C);
+        fn_1_2BD40(lbl_1_bss_967C, self);
         return;
     }
 }

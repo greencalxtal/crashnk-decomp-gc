@@ -228,7 +228,7 @@ extern "C" void fn_1_8404(void* self, Request* a) {
 // lbl_1_data_D58 + 0xC70 .. +0xCB8, checked in address order: ".igb" 1,
 // ".hke" 2, ".csv" 3, ".rcf" 4, ".dict"/".dct" 5, ".dat" 6, ".gst" 7,
 // ".bin" 8, anything else 9. The last pair shares one branch.
-extern "C" int fn_1_84E0(const char* s) {
+extern "C" int fn_1_84E0(void* self, const char* s) {
     if (strstr(s, lbl_1_data_D58 + 0xC70))
         return 1;
     if (strstr(s, lbl_1_data_D58 + 0xC78))

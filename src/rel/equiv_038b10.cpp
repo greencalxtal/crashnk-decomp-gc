@@ -91,7 +91,7 @@ void* fn_8005A8B4(void* self);
 void fn_1_38DC4(void* self);
 void fn_1_38D74(f32* v);
 void fn_1_38B10(void* self);
-void fn_1_38E74(s32 arg1);
+void fn_1_38E74(void* self, s32 arg1);
 void fn_1_391D8(void* self, void* arg);
 }
 
@@ -216,7 +216,7 @@ extern "C" void fn_1_38DC4(void* self) {
 // fn_1_38E74 (0x38E74, 868 bytes). blk is the retail frame at r1+0x8, 0x94
 // bytes: fn_1_1F6E48 takes its address. Offsets below are block offsets
 // (retail stack offset - 8); each word holds the value retail leaves there.
-extern "C" void fn_1_38E74(s32 arg1) {
+extern "C" void fn_1_38E74(void* self, s32 arg1) {
     u8 blk[0x94];
     A<s32>(blk, 0x00) = arg1;
     A<u32>(blk, 0x04) = 0;

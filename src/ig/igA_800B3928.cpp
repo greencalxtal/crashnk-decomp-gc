@@ -19,7 +19,7 @@ extern "C" void fn_800B3928(void* self, void* a, void* b) {
     (*(s32*)((char*)self + 0x48))++;
 }
 
-extern "C" void fn_800B3940(void* self) {
+extern "C" void fn_800B3940(void* unused, void* self) {
     fn_8002CE2C(self, 1, &jumptable_80208568[0x28 / 4]);
     fn_8002CE2C(self, 2, &jumptable_80208568[0x34 / 4]);
     fn_8002CE2C(self, 3, &jumptable_80208568[0x38 / 4]);

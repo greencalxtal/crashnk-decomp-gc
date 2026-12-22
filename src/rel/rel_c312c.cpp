@@ -68,7 +68,7 @@ extern char lbl_1_data_11650[];
 extern void* lbl_1_bss_16CB0;
 extern f32 lbl_1_rodata_15398;
 
-void fn_1_69010(void* mgr);
+void fn_1_69010(void* mgr, void* obj);
 void fn_80006E00(void* self);
 
 void* fn_1_C312C(SelfC3* self, void* a2, Src* a3, u8 a4) {
@@ -95,7 +95,7 @@ void* fn_1_C31D4(SelfC3* self, s16 count) {
     if (self != 0) {
         self->f4 = (Vtbl*)lbl_1_data_11650;
         if (self->f14 != 0)
-            fn_1_69010(lbl_1_bss_16CB0);
+            fn_1_69010(lbl_1_bss_16CB0, self->f14);
         if (self != 0)
             self->f4 = (Vtbl*)lbl_1_data_CC9C;
         if (count > 0)

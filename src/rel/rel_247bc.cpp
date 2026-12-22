@@ -105,7 +105,7 @@ extern "C" void fn_1_24824(void* self, void* arg1) {
     if (A<f32>(self, 0x78) <= sum) A<f32>(self, 0x78) = sum;
 }
 
-extern "C" void fn_1_24958(void* self, void* arg1, u8 arg3) {
+extern "C" void fn_1_24958(void* self, void* arg1, void* arg2, u8 arg3) {
     s32 old = A<s32>(self, 4);
     void* src = A<void*>(arg1, 8);
     s32 mode = A<s32>(src, 0x2C);

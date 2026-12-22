@@ -58,7 +58,7 @@ extern "C" void fn_8006F3B8(void* sink) {
 }
 
 // Dump the [start, start+count) window, printing only pages whose table exists.
-extern "C" void fn_8006F574(igU32 start, igU32 count) {
+extern "C" void fn_8006F574(void* self, igU32 start, igU32 count) {
     if (count == 0)
         return;
     igU32 end = start + count;

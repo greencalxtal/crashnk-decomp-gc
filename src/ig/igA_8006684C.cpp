@@ -17,7 +17,7 @@ void* fn_8004679C(void*);
 igS32 fn_800468DC(void* table, char* s);
 }
 
-extern "C" void fn_8006684C(igS32* out, igS16* value) {
+extern "C" void fn_8006684C(igS32* out, void* field, igS16* value) {
     char buf[0x400];
     sprintf(buf, lbl_801FBF18, *value);
     if (!lbl_802333A8) {

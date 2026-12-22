@@ -42,7 +42,7 @@ struct Fn800F41E8Obj {
 
 extern "C" Fn800F41E8Cache lbl_8023E788;
 
-extern "C" void fn_800F41E8(Fn800F41E8Obj* obj, int unused, igU64 value) {
+extern "C" void fn_800F41E8(Fn800F41E8Obj* obj, igU64 value) {
     Fn800F41E8Cache* cache = &lbl_8023E788;
     if (cache->inputInit == 0) {
         cache->input = -1;
