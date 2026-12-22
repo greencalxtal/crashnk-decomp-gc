@@ -2824,6 +2824,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_1983c.cpp` | `fn_1_1983C` | 644 | 75.6 | field-of-view blend: same calls and arithmetic; retail expands the frame-rate blend twice with different register use. Audit leftover: the u32 conversion double comes from the unit's own .rodata |
 | `rel/rel_19b14.cpp` | `fn_1_19B14` | 2012 | 64.8 | camera update wrapper: same calls, offsets and arithmetic; retail keeps more dead stack copies of the vector temporaries, and the literals sit in the unit's own .rodata |
 | `rel/rel_1d9718.cpp` | `fn_1_1D9824` | 1644 | 96.7 | scene attach: node count, last indices of the two meta types and the five refcounted lists rebuilt from the pool; same calls, stores and refcount protocol; retail keeps the state address and the list copy in two more saved registers and leaves the list pointer uninitialised when the second argument is set (always set here). The audit note about gaps at 0x670..0x6A0 is the nested `slots[]` array |
+| `rel/rel_e3838.cpp` | `fn_1_E3838` | 2668 | 86.4 | HUD scene-object setup: same calls, offsets, virtual slots and refcount protocol; differs in how often the type-test address is rematerialised and in register use. Audit leftover: one `li` and one refcount mask test pair up with neighbouring instructions (alignment noise) |
+| `rel/rel_e4400.cpp` | `fn_1_E4400` | 892 | 92.6 | HUD scene-object release: same calls, offsets and stores; register allocation and scheduling differ |
 | `rel/rel_5153c.cpp` | `fn_1_5153C` | 124 | 96.6 | gauge ratio >= 0.5 test; ours computes the flag in r0 and copies it to r5 |
 | `rel/rel_5153c.cpp` | `fn_1_516B8` | 84 | 97.1 | max(distance - 2.5, 2.0) copied as a word; same instructions, FP registers differ |
 | `rel/rel_5153c.cpp` | `fn_1_5170C` | 76 | 98.4 | 1 - min(1, distance / range) copied as a word; same instructions, FP registers differ |
@@ -2838,3 +2840,33 @@ near zero even for identical instruction sequences.
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
 | `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
 | `rel/rel_f92e0.cpp` | `fn_1_F92E0` | 7892 | 99.4 | HUD tuning table loader; same calls, offsets, rows and constants, 1973 of 1973 instructions; saved registers differ and `add` / `mr r3` are swapped in the vertex and face loops |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5C5C` | 268 | 99.5 | track-map widget destructor; same member releases, array destructor and base call; the member address for the null tests lands in a different register |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5D68` | 216 | 96.2 | widget attribute setter (four colors, text offset, the rest forwarded to the text element); same calls; retail keeps the string base in a saved register |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5E40` | 1348 | 86.4 | widget per-frame update: progress, marker height, fade, bar colors, label and text position; same calls, tests and constants; register allocation and load order differ; retail leaves the marker scale unset when progress > 1 (1.0 under PORT) |
+| `rel/rel_f5c5c.cpp` | `fn_1_F6384` | 3376 | 95.9 | builds the marker and bar widgets and attaches them; same calls and handle release order; register allocation differs |
+| `cri/cri_801a5d0c.cpp` | `fn_801A5D0C` | 192 | 71.3 | DVD file system setup; same calls and arguments; retail keeps the data base address in a register, ours reloads it |
+| `cri/cri_801a60c0.cpp` | `fn_801A60C0` | 100 | 83.0 | mono/downmix decoder dispatch; same arguments on stack and registers; only the global load is scheduled differently |
+| `cri/cri_801a60c0.cpp` | `fn_801A6124` | 608 | 78.9 | scrambled ADX stereo decoder; same arithmetic, clamps, key update and history; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6384` | 752 | 76.0 | scrambled ADX stereo decoder with (L+R)*7/10 downmix; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6674` | 340 | 74.4 | scrambled ADX mono decoder; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6864` | 172 | 95.3 | ADXF init; same stores and memsets; one load is scheduled earlier |
+| `cri/cri_801a6930.cpp` | `fn_801A6970` | 400 | 99.0 | ADXF server; same logic and calls; the handle pointer is set up through a different register |
+| `cri/cri_801a6930.cpp` | `fn_801A6B3C` | 708 | 82.5 | ADXF read request with command history; same checks, stores and calls (including the double lock/unlock); register assignment and scheduling differ |
+| `rel/rel_100448.cpp` | `fn_1_100448` | 552 | 99.1 | 640x480 render target constructor; same logic and calls; retail keeps the released temporary directly in r30 |
+| `rel/rel_1007c0.cpp` | `fn_1_1007C0` | 336 | 74.8 | kart-marker constructor; same stores and calls; retail keeps separate `this` copies from inlined base constructors, different schedule |
+| `rel/rel_10096c.cpp` | `fn_1_10096C` | 464 | 98.2 | kart-marker property setter; retail addresses the unit string pool through a saved base register |
+| `rel/rel_10096c.cpp` | `fn_1_100B70` | 1224 | 77.7 | kart-marker update; same calls, offsets and virtual slots; register assignment, stack layout and scheduling differ |
+| `rel/rel_10096c.cpp` | `fn_1_101038` | 352 | 68.5 | seven-icon element constructor; same stores and calls; float literals instead of the named constants, different schedule |
+| `rel/rel_0ee418.cpp` | `fn_1_EE418` | 464 | 96.6 | HudImage constructor: same calls, stores and refcount protocol; retail loads the image pointer for the second cast before storing the two uv vectors (scheduling) |
+| `rel/rel_0ee418.cpp` | `fn_1_EE5E8` | 812 | 97.1 | HudTrack constructor (HudImage constructor inlined, then four refcounted members): same calls and stores; one saved-register copy of `this` and the placement of one load differ |
+| `rel/rel_0ee418.cpp` | `fn_1_EED88` | 1612 | 99.5 | message handler (texture, size, flip): same calls, strings and uv orderings; the string pool base is materialised one instruction differently for the first strcmp |
+| `rel/rel_fc308.cpp` | `fn_1_FC4D8` | 1560 | 94.3 | place indicator update (text change, three bouncing rotation axes): same calls, offsets and arithmetic; retail keeps a few constants and the string table in other registers and a smaller frame. The frame-count conversion double comes from the unit's own .rodata |
+| `rel/rel_fcc48.cpp` | `fn_1_FCC48` | 692 | 87.0 | icon column constructor: same calls, vtable slots, stores and loop counts; retail recomputes the widget array address at every use and walks the two 8-entry arrays by byte offset (one saved register less, 16 bytes smaller frame) |
+| `ig/igA_800E8840.cpp` | `fn_800E8A64` | 764 | 99.8 | image upload of a texture entry; same instructions and calls, only the callee-saved registers of `self`/pool and the image format are swapped (r28/r27) |
+| `ig/igA_800E916C.cpp` | `fn_800E916C` | 28 | 95.4 | texcoord-gen getter; same two loads and two stores, the loads are swapped and the base register differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E18C` | 604 | 99.7 | simulated-link receive: same code; two scratch registers swapped in the inlined ring-buffer peek |
+| `rel/rel_16e18c.cpp` | `fn_1_16E3E8` | 616 | 99.5 | simulated-link send: same code; scratch registers in the peek and the r28/r29 pair (now, packet address) swapped |
+| `rel/rel_16e18c.cpp` | `fn_1_16E650` | 528 | 99.5 | flush of due packets: same code; same register swaps as fn_1_16E3E8 |
+| `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
+| `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
+| `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |

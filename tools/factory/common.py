@@ -11,8 +11,9 @@ REPO = Path(__file__).resolve().parents[2]          # the main checkout
 MAIN_CHECKOUT = Path(os.environ.get("CNK_MAIN", REPO))
 STATE = Path(os.environ.get("CNK_FACTORY_STATE",
                             Path.home() / ".local/state/cnk-factory"))
-SLOTS_DIR = Path(os.environ.get("CNK_FACTORY_SLOTS",
-                                Path.home() / "orca/workspaces/crashnk-decomp-gc"))
+SLOTS_DIR = Path(os.environ.get("CNK_FACTORY_SLOTS", STATE / "slots"))
+# worktrees made before 2026-12-22; each moves to SLOTS_DIR the next time its slot is free
+LEGACY_SLOTS = None if "CNK_FACTORY_SLOTS" in os.environ else Path.home() / "orca/workspaces/crashnk-decomp-gc"
 LOGS = STATE / "logs"
 CONFIG = Path(__file__).with_name("factory.json")
 BRIEF = Path(__file__).with_name("brief")
