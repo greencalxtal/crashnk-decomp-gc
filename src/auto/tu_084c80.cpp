@@ -79,7 +79,7 @@ s32 fn_1_179780(void* reader, s32 row, s32 col);
 void fn_1_179B38(void* reader, s32 row, s32 col, char* out, s32 size);
 void fn_1_179630(void* reader, s32 flags);
 s32 fn_1_812AC(char* s);
-void* fn_1_8144C(char* s);
+s32 fn_1_8144C(char* s);
 int fn_1_84800(void* self, int kind, unsigned int required);
 }
 
@@ -203,8 +203,9 @@ extern "C" void fn_1_84EE0(Tracks* self) {
         if (track != -1) {
             s32 second = fn_1_812AC(bufSecond);
             if (second != -1) {
-                if (fn_1_8144C(bufThird) != 0) {
-                    self->table[((track + (self->count * second)) * 0xF) - 1] =
+                s32 third = fn_1_8144C(bufThird);
+                if (third != 0) {
+                    self->table[((track + (self->count * second)) * 0xF) - 1 + third] =
                         (u8)value;
                 }
             }
