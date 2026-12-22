@@ -876,8 +876,23 @@ rel/rel_18e40.cpp:
 rel/rel_18f78.cpp:
 	.text       start:0x00018F78 end:0x00019370
 
-auto/tu_019370.cpp:
-	.text       start:0x00019370 end:0x0001A2F0
+rel/rel_19370.cpp:
+	.text       start:0x00019370 end:0x00019658
+
+rel/rel_19658.cpp:
+	.text       start:0x00019658 end:0x00019824
+
+rel/rel_19824.cpp:
+	.text       start:0x00019824 end:0x0001983C
+
+rel/rel_1983c.cpp:
+	.text       start:0x0001983C end:0x00019AC0
+
+rel/rel_19ac0.cpp:
+	.text       start:0x00019AC0 end:0x00019B14
+
+rel/rel_19b14.cpp:
+	.text       start:0x00019B14 end:0x0001A2F0
 
 rel/rel_1a2f0.cpp:
 	.text       start:0x0001A2F0 end:0x0001A754
