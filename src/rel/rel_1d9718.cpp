@@ -69,6 +69,7 @@ struct Ref {
     Ref(void* o) : p((T*) o) {}
     Ref(T* o) : p(o) { if (p != 0) p->refcount++; }
     ~Ref() { release(p); }
+    operator T*() const { return p; }
     Ref& operator=(const Ref& o) {
         T* n = o.p;
         if (n != 0) {
@@ -106,20 +107,22 @@ extern void* lbl_1_bss_531CC;
 extern Holder60* lbl_1_bss_730;
 
 static inline Node* cast(Node* o, void*& meta) {
-    return o != 0 && fn_8005A5AC(o, meta) ? o : 0;
+    if (o != 0 && fn_8005A5AC(o, meta)) {
+        return o;
+    }
+    return 0;
 }
 
 extern "C" void fn_1_1D9718(Node* self) {
-    if (lbl_1_bss_53928 == 0 || lbl_1_bss_53928->count > 0) {
-        return;
-    }
-    for (s32 i = 0; i < lbl_1_bss_5361C; i++) {
-        Node* node = cast(self->list1C->items[i], lbl_1_bss_53260);
-        fn_1_1DA200();
-        if (node != 0) {
+    if (lbl_1_bss_53928 != 0 && lbl_1_bss_53928->count <= 0) {
+        for (s32 i = 0; i < lbl_1_bss_5361C; i++) {
+            Node* node = cast(self->list1C->items[i], lbl_1_bss_53260);
             fn_1_1DA200();
-            for (s32 j = 0; j < node->f2C + node->f30 + node->f34; j++) {
-                fn_8005BE88(lbl_1_bss_53928, node->list1C->items[j]);
+            if (node != 0) {
+                fn_1_1DA200();
+                for (s32 j = 0; j < node->f34 + node->f30 + node->f2C; j++) {
+                    fn_8005BE88(lbl_1_bss_53928, node->list1C->items[j]);
+                }
             }
         }
     }
@@ -127,34 +130,35 @@ extern "C" void fn_1_1D9718(Node* self) {
 
 // Retail reads `list` uninitialised (r27) when `keepCount` is set.
 extern "C" void fn_1_1D9824(Node* self, u8 keepCount) {
-    SceneState& state = lbl_1_bss_53298;
+    SceneState* state = &lbl_1_bss_53298;
     List* list;
 
     fn_80058A2C(self, keepCount);
-    state.scene = self;
-    state.nodeCount = 0;
+    state->scene = self;
+    state->nodeCount = 0;
     if (!keepCount) {
-        list = self->list1C;
-        for (s32 i = 0; i < list->count; i++) {
+        List* nodes = self->list1C;
+        list = nodes;
+        for (s32 i = 0; i < nodes->count; i++) {
             Ref<Node> node(cast(self->list1C->items[i], lbl_1_bss_53260));
-            if (node.p != 0) {
-                state.nodeCount++;
+            if (node != 0) {
+                state->nodeCount++;
             }
         }
     }
     for (s32 i = 0; i < list->count; i++) {
         if (cast(self->list1C->items[i], lbl_1_bss_531D0) != 0) {
-            state.index6A4 = i;
+            state->index6A4 = i;
         }
         if (cast(self->list1C->items[i], lbl_1_bss_531CC) != 0) {
-            state.index6A8 = i;
+            state->index6A8 = i;
         }
     }
 
-    void* pool = state.mode == 1 ? lbl_1_bss_730->f60 : 0;
-    state.slots[0].list = fn_1_1DA200() == 1 ? Ref<List>(fn_1_1D5654(pool)) : Ref<List>(fn_1_1D5654(0));
-    state.slots[1].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8002642C(pool)) : Ref<List>(fn_8002642C(0));
-    state.slots[2].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
-    state.slots[3].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
-    state.last = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
+    void* pool = state->mode == 1 ? lbl_1_bss_730->f60 : 0;
+    state->slots[0].list = fn_1_1DA200() == 1 ? Ref<List>(fn_1_1D5654(pool)) : Ref<List>(fn_1_1D5654(0));
+    state->slots[1].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8002642C(pool)) : Ref<List>(fn_8002642C(0));
+    state->slots[2].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
+    state->slots[3].list = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
+    state->last = fn_1_1DA200() == 1 ? Ref<List>(fn_8005C2D4(pool)) : Ref<List>(fn_8005C2D4(0));
 }

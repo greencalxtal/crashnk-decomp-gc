@@ -3,7 +3,7 @@
 // Binary search by object pointer in the sorted 0x58-byte key container that
 // rel_1d80b0.cpp fills: returns the index of the key, or the position where it
 // has to be inserted. Every probe copies the entry, as in retail.
-// Names are local placeholders: only offsets, call targets and the refcount
+// Names are local placeholders: only offsets, call key->object.ps and the refcount
 // protocol are verified from retail.
 
 typedef unsigned char u8;
@@ -72,7 +72,7 @@ struct Container {
     Key* entries;   // 0x10
 };
 
-extern "C" s32 fn_1_1DA230(Container* self, Key* key) {
+extern "C" s32 fn_1_1DA230(const Container* self, const Key* key) {
     Key probe;
     s32 lo = 0;
     s32 hi = self->count - 1;

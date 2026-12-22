@@ -1,8 +1,8 @@
-// REL unit .text 0x1D9F04..0x1DA18C (VV rendering: scene detach).
+// REL unit .text 0x1D9F04..0x1DA0E0 (VV rendering: scene detach).
 //
 // fn_1_1D9F04 empties the +0x28 list of every node of the scene object, drops
 // the five lists of the scene state at lbl_1_bss_53298 (see rel_1d9718.cpp) and
-// forgets the scene; fn_1_1DA0E0 releases and clears one node's +0x28 list.
+// forgets the scene.
 // Names are local placeholders: only offsets, call targets and the refcount
 // protocol are verified from retail.
 
@@ -83,7 +83,10 @@ extern SceneState lbl_1_bss_53298;
 extern void* lbl_1_bss_53260;
 
 static inline Node* cast(Node* o, void*& meta) {
-    return o != 0 && fn_8005A5AC(o, meta) ? o : 0;
+    if (o != 0 && fn_8005A5AC(o, meta)) {
+        return o;
+    }
+    return 0;
 }
 
 extern "C" void fn_1_1D9F04(Node* self) {
@@ -102,18 +105,4 @@ extern "C" void fn_1_1D9F04(Node* self) {
     state.last = 0;
     state.scene = 0;
     fn_80058A30(self);
-}
-
-extern "C" void fn_1_1DA0E0(Node* self) {
-    List* list = self->list28;
-    s32 i;
-    s32 n = list->count;
-    for (i = 0; i < n; i++) {
-        release(list->items[i]);
-    }
-    n = list->count;
-    for (i = 0; i < n; i++) {
-        list->items[i] = 0;
-    }
-    list->count = 0;
 }
