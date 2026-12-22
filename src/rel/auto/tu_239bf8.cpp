@@ -89,10 +89,6 @@ static inline f32 len3(f32 a, f32 b, f32 c) {
     return sqrtf(a * a + b * b + c * c);
 }
 
-static inline f32 len4(f32 a, f32 b, f32 c, f32 d) {
-    return sqrtf(a * a + b * b + c * c + d * d);
-}
-
 extern "C" Obj239BF8* fn_1_239BF8(Obj239BF8* self, short flag) {
     if (self != 0) {
         self->vt = &lbl_1_data_34214;
@@ -132,12 +128,10 @@ extern "C" void fn_1_239D38(Obj239BF8* self, Vec2* v) {
             d = len3(*(f32*)(data + 0x70), *(f32*)(data + 0x74), *(f32*)(data + 0x78));
             break;
         case 3:
-            d = len4(*(f32*)(data + 0x80), *(f32*)(data + 0x84), *(f32*)(data + 0x88),
-                     *(f32*)(data + 0x8C));
+            d = len3(*(f32*)(data + 0x80), *(f32*)(data + 0x84), *(f32*)(data + 0x88));
             break;
         case 2:
-            d = len4(*(f32*)(data + 0x90), *(f32*)(data + 0x94), *(f32*)(data + 0x98),
-                     *(f32*)(data + 0x9C));
+            d = len3(*(f32*)(data + 0x90), *(f32*)(data + 0x94), *(f32*)(data + 0x98));
             break;
         default:
             d = -1.0f;
