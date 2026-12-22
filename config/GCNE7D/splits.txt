@@ -9504,11 +9504,20 @@ main/twins/t_801079b0.cpp:
 main/twins/t_801079b8.cpp:
 	.text       start:0x801079B8 end:0x801079C0
 
+ig/igA_801079C0.cpp:
+	.text       start:0x801079C0 end:0x8010812C
+
 main/twins/t_8010812c.cpp:
 	.text       start:0x8010812C end:0x80108138
 
+ig/igA_80108138.cpp:
+	.text       start:0x80108138 end:0x80108738
+
 main/twins/t_80108738.cpp:
 	.text       start:0x80108738 end:0x80108748
+
+ig/igA_80108748.cpp:
+	.text       start:0x80108748 end:0x801087B4
 
 main/twins/t_801087b4.cpp:
 	.text       start:0x801087B4 end:0x801087C4

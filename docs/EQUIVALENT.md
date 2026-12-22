@@ -2841,3 +2841,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_0ef3d4.cpp` | `fn_1_EF910` | 172 | 99.5 | same size store, image resize and colour refresh; register difference |
 | `rel/rel_0efbc4.cpp` | `fn_1_EFE38` | 240 | 97.7 | same release of the looked-up node and reassignment of +0x58; reloads differ |
 | `rel/rel_0efbc4.cpp` | `fn_1_EFFB8` | 836 | 90.0 | same recursive node search with identical refcounting; register allocation differs |
+| `ig/igA_801079C0.cpp` | `fn_801079CC` | 92 | 96.1 | same packed key time store; register allocation differs |
+| `ig/igA_801079C0.cpp` | `fn_80107A28` | 172 | 97.1 | same u16[3] decompression into the static vector; load order differs |
+| `ig/igA_801079C0.cpp` | `fn_80107AD4` | 164 | 88.9 | same u16[4] decompression; load and register order differs |
+| `ig/igA_801079C0.cpp` | `fn_80107B78` | 132 | 92.1 | same u16[3] decompression; load and register order differs |
+| `ig/igA_801079C0.cpp` | `fn_80107BFC` | 88 | 88.0 | same signed 64-bit key time unpack; instruction order differs |
+| `ig/igA_801079C0.cpp` | `fn_80107C54` | 716 | 96.0 | same wrap-mode handling and key lookup; register allocation differs |
+| `ig/igA_80108138.cpp` | `fn_80108138` | 564 | 98.6 | same cursor search and fraction terms; register allocation differs |
+| `ig/igA_80108138.cpp` | `fn_8010836C` | 208 | 98.1 | same rotation blend dispatch; stack slot layout differs |
