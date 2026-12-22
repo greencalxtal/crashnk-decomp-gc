@@ -2879,3 +2879,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_014b30.cpp` | `fn_1_14C38` | 1136 | 99.4 | camera parameter table: only difference is the CSV name base loaded via r0 then moved to r30 (retail addi r30 directly) |
 | `auto/tu_015280.cpp` | `fn_1_15280` | 644 | 64.9 | camera offset onto matrix (translate Z, rotate Y/Z/X): same calls, channels and constants; retail builds each vector with float stores into a dead and a passed copy, ours copies the struct with word moves |
 | `auto/tu_015594.cpp` | `fn_1_15594` | 2772 | 89.8 | chase camera CSV loader: rows, columns and store offsets verified identical; differences are the element loop addressing (retail stfsx with a running offset, ours a pointer add); the audit li/addi lines are alignment noise from it |
+| `rel/rel_106540.cpp` | `fn_1_106540` | 1284 | 93.8 | sound entry constructor; retail keeps the string-table base and the constant column 7 in saved registers, mwcc rebuilds them (two fewer instructions; `audit_equiv` flags only the `li` order, same argument values) |
+| `rel/rel_106b00.cpp` | `fn_1_106B00` | 364 | 99.6 | play a sound entry; r26/r27 swapped (slot address and source) |
+| `rel/rel_106b00.cpp` | `fn_1_106C6C` | 384 | 87.3 | voice parameter update; same calls and clamp, FPR allocation and branch layout of the clamp differ |
