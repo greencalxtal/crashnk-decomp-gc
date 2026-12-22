@@ -42,10 +42,19 @@ struct WeaponMount {
     u32 f20;      // 0x20
     u32 f24;      // 0x24
     Vec4 basis;   // 0x28
+    u8 pad38[4];
     s32 state;    // 0x3C
     u8 flag40;    // 0x40
     u8 pad41[3];
     u32 f44;      // 0x44
+};
+
+// Object returned by fn_1_4EDC8.
+struct HitTarget {
+    u8 pad0[0x58];
+    f32 x;        // 0x58
+    f32 y;        // 0x5C
+    f32 z;        // 0x60
 };
 
 // Widget instance behind a handle.
@@ -259,10 +268,10 @@ void fn_1_CCACC(Self* self) {
                     setColor(self->w50, 1.0f, 0.0f, 0.0f, 1.0f);
                     break;
                 case 9:
-                    setColor(self->w50, 1.0f, 1.0f, 0.0f, 1.0f);
+                    setColor(self->w50, 0.5f, 0.0f, 0.5f, 0.5f);
                     break;
                 case 10:
-                    setColor(self->w50, 0.5f, 0.0f, 0.5f, 0.5f);
+                    setColor(self->w50, 1.0f, 1.0f, 0.0f, 1.0f);
                     break;
                 }
                 if (self->w50->obj->fF8 != 0)
@@ -273,7 +282,7 @@ void fn_1_CCACC(Self* self) {
 
     // Distance to the ray hit point (if the mount has a target).
     if (m->state != 0) {
-        WeaponMount* hit = (WeaponMount*)fn_1_4EDC8(lbl_1_bss_12C5C, 0);
+        HitTarget* hit = (HitTarget*)fn_1_4EDC8(lbl_1_bss_12C5C, 0);
         if (hit != 0) {
             f32 dx = m->x - hit->x;
             f32 dy = m->y - hit->y;
@@ -444,7 +453,7 @@ void fn_1_CCACC(Self* self) {
                 fn_1_6C43C(self->w24, 0);
             }
         } else {
-            WeaponMount* hit = (WeaponMount*)fn_1_4EDC8(lbl_1_bss_12C5C, 0);
+            HitTarget* hit = (HitTarget*)fn_1_4EDC8(lbl_1_bss_12C5C, 0);
             if (hit != 0) {
                 f32 dx = hit->x - m->x;
                 f32 dy = hit->y - m->y;
