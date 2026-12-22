@@ -20,7 +20,7 @@ struct Heap {
     void* fastbins[10];  // 4..2C
     Chunk* top;          // 2C
     Chunk* dv;           // 30
-    igU32 bins[0xC0];    // 34..334: 96 sentinels 8 bytes apart (fd/bk at +8/+C)
+    igU32 bins[0xC0];    // 34..334: sentinel i sits at 2C + i * 8 (fd/bk at +8/+C)
     igU32 unk334[3];     // 334..340
     igU32 unk340;
     igU32 unk344;
@@ -61,12 +61,8 @@ static inline igU32& word(void* base, igU32 off) {
     return *(igU32*)((char*)base + off);
 }
 
-static inline Chunk* chunk(void* p) {
-    return (Chunk*)p;
-}
-
 static inline Chunk* bin_head(Heap* h, igU32 i) {
-    return (Chunk*)((char*)h + 0x34 + i * 8);
+    return (Chunk*)((char*)h + 0x2C + i * 8);
 }
 
 extern "C" igS32 fn_800731B0(igU32 size) {
@@ -115,7 +111,7 @@ extern "C" void* fn_800732B4(igU32 nb, Heap* h) {
         req -= topsize;
     igU32 asize = (~tsize) & (req + tsize);
     void* p1 = (void*)-1;
-    if (asize > 0)
+    if ((igS32)asize > 0)
         p1 = fn_8006F9DC((igS32)asize);
     if (p1 != (void*)-1) {
         h->unk368 += asize;
@@ -380,7 +376,7 @@ extern "C" void* fn_80073644(igU32 nb) {
                     q = b->fd;
                     if (q != b) {
                         Chunk* bb = b->bk;
-                        if (csize < (bb->head & ~3)) {
+                        if (csize < bb->head) {
                             q = b;
                             b = bb;
                         } else {
@@ -483,15 +479,16 @@ extern "C" void fn_80073C2C(Heap* h) {
     if (h->unk0 != 0) {
         Chunk* sentinel = (Chunk*)((char*)h + 0x34);
         h->unk0 &= ~2u;
+        igU32 last = (h->unk0 >> 3) - 2;
         igU32 i = 0;
         do {
-            Chunk* c = bin_head(h, i)->bk;
+            Chunk* c = (Chunk*)h->fastbins[i];
             if (c != 0) {
-                bin_head(h, i)->bk = 0;
+                h->fastbins[i] = 0;
                 while (c != 0) {
                     igU32 head = c->head;
                     Chunk* next = c->fd;
-                    igU32 size = head & ~2u;
+                    igU32 size = head & ~1u;
                     Chunk* n = (Chunk*)((char*)c + size);
                     igU32 nsize = n->head & ~3;
                     if (!(head & 1)) {
@@ -526,8 +523,7 @@ extern "C" void fn_80073C2C(Heap* h) {
                     c = next;
                 }
             }
-            i++;
-        } while (i != ((h->unk0 >> 3) - 2) * 4 + 4);
+        } while (i++ != last);
     } else {
         fn_80073224(h);
     }
@@ -568,7 +564,7 @@ extern "C" void* fn_80073DA4(void* mem, igU32 nb) {
         }
         if (n != h->top) {
             igU32 nhead = n->head;
-            if (!(word(n, (nhead & ~2u) + 4) & 1)) {
+            if (!(word(n, (nhead & ~1u) + 4) & 1)) {
                 igU32 merged = csize + (nhead & ~3);
                 if (merged >= req) {
                     Chunk* f = n->fd;
@@ -585,7 +581,7 @@ extern "C" void* fn_80073DA4(void* mem, igU32 nb) {
             return 0;
         np = (Chunk*)((char*)p - 8);
         if (np == n) {
-            avail = (chunk(p)->head & ~3) + csize;
+            avail = (np->head & ~3) + csize;
             goto split;
         }
         igU32 words = (csize - 4) >> 2;
