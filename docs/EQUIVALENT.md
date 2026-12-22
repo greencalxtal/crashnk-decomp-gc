@@ -2875,3 +2875,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
 | `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
 | `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |
+| `rel/rel_e8d88.cpp` | `fn_1_E8D88` | 1016 | 96.4 | remove HUD entries by name: same calls and control flow; register choice and order of the type global loads |
+| `rel/rel_e9578.cpp` | `fn_1_E9924` | 460 | 95.0 | show a named screen: same calls; register choice and the inlined cast/count block |
+| `rel/rel_e9578.cpp` | `fn_1_E9AF0` | 424 | 95.7 | load a named screen: same calls; register choice in the loop |
+| `rel/rel_e9578.cpp` | `fn_1_E9C98` | 240 | 95.7 | first item of a named screen: same code; register choice |
