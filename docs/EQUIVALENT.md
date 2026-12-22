@@ -2780,3 +2780,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `rel/rel_18248.cpp` | `fn_1_18248` | 316 | 100.0 | camera push-back; every instruction equal, but the float literals and the u32 conversion double sit in the unit's own .rodata where retail reads the pool shared with the neighbouring auto units |
+| `rel/rel_18248.cpp` | `fn_1_18384` | 2748 | 100.0 | smoothed camera matrix; every instruction equal, own .rodata pool as above |
+| `rel/rel_18f78.cpp` | `fn_1_18F78` | 1016 | 100.0 | averaged track normal; every instruction equal, own .rodata pool (literals, s32 conversion double, sqrtf constants) as above |
