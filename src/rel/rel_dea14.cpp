@@ -12,11 +12,11 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_DE950(void*);
+void fn_1_DE950(void*, void*);
 void fn_1_DE944(void*);
 
-void fn_1_DEA14(char* self) {
-    fn_1_DE950(self - 48);
+void fn_1_DEA14(char* self, void* a2) {
+    fn_1_DE950(self - 48, a2);
 }
 void fn_1_DEA1C(char* self) {
     fn_1_DE944(self - 48);

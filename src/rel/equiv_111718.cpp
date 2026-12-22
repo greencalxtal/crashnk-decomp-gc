@@ -67,7 +67,7 @@ extern "C" void fn_1_113090(void*);
 extern "C" void fn_8011318C(void*, void*);
 extern "C" void fn_1_6C43C(void*, s32);
 extern "C" void fn_1_6C160(void*, s32, s32);
-extern "C" void fn_800A72A0(void*, f32, f32);
+extern "C" void fn_800A72A0(void*, f32, f32, f32);
 extern "C" void* fn_1_6C4B4(void*);
 extern "C" void fn_800A67F4(void*, void*, void*);
 extern "C" void fn_800A211C(void*, void*);
@@ -118,7 +118,7 @@ static s32 frame_delta() {
         } else { \
             f32 m[16]; \
             fn_800A66FC(m); \
-            fn_800A72A0(m, F32(self, 0x54) * (f32)frame_delta(), lbl_1_rodata_15FB8); \
+            fn_800A72A0(m, lbl_1_rodata_15FA8, lbl_1_rodata_15FA8, F32(self, 0x54) * (f32)frame_delta()); \
             void* tr = fn_1_6C4B4(PTR(self, 0xC)); \
             fn_800A67F4(tr, tr, m); \
             u8* o = *(u8**)PTR(self, 0xC); \

@@ -22,10 +22,10 @@ void fn_1_169930(char* self, int a, int b) {
                 lbl_1_bss_49064);
 }
 
-void fn_1_16996C(char* self, int a, int b) {
+void fn_1_16996C(char* self, char* message, int a, int b) {
     *(int*)(lbl_1_bss_49064 + 0x9E8) = a;
     *(int*)(lbl_1_bss_49064 + 0x9EC) = b;
-    fn_1_16B130(*(int*)(self + 0x08), lbl_1_bss_49064, lbl_1_bss_49064,
+    fn_1_16B130(*(int*)(self + 0x08), message, lbl_1_bss_49064,
                 lbl_1_bss_49064);
 }
 }

@@ -70,14 +70,14 @@ void fn_1_760(void* mgr, void* a, void* b);
 void fn_1_0();
 
 void* fn_8004E1C0();
-void* fn_8005DC80(void* arg);
+void* fn_8005DC80();
 void* fn_80046988(u32 size);
 void* fn_8004679C(void* p);
 void* fn_800468DC(void* table, void* key);
-void fn_80054CEC(void* obj, void** value);
-void fn_80056D64(void* p);
+void fn_80054CEC(void* obj, char** value);
+void fn_80056D64(void* p, void* obj);
 void fn_800590E4(void* p);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* chunk);
 void fn_1_3DB0();
 void fn_1_3DEC();
 
@@ -135,43 +135,63 @@ void fn_1_8(void* a, void* b) {
     fn_8001CAD8();
 }
 
-void fn_1_208() {
-    void* pool = fn_8004E1C0();
-    void* obj = fn_8005DC80(pool);
-    void* value;
-    if (&lbl_1_data_548 != 0) {
-        if (lbl_802333A8 == 0) {
-            void* p = fn_80046988(0x10);
-            if (p != 0) {
-                p = fn_8004679C(p);
+struct ObjRef {
+    void* p;
+    ObjRef(void* o) : p(o) {}
+    ~ObjRef() {
+        if (p != 0) {
+            u32* ref = (u32*)((u8*)p + 4);
+            *ref = *ref - 1;
+            if ((*(volatile u32*)ref & 0x7FFFFF) == 0) {
+                fn_800590E4(p);
             }
-            lbl_802333A8 = p;
-        }
-        value = fn_800468DC(lbl_802333A8, &lbl_1_data_548);
-    } else {
-        value = 0;
-    }
-    void* local = value;
-    fn_80054CEC(obj, &local);
-    if (local != 0) {
-        u8* hdr = (u8*)local - 8;
-        u32* ref = (u32*)((u8*)local - 4);
-        u32 n = *ref - 1;
-        *(u32*)(hdr + 4) = n;
-        if (n == 0) {
-            fn_8006BD54(*(void**)hdr);
         }
     }
-    ((u8*)obj)[0x25] = 1;
-    ((u8*)obj)[0x26] = 0;
-    fn_80056D64(lbl_80233368);
-    if (obj != 0) {
-        u32* ref = (u32*)((u8*)obj + 4);
-        u32 n = *ref - 1;
-        *ref = n;
-        if ((n & 0x7FFFFF) == 0) {
-            fn_800590E4(obj);
+};
+
+struct StrHeader {
+    void* block;
+    u32 count;
+};
+
+struct StrRef {
+    char* p;
+    StrRef(void* s) : p((char*)s) {}
+    ~StrRef() {
+        if (p != 0) {
+            StrHeader* h = (StrHeader*)(p - 8);
+            if (--h->count == 0) {
+                fn_8006BD54(h->block, h);
+            }
         }
+    }
+};
+
+static inline void* internString(void* key) {
+    if (key == 0) {
+        return 0;
+    }
+    if (lbl_802333A8 == 0) {
+        void* p = fn_80046988(0x10);
+        if (p != 0) {
+            p = fn_8004679C(p);
+        }
+        lbl_802333A8 = p;
+    }
+    return fn_800468DC(lbl_802333A8, key);
+}
+
+void fn_1_208() {
+    fn_8004E1C0();
+    {
+    ObjRef obj(fn_8005DC80());
+    {
+    StrRef value(internString(&lbl_1_data_548));
+    fn_80054CEC(obj.p, &value.p);
+    }
+    ((u8*)obj.p)[0x25] = 1;
+    ((u8*)obj.p)[0x26] = 0;
+    fn_80056D64(lbl_80233368, obj.p);
     }
     lbl_1_bss_48BB8 = 0;
     fn_1_3DB0();

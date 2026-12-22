@@ -29,10 +29,15 @@ extern "C" void* fn_800AEA28() {
     }
     void* result = *(void**)((char*)object + lbl_802329D0->_390);
     if (object != 0) {
+        // inlined destructor chain: every base level tests `this` again
         object->vtable = lbl_80207E48;
-        object->vtable = lbl_80207F74;
-        object->vtable = lbl_801F9E10;
-        object->string.~igStringRef();
+        if (object != 0) {
+            object->vtable = lbl_80207F74;
+            if (object != 0) {
+                object->vtable = lbl_801F9E10;
+                object->string.~igStringRef();
+            }
+        }
         igObject::operator delete(object);
     }
     return result;

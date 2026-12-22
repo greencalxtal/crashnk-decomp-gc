@@ -43,7 +43,7 @@ void fn_1_9FC88(void* self);
 void fn_1_A00D4(void* obj);
 void fn_1_306D8(void* a, void* b, s32 c, s32 d);
 u8 fn_1_197F88(void* a, void* b, void* c, void* d);
-f32 fn_1_1978E4(s32 a, s32 b);
+f32 fn_1_1978E4(s32 a, s32 b, s32 c);
 void fn_1_80334(void* a, void* b, void* c, void* d, void* e);
 
 void fn_1_9F190(void* self, void* obj);
@@ -164,11 +164,10 @@ void fn_1_9F0C0(void* self) {
 }
 
 /* Speed sample for one slot: idx/val are stored at +0x1C/+0x20 at the end. */
-void fn_1_9F264(void* self, void* obj, s32 unused, s32 idx, s32 val) {
-    (void)unused;
+void fn_1_9F264(void* self, void* obj, s32 arg2, s32 idx, s32 val) {
     void* p = PTR(self, 4);
     void* arr = PTR(p, 0x10);
-    f32 v = fn_1_1978E4(S32(arr, idx * 4), val);
+    f32 v = fn_1_1978E4(S32(arr, idx * 4), val, arg2);
     if (v >= lbl_1_rodata_14CE0) {
         f32 old = F32(obj, 0x28);
         f32 win = F32(self, 0x2C);

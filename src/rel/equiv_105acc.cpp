@@ -38,7 +38,7 @@ extern "C" u8 lbl_1_data_15CA0[];
 extern "C" void fn_1_104B20(void);
 extern "C" void fn_1_104B48(void);
 
-extern "C" void fn_1_104DD4(s32 a, s32 b, s32 c);
+extern "C" void fn_1_104DD4(void* a, s32 b, s32 c);
 extern "C" void fn_1_106A44(void* a, s32 b);
 extern "C" void* fn_1_136A10(void* a, s32 b);
 extern "C" void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
@@ -49,7 +49,7 @@ extern "C" void fn_1_6DD8(void* mgr, void* name, void* a, s32 b, s32 c, s32 d, s
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b, void* c);
 extern "C" void fn_800590E4(void*);
-extern "C" u32 fn_80077A34(void* needle, s32 base, s32 stride, void* cmp);
+extern "C" u32 fn_80077A34(void* needle, s32 base, s32 count, s32 stride, void* cmp);
 
 extern "C" void fn_1_105ACC(void* self) {
     if (W(self, 0x2C8) != 0) {
@@ -111,7 +111,7 @@ extern "C" s32 fn_1_105D24(void* self, void* arg1) {
     u32 r;
     if (S(self, 0x2B4) <= 0)
         return -1;
-    r = fn_80077A34(arg1, S(self, 0x2AC), 4, fn_1_104B20);
+    r = fn_80077A34(arg1, S(self, 0x2AC), S(self, 0x2B4), 4, fn_1_104B20);
     if (r == 0)
         return -1;
     return (s32)(r - W(self, 0x2AC)) / 4;
@@ -126,7 +126,7 @@ extern "C" s32 fn_1_105D98(void* self, s32 arg1, s32 arg2, s32 arg3) {
     base = S(self, 0x2B8);
     if (S(self, 0x2BC) <= 0)
         return -1;
-    r = fn_80077A34(sp8, base, 4, fn_1_104B48);
+    r = fn_80077A34(sp8, base, S(self, 0x2BC), 4, fn_1_104B48);
     if (r == 0)
         return -1;
     return (s32)(r - (u32)base) / 4;
@@ -172,8 +172,8 @@ extern "C" void fn_1_105FF4(void* self) {
     W(self, 0x2A0) = W(lbl_1_bss_730, 0x80);
 }
 
-extern "C" void fn_1_106088(void) {
-    fn_1_104DD4(0, 0, 1);
+extern "C" void fn_1_106088(void* self) {
+    fn_1_104DD4(self, 0, 1);
 }
 
 extern "C" void fn_1_1060B0(void* self) {

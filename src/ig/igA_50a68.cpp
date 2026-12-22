@@ -21,9 +21,9 @@ extern "C" void fn_8001EB9C(igContext*, void* value);
 extern "C" void fn_8001EBF8(igContext*, void* value);
 extern "C" void* fn_80031400(igU32 id);
 extern "C" void* fn_800370A0(igU32 id);
-extern "C" void fn_800326D4(void* value);
-extern "C" void fn_8004B0E8(int value);
-extern "C" void fn_8004B2E0();
+extern "C" void fn_800326D4(void* object, void* value);
+extern "C" void* fn_8004B0E8(int value);
+extern "C" void fn_8004B2E0(void*);
 extern "C" void fn_8004E808(void* value);
 extern "C" void fn_800590E4(igObject* object);
 extern "C" void fn_80062054(void* config, int mode, const char* name,
@@ -32,7 +32,7 @@ extern "C" void fn_800622D8(void* config, int mode, const char* name,
                            void* out, const char* errName, int flags);
 extern "C" void fn_800627B4(void* config, int mode, const char* name,
                            igU8* out, igU8 def, int flags);
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* chunk);
 extern "C" void* fn_8006E42C(igU32 id);
 extern "C" int sprintf(char* buffer, const char* format, ...);
 
@@ -155,16 +155,15 @@ extern "C" void fn_80050A68(AppSettings* settings, void* arg1) {
 
     if (spD != 0) {
         PoolObject* object = (PoolObject*)fn_800370A0(id);
-        fn_800326D4((void*)sp38);
+        fn_800326D4(object, (void*)sp38);
         ((igObjectVt*)object)->v0x050(object);
         ((igObjectVt2*)head)->v0x138(head, object);
         releasePoolObject(object);
-        fn_8004B0E8(4);
-        fn_8004B2E0();
+        fn_8004B2E0(fn_8004B0E8(4));
         object->_24++;
         if (sp20._p[0] != 0 && current != head) {
             PoolObject* other = (PoolObject*)fn_800370A0(id);
-            fn_800326D4((void*)0x6000);
+            fn_800326D4(other, (void*)0x6000);
             ((igObjectVt*)other)->v0x050(other);
             ((igObjectVt2*)current)->v0x138(current, other);
             releasePoolObject(other);
@@ -180,7 +179,7 @@ extern "C" void fn_80050A68(AppSettings* settings, void* arg1) {
                     sprintf(sp50, names + 0x50C,
                             ((igObjectVt2*)settings)->v0x014(settings, (void*)i));
                     fn_80062054(lbl_802329D0->_38, 2, sp50, &value, (void*)value, 0);
-                    fn_800326D4(other);
+                    fn_800326D4(other, (void*)value);
                     ((igObjectVt*)other)->v0x050(other);
                     ((igObjectVt2*)entry)->v0x138(entry, other);
                     releasePoolObject(other);

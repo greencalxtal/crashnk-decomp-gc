@@ -135,8 +135,8 @@ extern Smoke* lbl_1_bss_54624;     // "carsmokeb.png" smoke object
 extern SfxSystem* lbl_1_bss_730;   // system object, handle64 at +0x64
 extern void* lbl_80239590;         // meta object, its id at +8
 
-void fn_8004E1C0();
-void* fn_80100948();
+void* fn_8004E1C0();
+void* fn_80100948(void*);
 void fn_801361BC(void* self, void* arg, void* callback);
 void fn_800590E4(void* obj);
 void* fn_800CC6E4(s32 handle);
@@ -203,8 +203,7 @@ extern "C" s32 fn_1_1DC1D0(void* arg0, void* arg1) {
 }
 
 extern "C" void fn_1_1DC334(void) {
-    fn_8004E1C0();
-    RefObj* volatile h = (RefObj*)fn_80100948();
+    RefObj* volatile h = (RefObj*)fn_80100948(fn_8004E1C0());
     fn_801361BC(h, lbl_1_bss_54288, (void*)fn_1_1DC1D0);
     refRelease(h);
 }

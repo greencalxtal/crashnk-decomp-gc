@@ -17,7 +17,7 @@ static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, off); }
 
 extern "C" {
-void fn_1_2DF48();
+void fn_1_2DF48(void*);
 void fn_1_2BAA4(void* a, s32 b, void* c);
 void fn_1_16963C(void* p, s32 v);
 void fn_1_169810(void* p, s32 v);
@@ -33,7 +33,7 @@ extern void* lbl_1_bss_28B0;
 extern "C" void fn_1_26EC8(void* self_) {
     u8* self = (u8*)self_;
     if (A<u32>(self, 8) != 0) {
-        fn_1_2DF48();
+        fn_1_2DF48(A<void*>(self, 8));
         if (A<u8>(self, 0x3EC) != 0) {
             u8 all = 1;
             for (s32 i = 0; i < 8; i++) {

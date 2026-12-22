@@ -28,7 +28,7 @@ void* fn_1_236D64(u32, int);
 void fn_1_237544(void*, int, void*);
 void fn_1_238EC8(void*, void*, void*, int);
 void* fn_1_2397AC(void*, void*, void*, int, int);
-void* fn_1_2556C8(void);
+void* fn_1_2556C8(void*);
 }
 
 extern "C" void fn_1_7B6C(void* unused, void* a) {
@@ -46,7 +46,7 @@ extern "C" void fn_1_7B6C(void* unused, void* a) {
         void* ext = fn_1_236D64(0x134, 0x1A);
         *(u32*)((char*)ext + 4) = 0x134;
         if (ext != 0) {
-            ext = fn_1_2556C8();
+            ext = fn_1_2556C8(ext);
         }
         node = fn_1_2397AC(node, ext, buf, 1, 0x11C1);
     }

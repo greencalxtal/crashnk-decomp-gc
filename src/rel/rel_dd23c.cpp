@@ -48,7 +48,7 @@ extern "C" {
 extern char lbl_1_data_123C0[];
 extern WorldDD* lbl_1_bss_43CDC;
 
-void fn_1_103308(void* mgr, s32 id);
+void fn_1_103308(WorldDD* mgr, s32 id);
 void fn_1_61130(void* a, void* b, u32 c);
 void fn_1_611CC(void* a, void* b, u32 c);
 u8 fn_1_6BF4C(void* a, u32 b);
@@ -57,7 +57,8 @@ void fn_1_CF9D4(void* self, u32 a);
 void fn_1_DD23C(ObjDD* self) {
     if (self != 0) {
         self->f4 = lbl_1_data_123C0;
-        if (self->f24 != -1) {
+        s32 id = self->f24;
+        if (id != -1) {
             void* obj = lbl_1_bss_43CDC->f294;
             u32 flag = 0;
             if (obj != 0 && (*(u32*)((u8*)obj + 8) & 2) != 0) {

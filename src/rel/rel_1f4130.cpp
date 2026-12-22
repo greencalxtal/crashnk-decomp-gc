@@ -63,7 +63,7 @@ extern const float lbl_1_rodata_17490;
 void* fn_8005A648(Pool* self, unsigned int size);
 void fn_8005A814(Pool* self, void* block);
 int fn_800CE068(Pool* self, int a, int b, int c, float f1, float f2);
-void fn_800CE580(Pool* self, int a, void* out, float t);
+void fn_800CE580(Pool* self, int count, int a, void* out, float t);
 void fn_800CF36C(Pool* self);
 void fn_1_1F49C4(Pool* self);
 void fn_1_1F439C(Pool* self, unsigned int i);
@@ -197,6 +197,6 @@ extern "C" int fn_1_1F4828(Pool* self, float dt) {
     if (self->f6C > self->f68) fn_1_1F49C4(self);
     self->f6C = self->f6C + dt;
     if (self->f6C >= lbl_1_rodata_1748C) self->f6C = lbl_1_rodata_17488;
-    if (self->nfree < self->count) fn_800CE580(self, 0, out, self->f6C);
+    if (self->nfree < self->count) fn_800CE580(self, self->count, 0, out, self->f6C);
     return 1;
 }

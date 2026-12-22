@@ -32,11 +32,11 @@ extern "C" u8 lbl_1_data_14C78[];
 
 extern "C" s32 fn_1_136A10(void* a, s32 b);
 extern "C" void fn_1_179630(void* a, s32 b);
-extern "C" void fn_1_179780(void* a, void* b);
+extern "C" s32 fn_1_179780(void* a, s32 row, s32 col);
 extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c);
 extern "C" void fn_1_6DD8(void* mgr, void* name, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern "C" void* fn_1_6EE4(void* mgr, void* name, void* out);
-extern "C" void fn_1_EA2F4(void* a);
+extern "C" void fn_1_EA2F4(void* self, void* name, void* value);
 extern "C" void fn_1_EA394(void* a, void* field);
 extern "C" void fn_1_EA444(void* a, void* field);
 extern "C" void fn_1_EA4AC(void* a, void* field);
@@ -51,7 +51,7 @@ extern "C" void fn_1_FB228(void) {
 
 extern "C" void fn_1_FB294(void* self) {
     void*** tab = (void***)fn_1_6EE4(lbl_1_bss_E78, lbl_1_data_14C60, &lbl_1_bss_E78);
-    fn_1_179780(0, 0);
+    fn_1_179780(tab, 0, 0);
     F(self, 0x4) = fn_1_1798B0(tab, 1, 0);
     F(self, 0x8) = fn_1_1798B0(tab, 2, 0);
     F(self, 0xC) = fn_1_1798B0(tab, 3, 0);
@@ -94,7 +94,7 @@ extern "C" void fn_1_FB294(void* self) {
 }
 
 extern "C" void fn_1_FB640(void* self, void* arg1, void* arg2) {
-    fn_1_EA2F4(lbl_1_data_14C78);
+    fn_1_EA2F4(self, arg1, arg2);
     if (strcmp((char*)arg1, (char*)lbl_1_data_14C78 + 0xC0) == 0) {
         fn_1_EA4AC(arg2, (u8*)self + 0x28);
         return;

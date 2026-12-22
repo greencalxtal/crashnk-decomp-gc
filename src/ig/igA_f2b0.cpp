@@ -4,7 +4,7 @@
 #include "ig/ig_object.h"
 
 extern "C" {
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 extern char lbl_801FACDC[];
 }
 
@@ -34,7 +34,7 @@ extern "C" igU32 fn_8005F2B0() {
         if (s->_p) {
             igStringHeader* h = (igStringHeader*)(s->_p - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
         igObject::operator delete(o);
     }

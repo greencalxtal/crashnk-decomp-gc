@@ -13,7 +13,7 @@ extern char* lbl_1_bss_28B0;
 extern unsigned char lbl_1_data_21D9;
 
 unsigned char fn_1_AD170(char* wrapper);
-void fn_1_9550(char* stream);
+void fn_1_9550(void*, void*);
 
 int fn_1_1213C(char* self);
 }
@@ -26,8 +26,8 @@ int fn_1_1213C(char* self) {
         if (fn_1_AD170(wrapper) != 0)
             return 1;
     }
-    char* p = *(char**)(lbl_1_bss_28B0 + 0x70);
+    char* p = lbl_1_bss_28B0 + 0x70;
     *(unsigned char*)(p + 5) = lbl_1_data_21D9;
-    fn_1_9550(*(char**)(p + 8));
+    fn_1_9550(*(char**)(p + 8), p);
     return 0;
 }

@@ -35,10 +35,10 @@ extern void* fn_8004B38C(...);
 extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
 extern void fn_800C93D8(void* obj, s32 kind, void* handle);
-extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
-extern void* fn_800CC6E4(void);
-extern s32 fn_800DF1D8(void);
-extern void fn_800E7FD8(void* self, void* tex);
+extern void fn_800CC1CC(void* image, void* src, s32 format, u16 width, u16 height);
+extern void* fn_800CC6E4(void*);
+extern s32 fn_800DF1D8(void*);
+extern void fn_800E7FD8(void* cache, void* tex);
 extern void GXFlush(void);
 extern void GXSetTexCopySrc(u16 a, u16 b, u16 c, u16 d);
 extern void GXSetTexCopyDst(u16 a, u16 b, u32 fmt, u8 flag);
@@ -115,7 +115,7 @@ static inline TblRec* tbl(s32 i) {
 
 extern "C" void fn_800B1708(CacheObj* self) {
     EntryPool* pool;
-    void* ent = fn_8004B124(0x10, fn_800DF1D8());
+    void* ent = fn_8004B124(0x10, fn_800DF1D8(self));
     if (ent != 0) {
         EntryPool* p;
         pool = (EntryPool*)fn_8004B38C();
@@ -435,9 +435,8 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
         }
         fn_800B1D30((u8*)buf, (u8*)buf2, width, height, f0E, f0C, f0D);
         fn_8004B2E0((void*)buf);
-        fn_8005A8B4(obj);
-        TexHandle h(fn_800CC6E4());
-        fn_800CC1CC((void*)buf2, f04, width, height);
+        TexHandle h(fn_800CC6E4(fn_8005A8B4(obj)));
+        fn_800CC1CC(h.p, (void*)buf2, f04, width, height);
         fn_800C93D8(obj, type, h.p);
         ((void (*)(void*, s32))VT(obj)[0x74 / 4])(obj, 0x67);
         fn_8004B2E0((void*)buf2);

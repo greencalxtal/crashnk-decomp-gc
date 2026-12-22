@@ -78,7 +78,7 @@ struct Trigger {
 };
 
 extern "C" {
-unsigned int fn_1_103858(void* g);
+unsigned int fn_1_103858(void* g, char* name);
 void fn_1_1038D8(const char* s, void* out);
 void fn_1_10829C(void* self, int a, int b, int c, int d, int e, int f, int g,
                  int h, int i);
@@ -169,7 +169,7 @@ extern "C" void fn_1_107394(char* s, void* out) {
     int n = 0;
     int off = 0;
     while (n < 4 && tok != 0) {
-        unsigned int v = fn_1_103858(g);
+        unsigned int v = fn_1_103858(g, tok);
         if (v != 0) {
             dst[off / 4] = v;
             off += 4;
@@ -355,18 +355,14 @@ extern "C" Trigger* fn_1_107B98(Trigger* t, short del) {
     return t;
 }
 
-static inline float clamp01(float v) {
-    float m = (v < 1.0f) ? v : 1.0f;
-    return (m > 0.0f) ? m : 0.0f;
-}
+// macro on purpose: retail evaluates the clamp again for every component
+#define MIN1(v) ((v) < 1.0f ? (v) : 1.0f)
+#define CLAMP01(v) (MIN1(v) > 0.0f ? MIN1(v) : 0.0f)
 
-extern "C" void fn_1_107C44(Trigger* t, const float* p) {
+extern "C" void fn_1_107C44(Trigger* t, const float* p, unsigned int tick) {
     float s = t->segInv * (t->segD[2] * p[2] + (t->segD[0] * p[0] + t->segD[1] * p[1])) + t->segK;
-    float c = clamp01(s);
-    t->pos[0] = c * t->segD[0] + t->segA[0];
-    t->pos[1] = c * t->segD[1] + t->segA[1];
-    t->pos[2] = c * t->segD[2] + t->segA[2];
-    // retail passes whatever r5 holds here (tick argument never loaded);
-    // only used by kind 2 triggers, which the line variant never is.
-    fn_1_1075A4(t, p, 0);
+    t->pos[0] = CLAMP01(s) * t->segD[0] + t->segA[0];
+    t->pos[1] = CLAMP01(s) * t->segD[1] + t->segA[1];
+    t->pos[2] = CLAMP01(s) * t->segD[2] + t->segA[2];
+    fn_1_1075A4(t, p, tick);
 }

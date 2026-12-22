@@ -92,7 +92,7 @@ extern Counter* lbl_1_bss_84C0;
 extern void* lbl_1_bss_1E0A4;
 extern f32 lbl_1_rodata_15328;
 
-void* fn_1_5744C();
+void* fn_1_5744C(void*);
 void fn_1_C1010(Obj* self, s32 a, void* b, s32 c);
 void fn_1_AEDB0(void* a, void* b, void* c);
 void* fn_1_7C30C(void* a, void* b, s32 c);
@@ -111,13 +111,12 @@ void fn_1_AED24(void* a, void* b, s32 c);
     }
 
 void fn_1_C16EC(Obj* self) {
-    Owner* owner = self->owner;
-    s32 mode = owner->x78->mode;
+    s32 mode = self->owner->x78->mode;
     s32 count = ((Sub*)((Counter*)lbl_1_bss_84C0)->sub)->value;
 
     if (mode == 9 || mode == 0xD) {
         if (!(self->flags & 0x80)) {
-            void* p = fn_1_5744C();
+            void* p = fn_1_5744C(self->owner);
             fn_1_C1010(self, 7, p, 0);
         }
         if (self->flags & 0x4) {
@@ -125,7 +124,7 @@ void fn_1_C16EC(Obj* self) {
             self->flags2 &= ~0x4;
         }
         if (self->flags & 0x1) {
-            owner->f9C = 1000;
+            self->owner->f9C = 1000;
             self->flags &= ~0x1;
             self->flags2 &= ~0x1;
         }
@@ -147,10 +146,10 @@ void fn_1_C16EC(Obj* self) {
         }
         if (self->flags & 0x200) {
             self->f6C = 0;
-            fn_1_AEDB0(owner->m80, self->p80, self->p84);
+            fn_1_AEDB0(self->owner->m80, self->p80, self->p84);
             self->p80 = 0;
             self->p84 = 0;
-            owner->f168 = lbl_1_rodata_15328;
+            self->owner->f168 = lbl_1_rodata_15328;
             self->flags &= ~0x200;
             self->flags2 &= ~0x200;
         }
@@ -181,15 +180,15 @@ void fn_1_C16EC(Obj* self) {
     AGE(0x800, t40);
 
     if (self->flags & 0x200) {
-        if (owner->f168 == lbl_1_rodata_15328) {
+        if (self->owner->f168 == lbl_1_rodata_15328) {
             self->f6C = 0;
-            fn_1_AEDB0(owner->m80, self->p80, self->p84);
+            fn_1_AEDB0(self->owner->m80, self->p80, self->p84);
             self->p80 = 0;
             self->p84 = 0;
-            owner->f168 = lbl_1_rodata_15328;
+            self->owner->f168 = lbl_1_rodata_15328;
             self->flags &= ~0x200;
             self->flags2 &= ~0x200;
-        } else if (owner->m80->unk8 == 0) {
+        } else if (self->owner->m80->unk8 == 0) {
             void* old = self->p88;
             void* found = old;
             for (s32 i = 0; i < 10; i++) {
@@ -198,8 +197,8 @@ void fn_1_C16EC(Obj* self) {
                 if (found != old)
                     break;
             }
-            if (fn_1_AECE4(owner->m80, found))
-                fn_1_AED24(owner->m80, found, 1);
+            if (fn_1_AECE4(self->owner->m80, found))
+                fn_1_AED24(self->owner->m80, found, 1);
         }
     }
     AGE(0x2000, t44);

@@ -79,7 +79,7 @@ void fn_1_1F6EE4(void* a);
 void fn_1_26B3C(void* out, void* container, s32 mask, s32 kind);
 void fn_1_269A0(void* out, void* container);
 void fn_1_269AC(void* container, void* it);
-s32 fn_1_6EE4(void* self, void* name);
+s32 fn_1_6EE4(void* self, const char* name);
 u32 fn_1_1796E8(void* r);
 u32 fn_1_179734(void* r);
 s32 fn_1_179780(void* r, s32 row, s32 col);
@@ -250,7 +250,7 @@ extern "C" void fn_1_38E74(void* self, s32 arg1) {
     A<f32>(blk, 0x8C) = lbl_1_rodata_142C0;
     A<void*>(blk, 0x90) = (void*)fn_1_38D74;
 
-    void*** reader = (void***)(u32)fn_1_6EE4(lbl_1_bss_E78, lbl_1_data_3D20 + 0x128);
+    void*** reader = (void***)(u32)fn_1_6EE4(lbl_1_bss_E78, (const char*)lbl_1_data_3D20 + 0x128);
     if (reader != 0) {
         u32 kindA = fn_1_1796E8(reader);
         u32 kindB = fn_1_179734(reader);

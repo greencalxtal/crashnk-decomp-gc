@@ -42,14 +42,14 @@ struct NodeGroup {
     NodeList* children; // +0x1C
 };
 
-extern "C" void fn_1_EC7E0(HudElem* self);
+extern "C" void fn_1_EC7E0(HudElem* self, void* mgr);
 extern "C" void fn_1_ECF48(HudElem* self, const char* name, const char* value);
 extern "C" void fn_1_E9924(void* a, const char* value, HudElem* self);
 extern "C" void fn_1_ECA74(void* obj, const float* rgba);
 extern "C" void fn_800590E4(void* obj);
 extern "C" void fn_80006E00(void* ptr); // operator delete
 extern "C" bool fn_8005A5AC(void* obj, void* meta);
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* chunk);
 extern "C" int fn_8003D81C(const void* a, const void* b); // string compare
 extern "C" void fn_8011302C(HudRef** out, HudRef* obj, s32 flag);
 extern "C" void fn_80112E94(HudRef* obj, HudRef* child);
@@ -122,8 +122,8 @@ static inline void baseDtor(HudElem* self) {
     }
 }
 
-extern "C" HudElem* fn_1_EFBC4(HudElem* self) {
-    fn_1_EC7E0(self);
+extern "C" HudElem* fn_1_EFBC4(HudElem* self, void* mgr) {
+    fn_1_EC7E0(self, mgr);
     self->vtbl = lbl_1_data_13D20;
     self->unk58 = NULL;
     adopt(&self->unk58, NULL);
@@ -212,7 +212,7 @@ extern "C" void fn_1_EFFB8(HudRef** out, HudRef** node, char** name, u32 type) {
             s32 refs = block[1] - 1;
             block[1] = refs;
             if (refs == 0) {
-                fn_8006BD54((void*)block[0]);
+                fn_8006BD54((void*)block[0], block);
             }
         }
         release(child);

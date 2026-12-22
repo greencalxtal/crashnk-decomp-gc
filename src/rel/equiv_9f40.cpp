@@ -21,7 +21,7 @@ typedef signed long s32;
 
 #define A(x) ((u32)(x))
 
-extern "C" void* fn_1_8E94();
+extern "C" void* fn_1_8E94(void*);
 extern "C" void* fn_1_8D8C(u32 size);
 extern "C" void fn_1_8E10(void* p);
 extern "C" void fn_1_9468(void* self);
@@ -63,7 +63,7 @@ static inline u32 ld8(const void* base, unsigned off) {
 // lbl_1_data_1C20 string when the singleton is missing. The first argument is
 // never read.
 extern "C" void* fn_1_9F40(void* unused, s32 arg) {
-    void* t0 = fn_1_8E94();
+    void* t0 = fn_1_8E94(unused);
     void* t = t0 != 0 ? t0 : (void*)0;
     if (t != 0) {
         void* p = *(void**)((char*)t + 0xC);
@@ -75,7 +75,7 @@ extern "C" void* fn_1_9F40(void* unused, s32 arg) {
 
 // fn_1_9F9C: fn_1_17A1EC(singleton->unkC, arg), or arg without a singleton.
 extern "C" s32 fn_1_9F9C(void* unused, s32 arg) {
-    void* t0 = fn_1_8E94();
+    void* t0 = fn_1_8E94(unused);
     void* t = t0 != 0 ? t0 : (void*)0;
     if (t != 0) {
         return fn_1_17A1EC(*(void**)((char*)t + 0xC), arg);
@@ -85,7 +85,7 @@ extern "C" s32 fn_1_9F9C(void* unused, s32 arg) {
 
 // fn_1_9FF4: fn_1_17A290(singleton->unkC, arg), or arg without a singleton.
 extern "C" s32 fn_1_9FF4(void* unused, s32 arg) {
-    void* t0 = fn_1_8E94();
+    void* t0 = fn_1_8E94(unused);
     void* t = t0 != 0 ? t0 : (void*)0;
     if (t != 0) {
         return fn_1_17A290(*(void**)((char*)t + 0xC), arg);

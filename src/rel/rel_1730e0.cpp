@@ -25,7 +25,7 @@ void fn_1_169A54(void* out, void* owner);
 void fn_1_17020C(void* event, s32 flag);
 void fn_1_17384C(void* mgr, void* stream, void* event);
 void fn_1_17350C(void* mgr, void* event, void* stream);
-void fn_1_1719B0(void* event, s32 arg, void* stream);
+void fn_1_1719B0(void* event, s32 command, u8 flag, void* stream);
 }
 
 struct Stream {
@@ -216,7 +216,7 @@ extern "C" void fn_1_1730E0(Mgr* mgr) {
             case 9:
             case 10: {
                 u8 old = ((Event*)event)->f28;
-                fn_1_1719B0(event, 0, stream);
+                fn_1_1719B0(event, command, 0, stream);
                 if (old == 0 && ((Event*)event)->f28 != 0) {
                     mgr->f08->vtable->slot0C(mgr->f08, event);
                 }

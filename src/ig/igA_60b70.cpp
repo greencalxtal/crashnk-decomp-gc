@@ -5,26 +5,32 @@
 
 extern "C" {
 void* fn_80060A7C(void* self);
-void fn_8006BD54(void* block);
 extern char lbl_801FB320[];
 extern char lbl_801FB55C[];
 extern char lbl_801F9E10[];
 }
 
+struct StringObj {
+    void* vtable;       // 0x00
+    igU32 refCount;     // 0x04
+    igU32 _08;
+    igStringRef string; // 0x0C
+};
+
 extern "C" igU32 fn_80060B70() {
-    igObject* o = (igObject*)igObject::operator new(0x38, 0);
+    StringObj* o = (StringObj*)igObject::operator new(0x38, 0);
     if (o)
-        o = (igObject*)fn_80060A7C(o);
+        o = (StringObj*)fn_80060A7C(o);
     igU32 v = *(igU32*)((char*)o + lbl_802329D0->_390);
     if (o) {
-        *(void**)o = lbl_801FB320;
-        *(void**)o = lbl_801FB55C;
-        *(void**)o = lbl_801F9E10;
-        igStringRef* s = (igStringRef*)((char*)o + 0xC);
-        if (s->_p) {
-            igStringHeader* h = (igStringHeader*)(s->_p - 8);
-            if (--h->count == 0)
-                fn_8006BD54(h->block);
+        // inlined destructor chain: every base level tests `this` again
+        o->vtable = lbl_801FB320;
+        if (o) {
+            o->vtable = lbl_801FB55C;
+            if (o) {
+                o->vtable = lbl_801F9E10;
+                o->string.~igStringRef();
+            }
         }
         igObject::operator delete(o);
     }

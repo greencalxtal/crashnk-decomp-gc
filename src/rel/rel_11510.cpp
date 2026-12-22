@@ -42,7 +42,7 @@ void* fn_1_6EE4(char* mgr, char* name);
 void fn_1_10E4C(char* self);
 void fn_1_11A5C(char** out, char* holder);
 void* fn_800451FC(void* x);
-void fn_8002878C(void* x);
+void fn_8002878C(void* x, s32 n, void* arr);
 void* fn_80064E74(char* obj, char* name, char** slot);
 void fn_80065520(char* reg, char* name);
 void* fn_8005BF04(void* table, void* key, char* name);
@@ -104,7 +104,7 @@ void* fn_1_1157C(char* self, s32 arg1, s32 arg2, u8 arg3) {
                 *(s32*)(e + 4) += 1;
             }
         }
-        fn_8002878C(r28);
+        fn_8002878C(r28, n, arr);
         fn_80065520(lbl_802329D4, name);
     }
 

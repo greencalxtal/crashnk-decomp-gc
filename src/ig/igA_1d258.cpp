@@ -78,7 +78,7 @@ inline void releaseString(char* p) {
     if (p) {
         igStringHeader* h = header(p);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 

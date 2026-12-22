@@ -8,7 +8,7 @@ extern char lbl_801FA860[];
 void* fn_80046988(igS32 size);
 void* fn_8004679C(void* memory);
 void* fn_800468DC(void* pool, const char* text);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 }
 
 static inline void ensurePool() {
@@ -25,7 +25,7 @@ static inline void releaseString(char* s) {
         return;
     igStringHeader* h = (igStringHeader*)(s - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 extern "C" void fn_8005AE18(void* self, igObject* other) {

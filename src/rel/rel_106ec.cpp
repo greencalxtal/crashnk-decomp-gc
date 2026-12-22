@@ -7,7 +7,7 @@ extern "C" {
 extern void* lbl_1_bss_56B98;
 }
 
-extern "C" void fn_1_106EC(float value, unsigned int index) {
+extern "C" void fn_1_106EC(void* mgr, unsigned int index, float value) {
     float* slot = (float*)((char*)lbl_1_bss_56B98 + index * 4 + 0xC);
     if (value > 0.99f)
         *slot = 1.0f;

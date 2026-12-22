@@ -45,8 +45,8 @@ extern "C" {
 extern Counter* lbl_1_bss_84C0;
 extern void* lbl_1_bss_2B3D4;
 
-void fn_1_258D0(void* o);
-u32 fn_1_25B00();
+void* fn_1_258D0(void* o);
+u32 fn_1_25B00(void*);
 void fn_1_AAED4(void* a, s32 b);
 void fn_1_AABDC(void* a, s32 b, s32 c, s32 d, s32 e);
 
@@ -96,8 +96,7 @@ void fn_1_E1EF4(void* self, Stream* s) {
     else
         optional = -1;
     s32 value = (s32)(((Sub*)((Counter*)lbl_1_bss_84C0)->sub)->f0C - (u32)field3);
-    fn_1_258D0(lbl_1_bss_84C0);
-    value += (s32)fn_1_25B00();
+    value += (s32)fn_1_25B00(fn_1_258D0(lbl_1_bss_84C0));
     if (id != -1)
         fn_1_AABDC(lbl_1_bss_2B3D4, id, field2, value, optional);
     else

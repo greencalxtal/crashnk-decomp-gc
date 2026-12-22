@@ -23,15 +23,15 @@ struct Obj {
 
 extern "C" {
 extern char lbl_1_data_113E8[];
-void fn_1_BD694(void*);
-void fn_1_B8E24(void*);
+void fn_1_BD694(void*, void*);
+void fn_1_B8E24(void*, void*, void*);
 
-void fn_1_BD764(char* self) {
-    fn_1_BD694(self - 48);
+void fn_1_BD764(char* self, void* a2) {
+    fn_1_BD694(self - 48, a2);
 }
 
-Obj* fn_1_BD76C(Obj* self) {
-    fn_1_B8E24(self);
+Obj* fn_1_BD76C(Obj* self, void* a2, void* a3) {
+    fn_1_B8E24(self, a2, a3);
     self->unk4 = lbl_1_data_113E8;
     self->unk70 = 0;
     return self;

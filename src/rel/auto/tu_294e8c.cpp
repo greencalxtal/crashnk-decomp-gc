@@ -35,21 +35,21 @@ extern void* lbl_1_data_36BCC;
 extern void* lbl_1_data_36C0C;
 extern f32 lbl_1_rodata_1B248;
 extern f32 lbl_1_rodata_1B24C;
-void fn_1_293E20(void* self);
-void fn_1_2942C0(void* self);
-void fn_1_29435C(void* self);
-void fn_1_2944D4(void* self);
-void fn_1_294574(void* self);
+void fn_1_293E20(void* self, void*);
+void fn_1_2942C0(void* self, void*);
+void fn_1_29435C(void* self, void*);
+void fn_1_2944D4(void* self, void*, void*, void*);
+void fn_1_294574(void* self, void*);
 void fn_1_28EB44(void* self, u32 size, s32 a1, s32 a2, f32 f);
 void fn_1_294FF4(f32* minmax, f32* centre, f32 scale);
 }
 
 // Thunks to the primary implementations of the base at -0x14.
-extern "C" void fn_1_294E8C(void* self) { fn_1_294574((char*)self - 0x14); }
-extern "C" void fn_1_294E94(void* self) { fn_1_2944D4((char*)self - 0x14); }
-extern "C" void fn_1_294E9C(void* self) { fn_1_2942C0((char*)self - 0x14); }
-extern "C" void fn_1_294EA4(void* self) { fn_1_29435C((char*)self - 0x14); }
-extern "C" void fn_1_294EAC(void* self) { fn_1_293E20((char*)self - 0x14); }
+extern "C" void fn_1_294E8C(void* self, void* a2) { fn_1_294574((char*)self - 0x14, a2); }
+extern "C" void fn_1_294E94(void* self, void* a2, void* a3, void* a4) { fn_1_2944D4((char*)self - 0x14, a2, a3, a4); }
+extern "C" void fn_1_294E9C(void* self, void* a2) { fn_1_2942C0((char*)self - 0x14, a2); }
+extern "C" void fn_1_294EA4(void* self, void* a2) { fn_1_29435C((char*)self - 0x14, a2); }
+extern "C" void fn_1_294EAC(void* self, void* a2) { fn_1_293E20((char*)self - 0x14, a2); }
 
 // Shape constructor: run the base initialiser, install the vptr (the base
 // one first, then the derived one), keep the scale and normalise the

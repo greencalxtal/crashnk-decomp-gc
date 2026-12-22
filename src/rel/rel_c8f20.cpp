@@ -26,8 +26,8 @@ typedef float f32;
 
 struct Obj {
     u8 pad0[0xC];
-    s32 unkC;      // 0x0C
-    u8 pad10[0x70 - 0x10];
+    u8 unkC;       // 0x0C
+    u8 padD[0x70 - 0xD];
     u8 b70;        // 0x70
     u8 pad71[0x74 - 0x71];
     s32 unk74;     // 0x74
@@ -84,8 +84,12 @@ struct Entry {
 };
 
 struct Alloc2 {
-    u8 pad0[0x1C];
-    void* (*fn1C)(void* self, s32 size);    // 0x1C
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void* alloc(s32 size);    // 0x1C
 };
 
 struct Bss730 {
@@ -139,7 +143,7 @@ void fn_1_C2BC0(void* self, void* stream);
 void fn_1_1698D0(void* mgr, void* obj, void* extra);
 void fn_1_27180(s32 a, s32 b, Blk* blk);
 s32 fn_1_272CC(s32 a, s32 b);
-s32 fn_1_2C618(s32 a, s32* b);
+s32 fn_1_2C618(long, void*);
 Entry* fn_1_39360(void* a, u32 i);
 void* fn_1_136A10(void* a, s32 b);
 
@@ -190,12 +194,12 @@ void fn_1_C8FC0(Obj* self, void* unused) {
     fn_1_C2BB8(self);
 }
 
-void fn_1_C9128(Obj* self) {
+void fn_1_C9128(Obj* self, void* arg1) {
     if (self->b70 != 0) {
-        if (fn_1_272CC(lbl_1_bss_8904, fn_1_2C618(lbl_1_bss_967C,
-                                                   &lbl_1_bss_8904)) == 0) {
+        s32 mgr = lbl_1_bss_8904;
+        if (fn_1_272CC(mgr, fn_1_2C618(lbl_1_bss_967C, arg1)) == 0) {
             void* holder = fn_1_136A10(((Bss730*)lbl_1_bss_730)->p54, 1);
-            Event* e = (Event*)((Alloc2*)holder)->fn1C(holder, 0xC);
+            Event* e = (Event*)((Alloc2*)holder)->alloc(0xC);
             if (e != 0) {
                 e->p0 = holder;
                 e->vt4 = lbl_1_data_1D70;

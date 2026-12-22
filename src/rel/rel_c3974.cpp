@@ -22,7 +22,7 @@ typedef signed long s32;
 typedef float f32;
 
 extern "C" {
-void fn_1_C28D8(void* self, void* a2, void* a3, void* a4, void* a5);
+void fn_1_C28D8(void* self, void* a2, void* a3, void* a4, void* a5, f32 f);
 void fn_80007024(void* self, void* fn, s32 a, s32 b, s32 c);
 void fn_1_C3D10(void* self, void* a2, f32* a3, f32 d);
 void fn_1_C396C();
@@ -33,11 +33,11 @@ extern f32 lbl_1_rodata_153CC;
 extern f32 lbl_1_rodata_153D0;
 
 void* fn_1_C3974(void* self, void* a2, void* a3, void* a4, void* a5,
-                 void* a6) {
+                 void* a6, f32 f) {
     f32* v = (f32*)a3;
     f32* m = (f32*)a4;
 
-    fn_1_C28D8(self, a2, (char*)a4 + 0x20, (char*)a5 + 0x20, a6);
+    fn_1_C28D8(self, a2, (char*)a4 + 0x20, (char*)a5 + 0x20, a6, f);
     *(void**)((char*)self + 0x04) = lbl_1_data_11668;
     *(void**)((char*)self + 0x30) = lbl_1_data_11668 + 0x10;
     fn_80007024((char*)self + 0x80, (void*)&fn_1_C3970, 0, 0x10, 4);

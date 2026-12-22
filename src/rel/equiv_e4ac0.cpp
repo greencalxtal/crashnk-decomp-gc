@@ -52,12 +52,12 @@ extern "C" u32 fn_1_179734(void*** a);
 extern "C" void fn_1_179B38(void*** a, s32 b, s32 c, void* d, s32 e);
 extern "C" void fn_1_198818(u32 a, s32 b);
 extern "C" void fn_1_6DD8(void* a, void* b, s32 c, s32 d, s32 e, void* f, s32 g, s32 h);
-extern "C" void*** fn_1_6EE4(void* a);
+extern "C" void*** fn_1_6EE4(void* a, void* name);
 extern "C" void fn_1_E3794();
 extern "C" void fn_1_E37C4();
 extern "C" void fn_1_E4400(void* a);
 extern "C" void fn_1_E4A50();
-extern "C" void fn_1_E73F4();
+extern "C" void fn_1_E73F4(void*);
 extern "C" void fn_1_E55F0(void* a);
 extern "C" void fn_1_E7760(void* a);
 extern "C" void fn_1_E96E8(void* out, s32 a, void* b);
@@ -212,7 +212,7 @@ struct HudEntry {
     s32 unk8;
 };
 
-extern "C" void fn_1_E5424(void* arg0) {
+extern "C" void fn_1_E5424(void* arg0, void* path) {
     u8 field[0x14];
     u8 name[0x14];
     void*** list;
@@ -221,7 +221,7 @@ extern "C" void fn_1_E5424(void* arg0) {
     s32 i;
     s32 j;
 
-    list = fn_1_6EE4(P(lbl_1_bss_E78, 0));
+    list = fn_1_6EE4(P(lbl_1_bss_E78, 0), path);
     if (list == 0)
         return;
     if (fn_1_1796E8(list) < 1 || fn_1_179734(list) != 2) {
@@ -256,8 +256,8 @@ extern "C" void fn_1_E5424(void* arg0) {
         fn_1_E55F0(arg0);
 }
 
-extern "C" void fn_1_E55A0(void* arg0) {
-    P(arg0, 8) = fn_1_6EE4(P(lbl_1_bss_E78, 0));
+extern "C" void fn_1_E55A0(void* arg0, void* name) {
+    P(arg0, 8) = fn_1_6EE4(P(lbl_1_bss_E78, 0), name);
     if (P(arg0, 4) != 0)
         fn_1_E55F0(arg0);
 }
@@ -267,7 +267,7 @@ extern "C" void fn_1_E55F0(void* arg0) {
     s32 i;
     s32 off;
 
-    fn_1_E73F4();
+    fn_1_E73F4(arg0);
     fn_1_E7760(arg0);
     if (B(arg0, 0x4A0) != 0) {
         handle = P(P(arg0, 0x550), 0x14);

@@ -66,7 +66,7 @@ extern void* lbl_1_bss_28B0;
 extern u32 lbl_1_bss_734;
 extern u8 lbl_1_data_588[];
 
-void fn_1_3EF4();
+void fn_1_3EF4(void*);
 void* fn_1_136A10(void* pool, int zero);
 void fn_1_144944(void* alloc, void* a, void* b);
 u32 fn_8004B198(int a, int b);
@@ -78,7 +78,7 @@ void fn_1_1254(void* mgr, void* ctx);
 void fn_1_8F94(int v);
 void fn_1_F7710(void* table, u32 a, u32 b);
 void fn_1_6F94(void* obj);
-void fn_1_6D24();
+void fn_1_6D24(void*);
 void fn_1_9214();
 void* fn_1_FC08(void* obj, void* alloc);
 void* fn_1_255CC(void* obj, void* alloc);
@@ -137,7 +137,7 @@ void fn_8004B2E0(u32 flag);
     }
 
 extern "C" void fn_1_760(BootMgr* mgr, void* a, void* b) {
-    fn_1_3EF4();
+    fn_1_3EF4(mgr);
     VObj* alloc = (VObj*)fn_1_136A10(mgr->_54, 0);
     fn_1_144944(alloc, a, b);
     lbl_1_bss_734 = fn_8004B198(1, 1);
@@ -153,7 +153,7 @@ extern "C" void fn_1_760(BootMgr* mgr, void* a, void* b) {
     fn_1_F7710(lbl_1_data_588, mgr->_5C, mgr->_5C);
     fn_1_6F94(lbl_1_bss_E78);
     while (((u8*)lbl_1_bss_E78)[0x5DC8] != 0)
-        fn_1_6D24();
+        fn_1_6D24(lbl_1_bss_E78);
     fn_1_9214();
 
     BOOT_SINGLETON(lbl_1_bss_4604, fn_1_FC08, 0x40);

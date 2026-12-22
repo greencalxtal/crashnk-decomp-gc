@@ -150,7 +150,7 @@ extern void fn_800A6E3C(M44* dst, M44* src);
 extern void fn_800A67F4(M44* out, M44* a, M44* b);
 extern void fn_80191738(s32 a, void* mtx, s32 b);
 extern void GXSetIndTexCoordScale(s32 a, s32 b, s32 c);
-extern void fn_80191A14(s32 a, s32 b);
+extern void fn_80191A14(s32 a, s32 b, s32 map);
 extern void GXSetNumIndStages(s32 a);
 extern void GXSetNumTexGens(s32 a);
 extern void GXLoadTexObj(void* obj, s32 id);
@@ -585,7 +585,7 @@ extern "C" void fn_800E6714(Material* self) {
                 GXSetTexCoordGen2(coord, 0, 4, 60, 0, 125);
                 Tex* tex = &self->texPool->tex[self->indTexIdx[j]];
                 if (tex->mapId != -1) {
-                    fn_80191A14(j, coord);
+                    fn_80191A14(j, coord, tex->mapId);
                     GXSetIndTexCoordScale(j, 0, 0);
                 }
             }

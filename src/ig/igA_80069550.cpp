@@ -23,8 +23,8 @@ extern void* lbl_80233394;
 void* fn_80046988(igU32 size);
 void* fn_8004679C(void* mem);
 void* fn_800468DC(void* table, void* key);
-void fn_8006BD54(void* p);
-void fn_8004612C(void** out, void* a, ...);
+void fn_8006BD54(void* p, void* chunk);
+void fn_8004612C(void** out, void* a, void* elem);
 void fn_80045CE0();
 void* fn_8004B0E8(igU32 size);
 void fn_8004B2E0(void* p);
@@ -43,7 +43,7 @@ static void ensureTable() {
 static void releaseStr(void* s) {
     StrObj* h = (StrObj*)((char*)s - 8);
     if (--h->ref == 0)
-        fn_8006BD54(h->vt);
+        fn_8006BD54(h->vt, h);
 }
 
 static void setSlot(void** slot, void* s) {
@@ -61,13 +61,15 @@ extern "C" void fn_80069550(void* self, void* key) {
 extern "C" igU32 fn_800695F8(void* self, void* arg) {
     if (*(igU8*)((char*)self + 0x26) == 0)
         return 0;
-    void* s;
-    fn_8004612C(&s, self, arg);
+    void* ref;
+    fn_8004612C(&ref, self, arg);
+    void* s = ref;
     if (s != 0)
         releaseStr(s);
-    if (s == 0)
-        return 4;
-    return ((strlen((const char*)s) + 4) & ~3) + 4;
+    igU32 size = 4;
+    if (s != 0)
+        size = ((strlen((const char*)s) + 4) & ~3) + 4;
+    return size;
 }
 
 extern "C" igU32 fn_80069688(void* unused, void** out, CountedStr* cs, void* unused2,

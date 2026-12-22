@@ -217,7 +217,7 @@ void fn_1_B7744(void* self, void* a2, s32 a3, void* a4, s32 a5, s32 a6,
                 void* a7, f32 f1, f32 f2);
 void fn_1_B77C4(void* self, s32 a);
 void fn_1_B6EBC(void* self, f32 v);
-void fn_1_B6EC4(void* self);
+void fn_1_B6EC4(void* self, f32* dir);
 void fn_1_B782C(void* self);
 void fn_1_B79AC(void* self);
 void fn_1_B9F48(void* self, s32 a);
@@ -280,58 +280,60 @@ void* fn_1_B9448(Obj* self, s16 flag) {
     return self;
 }
 
+struct Vec4 {
+    f32 x, y, z, w;
+    Vec4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_), w(lbl_1_rodata_15210) {}
+    Vec4(const Vec4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
+} __attribute__((aligned(16)));
+
+static inline void copyVec4(f32* d, const f32* s) {
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
+}
+
+static inline void scaleVec3(f32* d, f32 s) {
+    d[0] *= s;
+    d[1] *= s;
+    d[2] *= s;
+}
+
+static inline void addVec4(f32* d, Vec4 v) {
+    d[0] += v.x;
+    d[1] += v.y;
+    d[2] += v.z;
+}
+
+static inline f32 dotVec3(const f32* a, const f32* b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
 void fn_1_B94E4(Obj* self, void* unused) {
     if (self->pB0 != 0) {
         if (fn_1_C15BC(((ArgObj*)self->pB0)->p88, 4) == 0) {
-            Inner* m = ((Sub*)self->p70)->p2C->p0;
-            f32 dot = m->f10 * self->f80 + m->f14 * self->f84 +
-                      m->f18 * self->f88;
-            if (dot < 0.0f) {
-                fn_1_B6EC4(self);
+            f32* dir = &((Sub*)self->p70)->p2C->p0->f10;
+            if (dotVec3(dir, &self->f80) < lbl_1_rodata_15208) {
+                fn_1_B6EC4(self, dir);
                 fn_1_B9F48(self, 0);
-                m = ((Sub*)self->p70)->p2C->p0;
-                self->fA0 = m->f10;
-                self->fA4 = m->f14;
-                self->fA8 = m->f18;
-                self->fAC = m->f1C;
-                self->fA0 *= 1000.0f;
-                self->fA4 *= 1000.0f;
-                self->fA8 *= 1000.0f;
-                self->fA0 += self->f10;
-                self->fA4 += self->f14;
-                self->fA8 += self->f18;
+                copyVec4(&self->fA0, &((Sub*)self->p70)->p2C->p0->f10);
+                scaleVec3(&self->fA0, lbl_1_rodata_1520C);
+                addVec4(&self->fA0, Vec4(self->f10, self->f14, self->f18));
             } else {
                 if (lbl_1_bss_2D978 == 0) {
                     lbl_1_bss_2D978 = 1;
-                    lbl_1_bss_2D974 = -1.5f;
+                    lbl_1_bss_2D974 = lbl_1_rodata_15214;
                 }
-                Sub* s = ((Obj*)self->pB0)->p78;
-                Inner* m2 = s->p2C->p0;
-                self->fA0 = m2->f10;
-                self->fA4 = m2->f14;
-                self->fA8 = m2->f18;
-                self->fAC = m2->f1C;
-                self->fA0 *= lbl_1_bss_2D974;
-                self->fA4 *= lbl_1_bss_2D974;
-                self->fA8 *= lbl_1_bss_2D974;
-                Inner* m3 = m2->p94;
-                self->fA0 += m3->f30;
-                self->fA4 += m3->f34;
-                self->fA8 += m3->f38;
+                copyVec4(&self->fA0, &((Obj*)self->pB0)->p78->p2C->p0->f10);
+                scaleVec3(&self->fA0, lbl_1_bss_2D974);
+                addVec4(&self->fA0,
+                        *(Vec4*)&((Obj*)self->pB0)->p78->p2C->p0->p94->f30);
             }
         }
     } else {
-        Inner* m = ((Sub*)self->p70)->p2C->p0;
-        self->fA0 = m->f10;
-        self->fA4 = m->f14;
-        self->fA8 = m->f18;
-        self->fAC = m->f1C;
-        self->fA0 *= 100.0f;
-        self->fA4 *= 100.0f;
-        self->fA8 *= 100.0f;
-        self->fA0 += self->f10;
-        self->fA4 += self->f14;
-        self->fA8 += self->f18;
+        copyVec4(&self->fA0, &((Sub*)self->p70)->p2C->p0->f10);
+        scaleVec3(&self->fA0, lbl_1_rodata_15218);
+        addVec4(&self->fA0, Vec4(self->f10, self->f14, self->f18));
     }
     fn_1_B782C(self);
 }

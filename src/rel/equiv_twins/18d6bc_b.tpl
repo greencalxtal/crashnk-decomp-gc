@@ -12,19 +12,19 @@ struct Eq18D6BCbObj {
 };
 
 extern "C" {
-extern void ${s1}();
-extern void* ${s2}();
+extern void* ${s1}();
+extern void* ${s2}(void*);
 extern char ${s3};
 extern void* ${s4};
 extern void* ${s5}(int size);
-extern void* ${s6}();
+extern void* ${s6}(void*);
 extern void* ${s7}(void* pool, void* text);
 extern void ${s8}(void* obj, void** name);
-extern void ${s9}(void* block);
+extern void ${s9}(void* block, void* chunk);
 extern void ${s10}(void* obj);
 extern void ${s11}(void* owner, void* obj);
 extern void ${s12}(void* obj);
-extern void* ${s13}();
+extern void* ${s13}(void*);
 extern char ${s14};
 }
 
@@ -34,7 +34,7 @@ static void eq18d6bc_b_register(void* owner, Eq18D6BCbObj* o, char* name, u32 mo
         if (!${s4}) {
             void* v = ${s5}(0x10);
             if (v) {
-                v = ${s6}();
+                v = ${s6}(v);
             }
             ${s4} = v;
         }
@@ -45,7 +45,7 @@ static void eq18d6bc_b_register(void* owner, Eq18D6BCbObj* o, char* name, u32 mo
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                ${s9}((void*)h[0]);
+                ${s9}((void*)h[0], h);
             }
         }
         o->f8 = mode;
@@ -60,8 +60,6 @@ static void eq18d6bc_b_register(void* owner, Eq18D6BCbObj* o, char* name, u32 mo
 }
 
 extern "C" void ${name}(void* owner) {
-    ${s1}();
-    eq18d6bc_b_register(owner, (Eq18D6BCbObj*)${s2}(), &${s3}, 0);
-    ${s1}();
-    eq18d6bc_b_register(owner, (Eq18D6BCbObj*)${s13}(), &${s14}, 0xC);
+    eq18d6bc_b_register(owner, (Eq18D6BCbObj*)${s2}(${s1}()), &${s3}, 0);
+    eq18d6bc_b_register(owner, (Eq18D6BCbObj*)${s13}(${s1}()), &${s14}, 0xC);
 }

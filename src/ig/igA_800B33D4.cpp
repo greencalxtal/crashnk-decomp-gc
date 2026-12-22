@@ -10,12 +10,12 @@ typedef igU32 u32;
 typedef igU16 u16;
 
 extern "C" {
-s32 fn_80028AD4();
+s32 fn_80028AD4(void*);
 void* fn_8004B2C0(void* block, s32 size);
 void* fn_8004B38C(void* self);
 void fn_800590E4(void* obj);
 void* fn_8005A8B4(void* self);
-void fn_800DF1D8(void* self, void* entry, s32 a, void* list);
+void* fn_800DF1D8(void* self, void* entry, s32 a, void* list);
 void* memset(void* dst, int value, unsigned long size);
 }
 
@@ -72,8 +72,7 @@ extern "C" u16 fn_800B33D4(void* self) {
     u16* slot = freeIds + freeCount;
     u16 id = slot[-1];
     pool->used = freeCount - 1;
-    fn_800DF1D8(self, slot, freeCount, freeIds);
-    pool->entries[id] = (void*)fn_80028AD4();
+    pool->entries[id] = (void*)fn_80028AD4(fn_800DF1D8(self, slot, freeCount, freeIds));
     return id;
 }
 

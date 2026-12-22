@@ -6,12 +6,12 @@
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
 
-extern "C" int fn_1_169024(void* p);
+extern "C" int fn_1_169024(void* p, void*);
 
 // Subtracts the stored budget (0x40) from the value fn_1_169024 reports and
 // returns what is left over.
-extern "C" int fn_1_25984(void* p) {
-    int n = fn_1_169024(p);
+extern "C" int fn_1_25984(void* p, void* a2) {
+    int n = fn_1_169024(p, a2);
     int budget = *(int*)((char*)p + 0x40);
     if (budget != 0) {
         if (budget > n) {

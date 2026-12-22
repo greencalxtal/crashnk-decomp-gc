@@ -6,12 +6,13 @@
 
 typedef signed int s32;
 
-extern "C" s32 fn_1_8908C();
-extern "C" s32 fn_1_84000(s32);
+extern "C" s32 fn_1_8908C(void* self, void* key);
+extern "C" s32 fn_1_84000(s32, s32);
 
-extern "C" s32 fn_1_87710(void* self) {
-    if (fn_1_8908C() == -1) {
+extern "C" s32 fn_1_87710(void* self, void* key) {
+    s32 idx = fn_1_8908C(self, key);
+    if (idx == -1) {
         return 0;
     }
-    return fn_1_84000(*(s32*)((char*)self + 0xC));
+    return fn_1_84000(*(s32*)((char*)self + 0xC), idx);
 }

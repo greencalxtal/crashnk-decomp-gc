@@ -59,7 +59,7 @@ void fn_800281F0(void*, int, int);
 void fn_800282F4(void*, int, int);
 void fn_8002878C(void*, int, void*);
 void fn_800590E4(void*);
-void fn_8006DB0C();
+void fn_8006DB0C(void*, int);
 char* fn_8006CC28(StringTable*, int);
 int fn_8006CD3C(StringTable*, const char*);
 void strncpy(char*, const char*, int);
@@ -236,7 +236,7 @@ extern "C" int fn_8006E1D4(Table* self, int, int, int value) {
 }
 
 extern "C" void fn_8006E2B0(Table* self, int arg) {
-    fn_8006DB0C();
+    fn_8006DB0C(self, arg);
     HashArray* h = self->hash;
     if (arg >= h->count)
         fn_800281F0(h, arg, 4);

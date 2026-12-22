@@ -23,15 +23,15 @@ struct Frame {
 };
 
 extern "C" {
-void fn_8011CE18();
+void fn_8011CE18(void*, void*);
 void fn_800A6E80(void* dst, float* uv);
 extern Glob* lbl_8023973C;
 }
 
 #define VCALL1(o, off, a) ((void (*)(void*, s32))(o)->vt[(off) / 4])((o), (a))
 
-extern "C" void fn_1_228858(Frame* self) {
-    fn_8011CE18();
+extern "C" void fn_1_228858(Frame* self, void* arg) {
+    fn_8011CE18(self, arg);
     VCALL1(self->t38, 0x58, 0);
     ((u8*)self->t38)[0x52] = 0;
     self->t38->mode = 2;

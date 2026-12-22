@@ -10,7 +10,7 @@
 typedef void (*ReleaseFn)(char* vtable, char* object);
 
 extern "C" {
-void fn_1_7164();
+void fn_1_7164(char*);
 void fn_1_138C70(char* obj, int mode);
 void fn_1_17A8F4();
 void fn_1_6BDC();
@@ -22,7 +22,7 @@ char* fn_1_6C4C(char* self, int flags);
 
 char* fn_1_6C4C(char* self, int flags) {
     if (self != 0) {
-        fn_1_7164();
+        fn_1_7164(self);
         char* obj = *(char**)(self + 0x5DCC);
         fn_1_138C70(obj, -1);
         ReleaseFn release = (ReleaseFn)(*(void**)(*(char**)obj + 0x2C));

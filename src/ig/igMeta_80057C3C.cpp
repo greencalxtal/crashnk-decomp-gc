@@ -3,8 +3,8 @@
 // (fn_80057C3C).
 #include "ig/ig_types.h"
 
-extern "C" void fn_80038B0C(igS32 arg1, void* self, igS32 value);
-extern "C" void fn_80044D68(void* self, igU32 value);
+extern "C" void fn_80038B0C(igS32 arg1, void* self, igS32 value, igU32 arg2);
+extern "C" void fn_80044D68(void* self, igS32 arg1, igU32 arg2);
 
 extern "C" void fn_80057C3C(void* self, igS32 arg1, igU32 arg2) {
     char* list = *(char**)((char*)self + 0x14);
@@ -13,9 +13,9 @@ extern "C" void fn_80057C3C(void* self, igS32 arg1, igU32 arg2) {
     for (igS32 i = 0; i < n; i++) {
         char* item = *(char**)(items + i * 4);
         if (item == (char*)arg2) {
-            fn_80038B0C(arg1, self, *(igS32*)(item + 8));
+            fn_80038B0C(arg1, self, *(igS32*)(item + 8), arg2);
             return;
         }
     }
-    fn_80044D68(self, arg2);
+    fn_80044D68(self, arg1, arg2);
 }

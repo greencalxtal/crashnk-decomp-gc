@@ -12,8 +12,8 @@ void fn_1_4ABAC(void);
 void fn_1_1B1AB0(int, int);
 void fn_1_1D366C(void);
 void fn_1_1D47A0(void*);
-void fn_1_1C4D6C(void);
-void fn_1_1BBBE8(void);
+void* fn_1_1C4D6C(void);
+void fn_1_1BBBE8(void*);
 void fn_80006E00(void*);
 extern int lbl_1_bss_53058;
 }
@@ -28,8 +28,7 @@ extern "C" void* fn_1_3BA24(char** self, short mode) {
         fn_1_1B1AB0(0, 1);
         fn_1_1D366C();
         fn_1_1D47A0((void*)lbl_1_bss_53058);
-        fn_1_1C4D6C();
-        fn_1_1BBBE8();
+        fn_1_1BBBE8(fn_1_1C4D6C());
         fn_1_1B1AB0(0, 0);
         if (mode > 0)
             fn_80006E00(self);

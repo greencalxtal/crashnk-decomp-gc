@@ -33,8 +33,8 @@ void fn_801E49D4(void*, int);
 int fn_801E4A60(void*);
 int fn_801A954C(int);
 int fn_801D6384(int);
-int fn_801DF5CC();
-int fn_801DEF60();
+int fn_801DF5CC(int);
+int fn_801DEF60(int);
 void fn_801DF608(void*);
 int fn_801E4444(void*);
 void fn_801D18A8(int, int, void*, int, int);
@@ -330,10 +330,10 @@ int fn_801E4444(void* arg0) {
         break;
     }
     }
-    if (I32AT(arg0, 0x44) != 0 && fn_801DF5CC() != 0) {
+    if (I32AT(arg0, 0x44) != 0 && fn_801DF5CC(I32AT(arg0, 0x44)) != 0) {
         I32AT(arg0, 0x08) = 4;
     }
-    if (I32AT(arg0, 0x4C) != 0 && fn_801DEF60() == 1) {
+    if (I32AT(arg0, 0x4C) != 0 && fn_801DEF60(I32AT(arg0, 0x4C)) == 1) {
         I32AT(arg0, 0x08) = 4;
     }
     fn_801DF608(arg0);

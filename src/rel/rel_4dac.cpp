@@ -8,14 +8,14 @@
 
 extern "C" {
 extern char* lbl_1_bss_48F78;
-void fn_1_5028(void);
+void fn_1_5028(char*);
 void fn_1_169144(void* manager, int arg);
 void fn_80006E00(void* object);
 }
 
 extern "C" char* fn_1_4DAC(char* self, short flags) {
     if (self != 0) {
-        fn_1_5028();
+        fn_1_5028(self);
         char* child = *(char**)(self + 0x3C);
         if (child != 0) {
             char* inner = *(char**)child;

@@ -200,7 +200,7 @@ u32 fn_1_1031B8(void* mgr, const char* name, const Vec3* pos, s32 a, s32 b,
 void* fn_1_4EDC8(void* list, s32 arg);
 s32 fn_1_13E8C(void* a, s32 b);
 s32 fn_1_147AC(s32 a, s32* b, s32 c);
-void fn_1_19AC0();
+void fn_1_19AC0(s32);
 void fn_1_19AEC(s32 a);
 u8 fn_1_19AD8(s32 a);
 u8 fn_1_19B04(s32 a);
@@ -332,7 +332,7 @@ void fn_1_CDD90(Self* self) {
         s32 one = 1;
         s32 anim = fn_1_147AC(r24, &one, 1);
         if (self->b5D == 0 && self->b5E == 0) {
-            fn_1_19AC0();
+            fn_1_19AC0(anim);
             self->b5D = 1;
         }
         if (self->b5D != 0 && fn_1_19AD8(anim) == 0) {

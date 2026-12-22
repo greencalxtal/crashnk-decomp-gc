@@ -12,7 +12,7 @@ extern char lbl_801FD5A8[]; /* "%u" */
 extern void* lbl_802333A8;  /* interned-string pool, created on first use */
 
 igU32 fn_80046988(igS32 size);
-igU32 fn_8004679C();
+igU32 fn_8004679C(void*);
 void* fn_800468DC(void* pool, const char* text);
 igS32 sscanf(const char* text, const char* fmt, ...);
 igS32 sprintf(char* buf, const char* fmt, ...);
@@ -28,13 +28,13 @@ extern "C" igS32 fn_80070FF8(void* unused, igU8* out, const char* text) {
     return consumed;
 }
 
-extern "C" void fn_80071058(void** out, igU8* value) {
+extern "C" void fn_80071058(void** out, void* field, igU8* value) {
     char buf[0x404];
     sprintf(buf, lbl_801FD5A8, *value);
     if (lbl_802333A8 == 0) {
         void* pool = (void*)fn_80046988(0x10);
         if (pool)
-            pool = (void*)fn_8004679C();
+            pool = (void*)fn_8004679C(pool);
         lbl_802333A8 = pool;
     }
     *out = fn_800468DC(lbl_802333A8, buf);

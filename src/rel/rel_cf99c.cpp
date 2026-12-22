@@ -83,7 +83,7 @@ extern f32 lbl_1_rodata_155B8;
 extern char lbl_1_rodata_155C0[];
 extern char lbl_1_rodata_155C8[];
 
-void fn_1_69010(s32 a);
+void fn_1_69010(s32 a, void* obj);
 void fn_1_6C5CC(f32* a, f32 b);
 void fn_1_184708(void* a, void* b, char* c, f32 d);
 void fn_1_6C33C(void* a, f32* b, f32 c, f32 d);
@@ -116,7 +116,7 @@ void* fn_1_CF9D4(Obj* self, s16 flag) {
     if (self != 0) {
         self->vt4 = lbl_1_data_11E24;
         if (self->p14 != 0) {
-            fn_1_69010(lbl_1_bss_16CB0);
+            fn_1_69010(lbl_1_bss_16CB0, (void*)self->p14);
             self->p14 = 0;
         }
         if (self != 0)

@@ -22,8 +22,8 @@ struct Eq20E1D0Ref {
 
 extern "C" {
 extern void* lbl_1_bss_5D224;
-extern void fn_8004E1C0();
-extern void* fn_80100948();
+extern void* fn_8004E1C0();
+extern void* fn_80100948(void*);
 extern void fn_1_20D888();
 extern void fn_1_20E0A8();
 extern void fn_801361BC(void*, void*, void*);
@@ -32,8 +32,7 @@ extern void fn_800590E4(void*);
 
 extern "C" void fn_1_20E1D0() {
     Eq20E1D0Ref* h;
-    fn_8004E1C0();
-    h = (Eq20E1D0Ref*)fn_80100948();
+    h = (Eq20E1D0Ref*)fn_80100948(fn_8004E1C0());
     if (lbl_1_bss_5D224 == 0 || (((Eq20E1D0Global*)lbl_1_bss_5D224)->state & 4) == 0) {
         fn_1_20D888();
     }

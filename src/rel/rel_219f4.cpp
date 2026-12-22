@@ -7,12 +7,12 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_20CBC(void* helper);
+void fn_1_20CBC(void* helper, void*);
 int fn_1_20EB0(void* helper);
 }
 
-extern "C" void fn_1_219F4(char* self) {
-    fn_1_20CBC(self + 0x14);
+extern "C" void fn_1_219F4(char* self, void* a2) {
+    fn_1_20CBC(self + 0x14, a2);
     *(int*)(self + 0x8) = fn_1_20EB0(self + 0x14);
     *(int*)(self + 0xC) = 0;
     *(int*)(self + 0x10) = 0;

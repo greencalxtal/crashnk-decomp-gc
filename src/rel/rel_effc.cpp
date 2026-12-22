@@ -8,7 +8,7 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_F540();
+void fn_1_F540(char*);
 void fn_1_F408(void* self);
 void* fn_1_E9F4(void* queue, void* out1, void* out2);
 void fn_1_F0BC(void* self, void* entry, int arg);
@@ -17,7 +17,7 @@ void fn_1_F0BC(void* self, void* entry, int arg);
 extern "C" void fn_1_EFFC(char* self) {
     if (*(unsigned char*)(self + 0x10) != 0) {
         *(unsigned char*)(self + 0x10) = 0;
-        fn_1_F540();
+        fn_1_F540(self);
         fn_1_F408(self);
     }
     int out1 = 0;
@@ -25,7 +25,7 @@ extern "C" void fn_1_EFFC(char* self) {
     char* entry = (char*)fn_1_E9F4(*(void**)(self + 0x4), &out1, &out2);
     if (entry != 0) {
         if (*(void**)(self + 0x8) == 0) {
-            fn_1_F540();
+            fn_1_F540(self);
             fn_1_F408(self);
         }
         fn_1_F0BC(self, entry, out1);

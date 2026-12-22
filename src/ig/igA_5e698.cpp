@@ -14,13 +14,13 @@ extern void* lbl_801FC674;     // default name
 extern igU8 lbl_80233868[];    // parser static state
 
 void* fn_8005A8B4(void* self);
-void* fn_8005EC4C();
+void* fn_8005EC4C(void*);
 void fn_80057B94(void* entry, void* file);
 void fn_8005B9F8(void* list, void* entry);
 void* fn_800468DC(void* table, void* key);
 void* fn_80046988(igU32 size);
-void* fn_8004679C();
-void fn_8006BD54(void* block);
+void* fn_8004679C(void*);
+void fn_8006BD54(void* block, void* chunk);
 igU32 strlen(const char* s);
 igS32 strncmp(const char* a, const char* b, igU32 n);
 void fn_8002D680(void* out, void* list, igS32 index);
@@ -55,7 +55,7 @@ static char* internString(char* s) {
     if (!lbl_802333A8) {
         void* t = fn_80046988(0x10);
         if (t)
-            t = fn_8004679C();
+            t = fn_8004679C(t);
         lbl_802333A8 = (igU8*)t;
     }
     return (char*)fn_800468DC(lbl_802333A8, s);
@@ -65,7 +65,7 @@ static void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 
@@ -88,8 +88,7 @@ extern "C" void fn_8005E698(void* self, void* file, char* data) {
         st->_58 = (igS32)strlen(lbl_801FACD0);
         st->_5C = 1;
     }
-    fn_8005A8B4(self);
-    Entry* entry = (Entry*)fn_8005EC4C();
+    Entry* entry = (Entry*)fn_8005EC4C(fn_8005A8B4(self));
     fn_80057B94(entry, file);
 
     if (strncmp(data, lbl_801FACB8, (igU32)st->_50) == 0) {

@@ -22,7 +22,7 @@ typedef signed long s32;
 typedef float f32;
 
 extern "C" {
-void fn_1_E08C0(void* self);
+void fn_1_E08C0(void* self, void*);
 void fn_1_6C33C(void* stream, f32* vec);
 void fn_1_6C3A8(void* stream, f32* vec);
 void fn_1_6C4C0(void* stream);
@@ -36,11 +36,11 @@ void fn_1_E110C(f32* out, f32* in) {
     out[3] = in[3];
 }
 
-void fn_1_E1090(void* self) {
+void fn_1_E1090(void* self, void* a2) {
     f32 vec[3];
     f32 quat[4];
 
-    fn_1_E08C0(self);
+    fn_1_E08C0(self, a2);
     vec[0] = *(f32*)((char*)self + 0x10);
     vec[1] = *(f32*)((char*)self + 0x14);
     vec[2] = *(f32*)((char*)self + 0x18);

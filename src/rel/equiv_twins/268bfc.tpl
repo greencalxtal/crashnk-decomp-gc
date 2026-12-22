@@ -16,7 +16,7 @@ struct Eq268BFCObj {
 
 extern "C" {
 extern char ${s1};
-extern void ${s2}(void* p);
+extern void ${s2}(void* p, void*);
 extern void ${s3}(void* p, int v);
 extern void ${s4}(void* p, int v);
 extern char ${s5};
@@ -29,7 +29,7 @@ extern "C" void* ${name}(Eq268BFCObj* self, short flags) {
     }
     self->vt = (u32)&${s1};
     if (self->f34 != 0) {
-        ${s2}((char*)self + 0x30);
+        ${s2}((char*)self + 0x30, *(void**)((char*)self + 0x34));
     }
     ${s3}((char*)self + 0x24, 0);
     ${s4}((char*)self + 8, -1);

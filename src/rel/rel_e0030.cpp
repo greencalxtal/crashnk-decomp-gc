@@ -23,7 +23,7 @@ typedef unsigned int u32;
 typedef signed long s32;
 
 extern "C" {
-void fn_1_D1530(void* self);
+void fn_1_D1530(void* self, void*);
 void fn_1_D1C78(void* self, void* src);
 
 static inline u32 bswap32(u32 v) {
@@ -76,7 +76,7 @@ static u32 read_bits(void* stream, u32 count) {
 }
 
 void fn_1_E0030(void* self, void* stream) {
-    fn_1_D1530(self);
+    fn_1_D1530(self, stream);
     *(u32*)((char*)self + 0x90) = read_bits(stream, 2);
 }
 

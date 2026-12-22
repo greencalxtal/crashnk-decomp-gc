@@ -39,7 +39,7 @@ extern char lbl_80218990;
 extern char lbl_1_data_2EA00;
 extern void* lbl_802329D0;
 extern void fn_800590E4(void* obj);
-extern void fn_8006BD54(void* block);
+extern void fn_8006BD54(void* block, void* chunk);
 extern void __dl__8igObjectFPv(void* obj);
 }
 
@@ -81,7 +81,7 @@ extern "C" void* fn_1_20A460() {
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                fn_8006BD54((void*)h[0]);
+                fn_8006BD54((void*)h[0], h);
             }
         }
         __dl__8igObjectFPv(o);

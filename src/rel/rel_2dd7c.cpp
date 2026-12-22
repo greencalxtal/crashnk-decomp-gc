@@ -157,7 +157,7 @@ extern "C" u8 fn_1_C15DC(void* h, s32 bit);
 extern "C" void fn_1_2E9D8(void* body, Vec4* impulse);
 
 // collect up to `max` objects of the manager within `radius` of `*center`
-extern "C" s32 fn_1_2DD7C(void** out, s32 max, float* center, u32 mask, u8 type,
+extern "C" s32 fn_1_2DD7C(void* self, void** out, s32 max, float* center, u32 mask, u8 type,
                           float radius) {
     s32 count = 0;
     s32 i = 0;

@@ -36,7 +36,7 @@ extern void* lbl_1_bss_27C0;
 
 void fn_1_25868(void* timing, void** timingSlot, void** bootSlot);
 void fn_1_6D24(void* obj, void* counter);
-void fn_1_209B8();
+void fn_1_209B8(void*);
 void fn_1_3618(void* mgr);
 void fn_1_10267C(void* obj);
 void fn_1_67F8(void* obj);
@@ -65,7 +65,7 @@ void fn_1_105C(void* mgr) {
     }
     fn_1_6D24(lbl_1_bss_E78, &lbl_1_bss_49D60);
     if (lbl_1_bss_7178)
-        fn_1_209B8();
+        fn_1_209B8(lbl_1_bss_7178);
     fn_1_3618(mgr);
     if (mode != 0)
         fn_1_10267C(lbl_1_bss_43CDC);

@@ -11,7 +11,7 @@ typedef signed int s32;
 typedef float f32;
 
 extern "C" {
-void fn_1_5A77C();
+void fn_1_5A77C(void*);
 void fn_1_5A830(void*);
 void fn_1_5A978(void*);
 void fn_1_5AA48(void*);
@@ -46,7 +46,7 @@ static s32 frame_ms() {
 
 extern "C" void fn_1_5A3AC(void* self) {
     void* scene = *(void**)B(self, 8);
-    fn_1_5A77C();
+    fn_1_5A77C(self);
     fn_1_5A830(self);
     fn_1_5A978(self);
     if (*(u8*)B(scene, 0x20) != 0) {

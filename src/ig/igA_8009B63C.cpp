@@ -20,8 +20,8 @@ extern s32 lbl_80239780;
 extern void* lbl_80239794;
 extern void fn_800282F4(void* obj, s32 n, s32 size);
 extern s32 fn_8004E1C0(void);
-extern void fn_80048270(s32 a, s32 b);
-extern void fn_80056674(s32 a, s32 b);
+extern void fn_80048270(void* field, long long value);
+extern void* fn_80056674(s32 a, s32 b);
 extern void fn_800566BC(s32 a, void* b, s32 c);
 extern void fn_80056738(s32 a, void* b, void* c, void* d, s32 e);
 extern s32 fn_80056B18(s32 a, void* b);
@@ -30,7 +30,7 @@ extern void fn_8005B9F8(void* a, void* b);
 extern void fn_80086E74(void* a, s16 b);
 extern void fn_80086E7C(void* a);
 extern void fn_8008BDE0(void* a, s32 b);
-extern void* fn_800BA7F4(void);
+extern void* fn_800BA7F4(igU32);
 extern void* fn_800BAB74(s32 a);
 }
 
@@ -65,8 +65,7 @@ extern "C" void fn_8009B63C(void) {
     s32 r30 = lbl_80239780;
     s32 r29 = fn_80056B18(lbl_80239780, &lbl_80204178);
     fn_800566BC(r30, &lbl_80204178.f0C, 1);
-    fn_80056674(r30, r29);
-    fn_80048270(0, 0);
+    fn_80048270(fn_80056674(r30, r29), 0);
     fn_80056738(r30, &lbl_80204178.f18, &lbl_80204178.f1C,
                 &lbl_80204178.f20, r29);
 }
@@ -141,8 +140,7 @@ extern "C" void fn_8009B8EC(void) {
         lbl_80239794 = fn_800BAB74(r31);
         for (s32 i = 0; i < 0x80; i++) {
             void* h;
-            fn_8004E1C0();
-            h = fn_800BA7F4();
+            h = fn_800BA7F4(fn_8004E1C0());
             fn_8005B9F8(lbl_80239794, h);
             if (h != 0) {
                 s32* ref = (s32*)((char*)h + 4);

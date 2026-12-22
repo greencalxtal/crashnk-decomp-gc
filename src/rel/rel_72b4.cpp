@@ -3,13 +3,13 @@
 // handler (marking it active) and resets the 0x5DD0 flag.
 
 extern "C" {
-void fn_1_7A80(char*);
-void fn_1_7CD8(char*);
-void fn_1_7F9C(char*);
-void fn_1_80F0(char*);
-void fn_1_8204(char*);
-void fn_1_8324(char*);
-void fn_1_8404(char*);
+void fn_1_7A80(char*, char*);
+void fn_1_7CD8(char*, char*);
+void fn_1_7F9C(char*, char*);
+void fn_1_80F0(char*, char*);
+void fn_1_8204(char*, char*);
+void fn_1_8324(char*, char*);
+void fn_1_8404(char*, char*);
 
 void fn_1_72B4(char* self) {
     for (int i = 0; i < 0xFA; i++) {
@@ -22,25 +22,25 @@ void fn_1_72B4(char* self) {
         *(int*)(e + 0x4C) = 1;
         switch (t) {
         case 2:
-            fn_1_7A80(self);
+            fn_1_7A80(self, e);
             break;
         case 3:
-            fn_1_7CD8(self);
+            fn_1_7CD8(self, e);
             break;
         case 4:
-            fn_1_7F9C(self);
+            fn_1_7F9C(self, e);
             break;
         case 5:
-            fn_1_80F0(self);
+            fn_1_80F0(self, e);
             break;
         case 6:
-            fn_1_8204(self);
+            fn_1_8204(self, e);
             break;
         case 7:
-            fn_1_8404(self);
+            fn_1_8404(self, e);
             break;
         case 8:
-            fn_1_8324(self);
+            fn_1_8324(self, e);
             break;
         default:
             *(int*)(e + 0x4C) = 4;

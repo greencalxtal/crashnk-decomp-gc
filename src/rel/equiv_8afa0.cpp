@@ -48,7 +48,7 @@ void fn_1_91E44(void*);
 s32 fn_1_231B68(void*, void*, void*, void*, f32, f32);
 void fn_1_235274(void*, s32, s32);
 void fn_1_234B0C(void*);
-u32* fn_1_97CE0(void*);
+u32* fn_1_97CE0(void*, void*);
 void fn_1_2921D8(void*, s32);
 void fn_1_2319B8(void*, void*);
 void fn_1_231B3C(void*, void*);
@@ -129,7 +129,7 @@ void fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
             void** it = (void**)PTR(body, 0x10);
             while ((u8*)it < (u8*)PTR(body, 0x10) + S32(body, 0xC) * 8) {
                 if (*it == key) {
-                    it = (void**)fn_1_97CE0((u8*)body + 8);
+                    it = (void**)fn_1_97CE0((u8*)body + 8, it);
                 } else {
                     it += 2;
                 }

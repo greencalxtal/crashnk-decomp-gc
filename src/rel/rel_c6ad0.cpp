@@ -59,7 +59,7 @@ extern void* lbl_1_bss_730;
 extern u32 lbl_1_data_11888;
 
 void fn_1_C3828(void* self, void* a, void* b, void* c, s32 d, f32 e);
-void fn_1_C3974(void* self, void* a, void* b, void* c, s32 d, f32 e);
+void fn_1_C3974(void* self, void* a, void* b, void* c, void* d, s32 e, f32 f);
 
 void* fn_1_C6AD0(void* self, void* a, void* b, void* c) {
     fn_1_C3828(self, a, b, c, 0x2B, lbl_1_bss_3ECF0->unk4);
@@ -69,13 +69,13 @@ void* fn_1_C6AD0(void* self, void* a, void* b, void* c) {
     return self;
 }
 
-void* fn_1_C6B30(void* self, void* a, void* b, void* c) {
+void* fn_1_C6B30(void* self, void* a, void* b, void* c, void* d) {
     Obj* o = (Obj*)self;
     Mgr* mgr = lbl_1_bss_3ECF0;
     void* sub;
     f32 r;
 
-    fn_1_C3974(self, a, b, c, 0x2B, mgr->unk4);
+    fn_1_C3974(self, a, b, c, d, 0x2B, mgr->unk4);
     o->vt = &lbl_1_data_11888;
     o->vt30 = (u8*)&lbl_1_data_11888 + 0x10;
     o->unk100 = 1;

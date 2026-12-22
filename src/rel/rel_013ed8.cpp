@@ -27,7 +27,7 @@ typedef unsigned char u8;
 
 extern "C" void* lbl_1_bss_60E68;
 extern "C" u8 fn_1_232BAC(void* world, f32* start, f32* end, int a, void* b);
-extern "C" u8 fn_1_233D10(void* world, f32* start, f32* end, int a, void* b);
+extern "C" u8 fn_1_233D10(void* world, f32* start, f32* end, int a, void* b, f32);
 
 extern "C" u8 fn_1_13ED8(f32* start, f32* end, f32 mode, void* arg, f32* out) {
     f32 s4[4];
@@ -55,7 +55,7 @@ extern "C" u8 fn_1_13ED8(f32* start, f32* end, f32 mode, void* arg, f32* out) {
             dir[1] *= inv;
             dir[2] *= inv;
         }
-        hit = fn_1_233D10(world, s4, e4, 1, arg);
+        hit = fn_1_233D10(world, s4, e4, 1, arg, mode);
     } else {
         hit = fn_1_232BAC(world, s4, e4, 1, arg);
     }

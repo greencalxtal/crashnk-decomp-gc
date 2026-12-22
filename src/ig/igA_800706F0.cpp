@@ -16,7 +16,7 @@ char* fn_80056674(igMetaObject* meta, igS32 index);
 void fn_80071A18(char* field, igS32 value);
 void fn_80056738(igMetaObject* meta, const char* a, const char* b,
                  const char* c, igS32 n);
-void fn_80031D30(char* data);
+void fn_80031D30(void* field, char* data);
 void fn_80070938();
 void fn_80070824();
 void fn_80070880();
@@ -43,19 +43,19 @@ extern "C" void fn_800706F0() {
     fn_800566BC(meta, base + 0x0C, 0xA);
 
     CallbackField* field = (CallbackField*)fn_80056674(meta, n);
-    fn_80031D30(base + 0x110);
+    fn_80031D30(field, base + 0x110);
     field->cb34 = fn_80070938;
 
     field = (CallbackField*)fn_80056674(meta, n + 1);
-    fn_80031D30(base + 0x114);
+    fn_80031D30(field, base + 0x114);
     field->cb34 = fn_80070824;
 
     field = (CallbackField*)fn_80056674(meta, n + 2);
-    fn_80031D30(base + 0x118);
+    fn_80031D30(field, base + 0x118);
     field->cb34 = fn_80070880;
 
     field = (CallbackField*)fn_80056674(meta, n + 3);
-    fn_80031D30(base + 0x11C);
+    fn_80031D30(field, base + 0x11C);
     field->cb34 = fn_800708DC;
 
     fn_80071A18(fn_80056674(meta, n + 6), 0x1000);

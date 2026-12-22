@@ -42,7 +42,7 @@ struct Obj {
 extern "C" {
 void fn_1_1DA200();
 void fn_80112E94(Obj* self, void* item);
-void fn_8011302C(Rt** out, Obj* self);
+void fn_8011302C(Rt** out, Obj* self, s32 index);
 void fn_800590E4(void* p);
 
 static inline s32 findIndex(List* l, void* item) {
@@ -76,7 +76,7 @@ void fn_1_1D951C(Obj* self, void* item) {
     }
     if (idx != -1) {
         Rt* h;
-        fn_8011302C(&h, self);
+        fn_8011302C(&h, self, idx);
         if (h) {
             h->rc = h->rc - 1;
             if ((h->rc & 0x7FFFFF) == 0) fn_800590E4(h);

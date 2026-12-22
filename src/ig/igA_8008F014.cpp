@@ -35,8 +35,8 @@ void fn_800A66FC(void* p);
 void fn_800A82D4(void* out, void* a, void* b);
 void fn_800A6750(void* p);
 void fn_80086E7C(void* self);
-void fn_8005A8B4(void* self);
-igObject* fn_800D6EAC();
+void* fn_8005A8B4(void* self);
+igObject* fn_800D6EAC(void*);
 }
 
 /* Buffer vended by the source object. */
@@ -184,8 +184,7 @@ extern "C" void fn_8008F238(EObj* self, void* a) {
 /* Stores `value` at `index`, growing the render object's buffer first. */
 extern "C" void fn_8008F3A8(EObj* self, igS32 index, igS32 value) {
     if (self->_30 == 0) {
-        fn_8005A8B4(self);
-        igObject* obj = fn_800D6EAC();
+        igObject* obj = fn_800D6EAC(fn_8005A8B4(self));
         if (obj)
             obj->addRef();
         if (self->_30)

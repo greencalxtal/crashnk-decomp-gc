@@ -147,7 +147,7 @@ struct Sim {
 
 extern "C" {
 extern f32 lbl_1_rodata_1C088;
-void fn_1_2AA8F0();
+void fn_1_2AA8F0(void*, void*, void*);
 void fn_1_29408C(void* self, s32 a);
 void fn_1_288BC0(Listener* l, Time* t);
 void fn_1_270E34(World* w);
@@ -175,9 +175,9 @@ void fn_1_38238(Vec<Contact>* v, s32 a);
 void fn_1_236D24(void* p);
 }
 
-extern "C" void fn_1_2A8BE4(void* /*unused r3*/, Sim* self) {
+extern "C" void fn_1_2A8BE4(void* mgr, Sim* self, void* arg) {
     if (*(s32*)((char*)self + 0x1C) == 1) {
-        fn_1_2AA8F0();
+        fn_1_2AA8F0(mgr, self, arg);
         fn_1_29408C(self, 1);
     }
 }

@@ -15,18 +15,18 @@
 typedef signed short s16;
 
 extern "C" {
-void fn_1_106C6C(void* obj, s16 index);
+void fn_1_106C6C(void* obj, s16 index, void*, int, float, float);
 void fn_1_106DEC(void* obj, s16 index);
 
-void fn_1_1032D0(char* self, int arg);
+void fn_1_1032D0(char* self, int arg, void* pos, int a, float scale, float alpha);
 void fn_1_103308(char* self, int arg);
 }
 
-void fn_1_1032D0(char* self, int arg) {
+void fn_1_1032D0(char* self, int arg, void* pos, int a, float scale, float alpha) {
     s16 hi = (s16)(arg >> 16);
     s16 lo = (s16)arg;
     void** table = *(void***)(self + 0x2AC);
-    fn_1_106C6C(table[hi], lo);
+    fn_1_106C6C(table[hi], lo, pos, a, scale, alpha);
 }
 
 void fn_1_103308(char* self, int arg) {

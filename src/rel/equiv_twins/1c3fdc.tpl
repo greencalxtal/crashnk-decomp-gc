@@ -15,11 +15,11 @@ struct Eq1C3FDCSelf {
 };
 
 extern "C" {
-u32 ${s1}(Eq1C3FDCSelf* self, void* a, void* b, void* c, void* d);
+u32 ${s1}(Eq1C3FDCSelf* self, void* a, void* b, void* c, void* d, void* e, void* f, void* g);
 }
 
-extern "C" void ${name}(Eq1C3FDCSelf* self, void* a4, void* a5, void* a6, void* a7) {
-    u32 id = ${s1}(self, a4, a5, a6, a7);
+extern "C" void ${name}(Eq1C3FDCSelf* self, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10) {
+    u32 id = ${s1}(self, a4, a5, a6, a7, a8, a9, a10);
     int count = self->f94;
     int idx = -1;
     for (int i = count - 1; i >= 0; i--) {

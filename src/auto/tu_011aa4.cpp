@@ -31,7 +31,7 @@ static const f32 kMinusOne = -1.0f;
 static const f32 kOne = 1.0f;
 
 extern "C" {
-void fn_800FA0E8(s32 n);
+void fn_800FA0E8(void* rec, s32 n);
 void fn_8005BAB8(void* list, s32 newCount);
 void* fn_8005A8B4(void* self);
 void fn_800590E4(void* obj);
@@ -58,6 +58,12 @@ static inline void obj_release(void* p) {
     }
 }
 
+struct ItemRef {
+    char* p;
+    ItemRef() : p(0) {}
+    ~ItemRef() { obj_release(p); }
+};
+
 extern "C" void* fn_1_11AA4(void* self) {
     char* s = (char*)self;
     char* rec = *(char**)(s + 0x24);
@@ -72,38 +78,37 @@ extern "C" void* fn_1_11AA4(void* self) {
         i++;
     }
 
-    void* volatile sp8 = 0;
+    ItemRef ref;
     rec = *(char**)(s + 0x24);
     if (i == *(s32*)(rec + 0x14)) {
         // past the last bit: grow the list, then build a new item
-        fn_800FA0E8(i + 1);
+        fn_800FA0E8(rec, i + 1);
         fn_8005BAB8(*(void**)(s + 0x20), i + 1);
-        void* r29 = fn_8005A8B4(self);
-        obj_release(sp8);
-        r29 = fn_1_17DB04(r29);
-        sp8 = r29;
-        obj_addref(r29);
-
+        void* made = fn_8005A8B4(self);
+        obj_release(ref.p);
+        char* item = (char*)fn_1_17DB04(made);
         char* list = *(char**)(s + 0x20);
-        void** arr = *(void***)(list + 0x10);
-        obj_release(arr[i]);
+        ref.p = item;
+        obj_addref(item);
+
+        obj_release((*(void***)(list + 0x10))[i]);
         s32 cap = *(s32*)(list + 0x8);
         if (cap != 0 && i >= 0 && i < cap) {
-            arr[i] = r29;
+            (*(void***)(list + 0x10))[i] = item;
         }
     } else {
         // in range: reuse the list entry, holding a reference
         char* list = *(char**)(s + 0x20);
         void* entry = ((void**)*(void**)(list + 0x10))[i];
         obj_addref(entry);
-        obj_release(sp8);
-        sp8 = entry;
+        obj_release(ref.p);
+        ref.p = (char*)entry;
     }
 
     // virtual slot 0x70 of the item
     {
-        void (*slot)(void*) = *(void (**)(void*))(*(char**)sp8 + 0x70);
-        slot(sp8);
+        void (*slot)(void*) = *(void (**)(void*))(*(char**)ref.p + 0x70);
+        slot(ref.p);
     }
 
     // mark the bit and keep the index inside the record's limit
@@ -115,8 +120,7 @@ extern "C" void* fn_1_11AA4(void* self) {
         bits[word] = bits[word] | (1u << (i & 31));
     }
 
-    obj_release(sp8);
-    return sp8;
+    return ref.p;
 }
 
 extern "C" void fn_1_11CC8(void* self) {

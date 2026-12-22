@@ -26,9 +26,9 @@ void fn_800A6E3C(void* dst, void* src);
 void fn_800A82D4(void* dst, void* a, void* b);
 void fn_800A6EFC(void* a, void* b);
 u8 fn_800A69EC(void* a, void* b);
-void fn_1_1D8038();
-void fn_1_1D73FC(void* a, void* b);
-void fn_1_1D75B0(void* a, void* b);
+void fn_1_1D8038(int index);
+int fn_1_1D73FC(void* a, void* b);
+int fn_1_1D75B0(void* a, void* b, int index);
 s32 fn_1_1D8044();
 void fn_1_1D6508(void* a);
 void fn_1_1D714C(void* a, void* b);
@@ -37,7 +37,7 @@ void* fn_8005C2D4(void* a);
 void fn_800590E4(void* a);
 void fn_8005BE88(void* a, void* b);
 void fn_80136080(void* a, void* b);
-void fn_8005BBB0(s32 a, s32 b);
+void fn_8005BBB0(void* list, s32 a, s32 b);
 
 extern void* lbl_1_bss_53290;
 extern void* lbl_1_bss_53260;
@@ -73,8 +73,7 @@ struct SceneState {
     u8 pad638[8];
     s32 counter;               // +0x640
     u8 pad644[4];
-    u32 stampHi;               // +0x648
-    u32 stampLo;               // +0x64C
+    u64 stamp;                 // +0x648
     u8 flag650;                // +0x650
     u8 pad651[0x3F];
     void* field690;            // +0x690
@@ -98,6 +97,13 @@ struct RefCounted {
     u8 pad00[4];
     s32 count;  // +0x04
 };
+
+static inline void copyRow(float* d, const float* s) {
+    d[0] = s[0];
+    d[1] = s[1];
+    d[2] = s[2];
+    d[3] = s[3];
+}
 
 extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
     void* valid1;
@@ -152,12 +158,9 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
     fn_800A6EFC(mE0, v54);
 
     u64 stamp = ((Object*)arg0)->vt->stamp(arg0);
-    u32 stampHi = (u32)(stamp >> 32);
-    u32 stampLo = (u32)stamp;
-    if (((stampLo ^ state->stampLo) | (stampHi ^ state->stampHi)) != 0) {
-        state->stampLo = stampLo;
+    if (state->stamp != stamp) {
+        state->stamp = stamp;
         state->counter = 0;
-        state->stampHi = stampHi;
     } else {
         int c = state->counter + 1;
         state->counter = c;
@@ -166,36 +169,32 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
         }
     }
 
-    for (int row = 0; row < 4; row++) {
-        for (int k = 0; k < 4; k++) {
-            t08.m[row * 4 + k] = mE0[(3 - row) * 4 + k];
-        }
-    }
-    for (int k = 0; k < 16; k++) {
-        tA0[k] = mE0[k];
-    }
+    copyRow(&t08.m[0], &mE0[12]);
+    copyRow(&t08.m[4], &mE0[8]);
+    copyRow(&t08.m[8], &mE0[4]);
+    copyRow(&t08.m[12], &mE0[0]);
+    copyRow(&tA0[0], &mE0[0]);
+    copyRow(&tA0[4], &mE0[4]);
+    copyRow(&tA0[8], &mE0[8]);
+    copyRow(&tA0[12], &mE0[12]);
     if (fn_800A69EC((char*)state + 0x3B0 + state->counter * 0x40, &lbl_802399F0) != 0) {
         fn_800A6E3C((char*)state + 0x3B0 + state->counter * 0x40, tA0);
     }
 
     if (lbl_1_data_28090 != -1) {
-        fn_1_1D8038();
+        fn_1_1D8038(lbl_1_data_28090);
     } else if (state->indices[state->counter] == -1) {
-        fn_1_1D73FC(v54, arg1);
-        fn_1_1D8038();
+        fn_1_1D8038(fn_1_1D73FC(v54, arg1));
     } else {
-        fn_1_1D75B0(v54, arg1);
-        fn_1_1D8038();
+        fn_1_1D8038(fn_1_1D75B0(v54, arg1, state->indices[state->counter]));
         if (fn_1_1D8044() == -1) {
-            fn_1_1D73FC(v54, arg1);
-            fn_1_1D8038();
+            fn_1_1D8038(fn_1_1D73FC(v54, arg1));
         }
     }
     state->indices[state->counter] = fn_1_1D8044();
 
-    Array* children = *(Array**)((char*)valid1 + 0x1C);
     for (int i = 0; i < state->count; i++) {
-        void* obj = children->items[i];
+        void* obj = (*(Array**)((char*)valid1 + 0x1C))->items[i];
         if (obj != 0 && fn_8005A5AC(obj, lbl_1_bss_53260) != 0) {
         } else {
             obj = 0;
@@ -209,7 +208,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
         state->field634 = fn_1_1D8044();
     }
     if (fn_1_1D8044() != -1) {
-        void* obj = children->items[fn_1_1D8044()];
+        void* obj = (*(Array**)((char*)valid1 + 0x1C))->items[fn_1_1D8044()];
         if (obj != 0 && fn_8005A5AC(obj, lbl_1_bss_53260) != 0) {
         } else {
             obj = 0;
@@ -219,7 +218,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
             fn_1_1D714C(valid1, arg0);
             if (lbl_1_data_2808C == 0) {
                 for (int i = 0; i < state->count; i++) {
-                    void* child = children->items[i];
+                    void* child = (*(Array**)((char*)valid1 + 0x1C))->items[i];
                     if (child != 0 && fn_8005A5AC(child, lbl_1_bss_53260) != 0) {
                     } else {
                         child = 0;
@@ -292,7 +291,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
 
         s32 saved = *(s32*)((char*)state->field690 + 8);
         for (int i = 0; i < state->count; i++) {
-            void* obj = children->items[i];
+            void* obj = (*(Array**)((char*)valid1 + 0x1C))->items[i];
             if (obj != 0 && fn_8005A5AC(obj, lbl_1_bss_53260) != 0) {
             } else {
                 obj = 0;
@@ -314,7 +313,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
         }
 
         fn_1_1D714C(valid1, arg0);
-        void* obj = children->items[state->field634];
+        void* obj = (*(Array**)((char*)valid1 + 0x1C))->items[state->field634];
         if (obj != 0 && fn_8005A5AC(obj, lbl_1_bss_53260) != 0) {
         } else {
             obj = 0;
@@ -333,7 +332,7 @@ extern "C" s32 fn_1_1D6858(void* arg0, void* arg1) {
             fn_80136080(arg0, entry);
         }
         if (list690->count > saved) {
-            fn_8005BBB0(saved, list690->count - saved);
+            fn_8005BBB0(list690, saved, list690->count - saved);
         }
     }
 

@@ -20,7 +20,7 @@ extern void* lbl_802335F0;
 extern igObject* lbl_80233CF8;
 
 void fn_800657C8(void* self);
-void fn_80064CCC();
+void fn_80064CCC(void*);
 void fn_8001E068(void* self);
 void fn_8006B5DC(int value);
 void fn_800656E8(void* self);
@@ -74,7 +74,7 @@ inline void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 
@@ -109,7 +109,7 @@ inline void notify(ListenerList*& list) {
 extern "C" void fn_8001DA3C(void* self) {
     fn_800657C8(FIELD(self, void*, 0x40));
     if (FIELD(FIELD(self, void*, 0x40), igU8, 0x18))
-        fn_80064CCC();
+        fn_80064CCC(FIELD(self, void*, 0x40));
     RESET(FIELD(self, void*, 0x40), 0x34);
     RESET(FIELD(self, void*, 0x40), 0x3C);
     RESET(FIELD(self, void*, 0x40), 0x38);

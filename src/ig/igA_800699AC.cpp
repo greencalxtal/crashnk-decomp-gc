@@ -22,9 +22,9 @@ extern void* lbl_802333A8;
 void* fn_80046988(igU32 size);
 void* fn_8004679C(void* mem);
 void* fn_800468DC(void* table, void* key);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* chunk);
 void fn_800694A4(Holder* self, igU32 off, void** src);
-void fn_8004612C(void** out, void* a, ...);
+void fn_8004612C(void** out, void* a, void* elem);
 int strcmp(const char* a, const char* b);
 }
 
@@ -38,7 +38,7 @@ static void ensureTable() {
 static void releaseStr(void* s) {
     StrObj* h = (StrObj*)((char*)s - 8);
     if (--h->ref == 0)
-        fn_8006BD54(h->vt);
+        fn_8006BD54(h->vt, h);
 }
 
 extern "C" int fn_800699AC(Holder* self, igU32 off) {
@@ -53,29 +53,31 @@ extern "C" int fn_800699AC(Holder* self, igU32 off) {
     return 0;
 }
 
-extern "C" void fn_80069A78(Holder* self, igU32 off) {
+extern "C" void fn_80069A78(Holder* self, igU32 off, void* elem) {
     void* s;
-    fn_8004612C(&s, self);
+    fn_8004612C(&s, self, elem);
     fn_800694A4(self, off, &s);
     if (s != 0)
         releaseStr(s);
 }
 
-extern "C" void fn_80069AF0(Holder* self, igU32 off) {
+extern "C" void fn_80069AF0(Holder* self, igU32 off, void* elem) {
     void* s;
-    fn_8004612C(&s, self);
+    fn_8004612C(&s, self, elem);
     fn_800694A4(self, off, &s);
     if (s != 0)
         releaseStr(s);
 }
 
 extern "C" int fn_80069B68(Holder* self, void* a, void* b) {
-    void* s1;
-    void* s2;
-    fn_8004612C(&s1, self, a);
+    void* ref1;
+    void* ref2;
+    fn_8004612C(&ref1, self, a);
+    void* s1 = ref1;
     if (s1 != 0)
         releaseStr(s1);
-    fn_8004612C(&s2, self, b);
+    fn_8004612C(&ref2, self, b);
+    void* s2 = ref2;
     if (s2 != 0)
         releaseStr(s2);
     if (s1 == 0)

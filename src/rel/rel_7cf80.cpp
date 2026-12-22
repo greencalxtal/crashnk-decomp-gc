@@ -26,12 +26,12 @@ struct Obj {
 
 extern "C" {
 extern float lbl_1_rodata_149F8;
-void fn_1_7C7B0(void*);
+void fn_1_7C7B0(void*, void*);
 void fn_1_7CF14(void*);
 void fn_1_7D01C(void*);
 
-void fn_1_7CF80(char* self) {
-    fn_1_7C7B0(self - 4);
+void fn_1_7CF80(char* self, void* a2) {
+    fn_1_7C7B0(self - 4, a2);
 }
 
 void fn_1_7CF88(char* self) {

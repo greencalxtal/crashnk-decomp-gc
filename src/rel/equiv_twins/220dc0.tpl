@@ -1,10 +1,10 @@
 //@ group: fn_1_220DC0
 //@ reference: fn_1_220DC0
 // 412 B, 2 copies. Item removal: takes the first item of self->0x20's array
-// (addRef), ensures the global registry (calls fn_1_1E8E0C when it is missing
-// or its +0x24 bit 2 is clear), and tries fn_8005A5AC(item, registry). On hit
+// (addRef), ensures the global registry (calls ${s3} when it is missing
+// or its +0x24 bit 2 is clear), and tries ${s4}(item, registry). On hit
 // it releases the item through the registry; on miss it creates a key with
-// fn_1_1E8B78(0), hands it to fn_1_1E94E8, drains the container (release each
+// ${s5}(0), hands it to ${s6}, drains the container (release each
 // tail item, shrink, clear the slot) and registers the key. Both temporaries
 // are released at the end.
 #include "rel/twins.h"
@@ -33,7 +33,7 @@ struct Eq220DC0Global {
 };
 
 extern "C" {
-extern void ${s1}();
+extern void ${s1}(void*);
 extern Eq220DC0Global* ${s2};
 extern void ${s3}();
 extern u8 ${s4}(void* a, void* b);
@@ -55,7 +55,7 @@ static void eq220dc0_release(Eq220DC0Ref* r) {
 }
 
 extern "C" void ${name}(Eq220DC0Self* self) {
-    ${s1}();
+    ${s1}(self);
     Eq220DC0Ref* tmp = (Eq220DC0Ref*)self->f20->f10[0];
     if (tmp != 0) {
         tmp->refs = tmp->refs + 1;

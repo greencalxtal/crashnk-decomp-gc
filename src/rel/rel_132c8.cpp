@@ -27,7 +27,7 @@ char* strncpy(char*, const char*, unsigned);
 s32 fn_1_8D54(void);
 void* fn_1_8D8C(s32 size);
 void fn_1_8E10(void* p);
-void* fn_1_8E94(void);
+void* fn_1_8E94(void*);
 void* fn_1_136A10(void* pools, s32 idx);
 void* fn_1_13EA0(void* p);
 void* fn_1_10BB0(void* a, s32 i);
@@ -42,17 +42,17 @@ void fn_1_141F8(void);
 void fn_1_14290(void* v, void* alloc);
 void fn_1_14298(void* v);
 void fn_1_144D0(void* v);
-void fn_1_14548(s32 i);
+void fn_1_14548(void* v, s32 i);
 void fn_1_147A4(void* v, s32 mode);
-void fn_1_147AC(void* v, s32* p, s32 n);
+void* fn_1_147AC(void* v, s32* p, s32 n);
 void fn_1_14B30(void* v, void* alloc);
 void fn_1_14B78(void* v, s32 flag);
 void fn_1_14C38(void* v);
-void fn_1_164F8(void);
+void fn_1_164F8(void*);
 void* fn_1_2011C(void* alloc, void* obj);
 void fn_1_20180(void* o, s32 v);
 u8 fn_1_20350(void* o);
-void fn_1_1D350(void* o);
+void fn_1_1D350(void* track, void* o);
 void fn_1_13D38(void* self, s32 mode);
 void fn_1_13AD8(void* self, s32 mode);
 void fn_1_13B8C(void* self, s32 idx, s32 mode, f32 fov);
@@ -163,14 +163,14 @@ extern "C" void fn_1_135B0(void* self) {
     }
 }
 
-extern "C" s32 fn_1_13684(void) {
-    void* o = fn_1_8E94();
+extern "C" s32 fn_1_13684(void* self) {
+    void* o = fn_1_8E94(self);
     if (o != 0) return I(o, 0x10);
     return -1;
 }
 
-extern "C" s32 fn_1_136B8(s32 idx, void** outTex, void** outName) {
-    void* o = fn_1_8E94();
+extern "C" s32 fn_1_136B8(void* self, s32 idx, void** outTex, void** outName) {
+    void* o = fn_1_8E94(self);
     if (o != 0) {
         s32 r;
         if (idx >= 0 && idx < I(o, 0x10)) {
@@ -243,7 +243,7 @@ extern "C" void fn_1_138C8(void* self) {
     }
     for (i = 0; i < n; i++) {
         void* v = fn_1_13E8C(self, i);
-        fn_1_14548(i);
+        fn_1_14548(v, i);
         fn_1_147A4(v, mode);
     }
 }
@@ -253,8 +253,7 @@ extern "C" void fn_1_139D4(void* self) {
     if (fn_1_20350(P(self, 0x244)) != 0) {
         m = 4;
         fn_1_147A4((char*)self + 8, 4);
-        fn_1_147AC((char*)self + 8, &m, 1);
-        fn_1_1D350(P(self, 0x244));
+        fn_1_1D350(fn_1_147AC((char*)self + 8, &m, 1), P(self, 0x244));
     } else {
         fn_1_147A4((char*)self + 8, 1);
     }
@@ -266,8 +265,7 @@ extern "C" void fn_1_13A54(void* self) {
     for (i = 0; i < 4; i++) {
         void* v = (char*)self + off + 8;
         fn_1_147A4(v, m);
-        fn_1_147AC(v, &m, 1);
-        fn_1_164F8();
+        fn_1_164F8(fn_1_147AC(v, &m, 1));
         off += 0x3C;
     }
     fn_1_13AD8(self, I(self, 4));

@@ -4,7 +4,7 @@
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void fn_80052F8C(void* self);
+extern "C" void fn_80052F8C(void* self, char*);
 extern "C" void fn_8004B418(void* p);
 extern "C" void* fn_8004B3AC(igObject* o);
 extern "C" igU32 fn_8004B34C(void* p);
@@ -14,7 +14,7 @@ extern "C" void* lbl_80233850;
 extern "C" void* lbl_802335B0;
 
 extern "C" void fn_800530DC(void* self, char* base, char* source) {
-    fn_80052F8C(self);
+    fn_80052F8C(self, base);
     igU32 offset = *(igU32*)((char*)self + 8);
     if (*(igU8*)((char*)self + 0x40)) {
         void* p = *(void**)(base + offset);

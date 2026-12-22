@@ -43,8 +43,8 @@ extern "C" {
     extern unsigned int lbl_1_bss_59E04;  // word passed to fn_801361BC
     void* fn_80100948(unsigned int a);
     void fn_801361BC(void* obj, unsigned int v, void* fn);
-    void fn_8004E1C0(void);
-    void* fn_800A22E0(void);
+    void* fn_8004E1C0(void);
+    void* fn_800A22E0(void* pool);
     void fn_800590E4(void* obj);
     void* fn_1_1FA394(void* a, void* b);
 }
@@ -70,8 +70,7 @@ extern "C" void* fn_1_1FA394(void* a, void* b) {
 extern "C" void fn_1_1FA3E4(void) {
     void* volatile p = fn_80100948(0);
     fn_801361BC(p, lbl_1_bss_59E04, (void*)fn_1_1FA394);
-    fn_8004E1C0();
-    lbl_1_bss_5A1E4 = fn_800A22E0();
+    lbl_1_bss_5A1E4 = fn_800A22E0(fn_8004E1C0());
     if (p != 0) {
         unsigned int* rc = (unsigned int*)((char*)p + 4);
         *rc = *rc - 1;

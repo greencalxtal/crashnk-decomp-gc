@@ -7,9 +7,9 @@
 
 extern "C" {
 extern igU32 lbl_80239490;
-void fn_8005A8B4(void* obj);
-igObject* fn_800DE390();
-igObject* fn_800D6EAC();
+void* fn_8005A8B4(void* obj);
+igObject* fn_800DE390(void*);
+igObject* fn_800D6EAC(void*);
 igS32 fn_8008E644(void* self, igS32 index);
 void fn_8008F3A8(void* self, igS32 index, igS32 value);
 void fn_800B3BA8(void* ctx, igObject* obj);
@@ -40,8 +40,7 @@ struct EObj : igObject {
 
 extern "C" void fn_8008E698(EObj* self, igS32 a1, igS32 a2, igS32 a3, igS32 a4) {
     if (self->_0C == 0) {
-        fn_8005A8B4(self);
-        igObject* obj = fn_800DE390();
+        igObject* obj = fn_800DE390(fn_8005A8B4(self));
         if (obj)
             obj->addRef();
         if (self->_0C)
@@ -58,8 +57,7 @@ extern "C" void fn_8008E770(EObj* self, igU32 arg) {
     if (lbl_80239490 == arg && self->_20 != 0) {
         if (self->_30)
             self->_30->release();
-        fn_8005A8B4(self);
-        igObject* obj = fn_800D6EAC();
+        igObject* obj = fn_800D6EAC(fn_8005A8B4(self));
         if (obj)
             obj->addRef();
         if (self->_30)
@@ -119,8 +117,7 @@ extern "C" igS32 fn_8008E9F8(EObj* self, igS32 a1, igU32 a2, igS32 a3) {
     igS32 mode = self->_14;
     if (mode == 4 || mode == 5 || mode == 2) {
         if (self->_30 == 0) {
-            fn_8005A8B4(self);
-            igObject* obj = fn_800D6EAC();
+            igObject* obj = fn_800D6EAC(fn_8005A8B4(self));
             if (obj)
                 obj->addRef();
             if (self->_30)

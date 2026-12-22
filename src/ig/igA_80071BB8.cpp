@@ -9,7 +9,7 @@
 extern "C" {
 extern void* lbl_801FD7E4[];
 extern void* lbl_801F9E10[];
-igObject* fn_80071AC4();
+igObject* fn_80071AC4(void*);
 }
 
 struct EngineObj34 {
@@ -23,7 +23,7 @@ struct EngineObj34 {
 extern "C" igS32 fn_80071BB8() {
     EngineObj34* obj = (EngineObj34*)igObject::operator new(0x34, 0);
     if (obj != 0)
-        obj = (EngineObj34*)fn_80071AC4();
+        obj = (EngineObj34*)fn_80071AC4(obj);
     igS32 value = *(igS32*)((char*)obj + lbl_802329D0->_390);
     if (obj != 0) {
         obj->vtable = lbl_801FD7E4;
@@ -31,7 +31,7 @@ extern "C" igS32 fn_80071BB8() {
         if (obj->str0C != 0) {
             igStringHeader* h = (igStringHeader*)(obj->str0C - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
         igObject::operator delete(obj);
     }

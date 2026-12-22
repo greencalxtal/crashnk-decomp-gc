@@ -6,7 +6,7 @@
 extern "C" {
 extern float lbl_1_rodata_17A50;
 extern float lbl_1_rodata_17A78;
-void fn_1_2AC15C(void*, int);
+void fn_1_2AC15C(void*, int, float);
 
 void fn_1_231134(char* self, float f) {
     char* owner = *(char**)(self + 0x64);
@@ -22,6 +22,6 @@ void fn_1_231134(char* self, float f) {
     int value = n < cap ? n : cap;
     if (value <= 1)
         value = 1;
-    fn_1_2AC15C(*(void**)(owner + 8), value);
+    fn_1_2AC15C(*(void**)(owner + 8), value, f);
 }
 }

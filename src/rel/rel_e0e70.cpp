@@ -19,7 +19,7 @@ typedef signed long s32;
 typedef float f32;
 
 extern "C" {
-void fn_1_E08C0(void* self);
+void fn_1_E08C0(void* self, void*);
 void* fn_1_68E30(void* pool, char* name, s32 a, void* d);
 void fn_1_6C33C(void* stream, void* vec);
 void fn_1_6C3A8(void* stream, void* vec);
@@ -38,13 +38,13 @@ extern f32 lbl_1_rodata_1582C;
 extern char lbl_1_data_12618[];
 extern char lbl_1_data_12624[];
 
-void fn_1_E0E70(void* self) {
+void fn_1_E0E70(void* self, void* a2) {
     f32 pos[3];
     f32 level;
     void* stream;
     void* ret;
 
-    fn_1_E08C0(self);
+    fn_1_E08C0(self, a2);
     if (*(u8*)((char*)self + 0x2C) == 0) {
         level = *(f32*)((char*)lbl_1_bss_3ECE4 + 0xE4);
     } else {

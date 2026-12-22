@@ -3,7 +3,7 @@
 // 480 B, 3 copies. Destructor with a chain of five base-destructor blocks:
 // each installs its vtable, drops the reference of its member (+0x28, +0x20,
 // +0x1C, +0x10, +0xC), the last one releases the string header returned by
-// fn_1_19FE2C(+8), then a positive short flag deletes the object.
+// ${s8}(+8), then a positive short flag deletes the object.
 #include "rel/twins.h"
 
 struct Eq1F01E0Ref {
@@ -33,7 +33,7 @@ extern char ${s5};
 extern char ${s6};
 extern char ${s7};
 extern void* ${s8}(void* slot);
-extern void ${s9}(void* block);
+extern void ${s9}(void* block, void* chunk);
 extern void ${s10}(void* obj);
 }
 
@@ -83,7 +83,7 @@ extern "C" void* ${name}(void* self_, short flags) {
                             u32 n = h->refs - 1;
                             h->refs = n;
                             if (n == 0) {
-                                ${s9}((void*)h->f0);
+                                ${s9}((void*)h->f0, h);
                             }
                         }
                     }
