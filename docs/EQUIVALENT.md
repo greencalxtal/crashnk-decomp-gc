@@ -2830,3 +2830,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_51b40.cpp` | `fn_1_51B40` | 272 | 54.5 | input state constructor; same stores and calls; retail has a dead `mr r7,r31` and indexes the reset loop with stfsx/stbx |
 | `rel/rel_51b40.cpp` | `fn_1_51D48` | 992 | 95.6 | per-frame input sampling; same logic and calls; retail reloads 0.0/0.5 in the second and third abs test |
 | `rel/rel_51b40.cpp` | `fn_1_521A0` | 3816 | 92.1 | input state bit-stream writer; same instruction count (954); retail reloads the clamp limits in the branches, ours keeps copies in FP registers |
+| `rel/rel_270648.cpp` | `fn_1_270648` | 596 | 98.7 | queues a body and records its contact pairs with inactive bodies; same instruction sequence (149/149), register assignment differs in the two find loops (audit_equiv's 0x19 note is tracking noise) |
+| `rel/rel_270648.cpp` | `fn_1_270A54` | 776 | 99.1 | activates a body, moves its touching pairs to the entity pair list and recurses; same instruction sequence, only the r26-r29 assignment differs |
+| `rel/rel_270d60.cpp` | `fn_1_270D60` | 164 | 98.2 | adds a pair to the known pairs unless present; same instruction sequence, register assignment differs |
+| `rel/rel_270d60.cpp` | `fn_1_270EF8` | 792 | 94.0 | sorts this step's pairs and reports added/gone pairs against the last step's; same 64-bit key compare, event stores and calls; the world pointer is in r19 instead of r31 and the schedule differs; both pass a copy of an uninitialised empty-tag byte |
+| `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | reports every contact to the listener; same loads, stores and call, the two argument moves are scheduled before the pair loads |
+| `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
