@@ -90,8 +90,11 @@ extern "C" void* fn_1_EAA84(void* self, void* mgr) {
     P(self, 0x4) = lbl_1_data_138F8;
     P(self, 0x5C) = 0;
     W(self, 0x60) = 0;
-    REL(P(self, 0x5C));
-    P(self, 0x5C) = fn_801134F8(W(lbl_1_bss_730, 0x70));
+    {
+        s32 world = W(lbl_1_bss_730, 0x70);
+        REL(P(self, 0x5C));
+        P(self, 0x5C) = fn_801134F8(world);
+    }
     P(self, 0x4) = lbl_1_data_138C0;
     W(self, 0xE4) = 0;
     F(self, 0xEC) = 0.0f;
@@ -113,8 +116,11 @@ extern "C" void* fn_1_EAA84(void* self, void* mgr) {
     W(self, 0x13C) = 2;
     W(self, 0x140) = 7;
     W(self, 0x144) = 0xB;
-    P(self, 0xF4) = fn_1_E56D0(lbl_1_bss_3AEC0, lbl_1_data_13600);
-    VFN(P(P(self, 0xF4), 0x4), 0x10)(P(self, 0xF4), (void*)lbl_1_bss_3AEC0);
+    {
+        s32 text = lbl_1_bss_3AEC0;
+        P(self, 0xF4) = fn_1_E56D0(text, lbl_1_data_13600);
+        VFN(P(P(self, 0xF4), 0x4), 0x10)(P(self, 0xF4), (void*)text);
+    }
     lbl_1_bss_3BFC1 = 0;
     P(self, 0x148) = VFNR(P(lbl_1_bss_730, 0x98), 0x1C)((u8*)lbl_1_bss_730 + 0x98, 0, 0x3E8);
     W(self, 0x14C) = 0x2EE;
