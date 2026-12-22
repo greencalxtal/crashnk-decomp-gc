@@ -26,7 +26,7 @@ typedef float f32;
 
 // refcounted handle: count at +4, freed when the low 23 bits are zero
 #define ADDREF(o) do { if (o) HREF(o) += 1; } while (0)
-#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(); } } while (0)
+#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
 // name handle: header {data, count} 8 bytes before the pointer
 #define RELNAME(o) do { if (o) { s32* h_ = (s32*)((u8*)(o) - 8); \
     s32 n_ = *((s32*)(o) - 1) - 1; h_[1] = n_; \
@@ -52,7 +52,7 @@ extern "C" void* fn_801134F8(void* a, void* b);
 extern "C" void fn_1_EFE38(void* a, void* b);
 extern "C" void fn_1_F032C(void* out, void* a, s32 b, char* name, void* c);
 extern "C" u8 fn_8005A5AC(void* a, void* b);
-extern "C" void fn_800590E4(void);
+extern "C" void fn_800590E4(void*);
 extern "C" void fn_8006BD54(s32 a);
 extern "C" void fn_800A6E80(void* obj, f32* v, f32* zero, f32 w);
 extern "C" void fn_80134DAC(void);

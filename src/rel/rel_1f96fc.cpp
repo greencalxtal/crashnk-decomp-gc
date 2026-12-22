@@ -24,7 +24,7 @@ void fn_800282F4(void* obj, s32 count, s32 size);
 void fn_800F7BCC(void* scene, void* obj, s32 index);
 void fn_8012AF7C(void* list, void* arg0, void* scene);
 void fn_800A66FC(void* p);
-void fn_800590E4();
+void fn_800590E4(void*);
 }
 
 struct Ref {
@@ -94,7 +94,7 @@ static inline void releaseRef(Ref*& p) {
     if (p != 0) {
         p->count -= 1;
         if ((p->count & 0x7FFFFF) == 0) {
-            fn_800590E4();
+            fn_800590E4(p);
         }
     }
 }

@@ -23,7 +23,7 @@ typedef unsigned int u32;
 #define B(p, o) (*(u8*)((u8*)(p) + (o)))
 #define HREF(o) (*(s32*)((u8*)(o) + 4))
 #define ADDREF(o) do { if (o) HREF(o) += 1; } while (0)
-#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(); } } while (0)
+#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
 
 typedef void (*VFn)(void*, void*);
 #define VFN(o, slot) (*(VFn*)((u8*)(o) + (slot)))
@@ -48,7 +48,7 @@ extern "C" s32 fn_1_214DD0(void* a, void* b);
 extern "C" void fn_1_6DD8(void* mgr, void* name, void* a, s32 b, s32 c, s32 d, s32 e, s32 f);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b, void* c);
-extern "C" void fn_800590E4(void);
+extern "C" void fn_800590E4(void*);
 extern "C" u32 fn_80077A34(void* needle, s32 base, s32 stride, void* cmp);
 
 extern "C" void fn_1_105ACC(void* self) {

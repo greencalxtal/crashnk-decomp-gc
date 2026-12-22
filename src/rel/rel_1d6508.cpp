@@ -23,7 +23,7 @@ typedef unsigned int u32;
 extern "C" {
 s32 fn_1_1DA200();
 void* fn_8005C2D4(void* p);
-void fn_800590E4();
+void fn_800590E4(void*);
 s32 fn_1_1D8044();
 void fn_8005BE88(void* list, void* item);
 }
@@ -66,7 +66,7 @@ static inline void release(Ref* r) {
     if (r != 0) {
         r->count--;
         if ((r->count & 0x7FFFFF) == 0) {
-            fn_800590E4();
+            fn_800590E4(r);
         }
     }
 }

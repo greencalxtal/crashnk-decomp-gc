@@ -40,7 +40,7 @@ void fn_1_6C43C(void*, s32);
 void* fn_1_6C4B4(void*);
 void fn_1_6C4C0(void*);
 void fn_1_6C5CC(void*, void*, f32);
-u8 fn_8005A5AC(s32);
+u8 fn_8005A5AC(u32 obj, s32 type);
 void fn_800A211C(void*, void*, f32);
 void fn_800A6EFC(void*, f32*);
 void fn_800A7610(f32*, f32);
@@ -124,7 +124,7 @@ extern "C" void fn_1_5BD04(void* self_) {
 
     if (*(u32*)B(self, 0x40) != 0) {
         u32 r30 = fn_1_6C3DC(*(void**)B(self, 0x40), 0);
-        if (r30 != 0 && fn_8005A5AC(lbl_802420A0) != 0) {
+        if (r30 != 0 && fn_8005A5AC(r30, lbl_802420A0) != 0) {
             // keep r30
         } else {
             r30 = 0;

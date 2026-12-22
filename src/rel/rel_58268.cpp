@@ -28,7 +28,7 @@ typedef float f32;
         if (_o != 0) {                        \
             W(_o, 4) = W(_o, 4) - 1;          \
             if ((W(_o, 4) & 0x7FFFFF) == 0) { \
-                fn_800590E4();                \
+                fn_800590E4(_o);              \
             }                                 \
         }                                     \
     } while (0)
@@ -92,7 +92,7 @@ void fn_1_5821C(void* p);
 void fn_1_57614(void* p);
 void fn_1_59508(void* p);
 void fn_1_5950C(void* p);
-void fn_800590E4();
+void fn_800590E4(void*);
 void* fn_800F5AD0(s32 a);
 void* fn_1_1F71A8(s32 a);
 u32 fn_1_1DC6FC();

@@ -32,7 +32,7 @@ extern void* fn_8004B2C0(void* block, s32 size);
 extern void fn_8004B2E0(void* block);
 extern void fn_8004B32C(void* block);
 extern void* fn_8004B38C(...);
-extern void fn_800590E4(void);
+extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
 extern void fn_800C93D8(void* obj, s32 kind, void* handle);
 extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
@@ -431,7 +431,7 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
             u32* ref = (u32*)((char*)h + 4);
             *ref = *ref - 1;
             if (!(*ref & 0x7FFFFF))
-                fn_800590E4();
+                fn_800590E4(h);
         }
         return 1;
     }

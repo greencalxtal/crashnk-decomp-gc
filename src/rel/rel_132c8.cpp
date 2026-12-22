@@ -20,7 +20,7 @@ typedef float f32;
 
 extern "C" {
 void* fn_8005BF04(void* file, s32 key, const char* name);
-u8 fn_8005A5AC(s32 key);
+u8 fn_8005A5AC(void* obj, s32 type);
 void fn_800590E4(void* obj);
 void* memset(void*, int, unsigned);
 char* strncpy(char*, const char*, unsigned);
@@ -103,7 +103,7 @@ struct Ref {
 
 static inline void* lookup(void* file, const char* name, const s32& chk) {
     void* o = fn_8005BF04(file, lbl_802336C4, name);
-    if (o != 0 && fn_8005A5AC(chk) != 0) return o;
+    if (o != 0 && fn_8005A5AC(o, chk) != 0) return o;
     return 0;
 }
 

@@ -23,7 +23,7 @@ typedef float f32;
 #define P(p, o) (*(void**)((u8*)(p) + (o)))
 #define B(p, o) (*(u8*)((u8*)(p) + (o)))
 #define HREF(o) (*(s32*)((u8*)(o) + 4))
-#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(); } } while (0)
+#define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
 
 typedef void (*VFn)(void*, void*);
 typedef void (*VFn3)(void*, void*, void*);
@@ -63,7 +63,7 @@ extern "C" void fn_1_EFC8C(void* a, s32 b);
 extern "C" void fn_1_EFDCC(void* a);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b);
-extern "C" void fn_800590E4(void);
+extern "C" void fn_800590E4(void*);
 extern "C" void fn_800AAE38(void* out, void* a, void** b, s32 c, f32 d, f32 e, f32 f);
 extern "C" void fn_80112E94(void* a, void* b);
 extern "C" void fn_8011318C(void* a, s32 b);
