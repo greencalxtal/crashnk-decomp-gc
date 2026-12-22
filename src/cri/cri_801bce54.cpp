@@ -182,18 +182,22 @@ extern "C" void fn_801BD614(void* self, void* unused1, void* unused2, void* unus
 extern "C" void fn_801BD498(void* srcIn, void* table, int unused) {
     (void)unused;
     short* src = (short*)srcIn;
-    int plane;
-    for (plane = 0; plane < 6; plane++) {
-        unsigned char* dst = *(unsigned char**)((char*)table + 4 + plane * 8);
-        int stride = wordAt(table, 4 + plane * 8 + 4);
+    char* entry = (char*)table + 4;
+    int plane = 6;
+    do {
+        unsigned char* dst = *(unsigned char**)entry;
+        int stride = wordAt(entry, 4);
         int row, k;
+        entry += 8;
         for (row = 0; row < 8; row++) {
             for (k = 0; k < 8; k++) {
-                dst[row * stride + k] = clampU8(src[row * 8 + k]);
+                dst[k] = clampU8(src[k]);
             }
+            dst += stride;
+            src += 8;
         }
-        src += 0x40;
-    }
+        plane--;
+    } while (plane > 0);
 }
 
 // Retail fn_801BD6D8: installs the paired-single quantizers the copy loops
