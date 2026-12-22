@@ -13,7 +13,8 @@
 //    call, so it is dead here too.
 //  - f1 <= 0.0f: fn_1_232BAC(world, start4, end4, 1, r5).
 //  - When the callee returns nonzero the world object's xyz at +0x30..+0x38
-//    is copied to out[0..2]. That result is returned (fn_1_1D5B8 tests it).
+//    is copied to out[0..2]. That result is returned (fn_1_16B5C and
+//    fn_1_1D5B8 test it).
 // Retail dead stores (0x20/0x24/0x28, 0x14/0x18/0x1C of the frame) are not
 // reproduced.
 //
