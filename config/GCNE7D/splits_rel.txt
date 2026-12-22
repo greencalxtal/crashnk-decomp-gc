@@ -836,20 +836,24 @@ rel/twins/t_016068.cpp:
 rel/twins/t_0160c4.cpp:
 	.text       start:0x000160C4 end:0x00016118
 
-auto/tu_016118.cpp:
+rel/rel_16118.cpp:
 	.text       start:0x00016118 end:0x000163A0
+	.data       start:0x00002418 end:0x00002488
 
 rel/twins/t_0163a0.cpp:
 	.text       start:0x000163A0 end:0x000163A4
 
-auto/tu_0163a4.cpp:
+rel/rel_163a4.cpp:
 	.text       start:0x000163A4 end:0x000164F8
 
 rel/twins/t_0164f8.cpp:
 	.text       start:0x000164F8 end:0x00016504
 
-auto/tu_016504.cpp:
-	.text       start:0x00016504 end:0x00017D24
+rel/rel_16504.cpp:
+	.text       start:0x00016504 end:0x00016FF0
+
+auto/tu_016ff0.cpp:
+	.text       start:0x00016FF0 end:0x00017D24
 
 rel/rel_17d24.cpp:
 	.text       start:0x00017D24 end:0x00017F40

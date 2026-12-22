@@ -42,7 +42,7 @@ struct Mgr {
 
 extern "C" {
 void* fn_1_151B4(void* mem, Pool* pool);
-void* fn_1_16118(void* mem, Pool* pool);
+void* __ct__13BigJumpCameraFPv(void* mem, Pool* pool);
 void* fn_1_1BD3C(void* mem, Pool* pool);
 void* fn_1_1C68C(void* mem, Pool* pool);
 void* fn_1_1CECC(void* mem, Pool* pool);
@@ -66,7 +66,7 @@ void fn_1_1C944(void* obj);
 
 extern "C" void fn_1_14298(Mgr* self) {
     MAKE(0, 0x14, fn_1_151B4)
-    MAKE(1, 0x2EC, fn_1_16118)
+    MAKE(1, 0x2EC, __ct__13BigJumpCameraFPv)
     MAKE(2, 0x44, fn_1_1BD3C)
     MAKE(3, 0x18, fn_1_1C68C)
     MAKE(4, 0x24, fn_1_1CECC)

@@ -10452,7 +10452,7 @@ fn_1_15590	cold	0	0	Camera
 fn_1_15594	cold	0	1	Camera
 fn_1_16068	cold	0	0	Camera
 fn_1_160C4	cold	0	0	Camera
-fn_1_16118	cold	0	0	Camera
+__ct__13BigJumpCameraFPv	cold	0	0	Camera
 fn_1_163A0	cold	0	0	Camera
 fn_1_163A4	cold	0	0	Camera
 fn_1_16460	cold	0	1	Camera
