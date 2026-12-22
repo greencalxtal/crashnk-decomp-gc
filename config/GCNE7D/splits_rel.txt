@@ -16320,7 +16320,7 @@ auto/tu_212dfc.cpp:
 rel/twins/t_212f50.cpp:
 	.text       start:0x00212F50 end:0x00212F60
 
-auto/tu_212f60.cpp:
+rel/rel_212f60.cpp:
 	.text       start:0x00212F60 end:0x002130A0
 
 rel/twins/t_2130a0.cpp:
