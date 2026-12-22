@@ -45,6 +45,10 @@
 // the decoded value. Fields are reached through char* arithmetic
 // because the struct layouts are not recovered.
 
+#ifdef __MWERKS__
+#pragma always_inline on  // retail expands the helpers in every case body
+#endif
+
 extern "C" {
 extern float lbl_801EBC40;
 }
@@ -62,10 +66,8 @@ static inline int halfAtByteOff(const void* table, int off) {
     return *(const short*)((const char*)table + off);
 }
 
-// PowerPC slw/srw take six bits of the shift amount; 32..63 give zero.
-static inline unsigned int slw32(unsigned int v, int n) {
-    return (n & 32) ? 0 : v << (n & 31);
-}
+// PowerPC srw takes six bits of the shift amount; 32..63 give zero. Only the
+// two table-driven amounts need it, every other shift here is below 32.
 static inline unsigned int srw32(unsigned int v, int n) {
     return (n & 32) ? 0 : v >> (n & 31);
 }
@@ -100,10 +102,10 @@ static inline void refillBits(BitReader* reader, int k) {
     reader->bits += k;
     if (reader->bits >= 32) {
         reader->bits -= 32;
-        reader->left = slw32(reader->next, reader->bits);
+        reader->left = reader->next << reader->bits;
         reader->next = *reader->ptr++;
     } else {
-        reader->left = slw32(reader->left, k);
+        reader->left = reader->left << k;
     }
 }
 
@@ -161,31 +163,32 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
         // added into the accumulator at ctx+0x28 and emitted as output[0].
         unsigned int peek16 = bits.left >> 16;
         unsigned char* nibbleTable;
-        int code;
-        int hi;
+        unsigned int code;
+        unsigned int hi;
         int lo;
         int delta;
         int* accumulator;
         int total;
 
         if (bits.bits > 16) {
-            peek16 |= srw32(bits.next, 48 - bits.bits);
+            peek16 |= bits.next >> (48 - bits.bits);
         }
         nibbleTable = (unsigned char*)ptrAt(ctx, 0x2C);
         code = nibbleTable[peek16 >> 9];
         hi = code >> 4;
-        lo = code & 15;
+        lo = (int)(code & 15);
         delta = 0;
         if (hi != 0) {
             int half = halfAtByteOff(ptrAt(bs, 0x30), lo * 2);
             int mask = 1 << (hi - 1);
-            total = (int)srw32(peek16 & (unsigned int)half, 16 - (lo + hi));
+            lo += (int)hi;
+            total = (int)srw32(peek16 & (unsigned int)half, 16 - lo);
             if ((total & mask) == 0) {
                 total += 1 - (mask << 1);
             }
             delta = total << 3;
         }
-        refillBits(&bits, hi != 0 ? lo + hi : lo);
+        refillBits(&bits, lo);
         accumulator = (int*)ptrAt(ctx, 0x28);
         total = *accumulator + delta;
         *accumulator = total;
@@ -203,7 +206,7 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
         if (bits.bits == 0) {
             peekWord = bits.left;
         } else {
-            peekWord = bits.left | (srw32(bits.next, 32 - bits.bits));
+            peekWord = bits.left | (bits.next >> (32 - bits.bits));
         }
         opcode = (int)(peekWord >> 24);
         if ((unsigned int)opcode > 255) {
