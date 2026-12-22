@@ -8,7 +8,7 @@ from pathlib import Path
 
 import card
 import usage
-from common import LOGS, MAIN_CHECKOUT, SLOTS_DIR, STATE, cfg, git, log, now, sh
+from common import LEGACY_SLOTS, LOGS, MAIN_CHECKOUT, SLOTS_DIR, STATE, cfg, git, log, now, sh
 
 CLAIM_ONLY = False   # set by `fac claim`: prepare the slot and the card, start no process
 LINKS = ["orig/GCNE7D/sys", "build/tools", "build/compilers"]
@@ -26,11 +26,18 @@ LIMIT_PATTERNS = [
 
 
 def slot_path(name):
-    return SLOTS_DIR / f"fac-{name}"
+    new = SLOTS_DIR / f"fac-{name}"
+    old = LEGACY_SLOTS / new.name if LEGACY_SLOTS else None
+    return old if old and old.exists() and not new.exists() else new
 
 
 def ensure_slot(name):
     path = slot_path(name)
+    # not "integrate": integrate.py has already fixed its path when it gets here
+    if name != "integrate" and path.parent == LEGACY_SLOTS:
+        SLOTS_DIR.mkdir(parents=True, exist_ok=True)
+        git(["worktree", "move", str(path), str(SLOTS_DIR / path.name)])
+        path = slot_path(name)
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         git(["worktree", "add", "--detach", str(path), "origin/main"])
