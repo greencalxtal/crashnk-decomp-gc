@@ -23,9 +23,8 @@
 // its final value; block+0x90 gets 0 and then fn_1_38D74) are not reproduced:
 // every final block word is.
 //
-// fn_1_38E74 passes only r3 to fn_1_6EE4 in retail; the other argument
-// registers it loads before the call are not read by the callee (rel_6ee4.cpp
-// reads r3 only), so they are not passed here.
+// fn_1_38E74 ignores its first parameter; fn_1_6EE4 hands its second argument
+// (the record name) on to fn_1_71AC.
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -75,12 +74,12 @@ void fn_1_9550(void* a, void* b);
 void fn_1_10476C(void* a);
 void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
 s32 fn_1_1031B8(void* mgr, char* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
-void fn_1_1F6E48(void* p);
+void fn_1_1F6E48(void* a, void* p);
 void fn_1_1F6EE4(void* a);
 void fn_1_26B3C(void* out, void* container, s32 mask, s32 kind);
 void fn_1_269A0(void* out, void* container);
 void fn_1_269AC(void* container, void* it);
-s32 fn_1_6EE4(void* self);
+s32 fn_1_6EE4(void* self, void* name);
 u32 fn_1_1796E8(void* r);
 u32 fn_1_179734(void* r);
 s32 fn_1_179780(void* r, s32 row, s32 col);
@@ -91,7 +90,7 @@ void* fn_8005A8B4(void* self);
 void fn_1_38DC4(void* self);
 void fn_1_38D74(f32* v);
 void fn_1_38B10(void* self);
-void fn_1_38E74(s32 arg1);
+void fn_1_38E74(void* self, s32 arg1);
 void fn_1_391D8(void* self, void* arg);
 }
 
@@ -216,7 +215,7 @@ extern "C" void fn_1_38DC4(void* self) {
 // fn_1_38E74 (0x38E74, 868 bytes). blk is the retail frame at r1+0x8, 0x94
 // bytes: fn_1_1F6E48 takes its address. Offsets below are block offsets
 // (retail stack offset - 8); each word holds the value retail leaves there.
-extern "C" void fn_1_38E74(s32 arg1) {
+extern "C" void fn_1_38E74(void* self, s32 arg1) {
     u8 blk[0x94];
     A<s32>(blk, 0x00) = arg1;
     A<u32>(blk, 0x04) = 0;
@@ -251,7 +250,7 @@ extern "C" void fn_1_38E74(s32 arg1) {
     A<f32>(blk, 0x8C) = lbl_1_rodata_142C0;
     A<void*>(blk, 0x90) = (void*)fn_1_38D74;
 
-    void*** reader = (void***)(u32)fn_1_6EE4(lbl_1_bss_E78);
+    void*** reader = (void***)(u32)fn_1_6EE4(lbl_1_bss_E78, lbl_1_data_3D20 + 0x128);
     if (reader != 0) {
         u32 kindA = fn_1_1796E8(reader);
         u32 kindB = fn_1_179734(reader);
@@ -283,8 +282,7 @@ extern "C" void fn_1_38E74(s32 arg1) {
         void** vt = (void**)obj[0];
         ((void (*)(void*, void*))vt[0x2C / 4])(obj, reader);
     }
-    fn_8005A8B4((void*)(u32)A<s32>(blk, 0x00));
-    fn_1_1F6E48(blk);
+    fn_1_1F6E48(fn_8005A8B4((void*)(u32)A<s32>(blk, 0x00)), blk);
 }
 
 // fn_1_391D8 (0x391D8, 64 bytes): arm the flag byte at self+0x160.

@@ -52,12 +52,19 @@ extern "C" s32 sprintf(char*, const char*, ...);
         else                                                                   \
             fn_1_4B730((msg), A + 0x9CC);                                       \
     }
-#define FLAG3(field)                                                           \
-    (fn_1_7FF2C(MENU, (field), 3) | fn_1_7FF2C(MENU, (field), 4) |              \
-     fn_1_7FF2C(MENU, (field), 5))
-#define FLAG4(field)                                                           \
-    (fn_1_7FF2C(MENU, (field), 8) | fn_1_7FF2C(MENU, (field), 6) |              \
-     fn_1_7FF2C(MENU, (field), 7) | fn_1_7FF2C(MENU, (field), 9))
+static inline u8 FLAG3(s32 field) {
+    u8 f = fn_1_7FF2C(MENU, field, 3);
+    f |= fn_1_7FF2C(MENU, field, 4);
+    f |= fn_1_7FF2C(MENU, field, 5);
+    return f;
+}
+static inline u8 FLAG4(s32 field) {
+    u8 f = fn_1_7FF2C(MENU, field, 8);
+    f |= fn_1_7FF2C(MENU, field, 6);
+    f |= fn_1_7FF2C(MENU, field, 7);
+    f |= fn_1_7FF2C(MENU, field, 9);
+    return f;
+}
 // One entry's three flag-driven messages: the +4 field selects the value at
 // +8/+0xC/+0x10 of the same entry.
 #define ENTRY_MSGS(base)                                                       \
