@@ -7837,7 +7837,10 @@ rel/rel_f7710.cpp:
 	.text       start:0x000F7710 end:0x000F7748
 
 auto/tu_0f7748.cpp:
-	.text       start:0x000F7748 end:0x000F8700
+	.text       start:0x000F7748 end:0x000F8650
+
+rel/rel_f8650.cpp:
+	.text       start:0x000F8650 end:0x000F8700
 
 rel/twins/t_0f8700.cpp:
 	.text       start:0x000F8700 end:0x000F8754
@@ -7847,8 +7850,12 @@ rel/twins/t_0f8754.cpp:
 	.ctors      start:0x000004DC end:0x000004E0
 	.bss        start:0x0003E668 end:0x0003E684
 
-auto/tu_0f8784.cpp:
-	.text       start:0x000F8784 end:0x000FB1B4
+rel/rel_f8784.cpp:
+	.text       start:0x000F8784 end:0x000F92E0
+	.rodata     start:0x00015BE8 end:0x00015C74
+
+auto/tu_0f92e0.cpp:
+	.text       start:0x000F92E0 end:0x000FB1B4
 
 rel/twins/t_0fb1b4.cpp:
 	.text       start:0x000FB1B4 end:0x000FB1E4
