@@ -10326,15 +10326,16 @@ rel/twins/t_16e15c.cpp:
 	.ctors      start:0x00000578 end:0x0000057C
 	.bss        start:0x00048FB8 end:0x00048FD0
 
-auto/tu_16e18c.cpp:
+rel/rel_16e18c.cpp:
 	.text       start:0x0016E18C end:0x0016ED68
+	.rodata     start:0x000169E8 end:0x000169F8
 
 rel/twins/t_16ed68.cpp:
 	.text       start:0x0016ED68 end:0x0016ED98
 	.ctors      start:0x0000057C end:0x00000580
 	.bss        start:0x00048FD0 end:0x00048FE8
 
-auto/tu_16ed98.cpp:
+rel/rel_16ed98.cpp:
 	.text       start:0x0016ED98 end:0x0016F0E0
 
 rel/rel_16f0e0.cpp:

@@ -2857,3 +2857,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_fcc48.cpp` | `fn_1_FCC48` | 692 | 87.0 | icon column constructor: same calls, vtable slots, stores and loop counts; retail recomputes the widget array address at every use and walks the two 8-entry arrays by byte offset (one saved register less, 16 bytes smaller frame) |
 | `ig/igA_800E8840.cpp` | `fn_800E8A64` | 764 | 99.8 | image upload of a texture entry; same instructions and calls, only the callee-saved registers of `self`/pool and the image format are swapped (r28/r27) |
 | `ig/igA_800E916C.cpp` | `fn_800E916C` | 28 | 95.4 | texcoord-gen getter; same two loads and two stores, the loads are swapped and the base register differs |
+| `rel/rel_16e18c.cpp` | `fn_1_16E18C` | 604 | 99.7 | simulated-link receive: same code; two scratch registers swapped in the inlined ring-buffer peek |
+| `rel/rel_16e18c.cpp` | `fn_1_16E3E8` | 616 | 99.5 | simulated-link send: same code; scratch registers in the peek and the r28/r29 pair (now, packet address) swapped |
+| `rel/rel_16e18c.cpp` | `fn_1_16E650` | 528 | 99.5 | flush of due packets: same code; same register swaps as fn_1_16E3E8 |
+| `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
+| `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
+| `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |
