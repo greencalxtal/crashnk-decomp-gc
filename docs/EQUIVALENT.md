@@ -2780,3 +2780,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `rel/rel_16504.cpp` | `fn_1_16504` | 140 | 87.7 | chase camera reset; same loads and stores; order of the offset y/z copies against the 0.0f load differs |
+| `rel/rel_16504.cpp` | `fn_1_16590` | 1484 | 91.7 | chase camera offset update; same arithmetic, branches and calls; scheduling, stack slots of vector temporaries and register assignment differ; blend factor uninitialised for a state above 3, as in retail |
+| `rel/rel_16504.cpp` | `fn_1_16B5C` | 1172 | 71.2 | chase camera wall pull-in; same arithmetic and calls; larger frame, two more saved FPRs, vector load/store order differs |

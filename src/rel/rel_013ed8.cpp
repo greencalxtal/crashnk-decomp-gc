@@ -14,6 +14,7 @@
 //  - f1 <= 0.0f: fn_1_232BAC(world, start4, end4, 1, r5).
 //  - When the callee returns nonzero the world object's xyz at +0x30..+0x38
 //    is copied to out[0..2].
+//  - The callee's u8 result is still in r3 on return and fn_1_16B5C tests it.
 // Retail dead stores (0x20/0x24/0x28, 0x14/0x18/0x1C of the frame) are not
 // reproduced.
 //
@@ -28,7 +29,7 @@ extern "C" void* lbl_1_bss_60E68;
 extern "C" u8 fn_1_232BAC(void* world, f32* start, f32* end, int a, void* b);
 extern "C" u8 fn_1_233D10(void* world, f32* start, f32* end, int a, void* b);
 
-extern "C" void fn_1_13ED8(f32* start, f32* end, f32 mode, void* arg, f32* out) {
+extern "C" u8 fn_1_13ED8(f32* start, f32* end, f32 mode, void* arg, f32* out) {
     f32 s4[4];
     f32 e4[4];
     f32 dir[4];
@@ -64,4 +65,5 @@ extern "C" void fn_1_13ED8(f32* start, f32* end, f32 mode, void* arg, f32* out) 
         out[1] = p[0x34 / 4];
         out[2] = p[0x38 / 4];
     }
+    return hit;
 }
