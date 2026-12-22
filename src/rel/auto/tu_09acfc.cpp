@@ -1,7 +1,7 @@
 // REL unit .text 0x9ACFC..0x9ADEC (Kart physics): event handler. For event
 // type 0x1B it skips the forward when the event position, relative to the
 // kart position, projects below -limit on the kart's axis (+0x20..0x28);
-// otherwise forwards (ev+0x10, ev+0x20) to vtable slot 0x40 of self+0x38.
+// otherwise forwards (type, ev+0x10, ev+0x20) to vtable slot 0x40 of self+0x38.
 // The local copies at sp+0x10/0x20 are dead in retail but kept (stores).
 
 typedef signed int s32;
@@ -23,7 +23,7 @@ struct Target {
     virtual void v30();
     virtual void v34();
     virtual void v38();
-    virtual void fwd(void*, void*);
+    virtual void fwd(s32, void*, void*);
 };
 
 struct V4 {
@@ -50,5 +50,5 @@ extern "C" void fn_1_9ACFC(void* self, void* ev) {
         f32 lim = F32(*(void**)PTR(PTR(k, 0x94), 0x290), 0x1E0);
         if (d < -lim) return;
     }
-    ((Target*)PTR(self, 0x38))->fwd((char*)ev + 0x10, (char*)ev + 0x20);
+    ((Target*)PTR(self, 0x38))->fwd(*(s32*)ev, (char*)ev + 0x10, (char*)ev + 0x20);
 }
