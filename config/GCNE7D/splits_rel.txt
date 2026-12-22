@@ -16377,7 +16377,7 @@ rel/rel_213e08.cpp:
 rel/rel_213e58.cpp:
 	.text       start:0x00213E58 end:0x00213E90
 
-auto/tu_213e90.cpp:
+rel/rel_213e90.cpp:
 	.text       start:0x00213E90 end:0x00213FE0
 
 rel/rel_213fe0.cpp:
