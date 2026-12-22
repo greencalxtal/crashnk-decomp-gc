@@ -2850,3 +2850,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_10096c.cpp` | `fn_1_10096C` | 464 | 98.2 | kart-marker property setter; retail addresses the unit string pool through a saved base register |
 | `rel/rel_10096c.cpp` | `fn_1_100B70` | 1224 | 77.7 | kart-marker update; same calls, offsets and virtual slots; register assignment, stack layout and scheduling differ |
 | `rel/rel_10096c.cpp` | `fn_1_101038` | 352 | 68.5 | seven-icon element constructor; same stores and calls; float literals instead of the named constants, different schedule |
+| `rel/rel_0ee418.cpp` | `fn_1_EE418` | 464 | 96.6 | HudImage constructor: same calls, stores and refcount protocol; retail loads the image pointer for the second cast before storing the two uv vectors (scheduling) |
+| `rel/rel_0ee418.cpp` | `fn_1_EE5E8` | 812 | 97.1 | HudTrack constructor (HudImage constructor inlined, then four refcounted members): same calls and stores; one saved-register copy of `this` and the placement of one load differ |
+| `rel/rel_0ee418.cpp` | `fn_1_EED88` | 1612 | 99.5 | message handler (texture, size, flip): same calls, strings and uv orderings; the string pool base is materialised one instruction differently for the first strcmp |

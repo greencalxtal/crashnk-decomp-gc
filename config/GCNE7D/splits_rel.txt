@@ -7610,8 +7610,11 @@ rel/twins/t_0ee3e8.cpp:
 	.ctors      start:0x000004C4 end:0x000004C8
 	.bss        start:0x0003C4D8 end:0x0003C73C
 
-auto/tu_0ee418.cpp:
-	.text       start:0x000EE418 end:0x000EFAEC
+rel/rel_0ee418.cpp:
+	.text       start:0x000EE418 end:0x000EF3D4
+
+auto/tu_0ef3d4.cpp:
+	.text       start:0x000EF3D4 end:0x000EFAEC
 
 rel/twins/t_0efaec.cpp:
 	.text       start:0x000EFAEC end:0x000EFB94
