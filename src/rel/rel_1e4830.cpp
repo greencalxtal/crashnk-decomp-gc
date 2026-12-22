@@ -7,8 +7,7 @@
 // character by character and every code point is looked up in the char-metrics
 // table found at self + metrics->0x8. Each accepted glyph writes a 6-vertex
 // quad (two triangles) into each stream. A '\n' re-aligns the pen x from the
-// next line's width (state 0 left, 1 centred without the half scale, 2/3
-// centred) and advances the pen y by self+0x24 * self+0x0C; the three streams
+// next line's width (state 0 and the unknown ones left, 1 right, 2 centred) and advances the pen y by self+0x24 * self+0x0C; the three streams
 // are closed through vtable +0x64 at the end. The two packed colours are
 // byte-swapped.
 // Names are local placeholders: only offsets, slots and call targets are
@@ -52,6 +51,17 @@ struct RenderStream {
     int limit;    // +0x0C (font +0x0C, the maximum vertex count)
     u8* out;      // +0x10
     int stride;   // +0x14
+    int unk18;    // +0x18
+
+    RenderStream(int mode_, int limit_) {
+        fn_800D84A4(this);
+        mode = mode_;
+        unk00 = 0;
+        unk08 = 0;
+        limit = limit_;
+    }
+
+    float* at(int index) { return (float*)(out + stride * index); }
 };
 
 // One entry of the char-metrics table, 0x28 bytes.
@@ -96,25 +106,106 @@ struct Self {
     float alignWidth;  // +0x30
 };
 
-struct FontVt {
-    u8 pad00[0x60];
-    void (*begin)(void* self, RenderStream* stream, int mode);  // +0x60
-    void (*end)(void* self, RenderStream* stream, int mode);    // +0x64
-};
+class Font {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C();
+    virtual void v30();
+    virtual void v34();
+    virtual void v38();
+    virtual void v3C();
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void begin(RenderStream* stream, int mode);  // +0x60
+    virtual void end(RenderStream* stream, int mode);    // +0x64
 
-struct Font {
-    FontVt* vt;        // +0x00
     u8 pad04[8];
-    int maxVertices;   // +0x0C
+    int maxVertices;  // +0x0C
 };
 
-// The string object returned by fn_1_136A10, through its vtable.
-struct StrVt {
-    u8 pad00[0x1C];
-    char* (*alloc)(void* self, int size);  // +0x1C
-    u8 pad20[0xC];
-    void (*set)(void* self, const char* text);  // +0x2C
+// The memory pool returned by fn_1_136A10.
+class Pool {
+public:
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual char* alloc(int size);  // +0x1C
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void release(char* p);  // +0x2C
 };
+
+static __inline Pool* tempPool() {
+    return (Pool*)fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 2);
+}
+
+// Negated width of the text up to its first line break.
+static __inline float lineWidth(Self* self, const char* text) {
+    Pool* pool = tempPool();
+    char* dup = pool->alloc(strlen(text) + 1);
+    strcpy(dup, text);
+    char* nl = strchr(dup, '\n');
+    if (nl != 0) {
+        *nl = 0;
+    }
+    float w = self->alignWidth;
+    w = -fn_80147CD8(self, dup) * w;
+    tempPool()->release(dup);
+    return w;
+}
+
+// First pen x of a line.
+static __inline float lineStart(Self* self, const char* text) {
+    if (*text == 0) {
+        return lbl_1_rodata_17368;
+    }
+    switch (self->alignState) {
+    case 0:
+        return lbl_1_rodata_17368;
+    case 2:
+        return lbl_1_rodata_1736C * lineWidth(self, text);
+    case 1:
+        return lineWidth(self, text);
+    }
+    return lbl_1_rodata_17368;
+}
+
+static __inline void* castTo(void* object, void* meta) {
+    return object != 0 && fn_8005A5AC(object, meta) != 0 ? object : 0;
+}
+
+static __inline void putPos(RenderStream& s, int index, float x, float y, int noColor, int mode) {
+    float* v = s.at(index);
+    v[0] = x;
+    v[1] = y;
+    v[2] = lbl_1_rodata_17368;
+    if ((u8)noColor) {
+        fn_800A8D9C(mode, v, v, 1);
+    }
+}
+
+static __inline void putUv(RenderStream& s, int index, float u, float v) {
+    float* p = s.at(index);
+    p[0] = u;
+    p[1] = v;
+}
 
 // Byte swap without the low byte: retail leaves it in r5 for drawRun.
 static u32 colorMid(u32 x) {
@@ -129,6 +220,7 @@ extern "C" void fn_1_1E4830(void* self_, void* font_, const char* text, u32 colo
     Self* self = (Self*)self_;
     Font* font = (Font*)font_;
     const char* p = text;
+    int maxVertices = font->maxVertices;
     int index = 0;
     u8 first = fn_800A69EC(mode, &lbl_802399F0);
     int noColor = (first == 0);
@@ -137,172 +229,61 @@ extern "C" void fn_1_1E4830(void* self_, void* font_, const char* text, u32 colo
     u32 midA = colorMid(colorA);
     self->vt->drawRun(self, first, midA, colorA << 24, __cntlzw(first));
 
-    void* metrics = fn_80056688(lbl_1_data_29BA0);
-    if (metrics != 0 && fn_8005A5AC(metrics, lbl_80233850) != 0) {
-    } else {
-        metrics = 0;
-    }
-    void* glyphTable = *(void**)((char*)self + ((Metrics*)metrics)->glyphTableOffset);
-    if (glyphTable != 0 && fn_8005A5AC(glyphTable, lbl_802425E0) != 0) {
-    } else {
-        glyphTable = 0;
-    }
+    void* metrics = castTo(fn_80056688(lbl_1_data_29BA0), lbl_80233850);
+    void* glyphTable =
+        castTo(*(void**)((char*)self + ((Metrics*)metrics)->glyphTableOffset), lbl_802425E0);
 
-    RenderStream pos;
-    RenderStream uv;
-    RenderStream col;
-    fn_800D84A4(&pos);
-    pos.unk00 = 0;
-    pos.mode = 0;
-    pos.unk08 = 0;
-    pos.limit = font->maxVertices;
-    fn_800D84A4(&uv);
-    uv.unk00 = 0;
-    uv.mode = 3;
-    uv.unk08 = 0;
-    uv.limit = font->maxVertices;
-    fn_800D84A4(&col);
-    col.unk00 = 0;
-    col.mode = 2;
-    col.unk08 = 0;
-    col.limit = font->maxVertices;
-    font->vt->begin(font, &pos, 1);
-    font->vt->begin(font, &uv, 1);
-    font->vt->begin(font, &col, 1);
+    RenderStream pos(0, maxVertices);
+    RenderStream uv(3, maxVertices);
+    RenderStream col(2, maxVertices);
+    font->begin(&pos, 1);
+    font->begin(&uv, 1);
+    font->begin(&col, 1);
 
     float penY = self->originY;
-    float penX;
-    if (*p != 0) {
-        switch (self->alignState) {
-        case 0:
-            penX = lbl_1_rodata_17368;
-            break;
-        case 1: {
-            void* strObj = fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 2);
-            StrVt* svt = *(StrVt**)strObj;
-            char* dup = svt->alloc(strObj, strlen(p) + 1);
-            strcpy(dup, p);
-            char* nl = strchr(dup, '\n');
-            if (nl != 0) {
-                *nl = 0;
-            }
-            penX = -fn_80147CD8(self, dup) * self->alignWidth;
-            svt->set(strObj, dup);
-            break;
-        }
-        case 2:
-        case 3: {
-            void* strObj = fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 2);
-            StrVt* svt = *(StrVt**)strObj;
-            char* dup = svt->alloc(strObj, strlen(p) + 1);
-            strcpy(dup, p);
-            char* nl = strchr(dup, '\n');
-            if (nl != 0) {
-                *nl = 0;
-            }
-            penX = (lbl_1_rodata_1736C * -fn_80147CD8(self, dup)) * self->alignWidth;
-            svt->set(strObj, dup);
-            break;
-        }
-        default:
-            penX = lbl_1_rodata_17368;
-            break;
-        }
-    } else {
-        penX = lbl_1_rodata_17368;
-    }
+    float penX = lineStart(self, p);
 
-    while (*p != 0) {
+    for (; *p != 0; p++) {
         if (*p == '\n') {
-            if (p[1] == 0) {
-                penX = lbl_1_rodata_17368;
-            } else {
-                switch (self->alignState) {
-                case 0:
-                    penX = lbl_1_rodata_17368;
-                    break;
-                case 1: {
-                    void* strObj = fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 2);
-                    StrVt* svt = *(StrVt**)strObj;
-                    char* dup = svt->alloc(strObj, strlen(p + 1) + 1);
-                    strcpy(dup, p + 1);
-                    char* nl = strchr(dup, '\n');
-                    if (nl != 0) {
-                        *nl = 0;
-                    }
-                    penX = -fn_80147CD8(self, dup) * self->alignWidth;
-                    svt->set(strObj, dup);
-                    break;
-                }
-                case 2:
-                case 3: {
-                    void* strObj = fn_1_136A10(*(void**)((char*)lbl_1_bss_730 + 0x54), 2);
-                    StrVt* svt = *(StrVt**)strObj;
-                    char* dup = svt->alloc(strObj, strlen(p + 1) + 1);
-                    strcpy(dup, p + 1);
-                    char* nl = strchr(dup, '\n');
-                    if (nl != 0) {
-                        *nl = 0;
-                    }
-                    penX = (lbl_1_rodata_1736C * -fn_80147CD8(self, dup)) * self->alignWidth;
-                    svt->set(strObj, dup);
-                    break;
-                }
-                default:
-                    penX = lbl_1_rodata_17368;
-                    break;
-                }
-            }
+            penX = lineStart(self, p + 1);
             penY += self->lineStep * self->lineHeight;
         } else {
             u16 key = (u8)*p;
             int found = fn_80028528(glyphTable, &key, (void*)fn_1_1E4820, 0x28);
             if (found >= 0) {
-                if (index + 6 > font->maxVertices) {
+                if (index + 6 > maxVertices) {
                     break;
                 }
-                Glyph* g = ((GlyphTable*)glyphTable)->glyphs + found;
+                Glyph* g = &((GlyphTable*)glyphTable)->glyphs[found];
                 float x0 = penX + g->x;
                 float y0 = penY + g->y;
                 float x1 = x0 + g->width;
                 float y1 = y0 + g->height;
-
-                float vx[6] = {x0, x1, x1, x0, x0, x1};
-                float vy[6] = {y0, y1, y0, y0, y1, y1};
-                u8* out = pos.out + pos.stride * index;
-                for (int k = 0; k < 6; k++) {
-                    ((float*)out)[0] = vx[k];
-                    ((float*)out)[1] = vy[k];
-                    ((float*)out)[2] = lbl_1_rodata_17368;
-                    if (noColor) {
-                        fn_800A8D9C(mode, out, out, 1);
-                    }
-                    out += pos.stride;
-                }
-
-                float uu[6] = {g->u0, g->u1, g->u1, g->u0, g->u0, g->u1};
-                float vv[6] = {g->v0, g->v1, g->v0, g->v0, g->v1, g->v1};
-                u8* out2 = uv.out + uv.stride * index;
-                for (int k = 0; k < 6; k++) {
-                    ((float*)out2)[0] = uu[k];
-                    ((float*)out2)[1] = vv[k];
-                    out2 += uv.stride;
-                }
-
-                u8* out3 = col.out + col.stride * index;
-                for (int k = 0; k < 6; k++) {
-                    *(u32*)out3 = (k == 1 || k >= 4) ? colA : colB;  // bottom : top
-                    out3 += col.stride;
-                }
-
+                putPos(pos, index + 0, x0, y0, noColor, mode);
+                putPos(pos, index + 1, x1, y1, noColor, mode);
+                putPos(pos, index + 2, x1, y0, noColor, mode);
+                putPos(pos, index + 3, x0, y0, noColor, mode);
+                putPos(pos, index + 4, x0, y1, noColor, mode);
+                putPos(pos, index + 5, x1, y1, noColor, mode);
+                putUv(uv, index + 0, g->u0, g->v0);
+                putUv(uv, index + 1, g->u1, g->v1);
+                putUv(uv, index + 2, g->u1, g->v0);
+                putUv(uv, index + 3, g->u0, g->v0);
+                putUv(uv, index + 4, g->u0, g->v1);
+                putUv(uv, index + 5, g->u1, g->v1);
+                *(u32*)col.at(index + 0) = colB;  // top
+                *(u32*)col.at(index + 1) = colA;  // bottom
+                *(u32*)col.at(index + 2) = colB;
+                *(u32*)col.at(index + 3) = colB;
+                *(u32*)col.at(index + 4) = colA;
+                *(u32*)col.at(index + 5) = colA;
                 penX += g->advance;
                 index += 6;
             }
         }
-        p++;
     }
 
-    font->vt->end(font, &col, 2);
-    font->vt->end(font, &uv, 2);
-    font->vt->end(font, &pos, 2);
+    font->end(&col, 2);
+    font->end(&uv, 2);
+    font->end(&pos, 2);
 }
