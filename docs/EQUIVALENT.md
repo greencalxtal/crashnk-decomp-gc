@@ -2837,3 +2837,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | reports every contact to the listener; same loads, stores and call, the two argument moves are scheduled before the pair loads |
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
 | `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
+| `cri/cri_801a5d0c.cpp` | `fn_801A5D0C` | 192 | 71.3 | DVD file system setup; same calls and arguments; retail keeps the data base address in a register, ours reloads it |
+| `cri/cri_801a60c0.cpp` | `fn_801A60C0` | 100 | 83.0 | mono/downmix decoder dispatch; same arguments on stack and registers; only the global load is scheduled differently |
+| `cri/cri_801a60c0.cpp` | `fn_801A6124` | 608 | 78.9 | scrambled ADX stereo decoder; same arithmetic, clamps, key update and history; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6384` | 752 | 76.0 | scrambled ADX stereo decoder with (L+R)*7/10 downmix; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6674` | 340 | 74.4 | scrambled ADX mono decoder; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6864` | 172 | 95.3 | ADXF init; same stores and memsets; one load is scheduled earlier |
+| `cri/cri_801a6930.cpp` | `fn_801A6970` | 400 | 99.0 | ADXF server; same logic and calls; the handle pointer is set up through a different register |
+| `cri/cri_801a6930.cpp` | `fn_801A6B3C` | 708 | 82.5 | ADXF read request with command history; same checks, stores and calls (including the double lock/unlock); register assignment and scheduling differ |
