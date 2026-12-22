@@ -18,8 +18,7 @@
 // event widgets.
 //
 // Retail leaves several argument registers holding values from earlier code
-// when it calls fn_1_1031B8 (r4 = "event", and f1 in the one call after a
-// release), fn_1_68E30 (r6) and fn_1_6C33C (only two arguments are real).
+// when it calls fn_1_1031B8 (f1 in the one call after a release), fn_1_68E30 (r6) and fn_1_6C33C (only two arguments are real).
 // Those are documented at each site and written here as defined values
 // (NULL / the last constant retail had in the register); the callees must not
 // depend on them.
@@ -52,7 +51,7 @@ struct Scene {
 
 struct Mode {
     u8 pad0[0x24C];
-    u32 mode;  // 0x24C
+    s32 mode;  // 0x24C
 };
 
 struct StreamObj {
@@ -106,6 +105,7 @@ struct Entry {
     s32 h1C;           // 0x1C
     s32 h20;           // 0x20
     s32 idx24;         // 0x24
+    u8 pad28[4];
     u8 active2C;       // 0x2C
     u8 changed2D;      // 0x2D
 };
@@ -127,6 +127,7 @@ struct Self {
     u8 pad18[8];
     Handle* f20;      // 0x20
     Handle* f24;      // 0x24
+    u8 pad28[4];
     void* slots2C[5]; // 0x2C..0x3C
     u8 list40[0x3C];  // 0x40..0x7C
     u32 f7C;          // 0x7C
@@ -166,7 +167,7 @@ void fn_1_61130(void* kart, void* handle, s32 a);
 s32 fn_1_1031B8(void* mgr, void* event, f32* pos, s32 a, s32 b, f32 c,
                f32 d);
 void fn_1_1032D0(void* mgr, s32 id, f32* pos, s32 a, f32 c, f32 d);
-void fn_1_103308(void* scene);
+void fn_1_103308(void* scene, s32 id);
 void fn_1_104958(void* scene);
 void fn_1_104A24(void* scene);
 void fn_1_106EC(void* mgr, s32 id, f32 vol);
@@ -192,11 +193,11 @@ static void releaseEntry(Self* self, Entry* entry) {
         entry->h8 = 0;
     }
     if (entry->h1C != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene);
+        fn_1_103308(scene, entry->h1C);
         entry->h1C = -1;
     }
     if (entry->h20 != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene);
+        fn_1_103308(scene, entry->h20);
         entry->h20 = -1;
     }
     if ((obj->flags & 8) && self->kart->f8B0 != -1 && self->b10) {
@@ -215,10 +216,9 @@ static void releaseEntry(Self* self, Entry* entry) {
     entry->active2C = 0;
 }
 
-// Register an event widget at the kart position. Retail passes a leftover
-// pointer in r4 (the "event" argument); written as NULL.
-static s32 makeEvent(f32* kartPos, s32 a, s32 b) {
-    return fn_1_1031B8(lbl_1_bss_43CDC, 0, kartPos, a, b, lbl_1_rodata_152F4,
+// Register the named event widget at the kart position.
+static s32 makeEvent(void* name, f32* kartPos, s32 a, s32 b) {
+    return fn_1_1031B8(lbl_1_bss_43CDC, name, kartPos, a, b, lbl_1_rodata_152F4,
                        lbl_1_rodata_152F0);
 }
 
@@ -263,18 +263,19 @@ extern "C" void* fn_1_BEEA4(Self* self, s16 flag) {
         Entry* entries = (Entry*)self->f8C;
         for (u32 i = 0; i < self->f90; i++) {
             Entry* e = &entries[i];
-            if (e->h8) {
-                fn_1_69010(lbl_1_bss_16CB0, e->h8);
-                e->h8 = 0;
+            if (!e->h8) {
+                continue;
             }
+            fn_1_69010(lbl_1_bss_16CB0, e->h8);
+            e->h8 = 0;
             if (e->h1C != -1 && lbl_1_bss_43CDC->sub &&
                 (lbl_1_bss_43CDC->sub->flags8 & 2)) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, e->h1C);
                 e->h1C = -1;
             }
             if (e->h20 != -1 && lbl_1_bss_43CDC->sub &&
                 (lbl_1_bss_43CDC->sub->flags8 & 2)) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, e->h20);
                 e->h20 = -1;
             }
         }
@@ -303,7 +304,7 @@ extern "C" void* fn_1_BEEA4(Self* self, s16 flag) {
         if (self->b88) {
             fn_1_106EC(lbl_1_bss_4604, self->fA0, lbl_1_rodata_152F0);
             if (self->f94 != -1) {
-                fn_1_103308(lbl_1_bss_43CDC);
+                fn_1_103308(lbl_1_bss_43CDC, self->f94);
                 self->f94 = -1;
             }
         }
@@ -323,7 +324,7 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
         return;
     }
 
-    int raceMode = ((((Mode*)lbl_1_bss_28B0)->mode & 6) == 6);
+    int raceMode = ((Mode*)lbl_1_bss_28B0)->mode >= 6;
     int use = 0;
     int idx = 0;
     f32* kartPos = &self->kart->x58;
@@ -369,7 +370,7 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
                 }
             }
             if (*(s8*)*(void**)((u8*)obj + idx * 4)) {
-                makeEvent(kartPos, 0, 0);
+                makeEvent(*(void**)((u8*)obj + idx * 4), kartPos, 0, 0);
             }
             u32 bits = self->f8->flags;
             int create = 1;
@@ -379,13 +380,13 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             if (create) {
                 if (*(s8*)*(void**)(slot + 0xC)) {
                     if (obj->flags & 0x10) {
-                        entry->h1C = makeEvent(kartPos, 0, 1);
+                        entry->h1C = makeEvent(*(void**)(slot + 0xC), kartPos, 0, 1);
                     } else {
-                        entry->h1C = makeEvent(kartPos, 0, 0);
+                        entry->h1C = makeEvent(*(void**)(slot + 0xC), kartPos, 0, 0);
                     }
                 }
                 if (*(s8*)*(void**)(slot + 0x18)) {
-                    entry->h20 = makeEvent(kartPos, 0, 0);
+                    entry->h20 = makeEvent(*(void**)(slot + 0x18), kartPos, 0, 0);
                 }
                 if ((obj->flags & 8) && self->kart->f8B0 != -1 &&
                     !self->b10) {
@@ -418,10 +419,9 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             }
             releaseEntry(self, entry);
             if (*(s8*)*(void**)((u8*)obj + idx * 4 + 0x24)) {
-                // Retail leaves f1 (the c argument) at 1.0 from the release
-                // block above; written as 1.0f.
-                fn_1_1031B8(lbl_1_bss_43CDC, 0,
-                            (f32*)((char*)self->kart + 0x58), 0, 0, 1.0f,
+                fn_1_1031B8(lbl_1_bss_43CDC,
+                            *(void**)((u8*)obj + idx * 4 + 0x24),
+                            (f32*)((char*)self->kart + 0x58), 0, 0, lbl_1_rodata_152F4,
                             lbl_1_rodata_152F0);
             }
         } else {
