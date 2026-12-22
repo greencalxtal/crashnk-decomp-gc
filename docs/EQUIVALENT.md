@@ -2780,3 +2780,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `rel/rel_1ff38.cpp` | `fn_1_1FF38` | 108 | 84.4 | constructor: same stores and two identity calls; retail keeps a dead copy of `this` in r6 (one extra `mr`), which moves the base vtable address to r5 and shifts the schedule; no inline-constructor, base-class or member shape reproduces it |
