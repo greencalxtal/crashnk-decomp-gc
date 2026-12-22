@@ -2794,3 +2794,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_01c944.cpp` | `fn_1_1C944` | 200 | 90.6 | rail path binding; register assignment differs |
 | `auto/tu_01c944.cpp` | `fn_1_1CA0C` | 488 | 73.5 | first path point in range; retail keeps extra vector copies on the stack |
 | `auto/tu_01c944.cpp` | `fn_1_1CBF4` | 408 | 68.5 | current path point in range; retail keeps extra vector copies on the stack |
+| `rel/rel_2145d0.cpp` | `fn_1_2145D0` | 292 | 98.6 | split path into directory index and pooled file name; same logic; retail subtracts 8 for the string header, mwcc folds it into the load/store offsets |
