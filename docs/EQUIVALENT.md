@@ -2837,3 +2837,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | reports every contact to the listener; same loads, stores and call, the two argument moves are scheduled before the pair loads |
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
 | `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
+| `rel/rel_f92e0.cpp` | `fn_1_F92E0` | 7892 | 99.4 | HUD tuning table loader; same calls, offsets, rows and constants, 1973 of 1973 instructions; saved registers differ and `add` / `mr r3` are swapped in the vertex and face loops |
