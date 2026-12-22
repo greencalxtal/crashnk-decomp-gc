@@ -14,7 +14,7 @@ extern char lbl_1_data_BB0[];
 extern char lbl_1_data_BE0[];
 extern char lbl_1_data_C10[];
 void* fn_1_14496C(void);
-void fn_1_FE58(int);
+void fn_1_FE58(char*, int);
 void fn_1_432C(void*);
 void fn_1_138BA0(void*, int);
 void fn_1_138AF0(void*, int);
@@ -40,7 +40,7 @@ extern "C" char* fn_1_5E8(char* self, short mode) {
         (*(void (**)(char*))(*(char**)iface + 8))(iface);
         if (lbl_1_bss_4604 != 0) {
             char* obj = *(char**)lbl_1_bss_4604;
-            fn_1_FE58(-1);
+            fn_1_FE58(obj, -1);
             (*(void (**)(char*, void*))(*(char**)obj + 0x2C))(obj, lbl_1_bss_4604);
             lbl_1_bss_4604 = 0;
         }

@@ -56,7 +56,7 @@ extern void* lbl_1_bss_18758;
 extern void* lbl_1_bss_17FF8;
 extern void* lbl_1_bss_18B08;
 
-void fn_80007024(void* self, void* a, void* b);
+void fn_80007024(void* self, void* a, void* b, int size, int count);
 void fn_80006FAC(void* self, void* dtor, int size, int count);
 void fn_80006E00(void* self);
 void fn_1_69124(void* self);
@@ -117,7 +117,7 @@ extern "C" {
 void* fn_1_680CC(Manager* self, Obj* alloc) {
     self->field0 = alloc;
     self->field1F8C = 0;
-    fn_80007024(self->container, (void*)fn_1_6BCA4, (void*)fn_1_6BD00);
+    fn_80007024(self->container, (void*)fn_1_6BCA4, (void*)fn_1_6BD00, 0x48, 0x100);
     self->field4 = alloc;
     self->field8 = 0;
     for (unsigned i = 0; i < 0x1F80; i++) self->pad0C[i] = 0;

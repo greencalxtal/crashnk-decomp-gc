@@ -41,7 +41,7 @@ struct VOwner {
 
 extern "C" void fn_80006FAC(void* ptr, void (*ctor)(void*), u32 size, u32 count);
 extern "C" void fn_1_2464C();
-extern "C" void fn_1_246CC(void* p, void* obj, void* val);
+extern "C" void fn_1_246CC(void* p, void* obj, void* val, void* input);
 extern "C" void* fn_1_4ED10(void* mgr, int i);
 extern "C" void* fn_1_4EDD8(void* mgr, int i);
 extern "C" void* fn_1_208DC(void* input, int i);
@@ -91,7 +91,7 @@ extern "C" void fn_1_251A4(char* self) {
             sel = fn_1_20900(input, idx);
         }
         if (mgr == 0 || *(u8*)((char*)val + 0x20) == 0) {
-            fn_1_246CC(self + off + 4, obj, extra);
+            fn_1_246CC(self + off + 4, obj, extra, sel);
         } else {
             ((VSlot*)sel)->v28(1);
             char* e = self + off;

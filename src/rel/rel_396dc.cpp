@@ -8,7 +8,7 @@ extern void* lbl_1_data_1D70;
 extern void* lbl_1_data_1D54;
 extern void* lbl_1_data_3F60;
 void fn_1_169A48(void*, int);
-void fn_1_169A00(void*);
+void fn_1_169A00(void*, void*);
 
 void fn_1_396DC(char* self) {
     if (*(unsigned char*)(self + 0x158) != 0)
@@ -24,7 +24,7 @@ void fn_1_396DC(char* self) {
         *(void**)(r + 4) = &lbl_1_data_1D54;
         *(void**)(r + 4) = &lbl_1_data_3F60;
     }
-    fn_1_169A00(tok);
+    fn_1_169A00(tok, r);
     *(unsigned char*)(self + 0x158) = 1;
 }
 }

@@ -15,7 +15,7 @@ extern "C" igU32 fn_8004679C(igU32);
 extern "C" char* fn_800468DC(igU32 pool, const char* value, ...);
 extern "C" void* fn_80071A74(igS32 value);
 extern "C" void fn_80071A18(void* field, igS32 value);
-extern "C" void fn_80054C0C();
+extern "C" void fn_80054C0C(void* field);
 extern "C" void fn_80054CEC(void* self, void** value);
 extern "C" void fn_800565AC(void* meta, void* field);
 
@@ -50,7 +50,7 @@ static void releaseString(char* p) {
 
 static void registerField(const char* name, igS32 nameOffset) {
     MetaField* field = (MetaField*)fn_80071A74(0);
-    fn_80054C0C();
+    fn_80054C0C(field);
     field->_08 = 4;
     field->_1C = lbl_802336D8 + nameOffset;
     fn_80071A18(field, 0);

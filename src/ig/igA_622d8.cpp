@@ -13,7 +13,7 @@ igU32 fn_80046988(igS32 size);
 igU32 fn_8004679C(igU32);
 void* fn_800468DC(void* pool, const char* text);
 void* fn_8005A8B4(void* self);
-void* fn_8006AF4C();
+void* fn_8006AF4C(void*);
 void fn_8006AC88(void* a, igS32 n, void* b);
 void fn_8006A5D0(void* stream, const char* text);
 void fn_8006A66C(void* stream, const char* text, igS32 len, igU32 textLen);
@@ -76,8 +76,8 @@ extern "C" igS32 fn_80062454(void* self, igS32 id, const char* name, NameList* l
     void* entry = fn_800633C4(self, id, name, 0);
     if (entry) {
         fn_8006AC88(*(void**)((char*)entry + 0xC), 0x2C, list);
-        fn_8005A8B4(self);
-        void* stream = fn_8006AF4C();
+        void* pool = fn_8005A8B4(self);
+        void* stream = fn_8006AF4C(pool);
         igS32 off = 0;
         for (igS32 i = 0; i < list->count; i++) {
             char* elem;
@@ -101,9 +101,9 @@ extern "C" igS32 fn_80062454(void* self, igS32 id, const char* name, NameList* l
         if (stream)
             ((igObject*)stream)->release();
     } else if (flag) {
-        fn_8005A8B4(self);
+        void* pool = fn_8005A8B4(self);
         igS32 count = list->count;
-        void* stream = fn_8006AF4C();
+        void* stream = fn_8006AF4C(pool);
         if (count) {
             char* first;
             fn_8002D680((void**)&first, list, 0);

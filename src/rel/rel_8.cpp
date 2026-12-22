@@ -75,7 +75,7 @@ void* fn_80046988(u32 size);
 void* fn_8004679C(void* p);
 void* fn_800468DC(void* table, void* key);
 void fn_80054CEC(void* obj, void** value);
-void fn_80056D64(void* p);
+void fn_80056D64(void* p, void* obj);
 void fn_800590E4(void* p);
 void fn_8006BD54(void* p, void* chunk);
 void fn_1_3DB0();
@@ -164,7 +164,7 @@ void fn_1_208() {
     }
     ((u8*)obj)[0x25] = 1;
     ((u8*)obj)[0x26] = 0;
-    fn_80056D64(lbl_80233368);
+    fn_80056D64(lbl_80233368, obj);
     if (obj != 0) {
         u32* ref = (u32*)((u8*)obj + 4);
         u32 n = *ref - 1;

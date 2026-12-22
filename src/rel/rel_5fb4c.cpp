@@ -14,7 +14,7 @@ typedef float f32;
 extern "C" {
 void fn_1_106270(void*, s32, void*, void*, f32);
 void* fn_1_4EDD8(void*, s32);
-void fn_1_1035B0(void*, s32, s32);
+void fn_1_1035B0(void*, void*, s32, s32);
 void fn_1_1031B8(void*, void*, void*, s32, s32, f32, f32);
 }
 
@@ -98,7 +98,7 @@ extern "C" void fn_1_5F8B8(void* self, void* ui, void* posA, void* posB, f32 sca
         f32 f = *(f32*)B(p4, 0x4C8);
         if (f > 0.0f && *(u32*)B(self, 0xC60) != *(u32*)B(ent, 0x18)) {
             if (*(u32*)B(ent, 0x18) == 3) {
-                fn_1_1035B0(ui, mode_id(*(u8*)B(self, 0xC)), 2);
+                fn_1_1035B0(ui, B(self, 0x58), mode_id(*(u8*)B(self, 0xC)), 2);
             }
             s32 st = *(s32*)B(p4, 0x4C0);
             if (st == 6 || st == 9 || st == 10) {

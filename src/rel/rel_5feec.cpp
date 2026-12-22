@@ -30,7 +30,7 @@ template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, of
 
 extern "C" {
 void fn_1_1B804(s32*, s32);
-void fn_1_1DDBF4();
+void fn_1_1DDBF4(void* self, f32 dt);
 void fn_1_1DE3EC(u32, f32*, f32*, f32);
 void fn_1_4E498(s32*, s32, s32, s32);
 void* fn_1_4EDD8(void*, s32);
@@ -376,7 +376,7 @@ extern "C" void fn_1_60C6C(void* self_, f32* dir, f32 dt, f32 a, f32 b) {
     (void)a; (void)b;
     if (A<u32>(self, 0x40) == 0) return;
     if (A<u32>(self, 0x958) == 0) return;
-    fn_1_1DDBF4();
+    fn_1_1DDBF4(A<void*>(self, 0x958), dt);
     if (A<u32>(A<void*>(self, 8), 0x2C) != 0x11 || A<s32>(self, 0xCD8) != 2) return;
 
     if (A<s8>(lbl_1_bss_13AE8, 0x7E0) == 0) { A<s8>(lbl_1_bss_13AE8, 0x7E0) = 1; A<f32>(lbl_1_bss_13AE8, 0x7DC) = 0.7f; }

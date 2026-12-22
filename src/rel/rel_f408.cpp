@@ -8,8 +8,8 @@
 
 extern "C" {
 int fn_1_E864(void* resource);
-void* fn_1_61418(void* manager, int id);
-void* fn_1_58768(void* manager, void* handle, int id);
+void* fn_1_61418(void* mem, void* manager, int id);
+void* fn_1_58768(void* mem, void* manager, void* handle, int id);
 void fn_1_4E2E4(void* global, void* handle);
 void fn_1_F4F4(void* self, void* handle);
 extern char lbl_1_bss_12C5C[];
@@ -19,7 +19,7 @@ extern "C" void fn_1_F408(char* self) {
     void** manager = *(void***)self;
     void* handle = ((void* (*)(void*, int))(*(void***)manager)[0x1C / 4])(manager, 0xE0);
     if (handle != 0)
-        handle = fn_1_61418(manager, 0xFFFF);
+        handle = fn_1_61418(handle, manager, 0xFFFF);
     *(void**)(self + 8) = handle;
 
     manager = *(void***)self;
@@ -27,7 +27,7 @@ extern "C" void fn_1_F408(char* self) {
     void* first = *(void**)(self + 8);
     void* second = ((void* (*)(void*, int))(*(void***)manager)[0x1C / 4])(manager, 0xD20);
     if (second != 0)
-        second = fn_1_58768(manager, first, id);
+        second = fn_1_58768(second, manager, first, id);
     *(void**)(self + 0xC) = second;
     *(void**)((char*)first + 0x1C) = second;
     fn_1_4E2E4(lbl_1_bss_12C5C, second);

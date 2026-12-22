@@ -62,7 +62,7 @@ extern "C" int strcmp(const char* a, const char* b);
 extern "C" float cos(float x);
 extern "C" float sin(float x);
 
-extern "C" void fn_1_AA354(void* self);
+extern "C" void fn_1_AA354(void* self, s32 name);
 extern "C" void fn_1_AAA28(void* arg1, s32 arg2);
 
 extern "C" void* fn_1_A9FC4(void* self, void** arg1) {
@@ -149,7 +149,7 @@ extern "C" void fn_1_AA1EC(s32 arg0, void** arg1) {
         }
         lbl_1_bss_2B3D4 = a;
     }
-    fn_1_AA354(lbl_1_bss_2B3D4);
+    fn_1_AA354(lbl_1_bss_2B3D4, arg0);
     fn_1_13A2DC(name, 0x100, lbl_1_data_10938, fn_1_AE5EC(W(lbl_1_bss_28B0, 0x17C)));
     {
         s32 one = 1;
@@ -158,13 +158,13 @@ extern "C" void fn_1_AA1EC(s32 arg0, void** arg1) {
     }
 }
 
-extern "C" void fn_1_AA354(void* self) {
+extern "C" void fn_1_AA354(void* self, s32 name) {
     f32 sp10, sp30, sp34, sp38, sp3C, sp40, sp50, sp54, sp58, sp5C;
     s32 sp60;
     u8 spA0[0x100];
-    void*** mgr = fn_1_6EE4(lbl_1_bss_E78, (void*)&lbl_1_bss_E78);
+    void*** mgr = fn_1_6EE4(lbl_1_bss_E78, (void*)name);
     if (mgr != 0) {
-        s32 n = fn_1_179780(0, 0, 0);
+        s32 n = fn_1_179780(mgr, 0, 0);
         s32 i, off;
         W(self, 0x8) = fn_1_1796E8(mgr) - 2;
         if (S(self, 0x8) > 0x10)

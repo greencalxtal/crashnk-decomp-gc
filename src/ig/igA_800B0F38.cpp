@@ -12,11 +12,11 @@
 extern "C" {
 void* fn_800B0AD4(void*, void*);
 void* fn_800B0B18(void*, void*);
-void* fn_800B0B5C();
-void* fn_800B0B7C();
-void* fn_800B0B9C();
-void* fn_800B0BBC();
-void* fn_800B0BDC();
+void* fn_800B0B5C(void*);
+void* fn_800B0B7C(void*);
+void* fn_800B0B9C(void*);
+void* fn_800B0BBC(void*);
+void* fn_800B0BDC(void*);
 }
 
 struct VObj {
@@ -29,8 +29,7 @@ static void* slot4C(VObj* o) {
 }
 
 extern "C" void fn_800B0F38(VObj* self, void* arg) {
-    slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0B7C())(self, arg);
+    ((void (*)(VObj*, void*))fn_800B0B7C(slot4C(self)))(self, arg);
 }
 
 extern "C" void fn_800B0F94(VObj* self, VObj* other) {
@@ -40,8 +39,7 @@ extern "C" void fn_800B0F94(VObj* self, VObj* other) {
 }
 
 extern "C" void fn_800B1010(VObj* self, void* arg) {
-    slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0B5C())(self, arg);
+    ((void (*)(VObj*, void*))fn_800B0B5C(slot4C(self)))(self, arg);
 }
 
 extern "C" void fn_800B106C(VObj* self, VObj* other) {
@@ -51,23 +49,19 @@ extern "C" void fn_800B106C(VObj* self, VObj* other) {
 }
 
 extern "C" void fn_800B10E8(VObj* self, void* arg) {
-    slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0B9C())(self, arg);
+    ((void (*)(VObj*, void*))fn_800B0B9C(slot4C(self)))(self, arg);
 }
 
 extern "C" void fn_800B1144(VObj* self, char* base, igS32 count) {
-    slot4C(self);
-    void (*f)(VObj*, char*) = (void (*)(VObj*, char*))fn_800B0B9C();
+    void (*f)(VObj*, char*) = (void (*)(VObj*, char*))fn_800B0B9C(slot4C(self));
     for (igS32 i = 0; i < count; i++)
         f(self, base + i * 12);
 }
 
 extern "C" void fn_800B11C4(VObj* self, void* arg) {
-    slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0BBC())(self, arg);
+    ((void (*)(VObj*, void*))fn_800B0BBC(slot4C(self)))(self, arg);
 }
 
 extern "C" void fn_800B1220(VObj* self, void* arg) {
-    slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0BDC())(self, arg);
+    ((void (*)(VObj*, void*))fn_800B0BDC(slot4C(self)))(self, arg);
 }

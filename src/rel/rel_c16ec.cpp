@@ -92,7 +92,7 @@ extern Counter* lbl_1_bss_84C0;
 extern void* lbl_1_bss_1E0A4;
 extern f32 lbl_1_rodata_15328;
 
-void* fn_1_5744C();
+void* fn_1_5744C(void*);
 void fn_1_C1010(Obj* self, s32 a, void* b, s32 c);
 void fn_1_AEDB0(void* a, void* b, void* c);
 void* fn_1_7C30C(void* a, void* b, s32 c);
@@ -117,7 +117,7 @@ void fn_1_C16EC(Obj* self) {
 
     if (mode == 9 || mode == 0xD) {
         if (!(self->flags & 0x80)) {
-            void* p = fn_1_5744C();
+            void* p = fn_1_5744C(*(void**)((char*)self + 4));
             fn_1_C1010(self, 7, p, 0);
         }
         if (self->flags & 0x4) {

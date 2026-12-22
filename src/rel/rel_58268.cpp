@@ -111,7 +111,7 @@ void fn_1_1061B0(void* dst, void* name, f32 a, f32 b, f32 c);
 void* fn_1_5FDA8(u8 id);
 void* fn_1_59A10(u8 id);
 void* fn_1_59C14(void*);
-void* fn_1_59CFC();
+void* fn_1_59CFC(s32 kind);
 s32 fn_1_59B08(u8 id);
 u8 fn_1_59D80(void* self);
 int sprintf(char* dst, const char* fmt, ...);
@@ -378,8 +378,9 @@ extern "C" void* fn_1_58768(void* self, void** heap, void* arg2, u8 id) {
 
     sprintf(nameC, (const char*)G(0x310), fn_1_59C14(fn_1_59A10(id)));
     sprintf(nameA, (const char*)G(0x31C));
-    if (fn_1_59B08(id) != 4) {
-        sprintf(nameB, (const char*)G(0x32C), fn_1_59CFC());
+    s32 kind = fn_1_59B08(id);
+    if (kind != 4) {
+        sprintf(nameB, (const char*)G(0x32C), fn_1_59CFC(kind));
     } else {
         s32 v = S(lbl_1_bss_28B0, 0x17C);
         const char* s;

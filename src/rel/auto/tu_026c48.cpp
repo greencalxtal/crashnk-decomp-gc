@@ -27,7 +27,7 @@ void* fn_1_136A10(void* a, s32 b);
 void* fn_1_2AA68(void* a, void* b);
 void fn_1_2C680(void* a, s32 b, s32 c, void* d, void* e);
 void fn_1_2667C(void);
-void fn_1_16981C(void* a);
+void fn_1_16981C(void*, void*, s32);
 char* fn_1_13A368(char* dst, const char* src, s32 n);
 void fn_1_26B3C(void* out, void* container, s32 mask, s32 kind);
 void fn_1_269A0(void* out, void* container);
@@ -99,11 +99,11 @@ void fn_1_26D74(void* obj) {
 
 // fn_1_26E58 (0x26E58, 64 bytes): when entry idx has a pointer at +0x20,
 // release lbl_48F78 through fn_1_16981C.
-void fn_1_26E58(void* obj, s32 idx) {
+void fn_1_26E58(void* obj, s32 idx, s32 arg2) {
     u8* e = (u8*)obj;
     e += idx * 0x70;
     if (*(void**)(e + 0x20) != 0) {
-        fn_1_16981C(lbl_1_bss_48F78);
+        fn_1_16981C(lbl_1_bss_48F78, *(void**)(e + 0x20), arg2);
     }
 }
 

@@ -6,7 +6,7 @@
 extern "C" igMetaObject* lbl_802337FC;
 extern "C" igObject* lbl_80233394;
 extern "C" void fn_80045CE0();
-extern "C" igS32 fn_80056EA0(igObject* object);
+extern "C" igS32 fn_80056EA0(igObject* object, igMetaObject* meta);
 extern "C" igS32 fn_800595EC(igObject* self);
 extern "C" igS32 fn_80054EF8(void* field, void* self, void* dst, void* a4,
                              igU8 a5);
@@ -37,7 +37,7 @@ extern "C" igS32 fn_800596C4(igObject* self, igU32* out, void* a5, void* a6,
                              ? (igMetaObject*)((MetaExtra*)meta)->_40(arg)
                              : meta;
     if (a6)
-        n = fn_80056EA0((igObject*)a6);
+        n = fn_80056EA0((igObject*)a6, base);
     igS32 end = fn_80056B18(base);
     igS32 i = fn_80056B18(lbl_802337FC);
     *p = n;

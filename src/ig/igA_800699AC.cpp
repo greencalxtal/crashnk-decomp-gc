@@ -53,17 +53,17 @@ extern "C" int fn_800699AC(Holder* self, igU32 off) {
     return 0;
 }
 
-extern "C" void fn_80069A78(Holder* self, igU32 off) {
+extern "C" void fn_80069A78(Holder* self, igU32 off, void* elem) {
     void* s;
-    fn_8004612C(&s, self);
+    fn_8004612C(&s, self, elem);
     fn_800694A4(self, off, &s);
     if (s != 0)
         releaseStr(s);
 }
 
-extern "C" void fn_80069AF0(Holder* self, igU32 off) {
+extern "C" void fn_80069AF0(Holder* self, igU32 off, void* elem) {
     void* s;
-    fn_8004612C(&s, self);
+    fn_8004612C(&s, self, elem);
     fn_800694A4(self, off, &s);
     if (s != 0)
         releaseStr(s);

@@ -41,12 +41,12 @@ void fn_80119898(void* arg, void* second, void* first, void* secondAgain);
 void fn_8011A52C(void* arg, void* second, void* first, void* secondAgain);
 void fn_8011BF54(void* arg, igF32 value);
 igObject* fn_8011D55C(void* pool);
-void fn_8012973C(void* object);
+void fn_8012973C(void* object, void* value);
 void fn_8012E2EC(void* pool, void* callback);
 igS32 fn_80136080(void* self, void* value);
 void fn_8013614C(void* self, void* arg);
 void fn_80136150(void* self, void* arg);
-igS32 fn_801362B8(void* object);
+igS32 fn_801362B8(void* object, void* holder);
 int strcmp(const char*, const char*);
 
 extern char* lbl_801FC674; /* empty-string fallback */
@@ -357,7 +357,7 @@ extern "C" void fn_800FCF50(Owner* self) {
 
 extern "C" void fn_800FCF88(Owner* self) {
     if (self->_44->_80 == 0)
-        fn_8012973C(self->_34);
+        fn_8012973C(self->_44, self->_34);
     self->_30 = 0;
     ((igObjectVt0*)self->_34)->v0x050();
     ((igObjectVt0*)self->_44)->v0x054();
@@ -725,7 +725,7 @@ extern "C" igS32 fn_800FE6E4(void* unused, ModeSelf* modeHolder, Owner* owner) {
     (void)unused; /* r3 is never read in retail */
     igS32 mode = modeHolder->_60;
     Manager* manager = owner->_34;
-    igS32 result2 = fn_801362B8(owner);
+    igS32 result2 = fn_801362B8(owner, modeHolder);
     igS32 shortIndex = 0;
     igMetaObject* meta;
     if (mode < 9 && mode == 0) {

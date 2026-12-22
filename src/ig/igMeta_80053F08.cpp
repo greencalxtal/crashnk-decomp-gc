@@ -9,12 +9,12 @@ extern void* lbl_802335F8;    // igMetaField class meta
 extern igU8 lbl_801F9C38[];   // registration tables
 
 void fn_8001F2FC(void* field, igS32 value);
-void fn_8002153C(igS32 value);
+void fn_8002153C(void* creator, igS32 value);
 void fn_80031D30(void* object, void* name);
 void* fn_80031EB0(void*);
 void fn_80045A94(void* field, igS32 value);
 void* fn_8004E1C0();
-void fn_80054B30(void* table, void* name, igS32 size, void* meta);
+void fn_80054B30(void* aux, void* table, void* name, igS32 size, void* meta);
 void fn_800565F4(void* meta, igS32 index, void* object);
 void* fn_80056674(void* meta, igS32 index, ...);
 igU32 fn_80056688(void* meta, void* table);
@@ -78,7 +78,7 @@ extern "C" void fn_80053F08() {
     igU32 value = fn_80056688(meta, lbl_801F9C38 + 0xF4);
     igS32 index = findIndex(meta, value);
     Creator* creator = (Creator*)fn_8005A4DC((void*)value, 1);
-    fn_8002153C(2);
+    fn_8002153C(creator, 2);
     creator->_1C = (void*)(lbl_80233518 + 0xA0);
     fn_800565F4(meta, index, creator);
 
@@ -92,15 +92,14 @@ extern "C" void fn_80053F08() {
     value = fn_80056688(meta, lbl_801F9C38 + 0x108);
     index = findIndex(meta, value);
     Aux* aux = (Aux*)fn_80031EB0(fn_8004E1C0());
-    fn_80054B30(lbl_801F9C38 + 0x108, lbl_80233518 + 0xB4, 0x24, meta);
+    fn_80054B30(aux, lbl_801F9C38 + 0x108, lbl_80233518 + 0xB4, 0x24, meta);
     fn_80031D30(aux, lbl_801F9C38 + 0xF0);
     aux->_34 = (void*)fn_80055E9C;
     aux->_1C = (void*)(lbl_80233518 + 0xB4);
     fn_800565F4(meta, index, aux);
 
     fn_8001F2FC(fn_80056674(meta, first + 4), 1);
-    fn_80056674(meta, first + 5);
-    fn_80045A94(0, -1);
+    fn_80045A94(fn_80056674(meta, first + 5), -1);
     field = (Field*)fn_80056674(meta, first + 6);
     field->_38 = lbl_802335F8;
     field->_28 = 1;

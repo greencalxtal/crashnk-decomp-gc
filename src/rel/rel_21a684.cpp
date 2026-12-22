@@ -50,7 +50,7 @@ void* fn_801361E0(void* t, void* value, void* fn);
 void fn_1_21A658(void);
 void* fn_8004E1C0(void);
 void* fn_8012C44C(void*);
-void* fn_80056688(void* p);
+void* fn_80056688(void* meta, void* name);
 s32 fn_8005A5AC(void* p, void* type);
 void fn_80112030(void* p);
 void fn_1_2188E8(void* p);
@@ -92,9 +92,9 @@ void fn_1_21A75C(void) {
     *(f32*)(g + 884) = lbl_1_rodata_17848;
 
     void* obj = fn_8012C44C(fn_8004E1C0());
-    ((void (*)(void*))(*(void***)obj)[19])(obj);
+    void* meta = ((void* (*)(void*))(*(void***)obj)[19])(obj);
 
-    void* r30 = fn_80056688(lbl_1_data_311E0);
+    void* r30 = fn_80056688(meta, lbl_1_data_311E0);
     if (r30 != 0) {
         if ((fn_8005A5AC(r30, lbl_80233850) & 0xff) == 0)
             r30 = 0;

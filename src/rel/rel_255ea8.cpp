@@ -4,14 +4,14 @@
 
 extern "C" {
 void fn_1_237C94(void*, char*);
-void fn_1_237DA8(void*, int);
+void fn_1_237DA8(void*, char*, int);
 
 char* fn_1_255EA8(char* self, char* value) {
     int kind = *(int*)(self + 0xC);
     if (kind == 0) {
         fn_1_237C94(*(void**)(self + 0x78), value);
     } else if (kind == 1) {
-        fn_1_237DA8(*(void**)(self + 0x78), 4);
+        fn_1_237DA8(*(void**)(self + 0x78), value, 4);
         unsigned char* b = (unsigned char*)value;
         unsigned char b0 = b[0], b1 = b[1];
         b[0] = b[3];

@@ -40,9 +40,9 @@ void fn_800590E4(void* p);
 void fn_8006A5D0(void* self, const char* str);
 void fn_8006A66C(void* self, const char* src, igU32 start, igU32 count);
 void fn_8006A538(void* self, const char* src, igU32 count);
-void* fn_8005A8B4();
+void* fn_8005A8B4(void*);
 void* fn_8006AF4C(void*);
-char* fn_8005A858(void* self);
+char* fn_8005A858(void* self, void* p);
 void fn_800296AC(void* list, void** item);
 void* fn_8004B2E0(void* p);
 igS32 vsprintf(char* buf, const char* fmt, va_list args);
@@ -113,7 +113,7 @@ extern "C" int fn_8006ABB8(StrBuf* self, igU32 index, igU32 len) {
     igU32 size = self->len;
     if (index > size - 1 || index + len > size)
         return 0;
-    void* tmp = fn_8006AF4C(fn_8005A8B4());
+    void* tmp = fn_8006AF4C(fn_8005A8B4(self));
     char* base = self->buf;
     fn_8006A5D0(tmp, base + index + len);
     fn_8006A66C(tmp, base, 0, index);
@@ -144,7 +144,7 @@ extern "C" void fn_8006AC88(StrBuf* self, int sep, StrList* list) {
     }
     list->count = 0;
     if (self->buf != 0) {
-        char* base = fn_8005A858(self);
+        char* base = fn_8005A858(self, self->buf);
         signed char c = (signed char)sep;
         for (igU32 i = 0; i < self->len; i++) {
             if (c == (signed char)base[i])

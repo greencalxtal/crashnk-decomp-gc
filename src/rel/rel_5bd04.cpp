@@ -28,7 +28,7 @@ static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 
 extern "C" {
 void* fn_1_4EDD8(void*, s32);
-s32 fn_1_4F054(void*, s8);
+s32 fn_1_4F054(void*, u32, u32);
 u8 fn_1_5B798(void*);
 void fn_1_5B938(void*);
 u8 fn_1_6127C(void*);
@@ -43,7 +43,7 @@ void fn_1_6C5CC(void*, void*, f32);
 u8 fn_8005A5AC(u32 obj, s32 type);
 void fn_800A211C(void*, void*, f32);
 void fn_800A6EFC(void*, f32*);
-void fn_800A7610(f32*, f32);
+void fn_800A7610(void*, f32*, f32);
 void fn_8012DC28(u32, s32);
 void fn_8012DCE0(u32);
 }
@@ -308,7 +308,7 @@ pressure:
     }
 
     if ((s8)state != *(s8*)B(w38, 0x1E)) {
-        *(s32*)B(self, 0xC9C) = fn_1_4F054(&lbl_1_bss_12C5C, state);
+        *(s32*)B(self, 0xC9C) = fn_1_4F054((void*)lbl_1_bss_12C5C, (u32)w38, state);
     }
     fn_1_6C0D8(*(void**)B(self, 0x38));
     fn_1_6C4C0(*(void**)B(self, 0x3C));
@@ -431,7 +431,7 @@ extern "C" void fn_1_5CA88(void* self_, f32 amount) {
     f32 sp2C = 1.0f, sp30 = 0.0f, sp34 = 0.0f;
     (void)sp2C; (void)sp30; (void)sp34;
 
-    fn_800A7610(&sp2C, *(f32*)B(self, 0x964));
+    fn_800A7610(fn_1_6C4B4(*(void**)B(self, 0x3C)), &sp2C, *(f32*)B(self, 0x964));
 
     f32 t = 0.347f * (*(f32*)B(self, 0x964) / 0.785f);
     f32 ox = sp5C * t;

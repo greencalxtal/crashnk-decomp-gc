@@ -1,7 +1,7 @@
 // REL unit .text 0x275BE4..0x275CE0 (inside auto/tu_275b84): ordered-map
 // lookup by a 64-bit key. Walks the tree at map+4 comparing the node key at
 // +0x10, keeps the last equal node (upper bound), and reports either it (flag
-// lbl_1_data_362DD) or fn_1_2781A8(map, last) (flag lbl_1_data_362DC).
+// lbl_1_data_362DD) or fn_1_2781A8(map, last, 0, 0, key) (flag lbl_1_data_362DC).
 //
 // EQUIVALENT, not matching (docs/EQUIVALENT.md).
 
@@ -18,7 +18,7 @@ struct Node {
 extern "C" {
 extern char lbl_1_data_362DC;
 extern char lbl_1_data_362DD;
-void* fn_1_2781A8(void*, void*);
+void* fn_1_2781A8(void*, void*, int, int, void*);
 }
 
 extern "C" void fn_1_275BE4(char* out, char* map, u64* key) {
@@ -39,7 +39,7 @@ extern "C" void fn_1_275BE4(char* out, char* map, u64* key) {
         *(Node**)out = found;
         out[4] = lbl_1_data_362DD;
     } else {
-        *(void**)out = fn_1_2781A8(map, last);
+        *(void**)out = fn_1_2781A8(map, last, 0, 0, key);
         out[4] = lbl_1_data_362DC;
     }
 }

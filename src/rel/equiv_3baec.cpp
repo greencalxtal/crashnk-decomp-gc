@@ -45,9 +45,9 @@ extern "C" u8 lbl_1_bss_FFB5;
 
 extern "C" void* fn_1_1C4D6C(void);
 extern "C" u8 fn_1_1BC1E0(void*);
-extern "C" void fn_1_1BC1E8(void);
+extern "C" void fn_1_1BC1E8(void*);
 extern "C" void fn_1_1BBF64(void*);
-extern "C" void fn_1_1BBC64(void* fn, s32 arg);
+extern "C" void fn_1_1BBC64(void* self, void* fn, s32 arg);
 extern "C" u8 fn_1_1D430C(void);
 extern "C" void fn_1_1D42C4(void);
 extern "C" u32 fn_1_1B1AA0(void);
@@ -136,8 +136,7 @@ extern "C" void fn_1_3BAEC(u8* self) {
         goto end;
     }
 L_BC78:
-    fn_1_1C4D6C();
-    fn_1_1BC1E8();
+    fn_1_1BC1E8(fn_1_1C4D6C());
     goto end;
 
 L_BC84: {
@@ -391,8 +390,7 @@ extern "C" void fn_1_3C1E8(u8* self) {
     }
     fn_1_4B730(lbl_1_data_4248 + 0x7AC, fn_1_4C084(lbl_1_data_4248 + id));
     fn_1_3E710(self, lbl_1_data_4248 + 0x7B8);
-    fn_1_1C4D6C();
-    fn_1_1BBC64((void*)fn_1_3CC7C, 0);
+    fn_1_1BBC64(fn_1_1C4D6C(), (void*)fn_1_3CC7C, 0);
     {
         s32 n = fn_1_209B0(lbl_1_bss_7178);
         if (n != 1)
@@ -426,8 +424,7 @@ extern "C" void fn_1_3C49C(u8* self) {
         else
             fn_1_3E710(self, lbl_1_data_4248 + 0x7EC);
     }
-    fn_1_1C4D6C();
-    fn_1_1BBC64((void*)fn_1_3CD24, 0);
+    fn_1_1BBC64(fn_1_1C4D6C(), (void*)fn_1_3CD24, 0);
     {
         s32 n = fn_1_209B0(lbl_1_bss_7178);
         if (n != 1)

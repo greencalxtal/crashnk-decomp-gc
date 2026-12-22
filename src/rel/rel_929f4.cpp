@@ -33,7 +33,7 @@ u8 fn_1_13AD88(void* p, f32* v);
 u8 fn_1_13AF40(void* p, void** out, f32* v);
 u8 fn_1_C15BC(void* p, int id);
 void fn_1_C1604(void* p, int id, int v);
-void fn_1_28ACCC(f32* out, void* src);
+void fn_1_28ACCC(f32* out, void* src, int idx);
 void fn_1_37C78(void* obj, f32* v);
 u8 fn_1_56EDC(void* p);
 void fn_1_57110(void* p);
@@ -321,7 +321,7 @@ extern "C" void fn_1_935F4(void* k, void* e) {
         int idx = B(e, 0x58) ? I(a, 0x6C) : I(a, 0x68);
         if (idx != -1) {
             f32 tmp[4];
-            fn_1_28ACCC(tmp, B(e, 0x58) ? PT(a, 0xC) : PT(a, 0x8));
+            fn_1_28ACCC(tmp, B(e, 0x58) ? PT(a, 0xC) : PT(a, 0x8), idx);
             nx = tmp[0];
             ny = tmp[1];
             nz = tmp[2];

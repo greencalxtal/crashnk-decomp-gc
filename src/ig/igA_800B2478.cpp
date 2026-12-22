@@ -15,7 +15,7 @@ extern igF32 lbl_801E719C;
 extern igU8 lbl_80239D58[];
 extern igU8 lbl_8023A278[];
 
-void GXSetViewport(void*, igF32, igF32, igF32, igF32);
+void GXSetViewport(igF32, igF32, igF32, igF32, igF32, igF32);
 igU32 __cvt_fp2unsigned(igF32);
 void GXSetDispCopyDst(igU32, igU32);
 void GXCopyDisp(void*, igU32);
@@ -76,8 +76,8 @@ extern "C" void fn_800B2478(Self* self, igS16 a, igS16 b, igS16 c, igS16 d,
     self->f41E = d;
     self->f420 = f1;
     self->f424 = f2;
-    GXSetViewport(self, (igF32)(igU32)a, (igF32)(igU32)b, (igF32)(igU32)c,
-                (igF32)(igU32)d);
+    GXSetViewport((igF32)a, (igF32)b, (igF32)c,
+                (igF32)d, f1, f2);
     if (self->f60 == 0)
         self->f518 |= 0x10;
 }

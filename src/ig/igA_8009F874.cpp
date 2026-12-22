@@ -14,8 +14,8 @@ extern "C" igU32 fn_8009F874(void* self, igU32 bit) {
     return (*(igU32*)((char*)self + 0x20) >> bit) & 1;
 }
 
-extern "C" igU32 fn_8009F884(void* self) {
-    return PADControlMotor(*(igU16*)((char*)self + 0x24), 0);
+extern "C" igU32 fn_8009F884(void* self, igU32 command) {
+    return PADControlMotor(*(igU16*)((char*)self + 0x24), command);
 }
 
 extern "C" void fn_8009F8A8(void* self, igS32 arg, igF32 value) {

@@ -59,10 +59,10 @@ s32 fn_1_DEA24(void** h, s32 id);
 s32 fn_1_DFF6C(void** h, s32 id);
 s32 fn_1_DF81C(void** h, s32 id);
 s32 fn_1_CF18C(void** h, s32 id);
-s32 fn_1_29130(void** h, s32 idx);
-s32 fn_1_2A6F4(void** h, s32 idx);
-s32 fn_1_2C544(s32 idx);
-void fn_1_2DA04(s32 idx);
+s32 fn_1_29130(void* mem, void** h, s32 idx);
+s32 fn_1_2A6F4(void* mem, void** h, s32 idx);
+s32 fn_1_2C544(u32 self, u8 mode, u32 id);
+void fn_1_2DA04(void* self, s32 idx);
 void fn_1_2A288(void* self, s32 extra);
 void fn_1_2A2D8(void* self);
 void fn_1_2BD40(u32 v);
@@ -123,7 +123,7 @@ extern "C" void fn_1_2768C(void* unused, u32 id) {
     }
     if (idx >= 0 && idx < 8) {
         if (W32(lbl_1_bss_8904, 0x8) != 0) {
-            fn_1_2DA04(idx);
+            fn_1_2DA04(PTR(lbl_1_bss_8904, 0x8), idx);
         }
         W32(REC(lbl_1_bss_8904, idx), 0x20) = 0;
         fn_1_2A288(PTR(lbl_1_bss_8904, 0x3A0), 0);
@@ -229,19 +229,19 @@ extern "C" s32 fn_1_27BA0(void* unused, u8 arg1, u32 arg2) {
         h = fn_1_136A10(PTR(lbl_1_bss_730, 0x54), 0);
         r = VCALL_S(*h, 0x1C)(h, 0x18);
         if (r != 0) {
-            r = fn_1_29130(h, idx);
+            r = fn_1_29130((void*)r, h, idx);
         }
         return r;
     case 4:
         h = fn_1_136A10(PTR(lbl_1_bss_730, 0x54), 0);
         r = VCALL_S(*h, 0x1C)(h, 0x14);
         if (r != 0) {
-            r = fn_1_2A6F4(h, idx);
+            r = fn_1_2A6F4((void*)r, h, idx);
         }
         return r;
     default:
         if (lbl_1_bss_967C != 0) {
-            return fn_1_2C544(idx);
+            return fn_1_2C544(lbl_1_bss_967C, arg1, arg2);
         }
         return 0;
     }

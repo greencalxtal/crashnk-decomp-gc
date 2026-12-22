@@ -46,7 +46,7 @@ int fn_1_1790F4(Parser* self, char* dst, char* buf, int len, int type);
 void fn_1_1792EC(Table* out);
 void fn_1_17934C(Table* out, int rows, int cols, int size);
 void fn_1_17942C(Table* out, int rows, int cols, int size);
-void fn_1_17951C(Table* out);
+void fn_1_17951C(Table* out, int size);
 
 int fn_1_178AF4(Parser* self, char* text, int size, Table* out) {
     self->end = text + size;
@@ -125,7 +125,7 @@ int fn_1_178AF4(Parser* self, char* text, int size, Table* out) {
     header->width = cols;
     header->height = lines;
     header->size = cols * lines * 4 + used + 0x10;
-    fn_1_17951C(out);
+    fn_1_17951C(out, header->size);
     return 1;
 }
 } // extern "C"

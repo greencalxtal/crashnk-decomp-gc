@@ -155,7 +155,7 @@ void* fn_801252A8(void* a, s32 index);
 u8 fn_801252BC(void* a, s32 index);
 void fn_8012973C(void* a, void* b);
 void fn_8012AF7C(void* list, void* a, Mgr* mgr);
-void fn_8012B714(void* a, Mgr* mgr);
+void fn_8012B714(void* a, void* arg, Mgr* mgr);
 s32 fn_80136080(void* a, void* b);
 s32 fn_801362B8(void* a, void* b);
 void fn_8002878C(void* a, s32 count, void* data);
@@ -606,7 +606,7 @@ extern "C" s32 fn_800FF834(void* arg0, void* arg1) {
 }
 
 extern "C" s32 fn_800FF880(Host* host, Arg1_1CList* arg) {
-    fn_8012B714(host->_44, host->_34);
+    fn_8012B714(host->_44, arg, host->_34);
     Mgr* mgr = host->_34;
     Entry* entry = mgrEntry(mgr, lbl_80239590);
     void* value = entryValue(entry);

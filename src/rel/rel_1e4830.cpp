@@ -20,7 +20,7 @@ typedef unsigned short u16;
 extern "C" {
 int __cntlzw(unsigned int value);
 u8 fn_800A69EC(int mode, void* meta);
-void* fn_80056688(const char* name);
+void* fn_80056688(void* meta, const char* name);
 u8 fn_8005A5AC(void* object, void* meta);
 void fn_800D84A4(void* block);
 float fn_80147CD8(void* self, const char* text);
@@ -91,7 +91,7 @@ struct Metrics {
 
 struct SelfVt {
     u8 pad00[0x4C];
-    void (*drawRun)(void* self, u8 first, u32 arg2, u32 arg3, int clz);  // +0x4C
+    void* (*drawRun)(void* self, u8 first, u32 arg2, u32 arg3, int clz);  // +0x4C
 };
 
 struct Self {
@@ -227,9 +227,9 @@ extern "C" void fn_1_1E4830(void* self_, void* font_, const char* text, u32 colo
     u32 colA = colorFull(colorA);
     u32 colB = colorFull(colorB);
     u32 midA = colorMid(colorA);
-    self->vt->drawRun(self, first, midA, colorA << 24, __cntlzw(first));
+    void* meta = self->vt->drawRun(self, first, midA, colorA << 24, __cntlzw(first));
 
-    void* metrics = castTo(fn_80056688(lbl_1_data_29BA0), lbl_80233850);
+    void* metrics = castTo(fn_80056688(meta, lbl_1_data_29BA0), lbl_80233850);
     void* glyphTable =
         castTo(*(void**)((char*)self + ((Metrics*)metrics)->glyphTableOffset), lbl_802425E0);
 

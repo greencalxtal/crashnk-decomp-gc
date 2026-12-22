@@ -34,7 +34,7 @@ extern float lbl_1_rodata_168;
 extern float lbl_1_rodata_16C;
 extern float lbl_1_rodata_170;
 
-void fn_1_10598(void* out);
+void fn_1_10598(void* out, void* mgr);
 void* fn_1_13B5B4(void* obj, void* name);
 void* fn_1_8C04(void* obj, s32 index);
 void fn_1_AD1B8(void* obj, s32 index, void* element);
@@ -77,7 +77,7 @@ extern "C" void fn_1_86EC(void* unused, s32 action) {
     if (!lbl_1_bss_4604)
         return;
     void* ref = 0;
-    fn_1_10598(&ref);
+    fn_1_10598(&ref, lbl_1_bss_4604);
     u8 enabled = ((u8(*)(void*))vtOf(ref)[0xA0 / 4])(ref);
     releaseRef(ref);
     if (!enabled)

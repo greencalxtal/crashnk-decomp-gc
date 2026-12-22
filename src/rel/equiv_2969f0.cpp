@@ -27,7 +27,7 @@ struct Eq23ACB0Out {
 };
 
 extern "C" {
-extern Eq23ACB0Node* fn_1_296CB0(Eq23ACB0Map* map, Eq23ACB0Node* hint);
+extern Eq23ACB0Node* fn_1_296CB0(Eq23ACB0Map* map, Eq23ACB0Node* parent, int left, int right, u32* key);
 extern u8 lbl_1_data_36D58;
 extern u8 lbl_1_data_36D59;
 }
@@ -47,7 +47,7 @@ extern "C" void fn_1_2969F0(Eq23ACB0Out* out, Eq23ACB0Map* map, u32* key) {
         }
     }
     if (parent == 0 || parent->key < k) {
-        out->node = fn_1_296CB0(map, last);
+        out->node = fn_1_296CB0(map, last, 0, 0, key);
         out->flag = lbl_1_data_36D58;
     } else {
         out->node = parent;

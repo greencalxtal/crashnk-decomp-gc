@@ -31,7 +31,7 @@ static const f32 kMinusOne = -1.0f;
 static const f32 kOne = 1.0f;
 
 extern "C" {
-void fn_800FA0E8(s32 n);
+void fn_800FA0E8(void* rec, s32 n);
 void fn_8005BAB8(void* list, s32 newCount);
 void* fn_8005A8B4(void* self);
 void fn_800590E4(void* obj);
@@ -76,7 +76,7 @@ extern "C" void* fn_1_11AA4(void* self) {
     rec = *(char**)(s + 0x24);
     if (i == *(s32*)(rec + 0x14)) {
         // past the last bit: grow the list, then build a new item
-        fn_800FA0E8(i + 1);
+        fn_800FA0E8(rec, i + 1);
         fn_8005BAB8(*(void**)(s + 0x20), i + 1);
         void* r29 = fn_8005A8B4(self);
         obj_release(sp8);

@@ -38,7 +38,7 @@ void* fn_8001C414(igS32 index);
 void* fn_8001C9A4();
 void* fn_8001C948();
 void* fn_8001C8EC();
-void* fn_80056AE8();
+void* fn_80056AE8(void*);
 void fn_800590E4(igObject* object);
 void fn_8006BD54(void* block, void* chunk);
 void fn_80062D70(void* config, igS32 mode, const char* name, void* value,
@@ -208,7 +208,7 @@ extern "C" void fn_8004FF48(void* self) {
             fn_800622D8(ctx->_38, 2, buffer, &sp48, names + 0x1E4, 0);
             void* meta = 0;
             if (sp48 != 0 && *(char*)sp48 != 0) {
-                meta = fn_80056AE8();
+                meta = fn_80056AE8((void*)sp48);
                 if (meta == 0)
                     meta = lbl_80232948;
             }
@@ -223,7 +223,7 @@ extern "C" void fn_8004FF48(void* self) {
             if (object == 0) {
                 void* meta;
                 if (lbl_802329E4 != 0) {
-                    meta = fn_80056AE8();
+                    meta = fn_80056AE8((void*)lbl_802329E4);
                     if (meta == 0)
                         meta = lbl_80232948;
                 } else {
