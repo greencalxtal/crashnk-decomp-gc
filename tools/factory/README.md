@@ -57,9 +57,9 @@ the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rat
 
 **Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep; lists are replaced whole) until
 its `until` epoch, then the file's normal values apply again with no action. Current boost (until the end of
-2027-01-03 CET, while the Claude plan has double usage): 8 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
-usage probe every 5 min, and no Haiku: Opus 5.6 at high effort takes hot code, retries and failed
-gates; Sonnet 5.6 at high effort takes the rest (all cold code). Remove the key to end it early.
+2027-01-03 CET, while the Claude plan has double usage): 4 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
+usage probe every 5 min, and no Haiku: Sonnet 5.6 at medium effort takes every first attempt;
+Opus 5.6 at high effort takes only retries and failed gates. Remove the key to end it early.
 
 ## Claude Desktop (since 2026-12-20)
 
