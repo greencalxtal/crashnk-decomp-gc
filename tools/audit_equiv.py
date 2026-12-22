@@ -35,6 +35,17 @@ source changed since <rev> (git diff, so merged and uncommitted edits both
 count, plus untracked files), which is what a worker needs before committing
 instead of re-auditing every Equivalent unit in the tree.
 
+`--protos` is a separate pass for calls that lost an argument: C++ `f()` means
+no parameters, so `fn_800590E4()` compiles while retail has the object in r3.
+It compares each prototype in an Equivalent unit with the registers the callee
+reads before writing them (`reads`; `gap` when it skips a lower register, which
+is often an uninitialised read), then with its definition or the other
+units' prototypes when an indirect call may read the rest (`forwards`); `-v`
+adds the ones the callee ignores (`unused`).
+
+    python3 tools/audit_equiv.py --protos --top 200
+    python3 tools/audit_equiv.py --protos --unit rel_5950c
+
 Run `python3 configure.py && ninja` first: the equivalent objects and the asm
 must be current.
 """
@@ -875,6 +886,309 @@ def equivalent_units():
     return out
 
 
+# --- prototype check (--protos) ---------------------------------------------
+# Argument registers as bits: r3..r10 are bits 0..7, f1..f8 bits 8..15.
+ARG_BIT = {**{f"r{n}": 1 << (n - 3) for n in range(3, 11)},
+           **{f"f{n}": 1 << (n + 7) for n in range(1, 9)}}
+ALL_ARGS = 0xFFFF
+# instructions whose first operand is read, not written
+READS_FIRST = re.compile(r"^(?:st|psq_st|cmp|fcmp|ps_cmp|mt|dcb|icb|tw|b)")
+LIVE_ASM = re.compile(r"\s*/\*[^*]*\*/\s*(\S+)\s*(.*)")
+FLOAT_TYPE = re.compile(r"\b(?:f32|f64|float|double)\b")
+WIDE_TYPE = re.compile(r"\b(?:[us]64|long\s+long)\b")
+NOT_A_TYPE = re.compile(r"\b(?:return|else|do|goto|new|delete|case|throw|typedef|if|while)\b")
+
+
+def live_blocks(lines):
+    """Basic blocks of one retail function: [items, successors]; an item is
+    (read mask, write mask, callee or None)."""
+    blocks, labels, targeted = [[[], []]], {}, set()
+    dispatch = []
+    open_block = True
+
+    def split(fallthrough):
+        nonlocal open_block
+        blocks.append([[], []])
+        if fallthrough:
+            blocks[-2][1].append(len(blocks) - 1)
+        open_block = True
+
+    for line in lines:
+        if LABEL.match(line.strip()):
+            split(open_block)
+            labels[line.strip()[:-1]] = len(blocks) - 1
+            continue
+        m = LIVE_ASM.match(line)
+        if not m:
+            continue
+        mnem, ops = m[1].rstrip("+-"), m[2]
+        items, succ = blocks[-1]
+        if mnem in ("bctrl", "blrl"):
+            items.append((0, ALL_ARGS, "*"))
+        elif mnem == "bctr":
+            dispatch.append(len(blocks) - 1)
+            items.append((0, 0, "*tail"))
+            split(False)
+            open_block = False
+        elif mnem in ("blr", "rfi"):
+            split(False)
+            open_block = False
+        elif mnem.startswith("b") and not mnem.endswith("lr"):
+            target = ops.split(",")[-1].strip()
+            if target.startswith(".L_"):
+                succ.append(target)
+                targeted.add(target)
+            elif target and not IGNORE_CALL.match(target):
+                items.append((0, ALL_ARGS if mnem == "bl" else 0, target.strip('"')))
+            if mnem != "bl":
+                split(mnem != "b")
+                open_block = mnem != "b"
+        else:
+            regs = [ARG_BIT.get(t, 0) for t in re.findall(r"(?<![\w.$@])[rf]\d+\b", ops)]
+            if not any(regs):
+                continue
+            write = 0
+            if not READS_FIRST.match(mnem):
+                write = regs[0]
+                if not mnem.startswith("rlwimi"):
+                    regs = regs[1:]
+            read = 0
+            for r in regs:
+                read |= r
+            items.append((read, write, None))
+    # a jump table reaches the labels no branch names
+    table = [b for name, b in labels.items() if name not in targeted]
+    for b in dispatch:
+        blocks[b][1].extend(table)
+    for b in blocks:
+        b[1] = [labels[x] if isinstance(x, str) else x for x in b[1]
+                if not isinstance(x, str) or x in labels]
+    return blocks
+
+
+def live_in(blocks, known, indirect):
+    """Argument registers read before being written, given the callees'."""
+    live = [0] * len(blocks)
+    changed = True
+    while changed:
+        changed = False
+        for n in range(len(blocks) - 1, -1, -1):
+            items, succ = blocks[n]
+            cur = 0
+            for t in succ:
+                cur |= live[t]
+            for read, write, callee in reversed(items):
+                if callee is not None:
+                    read = indirect if callee[0] == "*" else known.get(callee, 0)
+                cur = cur & ~write | read
+            if cur != live[n]:
+                live[n] = cur
+                changed = True
+    return live[0]
+
+
+def stale_args(blocks):
+    """(callee, registers an earlier call clobbered on every path) per call: a
+    caller that leaves one like that is not passing an argument in it."""
+    stale = [None] * len(blocks)
+    stale[0] = 0
+    queue = [0]
+    calls = {}
+    while queue:
+        n = queue.pop()
+        cur = stale[n]
+        for at, (_, write, callee) in enumerate(blocks[n][0]):
+            if callee is None:
+                cur &= ~write
+            else:
+                calls[n, at] = (callee, cur)
+                if write:           # r3 and f1 hold the result
+                    cur = ALL_ARGS & ~(ARG_BIT["r3"] | ARG_BIT["f1"])
+        for t in blocks[n][1]:
+            new = cur if stale[t] is None else stale[t] & cur
+            if new != stale[t]:
+                stale[t] = new
+                queue.append(t)
+    return calls.values()
+
+
+def retail_args():
+    """Function -> (registers it reads, registers that may also reach an
+    indirect call unchanged, variadic), to a fixpoint over the call graph.
+    A register that some caller leaves stale is not an argument."""
+    funcs, variadic = {}, set()
+    for root in (ASM, REL_ASM):
+        for f in root.rglob("*.s"):
+            text = f.read_text(errors="ignore")
+            for m in re.finditer(r"^\.fn \"?([^\s,\"]+)\"?.*\n((?:.*\n)*?)\.endfn", text, re.M):
+                if m[1] in funcs:
+                    continue
+                lines = m[2].splitlines()
+                funcs[m[1]] = live_blocks(lines)
+                if any("bne cr1," in ln for ln in lines[:12]):
+                    variadic.add(m[1])
+    callers = {}
+    for name, blocks in funcs.items():
+        for items, _ in blocks:
+            for _, _, callee in items:
+                if callee in funcs:
+                    callers.setdefault(callee, set()).add(name)
+    garbage = {}
+    for blocks in funcs.values():
+        for callee, stale in stale_args(blocks):
+            garbage[callee] = garbage.get(callee, 0) | stale
+    out = []
+    for indirect in (0, ALL_ARGS):
+        known = {}
+        queue = set(funcs)
+        while queue:
+            name = queue.pop()
+            live = live_in(funcs[name], known, indirect) & ~garbage.get(name, 0)
+            if name in variadic:
+                live = 1
+            elif not indirect:
+                # f8 read without f1..f7 is an uninitialised register (the w
+                # of a vector copy), not an eighth float argument
+                floats = live >> 8
+                live = live & 0xFF | (floats & ~(floats + 1) & (floats ^ floats + 1)) << 8
+            if live != known.get(name, 0):
+                queue.update(callers.get(name, ()))
+            known[name] = live
+        out.append(known)
+    return {n: (out[0][n], out[1][n], n in variadic) for n in funcs}
+
+
+def split_params(text):
+    out, depth, cur = [], 0, ""
+    for ch in text:
+        depth += (ch in "(<[") - (ch in ")>]")
+        if ch == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out = [p.strip() for p in out + [cur]]
+    return [p for p in out if p and p != "void"]
+
+
+def declarations(path, names):
+    """(function, int registers, float registers, variadic, is definition,
+    line) of every prototype in a source file, plus the names it uses."""
+    text = path.read_text(errors="ignore")
+    blank = lambda m: re.sub(r"[^\n]", " ", m[0])
+    text = re.sub(r"/\*.*?\*/|//[^\n]*", blank, text, flags=re.S)
+    uses = Counter(re.findall(r"\b\w+\b", text))
+    text = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", blank, text, flags=re.M)
+    text = re.sub(r'extern\s*"C(?:\+\+)?"|__declspec\s*\([^()]*(?:\([^()]*\))?[^()]*\)', blank, text)
+    out = []
+    for m in re.finditer(r"\b(\w+)\s*\(", text):
+        if m[1] not in names:
+            continue
+        start = max(text.rfind(c, 0, m.start()) for c in ";{}")
+        prefix = text[start + 1:m.start()].strip()
+        if not re.fullmatch(r"[\w\s*&]*\w[\w\s*&]*", prefix) or NOT_A_TYPE.search(prefix):
+            continue
+        depth, end = 1, m.end()
+        while end < len(text) and depth:
+            depth += (text[end] == "(") - (text[end] == ")")
+            end += 1
+        after = text[end:end + 40].lstrip()
+        if not after.startswith((";", "{", ",", "throw")):
+            continue
+        ints = floats = 0
+        params = split_params(text[m.end():end - 1])
+        for p in params:
+            if p == "...":
+                continue
+            by_value = not re.search(r"[*&(\[]", p)
+            if by_value and FLOAT_TYPE.search(p):
+                floats += 1
+            elif by_value and WIDE_TYPE.search(p):
+                ints += ints % 2 + 2
+            else:
+                ints += 1
+        out.append((m[1], min(ints, 8), min(floats, 8), "..." in params,
+                    after.startswith("{"), text.count("\n", 0, m.start()) + 1))
+        uses[m[1]] -= 1
+    return out, uses
+
+
+def arg_counts(mask):
+    return (mask & 0xFF).bit_length(), (mask >> 8).bit_length()
+
+
+def audit_protos(args):
+    """List declarations in Equivalent units with fewer parameters than the
+    callee takes. The callee's retail code decides; its definition and the
+    other units' declarations settle what only an indirect call can read."""
+    retail = retail_args()
+    by_path = {}
+    paths = {p for ext in ("c", "cpp", "cp", "h", "hpp") for d in ("src", "include")
+             for p in (ROOT / d).rglob(f"*.{ext}")}
+    equiv = {src_path: src for src, src_path, _, _ in equivalent_units()}
+    for p in paths | {p for p in equiv if p.exists()}:
+        by_path[p] = declarations(p, retail)
+    definition, others = {}, {}
+    for p, (decls, _) in by_path.items():
+        for name, ints, floats, _, is_def, _ in decls:
+            others.setdefault(name, Counter())[(ints, floats)] += 1
+            if is_def:
+                definition[name] = (ints, floats)
+    changed = changed_sources(args.since) if args.since else None
+    rows, checked = [], 0
+    for p, (decls, uses) in sorted(by_path.items()):
+        rel = str(p.relative_to(ROOT))
+        if p not in equiv and p.suffix not in (".h", ".hpp") and not args.all_units:
+            continue
+        if (args.unit and args.unit not in rel) or (changed is not None and rel not in changed):
+            continue
+        for name, ints, floats, dots, is_def, line in decls:
+            if args.function and name != args.function:
+                continue
+            if not is_def and uses[name] <= 0 and p in equiv:
+                continue        # declared, never called
+            checked += 1
+            if dots:
+                continue
+            read, maybe, _ = retail[name]
+            need = arg_counts(read)
+            loose = arg_counts(maybe)
+            seen = [definition[name]] if name in definition else list(others[name])
+            top = (max(c[0] for c in seen), max(c[1] for c in seen))
+            if ints < need[0] or floats < need[1]:
+                # a hole below the missing register: often an uninitialised
+                # read in the callee, sometimes an argument it ignores
+                hole = (read & 0xFF) + 1 & (read & 0xFF)
+                kind, want = "gap" if hole and floats >= need[1] else "reads", need
+            elif ints < min(top[0], loose[0]) or floats < min(top[1], loose[1]):
+                kind, want = "forwards", (min(top[0], loose[0]), min(top[1], loose[1]))
+            elif args.verbose and (ints < top[0] or floats < top[1]):
+                kind, want = "unused", top
+            else:
+                continue
+            missing = max(want[0] - ints, 0) + max(want[1] - floats, 0)
+            rows.append((("reads", "gap", "forwards", "unused").index(kind), -missing, rel, line, {
+                "unit": rel, "line": line, "function": name, "kind": kind,
+                "definition": is_def, "uses": uses[name],
+                "declared": [ints, floats], "wanted": list(want),
+                "defined": definition.get(name),
+                "others": [[list(k), v] for k, v in others[name].most_common(4)]}))
+    rows = [r[-1] for r in sorted(rows, key=lambda r: r[:-1])]
+    kinds = Counter(r["kind"] for r in rows)
+    print(f"{checked} declarations checked, {len(rows)} with missing parameters "
+          f"({', '.join(f'{k} {v}' for k, v in kinds.items()) or 'none'}); counts are int+float")
+    for r in rows[:args.top]:
+        fmt = lambda c: f"{c[0]}+{c[1]}"
+        print(f"{r['kind']:<8} {r['function']:<28} {r['unit']}:{r['line']} "
+              f"{'defines' if r['definition'] else 'declares'} {fmt(r['declared'])}, "
+              f"wants {fmt(r['wanted'])}"
+              + (f", defined {fmt(r['defined'])}" if r["defined"] else "")
+              + f", all {' '.join(f'{fmt(k)}x{v}' for k, v in r['others'])}")
+    if args.json:
+        Path(args.json).write_text(json.dumps(rows, indent=1) + "\n")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--top", type=int, default=40, help="functions in the report")
@@ -888,7 +1202,13 @@ def main():
                     help="also score literal-pool and jump-table references")
     ap.add_argument("--since", metavar="REV", default=None,
                     help="only units whose source changed since this commit")
+    ap.add_argument("--protos", action="store_true",
+                    help="check prototypes for missing parameters instead")
+    ap.add_argument("--all-units", action="store_true",
+                    help="with --protos: Matching units too")
     args = ap.parse_args()
+    if args.protos:
+        return audit_protos(args)
 
     if not OBJDUMP.exists():
         raise SystemExit(f"missing {OBJDUMP}; run scripts/fetch_tools.sh")
