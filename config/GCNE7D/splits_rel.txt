@@ -8175,13 +8175,19 @@ rel/twins/t_106510.cpp:
 	.ctors      start:0x00000520 end:0x00000524
 	.bss        start:0x00043D58 end:0x00043DC0 align:4
 
-auto/tu_106540.cpp:
-	.text       start:0x00106540 end:0x00106DEC
+rel/rel_106540.cpp:
+	.text       start:0x00106540 end:0x00106A44
+
+rel/rel_106a44.cpp:
+	.text       start:0x00106A44 end:0x00106B00
+
+rel/rel_106b00.cpp:
+	.text       start:0x00106B00 end:0x00106DEC
 
 rel/rel_106dec.cpp:
 	.text       start:0x00106DEC end:0x00106E48
 
-auto/tu_106e48.cpp:
+rel/rel_106e48.cpp:
 	.text       start:0x00106E48 end:0x00106E88
 
 rel/equiv_106e88.cpp:

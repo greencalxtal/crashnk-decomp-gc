@@ -2875,3 +2875,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
 | `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
 | `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |
+| `rel/rel_106540.cpp` | `fn_1_106540` | 1284 | 93.8 | sound entry constructor; retail keeps the string-table base and the constant column 7 in saved registers, mwcc rebuilds them (two fewer instructions; `audit_equiv` flags only the `li` order, same argument values) |
+| `rel/rel_106b00.cpp` | `fn_1_106B00` | 364 | 99.6 | play a sound entry; r26/r27 swapped (slot address and source) |
+| `rel/rel_106b00.cpp` | `fn_1_106C6C` | 384 | 87.3 | voice parameter update; same calls and clamp, FPR allocation and branch layout of the clamp differ |
