@@ -33,9 +33,9 @@ extern "C" f32 lbl_1_rodata_15B68;
 extern "C" f32 lbl_1_rodata_15B6C;
 extern "C" f32 lbl_1_rodata_15B70;
 
-extern "C" void fn_1_EFBC4(void* self);
+extern "C" void fn_1_EFBC4(void* self, void* mgr);
 extern "C" void fn_80007024(void* p, void* fn, void* arg, s32 a, s32 b);
-extern "C" void* fn_1_E56D0(void* a);
+extern "C" void* fn_1_E56D0(void* mgr, void* name);
 extern "C" s32 fn_1_9F9C(void* a, void* b);
 extern "C" void fn_1_EDD8C(void* a, s32 b);
 extern "C" void fn_800A8D9C(void* a, void* b, void* c, s32 d);
@@ -144,9 +144,11 @@ extern "C" void fn_1_F5720(void* self, void** arg1, void* arg2) {
 }
 
 // 0xF5AE4: constructor of the HUD map widget.
-extern "C" void fn_1_F5AE4(u8* self) {
-    void* obj;
-    fn_1_EFBC4(self);
+extern "C" void* fn_1_F5AE4(u8* self, void* mgr) {
+    u8* names = lbl_1_data_145A8;
+    f32 zero;
+    f32 one;
+    fn_1_EFBC4(self, mgr);
     PTR(self, 4) = lbl_1_data_14798;
     S32(self, 0x5C) = 0;
     S32(self, 0x60) = 0;
@@ -154,24 +156,33 @@ extern "C" void fn_1_F5AE4(u8* self) {
     S32(self, 0x70) = 0;
     fn_80007024(self + 0x74, (void*)fn_1_F5C4C, 0, 0x10, 2);
     FL(self, 0x6C) = lbl_1_rodata_15B70;
-    FL(self, 0x74) = lbl_1_rodata_15B3C;
-    FL(self, 0x78) = lbl_1_rodata_15B3C;
-    FL(self, 0x7C) = lbl_1_rodata_15B40;
-    FL(self, 0x80) = lbl_1_rodata_15B40;
-    FL(self, 0x84) = lbl_1_rodata_15B40;
-    FL(self, 0x88) = lbl_1_rodata_15B3C;
-    FL(self, 0x8C) = lbl_1_rodata_15B40;
-    FL(self, 0x90) = lbl_1_rodata_15B40;
-    FL(self, 0x98) = lbl_1_rodata_15B3C;
-    FL(self, 0x9C) = lbl_1_rodata_15B3C;
+    zero = lbl_1_rodata_15B3C;
+    one = lbl_1_rodata_15B40;
+    FL(self, 0x74) = zero;
+    FL(self, 0x78) = zero;
+    FL(self, 0x7C) = one;
+    FL(self, 0x80) = one;
+    FL(self, 0x84) = one;
+    FL(self, 0x88) = zero;
+    FL(self, 0x8C) = one;
+    FL(self, 0x90) = one;
+    FL(self, 0x98) = zero;
+    FL(self, 0x9C) = zero;
     U8(self, 0xB0) = 1;
-    obj = fn_1_E56D0(lbl_1_bss_3AEC0);
-    PTR(self, 0xA0) = obj;
-    ((void (*)(void*, void*))VFN(PTR(obj, 4), 0x10))(obj, lbl_1_bss_3AEC0);
-    ((void (*)(void*, void*, void*))VFN(PTR(obj, 4), 0xC))(
-        obj, lbl_1_data_145A8 + 0x114, lbl_1_data_145A8 + 0x11C);
-    fn_1_EDD8C(obj, fn_1_9F9C(lbl_1_data_145A8 + 0x124, lbl_1_data_145A8 + 0x130));
-    FL(self, 0xA4) = lbl_1_rodata_15B3C;
-    FL(self, 0xA8) = lbl_1_rodata_15B3C;
-    FL(self, 0xAC) = lbl_1_rodata_15B3C;
+    {
+        void* factory = lbl_1_bss_3AEC0;
+        PTR(self, 0xA0) = fn_1_E56D0(factory, names + 0x10C);
+        ((void (*)(void*, void*))VFN((u8*)PTR(self, 0xA0) + 4, 0x10))(PTR(self, 0xA0), factory);
+    }
+    ((void (*)(void*, void*, void*))VFN((u8*)PTR(self, 0xA0) + 4, 0xC))(
+        PTR(self, 0xA0), names + 0x114, names + 0x11C);
+    {
+        s32 id = fn_1_9F9C(names + 0x124, names + 0x130);
+        fn_1_EDD8C(PTR(self, 0xA0), id);
+    }
+    zero = lbl_1_rodata_15B3C;
+    FL(self, 0xA4) = zero;
+    FL(self, 0xA8) = zero;
+    FL(self, 0xAC) = zero;
+    return self;
 }

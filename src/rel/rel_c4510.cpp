@@ -29,16 +29,6 @@ struct Node {
     Node* next;    // 0x00
     u8 pad4[4];
     void* obj;     // 0x08
-    u8 padC[4];
-    Node* limit;   // 0x10
-};
-
-struct Range {
-    Node* head;    // 0x00
-    Node* cur;     // 0x04
-    u32 mask;      // 0x08
-    u8 id;         // 0x0C
-    u8 padD[3];
 };
 
 struct Vtbl {
@@ -87,6 +77,48 @@ struct Item {
     Item40* f40;   // 0x40
 };
 
+struct List;
+
+struct NodeRef {
+    Node* node;
+    NodeRef() {}
+    NodeRef(Node* n) : node(n) {}
+    friend u8 operator==(const NodeRef& a, const NodeRef& b) { return a.node == b.node; }
+    friend u8 operator!=(const NodeRef& a, const NodeRef& b) { return a.node != b.node; }
+};
+
+extern "C" NodeRef fn_1_2B4A0(List* list);   // end of list
+
+// Same iterator source as the matched fn_1_57228 (rel_564b4.cpp): the u8 layer
+// around the comparisons and the base class are what mwcc needs.
+static inline u8 Test(u8 value) { return value; }
+
+struct ListIt {
+    List* volatile list;
+    NodeRef cur;
+    ListIt() {}
+};
+
+struct Iterator : ListIt {
+    u32 mask;      // 0x08
+    u8 type;       // 0x0C
+
+    Iterator() {}
+    Iterator& operator=(const Iterator& o) { ListIt::operator=(o); mask = o.mask; type = o.type; return *this; }
+
+    void next(u32 filterMask, u8 filterType) {
+        cur.node = cur.node->next;
+        while (Test(cur != fn_1_2B4A0(list))) {
+            Item* object = (Item*)cur.node->obj;
+            if (filterMask == 0xFFFFFFFF || (filterMask & object->f38) ||
+                filterType == object->id) {
+                break;
+            }
+            cur.node = cur.node->next;
+        }
+    }
+};
+
 struct Peer {
     u8 pad0[0x90];
     s32 f90;       // 0x90
@@ -118,8 +150,7 @@ extern f32 lbl_1_rodata_153F8;
 
 void fn_1_C2BC0(void* self, void* stream);
 void fn_1_C3B54(void* self);
-void fn_1_2D79C(void* range, void* list, s32 mask, u8 id);
-void fn_1_2B4A0(void** out, Node* n);
+Iterator fn_1_2D79C(void* list, s32 mask, s32 id);
 u8 fn_1_13ACB4(s32 a, f32* vec, f32 f);
 u8 fn_1_DA6D4(void* mgr, u32 id, s32 a);
 void fn_1_27E48(void* o, s32 a);
@@ -147,42 +178,34 @@ void fn_1_C4510(Self* self, BitStream* s) {
     writeBits(s, swapped, 3);
 }
 
+// Retail reads the settings block again at every use.
+static inline Sub* settings() { return ((Mgr1ED2C*)lbl_1_bss_1ED2C)->f28; }
+
 void fn_1_C4660(Self* self) {
     if (self->f3C != 0) {
-        Sub* sub = ((Mgr1ED2C*)lbl_1_bss_1ED2C)->f28;
-        if (sub->b0E != 0 || sub->b0F != 0) {
-            Range range;
-            Node* limit;
-            fn_1_2D79C(&range, lbl_1_bss_967C, 8, 0xFF);
-            fn_1_2B4A0((void**)&limit, range.head);
-            while (range.cur != limit) {
-                Item* o = (Item*)range.cur->obj;
+        if (settings()->b0E != 0 || settings()->b0F != 0) {
+            Iterator it;
+            it = fn_1_2D79C(lbl_1_bss_967C, 8, 0xFF);
+            u8 type = it.type;
+            u32 mask = it.mask;
+            while (!Test(it.cur == fn_1_2B4A0(it.list))) {
+                Item* o = (Item*)it.cur.node->obj;
                 if (o->f40 != 0 && o->f3C < 5 && o->f3C >= 3) {
                     f32 pos[3];
                     pos[0] = o->x;
                     pos[1] = o->y;
                     pos[2] = o->z;
                     if (fn_1_13ACB4((s32)self->f3C, pos, lbl_1_rodata_153F4)) {
-                        if (self->f100 == (u32)o->f40->fDC) {
-                            if (sub->b0F != 0)
+                        if (o->f40->fDC == (s32)self->f100) {
+                            if (settings()->b0F != 0)
                                 self->vt->fn28(self);
                         } else {
-                            if (sub->b0E != 0)
+                            if (settings()->b0E != 0)
                                 self->vt->fn28(self);
                         }
                     }
                 }
-                range.cur = range.cur->next;
-                while (range.cur != limit) {
-                    Item* o2 = (Item*)range.cur->obj;
-                    if (range.mask == 0xFFFF)
-                        break;
-                    if (range.mask & o2->f38)
-                        break;
-                    if (range.id == o2->id)
-                        break;
-                    range.cur = range.cur->next;
-                }
+                it.next(mask, type);
             }
         }
     }

@@ -50,9 +50,9 @@ extern "C" void fn_1_172DF4(void* self) {
     fn_1_169A54(&end, *(void**)(lst + 4));
     void* cur;
     if (*(void**)(lst + 8) == end) {
-        cur = *(void**)(*(char**)(lst + 8) + 8);
-    } else {
         cur = 0;
+    } else {
+        cur = *(void**)(*(char**)(lst + 8) + 8);
     }
     while (cur != 0) {
         if (t1 - *(unsigned int*)(p + 0x20) < 1000u / *(unsigned int*)(p + 0x1C)) {
@@ -81,36 +81,36 @@ extern "C" void fn_1_172DF4(void* self) {
                 *(int*)((char*)v + 0x10) = 0;
                 *(int*)((char*)v + 0x0C) = 0;
                 fn_1_1756DC(p, cur);
-            }
-            fn_1_17502C(p, cur);
-            if (fn_1_171680(cur) == 0) {
-                char* l2 = *(char**)(p + 0x0C);
-                void* e5;
-                fn_1_169A54(&e5, *(void**)(l2 + 4));
-                if (*(void**)(l2 + 8) == e5) {
-                    *(void**)(l2 + 8) = *(void**)*(void**)(l2 + 8);
-                    void* e6;
-                    fn_1_169A54(&e6, *(void**)(l2 + 4));
+                fn_1_17502C(p, cur);
+                if (fn_1_171680(cur) == 0) {
+                    char* l2 = *(char**)(p + 0x0C);
+                    void* e5;
+                    fn_1_169A54(&e5, *(void**)(l2 + 4));
+                    if (*(void**)(l2 + 8) != e5) {
+                        *(void**)(l2 + 8) = *(void**)*(void**)(l2 + 8);
+                        void* e6;
+                        fn_1_169A54(&e6, *(void**)(l2 + 4));
+                    }
+                    fn_1_175C7C(p, cur, 2);
+                } else {
+                    fn_1_171094(cur, *(void**)(g + 0x18));
+                    fn_1_174754(p, cur);
+                    fn_1_170B24(cur, *(void**)(g + 0x18), *(unsigned char*)(p + 0x2D), 1);
                 }
-                fn_1_175C7C(p, cur, 2);
-            } else {
-                fn_1_171094(cur, *(void**)(g + 0x18));
-                fn_1_174754(p, cur);
-                fn_1_170B24(cur, *(void**)(g + 0x18), *(unsigned char*)(p + 0x2D), 1);
             }
         }
         char* l = *(char**)(p + 0x0C);
         void* e3;
         fn_1_169A54(&e3, *(void**)(l + 4));
         void* first = *(void**)(l + 8);
-        if (first != e3) {
+        if (first == e3) {
             cur = 0;
         } else {
             *(void**)(l + 8) = *(void**)first;
             void* e4;
             fn_1_169A54(&e4, *(void**)(l + 4));
             void* f2 = *(void**)(l + 8);
-            if (f2 != e4) {
+            if (f2 == e4) {
                 cur = 0;
             } else {
                 cur = *(void**)((char*)f2 + 8);

@@ -49,7 +49,9 @@ struct InnerC00 {
     u32 f10;  // 0x10
     u8 pad14[0x38 - 0x14];
     HolderC00* f38;  // 0x38
+    u8 pad3C[4];
     HolderC00* f40;  // 0x40
+    u8 pad44[0x58 - 0x44];
     f32 x, y, z;     // 0x58
     u8 pad64[0x8B0 - 0x64];
     s32 f8B0;  // 0x8B0
@@ -100,7 +102,7 @@ extern const f32 lbl_1_rodata_152F4;
 s32 fn_1_1031B8(void* h, void* d, VecC00* v, s32 a, s32 b, f32 f1, f32 f2,
                 ...);
 void fn_1_1032D0(void* h, s32 idx, VecC00* v, f32 f1, f32 f2, s32 c);
-void fn_1_103308(void* h);
+void fn_1_103308(void* h, s32 id);
 void fn_1_1035B0(void* h, VecC00* v, s32 a, s32 b);
 void fn_1_184708(void* a, void* b);
 s32 fn_1_59A10(u8 v);
@@ -198,7 +200,7 @@ void fn_1_C009C(SelfC00* self) {
             v.x = in->x;
             v.y = in->y;
             v.z = in->z;
-            fn_1_103308(h);
+            fn_1_103308(h, self->f14);
             fn_1_1031B8(h, lbl_1_data_11540 + 0x4C, &v, 0, 0,
                          lbl_1_rodata_152F4, lbl_1_rodata_152F0);
             self->f14 = -1;

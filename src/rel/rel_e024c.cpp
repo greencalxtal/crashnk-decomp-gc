@@ -109,7 +109,7 @@ void fn_1_E0280(Self* self, Item* a2, f32 radius) {
         range.cur = range.cur->next;
         while (range.cur != limit) {
             Item* o = (Item*)range.cur->obj;
-            if (range.mask == 0xFFFF)
+            if (range.mask == 0xFFFFFFFF)
                 break;
             if (range.mask & o->f38)
                 break;
@@ -139,7 +139,7 @@ void fn_1_E0280(Self* self, Item* a2, f32 radius) {
         range.cur = range.cur->next;
         while (range.cur != limit) {
             Item* o2 = (Item*)range.cur->obj;
-            if (range.mask == 0xFFFF)
+            if (range.mask == 0xFFFFFFFF)
                 break;
             if (range.mask & o2->f38)
                 break;

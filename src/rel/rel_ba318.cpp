@@ -62,9 +62,9 @@ extern void* lbl_1_bss_12C5C;
 extern Mgr* lbl_1_bss_43CDC;
 extern FrameHolder* lbl_1_bss_84C0;
 
-void fn_1_B7600(void* self);
+void fn_1_B7600(void* self, s32 arg1, s32 arg2, s32 a, s32 b);
 void fn_1_B763C(void* self, s32 flags);
-void fn_1_B769C(void* self, void* p);
+void fn_1_B769C(void* self);
 void* fn_1_68E30(void* pool, void* name, s32 a, s32 b);
 void fn_1_69010(void* pool, void* object);
 void fn_1_4F430(void* object);
@@ -77,10 +77,10 @@ s32 fn_1_1031B8(void* mgr, void* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
 void fn_1_1032D0(void* mgr, s32 id, f32* pos, s32 a, f32 c, f32 d);
 void fn_1_103308(void* mgr, s32 id);
 
-void* fn_1_BA318(void* arg0) {
+void* fn_1_BA318(void* arg0, s32 arg1, s32 arg2) {
     Weapon* self = (Weapon*)arg0;
 
-    fn_1_B7600(self);
+    fn_1_B7600(self, arg1, arg2, 0xE, 0x25);
     *(void**)((u8*)self + 4) = &lbl_1_data_11200;
     self->unk40 = 0;
     self->unk44 = -1;
@@ -93,7 +93,7 @@ void* fn_1_BA318(void* arg0) {
 void fn_1_BA3A0(Weapon* self) {
     Mgr* mgr;
 
-    fn_1_B769C(self, &lbl_1_data_111A0);
+    fn_1_B769C(self);
     fn_1_6C33C(self->stream, self->pos);
     fn_1_6C3A8(self->stream, self->dir);
     fn_1_6C4C0(self->stream);
@@ -113,7 +113,7 @@ void fn_1_BA3A0(Weapon* self) {
         fn_1_1032D0(mgr, self->unk48, self->pos, 0, lbl_1_rodata_15238,
                     lbl_1_rodata_1523C);
     if (self->unk44 != -1)
-        fn_1_1032D0(mgr, self->unk44, self->pos, 0, (f32)self->unk40,
+        fn_1_1032D0(mgr, self->unk44, self->pos, 0, (f32)(s32)self->unk40,
                     lbl_1_rodata_1523C);
     self->unk40 += lbl_1_bss_84C0->unk4->unk8;
 }
@@ -141,8 +141,8 @@ void fn_1_BA540(Weapon* self) {
         fn_1_B763C(self, 0);
     }
     {
-        void* vt = *(void**)self;
-        (*(void (**)(void*, void*))((u8*)vt + 0x2C))(self, self);
+        void* owner = *(void**)self;
+        (*(void (**)(void*, void*))(*(u8**)owner + 0x2C))(owner, self);
     }
 }
 }
