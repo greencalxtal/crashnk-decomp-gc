@@ -51,7 +51,8 @@ static inline void releaseItems(List* list) {
 }
 
 static inline void clearItems(List* list) {
-    for (s32 i = 0; i < list->count; i++) {
+    s32 n = list->count;
+    for (s32 i = 0; i < n; i++) {
         list->items[i] = 0;
     }
     list->count = 0;

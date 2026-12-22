@@ -5,6 +5,7 @@
 // count (+0x384) and five reference-counted lists from +0x660 on. The same
 // storage is reached through lbl_1_bss_5361C (+0x384) and lbl_1_bss_53928
 // (+0x690) in fn_1_1D9718, as in retail.
+// EQUIVALENT, not matching: fn_1_1D9824 (docs/EQUIVALENT.md).
 // Names are local placeholders: only offsets, call targets and the refcount
 // protocol are verified from retail.
 
@@ -128,18 +129,17 @@ extern "C" void fn_1_1D9718(Node* self) {
     }
 }
 
-// Retail reads `list` uninitialised (r27) when `keepCount` is set.
+// Retail sets `list` (r27) only when `keepCount` is clear and reads it
+// uninitialised otherwise; here it is always set.
 extern "C" void fn_1_1D9824(Node* self, u8 keepCount) {
     SceneState* state = &lbl_1_bss_53298;
-    List* list;
+    List* list = self->list1C;
 
     fn_80058A2C(self, keepCount);
     state->scene = self;
     state->nodeCount = 0;
     if (!keepCount) {
-        List* nodes = self->list1C;
-        list = nodes;
-        for (s32 i = 0; i < nodes->count; i++) {
+        for (s32 i = 0; i < list->count; i++) {
             Ref<Node> node(cast(self->list1C->items[i], lbl_1_bss_53260));
             if (node != 0) {
                 state->nodeCount++;
