@@ -7619,7 +7619,7 @@ rel/twins/t_0ee3e8.cpp:
 rel/rel_0ee418.cpp:
 	.text       start:0x000EE418 end:0x000EF3D4
 
-auto/tu_0ef3d4.cpp:
+rel/rel_0ef3d4.cpp:
 	.text       start:0x000EF3D4 end:0x000EFAEC
 
 rel/twins/t_0efaec.cpp:
@@ -7630,7 +7630,7 @@ rel/twins/t_0efb94.cpp:
 	.ctors      start:0x000004C8 end:0x000004CC
 	.bss        start:0x0003CA78 end:0x0003CE24
 
-auto/tu_0efbc4.cpp:
+rel/rel_0efbc4.cpp:
 	.text       start:0x000EFBC4 end:0x000F02FC
 
 rel/twins/t_0f02fc.cpp:

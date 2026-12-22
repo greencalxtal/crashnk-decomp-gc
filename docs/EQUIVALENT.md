@@ -2886,3 +2886,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_e9578.cpp` | `fn_1_E9924` | 460 | 95.0 | show a named screen: same calls; register choice and the inlined cast/count block |
 | `rel/rel_e9578.cpp` | `fn_1_E9AF0` | 424 | 95.7 | load a named screen: same calls; register choice in the loop |
 | `rel/rel_e9578.cpp` | `fn_1_E9C98` | 240 | 95.7 | first item of a named screen: same code; register choice |
+| `rel/rel_0ef3d4.cpp` | `fn_1_EF3D4` | 224 | 97.5 | texture message: same compares, lookup into a smart pointer, fn_1_EF64C, release, else fn_1_EED88; block layout and reloads differ |
+| `rel/rel_0ef3d4.cpp` | `fn_1_EF5C4` | 136 | 99.7 | same child list rebuild; one instruction operand differs |
+| `rel/rel_0ef3d4.cpp` | `fn_1_EF64C` | 324 | 88.8 | same texture assignment, image update, colour refresh and child list rebuild; register allocation differs |
+| `rel/rel_0ef3d4.cpp` | `fn_1_EF790` | 384 | 99.8 | same rectangle store and four mirror cases; register or stack slot difference |
+| `rel/rel_0ef3d4.cpp` | `fn_1_EF910` | 172 | 99.5 | same size store, image resize and colour refresh; register difference |
+| `rel/rel_0efbc4.cpp` | `fn_1_EFE38` | 240 | 97.7 | same release of the looked-up node and reassignment of +0x58; reloads differ |
+| `rel/rel_0efbc4.cpp` | `fn_1_EFFB8` | 836 | 90.0 | same recursive node search with identical refcounting; register allocation differs |
