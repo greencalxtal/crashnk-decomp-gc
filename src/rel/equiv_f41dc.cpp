@@ -38,9 +38,9 @@ extern "C" f32 lbl_1_rodata_15B44;
 extern "C" f32 lbl_1_rodata_15B48;
 extern "C" f32 lbl_1_rodata_15B4C;
 
-extern "C" void fn_1_ED344(void* self);
+extern "C" void fn_1_ED344(void* self, u8 a);
 extern "C" void fn_1_EFC8C(void* self, s32 a);
-extern "C" void fn_1_EFDCC(void* self);
+extern "C" void fn_1_EFDCC(void* self, char* name, void* value);
 extern "C" s32 fn_1_1031B8(void* mgr, void* name, s32 a, s32 b, s32 c, f32 f1,
                          f32 f2);
 extern "C" void fn_1_103308(void* mgr, s32 id);
@@ -72,9 +72,9 @@ extern "C" void fn_800A68D8(void* m, void* b);
 extern "C" void* fn_1_F41DC(void* self, s16 a1) {
     if (self) {
         PTR(self, 4) = lbl_1_data_147D0;
-        ((void (*)(void*, void*))VFN(PTR(PTR(self, 0), 0), 0x2C))(
+        ((void (*)(void*, void*))VFN(PTR(self, 0), 0x2C))(
             PTR(self, 0), PTR(self, 0x74));
-        ((void (*)(void*, void*))VFN(PTR(PTR(self, 0), 0), 0x2C))(
+        ((void (*)(void*, void*))VFN(PTR(self, 0), 0x2C))(
             PTR(self, 0), PTR(self, 0x78));
         if (S32(self, 0x80) != -1) {
             fn_1_103308(lbl_1_bss_43CDC, S32(self, 0x80));
@@ -95,7 +95,7 @@ extern "C" void* fn_1_F41DC(void* self, s16 a1) {
 // 0xF4384: show/hide the screen id at +0x80 from the fade value and the
 // on/off flag.
 extern "C" void fn_1_F4384(void* self, u8 arg) {
-    fn_1_ED344(self);
+    fn_1_ED344(self, arg);
     if (arg) {
         if (FL(self, 0x84) > lbl_1_rodata_15B3C) {
             if (FL(self, 0x84) < FL(self, 0x88)) {
@@ -116,7 +116,7 @@ extern "C" void fn_1_F4384(void* self, u8 arg) {
     } else {
         if (S32(self, 0x80) != -1) {
             if (U8(self, 0x8C) != 0 &&
-                FL(self, 0x84) > lbl_1_rodata_15B3C)
+                FL(self, 0x84) <= lbl_1_rodata_15B3C)
                 fn_1_1031B8(lbl_1_bss_43CDC, lbl_1_data_14668, 0, 0, 0,
                             lbl_1_rodata_15B3C, lbl_1_rodata_15B40);
             fn_1_103308(lbl_1_bss_43CDC, S32(self, 0x80));
@@ -127,7 +127,7 @@ extern "C" void fn_1_F4384(void* self, u8 arg) {
 
 // 0xF450C: option callback, toggles the +0x5C flag from the option name.
 extern "C" void fn_1_F450C(void* self, char* name, void* value) {
-    fn_1_EFDCC(self);
+    fn_1_EFDCC(self, name, value);
     if (strcmp(name, (char*)lbl_1_data_145A8 + 0xF0) == 0) {
         if (fn_8003D81C(value, lbl_1_data_145A8 + 0xFC) == 0)
             U8(self, 0x5C) = 1;
@@ -151,7 +151,7 @@ extern "C" void fn_1_F45A0(u8* self) {
     r31 = fn_1_4EDD8(lbl_1_bss_12C5C, S32(self, 0x1C));
     r3 = fn_1_4EDC8(lbl_1_bss_12C5C, S32(self, 0x1C));
     if (r3 == 0) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+        ((void (*)(void*, s32))VFN((u8*)self + 4, 0x2C))(self, 0);
         return;
     }
     {
@@ -171,14 +171,14 @@ extern "C" void fn_1_F45A0(u8* self) {
             goto L_46CC;
     }
     if (U8(self, 0x5C) == 0) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+        ((void (*)(void*, s32))VFN((u8*)self + 4, 0x2C))(self, 0);
         FL(self, 0x84) = lbl_1_rodata_15B3C;
         return;
     }
     goto L_4764;
 L_46CC:
     if (!(FL(self, 0x84) > lbl_1_rodata_15B3C)) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+        ((void (*)(void*, s32))VFN((u8*)self + 4, 0x2C))(self, 0);
         return;
     }
     {
@@ -189,11 +189,11 @@ L_46CC:
         if (((flag == 0) & (state == 5)) != 0)
             goto L_4764;
     }
-    ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+    ((void (*)(void*, s32))VFN((u8*)self + 4, 0x2C))(self, 0);
     FL(self, 0x84) = lbl_1_rodata_15B3C;
     return;
 L_4764:
-    ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 1);
+    ((void (*)(void*, s32))VFN((u8*)self + 4, 0x2C))(self, 1);
     if (PTR(self, 0x70) != 0) {
         s32 v = 0;
         if (PTR(PTR(self, 0x70), 0x1C) != 0)
