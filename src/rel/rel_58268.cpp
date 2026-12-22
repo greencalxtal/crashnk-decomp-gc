@@ -28,7 +28,7 @@ typedef float f32;
         if (_o != 0) {                        \
             W(_o, 4) = W(_o, 4) - 1;          \
             if ((W(_o, 4) & 0x7FFFFF) == 0) { \
-                fn_800590E4();                \
+                fn_800590E4(_o);              \
             }                                 \
         }                                     \
     } while (0)
@@ -92,7 +92,7 @@ void fn_1_5821C(void* p);
 void fn_1_57614(void* p);
 void fn_1_59508(void* p);
 void fn_1_5950C(void* p);
-void fn_800590E4();
+void fn_800590E4(void*);
 void* fn_800F5AD0(s32 a);
 void* fn_1_1F71A8(s32 a);
 u32 fn_1_1DC6FC();
@@ -137,70 +137,67 @@ extern "C" void fn_1_58268(void* self) { fn_1_5821C((u8*)self - 0x30); }
 
 extern "C" void fn_1_58270(void* self) { fn_1_57614((u8*)self - 0x30); }
 
+// Owning reference: retail keeps each one on the stack and releases it at scope end.
+struct Ref {
+    void* p;
+    Ref(void* o) : p(o) {}
+    ~Ref() { REL(p); }
+    operator void*() const { return p; }
+};
+
 extern "C" s32 fn_1_58278(void* self) {
     s32 ctx = S(lbl_1_bss_730, 0x64);
-    void* a = fn_800F5AD0(ctx);
-    void* b = fn_1_1F71A8(ctx);
+    Ref a(fn_800F5AD0(ctx));
+    Ref b(fn_1_1F71A8(ctx));
     u32 hi = fn_1_1DC6FC();
-    void* t;
 
     if (!(W(self, 0x14) & 0x20) || (((W(self, 0x18) >> 5) & 1) != 1)) {
-        t = fn_80089F80(ctx);
-        VC1(t, 0x74, 1);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_80089F80(ctx));
+        VC1(t.p, 0x74, 1);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 0x40) || ((W(self, 0x18) >> 6) & 1)) {
-        t = fn_80089144(ctx);
-        VC1(t, 0x74, 4);
-        VC1(t, 0x78, 5);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_80089144(ctx));
+        VC1(t.p, 0x74, 4);
+        VC1(t.p, 0x78, 5);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 2) || ((W(self, 0x18) >> 1) & 1)) {
-        t = fn_800924F0(ctx);
-        VC1(t, 0x74, 0);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_800924F0(ctx));
+        VC1(t.p, 0x74, 0);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 0x10) || ((W(self, 0x18) >> 4) & 1)) {
-        t = fn_8008BA80(ctx);
-        VC1(t, 0x78, 0);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_8008BA80(ctx));
+        VC1(t.p, 0x78, 0);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 1) || ((W(self, 0x18) & 1) != 1) || (hi == 0)) {
-        t = fn_8009ACD8(ctx);
-        VC1(t, 0x58, 0);
-        VC1(t, 0x74, hi != 0);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_8009ACD8(ctx));
+        VC1(t.p, 0x58, 0);
+        VC1(t.p, 0x74, hi != 0);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 4) || ((W(self, 0x18) >> 2) & 1)) {
-        t = fn_8008CC54(ctx);
-        VC1(t, 0x74, 0);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_8008CC54(ctx));
+        VC1(t.p, 0x74, 0);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
     if (!(W(self, 0x14) & 8) || (((W(self, 0x18) >> 3) & 1) != 1)) {
-        t = fn_8008C8E0(ctx);
-        VC1(t, 0x74, 1);
-        fn_8005B9F8(P(a, 0x20), t);
-        REL(t);
+        Ref t(fn_8008C8E0(ctx));
+        VC1(t.p, 0x74, 1);
+        fn_8005B9F8(P(a.p, 0x20), t);
     }
-    t = fn_80098284(ctx);
-    VC1(t, 0x58, 0);
-    VC1(t, 0x78, hi);
-    fn_8005B9F8(P(a, 0x20), t);
+    Ref t(fn_80098284(ctx));
+    VC1(t.p, 0x58, 0);
+    VC1(t.p, 0x78, hi);
+    fn_8005B9F8(P(a.p, 0x20), t);
     P(self, 0x10) = t;
-    VC2(a, 0x64, 0x40, 1);
+    VC2(a.p, 0x64, 0x40, 1);
     fn_80112E94(P(self, 0), a);
     fn_80112E94(a, b);
     P(self, 0xC) = b;
     P(self, 0) = P(self, 0xC);
-    REL(t);
-    REL(b);
-    REL(a);
     return 1;
 }
 

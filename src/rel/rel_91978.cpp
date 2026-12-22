@@ -39,7 +39,7 @@ void fn_1_99E58(int a, int b, void* c);
 u8 fn_1_C15BC(void* set, int bit);
 void fn_1_C1604(void* set, int bit, int v);
 int fn_1_196CF0(u32 a, int b, int c);
-u8 fn_8005A5AC(int a);
+u8 fn_8005A5AC(int obj, int type);
 void fn_1_91EB4(void* p);
 void fn_1_92038(void* k, int idx, f32 t);
 void fn_1_9297C(void* k);
@@ -164,10 +164,10 @@ extern "C" void fn_1_91EB4(void* k) {
     u32 h = *(u32*)(lbl_1_bss_2C318 + 4);
     if (h) {
         int v = fn_1_196CF0(h, lbl_1_bss_4A100, 0);
-        if (!(v && fn_8005A5AC(lbl_1_bss_4A100))) v = 0;
+        if (!(v && fn_8005A5AC(v, lbl_1_bss_4A100))) v = 0;
         I(k, 0xA8) = v;
         v = fn_1_196CF0(h, lbl_1_bss_4A0F8, 0);
-        if (!(v && fn_8005A5AC(lbl_1_bss_4A0F8))) v = 0;
+        if (!(v && fn_8005A5AC(v, lbl_1_bss_4A0F8))) v = 0;
         I(k, 0xAC) = v;
     }
 }

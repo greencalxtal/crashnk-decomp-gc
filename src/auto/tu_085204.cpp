@@ -10,7 +10,7 @@
 //  - fn_1_8526C's first fn_1_179780 call keeps the reader returned by
 //    fn_1_6EE4 in r3 (rows 1, cols 0 then 1).
 //  - The +0x24 result is the slot-0x1C call on the +0 object with
-//    0xC, replaced by fn_1_83F34(obj, count) when non-zero.
+//    0xC, replaced by fn_1_83F34(new object, allocator, count) when non-zero.
 //  - Teardown matches fn_1_84EE0: fn_1_179630(reader, -1), then slot
 //    0x2C on *(reader) with the reader as argument.
 //
@@ -66,7 +66,7 @@ s32 fn_1_179780(void* reader, s32 row, s32 col);
 void fn_1_179B38(void* reader, s32 row, s32 col, char* out, s32 size);
 float fn_1_1798B0(void* reader, s32 row, s32 col);
 void fn_1_179630(void* reader, s32 flags);
-s32 fn_1_83F34(void* obj, s32 count);
+s32 fn_1_83F34(s32 obj, void* alloc, s32 count);
 s32 fn_1_81224(char* s, void* p14, s32 v);
 s32 fn_1_812AC(char* s);
 s32 fn_8003D81C(char* a, char* b);
@@ -87,7 +87,7 @@ extern "C" void fn_1_8526C(Obj* self) {
     AllocObj* alloc = self->alloc;
     s32 result = ((Slot1CFn)alloc->vtable->slots[7])(alloc, 0xC);
     if (result != 0) {
-        result = fn_1_83F34(alloc, self->count);
+        result = fn_1_83F34(result, alloc, self->count);
     }
     self->field24 = result;
     self->floats0C = (float*)((Slot20Fn)alloc->vtable->slots[8])(

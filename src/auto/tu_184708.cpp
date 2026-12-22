@@ -70,15 +70,15 @@ struct VtA {
     u8 pad00[0x5C];
     u64 (*fn5C)(void*);  // 0x5C
     u8 pad60[0x14];
-    void (*fn74)(void*);  // 0x74
+    void (*fn74)(void*, s64);  // 0x74
     void (*fn78)(void*);  // 0x78
     u8 pad7C[0x70];
-    void (*fnEC)(void*, s32, s32);  // 0xEC
+    void (*fnEC)(void*, s64);  // 0xEC
 };
 
 struct VtB {
     u8 pad00[0x74];
-    void (*fn74)(void*, s32, s32);  // 0x74
+    void (*fn74)(void*, s64);  // 0x74
 };
 
 // ---------------------------------------------------------------------------
@@ -409,7 +409,8 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
     S32(arg2, 0xDC) = S32(lbl_1_bss_498B0, 0x4A4);
     S32(arg2, 0xD8) = S32(lbl_1_bss_498B0, 0x4A0);
     if (((U32(lbl_1_bss_498B0, 0x4B4) ^ 0) | (U32(lbl_1_bss_498B0, 0x4B0) ^ 0)) != 0) {
-        ((VtA*)PTR(var_r27, 0))->fn74(var_r27);
+        ((VtA*)PTR(var_r27, 0))->fn74(
+            var_r27, mk64(U32(lbl_1_bss_498B0, 0x4B0), U32(lbl_1_bss_498B0, 0x4B4)));
     }
     u64 now = ((VtA*)PTR(arg1, 0))->fn5C(arg1);
     s32 now_hi = (s32)(now >> 32);
@@ -425,7 +426,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
     u32 var_r20;
     u32 var_r23;
     u32 var_r22;
-    if (mk64(now_hi, now_lo) - mk64(U32(arg2, 0x40), U32(arg2, 0x44)) >=
+    if (mk64(now_hi, now_lo) - mk64(U32(arg2, 0x40), U32(arg2, 0x44)) <
         mk64(U32(arg2, 0x100), U32(arg2, 0x104))) {
         var_r19 = U32(arg2, 0x48);
         var_r20 = U32(arg2, 0x4C);
@@ -439,7 +440,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
                 s64 v = mk64(var_r23, var_r22);
                 s64 lim = mk64(temp_r21, temp_r20);
                 s64 step = mk64(U32(arg2, 0x38), U32(arg2, 0x3C));
-                if (v - step < lim) {
+                if (lim < v - step) {
                     v = lim + step;
                 }
                 var_r23 = (u32)(v >> 32);
@@ -452,7 +453,8 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
                         s32 i = 0;
                         sp70 = S32(arg2, 0x170);
                         sp74 = S32(arg2, 0x174);
-                        void* entry = ARR(PTR(PTR(p, 0x18), 0x10), 0, void*)[temp_r24];
+                        void* entry = ARR(PTR(PTR(PTR(p, 0x18), 0x20), 0x10), 0,
+                                          void*)[temp_r24];
                         void* v25 = PTR(PTR(entry, 0x20), 0x18);
                         while (i < S32(v25, 0x8)) {
                             void* e = ARR(PTR(v25, 0x10), 0, void*)[i];
@@ -558,7 +560,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
             }
             if (item != 0) {
                 ((VtA*)PTR(item, 0))
-                    ->fnEC(item, S32(arg2, 0x38), S32(arg2, 0x3C));
+                    ->fnEC(item, mk64(U32(arg2, 0x38), U32(arg2, 0x3C)));
             }
         }
     }
@@ -581,7 +583,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
         var_r21_4 = 0;
     }
     if (var_r27 != 0) {
-        ((VtB*)PTR(var_r27, 0))->fn74(var_r27, (s32)var_r19, (s32)var_r20);
+        ((VtB*)PTR(var_r27, 0))->fn74(var_r27, mk64(var_r19, var_r20));
         if (var_r21_4 != 0) {
             f32 mat[16];
             f32 scale[3];
@@ -679,7 +681,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
         void** end = it + S32(vec, 0x8);
         for (; it < end; it++) {
             void* e = *it;
-            s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(e, 0x8)];
+            s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(e, 0x8)];
             sp10 = e;
             void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
             s32 n = S32(o, 0x8);
@@ -702,9 +704,9 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
         void* b = PTR(var_r27, 0x34);
         void* entry =
             ARR(PTR(PTR(PTR(arg0, 0x28), 0x20), 0x10), 0, void*)[temp_r24];
-        var_r18 = ARR(PTR(entry, 0x20), 0, void*)[0];
+        var_r18 = ARR(PTR(PTR(entry, 0x20), 0x10), 0, void*)[0];
         spC = var_r18;
-        s32 idx = S16(var_r18, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(var_r18, 0x8)];
+        s32 idx = S16(var_r18, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(var_r18, 0x8)];
         void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
         s32 n = S32(o, 0x8);
         if (n < S32(o, 0xC)) {
@@ -719,7 +721,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
     if (U8(arg2, 0x159) == 1) {
         void* b = PTR(var_r27, 0x34);
         void* e = PTR(lbl_1_bss_498B0, 0x4AC);
-        s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(e, 0x8)];
+        s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(e, 0x8)];
         sp8 = e;
         void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
         s32 n = S32(o, 0x8);
@@ -738,7 +740,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
     if (U8(arg2, 0x159) == 1) {
         void* b = PTR(var_r27, 0x34);
         void* e = PTR(lbl_1_bss_498B0, 0x4AC);
-        s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(e, 0x8)];
+        s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(e, 0x8)];
         void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
         void (*cb)(void*, u32) = (void (*)(void*, u32))PTR(o, 0x1C);
         if (cb != 0) {
@@ -768,7 +770,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
     if (var_r14_2 != 0) {
         void* b = PTR(var_r27, 0x34);
         s32 idx =
-            S16(var_r18, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(var_r18, 0x8)];
+            S16(var_r18, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(var_r18, 0x8)];
         void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
         void (*cb)(void*, u32) = (void (*)(void*, u32))PTR(o, 0x1C);
         if (cb != 0) {
@@ -788,7 +790,7 @@ s32 fn_1_184BC8(void* arg0, void* arg1, void* arg2) {
             void** it = end - 1;
             while (it >= items) {
                 void* e = *it;
-                s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S32(e, 0x8)];
+                s32 idx = S16(e, 0xA) + ARR(PTR(b, 0x44), 0, s32)[S16(e, 0x8)];
                 void* o = ARR(PTR(PTR(b, 0x10), 0x10), 0, void*)[idx];
                 void (*cb)(void*, u32) = (void (*)(void*, u32))PTR(o, 0x1C);
                 if (cb != 0) {

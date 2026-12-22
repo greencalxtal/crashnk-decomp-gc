@@ -23,12 +23,11 @@ typedef unsigned int u32;
 extern "C" {
 s32 fn_1_1DA200();
 void* fn_8005C2D4(void* p);
-void fn_800590E4();
+void fn_800590E4(void*);
 s32 fn_1_1D8044();
 void fn_8005BE88(void* list, void* item);
 }
 
-extern s32 lbl_1_bss_53938;
 extern s32 lbl_1_bss_53944;
 extern s32 lbl_1_bss_730;
 
@@ -60,42 +59,51 @@ struct Node {
     s32 f34;       // 0x34
 };
 
-// Decrement the reference count and free the object when it reaches the
-// low-nine-bit zero the retail allocator checks.
+// Decrement the reference count and free the object when its low 23 bits
+// reach zero.
 static inline void release(Ref* r) {
     if (r != 0) {
         r->count--;
-        if ((r->count & 0x1FF) == 0) {
-            fn_800590E4();
+        if ((r->count & 0x7FFFFF) == 0) {
+            fn_800590E4(r);
         }
     }
 }
+
+// Owning list handle: assignment takes a reference and releases the old list.
+struct ListRef {
+    List* p;
+    ListRef(void* o) : p((List*) o) {}
+    ~ListRef() { release((Ref*) p); }
+    ListRef& operator=(const ListRef& o) {
+        List* n = o.p;
+        if (n != 0) {
+            n->refcount++;
+        }
+        release((Ref*) p);
+        p = n;
+        return *this;
+    }
+};
+
+extern ListRef lbl_1_bss_53938;
 
 extern "C" void fn_1_1D6508(void* arg0) {
     void* self = arg0;
 
     fn_1_1DA200();
-    if (lbl_1_bss_53938 == 0) {
-        void* source = 0;
+    if (lbl_1_bss_53938.p == 0) {
+        void* source;
         if (lbl_1_bss_53944 == 1) {
             source = ((Holder60*) (*(void**) &lbl_1_bss_730))->f60;
-        }
-        List* tmp;
-        if (fn_1_1DA200() == 1) {
-            tmp = (List*) fn_8005C2D4(source);
         } else {
-            tmp = (List*) fn_8005C2D4(0);
+            source = 0;
         }
-        if (tmp != 0) {
-            tmp->refcount++;
-        }
-        release((Ref*) lbl_1_bss_53938);
-        lbl_1_bss_53938 = (s32) tmp;
-        release((Ref*) tmp);
+        lbl_1_bss_53938 = fn_1_1DA200() == 1 ? ListRef(fn_8005C2D4(source)) : ListRef(fn_8005C2D4(0));
     }
 
     {
-        List* list = (List*) lbl_1_bss_53938;
+        List* list = lbl_1_bss_53938.p;
         s32 i;
         s32 n = list->count;
         for (i = 0; i < n; i++) {
@@ -104,6 +112,7 @@ extern "C" void fn_1_1D6508(void* arg0) {
                 release(o);
             }
         }
+        n = list->count;
         for (i = 0; i < n; i++) {
             list->items[i] = 0;
         }
@@ -119,7 +128,6 @@ extern "C" void fn_1_1D6508(void* arg0) {
         Node* node = (Node*) ((List*) ((Node*) self)->list1C)->items[idx];
         Node* cur = node;
         s32 i = 0;
-        s32 off = 0;
         for (;;) {
             if (cur != 0) {
                 List* l = cur->list1C;
@@ -127,16 +135,15 @@ extern "C" void fn_1_1D6508(void* arg0) {
                 s32 end = l->count;
                 fn_1_1DA200();
                 for (; start < end; start++) {
-                    fn_8005BE88((void*) lbl_1_bss_53938, l->items[start]);
+                    fn_8005BE88(lbl_1_bss_53938.p, cur->list1C->items[start]);
                 }
                 if (i >= node->list28->count) {
                     break;
                 }
             }
-            cur = (Node*) node->list28->items[off / 4];
+            cur = (Node*) node->list28->items[i];
             fn_1_1DA200();
             i++;
-            off += 4;
         }
     }
 }

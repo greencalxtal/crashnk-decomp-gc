@@ -33,7 +33,7 @@ extern "C" void fn_1_1EDB3C(void* self) {
         Ref* old = *(Ref**)(p + 0x14);
         if (old != 0) {
             old->count = old->count - 1;
-            if ((old->count & ~0x1FF) == 0) {
+            if ((old->count & 0x7FFFFF) == 0) {
                 fn_800590E4(old);
             }
         }

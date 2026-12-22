@@ -64,18 +64,18 @@ void fn_1_4E088(ListNode** out, void* container);
 void fn_1_1B804(ListNode** out, void* container);
 void fn_1_52128(void* obj);
 Alloc* fn_1_136A10(void* heap, s32 flag);
-void* fn_1_31D00(Alloc*);
-void* fn_1_341A8(Alloc*);
-void* fn_1_E0A84(Alloc*);
-void* fn_1_E0DCC(Alloc*);
-void* fn_1_E124C(Alloc*);
-void* fn_1_E152C(Alloc*);
-void* fn_1_E0FB4(Alloc*);
-void* fn_1_E18EC(Alloc*);
-void* fn_1_E1E4C(Alloc*);
-void* fn_1_E1B6C(Alloc*);
-void* fn_1_E2564(Alloc*);
-void fn_1_4F2AC(void);
+void* fn_1_31D00(void*, Alloc*);
+void* fn_1_341A8(void*, Alloc*);
+void* fn_1_E0A84(void*, Alloc*);
+void* fn_1_E0DCC(void*, Alloc*);
+void* fn_1_E124C(void*, Alloc*);
+void* fn_1_E152C(void*, Alloc*);
+void* fn_1_E0FB4(void*, Alloc*);
+void* fn_1_E18EC(void*, Alloc*);
+void* fn_1_E1E4C(void*, Alloc*);
+void* fn_1_E1B6C(void*, Alloc*);
+void* fn_1_E2564(void*, Alloc*);
+void fn_1_4F2AC(u8*);
 void fn_1_500C4(s32);
 void fn_1_4EDF8(void*);
 void fn_1_51D48(void*);
@@ -175,63 +175,63 @@ extern "C" void* fn_1_4E5B8(void* self, u8 kind) {
         a = *(Alloc**)((u8*)self + 0xC);
         r = ALLOC_CALL(a, 0x10);
         if (r != 0) {
-            r = fn_1_31D00(a);
+            r = fn_1_31D00(r, a);
         }
         return r;
     case 8:
         a = HEAP();
         r = ALLOC_CALL(a, 0x34);
         if (r != 0) {
-            r = fn_1_E0A84(a);
+            r = fn_1_E0A84(r, a);
         }
         return r;
     case 9:
         a = HEAP();
         r = ALLOC_CALL(a, 0x34);
         if (r != 0) {
-            r = fn_1_E0DCC(a);
+            r = fn_1_E0DCC(r, a);
         }
         return r;
     case 10:
         a = HEAP();
         r = ALLOC_CALL(a, 0x38);
         if (r != 0) {
-            r = fn_1_E124C(a);
+            r = fn_1_E124C(r, a);
         }
         return r;
     case 11:
         a = HEAP();
         r = ALLOC_CALL(a, 0x38);
         if (r != 0) {
-            r = fn_1_E152C(a);
+            r = fn_1_E152C(r, a);
         }
         return r;
     case 12:
         a = HEAP();
         r = ALLOC_CALL(a, 0x38);
         if (r != 0) {
-            r = fn_1_E0FB4(a);
+            r = fn_1_E0FB4(r, a);
         }
         return r;
     case 13:
         a = HEAP();
         r = ALLOC_CALL(a, 0x38);
         if (r != 0) {
-            r = fn_1_E18EC(a);
+            r = fn_1_E18EC(r, a);
         }
         return r;
     case 14:
         a = HEAP();
         r = ALLOC_CALL(a, 0x10);
         if (r != 0) {
-            r = fn_1_E1E4C(a);
+            r = fn_1_E1E4C(r, a);
         }
         return r;
     case 15:
         a = *(Alloc**)((u8*)self + 0x10);
         r = ALLOC_CALL(a, 0x10);
         if (r != 0) {
-            r = fn_1_E1B6C(a);
+            r = fn_1_E1B6C(r, a);
         }
         return r;
     case 16:
@@ -240,14 +240,14 @@ extern "C" void* fn_1_4E5B8(void* self, u8 kind) {
         a = HEAP();
         r = ALLOC_CALL(a, 0x10);
         if (r != 0) {
-            r = fn_1_E2564(a);
+            r = fn_1_E2564(r, a);
         }
         return r;
     case 18:
         a = HEAP();
         r = ALLOC_CALL(a, 0x10);
         if (r != 0) {
-            r = fn_1_341A8(a);
+            r = fn_1_341A8(r, a);
         }
         return r;
     case 19:
@@ -265,7 +265,7 @@ extern "C" void fn_1_4EAF4(void* self) {
     ListNode* end;
 
     if (lbl_1_bss_28B0->mode == 4) {
-        fn_1_4F2AC();
+        fn_1_4F2AC(p);
     }
     fn_1_500C4(lbl_1_bss_1330C);
     fn_1_4E4CC(&it, *(void**)(p + 4), -1, 0xFF);

@@ -54,9 +54,10 @@ struct Self {
     u8 pad00[4];
     s32 f04;  // 0x04
     u32 f08;  // 0x08
+    u8 pad0C[4];
     void* f10;  // 0x10
     void* f14;  // 0x14
-    u8 pad18[0x24 - 0x14];
+    u8 pad18[0x24 - 0x18];
     void* f24;  // 0x24
     u8 f28;     // 0x28
 };
@@ -64,137 +65,130 @@ struct Self {
 extern Global* lbl_1_bss_49064;
 
 // Copy `count` bits from the stream buffer to the low bits of a word.
-static __inline u32 readBits(Stream* stream, u32 count) {
-    u32 result = 0;
-    u32 outBits = 0;
+static __inline void copyBits(Stream* stream, u8* out, u32 count) {
     u32 inBits = stream->pos;
+    u32 outBits = 0;
     u32 remaining = count;
-    u8* out = (u8*)&result;
     if ((inBits & 7) == 0) {
         u32 byte = inBits >> 3;
+        u32 idx = outBits >> 3;
+        out[idx] = stream->buffer[byte];
         remaining = 0;
-        result = stream->buffer[byte];
-        inBits = (byte + 1) * 8;
-        outBits = 8;
-        out[0] = (u8)result;
+        inBits = (byte + 1) << 3;
+        outBits = (idx + 1) << 3;
     }
     while (remaining != 0) {
         u32 outOff = outBits & 7;
         u32 inOff = inBits & 7;
         u32 spaceOut = 8 - outOff;
         u32 spaceIn = 8 - inOff;
-        u32 n = remaining < spaceOut ? remaining : spaceOut;
-        if (n > spaceIn) {
-            n = spaceIn;
+        u32 n = spaceOut;
+        if (remaining < n) {
+            n = remaining;
         }
-        u32 idx = outBits >> 3;
-        if (n == 8) {
-            out[idx] = 0;
-        } else {
-            out[idx] &= ~(((1 << n) - 1) << outOff);
+        if (n < spaceIn) {
+            spaceIn = n;
         }
-        u8 src;
-        if (n == 8) {
-            src = stream->buffer[inBits >> 3];
-        } else {
-            src = ((1 << n) - 1) & ((s32)stream->buffer[inBits >> 3] >> inOff);
-        }
+        n = spaceIn;
+        out[outBits >> 3] = n == 8 ? 0 : out[outBits >> 3] & ~(((1 << n) - 1) << outOff);
+        out[outBits >> 3] |= (n == 8 ? stream->buffer[inBits >> 3]
+                                     : ((1 << n) - 1) & ((s32)stream->buffer[inBits >> 3] >> inOff))
+                             << outOff;
         outBits += n;
         inBits += n;
-        out[idx] |= src << outOff;
         remaining -= n;
     }
-    stream->pos += 8;
-    return ((result >> 24) & 0xFF) | ((result >> 8) & 0xFF00) |
-           ((result << 8) & 0xFF0000) | (result << 24);
+}
+
+// The bits land in the word's bytes in little-endian order; retail swaps the
+// whole word. The port's targets are little-endian, so there it is right already.
+static __inline u32 swapWord(u32 x) {
+#ifdef PORT
+    return x;
+#else
+    return ((x >> 8) & 0xFF00) + ((x << 8) & 0xFF0000) + (x << 24) + (x >> 24);
+#endif
+}
+
+static __inline u32 readBits(Stream* stream) {
+    u32 result;
+    if (stream->pos + 8 > stream->end) {
+        result = 0;
+    } else {
+        result = 0;
+        copyBits(stream, (u8*)&result, 8);
+        stream->pos += 8;
+        result = swapWord(result);
+    }
+    return result;
+}
+
+static __inline void reset(Stream* stream) {
+    stream->end = 0;
+    stream->pos = 0;
 }
 
 extern "C" int fn_1_16C1C8(Self* self) {
     Stream* stream = lbl_1_bss_49064->f14;
     void* context = lbl_1_bss_49064->f9EC;
     for (;;) {
-        void* event;
-        stream->end = 0;
-        stream->pos = 0;
-        event = fn_1_171F98(self->f10, self->f14, stream);
+        reset(stream);
+        void* event = fn_1_171F98(self->f10, self->f14, stream);
         if (event == 0) {
             return 1;
         }
         if (fn_1_170480(event, stream) == 0) {
             continue;
         }
-        for (;;) {
-            u32 command;
-            if (stream->end - stream->pos < 8) {
-                stream->end = 0;
-                stream->pos = 0;
-                break;
-            }
-            if (stream->pos + 8 > stream->end) {
-                command = 0;
-            } else {
-                command = readBits(stream, 8);
-            }
+        while (stream->end - stream->pos >= 8) {
+            u32 command = readBits(stream);
             switch (command) {
-            case 0:
-            case 12:
-                stream->end = 0;
-                stream->pos = 0;
-                goto refill;
-            case 1:
-                stream->end = 0;
-                stream->pos = 0;
-                return 0;
             case 2:
                 fn_1_16C620(self, stream, event);
-                goto align;
+                break;
             case 3:
-                if (stream->pos + 8 > stream->end) {
-                    self->f08 = 0;
-                } else {
-                    self->f08 = readBits(stream, 8);
-                }
+                self->f08 = readBits(stream);
                 return 0;
             case 4:
                 fn_1_16CF00(self, stream, event, context);
-                goto align;
+                break;
             case 5:
                 fn_1_16D574(self, stream);
-                goto align;
+                break;
             case 6:
                 fn_1_16D984(self, stream);
-                goto align;
+                break;
+            case 11:
+                fn_1_16DCE0(self, event, stream);
+                continue;
             case 7:
             case 8:
             case 9:
-            case 10: {
-                Event* ev = (Event*)event;
-                fn_1_1719B0(ev, command, self->f28, stream);
-                if (ev->f28 != 0 && self->f04 == 3) {
+            case 10:
+                fn_1_1719B0(event, command, self->f28, stream);
+                if (((Event*)event)->f28 != 0 && self->f04 == 3) {
                     self->f04 = 4;
                     self->f24 = context;
                 }
-                goto align;
-            }
-            case 11:
-                fn_1_16DCE0(self, event, stream);
-                goto refill;
+                break;
+            case 0:
+            case 12:
+                reset(stream);
+                continue;
+            case 1:
             default:
-                stream->end = 0;
-                stream->pos = 0;
+                reset(stream);
                 return 0;
             }
-        align: {
             u32 pos = stream->pos;
             u32 off = pos & 7;
             if (off != 0) {
-                u32 aligned = pos + (8 - off);
-                if (aligned <= stream->end) {
-                    stream->pos = aligned;
+                pos += 8 - off;
+                if (pos <= stream->end) {
+                    stream->pos = pos;
                 }
             }
         }
-        refill:;
-        }
+        reset(stream);
     }
 }

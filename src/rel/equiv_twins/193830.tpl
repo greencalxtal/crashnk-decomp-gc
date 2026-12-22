@@ -54,7 +54,7 @@ static void eq193830_register(void* owner, Eq193830Obj* o, char* name, u32 mode)
         ${s11}(owner, o);
         u32 n = o->refs - 1;
         o->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             ${s12}(o);
         }
     }

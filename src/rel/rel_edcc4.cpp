@@ -65,7 +65,7 @@ struct HudElem {
 extern "C" void fn_1_ED2F0(void* self);
 extern "C" void fn_1_1E4830(HudObj* obj, void* rend_c, const char* name, u32 c90, u32 c94, char* p);
 extern "C" s32 fn_80147C6C(HudObj* obj, const char* name);
-extern "C" void fn_800590E4();
+extern "C" void fn_800590E4(void*);
 extern "C" void fn_80082340(char* buf);
 extern "C" s32 fn_1_13A2DC(char* buf, u32 n, const char* fmt, const char* s);
 extern "C" char* fn_1_9FF4(const char* table, char* key);
@@ -156,7 +156,7 @@ extern "C" void fn_1_EE03C(HudElem* self, HudObj* obj) {
     if (old != NULL) {
         old->refs = old->refs - 1;
         if ((old->refs & 0x7FFFFF) == 0) {
-            fn_800590E4();
+            fn_800590E4(old);
         }
     }
     self->unk8C = obj;

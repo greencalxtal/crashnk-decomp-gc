@@ -51,7 +51,7 @@ void fn_1_21A658(void);
 void fn_8004E1C0(void);
 void* fn_8012C44C(void);
 void* fn_80056688(void* p);
-s32 fn_8005A5AC(void* p);
+s32 fn_8005A5AC(void* p, void* type);
 void fn_80112030(void* p);
 void fn_1_2188E8(void* p);
 void fn_1_218DF4(void);
@@ -97,7 +97,7 @@ void fn_1_21A75C(void) {
 
     void* r30 = fn_80056688(lbl_1_data_311E0);
     if (r30 != 0) {
-        if ((fn_8005A5AC(lbl_80233850) & 0xff) == 0)
+        if ((fn_8005A5AC(r30, lbl_80233850) & 0xff) == 0)
             r30 = 0;
     } else {
         r30 = 0;

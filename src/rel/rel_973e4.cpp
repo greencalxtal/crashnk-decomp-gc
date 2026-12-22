@@ -31,7 +31,7 @@ extern "C" {
 void fn_1_99DF4(s32 a, s32 b, void* c);
 void fn_1_99E58(s32 a, s32 b, void* c);
 s32 fn_1_196CF0(u32 a, s32 b, s32 c);
-u8 fn_8005A5AC(s32 a);
+u8 fn_8005A5AC(s32 obj, s32 type);
 Pair* fn_1_97CE0(u32* self, Pair* pos);
 extern s32 lbl_1_bss_1FE10;
 extern s32 lbl_1_bss_2049C;
@@ -83,12 +83,12 @@ extern "C" void fn_1_978CC(void* self, s32 id) {
     u32 tbl = *(u32*)(lbl_1_bss_2C318 + 4);
     if (tbl != 0) {
         s32 h = fn_1_196CF0(tbl, lbl_1_bss_4A100, 0);
-        if (h == 0 || fn_8005A5AC(lbl_1_bss_4A100) == 0) {
+        if (h == 0 || fn_8005A5AC(h, lbl_1_bss_4A100) == 0) {
             h = 0;
         }
         S32(self, 0xA8) = h;
         h = fn_1_196CF0(tbl, lbl_1_bss_4A0F8, 0);
-        if (h == 0 || fn_8005A5AC(lbl_1_bss_4A0F8) == 0) {
+        if (h == 0 || fn_8005A5AC(h, lbl_1_bss_4A0F8) == 0) {
             h = 0;
         }
         S32(self, 0xAC) = h;

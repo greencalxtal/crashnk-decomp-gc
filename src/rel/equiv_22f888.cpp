@@ -48,7 +48,7 @@ static void eq1d5f04_release(void* p) {
         Eq1D5F04Ref* r = (Eq1D5F04Ref*)p;
         u32 n = r->refs - 1;
         r->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             fn_800590E4(r);
         }
     }

@@ -8,7 +8,7 @@
 // for the entry whose +0x20 equals arg2. The entry is revalidated against
 // lbl_1_bss_53260 and its +0x28 vector is walked: each child gets its +0x3C
 // handle lazily built once (+0x40 refcounted source, fn_1_1D7844, the usual
-// count & 0x1FF release through fn_800590E4), then fn_1_2BA3D4 tests the
+// count & 0x7FFFFF release through fn_800590E4), then fn_1_2BA3D4 tests the
 // child against self's {+0, +8, +4} point (the fourth float is retail's
 // uninitialised f31) and the {1,0,0} minimum; the first passing child's +0x20
 // is returned, -1 when none.
@@ -125,7 +125,7 @@ found_label:
                 cur->f3C = fn_1_1D7844(&h, 0);
                 if (h.p != 0) {
                     h.p->count--;
-                    if ((h.p->count & 0x1FF) == 0) {
+                    if ((h.p->count & 0x7FFFFF) == 0) {
                         fn_800590E4(h.p);
                     }
                 }

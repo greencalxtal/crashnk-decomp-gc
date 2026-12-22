@@ -16,8 +16,8 @@
 // bit-reader copied from rel_1730e0). Only command 1 continues: it skips 48
 // bits when they fit at +8 and reads a second command, which selects a
 // handler in the global object (lbl_1_bss_49064 at +8/+0C) or resets the
-// stream (+0C/+10 to 0). The list and arg parameters are never read on this
-// path; retail copies them into registers and leaves them alone.
+// stream (+0C/+10 to 0). The list parameter is never read; arg only goes to
+// fn_1_173BA8.
 //
 // fn_1_1789D0 takes one argument (the header) and writes 0 to its key and a
 // halfword constant to +4; the second argument the caller sets up is ignored.
@@ -81,7 +81,7 @@ void fn_1_169A60(void* out, void* owner);
 void fn_1_169A54(void* out, void* owner);
 void fn_1_16F29C(void* a, void* stream, void* out);
 void fn_1_16F5EC(void* a, void* out);
-void fn_1_173BA8(void* a, void* stream);
+void fn_1_173BA8(void* a, void* stream, void* arg, void* out);
 void fn_1_1720E4(Holder* list, void* arg, Stream* stream, Hdr* out);
 void* fn_1_171F98(Holder* list, void* arg, Stream* stream);
 }
@@ -100,10 +100,9 @@ static inline u32 readBits(Stream* stream, u32 count) {
     if ((inBits & 7) == 0) {
         u32 byte = inBits >> 3;
         remaining = 0;
-        result = stream->buffer[byte];
         inBits = (byte + 1) * 8;
         outBits = 8;
-        out[0] = (u8)result;
+        out[0] = stream->buffer[byte];
     }
     while (remaining != 0) {
         u32 outOff = outBits & 7;
@@ -132,8 +131,7 @@ static inline u32 readBits(Stream* stream, u32 count) {
         remaining -= n;
     }
     stream->pos += 8;
-    return ((result >> 24) & 0xFF) | ((result >> 8) & 0xFF00) |
-           ((result << 8) & 0xFF0000) | (result << 24);
+    return out[0] | (out[1] << 8) | (out[2] << 16) | ((u32)out[3] << 24);
 }
 
 extern "C" void fn_1_1720E4(Holder* list, void* arg, Stream* stream, Hdr* out) {
@@ -142,7 +140,6 @@ extern "C" void fn_1_1720E4(Holder* list, void* arg, Stream* stream, Hdr* out) {
     Global* g;
 
     (void)list;
-    (void)arg;
 
     if (stream->pos + 8 > stream->end) {
         cmd = 0;
@@ -174,7 +171,7 @@ extern "C" void fn_1_1720E4(Holder* list, void* arg, Stream* stream, Hdr* out) {
         return;
     case 1:
         if (g->f0C != 0) {
-            fn_1_173BA8(g->f0C, stream);
+            fn_1_173BA8(g->f0C, stream, arg, out);
             stream->end = 0;
             stream->pos = 0;
         }

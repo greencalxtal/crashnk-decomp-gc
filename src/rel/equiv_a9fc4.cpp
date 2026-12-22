@@ -56,7 +56,7 @@ extern "C" void*** fn_1_6EE4(void* mgr, void* p);
 extern "C" s32 fn_1_AAAC0(void* self, void* buf);
 extern "C" void* fn_1_AE5EC(s32 a);
 extern "C" void fn_80006E00(void* a);
-extern "C" void fn_800590E4(void);
+extern "C" void fn_800590E4(void*);
 extern "C" void* memset(void* d, s32 c, s32 n);
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" float cos(float x);
@@ -276,7 +276,7 @@ extern "C" void fn_1_AA354(void* self) {
                 if (h != 0) {
                     HREF(h) -= 1;
                     if (!(HREF(h) & 0x7FFFFF))
-                        fn_800590E4();
+                        fn_800590E4(h);
                 }
                 P(ent, o) = 0;
             }

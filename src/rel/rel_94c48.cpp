@@ -37,10 +37,10 @@ extern "C" {
 void fn_1_28194(void* stream, f32* vec, s32 bits, f32 lo, f32 hi);
 void fn_1_28A70(void* stream, f32* vec, s32 bits, f32 lo, f32 hi);
 void fn_1_553C4(void* stream, s32 n, f32 value, f32 range);
-void fn_1_99DF4(s32 a, void* b);
-void fn_1_99E58(s32 a, void* b);
+void fn_1_99DF4(s32 a, s32 id, void* b);
+void fn_1_99E58(s32 a, s32 id, void* b);
 s32 fn_1_196CF0(u32 a, s32 b, s32 c);
-u8 fn_8005A5AC(s32 a);
+u8 fn_8005A5AC(s32 obj, s32 type);
 void fn_1_95BA8(void* sub, void* stream);
 void fn_1_973E4(void* sub, void* stream);
 extern s32 lbl_1_bss_2049C;
@@ -233,22 +233,22 @@ extern "C" void fn_1_960E0(void* self, void* stream) {
     U32(self, 0x3A0) = v;
     if ((s32)old != S32(self, 0x3A0)) {
         if (U8(self, 0x3A4) != 0) {
-            fn_1_99DF4(lbl_1_bss_2049C, (u8*)self + 0x50);
+            fn_1_99DF4(lbl_1_bss_2049C, S32(self, 0x3A0), (u8*)self + 0x50);
         } else {
-            fn_1_99E58(lbl_1_bss_2049C, (u8*)self + 0x50);
+            fn_1_99E58(lbl_1_bss_2049C, S32(self, 0x3A0), (u8*)self + 0x50);
         }
         S32(self, 0xA8) = 0;
         S32(self, 0xAC) = 0;
         u32 owner = U32(lbl_1_bss_2C318, 4);
         if (owner != 0) {
             s32 a = fn_1_196CF0(owner, lbl_1_bss_4A100, 0);
-            if (a != 0 && fn_8005A5AC(lbl_1_bss_4A100) != 0) {
+            if (a != 0 && fn_8005A5AC(a, lbl_1_bss_4A100) != 0) {
             } else {
                 a = 0;
             }
             S32(self, 0xA8) = a;
             s32 b = fn_1_196CF0(owner, lbl_1_bss_4A0F8, 0);
-            if (b != 0 && fn_8005A5AC(lbl_1_bss_4A0F8) != 0) {
+            if (b != 0 && fn_8005A5AC(b, lbl_1_bss_4A0F8) != 0) {
             } else {
                 b = 0;
             }

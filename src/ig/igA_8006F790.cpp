@@ -3,17 +3,17 @@
 // fn_8006F7A8 writes it, fn_8006F7D0 fills a run, fn_8006F830 compares a run
 // against a value and returns how many entries matched, fn_8006F8C0 counts the
 // tags into a 4-entry histogram. Reconstructed from the retail disassembly;
-// the index arithmetic (word index index>>2, shift (index&0xF)*2) follows the
+// the index arithmetic (word index index>>4, shift (index&0xF)*2) follows the
 // asm exactly.
 #include "ig/ig_types.h"
 
 extern "C" igU32 fn_8006F790(igU32* table, igU32 index) {
-    return (table[index >> 2] >> ((index & 0xF) << 1)) & 3;
+    return (table[index >> 4] >> ((index & 0xF) << 1)) & 3;
 }
 
 extern "C" void fn_8006F7A8(igU32* table, igU32 index, igU32 value) {
     igU32 shift = (index & 0xF) << 1;
-    igU32* word = &table[index >> 2];
+    igU32* word = &table[index >> 4];
     *word = (*word & ~(3u << shift)) | (value << shift);
 }
 

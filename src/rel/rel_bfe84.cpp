@@ -89,7 +89,7 @@ void fn_1_BFE84(SelfBFE* self) {
     if (in->f8B0 == -1) {
         return;
     }
-    if ((self->f8->f4 & 0x10) != 0 && self->f8->b10 != 0) {
+    if ((self->f8->f4 & 0x8) != 0 && self->f8->b10 != 0) {
         void* mgr = *(void**)&lbl_1_bss_84C0;
         f32 vol;
         if (*(u8*)((char*)*(void**)((char*)mgr + 4) + 0x3C) != 0) {

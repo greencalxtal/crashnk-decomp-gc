@@ -40,7 +40,7 @@ void fn_1_2942C0(void* self);
 void fn_1_29435C(void* self);
 void fn_1_2944D4(void* self);
 void fn_1_294574(void* self);
-void fn_1_28EB44(u32 size, s32 a1, s32 a2, f32 f);
+void fn_1_28EB44(void* self, u32 size, s32 a1, s32 a2, f32 f);
 void fn_1_294FF4(f32* minmax, f32* centre, f32 scale);
 }
 
@@ -55,7 +55,7 @@ extern "C" void fn_1_294EAC(void* self) { fn_1_293E20((char*)self - 0x14); }
 // one first, then the derived one), keep the scale and normalise the
 // transform block through fn_1_294FF4 with twice the scale on every axis.
 extern "C" HkShape* fn_1_294EB4(HkShape* self, s32 a1, s32 a2, f32 f0, f32 f1) {
-    fn_1_28EB44(0x1000, a1, a2, f1);
+    fn_1_28EB44(self, 0x1000, a1, a2, f1);
     *(void**)self = &lbl_1_data_36C0C;
     *(void**)self = &lbl_1_data_36BCC;
     self->f1E0 = f0;

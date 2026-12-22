@@ -32,7 +32,7 @@ extern void* fn_8004B2C0(void* block, s32 size);
 extern void fn_8004B2E0(void* block);
 extern void fn_8004B32C(void* block);
 extern void* fn_8004B38C(...);
-extern void fn_800590E4(void);
+extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
 extern void fn_800C93D8(void* obj, s32 kind, void* handle);
 extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
@@ -356,6 +356,20 @@ extern "C" s32 fn_800B1FB8(void* unused0, void* unused1, TexObj* obj, u16 a,
     return 1;
 }
 
+// Refcounted handle returned by fn_800CC6E4: count in the low 23 bits of +4.
+struct TexHandle {
+    void* p;
+    TexHandle(void* o) : p(o) {}
+    ~TexHandle() {
+        if (p != 0) {
+            u32* ref = (u32*)((char*)p + 4);
+            *ref = *ref - 1;
+            if (!(*ref & 0x7FFFFF))
+                fn_800590E4(p);
+        }
+    }
+};
+
 extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
                            u16 b, s32 format, u16 height) {
     Entry* en = (Entry*)(((EntryPool*)self->entries)->data + idx * 0x2C);
@@ -399,8 +413,8 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
     s8 f0D = (s8)t->f0D;
     s8 f0E = (s8)t->f0E;
     s32 size = GXGetTexBufferSize(width, height, f08, 0, 0);
-    u32 buf = ((u32(*)(void*, s32, s32))VT(fn_8005A8B4(obj))[0xB8 / 4])(
-        fn_8005A8B4(obj), size, 0x20);
+    void* heap = fn_8005A8B4(obj);
+    u32 buf = ((u32(*)(void*, s32, s32))VT(heap)[0xB8 / 4])(heap, size, 0x20);
     if (buf == 0)
         return 0;
     GXSetTexCopyDst(width, height, (u32)f08, 0);
@@ -413,8 +427,8 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
     GXPixModeSync();
     GXDrawDone();
     if (f04 != type) {
-        u32 buf2 = ((u32(*)(void*, s32, s32))VT(fn_8005A8B4(obj))[0xB8 / 4])(
-            fn_8005A8B4(obj), size, 0x20);
+        void* heap2 = fn_8005A8B4(obj);
+        u32 buf2 = ((u32(*)(void*, s32, s32))VT(heap2)[0xB8 / 4])(heap2, size, 0x20);
         if (buf2 == 0) {
             fn_8004B2E0((void*)buf);
             return 0;
@@ -422,29 +436,23 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
         fn_800B1D30((u8*)buf, (u8*)buf2, width, height, f0E, f0C, f0D);
         fn_8004B2E0((void*)buf);
         fn_8005A8B4(obj);
-        void* h = fn_800CC6E4();
+        TexHandle h(fn_800CC6E4());
         fn_800CC1CC((void*)buf2, f04, width, height);
-        fn_800C93D8(obj, type, h);
+        fn_800C93D8(obj, type, h.p);
         ((void (*)(void*, s32))VT(obj)[0x74 / 4])(obj, 0x67);
         fn_8004B2E0((void*)buf2);
-        if (h != 0) {
-            u32* ref = (u32*)((char*)h + 4);
-            *ref = *ref - 1;
-            if (!(*ref & 0x7FFFFF))
-                fn_800590E4();
+    } else {
+        if (obj->f34 == 0 || (s32)width != (s32)obj->f08 ||
+            (s32)height != (s32)obj->f0C) {
+            ((void (*)(void*, s32))VT(obj)[0x64 / 4])(obj, width);
+            ((void (*)(void*, s32))VT(obj)[0x68 / 4])(obj, height);
+            ((void (*)(void*, s32))VT(obj)[0x6C / 4])(obj, f04);
+            ((void (*)(void*))VT(obj)[0x70 / 4])(obj);
         }
-        return 1;
+        fn_800B1D30((u8*)buf, (u8*)obj->f34, width, height, f0E, f0C, f0D);
+        ((void (*)(void*, s32))VT(obj)[0x74 / 4])(obj, 0x67);
+        fn_8004B2E0((void*)buf);
     }
-    if (obj->f34 == 0 || (s32)width != (s32)obj->f08 ||
-        (s32)height != (s32)obj->f0C) {
-        ((void (*)(void*, s32))VT(obj)[0x64 / 4])(obj, width);
-        ((void (*)(void*, s32))VT(obj)[0x68 / 4])(obj, height);
-        ((void (*)(void*, s32))VT(obj)[0x6C / 4])(obj, f04);
-        ((void (*)(void*))VT(obj)[0x70 / 4])(obj);
-    }
-    fn_800B1D30((u8*)buf, (u8*)obj->f34, width, height, f0E, f0C, f0D);
-    ((void (*)(void*, s32))VT(obj)[0x74 / 4])(obj, 0x67);
-    fn_8004B2E0((void*)buf);
     return 1;
 }
 

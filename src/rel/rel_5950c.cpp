@@ -44,7 +44,7 @@ void fn_1_103308(s32 a, ...);
 void fn_1_1DC76C(s32 a);
 void fn_1_E340(Node** dst, List* src);
 void fn_1_1F9D8(Node** dst, List* src);
-void fn_800590E4();
+void fn_800590E4(void*);
 u8 fn_1_59D80(void* self);
 void fn_1_69010(void* mgr, void* obj);
 void fn_1_4F16C(s32 a, void* b);
@@ -104,7 +104,7 @@ extern "C" void* fn_1_59550(void* self, s16 flag) {
         if (t != 0) {
             W(t, 4) = W(t, 4) - 1;
             if ((W(t, 4) & 0x7FFFFF) == 0) {
-                fn_800590E4();
+                fn_800590E4(t);
             }
         }
 

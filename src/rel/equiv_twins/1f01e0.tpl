@@ -41,7 +41,7 @@ static void eq1f01e0_release(Eq1F01E0Ref* r) {
     if (r != 0) {
         u32 n = r->refs - 1;
         r->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             ${s3}(r);
         }
     }

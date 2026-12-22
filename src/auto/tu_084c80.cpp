@@ -79,7 +79,7 @@ s32 fn_1_179780(void* reader, s32 row, s32 col);
 void fn_1_179B38(void* reader, s32 row, s32 col, char* out, s32 size);
 void fn_1_179630(void* reader, s32 flags);
 s32 fn_1_812AC(char* s);
-void* fn_1_8144C(char* s);
+s32 fn_1_8144C(char* s);
 int fn_1_84800(void* self, int kind, unsigned int required);
 }
 
@@ -160,6 +160,24 @@ extern "C" s32 fn_1_84E98(Tracks* self, s32 a, s32 b) {
     return 0;
 }
 
+// Entries are 0x2C bytes; the name pointer is at entry+0.
+static inline char* findEntry(NameTable* names, char* name) {
+    for (s32 i = 0; i < names->count; i++) {
+        if (fn_8003D81C(*(char**)((char*)names->names + i * 0x2C), name) == 0) {
+            return (char*)names->names + i * 0x2C;
+        }
+    }
+    return 0;
+}
+
+static inline s32 entryIndex(NameTable* names, char* name) {
+    char* entry = findEntry(names, name);
+    if (entry == 0) {
+        return -1;
+    }
+    return (s32)(entry - (char*)names->names) / 0x2C;
+}
+
 extern "C" void fn_1_84EE0(Tracks* self) {
     char bufName[0x40];
     char bufSecond[0x40];
@@ -176,36 +194,17 @@ extern "C" void fn_1_84EE0(Tracks* self) {
     s32 rowCount = fn_1_179780(reader, 2, 0);
     for (s32 row = 0; row < rowCount; row++) {
         s32 csvRow = firstRow + row;
-        NameTable* names;
-        char* found;
-        s32 track;
         fn_1_179B38(reader, csvRow, 0, bufName, 0x40);
         fn_1_179B38(reader, csvRow, 2, bufSecond, 0x40);
         fn_1_179B38(reader, csvRow, 4, bufThird, 0x40);
         s32 value = fn_1_179780(reader, csvRow, 6);
-        names = ((TrackMgr*)lbl_1_bss_1ED2C)->names;
-        found = 0;
-        track = 0;
-        while (track < names->count) {
-            // Entries are 0x2C bytes; the name pointer is at entry+0.
-            char* entry = *(char**)((char*)names->names + track * 0x2C);
-            if (fn_8003D81C(entry, bufName) == 0) {
-                found = (char*)names->names + track * 0x2C;
-                break;
-            }
-            track += 1;
-        }
-        if (found == 0) {
-            track = -1;
-        } else {
-            track = (s32)(found - (char*)names->names) / 0x2C;
-        }
+        s32 track = entryIndex(((TrackMgr*)lbl_1_bss_1ED2C)->names, bufName);
         if (track != -1) {
             s32 second = fn_1_812AC(bufSecond);
             if (second != -1) {
-                if (fn_1_8144C(bufThird) != 0) {
-                    self->table[((track + (self->count * second)) * 0xF) - 1] =
-                        (u8)value;
+                s32 third = fn_1_8144C(bufThird);
+                if (third != 0) {
+                    (self->table + ((track + self->count * second) * 0xF - 1))[third] = (u8)value;
                 }
             }
         }
