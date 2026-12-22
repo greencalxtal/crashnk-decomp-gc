@@ -45,6 +45,10 @@
 // the decoded value. Fields are reached through char* arithmetic
 // because the struct layouts are not recovered.
 
+#ifdef __MWERKS__
+#pragma always_inline on  // retail expands the helpers in every case body
+#endif
+
 extern "C" {
 extern float lbl_801EBC40;
 }
@@ -62,15 +66,27 @@ static inline int halfAtByteOff(const void* table, int off) {
     return *(const short*)((const char*)table + off);
 }
 
-// Sign-extend the low `bits` of `value` (the PPC extrwi extraction the
-// preambles use).
-static inline int signExtend(unsigned int value, int bits) {
-    unsigned int signBit = 1u << (bits - 1);
-    int result = (int)(value & ((1u << bits) - 1u));
-    if (value & signBit) {
-        result -= 1 << bits;
+// PowerPC srw takes six bits of the shift amount; 32..63 give zero. Only the
+// two table-driven amounts need it, every other shift here is below 32.
+static inline unsigned int srw32(unsigned int v, int n) {
+    return (n & 32) ? 0 : v >> (n & 31);
+}
+
+// The inline (escape) form: a 6-bit cursor offset, then a signed value byte.
+// When its low 7 bits are zero the next 8 stream bits extend the value
+// (0x1C bits consumed instead of 0x14). `w` is the doubled peek word.
+static inline void decodeEscape(void* ctx, unsigned int w) {
+    int field = (int)((w >> 11) & 0xFFFFu) >> 2;
+    int bitsToConsume = 0x14;
+    int value = (signed char)field;
+    setWord(ctx, 0, (signed char)(field >> 8));
+    if ((value & 0x7F) == 0) {
+        bitsToConsume = 0x1C;
+        value = (value << 1) | (int)((w >> 5) & 0xFFu);
     }
-    return result;
+    setWord(ctx, 0xC, bitsToConsume);
+    setWord(ctx, 8, value < 0 ? 1 : 0);
+    setWord(ctx, 4, value < 0 ? -value : value);
 }
 
 struct BitReader {
@@ -86,10 +102,10 @@ static inline void refillBits(BitReader* reader, int k) {
     reader->bits += k;
     if (reader->bits >= 32) {
         reader->bits -= 32;
-        reader->left = reader->next << (reader->bits & 31);
+        reader->left = reader->next << reader->bits;
         reader->next = *reader->ptr++;
     } else {
-        reader->left <<= (k & 31);
+        reader->left = reader->left << k;
     }
 }
 
@@ -147,32 +163,32 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
         // added into the accumulator at ctx+0x28 and emitted as output[0].
         unsigned int peek16 = bits.left >> 16;
         unsigned char* nibbleTable;
-        int code;
-        int hi;
+        unsigned int code;
+        unsigned int hi;
         int lo;
         int delta;
         int* accumulator;
         int total;
 
         if (bits.bits > 16) {
-            peek16 |= bits.next >> ((48 - bits.bits) & 31);
+            peek16 |= bits.next >> (48 - bits.bits);
         }
         nibbleTable = (unsigned char*)ptrAt(ctx, 0x2C);
         code = nibbleTable[peek16 >> 9];
         hi = code >> 4;
-        lo = code & 15;
+        lo = (int)(code & 15);
         delta = 0;
         if (hi != 0) {
             int half = halfAtByteOff(ptrAt(bs, 0x30), lo * 2);
             int mask = 1 << (hi - 1);
-            total = (int)(peek16 & (unsigned int)half);
-            total >>= (16 - (lo + hi)) & 31;
+            lo += (int)hi;
+            total = (int)srw32(peek16 & (unsigned int)half, 16 - lo);
             if ((total & mask) == 0) {
-                total += (mask << 1) - 1;
+                total += 1 - (mask << 1);
             }
             delta = total << 3;
         }
-        refillBits(&bits, hi != 0 ? lo + hi : lo);
+        refillBits(&bits, lo);
         accumulator = (int*)ptrAt(ctx, 0x28);
         total = *accumulator + delta;
         *accumulator = total;
@@ -731,20 +747,20 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
                 entry = halfAtByteOff(ptrAt(bs, 0x1C), (int)(field & ~1u));
                 sign = (int)(field & 1u);
             } else if ((w & 0x800000u) != 0) {
-                int field = signExtend(w >> 18, 5);
+                unsigned int field = (w >> 18) & 0x1Fu;
                 setWord(ctx, 0xC, 15);
-                entry = halfAtByteOff(ptrAt(bs, 0x20), field & ~1);
-                sign = (int)((unsigned int)field & 1u);
+                entry = halfAtByteOff(ptrAt(bs, 0x20), (int)(field & ~1u));
+                sign = (int)(field & 1u);
             } else if ((w & 0x400000u) != 0) {
-                int field = signExtend(w >> 17, 5);
+                unsigned int field = (w >> 17) & 0x1Fu;
                 setWord(ctx, 0xC, 16);
-                entry = halfAtByteOff(ptrAt(bs, 0x24), field & ~1);
-                sign = (int)((unsigned int)field & 1u);
+                entry = halfAtByteOff(ptrAt(bs, 0x24), (int)(field & ~1u));
+                sign = (int)(field & 1u);
             } else {
-                int field = signExtend(w >> 16, 5);
+                unsigned int field = (w >> 16) & 0x1Fu;
                 setWord(ctx, 0xC, 17);
-                entry = halfAtByteOff(ptrAt(bs, 0x28), field & ~1);
-                sign = (int)((unsigned int)field & 1u);
+                entry = halfAtByteOff(ptrAt(bs, 0x28), (int)(field & ~1u));
+                sign = (int)(field & 1u);
             }
             setWord(ctx, 0, entry & 0xFF);
             setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
@@ -760,21 +776,20 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
             entry = halfAtByteOff(ptrAt(bs, 0x18), (int)(((peekWord >> 20) & 0x7FFu) << 1));
             setWord(ctx, 0, entry & 0xFF);
             setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
-            setWord(ctx, 8, (peekWord >> 19) & 1u ? -1 : 0);
+            setWord(ctx, 8, (int)((peekWord >> 19) & 1u));
             refillBits(&bits, 13);
             emitDynamic(bs, ctx, &cursor);
             break;
         }
         case 2:
         case 3: {
-            // 11 bits: 9-bit table index at bits 22..30, sign bit 21
-            // (stored sign-extended, as retail's 1-bit extract does).
+            // 11 bits: 9-bit table index at bits 22..30, sign bit 21.
             int entry;
             setWord(ctx, 0xC, 11);
             entry = halfAtByteOff(ptrAt(bs, 0x14), (int)(((peekWord >> 22) & 0x1FFu) << 1));
             setWord(ctx, 0, entry & 0xFF);
             setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
-            setWord(ctx, 8, (peekWord >> 21) & 1u ? -1 : 0);
+            setWord(ctx, 8, (int)((peekWord >> 21) & 1u));
             refillBits(&bits, 11);
             emitDynamic(bs, ctx, &cursor);
             break;
@@ -783,22 +798,8 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
         case 5:
         case 6:
         case 7: {
-            // A 16-bit signed field at bits 6..21, shifted right by 2:
-            // its high byte is the cursor offset, and when the low 7
-            // bits are zero the value is extended by the next 8 stream
-            // bits (8 more bits consumed, 0x1C instead of 0x14).
-            int value = signExtend(peekWord >> 10, 16);
-            int bitsToConsume = 0x14;
-            value >>= 2;
-            setWord(ctx, 0, (signed char)(((unsigned int)value >> 8) & 0xFF));
-            if ((value & 0x7F) == 0) {
-                bitsToConsume = 0x1C;
-                value = ((signed char)value << 1) | signExtend((peekWord << 1) >> 5, 8);
-            }
-            setWord(ctx, 0xC, bitsToConsume);
-            setWord(ctx, 8, value < 0 ? 1 : 0);
-            setWord(ctx, 4, value < 0 ? -value : value);
-            refillBits(&bits, bitsToConsume);
+            decodeEscape(ctx, peekWord << 1);
+            refillBits(&bits, wordAt(ctx, 0xC));
             emitDynamic(bs, ctx, &cursor);
             break;
         }
@@ -812,7 +813,7 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
         case 39: {
             // A word-table entry (7-bit index from the doubled peek
             // word) whose low byte is the cursor offset. Offset 0x40
-            // switches to the inline 16-bit signed field form of the
+            // switches to the inline escape form of the
             // opcodes 4..7 case; otherwise the entry's top half is the
             // bit count, its middle byte the value, and the sign flag
             // is the stream bit just past the consumed field.
@@ -821,22 +822,12 @@ extern "C" int fn_801C1CBC(void* bs, void* ctx) {
             int offset = entry & 0xFF;
             setWord(ctx, 0, offset);
             if (offset == 0x40) {
-                int value = signExtend(w >> 11, 16);
-                int bitsToConsume = 0x14;
-                value >>= 2;
-                setWord(ctx, 0, (signed char)(((unsigned int)value >> 8) & 0xFF));
-                if ((value & 0x7F) == 0) {
-                    bitsToConsume = 0x1C;
-                    value = ((signed char)value << 1) | signExtend(w >> 5, 8);
-                }
-                setWord(ctx, 0xC, bitsToConsume);
-                setWord(ctx, 8, value < 0 ? 1 : 0);
-                setWord(ctx, 4, value < 0 ? -value : value);
+                decodeEscape(ctx, w);
             } else {
                 int bitsToConsume = (int)((unsigned int)entry >> 16);
                 setWord(ctx, 0xC, bitsToConsume);
                 setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
-                setWord(ctx, 8, (int)((w >> ((0x21u - (unsigned int)bitsToConsume) & 31u)) & 1u));
+                setWord(ctx, 8, (int)(srw32(w, 0x21 - bitsToConsume) & 1u));
             }
             refillBits(&bits, wordAt(ctx, 0xC));
             emitDynamic(bs, ctx, &cursor);

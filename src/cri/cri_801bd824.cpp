@@ -41,12 +41,12 @@ static void* ptrAt(const void* base, int off) {
 static int scharVal(unsigned char c) {
     return c < 128 ? (int)c : (int)c - 256;
 }
-// PowerPC slw/srw take the low five bits of the shift amount.
+// PowerPC slw/srw take six bits of the shift amount; 32..63 give zero.
 static unsigned int slw32(unsigned int v, unsigned int n) {
-    return v << (n & 31);
+    return (n & 32) ? 0 : v << (n & 31);
 }
 static unsigned int srw32(unsigned int v, unsigned int n) {
-    return v >> (n & 31);
+    return (n & 32) ? 0 : v >> (n & 31);
 }
 // PowerPC extrwi: extract n bits starting at bit b (0 = MSB) into the
 // low bits of the result.

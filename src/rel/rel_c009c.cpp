@@ -49,7 +49,9 @@ struct InnerC00 {
     u32 f10;  // 0x10
     u8 pad14[0x38 - 0x14];
     HolderC00* f38;  // 0x38
+    u8 pad3C[4];
     HolderC00* f40;  // 0x40
+    u8 pad44[0x58 - 0x44];
     f32 x, y, z;     // 0x58
     u8 pad64[0x8B0 - 0x64];
     s32 f8B0;  // 0x8B0

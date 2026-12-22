@@ -43,10 +43,6 @@ extern "C" char lbl_1_data_13600[];
 extern "C" u8 lbl_1_data_13608[];
 extern "C" u8 lbl_1_data_138C0[];
 extern "C" u8 lbl_1_data_138F8[];
-extern "C" f32 lbl_1_rodata_159D8;
-extern "C" f32 lbl_1_rodata_159DC;
-extern "C" f32 lbl_1_rodata_159E0;
-extern "C" f32 lbl_1_rodata_159E4;
 
 extern "C" void fn_1_1031B8(void* a, void* b, s32 c, s32 d, s32 e, void* f, f32 g, f32 h);
 extern "C" void fn_1_13A3B0(void* dst, void* src, s32 max, s32 n);
@@ -60,7 +56,7 @@ extern "C" void fn_1_EA3EC(void* a, void* field);
 extern "C" void fn_1_EA52C(void* a, void* field);
 extern "C" void fn_1_EFBC4(void* self, void* mgr);
 extern "C" void fn_1_EFC8C(void* a, s32 b);
-extern "C" void fn_1_EFDCC(void*, void*, void*);
+extern "C" void fn_1_EFDCC(void* self, void* name, void* value);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b);
 extern "C" void fn_800590E4(void*);
@@ -68,7 +64,7 @@ extern "C" void fn_800AAE38(void* out, void* a, void** b, s32 c, f32 d, f32 e, f
 extern "C" void fn_80112E94(void* a, void* b);
 extern "C" void fn_8011318C(void* a, s32 b);
 extern "C" void* fn_801134F8(s32 a);
-extern "C" void* fn_1_E56D0(s32 a, char* text, s32* bss, s32 b, f32* c, f32* d, f32* e, f32* f, f32 g, f32 h, f32 i);
+extern "C" void* fn_1_E56D0(s32 mgr, char* name);
 
 extern "C" void fn_1_EA9AC(void* self) {
     u8 sp8[0x10];
@@ -94,8 +90,11 @@ extern "C" void* fn_1_EAA84(void* self, void* mgr) {
     P(self, 0x4) = lbl_1_data_138F8;
     P(self, 0x5C) = 0;
     W(self, 0x60) = 0;
-    REL(P(self, 0x5C));
-    P(self, 0x5C) = fn_801134F8(W(lbl_1_bss_730, 0x70));
+    {
+        s32 world = W(lbl_1_bss_730, 0x70);
+        REL(P(self, 0x5C));
+        P(self, 0x5C) = fn_801134F8(world);
+    }
     P(self, 0x4) = lbl_1_data_138C0;
     W(self, 0xE4) = 0;
     F(self, 0xEC) = 0.0f;
@@ -117,11 +116,11 @@ extern "C" void* fn_1_EAA84(void* self, void* mgr) {
     W(self, 0x13C) = 2;
     W(self, 0x140) = 7;
     W(self, 0x144) = 0xB;
-    P(self, 0xF4) = fn_1_E56D0(lbl_1_bss_3AEC0, lbl_1_data_13600, &lbl_1_bss_3AEC0, 7,
-                               &lbl_1_rodata_159E4, &lbl_1_rodata_159E0,
-                               &lbl_1_rodata_159DC, &lbl_1_rodata_159D8,
-                               5.0f, 12.0f, 0.0f);
-    VFN(P(P(self, 0xF4), 0x4), 0x10)(P(self, 0xF4), (void*)lbl_1_bss_3AEC0);
+    {
+        s32 text = lbl_1_bss_3AEC0;
+        P(self, 0xF4) = fn_1_E56D0(text, lbl_1_data_13600);
+        VFN(P(P(self, 0xF4), 0x4), 0x10)(P(self, 0xF4), (void*)text);
+    }
     lbl_1_bss_3BFC1 = 0;
     P(self, 0x148) = VFNR(P(lbl_1_bss_730, 0x98), 0x1C)((u8*)lbl_1_bss_730 + 0x98, 0, 0x3E8);
     W(self, 0x14C) = 0x2EE;

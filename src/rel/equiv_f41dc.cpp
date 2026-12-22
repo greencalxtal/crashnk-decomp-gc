@@ -38,9 +38,9 @@ extern "C" f32 lbl_1_rodata_15B44;
 extern "C" f32 lbl_1_rodata_15B48;
 extern "C" f32 lbl_1_rodata_15B4C;
 
-extern "C" void fn_1_ED344(void* self, u8);
+extern "C" void fn_1_ED344(void* self, u8 a);
 extern "C" void fn_1_EFC8C(void* self, s32 a);
-extern "C" void fn_1_EFDCC(void* self, char*, void*);
+extern "C" void fn_1_EFDCC(void* self, char* name, void* value);
 extern "C" s32 fn_1_1031B8(void* mgr, void* name, s32 a, s32 b, s32 c, f32 f1,
                          f32 f2);
 extern "C" void fn_1_103308(void* mgr, s32 id);
@@ -72,9 +72,9 @@ extern "C" void fn_800A68D8(void* m, void* b);
 extern "C" void* fn_1_F41DC(void* self, s16 a1) {
     if (self) {
         PTR(self, 4) = lbl_1_data_147D0;
-        ((void (*)(void*, void*))VFN(PTR(PTR(self, 0), 0), 0x2C))(
+        ((void (*)(void*, void*))VFN(PTR(self, 0), 0x2C))(
             PTR(self, 0), PTR(self, 0x74));
-        ((void (*)(void*, void*))VFN(PTR(PTR(self, 0), 0), 0x2C))(
+        ((void (*)(void*, void*))VFN(PTR(self, 0), 0x2C))(
             PTR(self, 0), PTR(self, 0x78));
         if (S32(self, 0x80) != -1) {
             fn_1_103308(lbl_1_bss_43CDC, S32(self, 0x80));
@@ -116,7 +116,7 @@ extern "C" void fn_1_F4384(void* self, u8 arg) {
     } else {
         if (S32(self, 0x80) != -1) {
             if (U8(self, 0x8C) != 0 &&
-                FL(self, 0x84) > lbl_1_rodata_15B3C)
+                FL(self, 0x84) <= lbl_1_rodata_15B3C)
                 fn_1_1031B8(lbl_1_bss_43CDC, lbl_1_data_14668, 0, 0, 0,
                             lbl_1_rodata_15B3C, lbl_1_rodata_15B40);
             fn_1_103308(lbl_1_bss_43CDC, S32(self, 0x80));
@@ -136,6 +136,22 @@ extern "C" void fn_1_F450C(void* self, char* name, void* value) {
     }
 }
 
+// The widget seen through its virtuals: the vtable pointer sits at +4 and
+// show(on) is slot 0x2C.
+struct Widget {
+    void* pool;  // 0x00
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void show(s32 on);  // 0x2C
+};
+
 // 0xF45A0: per-frame fade/screen update.
 extern "C" void fn_1_F45A0(u8* self) {
     f32 f29;
@@ -151,13 +167,12 @@ extern "C" void fn_1_F45A0(u8* self) {
     r31 = fn_1_4EDD8(lbl_1_bss_12C5C, S32(self, 0x1C));
     r3 = fn_1_4EDC8(lbl_1_bss_12C5C, S32(self, 0x1C));
     if (r3 == 0) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+        ((Widget*)self)->show(0);
         return;
     }
     {
         s32 state = S32(PTR(r31, 4), 0x3E0);
         s32 on = 1;
-        void* obj = PTR(r3, 8);
         if (!(state == 6) && state != 5)
             on = 0;
         U8(self, 0x8C) = (u8)on;
@@ -165,20 +180,19 @@ extern "C" void fn_1_F45A0(u8* self) {
     FL(self, 0x88) = FL(self, 0x84);
     FL(self, 0x84) = FL(r31, 8) / FL(r31, 0xC);
     {
-        void* obj = PTR(r3, 8);
-        if (U8(obj, 0x36) == 0 &&
+        if (U8(PTR(r3, 8), 0x36) == 0 &&
             lbl_1_rodata_180[S32(lbl_1_bss_28B0, 0x24C)] != 0)
             goto L_46CC;
     }
     if (U8(self, 0x5C) == 0) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+        ((Widget*)self)->show(0);
         FL(self, 0x84) = lbl_1_rodata_15B3C;
         return;
     }
     goto L_4764;
 L_46CC:
-    if (!(FL(self, 0x84) > lbl_1_rodata_15B3C)) {
-        ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+    if (FL(self, 0x84) <= lbl_1_rodata_15B3C) {
+        ((Widget*)self)->show(0);
         return;
     }
     {
@@ -189,11 +203,11 @@ L_46CC:
         if (((flag == 0) & (state == 5)) != 0)
             goto L_4764;
     }
-    ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 0);
+    ((Widget*)self)->show(0);
     FL(self, 0x84) = lbl_1_rodata_15B3C;
     return;
 L_4764:
-    ((void (*)(void*, s32))VFN(PTR(self, 4), 0x2C))(self, 1);
+    ((Widget*)self)->show(1);
     if (PTR(self, 0x70) != 0) {
         s32 v = 0;
         if (PTR(PTR(self, 0x70), 0x1C) != 0)
@@ -208,13 +222,13 @@ L_4764:
             }
         }
     }
-    t74 = (f32*)((u8*)self + 0x74);
-    t78 = (f32*)((u8*)self + 0x78);
     if (S32(self, 0x7C) < 2)
         return;
     if (FL(self, 0x84) < lbl_1_rodata_15B40) {
         s32 n = S32(self, 0x7C);
         s32 i = (s32)(FL(self, 0x84) * (f32)(n - 1));
+        t74 = (f32*)PTR(self, 0x74);
+        t78 = (f32*)PTR(self, 0x78);
         f32 inv = lbl_1_rodata_15B40 / (f32)(n - 1);
         f32 frac = (FL(self, 0x84) - inv * (f32)i) / inv;
         f32 keep = lbl_1_rodata_15B40 - frac;
@@ -226,10 +240,13 @@ L_4764:
         f31 = ax * keep + bx * frac;
         f30 = ay * keep + by * frac;
     } else {
-        s32 j = S32(self, 0x7C) - 1;
-        f31 = t74[j * 2];
-        f30 = t74[j * 2 + 1];
-        f29 = t78[j];
+        // n points, n - 1 segment angles: the last angle is at n - 2
+        s32 n = S32(self, 0x7C);
+        t78 = (f32*)PTR(self, 0x78);
+        t74 = (f32*)PTR(self, 0x74);
+        f29 = t78[n - 2];
+        f31 = t74[(n - 1) * 2];
+        f30 = t74[(n - 1) * 2 + 1];
     }
     fn_800A66FC(m2);
     v3[0] = f31;

@@ -4,7 +4,7 @@
 // EQUIVALENT, not matching (docs/EQUIVALENT.md):
 // - fn_1_5FEEC: same normalized-direction / speed output through three
 //   pointer outputs; mwcc colours the float temporaries differently.
-// - fn_1_60030: same three helper calls with the millisecond delta.
+// - fn_1_60030: matches.
 // - fn_1_6010C: same item-box scan, target choice and fn_1_E3420 call; the
 //   list walk and the flag tests are laid out differently.
 // - fn_1_60484: same state reset and widget clears; register allocation only.
@@ -28,12 +28,66 @@ typedef double f64;
 static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, off); }
 
+struct Item {
+    u8 pad0[0xC];
+    u8 type;       // 0x0C
+    u8 padD[3];
+    u32 flags;     // 0x10
+};
+
+struct Node {
+    Node* next;    // 0x00
+    u8 pad4[4];
+    Item* obj;     // 0x08
+};
+
+struct List;
+
+struct NodeRef {
+    Node* node;
+    NodeRef() {}
+    NodeRef(Node* n) : node(n) {}
+    friend u8 operator==(const NodeRef& a, const NodeRef& b) { return a.node == b.node; }
+    friend u8 operator!=(const NodeRef& a, const NodeRef& b) { return a.node != b.node; }
+};
+
+extern "C" NodeRef fn_1_1B804(List* list);   // end of list
+
+// Same iterator source as the matched fn_1_57228 (rel_564b4.cpp): the u8 layer
+// around the comparisons and the base class are what mwcc needs.
+static inline u8 Test(u8 value) { return value; }
+
+struct ListIt {
+    List* volatile list;
+    NodeRef cur;
+    ListIt() {}
+};
+
+struct Iterator : ListIt {
+    u32 mask;      // 0x08
+    u8 type;       // 0x0C
+
+    Iterator() {}
+    Iterator& operator=(const Iterator& o) { ListIt::operator=(o); mask = o.mask; type = o.type; return *this; }
+
+    void next(u32 filterMask, u8 filterType) {
+        cur.node = cur.node->next;
+        while (Test(cur != fn_1_1B804(list))) {
+            Item* object = (Item*)cur.node->obj;
+            if (filterMask == 0xFFFFFFFF || (filterMask & object->flags) ||
+                filterType == object->type) {
+                break;
+            }
+            cur.node = cur.node->next;
+        }
+    }
+};
+
 extern "C" {
-void fn_1_1B804(s32*, s32);
 void fn_1_1DDBF4(void* self, f32 dt);
 void fn_1_1DE3EC(u32, f32*, f32*, f32);
-void fn_1_4E498(s32*, s32, s32, s32);
-void* fn_1_4EDD8(void*, s32);
+Iterator fn_1_4E498(s32, s32, s32);
+void* fn_1_4EDD8(s32, s32);
 void fn_1_6C0D8(void*);
 void fn_1_6C160(void*, s32, s32);
 void* fn_1_6C4B4(void*);
@@ -106,7 +160,7 @@ extern "C" void fn_1_60C6C(void* self_, f32* dir, f32 dt, f32 a, f32 b);
 
 extern "C" void fn_1_60030(void* self_) {
     u8* self = (u8*)self_;
-    f32 ms = 0.001f * (f32)A<s32>(A<void*>(lbl_1_bss_84C0, 4), 8);
+    f32 ms = 0.001f * (f32)A<u32>(A<void*>(lbl_1_bss_84C0, 4), 8);
     f32 dir[3];
     f32 speed;
     f32 misc;
@@ -126,42 +180,24 @@ extern "C" void fn_1_6010C(void* self_) {
     u8* self = (u8*)self_;
     u8* src = A<u8*>(self, 8);
     if (A<u8>(self, 0x960) != 0) return;
-    if (mode_slot(A<s32>(self, 0xC)) == 4) return;
+    if (mode_slot(A<u8>(self, 0xC)) == 4) return;
     void* p40 = A<void*>(self, 0x40);
     if (p40 == 0) return;
 
     u8 found = 0;
     u32 flags = A<u32>(A<void*>(src, 0x88), 4);
     if (flags & 0x1000) {
-        s32 list[4];
-        fn_1_4E498(list, lbl_1_bss_12C5C, 0x10, 0xFF);
-        s32 node = list[0];
-        void* item = A<void*>(&list[1], 0);
-        u8 tag = A<u8>(&list[2], 0);
-        s32 filter = list[3];
-        (void)tag;
-        for (;;) {
-            s32 cur;
-            fn_1_1B804(&cur, node);
-            if (item == (void*)cur) break;
-            u8* entry = A<u8*>(item, 8);
-            if (A<u8>(entry, 0xC) == 0x1E && A<u32>(entry, 0x18) == (u32)self) {
+        Iterator it;
+        it = fn_1_4E498(lbl_1_bss_12C5C, 0x10, 0xFF);
+        u8 type = it.type;
+        u32 mask = it.mask;
+        while (!Test(it.cur == fn_1_1B804(it.list))) {
+            Item* entry = it.cur.node->obj;
+            if (entry->type == 0x1E && A<u8*>(entry, 0x18) == self) {
                 found = 1;
                 break;
             }
-            item = A<void*>(item, 0);
-            for (;;) {
-                s32 cur2;
-                fn_1_1B804(&cur2, node);
-                if (item == (void*)cur2) break;
-                u8* entry2 = A<u8*>(item, 8);
-                if ((u32)(filter + 0x10000) != 0xFFFFFFFFu && !(filter & A<u32>(entry2, 0x10)) &&
-                    A<s32>(&list[2], 0) != A<s32>(entry2, 0xC)) {
-                    item = A<void*>(item, 0);
-                    continue;
-                }
-                break;
-            }
+            it.next(mask, type);
         }
     }
 
@@ -225,12 +261,12 @@ extern "C" void fn_1_60484(void* self_) {
     A<f32>(self, 0x964) = 0.0f;
     A<s32>(self, 0xC60) = 0;
     A<s32>(self, 0xC68) = 0;
-    A<s32>(self, 0xC6C) = 0;
+    A<u8>(self, 0xC6C) = 0;
     A<s32>(self, 0xC70) = 0;
     A<f32>(self, 0x8E0) = 0.0f;
     A<s32>(self, 0xC84) = 0;
-    A<s32>(self, 0xC8C) = 0;
-    A<s32>(self, 0xC7C) = 0;
+    A<u8>(self, 0xC8C) = 0;
+    A<u8>(self, 0xC7C) = 0;
     A<u8>(self, 0xC7D) = 0;
     A<u8>(self, 0xC7E) = 0;
     A<u8>(self, 0xC7F) = 0;
@@ -241,10 +277,10 @@ extern "C" void fn_1_60484(void* self_) {
     A<u8>(self, 0xCA0) = 0;
     A<u8>(self, 0xCA1) = 0;
     A<u8>(self, 0xCA2) = 0;
-    A<s32>(self, 0xCC8) = 0;
+    A<u8>(self, 0xCC8) = 0;
     A<s32>(self, 0xCCC) = 0;
     A<s32>(self, 0xCD0) = 0;
-    A<s32>(self, 0xD04) = 0;
+    A<u8>(self, 0xD04) = 0;
     A<s32>(self, 0xD08) = 0x4E20;
     A<s32>(self, 0xD0C) = 0;
     A<s32>(self, 0xD10) = -1;
@@ -272,8 +308,8 @@ extern "C" void fn_1_60484(void* self_) {
     fn_1_6C160(A<void*>(self, 0x38), 0, 0);
     fn_1_6C0D8(A<void*>(self, 0x38));
     A<s32>(self, 0xC64) = 0;
-    if (mode_slot(A<s32>(self, 0xC)) != 4) {
-        A<s16>(A<void*>(self, 0x40), 0x18) = -1;
+    if (mode_slot(A<u8>(self, 0xC)) != 4) {
+        A<s32>(A<void*>(self, 0x40), 0x18) = -1;
         if (A<u8>(A<void*>(self, 8), 0x30) != 0) {
             fn_1_6C160(A<void*>(self, 0x40), 1, 1);
         } else {
@@ -284,13 +320,17 @@ extern "C" void fn_1_60484(void* self_) {
     fn_1_6C0D8(A<void*>(self, 0x3C));
 }
 
-struct Widget {
+struct Widget;
+struct WidgetVTable {
     u8 pad[0xA8];
-    void (*fnA8)(void*);        // 0xA8
+    void (*fnA8)(Widget*);      // 0xA8
     u8 pad2[4];
-    void (*fnB0)(void*);        // 0xB0
+    void (*fnB0)(Widget*);      // 0xB0
     u8 pad3[8];
-    void (*fnBC)(void*, u32, f32, f32, f32); // 0xBC
+    void (*fnBC)(Widget*, u32, f32, f32, f32); // 0xBC
+};
+struct Widget {
+    WidgetVTable* vt;
 };
 
 extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
@@ -331,7 +371,7 @@ extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
         side[2] = 0.0f * k + (side[2] * inv);
         side[0] = dx * k + (side[0] * inv);
         side[1] = dy * k + (side[1] * inv);
-    } else if (blend == 0.0f) {
+    } else if (blend <= 0.0f) {
         f32 k = arg1 * A<f32>(lbl_1_bss_13AE8, 0x7D4);
         if (k >= 1.0f) k = 1.0f;
         f32 inv = 1.0f - k;
@@ -342,17 +382,19 @@ extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
 
     for (s32 i = 0, off = 0; i < 2; i++, off += 0x1C) {
         u32 active = 0;
-        u8* k = (u8*)fn_1_4EDD8(&lbl_1_bss_12C5C, 0);
-        f32 frac = A<f32>(k, 0x44);
-        active = A<u8>(src, 0x38) == 0 && A<s32>(self, 0x8B0) != -1;
-        if ((active && frac < 0.5f) || (!active && frac > 0.5f)) {
-            Widget* w = *(Widget**)B(self, off + 0x920);
-            w->fnA8(w);
-            Widget* w2 = *(Widget**)B(self, off + 0x920);
-            w2->fnB0(w2);
+        s32 id;
+        if (A<u8>(A<void*>(self, 8), 0x38) == 0 && (id = A<s32>(self, 0x8B0)) != -1) {
+            u8* k = (u8*)fn_1_4EDD8(lbl_1_bss_12C5C, id);
+            active = A<f32>(k, 8) / A<f32>(k, 0xC) >= 0.5f;
+            if ((active && A<f32>(k, 0x44) < 0.5f) || (!active && A<f32>(k, 0x44) > 0.5f)) {
+                Widget* w = A<Widget*>(self, off + 0x920);
+                w->vt->fnA8(w);
+                w = A<Widget*>(self, off + 0x920);
+                w->vt->fnB0(w);
+            }
         }
         f32 px, py, pz;
-        if (mode_slot(A<s32>(self, 0xC)) == 4) {
+        if (mode_slot(A<u8>(self, 0xC)) == 4) {
             if (i == 0) { px = -0.535f; py = -1.0379f; pz = 0.6777f; }
             else { px = 0.535f; py = -1.0379f; pz = 0.6777f; }
         } else {
@@ -367,13 +409,13 @@ extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
         A<f32>(o, 0x934) = side[1];
         A<f32>(o, 0x938) = side[2];
         Widget* w = *(Widget**)B(o, 0x920);
-        w->fnBC(w, active, dt, arg1, blend);
+        w->vt->fnBC(w, active, dt, arg1, blend);
     }
 }
 
 extern "C" void fn_1_60C6C(void* self_, f32* dir, f32 dt, f32 a, f32 b) {
     u8* self = (u8*)self_;
-    (void)a; (void)b;
+    (void)dt; (void)b;
     if (A<u32>(self, 0x40) == 0) return;
     if (A<u32>(self, 0x958) == 0) return;
     fn_1_1DDBF4(A<void*>(self, 0x958), dt);
@@ -385,24 +427,24 @@ extern "C" void fn_1_60C6C(void* self_, f32* dir, f32 dt, f32 a, f32 b) {
     if (A<s8>(lbl_1_bss_13AE8, 0x7F8) == 0) { A<s8>(lbl_1_bss_13AE8, 0x7F8) = 1; A<f32>(lbl_1_bss_13AE8, 0x7F4) = 0.2f; }
     if (A<s8>(lbl_1_bss_13AE8, 0x800) == 0) { A<s8>(lbl_1_bss_13AE8, 0x800) = 1; A<f32>(lbl_1_bss_13AE8, 0x7FC) = 1.0f; }
 
-    f32 m[3];
+    f32 m[16];
     fn_800A6E3C(m, fn_1_6C4B4(A<void*>(self, 0x3C)));
-    f32 frac = dt / A<f32>(lbl_1_bss_13AE8, 0x7E4);
+    f32 frac = a / A<f32>(lbl_1_bss_13AE8, 0x7E4);
     f32 lo = -A<f32>(lbl_1_bss_13AE8, 0x7F4);
     f32 hi = A<f32>(lbl_1_bss_13AE8, 0x7F4);
     f32 v[3];
-    v[0] = m[0];
-    v[1] = m[1];
-    v[2] = m[2] + A<f32>(lbl_1_bss_13AE8, 0x7DC);
+    v[0] = m[12];
+    v[1] = m[13];
+    v[2] = m[14] + A<f32>(lbl_1_bss_13AE8, 0x7DC);
     A<f32>(dir, 8) = 0.0f;
-    struct VTable { u8 pad[0x2C]; u32 (*fn)(void*); };
+    struct VTable { u8 pad[0x2C]; s32 (*fn)(void*); };
     u8* vtobj = B(lbl_1_bss_13AE8, 0x760);
-    u32 r = (*(VTable**)vtobj)->fn(vtobj);
+    s32 r = (*(VTable**)vtobj)->fn(vtobj);
     f32 k = ((hi - lo) * ((f32)r / 2.1474836e9f)) + lo;
     v[0] += m[0] * k;
     v[1] += m[1] * k;
     v[2] += 0.0f * k;
-    if ((0.0f * A<f32>(dir, 8)) + (m[1] * A<f32>(dir, 0) + m[2] * A<f32>(dir, 4)) < 0.0f) {
+    if ((0.0f * A<f32>(dir, 8)) + (m[4] * A<f32>(dir, 0) + m[5] * A<f32>(dir, 4)) < 0.0f) {
         v[2] += A<f32>(dir, 8) * A<f32>(lbl_1_bss_13AE8, 0x7FC);
         v[0] += A<f32>(dir, 0) * A<f32>(lbl_1_bss_13AE8, 0x7FC);
         v[1] += A<f32>(dir, 4) * A<f32>(lbl_1_bss_13AE8, 0x7FC);

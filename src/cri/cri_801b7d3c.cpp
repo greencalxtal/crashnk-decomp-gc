@@ -171,7 +171,7 @@ extern "C" void* fn_801B7E38(void* selfIn) {
     setWord(self, 0x78 + 0x2C, (int)(unsigned long)(self + 0x640));
     setWord(self, 0x78 + 0x30, (int)(unsigned long)(self + 0x324));
 
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < 13; i++) {
         setWord(self, 0x1D0 + i * 4, 0);
     }
     setWord(self, 0x204, 3);
@@ -233,19 +233,19 @@ extern "C" void* fn_801B80A0(void) {
     return result;
 }
 
-// Retail fn_801B81AC: call fn_801CB2F8, then invalidate 0x1A0 bytes at
+// Retail fn_801B81AC: call fn_801CB2F8, then invalidate 0xB60 bytes at
 // the pool pointer (lbl_8027E264+0x50) under the HID2 guard.
 extern "C" void fn_801B81AC(void) {
     fn_801CB2F8();
     if ((wordAt(lbl_8027E264, 0x48) & 0x10000000) != 0) {
-        DCInvalidateRange((void*)(unsigned long)wordAt(lbl_8027E264, 0x50), 0x1A0);
+        DCInvalidateRange((void*)(unsigned long)wordAt(lbl_8027E264, 0x50), 0xB60);
     }
 }
 
 // Retail fn_801B822C: validate the build (the 832-byte check, fn_801BC2DC,
 // the 0x2000 size check and the 0x5A5A5A5A magic at lbl_801EBB24+0x40;
 // failures trap unless the fn_801B57D4 result maps to 0xFF05), allocate
-// the aligned work buffer with fn_801DE318, zero 0x1A0 bytes of it under
+// the aligned work buffer with fn_801DE318, zero 0xB60 bytes of it under
 // the HID2 guard, copy the 16-byte config at lbl_801EBB24 into the
 // sub-struct at lbl_8027DE50+0x414, wire the sub-struct and the work
 // block (fn_801B5904/fn_801BC0B0/fn_801B2160/fn_801BD798), fill the
@@ -299,7 +299,7 @@ extern "C" int fn_801B822C(int arg0, int arg1) {
     fn_801DE318((void*)(unsigned long)alloc, 0, ((arg0 << 13) + 0x2000) >> 2);
     work = (unsigned char*)(unsigned long)(alloc + (arg0 << 13) + 0x14A0);
     if ((wordAt(sub, 0x48) & 0x10000000) != 0) {
-        memset(work, 0, 0x1A0);
+        memset(work, 0, 0xB60);
     }
     fn_801DE254(sub, lbl_801EBB24, 0x10);
     setWord(sub, 0x4C, alloc + (arg0 << 13));

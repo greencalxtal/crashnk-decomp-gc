@@ -7432,13 +7432,13 @@ rel/twins/t_0e8d58.cpp:
 	.ctors      start:0x000004B0 end:0x000004B4
 	.bss        start:0x0003A7A0 end:0x0003AC00
 
-auto/tu_0e8d88.cpp:
+rel/rel_e8d88.cpp:
 	.text       start:0x000E8D88 end:0x000E9180
 
 rel/twins/t_0e9180.cpp:
 	.text       start:0x000E9180 end:0x000E9190
 
-auto/tu_0e9190.cpp:
+rel/rel_e9190.cpp:
 	.text       start:0x000E9190 end:0x000E91AC
 
 rel/twins/t_0e91ac.cpp:
@@ -7447,7 +7447,7 @@ rel/twins/t_0e91ac.cpp:
 rel/rel_e91fc.cpp:
 	.text       start:0x000E91FC end:0x000E9208
 
-auto/tu_0e9208.cpp:
+rel/rel_e9208.cpp:
 	.text       start:0x000E9208 end:0x000E928C
 
 rel/rel_e928c.cpp:
@@ -7465,7 +7465,7 @@ rel/rel_e92ec.cpp:
 rel/twins/t_0e9300.cpp:
 	.text       start:0x000E9300 end:0x000E9350
 
-auto/tu_0e9350.cpp:
+rel/rel_e9350.cpp:
 	.text       start:0x000E9350 end:0x000E9364
 
 rel/twins/t_0e9364.cpp:
@@ -7474,7 +7474,7 @@ rel/twins/t_0e9364.cpp:
 rel/twins/t_0e9374.cpp:
 	.text       start:0x000E9374 end:0x000E937C
 
-auto/tu_0e937c.cpp:
+rel/rel_e937c.cpp:
 	.text       start:0x000E937C end:0x000E9400
 
 rel/twins/t_0e9400.cpp:
@@ -7489,14 +7489,17 @@ rel/rel_e9428.cpp:
 rel/twins/t_0e9438.cpp:
 	.text       start:0x000E9438 end:0x000E9448
 
-auto/tu_0e9448.cpp:
+rel/rel_e9448.cpp:
 	.text       start:0x000E9448 end:0x000E956C
 
 rel/twins/t_0e956c.cpp:
 	.text       start:0x000E956C end:0x000E9578
 
-auto/tu_0e9578.cpp:
-	.text       start:0x000E9578 end:0x000EA2C4
+rel/rel_e9578.cpp:
+	.text       start:0x000E9578 end:0x000E9D88
+
+auto/tu_0e9d88.cpp:
+	.text       start:0x000E9D88 end:0x000EA2C4
 
 rel/twins/t_0ea2c4.cpp:
 	.text       start:0x000EA2C4 end:0x000EA2F4
@@ -7616,7 +7619,7 @@ rel/twins/t_0ee3e8.cpp:
 rel/rel_0ee418.cpp:
 	.text       start:0x000EE418 end:0x000EF3D4
 
-auto/tu_0ef3d4.cpp:
+rel/rel_0ef3d4.cpp:
 	.text       start:0x000EF3D4 end:0x000EFAEC
 
 rel/twins/t_0efaec.cpp:
@@ -7627,7 +7630,7 @@ rel/twins/t_0efb94.cpp:
 	.ctors      start:0x000004C8 end:0x000004CC
 	.bss        start:0x0003CA78 end:0x0003CE24
 
-auto/tu_0efbc4.cpp:
+rel/rel_0efbc4.cpp:
 	.text       start:0x000EFBC4 end:0x000F02FC
 
 rel/twins/t_0f02fc.cpp:

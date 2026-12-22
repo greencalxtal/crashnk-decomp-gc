@@ -731,11 +731,11 @@ extern "C" void fn_801BC9D4(void* self, int count, void* unused1, void* unused2,
 
 // Retail fn_801BCA5C: six plane rows from the table at table+4
 // ({dst, stride} pairs). Each row converts 8 unsigned bytes from each of
-// the two byte sources (desc+8, desc+0xC) into s16 sums stored at the
-// plane destination; when the sign bit of the (per-plane left-shifted)
-// flags word is set, the s16 source at desc+4 is added as well. Every
-// element also gets the +1 rounding bias from the paired-single splat
-// constant. Retail's paired-single loads/stores (with dcbz on aligned
+// the two byte sources (desc+8, desc+0xC) into their rounded average,
+// stored as clamped bytes; when the sign bit of the (per-plane left-shifted)
+// flags word is set, the s16 residual at desc+4 is added as well. The +1
+// rounding bias is the paired-single splat constant, and GQR5 (scale -1)
+// doubles the residual on load and halves the sum on store. Retail's paired-single loads/stores (with dcbz on aligned
 // destinations) are the same conversions as the loops below.
 extern "C" void fn_801BCA5C(const void* desc, const void* table, int flags) {
     const short* srcC = (const short*)(void*)wordAt(desc, 4);
@@ -746,7 +746,7 @@ extern "C" void fn_801BCA5C(const void* desc, const void* table, int flags) {
     int plane;
 
     for (plane = 0; plane < 6; plane++) {
-        short* dst = (short*)(void*)wordAt(tbl, plane * 8);
+        unsigned char* dst = (unsigned char*)(void*)wordAt(tbl, plane * 8);
         int stride = wordAt(tbl, plane * 8 + 4);
         int half;
         for (half = 0; half < 8; half++) {
@@ -754,16 +754,17 @@ extern "C" void fn_801BCA5C(const void* desc, const void* table, int flags) {
             for (k = 0; k < 8; k++) {
                 int v = srcA[k] + srcB[k] + bias;
                 if (flags < 0) {
-                    v += srcC[k];
+                    v += srcC[k] * 2;
                 }
-                if (v > 32767) {
-                    v = 32767;
-                } else if (v < -32768) {
-                    v = -32768;
+                v >>= 1;
+                if (v > 255) {
+                    v = 255;
+                } else if (v < 0) {
+                    v = 0;
                 }
-                dst[k] = (short)v;
+                dst[k] = (unsigned char)v;
             }
-            dst = (short*)((unsigned char*)dst + stride);
+            dst += stride;
             srcA += 8;
             srcB += 8;
             srcC += 8;

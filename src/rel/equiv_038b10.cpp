@@ -23,9 +23,8 @@
 // its final value; block+0x90 gets 0 and then fn_1_38D74) are not reproduced:
 // every final block word is.
 //
-// fn_1_38E74 passes only r3 to fn_1_6EE4 in retail; the other argument
-// registers it loads before the call are not read by the callee (rel_6ee4.cpp
-// reads r3 only), so they are not passed here.
+// fn_1_38E74 ignores its first parameter; fn_1_6EE4 hands its second argument
+// (the record name) on to fn_1_71AC.
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -75,7 +74,7 @@ void fn_1_9550(void* a, void* b);
 void fn_1_10476C(void* a);
 void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
 s32 fn_1_1031B8(void* mgr, char* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
-void fn_1_1F6E48(void* pool, void* p);
+void fn_1_1F6E48(void* a, void* p);
 void fn_1_1F6EE4(void* a);
 void fn_1_26B3C(void* out, void* container, s32 mask, s32 kind);
 void fn_1_269A0(void* out, void* container);

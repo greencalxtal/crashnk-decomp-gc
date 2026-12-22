@@ -24,7 +24,6 @@ typedef float f32;
 #define HREF(o) (*(s32*)((u8*)(o) + 4))
 
 typedef void* (*GetFn)(void*, s32);
-typedef void* (*GetFn9)(void*, s32, void*, void*, void*, f32, f32, f32);
 #define MGR() ((void**)P(arg0, 0))
 #define GET(m, id) ((GetFn)(*(void***)(m))[7])((void*)(m), (id))
 
@@ -67,11 +66,6 @@ extern "C" u8 lbl_1_data_16B3C[];
 extern "C" u8 lbl_1_data_16B70[];
 extern "C" u8 lbl_1_data_16BA4[];
 extern "C" u8 lbl_1_data_16D7C[];
-extern "C" f32 lbl_1_rodata_15970;
-extern "C" f32 lbl_1_rodata_15978;
-extern "C" f32 lbl_1_rodata_15980;
-extern "C" f32 lbl_1_rodata_15984;
-extern "C" f32 lbl_1_rodata_15988;
 
 #define STR(o) ((void*)(lbl_1_data_127D0 + (o)))
 
@@ -288,10 +282,7 @@ extern "C" void* fn_1_E56D0(void* arg0, void* arg1) {
             F(c, 0x68) = 1.0f;
             W(c, 0x70) = 0x3E8;
             W(c, 0x74) = 0x3E8;
-            void* d = ((GetFn9)(*(void***)(m))[7])(m, 0xA8, &lbl_1_rodata_15978,
-                                                   &lbl_1_rodata_15984, &lbl_1_rodata_15980,
-                                                   lbl_1_rodata_15988, lbl_1_rodata_15984,
-                                                   lbl_1_rodata_15970);
+            void* d = GET(m, 0xA8);
             if (d != 0)
                 d = fn_1_ED4FC(d, m);
             P(c, 0x20) = d;

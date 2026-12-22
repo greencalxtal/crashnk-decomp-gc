@@ -24,7 +24,7 @@ typedef unsigned long u32;
 
 struct VtblDD {
     u8 pad0[0x2C];
-    void (*fn2C)(void* self);  // 0x2C
+    void (*fn2C)(void* self, void* obj);  // 0x2C
 };
 
 struct ObjDD {
@@ -51,7 +51,7 @@ extern WorldDD* lbl_1_bss_43CDC;
 void fn_1_103308(WorldDD* mgr, s32 id);
 void fn_1_61130(void* a, void* b, u32 c);
 void fn_1_611CC(void* a, void* b, u32 c);
-u32 fn_1_6BF4C(void* a, u32 b);
+u8 fn_1_6BF4C(void* a, u32 b);
 void fn_1_CF9D4(void* self, u32 a);
 
 void fn_1_DD23C(ObjDD* self) {
@@ -65,7 +65,7 @@ void fn_1_DD23C(ObjDD* self) {
                 flag = 1;
             }
             if ((u8)flag != 0) {
-                fn_1_103308(lbl_1_bss_43CDC, id);
+                fn_1_103308(lbl_1_bss_43CDC, self->f24);
                 self->f24 = -1;
             }
         }
@@ -83,7 +83,7 @@ void fn_1_DD23C(ObjDD* self) {
         }
         fn_1_CF9D4(self, 0);
     }
-    ((VtblDD*)self->f0)->fn2C(self);
+    (*(VtblDD**)self->f0)->fn2C(self->f0, self);
 }
 
 }  // extern "C"
