@@ -20,8 +20,8 @@ struct Eq20E1D0Ref {
 
 extern "C" {
 extern void* ${s3};
-extern void ${s1}();
-extern void* ${s2}();
+extern void* ${s1}();
+extern void* ${s2}(void*);
 extern void ${s4}();
 extern void ${s5}();
 extern void ${s6}(void*, void*, void*);
@@ -30,8 +30,7 @@ extern void ${s7}(void*);
 
 extern "C" void ${name}() {
     Eq20E1D0Ref* h;
-    ${s1}();
-    h = (Eq20E1D0Ref*)${s2}();
+    h = (Eq20E1D0Ref*)${s2}(${s1}());
     if (${s3} == 0 || (((Eq20E1D0Global*)${s3})->state & 4) == 0) {
         ${s4}();
     }

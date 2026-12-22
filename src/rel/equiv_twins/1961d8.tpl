@@ -33,7 +33,7 @@ extern char ${s4};
 extern char ${s5};
 extern void* ${s6};
 extern void ${s7}(void* obj);
-extern void ${s8}(void* block);
+extern void ${s8}(void* block, void* chunk);
 extern void ${s9}(void* obj);
 }
 
@@ -65,7 +65,7 @@ extern "C" void* ${name}() {
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                ${s8}((void*)h[0]);
+                ${s8}((void*)h[0], h);
             }
         }
         ${s9}(o);

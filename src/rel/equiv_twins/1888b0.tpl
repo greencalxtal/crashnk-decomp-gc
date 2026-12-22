@@ -33,7 +33,7 @@ extern char ${s7};
 extern void* ${s1}(u32 size, void* pool);
 extern void ${s2}(void* self);
 extern void ${s6}(void* ptr);
-extern void ${s8}(void* ptr);
+extern void ${s8}(void* ptr, void* chunk);
 extern void ${s9}(void* self);
 }
 
@@ -66,7 +66,7 @@ extern "C" void* ${name}() {
                     u32 refs = header[1] - 1;
                     header[1] = refs;
                     if (refs == 0) {
-                        ${s8}((void*)header[0]);
+                        ${s8}((void*)header[0], header);
                     }
                 }
                 ${s9}(o);

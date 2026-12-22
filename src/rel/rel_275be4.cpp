@@ -1,7 +1,8 @@
 // REL unit .text 0x275BE4..0x275CE0 (inside auto/tu_275b84): ordered-map
-// lookup by a 64-bit key. Walks the tree at map+4 comparing the node key at
-// +0x10, keeps the last equal node (upper bound), and reports either it (flag
-// lbl_1_data_362DD) or fn_1_2781A8(map, last, 0, 0, key) (flag lbl_1_data_362DC).
+// insert by a signed 64-bit key. Walks the tree at map+4 comparing the node key
+// at +0x10 and keeps the last node not above the key; when it holds the key it
+// is reported (flag lbl_1_data_362DD), otherwise fn_1_2781A8 inserts at the last
+// node visited (flag lbl_1_data_362DC).
 //
 // EQUIVALENT, not matching (docs/EQUIVALENT.md).
 

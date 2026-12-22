@@ -4,10 +4,10 @@
 //@ reference: fn_1_25057C
 // 268 B, 2 copies. Ordered-tree lookup returning a (node, byte) pair: walks
 // the tree at tree+4 keeping the last node visited when the key was not less
-// (the maximum node <= key) and its parent. If that node is null the pair is
-// (null, lbl_1_data_352A8); if its key is below the searched key it is also (node,
-// lbl_1_data_352A8); otherwise lbl_1_data_352A9(tree, parent) is called and its result stored with
-// fn_1_2506A8. Every branch and store traced from the asm.
+// (the maximum node <= key) and the last node visited. If there is no such node
+// or its key is below the searched key, fn_1_2506A8 inserts at the last node (left
+// and leftmost flags) and the pair is (new node, lbl_1_data_352A8); otherwise the key
+// exists and the pair is (node, lbl_1_data_352A9).
 #include "rel/twins.h"
 
 struct Eq25057CKey {

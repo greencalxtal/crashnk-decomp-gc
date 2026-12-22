@@ -10,6 +10,8 @@
 extern "C" {
 extern void* lbl_1_bss_4604;
 extern void* lbl_1_bss_48BC0;
+extern char lbl_1_data_554[];  // "cdrom0:\\NETGUI\\NTGUIDVD.ELF;1"
+extern char lbl_1_data_574[];  // "Frontend NetConfig"
 extern char lbl_1_data_BB0[];
 extern char lbl_1_data_BE0[];
 extern char lbl_1_data_C10[];
@@ -55,7 +57,7 @@ extern "C" char* fn_1_5E8(char* self, short mode) {
         switch (*(int*)(self + 0xA64)) {
         case 3:
             ((NetIface*)fn_1_14496C())->v14(
-                "cdrom0:\\NETGUI\\NTGUIDVD.ELF;1", "Frontend NetConfig");
+                lbl_1_data_554, lbl_1_data_574);
         }
         ((NetIface*)fn_1_14496C())->v8();
         if (lbl_1_bss_4604 != 0) {

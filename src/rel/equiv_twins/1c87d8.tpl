@@ -8,18 +8,17 @@
 extern "C" {
 extern void* ${s1};   // global list object
 extern void* ${s2};   // global owner object
-extern void* ${s3};   // first callback
-extern void* ${s4};   // second callback
-extern void ${s5}(void* item, void* a, void* b, void* c);
+void ${s3}();   // first callback
+void ${s4}();   // second callback
+void ${s5}(void* item, void (*a)(), void (*b)(), void* c, void* d);
 }
 
 extern "C" void ${name}() {
     void* list = ${s1};
     if (list != 0) {
-        void* array = *(void**)((char*)list + 4);
         for (int i = 0; i < *(int*)((char*)list + 0x10); i++) {
             void* c = *(void**)((char*)${s2} + 0x58);
-            ${s5}(*(void**)((char*)array + i * 0x20), ${s3}, ${s4}, c);
+            ${s5}(*(char**)((char*)list + 4) + i * 0x20, ${s3}, ${s4}, c, c);
         }
     }
 }

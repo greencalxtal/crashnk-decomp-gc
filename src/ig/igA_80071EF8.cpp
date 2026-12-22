@@ -1,6 +1,5 @@
 // Engine unit .text 0x80071EF8..0x80071FCC: factory of a 0x38-byte object
-// with one string reference, returning the default-value slot (1 function,
-// equivalent in docs/EQUIVALENT.md).
+// with one string reference, returning the default-value slot (1 function).
 // Reconstructed from the retail disassembly; every call's arguments were
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
