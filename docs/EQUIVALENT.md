@@ -2796,3 +2796,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_01c944.cpp` | `fn_1_1CBF4` | 408 | 68.5 | current path point in range; retail keeps extra vector copies on the stack |
 | `rel/rel_2145d0.cpp` | `fn_1_2145D0` | 292 | 98.6 | split path into directory index and pooled file name; same logic; retail subtracts 8 for the string header, mwcc folds it into the load/store offsets |
 | `rel/rel_1ff38.cpp` | `fn_1_1FF38` | 108 | 84.4 | constructor: same stores and two identity calls; retail keeps a dead copy of `this` in r6 (one extra `mr`), which moves the base vtable address to r5 and shifts the schedule; no inline-constructor, base-class or member shape reproduces it |
+| `rel/rel_1749c4.cpp` | `fn_1_1749C4` | 1532 | 92.6 | entity update writer (hot); same logic, bit writer checked against a naive one on a host; retail reloads the stream position when it reserves the length field, register assignment differs |

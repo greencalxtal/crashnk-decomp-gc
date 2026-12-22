@@ -10321,7 +10321,16 @@ rel/equiv_17350c.cpp:
 	.text       start:0x0017350C end:0x0017384C
 
 auto/tu_17384c.cpp:
-	.text       start:0x0017384C end:0x00175124
+	.text       start:0x0017384C end:0x0017461C
+
+rel/rel_17461c.cpp:
+	.text       start:0x0017461C end:0x001749C4
+
+rel/rel_1749c4.cpp:
+	.text       start:0x001749C4 end:0x00174FC0
+
+rel/rel_174fc0.cpp:
+	.text       start:0x00174FC0 end:0x00175124
 
 rel/equiv_175124.cpp:
 	.text       start:0x00175124 end:0x001755C8
