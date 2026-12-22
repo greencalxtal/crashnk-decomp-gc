@@ -28,7 +28,7 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 
 Each range escalates after its attempts at a tier are used up:
 `opencode/muse-ember-1.1-free` (x2) -> `opencode-go/deepseek-v4.1-flash`
--> `claude-sonnet-5-5` -> `claude-opus-5-5` (hot code only). Provider failures are not
+-> `claude-sonnet-5-6` -> `claude-opus-5-6` (hot code only). Provider failures are not
 counted as attempts. A unit that hits a rate limit or a server error (5xx, overloaded)
 is retried on the same model after backoff (`provider_retry`: 2, 5, 10 min, 3 retries).
 This retry applies only to opencode workers. When the retries are used up the model cools down
@@ -44,7 +44,7 @@ all hold (same batch and history, same tier):
 
 | Order | Condition | Start tier |
 |---|---|---|
-| 1 | an earlier real attempt on the range | `claude-sonnet-5-5`, effort medium |
+| 1 | an earlier real attempt on the range | `claude-sonnet-5-6`, effort medium |
 | 2 | batch >= 4096 B | Sonnet |
 | 3 | a function >= 1200 B | Sonnet |
 | 4 | hot and batch >= 2048 B | Sonnet |
@@ -55,10 +55,11 @@ used up. A failed gate escalates one step the same way (back to Claude when it h
 SubQ spent or cooled the unit waits, it is not parked; a model that is missing (`Model not found`) cools for 12 h and
 the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rate limits and 5xx. There are 4 Claude slots (`fac-claude1..4`) and 4 free ones; the weekly cap (`budget.claude_weekly_cap_pct`) is what limits throughput.
 
-**Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep) until its `until` epoch, then
-the file's normal values apply again with no action. Current boost (until 2026-12-22 14:00 CET, the weekly Claude
-reset): 6 Claude + 6 free slots, weekly cap 90 % without pacing, 5 h cap 95 %, usage probe every 15 min,
-integration every 20 min with up to 10 jobs per batch. Remove the key to end it early.
+**Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep; lists are replaced whole) until
+its `until` epoch, then the file's normal values apply again with no action. Current boost (until the end of
+2027-01-03 CET, while the Claude plan has double usage): 8 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
+usage probe every 5 min, and no Haiku: Opus 5.6 at high effort takes hot code, functions >= 1200 B, retries and failed
+gates; Sonnet 5.6 at high effort takes the rest. Remove the key to end it early.
 
 ## Claude Desktop (since 2026-12-20)
 
@@ -66,9 +67,10 @@ Orca is retired and its code removed; `hooks/guard.py` refuses `fac run` (the he
 A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the same queue with subagents:
 
 ```sh
-tools/factory/fac claim 3        # budget check, follow-ups first, then the next batches: slot worktree, branch, card
-# one subagent per claimed job (model from the claim output), told to work in its worktree and follow brief/worker.md
+tools/factory/fac claim 8        # budget check, follow-ups first, then the next batches: slot worktree, branch, card
+# one subagent per claimed job (model and effort from the claim output), told to work in its worktree and follow brief/worker.md
 tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
+tools/factory/fac finish JOB --cut   # stopped by a usage limit or a dead session: does not count as an attempt
 tools/factory/fac integrate      # the gate and the only way into main
 tools/factory/fac submit BRANCH  # queue a hand-made branch for the train
 ```

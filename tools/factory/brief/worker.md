@@ -21,7 +21,8 @@ C for every function, matching is a bonus.
    not decompiled from scratch.
 2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
    plausible source (types, inline accessors, loops).
-3. Compile the unit while iterating: `ninja build/GCNE7D/src/<path>.o`.
+3. Compile the unit while iterating: `ninja build/GCNE7D/src/<path>.o`. Always pass
+   `-j4` to full builds: up to 8 workers share the machine.
    A full `ninja` (both links + hash check) takes under a minute thanks to
    the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.

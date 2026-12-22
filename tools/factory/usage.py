@@ -73,6 +73,13 @@ def claude_allowed(con):
     return True, f"week {r['seven_day']}% of paced {budget:.0f}%, 5h {r.get('five_hour')}%"
 
 
+def workers_that_fit(want, used_pct, cap_pct, running):
+    """How many of `want` new workers fit in the 5 h window next to the running ones (at least one if none run)."""
+    # shortcut: ~7 % of the 5h window per worker (measured 2026-12-20); recheck if workers get bigger
+    fit = int((cap_pct - used_pct) // 7) - running
+    return min(want, max(0 if running else 1, fit))
+
+
 if __name__ == "__main__":
     con = db()
     print(reading(con, fresh=True))

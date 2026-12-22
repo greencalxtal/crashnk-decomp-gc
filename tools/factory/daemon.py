@@ -240,7 +240,7 @@ def dispatch(con, dry=False, slots=None):
     tasks = kv_get(con, "task_queue", [])
     while tasks and slots["claude"] and claude_ok:
         t = tasks[0]
-        tier = next((i for i, x in enumerate(tiers()) if x["provider"] == "claude" and x["model"] == {"sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}.get(t["model"], t["model"])), None)
+        tier = next((i for i, x in enumerate(tiers()) if x["provider"] == "claude" and x["model"] == {"sonnet": "claude-sonnet-5-6", "opus": "claude-opus-5-6"}.get(t["model"], t["model"])), None)
         if tier is None:
             tasks.pop(0)
             continue
