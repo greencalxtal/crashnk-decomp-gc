@@ -2845,3 +2845,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a60c0.cpp` | `fn_801A6864` | 172 | 95.3 | ADXF init; same stores and memsets; one load is scheduled earlier |
 | `cri/cri_801a6930.cpp` | `fn_801A6970` | 400 | 99.0 | ADXF server; same logic and calls; the handle pointer is set up through a different register |
 | `cri/cri_801a6930.cpp` | `fn_801A6B3C` | 708 | 82.5 | ADXF read request with command history; same checks, stores and calls (including the double lock/unlock); register assignment and scheduling differ |
+| `rel/rel_100448.cpp` | `fn_1_100448` | 552 | 99.1 | 640x480 render target constructor; same logic and calls; retail keeps the released temporary directly in r30 |
+| `rel/rel_1007c0.cpp` | `fn_1_1007C0` | 336 | 74.8 | kart-marker constructor; same stores and calls; retail keeps separate `this` copies from inlined base constructors, different schedule |
+| `rel/rel_10096c.cpp` | `fn_1_10096C` | 464 | 98.2 | kart-marker property setter; retail addresses the unit string pool through a saved base register |
+| `rel/rel_10096c.cpp` | `fn_1_100B70` | 1224 | 77.7 | kart-marker update; same calls, offsets and virtual slots; register assignment, stack layout and scheduling differ |
+| `rel/rel_10096c.cpp` | `fn_1_101038` | 352 | 68.5 | seven-icon element constructor; same stores and calls; float literals instead of the named constants, different schedule |
