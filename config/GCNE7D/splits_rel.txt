@@ -7356,7 +7356,10 @@ rel/twins/t_0e42a4.cpp:
 	.text       start:0x000E42A4 end:0x000E4400
 
 auto/tu_0e4400.cpp:
-	.text       start:0x000E4400 end:0x000E4A50
+	.text       start:0x000E4400 end:0x000E477C
+
+rel/rel_e477c.cpp:
+	.text       start:0x000E477C end:0x000E4A50
 
 rel/twins/t_0e4a50.cpp:
 	.text       start:0x000E4A50 end:0x000E4AC0
