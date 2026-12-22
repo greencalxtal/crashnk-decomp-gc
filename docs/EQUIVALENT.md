@@ -2849,3 +2849,9 @@ near zero even for identical instruction sequences.
 | `ig/igA_801079C0.cpp` | `fn_80107C54` | 716 | 96.0 | same wrap-mode handling and key lookup; register allocation differs |
 | `ig/igA_80108138.cpp` | `fn_80108138` | 564 | 98.6 | same cursor search and fraction terms; register allocation differs |
 | `ig/igA_80108138.cpp` | `fn_8010836C` | 208 | 98.1 | same rotation blend dispatch; stack slot layout differs |
+| `rel/rel_171094.cpp` | `fn_1_171094` | 1516 | 42.3 | same window resend bit writes; shared copy loop instead of inlined copies (audit li/lbz notes are loop counters and fast path) |
+| `rel/rel_171094.cpp` | `fn_1_171680` | 108 | 96.0 | same window advance; block order differs |
+| `rel/rel_171094.cpp` | `fn_1_1716EC` | 128 | 38.1 | same list search by u16 id; code generation differs |
+| `rel/rel_171094.cpp` | `fn_1_17176C` | 252 | 40.7 | same minimum squared distance over list; code generation differs |
+| `rel/rel_171094.cpp` | `fn_1_1719B0` | 640 | 60.3 | same clock-sync handling; shared copy loop instead of inlined read (audit stb/li notes are stack buffer and counters) |
+| `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
