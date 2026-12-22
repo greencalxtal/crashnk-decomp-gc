@@ -2839,6 +2839,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | reports every contact to the listener; same loads, stores and call, the two argument moves are scheduled before the pair loads |
 | `rel/rel_270d60.cpp` | `fn_1_2713A8` | 976 | 98.1 | mesh against mesh contact generation; same calls, tests and arithmetic; retail also stores the position delta to the stack (three dead stores, 0x20 more frame) |
 | `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5C5C` | 268 | 99.5 | track-map widget destructor; same member releases, array destructor and base call; the member address for the null tests lands in a different register |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5D68` | 216 | 96.2 | widget attribute setter (four colors, text offset, the rest forwarded to the text element); same calls; retail keeps the string base in a saved register |
+| `rel/rel_f5c5c.cpp` | `fn_1_F5E40` | 1348 | 86.4 | widget per-frame update: progress, marker height, fade, bar colors, label and text position; same calls, tests and constants; register allocation and load order differ; retail leaves the marker scale unset when progress > 1 (1.0 under PORT) |
+| `rel/rel_f5c5c.cpp` | `fn_1_F6384` | 3376 | 95.9 | builds the marker and bar widgets and attaches them; same calls and handle release order; register allocation differs |
 | `cri/cri_801a5d0c.cpp` | `fn_801A5D0C` | 192 | 71.3 | DVD file system setup; same calls and arguments; retail keeps the data base address in a register, ours reloads it |
 | `cri/cri_801a60c0.cpp` | `fn_801A60C0` | 100 | 83.0 | mono/downmix decoder dispatch; same arguments on stack and registers; only the global load is scheduled differently |
 | `cri/cri_801a60c0.cpp` | `fn_801A6124` | 608 | 78.9 | scrambled ADX stereo decoder; same arithmetic, clamps, key update and history; register assignment and scheduling differ |
