@@ -31,7 +31,7 @@ typedef long long s64;
 
 // Interface of the objects these forwarders call. Slot k sits at byte
 // 8 + 4k (no RTTI: two words precede the first virtual), so the retail
-// offsets 0x5C, 0x80, 0x84, 0x8C, 0xB0 and 0xB4 are slots 21, 30, 31, 35,
+// offsets 0x5C, 0x80, 0x84, 0x8C, 0xB0 and 0xB4 are slots 21, 30, 31, 33,
 // 42 and 43. Only the used slots have real signatures; the others are
 // placeholders that keep the offsets.
 struct VObj {
@@ -68,9 +68,9 @@ struct VObj {
     virtual u32 s30(void* a);
     virtual void s31(void);
     virtual void s32(void);
-    virtual void s33(void);
+    virtual void s33(f32 arg);
     virtual void s34(void);
-    virtual void s35(f32 arg);
+    virtual void s35(void);
     virtual void s36(void);
     virtual void s37(void);
     virtual void s38(void);
@@ -95,7 +95,7 @@ extern "C" int fn_1_20105C(void* self, void* obj) {
     }
     f32 delta = sample - *accum;
     f32 arg = (delta >= 0.0f) ? delta : 0.0f;
-    ((VObj*)self)->s35(arg);
+    ((VObj*)self)->s33(arg);
     *accum = sample;
     return 0;
 }
