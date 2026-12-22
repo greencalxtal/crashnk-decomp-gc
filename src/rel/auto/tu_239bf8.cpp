@@ -86,7 +86,34 @@ double ceil(double x);
 }
 
 static inline f32 len3(f32 a, f32 b, f32 c) {
-    return sqrtf(a * a + b * b + c * c);
+    f32 aa = a * a;
+    f32 bb = b * b;
+    f32 cc = c * c;
+    return sqrtf(aa + bb + cc);
+}
+
+struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+
+// Length of the xyz part only: retail copies w but never adds it.
+static inline f32 lenXYZ(const f32* p) {
+    Vec4 v;
+    v.x = p[0];
+    v.y = p[1];
+    v.z = p[2];
+    v.w = p[3];
+    return len3(v.x, v.y, v.z);
+}
+
+static inline bool after(const Vec2* a, const Vec2* b) {
+    if (a->x > b->x) {
+        return true;
+    }
+    if (a->x == b->x) {
+        return a->y > b->y;
+    }
+    return false;
 }
 
 extern "C" Obj239BF8* fn_1_239BF8(Obj239BF8* self, short flag) {
@@ -128,10 +155,10 @@ extern "C" void fn_1_239D38(Obj239BF8* self, Vec2* v) {
             d = len3(*(f32*)(data + 0x70), *(f32*)(data + 0x74), *(f32*)(data + 0x78));
             break;
         case 3:
-            d = len3(*(f32*)(data + 0x80), *(f32*)(data + 0x84), *(f32*)(data + 0x88));
+            d = lenXYZ((f32*)(data + 0x80));
             break;
         case 2:
-            d = len3(*(f32*)(data + 0x90), *(f32*)(data + 0x94), *(f32*)(data + 0x98));
+            d = lenXYZ((f32*)(data + 0x90));
             break;
         default:
             d = -1.0f;
@@ -143,13 +170,13 @@ extern "C" void fn_1_239D38(Obj239BF8* self, Vec2* v) {
             fn_1_23A198(&t, &p->pos);
             t.y += offset;
             if (__fabsf(t.y) >= 1.0f) {
-                f32 r = t.y <= 0.0f ? (f32)ceil((double)t.y) : (f32)floor((double)t.y);
+                f32 r = 0.0f < t.y ? (f32)floor((double)t.y) : (f32)ceil((double)t.y);
                 t.y -= r;
                 t.x += (s32)r;
             }
             Vec2 t2;
             fn_1_23A198(&t2, &t);
-            if (v->x > t2.x || (v->x == t2.x && v->y > t2.y)) {
+            if (after(v, &t2)) {
                 fn_1_23A184(&p->pos, v);
                 p->value = d;
                 (*(Vt239D38**)self->f28)->fn0C(self->f28, p);
