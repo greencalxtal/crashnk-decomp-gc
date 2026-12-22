@@ -106,27 +106,35 @@ static inline void set_vec3(f32* v, f32 x, f32 y, f32 z) {
 extern "C" void fn_1_10E550(void*, s32, void*, f32, f32, f32, f32, f32);
 extern "C" void fn_1_10E2A8(void*);
 
+// Owning reference: released when it goes out of scope.
+struct Ref {
+    void* p;
+    Ref(void* o) : p(o) {}
+    ~Ref() { ref_release(p); }
+    operator void*() { return p; }
+};
+
 extern "C" void* fn_1_10D5B0(void* self) {
     fn_1_EC7E0(self);
     PTR(self, 4) = lbl_1_data_16510;
     PTR(self, 0x58) = 0;
     PTR(self, 0x5C) = 0;
     PTR(self, 0x60) = 0;
-    void* volatile cam = fn_8014FBC8(PTR(lbl_1_bss_730, 0x70), lbl_1_data_16510);
+    Ref cam(fn_8014FBC8(PTR(lbl_1_bss_730, 0x70), lbl_1_data_16510));
     f32 v[3];
     switch (S32(lbl_1_bss_28B0, 0x4C)) {
     case 1:
         set_vec3(v, lbl_1_rodata_15F50, lbl_1_rodata_15F54, lbl_1_rodata_15F58);
-        ((VFnP)VT0(cam)[0x50 / 4])(cam, v);
+        ((VFnP)VT0(cam.p)[0x50 / 4])(cam, v);
         break;
     case 2:
         set_vec3(v, lbl_1_rodata_15F50, lbl_1_rodata_15F5C, lbl_1_rodata_15F58);
-        ((VFnP)VT0(cam)[0x50 / 4])(cam, v);
+        ((VFnP)VT0(cam.p)[0x50 / 4])(cam, v);
         break;
     case 3:
     case 4:
         set_vec3(v, lbl_1_rodata_15F60, lbl_1_rodata_15F5C, lbl_1_rodata_15F58);
-        ((VFnP)VT0(cam)[0x50 / 4])(cam, v);
+        ((VFnP)VT0(cam.p)[0x50 / 4])(cam, v);
         break;
     default:
         break;
@@ -138,17 +146,17 @@ extern "C" void* fn_1_10D5B0(void* self) {
     ref_release(PTR(self, 0x5C));
     PTR(self, 0x5C) = fn_800F5AD0(owner);
 
-    void* volatile o18 = fn_8009ACD8(PTR(lbl_1_bss_730, 0x70));
-    ((VFnI)VT0(o18)[0x74 / 4])(o18, 0);
-    void* volatile o14 = fn_800924F0(PTR(lbl_1_bss_730, 0x70));
-    ((VFnI)VT0(o14)[0x74 / 4])(o14, 0);
-    void* volatile o10 = fn_8008C8E0(PTR(lbl_1_bss_730, 0x70));
-    ((VFnI)VT0(o10)[0x74 / 4])(o10, 0);
-    void* volatile oC = fn_80089144(PTR(lbl_1_bss_730, 0x70));
-    ((VFnI)VT0(oC)[0x74 / 4])(oC, 4);
-    ((VFnI)VT0(oC)[0x78 / 4])(oC, 5);
-    void* volatile o8 = fn_80089F80(PTR(lbl_1_bss_730, 0x70));
-    ((VFnI)VT0(o8)[0x74 / 4])(o8, 1);
+    Ref o18(fn_8009ACD8(PTR(lbl_1_bss_730, 0x70)));
+    ((VFnI)VT0(o18.p)[0x74 / 4])(o18, 0);
+    Ref o14(fn_800924F0(PTR(lbl_1_bss_730, 0x70)));
+    ((VFnI)VT0(o14.p)[0x74 / 4])(o14, 0);
+    Ref o10(fn_8008C8E0(PTR(lbl_1_bss_730, 0x70)));
+    ((VFnI)VT0(o10.p)[0x74 / 4])(o10, 0);
+    Ref oC(fn_80089144(PTR(lbl_1_bss_730, 0x70)));
+    ((VFnI)VT0(oC.p)[0x74 / 4])(oC, 4);
+    ((VFnI)VT0(oC.p)[0x78 / 4])(oC, 5);
+    Ref o8(fn_80089F80(PTR(lbl_1_bss_730, 0x70)));
+    ((VFnI)VT0(o8.p)[0x74 / 4])(o8, 1);
 
     fn_8005B9F8(PTR(PTR(self, 0x5C), 0x20), oC);
     fn_8005B9F8(PTR(PTR(self, 0x5C), 0x20), o8);
@@ -170,12 +178,6 @@ extern "C" void* fn_1_10D5B0(void* self) {
     U8(self, 0xA0) = 0;
     U8(self, 0xA1) = 0;
     U8(self, 0xA2) = 0;
-    ref_release(o8);
-    ref_release(oC);
-    ref_release(o10);
-    ref_release(o14);
-    ref_release(o18);
-    ref_release(cam);
     return self;
 }
 
