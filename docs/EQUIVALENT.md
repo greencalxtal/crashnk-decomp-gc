@@ -2824,3 +2824,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1983c.cpp` | `fn_1_1983C` | 644 | 75.6 | field-of-view blend: same calls and arithmetic; retail expands the frame-rate blend twice with different register use. Audit leftover: the u32 conversion double comes from the unit's own .rodata |
 | `rel/rel_19b14.cpp` | `fn_1_19B14` | 2012 | 64.8 | camera update wrapper: same calls, offsets and arithmetic; retail keeps more dead stack copies of the vector temporaries, and the literals sit in the unit's own .rodata |
 | `rel/rel_1d9718.cpp` | `fn_1_1D9824` | 1644 | 96.7 | scene attach: node count, last indices of the two meta types and the five refcounted lists rebuilt from the pool; same calls, stores and refcount protocol; retail keeps the state address and the list copy in two more saved registers and leaves the list pointer uninitialised when the second argument is set (always set here). The audit note about gaps at 0x670..0x6A0 is the nested `slots[]` array |
+| `rel/rel_5153c.cpp` | `fn_1_5153C` | 124 | 96.6 | gauge ratio >= 0.5 test; ours computes the flag in r0 and copies it to r5 |
+| `rel/rel_5153c.cpp` | `fn_1_516B8` | 84 | 97.1 | max(distance - 2.5, 2.0) copied as a word; same instructions, FP registers differ |
+| `rel/rel_5153c.cpp` | `fn_1_5170C` | 76 | 98.4 | 1 - min(1, distance / range) copied as a word; same instructions, FP registers differ |
+| `rel/rel_51b40.cpp` | `fn_1_51B40` | 272 | 54.5 | input state constructor; same stores and calls; retail has a dead `mr r7,r31` and indexes the reset loop with stfsx/stbx |
+| `rel/rel_51b40.cpp` | `fn_1_51D48` | 992 | 95.6 | per-frame input sampling; same logic and calls; retail reloads 0.0/0.5 in the second and third abs test |
+| `rel/rel_51b40.cpp` | `fn_1_521A0` | 3816 | 92.1 | input state bit-stream writer; same instruction count (954); retail reloads the clamp limits in the branches, ours keeps copies in FP registers |
