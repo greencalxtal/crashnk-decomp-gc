@@ -56,26 +56,24 @@ extern u8 lbl_1_bss_2D59C;
 extern Bss43CDC* lbl_1_bss_43CDC;
 extern Sub1* lbl_1_bss_84C0;
 
-void fn_1_B7600(void* object);
+void fn_1_B7600(void* object, void* a, void* b, s32 c, s32 d);
 void fn_1_B763C(void* object, s32 flags);
-void fn_1_B769C(void);
+void fn_1_B769C(void* object);
 void* fn_1_68E30(void* pool, char* name, s32 a, s32 b);
 void fn_1_69010(void* pool, void* object);
 void fn_1_6C33C(void* stream, f32* vec);
 void fn_1_6C3A8(void* stream, void* vec);
 void fn_1_6C4C0(void* stream);
 s32 fn_1_1031B8(void* mgr, char* event, f32* pos, s32 a, s32 b, f32 c, f32 d);
-void fn_1_1032D0(void* mgr, f32* pos, s32 a, void* b, f32 c, f32 d);
-void fn_1_103308(void);
+void fn_1_1032D0(void* mgr, s32 id, f32* pos, s32 a, f32 c, f32 d);
+void fn_1_103308(void* mgr, s32 id);
 void fn_800A66FC(void* mat);
 void fn_800AAF98(void* obj, void* mat);
 
-void* fn_1_B8F44(void* arg0) {
+void* fn_1_B8F44(void* arg0, void* arg1, void* arg2) {
     Weapon* self = (Weapon*)arg0;
 
-    // retail also sets r6 = 3 and r7 = 0x24 here; the base constructor ignores
-    // every argument past `this`.
-    fn_1_B7600(self);
+    fn_1_B7600(self, arg1, arg2, 3, 0x24);
     self->unk4 = lbl_1_data_11100;
     self->unk40 = 0;
     self->unk44 = -1;
@@ -89,7 +87,7 @@ void fn_1_B8FB8(Weapon* self) {
     f32 scale;
     f32 x, y, z;
 
-    fn_1_B769C();
+    fn_1_B769C(self);
     if (self->unk40 < 1000) {
         if (lbl_1_bss_2D59C == 0) {
             lbl_1_bss_2D59C = 1;
@@ -98,7 +96,7 @@ void fn_1_B8FB8(Weapon* self) {
         fn_800A66FC(mat);
         fn_800AAF98(self->unk28, mat);
         scale = lbl_1_bss_2D598 *
-                (lbl_1_rodata_151E8 - (f32)self->unk40 / lbl_1_rodata_151EC);
+                (lbl_1_rodata_151E8 - (f32)(s32)self->unk40 / lbl_1_rodata_151EC);
         x = mat[8] * scale;
         y = mat[9] * scale;
         z = mat[10] * scale;
@@ -124,8 +122,8 @@ void fn_1_B8FB8(Weapon* self) {
                                      lbl_1_rodata_151E8);
         }
         if (self->unk44 != -1) {
-            fn_1_1032D0(mgr, &self->unk1C, 0, &lbl_1_rodata_151F8,
-                        (f32)self->unk40, lbl_1_rodata_151E8);
+            fn_1_1032D0(mgr, self->unk44, &self->unk1C, 0,
+                        (f32)(s32)self->unk40, lbl_1_rodata_151E8);
         }
     }
     self->unk40 += lbl_1_bss_84C0->unk4->unk8;
@@ -141,7 +139,7 @@ void fn_1_B91FC(Weapon* self) {
                 flag = 1;
             }
             if (flag) {
-                fn_1_103308();
+                fn_1_103308(lbl_1_bss_43CDC, self->unk44);
             }
         }
         fn_1_69010(lbl_1_bss_16CB0, self->unk3C);

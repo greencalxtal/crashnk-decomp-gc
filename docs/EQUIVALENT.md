@@ -626,9 +626,9 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_ad1b8.cpp` | `fn_1_AD1B8` | 116 | 95.7 | five-slot setter: same bounds, copy call and flag byte; the index scaling is scheduled differently |
 | `rel/rel_1c4d7c.cpp` | `fn_1_1C4D7C` | 156 | 88.2 | element release loop: same fetch call, refcount decrement and low-23-bit free test; GC/2.7 colours the loop index and item differently |
 | `rel/rel_2780ec.cpp` | `fn_1_2780EC` | 128 | 69.2 | 0x18-byte array teardown calling fn_1_2759A4(element, 0) from the end; same loop and count clear, the element pointer arithmetic is scheduled differently |
-| `rel/rel_b8f44.cpp` | `fn_1_B8F44` | 116 | 93.1 | constructor: same base-constructor call and field stores; retail also loads the two dead arguments (r6=3, r7=0x24) before the call, GC/2.7 drops them |
-| `rel/rel_b8f44.cpp` | `fn_1_B8FB8` | 580 | 55.9 | same calls and arguments (two matrix queries, scaled position vector, event handles by id); GC/2.7 materialises the scale expression and the float constants in a different order and keeps a different callee-saved set |
-| `rel/rel_b8f44.cpp` | `fn_1_B91FC` | 180 | 77.8 | same release sequence and vtable +0x2C dispatch; GC/2.7 keeps the vtable base in r5 where retail reuses r12 |
+| `rel/rel_b8f44.cpp` | `fn_1_B8F44` | 116 | 96.6 | constructor: same base-constructor call and field stores; retail also loads the two dead arguments (r6=3, r7=0x24) before the call, GC/2.7 drops them |
+| `rel/rel_b8f44.cpp` | `fn_1_B8FB8` | 580 | 45.3 | same calls and arguments (two matrix queries, scaled position vector, event handles by id); GC/2.7 materialises the scale expression and the float constants in a different order and keeps a different callee-saved set |
+| `rel/rel_b8f44.cpp` | `fn_1_B91FC` | 180 | 97.0 | same release sequence and vtable +0x2C dispatch; GC/2.7 keeps the vtable base in r5 where retail reuses r12 |
 | `rel/rel_b9ef8.cpp` | `fn_1_B9EF8` | 80 | 80.0 | same two range tests and vtable +0x34 call; retail branches around the call with `bgt`+`b` where GC/2.7 emits `ble`, and the vtable base is r4 instead of r12 |
 | `rel/rel_ba1f0.cpp` | `fn_1_BA1F0` | 8 | n/a | adjustor thunk: retail tail-calls (`addi r3,r3,-0x30; b`), GC/2.7 emits a full call frame |
 | `rel/rel_bb54c.cpp` | `fn_1_BB54C` | 8 | n/a | adjustor thunk, same shape as `fn_1_BA1F0` |
@@ -754,7 +754,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8009E3D8.cpp` | `fn_8009E3D8` | 212 | 85.8 | registers lbl_80239828, lazily creates lbl_80233394 with `fn_80045CE0()`, sets three flags at +0x35/+0x40/+0x41 and installs fn_8009E4AC at +0x3C; same calls and stores, register allocation differs |
 | `rel/rel_b9f50.cpp` | `fn_1_B9F50` | 76 | n/a | release clear; split from a four-function unit scored 20.0 as a whole |
 | `rel/rel_ba018.cpp` | `fn_1_BA018`, `fn_1_BA064` | 340 | n/a | vtable +0x30 dispatch and the two-bit stream writer; split from the same unit |
-| `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 5.7 | tracked-projectile ctor/update/dtor: same calls, offsets and sound-event ids, the base ctor call omits retail's dead r6/r7 setup so every later word shifts |
+| `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 97.1, 80.5, 85.1 | tracked-projectile ctor/update/dtor: same calls, arguments, offsets and sound-event ids; register allocation differs |
 | `rel/rel_c8558.cpp` | `fn_1_C8558` | 336 | 6.0 | 3-bit stream writer: same buffer/cursor offsets, fit check and LSB-first bit extraction, the compiler keeps the loop tighter than retail's unrolled byte writes (0xE4 vs 0x150) |
 | `rel/rel_c9960.cpp` | `fn_1_C9960` | 336 | 6.0 | the same 3-bit writer at another address (identical retail code), same difference |
 | `rel/rel_c2bc0.cpp` | `fn_1_C2BC0`, `fn_1_C2CAC` | 408 | 9.8 | transform submit: same global +0x50 lookup, position delta and two stream submits; fn_1_C2CAC keeps only the four live output stores (its 4x4 matrix is dead in retail) |
@@ -862,7 +862,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_116884.cpp` | `fn_1_116884` | 72 | 99.4 | same detach(-1) then vtable +0x2C call on the owned object; one register differs |
 | `rel/rel_b9f50.cpp` | `fn_1_B9F50` | 76 | n/a | release clear; split from a four-function unit scored 20.0 as a whole |
 | `rel/rel_ba018.cpp` | `fn_1_BA018`, `fn_1_BA064` | 340 | n/a | vtable +0x30 dispatch and the two-bit stream writer; split from the same unit |
-| `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 5.7 | tracked-projectile ctor/update/dtor: same calls, offsets and sound-event ids, the base ctor call omits retail's dead r6/r7 setup so every later word shifts |
+| `rel/rel_ba318.cpp` | `fn_1_BA318`, `fn_1_BA3A0`, `fn_1_BA540` | 776 | 97.1, 80.5, 85.1 | tracked-projectile ctor/update/dtor: same calls, arguments, offsets and sound-event ids; register allocation differs |
 | `rel/rel_c8558.cpp` | `fn_1_C8558` | 336 | 6.0 | 3-bit stream writer: same buffer/cursor offsets, fit check and LSB-first bit extraction, the compiler keeps the loop tighter than retail's unrolled byte writes (0xE4 vs 0x150) |
 | `rel/rel_c9960.cpp` | `fn_1_C9960` | 336 | 6.0 | the same 3-bit writer at another address (identical retail code), same difference |
 | `rel/rel_c2bc0.cpp` | `fn_1_C2BC0`, `fn_1_C2CAC` | 408 | 9.8 | transform submit: same global +0x50 lookup, position delta and two stream submits; fn_1_C2CAC keeps only the four live output stores (its 4x4 matrix is dead in retail) |
