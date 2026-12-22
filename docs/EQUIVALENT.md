@@ -2876,3 +2876,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
 | `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
 | `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |
+| `auto/tu_014b30.cpp` | `fn_1_14C38` | 1136 | 99.4 | camera parameter table: only difference is the CSV name base loaded via r0 then moved to r30 (retail addi r30 directly) |
+| `auto/tu_015280.cpp` | `fn_1_15280` | 644 | 64.9 | camera offset onto matrix (translate Z, rotate Y/Z/X): same calls, channels and constants; retail builds each vector with float stores into a dead and a passed copy, ours copies the struct with word moves |
+| `auto/tu_015594.cpp` | `fn_1_15594` | 2772 | 89.8 | chase camera CSV loader: rows, columns and store offsets verified identical; differences are the element loop addressing (retail stfsx with a running offset, ours a pointer add); the audit li/addi lines are alignment noise from it |
