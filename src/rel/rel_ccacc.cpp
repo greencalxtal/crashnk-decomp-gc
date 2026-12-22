@@ -105,11 +105,46 @@ struct Node {
     NodeOwner* owner; // 0x08
 };
 
-struct Iter {
-    void* base;  // 0x00
-    Node* cur;   // 0x04
-    u32 mask;    // 0x08
-    u8 byte;     // 0x0C
+struct List;
+
+struct NodeRef {
+    Node* node;
+    NodeRef() {}
+    NodeRef(Node* n) : node(n) {}
+    friend u8 operator==(const NodeRef& a, const NodeRef& b) { return a.node == b.node; }
+    friend u8 operator!=(const NodeRef& a, const NodeRef& b) { return a.node != b.node; }
+};
+
+extern "C" NodeRef fn_1_1B804(List* list);   // end of list
+
+// Same iterator source as the matched fn_1_57228 (rel_564b4.cpp): the u8 layer
+// around the comparisons and the base class are what mwcc needs.
+static inline u8 Test(u8 value) { return value; }
+
+struct ListIt {
+    List* volatile list;
+    NodeRef cur;
+    ListIt() {}
+};
+
+struct Iterator : ListIt {
+    u32 mask;      // 0x08
+    u8 type;       // 0x0C
+
+    Iterator() {}
+    Iterator& operator=(const Iterator& o) { ListIt::operator=(o); mask = o.mask; type = o.type; return *this; }
+
+    void next(u32 filterMask, u8 filterType) {
+        cur.node = cur.node->next;
+        while (Test(cur != fn_1_1B804(list))) {
+            NodeOwner* object = (NodeOwner*)cur.node->owner;
+            if (filterMask == 0xFFFFFFFF || (filterMask & object->mask10) ||
+                filterType == object->bC) {
+                break;
+            }
+            cur.node = cur.node->next;
+        }
+    }
 };
 
 struct Self {
@@ -176,8 +211,7 @@ extern void* lbl_1_bss_43CDC;
 extern void* lbl_1_bss_3ECE4;
 extern StaticFloats lbl_1_bss_33E48;
 
-void fn_1_4E498(Iter* it, void* list, s32 size, u8 mask);
-void fn_1_1B804(void** out, void* base);
+Iterator fn_1_4E498(void* pool, s32 mask, s32 type);
 void* fn_1_4EDC8(void* list, s32 arg);
 u8 fn_1_7FF08(Manager* manager, u32 a, s32 index);
 s32 fn_1_801E8(Manager* manager, u32 b, s32 index);
@@ -209,44 +243,26 @@ void fn_1_CCACC(Self* self) {
 
     // Filtered walk of the active weapon list.
     if (self->b55 == 0) {
-        Iter it;
-        void* end;
-        fn_1_4E498(&it, lbl_1_bss_12C5C, 4, 0xFF);
-        fn_1_1B804(&end, it.base);
-        while (it.cur != end) {
-            if (it.cur->owner->sub->flagB1)
+        Iterator it;
+        it = fn_1_4E498(lbl_1_bss_12C5C, 4, 0xFF);
+        u8 type = it.type;
+        u32 mask = it.mask;
+        while (!Test(it.cur == fn_1_1B804(it.list))) {
+            if (it.cur.node->owner->sub->flagB1)
                 self->b55 = 1;
-            it.cur = it.cur->next;
-            while (it.cur != end) {
-                NodeOwner* owner = it.cur->owner;
-                if ((u32)(it.mask + 0x10000) != 0xFFFF &&
-                    !(it.mask & owner->mask10) && it.byte != owner->bC) {
-                    it.cur = it.cur->next;
-                    continue;
-                }
-                break;
-            }
+            it.next(mask, type);
         }
     } else {
-        Iter it;
-        void* end;
-        fn_1_4E498(&it, lbl_1_bss_12C5C, 4, 0xFF);
-        fn_1_1B804(&end, it.base);
-        while (it.cur != end) {
-            NodeOwner* owner = it.cur->owner;
+        Iterator it;
+        it = fn_1_4E498(lbl_1_bss_12C5C, 4, 0xFF);
+        u8 type = it.type;
+        u32 mask = it.mask;
+        while (!Test(it.cur == fn_1_1B804(it.list))) {
+            NodeOwner* owner = it.cur.node->owner;
             if (!owner->sub->flagB1 && owner->sub2->kind1E != 0xE &&
                 lbl_1_bss_1ED2C->f194 == 0 && lbl_1_bss_1ED2C->f60 == -1)
                 self->b55 = 0;
-            it.cur = it.cur->next;
-            while (it.cur != end) {
-                owner = it.cur->owner;
-                if ((u32)(it.mask + 0x10000) != 0xFFFF &&
-                    !(it.mask & owner->mask10) && it.byte != owner->bC) {
-                    it.cur = it.cur->next;
-                    continue;
-                }
-                break;
-            }
+            it.next(mask, type);
         }
     }
 
