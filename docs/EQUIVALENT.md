@@ -2798,3 +2798,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ff38.cpp` | `fn_1_1FF38` | 108 | 84.4 | constructor: same stores and two identity calls; retail keeps a dead copy of `this` in r6 (one extra `mr`), which moves the base vtable address to r5 and shifts the schedule; no inline-constructor, base-class or member shape reproduces it |
 | `rel/rel_1749c4.cpp` | `fn_1_1749C4` | 1532 | 92.6 | entity update writer (hot); same logic, bit writer checked against a naive one on a host; retail reloads the stream position when it reserves the length field, register assignment differs |
 | `rel/rel_215ad0.cpp` | `fn_1_2161DC` | 1668 | 98.7 | music stream open; same instruction sequence (417/417); only register assignment differs (audit_equiv disp notes for 0x50/0x56 are tracking noise) |
+| `auto/tu_01cdbc.cpp` | `fn_1_1CDBC` | 80 | 80.5 | camera parameter constructor (base vtable, derived vtable, reset); retail has a dead `mr r7,r31` and schedules both vtable loads first |
+| `auto/tu_01cfb8.cpp` | `fn_1_1CFB8` | 920 | 86.5 | object-attached camera update; same logic and calls; retail stores a third dead copy of each matrix row, register assignment differs |
+| `auto/tu_01d4e8.cpp` | `fn_1_1D4E8` | 116 | 54.9 | orbit camera constructor; same stores and call; retail has a dead `mr r7,r31` and a different schedule |
+| `auto/tu_01d5b8.cpp` | `fn_1_1D5B8` | 1308 | 85.9 | orbit camera update with world collision; same logic, calls and stack layout; register assignment and scheduling differ |
