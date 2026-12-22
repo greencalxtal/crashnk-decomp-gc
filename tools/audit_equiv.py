@@ -895,7 +895,8 @@ ALL_ARGS = 0xFFFF
 READS_FIRST = re.compile(r"^(?:st|psq_st|cmp|fcmp|ps_cmp|mt|dcb|icb|tw|b)")
 LIVE_ASM = re.compile(r"\s*/\*[^*]*\*/\s*(\S+)\s*(.*)")
 FLOAT_TYPE = re.compile(r"\b(?:(?:ig)?[fF](?:32|64)|float|double)\b")
-WIDE_TYPE = re.compile(r"\b(?:[us]64|long\s+long)\b")
+WIDE_TYPE = re.compile(r"\b(?:(?:ig)?[usUS]64|OSTime|long\s+long)\b")
+STRUCT_DEF = re.compile(r"\b(?:struct|class|union)\s+(\w+)\s*[:{]|\}\s*(\w+)\s*;")
 NOT_A_TYPE = re.compile(r"\b(?:return|else|do|goto|new|delete|case|throw|typedef|if|while)\b")
 
 
@@ -1071,15 +1072,22 @@ def split_params(text):
     return [p for p in out if p and p != "void"]
 
 
-def declarations(path, names):
+def struct_names(text):
+    return {a or b for a, b in STRUCT_DEF.findall(text)}
+
+
+def declarations(path, names, shared):
     """(function, int registers, float registers, variadic, is definition,
-    line) of every prototype in a source file, plus the calls per name."""
+    line) of every prototype in a source file, plus the calls per name.
+    `shared` has the struct names of the headers: a struct returned by value
+    takes r3 for its address."""
     text = path.read_text(errors="ignore")
     blank = lambda m: re.sub(r"[^\n]", " ", m[0])
     text = re.sub(r"/\*.*?\*/|//[^\n]*", blank, text, flags=re.S)
     uses = Counter(re.findall(r"\b(\w+)\s*\(", text))
     text = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", blank, text, flags=re.M)
     text = re.sub(r'extern\s*"C(?:\+\+)?"|__declspec\s*\([^()]*(?:\([^()]*\))?[^()]*\)', blank, text)
+    structs = struct_names(text) | shared
     out = []
     for m in re.finditer(r"\b(\w+)\s*\(", text):
         if m[1] not in names:
@@ -1095,7 +1103,9 @@ def declarations(path, names):
         after = text[end:end + 40].lstrip()
         if not after.startswith((";", "{", ",", "throw")):
             continue
-        ints = floats = 0
+        by_ref = re.search(r"[*&]", prefix)
+        ints = int(not by_ref and prefix.split()[-1] in structs)
+        floats = 0
         params = split_params(text[m.end():end - 1])
         for p in params:
             if p == "...":
@@ -1126,8 +1136,12 @@ def audit_protos(args):
     paths = {p for ext in ("c", "cpp", "cp", "h", "hpp") for d in ("src", "include")
              for p in (ROOT / d).rglob(f"*.{ext}")}
     equiv = {src_path: src for src, src_path, _, _ in equivalent_units()}
+    shared = set()
+    for p in paths:
+        if p.suffix in (".h", ".hpp"):
+            shared |= struct_names(p.read_text(errors="ignore"))
     for p in paths | {p for p in equiv if p.exists()}:
-        by_path[p] = declarations(p, retail)
+        by_path[p] = declarations(p, retail, shared)
     definition, others = {}, {}
     for p, (decls, _) in by_path.items():
         for name, ints, floats, _, is_def, _ in decls:
