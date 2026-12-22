@@ -2853,3 +2853,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_0ee418.cpp` | `fn_1_EE418` | 464 | 96.6 | HudImage constructor: same calls, stores and refcount protocol; retail loads the image pointer for the second cast before storing the two uv vectors (scheduling) |
 | `rel/rel_0ee418.cpp` | `fn_1_EE5E8` | 812 | 97.1 | HudTrack constructor (HudImage constructor inlined, then four refcounted members): same calls and stores; one saved-register copy of `this` and the placement of one load differ |
 | `rel/rel_0ee418.cpp` | `fn_1_EED88` | 1612 | 99.5 | message handler (texture, size, flip): same calls, strings and uv orderings; the string pool base is materialised one instruction differently for the first strcmp |
+| `rel/rel_16e18c.cpp` | `fn_1_16E18C` | 604 | 99.7 | simulated-link receive: same code; two scratch registers swapped in the inlined ring-buffer peek |
+| `rel/rel_16e18c.cpp` | `fn_1_16E3E8` | 616 | 99.5 | simulated-link send: same code; scratch registers in the peek and the r28/r29 pair (now, packet address) swapped |
+| `rel/rel_16e18c.cpp` | `fn_1_16E650` | 528 | 99.5 | flush of due packets: same code; same register swaps as fn_1_16E3E8 |
+| `rel/rel_16e18c.cpp` | `fn_1_16E860` | 748 | 99.9 | packet queueing: same code; r0/r4 swapped in the address copy |
+| `rel/rel_16e18c.cpp` | `fn_1_16EB4C` | 188 | 99.4 | delivery time: same code; r0/r4 swapped in the final sum |
+| `rel/rel_16ed98.cpp` | `fn_1_16ED98` | 840 | 89.2 | manager constructor: same allocations, stores and bit copy; register choice in the inlined bit copy, and retail keeps an extra copy of the new connection pointer |
