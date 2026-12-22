@@ -6,7 +6,7 @@
 // plane distance t.x*b->1E0 + t.y*b->1E4 + t.z*b->1E8 - b->1F0; an element at or
 // behind the threshold is removed (last element copied over it, count--), a
 // nearer one writes the projected point into the wrapper's +0x20/+0x44 and is
-// rejected (all remaining skipped) when it is farther than the scaled
+// rejected when it is farther than the scaled
 // threshold from the element position at +0x20; accepted elements are pushed
 // into the other array (0x80 stride) and, if none was rejected, the saved
 // 0x60-byte sub-object is pushed into the first array. The wrapper vtable is
@@ -180,16 +180,16 @@ extern "C" void ${name}(Eq27F9A0A* a, Eq27F9A0B* b, Eq27F9A0List* c,
         float nx = v[0] - k * e->f0;
         float ny = v[1] - k * e->f4;
         float nz = v[2] - k * e->f8;
-        w.sub.f20 = nx;
-        w.sub.f24 = ny;
-        w.sub.f28 = nz;
+        w.sub.f10 = nx;
+        w.sub.f14 = ny;
+        w.sub.f18 = nz;
         w.sub.f44 = dist;
         float dx = nx - sx;
         float dy = ny - sy;
         float dz = nz - sz;
         if (dx * dx + dy * dy + dz * dz < limit) {
             ok = 0;
-            break;
+            continue;
         }
         ${s7}(d, d->array + d->count * 0x80, 1, &w);
     }
