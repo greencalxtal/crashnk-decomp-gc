@@ -2784,3 +2784,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_16ff0.cpp` | `fn_1_17410` | 936 | 57.8 | smoothed camera offset (frame-rate scaled rate, function-local static 150): same arithmetic and calls; same vector-temporary difference |
 | `rel/rel_17924.cpp` | `fn_1_17924` | 1024 | 60.1 | collision volumes for the named level boxes (axis-aligned and rotated): same calls; same vector-temporary difference, and the uninitialised retail FPR in the quaternion pad word is not written |
 | `rel/rel_17f40.cpp` | `fn_1_17F40` | 776 | 70.7 | camera zone blend: same logic; retail keeps the blend vectors on the stack and uses one register fewer (literal pool base here) |
+| `auto/tu_01b8b8.cpp` | `fn_1_1B8B8` | 180 | 93.6 | camera blend of two floats; same formula, no fused multiply; factor register and literal reload differ |
+| `auto/tu_01b8b8.cpp` | `fn_1_1B96C` | 352 | 64.6 | vector version; retail keeps dead stack temporaries of the vector operators, ours does not |
+| `auto/tu_01bafc.cpp` | `fn_1_1BAFC` | 400 | 91.8 | parameter block constructor; same stores and calls; vtable store address setup differs |
+| `auto/tu_01be50.cpp` | `fn_1_1BF24` | 284 | 99.4 | camera switch test; two saved registers swapped |
+| `auto/tu_01be50.cpp` | `fn_1_1C040` | 1008 | 98.8 | camera scoring; register assignment differs |
+| `auto/tu_01c4e8.cpp` | `fn_1_1C4E8` | 244 | 86.6 | parameter block constructor; same as `fn_1_1BAFC` |
+| `auto/tu_01c718.cpp` | `fn_1_1C718` | 464 | 58.2 | rail camera update; retail keeps extra vector copies on the stack; `pos.z` sum is not fused (1 ulp) |
+| `auto/tu_01c944.cpp` | `fn_1_1C944` | 200 | 90.6 | rail path binding; register assignment differs |
+| `auto/tu_01c944.cpp` | `fn_1_1CA0C` | 488 | 73.5 | first path point in range; retail keeps extra vector copies on the stack |
+| `auto/tu_01c944.cpp` | `fn_1_1CBF4` | 408 | 68.5 | current path point in range; retail keeps extra vector copies on the stack |
