@@ -143,7 +143,7 @@ extern TexIdPool lbl_8023B6F0;
 extern TexIdPool lbl_8023B720;
 extern TexIdPool lbl_8023B750;
 extern u8 lbl_8023E163;
-extern void fn_800E7FD8(Material* self);
+extern void fn_800E7FD8(Material* self, Tex* tex);
 extern s32 fn_800E5598(TexIdPool* pool, s32 idx);
 extern void fn_800A66FC(M44* m);
 extern void fn_800A6E3C(M44* dst, M44* src);
@@ -251,7 +251,7 @@ extern "C" void fn_800E6308(Material* self) {
         if (ti != -1) {
             Tex* tex = &self->texPool->tex[ti];
             if (tex->field88 != 0)
-                fn_800E7FD8(self);
+                fn_800E7FD8(self, tex);
         }
     }
     self->count = i;
