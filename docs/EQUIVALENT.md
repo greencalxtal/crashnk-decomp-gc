@@ -2813,3 +2813,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_01e14c.cpp` | `fn_1_1E14C` | 1076 | 68.3 | side camera update with world collision; same logic and calls; retail keeps extra vector copies, register assignment differs |
 | `auto/tu_01e670.cpp` | `fn_1_1E670` | 148 | 75.6 | camera parameter constructor; same stores and constants, address materialization and schedule differ |
 | `auto/tu_01e7b4.cpp` | `fn_1_1E7B4` | 72 | 90.8 | follow camera constructor; same stores; retail has one extra `addi` before the first constant load (audit_equiv flags the resulting `lfs 0x0`; an array declaration did not change the emitted form) |
+| `auto/tu_01e858.cpp` | `fn_1_1E858` | 1500 | 62.3 | smoothed follow camera update with world collision; same logic and calls; retail keeps extra vector copies, register assignment differs |
