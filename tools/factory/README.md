@@ -58,8 +58,8 @@ the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rat
 **Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep; lists are replaced whole) until
 its `until` epoch, then the file's normal values apply again with no action. Current boost (until the end of
 2027-01-03 CET, while the Claude plan has double usage): 8 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
-usage probe every 5 min, and no Haiku: Opus 5.6 at high effort takes hot code, functions >= 1200 B, retries and failed
-gates; Sonnet 5.6 at high effort takes the rest. Remove the key to end it early.
+usage probe every 5 min, and no Haiku: Opus 5.6 at high effort takes hot code, retries and failed
+gates; Sonnet 5.6 at high effort takes the rest (all cold code). Remove the key to end it early.
 
 ## Claude Desktop (since 2026-12-20)
 
@@ -68,7 +68,7 @@ A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the sa
 
 ```sh
 tools/factory/fac claim 8        # budget check, follow-ups first, then the next batches: slot worktree, branch, card
-# one subagent per claimed job (model and effort from the claim output), told to work in its worktree and follow brief/worker.md
+# one `decomp-worker` subagent (.claude/agents) per claimed job (model and effort from the claim output), told to work in its worktree and follow brief/worker.md
 tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
 tools/factory/fac finish JOB --cut   # stopped by a usage limit or a dead session: does not count as an attempt
 tools/factory/fac integrate      # the gate and the only way into main

@@ -26,14 +26,23 @@ C for every function, matching is a bonus.
    A full `ninja` (both links + hash check) takes under a minute thanks to
    the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
-4. Stuck rule per function: 6 compile iterations or 20 minutes without
-   improvement -> keep the best behaviour-preserving C as equivalent, log its
-   row, move on. A function never blocks the batch.
+4. Matching budget: once a function builds and `audit_equiv` is clean, you get
+   **3 more compile attempts** to match it, each for a difference you can name
+   (type, declaration order, inline). Then keep it equivalent, log its row, move
+   on. Never write scripts that generate or permute source variants, and never
+   chase register allocation or scheduling: it costs more than the function.
 5. `git commit` per unit (message: `<module>: <unit> matched|equivalent (N B)`).
 
 Before you finish: one full `python3 configure.py && ninja` (both retail hashes
 must stay green) and one `python3 configure.py --non-matching && ninja` (must
 link), then `python3 configure.py` again. Fix or revert what breaks them.
+
+## Token budget
+
+Every line you print is re-read on every later call. Print only the function you
+are working on (`awk '/^.fn NAME,/,/^.endfn NAME/' file.s | sed 's#/\*.*\*/##'`), never a
+whole unit's asm, a whole long source or a full build log (`| tail -20`).
+Commit each unit as soon as it builds; you are stopped after 80 tool turns.
 
 ## Hard rules (each one broke a past build)
 

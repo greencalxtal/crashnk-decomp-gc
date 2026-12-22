@@ -128,7 +128,7 @@
     ]
   },
   "boost": {
-    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Requested 2026-12-22: Sonnet 5.6 and Opus 5.6, both at high effort, no Haiku.",
+    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Requested 2026-12-22: Sonnet 5.6 and Opus 5.6, both at high effort, no Haiku. Since 2026-12-22: cold code goes to Sonnet, Opus only for hot code and retries.",
     "until": 1799017200,
     "slots": {
       "claude": 8
@@ -178,12 +178,6 @@
           "tier": "opus",
           "if": {
             "cls": "hot"
-          }
-        },
-        {
-          "tier": "opus",
-          "if": {
-            "min_function_bytes": 1200
           }
         },
         {
