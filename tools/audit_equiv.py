@@ -832,7 +832,7 @@ def equivalent_units():
         src = m[1]
         src_dir = m[2] or ""
         stem = re.sub(r"\.(?:cpp|c|cp)$", "", src)
-        if src.startswith("rel/") or "rel" in src_dir:
+        if src.startswith(("rel/", "auto/")) or "rel" in src_dir:   # auto/ is the REL carve
             asm = REL_ASM / (stem + ".s")
         else:
             asm = ASM / (stem + ".s")
