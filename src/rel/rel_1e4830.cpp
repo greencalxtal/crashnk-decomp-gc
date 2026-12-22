@@ -9,9 +9,8 @@
 // quad (two triangles) into each stream. A '\n' re-aligns the pen x from the
 // next line's width (state 0 left, 1 centred without the half scale, 2/3
 // centred) and advances the pen y by self+0x24 * self+0x0C; the three streams
-// are closed through vtable +0x64 at the end. The byte permutation applied to
-// the two packed colours is reproduced exactly as retail does it (it is not a
-// plain byte swap: the middle word is OR-ed with the shifted low byte).
+// are closed through vtable +0x64 at the end. The two packed colours are
+// byte-swapped.
 // Names are local placeholders: only offsets, slots and call targets are
 // verified from retail.
 
@@ -117,10 +116,9 @@ struct StrVt {
     void (*set)(void* self, const char* text);  // +0x2C
 };
 
-// Retail's colour permutation: the middle word of the high part is OR-ed
-// with the shifted low byte, so it is not an exact byte swap.
+// Byte swap without the low byte: retail leaves it in r5 for drawRun.
 static u32 colorMid(u32 x) {
-    return ((x >> 8) & 0x00FF0000) | ((x << 8) & 0xFF000000) | ((x & 0xFF) << 8);
+    return ((x >> 8) & 0xFF00) | (x >> 24) | ((x << 8) & 0xFF0000);
 }
 
 static u32 colorFull(u32 x) {
@@ -293,7 +291,7 @@ extern "C" void fn_1_1E4830(void* self_, void* font_, const char* text, u32 colo
 
                 u8* out3 = col.out + col.stride * index;
                 for (int k = 0; k < 6; k++) {
-                    *(u32*)out3 = (k & 1) ? colA : colB;
+                    *(u32*)out3 = (k == 1 || k >= 4) ? colA : colB;  // bottom : top
                     out3 += col.stride;
                 }
 
