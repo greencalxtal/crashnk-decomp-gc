@@ -89,7 +89,7 @@ extern "C" void* fn_1_59550(void* self, s16 flag) {
     if (self != 0) {
         P(self, 4) = lbl_1_data_CC8C;
         if (S(self, 0xCD4) != -1) {
-            fn_1_103308(lbl_1_bss_43CDC);
+            fn_1_103308(lbl_1_bss_43CDC, S(self, 0xCD4));
         }
         if (W(self, 0x40) != 0) {
             s32 i = 0;
