@@ -2841,3 +2841,21 @@ near zero even for identical instruction sequences.
 | `rel/rel_f5c5c.cpp` | `fn_1_F5D68` | 216 | 96.2 | widget attribute setter (four colors, text offset, the rest forwarded to the text element); same calls; retail keeps the string base in a saved register |
 | `rel/rel_f5c5c.cpp` | `fn_1_F5E40` | 1348 | 86.4 | widget per-frame update: progress, marker height, fade, bar colors, label and text position; same calls, tests and constants; register allocation and load order differ; retail leaves the marker scale unset when progress > 1 (1.0 under PORT) |
 | `rel/rel_f5c5c.cpp` | `fn_1_F6384` | 3376 | 95.9 | builds the marker and bar widgets and attaches them; same calls and handle release order; register allocation differs |
+| `cri/cri_801a5d0c.cpp` | `fn_801A5D0C` | 192 | 71.3 | DVD file system setup; same calls and arguments; retail keeps the data base address in a register, ours reloads it |
+| `cri/cri_801a60c0.cpp` | `fn_801A60C0` | 100 | 83.0 | mono/downmix decoder dispatch; same arguments on stack and registers; only the global load is scheduled differently |
+| `cri/cri_801a60c0.cpp` | `fn_801A6124` | 608 | 78.9 | scrambled ADX stereo decoder; same arithmetic, clamps, key update and history; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6384` | 752 | 76.0 | scrambled ADX stereo decoder with (L+R)*7/10 downmix; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6674` | 340 | 74.4 | scrambled ADX mono decoder; same logic; register assignment and scheduling differ |
+| `cri/cri_801a60c0.cpp` | `fn_801A6864` | 172 | 95.3 | ADXF init; same stores and memsets; one load is scheduled earlier |
+| `cri/cri_801a6930.cpp` | `fn_801A6970` | 400 | 99.0 | ADXF server; same logic and calls; the handle pointer is set up through a different register |
+| `cri/cri_801a6930.cpp` | `fn_801A6B3C` | 708 | 82.5 | ADXF read request with command history; same checks, stores and calls (including the double lock/unlock); register assignment and scheduling differ |
+| `rel/rel_100448.cpp` | `fn_1_100448` | 552 | 99.1 | 640x480 render target constructor; same logic and calls; retail keeps the released temporary directly in r30 |
+| `rel/rel_1007c0.cpp` | `fn_1_1007C0` | 336 | 74.8 | kart-marker constructor; same stores and calls; retail keeps separate `this` copies from inlined base constructors, different schedule |
+| `rel/rel_10096c.cpp` | `fn_1_10096C` | 464 | 98.2 | kart-marker property setter; retail addresses the unit string pool through a saved base register |
+| `rel/rel_10096c.cpp` | `fn_1_100B70` | 1224 | 77.7 | kart-marker update; same calls, offsets and virtual slots; register assignment, stack layout and scheduling differ |
+| `rel/rel_10096c.cpp` | `fn_1_101038` | 352 | 68.5 | seven-icon element constructor; same stores and calls; float literals instead of the named constants, different schedule |
+| `rel/rel_0ee418.cpp` | `fn_1_EE418` | 464 | 96.6 | HudImage constructor: same calls, stores and refcount protocol; retail loads the image pointer for the second cast before storing the two uv vectors (scheduling) |
+| `rel/rel_0ee418.cpp` | `fn_1_EE5E8` | 812 | 97.1 | HudTrack constructor (HudImage constructor inlined, then four refcounted members): same calls and stores; one saved-register copy of `this` and the placement of one load differ |
+| `rel/rel_0ee418.cpp` | `fn_1_EED88` | 1612 | 99.5 | message handler (texture, size, flip): same calls, strings and uv orderings; the string pool base is materialised one instruction differently for the first strcmp |
+| `rel/rel_fc308.cpp` | `fn_1_FC4D8` | 1560 | 94.3 | place indicator update (text change, three bouncing rotation axes): same calls, offsets and arithmetic; retail keeps a few constants and the string table in other registers and a smaller frame. The frame-count conversion double comes from the unit's own .rodata |
+| `rel/rel_fcc48.cpp` | `fn_1_FCC48` | 692 | 87.0 | icon column constructor: same calls, vtable slots, stores and loop counts; retail recomputes the widget array address at every use and walks the two 8-entry arrays by byte offset (one saved register less, 16 bytes smaller frame) |
