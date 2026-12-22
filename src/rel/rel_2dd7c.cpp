@@ -308,8 +308,8 @@ extern "C" void fn_1_2DF48(void* self) {
                     float dist;
                     u8 pushB;
                     u8 pushA;
-                    void* physB = AT(void*, AT(void*, objB, 0x2C), 0x94);
-                    void* physA = AT(void*, AT(void*, objA, 0x2C), 0x94);
+                    void* physB = AT(void*, *AT(void**, objB, 0x2C), 0x94);
+                    void* physA = AT(void*, *AT(void**, objA, 0x2C), 0x94);
 
                     if (AT(u32, lbl_1_bss_27C0, 0x60) != 0 &&
                         AT(u32, AT(void*, objB, 0x38), 0xDC) ==
@@ -426,7 +426,7 @@ extern "C" void fn_1_2DF48(void* self) {
 
                     if (pushA) {
                         Vec4 impulse;
-                        void* body = *(void**)((char*)objB + 0x2C);
+                        void* body = *AT(void**, objB, 0x2C);
                         void* phys = AT(void*, body, 0x94);
                         float k;
                         impulse = dir;
@@ -439,7 +439,7 @@ extern "C" void fn_1_2DF48(void* self) {
                     }
                     if (pushB) {
                         Vec4 impulse;
-                        void* body = *(void**)((char*)objA + 0x2C);
+                        void* body = *AT(void**, objA, 0x2C);
                         void* phys = AT(void*, body, 0x94);
                         float k;
                         impulse = dir;
