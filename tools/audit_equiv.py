@@ -1073,7 +1073,8 @@ def split_params(text):
 
 
 def struct_names(text):
-    return {a or b for a, b in STRUCT_DEF.findall(text)}
+    return ({a or b for a, b in STRUCT_DEF.findall(text)}
+            | set(re.findall(r"\btypedef\s+igRef<[^;]*>\s*(\w+)\s*;", text)))
 
 
 def declarations(path, names, shared):
