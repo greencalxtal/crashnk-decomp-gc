@@ -7817,7 +7817,10 @@ rel/twins/t_0f5c50.cpp:
 	.text       start:0x000F5C50 end:0x000F5C5C
 
 auto/tu_0f5c5c.cpp:
-	.text       start:0x000F5C5C end:0x000F70D4
+	.text       start:0x000F5C5C end:0x000F70B4
+
+rel/rel_f70b4.cpp:
+	.text       start:0x000F70B4 end:0x000F70D4
 
 rel/twins/t_0f70d4.cpp:
 	.text       start:0x000F70D4 end:0x000F717C
