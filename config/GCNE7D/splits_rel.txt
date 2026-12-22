@@ -16496,7 +16496,13 @@ rel/twins/t_215688.cpp:
 	.text       start:0x00215688 end:0x0021569C
 
 auto/tu_21569c.cpp:
-	.text       start:0x0021569C end:0x00216B60
+	.text       start:0x0021569C end:0x00215AD0
+
+rel/rel_215ad0.cpp:
+	.text       start:0x00215AD0 end:0x0021690C
+
+auto/tu_21690c.cpp:
+	.text       start:0x0021690C end:0x00216B60
 
 rel/twins/t_216b60.cpp:
 	.text       start:0x00216B60 end:0x00216B84
