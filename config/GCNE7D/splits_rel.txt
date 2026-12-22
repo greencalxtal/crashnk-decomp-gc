@@ -7570,7 +7570,13 @@ rel/twins/t_0ed4cc.cpp:
 	.bss        start:0x0003BFC8 end:0x0003C370
 
 auto/tu_0ed4fc.cpp:
-	.text       start:0x000ED4FC end:0x000EDC8C
+	.text       start:0x000ED4FC end:0x000ED74C
+
+rel/rel_ed74c.cpp:
+	.text       start:0x000ED74C end:0x000ED9DC
+
+rel/rel_ed9dc.cpp:
+	.text       start:0x000ED9DC end:0x000EDC8C
 
 rel/rel_edc8c.cpp:
 	.text       start:0x000EDC8C end:0x000EDCC4
