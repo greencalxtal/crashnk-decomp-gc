@@ -235,7 +235,7 @@ extern "C" void* fn_1_53520(void* self, s16 a1) {
             for (;;) {
                 void* x;
                 fn_1_2B4A0(&x, p20);
-                if (x != p24)
+                if (x == p24)
                     break;
                 {
                     void* obj = PTR(p24, 8);

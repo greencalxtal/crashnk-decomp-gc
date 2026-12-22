@@ -119,7 +119,7 @@ void fn_1_CB200(SelfCB* self) {
         byte = it.fC;
         for (;;) {
             fn_1_2B4A0(&tmp2, it2.f0);
-            if (tmp2 != (u32)cur) {
+            if (tmp2 == (u32)cur) {
                 break;
             }
             {

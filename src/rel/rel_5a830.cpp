@@ -37,24 +37,24 @@ extern "C" void fn_1_5A830(void* self) {
     for (;;) {
         fn_1_1B804(&out, (void*)begin);
         if (out == (u32)node) return;
-        for (;;) {
-            void* o = *(void**)((char*)node + 8);
-            if (*(s32*)B(o, 0x14) == 0xE) {
-                void* sub = *(void**)B(o, 8);
-                void* scene = *(void**)B(self, 8);
-                if (*(u16*)B(sub, 0x70) == *(u16*)B(scene, 8) &&
-                    *(u8*)B(sub, 0x72) != 0) {
-                    *(void**)B(self, 0xC90) = o;
-                    return;
-                }
+        void* o = *(void**)((char*)node + 8);
+        if (*(s32*)B(o, 0x14) == 0xE) {
+            void* sub = *(void**)B(o, 8);
+            void* scene = *(void**)B(self, 8);
+            if (*(u16*)B(sub, 0x70) == *(u16*)B(scene, 8) &&
+                *(u8*)B(sub, 0x72) != 0) {
+                *(void**)B(self, 0xC90) = o;
+                return;
             }
-            node = *(void**)node;
+        }
+        node = *(void**)node;
+        for (;;) {
             fn_1_1B804(&out, (void*)begin);
             if (out == (u32)node) break;
-            if (lim == 0xFFFF) return;
+            if (lim == 0xFFFF) break;
             void* o2 = *(void**)((char*)node + 8);
-            if ((mask & *(u32*)B(o2, 0x10)) != 0) return;
-            if (want != *(u8*)B(o2, 0xC)) return;
+            if ((mask & *(u32*)B(o2, 0x10)) != 0) break;
+            if (want == *(u8*)B(o2, 0xC)) break;
             node = *(void**)node;
         }
     }

@@ -119,7 +119,7 @@ extern "C" s32 fn_1_53774(u8* self) {
         guard = key + 0x10000;
         for (;;) {
             void* x;
-            fn_1_2B4A0(&x, &it);
+            fn_1_2B4A0(&x, it.a);
             if (x == cur)
                 return count;
             {
@@ -135,7 +135,7 @@ extern "C" s32 fn_1_53774(u8* self) {
             cur = PTR(cur, 0);
             {
                 void* y;
-                fn_1_2B4A0(&y, &it);
+                fn_1_2B4A0(&y, it.a);
                 while (y != cur) {
                     void* item;
                     if (guard == 0xFFFF)
@@ -146,7 +146,7 @@ extern "C" s32 fn_1_53774(u8* self) {
                     if (tag == U8(item, 8))
                         break;
                     cur = PTR(cur, 0);
-                    fn_1_2B4A0(&y, &it);
+                    fn_1_2B4A0(&y, it.a);
                 }
             }
         }

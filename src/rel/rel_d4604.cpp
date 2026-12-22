@@ -156,7 +156,7 @@ void fn_1_D4604(Self46* self, s32 arg) {
         range.cur = range.cur->next;
         while (range.cur != limit) {
             Entry* e2 = (Entry*)range.cur->obj;
-            if (range.mask == 0xFFFF)
+            if (range.mask == 0xFFFFFFFF)
                 break;
             if (range.mask & e2->mask)
                 break;

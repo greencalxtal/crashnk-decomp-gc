@@ -175,7 +175,7 @@ void fn_1_C4660(Self* self) {
                 range.cur = range.cur->next;
                 while (range.cur != limit) {
                     Item* o2 = (Item*)range.cur->obj;
-                    if (range.mask == 0xFFFF)
+                    if (range.mask == 0xFFFFFFFF)
                         break;
                     if (range.mask & o2->f38)
                         break;

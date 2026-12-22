@@ -208,7 +208,7 @@ L_BDB8:
     L_BE80: {
         void* n;
         fn_1_1B804(&n, p48);
-        if (n != p4C)
+        if (n == p4C)
             goto L_BEA4;
     }
     L_BE08:

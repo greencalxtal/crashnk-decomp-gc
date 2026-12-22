@@ -22,8 +22,8 @@ typedef signed long s32;
 
 struct Obj {
     u8 pad0[0xC];
-    s32 unkC;      // 0x0C
-    u8 pad10[0x70 - 0x10];
+    u8 unkC;       // 0x0C
+    u8 padD[0x70 - 0xD];
     s32 unk70;     // 0x70
 };
 
@@ -31,8 +31,8 @@ struct Entry {
     u8 pad0[8];
     u8 kind;       // 0x08
     u8 pad9[3];
-    s32 unkC;      // 0x0C
-    u8 pad10[0x38 - 0x10];
+    u8 unkC;       // 0x0C
+    u8 padD[0x38 - 0xD];
     u32 mask38;    // 0x38
     u8 pad3C[0x70 - 0x3C];
     s32 unk70;     // 0x70
@@ -110,7 +110,7 @@ void fn_1_C9AD0(Obj* self, Arg1* arg1, void* unused) {
                 fn_1_2B4A0(&entry2, count);
                 if (node != (Node*)entry2) {
                     Entry* e2 = node->e8;
-                    if (((u32)(sp40 + 0x10000) != -1U) &&
+                    if (((u32)(sp40 + 0x10000) != 0xFFFF) &&
                         !(sp40 & (s32)e2->mask38) &&
                         (sp44 != e2->kind)) {
                         node = node->next;
@@ -146,7 +146,7 @@ void fn_1_C9AD0(Obj* self, Arg1* arg1, void* unused) {
                         fn_1_2B4A0(&entry4, count);
                         if (node != (Node*)entry4) {
                             Entry* e2 = node->e8;
-                            if (((u32)(sp40 + 0x10000) != -1U) &&
+                            if (((u32)(sp40 + 0x10000) != 0xFFFF) &&
                                 !(sp40 & (s32)e2->mask38) &&
                                 (sp44 != e2->kind)) {
                                 node = node->next;
