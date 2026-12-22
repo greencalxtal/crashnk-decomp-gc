@@ -10365,7 +10365,10 @@ rel/twins/t_16fe70.cpp:
 	.bss        start:0x00048FE8 end:0x00049000
 
 auto/tu_16fea0.cpp:
-	.text       start:0x0016FEA0 end:0x00171F68
+	.text       start:0x0016FEA0 end:0x00171094
+
+rel/rel_171094.cpp:
+	.text       start:0x00171094 end:0x00171F68
 
 rel/twins/t_171f68.cpp:
 	.text       start:0x00171F68 end:0x00171F98
