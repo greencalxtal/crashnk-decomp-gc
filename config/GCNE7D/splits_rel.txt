@@ -866,8 +866,17 @@ rel/rel_17d24.cpp:
 rel/rel_17f40.cpp:
 	.text       start:0x00017F40 end:0x00018248
 
-auto/tu_018248.cpp:
-	.text       start:0x00018248 end:0x0001B790
+rel/rel_18248.cpp:
+	.text       start:0x00018248 end:0x00018E40
+
+rel/rel_18e40.cpp:
+	.text       start:0x00018E40 end:0x00018F78
+
+rel/rel_18f78.cpp:
+	.text       start:0x00018F78 end:0x00019370
+
+auto/tu_019370.cpp:
+	.text       start:0x00019370 end:0x0001B790
 
 rel/equiv_01b790.cpp:
 	.text       start:0x0001B790 end:0x0001B804

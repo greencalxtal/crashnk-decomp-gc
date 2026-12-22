@@ -2780,6 +2780,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `rel/rel_18248.cpp` | `fn_1_18248` | 316 | 100.0 | camera push-back; every instruction equal, but the float literals and the u32 conversion double sit in the unit's own .rodata where retail reads the pool shared with the neighbouring auto units |
+| `rel/rel_18248.cpp` | `fn_1_18384` | 2748 | 100.0 | smoothed camera matrix; every instruction equal, own .rodata pool as above |
+| `rel/rel_18f78.cpp` | `fn_1_18F78` | 1016 | 100.0 | averaged track normal; every instruction equal, own .rodata pool (literals, s32 conversion double, sqrtf constants) as above |
 | `rel/rel_16ff0.cpp` | `fn_1_16FF0` | 1056 | 55.9 | camera look-ahead along a direction after a ray hit: same arithmetic and calls; retail builds it from inline vector classes with many stack temporaries, the plain float C is shorter |
 | `rel/rel_16ff0.cpp` | `fn_1_17410` | 936 | 57.8 | smoothed camera offset (frame-rate scaled rate, function-local static 150): same arithmetic and calls; same vector-temporary difference |
 | `rel/rel_17924.cpp` | `fn_1_17924` | 1024 | 60.1 | collision volumes for the named level boxes (axis-aligned and rotated): same calls; same vector-temporary difference, and the uninitialised retail FPR in the quaternion pad word is not written |
