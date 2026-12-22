@@ -57,7 +57,7 @@ struct HudVirt {
     virtual void setColour(float* rgba); // 0x28
 };
 
-extern "C" void fn_1_EC7E0(HudElem* self);
+extern "C" void fn_1_EC7E0(HudElem* self, void* mgr);
 extern "C" void fn_1_ECF48(HudElem* self, const char* name, const char* value);
 extern "C" void fn_1_EF790(HudElem* self, void* text);
 extern "C" void fn_1_EF910(HudElem* self, float* pair);
@@ -137,8 +137,8 @@ static inline void* vslot(void* obj, u32 off) {
 
 // The HudImage constructor. A macro because retail lays out its locals in one
 // order out of line (fn_1_EE418) and the other when inlined (fn_1_EE5E8).
-#define IMAGE_CTOR(self) \
-    fn_1_EC7E0(self); \
+#define IMAGE_CTOR(self, mgr) \
+    fn_1_EC7E0(self, mgr); \
     self->vtbl = lbl_1_data_13CE0; \
     self->unk58 = NULL; \
     void* ctx = *(void**)(lbl_1_bss_730 + 0x70); \
@@ -161,9 +161,9 @@ static inline void* vslot(void* obj, u32 off) {
     colour[3] = lbl_1_rodata_15A58; \
     ((HudVirt*)self)->setColour(colour);
 
-static inline void imageCtor(HudElem* self) {
+static inline void imageCtor(HudElem* self, void* mgr) {
     HudElem* image = (HudElem*)(void*)self; // cast keeps the copy retail has
-    IMAGE_CTOR(image);
+    IMAGE_CTOR(image, mgr);
 }
 
 static inline void baseDtor(HudElem* self) {
@@ -191,13 +191,13 @@ static inline void imageDtor(HudElem* self) {
     }
 }
 
-extern "C" HudElem* fn_1_EE418(HudElem* self) {
-    IMAGE_CTOR(self);
+extern "C" HudElem* fn_1_EE418(HudElem* self, void* mgr) {
+    IMAGE_CTOR(self, mgr);
     return self;
 }
 
-extern "C" HudElem* fn_1_EE5E8(HudElem* self) {
-    imageCtor(self);
+extern "C" HudElem* fn_1_EE5E8(HudElem* self, void* mgr) {
+    imageCtor(self, mgr);
     self->vtbl = lbl_1_data_13CAC;
     self->unk78 = NULL;
     self->unk7C = NULL;
