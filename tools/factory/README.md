@@ -16,7 +16,7 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 |---|---|
 | `workqueue.py` | Pending functions (symbols, splits, `configure.py` states) grouped into contiguous batches of ~6 KB, ranked by census class (hot > cold > never), CPU samples and `priority_subsystems`. Recomputed from the repo every time. |
 | `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
-| `workers.py` | Slots = persistent worktrees in `~/orca/workspaces/crashnk-decomp-gc/fac-*`, one branch `factory/j<id>` per job from `origin/main`. `fac claim` only prepares the slot and the card for a subagent; the daemon starts `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
+| `workers.py` | Slots = persistent worktrees in `~/.local/state/cnk-factory/slots/fac-*`, one branch `factory/j<id>` per job from `origin/main`. `fac claim` only prepares the slot and the card for a subagent; the daemon starts `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
 | `daemon.py` | Loop every 60 s: reap (process gone, time budget, no activity), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. |
 | `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
@@ -57,9 +57,9 @@ the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rat
 
 **Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep; lists are replaced whole) until
 its `until` epoch, then the file's normal values apply again with no action. Current boost (until the end of
-2027-01-03 CET, while the Claude plan has double usage): 8 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
-usage probe every 5 min, and no Haiku: Opus 5.6 at high effort takes hot code, retries and failed
-gates; Sonnet 5.6 at high effort takes the rest (all cold code). Remove the key to end it early.
+2027-01-03 CET, while the Claude plan has double usage): 4 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
+usage probe every 5 min, and no Haiku: Sonnet 5.6 at medium effort takes every first attempt;
+Opus 5.6 at high effort takes only retries and failed gates. Remove the key to end it early.
 
 ## Claude Desktop (since 2026-12-20)
 
