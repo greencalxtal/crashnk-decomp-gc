@@ -10,8 +10,8 @@ extern char lbl_801FB7D8[];
 extern char lbl_801FB7F4[];
 extern char* lbl_801FC674;
 void* fn_8005A8B4(void* self);
-void* fn_80063F44();
-void* fn_8006AF4C();
+void* fn_80063F44(void*);
+void* fn_8006AF4C(void*);
 void fn_8006A5D0(void* stream, const char* text);
 void fn_8006AB14(void* stream);
 igS32 fn_800617F0(void* self, const char* name, const char* fieldName);
@@ -41,10 +41,8 @@ extern "C" void fn_800636F4(void* self, void* a, const char* text, void* unused,
     if (lbl_80233950 >= 0xC)
         return;
     lbl_80233950++;
-    fn_8005A8B4(self);
-    meta = (igObject*)fn_80063F44();
-    fn_8005A8B4(self);
-    stream = (igObject*)fn_8006AF4C();
+    meta = (igObject*)fn_80063F44(fn_8005A8B4(self));
+    stream = (igObject*)fn_8006AF4C(fn_8005A8B4(self));
     fn_8006A5D0(stream, *(char**)((char*)a + 0xC));
     fn_8006AB14(stream);
     igS32 found = 0;

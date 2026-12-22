@@ -32,7 +32,7 @@ void __ct__8igObjectFv(void* self);
 void __dl__8igObjectFPv(void* p);
 void fn_800590E4(void* p);
 Rt* fn_1_19FE2C(void* h);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* chunk);
 void fn_80057158(void (*getMeta)(void*));
 }
 
@@ -88,7 +88,7 @@ struct StrDeep {
             Rt* h = fn_1_19FE2C(this);
             u32 n = h->rc - 1;
             h->rc = n;
-            if (n == 0) fn_8006BD54(h->vt);
+            if (n == 0) fn_8006BD54(h->vt, h);
         }
     }
 };
@@ -100,7 +100,7 @@ struct StrFlat {
             Rt* h = (Rt*)(p - 8);
             u32 n = h->rc - 1;
             h->rc = n;
-            if (n == 0) fn_8006BD54(h->vt);
+            if (n == 0) fn_8006BD54(h->vt, h);
         }
     }
 };

@@ -35,13 +35,13 @@ extern void* lbl_802333A8;
 void* fn_80046988(igU32 size);
 void* fn_8004679C(void* mem);
 void* fn_800468DC(void* table, void* key);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* chunk);
 void fn_800590E4(void* p);
 void fn_8006A5D0(void* self, const char* str);
 void fn_8006A66C(void* self, const char* src, igU32 start, igU32 count);
 void fn_8006A538(void* self, const char* src, igU32 count);
-void fn_8005A8B4();
-void* fn_8006AF4C();
+void* fn_8005A8B4();
+void* fn_8006AF4C(void*);
 char* fn_8005A858(void* self);
 void fn_800296AC(void* list, void** item);
 void* fn_8004B2E0(void* p);
@@ -59,7 +59,7 @@ static void ensureTable() {
 static void releaseStr(void* s) {
     StrObj* h = (StrObj*)((char*)s - 8);
     if (--h->ref == 0)
-        fn_8006BD54(h->vt);
+        fn_8006BD54(h->vt, h);
 }
 
 extern "C" void fn_8006A9A4(void* self, igU32 a, igU32 b) {
@@ -113,8 +113,7 @@ extern "C" int fn_8006ABB8(StrBuf* self, igU32 index, igU32 len) {
     igU32 size = self->len;
     if (index > size - 1 || index + len > size)
         return 0;
-    fn_8005A8B4();
-    void* tmp = fn_8006AF4C();
+    void* tmp = fn_8006AF4C(fn_8005A8B4());
     char* base = self->buf;
     fn_8006A5D0(tmp, base + index + len);
     fn_8006A66C(tmp, base, 0, index);

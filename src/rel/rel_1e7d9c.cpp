@@ -30,9 +30,9 @@ void fn_1_1E77C4(void* self, void* obj);
 void fn_1_1E732C(void);
 void fn_1_1E8954(void* obj, unsigned int arg);
 void fn_1_1E9438(void* obj);
-void fn_8005A8B4(void* self);
-void* fn_800CC6E4(void);
-void* fn_80097A64(void);
+void* fn_8005A8B4(void* self);
+void* fn_800CC6E4(void*);
+void* fn_80097A64(void*);
 void fn_80097578(void* a, void* b, unsigned int c);
 void fn_800A66FC(void* m);
 void fn_800590E4(void* p);
@@ -158,12 +158,10 @@ extern "C" void fn_1_1E7FA8(void* self, void* obj) {
 // at +0x7C..+0x9C receive their vtable calls.
 extern "C" void fn_1_1E8188(void* self) {
     fn_1_1E732C();
-    fn_8005A8B4(self);
-    void* p = fn_800CC6E4();
+    void* p = fn_800CC6E4(fn_8005A8B4(self));
     ((void (*)(void*, unsigned int))vt_slot(p, 0x64))(p, 0x140);
     ((void (*)(void*, unsigned int))vt_slot(p, 0x68))(p, 0xF0);
-    fn_8005A8B4(self);
-    void* q = fn_80097A64();
+    void* q = fn_80097A64(fn_8005A8B4(self));
     FLD(int, q, 0x2C) = 3;
     ((void (*)(void*, unsigned int))vt_slot(q, 0x78))(q, 1);
     ((void (*)(void*, unsigned int))vt_slot(q, 0x74))(q, 1);

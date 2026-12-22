@@ -15,15 +15,15 @@ struct Eq18D6BCObj {
 };
 
 extern "C" {
-extern void fn_8004E1C0();
-extern void* fn_800ADCB4();
+extern void* fn_8004E1C0();
+extern void* fn_800ADCB4(void*);
 extern char lbl_1_data_20210;
 extern void* lbl_802333A8;
 extern void* fn_80046988(int size);
-extern void* fn_8004679C();
+extern void* fn_8004679C(void*);
 extern void* fn_800468DC(void* pool, void* text);
 extern void fn_80054CEC(void* obj, void** name);
-extern void fn_8006BD54(void* block);
+extern void fn_8006BD54(void* block, void* chunk);
 extern void fn_80054E54(void* obj);
 extern void fn_8005B9F8(void* owner, void* obj);
 extern void fn_800590E4(void* obj);
@@ -36,7 +36,7 @@ static void eq18d6bc_register(void* owner, Eq18D6BCObj* o, char* name, u32 mode)
         if (!lbl_802333A8) {
             void* v = fn_80046988(0x10);
             if (v) {
-                v = fn_8004679C();
+                v = fn_8004679C(v);
             }
             lbl_802333A8 = v;
         }
@@ -47,7 +47,7 @@ static void eq18d6bc_register(void* owner, Eq18D6BCObj* o, char* name, u32 mode)
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                fn_8006BD54((void*)h[0]);
+                fn_8006BD54((void*)h[0], h);
             }
         }
         o->f8 = mode;
@@ -62,10 +62,8 @@ static void eq18d6bc_register(void* owner, Eq18D6BCObj* o, char* name, u32 mode)
 }
 
 extern "C" void fn_1_18D6BC(void* owner) {
-    fn_8004E1C0();
-    Eq18D6BCObj* o = (Eq18D6BCObj*)fn_800ADCB4();
+    Eq18D6BCObj* o = (Eq18D6BCObj*)fn_800ADCB4(fn_8004E1C0());
     eq18d6bc_register(owner, o, &lbl_1_data_20210, 0);
-    fn_8004E1C0();
-    o = (Eq18D6BCObj*)fn_800ADCB4();
+    o = (Eq18D6BCObj*)fn_800ADCB4(fn_8004E1C0());
     eq18d6bc_register(owner, o, &lbl_1_data_20960, 0xC);
 }

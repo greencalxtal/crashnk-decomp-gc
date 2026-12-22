@@ -15,8 +15,8 @@ void fn_800E8E8C(void* self, igS32 id, void* a);
 void fn_800E8ED4(void* self, igS32 id, void* a);
 void fn_800E8F4C(void* self, igS32 id, void* a, void* b);
 void fn_800E9890(void* self, igS32 id, igS32 a);
-void* fn_800CC6E4();
-void fn_8005A8B4(void* self);
+void* fn_800CC6E4(void*);
+void* fn_8005A8B4(void* self);
 void fn_8005BAB8(void* list, igS32 index);
 extern igU8 lbl_8023E161;
 }
@@ -108,8 +108,7 @@ extern "C" void fn_800972CC(Obj* self, void* arg1) {
                 fn_800E8A64(arg1, self->id24, elem, i);
             }
             if (lbl_8023E161 != 0) {
-                fn_8005A8B4(self);
-                void* t = fn_800CC6E4();
+                void* t = fn_800CC6E4(fn_8005A8B4(self));
                 ((void (*)(void*, void*, igS32))(*(void***)t)[0x50 / 4])(
                     t, self->ref30, 0);
                 release(self->ref30);

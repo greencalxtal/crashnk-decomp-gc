@@ -35,7 +35,7 @@ extern char lbl_801F9E10;
 extern void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
 extern void fn_80055B50(void* self);
 extern void fn_800590E4(void* ptr);
-extern void fn_8006BD54(void* ptr);
+extern void fn_8006BD54(void* ptr, void* chunk);
 extern void __dl__8igObjectFPv(void* self);
 }
 
@@ -68,7 +68,7 @@ extern "C" void* fn_1_192778() {
                     u32 refs = header[1] - 1;
                     header[1] = refs;
                     if (refs == 0) {
-                        fn_8006BD54((void*)header[0]);
+                        fn_8006BD54((void*)header[0], header);
                     }
                 }
                 __dl__8igObjectFPv(o);

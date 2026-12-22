@@ -13,7 +13,7 @@ extern char lbl_801FBF18[];
 extern void* lbl_802333A8;
 
 void* fn_80046988(igS32 size);
-void* fn_8004679C();
+void* fn_8004679C(void*);
 igS32 fn_800468DC(void* table, char* s);
 }
 
@@ -23,7 +23,7 @@ extern "C" void fn_8006684C(igS32* out, igS16* value) {
     if (!lbl_802333A8) {
         void* p = fn_80046988(0x10);
         if (p)
-            p = fn_8004679C();
+            p = fn_8004679C(p);
         lbl_802333A8 = p;
     }
     *out = fn_800468DC(lbl_802333A8, buf);

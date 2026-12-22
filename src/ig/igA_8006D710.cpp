@@ -10,7 +10,7 @@ extern "C" {
 extern void* lbl_801F9E10[];
 extern void* lbl_801FCA80[];
 void fn_80055B50(void*);
-void fn_8006BD54(void*);
+void fn_8006BD54(void*, void*);
 }
 
 // String handle: the pointer stored in the object points after an 8-byte
@@ -40,7 +40,7 @@ extern "C" igS32 fn_8006D710() {
         if (obj->str0C != 0) {
             StrHandle* handle = (StrHandle*)((char*)obj->str0C - 8);
             if (--handle->count == 0)
-                fn_8006BD54(handle->data);
+                fn_8006BD54(handle->data, handle);
         }
         igObject::operator delete(obj);
     }

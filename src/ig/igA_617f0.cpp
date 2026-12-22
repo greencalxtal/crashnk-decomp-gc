@@ -10,9 +10,9 @@ extern void* lbl_802333A8;
 extern char* lbl_801FC674;
 char* fn_8001D248(igContext* ctx);
 char* fn_8001D250(igContext* ctx);
-void* fn_8003A77C();
+void* fn_8003A77C(void*);
 igU32 fn_80046988(igS32 size);
-igU32 fn_8004679C();
+igU32 fn_8004679C(igU32);
 void* fn_800468DC(void* pool, const char* text);
 void* fn_8005A8B4(void* self);
 void fn_80062F98(void* self);
@@ -24,7 +24,7 @@ static inline void ensurePool() {
     if (!lbl_802333A8) {
         igU32 v = fn_80046988(0x10);
         if (v)
-            v = fn_8004679C();
+            v = fn_8004679C(v);
         lbl_802333A8 = (void*)v;
     }
 }
@@ -39,7 +39,7 @@ static inline void releaseString(char* s) {
         return;
     igStringHeader* h = (igStringHeader*)(s - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName) {
@@ -59,8 +59,7 @@ extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName
         if (!fieldName || strlen(fieldName) == 0)
             fieldName = fn_8001D248(lbl_802329D0);
         if (fieldName && strlen(fieldName) != 0) {
-            fn_8005A8B4(self);
-            void* path1 = fn_8003A77C();
+            void* path1 = fn_8003A77C(fn_8005A8B4(self));
             char* n1 = intern(fieldName);
             releaseString(*(char**)((char*)path1 + 8));
             *(char**)((char*)path1 + 8) = n1;
@@ -77,8 +76,7 @@ extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName
         }
     }
     if (ok == 0) {
-        fn_8005A8B4(self);
-        void* path2 = fn_8003A77C();
+        void* path2 = fn_8003A77C(fn_8005A8B4(self));
         char* def = fn_8001D250(lbl_802329D0);
         char* n2 = intern(def);
         releaseString(*(char**)((char*)path2 + 8));

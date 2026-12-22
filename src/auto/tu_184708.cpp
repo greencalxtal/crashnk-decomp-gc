@@ -134,8 +134,8 @@ void* fn_1_E9364();
 void* fn_1_E9350(void* a, s32 i);
 u32 fn_1_E9190(void* a);
 u32 fn_1_E9188(void* a);
-void fn_1_E9180(void* a);
-u32 fn_1_E9374();
+void* fn_1_E9180(void* a);
+u32 fn_1_E9374(void*);
 
 // Shared data.
 extern u8 lbl_1_bss_498B0[];
@@ -247,8 +247,7 @@ void* fn_1_1848F4(void* obj, void* target) {
                             {
                                 s32 n4;
                                 if (fn_1_E9188((u8*)c + 0x1C) != 0) {
-                                    fn_1_E9180((u8*)c + 0x1C);
-                                    n4 = fn_1_E9374();
+                                    n4 = fn_1_E9374(fn_1_E9180((u8*)c + 0x1C));
                                 } else {
                                     n4 = 0;
                                 }

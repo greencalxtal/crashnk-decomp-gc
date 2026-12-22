@@ -20,7 +20,7 @@ void fn_8003A334();
 void fn_800A2AA4(void*, void*, igS32, igS32, igS32);
 int sprintf(char* s, const char* format, ...);
 void* fn_80046988(igS32 size);
-void* fn_8004679C();
+void* fn_8004679C(void*);
 igS32 fn_800468DC(void* table, char* s);
 }
 
@@ -133,7 +133,7 @@ extern "C" void fn_800ADBB8(void** out, char* fmt, igF32* v) {
     if (!lbl_802333A8) {
         void* p = fn_80046988(0x10);
         if (p)
-            p = fn_8004679C();
+            p = fn_8004679C(p);
         lbl_802333A8 = p;
     }
     *out = (void*)fn_800468DC(lbl_802333A8, buf);

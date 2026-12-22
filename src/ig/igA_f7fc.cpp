@@ -7,7 +7,7 @@ extern "C" {
 extern void* lbl_802333A8;
 extern char lbl_801FAFF8[];
 igU32 fn_80046988(igS32 size);
-igU32 fn_8004679C();
+igU32 fn_8004679C(igU32);
 void* fn_800468DC(void* pool, const char* text);
 void* fn_8005A8B4(void* self);
 void* fn_80039850(void* self);
@@ -41,7 +41,7 @@ extern "C" igResult fn_8005F7FC(void* self, void* arg) {
     if (!lbl_802333A8) {
         igU32 v = fn_80046988(0x10);
         if (v)
-            v = fn_8004679C();
+            v = fn_8004679C(v);
         lbl_802333A8 = (void*)v;
     }
     char* text = (char*)fn_800468DC(lbl_802333A8, (const char*)arg);
@@ -49,7 +49,7 @@ extern "C" igResult fn_8005F7FC(void* self, void* arg) {
     if (*name) {
         igStringHeader* h = (igStringHeader*)(*name - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     *name = text;
     void* value = fn_8005A8B4(self);

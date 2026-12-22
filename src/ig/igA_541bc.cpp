@@ -13,12 +13,12 @@ extern igResult lbl_802339DC; // failure
 void fn_8002D680(void* out, void* list, igS32 index);
 void* fn_800468DC(void* table, void* key);
 void* fn_80046988(igU32 size);
-void* fn_8004679C();
+void* fn_8004679C(void*);
 void* fn_8002642C(void* pool);
 void fn_800282F4(void* array, igS32 count, igS32 elementSize);
 void* fn_8006C650(void* pool);
 void fn_8006C4C0(void* object, igS32 count);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 void fn_8001E8A8(void* context, void* entry);
 void* fn_800545FC(void* pool);
 igS32 strcmp(const char* a, const char* b);
@@ -54,7 +54,7 @@ static void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 
@@ -117,7 +117,7 @@ extern "C" void* fn_80054328(igU32 name, void** keys, void** values, igS32 count
     if (!lbl_802333A8) {
         void* table = fn_80046988(0x10);
         if (table)
-            table = fn_8004679C();
+            table = fn_8004679C(table);
         lbl_802333A8 = (igU8*)table;
     }
 

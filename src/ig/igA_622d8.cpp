@@ -8,9 +8,9 @@ extern void* lbl_802333A8;
 extern char* lbl_801FC674;
 void* fn_800633C4(void* self, igS32 id, const char* name, igU8 create);
 void fn_80062EF4(void* self, igS32 id, const char* name, void* value);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 igU32 fn_80046988(igS32 size);
-igU32 fn_8004679C();
+igU32 fn_8004679C(igU32);
 void* fn_800468DC(void* pool, const char* text);
 void* fn_8005A8B4(void* self);
 void* fn_8006AF4C();
@@ -26,7 +26,7 @@ static inline void ensurePool() {
     if (!lbl_802333A8) {
         igU32 v = fn_80046988(0x10);
         if (v)
-            v = fn_8004679C();
+            v = fn_8004679C(v);
         lbl_802333A8 = (void*)v;
     }
 }
@@ -41,7 +41,7 @@ static inline void releaseString(char* s) {
         return;
     igStringHeader* h = (igStringHeader*)(s - 8);
     if (--h->count == 0)
-        fn_8006BD54(h->block);
+        fn_8006BD54(h->block, h);
 }
 
 extern "C" igS32 fn_800622D8(void* self, igS32 id, const char* name, char** out,

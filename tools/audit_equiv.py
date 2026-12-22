@@ -894,7 +894,7 @@ ALL_ARGS = 0xFFFF
 # instructions whose first operand is read, not written
 READS_FIRST = re.compile(r"^(?:st|psq_st|cmp|fcmp|ps_cmp|mt|dcb|icb|tw|b)")
 LIVE_ASM = re.compile(r"\s*/\*[^*]*\*/\s*(\S+)\s*(.*)")
-FLOAT_TYPE = re.compile(r"\b(?:f32|f64|float|double)\b")
+FLOAT_TYPE = re.compile(r"\b(?:(?:ig)?[fF](?:32|64)|float|double)\b")
 WIDE_TYPE = re.compile(r"\b(?:[us]64|long\s+long)\b")
 NOT_A_TYPE = re.compile(r"\b(?:return|else|do|goto|new|delete|case|throw|typedef|if|while)\b")
 
@@ -1073,11 +1073,11 @@ def split_params(text):
 
 def declarations(path, names):
     """(function, int registers, float registers, variadic, is definition,
-    line) of every prototype in a source file, plus the names it uses."""
+    line) of every prototype in a source file, plus the calls per name."""
     text = path.read_text(errors="ignore")
     blank = lambda m: re.sub(r"[^\n]", " ", m[0])
     text = re.sub(r"/\*.*?\*/|//[^\n]*", blank, text, flags=re.S)
-    uses = Counter(re.findall(r"\b\w+\b", text))
+    uses = Counter(re.findall(r"\b(\w+)\s*\(", text))
     text = re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", blank, text, flags=re.M)
     text = re.sub(r'extern\s*"C(?:\+\+)?"|__declspec\s*\([^()]*(?:\([^()]*\))?[^()]*\)', blank, text)
     out = []
@@ -1146,7 +1146,7 @@ def audit_protos(args):
             if args.function and name != args.function:
                 continue
             if not is_def and uses[name] <= 0 and p in equiv:
-                continue        # declared, never called
+                continue        # never called (unused, or only its address)
             checked += 1
             if dots:
                 continue

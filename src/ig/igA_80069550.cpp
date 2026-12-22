@@ -23,7 +23,7 @@ extern void* lbl_80233394;
 void* fn_80046988(igU32 size);
 void* fn_8004679C(void* mem);
 void* fn_800468DC(void* table, void* key);
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* chunk);
 void fn_8004612C(void** out, void* a, ...);
 void fn_80045CE0();
 void* fn_8004B0E8(igU32 size);
@@ -43,7 +43,7 @@ static void ensureTable() {
 static void releaseStr(void* s) {
     StrObj* h = (StrObj*)((char*)s - 8);
     if (--h->ref == 0)
-        fn_8006BD54(h->vt);
+        fn_8006BD54(h->vt, h);
 }
 
 static void setSlot(void** slot, void* s) {

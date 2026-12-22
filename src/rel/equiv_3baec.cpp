@@ -43,10 +43,10 @@ extern "C" u32 lbl_1_bss_F08C;
 extern "C" u8 lbl_1_bss_FFB4;
 extern "C" u8 lbl_1_bss_FFB5;
 
-extern "C" void fn_1_1C4D6C(void);
-extern "C" u8 fn_1_1BC1E0(void);
+extern "C" void* fn_1_1C4D6C(void);
+extern "C" u8 fn_1_1BC1E0(void*);
 extern "C" void fn_1_1BC1E8(void);
-extern "C" void fn_1_1BBF64(void);
+extern "C" void fn_1_1BBF64(void*);
 extern "C" void fn_1_1BBC64(void* fn, s32 arg);
 extern "C" u8 fn_1_1D430C(void);
 extern "C" void fn_1_1D42C4(void);
@@ -94,15 +94,13 @@ extern "C" void fn_1_3BAEC(u8* self) {
     if (S32(g, 0x180) == 5)
         goto end;
 
-    fn_1_1C4D6C();
-    fn_1_48BC4(fn_1_1BC1E0());
+    fn_1_48BC4(fn_1_1BC1E0(fn_1_1C4D6C()));
     flag30 = 0;
     g = lbl_1_bss_28B0;
     if (S32(g, 0x180) == 0 && S32(g, 0x184) == 0)
         flag30 = 1;
 
-    fn_1_1C4D6C();
-    if (fn_1_1BC1E0() == 0)
+    if (fn_1_1BC1E0(fn_1_1C4D6C()) == 0)
         goto L_BC84;
 
     r26 = 1;
@@ -130,8 +128,7 @@ extern "C" void fn_1_3BAEC(u8* self) {
             continue;
         fn_1_4B730(lbl_1_data_4248 + 0x608,
                    fn_1_4C084(lbl_1_data_4248 + 0x610));
-        fn_1_1C4D6C();
-        fn_1_1BBF64();
+        fn_1_1BBF64(fn_1_1C4D6C());
         if (flag30) {
             fn_1_3F1C4(self, lbl_1_data_4248 + 0x61C, (void*)fn_1_3C81C, 0);
             fn_1_1D42C4();
@@ -313,8 +310,7 @@ end:
 // 0x3C1E8: rebuild the option table and its message for the current screen.
 extern "C" void fn_1_3C1E8(u8* self) {
     s32 id = 0x6B4;
-    fn_1_1C4D6C();
-    if (fn_1_1BC1E0() != 0)
+    if (fn_1_1BC1E0(fn_1_1C4D6C()) != 0)
         return;
     U8(self, 0x674) = 1;
     {
@@ -409,22 +405,18 @@ extern "C" void fn_1_3C1E8(u8* self) {
 extern "C" void fn_1_3C454(u8* self) {
     if (U8(self, 0x674) != 0) {
         U8(self, 0x674) = 0;
-        fn_1_1C4D6C();
-        if (fn_1_1BC1E0() != 0) {
-            fn_1_1C4D6C();
-            fn_1_1BBF64();
+        if (fn_1_1BC1E0(fn_1_1C4D6C()) != 0) {
+            fn_1_1BBF64(fn_1_1C4D6C());
         }
     }
 }
 
 // 0x3C49C: enter the screen selected by the option table.
 extern "C" void fn_1_3C49C(u8* self) {
-    fn_1_1C4D6C();
-    if (fn_1_1BC1E0() != 0) {
+    if (fn_1_1BC1E0(fn_1_1C4D6C()) != 0) {
         fn_1_4B730(lbl_1_data_4248 + 0x608,
                    fn_1_4C084(lbl_1_data_4248 + 0x610));
-        fn_1_1C4D6C();
-        fn_1_1BBF64();
+        fn_1_1BBF64(fn_1_1C4D6C());
     }
     {
         void* g = lbl_1_bss_28B0;

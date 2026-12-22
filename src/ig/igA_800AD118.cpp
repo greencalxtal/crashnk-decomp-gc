@@ -11,7 +11,7 @@ extern char lbl_80207B10[];
 extern igF32 lbl_801E7150;
 extern igF32 lbl_801E7154;
 
-void* fn_80056B18();
+void* fn_80056B18(void* object);
 void fn_800566BC(void* object, void* table, igS32 count);
 void* fn_80056674(void* object, void* value);
 void fn_80056738(void* object, void* a, void* b, void* c, void* value);
@@ -22,7 +22,7 @@ void fn_8003A1D4(void* object, igF32 value);
 extern "C" void fn_800AD118() {
     void* object = lbl_80239AB0;
     char* table = lbl_80207B10;
-    void* value = fn_80056B18();
+    void* value = fn_80056B18(object);
     fn_800566BC(object, table + 0xC, 2);
     void* item = fn_80056674(object, value);
     igF32 vector[3] = {lbl_801E7150, lbl_801E7150, lbl_801E7150};

@@ -14,8 +14,8 @@ void* fn_8005A648(void* stream, igS32 size);
 void fn_8005A814(void* stream, void* p);
 void* fn_800468DC(void* table, void* key);
 void* fn_80046988(igU32 size);
-void* fn_8004679C();
-void fn_8006BD54(void* block);
+void* fn_8004679C(void*);
+void fn_8006BD54(void* block, void* chunk);
 igU32 strlen(const char* s);
 igS32 sprintf(char* out, const char* format, ...);
 }
@@ -31,7 +31,7 @@ static void releaseString(char* p) {
     if (p) {
         igStringHeader* h = (igStringHeader*)(p - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 
@@ -81,7 +81,7 @@ extern "C" void fn_800552E0(char** out, void* stream, void* table,
         if (!lbl_802333A8) {
             void* t = (void*)fn_80046988(0x10);
             if (t)
-                t = fn_8004679C();
+                t = fn_8004679C(t);
             lbl_802333A8 = (igU8*)t;
         }
         interned = (char*)fn_800468DC(lbl_802333A8, buffer);

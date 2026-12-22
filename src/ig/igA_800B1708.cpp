@@ -36,7 +36,7 @@ extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
 extern void fn_800C93D8(void* obj, s32 kind, void* handle);
 extern void fn_800CC1CC(void* src, s32 format, u16 width, u16 height);
-extern void* fn_800CC6E4(void);
+extern void* fn_800CC6E4(void*);
 extern s32 fn_800DF1D8(void);
 extern void fn_800E7FD8(void* tex);
 extern void GXFlush(void);
@@ -435,8 +435,7 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
         }
         fn_800B1D30((u8*)buf, (u8*)buf2, width, height, f0E, f0C, f0D);
         fn_8004B2E0((void*)buf);
-        fn_8005A8B4(obj);
-        TexHandle h(fn_800CC6E4());
+        TexHandle h(fn_800CC6E4(fn_8005A8B4(obj)));
         fn_800CC1CC((void*)buf2, f04, width, height);
         fn_800C93D8(obj, type, h.p);
         ((void (*)(void*, s32))VT(obj)[0x74 / 4])(obj, 0x67);

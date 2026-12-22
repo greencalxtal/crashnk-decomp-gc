@@ -12,7 +12,7 @@ extern void* lbl_802334E4;
 
 void* fn_8004E088(igS32 size, igS32 align, void* pool);
 void fn_8004E0AC(void* p);
-void fn_800525D4();
+void fn_800525D4(void*);
 
 // Unknown memory-pool class; layout read from the retail code.
 struct Pool : igObject {
@@ -24,7 +24,7 @@ struct Pool : igObject {
 extern "C" igS32 fn_80067BE4() {
     Pool* p = (Pool*)fn_8004E088(0x30, 0, lbl_802334E4);
     if (p) {
-        fn_800525D4();
+        fn_800525D4(p);
         *(void**)p = lbl_801FC020;
         p->_28 = 0;
     }

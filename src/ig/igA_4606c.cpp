@@ -34,7 +34,7 @@ extern "C" void* fn_8004606C(Array* self, FieldDesc* desc, const char* key) {
         if (s) {
             igStringHeader* h = (igStringHeader*)(s - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
         if (eq)
             return self->items[i];

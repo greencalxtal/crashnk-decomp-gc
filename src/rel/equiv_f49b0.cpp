@@ -45,12 +45,12 @@ extern "C" void fn_1_EFE38(void* a, void* b);
 extern "C" void fn_1_F032C(void* out, void* a, s32 b, char* name, void* c);
 extern "C" u8 fn_8005A5AC(void* a, void* b);
 extern "C" void fn_800590E4(void*);
-extern "C" void fn_8006BD54(s32 a);
+extern "C" void fn_8006BD54(s32 a, void* chunk);
 extern "C" void fn_800A6E80(void* obj, f32* v, f32* zero, f32 w);
 extern "C" void fn_80134DAC(void);
 extern "C" void fn_80112030(void);
 extern "C" u32 fn_80046988(s32 size);
-extern "C" u32 fn_8004679C(void);
+extern "C" u32 fn_8004679C(u32);
 extern "C" void* fn_800468DC(u32 table, char* name, u32* tableOut);
 extern "C" void fn_1_EFFB8(void* out, void* a, void* b, void* c);
 extern "C" void* fn_8012DE5C(void* a);
@@ -96,7 +96,7 @@ struct Name {
             s32 n = p[-1] - 1;
             h[1] = n;
             if (n == 0)
-                fn_8006BD54(h[0]);
+                fn_8006BD54(h[0], h);
         }
     }
 };
@@ -134,7 +134,7 @@ static inline void* internName(char* name) {
     if (lbl_802333A8 == 0) {
         u32 table = fn_80046988(0x10);
         if (table != 0)
-            table = fn_8004679C();
+            table = fn_8004679C(table);
         lbl_802333A8 = table;
     }
     return fn_800468DC(lbl_802333A8, name, &lbl_802333A8);

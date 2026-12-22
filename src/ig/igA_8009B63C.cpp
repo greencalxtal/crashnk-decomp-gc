@@ -30,7 +30,7 @@ extern void fn_8005B9F8(void* a, void* b);
 extern void fn_80086E74(void* a, s16 b);
 extern void fn_80086E7C(void* a);
 extern void fn_8008BDE0(void* a, s32 b);
-extern void* fn_800BA7F4(void);
+extern void* fn_800BA7F4(igU32);
 extern void* fn_800BAB74(s32 a);
 }
 
@@ -141,8 +141,7 @@ extern "C" void fn_8009B8EC(void) {
         lbl_80239794 = fn_800BAB74(r31);
         for (s32 i = 0; i < 0x80; i++) {
             void* h;
-            fn_8004E1C0();
-            h = fn_800BA7F4();
+            h = fn_800BA7F4(fn_8004E1C0());
             fn_8005B9F8(lbl_80239794, h);
             if (h != 0) {
                 s32* ref = (s32*)((char*)h + 4);

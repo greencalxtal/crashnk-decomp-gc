@@ -20,7 +20,7 @@ static inline int compareIds(void* field, void* id1, void* id2) {
         igS32* count = (igS32*)(t1 - 4);
         void** block = (void**)(t1 - 8);
         if (--*count == 0)
-            fn_8006BD54(*block);
+            fn_8006BD54(*block, block);
     }
     char* t2;
     fn_8004612C(&t2, field, id2);
@@ -29,7 +29,7 @@ static inline int compareIds(void* field, void* id1, void* id2) {
         igS32* count = (igS32*)(t2 - 4);
         void** block = (void**)(t2 - 8);
         if (--*count == 0)
-            fn_8006BD54(*block);
+            fn_8006BD54(*block, block);
     }
     if (p1 == p2)
         return 1;

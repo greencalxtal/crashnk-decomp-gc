@@ -156,7 +156,7 @@ public:
 
 /* [GC] Reference-counted string: the characters follow an 8-byte header
  * {block, count}; the block is freed by fn_8006BD54 when the count drops to 0. */
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* chunk);
 struct igStringHeader {
     void* block;
     igS32 count;
@@ -168,7 +168,7 @@ public:
         if (_p) {
             igStringHeader* h = (igStringHeader*)(_p - 8);
             if (--h->count == 0)
-                fn_8006BD54(h->block);
+                fn_8006BD54(h->block, h);
         }
     }
     char* _p;

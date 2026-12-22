@@ -30,7 +30,7 @@ extern char __vt__igArenaMemoryPool[];
 extern char __vt__igMallocMemoryPool[];
 
 void* fn_8004E088(igU32 size, igS32 zero, void* pool);
-void fn_800525D4();
+void fn_800525D4(void*);
 void fn_8004E1FC(void* pool);
 igU32 fn_8004E148();
 void fn_8004E158(void* pool);
@@ -40,7 +40,7 @@ void* fn_8001C948();
 void* fn_8001C8EC();
 void* fn_80056AE8();
 void fn_800590E4(igObject* object);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 void fn_80062D70(void* config, igS32 mode, const char* name, void* value,
                  void* out, igS32 def, igS32 flags);
 void fn_80062CBC(void* config, igS32 mode, const char* name, void* value,
@@ -126,7 +126,7 @@ extern "C" void fn_8004FF48(void* self) {
             if (strcmp(lbl_802329E4, names + 0x1E8) == 0) {
                 pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4();
+                    fn_800525D4(pool);
                     pool->vtable = __vt__igArenaMemoryPool;
                     *(void**)((char*)pool + 0x10) = 0;
                     *(void**)((char*)pool + 0x60) = 0;
@@ -134,7 +134,7 @@ extern "C" void fn_8004FF48(void* self) {
             } else if (strcmp(lbl_802329E4, names + 0x1FC) == 0) {
                 pool = (PoolView*)fn_8004E088(0x68, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4();
+                    fn_800525D4(pool);
                     pool->vtable = __vt__igMallocMemoryPool;
                     *(void**)((char*)pool + 0x0C) = 0;
                     *(void**)((char*)pool + 0x44) = 0;
@@ -142,7 +142,7 @@ extern "C" void fn_8004FF48(void* self) {
             } else {
                 pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4();
+                    fn_800525D4(pool);
                     pool->vtable = __vt__igArenaMemoryPool;
                     *(void**)((char*)pool + 0x10) = 0;
                     *(void**)((char*)pool + 0x60) = 0;
@@ -151,7 +151,7 @@ extern "C" void fn_8004FF48(void* self) {
         } else {
             pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
             if (pool != 0) {
-                fn_800525D4();
+                fn_800525D4(pool);
                 pool->vtable = __vt__igArenaMemoryPool;
                 *(void**)((char*)pool + 0x10) = 0;
                 *(void**)((char*)pool + 0x60) = 0;
@@ -299,6 +299,6 @@ extern "C" void fn_8004FF48(void* self) {
     if (sp48 != 0) {
         igStringHeader* header = (igStringHeader*)((char*)sp48 - 8);
         if (--header->count == 0)
-            fn_8006BD54(header->block);
+            fn_8006BD54(header->block, header);
     }
 }

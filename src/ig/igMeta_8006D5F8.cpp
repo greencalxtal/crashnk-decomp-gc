@@ -10,7 +10,7 @@ extern void* lbl_802333A8;
 
 int strlen(const char*);
 void* fn_80046988(int);
-void* fn_8004679C();
+void* fn_8004679C(void*);
 void* fn_800468DC(void*, void*);
 
 int fn_8006D5F8(void*, int, const char* s) {
@@ -26,7 +26,7 @@ void fn_8006D61C(void** out, char* o) {
     if (!lbl_802333A8) {
         void* p = fn_80046988(16);
         if (p)
-            p = fn_8004679C();
+            p = fn_8004679C(p);
         lbl_802333A8 = p;
     }
     *out = fn_800468DC(lbl_802333A8, v);

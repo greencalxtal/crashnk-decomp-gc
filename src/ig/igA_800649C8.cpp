@@ -33,9 +33,9 @@ void fn_80058A5C(void* self);
 void fn_8005FF30(void* obj);
 void* fn_800440B8(void* meta);
 void* fn_80046988(igU32 size);
-void* fn_8004679C();
+void* fn_8004679C(void*);
 void* fn_800468DC(void* table, void* key, ...);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 void fn_800648F4(void** out, void* self, void* arg);
 }
 
@@ -96,7 +96,7 @@ static inline void releaseStr(char* s) {
     if (s) {
         igStringHeader* h = (igStringHeader*)(s - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
 }
 
@@ -163,7 +163,7 @@ extern "C" igObject* fn_80064B80(ObjA* self) {
         if (!lbl_802333A8) {
             void* p = fn_80046988(0x10);
             if (p)
-                p = fn_8004679C();
+                p = fn_8004679C(p);
             lbl_802333A8 = (igU32)p;
         }
         char* s = (char*)fn_800468DC((void*)lbl_802333A8, lbl_801E6660, &lbl_802333A8);
@@ -235,7 +235,7 @@ extern "C" igObject* fn_80064E74(ObjB* self, void* arg1) {
     if (!lbl_802333A8) {
         void* p = fn_80046988(0x10);
         if (p)
-            p = fn_8004679C();
+            p = fn_8004679C(p);
         lbl_802333A8 = (igU32)p;
     }
     char* s = (char*)fn_800468DC((void*)lbl_802333A8, arg1);
@@ -273,7 +273,7 @@ extern "C" igObject* fn_800650FC(ObjB* self, void* arg1) {
     if (!lbl_802333A8) {
         void* p = fn_80046988(0x10);
         if (p)
-            p = fn_8004679C();
+            p = fn_8004679C(p);
         lbl_802333A8 = (igU32)p;
     }
     char* s = (char*)fn_800468DC((void*)lbl_802333A8, arg1);

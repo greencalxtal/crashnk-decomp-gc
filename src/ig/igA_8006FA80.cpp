@@ -9,9 +9,9 @@
 extern "C" {
 extern void* lbl_80233C80;
 
-void fn_8004E1C0();
-void* fn_8006FDC8();
-void* fn_80070574();
+void* fn_8004E1C0();
+void* fn_8006FDC8(void*);
+void* fn_80070574(void*);
 void fn_800590E4(void* obj);
 void fn_800282F4(void* vec, igU32 count, igU32 size);
 void fn_800288A4(void* vec, igU32 index);
@@ -102,10 +102,8 @@ extern "C" void fn_8006FC2C(Holder* self) {
 }
 
 extern "C" void fn_8006FC64() {
-    fn_8004E1C0();
-    lbl_80233C80 = fn_8006FDC8();
-    fn_8004E1C0();
-    RefObj* obj = (RefObj*)fn_80070574();
+    lbl_80233C80 = fn_8006FDC8(fn_8004E1C0());
+    RefObj* obj = (RefObj*)fn_80070574(fn_8004E1C0());
     ((char*)obj)[0x2C] = 1;
     vtCall(obj, 0xD0);
     vtArg(lbl_80233C80, 0x54, obj);

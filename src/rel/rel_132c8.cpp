@@ -44,11 +44,11 @@ void fn_1_14298(void* v);
 void fn_1_144D0(void* v);
 void fn_1_14548(s32 i);
 void fn_1_147A4(void* v, s32 mode);
-void fn_1_147AC(void* v, s32* p, s32 n);
+void* fn_1_147AC(void* v, s32* p, s32 n);
 void fn_1_14B30(void* v, void* alloc);
 void fn_1_14B78(void* v, s32 flag);
 void fn_1_14C38(void* v);
-void fn_1_164F8(void);
+void fn_1_164F8(void*);
 void* fn_1_2011C(void* alloc, void* obj);
 void fn_1_20180(void* o, s32 v);
 u8 fn_1_20350(void* o);
@@ -266,8 +266,7 @@ extern "C" void fn_1_13A54(void* self) {
     for (i = 0; i < 4; i++) {
         void* v = (char*)self + off + 8;
         fn_1_147A4(v, m);
-        fn_1_147AC(v, &m, 1);
-        fn_1_164F8();
+        fn_1_164F8(fn_1_147AC(v, &m, 1));
         off += 0x3C;
     }
     fn_1_13AD8(self, I(self, 4));

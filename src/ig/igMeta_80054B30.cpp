@@ -7,7 +7,7 @@ extern igU32 lbl_802333A8;
 }
 
 extern "C" igU32 fn_80046988(igS32 size);
-extern "C" igU32 fn_8004679C();
+extern "C" igU32 fn_8004679C(igU32);
 extern "C" char* fn_800468DC(igU32 pool, const char* value, ...);
 extern "C" void fn_80054C0C(void* self);
 extern "C" void fn_80054CEC(void* self, void** value);
@@ -21,7 +21,7 @@ extern "C" void fn_80054B30(void* self, const char* name, igS32 a2, igS32 a3,
         if (lbl_802333A8 == 0) {
             igU32 pool = fn_80046988(0x10);
             if (pool)
-                pool = fn_8004679C();
+                pool = fn_8004679C(pool);
             lbl_802333A8 = pool;
         }
         interned = fn_800468DC(lbl_802333A8, name);
@@ -31,7 +31,7 @@ extern "C" void fn_80054B30(void* self, const char* name, igS32 a2, igS32 a3,
     if (value) {
         igStringHeader* h = (igStringHeader*)(value - 8);
         if (--h->count == 0)
-            fn_8006BD54(h->block);
+            fn_8006BD54(h->block, h);
     }
     *(igS32*)((char*)self + 0x1C) = a2;
     *(igS32*)((char*)self + 8) = a3;

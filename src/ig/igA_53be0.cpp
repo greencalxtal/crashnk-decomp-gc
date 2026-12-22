@@ -14,7 +14,7 @@ void fn_80058A78(void* self, void* name);
 void* fn_80053AB8(void* self, void* a, igS32 b);
 void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, void* pool);
 void __dl__8igObjectFPv(void* self);
-void fn_8006BD54(void* block);
+void fn_8006BD54(void* block, void* chunk);
 }
 
 extern "C" void* fn_80053BE0(void* arg) {
@@ -54,7 +54,7 @@ extern "C" void* fn_80053C98() {
             if (s) {
                 igStringHeader* h = (igStringHeader*)(s - 8);
                 if (--h->count == 0)
-                    fn_8006BD54(h->block);
+                    fn_8006BD54(h->block, h);
             }
         }
         __dl__8igObjectFPv(obj);

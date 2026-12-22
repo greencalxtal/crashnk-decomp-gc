@@ -18,7 +18,7 @@ extern "C" void fn_800564E0(void* self, void* key) {
     if (slot->_p) {
         igStringHeader& header = *(igStringHeader*)(slot->_p - 8);
         if (--header.count == 0)
-            fn_8006BD54(header.block);
+            fn_8006BD54(header.block, &header);
     }
     slot->_p = (char*)value;
 }

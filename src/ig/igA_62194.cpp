@@ -5,7 +5,7 @@
 extern "C" {
 void* fn_800633C4(void* self, igS32 id, const char* name, igU8 create);
 void* fn_8005A8B4(void* self);
-void* fn_8006AF4C();
+void* fn_8006AF4C(void*);
 void fn_8006A5D0(void* handle, const char* name);
 void fn_80062EF4(void* self, igS32 id, const char* name, void* value);
 }
@@ -27,8 +27,7 @@ extern "C" igS32 fn_80062194(void* self, igS32 id, const char* name, igObject** 
             old->release();
         *out = v;
     } else {
-        fn_8005A8B4(self);
-        igObject* e = (igObject*)fn_8006AF4C();
+        igObject* e = (igObject*)fn_8006AF4C(fn_8005A8B4(self));
         fn_8006A5D0(e, srcName);
         if (e)
             e->addRef();

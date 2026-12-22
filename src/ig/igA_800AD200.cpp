@@ -30,7 +30,7 @@ extern char lbl_80207BF0[];
 extern void fn_8003A334();
 extern void fn_800A2AA4(void* a, void* b, s32 c, s32 d, s32 e);
 extern void* fn_80046988(s32 size);
-extern void* fn_8004679C();
+extern void* fn_8004679C(void*);
 extern void* fn_800468DC(void* manager, char* text);
 extern "C" int sprintf(char* buffer, const char* format, ...);
 }
@@ -72,7 +72,7 @@ extern "C" void fn_800AD310(void* out, void* unused, f32* v) {
         if (!lbl_802333A8) {
             void* manager = fn_80046988(0x10);
             if (manager)
-                manager = fn_8004679C();
+                manager = fn_8004679C(manager);
             lbl_802333A8 = manager;
         }
         result = fn_800468DC(lbl_802333A8, buf);

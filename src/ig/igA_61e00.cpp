@@ -7,7 +7,7 @@ extern void* lbl_801E6638[];
 extern void* lbl_801FC674;
 igS32 fn_8006AE68(const char* a, void* b);
 void* fn_8005A8B4(void* self);
-void* fn_8006AF4C();
+void* fn_8006AF4C(void*);
 void fn_8006A5D0(void* handle, const char* name);
 void fn_8005B9F8(void* list, void* value);
 }
@@ -27,8 +27,7 @@ extern "C" igS32 fn_80061E00(void* self, const char* name, igU8 create) {
             return i + 10;
     }
     if (create) {
-        fn_8005A8B4(self);
-        void* e = (void*)fn_8006AF4C();
+        void* e = (void*)fn_8006AF4C(fn_8005A8B4(self));
         igS32 index = count + 10;
         fn_8006A5D0(e, name);
         fn_8005B9F8(*(void**)((char*)self + 0x10), e);
