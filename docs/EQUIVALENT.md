@@ -2814,3 +2814,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_01f9e4.cpp` | `fn_1_1F9E4` | 556 | 76.4 | can a kart be watched from; vector stack copies differ |
 | `auto/tu_01f9e4.cpp` | `fn_1_1FC10` | 228 | 76.4 | nearest watchable kart; retail keeps the list iterator on the stack |
 | `auto/tu_01f9e4.cpp` | `fn_1_1FCF4` | 264 | 85.4 | current target still valid (inlines the list search); list iterator kept in a register |
+| `auto/tu_01db30.cpp` | `fn_1_1DB30` | 1028 | 62.8 | camera activation: same calls, segments, mask and stores; retail keeps many more Vec3 temporaries on the stack and saves f19..f31 |
+| `auto/tu_01e14c.cpp` | `fn_1_1E14C` | 1076 | 68.3 | side camera update with world collision; same logic and calls; retail keeps extra vector copies, register assignment differs |
+| `auto/tu_01e670.cpp` | `fn_1_1E670` | 148 | 75.6 | camera parameter constructor; same stores and constants, address materialization and schedule differ |
+| `auto/tu_01e7b4.cpp` | `fn_1_1E7B4` | 72 | 90.8 | follow camera constructor; same stores; retail has one extra `addi` before the first constant load (audit_equiv flags the resulting `lfs 0x0`; an array declaration did not change the emitted form) |
+| `auto/tu_01e858.cpp` | `fn_1_1E858` | 1500 | 62.3 | smoothed follow camera update with world collision; same logic and calls; retail keeps extra vector copies, register assignment differs |
