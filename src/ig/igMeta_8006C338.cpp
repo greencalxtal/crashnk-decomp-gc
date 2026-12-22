@@ -76,11 +76,11 @@ extern "C" void fn_8006C4C0(void* self, igS32 newCount) {
     igS32 oldCount = *(igS32*)((char*)self + 8);
     if (newCount <= oldCount) {
         for (igS32 i = newCount; i < oldCount; i++) {
+            char** data = *(char***)((char*)self + 0x10);
             ensurePool();
             char* interned = fn_800468DC(lbl_802333A8, 0);
-            char** slot = (char**)(*(char**)((char*)self + 0x10) + i * 4);
-            releaseString(*slot);
-            *slot = interned;
+            releaseString(data[i]);
+            data[i] = interned;
         }
         *(igS32*)((char*)self + 8) = newCount;
     } else {

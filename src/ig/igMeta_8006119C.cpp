@@ -25,8 +25,8 @@ struct ReferenceEntry {
 extern "C" void fn_8006119C(char** out, void*, igS32* id, igS32 count, void* object,
                             const char* name, igS32 len) {
     const char* strings = lbl_801FB428;
+    char nameField[0x100];
     char format[0x20];
-    char nameField[0x20];
     if (name == 0)
         name = strings + 0xF4;
     if (len == -1)
@@ -51,9 +51,9 @@ extern "C" void fn_8006119C(char** out, void*, igS32* id, igS32 count, void* obj
             sprintf(cursor, strings + 0x120);
         }
     }
-    char* interned;
+    igStringRef interned;
     if (buffer == 0) {
-        interned = 0;
+        interned._p = 0;
     } else {
         if (lbl_802333A8 == 0) {
             void* table = fn_80046988(0x10);
@@ -61,15 +61,10 @@ extern "C" void fn_8006119C(char** out, void*, igS32* id, igS32 count, void* obj
                 table = fn_8004679C(table);
             lbl_802333A8 = table;
         }
-        interned = fn_800468DC(lbl_802333A8, buffer);
+        interned._p = fn_800468DC(lbl_802333A8, buffer);
     }
     fn_8004B2E0(buffer);
-    *out = interned;
+    *out = interned._p;
     if (*out)
         *(igS32*)(*out - 4) += 1;
-    if (interned) {
-        igStringHeader* header = (igStringHeader*)(interned - 8);
-        if (--header->count == 0)
-            fn_8006BD54(header->block, header);
-    }
 }

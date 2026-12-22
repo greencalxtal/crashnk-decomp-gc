@@ -25,7 +25,7 @@ public:
         if (_p)
             (*(igS32*)(_p - 4))++;
     }
-    inline ~NameRef() { if (_p) releaseString(_p); }
+    inline ~NameRef() { releaseString(_p); }
     char* _p;
 };
 

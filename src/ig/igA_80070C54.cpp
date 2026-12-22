@@ -32,13 +32,19 @@ extern "C" igS32 fn_80070C54() {
     }
     igS32 value = *(igS32*)((char*)obj + lbl_802329D0->_390);
     if (obj != 0) {
+        // inlined destructor chain: every base level tests `this` again
         obj->vtable = lbl_801FD478;
-        obj->vtable = lbl_801FD5AC;
-        obj->vtable = lbl_801F9E10;
-        if (obj->str0C != 0) {
-            igStringHeader* h = (igStringHeader*)(obj->str0C - 8);
-            if (--h->count == 0)
-                fn_8006BD54(h->block, h);
+        if (obj != 0) {
+            obj->vtable = lbl_801FD5AC;
+            if (obj != 0) {
+                char** str = &obj->str0C;
+                obj->vtable = lbl_801F9E10;
+                if (str != 0 && obj->str0C != 0) {
+                    igStringHeader* h = (igStringHeader*)(obj->str0C - 8);
+                    if (--h->count == 0)
+                        fn_8006BD54(h->block, h);
+                }
+            }
         }
         igObject::operator delete(obj);
     }

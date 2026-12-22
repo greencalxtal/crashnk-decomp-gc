@@ -25,17 +25,21 @@ struct FieldExtra {
     igU8 _26;
 };
 
+static inline igMetaObject* resolveMeta(igMetaObject* meta, void* arg) {
+    if (((MetaExtra*)meta)->_40)
+        return (igMetaObject*)((MetaExtra*)meta)->_40(arg);
+    return meta;
+}
+
 extern "C" igS32 fn_800596C4(igObject* self, igU32* out, void* a5, void* a6,
                              igU8 a7) {
-    igU32* p = out;
-    igS32 n = 0;
     igMetaObject* meta = self->getMeta();
     if (((MetaExtra*)meta)->_19 == 0)
         return 0;
     void* arg = ((igObjectVt0*)self)->v0x034();
-    igMetaObject* base = ((MetaExtra*)meta)->_40
-                             ? (igMetaObject*)((MetaExtra*)meta)->_40(arg)
-                             : meta;
+    igU32* p = out;
+    igS32 n = 0;
+    igMetaObject* base = resolveMeta(meta, arg);
     if (a6)
         n = fn_80056EA0((igObject*)a6, base);
     igS32 end = fn_80056B18(base);

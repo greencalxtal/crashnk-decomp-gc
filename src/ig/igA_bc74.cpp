@@ -72,12 +72,13 @@ extern "C" igObject* fn_8005BF04(igObjectArray* self, void* field, const char* n
     igS32 count = self->_08;
     for (igS32 i = 0; i < count; i++) {
         igObject* elem = self->_data[i];
-        char* p;
-        fn_8004612C(&p, field, elem);
+        char* ref;
+        fn_8004612C(&ref, field, elem);
+        char* p = ref;
         if (p) {
-            igS32* countp = (igS32*)(p - 4);
-            if (--*countp == 0)
-                fn_8006BD54(*(void**)(p - 8), p - 8);
+            igStringHeader* h = (igStringHeader*)(p - 8);
+            if (--h->count == 0)
+                fn_8006BD54(h->block, h);
         }
         if (p && strcmp(p, name) == 0)
             return elem;

@@ -29,13 +29,17 @@ extern "C" void fn_8005B9F8(void* self, igObject* value) {
     fn_80028604(self, value);
 }
 
-extern "C" void fn_8005BA54(void* dst, void* self) {
+static inline void addRefAll(void* self) {
     igS32 count = *(igS32*)((char*)self + 8);
-    void** data = *(void***)((char*)self + 0x10);
+    igObject** data = *(igObject***)((char*)self + 0x10);
     for (igS32 i = 0; i < count; i++) {
-        igObject* object = (igObject*)data[i];
+        igObject* object = data[i];
         if (object)
             object->addRef();
     }
+}
+
+extern "C" void fn_8005BA54(void* dst, void* self) {
+    addRefAll(self);
     fn_8002878C(dst, *(igS32*)((char*)self + 8), *(void***)((char*)self + 0x10));
 }

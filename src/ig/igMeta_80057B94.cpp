@@ -18,8 +18,8 @@ extern "C" void fn_80057B94(void* self, igS32 value) {
             pool = fn_8004679C(pool);
         lbl_802333A8 = pool;
     }
-    char* old = *(char**)((char*)self + 8);
     igU32 interned = fn_800468DC(lbl_802333A8, value);
+    char* old = *(char**)((char*)self + 8);
     if (old) {
         igStringHeader* h = (igStringHeader*)(old - 8);
         if (--h->count == 0)

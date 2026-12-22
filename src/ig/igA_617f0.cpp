@@ -42,63 +42,75 @@ static inline void releaseString(char* s) {
         fn_8006BD54(h->block, h);
 }
 
-extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName) {
-    char* text;
+// Named object looked up through the class (igObject ends at slot 0x4C).
+class IniPath;
+struct IniPathRef {  // owns one reference
+    IniPathRef(IniPath* p) : _p(p) {}
+    inline ~IniPathRef();
+    IniPath* _p;
+};
+
+class IniPath : public igObject {
+public:
+    // returned through a hidden pointer (retail: r3 = result, r4 = this)
+    virtual IniPathRef resolve(const char* text);      // 0x50
+    char* name;                                        // 0x08
+};
+
+IniPathRef::~IniPathRef() { if (_p) _p->release(); }
+
+struct NameRef {  // owns one count of an interned string
+    NameRef(char* p) : _p(p) {}
+    ~NameRef() { releaseString(_p); }
+    char* _p;
+};
+
+static inline igS32 openFile(void* self, const char* name) {
+    return (igS32)(*(igObjectVt2**)((char*)self + 0xC))->v0x058((void*)name, (void*)"r");
+}
+
+static inline igS32 openResolved(void* self, IniPath* path, const char* text) {
+    const IniPathRef& ref = path->resolve(text);
+    const char* name = ref._p->name;
     if (!name)
-        text = 0;
-    else
-        text = intern(name);
-    if (!text || strlen(text) == 0) {
+        name = lbl_801FC674;
+    return openFile(self, name);
+}
+
+extern "C" igS32 fn_800617F0(void* self, const char* name, const char* fieldName) {
+    NameRef text(name ? intern(name) : 0);
+    if (!text._p || strlen(text._p) == 0) {
         char* ini = intern("alchemy.ini");
-        releaseString(text);
-        text = ini;
+        releaseString(text._p);
+        text._p = ini;
     }
-    void* file = *(void**)((char*)self + 0xC);
-    igS32 ok = (igS32)((igObjectVt2*)file)->v0x058(text, (void*)"r");
+    igS32 ok = openFile(self, text._p);
     if (ok == 0) {
         if (!fieldName || strlen(fieldName) == 0)
             fieldName = fn_8001D248(lbl_802329D0);
         if (fieldName && strlen(fieldName) != 0) {
-            void* path1 = fn_8003A77C(fn_8005A8B4(self));
-            char* n1 = intern(fieldName);
-            releaseString(*(char**)((char*)path1 + 8));
-            *(char**)((char*)path1 + 8) = n1;
-            void* ref1 = 0;
-            ((igObjectVt3*)path1)->v0x050(&ref1, path1, text);
-            char* nm1 = *(char**)((char*)ref1 + 8);
-            if (!nm1)
-                nm1 = lbl_801FC674;
-            ok = (igS32)((igObjectVt2*)file)->v0x058(nm1, (void*)"r");
-            if (ref1)
-                ((igObject*)ref1)->release();
-            if (path1)
-                ((igObject*)path1)->release();
+            igRef<IniPath> path;
+            path._p = (IniPath*)fn_8003A77C(fn_8005A8B4(self));
+            IniPath* p = path._p;
+            char* interned = intern(fieldName);
+            releaseString(p->name);
+            p->name = interned;
+            ok = openResolved(self, path._p, text._p);
         }
     }
     if (ok == 0) {
-        void* path2 = fn_8003A77C(fn_8005A8B4(self));
-        char* def = fn_8001D250(lbl_802329D0);
-        char* n2 = intern(def);
-        releaseString(*(char**)((char*)path2 + 8));
-        *(char**)((char*)path2 + 8) = n2;
-        void* ref2 = 0;
-        ((igObjectVt3*)path2)->v0x050(&ref2, path2, text);
-        char* nm2 = *(char**)((char*)ref2 + 8);
-        if (!nm2)
-            nm2 = lbl_801FC674;
-        ok = (igS32)((igObjectVt2*)file)->v0x058(nm2, (void*)"r");
-        if (ref2)
-            ((igObject*)ref2)->release();
-        if (path2)
-            ((igObject*)path2)->release();
+        IniPathRef path((IniPath*)fn_8003A77C(fn_8005A8B4(self)));
+        const char* def = fn_8001D250(lbl_802329D0);
+        IniPath* p = path._p;
+        char* interned = intern(def);
+        releaseString(p->name);
+        p->name = interned;
+        ok = openResolved(self, path._p, text._p);
     }
-    if (ok == 0) {
-        releaseString(text);
+    if (ok == 0)
         return 0;
-    }
     fn_80062F98(self);
     fn_80063050(self, *(void**)((char*)self + 0xC), 1);
-    ((igObjectVt0*)file)->v0x05C();
-    releaseString(text);
+    (*(igObjectVt0**)((char*)self + 0xC))->v0x05C();
     return 1;
 }
