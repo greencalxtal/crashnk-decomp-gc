@@ -7863,7 +7863,7 @@ rel/rel_f8784.cpp:
 	.text       start:0x000F8784 end:0x000F92E0
 	.rodata     start:0x00015BE8 end:0x00015C74
 
-auto/tu_0f92e0.cpp:
+rel/rel_f92e0.cpp:
 	.text       start:0x000F92E0 end:0x000FB1B4
 
 rel/twins/t_0fb1b4.cpp:
