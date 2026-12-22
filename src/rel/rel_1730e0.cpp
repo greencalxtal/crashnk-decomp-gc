@@ -102,10 +102,9 @@ static u32 readBits(Stream* stream, u32 count) {
     if ((inBits & 7) == 0) {
         u32 byte = inBits >> 3;
         remaining = 0;
-        result = stream->buffer[byte];
         inBits = (byte + 1) * 8;
         outBits = 8;
-        out[0] = (u8)result;
+        out[0] = stream->buffer[byte];
     }
     while (remaining != 0) {
         u32 outOff = outBits & 7;
@@ -134,8 +133,7 @@ static u32 readBits(Stream* stream, u32 count) {
         remaining -= n;
     }
     stream->pos += 8;
-    return ((result >> 24) & 0xFF) | ((result >> 8) & 0xFF00) |
-           ((result << 8) & 0xFF0000) | (result << 24);
+    return out[0] | (out[1] << 8) | (out[2] << 16) | ((u32)out[3] << 24);
 }
 
 extern "C" void fn_1_1730E0(Mgr* mgr) {
