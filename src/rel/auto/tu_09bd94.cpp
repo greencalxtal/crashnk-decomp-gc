@@ -10,9 +10,8 @@
 // 14BF0 = 0.5, 14BF8 = 3.0, 14C00 = 1.0f, 14C04 = 0.001f, 14C08 = 2.0f,
 // 14C0C = 0.005f, 14C10 = 0.1f, 14C14 = 3.0f.
 //
-// Retail keeps dead copies of K's vectors in a 16-aligned stack frame and
-// leaves unset float registers around the fn_1_8B78C calls; those are not
-// reproduced.
+// Retail also leaves unset float registers around the fn_1_8B78C calls; those
+// are not reproduced.
 
 #include "fake_tgmath.h"
 
@@ -43,6 +42,18 @@ double fn_80082188(double); // acos wrapper
 // Virtual call helpers: slot offset in the vtable at *self.
 #define VSLOT(self, off) (*(void***)(self))[(off) / 4]
 
+struct Vec4 {
+    f32 x, y, z, w;
+} __attribute__((aligned(16)));
+
+static __inline void scale(Vec4& v, f32 s) {
+    v.x *= s;
+    v.y *= s;
+    v.z *= s;
+}
+
+// Retail calls this out of line from fn_1_9BF4C.
+#pragma dont_inline on
 extern "C" void fn_1_9BD94(void* self) {
     void* st = PTR(self, 0x38);
     if (*(u32*)((u8*)st + 0xB0) == 0) {
@@ -63,6 +74,7 @@ extern "C" void fn_1_9BD94(void* self) {
     v[3] = F32(k, 0x7C);
     fn_1_8B78C(k, v);
 }
+#pragma dont_inline reset
 
 extern "C" void fn_1_9BF4C(void* self) {
     f32 v[4];
@@ -79,11 +91,11 @@ extern "C" void fn_1_9BF4C(void* self) {
 
     // Remove the component of the direction at +0x70 along K's normal (+0x20).
     k = PTR(PTR(self, 0x2C), 0);
-    f32 nx = F32(k, 0x20), ny = F32(k, 0x24), nz = F32(k, 0x28);
-    f32 d = F32(self, 0x70) * nx + F32(self, 0x74) * ny + F32(self, 0x78) * nz;
-    F32(self, 0x70) -= nx * d;
-    F32(self, 0x74) -= ny * d;
-    F32(self, 0x78) -= nz * d;
+    Vec4 n = *(Vec4*)((u8*)k + 0x20);
+    scale(n, F32(self, 0x70) * n.x + F32(self, 0x74) * n.y + F32(self, 0x78) * n.z);
+    F32(self, 0x70) -= n.x;
+    F32(self, 0x74) -= n.y;
+    F32(self, 0x78) -= n.z;
 
     f32 len2 = F32(self, 0x70) * F32(self, 0x70) + F32(self, 0x74) * F32(self, 0x74) +
                F32(self, 0x78) * F32(self, 0x78);
@@ -139,16 +151,16 @@ extern "C" void fn_1_9BF4C(void* self) {
     void* st = PTR(self, 0x38);
     k = PTR(PTR(self, 0x2C), 0);
     t = F32(self, 0x3C);
-    f32 imp = t * (U8(st, 0x44) ? TUNE2(self, 0x8C, 0x2D0) : TUNE2(self, 0x88, 0x2CC));
+    f32 imp = U8(st, 0x44) ? t * TUNE2(self, 0x8C, 0x2D0) : t * TUNE2(self, 0x88, 0x2CC);
     f32 room = F32(self, 0x60) - F32(self, 0x80);
-    if (!(imp < room)) {
-        imp = room;
-    }
+    imp = imp < room ? imp : room;
     if (imp > 0.0f) {
         void* b = PTR(k, 0x94);
         f32 m = (imp / t) * F32(b, 0x1B0);
-        F32(b, 0x80) += F32(k, 0x10) * m;
-        F32(b, 0x84) += F32(k, 0x14) * m;
-        F32(b, 0x88) += F32(k, 0x18) * m;
+        Vec4 dir = *(Vec4*)((u8*)k + 0x10);
+        scale(dir, m);
+        F32(b, 0x80) += dir.x;
+        F32(b, 0x84) += dir.y;
+        F32(b, 0x88) += dir.z;
     }
 }
