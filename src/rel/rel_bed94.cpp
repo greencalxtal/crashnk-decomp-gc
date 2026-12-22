@@ -182,9 +182,16 @@ double sin(double);
 // +0x1C vtable slot of the first constructor argument: allocate the entries.
 typedef void* (*AllocFn)(void*, s32);
 
-static void releaseEntry(Self* self, Entry* entry) {
+#ifdef __MWERKS__
+#pragma always_inline on  // retail expands releaseEntry at all four sites
+#endif
+
+static inline u8 sceneReady(Scene* scene) {
+    return scene->sub && (scene->sub->flags8 & 2);
+}
+
+static inline void releaseEntry(Self* self, Entry* entry) {
     Obj* obj = entry->obj;
-    Scene* scene = lbl_1_bss_43CDC;
     if (entry->flagsC & 1) {
         fn_1_61130(self->kart, entry->h8, 0);
     }
@@ -192,40 +199,45 @@ static void releaseEntry(Self* self, Entry* entry) {
         fn_1_69010(lbl_1_bss_16CB0, entry->h8);
         entry->h8 = 0;
     }
-    if (entry->h1C != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene, entry->h1C);
+    if (entry->h1C != -1 && sceneReady(lbl_1_bss_43CDC)) {
+        fn_1_103308(lbl_1_bss_43CDC, entry->h1C);
         entry->h1C = -1;
     }
-    if (entry->h20 != -1 && scene->sub && (scene->sub->flags8 & 2)) {
-        fn_1_103308(scene, entry->h20);
+    if (entry->h20 != -1 && sceneReady(lbl_1_bss_43CDC)) {
+        fn_1_103308(lbl_1_bss_43CDC, entry->h20);
         entry->h20 = -1;
     }
     if ((obj->flags & 8) && self->kart->f8B0 != -1 && self->b10) {
-        fn_1_104A24(scene);
+        fn_1_104A24(lbl_1_bss_43CDC);
         self->b10 = 0;
     }
     if (obj->f54) {
         obj->f54(self, entry);
     }
     entry->flagsC = 0;
-    entry->x10 = lbl_1_rodata_152F4;
-    entry->y14 = lbl_1_rodata_152F4;
-    entry->z18 = lbl_1_rodata_152F4;
+    f32 zero = lbl_1_rodata_152F4;
+    entry->x10 = zero;
+    entry->y14 = zero;
+    entry->z18 = zero;
     entry->idx24 = 0;
     entry->changed2D = 0;
     entry->active2C = 0;
 }
 
 // Register the named event widget at the kart position.
-static s32 makeEvent(void* name, f32* kartPos, s32 a, s32 b) {
-    return fn_1_1031B8(lbl_1_bss_43CDC, name, kartPos, a, b, lbl_1_rodata_152F4,
-                       lbl_1_rodata_152F0);
+static inline s32 makeEvent(Self* self, void* name, s32 b) {
+    return fn_1_1031B8(lbl_1_bss_43CDC, name, &self->kart->x58, 0, b,
+                       lbl_1_rodata_152F4, lbl_1_rodata_152F0);
 }
 
-static void updateEvent(f32* kartPos, s32 id) {
-    fn_1_1032D0(lbl_1_bss_43CDC, id, kartPos, 0, lbl_1_rodata_152F4,
+static inline void updateEvent(Self* self, s32 id) {
+    fn_1_1032D0(lbl_1_bss_43CDC, id, &self->kart->x58, 0, lbl_1_rodata_152F4,
                 lbl_1_rodata_152F0);
 }
+
+#ifdef __MWERKS__
+#pragma always_inline off
+#endif
 
 extern "C" void* fn_1_BED94(Self* self, void* a, void* b, void* c) {
     self->f0 = a;
@@ -324,16 +336,13 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
         return;
     }
 
-    int raceMode = ((Mode*)lbl_1_bss_28B0)->mode >= 6;
-    int use = 0;
+    u32 earlyMode = 6 > ((Mode*)lbl_1_bss_28B0)->mode;
+    u8 use = 0;
     int idx = 0;
-    f32* kartPos = &self->kart->x58;
 
-    if (raceMode) {
-        // Retail has no NULL check on this kind slot.
-        if (obj->f48(self, entry)) {
-            use = 1;
-        }
+    // Retail has no NULL check on this kind slot.
+    if (!earlyMode && obj->f48(self, entry)) {
+        use = 1;
     }
 
     if (use) {
@@ -348,16 +357,16 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             u8* slot = (u8*)obj + idx * 4;
             entry->owner = self->kart;
             entry->active2C = 1;
-            void* name = *(void**)(slot + 0x30);
-            if (*(s8*)name) {
+            s32 flags = 0;
+            if (*(s8*)*(void**)(slot + 0x30)) {
                 if (!obj->f4C || obj->f4C(self, entry)) {
-                    s32 flags = 0;
                     if (obj->flags & 1) {
                         flags |= 1;
                         entry->flagsC |= 1;
                     }
                     entry->h8 =
-                        (Handle*)fn_1_68E30(lbl_1_bss_16CB0, name, flags, 0);
+                        (Handle*)fn_1_68E30(
+                        lbl_1_bss_16CB0, *(void**)(slot + 0x30), flags, 0);
                     if (obj->flags & 4) {
                         entry->h8->obj->fC8 = self->kart->f8B0;
                     }
@@ -370,23 +379,23 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
                 }
             }
             if (*(s8*)*(void**)((u8*)obj + idx * 4)) {
-                makeEvent(*(void**)((u8*)obj + idx * 4), kartPos, 0, 0);
+                makeEvent(self, *(void**)((u8*)obj + idx * 4), 0);
             }
             u32 bits = self->f8->flags;
-            int create = 1;
+            u8 create = 1;
             if ((bits & 0x80) || (bits & 0x100000)) {
                 create = 0;
             }
             if (create) {
                 if (*(s8*)*(void**)(slot + 0xC)) {
                     if (obj->flags & 0x10) {
-                        entry->h1C = makeEvent(*(void**)(slot + 0xC), kartPos, 0, 1);
+                        entry->h1C = makeEvent(self, *(void**)(slot + 0xC), 1);
                     } else {
-                        entry->h1C = makeEvent(*(void**)(slot + 0xC), kartPos, 0, 0);
+                        entry->h1C = makeEvent(self, *(void**)(slot + 0xC), 0);
                     }
                 }
                 if (*(s8*)*(void**)(slot + 0x18)) {
-                    entry->h20 = makeEvent(*(void**)(slot + 0x18), kartPos, 0, 0);
+                    entry->h20 = makeEvent(self, *(void**)(slot + 0x18), 0);
                 }
                 if ((obj->flags & 8) && self->kart->f8B0 != -1 &&
                     !self->b10) {
@@ -402,13 +411,14 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             obj->f50(self, entry);
         }
     } else if (entry->active2C) {
-        int release = 1;
-        int skip = 0;
-        if (!raceMode || !entry->h8 || obj->f44 == -1) {
+        u8 release = 1;
+        u8 skip = 0;
+        if (earlyMode || !entry->h8 || obj->f44 == -1) {
             skip = 1;
         }
         if (!skip) {
-            if (!(entry->h8->b1E == obj->f44 && entry->h8->b1C != 0)) {
+            u8 playing = entry->h8->b1E == obj->f44 && entry->h8->b1C != 0;
+            if (!playing) {
                 release = 0;
             }
         }
@@ -419,10 +429,7 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             }
             releaseEntry(self, entry);
             if (*(s8*)*(void**)((u8*)obj + idx * 4 + 0x24)) {
-                fn_1_1031B8(lbl_1_bss_43CDC,
-                            *(void**)((u8*)obj + idx * 4 + 0x24),
-                            (f32*)((char*)self->kart + 0x58), 0, 0, lbl_1_rodata_152F4,
-                            lbl_1_rodata_152F0);
+                makeEvent(self, *(void**)((u8*)obj + idx * 4 + 0x24), 0);
             }
         } else {
             fn_1_6C160(entry->h8, obj->f44, 0);
@@ -462,9 +469,12 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
                 entry->owner = self->kart;
             }
             f32 pos[3];
-            pos[0] = self->kart->x58 + entry->x10;
-            pos[1] = self->kart->y5C + entry->y14;
-            pos[2] = self->kart->z60 + entry->z18;
+            pos[0] = self->kart->x58;
+            pos[1] = self->kart->y5C;
+            pos[2] = self->kart->z60;
+            pos[0] += entry->x10;
+            pos[1] += entry->y14;
+            pos[2] += entry->z18;
             fn_1_6C33C(entry->h8, pos);
             fn_1_6C3A8(entry->h8, (char*)self->kart + 0x64);
         }
@@ -483,10 +493,10 @@ extern "C" void fn_1_BF104(Self* self, Entry* entry) {
             fn_1_6C4C0(entry->h8);
         }
         if (entry->h1C != -1) {
-            updateEvent(kartPos, entry->h1C);
+            updateEvent(self, entry->h1C);
         }
         if (entry->h20 != -1) {
-            updateEvent(kartPos, entry->h20);
+            updateEvent(self, entry->h20);
         }
     }
 }
