@@ -1982,11 +1982,11 @@ byte (100%) and are not listed.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `cri/cri_801bce54.cpp` | `fn_801BCE54` | 636 | 9.7 | six-plane copy/add: retail uses `lfd`/`stfd` chunk copies and paired-single saturating adds with `dcbz` cache ops (and tests the sign bit of a left-shifted flags word per plane); plain byte-copy and saturating byte-add loops reproduce the copies/adds without the cache ops |
+| `cri/cri_801bce54.cpp` | `fn_801BCE54` | 636 | 10.4 | six-plane copy/add: retail uses `lfd`/`stfd` chunk copies and paired-single saturating adds with `dcbz` cache ops (and tests the sign bit of a left-shifted flags word per plane); plain byte-copy loops and s16 residual adds clamped to 0..255 reproduce the copies/adds without the cache ops |
 | `cri/cri_801bce54.cpp` | `fn_801BD0D0` | 392 | 28.4 | same init-hook call (+0x290/+0x308), table loads (lbl_8027F920/lbl_8027F940 indexed by the +0x19C count and rectangle low bits), context stores (+0xCC+0x18/0x20/0x24/0x28) and step calls (audit score 2, one aligned `addi`); register allocation and scheduling differ throughout |
 | `cri/cri_801bce54.cpp` | `fn_801BD258` | 216 | 85.4 | two fn_801BD0D0 setups (+0x234/+0x2C0, +0x244/+0x2E4), plane-table fixups from +0x264, fn_801BCA5C tail call; same calls and displacements, aligned `addi` pairing differs (audit 8) |
 | `cri/cri_801bce54.cpp` | `fn_801BD330`, `fn_801BD3E4` | 180, 180 | 89.7 | one fn_801BD0D0 setup, plane fixups, fn_801BCE54 tail call; same calls/displacements, one aligned `addi` pairs differently (audit 2 each) |
-| `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 2.1 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain byte loops copy the same 16-byte rows at the same strides |
+| `cri/cri_801bce54.cpp` | `fn_801BD498` | 380 | 0.0 | six-plane scatter copy: retail uses paired-single loads/stores (two unrolled-by-alignment variants); plain loops store the same 8x8 s16 block per plane, clamped to bytes, at the same strides; scores 0 because retail is all paired-single |
 | `cri/cri_801bce54.cpp` | `fn_801BD614` | 196 | 31.0 | direct init-hook call (+0x290/+0x308, geometry +0x264, caller's r7 forwarded), plane fixups, fn_801BD498 call with the +0x40 word; same calls/displacements (audit 12, aligned-pairing artifacts), register allocation differs (retail keeps self/planes/geometry in r30/r31/r29) |
 ### CRI MPS/GC conversion kernels (2026-12-15, card 36)
 
@@ -2178,7 +2178,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801bb2c0.cpp` | `fn_801BC3C8` | 128 | 60.9 | zeroes self+0x314, replays the hook at self+0x2A8 publishing counters end-limit+1..end-1 in self+0x308, restores self+0x308; same calls and offsets, register allocation differs (audit clean) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BC448` | 1420 | 5.2 | plane copies: group 1 four rows of two 8-byte chunks (stride stepC*16, halves stepC*8 apart, step = halfC/8 signed-div idiom), group 2 sixteen 16-byte rows (stride stepE*8); retail uses lfd/stfd chunks with dcbz on the aligned path, plain byte copies here (audit 4, float load/store displacements only) |
 | `cri/cri_801bb2c0.cpp` | `fn_801BC9D4` | 136 | 0.0 | countdown loop (entry decrement first, so count 1 runs zero passes): hook at self+0x290(counter - self+0x308, stack out, self+0x234, self+0x244, forwarded r7) then fn_801BC448; same calls/displacements, one aligned addi pairing differs (audit 4) |
-| `cri/cri_801bb2c0.cpp` | `fn_801BCA5C` | 1016 | 6.4 | six planes from table+4 {dst,stride}: dst s16[k] = srcA8[k] + srcB8[k] + bias(lbl_801EBC28) (+ srcC16[k] when the per-plane left-shifted flags sign bit is set), s16-saturating, sources advance 8/half-plane (srcC 0x80/plane always); retail's paired-single qr4/qr5 loads, adds and aligned/misaligned unrolled variants vs the byte loops (audit 63) |
+| `cri/cri_801bb2c0.cpp` | `fn_801BCA5C` | 1016 | 7.6 | six planes from table+4 {dst,stride}: dst u8[k] = clamp((srcA8[k] + srcB8[k] + 1 + 2*srcC16[k]) >> 1) (srcC16 only when the per-plane left-shifted flags sign bit is set), sources advance 8/half-plane (srcC 0x80/plane always); retail's paired-single qr4/qr5 loads, adds and aligned/misaligned unrolled variants vs the byte loops (audit 63) |
 
 ### Boot state step fn_1_12A0 (2026-12-15, card 54)
 

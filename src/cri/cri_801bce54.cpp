@@ -33,9 +33,14 @@ static inline unsigned char* bytePtrAt(void* base, int off) {
     return (unsigned char*)base + off;
 }
 
+// The unsigned-byte store of a quantized psq_st.
+static inline unsigned char clampU8(int v) {
+    return (unsigned char)(v < 0 ? 0 : v > 255 ? 255 : v);
+}
+
 // Retail fn_801BCE54: for each of the six planes, either copy the 0x40-byte
 // source chunk to the plane destination (sign bit of `flags` clear) or add
-// the second source chunk-wise with saturation (sign bit set). `flags` is
+// the 0x80-byte s16 residual with saturation (sign bit set). `flags` is
 // shifted left after every plane, so successive sign bits pick the mode.
 // Plane destinations/strides come from table entries starting at table+4:
 // {dst, stride} pairs. Retail uses lfd/stfd for the copy and paired-single
@@ -60,10 +65,9 @@ extern "C" void fn_801BCE54(void* desc, void* table, int flags) {
             for (j = 0; j < 8; j++) {
                 unsigned char* d = dst + j * stride;
                 unsigned char* s1 = src + j * 8;
-                unsigned char* s2 = addSrc + j * 16;
+                short* s2 = (short*)addSrc + j * 8;
                 for (k = 0; k < 8; k++) {
-                    int v = s1[k] + s2[k];
-                    d[k] = (unsigned char)(v > 255 ? 255 : v);
+                    d[k] = clampU8(s1[k] + s2[k]);
                 }
             }
         }
@@ -172,20 +176,20 @@ extern "C" void fn_801BD614(void* self, void* unused1, void* unused2, void* unus
     fn_801BD498(bytePtrAt(self, 0x340), bytePtrAt(self, 0x120), wordAt(self, 0x40));
 }
 
-// Retail fn_801BD498: scatter-copy six 0x40-byte source chunks into the
-// plane destinations from the table at `table`+4 ({dst, stride} pairs),
-// four 16-byte rows per plane. Retail uses paired-single loads/stores.
+// Retail fn_801BD498: store six 8x8 s16 blocks into the plane destinations
+// from the table at `table`+4 ({dst, stride} pairs), clamped to bytes.
+// Retail uses GQR3 paired-single loads (s16) and stores (u8).
 extern "C" void fn_801BD498(void* srcIn, void* table, int unused) {
     (void)unused;
-    unsigned char* src = (unsigned char*)srcIn;
+    short* src = (short*)srcIn;
     int plane;
     for (plane = 0; plane < 6; plane++) {
         unsigned char* dst = *(unsigned char**)((char*)table + 4 + plane * 8);
         int stride = wordAt(table, 4 + plane * 8 + 4);
         int row, k;
-        for (row = 0; row < 4; row++) {
-            for (k = 0; k < 16; k++) {
-                dst[row * stride + k] = src[row * 16 + k];
+        for (row = 0; row < 8; row++) {
+            for (k = 0; k < 8; k++) {
+                dst[row * stride + k] = clampU8(src[row * 8 + k]);
             }
         }
         src += 0x40;
@@ -193,8 +197,8 @@ extern "C" void fn_801BD498(void* srcIn, void* table, int unused) {
 }
 
 // Retail fn_801BD6D8: installs the paired-single quantizers the copy loops
-// above use (GQR4 = U8/U8, GQR3 = U8/S16, GQR5 = S16 with the 0x3F04 scale
-// nibble pair). SPR writes have no C form, hence the asm body.
+// above use (GQR4 = U8/U8, GQR3 = S16 load/U8 store, GQR5 = the same with
+// scale -1: loads double, stores halve). SPR writes have no C form, hence the asm body.
 extern "C" asm void fn_801BD6D8(void) {
     nofralloc
     li r0, 4
