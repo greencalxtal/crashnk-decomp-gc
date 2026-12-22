@@ -2810,3 +2810,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_01d4e8.cpp` | `fn_1_1D4E8` | 116 | 54.9 | orbit camera constructor; same stores and call; retail has a dead `mr r7,r31` and a different schedule |
 | `auto/tu_01d5b8.cpp` | `fn_1_1D5B8` | 1308 | 85.9 | orbit camera update with world collision; same logic, calls and stack layout; register assignment and scheduling differ |
 | `auto/tu_01db30.cpp` | `fn_1_1DB30` | 1028 | 62.8 | camera activation: same calls, segments, mask and stores; retail keeps many more Vec3 temporaries on the stack and saves f19..f31 |
+| `auto/tu_01e14c.cpp` | `fn_1_1E14C` | 1076 | 68.3 | side camera update with world collision; same logic and calls; retail keeps extra vector copies, register assignment differs |
