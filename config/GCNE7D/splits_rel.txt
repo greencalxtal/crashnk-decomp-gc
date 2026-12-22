@@ -2712,13 +2712,13 @@ auto/tu_04fe94.cpp:
 rel/twins/t_051534.cpp:
 	.text       start:0x00051534 end:0x0005153C
 
-auto/tu_05153c.cpp:
+rel/rel_5153c.cpp:
 	.text       start:0x0005153C end:0x00051768
 
 rel/twins/t_051768.cpp:
 	.text       start:0x00051768 end:0x00051770
 
-auto/tu_051770.cpp:
+rel/rel_51770.cpp:
 	.text       start:0x00051770 end:0x0005182C
 
 rel/twins/t_05182c.cpp:
@@ -2734,7 +2734,7 @@ rel/twins/t_051b10.cpp:
 	.ctors      start:0x0000012C end:0x00000130
 	.bss        start:0x00013358 end:0x00013370
 
-auto/tu_051b40.cpp:
+rel/rel_51b40.cpp:
 	.text       start:0x00051B40 end:0x00053088
 
 rel/twins/t_053088.cpp:

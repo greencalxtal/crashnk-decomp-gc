@@ -2809,3 +2809,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_01cfb8.cpp` | `fn_1_1CFB8` | 920 | 86.5 | object-attached camera update; same logic and calls; retail stores a third dead copy of each matrix row, register assignment differs |
 | `auto/tu_01d4e8.cpp` | `fn_1_1D4E8` | 116 | 54.9 | orbit camera constructor; same stores and call; retail has a dead `mr r7,r31` and a different schedule |
 | `auto/tu_01d5b8.cpp` | `fn_1_1D5B8` | 1308 | 85.9 | orbit camera update with world collision; same logic, calls and stack layout; register assignment and scheduling differ |
+| `rel/rel_5153c.cpp` | `fn_1_5153C` | 124 | 96.6 | gauge ratio >= 0.5 test; ours computes the flag in r0 and copies it to r5 |
+| `rel/rel_5153c.cpp` | `fn_1_516B8` | 84 | 97.1 | max(distance - 2.5, 2.0) copied as a word; same instructions, FP registers differ |
+| `rel/rel_5153c.cpp` | `fn_1_5170C` | 76 | 98.4 | 1 - min(1, distance / range) copied as a word; same instructions, FP registers differ |
+| `rel/rel_51b40.cpp` | `fn_1_51B40` | 272 | 54.5 | input state constructor; same stores and calls; retail has a dead `mr r7,r31` and indexes the reset loop with stfsx/stbx |
+| `rel/rel_51b40.cpp` | `fn_1_51D48` | 992 | 95.6 | per-frame input sampling; same logic and calls; retail reloads 0.0/0.5 in the second and third abs test |
+| `rel/rel_51b40.cpp` | `fn_1_521A0` | 3816 | 92.1 | input state bit-stream writer; same instruction count (954); retail reloads the clamp limits in the branches, ours keeps copies in FP registers |
