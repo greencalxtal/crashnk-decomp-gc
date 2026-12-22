@@ -849,13 +849,25 @@ rel/twins/t_0164f8.cpp:
 	.text       start:0x000164F8 end:0x00016504
 
 auto/tu_016504.cpp:
-	.text       start:0x00016504 end:0x00017D24
+	.text       start:0x00016504 end:0x00016FF0
+
+rel/rel_16ff0.cpp:
+	.text       start:0x00016FF0 end:0x000177B8
+
+rel/rel_177b8.cpp:
+	.text       start:0x000177B8 end:0x00017924
+
+rel/rel_17924.cpp:
+	.text       start:0x00017924 end:0x00017D24
 
 rel/rel_17d24.cpp:
 	.text       start:0x00017D24 end:0x00017F40
 
-auto/tu_017f40.cpp:
-	.text       start:0x00017F40 end:0x0001B790
+rel/rel_17f40.cpp:
+	.text       start:0x00017F40 end:0x00018248
+
+auto/tu_018248.cpp:
+	.text       start:0x00018248 end:0x0001B790
 
 rel/equiv_01b790.cpp:
 	.text       start:0x0001B790 end:0x0001B804
