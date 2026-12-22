@@ -7349,13 +7349,16 @@ rel/twins/t_0e3764.cpp:
 rel/twins/t_0e3794.cpp:
 	.text       start:0x000E3794 end:0x000E37F4
 
-auto/tu_0e37f4.cpp:
-	.text       start:0x000E37F4 end:0x000E42A4
+rel/rel_e37f4.cpp:
+	.text       start:0x000E37F4 end:0x000E3838
+
+rel/rel_e3838.cpp:
+	.text       start:0x000E3838 end:0x000E42A4
 
 rel/twins/t_0e42a4.cpp:
 	.text       start:0x000E42A4 end:0x000E4400
 
-auto/tu_0e4400.cpp:
+rel/rel_e4400.cpp:
 	.text       start:0x000E4400 end:0x000E477C
 
 rel/rel_e477c.cpp:
