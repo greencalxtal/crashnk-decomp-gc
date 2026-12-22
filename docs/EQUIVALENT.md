@@ -2882,3 +2882,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_106540.cpp` | `fn_1_106540` | 1284 | 93.8 | sound entry constructor; retail keeps the string-table base and the constant column 7 in saved registers, mwcc rebuilds them (two fewer instructions; `audit_equiv` flags only the `li` order, same argument values) |
 | `rel/rel_106b00.cpp` | `fn_1_106B00` | 364 | 99.6 | play a sound entry; r26/r27 swapped (slot address and source) |
 | `rel/rel_106b00.cpp` | `fn_1_106C6C` | 384 | 87.3 | voice parameter update; same calls and clamp, FPR allocation and branch layout of the clamp differ |
+| `rel/rel_e8d88.cpp` | `fn_1_E8D88` | 1016 | 96.4 | remove HUD entries by name: same calls and control flow; register choice and order of the type global loads |
+| `rel/rel_e9578.cpp` | `fn_1_E9924` | 460 | 95.0 | show a named screen: same calls; register choice and the inlined cast/count block |
+| `rel/rel_e9578.cpp` | `fn_1_E9AF0` | 424 | 95.7 | load a named screen: same calls; register choice in the loop |
+| `rel/rel_e9578.cpp` | `fn_1_E9C98` | 240 | 95.7 | first item of a named screen: same code; register choice |
