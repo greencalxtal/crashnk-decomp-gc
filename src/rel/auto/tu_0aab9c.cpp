@@ -114,7 +114,7 @@ extern float lbl_1_rodata_15004;  // -1.0f
 
 void fn_1_13A2DC(char* buf, int n, const char* fmt, ...);
 void* fn_1_68E30(void* ctx, char* path, int flag);
-void fn_1_69010(void* ctx);
+void fn_1_69010(void* ctx, Handle* handle);
 void fn_1_6C160(Handle* h, int a, int b);
 void fn_1_6C33C(Handle* h, float* v);
 void fn_1_6C3A8(Handle* h, float* v);
@@ -127,7 +127,7 @@ void fn_1_1F9D8(Node** it, void* list);
 Misc78* fn_1_258D0(ClockHolder* c);
 void fn_1_AC02C(void* elem, Handle* h);
 void fn_1_ABAF0(void* elem, int a);
-unsigned char fn_8005A5AC(int v);
+unsigned char fn_8005A5AC(int v, int type);
 void fn_800590E4(Ref* r);
 Ref* fn_80130544(int v);
 void fn_80112E94(int v, Ref* r);
@@ -157,7 +157,7 @@ inline void LoadEntry(Mgr* self, int i) {
     self->entries[i].handle->cur = -1;
     if (self->entries[i].link != -1) {
         int v = fn_1_6C3DC(self->entries[i].handle, 0);
-        if (v != 0 && fn_8005A5AC(lbl_802408D8)) {
+        if (v != 0 && fn_8005A5AC(v, lbl_802408D8)) {
         } else {
             v = 0;
         }
@@ -236,7 +236,7 @@ void fn_1_AAD14(Mgr* self, int idx, int anim, int time, unsigned id) {
                 Entry* e = (Entry*)((char*)self->entries + off);
                 if (e->ref == 0) {
                     int v = fn_1_6C3DC(e->handle, 0);
-                    if (v != 0 && fn_8005A5AC(lbl_802408D8)) {
+                    if (v != 0 && fn_8005A5AC(v, lbl_802408D8)) {
                     } else {
                         v = 0;
                     }
@@ -376,7 +376,7 @@ void fn_1_AB974(Mgr* self) {
     if (self->entries != 0) {
         for (int i = 0; i < self->count; i++) {
             if (self->entries[i].handle != 0) {
-                fn_1_69010(lbl_1_bss_16CB0);
+                fn_1_69010(lbl_1_bss_16CB0, self->entries[i].handle);
                 self->entries[i].handle = 0;
             }
             if (self->entries[i].arr != 0) {
