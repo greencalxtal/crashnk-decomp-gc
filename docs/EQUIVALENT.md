@@ -2780,3 +2780,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4130.cpp` | `fn_1_1F444C` | 272 | 90.4 | particle spawn; same logic; register and vtable load scheduling differ |
 | `rel/rel_1f4130.cpp` | `fn_1_1F455C` | 716 | 39.7 | particle polynomial rebase by clock; same arithmetic; retail spills temporaries to the stack and uses f30/f31, order differs |
 | `rel/rel_1f4130.cpp` | `fn_1_1F4828` | 412 | 94.3 | pool tick (hot); same logic; register assignment differs |
+| `auto/tu_01cdbc.cpp` | `fn_1_1CDBC` | 80 | 80.5 | camera parameter constructor (base vtable, derived vtable, reset); retail has a dead `mr r7,r31` and schedules both vtable loads first |
+| `auto/tu_01cfb8.cpp` | `fn_1_1CFB8` | 920 | 86.5 | object-attached camera update; same logic and calls; retail stores a third dead copy of each matrix row, register assignment differs |
+| `auto/tu_01d4e8.cpp` | `fn_1_1D4E8` | 116 | 54.9 | orbit camera constructor; same stores and call; retail has a dead `mr r7,r31` and a different schedule |
+| `auto/tu_01d5b8.cpp` | `fn_1_1D5B8` | 1308 | 85.9 | orbit camera update with world collision; same logic, calls and stack layout; register assignment and scheduling differ |
