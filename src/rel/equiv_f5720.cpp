@@ -144,8 +144,16 @@ extern "C" void fn_1_F5720(void* self, void** arg1, void* arg2) {
 }
 
 // 0xF5AE4: constructor of the HUD map widget.
-extern "C" void fn_1_F5AE4(u8* self, void* mgr) {
-    void* obj;
+// first word is data, the vtable pointer sits at +4
+struct SceneObj {
+    u32 unk0;
+    virtual void v8();
+    virtual void vC(void* a, void* b);
+    virtual void v10(void* mgr);
+};
+
+extern "C" void* fn_1_F5AE4(u8* self, void* mgr) {
+    void* scene;
     fn_1_EFBC4(self, mgr);
     PTR(self, 4) = lbl_1_data_14798;
     S32(self, 0x5C) = 0;
@@ -165,13 +173,13 @@ extern "C" void fn_1_F5AE4(u8* self, void* mgr) {
     FL(self, 0x98) = lbl_1_rodata_15B3C;
     FL(self, 0x9C) = lbl_1_rodata_15B3C;
     U8(self, 0xB0) = 1;
-    obj = fn_1_E56D0(lbl_1_bss_3AEC0, lbl_1_data_145A8 + 0x10C);
-    PTR(self, 0xA0) = obj;
-    ((void (*)(void*, void*))VFN(PTR(obj, 4), 0x10))(obj, lbl_1_bss_3AEC0);
-    ((void (*)(void*, void*, void*))VFN(PTR(obj, 4), 0xC))(
-        obj, lbl_1_data_145A8 + 0x114, lbl_1_data_145A8 + 0x11C);
-    fn_1_EDD8C(obj, fn_1_9F9C(lbl_1_data_145A8 + 0x124, lbl_1_data_145A8 + 0x130));
+    scene = lbl_1_bss_3AEC0;
+    PTR(self, 0xA0) = fn_1_E56D0(scene, lbl_1_data_145A8 + 0x10C);
+    ((SceneObj*)PTR(self, 0xA0))->v10(scene);
+    ((SceneObj*)PTR(self, 0xA0))->vC(lbl_1_data_145A8 + 0x114, lbl_1_data_145A8 + 0x11C);
+    fn_1_EDD8C(PTR(self, 0xA0), fn_1_9F9C(lbl_1_data_145A8 + 0x124, lbl_1_data_145A8 + 0x130));
     FL(self, 0xA4) = lbl_1_rodata_15B3C;
     FL(self, 0xA8) = lbl_1_rodata_15B3C;
     FL(self, 0xAC) = lbl_1_rodata_15B3C;
+    return self;
 }

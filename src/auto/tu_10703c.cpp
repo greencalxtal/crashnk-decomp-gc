@@ -355,16 +355,14 @@ extern "C" Trigger* fn_1_107B98(Trigger* t, short del) {
     return t;
 }
 
-static inline float clamp01(float v) {
-    float m = (v < 1.0f) ? v : 1.0f;
-    return (m > 0.0f) ? m : 0.0f;
-}
+// macro on purpose: retail evaluates the clamp again for every component
+#define MIN1(v) ((v) < 1.0f ? (v) : 1.0f)
+#define CLAMP01(v) (MIN1(v) > 0.0f ? MIN1(v) : 0.0f)
 
 extern "C" void fn_1_107C44(Trigger* t, const float* p, unsigned int tick) {
     float s = t->segInv * (t->segD[2] * p[2] + (t->segD[0] * p[0] + t->segD[1] * p[1])) + t->segK;
-    float c = clamp01(s);
-    t->pos[0] = c * t->segD[0] + t->segA[0];
-    t->pos[1] = c * t->segD[1] + t->segA[1];
-    t->pos[2] = c * t->segD[2] + t->segA[2];
+    t->pos[0] = CLAMP01(s) * t->segD[0] + t->segA[0];
+    t->pos[1] = CLAMP01(s) * t->segD[1] + t->segA[1];
+    t->pos[2] = CLAMP01(s) * t->segD[2] + t->segA[2];
     fn_1_1075A4(t, p, tick);
 }

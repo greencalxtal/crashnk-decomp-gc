@@ -79,8 +79,7 @@ struct TrkA : Obj { // track of a group (self->p10)
 };
 
 struct TrkB : Obj { // key of a sequence (Seq->items10)
-    u32 keyHi08; // 0x08
-    u32 keyLo0C; // 0x0C
+    s64 key08; // 0x08
     Eval* eval10; // 0x10
 };
 
@@ -159,6 +158,7 @@ void* fn_800F4BC0(void* pool);
 void fn_800590E4(void* object);
 
 void fn_800F41E8(void* entry, u64 now);
+u32 fn_80130E4C(s64 num, s64 den, s64* rem); // 64-bit divide with remainder
 void fn_800EE938(Self* self);
 void fn_800EF240(Self* self, E2* entry);
 
@@ -183,8 +183,9 @@ static inline void releaseObj(void* p) {
         fn_800590E4(o);
 }
 
-static inline u64 makeKey(u32 hi, u32 lo) {
-    return ((u64)hi << 32) | lo;
+// Scaled time as a 64-bit fixed-point value (18 fraction bits).
+static inline u64 scaleTicks(u32 t, f32 scale) {
+    return (u64)((f32)t * scale) << 18;
 }
 
 // The two singleton handles created once and released at shutdown. The
@@ -282,7 +283,7 @@ extern "C" void fn_800ED0F4(Self* self, E2* entry) {
 
 // Advance every playback entry by one update step.
 // now is the current 64-bit fixed-point time (18 fraction bits).
-extern "C" s32 fn_800ED200(Self* self, u64 now) {
+extern "C" s32 fn_800ED200(Self* self, s64 now) {
     List* list = self->p18;
     s32 count = list->count;
     if (count == 0)
@@ -310,7 +311,7 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
                 e->state14 = 0;
         } else if (e->flag1C != 0) {
             if (e->start48 != 0) {
-                u64 delta = (u64)((f64)t * e->scale38);
+                u64 delta = scaleTicks(t, e->scale38);
                 e->dur40 = e->len60 - delta;
                 fn_800F41E8(e, now);
                 e->start48 = now;
@@ -336,13 +337,14 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
                     e->range54 = lbl_801E79C4;
                     s64 d = (s64)e->info08->dur30;
                     e->v58 = (u64)(d / 3);
-                    u64 delta = (u64)((f64)t * e->scale38);
+                    u64 delta = scaleTicks(t, e->scale38);
                     e->dur40 = 0 - delta;
                     fn_800F41E8(e, now);
                     e->start48 = now;
                     e->state14 = 0;
                     if (st == 2)
                         e->state14 = 0;
+                    continue;
                 } else {
                     seq->refCount++;
                     releaseObj(e->seq18);
@@ -355,26 +357,33 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
                         // duration, and the remainder picks the interval
                         // in the key list.
                         Info* info = e->info08;
-                        u64 diff = seq->time28 - info->a20;
-                        u64 dur = info->dur30;
-                        u64 q = diff / dur;
-                        u64 rem = diff % dur;
+                        s64 dur = info->dur30;
+                        s64 rem;
+                        u32 whole = fn_80130E4C(
+                            seq->time28 - info->a20 - info->b28, dur, &rem);
+                        rem += info->b28;
                         TrkB* best = (TrkB*)owner->items10[0];
-                        u64 bestKey = makeKey(best->keyHi08, best->keyLo0C);
+                        s64 bestKey = best->key08;
+                        s64 bestDiff = bestKey - rem;
                         s32 n = owner->count08;
+                        // Nearest key at or after the remainder; without
+                        // one, the first key of the next round.
                         for (s32 k = 1; k < n; k++) {
                             TrkB* cand = (TrkB*)owner->items10[k];
-                            u64 ck = makeKey(cand->keyHi08, cand->keyLo0C);
-                            if (bestKey <= rem) {
+                            s64 ck = cand->key08;
+                            s64 diff = ck - rem;
+                            if (diff >= 0 && diff < bestDiff) {
+                                bestDiff = diff;
                                 best = cand;
+                            } else if (ck < bestKey) {
                                 bestKey = ck;
-                            } else {
-                                break;
+                                best = cand;
                             }
                         }
-                        if (bestKey < rem)
+                        u64 q = whole;
+                        if (bestDiff < 0)
                             q++;
-                        e->t30 = info->a20 + bestKey + dur * q;
+                        e->t30 = e->info08->a20 + (best->key08 + dur * q);
                         Eval* ev = best->eval10;
                         e->len60 = ev->v18;
                         e->blend50 = ev->f08;
@@ -386,7 +395,7 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
                         e->blend50 = ev->f08;
                         e->range54 = ev->f0C - ev->f08;
                         e->v58 = ev->v10;
-                        u64 delta = (u64)((f64)t * e->scale38);
+                        u64 delta = scaleTicks(t, e->scale38);
                         e->dur40 = e->len60 - delta;
                         fn_800F41E8(e, now);
                         e->start48 = now;
@@ -398,8 +407,8 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
             }
 
             if (e->state14 == 2) {
-                if (e->t30 == e->seq18->time28) {
-                    u64 delta = (u64)((f64)t * e->scale38);
+                if ((s64)e->seq18->time28 >= (s64)e->t30) {
+                    u64 delta = scaleTicks(t, e->scale38);
                     e->dur40 = e->len60 - delta;
                     fn_800F41E8(e, now);
                     e->start48 = now;
@@ -417,12 +426,12 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
                 f32 value = ratio * e->range54 + e->blend50;
                 if (sub == 2) {
                     value = lbl_801E79C4 - value;
-                    if (value == lbl_801E79C0) {
+                    if (value <= lbl_801E79C0) {
                         e->state14 = 3;
                         releaseObj(e->seq18);
                         e->seq18 = 0;
                     }
-                } else if (value == lbl_801E79C4) {
+                } else if (value >= lbl_801E79C4) {
                     switch (sub) {
                     case 0:
                         e->flag0C = 0;
@@ -461,23 +470,23 @@ extern "C" s32 fn_800ED200(Self* self, u64 now) {
     }
 
     // Advance the clocks.
-    for (s32 i = 0; i < count; i++) {
+    for (s32 i = 0; i < list->count; i++) {
         E2* e = (E2*)list->items[i];
         if (e->state14 == 3) {
             fn_800EF240(self, e);
         } else if (e->flag7C != 0) {
             f32 acc = (f32)(s64)e->a90;
             f32 rate = (f32)(s64)e->info08->dur30 / acc;
-            u64 delta = (u64)((f64)t * e->scale38);
+            u64 delta = scaleTicks(t, e->scale38);
             e->dur40 += delta;
-            e->dur40 -= (u64)((f64)t * rate);
+            e->dur40 -= scaleTicks(t, rate);
             e->scale38 = rate;
         } else if (e->parent78 != 0) {
             f32 acc = (f32)(s64)e->parent78->a90;
             f32 rate = (f32)(s64)e->info08->dur30 / acc;
-            u64 delta = (u64)((f64)t * e->scale38);
+            u64 delta = scaleTicks(t, e->scale38);
             e->dur40 += delta;
-            e->dur40 -= (u64)((f64)t * rate);
+            e->dur40 -= scaleTicks(t, rate);
             e->scale38 = rate;
         }
     }
