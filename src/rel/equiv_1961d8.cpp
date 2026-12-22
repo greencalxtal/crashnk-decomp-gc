@@ -56,7 +56,7 @@ extern "C" void* fn_1_1961D8() {
             Eq1961D8Ref* r = (Eq1961D8Ref*)o->f14;
             u32 n = r->refs - 1;
             r->refs = n;
-            if ((n & 0x1FF) == 0) {
+            if ((n & 0x7FFFFF) == 0) {
                 fn_800590E4(r);
             }
         }

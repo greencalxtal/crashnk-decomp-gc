@@ -63,6 +63,7 @@ WEIGHTS = {
     "li_diff": 3,
     "addi_diff": 2,
     "cmp_diff": 2,
+    "mask_diff": 2,
     "const_arg_diff": 4,
     "call_missing": 4,
     "call_extra": 2,
@@ -104,6 +105,12 @@ def base_mnemonic(mnem):
     return mnem.rstrip(".").rstrip("+")
 
 
+def align_mnemonic(mnem):
+    """clrlwi/clrrwi are rlwinm aliases: a wrong mask can change the alias."""
+    mnem = base_mnemonic(mnem)
+    return "rlwinm" if mnem in ("clrlwi", "clrrwi") else mnem
+
+
 class Insn:
     __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff", "vslot")
 
@@ -124,7 +131,7 @@ class Insn:
             # memory accesses align on their displacement: an unrolled run is
             # left over instead of pairing with the loop's single load.
             return f"{mnem}:{int(m[1], 0):#x}"
-        return mnem
+        return align_mnemonic(mnem)
 
     def __repr__(self):
         return f"{self.mnem} {self.ops}"
@@ -355,6 +362,28 @@ def immediate(ops):
     return None
 
 
+def tested_bits(ins):
+    """Source bits that a rlwinm./clrlwi./clrrwi. tests, else None.
+
+    `rlwinm. r0, r3, 31, 31, 31` and `rlwinm. r0, r3, 0, 30, 30` agree. The
+    forms without the dot reorder too freely (byte swaps, field packing) to
+    pair, so they are not compared."""
+    mnem = base_mnemonic(ins.mnem)
+    if not ins.mnem.endswith(".") or align_mnemonic(mnem) != "rlwinm":
+        return None
+    nums = [int(t, 0) for t in ins.ops.split(",")[2:]]
+    if mnem == "clrlwi":
+        sh, mb, me = 0, nums[0], 31
+    elif mnem == "clrrwi":
+        sh, mb, me = 0, 0, 31 - nums[0]
+    else:
+        sh, mb, me = nums
+    bits = 0
+    for i in range((me - mb) % 32 + 1):
+        bits |= 1 << (31 - (mb + i + sh) % 32)
+    return bits
+
+
 def align(a, b):
     ta = [i.token for i in a]
     tb = [i.token for i in b]
@@ -410,9 +439,9 @@ def align_with_leftovers(a, b):
     for la, lb in blocks:
         by_mnem_a, by_mnem_b = {}, {}
         for ins in la:
-            by_mnem_a.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+            by_mnem_a.setdefault(align_mnemonic(ins.mnem), []).append(ins)
         for ins in lb:
-            by_mnem_b.setdefault(base_mnemonic(ins.mnem), []).append(ins)
+            by_mnem_b.setdefault(align_mnemonic(ins.mnem), []).append(ins)
         for mnem, xs in by_mnem_a.items():
             pairs += list(zip(xs, by_mnem_b.get(mnem, [])))
     return pairs
@@ -801,6 +830,10 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
             ri, mi = immediate(r.ops), immediate(m.ops)
             if ri is not None and mi is not None and ri != mi:
                 add("cmp_diff", f"aligned {r.mnem}: retail {ri:#x}, ours {mi:#x}")
+        elif mnem == "rlwinm" or mnem.startswith("clr"):
+            ri, mi = tested_bits(r), tested_bits(m)
+            if ri is not None and mi is not None and ri != mi:
+                add("mask_diff", f"aligned {r.mnem}: retail tests {ri:#x}, ours {mi:#x}")
 
     details.sort(key=lambda d: -d[0])
     return score, details

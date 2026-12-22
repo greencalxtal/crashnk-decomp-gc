@@ -34,7 +34,7 @@ extern "C" void fn_1_2142D0(void* self) {
         Ref* r = *(Ref**)(p + 0x18);
         if (r != 0) {
             r->count = r->count - 1;
-            if ((r->count & ~0x1FF) == 0) {
+            if ((r->count & 0x7FFFFF) == 0) {
                 fn_800590E4(r);
             }
         }
@@ -52,7 +52,7 @@ extern "C" void fn_1_2142D0(void* self) {
         Ref* r = *(Ref**)(p + 0x14);
         if (r != 0) {
             r->count = r->count - 1;
-            if ((r->count & ~0x1FF) == 0) {
+            if ((r->count & 0x7FFFFF) == 0) {
                 fn_800590E4(r);
             }
         }
@@ -83,7 +83,7 @@ extern "C" void fn_1_2142D0(void* self) {
             Ref* r = *(Ref**)(p + 0x14);
             if (r != 0) {
                 r->count = r->count - 1;
-                if ((r->count & ~0x1FF) == 0) {
+                if ((r->count & 0x7FFFFF) == 0) {
                     fn_800590E4(r);
                 }
             }

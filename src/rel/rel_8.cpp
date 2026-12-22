@@ -169,7 +169,7 @@ void fn_1_208() {
         u32* ref = (u32*)((u8*)obj + 4);
         u32 n = *ref - 1;
         *ref = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             fn_800590E4(obj);
         }
     }

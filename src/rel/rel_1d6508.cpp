@@ -65,7 +65,7 @@ struct Node {
 static inline void release(Ref* r) {
     if (r != 0) {
         r->count--;
-        if ((r->count & 0x1FF) == 0) {
+        if ((r->count & 0x7FFFFF) == 0) {
             fn_800590E4();
         }
     }

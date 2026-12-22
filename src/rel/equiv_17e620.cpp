@@ -50,7 +50,7 @@ static void eq17e620_release(void* p) {
         Eq17E620Ref* r = (Eq17E620Ref*)p;
         u32 n = r->refs - 1;
         r->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             fn_800590E4(r);
         }
     }

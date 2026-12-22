@@ -53,7 +53,7 @@ static void eq18d6bc_b_register(void* owner, Eq18D6BCbObj* o, char* name, u32 mo
         ${s11}(owner, o);
         u32 n = o->refs - 1;
         o->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             ${s12}(o);
         }
     }

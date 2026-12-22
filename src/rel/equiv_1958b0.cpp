@@ -56,7 +56,7 @@ static void eq193830_register(void* owner, Eq193830Obj* o, char* name, u32 mode)
         fn_8005B9F8(owner, o);
         u32 n = o->refs - 1;
         o->refs = n;
-        if ((n & 0x1FF) == 0) {
+        if ((n & 0x7FFFFF) == 0) {
             fn_800590E4(o);
         }
     }
