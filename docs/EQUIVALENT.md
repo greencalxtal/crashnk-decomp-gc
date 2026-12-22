@@ -2826,6 +2826,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_1d9718.cpp` | `fn_1_1D9824` | 1644 | 96.7 | scene attach: node count, last indices of the two meta types and the five refcounted lists rebuilt from the pool; same calls, stores and refcount protocol; retail keeps the state address and the list copy in two more saved registers and leaves the list pointer uninitialised when the second argument is set (always set here). The audit note about gaps at 0x670..0x6A0 is the nested `slots[]` array |
 | `rel/rel_e3838.cpp` | `fn_1_E3838` | 2668 | 86.4 | HUD scene-object setup: same calls, offsets, virtual slots and refcount protocol; differs in how often the type-test address is rematerialised and in register use. Audit leftover: one `li` and one refcount mask test pair up with neighbouring instructions (alignment noise) |
 | `rel/rel_e4400.cpp` | `fn_1_E4400` | 892 | 92.6 | HUD scene-object release: same calls, offsets and stores; register allocation and scheduling differ |
+| `rel/rel_ff378.cpp` | `fn_1_FF378` | 456 | 99.7 | same instructions and relocations; the unit links a weak `HudModelRef` destructor retail does not have, so it cannot be Matching |
+| `rel/rel_ff6f8.cpp` | `fn_1_FF6F8` | 160 | 92.7 | ctor of the flying-fruit element: same release/create/stores; retail takes the .rodata float through lis/addi and saves one more register |
+| `rel/rel_ff6f8.cpp` | `fn_1_FF798` | 456 | 95.6 | same calls and stores; the string base is re-materialised per use instead of kept in a saved register |
+| `rel/rel_ff6f8.cpp` | `fn_1_FFA0C` | 260 | 96.8 | same compare chain and parsers; string base address folding and register use differ |
+| `rel/rel_ff6f8.cpp` | `fn_1_FFB10` | 240 | 98.3 | same calls, float copies and vec2 compare; string base address folding differs |
+| `rel/rel_ff6f8.cpp` | `fn_1_FFCCC` | 1392 | 86.9 | same state machine, calls and arithmetic; retail addresses the element through extra base pointers. The u32 conversion double comes from the unit's own .rodata |
 | `rel/rel_5153c.cpp` | `fn_1_5153C` | 124 | 96.6 | gauge ratio >= 0.5 test; ours computes the flag in r0 and copies it to r5 |
 | `rel/rel_5153c.cpp` | `fn_1_516B8` | 84 | 97.1 | max(distance - 2.5, 2.0) copied as a word; same instructions, FP registers differ |
 | `rel/rel_5153c.cpp` | `fn_1_5170C` | 76 | 98.4 | 1 - min(1, distance / range) copied as a word; same instructions, FP registers differ |
