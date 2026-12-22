@@ -2490,13 +2490,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_1073c.cpp` | `fn_1_10BB0` | 24 | 0.0 | returns lbl_1_bss_58FB8 + (i<<6) + 0x124 (audit clean) |
 | `rel/rel_1073c.cpp` | `fn_1_10BC8` | 644 | 0.0 | track igb load: igb path lookup, swaps the first matching list item for a fresh node sharing its +0x14 sub-object, then allocates the +8 box and registers it (audit clean) |
 | `rel/rel_1073c.cpp` | `fn_1_10E4C` | 756 | 0.0 | scene render-state init: six state objects through vtable slots 0x74/0x78/0x80 and fn_8005B9F8, then fn_80112E94 and ordered releases (audit clean) |
-| `auto/tu_10d5b0.cpp` | `fn_1_10D5B0` | 1196 | 48.7 | HUD pop-up constructor: same calls, vtable slots and refcount handling; retail keeps the six engine handles as stack Ref slots, here volatile locals approximate that (larger code) |
-| `auto/tu_10d5b0.cpp` | `fn_1_10DA5C` | 416 | 56.7 | destructor: same member releases and vtable restores; retail inlines Ref dtors with an address-of-member non-null test that C folds away |
-| `auto/tu_10d5b0.cpp` | `fn_1_10DC18` | 624 | 90.1 | event handler for size/player: same switch remap and vector stores; scheduling differs |
-| `auto/tu_10d5b0.cpp` | `fn_1_10DE88` | 976 | 70.0 | state selector (hot): same condition chain and table row lookup; branch layout and register allocation differ |
-| `auto/tu_10d5b0.cpp` | `fn_1_10E258` | 80 | 95.0 | vec4 setter; same stores and conditional fn_1_EC9BC call |
-| `auto/tu_10d5b0.cpp` | `fn_1_10E2A8` | 680 | 83.9 | six-state timer (hot): same fallthrough state chain, vtable +0x2C/+0x28 calls; float compare scheduling differs |
-| `auto/tu_10d5b0.cpp` | `fn_1_10E550` | 136 | 84.1 | state start: same stores and vtable +0x28 call; scheduling differs |
+| `auto/tu_10d5b0.cpp` | `fn_1_10D5B0` | 1196 | 75.1 | HUD pop-up constructor: same calls, vtable slots and refcount handling; retail keeps the six engine handles as stack Ref slots, here volatile locals approximate that (larger code) |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DA5C` | 416 | 82.6 | destructor: same member releases and vtable restores; retail inlines Ref dtors with an address-of-member non-null test that C folds away |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DC18` | 624 | 87.8 | event handler for size/player: same switch remap and vector stores; scheduling differs |
+| `auto/tu_10d5b0.cpp` | `fn_1_10DE88` | 976 | 93.5 | state selector (hot): same condition chain and table row lookup; branch layout and register allocation differ |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E258` | 80 | 89.1 | vec4 setter; same stores and conditional fn_1_EC9BC call |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E2A8` | 680 | 71.1 | six-state timer (hot): same fallthrough state chain, vtable +0x2C/+0x28 calls; float compare scheduling differs |
+| `auto/tu_10d5b0.cpp` | `fn_1_10E550` | 136 | 77.0 | state start: same stores and vtable +0x28 call; scheduling differs |
 | `rel/equiv_9f92c.cpp` | `fn_1_9F92C` | 460 | 51.4 | same loads, field offsets, float tests and min/max clamp of obj+0x40; retail keeps a dead 0x30-byte frame (stack copies of the position vector and two 1.0f slots, never read), which forces mwcc's dynamic-alignment prologue, and fuses the dot product differently; the copies are not reproduced |
 | `rel/equiv_9f92c.cpp` | `fn_1_9FAF8` | 400 | 89.3 | same fn_1_197F88/fn_1_1978E4 calls, fn_1_80334 best-lap call and offsets; the 0.8 * self+0x2C threshold is computed once and the compare/branch shape differs |
 | `rel/equiv_9f92c.cpp` | `fn_1_9FC88` | 328 | 95.4 | same two-phase exchange sort (+0x18 ascending, then rank pass over +0x15/+0x14/+0x38); the first copy loop folds the offset into `lwz 8(rN)` where retail uses `addi`+`lwzx`, and the i/rank registers are swapped |
@@ -2565,15 +2565,15 @@ near zero even for identical instruction sequences.
 | `ig/igA_800F4FD4.cpp` | `fn_800F5094` | 352 | 94.3 | owner tear-down: prologue and loops 2-4 (fn_80128EF8, fn_80136080, fn_800FD9FC) match; loop 1 (fn_800FD8AC over the _18 keys and _1C values, null key replaced by lbl_801FC674) differs only in register assignment (retail: _18 array in r4, _1C in r3, value in r5) |
 | `ig/igA_800F4FD4.cpp` | `fn_800F51F4` | 480 | 93.7 | temporary 0x20-byte instance build and teardown: same allocation, igObject constructor, lbl_802329D0->_390 read, member release order and fn_8006BD54 string release; differs in the string-release register (retail loads obj->_08 into r3 and emits an addic. r0,r31,8 member-address check) |
 | `rel/rel_21d30.cpp` | `fn_1_21D30` | 44 | 99.1 | constructor of a derived class with an inlined base: base vtable, byte flag at +4, derived vtable over it, zero at +0x28; same instructions and store order, MWCC uses r5 for the first lis/addi address temporary where retail uses r6 (audit clean) |
-| `auto/tu_10703c.cpp` | `fn_1_10703C` | 656 | 90 | same config reads, calls and stores; retail keeps a running index in a register, ours uses constant offsets |
-| `auto/tu_10703c.cpp` | `fn_1_1075A4` | 1084 | 97 | same switch/fade/start logic; scheduling differs |
-| `auto/tu_10703c.cpp` | `fn_1_1072CC` | 200 | 98 | same RNG vcall and kind switch; register allocation differs |
-| `auto/tu_10703c.cpp` | `fn_1_107394` | 152 | 97 | same strtok loop; scheduling differs |
-| `auto/tu_10703c.cpp` | `fn_1_10742C` | 220 | 97 | same init and calls; scheduling differs |
-| `auto/tu_10703c.cpp` | `fn_1_107508` | 156 | 95 | same dtor chain; retail null-checks repeatedly |
-| `auto/tu_10703c.cpp` | `fn_1_1079E0` | 440 | 97 | same init and segment math; scheduling differs |
-| `auto/tu_10703c.cpp` | `fn_1_107B98` | 172 | 95 | same dtor chain; retail null-checks repeatedly |
-| `auto/tu_10703c.cpp` | `fn_1_107C44` | 292 | 85 | same clamp-to-segment math; retail inlines the clamp three times; tick arg is an uninitialised r5 read (we pass 0) |
+| `auto/tu_10703c.cpp` | `fn_1_10703C` | 656 | 77.0 | same config reads, calls and stores; retail keeps a running index in a register, ours uses constant offsets |
+| `auto/tu_10703c.cpp` | `fn_1_1075A4` | 1084 | 94.8 | same switch/fade/start logic; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_1072CC` | 200 | 99.8 | same RNG vcall and kind switch; register allocation differs |
+| `auto/tu_10703c.cpp` | `fn_1_107394` | 152 | 77.1 | same strtok loop; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_10742C` | 220 | 86.7 | same init and calls; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_107508` | 156 | 84.4 | same dtor chain; retail null-checks repeatedly |
+| `auto/tu_10703c.cpp` | `fn_1_1079E0` | 440 | 92.1 | same init and segment math; scheduling differs |
+| `auto/tu_10703c.cpp` | `fn_1_107B98` | 172 | 74.2 | same dtor chain; retail null-checks repeatedly |
+| `auto/tu_10703c.cpp` | `fn_1_107C44` | 292 | 51.9 | same clamp-to-segment math; retail inlines the clamp three times; tick arg is an uninitialised r5 read (we pass 0) |
 | `auto/tu_024170.cpp` | `fn_1_24170` | 180 | 45.6 | static initializer of lbl_1_bss_76C0: three float limits, the 4-element array built by fn_80007024 with fn_1_23C08/fn_1_23C28 (size 0x20), fn_1_24224 registered with __register_global_object (object 0), two words copied in lbl_1_data_3170; the extra sixth argument (r8 = high half of the object) and f1/f2 (max, epsilon) are passed as retail sets them, but GC/2.7 keeps neither the object nor the data base in r31/r30 across the call and rebuilds the argument with addis/clrrwi, so the schedule and frame differ |
 | `rel/equiv_9ea8.cpp` | `fn_1_9EA8` | 152 | 73.1 | TU static initializer (.ctors word 0xC): three float limits from __float_epsilon/__float_max/__float_min into lbl_1_bss_2720+0x94..0x9C and the 0x4C object at +0xA4 (3, 2, 9, 10s, 1, -1, zeros); the .ctors word names this unit's sinit, which calls fn_1_9EA8 through a file-scope constructor; mwcc folds the base offset and orders the li/lfs differently from retail (audit: li order only) |
 | `rel/equiv_9f40.cpp` | `fn_1_A094` | 128 | 99.7 | release: vtable +0x2C call on the object at +0xC, clear +0xC, fn_1_8E10; retail loads the vtable into r12 directly, ours through r5 (same instructions, register choice only) |

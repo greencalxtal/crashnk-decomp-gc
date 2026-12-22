@@ -57,7 +57,7 @@ extern "C" f32 lbl_1_rodata_15F74;
 extern "C" f32 lbl_1_rodata_15F78;
 
 extern "C" void fn_1_EC7E0(void*);
-extern "C" void fn_1_ECF48(void*);
+extern "C" void fn_1_ECF48(void*, void*, void*);
 extern "C" void fn_1_EC9BC(void*);
 extern "C" void fn_1_ED0E8(void*, void*);
 extern "C" void fn_1_EA394(void*, void*);
@@ -65,7 +65,7 @@ extern "C" void fn_1_EA4AC(void*, void*);
 extern "C" void* fn_1_4ED10(void*, void*);
 extern "C" void* fn_1_4EDC8(void*, void*);
 extern "C" u8 fn_1_6127C(void*);
-extern "C" void fn_800590E4(void);
+extern "C" void fn_800590E4(void*);
 extern "C" u8 fn_8005A5AC(void*, u32);
 extern "C" void fn_8005B9F8(void*, void*);
 extern "C" void* fn_80089144(void*);
@@ -92,7 +92,7 @@ static inline void ref_release(void* o) {
     if (o != 0) {
         S32(o, 4) = S32(o, 4) - 1;
         if ((U32(o, 4) & 0x7FFFFF) == 0) {
-            fn_800590E4();
+            fn_800590E4(o);
         }
     }
 }
@@ -203,7 +203,7 @@ extern "C" void fn_1_10DBFC(void) {
 }
 
 extern "C" void fn_1_10DC18(void* self, void* name, void* args) {
-    fn_1_ECF48(self);
+    fn_1_ECF48(self, name, args);
     if (fn_8003D81C(name, lbl_1_data_16500) == 0) {
         f32 sp[4];
         fn_1_EA4AC(args, sp);

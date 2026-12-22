@@ -93,7 +93,7 @@ void fn_1_213D40(Ref* r, const float* p);
 void fn_1_213D6C(Ref* r, float v);
 void fn_1_213D84(Ref* r, float v);
 void fn_1_214A54(Ref* r, float v);
-void fn_800590E4(void);
+void fn_800590E4(void*);
 void fn_80006E00(void* p);
 char* fn_8007C768(char* s, const char* delim);  // strtok
 int strcmp(const char*, const char*);
@@ -205,7 +205,7 @@ extern "C" Trigger* fn_1_107508(Trigger* t, short del) {
         if (r != 0) {
             r->refs = r->refs - 1;
             if ((r->refs & 0x7FFFFF) == 0) {
-                fn_800590E4();
+                fn_800590E4(r);
             }
         }
         if (del > 0) {
@@ -345,7 +345,7 @@ extern "C" Trigger* fn_1_107B98(Trigger* t, short del) {
         if (r != 0) {
             r->refs = r->refs - 1;
             if ((r->refs & 0x7FFFFF) == 0) {
-                fn_800590E4();
+                fn_800590E4(r);
             }
         }
         if (del > 0) {
