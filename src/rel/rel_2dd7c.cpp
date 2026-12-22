@@ -132,7 +132,7 @@ extern "C" void* lbl_1_bss_23338;
 extern "C" void* lbl_1_bss_27C0;
 extern "C" void* lbl_1_bss_3ECE4;
 extern "C" float lbl_1_bss_9680;
-extern "C" u8 lbl_1_bss_9684;
+extern "C" signed char lbl_1_bss_9684;
 
 extern "C" void fn_1_9F0C0(void*);
 extern "C" void fn_1_75A58(void*);
@@ -308,12 +308,12 @@ extern "C" void fn_1_2DF48(void* self) {
                     float dist;
                     u8 pushB;
                     u8 pushA;
-                    void* physB = AT(void*, *AT(void**, objB, 0x2C), 0x94);
-                    void* physA = AT(void*, *AT(void**, objA, 0x2C), 0x94);
+                    void* physB;
+                    void* physA;
 
                     if (AT(u32, lbl_1_bss_27C0, 0x60) != 0 &&
-                        AT(u32, AT(void*, objB, 0x38), 0xDC) ==
-                            AT(u32, AT(void*, objA, 0x38), 0xDC)) {
+                        AT(s32, AT(void*, objB, 0x38), 0xDC) ==
+                            AT(s32, AT(void*, objA, 0x38), 0xDC)) {
                         shared = 1;
                     }
                     if (!shared && AT(void*, AT(void*, objB, 0x38), 0x158) !=
@@ -321,6 +321,8 @@ extern "C" void fn_1_2DF48(void* self) {
                         sameTeam = 0;
                     }
 
+                    physB = AT(void*, *AT(void**, objB, 0x2C), 0x94);
+                    physA = AT(void*, *AT(void**, objA, 0x2C), 0x94);
                     posB = AT(Vec4, physB, 0x30);
                     posA = AT(Vec4, physA, 0x30);
                     dir.x = posB.x - posA.x;
