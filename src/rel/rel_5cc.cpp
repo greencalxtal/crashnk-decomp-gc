@@ -14,7 +14,7 @@ extern char lbl_1_data_BB0[];
 extern char lbl_1_data_BE0[];
 extern char lbl_1_data_C10[];
 void* fn_1_14496C(void);
-void fn_1_FE58(char*, int);
+void fn_1_FE58(void*, int);
 void fn_1_432C(void*);
 void fn_1_138BA0(void*, int);
 void fn_1_138AF0(void*, int);
@@ -29,25 +29,45 @@ extern "C" void fn_1_5CC(char* self) {
     *(int*)(self + 8) = 0;
 }
 
+// first word is data, the vtable pointer sits at +4
+struct NetIface {
+    int unk0;
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14(const char* path, const char* title);
+};
+struct VObj {
+    virtual void v8();
+    virtual void vC();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C(void* p);
+};
+
 extern "C" char* fn_1_5E8(char* self, short mode) {
     if (self != 0) {
-        if (*(int*)(self + 0xA64) == 3) {
-            char* iface = *(char**)fn_1_14496C();
-            (*(void (**)(char*, const char*, const char*))(*(char**)iface + 0x14))(
-                iface, "cdrom0:\\NETGUI\\NTGUIDVD.ELF;1", "Frontend NetConfig");
+        switch (*(int*)(self + 0xA64)) {
+        case 3:
+            ((NetIface*)fn_1_14496C())->v14(
+                "cdrom0:\\NETGUI\\NTGUIDVD.ELF;1", "Frontend NetConfig");
         }
-        char* iface = *(char**)fn_1_14496C();
-        (*(void (**)(char*))(*(char**)iface + 8))(iface);
+        ((NetIface*)fn_1_14496C())->v8();
         if (lbl_1_bss_4604 != 0) {
-            char* obj = *(char**)lbl_1_bss_4604;
-            fn_1_FE58(obj, -1);
-            (*(void (**)(char*, void*))(*(char**)obj + 0x2C))(obj, lbl_1_bss_4604);
+            VObj* obj = *(VObj**)lbl_1_bss_4604;
+            fn_1_FE58(lbl_1_bss_4604, -1);
+            obj->v2C(lbl_1_bss_4604);
             lbl_1_bss_4604 = 0;
         }
         fn_1_432C(self);
         if (lbl_1_bss_48BC0 != 0) {
-            char* obj = *(char**)lbl_1_bss_48BC0;
-            (*(void (**)(char*))(*(char**)obj + 0x2C))(obj);
+            VObj* obj = *(VObj**)lbl_1_bss_48BC0;
+            obj->v2C(lbl_1_bss_48BC0);
             lbl_1_bss_48BC0 = 0;
         }
         if (self + 0x98 != 0) {

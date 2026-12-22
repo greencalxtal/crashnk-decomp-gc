@@ -57,14 +57,15 @@ void fn_1_CF9D4(void* self, u32 a);
 void fn_1_DD23C(ObjDD* self) {
     if (self != 0) {
         self->f4 = lbl_1_data_123C0;
-        if (self->f24 != -1) {
+        s32 id = self->f24;
+        if (id != -1) {
             void* obj = lbl_1_bss_43CDC->f294;
             u32 flag = 0;
             if (obj != 0 && (*(u32*)((u8*)obj + 8) & 2) != 0) {
                 flag = 1;
             }
             if ((u8)flag != 0) {
-                fn_1_103308(lbl_1_bss_43CDC, self->f24);
+                fn_1_103308(lbl_1_bss_43CDC, id);
                 self->f24 = -1;
             }
         }

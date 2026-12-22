@@ -27,30 +27,34 @@ struct Eq23ACB0Out {
 };
 
 extern "C" {
-extern Eq23ACB0Node* fn_1_296CB0(Eq23ACB0Map* map, Eq23ACB0Node* parent, int left, int right, u32* key);
+extern Eq23ACB0Node* fn_1_296CB0(Eq23ACB0Map* map, Eq23ACB0Node* parent, bool left, bool leftmost, u32* key);
 extern u8 lbl_1_data_36D58;
 extern u8 lbl_1_data_36D59;
 }
 
 extern "C" void fn_1_2969F0(Eq23ACB0Out* out, Eq23ACB0Map* map, u32* key) {
+    bool left = true;
+    bool leftmost = true;
     Eq23ACB0Node* n = map->root;
-    Eq23ACB0Node* parent = 0;
-    Eq23ACB0Node* last = (Eq23ACB0Node*)((char*)map + 4);
-    u32 k = *key;
+    Eq23ACB0Node* last = (Eq23ACB0Node*)&map->root;
+    Eq23ACB0Node* below = 0;
     while (n != 0) {
         last = n;
-        if (k < n->key) {
+        if (*key < n->key) {
             n = n->left;
+            left = true;
         } else {
-            parent = n;
+            below = n;
             n = n->right;
+            left = false;
+            leftmost = false;
         }
     }
-    if (parent == 0 || parent->key < k) {
-        out->node = fn_1_296CB0(map, last, 0, 0, key);
+    if (below == 0 || below->key < *key) {
+        out->node = fn_1_296CB0(map, last, left, leftmost, key);
         out->flag = lbl_1_data_36D58;
     } else {
-        out->node = parent;
+        out->node = below;
         out->flag = lbl_1_data_36D59;
     }
 }

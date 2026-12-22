@@ -132,14 +132,15 @@ void fn_1_B8FB8(Weapon* self) {
 void fn_1_B91FC(Weapon* self) {
     if (self != 0) {
         self->unk4 = lbl_1_data_11100;
-        if (self->unk44 != -1) {
+        s32 id = self->unk44;
+        if (id != -1) {
             u8 flag = 0;
             void* entry = lbl_1_bss_43CDC->unk294;
             if (entry != 0 && (((Sub2*)entry)->unk8 & 2)) {
                 flag = 1;
             }
             if (flag) {
-                fn_1_103308(lbl_1_bss_43CDC, self->unk44);
+                fn_1_103308(lbl_1_bss_43CDC, id);
             }
         }
         fn_1_69010(lbl_1_bss_16CB0, self->unk3C);
