@@ -3372,3 +3372,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_200494.cpp` | `fn_1_200494` | 216 | 94.1 | field setup calls in retail order; register allocation differs |
 | `rel/rel_20058c.cpp` | `fn_1_20058C` | 460 | 62.5 | same create, probe and teardown shape as fn_1_20008C; teardown block-header load codegen differs (115 retail vs 90 ours insns) |
 | `rel/rel_200780.cpp` | `vvFireSFX2_getMetaObject` | 348 | 97.7 | register allocation of the guard and reference copy differs; same fn_80057240 arguments and order |
+| `rel/rel_200930.cpp` | `fn_1_200930` | 444 | 97.1 | field setup calls, float constants and flags in retail order; register allocation differs |
