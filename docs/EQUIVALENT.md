@@ -3460,3 +3460,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_290890.cpp` | `fn_1_290890` | 216 | 43.6 | retail copies the 12-word result inline; mwcc emits a different sequence (35 vs 54 instr) |
 | `rel/rel_290968.cpp` | `fn_1_290968` | 112 | 96.8 | same dataflow and instruction count, but mwcc assigns different FPRs (register swaps only) |
 | `rel/rel_290a30.cpp` | `fn_1_290A30` | 272 | 62.4 | element loop and the fn_1_2913B0 / fn_1_29117C pair in retail order; paired-single register saves and FPR assignment differ (74 vs 68 instr) |
+| `rel/rel_188c60.cpp` | `fn_1_188C60` | 904 | 76.7 | same calls, arguments and tags in the same order; the compiler keeps the list in another register and omits the always-true addic. non-null test of each name pointer |
+| `rel/rel_189d7c.cpp` | `fn_1_189D7C` | 1328 | 77.7 | same six entries (getters, name offsets, tags 0 4 8 0x14 0x20 0x2C) and the same order; register allocation and the removed always-true name pointer tests differ |
+| `rel/rel_1895f0.cpp` | `fn_1_1895F0` | 204 | 76.7 | same calls, arguments and stores (flag at +0x34, cache at +0x38, field values 0x3B8 0x3EC 0x3F8 0x404) in another order of independent stores; register allocation differs |
+| `rel/rel_189250.cpp` | `fn_1_189250` | 276 | 79.6 | same calls, arguments and stores; the table search is a plain for loop with the same result (index or -1); the compiler loop shape and register use differ |
