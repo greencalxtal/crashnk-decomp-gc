@@ -25,6 +25,21 @@ def main():
     assert a.arg_constants(seq(("lis", "r3,0x8001"), ("bl", "f")), 1)[0] != 0x80000000
     print("audit_equiv constant self-check: ok")
     struct_self_check()
+    split_addi_self_check()
+
+
+def split_addi_self_check():
+    # ours `addi r4,r3,sym@l; addi r4,r4,k` is retail's `addi r4,r31,k`
+    def diffs(k):
+        retail = seq(("addi", "r4,r31,176"), ("bl", "f"))
+        ours = seq(("addi", "r4,r3,0"), ("addi", "r4,r4,%d" % k), ("bl", "f"))
+        ours[0].relocs.append(("ADDR16_LO", "lbl"))
+        _, details = a.audit_function("fn", retail, ours)
+        return [msg for _, msg in details if msg.startswith("aligned addi")]
+
+    assert diffs(176) == [], diffs(176)
+    assert diffs(188) == ["aligned addi: retail 0xb0, ours 0xbc"], diffs(188)
+    print("audit_equiv split addi self-check: ok")
 
 
 def struct_self_check():
