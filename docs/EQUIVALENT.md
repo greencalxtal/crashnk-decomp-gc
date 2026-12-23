@@ -3538,3 +3538,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
 | `sdk/sdk_801780bc.cpp` | `AXAcquireVoice` | 372 | 71.4 | loop and free-list tail update compile to different register allocation and block order than retail (stealing loop and slot update); logic verified against asm, behaviour equal |
+| `rel/rel_182f04.cpp` | `fn_1_182F04` | 876 | 55.3 | mwcc lays out the slot-claim branches and the bit-set helper differently; register use differs across the release sequence (55 %) |
+| `rel/rel_182f04.cpp` | `fn_1_183270` | 448 | 83.6 | three class-gated loops reload their list bases differently; register swaps in the calls (84 %) |
+| `rel/rel_182f04.cpp` | `fn_1_183430` | 312 | 80.3 | vtable call and out-ref copy scheduled differently; register swaps (80 %) |
+| `rel/rel_18356c.cpp` | `fn_1_18356C` | 592 | 72.6 | detach and list-removal loops written with helpers; mwcc orders the vtable loads and bit clears differently (73 %) |
+| `rel/rel_18356c.cpp` | `fn_1_1837BC` | 652 | 69.6 | class-probe and owner branches laid out differently; the 64-bit scale is a helper; register swaps (70 %) |
+| `rel/rel_18356c.cpp` | `fn_1_183A48` | 644 | 70.7 | loop keeps an index instead of retail byte offset and count, so one addi differs; retail r6 (clobbered by fn_1_18419C) is passed as 0; register swaps (71 %) |
