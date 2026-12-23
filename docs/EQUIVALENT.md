@@ -3859,3 +3859,18 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eecb8.cpp` | `fn_1_1EEFF4` | 104 | 88.1 | register allocation differs, same calls |
 | `rel/rel_1ef064.cpp` | `fn_1_1EF064` | 428 | 67.4 | branch layout and register allocation differ, same calls and vtable slots |
 | `rel/rel_1ef064.cpp` | `fn_1_1EF210` | 416 | 58.8 | register allocation differs, same calls and result test |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E7E4` | 76 | 99.5 | vtable pointer kept in r5 not r12 (register allocation) |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E830` | 304 | 70.3 | six slot calls scheduled with a different li/register order |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E960` | 300 | 82.6 | list release loop and register allocation differ |
+| `ig/ig_8014e7e4.cpp` | `fn_8014EA8C` | 260 | 81.6 | flag stores and call setup scheduled differently |
+| `ig/ig_8014ebe0.cpp` | `fn_8014EBE0` | 324 | 84.0 | probe vtable stores and destruction chain are scheduled differently |
+| `ig/ig_8014eecc.cpp` | `fn_8014EECC` | 244 | 87.0 | meta and field pointer register allocation differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014EFD0` | 268 | 35.8 | search and append loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F0DC` | 216 | 65.9 | search loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F1B4` | 136 | 99.7 | loop register use differs around the slot 0x54 call |
+| `ig/ig_8014efd0.cpp` | `fn_8014F23C` | 112 | 89.1 | loop register use differs |
+| `ig/ig_8014f2bc.cpp` | `fn_8014F2BC` | 188 | 85.1 | probe stores scheduled differently |
+| `ig/ig_8014f510.cpp` | `fn_8014F510` | 204 | 76.7 | meta pointer register allocation differs |
+| `ig/ig_8014f510.cpp` | `fn_8014F5DC` | 244 | 79.8 | probe vtable stores scheduled differently |
+| `ig/ig_8014f8e8.cpp` | `fn_8014F8E8` | 396 | 76.7 | float register use for the six vec builds differs |
+| `ig/ig_8014fa74.cpp` | `fn_8014FA74` | 228 | 88.8 | flag and vec setup scheduled differently |
