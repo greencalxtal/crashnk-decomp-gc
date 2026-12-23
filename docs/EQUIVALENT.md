@@ -3832,3 +3832,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014ffb0.cpp` | `fn_8014FFB0` | 184 | 94.0 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
 | `ig/ig_8014ffb0.cpp` | `fn_80150068` | 148 | 91.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
 | `ig/ig_8014ffb0.cpp` | `fn_801500FC` | 56 | 41.8 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_801502dc.cpp` | `fn_801502DC` | 192 | 77.4 | same calls, vtable stores and release order; register and stack-slot allocation differ |
