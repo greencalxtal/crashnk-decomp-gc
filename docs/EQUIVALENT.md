@@ -2855,3 +2855,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_17176C` | 252 | 40.7 | same minimum squared distance over list; code generation differs |
 | `rel/rel_171094.cpp` | `fn_1_1719B0` | 640 | 60.3 | same clock-sync handling; shared copy loop instead of inlined read (audit stb/li notes are stack buffer and counters) |
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
+| `rel/rel_225fcc.cpp` | `fn_1_225FCC` | 176 | 72.6 | vtable calls via function pointers load through another register; register allocation |
+| `rel/rel_225fcc.cpp` | `fn_1_22607C` | 280 | 80.2 | stack-held references and register allocation differ; retail unreachable release tail not reproduced |
+| `rel/rel_2262a8.cpp` | `fn_1_226360` | 544 | 59.9 | vertex format bitfield stores folded to one constant; stack-held geometry reference; register allocation |
+| `rel/rel_2262a8.cpp` | `fn_1_226580` | 148 | 76.6 | item reference kept in a register instead of the stack |
+| `rel/rel_226634.cpp` | `fn_1_226634` | 1568 | 82.6 | float register allocation and scheduling; stack slots of the attribute pointers |
+| `rel/rel_226c58.cpp` | `fn_1_X00226C8C` | 480 | 74.4 | references held on the stack in retail; register allocation |
