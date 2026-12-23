@@ -3291,3 +3291,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
+| `rel/rel_2b620c.cpp` | `fn_1_2B623C` | 784 | 59.2 | retail sort is unrolled into three partition levels with inline compares; written once as the same Hoare partition (same pivot, scan order, swap and recursion on the left part) |
+| `rel/rel_2b620c.cpp` | `fn_1_2B6564` | 36 | 86.7 | 16-byte copy; mwcc emits the words in another order |
+| `rel/rel_2b620c.cpp` | `fn_1_2B6588` | 552 | 22.9 | same arithmetic and index selection; the compiler schedules the three axis lengths and weight math in another order |
