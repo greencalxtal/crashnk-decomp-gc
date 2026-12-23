@@ -2857,3 +2857,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
 | `rel/rel_221cb0.cpp` | `fn_1_221CB0` | 544 | 95.9 | register choice: zero kept in a saved register, meta pointer loaded without the address add |
 | `rel/rel_2222d0.cpp` | `fn_1_2222D0` | 372 | 96.2 | register choice and load order in the list search and meta pointer load |
+| `rel/rel_2228ac.cpp` | `fn_1_2228AC` | 380 | 98.6 | meta pointer loaded without the separate address add |
