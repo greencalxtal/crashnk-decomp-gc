@@ -5311,3 +5311,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.4 | same bounds check, helper calls and vtable slot 0x60 as retail; register allocation differs |
 | `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
 | `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
+| `auto/tu_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 71.8 | same calls, argument values, vtable slots and refcount updates; register allocation and frame layout differ (about 48 percent of instructions align exactly) |
