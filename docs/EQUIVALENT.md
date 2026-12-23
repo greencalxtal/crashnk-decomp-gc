@@ -3046,3 +3046,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
 | `rel/rel_21cc24.cpp` | `fn_1_21CC24` | 804 | 96.8 | scheduling of constant stores and the meta pointer load differs |
 | `rel/rel_21c4e4.cpp` | `fn_1_21C4E4` | 268 | 92.2 | scheduling of constant stores and the meta pointer load differs |
+| `rel/rel_21bb64.cpp` | `fn_1_21BB64` | 608 | 99.4 | float register allocation in the vector add; own sqrtf constant pool |
