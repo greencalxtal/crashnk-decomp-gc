@@ -3243,3 +3243,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_1764a8.cpp` | `fn_1_1764A8` | 360 | 65.5 | RNG seed table fill and refcount release are the same calls and arithmetic; retail schedules the loop with a different register layout and its dead branch after the early b is not reproduced |
+| `rel/rel_17669c.cpp` | `fn_1_17669C` | 200 | 91.1 | slot release through the heap vtable; retail register colouring differs |
+| `rel/rel_17669c.cpp` | `fn_1_176764` | 504 | 83.0 | bit-sized block setup; the two releases are inlined in retail and call fn_1_17669C here, register colouring differs |
