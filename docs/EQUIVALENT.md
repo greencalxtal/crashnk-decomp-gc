@@ -3159,3 +3159,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 98.1 | register allocation and instruction order in the list push |
 | `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 51.2 | byte writer written as one loop; retail inlines a generic bit copy with a byte-aligned fast path |
 | `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 31.0 | same byte writer inlined four times; retail keeps the generic bit copy, ours constant-folds it |
+| `rel/rel_1755c8.cpp` | `fn_1_1755C8` | 276 | 99.9 | same instructions, iterator stack slots differ |
+| `rel/rel_1755c8.cpp` | `fn_1_1756DC` | 1440 | 92.4 | same calls and bit writes; inlined bit writer register allocation and scheduling differ |
+| `rel/rel_1755c8.cpp` | `fn_1_175C7C` | 1132 | 96.7 | register allocation in inlined bit writer; audit li 8/0 flag is a scheduling-order pairing artifact (both values present in retail and ours) |
+| `rel/rel_1755c8.cpp` | `fn_1_1760E8` | 428 | 99.9 | same instructions, iterator stack slots differ |
+| `rel/rel_1755c8.cpp` | `fn_1_176308` | 368 | 99.1 | same instructions, register allocation and stack slots differ |
