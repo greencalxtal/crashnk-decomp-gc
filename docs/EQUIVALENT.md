@@ -5312,3 +5312,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
 | `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
 | `auto/tu_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 71.8 | same calls, argument values, vtable slots and refcount updates; register allocation and frame layout differ (about 48 percent of instructions align exactly) |
+| `ig/ig_80040e64.cpp` | `fn_80040E64` | 280 | 80.1 | stream open via fn_8003F3B0 with the failure-release path; retail also calls fn_800590E4 on the failure branch, ours does not |
+| `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
+| `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
+| `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild; equivalent control flow, retail uses different release placement and register layout (audit: aligned call fn_800590E4 vs fn_80027B7C) |
+| `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 60.6 | path fetch via vtable slot 0xCC and separator cut; retail also reads obj+0xB4 before the store |
