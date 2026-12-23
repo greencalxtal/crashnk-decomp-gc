@@ -2451,7 +2451,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_a99c.cpp` | `fn_1_AA38` | 876 | 99 | sign-magnitude bit writer (magnitude bits with byte-aligned fast path, then sign bit); one instruction fewer and the byte RMW address is formed differently; behaviour identical |
 | `rel/rel_a99c.cpp` | `fn_1_ADA4` | 4724 | 95 | serializer of the 0x48-byte settings record into a bit stream (15 inlined bit-writers then fn_1_80D60(i) 6-bit entries); ours 1204 insns vs retail 1231, byte RMW address formed differently; behaviour identical |
 | `rel/rel_e7ea4.cpp` | `fn_1_E7EA4` | 796 | 85.5 | HUD slot table rebuild: clears kind ids, walks the slot list through fn_1_E340/fn_1_1F9D8, fills slot/id/value arrays, min/max, per-kind pick (audit clean); register allocation and loop shapes differ |
-| `rel/rel_e7ea4.cpp` | `fn_1_E81D0` | 104 | 72.3 | row/column lookup in the 3-word table at +0x3A0; same branches, retail folds the row offset into one lwz displacement (audit clean) |
+| `rel/rel_e7ea4.cpp` | `fn_1_E81D0` | 104 | 72.3 | row/column lookup in the 3-word table at +0x3A4; same branches, retail folds the row offset into one lwz displacement (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E82DC` | 472 | 99.5 | colour table init (36 stores to lbl_1_bss_3AEC8) and index switch; rodata float constants come from another unit (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E84B4` | 400 | 67.3 | world-to-screen projection with two fn_800AD8E4 calls and |x|,|y|>=1 reject; int-to-float conversion sequences differ (audit clean) |
 | `rel/rel_e7ea4.cpp` | `fn_1_E8644` | 484 | 79.5 | HUD widget toggle: three name+id child lookups inlined, vtable+0x2C call and fn_1_10F990; string table lbl_1_data_127D0 offsets 0xBB4/0xBC0/0x244 (audit clean) |

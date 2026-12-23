@@ -3,7 +3,7 @@
 // Object layout used here (offsets verified from
 // build/GCNE7D/main_rel/asm/auto/tu_0e7ea4.s):
 //   0x014[n]  child entries (name string at +8, id at +0x1C), count at 0x334
-//   0x33C[]   int table, 0x3A0.. rows of 3 words (stride 0xC)
+//   0x33C[]   int table, 0x3A4.. rows of 3 words (stride 0xC)
 //   0x4A4     slot count (<= 8)
 //   0x4A8[8]  per-kind id (-1 = free)     0x4C8[8] per-kind slot
 //   0x4E8[8]  per-slot value              0x508[8] per-slot pointer
@@ -86,9 +86,9 @@ struct Hud {
     NamedEntry* child[200];   // 0x014
     s32 childCount;           // 0x334
     u8 pad338[4];
-    s32 tbl33c[25];           // 0x33C
-    s32 rows[20][3];          // 0x3A0
-    u8 pad490[0x14];
+    s32 tbl33c[26];           // 0x33C
+    s32 rows[20][3];          // 0x3A4
+    u8 pad494[0x10];
     s32 slotCount;            // 0x4A4
     s32 kindId[8];            // 0x4A8
     Slot* kindSlot[8];        // 0x4C8
@@ -200,10 +200,10 @@ extern "C" u32 fn_1_E81D0(Hud* h, s32 kind, u8 alt, s32 idx) {
     s32 r = kind - 1;
     if (r < 0) return 0;
     if (r >= 20) return 0;
-    if (kind == 8) return (&h->rows[0][0])[r * 3 + idx];
-    u32 v = h->rows[r][1];
+    if (kind == 8) return (&h->rows[0][0])[r * 3 + idx - 1];  // idx is 1-based
+    u32 v = h->rows[r][0];
     if (alt != 0) {
-        u32 w = h->rows[r][2];
+        u32 w = h->rows[r][1];
         if (w != 0) return w;
     }
     return v;
