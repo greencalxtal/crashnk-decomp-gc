@@ -27,6 +27,8 @@ struct SceneField {
     u8 f34;
     u8 pad35[3];
     u32 f38;
+    u8 pad3C[4];
+    u32 f40;
 };
 
 static inline u32 sceneTexType(u32* cache) {
@@ -39,7 +41,13 @@ struct Pool58968 {
     u8 pad0[0x505];
     u8 flag;    // 0x505
     s8 guard;   // 0x506
-    u8 pad507[0x5C0 - 0x507];
+    u8 pad507[0x560 - 0x507];
+    u32 splitInfo;    // 0x560 (retail lbl_1_bss_58EC8)
+    u8 pad564[0x57C - 0x564];
+    u32 splitRenderer;    // 0x57C (retail lbl_1_bss_58EE4)
+    u8 pad580[0x5B4 - 0x580];
+    u32 sceneInfoManager;    // 0x5B4 (retail lbl_1_bss_58F1C)
+    u8 pad5B8[0x5C0 - 0x5B8];
     u32 sceneInfo;    // 0x5C0 (retail lbl_1_bss_58F28)
     u8 pad5C4[0x5CC - 0x5C4];
     u32 renderer;     // 0x5CC (retail lbl_1_bss_58F34)
