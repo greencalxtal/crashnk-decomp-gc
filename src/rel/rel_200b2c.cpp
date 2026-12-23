@@ -7,6 +7,14 @@
 extern "C" {
 void fn_8011CE18(void* self, igU8 flag);
 ExpList* fn_1_1FFDEC(void* pool);
+// The 0.0f is shared with fn_1_20105C, so the floats stay in the auto rodata
+// unit; only the int conversion constant (0x175C0) belongs to this one.
+extern const float lbl_1_rodata_175A8;    // 0.05f
+extern const float lbl_1_rodata_175AC;    // 0.35f
+extern const float lbl_1_rodata_175B0;    // 2147483648.0f
+extern const float lbl_1_rodata_175B4;    // 0.5f
+extern const float lbl_1_rodata_175B8;    // 1.5f
+extern const float lbl_1_rodata_175BC;    // 0.0f
 
 void fn_1_200B2C(ExpGroup* self, igU8 flag) {
     fn_8011CE18(self, flag);
@@ -25,7 +33,7 @@ igS32 fn_1_200D24(ExpGroup* self, ExpParams* params) {
 }
 
 static inline igS32 expNext(ExpRandom* r) { return r->next(); }
-static inline float expRandom() { return (float)expNext(&lbl_1_bss_5B5FC) / 2147483648.0f; }
+static inline float expRandom() { return (float)expNext(&lbl_1_bss_5B5FC) / lbl_1_rodata_175B0; }
 
 // Alternates between a short on and a longer off interval.
 igS32 fn_1_200E50(ExpGroup* self, float dt) {
@@ -34,12 +42,12 @@ igS32 fn_1_200E50(ExpGroup* self, float dt) {
         if (self->elapsed >= self->interval) {
             if (self->on == true) {
                 self->_20->vB4();
-                self->interval = 0.05f + 0.35f * expRandom();
+                self->interval = lbl_1_rodata_175A8 + lbl_1_rodata_175AC * expRandom();
             } else {
                 self->_20->vB0();
-                self->interval = 0.5f + 1.5f * expRandom();
+                self->interval = lbl_1_rodata_175B4 + lbl_1_rodata_175B8 * expRandom();
             }
-            self->elapsed = 0.0f;
+            self->elapsed = lbl_1_rodata_175BC;
             self->on = !self->on;
         }
     }

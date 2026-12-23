@@ -15662,7 +15662,7 @@ rel/twins/t_200aec.cpp:
 
 rel/rel_200b2c.cpp:
 	.text       start:0x00200B2C end:0x00200FBC
-	.rodata     start:0x000175A8 end:0x000175C8
+	.rodata     start:0x000175C0 end:0x000175C8
 
 rel/twins/t_200fbc.cpp:
 	.text       start:0x00200FBC end:0x00201024
