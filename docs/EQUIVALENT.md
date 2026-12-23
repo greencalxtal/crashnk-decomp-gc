@@ -3790,4 +3790,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b0984.cpp` | `fn_801B146C` | 596 | 0.0 | same bit-reader restatement of the pack header (always 12 bytes) |
 | `cri/cri_801b0984.cpp` | `fn_801B16C0` | 440 | 41.0 | dispatch loop and ctx copy written as plain loops, same stores |
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 61.2 | mwcc lays out the flag-selected erase loops and the 3 pointer-loop tails differently than retail (about 61 % instruction alignment); the erase/unlink sequence is the same |
-| `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (a sequence of 3 owner unlinks, 2 vtable stores, the free and clear calls match) |
+| `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
