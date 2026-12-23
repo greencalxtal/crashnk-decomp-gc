@@ -3528,3 +3528,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_187528.cpp` | `fn_1_187528` | 188 | 89.4 | vtable and holder-release store order differs from retail |
 | `rel/rel_1877ac.cpp` | `fn_1_1877AC` | 120 | 50.2 | retail keeps the meta and the table pointer in other registers; the count is reused in a different order |
 | `rel/rel_187ab0.cpp` | `fn_1_187AB0` | 204 | 93.7 | cached-global load and field store scheduling differ |
+| `rel/rel_187ebc.cpp` | `fn_1_187EBC` | 188 | 89.4 | holder release inlined with a different register order |
