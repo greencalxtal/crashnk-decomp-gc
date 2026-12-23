@@ -2956,3 +2956,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e14d4.cpp` | `fn_800E1BBC` | 24 | 32.2 | same load, mwcc forms add+lwz instead of addi+lwzx |
 | `ig/ig_800e14d4.cpp` | `fn_800E1CA0` | 204 | 99.4 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
+| `rel/rel_1e5148.cpp` | `fn_1_1E5148` | 284 | 93.3 | register allocation and instruction order in the line loop |
+| `rel/rel_1e52ac.cpp` | `fn_1_1E52AC` | 400 | 84.5 | register allocation and order of the half-texel conversions and loop |
+| `rel/rel_1e547c.cpp` | `fn_1_1E547C` | 284 | 98.2 | register allocation |
+| `rel/rel_1e57cc.cpp` | `fn_1_1E57CC` | 976 | 98.7 | register allocation and instruction scheduling |
+| `rel/rel_1e5be8.cpp` | `fn_1_1E5BE8` | 336 | 95.4 | array construction and member zeroing are written out by hand, different scheduling |
