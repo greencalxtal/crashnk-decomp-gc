@@ -38,7 +38,8 @@ struct FireBss {
     u8 pad0[0x16D];
     u8 flag;       // 0x16D
     s8 guard;      // 0x16E
-    u8 pad16F[0x190 - 0x16F];
+    u8 pad16F[0x18C - 0x16F];
+    u32 slot18C;  // 0x18C (retail lbl_1_bss_599B4)
     u32 slot190;  // 0x190 (retail lbl_1_bss_599B8)
     u8 pad194[0x1C8 - 0x194];
     u32 slot1C8;  // 0x1C8 (retail lbl_1_bss_599F0)
