@@ -3831,3 +3831,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 21.5 | same switch targets, vtable stores and release calls, the null checks and the type range test are compiled differently |
 | `auto/tu_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 69.0 | same alloc calls, vtable stores, kind switch and visitor slot, the payload copies are ordered differently, register allocation differs |
 | `auto/tu_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 53.4 | same comparator slot and append copy, the vtable slot load and the boolean are compiled differently |
+| `auto/tu_1a1810.cpp` | `fn_1_1A1810` | 992 | 61.1 | same case bodies in retail address order with the same calls and refcount ops, the rule search and the kind tests are compiled differently |
