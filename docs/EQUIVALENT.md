@@ -3885,3 +3885,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80140e98.cpp` | `fn_80141354` | 56 | 99.7 | retail frame is 48 bytes (key and function pointer temporaries); the body is the same (99.7 percent) |
 | `ig/ig_80140e98.cpp` | `fn_8014138C` | 264 | 67.8 | ref-release tail and list relink order match, register allocation differs (68 percent) |
 | `ig/ig_8014180c.cpp` | `fn_8014180C` | 1328 | 69.0 | six add-named blocks match in order and flags; retail reloads the pool and the name per block with extra temporaries (69 percent) |
+| `rel/rel_31d00.cpp` | `fn_1_31D00` | 60 | 86.0 | li r6,7 and the stores to +4 are scheduled differently (12 of 16 insns exact, same stores and values) |
