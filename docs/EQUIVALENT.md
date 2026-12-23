@@ -3754,3 +3754,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
 | `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
 | `rel/rel_1c886c.cpp` | `fn_1_1C886C` | 288 | 98.8 | loop keeps the list and index in other registers (r26/r27 swapped), instruction order differs; same calls and stores |
+| `rel/rel_1c8a20.cpp` | `fn_1_1C8A20` | 1804 | 84.6 | retail repeats the list build four times with its own locals and register assignment; ours shares one helper for the four passes, same calls, stores and reader close |
