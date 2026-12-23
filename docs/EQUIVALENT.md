@@ -3533,3 +3533,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_e4c4.cpp` | `fn_1_E6A8` | 144 | 59.4 | label name selection and buffer offsets laid out differently; same calls and stores (59%) |
 | `rel/rel_e768.cpp` | `fn_1_E768` | 128 | 84.7 | base re-read and window computed from owner vtable call; codegen differs around EB38/EB08 (85%) |
 | `rel/rel_e768.cpp` | `fn_1_E7E8` | 112 | 99.6 | same owner vtable call and free; register order differs (99.6%) |
+| `rel/rel_e870.cpp` | `fn_1_E870` | 360 | 65.9 | record append and overflow checks in C order; same stores and cursor update, codegen differs (66%) |
+| `rel/rel_e870.cpp` | `fn_1_E9F4` | 276 | 80.9 | same search and output stores, loop structure differs (81%) |
