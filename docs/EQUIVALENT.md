@@ -2896,3 +2896,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20e6e8.cpp` | `fn_1_20E760` | 364 | 91.9 | u64 timestamp kept as two u32 words; vtable call and load order differ |
 | `rel/rel_20e6e8.cpp` | `fn_1_20E8CC` | 176 | 88.8 | clamp constants reloaded in branches by retail |
 | `rel/rel_20e6e8.cpp` | `fn_1_20EACC` | 96 | 95.4 | register allocation and scheduling |
+| `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
