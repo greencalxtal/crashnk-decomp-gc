@@ -3030,3 +3030,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f8c4c.cpp` | `fn_1_1F8C4C` | 876 | 99.4 | register allocation only (callee-saved assignment of the temporary references and loop variables), plus a weak out-of-line Ref destructor |
 | `rel/rel_202dd0.cpp` | `fn_1_202DD0` | 224 | 96.9 | same calls and arguments; instruction order/register choice differs around the float conversion |
 | `rel/rel_203204.cpp` | `fn_1_203204` | 448 | 99.0 | same stores and releases; list-head store order and array-header release addressing differ |
+| `rel/rel_20359c.cpp` | `fn_1_20359C` | 736 | 92.6 | same field writes and calls; register choice differs |
