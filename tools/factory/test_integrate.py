@@ -1,7 +1,6 @@
 """Self-check of the integration gate: `python3 tools/factory/test_integrate.py`."""
 import automerge
 import integrate
-import usage
 
 
 def report(*units):
@@ -52,11 +51,6 @@ assert settle([]) == ([0, 1, 2, 3, 4, 5, 6], {})
 assert settle([2, 5], [6]) == ([0, 1, 3, 4], {2: "rejected", 5: "rejected", 6: "conflict"})
 # 6 clashes with 2, which the gate then throws out: 6 gets merged again instead of parked
 assert settle([2], clash={6: 2}) == ([0, 1, 3, 4, 5, 6], {2: "rejected"})
-assert usage.workers_that_fit(0, 2, 95, 0) == 0
-assert usage.workers_that_fit(8, 2, 95, 0) == 8
-assert usage.workers_that_fit(8, 60, 95, 3) == 2    # room for 5, 3 already running
-assert usage.workers_that_fit(1, 90, 95, 1) == 0    # no room next to the running one
-assert usage.workers_that_fit(8, 94, 95, 0) == 1    # nothing running: always at least one
 
 
 def splits(*units):

@@ -98,7 +98,8 @@ def next_tier(ts, cur):
     idx = {t["name"]: i for i, t in enumerate(ts)}
     name = ts[cur]["name"]
     pos = ladder.index(name) if name in ladder else 0
-    return idx[ladder[min(pos + 1, len(ladder) - 1)]]
+    above = [n for n in ladder[pos + 1:] if ts[idx[n]]["model"] != ts[cur]["model"]]   # same model, other effort: no step up
+    return idx[above[0] if above else ladder[-1]]
 
 
 def model_for(con, tier):
@@ -166,12 +167,13 @@ def _queue_job(con, job, fresh=True):
 
 def route(b, hist):
     """Deterministic start tier for a batch: the first rule of routing.rules whose conditions all hold.
-    Inputs: bytes, largest function, class and the number of earlier real attempts on the range."""
+    Inputs: bytes, largest function, class, start address and the number of earlier real attempts on the range."""
     big = max((f["size"] for f in b.funcs), default=0)
     for r in cfg()["routing"]["rules"]:
         c = r.get("if", {})
         if (b.bytes >= c.get("min_bytes", 0) and big >= c.get("min_function_bytes", 0)
-                and len(hist) >= c.get("min_attempts", 0) and c.get("cls", b.cls) == b.cls):
+                and len(hist) >= c.get("min_attempts", 0) and c.get("cls", b.cls) == b.cls
+                and b.key().split("-")[0] in c.get("starts", [b.key().split("-")[0]])):
             return r["tier"]
     return cfg()["routing"]["ladder"][0]
 

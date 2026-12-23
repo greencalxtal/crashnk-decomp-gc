@@ -15,13 +15,13 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 | File | Role |
 |---|---|
 | `workqueue.py` | Pending functions (symbols, splits, `configure.py` states) grouped into contiguous batches of ~6 KB, ranked by census class (hot > cold > never), CPU samples and `priority_subsystems`. Recomputed from the repo every time. |
-| `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
+| `card.py`, `brief/worker.md` | Task card (functions, hints, earlier attempts, gate log, retail asm up to 30,000 characters, known declarations of the callees) and the worker rules. Workers never read PLAN.md or EQUIVALENT.md whole. |
 | `workers.py` | Slots = persistent worktrees in `~/.local/state/cnk-factory/slots/fac-*`, one branch `factory/j<id>` per job from `origin/main`. `fac claim` only prepares the slot and the card for a subagent; the daemon starts `opencode run` / headless `claude -p` (lean: project settings only, no MCP). |
 | `daemon.py` | Loop every 60 s: reap (process gone, time budget, no activity), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. |
 | `unit.py` | The mechanical half of a worker job: `add` carves and registers a unit, `done` builds, scores, writes the EQUIVALENT rows and commits, `check` runs both final builds. Test: `python3 tools/factory/test_unit.py`. |
 | `automerge.py` | Resolves the merge conflicts that parallel additions cause in `configure.py`, `symbols*.txt` and `splits*.txt` (splits by unit block and address range). |
 | `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
-| `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of 70 % and the 5 h window under 80 %. |
+| `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of `claude_weekly_cap_pct` and the 5 h window under `claude_five_hour_cap_pct` (60 %). Checked when a job is claimed: running workers finish, so usage can end a few points higher. Test: `python3 tools/factory/test_usage.py`. |
 | `notify.py` | Alerts to `<state>/logs/alerts.log`, deduplicated per key. |
 | `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md, large screenshots, the retired daemon, and pushes of build inputs to main outside the train. Test: `python3 tools/factory/hooks/test_guard.py`. |
 | `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget, integration cadence. |
@@ -59,9 +59,14 @@ the unit skips to the next tier. SubQ keeps the `provider_retry` backoff for rat
 
 **Boost.** `boost` in `factory.json` overrides keys of the same name (one level deep; lists are replaced whole) until
 its `until` epoch, then the file's normal values apply again with no action. Current boost (until the end of
-2027-01-03 CET, while the Claude plan has double usage): 4 Claude slots, weekly cap 90 % without pacing, 5 h cap 95 %,
-usage probe every 5 min, and no Haiku: Sonnet 5.6 at medium effort takes every first attempt;
-Opus 5.6 at high effort takes only retries and failed gates. Remove the key to end it early.
+2027-01-03 CET, while the Claude plan has double usage): 4 Claude slots, weekly cap 90 % paced over the days, 5 h cap 60 %,
+usage probe every 5 min. Sonnet 5.6 at medium effort takes every first attempt except the trial below;
+Opus 5.6 at high effort takes only retries and failed gates of Sonnet. Remove the key to end it early.
+
+**Haiku trial (since 2026-12-23).** 30 batches whose functions are all <= 800 B, listed by start key in the boost
+rules (`starts`): 10 on Haiku 5.5 medium, 10 on Haiku 5.5 high, 10 on Sonnet 5.6 medium as control. Failures go to
+Sonnet, then Opus. Haiku stays for such batches if it costs at least 25 % less per integrated KB, retries included,
+without more rejections. Then delete the three rules, whatever the result.
 
 ## Claude Desktop (since 2026-12-20)
 
@@ -73,6 +78,7 @@ tools/factory/fac claim 8        # budget check, follow-ups first, then the next
 # one `decomp-worker` subagent (.claude/agents) per claimed job (model and effort from the claim output), told to work in its worktree and follow brief/worker.md
 tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
 tools/factory/fac finish JOB --cut   # stopped by a usage limit or a dead session: does not count as an attempt
+tools/factory/fac next JOB [--cut]   # finish + claim 1, with commits, saved work and jobs waiting for integration
 tools/factory/fac integrate      # the gate and the only way into main
 tools/factory/fac submit BRANCH  # queue a hand-made branch for the train
 ```

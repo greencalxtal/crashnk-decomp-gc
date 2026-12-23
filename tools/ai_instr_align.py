@@ -4,8 +4,11 @@
 Aligns compiled vs target PowerPC instruction streams using sequence alignment,
 then classifies each pair as: exact match, register swap, opcode match, or gap.
 
+Compares the retail object (build/<version>/[main_rel/]obj) with the compiled one (build/<version>/src).
+Data relocations are ignored; calls are compared by symbol name.
+
 Usage:
-    python tools/ai_instr_align.py camera.c MoveGameCamera
+    python tools/ai_instr_align.py rel/rel_20c554.cpp fn_1_20C568
     python tools/ai_instr_align.py camera.c MoveGameCamera --context 3
     python tools/ai_instr_align.py camera.c MoveGameCamera --summary
     python tools/ai_instr_align.py camera.c MoveGameCamera --region 100-200
@@ -23,17 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VERSION = "GCNE7D"
-OBJDUMP = None
-
-# Find objdump
-for candidate in [
-    Path(r"C:\devkitPro\devkitPPC\bin\powerpc-eabi-objdump.exe"),
-    Path("/opt/devkitpro/devkitPPC/bin/powerpc-eabi-objdump"),
-    Path("/usr/bin/powerpc-linux-gnu-objdump"),
-]:
-    if candidate.is_file():
-        OBJDUMP = str(candidate)
-        break
+OBJDUMP = ROOT / "build/tools/binutils/powerpc-eabi-objdump"
 
 
 def _normalize_operands(operands: str) -> str:
@@ -96,7 +89,7 @@ def parse_objdump_function(text: str, function_name: str) -> list[Instruction]:
         # Detect function header: "00000abc <FunctionName>:" or similar
         m = re.match(r'^([0-9a-f]+)\s+<([^>]+)>:', line)
         if m:
-            if m.group(2) == function_name or function_name in m.group(2):
+            if m.group(2) == function_name or m.group(2).startswith(function_name + "__"):
                 in_function = True
                 func_base = int(m.group(1), 16)
             else:
@@ -111,6 +104,14 @@ def parse_objdump_function(text: str, function_name: str) -> list[Instruction]:
         if not line.strip():
             if instructions:
                 break
+            continue
+
+        # A call's target is its relocation: "\t\t\t24: R_PPC_REL24\t_savegpr_29"
+        m = re.match(r'^\s+[0-9a-f]+: R_PPC_REL(?:24|14)\s+(\S+)', line)
+        if m and instructions:
+            i = instructions[-1]
+            i.operands = m.group(1)
+            i.full_text = f"{i.offset:04x}: {i.opcode:10s} {i.operands}"
             continue
 
         # Parse instruction line: "    16e8:\t94 21 fe 70 \tstwu\tr1,-400(r1)"
@@ -129,7 +130,9 @@ def parse_objdump_function(text: str, function_name: str) -> list[Instruction]:
             operands = (m.group(4) or "").strip()
             # Remove comments and relocation info
             operands = re.sub(r'\s*#.*$', '', operands)
-            operands = re.sub(r'\s*<[^>]+>$', '', operands)
+            # Branch targets relative to the function, so both objects agree
+            operands = re.sub(r'([0-9a-f]+)\s*<[^>]+>$',
+                              lambda b: f"+{int(b.group(1), 16) - func_base:x}", operands)
             # Normalize operands for comparison
             operands = _normalize_operands(operands)
             full_text = f"{offset:04x}: {opcode:10s} {operands}"
@@ -138,57 +141,24 @@ def parse_objdump_function(text: str, function_name: str) -> list[Instruction]:
     return instructions
 
 
-def parse_target_asm(asm_path: Path, function_name: str) -> list[Instruction]:
-    """Parse the target .s file for a function's instructions."""
-    instructions: list[Instruction] = []
-    in_function = False
-    func_base = 0
+def find_objects(unit: str, version: str) -> tuple[Path, Path]:
+    """(compiled, retail) objects of a unit given as rel/x.cpp, src/rel/x.cpp or just x."""
+    build = ROOT / "build" / version
+    stem = Path(unit.removeprefix("src/")).with_suffix("")
+    hits = [p for p in (build / "src").rglob(stem.name + ".o")
+            if p.relative_to(build / "src").with_suffix("").parts[-len(stem.parts):] == stem.parts]
+    if len(hits) != 1:
+        sys.exit(f"{len(hits)} compiled objects for {unit}: build it with ninja, or give its folder")
+    rel = hits[0].relative_to(build / "src")
+    target = build / ("main_rel/obj" if rel.parts[0] == "rel" else "obj") / rel
+    if not target.is_file():
+        sys.exit(f"no retail object {target}")
+    return hits[0], target
 
-    text = asm_path.read_text(encoding="utf-8", errors="replace")
-    for line in text.splitlines():
-        # Detect function: .fn MoveGameCamera, global
-        if re.match(rf'\.fn\s+{re.escape(function_name)}\b', line):
-            in_function = True
-            continue
-        if in_function and re.match(r'\.endfn\b', line):
-            break
-        if not in_function:
-            continue
 
-        # Skip labels, comments, directives
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#") or stripped.startswith("."):
-            continue
-        if stripped.endswith(":"):
-            continue
-
-        # Parse: /* 8000B198 00008198  94 21 FE 70 */stwu r1, -0x190(r1)
-        # The */ may be immediately followed by the opcode (no space)
-        m = re.match(r'/\*\s*([0-9A-Fa-f]+)\s+[^*]*\*/\s*(\S+)\s*(.*)', stripped)
-        if m:
-            addr = int(m.group(1), 16)
-            if not instructions:
-                func_base = addr
-            offset = addr - func_base
-            opcode = m.group(2)
-            operands = m.group(3).strip().rstrip(",")
-            # Normalize operands: remove spaces after commas, normalize hex to decimal
-            operands = _normalize_operands(operands)
-            full_text = f"{offset:04x}: {opcode:10s} {operands}"
-            instructions.append(Instruction(offset, "", opcode, operands, full_text))
-            continue
-
-        # Simpler format: just opcode operands (for manual asm)
-        parts = stripped.split(None, 1)
-        if parts and not parts[0].startswith(".") and not parts[0].endswith(":"):
-            opcode = parts[0]
-            operands = parts[1].strip().rstrip(",") if len(parts) > 1 else ""
-            operands = _normalize_operands(operands)
-            offset = len(instructions) * 4
-            full_text = f"{offset:04x}: {opcode:10s} {operands}"
-            instructions.append(Instruction(offset, "", opcode, operands, full_text))
-
-    return instructions
+def disassemble(obj: Path, function: str) -> list[Instruction]:
+    r = subprocess.run([str(OBJDUMP), "-dr", str(obj)], capture_output=True, text=True, check=True)
+    return parse_objdump_function(r.stdout, function)
 
 
 def classify_pair(a: Instruction | None, b: Instruction | None) -> str:
@@ -475,31 +445,9 @@ def main() -> int:
     parser.add_argument("--output", "-o", help="Write output to file")
     args = parser.parse_args()
 
-    unit_stem = Path(args.unit).stem
-
-    # Get compiled instructions via objdump
-    obj_path = ROOT / "build" / args.version / "src" / f"{unit_stem}.o"
-    if not obj_path.is_file():
-        print(f"Error: Object file not found: {obj_path}", file=sys.stderr)
-        return 1
-
-    if OBJDUMP is None:
-        print("Error: powerpc-eabi-objdump not found", file=sys.stderr)
-        return 1
-
-    result = subprocess.run(
-        [OBJDUMP, "-d", str(obj_path)],
-        capture_output=True, text=True,
-    )
-    compiled = parse_objdump_function(result.stdout, args.function)
-
-    # Get target instructions from asm file
-    asm_path = ROOT / "build" / args.version / "asm" / f"{unit_stem}.s"
-    if not asm_path.is_file():
-        print(f"Error: Asm file not found: {asm_path}", file=sys.stderr)
-        return 1
-
-    target = parse_target_asm(asm_path, args.function)
+    obj, target_obj = find_objects(args.unit, args.version)
+    compiled = disassemble(obj, args.function)
+    target = disassemble(target_obj, args.function)
 
     if not compiled:
         print(f"Error: No compiled instructions found for {args.function}", file=sys.stderr)
@@ -511,10 +459,7 @@ def main() -> int:
     print(f"Compiled: {len(compiled)} instructions")
     print(f"Target:   {len(target)} instructions")
     print(f"Gap:      {len(compiled) - len(target):+d}")
-    print()
 
-    # Align
-    print("Aligning instructions...", flush=True)
     alignment = needleman_wunsch(compiled, target)
 
     # Summary

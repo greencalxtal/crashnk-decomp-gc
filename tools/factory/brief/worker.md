@@ -14,8 +14,10 @@ C for every function, matching is a bonus.
 
 ## Loop per unit
 
-1. Look up the range: `python3 tools/ai_lookup_unit.py <unit or address>`,
-   `python3 tools/ai_context.py <symbol>`. Check `splits*.txt` before carving.
+1. Start from the card: it has the retail asm of your functions and the known
+   declarations of what they call. Do not print or search for them again. For
+   anything else: `python3 tools/ai_context.py <symbol>`. Check `splits*.txt`
+   before carving.
    Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
    zlib/libpng/qhull (public sources, `docs/REFERENCES.md`) are transferred,
    not decompiled from scratch.
@@ -30,6 +32,10 @@ C for every function, matching is a bonus.
    A full `ninja` (both links + hash check) takes under a minute thanks to
    the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
+   To see how a function differs from retail, use only
+   `python3 tools/ai_instr_align.py rel/<unit>.cpp <symbol>` (`-s` for the
+   summary; calls are compared by name, data relocations are not). Do not write
+   your own comparison scripts.
 4. Matching budget: once a function builds and `audit_equiv` is clean, you get
    **3 more compile attempts** to match it, each for a difference you can name
    (type, declaration order, inline). Then keep it equivalent, log its row, move
@@ -46,9 +52,9 @@ Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,
 
 ## Token budget
 
-Every line you print is re-read on every later call. Print only the function you
-are working on (`awk '/^.fn NAME,/,/^.endfn NAME/' file.s | sed 's#/\*.*\*/##'`), never a
-whole unit's asm, a whole long source or a full build log (`| tail -20`).
+Every line you print is re-read on every later call. If the card says a function's
+asm did not fit, print only that one
+(`awk '/^.fn NAME,/,/^.endfn NAME/' file.s | sed 's#/\*.*\*/##'`), never a whole unit's asm, a whole long source or a full build log (`| tail -20`).
 Commit each unit as soon as it builds; you are stopped after 80 tool turns.
 
 ## Hard rules (each one broke a past build)

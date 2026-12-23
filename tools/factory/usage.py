@@ -75,8 +75,8 @@ def claude_allowed(con):
 
 def workers_that_fit(want, used_pct, cap_pct, running):
     """How many of `want` new workers fit in the 5 h window next to the running ones (at least one if none run)."""
-    # shortcut: ~7 % of the 5h window per worker (measured 2026-12-20); recheck if workers get bigger
-    fit = int((cap_pct - used_pct) // 7) - running
+    # shortcut: 2 % of the 5h window per worker (~1.2 % measured 2026-12-23, Opus costs more); recheck if workers get bigger
+    fit = int((cap_pct - used_pct) // 2) - running
     return min(want, max(0 if running else 1, fit))
 
 

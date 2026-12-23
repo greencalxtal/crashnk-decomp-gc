@@ -1,5 +1,6 @@
 """Task cards: everything a worker needs, built without spending tokens."""
 import re
+from collections import Counter
 
 from common import BRIEF, MAIN_CHECKOUT, sh
 from workqueue import symbols
@@ -20,6 +21,45 @@ def equivalent_notes(funcs, limit=12):
         code, out = sh(["grep", "-m", "4", "-E", base, "docs/EQUIVALENT.md"], cwd=MAIN_CHECKOUT)
         lines += out.splitlines()
     return lines[:limit]
+
+
+def retail_asm(funcs, limit=30000):
+    """(asm of the functions without address columns, functions that did not fit, their .s files)."""
+    names = [f["name"] for f in funcs]
+    root = MAIN_CHECKOUT / "build/GCNE7D"
+    dirs = [str(d) for d in (root / "asm", root / "main_rel/asm") if d.is_dir()]
+    _, out = sh(["grep", "-rlF", *(a for n in names for a in ("-e", f".fn {n},")), *dirs]) if dirs else (1, "")
+    bodies, where = {}, {}
+    for path in out.splitlines():
+        with open(path, errors="replace") as f:
+            for name, body in re.findall(r"^\.fn ([^,\n]+),[^\n]*\n(.*?)^\.endfn", f.read(), re.S | re.M):
+                if name in names:
+                    bodies[name] = re.sub(r"^/\*.*?\*/\s*", "", body, flags=re.M)
+                    where[name] = path
+    text, left, used = [], [], 0
+    for n in names:
+        if n in bodies and used + len(bodies[n]) <= limit:
+            used += len(bodies[n])
+            text.append(f"{n}:\n{bodies[n]}")
+        else:
+            left.append(n)
+    return "\n".join(text), left, sorted({where[n] for n in left if n in where})
+
+
+def declarations(asm, funcs):
+    """The most used declaration in src/ and include/ of each function the asm calls."""
+    called = sorted(set(re.findall(r"^\s*bl (\w+)", asm, re.M)) - {f["name"] for f in funcs})
+    called = [c for c in called if not re.match(r"_(save|rest)[gf]pr_", c)]
+    if not called:
+        return []
+    _, out = sh(["git", "grep", "-hwF", *(a for c in called for a in ("-e", c)), "--", "src", "include"], cwd=MAIN_CHECKOUT)
+    seen = {}
+    for line in out.splitlines():
+        line = line.strip()
+        m = re.match(r"(?:extern\b[^;=]*?|[A-Za-z_][\w \t*&:]*?)[\s*&](\w+)\([^;{]*\)\s*;", line)
+        if m and m.group(1) in called and not re.match(r"(return|else|goto)\b", line):
+            seen.setdefault(m.group(1), Counter())[re.sub(r'^extern "C" ', "", m.group(0))] += 1
+    return [seen[c].most_common(1)[0][0] for c in called if c in seen]
 
 
 def render(job, minutes):
@@ -62,6 +102,15 @@ def render(job, minutes):
         card += ["", "Gate failure log (tail):", "```", job["error"][-3000:], "```"]
     if notes:
         card += ["", "Nearby EQUIVALENT.md rows (format and known pitfalls):"] + notes
+    asm, left, files = retail_asm(funcs)
+    decls = declarations(asm, funcs)
+    if decls:
+        card += ["", 'Callees already declared elsewhere (`extern "C"`; the most used form, check the arguments):',
+                 "```", *decls, "```"]
+    if asm:
+        card += ["", "Retail asm:", "```", asm.rstrip(), "```"]
+    if left:
+        card += ["", f"Asm not included: {', '.join(left)}. Look in: {', '.join(files) or '(not found)'}"]
     return "\n".join(card) + "\n"
 
 
