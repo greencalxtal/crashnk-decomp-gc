@@ -61,6 +61,7 @@ REPLACED = [
     ("src/sdk", "Dolphin SDK (OS, DVD, CARD, AX, SI...): the port platform layer replaces it (P3, P5)"),
     ("src/ig/igHeap_800731B0.cpp", "the MSL heap: the host libc replaces it (port/src/msl_heap.cpp)"),
     ("src/ig/igMeta_8006F920.cpp", "the lazy heap setup: a no-op on the host heap (port/src/msl_heap.cpp)"),
+    ("src/ig/ig_8001b618.cpp", "the arena allocate/free/reallocate entry: the host libc replaces it (port/src/arena_host.cpp)"),
 ]
 
 # Textual shims: (name, applies-to regex on the path, search regex, replacement, reason).

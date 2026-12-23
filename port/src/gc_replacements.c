@@ -10,7 +10,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <strings.h>
 #include <time.h>
 
 #include "port_stub.h"
@@ -238,13 +237,6 @@ unsigned long long __cvt_dbl_usll(float v)
 double __ieee754_pow(double x, double y)
 {
     return pow(x, y);
-}
-
-/* MSL's case-insensitive string compare (stricmp over __upper_map). The host
- * libc's C-locale strcasecmp is the same ordering. */
-int fn_8003D81C(const char *a, const char *b)
-{
-    return strcasecmp(a, b);
 }
 
 /* Dolphin ARAM allocator. The port has no ARAM (audio is the SCE layer, P5);

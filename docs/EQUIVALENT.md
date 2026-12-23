@@ -1802,8 +1802,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 
 ## Port-only replacements
 
-These are not decompiled units: the GameCube build still links the retail
-object, and only the port (`port/`, `#ifdef PORT`) uses the replacement.
+Only the port (`port/`) uses these. Where a decompiled unit exists too
+(`src/ig/ig_8001b618.cpp`), `REPLACED` in `port/tools/gen_port.py` leaves it
+out of the port.
 
 | File | Symbol | Reason |
 |---|---|---|

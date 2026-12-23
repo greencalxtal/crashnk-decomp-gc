@@ -3,12 +3,10 @@
 //
 // The retail function is the dlmalloc-derived core of igArenaMemoryPool:
 // vf_160(ptr, size, align) allocates when ptr is null, frees when size is
-// (igU32)-1 and reallocates otherwise. It is not decompiled yet (it is a
-// 0xBEC-byte function), so the port replaces it with the host libc and keeps
-// the same interface: every allocation of the pool then comes from the host
-// heap. This is a PORT-ONLY replacement, not a decompiled unit: the GameCube
-// build still links the retail object, and docs/EQUIVALENT.md / port/README.md
-// record it.
+// (igU32)-1 and reallocates otherwise. The port replaces it with the host libc
+// and keeps the same interface: every allocation of the pool then comes from
+// the host heap. The decompiled unit, src/ig/ig_8001b618.cpp, is left out of
+// the port by REPLACED in port/tools/gen_port.py.
 //
 // The arena block header at payload-4 is emulated for the short form, because
 // igArenaMemoryPool::getMemorySize (a matched retail unit) reads it:
