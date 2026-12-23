@@ -3365,3 +3365,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 58.7 | register allocation: the string base and cleared-byte constants land in different registers, two extra address materialisations |
 | `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | destructor inlined through an explicit call: one extra null check and member addresses held in a register |
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
+| `rel/rel_195de8.cpp` | `fn_1_195DE8` | 152 | 52.0 | mwcc sinks the data base load past the fn_80056B18 call and reuses a different register set; retail keeps it in r31 before the call (41 vs 38 insns, same calls and stores) |
