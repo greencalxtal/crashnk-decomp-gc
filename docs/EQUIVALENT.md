@@ -3156,3 +3156,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_22ad54.cpp` | `fn_1_22AD54` | 200 | 77.9 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b0bc.cpp` | `fn_1_22B0BC` | 436 | 65.5 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b450.cpp` | `fn_1_X0022B450` | 144 | 58.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22ae20.cpp` | `fn_1_22AE90` | 88 | 81.4 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22ae20.cpp` | `fn_1_22AF2C` | 300 | 71.2 | codegen differs from retail (equivalent, not byte-matched) |
