@@ -3525,3 +3525,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_186eb0.cpp` | `fn_1_186FB8` | 12 | 96.0 | register allocation of the two stores differs |
 | `rel/rel_186eb0.cpp` | `fn_1_186FC4` | 12 | 96.0 | register allocation of the two stores differs |
 | `rel/rel_186eb0.cpp` | `fn_1_186FD0` | 88 | 50.5 | span computed with 32-bit borrow ops; scheduling differs from retail subfc/subfe |
+| `rel/rel_187528.cpp` | `fn_1_187528` | 188 | 89.4 | vtable and holder-release store order differs from retail |
