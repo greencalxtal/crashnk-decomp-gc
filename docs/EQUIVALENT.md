@@ -2925,3 +2925,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_8f994.cpp` | `fn_1_8F994` | 552 | 76.3 | vector temporaries along the body axis are laid out and scheduled differently |
+| `rel/rel_8f994.cpp` | `fn_1_8FBBC` | 560 | 79.9 | register allocation and load order around the clamped rate and push vector |
+| `rel/rel_8f994.cpp` | `fn_1_900E4` | 644 | 94.3 | stack layout of the target/position vector temporaries |
+| `rel/rel_8f994.cpp` | `fn_1_90590` | 388 | 96.9 | FP register allocation in the steering blend |
