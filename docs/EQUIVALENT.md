@@ -3843,3 +3843,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1cc97c.cpp` | `fn_1_1CCC54` | 180 | 42.6 | mwcc keeps the product in a separate register; fp contraction is off here, but the operand order of the adds still differs |
 | `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | the record pool push is a helper and the slot loop is shaped differently; same calls, pool indices and offsets |
 | `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | the static-constructor store order differs; same vtable slots, float limits and __register_global_object call |
+| `rel/rel_21ab94.cpp` | `fn_1_21ABCC` | 684 | 0.0 | mwcc inlines the static emit_node helper (375 insns vs 171 retail); same list walk, vtable slots and merge order |
+| `rel/rel_21ab94.cpp` | `fn_1_21AE78` | 328 | 81.6 | register allocation of the r31 chain loop (81.6 percent); same calls and stores |
+| `rel/rel_21ab94.cpp` | `fn_1_21AFC0` | 116 | 74.8 | self is forwarded in r3 to fn_8005A8B4 explicitly and the global load is folded into lwz; same calls |
+| `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 88.1 | retail keeps the decremented refcount in a register for the mask test, mwcc reloads it (88 percent); same calls and effect |
+| `rel/rel_21b16c.cpp` | `fn_1_21B16C` | 484 | 77.4 | retail reuses r28 and r31 in another order (9 register swaps, 77.4 percent); same calls and pool update |
+| `rel/rel_21b16c.cpp` | `fn_1_21B3B8` | 1964 | 76.0 | mwcc emits fmadds where the C is a multiply then add, and the normalise tests differ in register use (76 percent); same branches and frame |
