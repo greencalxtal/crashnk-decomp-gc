@@ -3297,3 +3297,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1803e8.cpp` | `fn_1_1803E8` | 572 | 97.8 | register allocation differs across the slot calls (r30/r31 swap); calls and arguments match |
 | `rel/rel_1803e8.cpp` | `fn_1_180624` | 500 | 61.6 | register allocation and the inlined ctor store order differ; calls and memory writes match |
 | `rel/rel_180230.cpp` | `vvAnimationInfo_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_180840.cpp` | `vvActorAnimation_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
