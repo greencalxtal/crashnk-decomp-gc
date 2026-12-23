@@ -24,7 +24,7 @@ struct BitSink {
     u32 pos;                // 0x10: next bit to write
 };
 
-void fn_1_3008C(BitSrc* src, BitSink* sink) {
+extern "C" void fn_1_3008C(BitSrc* src, BitSink* sink) {
     u32 pos = sink->pos;
     if (pos + 5 <= sink->limit) {
         u32 value = src->value;

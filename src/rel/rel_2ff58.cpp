@@ -22,7 +22,7 @@ struct BitSink {
     u32 pos;                // 0x10: next bit to write
 };
 
-void fn_1_2FF58(BitSrc* src, BitSink* sink) {
+extern "C" void fn_1_2FF58(BitSrc* src, BitSink* sink) {
     u32 pos = sink->pos;
     if (pos + 3 > sink->limit) {
         return;

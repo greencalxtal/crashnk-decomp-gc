@@ -45,7 +45,7 @@ void fn_1_AE7C0(void* p);
 void fn_1_9550(void* handle, void* block, ...);
 }
 
-void* fn_1_30260(Obj* self, s32 arg1) {
+extern "C" void* fn_1_30260(Obj* self, s32 arg1) {
     self->unk0 = arg1;
     fn_1_AE7C0((char*)self + 4);
     self->unkC = &lbl_1_data_37F4;
