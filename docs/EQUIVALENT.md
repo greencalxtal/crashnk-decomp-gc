@@ -3524,3 +3524,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b67b0.cpp` | `fn_1_2B6C10` | 688 | 0.0 | axis loop not unrolled, float struct copies use lfs/stfs |
 | `rel/rel_2b67b0.cpp` | `fn_1_2B6EC0` | 872 | 40.4 | stack pop/clear loops not unrolled as in retail |
 | `rel/rel_2b67b0.cpp` | `fn_1_2B7228` | 608 | 76.5 | single loop body covers the retail popped-item entry path |
+| `rel/rel_2b74e4.cpp` | `fn_1_2B74E4` | 68 | 99.4 | r4/r6 register choice in the vtable store |
