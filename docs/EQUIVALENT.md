@@ -2956,3 +2956,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e14d4.cpp` | `fn_800E1BBC` | 24 | 32.2 | same load, mwcc forms add+lwz instead of addi+lwzx |
 | `ig/ig_800e14d4.cpp` | `fn_800E1CA0` | 204 | 99.4 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
+| `rel/rel_22eac0.cpp` | `fn_1_22EAC0` | 1304 | 94.6 | handle stack slots and register allocation differ; same calls, virtual slots and release order |
+| `rel/rel_22eac0.cpp` | `fn_1_22EFD8` | 376 | 90.4 | register allocation and inline handle assignment differ; same calls and refcounting |
+| `rel/rel_22eac0.cpp` | `fn_1_22F150` | 616 | 78.1 | constant addressing, clamp register use and scheduling differ (audit lfd note is the int-to-float constant loaded via a reloc); same vertex data |
+| `rel/rel_22eac0.cpp` | `fn_1_22F3B8` | 420 | 84.6 | handle copy codegen differs; same type check, ratio and result |
