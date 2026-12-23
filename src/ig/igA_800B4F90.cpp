@@ -1,595 +1,751 @@
-// Engine unit .text 0x800B4F90..0x800B8BC0: the primitive renderer.
-// Sends `count` vertices starting at `start` to the GX FIFO (direct stores
-// to 0xCC008000) in the vertex format held in the object's format word
-// (+0x554), after the opcode word `mode` is pushed via GXBegin.
-//
-// Three emission paths, selected by object state:
-//   - chunked quads (byte at +0x558 set): vertices are converted in chunks
-//     of 0x20 into a stack ring buffer (fn_800A8D9C) and expanded to quads,
-//     with the per-case offset source selected by the format word.
-//   - indexed (index-buffer object at +0x430 present): each vertex index is
-//     read from the u16 index buffer; the generic bit-driven loop runs when
-//     format bit 0x40000000 is set, otherwise a switch on the exact format.
-//   - sequential (no index buffer): vertices are consumed in order; the
-//     pre-transformed position buffer (+0x560) is first filled by the
-//     skinning helpers when format bit 0x10 is set.
-//
-// Attribute groups are pos / normal group (A, plus B and C when bit 0x100
-// is set) / colour / texcoord0. When the material has no vertex streams
-// (hasStreams clear) each group degrades to a single byte or halfword write
-// of the vertex argument, chosen by the <0xFF test on ref+0xC. The paired-
-// single matrix blocks are the bone transform M * v with no translation
-// (same layout as fn_800B4310). Reconstructed from the retail disassembly;
-// scalar equivalent. Flags: cflags_engine (GC/2.7).
+// Engine unit .text 0x800B4F90..0x800B8BC0: the primitive renderer
+// (fn_800B4F90, 15408 bytes). Called by the primitive dispatch in
+// igA_800B3A7C with (self, vertex count, first vertex, GX primitive mode).
+// Depending on the object state it either
+//   - expands every vertex into a camera-facing quad ("sprite" path,
+//     self+0x558 byte set), batching 32 centres at a time through a
+//     matrix, or
+//   - streams `count` vertices straight into the GX FIFO: indexed when
+//     self+0x430 is present, sequential otherwise. The vertex format
+//     word at self+0x554 selects position / normal (+tangent/bitangent
+//     interleaved behind it) / colour / texcoord streams, a skinned
+//     scratch position buffer (bit 0x10), bone-rotated normals
+//     (bits 0x20 / 0x200, done with paired singles in retail), and a
+//     fully generic bit-driven loop when bit 0x40000000 is set.
+// When the real streams are not usable (self+0x448 == -1 or
+// self+0x6AC != 0) each attribute group is replaced by a dummy write of
+// the vertex index as u8 (index space < 255) or u16 -- the GX vertex
+// format prepared by the caller expects exactly that many FIFO words.
+// The retail code is paired-single for the bone rotations; this is the
+// scalar equivalent with the same products and the same FIFO order.
+// Reconstructed from the retail disassembly (m2c draft cleaned up);
+// every call's arguments were traced in the asm.
+// Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
 
 typedef igF32 f32;
-typedef igU32 u32;
 typedef igS32 s32;
-typedef igU8 u8;
-typedef igS16 s16;
-typedef igS8 s8;
+typedef igU32 u32;
 typedef igU16 u16;
+typedef igU8 u8;
 
-struct Vec3 {
-    f32 unk0, unk4, unk8;
+struct V3 {
+    f32 x, y, z;
 };
+
+struct Attrs;
 struct Ref;
-struct Self;
-struct AllocVtbl;
-struct AllocObj {
-    AllocVtbl* vtbl;
+
+struct MatList {
+    u8 _00[8];
+    s32 count;      // +8
+    u8 _0C[4];
+    f32* mats;      // +0x10, 16 floats per matrix
 };
-struct AllocVtbl {
-    u8 _000[0xC4];
-    void* (*unkC4)(void*, s32);
-};
-struct Vtbl {
-    u8 _000[0x58];
-    u32* (*unk58)(Ref*);
-    u8 _05C[0x340 - 0x5C];
-    u32 (*unk340)(Self*, u32);
-};
-struct Stream {
-    char* unk0;                 // +0x00 position stream
-    char* unk4;                 // +0x04 normal stream A
-    char* unk8;                 // +0x08 colour stream
-    u8 _00C[0x2C - 0xC];
-    char* unk2C;                // +0x2C texcoord stream 0
-    u8 _030[0x3C - 0x30];
-    char* unk3C;                // +0x3C quad offset stream
-    u8 _040[0x44 - 0x40];
-    u32 unk44;                  // +0x44
-    u32 unk48;                  // +0x48
-};
+
 struct Ref {
-    Vtbl* unk0;                 // +0x00 vtable
-    s32 unk4;                   // +0x04
-    Stream* unk8;               // +0x08
-    u32 unkC;                   // +0x0C
-    u8 _010[0x20 - 0x10];
-    f32* unk20;                 // +0x20 skin weights
-    u8* unk24;                  // +0x24 skin bone indices
-    u8 _028[0x34 - 0x28];
-    u32 unk34;                  // +0x34 (texcount in bits 3..5)
+    void** vtable;  // +0
+    s32 f04;        // +4
+    Attrs* attrs;   // +8
+    s32 indexSpace; // +0xC: compared against 255 for the dummy width
+    u8 _10[0x20 - 0x10];
+    f32* weights;   // +0x20 (skin weights, stride floats per vertex)
+    u8* boneIndices;// +0x24 (first bone index per vertex)
+    u8 _28[0x34 - 0x28];
+    u32 flags34;    // +0x34: texcoord count at bits 3..5
 };
-struct RefIdx {
-    u8 _000[0xC];
-    char* unkC;                 // +0x0C u16 index buffer
+
+// Attribute stream pointers. Slot 0 position (vec3 array), 1 normal
+// (vec3 array; tangent/bitangent are the next two vec3s of each record
+// when present), 2 colour (u32 array), 11.. texcoord vec2 arrays,
+// 15 sprite half-size array, 17/18 tangent/bitangent presence markers.
+struct Attrs {
+    void* f[19];
 };
-struct Conv {
-    u8 _000[0x8];
-    s32 unk8;                   // +0x08
-    u8 _00C[0x10 - 0xC];
-    char* unk10;                // +0x10
+
+struct IdxObj {
+    u8 _00[0xC];
+    u16* indices;   // +0xC
 };
+
 struct Self {
-    Vtbl* vtable;               // +0x000
-    u8 _004[0x50 - 0x4];
-    f32* unk50;                 // +0x050 bone matrices
-    u8 _054[0x42C - 0x54];
-    Ref* unk42C;                // +0x42C material ref
-    RefIdx* unk430;             // +0x430 index-buffer ref
+    void** vtable;  // +0
+    u8 _04[0x50 - 0x04];
+    f32* mats;      // +0x50, 16 floats per bone matrix
+    u8 _54[0x42C - 0x54];
+    Ref* ref42C;    // +0x42C
+    IdxObj* idx430; // +0x430
     u8 _434[0x448 - 0x434];
-    s32 unk448;                 // +0x448
+    s32 f448;       // +0x448
     u8 _44C[0x454 - 0x44C];
-    Conv* unk454;               // +0x454 quad converter state
+    MatList* list454; // +0x454
     u8 _458[0x550 - 0x458];
-    s32 unk550;                 // +0x550 FIFO cookie
-    u32 unk554;                 // +0x554 vertex format word
-    u8 unk558;                  // +0x558 chunked-quad flag
-    u8 _559[0x55C - 0x559];
-    f32 unk55C;                 // +0x55C uniform quad half-size
-    Vec3* unk560;               // +0x560 transformed positions
-    s32 unk564;                 // +0x564 transformed buffer capacity
+    s32 vtxFmt550;  // +0x550 (GX vertex format word for GXBegin)
+    s32 format554;  // +0x554 vertex format bits (see header)
+    u8 sprite558;   // +0x558
+    u8 _559[3];
+    f32 spriteHalf55C; // +0x55C
+    f32* scratch560;   // +0x560 skinned position scratch (vec3 array)
+    s32 scratchCap564; // +0x564 capacity in vertices
     u8 _568[0x6AC - 0x568];
-    s32 unk6AC;                 // +0x6AC
+    s32 f6AC;       // +0x6AC
 };
 
 extern "C" {
-extern f32 lbl_8023A278[];
-void fn_80007024(void*, void*, s32, s32, s32);
-void fn_800A6E3C(void*, void*, void*);
-void fn_800A8D9C(void*, void*, void*, s32);
-void fn_800B4188(Vec3*, s32, f32*, f32*, u8*, s32, Vec3*);
-void fn_800B4284(Vec3*, s32, f32*, u8*, s32, Vec3*);
-void GXBegin(s32, s32, s32);
+void GXBegin(s32 mode, s32 vtxFmt, s32 nverts); // GXBegin
+void fn_80007024(void* dst, void* ctor, void* dtor, s32 elemSize, s32 count);
+void fn_800A6E3C(void* dst, void* src);
+void fn_800A8D9C(void* mat, void* in, void* out, s32 count);
+void fn_800B4188(f32* pos, s32 count, f32* mats, f32* weights, u8* indices, s32 stride, f32* out);
+void fn_800B4284(f32* pos, s32 count, f32* mats, u8* indices, s32 stride, f32* out);
+void* fn_8005A8B4(void* self);
 void fn_800B8BC0();
-AllocObj* fn_8005A8B4(Self*);
+extern f32 lbl_8023A278[];
 }
 
-static void fifoF(f32 v) {
-    *(volatile f32*)0xCC008000 = v;
-}
-static void fifoFall(s32 v, s32 byteMode) {
-    if (byteMode != 0) {
-        *(volatile s8*)0xCC008000 = (s8)v;
-    } else {
-        *(volatile s16*)0xCC008000 = (s16)v;
-    }
-}
-static void emitVec3(const char* base, s32 off) {
-    fifoF(*(f32*)(base + off));
-    fifoF(*(f32*)(base + off + 4));
-    fifoF(*(f32*)(base + off + 8));
-}
-static void emitVec2(const char* base, s32 off) {
-    fifoF(*(f32*)(base + off));
-    fifoF(*(f32*)(base + off + 4));
-}
-// out = M[ref->unk24[bonePos * stride]] * v, no translation.
-static void emitBone(Self* a, Ref* ref, s32 stride, const char* vec, s32 bonePos) {
-    Vec3* v = (Vec3*)vec;
-    u8 bi = ref->unk24[bonePos * stride];
-    f32* m = a->unk50 + bi * 16;
-    fifoF(m[0] * v->unk0 + m[4] * v->unk4 + m[8] * v->unk8);
-    fifoF(m[1] * v->unk0 + m[5] * v->unk4 + m[9] * v->unk8);
-    fifoF(m[2] * v->unk0 + m[6] * v->unk4 + m[10] * v->unk8);
+#pragma always_inline on
+
+// FIFO writes (retail stores to the GX write FIFO at 0xCC008000).
+static inline void fifoF32(f32 v) { *(volatile f32*)0xCC008000 = v; }
+static inline void fifoU32(u32 v) { *(volatile u32*)0xCC008000 = v; }
+static inline void fifoU8(u32 v) { *(volatile u8*)0xCC008000 = (u8)v; }
+static inline void fifoU16(u32 v) { *(volatile u16*)0xCC008000 = (u16)v; }
+
+static inline void emitVec3(const f32* v) {
+    fifoF32(v[0]);
+    fifoF32(v[1]);
+    fifoF32(v[2]);
 }
 
-// One streamed vertex: pos, normal group, colour, tex0; each group falls
-// back to a single byte/halfword write of `fallback` when !has.
-static void emitStreamed(s32 has, s32 byteMode, u32 fmt, const char* pos,
-                         const char* nrmA, const char* nrmB, const char* nrmC,
-                         const char* color, const char* tex0, s32 off12,
-                         s32 fallback) {
-    if ((fmt & 1) != 0) {
-        if (has != 0) {
-            emitVec3(pos, off12);
-        } else {
-            fifoFall(fallback, byteMode);
-        }
-    }
-    if ((fmt & 0x102) != 0) {
-        if (has != 0) {
-            emitVec3(nrmA, off12);
-            if ((fmt & 0x100) != 0) {
-                emitVec3(nrmB, off12);
-                emitVec3(nrmC, off12);
-            }
-        } else {
-            fifoFall(fallback, byteMode);
-        }
-    }
-    if ((fmt & 4) != 0) {
-        if (has != 0) {
-            fifoF(*(f32*)(color + fallback * 4));
-        } else {
-            fifoFall(fallback, byteMode);
-        }
-    }
-    if ((fmt & 8) != 0) {
-        if (has != 0) {
-            emitVec2(tex0, fallback * 8);
-        } else {
-            fifoFall(fallback, byteMode);
-        }
-    }
+// One dummy attribute group: the vertex index as u8 or u16.
+static inline void emitDummy(s32 value, s32 smallIndex) {
+    if (smallIndex != 0)
+        fifoU8((u32)value);
+    else
+        fifoU16((u32)value);
 }
 
-extern "C" void fn_800B4F90(Self* a, s32 count, s32 start, s32 mode) {
-    Ref* ref;
-    Stream* stream;
-    char* posStream;
-    char* nrmA;
-    char* colorStream;
-    char* tex0Stream;
-    char* nrmB;
-    char* nrmC;
-    s32 has;
-    s32 byteMode;
-    u32 fmt;
-    u32 flagWord;
+// Normal rotated by the first bone matrix (retail paired-single block):
+// out = M[bone] * in, upper 3x3 only, bone = bones[slot * stride].
+static inline void emitRotatedNormal(f32* mats, u8* bones, s32 stride, s32 slot, const f32* in) {
+    const f32* m = mats + bones[slot * stride] * 16;
+    fifoF32(m[0] * in[0] + m[4] * in[1] + m[8] * in[2]);
+    fifoF32(m[1] * in[0] + m[5] * in[1] + m[9] * in[2]);
+    fifoF32(m[2] * in[0] + m[6] * in[1] + m[10] * in[2]);
+}
 
-    // Stream getters on the material ref; each reloads ref/stream, and the
-    // flag-gated ones publish through the vtable slot 0x58 call.
-    stream = a->unk42C->unk8;
-    posStream = stream->unk0;
-    if (stream->unk4 != 0) {
-        (void)a->unk42C->unk0->unk58(a->unk42C);
-        nrmA = a->unk42C->unk8->unk4;
-    } else {
-        nrmA = 0;
+// Ref vtable slot 0x58 returns a pointer to a flags word.
+static inline u32* refFlags(Ref* ref) {
+    return (u32*)((u32* (*)(Ref*))ref->vtable[0x58 / 4])(ref);
+}
+
+// Self vtable slot 0x340. The retail call sites set only r3/r4; there is
+// no third argument in the asm (r5 holds a stale register at the second
+// call site), so both helpers take exactly the two traced arguments.
+static inline s32 self340Int(Self* self, s32 arg) {
+    return ((s32 (*)(Self*, s32))self->vtable[0x340 / 4])(self, arg);
+}
+static inline s32 self340Ptr(Self* self, f32* arg) {
+    return ((s32 (*)(Self*, f32*))self->vtable[0x340 / 4])(self, arg);
+}
+
+// One sprite quad: a triangle strip of four corners around the centre,
+// with (0,0) (0,1) (1,0) (1,1) texcoords and, for the colour formats, a
+// dummy index-colour after each position.
+static inline void emitSpriteQuad(Self* self, const V3* centre, f32 hx, f32 hy,
+                                  s32 dummyColour, s32 smallIndex, s32 globalIndex) {
+    f32 x = centre->x;
+    f32 y = centre->y;
+    f32 z = centre->z;
+    GXBegin(0x98, self->vtxFmt550, 4);
+    fifoF32(x - hx); fifoF32(y + hy); fifoF32(z);
+    if (dummyColour != 0) emitDummy(globalIndex, smallIndex);
+    fifoF32(0.0f); fifoF32(0.0f);
+    fifoF32(x - hx); fifoF32(y - hy); fifoF32(z);
+    if (dummyColour != 0) emitDummy(globalIndex, smallIndex);
+    fifoF32(0.0f); fifoF32(1.0f);
+    fifoF32(x + hx); fifoF32(y + hy); fifoF32(z);
+    if (dummyColour != 0) emitDummy(globalIndex, smallIndex);
+    fifoF32(1.0f); fifoF32(0.0f);
+    fifoF32(x + hx); fifoF32(y - hy); fifoF32(z);
+    if (dummyColour != 0) emitDummy(globalIndex, smallIndex);
+    fifoF32(1.0f); fifoF32(1.0f);
+}
+
+extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
+    f32* posBase;
+    f32* nrmBase;
+    u32* colourBase;
+    f32* tex0Base;
+    f32* tanBase;
+    f32* bitanBase;
+
+    {
+        Ref* ref = self->ref42C;
+        posBase = ref->attrs->f[0] != 0 ? (f32*)ref->attrs->f[0] : (f32*)0;
     }
-    colorStream = a->unk42C->unk8->unk8;
-    tex0Stream = a->unk42C->unk8->unk2C;
-    if (a->unk42C->unk8->unk44 != 0) {
-        if ((*a->unk42C->unk0->unk58(a->unk42C) & 0x400000) != 0) {
-            nrmB = a->unk42C->unk8->unk4 + 0xC;
+    {
+        // Retail selects between two loads of the same +4 stream pointer
+        // on this flag bit; both arms yield that pointer. The vcall is
+        // still issued (stream selection may have side effects).
+        Ref* ref = self->ref42C;
+        if (ref->attrs->f[1] != 0) {
+            u32* w = refFlags(ref);
+            if ((*w & 0x400000U) != 0)
+                nrmBase = (f32*)self->ref42C->attrs->f[1];
+            else
+                nrmBase = (f32*)self->ref42C->attrs->f[1];
         } else {
-            nrmB = 0;
+            nrmBase = (f32*)0;
         }
-    } else {
-        nrmB = 0;
     }
-    if (a->unk42C->unk8->unk48 != 0) {
-        if ((*a->unk42C->unk0->unk58(a->unk42C) & 0x800000) != 0) {
-            nrmC = a->unk42C->unk8->unk4 + 0x18;
+    {
+        Ref* ref = self->ref42C;
+        colourBase = ref->attrs->f[2] != 0 ? (u32*)ref->attrs->f[2] : (u32*)0;
+    }
+    {
+        Ref* ref = self->ref42C;
+        tex0Base = ref->attrs->f[11] != 0 ? (f32*)ref->attrs->f[11] : (f32*)0;
+    }
+    {
+        Ref* ref = self->ref42C;
+        if (ref->attrs->f[17] != 0) {
+            u32* w = refFlags(ref);
+            if ((*w & 0x400000U) != 0)
+                tanBase = (f32*)((char*)self->ref42C->attrs->f[1] + 0xC);
+            else
+                tanBase = (f32*)0;
         } else {
-            nrmC = 0;
+            tanBase = (f32*)0;
         }
-    } else {
-        nrmC = 0;
+    }
+    {
+        Ref* ref = self->ref42C;
+        if (ref->attrs->f[18] != 0) {
+            u32* w = refFlags(ref);
+            if ((*w & 0x800000U) != 0)
+                bitanBase = (f32*)((char*)self->ref42C->attrs->f[1] + 0x18);
+            else
+                bitanBase = (f32*)0;
+        } else {
+            bitanBase = (f32*)0;
+        }
     }
 
-    if (count == 0) {
+    if (count == 0)
         return;
-    }
-    ref = a->unk42C;
-    has = 0;
-    if (a->unk448 != -1 && a->unk6AC == 0) {
-        has = 1;
-    }
-    byteMode = ref->unkC < 0xFF;
-    (void)a->vtable->unk340(a, ref->unkC);
-    lbl_8023A278[2] = lbl_8023A278[2] + (f32)count;
-    flagWord = a->vtable->unk340(a, (u32)(u32*)lbl_8023A278);
 
-    if (a->unk558 != 0) {
-        // Chunked quad expansion through the conversion ring buffer.
-        u8 sp48buf[0x180];
-        u8 sp8buf[0x40];
-        Conv* conv;
-        char* quadPos;
-        s32 remaining;
-        s32 cur;
+    s32 useReal = 0;
+    if (self->f448 != -1 && self->f6AC == 0)
+        useReal = 1;
 
-        fn_80007024(sp48buf, (void*)&fn_800B8BC0, 0, 0xC, 0x20);
-        conv = a->unk454;
-        fn_800A6E3C(sp8buf, conv->unk10 + ((conv->unk8 - 1) << 6), conv->unk10);
-        quadPos = a->unk42C->unk8->unk0;
-        remaining = count;
-        cur = start;
+    Ref* ref = self->ref42C;
+    s32 smallIndex = (u32)ref->indexSpace < 255U ? 1 : 0;
+    self340Int(self, ref->indexSpace);
+    lbl_8023A278[2] += (f32)count;
+    s32 flag340 = self340Ptr(self, lbl_8023A278);
+
+    if (self->sprite558 != 0) {
+        V3 buf[32];
+        f32 mat[16];
+        fn_80007024(buf, (void*)&fn_800B8BC0, (void*)0, 0xC, 0x20);
+        MatList* list = self->list454;
+        fn_800A6E3C(mat, list->mats + (list->count - 1) * 16);
+        f32* centres = (f32*)self->ref42C->attrs->f[0];
+        f32* sizes = (f32*)self->ref42C->attrs->f[15];
+        s32 format = self->format554;
+        s32 remaining = count;
+        s32 first = start;
         while (remaining > 0) {
             s32 chunk = remaining > 0x20 ? 0x20 : remaining;
-            s32 j;
-
-            fn_800A8D9C(sp8buf, quadPos + cur * 0xC, sp48buf, chunk);
-            fmt = a->unk554;
-            switch (fmt) {
-            case 0x1:
-            case 0x5:
-            case 0x41:
-            case 0x45:
-            case 0x81:
-            case 0x85:
-                for (j = 0; j < chunk; j++) {
-                    Vec3* p = (Vec3*)(sp48buf + j * 0xC);
-                    f32 ox;
-                    f32 oy;
-                    s32 withColor;
-
-                    withColor = (fmt & 4) != 0;
-                    if (fmt == 0x1 || fmt == 0x5) {
-                        ox = a->unk55C;
-                        oy = a->unk55C;
-                    } else if (fmt == 0x41 || fmt == 0x45) {
-                        f32* pair = (f32*)(a->unk42C->unk8->unk3C + (cur + j) * 8);
-                        ox = pair[0];
-                        oy = pair[1];
-                    } else {
-                        ox = *(f32*)(a->unk42C->unk8->unk3C + (cur + j) * 4);
-                        oy = ox;
-                    }
-                    GXBegin(0x98, a->unk550, 4);
-                    fifoF(p->unk0 - ox);
-                    fifoF(p->unk4 + oy);
-                    fifoF(p->unk8);
-                    if (withColor != 0) {
-                        fifoFall(cur + j, byteMode);
-                    }
-                    fifoF(0.0f);
-                    fifoF(0.0f);
-                    fifoF(p->unk0 - ox);
-                    fifoF(p->unk4 - oy);
-                    fifoF(p->unk8);
-                    if (withColor != 0) {
-                        fifoFall(cur + j, byteMode);
-                    }
-                    fifoF(0.0f);
-                    fifoF(1.0f);
-                    fifoF(p->unk0 + ox);
-                    fifoF(p->unk4 + oy);
-                    fifoF(p->unk8);
-                    if (withColor != 0) {
-                        fifoFall(cur + j, byteMode);
-                    }
-                    fifoF(1.0f);
-                    fifoF(0.0f);
-                    fifoF(p->unk0 + ox);
-                    fifoF(p->unk4 - oy);
-                    fifoF(p->unk8);
-                    if (withColor != 0) {
-                        fifoFall(cur + j, byteMode);
-                    }
-                    fifoF(1.0f);
-                    fifoF(1.0f);
+            fn_800A8D9C(mat, centres + first * 3, buf, chunk);
+            for (s32 i = 0; i < chunk; i++) {
+                s32 global = first + i;
+                switch (format) {
+                case 0x1:
+                    emitSpriteQuad(self, &buf[i], self->spriteHalf55C, self->spriteHalf55C, 0, smallIndex, global);
+                    break;
+                case 0x5:
+                    emitSpriteQuad(self, &buf[i], self->spriteHalf55C, self->spriteHalf55C, 1, smallIndex, global);
+                    break;
+                case 0x41:
+                    emitSpriteQuad(self, &buf[i], sizes[global * 2], sizes[global * 2 + 1], 0, smallIndex, global);
+                    break;
+                case 0x81:
+                    emitSpriteQuad(self, &buf[i], sizes[global], sizes[global], 0, smallIndex, global);
+                    break;
+                case 0x45:
+                    emitSpriteQuad(self, &buf[i], sizes[global * 2], sizes[global * 2 + 1], 1, smallIndex, global);
+                    break;
+                case 0x85:
+                    emitSpriteQuad(self, &buf[i], sizes[global], sizes[global], 1, smallIndex, global);
+                    break;
+                default:
+                    break;
                 }
-                break;
-            default:
-                break;
             }
             remaining -= chunk;
-            cur += chunk;
+            first += chunk;
         }
         return;
     }
 
-    if (a->unk430 != 0) {
-        // Indexed path.
-        char* idxBase;
-        s32 boneStride;
-        s32 i;
-
-        idxBase = a->unk430->unkC;
-        fmt = a->unk554;
-        boneStride = 0;
-        if ((u8)flagWord != 0) {
-            boneStride = (s32)((*ref->unk0->unk58(ref) >> 4) & 0xF);
+    if (self->idx430 != (IdxObj*)0) {
+        u16* indices = self->idx430->indices;
+        u32 format = (u32)self->format554;
+        s32 stride = 0;
+        if ((u8)flag340 != 0) {
+            u32* w = refFlags(self->ref42C);
+            stride = (s32)((*w >> 4) & 0xF);
         }
-        if (count >= 0xFFFF) {
+        if (count >= 0xFFFF)
             count = 0xFFFE;
-        }
-        GXBegin(mode, a->unk550, (u16)count);
-        if ((fmt & 0x40000000) != 0) {
-            s32 texcount = (s32)((ref->unk34 >> 3) & 7);
-
-            for (i = 0; i < count; i++) {
-                s32 g = start + i;
-                s32 idx = *(u16*)(idxBase + g * 2);
-                s32 k;
-
-                if ((fmt & 0x10) != 0) {
-                    emitVec3((char*)a->unk560, i * 0xC);
-                } else if (has != 0) {
-                    emitVec3(posStream, idx * 0xC);
+        GXBegin(mode, self->vtxFmt550, (u16)count);
+        if ((format & 0x40000000U) != 0) {
+            s32 texCount = (s32)((self->ref42C->flags34 >> 3) & 7);
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if ((format & 0x10U) != 0) {
+                    emitVec3(self->scratch560 + (i - start) * 3);
+                } else if (useReal != 0) {
+                    emitVec3(posBase + idx * 3);
                 } else {
-                    fifoFall(idx, byteMode);
+                    emitDummy(idx, smallIndex);
                 }
-                if ((fmt & 0x102) != 0) {
-                    if (has != 0) {
-                        emitVec3(nrmA, idx * 0xC);
-                        if ((fmt & 0x100) != 0) {
-                            emitVec3(nrmB, idx * 0xC);
-                            emitVec3(nrmC, idx * 0xC);
+                if ((format & 0x102U) != 0) {
+                    if (useReal != 0) {
+                        emitVec3(nrmBase + idx * 3);
+                        if ((format & 0x100U) != 0) {
+                            emitVec3(tanBase + idx * 3);
+                            emitVec3(bitanBase + idx * 3);
                         }
                     } else {
-                        fifoFall(idx, byteMode);
+                        emitDummy(idx, smallIndex);
                     }
-                } else if ((fmt & 0x20) != 0) {
-                    emitBone(a, ref, boneStride, nrmA + idx * 0xC, idx);
-                } else if ((fmt & 0x200) != 0) {
-                    for (k = 0; k < 3; k++) {
-                        emitBone(a, ref, boneStride, nrmA + idx * 0x24 + k * 0xC, idx);
-                    }
+                } else if ((format & 0x20U) != 0) {
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + idx * 3);
+                } else if ((format & 0x200U) != 0) {
+                    for (s32 k = 0; k < 3; k++)
+                        emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + (idx * 3 + k) * 3);
                 }
-                if ((fmt & 4) != 0) {
-                    if (has != 0) {
-                        fifoF(*(f32*)(colorStream + idx * 4));
-                    } else {
-                        fifoFall(idx, byteMode);
-                    }
+                if ((format & 4U) != 0) {
+                    if (useReal != 0)
+                        fifoU32(colourBase[idx]);
+                    else
+                        emitDummy(idx, smallIndex);
                 }
-                for (k = 0; k < texcount; k++) {
-                    if (has != 0) {
-                        char* tp = *(char**)((char*)ref->unk8 + (k + 0xB) * 4);
-                        emitVec2(tp, idx * 8);
+                for (s32 k = 0; k < texCount; k++) {
+                    if (useReal != 0) {
+                        const f32* tp = (const f32*)((char*)self->ref42C->attrs->f[11 + k] + idx * 8);
+                        fifoF32(tp[0]);
+                        fifoF32(tp[1]);
                     } else {
-                        fifoFall(idx, byteMode);
+                        emitDummy(idx, smallIndex);
                     }
                 }
             }
             return;
         }
-        switch (fmt & 0xBFFFFFFF) {
+        switch (format & 0xBFFFFFFFU) {
         case 0x1:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) emitVec3(posBase + idx * 3);
+                else emitDummy(idx, smallIndex);
+            }
+            return;
         case 0x3:
-        case 0x5:
-        case 0x7:
-        case 0x9:
-        case 0xB:
-        case 0xD:
-        case 0xF:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) { emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3); }
+                else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
         case 0x101:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) { emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3); emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
+                else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
+        case 0x5:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoU32(colourBase[idx]); }
+                else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
         case 0x105:
+        case 0x7:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) {
+                    emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
+                    fifoU32(colourBase[idx]);
+                } else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
+        case 0x9:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]); }
+                else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
         case 0x109:
+        case 0xB:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) {
+                    emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
+                    fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]);
+                } else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
+        case 0xD:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoU32(colourBase[idx]); fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]); }
+                else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
+            }
+            return;
         case 0x10D:
-            for (i = 0; i < count; i++) {
-                s32 idx = *(u16*)(idxBase + (start + i) * 2);
-                emitStreamed(has, byteMode, fmt, posStream, nrmA, nrmB, nrmC,
-                             colorStream, tex0Stream, idx * 0xC, idx);
+        case 0xF:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                if (useReal != 0) {
+                    emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
+                    fifoU32(colourBase[idx]);
+                    fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]);
+                } else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
             }
-            break;
+            return;
         case 0x10:
-        case 0x14:
-        case 0x18:
-        case 0x1C:
-        case 0x30:
-        case 0x34:
-        case 0x38:
-        case 0x3C:
+            for (s32 i = start; i < start + count; i++)
+                emitVec3(self->scratch560 + (i - start) * 3);
+            return;
         case 0x210:
-        case 0x214:
-        case 0x218:
-        case 0x21C:
-            for (i = 0; i < count; i++) {
-                s32 idx = *(u16*)(idxBase + (start + i) * 2);
-                s32 k;
-
-                emitVec3((char*)a->unk560, i * 0xC);
-                if ((fmt & 0x200) != 0) {
-                    for (k = 0; k < 3; k++) {
-                        emitBone(a, ref, boneStride, nrmA + idx * 0x24 + k * 0xC, idx);
-                    }
-                } else if ((fmt & 0x20) != 0) {
-                    emitBone(a, ref, boneStride, nrmA + idx * 0xC, idx);
-                }
-                if ((fmt & 4) != 0) {
-                    fifoFall(idx, byteMode);
-                }
-                if ((fmt & 8) != 0) {
-                    fifoFall(idx, byteMode);
-                }
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + (idx * 3 + k) * 3);
             }
-            break;
+            return;
+        case 0x30:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + idx * 3);
+            }
+            return;
+        case 0x14:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x34:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + idx * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x214:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + (idx * 3 + k) * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x18:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x38:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + idx * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x218:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + (idx * 3 + k) * 3);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x1C:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(idx, smallIndex);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x3C:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + idx * 3);
+                emitDummy(idx, smallIndex);
+                emitDummy(idx, smallIndex);
+            }
+            return;
+        case 0x21C:
+            for (s32 i = start; i < start + count; i++) {
+                u16 idx = indices[i];
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, idx, nrmBase + (idx * 3 + k) * 3);
+                emitDummy(idx, smallIndex);
+                emitDummy(idx, smallIndex);
+            }
+            return;
         default:
-            break;
+            return;
         }
-        return;
     }
 
-    // Sequential path.
     {
-        s32 boneStride;
-        s32 i;
-
-        if (count >= 0xFFFF) {
+        u32 format = (u32)self->format554;
+        if (count >= 0xFFFF)
             count = 0xFFFE;
+        GXBegin(mode, self->vtxFmt550, (u16)count);
+        s32 stride = 0;
+        if ((u8)flag340 != 0) {
+            u32* w = refFlags(self->ref42C);
+            stride = (s32)((*w >> 4) & 0xF);
         }
-        fmt = a->unk554;
-        GXBegin(mode, a->unk550, (u16)count);
-        boneStride = 0;
-        if ((u8)flagWord != 0) {
-            boneStride = (s32)((*ref->unk0->unk58(ref) >> 4) & 0xF);
-        }
-        if ((fmt & 0x10) != 0) {
-            s32 off = start * boneStride;
-
-            if (a->unk564 < count) {
-                a->unk564 = count;
-                a->unk560 = (Vec3*)fn_8005A8B4(a)->vtbl->unkC4(a->unk560, a->unk564 * 0xC);
+        if ((format & 0x10U) != 0) {
+            if (self->scratchCap564 < count) {
+                self->scratchCap564 = count;
+                void* ctx = fn_8005A8B4(self);
+                self->scratch560 = (f32*)((void* (*)(void*, void*, s32))(*(void***)ctx)[0xC4 / 4])(ctx, self->scratch560, self->scratchCap564 * 0xC);
             }
-            if (boneStride != 1) {
-                fn_800B4188((Vec3*)(posStream + start * 0xC), count, a->unk50,
-                            ref->unk20 + off * 4, ref->unk24 + off, boneStride, a->unk560);
+            s32 off = start * stride;
+            if (stride != 1) {
+                fn_800B4188(posBase + start * 3, count, self->mats,
+                            self->ref42C->weights + off,
+                            self->ref42C->boneIndices + off, stride, self->scratch560);
             } else {
-                fn_800B4284((Vec3*)(posStream + start * 0xC), count, a->unk50,
-                            ref->unk24 + off, boneStride, a->unk560);
+                fn_800B4284(posBase + start * 3, count, self->mats,
+                            self->ref42C->boneIndices + off, stride, self->scratch560);
             }
         }
-        if ((fmt & 0x40000000) != 0) {
-            s32 texcount = (s32)((ref->unk34 >> 3) & 7);
-
-            for (i = 0; i < count; i++) {
-                s32 g = start + i;
-                s32 k;
-
-                if ((fmt & 0x10) != 0) {
-                    emitVec3((char*)a->unk560, i * 0xC);
-                } else if (has != 0) {
-                    emitVec3(posStream, g * 0xC);
+        if ((format & 0x40000000U) != 0) {
+            s32 texCount = (s32)((self->ref42C->flags34 >> 3) & 7);
+            for (s32 i = start; i < start + count; i++) {
+                if ((format & 0x10U) != 0) {
+                    emitVec3(self->scratch560 + (i - start) * 3);
+                } else if (useReal != 0) {
+                    emitVec3(posBase + i * 3);
                 } else {
-                    fifoFall(g, byteMode);
+                    emitDummy(i, smallIndex);
                 }
-                if ((fmt & 0x102) != 0) {
-                    if (has != 0) {
-                        emitVec3(nrmA, g * 0xC);
-                        if ((fmt & 0x100) != 0) {
-                            emitVec3(nrmB, g * 0xC);
-                            emitVec3(nrmC, g * 0xC);
+                if ((format & 0x102U) != 0) {
+                    if (useReal != 0) {
+                        emitVec3(nrmBase + i * 3);
+                        if ((format & 0x100U) != 0) {
+                            emitVec3(tanBase + i * 3);
+                            emitVec3(bitanBase + i * 3);
                         }
                     } else {
-                        fifoFall(g, byteMode);
+                        emitDummy(i, smallIndex);
                     }
-                } else if ((fmt & 0x20) != 0) {
-                    emitBone(a, ref, boneStride, nrmA + g * 0xC, g);
-                } else if ((fmt & 0x200) != 0) {
-                    for (k = 0; k < 3; k++) {
-                        emitBone(a, ref, boneStride, nrmA + g * 0x24 + k * 0xC, g);
-                    }
+                } else if ((format & 0x20U) != 0) {
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + i * 3);
+                } else if ((format & 0x200U) != 0) {
+                    for (s32 k = 0; k < 3; k++)
+                        emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + (i * 3 + k) * 3);
                 }
-                if ((fmt & 4) != 0) {
-                    if (has != 0) {
-                        fifoF(*(f32*)(colorStream + g * 4));
-                    } else {
-                        fifoFall(g, byteMode);
-                    }
+                if ((format & 4U) != 0) {
+                    if (useReal != 0)
+                        fifoU32(colourBase[i]);
+                    else
+                        emitDummy(i, smallIndex);
                 }
-                for (k = 0; k < texcount; k++) {
-                    if (has != 0) {
-                        char* tp = *(char**)((char*)ref->unk8 + (k + 0xB) * 4);
-                        emitVec2(tp, g * 8);
+                for (s32 k = 0; k < texCount; k++) {
+                    if (useReal != 0) {
+                        const f32* tp = (const f32*)((char*)self->ref42C->attrs->f[11 + k] + i * 8);
+                        fifoF32(tp[0]);
+                        fifoF32(tp[1]);
                     } else {
-                        fifoFall(g, byteMode);
+                        emitDummy(i, smallIndex);
                     }
                 }
             }
             return;
         }
-        switch (fmt & 0xBFFFFFFF) {
+        switch (format & 0xBFFFFFFFU) {
         case 0x1:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) emitVec3(posBase + i * 3);
+                else emitDummy(i, smallIndex);
+            }
+            return;
         case 0x3:
-        case 0x5:
-        case 0x7:
-        case 0x9:
-        case 0xB:
-        case 0xD:
-        case 0xF:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) { emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3); }
+                else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
         case 0x101:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) { emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3); emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
+                else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
+        case 0x5:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) { emitVec3(posBase + i * 3); fifoU32(colourBase[i]); }
+                else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
         case 0x105:
+        case 0x7:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) {
+                    emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
+                    fifoU32(colourBase[i]);
+                } else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
+        case 0x9:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) { emitVec3(posBase + i * 3); fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]); }
+                else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
         case 0x109:
+        case 0xB:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) {
+                    emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
+                    fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]);
+                } else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
+        case 0xD:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) { emitVec3(posBase + i * 3); fifoU32(colourBase[i]); fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]); }
+                else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
+            }
+            return;
         case 0x10D:
-            for (i = 0; i < count; i++) {
-                s32 g = start + i;
-                emitStreamed(has, byteMode, fmt, posStream, nrmA, nrmB, nrmC,
-                             colorStream, tex0Stream, g * 0xC, g);
+        case 0xF:
+            for (s32 i = start; i < start + count; i++) {
+                if (useReal != 0) {
+                    emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3);
+                    if ((format & 0x100U) != 0) { emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
+                    fifoU32(colourBase[i]);
+                    fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]);
+                } else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
             }
-            break;
+            return;
         case 0x10:
-        case 0x14:
-        case 0x18:
-        case 0x1C:
-        case 0x30:
-        case 0x34:
-        case 0x38:
-        case 0x3C:
+            for (s32 i = start; i < start + count; i++)
+                emitVec3(self->scratch560 + (i - start) * 3);
+            return;
         case 0x210:
-        case 0x214:
-        case 0x218:
-        case 0x21C:
-            for (i = 0; i < count; i++) {
-                s32 g = start + i;
-                s32 k;
-
-                emitVec3((char*)a->unk560, i * 0xC);
-                if ((fmt & 0x200) != 0) {
-                    for (k = 0; k < 3; k++) {
-                        emitBone(a, ref, boneStride, nrmA + g * 0x24 + k * 0xC, g);
-                    }
-                } else if ((fmt & 0x20) != 0) {
-                    emitBone(a, ref, boneStride, nrmA + g * 0xC, g);
-                }
-                if ((fmt & 4) != 0) {
-                    fifoFall(g, byteMode);
-                }
-                if ((fmt & 8) != 0) {
-                    fifoFall(g, byteMode);
-                }
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + (i * 3 + k) * 3);
             }
-            break;
+            return;
+        case 0x30:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + i * 3);
+            }
+            return;
+        case 0x14:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x34:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + i * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x214:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + (i * 3 + k) * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x18:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x38:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + i * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x218:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + (i * 3 + k) * 3);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x1C:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitDummy(i, smallIndex);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x3C:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + i * 3);
+                emitDummy(i, smallIndex);
+                emitDummy(i, smallIndex);
+            }
+            return;
+        case 0x21C:
+            for (s32 i = start; i < start + count; i++) {
+                emitVec3(self->scratch560 + (i - start) * 3);
+                for (s32 k = 0; k < 3; k++)
+                    emitRotatedNormal(self->mats, self->ref42C->boneIndices, stride, i, nrmBase + (i * 3 + k) * 3);
+                emitDummy(i, smallIndex);
+                emitDummy(i, smallIndex);
+            }
+            return;
         default:
-            break;
+            return;
         }
     }
 }
