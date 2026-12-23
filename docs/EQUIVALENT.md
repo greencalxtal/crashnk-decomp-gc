@@ -2986,3 +2986,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_22eac0.cpp` | `fn_1_22EFD8` | 376 | 90.4 | register allocation and inline handle assignment differ; same calls and refcounting |
 | `rel/rel_22eac0.cpp` | `fn_1_22F150` | 616 | 78.1 | constant addressing, clamp register use and scheduling differ (audit lfd note is the int-to-float constant loaded via a reloc); same vertex data |
 | `rel/rel_22eac0.cpp` | `fn_1_22F3B8` | 420 | 84.6 | handle copy codegen differs; same type check, ratio and result |
+| `rel/rel_20ac40.cpp` | `fn_1_20AC40` | 292 | 95.3 | the inline constructor keeps a second copy of this in r30 for the array constructions; same stores and calls |
+| `rel/rel_20ae10.cpp` | `fn_1_20AF04` | 548 | 99.1 | the counted-array release at +8 loads the data pointer and uses negative offsets instead of forming the header pointer first |
