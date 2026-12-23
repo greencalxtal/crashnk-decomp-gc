@@ -3299,3 +3299,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_18fc1c.cpp` | `fn_1_18FC1C` | 204 | 93.7 | lbl_1_data_20160 base rematerialised per use (lis/addi), register choice differs |
 | `rel/rel_18fd90.cpp` | `fn_1_18FD90` | 332 | 97.7 | bss base register and call-argument registers differ from retail (r11 base, r4 reused); same calls and arguments |
 | `rel/rel_19014c.cpp` | `fn_1_19014C` | 332 | 97.7 | bss base register differs from retail (r12 base); same calls and arguments |
+| `rel/rel_1903a8.cpp` | `fn_1_1903A8` | 904 | 79.2 | the four text-registration blocks are one static helper here; retail inlines each block, so the instruction layout and register use differ |
+| `rel/rel_1903a8.cpp` | `fn_1_190730` | 188 | 86.2 | retail reads obj+globals offset before the null test; C returns 0 for a null object; register choice differs |
