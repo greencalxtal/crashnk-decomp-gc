@@ -15,6 +15,6 @@ extern "C" void fn_1_21DB90() {
     FRt* m = lbl_1_bss_5E554;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x388, 2);
-    fn_80045A94(fn_80056674(m, idx), 0x14);
+    fn_80045A94((FField*)fn_80056674(m, idx), 0x14);
     fn_80056738(m, str + 0x3AC, str + 0x3B4, str + 0x3BC, idx);
 }

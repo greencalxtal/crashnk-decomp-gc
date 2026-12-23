@@ -40,12 +40,12 @@ extern "C" void fn_1_21CC24() {
     FRt* m = lbl_1_bss_5E4E8[0];
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x134, 0xD);
-    fn_8003A1D4(fn_80056674(m, idx), lbl_1_rodata_17888);
-    fn_80071A18(fn_80056674(m, idx + 1), 1);
-    fn_80071A18(fn_80056674(m, idx + 2), 1);
-    fn_8003A1D4(fn_80056674(m, idx + 3), lbl_1_rodata_1788C);
-    fn_8003A1D4(fn_80056674(m, idx + 4), lbl_1_rodata_17890);
-    fn_8003A1D4(fn_80056674(m, idx + 5), lbl_1_rodata_17890);
+    fn_8003A1D4((FField*)fn_80056674(m, idx), lbl_1_rodata_17888);
+    fn_80071A18((FField*)fn_80056674(m, idx + 1), 1);
+    fn_80071A18((FField*)fn_80056674(m, idx + 2), 1);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 3), lbl_1_rodata_1788C);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 4), lbl_1_rodata_17890);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 5), lbl_1_rodata_17890);
     ((ArcField*)fn_80056674(m, idx + 6))->f26 = 0;
     ArcField* f = (ArcField*)fn_80056674(m, idx + 7);
     setType(f, &lbl_80239380);

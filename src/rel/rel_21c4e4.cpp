@@ -81,8 +81,8 @@ extern "C" void fn_1_21C4E4() {
     FRt* m = lbl_1_bss_5E4AC[0];
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x24, 8);
-    fn_8003A1D4(fn_80056674(m, idx), lbl_1_rodata_17888);
-    fn_80045A94(fn_80056674(m, idx + 2), 1);
+    fn_8003A1D4((FField*)fn_80056674(m, idx), lbl_1_rodata_17888);
+    fn_80045A94((FField*)fn_80056674(m, idx + 2), 1);
     ((ArcField*)fn_80056674(m, idx + 3))->u34.word = 2;
     ArcField* f = (ArcField*)fn_80056674(m, idx + 7);
     if (lbl_1_bss_5E568 == 0) lbl_1_bss_5E568 = fn_800575B0(lbl_802329D0->f34);
