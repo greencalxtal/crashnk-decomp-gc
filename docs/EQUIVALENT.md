@@ -3249,3 +3249,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_18a960.cpp` | `fn_1_18A960` | 540 | 97.6 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
 | `rel/rel_18ac3c.cpp` | `fn_1_18AC3C` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
 | `rel/rel_18aebc.cpp` | `fn_1_18AEBC` | 216 | 76.8 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail; a failed allocation returns 0 where retail loads a stray word (unreached) |
+| `rel/rel_18afbc.cpp` | `fn_1_18AFBC` | 332 | 81.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
