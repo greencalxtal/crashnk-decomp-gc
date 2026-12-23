@@ -3520,3 +3520,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAA9C` | 472 | 55.9 | same flow (set init, triangle copy with vertex marks, kept-vertex append and index remap, set free); the temporaries retail stores on the stack for the mark calls are not reproduced; register allocation differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
+| `rel/rel_dab4.cpp` | `fn_1_DAB4` | 456 | 69.3 | vtable calls via byte-offset casts; copy loop and 0x578 release branch in C order, same calls (69%) |
+| `rel/rel_dab4.cpp` | `fn_1_DC7C` | 196 | 64.9 | same calls and order, codegen differs around the null test on lbl_34B8 (65%) |
+| `rel/rel_dab4.cpp` | `fn_1_DD40` | 344 | 75.0 | same five owner calls, register allocation differs across the E768 pair (75%) |
+| `rel/rel_dab4.cpp` | `fn_1_DE98` | 236 | 97.6 | n read as signed short (extsh), codegen order of the four teardown calls differs (98%) |
+| `rel/rel_dab4.cpp` | `fn_1_DFC8` | 124 | 96.6 | same calls, key kept as u32 and reloaded from the node; codegen differs (97%) |
+| `rel/rel_dab4.cpp` | `fn_1_E044` | 140 | 98.3 | same calls; the empty-stream branch is reordered by the compiler (98%) |
