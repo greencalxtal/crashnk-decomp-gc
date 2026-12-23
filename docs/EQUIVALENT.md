@@ -3044,3 +3044,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f58e8.cpp` | `fn_1_1F5F68` | 304 | 87.6 | handle construction and release codegen differs |
 | `rel/rel_1f58e8.cpp` | `fn_1_1F6098` | 1344 | 93.1 | handle codegen and virtual calls through casted slot pointers |
 | `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_218310.cpp` | `fn_1_2184B0` | 340 | 94.4 | register colouring: retail keeps the byte count in r30 and the write pointer in r29 (ours swapped); the align-up sum is reassociated (align + out - 1 against out + (align - 1)), same value |
