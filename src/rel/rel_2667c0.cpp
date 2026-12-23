@@ -70,6 +70,24 @@ void* fn_1_236CD0(u32 size, int align);
 void fn_1_236D24(void* p);
 }
 
+// std::fill_n as retail unrolled it; value is re-read for every element.
+static inline void fill(u16* out, const u16* value, u32 n) {
+    for (u32 blocks = n >> 3; blocks != 0; --blocks) {
+        out[0] = *value;
+        out[1] = *value;
+        out[2] = *value;
+        out[3] = *value;
+        out[4] = *value;
+        out[5] = *value;
+        out[6] = *value;
+        out[7] = *value;
+        out += 8;
+    }
+    for (n &= 7; n != 0; --n) {
+        *out++ = *value;
+    }
+}
+
 extern "C" void fn_1_2668D4(Vec2667* v, u16* pos, u32 n, u16* value) {
     if (n == 0) {
         return;
@@ -97,10 +115,7 @@ extern "C" void fn_1_2668D4(Vec2667* v, u16* pos, u32 n, u16* value) {
         if (after != 0) {
             memmove(end + n - after, pos, after * 2);
         }
-        u16* p = pos;
-        for (u32 left = n; left > 0; --left, ++p) {
-            *p = *source;
-        }
+        fill(pos, source, n);
         v->size += n;
     } else {
         u16* old = v->data;
@@ -115,9 +130,7 @@ extern "C" void fn_1_2668D4(Vec2667* v, u16* pos, u32 n, u16* value) {
         }
         v->data = (u16*)fn_1_236CD0(newCapacity * 2, 0xE);
         u16* out = v->data + index;
-        for (u32 left = n; left > 0; --left, ++out) {
-            *out = *value;
-        }
+        fill(out, value, n);
         if (old != 0) {
             memcpy(v->data, old, index * 2);
             u16* tail = old + index;

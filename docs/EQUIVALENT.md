@@ -3136,4 +3136,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_266624` | 104 | 96.2 | register use on the iterator copy |
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
-| `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 63.6 | retail unrolls the two u16 fill loops by 8; same stores, not unrolled here (audit flags the unrolled offsets) |
+| `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
