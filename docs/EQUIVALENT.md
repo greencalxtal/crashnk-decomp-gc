@@ -3085,3 +3085,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.4 | retail keeps dead stack temporaries of the direction vector math and loads the float constants once before the loop; same calls and stored values (the 0*c terms of the matrix product are folded) |
 | `rel/rel_20f8b0.cpp` | `fn_1_20F8B0` | 272 | 98.3 | name string release addresses the header through a different base register |
 | `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | r4/r5 swapped for the final meta pointer and callback address |
+| `rel/rel_204db4.cpp` | `fn_1_204DB4` | 232 | 98.2 | retail keeps a dead stack copy of the searched item (32-byte frame vs 16); same calls and logic |

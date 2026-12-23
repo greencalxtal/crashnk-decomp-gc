@@ -15772,7 +15772,7 @@ rel/twins/t_20387c.cpp:
 rel/rel_2038bc.cpp:
 	.text       start:0x002038BC end:0x00204DB4
 
-auto/tu_204db4.cpp:
+rel/rel_204db4.cpp:
 	.text       start:0x00204DB4 end:0x00204EDC
 
 rel/rel_204edc.cpp:
@@ -15784,7 +15784,7 @@ rel/rel_204ee4.cpp:
 rel/rel_204eec.cpp:
 	.text       start:0x00204EEC end:0x00204EF8
 
-auto/tu_204ef8.cpp:
+rel/rel_204ef8.cpp:
 	.text       start:0x00204EF8 end:0x00205430
 
 rel/rel_205430.cpp:
