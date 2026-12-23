@@ -3923,3 +3923,8 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8019145c.cpp` | `__GXSetTmemConfig` | 576 | 99.3 | switch branch layout and constant building differ; values match the retail BP writes |
 | `sdk/sdk_8019145c.cpp` | `fn_8019169C` | 156 | 92.8 | field inserts in a different order; the retail addi for tev+0x10 is scheduled early, the BP word is packed with rlwimi |
 | `sdk/sdk_8019145c.cpp` | `fn_80191738` | 352 | 19.2 | float-to-int temporaries and register choice differ (retail spills via 0x6C..0x74 stack slots in a fixed order) |
+| `rel/rel_2eb680.cpp` | `fn_1_2EB680` | 788 | 22.1 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EB994` | 1140 | 13.6 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EBE08` | 684 | 15.9 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
