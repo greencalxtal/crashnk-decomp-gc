@@ -2897,3 +2897,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20e6e8.cpp` | `fn_1_20E8CC` | 176 | 88.8 | clamp constants reloaded in branches by retail |
 | `rel/rel_20e6e8.cpp` | `fn_1_20EACC` | 96 | 95.4 | register allocation and scheduling |
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
+| `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
