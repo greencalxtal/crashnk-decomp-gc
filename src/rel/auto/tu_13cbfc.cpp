@@ -45,6 +45,10 @@ struct CbZStream {
 
 extern "C" {
 extern CbBss lbl_1_bss_48BE8;
+extern void* lbl_1_bss_48BEC;
+extern void* lbl_1_bss_48BF0;
+extern void* lbl_1_bss_48C00;
+extern void* lbl_1_bss_48C04;
 extern char lbl_1_data_1B074[];
 extern char lbl_1_data_1B114[];
 extern char lbl_1_data_1B128[];
@@ -101,10 +105,10 @@ int fn_1_13CBFC(void* self, void* a, void* b, const char* c, void* d, int e, voi
 // file open through fn_1_13FDB8 and the fallback fn_1400F8.
 extern "C" int fn_1_13CBFC(void* self, void* a, void* b, const char* c, void* d, int e, void* f) {
     lbl_1_bss_48BE8.b00 = b;
-    lbl_1_bss_48BE8.b04 = d;
+    lbl_1_bss_48BEC = d;
     lbl_1_bss_48BE8.b0c = f;
-    lbl_1_bss_48BE8.b18 = *(void**)self;
-    lbl_1_bss_48BE8.b1c = fn_1_138148(*(void**)self, 0x10000);
+    lbl_1_bss_48C00 = *(void**)self;
+    lbl_1_bss_48C04 = fn_1_138148(*(void**)self, 0x10000);
     if (d != 0) {
         fn_1_13A368(lbl_1_data_1B074, c, 0xa0);
     }
@@ -128,7 +132,7 @@ extern "C" int fn_1_13CBFC(void* self, void* a, void* b, const char* c, void* d,
     }
     void* h = fn_1_13FDB8(tbl, &tbl[7], &tbl[12], d != 0 ? &tbl[2] : 0);
     if (h != 0) {
-        void* g4 = lbl_1_bss_48BE8.b1c;
+        void* g4 = lbl_1_bss_48C04;
         ((void (*)(void*))VT0(g4, 0xc))(g4);
         int code = fn_1_13E1B0(self, h);
         fn_1_13BC68(self, code);
@@ -136,7 +140,7 @@ extern "C" int fn_1_13CBFC(void* self, void* a, void* b, const char* c, void* d,
     }
     h = fn_1_1400F8(a, 0, 0, d != 0);
     if (h != 0) {
-        void* g4 = lbl_1_bss_48BE8.b1c;
+        void* g4 = lbl_1_bss_48C04;
         ((void (*)(void*))VT0(g4, 0xc))(g4);
         fn_1_13FF3C();
         int code = fn_1_13E1B0(self, h);
@@ -209,22 +213,22 @@ extern "C" int fn_1_13CFD8(int idx, void* a, int m) {
 }
 
 extern "C" void fn_1_13D090(void* x) {
-    void* g2 = lbl_1_bss_48BE8.b18;
+    void* g2 = lbl_1_bss_48C00;
     ((void (*)(void*, void*))VT0(g2, 0x1c))(g2, x);
 }
 
 extern "C" void fn_1_13D0CC(void* x) {
-    void* g2 = lbl_1_bss_48BE8.b18;
+    void* g2 = lbl_1_bss_48C00;
     ((void (*)(void*, void*))VT0(g2, 0x2c))(g2, x);
 }
 
 extern "C" int fn_1_13D108(void* arg) {
-    if (lbl_1_bss_48BE8.b08 != 0) {
+    if (lbl_1_bss_48BF0 != 0) {
         return 0;
     }
-    void* obj = lbl_1_bss_48BE8.b04;
+    void* obj = lbl_1_bss_48BEC;
     void* h = ((void* (*)(void*, void*, int))VT4(obj, 0x14))(obj, lbl_1_data_1B074, 0x57);
-    lbl_1_bss_48BE8.b08 = h;
+    lbl_1_bss_48BF0 = h;
     if (h == 0) {
         return 0;
     }
@@ -236,16 +240,16 @@ extern "C" int fn_1_13D108(void* arg) {
     if (ok) {
         return 1;
     }
-    inner = *(void**)lbl_1_bss_48BE8.b08;
+    inner = *(void**)lbl_1_bss_48BF0;
     if (inner != 0) {
         ((void (*)(void*))VT4(inner, 0x38))(inner);
     }
-    lbl_1_bss_48BE8.b08 = 0;
+    lbl_1_bss_48BF0 = 0;
     return 0;
 }
 
 extern "C" int fn_1_13D1F8(void) {
-    void* h = lbl_1_bss_48BE8.b08;
+    void* h = lbl_1_bss_48BF0;
     if (h == 0) {
         return 0;
     }
@@ -253,12 +257,12 @@ extern "C" int fn_1_13D1F8(void) {
     if (inner != 0) {
         ((void (*)(void*))VT4(inner, 0x38))(inner);
     }
-    lbl_1_bss_48BE8.b08 = 0;
+    lbl_1_bss_48BF0 = 0;
     return 1;
 }
 
 extern "C" int fn_1_13D25C(int a, int b) {
-    void* h = lbl_1_bss_48BE8.b08;
+    void* h = lbl_1_bss_48BF0;
     if (h == 0) {
         return 0;
     }
@@ -266,7 +270,7 @@ extern "C" int fn_1_13D25C(int a, int b) {
 }
 
 extern "C" int fn_1_13D2A4(int a, int b) {
-    void* h = lbl_1_bss_48BE8.b08;
+    void* h = lbl_1_bss_48BF0;
     if (h == 0) {
         return 0;
     }
@@ -278,7 +282,7 @@ extern "C" int fn_1_13D2A4(int a, int b) {
 }
 
 extern "C" int fn_1_13D308(int a) {
-    void* h = lbl_1_bss_48BE8.b08;
+    void* h = lbl_1_bss_48BF0;
     if (h == 0) {
         return -1;
     }
@@ -300,7 +304,7 @@ extern "C" int fn_1_13D37C(void* a, unsigned int b, void* c, unsigned int* outle
     s.avail_out = *outlen;
     s.zalloc = (void*)fn_1_13D5B0;
     s.zfree = (void*)fn_1_13D5EC;
-    ((void (*)(void*, int))VT0(lbl_1_bss_48BE8.b1c, 0x18))(lbl_1_bss_48BE8.b1c, 0);
+    ((void (*)(void*, int))VT0(lbl_1_bss_48C04, 0x18))(lbl_1_bss_48C04, 0);
     int r = fn_1_143804(&s, lbl_1_data_1B128, 0x38);
     if (r != 0) {
         return r;
@@ -356,12 +360,12 @@ extern "C" void fn_1_13D4B8(void* p, int n) {
 
 extern "C" void* fn_1_13D5B0(void* opaque, unsigned int items, unsigned int size) {
     (void)opaque;
-    return ((void* (*)(void*, unsigned int))VT0(lbl_1_bss_48BE8.b1c, 0x1c))(lbl_1_bss_48BE8.b1c, items * size);
+    return ((void* (*)(void*, unsigned int))VT0(lbl_1_bss_48C04, 0x1c))(lbl_1_bss_48C04, items * size);
 }
 
 extern "C" void fn_1_13D5EC(void* opaque, void* p) {
     (void)opaque;
-    ((void (*)(void*, void*))VT0(lbl_1_bss_48BE8.b1c, 0x2c))(lbl_1_bss_48BE8.b1c, p);
+    ((void (*)(void*, void*))VT0(lbl_1_bss_48C04, 0x2c))(lbl_1_bss_48C04, p);
 }
 
 // Directory walk: pulls entries out of the object until the list is empty.
