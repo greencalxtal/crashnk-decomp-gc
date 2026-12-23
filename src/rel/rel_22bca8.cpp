@@ -37,9 +37,11 @@ extern char lbl_1_data_33008[];
 extern void* lbl_1_data_33378[];
 }
 
+static inline MetaList* loadMeta(MetaList** p) { return *p; }
+
 #pragma opt_propagation off
 extern "C" void fn_1_X0022BCA8() {
-    MetaList* m = lbl_1_bss_60948[0];
+    MetaList* m = loadMeta(lbl_1_bss_60948);
     char* str = lbl_1_data_33008;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0xA4, 1);

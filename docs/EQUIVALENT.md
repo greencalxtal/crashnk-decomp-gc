@@ -2857,7 +2857,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
 | `rel/rel_22bca8.cpp` | `fn_1_X0022BCA8` | 264 | 92.8 | meta global load and register allocation differ (same calls), list search loop registers |
 | `rel/rel_22bca8.cpp` | `fn_1_22BDB0` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
-| `rel/rel_22c1a0.cpp` | `fn_1_X0022C1A0` | 140 | 96.1 | meta global load and register allocation differ (same calls) |
 | `rel/rel_22c24c.cpp` | `fn_1_22C24C` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c98c.cpp` | `fn_1_X0022C98C` | 288 | 98.1 | meta global load and register allocation differ (same calls) |

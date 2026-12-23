@@ -29,9 +29,11 @@ static inline u32 typeB() {
     return lbl_80233B00;
 }
 
+static inline void* loadMeta(void** p) { return *p; }
+
 #pragma opt_propagation off
 extern "C" void fn_1_X0022C98C() {
-    void* m = lbl_1_bss_60964[0];
+    void* m = loadMeta(lbl_1_bss_60964);
     char* str = lbl_1_data_33008;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x124, 4);

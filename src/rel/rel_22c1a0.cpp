@@ -9,9 +9,11 @@ extern void* lbl_1_bss_60954[];
 extern char lbl_1_data_33008[];
 }
 
+static inline void* loadMeta(void** p) { return *p; }
+
 #pragma opt_propagation off
 extern "C" void fn_1_X0022C1A0() {
-    void* m = lbl_1_bss_60954[0];
+    void* m = loadMeta(lbl_1_bss_60954);
     char* str = lbl_1_data_33008;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0xE4, 1);
