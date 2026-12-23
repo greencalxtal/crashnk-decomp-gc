@@ -3181,3 +3181,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22b5c0.cpp` | `vvLightStateSetListList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b820.cpp` | `vvLightStateSetList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b9c0.cpp` | `fn_1_22B9C0` | 192 | 57.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_16ba30.cpp` | `fn_1_16BA30` | 1216 | 96.0 | same code; mwcc register allocation in the inlined bit writer differs |
