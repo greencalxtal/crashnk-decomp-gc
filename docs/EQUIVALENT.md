@@ -3830,3 +3830,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014e7e4.cpp` | `fn_8014EA8C` | 260 | 81.6 | flag stores and call setup scheduled differently |
 | `ig/ig_8014ebe0.cpp` | `fn_8014EBE0` | 324 | 84.0 | probe vtable stores and destruction chain are scheduled differently |
 | `ig/ig_8014eecc.cpp` | `fn_8014EECC` | 244 | 87.0 | meta and field pointer register allocation differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014EFD0` | 268 | 35.8 | search and append loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F0DC` | 216 | 65.9 | search loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F1B4` | 136 | 99.7 | loop register use differs around the slot 0x54 call |
+| `ig/ig_8014efd0.cpp` | `fn_8014F23C` | 112 | 89.1 | loop register use differs |
