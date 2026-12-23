@@ -2856,3 +2856,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_1719B0` | 640 | 60.3 | same clock-sync handling; shared copy loop instead of inlined read (audit stb/li notes are stack buffer and counters) |
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
 | `rel/rel_219474.cpp` | `fn_1_219474` | 540 | 100.0 | one relocation/load form differs in the float initialisation (99.97%) |
+| `rel/rel_218fcc.cpp` | `fn_1_218FCC` | 288 | 94.0 | retail keeps the string table base in a saved register; the extern array is rematerialized |
