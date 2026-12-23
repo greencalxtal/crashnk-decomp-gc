@@ -2918,7 +2918,7 @@ rel/rel_5feec.cpp:
 rel/twins/t_060f44.cpp:
 	.text       start:0x00060F44 end:0x00060F48
 
-auto/tu_060f48.cpp:
+rel/rel_60f48.cpp:
 	.text       start:0x00060F48 end:0x00061130
 
 rel/equiv_061130.cpp:
