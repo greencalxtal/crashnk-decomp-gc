@@ -3255,3 +3255,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | branch layout differs; same dispatch on the two int args |
 | `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 74.1 | erase loops codegen differ; same two searches, fn_1_288FB0 erase and owner-list walk |
 | `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 67.8 | loop and copy codegen differ; same vtable calls, key and float copy per element |
+| `rel/rel_2889dc.cpp` | `fn_1_2889DC` | 192 | 80.0 | loop and call codegen differ; same per-entry virtual sums and two 2574E0 table fills |
+| `rel/rel_2889dc.cpp` | `fn_1_288A9C` | 136 | 78.8 | loop codegen differs; same two 2574E0 fills with zero sum |
+| `rel/rel_2889dc.cpp` | `fn_1_288B24` | 156 | 73.1 | loop codegen differs; same vector reset and flag-gated insert |
+| `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | codegen differs; same record copy into +0x5C/+0x60 and table slot |
