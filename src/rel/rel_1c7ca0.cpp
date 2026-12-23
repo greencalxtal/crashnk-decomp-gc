@@ -1,6 +1,6 @@
 // REL unit .text 0x1C7CA0..0x1C8420 (from tu_1c7ca0).
 //
-// fn_1_1C7CA0(arg0): return the 7-deref chain
+// fn_1_1C7CA0(arg0): return the seven-load chain
 //   *(*(*(arg0+0x20)+0x1C)+0x10)->f1C->f10 word (all word loads).
 // fn_1_1C7CC0(arg0, arg1): tmp = slotC(arg0) (vtable slot 0xC of
 //   *arg0, this = arg0 itself in r3 at retail); sub = *(tmp+0x1C);
@@ -144,7 +144,7 @@ static inline void* chain7CA0(void* arg0) {
 }
 
 extern "C" s32 fn_1_1C7CA0(void* arg0) {
-    return *(s32*)chain7CA0(arg0);
+    return (s32)chain7CA0(arg0);
 }
 
 extern "C" void fn_1_1C7CC0(void* arg0, void* arg1) {

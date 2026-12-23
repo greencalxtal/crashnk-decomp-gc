@@ -36,7 +36,7 @@ void fn_1_1B8EB8(void* a);
 void fn_80006E00(void* a);
 void fn_800590E4(void* a);
 void* fn_1_1A0468(void* a, s16 b);
-void* fn_1_1C7CA0();
+void* fn_1_1C7CA0(void* self);
 }
 
 struct RefObj {
@@ -95,9 +95,9 @@ extern "C" void* fn_1_1ADB20(char* self, s16 arg) {
 
 extern "C" void* fn_1_1ADC98(char* arg0) {
     if (*(u8*)(arg0 + 0x50) == 0) {
-        return fn_1_1C7CA0();
+        return fn_1_1C7CA0(arg0);
     }
-    void* a = fn_1_1C7CA0();
+    void* a = fn_1_1C7CA0(arg0);
     void* b = *(void**)((char*)a + 0x1C);
     void* c = *(void**)((char*)b + 0x10);
     return *(void**)c;

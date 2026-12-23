@@ -24,6 +24,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audit_equiv import member_name  # noqa: E402  (Class::method -> mangled symbol)
+
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_VERSION = "GCNE7D"
 OBJDUMP = ROOT / "build/tools/binutils/powerpc-eabi-objdump"
@@ -89,7 +92,8 @@ def parse_objdump_function(text: str, function_name: str) -> list[Instruction]:
         # Detect function header: "00000abc <FunctionName>:" or similar
         m = re.match(r'^([0-9a-f]+)\s+<([^>]+)>:', line)
         if m:
-            if m.group(2) == function_name or m.group(2).startswith(function_name + "__"):
+            if m.group(2) == function_name or m.group(2).startswith(function_name + "__") \
+                    or ("::" in function_name and member_name(m.group(2)) == function_name):
                 in_function = True
                 func_base = int(m.group(1), 16)
             else:

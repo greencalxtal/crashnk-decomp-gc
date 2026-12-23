@@ -1,6 +1,6 @@
 //@ reference: fn_801DAB08
 #include "main/twins.h"
-extern "C" void ${s1}(void*, unsigned long);
-extern "C" void ${name}(void* a) {{
-    ${s1}(a, 0xff000701);
+extern "C" int ${s1}(void*, unsigned long);
+extern "C" int ${name}(void* a) {{
+    return ${s1}(a, 0xff000701);
 }}
