@@ -3643,3 +3643,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_89af4.cpp` | `fn_1_89AF4` | 180 | 99.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89ba8.cpp` | `fn_1_89BA8` | 160 | 69.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89c84.cpp` | `fn_1_89C84` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89dc0.cpp` | `fn_1_89DC0` | 168 | 94.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
