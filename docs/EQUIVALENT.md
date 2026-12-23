@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_192efc.cpp` | `fn_1_192EFC` | 340 | 77.7 | register allocation differs; compiled code is 4 instructions longer in the counted-reference tail |
 | `rel/rel_1930a4.cpp` | `fn_1_1930A4` | 204 | 74.5 | register allocation differs; one extra instruction |
 | `rel/rel_193218.cpp` | `fn_1_193218` | 332 | 81.7 | register allocation differs; the slot address is folded into the relocation (addi 0x428 missing) and compiled code is 4 instructions longer in the counted-reference tail |
+| `rel/rel_1935d4.cpp` | `fn_1_1935D4` | 332 | 81.1 | register allocation differs; the slot address is folded into the relocation (addi 0x430 missing) and compiled code is 4 instructions longer in the counted-reference tail |
