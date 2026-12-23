@@ -3529,3 +3529,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_195654.cpp` | `fn_1_195654` | 332 | 81.1 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d460 sibling) |
 | `rel/rel_183ccc.cpp` | `fn_1_183CCC` | 788 | 58.5 | register allocation and loop/branch layout differ from retail (197 vs 187 insns); null-owner and type-check-failure paths return 0 where retail reads lowmem |
 | `rel/rel_183ccc.cpp` | `fn_1_183FE0` | 96 | 82.7 | register allocation differs (82.7 percent byte match); same lookup chain |
+| `rel/rel_287bb4.cpp` | `fn_1_287BB4` | 128 | 55.2 | retail keeps self in r31 across the call to fn_1_2349E8; mwcc schedules the stores and the flag bit edits differently |
+| `rel/rel_287bb4.cpp` | `fn_1_287C34` | 132 | 88.8 | mwcc orders the flag byte edit and the tail call differently from retail |
+| `rel/rel_287bb4.cpp` | `fn_1_287CB8` | 168 | 64.2 | mwcc lays out the early-out branches differently from retail; vtable call slot matches |
+| `rel/rel_286f28.cpp` | `fn_1_286F28` | 3164 | 22.3 | clean closest-point-on-triangle written from the retail edge, plane and sign tests; mwcc does not reproduce the retail schedule and register use, and out[3] is left unset on the interior branch |
