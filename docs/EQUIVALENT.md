@@ -3337,3 +3337,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_e73f4.cpp` | `fn_1_E73F4` | 872 | 64.6 | the per-kind strchr is one call with a variable character (retail has one call per case); the closing bracket is NUL-checked instead of stored blindly; same control flow and calls |
 | `rel/rel_e7760.cpp` | `fn_1_E7760` | 104 | 99.6 | loop register allocation differs (99.6 %); same loop and call |
 | `rel/rel_e77cc.cpp` | `fn_1_E77CC` | 948 | 70.9 | the 26-key table is read from rodata instead of copied to a stack buffer; the always-true addic. pointer tests are dropped; constant and register order differ |
+| `rel/rel_fdc1c.cpp` | `fn_1_FDC1C` | 108 | 71.4 | lis/addi address order for the rodata and bss constants differs from retail (same stores, same values) |
+| `rel/rel_fd17c.cpp` | `fn_1_FD17C` | 976 | 64.4 | branch layout and register allocation differ in about 40 regions; same stores, same calls, same order |
+| `rel/rel_fd17c.cpp` | `fn_1_FD54C` | 1244 | 76.6 | register choice and loop-temporary placement differ; same calls, stores and early returns |
+| `rel/rel_fd17c.cpp` | `fn_1_FDB00` | 116 | 99.5 | register swap at the vcall and vptr store order; same calls and frees |
+| `rel/rel_fdc88.cpp` | `fn_1_FDC88` | 184 | 66.1 | tail vcall and the temporary float block are scheduled differently; same loads, guard and call sequence |
+| `rel/rel_fdc88.cpp` | `fn_1_FDD40` | 844 | 62.6 | register allocation and refcount ordering differ; same calls, refcount edits and loops, with a NULL guard on the list walk |
