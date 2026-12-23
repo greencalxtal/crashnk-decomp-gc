@@ -3785,3 +3785,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_26e990.cpp` | `fn_1_26E9F4` | 120 | 71.0 | same vtable slot call and tail call, mwcc picks other registers and frame |
 | `rel/rel_26e990.cpp` | `fn_1_26EA6C` | 2788 | 3.0 | retail three triangle loops are one helper here (tri_contact, tri_step, sweep_hits/list/pairs): same callees and argument order, frame and register allocation differ |
 | `rel/rel_26e990.cpp` | `fn_1_26F550` | 224 | 57.4 | same callback test and pair push, branch layout and registers differ |
+| `cri/cri_801b0984.cpp` | `fn_801B0984` | 1936 | 1.4 | retail keeps a 64-bit bit window in registers; C reads the PES fields with an MSB-first bit reader (same values, different schedule) |
+| `cri/cri_801b0984.cpp` | `fn_801B1114` | 856 | 11.7 | same bit-reader restatement of the system header; padding check kept |
+| `cri/cri_801b0984.cpp` | `fn_801B146C` | 596 | 0.0 | same bit-reader restatement of the pack header (always 12 bytes) |
+| `cri/cri_801b0984.cpp` | `fn_801B16C0` | 440 | 41.0 | dispatch loop and ctx copy written as plain loops, same stores |
