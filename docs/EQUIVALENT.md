@@ -3636,3 +3636,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e5c4.cpp` | `fn_1_22E5C4` | 240 | 83.2 | retail reads the layout word before its null test and reads low memory on a null allocation (not reproduced, returns 0); the vtable stores are compiled in a different order, 83 % |
 | `rel/rel_22e6dc.cpp` | `vvOcclusionGamecubeAttr_getMetaObject` | 332 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
 | `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 84.5 | same flag test, virtual call and float return; register use in the flag test differs, 84 % |
+| `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
+| `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
