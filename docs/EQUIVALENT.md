@@ -3195,3 +3195,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
 | `rel/rel_1e94e8.cpp` | `fn_1_1E94E8` | 560 | 96.1 | register allocation differs (copy of the shared buffer and loop variables); same calls, order and arguments |
+| `rel/rel_1e974c.cpp` | `fn_1_1E974C` | 48 | 82.3 | one load is scheduled after the LR save instead of before it |
