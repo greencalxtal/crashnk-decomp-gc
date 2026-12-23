@@ -2916,3 +2916,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8001b2f8.cpp` | `fn_8001B2F8` | 360 | 96.2 | register allocation and string address setup order |
 | `ig/ig_8001b618.cpp` | `fn_8001B618` | 3052 | 81.3 | register allocation and block layout; audit constant and li differences are aligner pairing, same values (0xAAAAAAAF/0xBBBBBBBF sentinels, 12/4 header size) |
 | `rel/rel_1e24e8.cpp` | `fn_1_1E26A8` | 264 | 98.1 | mwcc copies the new object pointer into a second register before the constructor stores; same stores, calls and result |
+| `rel/rel_1f689c.cpp` | `fn_1_1F689C` | 1200 | 89.6 | same logic; mwcc register allocation and float load ordering differ |
+| `rel/rel_1f71e8.cpp` | `fn_1_1F72B8` | 628 | 99.4 | destructor written as explicit ~Group2() in an extern C function; near-identical code |
+| `rel/rel_1f7704.cpp` | `fn_1_1F7704` | 576 | 90.4 | same field setup; address materialisation and register choice differ |
