@@ -316,23 +316,32 @@ def parse_structs(path):
             if not decl:
                 continue
             decl = re.sub(r"\bstatic\b|\bconst\b", "", decl).strip()
-            fm = re.match(
-                r"(?P<type>[\w:]+(?:\s*\*)?)\s*(?P<name>\w+)"
-                r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
-            if not fm:
-                continue
-            typ = fm["type"].replace(" ", "")
+            # function pointer `void (*dtor)(void*, s16);`, array `void (*hooks[2])(int);`
+            fp = re.match(
+                r"[\w\s:*]+?\(\s*\*\s*(?P<fname>\w+)\s*"
+                r"(?:\[\s*(?P<icount>0x[0-9A-Fa-f]+|\d+)\s*\])?\s*\)\s*\([^;]*\)\s*"
+                r"(?:\[\s*(?P<ocount>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+            if fp:
+                typ, fld = "*", fp["fname"]
+                count = fp["icount"] or fp["ocount"]
+            else:
+                fm = re.match(
+                    r"(?P<type>[\w:]+(?:\s*\*)?)\s*(?P<name>\w+)"
+                    r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+                if not fm:
+                    continue
+                typ, fld, count = fm["type"].replace(" ", ""), fm["name"], fm["count"]
             if typ.endswith("*") or "*" in typ:
                 size = 4
             else:
                 size = TYPE_SIZE.get(typ)
             if size is None:
                 size = 4
-            if fm["count"]:
-                size *= int(fm["count"], 0)
+            if count:
+                size *= int(count, 0)
             if cm:
                 off = int(cm[1], 16)
-            fields.append((off, size, fm["name"]))
+            fields.append((off, size, fld))
             off += size
         if fields:
             structs[name] = sorted(fields)

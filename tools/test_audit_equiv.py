@@ -24,6 +24,26 @@ def main():
     # a genuinely different value still differs
     assert a.arg_constants(seq(("lis", "r3,0x8001"), ("bl", "f")), 1)[0] != 0x80000000
     print("audit_equiv constant self-check: ok")
+    struct_self_check()
+
+
+def struct_self_check():
+    # function-pointer members (and arrays of them) take 4 bytes each
+    import tempfile
+    src = ("struct DynArrayHdr {\n"
+           "    void* data;\n"
+           "    void (*dtor)(void*, s16);\n"
+           "    s32 count;\n"
+           "    void (*hooks[2])(int);\n"
+           "    u32 cap;\n"
+           "};\n")
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "s.cpp"
+        p.write_text(src)
+        fields = a.parse_structs(p)["DynArrayHdr"]
+    assert fields == [(0, 4, "data"), (4, 4, "dtor"), (8, 4, "count"),
+                      (12, 8, "hooks"), (20, 4, "cap")], fields
+    print("audit_equiv struct self-check: ok")
 
 
 if __name__ == "__main__":
