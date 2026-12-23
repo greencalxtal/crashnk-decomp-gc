@@ -31,6 +31,14 @@ assert unit.carve(splits(auto(0x1000, 0x1400)), "rel/rel_1100.cpp", 0x1100, 0x12
 assert unit.carve(splits(auto(0x1100, 0x1200)), "rel/rel_1100.cpp", 0x1100, 0x1200) == splits(own(0x1100, 0x1200))
 assert refused(unit.carve, splits(auto(0x1000, 0x1180)), "rel/rel_1100.cpp", 0x1100, 0x1200)
 
+name = "auto/tu_001100.cpp"
+carved = splits(auto(0x1100, 0x1200))
+assert unit.carve(carved, name, 0x1100, 0x1200) == carved
+assert unit.carve(carved, name, 0x1100, 0x1180) == splits(auto(0x1100, 0x1180), auto(0x1180, 0x1200))
+assert refused(unit.carve, carved, name, 0x1100, 0x1300)
+new = unit.register('    Equivalent("auto/a.cpp", src_dir="src/rel"),', name)
+assert unit.source_of(new, name) == "src/rel/" + name
+
 dol = "Sections:\n\t.text  type:code\n\ncri/a.cpp:\n\t.text       start:0x00001000 end:0x00001100\n\n" \
       "cri/c.cpp:\n\t.text       start:0x00001200 end:0x00001300\n"
 assert unit.insert(dol, "cri/b.cpp", 0x1100, 0x1200).index("cri/b") < unit.insert(dol, "cri/b.cpp", 0x1100, 0x1200).index("cri/c")

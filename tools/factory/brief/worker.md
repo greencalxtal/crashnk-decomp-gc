@@ -25,8 +25,8 @@ C for every function, matching is a bonus.
    layouts, names and structure there (DW4_Decomp, `docs/REFERENCES.md`), check
    offsets against the asm and never paste its code: it has no licence.
    Register the unit with `python3 tools/factory/unit.py add <dir> <start> <end>`
-   (`rel` or a DOL folder; it carves splits, edits `configure.py` and stubs the
-   source). Do not hand-edit splits or `configure.py` for that; add data ranges
+   (`rel`, a DOL folder, or `auto` for a carved `auto/tu_<start>.cpp` unit; it
+   carves splits, edits `configure.py` and stubs the source). Do not hand-edit splits or `configure.py` for that; add data ranges
    to the splits block yourself if the unit owns any.
 2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
    plausible source (types, inline accessors, loops).
