@@ -2982,3 +2982,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 92.6 | load order of the list-window fields |
 | `rel/rel_1d8728.cpp` | `fn_1_1D8728` | 776 | 91.9 | register allocation and layout of the inlined handle copies |
 | `rel/rel_1d8a74.cpp` | `fn_1_1D8A74` | 2568 | 80.7 | register allocation, 4-byte stack layout shift and inlining; audit flags only stack offsets reached through r5/r12; Vec4 w is uninitialised as in retail |
+| `rel/rel_22eac0.cpp` | `fn_1_22EAC0` | 1304 | 94.6 | handle stack slots and register allocation differ; same calls, virtual slots and release order |
+| `rel/rel_22eac0.cpp` | `fn_1_22EFD8` | 376 | 90.4 | register allocation and inline handle assignment differ; same calls and refcounting |
+| `rel/rel_22eac0.cpp` | `fn_1_22F150` | 616 | 78.1 | constant addressing, clamp register use and scheduling differ (audit lfd note is the int-to-float constant loaded via a reloc); same vertex data |
+| `rel/rel_22eac0.cpp` | `fn_1_22F3B8` | 420 | 84.6 | handle copy codegen differs; same type check, ratio and result |
