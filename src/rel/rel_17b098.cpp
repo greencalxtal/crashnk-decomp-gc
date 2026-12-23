@@ -1,27 +1,80 @@
-// REL unit .text 0x17B098..0x17B1E4: vvSplineObjList meta object accessor, parent igObjectList.
-// Builds the class meta object through fn_80057240 and hands back a counted
-// handle in *out (see meta_getter.h for the refcount helpers).
+// REL unit .text 0x0017B098..0x0017B1E4 (vvSplineObjList_getMetaObject):
+// builds the class meta object through fn_80057240 into a refcounted handle.
+// Same shape as GET_META in rel_1d4aec.cpp / rel_1db734.cpp; arguments
+// (slot, parent, parent slot, accessor, name, size; stack: instantiate,
+// unused, fields, unused, extra) read from the retail registers.
 //
-// EQUIVALENT, not matching: same calls, arguments and refcount sequence as the
-// retail disassembly; register allocation differs.
-#include "rel/meta_getter.h"
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
+
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
+    }
+};
 
 extern "C" {
-extern u8 lbl_1_bss_49188[];
-extern char lbl_1_data_1E400[];
-extern char lbl_1_data_1E408[];
-void igObjectList_getMetaObject(void* out);
-void fn_1_17AFD8();
+void igObjectList_getMetaObject();
 void fn_1_17B238();
 void fn_1_17B1E4();
+void fn_1_17AFD8();
+extern char lbl_1_data_1E400[];
 }
 
-extern "C" void vvSplineObjList_getMetaObject(void** out) {
-    u8* g = lbl_1_bss_49188;
-    metaOnce(g + 0x105);
-    void* sret;
-    fn_80057240(&sret, 0, g + 0x110, (void*)igObjectList_getMetaObject, (void*)fn_1_17B238,
-                (void*)fn_1_17B1E4, lbl_1_data_1E408, 0x14, (void*)fn_1_17AFD8, 0, 0, 0,
-                lbl_1_data_1E400);
-    metaStore(out, sret);
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
+};
+
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
+
+struct Pool {
+    u8 pad0[261];
+    u8 flag;
+    s8 guard;
+    u8 pad1[9];
+    Rt* slot;
+};
+extern u8 lbl_1_bss_49188[];
+extern char lbl_1_data_1E408[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
+    }
+    if (b->flag == 0) b->flag = 1;
+}
+
+extern "C" void vvSplineObjList_getMetaObject(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_49188;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)igObjectList_getMetaObject,
+                        (void*)fn_1_17B238, (void*)fn_1_17B1E4, (void*)lbl_1_data_1E408, 20,
+                        (void*)fn_1_17AFD8, 0, 0, 0, (void*)lbl_1_data_1E400);
+    v[1] = v[0];
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
+    }
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

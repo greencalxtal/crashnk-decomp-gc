@@ -1,29 +1,81 @@
-// REL unit .text 0x18BD10..0x18BE5C: getMetaObject of a class registered in the
-// 49DC8 pool (parent igNamedObject, create fn_1_18BC10, init fn_1_18BEB0, no fields).
-#include "ig/ig_twins.h"
+// REL unit .text 0x18BD10..0x18BE5C (fn_1_18BD10): builds the class meta
+// object through fn_80057240 into a refcounted handle. Same shape as
+// rel_18a390.cpp / rel_17a654.cpp; arguments (slot at pool+0x308,
+// parent igNamedObject_getMetaObject, parent slot fn_1_18B15C, accessor fn_1_18BE5C, name lbl_1_data_207AC,
+// size 0x24; stack: instantiate fn_1_18BC10, unused, fields fn_1_18BEB0,
+// unused 0, extra 0) read from the retail registers.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" char lbl_1_bss_49DC8[];
-extern "C" char lbl_1_data_207AC[];
-extern "C" void igNamedObject_getMetaObject(igMetaObject**);
-extern "C" igU32 fn_1_18B15C();
-extern "C" igMetaObject* fn_1_18BE5C();
-extern "C" void* fn_1_18BC10();
-extern "C" void fn_1_18BEB0();
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
 
-static inline void reg49DC8() {
-    char* b = lbl_1_bss_49DC8;
-    if (b[0x1EA] == 0) {
-        b[0x1E9] = 0;
-        b[0x1EA] = 1;
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
     }
-    if (b[0x1E9] == 0) b[0x1E9] = 1;
+};
+
+extern "C" {
+void igNamedObject_getMetaObject();
+void fn_1_18B15C();
+void fn_1_18BE5C();
+void fn_1_18BC10();
+void fn_1_18BEB0();
 }
 
-extern "C" void fn_1_18BD10(igMetaObject** out) {
-    igMetaObject* v[2];
-    reg49DC8();
-    fn_80057240(&v[0], 0, (igMetaObject**)(lbl_1_bss_49DC8 + 0x308), igNamedObject_getMetaObject,
-                fn_1_18B15C, fn_1_18BE5C, lbl_1_data_207AC, 0x24,
-                (void*)fn_1_18BC10, 0, (void*)fn_1_18BEB0, 0, 0);
-    IG_META_RETURN(v, out)
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
+};
+
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
+
+struct Pool {
+    u8 pad0[0x1E9];
+    u8 flag;
+    s8 guard;
+    u8 pad1[0x11D];
+    Rt* slot;
+};
+extern u8 lbl_1_bss_49DC8[];
+extern char lbl_1_data_207AC[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
+    }
+    if (b->flag == 0) b->flag = 1;
+}
+
+extern "C" void fn_1_18BD10(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_49DC8;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)igNamedObject_getMetaObject,
+                        (void*)fn_1_18B15C, (void*)fn_1_18BE5C, (void*)lbl_1_data_207AC, 36,
+                        (void*)fn_1_18BC10, 0, (void*)fn_1_18BEB0, (void*)0, (void*)0);
+    v[1] = v[0];
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
+    }
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

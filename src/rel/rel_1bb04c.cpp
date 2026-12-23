@@ -1,86 +1,83 @@
-// main_rel unit .text 0x1BB04C-0x1BB1E8: the string table loaded by
-// fn_1_1BAD6C: release and lookup.
+// Only .text 0x1BB04C..0x1BB134; the neighbours live in other units.
+// REL unit .text 0x1BB04C..0x1BB1E8:
+//   fn_1_1BB04C(): clears the word at lbl_1_bss_4DB10+0x4E4, releases
+//     the object at +0x4E0 through fn_1_1B8E20 and clears it, then
+//     releases the sub-object at +0x4DC (vtable chain at its +8, owned
+//     +4 object by kind at +0x0C) and clears it.
+//   fn_1_1BB134(arg0): when the top bit of arg0 is clear, picks
+//     "introdct.dct" (lbl_1_data_254D4) when the mode at
+//     lbl_1_bss_28B0+0x60 is 10 or 11, else "ldict.dct"
+//     (lbl_1_data_254C8), and returns fn_1_9F40(name, arg0, name).
+//     Otherwise returns lbl_1_bss_4DFF0 + entry[arg0 & 0x7FFFFFFF]
+//     from the table at lbl_1_bss_4DFEC (entries at +4, count at
+//     +0x10; null entry when out of range).
+//
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls/stores;
+// register allocation/scheduling differs (W7 rel-audio).
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+typedef unsigned char u8;
 typedef unsigned int u32;
-typedef int s32;
+typedef signed int s32;
 
-struct Array {
-    int capacity;           // 0x00
-    void* data;             // 0x04
-    void* vtbl;             // 0x08
-    int kind;               // 0x0C
-    int count;              // 0x10
-};
+extern "C" {
+extern char lbl_1_data_254C8[];
+extern char lbl_1_data_254D4[];
+extern char lbl_1_data_254E4[];
+extern char lbl_1_data_254F4[];
+extern u8 lbl_1_bss_4DB10[];
+void fn_1_1B8DCC(void* a);
+void fn_1_1B8E20(void* a);
+void fn_1_1B8EB8(void* a);
+s32 fn_1_9F40(char* name, u32 arg, char* name2);
+extern void* lbl_1_bss_28B0;
+extern s32 lbl_1_bss_4DFF0;
+}
 
-struct GameState {
-    char pad00[0x60];
-    int mode;               // 0x60
+struct Table {
+    u32 pad0;
+    s32* array;  // 0x04
+    u8 pad8[8];
+    s32 count;   // 0x10
 };
 
 extern "C" {
-void fn_1_1B8DCC(void* p);
-void fn_1_1B8E20(void* p);
-void fn_1_1B8EB8(void* p);
-char* fn_1_9F40(const char* file, s32 id);
-extern GameState* lbl_1_bss_28B0;
-extern Array* lbl_1_bss_4DFEC;
-extern char* lbl_1_bss_4DFF0[];     // [0] string pool, [1] its size
-extern const char lbl_1_data_254C8[];   // "ldict.dct"
-extern const char lbl_1_data_254D4[];   // "introdct.dct"
-extern char lbl_1_data_254E4[];
-extern char lbl_1_data_254F4[];
+extern Table* lbl_1_bss_4DFEC;
+}
+
+static inline void releaseSub(char* p) {
+    *(void**)(p + 8) = lbl_1_data_254E4;
+    *(void**)(p + 8) = lbl_1_data_254F4;
+    void* q = *(void**)(p + 4);
+    if (q != 0) {
+        switch (*(int*)(p + 0xC)) {
+        case 0: fn_1_1B8DCC(q); break;
+        case 1: fn_1_1B8E20(q); break;
+        case 2: fn_1_1B8EB8(q); break;
+        }
+        *(int*)(p + 4) = 0;
+    }
+    *(int*)(p + 0) = 0;
 }
 
 extern "C" void fn_1_1BB04C() {
-    lbl_1_bss_4DFF0[1] = 0;
-    if (lbl_1_bss_4DFF0[0] != 0) {
-        fn_1_1B8E20(lbl_1_bss_4DFF0[0]);
-        lbl_1_bss_4DFF0[0] = 0;
+    u8* g = lbl_1_bss_4DB10;
+    *(s32*)(g + 0x4E4) = 0;
+    void* v = *(void**)(g + 0x4E0);
+    if (v != 0) {
+        fn_1_1B8E20(v);
+        *(s32*)(g + 0x4E0) = 0;
     }
-    Array* a = lbl_1_bss_4DFEC;
-    if (a != 0) {
-        // Inlined destructor chain; retail tests `a` again at each level.
-        if (a != 0) {
-            a->vtbl = lbl_1_data_254E4;
-            if (a != 0) {
-                a->vtbl = lbl_1_data_254F4;
-                if (a->data != 0) {
-                    switch (a->kind) {
-                    case 0:
-                        fn_1_1B8DCC(a->data);
-                        break;
-                    case 1:
-                        fn_1_1B8E20(a->data);
-                        break;
-                    case 2:
-                        fn_1_1B8EB8(a->data);
-                        break;
-                    }
-                    a->data = 0;
-                }
-                a->capacity = 0;
-            }
-        }
-        fn_1_1B8E20(a);
-        lbl_1_bss_4DFEC = 0;
+    char* p = *(char**)(g + 0x4DC);
+    if (p != 0) {
+        releaseSub(p);
+        fn_1_1B8E20(p);
+        *(void**)(g + 0x4DC) = 0;
     }
 }
 
-// Ids with the top bit set index the loaded table, the others the dictionary file.
-extern "C" char* fn_1_1BB134(u32 id) {
-    if ((id >> 31) == 0) {
-        if (lbl_1_bss_28B0->mode != 10 && lbl_1_bss_28B0->mode != 11) {
-            return fn_1_9F40(lbl_1_data_254C8, id);
-        }
-        return fn_1_9F40(lbl_1_data_254D4, id);
-    }
-    int i = id & 0x7FFFFFFF;
-    Array* a = lbl_1_bss_4DFEC;
-    int* offset;
-    if (i >= 0 && i < a->count) {
-        offset = (int*)a->data + i;
-    } else {
-        offset = 0;
-    }
-    return lbl_1_bss_4DFF0[0] + *offset;
-}
+extern "C" s32 fn_1_1BB134(u32 arg0);

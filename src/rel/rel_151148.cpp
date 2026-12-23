@@ -1,101 +1,91 @@
-// main_rel unit .text 0x151148-0x15127C
-//
-// Same object layouts as rel_150a6c.cpp (Ctx, Drv, State, Ent, Track): see that file.
+// REL unit .text 0x151148..0x15127C: resets the accumulator words at
+// self->8->8 (+0x54..+0x64), walks the 0x10-byte entry table at +0x50
+// (stopping at the first entry whose first word is zero), calling the
+// inner object's vtable +0x80 method on each live entry and either the
+// +0x30 method with self->8->8->0x68 (accumulating that word, and the
+// product of the result with the +0x68 object's +0xC word) when the
+// entry's +4 byte is set, or the +0x30 method with the entry's first
+// word (accumulating 1 and the result). The totals land at +0x58/+0x5C,
+// the entry at index +0x54 is cleared, the +0x68 object's +0x10 word is
+// zeroed, the +0x80 method runs again, and the chain from fn_1_151008
+// is installed at self->8->0x10; returns 1.
 #include "rel/twins.h"
 
-struct Drv;
+extern "C" void* fn_1_151008(void* allocator, void* arg);
 
-struct Ctx {
-    void* owner;     // 0x00
-    u8 p4[4];
-    Drv* drv;        // 0x08
+struct Rel151148Entry {
+    void* f0;      // 0x00
+    u8 f4;         // 0x04
+    u8 pad5[3];
+    u32 f8;        // 0x08
+    u8 fC;         // 0x0C
+    u8 fD;         // 0x0D
+    u8 padE[2];
+};                 // 0x10 bytes
+
+struct Rel151148Slot {
+    u8 pad0[0xC];
+    u32 fC;        // 0x0C
 };
 
-struct Track {       // object stored in Ent.obj
-    void* owner;     // 0x00
-    void* vt;        // 0x04
-    u32 f8;          // 0x08
-    u32 cap;         // 0x0C
-    u32 cursor;      // 0x10
+struct Rel151148Inner {
+    void* f0;                 // 0x00
+    void** vptr;              // 0x04
+    u8 pad8[0x50 - 8];
+    Rel151148Entry* entries;  // 0x50
+    u32 f54;                  // 0x54
+    u32 f58;                  // 0x58
+    u32 f5C;                  // 0x5C
+    u32 f60;                  // 0x60
+    u32 f64;                  // 0x64
+    Rel151148Slot* f68;       // 0x68
 };
 
-struct Ent {         // 0x10 bytes
-    Track* obj;      // 0x00
-    u8 f4;           // 0x04
-    u8 p5[3];
-    u32 cnt8;        // 0x08
-    u8 fC;           // 0x0C
-    u8 fD;           // 0x0D
-    u8 pE[2];
+struct Rel151148Mid {
+    u8 pad0[8];
+    Rel151148Inner* f8;       // 0x08
 };
 
-struct Obj68 {
-    u8 p0[0xC];
-    u32 n;           // 0x0C
+struct Rel151148Self {
+    void* allocator;          // 0x00
+    u8 pad4[4];
+    Rel151148Mid* f8;         // 0x08
 };
 
-struct State {
-    u32 f0;
-    void** vt;       // 0x04
-    u8 p08[0x14];
-    void* obj1c;     // 0x1C
-    u8 p20[0x14];
-    u32 kind;        // 0x34
-    u8 p38[0x18];
-    Ent* ents;       // 0x50
-    u32 cur;         // 0x54
-    u32 c58;         // 0x58
-    u32 c5c;         // 0x5C
-    u32 c60;
-    u32 c64;
-    Obj68* o68;      // 0x68
-};
-
-struct Drv {
-    u8 p0[8];
-    State* st;       // 0x08
-    u8 p0c[4];
-    void* result;    // 0x10
-};
-
-extern "C" {
-extern void* fn_1_151008(void* self, void* arg);
-}
-
-static void** vt4(void* o) { return *(void***)((u8*)o + 4); }
-static u32 vfn30(void* o) { return ((u32 (*)(void*))vt4(o)[0x30 / 4])(o); }
-static void vfn80(void* o, void* arg) { ((void (*)(void*, void*))vt4(o)[0x80 / 4])(o, arg); }
-
-extern "C" u32 fn_1_151148(Ctx* a) {
-    Drv* b = a->drv;
-    State* c = b->st;
-    c->c58 = 0;
-    c->c5c = 0;
-    c->c60 = 0;
-    c->c64 = 0;
-    c->cur = 0;
-    Ent* ents = c->ents;
-    u32 cnt = 0;
-    u32 sum = 0;
-    for (u32 i = 0; ents[i].obj != 0; i++) {
-        vfn80(c, ents[i].obj);
-        if (ents[i].f4 == 0) {
-            cnt += 1;
-            sum += vfn30(c);
+extern "C" int fn_1_151148(Rel151148Self* self) {
+    Rel151148Inner* inner = self->f8->f8;
+    inner->f58 = 0;
+    inner->f5C = 0;
+    inner->f60 = 0;
+    inner->f64 = 0;
+    inner->f54 = 0;
+    u32 acc1 = 0;
+    u32 acc2 = 0;
+    Rel151148Entry* entries = inner->entries;
+    for (u32 i = 0; entries[i].f0 != 0; i++) {
+        Rel151148Entry* entry = &entries[i];
+        ((void (*)(void*, void*))inner->vptr[0x20])(inner, entry->f0);
+        if (entry->f4 != 0) {
+            Rel151148Slot* slot = inner->f68;
+            u32 word = slot->fC;
+            acc1 += word;
+            int r = ((int (*)(void*, void*))inner->vptr[0xC])(inner, slot);
+            acc2 += (u32)r * word;
         } else {
-            u32 k = c->o68->n;
-            cnt += k;
-            sum += vfn30(c) * k;
+            acc1 += 1;
+            int r = ((int (*)(void*, void*))inner->vptr[0xC])(inner, entry->f0);
+            acc2 += (u32)r;
         }
     }
-    c->c58 = cnt;
-    c->c5c = sum;
-    Ent* e = &ents[c->cur];
-    e->obj->cursor = 0;
-    e->cnt8 = 0;
-    e->fC = 0;
-    e->fD = 0;
-    vfn80(c, e->obj);
-    b->result = fn_1_151008(a->owner, a->drv);
+    inner->f58 = acc1;
+    inner->f5C = acc2;
+    Rel151148Entry* sel = &entries[inner->f54];
+    *(u32*)((char*)sel->f0 + 0x10) = 0;
+    sel->f8 = 0;
+    sel->fC = 0;
+    sel->fD = 0;
+    ((void (*)(void*, void*))inner->vptr[0x20])(inner, sel->f0);
+    void* node = fn_1_151008(self->allocator, self->f8);
+    *(void**)((char*)self->f8 + 0x10) = node;
     return 1;
 }

@@ -1,55 +1,80 @@
-// REL unit .text 0x17D908..0x17DA54: vvInstancedActorList_getMetaObject.
-// Makes sure the two once-flags at lbl_1_bss_492A8 +0x435/+0x436 are set, then
-// fetches the class reference of the list class through fn_80057240 (parent
-// igObjectList_getMetaObject, instance size 0x14, default fn_1_17D848) into a
-// temporary, stores it at *self and swaps the counts (+4) of the old and new
-// references.
+// REL unit .text 0x0017D908..0x0017DA54 (vvInstancedActorList_getMetaObject):
+// builds the class meta object through fn_80057240 into a refcounted handle.
+// Same shape as GET_META in rel_1d4aec.cpp / rel_1db734.cpp; arguments
+// (slot, parent, parent slot, accessor, name, size; stack: instantiate,
+// unused, fields, unused, extra) read from the retail registers.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-#include "rel/twins.h"
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
+
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
+    }
+};
 
 extern "C" {
-void fn_80057240(void* out, u8 abstractFlag, void** slot, void* parentGet, void* parentClass,
-                 void* ownClass, const char* name, u32 size, void* defaultValue, u32 unused,
-                 void* fieldInit, void* unused2, void* fields);
-void fn_800590E4(void* p);
 void igObjectList_getMetaObject();
 void fn_1_17B238();
 void fn_1_17DA54();
 void fn_1_17D848();
-extern char lbl_1_bss_492A8;
-extern char lbl_1_data_1E93C;
-extern char lbl_1_data_1E944;
+extern char lbl_1_data_1E93C[];
 }
 
-// Counted reference, count at +4.
-static inline void ref_inc(void* p) {
-    if (p) ((u32*)p)[1]++;
-}
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
+};
 
-static inline void ref_dec(void* p) {
-    if (p) {
-        u32 n = ((u32*)p)[1] - 1;
-        ((u32*)p)[1] = n;
-        if ((n & 0x7FFFFF) == 0) fn_800590E4(p);
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
+
+struct Pool {
+    u8 pad0[1077];
+    u8 flag;
+    s8 guard;
+    u8 pad1[121];
+    Rt* slot;
+};
+extern u8 lbl_1_bss_492A8[];
+extern char lbl_1_data_1E944[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
     }
+    if (b->flag == 0) b->flag = 1;
 }
 
-extern "C" void vvInstancedActorList_getMetaObject(void** self) {
-    u8* b = (u8*)&lbl_1_bss_492A8;
-    if (b[0x436] == 0) {
-        b[0x435] = 0;
-        b[0x436] = 1;
+extern "C" void vvInstancedActorList_getMetaObject(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_492A8;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)igObjectList_getMetaObject,
+                        (void*)fn_1_17B238, (void*)fn_1_17DA54, (void*)lbl_1_data_1E944, 20,
+                        (void*)fn_1_17D848, 0, 0, 0, (void*)lbl_1_data_1E93C);
+    v[1] = v[0];
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
     }
-    if (b[0x435] == 0) b[0x435] = 1;
-
-    void* tmp = 0;
-    fn_80057240(&tmp, 0, (void**)(b + 0x4B0), (void*)&igObjectList_getMetaObject,
-                (void*)&fn_1_17B238, (void*)&fn_1_17DA54, &lbl_1_data_1E944, 0x14,
-                (void*)&fn_1_17D848, 0, 0, 0, &lbl_1_data_1E93C);
-    ref_inc(tmp);
-    void* saved = tmp;
-    ref_dec(tmp);
-    *self = saved;
-    ref_inc(*self);
-    ref_dec(saved);
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

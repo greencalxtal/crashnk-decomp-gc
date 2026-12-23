@@ -99,7 +99,7 @@ extern "C" void fn_800513B8(void** collection, void* arg1) {
         }
     }
     for (igS32 i = 0; i < 0x27; i++) {
-        void* object = ((igObjectVt2*)collection)->v0x008(collection, (void*)i);
+        void* object = ((igObjectVt*)collection)->v0x008((void*)i);
         if (object == 0)
             continue;
         void* meta = ((igObjectVt0*)object)->v0x134();
@@ -107,7 +107,7 @@ extern "C" void fn_800513B8(void** collection, void* arg1) {
             continue;
         igS32 found = 0;
         for (igS32 j = 0; j < i; j++) {
-            void* other = ((igObjectVt2*)collection)->v0x008(collection, (void*)j);
+            void* other = ((igObjectVt*)collection)->v0x008((void*)j);
             if (other != 0 && ((igObjectVt0*)other)->v0x134() == meta) {
                 found = 1;
                 break;
@@ -120,7 +120,7 @@ extern "C" void fn_800513B8(void** collection, void* arg1) {
         ((igObjectVt0*)meta)->v0x054();
     }
     for (igS32 i = 0; i < 0x27; i++) {
-        void* object = ((igObjectVt2*)collection)->v0x008(collection, (void*)i);
+        void* object = ((igObjectVt*)collection)->v0x008((void*)i);
         if (object != 0 && ((igObjectVt0*)object)->v0x134() != 0)
             ((igObjectVt*)object)->v0x138((void*)0);
     }
@@ -129,7 +129,7 @@ extern "C" void fn_800513B8(void** collection, void* arg1) {
 
 extern "C" void fn_8005180C(void** collection, void* arg1) {
     for (igS32 i = 0; i < 0x27; i++) {
-        void* object = ((igObjectVt2*)collection)->v0x008(collection, (void*)i);
+        void* object = ((igObjectVt*)collection)->v0x008((void*)i);
         if (object == 0)
             continue;
         void* meta = ((igObjectVt0*)object)->v0x134();
@@ -137,7 +137,7 @@ extern "C" void fn_8005180C(void** collection, void* arg1) {
             continue;
         igS32 found = 0;
         for (igS32 j = 0; j < i; j++) {
-            void* other = ((igObjectVt2*)collection)->v0x008(collection, (void*)j);
+            void* other = ((igObjectVt*)collection)->v0x008((void*)j);
             if (other != 0 && ((igObjectVt0*)other)->v0x134() == meta) {
                 found = 1;
                 break;
@@ -158,7 +158,7 @@ extern "C" void fn_8005180C(void** collection, void* arg1) {
         else
             name[0] = 0;
         if (name[0] == 0)
-            sprintf(name, lbl_801F94AC, ((igObjectVt2*)collection)->v0x014(collection, (void*)i));
+            sprintf(name, lbl_801F94AC, ((igObjectVt*)collection)->v0x014((void*)i));
         if (fn_800326DC(meta) != 0) {
             void* result;
             (*(ResultFn2*)((char*)*(void***)meta + 0xA4))(&result, meta, name);

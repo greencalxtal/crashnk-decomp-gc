@@ -1,9 +1,12 @@
-// REL unit .text 0x178A14..0x178AA4: the four default network addresses.
-//
-//   fn_1_178A14: sets the port of all four (and of lbl_1_data_1E2B0).
-//   fn_1_178A4C: static initializer: 1.0.0.127, 2.0.0.127 (word values),
-//     broadcast and any, all on port 0x2FFF. The .ctors word is emitted by
-//     the unit's own ctor_ref.
+// REL unit .text 0x178A14..0x178AA4, .ctors 0x59C..0x5A0,
+// .bss 0x490A0..0x490C0:
+//   fn_1_178A14 stores its short argument into lbl_1_data_1E2B0 and
+//     into the +4 halfword of each of the four 8-byte .bss entries.
+//   The TU static initializer (at 0x178A4C, named by the .ctors word)
+//     constructs those four entries with f0 = 0x0100007F, 0x0200007F,
+//     -1, 0 and f4 = 0x2FFF each. The entries are four separate static
+//     objects, which is what makes mwcc emit the initializer with the
+//     same direct stores and the per-entry address registers.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -11,38 +14,26 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned short u16;
-typedef unsigned long u32;
+typedef unsigned int u32;
 
-struct NetAddr {
-    u32 ip;
-    u16 port;
+extern u16 lbl_1_data_1E2B0;
+
+struct Entry {
+    u32 f0;           // 0x00
+    u16 f4;           // 0x04
+    u16 pad6;         // 0x06
+    Entry(u32 a, u16 b) : f0(a), f4(b) {}
 };
 
-extern "C" {
-extern NetAddr lbl_1_bss_490A0[4];
-extern u16 lbl_1_data_1E2B0;
-void fn_1_178A4C();
-}
+Entry lbl_1_bss_490A0(0x0100007F, 0x2FFF);
+Entry lbl_1_bss_490A8(0x0200007F, 0x2FFF);
+Entry lbl_1_bss_490B0(0xFFFFFFFF, 0x2FFF);
+Entry lbl_1_bss_490B8(0, 0x2FFF);
 
-#pragma force_active on
-__declspec(section ".ctors") static void* const ctor_ref = (void*)fn_1_178A4C;
-#pragma force_active off
-
-extern "C" void fn_1_178A14(u16 port) {
-    lbl_1_data_1E2B0 = port;
-    lbl_1_bss_490A0[0].port = port;
-    lbl_1_bss_490A0[1].port = port;
-    lbl_1_bss_490A0[2].port = port;
-    lbl_1_bss_490A0[3].port = port;
-}
-
-extern "C" void fn_1_178A4C() {
-    lbl_1_bss_490A0[0].ip = 0x0100007F;
-    lbl_1_bss_490A0[0].port = 0x2FFF;
-    lbl_1_bss_490A0[1].ip = 0x0200007F;
-    lbl_1_bss_490A0[1].port = 0x2FFF;
-    lbl_1_bss_490A0[2].ip = 0xFFFFFFFF;
-    lbl_1_bss_490A0[2].port = 0x2FFF;
-    lbl_1_bss_490A0[3].ip = 0;
-    lbl_1_bss_490A0[3].port = 0x2FFF;
+extern "C" void fn_1_178A14(short value) {
+    lbl_1_data_1E2B0 = (u16)value;
+    lbl_1_bss_490A0.f4 = (u16)value;
+    lbl_1_bss_490A8.f4 = (u16)value;
+    lbl_1_bss_490B0.f4 = (u16)value;
+    lbl_1_bss_490B8.f4 = (u16)value;
 }

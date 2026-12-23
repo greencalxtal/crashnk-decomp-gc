@@ -39,10 +39,10 @@ struct Element {
 };
 
 extern "C" void fn_800A0064() {
-    Table* table = &lbl_80205740;
+    char* table = (char*)&lbl_80205740;
     void* object = lbl_802398A8;
     s32 index = fn_80056B18(object);
-    fn_800566BC(object, &table->f20, 0xA);
+    fn_800566BC(object, table + 0x20, 0xA);
     Element* e = (Element*)fn_80056674(object, index);
     e->f34 = 2;
     e = (Element*)fn_80056674(object, index + 1);
@@ -57,7 +57,7 @@ extern "C" void fn_800A0064() {
     fn_800710F8(fn_80056674(object, index + 6), 0);
     fn_800710F8(fn_80056674(object, index + 7), 0);
     fn_800710F8(fn_80056674(object, index + 8), 0);
-    fn_80056738(object, &table->fE0, &table->f108, &table->f130, index);
+    fn_80056738(object, table + 0xE0, table + 0x108, table + 0x130, index);
 }
 
 #ifndef PORT

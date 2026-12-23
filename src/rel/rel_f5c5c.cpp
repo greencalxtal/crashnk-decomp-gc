@@ -121,7 +121,7 @@ extern "C" f32 lbl_1_rodata_15B8C;
 extern "C" int sscanf(const char* s, const char* fmt, ...);
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void fn_800590E4(void* p);
-extern "C" void fn_8006BD54(s32 a);
+extern "C" void fn_8006BD54(s32 a, void* header);
 extern "C" void fn_80006FAC(void* array, void* dtor, u32 size, u32 count);
 extern "C" void fn_80006E00(void* p);
 extern "C" void fn_1_11228();
@@ -186,7 +186,7 @@ struct Name {
             s32 n = p[-1] - 1;
             h[1] = n;
             if (n == 0)
-                fn_8006BD54(h[0]);
+                fn_8006BD54(h[0], h);
         }
     }
 };

@@ -80,46 +80,4 @@ extern "C" void fn_1_218144(void*, void* arg) {
     fn_1_216C1C(lbl_1_bss_5D550 + 0x3C, &msg);
 }
 
-extern "C" int fn_1_218184(Obj* self, void* arg) {
-    // Retail order: flags 0x1 then 0x2 of +0x0C, then the sub-object byte.
-    s32 send = 1;
-    if (!(self->f0C & 1)) {
-        if (!(self->f0C & 2)) {
-            if (self->f08->f0C == 0) {
-                send = 0;
-            }
-        }
-    }
-    if (send) {
-        Msg msg;
-        f32 v = self->f10 * self->f14;
-        v = v * self->f08->f10;
-        msg.tag = 4;
-        msg.arg = arg;
-        msg.word = (u32)(lbl_1_rodata_17830 * v);
-        fn_1_216C1C(lbl_1_bss_5D550 + 0x3C, &msg);
-    }
-
-    if (self->f24 == 1) {
-        Msg msg;
-        f32 v = self->f10 * self->f14;
-        v = v * self->f08->f10;
-        msg.tag = 2;
-        msg.arg = arg;
-        msg.word = (u32)(lbl_1_rodata_17830 * v);
-        fn_1_216C1C(lbl_1_bss_5D550 + 0x3C, &msg);
-    } else if (self->f24 == 2) {
-        Msg msg;
-        msg.tag = 3;
-        msg.arg = arg;
-        fn_1_216C1C(lbl_1_bss_5D550 + 0x3C, &msg);
-    }
-
-    s32 ret = 1;
-    if (!(self->f18 & 1)) {
-        if (!(self->f18 & 2)) {
-            ret = 0;
-        }
-    }
-    return ret;
-}
+extern "C" int fn_1_218184(Obj* self, void* arg);

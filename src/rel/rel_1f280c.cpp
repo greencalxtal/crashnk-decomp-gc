@@ -1,59 +1,76 @@
-// REL unit .text 0x1F280C..0x1F291C: load, release and setter of the shared
-// reference counted object at lbl_1_bss_59824. Names are local placeholders.
-typedef unsigned char u8;
-typedef unsigned long u32;
+// REL unit .text 0x1F280C..0x1F291C: the lbl_1_bss_59824 holder
+// lifecycle (register through fn_1_1F0698 and fn_1_1F13BC when the
+// buffer byte is set, release-and-clear, and the +0x30 store gated
+// on the holder being present). Verified against the retail
+// disassembly. Type and member names are placeholders.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-struct Obj {
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
+typedef signed long s32;
+
+struct Rt {
     void** vt;
     u32 rc;
-    u8 pad8[0x30 - 8];
-    int count;  // 0x30
 };
 
-struct Request {
-    u8 flag;
-    u8 pad1[3];
-    u8 name[1];  // 0x04
+struct Holder {
+    u8 pad00[0x10];
+    s32 f10;          // +0x10
+    u8 pad14[0x30 - 0x14];
+    s32 f30;          // +0x30
 };
 
-struct Owner {
-    u8 pad0[0x10];
-    int f10;
+struct GlobFB {
+    u8 pad000[0x10];
+    s32 f10;          // +0x10
 };
 
 extern "C" {
 void fn_800590E4(void* p);
-Obj* fn_1_1F0698(void* self);
-void fn_1_1F13BC(Obj* obj, const u8* name);
-extern u8 lbl_1_bss_59820;
-extern Obj* lbl_1_bss_59824;
-extern Owner* lbl_1_bss_58FB8;
-int fn_1_1F28EC(int n);
+Rt* fn_1_1F0698(void* arg);
+void fn_1_1F13BC(void* a, void* b);
+extern GlobFB* lbl_1_bss_58FB8;
+extern s8 lbl_1_bss_59820;
+extern Rt* lbl_1_bss_59824;
+}
 
-int fn_1_1F280C(void* self, const Request* req) {
-    if (req->flag != 0) {
-        Owner* owner = lbl_1_bss_58FB8;
-        lbl_1_bss_59824 = fn_1_1F0698(self);
-        fn_1_1F13BC(lbl_1_bss_59824, req->name);
-        fn_1_1F28EC(owner->f10);
+extern "C" s32 fn_1_1F28EC(s32 arg0);
+
+extern "C" s32 fn_1_1F280C(void* arg0, u8* arg1) {
+    if (*arg1 != 0) {
+        GlobFB* temp = lbl_1_bss_58FB8;
+        lbl_1_bss_59824 = fn_1_1F0698(arg0);
+        fn_1_1F13BC(lbl_1_bss_59824, arg1 + 4);
+        fn_1_1F28EC(temp->f10);
     }
     lbl_1_bss_59820 = 1;
     return 1;
 }
 
-int fn_1_1F2880() {
-    Obj* o = lbl_1_bss_59824;
-    if (o) {
-        o->rc--;
-        if ((o->rc & 0x7FFFFF) == 0) fn_800590E4(o);
+extern "C" s32 fn_1_1F2880() {
+    Rt* p = lbl_1_bss_59824;
+    if (p) {
+        p->rc = p->rc - 1;
+        if ((p->rc & 0x7FFFFF) == 0)
+            fn_800590E4(p);
     }
     lbl_1_bss_59824 = 0;
     lbl_1_bss_59820 = 0;
     return 1;
 }
 
-int fn_1_1F28EC(int n) {
-    if (lbl_1_bss_59824) lbl_1_bss_59824->count = n > 0 ? n : 1;
+extern "C" s32 fn_1_1F28EC(s32 arg0) {
+    if (lbl_1_bss_59824 != 0) {
+        s32 v = 1;
+        if (arg0 > 0)
+            v = arg0;
+        ((Holder*)lbl_1_bss_59824)->f30 = v;
+    }
     return 1;
-}
 }

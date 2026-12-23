@@ -1,52 +1,82 @@
-// REL unit .text 0x192EFC-0x193050 (fn_1_192EFC): flag preamble on lbl_1_bss_49DC8,
-// then fn_80057240 builds the meta object of the class whose static slot is
-// lbl_1_bss_49DC8+0x420 into a temporary, stored through *dst with refcounts.
-// EQUIVALENT, not matching: same calls, offsets and refcount sequence.
+// REL unit .text 0x192EFC..0x193050 (fn_1_192EFC): builds the class meta
+// object through fn_80057240 into a refcounted handle. Same shape as
+// rel_18a390.cpp / rel_17a654.cpp; arguments (slot at pool+0x420,
+// parent fn_80058D54, parent slot fn_1_17D784, accessor fn_1_193050, name lbl_1_data_20D04,
+// size 0xC; stack: instantiate fn_1_192E18, unused, fields fn_1_1930A4,
+// unused 0, extra lbl_1_data_20CFC) read from the retail registers.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
 typedef signed char s8;
-typedef signed int s32;
+typedef unsigned long u32;
 
-#define S32(p, o) (*(s32*)((u8*)(p) + (o)))
-#define ADDREF(o) do { if (o) S32(o, 4) += 1; } while (0)
-#define REL(o) do { if (o) { S32(o, 4) -= 1; if (!(S32(o, 4) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
+    }
+};
 
 extern "C" {
+void fn_80058D54();
+void fn_1_17D784();
+void fn_1_193050();
+void fn_1_192E18();
+void fn_1_1930A4();
+}
+
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
+};
+
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
+
+struct Pool {
+    u8 pad0[0x1E9];
+    u8 flag;
+    s8 guard;
+    u8 pad1[0x235];
+    Rt* slot;
+};
 extern u8 lbl_1_bss_49DC8[];
-extern char lbl_1_data_20CFC[];
 extern char lbl_1_data_20D04[];
-extern void fn_80057240(void* out, s32 a1, void* a2, void* a3, void* a4, void* a5, void* a6, s32 a7,
-                        void* s0, s32 s1, void* s2, s32 s3, void* s4);
-extern void fn_800590E4(void* obj);
-extern void fn_80058D54(void);
-extern void fn_1_17D784(void);
-extern void fn_1_193050(void);
-extern void fn_1_192E18(void);
-extern void fn_1_1930A4(void);
+extern char lbl_1_data_20CFC[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
+    }
+    if (b->flag == 0) b->flag = 1;
 }
 
-static void flags_init(void) {
-    u8* f = lbl_1_bss_49DC8;
-    if (*(s8*)(f + 0x1EA) == 0) {
-        f[0x1E9] = 0;
-        f[0x1EA] = 1;
+extern "C" void fn_1_192EFC(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_49DC8;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)fn_80058D54,
+                        (void*)fn_1_17D784, (void*)fn_1_193050, (void*)lbl_1_data_20D04, 12,
+                        (void*)fn_1_192E18, 0, (void*)fn_1_1930A4, (void*)0, (void*)lbl_1_data_20CFC);
+    v[1] = v[0];
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
     }
-    if (f[0x1E9] == 0) {
-        f[0x1E9] = 1;
-    }
-}
-
-extern "C" void fn_1_192EFC(void** dst) {
-    void* out = 0;
-    void* tmp;
-    flags_init();
-    fn_80057240(&out, 0, lbl_1_bss_49DC8 + 0x420, (void*)fn_80058D54, (void*)fn_1_17D784,
-                (void*)fn_1_193050, lbl_1_data_20D04, 0xC, (void*)fn_1_192E18, 0,
-                (void*)fn_1_1930A4, 0, lbl_1_data_20CFC);
-    tmp = out;
-    ADDREF(out);
-    REL(out);
-    *dst = tmp;
-    ADDREF(*dst);
-    REL(tmp);
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

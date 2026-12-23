@@ -136,35 +136,40 @@ static inline void push_head(Node* head, Node* n) {
     head->next = n;
 }
 
-static void age(Emitter* self, Particle* p, f32 dt) {
-    PObj* o;
-    if (p->active) {
-        o = p->obj;
-        o->f24 = p->f30 * dt + o->f24;
+static inline void age(Emitter* self, Particle* p, f32 dt) {
+    if (p->active != 0) {
+        p->obj->f24 += p->f30 * dt;
         if (p->obj->f24 >= p->f34) {
             p->active = 0;
             p->obj->f24 = p->f34;
         }
     } else {
-        o = p->obj;
-        o->f24 = o->f24 - p->f38 * dt;
-        if (p->obj->f24 < lbl_1_rodata_17618) {
+        p->obj->f24 -= p->f38 * dt;
+        if (p->obj->f24 < 0.0f) {
             unlink(&p->link);
             push_head(&self->freel, &p->link);
             return;
         }
     }
-    f32 half = dt * lbl_1_rodata_17624;
-    o = p->obj;
-    o->f18 = o->f18 + p->f28 * dt;
-    o->f1C = o->f1C + p->f2C * dt;
-    p->obj->f20 = p->f24 * dt + p->obj->f20;
-    p->pos[0] = p->pos[0] + p->vel[0] * dt;
-    p->pos[1] = p->pos[1] + p->vel[1] * dt;
-    p->pos[2] = p->pos[2] + p->vel[2] * dt;
-    p->vel[0] = p->vel[0] + p->f40 * half;
-    p->vel[1] = p->vel[1] + p->f44 * half;
-    p->vel[2] = p->vel[2] + p->f48 * half;
+    f32 ax = p->f28 * dt;
+    f32 ay = p->f2C * dt;
+    f32 az = p->f24 * dt;
+    p->obj->f18 = p->obj->f18 + ax;
+    p->obj->f1C = p->obj->f1C + ay;
+    p->obj->f20 = p->obj->f20 + az;
+    f32 half = dt * 0.5f;
+    f32 dx = p->vel[0] * dt;
+    f32 dy = p->vel[1] * dt;
+    f32 dz = p->vel[2] * dt;
+    p->pos[0] = p->pos[0] + dx;
+    p->pos[1] = p->pos[1] + dy;
+    p->pos[2] = p->pos[2] + dz;
+    f32 gx = p->f40 * half;
+    f32 gy = p->f44 * half;
+    f32 gz = p->f48 * half;
+    p->vel[0] = p->vel[0] + gx;
+    p->vel[1] = p->vel[1] + gy;
+    p->vel[2] = p->vel[2] + gz;
 }
 
 void fn_1_205744(Emitter* self, Particle* p, f32 dt) { age(self, p, dt); }

@@ -116,28 +116,9 @@ static inline bool after(const Vec2* a, const Vec2* b) {
     return false;
 }
 
-extern "C" Obj239BF8* fn_1_239BF8(Obj239BF8* self, short flag) {
-    if (self != 0) {
-        self->vt = &lbl_1_data_34214;
-        fn_1_23A420(&self->arr, 0);
-        self->vt = &lbl_1_data_341F0;
-        self->vt = &lbl_1_data_33EE0;
-        self->vt = &lbl_1_data_33EC4;
-        self->vt = &lbl_1_data_33E84;
-        fn_1_2A6B1C(self, 1);
-        fn_1_2321F8(&self->sub08, 0);
-        self->vt = &lbl_1_data_3CF0;
-        if (flag > 0)
-            fn_1_236F64(self, self->f4, 0x10);
-    }
-    return self;
-}
+extern "C" Obj239BF8* fn_1_239BF8(Obj239BF8* self, short flag);
 
-extern "C" void fn_1_239D04(Obj239BF8* self, void* unused, Vec2* v) {
-    Vec2 tmp;
-    tmp = *v;
-    fn_1_239D38(self, &tmp);
-}
+extern "C" void fn_1_239D04(Obj239BF8* self, void* unused, Vec2* v);
 
 extern "C" void fn_1_239D38(Obj239BF8* self, Vec2* v) {
     Elem239D38* p = fn_1_23A1C0(&self->arr);

@@ -1,69 +1,96 @@
-// REL unit .text 0x2293C8..0x2295AC: vvTexturedParticleArray meta fields and
-// the instantiate of the class that follows (fn_1_2294E8).
-#include "rel/vv_particle.h"
+// REL unit .text 0x2293C8..0x2295AC (fn_1_2293C8): meta field setup.
+// Generated from the retail instruction stream (call arguments and stores
+// in retail order; lazy pooled values via fn_800575B0).
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): GC/2.7 rematerialises
+// the string-table base vs retail (fields-init class); same calls,
+// arguments and stores.
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+typedef signed long s32;
+typedef float f32;
+
+
+struct Glob {
+    u8 pad00[0x34];
+    void* at34;  // 0x34
+};
+
+struct Obj4E8 {
+    void* vt;
+    u32 pad4;
+    u32 f8;
+    u32 fC;
+    u32 f10;
+    u8 pad14[0x1C - 0x14];
+    u32 f1C;
+    u32 f20;
+    u8 pad24[4];
+    u32 f28;
+};
+
 
 extern "C" {
-void fn_1_2295AC(void* self, int del, Glob* g);
-extern s32* lbl_1_bss_5FC98;
+u8* fn_80056674(void* meta, s32 idx);
+void fn_800566BC(void* meta, const char* name, int n);
+void fn_80056738(void* meta, const char* a, const char* b, const char* c, s32 idx);
+s32 fn_80056B18(void* meta, const char* name);
+void* fn_800575B0(void* p);
+extern void* lbl_1_bss_5FC98;
 extern u32 lbl_80232AB0;
+void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
+void __ct__8igObjectFv(void* self);
+void __dl__8igObjectFPv(void* self);
+void fn_800590E4(void* p);
+void fn_1_2295AC(void* self, short flags);
+extern char lbl_1_data_1E2F8[];
+extern char lbl_80219D14[];
+extern char lbl_80218990[];
+extern char lbl_802155B8[];
+extern char lbl_80218628[];
+extern char lbl_1_data_32F70[];
+extern Glob* lbl_802329D0;
 extern char lbl_1_data_32A30[];
-extern void* lbl_1_data_1E2F8[];
-extern void* lbl_80219D14[];
-extern void* lbl_80218990[];
-extern void* lbl_802155B8[];
-extern void* lbl_80218628[];
-extern void* lbl_1_data_32F70[];
+
+void fn_1_2293C8() {
+    void* meta = lbl_1_bss_5FC98;
+    char* base = lbl_1_data_32A30;
+    s32 idx = fn_80056B18(meta, base);
+    fn_800566BC(meta, base + 0x10C, 2);
+    u8* f1 = fn_80056674(meta, idx);
+    if (lbl_80232AB0 == 0)
+        lbl_80232AB0 = (u32)fn_800575B0(lbl_802329D0->at34);
+    *(u32*)(f1 + 0x38) = lbl_80232AB0;
+    *(u8*)(f1 + 0x34) = 1;
+    u8* f2 = fn_80056674(meta, idx + 1);
+    if (lbl_80232AB0 == 0)
+        lbl_80232AB0 = (u32)fn_800575B0(lbl_802329D0->at34);
+    *(u32*)(f2 + 0x38) = lbl_80232AB0;
+    *(u8*)(f2 + 0x34) = 1;
+    fn_80056738(meta, base + 0x12C, base + 0x134, base + 0x13C, idx);
 }
 
-struct FieldInfo {
-    u8 pad0[0x34];
-    u8 b34;     // 0x34
-    u8 pad35[3];
-    u32 f38;
-};
-
-static inline u32 textureType() {
-    if (lbl_80232AB0 == 0) lbl_80232AB0 = fn_800575B0(lbl_802329D0->f34);
-    return lbl_80232AB0;
-}
-
-extern "C" void fn_1_2293C8(void* unused) {
-    void* m = lbl_1_bss_5FC98;
-    char* str = lbl_1_data_32A30;
-    s32 idx = fn_80056B18(m, str);
-    fn_800566BC(m, str + 0x10C, 2);
-    FieldInfo* a = (FieldInfo*)fn_80056674(m, idx);
-    textureType();
-    a->f38 = lbl_80232AB0;
-    a->b34 = 1;
-    FieldInfo* b = (FieldInfo*)fn_80056674(m, idx + 1);
-    textureType();
-    b->f38 = lbl_80232AB0;
-    b->b34 = 1;
-    fn_80056738(m, str + 0x12C, str + 0x134, str + 0x13C, idx);
-}
-
-struct Raw58 : ObjBase {
-    u32 w[0x14];
-};
-
-extern "C" s32 fn_1_2294E8() {
-    Raw58* p = new Raw58;
-    if (p) {
-        p->vt = lbl_1_data_1E2F8;
-        p->w[0] = 0;        // 0x08
-        p->vt = lbl_80219D14;
-        p->w[1] = 0;        // 0x0C
-        p->w[2] = 0;        // 0x10
-        p->vt = lbl_80218990;
-        p->w[5] = 0;        // 0x1C
-        p->vt = lbl_802155B8;
-        p->w[6] = 0;        // 0x20
-        p->vt = lbl_80218628;
-        p->w[8] = 0;        // 0x28
-        p->vt = lbl_1_data_32F70;
+void* fn_1_2294E8() {
+    Obj4E8* o = (Obj4E8*)__nw__8igObjectFUlP12igMemoryPool(0x58, 0);
+    if (o != 0) {
+        __ct__8igObjectFv(o);
+        o->vt = lbl_1_data_1E2F8;
+        o->f8 = 0;
+        o->vt = lbl_80219D14;
+        o->fC = 0;
+        o->f10 = 0;
+        o->vt = lbl_80218990;
+        o->f1C = 0;
+        o->vt = lbl_802155B8;
+        o->f20 = 0;
+        o->vt = lbl_80218628;
+        o->f28 = 0;
+        o->vt = lbl_1_data_32F70;
     }
-    s32 r = *(s32*)((char*)p + lbl_802329D0->off);
-    fn_1_2295AC(p, 1, lbl_802329D0);
-    return r;
+    void* result = *(void**)((char*)o + *(u32*)((char*)lbl_802329D0 + 0x390));
+    fn_1_2295AC(o, 1);
+    return result;
+}
+
 }

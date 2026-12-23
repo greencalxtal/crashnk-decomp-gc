@@ -116,11 +116,12 @@ extern "C" void fn_800872DC(void** out, Owner* self, void** keyRef) {
     }
 
     void* p = entry;
-    igS32 n = *(igS32*)((char*)p + 8);
+    Cont* pc = (Cont*)p;
+    igS32 n = pc->count;
     for (igU32 i = 0; i < (igU32)n; ++i) {
-        void* elem = *(void**)((char*)p + 0x10 + i * 4);
+        void* elem = pc->items[i];
         addRef(elem);
-        if (fn_8005A1C0(elem, *keyRef) != 0) {
+        if (elem != 0 && fn_8005A1C0(elem, *keyRef) != 0) {
             *out = elem;
             addRef(*out);
             release(elem);

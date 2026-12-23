@@ -30,7 +30,7 @@ extern char __vt__igArenaMemoryPool[];
 extern char __vt__igMallocMemoryPool[];
 
 void* fn_8004E088(igU32 size, igS32 zero, void* pool);
-void fn_800525D4(void*);
+void fn_800525D4();
 void fn_8004E1FC(void* pool);
 igU32 fn_8004E148();
 void fn_8004E158(void* pool);
@@ -38,9 +38,9 @@ void* fn_8001C414(igS32 index);
 void* fn_8001C9A4();
 void* fn_8001C948();
 void* fn_8001C8EC();
-void* fn_80056AE8(void*);
+void* fn_80056AE8(const char* name);
 void fn_800590E4(igObject* object);
-void fn_8006BD54(void* block, void* chunk);
+void fn_8006BD54(void* block, void* header);
 void fn_80062D70(void* config, igS32 mode, const char* name, void* value,
                  void* out, igS32 def, igS32 flags);
 void fn_80062CBC(void* config, igS32 mode, const char* name, void* value,
@@ -126,7 +126,7 @@ extern "C" void fn_8004FF48(void* self) {
             if (strcmp(lbl_802329E4, names + 0x1E8) == 0) {
                 pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4(pool);
+                    fn_800525D4();
                     pool->vtable = __vt__igArenaMemoryPool;
                     *(void**)((char*)pool + 0x10) = 0;
                     *(void**)((char*)pool + 0x60) = 0;
@@ -134,7 +134,7 @@ extern "C" void fn_8004FF48(void* self) {
             } else if (strcmp(lbl_802329E4, names + 0x1FC) == 0) {
                 pool = (PoolView*)fn_8004E088(0x68, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4(pool);
+                    fn_800525D4();
                     pool->vtable = __vt__igMallocMemoryPool;
                     *(void**)((char*)pool + 0x0C) = 0;
                     *(void**)((char*)pool + 0x44) = 0;
@@ -142,7 +142,7 @@ extern "C" void fn_8004FF48(void* self) {
             } else {
                 pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
                 if (pool != 0) {
-                    fn_800525D4(pool);
+                    fn_800525D4();
                     pool->vtable = __vt__igArenaMemoryPool;
                     *(void**)((char*)pool + 0x10) = 0;
                     *(void**)((char*)pool + 0x60) = 0;
@@ -151,7 +151,7 @@ extern "C" void fn_8004FF48(void* self) {
         } else {
             pool = (PoolView*)fn_8004E088(0x90, 0, lbl_802334E4);
             if (pool != 0) {
-                fn_800525D4(pool);
+                fn_800525D4();
                 pool->vtable = __vt__igArenaMemoryPool;
                 *(void**)((char*)pool + 0x10) = 0;
                 *(void**)((char*)pool + 0x60) = 0;
@@ -178,7 +178,7 @@ extern "C" void fn_8004FF48(void* self) {
         fn_80062054(ctx->_38, 2, names + 0x29C, &sp38, 0, 0);
         if (sp38 > 0) {
             igU32 result;
-            ((SlotResult1Fn)SLOT(mainPool, 0x144))(&result, mainPool);
+            ((SlotResult2Fn)SLOT(mainPool, 0x144))(&result, mainPool, sp38);
         }
     }
 
@@ -188,7 +188,7 @@ extern "C" void fn_8004FF48(void* self) {
             fn_80062054(ctx->_38, 2, names + 0x2B0, &sp2C, 0, 0);
             if (sp2C > 0) {
                 igU32 result;
-                ((SlotResult1Fn)SLOT(extra, 0x144))(&result, extra);
+                ((SlotResult2Fn)SLOT(extra, 0x144))(&result, extra, sp2C);
             }
         }
         ((SlotVoidFn)SLOT(extra, 0x6C))(extra);
@@ -208,7 +208,7 @@ extern "C" void fn_8004FF48(void* self) {
             fn_800622D8(ctx->_38, 2, buffer, &sp48, names + 0x1E4, 0);
             void* meta = 0;
             if (sp48 != 0 && *(char*)sp48 != 0) {
-                meta = fn_80056AE8((void*)sp48);
+                meta = fn_80056AE8((const char*)sp48);
                 if (meta == 0)
                     meta = lbl_80232948;
             }
@@ -223,7 +223,7 @@ extern "C" void fn_8004FF48(void* self) {
             if (object == 0) {
                 void* meta;
                 if (lbl_802329E4 != 0) {
-                    meta = fn_80056AE8((void*)lbl_802329E4);
+                    meta = fn_80056AE8(lbl_802329E4);
                     if (meta == 0)
                         meta = lbl_80232948;
                 } else {

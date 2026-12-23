@@ -8,7 +8,11 @@ build/GCNE7D/src/) and compares, per function:
   - the multiset of call targets,
   - the referenced data symbols,
   - load/store displacements off non-stack registers,
-  - constants loaded into argument registers before a call.
+  - constants loaded into argument registers before a call,
+  - argument registers per call site: one retail sets for the call (or an
+    incoming parameter it leaves untouched for it, a hidden pass-through)
+    where ours does not. These are leads: the scan is linear, so loops and
+    branch merges give false positives (arg_reg_maybe most of all).
 
 Instructions are aligned on their mnemonic first, so register allocation,
 scheduling and loop unrolling (a repeated block on one side) do not count as
@@ -51,6 +55,7 @@ must be current.
 """
 
 import argparse
+import ast
 import json
 import re
 import subprocess
@@ -70,6 +75,10 @@ WEIGHTS = {
     "call_diff": 6,
     "symbol_diff": 6,
     "vtable_diff": 8,
+    "access_diff": 8,
+    "arg_reg_diff": 6,
+    "arg_reg_maybe": 3,
+    "arg_value_diff": 5,
     "disp_diff": 5,
     "li_diff": 3,
     "addi_diff": 2,
@@ -81,6 +90,9 @@ WEIGHTS = {
     "data_missing": 4,
     "data_extra": 2,
     "disp_missing": 1,
+    "disp_shift": 5,
+    "result_ptr": 8,
+    "param_unused": 6,
     "disp_extra": 1,
     "field_gap": 2,
 }
@@ -173,6 +185,10 @@ def norm_call(s):
 
 def operand_symbols(ops):
     out = []
+    # `"@stringBase0"@ha` is a compiler-local literal (parse_obj drops ours
+    # too); any other quoted name just loses its quotes and relocation suffix
+    ops = re.sub(r'"([^"]*)"(?:@\w+)?',
+                 lambda m: "" if m[1].startswith("@") else m[1], ops)
     for tok in re.findall(r"(?<![\w$.])[A-Za-z_.$][\w$.]*(?:@\w+)?", ops):
         name = clean_symbol(tok)
         if name.startswith(".L_"):
@@ -258,7 +274,7 @@ def mark_obj_targets(insns, by_addr):
 
 
 def parse_obj(path):
-    out = subprocess.run([str(OBJDUMP), "-dr", str(path)],
+    out = subprocess.run([str(OBJDUMP), "-dr", "-M", "gekko", str(path)],
                          capture_output=True, text=True).stdout
     funcs = {}
     cur = None
@@ -374,7 +390,7 @@ def parse_structs(path):
             else:
                 fm = re.match(
                     r"(?P<type>[\w:]+(?:\s*\*)*)\s*(?P<name>\w+)"
-                    r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+                    r"(?P<count>(?:\s*\[\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\])*);", decl)
                 if not fm:
                     continue
                 typ, fld, count = fm["type"].replace(" ", ""), fm["name"], fm["count"]
@@ -384,8 +400,8 @@ def parse_structs(path):
                 size = TYPE_SIZE.get(typ)
             if size is None:
                 size = 4
-            if count:
-                size *= int(count, 0)
+            for dim in re.findall(r"0x[0-9A-Fa-f]+|\d+", count or ""):
+                size *= int(dim, 0)
             if cm:
                 off = int(cm[1], 16)
             fields.append((off, size, fld))
@@ -782,6 +798,51 @@ def vtable_slots(insns):
     return slots
 
 
+def symbol_accesses(insns, retail):
+    """Counter of (symbol, kind): how each data symbol's low half is used.
+    kind is 'addr' (the address is kept), 'load' or 'store'.  An address made
+    by `addi rX, sym@l` whose next use is as the base of a load or store
+    counts as that access (GC/2.7 does not fold extern loads, retail does).
+    A symbol loaded where retail keeps its address (or the reverse) is an
+    `extern T x` vs `extern T x[]` mix-up: a vtable pointer stored as the
+    vtable's first word, a table read as its first element."""
+    out = Counter()
+    for i, ins in enumerate(insns):
+        mnem = base_mnemonic(ins.mnem)
+        if retail:
+            m = re.search(r"([A-Za-z_.$][\w$.]*)@l\b", ins.ops)
+            sym = m[1] if m else None
+        else:
+            sym = next((s for t, s in ins.relocs if t.endswith("ADDR16_LO")), None)
+        if not sym or sym.startswith(".L_"):
+            continue
+        if mnem in LOADS:
+            out[(sym, "load")] += 1
+            continue
+        if mnem in STORES:
+            out[(sym, "store")] += 1
+            continue
+        if mnem not in ("addi", "addic", "ori"):
+            continue
+        dst = first_reg(ins.ops)
+        kind = "addr"
+        for nxt in insns[i + 1:i + 10]:
+            nm = base_mnemonic(nxt.mnem)
+            mm = MEM.search(nxt.ops)
+            regs = registers(nxt.ops)
+            if mm and int(mm[2]) == dst and nm in LOADS | STORES:
+                if nm in STORES and regs and regs[0] == dst:
+                    break            # the address itself is stored
+                kind = "load" if nm in LOADS else "store"
+                break
+            if dst in regs:
+                break                # used another way, or redefined
+            if nm in CALLS or nm in ("blr", "bctr"):
+                break
+        out[(sym, kind)] += 1
+    return out
+
+
 def inline_span(body, mine):
     """(start, end) of the inlined copy of `body` in `mine`, or None.
 
@@ -804,6 +865,266 @@ def inline_span(body, mine):
             return None
         return 0, len(mine)
     return blocks[0].b, blocks[-1].b + blocks[-1].size
+
+
+NOWRITE = {"cmpw", "cmplw", "cmpwi", "cmplwi", "cmp", "cmpl", "cmpi", "cmpli",
+           "mtctr", "mtlr", "mtspr", "mtcrf", "mtxer", "tw", "twi", "dcbf",
+           "dcbst", "dcbz", "dcbi", "icbi", "sync", "isync", "fcmpu", "fcmpo"}
+
+
+def call_arg_states(insns):
+    """Per call site: key, and the state of r4..r10 at the call.
+
+    The state is 'in' (still the function's incoming value), 'set' (written
+    since the last call and not read again before the call: an argument for
+    it), 'tmp' (written and read: a temporary) or None (clobbered by an
+    earlier call). A linear scan:
+    branches are ignored, so a merge point can be misjudged. The key is the
+    callee's base name, or the vtable slot of a bctrl, with its occurrence
+    number, so the k-th call to the same target pairs across both sides.
+    """
+    state = {r: "in" for r in range(4, 11)}
+    params = set()
+    seen = Counter()
+    out = []
+    slot = None
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if mnem == "lwz" and regs[:1] == [12]:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) == 12:
+                slot = int(m[1], 0)
+        key = None
+        if mnem == "bctrl":
+            key = f"vslot {slot:#x}" if slot is not None else "bctrl"
+        elif mnem in ("bl", "b") and ins.call and not IGNORE_CALL.match(ins.call) \
+                and not ins.call.startswith(".L_"):
+            key = norm_call(ins.call)
+        if key is not None:
+            seen[key] += 1
+            out.append(((key, seen[key]), dict(state)))
+            for r in state:
+                state[r] = None
+            slot = None
+            continue
+        if mnem in CALLS:
+            continue
+        # only a GPR first operand is a written GPR (lfs f1, 0(r5) reads r5)
+        writes = mnem not in STORES and mnem not in NOWRITE and regs \
+            and re.match(r"\s*r\d", ins.ops) is not None
+        dst = regs[0] if writes else None
+        srcs = regs[1:] if writes else regs
+        for r in srcs:
+            if r in state:
+                if state[r] == "in":
+                    params.add(r)
+                elif state[r] == "set":
+                    state[r] = "tmp"     # read again: a temporary
+        if dst in state:
+            state[dst] = "set"
+    return out, params
+
+
+def stores_via_r3(insns):
+    """Stores whose base register still holds the incoming r3 (directly or
+    copied by mr), followed linearly: volatile copies die at a call."""
+    alias = {3}
+    n = 0
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if ins.call and IGNORE_CALL.match(ins.call):
+            continue             # _savegpr/_restgpr keep r3
+        if ins.call or mnem in ("bl", "bctrl", "blrl"):
+            alias = {r for r in alias if r >= 14}
+            continue
+        if mnem in STORES:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) in alias:
+                n += 1
+            elif not m and mnem.endswith("x") and any(r in alias for r in regs[1:3]):
+                n += 1           # stwx rS, rA, rB
+            continue
+        if mnem in NOWRITE or mnem in CALLS or not regs \
+                or re.match(r"\s*r\d", ins.ops) is None:
+            continue
+        dst = regs[0]
+        if mnem in ("mr", "or") and len(regs) >= 2 and regs[1] in alias \
+                and (mnem == "mr" or regs[1] == regs[-1]):
+            alias.add(dst)
+        elif ((mnem == "addi" and len(regs) >= 2 and regs[1] in alias)
+              or (mnem == "add" and any(r in alias for r in regs[1:3]))) \
+                and not ins.relocs:
+            alias.add(dst)       # a pointer into the same object
+        else:
+            alias.discard(dst)
+    return n
+
+
+_CALLEE_PARAMS = None
+
+
+def callee_params(name):
+    """Argument registers r4..r10 the retail function `name` reads before
+    writing them, or still holds untouched at its first call (it may pass
+    them on), by a linear scan; None when it is not in the retail asm."""
+    global _CALLEE_PARAMS
+    if _CALLEE_PARAMS is None:
+        _CALLEE_PARAMS = {}
+        for base in (ASM, REL_ASM):
+            for path in sorted(base.rglob("*.s")):
+                for fn, insns in parse_asm(path).items():
+                    sites, params = call_arg_states(insns)
+                    used = set(params)
+                    if sites:
+                        # still intact at its first call: maybe passed on
+                        used |= {r for r, st in sites[0][1].items() if st == "in"}
+                    _CALLEE_PARAMS[norm_call(fn)] = used
+    return _CALLEE_PARAMS.get(name)
+
+
+def arg_reg_diffs(retail, mine):
+    """Argument registers retail sets or passes through for a call, ours not.
+
+    - retail writes rK (K >= 4) right before a call and never reads it again,
+      ours leaves rK alone: an argument our declaration of the callee lacks
+      (the callee then reads a stale register).
+    - retail leaves an incoming parameter rK untouched up to a call (a hidden
+      pass-through argument), ours overwrites rK before it.
+
+    A direct callee that never reads rK in its retail code drops the finding;
+    a virtual call (vslot) cannot be checked and keeps it.
+    """
+    rsites, rparams = call_arg_states(retail)
+    msites, _ = call_arg_states(mine)
+    mmap = dict(msites)
+    out = []
+    for key, rs in rsites:
+        ms = mmap.get(key)
+        if ms is None:
+            continue
+        used = None if key[0].startswith(("vslot", "bctrl")) else callee_params(key[0])
+        for r in range(4, 11):
+            if used is not None and r not in used:
+                continue         # the callee never reads rK: not an argument
+            if rs[r] in ("set", "tmp") and ms[r] in (None, "in"):
+                # a missing argument only counts when ours sets no higher one
+                # either (else it is a different calling shape, scored elsewhere)
+                if not any(ms[q] in ("set", "tmp") for q in range(r + 1, 11)):
+                    kind = "arg_reg_diff" if rs[r] == "set" else "arg_reg_maybe"
+                    out.append((kind, f"call {key[0]} #{key[1]}: retail sets r{r} "
+                                      f"for it{'' if rs[r] == 'set' else ' (also used before)'}, ours not"))
+            elif rs[r] == "in" and r in rparams and ms[r] in ("set", "tmp"):
+                out.append(("arg_reg_diff", f"call {key[0]} #{key[1]}: retail passes "
+                                            f"incoming r{r} through, ours overwrites it"))
+    return out
+
+
+def _call_sites(insns):
+    """(key, index) per call, keyed like call_arg_states."""
+    out = []
+    seen = Counter()
+    slot = None
+    for i, ins in enumerate(insns):
+        mnem = base_mnemonic(ins.mnem)
+        regs = registers(ins.ops)
+        if mnem == "lwz" and regs[:1] == [12]:
+            m = MEM.search(ins.ops)
+            if m and int(m[2]) == 12:
+                slot = int(m[1], 0)
+        key = None
+        if mnem == "bctrl":
+            key = f"vslot {slot:#x}" if slot is not None else "bctrl"
+            slot = None
+        elif mnem in ("bl", "b") and ins.call and not IGNORE_CALL.match(ins.call) \
+                and not ins.call.startswith(".L_"):
+            key = norm_call(ins.call)
+        if key is not None:
+            seen[key] += 1
+            out.append(((key, seen[key]), i))
+    return out
+
+
+def _arg_source(insns, i, reg, depth=0):
+    """What last wrote `reg` before instruction i, in this basic run: 'in'
+    (nothing: an incoming value), 'call', 'branch', or (mnemonic, disp,
+    base, index). A mr is followed to its source."""
+    for j in range(i - 1, -1, -1):
+        ins = insns[j]
+        mnem = base_mnemonic(ins.mnem)
+        if mnem in CALLS:
+            if mnem == "bl" and ins.call and IGNORE_CALL.match(ins.call):
+                continue
+            return "call" if mnem in ("bl", "bctrl") else "branch"
+        if mnem == "blr":
+            return "branch"
+        regs = registers(ins.ops)
+        if mnem in STORES or mnem in NOWRITE or not regs \
+                or not re.match(r"\s*r\d", ins.ops) or regs[0] != reg:
+            continue
+        if mnem == "stwu" or mnem.endswith("u") and mnem in LOADS:
+            return "other"
+        if mnem == "mr" and len(regs) > 1 and depth < 4:
+            return _arg_source(insns, j, regs[1], depth + 1)
+        m = MEM.search(ins.ops)
+        if m:
+            return (mnem, int(m[1], 0), int(m[2]), j)
+        if mnem in ("addi", "subi") and len(regs) > 1:
+            imm = immediate(ins.ops)
+            return (mnem, imm, regs[1], j)
+        if mnem in ("li", "lis"):
+            return ("li", immediate(ins.ops), None, j)
+        return (mnem, None, None, j)
+    return "in"
+
+
+def arg_value_diffs(retail, mine):
+    """Argument values that differ in kind at the same call.
+
+    Only three shapes, each a known bug class:
+    - ours passes the same value in r3 and r4 and retail does not (an object
+      given again to a method that already gets `this`);
+    - retail computes an address off a pointer (addi/subi, not the stack)
+      where ours loads through it, or the reverse (a header or field address
+      passed as its contents);
+    - retail loads an argument where ours passes a constant, or the reverse.
+    """
+    rstate = dict(call_arg_states(retail)[0])
+    mcalls = dict(_call_sites(mine))
+    out = []
+    for key, ri in _call_sites(retail):
+        mi = mcalls.get(key)
+        if mi is None:
+            continue
+        st = rstate.get(key, {})
+        rsrc = {r: _arg_source(retail, ri, r) for r in range(3, 9)}
+        msrc = {r: _arg_source(mine, mi, r) for r in range(3, 9)}
+
+        def same(a, b):
+            return isinstance(a, tuple) and isinstance(b, tuple) and a[3] == b[3]
+
+        if same(msrc[3], msrc[4]) and not same(rsrc[3], rsrc[4]) \
+                and st.get(4) == "set":
+            out.append(("arg_value_diff", f"call {key[0]} #{key[1]}: ours passes the "
+                                          f"r3 value again in r4, retail sets r4 apart"))
+            continue
+        for r in range(3, 9):
+            if r >= 4 and st.get(r) != "set":
+                continue
+            a, b = rsrc[r], msrc[r]
+            if not (isinstance(a, tuple) and isinstance(b, tuple)):
+                continue
+            ka = "addr" if a[0] in ("addi", "subi") and a[2] not in (1, None) else \
+                "load" if a[0] in LOADS and a[2] != 1 and a[0] != "lwzx" else \
+                "const" if a[0] == "li" and a[1] is not None else None
+            kb = "addr" if b[0] in ("addi", "subi") and b[2] not in (1, None) else \
+                "load" if b[0] in LOADS and b[2] != 1 and b[0] != "lwzx" else \
+                "const" if b[0] == "li" and b[1] is not None else None
+            if ka and kb and ka != kb and {ka, kb} != {"addr", "const"}:
+                out.append(("arg_value_diff", f"call {key[0]} #{key[1]}: r{r} retail "
+                                              f"{ka} ({a[0]} {a[1]}), ours {kb} ({b[0]} {b[1]})"))
+    return out
 
 
 def audit_function(name, retail, mine, mine_all=None, retail_all=None,
@@ -881,6 +1202,20 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
             continue
         add("data_missing", f"retail references {s} x{rdata[s]}, ours never")
 
+    racc = symbol_accesses(retail, True)
+    macc = symbol_accesses(mine, False)
+    rkinds, mkinds = {}, {}
+    for (sym, kind) in racc:
+        rkinds.setdefault(sym, set()).add(kind)
+    for (sym, kind) in macc:
+        mkinds.setdefault(sym, set()).add(kind)
+    for sym in sorted(set(rkinds) & set(mkinds)):
+        r = rkinds[sym] & {"addr", "load"}
+        m = mkinds[sym] & {"addr", "load"}
+        if r and m and r != m:
+            add("access_diff", f"{sym}: retail {'/'.join(sorted(rkinds[sym]))}, "
+                               f"ours {'/'.join(sorted(mkinds[sym]))}")
+
     rslots = set(vtable_slots(retail))
     mslots = set(vtable_slots(mine))
     for r in sorted(rslots - mslots - helper_slots):
@@ -893,8 +1228,19 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                     if m and not ins.vslot and m[2] not in (1, 13))
     mdisp = Counter((m[0], m[1]) for ins, m in zip(mine, meff)
                     if m and not ins.vslot and m[2] not in (1, 13))
-    for d in sorted(set(rdisp) - set(mdisp)):
-        add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
+    # A retail-only offset next to an ours-only offset of the same access
+    # (same mnemonic, within 8 bytes) is one field at the wrong offset in our
+    # struct model, not two unrelated accesses.
+    rmiss = set(rdisp) - set(mdisp)
+    mextra = set(mdisp) - set(rdisp)
+    for d in sorted(rmiss):
+        near = sorted((e for e in mextra if e[0] == d[0] and 0 < abs(e[1] - d[1]) <= 8),
+                      key=lambda e: abs(e[1] - d[1]))
+        if near:
+            add("disp_shift", f"retail {d[0]} {d[1]:#x}, ours {near[0][0]} "
+                              f"{near[0][1]:#x} instead: a field at the wrong offset?")
+        else:
+            add("disp_missing", f"retail accesses {d[0]} {d[1]:#x} off a non-stack base, ours never")
 
     # Struct-field gaps: an access inside a struct's span, between two of its
     # fields, while the same function also hits fields of that struct: a field
@@ -963,6 +1309,30 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
             what = ", ".join(f"arg{i} retail {a:#x} ours {b:#x}" for i, a, b in bad)
             add("const_arg_diff",
                 f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
+
+    for kind, msg in arg_reg_diffs(retail, mine):
+        add(kind, msg)
+    for kind, msg in arg_value_diffs(retail, mine):
+        add(kind, msg)
+
+    # A parameter retail reads that ours never touches (nor keeps intact for
+    # a call): our signature lacks it, and an argument the callers pass in
+    # r5 is read from r4 instead (or not at all).
+    rparams = call_arg_states(retail)[1]
+    msites, mparams = call_arg_states(mine)
+    mused = set(mparams)
+    for _, st in msites:
+        mused |= {r for r, v in st.items() if v == "in"}
+        break
+    for r in sorted(rparams - mused):
+        add("param_unused", f"retail reads parameter r{r}, ours never uses it")
+
+    # Retail stores through the incoming r3 (a hidden result slot, or the
+    # object), ours never does: typically a small struct returned by value
+    # that GC/2.7 hands back in r3 while the callers pass a result pointer.
+    if stores_via_r3(retail) and not stores_via_r3(mine):
+        add("result_ptr", "retail stores through the incoming r3, ours never "
+                          "(a result returned by value instead of through the pointer?)")
 
     same_calls = rcalls == mcalls
     split = split_addis(mine)
@@ -1414,7 +1784,7 @@ def main():
     for src, src_path, asm, obj in equivalent_units():
         if args.unit and args.unit not in src:
             continue
-        if changed is not None and f"src/{src}" not in changed:
+        if changed is not None and str(src_path.relative_to(ROOT)) not in changed:
             skipped_since += 1
             continue
         if not asm.exists() or not obj.exists():

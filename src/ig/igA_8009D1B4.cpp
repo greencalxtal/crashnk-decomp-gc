@@ -50,7 +50,7 @@ struct InitData {
     s32 f34;
 };
 
-static InitData lbl_80204868;
+extern InitData lbl_80204868;
 
 extern "C" void fn_8009D1B4(void) {
     s32 r29 = lbl_802397E8;
@@ -72,7 +72,7 @@ extern "C" void fn_8009D290(Obj* self, void** arg1) {
     s32 sp1C, sp18, sp14, sp10;
     f32 spC, sp8;
     ((void (*)(void*, s32*, s32*, s32*, s32*, f32*, f32*))
-         VT(*arg1)[0x2DC / 4])(*arg1, &sp1C, &sp18, &sp14, &sp10, &spC, &sp8);
+         VT(arg1)[0x2DC / 4])(arg1, &sp1C, &sp18, &sp14, &sp10, &spC, &sp8);
     self->f0C = sp1C;
     self->f10 = sp18;
     self->f14 = sp14;

@@ -12,8 +12,8 @@
 // from retail.
 
 struct Node {
-    Node* prev;    // 0x00
-    Node* next;    // 0x04
+    Node* next;    // 0x00
+    Node* prev;    // 0x04
 };
 
 struct Vos {
@@ -29,17 +29,13 @@ struct Vos {
     virtual void v2C(void* a);   // vtable +0x2C
 };
 
-struct Vsub {
+struct Elem {
+    int pad;      // 0x00, the vtable pointer follows at 0x04
     virtual void v08();
     virtual void v0C();
     virtual void v10();
     virtual void v14();
     virtual void v18(void* a);   // vtable +0x18
-};
-
-struct Elem {
-    int pad;      // 0x00
-    Vsub base;    // 0x04
 };
 
 extern "C" char lbl_1_data_1E100[];
@@ -69,10 +65,10 @@ extern "C" void* fn_1_16887C(void* self, int flags) {
         cur->prev->next = cur->next;
         cur->next->prev = cur->prev;
         Node* tail = *(Node**)(p + 0x1C);
-        cur->prev = tail;
-        cur->next = tail->next;
-        tail->next->prev = cur;
-        tail->next = cur;
+        cur->next = tail;
+        cur->prev = tail->prev;
+        tail->prev->next = cur;
+        tail->prev = cur;
         *(Node**)(p + 0x1C) = cur;
         *(int*)(p + 0x24) = *(int*)(p + 0x24) - 1;
     }
@@ -94,7 +90,7 @@ extern "C" void fn_1_1689A0(void* self, void* arg) {
             break;
         }
         Elem* e = (Elem*)*(void**)((char*)n + 8);
-        e->base.v18(arg);
+        e->v18(arg);
         n = n->next;
     }
 }

@@ -1,66 +1,91 @@
-// main_rel unit .text 0x266220-0x2663B0
-// Destructor of the Havok BV data cache built by fn_1_265FBC.
-#include "global.h"
+// REL unit .text 0x266220..0x2663B0: destructor.
+// Stamps lbl_1_data_3612C at +0 and the sub-vtable at
+// +8, walks the cursor at +0x28 to arg0+0x20 through
+// fn_1_23A7E4, slot+0x8 call on *(arg0+0x2C) with 1,
+// container destroys at +0x30/+0x1C under the retail
+// addic tests when *(arg0+0x34)/*(arg0+0x20) are set,
+// base stamps at +8 (33E84 via fn_1_2A6B1C, fn_1_2321F8
+// on arg0+0x10, back to 3CF0), vtable chain
+// 360FC/34068/3CF0 at +0, and fn_1_236F64 free for
+// s16 arg1 > 0. Returns arg0.
 
-struct Del2662 {
-    virtual ~Del2662();
-};
+typedef signed short s16;
+
+extern char lbl_1_data_33E84[];
+extern char lbl_1_data_34068[];
+extern char lbl_1_data_360FC[];
+extern char lbl_1_data_3612C[];
+extern char lbl_1_data_3CF0[];
+
+typedef void (*SlotOneFn)(void* self, int one);
 
 extern "C" {
-extern char lbl_1_data_3CF0;
-extern char lbl_1_data_33E84;
-extern char lbl_1_data_34068;
-extern char lbl_1_data_360FC;
-extern char lbl_1_data_3612C;
-void fn_1_23A7E4(void** iterator);
-void fn_1_266E50(void* map, void* root);
-void fn_1_266D50(void* map, void* root);
-void fn_1_2A6B1C(void* p, int flag);
-void fn_1_2321F8(void* p, int flag);
-void fn_1_236F64(void* p, int size, int tag);
+void* fn_1_266220(void* arg0, s16 arg1);
+void fn_1_23A7E4(void** cursor);
+void fn_1_266E50(void* owner, void* node);
+void fn_1_266D50(void* owner, void* node);
+void fn_1_2A6B1C(void* self, int one);
+void fn_1_2321F8(void* self, int zero);
+void fn_1_236F64(void* p, void* a, int flag);
 }
 
-struct Cache2662 {
-    void* vtable;       // 0x00
-    u32 size;           // 0x04
-    void* listenerVt;   // 0x08
-    u32 padC;
-    u8 member10[0xC];   // 0x10
-    u32 pad1C;          // 0x1C: body map
-    void* bodyRoot;     // 0x20: also the map's end node
-    u32 pad24;
-    void* bodyFirst;    // 0x28
-    Del2662* object2C;  // 0x2C
-    u32 keyMap;         // 0x30: shape key map
-    void* keyRoot;      // 0x34
-};
-
-extern "C" Cache2662* fn_1_266220(Cache2662* self, s16 flag) {
-    if (self != 0) {
-        self->vtable = &lbl_1_data_3612C;
-        self->listenerVt = &lbl_1_data_3612C + 0xC;
-        // retail walks the body map without doing anything per entry
-        void* it = self->bodyFirst;
-        while (it != &self->bodyRoot) {
-            fn_1_23A7E4(&it);
+extern "C" void* fn_1_266220(void* arg0_, s16 arg1) {
+    char* arg0 = (char*)arg0_;
+    if (arg0 != 0) {
+        *(void**)(arg0 + 0) = lbl_1_data_3612C;
+        *(void**)(arg0 + 8) = lbl_1_data_3612C + 0xC;
+        void* cursor = *(void**)(arg0 + 0x28);
+        while (cursor != arg0 + 0x20) {
+            fn_1_23A7E4(&cursor);
         }
-        delete self->object2C;
-        if (self->keyRoot != 0) {
-            fn_1_266E50(&self->keyMap, self->keyRoot);
+        void* temp = *(void**)(arg0 + 0x2C);
+        if (temp != 0) {
+            ((SlotOneFn*)(*(char**)temp))[2](temp, 1);
         }
-        if (self->bodyRoot != 0) {
-            fn_1_266D50(&self->pad1C, self->bodyRoot);
+        if (arg0 + 0x30 != 0) {
+            if (arg0 + 0x30 != 0) {
+                if (arg0 + 0x30 != 0) {
+                    if (*(void**)(arg0 + 0x34) != 0) {
+                        fn_1_266E50(arg0 + 0x30, *(void**)(arg0 + 0x34));
+                    }
+                }
+            }
         }
-        self->listenerVt = &lbl_1_data_33E84;
-        fn_1_2A6B1C(&self->listenerVt, 1);
-        fn_1_2321F8(self->member10, 0);
-        self->listenerVt = &lbl_1_data_3CF0;
-        self->vtable = &lbl_1_data_360FC;
-        self->vtable = &lbl_1_data_34068;
-        self->vtable = &lbl_1_data_3CF0;
-        if (flag > 0) {
-            fn_1_236F64(self, self->size, 0x13);
+        if (arg0 + 0x1C != 0) {
+            if (arg0 + 0x1C != 0) {
+                if (arg0 + 0x1C != 0) {
+                    if (*(void**)(arg0 + 0x20) != 0) {
+                        fn_1_266D50(arg0 + 0x1C, *(void**)(arg0 + 0x20));
+                    }
+                }
+            }
+        }
+        if (arg0 + 8 != 0) {
+            *(void**)(arg0 + 8) = lbl_1_data_33E84;
+            fn_1_2A6B1C(arg0 + 8, 1);
+            if (arg0 + 0x10 != 0) {
+                if (arg0 + 0x10 != 0) {
+                    if (arg0 + 0x10 != 0) {
+                        fn_1_2321F8(arg0 + 0x10, 0);
+                    }
+                }
+            }
+            if (arg0 + 8 != 0) {
+                *(void**)(arg0 + 8) = lbl_1_data_3CF0;
+            }
+        }
+        if (arg0 != 0) {
+            *(void**)(arg0 + 0) = lbl_1_data_360FC;
+            if (arg0 != 0) {
+                *(void**)(arg0 + 0) = lbl_1_data_34068;
+                if (arg0 != 0) {
+                    *(void**)(arg0 + 0) = lbl_1_data_3CF0;
+                }
+            }
+        }
+        if (arg1 > 0) {
+            fn_1_236F64(arg0_, *(void**)(arg0 + 4), 0x13);
         }
     }
-    return self;
+    return arg0_;
 }

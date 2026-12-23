@@ -1,290 +1,344 @@
-// Engine unit .text 0x800E327C..0x800E4130: matrix-stack state object
-// (24 functions). The object owns ten matrix stacks addressed by index:
-// stack 0 at +0x450, stack 1 at +0x454 and a pointer to the remaining
-// eight at +0x458. Each stack holds a count (+8), a capacity (+0xC) and
-// a data pointer (+0x10) to 0x40-byte matrices. The +0x518 word is a
-// dirty-flags word consumed by fn_800E3DC0. Reconstructed from the
-// retail disassembly; every call's arguments were traced in the asm
-// (several m2c draft arguments are leftover registers the callee does
-// not read: fn_800A6E3C takes two matrix pointers, fn_800E34F4 one).
-// Flags: cflags_engine (GC/2.7).
+// Engine unit .text 0x800E327C..0x800E4130: matrix-stack helpers of the
+// graphics context (the object whose matrix lists live at +0x450/+0x454 and
+// the eight stack pointers at +0x458, dirty flags at +0x518) - stack
+// capacity query, duplicate-top push, pop, set-top, load-top, reset of all
+// GX matrices, the dirty-flag dispatcher, the reset sequence and the small
+// field setters/getters at +0x45C/+0x480/+0x484/+0x488 (24 functions).
+// Reconstructed from the retail disassembly; every call's arguments were
+// traced in the asm. Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
 
-#pragma auto_inline off
-
-typedef igF32 Mtx34[3][4];
+typedef igF32 f32;
+typedef igS32 s32;
+typedef igU32 u32;
 
 struct M44 {
-    igF32 m[16];
+    f32 m[16];
 };
 
-struct MatrixStack {
-    igU8 pad0[8];
-    igS32 count;     // +8
-    igS32 capacity;  // +0xC
-    M44* data;       // +0x10
+// Matrix list header (igContainer shape): element count at +8, capacity at
+// +0xC, element storage at +0x10; elements are 0x40-byte matrices.
+struct MtxList {
+    void* _00;
+    s32 _04;
+    s32 count;
+    s32 capacity;
+    M44* data;
 };
 
-struct MatrixState {
-    igU8 pad0[0x450];
-    MatrixStack* stack0;    // +0x450
-    MatrixStack* stack1;    // +0x454
-    MatrixStack** stacks;   // +0x458, stacks[k] serves index k+2
-    igU8 flag45C;           // +0x45C
-    igU8 pad45D[0x23];
-    igU8 flag480;           // +0x480
-    igU8 pad481[3];
-    igS32 field484;         // +0x484
-    igS32 field488;         // +0x488
-    igU8 pad48C[0x518 - 0x48C];
-    igU32 dirty;            // +0x518
-    igU8 pad51C[0x558 - 0x51C];
-    igU8 flag558;           // +0x558
+struct GfxCtx {
+    igU8 _00[0x450];
+    MtxList* stack0;   // +0x450
+    MtxList* stack1;   // +0x454
+    MtxList** stacks;  // +0x458, eight more stacks
+    igU8 field45C;     // +0x45C
+    igU8 _45D[0x480 - 0x45D];
+    igS8 field480;     // +0x480
+    igU8 _481[0x484 - 0x481];
+    s32 field484;      // +0x484
+    s32 field488;      // +0x488
+    igU8 _48C[0x503 - 0x48C];
+    igU8 field503;     // +0x503
+    igU8 _504[0x518 - 0x504];
+    s32 dirty;         // +0x518, pending-update flags
+    igU8 _51C[0x558 - 0x51C];
+    igU8 field558;     // +0x558
+};
+
+// Element reached through a base + byte offset, byte field at +0x503.
+struct ByteElem {
+    igU8 _00[0x503];
+    igU8 value;
 };
 
 extern "C" {
-extern igF32 lbl_801E74E8;  // 0.5f
-extern igF32 lbl_801E74EC;  // 0.0f
-extern igF32 lbl_801E74F0;  // 0.0f
-extern igF32 lbl_801E74F4;  // 1.0f
-extern igS8 lbl_8023B4D1;
+extern f32 lbl_801E74E8;  // 0.5f
+extern f32 lbl_801E74EC;  // 0.0f
+extern f32 lbl_801E74F0;  // 0.0f
+extern f32 lbl_801E74F4;  // 1.0f
 extern igU8 lbl_8023B4D0;
+extern igS8 lbl_8023B4D1;
 extern igU8 lbl_8023B4D8;
 extern igU8 lbl_8023B4D9;
 
-extern void GXLoadPosMtxImm(Mtx34 mtx, igU32 id);
-extern void GXLoadNrmMtxImm(Mtx34 mtx, igU32 id);
-extern void GXLoadTexMtxImm(Mtx34 mtx, igU32 id, igS32 type);
-extern void PSMTXIdentity(Mtx34 mtx);
-extern igU32 PSMTXInverse(const Mtx34 src, Mtx34 inv);
-extern void PSMTXTranspose(const Mtx34 src, Mtx34 dst);
-
-extern void fn_800282F4(MatrixStack* stack, igS32 count, igS32 size);
+extern void fn_800282F4(MtxList* list, s32 count, s32 elementSize);
 extern void fn_800A6E3C(M44* dst, M44* src);
-extern void fn_800DF858(void*, void*);
-extern void fn_8013ED60(MatrixStack* stack, igS32 value);
-extern void fn_8013EE54(MatrixStack* stack, igS32 value);
-extern void GXSetProjection(M44* mtx, igS32 id);
-extern void GXSetCurrentMtx(igS32 id);
-extern void fn_800B33CC(MatrixState* self, igS32 value);
-extern void fn_800E9928(MatrixState* self, igS32 index, igS32 value);
-extern void fn_800E205C(MatrixState* self);
-extern void fn_800E3190(MatrixState* self);
-extern void fn_800E4148(MatrixState* self);
-extern void fn_800E4254(MatrixState* self);
-extern void fn_800E43A8(MatrixState* self, igS32 value);
-extern void fn_800E43E0(MatrixState* self);
-extern void fn_800E46A0(MatrixState* self);
-extern void fn_800E4764(MatrixState* self);
-extern void fn_800E48C0(MatrixState* self);
-extern void fn_800E6248(MatrixState* self);
-extern void fn_800E6308(MatrixState* self);
-extern void fn_800E6714(MatrixState* self);
+extern void fn_800DF858(void* self, void* arg);
+extern void fn_8013ED60(MtxList* list, void* arg);
+extern void fn_8013EE54(MtxList* list, void* arg);
+extern void GXSetProjection(M44* mtx, s32 mode);
+extern void GXSetCurrentMtx(s32 arg);
+extern void fn_800B33CC(void* self, s32 arg);
+extern void fn_800E9928(void* self, s32 index, igU8 value);
+extern void fn_800E4764(GfxCtx* self);
+extern void fn_800E4148(GfxCtx* self);
+extern void fn_800E4254(GfxCtx* self);
+extern void fn_800E48C0(GfxCtx* self);
+extern void fn_800E43E0(GfxCtx* self);
+extern void fn_800E46A0(GfxCtx* self);
+extern void fn_800E3190(GfxCtx* self);
+extern void fn_800E205C(GfxCtx* self);
+extern void fn_800E6308(GfxCtx* self);
+extern void fn_800E6714(GfxCtx* self);
+extern void fn_800E6248(GfxCtx* self);
+extern void fn_800E43A8(GfxCtx* self, s32 arg);
+
+extern void GXLoadPosMtxImm(f32* mtx, u32 id);
+extern void GXLoadNrmMtxImm(f32* mtx, u32 id);
+extern void GXLoadTexMtxImm(f32* mtx, u32 id, s32 type);
+extern void PSMTXIdentity(f32* mtx);
+extern u32 PSMTXInverse(const f32* src, f32* inv);
+extern void PSMTXTranspose(const f32* src, f32* dst);
 }
 
-static inline void pushDuplicate(MatrixStack* stack) {
-    igS32 count = stack->count;
-    if (count == 0) {
-        return;
-    }
-    if (count < stack->capacity) {
-        stack->count = count + 1;
-    } else {
-        fn_800282F4(stack, count + 1, 0x40);
-    }
-    fn_800A6E3C(&stack->data[count], &stack->data[count - 1]);
+// Grow the list by one element (fn_800282F4 sets the new count itself).
+static inline void growOne(MtxList* list, s32 count) {
+    if (count < list->capacity)
+        list->count = count + 1;
+    else
+        fn_800282F4(list, count + 1, 0x40);
 }
 
-static inline void pushMatrix(MatrixStack* stack, M44* src) {
-    if (stack->count == 0) {
-        igS32 count = stack->count;
-        if (count < stack->capacity) {
-            stack->count = count + 1;
-        } else {
-            fn_800282F4(stack, count + 1, 0x40);
-        }
-        fn_800A6E3C(&stack->data[count], src);
-    } else {
-        fn_800A6E3C(&stack->data[stack->count - 1], src);
-    }
-}
-
-static inline void popStack(MatrixStack* stack, M44* out) {
-    stack->count--;
-    fn_800A6E3C(out, &stack->data[stack->count]);
-}
-
-static inline void copyTop(MatrixStack* stack, M44* out) {
-    fn_800A6E3C(out, &stack->data[stack->count - 1]);
-}
-
-extern "C" igS32 fn_800E327C(MatrixState* self, igS32 index) {
-    switch (index) {
+// Capacity of the selected stack, 0 when there is no such stack.
+extern "C" s32 fn_800E327C(GfxCtx* self, s32 which) {
+    switch (which) {
     case 0:
         return self->stack0->capacity;
     case 1:
         return self->stack1->capacity;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        return self->stacks[which - 2]->capacity;
     default:
-        if (index >= 2 && index < 10) {
-            return self->stacks[index - 2]->capacity;
-        }
         return 0;
     }
 }
 
-extern "C" void fn_800E32D8(MatrixState* self, igS32 index) {
-    switch (index) {
+extern "C" void fn_800E32D8(GfxCtx* self, s32 which) {
+    s32 count;
+    MtxList* list;
+    switch (which) {
     case 0:
-        pushDuplicate(self->stack0);
+        list = self->stack0;
+        count = list->count;
+        if (count != 0) {
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], &list->data[count - 1]);
+        }
         break;
     case 1:
-        pushDuplicate(self->stack1);
+        list = self->stack1;
+        count = list->count;
+        if (count != 0) {
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], &list->data[count - 1]);
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        list = self->stacks[which - 2];
+        count = list->count;
+        if (count != 0) {
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], &list->data[count - 1]);
+        }
         break;
     default:
-        if (index >= 2 && index < 10) {
-            pushDuplicate(self->stacks[index - 2]);
-        }
         break;
     }
 }
 
-// Loads the (0..2, 4..6, 8..10, 12..14) elements of a 4x4 matrix as a
-// 3x4 GX matrix, loads it as the position matrix, then loads the
-// transposed inverse as the normal matrix when the inverse exists.
+// Load matrix `src` (4x3 part) as position matrix 0 and its inverse
+// transpose as normal matrix 0.
+#pragma dont_inline on
 extern "C" void fn_800E3438(M44* src) {
-    Mtx34 mtx;
-    Mtx34 inv;
-    Mtx34 invT;
-    mtx[0][0] = src->m[0];
-    mtx[0][1] = src->m[4];
-    mtx[0][2] = src->m[8];
-    mtx[0][3] = src->m[12];
-    mtx[1][0] = src->m[1];
-    mtx[1][1] = src->m[5];
-    mtx[1][2] = src->m[9];
-    mtx[1][3] = src->m[13];
-    mtx[2][0] = src->m[2];
-    mtx[2][1] = src->m[6];
-    mtx[2][2] = src->m[10];
-    mtx[2][3] = src->m[14];
-    GXLoadPosMtxImm(mtx, 0);
+    f32 dst[12];
+    f32 inv[12];
+    f32 tmp[12];
+
+    dst[0] = src->m[0];
+    dst[4] = src->m[1];
+    dst[8] = src->m[2];
+    dst[1] = src->m[4];
+    dst[5] = src->m[5];
+    dst[9] = src->m[6];
+    dst[2] = src->m[8];
+    dst[6] = src->m[9];
+    dst[10] = src->m[10];
+    dst[3] = src->m[12];
+    dst[7] = src->m[13];
+    dst[11] = src->m[14];
+    GXLoadPosMtxImm(dst, 0);
     GXSetCurrentMtx(0);
-    if (PSMTXInverse(mtx, inv) == 1) {
-        PSMTXTranspose(inv, invT);
-        GXLoadNrmMtxImm(invT, 0);
+    if (PSMTXInverse(dst, inv) == 1) {
+        PSMTXTranspose(inv, tmp);
+        GXLoadNrmMtxImm(tmp, 0);
     }
 }
+#pragma dont_inline reset
 
-// Transposes the matrix, replaces its third row with half the
-// difference of the third and fourth rows, and loads it through
-// GXSetProjection with id 0 when the source's last element is zero,
-// else id 1.
+// Transpose `src`, pull the last column halfway back, and load it.
+#pragma dont_inline on
 extern "C" void fn_800E34F4(M44* src) {
-    M44 mtx;
-    igS32 i;
-    igS32 j;
+    M44 dst;
+    s32 i;
+    s32 j;
+    f32 d0;
+    f32 d1;
+    f32 d2;
+    f32 d3;
+
     for (i = 0; i < 4; i++) {
+        f32* drow = &dst.m[i * 4];
+        const f32* s = &src->m[i];
         for (j = 0; j < 4; j++) {
-            mtx.m[i * 4 + j] = src->m[j * 4 + i];
+            *drow++ = *s;
+            s += 4;
         }
     }
-    for (i = 0; i < 4; i++) {
-        mtx.m[8 + i] = (mtx.m[8 + i] - mtx.m[12 + i]) * lbl_801E74E8;
+    {
+        f32 half = lbl_801E74E8;
+        d0 = dst.m[8] - dst.m[12];
+        d1 = dst.m[9] - dst.m[13];
+        dst.m[8] = d0;
+        dst.m[9] = d1;
+        d2 = dst.m[10] - dst.m[14];
+        d3 = dst.m[11] - dst.m[15];
+        dst.m[10] = d2;
+        dst.m[11] = d3;
+        dst.m[8] = d0 * half;
+        dst.m[9] = d1 * half;
+        dst.m[10] = d2 * half;
+        dst.m[11] = d3 * half;
     }
-    if (src->m[15] == lbl_801E74EC) {
-        GXSetProjection(&mtx, 0);
-    } else {
-        GXSetProjection(&mtx, 1);
-    }
+    if (lbl_801E74EC == src->m[15])
+        GXSetProjection(&dst, 0);
+    else
+        GXSetProjection(&dst, 1);
+}
+#pragma dont_inline reset
+
+// Byte at base + offset + 0x503 (retail element accessors).
+extern "C" void fn_800E35FC(char* base, s32 offset, igU8 value) {
+    ByteElem* elem = (ByteElem*)(base + offset);
+    elem->value = value;
 }
 
-extern "C" void fn_800E35FC(void* base, igS32 offset, igS8 value) {
-    igU8* p = (igU8*)base + offset;
-    p[0x503] = (igU8)value;
+extern "C" igU8 fn_800E3608(char* base, s32 offset) {
+    ByteElem* elem = (ByteElem*)(base + offset);
+    return elem->value;
 }
 
-extern "C" igU8 fn_800E3608(void* base, igS32 offset) {
-    igU8* p = (igU8*)base + offset;
-    return p[0x503];
-}
-
-extern "C" void fn_800E3614(MatrixState* self, igS32 index) {
-    switch (index) {
+extern "C" void fn_800E3614(GfxCtx* self, s32 which) {
+    switch (which) {
     case 0: {
         M44 tmp;
-        popStack(self->stack0, &tmp);
+        MtxList* list = self->stack0;
+        list->count -= 1;
+        fn_800A6E3C(&tmp, &list->data[list->count]);
         fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
         break;
     }
     case 1: {
         M44 tmp;
-        popStack(self->stack1, &tmp);
+        MtxList* list = self->stack1;
+        list->count -= 1;
+        fn_800A6E3C(&tmp, &list->data[list->count]);
         self->dirty |= 0x400;
         break;
     }
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9: {
+        M44 tmp;
+        MtxList* list = self->stacks[which - 2];
+        list->count -= 1;
+        fn_800A6E3C(&tmp, &list->data[list->count]);
+        self->dirty |= 0x40;
+        break;
+    }
     default:
-        if (index >= 2 && index < 10) {
-            M44 tmp;
-            popStack(self->stacks[index - 2], &tmp);
-            self->dirty |= 0x40;
-        }
         break;
     }
 }
 
-// Loads the identity matrix into every position and normal slot and
-// the first ten texture slots.
+// Reset every GX matrix slot to the identity.
+#pragma dont_inline on
 extern "C" void fn_800E3720() {
-    Mtx34 mtx;
+    f32 mtx[12];
+
     PSMTXIdentity(mtx);
     GXLoadPosMtxImm(mtx, 0);
     GXLoadPosMtxImm(mtx, 3);
     GXLoadPosMtxImm(mtx, 6);
     GXLoadPosMtxImm(mtx, 9);
-    GXLoadPosMtxImm(mtx, 12);
-    GXLoadPosMtxImm(mtx, 15);
-    GXLoadPosMtxImm(mtx, 18);
-    GXLoadPosMtxImm(mtx, 21);
-    GXLoadPosMtxImm(mtx, 24);
-    GXLoadPosMtxImm(mtx, 27);
+    GXLoadPosMtxImm(mtx, 0xC);
+    GXLoadPosMtxImm(mtx, 0xF);
+    GXLoadPosMtxImm(mtx, 0x12);
+    GXLoadPosMtxImm(mtx, 0x15);
+    GXLoadPosMtxImm(mtx, 0x18);
+    GXLoadPosMtxImm(mtx, 0x1B);
     GXLoadNrmMtxImm(mtx, 0);
     GXLoadNrmMtxImm(mtx, 3);
     GXLoadNrmMtxImm(mtx, 6);
     GXLoadNrmMtxImm(mtx, 9);
-    GXLoadNrmMtxImm(mtx, 12);
-    GXLoadNrmMtxImm(mtx, 15);
-    GXLoadNrmMtxImm(mtx, 18);
-    GXLoadNrmMtxImm(mtx, 21);
-    GXLoadNrmMtxImm(mtx, 24);
-    GXLoadNrmMtxImm(mtx, 27);
-    GXLoadTexMtxImm(mtx, 30, 0);
-    GXLoadTexMtxImm(mtx, 33, 0);
-    GXLoadTexMtxImm(mtx, 36, 0);
-    GXLoadTexMtxImm(mtx, 39, 0);
-    GXLoadTexMtxImm(mtx, 42, 0);
-    GXLoadTexMtxImm(mtx, 45, 0);
-    GXLoadTexMtxImm(mtx, 48, 0);
-    GXLoadTexMtxImm(mtx, 51, 0);
-    GXLoadTexMtxImm(mtx, 54, 0);
-    GXLoadTexMtxImm(mtx, 57, 0);
+    GXLoadNrmMtxImm(mtx, 0xC);
+    GXLoadNrmMtxImm(mtx, 0xF);
+    GXLoadNrmMtxImm(mtx, 0x12);
+    GXLoadNrmMtxImm(mtx, 0x15);
+    GXLoadNrmMtxImm(mtx, 0x18);
+    GXLoadNrmMtxImm(mtx, 0x1B);
+    GXLoadTexMtxImm(mtx, 0x1E, 0);
+    GXLoadTexMtxImm(mtx, 0x21, 0);
+    GXLoadTexMtxImm(mtx, 0x24, 0);
+    GXLoadTexMtxImm(mtx, 0x27, 0);
+    GXLoadTexMtxImm(mtx, 0x2A, 0);
+    GXLoadTexMtxImm(mtx, 0x2D, 0);
+    GXLoadTexMtxImm(mtx, 0x30, 0);
+    GXLoadTexMtxImm(mtx, 0x33, 0);
+    GXLoadTexMtxImm(mtx, 0x36, 0);
+    GXLoadTexMtxImm(mtx, 0x39, 0);
 }
+#pragma dont_inline reset
 
-extern "C" void fn_800E38D4(MatrixState* self) {
-    if (self->flag558 != 0) {
-        Mtx34 ident;
-        PSMTXIdentity(ident);
-        GXLoadPosMtxImm(ident, 0);
-        GXLoadNrmMtxImm(ident, 0);
+#pragma dont_inline on
+extern "C" void fn_800E38D4(GfxCtx* self) {
+    f32 mtx[12];
+
+    if (self->field558 != 0) {
+        PSMTXIdentity(mtx);
+        GXLoadPosMtxImm(mtx, 0);
+        GXLoadNrmMtxImm(mtx, 0);
     } else {
         fn_800E3438(&self->stack1->data[self->stack1->count - 1]);
     }
     fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
     GXSetCurrentMtx(0);
-    self->dirty &= ~0x400U;
+    self->dirty &= ~0x400;
 }
+#pragma dont_inline reset
 
-extern "C" void fn_800E3978(MatrixState* self, igS32 index, M44* src) {
+extern "C" void fn_800E3978(GfxCtx* self, s32 which, M44* mtx) {
+    MtxList* list;
+    s32 count;
     if (lbl_8023B4D1 == 0) {
         lbl_8023B4D1 = 1;
         lbl_8023B4D0 = 1;
@@ -293,212 +347,228 @@ extern "C" void fn_800E3978(MatrixState* self, igS32 index, M44* src) {
         fn_800E3720();
         lbl_8023B4D0 = 0;
     }
-    switch (index) {
+    switch (which) {
     case 0:
-        pushMatrix(self->stack0, src);
+        list = self->stack0;
+        if (list->count == 0) {
+            count = list->count;
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], mtx);
+        } else {
+            fn_800A6E3C(&list->data[list->count - 1], mtx);
+        }
         self->dirty |= 0x400;
         break;
     case 1:
-        pushMatrix(self->stack1, src);
+        list = self->stack1;
+        if (list->count == 0) {
+            count = list->count;
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], mtx);
+        } else {
+            fn_800A6E3C(&list->data[list->count - 1], mtx);
+        }
         self->dirty |= 0x400;
         break;
-    default:
-        if (index >= 2 && index < 10) {
-            pushMatrix(self->stacks[index - 2], src);
-            self->dirty |= 0x40;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        list = self->stacks[which - 2];
+        if (list->count == 0) {
+            count = list->count;
+            growOne(list, count);
+            fn_800A6E3C(&list->data[count], mtx);
+        } else {
+            fn_800A6E3C(&list->data[list->count - 1], mtx);
         }
-        break;
-    }
-}
-
-extern "C" void fn_800E3B9C(MatrixState* self, igS32 index, igS32 value) {
-    switch (index) {
-    case 0:
-        fn_8013ED60(self->stack0, value);
-        fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
-        break;
-    case 1:
-        fn_8013ED60(self->stack1, value);
-        self->dirty |= 0x400;
-        break;
-    default:
-        if (index >= 2 && index < 10) {
-            fn_8013ED60(self->stacks[index - 2], value);
-            self->dirty |= 0x40;
-        }
-        break;
-    }
-}
-
-extern "C" void fn_800E3C54(MatrixState* self, igS32 index, igS32 value) {
-    switch (index) {
-    case 0:
-        fn_8013EE54(self->stack0, value);
-        fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
-        break;
-    case 1:
-        fn_8013EE54(self->stack1, value);
-        self->dirty |= 0x400;
-        break;
-    default:
-        if (index >= 2 && index < 10) {
-            fn_8013EE54(self->stacks[index - 2], value);
-            self->dirty |= 0x40;
-        }
-        break;
-    }
-}
-
-extern "C" void fn_800E3D0C(MatrixState* self, igS32 index, M44* out) {
-    switch (index) {
-    case 0:
-        copyTop(self->stack0, out);
-        break;
-    case 1:
-        copyTop(self->stack1, out);
-        break;
-    default:
-        if (index >= 2 && index < 10) {
-            copyTop(self->stacks[index - 2], out);
-        }
-        break;
-    }
-}
-
-extern "C" void fn_800E3DC0(MatrixState* self) {
-    if ((self->dirty & 0x400) != 0) {
         self->dirty |= 0x40;
+        break;
+    default:
+        break;
     }
-    if ((self->dirty & 1) != 0) {
+}
+
+extern "C" void fn_800E3B9C(GfxCtx* self, s32 which, void* arg) {
+    switch (which) {
+    case 0:
+        fn_8013ED60(self->stack0, arg);
+        fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
+        break;
+    case 1:
+        fn_8013ED60(self->stack1, arg);
+        self->dirty |= 0x400;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        fn_8013ED60(self->stacks[which - 2], arg);
+        self->dirty |= 0x40;
+        break;
+    default:
+        break;
+    }
+}
+
+extern "C" void fn_800E3C54(GfxCtx* self, s32 which, void* arg) {
+    switch (which) {
+    case 0:
+        fn_8013EE54(self->stack0, arg);
+        fn_800E34F4(&self->stack0->data[self->stack0->count - 1]);
+        break;
+    case 1:
+        fn_8013EE54(self->stack1, arg);
+        self->dirty |= 0x400;
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        fn_8013EE54(self->stacks[which - 2], arg);
+        self->dirty |= 0x40;
+        break;
+    default:
+        break;
+    }
+}
+
+extern "C" void fn_800E3D0C(GfxCtx* self, s32 which, M44* out) {
+    switch (which) {
+    case 0:
+        fn_800A6E3C(out, &self->stack0->data[self->stack0->count - 1]);
+        break;
+    case 1:
+        fn_800A6E3C(out, &self->stack1->data[self->stack1->count - 1]);
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        fn_800A6E3C(out, &self->stacks[which - 2]->data[self->stacks[which - 2]->count - 1]);
+        break;
+    default:
+        break;
+    }
+}
+
+extern "C" void fn_800E3DC0(GfxCtx* self) {
+    s32 dirty = self->dirty;
+
+    if (dirty & 0x400)
+        self->dirty = dirty | 0x40;
+    if (self->dirty & 1)
         fn_800E4764(self);
-    }
-    if ((self->dirty & 2) != 0) {
+    if (self->dirty & 2)
         fn_800E4148(self);
-    }
-    if ((self->dirty & 4) != 0) {
+    if (self->dirty & 4)
         fn_800E4254(self);
-    }
-    if ((self->dirty & 8) != 0) {
+    if (self->dirty & 8)
         fn_800E48C0(self);
-    }
-    if ((self->dirty & 0x10) != 0) {
+    if (self->dirty & 0x10)
         fn_800E43E0(self);
-    }
-    if ((self->dirty & 0x20) != 0) {
+    if (self->dirty & 0x20)
         fn_800E46A0(self);
-    }
-    if ((self->dirty & 0x400) != 0) {
+    if (self->dirty & 0x400)
         fn_800E38D4(self);
-    }
-    if ((self->dirty & 0x200) != 0) {
+    if (self->dirty & 0x200)
         fn_800E3190(self);
-    }
-    if ((self->dirty & 0x100) != 0) {
+    if (self->dirty & 0x100)
         fn_800E205C(self);
-    }
-    if ((self->dirty & 0x800) != 0) {
+    if (self->dirty & 0x800)
         fn_800E6308(self);
-    }
-    if ((self->dirty & 0x40) != 0) {
+    if (self->dirty & 0x40)
         fn_800E6714(self);
-    }
-    if ((self->dirty & 0x80) != 0) {
+    if (self->dirty & 0x80)
         fn_800E6248(self);
-    }
     self->dirty = 0;
 }
 
-// Virtual slots are reached by byte offset into the vtable (the
-// class vtable is far too large to model with dummies here).
-static inline void vcall30C(MatrixState* self, igS32 a, igS32 b) {
-    void** vt = *(void***)self;
-    ((void (*)(MatrixState*, igS32, igS32))vt[0x30C / 4])(self, a, b);
-}
+typedef void (*VFunc2)(void* self, s32 a, s32 b);
+typedef void (*VFunc4)(void* self, s32 a, s32 b, s32 c, s32 d);
+typedef void (*VFunc6F)(void* self, s32 a, f32 e, s32 b, f32 f, s32 c, s32 d);
+typedef void (*VFunc1)(void* self, s32 a);
 
-static inline void vcall2D4(MatrixState* self, igS32 a, igS32 b, igS32 c, igS32 d, igF32 e, igF32 f) {
-    void** vt = *(void***)self;
-    ((void (*)(MatrixState*, igS32, igS32, igS32, igS32, igF32, igF32))vt[0x2D4 / 4])(self, a, b, c, d, e, f);
-}
+#define VT(self, offset) (*(void***)self)[offset / 4]
 
-static inline void vcall2E0(MatrixState* self, igS32 a, igS32 b, igS32 c, igS32 d) {
-    void** vt = *(void***)self;
-    ((void (*)(MatrixState*, igS32, igS32, igS32, igS32))vt[0x2E0 / 4])(self, a, b, c, d);
-}
-
-static inline void vcall36C(MatrixState* self, igS32 a) {
-    void** vt = *(void***)self;
-    ((void (*)(MatrixState*, igS32))vt[0x36C / 4])(self, a);
-}
-
-static inline void vcall350(MatrixState* self, igS32 a) {
-    void** vt = *(void***)self;
-    ((void (*)(MatrixState*, igS32))vt[0x350 / 4])(self, a);
-}
-
-extern "C" void fn_800E3EF4(MatrixState* self) {
-    vcall30C(self, 0, 4);
-    vcall30C(self, 1, 4);
-    vcall30C(self, 2, 4);
-    vcall2D4(self, 0, 0, 0x280, 0x1E0, lbl_801E74F0, lbl_801E74F4);
-    vcall2E0(self, 0, 0, 0x280, 0x1E0);
-    vcall36C(self, 1);
+extern "C" void fn_800E3EF4(GfxCtx* self) {
+    ((VFunc2)VT(self, 0x30C))(self, 0, 4);
+    ((VFunc2)VT(self, 0x30C))(self, 1, 4);
+    ((VFunc2)VT(self, 0x30C))(self, 2, 4);
+    ((VFunc6F)VT(self, 0x2D4))(self, 0, lbl_801E74F0, 0, lbl_801E74F4, 0x280, 0x1E0);
+    ((VFunc4)VT(self, 0x2E0))(self, 0, 0, 0x280, 0x1E0);
+    ((VFunc1)VT(self, 0x36C))(self, 1);
     fn_800E43A8(self, 1);
-    self->dirty = (igU32)-1;
-    vcall350(self, -1);
+    self->dirty = -1;
+    ((VFunc1)VT(self, 0x350))(self, -1);
 }
 
-extern "C" void fn_800E4010(MatrixState* self, void* arg) {
-    igS32 i;
+extern "C" void fn_800E4010(GfxCtx* self, void* arg) {
+    s32 i;
+
     fn_800DF858(self, arg);
-    vcall36C(self, 1);
-    for (i = 0; i < 0x10; i++) {
+    ((VFunc1)VT(self, 0x36C))(self, 1);
+    for (i = 0; i < 0x10; i++)
         fn_800E9928(self, i, 0);
-    }
     fn_800B33CC(self, 1);
 }
 
-extern "C" void fn_800E4088(MatrixState* self, igU8 value) {
-    igU8 v = value;
-    if (lbl_8023B4D9 != 0) {
-        v = 0;
-    }
-    if (self->flag45C != v) {
-        self->flag45C = v;
+#undef VT
+
+extern "C" void fn_800E4088(GfxCtx* self, igU8 value) {
+    if (lbl_8023B4D9 != 0)
+        value = 0;
+    if (self->field45C != value) {
+        self->field45C = value;
         self->dirty |= 0x400;
     }
 }
 
-extern "C" igU8 fn_800E40C0(MatrixState* self) {
-    return self->flag45C;
+extern "C" igU8 fn_800E40C0(GfxCtx* self) {
+    return self->field45C;
 }
 
-extern "C" void fn_800E40C8(MatrixState* self, igS8 value) {
-    igS8 v = value;
-    if (lbl_8023B4D8 != 0) {
-        v = 0;
-    }
-    self->flag480 = (igU8)v;
+extern "C" void fn_800E40C8(GfxCtx* self, igS8 value) {
+    if (lbl_8023B4D8 != 0)
+        value = 0;
+    self->field480 = value;
     self->dirty |= 2;
 }
 
-extern "C" igU8 fn_800E40F0(MatrixState* self) {
-    return self->flag480;
+extern "C" igU8 fn_800E40F0(GfxCtx* self) {
+    return (igU8)self->field480;
 }
 
-extern "C" void fn_800E40F8(MatrixState* self, igS32 value) {
+extern "C" void fn_800E40F8(GfxCtx* self, s32 value) {
     self->field484 = value;
     self->dirty |= 2;
 }
 
-extern "C" void fn_800E410C(MatrixState* self, igS32 value) {
+extern "C" void fn_800E410C(GfxCtx* self, s32 value) {
     self->field488 = value;
     self->dirty |= 2;
 }
 
-extern "C" igS32 fn_800E4120(MatrixState* self) {
+extern "C" s32 fn_800E4120(GfxCtx* self) {
     return self->field484;
 }
 
-extern "C" igS32 fn_800E4128(MatrixState* self) {
+extern "C" s32 fn_800E4128(GfxCtx* self) {
     return self->field488;
 }

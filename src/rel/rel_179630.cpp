@@ -21,7 +21,7 @@
 typedef unsigned long u32;
 
 struct FuncTable {
-    void (*slots[16])(void*);   // retail reads the function at 0x2C
+    void (*slots[16])(void* vtable, void* self);   // retail reads the function at 0x2C
 };
 
 struct VTable {
@@ -48,7 +48,7 @@ void* fn_1_179630(Reader* self, int flags) {
         PoolObj* obj = self->field04;
         if (obj != 0) {
             fn_1_17929C(obj, -1);
-            obj->vtable->table->slots[11](obj);
+            obj->vtable->table->slots[11](obj->vtable, obj);
         }
         self->field04 = 0;
         if ((short)flags > 0)

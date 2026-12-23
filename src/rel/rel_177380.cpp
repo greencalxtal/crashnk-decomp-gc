@@ -42,14 +42,7 @@ static void ringWrite(void* obj, const u8* src, u32 n) {
 
 // Writes the record for payload p: key bytes c[0..5], big-endian length b,
 // then the b data bytes a. c is the payload's key at self+0x8C.
-extern "C" void fn_1_1773F0(void* p, const u8* a, u32 b, const u8* c) {
-    void* obj = A<void*>(p, 0x94);
-    ringWrite(obj, c, 4);
-    ringWrite(obj, c + 4, 2);
-    u8 len[4] = {(u8)(b >> 24), (u8)(b >> 16), (u8)(b >> 8), (u8)b};
-    ringWrite(obj, len, 4);
-    ringWrite(obj, a, b);
-}
+extern "C" void fn_1_1773F0(void* p, const u8* a, u32 b, const u8* c);
 
 extern "C" u32 fn_1_177380(void* self, const u8* a, u32 b, void* unused, const void* key) {
     void* p = fn_1_176D70(lbl_1_bss_49068, key);

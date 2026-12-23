@@ -129,42 +129,17 @@ void fn_1_21A75C(void) {
 
 // fn_1_21A8AC: five floats into the state block at 0x5DCE8+784..+800 and the
 // count at +804 goes up by one.
-void fn_1_21A8AC(f32 a, f32 b, f32 c, f32 d, f32 e) {
-    char* g = lbl_1_bss_5DCE8;
-    s32 n = *(s32*)(g + 804);
-    *(f32*)(g + 784) = a;
-    *(f32*)(g + 788) = b;
-    *(f32*)(g + 792) = c;
-    *(f32*)(g + 796) = d;
-    *(f32*)(g + 800) = e;
-    *(s32*)(g + 804) = n + 1;
-}
+void fn_1_21A8AC(f32 a, f32 b, f32 c, f32 d, f32 e);
 
 // fn_1_21A8D8: virtual call of slot 36 (0x90) of the second argument's vtable,
 // called as (second, first).
-void fn_1_21A8D8(void* a, void* b) {
-    ((void (*)(void*, void*))(*(void***)b)[36])(b, a);
-}
+void fn_1_21A8D8(void* a, void* b);
 
 // fn_1_21A910: the state block gets constants (count 0 first, then 1), then
 // fn_1_218DF4 if the pointer at 0x5D90C lacks flag 4, then fn_801361E0 with
 // the pointer at 0x5D90C and fn_1_21A8D8. Retail calls fn_1_218DF4 with r3
 // still holding the high half of lbl_8023F720 (the callee ignores it).
-void fn_1_21A910(void) {
-    char* g = lbl_1_bss_5DCE8;
-    void* q = lbl_1_bss_5D90C;
-    *(s32*)(g + 804) = 0;
-    *(f32*)(g + 784) = lbl_1_rodata_17850;
-    *(f32*)(g + 788) = lbl_1_rodata_17854;
-    *(f32*)(g + 792) = lbl_1_rodata_17858;
-    *(f32*)(g + 796) = lbl_1_rodata_1785C;
-    *(f32*)(g + 800) = lbl_1_rodata_17860;
-    *(s32*)(g + 804) = 1;
-    void* r31 = *(void**)lbl_8023F720;
-    if (q == 0 || (*(u32*)((char*)q + 36) & 4) == 0)
-        fn_1_218DF4();
-    fn_801361E0(r31, lbl_1_bss_5D90C, (void*)fn_1_21A8D8);
-}
+void fn_1_21A910(void);
 
 // fn_1_21A9CC: when the object's counter at +48 is below the state block's
 // count, scale five floats through fn_800A7A00 and copy the count back. Then
@@ -172,48 +147,6 @@ void fn_1_21A910(void) {
 // the record at self+52, through two tables) grows its array and stores that
 // record pointer, and the element's callback (+28) is run on its last entry,
 // whose count is then decremented. Returns the value of fn_801362B8.
-void* fn_1_21A9CC(char* self, char* ctx) {
-    char* g = lbl_1_bss_5DCE8;
-    if (*(s32*)(self + 48) < *(s32*)(g + 804)) {
-        f32 k = lbl_1_rodata_17864;
-        f32 s0 = k * *(f32*)(g + 784);
-        f32 s1 = k * *(f32*)(g + 788);
-        char* d0 = *(char**)(self + 52);
-        fn_800A7A00(d0 + 12, s0, s1, *(f32*)(g + 792), *(f32*)(self + 40), *(f32*)(self + 44));
-        *(s32*)(self + 48) = *(s32*)(g + 804);
-    }
-
-    char* d = *(char**)(self + 52);
-    char* mgr = *(char**)(ctx + 52);
-    s32 i = *(s16*)(d + 8);
-    u32 base = ((u32*)*(char**)(mgr + 68))[i];
-    s32 k = *(s16*)(d + 10) + (s32)base;
-    char* list = *(char**)(*(char**)(mgr + 16) + 16);
-    char* e = ((char**)list)[k];
-
-    u32 cnt = *(u32*)(e + 8);
-    if ((s32)cnt < *(s32*)(e + 12))
-        *(u32*)(e + 8) = cnt + 1;
-    else
-        fn_800282F4(e, cnt + 1, 4);
-    ((char**)*(char**)(e + 16))[cnt] = d;
-    fn_800F7BCC(mgr, e, k);
-
-    void* r30 = fn_801362B8(ctx, self);
-
-    d = *(char**)(self + 52);
-    i = *(s16*)(d + 8);
-    base = ((u32*)*(char**)(mgr + 68))[i];
-    k = *(s16*)(d + 10) + (s32)base;
-    list = *(char**)(*(char**)(mgr + 16) + 16);
-    char* s = ((char**)list)[k];
-    u32 cnt2 = *(u32*)(s + 8);
-    void (*cb)(void*, void*) = *(void (**)(void*, void*))(s + 28);
-    if (cb != 0)
-        cb(((char**)*(char**)(s + 16))[cnt2 - 1], *(void**)(mgr + 48));
-    *(u32*)(s + 8) = *(u32*)(s + 8) - 1;
-    fn_800F7BCC(mgr, s, k);
-    return r30;
-}
+void* fn_1_21A9CC(char* self, char* ctx);
 
 }  // extern "C"

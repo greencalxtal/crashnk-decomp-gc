@@ -1,52 +1,47 @@
-// REL unit .text 0x220F5C..0x2210FC: fn_1_220F5C, the slot allocator of a VV
-// buffer. It takes the first child of list +0x20, grows the slot array of its
-// handle when the requested range does not fit (filling new slots through the
-// vtable), reserves a + (b * a) units at the object's running offset +0x30 and
-// returns the old offset and the reserved size through two out pointers.
-#include "rel/vv_ref.h"
+// REL unit .text 0x220F5C..0x22110C: resolve the +0x20 list head
+// through fn_8005A5AC(var, lbl_1_bss_58950), grow it by arg1*arg2
+// entries (rounding the target up by the +0x2C stride via a slot
+// +0x58 call and fn_1_1E9238), notify items via slot +0x68, then
+// slot +0x90/+0x94 over the new range and advance +0x30 by arg1*arg2.
 
-struct Obj220F {
-    u8 pad0[0x20];
-    VList* list20;  // 0x20
-    u8 pad24[8];
-    s32 w2c;        // 0x2C stride
-    s32 w30;        // 0x30 running offset
-};
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed long s32;
 
 extern "C" {
-void* lbl_1_bss_58950[];
-extern u32 lbl_1_bss_58960;
+u8 fn_8005A5AC(void* obj, int tag);
+void fn_1_1E9238(void* list, u32 a, u32 b, int zero1, int zero2);
+extern s32 lbl_1_bss_58950;
+extern s32 lbl_1_bss_58960;
 extern char lbl_80239B10[];
-u8 fn_8005A5AC(void* p, void* meta);
-void fn_1_1E9238(void* e, void* res, u32 cnt, u32 d, u32 f);
 }
 
-static inline u32 rd32(void* p, u32 off) { return *(u32*)((u8*)p + off); }
-
-extern "C" void fn_1_220F5C(Obj220F* self, u32 a, u32 b, u32* outOffset, u32* outSize) {
-    FRt* e0 = (FRt*)self->list20->data[0];
-    FRt* e = (e0 && fn_8005A5AC(e0, lbl_1_bss_58950[0])) ? e0 : 0;
-    u32 size = a * b;
-    u32 need = self->w30 + size;
-    FRt* obj = (FRt*)*(void**)((u8*)e + lbl_1_bss_58960 * 4 + 0x34);
-    if (rd32(obj, 0xC) < need) {
-        u32 have = rd32(obj, 0xC);
-        u32 stride = self->w2c;
-        u32 blocks = (size - 1 + stride) / stride;
-        u32 target = have + stride * blocks;
-        void* res = ((void* (*)(FRt*))(obj->vt[0x58 / 4]))(obj);
-        fn_1_1E9238(e, res, target, 0, 0);
-        for (u32 i = self->w30; i < target; i++) {
-            FRt* o2 = (FRt*)*(void**)((u8*)e + lbl_1_bss_58960 * 4 + 0x34);
-            ((void (*)(FRt*, u32, void*))(o2->vt[0x68 / 4]))(o2, i, lbl_80239B10);
+extern "C" void fn_1_220F5C(void* arg0, s32 arg1, u32 arg2, u32* arg3, s32* arg4) {
+    char* p = (char*)arg0;
+    void* slotObj = **(void***)(*(char**)(p + 0x20) + 0x10);
+    void* var31 = slotObj;
+    if (var31 == 0 || fn_8005A5AC(var31, lbl_1_bss_58950) == 0) {
+        var31 = 0;
+    }
+    s32 total = arg1 * (s32)arg2;
+    void* entry = *(void**)((char*)var31 + lbl_1_bss_58960 * 4 + 0x34);
+    u32 cur = *(u32*)((char*)entry + 0xC);
+    if (cur < *(u32*)(p + 0x30) + (u32)total) {
+        u32 stride = *(u32*)(p + 0x2C);
+        u32 target = cur + stride * ((stride + total - 1) / stride);
+        u32 viaSlot = ((u32 (**)(void*, u32))*(void**)entry)[0x58 / 4](entry, stride);
+        fn_1_1E9238(var31, viaSlot, target, 0, 0);
+        for (u32 i = *(u32*)(p + 0x30); i < target; i++) {
+            void* item = *(void**)((char*)var31 + lbl_1_bss_58960 * 4 + 0x34);
+            ((void (**)(void*, u32, void*))*(void**)item)[0x68 / 4](item, i, (void*)lbl_80239B10);
         }
     }
-    u32 base = rd32(e, 0x18);
-    ((void (*)(FRt*, u32, u32, u32))(e->vt[0x90 / 4]))(e, 4, base + b, 0);
-    for (u32 i = 0; i < b; i++) {
-        ((void (*)(FRt*, u32, u32))(e->vt[0x94 / 4]))(e, base + i, a);
+    s32 base = *(s32*)((char*)var31 + 0x18);
+    ((void (**)(void*, int, s32, int))*(void**)var31)[0x90 / 4](var31, 4, base + (s32)arg2, 0);
+    for (u32 i = 0; i < arg2; i++) {
+        ((void (**)(void*, s32, s32))*(void**)var31)[0x94 / 4](var31, base + i, arg1);
     }
-    *outOffset = self->w30;
-    *outSize = size;
-    self->w30 = self->w30 + size;
+    *arg3 = *(u32*)(p + 0x30);
+    *arg4 = total;
+    *(u32*)(p + 0x30) = *(u32*)(p + 0x30) + (u32)total;
 }

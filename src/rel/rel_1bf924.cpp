@@ -1,150 +1,163 @@
-// main_rel unit .text 0x1BF924..0x1BFEA8: list rebuild (fn_1_1BF924) and its
-// helpers. Refcounts live at +4 of every object; zero (masked to 23 bits)
-// frees through fn_800590E4. Lists are {cap, count, ..., items at +0x10}.
-struct Msg3 {
-    int type;
-    int zero;
-    unsigned int arg;
-};
+// Only .text 0x1BF924..0x1BFBC8; the neighbours live in other units.
+// REL unit .text 0x1BF924..0x1BFA8C + helpers + 0x1BFCA8..0x1BFECC:
+//   fn_1_1BF924(arg0, arg1): takes two addref'd copies of
+//     *lbl_1_bss_4C070, fn_1_1BFC38(arg0, &copy2), drains the first
+//     through fn_8014339C from the fn_801433C0 count down,
+//     fn_80143354(first, *arg1), fn_1_1BFBC8(arg0, &copy2), then for
+//     each fn_801433D0(*arg1, i) entry passing
+//     fn_8005A5AC(entry, *lbl_1_bss_4AA70), walks its +0x10/+0x30
+//     sub-entries clearing +0x6D/+0x24 bytes and firing
+//     fn_8014F1B4(t3, &ev{2,0,lbl_80242864}, &lbl_80242864, 2, 0)
+//     when fn_8005A5AC(sub, *lbl_1_bss_4AACC) and bytes +0x6E/+0x24
+//     are set. Ends with fn_1_1BC32C(*arg1), releases, returns 1.
+//   fn_1_1BFBC8(fn_1_1BFC38): addref'd arg0+0xC/+0xA4 passed to
+//     fn_80143354 (fn_80143378), then released.
+//   fn_1_1BFCA8(arg0, idx, nth, dir, excl): nth entry (stride 4 ptr
+//     array at arg0+0x10/+0x30/+0x10) walking by dir (1/-1) from idx
+//     while passing fn_801486D8 and not equal to any of the four
+//     exclusion words at arg0+0x6C unless excl == -1; returns the
+//     entry after releasing the local ref, or null.
+//
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls/stores;
+// register allocation/scheduling differs (W7 rel-audio).
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
 
 extern "C" {
-typedef unsigned char u8;
-typedef int s32;
-typedef unsigned int u32;
-
-extern void* lbl_1_bss_4C070;
 extern void* lbl_1_bss_4AA70;
-extern void* lbl_1_bss_4AACC;
-extern u32 lbl_80242864;
-
+extern s32 lbl_1_bss_4AACC;
+extern void** lbl_1_bss_4C070;
+extern s32 lbl_80242864;
 void fn_800590E4(void* p);
-s32 fn_801433C0(void* list);
-void* fn_801433D0(void* list, s32 index);
-void fn_8014339C(void* list, s32 index);
-void fn_80143354(void* list, void* item);
-void fn_80143378(void* list, void* item);
-void fn_1_1BC32C(void* list);
-u8 fn_8005A5AC(void* obj, void* meta);
-void fn_8014F1B4(void* node, Msg3* msg);
-u8 fn_801486D8(void* obj);
-
-static inline void rc_inc(void* p) {
-    if (p) ++*(s32*)((u8*)p + 4);
-}
-static inline void rc_dec(void* p) {
-    if (p) {
-        s32* rc = (s32*)((u8*)p + 4);
-        *rc -= 1;
-        if ((*rc & 0x7FFFFF) == 0) fn_800590E4(p);
-    }
+u8 fn_8005A5AC(void* p, s32 meta);
+void fn_80143354(void* a, void* b);
+void fn_80143378(void* a, void* b);
+void fn_8014339C(void* a, s32 b);
+s32 fn_801433C0(void* a);
+void* fn_801433D0(void* a, s32 b);
+u8 fn_801486D8(void* a);
+void fn_8014F1B4(void* obj, void* ev, void* a, s32 b, void* data);
+void fn_1_1BC32C(void* a);
 }
 
-void fn_1_1BFBC8(void* self, void** slot) {
-    void* list = *(void**)((u8*)*(void**)((u8*)self + 0xc) + 0xa4);
-    rc_inc(list);
-    fn_80143354(list, *slot);
-    rc_dec(list);
-}
+struct RefObj {
+    u32 pad0;
+    u32 refs;  // 0x04
+};
 
-void fn_1_1BFC38(void* self, void** slot) {
-    void* list = *(void**)((u8*)*(void**)((u8*)self + 0xc) + 0xa4);
-    rc_inc(list);
-    fn_80143378(list, *slot);
-    rc_dec(list);
-}
-
-// Rebuilds the list under *arg: the two global lists are re-read, every
-// element of *arg whose flagged sub-object (+0x10, byte +0x24) is set gets
-// its message handler called, then fn_1_1BC32C runs.
-s32 fn_1_1BF924(void* self, void** arg) {
-    void* a = *(void**)lbl_1_bss_4C070;
-    rc_inc(a);
-    void* b = *(void**)lbl_1_bss_4C070;
-    rc_inc(b);
-    void* c = b;
-    rc_inc(c);
-    fn_1_1BFC38(self, &c);
-    rc_dec(c);
-
-    s32 n = fn_801433C0(a);
-    for (s32 i = 0; i < n; i++) fn_8014339C(a, n - i - 1);
-    fn_80143354(a, *arg);
-
-    void* d = b;
-    rc_inc(d);
-    fn_1_1BFBC8(self, &d);
-    rc_dec(d);
-
-    for (s32 k = 0; k < fn_801433C0(*arg); k++) {
-        void* item = fn_801433D0(*arg, k);
-        if (!fn_8005A5AC(item, lbl_1_bss_4AA70)) continue;
-        u8* node = *(u8**)((u8*)item + 0x10);
-        u8* desc = *(u8**)(node + 0x30);
-        s32 cnt = *(s32*)(desc + 8);
-        for (s32 j = 0; j < cnt; j++) {
-            u8* desc2 = *(u8**)(node + 0x30);
-            void* elem = ((void**)*(void**)(desc2 + 0x10))[j];
-            if (!fn_8005A5AC(elem, lbl_1_bss_4AACC)) continue;
-            u8* e = (u8*)elem;
-            if (!e[0x6e]) continue;
-            u8* sub = *(u8**)(e + 0x10);
-            if (!sub[0x24]) continue;
-            e[0x6d] = 0;
-            sub[0x24] = 0;
-            Msg3 msg = {2, 0, lbl_80242864};
-            fn_8014F1B4(sub, &msg);
+static inline void releaseRef(RefObj* o) {
+    if (o != 0) {
+        o->refs = o->refs - 1;
+        if ((o->refs & 0x7FFFFF) == 0) {
+            fn_800590E4(o);
         }
     }
-
-    fn_1_1BC32C(*arg);
-    rc_dec(b);
-    rc_dec(a);
-    return 1;
 }
 
-// Scans the 4 slots at self+0x6c and returns the element with index `want`
-// among the ones that pass the test; `start` walks towards `end` (flag selects
-// the direction). Returns the element or 0 (retail returns the just-released
-// pointer on the found path, reproduced as-is).
-void* fn_1_1BFCA8(void* self, s32 start, s32 want, u8 flag, s32 skip) {
-    u8* node = *(u8**)((u8*)self + 0x10);
-    u8* desc = *(u8**)(node + 0x30);
-    s32 n = *(s32*)(desc + 8);
-    s32 step = flag ? 1 : -1;
-    s32 end = flag ? n : -1;
-    void* local = 0;
-    s32 count = 0;
-    if (start < 0 || start >= n) return 0;
-    void** items = *(void***)(desc + 0x10);
-    for (s32 i = start; i != end; i += step) {
-        void* item = items[i];
-        rc_inc(item);
-        rc_dec(local);
-        local = item;
-        u8 ok;
-        if (!fn_801486D8(item)) {
-            ok = 0;
-        } else if (skip == -1) {
-            ok = 1;
-        } else {
-            ok = 1;
-            for (s32 k = 0; k < 4; k++) {
-                if (k == skip) continue;
-                if (item == *(void**)((u8*)self + 0x6c + 4 * k)) {
-                    ok = 0;
-                    break;
+static inline void addref(RefObj* o) {
+    if (o != 0) {
+        o->refs = o->refs + 1;
+    }
+}
+
+struct HolderC {
+    u8 pad0[0xC];
+    void* fC;  // 0x0C
+};
+
+struct InnerList {
+    u8 pad0[8];
+    s32 count;     // 0x08
+    u8 padC[4];
+    void** array;  // 0x10
+};
+
+struct Inner {
+    u8 pad0[0x10];
+    InnerList* f10;  // 0x10
+};
+
+struct SubEntry {
+    u8 pad0[0x10];
+    void* f10;  // 0x10
+    u8 pad14[0x5A];
+    u8 b6E;     // 0x6E
+    u8 pad6F[0x1C];
+    u8 b8C;     // 0x8C (unused here)
+};
+
+struct SubInner {
+    u8 pad0[0x24];
+    u8 b24;  // 0x24
+};
+
+extern "C" void fn_1_1BFBC8(HolderC* arg0, void** arg1);
+
+extern "C" void fn_1_1BFC38(HolderC* arg0, void** arg1);
+
+extern "C" s32 fn_1_1BF924(void* arg0, void** arg1) {
+    RefObj* sp14 = (RefObj*)*lbl_1_bss_4C070;
+    addref(sp14);
+    RefObj* sp10 = (RefObj*)*lbl_1_bss_4C070;
+    addref(sp10);
+    RefObj* spC = sp10;
+    addref(spC);
+    fn_1_1BFC38((HolderC*)arg0, (void**)&spC);
+    releaseRef(spC);
+    s32 count = fn_801433C0(sp14);
+    for (s32 i = 0; i < count; i++) {
+        fn_8014339C(sp14, (count - i) - 1);
+    }
+    fn_80143354(sp14, *arg1);
+    RefObj* sp8 = sp10;
+    addref(sp8);
+    fn_1_1BFBC8((HolderC*)arg0, (void**)&sp8);
+    releaseRef(sp8);
+    for (s32 i = 0; i < fn_801433C0(*arg1); i++) {
+        void* entry = fn_801433D0(*arg1, i);
+        if (fn_8005A5AC(entry, (s32)(u32)lbl_1_bss_4AA70) != 0) {
+            void* sub = *(void**)((char*)entry + 0x10);
+            InnerList* list = *(InnerList**)((char*)sub + 0x30);
+            for (s32 j = 0; j < list->count; j++) {
+                SubEntry* se = (SubEntry*)list->array[j];
+                if ((fn_8005A5AC(se, lbl_1_bss_4AACC) != 0) && (se->b6E != 0)) {
+                    SubInner* si = (SubInner*)se->f10;
+                    if (si->b24 != 0) {
+                        ((u8*)se)[0x6D] = 0;
+                        si->b24 = 0;
+                        s32 ev[3];
+                        ev[0] = 2;
+                        ev[1] = 0;
+                        ev[2] = lbl_80242864;
+                        fn_8014F1B4(si, ev, &lbl_80242864, 2, 0);
+                    }
                 }
             }
         }
-        if (ok) {
-            if (count == want) {
-                rc_dec(local);
-                return local;
-            }
-            count++;
-        }
     }
-    rc_dec(local);
-    return 0;
+    fn_1_1BC32C(*arg1);
+    releaseRef(sp10);
+    releaseRef(sp14);
+    return 1;
 }
-}
+
+struct FindInner {
+    u8 pad0[0x30];
+    InnerList* f30;  // 0x30
+};
+
+struct FindHolder {
+    u8 pad0[0x10];
+    FindInner* f10;  // 0x10
+    u8 pad14[0x58];
+    u32 excl[4];  // 0x6C
+};
+
+extern "C" void* fn_1_1BFCA8(FindHolder* arg0, s32 arg1, s32 arg2, u8 arg3, s32 arg4);

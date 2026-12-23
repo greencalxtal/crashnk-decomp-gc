@@ -1,0 +1,569 @@
+#!/usr/bin/env python3
+"""Differential check of Equivalent units: retail code against our C.
+
+    python3 tools/diffcheck/run.py --unit rel/rel_20f50.cpp [--seeds N] [-v]
+    python3 tools/diffcheck/run.py --function fn_1_20F50
+    python3 tools/diffcheck/run.py --all-equivalent [--jobs 12] [--json out.json]
+
+For each function of the unit, the retail object (dtk split, build/GCNE7D/obj
+or main_rel/obj) and ours (build/GCNE7D/src) are loaded into the same memory
+image (tools/diffcheck/image.py) and run under qemu-ppc with the same seeded
+arguments, heap, .bss and stub results (tools/diffcheck/harness.c). The traces
+are normalised (function and data pointers become names, pointers into
+read-only data become their bytes) and compared: external calls with their
+argument registers (only those the callee reads, from a liveness pass over the
+retail asm, tools/diffcheck/liveness.py), indirect calls, faults, the return
+registers (only those a retail caller reads) and every changed memory word.
+
+States: same, different (first differing trial and line), untestable (reason).
+Needs qemu-ppc: $QEMU_PPC, build/tools/qemu/qemu-ppc (scripts/fetch_tools.sh)
+or PATH. Run `python3 configure.py && ninja` first. A "same" only covers the
+inputs tried; a "different" can also be a harness limit, so read the retail asm.
+"""
+import argparse
+import concurrent.futures
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True
+
+import elf as E  # noqa: E402
+import image  # noqa: E402
+import liveness  # noqa: E402
+
+ROOT = image.ROOT
+BUILD = image.BUILD
+OUT = image.OUT
+BINUTILS = ROOT / "build/tools/binutils/powerpc-eabi-"
+HARNESS = OUT / "harness"
+CFLAGS = ("-nodefaults -proc gekko -align powerpc -enum int -fp hardware -Cpp_exceptions off "
+          "-O2 -RTTI off -sdata 0 -sdata2 0 -lang=c++").split()
+
+PAIRED = re.compile(r"^(psq_|ps_)")
+PRIVILEGED = re.compile(r"^(mfmsr|mtmsr|mfsr|mtsr|rfi|tlb|dcbi|mfspr|mtspr|eciwx|ecowx)")
+
+
+def qemu_path():
+    for p in (os.environ.get("QEMU_PPC"), str(ROOT / "build/tools/qemu/qemu-ppc"), shutil.which("qemu-ppc")):
+        if p and os.path.exists(p):
+            return p
+    sys.exit("qemu-ppc not found: run scripts/fetch_tools.sh or set QEMU_PPC")
+
+
+def sh(cmd):
+    r = subprocess.run([str(c) for c in cmd], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.exit(" ".join(map(str, cmd)) + "\n" + r.stdout[-3000:] + r.stderr[-3000:])
+
+
+def build_harness():
+    OUT.mkdir(parents=True, exist_ok=True)
+    sources = [HERE / "harness.c", HERE / "start.s"]
+    if HARNESS.exists() and HARNESS.stat().st_mtime > max(p.stat().st_mtime for p in sources):
+        return
+    sh([ROOT / "build/tools/wibo", ROOT / "build/compilers/GC/2.7/mwcceppc.exe", *CFLAGS,
+        "-c", HERE / "harness.c", "-o", OUT / "harness.o"])
+    sh([f"{BINUTILS}as", "-mregnames", "-mgekko", HERE / "start.s", "-o", OUT / "start.o"])
+    sh([f"{BINUTILS}ld", "-o", HARNESS, "-e", "_start", "-Ttext", "0x01000000",
+        OUT / "start.o", OUT / "harness.o"])
+
+
+# ---- units ----------------------------------------------------------------
+
+def equivalent_units():
+    text = (ROOT / "configure.py").read_text()
+    return re.findall(r'Equivalent\("([^"]+)"', text)
+
+
+class Unit:
+    def __init__(self, name, splits_dol, splits_rel, world):
+        self.name = name
+        stem = name.rsplit(".", 1)[0]
+        self.rel = name in splits_rel
+        if self.rel:
+            self.retail = BUILD / "main_rel/obj" / f"{stem}.o"
+            starts = splits_rel[name]
+            self.splits = {sec: world.rel_base[sec] + lo for sec, (lo, hi) in starts.items() if sec in world.rel_base}
+        else:
+            self.retail = BUILD / "obj" / f"{stem}.o"
+            self.splits = {sec: lo for sec, (lo, hi) in splits_dol.get(name, {}).items()}
+        self.ours = BUILD / "src" / f"{stem}.o"
+        self.tag = stem.replace("/", "_")
+
+
+def lib_splits(splits_dol):
+    out = {}
+    for name, secs in splits_dol.items():
+        out[name.rsplit(".", 1)[0]] = {s: lo for s, (lo, hi) in secs.items()}
+    return out
+
+
+# ---- static checks ----------------------------------------------------------
+
+def function_words(o, name):
+    """(words, relocation list) of a function in an object, or None"""
+    for y in o.symbols:
+        if y.name == name and y.type == E.STT_FUNC and y.shndx not in (0, E.SHN_ABS):
+            s = o.sections[y.shndx]
+            words = list(struct.unpack(">%dI" % (y.size // 4), s.data[y.value:y.value + y.size]))
+            relocs = []
+            for r in s.relocs:
+                if y.value <= r.offset < y.value + y.size:
+                    relocs.append((r.offset - y.value, r.type, o.symbols[r.sym].name, r.addend))
+            return words, relocs, s
+    return None
+
+
+def masked(words, relocs):
+    out = list(words)
+    for off, t, _, _ in relocs:
+        i = off // 4
+        if t in (E.R_PPC_REL24,):
+            out[i] &= ~0x03FFFFFC
+        elif t in (E.R_PPC_ADDR16_HA, E.R_PPC_ADDR16_LO, E.R_PPC_ADDR16_HI, E.R_PPC_ADDR16):
+            out[i] &= 0xFFFF0000
+        elif t == E.R_PPC_EMB_SDA21:
+            out[i] &= 0xFFE00000
+        elif t == E.R_PPC_REL14:
+            out[i] &= ~0xFFFC
+        else:
+            out[i] = 0
+    return out
+
+
+def disallowed(words):
+    """reason a function cannot run under qemu, from its opcodes"""
+    for w in words:
+        op = w >> 26
+        if op == 4 or op in (56, 57, 60, 61):  # paired singles, psq_l/st(u)
+            return "paired singles"
+        if op == 31:
+            xo = (w >> 1) & 0x3FF
+            spr = ((w >> 16) & 0x1F) | ((w >> 6) & 0x3E0)
+            if xo in (83, 146, 210, 242, 595, 659, 306, 370, 470, 438, 310, 438):
+                return "privileged instruction"
+            if xo in (339, 467) and spr not in (1, 8, 9):  # mfspr/mtspr other than xer/lr/ctr
+                return "special register %d" % spr
+            if xo == 371 or xo == 4:  # mftb, tw
+                if xo == 371:
+                    return "time base"
+        if op == 19 and ((w >> 1) & 0x3FF) == 50:
+            return "privileged instruction"
+    return None
+
+
+# ---- traces ---------------------------------------------------------------
+
+class Side:
+    def __init__(self, img, world, names):
+        self.img = img
+        self.world = world
+        self.names = names  # stub index -> name
+        self.sym_addrs = [s[0] for s in img.syms]
+        self.wsym_addrs = [s[0] for s in world.syms]
+
+    def lookup(self, syms, addrs, v):
+        import bisect
+        i = bisect.bisect_right(addrs, v) - 1
+        while i >= 0:
+            a, size, name = syms[i][0], syms[i][1], syms[i][2]
+            if v < a + max(size, 4) or i == len(syms) - 1 or size == 0:
+                return name, v - a
+            return None
+        return None
+
+    def content(self, data, off):
+        chunk = data[off:off + 16]
+        if b"\0" in chunk[:16]:
+            s = chunk[:chunk.index(b"\0")]
+            if s and all(32 <= c < 127 for c in s):
+                return "str:" + s.decode()
+        return "ro:" + chunk.hex()
+
+    def token(self, v):
+        img, w = self.img, self.world
+        if image.CODE_BASE <= v < img.code_end:
+            hit = self.lookup(img.syms, self.sym_addrs, v)
+            if hit:
+                return "fn:%s+%x" % hit
+        for lo, hi in w.text:
+            if lo <= v < hi:
+                hit = self.lookup(w.syms, self.wsym_addrs, v)
+                if hit:
+                    return "fn:%s+%x" % hit
+        if image.STACK_BASE <= v < image.STACK_BASE + image.STACK_SIZE:
+            return "stack"  # frame layouts differ between the two compilers' output
+        for lo, hi, data in img.local_ro:
+            if lo <= v < hi:
+                return self.content(data, v - lo)
+        for lo, hi, data in img.unit_rw:
+            if lo <= v < hi:
+                # the unit's own writable data: retail has it at its true address,
+                # ours wherever it was placed (names differ: lbl_ vs @N); compare
+                # by initial content
+                return "rw:" + data[v - lo:v - lo + 8].hex() if data is not None else "bss"
+        # other data: our unnamed statics (@N) sit in our own sections, retail's
+        # in shared data objects, so data addresses compare by initial content
+        for lo, hi in w.bss:
+            if lo <= v < hi:
+                return "bss"
+        for lo, hi in w.rw:
+            if lo <= v < hi:
+                return "rw:" + w.read(v, 8).hex()
+        for lo, hi in w.ro:
+            if lo <= v < hi:
+                data = w.read(v, 16)
+                if data:
+                    return self.content(data + b"\0" * 16, 0)
+        return "%08x" % v
+
+
+def run_side(qemu, world_img, unit_img, seeds, count, timeout):
+    cmd = [qemu, "-cpu", "750", str(HARNESS), str(world_img), str(unit_img), str(seeds), "0", str(count - 1),
+           str(timeout)]
+    try:
+        r = subprocess.run(cmd, capture_output=True, timeout=60 + count * seeds * timeout / 1000 * 2)
+        out, code = r.stdout, r.returncode
+    except subprocess.TimeoutExpired as e:
+        out, code = e.stdout or b"", "hang"
+    lines = out.decode(errors="replace").splitlines()
+    return lines, code
+
+
+def split_trials(lines):
+    """{(function, trial): [lines]}"""
+    out, cur = {}, None
+    for line in lines:
+        if line.startswith("T "):
+            f, t = line.split()[1:3]
+            cur = out.setdefault((int(f, 16), int(t, 16)), [])
+        elif cur is not None:
+            cur.append(line)
+    return out
+
+
+def double_token(text):
+    hi, lo = text.split(":")
+    v = int(hi + lo, 16)
+    if (v >> 52) & 0x7FF == 0x7FF and v & ((1 << 52) - 1):
+        return "nan"
+    return text
+
+
+def normalise(side, lines, ret_regs, arg_regs):
+    """trace lines -> comparable tuples"""
+    out = []
+    for line in lines:
+        try:
+            item = parse_line(side, line, ret_regs, arg_regs)
+        except (ValueError, IndexError):
+            item = ("garbled",)  # a line cut by the timeout signal
+        if item:
+            out.append(item)
+    # memory changes are compared as a set: the order of the dump is address order,
+    # but our local data may sit elsewhere
+    mem = sorted(x for x in out if x[0] == "mem")
+    rest = [x for x in out if x[0] not in ("mem", "garbled")]
+    return rest, mem
+
+
+def parse_line(side, line, ret_regs, arg_regs):
+    """one harness line -> comparable tuple (None: ignored)"""
+    p = line.split()
+    kind = p[0] if p else ""
+    if kind == "C":
+        name = side.names[int(p[1], 16)]
+        gregs, fregs = arg_regs(name)
+        args = [side.token(int(p[2 + i], 16)) for i in range(8) if (3 + i) in gregs]
+        fargs = [double_token(p[10 + i]) for i in range(8) if (1 + i) in fregs]
+        return ("call", name, *args, *fargs)
+    if kind == "I":
+        return ("icall", side.token(int(p[1], 16)), side.token(int(p[2], 16)))
+    if kind == "X":
+        return ("stop", p[1])
+    if kind == "R":
+        vals = []
+        if "r3" in ret_regs:
+            vals.append(side.token(int(p[1], 16)))
+        if "r4" in ret_regs:
+            vals.append(side.token(int(p[2], 16)))
+        if "f1" in ret_regs:
+            vals.append(double_token(p[3]))
+        return ("return", *vals)
+    if kind == "M":
+        return ("mem", side.token(int(p[1], 16)), side.token(int(p[3], 16)))
+    if kind == "E":
+        return ("changes", int(p[1], 16))
+    if kind == "!":
+        return ("harness", line)
+    return None
+
+
+FLOAT_TYPES = {"float", "double", "f32", "f64"}
+
+
+def declared_returns(path, names):
+    """return registers from the definitions in our source (C linkage names only)"""
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return {}
+    out = {}
+    for n in names:
+        m = re.search(r'^[ \t]*(?:extern\s+"C"\s+)?(?:static\s+)?(?:inline\s+)?([A-Za-z_][\w \t]*?[\w\*])\s*\b'
+                      + re.escape(n) + r'\s*\([^;{]*\)\s*\{', text, re.M)
+        if not m:
+            continue
+        t = m.group(1).split()
+        if "*" in m.group(1) or not t:
+            out[n] = ("r3",)
+        elif t[-1] == "void":
+            out[n] = ()
+        elif t[-1] in FLOAT_TYPES:
+            out[n] = ("f1",)
+        elif t[-1] in ("s64", "u64") or t[-2:] == ["long", "long"]:
+            out[n] = ("r3", "r4")
+        else:
+            out[n] = ("r3",)
+    return out
+
+
+# stops caused by the random input rather than by the code
+SOFT_STOPS = ("segv", "loop")
+
+
+def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides):
+    """-> (state, detail, trials compared, trials both stopped)"""
+    ra, rb = sides
+    stopped = 0
+    for key in sorted(set(a_lines) | set(b_lines)):
+        if key not in a_lines or key not in b_lines:
+            return "different", {"trial": key[1], "retail": "missing" if key not in a_lines else "ran",
+                                 "ours": "missing" if key not in b_lines else "ran"}
+        ta, ma = normalise(ra, a_lines[key], ret_regs, arg_regs)
+        tb, mb = normalise(rb, b_lines[key], ret_regs, arg_regs)
+        stop_a = next((i for i, x in enumerate(ta) if x[0] == "stop"), None)
+        stop_b = next((i for i, x in enumerate(tb) if x[0] == "stop"), None)
+        soft_a = stop_a is not None and ta[stop_a][1] in SOFT_STOPS
+        soft_b = stop_b is not None and tb[stop_b][1] in SOFT_STOPS
+        if (stop_a is not None and stop_b is not None) or soft_a or soft_b:
+            # a fault on a random pointer: the input was not valid for the
+            # function. The two sides may load in a different order, so only
+            # the events before the earlier stop are compared, not the memory.
+            stopped += 1
+            cut = min(i for i in (stop_a, stop_b) if i is not None)
+            ta, tb = ta[:cut], tb[:cut]
+            ma = mb = []
+        if ta != tb or ma != mb:
+            if ta != tb:
+                i = next((i for i, (x, y) in enumerate(zip(ta, tb)) if x != y), min(len(ta), len(tb)))
+                where = "trace"
+                ea = ta[i] if i < len(ta) else "<end>"
+                eb = tb[i] if i < len(tb) else "<end>"
+            else:
+                sa, sb = set(ma), set(mb)
+                where = "memory"
+                ea = sorted(sa - sb)[:3]
+                eb = sorted(sb - sa)[:3]
+            return "different", {"trial": key[1], "where": where, "retail": str(ea), "ours": str(eb)}
+    return "same", {"trials": len(a_lines), "stopped": stopped}
+
+
+def check_unit(name, options):
+    """-> list of per-function result dicts"""
+    world = image.load_world()
+    splits_dol = image.read_splits(ROOT / "config/GCNE7D/splits.txt")
+    splits_rel = image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt")
+    u = Unit(name, splits_dol, splits_rel, world)
+    results = []
+
+    def res(fn, state, **detail):
+        results.append({"unit": name, "function": fn, "state": state, **detail})
+
+    if not u.retail.exists() or not u.ours.exists():
+        res("*", "untestable", reason="object missing (run ninja)")
+        return results
+    ra, rb = E.Elf(u.retail), E.Elf(u.ours)
+    fa = {y.name: y for y in ra.symbols if y.type == E.STT_FUNC and y.shndx not in (0, E.SHN_ABS)}
+    fb = {y.name: y for y in rb.symbols if y.type == E.STT_FUNC and y.shndx not in (0, E.SHN_ABS)}
+    # functions only one side defines but the other calls: stubs on both sides
+    und_a = {y.name for y in ra.symbols if y.shndx == 0}
+    und_b = {y.name for y in rb.symbols if y.shndx == 0}
+    stub_only = frozenset((set(fb) - set(fa)) & und_a | (set(fa) - set(fb)) & und_b)
+    tested = []
+    for fn in sorted(fa, key=lambda n: fa[n].value):
+        if options.function and fn not in options.function:
+            continue
+        if fn not in fb:
+            res(fn, "untestable", reason="not defined by our object")
+            continue
+        wa, wb = function_words(ra, fn), function_words(rb, fn)
+        if wa[0] == wb[0] and [r[1:] for r in wa[1]] == [r[1:] for r in wb[1]] or (
+                masked(*wa[:2]) == masked(*wb[:2]) and [r[1:3] for r in wa[1]] == [r[1:3] for r in wb[1]]):
+            res(fn, "same", reason="identical code", bytes=fa[fn].size)
+            continue
+        why = disallowed(wa[0]) or disallowed(wb[0])
+        if why:
+            res(fn, "untestable", reason=why, bytes=fa[fn].size)
+            continue
+        tested.append(fn)
+    if not tested:
+        return results
+    libs = lib_splits(splits_dol)
+    try:
+        img_a = image.link(world, "retail", u.retail, u.splits, u.rel, stub_only, libs)
+        img_b = image.link(world, "ours", u.ours, u.splits, u.rel, stub_only, libs)
+    except image.Untestable as e:
+        for fn in tested:
+            res(fn, "untestable", reason=str(e), bytes=fa[fn].size)
+        return results
+    path_a = OUT / "units" / f"{u.tag}.retail.img"
+    path_b = OUT / "units" / f"{u.tag}.ours.img"
+    path_a.parent.mkdir(parents=True, exist_ok=True)
+    image.finish(img_a, path_a, tested)
+    image.finish(img_b, path_b, tested)
+    qemu = qemu_path()
+    seeds = options.seeds
+    la, ca = run_side(qemu, OUT / "world.img", path_a, seeds, len(tested), options.timeout)
+    lb, cb = run_side(qemu, OUT / "world.img", path_b, seeds, len(tested), options.timeout)
+    for line in la + lb:
+        if line.startswith("!"):
+            for fn in tested:
+                res(fn, "untestable", reason="harness: " + line[2:], bytes=fa[fn].size)
+            return results
+    ta, tb = split_trials(la), split_trials(lb)
+    img_b.unit_rw = img_b.unit_rw + img_a.unit_rw  # our symbols aliased to the retail data
+    sides = (Side(img_a, world, list(img_a.stubs)), Side(img_b, world, list(img_b.stubs)))
+    live = liveness.load()
+    live.declared.update(declared_returns(ROOT / "src" / name, tested))
+    for i, fn in enumerate(tested):
+        a_lines = {k: v for k, v in ta.items() if k[0] == i}
+        b_lines = {k: v for k, v in tb.items() if k[0] == i}
+        if not a_lines:
+            res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
+            continue
+        state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), live.args, sides)
+        if state == "same" and detail["stopped"] == detail["trials"]:
+            kinds = sorted({x[1] for lines in list(a_lines.values()) + list(b_lines.values())
+                            for x in normalise(sides[0], lines, (), live.args)[0] if x[0] == "stop"})
+            state, detail = "untestable", {"reason": "every trial stops (%s)" % ",".join(kinds)}
+        res(fn, state, bytes=fa[fn].size, **detail)
+        if options.verbose and state == "different":
+            key = (i, detail["trial"])
+            print(f"--- {fn} trial {detail['trial']}")
+            for label, side, lines in (("retail", sides[0], ta), ("ours", sides[1], tb)):
+                print(f"  {label}:")
+                t, m = normalise(side, lines.get(key, []), live.returns(fn), live.args)
+                for x in (t + m)[:40]:
+                    print("    ", x)
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--unit", action="append", default=[])
+    parser.add_argument("--function", action="append", default=[])
+    parser.add_argument("--all-equivalent", action="store_true")
+    parser.add_argument("--seeds", type=int, default=16)
+    parser.add_argument("--timeout", type=int, default=400, help="per trial, ms")
+    parser.add_argument("--jobs", type=int, default=os.cpu_count())
+    parser.add_argument("--json", help="write the results here")
+    parser.add_argument("--no-build", action="store_true", help="do not run ninja for our objects")
+    parser.add_argument("--equivalent-only", action="store_true",
+                        help="drop the given units that are not Equivalent(...) (factory use)")
+    parser.add_argument("--known", help="results JSON of known differences: only new ones fail")
+    parser.add_argument("-v", "--verbose", action="store_true")
+    options = parser.parse_args()
+
+    units = list(options.unit)
+    if options.function:
+        units += find_units(options.function)
+    if options.all_equivalent:
+        units = equivalent_units()
+    if options.equivalent_only:
+        eq = set(equivalent_units())
+        units = [u for u in units if u in eq]
+        if not units:
+            print("diffcheck: no Equivalent units")
+            return
+    if not units:
+        parser.error("give --unit, --function or --all-equivalent")
+    units = list(dict.fromkeys(units))
+    if not options.no_build:
+        targets = [f"build/GCNE7D/src/{u.rsplit('.', 1)[0]}.o" for u in units]
+        for i in range(0, len(targets), 500):
+            sh(["ninja", *targets[i:i + 500]])
+    build_harness()
+    image.load_world()
+    liveness.load()
+
+    results = []
+    start = time.time()
+    with concurrent.futures.ProcessPoolExecutor(options.jobs) as pool:
+        futures = {pool.submit(check_unit, u, options): u for u in units}
+        for fut in concurrent.futures.as_completed(futures):
+            try:
+                results += fut.result()
+            except Exception as e:  # a tool bug must not hide the other units
+                results.append({"unit": futures[fut], "function": "*", "state": "untestable",
+                                "reason": f"diffcheck error: {type(e).__name__}: {e}"})
+    results.sort(key=lambda r: (r["unit"], r["function"]))
+    if options.json:
+        Path(options.json).write_text(json.dumps(results, indent=1) + "\n")
+    summary(results, time.time() - start)
+    known = set()
+    if options.known and Path(options.known).exists():
+        known = {(r["unit"], r["function"]) for r in json.loads(Path(options.known).read_text())
+                 if r["state"] == "different"}
+    new = [r for r in results if r["state"] == "different" and (r["unit"], r["function"]) not in known]
+    if known and len(new) < sum(r["state"] == "different" for r in results):
+        print("  (%d known differences, %d new)" % (len(known & {(r["unit"], r["function"]) for r in results}), len(new)))
+    sys.exit(1 if new else 0)
+
+
+def find_units(functions):
+    """units defining the given functions (Equivalent ones first)"""
+    found = []
+    units = equivalent_units()
+    for u in units:
+        o = BUILD / "src" / (u.rsplit(".", 1)[0] + ".o")
+        if not o.exists():
+            continue
+        names = {y.name for y in E.Elf(o, relocs=False).symbols if y.shndx}
+        if names & set(functions):
+            found.append(u)
+    if not found:
+        sys.exit("no Equivalent unit defines " + ", ".join(functions))
+    return found
+
+
+def summary(results, seconds):
+    counts = {}
+    for r in results:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1
+    print("diffcheck: %d functions in %d units, %.0f s: %s" % (
+        len(results), len({r["unit"] for r in results}), seconds,
+        ", ".join(f"{k} {v}" for k, v in sorted(counts.items()))))
+    for r in results:
+        if r["state"] == "different":
+            print("  DIFF %s %s trial %s %s: retail %s | ours %s" % (
+                r["unit"], r["function"], r.get("trial"), r.get("where", ""), r.get("retail"), r.get("ours")))
+    reasons = {}
+    for r in results:
+        if r["state"] == "untestable":
+            reasons[r.get("reason", "?")] = reasons.get(r.get("reason", "?"), 0) + 1
+    for k, v in sorted(reasons.items(), key=lambda x: -x[1])[:15]:
+        print(f"  untestable {v:5}  {k}")
+
+
+if __name__ == "__main__":
+    main()

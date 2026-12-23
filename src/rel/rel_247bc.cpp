@@ -255,7 +255,7 @@ extern "C" s32 fn_1_24E88(void* self, void* arg1, VArg* arg2) {
     if (v > A<f32>(lbl_1_bss_7C38, 0x870)) {
         A<f32>(self, 0x14) = 0.0f;
     } else {
-        u32 t = A<u32>(A<void*>(lbl_1_bss_84C0, 4), 8);
+        u32 t = A<u32>(A<void*>(*(void**)lbl_1_bss_84C0, 4), 8);
         A<f32>(self, 0x14) += 0.001f * (f32)t;
     }
     if (A<s8>(lbl_1_bss_7C38, 0x87C) == 0) {

@@ -1,39 +1,86 @@
-// REL unit .text 0x1DFE30..0x1DFF20: igObject-style create (ctor, vptr, two
-// refcounted members released, dtor). Equivalent, not matched.
-// shortcut: retail reads the ctx field from obj even when the allocation failed;
-// here a NULL obj returns NULL instead of reading low memory.
+// Only .text 0x1DFE30..0x1DFF20; the neighbours live in other units.
+// REL unit .text 0x1DFDD4..0x1DFF20: fn_1_1DFDD4 lazily builds the pooled
+// value at lbl_1_bss_55170 through fn_80054328 over the string table at
+// lbl_1_data_28900 (+0x3E8/+0x3D8/+0x3E0, count 2) and returns it;
+// fn_1_1DFE30 instantiates a 0x20-byte object (igObject base, vtable
+// lbl_1_data_28DC4, RefT handles at +0x10/+0x14), reads the context word at
+// lbl_802329D0+0x390 and destroys it (the create function passed to
+// fn_80057240 by vvAlphaInterpolator_getMetaObject).
+//
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same lazy build and
+// instantiate/teardown; GC/2.7 rematerialises the string-table base in
+// fn_1_1DFDD4 and emits the weak deleting destructor for Cls.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned long u32;
+typedef signed long s32;
 
-// Release of an intrusive refcount at +4: drop it, free the slot at zero (low 9 bits).
-#define RC_RELEASE(p) do { void* _p = (p); if (_p) { \
-    u32 _n = *(u32*)((char*)_p + 4) - 1; *(u32*)((char*)_p + 4) = _n; \
-    if ((_n & 0x1FF) == 0) fn_800590E4(_p); } } while (0)
+struct Rt {
+    void** vt;
+    u32 rc;
+};
 
 extern "C" {
-void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
+void* __nw__8igObjectFUlP12igMemoryPool(u32 size, int pool);
 void __ct__8igObjectFv(void* self);
-void __dl__8igObjectFPv(void* self);
+void __dl__8igObjectFPv(void* p);
 void fn_800590E4(void* p);
-extern char lbl_1_data_28DC4[];
-extern char* lbl_802329D0;
+u32 fn_80054328(void* a, void* b, void* c, int n);
+extern u32 lbl_1_bss_55170;
+extern char lbl_1_data_28900[];
 }
 
-extern "C" void* fn_1_1DFE30(void) {
-    void* obj = __nw__8igObjectFUlP12igMemoryPool(0x20, 0);
-    void* r30 = 0;
-    if (obj) {
-        __ct__8igObjectFv(obj);
-        *(char**)obj = lbl_1_data_28DC4;
-        *(u32*)((char*)obj + 0x10) = 0;
-        *(u32*)((char*)obj + 0x14) = 0;
-        r30 = *(void**)((char*)obj + *(u32*)(lbl_802329D0 + 0x390));
+struct RefT {
+    Rt* p;
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
+    ~RefT() {
+        Rt* o = p;
+        if (o) {
+            o->rc = o->rc - 1;
+            if ((o->rc & 0x7FFFFF) == 0) fn_800590E4(o);
+        }
     }
-    if (obj) {
-        *(char**)obj = lbl_1_data_28DC4;
-        RC_RELEASE(*(void**)((char*)obj + 0x14));
-        RC_RELEASE(*(void**)((char*)obj + 0x10));
-        __dl__8igObjectFPv(obj);
+};
+
+struct Glob {
+    char pad0[0x390];
+    s32 off;
+};
+extern Glob* lbl_802329D0;
+extern void* lbl_1_data_28DC4[];
+
+struct ObjBase {
+    void** vt;
+    u32 rc;
+    ObjBase() { __ct__8igObjectFv(this); }
+    static void* operator new(u32 sz) { return __nw__8igObjectFUlP12igMemoryPool(sz, 0); }
+    static void operator delete(void* p) { __dl__8igObjectFPv(p); }
+};
+
+struct Cls : ObjBase {
+    u32 pad8, padC;
+    RefT r10;
+    RefT r14;
+    u32 pad18;
+    Cls() {
+        vt = lbl_1_data_28DC4;
+        r10.p = 0;
+        r14.p = 0;
     }
-    return r30;
+    ~Cls() { vt = lbl_1_data_28DC4; }
+};
+
+extern "C" {
+u32 fn_1_1DFDD4();
+
+s32 fn_1_1DFE30() {
+    Cls* p = new Cls;
+    s32 r = *(s32*)((char*)p + lbl_802329D0->off);
+    delete p;
+    return r;
+}
 }

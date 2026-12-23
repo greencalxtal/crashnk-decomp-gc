@@ -4,16 +4,10 @@
 
 extern "C" void* fn_800463D4(void* pool);
 
-// The retail function only writes the returned pointer into the hidden result
-// slot: igMetaObjectRef is one pointer and its constructor/destructor are not
-// run. Returning a plain pointer wrapper reproduces that ABI without touching
-// the reference count.
-struct RawMetaRef {
-    void* _p;
-};
-
-extern "C" RawMetaRef fn_80058D54() {
-    RawMetaRef ref;
-    ref._p = fn_800463D4(lbl_802329D0->_34);
-    return ref;
+// The result is an igMetaObjectRef returned through the hidden result pointer
+// (r3): the function writes the pointer there without touching the
+// reference count. The pointer is spelled out, because a 4-byte struct
+// returned by value comes back in r3 with GC/2.7 and nothing is stored.
+extern "C" void fn_80058D54(void** out) {
+    *out = fn_800463D4(lbl_802329D0->_34);
 }

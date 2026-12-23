@@ -1,447 +1,631 @@
-// main_rel unit .text 0x2332E0-0x2345EC
-//
-// Segment sweep against the collision meshes. Functions:
-//  fn_1_2332E0  ctor of the segment object (vptr, AABB seed, calls 233354)
-//  fn_1_233354  copies start/end, computes the normalised direction and length
-//  fn_1_2334E8  AABB (min at +0x50, max at +0x60) of start and end
-//  fn_1_23357C  triangle-vs-sphere test in the triangle's plane
-//  fn_1_23387C  one triangle of an entity mesh against the sweep object
-//  fn_1_233D10  sweep of a segment over the entity list (returns hit flag)
-//
-// Object offsets (sweep object "self"):
-//  0x00 vptr, 0x10 start vec4, 0x20 end vec4, 0x30 length, 0x40 dir/hit vec4,
-//  0x50 AABB min, 0x60 AABB max, 0x70 hit count, 0xa0..0xdc swept boxes,
-//  0xe0 centre, 0xf0 second centre, 0x100 delta, 0x110 length, 0x114 radius,
-//  0x118 radius^2, 0x11c best hit parameter, 0x1c entity list, 0x20 entity count.
-// Entity offsets: 0x14 type, 0x20/0x30 AABB min/max, 0x54 bit set,
-//  0x150 / 0x190 transforms, 0x1d0 group id, 0x1e0 collision mesh.
-// Mesh offsets: 0x18 vertex base (16 bytes each), 0x20 triangle count,
-// 0x24 index base (u16 triples, stride 6).
-//
-// Flags (cflags_rel, GC/2.7): -O4 -inline auto -fp hardware.
-// Uninitialised reads in retail, kept as documented here:
-//  - 233354 stores f3 to +0x4c; f3 is never set in that function. Not written.
-//  - 23387C stores f0 to a stack slot; the w of the sphere point is never read.
-//  - 233D10 and 23387C store the callee-saved f31 (set by the caller, not by
-//    this unit) to +0x10c / +0x3c. Modelled as 0.0f: shortcut: caller's f31,
-//    upgrade when the 013ED8 call chain is traced.
+// REL unit .text 0x2332E0..0x234744: descriptor builders and
+// ray/triangle tests. fn_1_233354 builds the local descriptor from
+// two vec4s (its +0x4C float arrives in f3 and is threaded through
+// fn_1_2332E0 from fn_1_232BAC), fn_1_2334E8 computes its bounds,
+// fn_1_23357C tests a point against a triangle drawn from a mesh,
+// fn_1_23387C tests a segment against one face (its +0x3C float is
+// the ambient f31 register in retail, taken here as a parameter,
+// as is fn_1_233D10's), fn_1_233D10 sweeps an item list with
+// AABB + segment tests, and fn_1_2345EC/234664/2346B0/23471C are
+// descriptor copy/update helpers (fn_1_2346B0's +0x2C float is
+// retail's f7 register, threaded here as a parameter).
 
-#include "fake_tgmath.h"
-
-typedef float f32;
 typedef unsigned char u8;
-typedef unsigned short u16;
 typedef unsigned int u32;
-typedef int s32;
+typedef unsigned short u16;
+typedef signed long s32;
+typedef float f32;
+typedef double f64;
 
-extern "C" char lbl_1_data_3CF0[];
-extern "C" char lbl_1_data_33DF8[];
-extern "C" f32 lbl_1_bss_60E74;
-extern "C" void* lbl_1_bss_60E68;
-extern "C" f32 lbl_1_bss_68C50[3];
-extern "C" f32 lbl_1_rodata_17A80;
-extern "C" f32 lbl_1_rodata_17A98;
-extern "C" f32 lbl_1_rodata_17A9C;
-extern "C" f32 lbl_1_rodata_17AA0;
+extern float lbl_1_bss_60E74;
+extern void* lbl_1_bss_60E68;
+extern float lbl_1_bss_68C50[];
+extern float lbl_1_rodata_17A80;
+extern float lbl_1_rodata_17A98;
+extern float lbl_1_rodata_17A9C;
+extern float lbl_1_rodata_17AA0;
+extern char lbl_1_data_33DF8[];
+extern char lbl_1_data_3CF0[];
 
-extern "C" void fn_1_28EE64(void* p);
-extern "C" void fn_1_2F1D44(f32* out, void* a, void* b);
-extern "C" void fn_1_2F1DAC(f32* out, void* a, void* b);
-extern "C" void fn_1_28CA70(void* ent, f32* sphere, void* out);
-extern "C" void fn_1_236F64(void* p, int size, int tag);
-extern "C" u8 fn_1_231854(void* obj, int a, int b);
+struct List60 {
+    void* buf;
+    s32 count;
+    u32 cap;
+};
 
-#define FL(p, off) (*(f32*)((char*)(p) + (off)))
-#define WD(p, off) (*(u32*)((char*)(p) + (off)))
-
-static const f32 kF31 = 0.0f;  // shortcut: retail f31 from caller, see header
-
-static const f32* vtx(void* mesh, u16 idx) {
-    return (const f32*)(*(char**)((char*)mesh + 0x18) + ((u32)idx << 4));
+extern "C" {
+void* fn_1_2332E0(void* arg0, void* vecA, void* vecB, f32 f3v);
+void fn_1_233354(void* dst, void* vecA, void* vecB, f32 f3v);
+void fn_1_2334E8(void* arg0);
+u8 fn_1_23357C(void* self, void* mesh, s32 idx, f32* normal, f32* point);
+u8 fn_1_23387C(void* self, void* item, s32 idx, f32 fW);
+s32 fn_1_233D10(void* self, void* vecA, void* vecB, u32 maskA, u32 maskB, f32 radius, f32 fW);
+s32 fn_1_2345EC(void* arg0, void* arg1, f32 fW);
+void fn_1_234664(void* dst, void* src);
+void fn_1_2346B0(void* arg0, f32* arg1, f32 fW);
+s32 fn_1_23471C(void* arg0);
+s32* fn_1_23474C(void* p);
+s32 fn_1_231854(void* self, int a, int b);
+void fn_1_236F64(void* p, u32 size, int n);
+void fn_1_28EE64(void* obj);
+void fn_1_28CA70(void* obj, f32* point, void* local, int zero, f32 a1, f32 a2,
+                 f32 a3, f32 a4, f32 a5, f32 a6, f32 a7);
+void fn_1_2F1D44(f32* out, void* src, void* normal);
+void fn_1_2F1DAC(f32* out, void* src, void* normal);
 }
 
-static void normalise3(f32* v, f32 len) {
-    if (len != 0.0f) {
-        f32 k = lbl_1_rodata_17A98 / len;
-        v[0] *= k;
-        v[1] *= k;
-        v[2] *= k;
+static inline f32 sqrtApprox(f32 x) {
+    f64 y = __frsqrte((f64)x);
+    y = 0.5 * y * (3.0 - (f64)x * (y * y));
+    y = 0.5 * y * (3.0 - (f64)x * (y * y));
+    y = 0.5 * y * (3.0 - (f64)x * (y * y));
+    return (f32)((f64)x * y);
+}
+
+static inline f32 fabsBits(f32 x) {
+    u32 u = *(u32*)&x;
+    u &= 0x7FFFFFFF;
+    return *(f32*)&u;
+}
+
+static inline char* vertexPtr(char* base, u16 idx) {
+    return base + ((idx * 0x10) & 0xFFFF0);
+}
+
+extern "C" void* fn_1_2332E0(void* arg0_, void* vecA, void* vecB, f32 f3v) {
+    char* arg0 = (char*)arg0_;
+    f32 v = lbl_1_bss_60E74;
+    *(void**)(arg0 + 0) = lbl_1_data_3CF0;
+    *(void**)(arg0 + 0) = lbl_1_data_33DF8;
+    *(f32*)(arg0 + 0x50) = v;
+    *(f32*)(arg0 + 0x54) = v;
+    *(f32*)(arg0 + 0x58) = v;
+    *(f32*)(arg0 + 0x60) = -v;
+    *(f32*)(arg0 + 0x64) = -v;
+    *(f32*)(arg0 + 0x68) = -v;
+    *(s32*)(arg0 + 0x70) = 0;
+    fn_1_233354(arg0_, vecA, vecB, f3v);
+    return arg0_;
+}
+
+extern "C" void fn_1_233354(void* dst_, void* vecA_, void* vecB_, f32 f3v) {
+    char* dst = (char*)dst_;
+    char* vecA = (char*)vecA_;
+    char* vecB = (char*)vecB_;
+    f32 ax = *(f32*)(vecA + 0);
+    f32 ay = *(f32*)(vecA + 4);
+    f32 az = *(f32*)(vecA + 8);
+    f32 aw = *(f32*)(vecA + 0xC);
+    f32 bx = *(f32*)(vecB + 0);
+    f32 by = *(f32*)(vecB + 4);
+    f32 bz = *(f32*)(vecB + 8);
+    f32 bw = *(f32*)(vecB + 0xC);
+    *(f32*)(dst + 0x10) = ax;
+    *(f32*)(dst + 0x14) = ay;
+    *(f32*)(dst + 0x18) = az;
+    *(f32*)(dst + 0x1C) = aw;
+    *(f32*)(dst + 0x20) = bx;
+    *(f32*)(dst + 0x24) = by;
+    *(f32*)(dst + 0x28) = bz;
+    *(f32*)(dst + 0x2C) = bw;
+    f32 dx = bx - ax;
+    f32 dy = by - ay;
+    f32 dz = bz - az;
+    f32 lenSq = dz * dz + (dx * dx + dy * dy);
+    f32 len = lenSq;
+    if (lenSq > lbl_1_rodata_17A80) {
+        len = sqrtApprox(lenSq);
     }
-}
-
-extern "C" void fn_1_2334E8(void* self) {
-    f32 sx = FL(self, 0x10), ex = FL(self, 0x20);
-    f32 sy = FL(self, 0x14), ey = FL(self, 0x24);
-    f32 sz = FL(self, 0x18), ez = FL(self, 0x28);
-    FL(self, 0x50) = (ex < sx) ? ex : sx;
-    FL(self, 0x54) = (ey < sy) ? ey : sy;
-    FL(self, 0x58) = (ez < sz) ? ez : sz;
-    FL(self, 0x60) = (ex > sx) ? ex : sx;
-    FL(self, 0x64) = (ey > sy) ? ey : sy;
-    FL(self, 0x68) = (ez > sz) ? ez : sz;
-    FL(self, 0x5c) = FL(self, 0x1c);
-    FL(self, 0x6c) = FL(self, 0x1c);
-}
-
-extern "C" void fn_1_233354(void* self, const f32* s, const f32* e) {
-    FL(self, 0x10) = s[0];
-    FL(self, 0x14) = s[1];
-    FL(self, 0x18) = s[2];
-    FL(self, 0x1c) = s[3];
-    FL(self, 0x20) = e[0];
-    FL(self, 0x24) = e[1];
-    FL(self, 0x28) = e[2];
-    FL(self, 0x2c) = e[3];
-
-    f32 d[3] = {e[0] - s[0], e[1] - s[1], e[2] - s[2]};
-    f32 sq = d[0] * d[0] + d[1] * d[1] + d[2] * d[2];
-    f32 len = sq;
-    if (sq > 0.0f) {
-        len = sqrtf(sq);
+    if (len != lbl_1_rodata_17A80) {
+        f32 inv = lbl_1_rodata_17A98 / len;
+        dx *= inv;
+        dy *= inv;
+        dz *= inv;
     }
-    normalise3(d, len);
-    FL(self, 0x40) = d[0];
-    FL(self, 0x44) = d[1];
-    FL(self, 0x48) = d[2];
-    // +0x4c: retail stores an unset register here, not reproduced.
-    FL(self, 0x30) = len;
-    fn_1_2334E8(self);
+    *(f32*)(dst + 0x40) = dx;
+    *(f32*)(dst + 0x44) = dy;
+    *(f32*)(dst + 0x48) = dz;
+    *(f32*)(dst + 0x4C) = f3v;
+    f32 ddx = bx - ax;
+    f32 ddy = by - ay;
+    f32 ddz = bz - az;
+    f32 len2 = ddz * ddz + (ddx * ddx + ddy * ddy);
+    if (len2 > lbl_1_rodata_17A80) {
+        len2 = sqrtApprox(len2);
+    }
+    *(f32*)(dst + 0x30) = len2;
+    fn_1_2334E8(dst_);
 }
 
-extern "C" void* fn_1_2332E0(void* self, const f32* s, const f32* e) {
-    *(void**)self = (void*)lbl_1_data_3CF0;
-    *(void**)self = (void*)lbl_1_data_33DF8;
-    FL(self, 0x50) = lbl_1_bss_60E74;
-    FL(self, 0x54) = lbl_1_bss_60E74;
-    FL(self, 0x58) = lbl_1_bss_60E74;
-    FL(self, 0x60) = -lbl_1_bss_60E74;
-    FL(self, 0x64) = -lbl_1_bss_60E74;
-    FL(self, 0x68) = -lbl_1_bss_60E74;
-    WD(self, 0x70) = 0;
-    fn_1_233354(self, s, e);
-    return self;
+extern "C" void fn_1_2334E8(void* arg0_) {
+    char* arg0 = (char*)arg0_;
+    f32 minX = *(f32*)(arg0 + 0x10);
+    f32 minY = *(f32*)(arg0 + 0x14);
+    f32 minZ = *(f32*)(arg0 + 0x18);
+    f32 maxX = minX;
+    f32 maxY = minY;
+    f32 maxZ = minZ;
+    f32 w = *(f32*)(arg0 + 0x1C);
+    f32 x2 = *(f32*)(arg0 + 0x20);
+    if (x2 < minX) {
+        minX = x2;
+    }
+    f32 y2 = *(f32*)(arg0 + 0x24);
+    if (y2 < minY) {
+        minY = y2;
+    }
+    f32 z2 = *(f32*)(arg0 + 0x28);
+    if (z2 < minZ) {
+        minZ = z2;
+    }
+    if (x2 > maxX) {
+        maxX = x2;
+    }
+    if (y2 > maxY) {
+        maxY = y2;
+    }
+    if (z2 > maxZ) {
+        maxZ = z2;
+    }
+    *(f32*)(arg0 + 0x50) = minX;
+    *(f32*)(arg0 + 0x54) = minY;
+    *(f32*)(arg0 + 0x58) = minZ;
+    *(f32*)(arg0 + 0x5C) = w;
+    *(f32*)(arg0 + 0x60) = maxX;
+    *(f32*)(arg0 + 0x64) = maxY;
+    *(f32*)(arg0 + 0x68) = maxZ;
+    *(f32*)(arg0 + 0x6C) = w;
 }
 
-// Triangle (current A plus the three edges) against the sphere at self+0xe0.
-extern "C" u8 fn_1_23357C(void* self, void* mesh, u32 tri, const f32* N, const f32* Q) {
-    const u16* ti = (const u16*)(*(char**)((char*)mesh + 0x24) + tri * 6);
-    const f32* a = vtx(mesh, ti[0]);
-    f32 sx = lbl_1_bss_68C50[0];
-    f32 sy = lbl_1_bss_68C50[1];
-    f32 sz = lbl_1_bss_68C50[2];
-    u8 any = 0;
-    for (int k = 2; k >= 0; k--) {
-        const f32* v = vtx(mesh, ti[k]);
-        f32 ex = v[0] - a[0];
-        f32 ey = v[1] - a[1];
-        f32 ez = v[2] - a[2];
-        f32 wx = Q[0] - a[0];
-        f32 wy = Q[1] - a[1];
-        f32 wz = Q[2] - a[2];
-        f32 cx = N[1] * ez - N[2] * ey;
-        f32 cy = N[2] * ex - N[0] * ez;
-        f32 cz = N[0] * ey - N[1] * ex;
-        f32 dot = wz * cz + (wx * cx + wy * cy);
-        if (dot > lbl_1_rodata_17A80) {
-            any = 1;
-            f32 c2 = cy * cy + cx * cx + cz * cz;
-            if (dot * dot > FL(self, 0x118) * c2) {
+extern "C" u8 fn_1_23357C(void* self_, void* mesh_, s32 idx, f32* normal, f32* point) {
+    char* self = (char*)self_;
+    char* mesh = (char*)mesh_;
+    char* base = *(char**)(mesh + 0x18);
+    u16* idxArr = *(u16**)(mesh + 0x24) + idx * 3;
+    f32 sumX = lbl_1_bss_68C50[0];
+    f32 sumY = lbl_1_bss_68C50[1];
+    f32 sumZ = lbl_1_bss_68C50[2];
+    char* v0p = vertexPtr(base, idxArr[0]);
+    f32 v0x = *(f32*)(v0p + 0);
+    f32 v0y = *(f32*)(v0p + 4);
+    f32 v0z = *(f32*)(v0p + 8);
+    f32 nx = normal[0];
+    f32 ny = normal[1];
+    f32 nz = normal[2];
+    u8 hit = 0;
+    s32 k = 2;
+    while (k >= 0) {
+        char* v1p = vertexPtr(base, idxArr[k]);
+        f32 v1x = *(f32*)(v1p + 0);
+        f32 v1y = *(f32*)(v1p + 4);
+        f32 v1z = *(f32*)(v1p + 8);
+        f32 ex = v1x - v0x;
+        f32 ey = v1y - v0y;
+        f32 ez = v1z - v0z;
+        f32 cx = ny * ez - nz * ey;
+        f32 cy = nz * ex - nx * ez;
+        f32 cz = nx * ey - ny * ex;
+        f32 d = (point[2] - v0z) * cz + ((point[0] - v0x) * cx + (point[1] - v0y) * cy);
+        if (d > lbl_1_rodata_17A80) {
+            hit = 1;
+            if (d * d > *(f32*)(self + 0x118) * (cz * cz + (cx * cx + cy * cy))) {
                 return 0;
             }
         }
-        sx += v[0];
-        sy += v[1];
-        sz += v[2];
-        a = v;
+        v0x = v1x;
+        v0y = v1y;
+        v0z = v1z;
+        sumX += v1x;
+        sumY += v1y;
+        sumZ += v1z;
+        k--;
     }
-    if (!any) {
+    if (hit == 0) {
         return 1;
     }
-    f32 k3 = lbl_1_rodata_17A9C;
-    sx *= k3;
-    sy *= k3;
-    sz *= k3;
-
-    f32 mx;
-    {
-        const f32* v = vtx(mesh, ti[2]);
-        f32 dx = v[0] - sx, dy = v[1] - sy, dz = v[2] - sz;
-        mx = dx * dx + dy * dy + dz * dz;
-    }
-    for (int k = 1; k >= 0; k--) {
-        const f32* v = vtx(mesh, ti[k]);
-        f32 dx = v[0] - sx, dy = v[1] - sy, dz = v[2] - sz;
-        f32 sq = dx * dx + dy * dy + dz * dz;
-        if (!(mx > sq)) {
-            mx = sq;
+    f32 cx3 = sumX * lbl_1_rodata_17A9C;
+    f32 cy3 = sumY * lbl_1_rodata_17A9C;
+    f32 cz3 = sumZ * lbl_1_rodata_17A9C;
+    char* v2p = vertexPtr(base, idxArr[2]);
+    f32 dx = *(f32*)(v2p + 0) - cx3;
+    f32 dy = *(f32*)(v2p + 4) - cy3;
+    f32 dz = *(f32*)(v2p + 8) - cz3;
+    f32 maxSq = dz * dz + (dx * dx + dy * dy);
+    k = 1;
+    while (k >= 0) {
+        char* vp = vertexPtr(base, idxArr[k]);
+        f32 vx = *(f32*)(vp + 0) - cx3;
+        f32 vy = *(f32*)(vp + 4) - cy3;
+        f32 vz = *(f32*)(vp + 8) - cz3;
+        f32 d2 = vz * vz + (vx * vx + vy * vy);
+        if (d2 > maxSq) {
+            maxSq = d2;
         }
+        k--;
     }
-    f32 rad = mx;
-    if (mx > lbl_1_rodata_17A80) {
-        rad = sqrtf(mx);
+    f32 len = maxSq;
+    if (maxSq > lbl_1_rodata_17A80) {
+        len = sqrtApprox(maxSq);
     }
-
-    f32 R = FL(self, 0x114);
-    f32 qx = Q[0] - sx, qy = Q[1] - sy, qz = Q[2] - sz;
-    f32 d2 = qx * qx + qy * qy + qz * qz;
-    f32 rr = rad + R;
-    return d2 <= rr * rr;
+    f32 px = point[0] - cx3;
+    f32 py = point[1] - cy3;
+    f32 pz = point[2] - cz3;
+    f32 distSq = pz * pz + (px * px + py * py);
+    f32 lim = len + *(f32*)(self + 0x114);
+    if (distSq > lim * lim) {
+        return 0;
+    }
+    return 1;
 }
 
-// One triangle of entity ent's mesh against the sweep object self.
-extern "C" u8 fn_1_23387C(void* self, void* ent, u32 tri) {
-    void* mesh = *(void**)((char*)ent + 0x1e0);
-    const u16* ti = (const u16*)(*(char**)((char*)mesh + 0x24) + tri * 6);
-    const f32* v0 = vtx(mesh, ti[0]);
-    const f32* v1 = vtx(mesh, ti[1]);
-    const f32* v2 = vtx(mesh, ti[2]);
-
-    f32 e1[3] = {v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2]};
-    f32 e2[3] = {v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2]};
-    f32 N[3] = {
-        e1[1] * e2[2] - e1[2] * e2[1],
-        e1[2] * e2[0] - e1[0] * e2[2],
-        e1[0] * e2[1] - e1[1] * e2[0],
-    };
-    f32 l2 = N[0] * N[0] + N[1] * N[1] + N[2] * N[2];
-    f32 l = l2;
-    if (l2 > lbl_1_rodata_17A80) {
-        l = sqrtf(l2);
+extern "C" u8 fn_1_23387C(void* self_, void* item_, s32 idx, f32 fW) {
+    char* self = (char*)self_;
+    char* item = (char*)item_;
+    char* mesh = *(char**)(item + 0x1E0);
+    u16* idxArr = *(u16**)(mesh + 0x24) + idx * 3;
+    char* base = *(char**)(mesh + 0x18);
+    char* p0 = vertexPtr(base, idxArr[0]);
+    char* p1 = vertexPtr(base, idxArr[1]);
+    char* p2 = vertexPtr(base, idxArr[2]);
+    f32 v0x = *(f32*)(p0 + 0);
+    f32 v0y = *(f32*)(p0 + 4);
+    f32 v0z = *(f32*)(p0 + 8);
+    f32 e1x = *(f32*)(p1 + 0) - v0x;
+    f32 e1y = *(f32*)(p1 + 4) - v0y;
+    f32 e1z = *(f32*)(p1 + 8) - v0z;
+    f32 e2x = *(f32*)(p2 + 0) - v0x;
+    f32 e2y = *(f32*)(p2 + 4) - v0y;
+    f32 e2z = *(f32*)(p2 + 8) - v0z;
+    f32 normal[4];
+    normal[0] = e1y * e2z - e1z * e2y;
+    normal[1] = e1z * e2x - e1x * e2z;
+    normal[2] = e1x * e2y - e1y * e2x;
+    normal[3] = 0.0f;
+    f32 lenSq = normal[2] * normal[2] + (normal[0] * normal[0] + normal[1] * normal[1]);
+    f32 len = lenSq;
+    if (lenSq > lbl_1_rodata_17A80) {
+        len = sqrtApprox(lenSq);
     }
-    normalise3(N, l);
-
-    const f32* C = (const f32*)((char*)self + 0xe0);
-    f32 dist = (C[2] - v0[2]) * N[2] + ((C[0] - v0[0]) * N[0] + (C[1] - v0[1]) * N[1]);
-    f32 R = FL(self, 0x114);
-
-    if (fabs(dist) < R) {
-        if (!fn_1_23357C(self, mesh, tri, N, C)) {
+    if (len != lbl_1_rodata_17A80) {
+        f32 inv = lbl_1_rodata_17A98 / len;
+        normal[0] *= inv;
+        normal[1] *= inv;
+        normal[2] *= inv;
+    }
+    f32 d1 = (*(f32*)(self + 0xE8) - v0z) * normal[2] +
+             ((*(f32*)(self + 0xE0) - v0x) * normal[0] + (*(f32*)(self + 0xE4) - v0y) * normal[1]);
+    f32 a1 = fabsBits(d1);
+    if (a1 < *(f32*)(self + 0x114)) {
+        if (fn_1_23357C(self_, mesh, idx, normal, (f32*)(self + 0xE0)) == 0) {
             return 0;
         }
-        FL(self, 0x11c) = lbl_1_rodata_17A80;
-        FL(self, 0x30) = FL(self, 0x60);
-        FL(self, 0x34) = FL(self, 0x64);
-        FL(self, 0x38) = FL(self, 0x68);
-        FL(self, 0x3c) = FL(self, 0x6c);
-        FL(self, 0x50) = lbl_1_rodata_17A80;
-        fn_1_28EE64(ent);
-        f32 o[4];
-        fn_1_2F1D44(o, (char*)ent + 0x150, N);
-        FL(self, 0x40) = o[0];
-        FL(self, 0x44) = o[1];
-        FL(self, 0x48) = o[2];
-        FL(self, 0x4c) = o[3];
-        WD(self, 0x54) = WD(ent, 0x1d0);
+        *(f32*)(self + 0x11C) = lbl_1_rodata_17A80;
+        *(f32*)(self + 0x30) = *(f32*)(self + 0x60);
+        *(f32*)(self + 0x34) = *(f32*)(self + 0x64);
+        *(f32*)(self + 0x38) = *(f32*)(self + 0x68);
+        *(f32*)(self + 0x3C) = *(f32*)(self + 0x6C);
+        *(f32*)(self + 0x50) = lbl_1_rodata_17A80;
+        fn_1_28EE64(item_);
+        f32 local[4];
+        fn_1_2F1D44(local, item + 0x150, normal);
+        *(f32*)(self + 0x40) = local[0];
+        *(f32*)(self + 0x44) = local[1];
+        *(f32*)(self + 0x48) = local[2];
+        *(f32*)(self + 0x4C) = local[3];
+        *(void**)(self + 0x54) = *(void**)(item + 0x1D0);
         return 1;
     }
-
-    const f32* P2 = (const f32*)((char*)self + 0xf0);
-    f32 dP = (P2[2] - v0[2]) * N[2] + ((P2[0] - v0[0]) * N[0] + (P2[1] - v0[1]) * N[1]);
-    bool opp = (dist >= lbl_1_rodata_17A80) ? (dP < lbl_1_rodata_17A80) : (dP > lbl_1_rodata_17A80);
-    f32 ad = fabs(dist);
-    f32 ap = fabs(dP);
-    if (!opp && ap > R) {
+    f32 d2 = (*(f32*)(self + 0xF8) - v0z) * normal[2] +
+             ((*(f32*)(self + 0xF0) - v0x) * normal[0] + (*(f32*)(self + 0xF4) - v0y) * normal[1]);
+    s32 sign = d1 < 0.0f ? (d2 > 0.0f ? 1 : 0) : (d2 < 0.0f ? 1 : 0);
+    f32 a2 = fabsBits(d2);
+    if (sign == 0 && a2 > *(f32*)(self + 0x114)) {
         return 0;
     }
     f32 t;
-    if (opp) {
-        t = (ad - R) / (ad + ap);
+    if (sign != 0) {
+        t = (a1 - *(f32*)(self + 0x114)) / (a1 + a2);
     } else {
-        t = ((ad - ap) - (R - ap)) / (ad - ap);
+        f32 num = (a1 - a2) - (*(f32*)(self + 0x114) - a2);
+        t = num / (a1 - a2);
     }
-    f32 hitT = FL(self, 0x110) * t;
-    if (!(hitT >= FL(self, 0x11c))) {
+    f32 f29v = *(f32*)(self + 0x110) * t;
+    if (f29v >= *(f32*)(self + 0x11C)) {
         return 0;
     }
-    f32 Pt[3] = {
-        C[0] + t * FL(self, 0x100),
-        C[1] + t * FL(self, 0x104),
-        C[2] + t * FL(self, 0x108),
-    };
-    if (!fn_1_23357C(self, mesh, tri, N, Pt)) {
+    f32 dx = t * *(f32*)(self + 0x100);
+    f32 dy = t * *(f32*)(self + 0x104);
+    f32 dz = t * *(f32*)(self + 0x108);
+    f32 point[4];
+    point[0] = dx + *(f32*)(self + 0xE0);
+    point[1] = dy + *(f32*)(self + 0xE4);
+    point[2] = dz + *(f32*)(self + 0xE8);
+    point[3] = 0.0f;
+    if (fn_1_23357C(self_, mesh, idx, normal, point) == 0) {
         return 0;
     }
-    FL(self, 0x11c) = hitT;
-    FL(self, 0x30) = FL(self, 0x60) + t * FL(self, 0x80);
-    FL(self, 0x34) = FL(self, 0x64) + t * FL(self, 0x84);
-    FL(self, 0x38) = FL(self, 0x68) + t * FL(self, 0x88);
-    FL(self, 0x3c) = kF31;
-    fn_1_28EE64(ent);
-    f32 o[4];
-    fn_1_2F1D44(o, (char*)ent + 0x150, N);
-    FL(self, 0x40) = o[0];
-    FL(self, 0x44) = o[1];
-    FL(self, 0x48) = o[2];
-    FL(self, 0x4c) = o[3];
-    FL(self, 0x50) = hitT;
-    WD(self, 0x54) = WD(ent, 0x1d0);
+    *(f32*)(self + 0x11C) = f29v;
+    *(f32*)(self + 0x30) = dx + *(f32*)(self + 0x60);
+    *(f32*)(self + 0x34) = dy + *(f32*)(self + 0x64);
+    *(f32*)(self + 0x38) = dz + *(f32*)(self + 0x68);
+    *(f32*)(self + 0x3C) = fW;
+    fn_1_28EE64(item_);
+    f32 local2[4];
+    fn_1_2F1D44(local2, item + 0x150, normal);
+    *(f32*)(self + 0x40) = local2[0];
+    *(f32*)(self + 0x44) = local2[1];
+    *(f32*)(self + 0x48) = local2[2];
+    *(f32*)(self + 0x4C) = local2[3];
+    *(f32*)(self + 0x50) = f29v;
+    *(void**)(self + 0x54) = *(void**)(item + 0x1D0);
     return 0;
 }
 
-static bool groupOk(void* ent, u32 maskB) {
-    if (maskB == 0) {
-        return true;
+static inline s32 aabbHit(char* self, char* item) {
+    if (*(f32*)(self + 0xB0) < *(f32*)(item + 0x20) && *(f32*)(self + 0xD0) < *(f32*)(item + 0x20)) {
+        return 0;
     }
-    u32 g = WD(ent, 0x1d0);
-    if (g == 0) {
-        return true;
+    if (*(f32*)(self + 0xA0) > *(f32*)(item + 0x30) && *(f32*)(self + 0xC0) > *(f32*)(item + 0x30)) {
+        return 0;
     }
-    return g < 32 && (maskB & (1u << g)) != 0;
+    if (*(f32*)(self + 0xB4) < *(f32*)(item + 0x24) && *(f32*)(self + 0xD4) < *(f32*)(item + 0x24)) {
+        return 0;
+    }
+    if (*(f32*)(self + 0xA4) > *(f32*)(item + 0x34) && *(f32*)(self + 0xC4) > *(f32*)(item + 0x34)) {
+        return 0;
+    }
+    if (*(f32*)(self + 0xB8) < *(f32*)(item + 0x28) && *(f32*)(self + 0xD8) < *(f32*)(item + 0x28)) {
+        return 0;
+    }
+    if (*(f32*)(self + 0xA8) > *(f32*)(item + 0x38) && *(f32*)(self + 0xC8) > *(f32*)(item + 0x38)) {
+        return 0;
+    }
+    return 1;
 }
 
-static bool bitsOk(void* ent, u32 maskA) {
-    if (maskA == 0) {
-        return true;
-    }
-    u32 b = WD(ent, 0x54);
-    if (b == 0) {
-        return true;
-    }
-    for (int i = 0; i < 32; i++) {
-        if ((maskA & (1u << i)) == 0) {
-            continue;
-        }
-        for (int j = 0; j < 32; j++) {
-            if ((b & (1u << j)) != 0 && fn_1_231854(lbl_1_bss_60E68, i + 1, j + 1)) {
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-static bool boxOverlap(void* self, void* ent) {
-    for (int a = 0; a < 3; a++) {
-        f32 emin = FL(ent, 0x20 + 4 * a);
-        f32 emax = FL(ent, 0x30 + 4 * a);
-        bool hiOk = FL(self, 0xb0 + 4 * a) >= emin || FL(self, 0xd0 + 4 * a) >= emin;
-        bool loOk = FL(self, 0xa0 + 4 * a) <= emax || FL(self, 0xc0 + 4 * a) <= emax;
-        if (!hiOk || !loOk) {
-            return false;
-        }
-    }
-    return true;
-}
-
-// Shared tail of the type-0x400 and type-4 paths: transforms the two sweep ends
-// into the entity frame and derives the delta at +0x100.
-static void transformEnds(void* self, void* ent, f32* outA, f32* outB) {
-    fn_1_28EE64(ent);
-    fn_1_2F1DAC(outA, (char*)ent + 0x190, (char*)self + 0x60);
-    for (int i = 0; i < 4; i++) {
-        FL(self, 0xe0 + 4 * i) = outA[i];
-    }
-    fn_1_28EE64(ent);
-    fn_1_2F1DAC(outB, (char*)ent + 0x190, (char*)self + 0x70);
-    for (int i = 0; i < 4; i++) {
-        FL(self, 0xf0 + 4 * i) = outB[i];
-    }
-    for (int i = 0; i < 3; i++) {
-        FL(self, 0x100 + 4 * i) = FL(self, 0xf0 + 4 * i) - FL(self, 0xe0 + 4 * i);
-    }
-    FL(self, 0x10c) = kF31;
-}
-
-// Sweep the segment (start s, end e, radius) over the entity list.
-extern "C" u8 fn_1_233D10(void* self, const f32* s, const f32* e, u32 maskA, u32 maskB, f32 radius) {
-    for (int i = 0; i < 4; i++) {
-        FL(self, 0x60 + 4 * i) = s[i];
-        FL(self, 0x70 + 4 * i) = e[i];
-    }
-    for (int i = 0; i < 3; i++) {
-        FL(self, 0x80 + 4 * i) = FL(self, 0x70 + 4 * i) - FL(self, 0x60 + 4 * i);
-    }
-    FL(self, 0x8c) = radius;
-    for (int i = 0; i < 4; i++) {
-        FL(self, 0x90 + 4 * i) = FL(self, 0x80 + 4 * i);
-    }
-    f32 dx = FL(self, 0x90), dy = FL(self, 0x94), dz = FL(self, 0x98);
-    f32 sq = dx * dx + dy * dy + dz * dz;
-    f32 len = sq;
-    if (sq > lbl_1_rodata_17A80) {
-        len = sqrtf(sq);
-    }
-    f32 dn[3] = {dx, dy, dz};
-    normalise3(dn, len);
-    FL(self, 0x90) = dn[0];
-    FL(self, 0x94) = dn[1];
-    FL(self, 0x98) = dn[2];
-    FL(self, 0x110) = len;
-    FL(self, 0x114) = radius;
-    FL(self, 0x118) = radius * radius;
-    FL(self, 0x11c) = radius + (len + radius);
-
-    for (int i = 0; i < 4; i++) {
-        FL(self, 0xa0 + 4 * i) = s[i];
-        FL(self, 0xb0 + 4 * i) = s[i];
-        FL(self, 0xc0 + 4 * i) = e[i];
-        FL(self, 0xd0 + 4 * i) = e[i];
-    }
-    for (int i = 0; i < 3; i++) {
-        FL(self, 0xa0 + 4 * i) -= radius;
-        FL(self, 0xb0 + 4 * i) += radius;
-        FL(self, 0xc0 + 4 * i) -= radius;
-        FL(self, 0xd0 + 4 * i) += radius;
-    }
-
-    u32 count = WD(self, 0x20);
-    void** list = *(void***)((char*)self + 0x1c);
-    for (u32 n = 0; n < count; n++) {
-        char* ent = (char*)list[n];
-        if (!groupOk(ent, maskB) || !bitsOk(ent, maskA)) {
-            continue;
-        }
-        s32 type = (s32)WD(ent, 0x14);
-        if (type == 0x400) {
-            if (!boxOverlap(self, ent)) {
-                continue;
-            }
-            f32 oa[4], ob[4];
-            transformEnds(self, ent, oa, ob);
-            void* mesh = *(void**)(ent + 0x1e0);
-            s32 nTri = *(s32*)((char*)mesh + 0x20);
-            for (s32 t = 0; t < nTri; t++) {
-                if (fn_1_23387C(self, ent, (u32)t)) {
+static inline s32 maskOverlap(u32 maskA, u32 maskB) {
+    s32 i = 0;
+    while (i < 0x20) {
+        if ((maskA & (1u << i)) != 0) {
+            s32 j = 0;
+            while (j < 0x20) {
+                if ((maskB & (1u << j)) != 0 &&
+                    fn_1_231854(lbl_1_bss_60E68, i + 1, j + 1) != 0) {
                     return 1;
                 }
+                j++;
             }
-        } else if (type == 4) {
-            if (!boxOverlap(self, ent)) {
-                continue;
+        }
+        i++;
+    }
+    return 0;
+}
+
+extern "C" s32 fn_1_233D10(void* self_, void* vecA_, void* vecB_, u32 maskA, u32 maskB,
+                           f32 radius, f32 fW) {
+    char* self = (char*)self_;
+    char* vecA = (char*)vecA_;
+    char* vecB = (char*)vecB_;
+    *(f32*)(self + 0x60) = *(f32*)(vecA + 0);
+    *(f32*)(self + 0x64) = *(f32*)(vecA + 4);
+    *(f32*)(self + 0x68) = *(f32*)(vecA + 8);
+    *(f32*)(self + 0x6C) = *(f32*)(vecA + 0xC);
+    *(f32*)(self + 0x70) = *(f32*)(vecB + 0);
+    *(f32*)(self + 0x74) = *(f32*)(vecB + 4);
+    *(f32*)(self + 0x78) = *(f32*)(vecB + 8);
+    *(f32*)(self + 0x7C) = *(f32*)(vecB + 0xC);
+    f32 dx = *(f32*)(vecB + 0) - *(f32*)(vecA + 0);
+    f32 dy = *(f32*)(vecB + 4) - *(f32*)(vecA + 4);
+    f32 dz = *(f32*)(vecB + 8) - *(f32*)(vecA + 8);
+    *(f32*)(self + 0x80) = dx;
+    *(f32*)(self + 0x84) = dy;
+    *(f32*)(self + 0x88) = dz;
+    *(f32*)(self + 0x8C) = radius;
+    *(f32*)(self + 0x90) = dx;
+    *(f32*)(self + 0x94) = dy;
+    *(f32*)(self + 0x98) = dz;
+    *(f32*)(self + 0x9C) = radius;
+    f32 lenSq = dz * dz + (dx * dx + dy * dy);
+    f32 len = lenSq;
+    if (lenSq > lbl_1_rodata_17A80) {
+        len = sqrtApprox(lenSq);
+    }
+    if (len != lbl_1_rodata_17A80) {
+        f32 inv = lbl_1_rodata_17A98 / len;
+        *(f32*)(self + 0x90) *= inv;
+        *(f32*)(self + 0x94) *= inv;
+        *(f32*)(self + 0x98) *= inv;
+    } else {
+        len = 0.0f;
+    }
+    *(f32*)(self + 0x110) = len;
+    *(f32*)(self + 0x114) = radius;
+    *(f32*)(self + 0x118) = radius * radius;
+    *(f32*)(self + 0x11C) = radius + (len + radius);
+    *(f32*)(self + 0xA0) = *(f32*)(vecA + 0);
+    *(f32*)(self + 0xA4) = *(f32*)(vecA + 4);
+    *(f32*)(self + 0xA8) = *(f32*)(vecA + 8);
+    *(f32*)(self + 0xAC) = *(f32*)(vecA + 0xC);
+    *(f32*)(self + 0xB0) = *(f32*)(vecA + 0);
+    *(f32*)(self + 0xB4) = *(f32*)(vecA + 4);
+    *(f32*)(self + 0xB8) = *(f32*)(vecA + 8);
+    *(f32*)(self + 0xBC) = *(f32*)(vecA + 0xC);
+    *(f32*)(self + 0xC0) = *(f32*)(vecB + 0);
+    *(f32*)(self + 0xC4) = *(f32*)(vecB + 4);
+    *(f32*)(self + 0xC8) = *(f32*)(vecB + 8);
+    *(f32*)(self + 0xCC) = *(f32*)(vecB + 0xC);
+    *(f32*)(self + 0xD0) = *(f32*)(vecB + 0);
+    *(f32*)(self + 0xD4) = *(f32*)(vecB + 4);
+    *(f32*)(self + 0xD8) = *(f32*)(vecB + 8);
+    *(f32*)(self + 0xDC) = *(f32*)(vecB + 0xC);
+    *(f32*)(self + 0xA0) -= radius;
+    *(f32*)(self + 0xA4) -= radius;
+    *(f32*)(self + 0xA8) -= radius;
+    *(f32*)(self + 0xB0) += radius;
+    *(f32*)(self + 0xB4) += radius;
+    *(f32*)(self + 0xB8) += radius;
+    *(f32*)(self + 0xC0) -= radius;
+    *(f32*)(self + 0xC4) -= radius;
+    *(f32*)(self + 0xC8) -= radius;
+    *(f32*)(self + 0xD0) += radius;
+    *(f32*)(self + 0xD4) += radius;
+    *(f32*)(self + 0xD8) += radius;
+    s32 i = 0;
+    s32 ioff = 0;
+    while (i < *(s32*)(self + 0x20)) {
+        char* item = *(char**)(*(char**)(self + 0x1C) + ioff);
+        u32 itemMaskB = *(u32*)(item + 0x1D0);
+        u8 var0;
+        if (maskB == 0 || itemMaskB == 0) {
+            var0 = 1;
+        } else {
+            var0 = (maskB & (1u << itemMaskB)) != 0 ? 1 : 0;
+        }
+        if (var0 != 0) {
+            u32 itemMaskA = *(u32*)(item + 0x54);
+            u8 var02;
+            if (maskA == 0 || itemMaskA == 0) {
+                var02 = 1;
+            } else {
+                var02 = maskOverlap(maskA, itemMaskA) ? 1 : 0;
             }
-            f32 oa[4], ob[4];
-            transformEnds(self, ent, oa, ob);
-            f32 ex = FL(self, 0x100), ey = FL(self, 0x104), ez = FL(self, 0x108);
-            f32 dl2 = ex * ex + ey * ey + ez * ez;
-            f32 dl = dl2;
-            if (dl2 > lbl_1_rodata_17A80) {
-                dl = sqrtf(dl2);
-            }
-            f32 sphere[4] = {
-                FL(self, 0xe0) + lbl_1_rodata_17AA0 * ex,
-                FL(self, 0xe4) + lbl_1_rodata_17AA0 * ey,
-                FL(self, 0xe8) + lbl_1_rodata_17AA0 * ez,
-                FL(self, 0x114) + dl,
-            };
-            struct {
-                void* arr;
-                u32 cnt;
-                u32 cap;
-            } q = {0, 0, 0x80000000u};
-            fn_1_28CA70(ent, sphere, &q);
-            for (u32 j = 0; j < q.cnt; j++) {
-                u32 tri = ((u32*)q.arr)[2 * j];
-                if (fn_1_23387C(self, ent, tri)) {
-                    if (!(q.cap & 0x80000000u)) {
-                        fn_1_236F64(q.arr, (int)(q.cap << 3), 4);
+            if (var02 != 0 && *(s32*)(item + 0x14) != 0x100) {
+                s32 kind = *(s32*)(item + 0x14);
+                if (kind == 0x400) {
+                    if (aabbHit(self, item) != 0) {
+                        fn_1_28EE64(item);
+                        f32 localA[4];
+                        fn_1_2F1DAC(localA, item + 0x190, self + 0x60);
+                        *(f32*)(self + 0xE0) = localA[0];
+                        *(f32*)(self + 0xE4) = localA[1];
+                        *(f32*)(self + 0xE8) = localA[2];
+                        *(f32*)(self + 0xEC) = localA[3];
+                        fn_1_28EE64(item);
+                        f32 localB[4];
+                        fn_1_2F1DAC(localB, item + 0x190, self + 0x70);
+                        *(f32*)(self + 0xF0) = localB[0];
+                        *(f32*)(self + 0xF4) = localB[1];
+                        *(f32*)(self + 0xF8) = localB[2];
+                        *(f32*)(self + 0xFC) = localB[3];
+                        *(f32*)(self + 0x100) = *(f32*)(self + 0xF0) - *(f32*)(self + 0xE0);
+                        *(f32*)(self + 0x104) = *(f32*)(self + 0xF4) - *(f32*)(self + 0xE4);
+                        *(f32*)(self + 0x108) = *(f32*)(self + 0xF8) - *(f32*)(self + 0xE8);
+                        *(f32*)(self + 0x10C) = fW;
+                        s32 count = *(s32*)(*(char**)(item + 0x1E0) + 0x20);
+                        s32 j = 0;
+                        while (j < count) {
+                            if (fn_1_23387C(self_, item, j, fW) != 0) {
+                                return 1;
+                            }
+                            j++;
+                        }
                     }
-                    return 1;
+                } else if (kind == 0x4) {
+                    if (aabbHit(self, item) != 0) {
+                        fn_1_28EE64(item);
+                        f32 localC[4];
+                        fn_1_2F1DAC(localC, item + 0x190, self + 0x60);
+                        *(f32*)(self + 0xE0) = localC[0];
+                        *(f32*)(self + 0xE4) = localC[1];
+                        *(f32*)(self + 0xE8) = localC[2];
+                        *(f32*)(self + 0xEC) = localC[3];
+                        fn_1_28EE64(item);
+                        f32 localD[4];
+                        fn_1_2F1DAC(localD, item + 0x190, self + 0x70);
+                        *(f32*)(self + 0xF0) = localD[0];
+                        *(f32*)(self + 0xF4) = localD[1];
+                        *(f32*)(self + 0xF8) = localD[2];
+                        *(f32*)(self + 0xFC) = localD[3];
+                        *(f32*)(self + 0x100) = *(f32*)(self + 0xF0) - *(f32*)(self + 0xE0);
+                        *(f32*)(self + 0x104) = *(f32*)(self + 0xF4) - *(f32*)(self + 0xE4);
+                        *(f32*)(self + 0x108) = *(f32*)(self + 0xF8) - *(f32*)(self + 0xE8);
+                        *(f32*)(self + 0x10C) = fW;
+                        f32 ddx = *(f32*)(self + 0x100);
+                        f32 ddy = *(f32*)(self + 0x104);
+                        f32 ddz = *(f32*)(self + 0x108);
+                        f32 len2Sq = ddz * ddz + (ddx * ddx + ddy * ddy);
+                        f32 len2 = len2Sq;
+                        if (len2Sq > lbl_1_rodata_17A80) {
+                            len2 = sqrtApprox(len2Sq);
+                        }
+                        f32 radiusSum = *(f32*)(self + 0x114) + len2;
+                        f32 point[4];
+                        point[0] = *(f32*)(self + 0xE0) + lbl_1_rodata_17AA0 * ddx;
+                        point[1] = *(f32*)(self + 0xE4) + lbl_1_rodata_17AA0 * ddy;
+                        point[2] = *(f32*)(self + 0xE8) + lbl_1_rodata_17AA0 * ddz;
+                        point[3] = radiusSum;
+                        List60 list;
+                        list.buf = 0;
+                        list.count = 0;
+                        list.cap = 0x80000000;
+                        fn_1_28CA70(item, point, &list, 0, *(f32*)(self + 0xE0), point[2],
+                                    *(f32*)(self + 0xE8), point[1], lbl_1_rodata_17AA0,
+                                    *(f32*)(self + 0xE4), radiusSum);
+                        s32 k = 0;
+                        s32 koff = 0;
+                        while (k < list.count) {
+                            s32 idx = *(s32*)((char*)list.buf + koff);
+                            if (fn_1_23387C(self_, item, idx, fW) != 0) {
+                                if ((list.cap & 0x80000000) == 0) {
+                                    fn_1_236F64(list.buf, list.cap * 8, 4);
+                                }
+                                return 1;
+                            }
+                            k++;
+                            koff += 8;
+                        }
+                        if ((list.cap & 0x80000000) == 0) {
+                            fn_1_236F64(list.buf, list.cap * 8, 4);
+                        }
+                    }
                 }
             }
-            if (!(q.cap & 0x80000000u)) {
-                fn_1_236F64(q.arr, (int)(q.cap << 3), 4);
-            }
         }
+        i++;
+        ioff += 4;
     }
-    return FL(self, 0x11c) <= FL(self, 0x110);
+    return *(f32*)(self + 0x11C) <= *(f32*)(self + 0x110) ? 1 : 0;
+}
+
+extern "C" s32 fn_1_2345EC(void* arg0_, void* arg1_, f32 fW) {
+    char* arg0 = (char*)arg0_;
+    char* arg1 = (char*)arg1_;
+    f32 val = *(f32*)(arg1 + 8);
+    *(u8*)(arg0 + 0x111) = 1;
+    if (*(f32*)(arg0 + 0xC0) >= val) {
+        fn_1_2346B0(arg0 + 0x90, &val, fW);
+        fn_1_234664(arg0 + 0x120, arg1_);
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" void fn_1_234664(void* dst_, void* src_) {
+    char* dst = (char*)dst_;
+    char* src = (char*)src_;
+    *(s32*)(dst + 4) = *(s32*)(src + 4);
+    *(f32*)(dst + 8) = *(f32*)(src + 8);
+    *(f32*)(dst + 0x10) = *(f32*)(src + 0x10);
+    *(f32*)(dst + 0x14) = *(f32*)(src + 0x14);
+    *(f32*)(dst + 0x18) = *(f32*)(src + 0x18);
+    *(f32*)(dst + 0x1C) = *(f32*)(src + 0x1C);
+    *(s32*)(dst + 0x20) = *(s32*)(src + 0x20);
+    *(f32*)(dst + 0x24) = *(f32*)(src + 0x24);
+    *(s32*)(dst + 0x28) = *(s32*)(src + 0x28);
+}
+
+extern "C" void fn_1_2346B0(void* arg0_, f32* arg1, f32 fW) {
+    char* arg0 = (char*)arg0_;
+    f32 t = *arg1;
+    *(f32*)(arg0 + 0x30) = t;
+    *(f32*)(arg0 + 0x20) = *(f32*)(arg0 + 0x10) + t * *(f32*)(arg0 + 0x40);
+    *(f32*)(arg0 + 0x24) = *(f32*)(arg0 + 0x14) + t * *(f32*)(arg0 + 0x44);
+    *(f32*)(arg0 + 0x28) = *(f32*)(arg0 + 0x18) + t * *(f32*)(arg0 + 0x48);
+    *(f32*)(arg0 + 0x2C) = fW;
+    fn_1_2334E8(arg0_);
+}
+
+extern "C" s32 fn_1_23471C(void* arg0_) {
+    char* arg0 = (char*)arg0_;
+    return *fn_1_23474C(arg0 + 0x1C);
 }

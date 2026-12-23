@@ -31,10 +31,14 @@ extern int fn_8005A5AC(void* object, void* cls);
 extern "C" void fn_8009D888(igRef<igObject>* out, Self* self, void* arg, s32 flag) {
     if (arg && self->f08) {
         void* x = fn_8005A8B4(self);
-        igRef<igObject> tmp;
-        fn_80055FB0(&tmp, arg, x);
-        igRef<igObject> keep = tmp;
-        tmp.~igRef<igObject>();
+        igRef<igObject> keep;
+        {
+            igRef<igObject> tmp;
+            fn_80055FB0(&tmp, arg, x);
+            keep._p = tmp._p;
+            if (keep._p)
+                keep._p->addRef();
+        }
         igObject* obj = keep._p;
         if (obj) {
             if (!fn_8005A5AC(obj, lbl_802392B8))
@@ -48,9 +52,9 @@ extern "C" void fn_8009D888(igRef<igObject>* out, Self* self, void* arg, s32 fla
             vt->f58(local._p, (s16)flag);
             vt->f5c(local._p, self->f08);
         }
-        *out = local;
-        local.~igRef<igObject>();
-        keep.~igRef<igObject>();
+        out->_p = local._p;
+        if (out->_p)
+            out->_p->addRef();
     } else {
         out->_p = 0;
     }

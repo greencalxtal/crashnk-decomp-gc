@@ -91,51 +91,11 @@ static s32 findEntry(Owner* self, const Entry* key) {
     return self->f30;
 }
 
-extern "C" s32 fn_1_1F9964(Owner* self, const Entry* key) {
-    s32 found = findEntry(self, key);
-    if (found != self->f30) {
-        return found;
-    }
-    s32 n = self->f30;
-    self->f30 = n + 1;
-    self->f34 = (Entry*)fn_8005A728(self, self->f34, (u32)(n + 1) * 0x20);
-    self->f34[n] = *key;
-    return n;
-}
+extern "C" s32 fn_1_1F9964(Owner* self, const Entry* key);
 
 // For each of the n input entries, writes its index into out[] (existing or
 // appended). Entries not yet in the table are appended once, in input order.
-extern "C" s32 fn_1_1F9B34(Owner* self, s32 n, Entry* src, s32* out) {
-    s32 fresh = 0;
-    for (s32 i = 0; i < n; i++) {
-        s32 j = findEntry(self, &src[i]);
-        if (j != self->f30) {
-            out[i] = j;
-            continue;
-        }
-        // first occurrence of a value that is not in the table yet
-        s32 k = i + 1;
-        while (k < n && !sameEntry(&src[i], &src[k])) {
-            k++;
-        }
-        if (k == n) {
-            fresh++;
-        }
-    }
-    if (fresh == 0) {
-        return 1;
-    }
-    self->f34 = (Entry*)fn_8005A728(self, self->f34, (u32)(self->f30 + fresh) * 0x20);
-    for (s32 i = 0; i < n; i++) {
-        s32 j = findEntry(self, &src[i]);
-        if (j == self->f30) {
-            self->f34[j] = src[i];
-            self->f30 = j + 1;
-        }
-        out[i] = j;
-    }
-    return 1;
-}
+extern "C" s32 fn_1_1F9B34(Owner* self, s32 n, Entry* src, s32* out);
 
 extern "C" Elem* fn_1_1F9FBC(Owner* self, s32 n) {
     if (n == 0) {

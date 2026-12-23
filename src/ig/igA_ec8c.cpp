@@ -3,9 +3,9 @@
 #include "ig/ig_object.h"
 
 extern "C" {
-void fn_8006BD54(void* block, void* chunk);
+void fn_8006BD54(void* block, void* header);
 extern char __vt__13igNamedObject[];
-extern char lbl_8020AD7C[];
+extern char lbl_801FAD80[]; // igPluginRepository vtable
 }
 
 extern "C" igU32 fn_8005EC8C() {
@@ -14,12 +14,12 @@ extern "C" igU32 fn_8005EC8C() {
         ::new (o) igObject;
         *(void**)o = __vt__13igNamedObject;
         *(igS32*)((char*)o + 8) = 0;
-        *(void**)o = lbl_8020AD7C + 4;
+        *(void**)o = lbl_801FAD80;
         *(igS32*)((char*)o + 0xC) = 0;
     }
     igU32 v = *(igU32*)((char*)o + lbl_802329D0->_390);
     if (o) {
-        *(void**)o = lbl_8020AD7C + 4;
+        *(void**)o = lbl_801FAD80;
         igStringRef* a = (igStringRef*)((char*)o + 0xC);
         if (a->_p) {
             igStringHeader* h = (igStringHeader*)(a->_p - 8);

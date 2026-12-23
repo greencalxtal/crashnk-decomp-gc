@@ -47,7 +47,7 @@ extern "C" void fn_80098150(Holder* self, void* out) {
 extern "C" void fn_80098194(Holder* self, void* out) {
     Child* child = (Child*)self->child;
     if (child != 0) {
-        (*(void (**)(Child*))(*(char**)child + 0x54))(child);
+        (*(void (**)(Child*, void*))(*(char**)child + 0x54))(child, out);
         child = (Child*)self->child;
         igS32 id = child->id;
         if (id >= 0)

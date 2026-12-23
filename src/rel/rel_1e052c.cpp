@@ -1,123 +1,230 @@
-// REL unit .text 0x1E052C..0x1E08D0: fn_1_1E052C (per-frame channel update and
-// entry-list push/pop) and fn_1_1E081C (cached value pair). Equivalent, not matched.
+// REL unit .text 0x1E052C..0x1E08D0: per-frame curve update and a cached
+// pair accessor.
+// fn_1_1E052C(self, arg1): when self+0x2C is set, evaluates the curve
+// fn_1_1E1A90 at lbl_1_rodata_17338 * (float)arg1->stamp (vtable +0x5C),
+// stores the dirty flag at +0x34 (result != old +0x20) and the result at
+// +0x20. While dirty, it writes +0x20 into the three destination blocks
+// selected by the +0x30 mask bits (offsets from lbl_8023955C/58/60 -> +8)
+// for every entry of the list at +0x24, then clears +0x34. It then pushes
+// lbl_1_bss_551A4 onto arg1+0x34's vector (growing with fn_800282F4),
+// notifies fn_800F7BCC, calls fn_801362B8(arg1, self), invokes the vector
+// tail's +0x1C callback with its last item and arg1+0x34+0x30, pops the
+// vector and notifies again.
+// fn_1_1E081C(self) returns the cached pair at +0x28/+0x2C, filling it
+// from +0x10/+0x14 or the lbl_80233CF8 stamp when the +0xF0 list is empty.
+// Type and member names are local placeholders.
 
+typedef unsigned char u8;
 typedef unsigned long u32;
-typedef long s32;
-typedef short s16;
-typedef long long s64;
+typedef signed long s32;
+typedef signed short s16;
+typedef unsigned long long u64;
+typedef signed long long s64;
+typedef float f32;
+
+struct Pair {
+    u32 a;
+    u32 b;
+};
+
+struct List {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    u8 pad0C[4];
+    void** items;     // +0x10
+};
+
+struct Self {
+    u8 pad00[0x20];
+    f32 field20;      // +0x20
+    List* list24;     // +0x24
+    u8 pad28[4];
+    void* field2C;    // +0x2C
+    u32 field30;      // +0x30
+    u8 byte34;        // +0x34
+};
+
+struct StampVt {
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual u64 slot5C();  // +0x5C
+};
+
+struct OffHolder {
+    u8 pad00[8];
+    s32 off8;         // +0x08
+};
+
+struct HolderTable {
+    u8 pad00[0x10];
+    void** items;     // +0x10
+};
+
+struct Vec {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    s32 cap;          // +0x0C
+    void** items;     // +0x10
+    u8 pad14[8];
+    u32 (*cb1C)(void* a, void* b);  // +0x1C
+};
+
+struct Holder {
+    u8 pad00[0x10];
+    HolderTable* table10;  // +0x10
+    u8 pad14[0x30 - 0x14];
+    void* field30;    // +0x30
+    u8 pad34[0x44 - 0x34];
+    s32* array44;     // +0x44
+};
+
+struct Arg1 : StampVt {
+    u8 pad04[0x30];
+    Holder* holder34;  // +0x34
+};
+
+typedef StampVt StampObj;
+
+struct Global551A4 {
+    u8 pad00[8];
+    s16 f8;           // +0x08
+    s16 fA;           // +0x0A
+};
+
+struct Self81C {
+    u8 pad00[0x10];
+    u32 field10;      // +0x10
+    u32 field14;      // +0x14
+    u8 byte18;        // +0x18
+    u8 pad19[0x28 - 0x19];
+    u32 field28;      // +0x28
+    u32 field2C;      // +0x2C
+    u8 byte30;        // +0x30
+    u8 pad31[0xF0 - 0x31];
+    List* listF0;     // +0xF0 (count at +8, 8-byte entries at +0x10)
+};
 
 extern "C" {
-float __cvt_sll_flt(s64 v);
-float fn_1_1E1A90(void* p, float v);
-int fn_8005A5AC(void* p, void* meta);
-void fn_800AE3C0(void* p, s32 count, u32 x);
-void fn_800282F4(void* array, s32 count, s32 elementSize);
-void fn_800F7BCC(void* manager, void* entry, s32 index);
-s32 fn_801362B8(void* a, void* b);
-void fn_1_1E17E0(void* self, s32 idx);
-void fn_1_1E18B4(void* self);
-void fn_800590E4(void* p);
-extern const float lbl_1_rodata_17338;
-extern char* lbl_8023955C;
-extern char* lbl_80239558;
-extern char* lbl_80239560;
-extern void* lbl_80239380;
-extern char* lbl_80233CF8;
-extern char* lbl_1_bss_551A4;
+f32 __cvt_sll_flt(s64 v);
+f32 fn_1_1E1A90(void* curve, f32 t);
+void fn_800282F4(void* vec, s32 n, s32 elem);
+void fn_800F7BCC(void* holder, void* vec, s32 idx);
+void fn_801362B8(void* a, void* b);
+extern Global551A4* lbl_1_bss_551A4;
+extern StampObj* lbl_80233CF8;
+extern OffHolder* lbl_80239558;
+extern OffHolder* lbl_8023955C;
+extern OffHolder* lbl_80239560;
+extern f32 lbl_1_rodata_17338;
 }
 
-// Entry list of manager m: index = h0xA(e) + tab[h8(e)], slot = arr[index].
-#define LIST_IDX(m, e) (*(s16*)((char*)(e) + 0xA) + ((u32*)*(char**)((char*)(m) + 0x44))[*(s16*)((char*)(e) + 8)])
-#define LIST_ARR(m) (*(char**)(*(char**)((char*)(m) + 0x10) + 0x10))
-
-// Push the descriptor e onto its slot's list (grows the list when full).
-#define LIST_PUSH(m, e) do { \
-    s32 _idx = LIST_IDX(m, e); \
-    char* _ent = ((char**)LIST_ARR(m))[_idx]; \
-    s32 _cnt = *(s32*)(_ent + 8); \
-    if (_cnt < *(s32*)(_ent + 0xC)) *(s32*)(_ent + 8) = _cnt + 1; \
-    else fn_800282F4(_ent, _cnt + 1, 4); \
-    ((u32*)*(char**)(_ent + 0x10))[_cnt] = (u32)(e); \
-    fn_800F7BCC(m, _ent, _idx); \
-} while (0)
-
-// Pop the last entry of the slot's list, calling its callback with the item first.
-#define LIST_POP(m, e) do { \
-    s32 _idx = LIST_IDX(m, e); \
-    char* _ent = ((char**)LIST_ARR(m))[_idx]; \
-    s32 _cnt = *(s32*)(_ent + 8); \
-    void* _cb = *(void**)(_ent + 0x1C); \
-    void* _item = ((void**)*(char**)(_ent + 0x10))[_cnt - 1]; \
-    if (_cb) ((void (*)(void*, void*))_cb)(_item, *(void**)((char*)(m) + 0x30)); \
-    *(s32*)(_ent + 8) = *(s32*)(_ent + 8) - 1; \
-    fn_800F7BCC(m, _ent, _idx); \
-} while (0)
-
-extern "C" void fn_1_1E052C(char* self, char* obj) {
-    if (*(void**)(self + 0x2C) != 0) {
-        void** vt = *(void***)obj;
-        s64 raw = ((s64 (*)(void*))vt[0x5C / 4])(obj);
-        float t = lbl_1_rodata_17338 * __cvt_sll_flt(raw);
-        float v = fn_1_1E1A90(*(void**)(self + 0x2C), t);
-        self[0x34] = (v != *(float*)(self + 0x20));
-        *(float*)(self + 0x20) = v;
+extern "C" void fn_1_1E052C(Self* self, Arg1* arg1) {
+    if (self->field2C != 0) {
+        u64 stamp = arg1->slot5C();
+        f32 t = lbl_1_rodata_17338 * __cvt_sll_flt((s64)stamp);
+        f32 res = fn_1_1E1A90(self->field2C, t);
+        self->byte34 = (u8)(res != self->field20);
+        self->field20 = res;
     }
-
-    if (self[0x34] != 0) {
-        float v = *(float*)(self + 0x20);
-        s32 n = *(s32*)(*(char**)(self + 0x24) + 8);
-        for (s32 i = 0; i < n; i++) {
-            u32 flags = *(u32*)(self + 0x30);
-            char* base = (char*)((u32*)*(char**)(*(char**)(self + 0x24) + 0x10))[i];
-            if (flags & 0xE) {
-                char* p = base + *(u32*)(lbl_8023955C + 8);
-                if (flags & 0x2) *(float*)(p + 0) = v;
-                if (flags & 0x4) *(float*)(p + 4) = v;
-                if (flags & 0x8) *(float*)(p + 8) = v;
+    if (self->byte34 != 0) {
+        int n = self->list24->count;
+        for (int i = 0; i < n; i++) {
+            void* entry = self->list24->items[i];
+            if (self->field30 & 0xE) {
+                char* dst = (char*)entry + lbl_8023955C->off8;
+                if (self->field30 & 2)
+                    *(f32*)dst = self->field20;
+                if (self->field30 & 4)
+                    *(f32*)(dst + 4) = self->field20;
+                if (self->field30 & 8)
+                    *(f32*)(dst + 8) = self->field20;
             }
-            if (flags & 0x71) {
-                char* p = base + *(u32*)(lbl_80239558 + 8);
-                if (flags & 0x10) *(float*)(p + 0) = v;
-                if (flags & 0x20) *(float*)(p + 4) = v;
-                if (flags & 0x40) *(float*)(p + 8) = v;
-                if (flags & 0x01) *(float*)(p + 0xC) = v;
+            if (self->field30 & 0x71) {
+                char* dst = (char*)entry + lbl_80239558->off8;
+                if (self->field30 & 0x10)
+                    *(f32*)dst = self->field20;
+                if (self->field30 & 0x20)
+                    *(f32*)(dst + 4) = self->field20;
+                if (self->field30 & 0x40)
+                    *(f32*)(dst + 8) = self->field20;
+                if (self->field30 & 1)
+                    *(f32*)(dst + 0xC) = self->field20;
             }
-            if (flags & 0x380) {
-                char* p = base + *(u32*)(lbl_80239560 + 8);
-                if (flags & 0x080) *(float*)(p + 0) = v;
-                if (flags & 0x100) *(float*)(p + 4) = v;
-                if (flags & 0x200) *(float*)(p + 8) = v;
+            if (self->field30 & 0x380) {
+                char* dst = (char*)entry + lbl_80239560->off8;
+                if (self->field30 & 0x80)
+                    *(f32*)dst = self->field20;
+                if (self->field30 & 0x100)
+                    *(f32*)(dst + 4) = self->field20;
+                if (self->field30 & 0x200)
+                    *(f32*)(dst + 8) = self->field20;
             }
         }
-        self[0x34] = 0;
+        self->byte34 = 0;
     }
 
-    char* e = lbl_1_bss_551A4;
-    char* m = *(char**)(obj + 0x34);
-    LIST_PUSH(m, e);
-    fn_801362B8(obj, self);
-    LIST_POP(m, lbl_1_bss_551A4);
+    Holder* holder = arg1->holder34;
+    s32 idx = lbl_1_bss_551A4->fA + holder->array44[lbl_1_bss_551A4->f8];
+    Global551A4* g = lbl_1_bss_551A4;
+    Vec* vec = (Vec*)holder->table10->items[idx];
+    s32 count = vec->count;
+    if (count < vec->cap) {
+        vec->count = count + 1;
+    } else {
+        fn_800282F4(vec, count + 1, 4);
+    }
+    vec->items[count] = g;
+    fn_800F7BCC(holder, vec, idx);
+    fn_801362B8(arg1, self);
+
+    s32 idx2 = lbl_1_bss_551A4->fA + holder->array44[lbl_1_bss_551A4->f8];
+    Vec* vec2 = (Vec*)holder->table10->items[idx2];
+    if (vec2->cb1C != 0)
+        vec2->cb1C(vec2->items[vec2->count - 1], holder->field30);
+    vec2->count = vec2->count - 1;
+    fn_800F7BCC(holder, vec2, idx2);
 }
 
-// Returns the (hi, lo) pair cached at self+0x28; refills it from lbl_80233CF8 on first use.
-extern "C" s64 fn_1_1E081C(char* self) {
-    char* q = *(char**)(self + 0xF0);
-    s32 cnt = *(s32*)(q + 8);
-    if (cnt != 0) {
-        u32* ent = (u32*)(*(char**)(q + 0x10) + (cnt - 1) * 8);
-        return ((s64)ent[0] << 32) | ent[1];
-    }
-    if (self[0x30] == 0) {
-        if (self[0x18] != 0) {
-            *(u32*)(self + 0x28) = *(u32*)(self + 0x10);
-            *(u32*)(self + 0x2C) = *(u32*)(self + 0x14);
-        } else {
-            void** vt = *(void***)lbl_80233CF8;
-            s64 r = ((s64 (*)(void*))vt[0x5C / 4])(lbl_80233CF8);
-            *(u32*)(self + 0x28) = (u32)(r >> 32);
-            *(u32*)(self + 0x2C) = (u32)r;
+extern "C" u64 fn_1_1E081C(Self81C* self) {
+    List* list = self->listF0;
+    s32 count = list->count;
+    u64 result;
+    if (count == 0) {
+        if (self->byte30 == 0) {
+            if (self->byte18 != 0) {
+                self->field2C = self->field14;
+                self->field28 = self->field10;
+            } else {
+                u64 v = lbl_80233CF8->slot5C();
+                self->field28 = (u32)(v >> 32);
+                self->field2C = (u32)v;
+            }
+            self->byte30 = 1;
         }
-        self[0x30] = 1;
+        result = ((u64)self->field28 << 32) | self->field2C;
+        return result;
     }
-    return ((s64)*(u32*)(self + 0x28) << 32) | *(u32*)(self + 0x2C);
+    u8* entry = (u8*)list->items + (count - 1) * 8;
+    result = ((u64)*(u32*)entry << 32) | *(u32*)(entry + 4);
+    return result;
 }
+

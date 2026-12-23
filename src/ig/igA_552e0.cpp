@@ -117,7 +117,4 @@ extern "C" void* fn_80055610(void* self, char* p) {
     return ((igObjectVt*)self)->v0x0D4(p);
 }
 
-extern "C" void* fn_80055650(void* self, void* stream, char* p) {
-    p += ((Stream*)stream)->_08;
-    return ((igObjectVt2*)stream)->v0x0D8(self, p);
-}
+extern "C" void* fn_80055650(void* self, void* stream, char* p);

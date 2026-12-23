@@ -61,8 +61,4 @@ static void* makeBits(void* heap, u32 bits) {
     return n;
 }
 
-extern "C" void fn_1_176764(void* self, u32 sizeA, u32 sizeB) {
-    fn_1_17669C(self);
-    A<void*>(self, 0x14) = makeBits(A<void*>(self, 0), sizeA << 3);
-    A<void*>(self, 0x18) = makeBits(A<void*>(self, 0), sizeB << 3);
-}
+extern "C" void fn_1_176764(void* self, u32 sizeA, u32 sizeB);

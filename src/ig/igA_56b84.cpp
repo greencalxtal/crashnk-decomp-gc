@@ -54,7 +54,7 @@ extern "C" void fn_80056B84(MetaEx* self) {
 }
 
 extern "C" void fn_80056CA8(MetaEx* self, igMetaObject* meta) {
-    meta->_flags &= ~4u;
+    *(igU32*)((char*)self + 0x24) &= ~4u;   // the class, not the new field
     *(igU8*)((char*)meta + 0x25) = 1;
     *(void**)((char*)meta + 0x18) = self;
     fn_80054E54(meta);

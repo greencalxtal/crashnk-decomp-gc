@@ -1,184 +1,190 @@
-// REL unit .text 0x176C14..0x1770B4 (card 758, cold, VV core / ref list).
+// Only .text 0x176C14..0x176C7C; the neighbours live in other units.
+// REL unit .text 0x176C14..0x177674: node pool and ring-stream entry
+// management.
+//   fn_1_176C14 inserts a data pointer into the pool list (pop free
+//     node, link at head), fn_1_176C7C removes nodes matching a data
+//     pointer, fn_1_176D70 finds a node by (id, subid) key.
+//   fn_1_176E10 initializes an entry (vt chain 1E228 -> 1E288, key
+//     fields, pool insertion, ring buffer allocation 0x578 bytes).
+//   fn_1_176F78 destroys an entry (vt store, ring free, pool removal,
+//     pool teardown when empty, vt restore, fn_80006E00 on flag > 0).
+//   fn_1_1770B4 reads (4 + 2 + count) bytes from the ring into out
+//     buffers; fn_1_177380 writes through fn_1_1773F0 when the key
+//     is found; fn_1_1773F0 writes the header/count/data into the ring.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): the pool node moves between
-// the free and in-use rings of the object at mgr+4 (fn_1_176C14 pops a free
-// node and pushes it on the in-use ring; fn_1_176C7C / fn_1_176AC8 move
-// matches back), fn_1_176D70 searches by a {u32, u16} key, fn_1_176E10 and
-// fn_1_176F78 create and tear down the payload's 0x10 / 0x578-byte blocks.
-// Ring walks use the twin iterators fn_1_176C08 / fn_1_176BFC. Retail frees
-// without a null test; this unit skips frees of null pointers (retail faults).
+// EQUIVALENT: same list stores and ring copies; GC/2.7 scheduling
+// differs in the walks and memcpy splits.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef short s16;
-typedef unsigned long u32;
+typedef unsigned int u32;
+typedef signed long s32;
 
-#define B(p, off) ((u8*)(p) + (off))
-template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, off); }
+extern "C" void* memset(void* dst, int val, u32 n);
+extern "C" void* memcpy(void* dst, const void* src, u32 n);
+extern "C" void fn_80006E00(void* obj);
 
-extern char lbl_1_data_1E228;
-extern char lbl_1_data_1E288;
-extern void* lbl_1_bss_49068;
+struct Owner {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void* slot1C(u32 size);         // +0x1C
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void slot2C(void* ptr);         // +0x2C
+};
 
-extern "C" {
-void fn_1_176C08(void* out, void* list);
-void fn_1_176BFC(void* out, void* list);
-void* fn_1_176AC8(void* mgr, s16 flag);
-void fn_80006E00(void* p);
-void* memset(void*, int, unsigned long);
-void* fn_1_17698C(void* self, void* heap);
+struct Node {
+    Node* next;       // +0x00
+    Node* prev;       // +0x04
+    void* data;       // +0x08
+};
+
+struct Pool {
+    Owner* owner;     // +0x00
+    Node* buf;        // +0x04
+    Node* head;       // +0x08
+    Node* freeHead;   // +0x0C
+    Node* tail;       // +0x10
+    s32 count;        // +0x14
+    s32 capacity;     // +0x18
+};
+
+struct Wrapper {
+    Owner* owner;     // +0x00
+    Pool* pool;       // +0x04
+};
+
+extern "C" void fn_1_176BFC(Node** out, Pool* pool);
+extern "C" void fn_1_176C08(Node** out, Pool* pool);
+extern "C" Wrapper* fn_1_17698C(Wrapper* self, Owner* owner);
+extern "C" void fn_1_176AC8(Wrapper* wrapper, short flag);
+
+extern "C" void fn_1_176C14(Wrapper* wrapper, void* data) {
+    Pool* pool = wrapper->pool;
+    Node* node = pool->freeHead;
+    pool->freeHead = node->next;
+    pool->freeHead->prev = node->prev;
+    pool->freeHead->prev->next = pool->freeHead;
+    node->data = data;
+    node->next = pool->head;
+    node->prev = pool->head->prev;
+    pool->head->prev->next = node;
+    pool->head->prev = node;
+    pool->head = node;
+    pool->count++;
 }
 
-// vtable slots: 0x1C = alloc(this, size), 0x2C = free(this, ptr)
-static inline void* heapAlloc(void* h, u32 n) {
-    return ((void* (*)(void*, u32))A<void*>(*(void**)h, 0x1C))(h, n);
-}
-static inline void heapFree(void* h, void* p) {
-    ((void (*)(void*, void*))A<void*>(*(void**)h, 0x2C))(h, p);
-}
-
-static void* iterBegin(void* list) {
-    void* it = 0;
-    fn_1_176C08(&it, list);
-    return it;
-}
-
-static void* iterEnd(void* list) {
-    void* it = 0;
-    fn_1_176BFC(&it, list);
-    return it;
-}
-
-// Moves node from the in-use ring (list+8 is its head) to the free ring
-// (list+0xC) and returns its successor.
-static void* moveToFree(void* list, void* node) {
-    void* next = A<void*>(node, 0);
-    if (node == A<void*>(list, 8)) {
-        A<void*>(list, 8) = next;
+static inline void unlinkNode(Pool* pool, Node* node) {
+    Node* next = node->next;
+    if (node == pool->head) {
+        pool->head = next;
     }
-    A<void*>(A<void*>(node, 0), 4) = A<void*>(node, 4);
-    A<void*>(A<void*>(node, 4), 0) = A<void*>(node, 0);
-    void* c = A<void*>(list, 0xC);
-    A<void*>(node, 0) = c;
-    A<void*>(node, 4) = A<void*>(c, 4);
-    A<void*>(A<void*>(c, 4), 0) = node;
-    A<void*>(c, 4) = node;
-    A<void*>(list, 0xC) = node;
-    A<u32>(list, 0x14) -= 1;
-    return next;
+    next->prev = node->prev;
+    node->prev->next = next;
+    node->next = pool->freeHead;
+    node->prev = pool->freeHead->prev;
+    pool->freeHead->prev->next = node;
+    pool->freeHead->prev = node;
+    pool->freeHead = node;
+    pool->count--;
 }
 
-// Pops a free node from mgr+4 and pushes it on the in-use ring with data node.
-extern "C" void fn_1_176C14(void* mgr, void* node) {
-    void* T = A<void*>(mgr, 4);
-    void* n = A<void*>(T, 0xC);
-    A<void*>(T, 0xC) = A<void*>(n, 0);
-    A<void*>(A<void*>(T, 0xC), 4) = A<void*>(n, 4);
-    void* f = A<void*>(T, 0xC);
-    A<void*>(A<void*>(f, 4), 0) = f;
-    A<void*>(n, 8) = node;
-    void* b = A<void*>(T, 8);
-    A<void*>(n, 0) = b;
-    A<void*>(n, 4) = A<void*>(b, 4);
-    A<void*>(A<void*>(b, 4), 0) = n;
-    A<void*>(b, 4) = n;
-    A<void*>(T, 8) = n;
-    A<u32>(T, 0x14) += 1;
+extern "C" void fn_1_176C7C(Wrapper* wrapper, void* data);
+
+struct Key {
+    u32 id;           // +0x00
+    u16 sub;          // +0x04
+};
+
+struct EntryData {
+    u8 pad00[0x8C];
+    u32 id;           // +0x8C
+    u16 sub;          // +0x90
+};
+
+extern "C" void* fn_1_176D70(Wrapper* wrapper, Key* key);
+
+struct RingBuf {
+    Owner* owner;     // +0x00
+    u8* data;         // +0x04
+    s32 size;         // +0x08
+};
+
+struct Stream {
+    Owner* owner;     // +0x00
+    RingBuf* buf;     // +0x04
+    u32 readPos;      // +0x08
+    u32 writePos;     // +0x0C
+};
+
+struct Entry {
+    Owner* owner;     // +0x00
+    void** vt;        // +0x04
+    u8 pad08[0x88 - 0x08];
+    u8 f88;           // +0x88
+    u32 id;           // +0x8C
+    u16 sub;          // +0x90
+    u8 pad92[0x94 - 0x92];
+    Stream* stream;   // +0x94
+};
+
+extern void* lbl_1_data_1E228[];
+extern void* lbl_1_data_1E288[];
+extern Wrapper* lbl_1_bss_49068;
+
+extern "C" Entry* fn_1_176E10(Entry* entry, Owner* owner, Key* key);
+
+extern "C" Entry* fn_1_176F78(Entry* entry, short flag);
+
+static inline void ringReadAdvance(Stream* stream, u8* dst, u32 n) {
+    RingBuf* buf = stream->buf;
+    u32 pos = stream->readPos;
+    u32 first = buf->size - pos;
+    if (first > n) {
+        first = n;
+    }
+    memcpy(dst, buf->data + pos, first);
+    u32 pos2 = pos + first;
+    if (pos2 >= (u32)buf->size) {
+        pos2 = 0;
+    }
+    u32 rest = n - first;
+    if (rest != 0) {
+        memcpy(dst + first, buf->data + pos2, rest);
+    }
+    stream->readPos = (pos + n) % buf->size;
 }
 
-// Releases every in-use node whose data is key.
-extern "C" void fn_1_176C7C(void* mgr, void* key) {
-    void* T = A<void*>(mgr, 4);
-    void* cur = iterBegin(T);
-    while (cur != iterEnd(T)) {
-        if (A<void*>(cur, 8) == key) {
-            cur = moveToFree(T, cur);
-        } else {
-            cur = A<void*>(cur, 0);
-        }
+extern "C" u32 fn_1_1770B4(Entry* entry, u32* arg1, u32* arg3);
+
+static inline void ringWriteAdvance(Stream* stream, const u8* src, u32 n) {
+    RingBuf* buf = stream->buf;
+    u32 pos = stream->writePos;
+    u32 first = buf->size - pos;
+    if (first > n) {
+        first = n;
+    }
+    memcpy(buf->data + pos, src, first);
+    stream->writePos = pos + first;
+    if (stream->writePos >= (u32)buf->size) {
+        stream->writePos = 0;
+    }
+    u32 rest = n - first;
+    if (rest != 0) {
+        memcpy(buf->data + stream->writePos, src + first, rest);
+        stream->writePos += rest;
     }
 }
 
-// Finds the in-use node whose data has the {u32, u16} key at key.
-extern "C" void* fn_1_176D70(void* mgr, const void* key) {
-    void* T = A<void*>(mgr, 4);
-    u32 k0 = *(const u32*)key;
-    u16 k4 = *(const u16*)((const u8*)key + 4);
-    for (void* cur = iterBegin(T); cur != iterEnd(T); cur = A<void*>(cur, 0)) {
-        void* node = A<void*>(cur, 8);
-        if (A<u32>(node, 0x8C) == k0 && A<u16>(node, 0x90) == k4) {
-            return node;
-        }
-    }
-    return 0;
-}
+extern "C" void fn_1_1773F0(Entry* entry, u32* arg1, u32 arg2, u8* arg3);
 
-// Creates the payload's pool link: mgr (shared, created on first use), the
-// 0x10 object and the 0x578-byte block it points at.
-extern "C" void* fn_1_176E10(void* self, void* heap, const void* addr) {
-    A<void*>(self, 0) = heap;
-    A<void*>(self, 4) = &lbl_1_data_1E228;  // overwritten below, as retail
-    A<void*>(self, 4) = &lbl_1_data_1E288;
-    A<u8>(self, 0x88) = 0;
-    A<u32>(self, 0x8C) = *(const u32*)addr;
-    A<u16>(self, 0x90) = *(const u16*)((const u8*)addr + 4);
-
-    if (lbl_1_bss_49068 == 0) {
-        void* m = heapAlloc(heap, 8);
-        if (m != 0) {
-            m = fn_1_17698C(m, heap);
-        }
-        lbl_1_bss_49068 = m;
-    }
-    fn_1_176C14(lbl_1_bss_49068, self);
-
-    void* o16 = heapAlloc(heap, 0x10);
-    if (o16 != 0) {
-        A<void*>(o16, 0) = heap;
-        A<u32>(o16, 0x8) = 0;
-        A<u32>(o16, 0xC) = 0;
-        void* o12 = heapAlloc(heap, 0xC);
-        if (o12 != 0) {
-            A<void*>(o12, 0) = heap;
-            A<u32>(o12, 0x8) = 0x578;
-            A<void*>(o12, 4) = heapAlloc(heap, 0x578);
-            memset(A<void*>(o12, 4), 0, 0x578);
-        }
-        A<void*>(o16, 4) = o12;
-    }
-    A<void*>(self, 0x94) = o16;
-    return self;
-}
-
-// Tears down the payload's pool link; drops the shared mgr when it is empty.
-extern "C" void* fn_1_176F78(void* self, s16 flag) {
-    if (self == 0) {
-        return 0;
-    }
-    A<void*>(self, 4) = &lbl_1_data_1E288;
-    void* o16 = A<void*>(self, 0x94);
-    if (o16 != 0) {
-        void* o12 = A<void*>(o16, 4);
-        if (o12 != 0) {
-            heapFree(A<void*>(o12, 0), A<void*>(o12, 4));
-            heapFree(A<void*>(o12, 0), o12);
-        }
-        heapFree(A<void*>(o16, 0), o16);
-    }
-    void* mgr = lbl_1_bss_49068;
-    fn_1_176C7C(mgr, self);
-    if (A<u32>(A<void*>(mgr, 4), 0x14) == 0) {
-        void* m = lbl_1_bss_49068;
-        if (m != 0) {
-            void* heap = A<void*>(m, 0);
-            fn_1_176AC8(m, -1);  // result unused, as retail
-            heapFree(heap, m);
-            lbl_1_bss_49068 = 0;
-        }
-    }
-    A<void*>(self, 4) = &lbl_1_data_1E228;
-    if (flag > 0) {
-        fn_80006E00(self);
-    }
-    return self;
-}
+extern "C" s32 fn_1_177380(u8* arg0, void* arg1, u32 arg2, Key* arg4);

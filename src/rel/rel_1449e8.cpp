@@ -5,9 +5,12 @@
 extern "C" {
 void* fn_1_144AA8(void* object, void* self, void* a, void* b);
 
+typedef void* (*AllocFn)(void* self, int size);
+
 void* fn_1_1449E8(void* self, void* a, void* b) {
     void* object;
-    object = (*(void* (*)(void*, int))(*(char**)self + 0x1C))(self, 0x13C);
+    AllocFn alloc = (AllocFn)((void**)*(void**)self)[0x1C / 4];
+    object = alloc(self, 0x13C);
     if (object != 0) {
         object = fn_1_144AA8(object, self, a, b);
     }

@@ -15,7 +15,9 @@ extern void* lbl_802392B8;
 extern igS16 lbl_80239288;
 }
 
-/* Meta field object: id at +8, flag byte at +0x1A. */
+/* Meta field object: id word at +8, flag byte at +0x1A.  The id reset
+ * (fn_80086EDC) stores only its low halfword; the assign
+ * (fn_80086F24) stores the whole sign-extended word. */
 struct Field {
     igU8 _00[8];
     igS32 id;       // 0x08
@@ -26,7 +28,7 @@ struct Field {
 extern "C" void fn_80086EDC(Field* self) {
     fn_80058A54();
     void* meta = ((void* (*)(void*))VT(self)[0x4C / 4])(self);
-    self->id = *(igS32*)((char*)meta + 8);
+    *(igS16*)((char*)self + 8) = (igS16)*(igS32*)((char*)meta + 8);
 }
 
 extern "C" void fn_80086F24(Field* self) {

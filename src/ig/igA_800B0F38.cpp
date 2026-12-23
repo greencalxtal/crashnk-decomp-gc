@@ -8,15 +8,16 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 extern "C" {
 void* fn_800B0AD4(void*, void*);
 void* fn_800B0B18(void*, void*);
-void* fn_800B0B5C(void*);
-void* fn_800B0B7C(void*);
-void* fn_800B0B9C(void*);
-void* fn_800B0BBC(void*);
-void* fn_800B0BDC(void*);
+void* fn_800B0B5C();
+void* fn_800B0B7C();
+void* fn_800B0B9C();
+void* fn_800B0BBC();
+void* fn_800B0BDC();
 }
 
 struct VObj {
@@ -24,12 +25,13 @@ struct VObj {
 };
 
 // Virtual slot 0x4C of the object, returning whatever it returns.
-static void* slot4C(VObj* o) {
-    return (*(void* (**)(VObj*))(*(char**)o + 0x4C))(o);
+static inline void* slot4C(VObj* o) {
+    return ((igObjectVt0*)o)->v0x04C();
 }
 
 extern "C" void fn_800B0F38(VObj* self, void* arg) {
-    ((void (*)(VObj*, void*))fn_800B0B7C(slot4C(self)))(self, arg);
+    slot4C(self);
+    ((void (*)(VObj*, void*))fn_800B0B7C())(self, arg);
 }
 
 extern "C" void fn_800B0F94(VObj* self, VObj* other) {
@@ -39,7 +41,8 @@ extern "C" void fn_800B0F94(VObj* self, VObj* other) {
 }
 
 extern "C" void fn_800B1010(VObj* self, void* arg) {
-    ((void (*)(VObj*, void*))fn_800B0B5C(slot4C(self)))(self, arg);
+    slot4C(self);
+    ((void (*)(VObj*, void*))fn_800B0B5C())(self, arg);
 }
 
 extern "C" void fn_800B106C(VObj* self, VObj* other) {
@@ -49,19 +52,23 @@ extern "C" void fn_800B106C(VObj* self, VObj* other) {
 }
 
 extern "C" void fn_800B10E8(VObj* self, void* arg) {
-    ((void (*)(VObj*, void*))fn_800B0B9C(slot4C(self)))(self, arg);
+    slot4C(self);
+    ((void (*)(VObj*, void*))fn_800B0B9C())(self, arg);
 }
 
 extern "C" void fn_800B1144(VObj* self, char* base, igS32 count) {
-    void (*f)(VObj*, char*) = (void (*)(VObj*, char*))fn_800B0B9C(slot4C(self));
+    slot4C(self);
+    void (*f)(VObj*, char*) = (void (*)(VObj*, char*))fn_800B0B9C();
     for (igS32 i = 0; i < count; i++)
         f(self, base + i * 12);
 }
 
 extern "C" void fn_800B11C4(VObj* self, void* arg) {
-    ((void (*)(VObj*, void*))fn_800B0BBC(slot4C(self)))(self, arg);
+    slot4C(self);
+    ((void (*)(VObj*, void*))fn_800B0BBC())(self, arg);
 }
 
 extern "C" void fn_800B1220(VObj* self, void* arg) {
-    ((void (*)(VObj*, void*))fn_800B0BDC(slot4C(self)))(self, arg);
+    slot4C(self);
+    ((void (*)(VObj*, void*))fn_800B0BDC())(self, arg);
 }

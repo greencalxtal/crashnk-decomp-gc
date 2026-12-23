@@ -3,7 +3,7 @@
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void fn_80046340(void*, void*);
+extern "C" void fn_80046340(void* owner, void* object);
 
 struct Holder {
     igU8 _00[0x2C];
@@ -14,9 +14,9 @@ struct Holder {
 extern "C" void fn_80058BDC(void* self, void* other) {
     if (other && *(void**)((char*)other + 0x3C))
         ((igObjectVt0*)self)->v0x048();
-    ((igObjectVt2*)self)->v0x008(self, (void*)0);
-    ((igObjectVt2*)self)->v0x030(self, (void*)0);
-    ((igObjectVt2*)self)->v0x020(self, (void*)1);
+    ((igObjectVt*)self)->v0x008((void*)0);
+    ((igObjectVt*)self)->v0x030((void*)0);
+    ((igObjectVt*)self)->v0x020((void*)1);
     Holder* holder = (Holder*)((igObjectVt*)self)->v0x04C(self);
     if (holder) {
         holder->count++;

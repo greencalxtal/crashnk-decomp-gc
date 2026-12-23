@@ -10,7 +10,7 @@
 
 extern "C" {
 extern void* lbl_802393F8;
-extern void* lbl_80200258;
+extern char lbl_80200258[];
 }
 
 struct Owner {

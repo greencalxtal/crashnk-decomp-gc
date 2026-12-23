@@ -22,7 +22,12 @@ struct PairList {
 struct VvEffect {
     u8 pad0[0x34];
     float f34;       // 0x34
-    u8 pad38[0x64 - 0x38];
+    u32 f38;         // 0x38
+    u32 f3C;         // 0x3C
+    float f40;       // 0x40
+    float f44;       // 0x44
+    float f48;       // 0x48
+    u8 pad4C[0x64 - 0x4C];
     PairList* src;   // 0x64
     VList* kids;     // 0x68
 };
@@ -32,11 +37,17 @@ struct VvKid {
     float f8;  // 0x08
 };
 
+// same layout as VvKeyInit in rel_21e5c0.cpp
 struct VvInit {
-    float pos[3];
-    float color[2];
-    float uv[2];
-    float scale;
+    float start[4];  // 0x00
+    float end[4];    // 0x10
+    s32 count;       // 0x20
+    void* owner;     // 0x24
+    float f28;       // 0x28
+    float f2C;       // 0x2C
+    float f30;       // 0x30
+    u32 f34;         // 0x34
+    u32 f38;         // 0x38
 };
 
 extern "C" {
@@ -68,10 +79,24 @@ extern "C" void fn_1_21F6EC(VvEffect* self, u8 flag) {
         }
     }
     if (!flag) {
-        // retail also fills a local block from self+0x38..0x4B that nothing reads
+        VvInit init;
+        init.count = 1;
+        init.owner = self;
+        init.f34 = self->f38;
+        init.f38 = self->f3C;
+        init.f28 = self->f40;
+        init.f2C = self->f44;
+        init.f30 = self->f48;
         self->kids->clear();
         for (s32 i = 0; i < self->src->count; i++) {
-            VvInit init = {{0.0f, 0.0f, 0.0f}, {1.0f, 1.0f}, {0.0f, 0.0f}, 1.0f};
+            init.start[0] = 0.0f;
+            init.start[1] = 0.0f;
+            init.start[2] = 0.0f;
+            init.start[3] = 1.0f;
+            init.end[0] = 1.0f;
+            init.end[1] = 0.0f;
+            init.end[2] = 0.0f;
+            init.end[3] = 1.0f;
             VRef kid(fn_1_21C1FC(fn_8005A8B4(self)));
             fn_1_21E5C0(kid.p, &init);
             ((VvKid*)kid.p)->f8 = self->f34;

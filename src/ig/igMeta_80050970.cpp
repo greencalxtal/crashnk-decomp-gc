@@ -11,14 +11,14 @@ extern "C" void fn_80050970(void* self) {
     void* current = lbl_802329D0->_34;
     ((igObjectVt*)self)->v0x040(lbl_802329D0);
     if (lbl_802329D0->_73)
-        ((igObjectVt2*)self)->v0x068(self, (void*)0);
+        ((igObjectVt*)self)->v0x068((void*)0);
     fn_8004E158(0);
     for (igS32 i = 0x26; i >= 0; i--) {
-        void* p = ((igObjectVt2*)self)->v0x008(self, (void*)i);
+        void* p = ((igObjectVt*)self)->v0x008((void*)i);
         if (p) {
             if (p != head && p != current)
                 ((igObjectVt0*)p)->v0x074();
-            ((igObjectVt3*)self)->v0x010(self, (void*)i, (void*)0);
+            ((igObjectVt2*)self)->v0x010((void*)i, (void*)0);
         }
     }
 }

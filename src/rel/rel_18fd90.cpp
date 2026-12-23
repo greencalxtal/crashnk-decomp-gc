@@ -1,66 +1,81 @@
-// REL unit .text 0x18FD90..0x18FEDC: getMetaObject of a data-list class (parent
-// igDataList_getMetaObject, create fn_1_18FCE8, init fn_1_18FF30, no field table).
-// Slot and once-flags in lbl_1_bss_49DC8. Same shape as fn_1_18F674 (rel_18f674.cpp).
-#include "rel/twins.h"
+// REL unit .text 0x18FD90..0x18FEDC (fn_1_18FD90): builds the class meta
+// object through fn_80057240 into a refcounted handle. Same shape as
+// rel_18a390.cpp / rel_17a654.cpp; arguments (slot at pool+0x3C4,
+// parent igDataList_getMetaObject, parent slot fn_1_1887C8, accessor fn_1_18FEDC, name lbl_1_data_20B44,
+// size 0x14; stack: instantiate fn_1_18FCE8, unused, fields fn_1_18FF30,
+// unused 0, extra 0) read from the retail registers.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-struct RefHdr {
-    u32 f0;
-    u32 refs;  // 0x04
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
+
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
+    }
 };
 
 extern "C" {
-extern u8 lbl_1_bss_49DC8[];
-extern char lbl_1_data_20B44[];
-void fn_80057240(void** result, u32 abstract, void* slot, void* parent, void* hook,
-                 void* getMeta, char* name, u32 size, void* create, void* unused1,
-                 void* init, void* unused2, void* fields);
-void igDataList_getMetaObject(void** out);
+void igDataList_getMetaObject();
 void fn_1_1887C8();
 void fn_1_18FEDC();
 void fn_1_18FCE8();
 void fn_1_18FF30();
-void fn_800590E4(void* p);
 }
 
-static void initOnce(u8* b) {
-    if (b[0x1EA] == 0) {
-        b[0x1E9] = 0;
-        b[0x1EA] = 1;
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
+};
+
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
+
+struct Pool {
+    u8 pad0[0x1E9];
+    u8 flag;
+    s8 guard;
+    u8 pad1[0x1D9];
+    Rt* slot;
+};
+extern u8 lbl_1_bss_49DC8[];
+extern char lbl_1_data_20B44[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
     }
-    if (b[0x1E9] == 0)
-        b[0x1E9] = 1;
+    if (b->flag == 0) b->flag = 1;
 }
 
-static void refAdd(void* p) {
-    if (p)
-        ((RefHdr*)p)->refs += 1;
-}
-
-static void refRelease(void* p) {
-    if (p) {
-        RefHdr* h = (RefHdr*)p;
-        h->refs = h->refs - 1;
-        if ((h->refs & 0x7FFFFF) == 0)
-            fn_800590E4(p);
-    }
-}
-
-// IG_META_RETURN: v[1] = v[0], addRef, release v[0], *out = v[1], addRef, release v[1].
-static void metaReturn(void** v, void** out) {
+extern "C" void fn_1_18FD90(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_49DC8;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)igDataList_getMetaObject,
+                        (void*)fn_1_1887C8, (void*)fn_1_18FEDC, (void*)lbl_1_data_20B44, 20,
+                        (void*)fn_1_18FCE8, 0, (void*)fn_1_18FF30, (void*)0, (void*)0);
     v[1] = v[0];
-    refAdd(v[1]);
-    refRelease(v[0]);
-    *out = v[1];
-    refAdd(*out);
-    refRelease(v[1]);
-}
-
-extern "C" void fn_1_18FD90(void** out) {
-    u8* bss = lbl_1_bss_49DC8;
-    void* v[2];
-    initOnce(bss);
-    fn_80057240(&v[0], 0, bss + 0x3C4, (void*)igDataList_getMetaObject, (void*)fn_1_1887C8,
-                (void*)fn_1_18FEDC, lbl_1_data_20B44, 0x14, (void*)fn_1_18FCE8, 0,
-                (void*)fn_1_18FF30, 0, 0);
-    metaReturn(v, out);
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
+    }
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

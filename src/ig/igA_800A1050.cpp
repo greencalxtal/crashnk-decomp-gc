@@ -72,7 +72,6 @@ extern "C" void* fn_800A1134() {
 }
 
 #ifndef PORT
-// 0x800A11D0: registers the class of lbl_80239920.
 extern "C" {
 extern void* lbl_80239920;
 extern void fn_800561D8(void* meta, void* pool);
@@ -80,13 +79,16 @@ extern void fn_80057158(void (*getMetaObject)(igMetaObject**));
 extern void igWindow_getMetaObject(igMetaObject** out);
 }
 
-extern "C" void fn_800A11D0() {
-    fn_80057158(igWindow_getMetaObject);
-}
+extern "C" void fn_800A11D0();
 
 // 0x800A1190: registers the class and publishes the object.
 extern "C" void fn_800A1190(void* self) {
     fn_800A11D0();
     fn_800561D8(lbl_80239920, self);
+}
+
+// 0x800A11D0: registers the class of lbl_80239920.
+extern "C" void fn_800A11D0() {
+    fn_80057158(igWindow_getMetaObject);
 }
 #endif

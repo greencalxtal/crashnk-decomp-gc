@@ -333,6 +333,9 @@ ig/igMeta_8001F358.cpp:
 ig/igMeta_8001F3A8.cpp:
 	.text       start:0x8001F3A8 end:0x8001F3E4
 
+ig/igA_1f3e4.cpp:
+	.text       start:0x8001F3E4 end:0x8001F49C
+
 ig/igMeta_8001F558.cpp:
 	.text       start:0x8001F558 end:0x8001F580
 
@@ -1488,6 +1491,9 @@ main/twins/t_80045e28.cpp:
 main/twins/t_80045e38.cpp:
 	.text       start:0x80045E38 end:0x80045EC8
 
+ig/igA_45ec8.cpp:
+	.text       start:0x80045EC8 end:0x80045F2C
+
 ig/igA_45f98.cpp:
 	.text       start:0x80045F98 end:0x8004606C
 
@@ -1505,6 +1511,9 @@ main/twins/t_800463c4.cpp:
 
 main/twins/t_800463d4.cpp:
 	.text       start:0x800463D4 end:0x80046460
+
+ig/igA_46460.cpp:
+	.text       start:0x80046460 end:0x80046518
 
 main/twins/t_80046578.cpp:
 	.text       start:0x80046578 end:0x800465A0
@@ -2125,7 +2134,10 @@ ig/igMeta_800552B0.cpp:
 	.text       start:0x800552B0 end:0x800552E0
 
 ig/igA_552e0.cpp:
-	.text       start:0x800552E0 end:0x80055690
+	.text       start:0x800552E0 end:0x80055650
+
+ig/igA_80055650.cpp:
+	.text       start:0x80055650 end:0x80055690
 
 ig/igMeta_80055690.cpp:
 	.text       start:0x80055690 end:0x800556B4
@@ -3090,7 +3102,13 @@ main/twins/t_800649a4.cpp:
 	.text       start:0x800649A4 end:0x800649C8
 
 ig/igA_800649C8.cpp:
-	.text       start:0x800649C8 end:0x80065510
+	.text       start:0x800649C8 end:0x80064DD4
+
+ig/igA_80064DD4.cpp:
+	.text       start:0x80064DD4 end:0x80064E74
+
+ig/igA_80064E74.cpp:
+	.text       start:0x80064E74 end:0x80065510
 
 ig/igMeta_80065510.cpp:
 	.text       start:0x80065510 end:0x80065520
@@ -12598,7 +12616,7 @@ sdk/sdk_8018b3d8.cpp:
 
 sdk/gx/GXInit.c:
 	.text       start:0x8018C8D0 end:0x8018D194
-	.sdata2     start:0x802981DC end:0x80298200
+	.sdata2     start:0x802981D8 end:0x80298200
 
 sdk/gx/GXFifo.c:
 	.text       start:0x8018D194 end:0x8018D988

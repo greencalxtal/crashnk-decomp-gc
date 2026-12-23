@@ -1,70 +1,107 @@
-// REL unit .text 0x1C93F0..0x1C9600: swaps the current selection held in
-// lbl_1_bss_4F7C8 (fn_1_1C93F0, 528 B). Carved from auto/tu_1c93f0.cpp.
+// REL unit .text 0x1C93F0..0x1C9600 (from tu_1c93f0).
 //
-// The reader comes from fn_1_6EE4(lbl_1_bss_E78, "..."). Its entry is looked
-// up by name and checked with fn_8005A5AC, then its +0x14 sub-entry is
-// looked up the same way. Both get a reference (+4 count, low 23 bits decide
-// the release). The previous selection is dropped and replaced. Returns 1 when
-// a new selection was made, 0 otherwise.
+// fn_1_1C93F0(void): tmp = fn_1_6EE4(*lbl_1_bss_E78,
+//   &lbl_1_data_26498 ("gfx/ui/butanim.igb"), &lbl_1_bss_E78) (three
+//   arguments, as in rel_24224); if !tmp return 0. var =
+//   fn_8005BF04(tmp, *lbl_802336C4, &lbl_1_data_264AC
+//   ("Scene Graph")) -- r3 is tmp pass-through from the 6EE4 return,
+//   NOT the global (draft bug); exactly three arguments. If !var or
+//   fn_8005A5AC(var, *lbl_802413B0)==0: var=0. sp8=var; addref var.
+//   If sp8==0: return 0 (retail's release block there is dead).
+//   var2 = *(sp8+0x14); if !var2 or fn_8005A5AC(var2,
+//   *lbl_802422C8)==0: var2=0; addref var2; release
+//   *lbl_1_bss_4F7C8 if set; *lbl_1_bss_4F7C8 = var2; if !var2:
+//   release sp8; return 0. Release sp8; sp8=0; release tmp
+//   (unconditional); release sp8 (now null); return 1.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-typedef unsigned long u32;
-typedef signed long s32;
 typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
+
+struct RefObj {
+    u32 pad0;
+    u32 refs;  // 0x04
+};
+
+struct Var {
+    u32 pad0;
+    u32 refs;     // 0x04
+    char pad8[0xC];
+    void* f14;    // 0x14
+};
 
 extern "C" {
-extern void* lbl_1_bss_E78;      // reader owner (pointer variable)
-extern void* lbl_1_bss_4F7C8;    // current selection (pointer variable)
-extern char lbl_1_data_26498[];  // reader name
-extern char lbl_1_data_264AC[];  // entry name
-extern void* lbl_802336C4;       // meta field slot (pointer variable)
-extern void* lbl_802413B0;       // meta for the entry (pointer variable)
-extern void* lbl_802422C8;       // meta for the sub-entry (pointer variable)
-
-void* fn_1_6EE4(void* g, char* name);
-void* fn_8005BF04(void* table, void* key, char* name);
-u8 fn_8005A5AC(void* obj, void* meta);
+extern void* lbl_1_bss_E78;
+extern void* lbl_802336C4;
+extern void* lbl_802413B0;
+extern void* lbl_802422C8;
+extern void* lbl_1_bss_4F7C8;
+extern char lbl_1_data_26498[];
+extern char lbl_1_data_264AC[];
+void* fn_1_6EE4(void* a, void* b, void* c);
+void* fn_8005BF04(void* self, void* field, const char* name);
+u8 fn_8005A5AC(void* a, void* b);
 void fn_800590E4(void* p);
 }
 
-#define RC(o) (*(s32*)((char*)(o) + 4))
-
-// Drops one reference; the object is freed when the low 23 bits reach zero.
-static void release(void* o) {
-    if (o != 0) {
-        RC(o) -= 1;
-        if ((RC(o) & 0x7FFFFF) == 0)
-            fn_800590E4(o);
+static inline void refAdd(void* p) {
+    if (p != 0) {
+        ((RefObj*)p)->refs = ((RefObj*)p)->refs + 1;
     }
 }
 
-extern "C" u32 fn_1_1C93F0() {
-    void* reader = fn_1_6EE4(lbl_1_bss_E78, lbl_1_data_26498);
-    if (reader == 0)
-        return 0;
-    void* first = fn_8005BF04(reader, lbl_802336C4, lbl_1_data_264AC);
-    if (first != 0 && !fn_8005A5AC(first, lbl_802413B0))
-        first = 0;
-    if (first != 0)
-        RC(first) += 1;
-    if (first == 0)
-        return 0;
+static inline void refRelease(void* p) {
+    if (p != 0) {
+        RefObj* r = (RefObj*)p;
+        r->refs = r->refs - 1;
+        if ((r->refs & 0x7FFFFF) == 0) {
+            fn_800590E4(p);
+        }
+    }
+}
 
-    void* second = *(void**)((char*)first + 0x14);
-    if (second != 0 && !fn_8005A5AC(second, lbl_802422C8))
-        second = 0;
-    if (second != 0)
-        RC(second) += 1;
+extern "C" s32 fn_1_1C93F0(void) {
+    RefObj* tmp = (RefObj*)fn_1_6EE4(lbl_1_bss_E78, lbl_1_data_26498,
+                                     &lbl_1_bss_E78);
+    Var* var;
+    Var* var2;
+    Var* sp8;
 
-    release(lbl_1_bss_4F7C8);
-    lbl_1_bss_4F7C8 = second;
-    release(first);
-    if (second == 0)
+    if (tmp == 0) {
         return 0;
-    release(reader);
+    }
+    var = (Var*)fn_8005BF04(tmp, lbl_802336C4, lbl_1_data_264AC);
+    if (var == 0 || fn_8005A5AC(var, lbl_802413B0) == 0) {
+        var = 0;
+    }
+    sp8 = var;
+    refAdd(var);
+    if (sp8 == 0) {
+        refRelease(sp8);
+        return 0;
+    }
+    var2 = (Var*)sp8->f14;
+    if (var2 == 0 || fn_8005A5AC(var2, lbl_802422C8) == 0) {
+        var2 = 0;
+    }
+    refAdd(var2);
+    refRelease((RefObj*)lbl_1_bss_4F7C8);
+    lbl_1_bss_4F7C8 = var2;
+    if (var2 == 0) {
+        refRelease(sp8);
+        return 0;
+    }
+    refRelease(sp8);
+    sp8 = 0;
+    tmp->refs = tmp->refs - 1;
+    if ((tmp->refs & 0x7FFFFF) == 0) {
+        fn_800590E4(tmp);
+    }
+    refRelease(sp8);
     return 1;
 }

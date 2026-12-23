@@ -380,117 +380,12 @@ void fn_1_2532EC(Subspace* self, Stream* in) {
     fn_1_2AA8A4(self->world, 1);
 }
 
-void fn_1_253A20(void) {
-    if (lbl_1_bss_66898.collectionFactory != 0) {
-        delete lbl_1_bss_66898.collectionFactory;
-        lbl_1_bss_66898.collectionFactory = 0;
-    }
-    if (lbl_1_bss_66898.actionFactory != 0) {
-        delete lbl_1_bss_66898.actionFactory;
-        lbl_1_bss_66898.actionFactory = 0;
-    }
-    if (lbl_1_bss_66898.resolverFactory != 0) {
-        delete lbl_1_bss_66898.resolverFactory;
-        lbl_1_bss_66898.resolverFactory = 0;
-    }
-}
+void fn_1_253A20(void);
 
-Subspace* fn_1_253AD0(Subspace* self, s16 flags) {
-    if (self != 0) {
-        self->vt = lbl_1_data_35414;
-        if (self->resolver != 0) {
-            delete (Deletable*)self->resolver;
-        }
-        for (Deletable** p = self->collections.data; p < self->collections.data + self->collections.size; p++) {
-            delete *p;
-        }
-        for (Deletable** q = self->actions.data; q < self->actions.data + self->actions.size; q++) {
-            delete *q;
-        }
-        delete self->disabled;
-        delete self->enabled;
-        fn_1_253FE0(&self->other, 0);
-        if (self->actions.data != 0) {
-            fn_1_236D24(self->actions.data);
-        }
-        if (self->collections.data != 0) {
-            fn_1_236D24(self->collections.data);
-        }
-        fn_1_241A70(self, 0);
-        if (flags > 0) {
-            fn_1_236F64(self, self->memSize, 0x1A);
-        }
-    }
-    return self;
-}
+Subspace* fn_1_253AD0(Subspace* self, s16 flags);
 
-Subspace* fn_1_253CB4(Subspace* self, Params* params) {
-    fn_1_241B54(self);
-    self->vt = lbl_1_data_35414;
-    self->collections.cap = 0;
-    self->collections.size = 0;
-    self->collections.data = 0;
-    self->actions.cap = 0;
-    self->actions.size = 0;
-    self->actions.data = 0;
-    self->other.cap = 0;
-    self->other.size = 0;
-    self->other.data = 0;
-    fn_1_2419F0(self);
-    self->params = params;
-    self->world = 0;
-    self->disabled = 0;
-    self->enabled = 0;
-    lbl_1_data_35410++;
-    return self;
-}
+Subspace* fn_1_253CB4(Subspace* self, Params* params);
 
-void fn_1_253D54(PairVec* v, Pair8* first, Pair8* last) {
-    u32 n = last - first;
-    if (n <= v->cap) {
-        const u32& m = v->size < n ? v->size : n;
-        Pair8* out = v->data;
-        Pair8* end = out + m;
-        for (; out < end; ++out, ++first) {
-            *out = *first;
-        }
-        if (n < v->size) {
-            for (Pair8* p = out; p < v->data + v->size; ++p) {
-            }
-            v->size = n;
-        } else if (v->size < n) {
-            while (first != last) {
-                if (out != 0) {
-                    *out = *first;
-                }
-                first++;
-                out++;
-                v->size++;
-            }
-        }
-    } else {
-        if (n > 0x1FFFFFFF) {
-            fprintf(&__files[0xA0], lbl_1_rodata_199AC);
-            abort();
-        }
-        fn_1_383CC(v);
-        if (v->data != 0) {
-            fn_1_236D24(v->data);
-            v->data = 0;
-            v->cap = 0;
-        }
-        v->data = (Pair8*)fn_1_236CD0(n * 8, 0xE);
-        v->cap = n;
-        Pair8* out = v->data;
-        while (first != last) {
-            if (out != 0) {
-                *out = *first;
-            }
-            first++;
-            out++;
-            v->size++;
-        }
-    }
-}
+void fn_1_253D54(PairVec* v, Pair8* first, Pair8* last);
 
 }

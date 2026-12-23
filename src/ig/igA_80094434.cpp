@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 extern "C" {
 extern void* lbl_801FEB08[];
@@ -35,7 +36,7 @@ typedef void (*Fn8C)(Sub*);
 extern "C" void fn_80094434(Holder* self) {
     Sub* sub = self->p10;
     if (sub != 0)
-        ((Fn8C)sub->vtable[0x8C / 4])(sub);
+        ((igObjectVt0*)sub)->v0x08C();
 }
 
 extern "C" igS32 fn_8009446C() {

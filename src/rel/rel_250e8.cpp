@@ -2,8 +2,9 @@
 //
 // fn_1_250E8 is a constructor taking self and returning it: it clears the
 // byte at +0 and constructs the four 0xA0-byte array elements at +4 with
-// fn_1_2464C as constructor and fn_1_245F8 as destructor (fn_80007024, the
-// MSL array constructor).
+// fn_1_245F8 as constructor and fn_1_2464C as destructor (fn_80007024, the
+// MSL array constructor).  Retail puts the constructor in r4 and the
+// destructor in r5.
 //
 // Reconstructed from the retail disassembly
 // (build/GCNE7D/main_rel/asm/auto/tu_024688.s); every call's arguments were
@@ -29,7 +30,7 @@ void fn_80007024(void* ptr, void (*ctor)(void*), void (*dtor)(void*),
 
 Obj* fn_1_250E8(Obj* self) {
     self->field00 = 0;
-    fn_80007024(self->array04, fn_1_2464C, fn_1_245F8, 0xA0, 4);
+    fn_80007024(self->array04, fn_1_245F8, fn_1_2464C, 0xA0, 4);
     return self;
 }
 } // extern "C"

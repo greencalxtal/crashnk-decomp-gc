@@ -7,7 +7,5 @@
 typedef void* (*VFn1)(void*);
 
 extern "C" void fn_8009CC28(void* self, void* object) {
-    VFn1* vtable = *(VFn1**)object;
-    void* value = vtable[0x340 / 4](object);
-    ((igObjectVt*)self)->v0x074(value);
+    ((igObjectVtBig*)self)->v0x074(((igObjectVtBig*)object)->v0x340(object));
 }

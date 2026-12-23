@@ -274,25 +274,5 @@ u32 fn_1_170480(Channel* self, Stream* in) {
 
 // Fills the header of a queued packet and sends it, when it holds a payload,
 // the last send is older than 2000 ticks or `force` is set.
-void fn_1_170B24(Channel* self, Stream* out, u8 force, int arg) {
-    u32 now = lbl_1_bss_49064->time;
-    if (out->end - out->pos > 0x50 || now - self->sendTime > 2000 || force) {
-        if (now != self->sendTime)
-            self->seq = 0;
-        putValue(out, 0x20, now, 24);
-        putValue(out, 0x38, self->seq++, 7);
-        putValue(out, 0x3F, force ? -1 : 0, 1);
-        putValue(out, 0x40, self->x84, 16);
-        u32 length = out->end - out->pos;
-        u32 bytes = length >> 3;
-        if (length & 7)
-            bytes++;
-        fn_1_16E3E8(self->socket, out->data + (out->pos >> 3), bytes, out->size >> 3,
-                    &self->addr, arg);
-        fn_1_16A2A0(self->stats, (out->end - out->pos) >> 3, now);
-        self->sendTime = now;
-    }
-    out->end = 0;
-    out->pos = 0;
-}
+void fn_1_170B24(Channel* self, Stream* out, u8 force, int arg);
 }

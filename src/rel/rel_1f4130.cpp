@@ -147,56 +147,6 @@ extern "C" void fn_1_1F444C(Pool* self, float* src) {
     self->nfree = self->nfree - 1;
 }
 
-extern "C" void fn_1_1F455C(Pool* self, Part* dst, float* s) {
-    float* d = (float*)dst;
-    float t = self->f6C + s[0];
-    float t2x = lbl_1_rodata_17490 * t;
-    float t2 = t * t;
-    d[6] = s[7]; d[7] = s[8]; d[8] = s[9];
-    d[3] = s[4] - s[7] * t2x; d[4] = s[5] - s[8] * t2x; d[5] = s[6] - s[9] * t2x;
-    float a0 = s[1] - s[4] * t, a1 = s[2] - s[5] * t, a2 = s[3] - s[6] * t;
-    d[0] = a0 + s[7] * t2; d[1] = a1 + s[8] * t2; d[2] = a2 + s[9] * t2;
-    d[17] = s[18]; d[18] = s[19]; d[19] = s[20]; d[20] = s[21];
-    d[13] = s[14] - s[18] * t2x; d[14] = s[15] - s[19] * t2x;
-    d[15] = s[16] - s[20] * t2x; d[16] = s[17] - s[21] * t2x;
-    float b0 = s[10] - s[14] * t, b1 = s[11] - s[15] * t;
-    float b2 = s[12] - s[16] * t, b3 = s[13] - s[17] * t;
-    d[9] = b0 + s[18] * t2; d[10] = b1 + s[19] * t2;
-    d[11] = b2 + s[20] * t2; d[12] = b3 + s[21] * t2;
-    d[25] = s[26]; d[26] = s[27];
-    d[21] = s[24] - s[26] * t2x; d[22] = s[25] - s[27] * t2x;
-    float c0 = s[22] - s[24] * t, c1 = s[23] - s[25] * t;
-    d[21] = c0 + s[26] * t2;
-    d[22] = c1 + s[27] * t2;
-    d[27] = s[28]; d[28] = s[29]; d[29] = s[30]; d[30] = s[31];
-}
+extern "C" void fn_1_1F455C(Pool* self, Part* dst, float* s);
 
-extern "C" int fn_1_1F4828(Pool* self, float dt) {
-    char out[8];
-    self->f60 = self->f60 + dt;
-    if (self->f60 > self->f64) {
-        unsigned int i = 0;
-        self->f60 = lbl_1_rodata_17488;
-        float* st = self->stamp;
-        for (; i < self->count; i++, st++) {
-            if (self->f6C - *st >= self->f5C) {
-                Part* p = self->vt->get(self, i);
-                p->f54 = lbl_1_rodata_17488;
-                p->f58 = lbl_1_rodata_17488;
-                p->f5C = lbl_1_rodata_17488;
-                p->f60 = lbl_1_rodata_17488;
-                p->f64 = lbl_1_rodata_17488;
-                p->f68 = lbl_1_rodata_17488;
-                self->vt->put(self, p);
-                self->stamp[i] = lbl_1_rodata_1748C;
-                self->freeList[self->nfree] = i;
-                self->nfree = self->nfree + 1;
-            }
-        }
-    }
-    if (self->f6C > self->f68) fn_1_1F49C4(self);
-    self->f6C = self->f6C + dt;
-    if (self->f6C >= lbl_1_rodata_1748C) self->f6C = lbl_1_rodata_17488;
-    if (self->nfree < self->count) fn_800CE580(self, self->count, 0, out, self->f6C);
-    return 1;
-}
+extern "C" int fn_1_1F4828(Pool* self, float dt);

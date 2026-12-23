@@ -1,131 +1,283 @@
-// REL unit .text 0x183CCC..0x184040 (inside auto/tu_18356c).
+// Only .text 0x183CCC..0x184040; the neighbours live in other units.
+// REL unit .text 0x18356C..0x184040: scene entry maintenance.
+//   fn_1_18356C stamps arg1's index (arg1+0x54) into the +0x50/+0x20/
+//     +0x28 nodes (slot 0x8C, bit clear in their +0x2C bitmasks),
+//     removes arg1 from the +0x2C container, and stamps +0x28.
+//   fn_1_1837BC/fn_1_183A48 store the time pair (arg4:arg5)*1000000
+//     and fn_1_18419C(arg2) into arg1, then (when the stack flag byte
+//     is set) resolve the arg0+0x50 entry's float fields through the
+//     +0x58 index table, through fn_800EF004/fn_800EF6B8 (or the
+//     fn_1_183CCC search), and store the summed pair at +0x168.
+//   fn_1_183CCC searches a node's +0x18 list for the entry matching
+//     arg0's +0x1C slot, applies fn_800EF004/fn_800EF6B8 or the
+//     fn_800EF5A4 registration, and stores the scaled pair.
+//   fn_1_183FE0 returns the +0xC field of a resolved entry or 0.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md).
+// EQUIVALENT: same calls and stores; GC/2.7 scheduling differs in the
+// float-pair conversions and list searches.
 //
-// fn_1_183CCC: looks up item [idx] of the list at +0x1C, finds the owner
-// object held by the holder [slot] of the context list at +0x18 -> +0x20, and
-// then either calls the DOL helpers fn_800EF004/fn_800EF6B8/fn_800EF5A4 on the
-// owner's child list, or (when the item has no matching child) writes a
-// scaled 64-bit value into the matching child at +0x40. Returns 1 on success,
-// 0 when the index, item or owner is missing.
-// fn_1_183FE0: nested table lookup, returns the +0xC word of element [idx] of
-// the list at +0x34 of the holder [arg2->0x54] of the context list at +0x18
-// -> +0x20 of the object at +0x50 of self.
-//
-// Names are local placeholders: only offsets, call targets and constants are
-// verified from retail.
-// shortcut: retail reads through a null owner (lowmem) when its type check
-// fails or the owner has no child; we return 0 / skip the write instead,
-// revisit if a caller ever hits that path.
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
+typedef signed char s8;
 typedef unsigned int u32;
-typedef signed int s32;
+typedef signed long s32;
+typedef long long s64;
 typedef unsigned long long u64;
-typedef signed long long s64;
-typedef float f32;
 
-extern "C" {
-u8 fn_8005A5AC(void* field, u32 value);
-void fn_800EF004(void* obj);
-void fn_800EF6B8(void* obj, void* elem, u32 a, u32 b, u32 c);
-void fn_800EF5A4(void* obj, void* elem, f32 f1, f32 f2, u32 a, u32 b, u32 c, u32* tmp, u32 d,
-                 s64 q, u32 z0, u32 z1);
-u64 __cvt_dbl_usll(f32 v);
-s64 __div2i(s64 a, s64 b);
-extern u32 lbl_8023E668;
-extern f32 lbl_1_rodata_16FF0;
-extern f32 lbl_1_rodata_17000;
-}
+extern "C" void fn_800590E4(void* p);
+extern "C" void fn_800288A4(void* cont, s32 index);
+extern "C" u8 fn_8005A5AC(void* obj, void* klass);
+extern "C" void fn_800EF004(void* obj);
+extern "C" void fn_800EF6B8(void* obj, void* a, s32 b, s32 c, s32 d);
+extern "C" void fn_800EF5A4(void* obj, void* a, s32 b, s32 c, s32 d, void* e, s32 f, void* g, float h, float i);
+extern "C" u64 __cvt_dbl_usll(double v);
+extern "C" s64 fn_1_18419C(void* obj, s32 arg);
+extern void* lbl_8023E668;
+extern float lbl_1_rodata_16FF0;
+extern float lbl_1_rodata_17000;
 
-// Find the first element of list (+0x8 count, +0x10 items) whose field at
-// off equals value; 0 when none matches.
-static char* list_find(char* list, u32 off, char* value) {
-    s32 n = *(s32*)(list + 0x8);
-    char** items = *(char***)(list + 0x10);
-    for (s32 i = 0; i < n; i++) {
-        if (*(char**)(items[i] + off) == value) {
-            return items[i];
+struct Sub {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    u8 pad0C[4];
+    void** items;     // +0x10
+};
+
+struct BitCont {
+    u8 pad00[8];
+    s32 wordCount;    // +0x08
+    u8 pad0C[4];
+    u32* words;       // +0x10
+    s32 bitCount;     // +0x14
+};
+
+struct Rt {
+    void** vt;
+    u32 rc;
+};
+
+static inline void rtRelease(Rt* p) {
+    if (p != 0) {
+        p->rc = p->rc - 1;
+        if ((p->rc & 0x7FFFFF) == 0) {
+            fn_800590E4(p);
         }
     }
-    return 0;
 }
 
-// Rotate left by 14 (rotlwi r, r, 14).
-static u32 rotl14(u32 v) { return (v << 14) | (v >> 18); }
+typedef void (*Slot8CFn)(void* self, void* arg);
 
-extern "C" s32 fn_1_183CCC(char* self, u32 slot, s32 idx, u32 unused_r6, u32 p25, u32 p24,
-                           u32 p26, u32 p27) {
-    (void)unused_r6;
+struct Node {
+    void** vt;        // +0x00
+    u8 pad04[0x20 - 0x04];
+    Sub* sub20;       // +0x20
+    s32 f28;          // +0x28
+    BitCont* bits;    // +0x2C
+};
 
-    char* list = *(char**)(self + 0x1C);
-    if (idx >= *(s32*)(list + 0x8)) {
+static inline void stampNode(Node* node, s32 idx) {
+    node->f28 = idx;
+    ((Slot8CFn*)node->vt)[0x8C / 4](node, node->sub20->items[idx]);
+    BitCont* bits = node->bits;
+    u32 byteOff = ((u32)idx >> 3) & 0x1FFFFFFC;
+    s32 wordIdx = (u32)idx >> 5;
+    if (bits->wordCount != 0 && wordIdx >= 0 && wordIdx < bits->wordCount) {
+        *(u32*)((char*)bits->words + byteOff) &= ~(1 << (idx & 0x1F));
+    }
+}
+
+struct Obj56C {
+    u8 pad00[0x20];
+    Sub* cont20;      // +0x20
+    Node* node28;     // +0x28
+    Sub* cont2C;      // +0x2C
+    u8 pad30[0x50 - 0x30];
+    void* f50obj;     // +0x50 (has f18 Node*)
+};
+
+struct Arg56C {
+    u8 pad00[0x54];
+    s32 f54;          // +0x54
+};
+
+extern "C" void fn_1_18356C(Obj56C* obj, Arg56C* arg1);
+
+struct Arg37BC {
+    u8 pad00[0x20];
+    s32 f20;          // +0x20
+    u8 pad24[0x38 - 0x24];
+    s32 f38;          // +0x38
+    s32 f3C;          // +0x3C
+    s32 f40;          // +0x40
+    s32 f44;          // +0x44
+    u8 pad48[0x54 - 0x48];
+    s32 f54;          // +0x54
+    s32 f58;          // +0x58
+    u8 pad5C[0xA8 - 0x5C];
+    s32 fA8;          // +0xA8
+    s32 fAC;          // +0xAC
+    u8 padB0[0x160 - 0xB0];
+    s32 f160;         // +0x160
+    u8 pad164[0x168 - 0x164];
+    s32 f168;         // +0x168
+    s32 f16C;         // +0x16C
+    s32 f170;         // +0x170
+    s32 f174;         // +0x174
+    s32 f178;         // +0x178
+};
+
+struct Obj37BC {
+    u8 pad00[0x50];
+    void* f50obj;     // +0x50
+    u8 pad54[0x58 - 0x54];
+    Sub* cont58;      // +0x58
+};
+
+struct Holder50 {
+    u8 pad00[0x18];
+    Node* node18;     // +0x18
+    Sub* list1C;      // +0x1C
+};
+
+struct SearchEntry {
+    u8 pad00[8];
+    s32 f08;          // +0x08
+    u8 pad0C[0x38 - 0x10];
+    float f38;        // +0x38
+    s32 f40;          // +0x40
+    s32 f44;          // +0x44
+};
+
+static inline void storeTimePair(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5) {
+    arg1->f20 = arg2;
+    u64 t = (u64)fn_1_18419C(arg0, arg2);
+    arg1->fAC = (s32)t;
+    arg1->fA8 = (s32)t;
+    u64 prod = (((u64)(u32)arg4 << 32) | (u32)arg5) * 1000000ULL;
+    arg1->f3C = (s32)prod;
+    arg1->f38 = (s32)(prod >> 32);
+    arg1->f44 = 0;
+    arg1->f40 = 0;
+}
+
+static inline void scaledStore(SearchEntry* entry, s32 hi, s32 lo) {
+    u64 pair = ((u64)(u32)hi << 32) | (u32)lo;
+    u64 res = __cvt_dbl_usll((double)(u32)(pair << 14) * (double)entry->f38);
+    s64 neg = -(s64)(res << 18);
+    entry->f40 = (s32)(neg >> 32);
+    entry->f44 = (s32)neg;
+}
+
+extern "C" s32 fn_1_183CCC(void* arg0, s32 arg1, s32 arg2, s32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 flag);
+
+extern "C" void fn_1_1837BC(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 flag);
+
+extern "C" void fn_1_183A48(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 flag);
+
+struct ObjCCC {
+    u8 pad00[0x18];
+    Node* node18;     // +0x18
+    Sub* list1C;      // +0x1C
+};
+
+extern "C" s32 fn_1_183CCC(void* arg0v, s32 arg1, s32 arg2, s32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 flag) {
+    ObjCCC* arg0 = (ObjCCC*)arg0v;
+    Sub* list1C = arg0->list1C;
+    if (arg2 >= list1C->count) {
         return 0;
     }
-    char* item = (*(char***)(list + 0x10))[idx];
-    if (item == 0) {
+    u32 offset = arg2 * 4;
+    void* target = list1C->items[arg2];
+    if (target == 0) {
         return 0;
     }
-
-    // owner = holder[slot] (ctx list at +0x18 -> +0x20) -> +0x20
-    char* ctx = *(char**)(self + 0x18);
-    char* holders = *(char**)(ctx + 0x20);
-    char* holder = (*(char***)(holders + 0x10))[slot];
-    char* obj = *(char**)(holder + 0x20);
-    if (obj == 0 || fn_8005A5AC(obj, lbl_8023E668) == 0) {
-        return 0;  // shortcut, see header
-    }
-
-    char* kids = *(char**)(obj + 0x18);
-    s32 nkids = *(s32*)(kids + 0x8);
-
-    char* found = list_find(kids, 0x8, item);
-    if (found != 0) {
-        fn_800EF004(obj);
-        char* match = list_find(kids, 0x18, found);
-        if (match != 0) {
-            fn_800EF6B8(obj, *(char**)(match + 0x8), 0, p27, 0);
-        }
-    }
-
-    // The timed path runs only when the last kid's key is absent from the
-    // item's sub list; otherwise the plain update path runs.
-    bool sub_hit = false;
-    if (nkids > 0) {
-        char* last = (*(char***)(kids + 0x10))[nkids - 1];
-        sub_hit = list_find(*(char**)(item + 0x18), 0x8, *(char**)(last + 0x8)) != 0;
-    }
-
-    if (nkids > 0 && !sub_hit) {
-        s64 q = __div2i(*(s64*)(item + 0x30), 3);
-        u32 tmp = *(u32*)(item + 0xC);
-        fn_800EF5A4(obj, item, lbl_1_rodata_17000, lbl_1_rodata_16FF0, p26, p27, 0, &tmp, 0, q,
-                    0, 0);
+    Node* node18 = arg0->node18;
+    void* resolvedPtr = ((void**)node18->sub20->items)[arg1];
+    Rt* var31 = (Rt*)(*(void**)((char*)resolvedPtr + 0x20));
+    if (var31 != 0 && fn_8005A5AC(var31, lbl_8023E668) != 0) {
     } else {
-        fn_800EF6B8(obj, item, p26, p27, 0);
+        var31 = 0;
     }
-
-    // Scale the packed 18+32 bit field into the matching child's 64-bit slot.
-    char* c = list_find(kids, 0x8, item);
-    if (c != 0) {
-        u32 mix = (rotl14(p25) & 0xFFFFC000u) | (rotl14(p24) & 0x3FFFu);
-        f32 t = (f32)mix * *(f32*)(c + 0x38);
-        u64 x = __cvt_dbl_usll(t);
-        *(s64*)(c + 0x40) = (s64)(0 - (x << 18));
+    Sub* sub18 = *(Sub**)((char*)var31 + 0x18);
+    SearchEntry* found = 0;
+    for (s32 i = 0; i < sub18->count; i++) {
+        SearchEntry* cand = (SearchEntry*)sub18->items[i];
+        if (cand->f08 == *(s32*)target) {
+            found = cand;
+            break;
+        }
+    }
+    if (found != 0) {
+        s32 foundFlag = 0;
+        for (s32 i = 0; i < sub18->count; i++) {
+            SearchEntry* cand = (SearchEntry*)sub18->items[i];
+            if ((void*)cand->f08 == found) {
+                fn_800EF004(var31);
+                fn_800EF6B8(var31, (void*)cand->f08, 0, arg7, 0);
+                foundFlag = 1;
+            }
+            (void)i;
+        }
+        if (foundFlag == 0) {
+            fn_800EF004(var31);
+        }
+    }
+    void* entryObj = list1C->items[arg2];
+    SearchEntry* tailEntry = 0;
+    for (s32 i = 0; i < sub18->count; i++) {
+        SearchEntry* cand = (SearchEntry*)sub18->items[i];
+        if (cand->f08 == *(s32*)entryObj) {
+            tailEntry = cand;
+            break;
+        }
+    }
+    if (sub18->count > 0 && tailEntry == 0) {
+        s64 q = (((s64)*(s32*)((char*)entryObj + 0x30) << 32) | (u32)*(s32*)((char*)entryObj + 0x34)) / 3;
+        struct Sp88 {
+            s32 hi;
+            s32 lo;
+            s32 zero10;
+            s32 zero14;
+            s32 entryF;
+        };
+        Sp88 sp;
+        sp.hi = (s32)(q >> 32);
+        sp.lo = (s32)q;
+        sp.zero10 = 0;
+        sp.zero14 = 0;
+        sp.entryF = *(s32*)((char*)entryObj + 0xC);
+        fn_800EF5A4(var31, entryObj, arg6, arg7, 0, &sp.entryF, 0, entryObj, lbl_1_rodata_17000, lbl_1_rodata_16FF0);
+    } else {
+        fn_800EF6B8(var31, entryObj, arg6, arg7, 0);
+    }
+    SearchEntry* found2 = 0;
+    for (s32 i = 0; i < sub18->count; i++) {
+        SearchEntry* cand = (SearchEntry*)sub18->items[i];
+        if (cand->f08 == *(s32*)entryObj) {
+            found2 = cand;
+            break;
+        }
+    }
+    if (found2 != 0) {
+        scaledStore(found2, (s32)(arg5 >> 32), (s32)arg5);
     }
     return 1;
 }
 
-extern "C" void* fn_1_183FE0(char* self, char* arg1, s32 idx) {
-    char* sub = *(char**)(self + 0x50);
-    if (sub == 0) {
+extern "C" s32 fn_1_183FE0(Obj37BC* arg0, Arg37BC* arg1, s32 arg2) {
+    Holder50* holder = (Holder50*)arg0->f50obj;
+    if (holder == 0) {
         return 0;
     }
-    char* list = *(char**)(*(char**)(sub + 0x18) + 0x20);
-    char* holder = (*(char***)(list + 0x10))[*(u32*)(arg1 + 0x54)];
-    char* elems = *(char**)(holder + 0x34);
-    if (elems == 0 || idx > *(s32*)(elems + 0x8)) {
-        return 0;
+    Node* node18 = holder->node18;
+    void* entryObj = ((void**)node18->sub20->items)[arg1->f54];
+    Sub* sub34 = *(Sub**)((char*)entryObj + 0x34);
+    if (sub34 != 0 && arg2 <= sub34->count) {
+        return *(s32*)((char*)sub34->items[arg2] + 0xC);
     }
-    return *(void**)((*(char***)(elems + 0x10))[idx] + 0xC);
+    return 0;
 }

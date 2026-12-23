@@ -17,6 +17,7 @@ struct RefObject {
     igU32 refCount;
     igU32 _08;
     igStringRef string;
+    ~RefObject() { vtable = lbl_801F9E10; }
 };
 
 extern "C" void* fn_800AEFB0() {
@@ -28,8 +29,7 @@ extern "C" void* fn_800AEFB0() {
     void* result = *(void**)((char*)object + lbl_802329D0->_390);
     if (object != 0) {
         object->vtable = lbl_80207F74;
-        object->vtable = lbl_801F9E10;
-        object->string.~igStringRef();
+        object->~RefObject();
         igObject::operator delete(object);
     }
     return result;

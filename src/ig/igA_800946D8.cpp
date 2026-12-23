@@ -15,7 +15,7 @@ void* fn_80056674(igMetaObject* meta, igS32 index);
 void fn_80056738(igMetaObject* meta, const char* a, const char* b,
                  const char* c, igS32 n);
 igU32 fn_800575B0(void* arg);
-void fn_80048270(void* field, igS64 value);
+void fn_80048270(void* field, igS32 unused, igS32 a, igS32 b);
 }
 
 struct Field {
@@ -35,7 +35,7 @@ extern "C" void fn_800946D8() {
         lbl_8023AC10 = fn_800575B0(lbl_802329D0->_34);
     field->w38 = lbl_8023AC10;
     Field* field2 = (Field*)fn_80056674(meta, n + 4);
-    fn_80048270(field2, -1);
+    fn_80048270(field2, 0, -1, -1);
     field2->b26 = 0;
     ((Field*)fn_80056674(meta, n + 5))->b26 = 0;
     fn_80056738(meta, base + 0x94, base + 0xB0, base + 0xCC, n);

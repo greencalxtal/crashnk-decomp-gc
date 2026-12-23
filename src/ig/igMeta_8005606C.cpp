@@ -14,7 +14,6 @@ void fn_800589A4(void* self);
 void* fn_80046988(int size);
 void* fn_8004679C(void* memory);
 char* fn_800468DC(void* table, const char* text);
-void fn_8006BD54(void* block, void* chunk);
 void* fn_800463D4(void* a, void* b);
 void fn_80046340(void* a, void* b);
 void fn_80058A78(void* object, void* meta);
@@ -35,7 +34,7 @@ static inline void releaseString(char* p) {
 
 extern "C" void* fn_8005606C(void* object) {
     fn_800589A4(object);
-    FIELD(object, void*, 0x00) = lbl_801FA1D8;
+    FIELD(object, void*, 0x00) = &lbl_801FA1D8;
     FIELD(object, igU32, 0x1C) = 0;
     FIELD(object, igU32, 0x28) = 0;
     FIELD(object, igU32, 0x30) = 0;
@@ -127,13 +126,13 @@ extern "C" void* fn_800562CC(igMetaObject* meta, void* pool) {
 extern "C" void fn_80056390(void* object, igMetaObject* meta) {
     if (meta != 0) {
         if (FIELD(meta, void*, 0x34) == 0)
-            FIELD(meta, void*, 0x34) = fn_800463D4(FIELD(lbl_802329D0, void*, 0x34), 0);
+            FIELD(meta, void*, 0x34) = fn_800463D4(FIELD(lbl_802329D0, void*, 0x34), meta);
         fn_80046340(FIELD(meta, void*, 0x34), object);
         FIELD(object, void*, 0x38) = meta;
-        FIELD(object, igU32, 0x60) = FIELD(meta, igU32, 0x60);
-        FIELD(object, igU16, 0x5C) = FIELD(meta, igU16, 0x5C);
-        FIELD(object, igU32, 0x20) = FIELD(meta, igU32, 0x20);
-        FIELD(object, igU32, 0x48) = FIELD(meta, igU32, 0x48);
+        FIELD(object, igU32, 0x60) = FIELD(FIELD(object, void*, 0x38), igU32, 0x60);
+        FIELD(object, igU16, 0x5C) = FIELD(FIELD(object, void*, 0x38), igU16, 0x5C);
+        FIELD(object, igU32, 0x20) = FIELD(FIELD(object, void*, 0x38), igU32, 0x20);
+        FIELD(object, igU32, 0x48) = FIELD(FIELD(object, void*, 0x38), igU32, 0x48);
         igS32 count = FIELD(meta->_fields, igS32, 0xC);
         for (igS32 i = 0; i < count; i++)
             fn_80056588(object, fn_80056674(meta, i));

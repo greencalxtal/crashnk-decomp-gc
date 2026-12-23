@@ -75,6 +75,7 @@ extern "C" void fn_8006F574(void* self, igU32 start, igU32 count) {
             igU32 off = (page == firstPage) ? firstOff : 0;
             igU32 limit = (page == lastPage) ? lastOff : 0x4000;
             while (off < limit) {
+                fn_8006F790(table, off);
                 if ((total & 0x3F) == 0) {
                     sprintf(buf, lbl_801FCD60 + 8, start);
                     len = 11;

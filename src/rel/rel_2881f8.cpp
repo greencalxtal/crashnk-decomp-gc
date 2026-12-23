@@ -1,123 +1,153 @@
-// REL unit .text 0x2881F8..0x288638 (carved from auto/tu_2881f8): the
-// destructor of a Havok object (0x2881F8), and its listener add (0x288404) and
-// remove (0x288524) members. Class names are placeholders: only offsets,
-// vtable slots and call targets are verified from retail.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// REL unit .text 0x2881F8..0x288638 region:
+// fn_1_2881F8 deleting dtor: vt 364FC at +0 and
+// 364FC+0x1C at +0x14, slot 0xC and slot 0x48 on
+// arg0 with &lbl_1_data_364FC in r4, release the
+// sub-lists at +0x74/+0x50/+0x44/+0x38 (flag 0) and
+// the buffers at +0x34/+0x28, vt 3655C then 3CF0
+// at +0x14, vt 33EC4 then 33E84, fn_1_2A6B1C(arg0,1),
+// fn_1_2321F8(arg0+8,0), vt 3CF0, free for flag>0.
+// fn_1_288404 link arg1 into arg0's +0x20 list
+// (and +0x2C when its +0x18 byte has bit 0x40),
+// back-link, fn_1_231E50 record append when
+// fn_1_2A6C20()==0, slot 0x5C notification.
+// fn_1_288524 unlink arg1 from arg0 (both lists)
+// with slot 0x5C, clear arg1+0x24, erase arg0 from
+// arg1's +8 list; returns 1 when found.
 
-#define VSLOT(p, off) ((*(void***)(p))[(off) / 4])
+typedef unsigned char u8;
+typedef short s16;
+typedef signed int s32;
+typedef unsigned int u32;
 
-extern "C" {
-extern char lbl_1_data_364FC[];
-extern char lbl_1_data_33EC4[];
 extern char lbl_1_data_33E84[];
+extern char lbl_1_data_33EC4[];
+extern char lbl_1_data_364FC[];
+extern char lbl_1_data_3655C[];
 extern char lbl_1_data_3CF0[];
 
-void fn_1_2A6B1C(char* self, int one);
+typedef void (*SlotCFn)(void* self, void* spare);
+typedef void (*Slot48Fn)(void* self, void* spare);
+typedef void (*Slot5CFn)(void* self);
+
+extern "C" {
+void* fn_1_2881F8(void* arg0, s16 arg1);
+void fn_1_288404(void* arg0, void* arg1);
+s32 fn_1_288524(void* arg0, void* arg1);
+
+void fn_1_289550(void* self, s32 zero);
+void fn_1_2894F0(void* self, s32 zero);
+void fn_1_289490(void* self, s32 zero);
+void fn_1_236D24(void* ptr);
+void fn_1_236F64(void* ptr, s32 size, s32 align);
+void fn_1_2A6B1C(void* self, int one);
 void fn_1_2321F8(void* p, int zero);
-void fn_1_236F64(void* object, void* field, int flags);
-void fn_1_236D24(void* p);
-void fn_1_289550(void* v, int flag);
-void fn_1_2894F0(void* v, int flag);
-void fn_1_289490(void* v, int flag);
-void fn_1_23A1C8(void* vec, void* slot, int n, void* value);
-void fn_1_231E50(void* v, void* pos, unsigned int n, const void* value);
-int fn_1_2A6C20(void* node, void* listener);
-unsigned char* fn_1_97CE0(void* list, void* pos);
-void fn_1_25AE08(void* vec, void* pos);
-
-char* fn_1_2881F8(char* self, int flag);
-void fn_1_288404(char* self, char* obj);
-int fn_1_288524(char* self, char* obj);
+void fn_1_23A1C8(void* vec, void* pos, s32 one, void** item);
+s32 fn_1_2A6C20(void* arg1, void* arg0);
+void fn_1_231E50(void* vec, void* pos, s32 one, void* rec);
+void fn_1_25AE08(void* list, void* elem);
+void* fn_1_97CE0(void* vec, void* pos);
 }
 
-// Listener record: owner pointer and a flag word (8 bytes).
-struct Listener {
-    char* owner;
-    unsigned int flags;
-};
-
-char* fn_1_2881F8(char* self, int flag) {
-    if (self == 0)
-        return 0;
-    *(void**)self = lbl_1_data_364FC;
-    *(char**)(self + 0x14) = lbl_1_data_364FC + 0x1C;
-    ((void (*)(char*))VSLOT(self, 0x0C))(self);
-    ((void (*)(char*))VSLOT(self, 0x48))(self);
-    fn_1_289550(self + 0x74, 0);
-    fn_1_2894F0(self + 0x50, 0);
-    fn_1_2894F0(self + 0x44, 0);
-    fn_1_289490(self + 0x38, 0);
-    if (*(void**)(self + 0x34) != 0)
-        fn_1_236D24(*(void**)(self + 0x34));
-    if (*(void**)(self + 0x28) != 0)
-        fn_1_236D24(*(void**)(self + 0x28));
-    // The retail code also stores 3655C at +0x14 first; the 3CF0 store wins.
-    *(char**)(self + 0x14) = lbl_1_data_3CF0;
-    *(void**)self = lbl_1_data_33EC4;
-    *(void**)self = lbl_1_data_33E84;
-    fn_1_2A6B1C(self, 1);
-    fn_1_2321F8(self + 8, 0);
-    *(void**)self = lbl_1_data_3CF0;
-    if ((short)flag > 0)
-        fn_1_236F64(self, *(void**)(self + 4), 7);
-    return self;
-}
-
-// Register obj in the list at +0x20 (unless already there) and link it back.
-void fn_1_288404(char* self, char* obj) {
-    char** data = *(char***)(self + 0x28);
-    char** end = data + *(unsigned int*)(self + 0x24);
-    char** p = data;
-    while (p != end && *p != obj)
-        p++;
-    if (p != end)
-        return;
-    fn_1_23A1C8(self + 0x20, end, 1, &obj);
-    *(char**)(obj + 0x24) = self;
-    if (*(unsigned char*)(obj + 0x18) & 0x40)
-        fn_1_23A1C8(self + 0x2C, *(char**)(self + 0x34) + *(unsigned int*)(self + 0x30) * 4, 1, &obj);
-    if (fn_1_2A6C20(obj, self) == 0) {
-        Listener e = { self, 0 };
-        fn_1_231E50(obj + 8, *(char**)(obj + 0x10) + *(unsigned int*)(obj + 0xC) * 8, 1, &e);
+extern "C" void* fn_1_2881F8(void* arg0_, s16 arg1) {
+    char* arg0 = (char*)arg0_;
+    if (arg0 != 0) {
+        *(void**)arg0 = lbl_1_data_364FC;
+        *(void**)(arg0 + 0x14) = lbl_1_data_364FC + 0x1C;
+        ((SlotCFn*)(*(char**)arg0_))[3](arg0_, lbl_1_data_364FC);
+        ((Slot48Fn*)(*(char**)arg0_))[18](arg0_,
+                                          lbl_1_data_364FC);
+        fn_1_289550(arg0 + 0x74, 0);
+        fn_1_2894F0(arg0 + 0x50, 0);
+        fn_1_2894F0(arg0 + 0x44, 0);
+        fn_1_289490(arg0 + 0x38, 0);
+        if (*(void**)(arg0 + 0x34) != 0) {
+            fn_1_236D24(*(void**)(arg0 + 0x34));
+        }
+        if (*(void**)(arg0 + 0x28) != 0) {
+            fn_1_236D24(*(void**)(arg0 + 0x28));
+        }
+        *(void**)(arg0 + 0x14) = lbl_1_data_3655C;
+        *(void**)(arg0 + 0x14) = lbl_1_data_3CF0;
+        *(void**)arg0 = lbl_1_data_33EC4;
+        *(void**)arg0 = lbl_1_data_33E84;
+        fn_1_2A6B1C(arg0_, 1);
+        fn_1_2321F8(arg0 + 8, 0);
+        *(void**)arg0 = lbl_1_data_3CF0;
+        if (arg1 > 0) {
+            fn_1_236F64(arg0_, *(s32*)(arg0 + 4), 7);
+        }
     }
-    ((void (*)(char*))VSLOT(self, 0x5C))(self);
+    return arg0_;
 }
 
-// Unregister obj from both lists and from its own list of owners; 1 if found.
-int fn_1_288524(char* self, char* obj) {
-    char** data = *(char***)(self + 0x28);
-    char** end = data + *(unsigned int*)(self + 0x24);
-    char** p = data;
-    while (p != end && *p != obj)
-        p++;
-    if (p == end)
+extern "C" void fn_1_288404(void* arg0_, void* arg1) {
+    char* arg0 = (char*)arg0_;
+    void** p = *(void***)(arg0 + 0x28);
+    void** end = p + *(s32*)(arg0 + 0x24);
+    void* local = arg1;
+    while (p != end && *p != arg1) {
+        p += 1;
+    }
+    if (p == end) {
+        char* item = (char*)arg1;
+        fn_1_23A1C8(arg0 + 0x20, end, 1, &local);
+        *(void**)(item + 0x24) = arg0_;
+        if ((*(u8*)(item + 0x18) & 0x40) != 0) {
+            fn_1_23A1C8(arg0 + 0x2C,
+                        *(char**)(arg0 + 0x34) +
+                            *(s32*)(arg0 + 0x30) * 4,
+                        1, &local);
+        }
+        if (fn_1_2A6C20(arg1, arg0_) == 0) {
+            struct Rec {
+                void* p;
+                u32 w;
+            };
+            Rec rec;
+            rec.p = arg0_;
+            rec.w = rec.w & 0xFF000000u;
+            ((u8*)&rec.w)[3] = 0;
+            fn_1_231E50((char*)arg1 + 8,
+                        *(char**)((char*)arg1 + 0x10) +
+                            *(s32*)((char*)arg1 + 0xC) * 8,
+                        1, &rec);
+        }
+        ((Slot5CFn*)(*(char**)arg0_))[23](arg0_);
+    }
+}
+
+extern "C" s32 fn_1_288524(void* arg0_, void* arg1_) {
+    char* arg0 = (char*)arg0_;
+    char* arg1 = (char*)arg1_;
+    void** p = *(void***)(arg0 + 0x28);
+    void** end = p + *(s32*)(arg0 + 0x24);
+    void** q;
+    void** qEnd;
+    while (p != end && *p != arg1_) {
+        p += 1;
+    }
+    if (p == end) {
         return 0;
-    fn_1_25AE08(self + 0x20, p);
-
-    char** data2 = *(char***)(self + 0x34);
-    char** end2 = data2 + *(unsigned int*)(self + 0x30);
-    char** q = data2;
-    while (q != end2 && *q != obj)
-        q++;
-    if (q != end2)
-        fn_1_25AE08(self + 0x2C, q);
-
-    ((void (*)(char*))VSLOT(self, 0x5C))(self);
-    *(char**)(obj + 0x24) = 0;
-
-    char* it = *(char**)(obj + 0x10);
-    for (;;) {
-        char* last = *(char**)(obj + 0x10) + *(unsigned int*)(obj + 0xC) * 8;
-        if (!(it < last))
-            break;
-        if (*(char**)it == self)
-            it = (char*)fn_1_97CE0(obj + 8, it);
-        else
-            it += 8;
+    }
+    fn_1_25AE08(arg0 + 0x20, p);
+    q = *(void***)(arg0 + 0x34);
+    qEnd = q + *(s32*)(arg0 + 0x30);
+    while (q != qEnd && *q != arg1_) {
+        q += 1;
+    }
+    if (q != qEnd) {
+        fn_1_25AE08(arg0 + 0x2C, q);
+    }
+    ((Slot5CFn*)(*(char**)arg0_))[23](arg0_);
+    *(s32*)(arg1 + 0x24) = 0;
+    p = *(void***)(arg1 + 0x10);
+    while ((char*)p <
+           *(char**)(arg1 + 0x10) + *(s32*)(arg1 + 0xC) * 8) {
+        if (*p == arg0_) {
+            p = (void**)fn_1_97CE0(arg1 + 8, p);
+        } else {
+            p += 2;
+        }
     }
     return 1;
 }

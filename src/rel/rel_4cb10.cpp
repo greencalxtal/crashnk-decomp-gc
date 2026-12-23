@@ -7,8 +7,8 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_9550(void* handle, void* block, ...);
-extern char lbl_1_bss_28B0[];
+void fn_1_9550(void* handle, void* block);
+extern char* lbl_1_bss_28B0;
 extern int lbl_1_data_AAB8;
 extern unsigned char lbl_1_data_AABC;
 }
@@ -16,7 +16,7 @@ extern unsigned char lbl_1_data_AABC;
 extern "C" void fn_1_4CB10(char* arg0) {
     char* block = lbl_1_bss_28B0 + 0x5C;
     *(int*)(block + 8) = lbl_1_data_AAB8;
-    fn_1_9550(*(void**)(block + 0x10), block, lbl_1_bss_28B0);
+    fn_1_9550(*(void**)(block + 0x10), block);
     *(unsigned char*)(lbl_1_bss_28B0 + 0x260) = lbl_1_data_AABC;
     *(int*)(arg0 + 0xC) = 3;
     *(unsigned char*)(arg0 + 4) = 0;

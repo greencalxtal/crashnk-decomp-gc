@@ -18,8 +18,14 @@ extern "C" igS32 fn_800ACE94(void* self) {
     return *(igF32*)((char*)self + 0x14) < lbl_801E7128;
 }
 
-extern "C" void fn_800ACEB0(void* self, igF32* out) {
-    out[0] = *(igF32*)((char*)self + 8);
-    out[1] = *(igF32*)((char*)self + 12);
-    out[2] = *(igF32*)((char*)self + 16);
+// At optimization level 1 (retail scheduling: loads x/y, stores x, loads z).
+#pragma optimization_level 1
+extern "C" void fn_800ACEB0(igF32* self, igF32* out) {
+    igF32 a = self[2];
+    igF32 b = self[3];
+    out[0] = a;
+    igF32 c = self[4];
+    out[1] = b;
+    out[2] = c;
 }
+#pragma optimization_level 4

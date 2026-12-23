@@ -60,38 +60,4 @@ extern "C" void fn_1_17FF4C(void) {
     fn_80056738(obj, d + 0x92c, d + 0x930, d + 0x934, (void*)idx);
 }
 
-extern "C" void* fn_1_17FFD8(void) {
-    void* p = __nw__8igObjectFUlP12igMemoryPool(0x2c, 0);
-    if (p) {
-        __ct__8igObjectFv(p);
-        FLD(p, 0x8) = 0;
-        FLD(p, 0x14) = 0;
-        FLD(p, 0x18) = 0;
-        FLD(p, 0x1c) = 0;
-        FLD(p, 0x20) = 0;
-        FLD(p, 0x24) = 0;
-        FLD(p, 0x28) = 0;
-        FLD(p, 0) = lbl_1_data_1F564;
-    }
-    void* r30 = p ? FLD(p, *(s32*)(lbl_802329D0 + 0x390)) : 0;
-    if (p) {
-        FLD(p, 0) = lbl_1_data_1F564;
-        rel(FLD(p, 0x28));
-        rel(FLD(p, 0x24));
-        rel(FLD(p, 0x20));
-        rel(FLD(p, 0x1c));
-        rel(FLD(p, 0x18));
-        rel(FLD(p, 0x14));
-        FLD(p, 0) = lbl_801F7788;
-        FLD(p, 0) = lbl_1_data_1E2F8;
-        u8* f8 = (u8*)FLD(p, 0x8);
-        if (f8) {
-            // Array header: the count sits at -4, the allocation base at -8.
-            u32 n = ((u32*)f8)[-1] - 1;
-            ((u32*)f8)[-1] = n;
-            if (n == 0) fn_8006BD54(((void**)f8)[-2], f8 - 8);
-        }
-        __dl__8igObjectFPv(p);
-    }
-    return r30;
-}
+extern "C" void* fn_1_17FFD8(void);

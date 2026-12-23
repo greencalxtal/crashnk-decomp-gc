@@ -229,7 +229,7 @@ extern "C" void fn_8001CE00(void* ctxRaw) {
     if (lbl_80232A44 == 0)
         fn_80021798();
     fld32(lbl_80233618, 0x3C) = (igU32)lbl_80232A44;
-    void* r = lbl_802334F8->v18();
+    void* r = ((EngineSingleton*)lbl_802335FC)->v18();
     fld16(lbl_802335FC, 0x10) = *(igS16*)((char*)r + 0x12);
     ctx->_00 = 1;
     ctx->_04 = fld32(ctx->_18, 0x0C);

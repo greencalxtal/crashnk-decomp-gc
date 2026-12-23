@@ -178,42 +178,4 @@ extern "C" void fn_1_2244E8(void* self) {
 }
 
 // 0x22454C: rebuilds the render-list descriptor of self (flag = r4 low byte).
-extern "C" void fn_1_22454C(void* self, u32 flag) {
-    fn_8011CE18(self, flag);
-    if (!(flag & 0xFF)) {
-        u32 flags = 0x10001;
-        void* geom = fn_1_1E8B78(0);
-        ((void (*)(void*, u32*, u32, u32, u32))vslot(geom, 0x74))(geom, &flags, 4, 0, 0);
-        ((void (*)(void*, u32, u32, u32))vslot(geom, 0x90))(geom, 4, 1, 0);
-        ((void (*)(void*, u32, u32))vslot(geom, 0x94))(geom, 0, 4);
-
-        Array* list = (Array*)P(self, 0x20);
-        while (list->count != 0) {
-            s32 n = list->count;
-            release(list->items[n - 1]);
-            fn_800288A4(list, n - 1);
-            list->items[list->count] = 0;
-        }
-        fn_8005B9F8(list, geom);
-
-        Desc d;
-        fn_800D84A4(&d);
-        u32 idx = lbl_1_bss_58960;
-        d.kind = 0;
-        d.stride = 3;
-        d.zero = 0;
-        d.count = A<u32>(P(geom, idx * 4 + 0x34), 0xC);
-        fn_1_1E92BC(geom, &d, 1);
-
-        f32 bpair[2] = {lbl_1_rodata_178E0, lbl_1_rodata_178E0};
-        f32 apair[2] = {lbl_1_rodata_178E8, lbl_1_rodata_178E8};
-        fn_1_2250AC(d.lo, d.hi, bpair, apair);
-        fn_1_1E92FC(geom, &d, 0);
-        fn_1_1E933C(geom, -1);
-        release(geom);
-    }
-    void* r30 = lbl_1_bss_5F604;
-    addref(r30);
-    release(P(self, 0xC));
-    P(self, 0xC) = r30;
-}
+extern "C" void fn_1_22454C(void* self, u32 flag);

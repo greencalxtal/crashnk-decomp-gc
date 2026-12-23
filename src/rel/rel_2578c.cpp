@@ -19,17 +19,17 @@ void* fn_1_2578C(void* self, int size) {
         for (i = 0; i < 4; i++) {
             object = *(void**)((char*)self + i * 4 + 4);
             if (object != 0) {
-                (*(void (*)(void*, int))(*(char**)((char*)object + 4) +
+                (*(void (**)(void*, int))(*(char**)((char*)object + 4) +
                                           0xC))(object, 0);
                 *(void**)((char*)self + i * 4 + 4) = 0;
             }
         }
         object = *(void**)((char*)self + 0x14);
         fn_1_25A64(object, -1);
-        (*(void (*)(void*, void*))(*(char**)object + 0x2C))(object, object);
+        (*(void (**)(void*, void*))(*(char**)object + 0x2C))(object, object);
         object = *(void**)((char*)self + 0x18);
         fn_1_25F10(object, -1);
-        (*(void (*)(void*, void*))(*(char**)object + 0x2C))(object, object);
+        (*(void (**)(void*, void*))(*(char**)object + 0x2C))(object, object);
         if ((short)size > 0) {
             fn_80006E00(self);
         }
@@ -39,7 +39,7 @@ void* fn_1_2578C(void* self, int size) {
 
 void fn_1_25868(void* self) {
     void* object = *(void**)((char*)self + 0xC);
-    (*(void (*)(void*))(*(char**)((char*)object + 4) + 0x14))(object);
+    (*(void (**)(void*))(*(char**)((char*)object + 4) + 0x14))(object);
     if (*(unsigned char*)((char*)lbl_1_bss_28B0 + 0x80) != 0) {
         fn_1_26078(*(void**)((char*)self + 0x18));
     } else {

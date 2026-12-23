@@ -146,26 +146,10 @@ extern "C" int fn_1_204EF8(SmokeObj* self, SmokeDesc* desc) {
     return 1;
 }
 
-extern "C" void fn_1_205334(SmokeObj* self) {
-    resetLists(self);
-}
+extern "C" void fn_1_205334(SmokeObj* self);
 
-extern "C" int fn_1_205390(SmokeObj* self) {
-    AT(u8, 0x4D) = 0;
-    resetLists(self);
-    F(0x50) = F(0x48);
-    AT(int, 0x10C) = -1;
-    AT(int, 0x110) = -1;
-    return 1;
-}
+extern "C" int fn_1_205390(SmokeObj* self);
 
-extern "C" int fn_1_205408(SmokeObj* self) {
-    AT(u8, 0x4D) = 1;
-    F(0x50) = F(0x48);
-    return 1;
-}
+extern "C" int fn_1_205408(SmokeObj* self);
 
-extern "C" int fn_1_205420(SmokeObj* self) {
-    AT(u8, 0x4D) = 0;
-    return 1;
-}
+extern "C" int fn_1_205420(SmokeObj* self);

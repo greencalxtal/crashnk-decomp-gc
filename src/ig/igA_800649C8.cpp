@@ -197,121 +197,12 @@ extern "C" void fn_80064CCC(ObjA* self) {
     }
 }
 
-extern "C" void fn_80064DD4(ObjA* self) {
-    if (self->flag18 == 1)
-        fn_80064CCC(self);
-    if (self->o28) {
-        self->o28->release();
-        self->o28 = 0;
-    }
-    if (self->c2C) {
-        self->c2C->release();
-        self->c2C = 0;
-    }
-    fn_80058A5C(self);
-}
+extern "C" void fn_80064DD4(ObjA* self);
 
 extern "C" igObject* fn_800653F0(ObjB* self, ObjB* inst);
 
-extern "C" igObject* fn_80064E74(ObjB* self, void* arg1) {
-    igObject* found;
-    fn_800648F4((void**)&found, self, arg1);
-    if (found)
-        found->release();
-    if (found) {
-        ((ObjB*)found)->idx30++;
-        return found;
-    }
-    ObjB* inst = (ObjB*)fn_800440B8(self->o34);
-    inst->b24 = self->b40;
-    inst->w90 = self->w44;
-    setRef(inst->o100, self->o34);
-    setRef(inst->o104, self->o38);
-    setRef(inst->o108, self->o3C);
-    if (self->flag18 == 1)
-        inst->bFD = (igU8)self->idx30;
-    inst->b2D = 0;
-    inst->b2C = 1;
-    if (!lbl_802333A8) {
-        void* p = fn_80046988(0x10);
-        if (p)
-            p = fn_8004679C(p);
-        lbl_802333A8 = (igU32)p;
-    }
-    char* s = (char*)fn_800468DC((void*)lbl_802333A8, arg1);
-    releaseStr(inst->str14);
-    inst->str14 = s;
-    inst->o20 = self;
-    igS32 idx = inst->idx30;
-    inst->idx30 = idx + 1;
-    fn_800649A4(self, inst, idx);
-    igObject* ret = fn_800653F0(self, inst);
-    if (inst)
-        inst->release();
-    return ret;
-}
+extern "C" igObject* fn_80064E74(ObjB* self, void* arg1);
 
-extern "C" igObject* fn_800650FC(ObjB* self, void* arg1) {
-    igObject* found;
-    fn_800648F4((void**)&found, self, arg1);
-    if (found)
-        found->release();
-    if (found) {
-        ((ObjB*)found)->idx30++;
-        return found;
-    }
-    ObjB* inst = (ObjB*)fn_800440B8(self->o34);
-    inst->b24 = self->b40;
-    inst->w90 = self->w44;
-    setRef(inst->o100, self->o34);
-    setRef(inst->o104, self->o38);
-    setRef(inst->o108, self->o3C);
-    if (self->flag18 == 1)
-        inst->bFD = (igU8)self->idx30;
-    inst->b2D = 0;
-    inst->b2C = 1;
-    if (!lbl_802333A8) {
-        void* p = fn_80046988(0x10);
-        if (p)
-            p = fn_8004679C(p);
-        lbl_802333A8 = (igU32)p;
-    }
-    char* s = (char*)fn_800468DC((void*)lbl_802333A8, arg1);
-    releaseStr(inst->str14);
-    inst->str14 = s;
-    inst->o20 = self;
-    igS32 idx = inst->idx30;
-    inst->idx30 = idx + 1;
-    fn_800649A4(self, inst, idx);
-    if (self->flag18 == 0) {
-        igObject* ret = fn_800653F0(self, inst);
-        if (inst)
-            inst->release();
-        return ret;
-    }
-    inst->idx30++;
-    void* sp8;
-    void* a = self->o1C;
-    ((void (*)(void*, void*, void*, igS32))((void**)*(void**)a)[23])(&sp8, a, inst, 1);
-    if (inst)
-        inst->release();
-    return inst;
-}
+extern "C" igObject* fn_800650FC(ObjB* self, void* arg1);
 
-extern "C" igObject* fn_800653F0(ObjB* self, ObjB* inst) {
-    if (!inst)
-        return 0;
-    char buf[0x818];
-    igU8 ok = 0;
-    if (self->str10 && strlen(self->str10)) {
-        sprintf(buf, lbl_801FBBFC, self->str10, inst->str14);
-        ok = ((igS32 (*)(void*, void*))((void**)*(void**)inst)[26])(inst, buf) > 0;
-    }
-    if (!ok && self->str14 && strlen(self->str14)) {
-        sprintf(buf, lbl_801FBBFC, self->str14, inst->str14);
-        ok = ((igS32 (*)(void*, void*))((void**)*(void**)inst)[26])(inst, buf) > 0;
-    }
-    if (!ok)
-        ((igS32 (*)(void*, void*))((void**)*(void**)inst)[26])(inst, inst->str14);
-    return inst;
-}
+extern "C" igObject* fn_800653F0(ObjB* self, ObjB* inst);

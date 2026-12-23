@@ -1,119 +1,128 @@
-// REL unit .text 0x1C8A20..0x1C912C: builds four lookup lists from named
-// readers (fn_1_1C8A20, 1804 B). Carved from auto/tu_1c8a20.cpp.
+// REL unit .text 0x1C8A20..0x1C912C (from tu_1c8a20).
 //
-// Each of the four passes opens a reader with fn_1_6EE4(lbl_1_bss_E78, name).
-// It counts the reader's entries whose fn_1_179E94 flag is clear, allocates a
-// 0x14-byte list object with that many 0x20-byte items, and feeds every
-// qualifying entry (also fn_1_17A090 set) through the list's vtable slot 3.
-// The list is stored in the state block at lbl_1_bss_4F1B8 (+0x5F4, +0x5F8,
-// +0x5FC, +0x600). The reader is closed through its vtable slot 11.
+// fn_1_1C8A20(void): r31 = &lbl_1_bss_4F1B8 and r30 =
+//   &lbl_1_data_26370 are kept across all four blocks. Each block
+//   (name offsets +0xE8/+0xF8/+0x108/+0x118 in 26370, dest fields
+//   +0x5F4/+0x5F8/+0x5FC/+0x600 in 4F1B8, buffers sp68/sp48/sp28/sp8
+//   of 0x20 bytes): var = 0; obj = fn_1_6EE4(*lbl_1_bss_E78,
+//   &26370+off) (two arguments; r5 at retail is the leftover
+//   26370@ha lis); if obj: count = fn_1_1796E8(obj) (pass-through
+//   r3); if fn_1_179734(obj) > 0: cnt0 = number of i<count with
+//   fn_1_179E94(obj,i,0)==0; if cnt0 > 0: var =
+//   fn_1_1B8D78(0x14); if var: *(var+8) = &24B28; *(var+0) = cnt0;
+//   *(var+0xC) = 0; switch (*(var+0xC)) { 0: *(var+4) =
+//   fn_1_1B8D78(cnt0<<5); 1: fn_1_1B8D58(...); 2: fn_1_1B8E40(...); }
+//   *(var+8) = &24B34; *(var+0x10) = 0; *(var+8) = &24B44. Then for
+//   i<count: if fn_1_179E94(obj,i,0)==0 &&
+//   fn_1_17A090(obj,i,0)!=0: fn_1_179B38(obj,i,0,buf,0x20); slot
+//   C via *(var+8) table (lwz r12,8(var); lwz r12,0xC(r12)) with
+//   (var, buf). fn_1_179630(obj,-1); slot2C(*obj, obj) (vtable).
+//   *(4F1B8+dest) = var.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-typedef unsigned long u32;
-typedef signed long s32;
 typedef unsigned char u8;
+typedef unsigned int u32;
+typedef signed int s32;
 
-extern "C" {
-extern void* lbl_1_bss_E78;      // reader owner (pointer variable)
-extern char lbl_1_bss_4F1B8[];   // state block
-extern char lbl_1_data_26370[];  // reader name table
-extern char lbl_1_data_24B28[];  // list object vtable, first stage
-extern char lbl_1_data_24B34[];  // list object vtable, second stage
-extern char lbl_1_data_24B44[];  // list object vtable, final
-
-void* fn_1_6EE4(void* g, char* name);
-u32 fn_1_1796E8(void* r);
-s32 fn_1_179734(void* r);
-void fn_1_179630(void* reader, s32 flags);
-u8 fn_1_179E94(void* src, s32 line, s32 column);
-u8 fn_1_17A090(void* src, s32 line, s32 column);
-void fn_1_179B38(void* src, s32 line, s32 column, char* out, s32 size);
-void* fn_1_1B8D78(u32 size);
-void* fn_1_1B8D58(u32 size);
-void* fn_1_1B8E40(u32 size);
-}
-
-// The list object as the callbacks see it.
-struct ListObj {
-    s32 count;     // 0x00
-    void* items;   // 0x04
-    void* vptr;    // 0x08
-    s32 kind;      // 0x0C
-    void* _10;     // 0x10
+struct Var {
+    s32 f0;    // 0x00
+    void* f4;  // 0x04
+    void* f8;  // 0x08
+    s32 fC;    // 0x0C
+    s32 f10;   // 0x10
 };
 
-// Calls vtable slot 3 (retail: lwz r12,0x8(obj); lwz r12,0xC(r12); bctrl).
-static inline void addItem(ListObj* o, char* item) {
-    void** vt = (void**)o->vptr;
-    ((void (*)(void*, char*))vt[3])(o, item);
+extern "C" {
+extern void* lbl_1_bss_E78;
+extern char lbl_1_data_26370[];
+extern char lbl_1_bss_4F1B8[];
+extern char lbl_1_data_24B28[];
+extern char lbl_1_data_24B34[];
+extern char lbl_1_data_24B44[];
+void* fn_1_6EE4(void* a, void* b);
+s32 fn_1_1796E8(void* a);
+s32 fn_1_179734(void* a);
+u8 fn_1_179E94(void* a, s32 b, s32 c);
+u8 fn_1_17A090(void* a, s32 b, s32 c);
+void fn_1_179B38(void* a, s32 b, s32 c, void* d, s32 e);
+void fn_1_179630(void* a, s32 b);
+void* fn_1_1B8D78(s32 size);
+void* fn_1_1B8D58(s32 size);
+void* fn_1_1B8E40(s32 size);
 }
 
-// Closes the reader: fn_1_179630, then vtable slot 11 of its first word
-// (retail: lwz r3,0(r28); lwz r12,0(r3); lwz r12,0x2C(r12); bctrl).
-static inline void closeReader(void* rd) {
-    fn_1_179630(rd, -1);
-    void* vt = *(void**)rd;
-    void** table = *(void***)vt;
-    ((void (*)(void*, void*))table[11])(vt, rd);
-}
+static inline Var* block8A20(char* namePtr, void* buf) {
+    Var* var = 0;
+    void* obj = fn_1_6EE4(lbl_1_bss_E78, namePtr);
 
-// One of the four passes. Returns the list object, or 0 when the reader is
-// missing or has no entries.
-static inline ListObj* buildList(char* name) {
-    ListObj* obj = 0;
-    void* rd = fn_1_6EE4(lbl_1_bss_E78, name);
-    if (rd == 0)
-        return 0;
-    s32 limit = (s32)fn_1_1796E8(rd);
-    if (fn_1_179734(rd) > 0) {
-        s32 matches = 0;
-        for (s32 i = 0; i < limit; i++) {
-            if (fn_1_179E94(rd, i, 0) == 0)
-                matches++;
-        }
-        if (matches > 0) {
-            obj = (ListObj*)fn_1_1B8D78(0x14);
-            if (obj) {
-                obj->vptr = lbl_1_data_24B28;
-                obj->count = matches;
-                obj->kind = 0;
-                switch (obj->kind) {
-                case 0:
-                    obj->items = fn_1_1B8D78(matches << 5);
-                    break;
-                case 1:
-                    obj->items = fn_1_1B8D58(matches << 5);
-                    break;
-                case 2:
-                    obj->items = fn_1_1B8E40(matches << 5);
-                    break;
-                }
-                obj->vptr = lbl_1_data_24B34;
-                obj->_10 = 0;
-                obj->vptr = lbl_1_data_24B44;
-            }
-        }
-        if (obj) {
-            char item[0x20];
-            for (s32 i = 0; i < limit; i++) {
-                if (fn_1_179E94(rd, i, 0) == 0 && fn_1_17A090(rd, i, 0) != 0) {
-                    fn_1_179B38(rd, i, 0, item, 0x20);
-                    addItem(obj, item);
+    if (obj != 0) {
+        s32 count = fn_1_1796E8(obj);
+        if (fn_1_179734(obj) > 0) {
+            s32 cnt0 = 0;
+            s32 i;
+
+            for (i = 0; i < count; i++) {
+                if (fn_1_179E94(obj, i, 0) == 0) {
+                    cnt0++;
                 }
             }
+            if (cnt0 > 0) {
+                var = (Var*)fn_1_1B8D78(0x14);
+                if (var != 0) {
+                    var->f8 = lbl_1_data_24B28;
+                    var->f0 = cnt0;
+                    var->fC = 0;
+                    switch (var->fC) {
+                    case 0:
+                        var->f4 = fn_1_1B8D78(cnt0 << 5);
+                        break;
+                    case 1:
+                        var->f4 = fn_1_1B8D58(cnt0 << 5);
+                        break;
+                    case 2:
+                        var->f4 = fn_1_1B8E40(cnt0 << 5);
+                        break;
+                    }
+                    var->f8 = lbl_1_data_24B34;
+                    var->f10 = 0;
+                    var->f8 = lbl_1_data_24B44;
+                }
+            }
+            for (i = 0; i < count; i++) {
+                if (fn_1_179E94(obj, i, 0) == 0 &&
+                    fn_1_17A090(obj, i, 0) != 0) {
+                    void** vt;
+
+                    fn_1_179B38(obj, i, 0, buf, 0x20);
+                    vt = (void**)var->f8;
+                    ((void (*)(void*, void*))vt[0xC / 4])(var, buf);
+                }
+            }
+        }
+        fn_1_179630(obj, -1);
+        {
+            void* realObj = *(void**)obj;
+            void** vt = *(void***)realObj;
+            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
         }
     }
-    closeReader(rd);
-    return obj;
+    return var;
 }
 
-extern "C" void fn_1_1C8A20() {
-    *(void**)(lbl_1_bss_4F1B8 + 0x5F4) = buildList(lbl_1_data_26370 + 0xE8);
-    *(void**)(lbl_1_bss_4F1B8 + 0x5F8) = buildList(lbl_1_data_26370 + 0xF8);
-    *(void**)(lbl_1_bss_4F1B8 + 0x5FC) = buildList(lbl_1_data_26370 + 0x108);
-    *(void**)(lbl_1_bss_4F1B8 + 0x600) = buildList(lbl_1_data_26370 + 0x118);
+extern "C" void fn_1_1C8A20(void) {
+    char* g4F1B8 = lbl_1_bss_4F1B8;
+    char* base26370 = lbl_1_data_26370;
+    char sp68[0x20];
+    char sp48[0x20];
+    char sp28[0x20];
+    char sp8[0x20];
+
+    *(Var**)(g4F1B8 + 0x5F4) = block8A20(base26370 + 0xE8, sp68);
+    *(Var**)(g4F1B8 + 0x5F8) = block8A20(base26370 + 0xF8, sp48);
+    *(Var**)(g4F1B8 + 0x5FC) = block8A20(base26370 + 0x108, sp28);
+    *(Var**)(g4F1B8 + 0x600) = block8A20(base26370 + 0x118, sp8);
 }

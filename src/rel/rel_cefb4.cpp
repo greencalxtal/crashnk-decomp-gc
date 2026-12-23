@@ -91,7 +91,7 @@ void fn_1_CEFB4(SelfCE* self) {
         if (sub->b38 != 0) {
             data = lbl_1_data_11DA4;
         }
-        obj = (*(void* (*)(void*, s32))(*(char**)self->f0 + 0x1C))(self->f0, 0x24);
+        obj = (*(void* (**)(void*, s32))(*(char**)self->f0 + 0x1C))(self->f0, 0x24);
         if (obj != 0) {
             self->f64 = fn_1_1061B0(obj, data, lbl_1_rodata_1559C,
                                    lbl_1_rodata_155A0, lbl_1_rodata_155A4);

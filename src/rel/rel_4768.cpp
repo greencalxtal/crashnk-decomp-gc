@@ -62,22 +62,22 @@ void fn_1_4BD0(Manager* self, int index);
 void fn_1_4768(Manager* self, u8 mode) {
     Handle* global = (Handle*)lbl_1_bss_888;
     u8 ret0[0x10];
-    (*(VRet1)(*(u8**)global + 0x7C))(ret0, global, mode);
+    (*(VRet1*)(*(u8**)global + 0x7C))(ret0, global, mode);
 
     for (int i = 0; i < 11; i++) {
         Handle* h = (Handle*)self->handles[i];
         if (h != 0) {
             u8 ret[0x10];
-            (*(VRet1)(*(u8**)h + 0x7C))(ret, h, mode);
+            (*(VRet1*)(*(u8**)h + 0x7C))(ret, h, mode);
         }
     }
 
     for (int j = 0; j < 4; j++) {
         void* p = fn_1_136A10(self->alloc, j);
         if (mode != 0)
-            (*(VThis)(*(u8**)p + 0x50))(p);
+            (*(VThis*)(*(u8**)p + 0x50))(p);
         else
-            (*(VThis)(*(u8**)p + 0x54))(p);
+            (*(VThis*)(*(u8**)p + 0x54))(p);
     }
     self->mode = mode;
 }
@@ -103,35 +103,35 @@ void fn_1_485C(Manager* self, int index, s32 size, u32 mem) {
             }
         } else {
             void* global = lbl_1_bss_888;
-            mem = (u32)(*(VThisArg)(*(u8**)global + 0xB4))(global, size);
+            mem = (u32)(*(VThisArg*)(*(u8**)global + 0xB4))(global, size);
             flag = 1;
         }
     }
 
     {
         u8 ret4[4], ret3[4], ret2[4], ret1[4];
-        (*(VRet5)(*(u8**)h + 0x54))(ret4, h, (int)mem, 0, 0, size, flag);
-        (*(VRet2)(*(u8**)h + 0x98))(ret3, h, 0, size);
-        (*(VRet1)(*(u8**)h + 0x88))(ret2, h, 4);
-        (*(VRet1)(*(u8**)h + 0x7C))(ret1, h, self->mode);
-        (*(VThis)(*(u8**)h + 0x6C))(h);
+        (*(VRet5*)(*(u8**)h + 0x54))(ret4, h, (int)mem, 0, 0, size, flag);
+        (*(VRet2*)(*(u8**)h + 0x98))(ret3, h, 0, size);
+        (*(VRet1*)(*(u8**)h + 0x88))(ret2, h, 4);
+        (*(VRet1*)(*(u8**)h + 0x7C))(ret1, h, self->mode);
+        (*(VThis*)(*(u8**)h + 0x6C))(h);
     }
 }
 
 void fn_1_4A48(Manager* self, int index, u8 release) {
     if (lbl_1_data_C40[index][1] != 0) {
         Handle* h = (Handle*)self->handles[index];
-        (*(VThis)(*(u8**)h + 0x70))(h);
+        (*(VThis*)(*(u8**)h + 0x70))(h);
         return;
     }
 
     Handle* h = (Handle*)self->handles[index];
-    void* owner = (*(VThisRet)(*(u8**)h + 0x5C))(h);
+    void* owner = (*(VThisRet*)(*(u8**)h + 0x5C))(h);
     {
         u8 ret[4];
-        (*(VRet1)(*(u8**)h + 0x7C))(ret, h, 0);
+        (*(VRet1*)(*(u8**)h + 0x7C))(ret, h, 0);
     }
-    (*(VThis)(*(u8**)h + 0x74))(h);
+    (*(VThis*)(*(u8**)h + 0x74))(h);
 
     h->refs--;
     if ((h->refs & 0x7FFFFF) == 0)
@@ -140,7 +140,7 @@ void fn_1_4A48(Manager* self, int index, u8 release) {
     self->handles[index] = 0;
     if (release != 0) {
         void* global = lbl_1_bss_888;
-        (*(VThisArg)(*(u8**)global + 0xE4))(global, (int)owner);
+        (*(VThisArg*)(*(u8**)global + 0xE4))(global, (int)owner);
     }
 }
 
@@ -157,6 +157,6 @@ void fn_1_4B58(Manager* self) {
 void fn_1_4BD0(Manager* self, int index) {
     Handle* h = (Handle*)self->handles[index];
     if (h != 0)
-        (*(VThis)(*(u8**)h + 0xA4))(h);
+        (*(VThis*)(*(u8**)h + 0xA4))(h);
 }
 } // extern "C"
