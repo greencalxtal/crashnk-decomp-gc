@@ -3543,3 +3543,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_144910.cpp` | `fn_1_144910` | 52 | 63.7 | compiler keeps a stack frame the retail leaf does not; same free call |
 | `rel/rel_144b44.cpp` | `fn_1_144B44` | 76 | 96.8 | register use and frame layout differ; same call sequence and return value |
 | `rel/rel_144b98.cpp` | `fn_1_144BDC` | 152 | 54.5 | branch layout and the discarded second fn_8003D81C result differ; same calls and return values |
+| `rel/rel_144cc4.cpp` | `fn_1_144CC4` | 128 | 69.5 | argument register reuse differs; same two slot calls and the separator append |
