@@ -3021,3 +3021,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2148b4.cpp` | `fn_1_21491C` | 200 | 97.7 | mwcc keeps the capacity (+0x0C) in a register across the search loop, retail reloads it before the append |
 | `rel/rel_214d54.cpp` | `fn_1_214DD0` | 544 | 38.8 | plain recursion; retail expands four levels inline and calls the list and name accessors out of line from the third level on, mwcc expands five here |
 | `rel/rel_215128.cpp` | `fn_1_215128` | 392 | 99.4 | register allocation only: r29-r31 (self, stream list, command name) are rotated |
+| `rel/rel_21569c.cpp` | `fn_1_21569C` | 76 | 88.2 | scheduling only: retail loads the ARAM size before the base is stored |
+| `rel/rel_21569c.cpp` | `fn_1_2156E8` | 356 | 99.9 | register allocation only: the pool is in r27 instead of r28 |
