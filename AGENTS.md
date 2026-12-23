@@ -76,6 +76,11 @@ card and `tools/factory/brief/worker.md`; they do not read `PLAN.md` or
 `docs/EQUIVALENT.md` whole (grep them). Check `tools/factory/fac status`
 before starting manual work on a range.
 
+Finished, verified work is committed and goes to `main` without asking: commit it
+on a branch and run `tools/factory/fac submit <branch>`. That starts the gate,
+merges, pushes and deletes the branch (`fac status` shows what entered and when).
+Docs or tools only: a direct push to `main` is fine. Never force-push.
+
 # Compact instructions
 
 Keep: the task or card, the files and units touched, the best objdiff score

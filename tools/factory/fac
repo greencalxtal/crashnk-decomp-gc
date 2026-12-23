@@ -27,10 +27,17 @@ def cmd_status(a):
     if cool:
         print("cooldown:", {k: f"{(v - now()) // 60} min" for k, v in cool.items()})
     print("parked ranges:", len(kv_get(con, "parked", [])))
-    p = [dict(r) for r in con.execute("select * from progress order by t desc limit 1")]
-    if p:
-        print(f"last integration: {time.strftime('%m-%d %H:%M', time.localtime(p[0]['t']))} "
-              f"matched {p[0]['matched']:.2f} % total {p[0]['equivalent']:.2f} %")
+    import daemon
+    wait = [r[0] for r in con.execute("select branch from jobs where status in ('done','rejected','conflict')")]
+    print(f"not in main yet ({'integrating now' if daemon.integrating() else 'no integration running'}):",
+          ", ".join(wait) or "nothing")
+    from common import git
+    loose = git(["for-each-ref", "--format=%(refname:short)", "--no-merged", "origin/main", "refs/heads"]).split()
+    print("branches with commits that nobody submitted:", ", ".join(sorted(set(loose) - set(wait))) or "none")
+    print("last integrations:")
+    for p in con.execute("select * from progress order by t desc limit 5"):
+        print(f"  {time.strftime('%m-%d %H:%M', time.localtime(p['t']))} matched {p['matched']:.2f} % "
+              f"total {p['equivalent']:.2f} %  {p['note']}")
 
 
 def cmd_queue(a):
@@ -176,11 +183,7 @@ def cmd_alive(a):
 
 def cmd_budget_ok(a):
     import usage
-    import daemon
     con = db()
-    if daemon.integrating():
-        print("integration running")
-        sys.exit(1)
     ok, why = usage.claude_allowed(con)
     print("ok" if ok else why)
     sys.exit(0 if ok else 1)
@@ -222,13 +225,15 @@ def cmd_claim(a):
 
 
 def cmd_finish(a):
-    """End a claimed job: with commits it becomes `done` and the next integration takes it."""
+    """End a claimed job: with commits it becomes `done` and the train that starts here takes it to main."""
+    import daemon
     import workers
     con = db()
     j = con.execute("select * from jobs where id=? and status='running'", (a.job,)).fetchone()
     if not j:
         sys.exit(f"j{a.job} is not running")
     print(workers.finish(con, dict(j), "provider_limit" if a.cut else "exited", " ".join(a.note)))
+    daemon.maybe_integrate(con)
 
 
 def cmd_next(a):
@@ -243,7 +248,8 @@ def cmd_next(a):
 
 
 def cmd_submit(a):
-    """Queue an existing branch for the integration train (the only way into main)."""
+    """Send a finished branch to main: the train gates it, merges it and deletes it."""
+    import daemon
     from common import MAIN_CHECKOUT, sh
     con = db()
     for b in a.branch:
@@ -257,6 +263,7 @@ def cmd_submit(a):
                         " values ('task', 'task', 0, 0, '[]', 0, 'task', 1, 'done', ?, 1, ?, ?)", (b, now(), now()))
         print("queued", b)
     con.commit()
+    daemon.maybe_integrate(con)
 
 
 def cmd_log(a):

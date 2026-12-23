@@ -2581,6 +2581,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "rel/rel_f8650.cpp"),
             Object(Matching, "rel/rel_f8784.cpp"),
             Object(Matching, "rel/rel_17927c.cpp"),
+            Object(Matching, "rel/rel_179630.cpp"),
             Equivalent("rel/rel_8d54.cpp"),
             Equivalent("rel/rel_8f94.cpp"),
             Equivalent("rel/rel_9214.cpp"),
@@ -4529,6 +4530,8 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_26e990.cpp"),
     Equivalent("rel/rel_26e9f4.cpp"),
     Object(Matching, "rel/rel_26a1a0.cpp"),
+    Equivalent("rel/rel_274530.cpp"),
+    Equivalent("rel/rel_274794.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)
@@ -4624,7 +4627,6 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_171f98.cpp"),
     Equivalent("rel/rel_17698c.cpp"),
     Object(Matching, "rel/rel_178a14.cpp"),
-    Equivalent("rel/rel_179630.cpp"),
     Equivalent("rel/rel_179a40.cpp"),
     Equivalent("rel/rel_179f34.cpp"),
     Object(Matching, "rel/rel_17a654.cpp"),

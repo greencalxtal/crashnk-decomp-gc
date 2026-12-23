@@ -26,7 +26,7 @@ typedef signed int s32;
 typedef unsigned int u32;
 
 extern "C" {
-void fn_1_177B28(void* p, void*);
+void fn_1_177B28(void* box, void* reader);
 void fn_1_171950(void* event, u8 flag);
 void fn_1_16AFA4(void** out, void* list);
 void fn_1_16AF98(void** out, void* list);
@@ -61,9 +61,9 @@ struct Self620 {
     u8* src;          // 0x3C
 };
 
-extern "C" void fn_1_16C620(void* selfp, void* unused, void* event) {
+extern "C" void fn_1_16C620(void* selfp, void* reader, void* event) {
     Self620* self = (Self620*)selfp;
-    fn_1_177B28(self->src, unused);
+    fn_1_177B28(self->src, reader);
     if (self->state == 2) {
         u8* p = self->src + 0x20;
         u8* rec = self->holder->rec;

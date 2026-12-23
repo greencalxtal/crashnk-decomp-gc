@@ -6,10 +6,18 @@ not passed the gate yet (2026-12-20: the planner did, and pushed 24 of them).
 Gate = both retail hashes green (`ninja`), the `--non-matching` link, and no
 match regression against the baseline.  A failing batch is split in halves; the
 culprit becomes a `fix` job on its own branch, a conflict a `conflict` job.
+
+`fac finish`, `next` and `submit` start it, and it goes on until no job is
+`done`.  A branch that is in main is deleted, here and on origin.
+
+A verified behaviour fix may lower the score of a function that did not match
+anyway: a `Score-drop: <function> <why>` line in its commit message lets that
+one function through.  A lost match never passes.
 """
 import fcntl
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -52,21 +60,28 @@ def measures(report):
     return funcs, data
 
 
-def lost(old, new):
+def lost(old, new, waived=()):
     """Matches that `new` lost. Keyed by address: renaming a symbol or merging two units loses nothing."""
     (old_f, old_data), (new_f, new_data) = measures(old), measures(new)
     out = []
     for key, (pct, name) in old_f.items():
         got = new_f.get(key, (0.0, ""))[0]
-        if got < pct - 0.005:
+        if got < pct - 0.005 and not (name in waived and 0 < got and pct < 100):
             out.append(f"{key[0]} {name}: {pct:.2f}% -> {got:.2f}%")
     if new_data < old_data:
         out.append(f"matched data of hand-written units: {old_data} -> {new_data} bytes")
     return out
 
 
+def waivers(messages):
+    return set(re.findall(r"^Score-drop: (\S+) \S", messages, re.M))
+
+
 def regressions():
-    return lost(json.loads(BASELINE.read_text()), json.loads(REPORT.read_text()))
+    waived = waivers(git(["log", "--format=%B", "origin/main..HEAD"]))
+    if waived:
+        log("score drops accepted by commit message: " + ", ".join(sorted(waived)))
+    return lost(json.loads(BASELINE.read_text()), json.loads(REPORT.read_text()), waived)
 
 
 def gate():
@@ -115,11 +130,15 @@ def twins_touched(base):
     return mods
 
 
-def push():
+def git_push(*refs):
     tok = sh(["gh", "auth", "token", "--user", "greencalxtal"])[1].strip()
     env = dict(os.environ, GH_TOKEN=tok) if tok and " " not in tok else None
+    return sh(["git", "push", "origin", *refs], cwd=REPO, env=env, timeout=600)
+
+
+def push():
     for _ in range(3):
-        code, out = sh(["git", "push", "origin", "HEAD:main"], cwd=REPO, env=env, timeout=600)
+        code, out = git_push("HEAD:main")
         if not code:
             return
         # somebody pushed meanwhile: take it in and gate the result again
@@ -129,6 +148,33 @@ def push():
         if not ok:
             raise RuntimeError("gate failed after merging the new origin/main: " + tail[-800:])
     raise RuntimeError("push failed: " + out[-800:])
+
+
+def drop_branches(con):
+    """Delete the factory and submitted branches that are wholly in origin/main and that no job still needs."""
+    def merged(where):
+        return git(["for-each-ref", f"--format=%(refname:lstrip={where.count('/') + 1})",
+                    "--merged", "origin/main", where]).split()
+    # listed before the jobs are read: a job is recorded as running before its branch exists
+    local, remote = merged("refs/heads"), merged("refs/remotes/origin")
+    busy = {r[0] for r in con.execute(
+        "select branch from jobs where status in ('running','done','rejected','conflict')")}
+    ours = {r[0] for r in con.execute("select branch from jobs where status='integrated'")}
+
+    def mine(b):
+        return b not in busy | {"main"} and (b in ours or b.startswith("factory/"))
+    local, remote = sorted(filter(mine, local)), sorted(filter(mine, remote))
+    for b in local:
+        workers.release_branch(b, REPO)     # a slot or a session still has it checked out
+        code, out = sh(["git", "branch", "-D", b], cwd=REPO)
+        if code:
+            log(f"branch {b} not deleted: {out.strip()[-200:]}")
+    if remote:
+        code, out = git_push("--delete", *remote)
+        if code:
+            log(f"remote branches not deleted: {out.strip()[-200:]}")
+    if local or remote:
+        log(f"deleted {len(local)} branches ({len(remote)} on origin) that are in main")
 
 
 def update_main_checkout():
@@ -152,18 +198,29 @@ def record_progress(con, note):
         log(f"progress record failed: {e}")
 
 
+def waiting(con):
+    return con.execute("select count(*) from jobs where status='done'").fetchone()[0]
+
+
 def run():
+    """Batches until nothing waits. Checked after the lock is free: a job that ends just then is not left behind."""
+    while batch() and waiting(db()):
+        pass
+
+
+def batch():
+    """One train; False when it could not run (another one is running, nothing to do, or it crashed)."""
     lock = open(STATE / "integrate.lock", "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         log("integration already running")
-        return
+        return False
     con = db()
     jobs = con.execute("select * from jobs where status='done' order by ended").fetchall()
     jobs = jobs[: cfg()["integrate"]["max_jobs_per_batch"]]
     if not jobs:
-        return
+        return False
     workers.ensure_slot("integrate")
     git(["fetch", "-q", "origin"])
     git(["merge", "--abort"], check=False)  # left by an interrupted run
@@ -175,10 +232,15 @@ def run():
             build()   # main moved outside the train (or a push failed): measure what is really there
             save_baseline(con)
         train(con, jobs, base)
+        drop_branches(con)
+        return True
     except Exception as e:  # noqa: BLE001
         # nothing was pushed; the next run starts again from origin/main
         log(f"integration crashed: {e!r}")
         notify.send(f"La integración falló ({type(e).__name__}); main no se ha tocado.", key="integrate-crash")
+        return False
+    finally:
+        lock.close()
 
 
 def settle(con, jobs):
@@ -242,10 +304,10 @@ def train(con, jobs, base):
     update_main_checkout()
     for j in merged:
         con.execute("update jobs set status='integrated' where id=?", (j["id"],))
-        git(["branch", "-D", j["branch"]], check=False)
     con.commit()
-    record_progress(con, f"integrated {len(merged)} jobs")
-    log(f"integrated {len(merged)} jobs: " + ", ".join(f"j{j['id']}" for j in merged))
+    names = ", ".join(j["branch"] for j in merged)
+    record_progress(con, f"{git(['rev-parse', '--short', 'HEAD'])}: {names}")
+    log(f"integrated {len(merged)} jobs: {names}")
 
 
 if __name__ == "__main__":

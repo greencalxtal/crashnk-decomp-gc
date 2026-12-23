@@ -237,7 +237,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8005606C.cpp` | `fn_8005606C` | 320 | 98.4 | meta object constructor: same vtable store, field zeroing, empty-string intern/release and defaults; GC/2.7 colours the object/string registers differently |
 | `ig/igMeta_8005606C.cpp` | `fn_800561D8` | 244 | 86.6 | instantiate-from-meta: same flag guard, hook recursion, abstract test, factory branches and registration; register allocation differs |
 | `ig/igMeta_8005606C.cpp` | `fn_800562CC` | 196 | 83.3 | the same instantiate path without the global-settings branch; register allocation and the vtable call setup differ |
-| `ig/igMeta_8005606C.cpp` | `fn_80056390` | 204 | 93.7 | instance setup from a meta object: same context registration, field copies and per-field loop; GC/2.7 orders the copies and colours the loop registers differently |
+| `ig/igMeta_8005606C.cpp` | `fn_80056390` | 204 | 97.8 | instance setup from a meta object: same context registration, field copies and per-field loop; GC/2.7 orders the copies and colours the loop registers differently |
 | `ig/igMeta_8005606C.cpp` | `fn_8005645C` | 132 | 91.6 | recursive instance-size sum; same flag guard, list walk and accumulation, one register choice differs |
 | `ig/igMeta_80051FB8.cpp` | `fn_80051FB8` | 356 | 83.0 | applies a bit-flagged context entry to each distinct meta of an object list: same vtable slots, duplicate scan and guard; GC/2.7 colours the loop and mask registers differently and keeps a smaller frame |
 | `ig/igA_4ff48.cpp` | `fn_8004FF48` | 2600 | 78.2 | context and pool initialiser: the same calls with the same arguments, but GC/2.7 keeps more values live across the pool setup and rematerialises the string base instead of holding it in one register, so nearly every word differs by register or schedule |
@@ -381,7 +381,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
 | `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
 | `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |
-| `rel/rel_179630.cpp` | `fn_1_179630` | 132 | 99.7 | same 33 words except the vtable call: retail loads the vtable into r3 and the object into r4, GC/2.7 swaps them (callee in r4); the slot is a two-level table (retail `lwz r12,0(r3); lwz r12,0x2C(r12)`), which is reproduced exactly (N1-BOOT) |
 | `ig/igA_4b2e0.cpp` | `fn_8004B2E0` | 76 | 99.5 | same 19 instructions; retail loads the vtable into r12 before the +0xE4 load, GC/2.7 uses r5 as the intermediate (the call target is r12 in both) |
 | `ig/igA_8004E358.cpp` | `fn_8004E358` | 316 | 89.0 | same size, structure and calls; the first loop swaps the index and entry registers (retail i=r27, entry=r28; GC/2.7 the reverse), the second loop matches |
 | `ig/igA_8004E358.cpp` | `fn_8004E494` | 176 | 90.3 | virtual call at vtable +0x68: retail loads the vtable into r12, GC/2.7 into r4 (same two dependent loads); the rest is identical |
@@ -1787,17 +1786,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igA_800E327C.cpp` | `fn_800E327C` | 92 | 69.1 | stack capacity getter: same +0x450/+0x454/+0x458 selection and +0xC loads; mwcc rechecks `index >= 2` in the default block and lays the case blocks out in a different order |
-| `ig/igA_800E327C.cpp` | `fn_800E32D8` | 352 | 89.8 | push-duplicate: same count/capacity grow through `fn_800282F4` and the `fn_800A6E3C` copy to `data[count]`; switch dispatch and the r30/r31 allocation in two cases differ (audit: the 0xA compare) |
-| `ig/igA_800E327C.cpp` | `fn_800E3438` | 188 | 99.6 | position/normal load: same 12-element gather, `GXLoadPosMtxImm`, `PSMTXInverse` test and transposed normal load; one store scheduled differently |
-| `ig/igA_800E327C.cpp` | `fn_800E34F4` | 264 | 53.7 | matrix transpose plus row average: same transpose, third-row `(row2-row3)*0.5` and the zero test on `m[15]` selecting `fn_80192CD8` id 0/1; mwcc unrolls the transpose loop where retail keeps a ctr-indexed loop (53 vs 66 instructions) |
+| `ig/igA_800E327C.cpp` | `fn_800E32D8` | 352 | 97.0 | push-duplicate: same count/capacity grow through `fn_800282F4` and the `fn_800A6E3C` copy to `data[count]`; switch dispatch and the r30/r31 allocation in two cases differ (audit: the 0xA compare) |
+| `ig/igA_800E327C.cpp` | `fn_800E34F4` | 264 | 89.1 | matrix transpose plus row average: same transpose, third-row `(row2-row3)*0.5` and the zero test on `m[15]` selecting `fn_80192CD8` id 0/1; mwcc unrolls the transpose loop where retail keeps a ctr-indexed loop (53 vs 66 instructions) |
 | `ig/igA_800E327C.cpp` | `fn_800E35FC` | 12 | 60.0 | byte at `base+offset+0x503` store/load; mwcc folds 0x503 into the index register (`addi`+`stbx`/`lbzx`) where retail adds base+offset and uses the displacement (`stb`/`lbz` 0x503) |
 | `ig/igA_800E327C.cpp` | `fn_800E3608` | 12 | 60.0 | byte at `base+offset+0x503` store/load; mwcc folds 0x503 into the index register (`addi`+`stbx`/`lbzx`) where retail adds base+offset and uses the displacement (`stb`/`lbz` 0x503) |
-| `ig/igA_800E327C.cpp` | `fn_800E3614` | 268 | 89.4 | pop: same count decrement, copy of the new top to a stack temporary and the case-0 `fn_800E34F4` reload, dirty bits 0x400/0x40; switch dispatch/register allocation differ |
-| `ig/igA_800E327C.cpp` | `fn_800E3978` | 548 | 80.0 | push matrix: same lazy `fn_800E3720` identity load behind `lbl_8023B4D0/D1`, grow-or-replace-top through `fn_800A6E3C`, dirty bits 0x400/0x40; dispatch differs and mwcc elides the count reload in the count==0 branch (132 vs 137 instructions) |
-| `ig/igA_800E327C.cpp` | `fn_800E3B9C` | 184 | 84.6 | same `fn_8013ED60`/`fn_8013EE54` calls, case-0 `fn_800E34F4` reload and dirty bits 0x400/0x40; switch dispatch/register allocation differ |
-| `ig/igA_800E327C.cpp` | `fn_800E3C54` | 184 | 84.6 | same `fn_8013ED60`/`fn_8013EE54` calls, case-0 `fn_800E34F4` reload and dirty bits 0x400/0x40; switch dispatch/register allocation differ |
-| `ig/igA_800E327C.cpp` | `fn_800E3D0C` | 180 | 84.2 | copy top matrix: same stack selection and `fn_800A6E3C` copy; switch dispatch/register allocation differ |
+| `ig/igA_800E327C.cpp` | `fn_800E3978` | 548 | 88.4 | push matrix: same lazy `fn_800E3720` identity load behind `lbl_8023B4D0/D1`, grow-or-replace-top through `fn_800A6E3C`, dirty bits 0x400/0x40; dispatch differs and mwcc elides the count reload in the count==0 branch (132 vs 137 instructions) |
 | `ig/igA_800E327C.cpp` | `fn_800E3EF4` | 284 | 76.6 | same virtual calls (slots 0x30C x3 with 0/1/2, 0x2D4 with 640x480 and 0.0f/1.0f, 0x2E0, 0x36C, 0x350) and `fn_800E43A8`, dirty set to -1; vtable-load register and float-argument schedule differ (69 vs 71 instructions) |
 | `ig/igA_800E327C.cpp` | `fn_800E4010` | 120 | 93.2 | same `fn_800DF858`, virtual slot 0x36C call, 16 `fn_800E9928` calls and `fn_800B33CC`; schedule around the virtual call differs |
 | `ig/igA_800E1F50.cpp` | `fn_800E1F50` | 96 | 57.0 | entry direction copy: same +48 vec3 through the +0x4E8 list (168-byte stride), negated when the +96 type word is zero; index arithmetic and load schedule differ |
@@ -1825,7 +1818,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `auto/tu_2aaa98.cpp` | `fn_1_2AAA98` | 456 | 83.9 | resync + per-sample broadcast: same fn_1_2AA8D8/fn_1_2AA8E0 pair, fn_1_264330/fn_1_265CB8 debug-print no-op, fabsf/floor/ceil wrap and slot-0x30 call, then fn_1_2AB768; mwcc colours t/1.0f as f31/f30 swapped, keeps the loop counters in r27/r29 instead of r28/r29, and drops the frsp after fabs; retail also pre-initialises one word of the slot-0x30 return buffer |
-| `rel/rel_2aac60.cpp` | `fn_1_2AAC60` | 112 | 95.0 | same +0x70 null test and fn_1_27B270/fn_1_27B204/fn_1_27B30C probe returning `+0x4 != 0`; retail's non-zero test is the `(x \| -x) >> 31` idiom (source form not reproduced) and the null case branches to the shared epilogue instead of an early return |
+| `rel/rel_2aac60.cpp` | `fn_1_2AAC60` | 112 | 95.4 | same +0x70 null test and fn_1_27B270/fn_1_27B204/fn_1_27B30C probe returning `+0x4 != 0`; retail's non-zero test is the `(x \| -x) >> 31` idiom (source form not reproduced) and the null case branches to the shared epilogue instead of an early return |
 | `auto/rel_2aacd0.cpp` | `fn_1_2AADA4` | 272 | 96.3 | resolver factory: same kind switch (0 -> 0x28 NaiveResolver vtable lbl_1_data_37C24, 1 -> 0x38, 2 -> 0x44, 3 -> 0x34), +0x4 size store and per-kind constructor, then fn_1_2AAD44; only the r30/r31 colouring of self and the allocation temporary differs |
 | `rel/rel_272cc.cpp` | `fn_1_27318` | 248 | 83.9 | append-entry: same index/count/type gates (type 0..26), 16-byte copy into the entry, value and type stores, count bump, sink call gated by +0x08 and +0x88 with type sent as 0 when +0x89 is set, then fn_1_2A288(self+0x3A0); GC/2.7 keeps the arguments in other callee-saved registers and orders the type test as beq/blt/bgt, same accepted set |
 | `rel/rel_272cc.cpp` | `fn_1_27410` | 200 | 95.4 | flag setter: same sink, +0x88 and nonzero-a gating, per-entry fn_1_2C680 call (type word 0 when b is nonzero, value word from +0x10) and the +0x88/+0x89 stores; the slot, entry-offset and b values sit in r29/r30/r31 in a different permutation |
@@ -1850,7 +1843,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_150680.cpp` | `fn_1_150A6C` | 508 | 79.2 | mode 0x12 increments the selected entry's `+8` word and sets `+0xC`, mode 5 accumulates the `+0x30` result into `+0x64` when `+4` is set; `1D374`/`1D460` builds; register allocation differs |
 | `rel/rel_150680.cpp` | `fn_1_150C68` | 188 | 76.3 | increments the selected entry's `+8` word and builds `1D374`; register allocation differs |
 | `rel/rel_150680.cpp` | `fn_1_150D24` | 740 | 58.5 | selected-entry counter walk, `+0x54` advance, table rescan accumulating `+0x60`/`+0x64`, `1D4D4`/`1D3B0` builds by the `+0x8C`/`+0x88` comparisons or the `fn_1_151008` chain install; loop register allocation differs throughout |
-| `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 81.4 | accumulator reset, entry-table walk with the `+0x80`/`+0x30` calls accumulating into `+0x58`/`+0x5C`, selected-entry clear, `fn_1_151008` chain install; loop register allocation differs |
+| `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 87.7 | accumulator reset, entry-table walk with the `+0x80`/`+0x30` calls accumulating into `+0x58`/`+0x5C`, selected-entry clear, `fn_1_151008` chain install; loop register allocation differs |
 | `rel/rel_157090.cpp` | `fn_1_157090` | 588 | 86.5 | the `15D150` shape with the `+0x4C` zeroing in the mode-5 build (`1D740`/`1D77C`/`1D844`/`1D768`); register allocation differs |
 | `rel/rel_157090.cpp` | `fn_1_1572DC` | 168 | 85.9 | zeroes `+0x4C`, builds the `1D740` node (0x18) and returns 4; register allocation differs |
 | `rel/rel_15c0c4.cpp` | `fn_1_15C0C4` | 168 | 85.9 | zeroes `+0x4C`, builds the `1DA68` node and returns 0x14; register allocation differs |
@@ -1961,11 +1954,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1716ec.cpp` | `fn_1_1716EC` | 128 | 58.9 | pool search by 16-bit id; register allocation differs |
 | `rel/rel_1716ec.cpp` | `fn_1_17176C` | 252 | 54.8 | nearest-element squared-distance scan; float register allocation differs |
 | `rel/rel_1719b0.cpp` | `fn_1_1719B0` | 640 | 71.1 | interval adaptation from incoming packets with fn_1_171C30 sends; scheduling differs |
-| `rel/rel_1719b0.cpp` | `fn_1_171C30` | 824 | 51.4 | header record write (code byte + timestamp) and ship via fn_1_170B24; bit-writer layout differs |
+| `rel/rel_1719b0.cpp` | `fn_1_171C30` | 824 | 53.1 | header record write (code byte + timestamp) and ship via fn_1_170B24; bit-writer layout differs |
 | `rel/rel_17384c.cpp` | `fn_1_17384C` | 860 | 60.2 | 16/8-bit header create via slot 0x20 or packet skip; bit-reader register allocation differs |
 | `rel/rel_173ba8.cpp` | `fn_1_173BA8` | 2676 | 58.1 | packet alloc via fn_1_16FEA0 + type-2 record, else three keepalive records; bit-writer layout differs |
 | `rel/rel_1749c4.cpp` | `fn_1_1749C4` | 1532 | 92.6 | type-4 record write with length backpatch through fn_1_169E50; bit-writer layout differs |
-| `rel/rel_1deee4.cpp` | `__dt__8Cls29024Fv` | 532 | 99.9 | instantiate + deleting destructor: both functions byte-identical in objdiff (the create function's score is 99.98 on one relocated word) but GC/2.7 also emits the weak chain/member destructors, so the linked REL hash differs (W4 vendor) |
 | `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 90.8 | callback install: same lazy-init checks, fn_801361BC registration and table capture; GC/2.7 keeps the counted local in a register where retail homes it to a stack slot (W4 vendor) |
 | `rel/rel_1db3a0.cpp` | `fn_1_1DB3A0` | 288 | 92.2 | timer timestamp: same stamp/delta computation, flag byte and callback; register colouring and the slot60 argument setup differ (W4 vendor) |
 | `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 95.5 | config build and object init: same field overrides, handle copy and calls; float register allocation differs (W4 vendor) |
@@ -1984,7 +1976,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e0b24.cpp` | `fn_1_1E0B24` | 1140 | 84.9 | alpha update: same curve evaluation, stamp tracking, masked writes and vector push/pop; register colouring differs (W4 vendor) |
 | `rel/rel_1e0f98.cpp` | `fn_1_1E0F98` | 272 | 74.1 | list rebuild: same walk, identity slot74 and appends; scheduling differs (W4 vendor) |
 | `rel/rel_1e10a8.cpp` | `fn_1_1E10A8` | 304 | 87.7 | list clears: same release/zero/count sequence for both lists; scheduling differs (W4 vendor) |
-| `rel/rel_1e11d8.cpp` | `fn_1_1E11D8` | 1144 | 80.4 | recursive scene walk: same cast checks, appends, swaps and recursion from the draft (helper signatures in the 0xE9xxx range are placeholders); register colouring differs (W4 vendor) |
+| `rel/rel_1e11d8.cpp` | `fn_1_1E11D8` | 1144 | 83.9 | recursive scene walk: same cast checks, appends, swaps and recursion from the draft (helper signatures in the 0xE9xxx range are placeholders); register colouring differs (W4 vendor) |
 | `rel/rel_1e1650.cpp` | `fn_1_1E1650` | 84 | 95.0 | item swap: same bounds checks and swap; scheduling differs (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | quad-strip mesh build: same six-corner pattern and slot calls; register colouring and mesh reloads differ (W4 vendor) |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
@@ -2140,7 +2132,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_176c14.cpp` | `fn_1_176C14` | 104 | 95.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_176c7c.cpp` | `fn_1_176C7C` | 244 | 72.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_176d70.cpp` | `fn_1_176D70` | 160 | 39.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_176d70.cpp` | `fn_1_176E10` | 360 | 83.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_176d70.cpp` | `fn_1_176E10` | 360 | 83.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_176f78.cpp` | `fn_1_176F78` | 316 | 79.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_1770b4.cpp` | `fn_1_1770B4` | 716 | 72.2 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_177380.cpp` | `fn_1_177380` | 112 | 83.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
@@ -2151,11 +2143,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_177cb8.cpp` | `fn_1_177E24` | 164 | 81.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_177ec8.cpp` | `fn_1_177EC8` | 580 | 74.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_17810c.cpp` | `fn_1_178154` | 240 | 68.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_178244.cpp` | `fn_1_178244` | 108 | 68.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_178244.cpp` | `fn_1_178244` | 108 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 99.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_1783d0.cpp` | `fn_1_1783D0` | 332 | 67.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_1783d0.cpp` | `fn_1_17851C` | 672 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_1787bc.cpp` | `fn_1_1787BC` | 376 | 79.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
+| `rel/rel_1787bc.cpp` | `fn_1_1787BC` | 376 | 75.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_178934.cpp` | `fn_1_178934` | 108 | 96.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_179a40.cpp` | `fn_1_179A40` | 248 | 43.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_179f34.cpp` | `fn_1_179F34` | 184 | 43.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
@@ -2171,7 +2163,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_17a924.cpp` | `fn_1_17A924` | 280 | 62.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_17a924.cpp` | `fn_1_17AA94` | 344 | 90.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_17ad7c.cpp` | `fn_1_17ADBC` | 68 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
-| `rel/rel_17ae08.cpp` | `fn_1_17AEA8` | 156 | 93.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_17b248.cpp` | `fn_1_17B248` | 408 | 97.9 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
 | `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
@@ -2225,8 +2216,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_186e54.cpp` | `fn_1_186E54` | 92 | 90.6 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186e54.cpp` | `fn_1_186EB0` | 68 | 75.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186e54.cpp` | `fn_1_186F1C` | 84 | 80.4 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
-| `rel/rel_186e54.cpp` | `fn_1_186FB8` | 12 | 96.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
-| `rel/rel_186e54.cpp` | `fn_1_186FC4` | 12 | 96.7 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186e54.cpp` | `fn_1_186FD0` | 88 | 68.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_187528.cpp` | `fn_1_187528` | 188 | 95.4 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
 | `rel/rel_1877ac.cpp` | `fn_1_1877AC` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
@@ -2379,10 +2368,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_205334.cpp` | `fn_1_205334` | 92 | 98.0 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205390.cpp` | `fn_1_205390` | 120 | 97.0 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205430.cpp` | `fn_1_205430` | 788 | 89.2 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
-| `rel/rel_205744.cpp` | `fn_1_205744` | 396 | 74.2 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
+| `rel/rel_205744.cpp` | `fn_1_205744` | 396 | 92.5 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_2058D0` | 260 | 96.9 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_2059D4` | 1148 | 73.4 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
-| `rel/rel_205744.cpp` | `fn_1_205E50` | 392 | 76.6 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
+| `rel/rel_205744.cpp` | `fn_1_205E50` | 392 | 94.3 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_205FD8` | 544 | 86.8 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_2061F8` | 416 | 87.9 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_206398` | 56 | 99.3 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
@@ -2570,7 +2559,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_220954.cpp` | `fn_1_X00220954` | 448 | 80.6 | validated holder dispatch: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_220b3c.cpp` | `fn_1_220B3C` | 112 | 85.3 | static initializer float limits: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_220c20.cpp` | `fn_1_220C20` | 416 | 74.1 | create/notify/drain/append: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_220f5c.cpp` | `fn_1_220F5C` | 416 | 86.9 | grow list + slot notify: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_220f5c.cpp` | `fn_1_220F5C` | 416 | 87.8 | grow list + slot notify: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_221150.cpp` | `fn_1_221220` | 628 | 98.8 | instantiate 0x80 + destructor: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22166c.cpp` | `fn_1_22166C` | 644 | 96.7 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_221cb0.cpp` | `fn_1_221CB0` | 544 | 96.8 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -2584,7 +2573,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_224060.cpp` | `fn_1_224060` | 324 | 93.5 | config queries + descriptor build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_224060.cpp` | `fn_1_2241A4` | 552 | 86.5 | config queries + descriptor build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_224060.cpp` | `fn_1_2244E8` | 100 | 98.8 | config queries + descriptor build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_22454c.cpp` | `fn_1_22454C` | 584 | 82.0 | config queries + descriptor build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_22454c.cpp` | `fn_1_22454C` | 584 | 82.8 | config queries + descriptor build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_224930.cpp` | `fn_1_224930` | 592 | 86.1 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_224930.cpp` | `fn_1_224B80` | 880 | 88.7 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_224930.cpp` | `fn_1_224EF0` | 444 | 87.0 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -3265,7 +3254,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2659e8.cpp` | `fn_1_265E24` | 408 | 83.4 | unlink: hash erase, fn_1_97CE0 list erase, field frees, counter check returns 2; scheduling differs (W10 vendor) |
 | `rel/rel_2659e8.cpp` | `fn_1_265FBC` | 240 | 91.3 | ctor: stamp chain, fn_1_2325D4, fn_1_266E30/fn_1_266EB0 inits, zeroed counters; scheduling differs (W10 vendor) |
 | `rel/rel_26e990.cpp` | `fn_1_26E990` | 100 | 89.4 | 12-float copy loop (retail unrolls); scheduling differs (W10 vendor) |
-| `rel/rel_26e9f4.cpp` | `fn_1_26E9F4` | 120 | 72.2 | slot-15 gate dispatching to fn_1_26EA6C; scheduling differs (W10 vendor) |
+| `rel/rel_26e9f4.cpp` | `fn_1_26E9F4` | 120 | 71.0 | slot-15 gate dispatching to fn_1_26EA6C; scheduling differs (W10 vendor) |
 | `rel/rel_26e9f4.cpp` | `fn_1_26EA6C` | 2788 | 57.9 | contact solver: three candidate-list branches, per-triangle distance tests, fn_1_274AA0 record appends; scheduling differs (W10 vendor) |
 | `rel/rel_26e9f4.cpp` | `fn_1_26F550` | 224 | 83.5 | fallback append: user callback gate, fn_1_2632EC pair appends; scheduling differs (W10 vendor) |
 | `rel/rel_26f630.cpp` | `fn_1_26F630` | 104 | 83.9 | vec3 fetch from arg1+0x174 with ambient fourth lane; scheduling differs (W10 vendor) |
@@ -3883,11 +3872,11 @@ near zero even for identical instruction sequences.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 14.9 | eight box corners transformed by the +0x1DC matrix basis rows with the same fold order per corner; mwcc schedules the paired loads/stores and colours the float temporaries differently (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010D054` | 612 | 77.1 | eight box corners transformed by the +0x1DC matrix basis rows with the same fold order per corner; mwcc schedules the paired loads/stores and colours the float temporaries differently (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010D2B8` | 3040 | 31.3 | clip-plane classification: all-negative-w early-out, per-corner six-bit sign masks accumulated OR/AND over the eight corners, and the lbl_80218260-scaled retry returning 5; same constants and returns 1/2/3/5, but mwcc's register allocation for the unrolled sign-bit extractions differs throughout (audit: one aligned li) |
 | `ig/igA_8010D00C.cpp` | `fn_8010DE98` | 404 | 88.0 | meta-slot entry lookup through +0x44/+0x10 with the index/last/fallback picker, +0x21C/+0x220 cache check refreshing via fn_8010D00C, corner transform and classify; register allocation and scheduling differ (audit clean) |
 | `ig/igA_8010D00C.cpp` | `fn_8010E02C` | 380 | 63.6 | modes 1/5 swap the lbl_8023F720 dispatch object into the +0x1C holder with addRef/release both ways and dispatch through the +0x10 table, mode 3 dispatches directly; only scheduling of the return-value setup differs (audit clean) |
-| `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 0.0 | flag 0x200 gate, virtual slot 0x4C answer equal to lbl_80239928 selecting the +0x0C object or the reset +0x1D8 box rebuilt by fn_800B106C, then fn_8010DE98/fn_8010E02C; defined before its callees so mwcc cannot inline them (retail calls), register allocation differs (audit clean) |
+| `ig/igA_8010D00C.cpp` | `fn_8010E1A8` | 256 | 74.1 | flag 0x200 gate, virtual slot 0x4C answer equal to lbl_80239928 selecting the +0x0C object or the reset +0x1D8 box rebuilt by fn_800B106C, then fn_8010DE98/fn_8010E02C; defined before its callees so mwcc cannot inline them (retail calls), register allocation differs (audit clean) |
 | `ig/igMeta_80136080.cpp` | `fn_80136080` | 204 | 92.2 | handler dispatch: flag byte at +8 gates the handler at +0xC (0/meta-match falls through to the +0x1C table dispatch indexed by obj+0x18, other non-2 returns 0, 2 goes through the lbl_80240A60 meta check to fn_801362B8 mapped 2->2 else 0); same 51 instructions, GC/2.7 schedules the entry `mr r29,r3`/`mr r30,r4` before the flag load where retail loads the flag first (audit clean) |
 | `auto/tu_0846cc.cpp` | `fn_1_846CC` | 308 | 95.6 | same fn_1_84000 calls, row stride 0xF and switch arms; register allocation/scheduling differ |
 | `auto/tu_0846cc.cpp` | `fn_1_84800` | 600 | 93.1 | same nested-switch counting and fn_1_84000 calls; register allocation/scheduling differ |
@@ -5024,14 +5013,10 @@ near zero even for identical instruction sequences.
 | `ig/igA_8006BBC0.cpp` | `fn_8006BC70` | 228 | 37.6 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BDC0` | 132 | 87.2 | from the runtime-verify waves; see the unit header |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CD3C` | 80 | 0.0 | as `fn_8006C988` in this unit: guard + vtable +0x58 call; GC/2.7 schedules the buffer reload differently |
-| `runtime/MSL_C/printf_fmt.c` | `double2hex` | 824 | 89.6 | as `double2hex_8007A72C` in this unit: same %a formatting logic (__num2dec INF/NAN checks, hex digit loop, exponent via long2str); retail pools the INF/NAN strings in .rodata (@stringBase0, lis/addi per use) and copies exp_format by value into the long2str call, ours keeps the strings in .sdata2 (SDA21 refs, -str readonly split TU) and passes &exp_format to the pointer-shaped long2str (audit: stringBase0 references) |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF1C` | 56 | 98.2 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF54` | 64 | 99.4 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.8 | box vs box: same two `fn_800B0F38` calls (arg0, point or corner) and `fn_800B1010` fallback, 2/1/0 result |
 | `ig/igA_800AF860.cpp` | `fn_800AF968` | 164 | 0.0 | as `fn_800AF860` in this unit: weighted skinning: out = sum_j w_j * (pos * M_j + t_j) with the w > threshold skip; same three rows and stride, mwcc schedules the fmadd chains differently |
-| `sdk/sdk_8017a9c8.cpp` | `ClearArena` | 296 | 58.4 | as `__AXGetCurrentProfile` in this unit: mod and the index reload order differ from retail |
-| `sdk/sdk_8017a9c8.cpp` | `InquiryCallback` | 60 | 81.6 | as `__AXGetCurrentProfile` in this unit: mod and the index reload order differ from retail |
-| `sdk/sdk_8017af14.cpp` | `OSExceptionInit` | 640 | 52.9 | as `OSExceptionInit_8017AF14` in this unit: the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
 | `rel/rel_a99c.cpp` | `fn_1_A99C` | 108 | 73.0 | as `fn_1_AA38` in this unit: sign-magnitude bit writer (magnitude bits with byte-aligned fast path, then sign bit); one instruction fewer and the byte RMW address is formed differently; behaviour identical |
 | `rel/rel_132c8.cpp` | `fn_1_13830` | 152 | 99.7 | as `fn_1_132C8` in this unit: same calls, offsets and branches in retail order (name/texture table loader and 4-viewport camera set); register allocation and constant/loop-counter scheduling differ (audit clean or only reordered immediates) |
 | `rel/rel_20900.cpp` | `fn_1_20900` | 16 | 68.8 | from the runtime-verify waves; see the unit header |
@@ -5176,3 +5161,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_28a89c.cpp` | `fn_1_28A89C` | 8 | 0.0 | as `fn_1_28A914` in this unit: deleting dtor: vt 3683C/3663C/33E84, fn_1_2A6B1C twice (W11 audio) |
 | `rel/rel_28dee0.cpp` | `fn_1_28E0E8` | 132 | 0.0 | as `fn_1_28DEE0` in this unit: fn_1_28EB44 setup, vec4 copy + __frsqrte normalize, slot 0x20 (W11 audio) |
 | `rel/rel_28eb44.cpp` | `fn_1_28F0F0` | 48 | 0.0 | as `fn_1_28EB44` in this unit: ctor: fn_1_28EC48 base, vt 3683C, copy 12 floats from arg3 (W11 audio) |
+| `rel/rel_274530.cpp` | `fn_1_274530` | 336 | 27.2 | mwcc keeps the copy loop rolled where retail unrolls it 8x, and the no-op destructor walk over the vacated tail is not reproduced |
+| `rel/rel_274794.cpp` | `fn_1_274794` | 388 | 64.5 | mwcc keeps the element copy loop rolled where retail unrolls it, and the local swap order differs |
+| `rel/rel_274794.cpp` | `fn_1_274918` | 392 | 37.1 | mwcc keeps the 0x80-byte body copy rolled and schedules the field loads differently; the vtable call and the flag -1 match |
+| `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |

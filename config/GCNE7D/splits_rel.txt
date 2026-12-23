@@ -20644,13 +20644,19 @@ rel/equiv_2734dc.cpp:
 	.text       start:0x002734DC end:0x002736D4
 
 auto/tu_2736d4.cpp:
-	.text       start:0x002736D4 end:0x00274680
+	.text       start:0x002736D4 end:0x00274530
+
+rel/rel_274530.cpp:
+	.text       start:0x00274530 end:0x00274680
 
 rel/equiv_274680.cpp:
 	.text       start:0x00274680 end:0x00274794
 
-auto/tu_274794.cpp:
-	.text       start:0x00274794 end:0x002759A4
+rel/rel_274794.cpp:
+	.text       start:0x00274794 end:0x00275578
+
+auto/tu_275578.cpp:
+	.text       start:0x00275578 end:0x002759A4
 
 rel/twins/t_2759a4.cpp:
 	.text       start:0x002759A4 end:0x00275B84

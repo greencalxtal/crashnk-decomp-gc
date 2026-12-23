@@ -339,22 +339,14 @@ def _start(con, job, t, slots, claude_ok, fresh, dry, pinned=None):
 
 # ---------------------------------------------------------------- integration
 def maybe_integrate(con):
-    c = cfg()["integrate"]
+    """Start the train when a job waits; a running one takes the new jobs itself."""
     ready = jobs(con, "status='done'")
-    last = kv_get(con, "last_integrate", 0)
-    running = kv_get(con, "integrate_pid")
-    if running and workers.alive(running):
-        return
-    if len(ready) < c["min_ready_jobs"] or now() - last < 60 * c["every_minutes"]:
-        return
-    if integrating():
+    if not ready or integrating():
         return
     LOGS.mkdir(parents=True, exist_ok=True)
     out = open(LOGS / "integrate.log", "a")
     p = subprocess.Popen([sys.executable, str(Path(__file__).with_name("integrate.py"))],
                          cwd=MAIN_CHECKOUT, stdout=out, stderr=subprocess.STDOUT, start_new_session=True)
-    kv_set(con, "integrate_pid", p.pid)
-    kv_set(con, "last_integrate", now())
     log(f"integration started (pid {p.pid}, {len(ready)} ready jobs)")
 
 
