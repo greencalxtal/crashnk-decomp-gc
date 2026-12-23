@@ -45,6 +45,21 @@ def struct_self_check():
     assert fields == [(0, 4, "data"), (4, 4, "dtor"), (8, 4, "count"),
                       (12, 8, "hooks"), (20, 4, "cap"), (24, 4, "items")], fields
     print("audit_equiv struct self-check: ok")
+    equivalent_calls_self_check()
+
+
+def equivalent_calls_self_check():
+    # keyword options after the name (cflags lists with nested parens) must not
+    # hide the call or its src_dir
+    cfg = ('Equivalent("rel/a.cpp"),\n'
+           'Equivalent("rel/rel_270648.cpp", cflags=[*f, "-use_lmw_stmw on"]),\n'
+           'Equivalent("runtime/P.c", cflags=[x for x in y if x not in ("-str","r")]),\n'
+           'Equivalent("auto/tu_2a88b8.cpp", src_dir="src/rel", cflags=f),\n'
+           'Equivalent("ig/b.cpp", src_dir="src/ig"),\n')
+    assert list(a.equivalent_calls(cfg)) == [
+        ("rel/a.cpp", ""), ("rel/rel_270648.cpp", ""), ("runtime/P.c", ""),
+        ("auto/tu_2a88b8.cpp", "src/rel"), ("ig/b.cpp", "src/ig")]
+    print("audit_equiv Equivalent-call self-check: ok")
 
 
 if __name__ == "__main__":

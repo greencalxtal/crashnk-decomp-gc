@@ -881,12 +881,24 @@ def changed_sources(rev):
     return paths
 
 
+def equivalent_calls(text):
+    """(src, src_dir) of every Equivalent("...", ...) call; other keyword
+    arguments (cflags=[...] etc.) may follow, so the call is read to its
+    balanced closing parenthesis before looking for src_dir."""
+    for m in re.finditer(r'Equivalent\("([^"]+)"', text):
+        depth, i = 1, m.end()
+        while i < len(text) and depth:
+            depth += {"(": 1, ")": -1}.get(text[i], 0)
+            i += 1
+        args = text[m.end():i]
+        sd = re.search(r'\bsrc_dir\s*=\s*"([^"]*)"', args)
+        yield m[1], (sd[1] if sd else "")
+
+
 def equivalent_units():
     text = CONFIGURE.read_text()
     out = []
-    for m in re.finditer(r'Equivalent\("([^"]+)"(?:,\s*src_dir="([^"]*)")?\)', text):
-        src = m[1]
-        src_dir = m[2] or ""
+    for src, src_dir in equivalent_calls(text):
         stem = re.sub(r"\.(?:cpp|c|cp)$", "", src)
         if src.startswith(("rel/", "auto/")) or "rel" in src_dir:   # auto/ is the REL carve
             asm = REL_ASM / (stem + ".s")
