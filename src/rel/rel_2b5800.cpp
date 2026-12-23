@@ -271,17 +271,17 @@ extern "C" HkTreeNode* fn_1_2B5B5C(HkTreeBuild* self, HkTreeNode* parent, HkEntr
             self->src, e, ents->list, ents->count, slot, slot + 4);
     }
 
-    u32 l18 = 0;
-    u32 l1C = 0;
+    // fn_1_2B6EC0 reads slot[0] and slot[1] as consecutive floats: one array.
+    u32 l18[2] = {0, 0};
     for (s32 j = 3; j < self->n2C; j++) {
         HkElem* e = (HkElem*)(self->base30 + j * 0x20);
         if (e->v10 > node->thrA) {
             break;
         }
         ((void (*)(void*, void*, u32*, s32, void*, void*))VSLOT(self->src, 5))(
-            self->src, e, ents->list, ents->count, &l18, &l1C);
+            self->src, e, ents->list, ents->count, &l18[0], &l18[1]);
         fn_1_2B620C(ents->list, ents->count);
-        fn_1_2B6EC0(self, node, e, ents, &l18, depth);
+        fn_1_2B6EC0(self, node, e, ents, l18, depth);
     }
 
     tree_init_ranges(node);
