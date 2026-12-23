@@ -3041,8 +3041,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB4F0` | 920 | 69.8 | group average + A72A0/A6F18/A6FB8/A8D9C loop, fade clamp tail; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB888` | 244 | 72.0 | ctor: zero fields then two 80134B3C assigns; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB97C` | 268 | 93.9 | dtor: guarded double releases + s16 free; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CBA88` | 844 | 66.7 | countdown loop with sign26618 switches, buf fan-out; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CBDD4` | 732 | 46.3 | even/odd dir single-shot: (lowbit^signbit)-signbit test, buf fan-out; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cabd0.cpp` | `fn_1_1CBA88` | 844 | 70.7 | countdown loop with sign26618 switches, buf fan-out; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cabd0.cpp` | `fn_1_1CBDD4` | 732 | 94.4 | even/odd dir single-shot: (lowbit^signbit)-signbit test, buf fan-out; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC0B0` | 516 | 83.7 | FONT tag test (0x464F4E54), 1E5148/147CD8, 1E4284 x2; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC2B4` | 436 | 87.4 | attach: CC0B0 pre-call, chain-mode early return, CBDD4 tail; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC468` | 1300 | 72.9 | builder: five creator objects slot74, DE390 buf verts, slot90/94; scheduling differs (W10 rel-audio) |

@@ -271,21 +271,6 @@ static inline void refRelease(void* p) {
     }
 }
 
-static inline f32 sign26618(s32 dir) {
-    char* cfg = lbl_1_data_26618;
-
-    switch (dir) {
-    case 0:
-        return *(f32*)(cfg + 0xC);
-    case 1:
-        return -*(f32*)(cfg + 0xC);
-    case 2:
-        return *(f32*)(cfg + 0x10);
-    default:
-        return -*(f32*)(cfg + 0x10);
-    }
-}
-
 static inline void pushCCD08(Pool* pool, s32 id, void* vecObj) {
     s32 idx = pool->next34;
     void* dst;
@@ -684,123 +669,128 @@ extern "C" Entry* fn_1_1CB97C(Entry* entry, s16 arg1) {
     return entry;
 }
 
-extern "C" void fn_1_1CBA88(Entry* entry) {
-    if (entry->verts0 == 0 || entry->f14 == 0) {
+// Field access used by the two vertex passes.
+#define W(p, o) (*(u32*)((u8*)(p) + (o)))
+#define S(p, o) (*(s32*)((u8*)(p) + (o)))
+#define F(p, o) (*(f32*)((u8*)(p) + (o)))
+#define P(p, o) (*(void**)((u8*)(p) + (o)))
+#define VSLOT(o, slot) (*(void**)(*(u8**)(o) + (slot)))
+#define DF(o) (*(f32*)(lbl_1_data_26618 + (o)))
+#define DS(o) (*(s32*)(lbl_1_data_26618 + (o)))
+#define TF(o) (*(f32*)(lbl_80239B10 + (o)))
+#define KF(k) ((k) == 0 ? DF(0xC) : (k) == 1 ? -DF(0xC) : (k) == 2 ? DF(0x10) : -DF(0x10))
+// KF: per-kind signed scale, kinds 0/1 use +/-D+0xC, kinds 2/3 use +/-D+0x10.
+
+extern "C" void fn_1_1CBA88(Entry* self) {
+    f32 f29, f30, f31, f2, t;
+    s32 k, x, sv, step2;
+    u32 n6;
+    s32 i, j;
+    u8* vp;
+    VertBuf it;
+    void* g;
+    void* q;
+    void* m;
+    void* rr;
+
+    if (W(self, 0) == 0) {
         return;
     }
-    {
-        s32 step = *(s32*)((char*)*(void**)((char*)lbl_1_bss_84C0 + 8) + 8);
-        f32 f31v;
-        f32 f30v = *(f32*)(lbl_80239B10 + 4);
-        f32 f29v = *(f32*)(lbl_80239B10 + 8);
-        char* cfg = lbl_1_data_26618;
-        void* src;
-        void* sub;
-        VertBuf buf;
-        u32 n;
-        s32 i;
+    if (P(self, 0x14) == 0) {
+        return;
+    }
+    f30 = TF(4);
+    f29 = TF(8);
+    g = lbl_1_bss_84C0;
+    q = P(g, 8);
+    sv = S(q, 8);
+    k = S(self, 0xC);
+    f2 = KF(k);
+    S(self, 0x10) = S(self, 0x10) - sv;
+    f31 = (f32)sv * f2;
+    while (S(self, 0x10) < 0) {
+        x = S(self, 0x10);
+        k = S(self, 0xC);
+        f2 = KF(k);
+        f31 = (f32)x * f2 + f31;
+        S(self, 0xC) = k + (k == 3 ? -3 : 1);
+        k = S(self, 0xC);
+        f2 = KF(k);
+        f31 = (f32)(-x) * f2 + f31;
+        step2 = (k >= 2) ? DS(4) : DS(0);
+        S(self, 0x10) = S(self, 0x10) + step2;
+    }
 
-        f31v = (f32)step * sign26618(*(s32*)&entry->fC);
-        *(s32*)&entry->f10 = *(s32*)&entry->f10 - step;
-        while (*(s32*)&entry->f10 < 0) {
-            s32 old10 = *(s32*)&entry->f10;
-            s32 dir = *(s32*)&entry->fC;
-            s32 ndir;
-            s32 incr;
-
-            f31v = f31v + (f32)old10 * sign26618(dir);
-            ndir = dir + (dir == 3 ? -3 : 1);
-            entry->fC = (u32)ndir;
-            f31v = f31v + (f32)(-old10) * sign26618(ndir);
-            incr = (ndir < 2) ? *(s32*)(cfg + 0) : *(s32*)(cfg + 4);
-            *(s32*)&entry->f10 = *(s32*)&entry->f10 + incr;
-        }
-        src = entry->src8;
-        sub = *(void**)((char*)src + 0xC);
-        fn_800D84A4(&buf);
-        buf.f0 = 0;
-        buf.f4 = 0;
-        buf.f8 = 0;
-        buf.fC = *(s32*)((char*)sub + 0xC);
-        {
-            void** vt = *(void***)sub;
-            ((void (*)(void*, void*, s32))vt[0x60 / 4])(sub, &buf, 0);
-        }
-        n = *(u32*)((char*)sub + 0xC) / 6;
-        for (i = 0; i < (s32)n; i++) {
-            f32 factor = ((f32)((s32)n - 1) * lbl_1_rodata_171C0) - (f32)i;
-            f32* v = (f32*)((char*)buf.verts10 + i * 6 * buf.stride14);
-            s32 j;
-
-            for (j = 0; j < 6; j++) {
-                v[0] += f31v * factor;
-                v[1] += f30v * factor;
-                v[2] += f29v * factor;
-                v = (f32*)((char*)v + buf.stride14);
-            }
-        }
-        {
-            void** vt = *(void***)sub;
-            ((void (*)(void*, void*, s32))vt[0x64 / 4])(sub, &buf, 0);
+    m = P(self, 8);
+    rr = P(m, 0xC);
+    fn_800D84A4(&it);
+    it.f0 = 0;
+    it.f4 = 0;
+    it.f8 = 0;
+    it.fC = S(rr, 0xC);
+    ((void (*)(void*, void*, s32))VSLOT(rr, 0x60))(rr, &it, 0);
+    n6 = (u32)S(rr, 0xC) / 6U;
+    f32 base = (f32)((s32)n6 - 1) * lbl_1_rodata_171C0;
+    vp = (u8*)it.verts10;
+    for (i = 0; i < (s32)n6; i++) {
+        t = base - (f32)i;
+        for (j = 0; j < 6; j++) {
+            F(vp, 0) = F(vp, 0) + f31 * t;
+            F(vp, 4) = F(vp, 4) + f30 * t;
+            F(vp, 8) = F(vp, 8) + f29 * t;
+            vp += it.stride14;
         }
     }
+    ((void (*)(void*, void*, s32))VSLOT(rr, 0x64))(rr, &it, 0);
 }
 
-extern "C" void fn_1_1CBDD4(Entry* entry) {
-    if (entry->verts0 == 0 || entry->f14 == 0) {
+extern "C" void fn_1_1CBDD4(Entry* self) {
+    f32 f29, f30, f31, f2, t;
+    s32 k, i, j;
+    u32 n6;
+    u8* vp;
+    VertBuf it;
+    void* m;
+    void* rr;
+
+    if (W(self, 0) == 0) {
         return;
     }
-    {
-        s32 dir = *(s32*)&entry->fC;
-        u32 udir = (u32)dir;
-        u32 signbit = udir >> 31;
-        u32 lowbit = udir & 1;
-        f32 f29v;
-        f32 f31v = *(f32*)(lbl_80239B10 + 4);
-        f32 f30v = *(f32*)(lbl_80239B10 + 8);
-        char* cfg = lbl_1_data_26618;
-        void* src;
-        void* sub;
-        VertBuf buf;
-        u32 n;
-        s32 i;
+    if (P(self, 0x14) == 0) {
+        return;
+    }
+    k = S(self, 0xC);
+    f31 = TF(4);
+    f30 = TF(8);
+    if ((k & 1) == 0) {
+        f2 = KF(k);
+        s32 target = (k > 1) ? DS(4) : DS(0);
+        f29 = (f32)(target - S(self, 0x10)) * f2;
+    } else {
+        f29 = (f32)(-S(self, 0x10)) * KF(k);
+    }
 
-        if (((lowbit ^ signbit) - signbit) == 0) {
-            s32 incr = (dir <= 1) ? *(s32*)(cfg + 0) : *(s32*)(cfg + 4);
-
-            f29v = (f32)(incr - *(s32*)&entry->f10) * sign26618(dir);
-        } else {
-            f29v = (f32)(-(s32)*(s32*)&entry->f10) * sign26618(dir);
-        }
-        src = entry->src8;
-        sub = *(void**)((char*)src + 0xC);
-        fn_800D84A4(&buf);
-        buf.f0 = 0;
-        buf.f4 = 0;
-        buf.f8 = 0;
-        buf.fC = *(s32*)((char*)sub + 0xC);
-        {
-            void** vt = *(void***)sub;
-            ((void (*)(void*, void*, s32))vt[0x60 / 4])(sub, &buf, 0);
-        }
-        n = *(u32*)((char*)sub + 0xC) / 6;
-        for (i = 0; i < (s32)n; i++) {
-            f32 factor = ((f32)((s32)n - 1) * lbl_1_rodata_171C0) - (f32)i;
-            f32* v = (f32*)((char*)buf.verts10 + i * 6 * buf.stride14);
-            s32 j;
-
-            for (j = 0; j < 6; j++) {
-                v[0] += f29v * factor;
-                v[1] += f31v * factor;
-                v[2] += f30v * factor;
-                v = (f32*)((char*)v + buf.stride14);
-            }
-        }
-        {
-            void** vt = *(void***)sub;
-            ((void (*)(void*, void*, s32))vt[0x64 / 4])(sub, &buf, 0);
+    m = P(self, 8);
+    rr = P(m, 0xC);
+    fn_800D84A4(&it);
+    it.f0 = 0;
+    it.f4 = 0;
+    it.f8 = 0;
+    it.fC = S(rr, 0xC);
+    ((void (*)(void*, void*, s32))VSLOT(rr, 0x60))(rr, &it, 0);
+    n6 = (u32)S(rr, 0xC) / 6U;
+    f32 base = (f32)((s32)n6 - 1) * lbl_1_rodata_171C0;
+    vp = (u8*)it.verts10;
+    for (i = 0; i < (s32)n6; i++) {
+        t = base - (f32)i;
+        for (j = 0; j < 6; j++) {
+            F(vp, 0) = F(vp, 0) + f29 * t;
+            F(vp, 4) = F(vp, 4) + f31 * t;
+            F(vp, 8) = F(vp, 8) + f30 * t;
+            vp += it.stride14;
         }
     }
+    ((void (*)(void*, void*, s32))VSLOT(rr, 0x64))(rr, &it, 0);
 }
 
 extern "C" void fn_1_1CC0B0(Entry* entry) {
