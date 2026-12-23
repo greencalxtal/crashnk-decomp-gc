@@ -3023,3 +3023,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 67.6 | retail keeps the string base in a third saved register (savegpr_29 frame); same calls and arguments |
 | `rel/rel_1db248.cpp` | `fn_1_1DB248` | 64 | 99.4 | register/scheduling difference |
 | `rel/rel_1db248.cpp` | `fn_1_1DB288` | 48 | 98.3 | floats written through the extern .bss base instead of file statics |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 90.8 | register allocation and reload order |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 79.2 | register allocation (retail uses savegpr_24 frame) and evaluation order of the 64-bit time |
