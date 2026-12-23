@@ -3755,3 +3755,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E7A4` | 264 | 99.8 | every store is in retail order; mwcc swaps two register pairs (r6/r7, r0/r7) |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E8AC` | 108 | 96.3 | retail repeats the null test (second beq on the same cr0), mwcc folds it away |
+| `rel/rel_26e990.cpp` | `fn_1_26E990` | 100 | 89.4 | twelve float copies, mwcc uses other FPR pairs than the retail lfs f1/f0 interleave |
+| `rel/rel_26e990.cpp` | `fn_1_26E9F4` | 120 | 71.0 | same vtable slot call and tail call, mwcc picks other registers and frame |
+| `rel/rel_26e990.cpp` | `fn_1_26EA6C` | 2788 | 3.0 | retail three triangle loops are one helper here (tri_contact, tri_step, sweep_hits/list/pairs): same callees and argument order, frame and register allocation differ |
+| `rel/rel_26e990.cpp` | `fn_1_26F550` | 224 | 57.4 | same callback test and pair push, branch layout and registers differ |
