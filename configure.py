@@ -2054,6 +2054,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("sdk/sdk_8017a668.cpp"),
             Equivalent("sdk/sdk_8017a9c8.cpp"),
             Equivalent("sdk/sdk_8017b194.cpp"),
+            Equivalent("sdk/sdk_8017af14.cpp"),
         ],
     },
     {

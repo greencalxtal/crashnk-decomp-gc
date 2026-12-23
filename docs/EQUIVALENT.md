@@ -3251,3 +3251,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a9c8.cpp` | `InquiryCallback_8017AB60` | 60 | 0.0 | compare written as an if/else, retail uses the same stores with a different branch layout |
 | `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
 | `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
+| `sdk/sdk_8017af14.cpp` | `OSExceptionInit_8017AF14` | 640 | 0.0 | the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
