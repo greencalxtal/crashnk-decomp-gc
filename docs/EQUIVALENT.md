@@ -3567,3 +3567,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b74e4.cpp` | `fn_1_2B74E4` | 68 | 99.4 | r4/r6 register choice in the vtable store |
 | `rel/rel_2b75a0.cpp` | `fn_1_2B75A0` | 108 | 93.9 | rodata base register and constant load order differ |
 | `rel/rel_2b763c.cpp` | `fn_1_2B763C` | 404 | 94.0 | scheduling of the pair construction (indexed lhzx) |
+| `rel/rel_9ff2c.cpp` | `fn_1_9FF2C` | 108 | 84.3 | vtable slot 0x1C load and the r0 result copy are scheduled differently by mwcc; same virtual call, same arguments, same early return |
+| `rel/rel_9ffe0.cpp` | `fn_1_9FFE0` | 148 | 87.4 | owner/parent/position stores and the fn_1_5792C flag are the retail ones; mwcc orders the register moves and the memset setup differently |
+| `rel/rel_9ffe0.cpp` | `fn_1_A00D4` | 124 | 65.3 | ring-buffer timer step: same calls and stores; mwcc uses a signed range test and a different base register for the clock object |
+| `rel/rel_9ffe0.cpp` | `fn_1_A0150` | 40 | 99.0 | indexed read with the same range test; mwcc picks different scratch registers for the shift |
+| `rel/rel_a0214.cpp` | `fn_1_A0214` | 268 | 75.1 | three find_match lookups on the 4A07C/4A034/4A164 globals, same calls and stores; mwcc orders the blocks differently |
+| `rel/rel_a0214.cpp` | `fn_1_A0320` | 456 | 44.9 | same position copy and cos/sin rotation as retail; the w components and the unset stack slot are written as 0; the psq FP save area is mwcc codegen |
+| `rel/rel_a0214.cpp` | `fn_1_A04E8` | 852 | 53.0 | same iterator walk, distance threshold, cursor advance over the stage table and fn_1_9F264 update; nested walk restructured by mwcc; unset FP and stack slots written as 0 |
+| `rel/rel_a0910.cpp` | `fn_1_A0910` | 332 | 42.4 | same stage-entry copy and cos/sin rotation as retail; unset w components and stack slot written as 0; mwcc FP save area differs |
+| `rel/rel_a0910.cpp` | `fn_1_A0A5C` | 808 | 0.0 | same nearest-record search over the stage table and object list, same output block as A0910; mwcc restructures the nested walk and the record loop; unset slots written as 0 |
+| `rel/rel_a0efc.cpp` | `fn_1_A0EFC` | 788 | 48.2 | same four-stage record search, list walk, max-distance choice and cos/sin output as retail; mwcc loop shape and register use differ; unset w components and stack slot written as 0 |
