@@ -25,10 +25,12 @@ asm u32 PPCMfhid0(void) {
     blr
 }
 
+extern "C" {
 asm void fn_8016B0E0(register u32 val) {
     nofralloc
     mtspr HID0, r3
     blr
+}
 }
 
 asm u32 PPCMfl2cr(void) {
