@@ -3367,3 +3367,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
 | `rel/rel_1914d8.cpp` | `fn_1_1914D8` | 340 | 76.3 | retail addi carries the 0x3F0 table offset; mwcc folds it into the reloc addend, same ops otherwise |
 | `rel/rel_1921e4.cpp` | `fn_1_1921E4` | 340 | 76.3 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise |
+| `rel/rel_191e0c.cpp` | `fn_1_191E0C` | 692 | 74.9 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise (three 0xB20/0x21C/0x230 table offsets) |
