@@ -2043,6 +2043,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "sdk/gx/GXTev.c"),
             Object(Matching, "sdk/gx/GXPixel.c"),
             Equivalent("sdk/gx/GXDstAlpha.c"),
+            Object(Matching, "sdk/ax/AXAlloc.c"),
         ],
     },
     {
