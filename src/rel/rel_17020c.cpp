@@ -88,7 +88,7 @@ void fn_1_16AFA4(Node**, List*);
 void fn_1_16AF98(Node**, List*);
 void fn_1_169C58(Node**, List*);
 void fn_1_169C4C(Node**, List*);
-void fn_1_16A238(void*, u32, u32);
+void fn_1_16A238(void*, u32, u32, u32);
 void fn_1_16A2A0(void*, u32, u32);
 bool fn_1_16E3E8(SimSocket* self, void* data, u32 length, u32 arg, Address* addr, u8 flag);
 void fn_80006E00(void* p);
@@ -247,7 +247,7 @@ u32 fn_1_170480(Channel* self, Stream* in) {
     }
     u32 time = readValue(in, 24);
     if (self->synced)
-        fn_1_16A238(self->stats, bits >> 3, time + self->clockOffset);
+        fn_1_16A238(self->stats, bits >> 3, lbl_1_bss_49064->time, time + self->clockOffset);
     u32 sub = readValue(in, 7);
     u32 stamp = (time << 8) | sub;
     u8 flag = readBit(in);
