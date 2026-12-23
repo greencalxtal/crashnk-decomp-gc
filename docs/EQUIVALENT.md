@@ -3008,3 +3008,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e8fec.cpp` | `fn_1_1E92FC` | 64 | 92.2 | current-buffer load uses add plus lwz instead of addi plus lwzx |
 | `rel/rel_1e8fec.cpp` | `fn_1_1E933C` | 252 | 97.7 | indexed load form and register allocation |
 | `rel/rel_1e8fec.cpp` | `fn_1_1E9454` | 148 | 96.6 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 89.8 | address computation scheduling in the inlined constructor chain |
+| `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 98.3 | registry pointer and string base load scheduling |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
