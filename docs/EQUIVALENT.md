@@ -3292,3 +3292,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
 | `rel/rel_188c60.cpp` | `fn_1_188C60` | 904 | 76.7 | same calls, arguments and tags in the same order; the compiler keeps the list in another register and omits the always-true addic. non-null test of each name pointer |
+| `rel/rel_189d7c.cpp` | `fn_1_189D7C` | 1328 | 77.7 | same six entries (getters, name offsets, tags 0 4 8 0x14 0x20 0x2C) and the same order; register allocation and the removed always-true name pointer tests differ |
