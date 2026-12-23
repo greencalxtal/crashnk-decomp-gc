@@ -3950,7 +3950,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_1f689c.cpp"),
     Object(Matching, "rel/rel_1f6e48.cpp"),
     Object(Matching, "rel/rel_1f6ee4.cpp"),
-    Equivalent("rel/rel_1f7008.cpp"),
+    Object(Matching, "rel/rel_1f7008.cpp"),
     Equivalent("rel/rel_1f71e8.cpp"),
     Equivalent("rel/rel_1f7554.cpp"),
     Equivalent("rel/rel_1f7704.cpp"),
