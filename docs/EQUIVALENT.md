@@ -2860,3 +2860,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2191b4.cpp` | `vvSortableChildList_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
 | `rel/rel_2196b8.cpp` | `vvSortableChild_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
 | `rel/rel_219860.cpp` | `fn_1_219860` | 232 | 92.6 | retail keeps the string table base in a saved register; the extern array is rematerialized |
+| `rel/rel_219b64.cpp` | `fn_1_219B64` | 340 | 90.1 | meta-registry guard base is rematerialized; retail keeps it in one register |
