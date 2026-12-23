@@ -16,7 +16,17 @@ struct Pool5D288 {
     u32 volumeControl;      // 0x138 (retail lbl_1_bss_5D3C0)
     u8 pad13C[0x14C - 0x13C];
     u32 voiceGroupList;     // 0x14C
-    u8 pad150[0x264 - 0x150];
+    u32 voiceGroupMeta;     // 0x150 (retail lbl_1_bss_5D3D8)
+    u8 pad154[0x16C - 0x154];
+    u32 streamingSource;    // 0x16C (retail lbl_1_bss_5D3F4)
+    u8 pad170[0x180 - 0x170];
+    u32 streamingQueueList; // 0x180
+    u8 pad184[0x18C - 0x184];
+    u32 streamingQueue;     // 0x18C (retail lbl_1_bss_5D414)
+    u8 pad190[0x1A8 - 0x190];
+    u32 nonRefSourceList;   // 0x1A8 (retail lbl_1_bss_5D430)
+    u32 sourceList;         // 0x1AC
+    u8 pad1B0[0x264 - 0x1B0];
     u32 waveformData;       // 0x264 (retail lbl_1_bss_5D4EC)
     u8 pad268[0x288 - 0x268];
     u32 source;             // 0x288 (retail lbl_1_bss_5D510)
