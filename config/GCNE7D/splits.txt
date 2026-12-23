@@ -11472,8 +11472,14 @@ main/twins/t_80143a10.cpp:
 main/twins/t_80143b2c.cpp:
 	.text       start:0x80143B2C end:0x80143B78
 
+ig/ig_80143b78.cpp:
+	.text       start:0x80143B78 end:0x80143C38
+
 main/twins/t_80143c38.cpp:
 	.text       start:0x80143C38 end:0x80143C78
+
+ig/ig_80143c78.cpp:
+	.text       start:0x80143C78 end:0x80143D80
 
 main/twins/t_80143d80.cpp:
 	.text       start:0x80143D80 end:0x80143DA8
@@ -11483,6 +11489,9 @@ ig/igMeta_80143DA8.cpp:
 
 main/twins/t_80143ecc.cpp:
 	.text       start:0x80143ECC end:0x80143F18
+
+ig/ig_80143f18.cpp:
+	.text       start:0x80143F18 end:0x801440B8
 
 main/twins/t_801440b8.cpp:
 	.text       start:0x801440B8 end:0x801440F8
@@ -11499,6 +11508,9 @@ main/twins/t_80144194.cpp:
 main/twins/t_801442b8.cpp:
 	.text       start:0x801442B8 end:0x80144314
 
+ig/ig_80144314.cpp:
+	.text       start:0x80144314 end:0x801443E0
+
 main/twins/t_801443e0.cpp:
 	.text       start:0x801443E0 end:0x80144478
 
@@ -11513,6 +11525,9 @@ main/twins/t_801445bc.cpp:
 
 main/twins/t_80144608.cpp:
 	.text       start:0x80144608 end:0x80144668
+
+ig/ig_80144668.cpp:
+	.text       start:0x80144668 end:0x801447DC
 
 main/twins/t_801447dc.cpp:
 	.text       start:0x801447DC end:0x80144804
@@ -11529,8 +11544,38 @@ main/twins/t_80144974.cpp:
 main/twins/t_80144984.cpp:
 	.text       start:0x80144984 end:0x80144990
 
+ig/ig_80144990.cpp:
+	.text       start:0x80144990 end:0x80144ABC
+
 main/twins/t_80144abc.cpp:
 	.text       start:0x80144ABC end:0x80144ADC
+
+ig/ig_80144adc.cpp:
+	.text       start:0x80144ADC end:0x80144B58
+
+ig/ig_80144b58.cpp:
+	.text       start:0x80144B58 end:0x80144BA8
+
+ig/ig_80144ba8.cpp:
+	.text       start:0x80144BA8 end:0x80144DD4
+
+ig/ig_80144dd4.cpp:
+	.text       start:0x80144DD4 end:0x80144E4C
+
+ig/ig_80144e4c.cpp:
+	.text       start:0x80144E4C end:0x80144F64
+
+ig/ig_80144f64.cpp:
+	.text       start:0x80144F64 end:0x80145038
+
+ig/ig_80145038.cpp:
+	.text       start:0x80145038 end:0x801450B4
+
+ig/ig_801450b4.cpp:
+	.text       start:0x801450B4 end:0x80145160
+
+ig/ig_80145160.cpp:
+	.text       start:0x80145160 end:0x801451C8
 
 main/twins/t_801451c8.cpp:
 	.text       start:0x801451C8 end:0x801451D8
