@@ -3112,3 +3112,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_ed344.cpp` | `fn_1_ED344` | 140 | 76.3 | branch layout and register allocation around the sound manager load |
 | `rel/rel_ed344.cpp` | `fn_1_ED3D0` | 252 | 93.3 | register allocation in the inlined reference releases |
 | `rel/rel_ed4fc.cpp` | `fn_1_ED4FC` | 592 | 87.2 | flag word built without the intermediate stack stores and argument load order differs; same values |
+| `rel/rel_210e94.cpp` | `fn_1_210E94` | 448 | 99.6 | only the r3/r4 assignment differs in the final meta+0x3C store |
+| `rel/rel_2112bc.cpp` | `fn_1_2112BC` | 288 | 99.4 | only the r3/r4 assignment differs in the final meta+0x3C store |
