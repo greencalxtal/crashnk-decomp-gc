@@ -3836,3 +3836,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_80150624.cpp` | `fn_80150624` | 400 | 83.8 | same calls, vtable stores and release order; register and stack-slot allocation differ |
 | `ig/ig_80150994.cpp` | `fn_80150994` | 216 | 90.6 | same calls, vtable stores and release order; register and stack-slot allocation differ |
 | `ig/ig_801512f0.cpp` | `fn_801512F0` | 488 | 86.0 | same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150BFC` | 120 | 50.2 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150C74` | 40 | 84.7 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150C9C` | 432 | 77.9 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150E4C` | 208 | 82.8 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150F1C` | 176 | 0.0 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150FCC` | 44 | 0.0 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150FF8` | 140 | 56.3 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151084` | 256 | 67.3 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151184` | 144 | 74.9 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151214` | 92 | 43.8 | same calls, loops and message tags; register and stack-slot allocation differ |
