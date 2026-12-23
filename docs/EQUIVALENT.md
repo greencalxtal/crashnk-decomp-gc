@@ -2982,3 +2982,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_1bb04c.cpp` | `fn_1_1BB04C` | 232 | 85.9 | inlined virtual destructor chain written by hand with the vtable stores; retail reuses one compare result |
 | `rel/rel_1bb218.cpp` | `fn_1_1BB218` | 364 | 90.8 | inlined container constructors written as explicit vtable stores; register use differs |
 | `rel/rel_1bb218.cpp` | `fn_1_1BB3CC` | 200 | 62.8 | retail inlines a find functor that keeps index and result on the stack; plain loop here |
+| `rel/rel_1ba674.cpp` | `fn_1_1BA674` | 1188 | 66.4 | inlined find functor and tag expansion keep state on the stack; uninitialised value read replaced by an empty string |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAB18` | 132 | 86.7 | store order of the writer struct initialisation |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAB9C` | 464 | 88.2 | register and address reuse across the eight inlined stream reads |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAD6C` | 408 | 81.9 | retail addresses the globals from one bss base and inlines the array constructor |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAF04` | 272 | 74.2 | inlined find functor keeps its captures on the stack; plain loop here |
