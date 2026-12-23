@@ -3139,3 +3139,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_16cdcc.cpp` | `fn_1_16D458` | 284 | 95.7 | register allocation in the inlined list insert and the order of the id load |
 | `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 81.7 | register allocation, cursor in registers and the aligned byte-copy loop shape of the inlined bit reader |
 | `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 80.3 | register allocation and the aligned byte-copy loop shape of the inlined bit reader |
+| `rel/rel_2659e8.cpp` | `fn_1_2659E8` | 448 | 79.9 | key hash helper inlines with different register use |
+| `rel/rel_2659e8.cpp` | `fn_1_265BA8` | 272 | 74.8 | key hash helper inlines with different register use |
+| `rel/rel_2659e8.cpp` | `fn_1_265E24` | 408 | 83.4 | register allocation and branch layout in the listener loop |
+| `rel/rel_2659e8.cpp` | `fn_1_265FBC` | 240 | 91.3 | retail passes unused vtable/self registers to fn_1_2325D4; audit only sees shifted addi |
+| `rel/rel_266220.cpp` | `fn_1_266220` | 400 | 56.9 | retail has the inlined base and member destructors with repeated null checks; flattened here with the same calls and stores |
+| `rel/rel_266414.cpp` | `fn_1_2664A4` | 156 | 87.8 | vertex address computation order and registers |
+| `rel/rel_2665bc.cpp` | `fn_1_2665BC` | 104 | 74.4 | register save order |
+| `rel/rel_2665bc.cpp` | `fn_1_266624` | 104 | 96.2 | register use on the iterator copy |
+| `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
+| `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
+| `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
