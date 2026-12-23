@@ -3187,3 +3187,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1492ac.cpp` | `fn_1_1492AC` | 776 | 97.1 | register allocation only: same instruction count, saved registers coloured differently |
 | `rel/rel_14bc30.cpp` | `fn_1_14BC30` | 536 | 90.4 | register allocation differs (retail reloads self->0 and self->8 per block, mwcc CSEs them); semantics identical |
 | `rel/rel_15d150.cpp` | `fn_1_15D150` | 572 | 99.2 | same 143 instructions; r30/r31 swapped between ctx and ctx->f8 |
+| `rel/rel_2f0134.cpp` | `fn_1_2F0134` | 696 | 89.3 | circumcircle of a triangle; same size, register allocation and constant load order differ (audit clean) |
+| `rel/rel_2f044c.cpp` | `fn_1_2F044C` | 672 | 92.5 | ray/triangle intersection; same size, register allocation differs (audit clean) |
+| `rel/rel_2f0798.cpp` | `fn_1_2F0798` | 364 | 43.6 | out = a + s*b; unrolled by 8 like retail but *a and *b are reloaded inside the loop where retail hoists them (audit: induction offsets only) |
+| `rel/rel_2f0934.cpp` | `fn_1_2F0934` | 1944 | 79.2 | 3x3 symmetric eigen solver (tridiagonalise + QL); register allocation and loop induction differ (482 vs 486 insns) |
