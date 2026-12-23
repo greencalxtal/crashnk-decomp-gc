@@ -3464,3 +3464,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_189d7c.cpp` | `fn_1_189D7C` | 1328 | 77.7 | same six entries (getters, name offsets, tags 0 4 8 0x14 0x20 0x2C) and the same order; register allocation and the removed always-true name pointer tests differ |
 | `rel/rel_1895f0.cpp` | `fn_1_1895F0` | 204 | 76.7 | same calls, arguments and stores (flag at +0x34, cache at +0x38, field values 0x3B8 0x3EC 0x3F8 0x404) in another order of independent stores; register allocation differs |
 | `rel/rel_189250.cpp` | `fn_1_189250` | 276 | 79.6 | same calls, arguments and stores; the table search is a plain for loop with the same result (index or -1); the compiler loop shape and register use differ |
+| `rel/rel_18cf18.cpp` | `fn_1_18CF18` | 228 | 93.0 | register allocation differs (r28/r31 and r3/r28 swapped; same calls, field offsets and stores) |
+| `rel/rel_18d0a4.cpp` | `fn_1_18D0A4` | 332 | 81.7 | register allocation differs (r10/r6, r10/r11 and r7/r8 swapped; same calls, refcount sequence and stores) |
+| `rel/rel_18d460.cpp` | `fn_1_18D460` | 332 | 81.1 | register allocation differs (r30/r0 and r5/r4 swapped; same calls, refcount sequence and stores) |
