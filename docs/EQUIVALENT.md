@@ -3928,3 +3928,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80144990.cpp` | `fn_80144990` | 116 | 69.4 | flag-select branch layout differs (match 69.4 pct) |
 | `ig/ig_80144990.cpp` | `fn_80144A04` | 76 | 68.1 | flag-select branch layout differs (match 68.1 pct) |
 | `ig/ig_80144990.cpp` | `fn_80144A50` | 108 | 69.4 | xor flag select compiled as another branch chain (match 69.4 pct) |
+| `ig/ig_80144b58.cpp` | `fn_80144B58` | 80 | 44.4 | float op scheduling and register swaps (match 44.4 pct) |
