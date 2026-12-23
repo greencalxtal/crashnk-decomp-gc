@@ -3374,3 +3374,16 @@ near zero even for identical instruction sequences.
 | `rel/rel_180840.cpp` | `vvActorAnimation_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
 | `rel/rel_180d48.cpp` | `vvActorList_getMetaObject` | 332 | 80.9 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
 | `rel/rel_1809e8.cpp` | `fn_1_1809E8` | 672 | 98.1 | register allocation differs across the slot calls; calls, arguments and flag stores match retail |
+| `ig/ig_80006474.cpp` | `fn_80006474` | 212 | 0.0 | header fields assembled byte by byte from the little-endian file instead of lwz plus byte swap; same values, no byte-order dependence |
+| `ig/ig_80006474.cpp` | `fn_80006548` | 1232 | 31.7 | BMP to YUY2 converter with the same BT.601 formulas, clamps, 1-2-1 chroma filter, odd width/height and 16-pixel padding; retail register scheduling, the palette/bit-depth switch jump table and its panic strings are not reproduced |
+| `runtime/runtime_80006b40.cpp` | `fn_80006B40` | 76 | 41.4 | operator delete: frees a non-null pointer; retail EH landing pad not reproduced |
+| `runtime/runtime_80006b40.cpp` | `fn_80006B8C` | 216 | 47.5 | operator new: size 0 allocates 4, retries through the new_handler, throws bad_alloc when none; retail EH landing pads and stack frame not reproduced |
+| `runtime/runtime_80006b40.cpp` | `fn_80006C64` | 152 | 31.6 | bad_alloc deleting destructor: returns this, frees it when flags > 0; vtable pointer stores omitted |
+| `runtime/runtime_80006b40.cpp` | `fn_80006CFC` | 116 | 41.2 | std::exception deleting destructor: returns this, frees it when flags > 0; vtable pointer store omitted |
+| `runtime/runtime_80006b40.cpp` | `fn_80006D70` | 144 | 72.1 | same operator new body as fn_80006B8C, retail frame differs |
+| `runtime/runtime_80006b40.cpp` | `fn_80006E00` | 76 | 41.4 | same delete body as fn_80006B40 |
+| `runtime/runtime_80006b40.cpp` | `fn_80006E4C` | 140 | 68.3 | same operator new body as fn_80006B8C, retail frame differs |
+| `runtime/runtime_80006ef0.cpp` | `fn_80006EF0` | 188 | 71.0 | array delete: destroys elements from the end using the 16-byte cookie, then deallocates; dealloc gets no size when flags is 0 as in retail |
+| `runtime/runtime_80006ef0.cpp` | `fn_80007024` | 248 | 34.3 | array construct loop ctor(elem, 1); retail EH cleanup with the dtor argument not reproduced |
+| `runtime/runtime_80006ef0.cpp` | `fn_800071D4` | 256 | 37.6 | array new: writes {size, count} cookie, constructs elements, returns base; retail EH cleanup not reproduced |
+| `runtime/runtime_80006ef0.cpp` | `fn_800072D4` | 556 | 68.9 | wildcard/field matcher, block-by-block transliteration of retail control flow; the NUL guards in the digit and skip loops stop where retail would run past the terminator |
