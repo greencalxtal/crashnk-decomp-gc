@@ -3527,3 +3527,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17bb88.cpp` | `vvTransformSource_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
 | `rel/rel_17b248.cpp` | `fn_1_17B248` | 408 | 76.3 | null-path field load and counted-array release shape differ; same stores and releases |
 | `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 80.9 | signed compare (x < 2) written in C instead of the srwi/adde pair |
+| `rel/rel_17af44.cpp` | `fn_1_17AF44` | 68 | 99.4 | register allocation of the held-pointer load differs; same calls and null result |
