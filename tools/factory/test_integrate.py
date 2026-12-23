@@ -1,4 +1,5 @@
 """Self-check of the integration gate: `python3 tools/factory/test_integrate.py`."""
+import automerge
 import integrate
 import usage
 
@@ -56,4 +57,27 @@ assert usage.workers_that_fit(8, 2, 95, 0) == 8
 assert usage.workers_that_fit(8, 60, 95, 3) == 2    # room for 5, 3 already running
 assert usage.workers_that_fit(1, 90, 95, 1) == 0    # no room next to the running one
 assert usage.workers_that_fit(8, 94, 95, 0) == 1    # nothing running: always at least one
+
+
+def splits(*units):
+    return automerge.format_splits("Sections:\n\t.text       type:code", dict(units))
+
+
+def hand(start, end):
+    return f"rel/rel_{start:x}.cpp", automerge.auto_block(start, end)[1]
+
+
+auto = automerge.auto_block
+# two workers carve different units out of the same auto/ block
+base = splits(auto(0x1000, 0x1400))
+ours = splits(hand(0x1000, 0x1100), auto(0x1100, 0x1400))
+theirs = splits(auto(0x1000, 0x1300), hand(0x1300, 0x1400))
+assert automerge.merge_splits(base, ours, theirs) == splits(hand(0x1000, 0x1100), auto(0x1100, 0x1300), hand(0x1300, 0x1400))
+# together they use the whole block: no auto/ rest
+assert automerge.merge_splits(base, ours, splits(auto(0x1000, 0x1100), hand(0x1100, 0x1400))) == splits(
+    hand(0x1000, 0x1100), hand(0x1100, 0x1400))
+# the same bytes claimed twice, or a block dropped: leave it to a conflict job
+assert automerge.merge_splits(base, ours, splits(hand(0x1080, 0x1200))) is None
+assert automerge.merge_splits(base, ours, splits(("rel/rel_1000.cpp", auto(0x1000, 0x1200)[1]))) is None
+assert automerge.merge_splits(splits(hand(0, 8), hand(8, 16)), splits(hand(0, 8)), splits(hand(0, 8), hand(8, 16))) is None
 print("ok")

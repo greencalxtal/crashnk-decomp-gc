@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""The mechanical half of a decomp job, on the worktree this file is in.
+
+    unit.py add <dir> <start> <end>   # carve the unit, register it, stub the source
+    unit.py done <unit> [--reason fn=text ...] [--trailer "Key: value"]
+    unit.py check                     # both final builds, then back to matching
+
+`add rel 0x1234 0x1300` is `rel/rel_1234.cpp`; any other <dir> is a DOL folder
+(`add cri 0x801A5BD8 0x801A5C8C` is `cri/cri_801a5bd8.cpp`).  `done` builds,
+reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
+otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
+non-matching function (each needs a `--reason`), audits it and commits.
+"""
+import argparse
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import automerge
+
+ROOT = Path(__file__).resolve().parents[2]
+CONFIGURE = ROOT / "configure.py"
+EQUIVALENT = ROOT / "docs/EQUIVALENT.md"
+REPORT = ROOT / "build/GCNE7D/report.json"
+
+
+def carve(text, unit, start, end):
+    """splits_rel.txt with [start, end) taken out of its auto/ block."""
+    header, units = automerge.parse_splits(text)
+    if unit in units:
+        sys.exit(f"{unit} is already in the splits file")
+    for name, lines in units.items():
+        spans = automerge.ranges(lines)
+        if not (name.startswith("auto/") and any(s == ".text" and a <= start and end <= z for s, a, z in spans)):
+            continue
+        a, z = next((a, z) for s, a, z in spans if s == ".text")
+        whole = (a, z) == (start, end)
+        if len(spans) > 1 and not whole:
+            sys.exit(f"{name} has data sections: split it by hand")
+        del units[name]
+        units[unit] = lines if whole else automerge.auto_block(start, end)[1]
+        for lo, hi in ((a, start), (end, z)):
+            if lo < hi:
+                units.update([automerge.auto_block(lo, hi)])
+        return automerge.format_splits(header, units)
+    sys.exit(f"no auto/ unit holds 0x{start:X}-0x{end:X}: somebody owns part of it")
+
+
+def insert(text, unit, start, end):
+    """splits.txt (no auto/ units) with a new block at its .text position."""
+    blocks = text.rstrip("\n").split("\n\n")
+    at = len(blocks)
+    for i, block in enumerate(blocks):
+        if block.startswith(unit + ":"):
+            sys.exit(f"{unit} is already in the splits file")
+        for sec, a, z in automerge.ranges(block.split("\n")):
+            if sec != ".text":
+                continue
+            if a < end and start < z:
+                sys.exit(f"0x{start:X}-0x{end:X} overlaps {block.split(':')[0]}")
+            if a >= end:
+                at = min(at, i)
+    blocks.insert(at, f"{unit}:\n\t.text       start:0x{start:08X} end:0x{end:08X}")
+    return "\n\n".join(blocks) + "\n"
+
+
+def register(text, unit):
+    """configure.py with `unit` next to the last one of its folder."""
+    if f'"{unit}"' in text:
+        return text
+    lines = text.split("\n")
+    entry = re.compile(rf'^(\s*)(?:Object\(\w+, |Equivalent\()"{unit.split("/")[0]}/.*\),\s*$')
+    last = max((i for i, l in enumerate(lines) if entry.match(l)), default=None)
+    if last is None:
+        sys.exit(f"no unit of {unit.split('/')[0]}/ in configure.py: register {unit} by hand")
+    lines.insert(last + 1, f'{entry.match(lines[last])[1]}Equivalent("{unit}"),')
+    return "\n".join(lines)
+
+
+def set_matching(text, unit, matching):
+    """Switch the configure.py entry of `unit`, keeping its options."""
+    new = "Object(Matching, " if matching else "Equivalent("
+    return re.sub(rf'(?:Object\(\w+, |Equivalent\()(?="{re.escape(unit)}")', new, text)
+
+
+def rows(text, unit, funcs, reasons):
+    """EQUIVALENT.md with one up-to-date row per non-matching function of `unit`."""
+    for name, size, pct in funcs:
+        head = f"| `{unit}` | `{name}` |"
+        old = re.compile(rf"^{re.escape(head)}.*\n", re.M)
+        row = f"{head} {size} | {pct:.1f} | {reasons[name]} |\n" if pct < 100 else ""
+        if old.search(text):
+            text = old.sub(lambda m: row, text, count=1)
+        else:
+            text = text.rstrip("\n") + "\n" + row
+    return text
+
+
+def run(cmd, tail=30):
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    if p.returncode:
+        print("\n".join((p.stdout + p.stderr).splitlines()[-tail:]))
+    return p.returncode == 0
+
+
+def build(*flags):
+    return run([sys.executable, "configure.py", *flags]) and run(["ninja", "-j4"])
+
+
+def measure(source):
+    """([(function, bytes, fuzzy %)], data %) of the unit compiled from `source`."""
+    for u in json.loads(REPORT.read_text())["units"]:
+        if u["metadata"].get("source_path") == source:
+            funcs = [(f["name"], int(f["size"]), float(f.get("fuzzy_match_percent", 0)))
+                     for f in u.get("functions", [])]
+            return funcs, float(u["measures"].get("matched_data_percent", 100))
+    sys.exit(f"{source} is not in report.json: is it in splits and configure.py?")
+
+
+def add(args):
+    start, end = int(args.start, 16), int(args.end, 16)
+    prefix = args.dir
+    unit = f"{args.dir}/{prefix}_{start:x}.cpp"
+    rel = args.dir == "rel"
+    splits = ROOT / "config/GCNE7D" / ("splits_rel.txt" if rel else "splits.txt")
+    new_splits = (carve if rel else insert)(splits.read_text(), unit, start, end)
+    configure = register(CONFIGURE.read_text(), unit)
+    splits.write_text(new_splits)
+    CONFIGURE.write_text(configure)
+    source = ROOT / "src" / unit
+    if not source.exists():
+        source.write_text(f"// {'main_rel' if rel else 'main'} unit .text 0x{start:X}-0x{end:X}\n")
+    print(f"src/{unit} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
+
+
+def done(args):
+    unit = args.unit.removeprefix("src/")
+    source = f"src/{unit}"
+    if not build():
+        sys.exit("matching build failed")
+    funcs, data = measure(source)
+    matched = all(p == 100 for _, _, p in funcs) and data == 100
+    if matched:
+        before = CONFIGURE.read_text()
+        CONFIGURE.write_text(set_matching(before, unit, True))
+        if not build():
+            CONFIGURE.write_text(before)
+            build()
+            matched = False
+            print("every function scores 100 but the link does not match: left Equivalent")
+    else:
+        CONFIGURE.write_text(set_matching(CONFIGURE.read_text(), unit, False))
+    reasons = dict(r.split("=", 1) for r in args.reason)
+    missing = [f"  {n} ({s} B, {p:.1f} %)" for n, s, p in funcs if p < 100 and n not in reasons]
+    if missing:
+        sys.exit("pass --reason fn=text for:\n" + "\n".join(missing))
+    EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, funcs, reasons))
+    if not matched:
+        p = subprocess.run([sys.executable, "tools/audit_equiv.py", "--unit", unit, "-v"],
+                           cwd=ROOT, capture_output=True, text=True)
+        print("\n".join((p.stdout + p.stderr).splitlines()[-40:]))
+    size = sum(s for _, s, _ in funcs)
+    module = "main_rel" if unit.startswith("rel/") else "main"
+    message = f"{module}: {Path(unit).stem} {'matched' if matched else 'equivalent'} ({size} B)"
+    trailer = [a for t in args.trailer for a in ("--trailer", t)]
+    if not (run(["git", "add", "src", "include", "config", "configure.py", "docs/EQUIVALENT.md"])
+            and run(["git", "commit", "-q", "-m", message, *trailer])):
+        sys.exit("commit failed")
+    print("committed " + message)
+
+
+def check(args):
+    ok = build()
+    linked = build("--non-matching")
+    back = build()
+    if not (ok and linked and back):
+        sys.exit(f"matching {ok}, --non-matching {linked}, matching again {back}")
+    print("both retail hashes green, --non-matching links")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(required=True)
+    p = sub.add_parser("add")
+    p.add_argument("dir")
+    p.add_argument("start")
+    p.add_argument("end")
+    p.set_defaults(fn=add)
+    p = sub.add_parser("done")
+    p.add_argument("unit")
+    p.add_argument("--reason", action="append", default=[], metavar="FN=TEXT")
+    p.add_argument("--trailer", action="append", default=[])
+    p.set_defaults(fn=done)
+    sub.add_parser("check").set_defaults(fn=check)
+    args = ap.parse_args()
+    args.fn(args)
+
+
+if __name__ == "__main__":
+    main()

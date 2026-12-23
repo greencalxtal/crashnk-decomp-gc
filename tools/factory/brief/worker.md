@@ -19,6 +19,10 @@ C for every function, matching is a bonus.
    Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
    zlib/libpng/qhull (public sources, `docs/REFERENCES.md`) are transferred,
    not decompiled from scratch.
+   Register the unit with `python3 tools/factory/unit.py add <dir> <start> <end>`
+   (`rel` or a DOL folder; it carves splits, edits `configure.py` and stubs the
+   source). Do not hand-edit splits or `configure.py` for that; add data ranges
+   to the splits block yourself if the unit owns any.
 2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
    plausible source (types, inline accessors, loops).
 3. Compile the unit while iterating: `ninja build/GCNE7D/src/<path>.o`. Always pass
@@ -31,11 +35,14 @@ C for every function, matching is a bonus.
    (type, declaration order, inline). Then keep it equivalent, log its row, move
    on. Never write scripts that generate or permute source variants, and never
    chase register allocation or scheduling: it costs more than the function.
-5. `git commit` per unit (message: `<module>: <unit> matched|equivalent (N B)`).
+5. Close the unit: `python3 tools/factory/unit.py done rel/<unit>.cpp \
+   --reason 'fn_x=why it differs' --trailer 'Co-Authored-By: <your model>'`.
+   It builds, picks Matching or Equivalent from the report, writes the
+   `docs/EQUIVALENT.md` rows, prints the audit and commits. Without reasons it
+   lists the functions that need one. Run it again after a fix.
 
-Before you finish: one full `python3 configure.py && ninja` (both retail hashes
-must stay green) and one `python3 configure.py --non-matching && ninja` (must
-link), then `python3 configure.py` again. Fix or revert what breaks them.
+Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,
+`--non-matching` links). Fix or revert what breaks them.
 
 ## Token budget
 
@@ -47,8 +54,8 @@ Commit each unit as soon as it builds; you are stopped after 80 tool turns.
 ## Hard rules (each one broke a past build)
 
 - Hand units: `src/rel/rel_<addr>.cpp` (REL) or the DOL folder the carve
-  suggests; register them in `configure.py`; equivalents get rows in
-  `docs/EQUIVALENT.md` (append only; unit, function, bytes, fuzzy %, reason).
+  suggests; `unit.py` registers them and writes the `docs/EQUIVALENT.md` rows
+  (rows of other units: leave them alone).
 - Declare retail functions you call with `extern "C"` and their exact symbol
   names; trace every call's arguments; document reads of uninitialised
   registers in a comment.
