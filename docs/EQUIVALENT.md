@@ -3243,3 +3243,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_2b5194.cpp` | `fn_1_2B5194` | 44 | 97.3 | retail loads the 1.0f and 0.5f constants into f1 and f0 in the other order; same stores, register swap only |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B51F0` | 616 | 57.0 | clamp and polynomial term written as helpers; retail inlines them, so register assignment and instruction order differ (branches and values identical) |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5458` | 424 | 56.0 | same helper form; retail sums the terms in a different register order |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5600` | 312 | 70.1 | same helper form plus the slot-5 virtual call; register allocation differs |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5744` | 140 | 72.6 | ctor copies six floats after the 2B5194 call; register order differs |
