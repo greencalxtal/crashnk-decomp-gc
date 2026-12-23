@@ -2957,3 +2957,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e14d4.cpp` | `fn_800E1CA0` | 204 | 99.4 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
 | `rel/rel_20ac40.cpp` | `fn_1_20AC40` | 292 | 95.3 | the inline constructor keeps a second copy of this in r30 for the array constructions; same stores and calls |
+| `rel/rel_20ae10.cpp` | `fn_1_20AF04` | 548 | 99.1 | the counted-array release at +8 loads the data pointer and uses negative offsets instead of forming the header pointer first |
