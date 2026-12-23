@@ -2893,3 +2893,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22c24c.cpp` | `fn_1_22C24C` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c98c.cpp` | `fn_1_22CAAC` | 404 | 98.8 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_1f689c.cpp` | `fn_1_1F689C` | 1200 | 89.6 | same logic; mwcc register allocation and float load ordering differ |
