@@ -3118,3 +3118,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B06A8` | 284 | 82.5 | instruction order, scheduling and register allocation; same opcodes and data flow |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 82.6 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
+| `rel/rel_e9d88.cpp` | `fn_1_E9D88` | 196 | 90.4 | the two trailing zero arguments share one hoisted register, retail materialises them per iteration |
+| `rel/rel_e9d88.cpp` | `fn_1_EA058` | 528 | 91.6 | stack frame and register assignment of the pooled string base differ |
