@@ -3154,3 +3154,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22a88c.cpp` | `fn_1_22AA2C` | 64 | 99.4 | tail call sequence differs in register use (99.4 %) |
 | `rel/rel_22aaac.cpp` | `fn_1_22AAAC` | 632 | 88.5 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22ad54.cpp` | `fn_1_22AD54` | 200 | 77.9 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b0bc.cpp` | `fn_1_22B0BC` | 436 | 65.5 | codegen differs from retail (equivalent, not byte-matched) |
