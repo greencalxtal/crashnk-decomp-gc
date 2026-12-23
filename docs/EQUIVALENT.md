@@ -3537,3 +3537,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150C68` | 188 | 56.3 | same frame and register allocation difference as fn_1_150A6C; same single allocation path |
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
+| `rel/rel_14445c.cpp` | `fn_1_14445C` | 248 | 99.2 | buffer and status registers swapped (r30/r31), same calls and error codes |
+| `rel/rel_14445c.cpp` | `fn_1_144554` | 476 | 85.9 | register allocation and block order differ; both tree calls and error paths are the same |
+| `rel/rel_14445c.cpp` | `fn_1_144760` | 392 | 81.3 | flush_run helper order and register use differ; same arithmetic and checksum call |
