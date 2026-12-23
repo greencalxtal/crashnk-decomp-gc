@@ -10316,7 +10316,7 @@ rel/twins/t_16af98.cpp:
 rel/rel_16afb0.cpp:
 	.text       start:0x0016AFB0 end:0x0016BA30
 
-auto/tu_16ba30.cpp:
+rel/rel_16ba30.cpp:
 	.text       start:0x0016BA30 end:0x0016BEF0
 
 rel/rel_16bef0.cpp:

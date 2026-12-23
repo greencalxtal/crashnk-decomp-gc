@@ -4272,6 +4272,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_22b5c0.cpp"),
     Equivalent("rel/rel_22b820.cpp"),
     Equivalent("rel/rel_22b9c0.cpp"),
+    Equivalent("rel/rel_16ba30.cpp"),
     Equivalent("rel/rel_2f0134.cpp"),
     Equivalent("rel/rel_2f044c.cpp"),
     Equivalent("rel/rel_2f0798.cpp", cflags=[*cflags_rel_speed, "-use_lmw_stmw on"]),
