@@ -3129,3 +3129,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20660c.cpp` | `fn_1_20660C` | 392 | 98.8 | same stores and releases; list-head store order and array-header release addressing differ |
 | `rel/rel_206ba0.cpp` | `fn_1_206BA0` | 436 | 98.9 | same stores and releases; array-header release addressing differs |
 | `rel/rel_207118.cpp` | `fn_1_207118` | 380 | 98.8 | same stores and releases; array-header release addressing differs |
+| `rel/rel_2074a4.cpp` | `fn_1_2074A4` | 228 | 92.8 | same calls and float math; saved register assignment and reload of the zero constant differ |
