@@ -2881,3 +2881,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_219d0c.cpp` | `fn_1_219D0C` | 132 | 45.9 | retail keeps the string table base in a saved register; the extern array is rematerialized |
 | `rel/rel_219f20.cpp` | `vvMultiTextureBindAttr_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
 | `rel/rel_21a0c8.cpp` | `fn_1_21A0C8` | 192 | 91.0 | retail keeps the string table base in a saved register; the extern array is rematerialized |
+| `rel/rel_1fb714.cpp` | `fn_1_1FB714` | 448 | 96.1 | load order of the two size floats and handle temporary kept in a register differently |
+| `rel/rel_1fb714.cpp` | `fn_1_1FB8D4` | 224 | 95.5 | stack slot of the search key and list pointer register allocation |
+| `rel/rel_1fbb3c.cpp` | `fn_1_1FBC04` | 772 | 99.5 | one extra null check branch from the explicit destructor call |
+| `rel/rel_1fc0e0.cpp` | `fn_1_1FC0E0` | 1340 | 98.6 | meta pointer load and field byte stores scheduled differently |
