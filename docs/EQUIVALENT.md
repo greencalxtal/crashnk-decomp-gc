@@ -3245,3 +3245,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 93.8 | register numbering of the hoisted arguments and two address-copy/load orders differ |
 | `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 88.5 | same bit-append loop, register allocation differs |
 | `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 99.9 | same code, the three iterator temporaries take different stack slots |
+| `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 82.6 | float register allocation differs |
+| `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 87.3 | same bit-append loop, register allocation differs |
