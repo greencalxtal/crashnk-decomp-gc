@@ -3243,3 +3243,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_26a1e0.cpp` | `fn_1_26A1E0` | 276 | 87.0 | register assignment differs (register swaps r0/r5, r28/r29); calls, stack PairEvent stores, vtable stores and notify slot are the retail ones |
+| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 72.3 | loop shape and register assignment differ; the same calls in the same order (26AAC4 twice around 27089C), erase loop on vB0 as retail |
+| `rel/rel_26a368.cpp` | `fn_1_26A4D4` | 588 | 83.1 | register assignment and loop shape differ (index walk over the contacts); same calls, float compares and push order |
+| `rel/rel_26a368.cpp` | `fn_1_26A720` | 932 | 66.5 | stack locals laid out differently (OwnVec destructor order) and register assignment differs; same calls, compares and key packing |
+| `rel/rel_26a368.cpp` | `fn_1_26AAC4` | 1312 | 79.0 | zeroing of stack vectors and register choice differ, plus the compiler spill layout; same calls, early returns and branches as retail |
+| `rel/rel_26a368.cpp` | `fn_1_26AFE4` | 424 | 82.8 | switch lowering differs from the retail compare tree (nested compares tried, matched worse); same handler per key and the flag-byte argument order |
