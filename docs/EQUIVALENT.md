@@ -2869,3 +2869,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_138148.cpp` | `fn_1_138148` | 196 | 97.8 | retail has an extra register copy of the allocation result before its null test |
 | `rel/rel_1eb888.cpp` | `fn_1_1EB888` | 328 | 98.6 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
 | `rel/rel_1ebfb8.cpp` | `fn_1_1EC128` | 244 | 98.1 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
+| `rel/rel_21d354.cpp` | `fn_1_21D354` | 592 | 97.8 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
+| `rel/rel_21db90.cpp` | `fn_1_21DB90` | 140 | 57.0 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
+| `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
