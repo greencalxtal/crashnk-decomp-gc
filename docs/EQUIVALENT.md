@@ -3247,3 +3247,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5458` | 424 | 56.0 | same helper form; retail sums the terms in a different register order |
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5600` | 312 | 70.1 | same helper form plus the slot-5 virtual call; register allocation differs |
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5744` | 140 | 72.6 | ctor copies six floats after the 2B5194 call; register order differs |
+| `rel/rel_2b5800.cpp` | `fn_1_2B5800` | 768 | 63.5 | pool seeding and entry setup match in shape; retail keeps the pool bases in different registers and orders the stores differently |
+| `rel/rel_2b5800.cpp` | `fn_1_2B5B5C` | 1712 | 54.1 | recursive builder; same calls and stores, but register allocation and block order differ from retail |
