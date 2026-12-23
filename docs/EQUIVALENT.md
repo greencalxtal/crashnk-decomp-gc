@@ -3259,3 +3259,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2889dc.cpp` | `fn_1_288A9C` | 136 | 78.8 | loop codegen differs; same two 2574E0 fills with zero sum |
 | `rel/rel_2889dc.cpp` | `fn_1_288B24` | 156 | 73.1 | loop codegen differs; same vector reset and flag-gated insert |
 | `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | codegen differs; same record copy into +0x5C/+0x60 and table slot |
+| `rel/rel_288df0.cpp` | `fn_1_288DF0` | 116 | 70.7 | resize codegen differs; same grow fill with {0, 1.0f-frac} and tail erase |
+| `rel/rel_288df0.cpp` | `fn_1_288E64` | 176 | 64.5 | resize codegen differs; same temporary fill, tmp pointer free and tail erase |
