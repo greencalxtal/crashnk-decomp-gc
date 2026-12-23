@@ -3152,3 +3152,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
 | `rel/rel_17384c.cpp` | `fn_1_17384C` | 860 | 55.5 | inline bit-field read compiles with different registers and copy-loop form; audit residue is retail stb post-increment copy vs indexed store |
 | `rel/rel_17384c.cpp` | `fn_1_173BA8` | 2676 | 58.1 | inline bit-field writes: register allocation and constant folding differ; audit residue (li 0/8/0xff order, lbz post-increment) is loop codegen, values traced against retail |
+| `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 84.4 | register allocation and store order in the constructor prologue; inline allocation helpers scheduled differently |
+| `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 81.5 | register allocation; list walk and unlink written as inline helpers |
+| `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 86.9 | retail destroys the +0x24 member through inline virtual destructors (repeated null checks); written as explicit vtable stores |
+| `rel/rel_16afb0.cpp` | `fn_1_16AFB0` | 384 | 95.2 | register allocation around the inline message and stream construction |
+| `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 98.1 | register allocation and instruction order in the list push |
+| `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 51.2 | byte writer written as one loop; retail inlines a generic bit copy with a byte-aligned fast path |
+| `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 31.0 | same byte writer inlined four times; retail keeps the generic bit copy, ours constant-folds it |
