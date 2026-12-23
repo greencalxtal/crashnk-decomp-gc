@@ -2893,3 +2893,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_22c24c.cpp` | `fn_1_22C24C` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c98c.cpp` | `fn_1_22CAAC` | 404 | 98.8 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_20e6e8.cpp` | `fn_1_20E760` | 364 | 91.9 | u64 timestamp kept as two u32 words; vtable call and load order differ |
+| `rel/rel_20e6e8.cpp` | `fn_1_20E8CC` | 176 | 88.8 | clamp constants reloaded in branches by retail |
+| `rel/rel_20e6e8.cpp` | `fn_1_20EACC` | 96 | 95.4 | register allocation and scheduling |
