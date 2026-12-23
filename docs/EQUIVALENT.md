@@ -3731,3 +3731,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_89ed0.cpp` | `fn_1_89ED0` | 112 | 83.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89f7c.cpp` | `fn_1_89F7C` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_8a0a4.cpp` | `fn_1_8A0A4` | 344 | 54.0 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_1bf8b8.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | same vtable dispatch; mwcc loads msg+8 after lis and uses r5 where retail uses r12 |
+| `rel/rel_1bf924.cpp` | `fn_1_1BF924` | 676 | 61.8 | same calls and refcount sequence in retail order; mwcc register allocation and scheduling differ |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFC38` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 68.8 | same 4-slot scan; loop shape and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1BFECC` | 640 | 77.3 | same calls and refcount-free memset; r3 after the void fn_80112E94 is modelled as r18, register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C014C` | 72 | 81.9 | same linear search; loop shape and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C02C0` | 192 | 69.8 | same vtable slot 0x78 call; the dead index search is dropped; register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0380` | 268 | 77.2 | same vtable call and tail; the dead index search is dropped; register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C048C` | 264 | 79.4 | same rect hookup; float pair order and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0594` | 3148 | 52.0 | same slot acquisitions, calls and refcounts in retail order; the global at lbl_502AC is read once; register allocation and scheduling differ |
