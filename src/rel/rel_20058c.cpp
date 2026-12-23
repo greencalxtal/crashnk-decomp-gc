@@ -1,56 +1,90 @@
-// REL unit .text 0x20058C-0x200758: fn_1_20058C, a 0x38-byte igObject
-// subclass. Same create / probe / teardown shape as fn_1_20008C (see there),
-// with the vtables 1E2F8, 80219D14, 2D3D0 and no +0x38 member.
+// REL unit .text 0x20058C (fn_1_20058C): instantiate via igObject pool allocation.
+// Generated from the retail ctor/dtor store and release sequence (manual Obj shape
+// as in rel_1dac78.cpp); body verified call-by-call against the retail asm.
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same allocation, stores,
+// releases and calls; GC/2.7 lays the nested destructor checks out
+// differently from retail's class-destructor chain.
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+typedef signed long s32;
+typedef signed short s16;
 
-typedef signed int s32;
+struct Rt {
+    void** vt;
+    u32 rc;
+};
 
-#define WRD(p, o) (*(s32*)((char*)(p) + (o)))
-#define FLD(p, o) (*(char**)((char*)(p) + (o)))
-#define RELEASE_REF(p) \
-    do { if (p) { WRD(p, 4) -= 1; if (!(WRD(p, 4) & 0x7FFFFF)) fn_800590E4(p); } } while (0)
+struct Glob {
+    u8 pad00[0x34];
+    void* at34;
+    u8 pad38[0x390 - 0x38];
+    s32 off;
+};
 
 extern "C" {
-extern char lbl_1_data_1E2F8[];
-extern char lbl_80219D14[];
-extern char lbl_1_data_2D3D0[];
-extern char* lbl_802329D0;
-void* __nw__8igObjectFUlP12igMemoryPool(unsigned long size, void* pool);
+void* __nw__8igObjectFUlP12igMemoryPool(u32 size, int pool);
 void __ct__8igObjectFv(void* self);
-void __dl__8igObjectFPv(void* self);
+void __dl__8igObjectFPv(void* p);
 void fn_800590E4(void* p);
-void fn_8006BD54(void* block, void* chunk);
+void fn_8006BD54(void* block, void* header);
+extern Glob* lbl_802329D0;
+extern void* lbl_1_data_1E2F8[];
+extern void* lbl_80219D14[];
+extern void* lbl_1_data_2D3D0[];
 }
 
-extern "C" void* fn_1_20058C(void) {
-    char* obj = (char*)__nw__8igObjectFUlP12igMemoryPool(0x38, 0);
-    char* result = 0;
-    if (obj) {
-        __ct__8igObjectFv(obj);
-        *(void**)obj = lbl_1_data_1E2F8;
-        WRD(obj, 0x8) = 0;
-        *(void**)obj = lbl_80219D14;
-        WRD(obj, 0xC) = 0;
-        WRD(obj, 0x10) = 0;
-        *(void**)obj = lbl_1_data_2D3D0;
-        WRD(obj, 0x1C) = 0;
-        WRD(obj, 0x20) = 0;
+struct Obj {
+    void** vt; // +0x00
+    u32 rc;    // +0x04
+    void* f8; // +0x08
+    void* fC; // +0x0C
+    void* f10; // +0x10
+    u8 pad14[0x1C - 0x14]; // +0x14
+    void* f1C; // +0x1C
+    void* f20; // +0x20
+};
 
-        result = *(char**)(obj + WRD(lbl_802329D0, 0x390));
-
-        { char* t = FLD(obj, 0x20); RELEASE_REF(t); }
-        { char* t = FLD(obj, 0x1C); RELEASE_REF(t); }
-        { char* t = FLD(obj, 0x10); RELEASE_REF(t); }
-        { char* t = FLD(obj, 0xC); RELEASE_REF(t); }
-        {
-            char* t = FLD(obj, 0x8);
-            if (t) {
-                char* h = t - 8;
-                s32 rc = WRD(t, -4) - 1;
-                WRD(h, 4) = rc;
-                if (rc == 0) fn_8006BD54(FLD(h, 0), h);
-            }
-        }
-        __dl__8igObjectFPv(obj);
+static inline void releaseRef(Rt* o) {
+    if (o) {
+        o->rc = o->rc - 1;
+        if ((o->rc & 0x7FFFFF) == 0) fn_800590E4(o);
     }
-    return result;
+}
+
+static inline void releaseStr(void* ptr) {
+    if (ptr) {
+        Rt* h = (Rt*)((char*)ptr - 8);
+        u32 n = h->rc - 1;
+        h->rc = n;
+        if (n == 0) fn_8006BD54(h->vt, h);
+    }
+}
+
+extern "C" s32 fn_1_20058C() {
+    Obj* p = (Obj*)__nw__8igObjectFUlP12igMemoryPool(0x38, 0);
+    if (p != 0) {
+        __ct__8igObjectFv(p);
+        p->vt = lbl_1_data_1E2F8;
+        p->f8 = 0;
+        p->vt = lbl_80219D14;
+        p->fC = 0;
+        p->f10 = 0;
+        p->vt = lbl_1_data_2D3D0;
+        p->f1C = 0;
+        p->f20 = 0;
+    }
+    s32 r = *(s32*)((char*)p + lbl_802329D0->off);
+    if (p != 0) {
+        p->vt = lbl_1_data_2D3D0;
+        releaseRef((Rt*)p->f20);
+        releaseRef((Rt*)p->f1C);
+        p->vt = lbl_80219D14;
+        releaseRef((Rt*)p->f10);
+        releaseRef((Rt*)p->fC);
+        p->vt = lbl_1_data_1E2F8;
+        releaseStr(p->f8);
+        __dl__8igObjectFPv(p);
+    }
+    return r;
 }

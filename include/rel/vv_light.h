@@ -31,13 +31,13 @@ struct ArrHdr {
 };
 extern "C" {
 ArrHdr* fn_1_19FE2C(void* handle);
-void fn_8006BD54(void* mem);
+void fn_8006BD54(void* mem, void* header);
 extern void* lbl_1_data_1E2F8[];
 }
 
 static inline ArrHdr* arrHdr(u8* p) { return (ArrHdr*)(p - 8); }
 static inline void arrRelease(ArrHdr* h) {
-    if (--h->rc == 0) fn_8006BD54(h->mem);
+    if (--h->rc == 0) fn_8006BD54(h->mem, h);
 }
 
 struct ArrHandle {

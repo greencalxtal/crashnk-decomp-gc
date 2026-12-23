@@ -48,28 +48,4 @@ extern "C" void fn_1_18A538(void) {
     fn_80056738(meta, base + 0x4A8, base + 0x4AC, base + 0x4B0, count);
 }
 
-extern "C" void* fn_1_18A604(void) {
-    void* obj = __nw__8igObjectFUlP12igMemoryPool(0x1C, 0);
-    void* result = 0;
-    if (obj != 0) {
-        __ct__8igObjectFv(obj);
-        PTR(obj, 0x00) = lbl_1_data_22F58;
-        U32(obj, 0x08) = 0;
-        U32(obj, 0x0C) = 0;
-        U32(obj, 0x10) = 0;
-        U32(obj, 0x14) = 0;
-        U32(obj, 0x18) = 0;
-    }
-    void* G = lbl_802329D0;
-    if (obj != 0) {
-        result = PTR(obj, U32(G, 0x390));
-        PTR(obj, 0x00) = lbl_1_data_22F58;
-        REL(PTR(obj, 0x18));
-        REL(PTR(obj, 0x14));
-        REL(PTR(obj, 0x10));
-        REL(PTR(obj, 0x0C));
-        REL(PTR(obj, 0x08));
-        __dl__8igObjectFPv(obj);
-    }
-    return result;
-}
+extern "C" void* fn_1_18A604(void);

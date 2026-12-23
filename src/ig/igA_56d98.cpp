@@ -21,7 +21,7 @@ struct MetaEx {
     igS32 _08;          // context array count
     igS32 _0C;
     void** _10;         // context array data
-    igU8 _14[0x18 - 0x14];
+    igU8 _14[0x1A - 0x14];
     igU8 _1A;           // abstract flag
     igU8 _1B[0x28 - 0x1B];
     igMetaList* _28;    // field list
@@ -32,12 +32,11 @@ struct MetaEx {
     void* _60;          // default value
 };
 
-// A meta field: link to its owner at +0x18, flags at +0x24, ready byte +0x25.
+// A meta field: link to its owner at +0x18, ready byte +0x25.
 struct MetaFieldEx {
     igU8 _00[0x18];
     void* _18;
-    igU8 _1C[0x24 - 0x1C];
-    igU32 _24;
+    igU8 _1C[0x25 - 0x1C];
     igU8 _25;
 };
 

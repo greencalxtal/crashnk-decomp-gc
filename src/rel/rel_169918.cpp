@@ -3,9 +3,9 @@
 // singleton at lbl_1_bss_49064 and forward it to the serialiser at self+0x08.
 
 extern "C" {
-extern char lbl_1_bss_49064[];
-void fn_1_16AFB0(int a, void* b, void* c, void* d);
-void fn_1_16B130(int a, void* b, void* c, void* d);
+extern char* lbl_1_bss_49064;
+void fn_1_16AFB0(int a);
+void fn_1_16B130(int a, void* p);
 
 void fn_1_169918(char* self, float value) {
     *(float*)(*(char**)(self + 0x04) + 0x28) = value;
@@ -18,14 +18,12 @@ void fn_1_169924(char* self, int value) {
 void fn_1_169930(char* self, int a, int b) {
     *(int*)(lbl_1_bss_49064 + 0x9E8) = a;
     *(int*)(lbl_1_bss_49064 + 0x9EC) = b;
-    fn_1_16AFB0(*(int*)(self + 0x08), lbl_1_bss_49064, lbl_1_bss_49064,
-                lbl_1_bss_49064);
+    fn_1_16AFB0(*(int*)(self + 0x08));
 }
 
-void fn_1_16996C(char* self, char* message, int a, int b) {
+void fn_1_16996C(char* self, void* p, int a, int b) {
     *(int*)(lbl_1_bss_49064 + 0x9E8) = a;
     *(int*)(lbl_1_bss_49064 + 0x9EC) = b;
-    fn_1_16B130(*(int*)(self + 0x08), message, lbl_1_bss_49064,
-                lbl_1_bss_49064);
+    fn_1_16B130(*(int*)(self + 0x08), p);
 }
 }

@@ -55,7 +55,7 @@ extern "C" u32 fn_1_238660(Writer* w, const char* src, u32 n) {
             }
         }
     }
-    u32 r = ((u32 (*)(Writer*))w->vt[3])(w);
+    u32 r = ((u32 (*)(Writer*, const char*, u32))w->vt[3])(w, src, n);
     if (r != n)
         w->flags |= 2;
     return r;
@@ -83,7 +83,7 @@ extern "C" u32 fn_1_238788(Reader* r, char* dst, u32 n) {
             }
         }
     }
-    u32 got = ((u32 (*)(Reader*))r->vt[4])(r);
+    u32 got = ((u32 (*)(Reader*, char*, u32))r->vt[4])(r, dst, n);
     if (got != n)
         r->flags |= 1;
     return got;

@@ -1,67 +1,72 @@
-// REL unit .text 0x287BB4..0x287D60 (carved from auto/tu_287bb4): constructor
-// of a Havok object and two flag/counter helpers. Flag bits live in the byte at
-// +0x18: 0x80 (stop), 0x40 (set by 287C34, tested by 287CB8), 0x20 (stop).
-// Class names are placeholders: offsets and call targets are verified from retail.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// Only .text 0x287BB4..0x287C34; the neighbours live in other units.
+// REL unit .text 0x287BB4..0x287E90 region: flag
+// byte at +0x18 (bits 0x80/0x40/0x20) accessors and
+// ctor/deleting-dtor. fn_1_287BB4 stamps
+// lbl_1_data_36454, float from lbl_1_rodata_1ACF8 at
+// +0x14, flag word +0x18 = (w & ~0x80000000) |
+// 0x40000000 & ~0x20000000, zeroes +0x1C/+0x24/+0x28.
+// fn_1_287C34 sets bit 0x40 from arg1 when arg1 is
+// nonzero or bit 0x80 is clear, then conditionally
+// calls
+// fn_1_288638(obj) and fn_1_2AB8CC(obj,arg0,arg1).
+// fn_1_287CB8 inc/dec the +0x1C counter (clamped at
+// 0) with a slot-0x1C(1,1) notification.
+// fn_1_287D60 sets bit 0x20 from arg1 and notifies
+// slot 0x1C(arg1==0,1).
+// fn_1_287DAC is the deleting dtor (vt chain,
+// fn_1_2A6B1C(arg0,1), fn_1_2321F8(arg0+8,0)).
+// fn_1_287E6C sets bit 0x80 and clears 0x40.
 
-extern "C" {
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef signed int s32;
+typedef float f32;
+
+extern char lbl_1_data_33E84[];
+extern char lbl_1_data_33EC4[];
 extern char lbl_1_data_36454[];
+extern char lbl_1_data_3CF0[];
 extern float lbl_1_rodata_1ACF8;
 
-void fn_1_2349E8(char* self);
+typedef void (*Slot1CFn)(void* self, s32 a, s32 b);
+
+extern "C" {
+void* fn_1_287BB4(void* arg0);
+void fn_1_287C34(void* arg0, u8 arg1, u8 arg2);
+void fn_1_287CB8(void* arg0, u8 arg1);
+void fn_1_287D60(void* arg0, s8 arg1);
+void* fn_1_287DAC(void* arg0, s16 arg1);
+void fn_1_287E6C(void* arg0);
+
+void fn_1_2349E8(void* self);
 void* fn_1_288638(void* p);
-// r3 is the result of fn_1_288638 (no move in retail), then self and arg.
-void fn_1_2AB8CC(void* r3, char* self, unsigned char arg);
-
-char* fn_1_287BB4(char* self);
-void fn_1_287C34(char* self, unsigned char arg1, unsigned char arg2);
-void fn_1_287CB8(char* self, unsigned char arg1);
+void fn_1_2AB8CC(void* obj, void* spare, u8 mode);
+void fn_1_2A6B1C(void* self, int one);
+void fn_1_2321F8(void* p, int zero);
+void fn_1_236F64(void* ptr, s32 size, s32 align);
 }
 
-char* fn_1_287BB4(char* self) {
-    fn_1_2349E8(self);
-    *(char**)(self + 0x00) = lbl_1_data_36454;
-    *(float*)(self + 0x14) = lbl_1_rodata_1ACF8;
-    unsigned int w = *(unsigned int*)(self + 0x18);
-    w = (w & ~0x80000000u) | 0x40000000u;
-    w &= ~0x20000000u;
-    *(unsigned int*)(self + 0x18) = w;
-    *(int*)(self + 0x1C) = 0;
-    *(int*)(self + 0x24) = 0;
-    *(int*)(self + 0x28) = 0;
-    return self;
+extern "C" void* fn_1_287BB4(void* arg0_) {
+    char* arg0 = (char*)arg0_;
+    fn_1_2349E8(arg0_);
+    *(void**)arg0 = lbl_1_data_36454;
+    *(f32*)(arg0 + 0x14) = lbl_1_rodata_1ACF8;
+    *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x18) & ~0x80000000;
+    *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x18) | 0x40000000;
+    *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x18) & ~0x20000000;
+    *(s32*)(arg0 + 0x1C) = 0;
+    *(s32*)(arg0 + 0x24) = 0;
+    *(s32*)(arg0 + 0x28) = 0;
+    return arg0_;
 }
 
-void fn_1_287C34(char* self, unsigned char arg1, unsigned char arg2) {
-    unsigned char* flags = (unsigned char*)(self + 0x18);
-    if (arg1 != 0 && (*flags & 0x80))
-        return;
-    *flags = (unsigned char)((*flags & ~0x40) | ((arg1 & 1) << 6));
-    void* p = *(void**)(self + 0x24);
-    if (p != 0 && arg2 != 0)
-        fn_1_2AB8CC(fn_1_288638(p), self, arg1);
-}
+extern "C" void fn_1_287C34(void* arg0_, u8 arg1, u8 arg2);
 
-void fn_1_287CB8(char* self, unsigned char arg1) {
-    unsigned char flags = *(unsigned char*)(self + 0x18);
-    if (flags & 0x80)
-        return;
-    if (flags & 0x20)
-        return;
-    if (arg1 != 0) {
-        *(int*)(self + 0x1C) += 1;
-        if (!(flags & 0x40)) {
-            void** vt = *(void***)self;
-            ((void (*)(char*, int, int))vt[7])(self, 1, 1);
-        }
-    } else {
-        int n = *(int*)(self + 0x1C) - 1;
-        if (n < 0)
-            n = 0;
-        *(int*)(self + 0x1C) = n;
-    }
-}
+extern "C" void fn_1_287CB8(void* arg0_, u8 arg1);
+
+extern "C" void fn_1_287D60(void* arg0_, s8 arg1);
+
+extern "C" void* fn_1_287DAC(void* arg0, s16 arg1);
+
+extern "C" void fn_1_287E6C(void* arg0_);

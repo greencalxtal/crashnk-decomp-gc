@@ -1,337 +1,268 @@
-// REL unit .text 0x26A368..0x26B18C (Havok physics: island pair update).
-//
-//   fn_1_26A368  per step: rebuilds the pair lists of the island when it has
-//                contacts (fn_1_26AAC4 twice around fn_1_27089C), then keeps
-//                the known pairs vB0 that still have a contact in vBC.
-//   fn_1_26A4D4  collects the pairs of a body list and records new pairs.
-//   fn_1_26A720  pair test of two bodies; reports whether the pair changed.
-//   fn_1_26AAC4  walks the pair list v44 and moves pairs between the lists.
-//   fn_1_26AFE4  dispatch on the sum of the two entities' sort keys (f14).
-//
-// Names are local placeholders: only offsets, call targets and constants come
-// from retail. Fields not named in havok_island.h are read through at<T>().
+// Only .text 0x26A368..0x26A4D4; the neighbours live in other units.
+// REL unit .text 0x26A368..0x26CD3C region:
+// collision dispatch: fn_1_26A368 sweep,
+// fn_1_26A4D4 broadphase, fn_1_26A720 pair build,
+// fn_1_26AAC4 pair flush, fn_1_26AFE4 type-pair
+// switch, fn_1_26B18C callback gate (also defined
+// here), fn_1_26B338/26B458/26B828/26BC08/26BF88
+// per-type tests, fn_1_26B7E4/26BBC4/26C994
+// deleting dtors, fn_1_26C818 record merge.
 
-#include "rel/havok_island.h"
+typedef unsigned char u8;
+typedef signed char s8;
+typedef short s16;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef float f32;
 
-template <class T>
-static inline T& at(void* base, u32 off) {
-    return *(T*)((u8*)base + off);
-}
+extern char lbl_1_data_3CF0[];
+extern char lbl_1_data_3D14[];
+
+struct List3 {
+    s32 f0;
+    s32 count;
+    void* data;
+};
+
+struct PairKey {
+    u32 lo;
+    u32 hi;
+};
+
+typedef u8 (*UserFn0)(void* a, void* b, int zero);
+typedef u8 (*UserFn3)(void* a, void* b, f32* c);
+typedef void (*Slot10Fn)(void* self, void* list);
+typedef void (*Slot10Fn4)(void* self, void* buf, void* listA, void* listB);
+typedef void (*Slot2Fn)(void* self, f32* out, f32 in, f32* outA, f32* outB);
 
 extern "C" {
-void fn_1_262238(World* w);
-void fn_1_27328C(u8* p);
-void fn_1_27089C(World* w, Vec<Contact>* c);
-u8* fn_1_274680(void* self, u8* pos);  // erases the element at pos, returns pos
+void fn_1_26A368(void* arg0, u8 arg1);
+void fn_1_26A4D4(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4);
+void fn_1_26A720(void* arg0, void* arg1, void* arg2, s8* arg3, void* arg4);
+void fn_1_26AAC4(void* arg0, void* arg1, void* arg2, void* arg3, u8 arg4);
+void fn_1_26AFE4(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+u8 fn_1_26B18C(void* arg0, void* arg1, void* arg2, f32* arg3);
+void fn_1_26B338(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void fn_1_26B458(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void* fn_1_26B7E4(void* arg0, s16 arg1);
+void fn_1_26B828(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void* fn_1_26BBC4(void* arg0, s16 arg1);
+void fn_1_26BC08(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void fn_1_26BF88(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void fn_1_26C818(void* arg0, f32* arg1);
+void* fn_1_26C994(void* arg0, s16 arg1);
+void fn_1_1DAA48(void* list, int zero);
+void fn_1_236D24(void* ptr);
+void fn_1_236F64(void* ptr, s32 size, int align);
+void fn_1_23A1C8(void* list, void* slot, int one, void* item);
+void fn_1_23C304(void* obj, int zero);
+void fn_1_262018(void* arg0, void* arg1, f32 ambient);
+void fn_1_262238(void* arg0);
+void fn_1_2623FC(void* arg0, void* list);
+u8 fn_1_262B38(void* arg0, void* arg1, void* arg2);
 void fn_1_263250(void** out, void* map, u32* key);
-void fn_1_2623FC(World* w, Vec<Entity*>* v);
-u8 fn_1_262B38(World* w, Entity* a, Entity* b);
-void fn_1_38298(Vec<Pair>* v, s32 a);
-
-void fn_1_26B338(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26B458(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26B828(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26BC08(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26BF88(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26CD3C(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26D35C(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26D928(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26E9F4(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26F884(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_26FB9C(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_270020(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
-void fn_1_27228C(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c);
+void fn_1_2632EC(void* list, void* end, int one, void** item);
+void* fn_1_26CA0C(void* out, s32 zero, u16 idx, f32 a, f32 b);
+void fn_1_26CAFC(void* arg0, void* arg1, void* arg2);
+void fn_1_26CD3C(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
+                 void* arg5);
+void fn_1_26D35C(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_26D928(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_26E9F4(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_26F884(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_26FB9C(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_270020(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_27089C(void* arg0, void* arg1);
+void fn_1_2713A8(void* arg0, f32 f);
+void fn_1_271A40(void* a, void* b, void* c, f32 f);
+void fn_1_271ED4(void* a, void* b, void* c, f32 f);
+void fn_1_27228C(void* a, void* b, void* c, void* d, void* e, void* f);
+void fn_1_27328C(void* arg0);
+void fn_1_27329C(void* list);
+void fn_1_273BD4(void* list, void* pos, u32 n, void* value);
+u8* fn_1_274680(void* self, u8* pos);
+void fn_1_274AA0(void* list, void* end, s32 one, void* rec, u8 byte,
+                 void* stamp, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5,
+                 f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11,
+                 f32 f12, f32 f13);
+void fn_1_2759A4(void* handle, int zero);
+void* fn_1_275D60(void* desc, u8* flag, void* key, u16 idx, void* arg,
+                  void* arg2);
+void* fn_1_276294(void* desc, u8* flag, void* key, void* arg2, u16 idx);
+f32 fn_1_27CF88(void** a, void** b, f32* c, void* d);
+f32 fn_1_27F04C(void* a, void* b, f32* out);
+f32 fn_1_27F2D8(void* a, void* b, f32* out, u16 idx);
+void fn_1_27F9A0(void* a, void* b, void* c, void* d, f32 threshold);
+void fn_1_27FE84(void* a, void* b, void* c, void* d, f32 threshold);
+void fn_1_28039C(void* a, void* b, void* c, void* d, f32 threshold);
+f32 fn_1_27E040(void* a, void* b, f32* c, void* d, f32 f1, f32 f2, f32 f3,
+                f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10,
+                f32 f11, f32 f12);
+void fn_1_28EE64(void* self);
+void* fn_1_2F1758(void* self);
+void fn_1_2F1E90(void* a, f32* b);
+void fn_1_38298(void* vec, int flag);
+void fn_1_383CC(void* vec);
+void fn_80007024(void* ptr, void* ctor, void* dtor, s32 size, s32 count);
+extern void fn_1_2493F0(void);
 }
 
-// Narrow-phase handler table: the sum of the two entities' f14 keys picks the
-// handler; a few cases choose the argument order by a flag byte at Entity+0x1E4.
-extern "C" void fn_1_26AFE4(World* w, Entity* a, Entity* b, Vec<Pair>* pa, Vec<Pair>* pb, Vec<Contact>* c) {
-    switch (a->f14 + b->f14) {
-    case 0x8:
-        fn_1_26B338(w, a, b, pa, pb, c);
-        break;
-    case 0x14:
-        fn_1_26B458(w, a, b, pa, pb, c);
-        break;
-    case 0x104:
-        if (at<u8>(a, 0x1E4) != 0) {
-            fn_1_26CD3C(w, b, a, pa, pb, c);
+static inline void makeKey(PairKey* key, void* a_, void* b_) {
+    s32 sgn = (s32)b_ >> 31;
+    u32 hi = (u32)b_ + (u32)(sgn & 1);
+    u32 carry = (hi < (u32)b_) ? 1u : 0u;
+    key->lo = (u32)a_ + (u32)sgn + carry;
+    key->hi = hi;
+}
+
+static inline void appendPair(void* list, void* a, void* b) {
+    void* p[2];
+    p[0] = a;
+    p[1] = b;
+    fn_1_2632EC(list,
+                *(char**)((char*)list + 8) +
+                    *(s32*)((char*)list + 4) * 8,
+                1, p);
+}
+
+static inline void appendPairPtr(void* list, void* pair8) {
+    fn_1_2632EC(list,
+                *(char**)((char*)list + 8) +
+                    *(s32*)((char*)list + 4) * 8,
+                1, (void**)pair8);
+}
+
+static inline u8 containsPair(char* data, s32 count, void* a, void* b) {
+    char* p = data;
+    char* end = data + count * 8;
+    while (p != end) {
+        void* pa = *(void**)(p + 0);
+        void* pb = *(void**)(p + 4);
+        if ((pa == a && pb == b) || (pb == a && pa == b)) {
+            return 1;
         }
-        break;
-    case 0x404:
-        fn_1_26D928(w, a, b, pa, pb, c);
-        break;
-    case 0x410:
-        fn_1_26BC08(w, a, b, pa, pb, c);
-        break;
-    case 0x500:
-        if (at<u8>(b, 0x1E4) != 0) {
-            fn_1_26CD3C(w, a, b, pa, pb, c);
-        } else {
-            fn_1_26BF88(w, a, b, pa, pb, c);
-        }
-        break;
-    case 0x800:
-        fn_1_26B828(w, a, b, pa, pb, c);
-        break;
-    case 0x1004:
-        fn_1_26E9F4(w, a, b, pa, pb, c);
-        break;
-    case 0x1010:
-        fn_1_26F884(w, a, b, pa, pb, c);
-        break;
-    case 0x1100:
-        fn_1_26D35C(w, a, b, pa, pb, c);
-        break;
-    case 0x1400:
-        fn_1_26FB9C(w, a, b, pa, pb, c);
-        break;
-    case 0x2000:
-        fn_1_270020(w, a, b, pa, pb, c);
-        break;
-    case 0x2004:
-    case 0x2010:
-    case 0x2100:
-    case 0x2400:
-    case 0x3000:
-    case 0x4000:
-        fn_1_27228C(w, a, b, pa, pb, c);
-        break;
-    default:
-        break;
+        p += 8;
     }
+    return 0;
 }
 
-// Ordered pair key for the lookup map: hi = first + sign(second), lo = second.
-static void pairKey(Entity* first, Entity* second, u32* key) {
-    key[0] = (u32)first + (u32)((s32)second >> 31);
-    key[1] = (u32)second;
-}
-
-// Pair list update for the contacts [from, end) of one pair of v44.
-// Runs fn_1_26AFE4 for pair (a, b) and moves the pairs in the lists.
-extern "C" void fn_1_26AAC4(World* w, Vec<Pair>* pa, Vec<Contact>* contacts, Vec<Pair>* pb, u32 flagArg) {
-    u8 flag = (u8)flagArg;
-    Vec<Pair>& v44 = w->v44;
-    Pair* end = v44.data + v44.size;
-    for (Pair* e = v44.data; e != end; e++) {
-        Pair pr = *e;
-        u32 savedContacts = contacts->size;
-        u32 savedPa = pa->size;
-        fn_1_26AFE4(w, pr.a, pr.b, pa, pb, contacts);
-        if (flag != 0) {
-            if (pa->size != 0) {
-                Vec<Pair>& vB0 = w->vB0;
-                if (findPair(vB0.data, vB0.data + vB0.size, pr) == vB0.data + vB0.size) {
-                    return;
-                }
-                Vec<Pair>& vBC = at<Vec<Pair> >(w, 0xBC);
-                if (findPair(vBC.data, vBC.data + vBC.size, pr) == vBC.data + vBC.size) {
-                    vBC.push(pr);
-                }
-                fn_1_383CC(pa);
-            }
-            if (contacts->size > savedContacts) {
-                Contact* c = contacts->data + savedContacts;
-                Contact* cend = contacts->data + contacts->size;
-                for (; c != cend; c++) {
-                    if (!(at<f32>(c, 0x54) < at<f32>(w, 0x18))) {
-                        continue;
-                    }
-                    Vec<Pair>& vB0 = w->vB0;
-                    if (findPair(vB0.data, vB0.data + vB0.size, pr) == vB0.data + vB0.size) {
-                        // Retail pushes the last contact's pair and leaves the contact loop.
-                        Pair* last = (Pair*)((u8*)(contacts->data + contacts->size - 1) + 8);
-                        pa->push(*last);
-                        break;
-                    }
-                    Vec<Pair>& vBC = at<Vec<Pair> >(w, 0xBC);
-                    if (findPair(vBC.data, vBC.data + vBC.size, pr) == vBC.data + vBC.size) {
-                        vBC.push(pr);
-                    }
-                }
-            }
-            if (pa->size != 0) {
-                return;
-            }
-        } else {
-            if (pa->size > savedPa) {
-                Pair* p = pa->data + savedPa;
-                while (p != pa->data + pa->size) {
-                    Vec<Pair>& vB0 = w->vB0;
-                    if (findPair(vB0.data, vB0.data + vB0.size, *p) == vB0.data + vB0.size) {
-                        p++;
-                        continue;
-                    }
-                    Vec<Pair>& vBC = at<Vec<Pair> >(w, 0xBC);
-                    vBC.push(*p);
-                    // Swap-remove: the last element takes this slot.
-                    *p = pa->data[pa->size - 1];
-                    pa->size--;
-                }
-            }
-            if (contacts->size > savedContacts) {
-                Contact* c = contacts->data + savedContacts;
-                Contact* cend = contacts->data + contacts->size;
-                for (; c != cend; c++) {
-                    if (!(at<f32>(c, 0x54) < at<f32>(w, 0x18))) {
-                        continue;
-                    }
-                    if (findPair(pa->data, pa->data + pa->size, pr) == pa->data + pa->size) {
-                        pa->push(pr);
-                    }
-                }
+static inline u8 degenerateCheck(s32 type, s32* f) {
+    u8 var4 = 0;
+    if (type != 2) {
+        if (type < 2) {
+            var4 = 0;
+        } else if (type < 4) {
+            if ((f[0] == f[1] && f[0] == f[2]) ||
+                (f[4] == f[5] && f[4] == f[6]) ||
+                ((f[0] == f[1] || f[0] == f[2] || f[1] == f[2]) &&
+                 (f[4] == f[5] || f[4] == f[6] || f[5] == f[6]))) {
+                var4 = 1;
             }
         }
+    } else {
+        if (f[0] != f[1] || f[4] != f[5]) {
+            var4 = 1;
+        }
     }
+    return var4;
 }
 
-extern "C" void fn_1_26A368(World* w, u32 flag) {
-    if (at<u32>(w, 0x20) == 0) {
-        return;
+static inline void appendRec(void* arg5, char* rec) {
+    fn_1_274AA0(arg5,
+                *(char**)((char*)arg5 + 8) +
+                    *(s32*)((char*)arg5 + 4) * 0x80,
+                1, rec, *(u8*)(rec + 0x50), &lbl_1_data_3D14,
+                *(f32*)(rec + 0x54), *(f32*)(rec + 0x58),
+                *(f32*)(rec + 0x5C), *(f32*)(rec + 0x60),
+                *(f32*)(rec + 0x64), *(f32*)(rec + 0x68),
+                *(f32*)(rec + 0x6C), *(f32*)(rec + 0x70),
+                *(f32*)(rec + 0x74), *(f32*)(rec + 0x78),
+                *(f32*)(rec + 0x7C), *(f32*)(rec + 0x80),
+                *(f32*)(rec + 0x84));
+}
+
+static inline void buildRecData(char* rec, char* src) {
+    for (s32 w = 0; w < 16; w++) {
+        *(f32*)(rec + 0x10 + w * 4) = *(f32*)(src + w * 4);
     }
-    fn_1_383CC(&w->v44);
-    fn_1_262238(w);
-    fn_1_27328C((u8*)w + 0x1F4);
-    fn_1_383CC(&at<Vec<Pair> >(w, 0xBC));
-    fn_1_26AAC4(w, &at<Vec<Pair> >(w, 0xEC), &w->vF8, &w->vC8, flag);
-    fn_1_383CC(&w->v44);
-    fn_1_27089C(w, &w->vF8);
-    fn_1_26AAC4(w, &at<Vec<Pair> >(w, 0xEC), &w->vF8, &w->vC8, flag);
-    if (at<Vec<Pair> >(w, 0xEC).size != 0) {
-        return;
+    *(u8*)(rec + 0x50) = *(u8*)(src + 0x40);
+    for (s32 w = 0; w < 5; w++) {
+        *(f32*)(rec + 0x54 + w * 4) = *(f32*)(src + 0x44 + w * 4);
     }
-    // Known pairs without a contact in vBC are erased from vB0.
-    Pair* it = w->vB0.data;
-    while (it != w->vB0.data + w->vB0.size) {
-        Vec<Pair>& vBC = at<Vec<Pair> >(w, 0xBC);
-        if (findPair(vBC.data, vBC.data + vBC.size, *it) != vBC.data + vBC.size) {
-            it++;
-        } else {
-            it = (Pair*)fn_1_274680(&w->vB0, (u8*)it);
+    *(s32*)(rec + 0x68) = *(s32*)(src + 0x58);
+    *(s32*)(rec + 0x6C) = *(s32*)(src + 0x5C);
+}
+
+extern "C" void fn_1_26A368(void* arg0_, u8 arg1) {
+    char* arg0 = (char*)arg0_;
+    if (*(u32*)(arg0 + 0x20) != 0) {
+        fn_1_383CC(arg0 + 0x44);
+        fn_1_262238(arg0_);
+        fn_1_27328C(arg0 + 0x1F4);
+        fn_1_383CC(arg0 + 0xBC);
+        fn_1_26AAC4(arg0_, arg0 + 0xEC, arg0 + 0xF8, arg0 + 0xC8, arg1);
+        fn_1_383CC(arg0 + 0x44);
+        fn_1_27089C(arg0_, arg0 + 0xF8);
+        fn_1_26AAC4(arg0_, arg0 + 0xEC, arg0 + 0xF8, arg0 + 0xC8, arg1);
+        if (*(u32*)(arg0 + 0xF0) == 0) {
+            char* p = *(char**)(arg0 + 0xB8);
+            while (p != *(char**)(arg0 + 0xB8) +
+                            *(s32*)(arg0 + 0xB4) * 8) {
+                void* oa = *(void**)(p + 0);
+                void* ob = *(void**)(p + 4);
+                u8 found = containsPair(*(char**)(arg0 + 0xC4),
+                                        *(s32*)(arg0 + 0xC0), oa, ob);
+                if (found == 0) {
+                    p = (char*)fn_1_274680(arg0 + 0xB0, (u8*)p);
+                } else {
+                    p += 8;
+                }
+            }
         }
     }
 }
 
-// Pair list update for the v44 pairs; body lists are collected per body.
-extern "C" void fn_1_26A4D4(World* w, Vec<Body*>* bodies, Vec<Pair>* pa, Vec<Contact>* contacts, Vec<Pair>* pb) {
-    if (at<u32>(w, 0x20) == 0) {
-        return;
-    }
-    Vec<Entity*>& v1D0 = at<Vec<Entity*> >(w, 0x1D0);
-    Vec<Entity*>& v1DC = at<Vec<Entity*> >(w, 0x1DC);
-    fn_1_383CC(&w->v44);
-    v1D0.size = 0;
-    Body** bend = bodies->data + bodies->size;
-    for (Body** bp = bodies->data; bp != bend; bp++) {
-        v1DC.size = 0;
-        (*bp)->collect(&v1DC);
-        Entity** eend = v1DC.data + v1DC.size;
-        for (Entity** ep = v1DC.data; ep != eend; ep++) {
-            fn_1_23A1C8((Vec<Body*>*)&v1D0, (Body**)(v1D0.data + v1D0.size), 1, (Body* const*)ep);
-        }
-    }
-    fn_1_2623FC(w, &v1D0);
-    fn_1_27328C((u8*)w + 0x1F4);
-    fn_1_383CC(&at<Vec<Pair> >(w, 0xBC));
+extern "C" void fn_1_26A4D4(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_);
 
-    u32 saved = contacts->size;
-    Vec<Pair>& v44 = w->v44;
-    Pair* end = v44.data + v44.size;
-    for (Pair* it = v44.data; it != end; it++) {
-        fn_1_26AFE4(w, it->a, it->b, pa, pb, contacts);
-        if (contacts->size > saved) {
-            Contact* c = contacts->data + saved;
-            Contact* cend = contacts->data + contacts->size;
-            for (; c != cend; c++) {
-                f32 ma = at<f32>(it->a->body, 0x14);
-                f32 mb = at<f32>(it->b->body, 0x14);
-                f32 m = (ma > mb) ? ma : mb;
-                if (!(at<f32>(c, 0x54) < at<f32>(w, 0x18) * m)) {
-                    continue;
-                }
-                Pair key = *it;
-                if (findPair(pa->data, pa->data + pa->size, key) == pa->data + pa->size) {
-                    pa->push(key);
-                }
-            }
-        }
-        saved = contacts->size;
-    }
-}
+extern "C" void fn_1_26A720(void* arg0_, void* arg1_, void* arg2_,
+                            s8* arg3, void* arg4_);
 
-// Pair test of two bodies: collects their entities, pairs them through the
-// known-pair map and reports whether a pair was added to v44.
-extern "C" void fn_1_26A720(World* w, Body* a, Body* b, u8* out, Vec<Contact>* contacts) {
-    *out = 0;
-    if (at<u32>(w, 0x20) == 0) {
-        return;
-    }
-    fn_1_383CC(&w->v44);
-    OwnVec<Entity*> va;
-    OwnVec<Entity*> vb;
-    a->collect(&va);
-    b->collect(&vb);
+extern "C" void fn_1_26AAC4(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, u8 arg4);
 
-    bool changed = false;
-    Entity** aend = va.data + va.size;
-    Entity** bend = vb.data + vb.size;
-    for (Entity** ai = va.data; ai != aend; ai++) {
-        for (Entity** bi = vb.data; bi != bend; bi++) {
-            Entity* x = *ai;
-            Entity* y = *bi;
-            if (!fn_1_262B38(w, x, y)) {
-                continue;
-            }
-            Entity* first = x;
-            Entity* second = y;
-            if (x->f14 < y->f14 || (x->f14 == y->f14 && x->f50 < y->f50)) {
-                first = y;
-                second = x;
-            }
-            u32 key[2];
-            pairKey(first, second, key);
-            void* node = 0;
-            fn_1_263250(&node, (u8*)w + 0x50, key);
-            if (node == (u8*)w + 0x54) {
-                Pair p(first, second);
-                w->v44.push(p);
-                changed = true;
-            }
-        }
-    }
-    if (!changed) {
-        return;
-    }
+extern "C" void fn_1_26AFE4(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
 
-    fn_1_27328C((u8*)w + 0x1F4);
-    fn_1_383CC(&at<Vec<Pair> >(w, 0xBC));
-    Vec<Pair> l28 = {0, 0, 0};
-    Vec<Pair> l34 = {0, 0, 0};
-    u32 saved = contacts->size;
-    Pair* pend = w->v44.data + w->v44.size;
-    for (Pair* p = w->v44.data; p != pend; p++) {
-        fn_1_26AFE4(w, p->a, p->b, &l34, &l28, contacts);
-        if (contacts->size > saved) {
-            Contact* c = contacts->data + saved;
-            Contact* cend = contacts->data + contacts->size;
-            for (; c != cend; c++) {
-                f32 ma = at<f32>(c->pair.a->body, 0x14);
-                f32 mb = at<f32>(c->pair.b->body, 0x14);
-                f32 m = (ma > mb) ? ma : mb;
-                if (!(at<f32>(c, 0x54) < at<f32>(w, 0x18) * m)) {
-                    continue;
-                }
-                if (findPair(l34.data, l34.data + l34.size, *p) == l34.data + l34.size) {
-                    l34.push(*p);
-                }
-            }
-        }
-        saved = contacts->size;
-    }
-    if (l34.size != 0) {
-        *out = 1;
-    }
-    fn_1_38298(&l28, 0);
-    fn_1_38298(&l34, 0);
-}
+extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
+                          f32* arg3);
+
+extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
+
+extern "C" void fn_1_26B458(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
+
+extern "C" void* fn_1_26B7E4(void* arg0, s16 arg1);
+
+extern "C" void fn_1_26B828(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
+
+extern "C" void* fn_1_26BBC4(void* arg0, s16 arg1);
+
+extern "C" void fn_1_26BC08(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
+
+extern "C" void fn_1_26BF88(void* arg0_, void* arg1_, void* arg2_,
+                            void* arg3_, void* arg4_, void* arg5_);
+
+extern "C" void fn_1_26C818(void* arg0_, f32* arg1);
+
+extern "C" void* fn_1_26C994(void* arg0_, s16 arg1);

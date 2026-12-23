@@ -1,98 +1,144 @@
-// REL unit .text 0x221150..0x221494: fn_1_221150 (allocates a 0x80-byte VV object,
-// sets its vtable and fields, then runs fn_1_221220 on it) and fn_1_221220 (the
-// destructor chain: retargets the vtable at each base, releases the members at
-// 0x78..0x0C and the handle at +0x8, deletes the object when flags > 0).
-#include "rel/vv_ref.h"
+// REL unit .text 0x221150..0x221494: instantiate a 0x80-byte object
+// (fn_1_221150) and its destructor (fn_1_221220).
 
-struct Obj221 {
-    void** vt;  // 0x00
-    u32 f04;
-    u32 f08;
-    u32 f0C;
-    u32 f10;
-    u8 pad14[8];
-    u32 f1C;
-    u32 f20;
-    u8 pad24[4];
-    u32 f28;
-    u8 pad2C[0x30];
-    u32 f5C;
-    u8 pad60[8];
-    u32 f68;
-    u8 pad6C[0x0C];
-    u32 f78;
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern "C" void fn_800590E4(void* p);
+extern "C" void fn_8006BD54(void* block, void* header);
+
+struct RefObj {
+    void* f0;
+    u32 refs;       // +0x04
+};
+
+struct Holder {
+    RefObj* ptr;
+    void release() {
+        RefObj* o = ptr;
+        if (o != 0) {
+            o->refs--;
+            if ((o->refs & 0x7FFFFF) == 0) fn_800590E4(o);
+        }
+    }
 };
 
 extern "C" {
-void* __nw__8igObjectFUlP12igMemoryPool(u32 size, int pool);
+void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
 void __ct__8igObjectFv(void* self);
-void __dl__8igObjectFPv(void* p);
-void* lbl_1_data_32454[];
-void* lbl_1_data_1E2F8[];
-void* lbl_80219D14[];
-void* lbl_80218990[];
-void* lbl_802155B8[];
-void* lbl_80218628[];
-FRt* fn_1_19FE2C(void* h);
-void fn_8006BD54(void* block, void* chunk);
-void* fn_1_221220(Obj221* self, s32 flags);
+void __dl__8igObjectFPv(void* self);
+void fn_800590E4(void* p);
+void fn_8006BD54(void* block, void* header);
+extern void* lbl_802329D0;
 }
 
-// Releases the counted member stored at base+off (a null member is skipped).
-static inline void releaseAt(void* base, u32 off) {
-    FRt* m = *(FRt**)((u8*)base + off);
-    if (m) m->release();
-}
+struct Obj {
+    void* vt;
+    u32 pad4;
+    void* f8;
+    Holder mC;
+    Holder m10;
+    u8 pad14[0x1C - 0x14];
+    Holder m1C;
+    Holder m20;
+    u32 pad24;
+    Holder m28;
+    u8 pad2C[0x5C - 0x2C];
+    Holder m5C;
+    u8 pad60[0x68 - 0x60];
+    Holder m68;
+    u8 pad6C[0x78 - 0x6C];
+    Holder m78;
+};
 
-#pragma dont_inline on
-extern "C" void* fn_1_221220(Obj221* self, s32 flags) {
-    if (!self) return self;
-    self->vt = lbl_1_data_32454;
-    releaseAt(self, 0x78);
-    releaseAt(self, 0x68);
-    releaseAt(self, 0x5C);
-    self->vt = lbl_80218628;
-    releaseAt(self, 0x28);
-    self->vt = lbl_802155B8;
-    releaseAt(self, 0x20);
-    self->vt = lbl_80218990;
-    releaseAt(self, 0x1C);
-    self->vt = lbl_80219D14;
-    releaseAt(self, 0x10);
-    releaseAt(self, 0x0C);
-    self->vt = lbl_1_data_1E2F8;
-    if (self->f08) {
-        FRt* h = fn_1_19FE2C((u8*)self + 8);
-        h->rc = h->rc - 1;
-        if (h->rc == 0) fn_8006BD54(h->vt, h);
-    }
-    if ((short)flags > 0) __dl__8igObjectFPv(self);
-    return self;
+extern "C" {
+RefObj* fn_1_19FE2C(void* slot);
+void* fn_1_221220(void* self, int flags);
+extern char lbl_1_data_1E2F8[];
+extern char lbl_80219D14[];
+extern char lbl_80218990[];
+extern char lbl_802155B8[];
+extern char lbl_80218628[];
+extern char lbl_1_data_32454[];
 }
-#pragma dont_inline reset
 
 extern "C" void* fn_1_221150() {
-    Obj221* o = (Obj221*)__nw__8igObjectFUlP12igMemoryPool(0x80, 0);
-    if (o) {
+    Obj* o = (Obj*)__nw__8igObjectFUlP12igMemoryPool(0x80, 0);
+    if (o != 0) {
         __ct__8igObjectFv(o);
-        o->f08 = 0;
         o->vt = lbl_1_data_1E2F8;
-        o->f0C = 0;
-        o->f10 = 0;
+        o->f8 = 0;
         o->vt = lbl_80219D14;
-        o->f1C = 0;
+        o->mC.ptr = 0;
+        o->m10.ptr = 0;
         o->vt = lbl_80218990;
-        o->f20 = 0;
+        o->m1C.ptr = 0;
         o->vt = lbl_802155B8;
-        o->f28 = 0;
+        o->m20.ptr = 0;
         o->vt = lbl_80218628;
-        o->f5C = 0;
-        o->f68 = 0;
-        o->f78 = 0;
+        o->m28.ptr = 0;
         o->vt = lbl_1_data_32454;
+        o->m5C.ptr = 0;
+        o->m68.ptr = 0;
+        o->m78.ptr = 0;
     }
-    u32 off = *(u32*)((u8*)lbl_802329D0 + 0x390);
-    void* res = *(void**)((u8*)o + off);
+    void* result = *(void**)((char*)o + *(u32*)((char*)lbl_802329D0 + 0x390));
     fn_1_221220(o, 1);
-    return res;
+    return result;
+}
+
+extern "C" void* fn_1_221220(void* self_, int flags) {
+    Obj* self = (Obj*)self_;
+    if (self != 0) {
+        self->vt = lbl_1_data_32454;
+        if (&self->m78 != 0) {
+            self->m78.release();
+        }
+        if (&self->m68 != 0) {
+            self->m68.release();
+        }
+        if (&self->m5C != 0) {
+            self->m5C.release();
+        }
+        if (self != 0) {
+            self->vt = lbl_80218628;
+            if (&self->m28 != 0) {
+                self->m28.release();
+            }
+            if (self != 0) {
+                self->vt = lbl_802155B8;
+                if (&self->m20 != 0) {
+                    self->m20.release();
+                }
+                if (self != 0) {
+                    self->vt = lbl_80218990;
+                    if (&self->m1C != 0) {
+                        self->m1C.release();
+                    }
+                    if (self != 0) {
+                        self->vt = lbl_80219D14;
+                        if (&self->m10 != 0) {
+                            self->m10.release();
+                        }
+                        if (&self->mC != 0) {
+                            self->mC.release();
+                        }
+                        if (self != 0) {
+                            self->vt = lbl_1_data_1E2F8;
+                            if (&self->f8 != 0 && self->f8 != 0) {
+                                RefObj* h = (RefObj*)fn_1_19FE2C(&self->f8);
+                                u32 n = h->refs - 1;
+                                h->refs = n;
+                                if (n == 0) fn_8006BD54(h->f0, (void*)h);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if ((short)flags > 0) {
+            __dl__8igObjectFPv(self);
+        }
+    }
+    return self;
 }

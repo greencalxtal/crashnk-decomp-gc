@@ -32,22 +32,6 @@ void fn_1_287D60(char* self, int flag) {
     ((void (*)(char*, int, int))VSLOT(self, 0x1C))(self, (flag & 0xFF) == 0, 1);
 }
 
-char* fn_1_287DAC(char* self, int flag) {
-    if (self == 0)
-        return 0;
-    *(void**)self = lbl_1_data_36454;
-    *(void**)self = lbl_1_data_33EC4;
-    *(void**)self = lbl_1_data_33E84;
-    fn_1_2A6B1C(self, 1);
-    fn_1_2321F8(self + 8, 0);
-    *(void**)self = lbl_1_data_3CF0;
-    if ((short)flag > 0)
-        fn_1_236F64(self, *(void**)(self + 4), 7);
-    return self;
-}
+char* fn_1_287DAC(char* self, int flag);
 
-void fn_1_287E6C(char* self) {
-    unsigned char* f = (unsigned char*)(self + 0x18);
-    *f = (unsigned char)(*f | 0x80);
-    *f = (unsigned char)(*f & ~0x40);
-}
+void fn_1_287E6C(char* self);

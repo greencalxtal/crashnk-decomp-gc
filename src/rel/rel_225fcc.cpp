@@ -1,73 +1,68 @@
-// main_rel unit .text 0x225FCC-0x226194
-// fn_1_22607C (re)creates the timer object lbl_1_bss_5F654 and registers
-// fn_1_225FCC as a callback on lbl_1_bss_5F0E4; the callback type checks both
-// objects, calls vtable 0x64 on the target and draws it with fn_1_226634.
-#include "rel/twins.h"
+// REL unit .text 0x225FCC..0x226194: fn_1_225FCC validates both
+// arguments through fn_8005A5AC (tags lbl_8023F728 / lbl_1_bss_5F0E4),
+// calls slot +0x64(arg1, 0xC, 0) and fn_1_226634(arg1, arg0);
+// fn_1_22607C swaps the holder at lbl_1_bss_5F654 for
+// fn_8013FA4C(fn_8004E1C0()), calls slot +0x50(0x1234), then fetches
+// a holder via fn_80100948() and registers fn_1_225FCC for the
+// lbl_1_bss_5F0E4 global via fn_801361BC.
 
-struct Ref225 {
-    u32 f0;    // 0x00
-    u32 refs;  // 0x04
+typedef unsigned char u8;
+typedef unsigned int u32;
+
+extern "C" void fn_800590E4(void* p);
+
+struct RefObj {
+    void* vt;
+    u32 refs;       // +0x04
 };
-
-struct Obj225 {
-    u8 pad0[0x24];
-    u32 state; // 0x24
-};
-
-typedef void (*VtInt)(void*, s32);
-typedef void (*VtIntInt)(void*, s32, s32);
 
 extern "C" {
+u8 fn_8005A5AC(void* obj, void* tag);
+void fn_1_226634(void* a, void* b);
+int fn_8004E1C0();
+void fn_800590E4(void* p);
+void* fn_8013FA4C(int arg);
+void* fn_80100948();
+void fn_801361BC(void* a, void* b, void* c, void** d);
+void fn_1_2232AC();
+int fn_1_225FCC(void* self, void* ctx);
 extern void* lbl_8023F728;
-extern Obj225* lbl_1_bss_5F0E4;
-extern void* lbl_1_bss_5F654;
-extern u8 fn_8005A5AC(void* obj, void* meta);
-extern void* fn_8004E1C0();
-extern void* fn_8013FA4C(void* pool);
-extern void* fn_80100948(void* pool);
-extern void fn_800590E4(void* obj);
-extern void fn_801361BC(void* object, void* arg, void* callback);
-extern void fn_1_2232AC();
-extern void fn_1_226634(void* self, void* info);
+extern void* lbl_1_bss_5F0E4;
+extern RefObj* lbl_1_bss_5F654;
 }
 
-static inline void release225(void* p) {
-    Ref225* r = (Ref225*)p;
-    if (r != 0) {
-        u32 n = r->refs - 1;
-        r->refs = n;
-        if ((n & 0x7FFFFF) == 0) {
-            fn_800590E4(r);
-        }
+extern "C" int fn_1_225FCC(void* arg0_, void* arg1_) {
+    RefObj* var31 = (RefObj*)arg0_;
+    RefObj* var30 = (RefObj*)arg1_;
+    if (var31 == 0 || fn_8005A5AC(var31, lbl_8023F728) == 0) {
+        var31 = 0;
     }
-}
-
-static inline void* cast225(void* obj, void* meta) {
-    if (obj != 0 && fn_8005A5AC(obj, meta)) {
-        return obj;
+    if (var30 == 0 || fn_8005A5AC(var30, lbl_1_bss_5F0E4) == 0) {
+        var30 = 0;
     }
-    return 0;
-}
-
-extern "C" s32 fn_1_225FCC(void* info, void* target) {
-    info = cast225(info, lbl_8023F728);
-    target = cast225(target, lbl_1_bss_5F0E4);
-    (*(VtIntInt*)(*(char**)target + 0x64))(target, 12, 0);
-    fn_1_226634(target, info);
+    ((void (**)(void*, int, int))var30->vt)[0x64 / 4](var30, 0xC, 0);
+    fn_1_226634(var30, var31);
     return 0;
 }
 
 extern "C" void fn_1_22607C() {
-    void* pool = fn_8004E1C0();
-    release225(lbl_1_bss_5F654);
-    lbl_1_bss_5F654 = fn_8013FA4C(pool);
-    (*(VtInt*)(*(char**)lbl_1_bss_5F654 + 0x50))(lbl_1_bss_5F654, 0x1234);
-
-    void* h = fn_80100948(fn_8004E1C0());
-    if (lbl_1_bss_5F0E4 == 0 || (lbl_1_bss_5F0E4->state & 4) == 0) {
+    int v = fn_8004E1C0();
+    RefObj* old = lbl_1_bss_5F654;
+    if (old != 0) {
+        old->refs--;
+        if ((old->refs & 0x7FFFFF) == 0) fn_800590E4(old);
+    }
+    RefObj* temp = (RefObj*)fn_8013FA4C(v);
+    lbl_1_bss_5F654 = temp;
+    ((void (**)(void*, int))temp->vt)[0x50 / 4](temp, 0x1234);
+    fn_8004E1C0();
+    RefObj* holder = (RefObj*)fn_80100948();
+    if (lbl_1_bss_5F0E4 == 0 || (*(u32*)((char*)lbl_1_bss_5F0E4 + 0x24) & 4) == 0) {
         fn_1_2232AC();
     }
-    fn_801361BC(h, lbl_1_bss_5F0E4, (void*)fn_1_225FCC);
-    release225(h);
-    h = 0;
+    fn_801361BC(holder, lbl_1_bss_5F0E4, (void*)fn_1_225FCC, &lbl_1_bss_5F0E4);
+    if (holder != 0) {
+        holder->refs--;
+        if ((holder->refs & 0x7FFFFF) == 0) fn_800590E4(holder);
+    }
 }

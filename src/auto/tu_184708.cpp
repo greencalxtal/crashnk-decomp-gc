@@ -154,47 +154,7 @@ extern void* lbl_80240950;
 // ---------------------------------------------------------------------------
 // .text:0x0 | 0x184708 | size: 0x1EC
 
-void fn_1_184708(void* self, void* arg) {
-    void* holder = PTR(self, 0x28);
-    if (holder == 0) {
-        return;
-    }
-    f32 w = F32(arg, 0xB0);
-    void* elem = ARR(PTR(PTR(holder, 0x20), 0x10), 0, void*)[S32(arg, 0x54)];
-    TObj* obj = (TObj*)(ARR(PTR(PTR(elem, 0x20), 0x10), 0, void*)[0]);
-
-    Vec4 v;
-    v.w = w;
-    if (U8(arg, 0xF8) != 0) {
-        v.x = F32(arg, 0xEC);
-        v.y = F32(arg, 0xF0);
-        v.z = F32(arg, 0xF4);
-        if (U8(self, 0x34) != 0) {
-            obj->vt->fn80(obj, &v);
-            v.x = F32(arg, 0xEC);
-            v.y = F32(arg, 0xF0);
-            v.z = F32(arg, 0xF4);
-            v.w = w;
-            obj->vt->fn78(obj, &v);
-        } else {
-            obj->vt->fn74(obj, &v);
-        }
-        return;
-    }
-    v.x = lbl_1_rodata_16FF0;
-    v.y = lbl_1_rodata_16FF0;
-    v.z = lbl_1_rodata_16FF0;
-    if (U8(self, 0x34) != 0) {
-        obj->vt->fn80(obj, &v);
-        v.x = lbl_1_rodata_16FF0;
-        v.y = lbl_1_rodata_16FF0;
-        v.z = lbl_1_rodata_16FF0;
-        v.w = w;
-        obj->vt->fn78(obj, &v);
-    } else {
-        obj->vt->fn74(obj, &v);
-    }
-}
+void fn_1_184708(void* self, void* arg);
 
 // ---------------------------------------------------------------------------
 // .text:0x1EC | 0x1848F4 | size: 0x2D4

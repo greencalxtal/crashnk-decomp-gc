@@ -29,10 +29,9 @@ void fn_1_1F9380(void* arg0, void* entry, u32* count, s32** out1,
 }
 
 struct Entry {
-    f32 f00;  // 0x00
-    f32 f04;  // 0x04
-    f32 f08;  // 0x08
-    u8 pad0C[4];
+    f32 f00;        // 0x00
+    f32 f04;        // 0x04
+    f32 f08;        // 0x08
     void* payload;  // 0x0C
 };
 
@@ -121,7 +120,7 @@ struct GlobalDol {
     s32 f08;  // 0x08
 };
 
-extern GlobalDol lbl_80239590;
+extern GlobalDol* lbl_80239590;
 
 struct RenderBuf {
     s32 f00;  // 0x00
@@ -172,7 +171,7 @@ extern "C" s32 fn_1_1F8FD8(Batch* batch, Scene* scene, void* source) {
         Entry* entry = batch->f50;
         for (u32 i = 0; i < batch->f4C; i++) {
             SubA* sub = (SubA*)scene->f34;
-            SceneNode* obj = sub->f10->f10[sub->f44[lbl_80239590.f08]];
+            SceneNode* obj = sub->f10->f10[sub->f44[lbl_80239590->f08]];
             void* value;
             if (obj->f18 >= 0) {
                 value = *(void**)((u8*)obj->f10 + obj->f18 * 4);

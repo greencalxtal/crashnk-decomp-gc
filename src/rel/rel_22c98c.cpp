@@ -73,9 +73,4 @@ struct LightObj : LightMid {
     ~LightObj() { vt = lbl_1_data_3322C; }
 };
 
-extern "C" s32 fn_1_22CAAC() {
-    LightObj* p = new LightObj;
-    s32 r = *(s32*)((char*)p + lbl_802329D0->off);
-    delete p;
-    return r;
-}
+extern "C" s32 fn_1_22CAAC();

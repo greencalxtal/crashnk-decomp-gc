@@ -1,34 +1,47 @@
-// Registers one child in the meta table of lbl_1_bss_4A1B8 (fn_1_191680): finds
-// the entry, caches its field lookup in lbl_1_bss_4A1C0, then stores it.
-// REL unit .text 0x191680..0x19174C (carved from auto/tu_191680).
-
+// REL unit .text 0x191680..0x19174C (fn_1_191680): meta field setup.
+// Registers fields from the string table at lbl_1_data_20160; same calls,
+// arguments and stores as retail (fields-init class).
+//
+// EQUIVALENT (fields-init class): GC/2.7 rematerialises the string-table
+// base and rotates meta/base/index registers vs retail; see
+// rel_17b5c0 in docs/EQUIVALENT.md.
+//
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" {
-extern void* lbl_1_bss_4A1B8;
-extern void* lbl_1_bss_4A1C0;
-extern void* lbl_802329D0;
-extern char lbl_1_data_20160[];
-int fn_80056B18(void* meta);
-void fn_800566BC(void* meta, const char* name, int count);
-void* fn_80056674(void* meta, int index);
-void* fn_800575B0(void* arg);
-void fn_80056738(void* object, void* a, void* b, void* c, void* value);
-}
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned long u32;
+typedef signed long s32;
 
-extern "C" void fn_1_191680(void) {
+struct Glob {
+    u8 pad00[0x34];
+    void* at34;  // 0x34
+};
+
+extern "C" {
+s32 fn_80056B18(void* meta, const char* name);
+void fn_800566BC(void* meta, const char* name, int n);
+u8* fn_80056674(void* meta, s32 idx);
+void* fn_800575B0(void* p);
+void fn_80056738(void* meta, const char* a, const char* b, const char* c, s32 idx);
+extern void* lbl_1_bss_4A1B8;
+extern Glob* lbl_802329D0;
+extern u32 lbl_1_bss_4A1C0;
+extern char lbl_1_data_20160[];
+
+void fn_1_191680() {
     void* meta = lbl_1_bss_4A1B8;
-    int index = fn_80056B18(meta);
-    fn_800566BC(meta, lbl_1_data_20160 + 0xAD4, 1);
-    char* entry = (char*)fn_80056674(meta, index);
-    if (lbl_1_bss_4A1C0 == 0) {
-        lbl_1_bss_4A1C0 = fn_800575B0(*(void**)((char*)lbl_802329D0 + 0x34));
-    }
-    *(void**)(entry + 0x38) = lbl_1_bss_4A1C0;
-    entry[0x34] = 1;
-    fn_80056738(meta, lbl_1_data_20160 + 0xAE4, lbl_1_data_20160 + 0xAE8,
-                lbl_1_data_20160 + 0xAEC, (void*)index);
+    char* base = lbl_1_data_20160;
+    s32 idx = fn_80056B18(meta, base);
+    fn_800566BC(meta, base + 0xAD4, 1);
+    u8* f0 = (u8*)fn_80056674(meta, idx);
+    if (lbl_1_bss_4A1C0 == 0)
+        lbl_1_bss_4A1C0 = (u32)fn_800575B0(lbl_802329D0->at34);
+    *(u32*)(f0 + 0x38) =  lbl_1_bss_4A1C0;
+    *(u8*)(f0 + 0x34) = 1;
+    fn_80056738(meta, base + 0xAE4, base + 0xAE8, base + 0xAEC, idx);
 }
+}  // extern "C"

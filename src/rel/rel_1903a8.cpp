@@ -94,18 +94,4 @@ extern "C" void fn_1_1903A8(void* owner) {
     setText(owner, fn_800ADCB4(fn_8004E1C0()), base + 0x228, 0x20);
 }
 
-extern "C" void* fn_1_190730() {
-    char* obj = (char*)__nw__8igObjectFUlP12igMemoryPool(0x20, 0);
-    if (obj) {
-        __ct__8igObjectFv(obj);
-        *(void**)obj = lbl_1_data_23048;
-        fn_80007024(obj + 8, (void*)fn_1_190860, (void*)fn_1_1907EC, 4, 6);
-    }
-    void* result = obj ? *(void**)(obj + lbl_802329D0->off390) : 0;
-    if (obj) {
-        *(void**)obj = lbl_1_data_23048;
-        fn_80006FAC(obj + 8, (void*)fn_1_1907EC, 4, 6);
-        __dl__8igObjectFPv(obj);
-    }
-    return result;
-}
+extern "C" void* fn_1_190730();

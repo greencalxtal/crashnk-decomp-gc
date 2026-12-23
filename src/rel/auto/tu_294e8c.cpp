@@ -90,23 +90,4 @@ extern "C" HkShape* fn_1_294EB4(HkShape* self, s32 a1, s32 a2, f32 f0, f32 f1) {
 // centre, which is overwritten with the computed centre. The w components
 // are written from an uninitialised FPR in retail; a defined value is used
 // here (the retail value is undefined either way).
-extern "C" void fn_1_294FF4(f32* minmax, f32* centre, f32 scale) {
-    f32 cx = 0.5f * (minmax[4] + minmax[0]);
-    f32 cy = 0.5f * (minmax[5] + minmax[1]);
-    f32 cz = 0.5f * (minmax[6] + minmax[2]);
-    f32 ex = 0.5f * centre[0];
-    f32 ey = 0.5f * centre[1];
-    f32 ez = 0.5f * centre[2];
-    f32 w = 0.0f;
-    minmax[0] = cx - ex;
-    minmax[1] = cy - ey;
-    minmax[2] = cz - ez;
-    minmax[3] = w;
-    minmax[4] = cx + ex;
-    minmax[5] = cy + ey;
-    minmax[6] = cz + ez;
-    minmax[7] = w;
-    centre[0] = cx;
-    centre[1] = cy;
-    centre[2] = cz;
-}
+extern "C" void fn_1_294FF4(f32* minmax, f32* centre, f32 scale);

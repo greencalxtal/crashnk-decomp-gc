@@ -1,145 +1,179 @@
-// REL unit .text 0x1D75B0..0x1D7844.
+// Only .text 0x1D75B0..0x1D7844; the neighbours live in other units.
+// REL unit .text 0x1D73FC..0x1D7844 (from tu_1d73fc).
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md).
+// Both functions take an aligned stack frame in retail (clrlwi/
+// subfic/stwux prologue, f31 saved as a double) for a 16-byte local.
 //
-// Visibility search over a scene object's child list. arg1 is validated with
-// fn_8005A5AC against lbl_1_bss_53290; arg2 (-1 means none) is first tried as
-// an index into the object's +0x1C vector, then the +0x1C vector is scanned
-// for the entry whose +0x20 equals arg2. The entry is revalidated against
-// lbl_1_bss_53260 and its +0x28 vector is walked: each child gets its +0x3C
-// handle lazily built once (+0x40 refcounted source, fn_1_1D7844, the usual
-// count & 0x7FFFFF release through fn_800590E4), then fn_1_2BA3D4 tests the
-// child against self's {+0, +8, +4} point (the fourth float is retail's
-// uninitialised f31) and the {1,0,0} minimum; the first passing child's +0x20
-// is returned, -1 when none.
-// Names are local placeholders: only offsets, call targets and constants are
-// verified from retail.
+// fn_1_1D73FC(vec3ptr, arg1): filtered = (arg1 && A5AC(arg1,
+//   *lbl_1_bss_53290)) ? arg1 : 0; vec30 = {*(arg0+0), *(arg0+8),
+//   *(arg0+4), w} with w never initialized in retail (stored from
+//   the incoming f31 register -- left untouched here too);
+//   for i < *lbl_1_bss_5361C (reloaded): entry =
+//   *( *(filtered+0x1C)+0x10 + i*4 ); if !entry or
+//   A5AC(entry, *lbl_1_bss_53260)==0: entry=0; if entry: if
+//   *(entry+0x3C)==0: fn_1_1DA200(); tmp = *(entry+0x40); slot =
+//   tmp; addref tmp if set; *(entry+0x3C) = fn_1_1D7844(&slot, 0);
+//   release slot (reloaded); vec20 = {*172C0, *172C4, *172C4};
+//   if fn_1_2BA3D4(*(entry+0x3C), &vec30, &vec20, 0) != 0
+//   (four arguments; f1 at the call is the *172C0 load leftover):
+//   return *(entry+0x20). Return -1 at the end.
+// fn_1_1D75B0(arg0, arg1, arg2): filtered as above from arg1;
+//   entry = 0; if arg2 != -1: entry = *( *(filtered+0x1C)+0x10 +
+//   arg2*4 ), A5AC-filtered to 0; if entry==0 or *(entry+0x20)
+//   != arg2: search loop over filtered->f1C list for the first
+//   entry that is non-null, A5AC-passing and *(entry+0x20) !=
+//   arg2 (null/filtered entries are skipped); if entry==0:
+//   return -1; cur = A5AC(entry, *53260) ? entry : 0 (rechecked);
+//   vec30 from arg0 as above; for (i2 = 0; ; i2++): if cur: lazy
+//   init cur+0x3C as above; vec20 as above; if
+//   fn_1_2BA3D4(*(cur+0x3C), &vec30, &vec20, 0): return
+//   *(cur+0x20); children = *(entry+0x28) (the originally selected
+//   entry, held in r30 throughout); if i2 < *(children+8): cur =
+//   *(children->items + i2*4); continue; return -1.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 typedef float f32;
 
-struct Vec {
-    u8 pad00[0x8];
-    s32 count;  // 0x8
-    u8 pad0C[0x4];
-    void** items;  // 0x10
-};
-
 struct RefObj {
-    u8 pad00[0x4];
-    s32 count;  // 0x4
+    u32 pad0;
+    u32 refs;  // 0x04
 };
 
-struct Holder {
-    RefObj* p;  // 0x0
+struct Vec4 {
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 w;
 };
 
-struct Obj {
-    u8 pad00[0x1C];
-    Vec* f1C;  // 0x1C
-    s32 f20;   // 0x20
-    u8 pad24[0x4];
-    Vec* f28;  // 0x28
-    u8 pad2C[0x10];
-    void* f3C;   // 0x3C
-    RefObj* f40;  // 0x40
-};
-
-struct Self {
-    f32 f00;  // 0x0
-    f32 f04;  // 0x4
-    f32 f08;  // 0x8
+struct Entry {
+    char pad0[0x1C];
+    void* f1C;  // 0x1C (list object)
 };
 
 extern "C" {
-u8 fn_8005A5AC(void* obj, u32 id);
-void* fn_1_1D7844(Holder* h, s32 x);
-u8 fn_1_2BA3D4(void* handle, f32* v, f32* min, s32 z);
-void fn_1_1DA200();
-void fn_800590E4(RefObj* p);
-extern u32 lbl_1_bss_53290;
-extern u32 lbl_1_bss_53260;
+extern void* lbl_1_bss_53290;
+extern void* lbl_1_bss_53260;
+extern s32 lbl_1_bss_5361C;
 extern f32 lbl_1_rodata_172C0;
 extern f32 lbl_1_rodata_172C4;
+u8 fn_8005A5AC(void* a, void* b);
+void fn_800590E4(void* p);
+void fn_1_1DA200(void);
+u32 fn_1_1D7844(void** a, s32 b);
+u8 fn_1_2BA3D4(void* self, void* p4, void* p5, u32 flag);
+}
 
-s32 fn_1_1D75B0(Self* self, void* a, s32 idx) {
-    void* valid = 0;
-    if (a != 0 && fn_8005A5AC(a, lbl_1_bss_53290) != 0) {
-        valid = a;
+static inline void refAdd(void* p) {
+    if (p != 0) {
+        ((RefObj*)p)->refs = ((RefObj*)p)->refs + 1;
     }
-    Obj* found = 0;
-    if (idx != -1) {
-        Obj* o = (Obj*)((Vec*)((Obj*)valid)->f1C)->items[idx];
-        if (o != 0 && fn_8005A5AC(o, lbl_1_bss_53260) != 0) {
-        } else {
-            o = 0;
-        }
-        found = o;
-        if (o != 0 && idx == o->f20) {
-            goto found_label;
-        }
-    }
-    {
-        Vec* v = ((Obj*)valid)->f1C;
-        for (s32 i = 0; i < v->count; i++) {
-            Obj* o = (Obj*)v->items[i];
-            if (o != 0 && fn_8005A5AC(o, lbl_1_bss_53260) != 0) {
-            } else {
-                o = 0;
-            }
-            if (o != 0 && idx != o->f20) {
-                found = o;
-                goto found_label;
-            }
-        }
-    }
-found_label:
-    if (found == 0) {
-        return -1;
-    }
-    void* q = 0;
-    if (found != 0 && fn_8005A5AC(found, lbl_1_bss_53260) != 0) {
-        q = found;
-    }
-    Obj* cur = (Obj*)q;
-    f32 v[4] __attribute__((aligned(16)));
-    v[0] = self->f00;
-    v[1] = self->f08;
-    v[2] = self->f04;
-    v[3] = 0.0f;
-    f32 min[3];
-    min[0] = lbl_1_rodata_172C0;
-    min[1] = lbl_1_rodata_172C4;
-    min[2] = lbl_1_rodata_172C4;
-    for (s32 i = 0;; i++) {
-        if (cur != 0) {
-            if (cur->f3C == 0) {
-                fn_1_1DA200();
-                Holder h;
-                h.p = cur->f40;
-                if (h.p != 0) {
-                    h.p->count++;
-                }
-                cur->f3C = fn_1_1D7844(&h, 0);
-                if (h.p != 0) {
-                    h.p->count--;
-                    if ((h.p->count & 0x7FFFFF) == 0) {
-                        fn_800590E4(h.p);
-                    }
-                }
-            }
-            if (fn_1_2BA3D4(cur->f3C, v, min, 0) != 0) {
-                return cur->f20;
-            }
-        }
-        Vec* list = ((Obj*)found)->f28;
-        if (i < list->count) {
-            cur = (Obj*)list->items[i];
-        } else {
-            return -1;
+}
+
+static inline void refRelease(void* p) {
+    if (p != 0) {
+        RefObj* r = (RefObj*)p;
+        r->refs = r->refs - 1;
+        if ((r->refs & 0x7FFFFF) == 0) {
+            fn_800590E4(p);
         }
     }
 }
+
+static inline void* filterA5AC(void* p, void* globalVal) {
+    if (p != 0 && fn_8005A5AC(p, globalVal) != 0) {
+        return p;
+    }
+    return 0;
+}
+
+static inline void lazyInit3C(void* entry) {
+    if (*(s32*)((char*)entry + 0x3C) == 0) {
+        void* slot;
+
+        fn_1_1DA200();
+        slot = *(void**)((char*)entry + 0x40);
+        refAdd(slot);
+        *(void**)((char*)entry + 0x3C) = (void*)fn_1_1D7844(&slot, 0);
+        refRelease(slot);
+    }
+}
+
+extern "C" s32 fn_1_1D73FC(f32* arg0, void* arg1);
+
+extern "C" s32 fn_1_1D75B0(f32* arg0, void* arg1, s32 arg2) {
+    void* filtered = filterA5AC(arg1, lbl_1_bss_53290);
+    void* entry = 0;
+    void* cur;
+    Vec4 vec30;
+    s32 i2;
+    s32 off2;
+
+    if (arg2 != -1) {
+        void* list = *(void**)((char*)filtered + 0x1C);
+        void* items = *(void**)((char*)list + 0x10);
+        entry = filterA5AC(*(void**)((char*)items + arg2 * 4),
+                           lbl_1_bss_53260);
+        if (entry != 0 && arg2 == *(s32*)((char*)entry + 0x20)) {
+            goto found;
+        }
+    }
+    {
+        void* list = *(void**)((char*)filtered + 0x1C);
+        s32 i;
+        s32 off = 0;
+
+        for (i = 0; i < *(s32*)((char*)list + 8); i++) {
+            void* items = *(void**)((char*)list + 0x10);
+            void* e = filterA5AC(*(void**)((char*)items + off),
+                                 lbl_1_bss_53260);
+            entry = e;
+            if (e == 0 || arg2 == *(s32*)((char*)e + 0x20)) {
+                off += 4;
+                continue;
+            }
+            break;
+        }
+    }
+found:
+    if (entry == 0) {
+        return -1;
+    }
+    cur = filterA5AC(entry, lbl_1_bss_53260);
+    vec30.x = arg0[0];
+    vec30.y = arg0[2];
+    vec30.z = arg0[1];
+    i2 = 0;
+    off2 = 0;
+    for (;;) {
+        if (cur != 0) {
+            f32 vec20[3];
+
+            lazyInit3C(cur);
+            vec20[1] = lbl_1_rodata_172C4;
+            vec20[0] = lbl_1_rodata_172C0;
+            vec20[2] = lbl_1_rodata_172C4;
+            if (fn_1_2BA3D4(*(void**)((char*)cur + 0x3C), &vec30, vec20, 0) != 0) {
+                return *(s32*)((char*)cur + 0x20);
+            }
+        }
+        {
+            void* children = *(void**)((char*)entry + 0x28);
+            if (i2 < *(s32*)((char*)children + 8)) {
+                void* items = *(void**)((char*)children + 0x10);
+                i2++;
+                cur = *(void**)((char*)items + off2);
+                off2 += 4;
+                continue;
+            }
+        }
+        return -1;
+    }
 }

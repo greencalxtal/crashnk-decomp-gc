@@ -1,110 +1,132 @@
-// REL unit .text 0x17698C..0x176BFC (card 758, cold, VV core / list pool).
+// REL unit .text 0x17698C..0x176BFC:
+//   fn_1_17698C initializes a node pool in the wrapper at arg0 (owner
+//     at +0, pool at +4): allocates the pool (0x1C) and a buffer of
+//     (count+2) 0xC-byte nodes through the owner's slot 0x1C, links
+//     them into a circular list headed by node 0 with a sentinel
+//     past the last node (sentinel->next and node1->prev point at
+//     each other), and sets the free-list head at +0xC to node 1.
+//   fn_1_176AC8 tears the pool down: walks the list from pool+8
+//     unlinking each node into the free list at +0xC (decrementing
+//     the count at +0x14) until the current node equals pool+0x10,
+//     frees the buffer and the pool through slot 0x2C, and calls
+//     fn_80006E00(arg0) when its short flag argument is positive.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): fn_1_17698C builds the pool
-// object {heap, base, in-use head, free head, ...} with a 4-node ring in one
-// block; fn_1_176AC8 drains the in-use ring into the free ring and frees the
-// pool. Ring walks use the twin iterators fn_1_176C08 / fn_1_176BFC. Retail
-// frees its pool without a null test; this unit skips the frees when the
-// pointer is null (retail would fault).
+// EQUIVALENT: same calls and list stores; GC/2.7 register choices
+// differ in the list walks.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
-typedef short s16;
-typedef unsigned long u32;
+typedef signed long s32;
 
-#define B(p, off) ((u8*)(p) + (off))
-template <typename T> static inline T& A(void* p, u32 off) { return *(T*)B(p, off); }
+struct Owner {
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void* slot1C(unsigned int size);   // +0x1C
+    virtual void v7();
+    virtual void v8();
+    virtual void v9();
+    virtual void slot2C(void* ptr);            // +0x2C
+};
 
-extern "C" {
-void fn_1_176C08(void* out, void* list);
-void fn_1_176BFC(void* out, void* list);
-void fn_80006E00(void* p);
-}
+struct Node {
+    Node* next;       // +0x00
+    Node* prev;       // +0x04
+    u8 data[4];       // +0x08
+};
 
-// vtable slots: 0x1C = alloc(this, size), 0x2C = free(this, ptr)
-static inline void* heapAlloc(void* h, u32 n) {
-    return ((void* (*)(void*, u32))A<void*>(*(void**)h, 0x1C))(h, n);
-}
-static inline void heapFree(void* h, void* p) {
-    ((void (*)(void*, void*))A<void*>(*(void**)h, 0x2C))(h, p);
-}
+struct Pool {
+    Owner* owner;     // +0x00
+    Node* buf;        // +0x04
+    Node* head;       // +0x08
+    Node* freeHead;   // +0x0C
+    Node* tail;       // +0x10
+    s32 count;        // +0x14
+    s32 capacity;     // +0x18 (starts at 2)
+};
 
-static void* iterBegin(void* list) {
-    void* it = 0;
-    fn_1_176C08(&it, list);
-    return it;
-}
+struct Obj {
+    Owner* owner;     // +0x00
+    Pool* pool;       // +0x04
+};
 
-static void* iterEnd(void* list) {
-    void* it = 0;
-    fn_1_176BFC(&it, list);
-    return it;
-}
+extern "C" void fn_1_176BFC(Node** out, Pool* pool);
+extern "C" void fn_1_176C08(Node** out, Pool* pool);
+extern "C" void fn_80006E00(Obj* obj);
 
-// Moves node from the in-use ring (list+8 is its head) to the free ring
-// (list+0xC) and returns its successor.
-static void* moveToFree(void* list, void* node) {
-    void* next = A<void*>(node, 0);
-    if (node == A<void*>(list, 8)) {
-        A<void*>(list, 8) = next;
-    }
-    A<void*>(A<void*>(node, 0), 4) = A<void*>(node, 4);
-    A<void*>(A<void*>(node, 4), 0) = A<void*>(node, 0);
-    void* c = A<void*>(list, 0xC);
-    A<void*>(node, 0) = c;
-    A<void*>(node, 4) = A<void*>(c, 4);
-    A<void*>(A<void*>(c, 4), 0) = node;
-    A<void*>(c, 4) = node;
-    A<void*>(list, 0xC) = node;
-    A<u32>(list, 0x14) -= 1;
-    return next;
-}
-
-extern "C" void* fn_1_17698C(void* self, void* heap) {
-    A<void*>(self, 0) = heap;
-    void* p = heapAlloc(heap, 0x1C);
-    if (p != 0) {
-        A<void*>(p, 0) = heap;
-        A<u32>(p, 0x18) = 2;
-        A<u32>(p, 0x14) = 0;
-        u32 n = A<u32>(p, 0x18) + 2;
-        A<void*>(p, 4) = heapAlloc(heap, n * 0xC);
-        void* base = A<void*>(p, 4);
-        A<void*>(p, 0x10) = base;
-        A<void*>(base, 0) = base;
-        A<void*>(base, 4) = base;
-        A<void*>(p, 8) = base;
-
-        // nodes 1 .. n-1: next = node + 12, prev = node - 12
-        u32 off = 0xC;
-        for (u32 i = 1; i < n; i++, off += 0xC) {
-            A<void*>(base, off) = B(base, off + 0xC);
-            A<void*>(base, off + 4) = B(base, off - 0xC);
+extern "C" Obj* fn_1_17698C(Obj* obj, Owner* owner) {
+    obj->owner = owner;
+    Pool* pool = (Pool*)owner->slot1C(0x1C);
+    if (pool != 0) {
+        pool->owner = owner;
+        pool->capacity = 2;
+        pool->count = 0;
+        pool->buf = (Node*)owner->slot1C((pool->capacity + 2) * 0xC);
+        pool->tail = pool->buf;
+        Node* first = pool->tail;
+        first->next = first;
+        first->prev = first;
+        pool->head = pool->tail;
+        s32 i = 1;
+        s32 offset = 0xC;
+        while (i < pool->capacity + 2) {
+            i++;
+            Node* node = (Node*)((char*)pool->buf + offset);
+            node->next = node + 1;
+            offset += 0xC;
+            node->prev = node - 1;
         }
-        // close the ring of the free nodes
-        u32 last = A<u32>(p, 0x18);
-        A<void*>(base, 0x10) = B(base, last * 0xC + 0xC);
-        A<void*>(B(base, last * 0xC), 0xC) = B(base, 0xC);
-        A<void*>(p, 0xC) = B(base, 0xC);
+        Node* sentinel = (Node*)((char*)pool->buf + pool->capacity * 0xC + 0xC);
+        ((Node*)((char*)pool->buf + 0xC))->prev = sentinel;
+        sentinel->next = (Node*)((char*)pool->buf + 0xC);
+        pool->freeHead = (Node*)((char*)pool->buf + 0xC);
     }
-    A<void*>(self, 4) = p;
-    return self;
+    obj->pool = pool;
+    return obj;
 }
 
-extern "C" void* fn_1_176AC8(void* self, s16 flag) {
-    if (self == 0) {
-        return 0;
-    }
-    void* list = A<void*>(self, 4);
-    if (list != 0) {
-        void* cur = iterBegin(list);
-        while (cur != iterEnd(list)) {
-            cur = moveToFree(list, cur);
+extern "C" Obj* fn_1_176AC8(Obj* obj, short flag) {
+    if (obj != 0) {
+        Pool* pool = obj->pool;
+        if (pool != 0) {
+            Node* var;
+            fn_1_176C08(&var, pool);
+            for (;;) {
+                Node* sp10;
+                fn_1_176BFC(&sp10, pool);
+                if (var == sp10) {
+                    break;
+                }
+                Node* sp8;
+                fn_1_176BFC(&sp8, pool);
+                if (var != sp8) {
+                    Node* node = var;
+                    var = var->next;
+                    if (node == pool->head) {
+                        pool->head = var;
+                    }
+                    node->next->prev = node->prev;
+                    node->prev->next = node->next;
+                    node->next = pool->freeHead;
+                    node->prev = pool->freeHead->prev;
+                    pool->freeHead->prev->next = node;
+                    pool->freeHead->prev = node;
+                    pool->freeHead = node;
+                    pool->count--;
+                }
+            }
+            pool->owner->slot2C(pool->buf);
         }
-        heapFree(A<void*>(list, 0), A<void*>(list, 4));
-        heapFree(A<void*>(list, 0), list);
+        pool->owner->slot2C(pool);
+        if (flag > 0) {
+            fn_80006E00(obj);
+        }
     }
-    if (flag > 0) {
-        fn_80006E00(self);
-    }
-    return self;
+    return obj;
 }

@@ -29,8 +29,7 @@ struct FieldEx {
     igU16 _14;       // size
     igU8 _16[0x18 - 0x16];
     void* _18;       // owning meta object
-    igU8 _1C[0x24 - 0x1C];
-    igU32 _24;
+    igU8 _1C[0x25 - 0x1C];
     igU8 _25;        // ready flag
 };
 
@@ -112,7 +111,9 @@ extern "C" void fn_800567D0(igMetaObject* meta) {
             maxSize = size;
         if (field->_25) {
             count++;
-            igS32 v = (igS32)((size - 1) & ~(base - field->_14));
+            // Grows downwards: the field goes below the previous one,
+            // aligned down to its own size.
+            igS32 v = (igS32)((base - field->_14) & ~(size - 1));
             field->_08 = v;
             base = v;
         } else {
@@ -139,8 +140,7 @@ extern "C" void fn_800567D0(igMetaObject* meta) {
 
     m->_5C = (igU16)maxSize;
     if (m->_48 != -1) {
-        igS32 v = ~(base & (maxSize2 - 1));
-        m->_20 = (igU32)-v;
+        m->_20 = (igU32)-(base & ~(maxSize2 - 1));
     }
     m->_24 |= 4;
     fn_8001E968(lbl_802329D0, meta);

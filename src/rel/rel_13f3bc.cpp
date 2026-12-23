@@ -30,7 +30,7 @@ extern "C" int fn_1_13F3BC(VVFile* self, int* handle) {
         fn_1_13BC68(self, 3);
         return 0;
     }
-    switch (self->state) {
+    switch (*(int*)((char*)handle + 0x50)) {
     case 0:
         return 1;
     case 1:

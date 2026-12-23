@@ -92,7 +92,7 @@ extern "C" igU32 fn_80068308(Ring* self) {
     return vt6C(self->a14)(self->a14) == self->cap;
 }
 
-extern "C" void fn_80068354(igResult* out, Ring* self, igU32* dst, void* arg, igU8 flag) {
+extern "C" void fn_80068354(igResult* out, Ring* self, igU32* dst, igU8 flag) {
     void* tmp;
     vt78(self->a14)(&tmp, self->a14, flag);
     if ((igU32)tmp != lbl_802339D8.value) {

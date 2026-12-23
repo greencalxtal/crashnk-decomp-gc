@@ -110,6 +110,8 @@ logs, file dumps, assembly listings already acted on.
 - Do not use interactive `objdiff-cli diff` in automation; use
   `ninja changes` + `python3 tools/changes_fmt.py build/GCNE7D/report_changes.json`.
 - No inline asm for matching work: express the target in C.
+- `python3 tools/diffcheck/run.py --unit rel/<unit>.cpp -v` runs an equivalent
+  against the retail code on random inputs; use it before recording one.
 
 ## graphify
 

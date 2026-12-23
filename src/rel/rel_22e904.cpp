@@ -47,37 +47,4 @@ extern "C" void fn_1_22E904(void* self, void* arg) {
     *(u32*)((u8*)self + 0xC) = b;
 }
 
-extern "C" void fn_1_22E964(void* self, void* arg) {
-    u8* s = (u8*)self;
-    u8* q = (u8*)*(void**)(s + 0xC);
-    s32 n = *(s32*)(q + 0x8);
-    void** items = *(void***)(q + 0x10);
-    void* p1 = items[n - 5];
-    if (p1) {
-        addref(p1);
-    }
-
-    void* held = p1;
-    if (held && fn_8005A5AC(held, lbl_80239490) == 0) {
-        held = 0;
-    }
-    if (held) {
-        addref(held);
-        fn_1_22F150(self, arg);
-    }
-
-    for (s32 i = 0; i < *(s32*)(*(u8**)(s + 0xC) + 0x8); i++) {
-        u8* cur = *(u8**)(s + 0xC);
-        void* o = ((void**)*(void**)(cur + 0x10))[i];
-        void** vt = *(void***)o;
-        ((void (*)(void*, void*))vt[0x54 / 4])(o, arg);
-    }
-    s[0x11] = 1;
-
-    if (held) {
-        release(held);
-    }
-    if (p1) {
-        release(p1);
-    }
-}
+extern "C" void fn_1_22E964(void* self, void* arg);

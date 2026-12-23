@@ -24,7 +24,7 @@ struct Table {
 };
 extern Table lbl_80206550;
 extern f32 __float_max;
-extern s32 fn_80056B18(void* a, void* b);
+extern s32 fn_80056B18(void* a);
 extern void fn_800566BC(void* a, void* b, s32 c);
 extern void* fn_80056674(void* a, s32 b);
 extern void fn_80056738(void* a, void* b, void* c, void* d, s32 e);
@@ -32,10 +32,10 @@ extern void fn_800ADC60(void* obj, f32* vec, f32* bound);
 }
 
 extern "C" void fn_800A253C() {
-    Table* table = &lbl_80206550;
+    char* table = (char*)&lbl_80206550;
     void* object = lbl_80239928;
-    s32 index = fn_80056B18(object, table);
-    fn_800566BC(object, &table->f08, 2);
+    s32 index = fn_80056B18(object);
+    fn_800566BC(object, table + 8, 2);
     void* upper = fn_80056674(object, index);
     f32 max[3];
     max[0] = __float_max;
@@ -48,5 +48,5 @@ extern "C" void fn_800A253C() {
     min[1] = -__float_max;
     min[2] = -__float_max;
     fn_800ADC60(lower, min, &__float_max);
-    fn_80056738(object, &table->f20, &table->f28, &table->f30, index);
+    fn_80056738(object, table + 0x20, table + 0x28, table + 0x30, index);
 }

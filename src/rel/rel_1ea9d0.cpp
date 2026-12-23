@@ -76,17 +76,6 @@ extern "C" void fn_1_1EA9D0() {
 
 extern "C" void* fn_1_1EAB50(SplitRendererObj* obj, short flag);
 
-extern "C" u32 fn_1_1EAA70() {
-    SplitRendererObj* obj = new SplitRendererObj;
-    u32 value = *(u32*)((u8*)obj + lbl_802329D0->off);
-    fn_1_1EAB50(obj, 1);
-    return value;
-}
+extern "C" u32 fn_1_1EAA70();
 
-extern "C" void* fn_1_1EAB50(SplitRendererObj* obj, short flag) {
-    if (obj) {
-        obj->~SplitRendererObj();
-        if (flag > 0) __dl__8igObjectFPv(obj);
-    }
-    return obj;
-}
+extern "C" void* fn_1_1EAB50(SplitRendererObj* obj, short flag);

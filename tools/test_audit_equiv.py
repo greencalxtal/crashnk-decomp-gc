@@ -79,7 +79,7 @@ def pooled_base_self_check():
 def copy_as_mr_self_check():
     # retail copies with `addi rD,rS,0`, ours with `mr`: not an offset diff
     retail = seq(("addi", "r26,r4,0"), ("addi", "r0,r28,-1"))
-    ours = seq(("mr", "r30,r0"), ("addi", "r0,r27,-1"))
+    ours = seq(("mr", "r30,r4"), ("addi", "r0,r27,-1"))
     ours = [ours[1], ours[0]]
     assert a.audit_function("fn", retail[:1], ours) == (0, [])
     assert a.audit_function("fn", retail[:1], ours[:1])[0] > 0
@@ -117,6 +117,12 @@ def struct_self_check():
         fields = a.parse_structs(p)["DynArrayHdr"]
     assert fields == [(0, 4, "data"), (4, 4, "dtor"), (8, 4, "count"),
                       (12, 8, "hooks"), (20, 4, "cap"), (24, 4, "items")], fields
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "m.cpp"
+        p.write_text("struct B {\n    f32 m[3][4]; // 0x120\n    f32 n;\n};\n")
+        assert a.parse_structs(p)["B"] == [(0x120, 48, "m"), (0x150, 4, "n")]
+    assert a.operand_symbols('r3, "@stringBase0"@ha') == []
+    assert a.operand_symbols('r3, "foo"@ha') == ["foo"]
     print("audit_equiv struct self-check: ok")
     equivalent_calls_self_check()
     branch_target_self_check()

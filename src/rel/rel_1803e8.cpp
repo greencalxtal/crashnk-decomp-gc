@@ -74,30 +74,4 @@ extern "C" void fn_1_1803E8(void) {
     fn_80056738(obj, d + 0x9c8, d + 0x9e0, d + 0x9f8, (void*)idx);
 }
 
-extern "C" void* fn_1_180624(void) {
-    void* p = __nw__8igObjectFUlP12igMemoryPool(0x24, 0);
-    if (p) {
-        __ct__8igObjectFv(p);
-        FLD(p, 0x8) = 0;
-        FLD(p, 0xc) = 0;
-        FLD(p, 0x10) = 0;
-        FLD(p, 0x14) = 0;
-        FLD(p, 0x18) = 0;
-        FLD(p, 0x1c) = 0;
-        FLD(p, 0x20) = 0;
-        FLD(p, 0) = lbl_1_data_1F514;
-    }
-    void* r30 = p ? FLD(p, *(s32*)(lbl_802329D0 + 0x390)) : 0;
-    if (p) {
-        FLD(p, 0) = lbl_1_data_1F514;
-        rel(FLD(p, 0x20));
-        rel(FLD(p, 0x1c));
-        rel(FLD(p, 0x18));
-        rel(FLD(p, 0x14));
-        rel(FLD(p, 0x10));
-        rel(FLD(p, 0xc));
-        rel(FLD(p, 0x8));
-        __dl__8igObjectFPv(p);
-    }
-    return r30;
-}
+extern "C" void* fn_1_180624(void);

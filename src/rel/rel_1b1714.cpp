@@ -105,21 +105,19 @@ s32 fn_1_1B18D4(const char* name) {
 }
 
 void* fn_1_1B196C(const char* arg) {
-    char name[0x64];
-    char* cut;
-
-    if (lbl_1_bss_4CBE8 == 0) {
-        return NULL;
+    if (lbl_1_bss_4CBE8 != 0) {
+        char name[0x64];
+        strncpy(name, arg, 0x64);
+        char* cut = strstr(name, lbl_1_data_24EA0);
+        if (cut == NULL) {
+            cut = strstr(name, lbl_1_data_24EA8);
+        }
+        if (cut != NULL) {
+            *cut = 0;
+        }
+        return fn_1_135B20(*(void**)((u8*)lbl_1_bss_3AEC0 + 0x338), name);
     }
-    strncpy(name, arg, 0x64);
-    cut = strstr(name, lbl_1_data_24EA0);
-    if (cut == NULL) {
-        cut = strstr(name, lbl_1_data_24EA8);
-    }
-    if (cut != NULL) {
-        *cut = 0;
-    }
-    return fn_1_135B20(*(void**)((u8*)lbl_1_bss_3AEC0 + 0x338), name);
+    return NULL;
 }
 
 void fn_1_1B1A00(void) {

@@ -7,6 +7,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 extern "C" {
 extern igF32 lbl_801E7160;
@@ -41,23 +42,62 @@ extern "C" void fn_800AD72C(igF32* out, igF32* a, igF32* b) {
 }
 
 extern "C" void fn_800AD76C(igF32* v, igF32* b) {
-    igF32 a0 = v[0], a1 = v[1], a2 = v[2];
-    v[0] = a1 * b[2] - a2 * b[1];
-    v[1] = a2 * b[0] - a0 * b[2];
-    v[2] = a0 * b[1] - a1 * b[0];
+    igF32 y2;
+    igF32 y0;
+    igF32 x0;
+    igF32 y1;
+    igF32 x2;
+    igF32 x1;
+    x2 = v[2];
+    y1 = b[1];
+    x0 = v[0];
+    y2 = b[2];
+    igF32 p0 = x2 * y1;
+    x1 = v[1];
+    y0 = b[0];
+    igF32 p1 = x0 * y2;
+    v[0] = x1 * y2 - p0;
+    igF32 p2 = x1 * y0;
+    v[1] = x2 * y0 - p1;
+    v[2] = x0 * y1 - p2;
 }
 
 // 3-bit octant index: bit 2/1 set when x/y are below the threshold, bit 0 when
-// z is below it.
+// z is below it (nested tests, as retail).
 extern "C" igS32 fn_800AD7AC(igF32* v) {
     igF32 t = lbl_801E7160;
-    return (v[0] < t ? 4 : 0) | (v[1] < t ? 2 : 0) | (v[2] < t ? 1 : 0);
+    if (v[0] < t) {
+        if (v[1] < t) {
+            if (v[2] < t)
+                return 7;
+            return 6;
+        }
+        if (v[2] < t)
+            return 5;
+        return 4;
+    }
+    if (v[1] < t) {
+        if (v[2] < t)
+            return 3;
+        return 2;
+    }
+    return v[2] < t;
 }
 
+static inline igF32 idF(igF32 v) { return v; }
+static inline igF32 addT(igF32 a, igF32 t, igF32 d) { return a + t * d; }
+
 extern "C" void fn_800AD840(igF32* out, igF32* a, igF32* b, igF32 t) {
-    out[0] = a[0] + t * (b[0] - a[0]);
-    out[1] = a[1] + t * (b[1] - a[1]);
-    out[2] = a[2] + t * (b[2] - a[2]);
+    igF32 a1 = a[1];
+    igF32 a2 = a[2];
+    igF32 d0 = idF(b[0]) - a[0];
+    igF32 d1 = idF(b[1]) - a1;
+    igF32 d2 = idF(b[2]) - a2;
+    igF32 x = addT(a[0], t, d0);
+    igF32 y = addT(a1, t, d1);
+    out[0] = x;
+    out[1] = y;
+    out[2] = addT(a2, t, d2);
 }
 
 // Row vector times a 3x3 matrix (columns at m[0..2], m[4..6], m[8..10]).
@@ -119,8 +159,7 @@ extern "C" void fn_800ADB14(void* self, void* dst, igU32 count) {
     if (lbl_80232FE4 == 0)
         fn_8003A334();
     void* g = lbl_80232FE4;
-    (*(void (**)(void*, void*, igU32))(*(char**)g + 0xC4))(g, dst,
-                                                           count * stride);
+    ((igObjectVt2*)g)->v0x0C4(dst, (void*)(count * stride));
 }
 
 extern "C" void fn_800ADB88(void* a, void* b, void* c) {

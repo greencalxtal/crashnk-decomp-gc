@@ -38,6 +38,13 @@ struct Table {
     igU8 _00[8];
     igS32 _08;
     igU8 _0C[4];
+    void** _10;
+};
+
+struct SubTable {
+    igU8 _00[8];
+    igS32 _08;
+    igU8 _0C[4];
     igS16* _10;
 };
 
@@ -52,7 +59,7 @@ extern "C" igS32 fn_80059B54(igObject* self, Layout* layout, void* object,
             fn_80045CE0();
         ((igObjectVt2*)lbl_80233394)->v0x0C4(layout, (void*)2);
     }
-    Table* sub = (Table*)table->_10[layout->_00];
+    SubTable* sub = (SubTable*)table->_10[layout->_00];
     igS16* cursor = &layout->_08;
     igS32 first = fn_80056B18(lbl_802337FC);
     igS32 end = fn_80056B18(meta);
@@ -85,12 +92,12 @@ extern "C" igS32 fn_80059B54(igObject* self, Layout* layout, void* object,
             }
         }
     }
+    igS32 result = layout->_04;
     if (flag) {
         if (!lbl_80233394)
             fn_80045CE0();
         ((igObjectVt2*)lbl_80233394)->v0x0C4(layout, (void*)2);
     }
-    igS32 result = layout->_04;
     ((igObjectVt0*)self)->v0x038();
     return result;
 }

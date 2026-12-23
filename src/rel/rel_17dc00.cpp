@@ -1,63 +1,132 @@
-// REL unit .text 0x17DC00..0x17DE00: fn_1_17DC00.
-// Destructor of the object built by fn_1_17DB44. Under the non-null check it
-// sets the vtable to lbl_1_data_1F95C and releases the counted members at
-// +0x110, +0x10C, +0xD0, +0xCC and +0x1C, then sets the vtable to
-// lbl_80219D14 and releases +0x10 and +0xC, then sets the vtable to
-// lbl_1_data_1E2F8 and releases the counted string at +8. A positive flag
-// (halfword) deletes the object. Returns the object.
+// Only .text 0x17DC00..0x17DE00; the neighbours live in other units.
+// REL unit .text 0x17DB44..0x17DE00:
+//   fn_1_17DB44 instantiate: creates a 0x180-byte object, installs the
+//     vtable chain lbl_1_data_1E2F8 -> lbl_80219D14 -> lbl_1_data_1F95C
+//     in steps while clearing the deep-string member at +8, the holders
+//     at +0xC/+0x10/+0x1C/+0xCC/+0xD0/+0x10C/+0x110 and constructing the
+//     sub-objects at +0x64/+0x118 through fn_800A66FC, reads one word
+//     at a meta-driven offset, then destroys it through
+//     fn_1_17DC00(obj, 1, ctx).
+//   fn_1_17DC00 destructor: walks the chain back down releasing the
+//     derived holders (+0x110..+0xCC and +0x1C), the mid holders
+//     (+0x10/+0xC) and the base deep string (+8), frees through
+//     __dl__8igObjectFPv when its short flag is positive, returns this.
+//
+// EQUIVALENT: same size and calls; the deep-string release differs by
+// register choice (the StrDeep fold class, cf. rel_1db530).
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-#include "rel/twins.h"
+typedef unsigned char u8;
+typedef unsigned long u32;
 
-extern "C" {
-void fn_800590E4(void* p);
-void fn_8006BD54(void* block, void* chunk);
-void __dl__8igObjectFPv(void* obj);
-extern char lbl_1_data_1E2F8;
-extern char lbl_80219D14;
-extern char lbl_1_data_1F95C;
-}
+extern "C" void fn_800590E4(void* p);
+extern "C" void fn_8006BD54(void* block, void* header);
+extern "C" void fn_800A66FC(void* sub);
 
-// Counted reference, count at +4.
-static inline void ref_release(void* p) {
-    if (p) {
-        u32 n = ((u32*)p)[1] - 1;
-        ((u32*)p)[1] = n;
-        if ((n & 0x7FFFFF) == 0) fn_800590E4(p);
+struct RefObj {
+    void* vtable;
+    u32 refs;
+};
+
+// reference-counted pointer: count in the low 23 bits of +4
+struct Holder {
+    RefObj* ptr;
+    void release() {
+        RefObj* o = ptr;
+        if (o != 0) {
+            o->refs--;
+            if ((o->refs & 0x7FFFFF) == 0) {
+                fn_800590E4(o);
+            }
+        }
     }
-}
+};
 
-// Counted string, header of two words before the chars: block at -8, count at -4.
-static inline void str_release(void* p) {
-    if (p) {
-        u32* h = (u32*)((char*)p - 8);
-        u32 n = h[1] - 1;
-        h[1] = n;
-        if (n == 0) fn_8006BD54((void*)h[0], h);
+struct StrDeep {
+    char* p;
+    void release() {
+        if (p != 0) {
+            char* h = p - 8;
+            u32 n = *(u32*)(p - 4) - 1;
+            *(u32*)(h + 4) = n;
+            if (n == 0)
+                fn_8006BD54(*(void**)h, (void*)h);
+        }
     }
-}
+};
 
-static inline u32 get(void* o, u32 off) {
-    return *(u32*)((char*)o + off);
-}
+struct Obj {
+    void** vt;          // 0x000
+    u32 pad04;          // 0x004
+    StrDeep m08;        // 0x008
+    Holder m0C;         // 0x00C
+    Holder m10;         // 0x010
+    u8 pad14[8];        // 0x014
+    Holder m1C;         // 0x01C
+    u8 pad20[0x64 - 0x20];
+    u8 sub64[0xCC - 0x64];  // 0x064: sub-object
+    Holder mCC;         // 0x0CC
+    Holder mD0;         // 0x0D0
+    u8 padD4[0x10C - 0xD4];
+    Holder m10C;        // 0x10C
+    Holder m110;        // 0x110
+    u8 pad114[4];       // 0x114
+    u8 sub118[0x180 - 0x118];  // 0x118: sub-object
+};
 
-static inline void put(void* o, u32 off, u32 v) {
-    *(u32*)((char*)o + off) = v;
-}
+extern "C" void* __nw__8igObjectFUlP12igMemoryPool(u32 size, void* pool);
+extern "C" void __ct__8igObjectFv(void* self);
+extern "C" void __dl__8igObjectFPv(void* self);
+extern void* lbl_1_data_1E2F8[];
+extern void* lbl_80219D14[];
+extern void* lbl_1_data_1F95C[];
+extern void* lbl_802329D0;
 
-extern "C" void* fn_1_17DC00(void* o, s32 flag) {
-    if (o != 0) {
-        put(o, 0x00, (u32)&lbl_1_data_1F95C);
-        ref_release((void*)get(o, 0x110));
-        ref_release((void*)get(o, 0x10C));
-        ref_release((void*)get(o, 0xD0));
-        ref_release((void*)get(o, 0xCC));
-        ref_release((void*)get(o, 0x1C));
-        put(o, 0x00, (u32)&lbl_80219D14);
-        ref_release((void*)get(o, 0x10));
-        ref_release((void*)get(o, 0x0C));
-        put(o, 0x00, (u32)&lbl_1_data_1E2F8);
-        str_release((void*)get(o, 0x08));
+extern "C" Obj* fn_1_17DC00(Obj* obj, short flag, void* ctx);
+
+extern "C" void* fn_1_17DB44();
+
+extern "C" Obj* fn_1_17DC00(Obj* obj, short flag, void* ctx) {
+    (void)ctx;
+    if (obj != 0) {
+        obj->vt = lbl_1_data_1F95C;
+        if (&obj->m110 != 0) {
+            obj->m110.release();
+        }
+        if (&obj->m10C != 0) {
+            obj->m10C.release();
+        }
+        if (&obj->mD0 != 0) {
+            obj->mD0.release();
+        }
+        if (&obj->mCC != 0) {
+            obj->mCC.release();
+        }
+        if (&obj->m1C != 0) {
+            obj->m1C.release();
+        }
+        if (obj != 0) {
+            obj->vt = lbl_80219D14;
+            if (&obj->m10 != 0) {
+                obj->m10.release();
+            }
+            if (&obj->m0C != 0) {
+                obj->m0C.release();
+            }
+            if (obj != 0) {
+                obj->vt = lbl_1_data_1E2F8;
+                if (&obj->m08 != 0) {
+                    obj->m08.release();
+                }
+            }
+        }
+        if (flag > 0) {
+            __dl__8igObjectFPv(obj);
+        }
     }
-    if ((short)flag > 0) __dl__8igObjectFPv(o);
-    return o;
+    return obj;
 }

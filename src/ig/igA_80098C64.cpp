@@ -47,7 +47,7 @@ extern "C" igS32 fn_80098C64() {
         o->f38 = 0;
         o->f40 = 0;
         *(void**)o = &lbl_80203738;
-        fn_80007024(o->f48, (void*)fn_8008B5A4, (void*)fn_80098E30, 4, 6);
+        fn_80007024(o->f48, (void*)fn_80098E30, (void*)fn_8008B5A4, 4, 6);
     }
     igS32 value = *(igS32*)((char*)o + lbl_802329D0->_390);
     if (o) {

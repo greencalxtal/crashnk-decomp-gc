@@ -239,48 +239,6 @@ extern "C" void fn_1_22D5E0(Self* self, Self* obj) {
 // again when fn_8005A5AC(p8, *lbl_802420A0) passes) receives
 // fn_8012DD04(p28, item) over self->f1C. Finally p8 is released and obj is
 // passed to fn_8005A5AC with *lbl_1_bss_60954.
-extern "C" void fn_1_X0022D6AC(Self* self, Self* obj) {
-    Ref* p8 = 0;
-    if (obj != 0 && (fn_8005A5AC(obj, lbl_802408D8) & 0xFF)) {
-        p8 = (Ref*)obj;
-    }
-    if (p8 != 0) {
-        addref(p8);
-    }
+extern "C" void fn_1_X0022D6AC(Self* self, Self* obj);
 
-    if (p8 != 0) {
-        if (fn_8003D81C(self->f24, lbl_1_data_33750) != 0) {
-            for (s32 i = 0; i < arrCount(self->f1C); i++) {
-                fn_80112E94(p8, self->f1C->items[i]);
-            }
-        } else {
-            Ref* p28 = p8;
-            if (!(fn_8005A5AC(p8, lbl_802420A0) & 0xFF)) {
-                p28 = 0;
-            }
-            if (p28 != 0) {
-                addref(p28);
-            }
-            for (s32 i = 0; i < arrCount(self->f1C); i++) {
-                fn_8012DD04(p28, self->f1C->items[i]);
-            }
-            if (p28 != 0) {
-                release(p28);
-            }
-        }
-    }
-
-    if (p8 != 0) {
-        release(p8);
-    }
-    if (obj != 0) {
-        fn_8005A5AC(obj, lbl_1_bss_60954);
-    }
-}
-
-extern "C" void fn_1_22D888(void* a, Self* obj) {
-    fn_1_1826C0(a, obj);
-    if (obj != 0) {
-        fn_8005A5AC(obj, lbl_1_bss_60954);
-    }
-}
+extern "C" void fn_1_22D888(void* a, Self* obj);

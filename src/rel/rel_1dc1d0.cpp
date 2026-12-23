@@ -208,53 +208,6 @@ extern "C" void fn_1_1DC334(void) {
     refRelease(h);
 }
 
-extern "C" void fn_1_1DC39C(void) {
-    RefObj* spC = (RefObj*)fn_800CC6E4(lbl_1_bss_730->handle64);
-    if (((ResVt*)spC->vtable)->findOrLoad(spC, "gfx/sfx/carsmoke.png")) {
-        Smoke* smoke = (Smoke*)fn_80097A64(lbl_1_bss_730->handle64);
-        lbl_1_bss_54620 = smoke;
-        smoke->vtable->slot74(smoke, 0);
-        smoke->vtable->slot78(smoke, 2);
-        smoke->vtable->slot7C(smoke, 0);
-        smoke->vtable->slot80(smoke, 0);
-        smoke->unk2C = 0;
-        smoke->vtable->slot74(smoke, 1);
-        smoke->vtable->slot78(smoke, 1);
-        smoke->unk3C = 1;
-        fn_80097578(smoke, spC, 0);
-    }
+extern "C" void fn_1_1DC39C(void);
 
-    RefObj* sp8 = (RefObj*)fn_800CC6E4(lbl_1_bss_730->handle64);
-    if (((ResVt*)sp8->vtable)->findOrLoad(sp8, "gfx/sfx/carsmokeb.png")) {
-        Smoke* smoke = (Smoke*)fn_80097A64(lbl_1_bss_730->handle64);
-        lbl_1_bss_54624 = smoke;
-        smoke->vtable->slot74(smoke, 0);
-        smoke->vtable->slot78(smoke, 2);
-        smoke->vtable->slot7C(smoke, 0);
-        smoke->vtable->slot80(smoke, 0);
-        smoke->unk2C = 0;
-        smoke->vtable->slot74(smoke, 1);
-        smoke->vtable->slot78(smoke, 1);
-        smoke->unk3C = 1;
-        fn_80097578(smoke, sp8, 0);
-    }
-
-    refRelease(sp8);
-    refRelease(spC);
-}
-
-extern "C" void fn_1_1DC678(void) {
-    RefObj* a = (RefObj*)lbl_1_bss_54620;
-    a->refs = a->refs - 1;
-    if ((a->refs & 0x7FFFFF) == 0) {
-        fn_800590E4(a);
-    }
-    lbl_1_bss_54620 = 0;
-
-    RefObj* b = (RefObj*)lbl_1_bss_54624;
-    b->refs = b->refs - 1;
-    if ((b->refs & 0x7FFFFF) == 0) {
-        fn_800590E4(b);
-    }
-    lbl_1_bss_54624 = 0;
-}
+extern "C" void fn_1_1DC678(void);

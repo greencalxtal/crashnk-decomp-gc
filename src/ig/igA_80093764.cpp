@@ -17,7 +17,7 @@ extern "C" void fn_80093764() {
 }
 
 extern "C" void fn_800937BC(void** self, void** arg) {
-    igU8 buf[16];
+    igF32 buf[16];
     fn_800A66FC(buf);
     ((void (*)(void*, igS32, void*))(*(void***)arg)[0x330 / 4])(arg, 1, buf);
     ((void (*)(void*, void*))(*(void***)self)[0x74 / 4])(self, buf);

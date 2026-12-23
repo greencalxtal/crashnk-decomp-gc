@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 struct Sub {
     void** vtable;  // 0x00
@@ -49,5 +50,5 @@ extern "C" void fn_80091DE8(Host* self, igU8 value) {
 extern "C" void fn_80091DF0(Host* self) {
     Sub* sub = self->p10;
     if (sub != 0)
-        ((Fn68)sub->vtable[0x68 / 4])(sub);
+        ((igObjectVt0*)sub)->v0x068();
 }

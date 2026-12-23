@@ -30,9 +30,9 @@ struct Obj {
     void* p0;      // 0x00
     void* vt4;     // 0x04
     void* p8;      // 0x08
-    s32 unkC;      // 0x0C
-    u8 b10;        // 0x10
-    u8 pad11[3];
+    s8 unkC;       // 0x0C
+    u8 padD[3];
+    u32 b10;       // 0x10
     void* p14;     // 0x14
 };
 
@@ -83,8 +83,8 @@ extern f32 lbl_1_rodata_155B8;
 extern char lbl_1_rodata_155C0[];
 extern char lbl_1_rodata_155C8[];
 
-void fn_1_69010(s32 a, void* obj);
-void fn_1_6C5CC(f32* a, f32 b);
+void fn_1_69010(s32 a, void* handle);
+void fn_1_6C5CC(void* a, f32 b);
 void fn_1_184708(void* a, void* b, char* c, f32 d);
 void fn_1_6C33C(void* a, f32* b, f32 c, f32 d);
 void fn_1_6C3A8(void* a, void* b);
@@ -132,7 +132,7 @@ void fn_1_CFA64(Obj* self) {
     if (temp_r3 != 0) {
         Src* src = (Src*)self->p8;
         if (((World*)lbl_1_bss_28B0)->unk180 == 6) {
-            fn_1_6C5CC(&lbl_1_rodata_155B8, 0.5f);
+            fn_1_6C5CC(temp_r3, lbl_1_rodata_155B8);
         } else {
             s32 t = src->unk84;
             Sub0* s0 = *(Sub0**)temp_r3;

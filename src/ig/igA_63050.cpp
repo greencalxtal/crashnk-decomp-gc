@@ -22,17 +22,17 @@ extern "C" void fn_80063050(void* self, void* file, igU8 flag) {
     char line[0x1000];
     char eq;
     while (fn_80063220(self, file, line, &lineNo)) {
-        if (sscanf(line, "%s", value) <= 0)
+        if (sscanf(line, lbl_801FB690 + 0x78, value) <= 0) // " %c "
             continue;
         if (value[0] == '#') {
             fn_800636F4(self, file, line, lineNo, flag);
             continue;
         }
-        if (sscanf(line, "%s", value) == 1) {
+        if (sscanf(line, lbl_801FB690 + 0x80, value) == 1) { // " [ %[name] ]"
             index = fn_80061E00(self, value, 1);
             continue;
         }
-        igS32 n = sscanf(line, "%[^=]=%s", key, &eq, value);
+        igS32 n = sscanf(line, lbl_801FB690 + 0xCC, key, &eq, value); // " %[name] %c %[^\r\n]"
         if (n <= 0 || n == 1)
             continue;
         if (n > 1 && eq != '=')

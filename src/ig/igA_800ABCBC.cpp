@@ -16,11 +16,11 @@ extern f32 lbl_801E7124;
 
 struct Table {
     u8 _00[8];
-    s32 f08;
-    u8 _0C[0x20];
-    s32 f2C;
-    s32 f38;
-    s32 f44;
+    s32 f08[3];
+    u8 _14[0x2C - 0x14];
+    s32 f2C[3];
+    s32 f38[3];
+    s32 f44[3];
 };
 extern Table lbl_802079A8;
 extern s32 fn_80056B18(void* a);

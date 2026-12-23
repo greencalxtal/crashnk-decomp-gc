@@ -12,7 +12,7 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-extern void* lbl_1_data_DD20;
+extern char lbl_1_data_DD20[]; // the vtable
 
 void fn_1_6C664(void* self) {
     *(void**)self = lbl_1_data_DD20;

@@ -11,7 +11,7 @@ void fn_1_382F8(void* self) {
 
     while (end > base) {
         end -= 0x80;
-        (*(void (*)(void*, int))(*(char**)end + 8))(end, -1);
+        (*(void (**)(void*, int))(*(char**)end + 8))(end, -1);
     }
     *(u32*)((char*)self + 4) = 0;
 }

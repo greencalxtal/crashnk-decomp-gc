@@ -14,6 +14,9 @@
 
 #include <dolphin/gx/__gx.h>
 
+extern GXData gxData;
+GXData* const gx = &gxData;
+
 extern GXRenderModeObj GXNtsc480IntDf;
 extern GXRenderModeObj GXPal528IntDf;
 extern GXRenderModeObj GXMpal480IntDf;
@@ -30,6 +33,8 @@ void GXPokeAlphaUpdate(GXBool enable);
 void GXPokeDstAlpha(GXBool enable, u8 alpha);
 void GXPokeZMode(GXBool enable, GXCompare comp, GXBool update);
 void GXClearGPMetric(void);
+void GXSetFieldMask(GXBool odd_mask, GXBool even_mask);
+void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio);
 extern GXTexRegion* __GXDefaultTexRegionCallback(GXTexObj* obj, GXTexMapID id);
 extern void* __GXDefaultTlutRegionCallback(u32 id);
 

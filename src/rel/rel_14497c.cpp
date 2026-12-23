@@ -14,7 +14,7 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-extern void* lbl_1_data_1C7E8;
+extern char lbl_1_data_1C7E8[]; // the table
 
 void fn_1_14497C(void* self, int a, int b, int c) {
     *(int*)((char*)self + 0x00) = a;

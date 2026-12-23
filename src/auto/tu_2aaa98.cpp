@@ -141,77 +141,10 @@ extern "C" void fn_1_2AAA98(MainObj* self, SampleArg* arg, s32 count) {
     fn_1_2AB768(self);
 }
 
-extern "C" s32 fn_1_2AAC60(MainObj* self, s32 arg) {
-    s32 result = 0;
-    if (self->state70 != 0) {
-        fn_1_27B270(self->state70);
-        fn_1_27B204(self->state70, arg);
-        result = *(u32*)((char*)fn_1_27B30C(self->state70) + 4) != 0u;
-    }
-    return result;
-}
+extern "C" s32 fn_1_2AAC60(MainObj* self, s32 arg);
 
-extern "C" void fn_1_2AACD0(MainObj* self) {
-    if (self->resolver7C != 0 && self->state70 != 0) {
-        f32 f = self->v20();
-        fn_1_2A52FC(self->resolver7C, fn_1_27B300(self->state70), f);
-    }
-}
+extern "C" void fn_1_2AACD0(MainObj* self);
 
-extern "C" void fn_1_2AADA4(MainObj* self, s32 kind) {
-    void* object = 0;
-    switch (kind) {
-    case 0: {
-        void* p = fn_1_236D64(0x28, 0xD);
-        *(s32*)((char*)p + 4) = 0x28;
-        if (p != 0) {
-            fn_1_2A519C(p);
-            *(void**)p = &lbl_1_data_37C24;
-        }
-        object = p;
-        break;
-    }
-    case 1: {
-        void* p = fn_1_236D64(0x38, 0xD);
-        *(s32*)((char*)p + 4) = 0x38;
-        if (p != 0) {
-            fn_1_2A4210(p);
-        }
-        object = p;
-        break;
-    }
-    case 2: {
-        void* p = fn_1_236D64(0x44, 0xD);
-        *(s32*)((char*)p + 4) = 0x44;
-        if (p != 0) {
-            fn_1_2A5A9C(p);
-        }
-        object = p;
-        break;
-    }
-    case 3: {
-        void* p = fn_1_236D64(0x34, 0xD);
-        *(s32*)((char*)p + 4) = 0x34;
-        if (p != 0) {
-            fn_1_2A1F60(p);
-        }
-        object = p;
-        break;
-    }
-    default:
-        break;
-    }
-    fn_1_2AAD44(self, object);
-}
+extern "C" void fn_1_2AADA4(MainObj* self, s32 kind);
 
-extern "C" void fn_1_2AAD44(MainObj* self, void* resolver) {
-    if (resolver != 0) {
-        Resolver* old = (Resolver*)self->resolver7C;
-        if (old != 0) {
-            if (old != 0) {
-                old->release(1);
-            }
-        }
-        self->resolver7C = resolver;
-    }
-}
+extern "C" void fn_1_2AAD44(MainObj* self, void* resolver);

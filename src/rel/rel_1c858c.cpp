@@ -1,77 +1,103 @@
-// REL unit .text 0x1C858C..0x1C87D8 (fn_1_1C858C). Carved from auto/tu_1c858c.cpp.
+// REL unit .text 0x1C858C..0x1C87D8 (from tu_1c858c).
 //
-// Tears down the two list tables lbl_1_data_26434 and lbl_1_data_2642C: each
-// non-empty entry releases its elements, clears its data by mode and is freed.
+// fn_1_1C858C(void): for each table (lbl_1_data_26434 first, then
+//   lbl_1_data_2642C), for outer in 0..1 (do-while): p =
+//   table[outer]; if p: for j < *(p+0x10) (reloaded): release
+//   *(RefObj**)(*(p+4) + j*0x14) unconditionally (refs-- via the
+//   loaded pointer, no null check in retail); p2 = table[outer]
+//   (reloaded); if p2: *(p2+8) = &lbl_1_data_264E4, then
+//   &lbl_1_data_264F4, then &lbl_1_data_26504 (three stores, last
+//   wins); if *(p2+4) != 0: switch (*(p2+0xC)) { 0:
+//   fn_1_1B8DCC(*(p2+4)); 1: fn_1_1B8E20(*(p2+4)); 2:
+//   fn_1_1B8EB8(*(p2+4)); } (r3 pass-through of *(p2+4) in retail);
+//   *(p2+4) = 0; *(p2+0) = 0; fn_1_1B8E20(p2); table[outer] = 0.
+//   (If p2 reloads as null, retail still calls fn_1_1B8E20(0) and
+//   clears the table slot.)
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-typedef unsigned long u32;
-typedef signed long s32;
+typedef unsigned int u32;
+typedef signed int s32;
+
+struct RefObj {
+    u32 pad0;
+    u32 refs;  // 0x04
+};
+
+struct P858 {
+    void* f0;     // 0x00
+    void* f4;     // 0x04
+    void* f8;     // 0x08
+    s32 fC;       // 0x0C
+    s32 f10;      // 0x10
+};
 
 extern "C" {
-extern void* lbl_1_data_26434[];  // list table B, two entries
-extern void* lbl_1_data_2642C[];  // list table A, two entries
-extern void* lbl_1_data_264E4[];  // list vtable
-extern void* lbl_1_data_264F4[];  // list vtable (intermediate)
-extern void* lbl_1_data_26504[];  // list vtable (final)
-
-void fn_1_1B8DCC(void* p);
-void fn_1_1B8E20(void* p);
-void fn_1_1B8EB8(void* p);
+extern P858* lbl_1_data_2642C[];
+extern P858* lbl_1_data_26434[];
+extern char lbl_1_data_264E4[];
+extern char lbl_1_data_264F4[];
+extern char lbl_1_data_26504[];
 void fn_800590E4(void* p);
+void fn_1_1B8DCC(void* a);
+void fn_1_1B8E20(void* a);
+void fn_1_1B8EB8(void* a);
 }
 
-#define RC(o) (*(s32*)((char*)(o) + 4))
-#define PTR_AT(p, off) (*(void**)((char*)(p) + (off)))
-
-// Drops one reference; the object is freed when the low 23 bits reach zero.
-static void release(void* o) {
-    if (o != 0) {
-        RC(o) -= 1;
-        if ((RC(o) & 0x7FFFFF) == 0)
-            fn_800590E4(o);
+static inline void refReleaseEntry(void* entryWord) {
+    RefObj* r = (RefObj*)entryWord;
+    r->refs = r->refs - 1;
+    if ((r->refs & 0x7FFFFF) == 0) {
+        fn_800590E4(entryWord);
     }
 }
 
-static void teardown(void** table) {
-    for (s32 k = 0; k < 2; ++k) {
-        void* l = table[k];
-        if (l == 0)
-            continue;
-        // Count is read from +0x10 here (retail), elements are 0x14 apart.
-        s32 n = *(s32*)((char*)l + 0x10);
-        for (s32 i = 0; i < n; ++i)
-            release(*(void**)((char*)PTR_AT(l, 4) + i * 0x14));
+static inline void teardownTable(P858** table) {
+    s32 outer;
+    s32 off = 0;
 
-        // Retail stores 264E4, 264F4, then 26504: the last one stays.
-        PTR_AT(l, 8) = (void*)lbl_1_data_264E4;
-        PTR_AT(l, 8) = (void*)lbl_1_data_264F4;
-        PTR_AT(l, 8) = (void*)lbl_1_data_26504;
-        void* data = PTR_AT(l, 4);
-        if (data != 0) {
-            switch (*(s32*)((char*)l + 0xC)) {
-            case 0:
-                fn_1_1B8DCC(data);
-                break;
-            case 1:
-                fn_1_1B8E20(data);
-                break;
-            case 2:
-                fn_1_1B8EB8(data);
-                break;
+    for (outer = 0; outer < 2; outer++) {
+        P858* p = table[outer];
+        if (p != 0) {
+            s32 j;
+            s32 eoff = 0;
+            P858* p2;
+            for (j = 0; j < *(s32*)((char*)p + 0x10); j++) {
+                refReleaseEntry(*(void**)((char*)p->f4 + eoff));
+                eoff += 0x14;
             }
-            PTR_AT(l, 4) = 0;
+            p2 = table[outer];
+            if (p2 != 0) {
+                p2->f8 = lbl_1_data_264E4;
+                p2->f8 = lbl_1_data_264F4;
+                p2->f8 = lbl_1_data_26504;
+                if (p2->f4 != 0) {
+                    switch (p2->fC) {
+                    case 0:
+                        fn_1_1B8DCC(p2->f4);
+                        break;
+                    case 1:
+                        fn_1_1B8E20(p2->f4);
+                        break;
+                    case 2:
+                        fn_1_1B8EB8(p2->f4);
+                        break;
+                    }
+                    p2->f4 = 0;
+                }
+                p2->f0 = 0;
+            }
+            fn_1_1B8E20(p2);
+            table[outer] = 0;
         }
-        *(s32*)l = 0;
-        fn_1_1B8E20(l);
-        table[k] = 0;
+        off += 4;
     }
 }
 
 extern "C" void fn_1_1C858C(void) {
-    teardown(lbl_1_data_26434);
-    teardown(lbl_1_data_2642C);
+    teardownTable(lbl_1_data_26434);
+    teardownTable(lbl_1_data_2642C);
 }

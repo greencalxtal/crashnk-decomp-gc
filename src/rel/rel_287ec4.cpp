@@ -1,61 +1,78 @@
-// REL unit .text 0x287EC4..0x288068 (carved from auto/tu_287ec4): constructor
-// of a Havok object with three sub-vectors (+0x38, +0x44, +0x50) and a
-// two-entry table at +0x40 filled from ceil() of a constant.
-// Class names are placeholders: only offsets and call targets are verified
-// from retail.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// REL unit .text 0x287EC4..0x288068: constructor:
+// fn_1_2349E8(arg0), vt chain at +0x14 (3CF0, 3655C,
+// then 364FC+0x1C) and at +0 (364FC), arg1 at +0x1C,
+// zero words +0x20..+0x5C and +0x74..+0x7C, float at
+// +0x60 from lbl_1_rodata_1AD48, init sub-objects at
+// +0x38/+0x44/+0x50, fill two entries at *(arg0+0x40)
+// with ceil(*(double*)lbl_1_rodata_1AD50) and its
+// difference from 1AD48, then +0x5C/+0x60 from the
+// same ceil, +0x64=1, +0x68/+0x6C=0. Returns arg0.
+
+typedef unsigned char u8;
+typedef signed int s32;
+typedef float f32;
+typedef double f64;
+
+extern char lbl_1_data_364FC[];
+extern char lbl_1_data_3655C[];
+extern char lbl_1_data_3CF0[];
+extern float lbl_1_rodata_1AD48;
+extern double lbl_1_rodata_1AD50;
 
 extern "C" {
-extern char lbl_1_data_364FC[];
-extern char lbl_1_rodata_1AD48[];
-extern char lbl_1_rodata_1AD50[];
-
+void* fn_1_287EC4(void* arg0, void* arg1);
+void fn_1_2349E8(void* self);
+void fn_1_288DF0(void* self, int n, void* a, void* b);
+void fn_1_288E64(void* self, int n);
 double ceil(double x);
-void fn_1_2349E8(char* self);
-void fn_1_288DF0(char* vec, unsigned int n);
-void fn_1_288E64(char* vec, unsigned int n);
-
-char* fn_1_287EC4(char* self, int arg);
 }
 
-struct Ent8 {
-    int key;
-    float val;
-};
-
-char* fn_1_287EC4(char* self, int arg) {
-    fn_1_2349E8(self);
-    // Dead stores of the retail ctor (+0x14 = 3CF0, 3655C) are dropped: the
-    // final value at +0x14 is the 364FC+0x1C one.
-    *(void**)self = lbl_1_data_364FC;
-    *(char**)(self + 0x14) = lbl_1_data_364FC + 0x1C;
-    *(int*)(self + 0x1C) = arg;
-    for (int off = 0x20; off <= 0x5C; off += 4)
-        *(int*)(self + off) = 0;
-    *(int*)(self + 0x74) = 0;
-    *(int*)(self + 0x78) = 0;
-    *(int*)(self + 0x7C) = 0;
-    fn_1_288DF0(self + 0x38, 2);
-    fn_1_288E64(self + 0x44, 2);
-    fn_1_288E64(self + 0x50, 2);
-
-    float full = *(float*)lbl_1_rodata_1AD48;
-    for (int i = 0; i < 2; i++) {
-        float c = (float)ceil(*(double*)lbl_1_rodata_1AD50);
-        Ent8* e = (Ent8*)(*(char**)(self + 0x40) + i * 8);
-        e->key = (int)c;
-        e->val = full - c;
+extern "C" void* fn_1_287EC4(void* arg0_, void* arg1) {
+    char* arg0 = (char*)arg0_;
+    s32 i;
+    f32 base = lbl_1_rodata_1AD48;
+    fn_1_2349E8(arg0_);
+    *(void**)(arg0 + 0x14) = lbl_1_data_3CF0;
+    *(void**)(arg0 + 0x14) = lbl_1_data_3655C;
+    *(void**)arg0 = lbl_1_data_364FC;
+    *(void**)(arg0 + 0x14) = lbl_1_data_364FC + 0x1C;
+    *(void**)(arg0 + 0x1C) = arg1;
+    *(s32*)(arg0 + 0x20) = 0;
+    *(s32*)(arg0 + 0x24) = 0;
+    *(s32*)(arg0 + 0x28) = 0;
+    *(s32*)(arg0 + 0x2C) = 0;
+    *(s32*)(arg0 + 0x30) = 0;
+    *(s32*)(arg0 + 0x34) = 0;
+    *(s32*)(arg0 + 0x38) = 0;
+    *(s32*)(arg0 + 0x3C) = 0;
+    *(s32*)(arg0 + 0x40) = 0;
+    *(s32*)(arg0 + 0x44) = 0;
+    *(s32*)(arg0 + 0x48) = 0;
+    *(s32*)(arg0 + 0x4C) = 0;
+    *(s32*)(arg0 + 0x50) = 0;
+    *(s32*)(arg0 + 0x54) = 0;
+    *(s32*)(arg0 + 0x58) = 0;
+    *(f32*)(arg0 + 0x60) = base;
+    *(s32*)(arg0 + 0x74) = 0;
+    *(s32*)(arg0 + 0x78) = 0;
+    *(s32*)(arg0 + 0x7C) = 0;
+    fn_1_288DF0(arg0 + 0x38, 2, lbl_1_data_364FC + 0x1C,
+                lbl_1_data_364FC);
+    fn_1_288E64(arg0 + 0x44, 2);
+    fn_1_288E64(arg0 + 0x50, 2);
+    for (i = 0; i < 2; i++) {
+        f32 v = (f32)ceil(lbl_1_rodata_1AD50);
+        char* entry = *(char**)(arg0 + 0x40) + i * 8;
+        *(s32*)entry = (s32)v;
+        *(f32*)(entry + 4) = base - v;
     }
-
-    float c = (float)ceil(*(double*)lbl_1_rodata_1AD50);
-    *(int*)(self + 0x5C) = (int)c;
-    *(float*)(self + 0x60) = full - c;
-    *(int*)(self + 0x64) = 1;
-    *(int*)(self + 0x68) = 0;
-    *(unsigned char*)(self + 0x6C) = 0;
-    return self;
+    {
+        f32 v = (f32)ceil(lbl_1_rodata_1AD50);
+        *(s32*)(arg0 + 0x5C) = (s32)v;
+        *(f32*)(arg0 + 0x60) = base - v;
+    }
+    *(s32*)(arg0 + 0x64) = 1;
+    *(u8*)(arg0 + 0x6C) = 0;
+    *(s32*)(arg0 + 0x68) = 0;
+    return arg0_;
 }

@@ -12,7 +12,7 @@ extern "C" void fn_1_EFE38(void* a, void* b);
 extern "C" void fn_1_EFFB8(void* out, void* a, void* b, void* c);
 extern "C" u8 fn_8005A5AC(void* p, void* meta);
 extern "C" void fn_8005B9F8(void* list, void* value);
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* header);
 extern "C" void* fn_8008ABC0(void* pool);
 extern "C" void* fn_8008CC54(void* pool);
 extern "C" void fn_800AE3C0(void* out, s32 a, u32 b);
@@ -127,7 +127,7 @@ extern "C" void fn_1_FDD40(void* self, void* arg) {
         s32* cnt = (s32*)((char*)spC - 4);
         *cnt -= 1;
         if (*cnt == 0) {
-            fn_8006BD54(*(void**)((char*)spC - 8));
+            fn_8006BD54(*(void**)((char*)spC - 8), (char*)spC - 8);
         }
     }
     hudRelease(sp10);

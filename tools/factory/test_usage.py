@@ -71,6 +71,7 @@ def finish(con, job, hint, note):
 
 
 workers.finish = finish
+daemon.maybe_integrate = lambda con: None   # `done` would start a real train in the background
 claimed = []
 fac.cmd_claim = lambda a: claimed.append(a.n)
 with contextlib.redirect_stdout(io.StringIO()) as out:

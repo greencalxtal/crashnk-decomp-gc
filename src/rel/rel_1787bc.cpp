@@ -1,93 +1,75 @@
-// REL unit .text 0x1787BC..0x1789A0: modular-exponent block cipher step.
+// REL unit .text 0x1787BC..0x178934: modular-exponent block cipher step.
 //
-//   fn_1_178934: out[i] = in[i]^3 mod *mod, for i < count.
 //   fn_1_1787BC: transforms the 16 key bytes at key+8 with the modulus at
-//     key+0x18 and appends the 16 result words (0x200 bits, most significant
-//     byte first) to the LSB-first bit stream. Does nothing if they do not fit.
+//     key+0x18 and appends the 16 result words (0x200 bits, read as bytes)
+//     to the LSB-first bit stream. Does nothing if they do not fit.
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
 typedef unsigned long u32;
+typedef signed long s32;
 
-struct BitStream {
-    u32 unk0;
-    u8* data;
-    u32 size; // bits
-    u32 unkC;
-    u32 pos; // bits
+struct BitWriter {
+    u8 pad00[4];
+    u8* buf;          // +0x04
+    u32 cap;          // +0x08 capacity in bits
+    u32 readPos;      // +0x0C
+    u32 writePos;     // +0x10
 };
 
-extern "C" {
-void fn_1_178934(const u32* mod, const u8* in, int count, u32* out);
+extern "C" void fn_1_178934(u32* modp, u8* src, s32 count, u32* out);
 
-void fn_1_1787BC(u8* key, BitStream* stream) {
-    u32 words[16];
-    u8 bytes[64];
-    fn_1_178934((const u32*)(key + 0x18), key + 8, 16, words);
-
-    if (stream->pos + 0x200 > stream->size) {
-        return;
-    }
-    // Retail reads the word array as bytes (big-endian).
-    for (int i = 0; i < 64; i++) {
-        bytes[i] = (u8)(words[i >> 2] >> (24 - ((i & 3) << 3)));
-    }
-
-    u32 dst = stream->pos;
-    u32 n = 0x200;
-    u32 src = 0;
-    if ((dst & 7) == 0) {
-        u32 byte = dst >> 3;
-        for (int i = 0; i < 64; i++) {
-            stream->data[byte++] = bytes[i];
-        }
-        n = 0;
-    }
-    while (n != 0) {
-        u32 srcOff = src & 7;
-        u32 dstOff = dst & 7;
-        u32 chunk = 8 - srcOff;
-        if (n < chunk) {
-            chunk = n;
-        }
-        if (8 - dstOff < chunk) {
-            chunk = 8 - dstOff;
-        }
-        u8 keep = 0;
-        if (chunk != 8) {
-            keep = stream->data[dst >> 3] & ~(((1 << chunk) - 1) << dstOff);
-        }
-        stream->data[dst >> 3] = keep;
-        u32 value = bytes[src >> 3];
-        if (chunk != 8) {
-            value = (value >> srcOff) & ((1 << chunk) - 1);
-        }
-        stream->data[dst >> 3] |= value << dstOff;
-        src += chunk;
-        dst += chunk;
-        n -= chunk;
-    }
-    stream->pos += 0x200;
-}
-
-void fn_1_178934(const u32* mod, const u8* in, int count, u32* out) {
-    u32 m = *mod;
-    for (int i = 0; i < count; i++) {
-        u32 base = in[i];
-        u32 result = 1;
-        for (u32 e = 3; e != 0; e >>= 1) {
-            if (e & 1) {
-                result = result * base % m;
+extern "C" void fn_1_1787BC(u8* arg0, BitWriter* w) {
+    u8 sp8[64];
+    fn_1_178934((u32*)(arg0 + 0x18), arg0 + 8, 0x10, (u32*)sp8);
+    u32 dstBit = w->writePos;
+    if (dstBit + 0x200 <= w->cap) {
+        u32 remaining = 0x200;
+        u32 srcBit = 0;
+        if ((dstBit & 7) == 0) {
+            u32 dstByte = dstBit >> 3;
+            u32 srcByte = 0;
+            for (int i = 0; i < 0x40; i++) {
+                w->buf[dstByte] = sp8[srcByte];
+                srcByte++;
+                dstByte++;
             }
-            base = base * base % m;
+            dstBit = dstByte * 8;
+            srcBit = srcByte * 8;
+            remaining = 0;
         }
-        out[i] = result;
+        while (remaining != 0) {
+            u32 srcOff = srcBit & 7;
+            u32 dstOff = dstBit & 7;
+            u32 chunk = 8 - srcOff;
+            u32 dstRoom = 8 - dstOff;
+            if (remaining < chunk) {
+                chunk = remaining;
+            }
+            if (chunk < dstRoom) {
+                dstRoom = chunk;
+            }
+            chunk = dstRoom;
+            u32 dstByte = dstBit >> 3;
+            u8 masked;
+            if (chunk == 8) {
+                masked = 0;
+            } else {
+                masked = w->buf[dstByte] & ~(((1 << chunk) - 1) << dstOff);
+            }
+            w->buf[dstByte] = masked;
+            u32 bits;
+            if (chunk == 8) {
+                bits = sp8[srcBit >> 3];
+            } else {
+                bits = ((1 << chunk) - 1) & (sp8[srcBit >> 3] >> srcOff);
+            }
+            srcBit += chunk;
+            dstBit += chunk;
+            w->buf[dstByte] = w->buf[dstByte] | (bits << dstOff);
+            remaining -= chunk;
+        }
+        w->writePos += 0x200;
     }
-}
 }

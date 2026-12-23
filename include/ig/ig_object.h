@@ -155,8 +155,10 @@ public:
 };
 
 /* [GC] Reference-counted string: the characters follow an 8-byte header
- * {block, count}; the block is freed by fn_8006BD54 when the count drops to 0. */
-extern "C" void fn_8006BD54(void* block, void* chunk);
+ * {block, count}; fn_8006BD54(block, header) frees it when the count drops to
+ * 0. It reads the header from r4 (strlen(header+8), then frees the header),
+ * so pass the header too: a one-argument declaration leaves r4 undefined. */
+extern "C" void fn_8006BD54(void* block, void* header);
 struct igStringHeader {
     void* block;
     igS32 count;

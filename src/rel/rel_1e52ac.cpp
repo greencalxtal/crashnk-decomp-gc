@@ -1,88 +1,87 @@
-// REL unit .text 0x1E52AC..0x1E543C: shifts the UVs of every entry of the
-// object's "_charMetricsList" by half a texel (+0.5 / width, -0.5 / height).
+// REL unit .text 0x1E52AC..0x1E543C (fn_1_1E52AC): slot-0x4C notify,
+// looks up the "_charMetricsList" field by name, filters it and the
+// list at arg0+fieldOffset through fn_8005A5AC, derives the two
+// 0.5/dimension steps from fn_8009768C results and offsets every
+// 0x28-byte metrics record's four floats. Verified against the
+// retail disassembly. Type and member names are placeholders.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, stores
+// and arguments verified against the retail disassembly; GC/2.7
+// register allocation/scheduling differs (see the fuzzy rows).
+
 typedef unsigned char u8;
+typedef unsigned long u32;
+typedef signed long s32;
+typedef float f32;
+
+struct Rt {
+    void** vt;
+    u32 rc;
+};
+
+struct Metrics {
+    u8 pad00[8];
+    s32 f8;           // +0x08
+    s32 fC;           // +0x0C
+};
+
+struct FieldObj {
+    u8 pad00[8];
+    s32 f8;           // +0x08
+};
+
+struct Sub20 {
+    u8 pad00[0xC];
+    s32 fC;           // +0x0C
+};
+
+struct Arg52 {
+    u8 pad00[0x20];
+    Sub20* f20;       // +0x20
+};
+
+struct RecList {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    s32 cap;          // +0x0C
+    u8* items;        // +0x10 (0x28-byte records)
+};
+
+struct Vt4C {
+    u8 pad000[0x4C];
+    void* (*slot4C)(void* self);               // +0x4C (getMeta)
+};
 
 extern "C" {
+unsigned char fn_8005A5AC(void* object, void* meta);
 void* fn_80056688(void* meta, const char* name);
-u8 fn_8005A5AC(void* object, void* meta);
-void* fn_8009768C(void* handle, int index);
-extern char lbl_1_data_29BA0[];  // "_charMetricsList"
+Metrics* fn_8009768C(s32 a, s32 b);
+extern char lbl_1_data_29BA0[];
 extern void* lbl_80233850;
 extern void* lbl_802425E0;
-extern float lbl_1_rodata_17370;  // -0.5
-extern float lbl_1_rodata_1736C;  // 0.5
 }
 
-class MetaOwner {
-public:
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void v1C();
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void v2C();
-    virtual void v30();
-    virtual void v34();
-    virtual void v38();
-    virtual void v3C();
-    virtual void v40();
-    virtual void v44();
-    virtual void v48();
-    virtual void* meta();  // +0x4C
-};
-
-struct MetaField {
-    u8 pad00[8];
-    int offset;  // +0x08
-};
-
-struct Glyph {
-    u8 pad00[0x18];
-    float u0;  // +0x18
-    float v0;  // +0x1C
-    float u1;  // +0x20
-    float v1;  // +0x24
-};
-
-struct GlyphList {
-    u8 pad00[8];
-    int count;  // +0x08
-    u8 pad0C[4];
-    Glyph* glyphs;  // +0x10
-};
-
-struct Image {
-    u8 pad00[8];
-    int width;   // +0x08
-    int height;  // +0x0C
-};
-
-struct Texture {
-    u8 pad00[0xC];
-    void* images;  // +0x0C
-};
-
-struct Self : MetaOwner {
-    u8 pad04[0x1C];
-    Texture* texture;  // +0x20
-};
-
-extern "C" void fn_1_1E52AC(Self* self) {
-    MetaField* field = (MetaField*)fn_80056688(self->meta(), lbl_1_data_29BA0);
-    if (!field || !fn_8005A5AC(field, lbl_80233850)) field = 0;
-    GlyphList* list = *(GlyphList**)((char*)self + field->offset);
-    if (!list || !fn_8005A5AC(list, lbl_802425E0)) list = 0;
-    float dv = lbl_1_rodata_17370 / (float)((Image*)fn_8009768C(self->texture->images, 0))->height;
-    float du = lbl_1_rodata_1736C / (float)((Image*)fn_8009768C(self->texture->images, 0))->width;
+extern "C" void fn_1_1E52AC(Arg52* arg0) {
+    void* meta = ((Vt4C*)*(void***)arg0)->slot4C(arg0);
+    FieldObj* field = (FieldObj*)fn_80056688(meta, lbl_1_data_29BA0);
+    if (field == 0 || fn_8005A5AC(field, lbl_80233850) == 0)
+        field = 0;
+    RecList* list = (RecList*)*(void**)((char*)arg0 + field->f8);
+    if (list == 0 || fn_8005A5AC(list, lbl_802425E0) == 0)
+        list = 0;
+    Metrics* metrics1 = fn_8009768C(arg0->f20->fC, 0);
+    f32 stepNeg = -0.5f / (f32)metrics1->fC;
+    Metrics* metrics2 = fn_8009768C(arg0->f20->fC, 0);
+    f32 stepPos = 0.5f / (f32)metrics2->f8;
     for (int i = 0; i < list->count; i++) {
-        Glyph* g = &list->glyphs[i];
-        g->u0 += du;
-        g->v0 += dv;
-        g->u1 += du;
-        g->v1 += dv;
+        u8* rec = list->items + i * 0x28;
+        *(f32*)(rec + 0x18) = *(f32*)(rec + 0x18) + stepPos;
+        *(f32*)(rec + 0x1C) = *(f32*)(rec + 0x1C) + stepNeg;
+        *(f32*)(rec + 0x20) = *(f32*)(rec + 0x20) + stepPos;
+        *(f32*)(rec + 0x24) = *(f32*)(rec + 0x24) + stepNeg;
     }
 }

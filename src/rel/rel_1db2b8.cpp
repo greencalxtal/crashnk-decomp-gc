@@ -44,18 +44,5 @@ void fn_1_1DB2B8() {
 
 // Runs the saved method with the object's time set from the global frame count
 // (microseconds), then restores the old time and flag.
-void* fn_1_1DB3A0(u8* self, u8* obj) {
-    u8* cast = (obj && fn_8005A5AC(obj, lbl_1_bss_53BAC)) ? obj : 0;
-    u8 flag = self[0x18];
-    u64 old = ((GetTimeFn)(*(void***)self)[0x5C / 4])(self);
-    u32 t = *(u32*)(*(u8**)(*(u8**)((u8*)lbl_1_bss_84C0 + 4) + 0xC));
-    u64 now = (u64)t * 1000000;
-    self[0x18] = 1;
-    ((SetTimeFn)(*(void***)self)[0x60 / 4])(self, now);
-    *(u64*)(cast + 0x58) = now;
-    void* result = lbl_1_bss_53F00(self, obj);
-    ((SetTimeFn)(*(void***)self)[0x60 / 4])(self, old);
-    self[0x18] = flag;
-    return result;
-}
+void* fn_1_1DB3A0(u8* self, u8* obj);
 }

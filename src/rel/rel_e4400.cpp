@@ -39,7 +39,7 @@ extern "C" char lbl_1_data_13084[];
 extern "C" void* fn_80046988(s32 size);
 extern "C" void* fn_8004679C(void* mem);
 extern "C" void* fn_800468DC(void* pool, const char* text);
-extern "C" void fn_8006BD54(void* block);
+extern "C" void fn_8006BD54(void* block, void* header);
 extern "C" void fn_800590E4(void* o);
 extern "C" void fn_80166B74(void* mgr, void* node);
 extern "C" void fn_80166BF0(void* mgr, void* a, void* b);
@@ -70,7 +70,7 @@ struct HudStr {
             u32 n = h[1] - 1;
             h[1] = n;
             if (n == 0) {
-                fn_8006BD54((void*)h[0]);
+                fn_8006BD54((void*)h[0], h);
             }
         }
     }

@@ -43,14 +43,6 @@ extern "C" void fn_80089838() {
     field->b40 = 1;
     field->b41 = 1;
 
-    field = (Field*)fn_80056674(meta, n + 1);
-    if (!lbl_80239A84)
-        fn_800A978C();
-    field->p3C = lbl_80239A84;
-    field->b35 = 1;
-    field->b40 = 1;
-    field->b41 = 1;
-
     fn_80056738(meta, base + 0x5C, base + 0x68, base + 0x74, n);
 }
 

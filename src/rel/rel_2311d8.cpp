@@ -1,14 +1,28 @@
-// main_rel unit .text 0x2311D8-0x231290: SsManager entry lookup and teardown.
-#include "rel/vv_stencil_ops.h"
+// Only .text 0x2311D8..0x23121C; the neighbours live in other units.
+// REL unit .text 0x2311D8..0x231290: fn_1_2311D8 scans the
+// 0x10-stride record table at self+0x68 (count at self+0x6C) for a
+// record whose +0 word equals key and returns its index or -1;
+// fn_1_23121C releases obj's +0x20 child through vtable slot 8,
+// clears the slot, then releases obj itself the same way. Its
+// object arrives in the second argument register.
 
-extern "C" int fn_1_2311D8(SsManager* self, void* key) {
-    return ssFind(self, key);
-}
+typedef unsigned int u32;
+typedef signed long s32;
 
-extern "C" void fn_1_23121C(SsManager* self, SsHost* obj) {
-    if (obj->f20 != 0) {
-        delete (SsDeletable*)obj->f20;
-        obj->f20 = 0;
+extern "C" s32 fn_1_2311D8(void* self_, u32 key) {
+    char* self = (char*)self_;
+    s32 count = *(s32*)(self + 0x6C);
+    s32 i = 0;
+    s32 off = 0;
+    while (count > 0) {
+        if (*(u32*)(*(char**)(self + 0x68) + off) == key) {
+            return i;
+        }
+        i++;
+        off += 0x10;
+        count--;
     }
-    delete obj;
+    return -1;
 }
+
+extern "C" void fn_1_23121C(void* ignored, void* obj_);

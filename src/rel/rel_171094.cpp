@@ -130,119 +130,17 @@ int fn_1_171680(Channel* self) {
     return 1;
 }
 
-char* fn_1_1716EC(char* self, u16 id) {
-    Node* it;
-    Node* end;
-    fn_1_16AFA4(&it, *(void**)(self + 0xB0));
-    for (;;) {
-        fn_1_16AF98(&end, *(void**)(self + 0xB0));
-        if (it == end)
-            return 0;
-        if (id == *(u16*)(it->obj + 8))
-            return it->obj;
-        it = it->next;
-    }
-}
+char* fn_1_1716EC(char* self, u16 id);
 
-float fn_1_17176C(char* self, Vec3* p) {
-    float best = lbl_1_rodata_169F8;
-    Node* it;
-    Node* end;
-    fn_1_169C58(&it, *(void**)(self + 0xAC));
-    for (;;) {
-        fn_1_169C4C(&end, *(void**)(self + 0xAC));
-        if (it == end)
-            break;
-        Vec3* q = (Vec3*)(it->obj + 0x10);
-        float dx = q->x - p->x;
-        float dy = q->y - p->y;
-        float dz = q->z - p->z;
-        float d = dx * dx + dy * dy + dz * dz;
-        if (best < d)
-            d = best;
-        best = d;
-        it = it->next;
-    }
-    return best;
-}
+float fn_1_17176C(char* self, Vec3* p);
 
-void fn_1_171868(Channel* self, void* arg) {
-    u32 now = lbl_1_bss_49064->time;
-    u32 state = self->state;
-    if ((state == 7 || state == 9) && now - self->stateTime > 1000)
-        fn_1_171C30(self, state, arg);
-    if (self->state == 10 && now - self->stateTime > 10000)
-        fn_1_171950(self, arg);
-}
+void fn_1_171868(Channel* self, void* arg);
 
-void fn_1_171908(Channel* self) {
-    fn_1_16E650(self->xC);
-    fn_1_16A2B0((char*)self + 0x88, lbl_1_bss_49064->time);
-}
+void fn_1_171908(Channel* self);
 
-void fn_1_171950(Channel* self, void* arg) {
-    u32 now = lbl_1_bss_49064->time;
-    fn_1_171C30(self, 7, arg);
-    self->pingSent = now;
-    self->bestRtt = 1000000000;
-    self->samples = 0;
-}
+void fn_1_171950(Channel* self, void* arg);
 
-void fn_1_1719B0(Channel* self, int type, void* arg, Stream* in) {
-    u32 now = lbl_1_bss_49064->time;
-    u32 remote = 0;
-    if (in->pos + 32 <= in->end) {
-        u8 buf[4] = {0, 0, 0, 0};
-        copyBits(buf, 0, in->data, in->pos, 32);
-        remote = buf[0] | buf[1] << 8 | buf[2] << 16 | (u32)buf[3] << 24;
-        in->pos += 32;
-    }
-    switch (type) {
-    case 7:
-        self->pingSent = now;
-        fn_1_171C30(self, type + 1, arg);
-        break;
-    case 8:
-    case 9: {
-        u32 rtt = now - self->pingSent;
-        if (rtt < self->bestRtt) {
-            self->bestRtt = rtt;
-            self->clockOffset = self->pingSent - (remote - (rtt >> 1));
-        }
-        fn_1_171C30(self, type + 1, arg);
-        break;
-    }
-    case 10:
-        self->state = 10;
-        if (self->samples < 2) {
-            fn_1_171C30(self, 7, arg);
-            self->pingSent = now;
-        }
-        break;
-    }
-    if (type == 9 || type == 10) {
-        self->samples++;
-        if (self->samples >= 3) {
-            self->samples = 0;
-            self->bestRtt = 1000000000;
-            self->synced = 1;
-        }
-    }
-}
+void fn_1_1719B0(Channel* self, int type, void* arg, Stream* in);
 
-void fn_1_171C30(Channel* self, u32 type, void* arg) {
-    Stream* out = lbl_1_bss_49064->out;
-    u32 now = lbl_1_bss_49064->time;
-    fn_1_16B4CC(out);
-    writeValue(out, type, 8);
-    writeValue(out, now, 32);
-    if (out->end & 7) {
-        u32 aligned = out->end + 8 - (out->end & 7);
-        if (aligned <= out->size)
-            out->end = aligned;
-    }
-    fn_1_170B24(self, out, arg, 1);
-    self->state = type;
-    self->stateTime = now;
-}
+void fn_1_171C30(Channel* self, u32 type, void* arg);
 }

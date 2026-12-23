@@ -1,94 +1,144 @@
-// REL unit .text 0x1E172C..0x1E1A90: list rebuild helpers and a one-time
-// global init (fn_1_1E172C, fn_1_1E17E0, fn_1_1E18B4, fn_1_1E1A20).
+// Only .text 0x1E172C..0x1E1A20; the neighbours live in other units.
+// REL unit .text 0x1E172C..0x1E1A90 (+ .ctors word): alpha-interpolator
+// list rebuild helpers (called from rel_1e0b24's fn_1_1E0F98/fn_1_1E0B24)
+// and the TU static initializer. fn_1_1E172C appends the masked +0x20
+// targets of list2C to list30->items[arg1]; fn_1_1E17E0 walks list2C and
+// stores list30->items[arg1] element i through each holder at +0x20 when
+// its +8 count is positive; fn_1_1E18B4 rebuilds the tail list from
+// list30->items[0] through fn_1_1DFB34, filtering with fn_8005A4DC /
+// fn_8005A5AC. fn_1_1E1A20 stores the float limits into the shared pool
+// and registers the global object. Call arguments were verified against
+// the retail disassembly (the m2c draft drops several first arguments).
+// Type and member names are placeholders.
+//
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, loads and
+// stores; GC/2.7 keeps the rebuild locals in registers where retail
+// homes them in stack slots, and schedules the static initializer
+// address materialisations differently.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
 typedef unsigned char u8;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef float f32;
+typedef unsigned long u32;
+typedef signed long s32;
+
+struct Rt {
+    void** vt;
+    u32 rc;
+};
+
+struct List {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    s32 cap;          // +0x0C
+    void** items;     // +0x10
+};
+
+struct Holder {
+    u8 pad00[8];
+    s32 count8;       // +0x08
+    u8 pad0C[4];
+    void** ptr10;     // +0x10
+};
+
+struct Item {
+    u8 pad00[0x20];
+    Holder* holder20; // +0x20
+};
+
+struct Self {
+    u8 pad00[0x2C];
+    List* list2C;     // +0x2C
+    List* list30;     // +0x30
+};
 
 extern "C" {
+void fn_800590E4(void* p);
+unsigned char fn_8005A5AC(void* object, void* meta);
+Rt* fn_8005A4DC(void* item, int one);
+void fn_8005A8B4(void* self);
+void fn_8005B9F8(void* list, void* item);
+void fn_800281F0(void* self, int a, int size);
+Rt* fn_1_1DFB34();
+void fn_1_111B4();
+void __register_global_object(void* a, void* b, void* c);
 extern void* lbl_80239380;
+extern u8 lbl_1_bss_551A8[];
 extern int __float_epsilon[];
 extern int __float_max[];
 extern int __float_min[];
-extern u8 lbl_1_bss_551A8[];
-void fn_1_111B4(void* self);
-void __register_global_object(void* obj, void* dtor, void* handle);
-u8 fn_8005A5AC(void* p, void* meta);
-void fn_800590E4(void* p);
-void* fn_8005A8B4(void* self);
-void* fn_1_1DFB34(void* p);
-void fn_8005B9F8(void* list, void* value);
-void* fn_8005A4DC(void* obj, s32 flag);
-void fn_800281F0(void* self, s32 used, s32 size);
 }
 
-static inline void* fieldAt(void* o, s32 off) { return *(void**)((u8*)o + off); }
-static inline void** dataOf(void* o) { return *(void***)((u8*)o + 0x10); }
-static inline s32 countOf(void* o) { return *(s32*)((u8*)o + 8); }
-
-static inline void igRelease(void* p) {
-    if (p) {
-        u32* rc = (u32*)((u8*)p + 4);
-        *rc -= 1;
-        if ((*rc & 0x7FFFFF) == 0) fn_800590E4(p);
-    }
-}
-static inline void igAddRef(void* p) {
-    if (p) ++*(u32*)((u8*)p + 4);
-}
-static inline void* keepIf(void* p, void* meta) {
-    return (p != 0 && (fn_8005A5AC(p, meta) & 0xFF) != 0) ? p : 0;
+static inline void releaseRef(Rt* p) {
+    if (!p)
+        return;
+    p->rc = p->rc - 1;
+    if ((p->rc & 0x7FFFFF) == 0)
+        fn_800590E4(p);
 }
 
-extern "C" void fn_1_1E172C(void* self, s32 idx) {
-    void* target = dataOf(fieldAt(self, 0x30))[idx];
-    s32 n = countOf(fieldAt(self, 0x2C));
-    for (s32 i = 0; i < n; i++) {
-        void* r26 = dataOf(fieldAt(dataOf(fieldAt(self, 0x2C))[i], 0x20))[0];
-        r26 = keepIf(r26, lbl_80239380);
-        fn_8005B9F8(target, r26);
+static inline void keepRef(Rt* p) {
+    if (p)
+        p->rc = p->rc + 1;
+}
+
+
+extern "C" void fn_1_1E172C(Self* arg0, s32 arg1) {
+    void* dest = arg0->list30->items[arg1];
+    s32 n = arg0->list2C->count;
+    for (int i = 0; i < n; i++) {
+        Item* item = (Item*)arg0->list2C->items[i];
+        void* var = *(void**)item->holder20->ptr10;
+        void* node = 0;
+        if (var && fn_8005A5AC(var, lbl_80239380) != 0)
+            node = var;
+        fn_8005B9F8(dest, node);
     }
 }
 
-extern "C" void fn_1_1E17E0(void* self, s32 idx) {
-    void* target = dataOf(fieldAt(self, 0x30))[idx];
-    s32 n = countOf(fieldAt(self, 0x2C));
-    for (s32 i = 0; i < n; i++) {
-        void* r26 = dataOf(target)[i];
-        void* item = dataOf(fieldAt(self, 0x2C))[i];
-        void* c = fieldAt(item, 0x20);
-        igAddRef(r26);
-        igRelease(dataOf(c)[0]);
-        if (countOf(c) > 0) dataOf(c)[0] = r26;
+extern "C" void fn_1_1E17E0(Self* arg0, s32 arg1) {
+    List* dest = (List*)arg0->list30->items[arg1];
+    s32 n = arg0->list2C->count;
+    for (int i = 0; i < n; i++) {
+        Item* item = (Item*)arg0->list2C->items[i];
+        Rt* elem = (Rt*)dest->items[i];
+        Holder* holder = item->holder20;
+        keepRef(elem);
+        Rt* old = *(Rt**)holder->ptr10;
+        releaseRef(old);
+        if (holder->count8 != 0 && holder->count8 > 0)
+            *(void**)holder->ptr10 = elem;
     }
 }
 
-extern "C" void fn_1_1E18B4(void* self) {
-    void* prev = 0;
-    void* r31 = dataOf(fieldAt(self, 0x30))[0];
-    void* t8 = fn_1_1DFB34(fn_8005A8B4(self));
-    fn_8005B9F8(fieldAt(self, 0x30), t8);
-    s32 used = *(s32*)((u8*)r31 + 0xC);
-    if (used >= countOf(t8)) fn_800281F0(t8, used, 4);
-    s32 n = countOf(r31);
-    for (s32 i = 0; i < n; i++) {
-        void* r27 = fn_8005A4DC(dataOf(r31)[i], 1);
-        r27 = keepIf(r27, lbl_80239380);
-        igAddRef(r27);
-        igRelease(prev);
-        prev = r27;
-        fn_8005B9F8(t8, r27);
+extern "C" void fn_1_1E18B4(Self* arg0) {
+    Rt* spC = 0;
+    List* src = (List*)arg0->list30->items[0];
+    fn_8005A8B4(arg0);
+    Rt* sp8 = fn_1_1DFB34();
+    fn_8005B9F8(arg0->list30, sp8);
+    if (*(s32*)((char*)src + 0xC) >= *(s32*)((char*)sp8 + 8))
+        fn_800281F0(sp8, *(s32*)((char*)src + 0xC), 4);
+    s32 n = src->count;
+    for (int i = 0; i < n; i++) {
+        Rt* var = fn_8005A4DC(src->items[i], 1);
+        Rt* node = 0;
+        if (var && fn_8005A5AC(var, lbl_80239380) != 0)
+            node = var;
+        keepRef(node);
+        releaseRef(spC);
+        spC = node;
+        fn_8005B9F8(sp8, node);
     }
-    igRelease(t8);
-    igRelease(prev);
+    releaseRef(sp8);
+    releaseRef(spC);
 }
 
-// Copies the float limits into the TU's bss block and registers the global object.
-extern "C" void fn_1_1E1A20() {
-    u8* b = lbl_1_bss_551A8;
-    *(f32*)(b + 0x338) = *(f32*)__float_epsilon;
-    *(f32*)(b + 0x33C) = *(f32*)__float_max;
-    *(f32*)(b + 0x340) = *(f32*)__float_min;
-    *(u32*)(b + 0x370) = 0;
-    __register_global_object(b + 0x370, (void*)fn_1_111B4, b + 0x364);
-}
+extern "C" void fn_1_1E1A20();
+
+#pragma force_active on
+__declspec(section ".ctors") static void* const ctor_ref = (void*)fn_1_1E1A20;
+#pragma force_active off

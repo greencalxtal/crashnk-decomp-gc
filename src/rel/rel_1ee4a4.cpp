@@ -1,117 +1,159 @@
-// REL unit .text 0x1EE4A4-0x1EE958: fn_1_1EE4A4 (rebinds the 0x248..0x254 names and
-// the 0x14/0x224/0x234 slot arrays, then drops the owner list) and fn_1_1EE874 (clears
-// the same slot arrays). Names are local placeholders: offsets and call targets are
-// verified against retail. Interned names come from the 3-string table lbl_1_data_2B0C8.
+// REL unit .text 0x1EE4A4..0x1EE958: pooled-value wiring through
+// fn_80166BCC, the front-pop loop over the +0xC object's +0x1C list
+// into a fn_8015039C list, the fn_80166B24 pass, the four-slot
+// recreation at +0x14/+0x224/+0x234, and the teardown releasing all
+// three slots per index. Verified against the retail disassembly.
+// Type and member names are placeholders.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, stores
+// and arguments verified against the retail disassembly; GC/2.7
+// register allocation/scheduling differs (see the fuzzy rows).
 
 typedef unsigned char u8;
-typedef signed int s32;
-typedef unsigned int u32;
-typedef float f32;
+typedef unsigned long u32;
+typedef signed long s32;
 
-#define FLD(p, off) (*(void**)((u8*)(p) + (off)))
-#define FLDU(p, off) (*(u32*)((u8*)(p) + (off)))
+struct Rt {
+    void** vt;
+    u32 rc;
+};
+
+struct List {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    s32 cap;          // +0x0C
+    void** items;     // +0x10
+};
+
+struct Obj1C {
+    u8 pad00[8];
+    List* f8;         // +0x08
+};
+
+struct ObjC {
+    u8 pad00[0x1C];
+    Obj1C* f1C;       // +0x1C
+};
+
+struct SelfA4 {
+    u8 pad00[0xC];
+    ObjC* fC;         // +0x0C
+    void* pad10;      // +0x10
+    Rt* arr14[4];     // +0x14
+    u8 pad24[0x224 - 0x24];
+    Rt* arr224[4];    // +0x224
+    Rt* arr234[4];    // +0x234
+    u8 pad244[0x248 - 0x244];
+    void* f248;       // +0x248
+    void* f24C;       // +0x24C
+    void* f250;       // +0x250
+    void* f254;       // +0x254
+};
 
 extern "C" {
-extern void* lbl_802333A8;
-extern char lbl_1_data_2B0C8[];
-extern void* lbl_1_bss_58FB8;
-void* fn_8005A8B4(void* self);
 void fn_800590E4(void* p);
-void fn_8006BD54(void* block, void* chunk);
-void* fn_8015039C(void* obj);
-void* fn_8009D340(void* pool);
-void* fn_8008829C(void* pool);
-void fn_8005B9F8(void* list, void* value);
-void fn_8002943C(void* out, void* a, s32 b);
+void fn_8006BD54(void* block, void* header);
+void* fn_8005A8B4(void* self);
+void fn_8005B9F8(void* list, void* item);
+List* fn_8015039C();
+void fn_80166B74(void* a, void* b);
 void fn_80166B24(void* a, void* b);
-void fn_80166B74(void* mgr, void* node);
 void fn_80166BCC(void* a, void* b, void* c);
-u32 fn_80046988(s32 size);
-void* fn_8004679C(void* memory);
-void* fn_800468DC(void* pool, const char* text);
+void fn_8002943C(void* out, void* a, s32 b);
+Rt* fn_8009D340(void* a);
+Rt* fn_8008829C(void* a);
+u32 fn_80046988(s32 a);
+u32 fn_8004679C(u32 a);
+void* fn_800468DC(u32 a, void* b);
+extern void* lbl_1_bss_58FB8;
+extern u32 lbl_802333A8;
+extern char lbl_1_data_2B0C8[];
 }
 
-static void addRef(void* p) {
-    if (p) FLDU(p, 4) += 1;
+static inline void releaseRef(Rt* p) {
+    if (!p)
+        return;
+    p->rc = p->rc - 1;
+    if ((p->rc & 0x7FFFFF) == 0)
+        fn_800590E4(p);
 }
 
-// Refcount at +4; freed when the low 23 bits reach zero.
-static void release(void* p) {
-    if (p && ((FLDU(p, 4) -= 1) & 0x7FFFFF) == 0) fn_800590E4(p);
+static inline void releaseStr(void* p) {
+    if (p) {
+        Rt* h = (Rt*)((char*)p - 8);
+        u32 n = h->rc - 1;
+        h->rc = n;
+        if (n == 0)
+            fn_8006BD54(h->vt, h);
+    }
 }
 
-// Interned string: count at p-4, owning block at p-8.
-static void releaseStr(void* p) {
-    if (p && --FLDU(p, -4) == 0) fn_8006BD54(FLD(p, -8), (u8*)p - 8);
-}
-
-static void* namePool() {
+static inline void* pooledValue(char* ptr) {
+    if (ptr == 0)
+        return 0;
     if (lbl_802333A8 == 0) {
-        u32 m = fn_80046988(0x10);
-        lbl_802333A8 = m ? fn_8004679C((void*)m) : 0;
+        u32 v = fn_80046988(0x10);
+        if (v != 0)
+            v = fn_8004679C(v);
+        lbl_802333A8 = v;
     }
-    return lbl_802333A8;
+    return fn_800468DC(lbl_802333A8, ptr);
 }
 
-static void* internName(const char* s) {
-    return fn_800468DC(namePool(), s);
-}
-
-extern "C" void fn_1_1EE4A4(void* self) {
-    void* s0 = internName(lbl_1_data_2B0C8 + 0);
-    void* s1 = internName(lbl_1_data_2B0C8 + 12);
-    void* s2 = internName(lbl_1_data_2B0C8 + 24);
-
-    fn_80166BCC(FLD(self, 0xc), s0, FLD(self, 0x248));
-    fn_80166BCC(FLD(self, 0xc), FLD(self, 0x248), FLD(self, 0x24c));
-    fn_80166BCC(FLD(self, 0xc), FLD(self, 0x24c), s1);
-    fn_80166BCC(FLD(self, 0xc), s1, FLD(self, 0x250));
-    fn_80166BCC(FLD(self, 0xc), FLD(self, 0x250), FLD(self, 0x254));
-    fn_80166BCC(FLD(self, 0xc), FLD(self, 0x254), s2);
-
-    void* list = fn_8015039C(fn_8005A8B4(self));
+extern "C" void fn_1_1EE4A4(SelfA4* arg0) {
+    void* sp18 = pooledValue(lbl_1_data_2B0C8);
+    void* sp14 = pooledValue(lbl_1_data_2B0C8 + 0xC);
+    void* sp10 = pooledValue(lbl_1_data_2B0C8 + 0x18);
+    fn_80166BCC(arg0->fC, sp18, arg0->f248);
+    fn_80166BCC(arg0->fC, arg0->f248, arg0->f24C);
+    fn_80166BCC(arg0->fC, arg0->f24C, sp14);
+    fn_80166BCC(arg0->fC, sp14, arg0->f250);
+    fn_80166BCC(arg0->fC, arg0->f250, arg0->f254);
+    fn_80166BCC(arg0->fC, arg0->f254, sp10);
+    fn_8005A8B4(arg0);
+    List* spC = fn_8015039C();
     for (;;) {
-        void* b = FLD(FLD(FLD(self, 0xc), 0x1c), 0x8);
-        if (FLDU(b, 0x8) == 0) break;
-        fn_8005B9F8(list, ((void**)FLD(b, 0x10))[0]);
-        void* mgr = FLD(self, 0xc);
-        fn_80166B74(mgr, ((void**)FLD(FLD(FLD(mgr, 0x1c), 0x8), 0x10))[0]);
-        u32 tmp[4];
-        fn_8002943C(tmp, FLD(FLD(self, 0xc), 0x1c), 0);
+        Obj1C* obj = arg0->fC->f1C;
+        if ((u32)obj->f8->count == 0)
+            break;
+        void* first = *obj->f8->items;
+        fn_8005B9F8(spC, first);
+        fn_80166B74(arg0->fC, first);
+        void* sp8;
+        fn_8002943C(&sp8, obj, 0);
     }
-    for (s32 i = 0; i < (s32)FLDU(list, 0x8); i++) {
-        fn_80166B24(FLD(self, 0xc), ((void**)FLD(list, 0x10))[i]);
+    for (int i = 0; i < spC->count; i++)
+        fn_80166B24(arg0->fC, spC->items[i]);
+    for (int i = 0; i < 4; i++) {
+        void* created = fn_8005A8B4(arg0);
+        releaseRef(arg0->arr14[i]);
+        arg0->arr14[i] = fn_8009D340(created);
+        created = fn_8005A8B4(arg0);
+        releaseRef(arg0->arr224[i]);
+        arg0->arr224[i] = fn_8008829C(created);
+        created = fn_8005A8B4(arg0);
+        releaseRef(arg0->arr234[i]);
+        arg0->arr234[i] = fn_8008829C(created);
     }
-
-    for (s32 i = 0; i < 4; i++) {
-        u32 off = (u32)i * 4;
-        void* o = fn_8005A8B4(self);
-        release(FLD(self, 0x14 + off));
-        FLD(self, 0x14 + off) = fn_8009D340(o);
-        o = fn_8005A8B4(self);
-        release(FLD(self, 0x224 + off));
-        FLD(self, 0x224 + off) = fn_8008829C(o);
-        o = fn_8005A8B4(self);
-        release(FLD(self, 0x234 + off));
-        FLD(self, 0x234 + off) = fn_8008829C(o);
-    }
-
-    lbl_1_bss_58FB8 = self;
-    release(list);
-    releaseStr(s2);
-    releaseStr(s1);
-    releaseStr(s0);
+    lbl_1_bss_58FB8 = arg0;
+    releaseRef((Rt*)spC);
+    releaseStr(sp10);
+    releaseStr(sp14);
+    releaseStr(sp18);
 }
 
-extern "C" void fn_1_1EE874(void* self) {
-    for (s32 i = 0; i < 4; i++) {
-        u32 off = (u32)i * 4;
-        release(FLD(self, 0x14 + off));
-        FLD(self, 0x14 + off) = 0;
-        release(FLD(self, 0x224 + off));
-        FLD(self, 0x224 + off) = 0;
-        release(FLD(self, 0x234 + off));
-        FLD(self, 0x234 + off) = 0;
+extern "C" void fn_1_1EE874(SelfA4* arg0) {
+    for (int i = 0; i < 4; i++) {
+        releaseRef(arg0->arr14[i]);
+        arg0->arr14[i] = 0;
+        releaseRef(arg0->arr224[i]);
+        arg0->arr224[i] = 0;
+        releaseRef(arg0->arr234[i]);
+        arg0->arr234[i] = 0;
     }
     lbl_1_bss_58FB8 = 0;
 }

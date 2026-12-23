@@ -9,7 +9,7 @@
 typedef unsigned short u16;
 
 extern "C" {
-void fn_8006BD54(void* p);
+void fn_8006BD54(void* p, void* header);
 extern char lbl_801F7788[];
 extern char lbl_1_data_1E2F8[];
 extern char lbl_1_data_2AE34[];
@@ -81,7 +81,7 @@ struct ArrayHandle {
     ~ArrayHandle() {
         if (p) {
             ArrayHeader* h = (ArrayHeader*)p - 1;
-            if (--h->count == 0) fn_8006BD54(h->pool);
+            if (--h->count == 0) fn_8006BD54(h->pool, h);
         }
     }
 };

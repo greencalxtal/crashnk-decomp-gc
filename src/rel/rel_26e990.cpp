@@ -66,13 +66,7 @@ extern "C" void fn_1_26E990(void* dst, void* src) {
     A<f32>(dst, 0x2C) = A<f32>(src, 0x2C);
 }
 
-extern "C" void fn_1_26E9F4(void* w, void* a, void* b, void* p3, void* p4, void* list) {
-    typedef s32 (*VirtFn)(void*);
-    VirtFn slot = (VirtFn)A<void*>(A<void*>(a, 0), 0x3C);
-    if (slot(a) == 0) {
-        fn_1_26EA6C(w, a, b, p3, p4, list);
-    }
-}
+extern "C" void fn_1_26E9F4(void* w, void* a, void* b, void* p3, void* p4, void* list);
 
 // Pair list (Vec<Pair>: count at +4, base at +8, 8-byte records).
 static void pair_push(void* v, void* a, void* b) {
@@ -282,26 +276,6 @@ static void sweep_pairs(void* w, void* a, void* b, void* p3, void* p4, void* lis
     fn_1_267268(vec, -1);
 }
 
-extern "C" void fn_1_26EA6C(void* w, void* a, void* b, void* p3, void* p4, void* list) {
-    bool flagged = (A<u8>(A<u8*>(b, 0x18), 0x18) & 0x80) != 0;
-    if (flagged && A<void*>(b, 0x1E4) != 0) {
-        sweep_hits(w, a, b, p3, p4, list);
-    } else if (flagged && A<void*>(b, 0x1E8) != 0) {
-        sweep_list(w, a, b, p3, p4, list);
-    } else {
-        sweep_pairs(w, a, b, p3, p4, list);
-    }
-}
+extern "C" void fn_1_26EA6C(void* w, void* a, void* b, void* p3, void* p4, void* list);
 
-extern "C" void fn_1_26F550(void* w, void* a, void* b, void* p3, void* p4) {
-    typedef u8 (*ShapeCb)(void*, void*, u32);
-    ShapeCb cb = (ShapeCb)A<void*>(w, 0xAC);
-    if (cb != 0 && (cb(a, b, 0) & 0xFF) == 0) {
-        return;
-    }
-    if (A<u8>(a, 0x58) != 0 || A<u8>(b, 0x58) != 0) {
-        pair_push(p4, a, b);
-    } else {
-        pair_push(p3, a, b);
-    }
-}
+extern "C" void fn_1_26F550(void* w, void* a, void* b, void* p3, void* p4);

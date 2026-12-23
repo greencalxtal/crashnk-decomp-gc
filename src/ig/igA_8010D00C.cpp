@@ -116,29 +116,48 @@ extern "C" void fn_8010D00C(igCullObject* self, u32 a, u32 b) {
 /* out[8][4] = corners of the box (min a, size b) transformed by matrix m
  * (row-vector convention: m[0..3]/m[4..7]/m[8..11] axes, m[12..15] origin).
  * Corner order: bit0 -> +z, bit1 -> +y, bit2 -> +x. */
-#define BOX_COMPONENT(j)                                                     \
-    {                                                                        \
-        float p = m[12 + j] + (m[8 + j] * az + (m[j] * ax + m[4 + j] * ay)); \
-        float ex = m[j] * bx;                                                \
-        float ey = m[4 + j] * by;                                            \
-        float ez = m[8 + j] * bz;                                            \
-        out[0 + j] = p;                                                      \
-        out[4 + j] = p + ez;                                                 \
-        out[8 + j] = p + ey;                                                 \
-        out[12 + j] = ez + out[8 + j];                                       \
-        out[16 + j] = p + ex;                                                \
-        out[20 + j] = ez + out[16 + j];                                      \
-        out[24 + j] = ey + out[16 + j];                                      \
-        out[28 + j] = ez + out[24 + j];                                      \
-    }
+#pragma auto_inline off // retail calls the helpers below out of line
+extern "C" void fn_8010D054(float* out, const float* a, const float* b, const float* m) {
+    float p0 = m[12] + (a[2] * m[8] + (a[0] * m[0] + a[1] * m[4]));
+    float p1 = m[13] + (a[2] * m[9] + (a[0] * m[1] + a[1] * m[5]));
+    float p2 = m[14] + (a[2] * m[10] + (a[0] * m[2] + a[1] * m[6]));
+    float p3 = m[15] + (a[2] * m[11] + (a[0] * m[3] + a[1] * m[7]));
+    float x0 = b[0] * m[0], x1 = b[0] * m[1], x2 = b[0] * m[2], x3 = b[0] * m[3];
+    float y0 = b[1] * m[4], y1 = b[1] * m[5], y2 = b[1] * m[6], y3 = b[1] * m[7];
+    float z0 = b[2] * m[8], z1 = b[2] * m[9], z2 = b[2] * m[10], z3 = b[2] * m[11];
 
-extern "C" void fn_8010D054(float* out, float* a, float* b, float* m) {
-    float ax = a[0], ay = a[1], az = a[2];
-    float bx = b[0], by = b[1], bz = b[2];
-    BOX_COMPONENT(0)
-    BOX_COMPONENT(1)
-    BOX_COMPONENT(2)
-    BOX_COMPONENT(3)
+    out[0] = p0;
+    out[1] = p1;
+    out[2] = p2;
+    out[3] = p3;
+    out[4] = p0 + z0;
+    out[5] = p1 + z1;
+    out[6] = p2 + z2;
+    out[7] = p3 + z3;
+    out[8] = p0 + y0;
+    out[9] = p1 + y1;
+    out[10] = p2 + y2;
+    out[11] = p3 + y3;
+    out[12] = z0 + (p0 + y0);
+    out[13] = z1 + (p1 + y1);
+    out[14] = z2 + (p2 + y2);
+    out[15] = z3 + (p3 + y3);
+    out[16] = p0 + x0;
+    out[17] = p1 + x1;
+    out[18] = p2 + x2;
+    out[19] = p3 + x3;
+    out[20] = z0 + (p0 + x0);
+    out[21] = z1 + (p1 + x1);
+    out[22] = z2 + (p2 + x2);
+    out[23] = z3 + (p3 + x3);
+    out[24] = y0 + (p0 + x0);
+    out[25] = y1 + (p1 + x1);
+    out[26] = y2 + (p2 + x2);
+    out[27] = y3 + (p3 + x3);
+    out[28] = z0 + (y0 + (p0 + x0));
+    out[29] = z1 + (y1 + (p1 + x1));
+    out[30] = z2 + (y2 + (p2 + x2));
+    out[31] = z3 + (y3 + (p3 + x3));
 }
 
 #define CODE(i) outcode(c[(i) * 4], c[(i) * 4 + 1], c[(i) * 4 + 2], c[(i) * 4 + 3])
@@ -227,6 +246,8 @@ extern "C" int fn_8010E02C(igCullObject* self, igCullTarget* obj, int vis) {
         return 0;
     }
 }
+
+#pragma auto_inline reset
 
 extern "C" int fn_8010E1A8(igCullObject* self, igCullTarget* obj) {
     igObject* child = obj->_0C;

@@ -1,74 +1,81 @@
-// REL unit .text 0x19CFC8..0x19D114: fills a holder with the component object
-// registered in bss slot 0x650 (flags at 0x4B9/0x4BA are set on first use).
-// Names are placeholders: only offsets, symbols and callees are verified.
+// REL unit .text 0x19CFC8..0x19D114 (fn_1_19CFC8): builds the class meta
+// object through fn_80057240 into a refcounted handle. Same shape as
+// rel_18a390.cpp / rel_17a654.cpp; arguments (slot at pool+0x650,
+// parent igGuiComponent_getMetaObject, parent slot fn_1_19C0DC, accessor fn_1_19D114, name lbl_1_data_23BE4,
+// size 0x28; stack: instantiate fn_1_19CE2C, unused, fields fn_1_19D168,
+// unused 0, extra 0) read from the retail registers.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned long u32;
-typedef long s32;
 
-struct RefObj {
-    void* vtable;  // 0x00
-    u32 refs;      // 0x04
+extern "C" void fn_800590E4(void* p);
+
+struct Rt {
+    void** vt;
+    u32 rc;
+    void release() {
+        rc = rc - 1;
+        if ((rc & 0x7FFFFF) == 0) fn_800590E4(this);
+    }
 };
 
-struct Holder {
-    RefObj* ptr;
+extern "C" {
+void igGuiComponent_getMetaObject();
+void fn_1_19C0DC();
+void fn_1_19D114();
+void fn_1_19CE2C();
+void fn_1_19D168();
+}
+
+// Refcounted handle returned through a hidden first argument; the
+// copy/addref/release sequence is written out by hand (IG_META_RETURN in
+// ig/ig_twins.h) so no destructor is emitted for this TU.
+struct Ref {
+    Rt* p;
 };
 
-extern "C" void fn_800590E4(RefObj* o);
-extern "C" u8 lbl_1_bss_4A4F8[];
-extern "C" void fn_80057240(void* out, s32 zero, void* slot, void* getMeta, void* ctor, void* dtor,
-                            void* name, s32 size, void* s0, s32 s1, void* s2, s32 s3, void* s4);
+extern "C" void fn_80057240(Ref* out, int zero, void* slot, void* parent, void* parentSlot, void* accessor,
+                           void* name, u32 size, void* instantiate, int z1, void* fields,
+                           void* a14, void* a18);
 
-// drops one reference and frees the object at zero
-static void release(RefObj* o) {
-    if (o != 0) {
-        o->refs--;
-        if ((o->refs & 0x7FFFFF) == 0) {
-            fn_800590E4(o);
-        }
+struct Pool {
+    u8 pad0[0x4B9];
+    u8 flag;
+    s8 guard;
+    u8 pad1[0x195];
+    Rt* slot;
+};
+extern u8 lbl_1_bss_4A4F8[];
+extern char lbl_1_data_23BE4[];
+
+static inline void metaOnce(Pool* b) {
+    if (b->guard == 0) {
+        b->flag = 0;
+        b->guard = 1;
     }
+    if (b->flag == 0) b->flag = 1;
 }
 
-// the flags at +0x4B9 and +0x4BA are set to 1 on the first call
-static void init_flags(u8* bss) {
-    if ((s8)bss[0x4BA] == 0) {
-        bss[0x4B9] = 0;
-        bss[0x4BA] = 1;
+extern "C" void fn_1_19CFC8(Ref* out) {
+    Pool* pool = (Pool*)lbl_1_bss_4A4F8;
+    metaOnce(pool);
+    Rt* v[2];
+    fn_80057240((Ref*)v, 0, (void*)&pool->slot, (void*)igGuiComponent_getMetaObject,
+                        (void*)fn_1_19C0DC, (void*)fn_1_19D114, (void*)lbl_1_data_23BE4, 40,
+                        (void*)fn_1_19CE2C, 0, (void*)fn_1_19D168, (void*)0, (void*)0);
+    v[1] = v[0];
+    if (v[1]) v[1]->rc = v[1]->rc + 1;
+    if (v[0]) {
+        v[0]->rc = v[0]->rc - 1;
+        if ((v[0]->rc & 0x7FFFFF) == 0) fn_800590E4(v[0]);
     }
-    if (bss[0x4B9] == 0) {
-        bss[0x4B9] = 1;
-    }
-}
-
-// hands obj to out with one reference, as the retail +1/-1 pairs do
-static void publish(Holder* out, RefObj* obj) {
-    RefObj* sp24 = obj;
-    if (obj != 0) {
-        obj->refs++;
-    }
-    release(obj);
-    out->ptr = sp24;
-    if (out->ptr != 0) {
-        out->ptr->refs++;
-    }
-    release(sp24);
-}
-
-extern "C" char lbl_1_data_23BE4[];
-extern "C" void igGuiComponent_getMetaObject(void);
-extern "C" void fn_1_19C0DC(void);
-extern "C" void fn_1_19D114(void);
-extern "C" void fn_1_19CE2C(void);
-extern "C" void fn_1_19D168(void);
-
-extern "C" void fn_1_19CFC8(Holder* out) {
-    u8* bss = lbl_1_bss_4A4F8;
-    RefObj* obj = 0;
-    init_flags(bss);
-    fn_80057240(&obj, 0, bss + 0x650, (void*)igGuiComponent_getMetaObject, (void*)fn_1_19C0DC,
-                (void*)fn_1_19D114, lbl_1_data_23BE4, 0x28,
-                (void*)fn_1_19CE2C, 0, (void*)fn_1_19D168, 0, 0);
-    publish(out, obj);
+    out->p = v[1];
+    if (out->p) out->p->rc = out->p->rc + 1;
+    if (v[1]) v[1]->release();
 }

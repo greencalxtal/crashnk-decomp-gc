@@ -187,48 +187,7 @@ extern "C" void fn_1_16B130(char* self, Message* msg) {
     *(int*)(self + 0x04) = 2;
 }
 
-extern "C" void fn_1_16B2A4(char* self) {
-    ListOwner* owner = *(ListOwner**)(self + 0x10);
-    // The owner's +0x04 is the list, and its +0x08 caches the head.
-    char* lst = (char*)owner;
-    void* head;
-    fn_1_169A60(&head, *(void**)(lst + 4));
-    *(void**)(lst + 8) = head;
-    void* end;
-    fn_1_169A54(&end, *(void**)(lst + 4));
-    void* ev;
-    if (*(void**)(lst + 8) == end) {
-        ev = 0;
-    } else {
-        ev = (*(Node**)(lst + 8))->data;
-    }
-    if (ev == 0) {
-        return;
-    }
-
-    Stream* s = *(Stream**)(*(char**)lbl_1_bss_49064 + 0x18);
-    fn_1_16B4CC(s);
-    writeByte(s, 1);
-    fn_1_1778AC(*(void**)(self + 0x3C), s);
-    u32 pos = s->pos;
-    if (pos & 7) {
-        u32 aligned = pos + (8 - (pos & 7));
-        if (aligned <= s->capacity) {
-            s->pos = aligned;
-        }
-    }
-    fn_1_170B24(ev, s, 0, 0);
-}
+extern "C" void fn_1_16B2A4(char* self);
 
 // Rewind the stream and write the packet header.
-extern "C" void fn_1_16B4CC(Stream* s) {
-    s->pos = 0;
-    s->unkC = 0;
-    writeByte(s, 0);
-    writeByte(s, 0);
-    writeByte(s, 0);
-    writeByte(s, 1);
-    if (s->pos + 0x30 <= s->capacity) {
-        s->pos += 0x30;
-    }
-}
+extern "C" void fn_1_16B4CC(Stream* s);

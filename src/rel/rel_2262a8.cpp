@@ -137,14 +137,4 @@ extern "C" void fn_1_226360(Self226* self) {
     release226(geom);
 }
 
-extern "C" void fn_1_226580(Self226* self) {
-    fn_801115F0(self);
-    Ref226* item = (Ref226*)self->list->items[0];
-    if (item != 0) {
-        item->refs = item->refs + 1;
-    }
-    if (item != 0) {
-        fn_8005A5AC(item, lbl_1_bss_58950);
-    }
-    release226(item);
-}
+extern "C" void fn_1_226580(Self226* self);

@@ -31,11 +31,11 @@ extern void* lbl_802397A0;
 
 struct Table {
     u8 _00[0x18];
-    s32 f18;
-    u8 _1C[0x14];
-    s32 f30;
-    s32 f38;
-    s32 f40;
+    s32 f18[2];
+    u8 _20[0x30 - 0x20];
+    s32 f30[2];
+    s32 f38[2];
+    s32 f40[2];
 };
 extern Table lbl_802042C0;
 extern s32 fn_80056B18(void* a);
@@ -68,8 +68,8 @@ extern "C" void fn_8009BDB0(void* self) {
     *(u16*)((char*)self + 0xA) = *(u16*)((char*)self + 0x4C);
 }
 
-extern "C" void fn_8009BDBC(void* self, u16 value) {
-    *(u16*)((char*)self + 0x4C) = value;
+extern "C" void fn_8009BDBC(void* self, s32 value) {
+    *(u16*)((char*)self + 0x4C) = (u16)value;
     fn_80086E74(self, value);
 }
 

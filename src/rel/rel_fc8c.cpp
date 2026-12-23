@@ -25,13 +25,13 @@ void fn_1_AD1B4(void*);
 
 void fn_1_FC8C(char* self) {
     *(void**)(self + 4) = 0;
-    void* p = (*(void* (*)(void*, int))(*(char**)*(void**)self + 0x1C))(*(void**)self, 0x164);
+    void* p = (*(void* (**)(void*, int))(*(char**)*(void**)self + 0x1C))(*(void**)self, 0x164);
     if (p != 0)
         p = fn_1_AC6BC(p);
     *(void**)(self + 8) = p;
 
     void* q = *(void**)(*(char**)(self + 8) + 4);
-    char* r = (char*)(*(void* (*)(void*))(*(char**)q + 0x8C))(q);
+    char* r = (char*)(*(void* (**)(void*))(*(char**)q + 0x8C))(q);
     if (r != 0)
         *(int*)(r + 4) = *(int*)(r + 4) + 1;
 
@@ -52,7 +52,8 @@ void fn_1_FC8C(char* self) {
 
     void* g = *(void**)((char*)lbl_1_bss_730 + 0x7C);
     void* obj = *(void**)(self + 8);
-    void* vr = (*(void* (*)(void*))(*(char**)obj + 0x4C))(obj);
+    void* inner = *(void**)obj;
+    void* vr = (*(void* (**)(void*))(*(char**)inner + 0x4C))(inner);
     void* m = fn_80056688(vr, &lbl_1_data_2174);
     void* keep = 0;
     if (m != 0 && fn_8005A5AC(m, *(void**)&lbl_80233850) != 0)

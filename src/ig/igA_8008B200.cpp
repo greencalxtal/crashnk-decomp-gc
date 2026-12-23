@@ -53,7 +53,7 @@ struct Resource {
     igS32 w24;    // 0x24
 };
 
-typedef void (*Fn54)(void*);
+typedef void (*Fn54)(void* self, void* arg);
 typedef igS32 (*FnBC)(void*);
 
 extern "C" void fn_8008B200() {
@@ -81,7 +81,7 @@ extern "C" void fn_8008B2C8(Submit* self, void* arg) {
     switch (self->kind) {
     case 1: {
         if (((Resource*)self->p18)->w24 < 0)
-            ((Fn54)VT(self->p18)[0x54 / 4])(arg);
+            ((Fn54)VT(self->p18)[0x54 / 4])(self->p18, arg);
         fn_800B1B5C(arg, handle, ((Resource*)self->p18)->w24, self->w1C,
                     self->w20, self->w2C, self->w30, self->w24, self->w28);
         break;
@@ -92,7 +92,7 @@ extern "C" void fn_8008B2C8(Submit* self, void* arg) {
         break;
     case 3: {
         if (((Resource*)self->p18)->w24 < 0)
-            ((Fn54)VT(self->p18)[0x54 / 4])(arg);
+            ((Fn54)VT(self->p18)[0x54 / 4])(self->p18, arg);
         fn_800B1C34(arg, handle, ((Resource*)self->p18)->w24, self->w1C,
                     self->w20, self->w2C, self->w30, self->w24, self->w28);
         break;

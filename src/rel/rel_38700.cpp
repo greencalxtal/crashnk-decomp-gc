@@ -14,7 +14,7 @@ void fn_1_38700(void) {
         object = lbl_1_bss_16CB0;
         inner = *(void**)object;
         fn_1_685CC(object, -1);
-        (*(void (*)(void*, void*))(*(char**)inner + 0x2C))(inner,
+        (*(void (**)(void*, void*))(*(char**)inner + 0x2C))(inner,
                                                            lbl_1_bss_16CB0);
         lbl_1_bss_16CB0 = 0;
     }

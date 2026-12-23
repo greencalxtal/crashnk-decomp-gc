@@ -1,82 +1,83 @@
-// main_rel unit .text 0x16ADD0-0x16AF98: destructor of the object built by
-// fn_1_16A808. Names are local placeholders.
+// REL unit .text 0x16ADD0..0x16AFB0: teardown of the fn_1_16A808
+// object. When the active byte at +0x20 is set, frees both buffer
+// chains (+0x40 first, then +0x3C) level by level through allocator
+// slot 0x2C (holder at each node's +0, argument at +4), then the
+// +0x44 blob through slot 0x2C of the +0x38 holder. Calls slot 0xC
+// on the holder at +4, installs the vtable chain AAC0/BE0/C10 at
+// +0x24 (each guarded by a self+0x24 null test), and deletes through
+// fn_80006E00 for a positive argument.
+// Names are placeholders: only offsets, symbols and callees are verified
+// from the retail code.
 typedef unsigned char u8;
-typedef unsigned int u32;
-
-struct Allocator {
-    virtual void v08();
-    virtual void v0C();
-    virtual void v10();
-    virtual void v14();
-    virtual void v18();
-    virtual void* alloc(u32 size);  // 0x1C
-    virtual void v20();
-    virtual void v24();
-    virtual void v28();
-    virtual void free(void* p);  // 0x2C
-};
-
-struct Buffer {
-    Allocator* a;
-    void* data;
-};
-
-struct Ring {
-    Allocator* a;
-    Buffer* buf;
-};
-
-struct Holder {
-    Allocator* a;
-    Ring* ring;
-};
-
-// Object at self+0x04: vtable pointer at its +0x04, method in slot 0x0C.
-struct VBase {
-    int unk0;
-};
-struct Stopper : VBase {
-    virtual void v08();
-    virtual void stop();  // 0x0C
-};
+typedef unsigned long u32;
+typedef signed long s32;
+typedef signed short s16;
 
 extern "C" {
-extern char lbl_1_data_BE0[];
-extern char lbl_1_data_C10[];
-extern char lbl_1_data_AAC0[];
-void fn_80006E00(void* p);
+extern char lbl_1_data_AAC0;
+extern char lbl_1_data_BE0;
+extern char lbl_1_data_C10;
+extern void fn_80006E00(void* obj);
 }
 
-// Retail only skips the inner free when a level is null and still reads the
-// allocator through the null pointer.
-static inline void destroy(Holder* h) {
-    if (h != 0) {
-        Ring* r = h->ring;
-        if (r != 0) {
-            Buffer* b = r->buf;
-            if (b != 0) {
-                b->a->free(b->data);
-            }
-            b->a->free(b);
-        }
-        r->a->free(r);
+struct Rel16ADD0Node {
+    void* f0;        // 0x00 allocator holder
+    void* f4;        // 0x04
+};
+
+struct Rel16ADD0Obj {
+    u8 pad0[4];
+    void* f4;             // 0x04
+    u8 pad8[0x18];
+    u8 f20;          // 0x20
+    u8 pad21[3];
+    void* f24;       // 0x24 vtable chain
+    u8 pad28[0x10];
+    Rel16ADD0Node* f38;   // 0x38
+    Rel16ADD0Node* f3C;   // 0x3C
+    Rel16ADD0Node* f40;   // 0x40
+    void* f44;            // 0x44 blob
+};
+
+typedef void (*Rel16ADD0Free2C)(void* holder, void* arg);
+typedef void (*Rel16ADD0SlotC)(void* holder);
+#define REL16ADD0_FREE2C(node, arg) \
+    do { \
+        void* h_ = *(void**)node; \
+        ((Rel16ADD0Free2C)(*(void***)h_)[0x2C / 4])(h_, arg); \
+    } while (0)
+
+static void Rel16ADD0FreeChain(Rel16ADD0Node* wrap) {
+    Rel16ADD0Node* mid = (Rel16ADD0Node*)wrap->f4;
+    Rel16ADD0Node* inner = (Rel16ADD0Node*)mid->f4;
+    if (inner != 0) {
+        REL16ADD0_FREE2C(inner, inner->f4);
     }
-    h->a->free(h);
+    REL16ADD0_FREE2C(inner, inner);
+    REL16ADD0_FREE2C(mid, mid);
+    REL16ADD0_FREE2C(wrap, wrap);
 }
 
-extern "C" char* fn_1_16ADD0(char* self, short flags) {
+extern "C" void* fn_1_16ADD0(Rel16ADD0Obj* self, s16 arg1) {
+    void* holder;
     if (self != 0) {
-        if (*(u8*)(self + 0x20) != 0) {
-            (*(Allocator**)(self + 0x38))->free(*(void**)(self + 0x44));
-            destroy(*(Holder**)(self + 0x40));
-            destroy(*(Holder**)(self + 0x3C));
+        if (self->f20 != 0) {
+            ((Rel16ADD0Free2C)(*(void***)self->f38)[0x2C / 4])(self->f38, self->f44);
+            Rel16ADD0FreeChain(self->f40);
+            Rel16ADD0FreeChain(self->f3C);
         }
-        (*(Stopper**)(self + 0x04))->stop();
-        // Vtable pointer of the member at +0x24, rewound as its bases die.
-        *(void**)(self + 0x24) = lbl_1_data_AAC0;
-        *(void**)(self + 0x24) = lbl_1_data_BE0;
-        *(void**)(self + 0x24) = lbl_1_data_C10;
-        if (flags > 0) {
+        holder = *(void**)((char*)self + 4);
+        ((Rel16ADD0SlotC)(*(void***)((char*)holder + 4))[0xC / 4])(holder);
+        if ((char*)self + 0x24 != 0) {
+            self->f24 = &lbl_1_data_AAC0;
+            if ((char*)self + 0x24 != 0) {
+                self->f24 = &lbl_1_data_BE0;
+                if ((char*)self + 0x24 != 0) {
+                    self->f24 = &lbl_1_data_C10;
+                }
+            }
+        }
+        if (arg1 > 0) {
             fn_80006E00(self);
         }
     }
