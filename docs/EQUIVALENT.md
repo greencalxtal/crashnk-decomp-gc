@@ -3550,3 +3550,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_2332e0.cpp` | `fn_1_23357C` | 768 | 68.2 | triangle-sphere test kept literal; regalloc and scheduling differ |
 | `rel/rel_2332e0.cpp` | `fn_1_23387C` | 1172 | 39.3 | triangle plane test and hit branches kept literal; regalloc differs; retail f31 modelled as 0.0 |
 | `rel/rel_2332e0.cpp` | `fn_1_233D10` | 2268 | 37.6 | entity sweep keeps the retail test order (group, mask bits, type, AABB, sphere BVH) but regalloc and fmadd contraction differ; retail f31 modelled as 0.0 |
+| `rel/rel_17aea8.cpp` | `fn_1_17AEA8` | 156 | 54.9 | switch written as range check and index shift; retail branch layout differs |
+| `rel/rel_17b098.cpp` | `vvSplineObjList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17b8c4.cpp` | `vvTransformSourceList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17b408.cpp` | `vvSplineObj_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17bb88.cpp` | `vvTransformSource_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17b248.cpp` | `fn_1_17B248` | 408 | 76.3 | null-path field load and counted-array release shape differ; same stores and releases |
+| `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 80.9 | signed compare (x < 2) written in C instead of the srwi/adde pair |
+| `rel/rel_17af44.cpp` | `fn_1_17AF44` | 68 | 99.4 | register allocation of the held-pointer load differs; same calls and null result |
+| `rel/rel_17ba64.cpp` | `fn_1_17BA64` | 252 | 83.7 | null-path field load before the test and release order of the record handles differ; same stores and releases |
+| `rel/rel_17bf80.cpp` | `fn_1_17BF80` | 540 | 63.5 | vtable-store and release ordering of the record differ from retail codegen; same release sequence and free |
