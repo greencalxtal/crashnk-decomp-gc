@@ -3244,3 +3244,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `sdk/sdk_8017a42c.cpp` | `__AXSetPBDefault` | 60 | 99.6 | retail stores fields in reverse order and does not touch lpf; C order differs |
 | `sdk/sdk_8017a42c.cpp` | `fn_8017A468` | 508 | 27.6 | zero loops and the per-voice link loop are written as C loops, not the retail unrolled 8-word stores; the inlined __AXSetPBDefault is a call here |
+| `sdk/sdk_8017a668.cpp` | `AXSetVoiceAddr` | 272 | 88.0 | word copy loops are unrolled differently; asserts dropped |
