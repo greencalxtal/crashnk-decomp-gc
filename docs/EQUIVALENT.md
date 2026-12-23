@@ -2925,3 +2925,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDCDC` | 576 | 87.8 | saved-register assignment of the two parameters and the empty-list test differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDF1C` | 328 | 90.6 | register allocation and store order in the two descriptor setups differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 87.7 | float register allocation and scheduling of the quad corners differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 92.3 | self and fx get each others saved register |
