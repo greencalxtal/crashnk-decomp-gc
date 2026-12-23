@@ -18,7 +18,7 @@ extern "C" void vvFireWorkSystem_getMetaObject(FRt** out) {
     FRt* v[2];
     FireBss* b = &lbl_1_bss_59828;
     fireOnce(b);
-    fn_80057240_out(&v[0], 0, &b->slot1C8, (void*)igGroup_getMetaObject, (void*)fn_1_E9364, (void*)fn_1_1F3548,
+    fn_80057240(&v[0], 0, &b->slot1C8, (void*)igGroup_getMetaObject, (void*)fn_1_E9364, (void*)fn_1_1F3548,
                 lbl_1_data_2B960, 0x98, (void*)fn_1_1F31A4, 0, (void*)fn_1_X001F359C, (void*)fn_1_1F3768, lbl_1_data_2B958);
     FIRE_META_RETURN(v, out)
 }

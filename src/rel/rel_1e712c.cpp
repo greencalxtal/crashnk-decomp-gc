@@ -1,5 +1,4 @@
 // REL unit .text 0x1E712C..0x1E7228: field setup of vvMotionBlurGeometry.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

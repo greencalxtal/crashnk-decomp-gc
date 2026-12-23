@@ -16,7 +16,7 @@ extern "C" void vvEArcVertexPool_getMetaObject(FRt** out) {
     FRt* v[2];
     ArcBss* b = &lbl_1_bss_5E020;
     arcOnce(b);
-    fn_80057240_out(&v[0], 0, &b->pool, (void*)fn_80112058, (void*)fn_1_ECF20, (void*)fn_1_21DB3C,
+    fn_80057240(&v[0], 0, &b->pool, (void*)fn_80112058, (void*)fn_1_ECF20, (void*)fn_1_21DB3C,
                 lbl_1_data_3167C, 0x34, (void*)fn_1_21D904, 0, (void*)fn_1_21DB90,
                 0, 0);
     FIRE_META_RETURN(v, out)

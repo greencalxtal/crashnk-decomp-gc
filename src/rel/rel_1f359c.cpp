@@ -1,6 +1,5 @@
 // REL unit .text 0x1F359C..0x1F3768: meta field registration of
 // vvFireWorkSystem. Names are local placeholders.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

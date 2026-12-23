@@ -1,5 +1,4 @@
 // REL unit: fn_1_21CC24, vvEArcGroup meta field registration.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

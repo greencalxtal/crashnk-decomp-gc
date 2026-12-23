@@ -1,6 +1,5 @@
 // REL unit .text 0x21C4E4..0x21C85C: vvEArc field registration, instantiate of
 // the vvEArcVertexPool-derived class and its destructor.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

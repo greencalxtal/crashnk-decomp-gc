@@ -1,6 +1,5 @@
 // REL unit .text 0x201C14..0x201E3C: meta field registration of
 // vvExpSparksGen2.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 struct ExpField {

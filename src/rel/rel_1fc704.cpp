@@ -27,7 +27,7 @@ extern "C" void vvHHTABAttr_getMetaObject(FRt** out) {
         b->guard = 1;
     }
     if (b->flag == 0) b->flag = 1;
-    fn_80057240_out(&v[0], 0, &b->meta, (void*)igVisualAttribute_getMetaObject, (void*)fn_1_1E6BB4, (void*)fn_1_1FC850,
+    fn_80057240(&v[0], 0, &b->meta, (void*)igVisualAttribute_getMetaObject, (void*)fn_1_1E6BB4, (void*)fn_1_1FC850,
                 lbl_1_data_2CC3C, 0x10, (void*)fn_1_1FC65C, 0, (void*)fn_1_1FC8A4,
                 0, 0);
     FIRE_META_RETURN(v, out)

@@ -1,6 +1,5 @@
 // REL unit .text 0x1F2FE8..0x1F3164: meta field registration of
 // vvParticleArray. Names are local placeholders.
-#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

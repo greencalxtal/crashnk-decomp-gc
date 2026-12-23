@@ -29,7 +29,7 @@ extern "C" void vvHHSprites_getMetaObject(FRt** out) {
         b->guard = 1;
     }
     if (b->flag == 0) b->flag = 1;
-    fn_80057240_out(&v[0], 0, &b->meta, (void*)igGroup_getMetaObject, (void*)fn_1_E9364, (void*)fn_1_1FC08C,
+    fn_80057240(&v[0], 0, &b->meta, (void*)igGroup_getMetaObject, (void*)fn_1_E9364, (void*)fn_1_1FC08C,
                 lbl_1_data_2C8C8, 0x88, (void*)fn_1_1FBB3C, 0, (void*)fn_1_1FC0E0,
                 (void*)fn_1_1FC61C, lbl_1_data_2C8A0);
     FIRE_META_RETURN(v, out)

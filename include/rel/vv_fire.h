@@ -6,7 +6,10 @@
 // from the retail code.
 
 // Engine calls and globals (lbl_802329D0, fn_80056738, ...) are declared once,
-// in vv_particle.h.
+// in vv_particle.h. The fire units call fn_80056B18 with r4 stale.
+#ifndef VV_FIND_ONE_ARG
+#define VV_FIND_ONE_ARG
+#endif
 #include "rel/vv_particle.h"
 
 typedef unsigned short u16;
@@ -27,12 +30,18 @@ void fn_80058D54(FRt**);
 u32 fn_1_17D784();
 }
 
-// fn_80057240 seen as the fire units call it: the returned Ref goes through the
+// fn_80057240 as the fire units call it: the returned Ref goes through the
 // hidden result pointer in r3.
-#define fn_80057240_out                                                        \
-    ((void (*)(FRt** out, int abstractFlag, void* slot, void* parent, void* hook, \
-               void* getMeta, const char* name, u32 size, void* create, void* unused, \
-               void* init, void* unused2, void* fields))fn_80057240)
+typedef void (*FireRegisterFn)(FRt** out, int abstractFlag, void* slot, void* parent, void* hook,
+                               void* getMeta, const char* name, u32 size, void* create, void* unused,
+                               void* init, void* unused2, void* fields);
+static inline FireRegisterFn fireRegisterFn() { return (FireRegisterFn)fn_80057240; }
+static inline void fn_80057240(FRt** out, int abstractFlag, void* slot, void* parent, void* hook,
+                               void* getMeta, const char* name, u32 size, void* create, void* unused,
+                               void* init, void* unused2, void* fields) {
+    fireRegisterFn()(out, abstractFlag, slot, parent, hook, getMeta, name, size, create, unused, init,
+                     unused2, fields);
+}
 
 // Class registry block (retail lbl_1_bss_59828, accessed as one object).
 struct FireBss {
