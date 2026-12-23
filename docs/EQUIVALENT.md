@@ -2915,3 +2915,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8001b060.cpp` | `fn_8001B060` | 200 | 88.4 | register allocation and instruction order in the pool index decode |
 | `ig/ig_8001b2f8.cpp` | `fn_8001B2F8` | 360 | 96.2 | register allocation and string address setup order |
 | `ig/ig_8001b618.cpp` | `fn_8001B618` | 3052 | 81.3 | register allocation and block layout; audit constant and li differences are aligner pairing, same values (0xAAAAAAAF/0xBBBBBBBF sentinels, 12/4 header size) |
+| `rel/rel_1e24e8.cpp` | `fn_1_1E26A8` | 264 | 98.1 | mwcc copies the new object pointer into a second register before the constructor stores; same stores, calls and result |
