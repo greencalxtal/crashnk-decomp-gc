@@ -3689,3 +3689,13 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
+| `sdk/sdk_80086020.cpp` | `ResetProc` | 72 | 96.7 | retail schedules the lis/addi table address before the mulli; compiled order differs by one pair |
+| `sdk/sdk_80086020.cpp` | `SIResetSteeringAsync` | 180 | 84.9 | register assignment around the callback null check (retail reuses r31 for the callback) |
+| `sdk/sdk_80086020.cpp` | `__SISteeringHandler` | 240 | 98.8 | register choice for the saved OSContext and the callback loads |
+| `sdk/sdk_80086020.cpp` | `TypeAndStatusCallback` | 284 | 99.1 | register choice for the saved current context and the callback loads |
+| `sdk/sdk_80086020.cpp` | `__SISteeringTransfer` | 116 | 95.2 | r30/r31 swap between the table entry and the interrupt level |
+| `sdk/sdk_80086020.cpp` | `__SISteeringEnable` | 104 | 99.0 | retail builds 0x300680 as lis r3,0x30 + addi r4,r3,0x680 (constant split), compiled folds it into one addi |
+| `sdk/sdk_80086020.cpp` | `SIReadSteering` | 368 | 88.3 | register assignment (r30/r31 swaps) and one extra move in the status-parse block |
+| `sdk/sdk_80086020.cpp` | `SIControlSteering` | 160 | 77.9 | register assignment for the flags and the interrupt level (r30/r31 swaps) |
+| `sdk/sdk_80086020.cpp` | `fn_800866C8` | 76 | 51.1 | retail prologue is stwu before mflr with a 16-byte frame, and the second lfs is scheduled before the second mr; compiled uses a 24-byte frame |
+| `sdk/sdk_80086020.cpp` | `fn_80086714` | 136 | 51.7 | virtual slots are reached through a cast-based vtable access; the retail call sequence is the same but the prologue frame differs |
