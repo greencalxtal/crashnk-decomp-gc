@@ -3677,3 +3677,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_145170.cpp` | `fn_1_145410` | 84 | 87.0 | register use differs; same counter update and call |
 | `rel/rel_145170.cpp` | `fn_1_145464` | 84 | 87.0 | register use differs; same counter update and call |
 | `rel/rel_145170.cpp` | `fn_1_1454B8` | 112 | 99.3 | register use differs; same calls and stores |
+| `cri/cri_801a15a4.cpp` | `fn_801A15A4` | 144 | 84.2 | vtable call results kept in different registers than retail (r29/r30, r3/r4 swaps), same semantics |
+| `cri/cri_801a1644.cpp` | `fn_801A1660` | 124 | 58.9 | pending-word scan is the shared stmPump helper, so the loop layout differs |
+| `cri/cri_801a1644.cpp` | `adxstmf_stat_exec` | 536 | 83.0 | slot state machine written with shared helpers; branch and temporary layout differs |
+| `cri/cri_801a1644.cpp` | `fn_801A18F4` | 1016 | 87.7 | read pump written as early returns; branch order and temporaries differ |
+| `cri/cri_801a1644.cpp` | `fn_801A1CEC` | 72 | 26.7 | negative-size branch uses C division for the sector count (same value as the retail shift and round sequence) |
+| `cri/cri_801a1644.cpp` | `fn_801A1D40` | 300 | 82.6 | stop, reset and end sequence folded into helpers |
+| `cri/cri_801a1644.cpp` | `fn_801A1EDC` | 136 | 75.9 | start code shared with fn_801A1F64 through stmStart |
+| `cri/cri_801a1644.cpp` | `fn_801A1F64` | 132 | 39.8 | start code shared with fn_801A1EDC through stmStart with limit 0xFFFF |
+| `cri/cri_801a1644.cpp` | `fn_801A1FE8` | 28 | 41.4 | null-file test written as an early return |
+| `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
+| `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
+| `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
