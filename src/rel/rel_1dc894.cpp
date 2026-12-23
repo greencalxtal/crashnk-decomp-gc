@@ -15,7 +15,7 @@ extern void* lbl_1_data_28874[];
 struct ListHead {
     void* next;
     void* prev;
-    ListHead() {
+    void init() {
         next = 0;
         prev = 0;
         void* self = this;
@@ -29,8 +29,16 @@ struct RippleStorage : ChainC<StrFlat> {
     ListHead a;    // 0x44
     ListHead b;    // 0x4C
     u8 pad54[0x5C - 0x54];
-    RippleStorage() { vt = lbl_1_data_28874; }
-    ~RippleStorage() { vt = lbl_1_data_28874; }
+    RippleStorage() {
+        vt = lbl_1_data_28874;
+        a.init();
+        b.init();
+    }
+    ~RippleStorage() {
+        vt = lbl_1_data_28874;
+        a.init();
+        b.init();
+    }
 };
 
 INSTANTIATE(fn_1_1DC894, RippleStorage)
