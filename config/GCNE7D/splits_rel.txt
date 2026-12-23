@@ -14188,7 +14188,10 @@ rel/twins/t_1db9e8.cpp:
 	.text       start:0x001DB9E8 end:0x001DBA08
 
 auto/tu_1dba08.cpp:
-	.text       start:0x001DBA08 end:0x001DBD08
+	.text       start:0x001DBA08 end:0x001DBBF8
+
+rel/rel_1dbbf8.cpp:
+	.text       start:0x001DBBF8 end:0x001DBD08
 
 rel/rel_1dbd08.cpp:
 	.text       start:0x001DBD08 end:0x001DC1D0
