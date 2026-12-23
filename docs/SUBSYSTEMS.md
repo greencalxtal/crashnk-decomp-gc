@@ -79,7 +79,7 @@ machinery and the per-frame step; qhull follows it and is called for convex
 hulls.
 
 **The wrapper object pattern** (verified in the hot units, e.g.
-`src/auto/tu_294610.cpp`): a game-side object has its vtable at +0 and keeps
+`src/rel/auto/tu_294610.cpp`): a game-side object has its vtable at +0 and keeps
 Havok-side sub-objects by pointer. The recurring fields are two
 count/pointer vectors at +0x24/+0x28 and +0x30/+0x34, a body array at +0x38,
 rings of 2 x 16-byte entries at +0x40 (8-byte cells {int cell, float frac}),
