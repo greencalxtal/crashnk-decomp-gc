@@ -3150,3 +3150,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
+| `sdk/sdk_80184850.cpp` | `WriteUARTN` | 540 | 99.2 | register allocation of the EXI poll result and the send loop (116/135 instructions exact after 3 attempts: globals, stack slot order, temp) |
