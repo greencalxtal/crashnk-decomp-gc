@@ -15261,7 +15261,7 @@ rel/twins/t_1f4128.cpp:
 rel/rel_1f4130.cpp:
 	.text       start:0x001F4130 end:0x001F49C4
 
-auto/tu_1f49c4.cpp:
+rel/rel_1f49c4.cpp:
 	.text       start:0x001F49C4 end:0x001F4BA4
 
 rel/twins/t_1f4ba4.cpp:
@@ -15285,7 +15285,7 @@ rel/twins/t_1f4bd4.cpp:
 rel/twins/t_1f4bdc.cpp:
 	.text       start:0x001F4BDC end:0x001F4BEC
 
-auto/tu_1f4bec.cpp:
+rel/rel_1f4bec.cpp:
 	.text       start:0x001F4BEC end:0x001F5004
 
 rel/rel_1f5004.cpp:
