@@ -2988,3 +2988,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_22eac0.cpp` | `fn_1_22F3B8` | 420 | 84.6 | handle copy codegen differs; same type check, ratio and result |
 | `rel/rel_20ac40.cpp` | `fn_1_20AC40` | 292 | 95.3 | the inline constructor keeps a second copy of this in r30 for the array constructions; same stores and calls |
 | `rel/rel_20ae10.cpp` | `fn_1_20AF04` | 548 | 99.1 | the counted-array release at +8 loads the data pointer and uses negative offsets instead of forming the header pointer first |
+| `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 99.3 | store order around the two flag bytes written to the fn_8008CFA0 node differs (scheduling) |
+| `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 99.2 | float register allocation in the inlined normalise (f2 vs f4) |
+| `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 98.1 | callee-saved register allocation in the item hand-over loop and the order of two float loads |
