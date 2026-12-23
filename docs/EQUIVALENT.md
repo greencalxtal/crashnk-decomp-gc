@@ -2912,3 +2912,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
 | `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E4454` | 152 | 97.1 | font-tag early return compiles to one beq where retail has bne over an unconditional branch |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E459C` | 576 | 99.6 | register allocation and one reversed compare operand order |
