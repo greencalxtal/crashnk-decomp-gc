@@ -3630,3 +3630,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22d8e0.cpp` | `fn_1_22D8E0` | 920 | 71.6 | retail inlines frsqrte Newton sqrt (frsp round trip), sqrtf from fake_tgmath differs in shape; loop register allocation and the saved-register set differ |
 | `rel/rel_22dd48.cpp` | `vvOcclusionAttr_getMetaObject` | 332 | 88.1 | same calls and data, but mwcc reuses r4 and r9 across the fn_80057240 call (register allocation), 88 % |
 | `rel/rel_22dee8.cpp` | `fn_1_22DEE8` | 272 | 89.4 | same call sequence; retail keeps the index and field pointer in other saved registers, so the register allocation differs, 89 % |
+| `rel/rel_22e12c.cpp` | `fn_1_22E12C` | 332 | 91.9 | same shape as vvOcclusionAttr_getMetaObject; register allocation of the once-flag block and of the argument setup differs, 92 % |
