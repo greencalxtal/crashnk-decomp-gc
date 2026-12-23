@@ -9371,13 +9371,13 @@ rel/equiv_148768.cpp:
 rel/twins/t_1488b4.cpp:
 	.text       start:0x001488B4 end:0x00148F74
 
-auto/tu_148f74.cpp:
+rel/rel_148f74.cpp:
 	.text       start:0x00148F74 end:0x00149144
 
 rel/equiv_149144.cpp:
 	.text       start:0x00149144 end:0x001492AC
 
-auto/tu_1492ac.cpp:
+rel/rel_1492ac.cpp:
 	.text       start:0x001492AC end:0x001495B4
 
 rel/equiv_1495b4.cpp:
