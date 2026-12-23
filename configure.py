@@ -2008,6 +2008,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         "cflags": cflags_zlib,
         "objects": [
             Equivalent("zlib/zlib_8016338c.cpp"),
+            Equivalent("zlib/zlib_801643a8.cpp"),
         ],
     },
     {
