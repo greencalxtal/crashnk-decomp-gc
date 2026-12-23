@@ -28,8 +28,8 @@ struct Sprite {
     igS32 type;
     igF32 matrix[16];
     igU8 active;
-    igU8 _A5;
-    igU8 _A6;
+    igS8 _A5;
+    igS8 _A6;
 };
 
 struct SpriteState {
@@ -129,8 +129,8 @@ extern "C" {
 #pragma dont_inline on /* retail calls it from fn_800E1800 */
 #endif
 void fn_800E14D4(Sprite* sprite) {
-    sprite->_A5 = 0xFF;
-    sprite->_A6 = 0xFF;
+    sprite->_A5 = -1;
+    sprite->_A6 = -1;
     sprite->f4C = lbl_801E74A0[0];
     sprite->v54.x = lbl_801E74A4[0];
     sprite->v54.y = lbl_801E74A8[0];
