@@ -3421,3 +3421,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_18c9bc.cpp` | `fn_1_18C9BC` | 340 | 88.7 | regOnce guard and counted-reference tail compiled with the pool slot pointer reloaded per use; retail keeps it in a callee-saved register (r31/r30 swap); register allocation only, not chased |
 | `rel/rel_18cb64.cpp` | `fn_1_18CB64` | 204 | 93.7 | base kept in a callee-saved register across the calls in retail (savegpr frame), compiled rematerialises the lis/addi pair after each call; register allocation only, not chased |
 | `rel/rel_18cd70.cpp` | `fn_1_18CD70` | 340 | 88.7 | regOnce guard and counted-reference tail compiled with the pool slot pointer reloaded per use; retail keeps it in a callee-saved register (r31/r30 swap); register allocation only, not chased |
+| `rel/rel_18f408.cpp` | `fn_1_18F408` | 288 | 95.6 | lbl_1_data_20160 base rematerialised per use (lis/addi pairs), retail keeps it in r31 |
+| `rel/rel_18f408.cpp` | `fn_1_18F528` | 292 | 82.6 | retail reads obj+globals offset before the null test; C returns 0 for a null object; register choice differs |
+| `rel/rel_18f674.cpp` | `fn_1_18F674` | 340 | 96.8 | slot addi is folded with the bss base (retail addi r5,r4,0x3a8 from a separate base register); same address, different instruction shape |
+| `rel/rel_18f81c.cpp` | `fn_1_18F81C` | 372 | 96.6 | lbl_1_data_20160 base rematerialised per use (lis/addi), register choice differs |
+| `rel/rel_18fa74.cpp` | `fn_1_18FA74` | 340 | 96.8 | slot addi is folded with the bss base (retail addi from a separate base register); same address, different instruction shape |
+| `rel/rel_18fc1c.cpp` | `fn_1_18FC1C` | 204 | 93.7 | lbl_1_data_20160 base rematerialised per use (lis/addi), register choice differs |
+| `rel/rel_18fd90.cpp` | `fn_1_18FD90` | 332 | 97.7 | bss base register and call-argument registers differ from retail (r11 base, r4 reused); same calls and arguments |
+| `rel/rel_19014c.cpp` | `fn_1_19014C` | 332 | 97.7 | bss base register differs from retail (r12 base); same calls and arguments |
+| `rel/rel_1903a8.cpp` | `fn_1_1903A8` | 904 | 79.2 | the four text-registration blocks are one static helper here; retail inlines each block, so the instruction layout and register use differ |
+| `rel/rel_1903a8.cpp` | `fn_1_190730` | 188 | 86.2 | retail reads obj+globals offset before the null test; C returns 0 for a null object; register choice differs |
