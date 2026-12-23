@@ -91,9 +91,7 @@
     "probe_every_minutes": 60
   },
   "integrate": {
-    "min_ready_jobs": 1,
-    "max_jobs_per_batch": 6,
-    "every_minutes": 45
+    "max_jobs_per_batch": 6
   },
   "routing": {
     "_doc": "Deterministic routing. The start tier of a batch is the first rule whose 'if' conditions all hold (AND): min_bytes (batch size), min_function_bytes (largest function), min_attempts (earlier real attempts on the range), cls (batch class), starts (batch start keys as in fac queue, for trials). Then the unit climbs 'ladder' as attempts are used up (tier.attempts; opus only for hot). Same batch and history, same tier. When Claude has no budget (usage.claude_allowed) or its model is cooled down, the tier flagged only_when_claude_out (SubQ Savant, free) takes the unit; with that spent or cooled the unit waits, it is never parked for it.",
@@ -255,7 +253,6 @@
       "probe_every_minutes": 5
     },
     "integrate": {
-      "every_minutes": 10,
       "max_jobs_per_batch": 25
     }
   }

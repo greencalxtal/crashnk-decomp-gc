@@ -15,6 +15,11 @@ merged = report(("ab", False, 12, [("round", "1", 100.0), ("f", "2", 60.0)]))
 assert integrate.lost(old, merged) == []
 worse = report(("ab", False, 8, [("round", "1", 99.0)]))
 assert len(integrate.lost(old, worse)) == 3  # worse, gone, data
+# a waiver covers a lower score, never a lost match nor a function that is gone
+lower = report(("ab", False, 12, [("round", "1", 99.0), ("f", "2", 50.0)]))
+assert len(integrate.lost(old, lower, {"f", "round_80"})) == 1
+assert len(integrate.lost(old, worse, {"f"})) == 3
+assert integrate.waivers("fix\n\nScore-drop: f wrong argument\nScore-drop: g\n") == {"f"}
 
 
 def settle(bad, conflicts=(), clash=None):
@@ -74,4 +79,43 @@ assert automerge.merge_splits(base, ours, splits(auto(0x1000, 0x1100), hand(0x11
 assert automerge.merge_splits(base, ours, splits(hand(0x1080, 0x1200))) is None
 assert automerge.merge_splits(base, ours, splits(("rel/rel_1000.cpp", auto(0x1000, 0x1200)[1]))) is None
 assert automerge.merge_splits(splits(hand(0, 8), hand(8, 16)), splits(hand(0, 8)), splits(hand(0, 8), hand(8, 16))) is None
+
+
+def dropped():
+    """drop_branches() in a scratch repo: only merged branches that no job needs go."""
+    import sqlite3
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as d:
+        def git(args, check=True, cwd=f"{d}/work"):
+            r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd,
+                               capture_output=True, text=True)
+            assert not check or not r.returncode, r.stderr
+            return r.stdout.strip()
+        git(["init", "-q", "--bare", "-b", "main", "origin.git"], cwd=d)
+        git(["clone", "-q", "origin.git", "work"], cwd=d)
+        git(["checkout", "-q", "-B", "main"])
+        git(["commit", "-q", "--allow-empty", "-m", "base"])
+        for b in ("factory/j1", "factory/j2", "factory/j3", "fix-x", "session"):
+            git(["branch", b])
+        git(["checkout", "-q", "factory/j3"])
+        git(["commit", "-q", "--allow-empty", "-m", "not in main"])
+        git(["checkout", "-q", "--detach", "main"])
+        git(["push", "-q", "origin", "main", "fix-x"])
+        git(["worktree", "add", "-q", f"{d}/slot", "factory/j1"])
+        con = sqlite3.connect(":memory:")
+        con.execute("create table jobs (branch, status)")
+        con.executemany("insert into jobs values (?,?)", [
+            ("factory/j1", "integrated"), ("factory/j2", "running"), ("factory/j3", "failed"), ("fix-x", "integrated")])
+        integrate.git, integrate.REPO, integrate.log = git, Path(d) / "work", lambda m: None
+        integrate.git_push = lambda *a: (0, git(["push", "-q", "origin", *a]))
+        integrate.workers.git = lambda args, cwd=f"{d}/work", check=True: git(args, check, cwd)
+        integrate.drop_branches(con)
+        return git(["for-each-ref", "--format=%(refname)"]).split()
+
+
+assert dropped() == ["refs/heads/factory/j2", "refs/heads/factory/j3", "refs/heads/main", "refs/heads/session",
+                     "refs/remotes/origin/main"]
 print("ok")

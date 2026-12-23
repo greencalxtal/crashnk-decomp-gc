@@ -20,11 +20,11 @@ queue (census + repo state) -> lease -> task card -> worker -> gate -> merge -> 
 | `daemon.py` | Loop every 60 s: reap (process gone, time budget, no activity), rejected/conflict -> fix job one tier up, start integration, fill slots, daily digest. |
 | `unit.py` | The mechanical half of a worker job: `add` carves and registers a unit, `done` builds, scores, writes the EQUIVALENT rows and commits, `check` runs both final builds. Test: `python3 tools/factory/test_unit.py`. |
 | `automerge.py` | Resolves the merge conflicts that parallel additions cause in `configure.py`, `symbols*.txt` and `splits*.txt` (splits by unit block and address range). |
-| `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, then fast-forward the main checkout. Test: `python3 tools/factory/test_integrate.py`. |
+| `integrate.py` | In its own worktree `fac-integrate`, detached at `origin/main`: merge finished branches, gate (both retail hashes, `--non-matching` link, no function below its baseline score, compared by address), split a failing batch in halves, adopt twins, refresh README, push, fast-forward the main checkout, then delete the branches that are in main (local and origin). Goes on until no job waits. A verified behaviour fix that lowers the score of a non-matching function needs a `Score-drop: <function> <why>` line in its commit message. Test: `python3 tools/factory/test_integrate.py`. |
 | `usage.py` | Claude plan budget from the `rate_limit_event` of headless runs (`five_hour` / `seven_day` utilisation). Claude jobs only while the week is under its paced share of `claude_weekly_cap_pct` and the 5 h window under `claude_five_hour_cap_pct` (60 %). Checked when a job is claimed: running workers finish, so usage can end a few points higher. Test: `python3 tools/factory/test_usage.py`. |
 | `notify.py` | Alerts to `<state>/logs/alerts.log`, deduplicated per key. |
 | `hooks/guard.py` | PreToolUse hook (`.claude/settings.json`): refuses whole reads of EQUIVALENT.md, large screenshots, the retired daemon, and pushes of build inputs to main outside the train. Test: `python3 tools/factory/hooks/test_guard.py`. |
-| `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget, integration cadence. |
+| `factory.json` | Tunables: slots, batch size, class weights, tiers, fallbacks, budget. |
 
 ## Model ladder (`factory.json` `tiers`)
 
@@ -79,14 +79,14 @@ tools/factory/fac claim 8        # budget check, follow-ups first, then the next
 tools/factory/fac finish JOB     # commits -> done (uncommitted work saved to ~/.local/state/cnk-factory/patches/)
 tools/factory/fac finish JOB --cut   # stopped by a usage limit or a dead session: does not count as an attempt
 tools/factory/fac next JOB [--cut]   # finish + claim 1, with commits, saved work and jobs waiting for integration
-tools/factory/fac integrate      # the gate and the only way into main
-tools/factory/fac submit BRANCH  # queue a hand-made branch for the train
+tools/factory/fac submit BRANCH  # same for a hand-made or session branch: gate, merge, push, delete
+tools/factory/fac integrate      # run the train by hand (the gate, the only way into main); finish, next and submit start it alone
 ```
 
 ## Use
 
 ```sh
-tools/factory/fac status          # running jobs, counts, Claude usage, last integration
+tools/factory/fac status          # running jobs, what is not in main yet, unsubmitted branches, last integrations
 tools/factory/fac queue 20        # next batches
 tools/factory/fac run --dry-run   # what would start now
 tools/factory/fac log [JOB] -f    # loop log or one worker's log (python3 tools/factory/view.py JOB: readable Claude stream)
