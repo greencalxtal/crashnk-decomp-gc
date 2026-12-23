@@ -2872,3 +2872,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_21d354.cpp` | `fn_1_21D354` | 592 | 97.8 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21db90.cpp` | `fn_1_21DB90` | 140 | 57.0 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
+| `rel/rel_1e732c.cpp` | `fn_1_1E732C` | 344 | 93.1 | same calls and stores; flags word and loop induction variables are scheduled differently |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7568` | 604 | 83.4 | same calls and stores; inline bit-set and stack-top temporaries allocated differently |
+| `rel/rel_1e732c.cpp` | `fn_1_1E77C4` | 548 | 88.0 | same calls, order and field updates; register allocation differs |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7A2C` | 208 | 96.0 | same branches and stores; address materialisation differs |
+| `rel/rel_1e732c.cpp` | `fn_1_1E7AFC` | 476 | 82.2 | same calls and float expressions; int-to-float conversion scheduling differs |
