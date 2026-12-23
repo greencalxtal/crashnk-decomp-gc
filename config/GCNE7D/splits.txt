@@ -12065,6 +12065,7 @@ ig/ig_8014fa74.cpp:
 
 ig/ig_8014fb58.cpp:
 	.text       start:0x8014FB58 end:0x8014FBB8
+
 main/twins/t_8014fbb8.cpp:
 	.text       start:0x8014FBB8 end:0x8014FBC8
 
