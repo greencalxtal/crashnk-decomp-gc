@@ -3160,3 +3160,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 51.2 | byte writer written as one loop; retail inlines a generic bit copy with a byte-aligned fast path |
 | `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 31.0 | same byte writer inlined four times; retail keeps the generic bit copy, ours constant-folds it |
 | `rel/rel_2f0134.cpp` | `fn_1_2F0134` | 696 | 89.3 | circumcircle of a triangle; same size, register allocation and constant load order differ (audit clean) |
+| `rel/rel_2f044c.cpp` | `fn_1_2F044C` | 672 | 92.5 | ray/triangle intersection; same size, register allocation differs (audit clean) |
