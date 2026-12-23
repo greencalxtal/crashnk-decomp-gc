@@ -175,19 +175,18 @@ numbers move as units are added.
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | reaches `lbl_802334F8->v7()`: the heap entries `fn_8006F920`/`fn_80006E4C` are replaced by the host libc and the 0x140-byte singleton constructor `fn_8004FB34` is a matched unit; the vtable call cannot be followed on host-dev (see below) |
-| 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | blocked by `fn_80058F80` (owned by the DOL 0x80050000..0x80064000 worker); the `.data` string `lbl_801FA1C8` that blocked it before is loaded now |
-| 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | same `fn_80058F80` blocker |
-| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | blocked by a fatal signal at null: the singleton `lbl_802334F8` that `fn_8004E1C0` (now matched) calls is not initialised yet; behind it wait the rest of the engine memory functions and `fn_1_3DEC`, which creates `lbl_1_bss_894` |
-| 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked by a fatal signal: `lbl_1_bss_730` is still null because stage 6 does not reach `fn_1_3DEC` |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | runs deep into the engine-context init; blocked by the `fn_80021624` stub, then a null virtual call |
+| 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | fatal signal in `igObject::addRef` reached from `fn_80058CAC` (the field-list finaliser) |
+| 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | fatal signal in `igMemoryPool_getMetaObject` |
+| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | fatal signal in `fn_80056CA8`: the class meta `lbl_80233368` is null because stage 3 does not finish |
+| 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked: `lbl_1_bss_894` is null (stage 6), so the boot manager cannot be built; the stage now builds it with `fn_1_344` exactly as `fn_1_8` does once the arena exists |
 
-**Blockers, in order** (what `--survey` reports): in stage 3 the vtable call
-`lbl_802334F8->v7()` (the loaded mwcc vtable cannot be followed on host-dev, see
-the seventh pass below), then in stages 4-5 `fn_80058F80` (the other worker's
-range), then in stage 6 `fn_8004E1C0`, the engine memory functions behind it and
-the REL arena (`fn_1_136A30`, `fn_1_1370F0`) that `fn_1_3DEC` calls. Stage 7
-needs the boot manager that `fn_1_8` builds, so it stays blocked until stage 6
-reaches `fn_1_3DEC` (allocator) and `fn_1_344` (manager constructor).
+**Blockers, in order** (what `--survey` reports): the `fn_80021624` stub in
+stage 3, then the field-list finaliser in stage 4, then the same engine state
+in stages 5-6 (they re-run a partially initialised engine). Stage 7 needs the
+boot manager that `fn_1_8` builds, so it stays blocked until stage 6 reaches
+`fn_1_3DEC` (allocator arena at `lbl_1_bss_894`) and `fn_1_344` (manager
+constructor).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -538,3 +537,55 @@ Where it stops now: stage 3 at the `fn_80046460` stub (a factory in the
 worker's range), stage 6 in `fn_8005A8B4` (`igA_5a8b4.cpp:9`, reached from the
 `fn_1_208` string-field path) and stage 7 at the null `lbl_1_bss_730` as
 before.
+
+## Verified here (2026-12-12, fifteenth pass): the fn_80046460 stub and a round of dropped arguments
+
+`--survey` is still **2 of 7** stages, but stages 3-6 now run much further:
+every crash below is new (the previous pass's blockers are gone), and all of
+them are real bugs in Equivalent/Matching units or in the port data layer,
+checked against the retail assembly.
+
+New Equivalent units: `fn_80046460` (`igA_46460.cpp`, meta registry entry from
+the current pool), `fn_80045EC8` (`igA_45ec8.cpp`, the 16-byte buffer owner
+constructor), `fn_8001F3E4` (`igA_1f3e4.cpp`, the 0x34-byte class of the same
+registry shape) and `fn_8001B060` (`igMeta_8001B060.cpp`, the arena pool accept
+callback that finds the pool owning a block). Rows in `docs/EQUIVALENT.md`.
+
+Bugs fixed, by kind:
+
+- **Dropped arguments** (mwcc kept the value in a register, so the unit
+  matched; the x86-32 ABI reads garbage): `fn_80056588` -> `fn_80046340`,
+  `fn_80056D64` -> `fn_80056CA8` (and `fn_1_208` now passes `obj`),
+  `fn_8004B34C` -> `fn_8004E358`, three units -> `fn_8005A8B4`,
+  `registerField` -> `fn_80054C0C`, `fn_80054B30`/`fn_80058D94` ->
+  `fn_8004679C`.
+- **Collapsed double dereference**: `igMeta_8005606C.cpp` read
+  `FIELD(lbl_802329D0, ...)` on the pointer variable itself instead of
+  `lbl_802329D0->_00`/`->_34`.
+- **Wrong vtable slot**: the `VirtualTarget` view of `igMeta_8002153C.cpp`
+  lacked the two mwcc header virtuals under `PORT`, so `dispatch` was read two
+  words low (retail slot 0x80).
+- **Host mangling**: the loaded retail data calls the mwcc names of members
+  the host compiler mangles (Itanium ABI). `getMemorySize__17igArenaMemoryPoolCFPv`
+  now forwards to `igArenaMemoryPool::getMemorySize` under `PORT`, and the
+  host `igObject::operator new/delete` forward to the decompiled `__nw__`/
+  `__dl__` bodies (`port/src/ig_object.cpp`).
+- **Data closure**: `gen_data.py` emitted only the data objects the linked
+  objects referenced by name; a pointer table whose target was referenced
+  only from another data object's word left that target a guarded stub,
+  which stage 4 called as a function pointer (the first bytes of
+  "igThreadManager" were read as an address). The generator now walks the
+  pointer targets to a closure.
+
+Where the stages stop now: stage 3 at the `fn_80021624` stub (then a null
+virtual call), stage 4 in `igObject::addRef` from `fn_80058CAC`, stage 5 in
+`igMemoryPool_getMetaObject`, stage 6 in `fn_80056CA8` (`lbl_80233368` null
+because stage 3 does not finish) and stage 7 at the null `lbl_1_bss_894`
+(stage 6) as before.
+
+The next real hazard is the data layout: `gen_data.py` emits one array per
+symbol and the linker packs them, so retail-relative order holds only while
+every symbol between two offsets is emitted. Code that does `base + 0xNN`
+across symbols (`fn_8006FF54` was one, now addressed through
+`lbl_801FD088` under `PORT`) breaks silently when a neighbour is missing; a
+layout-preserving generator or per-region blobs is the durable fix.

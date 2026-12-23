@@ -3609,6 +3609,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2aeae4.cpp` | `fn_1_2AF0E4` | 2496 | 31.9 | scheduling differs (W11 vendor) |
 | `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 67.9 | projection wrapper: two points through the matrix at mat+0x10, six fixed-point bounds plus w packed into a 14-word context; same stores and order, GC/2.7 schedules the conversions between them differently |
 | `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | bytecode interpreter: jump-table dispatch over 0x00-0x6F, segment clip tests, shadow context copy and 16-entry register file, vertex push through fn_1_236A84; every case, field offset and call traced from the asm, the frame and register allocation differ |
+| `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | 16-byte buffer owner constructor: same base constructor, vtable store, context lookup, slot 0xB4 allocation and member stores; one register choice differs |
+| `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | meta registry entry from the pool: same two branches, meta flag test, pool allocation, registration and 0x45EC8 construction; GC/2.7 keeps the meta pointer and the call results in different callee-saved registers, and the else branch's constructor call drops retail's unused r4/r5 arguments |
+| `ig/igA_1f3e4.cpp` | `fn_8001F3E4` | 184 | 72.7 | the 0x34-byte sibling of `fn_80046460` (same registry shape through `lbl_80232A00` and `fn_8001F3A8`/`fn_8001F2B0`); same register-colouring and unused-argument differences |
+
 ## Port-only replacements
 
 Only the port (`port/`) uses these. Where a decompiled unit exists too
@@ -4999,10 +5003,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2bb048.cpp` | `fn_1_2BB048` | 348 | 80.1 | qhull: 6-word options record into fn_1_2ED308, then the node list at lbl_1_bss_673E0+0xA18 with fn_1_2DA8F8 per array element into the 3*count word block; same calls and offsets, register choice and one folded multiply differ. qhull has public source, so this is a stopgap (W12 REL-A) |
 | `rel/rel_2b94dc.cpp` | `fn_1_2B94DC` | 656 | 32.0 | sets or clears [start, start+count) of a bitset: first/last word masks and the whole-word fill loop; same structure, register choice and one unrolled store fewer (W12 REL-A) |
 | `rel/rel_2b94dc.cpp` | `fn_1_2B976C` | 212 | 86.8 | copies a bit range between two arrays with independent offsets (per-chunk masks, shift left/right to align, read-modify-write of the destination word); instruction sequence matches, retail keeps the shifted mask in r31 so it saves it (W12 REL-A) |
-| `ig/igA_1f3e4.cpp` | `fn_8001F3E4` | 184 | 72.7 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8003C9AC.cpp` | `fn_8003CA00` | 12 | 0.0 | as `fn_8003C9AC` in this unit: OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |
-| `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | from the runtime-verify waves; see the unit header |
-| `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | from the runtime-verify waves; see the unit header |
 | `ig/igA_61c88.cpp` | `fn_80061C88` | 376 | 81.9 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BC70` | 228 | 37.6 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BDC0` | 132 | 87.2 | from the runtime-verify waves; see the unit header |

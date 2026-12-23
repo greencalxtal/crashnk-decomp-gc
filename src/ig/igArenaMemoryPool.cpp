@@ -54,3 +54,12 @@ igU32 igArenaMemoryPool::getMemorySize(void* ptr) const {
     }
     return getPayloadSize(ptr);
 }
+
+#ifdef PORT
+// The retail vtable slot 0x128 names this method with mwcc's mangling; the
+// host compiler emits the Itanium name, so the port provides the mwcc name as
+// a forwarding alias (the loaded .data vtable calls it).
+extern "C" igU32 getMemorySize__17igArenaMemoryPoolCFPv(const igArenaMemoryPool* self, void* ptr) {
+    return self->getMemorySize(ptr);
+}
+#endif
