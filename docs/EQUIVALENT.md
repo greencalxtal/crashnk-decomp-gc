@@ -3028,3 +3028,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 70.0 | retail unrolls the first copy loop by 8 (audit offsets 0x8..0x4c are that unroll); same elements copied |
 | `rel/rel_2530dc.cpp` | `fn_1_2530DC` | 132 | 85.6 | loop register/scheduling differences only |
 | `rel/rel_1f8c4c.cpp` | `fn_1_1F8C4C` | 876 | 99.4 | register allocation only (callee-saved assignment of the temporary references and loop variables), plus a weak out-of-line Ref destructor |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F59F8` | 80 | 99.0 | virtual calls through casted slot pointers, register use differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5A48` | 384 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5BC8` | 392 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5D50` | 536 | 95.8 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5F68` | 304 | 87.6 | handle construction and release codegen differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F6098` | 1344 | 93.1 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
