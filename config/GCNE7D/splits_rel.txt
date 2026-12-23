@@ -15718,7 +15718,10 @@ rel/rel_2020c8.cpp:
 	.text       start:0x002020C8 end:0x00202108
 
 auto/tu_202108.cpp:
-	.text       start:0x00202108 end:0x00202EB0
+	.text       start:0x00202108 end:0x00202DD0
+
+rel/rel_202dd0.cpp:
+	.text       start:0x00202DD0 end:0x00202EB0
 
 rel/twins/t_202eb0.cpp:
 	.text       start:0x00202EB0 end:0x00202EC0
@@ -15736,32 +15739,35 @@ rel/twins/t_202f64.cpp:
 rel/twins/t_202ffc.cpp:
 	.text       start:0x00202FFC end:0x00203024
 
-auto/tu_203024.cpp:
+rel/rel_203024.cpp:
 	.text       start:0x00203024 end:0x00203170
 
 rel/twins/t_203170.cpp:
 	.text       start:0x00203170 end:0x00203204
 
-auto/tu_203204.cpp:
+rel/rel_203204.cpp:
 	.text       start:0x00203204 end:0x002033C4
 
 rel/twins/t_2033c4.cpp:
 	.text       start:0x002033C4 end:0x002033EC
 
-auto/tu_2033ec.cpp:
+rel/rel_2033ec.cpp:
 	.text       start:0x002033EC end:0x00203548
 
 rel/twins/t_203548.cpp:
 	.text       start:0x00203548 end:0x0020359C
 
-auto/tu_20359c.cpp:
+rel/rel_20359c.cpp:
 	.text       start:0x0020359C end:0x0020387C
 
 rel/twins/t_20387c.cpp:
 	.text       start:0x0020387C end:0x002038BC
 
-auto/tu_2038bc.cpp:
-	.text       start:0x002038BC end:0x00204EDC
+rel/rel_2038bc.cpp:
+	.text       start:0x002038BC end:0x00204DB4
+
+auto/tu_204db4.cpp:
+	.text       start:0x00204DB4 end:0x00204EDC
 
 rel/rel_204edc.cpp:
 	.text       start:0x00204EDC end:0x00204EE4
