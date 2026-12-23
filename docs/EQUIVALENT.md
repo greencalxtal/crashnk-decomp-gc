@@ -3299,3 +3299,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_180230.cpp` | `vvAnimationInfo_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
 | `rel/rel_180840.cpp` | `vvActorAnimation_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
 | `rel/rel_180d48.cpp` | `vvActorList_getMetaObject` | 332 | 80.9 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_1809e8.cpp` | `fn_1_1809E8` | 672 | 98.1 | register allocation differs across the slot calls; calls, arguments and flag stores match retail |
