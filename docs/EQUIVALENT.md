@@ -3584,3 +3584,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 75.7 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
 | `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
 | `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 72.3 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
+| `rel/rel_17ec08.cpp` | `fn_1_17EC08` | 220 | 99.6 | same instructions; r3/r4 swapped between the bit-array word pointer and the shift count |
