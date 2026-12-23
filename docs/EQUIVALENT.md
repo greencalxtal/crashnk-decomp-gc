@@ -3152,3 +3152,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
 | `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 84.4 | register allocation and store order in the constructor prologue; inline allocation helpers scheduled differently |
 | `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 81.5 | register allocation; list walk and unlink written as inline helpers |
+| `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 86.9 | retail destroys the +0x24 member through inline virtual destructors (repeated null checks); written as explicit vtable stores |
