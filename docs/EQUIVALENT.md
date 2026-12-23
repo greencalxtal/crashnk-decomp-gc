@@ -3624,3 +3624,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_187ebc.cpp` | `fn_1_187EBC` | 188 | 89.4 | holder release inlined with a different register order |
 | `rel/rel_188148.cpp` | `fn_1_188148` | 224 | 94.3 | field-5 and field-7 lookups scheduled in a different order |
 | `rel/rel_1884b4.cpp` | `fn_1_1884B4` | 204 | 93.7 | cached-global load and field store scheduling differ |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 57.9 | register allocation and scheduling |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 51.4 | register allocation and scheduling; retail uninitialised w slots written as 0 |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 38.7 | register allocation, block sharing and scheduling in the MOPP interpreter |
