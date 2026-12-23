@@ -2913,3 +2913,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
 | `rel/rel_102288.cpp` | `fn_1_102288` | 680 | 94.6 | same stores, calls and refcount handling; scheduling and register allocation differ |
+| `rel/rel_10274c.cpp` | `fn_1_10274C` | 412 | 96.7 | listener position copy load order differs |
+| `rel/rel_10274c.cpp` | `fn_1_1028E8` | 316 | 69.3 | string table base is rematerialised per call instead of kept in a saved register |
+| `rel/rel_10274c.cpp` | `fn_1_102B0C` | 664 | 86.4 | string table base rematerialised and register allocation differs |
+| `rel/rel_10274c.cpp` | `fn_1_102F00` | 88 | 95.2 | argument register move order differs |
