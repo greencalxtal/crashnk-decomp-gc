@@ -3245,3 +3245,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_287d60.cpp` | `fn_1_287D60` | 76 | 77.1 | non-leaf frame (stwu/mflr) and rlwimi flag insert differ; same bit-0x20 write and slot 0x1C call |
 | `rel/rel_287d60.cpp` | `fn_1_287DAC` | 192 | 46.9 | ctor store order and frame differ; same vptr writes, base calls and flag-gated fn_1_236F64 |
 | `rel/rel_287d60.cpp` | `fn_1_287E6C` | 36 | 64.4 | bit set/clear codegen (rlwimi vs and/or) differs; same two bit writes |
+| `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 60.5 | ctor frame and ceil loop codegen differ; same stores, sub-vector setup and ceil table fill |
