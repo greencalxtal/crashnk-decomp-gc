@@ -613,6 +613,8 @@ def const_env(insns, upto, lookback=12):
             break
     env = {}
     for ins in insns[start:upto]:
+        if ins.target:
+            env.clear()  # as in effective_disps
         mnem = base_mnemonic(ins.mnem)
         d = first_reg(ins.ops)
         if d is None:
@@ -640,6 +642,8 @@ def const_env(insns, upto, lookback=12):
                 env.pop(d, None)
         else:
             env.pop(d, None)
+    if upto < len(insns) and insns[upto].target:
+        env.clear()  # the call itself is branched to
     return env
 
 
@@ -703,6 +707,8 @@ def addi_offsets(insns):
     env = {}
     out = []
     for ins in insns:
+        if ins.target:
+            env.clear()  # as in effective_disps
         mnem = base_mnemonic(ins.mnem)
         d = first_reg(ins.ops)
         regs = registers(ins.ops)

@@ -128,6 +128,17 @@ def branch_target_self_check():
         [i.target for i in body]
     assert a.effective_disps(body)[2][1] == 0x19
     assert a.effective_disps(body)[3][1] == 0x18
+    # const_env (call arguments) and addi_offsets (vtable slots) reset too
+    code = (("li", "r3,0x1"), ("addi", "r4,r3,4"), ("bl", "f"))
+    insns = seq(*code)
+    assert a.arg_constants(insns, 2)[:2] == (1, 5)
+    assert a.addi_offsets(insns) == [1, 5, None]
+    insns[1].target = True
+    assert a.arg_constants(insns, 2)[:2] == (None, None)
+    assert a.addi_offsets(insns) == [1, 4, None]
+    insns = seq(*code)
+    insns[2].target = True  # the call itself is branched to
+    assert a.arg_constants(insns, 2)[:2] == (None, None)
     print("audit_equiv branch target self-check: ok")
 
 
