@@ -3690,3 +3690,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
 | `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 99.5 | same calls and offsets; mwcc picks r5/r12 for the vtable load differently (4 register swaps, 99.5 %) |
+| `rel/rel_1783d0.cpp` | `fn_1_1783D0` | 332 | 8.4 | retail copies the word in byte-chunked shifts and masks, C copies bit by bit; same bytes and pos update (8.4 %) |
+| `rel/rel_1783d0.cpp` | `fn_1_17851C` | 672 | 29.9 | same two reads and compare; retail chunks each read with shifts and masks, C reads bit by bit; the first read is zeroed here, retail leaves it unread when skipped (29.9 %) |
