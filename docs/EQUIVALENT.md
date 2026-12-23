@@ -2742,7 +2742,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d7c58.cpp` | `fn_1_1D7D48` | 752 | 85.7 | 53938 list merge (A5AC filters, grow via 282F4); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c8a20.cpp` | `fn_1_1C8A20` | 1804 | 91.1 | four-table build (6EE4 2-arg, 1796E8/734, alloc switch, slotC via f8 table); helper inlined vs retail duplicated blocks (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA4C0` | 360 | 81.0 | timer state machine (CCA28/CBA88, 84C0 limit, A6C80, CA804 3-arg pass-through); scheduling differs (W9 rel-audio) |
-| `rel/rel_1ca4c0.cpp` | `fn_1_1CA628` | 388 | 86.4 | arg3-gated 1A317C/35F4 + A6C80; scheduling differs (W9 rel-audio) |
+| `rel/rel_1ca4c0.cpp` | `fn_1_1CA628` | 388 | 88.8 | arg3-gated 1A317C/35F4 + A6C80; scheduling differs (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA804` | 192 | 84.5 | 35F4 x2 + CA8C4 tail; scheduling differs (fn_1_1CA7AC/CA8C4/CA958/CAB38 match) (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA9EC` | 332 | 94.3 | reverse/forward list loops + f4 state tail; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c7130.cpp` | `fn_1_1C7130` | 1396 | 91.1 | scene teardown (intern x2, 166B74/BF0, string-header releases with 2-arg 6BD54, embedded guarded tail releases); scheduling differs (W9 rel-audio) |
@@ -3041,8 +3041,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB4F0` | 920 | 69.8 | group average + A72A0/A6F18/A6FB8/A8D9C loop, fade clamp tail; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB888` | 244 | 72.0 | ctor: zero fields then two 80134B3C assigns; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CB97C` | 268 | 93.9 | dtor: guarded double releases + s16 free; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CBA88` | 844 | 66.7 | countdown loop with sign26618 switches, buf fan-out; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CBDD4` | 732 | 46.3 | even/odd dir single-shot: (lowbit^signbit)-signbit test, buf fan-out; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cabd0.cpp` | `fn_1_1CBA88` | 844 | 70.7 | countdown loop with sign26618 switches, buf fan-out; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cabd0.cpp` | `fn_1_1CBDD4` | 732 | 94.4 | even/odd dir single-shot: (lowbit^signbit)-signbit test, buf fan-out; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC0B0` | 516 | 83.7 | FONT tag test (0x464F4E54), 1E5148/147CD8, 1E4284 x2; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC2B4` | 436 | 87.4 | attach: CC0B0 pre-call, chain-mode early return, CBDD4 tail; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC468` | 1300 | 72.9 | builder: five creator objects slot74, DE390 buf verts, slot90/94; scheduling differs (W10 rel-audio) |
@@ -5257,3 +5257,27 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007b74c.cpp` | `__sformatter` | 2476 | 26.1 | equivalent C: same scanf state machine and side effects, but register allocation, branch layout and the order of the conversion compares differ |
 | `runtime/runtime_8007b74c.cpp` | `fn_8007C0F8` | 1352 | 32.8 | equivalent C spec parser: same jump-table groups and char-set construction, the default spec is a literal instead of the lbl_801E6790 copy, switch order differs |
 | `ig/ig_80042bb0.cpp` | `readFile__9igIGBFileFPCc` | 1156 | 78.9 | as `fn_80042BB0` in this unit: vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
+| `auto/tu_13c878.cpp` | `fn_1_13C8AC` | 312 | 97.0 | mwcc keeps the inner object in a register and drops the two reloads of *self that retail makes before the vtable calls (2 insns); same calls, state checks and loop order |
+| `auto/tu_13ca48.cpp` | `fn_1_13CA5C` | 152 | 99.7 | the vtable load for the flag-0x594 teardown lands in r4 where retail uses r12 (2 insns); same calls, branches and the delete on a positive flag |
+| `auto/tu_13ca48.cpp` | `vvFsDeviceGob_getMetaObject` | 180 | 71.4 | a failed allocation returns 0 early; retail runs the 0x20C strcpy on the null pointer there (a stray write to low memory), which the port drops; branch layout differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CBFC` | 588 | 69.1 | same stack callback table, bss stores and open sequence; mwcc reloads the separate bss symbols per access (gap +6), register allocation differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CE48` | 180 | 64.8 | same guards, slot 0x14 call and table store; mwcc folds the index that retail keeps in r31 (gap -11) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CEFC` | 156 | 92.6 | same slot test, vtable call 0x38 and clear; register choice differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CF98` | 64 | 85.9 | forwards its arguments to fn_1_13C8AC like retail; register order differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CFD8` | 184 | 64.5 | mode map 0..2 to 1..3 and vtable slot 0x28 with the extra argument as in retail; mwcc folds the branch chain (gap -7) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D090` | 60 | 71.3 | same object at bss 0x48C00 and vtable slot 0x1C; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D0CC` | 60 | 71.3 | same object at bss 0x48C00 and vtable slot 0x2C; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D108` | 240 | 82.9 | same guards, setup call, slot 0x40 and release; reload order differs (gap +1) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D1F8` | 100 | 94.8 | same release sequence; layout differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D25C` | 72 | 77.2 | forwards to fn_1_13C8AC like retail; argument shuffle differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D2A4` | 100 | 83.2 | same slot 0x1c call with four arguments; argument shuffle differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D308` | 116 | 72.4 | same slot 0x28 call and the 0/-1 result map; register layout differs (gap -1) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D37C` | 240 | 53.5 | inflate wrapper: same stream fields, init, inflate and end calls and result mapping; the retail compare of a value with itself is dropped; mwcc stack layout differs (gap -4) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D4B8` | 248 | 81.5 | same bss setup, slot 0x1c (copy or raw args) and slot 0x34; register allocation differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D5B0` | 60 | 99.3 | same allocator slot 0x1c through the bss object with items*size; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D5EC` | 56 | 99.3 | same free slot 0x2c through the bss object; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D624` | 452 | 84.3 | same flag and dst guards, string list loop and 0x80/0xa0 buffers; branch layout of the break paths differs |
+| `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 4.1 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA39C` | 2100 | 0.0 | retail unrolls halfword runs into sth stores; fill_u16 loops write the same halfwords |

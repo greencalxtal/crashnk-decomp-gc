@@ -180,8 +180,8 @@ extern "C" void fn_1_1CA628(Self* self, s32 arg1, s32 arg2, u8 arg3, u8 arg4) {
         return;
     }
     self->f4 = 1;
-    self->f8 = *(u32*)((char*)*(void**)((char*)lbl_1_bss_84C0 + 8) + 0xC) +
-               *(u32*)(lbl_1_data_265E4 + 0xC);
+    self->f8 = *(u32*)((char*)*(void**)((char*)lbl_1_bss_84C0 + 8) + 0xC);
+    self->f8 = self->f8 + *(u32*)(lbl_1_data_265E4 + 0xC);
     self->fC = arg1;
     self->f10 = arg2;
     self->f14 = arg4;
