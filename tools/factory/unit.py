@@ -155,7 +155,7 @@ def add(args):
     source = ROOT / source_of(configure, unit)
     if not source.exists():
         source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(f"// {'main_rel' if rel else 'main'} unit .text 0x{start:X}-0x{end:X}\n")
+        source.write_text(f"// {'main_rel' if rel else args.dir} unit .text 0x{start:X}-0x{end:X}\n")
     print(f"{source.relative_to(ROOT)} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
 
 
