@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150A6C` | 508 | 77.6 | retail keeps owner, drv and state in callee-saved locals across the allocator call (32-byte frame); ours reuses the register set differently; same paths, calls and vtable stores |
 | `rel/rel_150a6c.cpp` | `fn_1_150C68` | 188 | 56.3 | same frame and register allocation difference as fn_1_150A6C; same single allocation path |
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
+| `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
