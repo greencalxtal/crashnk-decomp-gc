@@ -3584,3 +3584,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 75.7 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
 | `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
 | `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 72.3 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
+| `rel/rel_13a70c.cpp` | `fn_1_13A790` | 984 | 25.2 | three-axis loop instead of straight-line code; same normalize and slab math, retail scheduling differs |
+| `rel/rel_13a70c.cpp` | `fn_1_13AB68` | 332 | 22.9 | retail branch arms per axis with stack spills; same squared slab excess |
+| `rel/rel_13a70c.cpp` | `fn_1_13ACB4` | 212 | 29.7 | loop over the three slabs, retail is straight-line with the same tests |
