@@ -3919,3 +3919,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_1c9a88.cpp` | `fn_1_1C9A88` | 232 | 82.9 | same calls, branches and stores; the frame layout and register allocation differ, so the bytes do not match |
 | `auto/tu_1c9a88.cpp` | `fn_1_1C9B70` | 1744 | 92.1 | key, format and csv-name strings are compiler literals, not offsets into the table at lbl_1_data_26528, so the address-of instructions differ; calls and stores are the same |
 | `auto/tu_1c9a88.cpp` | `fn_1_1CA240` | 404 | 86.7 | same stores, allocations and loops; the loops compile to different index and register code, so the bytes do not match |
+| `auto/tu_1ca4c0.cpp` | `fn_1_1CA4C0` | 360 | 80.2 | same calls, stores and state machine; the branch layout and register use differ, so the bytes do not match |
+| `auto/tu_1ca4c0.cpp` | `fn_1_1CA628` | 388 | 88.8 | same calls and stores on both flag paths; the instruction order and register use differ, so the bytes do not match |
+| `auto/tu_1ca4c0.cpp` | `fn_1_1CA804` | 192 | 84.5 | same calls and stores; the instruction order and register use differ, so the bytes do not match |
