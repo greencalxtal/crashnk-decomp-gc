@@ -2979,3 +2979,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 98.4 | self and fx get each others saved register |
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
+| `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 99.4 | store and address scheduling in the inlined constructor chain |
