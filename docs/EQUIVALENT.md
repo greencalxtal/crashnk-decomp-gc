@@ -3218,3 +3218,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_13fb60.cpp` | `fn_1_140508` | 220 | 75.9 | archive close; same calls and stores; retail reaches disk and cache callbacks through a member base register |
 | `rel/rel_13fb60.cpp` | `fn_1_1405E4` | 636 | 77.4 | file open (lowercase, crc32, name table scan); same code; retail recomputes the handle address from the files base per store, ours folds it into displacements |
 | `rel/rel_13fb60.cpp` | `fn_1_1408C8` | 824 | 90.6 | block load through the aux buffer, block cache and disk; same calls, counters and return values; register allocation differs |
+| `rel/rel_1b06cc.cpp` | `fn_1_1B06CC` | 1340 | 74.4 | retail keeps the constant pool switches and evaluator context on the stack; register allocation and inlining differ |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B0EBC` | 684 | 99.4 | register allocation only |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1168` | 696 | 91.7 | register allocation and scheduling in the list constructor and movie loop |
+| `rel/rel_1b0ebc.cpp` | `fn_1_1B1420` | 372 | 93.0 | release loop and list destructor codegen (base address and register choice) |
