@@ -3590,3 +3590,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_13af40.cpp` | `fn_1_13AFBC` | 140 | 98.3 | 98 pct: same length, register and reload order differ from retail |
 | `rel/rel_13af40.cpp` | `fn_1_13B048` | 104 | 91.9 | 92 pct: same length, scheduling of the list link stores differs |
 | `rel/rel_13af40.cpp` | `fn_1_13B0B0` | 168 | 85.9 | 86 pct: one instruction short; the limit stores are placed after the matrix copy call in our code |
+| `rel/rel_13b1e0.cpp` | `fn_1_13B1E0` | 244 | 93.2 | 93 pct: same 61 instructions; the identity/copy/inverse calls are kept, register use differs |
