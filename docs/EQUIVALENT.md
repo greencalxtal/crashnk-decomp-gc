@@ -3150,3 +3150,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
+| `rel/rel_1755c8.cpp` | `fn_1_1755C8` | 276 | 99.9 | same instructions, iterator stack slots differ |
+| `rel/rel_1755c8.cpp` | `fn_1_1756DC` | 1440 | 92.4 | same calls and bit writes; inlined bit writer register allocation and scheduling differ |
+| `rel/rel_1755c8.cpp` | `fn_1_175C7C` | 1132 | 96.7 | register allocation in inlined bit writer; audit li 8/0 flag is a scheduling-order pairing artifact (both values present in retail and ours) |
+| `rel/rel_1755c8.cpp` | `fn_1_1760E8` | 428 | 99.9 | same instructions, iterator stack slots differ |
+| `rel/rel_1755c8.cpp` | `fn_1_176308` | 368 | 99.1 | same instructions, register allocation and stack slots differ |

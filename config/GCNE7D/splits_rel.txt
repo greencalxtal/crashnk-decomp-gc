@@ -10435,7 +10435,7 @@ rel/rel_174fc0.cpp:
 rel/equiv_175124.cpp:
 	.text       start:0x00175124 end:0x001755C8
 
-auto/tu_1755c8.cpp:
+rel/rel_1755c8.cpp:
 	.text       start:0x001755C8 end:0x00176478
 
 rel/twins/t_176478.cpp:
