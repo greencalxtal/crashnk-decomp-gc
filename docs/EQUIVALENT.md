@@ -2912,3 +2912,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
 | `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F10FC` | 84 | 72.7 | same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F1188` | 420 | 99.4 | inlined 3x3 inverse; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F132C` | 348 | 96.7 | inlined 3x3 inverse; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F15F8` | 192 | 73.2 | quaternion to matrix; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F16B8` | 160 | 76.0 | static init; retail loads all constants before the pooled bss stores |
