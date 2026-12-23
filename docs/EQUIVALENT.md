@@ -3126,3 +3126,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ca74.cpp` | `fn_1_20CA74` | 960 | 94.7 | register allocation and group copy loop codegen |
 | `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
 | `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
+| `rel/rel_20660c.cpp` | `fn_1_20660C` | 392 | 98.8 | same stores and releases; list-head store order and array-header release addressing differ |
