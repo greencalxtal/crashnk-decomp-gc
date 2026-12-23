@@ -3118,3 +3118,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B06A8` | 284 | 82.5 | instruction order, scheduling and register allocation; same opcodes and data flow |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 82.6 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
+| `rel/rel_17020c.cpp` | `fn_1_17020C` | 628 | 83.0 | destructor with inlined list clears and window release; same calls and writes, register colouring and inline shape differ |
+| `rel/rel_17020c.cpp` | `fn_1_170480` | 1700 | 56.7 | header reader with four inlined bit reads (8/24/7/16) and a 1-bit read; audit differences are constant folding of the bit counts and pointer-increment byte stores in the aligned path |
+| `rel/rel_17020c.cpp` | `fn_1_170B24` | 1392 | 51.8 | header writer with four inlined bit writes (24/7/1/16) then send; bytes are built by shifts instead of the retail byte swap of a stack word, loop shapes and constant folding differ |
