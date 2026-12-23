@@ -20244,13 +20244,19 @@ rel/rel_26a124.cpp:
 	.text       start:0x0026A124 end:0x0026A1A0
 
 auto/tu_26a1a0.cpp:
-	.text       start:0x0026A1A0 end:0x0026A2F4
+	.text       start:0x0026A1A0 end:0x0026A1E0
+
+rel/rel_26a1e0.cpp:
+	.text       start:0x0026A1E0 end:0x0026A2F4
 
 rel/twins/t_26a2f4.cpp:
 	.text       start:0x0026A2F4 end:0x0026A368
 
-auto/tu_26a368.cpp:
-	.text       start:0x0026A368 end:0x0026CA0C
+rel/rel_26a368.cpp:
+	.text       start:0x0026A368 end:0x0026B18C
+
+auto/tu_26b18c.cpp:
+	.text       start:0x0026B18C end:0x0026CA0C
 
 rel/rel_26ca0c.cpp:
 	.text       start:0x0026CA0C end:0x0026CA54
