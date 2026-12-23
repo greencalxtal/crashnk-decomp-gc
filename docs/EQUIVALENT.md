@@ -3019,3 +3019,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_220368.cpp` | `fn_1_220368` | 956 | 77.4 | same lookup, creation and drain calls; register and stack slot allocation and the reference temporaries differ |
 | `rel/rel_1d634c.cpp` | `fn_1_1D634C` | 444 | 98.2 | register allocation and loop address operand order only |
 | `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | register allocation; retail also has an unreachable store (null handle refcount bump) after each handle clear, omitted |
+| `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 98.9 | destructor written as a free function; register allocation differs |
