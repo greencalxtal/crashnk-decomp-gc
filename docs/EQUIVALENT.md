@@ -3183,3 +3183,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_22b9c0.cpp` | `fn_1_22B9C0` | 192 | 57.2 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_1724e0.cpp` | `fn_1_1724E0` | 1228 | 75.3 | register allocation and inline list construction differ (+2 instructions) |
 | `rel/rel_1724e0.cpp` | `fn_1_1729AC` | 936 | 97.0 | register allocation and list-clear codegen differ (+1 instruction) |
+| `rel/rel_148f74.cpp` | `fn_1_148F74` | 464 | 99.4 | register allocation only: same instruction count, saved registers coloured differently |
+| `rel/rel_1492ac.cpp` | `fn_1_1492AC` | 776 | 97.1 | register allocation only: same instruction count, saved registers coloured differently |

@@ -4253,6 +4253,8 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_16add0.cpp"),
     Equivalent("rel/rel_16afb0.cpp"),
     Equivalent("rel/rel_17384c.cpp"),
+    Equivalent("rel/rel_148f74.cpp"),
+    Equivalent("rel/rel_1492ac.cpp"),
     Equivalent("rel/rel_1724e0.cpp"),
     Equivalent("rel/rel_1755c8.cpp"),
     Equivalent("rel/rel_1787bc.cpp"),
