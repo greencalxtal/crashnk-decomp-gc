@@ -3186,3 +3186,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_148f74.cpp` | `fn_1_148F74` | 464 | 99.4 | register allocation only: same instruction count, saved registers coloured differently |
 | `rel/rel_1492ac.cpp` | `fn_1_1492AC` | 776 | 97.1 | register allocation only: same instruction count, saved registers coloured differently |
 | `rel/rel_14bc30.cpp` | `fn_1_14BC30` | 536 | 90.4 | register allocation differs (retail reloads self->0 and self->8 per block, mwcc CSEs them); semantics identical |
+| `rel/rel_15d150.cpp` | `fn_1_15D150` | 572 | 99.2 | same 143 instructions; r30/r31 swapped between ctx and ctx->f8 |
