@@ -99,7 +99,7 @@ static bool aabbOverlap(const Entity* a, const Entity* b) {
 }
 
 // 262828: OR of the table entries selected by bits of a, tested against b.
-static u32 layerHit(SapWorld* self, u32 a, u32 b) {
+extern "C" u32 fn_1_262828(SapWorld* self, u32 a, u32 b) {
     u32 acc = 0;
     for (int i = 0; i < 32; i++) {
         if (a & (1u << i)) {
@@ -146,7 +146,7 @@ extern "C" u32 fn_1_262B38(SapWorld* self, Entity* a, Entity* b) {
         }
     }
     if (maskOf(a) != 0 && maskOf(b) != 0) {
-        if (!layerHit(self, maskOf(a), maskOf(b))) {
+        if (!fn_1_262828(self, maskOf(a), maskOf(b))) {
             return 0;
         }
     }
