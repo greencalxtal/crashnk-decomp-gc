@@ -21,6 +21,9 @@ C for every function, matching is a bonus.
    Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
    zlib/libpng/qhull (public sources, `docs/REFERENCES.md`) are transferred,
    not decompiled from scratch.
+   Engine code (`ig*`): Digimon World 4 uses a close Alchemy version. Look up
+   layouts, names and structure there (DW4_Decomp, `docs/REFERENCES.md`), check
+   offsets against the asm and never paste its code: it has no licence.
    Register the unit with `python3 tools/factory/unit.py add <dir> <start> <end>`
    (`rel` or a DOL folder; it carves splits, edits `configure.py` and stubs the
    source). Do not hand-edit splits or `configure.py` for that; add data ranges

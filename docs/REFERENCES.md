@@ -17,6 +17,7 @@ and what each resource means for this project. Updated 2026-12-07.
 | [doldecomp/dolsdk2001](https://github.com/doldecomp/dolsdk2001), [dolsdk2004](https://github.com/doldecomp/dolsdk2004) | C source + symbols for Dolphin SDK libraries (OS, DVD, GX, MTX, PAD, CARD, EXI, VI…). GCNE7D (Nov 2003) sits between both releases; many SDK functions are byte-stable across versions. | Compare our SDK object code against both versions function by function; import matching objects/names wholesale. This could cover a large share of the 22k functions (SDK + MetroTRK + MSL) without writing them from scratch. |
 | [doldecomp/mweppc](https://github.com/doldecomp/mweppc) | A decompilation of the Metrowerks CodeWarrior toolchain (mwcc/mwld). | Use to confirm F2 findings from source: the 2.5/2.6/2.7 ".comment version byte" tie, the by-value struct hidden-pointer ABI, the `-O4,p` pipelining. Understanding the scheduler helps finish the partial seeds (fn_800D23C4, fn_801A60C0). |
 | [doldecomp/mkdd](https://github.com/doldecomp/mkdd) (Mario Kart: Double Dash!!, GC, 2003, 47.9 %) | Same era, same console, same SDK + MSL versions, racing genre. | Reference for conventions, CMake/ninja layout, and SDK/MSL object extraction done in a similar repo. Their splits.txt/symbols.txt conventions for SDK objects are directly reusable. |
+| [DW4_Decomp](https://github.com/crashbashash/DW4_Decomp), [dw4-gc](https://github.com/ivanno4317/dw4-gc) (Digimon World 4) | The closest engine source: Intrinsic Alchemy v3.2 (ours is v3.0). Class layouts, method names and code structure of `ig*`; its `igArenaMemoryPool` took our arena units from 38-86 % to 69-100 %. | Look up layouts, names and structure, then write our own code: `src/` and `data/` of DW4_Decomp grant **no licence**, so do not paste them. Check every offset against our asm: the versions differ (the chunk header has `words:3, size:20` here, `words:4, size:19` there). |
 | [doldecomp/decomp-training](https://github.com/doldecomp/decomp-training) | Step-by-step building of a GC executable for analysis. | Onboarding material only. |
 
 ## Tools worth adding
@@ -60,7 +61,8 @@ PS2-focused lore, not reusable material for us. Two exceptions worth noting:
 
 - EGG, NintendoWare (NW4R), JSystem, MusyX — engine libraries of other
   GC/Wii games. GCNE7D uses Intrinsic Alchemy v3.0 + CRI Sofdec/ADX + custom
-  Velocity engine; none of these transfer.
+  Velocity engine; none of these transfer. For Alchemy itself see DW4_Decomp
+  above.
 
 ## dtk-template adoption status
 

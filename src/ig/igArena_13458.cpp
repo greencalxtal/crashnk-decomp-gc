@@ -5,7 +5,7 @@
 // the out of memory handler. Retail name unknown; it keeps its fn_ symbol.
 // Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT: same paths and calls; headers are written with masks.
+// EQUIVALENT: same paths and calls, register allocation differs.
 
 #include "ig/ig_arena_chunk.h"
 
@@ -16,7 +16,9 @@ extern "C" void fn_80016540(igArenaMemoryPool* pool, void* ptr);
 extern "C" void fn_8005256C(int arg, igArenaMemoryPool* pool);
 extern "C" void* lbl_80233B78; /* system allocator object */
 
-#define F(n) lbl_80232898[n]
+#define F(n) flags[n]
+#undef ARENA_STR
+#define ARENA_STR(off) (strings + (off))
 #define NO_ADDRESS 0xFFFFFFFF
 
 #define VCALL(type, object, off) ((type)(*(void***)(object))[(off) / 4])
@@ -40,12 +42,6 @@ inline igU8 reclaim(igArenaMemoryPool* pool) {
     return VCALL(Fn, pool, 0x64)(pool);
 }
 
-/* vtable +0x50: the out of memory handler; nonzero means retry. */
-inline igU8 outOfMemory(igArenaMemoryPool* pool, igU32 request, int kind) {
-    typedef igU8 (*Fn)(igArenaMemoryPool*, igU32, int);
-    return VCALL(Fn, pool, 0x50)(pool, request, kind);
-}
-
 /* _58 is a first reservation size: while the pool is below it, the system is
  * asked for all that is left of it at once. Returns the size to ask for. */
 #define ARENA_RESERVE(pool, size, mask, site, message)                         \
@@ -67,7 +63,7 @@ inline igU8 outOfMemory(igArenaMemoryPool* pool, igU32 request, int kind) {
 /* A chunk of `need` bytes cut for the caller. */
 inline void* handOut(igArenaMemoryPool* pool, Chunk* c, igU32 request, igU32 need) {
     arenaSetHeader(c, pool->_64, request, need, 0, 0, 0, 0);
-    c[0] |= 0x80;
+    chunkSetPrevInUse(c, 1);
     if (pool->_68 >= 1)
         fn_80011EE0(pool, c, need);
     return c + chunkHeaderSize(c);
@@ -76,10 +72,12 @@ inline void* handOut(igArenaMemoryPool* pool, Chunk* c, igU32 request, igU32 nee
 /* A 4-byte in-use chunk that stops coalescing at the end of a block. */
 inline void fencePost(Chunk* c) {
     arenaSetHeader(c, 0, 0, 4, 0, 0, 0, 0);
-    c[0] |= 0x80;
+    chunkSetPrevInUse(c, 1);
 }
 
 extern "C" void* fn_80013458(igArenaPoolRange* pool, igU32 need, igU32 request) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
     char systemInfo[16];
     igArenaState* m = pool->_08;
     igU32 mask = ARENA_FIELD(m, igU32, 0x7DC) - 1;
@@ -95,11 +93,11 @@ extern "C" void* fn_80013458(igArenaPoolRange* pool, igU32 need, igU32 request) 
         Chunk* oldTop = ARENA_TOP(m);
         igU32 oldSize = chunkSize(oldTop);
 
-        if (oldTop == ARENA_BIN(m, 0)) {
+        if (oldTop == ARENA_BIN(m, 1)) {
             oldSize = 0; /* no block yet */
-        } else if (pool->_68 >= 1 && pool->_6C >= 1 && looksLikeChunk(pool, oldTop) &&
-                   pool->_6C >= 1 && !F(0x79)) {
-            ARENA_REPORT(F(0x79), ARENA_STR(0x6D4), ARENA_STR(0xCA4), oldTop);
+        } else {
+            ARENA_CHECK(pool, looksLikeChunk(pool, oldTop), F(0x79), ARENA_STR(0x6D4),
+                        ARENA_STR(0xCA4), oldTop);
         }
 
         /* Extend the top chunk in place. */
@@ -115,7 +113,7 @@ extern "C" void* fn_80013458(igArenaPoolRange* pool, igU32 need, igU32 request) 
         if (systemGrow(pool, oldEnd, grow) != NO_ADDRESS) {
             ARENA_TOP(m) = newTop;
             arenaSetHeader(ARENA_TOP(m), pool->_64, 0xFFFFFFFF, end - newTop, 0, 0, 0, 0);
-            ARENA_TOP(m)[0] |= 0x80;
+            chunkSetPrevInUse(ARENA_TOP(m), 1);
             updateRange(pool, oldEnd, grow);
             return handOut(pool, oldTop, request, need);
         }
@@ -133,7 +131,7 @@ extern "C" void* fn_80013458(igArenaPoolRange* pool, igU32 need, igU32 request) 
             ARENA_TOP(m) = chunk + need;
             arenaSetHeader(ARENA_TOP(m), pool->_64, 0xFFFFFFFF, limit - (chunk + need), 0, 0, 0,
                            0);
-            ARENA_TOP(m)[0] |= 0x80;
+            chunkSetPrevInUse(ARENA_TOP(m), 1);
             updateRange(pool, chunk, limit - chunk);
             handOut(pool, chunk, request, need);
 
@@ -163,7 +161,7 @@ extern "C" void* fn_80013458(igArenaPoolRange* pool, igU32 need, igU32 request) 
             if (reclaim(pool))
                 continue;
         }
-        if (!outOfMemory(pool, request, 3))
+        if (!pool->vf_050(request, 3))
             break;
     }
 

@@ -33,27 +33,55 @@ extern "C" igU8 lbl_80232898[]; /* one "ignore this assert" byte per site */
 typedef igU8 Chunk;
 
 inline igU32& chunkWord(const void* p, int off) { return *(igU32*)((const char*)p + off); }
-inline igU16& chunkHalf(const void* p, int off) { return *(igU16*)((const char*)p + off); }
 
-inline int chunkLong(const Chunk* p) { return (p[3] & 1) == 1; }
-inline int chunkHeaderSize(const Chunk* p) { return (p[3] & 1) ? 12 : 4; }
-inline int chunkPrevInUse(const Chunk* p) { return (p[0] >> 7) & 1; }
-inline int chunkDirect(const Chunk* p) { return chunkLong(p) ? (p[11] >> 7) & 1 : 0; }
+/* The same header as bitfields: retail reads and writes it this way. Without
+ * the long form only the first word exists. */
+struct ChunkHeader {
+    igU8 prevInUse : 1;
+    igU8 words : 3; /* (header + padding) / 4 - 1 */
+    igU32 size : 20;
+    igU8 align : 5;
+    igU8 flag4 : 1;
+    igU8 flag2 : 1;
+    igU8 isLong : 1;
+    igU32 unused4;
+    igU16 sizeHigh : 12;
+    igU32 alignHigh : 12;
+    igU8 direct : 1;
+    igU8 flag40 : 1;
+    igU8 spare : 5;
+    igU8 tail : 1; /* set with the long form */
+};
+IG_STATIC_ASSERT(sizeof(ChunkHeader) == 12, chunkheader_is_12_bytes);
+
+inline ChunkHeader* chunkHead(const Chunk* p) { return (ChunkHeader*)p; }
+
+inline int chunkLong(const Chunk* p) { return chunkHead(p)->isLong == 1; }
+inline int chunkHeaderSize(const Chunk* p) { return chunkHead(p)->isLong == 0 ? 4 : 12; }
+inline int chunkPrevInUse(const Chunk* p) { return chunkHead(p)->prevInUse; }
+inline void chunkSetPrevInUse(Chunk* p, int value) { chunkHead(p)->prevInUse = value; }
+inline igU32 chunkDirect(const Chunk* p) {
+    if (chunkHead(p)->isLong == 1)
+        return chunkHead(p)->direct;
+    return 0;
+}
 
 /* Payload size as stored. */
 inline igU32 chunkPayload(const Chunk* p) {
-    igU32 size = (chunkWord(p, 0) >> 8) & 0xFFFFF;
-    if (chunkLong(p))
-        size += ((igU32)chunkHalf(p, 8) << 16) & 0xFFF00000;
-    return size;
+    const ChunkHeader* h = chunkHead(p);
+    return h->isLong == 0 ? h->size : h->size + (h->sizeHigh << 20);
 }
 
 /* Header and padding of an allocated chunk. */
-inline igU32 chunkOverhead(const Chunk* p) { return (((p[0] >> 4) & 7) + 1) * 4; }
+inline igU32 chunkOverhead(const Chunk* p) { return (chunkHead(p)->words + 1) * 4; }
 
 /* Whole size of the chunk: the next chunk starts this many bytes later. */
 inline igU32 chunkSize(const Chunk* p) {
-    return ((chunkPayload(p) + 3) & ~3) + chunkOverhead(p);
+    igU32 size = chunkHead(p)->size;
+    if (chunkHead(p)->isLong == 1)
+        size += chunkHead(p)->sizeHigh << 20;
+    size = (size + 3) & ~3;
+    return size + (chunkHead(p)->words + 1) * 4;
 }
 
 inline Chunk*& chunkFd(const Chunk* p) { return *(Chunk**)(p + chunkHeaderSize(p)); }
@@ -64,81 +92,87 @@ inline Chunk*& chunkBk(const Chunk* p) { return *(Chunk**)(p + chunkHeaderSize(p
  * derives the size from the payload. The previous-in-use bit is cleared. */
 inline void arenaSetHeader(Chunk* c, igU32 align, igU32 payload, igU32 size, int flag2,
                            int flag4, igU32 direct, igU32 flag40) {
-    c[3] = (c[3] & ~0xF8) | ((align << 2) & 0xF8);
-    c[3] = (c[3] & ~0x02) | (((flag2 != 0) << 1) & 0x02);
+    ChunkHeader* h = chunkHead(c);
     igU32 high = align >> 1;
-    c[3] = (c[3] & ~0x04) | ((flag4 << 2) & 0x04);
-    c[0] &= ~0x80;
+    h->align = high;
+    h->flag2 = flag2 ? 1 : 0;
+    h->flag4 = flag4;
+    h->prevInUse = 0;
 
     if (payload == 0xFFFFFFFF && size != 0) {
         if (size >= 0x100004 || high >= 32 || direct || flag40) {
             payload = size - 12;
-            chunkHalf(c, 8) = (chunkHalf(c, 8) & ~0xFFF0) | ((payload >> 16) & 0xFFF0);
-            chunkWord(c, 8) = (chunkWord(c, 8) & ~0x000FFF00) | ((high << 3) & 0x000FFF00);
-            c[3] |= 0x01;
-            c[11] |= 0x01;
-            c[11] = (c[11] & ~0x80) | ((direct << 7) & 0x80);
-            c[11] = (c[11] & ~0x40) | ((flag40 << 6) & 0x40);
-            c[11] &= ~0x3E;
-            c[0] = (c[0] & ~0x70) | 0x20;
+            h->sizeHigh = payload >> 20;
+            h->alignHigh = high >> 5;
+            h->isLong = 1;
+            h->tail = 1;
+            h->direct = direct;
+            h->flag40 = flag40;
+            h->spare = 0;
+            h->words = 2;
         } else {
             payload = size - 4;
-            c[3] &= ~0x01;
-            c[0] &= ~0x70;
+            h->isLong = 0;
+            h->words = 0;
         }
     } else {
         if (payload >= 0x100000 || high >= 32 || direct || flag40) {
-            chunkHalf(c, 8) = (chunkHalf(c, 8) & ~0xFFF0) | ((payload >> 16) & 0xFFF0);
-            chunkWord(c, 8) = (chunkWord(c, 8) & ~0x000FFF00) | ((high << 3) & 0x000FFF00);
-            c[3] |= 0x01;
-            c[11] |= 0x01;
-            c[11] = (c[11] & ~0x80) | ((direct << 7) & 0x80);
-            c[11] = (c[11] & ~0x40) | ((flag40 << 6) & 0x40);
-            c[11] &= ~0x3E;
+            h->sizeHigh = payload >> 20;
+            h->alignHigh = high >> 5;
+            h->isLong = 1;
+            h->tail = 1;
+            h->direct = direct;
+            h->flag40 = flag40;
+            h->spare = 0;
             if (size == 0)
                 size = ((payload + 3) & ~3) + 12;
         } else {
-            c[3] &= ~0x01;
+            h->isLong = 0;
             if (size == 0)
                 size = ((payload + 3) & ~3) + 4;
         }
-        c[0] = (c[0] & ~0x70) | (((((size - ((payload + 3) & ~3)) >> 2) - 1) << 4) & 0x70);
+        h->words = ((size - ((payload + 3) & ~3)) >> 2) - 1;
     }
-    chunkWord(c, 0) = (chunkWord(c, 0) & ~0x0FFFFF00) | ((payload << 8) & 0x0FFFFF00);
+    h->size = payload;
 }
 
 /* Rewrites the size of a chunk to `size` bytes in total, switching between the
  * short and the long header as needed. Alignment bits and flags are kept. */
 inline void arenaSetSize(Chunk* c, igU32 size) {
-    if ((c[3] & 1) == 1) {
+    ChunkHeader* h = chunkHead(c);
+    if (h->isLong == 1) {
         igU32 n = size - 4;
-        if (n < 0x100000 && !((*(igU32*)(c + 8) >> 8) & 0xFFF) && !((c[11] >> 7) & 1) &&
-            !((c[11] >> 6) & 1)) {
-            *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((n << 8) & 0x0FFFFF00);
-            c[0] &= ~0x70;
-            c[11] &= ~0x01;
+        if (n < 0x100000 && !h->alignHigh && !h->direct && !h->flag40) {
+            h->size = n;
+            h->words = 0;
+            h->tail = 0;
         } else {
             n = size - 12;
-            *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((n << 8) & 0x0FFFFF00);
-            *(igU16*)(c + 8) = (*(igU16*)(c + 8) & ~0xFFF0) | ((n >> 16) & 0xFFF0);
-            c[0] = (c[0] & ~0x70) | 0x20;
+            h->size = n;
+            h->sizeHigh = n >> 20;
+            h->words = 2;
         }
     } else {
         igU32 n = size - 4;
         if (n >= 0x100000) {
             n = size - 12;
-            *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((n << 8) & 0x0FFFFF00);
-            *(igU16*)(c + 8) = (*(igU16*)(c + 8) & ~0xFFF0) | ((n >> 16) & 0xFFF0);
-            c[3] |= 0x01;
-            c[11] |= 0x01;
-            c[11] &= ~0x80;
-            c[11] &= ~0x40;
-            c[11] &= ~0x3E;
-            *(igU32*)(c + 8) &= ~0x000FFF00;
-            c[0] = (c[0] & ~0x70) | 0x20;
+            h->size = n;
+            h->sizeHigh = n >> 20;
+            h->isLong = 1;
+            h->tail = 1;
+            h->direct = 0;
+            h->flag40 = 0;
+            h->spare = 0;
+            h->alignHigh = 0;
+            h->words = 2;
         } else {
-            *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((n << 8) & 0x0FFFFF00);
-            c[0] &= ~0x70;
+            h->size = n;
+            if (h->isLong == 1) { /* never here, but retail tests it again */
+                h->sizeHigh = 0;
+                h->words = 2;
+            } else {
+                h->words = 0;
+            }
         }
     }
 }
@@ -146,27 +180,28 @@ inline void arenaSetSize(Chunk* c, igU32 size) {
 /* Records the requested payload of a chunk of `size` bytes that is being
  * handed out as it is. */
 inline void arenaSetRequest(Chunk* c, igU32 request, igU32 size) {
-    *(igU32*)c = (*(igU32*)c & ~0x0FFFFF00) | ((request << 8) & 0x0FFFFF00);
+    ChunkHeader* h = chunkHead(c);
+    h->size = request;
     if (request >= 0x100000) {
-        *(igU16*)(c + 8) = (*(igU16*)(c + 8) & ~0xFFF0) | ((request >> 16) & 0xFFF0);
-        if (!(c[3] & 1)) {
-            c[3] |= 0x01;
-            c[11] |= 0x01;
-            c[11] &= ~0x80;
-            c[11] &= ~0x40;
-            c[11] &= ~0x3E;
-            *(igU32*)(c + 8) &= ~0x000FFF00;
+        h->sizeHigh = request >> 20;
+        if (!h->isLong) {
+            h->isLong = 1;
+            h->tail = 1;
+            h->direct = 0;
+            h->flag40 = 0;
+            h->spare = 0;
+            h->alignHigh = 0;
         }
     }
-    c[0] = (c[0] & ~0x70) | (((((size - ((request + 3) & ~3)) >> 2) - 1) << 4) & 0x70);
+    h->words = ((size - ((request + 3) & ~3)) >> 2) - 1;
 }
 
 /* Takes a free chunk out of its bin. */
 inline void arenaUnlink(Chunk* c) {
-    Chunk* fd = *(Chunk**)(c + ((c[3] & 1) ? 12 : 4));
-    Chunk* bk = *(Chunk**)(c + ((c[3] & 1) ? 12 : 4) + 4);
-    *(Chunk**)(fd + ((fd[3] & 1) ? 12 : 4) + 4) = bk;
-    *(Chunk**)(bk + ((bk[3] & 1) ? 12 : 4)) = fd;
+    Chunk* fd = chunkFd(c);
+    Chunk* bk = chunkBk(c);
+    chunkBk(fd) = bk;
+    chunkFd(bk) = fd;
 }
 
 /* Arena state fields beyond the ones igArenaState names. */
@@ -175,7 +210,11 @@ inline void arenaUnlink(Chunk* c) {
 #define ARENA_TOP(m) ARENA_FIELD(m, Chunk*, 0x2C)
 #define ARENA_FLAGS(m) ARENA_FIELD(m, igU32, 0x7E0)
 #define ARENA_BIN_COUNT 95
-#define ARENA_BIN(m, i) ((Chunk*)((char*)(m) + 0x48 + (i) * 20))
+/* Fast bins by size / 8 - 2. */
+inline Chunk*& arenaFastBin(igArenaState* m, igU32 i) { return *(Chunk**)((char*)m + (i * 4 + 4)); }
+
+/* Bins count from 1, the unsorted one. */
+inline Chunk* ARENA_BIN(igArenaState* m, int i) { return (Chunk*)m + (i * 20 + 0x34); }
 
 /* The pool methods the allocator calls on itself: the end (+0x178) and the
  * start (+0x174) of the address range it has obtained. */
@@ -191,25 +230,39 @@ public:
 
 /* A pointer that carries this pool's alignment tag and whose payload ends
  * inside the arena. */
-inline int looksLikeChunk(igArenaPoolRange* pool, Chunk* p) {
-    if ((igU32)p < pool->lowAddress())
-        return 0;
-    if ((igU32)p >= pool->highAddress())
-        return 0;
-    igU32 b = p[3];
-    igU32 tag;
-    if (!(b & 1))
-        tag = (b >> 2) & 0x3E;
-    else
-        tag = (((b >> 3) & 0x1F) + ((chunkWord(p, 8) >> 3) & 0x1FFE0)) * 2;
-    if (pool->_64 != tag)
-        return 0;
-    igU32 payload = (chunkWord(p, 0) >> 8) & 0xFFFFF;
-    if (b & 1)
-        payload += ((igU32)chunkHalf(p, 8) << 16) & 0xFFF00000;
-    if (payload >= 0x20000000)
-        return 0;
-    return (igU32)(p + payload) <= pool->highAddress();
+inline int chunkTag(const Chunk* p) {
+    const ChunkHeader* h = chunkHead(p);
+    return h->isLong == 0 ? h->align * 2 : (h->align + h->alignHigh * 32) * 2;
+}
+#define looksLikeChunk(pool, p)                                               \
+    ((igU32)(p) >= (pool)->lowAddress() && (igU32)(p) < (pool)->highAddress() && \
+     (pool)->_64 == chunkTag(p) && chunkPayload(p) < 0x20000000 &&               \
+     (igU32)((p) + chunkPayload(p)) <= (pool)->highAddress())
+
+/* Checks the heap on entry and again on leaving the scope. */
+class ArenaCheckScope {
+public:
+    ArenaCheckScope(igArenaMemoryPool* pool) : pool_(pool) { pool_->vf_15C(); }
+    ~ArenaCheckScope() { pool_->vf_15C(); }
+
+private:
+    igArenaMemoryPool* pool_;
+};
+
+/* Header a request of the pool needs. */
+inline igU32 headerFor(const igArenaMemoryPool* pool, igU32 request) {
+    if (request >= 0x100000 || (pool->_64 >> 1) >= 32)
+        return 12;
+    return 4;
+}
+
+/* The memory of a chunk starts 4 or 12 bytes after it; both headers end in
+ * the "long" bit. */
+inline Chunk* chunkOfMemory(void* memory) {
+    Chunk* c = (Chunk*)memory - 4;
+    if (chunkLong(c))
+        c = (Chunk*)memory - 12;
+    return c;
 }
 
 /* dlmalloc's largebin_index with 8-byte small bins. */
@@ -237,16 +290,16 @@ inline igU32 binIndex(igU32 size) {
             (flag) = 1;                     \
     } while (0)
 
+inline bool arenaReports(const igArenaMemoryPool* pool, igS32 level) { return pool->_6C >= level ? true : false; }
+
 /* Assert of a pool with checking enabled (+0x68) and a report level (+0x6C).
  * `fails` is the condition under which retail reports. */
 #define ARENA_CHECK(pool, fails, flag, ...)                  \
-    do {                                                     \
-        if ((pool)->_68 >= 1) {                              \
-            igS32 level_ = (pool)->_6C;                      \
-            igU8 on_ = level_ >= 1;                          \
-            if (on_ && (fails) && level_ >= 1 && !(flag))    \
-                ARENA_REPORT(flag, __VA_ARGS__);             \
-        }                                                    \
-    } while (0)
+    if ((pool)->_68 >= 1 && arenaReports(pool, 1)) {     \
+        if (fails)                                           \
+            if (arenaReports(pool, 1))                       \
+                if (!(flag))                                 \
+                    ARENA_REPORT(flag, __VA_ARGS__);         \
+    }
 
 #endif /* IG_ARENA_CHUNK_H */

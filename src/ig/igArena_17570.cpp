@@ -3,7 +3,7 @@
 // otherwise allocates, copies and frees. Retail name unknown; it keeps its fn_
 // symbol. Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT: same paths; headers are written with masks.
+// EQUIVALENT: same paths, register allocation differs.
 
 #include "ig/ig_arena_chunk.h"
 
@@ -31,30 +31,14 @@ public:
 };
 extern "C" SystemAllocator* lbl_80233B78;
 
-inline Chunk* chunkOfMemory(void* memory) {
-    Chunk* c = (Chunk*)memory - 4;
-    if ((c[3] & 1) == 1)
-        c = (Chunk*)memory - 12;
-    return c;
-}
-
-/* vtable +0x50: the out of memory handler; nonzero means retry. */
-inline igU8 outOfMemory(igArenaMemoryPool* pool, igU32 request, int kind) {
-    typedef igU8 (*Handler)(igArenaMemoryPool*, igU32, int);
-    return ((Handler)(*(void***)pool)[0x50 / 4])(pool, request, kind);
-}
-
 inline void checkChunk(igArenaMemoryPool* pool, Chunk* c) {
     if (pool->_68 >= 1)
         fn_8001157C(pool, c);
 }
 
-inline void setPrevInUse(Chunk* c, int value) { c[0] = (c[0] & ~0x80) | ((value << 7) & 0x80); }
-
 extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 request) {
     if (pool->_68 >= 3) {
-        pool->vf_15C();
-        pool->vf_15C();
+        ArenaCheckScope check(pool);
     }
     igArenaState* m = pool->_08;
     igU32 need = 0;
@@ -64,10 +48,10 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
         return fn_80014F24(pool, request);
 
     if (request >= (igU32)-32) {
-        if (!outOfMemory(pool, request, 1))
+        if (!pool->vf_050(request, 1))
             return 0;
     } else {
-        int header = (request >= 0x100000 || (pool->_64 >> 1) >= 32) ? 12 : 4;
+        int header = headerFor(pool, request);
         need = (request + header + 7) & ~7;
         if (need < 16)
             need = 16;
@@ -78,7 +62,7 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
         igU32 size = chunkSize(c);
         int prevInUse = chunkPrevInUse(c);
         igU32 oldHeader = chunkHeaderSize(c);
-        igU32 newHeader = (request >= 0x100000 || (pool->_64 >> 1) >= 32) ? 12 : 4;
+        igU32 newHeader = headerFor(pool, request);
         checkChunk(pool, c);
 
         if (!chunkDirect(c)) {
@@ -91,7 +75,7 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
                     if (newHeader != oldHeader)
                         memmove(c + newHeader, c + oldHeader, request);
                     arenaSetHeader(c, pool->_64, request, size, 0, 0, 0, 0);
-                    setPrevInUse(c, prevInUse);
+                    chunkSetPrevInUse(c, prevInUse);
                     return c + chunkHeaderSize(c);
                 }
                 newSize = size;
@@ -106,10 +90,10 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
                     if (newHeader != oldHeader)
                         memmove(c + newHeader, c + oldHeader, chunkPayload(c));
                     arenaSetHeader(c, pool->_64, request, need, 0, 0, 0, 0);
-                    setPrevInUse(c, prevInUse);
+                    chunkSetPrevInUse(c, prevInUse);
                     ARENA_TOP(m) = c + need;
                     arenaSetHeader(ARENA_TOP(m), pool->_64, 0xFFFFFFFF, total - need, 0, 0, 0, 0);
-                    ARENA_TOP(m)[0] |= 0x80;
+                    chunkSetPrevInUse(ARENA_TOP(m), 1);
                     return c + chunkHeaderSize(c);
                 }
             }
@@ -170,39 +154,24 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
             if (rest == 0) {
                 if (newHeader != oldHeader)
                     memmove(c + newHeader, c + oldHeader, request);
-                chunkWord(c, 0) =
-                    (chunkWord(c, 0) & ~0x0FFFFF00) | ((request << 8) & 0x0FFFFF00);
-                if (request >= 0x100000) {
-                    chunkHalf(c, 8) =
-                        (chunkHalf(c, 8) & ~0xFFF0) | ((request >> 16) & 0xFFF0);
-                    if (!(c[3] & 1)) {
-                        c[3] |= 0x01;
-                        c[11] |= 0x01;
-                        c[11] &= ~0x80;
-                        c[11] &= ~0x40;
-                        c[11] &= ~0x3E;
-                        chunkWord(c, 8) &= ~0x000FFF00;
-                    }
-                }
-                c[0] = (c[0] & ~0x70) |
-                       (((((need - ((request + 3) & ~3)) >> 2) - 1) << 4) & 0x70);
-                c[chunkSize(c)] |= 0x80;
-                c[need] |= 0x80;
+                arenaSetRequest(c, request, need);
+                chunkSetPrevInUse(c + chunkSize(c), 1);
+                chunkSetPrevInUse(c + need, 1);
             } else if (rest < 16) {
                 if (newHeader != oldHeader)
                     memmove(c + newHeader, c + oldHeader, request);
                 arenaSetHeader(c, pool->_64, request, newSize, 0, 0, 0, 0);
-                setPrevInUse(c, prevInUse);
-                c[chunkSize(c)] |= 0x80;
+                chunkSetPrevInUse(c, prevInUse);
+                chunkSetPrevInUse(c + chunkSize(c), 1);
             } else {
                 if (newHeader != oldHeader)
                     memmove(c + newHeader, c + oldHeader, request);
                 arenaSetHeader(c, pool->_64, request, need, 0, 0, 0, 0);
-                setPrevInUse(c, prevInUse);
+                chunkSetPrevInUse(c, prevInUse);
                 Chunk* remainder = c + need;
                 arenaSetHeader(remainder, pool->_64, 0xFFFFFFFF, rest, 0, 0, 0, 0);
-                remainder[0] |= 0x80;
-                remainder[rest] |= 0x80;
+                chunkSetPrevInUse(remainder, 1);
+                chunkSetPrevInUse(remainder + rest, 1);
                 fn_80016540(pool, remainder + chunkHeaderSize(remainder));
             }
             checkChunk(pool, c);
@@ -213,7 +182,7 @@ extern "C" void* fn_80017570(igArenaMemoryPool* pool, void* memory, igU32 reques
         /* A chunk obtained directly from the system cannot be resized. */
         if (pool->_68 >= 2)
             fn_80011FA0(pool);
-        if (!outOfMemory(pool, request, 3)) {
+        if (!pool->vf_050(request, 3)) {
             if (pool->_70 & 0x80) {
                 char buffer[16];
                 lbl_80233B78->vf_048(buffer);
