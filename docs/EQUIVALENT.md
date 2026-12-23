@@ -5277,3 +5277,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `auto/tu_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 71.8 | same calls, argument values, vtable slots and refcount updates; register allocation and frame layout differ (about 48 percent of instructions align exactly) |
+| `auto/tu_180ee8.cpp` | `fn_1_180FB8` | 868 | 80.3 | same vtable stores, release order and delete test as retail; register allocation differs |
+| `auto/tu_181344.cpp` | `vvActor_getMetaObject` | 340 | 76.9 | same calls, argument values, flag stores and addref/release order as retail; register allocation differs |
+| `auto/tu_1814ec.cpp` | `fn_1_1814EC` | 1036 | 90.0 | same calls, argument values, slot indices and stores as retail; the audit pairs one addi with a neighbouring slot offset (scheduling) and retail loads the cache fields with lwz displacement where ours forms the address first; register allocation differs |
+| `auto/tu_181ab4.cpp` | `fn_1_181AB4` | 96 | 84.2 | same range check, element load and vtable slot 0x70 call as retail; r4 array base passed through as retail; 64-bit result kept |
+| `auto/tu_181b20.cpp` | `fn_1_181B20` | 96 | 84.2 | same range check, element load and vtable slot 0x74 call as retail; r4 array base passed through as retail; 64-bit result kept |
+| `auto/tu_181b8c.cpp` | `fn_1_181B8C` | 144 | 92.6 | same bounds check, null-element helper call and vtable slot 0x50 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181C1C` | 128 | 91.7 | same bounds check, null-element helper call and vtable slot 0x58 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181C9C` | 84 | 99.2 | same vtable slot 0x50 out-parameter call and helper as retail; frame layout differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.4 | same bounds check, helper calls and vtable slot 0x60 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
