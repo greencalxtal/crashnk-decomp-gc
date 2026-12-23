@@ -3521,3 +3521,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
 | `rel/rel_195124.cpp` | `fn_1_195124` | 204 | 93.7 | register allocation differs; mwcc rematerializes the lbl_1_data_20160 base (lis/addi) instead of keeping it in r30 |
+| `rel/rel_195298.cpp` | `fn_1_195298` | 332 | 81.7 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d0a4 sibling) |
