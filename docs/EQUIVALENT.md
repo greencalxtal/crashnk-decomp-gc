@@ -2912,3 +2912,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
 | `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
+| `rel/rel_1e5148.cpp` | `fn_1_1E5148` | 284 | 93.3 | register allocation and instruction order in the line loop |
