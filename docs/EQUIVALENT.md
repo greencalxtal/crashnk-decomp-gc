@@ -3698,3 +3698,67 @@ near zero even for identical instruction sequences.
 | `rel/rel_4f518.cpp` | `fn_1_4F518` | 364 | 40.1 | retail copies bits through a byte buffer and byte-swaps; C uses a per-bit loop |
 | `rel/rel_4f844.cpp` | `fn_1_4F844` | 1260 | 34.0 | retail bit copy is chunked per byte with a 4-byte swap and aligned fast path; C uses per-bit reads |
 | `rel/rel_4fdf0.cpp` | `fn_1_4FDF0` | 108 | 45.9 | retail reads the flag with lbz and branches to two stores; C merges them into one or/andc |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD008` | 148 | 80.4 | lock and vtable call ordering and register copies differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD09C` | 16 | 68.8 | mwcc folds idx*0x74+0x1174 into addi and lwzx; same load |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD0AC` | 16 | 68.8 | mwcc folds idx*0x74+0x115C into addi and lwzx; same load |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD0BC` | 92 | 57.1 | register copies of the arguments differ; same stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD118` | 100 | 60.6 | register copies and read order differ; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD17C` | 588 | 88.1 | flag li 0/1 and the branch layout around the m1c calls differ; same vtable calls and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD3C8` | 316 | 87.1 | branch layout and register copies differ; same calls and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD504` | 364 | 84.6 | shared range_get body with a mode argument; zeroing and scheduling differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD670` | 364 | 84.6 | shared range_get body with a mode argument; zeroing and scheduling differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD7DC` | 52 | 66.3 | four word copy folded to other addressing; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD810` | 52 | 64.6 | four word copy folded to other addressing; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD844` | 440 | 75.0 | cfg copy and zeroing scheduled differently; same stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD9FC` | 204 | 86.1 | three vtable Destroy blocks; mwcc orders the li and cmpwi differently |
+| `cri/cri_801ccfb4.cpp` | `fn_801CDAC8` | 1632 | 40.2 | stores and table clears are in source order, mwcc schedules the li/addi constants differently; same calls and stores |
+| `ig/ig_80041cc4.cpp` | `fn_80041D10` | 212 | 95.2 | register allocation (r28/r29 and r4/r6 swaps) and the chunk reload order differ |
+| `ig/ig_80041cc4.cpp` | `fn_80041DE4` | 612 | 79.1 | stack frame is 48 bytes in retail (ours 32), result temporaries and the release/branch layout differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042048` | 928 | 81.9 | loop body branch layout and slot-pointer register allocation differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042410` | 200 | 90.0 | register allocation of the cursor arithmetic differs |
+| `ig/ig_80041cc4.cpp` | `fn_800424D8` | 96 | 99.6 | register allocation (r5/r12) differs |
+| `ig/ig_80041cc4.cpp` | `fn_80042538` | 504 | 90.8 | register allocation and the name-table loop layout differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042838` | 888 | 84.9 | stack frame and branch layout differ; the literal 0x10 stored for an unmatched name is kept as in retail |
+| `rel/rel_8908c.cpp` | `fn_1_8908C` | 124 | 86.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_891a0.cpp` | `fn_1_891A0` | 284 | 24.9 | retail calls fn_1_8931C directly; ours calls fn_1_8913C, which calls it and returns the same index |
+| `rel/rel_892bc.cpp` | `fn_1_892BC` | 96 | 53.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8931c.cpp` | `fn_1_8931C` | 96 | 53.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8937c.cpp` | `fn_1_8937C` | 28 | 80.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_893c8.cpp` | `fn_1_893C8` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_894e4.cpp` | `fn_1_894E4` | 176 | 97.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8959c.cpp` | `fn_1_8959C` | 420 | 36.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89740.cpp` | `fn_1_89740` | 48 | 99.2 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_897e8.cpp` | `fn_1_897E8` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89910.cpp` | `fn_1_89910` | 268 | 95.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89a1c.cpp` | `fn_1_89A1C` | 132 | 63.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89aa0.cpp` | `fn_1_89AA0` | 84 | 38.8 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89af4.cpp` | `fn_1_89AF4` | 180 | 99.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89ba8.cpp` | `fn_1_89BA8` | 160 | 69.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89c84.cpp` | `fn_1_89C84` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89dc0.cpp` | `fn_1_89DC0` | 168 | 94.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89e68.cpp` | `fn_1_89E68` | 104 | 87.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89ed0.cpp` | `fn_1_89ED0` | 112 | 83.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89f7c.cpp` | `fn_1_89F7C` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8a0a4.cpp` | `fn_1_8A0A4` | 344 | 54.0 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_1bf8b8.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | same vtable dispatch; mwcc loads msg+8 after lis and uses r5 where retail uses r12 |
+| `rel/rel_1bf924.cpp` | `fn_1_1BF924` | 676 | 61.8 | same calls and refcount sequence in retail order; mwcc register allocation and scheduling differ |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFC38` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 68.8 | same 4-slot scan; loop shape and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1BFECC` | 640 | 77.3 | same calls and refcount-free memset; r3 after the void fn_80112E94 is modelled as r18, register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C014C` | 72 | 81.9 | same linear search; loop shape and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C02C0` | 192 | 69.8 | same vtable slot 0x78 call; the dead index search is dropped; register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0380` | 268 | 77.2 | same vtable call and tail; the dead index search is dropped; register allocation differs |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C048C` | 264 | 79.4 | same rect hookup; float pair order and register allocation differ |
+| `rel/rel_1bfecc.cpp` | `fn_1_1C0594` | 3148 | 52.0 | same slot acquisitions, calls and refcounts in retail order; the global at lbl_502AC is read once; register allocation and scheduling differ |
+| `rel/rel_22d8e0.cpp` | `fn_1_22D8E0` | 920 | 71.6 | retail inlines frsqrte Newton sqrt (frsp round trip), sqrtf from fake_tgmath differs in shape; loop register allocation and the saved-register set differ |
+| `rel/rel_22dd48.cpp` | `vvOcclusionAttr_getMetaObject` | 332 | 88.1 | same calls and data, but mwcc reuses r4 and r9 across the fn_80057240 call (register allocation), 88 % |
+| `rel/rel_22dee8.cpp` | `fn_1_22DEE8` | 272 | 89.4 | same call sequence; retail keeps the index and field pointer in other saved registers, so the register allocation differs, 89 % |
+| `rel/rel_22e12c.cpp` | `fn_1_22E12C` | 332 | 91.9 | same shape as vvOcclusionAttr_getMetaObject; register allocation of the once-flag block and of the argument setup differs, 92 % |
+| `rel/rel_22e2cc.cpp` | `fn_1_22E2CC` | 120 | 50.2 | same three calls; retail keeps the object, descriptor and index in r29 to r31 and mwcc uses other registers with an extra address computation, 50 % |
+| `rel/rel_22e42c.cpp` | `vvOcclusionGamecubeBeginAttr_getMetaObject` | 324 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
+| `rel/rel_22e5c4.cpp` | `fn_1_22E5C4` | 240 | 83.2 | retail reads the layout word before its null test and reads low memory on a null allocation (not reproduced, returns 0); the vtable stores are compiled in a different order, 83 % |
+| `rel/rel_22e6dc.cpp` | `vvOcclusionGamecubeAttr_getMetaObject` | 332 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
+| `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 84.5 | same flag test, virtual call and float return; register use in the flag test differs, 84 % |
+| `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
+| `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
