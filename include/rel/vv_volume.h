@@ -26,7 +26,17 @@ struct Pool5D288 {
     u8 pad190[0x1A8 - 0x190];
     u32 nonRefSourceList;   // 0x1A8 (retail lbl_1_bss_5D430)
     u32 sourceList;         // 0x1AC
-    u8 pad1B0[0x264 - 0x1B0];
+    u8 pad1B0[0x1BC - 0x1B0];
+    u32 sourceMeta;         // 0x1BC (retail lbl_1_bss_5D444)
+    u8 pad1C0[0x1F0 - 0x1C0];
+    u32 listenerMeta;       // 0x1F0 (retail lbl_1_bss_5D478)
+    u8 pad1F4[0x21C - 0x1F4];
+    u32 audioContextMeta;   // 0x21C (retail lbl_1_bss_5D4A4)
+    u8 pad220[0x248 - 0x220];
+    u32 waveFileMeta;       // 0x248 (retail lbl_1_bss_5D4D0)
+    u8 pad24C[0x25C - 0x24C];
+    u32 gcStreamingSource;  // 0x25C (retail lbl_1_bss_5D4E4)
+    u8 pad260[0x264 - 0x260];
     u32 waveformData;       // 0x264 (retail lbl_1_bss_5D4EC)
     u8 pad268[0x288 - 0x268];
     u32 source;             // 0x288 (retail lbl_1_bss_5D510)
