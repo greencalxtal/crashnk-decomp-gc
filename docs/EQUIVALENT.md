@@ -3291,3 +3291,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
+| `rel/rel_224060.cpp` | `fn_1_224060` | 324 | 93.5 | register order of the ref/obj pair and the release sequence differs; same calls and refcount ops |
+| `rel/rel_224060.cpp` | `fn_1_2241A4` | 552 | 86.5 | register order of the manager-slot loads and constant reloads; same calls and refs |
+| `rel/rel_224060.cpp` | `fn_1_2244E8` | 100 | 98.8 | only the f1/f3 register assignment of the four float copies differs |
+| `rel/rel_224060.cpp` | `fn_1_22454C` | 584 | 66.7 | retail stores the flags word in intermediate steps (dead stores), constant loads and the loop registers are ordered differently |
