@@ -36,13 +36,14 @@ def struct_self_check():
            "    s32 count;\n"
            "    void (*hooks[2])(int);\n"
            "    u32 cap;\n"
+           "    void** items;\n"
            "};\n")
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "s.cpp"
         p.write_text(src)
         fields = a.parse_structs(p)["DynArrayHdr"]
     assert fields == [(0, 4, "data"), (4, 4, "dtor"), (8, 4, "count"),
-                      (12, 8, "hooks"), (20, 4, "cap")], fields
+                      (12, 8, "hooks"), (20, 4, "cap"), (24, 4, "items")], fields
     print("audit_equiv struct self-check: ok")
 
 

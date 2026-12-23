@@ -326,7 +326,7 @@ def parse_structs(path):
                 count = fp["icount"] or fp["ocount"]
             else:
                 fm = re.match(
-                    r"(?P<type>[\w:]+(?:\s*\*)?)\s*(?P<name>\w+)"
+                    r"(?P<type>[\w:]+(?:\s*\*)*)\s*(?P<name>\w+)"
                     r"(?:\s*\[\s*(?P<count>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
                 if not fm:
                     continue
