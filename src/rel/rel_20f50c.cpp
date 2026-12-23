@@ -8,7 +8,8 @@ extern "C" void fn_1_20F50C() {
     void* m = (void*)lbl_1_bss_5D3C0;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x170, 4);
-    *(unsigned short*)(fn_80056674(m, idx) + 0x14) = 4;
+    u8* first = fn_80056674(m, idx);
+    *(unsigned short*)(first + 0x14) = 4;
     fn_8003A1D4(fn_80056674(m, idx + 1), lbl_1_rodata_176E0);
     fn_8003A1D4(fn_80056674(m, idx + 2), lbl_1_rodata_176E0);
     SceneField* f = (SceneField*)fn_80056674(m, idx + 3);
