@@ -3245,3 +3245,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a42c.cpp` | `__AXSetPBDefault` | 60 | 99.6 | retail stores fields in reverse order and does not touch lpf; C order differs |
 | `sdk/sdk_8017a42c.cpp` | `fn_8017A468` | 508 | 27.6 | zero loops and the per-voice link loop are written as C loops, not the retail unrolled 8-word stores; the inlined __AXSetPBDefault is a call here |
 | `sdk/sdk_8017a668.cpp` | `AXSetVoiceAddr` | 272 | 88.0 | word copy loops are unrolled differently; asserts dropped |
+| `sdk/sdk_8017a9c8.cpp` | `__AXGetCurrentProfile` | 72 | 49.4 | mod and the index reload order differ from retail |
+| `sdk/sdk_8017a9c8.cpp` | `OSGetConsoleType` | 40 | 57.0 | branch layout differs from retail |
+| `sdk/sdk_8017a9c8.cpp` | `ClearArena_8017AA38` | 296 | 0.0 | saved-region branches reordered; same stores and memset calls, different instruction order |
+| `sdk/sdk_8017a9c8.cpp` | `InquiryCallback_8017AB60` | 60 | 0.0 | compare written as an if/else, retail uses the same stores with a different branch layout |
