@@ -3362,3 +3362,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | codegen differs; same record copy into +0x5C/+0x60 and table slot |
 | `rel/rel_288df0.cpp` | `fn_1_288DF0` | 116 | 70.7 | resize codegen differs; same grow fill with {0, 1.0f-frac} and tail erase |
 | `rel/rel_288df0.cpp` | `fn_1_288E64` | 176 | 64.5 | resize codegen differs; same temporary fill, tmp pointer free and tail erase |
+| `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 58.7 | register allocation: the string base and cleared-byte constants land in different registers, two extra address materialisations |
+| `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | destructor inlined through an explicit call: one extra null check and member addresses held in a register |
+| `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
