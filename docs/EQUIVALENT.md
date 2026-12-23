@@ -3587,3 +3587,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_13a70c.cpp` | `fn_1_13A790` | 984 | 25.2 | three-axis loop instead of straight-line code; same normalize and slab math, retail scheduling differs |
 | `rel/rel_13a70c.cpp` | `fn_1_13AB68` | 332 | 22.9 | retail branch arms per axis with stack spills; same squared slab excess |
 | `rel/rel_13a70c.cpp` | `fn_1_13ACB4` | 212 | 29.7 | loop over the three slabs, retail is straight-line with the same tests |
+| `rel/rel_13af40.cpp` | `fn_1_13AFBC` | 140 | 98.3 | 98 pct: same length, register and reload order differ from retail |
+| `rel/rel_13af40.cpp` | `fn_1_13B048` | 104 | 91.9 | 92 pct: same length, scheduling of the list link stores differs |
+| `rel/rel_13af40.cpp` | `fn_1_13B0B0` | 168 | 85.9 | 86 pct: one instruction short; the limit stores are placed after the matrix copy call in our code |
