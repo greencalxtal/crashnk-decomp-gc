@@ -4013,7 +4013,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_22eac0.cpp"),
     Object(Matching, "rel/rel_22f61c.cpp"),
     Object(Matching, "rel/rel_22f7bc.cpp"),
-    Equivalent("rel/rel_22fa64.cpp"),
+    Object(Matching, "rel/rel_22fa64.cpp"),
     Equivalent("rel/rel_22fbfc.cpp"),
 ]
 _engine_lib["objects"] += [
