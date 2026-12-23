@@ -3825,3 +3825,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 61.2 | mwcc lays out the flag-selected erase loops and the 3 pointer-loop tails differently than retail (about 61 % instruction alignment); the erase/unlink sequence is the same |
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
 | `ig/ig_8016a3a0.cpp` | `fn_8016A3F4` | 92 | 48.4 | loop registers differ (retail keeps the items pointer in r5 and counts with bdnz; mwcc allocates r0/r4 differently) |
+| `ig/ig_80169d30.cpp` | `fn_80169D30` | 48 | 81.9 | register allocation differs (mwcc keeps the object in r4, retail reuses r3 and r12); same calls |
