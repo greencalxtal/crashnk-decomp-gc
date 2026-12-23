@@ -3126,3 +3126,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ca74.cpp` | `fn_1_20CA74` | 960 | 94.7 | register allocation and group copy loop codegen |
 | `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
 | `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
+| `rel/rel_2659e8.cpp` | `fn_1_2659E8` | 448 | 79.9 | key hash helper inlines with different register use |
+| `rel/rel_2659e8.cpp` | `fn_1_265BA8` | 272 | 74.8 | key hash helper inlines with different register use |
+| `rel/rel_2659e8.cpp` | `fn_1_265E24` | 408 | 83.4 | register allocation and branch layout in the listener loop |
+| `rel/rel_2659e8.cpp` | `fn_1_265FBC` | 240 | 91.3 | retail passes unused vtable/self registers to fn_1_2325D4; audit only sees shifted addi |
