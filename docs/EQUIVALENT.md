@@ -2925,3 +2925,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_102288.cpp` | `fn_1_102288` | 680 | 94.6 | same stores, calls and refcount handling; scheduling and register allocation differ |
+| `rel/rel_10274c.cpp` | `fn_1_10274C` | 412 | 96.7 | listener position copy load order differs |
+| `rel/rel_10274c.cpp` | `fn_1_1028E8` | 316 | 69.3 | string table base is rematerialised per call instead of kept in a saved register |
+| `rel/rel_10274c.cpp` | `fn_1_102B0C` | 664 | 86.4 | string table base rematerialised and register allocation differs |
+| `rel/rel_10274c.cpp` | `fn_1_102F00` | 88 | 95.2 | argument register move order differs |
+| `rel/rel_103174.cpp` | `fn_1_1031B8` | 280 | 78.7 | handle built with portable shifts instead of retail stack halfword pair |
+| `rel/rel_103348.cpp` | `fn_1_103348` | 56 | 76.7 | handle split with portable shifts instead of retail stack halfword loads |
