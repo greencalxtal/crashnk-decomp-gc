@@ -3246,3 +3246,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_220724.cpp` | `fn_1_22085C` | 172 | 84.2 | loop keeps the element pointer and reloads the list per iteration; mwcc register and addref order differ from retail |
 | `rel/rel_220954.cpp` | `fn_1_X00220954` | 448 | 80.6 | the retail reference-count and null-test order around the two callees differs from the C; equivalent |
 | `rel/rel_220b3c.cpp` | `fn_1_220B3C` | 112 | 85.3 | the float limit and dso stores are reordered by mwcc relative to retail; same stores, equivalent |
+| `rel/rel_220c20.cpp` | `fn_1_220C20` | 416 | 74.1 | mwcc orders the list-drain loop and the handle store differently from retail; same calls, equivalent |
