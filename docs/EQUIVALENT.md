@@ -3300,3 +3300,7 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_80006b40.cpp` | `fn_80006D70` | 144 | 72.1 | same operator new body as fn_80006B8C, retail frame differs |
 | `runtime/runtime_80006b40.cpp` | `fn_80006E00` | 76 | 41.4 | same delete body as fn_80006B40 |
 | `runtime/runtime_80006b40.cpp` | `fn_80006E4C` | 140 | 68.3 | same operator new body as fn_80006B8C, retail frame differs |
+| `runtime/runtime_80006ef0.cpp` | `fn_80006EF0` | 188 | 71.0 | array delete: destroys elements from the end using the 16-byte cookie, then deallocates; dealloc gets no size when flags is 0 as in retail |
+| `runtime/runtime_80006ef0.cpp` | `fn_80007024` | 248 | 34.3 | array construct loop ctor(elem, 1); retail EH cleanup with the dtor argument not reproduced |
+| `runtime/runtime_80006ef0.cpp` | `fn_800071D4` | 256 | 37.6 | array new: writes {size, count} cookie, constructs elements, returns base; retail EH cleanup not reproduced |
+| `runtime/runtime_80006ef0.cpp` | `fn_800072D4` | 556 | 68.9 | wildcard/field matcher, block-by-block transliteration of retail control flow; the NUL guards in the digit and skip loops stop where retail would run past the terminator |
