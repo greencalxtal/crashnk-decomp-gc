@@ -3295,3 +3295,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_224060.cpp` | `fn_1_2241A4` | 552 | 86.5 | register order of the manager-slot loads and constant reloads; same calls and refs |
 | `rel/rel_224060.cpp` | `fn_1_2244E8` | 100 | 98.8 | only the f1/f3 register assignment of the four float copies differs |
 | `rel/rel_224060.cpp` | `fn_1_22454C` | 584 | 66.7 | retail stores the flags word in intermediate steps (dead stores), constant loads and the loop registers are ordered differently |
+| `rel/rel_224930.cpp` | `fn_1_224930` | 592 | 86.1 | register allocation in the inlined push/pop helpers differs; same calls and list operations |
+| `rel/rel_224930.cpp` | `fn_1_224B80` | 880 | 88.7 | register allocation differs; same helper calls, same refcount sequence |
+| `rel/rel_224930.cpp` | `fn_1_224EF0` | 444 | 87.0 | retail reloads the float constants at each use, mwcc keeps them in registers; fn_800AD880 gets 0.0f as its 4th argument where retail passes whatever f1 holds (unset by the caller) |
