@@ -3114,3 +3114,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_ed4fc.cpp` | `fn_1_ED4FC` | 592 | 87.2 | flag word built without the intermediate stack stores and argument load order differs; same values |
 | `rel/rel_210e94.cpp` | `fn_1_210E94` | 448 | 99.6 | only the r3/r4 assignment differs in the final meta+0x3C store |
 | `rel/rel_2112bc.cpp` | `fn_1_2112BC` | 288 | 99.4 | only the r3/r4 assignment differs in the final meta+0x3C store |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 67.9 | instruction order, scheduling and register allocation; same opcodes and data flow |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
+| `rel/rel_2b06a8.cpp` | `fn_1_2B06A8` | 284 | 82.5 | instruction order, scheduling and register allocation; same opcodes and data flow |
+| `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 82.6 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |

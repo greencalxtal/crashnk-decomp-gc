@@ -21449,16 +21449,20 @@ rel/twins/t_2afaa4.cpp:
 	.ctors      start:0x00000914 end:0x00000918
 	.bss        start:0x00067160 end:0x0006716C align:4
 
-auto/tu_2afad4.cpp:
+rel/rel_2afad4.cpp:
 	.text       start:0x002AFAD4 end:0x002B0678
+	.rodata     start:0x0001C2E0 end:0x0001C2F8
+	.data       start:0x00038718 end:0x000388D8
 
 rel/twins/t_2b0678.cpp:
 	.text       start:0x002B0678 end:0x002B06A8
 	.ctors      start:0x00000918 end:0x0000091C
 	.bss        start:0x00067170 end:0x0006717C align:4
 
-auto/tu_2b06a8.cpp:
+rel/rel_2b06a8.cpp:
 	.text       start:0x002B06A8 end:0x002B0FDC
+	.rodata     start:0x0001C2F8 end:0x0001C310
+	.data       start:0x000388D8 end:0x00038A98
 
 rel/twins/t_2b0fdc.cpp:
 	.text       start:0x002B0FDC end:0x002B100C
