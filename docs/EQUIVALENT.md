@@ -2980,3 +2980,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
 | `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 86.0 | global-defaults address is materialised and registers assigned differently |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8648` | 780 | 62.2 | loop strength reduction and address folding differ; the audit flags are addressing forms of the same stores, checked by hand |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8954` | 372 | 88.1 | vertex format word built as a constant instead of bitfield writes |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8AC8` | 144 | 64.9 | bss base address is not kept in one saved register; the flagged addi is that base form |
