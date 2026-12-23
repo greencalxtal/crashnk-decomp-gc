@@ -3901,3 +3901,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 96.3 | register allocation and instruction order differ; same calls, arguments and stores |
 | `ig/ig_8003d11c.cpp` | `fn_8003D264` | 208 | 98.0 | retail keeps one extra register move around the current-thread call |
 | `ig/ig_8003d6d4.cpp` | `fn_8003D6D4` | 204 | 63.6 | retail keeps the data block base in a saved register; register allocation and prologue differ |
+| `auto/tu_1a0b04.cpp` | `fn_1_1A0B04` | 436 | 58.5 | same calls and branch structure as retail, register allocation and frame differ |
+| `auto/tu_1a0b04.cpp` | `fn_1_1A0CB8` | 112 | 64.8 | same calls and dispatch shape, register allocation and frame differ |
+| `auto/tu_1a0d2c.cpp` | `fn_1_1A0D2C` | 48 | 77.5 | same strcmp call, register allocation differs |
+| `auto/tu_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 57.1 | same calls and branch structure, sscanf argument order and packing as retail, register allocation and frame differ |
+| `auto/tu_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 21.5 | same switch targets, vtable stores and release calls, the null checks and the type range test are compiled differently |
+| `auto/tu_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 69.0 | same alloc calls, vtable stores, kind switch and visitor slot, the payload copies are ordered differently, register allocation differs |
+| `auto/tu_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 53.4 | same comparator slot and append copy, the vtable slot load and the boolean are compiled differently |
+| `auto/tu_1a1810.cpp` | `fn_1_1A1810` | 992 | 61.1 | same case bodies in retail address order with the same calls and refcount ops, the rule search and the kind tests are compiled differently |
