@@ -3037,3 +3037,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_20bbdc.cpp` | `fn_1_X0020BBDC` | 240 | 98.1 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
 | `rel/rel_20bdd4.cpp` | `fn_1_20BDD4` | 1064 | 82.2 | same push of the four attributes, render call and retire/pop sequence through the same stacks; register allocation and stack slots of the inlined helpers differ |
 | `rel/rel_20bdd4.cpp` | `fn_1_20C1FC` | 328 | 85.9 | same release, create and virtual calls on the three static handles; address computation and register allocation differ |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F59F8` | 80 | 99.0 | virtual calls through casted slot pointers, register use differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5A48` | 384 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5BC8` | 392 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5D50` | 536 | 95.8 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5F68` | 304 | 87.6 | handle construction and release codegen differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F6098` | 1344 | 93.1 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
