@@ -3922,3 +3922,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8006a894.cpp` | `fn_8006A894` | 188 | 43.5 | retail keeps the name in r6 and selects the default per branch with a different block layout; register numbering differs |
 | `auto/tu_180ee8.cpp` | `fn_1_180FB8` | 868 | 80.3 | same vtable stores, release order and delete test as retail; register allocation differs |
 | `auto/tu_181344.cpp` | `vvActor_getMetaObject` | 340 | 76.9 | same calls, argument values, flag stores and addref/release order as retail; register allocation differs |
+| `auto/tu_1814ec.cpp` | `fn_1_1814EC` | 1036 | 90.0 | same calls, argument values, slot indices and stores as retail; the audit pairs one addi with a neighbouring slot offset (scheduling) and retail loads the cache fields with lwz displacement where ours forms the address first; register allocation differs |
