@@ -2861,3 +2861,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_2262a8.cpp` | `fn_1_226580` | 148 | 76.6 | item reference kept in a register instead of the stack |
 | `rel/rel_226634.cpp` | `fn_1_226634` | 1568 | 82.6 | float register allocation and scheduling; stack slots of the attribute pointers |
 | `rel/rel_226c58.cpp` | `fn_1_X00226C8C` | 480 | 74.4 | references held on the stack in retail; register allocation |
+| `rel/rel_1373f8.cpp` | `fn_1_1373F8` | 684 | 94.0 | register allocation and loop-invariant hoisting order in the block walk |
+| `rel/rel_1373f8.cpp` | `fn_1_1376A4` | 676 | 93.9 | register allocation and scheduling in the block walk |
+| `rel/rel_1373f8.cpp` | `fn_1_137948` | 960 | 93.4 | register allocation and scheduling in the grow/shrink paths |
+| `rel/rel_1373f8.cpp` | `fn_1_137D08` | 532 | 89.1 | register allocation; retail keeps the block end in a separate register before the header test |
+| `rel/rel_137fb8.cpp` | `fn_1_137FB8` | 168 | 95.0 | retail keeps a trailing copy of the block pointer in the empty walk |
+| `rel/rel_138148.cpp` | `fn_1_138148` | 196 | 97.8 | retail has an extra register copy of the allocation result before its null test |
