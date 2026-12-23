@@ -3295,3 +3295,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_28fdd8.cpp` | `fn_1_28FDD8` | 356 | 51.7 | same destructor chain, but mwcc orders the vtable stores and the redundant null re-tests differently (66 vs 89 instr) |
 | `rel/rel_28ff3c.cpp` | `fn_1_28FF3C` | 2388 | 13.9 | retail unrolls nine separate NaN/Inf tests and a 3x4 copy per path (155 vs 597 instr); the scaled temp translation column is zeroed here where retail copies stack garbage |
 | `rel/rel_290890.cpp` | `fn_1_290890` | 216 | 43.6 | retail copies the 12-word result inline; mwcc emits a different sequence (35 vs 54 instr) |
+| `rel/rel_290968.cpp` | `fn_1_290968` | 112 | 96.8 | same dataflow and instruction count, but mwcc assigns different FPRs (register swaps only) |
