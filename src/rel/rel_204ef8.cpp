@@ -25,7 +25,7 @@ struct SmokeDesc {
 };
 
 extern "C" {
-int fn_1_2038BC(SmokeObj* self, SmokeArgs* args);
+u8 fn_1_2038BC(SmokeObj* self, SmokeArgs* args);
 void* fn_8005A648(void* self, u32 size);
 u8* fn_1_1F9FBC(Node* owner, u32 count);
 u32 fn_1_1F9964(Node* owner, void* desc);
@@ -49,10 +49,10 @@ struct Link {
 static inline void resetLists(SmokeObj* self) {
     Link* used = &AT(Link, 0x38);
     Link* live = &AT(Link, 0x40);
-    used->next = used;
-    used->prev = used;
-    live->next = live;
-    live->prev = live;
+    AT(Link*, 0x38) = used;
+    AT(Link*, 0x3C) = used;
+    AT(Link*, 0x40) = live;
+    AT(Link*, 0x44) = live;
     for (u32 i = 0; i < self->count; i++) {
         Link* n = (Link*)(self->particles + i * 0x4C);
         n->next = live->next;
@@ -88,7 +88,7 @@ extern "C" int fn_1_204EF8(SmokeObj* self, SmokeDesc* desc) {
     F(0xD4) = desc->xA0[0];
     F(0xD8) = desc->xA0[1];
     F(0xDC) = desc->xA0[2];
-    for (short i = 0; i < 3; i++) {
+    for (short i = 0; i <= 2; i++) {
         if (lbl_1_rodata_17618 != desc->xA0[i])
             F(0xE0 + i * 4) = lbl_1_rodata_17618;
         else
@@ -125,8 +125,9 @@ extern "C" int fn_1_204EF8(SmokeObj* self, SmokeDesc* desc) {
         AT(u32, 0x100) &= ~2;
     else
         AT(u32, 0x100) |= 2;
-    Node* bounds = desc->bounds;
-    if (bounds) self->bounds = bounds;
+    // NodeRef assignment takes the reference itself; a temporary NodeRef would
+    // drop one on destruction.
+    if (desc->bounds) self->bounds = *(NodeRef*)&desc->bounds;
     if (AT(u8, 0x8C) && self->bounds.p == 0) {
         NodeRef sphere(fn_800ACECC(fn_8005A8B4(self)));
         float life = F(0xF4) / F(0xF8) + (F(0xF4) - F(0xEC)) / F(0xF0);
