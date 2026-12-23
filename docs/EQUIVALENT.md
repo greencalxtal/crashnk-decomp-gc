@@ -2859,3 +2859,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1373f8.cpp` | `fn_1_1376A4` | 676 | 93.9 | register allocation and scheduling in the block walk |
 | `rel/rel_1373f8.cpp` | `fn_1_137948` | 960 | 93.4 | register allocation and scheduling in the grow/shrink paths |
 | `rel/rel_1373f8.cpp` | `fn_1_137D08` | 532 | 89.1 | register allocation; retail keeps the block end in a separate register before the header test |
+| `rel/rel_137fb8.cpp` | `fn_1_137FB8` | 168 | 95.0 | retail keeps a trailing copy of the block pointer in the empty walk |
