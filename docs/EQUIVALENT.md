@@ -3633,3 +3633,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e12c.cpp` | `fn_1_22E12C` | 332 | 91.9 | same shape as vvOcclusionAttr_getMetaObject; register allocation of the once-flag block and of the argument setup differs, 92 % |
 | `rel/rel_22e2cc.cpp` | `fn_1_22E2CC` | 120 | 50.2 | same three calls; retail keeps the object, descriptor and index in r29 to r31 and mwcc uses other registers with an extra address computation, 50 % |
 | `rel/rel_22e42c.cpp` | `vvOcclusionGamecubeBeginAttr_getMetaObject` | 324 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
+| `rel/rel_22e5c4.cpp` | `fn_1_22E5C4` | 240 | 83.2 | retail reads the layout word before its null test and reads low memory on a null allocation (not reproduced, returns 0); the vtable stores are compiled in a different order, 83 % |
