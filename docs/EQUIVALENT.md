@@ -3585,3 +3585,12 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
 | `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 72.3 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
 | `cri/cri_801a15a4.cpp` | `fn_801A15A4` | 144 | 84.2 | vtable call results kept in different registers than retail (r29/r30, r3/r4 swaps), same semantics |
+| `cri/cri_801a1644.cpp` | `fn_801A1660` | 124 | 58.9 | pending-word scan is the shared stmPump helper, so the loop layout differs |
+| `cri/cri_801a1644.cpp` | `adxstmf_stat_exec` | 536 | 83.0 | slot state machine written with shared helpers; branch and temporary layout differs |
+| `cri/cri_801a1644.cpp` | `fn_801A18F4` | 1016 | 87.7 | read pump written as early returns; branch order and temporaries differ |
+| `cri/cri_801a1644.cpp` | `fn_801A1CEC` | 72 | 26.7 | negative-size branch uses C division for the sector count (same value as the retail shift and round sequence) |
+| `cri/cri_801a1644.cpp` | `fn_801A1D40` | 300 | 82.6 | stop, reset and end sequence folded into helpers |
+| `cri/cri_801a1644.cpp` | `fn_801A1EDC` | 136 | 75.9 | start code shared with fn_801A1F64 through stmStart |
+| `cri/cri_801a1644.cpp` | `fn_801A1F64` | 132 | 39.8 | start code shared with fn_801A1EDC through stmStart with limit 0xFFFF |
+| `cri/cri_801a1644.cpp` | `fn_801A1FE8` | 28 | 41.4 | null-file test written as an early return |
+| `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
