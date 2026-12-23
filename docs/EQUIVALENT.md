@@ -3367,3 +3367,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
 | `rel/rel_190894.cpp` | `fn_1_190894` | 340 | 82.4 | register allocation and stack frame differ (same calls, offsets, refcount order) |
 | `rel/rel_190a3c.cpp` | `fn_1_190A3C` | 208 | 78.8 | register allocation and frame differ (same calls and stores in the same order) |
+| `rel/rel_190bb4.cpp` | `fn_1_190BB4` | 332 | 87.0 | register allocation and stack frame differ (same calls, offsets, refcount order) |
