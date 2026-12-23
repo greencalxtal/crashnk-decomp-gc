@@ -3537,3 +3537,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150C68` | 188 | 56.3 | same frame and register allocation difference as fn_1_150A6C; same single allocation path |
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
+| `ig/ig_801aab38.cpp` | `fn_801AAB38` | 436 | 79.2 | retail inlines the mode 0 and mode 1 bodies with their own register use; the shared chan_take helper orders the loads and stores differently |
