@@ -22,16 +22,21 @@
  * It starts at payload - 4, or at payload - 12 when `bit` of the header at
  * payload - 4 is set. Only the long form has `w4`, `extra` and `eflag`.
  *
- * Metrowerks allocates bitfields from the most significant bit. Member names
- * pad4/f24/w4/eflag are placeholders: their meaning is unknown. */
+ * Metrowerks allocates bitfields from the most significant bit. The names
+ * come from how fn_8001B060 / fn_8001B618 use the fields. */
 typedef struct igArenaBlock {
-    igU32 pad4 : 4;   /* unknown, high nibble */
-    igU32 size : 20;  /* low 20 bits of the byte size */
-    igU32 f24  : 7;   /* unknown */
-    igU32 bit  : 1;   /* 1 = long header, size spans `extra` too */
-    igU32 w4;         /* unknown word at +4 */
-    igU16 extra : 12; /* high bits of the size (added as extra << 20) */
-    igU16 eflag : 4;  /* unknown */
+    igU32 pad4 : 4;      /* low 3 bits: header words before the tail - 1 */
+    igU32 size : 20;     /* low 20 bits of the byte size */
+    igU32 poolLo : 5;    /* memory pool index, low 5 bits */
+    igU32 small : 1;     /* 1 = item of a small-block page */
+    igU32 smallLong : 1; /* small item: page offset is 6 bytes back, not 4 */
+    igU32 bit : 1;       /* 1 = long header, size spans `extra` too */
+    igU32 w4;            /* unknown word at +4 */
+    igU32 extra : 12;    /* high bits of the size (added as extra << 20) */
+    igU32 poolHi : 12;   /* memory pool index, bits above poolLo */
+    igU32 unkB : 1;
+    igU32 external : 1;  /* 1 = freed through the system allocator */
+    igU32 unkB2 : 6;
 } igArenaBlock;
 
 IG_STATIC_ASSERT(sizeof(igArenaBlock) == 12, igarenablock_is_12_bytes);
@@ -93,7 +98,7 @@ class igArenaMemoryPool : public igObject {
 public:
     igU32 getMemorySize(void* ptr) const;
 
-    virtual void vf_050();
+    virtual igU8 vf_050(igU32 size, igS32 flag); /* try to free memory */
     virtual void vf_054();
     virtual void vf_058();
     virtual void vf_05C();

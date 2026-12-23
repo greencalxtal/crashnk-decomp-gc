@@ -2912,3 +2912,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
 | `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
+| `ig/ig_8001b060.cpp` | `fn_8001B060` | 200 | 88.4 | register allocation and instruction order in the pool index decode |
+| `ig/ig_8001b2f8.cpp` | `fn_8001B2F8` | 360 | 96.2 | register allocation and string address setup order |
+| `ig/ig_8001b618.cpp` | `fn_8001B618` | 3052 | 81.3 | register allocation and block layout; audit constant and li differences are aligner pairing, same values (0xAAAAAAAF/0xBBBBBBBF sentinels, 12/4 header size) |
