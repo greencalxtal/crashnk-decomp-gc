@@ -2999,3 +2999,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ba674.cpp` | `fn_1_1BAB9C` | 464 | 88.2 | register and address reuse across the eight inlined stream reads |
 | `rel/rel_1ba674.cpp` | `fn_1_1BAD6C` | 408 | 81.9 | retail addresses the globals from one bss base and inlines the array constructor |
 | `rel/rel_1ba674.cpp` | `fn_1_1BAF04` | 272 | 74.2 | inlined find functor keeps its captures on the stack; plain loop here |
+| `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 86.0 | global-defaults address is materialised and registers assigned differently |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8648` | 780 | 62.2 | loop strength reduction and address folding differ; the audit flags are addressing forms of the same stores, checked by hand |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8954` | 372 | 88.1 | vertex format word built as a constant instead of bitfield writes |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8AC8` | 144 | 64.9 | bss base address is not kept in one saved register; the flagged addi is that base form |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E90B8` | 384 | 98.5 | register allocation and indexed load form |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92BC` | 64 | 92.2 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92FC` | 64 | 92.2 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E933C` | 252 | 97.7 | indexed load form and register allocation |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E9454` | 148 | 96.6 | current-buffer load uses add plus lwz instead of addi plus lwzx |
