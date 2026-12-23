@@ -14281,7 +14281,7 @@ rel/rel_1de8b8.cpp:
 rel/twins/t_1dea14.cpp:
 	.text       start:0x001DEA14 end:0x001DEA68
 
-auto/tu_1dea68.cpp:
+rel/rel_1dea68.cpp:
 	.text       start:0x001DEA68 end:0x001DEBE8
 
 rel/twins/t_1debe8.cpp:
@@ -14293,7 +14293,7 @@ rel/twins/t_1dec28.cpp:
 rel/twins/t_1decc0.cpp:
 	.text       start:0x001DECC0 end:0x001DECE8
 
-auto/tu_1dece8.cpp:
+rel/rel_1dece8.cpp:
 	.text       start:0x001DECE8 end:0x001DEE34
 
 rel/twins/t_1dee34.cpp:
@@ -14302,19 +14302,19 @@ rel/twins/t_1dee34.cpp:
 rel/rel_1dee88.cpp:
 	.text       start:0x001DEE88 end:0x001DEEE4
 
-auto/tu_1deee4.cpp:
+rel/rel_1deee4.cpp:
 	.text       start:0x001DEEE4 end:0x001DF1AC
 
 rel/twins/t_1df1ac.cpp:
 	.text       start:0x001DF1AC end:0x001DF1D4
 
-auto/tu_1df1d4.cpp:
+rel/rel_1df1d4.cpp:
 	.text       start:0x001DF1D4 end:0x001DF330
 
 rel/twins/t_1df330.cpp:
 	.text       start:0x001DF330 end:0x001DF384
 
-auto/tu_1df384.cpp:
+rel/rel_1df384.cpp:
 	.text       start:0x001DF384 end:0x001DF634
 
 rel/twins/t_1df634.cpp:
@@ -14326,7 +14326,7 @@ rel/twins/t_1df674.cpp:
 rel/twins/t_1df70c.cpp:
 	.text       start:0x001DF70C end:0x001DF734
 
-auto/tu_1df734.cpp:
+rel/rel_1df734.cpp:
 	.text       start:0x001DF734 end:0x001DF880
 
 rel/twins/t_1df880.cpp:
@@ -14338,7 +14338,7 @@ rel/twins/t_1df8d4.cpp:
 rel/twins/t_1df96c.cpp:
 	.text       start:0x001DF96C end:0x001DF994
 
-auto/tu_1df994.cpp:
+rel/rel_1df994.cpp:
 	.text       start:0x001DF994 end:0x001DFAE0
 
 rel/twins/t_1dfae0.cpp:
@@ -14350,14 +14350,17 @@ rel/twins/t_1dfb74.cpp:
 rel/twins/t_1dfc0c.cpp:
 	.text       start:0x001DFC0C end:0x001DFC34
 
-auto/tu_1dfc34.cpp:
+rel/rel_1dfc34.cpp:
 	.text       start:0x001DFC34 end:0x001DFD80
 
 rel/twins/t_1dfd80.cpp:
 	.text       start:0x001DFD80 end:0x001DFDD4
 
-auto/tu_1dfdd4.cpp:
-	.text       start:0x001DFDD4 end:0x001DFF20
+rel/rel_1dfdd4.cpp:
+	.text       start:0x001DFDD4 end:0x001DFE30
+
+auto/tu_1dfe30.cpp:
+	.text       start:0x001DFE30 end:0x001DFF20
 
 rel/twins/t_1dff20.cpp:
 	.text       start:0x001DFF20 end:0x001DFF48
