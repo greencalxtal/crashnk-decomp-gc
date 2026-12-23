@@ -3252,3 +3252,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_18afbc.cpp` | `fn_1_18AFBC` | 332 | 81.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
 | `rel/rel_18b16c.cpp` | `fn_1_18B16C` | 120 | 50.2 | retail keeps base, metaobject and count in r29-r31 across calls (larger frame, _savegpr_29); same calls and arguments |
 | `rel/rel_18b2a4.cpp` | `fn_1_18B2A4` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18b524.cpp` | `fn_1_18B524` | 272 | 76.0 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail; a failed allocation returns 0 where retail loads a stray word (unreached) |
