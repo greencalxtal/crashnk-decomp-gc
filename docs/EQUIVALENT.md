@@ -3529,3 +3529,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_a0214.cpp` | `fn_1_A04E8` | 852 | 53.0 | same iterator walk, distance threshold, cursor advance over the stage table and fn_1_9F264 update; nested walk restructured by mwcc; unset FP and stack slots written as 0 |
 | `rel/rel_a0910.cpp` | `fn_1_A0910` | 332 | 42.4 | same stage-entry copy and cos/sin rotation as retail; unset w components and stack slot written as 0; mwcc FP save area differs |
 | `rel/rel_a0910.cpp` | `fn_1_A0A5C` | 808 | 0.0 | same nearest-record search over the stage table and object list, same output block as A0910; mwcc restructures the nested walk and the record loop; unset slots written as 0 |
+| `rel/rel_a0efc.cpp` | `fn_1_A0EFC` | 788 | 48.2 | same four-stage record search, list walk, max-distance choice and cos/sin output as retail; mwcc loop shape and register use differ; unset w components and stack slot written as 0 |
