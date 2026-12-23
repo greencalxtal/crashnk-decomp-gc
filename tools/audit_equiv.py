@@ -505,6 +505,8 @@ def rebase_pooled(insns, symbols, named):
         return sym, total
 
     for ins in insns:
+        if ins.target:
+            base.clear()  # reached from elsewhere: the pooled base is not the fall-through one
         mnem = base_mnemonic(ins.mnem)
         d, regs = first_reg(ins.ops), registers(ins.ops)
         new = None
@@ -937,9 +939,8 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                 rconst[(norm_call(ins.call), args)] += 1
     for i, ins in enumerate(mine):
         if ins.call and not IGNORE_CALL.match(ins.call):
-            args = arg_constants(mine, i)
-            if any(a is not None for a in args):
-                mconst[(norm_call(ins.call), args)] += 1
+            # all-unknown calls stay: they are the compatible candidates below
+            mconst[(norm_call(ins.call), arg_constants(mine, i))] += 1
     for key in sorted(set(rconst) - set(mconst), key=str):
         # only report a constant mismatch when ours calls the same target and
         # both sides know the value of an argument register that differs; a
