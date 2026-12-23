@@ -3613,3 +3613,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e0b24.cpp` | `fn_1_1E0B24` | 1140 | 84.9 | equivalent, not byte-matched: push/pop list helpers and register reuse across calls differ from retail |
 | `rel/rel_1e052c.cpp` | `fn_1_1E052C` | 752 | 81.6 | equivalent, not byte-matched: push/pop list helpers and channel store order differ in register use |
 | `rel/rel_1e052c.cpp` | `fn_1_1E081C` | 180 | 60.3 | equivalent, not byte-matched: s64 return pair built in C |
+| `rel/rel_186eb0.cpp` | `fn_1_186EB0` | 68 | 75.2 | operand order of the rodata constant store differs from retail |
+| `rel/rel_186eb0.cpp` | `fn_1_186F1C` | 84 | 75.4 | register allocation of the three float copies differs |
+| `rel/rel_186eb0.cpp` | `fn_1_186FB8` | 12 | 96.0 | register allocation of the two stores differs |
+| `rel/rel_186eb0.cpp` | `fn_1_186FC4` | 12 | 96.0 | register allocation of the two stores differs |
+| `rel/rel_186eb0.cpp` | `fn_1_186FD0` | 88 | 50.5 | span computed with 32-bit borrow ops; scheduling differs from retail subfc/subfe |
+| `rel/rel_187528.cpp` | `fn_1_187528` | 188 | 89.4 | vtable and holder-release store order differs from retail |
+| `rel/rel_1877ac.cpp` | `fn_1_1877AC` | 120 | 50.2 | retail keeps the meta and the table pointer in other registers; the count is reused in a different order |
+| `rel/rel_187ab0.cpp` | `fn_1_187AB0` | 204 | 93.7 | cached-global load and field store scheduling differ |
+| `rel/rel_187ebc.cpp` | `fn_1_187EBC` | 188 | 89.4 | holder release inlined with a different register order |
+| `rel/rel_188148.cpp` | `fn_1_188148` | 224 | 94.3 | field-5 and field-7 lookups scheduled in a different order |
+| `rel/rel_1884b4.cpp` | `fn_1_1884B4` | 204 | 93.7 | cached-global load and field store scheduling differ |
