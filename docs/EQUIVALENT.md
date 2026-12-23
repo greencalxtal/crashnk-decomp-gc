@@ -3779,3 +3779,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 68.1 | retail keeps the result in r31 and branches around it; the compare and strcmp are the same |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | retail has an unreachable store after its unconditional branch that is not emitted; the float limits, the zero store and the registration call are the same |
 | `rel/rel_1c9874.cpp` | `fn_1_1C9874` | 384 | 78.5 | retail reads first+0x14 without a null check (shortcut, guarded here) and register allocation differs; same calls, tag and refcount releases |
+| `rel/rel_26e7a4.cpp` | `fn_1_26E7A4` | 264 | 99.8 | every store is in retail order; mwcc swaps two register pairs (r6/r7, r0/r7) |
+| `rel/rel_26e7a4.cpp` | `fn_1_26E8AC` | 108 | 96.3 | retail repeats the null test (second beq on the same cr0), mwcc folds it away |
+| `rel/rel_26e990.cpp` | `fn_1_26E990` | 100 | 89.4 | twelve float copies, mwcc uses other FPR pairs than the retail lfs f1/f0 interleave |
+| `rel/rel_26e990.cpp` | `fn_1_26E9F4` | 120 | 71.0 | same vtable slot call and tail call, mwcc picks other registers and frame |
+| `rel/rel_26e990.cpp` | `fn_1_26EA6C` | 2788 | 3.0 | retail three triangle loops are one helper here (tri_contact, tri_step, sweep_hits/list/pairs): same callees and argument order, frame and register allocation differ |
+| `rel/rel_26e990.cpp` | `fn_1_26F550` | 224 | 57.4 | same callback test and pair push, branch layout and registers differ |
