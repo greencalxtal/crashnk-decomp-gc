@@ -3544,3 +3544,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_144b44.cpp` | `fn_1_144B44` | 76 | 96.8 | register use and frame layout differ; same call sequence and return value |
 | `rel/rel_144b98.cpp` | `fn_1_144BDC` | 152 | 54.5 | branch layout and the discarded second fn_8003D81C result differ; same calls and return values |
 | `rel/rel_144cc4.cpp` | `fn_1_144CC4` | 128 | 69.5 | argument register reuse differs; same two slot calls and the separator append |
+| `rel/rel_144d74.cpp` | `fn_1_144D74` | 432 | 72.2 | loop and branch layout differ; same vtable calls, flag handling and sums |
+| `rel/rel_144d74.cpp` | `fn_1_144F24` | 84 | 88.5 | register allocation differs; same two slot calls |
+| `rel/rel_144d74.cpp` | `fn_1_144F78` | 188 | 72.1 | release order and register use differ; same calls and state updates |
