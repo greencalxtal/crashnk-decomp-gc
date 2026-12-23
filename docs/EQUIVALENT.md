@@ -3689,3 +3689,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
+| `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 99.5 | same calls and offsets; mwcc picks r5/r12 for the vtable load differently (4 register swaps, 99.5 %) |
