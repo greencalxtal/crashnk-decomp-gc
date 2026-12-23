@@ -3134,3 +3134,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_206ba0.cpp` | `fn_1_206BA0` | 436 | 98.9 | same stores and releases; array-header release addressing differs |
 | `rel/rel_207118.cpp` | `fn_1_207118` | 380 | 98.8 | same stores and releases; array-header release addressing differs |
 | `rel/rel_2074a4.cpp` | `fn_1_2074A4` | 228 | 90.5 | same calls and float math; saved register assignment and max-helper stack use differ |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CDCC` | 308 | 76.5 | the list cursor stays in registers where retail keeps it in the frame |
+| `rel/rel_16cdcc.cpp` | `fn_1_16CF00` | 1368 | 80.8 | register allocation and the aligned byte-copy loop shape of the inlined bit reader |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D458` | 284 | 95.7 | register allocation in the inlined list insert and the order of the id load |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D574` | 1040 | 81.7 | register allocation, cursor in registers and the aligned byte-copy loop shape of the inlined bit reader |
+| `rel/rel_16cdcc.cpp` | `fn_1_16D984` | 860 | 80.3 | register allocation and the aligned byte-copy loop shape of the inlined bit reader |
