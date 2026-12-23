@@ -3368,3 +3368,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_193c08.cpp` | `fn_1_193C08` | 340 | 77.7 | same calls, offsets and refcount sequence as fn_1_18A390; register allocation and stack frame differ |
 | `rel/rel_193f60.cpp` | `fn_1_193F60` | 340 | 77.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ |
 | `rel/rel_194f7c.cpp` | `fn_1_194F7C` | 340 | 77.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ |
+| `rel/rel_194638.cpp` | `fn_1_194638` | 332 | 81.1 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ with the igCompoundMetaField getter |
