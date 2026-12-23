@@ -3483,3 +3483,7 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_8016338c.cpp` | `inflate_codes` | 2364 | 91.9 | zlib 1.1.3 inflate_codes; same instructions, retail jumps through the separate table jumptable_80222FFC and references the same message strings (lbl_80222FC8/lbl_80222FE4), ours uses the compiler-emitted switch table |
 | `zlib/zlib_8016338c.cpp` | `fn_80163DC8` | 52 | 68.4 | zlib 1.1.3 inflate_codes_free; same calls, register allocation of the z pointer differs (retail keeps c in r0) |
 | `zlib/zlib_8016338c.cpp` | `inflate_fast` | 1452 | 84.1 | zlib 1.1.3 inflate_fast with the -O4,p unrolled byte loads as retail; register allocation differs (304 of 363 instructions exact) |
+| `rel/rel_190894.cpp` | `fn_1_190894` | 340 | 82.4 | register allocation and stack frame differ (same calls, offsets, refcount order) |
+| `rel/rel_190a3c.cpp` | `fn_1_190A3C` | 208 | 78.8 | register allocation and frame differ (same calls and stores in the same order) |
+| `rel/rel_190bb4.cpp` | `fn_1_190BB4` | 332 | 87.0 | register allocation and stack frame differ (same calls, offsets, refcount order) |
+| `rel/rel_190f70.cpp` | `fn_1_190F70` | 332 | 86.6 | register allocation and stack frame differ (same calls, offsets, refcount order) |
