@@ -28,6 +28,21 @@ def main():
     split_addi_self_check()
     sda21_self_check()
     pooled_base_self_check()
+    member_self_check()
+
+
+def member_self_check():
+    funcs = {"readFile__9igIGBFileFPCc": 1, "__dt__Q23Gap4ListFv": 2,
+             "get__1AFv": 3, "get__1BCFv": 4, "strstr__FPCcPCc": 5}
+    assert a.find_function(funcs, "igIGBFile::readFile") == 1
+    assert a.find_function(funcs, "readFile") == 1
+    assert a.find_function(funcs, "Gap::List::~List") == 2
+    assert a.find_function(funcs, "B::get") == 4
+    assert a.find_function(funcs, "get") is None  # ambiguous
+    assert a.find_function(funcs, "strstr") == 5
+    assert a.operand_symbols("igIGBFile::readFile") == ["igIGBFile::readFile"]
+    assert a.norm_call("igIGBFile::readFile") == a.norm_call("readFile__9igIGBFileFPCc")
+    print("audit_equiv member name self-check: ok")
 
 
 def sda21_self_check():

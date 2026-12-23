@@ -129,8 +129,12 @@ s32 fn_1_1B1AC4(void* a, void* b) {
 
 void* fn_1_1B1C04(void* arg) {
     if (lbl_1_bss_502AC == 0) {
-        void* p = vcall(arg, 0x1C, 0x38C);
-        lbl_1_bss_502AC = p ? (u32)fn_1_1B1C78(p, arg) : 0;
+        void** vt = *(void***)arg;
+        void* p = ((VirtFn)vt[7])(arg, 0x38C);
+        if (p != NULL) {
+            p = fn_1_1B1C78(p, arg);
+        }
+        lbl_1_bss_502AC = (u32)p;
     }
     return (void*)lbl_1_bss_502AC;
 }
