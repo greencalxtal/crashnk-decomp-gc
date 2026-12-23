@@ -3049,3 +3049,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_215128.cpp` | `fn_1_215128` | 392 | 99.4 | register allocation only: r29-r31 (self, stream list, command name) are rotated |
 | `rel/rel_21569c.cpp` | `fn_1_21569C` | 76 | 88.2 | scheduling only: retail loads the ARAM size before the base is stored |
 | `rel/rel_21569c.cpp` | `fn_1_2156E8` | 356 | 99.9 | register allocation only: the pool is in r27 instead of r28 |
+| `rel/rel_50884.cpp` | `fn_1_508D4` | 160 | 94.6 | same flag, speed and kind tests; bool materialisation differs |
+| `rel/rel_50884.cpp` | `fn_1_509D0` | 232 | 93.9 | same calls and tests; bool materialisation differs |
+| `rel/rel_50884.cpp` | `fn_1_50AB8` | 232 | 61.4 | same scaled vector stored to the widget; retail stack copies of the vector not reproduced |
+| `rel/rel_50884.cpp` | `fn_1_50BA0` | 44 | 84.5 | same byte selection; register use differs |
+| `rel/rel_50884.cpp` | `fn_1_50C50` | 316 | 96.8 | same list scan; fn_1_4E498 argument loads scheduled differently (audit li 0x10/0xff is order only) |
+| `rel/rel_50884.cpp` | `fn_1_50E00` | 1112 | 74.1 | same slide state machine, tunables and calls; vector temporaries laid out differently |
+| `rel/rel_50884.cpp` | `fn_1_51298` | 112 | 99.9 | same code; constant relocation only |
+| `rel/rel_50884.cpp` | `fn_1_51318` | 84 | 100.0 | same clamp; constant relocation only |
+| `rel/rel_50884.cpp` | `fn_1_5136C` | 76 | 60.5 | same clamped ratio; float register colouring differs |
+| `rel/rel_50884.cpp` | `fn_1_5140C` | 164 | 93.7 | same three tests; bool materialisation differs |
