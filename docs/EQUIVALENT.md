@@ -3065,3 +3065,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2038bc.cpp` | `fn_1_2038BC` | 1272 | 99.2 | same calls; register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203DB4` | 116 | 87.4 | same stores per particle; loop register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
+| `rel/rel_1f49c4.cpp` | `fn_1_1F49C4` | 480 | 96.6 | register allocation and scheduling in the 31-word particle copy loop; same calls and stores |
