@@ -3018,6 +3018,16 @@ near zero even for identical instruction sequences.
 | `rel/rel_21fa28.cpp` | `fn_1_21FA28` | 2292 | 95.7 | same calls, slot calls and refcounting in the same order; the inlined reference release and temporary stack slots differ |
 | `rel/rel_220368.cpp` | `fn_1_220368` | 956 | 77.4 | same lookup, creation and drain calls; register and stack slot allocation and the reference temporaries differ |
 | `rel/rel_1d634c.cpp` | `fn_1_1D634C` | 444 | 98.2 | register allocation and loop address operand order only |
+| `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | register allocation; retail also has an unreachable store (null handle refcount bump) after each handle clear, omitted |
+| `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 98.9 | destructor written as a free function; register allocation differs |
+| `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 67.6 | retail keeps the string base in a third saved register (savegpr_29 frame); same calls and arguments |
+| `rel/rel_1db248.cpp` | `fn_1_1DB248` | 64 | 99.4 | register/scheduling difference |
+| `rel/rel_1db248.cpp` | `fn_1_1DB288` | 48 | 98.3 | floats written through the extern .bss base instead of file statics |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 90.8 | register allocation and reload order |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 79.2 | register allocation (retail uses savegpr_24 frame) and evaluation order of the 64-bit time |
+| `rel/rel_1db530.cpp` | `fn_1_1DB530` | 476 | 99.5 | register assignment of the two list-head addresses and the vtable address |
+| `rel/rel_1db8ec.cpp` | `fn_1_X001DB8EC` | 168 | 77.7 | retail keeps the string base in a third saved register (savegpr_29 frame); same calls and arguments |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 95.5 | constant load order and register allocation in the description fill |
 | `rel/rel_1deee4.cpp` | `__dt__8Cls29024Fv` | 532 | 99.1 | array release in the inlined SceneBase destructor loads the header pointer in another form (one instruction shorter); same count decrement and free |
 | `rel/rel_1d73fc.cpp` | `fn_1_1D73FC` | 436 | 92.7 | same calls, loop and lazy +0x3C handle as retail; differs in register allocation and prologue saved-register count; the fourth vector float is retail's uninitialised f31 |
 | `rel/rel_2531e4.cpp` | `fn_1_2531E4` | 132 | 85.6 | loop register/scheduling differences only |
