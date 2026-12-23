@@ -3824,3 +3824,7 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_801643a8.cpp` | `fn_80164C20` | 1360 | 81.9 | huft_build: same zlib 1.1.3 inftrees algorithm as the REL copy fn_1_143FA0; register allocation and subi/addi forms differ |
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 61.2 | mwcc lays out the flag-selected erase loops and the 3 pointer-loop tails differently than retail (about 61 % instruction alignment); the erase/unlink sequence is the same |
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
+| `rel/rel_21ab94.cpp` | `fn_1_21ABCC` | 684 | 0.0 | mwcc inlines the static emit_node helper (375 insns vs 171 retail); same list walk, vtable slots and merge order |
+| `rel/rel_21ab94.cpp` | `fn_1_21AE78` | 328 | 81.6 | register allocation of the r31 chain loop (81.6 percent); same calls and stores |
+| `rel/rel_21ab94.cpp` | `fn_1_21AFC0` | 116 | 74.8 | self is forwarded in r3 to fn_8005A8B4 explicitly and the global load is folded into lwz; same calls |
+| `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 88.1 | retail keeps the decremented refcount in a register for the mask test, mwcc reloads it (88 percent); same calls and effect |
