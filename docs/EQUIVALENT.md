@@ -3849,3 +3849,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 88.1 | retail keeps the decremented refcount in a register for the mask test, mwcc reloads it (88 percent); same calls and effect |
 | `rel/rel_21b16c.cpp` | `fn_1_21B16C` | 484 | 77.4 | retail reuses r28 and r31 in another order (9 register swaps, 77.4 percent); same calls and pool update |
 | `rel/rel_21b16c.cpp` | `fn_1_21B3B8` | 1964 | 76.0 | mwcc emits fmadds where the C is a multiply then add, and the normalise tests differ in register use (76 percent); same branches and frame |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE4A4` | 976 | 66.4 | refcount header release (p-8/p-4) and list walk scheduled in different registers, same calls |
+| `rel/rel_1ee4a4.cpp` | `fn_1_1EE874` | 228 | 78.8 | same stores and releases, register allocation differs (r28/r31 swaps) |
+| `rel/rel_1ee960.cpp` | `fn_1_1EE960` | 304 | 54.2 | return and vtable-call register schedule differs, same calls and fields |
+| `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 99.2 | register allocation differs, same call and offsets |
+| `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 90.0 | loop scheduling and register choice differ, same releases and zeroing |
+| `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 96.7 | register allocation differs in the vtable loop, same calls |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EECB8` | 828 | 67.7 | slot clear loop indexes with an induction pointer in retail, here indexed, same stores |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EEFF4` | 104 | 88.1 | register allocation differs, same calls |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF064` | 428 | 67.4 | branch layout and register allocation differ, same calls and vtable slots |
+| `rel/rel_1ef064.cpp` | `fn_1_1EF210` | 416 | 58.8 | register allocation differs, same calls and result test |
