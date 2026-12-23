@@ -3833,3 +3833,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_2d809c.cpp` | `fn_1_2D8728` | 532 | 79.3 | register allocation differs (79.3 % of bytes); same loops, same calls and the same sum and max updates |
 | `rel/rel_2d809c.cpp` | `fn_1_2D893C` | 592 | 77.2 | retail keeps the visit counter address in r30; C reloads it at each use, so the addi operand differs. Same control flow and calls |
 | `rel/rel_2d809c.cpp` | `fn_1_2D8B8C` | 716 | 92.2 | register allocation and float spill slots differ (92.2 % of bytes); same loops, same qhull calls and the same accumulators |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD100` | 284 | 71.4 | qh_getcenter written from the field semantics; retail codegen (register allocation, float-to-int tricks) differs |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD21C` | 364 | 44.3 | dot product with RANDOMdist jitter; retail uses different load scheduling and a 2^52 conversion, C casts used instead |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD388` | 804 | 59.4 | qh_gausselem; pivot swap and elimination loop same, instruction order and addressing differ |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD6AC` | 736 | 38.5 | qh_backnormal; same back substitution, retail register and loop shape differs |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD98C` | 1032 | 69.0 | qh_findbestnew; control flow matches, retail constants and branch layout differ |
+| `rel/rel_2bd100.cpp` | `fn_1_2BDD94` | 912 | 62.5 | neighbour search helper; control flow matches, set-update addressing differs |
