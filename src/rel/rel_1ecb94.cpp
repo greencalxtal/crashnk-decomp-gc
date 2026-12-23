@@ -14,15 +14,7 @@ u8* fn_1_1ECBDC(u8* self);
 #define word(off) (*(u32*)(self + (off)))
 #define vtab(t) (*(char**)self = (t))
 
-extern "C" u8* fn_1_1ECB94(u8* self) {
-    fn_1_1ECBDC(self);
-    vtab(lbl_1_data_2B4A8);
-    word(0x230) = 0;
-    word(0x234) = 0;
-    return self;
-}
-
-extern "C" u8* fn_1_1ECBDC(u8* self) {
+static inline void initBase(u8* self) {
     __ct__8igObjectFv(self);
     vtab(lbl_8021DCA8);
     word(0x1C) = 0;
@@ -57,6 +49,18 @@ extern "C" u8* fn_1_1ECBDC(u8* self) {
     word(0x150) = 0;
     fn_800A66FC(self + 0x158);
     fn_800A66FC(self + 0x198);
+}
+
+extern "C" u8* fn_1_1ECB94(u8* self) {
+    fn_1_1ECBDC(self);
+    vtab(lbl_1_data_2B4A8);
+    word(0x230) = 0;
+    word(0x234) = 0;
+    return self;
+}
+
+extern "C" u8* fn_1_1ECBDC(u8* self) {
+    initBase(self);
     vtab(lbl_80218264);
     word(0x1D8) = 0;
     fn_800A66FC(self + 0x1DC);

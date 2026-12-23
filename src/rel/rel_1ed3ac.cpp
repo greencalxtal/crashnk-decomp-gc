@@ -11,10 +11,12 @@ void fn_80007024(void* dst, void (*ctor)(), void (*dtor)(), int size, int n);
 void fn_80006FAC(void* dst, void (*dtor)(), int size, int n);
 }
 
+static inline void* loadSlot(void** slot) { return *slot; }
+
 #pragma opt_propagation off
 extern "C" void fn_1_1ED3AC() {
     u8* pool = (u8*)&lbl_1_bss_58968;
-    void* m = *(void**)(pool + 0x620);
+    void* m = loadSlot((void**)(pool + 0x620));
     char* str = lbl_1_data_2A5F0;
     s32 idx = ((s32 (*)(void*))fn_80056B18)(m);
     fn_800566BC(m, str + 0x73C, 6);
