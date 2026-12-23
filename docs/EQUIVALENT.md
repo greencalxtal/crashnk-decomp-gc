@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17aea8.cpp` | `fn_1_17AEA8` | 156 | 54.9 | switch written as range check and index shift; retail branch layout differs |
 | `rel/rel_17b098.cpp` | `vvSplineObjList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
 | `rel/rel_17b8c4.cpp` | `vvTransformSourceList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17b408.cpp` | `vvSplineObj_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
