@@ -50,6 +50,13 @@ def pooled_base_self_check():
     a.rebase_pooled(code, syms, {"second"})
     assert [i.ops for i in code[1:]] == ["r6,r27,0x4", "r7,0(r6)", "r4,r27,r0",
                                          "r7,0x0(r4)", "r7,4(r27)"], code
+    # a label reached from a branch does not inherit the pooled base of the
+    # fall-through: the access after it keeps its own displacement
+    code = seq(("addi", "r27,r6,first@l"), ("lwz", "r7,132(r27)"), ("lwz", "r8,132(r27)"))
+    code[0].sym = "first"
+    code[2].target = True
+    a.rebase_pooled(code, syms, {"second"})
+    assert [i.ops for i in code[1:]] == ["r7,0x4(r27)", "r8,132(r27)"], code
     print("audit_equiv pooled base self-check: ok")
     copy_as_mr_self_check()
 
@@ -140,6 +147,23 @@ def branch_target_self_check():
     insns[2].target = True  # the call itself is branched to
     assert a.arg_constants(insns, 2)[:2] == (None, None)
     print("audit_equiv branch target self-check: ok")
+    all_unknown_call_self_check()
+
+
+def all_unknown_call_self_check():
+    # retail `li r3,0x11; bl f` against ours: an all-unknown `bl f` (r3 loaded
+    # from memory) and `li r3,0x6; bl f`. The unknown call explains retail's
+    # constant, so only a real contradiction would be reported.
+    retail = seq(("li", "r3,0x11"), ("bl", "f"))
+    retail[1].call = "f"
+    mine = seq(("lwz", "r3,0(r4)"), ("bl", "f"), ("li", "r3,0x6"), ("bl", "f"))
+    mine[1].call = mine[3].call = "f"
+    _, details = a.audit_function("fn", retail, mine)
+    assert [m for _, m in details if "arg0" in m] == [], details
+    # without the unknown call, retail's constant really contradicts ours
+    _, details = a.audit_function("fn", retail, mine[2:])
+    assert [m for _, m in details if "arg0" in m], details
+    print("audit_equiv all-unknown call self-check: ok")
 
 
 def equivalent_calls_self_check():

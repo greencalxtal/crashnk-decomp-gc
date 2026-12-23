@@ -1374,6 +1374,9 @@ main/twins/t_8003f2f8.cpp:
 main/twins/t_80041c04.cpp:
 	.text       start:0x80041C04 end:0x80041C14
 
+ig/ig_80041cc4.cpp:
+	.text       start:0x80041CC4 end:0x80042BB0
+
 main/twins/t_800440a8.cpp:
 	.text       start:0x800440A8 end:0x800440B8
 
@@ -4234,6 +4237,11 @@ sdk/si/SISamplingRate.c:
 
 main/twins/t_8008601c.cpp:
 	.text       start:0x8008601C end:0x80086020
+
+sdk/sdk_80086020.cpp:
+	.text       start:0x80086020 end:0x800867A4
+	.bss        start:0x802391D0 end:0x80239270
+	.sbss       start:0x802975B0 end:0x802975C0
 
 main/twins/t_800867a4.cpp:
 	.text       start:0x800867A4 end:0x800867AC
@@ -12894,6 +12902,9 @@ ig/igMeta_801AFBAC.cpp:
 main/twins/t_801b0964.cpp:
 	.text       start:0x801B0964 end:0x801B0984
 
+cri/cri_801b0984.cpp:
+	.text       start:0x801B0984 end:0x801B1878
+
 main/twins/t_801b1878.cpp:
 	.text       start:0x801B1878 end:0x801B1880
 
@@ -12983,6 +12994,9 @@ main/twins/t_801cca44.cpp:
 
 main/twins/t_801ccb4c.cpp:
 	.text       start:0x801CCB4C end:0x801CCB5C
+
+cri/cri_801ccfb4.cpp:
+	.text       start:0x801CCFB4 end:0x801CE128
 
 main/twins/t_801ce128.cpp:
 	.text       start:0x801CE128 end:0x801CE130
