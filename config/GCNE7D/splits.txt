@@ -4198,8 +4198,14 @@ runtime/MSL_C/Math/s_tan.c:
 main/twins/t_80082188.cpp:
 	.text       start:0x80082188 end:0x80082268
 
+ig/ig_80082268.cpp:
+	.text       start:0x80082268 end:0x800822F8
+
 main/twins/t_800822f8.cpp:
 	.text       start:0x800822F8 end:0x80082340
+
+ig/ig_80082340.cpp:
+	.text       start:0x80082340 end:0x8008306C
 
 sdk/si/SIBios.c:
 	.text       start:0x800846B4 end:0x80085F14
