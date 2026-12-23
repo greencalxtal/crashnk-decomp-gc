@@ -13877,7 +13877,10 @@ rel/rel_1ca3d4.cpp:
 	.text       start:0x001CA3D4 end:0x001CA4C0
 
 auto/tu_1ca4c0.cpp:
-	.text       start:0x001CA4C0 end:0x001CAB88
+	.text       start:0x001CA4C0 end:0x001CA958
+
+auto/tu_1ca958.cpp:
+	.text       start:0x001CA958 end:0x001CAB88
 
 rel/twins/t_1cab88.cpp:
 	.text       start:0x001CAB88 end:0x001CABD0

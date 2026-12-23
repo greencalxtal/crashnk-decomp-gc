@@ -3916,3 +3916,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
 | `ig/ig_8016a864.cpp` | `fn_8016A864` | 496 | 52.0 | the float loads are scheduled in a different order (retail interleaves lfs with the stores); the 0x280-byte block holds the same values at the same offsets |
 | `ig/ig_8016aa54.cpp` | `fn_8016AA54` | 1652 | 55.2 | register order of the field loop (retail keeps the meta and the table in r28 and r29 across calls); same calls and arguments, guards on the constant name addresses dropped |
+| `auto/tu_1c9a88.cpp` | `fn_1_1C9A88` | 232 | 82.9 | same calls, branches and stores; the frame layout and register allocation differ, so the bytes do not match |
+| `auto/tu_1c9a88.cpp` | `fn_1_1C9B70` | 1744 | 92.1 | key, format and csv-name strings are compiler literals, not offsets into the table at lbl_1_data_26528, so the address-of instructions differ; calls and stores are the same |
+| `auto/tu_1c9a88.cpp` | `fn_1_1CA240` | 404 | 86.7 | same stores, allocations and loops; the loops compile to different index and register code, so the bytes do not match |
