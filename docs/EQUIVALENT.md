@@ -3097,3 +3097,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_ecf48.cpp` | `fn_1_ED2F0` | 48 | 99.2 | register used for the hand-written virtual call |
 | `rel/rel_ed344.cpp` | `fn_1_ED344` | 140 | 76.3 | branch layout and register allocation around the sound manager load |
 | `rel/rel_ed344.cpp` | `fn_1_ED3D0` | 252 | 93.3 | register allocation in the inlined reference releases |
+| `rel/rel_ed4fc.cpp` | `fn_1_ED4FC` | 592 | 87.2 | flag word built without the intermediate stack stores and argument load order differs; same values |
