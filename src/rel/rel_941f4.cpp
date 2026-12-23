@@ -350,11 +350,7 @@ extern "C" void fn_1_948CC(Kart* self, f32 speed) {
     if (self->f428) {
         Body* body = self->handle->body;
         f32 dot = body->up.x * body->vx + body->up.y * body->vy + body->up.z * body->vz;
-        f32 cur = 0.0f;
-        if (cur > dot) {
-        } else {
-            cur = dot;
-        }
+        f32 cur = 0.0f > dot ? 0.0f : dot;
         f32 delta = speed - cur;
         if (delta > 0.0f) {
             Vec4 impulse = body->up;
@@ -366,11 +362,7 @@ extern "C" void fn_1_948CC(Kart* self, f32 speed) {
         }
     } else {
         Body* body = self->handle->body;
-        f32 cur = 0.0f;
-        if (cur > body->vz) {
-        } else {
-            cur = body->vz;
-        }
+        f32 cur = 0.0f > body->vz ? 0.0f : body->vz;
         f32 delta = speed - cur;
         if (delta > 0.0f) {
             Vec4 impulse;
