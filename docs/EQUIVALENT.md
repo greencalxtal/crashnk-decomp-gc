@@ -3246,3 +3246,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_fd17c.cpp` | `fn_1_FD17C` | 976 | 64.4 | branch layout and register allocation differ in about 40 regions; same stores, same calls, same order |
 | `rel/rel_fd17c.cpp` | `fn_1_FD54C` | 1244 | 76.6 | register choice and loop-temporary placement differ; same calls, stores and early returns |
 | `rel/rel_fd17c.cpp` | `fn_1_FDB00` | 116 | 99.5 | register swap at the vcall and vptr store order; same calls and frees |
+| `rel/rel_fdc88.cpp` | `fn_1_FDC88` | 184 | 66.1 | tail vcall and the temporary float block are scheduled differently; same loads, guard and call sequence |
+| `rel/rel_fdc88.cpp` | `fn_1_FDD40` | 844 | 62.6 | register allocation and refcount ordering differ; same calls, refcount edits and loops, with a NULL guard on the list walk |
