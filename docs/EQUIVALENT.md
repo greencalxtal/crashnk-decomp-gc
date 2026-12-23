@@ -3308,3 +3308,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_176c14.cpp` | `fn_1_176F78` | 316 | 24.9 | payload teardown; frees guarded for null (retail faults), same calls |
 | `rel/rel_177380.cpp` | `fn_1_177380` | 112 | 83.0 | key lookup then append; retail returns through a different register sequence, same calls |
 | `rel/rel_177380.cpp` | `fn_1_1773F0` | 644 | 56.2 | ring append of the record; retail writes the length through a stack word, here explicit big-endian bytes (same stream bytes), register colouring differs |
+| `rel/rel_1e0f98.cpp` | `fn_1_1E0F98` | 272 | 62.0 | float vector and vtable call ordering differs from retail register/stack layout |
+| `rel/rel_1e0f98.cpp` | `fn_1_1E10A8` | 304 | 87.7 | release and zeroing loops are one fused loop in mwcc, retail keeps two |
+| `rel/rel_1e0f98.cpp` | `fn_1_1E11D8` | 1144 | 71.8 | large control flow, mwcc block layout and register use differ; same calls and order |
+| `rel/rel_1e0f98.cpp` | `fn_1_1E1650` | 84 | 95.0 | bounds checks compile to a combined chain, retail has nested blt/blr |
+| `rel/rel_1e172c.cpp` | `fn_1_1E172C` | 180 | 67.5 | mwcc schedules the list walk differently; same calls in same order |
+| `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 95.5 | one block ordering difference in the refcount loop; same calls |
+| `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 69.2 | loop and release ordering differs from retail; same calls |
+| `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 85.3 | float limit loads and frame setup differ; same stores and registration call |
+| `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 83.5 | retail float-to-int uses the magic-number bias sequence, mwcc emits fctiwz directly; same truncation |
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C2C` | 92 | 78.8 | retail materialises the table addresses per use, mwcc pools them |
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C88` | 436 | 81.5 | inlined constructor and teardown stores are folded differently; same final vtable and releases |
