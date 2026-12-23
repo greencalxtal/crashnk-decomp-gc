@@ -5308,3 +5308,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_13cbfc.cpp` | `fn_1_13D5B0` | 60 | 99.3 | same allocator slot 0x1c through the bss object with items*size; register use differs |
 | `auto/tu_13cbfc.cpp` | `fn_1_13D5EC` | 56 | 99.3 | same free slot 0x2c through the bss object; register use differs |
 | `auto/tu_13cbfc.cpp` | `fn_1_13D624` | 452 | 84.3 | same flag and dst guards, string list loop and 0x80/0xa0 buffers; branch layout of the break paths differs |
+| `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 4.1 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA39C` | 2100 | 0.0 | retail unrolls halfword runs into sth stores; fill_u16 loops write the same halfwords |
