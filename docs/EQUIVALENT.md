@@ -3628,3 +3628,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 51.4 | register allocation and scheduling; retail uninitialised w slots written as 0 |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 38.7 | register allocation, block sharing and scheduling in the MOPP interpreter |
 | `rel/rel_1bf8b8.cpp` | `fn_1_1BF8B8` | 72 | 87.5 | same vtable dispatch; mwcc loads msg+8 after lis and uses r5 where retail uses r12 |
+| `rel/rel_1bf924.cpp` | `fn_1_1BF924` | 676 | 61.8 | same calls and refcount sequence in retail order; mwcc register allocation and scheduling differ |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFC38` | 112 | 73.2 | same list call with refcount pair; register allocation differs |
+| `rel/rel_1bf924.cpp` | `fn_1_1BFCA8` | 512 | 68.8 | same 4-slot scan; loop shape and register allocation differ |
