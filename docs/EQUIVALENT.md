@@ -3542,3 +3542,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_801aadb4.cpp` | `fn_801AAFEC` | 100 | 92.0 | the retail loads lbl_801EAE64 into a dead register before the lock call; that read is dropped |
 | `ig/ig_801ab078.cpp` | `fn_801AB114` | 532 | 32.1 | retail unrolls the seven-digit fold and the record loop; the C fold is a loop, so the instruction stream differs |
 | `ig/ig_801ab078.cpp` | `fn_801AB328` | 100 | 59.6 | retail reloads the stored fields between the stores and clamps in a different order; same result, different schedule |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB3AC` | 276 | 84.0 | retail schedules the enter and leave guards around the flag store differently; same semantics |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB4C0` | 168 | 68.0 | retail clears the ctr words and the 0xB0 pair with separate memsets; the shared mc_clear helper changes the order |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB568` | 152 | 86.2 | retail clears the groups in the same order as fn_801AB4C0 without the 0xB0 memset; the shared helper changes the schedule |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB600` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB690` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB720` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB7B0` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
