@@ -3930,3 +3930,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80144990.cpp` | `fn_80144A50` | 108 | 69.4 | xor flag select compiled as another branch chain (match 69.4 pct) |
 | `ig/ig_80144b58.cpp` | `fn_80144B58` | 80 | 44.4 | float op scheduling and register swaps (match 44.4 pct) |
 | `ig/ig_80144ba8.cpp` | `fn_80144BA8` | 556 | 44.1 | mode switch layout and 27 register swaps, 9 instructions long (match 44.1 pct) |
+| `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
