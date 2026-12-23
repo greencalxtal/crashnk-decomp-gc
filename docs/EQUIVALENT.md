@@ -2742,7 +2742,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d7c58.cpp` | `fn_1_1D7D48` | 752 | 85.7 | 53938 list merge (A5AC filters, grow via 282F4); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c8a20.cpp` | `fn_1_1C8A20` | 1804 | 91.1 | four-table build (6EE4 2-arg, 1796E8/734, alloc switch, slotC via f8 table); helper inlined vs retail duplicated blocks (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA4C0` | 360 | 81.0 | timer state machine (CCA28/CBA88, 84C0 limit, A6C80, CA804 3-arg pass-through); scheduling differs (W9 rel-audio) |
-| `rel/rel_1ca4c0.cpp` | `fn_1_1CA628` | 388 | 86.4 | arg3-gated 1A317C/35F4 + A6C80; scheduling differs (W9 rel-audio) |
+| `rel/rel_1ca4c0.cpp` | `fn_1_1CA628` | 388 | 88.8 | arg3-gated 1A317C/35F4 + A6C80; scheduling differs (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA804` | 192 | 84.5 | 35F4 x2 + CA8C4 tail; scheduling differs (fn_1_1CA7AC/CA8C4/CA958/CAB38 match) (W9 rel-audio) |
 | `rel/rel_1ca4c0.cpp` | `fn_1_1CA9EC` | 332 | 94.3 | reverse/forward list loops + f4 state tail; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c7130.cpp` | `fn_1_1C7130` | 1396 | 91.1 | scene teardown (intern x2, 166B74/BF0, string-header releases with 2-arg 6BD54, embedded guarded tail releases); scheduling differs (W9 rel-audio) |
@@ -3606,6 +3606,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2aeae4.cpp` | `fn_1_2AF0E4` | 2496 | 31.9 | scheduling differs (W11 vendor) |
 | `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 67.9 | projection wrapper: two points through the matrix at mat+0x10, six fixed-point bounds plus w packed into a 14-word context; same stores and order, GC/2.7 schedules the conversions between them differently |
 | `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | bytecode interpreter: jump-table dispatch over 0x00-0x6F, segment clip tests, shadow context copy and 16-entry register file, vertex push through fn_1_236A84; every case, field offset and call traced from the asm, the frame and register allocation differ |
+| `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | 16-byte buffer owner constructor: same base constructor, vtable store, context lookup, slot 0xB4 allocation and member stores; one register choice differs |
+| `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | meta registry entry from the pool: same two branches, meta flag test, pool allocation, registration and 0x45EC8 construction; GC/2.7 keeps the meta pointer and the call results in different callee-saved registers, and the else branch's constructor call drops retail's unused r4/r5 arguments |
+| `ig/igA_1f3e4.cpp` | `fn_8001F3E4` | 184 | 72.7 | the 0x34-byte sibling of `fn_80046460` (same registry shape through `lbl_80232A00` and `fn_8001F3A8`/`fn_8001F2B0`); same register-colouring and unused-argument differences |
+
 ## Port-only replacements
 
 Only the port (`port/`) uses these. Where a decompiled unit exists too
@@ -3838,7 +3842,7 @@ near zero even for identical instruction sequences.
 | `ig/igA_800E4B5C.cpp` | `fn_800E5370` | 72 | 88.3 | vtable-slot forwarder with a second forwarded argument (retail keeps it in r5); same prologue scheduling difference |
 | `ig/igA_800E4B5C.cpp` | `fn_800E540C` | 104 | 91.9 | vector getter: same branch on the handle flag, virtual call or default float pair; only the prologue schedule differs |
 | `ig/igA_800E4B5C.cpp` | `fn_800E5474` | 92 | 90.4 | vector getter returning the default table: same branch and calls; mwcc keeps the handle in r6 where retail uses r7, plus the prologue schedule |
-| `ig/igA_800B4F90.cpp` | `fn_800B4F90` | 15408 | 23.75 | primitive renderer: same fn_80007024/fn_800A6E3C/fn_800A8D9C chunked-quad conversion (0x98 opcode, GXBegin per quad), same indexed/sequential GXBegin(mode,+0x550,count) push, stream getters with slot-0x58 calls, slot-0x340 calls and lbl_8023A278[2] bump, fn_8005A8B4 grow + fn_800B4188/fn_800B4284 skinning, and the same FIFO store order/sizes (float, colour stw-equivalent, byte/halfword fallbacks by the <0xFF ref+0xC test); retail's per-format switch bodies (22 cases x2) and paired-single bone transforms are collapsed to bit-driven group emission and scalar M*v, so loop increments and psq_l loads differ (audit score 18, no call/symbol/vtable diffs) |
+| `ig/igA_800B4F90.cpp` | `fn_800B4F90` | 15408 | 32.19 | primitive renderer: sprite-quad path in batches of 32, indexed and sequential FIFO streams per vertex format, and the generic bit-driven loop, with the calls of retail; the bone rotations are scalar products instead of paired singles, so loads and register use differ (not runtime tested) |
 
 ### Scene registration unit igMeta_800FE7FC (2026-12-16, card 63)
 
@@ -4996,10 +5000,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2bb048.cpp` | `fn_1_2BB048` | 348 | 80.1 | qhull: 6-word options record into fn_1_2ED308, then the node list at lbl_1_bss_673E0+0xA18 with fn_1_2DA8F8 per array element into the 3*count word block; same calls and offsets, register choice and one folded multiply differ. qhull has public source, so this is a stopgap (W12 REL-A) |
 | `rel/rel_2b94dc.cpp` | `fn_1_2B94DC` | 656 | 32.0 | sets or clears [start, start+count) of a bitset: first/last word masks and the whole-word fill loop; same structure, register choice and one unrolled store fewer (W12 REL-A) |
 | `rel/rel_2b94dc.cpp` | `fn_1_2B976C` | 212 | 86.8 | copies a bit range between two arrays with independent offsets (per-chunk masks, shift left/right to align, read-modify-write of the destination word); instruction sequence matches, retail keeps the shifted mask in r31 so it saves it (W12 REL-A) |
-| `ig/igA_1f3e4.cpp` | `fn_8001F3E4` | 184 | 72.7 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8003C9AC.cpp` | `fn_8003CA00` | 12 | 0.0 | as `fn_8003C9AC` in this unit: OSGetTime * 8000 / (bus clock derived divisor); every word matches except the helper-call argument setup |
-| `ig/igA_45ec8.cpp` | `fn_80045EC8` | 100 | 97.6 | from the runtime-verify waves; see the unit header |
-| `ig/igA_46460.cpp` | `fn_80046460` | 184 | 72.7 | from the runtime-verify waves; see the unit header |
 | `ig/igA_61c88.cpp` | `fn_80061C88` | 376 | 81.9 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BC70` | 228 | 37.6 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BDC0` | 132 | 87.2 | from the runtime-verify waves; see the unit header |
@@ -5256,26 +5257,6 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007b74c.cpp` | `__sformatter` | 2476 | 26.1 | equivalent C: same scanf state machine and side effects, but register allocation, branch layout and the order of the conversion compares differ |
 | `runtime/runtime_8007b74c.cpp` | `fn_8007C0F8` | 1352 | 32.8 | equivalent C spec parser: same jump-table groups and char-set construction, the default spec is a literal instead of the lbl_801E6790 copy, switch order differs |
 | `ig/ig_80042bb0.cpp` | `readFile__9igIGBFileFPCc` | 1156 | 78.9 | as `fn_80042BB0` in this unit: vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
-| `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
-| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `auto/tu_1cb888.cpp` | `fn_1_1CB888` | 244 | 40.1 | retail stores NULL/0 then re-reads and emits dead AddRef/Release branches; those reads are dropped, regalloc differs |
-| `auto/tu_1cb888.cpp` | `fn_1_1CB97C` | 268 | 61.2 | dead re-release of the just-cleared +0x18/+0x14 refs in retail is omitted; scheduling differs |
-| `auto/tu_1cb888.cpp` | `fn_1_1CBA88` | 844 | 70.2 | loop and vertex pass match in calls and offsets; the kind-switch is written as ternaries so mwcc schedules the float chain differently |
-| `auto/tu_1cb888.cpp` | `fn_1_1CBDD4` | 732 | 93.9 | same vertex pass as fn_1_1CBA88; only the parity branch is ordered differently |
-| `auto/tu_1cb888.cpp` | `fn_1_1CC0B0` | 516 | 73.7 | flag-to-mode mapping and calls match; r28 unset-register read documented, mode defaults to 0; scheduling differs |
-| `auto/tu_1cb888.cpp` | `fn_1_1CC2B4` | 436 | 77.3 | calls and stores match; redundant zero-stores and final refs written in a different order |
-| `auto/tu_1cb888.cpp` | `fn_1_1CC468` | 1300 | 70.8 | 12 vtable calls and 8 releases in retail order; redundant NULL re-reads dropped; scheduling differs |
-| `rel/rel_2eb680.cpp` | `fn_1_2EB680` | 788 | 22.1 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
-| `rel/rel_2eb680.cpp` | `fn_1_2EB994` | 1140 | 13.6 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
-| `rel/rel_2eb680.cpp` | `fn_1_2EBE08` | 684 | 15.9 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
-| `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
-| `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 4.1 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
@@ -5300,18 +5281,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_13cbfc.cpp` | `fn_1_13D5B0` | 60 | 99.3 | same allocator slot 0x1c through the bss object with items*size; register use differs |
 | `auto/tu_13cbfc.cpp` | `fn_1_13D5EC` | 56 | 99.3 | same free slot 0x2c through the bss object; register use differs |
 | `auto/tu_13cbfc.cpp` | `fn_1_13D624` | 452 | 84.3 | same flag and dst guards, string list loop and 0x80/0xa0 buffers; branch layout of the break paths differs |
-| `auto/tu_180ee8.cpp` | `fn_1_180FB8` | 868 | 80.3 | same vtable stores, release order and delete test as retail; register allocation differs |
-| `auto/tu_181344.cpp` | `vvActor_getMetaObject` | 340 | 76.9 | same calls, argument values, flag stores and addref/release order as retail; register allocation differs |
-| `auto/tu_1814ec.cpp` | `fn_1_1814EC` | 1036 | 90.0 | same calls, argument values, slot indices and stores as retail; the audit pairs one addi with a neighbouring slot offset (scheduling) and retail loads the cache fields with lwz displacement where ours forms the address first; register allocation differs |
-| `auto/tu_181ab4.cpp` | `fn_1_181AB4` | 96 | 84.2 | same range check, element load and vtable slot 0x70 call as retail; r4 array base passed through as retail; 64-bit result kept |
-| `auto/tu_181b20.cpp` | `fn_1_181B20` | 96 | 84.2 | same range check, element load and vtable slot 0x74 call as retail; r4 array base passed through as retail; 64-bit result kept |
-| `auto/tu_181b8c.cpp` | `fn_1_181B8C` | 144 | 92.6 | same bounds check, null-element helper call and vtable slot 0x50 as retail; register allocation differs |
-| `auto/tu_181b8c.cpp` | `fn_1_181C1C` | 128 | 91.7 | same bounds check, null-element helper call and vtable slot 0x58 as retail; register allocation differs |
-| `auto/tu_181b8c.cpp` | `fn_1_181C9C` | 84 | 99.2 | same vtable slot 0x50 out-parameter call and helper as retail; frame layout differs |
-| `auto/tu_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.4 | same bounds check, helper calls and vtable slot 0x60 as retail; register allocation differs |
-| `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
-| `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
-| `auto/tu_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 71.8 | same calls, argument values, vtable slots and refcount updates; register allocation and frame layout differ (about 48 percent of instructions align exactly) |
 | `ig/ig_80040e64.cpp` | `fn_80040E64` | 280 | 80.1 | stream open via fn_8003F3B0 with the failure-release path; retail also calls fn_800590E4 on the failure branch, ours does not |
 | `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
 | `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |

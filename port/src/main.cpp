@@ -151,9 +151,41 @@ static void stage_memory_subsystem(void *)
     fn_1_208();
 }
 
+// The boot manager fn_1_8 builds after fn_1_208: the allocator arena at
+// lbl_1_bss_894 (created by fn_1_3DEC) allocates the 0xA78-byte manager,
+// fn_1_344 constructs it and lbl_1_bss_730 holds it. The stage below runs
+// fn_1_4030 directly, so it builds the manager here first, as fn_1_8 does.
+// BootAlloc is the allocator vtable view of rel_8.cpp: on the ILP32 port the
+// two mwcc header slots come first, so alloc is slot 7 (vtable +0x1C).
+struct BootAlloc {
+    virtual void h0();
+    virtual void h1();
+    virtual void v0();
+    virtual void v1();
+    virtual void v2();
+    virtual void v3();
+    virtual void v4();
+    virtual void* alloc(igU32 size);
+};
+
+extern "C" {
+extern void* lbl_1_bss_730;
+extern void* lbl_1_bss_894;
+void* fn_1_344(void* self, void* alloc);
+}
+
 // 7. The REL boot step "initIGMemPools".
 static void stage_init_igmempools(void *)
 {
+    if (lbl_1_bss_730 == 0 && lbl_1_bss_894 != 0) {
+        void* mgr = ((BootAlloc*)lbl_1_bss_894)->alloc(0xA78);
+        if (mgr != 0)
+            mgr = fn_1_344(mgr, lbl_1_bss_894);
+        lbl_1_bss_730 = mgr;
+        printf("      boot manager = %p (allocator arena %p)\n", mgr, lbl_1_bss_894);
+    } else if (lbl_1_bss_730 == 0) {
+        printf("      boot manager not built: allocator arena lbl_1_bss_894 is null\n");
+    }
     alignas(16) static unsigned char self[0x100];
     memset(self, 0, sizeof self);
     fn_1_4030(self);

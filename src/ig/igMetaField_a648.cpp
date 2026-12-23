@@ -1,5 +1,5 @@
 // Engine unit .text 0x8005A648..0x8005A7D0: forwards meta-field operations to
-// the engine meta object.
+// the engine meta object (each takes the field as its first argument).
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 

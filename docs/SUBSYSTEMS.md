@@ -52,6 +52,52 @@ classes layered on Alchemy (`ig*`).
 Havok also reaches into game code: kart physics emits virtuals of Havok
 classes from its headers.
 
+## Havok: how the code is organised
+
+Written 2026-12-12 while working the hot Havok functions (docs/CENSUS.md).
+
+**Version.** No version string is in the REL. The evidence points at the
+Havok 1.x line (2002-2003): the core classes carry the `hk_` prefix with an
+underscore (`hk_Constraint`, `hk_Rigid_Body_Binary_EF`, `hk_Binary_EF`,
+`hk_Object`, `hk_Effector`, `hk_Link_EF`, `hk_Stiff_Spring_Constraint`,
+`hk_Ragdoll_Constraint`, `hk_Local_Constraint_System`,
+`hk_Limited_Ball_Socket_Constraint`, `hk_Hinge_Constraint`,
+`hk_Ball_Socket_Constraint`, `hk_Car_Wheel_Constraint`), the null pointer is
+the `HK_NULL` macro (it leaks into qhull's messages, which were edited to use
+it), and the game wraps them in a `Havok::` layer (`Havok::HavokObject`,
+`Havok::ReferenceObject`, `Havok::Collidable`, `Havok::Constraint`,
+`Havok::Action`, `Havok::RRResolver`, `Havok::World`, `Havok::Subspace`,
+`Havok::Entity`, `Havok::EventPipe`, `Havok::StepAction`,
+`hkSingleton<Havok::BVDataRegistry>`); RTTI shows both sets.
+
+**Layout in the REL**:
+`0x2322C0`-`0x237090` is an unnamed block the physics parsers call into;
+`0x237090`-`0x23C908` is Havok serialisation (stream buffers, readers and
+writers, `DefaultStreambufSource`, `RigidBodyCollection`); `0x24001C`-
+`0x2BB048` is the physics core: world, bodies, shapes, the collision/query
+machinery and the per-frame step; qhull follows it and is called for convex
+hulls.
+
+**The wrapper object pattern** (verified in the hot units, e.g.
+`src/rel/auto/tu_294610.cpp`): a game-side object has its vtable at +0 and keeps
+Havok-side sub-objects by pointer. The recurring fields are two
+count/pointer vectors at +0x24/+0x28 and +0x30/+0x34, a body array at +0x38,
+rings of 2 x 16-byte entries at +0x40 (8-byte cells {int cell, float frac}),
++0x4C, +0x58, +0x94 and +0xA0 with the ring index at +0x68, a sink object at
++0x80 (its own vtable, slot 0x0C takes the collision callback), a step float
+at +0x88, and flag bytes at +0xA4/+0xA5. Bodies are 0x34-byte records reached
+through an array at +0x10 (index at +0x18); a body has a flag byte at +0x18
+(bits 0x20/0x40/0x80), a float scale at +0x1B0, a position at +0x80..+0x88
+and a cached position at +0x14/+0x18. Havok objects are refcounted with the
+count at +4 and freed when `count & 0x1FFFFF` is zero, or, for name/string
+handles, with a header 8 bytes before the data.
+
+**Style of the code**: virtual dispatch through hand-rolled vtables (the
+`Havok::` wrappers) around the `hk_*` core; most hot functions are small
+field updates or list walks, with a few large per-frame steps (the 0x6C4
+phantom step, the 0x538 transform updates). Paired-single (`psq_st`/`psq_l`)
+appears only in FPR prologues, so the code is ordinary scalar float.
+
 ## Units over 30 KB
 
 These have no initializer inside to cut at, so they likely hold several

@@ -2,7 +2,7 @@
 //
 //  fn_1_1B1AC4 (320 B): screen setup. Two virtual calls on the object returned
 //    by fn_1_136A10 (vtable +0x6C, then +0x1C with 0x1040 giving a buffer),
-//    fn_1_1D4598(a, b), a switch on the record kind at +0x60 that runs
+//    fn_1_1D4598(slot 0x6C result, a, b), a switch on the record kind at +0x60 that runs
 //    fn_1_1CD178 on one of three tables, then fn_1_1B1C04 with the flag at +0x4F9
 //    raised around it. Returns 1.
 //  fn_1_1B1C04 (116 B): lazily caches fn_1_1B1C78(p, arg) in bss+0x502AC, where
@@ -23,7 +23,7 @@ typedef signed int s32;
 
 extern "C" {
 void fn_1_1CD178(void* p);
-void fn_1_1D4598(void* a, void* b);
+void fn_1_1D4598(void* count, void* size, void* b);
 void* fn_1_136A10(void*, s32);
 void* fn_1_1B1C78(void* self, void* value);
 void* fn_1_1B1C04(void* arg);
@@ -99,8 +99,7 @@ s32 fn_1_1B1AC4(void* a, void* b) {
     s32 kind;
 
     obj = fn_1_136A10(*(void**)((u8*)lbl_1_bss_730 + 0x54), 1);
-    vcall(obj, 0x6C, 0);
-    fn_1_1D4598(a, b);
+    fn_1_1D4598(vcall(obj, 0x6C, 0), a, b);
 
     obj = fn_1_136A10(*(void**)((u8*)lbl_1_bss_730 + 0x54), 1);
     buf = vcall(obj, 0x1C, 0x1040);
