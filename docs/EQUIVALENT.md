@@ -3523,3 +3523,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_182f04.cpp` | `fn_1_182F04` | 876 | 55.3 | mwcc lays out the slot-claim branches and the bit-set helper differently; register use differs across the release sequence (55 %) |
 | `rel/rel_182f04.cpp` | `fn_1_183270` | 448 | 83.6 | three class-gated loops reload their list bases differently; register swaps in the calls (84 %) |
 | `rel/rel_182f04.cpp` | `fn_1_183430` | 312 | 80.3 | vtable call and out-ref copy scheduled differently; register swaps (80 %) |
+| `rel/rel_18356c.cpp` | `fn_1_18356C` | 592 | 72.6 | detach and list-removal loops written with helpers; mwcc orders the vtable loads and bit clears differently (73 %) |
+| `rel/rel_18356c.cpp` | `fn_1_1837BC` | 652 | 69.6 | class-probe and owner branches laid out differently; the 64-bit scale is a helper; register swaps (70 %) |
+| `rel/rel_18356c.cpp` | `fn_1_183A48` | 644 | 70.7 | loop keeps an index instead of retail byte offset and count, so one addi differs; retail r6 (clobbered by fn_1_18419C) is passed as 0; register swaps (71 %) |
