@@ -3829,3 +3829,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |
 | `ig/ig_8014fb58.cpp` | `fn_8014FB58` | 96 | 73.0 | loop codegen differs (register choice and vcall order), same calls and arguments |
 | `ig/ig_8014fc08.cpp` | `fn_8014FC08` | 324 | 90.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_8014FFB0` | 184 | 94.0 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_80150068` | 148 | 91.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_801500FC` | 56 | 41.8 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
