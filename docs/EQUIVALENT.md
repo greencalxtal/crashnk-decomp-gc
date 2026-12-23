@@ -2981,3 +2981,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
 | `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 99.4 | store and address scheduling in the inlined constructor chain |
 | `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 98.3 | registry pointer and string base load scheduling |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
