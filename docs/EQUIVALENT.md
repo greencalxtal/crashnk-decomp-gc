@@ -3541,3 +3541,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_14445c.cpp` | `fn_1_144554` | 476 | 85.9 | register allocation and block order differ; both tree calls and error paths are the same |
 | `rel/rel_14445c.cpp` | `fn_1_144760` | 392 | 81.3 | flush_run helper order and register use differ; same arithmetic and checksum call |
 | `rel/rel_144910.cpp` | `fn_1_144910` | 52 | 63.7 | compiler keeps a stack frame the retail leaf does not; same free call |
+| `rel/rel_144b44.cpp` | `fn_1_144B44` | 76 | 96.8 | register use and frame layout differ; same call sequence and return value |
