@@ -3827,3 +3827,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 99.7 | the clear loops keep the count in a different register, so the order of the 0x38 release and store differs slightly |
 | `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 90.2 | the 4-slot release loop and the 0x8C flag loop are unrolled differently; same calls, offsets and order |
 | `rel/rel_1cd178.cpp` | `fn_1_1CD178` | 352 | 88.4 | the strcmp/table loop and the virtual call through the reader are shaped differently (same calls and slots) |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCBD8` | 100 | 89.4 | the vec4 is built in another order and the vtable call is scheduled differently |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCC54` | 180 | 42.6 | mwcc keeps the product in a separate register; fp contraction is off here, but the operand order of the adds still differs |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | the record pool push is a helper and the slot loop is shaped differently; same calls, pool indices and offsets |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | the static-constructor store order differs; same vtable slots, float limits and __register_global_object call |
