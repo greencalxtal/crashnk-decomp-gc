@@ -3243,3 +3243,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_fdc1c.cpp` | `fn_1_FDC1C` | 108 | 71.4 | lis/addi address order for the rodata and bss constants differs from retail (same stores, same values) |
+| `rel/rel_fd17c.cpp` | `fn_1_FD17C` | 976 | 64.4 | branch layout and register allocation differ in about 40 regions; same stores, same calls, same order |
+| `rel/rel_fd17c.cpp` | `fn_1_FD54C` | 1244 | 76.6 | register choice and loop-temporary placement differ; same calls, stores and early returns |
+| `rel/rel_fd17c.cpp` | `fn_1_FDB00` | 116 | 99.5 | register swap at the vcall and vptr store order; same calls and frees |
