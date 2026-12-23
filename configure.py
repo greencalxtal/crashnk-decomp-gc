@@ -4772,6 +4772,8 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_1b1714.cpp"),
     Equivalent("rel/rel_1b1ac4.cpp"),
     Equivalent("rel/rel_2d809c.cpp"),
+    Equivalent("rel/rel_31d00.cpp"),
+    Equivalent("rel/rel_31da8.cpp"),
     Equivalent("rel/rel_2eb680.cpp"),
 ]
 _engine_lib["objects"] += [

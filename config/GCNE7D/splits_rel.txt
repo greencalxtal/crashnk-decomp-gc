@@ -1960,13 +1960,13 @@ rel/twins/t_031cd0.cpp:
 	.ctors      start:0x000000B8 end:0x000000BC
 	.bss        start:0x00009A38 end:0x00009A50
 
-auto/tu_031d00.cpp:
+rel/rel_31d00.cpp:
 	.text       start:0x00031D00 end:0x00031D3C
 
 rel/twins/t_031d3c.cpp:
 	.text       start:0x00031D3C end:0x00031DA8
 
-auto/tu_031da8.cpp:
+rel/rel_31da8.cpp:
 	.text       start:0x00031DA8 end:0x00033038
 
 rel/twins/t_033038.cpp:

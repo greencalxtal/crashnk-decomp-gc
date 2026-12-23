@@ -3951,3 +3951,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80150bfc.cpp` | `fn_80151084` | 256 | 67.3 | same calls, loops and message tags; register and stack-slot allocation differ |
 | `ig/ig_80150bfc.cpp` | `fn_80151184` | 144 | 74.9 | same calls, loops and message tags; register and stack-slot allocation differ |
 | `ig/ig_80150bfc.cpp` | `fn_80151214` | 92 | 43.8 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `rel/rel_31d00.cpp` | `fn_1_31D00` | 60 | 86.0 | li r6,7 and the stores to +4 are scheduled differently (12 of 16 insns exact, same stores and values) |
+| `rel/rel_31da8.cpp` | `fn_1_31DA8` | 4752 | 29.3 | retail inlines a generic n-bit copy loop through a byte-swapped stack word (1188 insns); ours is a per-bit read helper (464 insns), same bit order, positions, field offsets and call sequence |
