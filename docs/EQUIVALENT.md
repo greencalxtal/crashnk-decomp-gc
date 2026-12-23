@@ -2991,3 +2991,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 99.3 | store order around the two flag bytes written to the fn_8008CFA0 node differs (scheduling) |
 | `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 99.2 | float register allocation in the inlined normalise (f2 vs f4) |
 | `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 98.1 | callee-saved register allocation in the item hand-over loop and the order of two float loads |
+| `rel/rel_22d0c4.cpp` | `fn_1_22D1BC` | 300 | 99.5 | register swap (r28/r30) for list and count in the second inlined removeAll loop |
