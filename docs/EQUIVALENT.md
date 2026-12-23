@@ -3031,3 +3031,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_202dd0.cpp` | `fn_1_202DD0` | 224 | 96.9 | same calls and arguments; instruction order/register choice differs around the float conversion |
 | `rel/rel_203204.cpp` | `fn_1_203204` | 448 | 99.0 | same stores and releases; list-head store order and array-header release addressing differ |
 | `rel/rel_20359c.cpp` | `fn_1_20359C` | 736 | 92.6 | same field writes and calls; register choice differs |
+| `rel/rel_2038bc.cpp` | `fn_1_2038BC` | 1272 | 99.2 | same calls; register choice differs |
+| `rel/rel_2038bc.cpp` | `fn_1_203DB4` | 116 | 87.4 | same stores per particle; loop register choice differs |
+| `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
