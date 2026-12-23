@@ -3192,3 +3192,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2f0798.cpp` | `fn_1_2F0798` | 364 | 43.6 | out = a + s*b; unrolled by 8 like retail but *a and *b are reloaded inside the loop where retail hoists them (audit: induction offsets only) |
 | `rel/rel_2f0934.cpp` | `fn_1_2F0934` | 1944 | 79.2 | 3x3 symmetric eigen solver (tridiagonalise + QL); register allocation and loop induction differ (482 vs 486 insns) |
 | `rel/rel_16ba30.cpp` | `fn_1_16BA30` | 1216 | 96.0 | same code; mwcc register allocation in the inlined bit writer differs |
+| `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
+| `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |

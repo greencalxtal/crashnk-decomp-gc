@@ -8,14 +8,14 @@
 
 extern "C" {
 extern char lbl_1_data_1E128[];
-void fn_1_16874C(char* self);
+void fn_1_16874C(char* self, void* allocator);
 void fn_800590E4(void* block);
 void* fn_80070994(int arg);
 long long fn_1_4C3F8(void);
 }
 
-extern "C" char* fn_1_168B30(char* self) {
-    fn_1_16874C(self);
+extern "C" char* fn_1_168B30(char* self, void* allocator) {
+    fn_1_16874C(self, allocator);
     *(void**)(self + 0x4) = lbl_1_data_1E128;
     *(void**)(self + 0x30) = 0;
     char* handle = *(char**)(self + 0x30);
