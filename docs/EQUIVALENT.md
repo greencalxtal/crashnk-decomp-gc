@@ -2894,3 +2894,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c98c.cpp` | `fn_1_22CAAC` | 404 | 98.8 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_1f689c.cpp` | `fn_1_1F689C` | 1200 | 89.6 | same logic; mwcc register allocation and float load ordering differ |
+| `rel/rel_1f71e8.cpp` | `fn_1_1F72B8` | 628 | 99.4 | destructor written as explicit ~Group2() in an extern C function; near-identical code |
