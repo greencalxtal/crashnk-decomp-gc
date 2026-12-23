@@ -3577,3 +3577,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_a0910.cpp` | `fn_1_A0910` | 332 | 42.4 | same stage-entry copy and cos/sin rotation as retail; unset w components and stack slot written as 0; mwcc FP save area differs |
 | `rel/rel_a0910.cpp` | `fn_1_A0A5C` | 808 | 0.0 | same nearest-record search over the stage table and object list, same output block as A0910; mwcc restructures the nested walk and the record loop; unset slots written as 0 |
 | `rel/rel_a0efc.cpp` | `fn_1_A0EFC` | 788 | 48.2 | same four-stage record search, list walk, max-distance choice and cos/sin output as retail; mwcc loop shape and register use differ; unset w components and stack slot written as 0 |
+| `ig/ig_801270b0.cpp` | `fn_801270B0` | 308 | 99.9 | vtable call temporary in r6 where retail uses r12 (register choice only) |
+| `ig/ig_801270b0.cpp` | `fn_801271E4` | 128 | 69.2 | virtual-call helper: register allocation differs, and the 64-bit result is passed as r4 twice (see source) |
+| `ig/ig_801270b0.cpp` | `fn_80127264` | 60 | 84.0 | argument registers of the virtual forwarder differ (r3/r4/r5 shifted) |
+| `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 43.7 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
+| `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 75.7 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
+| `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
+| `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 72.3 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
