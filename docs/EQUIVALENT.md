@@ -3524,3 +3524,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1930a4.cpp` | `fn_1_1930A4` | 204 | 74.5 | register allocation differs; one extra instruction |
 | `rel/rel_193218.cpp` | `fn_1_193218` | 332 | 81.7 | register allocation differs; compiled code is 4 instructions longer |
 | `rel/rel_1935d4.cpp` | `fn_1_1935D4` | 332 | 81.1 | register allocation differs; compiled code is 4 instructions longer |
+| `rel/rel_195124.cpp` | `fn_1_195124` | 204 | 93.7 | register allocation differs; mwcc rematerializes the lbl_1_data_20160 base (lis/addi) instead of keeping it in r30 |
+| `rel/rel_195298.cpp` | `fn_1_195298` | 332 | 81.7 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d0a4 sibling) |
+| `rel/rel_195654.cpp` | `fn_1_195654` | 332 | 81.1 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d460 sibling) |
