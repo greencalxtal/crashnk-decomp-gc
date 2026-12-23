@@ -3251,3 +3251,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2881f8.cpp` | `fn_1_288524` | 276 | 68.3 | listener remove codegen differs; same two searches, erases and element walk over the owner list |
 | `rel/rel_288648.cpp` | `fn_1_288648` | 44 | 99.1 | tail call codegen (frame) differs; same virtual slot 0x44 call |
 | `rel/rel_288648.cpp` | `fn_1_288674` | 128 | 93.3 | frame and register allocation differ; same index flip, slot 0x10 call on sub-object, element copy |
+| `rel/rel_2886fc.cpp` | `fn_1_2886FC` | 192 | 66.5 | element insert and flag word codegen differ; same two vector inserts, fn_1_288BF8 range and back-link record |
+| `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | branch layout differs; same dispatch on the two int args |
+| `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 74.1 | erase loops codegen differ; same two searches, fn_1_288FB0 erase and owner-list walk |
+| `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 67.8 | loop and copy codegen differ; same vtable calls, key and float copy per element |
