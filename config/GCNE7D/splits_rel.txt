@@ -11123,7 +11123,10 @@ rel/twins/t_183568.cpp:
 	.text       start:0x00183568 end:0x0018356C
 
 auto/tu_18356c.cpp:
-	.text       start:0x0018356C end:0x00184040
+	.text       start:0x0018356C end:0x00183CCC
+
+rel/rel_183ccc.cpp:
+	.text       start:0x00183CCC end:0x00184040
 
 rel/rel_184040.cpp:
 	.text       start:0x00184040 end:0x00184068

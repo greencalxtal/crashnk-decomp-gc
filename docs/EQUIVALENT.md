@@ -3527,3 +3527,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_195124.cpp` | `fn_1_195124` | 204 | 93.7 | register allocation differs; mwcc rematerializes the lbl_1_data_20160 base (lis/addi) instead of keeping it in r30 |
 | `rel/rel_195298.cpp` | `fn_1_195298` | 332 | 81.7 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d0a4 sibling) |
 | `rel/rel_195654.cpp` | `fn_1_195654` | 332 | 81.1 | register allocation and refcount sequence scheduling differ (same calls, args and stack slots as the 18d460 sibling) |
+| `rel/rel_183ccc.cpp` | `fn_1_183CCC` | 788 | 58.5 | register allocation and loop/branch layout differ from retail (197 vs 187 insns); null-owner and type-check-failure paths return 0 where retail reads lowmem |
+| `rel/rel_183ccc.cpp` | `fn_1_183FE0` | 96 | 82.7 | register allocation differs (82.7 percent byte match); same lookup chain |
