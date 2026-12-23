@@ -98,7 +98,7 @@ bool fn_1_16E3E8(SimSocket* self, void* data, u32 length, u32 arg, Address* addr
 void* fn_1_16FEA0(void* mem, Pool* pool, Address* addr, SimSocket* socket, u32 bits, int n,
                   void* arg);
 void fn_1_170B24(void* a, void* b, u8 c, int d);
-bool fn_1_17851C(void* self);
+bool fn_1_17851C(void* box, Stream* in);
 void fn_1_1787BC(void* self, Stream* out);
 }
 
@@ -190,10 +190,10 @@ void fn_1_17384C(Server* self, Stream* in) {
 }
 
 // Accept a new client if there is room; otherwise send the "refused" packet
-// three times. The second argument is not used.
-void fn_1_173BA8(Server* self, void*, SimSocket* socket, Address* addr) {
+// three times. `in` is the bit reader holding the two words fn_1_17851C checks.
+void fn_1_173BA8(Server* self, Stream* in, SimSocket* socket, Address* addr) {
     if (self->x04 && self->clients->list->capacity != self->clients->list->count) {
-        if (!fn_1_17851C(self->x4C))
+        if (!fn_1_17851C(self->x4C, in))
             return;
 
         Pool* pool = self->pool;
