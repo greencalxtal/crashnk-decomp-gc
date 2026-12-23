@@ -3689,3 +3689,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
+| `rel/rel_4fe94.cpp` | `fn_1_4FE94` | 140 | 96.7 | dead zeroing store at +0x2C and a register choice differ |
+| `rel/rel_4fe94.cpp` | `fn_1_4FF20` | 184 | 98.3 | loop register allocation (r27/r29 swapped), same calls |
+| `rel/rel_4fe94.cpp` | `fn_1_4FFD8` | 128 | 70.0 | retail keeps self+idx*4 in r30 and loads +4 from it; C takes &a[idx] |
+| `rel/rel_4fe94.cpp` | `fn_1_50058` | 108 | 90.7 | register and schedule differences only |
+| `rel/rel_4fe94.cpp` | `fn_1_500C4` | 288 | 55.8 | two-phase slot search: retail loop shape (bdnz, r28 index) differs |
+| `rel/rel_4fe94.cpp` | `fn_1_50238` | 1612 | 94.4 | retail CSEs the data addresses in different order (0x20c/0x1f0 addi) and one extra insn |
