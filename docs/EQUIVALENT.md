@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dfe30.cpp` | `fn_1_1DFE30` | 240 | 68.8 | equivalent, not byte-matched: NULL allocation returns NULL instead of reading low memory; register allocation differs |
 | `rel/rel_1dff48.cpp` | `vvAlphaInterpolator_getMetaObject` | 340 | 71.0 | equivalent, not byte-matched: variadic fn80057240 call and refcount ordering are written in C, register allocation differs |
 | `rel/rel_1e00f0.cpp` | `fn_1_1E00F0` | 372 | 94.4 | equivalent, not byte-matched: compiler rematerialises lis/addi address constants instead of keeping the base in r31 |
+| `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 70.2 | equivalent, not byte-matched: temporaries and register order differ from retail |
