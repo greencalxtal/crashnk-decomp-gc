@@ -3365,3 +3365,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 58.7 | register allocation: the string base and cleared-byte constants land in different registers, two extra address materialisations |
 | `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | destructor inlined through an explicit call: one extra null check and member addresses held in a register |
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
+| `rel/rel_17fd9c.cpp` | `vvAnimationCombinerLOD_getMetaObject` | 332 | 80.9 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_17ff4c.cpp` | `fn_1_17FF4C` | 140 | 57.0 | register allocation differs (obj and index held in other registers); calls and arguments match |
+| `rel/rel_17ff4c.cpp` | `fn_1_17FFD8` | 560 | 62.4 | register allocation and the inlined ctor store order differ; calls, memory writes and the read order match |
+| `rel/rel_1803e8.cpp` | `fn_1_1803E8` | 572 | 97.8 | register allocation differs across the slot calls (r30/r31 swap); calls and arguments match |
+| `rel/rel_1803e8.cpp` | `fn_1_180624` | 500 | 61.6 | register allocation and the inlined ctor store order differ; calls and memory writes match |
+| `rel/rel_180230.cpp` | `vvAnimationInfo_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_180840.cpp` | `vvActorAnimation_getMetaObject` | 340 | 81.4 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_180d48.cpp` | `vvActorList_getMetaObject` | 332 | 80.9 | calls, arguments and refcount order match retail; codegen differs in one addi sign and register allocation |
+| `rel/rel_1809e8.cpp` | `fn_1_1809E8` | 672 | 98.1 | register allocation differs across the slot calls; calls, arguments and flag stores match retail |
