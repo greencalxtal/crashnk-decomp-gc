@@ -3521,3 +3521,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
 | `rel/rel_9ff2c.cpp` | `fn_1_9FF2C` | 108 | 84.3 | vtable slot 0x1C load and the r0 result copy are scheduled differently by mwcc; same virtual call, same arguments, same early return |
+| `rel/rel_9ffe0.cpp` | `fn_1_9FFE0` | 148 | 87.4 | owner/parent/position stores and the fn_1_5792C flag are the retail ones; mwcc orders the register moves and the memset setup differently |
+| `rel/rel_9ffe0.cpp` | `fn_1_A00D4` | 124 | 65.3 | ring-buffer timer step: same calls and stores; mwcc uses a signed range test and a different base register for the clock object |
+| `rel/rel_9ffe0.cpp` | `fn_1_A0150` | 40 | 99.0 | indexed read with the same range test; mwcc picks different scratch registers for the shift |
