@@ -499,8 +499,11 @@ def const_env(insns, upto, lookback=12):
 
 
 def arg_constants(insns, idx):
+    # shortcut: 32-bit mask, not a sign: the disassembler prints `lis r3,-32768`
+    # for 0x8000, and both sides must compare as the same register value.
     env = const_env(insns, idx)
-    return tuple(env.get(r) for r in range(3, 11))
+    return tuple(None if env.get(r) is None else env[r] & 0xFFFFFFFF
+                 for r in range(3, 11))
 
 
 def effective_disps(insns):
