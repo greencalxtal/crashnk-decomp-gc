@@ -3922,3 +3922,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8006a894.cpp` | `fn_8006A894` | 188 | 43.5 | retail keeps the name in r6 and selects the default per branch with a different block layout; register numbering differs |
 | `ig/ig_80143b78.cpp` | `fn_80143B78` | 192 | 70.9 | not byte-matched, instruction schedule and register choice differ (match 70.9 pct) |
 | `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
+| `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |
