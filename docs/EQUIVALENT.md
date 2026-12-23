@@ -2934,3 +2934,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_103348.cpp` | `fn_1_103348` | 56 | 76.7 | handle split with portable shifts instead of retail stack halfword loads |
 | `rel/rel_1e41f4.cpp` | `fn_1_1E4454` | 152 | 97.1 | font-tag early return compiles to one beq where retail has bne over an unconditional branch |
 | `rel/rel_1e41f4.cpp` | `fn_1_1E459C` | 576 | 99.6 | register allocation and one reversed compare operand order |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F10FC` | 84 | 72.7 | same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F1188` | 420 | 99.4 | inlined 3x3 inverse; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F132C` | 348 | 96.7 | inlined 3x3 inverse; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F15F8` | 192 | 73.2 | quaternion to matrix; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f10cc.cpp` | `fn_1_2F16B8` | 160 | 76.0 | static init; retail loads all constants before the pooled bss stores |
+| `rel/rel_2f1758.cpp` | `fn_1_2F179C` | 232 | 99.9 | operand order in the in-place swaps |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1884` | 136 | 95.0 | same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f1758.cpp` | `fn_1_2F190C` | 472 | 93.4 | unrolled tensor rotation; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1AE4` | 608 | 78.6 | unrolled A*b*A^T product; same float ops; mwcc register allocation/scheduling differs |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1D44` | 104 | 88.3 | retail stores an unset register (f6) into d[3]; zero is stored instead |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1DAC` | 128 | 66.8 | retail stores an unset register (f8) into d[3]; zero is stored instead |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1E2C` | 100 | 91.6 | same float ops; mwcc register allocation/scheduling differs |
