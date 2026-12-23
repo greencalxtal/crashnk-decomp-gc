@@ -3159,3 +3159,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 98.1 | register allocation and instruction order in the list push |
 | `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 51.2 | byte writer written as one loop; retail inlines a generic bit copy with a byte-aligned fast path |
 | `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 31.0 | same byte writer inlined four times; retail keeps the generic bit copy, ours constant-folds it |
+| `rel/rel_1724e0.cpp` | `fn_1_1724E0` | 1228 | 75.3 | register allocation and inline list construction differ (+2 instructions) |
+| `rel/rel_1724e0.cpp` | `fn_1_1729AC` | 936 | 97.0 | register allocation and list-clear codegen differ (+1 instruction) |
