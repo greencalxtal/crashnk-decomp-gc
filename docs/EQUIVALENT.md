@@ -3247,3 +3247,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_653a8.cpp` | `fn_1_6581C` | 340 | 77.0 | branch order and register allocation differ |
 | `rel/rel_653a8.cpp` | `fn_1_65970` | 224 | 75.2 | f31 kept in a different register across the call |
 | `rel/rel_653a8.cpp` | `fn_1_65A50` | 528 | 12.7 | retail keeps about 100 dead stack spills; the four kart stores match |
+| `rel/rel_65d10.cpp` | `fn_1_65D10` | 8 | 0.0 | tail branch in retail; this is a call plus return |
+| `rel/rel_65d10.cpp` | `fn_1_65D18` | 424 | 79.9 | register order and vtable call scheduling differ; the stores match |
+| `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
+| `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
