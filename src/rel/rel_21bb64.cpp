@@ -59,7 +59,7 @@ extern "C" void fn_1_21BB64(char* self, void* out, const void* world, const char
             axis.z = *(const float*)(camera + 0x18);
             fn_800AD72C(&side, &axis, &dir);
             float len = side.x * side.x + side.y * side.y + side.z * side.z;
-            if (len > lbl_1_rodata_17868) len = sqrtf(len);
+            len = sqrtf(len);
             float scale = lbl_1_rodata_17880 / len;
             side.x *= scale;
             side.y *= scale;
@@ -67,6 +67,7 @@ extern "C" void fn_1_21BB64(char* self, void* out, const void* world, const char
             fn_800AD72C(&up, &dir, &side);
         }
         break;
+    case 0:
     default:
         up.x = lbl_1_rodata_17868;
         up.y = lbl_1_rodata_17880;

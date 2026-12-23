@@ -18,7 +18,7 @@ extern char lbl_80218628[];
 extern char lbl_1_data_31E18[];
 extern char lbl_1_data_31D84[];
 extern float lbl_1_rodata_17888;
-extern FRt* lbl_1_bss_5E4AC;
+extern FRt* lbl_1_bss_5E4AC[];
 extern u32 lbl_1_bss_5E568;
 }
 
@@ -75,9 +75,10 @@ struct ArcPool_21c4e4 {
     }
 };
 
+#pragma opt_propagation off
 extern "C" void fn_1_21C4E4() {
     char* str = lbl_1_data_31308;
-    FRt* m = lbl_1_bss_5E4AC;
+    FRt* m = lbl_1_bss_5E4AC[0];
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x24, 8);
     fn_8003A1D4(fn_80056674(m, idx), lbl_1_rodata_17888);
@@ -89,8 +90,10 @@ extern "C" void fn_1_21C4E4() {
     f->u34.flag = 1;
     fn_80056738(m, str + 0xAC, str + 0xCC, str + 0xEC, idx);
 }
+#pragma opt_propagation reset
 
-extern "C" void* fn_1_21C6D8(void* self, short flags);
+struct ArcPool_21c4e4;
+extern "C" void* fn_1_21C6D8(ArcPool_21c4e4* self, short flags);
 
 extern "C" s32 fn_1_21C5F0() {
     ArcPool_21c4e4* p = new ArcPool_21c4e4;
@@ -103,8 +106,7 @@ static inline void drop(FRt* r) {
     if (r) r->release();
 }
 
-extern "C" void* fn_1_21C6D8(void* self_, short flags) {
-    ArcPool_21c4e4* self = (ArcPool_21c4e4*)self_;
+extern "C" void* fn_1_21C6D8(ArcPool_21c4e4* self, short flags) {
     if (self != 0) {
         self->vt = lbl_1_data_31D84;
         if ((char*)self + 0x6C != 0) drop(self->r6C);

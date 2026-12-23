@@ -10,7 +10,7 @@ extern char lbl_1_data_31308[];
 extern float lbl_1_rodata_17888;
 extern float lbl_1_rodata_1788C;
 extern float lbl_1_rodata_17890;
-extern FRt* lbl_1_bss_5E4E8;
+extern FRt* lbl_1_bss_5E4E8[];
 extern u32 lbl_80239380;
 extern u32 lbl_802392C8;
 extern u32 lbl_802422E8;
@@ -34,9 +34,10 @@ static inline void setType(ArcField* f, u32* cache) {
     f->f34 = 1;
 }
 
+#pragma opt_propagation off
 extern "C" void fn_1_21CC24() {
     char* str = lbl_1_data_31308;
-    FRt* m = lbl_1_bss_5E4E8;
+    FRt* m = lbl_1_bss_5E4E8[0];
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x134, 0xD);
     fn_8003A1D4(fn_80056674(m, idx), lbl_1_rodata_17888);
