@@ -3293,3 +3293,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
 | `rel/rel_18b804.cpp` | `fn_1_18B804` | 204 | 93.7 | base kept in a callee-saved register across the calls in retail (savegpr frame), compiled rematerialises the lis/addi pair after each call; register allocation only, not chased |
 | `rel/rel_18b990.cpp` | `fn_1_18B990` | 340 | 88.7 | regOnce guard and counted-reference tail compiled with the pool slot pointer reloaded per use; retail keeps it in a callee-saved register (r31/r30 swap); register allocation only, not chased |
+| `rel/rel_18bc10.cpp` | `fn_1_18BC10` | 216 | 87.3 | allocation, vtable chain and member release: register swap r3/r31 in the release block and the reads of +0x390 scheduled differently; not chased |
