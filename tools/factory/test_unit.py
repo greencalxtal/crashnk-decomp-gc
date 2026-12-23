@@ -1,6 +1,13 @@
 """Self-check of the registration script: `python3 tools/factory/test_unit.py`."""
+import sys
+import tempfile
+from pathlib import Path
+
 import automerge
 import unit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import ai_instr_align
 
 
 def splits(*units):
@@ -38,4 +45,19 @@ assert unit.set_matching(unit.set_matching(new, "cri/b.cpp", True), "cri/b.cpp",
 table = "| Unit |\n| `rel/a.cpp` | `f` | 8 | 1.0 | old |\n| `rel/a.cpp` | `g` | 8 | 2.0 | old |\n"
 assert unit.rows(table, "rel/a.cpp", [("f", 8, 50.0), ("g", 8, 100.0), ("h", 4, 9.0)], {"f": "new", "h": r"a \1"}) == (
     "| Unit |\n| `rel/a.cpp` | `f` | 8 | 50.0 | new |\n| `rel/a.cpp` | `h` | 4 | 9.0 | a \\1 |\n")
+conf = 'Equivalent("auto/a.cpp", src_dir="src/rel", cflags=x),\nObject(Matching, "auto/b.cpp"),'
+assert unit.source_of(conf, "auto/a.cpp") == "src/rel/auto/a.cpp"
+assert unit.source_of(conf, "auto/b.cpp") == "src/auto/b.cpp"
+assert unit.unit_name("src/rel/auto/a.cpp") == unit.unit_name("rel/auto/a.cpp") == "auto/a.cpp"
+assert unit.unit_name("src/rel/a.cpp") == "rel/a.cpp"
+assert unit.set_matching(conf, "auto/a.cpp", True).startswith('Object(Matching, "auto/a.cpp", src_dir="src/rel", cflags=x)')
+
+with tempfile.TemporaryDirectory() as tmp:
+    ai_instr_align.ROOT = Path(tmp)
+    build = Path(tmp) / "build/V"
+    for p in ("src/auto/a.o", "main_rel/obj/auto/a.o"):
+        (build / p).parent.mkdir(parents=True, exist_ok=True)
+        (build / p).touch()
+    for name in ("auto/a.cpp", "rel/auto/a.cpp", "src/rel/auto/a.cpp", "a"):
+        assert ai_instr_align.find_objects(name, "V") == (build / "src/auto/a.o", build / "main_rel/obj/auto/a.o")
 print("ok")

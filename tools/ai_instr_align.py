@@ -145,12 +145,14 @@ def find_objects(unit: str, version: str) -> tuple[Path, Path]:
     """(compiled, retail) objects of a unit given as rel/x.cpp, src/rel/x.cpp or just x."""
     build = ROOT / "build" / version
     stem = Path(unit.removeprefix("src/")).with_suffix("")
+    if stem.parts[:2] == ("rel", "auto"):  # src/rel/auto/x builds into src/auto/x.o
+        stem = Path(*stem.parts[1:])
     hits = [p for p in (build / "src").rglob(stem.name + ".o")
             if p.relative_to(build / "src").with_suffix("").parts[-len(stem.parts):] == stem.parts]
     if len(hits) != 1:
         sys.exit(f"{len(hits)} compiled objects for {unit}: build it with ninja, or give its folder")
     rel = hits[0].relative_to(build / "src")
-    target = build / ("main_rel/obj" if rel.parts[0] == "rel" else "obj") / rel
+    target = build / ("main_rel/obj" if rel.parts[0] in ("rel", "auto") else "obj") / rel  # auto/ is REL only
     if not target.is_file():
         sys.exit(f"no retail object {target}")
     return hits[0], target

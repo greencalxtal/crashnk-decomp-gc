@@ -85,6 +85,18 @@ def set_matching(text, unit, matching):
     return re.sub(rf'(?:Object\(\w+, |Equivalent\()(?="{re.escape(unit)}")', new, text)
 
 
+def unit_name(path):
+    """The configure.py name of a unit: auto/ ones may be given as their path, src/rel/auto/."""
+    name = path.removeprefix("src/")
+    return name.removeprefix("rel/") if name.startswith("rel/auto/") else name
+
+
+def source_of(text, unit):
+    """Source path of `unit` as report.json has it: configure.py may set its src_dir."""
+    m = re.search(rf'"{re.escape(unit)}", src_dir="([^"]*)"', text)
+    return f"{m[1] if m else 'src'}/{unit}"
+
+
 def rows(text, unit, funcs, reasons):
     """EQUIVALENT.md with one up-to-date row per non-matching function of `unit`."""
     for name, size, pct in funcs:
@@ -136,8 +148,8 @@ def add(args):
 
 
 def done(args):
-    unit = args.unit.removeprefix("src/")
-    source = f"src/{unit}"
+    unit = unit_name(args.unit)
+    source = source_of(CONFIGURE.read_text(), unit)
     if not build():
         sys.exit("matching build failed")
     funcs, data = measure(source)
@@ -162,7 +174,7 @@ def done(args):
                            cwd=ROOT, capture_output=True, text=True)
         print("\n".join((p.stdout + p.stderr).splitlines()[-40:]))
     size = sum(s for _, s, _ in funcs)
-    module = "main_rel" if unit.startswith("rel/") else "main"
+    module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
     message = f"{module}: {Path(unit).stem} {'matched' if matched else 'equivalent'} ({size} B)"
     trailer = [a for t in args.trailer for a in ("--trailer", t)]
     if not (run(["git", "add", "src", "include", "config", "configure.py", "docs/EQUIVALENT.md"])
