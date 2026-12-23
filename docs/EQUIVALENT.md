@@ -3560,3 +3560,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_17af44.cpp` | `fn_1_17AF44` | 68 | 99.4 | register allocation of the held-pointer load differs; same calls and null result |
 | `rel/rel_17ba64.cpp` | `fn_1_17BA64` | 252 | 83.7 | null-path field load before the test and release order of the record handles differ; same stores and releases |
 | `rel/rel_17bf80.cpp` | `fn_1_17BF80` | 540 | 63.5 | vtable-store and release ordering of the record differ from retail codegen; same release sequence and free |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B67B0` | 1120 | 58.2 | if chain for the retail switch, f31 frame and register allocation differ |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B6C10` | 688 | 0.0 | axis loop not unrolled, float struct copies use lfs/stfs |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B6EC0` | 872 | 40.4 | stack pop/clear loops not unrolled as in retail |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B7228` | 608 | 76.5 | single loop body covers the retail popped-item entry path |
+| `rel/rel_2b74e4.cpp` | `fn_1_2B74E4` | 68 | 99.4 | r4/r6 register choice in the vtable store |
+| `rel/rel_2b75a0.cpp` | `fn_1_2B75A0` | 108 | 93.9 | rodata base register and constant load order differ |
+| `rel/rel_2b763c.cpp` | `fn_1_2B763C` | 404 | 94.0 | scheduling of the pair construction (indexed lhzx) |
