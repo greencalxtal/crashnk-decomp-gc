@@ -2980,3 +2980,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
 | `rel/rel_1bb04c.cpp` | `fn_1_1BB04C` | 232 | 85.9 | inlined virtual destructor chain written by hand with the vtable stores; retail reuses one compare result |
+| `rel/rel_1bb218.cpp` | `fn_1_1BB218` | 364 | 90.8 | inlined container constructors written as explicit vtable stores; register use differs |
+| `rel/rel_1bb218.cpp` | `fn_1_1BB3CC` | 200 | 62.8 | retail inlines a find functor that keeps index and result on the stack; plain loop here |
