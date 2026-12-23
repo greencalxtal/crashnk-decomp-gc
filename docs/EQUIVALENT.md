@@ -2919,3 +2919,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f689c.cpp` | `fn_1_1F689C` | 1200 | 89.6 | same logic; mwcc register allocation and float load ordering differ |
 | `rel/rel_1f71e8.cpp` | `fn_1_1F72B8` | 628 | 99.4 | destructor written as explicit ~Group2() in an extern C function; near-identical code |
 | `rel/rel_1f7704.cpp` | `fn_1_1F7704` | 576 | 90.4 | same field setup; address materialisation and register choice differ |
+| `rel/rel_20e6e8.cpp` | `fn_1_20E760` | 364 | 91.9 | u64 timestamp kept as two u32 words; vtable call and load order differ |
+| `rel/rel_20e6e8.cpp` | `fn_1_20E8CC` | 176 | 88.8 | clamp constants reloaded in branches by retail |
+| `rel/rel_20e6e8.cpp` | `fn_1_20EACC` | 96 | 95.4 | register allocation and scheduling |
+| `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
+| `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
