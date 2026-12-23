@@ -3844,3 +3844,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | the record pool push is a helper and the slot loop is shaped differently; same calls, pool indices and offsets |
 | `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | the static-constructor store order differs; same vtable slots, float limits and __register_global_object call |
 | `cri/cri_801db820.cpp` | `fn_801DB820` | 128 | 99.1 | register assignment only (arg words in r7/r8 swapped); same 64-bit product and __div2i |
+| `cri/cri_801db918.cpp` | `fn_801DB918` | 464 | 45.2 | only non-zero stores (memset covers the zeros), the 0x19c counter net 0 dropped, name copy as a byte loop |
+| `cri/cri_801db918.cpp` | `fn_801DBAE8` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBC7C` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBE10` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBF90` | 388 | 57.1 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC114` | 388 | 57.1 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC298` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC418` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC598` | 440 | 53.4 | rate table as an if-chain instead of the retail jump table (its .rodata is not in splits); same values |
