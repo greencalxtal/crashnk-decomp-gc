@@ -3246,3 +3246,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e0f98.cpp` | `fn_1_1E10A8` | 304 | 87.7 | release and zeroing loops are one fused loop in mwcc, retail keeps two |
 | `rel/rel_1e0f98.cpp` | `fn_1_1E11D8` | 1144 | 71.8 | large control flow, mwcc block layout and register use differ; same calls and order |
 | `rel/rel_1e0f98.cpp` | `fn_1_1E1650` | 84 | 95.0 | bounds checks compile to a combined chain, retail has nested blt/blr |
+| `rel/rel_1e172c.cpp` | `fn_1_1E172C` | 180 | 67.5 | mwcc schedules the list walk differently; same calls in same order |
+| `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 95.5 | one block ordering difference in the refcount loop; same calls |
+| `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 69.2 | loop and release ordering differs from retail; same calls |
+| `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 85.3 | float limit loads and frame setup differ; same stores and registration call |
