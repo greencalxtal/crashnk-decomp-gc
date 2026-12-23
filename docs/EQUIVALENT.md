@@ -3118,3 +3118,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B06A8` | 284 | 82.5 | instruction order, scheduling and register allocation; same opcodes and data flow |
 | `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 82.6 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
+| `rel/rel_f7748.cpp` | `fn_1_F79F0` | 804 | 91.3 | FPR allocation of dx/dy and step; function-local statics address their own bss instead of lbl_1_bss_3E668 offsets |
+| `rel/rel_f7748.cpp` | `fn_1_F7D14` | 2364 | 91.1 | stack layout of temporaries (frame 0xE0 vs 0xF0) and register allocation; same calls and stores |
