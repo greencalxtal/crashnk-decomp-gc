@@ -147,6 +147,12 @@ def add(args):
     print(f"src/{unit} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
 
 
+def commit_paths(source):
+    """This unit's source plus the shared files; other units' sources under src/ stay unstaged."""
+    shared = ["include", "config", "configure.py", "docs/EQUIVALENT.md", "src/rel/twins", "src/ig/twins"]
+    return [source, *(p for p in shared if (ROOT / p).exists())]
+
+
 def done(args):
     unit = unit_name(args.unit)
     source = source_of(CONFIGURE.read_text(), unit)
@@ -177,7 +183,7 @@ def done(args):
     module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
     message = f"{module}: {Path(unit).stem} {'matched' if matched else 'equivalent'} ({size} B)"
     trailer = [a for t in args.trailer for a in ("--trailer", t)]
-    if not (run(["git", "add", "src", "include", "config", "configure.py", "docs/EQUIVALENT.md"])
+    if not (run(["git", "add", "--", *commit_paths(source)])
             and run(["git", "commit", "-q", "-m", message, *trailer])):
         sys.exit("commit failed")
     print("committed " + message)
