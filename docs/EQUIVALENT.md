@@ -3834,3 +3834,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80140e98.cpp` | `fn_801410A0` | 692 | 24.7 | vtable call sequence is right (6 positions, 6 uv pairs) but float temporaries and their stack slots are arranged differently (25 percent) |
 | `ig/ig_80140e98.cpp` | `fn_80141354` | 56 | 99.7 | retail frame is 48 bytes (key and function pointer temporaries); the body is the same (99.7 percent) |
 | `ig/ig_80140e98.cpp` | `fn_8014138C` | 264 | 67.8 | ref-release tail and list relink order match, register allocation differs (68 percent) |
+| `ig/ig_8014180c.cpp` | `fn_8014180C` | 1328 | 69.0 | six add-named blocks match in order and flags; retail reloads the pool and the name per block with extra temporaries (69 percent) |
