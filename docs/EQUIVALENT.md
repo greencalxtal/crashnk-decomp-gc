@@ -3095,3 +3095,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80131760.cpp` | `fn_80131D74` | 1036 | 90.2 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
 | `ig/ig_80131760.cpp` | `fn_801322E4` | 192 | 99.4 | register allocation only |
 | `ig/ig_80131760.cpp` | `fn_801323A4` | 740 | 78.6 | stack layout and float register order of the inlined pivot/interpolation code; retail also writes an unused second pivot copy |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFAD4` | 404 | 67.9 | instruction order, scheduling and register allocation; same opcodes and data flow |
+| `rel/rel_2afad4.cpp` | `fn_1_2AFC68` | 2576 | 84.2 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
