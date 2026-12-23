@@ -3830,3 +3830,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80069c44.cpp` | `fn_80069C44` | 96 | 86.6 | caller r4 passed through; register numbering differs (r3 vs r5 for the held pointer) |
 | `ig/ig_8006a100.cpp` | `fn_8006A100` | 204 | 60.8 | temp object: the default-slot read and the null return are ordered differently, and the register numbering differs; null allocation returns 0 instead of a read at the slot offset |
 | `ig/ig_8006a32c.cpp` | `fn_8006A32C` | 380 | 74.8 | the two field-list searches are a helper here, retail inlines them as CTR loops (+10 instructions); register numbering differs |
+| `ig/ig_8006a894.cpp` | `fn_8006A894` | 188 | 43.5 | retail keeps the name in r6 and selects the default per branch with a different block layout; register numbering differs |
