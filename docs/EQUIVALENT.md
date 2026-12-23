@@ -3371,3 +3371,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_194638.cpp` | `fn_1_194638` | 332 | 81.1 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ with the igCompoundMetaField getter |
 | `rel/rel_19427c.cpp` | `fn_1_19427C` | 332 | 81.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ with the igDataList getter and a NULL fifth slot |
 | `rel/rel_193db0.cpp` | `fn_1_193DB0` | 204 | 51.7 | same meta lookup, name, cache and fn_80056738 call; retail spills meta and index to saved registers, so the stack frame and register use differ |
+| `rel/rel_194108.cpp` | `fn_1_194108` | 204 | 51.7 | same as fn_1_193DB0 on the second meta object and cache; stack frame and register use differ |
