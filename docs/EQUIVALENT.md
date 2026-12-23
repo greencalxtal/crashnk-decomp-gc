@@ -3521,3 +3521,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
 | `rel/rel_17d794.cpp` | `fn_1_17D794` | 180 | 58.7 | retail keeps the lbl_1_data_1E678 base in r31 and reuses it for every call argument; mwcc rebuilds each lis/addi pair and clears the byte through r0 (register allocation, 27 of 47 insns exact) |
+| `rel/rel_17daa8.cpp` | `fn_1_17DAA8` | 92 | 78.8 | retail materialises each table address as a lis/addi pair and keeps the store base in r4; mwcc reuses one pair and assigns r3/r4 differently (register allocation, 17 of 25 insns exact) |
