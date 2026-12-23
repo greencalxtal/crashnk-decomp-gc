@@ -2857,4 +2857,3 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
 | `rel/rel_1eb888.cpp` | `fn_1_1EB888` | 328 | 98.6 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
 | `rel/rel_1ebfb8.cpp` | `fn_1_1EC128` | 244 | 98.1 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
-| `rel/rel_1ec3e4.cpp` | `fn_1_1EC3E4` | 120 | 95.5 | retail loads the meta slot through its address (lis/addi/lwz 0) where mwcc folds it into one lwz |
