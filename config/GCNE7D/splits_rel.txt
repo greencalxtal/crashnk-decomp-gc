@@ -9224,8 +9224,9 @@ auto/tu_13f804.cpp:
 rel/rel_140c00.cpp:
 	.text       start:0x00140C00 end:0x00141A78
 
-auto/tu_141a78.cpp:
+rel/rel_141a78.cpp:
 	.text       start:0x00141A78 end:0x0014283C
+	.data       start:0x0001B3C0 end:0x0001B45C
 
 rel/rel_14283c.cpp:
 	.text       start:0x0014283C end:0x0014445C
