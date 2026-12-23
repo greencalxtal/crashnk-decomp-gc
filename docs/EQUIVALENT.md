@@ -3367,3 +3367,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
 | `rel/rel_195de8.cpp` | `fn_1_195DE8` | 152 | 52.0 | mwcc sinks the data base load past the fn_80056B18 call and reuses a different register set; retail keeps it in r31 before the call (41 vs 38 insns, same calls and stores) |
 | `rel/rel_19610c.cpp` | `fn_1_19610C` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
+| `rel/rel_1964d4.cpp` | `fn_1_1964D4` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
