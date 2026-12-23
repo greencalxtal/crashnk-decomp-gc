@@ -3242,3 +3242,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e9ccc.cpp` | `fn_1_1E9CCC` | 352 | 98.9 | vtable and zero member stores of the constructor are ordered differently; same final state |
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
+| `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 93.8 | register numbering of the hoisted arguments and two address-copy/load orders differ |
