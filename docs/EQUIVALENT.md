@@ -3825,3 +3825,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 61.2 | mwcc lays out the flag-selected erase loops and the 3 pointer-loop tails differently than retail (about 61 % instruction alignment); the erase/unlink sequence is the same |
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
 | `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 99.7 | the clear loops keep the count in a different register, so the order of the 0x38 release and store differs slightly |
+| `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 90.2 | the 4-slot release loop and the 0x8C flag loop are unrolled differently; same calls, offsets and order |
