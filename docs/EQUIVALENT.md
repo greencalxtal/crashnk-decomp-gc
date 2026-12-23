@@ -3065,3 +3065,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2038bc.cpp` | `fn_1_2038BC` | 1272 | 99.2 | same calls; register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203DB4` | 116 | 87.4 | same stores per particle; loop register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
+| `rel/rel_20e3d4.cpp` | `fn_1_20E3D4` | 280 | 96.2 | load order and float registers of the 0/1 quad constants and field copies differ |
+| `rel/rel_20e3d4.cpp` | `fn_1_X0020E4EC` | 508 | 99.9 | the stack slots of the two ref-counted handles are swapped |
