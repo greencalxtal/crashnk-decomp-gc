@@ -3521,3 +3521,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
 | `rel/rel_192efc.cpp` | `fn_1_192EFC` | 340 | 77.7 | register allocation differs; compiled code is 4 instructions longer in the counted-reference tail |
+| `rel/rel_1930a4.cpp` | `fn_1_1930A4` | 204 | 74.5 | register allocation differs; one extra instruction |
