@@ -3,7 +3,7 @@
 // Fills an emitter description (defaults from fn_1_1DBBF8, then this class's
 // overrides) and hands it to the generator. Field names are placeholders: only
 // offsets and call targets are verified from retail.
-#include "rel/vv_smoke.h"
+#include "rel/vv_smoke_ref.h"
 
 typedef float f32;
 

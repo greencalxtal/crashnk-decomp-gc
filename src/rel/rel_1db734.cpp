@@ -1,6 +1,6 @@
 // REL unit (VV rendering: meta-object registration vvCarSmoke_getMetaObject).
-// See include/rel/vv_smoke.h.
-#include "rel/vv_smoke.h"
+// See include/rel/vv_smoke_ref.h.
+#include "rel/vv_smoke_ref.h"
 
 extern "C" {
 extern u8 lbl_1_bss_53F08[];

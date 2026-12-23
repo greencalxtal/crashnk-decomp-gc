@@ -1,6 +1,6 @@
 // REL unit .text 0x1DAC78..0x1DAEAC (VV rendering: class instantiate and its
-// destructor). See include/rel/vv_smoke.h.
-#include "rel/vv_smoke.h"
+// destructor). See include/rel/vv_smoke_ref.h.
+#include "rel/vv_smoke_ref.h"
 
 extern void* lbl_80218990[];
 extern void* lbl_1_data_28378[];

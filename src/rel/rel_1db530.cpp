@@ -1,6 +1,6 @@
 // REL unit .text 0x1DB530..0x1DB70C (VV rendering: vvCarSmoke instantiate).
-// See include/rel/vv_smoke.h.
-#include "rel/vv_smoke.h"
+// See include/rel/vv_smoke_ref.h.
+#include "rel/vv_smoke_ref.h"
 
 extern void* lbl_1_data_2DBF0[];
 extern void* lbl_1_data_285C0[];

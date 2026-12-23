@@ -3,7 +3,7 @@
 //
 // Type and member names are local placeholders: only offsets and call targets
 // are verified from retail.
-#include "rel/vv_smoke.h"
+#include "rel/vv_smoke_ref.h"
 
 typedef unsigned long long u64;
 
