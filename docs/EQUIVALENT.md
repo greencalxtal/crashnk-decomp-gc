@@ -3121,3 +3121,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_17020c.cpp` | `fn_1_17020C` | 628 | 83.0 | destructor with inlined list clears and window release; same calls and writes, register colouring and inline shape differ |
 | `rel/rel_17020c.cpp` | `fn_1_170480` | 1700 | 56.7 | header reader with four inlined bit reads (8/24/7/16) and a 1-bit read; audit differences are constant folding of the bit counts and pointer-increment byte stores in the aligned path |
 | `rel/rel_17020c.cpp` | `fn_1_170B24` | 1392 | 51.8 | header writer with four inlined bit writes (24/7/1/16) then send; bytes are built by shifts instead of the retail byte swap of a stack word, loop shapes and constant folding differ |
+| `rel/rel_20c4b8.cpp` | `fn_1_20C4B8` | 156 | 36.3 | static initializer of three handles written as explicit store plus __register_global_object calls; retail inlines the handle constructors with a dead branch |
+| `rel/rel_20c554.cpp` | `fn_1_20C568` | 1204 | 99.0 | register allocation of the view pointer and group address |
+| `rel/rel_20ca74.cpp` | `fn_1_20CA74` | 960 | 94.7 | register allocation and group copy loop codegen |
+| `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
+| `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
