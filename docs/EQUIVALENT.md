@@ -2867,3 +2867,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1373f8.cpp` | `fn_1_137D08` | 532 | 89.1 | register allocation; retail keeps the block end in a separate register before the header test |
 | `rel/rel_137fb8.cpp` | `fn_1_137FB8` | 168 | 95.0 | retail keeps a trailing copy of the block pointer in the empty walk |
 | `rel/rel_138148.cpp` | `fn_1_138148` | 196 | 97.8 | retail has an extra register copy of the allocation result before its null test |
+| `rel/rel_1eb888.cpp` | `fn_1_1EB888` | 328 | 98.6 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
+| `rel/rel_1ebfb8.cpp` | `fn_1_1EC128` | 244 | 98.1 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
