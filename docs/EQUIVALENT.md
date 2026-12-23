@@ -3689,6 +3689,18 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
+| `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 99.5 | same calls and offsets; mwcc picks r5/r12 for the vtable load differently (4 register swaps, 99.5 %) |
+| `rel/rel_1783d0.cpp` | `fn_1_1783D0` | 332 | 8.4 | retail copies the word in byte-chunked shifts and masks, C copies bit by bit; same bytes and pos update (8.4 %) |
+| `rel/rel_1783d0.cpp` | `fn_1_17851C` | 672 | 29.9 | same two reads and compare; retail chunks each read with shifts and masks, C reads bit by bit; the first read is zeroed here, retail leaves it unread when skipped (29.9 %) |
+| `rel/rel_177758.cpp` | `fn_1_177758` | 324 | 10.4 | retail copies 32 bits in byte-chunked shifts, C copies bit by bit; same bytes and pos (10.4 %) |
+| `rel/rel_177758.cpp` | `fn_1_1778AC` | 636 | 31.6 | same as fn_1_177758 for two words at +4 and +0x18 (31.6 %) |
+| `rel/rel_177758.cpp` | `fn_1_177B28` | 400 | 20.6 | 512-bit read and fn_1_178244 call; retail unrolls the bit copy, C is bit by bit, stack block zeroed (20.6 %) |
+| `rel/rel_177758.cpp` | `fn_1_177CB8` | 192 | 69.2 | same keygen flow (p, q, phi, n, gcd with e=3, d=phi-Y); register and branch layout differ (69.2 %) |
+| `rel/rel_177758.cpp` | `fn_1_177D78` | 172 | 74.4 | same prime search and five Miller-Rabin rounds; register allocation and loop shape differ (74.4 %) |
+| `rel/rel_177758.cpp` | `fn_1_177E24` | 164 | 81.9 | same 16-bit RNG chunks and mask; register allocation differs (81.9 %) |
+| `rel/rel_177758.cpp` | `fn_1_177EC8` | 580 | 31.8 | same binary extended gcd state machine with the xor-swaps as temporaries; retail keeps the state in memory and registers (31.8 %) |
+| `rel/rel_177758.cpp` | `fn_1_178154` | 240 | 68.0 | same Miller-Rabin logic with u32 products as retail; loop shape differs (68.0 %) |
+| `rel/rel_177758.cpp` | `fn_1_178244` | 108 | 62.6 | same modular exponentiation per byte; words read big-endian; register allocation differs (62.6 %) |
 | `rel/rel_4fe94.cpp` | `fn_1_4FE94` | 140 | 96.7 | dead zeroing store at +0x2C and a register choice differ |
 | `rel/rel_4fe94.cpp` | `fn_1_4FF20` | 184 | 98.3 | loop register allocation (r27/r29 swapped), same calls |
 | `rel/rel_4fe94.cpp` | `fn_1_4FFD8` | 128 | 70.0 | retail keeps self+idx*4 in r30 and loads +4 from it; C takes &a[idx] |
