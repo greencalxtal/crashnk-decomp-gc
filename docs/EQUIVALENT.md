@@ -3526,3 +3526,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_dab4.cpp` | `fn_1_DE98` | 236 | 97.6 | n read as signed short (extsh), codegen order of the four teardown calls differs (98%) |
 | `rel/rel_dab4.cpp` | `fn_1_DFC8` | 124 | 96.6 | same calls, key kept as u32 and reloaded from the node; codegen differs (97%) |
 | `rel/rel_dab4.cpp` | `fn_1_E044` | 140 | 98.3 | same calls; the empty-stream branch is reordered by the compiler (98%) |
+| `rel/rel_e174.cpp` | `fn_1_E174` | 132 | 91.8 | stream step compare kept as signed; compiler orders the E1F8/EF3C tail differently (92%) |
+| `rel/rel_e174.cpp` | `fn_1_E1F8` | 328 | 87.3 | two equivalent format branches laid out in another order; the big-buffer test and E34C/E3C4 tail match (87%) |
