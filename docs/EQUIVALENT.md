@@ -3044,3 +3044,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f58e8.cpp` | `fn_1_1F5F68` | 304 | 87.6 | handle construction and release codegen differs |
 | `rel/rel_1f58e8.cpp` | `fn_1_1F6098` | 1344 | 93.1 | handle codegen and virtual calls through casted slot pointers |
 | `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_1011f4.cpp` | `fn_1_1011F4` | 524 | 98.4 | string pool base is rematerialised for the first two compares instead of held in a register |
+| `rel/rel_1011f4.cpp` | `fn_1_101400` | 1228 | 69.7 | vector temporaries of the retail inline vector class are folded (fewer stack copies) and register allocation differs |
