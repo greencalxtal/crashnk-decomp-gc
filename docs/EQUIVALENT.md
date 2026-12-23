@@ -3525,3 +3525,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801270b0.cpp` | `fn_80127264` | 60 | 84.0 | argument registers of the virtual forwarder differ (r3/r4/r5 shifted) |
 | `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 43.7 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
 | `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 75.7 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
+| `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
