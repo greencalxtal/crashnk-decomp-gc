@@ -3319,3 +3319,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 83.5 | retail float-to-int uses the magic-number bias sequence, mwcc emits fctiwz directly; same truncation |
 | `rel/rel_1e1c2c.cpp` | `fn_1_1E1C2C` | 92 | 78.8 | retail materialises the table addresses per use, mwcc pools them |
 | `rel/rel_1e1c2c.cpp` | `fn_1_1E1C88` | 436 | 81.5 | inlined constructor and teardown stores are folded differently; same final vtable and releases |
+| `rel/rel_18a390.cpp` | `fn_1_18A390` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18a538.cpp` | `fn_1_18A538` | 204 | 93.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18a538.cpp` | `fn_1_18A604` | 396 | 75.4 | allocation path differs: retail keeps the object pointer in r31 across the field load; register allocation and frame differ, same calls and vtable stores |
+| `rel/rel_18a7b8.cpp` | `fn_1_18A7B8` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18a960.cpp` | `fn_1_18A960` | 540 | 97.6 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18ac3c.cpp` | `fn_1_18AC3C` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18aebc.cpp` | `fn_1_18AEBC` | 216 | 76.8 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail; a failed allocation returns 0 where retail loads a stray word (unreached) |
+| `rel/rel_18afbc.cpp` | `fn_1_18AFBC` | 332 | 81.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18b16c.cpp` | `fn_1_18B16C` | 120 | 50.2 | retail keeps base, metaobject and count in r29-r31 across calls (larger frame, _savegpr_29); same calls and arguments |
+| `rel/rel_18b2a4.cpp` | `fn_1_18B2A4` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18b524.cpp` | `fn_1_18B524` | 272 | 76.0 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail; a failed allocation returns 0 where retail loads a stray word (unreached) |
+| `rel/rel_18b65c.cpp` | `fn_1_18B65C` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
