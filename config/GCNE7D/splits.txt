@@ -12421,6 +12421,9 @@ sdk/ax/AXVPB.c:
 main/twins/t_8017a420.cpp:
 	.text       start:0x8017A420 end:0x8017A42C
 
+sdk/sdk_8017a42c.cpp:
+	.text       start:0x8017A42C end:0x8017A664
+
 main/twins/t_8017a664.cpp:
 	.text       start:0x8017A664 end:0x8017A668
 
