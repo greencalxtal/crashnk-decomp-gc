@@ -3368,3 +3368,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ffa4c.cpp` | `fn_1_1FFA4C` | 824 | 75.6 | two bucket blocks inlined by mwcc with different register reuse (206 insns); same pool takes, bucket add/remove, hook calls and releases |
 | `rel/rel_1ffeec.cpp` | `vvFireSFX2List_getMetaObject` | 332 | 97.6 | guard test and result reload differ in register use (84 vs 83 insns); same guard, same fn_80057240 arguments, same counted-reference copy |
 | `rel/rel_20008c.cpp` | `fn_1_20008C` | 544 | 68.1 | teardown block-header load and dead vtable stores codegen differs (136 retail vs 104 ours insns); same allocation, vtables, zeroed fields, probe read and release order |
+| `rel/rel_2002d4.cpp` | `vvFireSFX25_getMetaObject` | 348 | 97.7 | guard and counted-reference copy differ in register allocation; same fn_80057240 arguments and order |
