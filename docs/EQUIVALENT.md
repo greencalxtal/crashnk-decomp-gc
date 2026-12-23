@@ -2858,3 +2858,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_219474.cpp` | `fn_1_219474` | 540 | 100.0 | one relocation/load form differs in the float initialisation (99.97%) |
 | `rel/rel_218fcc.cpp` | `fn_1_218FCC` | 288 | 94.0 | retail keeps the string table base in a saved register; the extern array is rematerialized |
 | `rel/rel_2191b4.cpp` | `vvSortableChildList_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
+| `rel/rel_2196b8.cpp` | `vvSortableChild_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
