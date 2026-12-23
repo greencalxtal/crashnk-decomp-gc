@@ -193,6 +193,18 @@ def equivalent_calls_self_check():
         ("rel/a.cpp", ""), ("rel/rel_270648.cpp", ""), ("runtime/P.c", ""),
         ("auto/tu_2a88b8.cpp", "src/rel"), ("ig/b.cpp", "src/ig")]
     print("audit_equiv Equivalent-call self-check: ok")
+    instr_align_member_self_check()
+
+
+def instr_align_member_self_check():
+    # retail Class::method finds the mangled object function in ai_instr_align too
+    import ai_instr_align as ia
+    text = ("\n00000000 <readFile__9igIGBFileFv>:\n"
+            "   0:\t4e 80 00 20 \tblr\n\n")
+    assert len(ia.parse_objdump_function(text, "igIGBFile::readFile")) == 1
+    assert len(ia.parse_objdump_function(text, "readFile")) == 1
+    assert ia.parse_objdump_function(text, "igIGBFile::writeFile") == []
+    print("ai_instr_align Class::method self-check: ok")
 
 
 if __name__ == "__main__":
