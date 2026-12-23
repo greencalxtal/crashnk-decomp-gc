@@ -3298,3 +3298,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_18fa74.cpp` | `fn_1_18FA74` | 340 | 96.8 | slot addi is folded with the bss base (retail addi from a separate base register); same address, different instruction shape |
 | `rel/rel_18fc1c.cpp` | `fn_1_18FC1C` | 204 | 93.7 | lbl_1_data_20160 base rematerialised per use (lis/addi), register choice differs |
 | `rel/rel_18fd90.cpp` | `fn_1_18FD90` | 332 | 97.7 | bss base register and call-argument registers differ from retail (r11 base, r4 reused); same calls and arguments |
+| `rel/rel_19014c.cpp` | `fn_1_19014C` | 332 | 97.7 | bss base register differs from retail (r12 base); same calls and arguments |
