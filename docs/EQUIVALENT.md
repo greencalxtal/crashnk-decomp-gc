@@ -3057,6 +3057,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_21cc24.cpp` | `fn_1_21CC24` | 804 | 96.8 | scheduling of constant stores and the meta pointer load differs |
 | `rel/rel_21c4e4.cpp` | `fn_1_21C4E4` | 268 | 92.2 | scheduling of constant stores and the meta pointer load differs |
 | `rel/rel_21bb64.cpp` | `fn_1_21BB64` | 608 | 99.4 | float register allocation in the vector add; own sqrtf constant pool |
+| `rel/rel_941f4.cpp` | `fn_1_94584` | 368 | 78.7 | stack temporaries of the position copy and load order differ |
+| `rel/rel_941f4.cpp` | `fn_1_948CC` | 328 | 94.3 | float register allocation |
+| `rel/rel_941f4.cpp` | `fn_1_94B3C` | 212 | 100.0 | stack frame 0x10 smaller than retail |
 | `rel/rel_2148b4.cpp` | `fn_1_21491C` | 200 | 97.7 | mwcc keeps the capacity (+0x0C) in a register across the search loop, retail reloads it before the append |
 | `rel/rel_214d54.cpp` | `fn_1_214DD0` | 544 | 38.8 | plain recursion; retail expands four levels inline and calls the list and name accessors out of line from the third level on, mwcc expands five here |
 | `rel/rel_215128.cpp` | `fn_1_215128` | 392 | 99.4 | register allocation only: r29-r31 (self, stream list, command name) are rotated |

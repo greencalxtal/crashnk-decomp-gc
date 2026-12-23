@@ -4444,7 +4444,7 @@ rel/rel_9297c.cpp:
 rel/rel_929f4.cpp:
 	.text       start:0x000929F4 end:0x000941F4
 
-auto/tu_0941f4.cpp:
+rel/rel_941f4.cpp:
 	.text       start:0x000941F4 end:0x00094C10
 
 rel/rel_94c10.cpp:
