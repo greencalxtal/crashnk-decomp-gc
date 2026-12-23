@@ -3475,3 +3475,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_193db0.cpp` | `fn_1_193DB0` | 204 | 51.7 | same meta lookup, name, cache and fn_80056738 call; retail spills meta and index to saved registers, so the stack frame and register use differ |
 | `rel/rel_194108.cpp` | `fn_1_194108` | 204 | 51.7 | same as fn_1_193DB0 on the second meta object and cache; stack frame and register use differ |
 | `rel/rel_194894.cpp` | `fn_1_194894` | 1540 | 90.1 | seven registrations with the same calls, modes and refcount sequence; retail inlines the helper per block and allocates registers differently |
+| `rel/rel_195de8.cpp` | `fn_1_195DE8` | 152 | 52.0 | mwcc sinks the data base load past the fn_80056B18 call and reuses a different register set; retail keeps it in r31 before the call (41 vs 38 insns, same calls and stores) |
+| `rel/rel_19610c.cpp` | `fn_1_19610C` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
+| `rel/rel_1964d4.cpp` | `fn_1_1964D4` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
