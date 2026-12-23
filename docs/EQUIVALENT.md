@@ -3590,3 +3590,18 @@ near zero even for identical instruction sequences.
 | `rel/rel_17dff8.cpp` | `fn_1_17DFF8` | 720 | 93.6 | retail reuses r28 for each slot and loads the cache globals directly; mwcc routes the cache lazy-init through an inline helper and picks other registers for the slot pointers (register allocation, 170 of 183 insns exact) |
 | `rel/rel_17de9c.cpp` | `vvInstancedActor_getMetaObject` | 348 | 69.7 | same register plan as the list getter (blob base and sret temp kept in different registers), and the fn_80057240 argument moves are scheduled in another order (register allocation, 50 of 92 insns exact) |
 | `rel/rel_17d908.cpp` | `vvInstancedActorList_getMetaObject` | 332 | 69.7 | retail keeps the blob pointer in r12 and the saved ref in r0; mwcc uses r31 for the blob and reorders the fn_80057240 argument moves (register allocation, 48 of 90 insns exact) |
+| `rel/rel_dab4.cpp` | `fn_1_DAB4` | 456 | 69.3 | vtable calls via byte-offset casts; copy loop and 0x578 release branch in C order, same calls (69%) |
+| `rel/rel_dab4.cpp` | `fn_1_DC7C` | 196 | 64.9 | same calls and order, codegen differs around the null test on lbl_34B8 (65%) |
+| `rel/rel_dab4.cpp` | `fn_1_DD40` | 344 | 75.0 | same five owner calls, register allocation differs across the E768 pair (75%) |
+| `rel/rel_dab4.cpp` | `fn_1_DE98` | 236 | 97.6 | n read as signed short (extsh), codegen order of the four teardown calls differs (98%) |
+| `rel/rel_dab4.cpp` | `fn_1_DFC8` | 124 | 96.6 | same calls, key kept as u32 and reloaded from the node; codegen differs (97%) |
+| `rel/rel_dab4.cpp` | `fn_1_E044` | 140 | 98.3 | same calls; the empty-stream branch is reordered by the compiler (98%) |
+| `rel/rel_e174.cpp` | `fn_1_E174` | 132 | 91.8 | stream step compare kept as signed; compiler orders the E1F8/EF3C tail differently (92%) |
+| `rel/rel_e174.cpp` | `fn_1_E1F8` | 328 | 87.3 | two equivalent format branches laid out in another order; the big-buffer test and E34C/E3C4 tail match (87%) |
+| `rel/rel_e34c.cpp` | `fn_1_E34C` | 56 | 92.9 | EF18 value is the caller leftover r4 in retail, 0 here (93%) |
+| `rel/rel_e4c4.cpp` | `fn_1_E594` | 276 | 67.7 | retail duplicates the 6DD8 call per state with two stack buffers; one shared call with the same arguments (68%) |
+| `rel/rel_e4c4.cpp` | `fn_1_E6A8` | 144 | 59.4 | label name selection and buffer offsets laid out differently; same calls and stores (59%) |
+| `rel/rel_e768.cpp` | `fn_1_E768` | 128 | 84.7 | base re-read and window computed from owner vtable call; codegen differs around EB38/EB08 (85%) |
+| `rel/rel_e768.cpp` | `fn_1_E7E8` | 112 | 99.6 | same owner vtable call and free; register order differs (99.6%) |
+| `rel/rel_e870.cpp` | `fn_1_E870` | 360 | 65.9 | record append and overflow checks in C order; same stores and cursor update, codegen differs (66%) |
+| `rel/rel_e870.cpp` | `fn_1_E9F4` | 276 | 80.9 | same search and output stores, loop structure differs (81%) |
