@@ -3089,3 +3089,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_ec7e0.cpp` | `fn_1_EC91C` | 160 | 99.5 | register allocation only |
 | `rel/rel_ec7e0.cpp` | `fn_1_EC9BC` | 184 | 85.1 | register allocation and savegpr prologue shape |
 | `rel/rel_ec7e0.cpp` | `fn_1_ECA74` | 1040 | 82.1 | register allocation and block layout; audit 0x2c(r3) vs 0xc(r3) is its offset tracking running across calls, both sides do addi 0xc then call fn_1_ECF30 |
+| `rel/rel_ecf48.cpp` | `fn_1_ECF48` | 284 | 94.2 | stack slot layout and scheduling |
+| `rel/rel_ecf48.cpp` | `fn_1_ED088` | 96 | 91.5 | load order around the virtual call |
+| `rel/rel_ecf48.cpp` | `fn_1_ED0E8` | 116 | 92.9 | float member copy scheduling |
+| `rel/rel_ecf48.cpp` | `fn_1_ED15C` | 120 | 93.2 | float member copy scheduling |
+| `rel/rel_ecf48.cpp` | `fn_1_ED1D4` | 284 | 86.2 | stack layout of the temporaries and FP register allocation |
+| `rel/rel_ecf48.cpp` | `fn_1_ED2F0` | 48 | 99.2 | register used for the hand-written virtual call |
