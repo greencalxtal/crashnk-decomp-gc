@@ -3828,3 +3828,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_21ab94.cpp` | `fn_1_21AE78` | 328 | 81.6 | register allocation of the r31 chain loop (81.6 percent); same calls and stores |
 | `rel/rel_21ab94.cpp` | `fn_1_21AFC0` | 116 | 74.8 | self is forwarded in r3 to fn_8005A8B4 explicitly and the global load is folded into lwz; same calls |
 | `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 88.1 | retail keeps the decremented refcount in a register for the mask test, mwcc reloads it (88 percent); same calls and effect |
+| `rel/rel_21b16c.cpp` | `fn_1_21B16C` | 484 | 77.4 | retail reuses r28 and r31 in another order (9 register swaps, 77.4 percent); same calls and pool update |
+| `rel/rel_21b16c.cpp` | `fn_1_21B3B8` | 1964 | 76.0 | mwcc emits fmadds where the C is a multiply then add, and the normalise tests differ in register use (76 percent); same branches and frame |
