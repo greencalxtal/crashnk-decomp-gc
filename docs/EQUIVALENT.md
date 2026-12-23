@@ -3128,3 +3128,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
 | `rel/rel_e9d88.cpp` | `fn_1_E9D88` | 196 | 90.4 | the two trailing zero arguments share one hoisted register, retail materialises them per iteration |
 | `rel/rel_e9d88.cpp` | `fn_1_EA058` | 528 | 91.6 | stack frame and register assignment of the pooled string base differ |
+| `rel/rel_f7748.cpp` | `fn_1_F79F0` | 804 | 91.3 | FPR allocation of dx/dy and step; function-local statics address their own bss instead of lbl_1_bss_3E668 offsets |
+| `rel/rel_f7748.cpp` | `fn_1_F7D14` | 2364 | 91.1 | stack layout of temporaries (frame 0xE0 vs 0xF0) and register allocation; same calls and stores |
