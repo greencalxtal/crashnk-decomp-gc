@@ -3824,3 +3824,7 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_801643a8.cpp` | `fn_80164C20` | 1360 | 81.9 | huft_build: same zlib 1.1.3 inftrees algorithm as the REL copy fn_1_143FA0; register allocation and subi/addi forms differ |
 | `rel/rel_2698a4.cpp` | `fn_1_2698A4` | 1756 | 61.2 | mwcc lays out the flag-selected erase loops and the 3 pointer-loop tails differently than retail (about 61 % instruction alignment); the erase/unlink sequence is the same |
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E7E4` | 76 | 99.5 | vtable pointer kept in r5 not r12 (register allocation) |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E830` | 304 | 70.3 | six slot calls scheduled with a different li/register order |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E960` | 300 | 82.6 | list release loop and register allocation differ |
+| `ig/ig_8014e7e4.cpp` | `fn_8014EA8C` | 260 | 81.6 | flag stores and call setup scheduled differently |
