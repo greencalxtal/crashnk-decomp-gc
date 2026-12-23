@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801270b0.cpp` | `fn_801270B0` | 308 | 99.9 | vtable call temporary in r6 where retail uses r12 (register choice only) |
 | `ig/ig_801270b0.cpp` | `fn_801271E4` | 128 | 69.2 | virtual-call helper: register allocation differs, and the 64-bit result is passed as r4 twice (see source) |
 | `ig/ig_801270b0.cpp` | `fn_80127264` | 60 | 84.0 | argument registers of the virtual forwarder differ (r3/r4/r5 shifted) |
+| `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 43.7 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
