@@ -30,6 +30,7 @@ struct Base0 : ObjBase {
 };
 
 struct Base1 : Base0 {
+    u8 pad08[4];
     RefT rC;  // 0x0C
     u8 pad10[0x20];
     RefT r30;  // 0x30
