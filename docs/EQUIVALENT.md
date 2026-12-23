@@ -3916,3 +3916,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
 | `ig/ig_8016a864.cpp` | `fn_8016A864` | 496 | 52.0 | the float loads are scheduled in a different order (retail interleaves lfs with the stores); the 0x280-byte block holds the same values at the same offsets |
 | `ig/ig_8016aa54.cpp` | `fn_8016AA54` | 1652 | 55.2 | register order of the field loop (retail keeps the meta and the table in r28 and r29 across calls); same calls and arguments, guards on the constant name addresses dropped |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2008` | 728 | 35.6 | equivalent, scale/bounds header, reg layout differs |
+| `auto/tu_2b2008.cpp` | `fn_1_2B22E0` | 164 | 62.1 | equivalent, scale record, audited clean |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2384` | 772 | 35.3 | equivalent, quantiser, audited near clean, rodata constants from m2c |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2688` | 244 | 57.5 | equivalent, classifier, branch tree checked against asm, li ordering differs |
+| `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
