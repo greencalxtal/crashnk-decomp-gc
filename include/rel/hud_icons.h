@@ -23,11 +23,11 @@ struct HudIcons {
     u8 pad6D[3];
     s32 numEntries;     // 0x70
     Vec3 iconPos[8];    // 0x74
-    u8 padD4[0xE0 - 0xD4];
+    Vec3 extraPos;      // 0xD4: position after the last entry
     HudWidget* text[8]; // 0xE0
     Vec3 numberOffset;  // 0x100
     s32 entry[8];       // 0x10C
-    s32 state[8];       // 0x12C
+    void* state[8];     // 0x12C: text of entry i (0 = hidden)
 };
 
 #endif

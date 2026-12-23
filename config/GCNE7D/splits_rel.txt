@@ -7928,18 +7928,21 @@ rel/twins/t_0fcf00.cpp:
 rel/rel_fcf5c.cpp:
 	.text       start:0x000FCF5C end:0x000FD17C
 
-auto/tu_0fd17c.cpp:
+rel/rel_fd17c.cpp:
 	.text       start:0x000FD17C end:0x000FDB74
 
 rel/twins/t_0fdb74.cpp:
 	.text       start:0x000FDB74 end:0x000FDC1C
 
-auto/tu_0fdc1c.cpp:
+rel/rel_fdc1c.cpp:
 	.text       start:0x000FDC1C end:0x000FDC88
 	.ctors      start:0x000004EC end:0x000004F0
 
-auto/tu_0fdc88.cpp:
-	.text       start:0x000FDC88 end:0x000FE150
+rel/rel_fdc88.cpp:
+	.text       start:0x000FDC88 end:0x000FE08C
+
+auto/tu_0fe08c.cpp:
+	.text       start:0x000FE08C end:0x000FE150
 
 rel/twins/t_0fe150.cpp:
 	.text       start:0x000FE150 end:0x000FE1C0
