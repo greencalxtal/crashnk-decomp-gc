@@ -206,9 +206,8 @@ extern "C" s32 fn_80100574(Host* host, Arg* arg) {
     }
     out->_10 = count;
     M44* dst = out->_0C;
-    for (s32 i = 0; i < arg->_28->_08; i++) {
+    for (s32 i = 0; i < arg->_28->_08; i++, dst++) {
         fn_800A6E3C(dst, &matrices[((s32*)arg->_28->_10)[i]]);
-        dst++;
     }
     fn_800F77D4(mgr, out);
     s32 result = fn_800FEF38(host, arg);

@@ -3197,5 +3197,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ffcd0.cpp` | `fn_800FFCD0` | 500 | 81.8 | register allocation and frame size; retail keeps the appended ref in a stack slot |
 | `ig/ig_800fff84.cpp` | `fn_800FFF84` | 368 | 95.7 | element load folded to add plus -4 offset instead of lwzx, register choice |
 | `ig/ig_8010037c.cpp` | `fn_8010044C` | 296 | 91.2 | prologue load order, registers and element load addressing |
-| `ig/ig_8010037c.cpp` | `fn_80100574` | 348 | 93.5 | prologue load order, registers and element load addressing |
+| `ig/ig_8010037c.cpp` | `fn_80100574` | 348 | 93.7 | prologue load order, registers and element load addressing |
 | `ig/ig_8010037c.cpp` | `fn_801006D0` | 136 | 92.2 | argument save order and register choice |
