@@ -3531,3 +3531,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_e34c.cpp` | `fn_1_E34C` | 56 | 92.9 | EF18 value is the caller leftover r4 in retail, 0 here (93%) |
 | `rel/rel_e4c4.cpp` | `fn_1_E594` | 276 | 67.7 | retail duplicates the 6DD8 call per state with two stack buffers; one shared call with the same arguments (68%) |
 | `rel/rel_e4c4.cpp` | `fn_1_E6A8` | 144 | 59.4 | label name selection and buffer offsets laid out differently; same calls and stores (59%) |
+| `rel/rel_e768.cpp` | `fn_1_E768` | 128 | 84.7 | base re-read and window computed from owner vtable call; codegen differs around EB38/EB08 (85%) |
+| `rel/rel_e768.cpp` | `fn_1_E7E8` | 112 | 99.6 | same owner vtable call and free; register order differs (99.6%) |
