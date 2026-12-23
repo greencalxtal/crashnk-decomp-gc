@@ -3126,3 +3126,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ca74.cpp` | `fn_1_20CA74` | 960 | 94.7 | register allocation and group copy loop codegen |
 | `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
 | `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
+| `rel/rel_e9d88.cpp` | `fn_1_E9D88` | 196 | 90.4 | the two trailing zero arguments share one hoisted register, retail materialises them per iteration |
+| `rel/rel_e9d88.cpp` | `fn_1_EA058` | 528 | 91.6 | stack frame and register assignment of the pooled string base differ |
