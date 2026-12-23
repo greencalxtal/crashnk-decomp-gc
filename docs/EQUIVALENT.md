@@ -3199,3 +3199,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_149a1c.cpp` | `fn_1_14A074` | 456 | 98.2 | register allocation in inlined node construction; retail has a duplicated branch |
 | `rel/rel_149a1c.cpp` | `fn_1_14A23C` | 580 | 99.2 | register allocation in inlined node construction |
 | `rel/rel_149a1c.cpp` | `fn_1_14A480` | 344 | 90.9 | register allocation in inlined node construction; 2 extra instructions |
+| `rel/rel_230f80.cpp` | `fn_1_230F80` | 436 | 97.5 | register allocation and address computation; item starts at 0 where retail leaves it uninitialised |
+| `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 80.9 | loop shape of the entry search (register allocation) |
+| `rel/rel_2312f0.cpp` | `fn_1_2312F0` | 396 | 98.6 | register allocation in the entry search |
+| `rel/rel_2315e0.cpp` | `fn_1_2315E0` | 468 | 93.5 | register allocation in the inlined searches |
+| `rel/rel_2315e0.cpp` | `fn_1_2317B4` | 160 | 84.4 | register allocation of the arguments |
+| `rel/rel_2315e0.cpp` | `fn_1_23188C` | 300 | 93.7 | register allocation |
+| `rel/rel_2315e0.cpp` | `fn_1_2319E4` | 344 | 88.8 | register allocation and listener entry initialisation |
+| `rel/rel_2315e0.cpp` | `fn_1_231B68` | 676 | 93.9 | stack layout without the dead position temporary, different register allocation; audit psq_st note is a disassembler decoding difference |
+| `rel/rel_2315e0.cpp` | `fn_1_231E50` | 936 | 92.2 | register allocation and reload order in the vector insert |
