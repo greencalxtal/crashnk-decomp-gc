@@ -3090,3 +3090,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | r4/r5 swapped for the final meta pointer and callback address |
 | `rel/rel_20e3d4.cpp` | `fn_1_20E3D4` | 280 | 96.2 | load order and float registers of the 0/1 quad constants and field copies differ |
 | `rel/rel_20e3d4.cpp` | `fn_1_X0020E4EC` | 508 | 99.9 | the stack slots of the two ref-counted handles are swapped |
+| `ig/ig_80131760.cpp` | `fn_80131760` | 440 | 92.1 | float temporaries and stack layout of the pivot copy differ |
+| `ig/ig_80131760.cpp` | `fn_80131990` | 896 | 91.9 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
+| `ig/ig_80131760.cpp` | `fn_80131D74` | 1036 | 90.2 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
+| `ig/ig_80131760.cpp` | `fn_801322E4` | 192 | 99.4 | register allocation only |
+| `ig/ig_80131760.cpp` | `fn_801323A4` | 740 | 78.6 | stack layout and float register order of the inlined pivot/interpolation code; retail also writes an unused second pivot copy |
