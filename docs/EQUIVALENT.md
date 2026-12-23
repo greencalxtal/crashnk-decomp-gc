@@ -3153,3 +3153,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_16a808.cpp` | `fn_1_16A808` | 672 | 84.4 | register allocation and store order in the constructor prologue; inline allocation helpers scheduled differently |
 | `rel/rel_16a808.cpp` | `fn_1_16AAA8` | 736 | 81.5 | register allocation; list walk and unlink written as inline helpers |
 | `rel/rel_16add0.cpp` | `fn_1_16ADD0` | 456 | 86.9 | retail destroys the +0x24 member through inline virtual destructors (repeated null checks); written as explicit vtable stores |
+| `rel/rel_16afb0.cpp` | `fn_1_16AFB0` | 384 | 95.2 | register allocation around the inline message and stream construction |
+| `rel/rel_16afb0.cpp` | `fn_1_16B130` | 372 | 98.1 | register allocation and instruction order in the list push |
+| `rel/rel_16afb0.cpp` | `fn_1_16B2A4` | 552 | 51.2 | byte writer written as one loop; retail inlines a generic bit copy with a byte-aligned fast path |
+| `rel/rel_16afb0.cpp` | `fn_1_16B4CC` | 1380 | 31.0 | same byte writer inlined four times; retail keeps the generic bit copy, ours constant-folds it |
