@@ -5288,3 +5288,23 @@ near zero even for identical instruction sequences.
 | `auto/tu_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.4 | same bounds check, helper calls and vtable slot 0x60 as retail; register allocation differs |
 | `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
 | `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
+| `auto/tu_13c878.cpp` | `fn_1_13C8AC` | 312 | 97.0 | mwcc keeps the inner object in a register and drops the two reloads of *self that retail makes before the vtable calls (2 insns); same calls, state checks and loop order |
+| `auto/tu_13ca48.cpp` | `fn_1_13CA5C` | 152 | 99.7 | the vtable load for the flag-0x594 teardown lands in r4 where retail uses r12 (2 insns); same calls, branches and the delete on a positive flag |
+| `auto/tu_13ca48.cpp` | `vvFsDeviceGob_getMetaObject` | 180 | 71.4 | a failed allocation returns 0 early; retail runs the 0x20C strcpy on the null pointer there (a stray write to low memory), which the port drops; branch layout differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CBFC` | 588 | 69.1 | same stack callback table, bss stores and open sequence; mwcc reloads the separate bss symbols per access (gap +6), register allocation differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CE48` | 180 | 64.8 | same guards, slot 0x14 call and table store; mwcc folds the index that retail keeps in r31 (gap -11) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CEFC` | 156 | 92.6 | same slot test, vtable call 0x38 and clear; register choice differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CF98` | 64 | 85.9 | forwards its arguments to fn_1_13C8AC like retail; register order differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13CFD8` | 184 | 64.5 | mode map 0..2 to 1..3 and vtable slot 0x28 with the extra argument as in retail; mwcc folds the branch chain (gap -7) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D090` | 60 | 71.3 | same object at bss 0x48C00 and vtable slot 0x1C; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D0CC` | 60 | 71.3 | same object at bss 0x48C00 and vtable slot 0x2C; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D108` | 240 | 82.9 | same guards, setup call, slot 0x40 and release; reload order differs (gap +1) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D1F8` | 100 | 94.8 | same release sequence; layout differs by one insn |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D25C` | 72 | 77.2 | forwards to fn_1_13C8AC like retail; argument shuffle differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D2A4` | 100 | 83.2 | same slot 0x1c call with four arguments; argument shuffle differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D308` | 116 | 72.4 | same slot 0x28 call and the 0/-1 result map; register layout differs (gap -1) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D37C` | 240 | 53.5 | inflate wrapper: same stream fields, init, inflate and end calls and result mapping; the retail compare of a value with itself is dropped; mwcc stack layout differs (gap -4) |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D4B8` | 248 | 81.5 | same bss setup, slot 0x1c (copy or raw args) and slot 0x34; register allocation differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D5B0` | 60 | 99.3 | same allocator slot 0x1c through the bss object with items*size; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D5EC` | 56 | 99.3 | same free slot 0x2c through the bss object; register use differs |
+| `auto/tu_13cbfc.cpp` | `fn_1_13D624` | 452 | 84.3 | same flag and dst guards, string list loop and 0x80/0xa0 buffers; branch layout of the break paths differs |
