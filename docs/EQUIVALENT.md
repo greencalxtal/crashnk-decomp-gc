@@ -3194,3 +3194,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_16ba30.cpp` | `fn_1_16BA30` | 1216 | 96.0 | same code; mwcc register allocation in the inlined bit writer differs |
 | `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
+| `rel/rel_1b06cc.cpp` | `fn_1_1B06CC` | 1340 | 74.4 | retail keeps the constant pool switches and evaluator context on the stack; register allocation and inlining differ |
