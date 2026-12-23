@@ -21612,8 +21612,11 @@ rel/twins/t_2b57d0.cpp:
 rel/rel_2b5800.cpp:
 	.text       start:0x002B5800 end:0x002B620C
 
-auto/tu_2b620c.cpp:
-	.text       start:0x002B620C end:0x002B7488
+rel/rel_2b620c.cpp:
+	.text       start:0x002B620C end:0x002B67B0
+
+auto/tu_2b67b0.cpp:
+	.text       start:0x002B67B0 end:0x002B7488
 
 rel/twins/t_2b7488.cpp:
 	.text       start:0x002B7488 end:0x002B74E4
