@@ -2885,3 +2885,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1fb714.cpp` | `fn_1_1FB8D4` | 224 | 95.5 | stack slot of the search key and list pointer register allocation |
 | `rel/rel_1fbb3c.cpp` | `fn_1_1FBC04` | 772 | 99.5 | one extra null check branch from the explicit destructor call |
 | `rel/rel_1fc0e0.cpp` | `fn_1_1FC0E0` | 1340 | 98.6 | meta pointer load and field byte stores scheduled differently |
+| `rel/rel_221cb0.cpp` | `fn_1_221CB0` | 544 | 95.9 | register choice: zero kept in a saved register, meta pointer loaded without the address add |
+| `rel/rel_2222d0.cpp` | `fn_1_2222D0` | 372 | 96.2 | register choice and load order in the list search and meta pointer load |
+| `rel/rel_2228ac.cpp` | `fn_1_2228AC` | 380 | 98.6 | meta pointer loaded without the separate address add |
