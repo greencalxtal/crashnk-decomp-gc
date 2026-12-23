@@ -35,8 +35,8 @@ public:
     virtual void v26();
 };
 #endif
-extern "C" void ${s1}();
-extern "C" void ${name}(TwinVirtH* self) {
-    ${s1}();
+extern "C" void ${s1}(TwinVirtH*, void*);
+extern "C" void ${name}(TwinVirtH* self, void* a1) {
+    ${s1}(self, a1);
     self->v26();
 }

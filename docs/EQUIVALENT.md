@@ -5207,3 +5207,56 @@ near zero even for identical instruction sequences.
 | `ig/ig_8006a100.cpp` | `fn_8006A100` | 204 | 60.8 | temp object: the default-slot read and the null return are ordered differently, and the register numbering differs; null allocation returns 0 instead of a read at the slot offset |
 | `ig/ig_8006a32c.cpp` | `fn_8006A32C` | 380 | 74.8 | the two field-list searches are a helper here, retail inlines them as CTR loops (+10 instructions); register numbering differs |
 | `ig/ig_8006a894.cpp` | `fn_8006A894` | 188 | 43.5 | retail keeps the name in r6 and selects the default per branch with a different block layout; register numbering differs |
+| `sdk/sdk_8019145c.cpp` | `__GXSetTmemConfig` | 576 | 99.3 | switch branch layout and constant building differ; values match the retail BP writes |
+| `sdk/sdk_8019145c.cpp` | `fn_8019169C` | 156 | 92.8 | field inserts in a different order; the retail addi for tev+0x10 is scheduled early, the BP word is packed with rlwimi |
+| `sdk/sdk_8019145c.cpp` | `fn_80191738` | 352 | 19.2 | float-to-int temporaries and register choice differ (retail spills via 0x6C..0x74 stack slots in a fixed order) |
+| `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | mwcc emits rlwinm with a byte mask for the flag store where retail uses srwi; three compare forms tried, none matched |
+| `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 88.8 | the .tga/.png cut branches are laid out differently from retail (extra compare blocks), not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 78.8 | the switch on the record kind is ordered differently (retail tests 6 then the 2/10 arms) and the 0x1040 buffer block is scheduled apart; not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 91.4 | the cache store and the p==NULL path are merged differently by mwcc than retail; not chased |
+| `ig/ig_8014fb58.cpp` | `fn_8014FB58` | 96 | 73.0 | loop codegen differs (register choice and vcall order), same calls and arguments |
+| `ig/ig_8014fc08.cpp` | `fn_8014FC08` | 324 | 90.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_8014FFB0` | 184 | 94.0 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_80150068` | 148 | 91.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_8014ffb0.cpp` | `fn_801500FC` | 56 | 41.8 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_801502dc.cpp` | `fn_801502DC` | 192 | 77.4 | same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_80150624.cpp` | `fn_80150624` | 400 | 83.8 | same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_80150994.cpp` | `fn_80150994` | 216 | 90.6 | same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_801512f0.cpp` | `fn_801512F0` | 488 | 86.0 | same calls, vtable stores and release order; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150BFC` | 120 | 50.2 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150C74` | 40 | 84.7 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150C9C` | 432 | 77.9 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150E4C` | 208 | 82.8 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150F1C` | 176 | 0.0 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150FCC` | 44 | 0.0 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80150FF8` | 140 | 56.3 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151084` | 256 | 67.3 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151184` | 144 | 74.9 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `ig/ig_80150bfc.cpp` | `fn_80151214` | 92 | 43.8 | same calls, loops and message tags; register and stack-slot allocation differ |
+| `rel/rel_31d00.cpp` | `fn_1_31D00` | 60 | 86.0 | li r6,7 and the stores to +4 are scheduled differently (12 of 16 insns exact, same stores and values) |
+| `rel/rel_31da8.cpp` | `fn_1_31DA8` | 4752 | 29.3 | retail inlines a generic n-bit copy loop through a byte-swapped stack word (1188 insns); ours is a per-bit read helper (464 insns), same bit order, positions, field offsets and call sequence |
+| `ig/ig_80042bb0.cpp` | `fn_80042BB0` | 508 | 31.6 | vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
+| `ig/ig_80042bb0.cpp` | `fn_80042DAC` | 368 | 26.7 | same walk shape as fn_80042BB0 with the inverted match test |
+| `ig/ig_80042bb0.cpp` | `fn_80042F48` | 320 | 99.9 | retail double release of +0xA8 kept, release helper shape differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043088` | 232 | 77.7 | table walk through VFN 0x5C, release order matches, frame differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043170` | 284 | 77.2 | handler calls and chunk slot swap match, register allocation differs |
+| `ig/ig_80042bb0.cpp` | `fn_8004328C` | 948 | 55.2 | large header and name rebuild, stack temps and pool init shape differ |
+| `ig/ig_80042bb0.cpp` | `fn_80043684` | 148 | 70.0 | flag loop, vslot 0x74 call; loop scheduling differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043718` | 120 | 82.8 | vslot 0x78 loop; loop scheduling differs |
+| `ig/ig_80042bb0.cpp` | `igIGBFile::readFile` | 1156 | 0.0 | STEP macro and member form; retail order kept, frame and register use differ |
+| `cri/cri_801db820.cpp` | `fn_801DB820` | 128 | 99.1 | register assignment only (arg words in r7/r8 swapped); same 64-bit product and __div2i |
+| `cri/cri_801db918.cpp` | `fn_801DB918` | 464 | 45.2 | only non-zero stores (memset covers the zeros), the 0x19c counter net 0 dropped, name copy as a byte loop |
+| `cri/cri_801db918.cpp` | `fn_801DBAE8` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBC7C` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBE10` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DBF90` | 388 | 57.1 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC114` | 388 | 57.1 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC298` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC418` | 384 | 56.6 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
+| `cri/cri_801db918.cpp` | `fn_801DC598` | 440 | 53.4 | rate table as an if-chain instead of the retail jump table (its .rodata is not in splits); same values |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD100` | 284 | 71.4 | qh_getcenter written from the field semantics; retail codegen (register allocation, float-to-int tricks) differs |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD21C` | 364 | 44.3 | dot product with RANDOMdist jitter; retail uses different load scheduling and a 2^52 conversion, C casts used instead |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD388` | 804 | 59.4 | qh_gausselem; pivot swap and elimination loop same, instruction order and addressing differ |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD6AC` | 736 | 38.5 | qh_backnormal; same back substitution, retail register and loop shape differs |
+| `rel/rel_2bd100.cpp` | `fn_1_2BD98C` | 1032 | 69.0 | qh_findbestnew; control flow matches, retail constants and branch layout differ |
+| `rel/rel_2bd100.cpp` | `fn_1_2BDD94` | 912 | 62.5 | neighbour search helper; control flow matches, set-update addressing differs |

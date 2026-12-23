@@ -1,8 +1,10 @@
-// Engine unit .text 0x8006A980..0x8006A9A4: forwards a float argument to the
-// variadic print helper (fn_8006A980). Flags: cflags_engine (GC/2.7).
+// Engine unit .text 0x8006A980..0x8006A9A4: forwards (self, fmt, float) to the
+// variadic print helper fn_8006A9FC, which takes (void* self, const char* fmt, ...).
+// Flags: cflags_engine (GC/2.7).
+#include "ig/ig_object.h"
 
-extern "C" void fn_8006A9FC(float, ...);
+extern "C" igU32 fn_8006A9FC(void* self, const char* fmt, ...);
 
-extern "C" void fn_8006A980(float value) {
-    fn_8006A9FC(value);
+extern "C" void fn_8006A980(void* self, const char* fmt, float value) {
+    fn_8006A9FC(self, fmt, value);
 }

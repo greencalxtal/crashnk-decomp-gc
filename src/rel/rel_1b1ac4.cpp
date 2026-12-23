@@ -1,229 +1,240 @@
-// REL unit .text 0x1B1AC4..0x1B21D0:
-//   fn_1_1B1AC4(arg0, arg1): vtable slot 27 (+0x6C) call on
-//     fn_1_136A10(*(*lbl_1_bss_730+0x54), 1); fn_1_1D4598(arg0, arg1);
-//     arena at lbl_1_bss_4CBF8 filled from slot 7 (+0x1C) alloc of
-//     0x1040 bytes (base +0x4FC, recs = base+0x1000 at +0x500, used/
-//     count zeroed); mode switch on *(lbl_1_bss_28B0+0x60) calls
-//     fn_1_1CD178 on the 24ED0 table entries (10: +0xBC, 2: +0xD4,
-//     6: +0xE8); arena byte +0x4F9 = 1, fn_1_136A10 again,
-//     fn_1_1B1C04 on its result, byte = 0. Returns 1.
-//   fn_1_1B1C04(arg0): if lbl_1_bss_502AC is null, allocates 0x38C
-//     through arg0 vtable slot 7 and constructs it with
-//     fn_1_1B1C78(alloc, arg0); stores and returns lbl_1_bss_502AC.
-//   fn_1_1B1C78(a, pool): a+0 = pool; calls the 45 ref-array twin
-//     functions at descending +0x374..+4 offsets with the words of
-//     lbl_1_data_26880; installs lbl_1_data_251E8 addresses at the
-//     +0x14-stride slots (+0x388 = base). Returns a.
+// main_rel unit .text 0x1B1AC4..0x1B21D0 (GUI/front-end): three functions, 1804 B.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls/stores;
-// register allocation/scheduling differs (W7 rel-audio).
+//  fn_1_1B1AC4 (320 B): screen setup. Two virtual calls on the object returned
+//    by fn_1_136A10 (vtable +0x6C, then +0x1C with 0x1040 giving a buffer),
+//    fn_1_1D4598(a, b), a switch on the record kind at +0x60 that runs
+//    fn_1_1CD178 on one of three tables, then fn_1_1B1C04 with the flag at +0x4F9
+//    raised around it. Returns 1.
+//  fn_1_1B1C04 (116 B): lazily caches fn_1_1B1C78(p, arg) in bss+0x502AC, where
+//    p is the vtable +0x1C call with 0x38C on arg.
+//  fn_1_1B1C78 (1368 B): fills the record: the value at +0 is stored, 45 sub
+//    setups run over the table at lbl_1_data_26880 (+4 .. +0x374, stride 0x14),
+//    and the pointer block at +0x388 and the self-relative pointers (+0x14 ..
+//    +0x384) are set from lbl_1_data_251E8. Returns self.
 //
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// Offsets, calls and arguments from the retail disassembly. The 45 setup calls
+// are written out in retail order; each setup takes (this + off, table[i]).
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed int s32;
 
+#define NULL 0
+
 extern "C" {
+void fn_1_1CD178(void* p);
+void fn_1_1D4598(void* a, void* b);
+void* fn_1_136A10(void*, s32);
+void* fn_1_1B1C78(void* self, void* value);
+void* fn_1_1B1C04(void* arg);
+
+void fn_1_1B86EC(void*, u32);
+void fn_1_1B84A4(void*, u32);
+void fn_1_1B825C(void*, u32);
+void fn_1_1B8014(void*, u32);
+void fn_1_1B7DCC(void*, u32);
+void fn_1_1B7B84(void*, u32);
+void fn_1_1B793C(void*, u32);
+void fn_1_1B76F4(void*, u32);
+void fn_1_1B74AC(void*, u32);
+void fn_1_1B7264(void*, u32);
+void fn_1_1B701C(void*, u32);
+void fn_1_1B6DD4(void*, u32);
+void fn_1_1B6B8C(void*, u32);
+void fn_1_1B6944(void*, u32);
+void fn_1_1B66FC(void*, u32);
+void fn_1_1B64B4(void*, u32);
+void fn_1_1B626C(void*, u32);
+void fn_1_1B6024(void*, u32);
+void fn_1_1B5DDC(void*, u32);
+void fn_1_1B5B94(void*, u32);
+void fn_1_1B594C(void*, u32);
+void fn_1_1B5704(void*, u32);
+void fn_1_1B54BC(void*, u32);
+void fn_1_1B5274(void*, u32);
+void fn_1_1B502C(void*, u32);
+void fn_1_1B4DE4(void*, u32);
+void fn_1_1B4B9C(void*, u32);
+void fn_1_1B4954(void*, u32);
+void fn_1_1B470C(void*, u32);
+void fn_1_1B44C4(void*, u32);
+void fn_1_1B427C(void*, u32);
+void fn_1_1B4034(void*, u32);
+void fn_1_1B3DEC(void*, u32);
+void fn_1_1B3BA4(void*, u32);
+void fn_1_1B395C(void*, u32);
+void fn_1_1B3714(void*, u32);
+void fn_1_1B34CC(void*, u32);
+void fn_1_1B3284(void*, u32);
+void fn_1_1B303C(void*, u32);
+void fn_1_1B2DF4(void*, u32);
+void fn_1_1B2BAC(void*, u32);
+void fn_1_1B2964(void*, u32);
+void fn_1_1B271C(void*, u32);
+void fn_1_1B24D4(void*, u32);
+void fn_1_1B228C(void*, u32);
+
+extern void* lbl_1_bss_730;
+extern void* lbl_1_bss_28B0;
+extern char lbl_1_bss_4CBF8[];
 extern char lbl_1_data_24ED0[];
 extern char lbl_1_data_251E8[];
-extern void* lbl_1_data_26880[];
-extern void* lbl_1_bss_28B0;
-extern void* lbl_1_bss_730;
-extern u8 lbl_1_bss_4CBF8[];
-extern void* lbl_1_bss_502AC;
-void* fn_1_136A10(void* a, int b);
-void fn_1_1D4598(s32 a, s32 b);
-void fn_1_1CD178(char* a);
-char* fn_1_1B1C04(void* a);
-char* fn_1_1B1C78(char* a, void* pool);
-void fn_1_1B228C(char* a, void* b);
-void fn_1_1B24D4(char* a, void* b);
-void fn_1_1B271C(char* a, void* b);
-void fn_1_1B2964(char* a, void* b);
-void fn_1_1B2BAC(char* a, void* b);
-void fn_1_1B2DF4(char* a, void* b);
-void fn_1_1B303C(char* a, void* b);
-void fn_1_1B3284(char* a, void* b);
-void fn_1_1B34CC(char* a, void* b);
-void fn_1_1B3714(char* a, void* b);
-void fn_1_1B395C(char* a, void* b);
-void fn_1_1B3BA4(char* a, void* b);
-void fn_1_1B3DEC(char* a, void* b);
-void fn_1_1B4034(char* a, void* b);
-void fn_1_1B427C(char* a, void* b);
-void fn_1_1B44C4(char* a, void* b);
-void fn_1_1B470C(char* a, void* b);
-void fn_1_1B4954(char* a, void* b);
-void fn_1_1B4B9C(char* a, void* b);
-void fn_1_1B4DE4(char* a, void* b);
-void fn_1_1B502C(char* a, void* b);
-void fn_1_1B5274(char* a, void* b);
-void fn_1_1B54BC(char* a, void* b);
-void fn_1_1B5704(char* a, void* b);
-void fn_1_1B594C(char* a, void* b);
-void fn_1_1B5B94(char* a, void* b);
-void fn_1_1B5DDC(char* a, void* b);
-void fn_1_1B6024(char* a, void* b);
-void fn_1_1B626C(char* a, void* b);
-void fn_1_1B64B4(char* a, void* b);
-void fn_1_1B66FC(char* a, void* b);
-void fn_1_1B6944(char* a, void* b);
-void fn_1_1B6B8C(char* a, void* b);
-void fn_1_1B6DD4(char* a, void* b);
-void fn_1_1B701C(char* a, void* b);
-void fn_1_1B7264(char* a, void* b);
-void fn_1_1B74AC(char* a, void* b);
-void fn_1_1B76F4(char* a, void* b);
-void fn_1_1B793C(char* a, void* b);
-void fn_1_1B7B84(char* a, void* b);
-void fn_1_1B7DCC(char* a, void* b);
-void fn_1_1B8014(char* a, void* b);
-void fn_1_1B825C(char* a, void* b);
-void fn_1_1B84A4(char* a, void* b);
-void fn_1_1B86EC(char* a, void* b);
+extern u32 lbl_1_data_26880[];
+extern u32 lbl_1_bss_502AC;
 }
 
-extern "C" char* fn_1_1B1C78(char* a, void* pool) {
-    char* tbl251E8 = lbl_1_data_251E8;
-    void** tbl26880 = lbl_1_data_26880;
-    *(void**)a = pool;
-    fn_1_1B86EC(a + 4, tbl26880[0]);
-    fn_1_1B84A4(a + 0x18, tbl26880[1]);
-    fn_1_1B825C(a + 0x2C, tbl26880[2]);
-    fn_1_1B8014(a + 0x40, tbl26880[3]);
-    fn_1_1B7DCC(a + 0x54, tbl26880[4]);
-    fn_1_1B7B84(a + 0x68, tbl26880[5]);
-    fn_1_1B793C(a + 0x7C, tbl26880[6]);
-    fn_1_1B76F4(a + 0x90, tbl26880[7]);
-    fn_1_1B74AC(a + 0xA4, tbl26880[8]);
-    fn_1_1B7264(a + 0xB8, tbl26880[9]);
-    fn_1_1B701C(a + 0xCC, tbl26880[10]);
-    fn_1_1B6DD4(a + 0xE0, tbl26880[11]);
-    fn_1_1B6B8C(a + 0xF4, tbl26880[12]);
-    fn_1_1B6944(a + 0x108, tbl26880[13]);
-    fn_1_1B66FC(a + 0x11C, tbl26880[14]);
-    fn_1_1B64B4(a + 0x130, tbl26880[15]);
-    fn_1_1B626C(a + 0x144, tbl26880[16]);
-    fn_1_1B6024(a + 0x158, tbl26880[17]);
-    fn_1_1B5DDC(a + 0x16C, tbl26880[18]);
-    fn_1_1B5B94(a + 0x180, tbl26880[19]);
-    fn_1_1B594C(a + 0x194, tbl26880[20]);
-    fn_1_1B5704(a + 0x1A8, tbl26880[21]);
-    fn_1_1B54BC(a + 0x1BC, tbl26880[22]);
-    fn_1_1B5274(a + 0x1D0, tbl26880[23]);
-    fn_1_1B502C(a + 0x1E4, tbl26880[24]);
-    fn_1_1B4DE4(a + 0x1F8, tbl26880[25]);
-    fn_1_1B4B9C(a + 0x20C, tbl26880[26]);
-    fn_1_1B4954(a + 0x220, tbl26880[27]);
-    fn_1_1B470C(a + 0x234, tbl26880[28]);
-    fn_1_1B44C4(a + 0x248, tbl26880[29]);
-    fn_1_1B427C(a + 0x25C, tbl26880[30]);
-    fn_1_1B4034(a + 0x270, tbl26880[31]);
-    fn_1_1B3DEC(a + 0x284, tbl26880[32]);
-    fn_1_1B3BA4(a + 0x298, tbl26880[33]);
-    fn_1_1B395C(a + 0x2AC, tbl26880[34]);
-    fn_1_1B3714(a + 0x2C0, tbl26880[35]);
-    fn_1_1B34CC(a + 0x2D4, tbl26880[36]);
-    fn_1_1B3284(a + 0x2E8, tbl26880[37]);
-    fn_1_1B303C(a + 0x2FC, tbl26880[38]);
-    fn_1_1B2DF4(a + 0x310, tbl26880[39]);
-    fn_1_1B2BAC(a + 0x324, tbl26880[40]);
-    fn_1_1B2964(a + 0x338, tbl26880[41]);
-    fn_1_1B271C(a + 0x34C, tbl26880[42]);
-    fn_1_1B24D4(a + 0x360, tbl26880[43]);
-    fn_1_1B228C(a + 0x374, tbl26880[44]);
-    *(void**)(a + 0x388) = tbl251E8;
-    *(void**)(a + 0x14) = tbl251E8 + 8;
-    *(void**)(a + 0x28) = tbl251E8 + 0x14;
-    *(void**)(a + 0x3C) = tbl251E8 + 0x20;
-    *(void**)(a + 0x50) = tbl251E8 + 0x2C;
-    *(void**)(a + 0x64) = tbl251E8 + 0x38;
-    *(void**)(a + 0x78) = tbl251E8 + 0x44;
-    *(void**)(a + 0x8C) = tbl251E8 + 0x50;
-    *(void**)(a + 0xA0) = tbl251E8 + 0x5C;
-    *(void**)(a + 0xB4) = tbl251E8 + 0x68;
-    *(void**)(a + 0xC8) = tbl251E8 + 0x74;
-    *(void**)(a + 0xDC) = tbl251E8 + 0x80;
-    *(void**)(a + 0xF0) = tbl251E8 + 0x8C;
-    *(void**)(a + 0x104) = tbl251E8 + 0x98;
-    *(void**)(a + 0x118) = tbl251E8 + 0xA4;
-    *(void**)(a + 0x12C) = tbl251E8 + 0xB0;
-    *(void**)(a + 0x140) = tbl251E8 + 0xBC;
-    *(void**)(a + 0x154) = tbl251E8 + 0xC8;
-    *(void**)(a + 0x168) = tbl251E8 + 0xD4;
-    *(void**)(a + 0x17C) = tbl251E8 + 0xE0;
-    *(void**)(a + 0x190) = tbl251E8 + 0xEC;
-    *(void**)(a + 0x1A4) = tbl251E8 + 0xF8;
-    *(void**)(a + 0x1B8) = tbl251E8 + 0x104;
-    *(void**)(a + 0x1CC) = tbl251E8 + 0x110;
-    *(void**)(a + 0x1E0) = tbl251E8 + 0x11C;
-    *(void**)(a + 0x1F4) = tbl251E8 + 0x128;
-    *(void**)(a + 0x208) = tbl251E8 + 0x134;
-    *(void**)(a + 0x21C) = tbl251E8 + 0x140;
-    *(void**)(a + 0x230) = tbl251E8 + 0x14C;
-    *(void**)(a + 0x244) = tbl251E8 + 0x158;
-    *(void**)(a + 0x258) = tbl251E8 + 0x164;
-    *(void**)(a + 0x26C) = tbl251E8 + 0x170;
-    *(void**)(a + 0x280) = tbl251E8 + 0x17C;
-    *(void**)(a + 0x294) = tbl251E8 + 0x188;
-    *(void**)(a + 0x2A8) = tbl251E8 + 0x194;
-    *(void**)(a + 0x2BC) = tbl251E8 + 0x1A0;
-    *(void**)(a + 0x2D0) = tbl251E8 + 0x1AC;
-    *(void**)(a + 0x2E4) = tbl251E8 + 0x1B8;
-    *(void**)(a + 0x2F8) = tbl251E8 + 0x1C4;
-    *(void**)(a + 0x30C) = tbl251E8 + 0x1D0;
-    *(void**)(a + 0x320) = tbl251E8 + 0x1DC;
-    *(void**)(a + 0x334) = tbl251E8 + 0x1E8;
-    *(void**)(a + 0x348) = tbl251E8 + 0x1F4;
-    *(void**)(a + 0x35C) = tbl251E8 + 0x200;
-    *(void**)(a + 0x370) = tbl251E8 + 0x20C;
-    *(void**)(a + 0x384) = tbl251E8 + 0x218;
-    return a;
+// Virtual call through vtable slot `off` (retail: lwz r12,0(obj); lwz r12,off(r12)).
+typedef void* (*VirtFn)(void*, u32);
+static void* vcall(void* obj, u32 off, u32 arg) {
+    void** vt = *(void***)obj;
+    return ((VirtFn)vt[off / sizeof(void*)])(obj, arg);
 }
 
-extern "C" char* fn_1_1B1C04(void* arg0) {
-    if (lbl_1_bss_502AC == 0) {
-        void** vt = *(void***)arg0;
-        char* obj = ((char* (*)(void*, s32))vt[7])(arg0, 0x38C);
-        if (obj != 0) {
-            obj = fn_1_1B1C78(obj, arg0);
+extern "C" {
+
+s32 fn_1_1B1AC4(void* a, void* b) {
+    u8* st = (u8*)lbl_1_bss_4CBF8;
+    void* obj;
+    void* buf;
+    s32 kind;
+
+    obj = fn_1_136A10(*(void**)((u8*)lbl_1_bss_730 + 0x54), 1);
+    vcall(obj, 0x6C, 0);
+    fn_1_1D4598(a, b);
+
+    obj = fn_1_136A10(*(void**)((u8*)lbl_1_bss_730 + 0x54), 1);
+    buf = vcall(obj, 0x1C, 0x1040);
+    *(void**)(st + 0x4FC) = buf;
+    *(u8**)(st + 0x500) = (u8*)buf + 0x1000;
+    *(u32*)(st + 0x504) = 0;
+    *(u32*)(st + 0x508) = 0;
+
+    kind = *(s32*)((u8*)lbl_1_bss_28B0 + 0x60);
+    if (kind == 6) {
+        fn_1_1CD178((u8*)lbl_1_data_24ED0 + 0xE8);
+    } else if (kind > 6) {
+        if (kind == 10) {
+            fn_1_1CD178((u8*)lbl_1_data_24ED0 + 0xBC);
         }
-        lbl_1_bss_502AC = obj;
+    } else if (kind == 2) {
+        fn_1_1CD178((u8*)lbl_1_data_24ED0 + 0xD4);
     }
-    return (char*)lbl_1_bss_502AC;
+
+    *(u8*)(st + 0x4F9) = 1;
+    obj = fn_1_136A10(*(void**)((u8*)lbl_1_bss_730 + 0x54), 1);
+    fn_1_1B1C04(obj);
+    *(u8*)(st + 0x4F9) = 0;
+    return 1;
 }
 
-extern "C" s32 fn_1_1B1AC4(s32 arg0, s32 arg1) {
-    void* ctx = *(void**)((char*)lbl_1_bss_730 + 0x54);
-    void* pool = fn_1_136A10(ctx, 1);
-    void** vt = *(void***)pool;
-    ((void (*)(void*))vt[0x6C / 4])(pool);
-    fn_1_1D4598(arg0, arg1);
-    void* pool2 = fn_1_136A10(ctx, 1);
-    void** vt2 = *(void***)pool2;
-    char* base = ((char* (*)(void*, s32))vt2[7])(pool2, 0x1040);
-    *(char**)(lbl_1_bss_4CBF8 + 0x4FC) = base;
-    *(char**)(lbl_1_bss_4CBF8 + 0x500) = base + 0x1000;
-    *(s32*)(lbl_1_bss_4CBF8 + 0x504) = 0;
-    *(s32*)(lbl_1_bss_4CBF8 + 0x508) = 0;
-    switch (*(s32*)((char*)lbl_1_bss_28B0 + 0x60)) {
-    case 10:
-        fn_1_1CD178(lbl_1_data_24ED0 + 0xBC);
-        break;
-    case 2:
-        fn_1_1CD178(lbl_1_data_24ED0 + 0xD4);
-        break;
-    case 6:
-        fn_1_1CD178(lbl_1_data_24ED0 + 0xE8);
-        break;
+void* fn_1_1B1C04(void* arg) {
+    if (lbl_1_bss_502AC == 0) {
+        void* p = vcall(arg, 0x1C, 0x38C);
+        lbl_1_bss_502AC = p ? (u32)fn_1_1B1C78(p, arg) : 0;
     }
-    lbl_1_bss_4CBF8[0x4F9] = 1;
-    void* pool3 = fn_1_136A10(ctx, 1);
-    fn_1_1B1C04(pool3);
-    lbl_1_bss_4CBF8[0x4F9] = 0;
-    return 1;
+    return (void*)lbl_1_bss_502AC;
+}
+
+void* fn_1_1B1C78(void* self, void* value) {
+    u8* obj = (u8*)self;
+    u32* tbl = lbl_1_data_26880;
+
+    *(void**)obj = value;
+    fn_1_1B86EC(obj + 0x4, tbl[0]);
+    fn_1_1B84A4(obj + 0x18, tbl[1]);
+    fn_1_1B825C(obj + 0x2C, tbl[2]);
+    fn_1_1B8014(obj + 0x40, tbl[3]);
+    fn_1_1B7DCC(obj + 0x54, tbl[4]);
+    fn_1_1B7B84(obj + 0x68, tbl[5]);
+    fn_1_1B793C(obj + 0x7C, tbl[6]);
+    fn_1_1B76F4(obj + 0x90, tbl[7]);
+    fn_1_1B74AC(obj + 0xA4, tbl[8]);
+    fn_1_1B7264(obj + 0xB8, tbl[9]);
+    fn_1_1B701C(obj + 0xCC, tbl[10]);
+    fn_1_1B6DD4(obj + 0xE0, tbl[11]);
+    fn_1_1B6B8C(obj + 0xF4, tbl[12]);
+    fn_1_1B6944(obj + 0x108, tbl[13]);
+    fn_1_1B66FC(obj + 0x11C, tbl[14]);
+    fn_1_1B64B4(obj + 0x130, tbl[15]);
+    fn_1_1B626C(obj + 0x144, tbl[16]);
+    fn_1_1B6024(obj + 0x158, tbl[17]);
+    fn_1_1B5DDC(obj + 0x16C, tbl[18]);
+    fn_1_1B5B94(obj + 0x180, tbl[19]);
+    fn_1_1B594C(obj + 0x194, tbl[20]);
+    fn_1_1B5704(obj + 0x1A8, tbl[21]);
+    fn_1_1B54BC(obj + 0x1BC, tbl[22]);
+    fn_1_1B5274(obj + 0x1D0, tbl[23]);
+    fn_1_1B502C(obj + 0x1E4, tbl[24]);
+    fn_1_1B4DE4(obj + 0x1F8, tbl[25]);
+    fn_1_1B4B9C(obj + 0x20C, tbl[26]);
+    fn_1_1B4954(obj + 0x220, tbl[27]);
+    fn_1_1B470C(obj + 0x234, tbl[28]);
+    fn_1_1B44C4(obj + 0x248, tbl[29]);
+    fn_1_1B427C(obj + 0x25C, tbl[30]);
+    fn_1_1B4034(obj + 0x270, tbl[31]);
+    fn_1_1B3DEC(obj + 0x284, tbl[32]);
+    fn_1_1B3BA4(obj + 0x298, tbl[33]);
+    fn_1_1B395C(obj + 0x2AC, tbl[34]);
+    fn_1_1B3714(obj + 0x2C0, tbl[35]);
+    fn_1_1B34CC(obj + 0x2D4, tbl[36]);
+    fn_1_1B3284(obj + 0x2E8, tbl[37]);
+    fn_1_1B303C(obj + 0x2FC, tbl[38]);
+    fn_1_1B2DF4(obj + 0x310, tbl[39]);
+    fn_1_1B2BAC(obj + 0x324, tbl[40]);
+    fn_1_1B2964(obj + 0x338, tbl[41]);
+    fn_1_1B271C(obj + 0x34C, tbl[42]);
+    fn_1_1B24D4(obj + 0x360, tbl[43]);
+    fn_1_1B228C(obj + 0x374, tbl[44]);
+
+    // Pointer block: each slot is an address inside the table at lbl_1_data_251E8.
+    u8* base = (u8*)lbl_1_data_251E8;
+    *(u8**)(obj + 0x388) = base + 0x000;
+    *(u8**)(obj + 0x014) = base + 0x008;
+    *(u8**)(obj + 0x028) = base + 0x014;
+    *(u8**)(obj + 0x03C) = base + 0x020;
+    *(u8**)(obj + 0x050) = base + 0x02C;
+    *(u8**)(obj + 0x064) = base + 0x038;
+    *(u8**)(obj + 0x078) = base + 0x044;
+    *(u8**)(obj + 0x08C) = base + 0x050;
+    *(u8**)(obj + 0x0A0) = base + 0x05C;
+    *(u8**)(obj + 0x0B4) = base + 0x068;
+    *(u8**)(obj + 0x0C8) = base + 0x074;
+    *(u8**)(obj + 0x0DC) = base + 0x080;
+    *(u8**)(obj + 0x0F0) = base + 0x08C;
+    *(u8**)(obj + 0x104) = base + 0x098;
+    *(u8**)(obj + 0x118) = base + 0x0A4;
+    *(u8**)(obj + 0x12C) = base + 0x0B0;
+    *(u8**)(obj + 0x140) = base + 0x0BC;
+    *(u8**)(obj + 0x154) = base + 0x0C8;
+    *(u8**)(obj + 0x168) = base + 0x0D4;
+    *(u8**)(obj + 0x17C) = base + 0x0E0;
+    *(u8**)(obj + 0x190) = base + 0x0EC;
+    *(u8**)(obj + 0x1A4) = base + 0x0F8;
+    *(u8**)(obj + 0x1B8) = base + 0x104;
+    *(u8**)(obj + 0x1CC) = base + 0x110;
+    *(u8**)(obj + 0x1E0) = base + 0x11C;
+    *(u8**)(obj + 0x1F4) = base + 0x128;
+    *(u8**)(obj + 0x208) = base + 0x134;
+    *(u8**)(obj + 0x21C) = base + 0x140;
+    *(u8**)(obj + 0x230) = base + 0x14C;
+    *(u8**)(obj + 0x244) = base + 0x158;
+    *(u8**)(obj + 0x258) = base + 0x164;
+    *(u8**)(obj + 0x26C) = base + 0x170;
+    *(u8**)(obj + 0x280) = base + 0x17C;
+    *(u8**)(obj + 0x294) = base + 0x188;
+    *(u8**)(obj + 0x2A8) = base + 0x194;
+    *(u8**)(obj + 0x2BC) = base + 0x1A0;
+    *(u8**)(obj + 0x2D0) = base + 0x1AC;
+    *(u8**)(obj + 0x2E4) = base + 0x1B8;
+    *(u8**)(obj + 0x2F8) = base + 0x1C4;
+    *(u8**)(obj + 0x30C) = base + 0x1D0;
+    *(u8**)(obj + 0x320) = base + 0x1DC;
+    *(u8**)(obj + 0x334) = base + 0x1E8;
+    *(u8**)(obj + 0x348) = base + 0x1F4;
+    *(u8**)(obj + 0x35C) = base + 0x200;
+    *(u8**)(obj + 0x370) = base + 0x20C;
+    *(u8**)(obj + 0x384) = base + 0x218;
+    return self;
+}
+
 }
