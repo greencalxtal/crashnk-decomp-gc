@@ -3131,3 +3131,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2659e8.cpp` | `fn_1_265E24` | 408 | 83.4 | register allocation and branch layout in the listener loop |
 | `rel/rel_2659e8.cpp` | `fn_1_265FBC` | 240 | 91.3 | retail passes unused vtable/self registers to fn_1_2325D4; audit only sees shifted addi |
 | `rel/rel_266220.cpp` | `fn_1_266220` | 400 | 56.9 | retail has the inlined base and member destructors with repeated null checks; flattened here with the same calls and stores |
+| `rel/rel_266414.cpp` | `fn_1_2664A4` | 156 | 87.8 | vertex address computation order and registers |
