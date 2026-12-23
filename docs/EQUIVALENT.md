@@ -3441,3 +3441,9 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
 | `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
 | `sdk/sdk_8017af14.cpp` | `OSExceptionInit_8017AF14` | 640 | 0.0 | the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
+| `rel/rel_26265c.cpp` | `fn_1_26265C` | 412 | 0.0 | three-array sweep is the same as retail; mwcc loop rotation and register assignment differ, so the instruction alignment scores 0 |
+| `rel/rel_26265c.cpp` | `fn_1_262828` | 784 | 7.1 | retail is a fully unrolled 32-way bit test; the C loop over the 32 table entries compiles to a loop |
+| `rel/rel_26265c.cpp` | `fn_1_262B38` | 628 | 49.7 | same test order and calls; mwcc fuses the float compares and register assignment differs (about 50 percent) |
+| `rel/rel_26265c.cpp` | `fn_1_262DAC` | 256 | 44.0 | 64-bit key built with 32-bit arithmetic instead of retail addc/adde; ordering and insert logic identical |
+| `rel/rel_26265c.cpp` | `fn_1_262EAC` | 372 | 92.0 | two partition loops with the same logic; loop rotation and register swaps differ (92 percent) |
+| `rel/rel_26265c.cpp` | `fn_1_263020` | 560 | 13.8 | quicksort; retail reads an uninitialised stack byte (sp+0xC, sp+0x8) modelled as 0, and the tail loop layout differs (14 percent) |
