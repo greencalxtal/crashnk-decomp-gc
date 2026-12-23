@@ -3539,3 +3539,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
 | `rel/rel_167960.cpp` | `fn_1_167960` | 140 | 88.0 | vtable slot loads use r4/r5 instead of retail r12 (register choice only; same virtual calls, same stores) |
 | `rel/rel_167960.cpp` | `fn_1_1679EC` | 140 | 88.0 | vtable slot loads use r4/r5 instead of retail r12 (register choice only; same virtual calls, same stores) |
+| `rel/rel_167a90.cpp` | `fn_1_167AA8` | 424 | 45.7 | retail glob loop and CARD scan are hand-scheduled; the compiled loop keeps different register and branch layout (equivalent: same CARDGetStatus scan, same disc-ID checks, same wildcard result) |
+| `rel/rel_167a90.cpp` | `fn_1_167C50` | 132 | 90.2 | branch layout and a spare li r3,0 on the write path (equivalent: same CARDWriteAsync or fn_1_167D2C call and return values) |
+| `rel/rel_167a90.cpp` | `fn_1_167CD4` | 88 | 99.5 | add operand order in the clear loop (register choice; same stores) |
+| `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 64.3 | 2540-byte CARD state machine rebuilt from the retail asm with m2c guidance; block layout and register use differ (equivalent: same states, same vtable slots, same CARD calls) |
