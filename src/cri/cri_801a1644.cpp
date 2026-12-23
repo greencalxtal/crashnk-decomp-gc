@@ -4,10 +4,10 @@
 // shortcut: the pending word lbl_80263DF4 is treated as a plain int set by fn_801AB3AC.
 
 struct AdxStm {
-    signed char used;     // 0x00: 1 = slot in use
-    signed char stat;     // 0x01: 1 idle, 2 reading, 3 done, 4 error
-    signed char busy;     // 0x02
-    signed char count;    // 0x03: retries, capped by lbl_80263DF8
+    char used;     // 0x00: 1 = slot in use
+    char stat;     // 0x01: 1 idle, 2 reading, 3 done, 4 error
+    char busy;     // 0x02
+    char count;    // 0x03: retries, capped by lbl_80263DF8
     void* src;            // 0x04: reader object (vtable)
     void* file;           // 0x08: cvFs handle
     int nsct;             // 0x0C
@@ -23,12 +23,12 @@ struct AdxStm {
     void (*cb)(void*);    // 0x34
     void* cbarg;          // 0x38
     int total;            // 0x3C
-    signed char cancel;   // 0x40
-    signed char act41;    // 0x41
-    signed char stop42;   // 0x42
-    signed char flag43;   // 0x43
-    signed char flag44;   // 0x44
-    signed char flag45;   // 0x45
+    char cancel;   // 0x40
+    char act41;    // 0x41
+    char stop42;   // 0x42
+    char flag43;   // 0x43
+    char flag44;   // 0x44
+    char flag45;   // 0x45
     char pad46[6];        // 0x46..0x4B
     void* name1;          // 0x4C
     void* name2;          // 0x50
