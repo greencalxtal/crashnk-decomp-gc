@@ -3130,3 +3130,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_e9d88.cpp` | `fn_1_EA058` | 528 | 91.6 | stack frame and register assignment of the pooled string base differ |
 | `rel/rel_f7748.cpp` | `fn_1_F79F0` | 804 | 91.3 | FPR allocation of dx/dy and step; function-local statics address their own bss instead of lbl_1_bss_3E668 offsets |
 | `rel/rel_f7748.cpp` | `fn_1_F7D14` | 2364 | 91.1 | stack layout of temporaries (frame 0xE0 vs 0xF0) and register allocation; same calls and stores |
+| `rel/rel_20660c.cpp` | `fn_1_20660C` | 392 | 98.8 | same stores and releases; list-head store order and array-header release addressing differ |
+| `rel/rel_206ba0.cpp` | `fn_1_206BA0` | 436 | 98.9 | same stores and releases; array-header release addressing differs |
+| `rel/rel_207118.cpp` | `fn_1_207118` | 380 | 98.8 | same stores and releases; array-header release addressing differs |
+| `rel/rel_2074a4.cpp` | `fn_1_2074A4` | 228 | 90.5 | same calls and float math; saved register assignment and max-helper stack use differ |
