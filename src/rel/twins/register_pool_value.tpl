@@ -4,10 +4,10 @@
 // slot, then fill it or append while the count is in 0..0xFFFF.
 #include "rel/twins.h"
 
-extern "C" void* ${s1}(void* self);
+extern "C" void* ${s1}(void* self, void*, void*);
 
-extern "C" void* ${name}(TwinRegisterPool* self) {
-    void* value = ${s1}(self);
+extern "C" void* ${name}(TwinRegisterPool* self, void* a1, void* a2) {
+    void* value = ${s1}(self, a1, a2);
     s32 i;
     s32 slot = -1;
     s32 count = self->count;

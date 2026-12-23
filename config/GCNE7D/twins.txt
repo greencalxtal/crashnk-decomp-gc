@@ -177,7 +177,7 @@ main/twins/t_8003260c
 main/twins/t_80032658
 	register_metaobject fn_80032658 s1=fn_800326A0 s2=fn_80056B24
 	forward_call fn_80032680 s1=fn_8003232C
-	forward_call fn_800326A0 s1=fn_8003234C
+	forward_call_void fn_800326A0 s1=fn_8003234C
 	get_global fn_800326C0 s1=lbl_80232C98
 	empty fn_800326D0
 main/twins/t_800326d4
@@ -11460,7 +11460,7 @@ t_1e8628
 	get_global fn_1_1E8628 s1=lbl_1_bss_5668C
 	get_global fn_1_1E8638 s1=lbl_1_bss_5664C
 t_1e8b58
-	forward_call fn_1_1E8B58 s1=fn_1_1E8E0C
+	forward_call_void fn_1_1E8B58 s1=fn_1_1E8E0C
 	register_fields fn_1_1E8B78 s1=fn_1_1E8E0C s2=lbl_1_bss_58950 s3=fn_800561D8
 t_1e8e0c
 	register_metaobject fn_1_1E8E0C s1=vvDBGeometryAttr_getMetaObject s2=fn_80057158
@@ -11942,7 +11942,7 @@ t_20a790
 	singleton_get fn_1_20A790 s1=lbl_1_bss_5C9F0 s2=vvEnvMapSwitchOffGroup_getMetaObject s3=fn_80057158
 	register_metaobject fn_1_20A7E4 s1=fn_1_20A82C s2=fn_80056B24
 	forward_call fn_1_20A80C s1=fn_1_20C418
-	forward_call fn_1_20A82C s1=fn_1_20C4B4
+	forward_call_void fn_1_20A82C s1=fn_1_20C4B4
 t_20a84c
 	register_metaobject fn_1_20A84C s1=vvEnvMapShader_getMetaObject s2=fn_80057158
 t_20a9c8
