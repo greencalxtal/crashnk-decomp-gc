@@ -12,10 +12,11 @@ extern "C" {
 
 extern u8 __OSEVStart[];
 extern u8 __OSEVEnd[];
-extern u32 __OSEVSetNumber;
-extern u8 __OSDBINTSTART[];
-extern u8 __OSDBINTEND[];
-extern u8 __OSDBJUMPEND[];
+extern u32 __OSEVSetNumber[];
+// Retail labels __OSDBINTSTART / __OSDBINTEND / __OSDBJUMPEND are the starts of
+// these three functions (sdk_8017b194.cpp); C can only name the functions.
+extern void __OSDBIntegrator(void);
+extern void fn_8017B1B8(void);
 extern u8 __DBVECTOR[];
 extern void OSDefaultExceptionHandler(void);
 extern s32 __DBIsExceptionMarked(s32 exception);
@@ -23,6 +24,10 @@ extern void* memcpy(void*, const void*, unsigned long);
 extern void DCFlushRangeNoSync(void* addr, u32 nBytes);
 extern void ICInvalidateRange(void* addr, u32 nBytes);
 extern void* __OSSetExceptionHandler(u8 exception, void* handler);
+
+#define __OSDBINTSTART ((u8*)__OSDBIntegrator)
+#define __OSDBINTEND ((u8*)fn_8017B1B8)
+#define __OSDBJUMPEND ((u8*)__OSSetExceptionHandler)
 
 #define OS_EXCEPTION_COUNT 16
 #define OS_DBJUMP_POINT ((u8*)0x80000060)
@@ -34,7 +39,7 @@ extern void* __OSSetExceptionHandler(u8 exception, void* handler);
 void OSExceptionInit(void)
 {
     u32 exc;
-    u32* opCodeAddr = (u32*)&__OSEVSetNumber;
+    u32* opCodeAddr = __OSEVSetNumber;
     u32 oldOpCode = *opCodeAddr;
     u8* handlerStart = __OSEVStart;
     u32 handlerSize = (u32)(__OSEVEnd - __OSEVStart);
