@@ -3524,3 +3524,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17b098.cpp` | `vvSplineObjList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
 | `rel/rel_17b8c4.cpp` | `vvTransformSourceList_getMetaObject` | 332 | 80.9 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
 | `rel/rel_17b408.cpp` | `vvSplineObj_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
+| `rel/rel_17bb88.cpp` | `vvTransformSource_getMetaObject` | 340 | 81.4 | argument setup order of the lis/addi pairs differs; same calls and refcounts |
