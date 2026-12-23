@@ -3080,3 +3080,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
 | `rel/rel_1f49c4.cpp` | `fn_1_1F49C4` | 480 | 96.6 | register allocation and scheduling in the 31-word particle copy loop; same calls and stores |
 | `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.4 | retail keeps dead stack temporaries of the direction vector math and loads the float constants once before the loop; same calls and stored values (the 0*c terms of the matrix product are folded) |
+| `rel/rel_20f8b0.cpp` | `fn_1_20F8B0` | 272 | 98.3 | name string release addresses the header through a different base register |
+| `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | r4/r5 swapped for the final meta pointer and callback address |
