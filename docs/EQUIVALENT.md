@@ -2925,3 +2925,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_1e6394.cpp` | `fn_1_1E6394` | 1496 | 99.1 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments (2 extra instructions) |
