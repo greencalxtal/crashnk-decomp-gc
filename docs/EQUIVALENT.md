@@ -3521,3 +3521,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
 | `rel/rel_1dfe30.cpp` | `fn_1_1DFE30` | 240 | 68.8 | equivalent, not byte-matched: NULL allocation returns NULL instead of reading low memory; register allocation differs |
+| `rel/rel_1dff48.cpp` | `vvAlphaInterpolator_getMetaObject` | 340 | 71.0 | equivalent, not byte-matched: variadic fn80057240 call and refcount ordering are written in C, register allocation differs |
