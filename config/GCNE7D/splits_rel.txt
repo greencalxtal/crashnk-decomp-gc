@@ -7385,25 +7385,25 @@ rel/twins/t_0e6c80.cpp:
 rel/twins/t_0e6cf4.cpp:
 	.text       start:0x000E6CF4 end:0x000E6D40
 
-auto/tu_0e6d40.cpp:
+rel/rel_e6d40.cpp:
 	.text       start:0x000E6D40 end:0x000E7394
 
 rel/twins/t_0e7394.cpp:
 	.text       start:0x000E7394 end:0x000E73F4
 
-auto/tu_0e73f4.cpp:
+rel/rel_e73f4.cpp:
 	.text       start:0x000E73F4 end:0x000E775C
 
 rel/twins/t_0e775c.cpp:
 	.text       start:0x000E775C end:0x000E7760
 
-auto/tu_0e7760.cpp:
+rel/rel_e7760.cpp:
 	.text       start:0x000E7760 end:0x000E77C8
 
 rel/twins/t_0e77c8.cpp:
 	.text       start:0x000E77C8 end:0x000E77CC
 
-auto/tu_0e77cc.cpp:
+rel/rel_e77cc.cpp:
 	.text       start:0x000E77CC end:0x000E7B80
 
 rel/twins/t_0e7b80.cpp:
