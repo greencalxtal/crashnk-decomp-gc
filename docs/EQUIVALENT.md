@@ -3369,3 +3369,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_18db64.cpp` | `fn_1_18DB64` | 288 | 95.6 | same calls and stores; retail keeps the first field pointer in r28 across the second lookup, mwcc colours it differently (95.6 %) |
 | `auto/tu_18dd2c.cpp` | `fn_1_18DD2C` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
 | `auto/tu_18e0e8.cpp` | `fn_1_18E0E8` | 332 | 90.2 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.2 %) |
+| `auto/tu_18e6a0.cpp` | `fn_1_18E6A0` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
