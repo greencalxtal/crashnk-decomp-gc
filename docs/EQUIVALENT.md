@@ -2905,3 +2905,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e732c.cpp` | `fn_1_1E77C4` | 548 | 88.0 | same calls, order and field updates; register allocation differs |
 | `rel/rel_1e732c.cpp` | `fn_1_1E7A2C` | 208 | 96.0 | same branches and stores; address materialisation differs |
 | `rel/rel_1e732c.cpp` | `fn_1_1E7AFC` | 476 | 82.2 | same calls and float expressions; int-to-float conversion scheduling differs |
+| `rel/rel_1ea714.cpp` | `fn_1_1EA714` | 244 | 98.1 | array header release computes the header pointer differently (register/CSE) |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EA9D0` | 160 | 94.1 | register allocation and reloads of the string table address |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EAA70` | 224 | 71.0 | vtable store order and saved registers in the inlined constructor |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EAB50` | 540 | 96.3 | member release register allocation; explicit destructor call |
+| `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
+| `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
+| `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
