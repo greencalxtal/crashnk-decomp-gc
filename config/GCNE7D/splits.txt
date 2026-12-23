@@ -11937,11 +11937,17 @@ main/twins/t_8014f860.cpp:
 main/twins/t_8014f8d8.cpp:
 	.text       start:0x8014F8D8 end:0x8014F8E8
 
+ig/ig_8014fb58.cpp:
+	.text       start:0x8014FB58 end:0x8014FBB8
+
 main/twins/t_8014fbb8.cpp:
 	.text       start:0x8014FBB8 end:0x8014FBC8
 
 main/twins/t_8014fbc8.cpp:
 	.text       start:0x8014FBC8 end:0x8014FC08
+
+ig/ig_8014fc08.cpp:
+	.text       start:0x8014FC08 end:0x8014FD4C
 
 main/twins/t_8014fd4c.cpp:
 	.text       start:0x8014FD4C end:0x8014FD74
@@ -11955,6 +11961,9 @@ main/twins/t_8014fe98.cpp:
 main/twins/t_8014fee4.cpp:
 	.text       start:0x8014FEE4 end:0x8014FFB0
 
+ig/ig_8014ffb0.cpp:
+	.text       start:0x8014FFB0 end:0x80150134
+
 main/twins/t_80150134.cpp:
 	.text       start:0x80150134 end:0x80150174
 
@@ -11963,6 +11972,9 @@ ig/igMeta_80150174.cpp:
 
 main/twins/t_80150290.cpp:
 	.text       start:0x80150290 end:0x801502DC
+
+ig/ig_801502dc.cpp:
+	.text       start:0x801502DC end:0x8015039C
 
 main/twins/t_8015039c.cpp:
 	.text       start:0x8015039C end:0x801503DC
@@ -11982,6 +11994,9 @@ main/twins/t_801505b8.cpp:
 main/twins/t_80150604.cpp:
 	.text       start:0x80150604 end:0x80150624
 
+ig/ig_80150624.cpp:
+	.text       start:0x80150624 end:0x801507B4
+
 main/twins/t_801507b4.cpp:
 	.text       start:0x801507B4 end:0x801507DC
 
@@ -11994,6 +12009,9 @@ main/twins/t_801508f8.cpp:
 main/twins/t_80150944.cpp:
 	.text       start:0x80150944 end:0x80150994
 
+ig/ig_80150994.cpp:
+	.text       start:0x80150994 end:0x80150A6C
+
 main/twins/t_80150a6c.cpp:
 	.text       start:0x80150A6C end:0x80150A94
 
@@ -12003,11 +12021,17 @@ main/twins/t_80150a94.cpp:
 main/twins/t_80150bb0.cpp:
 	.text       start:0x80150BB0 end:0x80150BFC
 
+ig/ig_80150bfc.cpp:
+	.text       start:0x80150BFC end:0x80151270
+
 main/twins/t_80151270.cpp:
 	.text       start:0x80151270 end:0x80151290
 
 main/twins/t_80151290.cpp:
 	.text       start:0x80151290 end:0x801512F0
+
+ig/ig_801512f0.cpp:
+	.text       start:0x801512F0 end:0x801514D8
 
 main/twins/t_801514d8.cpp:
 	.text       start:0x801514D8 end:0x80151500

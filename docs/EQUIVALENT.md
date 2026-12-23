@@ -3827,3 +3827,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_274794.cpp` | `fn_1_274794` | 388 | 64.5 | mwcc keeps the element copy loop rolled where retail unrolls it, and the local swap order differs |
 | `rel/rel_274794.cpp` | `fn_1_274918` | 392 | 37.1 | mwcc keeps the 0x80-byte body copy rolled and schedules the field loads differently; the vtable call and the flag -1 match |
 | `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |
+| `ig/ig_8014fb58.cpp` | `fn_8014FB58` | 96 | 73.0 | loop codegen differs (register choice and vcall order), same calls and arguments |
