@@ -15905,18 +15905,21 @@ rel/twins/t_209828.cpp:
 	.text       start:0x00209828 end:0x0020987C
 
 auto/tu_20987c.cpp:
-	.text       start:0x0020987C end:0x00209C50
+	.text       start:0x0020987C end:0x00209AA4
+
+rel/rel_209aa4.cpp:
+	.text       start:0x00209AA4 end:0x00209C50
 
 rel/twins/t_209c50.cpp:
 	.text       start:0x00209C50 end:0x00209C78
 
-auto/tu_209c78.cpp:
+rel/rel_209c78.cpp:
 	.text       start:0x00209C78 end:0x00209DCC
 
 rel/twins/t_209dcc.cpp:
 	.text       start:0x00209DCC end:0x00209E20
 
-auto/tu_209e20.cpp:
+rel/rel_209e20.cpp:
 	.text       start:0x00209E20 end:0x00209F8C
 
 rel/twins/t_209f8c.cpp:
@@ -15925,7 +15928,7 @@ rel/twins/t_209f8c.cpp:
 rel/twins/t_209f9c.cpp:
 	.text       start:0x00209F9C end:0x00209FA0
 
-auto/tu_209fa0.cpp:
+rel/rel_209fa0.cpp:
 	.text       start:0x00209FA0 end:0x00209FE8
 
 rel/twins/t_209fe8.cpp:
@@ -15937,7 +15940,7 @@ rel/equiv_20a018.cpp:
 rel/twins/t_20a144.cpp:
 	.text       start:0x0020A144 end:0x0020A16C
 
-auto/tu_20a16c.cpp:
+rel/rel_20a16c.cpp:
 	.text       start:0x0020A16C end:0x0020A2C0
 
 rel/twins/t_20a2c0.cpp:
@@ -15961,7 +15964,7 @@ rel/equiv_20a460.cpp:
 rel/twins/t_20a614.cpp:
 	.text       start:0x0020A614 end:0x0020A63C
 
-auto/tu_20a63c.cpp:
+rel/rel_20a63c.cpp:
 	.text       start:0x0020A63C end:0x0020A790
 
 rel/twins/t_20a790.cpp:
@@ -15970,13 +15973,13 @@ rel/twins/t_20a790.cpp:
 rel/twins/t_20a84c.cpp:
 	.text       start:0x0020A84C end:0x0020A874
 
-auto/tu_20a874.cpp:
+rel/rel_20a874.cpp:
 	.text       start:0x0020A874 end:0x0020A9C8
 
 rel/twins/t_20a9c8.cpp:
 	.text       start:0x0020A9C8 end:0x0020AA2C
 
-auto/tu_20aa2c.cpp:
+rel/rel_20aa2c.cpp:
 	.text       start:0x0020AA2C end:0x0020ABB4
 
 rel/twins/t_20abb4.cpp:
@@ -15985,13 +15988,13 @@ rel/twins/t_20abb4.cpp:
 rel/twins/t_20ac00.cpp:
 	.text       start:0x0020AC00 end:0x0020AC40
 
-auto/tu_20ac40.cpp:
+rel/rel_20ac40.cpp:
 	.text       start:0x0020AC40 end:0x0020ADF8
 
 rel/twins/t_20adf8.cpp:
 	.text       start:0x0020ADF8 end:0x0020AE10
 
-auto/tu_20ae10.cpp:
+rel/rel_20ae10.cpp:
 	.text       start:0x0020AE10 end:0x0020B128
 
 rel/twins/t_20b128.cpp:
