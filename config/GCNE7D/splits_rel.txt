@@ -21701,7 +21701,7 @@ rel/twins/t_2ba3a4.cpp:
 rel/equiv_2ba3d4.cpp:
 	.text       start:0x002BA3D4 end:0x002BA5FC
 
-auto/tu_2ba5fc.cpp:
+rel/rel_2ba5fc.cpp:
 	.text       start:0x002BA5FC end:0x002BB018
 
 rel/twins/t_2bb018.cpp:
