@@ -3252,3 +3252,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_176c14.cpp` | `fn_1_176D70` | 160 | 37.9 | keyed search over the in-use ring; same compares, register layout differs |
 | `rel/rel_176c14.cpp` | `fn_1_176E10` | 360 | 53.5 | payload init with the shared mgr; retail loads the key words into registers and sizes differ in li, values are the same |
 | `rel/rel_176c14.cpp` | `fn_1_176F78` | 316 | 24.9 | payload teardown; frees guarded for null (retail faults), same calls |
+| `rel/rel_177380.cpp` | `fn_1_177380` | 112 | 83.0 | key lookup then append; retail returns through a different register sequence, same calls |
+| `rel/rel_177380.cpp` | `fn_1_1773F0` | 644 | 56.2 | ring append of the record; retail writes the length through a stack word, here explicit big-endian bytes (same stream bytes), register colouring differs |
