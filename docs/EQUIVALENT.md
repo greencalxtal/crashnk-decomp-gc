@@ -3295,3 +3295,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_18f408.cpp` | `fn_1_18F528` | 292 | 82.6 | retail reads obj+globals offset before the null test; C returns 0 for a null object; register choice differs |
 | `rel/rel_18f674.cpp` | `fn_1_18F674` | 340 | 96.8 | slot addi is folded with the bss base (retail addi r5,r4,0x3a8 from a separate base register); same address, different instruction shape |
 | `rel/rel_18f81c.cpp` | `fn_1_18F81C` | 372 | 96.6 | lbl_1_data_20160 base rematerialised per use (lis/addi), register choice differs |
+| `rel/rel_18fa74.cpp` | `fn_1_18FA74` | 340 | 96.8 | slot addi is folded with the bss base (retail addi from a separate base register); same address, different instruction shape |
