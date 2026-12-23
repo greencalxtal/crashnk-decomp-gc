@@ -3833,3 +3833,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_2d809c.cpp` | `fn_1_2D8728` | 532 | 79.3 | register allocation differs (79.3 % of bytes); same loops, same calls and the same sum and max updates |
 | `rel/rel_2d809c.cpp` | `fn_1_2D893C` | 592 | 77.2 | retail keeps the visit counter address in r30; C reloads it at each use, so the addi operand differs. Same control flow and calls |
 | `rel/rel_2d809c.cpp` | `fn_1_2D8B8C` | 716 | 92.2 | register allocation and float spill slots differ (92.2 % of bytes); same loops, same qhull calls and the same accumulators |
+| `ig/ig_80042bb0.cpp` | `fn_80042BB0` | 508 | 31.6 | vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
+| `ig/ig_80042bb0.cpp` | `fn_80042DAC` | 368 | 26.7 | same walk shape as fn_80042BB0 with the inverted match test |
+| `ig/ig_80042bb0.cpp` | `fn_80042F48` | 320 | 99.9 | retail double release of +0xA8 kept, release helper shape differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043088` | 232 | 77.7 | table walk through VFN 0x5C, release order matches, frame differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043170` | 284 | 77.2 | handler calls and chunk slot swap match, register allocation differs |
+| `ig/ig_80042bb0.cpp` | `fn_8004328C` | 948 | 55.2 | large header and name rebuild, stack temps and pool init shape differ |
+| `ig/ig_80042bb0.cpp` | `fn_80043684` | 148 | 70.0 | flag loop, vslot 0x74 call; loop scheduling differs |
+| `ig/ig_80042bb0.cpp` | `fn_80043718` | 120 | 82.8 | vslot 0x78 loop; loop scheduling differs |
+| `ig/ig_80042bb0.cpp` | `igIGBFile::readFile` | 1156 | 0.0 | STEP macro and member form; retail order kept, frame and register use differ |
