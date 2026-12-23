@@ -61,10 +61,11 @@ extern "C" void* fn_1_1373F8(Heap* self, s32 size, s32 align) {
                 b->used.size = old.free.size;
                 self->mUsed += b->used.size;
                 self->mPeakUsed = Max(self->mPeakUsed, self->mUsed);
+                u8* result = (u8*)b + 4;
                 self->mCount++;
                 self->mPeakCount = Max(self->mPeakCount, self->mCount);
                 self->Unlock();
-                return (u8*)b + 4;
+                return result;
             }
         }
     }

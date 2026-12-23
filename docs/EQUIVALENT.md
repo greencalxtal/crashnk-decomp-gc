@@ -2855,7 +2855,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_17176C` | 252 | 40.7 | same minimum squared distance over list; code generation differs |
 | `rel/rel_171094.cpp` | `fn_1_1719B0` | 640 | 60.3 | same clock-sync handling; shared copy loop instead of inlined read (audit stb/li notes are stack buffer and counters) |
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
-| `rel/rel_1373f8.cpp` | `fn_1_1373F8` | 684 | 90.8 | register allocation and loop-invariant hoisting order in the block walk |
+| `rel/rel_1373f8.cpp` | `fn_1_1373F8` | 684 | 94.0 | register allocation and loop-invariant hoisting order in the block walk |
 | `rel/rel_1373f8.cpp` | `fn_1_1376A4` | 676 | 93.9 | register allocation and scheduling in the block walk |
 | `rel/rel_1373f8.cpp` | `fn_1_137948` | 960 | 93.4 | register allocation and scheduling in the grow/shrink paths |
 | `rel/rel_1373f8.cpp` | `fn_1_137D08` | 532 | 89.1 | register allocation; retail keeps the block end in a separate register before the header test |
