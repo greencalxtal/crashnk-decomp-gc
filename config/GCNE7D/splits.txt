@@ -12096,6 +12096,9 @@ main/twins/t_80154b30.cpp:
 zlib/zlib_8016338c.cpp:
 	.text       start:0x8016338C end:0x801643A8
 
+zlib/zlib_801643a8.cpp:
+	.text       start:0x801643A8 end:0x80165170
+
 main/twins/t_80165658.cpp:
 	.text       start:0x80165658 end:0x80165680
 

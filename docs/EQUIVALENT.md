@@ -3816,3 +3816,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dc750.cpp` | `fn_801DD3D4` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
 | `cri/cri_801dc750.cpp` | `fn_801DD45C` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
 | `cri/cri_801dc750.cpp` | `fn_801DD4E4` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
+| `zlib/zlib_801643a8.cpp` | `fn_80164420` | 128 | 87.5 | inflateEnd: same logic, mwcc orders the zfree call and state store differently (2 insns) |
+| `zlib/zlib_801643a8.cpp` | `fn_801644A0` | 384 | 33.7 | inflateInit2_: version byte is the literal ZLIB_VERSION[0] instead of retail lbl_802973A0; inflateReset and the ZALLOC path are inlined, 152 insns vs 96 |
+| `zlib/zlib_801643a8.cpp` | `fn_80164620` | 44 | 81.8 | inflateInit_: link-register save and arg moves scheduled differently (wrapper over fn_801644A0) |
+| `zlib/zlib_801643a8.cpp` | `inflate` | 1492 | 91.1 | zlib 1.1.3 inflate state machine: error messages are string literals, retail uses lbl_80223060 offsets; codegen of the BLOCKS/CHECK cases differs |
+| `zlib/zlib_801643a8.cpp` | `fn_80164C20` | 1360 | 81.9 | huft_build: same zlib 1.1.3 inftrees algorithm as the REL copy fn_1_143FA0; register allocation and subi/addi forms differ |
