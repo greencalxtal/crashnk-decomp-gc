@@ -3014,3 +3014,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
 | `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
 | `rel/rel_22d0c4.cpp` | `fn_1_22D1BC` | 300 | 99.5 | register swap (r28/r30) for list and count in the second inlined removeAll loop |
+| `rel/rel_21f6ec.cpp` | `fn_1_21F6EC` | 684 | 69.8 | same calls and writes; retail also fills a stack block from self+0x38..0x4B that nothing reads (omitted); loop and register allocation differ |
+| `rel/rel_21fa28.cpp` | `fn_1_21FA28` | 2292 | 95.7 | same calls, slot calls and refcounting in the same order; the inlined reference release and temporary stack slots differ |
+| `rel/rel_220368.cpp` | `fn_1_220368` | 956 | 77.4 | same lookup, creation and drain calls; register and stack slot allocation and the reference temporaries differ |
