@@ -3447,3 +3447,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_26265c.cpp` | `fn_1_262DAC` | 256 | 44.0 | 64-bit key built with 32-bit arithmetic instead of retail addc/adde; ordering and insert logic identical |
 | `rel/rel_26265c.cpp` | `fn_1_262EAC` | 372 | 92.0 | two partition loops with the same logic; loop rotation and register swaps differ (92 percent) |
 | `rel/rel_26265c.cpp` | `fn_1_263020` | 560 | 13.8 | quicksort; retail reads an uninitialised stack byte (sp+0xC, sp+0x8) modelled as 0, and the tail loop layout differs (14 percent) |
+| `rel/rel_224060.cpp` | `fn_1_224060` | 324 | 93.5 | register order of the ref/obj pair and the release sequence differs; same calls and refcount ops |
+| `rel/rel_224060.cpp` | `fn_1_2241A4` | 552 | 86.5 | register order of the manager-slot loads and constant reloads; same calls and refs |
+| `rel/rel_224060.cpp` | `fn_1_2244E8` | 100 | 98.8 | only the f1/f3 register assignment of the four float copies differs |
+| `rel/rel_224060.cpp` | `fn_1_22454C` | 584 | 66.7 | retail stores the flags word in intermediate steps (dead stores), constant loads and the loop registers are ordered differently |
+| `rel/rel_224930.cpp` | `fn_1_224930` | 592 | 86.1 | register allocation in the inlined push/pop helpers differs; same calls and list operations |
+| `rel/rel_224930.cpp` | `fn_1_224B80` | 880 | 88.7 | register allocation differs; same helper calls, same refcount sequence |
+| `rel/rel_224930.cpp` | `fn_1_224EF0` | 444 | 87.0 | retail reloads the float constants at each use, mwcc keeps them in registers; fn_800AD880 gets 0.0f as its 4th argument where retail passes whatever f1 holds (unset by the caller) |
