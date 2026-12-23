@@ -8055,7 +8055,7 @@ rel/rel_10096c.cpp:
 rel/twins/t_101198.cpp:
 	.text       start:0x00101198 end:0x001011F4
 
-auto/tu_1011f4.cpp:
+rel/rel_1011f4.cpp:
 	.text       start:0x001011F4 end:0x001018CC
 
 rel/twins/t_1018cc.cpp:
@@ -8066,8 +8066,9 @@ rel/twins/t_101974.cpp:
 	.ctors      start:0x0000050C end:0x00000510
 	.bss        start:0x000425A8 end:0x0004280C
 
-auto/tu_1019a4.cpp:
+rel/rel_1019a4.cpp:
 	.text       start:0x001019A4 end:0x00101C60
+	.rodata     start:0x00015E00 end:0x00015E10
 
 rel/twins/t_101c60.cpp:
 	.text       start:0x00101C60 end:0x00101CC0
