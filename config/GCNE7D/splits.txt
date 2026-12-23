@@ -4173,6 +4173,9 @@ runtime/rand.c:
 runtime/MSL_C/scanf.c:
 	.text       start:0x8007B5F8 end:0x8007B74C
 
+runtime/runtime_8007b74c.cpp:
+	.text       start:0x8007B74C end:0x8007C640
+
 runtime/MSL_C/signal.c:
 	.text       start:0x8007C640 end:0x8007C700
 	.bss        start:0x802344E8 end:0x80234500

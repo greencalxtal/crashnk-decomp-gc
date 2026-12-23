@@ -539,6 +539,7 @@ config.libs = [
             Object(Matching, "runtime/MSL_C/Math/s_tan.c"),
             Equivalent("runtime/runtime_80006b40.cpp"),
             Equivalent("runtime/runtime_80006ef0.cpp"),
+            Equivalent("runtime/runtime_8007b74c.cpp"),
         ],
     },
     {
