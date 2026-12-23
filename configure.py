@@ -4281,7 +4281,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2f0934.cpp", cflags=[*cflags_rel_speed, "-use_lmw_stmw on"]),
     Equivalent("rel/rel_1e94e8.cpp"),
     Equivalent("rel/rel_1e974c.cpp"),
-    Equivalent("rel/rel_1e9808.cpp"),
+    Object(Matching, "rel/rel_1e9808.cpp"),
     Equivalent("rel/rel_1e9960.cpp"),
     Equivalent("rel/rel_1e9b18.cpp"),
     Equivalent("rel/rel_1e9ccc.cpp"),
