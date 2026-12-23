@@ -3248,3 +3248,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_220b3c.cpp` | `fn_1_220B3C` | 112 | 85.3 | the float limit and dso stores are reordered by mwcc relative to retail; same stores, equivalent |
 | `rel/rel_220c20.cpp` | `fn_1_220C20` | 416 | 74.1 | mwcc orders the list-drain loop and the handle store differently from retail; same calls, equivalent |
 | `rel/rel_220f5c.cpp` | `fn_1_220F5C` | 416 | 82.2 | retail keeps the grow-loop bound in a register and reloads the slot per iteration; the C computes the same bound, equivalent |
+| `rel/rel_221150.cpp` | `fn_1_221150` | 208 | 0.0 | retail stores every intermediate vtable before the final one; the C keeps only the final store, and the allocator call order matches; equivalent |
+| `rel/rel_221150.cpp` | `fn_1_221220` | 628 | 78.5 | mwcc orders the member releases and the vtable retargets differently; same sequence of releases, equivalent |
