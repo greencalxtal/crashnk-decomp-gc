@@ -2927,3 +2927,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_1f7e54.cpp` | `fn_1_1F7E54` | 168 | 94.9 | scheduling and register choice around the meta pointer load |
 | `rel/rel_1f82f4.cpp` | `fn_1_1F82F4` | 288 | 97.0 | scheduling and register choice around the meta pointer load |
+| `rel/rel_1f8484.cpp` | `fn_1_1F8484` | 1756 | 71.0 | byte-swap loop induction variables and address arithmetic differ |
+| `rel/rel_1f8484.cpp` | `fn_1_1F8B60` | 236 | 98.2 | array entry pointer reloaded once less from the stack |
