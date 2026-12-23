@@ -3980,3 +3980,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_2bd100.cpp` | `fn_1_2BDD94` | 912 | 62.5 | neighbour search helper; control flow matches, set-update addressing differs |
 | `runtime/runtime_8007b74c.cpp` | `__sformatter` | 2476 | 26.1 | equivalent C: same scanf state machine and side effects, but register allocation, branch layout and the order of the conversion compares differ |
 | `runtime/runtime_8007b74c.cpp` | `fn_8007C0F8` | 1352 | 32.8 | equivalent C spec parser: same jump-table groups and char-set construction, the default spec is a literal instead of the lbl_801E6790 copy, switch order differs |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
+| `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
+| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
