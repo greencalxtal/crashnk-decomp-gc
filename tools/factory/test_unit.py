@@ -50,6 +50,9 @@ assert unit.source_of(conf, "auto/a.cpp") == "src/rel/auto/a.cpp"
 assert unit.source_of(conf, "auto/b.cpp") == "src/auto/b.cpp"
 assert unit.unit_name("src/rel/auto/a.cpp") == unit.unit_name("rel/auto/a.cpp") == "auto/a.cpp"
 assert unit.unit_name("src/rel/a.cpp") == "rel/a.cpp"
+paths = unit.commit_paths("src/rel/rel_1100.cpp")
+assert paths[0] == "src/rel/rel_1100.cpp" and "configure.py" in paths and "src/rel" not in paths
+assert not any(p.startswith("src/rel/rel_") and p != "src/rel/rel_1100.cpp" for p in paths)
 assert unit.set_matching(conf, "auto/a.cpp", True).startswith('Object(Matching, "auto/a.cpp", src_dir="src/rel", cflags=x)')
 
 with tempfile.TemporaryDirectory() as tmp:
