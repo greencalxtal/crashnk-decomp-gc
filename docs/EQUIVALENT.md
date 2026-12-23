@@ -3605,3 +3605,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_e768.cpp` | `fn_1_E7E8` | 112 | 99.6 | same owner vtable call and free; register order differs (99.6%) |
 | `rel/rel_e870.cpp` | `fn_1_E870` | 360 | 65.9 | record append and overflow checks in C order; same stores and cursor update, codegen differs (66%) |
 | `rel/rel_e870.cpp` | `fn_1_E9F4` | 276 | 80.9 | same search and output stores, loop structure differs (81%) |
+| `rel/rel_1dfe30.cpp` | `fn_1_1DFE30` | 240 | 68.8 | equivalent, not byte-matched: NULL allocation returns NULL instead of reading low memory; register allocation differs |
+| `rel/rel_1dff48.cpp` | `vvAlphaInterpolator_getMetaObject` | 340 | 71.0 | equivalent, not byte-matched: variadic fn80057240 call and refcount ordering are written in C, register allocation differs |
+| `rel/rel_1e00f0.cpp` | `fn_1_1E00F0` | 372 | 94.4 | equivalent, not byte-matched: compiler rematerialises lis/addi address constants instead of keeping the base in r31 |
+| `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 70.2 | equivalent, not byte-matched: temporaries and register order differ from retail |
+| `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 70.2 | equivalent, not byte-matched: same shape as fn_1_1E03A8, temporaries and register order differ |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E0B24` | 1140 | 84.9 | equivalent, not byte-matched: push/pop list helpers and register reuse across calls differ from retail |
+| `rel/rel_1e052c.cpp` | `fn_1_1E052C` | 752 | 81.6 | equivalent, not byte-matched: push/pop list helpers and channel store order differ in register use |
+| `rel/rel_1e052c.cpp` | `fn_1_1E081C` | 180 | 60.3 | equivalent, not byte-matched: s64 return pair built in C |
