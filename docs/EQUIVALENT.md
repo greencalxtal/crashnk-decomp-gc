@@ -3520,3 +3520,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAA9C` | 472 | 55.9 | same flow (set init, triangle copy with vertex marks, kept-vertex append and index remap, set free); the temporaries retail stores on the stack for the mark calls are not reproduced; register allocation differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
+| `rel/rel_2332e0.cpp` | `fn_1_2332E0` | 116 | 47.4 | ctor literal (vptr, AABB seed, call 233354); regalloc and scheduling differ |
+| `rel/rel_2332e0.cpp` | `fn_1_233354` | 404 | 2.8 | retail store of unset f3 to +0x4c not reproduced; length uses sqrtf instead of frsqrte Newton |
+| `rel/rel_2332e0.cpp` | `fn_1_2334E8` | 148 | 27.3 | AABB min/max literal; compare-select scheduling and regalloc differ |
+| `rel/rel_2332e0.cpp` | `fn_1_23357C` | 768 | 68.2 | triangle-sphere test kept literal; regalloc and scheduling differ |
+| `rel/rel_2332e0.cpp` | `fn_1_23387C` | 1172 | 39.3 | triangle plane test and hit branches kept literal; regalloc differs; retail f31 modelled as 0.0 |
+| `rel/rel_2332e0.cpp` | `fn_1_233D10` | 2268 | 37.6 | entity sweep keeps the retail test order (group, mask bits, type, AABB, sphere BVH) but regalloc and fmadd contraction differ; retail f31 modelled as 0.0 |
