@@ -2893,3 +2893,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22c24c.cpp` | `fn_1_22C24C` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
 | `rel/rel_22c98c.cpp` | `fn_1_22CAAC` | 404 | 98.8 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_1e24e8.cpp` | `fn_1_1E26A8` | 264 | 98.1 | mwcc copies the new object pointer into a second register before the constructor stores; same stores, calls and result |
