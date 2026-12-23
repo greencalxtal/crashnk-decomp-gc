@@ -3013,3 +3013,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
 | `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
+| `rel/rel_22d0c4.cpp` | `fn_1_22D1BC` | 300 | 99.5 | register swap (r28/r30) for list and count in the second inlined removeAll loop |
