@@ -3529,3 +3529,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_e174.cpp` | `fn_1_E174` | 132 | 91.8 | stream step compare kept as signed; compiler orders the E1F8/EF3C tail differently (92%) |
 | `rel/rel_e174.cpp` | `fn_1_E1F8` | 328 | 87.3 | two equivalent format branches laid out in another order; the big-buffer test and E34C/E3C4 tail match (87%) |
 | `rel/rel_e34c.cpp` | `fn_1_E34C` | 56 | 92.9 | EF18 value is the caller leftover r4 in retail, 0 here (93%) |
+| `rel/rel_e4c4.cpp` | `fn_1_E594` | 276 | 67.7 | retail duplicates the 6DD8 call per state with two stack buffers; one shared call with the same arguments (68%) |
+| `rel/rel_e4c4.cpp` | `fn_1_E6A8` | 144 | 59.4 | label name selection and buffer offsets laid out differently; same calls and stores (59%) |
