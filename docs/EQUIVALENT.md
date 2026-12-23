@@ -2914,3 +2914,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eb724.cpp` | `fn_1_1EB724` | 292 | 96.8 | register allocation and scheduling in the field setup |
 | `rel/rel_1e5148.cpp` | `fn_1_1E5148` | 284 | 93.3 | register allocation and instruction order in the line loop |
 | `rel/rel_1e52ac.cpp` | `fn_1_1E52AC` | 400 | 84.5 | register allocation and order of the half-texel conversions and loop |
+| `rel/rel_1e547c.cpp` | `fn_1_1E547C` | 284 | 98.2 | register allocation |
