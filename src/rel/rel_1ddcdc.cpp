@@ -147,7 +147,7 @@ struct Ctx {
 extern "C" {
 extern const f32 lbl_1_rodata_17318;  // 0.0f
 extern const f32 lbl_1_rodata_1731C;  // 1.0f
-extern const f32 lbl_1_rodata_17320;  // 255.0f
+extern const f32 lbl_1_rodata_17320[];  // { 255.0f, 0.0f }
 extern s32 lbl_1_bss_58960;
 void fn_80093924();
 void fn_8012E2EC(Pool* p, void (*cb)());
@@ -244,7 +244,7 @@ static inline void emit(f32 x, f32 y, Node* n, u8** pos, u32 posStride, u8** col
 
 extern "C" {
 void fn_1_1DE064(Obj* self, Node* n, s32* count, u8** pos, u32 posStride, u8** col, u32 colStride) {
-    s32 a = (s32)(lbl_1_rodata_17320 * n->alpha);
+    s32 a = (s32)(lbl_1_rodata_17320[0] * n->alpha);
     if (a >= 255) a = 255;
     if (a < 0) a = 0;
     u32 color = (a << 24) | 0xFFFFFF;
@@ -279,8 +279,9 @@ int fn_1_1DE2B8(Obj* self, Fx* fx) {
     self->used.reset();
     self->spare.reset();
     for (u32 i = 0; i < self->count; i++) {
-        self->nodes[i].next = 0;
-        self->nodes[i].prev = 0;
+        Node* m = &self->nodes[i];
+        m->next = 0;
+        m->prev = 0;
         self->spare.push(&self->nodes[i]);
     }
     fn_1_1DDA18(self, fx);
