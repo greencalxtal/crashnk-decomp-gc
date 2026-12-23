@@ -3828,3 +3828,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80169d30.cpp` | `fn_80169D30` | 48 | 81.9 | register allocation differs (mwcc keeps the object in r4, retail reuses r3 and r12); same calls |
 | `ig/ig_80169f50.cpp` | `fn_80169F50` | 188 | 95.7 | order of the release test and the vtable store in the destructor branch (same calls, same stores) |
 | `ig/ig_8016a4dc.cpp` | `fn_8016A4DC` | 252 | 93.7 | register allocation in the release branch (same calls and stores) |
+| `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
