@@ -3028,3 +3028,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 70.0 | retail unrolls the first copy loop by 8 (audit offsets 0x8..0x4c are that unroll); same elements copied |
 | `rel/rel_2530dc.cpp` | `fn_1_2530DC` | 132 | 85.6 | loop register/scheduling differences only |
 | `rel/rel_1f8c4c.cpp` | `fn_1_1F8C4C` | 876 | 99.4 | register allocation only (callee-saved assignment of the temporary references and loop variables), plus a weak out-of-line Ref destructor |
+| `rel/rel_20b150.cpp` | `vvGCEnvMapShader_getMetaObject` | 348 | 94.8 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20b2bc.cpp` | `fn_1_X0020B2BC` | 352 | 98.7 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20b544.cpp` | `fn_1_20B544` | 332 | 94.2 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20b6e4.cpp` | `fn_1_X0020B6E4` | 140 | 96.7 | meta field registration with the same calls and constants; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20b6e4.cpp` | `fn_1_20B7CC` | 548 | 92.6 | same constructor chain, default-word read and inlined destructor; register and vtable-store codegen of the class hierarchy differs |
+| `rel/rel_20ba24.cpp` | `vvEnvTextureContainer_getMetaObject` | 340 | 89.3 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20bbdc.cpp` | `fn_1_X0020BBDC` | 240 | 98.1 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20bdd4.cpp` | `fn_1_20BDD4` | 1064 | 82.2 | same push of the four attributes, render call and retire/pop sequence through the same stacks; register allocation and stack slots of the inlined helpers differ |
+| `rel/rel_20bdd4.cpp` | `fn_1_20C1FC` | 328 | 85.9 | same release, create and virtual calls on the three static handles; address computation and register allocation differ |
