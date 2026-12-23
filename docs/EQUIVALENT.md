@@ -3019,3 +3019,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_220368.cpp` | `fn_1_220368` | 956 | 77.4 | same lookup, creation and drain calls; register and stack slot allocation and the reference temporaries differ |
 | `rel/rel_1d634c.cpp` | `fn_1_1D634C` | 444 | 98.2 | register allocation and loop address operand order only |
 | `rel/rel_2148b4.cpp` | `fn_1_21491C` | 200 | 97.7 | mwcc keeps the capacity (+0x0C) in a register across the search loop, retail reloads it before the append |
+| `rel/rel_214d54.cpp` | `fn_1_214DD0` | 544 | 38.8 | plain recursion; retail expands four levels inline and calls the list and name accessors out of line from the third level on, mwcc expands five here |
