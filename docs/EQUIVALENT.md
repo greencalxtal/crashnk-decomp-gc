@@ -3843,3 +3843,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_1cc97c.cpp` | `fn_1_1CCC54` | 180 | 42.6 | mwcc keeps the product in a separate register; fp contraction is off here, but the operand order of the adds still differs |
 | `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | the record pool push is a helper and the slot loop is shaped differently; same calls, pool indices and offsets |
 | `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | the static-constructor store order differs; same vtable slots, float limits and __register_global_object call |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
