@@ -3789,3 +3789,18 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b0984.cpp` | `fn_801B1114` | 856 | 11.7 | same bit-reader restatement of the system header; padding check kept |
 | `cri/cri_801b0984.cpp` | `fn_801B146C` | 596 | 0.0 | same bit-reader restatement of the pack header (always 12 bytes) |
 | `cri/cri_801b0984.cpp` | `fn_801B16C0` | 440 | 41.0 | dispatch loop and ctx copy written as plain loops, same stores |
+| `cri/cri_801dc750.cpp` | `fn_801DC750` | 396 | 43.5 | record gate, slot search and 12-bit field split use byte loads; retail branch chain differs (same semantics) |
+| `cri/cri_801dc750.cpp` | `fn_801DC8DC` | 368 | 45.4 | record gate and slot search same; halfword read done as two byte loads, retail sign-extend/bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DCA4C` | 328 | 46.3 | record gate and slot search same; class test as range compare, retail branch chain differs |
+| `cri/cri_801dc750.cpp` | `fn_801DCB94` | 344 | 47.4 | word read done as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DCCEC` | 328 | 46.2 | record gate and slot search same; class test as range compare, retail branch chain differs |
+| `cri/cri_801dc750.cpp` | `fn_801DCE34` | 348 | 49.3 | record gate and slot search same; class test as range compare; extra check on byte 0x19 kept |
+| `cri/cri_801dc750.cpp` | `fn_801DCF90` | 328 | 46.2 | record gate and slot search same; class test as range compare, retail branch chain differs |
+| `cri/cri_801dc750.cpp` | `fn_801DD0D8` | 152 | 43.1 | word read done as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DD170` | 152 | 43.1 | word read done as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DD208` | 152 | 43.1 | word read done as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DD2A0` | 172 | 47.5 | word read done as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dc750.cpp` | `fn_801DD34C` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
+| `cri/cri_801dc750.cpp` | `fn_801DD3D4` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
+| `cri/cri_801dc750.cpp` | `fn_801DD45C` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
+| `cri/cri_801dc750.cpp` | `fn_801DD4E4` | 136 | 48.8 | gate compiles to a shorter branch chain than retail (same semantics) |
