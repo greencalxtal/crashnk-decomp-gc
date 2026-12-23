@@ -4215,7 +4215,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2b06a8.cpp", cflags=[*cflags_rel_speed, "-use_lmw_stmw on", "-fp_contract off"]),
     Equivalent("rel/rel_e9d88.cpp"),
     Object(Matching, "rel/rel_ea2f4.cpp"),
-    Equivalent("rel/rel_ea754.cpp"),
+    Object(Matching, "rel/rel_ea754.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)
