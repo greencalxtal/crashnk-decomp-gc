@@ -3232,3 +3232,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_30368.cpp` | `fn_1_309A0` | 196 | 56.2 | state dispatch as if-chain; retail compare tree differs |
 | `rel/rel_30368.cpp` | `fn_1_30AEC` | 448 | 60.4 | list walk rewritten as plain loops; vtable call and reload order differ |
 | `rel/rel_30368.cpp` | `fn_1_30D14` | 156 | 97.3 | same calls in the same order; frame and register use differ |
+| `ig/ig_800ffcd0.cpp` | `fn_800FFCD0` | 500 | 81.8 | register allocation and frame size; retail keeps the appended ref in a stack slot |
+| `ig/ig_800fff84.cpp` | `fn_800FFF84` | 368 | 95.7 | element load folded to add plus -4 offset instead of lwzx, register choice |
+| `ig/ig_8010037c.cpp` | `fn_8010044C` | 296 | 91.2 | prologue load order, registers and element load addressing |
+| `ig/ig_8010037c.cpp` | `fn_80100574` | 348 | 93.7 | prologue load order, registers and element load addressing |
+| `ig/ig_8010037c.cpp` | `fn_801006D0` | 136 | 92.2 | argument save order and register choice |
