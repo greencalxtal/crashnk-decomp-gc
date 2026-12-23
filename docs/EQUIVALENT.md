@@ -3649,3 +3649,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_801ab3ac.cpp` | `fn_801AB7B0` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
 | `ig/ig_801ab860.cpp` | `fn_801AB860` | 240 | 73.4 | retail stores the two arguments between the enter and leave guards in a different order; same semantics |
 | `ig/ig_801ab860.cpp` | `fn_801AB950` | 68 | 72.4 | retail computes the pair address with a shift and an add; the C array index differs in code shape |
+| `rel/rel_167960.cpp` | `fn_1_167960` | 140 | 88.0 | vtable slot loads use r4/r5 instead of retail r12 (register choice only; same virtual calls, same stores) |
+| `rel/rel_167960.cpp` | `fn_1_1679EC` | 140 | 88.0 | vtable slot loads use r4/r5 instead of retail r12 (register choice only; same virtual calls, same stores) |
+| `rel/rel_167a90.cpp` | `fn_1_167AA8` | 424 | 45.7 | retail glob loop and CARD scan are hand-scheduled; the compiled loop keeps different register and branch layout (equivalent: same CARDGetStatus scan, same disc-ID checks, same wildcard result) |
+| `rel/rel_167a90.cpp` | `fn_1_167C50` | 132 | 90.2 | branch layout and a spare li r3,0 on the write path (equivalent: same CARDWriteAsync or fn_1_167D2C call and return values) |
+| `rel/rel_167a90.cpp` | `fn_1_167CD4` | 88 | 99.5 | add operand order in the clear loop (register choice; same stores) |
+| `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 64.3 | 2540-byte CARD state machine rebuilt from the retail asm with m2c guidance; block layout and register use differ (equivalent: same states, same vtable slots, same CARD calls) |

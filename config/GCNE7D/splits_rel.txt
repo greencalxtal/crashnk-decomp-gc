@@ -10158,12 +10158,15 @@ rel/twins/t_16766c.cpp:
 	.text       start:0x0016766C end:0x00167684
 
 auto/tu_167684.cpp:
-	.text       start:0x00167684 end:0x00167A78
+	.text       start:0x00167684 end:0x00167960
+
+rel/rel_167960.cpp:
+	.text       start:0x00167960 end:0x00167A78
 
 rel/rel_167a78.cpp:
 	.text       start:0x00167A78 end:0x00167A90
 
-auto/tu_167a90.cpp:
+rel/rel_167a90.cpp:
 	.text       start:0x00167A90 end:0x0016874C
 
 rel/rel_16874c.cpp:
