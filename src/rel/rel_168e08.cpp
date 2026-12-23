@@ -9,13 +9,13 @@
 extern "C" {
 extern char lbl_1_data_1E150[];
 
-void fn_1_168B30(char* self);
+void fn_1_168B30(char* self, void* allocator);
 
-char* fn_1_168E08(char* self);
+char* fn_1_168E08(char* self, void* allocator);
 }
 
-char* fn_1_168E08(char* self) {
-    fn_1_168B30(self);
+char* fn_1_168E08(char* self, void* allocator) {
+    fn_1_168B30(self, allocator);
     *(char**)(self + 4) = lbl_1_data_1E150;
     *(int*)(self + 0x34) = 0x32;
     *(int*)(self + 0x38) = 0x64;

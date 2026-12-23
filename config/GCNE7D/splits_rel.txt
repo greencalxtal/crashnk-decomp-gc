@@ -10149,7 +10149,10 @@ rel/rel_167a78.cpp:
 	.text       start:0x00167A78 end:0x00167A90
 
 auto/tu_167a90.cpp:
-	.text       start:0x00167A90 end:0x00168864
+	.text       start:0x00167A90 end:0x0016874C
+
+rel/rel_16874c.cpp:
+	.text       start:0x0016874C end:0x00168864
 
 rel/twins/t_168864.cpp:
 	.text       start:0x00168864 end:0x0016887C
@@ -10160,7 +10163,7 @@ rel/rel_16887c.cpp:
 rel/rel_168a38.cpp:
 	.text       start:0x00168A38 end:0x00168A9C
 
-auto/tu_168a9c.cpp:
+rel/rel_168a9c.cpp:
 	.text       start:0x00168A9C end:0x00168B30
 
 rel/rel_168b30.cpp:
