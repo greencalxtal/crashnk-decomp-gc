@@ -2969,3 +2969,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_8f994.cpp` | `fn_1_8FBBC` | 560 | 83.3 | register allocation and load order around the clamped rate and push vector |
 | `rel/rel_8f994.cpp` | `fn_1_900E4` | 644 | 94.3 | stack layout of the target/position vector temporaries |
 | `rel/rel_8f994.cpp` | `fn_1_90590` | 388 | 96.9 | FP register allocation in the steering blend |
+| `rel/rel_1f7e54.cpp` | `fn_1_1F7E54` | 168 | 94.9 | scheduling and register choice around the meta pointer load |
+| `rel/rel_1f82f4.cpp` | `fn_1_1F82F4` | 288 | 97.0 | scheduling and register choice around the meta pointer load |
+| `rel/rel_1f8484.cpp` | `fn_1_1F8484` | 1756 | 87.6 | byte-swap loop order of counter increments and address folding differ; audit offsets are those |
+| `rel/rel_1f8484.cpp` | `fn_1_1F8B60` | 236 | 98.2 | array entry pointer reloaded once less from the stack |
