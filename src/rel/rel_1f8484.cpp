@@ -73,10 +73,14 @@ struct Group {
 };
 
 static inline void swapWord(u8* p) {
+    u8* b = p + 3;
+    u8* a = p;
     for (s32 i = 0, j = 3; j > i; i++, j--) {
-        u8 t = p[i];
-        p[i] = p[j];
-        p[j] = t;
+        u8 t = *a;
+        *a = *b;
+        a++;
+        *b = t;
+        b--;
     }
 }
 
