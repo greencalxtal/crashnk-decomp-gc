@@ -2961,3 +2961,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e547c.cpp` | `fn_1_1E547C` | 284 | 98.2 | register allocation |
 | `rel/rel_1e57cc.cpp` | `fn_1_1E57CC` | 976 | 98.7 | register allocation and instruction scheduling |
 | `rel/rel_1e5be8.cpp` | `fn_1_1E5BE8` | 336 | 95.4 | array construction and member zeroing are written out by hand, different scheduling |
+| `rel/rel_1e6394.cpp` | `fn_1_1E6394` | 1496 | 99.1 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments (2 extra instructions) |
+| `rel/rel_1e6bc4.cpp` | `fn_1_1E6BC4` | 180 | 66.1 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments |
+| `rel/rel_1e6bc4.cpp` | `fn_1_1E6D40` | 532 | 99.2 | inline destructor chain of vvMotionBlurGeometry: same releases and vtable stores, minor instruction differences |
+| `rel/rel_1e712c.cpp` | `fn_1_1E712C` | 252 | 94.9 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments |
