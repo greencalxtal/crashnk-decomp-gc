@@ -3252,3 +3252,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_1f9964.cpp` | `fn_1_1F9FBC` | 344 | 74.8 | node creation: same calls (fn_8005A8B4, fn_1_1F7BE4, fn_8005B9F8, fn_8005A648, fn_8005A728, fn_1_1F8C4C, fn_800590E4 on refcount drop), same 0x34-byte element init from the three rodata floats and 0x00FFFFFF tail, same +0x2C total and 16-byte +0x50 realloc; scheduling of the init loop differs |
 | `auto/tu_1f9964.cpp` | `fn_1_1FA114` | 140 | 61.5 | global element index lookup over the node list (+0x38, nodes at +0x10, counts at +8, element base at +0xC, 0x34 stride): same unsigned range tests, same divisibility check and -1 results; loop is a ctr loop where retail uses a counter register |
 | `auto/tu_1f9964.cpp` | `fn_1_1FA1A0` | 84 | 55.6 | element address lookup by global index over the same node list: same unsigned count test and base + index*0x34 return; loop is a ctr loop where retail keeps a counter register and tests it at the bottom |
+| `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 93.8 | register numbering of the hoisted arguments and two address-copy/load orders differ |
+| `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 88.5 | same bit-append loop, register allocation differs |
+| `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 99.9 | same code, the three iterator temporaries take different stack slots |
+| `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 82.6 | float register allocation differs |
+| `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 87.3 | same bit-append loop, register allocation differs |
+| `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 79.0 | register allocation and scheduling differ; one extra reload of the node array in the inlined list setup, which is the whole audit_equiv constant difference |
