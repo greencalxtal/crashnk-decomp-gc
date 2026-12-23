@@ -3211,3 +3211,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_21e448.cpp` | `fn_1_21E448` | 144 | 96.8 | bss address folded into the load (one addi fewer, r30/r3 swap) |
 | `rel/rel_21e78c.cpp` | `fn_1_21E78C` | 780 | 96.7 | register allocation and one instruction of inline shape |
 | `rel/rel_21e78c.cpp` | `fn_1_21EA98` | 2524 | 89.1 | inlined attribute helpers save FPRs and address the static block differently |
+| `rel/rel_13fb60.cpp` | `fn_1_13FB60` | 600 | 87.0 | table (re)allocation; same calls, stores and control flow; register allocation and base folding differ |
+| `rel/rel_13fb60.cpp` | `fn_1_13FDB8` | 388 | 57.1 | archive init; same struct copies and calls; retail copies the callback structs in 8-byte loops through a base register, ours copies some word by word |
+| `rel/rel_13fb60.cpp` | `fn_1_13FF3C` | 444 | 82.0 | shutdown; same frees in the same order; retail addresses vv.mem through a separate base register |
+| `rel/rel_13fb60.cpp` | `fn_1_1400F8` | 1040 | 67.3 | archive open; same calls, reads, error codes and stores; retail keeps &vv.disk in r29 and data base in r30, ours folds into displacements |
+| `rel/rel_13fb60.cpp` | `fn_1_140508` | 220 | 75.9 | archive close; same calls and stores; retail reaches disk and cache callbacks through a member base register |
+| `rel/rel_13fb60.cpp` | `fn_1_1405E4` | 636 | 77.4 | file open (lowercase, crc32, name table scan); same code; retail recomputes the handle address from the files base per store, ours folds it into displacements |
+| `rel/rel_13fb60.cpp` | `fn_1_1408C8` | 824 | 90.6 | block load through the aux buffer, block cache and disk; same calls, counters and return values; register allocation differs |
