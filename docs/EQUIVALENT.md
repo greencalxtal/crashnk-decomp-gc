@@ -3247,3 +3247,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 99.9 | same code, the three iterator temporaries take different stack slots |
 | `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 82.6 | float register allocation differs |
 | `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 87.3 | same bit-append loop, register allocation differs |
+| `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 79.0 | register allocation and scheduling differ; one extra reload of the node array in the inlined list setup, which is the whole audit_equiv constant difference |
