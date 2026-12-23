@@ -3924,3 +3924,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
 | `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |
 | `ig/ig_80144314.cpp` | `fn_80144314` | 204 | 93.7 | cache load and store order differs, 2 instructions long (match 93.7 pct) |
+| `ig/ig_80144668.cpp` | `fn_80144668` | 372 | 72.2 | release and null-check ordering in the 0x24 instance differs (match 72.2 pct) |
