@@ -3497,3 +3497,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_1928bc.cpp` | `fn_1_1928BC` | 332 | 80.6 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
 | `rel/rel_191680.cpp` | `fn_1_191680` | 204 | 76.7 | retail reloads the cached entry through a register copy; same calls and stores |
 | `rel/rel_19238c.cpp` | `fn_1_19238C` | 204 | 76.7 | retail reloads the cached entry through a register copy; same calls and stores |
+| `auto/tu_18d9bc.cpp` | `fn_1_18D9BC` | 340 | 86.0 | helper build_meta keeps the once-guard and the fn_80057240 call inline in one frame; retail keeps the slot and the refcount tail in different registers (86 %) |
+| `auto/tu_18db64.cpp` | `fn_1_18DB64` | 288 | 95.6 | same calls and stores; retail keeps the first field pointer in r28 across the second lookup, mwcc colours it differently (95.6 %) |
+| `auto/tu_18dd2c.cpp` | `fn_1_18DD2C` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
+| `auto/tu_18e0e8.cpp` | `fn_1_18E0E8` | 332 | 90.2 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.2 %) |
+| `auto/tu_18e6a0.cpp` | `fn_1_18E6A0` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
+| `auto/tu_18ea5c.cpp` | `fn_1_18EA5C` | 332 | 90.2 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.2 %) |
+| `auto/tu_18ef30.cpp` | `fn_1_18EF30` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
+| `auto/tu_18e344.cpp` | `fn_1_18E344` | 692 | 83.6 | three name blocks: the helper name_node is called per block, retail keeps one frame and recomputes the string pool per block; same calls, string offsets and kinds (83.6 %) |
+| `auto/tu_18f0d0.cpp` | `fn_1_18F0D0` | 120 | 50.2 | retail keeps the base pointer in r31 across the calls and saves r29-r31 through _savegpr_29 with a 32-byte frame; mwcc recomputes the base per use in a 16-byte frame. Same calls and arguments (50.2 %) |
+| `auto/tu_18f260.cpp` | `fn_1_18F260` | 340 | 86.0 |  (86.0 %) |
