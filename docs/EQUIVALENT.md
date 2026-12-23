@@ -3162,3 +3162,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2f0134.cpp` | `fn_1_2F0134` | 696 | 89.3 | circumcircle of a triangle; same size, register allocation and constant load order differ (audit clean) |
 | `rel/rel_2f044c.cpp` | `fn_1_2F044C` | 672 | 92.5 | ray/triangle intersection; same size, register allocation differs (audit clean) |
 | `rel/rel_2f0798.cpp` | `fn_1_2F0798` | 364 | 43.6 | out = a + s*b; unrolled by 8 like retail but *a and *b are reloaded inside the loop where retail hoists them (audit: induction offsets only) |
+| `rel/rel_2f0934.cpp` | `fn_1_2F0934` | 1944 | 79.2 | 3x3 symmetric eigen solver (tridiagonalise + QL); register allocation and loop induction differ (482 vs 486 insns) |
