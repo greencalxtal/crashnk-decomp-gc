@@ -3538,3 +3538,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
 | `ig/ig_801aab38.cpp` | `fn_801AAB38` | 436 | 79.2 | retail inlines the mode 0 and mode 1 bodies with their own register use; the shared chan_take helper orders the loads and stores differently |
+| `ig/ig_801aadb4.cpp` | `fn_801AAE04` | 408 | 40.9 | retail unrolls the 256-entry free-slot search eight times and inlines the channel reset instead of calling fn_801AAD48, so the instruction stream differs |
+| `ig/ig_801aadb4.cpp` | `fn_801AAFEC` | 100 | 92.0 | the retail loads lbl_801EAE64 into a dead register before the lock call; that read is dropped |
