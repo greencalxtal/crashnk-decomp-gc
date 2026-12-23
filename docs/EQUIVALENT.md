@@ -2957,3 +2957,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e14d4.cpp` | `fn_800E1CA0` | 204 | 99.4 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
 | `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 92.6 | load order of the list-window fields |
+| `rel/rel_1d8728.cpp` | `fn_1_1D8728` | 776 | 91.9 | register allocation and layout of the inlined handle copies |
