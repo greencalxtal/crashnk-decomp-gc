@@ -3655,3 +3655,25 @@ near zero even for identical instruction sequences.
 | `rel/rel_167a90.cpp` | `fn_1_167C50` | 132 | 90.2 | branch layout and a spare li r3,0 on the write path (equivalent: same CARDWriteAsync or fn_1_167D2C call and return values) |
 | `rel/rel_167a90.cpp` | `fn_1_167CD4` | 88 | 99.5 | add operand order in the clear loop (register choice; same stores) |
 | `rel/rel_167a90.cpp` | `fn_1_167D2C` | 2540 | 64.3 | 2540-byte CARD state machine rebuilt from the retail asm with m2c guidance; block layout and register use differ (equivalent: same states, same vtable slots, same CARD calls) |
+| `rel/rel_14445c.cpp` | `fn_1_14445C` | 248 | 99.2 | buffer and status registers swapped (r30/r31), same calls and error codes |
+| `rel/rel_14445c.cpp` | `fn_1_144554` | 476 | 85.9 | register allocation and block order differ; both tree calls and error paths are the same |
+| `rel/rel_14445c.cpp` | `fn_1_144760` | 392 | 81.3 | flush_run helper order and register use differ; same arithmetic and checksum call |
+| `rel/rel_144910.cpp` | `fn_1_144910` | 52 | 63.7 | compiler keeps a stack frame the retail leaf does not; same free call |
+| `rel/rel_144b44.cpp` | `fn_1_144B44` | 76 | 96.8 | register use and frame layout differ; same call sequence and return value |
+| `rel/rel_144b98.cpp` | `fn_1_144BDC` | 152 | 54.5 | branch layout and the discarded second fn_8003D81C result differ; same calls and return values |
+| `rel/rel_144cc4.cpp` | `fn_1_144CC4` | 128 | 69.5 | argument register reuse differs; same two slot calls and the separator append |
+| `rel/rel_144d74.cpp` | `fn_1_144D74` | 432 | 72.2 | loop and branch layout differ; same vtable calls, flag handling and sums |
+| `rel/rel_144d74.cpp` | `fn_1_144F24` | 84 | 88.5 | register allocation differs; same two slot calls |
+| `rel/rel_144d74.cpp` | `fn_1_144F78` | 188 | 72.1 | release order and register use differ; same calls and state updates |
+| `rel/rel_145170.cpp` | `fn_1_145170` | 48 | 99.2 | one-slot forwarder, the frame differs by a few bytes of prologue; same call |
+| `rel/rel_145170.cpp` | `fn_1_1451A0` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_1451D0` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_145200` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_145230` | 148 | 92.0 | loop rotation and the strcpy argument registers differ; same replacement |
+| `rel/rel_145170.cpp` | `fn_1_1452C4` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_1452F4` | 172 | 87.8 | the strlen and fmt call order is kept; register use differs |
+| `rel/rel_145170.cpp` | `fn_1_1453A0` | 56 | 99.3 | prologue differs; same counter reset and call |
+| `rel/rel_145170.cpp` | `fn_1_1453D8` | 56 | 99.3 | prologue differs; same counter reset and call |
+| `rel/rel_145170.cpp` | `fn_1_145410` | 84 | 87.0 | register use differs; same counter update and call |
+| `rel/rel_145170.cpp` | `fn_1_145464` | 84 | 87.0 | register use differs; same counter update and call |
+| `rel/rel_145170.cpp` | `fn_1_1454B8` | 112 | 99.3 | register use differs; same calls and stores |
