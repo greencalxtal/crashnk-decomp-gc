@@ -2965,3 +2965,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e6bc4.cpp` | `fn_1_1E6BC4` | 180 | 66.1 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments |
 | `rel/rel_1e6bc4.cpp` | `fn_1_1E6D40` | 532 | 99.2 | inline destructor chain of vvMotionBlurGeometry: same releases and vtable stores, minor instruction differences |
 | `rel/rel_1e712c.cpp` | `fn_1_1E712C` | 252 | 94.9 | retail keeps the address of the string block lbl_1_data_29C18 in a saved register; mwcc 2.7 rematerializes it at each use; same calls and arguments |
+| `rel/rel_8f994.cpp` | `fn_1_8F994` | 552 | 76.3 | vector temporaries along the body axis are laid out and scheduled differently |
+| `rel/rel_8f994.cpp` | `fn_1_8FBBC` | 560 | 83.3 | register allocation and load order around the clamped rate and push vector |
+| `rel/rel_8f994.cpp` | `fn_1_900E4` | 644 | 94.3 | stack layout of the target/position vector temporaries |
+| `rel/rel_8f994.cpp` | `fn_1_90590` | 388 | 96.9 | FP register allocation in the steering blend |

@@ -4426,7 +4426,7 @@ rel/twins/t_08df14.cpp:
 rel/equiv_08df38.cpp:
 	.text       start:0x0008DF38 end:0x0008F994
 
-auto/tu_08f994.cpp:
+rel/rel_8f994.cpp:
 	.text       start:0x0008F994 end:0x00090774
 
 rel/rel_90774.cpp:
