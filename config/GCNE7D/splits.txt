@@ -12377,6 +12377,9 @@ sdk/ar/ar.c:
 main/twins/t_80177b80.cpp:
 	.text       start:0x80177B80 end:0x80177B84
 
+sdk/ax/AXAlloc.c:
+	.text       start:0x80177EB0 end:0x801780AC
+
 sdk/ax/AXAux.c:
 	.text       start:0x80178360 end:0x801787F4
 	.bss        start:0x80244680 end:0x80247380
