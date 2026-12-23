@@ -87,7 +87,8 @@ WEIGHTS = {
 
 REG = re.compile(r"^(?:[rf]|cr|vs|vr)\d+$")
 IMM = re.compile(r"^-?(?:0x[0-9a-fA-F]+|\d+)$")
-MEM = re.compile(r"(-?(?:0x[0-9a-fA-F]+|\d+))\(r(\d+)\)")
+# the lookbehind keeps `lbl_802977A8@sda21(r0)` from reading as 0x15(r0)
+MEM = re.compile(r"(?<![\w$.@])(-?(?:0x[0-9a-fA-F]+|\d+))\(r(\d+)\)")
 SYM = re.compile(r"(?<![\w$.])[A-Za-z_.$][\w$.]*")
 LABEL = re.compile(r"^\.L_[\w]+:$")
 # condition-register operands are spelled differently by the two disassemblers
@@ -423,6 +424,76 @@ def split_addis(insns):
     return out
 
 
+_SYMBOLS = None
+SYMBOL_LINE = re.compile(r"^(\S+) = (\.\w+):0x([0-9A-Fa-f]+);.*?\bsize:0x([0-9A-Fa-f]+)")
+
+
+def data_symbols():
+    """Name -> ((symbols file, section), address, size) of every sized symbol."""
+    global _SYMBOLS
+    if _SYMBOLS is None:
+        _SYMBOLS = {}
+        for path in sorted((ROOT / "config" / "GCNE7D").rglob("symbols*.txt")):
+            for line in path.read_text().splitlines():
+                if m := SYMBOL_LINE.match(line):
+                    _SYMBOLS[m[1]] = ((path, m[2]), int(m[3], 16), int(m[4], 16))
+    return _SYMBOLS
+
+
+def rebase_pooled(insns, symbols, named):
+    """Rewrite, in place, retail offsets that run off one symbol into another
+    that ours references by name (`named`).
+
+    Globals of one TU are pooled: retail reaches a neighbour as
+    `base symbol + 0x84` where our extern declarations give `neighbour + 4`.
+    The offset becomes the one inside the symbol it lands in."""
+    base = {}  # register -> (symbol, offset from it)
+
+    def land(sym, total):
+        key, addr, size = symbols[sym]
+        if not 0 <= total < size:
+            for name in named:
+                k, a, n = symbols.get(name, (None, 0, 0))
+                if k == key and a <= addr + total < a + n:
+                    return name, addr + total - a
+        return sym, total
+
+    for ins in insns:
+        mnem = base_mnemonic(ins.mnem)
+        d, regs = first_reg(ins.ops), registers(ins.ops)
+        new = None
+        m = MEM.search(ins.ops)
+        if m and mnem in LOADS | STORES and not ins.relocs and int(m[2]) in base:
+            sym, off = base[int(m[2])]
+            disp = int(m[1], 0)
+            landed = land(sym, off + disp)
+            if landed[0] != sym:
+                ins.ops = f"{ins.ops[:m.start(1)]}{landed[1] - off:#x}{ins.ops[m.end(1):]}"
+        elif mnem == "addi" and (ins.ops.endswith("@l") or
+                                 any(r[0] == "ADDR16_LO" for r in ins.relocs)):
+            if ins.sym in symbols:
+                new = ins.sym, 0
+        elif mnem in ("addi", "subi") and not ins.relocs and len(regs) > 1 \
+                and regs[1] in base and immediate(ins.ops) is not None:
+            sym, off = base[regs[1]]
+            k = immediate(ins.ops) * (1 if mnem == "addi" else -1)
+            new = land(sym, off + k)
+            if new[0] != sym:
+                head = ins.ops.rsplit(",", 1)[0]
+                ins.mnem, ins.ops = "addi", f"{head},{new[1] - off:#x}"
+        elif mnem == "add" and len(regs) == 3:
+            new = base.get(regs[1]) or base.get(regs[2])
+        elif mnem == "mr" and len(regs) == 2:
+            new = base.get(regs[1])
+        if ins.call:
+            for r in (0, *range(3, 13)):
+                base.pop(r, None)
+        if d is not None and mnem not in STORES and not mnem.startswith("cmp"):
+            base.pop(d, None)
+            if new:
+                base[d] = new
+
+
 def align(a, b):
     ta = [i.token for i in a]
     tb = [i.token for i in b]
@@ -689,6 +760,8 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
         score += WEIGHTS[kind]
         details.append((WEIGHTS[kind], msg))
 
+    rebase_pooled(retail, data_symbols(), {i.sym for i in mine if i.sym})
+
     # Ours inlined a callee that retail kept as a call (mwcc inlines small
     # functions of the same TU): that call is not missing and its callees are
     # not a mis-alignment. Only functions of our own object can be inlined...
@@ -838,6 +911,9 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
 
     same_calls = rcalls == mcalls
     split = split_addis(mine)
+    # retail spells a copy `addi rD,rS,0`; ours may spell it `mr`, which leaves
+    # the retail `addi` to pair with an unrelated one
+    spare_mr = sum(i.mnem == "mr" for i in mine) > sum(i.mnem == "mr" for i in retail)
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
@@ -870,6 +946,7 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                 # the pairing may land on another symbol's address or on the
                 # wrong copy of a split: any split with retail's offset will do
                 explained = (m.relocs or m in split) and ri in split.values()
+                explained = explained or (ri == 0 and spare_mr)
                 if ri is not None and mi is not None and ri != mi and not explained:
                     add("addi_diff", f"aligned {r.mnem}: retail {ri:#x}, ours {mi:#x}")
         elif mnem in ("cmpwi", "cmplwi", "cmpw", "cmplw"):

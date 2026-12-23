@@ -26,6 +26,42 @@ def main():
     print("audit_equiv constant self-check: ok")
     struct_self_check()
     split_addi_self_check()
+    sda21_self_check()
+    pooled_base_self_check()
+
+
+def sda21_self_check():
+    # the digits of a symbol name before `(r0)` are not a displacement
+    retail = seq(("lwz", "r0,lbl_802977A8@sda21(r0)"), ("stw", "r0,lbl_802977A8@sda21(r0)"))
+    ours = seq(("lwz", "r0,0(0)"), ("stw", "r0,0(0)"))
+    assert a.audit_function("fn", retail, ours) == (0, [])
+    print("audit_equiv sda21 self-check: ok")
+
+
+def pooled_base_self_check():
+    # retail `first+0x84` is our `second+4` when second follows first
+    syms = {"first": ("bss", 0x1000, 0x80), "second": ("bss", 0x1080, 0x80)}
+    code = seq(("addi", "r27,r6,first@l"), ("addi", "r6,r27,132"), ("lwz", "r7,0(r6)"),
+               ("add", "r4,r27,r0"), ("stw", "r7,128(r4)"), ("stw", "r7,4(r27)"))
+    code[0].sym = "first"
+    before = [i.ops for i in code]
+    a.rebase_pooled(code, syms, set())  # ours pools too: leave retail alone
+    assert [i.ops for i in code] == before, code
+    a.rebase_pooled(code, syms, {"second"})
+    assert [i.ops for i in code[1:]] == ["r6,r27,0x4", "r7,0(r6)", "r4,r27,r0",
+                                         "r7,0x0(r4)", "r7,4(r27)"], code
+    print("audit_equiv pooled base self-check: ok")
+    copy_as_mr_self_check()
+
+
+def copy_as_mr_self_check():
+    # retail copies with `addi rD,rS,0`, ours with `mr`: not an offset diff
+    retail = seq(("addi", "r26,r4,0"), ("addi", "r0,r28,-1"))
+    ours = seq(("mr", "r30,r0"), ("addi", "r0,r27,-1"))
+    ours = [ours[1], ours[0]]
+    assert a.audit_function("fn", retail[:1], ours) == (0, [])
+    assert a.audit_function("fn", retail[:1], ours[:1])[0] > 0
+    print("audit_equiv copy-as-mr self-check: ok")
 
 
 def split_addi_self_check():
