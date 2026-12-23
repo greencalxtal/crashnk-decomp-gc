@@ -3507,3 +3507,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_18e344.cpp` | `fn_1_18E344` | 692 | 83.6 | three name blocks: the helper name_node is called per block, retail keeps one frame and recomputes the string pool per block; same calls, string offsets and kinds (83.6 %) |
 | `auto/tu_18f0d0.cpp` | `fn_1_18F0D0` | 120 | 50.2 | retail keeps the base pointer in r31 across the calls and saves r29-r31 through _savegpr_29 with a 32-byte frame; mwcc recomputes the base per use in a 16-byte frame. Same calls and arguments (50.2 %) |
 | `auto/tu_18f260.cpp` | `fn_1_18F260` | 340 | 86.0 |  (86.0 %) |
+| `rel/rel_1ffa4c.cpp` | `fn_1_1FFA4C` | 824 | 75.6 | two bucket blocks inlined by mwcc with different register reuse (206 insns); same pool takes, bucket add/remove, hook calls and releases |
+| `rel/rel_1ffeec.cpp` | `vvFireSFX2List_getMetaObject` | 332 | 97.6 | guard test and result reload differ in register use (84 vs 83 insns); same guard, same fn_80057240 arguments, same counted-reference copy |
+| `rel/rel_20008c.cpp` | `fn_1_20008C` | 544 | 68.1 | teardown block-header load and dead vtable stores codegen differs (136 retail vs 104 ours insns); same allocation, vtables, zeroed fields, probe read and release order |
+| `rel/rel_2002d4.cpp` | `vvFireSFX25_getMetaObject` | 348 | 97.7 | guard and counted-reference copy differ in register allocation; same fn_80057240 arguments and order |
+| `rel/rel_200494.cpp` | `fn_1_200494` | 216 | 94.1 | field setup calls in retail order; register allocation differs |
+| `rel/rel_20058c.cpp` | `fn_1_20058C` | 460 | 62.5 | same create, probe and teardown shape as fn_1_20008C; teardown block-header load codegen differs (115 retail vs 90 ours insns) |
+| `rel/rel_200780.cpp` | `vvFireSFX2_getMetaObject` | 348 | 97.7 | register allocation of the guard and reference copy differs; same fn_80057240 arguments and order |
+| `rel/rel_200930.cpp` | `fn_1_200930` | 444 | 97.1 | field setup calls, float constants and flags in retail order; register allocation differs |
