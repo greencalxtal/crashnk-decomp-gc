@@ -2946,3 +2946,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_2f1758.cpp` | `fn_1_2F1D44` | 104 | 88.3 | retail stores an unset register (f6) into d[3]; zero is stored instead |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1DAC` | 128 | 66.8 | retail stores an unset register (f8) into d[3]; zero is stored instead |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1E2C` | 100 | 91.6 | same float ops; mwcc register allocation/scheduling differs |
+| `ig/ig_800e141c.cpp` | `fn_800E141C` | 168 | 99.5 | vtable call through a function-pointer table: register choice differs |
+| `ig/ig_800e14d4.cpp` | `fn_800E1580` | 268 | 95.6 | vtable call through a function-pointer table and register choice differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E168C` | 308 | 95.4 | vtable call through a function-pointer table and register choice differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E1800` | 300 | 97.4 | vtable call through a function-pointer table and register choice differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E192C` | 232 | 96.1 | vtable call through a function-pointer table and register choice differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E1A14` | 400 | 95.3 | register allocation and list-append code shape differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E1BA4` | 24 | 45.7 | same load, mwcc forms add+lbz instead of addi+lbzx |
+| `ig/ig_800e14d4.cpp` | `fn_800E1BBC` | 24 | 32.2 | same load, mwcc forms add+lwz instead of addi+lwzx |
+| `ig/ig_800e14d4.cpp` | `fn_800E1CA0` | 204 | 99.4 | vtable call through a function-pointer table and register choice differ |
+| `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
