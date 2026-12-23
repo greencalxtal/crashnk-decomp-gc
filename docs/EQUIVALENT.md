@@ -3627,3 +3627,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 57.9 | register allocation and scheduling |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 51.4 | register allocation and scheduling; retail uninitialised w slots written as 0 |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 38.7 | register allocation, block sharing and scheduling in the MOPP interpreter |
+| `ig/ig_80041cc4.cpp` | `fn_80041D10` | 212 | 95.2 | register allocation (r28/r29 and r4/r6 swaps) and the chunk reload order differ |
+| `ig/ig_80041cc4.cpp` | `fn_80041DE4` | 612 | 79.1 | stack frame is 48 bytes in retail (ours 32), result temporaries and the release/branch layout differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042048` | 928 | 81.9 | loop body branch layout and slot-pointer register allocation differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042410` | 200 | 90.0 | register allocation of the cursor arithmetic differs |
+| `ig/ig_80041cc4.cpp` | `fn_800424D8` | 96 | 99.6 | register allocation (r5/r12) differs |
+| `ig/ig_80041cc4.cpp` | `fn_80042538` | 504 | 90.8 | register allocation and the name-table loop layout differ |
+| `ig/ig_80041cc4.cpp` | `fn_80042838` | 888 | 84.9 | stack frame and branch layout differ; the literal 0x10 stored for an unmatched name is kept as in retail |
