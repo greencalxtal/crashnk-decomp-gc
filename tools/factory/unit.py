@@ -6,7 +6,8 @@
     unit.py check                     # both final builds, then back to matching
 
 `add rel 0x1234 0x1300` is `rel/rel_1234.cpp`; any other <dir> is a DOL folder
-(`add cri 0x801A5BD8 0x801A5C8C` is `cri/cri_801a5bd8.cpp`).  `done` builds,
+(`add cri 0x801A5BD8 0x801A5C8C` is `cri/cri_801a5bd8.cpp`); `add auto 0x1a0b04
+0x1a0c00` is the carved REL unit `auto/tu_1a0b04.cpp` in src/rel/auto/.  `done` builds,
 reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
 otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
 non-matching function (each needs a `--reason`), audits it and commits.
@@ -30,7 +31,11 @@ def carve(text, unit, start, end):
     """splits_rel.txt with [start, end) taken out of its auto/ block."""
     header, units = automerge.parse_splits(text)
     if unit in units:
-        sys.exit(f"{unit} is already in the splits file")
+        if unit.startswith("auto/"):
+            if (".text", start, end) in automerge.ranges(units[unit]):
+                return text
+        else:
+            sys.exit(f"{unit} is already in the splits file")
     for name, lines in units.items():
         spans = automerge.ranges(lines)
         if not (name.startswith("auto/") and any(s == ".text" and a <= start and end <= z for s, a, z in spans)):
@@ -67,7 +72,7 @@ def insert(text, unit, start, end):
 
 
 def register(text, unit):
-    """configure.py with `unit` next to the last one of its folder."""
+    """configure.py with `unit` next to the last one of its folder; auto/ ones live in src/rel."""
     if f'"{unit}"' in text:
         return text
     lines = text.split("\n")
@@ -75,7 +80,8 @@ def register(text, unit):
     last = max((i for i, l in enumerate(lines) if entry.match(l)), default=None)
     if last is None:
         sys.exit(f"no unit of {unit.split('/')[0]}/ in configure.py: register {unit} by hand")
-    lines.insert(last + 1, f'{entry.match(lines[last])[1]}Equivalent("{unit}"),')
+    src_dir = ', src_dir="src/rel"' if unit.startswith("auto/") else ""
+    lines.insert(last + 1, f'{entry.match(lines[last])[1]}Equivalent("{unit}"{src_dir}),')
     return "\n".join(lines)
 
 
@@ -135,16 +141,22 @@ def add(args):
     start, end = int(args.start, 16), int(args.end, 16)
     prefix = args.dir
     unit = f"{args.dir}/{prefix}_{start:x}.cpp"
-    rel = args.dir == "rel"
+    if args.dir == "auto":
+        unit = automerge.auto_block(start, end)[0]
+    rel = args.dir in ("rel", "auto")
     splits = ROOT / "config/GCNE7D" / ("splits_rel.txt" if rel else "splits.txt")
     new_splits = (carve if rel else insert)(splits.read_text(), unit, start, end)
-    configure = register(CONFIGURE.read_text(), unit)
+    before = CONFIGURE.read_text()
+    if args.dir == "auto" and f'"{unit}"' in before and new_splits != splits.read_text():
+        sys.exit(f"{unit} is already registered with another range")
+    configure = register(before, unit)
     splits.write_text(new_splits)
     CONFIGURE.write_text(configure)
-    source = ROOT / "src" / unit
+    source = ROOT / source_of(configure, unit)
     if not source.exists():
+        source.parent.mkdir(parents=True, exist_ok=True)
         source.write_text(f"// {'main_rel' if rel else 'main'} unit .text 0x{start:X}-0x{end:X}\n")
-    print(f"src/{unit} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
+    print(f"{source.relative_to(ROOT)} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
 
 
 def commit_paths(source):

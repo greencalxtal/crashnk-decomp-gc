@@ -2277,12 +2277,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_19b238.cpp` | `fn_1_19B238` | 596 | 90.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19b8e8.cpp` | `fn_1_19B8E8` | 264 | 93.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19c0ec.cpp` | `fn_1_19C0EC` | 292 | 84.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19c58c.cpp` | `fn_1_19C58C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19c980.cpp` | `fn_1_19C980` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19cd74.cpp` | `fn_1_19CD74` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19d168.cpp` | `fn_1_19D168` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19d55c.cpp` | `fn_1_19D55C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 95.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19c58c.cpp` | `fn_1_19C58C` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19c980.cpp` | `fn_1_19C980` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19cd74.cpp` | `fn_1_19CD74` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19d168.cpp` | `fn_1_19D168` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19d55c.cpp` | `fn_1_19D55C` | 120 | 50.2 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
+| `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 96.3 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19eb4c.cpp` | `fn_1_19EB4C` | 120 | 40.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19f154.cpp` | `fn_1_19F154` | 140 | 76.7 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19f46c.cpp` | `fn_1_19F46C` | 140 | 48.7 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
@@ -2417,7 +2417,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a03f0.cpp` | `fn_1_1A0578` | 96 | 75.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0b04.cpp` | `fn_1_1A0B04` | 436 | 67.2 | key-swap search: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0d2c.cpp` | `fn_1_1A0D2C` | 48 | 77.5 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
-| `rel/rel_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 54.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 57.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 24.3 | kind-switch release: same calls/stores; the shared release helper inlines differently than retail's duplicated bodies (W7 rel-audio) |
 | `rel/rel_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 80.9 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 63.0 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
@@ -5194,3 +5194,12 @@ near zero even for identical instruction sequences.
 | `ig/ig_80140e98.cpp` | `fn_80141354` | 56 | 99.7 | retail frame is 48 bytes (key and function pointer temporaries); the body is the same (99.7 percent) |
 | `ig/ig_80140e98.cpp` | `fn_8014138C` | 264 | 67.8 | ref-release tail and list relink order match, register allocation differs (68 percent) |
 | `ig/ig_8014180c.cpp` | `fn_8014180C` | 1328 | 69.0 | six add-named blocks match in order and flags; retail reloads the pool and the name per block with extra temporaries (69 percent) |
+| `ig/ig_8003d11c.cpp` | `fn_8003D264` | 208 | 98.0 | retail keeps one extra register move around the current-thread call |
+| `ig/ig_8003d6d4.cpp` | `fn_8003D6D4` | 204 | 63.6 | retail keeps the data block base in a saved register; register allocation and prologue differ |
+| `ig/ig_8016a3a0.cpp` | `fn_8016A3F4` | 92 | 48.4 | loop registers differ (retail keeps the items pointer in r5 and counts with bdnz; mwcc allocates r0/r4 differently) |
+| `ig/ig_80169d30.cpp` | `fn_80169D30` | 48 | 81.9 | register allocation differs (mwcc keeps the object in r4, retail reuses r3 and r12); same calls |
+| `ig/ig_80169f50.cpp` | `fn_80169F50` | 188 | 95.7 | order of the release test and the vtable store in the destructor branch (same calls, same stores) |
+| `ig/ig_8016a4dc.cpp` | `fn_8016A4DC` | 252 | 93.7 | register allocation in the release branch (same calls and stores) |
+| `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
+| `ig/ig_8016a864.cpp` | `fn_8016A864` | 496 | 52.0 | the float loads are scheduled in a different order (retail interleaves lfs with the stores); the 0x280-byte block holds the same values at the same offsets |
+| `ig/ig_8016aa54.cpp` | `fn_8016AA54` | 1652 | 55.2 | register order of the field loop (retail keeps the meta and the table in r28 and r29 across calls); same calls and arguments, guards on the constant name addresses dropped |
