@@ -3831,4 +3831,3 @@ near zero even for identical instruction sequences.
 | `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
 | `ig/ig_8016a864.cpp` | `fn_8016A864` | 496 | 52.0 | the float loads are scheduled in a different order (retail interleaves lfs with the stores); the 0x280-byte block holds the same values at the same offsets |
 | `ig/ig_8016aa54.cpp` | `fn_8016AA54` | 1652 | 55.2 | register order of the field loop (retail keeps the meta and the table in r28 and r29 across calls); same calls and arguments, guards on the constant name addresses dropped |
-| `sdk/sdk_8016b0c8.cpp` | `fn_8016B0E0` | 8 | 0.0 | the two instructions equal retail (mtspr HID0, r3; blr) but the matcher reports 0 percent for this symbol name; kept as an asm body |
