@@ -3242,3 +3242,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e9ccc.cpp` | `fn_1_1E9CCC` | 352 | 98.9 | vtable and zero member stores of the constructor are ordered differently; same final state |
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
+| `sdk/sdk_8018b3d8.cpp` | `DeleteCallback` | 164 | 97.3 | error-path branch layout differs from retail; same calls and order |
+| `sdk/sdk_8018b3d8.cpp` | `UpdateIconOffsets` | 504 | 98.4 | codegen of the unrolled icon loop differs; same offsets written |
+| `sdk/sdk_8018b3d8.cpp` | `__CARDSetStatusExAsync` | 596 | 86.4 | name-check loop and copy order differ from retail codegen; same effect |
+| `sdk/sdk_8018b3d8.cpp` | `CARDGetSerialNo` | 196 | 77.7 | u64 XOR loop instead of retail unrolled word XOR; same result |
+| `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTexRegionCallback` | 124 | 87.7 | format test and region index layout differ; same result |
+| `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTlutRegionCallback` | 36 | 54.4 | gx load order differs from retail; same result |
