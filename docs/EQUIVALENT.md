@@ -2872,3 +2872,12 @@ near zero even for identical instruction sequences.
 | `rel/rel_21d354.cpp` | `fn_1_21D354` | 592 | 97.8 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21db90.cpp` | `fn_1_21DB90` | 140 | 57.0 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
+| `rel/rel_219474.cpp` | `fn_1_219474` | 540 | 100.0 | one relocation/load form differs in the float initialisation (99.97%) |
+| `rel/rel_218fcc.cpp` | `fn_1_218FCC` | 288 | 94.0 | retail keeps the string table base in a saved register; the extern array is rematerialized |
+| `rel/rel_2191b4.cpp` | `vvSortableChildList_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
+| `rel/rel_2196b8.cpp` | `vvSortableChild_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
+| `rel/rel_219860.cpp` | `fn_1_219860` | 232 | 92.6 | retail keeps the string table base in a saved register; the extern array is rematerialized |
+| `rel/rel_219b64.cpp` | `fn_1_219B64` | 340 | 90.1 | meta-registry guard base is rematerialized; retail keeps it in one register |
+| `rel/rel_219d0c.cpp` | `fn_1_219D0C` | 132 | 45.9 | retail keeps the string table base in a saved register; the extern array is rematerialized |
+| `rel/rel_219f20.cpp` | `vvMultiTextureBindAttr_getMetaObject` | 340 | 86.9 | meta-registry guard base is rematerialized; retail keeps it in one register |
+| `rel/rel_21a0c8.cpp` | `fn_1_21A0C8` | 192 | 91.0 | retail keeps the string table base in a saved register; the extern array is rematerialized |
