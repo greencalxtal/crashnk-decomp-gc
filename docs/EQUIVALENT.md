@@ -3393,7 +3393,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5600` | 312 | 70.1 | same helper form plus the slot-5 virtual call; register allocation differs |
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5744` | 140 | 72.6 | ctor copies six floats after the 2B5194 call; register order differs |
 | `rel/rel_2b5800.cpp` | `fn_1_2B5800` | 768 | 63.5 | pool seeding and entry setup match in shape; retail keeps the pool bases in different registers and orders the stores differently |
-| `rel/rel_2b5800.cpp` | `fn_1_2B5B5C` | 1712 | 54.1 | recursive builder; same calls and stores, but register allocation and block order differ from retail |
+| `rel/rel_2b5800.cpp` | `fn_1_2B5B5C` | 1712 | 54.5 | recursive builder; same calls and stores, but register allocation and block order differ from retail |
 | `rel/rel_220724.cpp` | `fn_1_220724` | 312 | 68.9 | retail fills a dead stack block (0x2C..0x44) that is never read; omitted, so the frame and register use differ |
 | `rel/rel_220724.cpp` | `fn_1_22085C` | 172 | 84.2 | loop keeps the element pointer and reloads the list per iteration; mwcc register and addref order differ from retail |
 | `rel/rel_220954.cpp` | `fn_1_X00220954` | 448 | 80.6 | the retail reference-count and null-test order around the two callees differs from the C; equivalent |

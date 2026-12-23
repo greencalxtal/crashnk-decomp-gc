@@ -272,7 +272,7 @@ extern "C" HkTreeNode* fn_1_2B5B5C(HkTreeBuild* self, HkTreeNode* parent, HkEntr
     }
 
     // fn_1_2B6EC0 reads slot[0] and slot[1] as consecutive floats: one array.
-    u32 l18[2] = {0, 0};
+    u32 l18[2]; // outputs of the call below; retail does not initialise them
     for (s32 j = 3; j < self->n2C; j++) {
         HkElem* e = (HkElem*)(self->base30 + j * 0x20);
         if (e->v10 > node->thrA) {
