@@ -3242,3 +3242,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e9ccc.cpp` | `fn_1_1E9CCC` | 352 | 98.9 | vtable and zero member stores of the constructor are ordered differently; same final state |
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
+| `rel/rel_e6d40.cpp` | `fn_1_E6D40` | 656 | 54.9 | constant stores (li) in a different order than retail; same stores and calls |
+| `rel/rel_e6d40.cpp` | `fn_1_E6FD0` | 896 | 49.2 | constant stores in a different order than retail; a NULL child skips its vtable call (retail calls through NULL) |
+| `rel/rel_e6d40.cpp` | `fn_1_E7350` | 56 | 99.3 | register choice for the forwarded arguments differs; same vtable call |
