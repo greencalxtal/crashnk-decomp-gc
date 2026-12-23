@@ -3250,3 +3250,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 95.5 | one block ordering difference in the refcount loop; same calls |
 | `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 69.2 | loop and release ordering differs from retail; same calls |
 | `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 85.3 | float limit loads and frame setup differ; same stores and registration call |
+| `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 83.5 | retail float-to-int uses the magic-number bias sequence, mwcc emits fctiwz directly; same truncation |
