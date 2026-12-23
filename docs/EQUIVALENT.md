@@ -3095,3 +3095,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80131760.cpp` | `fn_80131D74` | 1036 | 90.2 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
 | `ig/ig_80131760.cpp` | `fn_801322E4` | 192 | 99.4 | register allocation only |
 | `ig/ig_80131760.cpp` | `fn_801323A4` | 740 | 78.6 | stack layout and float register order of the inlined pivot/interpolation code; retail also writes an unused second pivot copy |
+| `rel/rel_204db4.cpp` | `fn_1_204DB4` | 232 | 98.2 | retail keeps a dead stack copy of the searched item (32-byte frame vs 16); same calls and logic |
+| `rel/rel_204ef8.cpp` | `fn_1_204EF8` | 1084 | 91.0 | register and float scheduling, loop store addressing and NodeRef reload order differ; same calls and field copies |
+| `rel/rel_204ef8.cpp` | `fn_1_205334` | 92 | 87.8 | register allocation and list head store addressing differ |
+| `rel/rel_204ef8.cpp` | `fn_1_205390` | 120 | 97.0 | same list-reset inline as fn_1_205334: register and addressing differences |
