@@ -2857,3 +2857,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
 | `rel/rel_1fb714.cpp` | `fn_1_1FB714` | 448 | 96.1 | load order of the two size floats and handle temporary kept in a register differently |
 | `rel/rel_1fb714.cpp` | `fn_1_1FB8D4` | 224 | 95.5 | stack slot of the search key and list pointer register allocation |
+| `rel/rel_1fbb3c.cpp` | `fn_1_1FBC04` | 772 | 99.5 | one extra null check branch from the explicit destructor call |
