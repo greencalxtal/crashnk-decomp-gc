@@ -3478,3 +3478,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_195de8.cpp` | `fn_1_195DE8` | 152 | 52.0 | mwcc sinks the data base load past the fn_80056B18 call and reuses a different register set; retail keeps it in r31 before the call (41 vs 38 insns, same calls and stores) |
 | `rel/rel_19610c.cpp` | `fn_1_19610C` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
 | `rel/rel_1964d4.cpp` | `fn_1_1964D4` | 204 | 93.7 | register and call-order differences around the lbl_80233838 cache (53 vs 51 insns, 49 exact; same calls and stores) |
+| `zlib/zlib_8016338c.cpp` | `fn_8016338C` | 124 | 86.2 | zlib 1.1.3 inflate_blocks_free with inflate_blocks_reset called, not inlined (retail calls fn_801623D8); mtctr is scheduled after the window zfree argument, same instructions |
+| `zlib/zlib_8016338c.cpp` | `fn_80163408` | 132 | 93.9 | zlib 1.1.3 inflate_codes_new; same instructions, retail schedules the li constants and the final mtlr differently |
+| `zlib/zlib_8016338c.cpp` | `inflate_codes` | 2364 | 91.9 | zlib 1.1.3 inflate_codes; same instructions, retail jumps through the separate table jumptable_80222FFC and references the same message strings (lbl_80222FC8/lbl_80222FE4), ours uses the compiler-emitted switch table |
+| `zlib/zlib_8016338c.cpp` | `fn_80163DC8` | 52 | 68.4 | zlib 1.1.3 inflate_codes_free; same calls, register allocation of the z pointer differs (retail keeps c in r0) |
+| `zlib/zlib_8016338c.cpp` | `inflate_fast` | 1452 | 84.1 | zlib 1.1.3 inflate_fast with the -O4,p unrolled byte loads as retail; register allocation differs (304 of 363 instructions exact) |
