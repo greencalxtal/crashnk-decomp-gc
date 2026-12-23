@@ -13842,29 +13842,29 @@ auto/tu_1c858c.cpp:
 rel/equiv_1c87d8.cpp:
 	.text       start:0x001C87D8 end:0x001C886C
 
-auto/tu_1c886c.cpp:
+rel/rel_1c886c.cpp:
 	.text       start:0x001C886C end:0x001C898C
 
 rel/equiv_1c898c.cpp:
 	.text       start:0x001C898C end:0x001C8A20
 
-auto/tu_1c8a20.cpp:
+rel/rel_1c8a20.cpp:
 	.text       start:0x001C8A20 end:0x001C912C
 
 rel/rel_1c912c.cpp:
 	.text       start:0x001C912C end:0x001C93F0
 
-auto/tu_1c93f0.cpp:
+rel/rel_1c93f0.cpp:
 	.text       start:0x001C93F0 end:0x001C9600
 
 rel/twins/t_1c9600.cpp:
 	.text       start:0x001C9600 end:0x001C9658
 
-auto/tu_1c9658.cpp:
+rel/rel_1c9658.cpp:
 	.text       start:0x001C9658 end:0x001C9874
 	.ctors      start:0x000005E8 end:0x000005EC
 
-auto/tu_1c9874.cpp:
+rel/rel_1c9874.cpp:
 	.text       start:0x001C9874 end:0x001C99F4
 
 rel/equiv_1c99f4.cpp:

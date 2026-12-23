@@ -3753,3 +3753,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 84.5 | same flag test, virtual call and float return; register use in the flag test differs, 84 % |
 | `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
 | `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
+| `rel/rel_1c886c.cpp` | `fn_1_1C886C` | 288 | 98.8 | loop keeps the list and index in other registers (r26/r27 swapped), instruction order differs; same calls and stores |
