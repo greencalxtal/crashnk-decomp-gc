@@ -3627,3 +3627,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 57.9 | register allocation and scheduling |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 51.4 | register allocation and scheduling; retail uninitialised w slots written as 0 |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 38.7 | register allocation, block sharing and scheduling in the MOPP interpreter |
+| `rel/rel_22d8e0.cpp` | `fn_1_22D8E0` | 920 | 71.6 | retail inlines frsqrte Newton sqrt (frsp round trip), sqrtf from fake_tgmath differs in shape; loop register allocation and the saved-register set differ |
