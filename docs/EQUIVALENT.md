@@ -2873,3 +2873,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_21db90.cpp` | `fn_1_21DB90` | 140 | 57.0 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_1ea714.cpp` | `fn_1_1EA714` | 244 | 98.1 | array header release computes the header pointer differently (register/CSE) |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EA9D0` | 160 | 94.1 | register allocation and reloads of the string table address |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EAA70` | 224 | 71.0 | vtable store order and saved registers in the inlined constructor |
+| `rel/rel_1ea9d0.cpp` | `fn_1_1EAB50` | 540 | 96.3 | member release register allocation; explicit destructor call |
