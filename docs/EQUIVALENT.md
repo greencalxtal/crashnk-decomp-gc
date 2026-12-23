@@ -2449,7 +2449,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1b03f4.cpp` | `fn_1_1B0488` | 152 | 79.5 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
 | `rel/rel_1b03f4.cpp` | `fn_1_1B0520` | 428 | 82.7 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
 | `rel/rel_1b06cc.cpp` | `fn_1_1B06CC` | 1340 | 74.4 | timer floats + byte-stack evaluator: same calls/stores; buffer helpers kept out-of-line, scheduling differs (W7 rel-audio) |
-| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 53.8 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 78.8 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 99.5 | arena init + field init: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1b8e40.cpp` | `fn_1_1B8E40` | 120 | 87.1 | bump allocator: same stores; register allocation differs (W7 rel-audio) |
 | `rel/rel_1b8f28.cpp` | `fn_1_1B9090` | 788 | 78.7 | thunks + interpreter: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
@@ -2634,9 +2634,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B1168` | 696 | 91.7 | mode-switch list build: case 2 calls fn_1_1B0EBC, kind alloc switch, fn_1_136B8 loop; scheduling differs (W8 rel-gui) |
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B1420` | 372 | 93.0 | list teardown: per-entry release (0x14 stride), kind switch passes array; scheduling differs (W8 rel-gui) |
 | `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | cursor reader variant: unconditional +0x50..+0x5C words; scheduling differs (W8 rel-gui) |
-| `rel/rel_1b1714.cpp` | `fn_1_1B18D4` | 152 | 61.9 | name lookup: strcmp(arg,pname), fn_80077A34(key,array,count,0x14,cmp); scheduling differs (W8 rel-gui) |
 | `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 99.9 | suffix strip (.tga/.png) + fn_1_135B20 lookup; scheduling differs (W8 rel-gui) |
-| `rel/rel_1b1714.cpp` | `fn_1_1B1A00` | 148 | 68.2 | global init + .ctors entry: float bounds, two __register_global_object calls; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A6530` | 888 | 69.8 | recursive node walk: fn_1_1B9770 state pairs {code,next}, code-2 child restore/recurse transliterated; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A68A8` | 168 | 88.7 | last-node loop until code 1 (returns next) or non-2 (-1); scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A6950` | 648 | 60.2 | node install: fn_1_1A8340(obj,f2C), fn_1_1A9D40, shared A1C64/BDDB4 block, BF924 register; scheduling differs (W8 rel-gui) |
@@ -2720,11 +2718,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1c9658.cpp` | `fn_1_1C9658` | 336 | 82.8 | dual table search (bounds-checked entry, 3D81C); helper inlined, scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 81.0 | comparator (*a==*b || strcmp(a+4,b+4)==0); scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | static initializer (.ctors via ctor_ref); float load scheduling differs (W9 rel-audio) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 80.9 | stream reader (memcpy cursor reads, 1A2AF4/A7450/A7194 matrix calls, slot90/88); scheduling differs (fn_1_1C7B2C matches) (W9 rel-audio) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 93.8 | product hi/lo + slot90 via 7C8C + 12E94; scheduling differs (W9 rel-audio) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 97.1 | byte51 gate + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 97.1 | byte51 gate (clear) + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 86.9 | BAB18/9658 + strcpy/strcat buffer build; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | stream reader (memcpy cursor reads, 1A2AF4/A7450/A7194 matrix calls, slot90/88); scheduling differs (fn_1_1C7B2C matches) (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | product hi/lo + slot90 via 7C8C + 12E94; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | byte51 gate + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | byte51 gate (clear) + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | BAB18/9658 + strcpy/strcat buffer build; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 84.5 | dual table teardown (26434 then 2642C, switch by +0xC); scheduling differs (W9 rel-audio) |
 | `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 90.2 | CE394/CDB88 chain + bounds-checked arr7C clear + BE7C0 loop; scheduling differs (W9 rel-audio) |
 | `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 99.7 | triple release + dual list clear + 151E38 (fn_1_1CD754 matches) (W9 rel-audio) |
@@ -2753,7 +2751,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d36d8.cpp` | `fn_1_1D3B90` | 300 | 94.4 | lookup loop (1A2B38 1-arg, 13A2DC variadic, 1B9CA8 2-arg); scheduling differs (W9 rel-audio) |
 | `rel/rel_1d36d8.cpp` | `fn_1_1D3CBC` | 816 | 72.8 | token formatting loop (1E5148 4-arg with src pass-through, 13A40C appends); scheduling differs (W9 rel-audio) |
 | `rel/rel_1d02b8.cpp` | `fn_1_1D02B8` | 2048 | 31.9 | static registration initializer (.ctors via ctor_ref, 16 inline blocks); retail dead stack-slot releases omitted, same stores/calls (W9 rel-audio) |
-| `rel/rel_1c7ca0.cpp` | `fn_1_1C7CA0` | 32 | 87.5 | 7-deref chain getter; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 87.8 | slotC on *arg0 + count/1302C/12E94; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 85.3 | mode switch + var builds + inner path scan + mode-6 blocks; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c9a88.cpp` | `fn_1_1C9A88` | 232 | 99.2 | ext-append path lookup (8E94); scheduling differs (W9 rel-audio) |
@@ -5210,10 +5207,6 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8019145c.cpp` | `__GXSetTmemConfig` | 576 | 99.3 | switch branch layout and constant building differ; values match the retail BP writes |
 | `sdk/sdk_8019145c.cpp` | `fn_8019169C` | 156 | 92.8 | field inserts in a different order; the retail addi for tev+0x10 is scheduled early, the BP word is packed with rlwimi |
 | `sdk/sdk_8019145c.cpp` | `fn_80191738` | 352 | 19.2 | float-to-int temporaries and register choice differ (retail spills via 0x6C..0x74 stack slots in a fixed order) |
-| `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | mwcc emits rlwinm with a byte mask for the flag store where retail uses srwi; three compare forms tried, none matched |
-| `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 88.8 | the .tga/.png cut branches are laid out differently from retail (extra compare blocks), not chased |
-| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 78.8 | the switch on the record kind is ordered differently (retail tests 6 then the 2/10 arms) and the 0x1040 buffer block is scheduled apart; not chased |
-| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 91.4 | the cache store and the p==NULL path are merged differently by mwcc than retail; not chased |
 | `ig/ig_8014fb58.cpp` | `fn_8014FB58` | 96 | 73.0 | loop codegen differs (register choice and vcall order), same calls and arguments |
 | `ig/ig_8014fc08.cpp` | `fn_8014FC08` | 324 | 90.1 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
 | `ig/ig_8014ffb0.cpp` | `fn_8014FFB0` | 184 | 94.0 | loop-free factory: same calls, vtable stores and release order; register and stack-slot allocation differ |
@@ -5260,20 +5253,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2bd100.cpp` | `fn_1_2BD6AC` | 736 | 38.5 | qh_backnormal; same back substitution, retail register and loop shape differs |
 | `rel/rel_2bd100.cpp` | `fn_1_2BD98C` | 1032 | 69.0 | qh_findbestnew; control flow matches, retail constants and branch layout differ |
 | `rel/rel_2bd100.cpp` | `fn_1_2BDD94` | 912 | 62.5 | neighbour search helper; control flow matches, set-update addressing differs |
-| `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 99.7 | the clear loops keep the count in a different register, so the order of the 0x38 release and store differs slightly |
-| `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 90.2 | the 4-slot release loop and the 0x8C flag loop are unrolled differently; same calls, offsets and order |
-| `rel/rel_1cd178.cpp` | `fn_1_1CD178` | 352 | 88.4 | the strcmp/table loop and the virtual call through the reader are shaped differently (same calls and slots) |
-| `rel/rel_1cc97c.cpp` | `fn_1_1CCBD8` | 100 | 89.4 | the vec4 is built in another order and the vtable call is scheduled differently |
-| `rel/rel_1cc97c.cpp` | `fn_1_1CCC54` | 180 | 42.6 | mwcc keeps the product in a separate register; fp contraction is off here, but the operand order of the adds still differs |
-| `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | the record pool push is a helper and the slot loop is shaped differently; same calls, pool indices and offsets |
-| `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | the static-constructor store order differs; same vtable slots, float limits and __register_global_object call |
 | `runtime/runtime_8007b74c.cpp` | `__sformatter` | 2476 | 26.1 | equivalent C: same scanf state machine and side effects, but register allocation, branch layout and the order of the conversion compares differ |
 | `runtime/runtime_8007b74c.cpp` | `fn_8007C0F8` | 1352 | 32.8 | equivalent C spec parser: same jump-table groups and char-set construction, the default spec is a literal instead of the lbl_801E6790 copy, switch order differs |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
-| `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
-| `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
-| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `ig/ig_80042bb0.cpp` | `readFile__9igIGBFileFPCc` | 1156 | 78.9 | as `fn_80042BB0` in this unit: vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
