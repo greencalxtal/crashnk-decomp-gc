@@ -7501,7 +7501,7 @@ rel/twins/t_0e956c.cpp:
 rel/rel_e9578.cpp:
 	.text       start:0x000E9578 end:0x000E9D88
 
-auto/tu_0e9d88.cpp:
+rel/rel_e9d88.cpp:
 	.text       start:0x000E9D88 end:0x000EA2C4
 
 rel/twins/t_0ea2c4.cpp:
@@ -7509,15 +7509,17 @@ rel/twins/t_0ea2c4.cpp:
 	.ctors      start:0x000004B4 end:0x000004B8
 	.bss        start:0x0003AF60 end:0x0003B308
 
-auto/tu_0ea2f4.cpp:
+rel/rel_ea2f4.cpp:
 	.text       start:0x000EA2F4 end:0x000EA724
+	.rodata     start:0x000159B8 end:0x000159C8
+	.data       start:0x000134D0 end:0x00013500
 
 rel/twins/t_0ea724.cpp:
 	.text       start:0x000EA724 end:0x000EA754
 	.ctors      start:0x000004B8 end:0x000004BC
 	.bss        start:0x0003B478 end:0x0003B820
 
-auto/tu_0ea754.cpp:
+rel/rel_ea754.cpp:
 	.text       start:0x000EA754 end:0x000EA984
 
 rel/twins/t_0ea984.cpp:
