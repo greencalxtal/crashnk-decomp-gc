@@ -2979,3 +2979,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 98.4 | self and fx get each others saved register |
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
 | `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
+| `rel/rel_1d9614.cpp` | `fn_1_1D9614` | 260 | 92.6 | load order of the list-window fields |
+| `rel/rel_1d8728.cpp` | `fn_1_1D8728` | 776 | 91.9 | register allocation and layout of the inlined handle copies |
+| `rel/rel_1d8a74.cpp` | `fn_1_1D8A74` | 2568 | 80.7 | register allocation, 4-byte stack layout shift and inlining; audit flags only stack offsets reached through r5/r12; Vec4 w is uninitialised as in retail |
