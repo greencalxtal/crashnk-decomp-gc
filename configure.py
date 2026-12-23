@@ -4035,6 +4035,11 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_1f8484.cpp"),
     Equivalent("rel/rel_2f10cc.cpp"),
     Equivalent("rel/rel_2f1758.cpp"),
+    Equivalent("rel/rel_1e85a8.cpp"),
+    Equivalent("rel/rel_1e8648.cpp"),
+    Equivalent("rel/rel_1e8bb8.cpp"),
+    Equivalent("rel/rel_1e8e34.cpp"),
+    Equivalent("rel/rel_1e8fec.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)
