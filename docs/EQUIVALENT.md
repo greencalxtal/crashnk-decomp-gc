@@ -3921,3 +3921,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8006a32c.cpp` | `fn_8006A32C` | 380 | 74.8 | the two field-list searches are a helper here, retail inlines them as CTR loops (+10 instructions); register numbering differs |
 | `ig/ig_8006a894.cpp` | `fn_8006A894` | 188 | 43.5 | retail keeps the name in r6 and selects the default per branch with a different block layout; register numbering differs |
 | `auto/tu_13c878.cpp` | `fn_1_13C8AC` | 312 | 97.0 | mwcc keeps the inner object in a register and drops the two reloads of *self that retail makes before the vtable calls (2 insns); same calls, state checks and loop order |
+| `auto/tu_13ca48.cpp` | `fn_1_13CA5C` | 152 | 99.7 | the vtable load for the flag-0x594 teardown lands in r4 where retail uses r12 (2 insns); same calls, branches and the delete on a positive flag |
+| `auto/tu_13ca48.cpp` | `vvFsDeviceGob_getMetaObject` | 180 | 71.4 | a failed allocation returns 0 early; retail runs the 0x20C strcpy on the null pointer there (a stray write to low memory), which the port drops; branch layout differs by one insn |
