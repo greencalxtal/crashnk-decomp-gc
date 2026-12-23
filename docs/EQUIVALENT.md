@@ -3394,3 +3394,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b51f0.cpp` | `fn_1_2B5744` | 140 | 72.6 | ctor copies six floats after the 2B5194 call; register order differs |
 | `rel/rel_2b5800.cpp` | `fn_1_2B5800` | 768 | 63.5 | pool seeding and entry setup match in shape; retail keeps the pool bases in different registers and orders the stores differently |
 | `rel/rel_2b5800.cpp` | `fn_1_2B5B5C` | 1712 | 54.1 | recursive builder; same calls and stores, but register allocation and block order differ from retail |
+| `rel/rel_220724.cpp` | `fn_1_220724` | 312 | 68.9 | retail fills a dead stack block (0x2C..0x44) that is never read; omitted, so the frame and register use differ |
+| `rel/rel_220724.cpp` | `fn_1_22085C` | 172 | 84.2 | loop keeps the element pointer and reloads the list per iteration; mwcc register and addref order differ from retail |
+| `rel/rel_220954.cpp` | `fn_1_X00220954` | 448 | 80.6 | the retail reference-count and null-test order around the two callees differs from the C; equivalent |
+| `rel/rel_220b3c.cpp` | `fn_1_220B3C` | 112 | 85.3 | the float limit and dso stores are reordered by mwcc relative to retail; same stores, equivalent |
+| `rel/rel_220c20.cpp` | `fn_1_220C20` | 416 | 74.1 | mwcc orders the list-drain loop and the handle store differently from retail; same calls, equivalent |
+| `rel/rel_220f5c.cpp` | `fn_1_220F5C` | 416 | 82.2 | retail keeps the grow-loop bound in a register and reloads the slot per iteration; the C computes the same bound, equivalent |
+| `rel/rel_221150.cpp` | `fn_1_221150` | 208 | 82.4 | retail stores every intermediate vtable before the final one; the C keeps only the final store; equivalent |
+| `rel/rel_221150.cpp` | `fn_1_221220` | 628 | 36.0 | mwcc orders the member releases and the vtable retargets differently; same sequence of releases, equivalent |
+| `rel/rel_2214bc.cpp` | `vvCorona_getMetaObject` | 348 | 76.6 | retail keeps the class handle in a stack local and the addref/release order around it differs in mwcc output; same calls, equivalent |
+| `rel/rel_22166c.cpp` | `fn_1_22166C` | 644 | 81.0 | mwcc reloads the meta object and the shared handles per use where retail keeps them in saved registers; same calls and stores, equivalent |
