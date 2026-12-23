@@ -3710,3 +3710,24 @@ near zero even for identical instruction sequences.
 | `ig/ig_80041cc4.cpp` | `fn_800424D8` | 96 | 99.6 | register allocation (r5/r12) differs |
 | `ig/ig_80041cc4.cpp` | `fn_80042538` | 504 | 90.8 | register allocation and the name-table loop layout differ |
 | `ig/ig_80041cc4.cpp` | `fn_80042838` | 888 | 84.9 | stack frame and branch layout differ; the literal 0x10 stored for an unmatched name is kept as in retail |
+| `rel/rel_8908c.cpp` | `fn_1_8908C` | 124 | 86.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_891a0.cpp` | `fn_1_891A0` | 284 | 24.9 | retail calls fn_1_8931C directly; ours calls fn_1_8913C, which calls it and returns the same index |
+| `rel/rel_892bc.cpp` | `fn_1_892BC` | 96 | 53.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8931c.cpp` | `fn_1_8931C` | 96 | 53.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8937c.cpp` | `fn_1_8937C` | 28 | 80.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_893c8.cpp` | `fn_1_893C8` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_894e4.cpp` | `fn_1_894E4` | 176 | 97.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8959c.cpp` | `fn_1_8959C` | 420 | 36.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89740.cpp` | `fn_1_89740` | 48 | 99.2 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_897e8.cpp` | `fn_1_897E8` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89910.cpp` | `fn_1_89910` | 268 | 95.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89a1c.cpp` | `fn_1_89A1C` | 132 | 63.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89aa0.cpp` | `fn_1_89AA0` | 84 | 38.8 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89af4.cpp` | `fn_1_89AF4` | 180 | 99.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89ba8.cpp` | `fn_1_89BA8` | 160 | 69.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89c84.cpp` | `fn_1_89C84` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89dc0.cpp` | `fn_1_89DC0` | 168 | 94.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89e68.cpp` | `fn_1_89E68` | 104 | 87.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89ed0.cpp` | `fn_1_89ED0` | 112 | 83.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_89f7c.cpp` | `fn_1_89F7C` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
+| `rel/rel_8a0a4.cpp` | `fn_1_8A0A4` | 344 | 54.0 | mwcc schedule and register use differ from retail; same calls, offsets and results |
