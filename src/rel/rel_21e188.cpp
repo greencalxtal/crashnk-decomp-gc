@@ -2,6 +2,7 @@
 // fn_80056B18 is called with r4 holding only the high half of
 // lbl_1_data_31308 (retail reads an unset register; the callee takes the meta
 // object alone).
+#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {
@@ -16,7 +17,7 @@ extern "C" void fn_1_21E188() {
     FRt* m = lbl_1_bss_5E568;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x3F4, 6);
-    fn_8003A1D4(fn_80056674(m, idx + 1), lbl_1_rodata_17894);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 1), lbl_1_rodata_17894);
     fn_80056738(m, str + 0x434, str + 0x44C, str + 0x464, idx);
 }
 

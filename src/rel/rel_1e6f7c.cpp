@@ -29,7 +29,7 @@ extern "C" void vvMotionBlurGeometry_getMetaObject(FRt** out) {
         b->guard = 1;
     }
     if (b->flag == 0) b->flag = 1;
-    fn_80057240(&v[0], 0, &b->meta, (void*)fn_80112058, (void*)fn_1_ECF20, (void*)fn_1_1E70D8,
+    fn_80057240_out(&v[0], 0, &b->meta, (void*)fn_80112058, (void*)fn_1_ECF20, (void*)fn_1_1E70D8,
                 lbl_1_data_2A10C, 0x58, (void*)fn_1_1E6C78, 0, (void*)fn_1_1E712C,
                 (void*)fn_1_1E7228, lbl_1_data_2A104);
     FIRE_META_RETURN(v, out)

@@ -2,6 +2,7 @@
 // fn_80056B18 is called with r4 holding only the high half of
 // lbl_1_data_31308 (retail reads an unset register; the callee takes the meta
 // object alone).
+#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 // Field with a cached type object.
@@ -33,12 +34,12 @@ extern "C" void fn_1_21D354() {
     FRt* m = lbl_1_bss_5E520;
     s32 idx = fn_80056B18(m);
     fn_800566BC(m, str + 0x2B0, 10);
-    fn_8003A1D4(fn_80056674(m, idx), lbl_1_rodata_17888);
-    fn_80071A18(fn_80056674(m, idx + 1), 1);
-    fn_80071A18(fn_80056674(m, idx + 2), 1);
-    fn_8003A1D4(fn_80056674(m, idx + 3), lbl_1_rodata_1788C);
-    fn_8003A1D4(fn_80056674(m, idx + 4), lbl_1_rodata_17890);
-    fn_8003A1D4(fn_80056674(m, idx + 5), lbl_1_rodata_17890);
+    fn_8003A1D4((FField*)fn_80056674(m, idx), lbl_1_rodata_17888);
+    fn_80071A18((FField*)fn_80056674(m, idx + 1), 1);
+    fn_80071A18((FField*)fn_80056674(m, idx + 2), 1);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 3), lbl_1_rodata_1788C);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 4), lbl_1_rodata_17890);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 5), lbl_1_rodata_17890);
     AField* f = (AField*)fn_80056674(m, idx + 6);
     if (lbl_802422E8 == 0) lbl_802422E8 = fn_800575B0(lbl_802329D0->f34);
     f->f38 = lbl_802422E8;

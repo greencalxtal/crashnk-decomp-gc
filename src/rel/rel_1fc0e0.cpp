@@ -1,4 +1,5 @@
 // REL unit .text 0x1FC0E0..0x1FC61C: meta field registration of vvHHSprites.
+#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 struct HHField {

@@ -5,13 +5,11 @@
 // Names are placeholders: only offsets, slots and call targets are verified
 // from the retail code.
 
-typedef unsigned char u8;
-typedef signed char s8;
-typedef unsigned short u16;
-typedef unsigned long u32;
-typedef signed long s32;
+// Engine calls and globals (lbl_802329D0, fn_80056738, ...) are declared once,
+// in vv_particle.h.
+#include "rel/vv_particle.h"
 
-extern "C" void fn_800590E4(void* p);
+typedef unsigned short u16;
 
 // Reference counted meta object: count at +4, low 23 bits.
 struct FRt {
@@ -29,11 +27,14 @@ void fn_80058D54(FRt**);
 u32 fn_1_17D784();
 }
 
-// Class registry block (retail lbl_1_bss_59828, accessed as one object).
-extern "C" void fn_80057240(FRt** out, int abstractFlag, void* slot, void* parent, void* hook,
-                            void* getMeta, const char* name, u32 size, void* create, void* unused,
-                            void* init, void* unused2, void* fields);
+// fn_80057240 seen as the fire units call it: the returned Ref goes through the
+// hidden result pointer in r3.
+#define fn_80057240_out                                                        \
+    ((void (*)(FRt** out, int abstractFlag, void* slot, void* parent, void* hook, \
+               void* getMeta, const char* name, u32 size, void* create, void* unused, \
+               void* init, void* unused2, void* fields))fn_80057240)
 
+// Class registry block (retail lbl_1_bss_59828, accessed as one object).
 struct FireBss {
     u8 pad0[0x16D];
     u8 flag;       // 0x16D
@@ -58,20 +59,6 @@ struct FField {
     u32 f38;
     u8 f3C;
 };
-
-struct FGlob {
-    u8 pad0[0x34];
-    u32 f34;
-};
-extern "C" FGlob* lbl_802329D0;
-
-extern "C" {
-s32 fn_80056B18(FRt* meta);
-void fn_800566BC(FRt* meta, const char* name, int n);
-void fn_80056738(FRt* meta, const char* a, const char* b, const char* c, s32 idx);
-FField* fn_80056674(FRt* meta, s32 idx);
-u32 fn_800575B0(u32 x);
-}
 
 static inline void fireOnce(FireBss* b) {
     if (b->guard == 0) {

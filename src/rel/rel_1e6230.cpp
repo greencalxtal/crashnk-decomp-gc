@@ -28,7 +28,7 @@ extern "C" void vvGc3rdBufferSystem_getMetaObject(FRt** out) {
         b->guard = 1;
     }
     if (b->flag == 0) b->flag = 1;
-    fn_80057240(&v[0], 0, &b->meta, (void*)vv3rdBufferSystem_getMetaObject, (void*)fn_1_1E6384, (void*)fn_1_1E5B9C,
+    fn_80057240_out(&v[0], 0, &b->meta, (void*)vv3rdBufferSystem_getMetaObject, (void*)fn_1_1E6384, (void*)fn_1_1E5B9C,
                 lbl_1_data_29E54, 0xB4, (void*)fn_1_1E5BE8, 0, (void*)fn_1_1E6394,
                 0, lbl_1_data_29E18);
     FIRE_META_RETURN(v, out)

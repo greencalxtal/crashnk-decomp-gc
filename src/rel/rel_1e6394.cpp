@@ -1,4 +1,5 @@
 // REL unit .text 0x1E6394..0x1E696C: field setup of vvGc3rdBufferSystem.
+#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {

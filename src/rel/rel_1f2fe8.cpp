@@ -1,5 +1,6 @@
 // REL unit .text 0x1F2FE8..0x1F3164: meta field registration of
 // vvParticleArray. Names are local placeholders.
+#define VV_FIND_ONE_ARG // caller leaves r4 stale
 #include "rel/vv_fire.h"
 
 extern "C" {
@@ -39,15 +40,15 @@ extern "C" void fn_1_X001F2FE8() {
     f = PF(idx + 2);
     if (lbl_80232FE4 == 0) fn_8003A334();
     f->f3C = lbl_80232FE4;
-    fn_8003A1D4(fn_80056674(m, idx + 4), lbl_1_rodata_17470);
-    fn_8003A1D4(fn_80056674(m, idx + 5), lbl_1_rodata_17474);
-    fn_8003A1D4(fn_80056674(m, idx + 6), lbl_1_rodata_17470);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 4), lbl_1_rodata_17470);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 5), lbl_1_rodata_17474);
+    fn_8003A1D4((FField*)fn_80056674(m, idx + 6), lbl_1_rodata_17470);
     f = PF(idx + 7);
     fn_8003A1D4((FField*)f, lbl_1_rodata_17470);
     f->f26 = 0;
     f = PF(idx + 8);
     f->f14 = 0x80;
     f->f26 = 0;
-    fn_8001F2FC(fn_80056674(m, idx + 9), 1);
+    fn_8001F2FC((FField*)fn_80056674(m, idx + 9), 1);
     fn_80056738(m, str + 0xD0, str + 0xF8, str + 0x120, idx);
 }

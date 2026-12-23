@@ -27,7 +27,7 @@ extern "C" void fn_1_1E6A14(FRt** out) {
         b->guard = 1;
     }
     if (b->flag == 0) b->flag = 1;
-    fn_80057240(&v[0], 0, &b->meta, (void*)igVisualAttribute_getMetaObject, (void*)fn_1_1E6BB4, (void*)fn_1_1E6B60,
+    fn_80057240_out(&v[0], 0, &b->meta, (void*)igVisualAttribute_getMetaObject, (void*)fn_1_1E6BB4, (void*)fn_1_1E6B60,
                 lbl_1_data_2A064, 0x20, (void*)fn_1_1E696C, 0, (void*)fn_1_1E6BC4,
                 0, 0);
     FIRE_META_RETURN(v, out)
