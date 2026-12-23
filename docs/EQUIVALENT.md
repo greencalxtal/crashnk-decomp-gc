@@ -3526,3 +3526,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b67b0.cpp` | `fn_1_2B7228` | 608 | 76.5 | single loop body covers the retail popped-item entry path |
 | `rel/rel_2b74e4.cpp` | `fn_1_2B74E4` | 68 | 99.4 | r4/r6 register choice in the vtable store |
 | `rel/rel_2b75a0.cpp` | `fn_1_2B75A0` | 108 | 93.9 | rodata base register and constant load order differ |
+| `rel/rel_2b763c.cpp` | `fn_1_2B763C` | 404 | 94.0 | scheduling of the pair construction (indexed lhzx) |
