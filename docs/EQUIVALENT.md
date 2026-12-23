@@ -3086,3 +3086,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20f8b0.cpp` | `fn_1_20F8B0` | 272 | 98.3 | name string release addresses the header through a different base register |
 | `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | r4/r5 swapped for the final meta pointer and callback address |
 | `rel/rel_210e94.cpp` | `fn_1_210E94` | 448 | 99.6 | only the r3/r4 assignment differs in the final meta+0x3C store |
+| `rel/rel_2112bc.cpp` | `fn_1_2112BC` | 288 | 99.4 | only the r3/r4 assignment differs in the final meta+0x3C store |
