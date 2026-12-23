@@ -3250,3 +3250,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_220f5c.cpp` | `fn_1_220F5C` | 416 | 82.2 | retail keeps the grow-loop bound in a register and reloads the slot per iteration; the C computes the same bound, equivalent |
 | `rel/rel_221150.cpp` | `fn_1_221150` | 208 | 82.4 | retail stores every intermediate vtable before the final one; the C keeps only the final store; equivalent |
 | `rel/rel_221150.cpp` | `fn_1_221220` | 628 | 36.0 | mwcc orders the member releases and the vtable retargets differently; same sequence of releases, equivalent |
+| `rel/rel_2214bc.cpp` | `vvCorona_getMetaObject` | 348 | 76.6 | retail keeps the class handle in a stack local and the addref/release order around it differs in mwcc output; same calls, equivalent |
