@@ -81,7 +81,11 @@ extern void* lbl_80210424[];
 Ref fn_80057240(int zero, void* slot, void* parent, void* parentSlot, void* accessor,
                 const char* name, u32 size, void* instantiate, int z1, void* fields, void* a14,
                 void* a18);
+#ifdef VV_FIND_ONE_ARG // caller leaves r4 stale
+s32 fn_80056B18(void* meta);
+#else
 s32 fn_80056B18(void* meta, const char* name);
+#endif
 void fn_800566BC(void* meta, const char* name, int n);
 void fn_80056738(void* meta, const char* a, const char* b, const char* c, s32 idx);
 u8* fn_80056674(void* meta, s32 idx);

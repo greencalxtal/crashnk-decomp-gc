@@ -2888,3 +2888,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_221cb0.cpp` | `fn_1_221CB0` | 544 | 95.9 | register choice: zero kept in a saved register, meta pointer loaded without the address add |
 | `rel/rel_2222d0.cpp` | `fn_1_2222D0` | 372 | 96.2 | register choice and load order in the list search and meta pointer load |
 | `rel/rel_2228ac.cpp` | `fn_1_2228AC` | 380 | 98.6 | meta pointer loaded without the separate address add |
+| `rel/rel_22bca8.cpp` | `fn_1_X0022BCA8` | 264 | 94.8 | list search loop register allocation differs (same calls) |
+| `rel/rel_22bca8.cpp` | `fn_1_22BDB0` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_22c24c.cpp` | `fn_1_22C24C` | 528 | 99.1 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_22c65c.cpp` | `fn_1_22C65C` | 352 | 98.7 | array handle release codegen differs (same refcount logic) |
+| `rel/rel_22c98c.cpp` | `fn_1_22CAAC` | 404 | 98.8 | array handle release codegen differs (same refcount logic) |
