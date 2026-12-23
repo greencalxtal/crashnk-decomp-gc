@@ -149,12 +149,9 @@ extern "C" void fn_1_8FBBC(void* k, f32 dt) {
     fn_1_91384(k);
     fn_1_91978(k);
     void* p = PT(k, 0x424);
-    Vec3 s = *(Vec3*)((char*)k + 0x2F8);
-    s.x *= F(p, 0x18);
-    s.z *= F(p, 0x18);
-    s.y *= F(p, 0x1C);
-    Vec3 dir = s;
-    fn_1_90EDC(k, &dir.x, dt);
+    drive(k, makeVec3(F(k, 0x2F8) * F(p, 0x18), F(k, 0x2FC) * F(p, 0x1C),
+                      F(k, 0x300) * F(p, 0x18)),
+          dt);
 }
 
 // Timed state at +0x500: holds the body, then removes the kart object.
