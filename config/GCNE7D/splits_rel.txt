@@ -16847,7 +16847,10 @@ rel/twins/t_21b114.cpp:
 	.text       start:0x0021B114 end:0x0021B16C
 
 auto/tu_21b16c.cpp:
-	.text       start:0x0021B16C end:0x0021BF4C
+	.text       start:0x0021B16C end:0x0021BB64
+
+rel/rel_21bb64.cpp:
+	.text       start:0x0021BB64 end:0x0021BF4C
 
 rel/twins/t_21bf4c.cpp:
 	.text       start:0x0021BF4C end:0x0021BF5C
@@ -16861,25 +16864,25 @@ rel/twins/t_21bf9c.cpp:
 rel/twins/t_21c034.cpp:
 	.text       start:0x0021C034 end:0x0021C05C
 
-auto/tu_21c05c.cpp:
+rel/rel_21c05c.cpp:
 	.text       start:0x0021C05C end:0x0021C1A8
 
 rel/twins/t_21c1a8.cpp:
 	.text       start:0x0021C1A8 end:0x0021C23C
 
-auto/tu_21c23c.cpp:
+rel/rel_21c23c.cpp:
 	.text       start:0x0021C23C end:0x0021C314
 
 rel/twins/t_21c314.cpp:
 	.text       start:0x0021C314 end:0x0021C33C
 
-auto/tu_21c33c.cpp:
+rel/rel_21c33c.cpp:
 	.text       start:0x0021C33C end:0x0021C490
 
 rel/twins/t_21c490.cpp:
 	.text       start:0x0021C490 end:0x0021C4E4
 
-auto/tu_21c4e4.cpp:
+rel/rel_21c4e4.cpp:
 	.text       start:0x0021C4E4 end:0x0021C85C
 
 rel/equiv_21c85c.cpp:
@@ -16888,13 +16891,13 @@ rel/equiv_21c85c.cpp:
 rel/twins/t_21ca3c.cpp:
 	.text       start:0x0021CA3C end:0x0021CA64
 
-auto/tu_21ca64.cpp:
+rel/rel_21ca64.cpp:
 	.text       start:0x0021CA64 end:0x0021CBC0
 
 rel/twins/t_21cbc0.cpp:
 	.text       start:0x0021CBC0 end:0x0021CC24
 
-auto/tu_21cc24.cpp:
+rel/rel_21cc24.cpp:
 	.text       start:0x0021CC24 end:0x0021CF48
 
 rel/twins/t_21cf48.cpp:
