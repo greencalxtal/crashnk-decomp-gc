@@ -3208,3 +3208,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2315e0.cpp` | `fn_1_2319E4` | 344 | 88.8 | register allocation and listener entry initialisation |
 | `rel/rel_2315e0.cpp` | `fn_1_231B68` | 676 | 93.9 | stack layout without the dead position temporary, different register allocation; audit psq_st note is a disassembler decoding difference |
 | `rel/rel_2315e0.cpp` | `fn_1_231E50` | 936 | 92.2 | register allocation and reload order in the vector insert |
+| `rel/rel_21e448.cpp` | `fn_1_21E448` | 144 | 96.8 | bss address folded into the load (one addi fewer, r30/r3 swap) |
+| `rel/rel_21e78c.cpp` | `fn_1_21E78C` | 780 | 96.7 | register allocation and one instruction of inline shape |
+| `rel/rel_21e78c.cpp` | `fn_1_21EA98` | 2524 | 89.1 | inlined attribute helpers save FPRs and address the static block differently |
