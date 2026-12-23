@@ -3087,5 +3087,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | r4/r5 swapped for the final meta pointer and callback address |
 | `rel/rel_204db4.cpp` | `fn_1_204DB4` | 232 | 98.2 | retail keeps a dead stack copy of the searched item (32-byte frame vs 16); same calls and logic |
 | `rel/rel_204ef8.cpp` | `fn_1_204EF8` | 1084 | 91.0 | register and float scheduling, loop store addressing and NodeRef reload order differ; same calls and field copies |
-| `rel/rel_204ef8.cpp` | `fn_1_205334` | 92 | 87.8 | list head stores go through the head pointers instead of this+offset |
+| `rel/rel_204ef8.cpp` | `fn_1_205334` | 92 | 87.8 | register allocation and list head store addressing differ |
 | `rel/rel_204ef8.cpp` | `fn_1_205390` | 120 | 97.0 | same list-reset inline as fn_1_205334: register and addressing differences |

@@ -55,10 +55,10 @@ static inline void resetLists(SmokeObj* self) {
     AT(Link*, 0x44) = live;
     for (u32 i = 0; i < self->count; i++) {
         Link* n = (Link*)(self->particles + i * 0x4C);
-        n->next = live->next;
+        n->next = AT(Link*, 0x40);
         n->prev = live;
-        live->next->prev = n;
-        live->next = n;
+        AT(Link*, 0x40)->prev = n;
+        AT(Link*, 0x40) = n;
     }
 }
 
