@@ -3159,3 +3159,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22ae20.cpp` | `fn_1_22AE90` | 88 | 81.4 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22ae20.cpp` | `fn_1_22AF2C` | 300 | 71.2 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b298.cpp` | `vvScalableLightSet_getMetaObject` | 340 | 76.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b5c0.cpp` | `vvLightStateSetListList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
