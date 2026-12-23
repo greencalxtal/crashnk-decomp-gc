@@ -3826,3 +3826,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
 | `rel/rel_1ee4a4.cpp` | `fn_1_1EE4A4` | 976 | 66.4 | refcount header release (p-8/p-4) and list walk scheduled in different registers, same calls |
 | `rel/rel_1ee4a4.cpp` | `fn_1_1EE874` | 228 | 78.8 | same stores and releases, register allocation differs (r28/r31 swaps) |
+| `rel/rel_1ee960.cpp` | `fn_1_1EE960` | 304 | 54.2 | return and vtable-call register schedule differs, same calls and fields |
