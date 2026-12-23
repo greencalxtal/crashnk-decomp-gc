@@ -3885,3 +3885,17 @@ near zero even for identical instruction sequences.
 | `ig/ig_80140e98.cpp` | `fn_80141354` | 56 | 99.7 | retail frame is 48 bytes (key and function pointer temporaries); the body is the same (99.7 percent) |
 | `ig/ig_80140e98.cpp` | `fn_8014138C` | 264 | 67.8 | ref-release tail and list relink order match, register allocation differs (68 percent) |
 | `ig/ig_8014180c.cpp` | `fn_8014180C` | 1328 | 69.0 | six add-named blocks match in order and flags; retail reloads the pool and the name per block with extra temporaries (69 percent) |
+| `rel/rel_19c58c.cpp` | `fn_1_19C58C` | 120 | 50.2 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19c7e0.cpp` | `fn_1_19C7E0` | 332 | 84.3 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19c980.cpp` | `fn_1_19C980` | 120 | 50.2 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19cbd4.cpp` | `fn_1_19CBD4` | 332 | 84.3 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19cd74.cpp` | `fn_1_19CD74` | 120 | 50.2 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19cfc8.cpp` | `fn_1_19CFC8` | 332 | 84.3 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d168.cpp` | `fn_1_19D168` | 120 | 50.2 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d3bc.cpp` | `fn_1_19D3BC` | 332 | 84.3 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d55c.cpp` | `fn_1_19D55C` | 120 | 50.2 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d614.cpp` | `fn_1_19D614` | 268 | 89.4 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d7bc.cpp` | `fn_1_19D7BC` | 324 | 83.9 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19d9a4.cpp` | `fn_1_19D9A4` | 452 | 89.4 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19db90.cpp` | `fn_1_19DB90` | 340 | 84.7 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 96.3 | register allocation and instruction order differ; same calls, arguments and stores |
