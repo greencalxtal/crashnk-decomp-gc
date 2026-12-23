@@ -14063,13 +14063,13 @@ rel/rel_1d80b0.cpp:
 rel/rel_1d8454.cpp:
 	.text       start:0x001D8454 end:0x001D8728
 
-auto/tu_1d8728.cpp:
+rel/rel_1d8728.cpp:
 	.text       start:0x001D8728 end:0x001D8A30
 
 rel/rel_1d8a30.cpp:
 	.text       start:0x001D8A30 end:0x001D8A74
 
-auto/tu_1d8a74.cpp:
+rel/rel_1d8a74.cpp:
 	.text       start:0x001D8A74 end:0x001D947C
 
 rel/rel_1d947c.cpp:
@@ -14078,7 +14078,7 @@ rel/rel_1d947c.cpp:
 rel/twins/t_1d9604.cpp:
 	.text       start:0x001D9604 end:0x001D9614
 
-auto/tu_1d9614.cpp:
+rel/rel_1d9614.cpp:
 	.text       start:0x001D9614 end:0x001D9718
 
 rel/rel_1d9718.cpp:
