@@ -3527,3 +3527,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_a0214.cpp` | `fn_1_A0214` | 268 | 75.1 | three find_match lookups on the 4A07C/4A034/4A164 globals, same calls and stores; mwcc orders the blocks differently |
 | `rel/rel_a0214.cpp` | `fn_1_A0320` | 456 | 44.9 | same position copy and cos/sin rotation as retail; the w components and the unset stack slot are written as 0; the psq FP save area is mwcc codegen |
 | `rel/rel_a0214.cpp` | `fn_1_A04E8` | 852 | 53.0 | same iterator walk, distance threshold, cursor advance over the stage table and fn_1_9F264 update; nested walk restructured by mwcc; unset FP and stack slots written as 0 |
+| `rel/rel_a0910.cpp` | `fn_1_A0910` | 332 | 42.4 | same stage-entry copy and cos/sin rotation as retail; unset w components and stack slot written as 0; mwcc FP save area differs |
+| `rel/rel_a0910.cpp` | `fn_1_A0A5C` | 808 | 0.0 | same nearest-record search over the stage table and object list, same output block as A0910; mwcc restructures the nested walk and the record loop; unset slots written as 0 |
