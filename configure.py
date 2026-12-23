@@ -4328,6 +4328,21 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_21690c.cpp"),
     Equivalent("rel/rel_216b88.cpp"),
     Equivalent("rel/rel_216fd8.cpp"),
+    Equivalent("rel/rel_18b804.cpp"),
+    Equivalent("rel/rel_18b990.cpp"),
+    Equivalent("rel/rel_18bc10.cpp"),
+    Equivalent("rel/rel_18bd10.cpp"),
+    Equivalent("rel/rel_18beb0.cpp"),
+    Equivalent("rel/rel_18bfe8.cpp"),
+    Equivalent("rel/rel_18c268.cpp"),
+    Equivalent("rel/rel_18c368.cpp"),
+    Equivalent("rel/rel_18c508.cpp"),
+    Equivalent("rel/rel_18c664.cpp"),
+    Equivalent("rel/rel_18c80c.cpp"),
+    Equivalent("rel/rel_18c9bc.cpp"),
+    Equivalent("rel/rel_18cb64.cpp"),
+    Equivalent("rel/rel_18cc30.cpp"),
+    Equivalent("rel/rel_18cd70.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)

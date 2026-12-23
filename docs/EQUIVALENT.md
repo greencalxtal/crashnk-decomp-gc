@@ -3291,3 +3291,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
+| `rel/rel_18b804.cpp` | `fn_1_18B804` | 204 | 93.7 | base kept in a callee-saved register across the calls in retail (savegpr frame), compiled rematerialises the lis/addi pair after each call; register allocation only, not chased |
