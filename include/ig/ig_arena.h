@@ -98,10 +98,10 @@ class igArenaMemoryPool : public igObject {
 public:
     igU32 getMemorySize(void* ptr) const;
 
-    virtual igU8 vf_050(igU32 size, igS32 flag); /* try to free memory */
+    virtual igU8 vf_050(igU32 size, igS32 flag); /* out of memory: nonzero means retry */
     virtual void vf_054();
     virtual void vf_058();
-    virtual void vf_05C();
+    virtual void* vf_05C(); /* the raw memory given to the pool */
     virtual void vf_060();
     virtual void vf_064();
     virtual igU8 vf_068();

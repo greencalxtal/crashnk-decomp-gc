@@ -3,12 +3,15 @@
 // into the top chunk. Retail name unknown; it keeps its fn_ symbol.
 // Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT: retail writes the header through bitfields; here the same bits
-// are written with masks.
+// EQUIVALENT: same writes; one address of the bin loop is folded differently.
 
 #include "ig/ig_arena_chunk.h"
 #include "ig/ig_vtable.h"
 
+#pragma always_inline on
+
+extern "C" char lbl_801EEBA0[];
+extern "C" char lbl_801EEBDC[];
 extern "C" igU8 lbl_802328D4;
 extern "C" igU8 lbl_802328D5;
 extern "C" void fn_8006F920();
@@ -23,15 +26,10 @@ public:
 };
 extern "C" SystemAllocator* lbl_80233B78;
 
-class RawPool : public igArenaMemoryPool {
-public:
-    virtual void v87();
-};
-
 extern "C" void fn_80010760(igArenaMemoryPool* pool) {
     igArenaState* m = pool->_08;
     fn_8006F920();
-    for (int i = 0; i < ARENA_BIN_COUNT; i++) {
+    for (int i = 1; i <= ARENA_BIN_COUNT; i++) {
         Chunk* bin = ARENA_BIN(m, i);
         chunkFd(bin) = bin;
         chunkBk(bin) = bin;
@@ -43,56 +41,21 @@ extern "C" void fn_80010760(igArenaMemoryPool* pool) {
     ARENA_FLAGS(m) |= 1;
     m->_000 = (m->_000 & 3) | 0x48;
 
-    if (pool->_50 == 0) {
-        ARENA_TOP(m) = (Chunk*)m + 0x48;
+    if (pool->_50 != 0) {
+        Chunk* memory = (Chunk*)pool->vf_05C();
+        ARENA_CHECK(pool, memory != 0, lbl_802328D4, lbl_801EEBA0);
+        if (((igU32)memory & 7) != 4) {
+            Chunk* old = memory;
+            memory = (Chunk*)((((igU32)memory + 7) & ~7) + 4);
+            pool->_50 -= memory - old;
+        }
+        ARENA_CHECK(pool, pool->_50 > 16u, lbl_802328D5, lbl_801EEBDC, 16);
+
+        ARENA_TOP(m) = memory;
+        arenaSetHeader(ARENA_TOP(m), pool->_64, 0xFFFFFFFF, (igU32)pool->_50, 0, 0, 0, 0);
+        chunkSetPrevInUse(ARENA_TOP(m), 1);
     } else {
-        /* vtable +0x5C: the raw memory given to the pool */
-        typedef igU32 (*GetMemory)(igArenaMemoryPool*);
-        igU32 memory = ((GetMemory)(*(void***)pool)[0x5C / 4])(pool);
-        ARENA_CHECK(pool, memory != 0, lbl_802328D4, ARENA_STR(0x8));
-        if ((memory & 7) != 4) {
-            igU32 old = memory;
-            memory = ((memory + 7) & ~7) + 4;
-            pool->_50 -= (long long)(igS32)(memory - old);
-        }
-        ARENA_CHECK(pool, (igU64)16 < pool->_50, lbl_802328D5, ARENA_STR(0x44), 16);
-
-        ARENA_TOP(m) = (Chunk*)memory;
-        Chunk* top = ARENA_TOP(m);
-        igU32 align = pool->_64;
-        igU32 size = (igU32)pool->_50;
-        igU32 payload;
-
-        top[3] = (top[3] & ~0xF8) | ((align << 2) & 0xF8);
-        top[3] &= ~0x02;
-        top[3] &= ~0x04;
-        top[0] &= ~0x80;
-        align >>= 1;
-
-        if (size != 0 && !(size >= 0x100004 || align >= 32)) {
-            top[3] &= ~0x01;
-            top[0] &= ~0x70;
-            payload = size - 4;
-        } else {
-            if (size != 0) {
-                payload = size - 12;
-                chunkHalf(top, 8) = (chunkHalf(top, 8) & ~0xFFF0) | ((payload >> 16) & 0xFFF0);
-                chunkWord(top, 8) =
-                    (chunkWord(top, 8) & ~0x000FFF00) | (((align >> 5) << 8) & 0x000FFF00);
-            } else {
-                payload = 0xFFFFFFFF;
-                chunkHalf(top, 8) |= 0xFFF0;
-                chunkWord(top, 8) = (chunkWord(top, 8) & ~0x000FFF00) | ((align << 3) & 0x000FFF00);
-            }
-            top[3] |= 0x01;
-            top[11] |= 0x01;
-            top[11] &= ~0x80;
-            top[11] &= ~0x40;
-            top[11] &= ~0x3E;
-            top[0] = (top[0] & ~0x70) | 0x20;
-        }
-        chunkWord(top, 0) = (chunkWord(top, 0) & ~0x0FFFFF00) | ((payload << 8) & 0x0FFFFF00);
-        ARENA_TOP(m)[0] |= 0x80;
+        ARENA_TOP(m) = (Chunk*)m + 0x48;
     }
     ARENA_FIELD(m, igU32, 0x7DC) = lbl_80233B78->vf_038();
 }

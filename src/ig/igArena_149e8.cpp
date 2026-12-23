@@ -109,7 +109,7 @@ bad:
 /* Unlinks every free chunk of [start, end) from the bins. */
 extern "C" void fn_80014E1C(igResult* out, igArenaMemoryPool* pool, Chunk* start, Chunk* end) {
     igArenaState* m = pool->_08;
-    for (int i = 0; i < ARENA_BIN_COUNT; i++) {
+    for (int i = 1; i <= ARENA_BIN_COUNT; i++) {
         Chunk* bin = ARENA_BIN(m, i);
         Chunk* p = chunkBk(bin);
         while (p != bin) {

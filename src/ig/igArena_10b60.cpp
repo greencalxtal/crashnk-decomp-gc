@@ -10,12 +10,18 @@
 
 #include "ig/ig_arena_chunk.h"
 
-extern "C" igU8 lbl_802328F8; /* lbl_80232898 + 0x60 */
+extern "C" igU8 lbl_802328F8;    /* lbl_80232898 + 0x60 */
+extern "C" char lbl_801EECDC[]; /* lbl_801EEB98 + 0x144 */
+extern "C" char lbl_801EF110[]; /* lbl_801EEB98 + 0x578 */
 
-#define F(n) lbl_80232898[n]
+#define F(n) flags[n]
+#undef ARENA_STR
+#define ARENA_STR(off) (strings + (off))
 
 /* Any chunk: inside the arena (or the top chunk, or a direct one). */
 extern "C" void fn_80010B60(igArenaPoolRange* pool, Chunk* p) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
     igArenaState* m = pool->_08;
     igU32 size = chunkSize(p);
     igU32 high = pool->highAddress();
@@ -39,6 +45,8 @@ extern "C" void fn_80010B60(igArenaPoolRange* pool, Chunk* p) {
 
 /* A chunk that must be free. */
 extern "C" void fn_80010ECC(igArenaPoolRange* pool, Chunk* p) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
     igArenaState* m = pool->_08;
     igU32 size = chunkSize(p);
     Chunk* next = p + size;
@@ -67,6 +75,9 @@ extern "C" void fn_80010ECC(igArenaPoolRange* pool, Chunk* p) {
 
 /* A chunk that must be in use, with its free neighbours. */
 extern "C" void fn_8001157C(igArenaPoolRange* pool, Chunk* p) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
+    Chunk* prev;
     igArenaState* m = pool->_08;
     fn_80010B60(pool, p);
     if (chunkDirect(p))
@@ -76,7 +87,7 @@ extern "C" void fn_8001157C(igArenaPoolRange* pool, Chunk* p) {
                 ARENA_STR(0x378));
     Chunk* next = p + chunkSize(p);
     if (!chunkPrevInUse(p)) {
-        Chunk* prev = p - chunkWord(p, -4);
+        prev = p - chunkWord(p, -4);
         ARENA_CHECK(pool, prev + chunkSize(prev) == p, F(0x54), ARENA_STR(0x144), p,
                     ARENA_STR(0x3B4));
         fn_80010ECC(pool, prev);
@@ -92,6 +103,8 @@ extern "C" void fn_8001157C(igArenaPoolRange* pool, Chunk* p) {
 
 /* A chunk about to be handed out for `request` bytes. */
 extern "C" void fn_80011970(igArenaPoolRange* pool, Chunk* p, igU32 request) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
     igArenaState* m = pool->_08;
     igU32 size = chunkSize(p);
     igU32 high = pool->highAddress();
@@ -123,5 +136,5 @@ extern "C" void fn_80011970(igArenaPoolRange* pool, Chunk* p, igU32 request) {
 /* A chunk just handed out: the checks above plus its in-use bit. */
 extern "C" void fn_80011EE0(igArenaPoolRange* pool, Chunk* p, igU32 request) {
     fn_80011970(pool, p, request);
-    ARENA_CHECK(pool, chunkPrevInUse(p), lbl_802328F8, ARENA_STR(0x144), p, ARENA_STR(0x578));
+    ARENA_CHECK(pool, chunkPrevInUse(p), lbl_802328F8, lbl_801EECDC, p, lbl_801EF110);
 }

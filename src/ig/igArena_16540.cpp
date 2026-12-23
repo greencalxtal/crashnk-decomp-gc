@@ -4,7 +4,7 @@
 // directly from the system is left alone. Retail name unknown; it keeps its
 // fn_ symbol. Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT: same paths; headers are written with masks.
+// EQUIVALENT: same paths, register allocation differs.
 
 #include "ig/ig_arena_chunk.h"
 
@@ -22,8 +22,7 @@ extern "C" igU32 fn_8004E494(igArenaMemoryPool* pool);
 
 extern "C" void fn_80016540(igArenaMemoryPool* pool, void* memory) {
     if (pool->_68 >= 3) {
-        pool->vf_15C();
-        pool->vf_15C();
+        ArenaCheckScope check(pool);
     }
     igArenaState* m = pool->_08;
     if (*(igU8*)lbl_802329D0 != 0)
@@ -31,18 +30,16 @@ extern "C" void fn_80016540(igArenaMemoryPool* pool, void* memory) {
     if (!memory)
         return;
 
-    Chunk* c = (Chunk*)memory - 4;
-    if ((c[3] & 1) == 1)
-        c = (Chunk*)memory - 12;
+    Chunk* c = chunkOfMemory(memory);
     igU32 size = chunkSize(c);
     if (pool->_68 >= 1)
         fn_8001157C(pool, c);
 
     if (size <= m->_000) {
         m->_000 |= 3;
-        Chunk** bin = (Chunk**)((char*)m + 4) + ((size >> 3) - 2);
-        chunkFd(c) = *bin;
-        *bin = c;
+        igU32 bin = (size >> 3) - 2;
+        chunkFd(c) = arenaFastBin(m, bin);
+        arenaFastBin(m, bin) = c;
         return;
     }
     if (chunkDirect(c))
@@ -59,17 +56,18 @@ extern "C" void fn_80016540(igArenaMemoryPool* pool, void* memory) {
     }
 
     if (next != ARENA_TOP(m)) {
+        int nextInUse = chunkPrevInUse(next + nextSize);
         arenaSetHeader(next, pool->_64, chunkPayload(next), nextSize, 0, 0, 0, 0);
-        next[0] &= ~0x80;
-        if (!chunkPrevInUse(next + nextSize)) {
+        chunkSetPrevInUse(next, 0);
+        if (!nextInUse) {
             arenaUnlink(next);
             size += nextSize;
         }
         arenaSetHeader(c, pool->_64, 0xFFFFFFFF, size, 0, 0, 0, 0);
-        c[0] |= 0x80;
+        chunkSetPrevInUse(c, 1);
         chunkWord(c + chunkSize(c), -4) = size;
 
-        Chunk* unsorted = ARENA_BIN(m, 0);
+        Chunk* unsorted = ARENA_BIN(m, 1);
         Chunk* first = chunkFd(unsorted);
         chunkBk(c) = unsorted;
         chunkFd(c) = first;
@@ -80,7 +78,7 @@ extern "C" void fn_80016540(igArenaMemoryPool* pool, void* memory) {
     } else {
         size += nextSize;
         arenaSetHeader(c, pool->_64, 0xFFFFFFFF, size, 0, 0, 0, 0);
-        c[0] |= 0x80;
+        chunkSetPrevInUse(c, 1);
         ARENA_TOP(m) = c;
         if (pool->_68 >= 1)
             fn_80010B60(pool, c);

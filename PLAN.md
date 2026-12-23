@@ -151,9 +151,9 @@ The separate Claude session on DOL 0x8001D258..0x8001E83C and the arena unit
   `igArena_149e8`) and a chunk overhead read as a word instead of a byte
   (`igMeta_800130FC`). Run it after touching these units; the same approach
   fits other self-contained equivalent code.
-- The arena C reads chunk headers by byte and by word and assumes big endian:
-  it will not work as it is on the Vita. Adapt the accessors or replace the
-  allocator in the port.
+- The arena C reads chunk headers through bitfields and some words by offset;
+  it has only been tested big endian, not on the Vita. Test it there or
+  replace the allocator in the port.
 - Matching lead: `#pragma optimization_level 1` + `#pragma peephole on`
   reproduces retail's string-header release in the 0x8001D258 unit. Not tried
   on `fn_80058140` or `fn_800564E0`.
@@ -457,6 +457,6 @@ Ordered by how much each accelerates decomp/port work, not by port phase:
 | Equivalent code is subtly wrong | Logged in `docs/EQUIVALENT.md`; checked against Dolphin in P3 |
 | Vita CPU budget | Native code, PGO, 500 MHz + 4th core, measure from P5 on |
 | Havok in the REL (about 515 KB) has no public source | Decompile it last (section 4.1); its real cost is judged after the 14-day gate (4.3) |
-| Alchemy engine has no reference source | Engine first; names from vtables and meta objects |
+| Alchemy engine has no reference source we can copy | Engine first; names from vtables and meta objects; DW4_Decomp (Alchemy v3.2, no licence) for layouts only |
 | Licences of reused port code | P1 audit; keep every notice |
 | Game assets / IP | `orig/`, `build/`, `*.iso`, `*.dol`, `*.rel` stay gitignored; port builds are personal |

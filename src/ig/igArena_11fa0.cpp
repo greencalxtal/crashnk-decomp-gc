@@ -12,12 +12,15 @@ extern "C" void fn_80010B60(igArenaPoolRange* pool, Chunk* p);
 extern "C" void fn_80010ECC(igArenaPoolRange* pool, Chunk* p);
 extern "C" void fn_8001157C(igArenaPoolRange* pool, Chunk* p);
 
-#define F(n) lbl_80232898[n]
+#define F(n) flags[n]
+#undef ARENA_STR
+#define ARENA_STR(off) (strings + (off))
 
-#define FAST_BIN(m, i) ARENA_FIELD(m, Chunk*, 4 + (i) * 4)
 #define BIN_MAP(m, i) ARENA_FIELD(m, igU32, 0x7B4 + ((i) >> 5) * 4)
 
 extern "C" void fn_80011FA0(igArenaPoolRange* pool) {
+    igU8* flags = lbl_80232898;
+    char* strings = lbl_801EEB98;
     igArenaState* m = pool->_08;
     igU32 fastTotal = 0;
 
@@ -33,23 +36,20 @@ extern "C" void fn_80011FA0(igArenaPoolRange* pool) {
 
     igU32 maxFast = (m->_000 >> 3) - 2;
     for (igU32 i = 0; i < 10; i++) {
-        Chunk* p = FAST_BIN(m, i);
+        Chunk* p = arenaFastBin(m, i);
         if (i > maxFast)
             ARENA_CHECK(pool, p == 0, F(0x65), ARENA_STR(0x5F8), ARENA_STR(0x680));
-        if (p && pool->_68 >= 1 && pool->_6C >= 1) {
-            if (looksLikeChunk(pool, p) && pool->_6C >= 1 && !F(0x66))
-                ARENA_REPORT(F(0x66), ARENA_STR(0x6D4), ARENA_STR(0x714), p);
-        }
+        if (p)
+            ARENA_CHECK(pool, looksLikeChunk(pool, p), F(0x66), ARENA_STR(0x6D4), ARENA_STR(0x714), p);
         while (p) {
             fn_8001157C(pool, p);
             fastTotal += chunkSize(p);
             ARENA_CHECK(pool, i == (chunkSize(p) >> 3) - 2, F(0x67), ARENA_STR(0x144), p,
                         ARENA_STR(0x734));
             Chunk* next = chunkFd(p);
-            if (next && pool->_68 >= 1 && pool->_6C >= 1) {
-                if (looksLikeChunk(pool, next) && pool->_6C >= 1 && !F(0x68))
-                    ARENA_REPORT(F(0x68), ARENA_STR(0x144), p, ARENA_STR(0x77C));
-            }
+            if (next)
+                ARENA_CHECK(pool, looksLikeChunk(pool, next), F(0x68), ARENA_STR(0x144), p,
+                            ARENA_STR(0x77C));
             p = next;
         }
     }
@@ -62,7 +62,7 @@ extern "C" void fn_80011FA0(igArenaPoolRange* pool) {
 
     /* Bin 1 is the unsorted bin; bins 2..95 hold sorted sizes. */
     for (igU32 b = 1; b < 96; b++) {
-        Chunk* bin = ARENA_BIN(m, b - 1);
+        Chunk* bin = ARENA_BIN(m, b);
         if (b >= 2) {
             igU32 used = BIN_MAP(m, b) & (1 << (b & 31));
             int empty = chunkBk(bin) == bin;

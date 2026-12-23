@@ -2,7 +2,7 @@
 // chunk back to the system (dlmalloc's systrim; 1 function). Retail name
 // unknown; it keeps its fn_ symbol. Flags: cflags_engine in configure.py.
 //
-// EQUIVALENT: same computation; the header write goes through masks.
+// EQUIVALENT: same computation, register allocation differs.
 
 #include "ig/ig_arena_chunk.h"
 
@@ -38,7 +38,7 @@ extern "C" int fn_80014514(TrimPool* pool, igU32 pad) {
             pool->release(address, extra);
             ARENA_FIELD(m, igS32, 0x7FC) -= extra;
             arenaSetHeader(ARENA_TOP(m), pool->_64, 0xFFFFFFFF, topSize - extra, 0, 0, 0, 0);
-            ARENA_TOP(m)[0] |= 0x80;
+            chunkSetPrevInUse(ARENA_TOP(m), 1);
             pool->updateRange(address, -extra);
             if (pool->_68 >= 2)
                 fn_80011FA0(pool);

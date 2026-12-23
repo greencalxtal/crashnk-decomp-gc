@@ -2,8 +2,7 @@
 // (1 function). Retail name unknown; it keeps its fn_ symbol.
 // Flags: cflags_engine in configure.py (GC/2.7).
 //
-// EQUIVALENT: retail writes the header through bitfields; here the same bits
-// are written with masks.
+// EQUIVALENT: same writes; retail widens the flag2 argument once more.
 
 #include "ig/ig_arena_chunk.h"
 
