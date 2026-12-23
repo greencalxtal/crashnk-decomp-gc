@@ -2932,3 +2932,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_10274c.cpp` | `fn_1_102F00` | 88 | 95.2 | argument register move order differs |
 | `rel/rel_103174.cpp` | `fn_1_1031B8` | 280 | 78.7 | handle built with portable shifts instead of retail stack halfword pair |
 | `rel/rel_103348.cpp` | `fn_1_103348` | 56 | 76.7 | handle split with portable shifts instead of retail stack halfword loads |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E4454` | 152 | 97.1 | font-tag early return compiles to one beq where retail has bne over an unconditional branch |
+| `rel/rel_1e41f4.cpp` | `fn_1_1E459C` | 576 | 99.6 | register allocation and one reversed compare operand order |

@@ -14534,7 +14534,7 @@ rel/twins/t_1e39b8.cpp:
 rel/rel_1e39e8.cpp:
 	.text       start:0x001E39E8 end:0x001E3FAC
 
-auto/tu_1e3fac.cpp:
+rel/rel_1e3fac.cpp:
 	.text       start:0x001E3FAC end:0x001E4194
 
 rel/twins/t_1e4194.cpp:
@@ -14548,7 +14548,7 @@ rel/twins/t_1e41b4.cpp:
 rel/rel_1e41e4.cpp:
 	.text       start:0x001E41E4 end:0x001E41F4
 
-auto/tu_1e41f4.cpp:
+rel/rel_1e41f4.cpp:
 	.text       start:0x001E41F4 end:0x001E47DC
 
 rel/twins/t_1e47dc.cpp:
