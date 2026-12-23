@@ -3188,3 +3188,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_14bc30.cpp` | `fn_1_14BC30` | 536 | 90.4 | register allocation differs (retail reloads self->0 and self->8 per block, mwcc CSEs them); semantics identical |
 | `rel/rel_2ff58.cpp` | `fn_1_2FF58` | 300 | 25.0 | writes bits one at a time; retail copies byte chunks from a byte-swapped stack word, so the instruction sequence differs |
 | `rel/rel_30260.cpp` | `fn_1_30260` | 156 | 97.2 | one instruction short: retail reloads the timer pointer from the object before the store; the compiled version reuses it |
+| `rel/rel_3008c.cpp` | `fn_1_3008C` | 412 | 31.2 | writes bits one at a time; retail copies byte chunks from a byte-swapped stack word, so the instruction sequence differs |
