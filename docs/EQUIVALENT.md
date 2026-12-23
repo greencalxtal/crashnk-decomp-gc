@@ -3772,3 +3772,10 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80086020.cpp` | `SIControlSteering` | 160 | 77.9 | register assignment for the flags and the interrupt level (r30/r31 swaps) |
 | `sdk/sdk_80086020.cpp` | `fn_800866C8` | 76 | 51.1 | retail prologue is stwu before mflr with a 16-byte frame, and the second lfs is scheduled before the second mr; compiled uses a 24-byte frame |
 | `sdk/sdk_80086020.cpp` | `fn_80086714` | 136 | 51.7 | virtual slots are reached through a cast-based vtable access; the retail call sequence is the same but the prologue frame differs |
+| `rel/rel_1c886c.cpp` | `fn_1_1C886C` | 288 | 98.8 | loop keeps the list and index in other registers (r26/r27 swapped), instruction order differs; same calls and stores |
+| `rel/rel_1c8a20.cpp` | `fn_1_1C8A20` | 1804 | 84.6 | retail repeats the list build four times with its own locals and register assignment; ours shares one helper for the four passes, same calls, stores and reader close |
+| `rel/rel_1c93f0.cpp` | `fn_1_1C93F0` | 528 | 63.2 | register allocation and branch layout differ; the retail dead block after the first null test is not emitted; same calls, refcount releases and order |
+| `rel/rel_1c9658.cpp` | `fn_1_1C9658` | 336 | 57.8 | loop shape and register use differ (retail reloads the count per table, scans with a stride register); same lookups, same order and results |
+| `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 68.1 | retail keeps the result in r31 and branches around it; the compare and strcmp are the same |
+| `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | retail has an unreachable store after its unconditional branch that is not emitted; the float limits, the zero store and the registration call are the same |
+| `rel/rel_1c9874.cpp` | `fn_1_1C9874` | 384 | 78.5 | retail reads first+0x14 without a null check (shortcut, guarded here) and register allocation differs; same calls, tag and refcount releases |
