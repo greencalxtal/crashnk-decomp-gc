@@ -3928,3 +3928,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2eb680.cpp` | `fn_1_2EBE08` | 684 | 15.9 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | mwcc emits rlwinm with a byte mask for the flag store where retail uses srwi; three compare forms tried, none matched |
+| `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 88.8 | the .tga/.png cut branches are laid out differently from retail (extra compare blocks), not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 78.8 | the switch on the record kind is ordered differently (retail tests 6 then the 2/10 arms) and the 0x1040 buffer block is scheduled apart; not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 91.4 | the cache store and the p==NULL path are merged differently by mwcc than retail; not chased |
