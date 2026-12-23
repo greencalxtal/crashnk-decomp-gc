@@ -3019,3 +3019,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2531e4.cpp` | `fn_1_253A20` | 176 | 90.9 | register allocation around the statics base |
 | `rel/rel_2531e4.cpp` | `fn_1_253AD0` | 484 | 76.7 | member destructors written flat, retail has nested inline null checks |
 | `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 70.0 | retail unrolls the first copy loop by 8 (audit offsets 0x8..0x4c are that unroll); same elements copied |
+| `rel/rel_2530dc.cpp` | `fn_1_2530DC` | 132 | 85.6 | loop register/scheduling differences only |
