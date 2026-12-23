@@ -3194,3 +3194,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_16ba30.cpp` | `fn_1_16BA30` | 1216 | 96.0 | same code; mwcc register allocation in the inlined bit writer differs |
 | `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
+| `rel/rel_13fb60.cpp` | `fn_1_13FB60` | 600 | 87.0 | table (re)allocation; same calls, stores and control flow; register allocation and base folding differ |
+| `rel/rel_13fb60.cpp` | `fn_1_13FDB8` | 388 | 57.1 | archive init; same struct copies and calls; retail copies the callback structs in 8-byte loops through a base register, ours copies some word by word |
+| `rel/rel_13fb60.cpp` | `fn_1_13FF3C` | 444 | 82.0 | shutdown; same frees in the same order; retail addresses vv.mem through a separate base register |
+| `rel/rel_13fb60.cpp` | `fn_1_1400F8` | 1040 | 67.3 | archive open; same calls, reads, error codes and stores; retail keeps &vv.disk in r29 and data base in r30, ours folds into displacements |
+| `rel/rel_13fb60.cpp` | `fn_1_140508` | 220 | 75.9 | archive close; same calls and stores; retail reaches disk and cache callbacks through a member base register |
+| `rel/rel_13fb60.cpp` | `fn_1_1405E4` | 636 | 77.4 | file open (lowercase, crc32, name table scan); same code; retail recomputes the handle address from the files base per store, ours folds it into displacements |
+| `rel/rel_13fb60.cpp` | `fn_1_1408C8` | 824 | 90.6 | block load through the aux buffer, block cache and disk; same calls, counters and return values; register allocation differs |

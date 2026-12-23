@@ -9221,7 +9221,10 @@ rel/rel_13f77c.cpp:
 	.text       start:0x0013F77C end:0x0013F804
 
 auto/tu_13f804.cpp:
-	.text       start:0x0013F804 end:0x00140C00
+	.text       start:0x0013F804 end:0x0013FB60
+
+rel/rel_13fb60.cpp:
+	.text       start:0x0013FB60 end:0x00140C00
 
 rel/rel_140c00.cpp:
 	.text       start:0x00140C00 end:0x00141A78
