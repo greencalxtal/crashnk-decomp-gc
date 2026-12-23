@@ -27,7 +27,7 @@ Build `tools/diffcheck/` that, for an `Equivalent(...)` unit (or one function):
 Deliverables:
 - `python3 tools/diffcheck/run.py --unit <unit> | --function <name> | --all-equivalent [--seeds N]`,
   machine-readable output (`--json`) plus a short text summary.
-- `docs/DIFFCHECK.md`: method, limits, and the result of `--all-equivalent`
+- The header of `tools/diffcheck/run.py`: method, limits, and the result of `--all-equivalent`
   (counts per state and the list of `different` functions, with unit and
   first difference). Do not fix the different functions here: list them.
 - Factory wiring, off by default: in `tools/factory/integrate.py`, an
