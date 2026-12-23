@@ -76,6 +76,7 @@ extern void* lbl_1_bss_84C0;
 extern void* lbl_1_bss_8904;
 extern void* lbl_1_bss_967C;
 extern void* lbl_1_bss_B834;
+extern char lbl_1_data_37E8;
 
 void fn_1_13A2DC(void* buf, s32 n, const char* fmt, ...);
 void fn_1_1698D0(void* manager, void* object);
@@ -399,7 +400,7 @@ extern "C" u32 fn_1_30D14(Ent* self) {
     (void)self;
     s32 mgr = lbl_1_bss_2B3D4;
     char buf[0x100];
-    fn_1_13A2DC(buf, 0x100, "%s-anim-cam", fn_1_AE5EC(FLD(s32, lbl_1_bss_27C0, 0x50)));
+    fn_1_13A2DC(buf, 0x100, &lbl_1_data_37E8, fn_1_AE5EC(FLD(s32, lbl_1_bss_27C0, 0x50)));
     if (fn_1_AAAC0(mgr, buf) == -1) {
         return 0;
     }
