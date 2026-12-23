@@ -11389,25 +11389,25 @@ rel/twins/t_18a2ac.cpp:
 rel/twins/t_18a368.cpp:
 	.text       start:0x0018A368 end:0x0018A390
 
-auto/tu_18a390.cpp:
+rel/rel_18a390.cpp:
 	.text       start:0x0018A390 end:0x0018A4E4
 
 rel/twins/t_18a4e4.cpp:
 	.text       start:0x0018A4E4 end:0x0018A538
 
-auto/tu_18a538.cpp:
+rel/rel_18a538.cpp:
 	.text       start:0x0018A538 end:0x0018A790
 
 rel/twins/t_18a790.cpp:
 	.text       start:0x0018A790 end:0x0018A7B8
 
-auto/tu_18a7b8.cpp:
+rel/rel_18a7b8.cpp:
 	.text       start:0x0018A7B8 end:0x0018A90C
 
 rel/twins/t_18a90c.cpp:
 	.text       start:0x0018A90C end:0x0018A960
 
-auto/tu_18a960.cpp:
+rel/rel_18a960.cpp:
 	.text       start:0x0018A960 end:0x0018AB7C
 
 rel/twins/t_18ab7c.cpp:
@@ -11416,7 +11416,7 @@ rel/twins/t_18ab7c.cpp:
 rel/twins/t_18ac14.cpp:
 	.text       start:0x0018AC14 end:0x0018AC3C
 
-auto/tu_18ac3c.cpp:
+rel/rel_18ac3c.cpp:
 	.text       start:0x0018AC3C end:0x0018AD90
 
 rel/twins/t_18ad90.cpp:
@@ -11425,19 +11425,19 @@ rel/twins/t_18ad90.cpp:
 rel/twins/t_18ade4.cpp:
 	.text       start:0x0018ADE4 end:0x0018AEBC
 
-auto/tu_18aebc.cpp:
+rel/rel_18aebc.cpp:
 	.text       start:0x0018AEBC end:0x0018AF94
 
 rel/twins/t_18af94.cpp:
 	.text       start:0x0018AF94 end:0x0018AFBC
 
-auto/tu_18afbc.cpp:
+rel/rel_18afbc.cpp:
 	.text       start:0x0018AFBC end:0x0018B108
 
 rel/twins/t_18b108.cpp:
 	.text       start:0x0018B108 end:0x0018B16C
 
-auto/tu_18b16c.cpp:
+rel/rel_18b16c.cpp:
 	.text       start:0x0018B16C end:0x0018B1E4
 
 rel/twins/t_18b1e4.cpp:
@@ -11446,7 +11446,7 @@ rel/twins/t_18b1e4.cpp:
 rel/twins/t_18b27c.cpp:
 	.text       start:0x0018B27C end:0x0018B2A4
 
-auto/tu_18b2a4.cpp:
+rel/rel_18b2a4.cpp:
 	.text       start:0x0018B2A4 end:0x0018B3F8
 
 rel/twins/t_18b3f8.cpp:
@@ -11455,13 +11455,13 @@ rel/twins/t_18b3f8.cpp:
 rel/twins/t_18b44c.cpp:
 	.text       start:0x0018B44C end:0x0018B524
 
-auto/tu_18b524.cpp:
+rel/rel_18b524.cpp:
 	.text       start:0x0018B524 end:0x0018B634
 
 rel/twins/t_18b634.cpp:
 	.text       start:0x0018B634 end:0x0018B65C
 
-auto/tu_18b65c.cpp:
+rel/rel_18b65c.cpp:
 	.text       start:0x0018B65C end:0x0018B7B0
 
 rel/twins/t_18b7b0.cpp:
