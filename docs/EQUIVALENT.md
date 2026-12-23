@@ -3594,3 +3594,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A1F64` | 132 | 39.8 | start code shared with fn_801A1EDC through stmStart with limit 0xFFFF |
 | `cri/cri_801a1644.cpp` | `fn_801A1FE8` | 28 | 41.4 | null-file test written as an early return |
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
+| `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
+| `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
