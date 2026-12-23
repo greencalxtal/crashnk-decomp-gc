@@ -3525,3 +3525,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e00f0.cpp` | `fn_1_1E00F0` | 372 | 94.4 | equivalent, not byte-matched: compiler rematerialises lis/addi address constants instead of keeping the base in r31 |
 | `rel/rel_1e03a8.cpp` | `fn_1_1E03A8` | 300 | 70.2 | equivalent, not byte-matched: temporaries and register order differ from retail |
 | `rel/rel_1e09a0.cpp` | `fn_1_1E09A0` | 300 | 70.2 | equivalent, not byte-matched: same shape as fn_1_1E03A8, temporaries and register order differ |
+| `rel/rel_1e0b24.cpp` | `fn_1_1E0B24` | 1140 | 84.9 | equivalent, not byte-matched: push/pop list helpers and register reuse across calls differ from retail |
