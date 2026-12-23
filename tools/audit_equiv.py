@@ -404,6 +404,25 @@ def tested_bits(ins):
     return bits
 
 
+def split_addis(insns):
+    """{insn: k} for both halves of `addi rD, rB, sym@l` + `addi rX, rD, k`:
+    our object's spelling of retail's single `addi rX, rBase, k`."""
+    out = {}
+    for i, head in enumerate(insns):
+        if not any(r[0] == "ADDR16_LO" for r in head.relocs):
+            continue
+        d = first_reg(head.ops)
+        for ins in insns[i + 1:]:
+            k = immediate(ins.ops)
+            if base_mnemonic(ins.mnem) == "addi" and not ins.relocs \
+                    and k is not None and registers(ins.ops)[1:] == [d]:
+                out[head] = out[ins] = k
+                break
+            if ins.call or first_reg(ins.ops) == d:
+                break
+    return out
+
+
 def align(a, b):
     ta = [i.token for i in a]
     tb = [i.token for i in b]
@@ -818,6 +837,7 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
                 f"retail {key[0]}({fmt_args(key[1])}) x{rconst[key]}: {what}")
 
     same_calls = rcalls == mcalls
+    split = split_addis(mine)
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
@@ -846,8 +866,11 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
         elif mnem in ("addi", "subi", "addic"):
             regs = registers(r.ops) + registers(m.ops)
             if 1 not in regs:
-                ri, mi = immediate(r.ops), immediate(m.ops)
-                if ri is not None and mi is not None and ri != mi:
+                ri, mi = immediate(r.ops), split.get(m, immediate(m.ops))
+                # the pairing may land on another symbol's address or on the
+                # wrong copy of a split: any split with retail's offset will do
+                explained = (m.relocs or m in split) and ri in split.values()
+                if ri is not None and mi is not None and ri != mi and not explained:
                     add("addi_diff", f"aligned {r.mnem}: retail {ri:#x}, ours {mi:#x}")
         elif mnem in ("cmpwi", "cmplwi", "cmpw", "cmplw"):
             ri, mi = immediate(r.ops), immediate(m.ops)
