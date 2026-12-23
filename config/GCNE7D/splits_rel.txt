@@ -7845,13 +7845,13 @@ rel/rel_f71ac.cpp:
 rel/rel_f75c8.cpp:
 	.text       start:0x000F75C8 end:0x000F765C
 
-auto/tu_0f765c.cpp:
+rel/rel_f765c.cpp:
 	.text       start:0x000F765C end:0x000F7710
 
 rel/rel_f7710.cpp:
 	.text       start:0x000F7710 end:0x000F7748
 
-auto/tu_0f7748.cpp:
+rel/rel_f7748.cpp:
 	.text       start:0x000F7748 end:0x000F8650
 
 rel/rel_f8650.cpp:
