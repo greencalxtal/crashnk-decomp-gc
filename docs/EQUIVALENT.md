@@ -3249,3 +3249,5 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a9c8.cpp` | `OSGetConsoleType` | 40 | 57.0 | branch layout differs from retail |
 | `sdk/sdk_8017a9c8.cpp` | `ClearArena_8017AA38` | 296 | 0.0 | saved-region branches reordered; same stores and memset calls, different instruction order |
 | `sdk/sdk_8017a9c8.cpp` | `InquiryCallback_8017AB60` | 60 | 0.0 | compare written as an if/else, retail uses the same stores with a different branch layout |
+| `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
+| `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |

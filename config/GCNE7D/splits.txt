@@ -12433,6 +12433,9 @@ sdk/sdk_8017a668.cpp:
 sdk/sdk_8017a9c8.cpp:
 	.text       start:0x8017A9C8 end:0x8017AB9C
 
+sdk/sdk_8017b194.cpp:
+	.text       start:0x8017B194 end:0x8017B1EC
+
 sdk/os/OSAlarm.c:
 	.text       start:0x8017B358 end:0x8017BA08
 	.sbss       start:0x80297898 end:0x802978A0
