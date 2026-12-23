@@ -6,6 +6,10 @@
 typedef float Mtx34[3][4];
 typedef float Mtx43[4][3];
 
+struct Mtx34Box {
+    float m[3][4];
+};
+
 struct Hk787Motion {
     void* vt;               // 0x000
     unsigned char pad04[0x2C];
@@ -20,7 +24,7 @@ struct Hk787Motion {
     float prev[3][4];       // 0x0B0
     float rot[4][3];        // 0x0E0
     unsigned char pad110[0x10];
-    float out[3][4];        // 0x120
+    Mtx34Box out;           // 0x120
     unsigned char pad150[0x60];
     float dt;               // 0x1B0
     unsigned char pad1b4[0x0C];
@@ -38,7 +42,6 @@ struct Hk787Motion {
 extern "C" {
 void fn_1_2F2114(void* rot, void* quat);
 void fn_1_2F1AE4(Mtx34 d, const Mtx43 a, const Mtx34 b);
-void fn_1_2396A0(void* dst, const void* src, unsigned int n);
 }
 
 extern "C" void fn_1_290890(Hk787Motion* self) {
@@ -46,8 +49,8 @@ extern "C" void fn_1_290890(Hk787Motion* self) {
     self->rot[3][0] = self->pos[0];
     self->rot[3][1] = self->pos[1];
     self->rot[3][2] = self->pos[2];
-    Mtx34 prod;
-    fn_1_2F1AE4(prod, self->rot, self->prev);
-    fn_1_2396A0(self->out, prod, sizeof(Mtx34));
+    Mtx34Box prod;
+    fn_1_2F1AE4(prod.m, self->rot, self->prev);
+    self->out = prod;
     self->counter++;
 }

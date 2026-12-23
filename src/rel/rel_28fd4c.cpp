@@ -26,10 +26,13 @@ struct Obj28FD4C {
 
 extern "C" {
 extern char lbl_1_data_33E84;
+extern char lbl_1_data_3CF0;
 void fn_1_293C20(void* arr, const void* begin, const void* end);
 }
 
 extern "C" Obj28FD4C* fn_1_28FD4C(Obj28FD4C* self, const Src28FD4C* src) {
+    // Retail stores the base vtable first; the overwrite is kept to match it.
+    self->vt = &lbl_1_data_3CF0;
     self->vt = &lbl_1_data_33E84;
     self->w4 = src->w4;
     self->arr.cap = 0;

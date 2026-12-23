@@ -19,8 +19,10 @@ extern const float lbl_1_rodata_1B070;  // 1.0f
 
 extern "C" void fn_1_2909D8(Hk787Motion* self, float t) {
     float s = lbl_1_rodata_1B070 - t;
-    for (int i = 0; i < 3; i++) {
-        self->vel[i] *= s;
-        self->ang[i] *= s;
-    }
+    self->vel[0] *= s;
+    self->vel[1] *= s;
+    self->vel[2] *= s;
+    self->ang[0] *= s;
+    self->ang[1] *= s;
+    self->ang[2] *= s;
 }
