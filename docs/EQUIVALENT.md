@@ -3194,3 +3194,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_16ba30.cpp` | `fn_1_16BA30` | 1216 | 96.0 | same code; mwcc register allocation in the inlined bit writer differs |
 | `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
+| `rel/rel_149a1c.cpp` | `fn_1_149A4C` | 484 | 96.5 | register allocation in inlined node construction; 2 extra instructions |
+| `rel/rel_149a1c.cpp` | `fn_1_149C30` | 1092 | 94.2 | register allocation in inlined node construction; 6 extra instructions |
+| `rel/rel_149a1c.cpp` | `fn_1_14A074` | 456 | 98.2 | register allocation in inlined node construction; retail has a duplicated branch |
+| `rel/rel_149a1c.cpp` | `fn_1_14A23C` | 580 | 99.2 | register allocation in inlined node construction |
+| `rel/rel_149a1c.cpp` | `fn_1_14A480` | 344 | 90.9 | register allocation in inlined node construction; 2 extra instructions |
