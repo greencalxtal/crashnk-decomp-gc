@@ -3830,3 +3830,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 99.2 | register allocation differs, same call and offsets |
 | `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 90.0 | loop scheduling and register choice differ, same releases and zeroing |
 | `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 96.7 | register allocation differs in the vtable loop, same calls |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EECB8` | 828 | 67.7 | slot clear loop indexes with an induction pointer in retail, here indexed, same stores |
+| `rel/rel_1eecb8.cpp` | `fn_1_1EEFF4` | 104 | 88.1 | register allocation differs, same calls |
