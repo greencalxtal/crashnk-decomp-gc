@@ -3547,3 +3547,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_144d74.cpp` | `fn_1_144D74` | 432 | 72.2 | loop and branch layout differ; same vtable calls, flag handling and sums |
 | `rel/rel_144d74.cpp` | `fn_1_144F24` | 84 | 88.5 | register allocation differs; same two slot calls |
 | `rel/rel_144d74.cpp` | `fn_1_144F78` | 188 | 72.1 | release order and register use differ; same calls and state updates |
+| `rel/rel_145170.cpp` | `fn_1_145170` | 48 | 99.2 | one-slot forwarder, the frame differs by a few bytes of prologue; same call |
+| `rel/rel_145170.cpp` | `fn_1_1451A0` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_1451D0` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_145200` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_145230` | 148 | 92.0 | loop rotation and the strcpy argument registers differ; same replacement |
+| `rel/rel_145170.cpp` | `fn_1_1452C4` | 48 | 99.2 | one-slot forwarder, prologue differs; same call |
+| `rel/rel_145170.cpp` | `fn_1_1452F4` | 172 | 87.8 | the strlen and fmt call order is kept; register use differs |
+| `rel/rel_145170.cpp` | `fn_1_1453A0` | 56 | 99.3 | prologue differs; same counter reset and call |
+| `rel/rel_145170.cpp` | `fn_1_1453D8` | 56 | 99.3 | prologue differs; same counter reset and call |
+| `rel/rel_145170.cpp` | `fn_1_145410` | 84 | 87.0 | register use differs; same counter update and call |
+| `rel/rel_145170.cpp` | `fn_1_145464` | 84 | 87.0 | register use differs; same counter update and call |
+| `rel/rel_145170.cpp` | `fn_1_1454B8` | 112 | 99.3 | register use differs; same calls and stores |
