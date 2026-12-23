@@ -3150,3 +3150,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
+| `rel/rel_1787bc.cpp` | `fn_1_1787BC` | 376 | 54.3 | words serialised to big-endian bytes for portability, register allocation and code shape |
+| `rel/rel_1787bc.cpp` | `fn_1_178934` | 108 | 96.3 | register allocation |
