@@ -2929,3 +2929,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DDF1C` | 328 | 90.6 | register allocation and store order in the two descriptor setups differ |
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 87.7 | float register allocation and scheduling of the quad corners differ |
 | `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 92.3 | self and fx get each others saved register |
+| `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
