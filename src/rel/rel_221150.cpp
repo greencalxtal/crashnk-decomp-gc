@@ -44,6 +44,7 @@ static inline void releaseAt(void* base, u32 off) {
     if (m) m->release();
 }
 
+#pragma dont_inline on
 extern "C" void* fn_1_221220(Obj221* self, s32 flags) {
     if (!self) return self;
     self->vt = lbl_1_data_32454;
@@ -68,6 +69,7 @@ extern "C" void* fn_1_221220(Obj221* self, s32 flags) {
     if ((short)flags > 0) __dl__8igObjectFPv(self);
     return self;
 }
+#pragma dont_inline reset
 
 extern "C" void* fn_1_221150() {
     Obj221* o = (Obj221*)__nw__8igObjectFUlP12igMemoryPool(0x80, 0);
