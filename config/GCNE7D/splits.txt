@@ -12479,6 +12479,9 @@ sdk/exi/EXIBios.c:
 	.sdata      start:0x80297478 end:0x80297480
 	.sbss       start:0x80297928 end:0x80297930
 
+sdk/sdk_80184850.cpp:
+	.text       start:0x80184850 end:0x80184BEC
+
 sdk/dsp/dsp_task.c:
 	.text       start:0x80184E14 end:0x80185698
 	.data       start:0x8022BEB8 end:0x8022BFF8

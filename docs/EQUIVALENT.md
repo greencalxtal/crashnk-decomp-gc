@@ -3168,3 +3168,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1787bc.cpp` | `fn_1_178934` | 108 | 96.3 | register allocation |
 | `rel/rel_178a14.cpp` | `fn_1_178A14` | 56 | 61.2 | retail forms an address register per record; ours stores from one base |
 | `rel/rel_178a14.cpp` | `fn_1_178A4C` | 88 | 68.6 | retail forms an address register per record; ours stores from one base |
+| `sdk/sdk_80184850.cpp` | `WriteUARTN` | 540 | 99.2 | register allocation of the EXI poll result and the send loop (116/135 instructions exact after 3 attempts: globals, stack slot order, temp) |
