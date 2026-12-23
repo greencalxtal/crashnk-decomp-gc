@@ -3487,3 +3487,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_190a3c.cpp` | `fn_1_190A3C` | 208 | 78.8 | register allocation and frame differ (same calls and stores in the same order) |
 | `rel/rel_190bb4.cpp` | `fn_1_190BB4` | 332 | 87.0 | register allocation and stack frame differ (same calls, offsets, refcount order) |
 | `rel/rel_190f70.cpp` | `fn_1_190F70` | 332 | 86.6 | register allocation and stack frame differ (same calls, offsets, refcount order) |
+| `rel/rel_1914d8.cpp` | `fn_1_1914D8` | 340 | 76.3 | retail addi carries the 0x3F0 table offset; mwcc folds it into the reloc addend, same ops otherwise |
+| `rel/rel_1921e4.cpp` | `fn_1_1921E4` | 340 | 76.3 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise |
+| `rel/rel_191e0c.cpp` | `fn_1_191E0C` | 692 | 74.9 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise (three 0xB20/0x21C/0x230 table offsets) |
+| `rel/rel_192b18.cpp` | `fn_1_192B18` | 704 | 75.3 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise (three 0x21C/0x230/0xB8C table offsets) |
+| `rel/rel_1917f4.cpp` | `fn_1_1917F4` | 332 | 81.0 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
+| `rel/rel_191bb0.cpp` | `fn_1_191BB0` | 332 | 80.6 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
+| `rel/rel_192500.cpp` | `fn_1_192500` | 332 | 81.0 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
+| `rel/rel_1928bc.cpp` | `fn_1_1928BC` | 332 | 80.6 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
+| `rel/rel_191680.cpp` | `fn_1_191680` | 204 | 76.7 | retail reloads the cached entry through a register copy; same calls and stores |
+| `rel/rel_19238c.cpp` | `fn_1_19238C` | 204 | 76.7 | retail reloads the cached entry through a register copy; same calls and stores |
