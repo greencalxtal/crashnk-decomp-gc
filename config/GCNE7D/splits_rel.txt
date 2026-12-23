@@ -19458,12 +19458,15 @@ rel/twins/t_252ac4.cpp:
 	.text       start:0x00252AC4 end:0x00252AD4
 
 auto/tu_252ad4.cpp:
-	.text       start:0x00252AD4 end:0x00253160
+	.text       start:0x00252AD4 end:0x002530DC
+
+rel/rel_2530dc.cpp:
+	.text       start:0x002530DC end:0x00253160
 
 rel/rel_253160.cpp:
 	.text       start:0x00253160 end:0x002531E4
 
-auto/tu_2531e4.cpp:
+rel/rel_2531e4.cpp:
 	.text       start:0x002531E4 end:0x00253FE0
 
 rel/twins/t_253fe0.cpp:

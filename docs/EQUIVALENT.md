@@ -3013,3 +3013,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
 | `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
+| `rel/rel_2531e4.cpp` | `fn_1_2531E4` | 132 | 85.6 | loop register/scheduling differences only |
+| `rel/rel_2531e4.cpp` | `fn_1_253268` | 132 | 85.9 | loop register/scheduling differences only |
+| `rel/rel_2531e4.cpp` | `fn_1_2532EC` | 1844 | 90.1 | frame and register allocation; rodata string addresses hoisted differently |
+| `rel/rel_2531e4.cpp` | `fn_1_253A20` | 176 | 90.9 | register allocation around the statics base |
+| `rel/rel_2531e4.cpp` | `fn_1_253AD0` | 484 | 76.7 | member destructors written flat, retail has nested inline null checks |
+| `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 70.0 | retail unrolls the first copy loop by 8 (audit offsets 0x8..0x4c are that unroll); same elements copied |
