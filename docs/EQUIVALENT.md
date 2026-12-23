@@ -3837,3 +3837,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_19d7bc.cpp` | `fn_1_19D7BC` | 324 | 83.9 | register allocation and instruction order differ; same calls, arguments and stores |
 | `rel/rel_19d9a4.cpp` | `fn_1_19D9A4` | 452 | 89.4 | register allocation and instruction order differ; same calls, arguments and stores |
 | `rel/rel_19db90.cpp` | `fn_1_19DB90` | 340 | 84.7 | register allocation and instruction order differ; same calls, arguments and stores |
+| `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 96.3 | register allocation and instruction order differ; same calls, arguments and stores |
