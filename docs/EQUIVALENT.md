@@ -3182,3 +3182,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22b820.cpp` | `vvLightStateSetList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_22b9c0.cpp` | `fn_1_22B9C0` | 192 | 57.2 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_16874c.cpp` | `fn_1_16874C` | 280 | 96.3 | register allocation (r4/r5) and address folding in the node-ring loop |
+| `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
