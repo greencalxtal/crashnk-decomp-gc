@@ -3826,3 +3826,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
 | `ig/ig_800ef240.cpp` | `fn_800EF240` | 868 | 95.1 | same logic; register allocation and block layout differ |
 | `ig/ig_800ef700.cpp` | `fn_800EF730` | 100 | 64.1 | retail addresses both handles off one bss base; C names each symbol |
+| `ig/ig_800efb44.cpp` | `fn_800EFB44` | 340 | 96.2 | retail keeps the string table base in r31; C rematerialises it |
