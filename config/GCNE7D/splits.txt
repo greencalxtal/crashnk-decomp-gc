@@ -12440,8 +12440,23 @@ sdk/ax/AXVPB.c:
 main/twins/t_8017a420.cpp:
 	.text       start:0x8017A420 end:0x8017A42C
 
+sdk/sdk_8017a42c.cpp:
+	.text       start:0x8017A42C end:0x8017A664
+
 main/twins/t_8017a664.cpp:
 	.text       start:0x8017A664 end:0x8017A668
+
+sdk/sdk_8017a668.cpp:
+	.text       start:0x8017A668 end:0x8017A9C8
+
+sdk/sdk_8017a9c8.cpp:
+	.text       start:0x8017A9C8 end:0x8017AB9C
+
+sdk/sdk_8017af14.cpp:
+	.text       start:0x8017AF14 end:0x8017B194
+
+sdk/sdk_8017b194.cpp:
+	.text       start:0x8017B194 end:0x8017B1EC
 
 sdk/os/OSAlarm.c:
 	.text       start:0x8017B358 end:0x8017BA08

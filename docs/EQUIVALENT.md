@@ -3431,3 +3431,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_19014c.cpp` | `fn_1_19014C` | 332 | 97.7 | bss base register differs from retail (r12 base); same calls and arguments |
 | `rel/rel_1903a8.cpp` | `fn_1_1903A8` | 904 | 79.2 | the four text-registration blocks are one static helper here; retail inlines each block, so the instruction layout and register use differ |
 | `rel/rel_1903a8.cpp` | `fn_1_190730` | 188 | 86.2 | retail reads obj+globals offset before the null test; C returns 0 for a null object; register choice differs |
+| `sdk/sdk_8017a42c.cpp` | `__AXSetPBDefault` | 60 | 99.6 | retail stores fields in reverse order and does not touch lpf; C order differs |
+| `sdk/sdk_8017a42c.cpp` | `fn_8017A468` | 508 | 27.6 | zero loops and the per-voice link loop are written as C loops, not the retail unrolled 8-word stores; the inlined __AXSetPBDefault is a call here |
+| `sdk/sdk_8017a668.cpp` | `AXSetVoiceAddr` | 272 | 88.0 | word copy loops are unrolled differently; asserts dropped |
+| `sdk/sdk_8017a9c8.cpp` | `__AXGetCurrentProfile` | 72 | 49.4 | mod and the index reload order differ from retail |
+| `sdk/sdk_8017a9c8.cpp` | `OSGetConsoleType` | 40 | 57.0 | branch layout differs from retail |
+| `sdk/sdk_8017a9c8.cpp` | `ClearArena_8017AA38` | 296 | 0.0 | saved-region branches reordered; same stores and memset calls, different instruction order |
+| `sdk/sdk_8017a9c8.cpp` | `InquiryCallback_8017AB60` | 60 | 0.0 | compare written as an if/else, retail uses the same stores with a different branch layout |
+| `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
+| `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
+| `sdk/sdk_8017af14.cpp` | `OSExceptionInit_8017AF14` | 640 | 0.0 | the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
