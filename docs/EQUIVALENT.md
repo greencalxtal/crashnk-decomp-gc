@@ -3150,3 +3150,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
+| `rel/rel_17384c.cpp` | `fn_1_17384C` | 860 | 55.5 | inline bit-field read compiles with different registers and copy-loop form; audit residue is retail stb post-increment copy vs indexed store |
+| `rel/rel_17384c.cpp` | `fn_1_173BA8` | 2676 | 58.1 | inline bit-field writes: register allocation and constant folding differ; audit residue (li 0/8/0xff order, lbz post-increment) is loop codegen, values traced against retail |
