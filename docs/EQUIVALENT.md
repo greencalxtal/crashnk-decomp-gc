@@ -3537,6 +3537,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_150a6c.cpp` | `fn_1_150C68` | 188 | 56.3 | same frame and register allocation difference as fn_1_150A6C; same single allocation path |
 | `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
 | `rel/rel_151148.cpp` | `fn_1_151148` | 308 | 67.2 | retail keeps the loop counters and state in callee-saved registers and reloads the drv pointer for the chain call; ours schedules the same calls with different registers |
-| `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 17.1 | retail unrolls the vector copies and uses other register allocation |
+| `rel/rel_2ad1e0.cpp` | `fn_1_2AD1E0` | 596 | 57.9 | register allocation and scheduling |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD434` | 976 | 51.4 | register allocation and scheduling; retail uninitialised w slots written as 0 |
 | `rel/rel_2ad1e0.cpp` | `fn_1_2AD804` | 4784 | 38.7 | register allocation, block sharing and scheduling in the MOPP interpreter |

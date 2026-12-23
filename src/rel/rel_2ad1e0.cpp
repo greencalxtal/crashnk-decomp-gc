@@ -83,7 +83,6 @@ u8 fn_1_2AD1E0(MoppRayVM* self, MoppMesh* mesh, MoppCode* code, const Vec4* star
                const Vec4* end, MoppHit* out) {
     MoppState state;
     Vec4 ray[2];
-    int i;
 
     self->mesh = mesh;
     self->code = code;
@@ -93,26 +92,42 @@ u8 fn_1_2AD1E0(MoppRayVM* self, MoppMesh* mesh, MoppCode* code, const Vec4* star
     state.offset[0] = 0;
     state.offset[1] = 0;
     state.offset[2] = 0;
-    for (i = 0; i < 3; i++) {
-        ray[0].v[i] = start->v[i] - code->info.v[i];
-        ray[1].v[i] = end->v[i] - code->info.v[i];
-    }
-    for (i = 0; i < 4; i++) {
-        self->start.v[i] = start->v[i];
-    }
-    for (i = 0; i < 4; i++) {
-        self->end.v[i] = end->v[i];
-    }
+    ray[0].v[0] = start->v[0] - code->info.v[0];
+    ray[1].v[0] = end->v[0] - code->info.v[0];
+    ray[0].v[1] = start->v[1] - code->info.v[1];
+    ray[1].v[1] = end->v[1] - code->info.v[1];
+    ray[0].v[2] = start->v[2] - code->info.v[2];
+    ray[1].v[2] = end->v[2] - code->info.v[2];
+    self->start.v[0] = start->v[0];
+    self->start.v[1] = start->v[1];
+    self->start.v[2] = start->v[2];
+    self->start.v[3] = start->v[3];
+    self->end.v[0] = end->v[0];
+    self->end.v[1] = end->v[1];
+    self->end.v[2] = end->v[2];
+    self->end.v[3] = end->v[3];
     self->invScale = 1.0f / self->code->info.v[3];
 
-    for (i = 0; i < 3; i++) {
-        if (end->v[i] - start->v[i] < 0.0f) {
-            self->hi[i] = 0;
-            self->lo[i] = 1;
-        } else {
-            self->lo[i] = 0;
-            self->hi[i] = 1;
-        }
+    if (end->v[0] - start->v[0] < 0.0f) {
+        self->hi[0] = 0;
+        self->lo[0] = 1;
+    } else {
+        self->lo[0] = 0;
+        self->hi[0] = 1;
+    }
+    if (end->v[1] - start->v[1] < 0.0f) {
+        self->hi[1] = 0;
+        self->lo[1] = 1;
+    } else {
+        self->lo[1] = 0;
+        self->hi[1] = 1;
+    }
+    if (end->v[2] - start->v[2] < 0.0f) {
+        self->hi[2] = 0;
+        self->lo[2] = 1;
+    } else {
+        self->lo[2] = 0;
+        self->hi[2] = 1;
     }
 
     self->hit = 0;
