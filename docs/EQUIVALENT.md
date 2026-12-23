@@ -3258,3 +3258,20 @@ near zero even for identical instruction sequences.
 | `rel/rel_169d44.cpp` | `fn_1_169D44` | 268 | 82.6 | float register allocation differs |
 | `rel/rel_169d44.cpp` | `fn_1_169E50` | 832 | 87.3 | same bit-append loop, register allocation differs |
 | `rel/rel_16a238.cpp` | `fn_1_16A300` | 1092 | 79.0 | register allocation and scheduling differ; one extra reload of the node array in the inlined list setup, which is the whole audit_equiv constant difference |
+| `ig/ig_80082268.cpp` | `fn_80082268` | 144 | 86.5 | frsqrte Newton steps in C; constants are loaded via lis/addi instead of sda21 and the tail branch order differs (76% instr-exact) |
+| `ig/ig_80082340.cpp` | `fn_80082340` | 68 | 87.1 | ctype upper-map loop in C; register allocation and loop shape differ |
+| `ig/ig_80082340.cpp` | `fn_80082384` | 68 | 87.1 | ctype lower-map loop in C; register allocation and loop shape differ |
+| `ig/ig_80082340.cpp` | `fn_800823C8` | 36 | 96.6 | SI callback store of 0xFF; retail loads -1 as a signed li (96% instr-exact) |
+| `ig/ig_80082340.cpp` | `fn_800823EC` | 132 | 75.9 | signed filter step; divide and clamp written out in C, branch order differs (76%) |
+| `ig/ig_80082340.cpp` | `fn_80082470` | 116 | 86.2 | unsigned filter step; clamp order and register use differ (86%) |
+| `ig/ig_80082340.cpp` | `fn_800824E4` | 388 | 29.3 | axis filter; byte copies and counter update written as C stores, retail uses lbz/stb in other registers (29%) |
+| `ig/ig_80082340.cpp` | `fn_80082668` | 280 | 0.0 | two-axis filter; byte-wise 16-bit flag tests instead of lhz/rlwinm, instruction count differs |
+| `ig/ig_80082340.cpp` | `fn_80082780` | 268 | 0.0 | per-frame SI poll; struct copies done byte-wise, not lwz/lhz, instruction count differs |
+| `ig/ig_80082340.cpp` | `fn_8008288C` | 416 | 0.0 | record init; defaults stored as byte loops, not the retail store sequence |
+| `ig/ig_80082340.cpp` | `fn_80082A2C` | 156 | 83.6 | channel reset loop; calls and loop register use differ (84%) |
+| `ig/ig_80082340.cpp` | `fn_80082AC8` | 456 | 0.0 | record claim; byte-wise copies and flag tests differ, instruction count differs |
+| `ig/ig_80082340.cpp` | `fn_80082C90` | 128 | 83.6 | record release; flag clear and handle reset differ in register use (84%) |
+| `ig/ig_80082340.cpp` | `fn_80082D10` | 212 | 68.3 | sample store with range checks; branch layout and return constants differ (68%) |
+| `ig/ig_80082340.cpp` | `fn_80082DE4` | 236 | 62.1 | status copy of four records; copy done by byte loop, not lwz/lhz (62%) |
+| `ig/ig_80082340.cpp` | `fn_80082ED0` | 204 | 58.1 | flag-check variant; branch layout differs (58%) |
+| `ig/ig_80082340.cpp` | `fn_80082F9C` | 208 | 58.5 | handle lookup; branch layout and return path differ (58%) |
