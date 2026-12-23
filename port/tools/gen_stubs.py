@@ -44,9 +44,11 @@ def sh(cmd):
     return subprocess.run(cmd, capture_output=True, text=True)
 
 
-def nm(path, extra=()):
-    r = sh(["nm", "-P", *extra, str(path)])
+def nm(paths, extra=()):
+    r = sh(["nm", "-P", *extra, *([paths] if isinstance(paths, str) else paths)])
     for line in r.stdout.splitlines():
+        if line.endswith(":"):   # "file:" header when several files are given
+            continue
         parts = line.split()
         if len(parts) >= 2:
             yield parts[0], parts[1], (int(parts[3], 16) if len(parts) > 3 else 0)
@@ -114,11 +116,17 @@ def target_exports(cxx, arch):
     return names
 
 
+def batches(objects, size=500):
+    """Argument lists for one nm/objdump run each: a run per object takes minutes."""
+    objects = [str(o) for o in objects]
+    return [objects[i:i + size] for i in range(0, len(objects), size)]
+
+
 def call_targets(objects, arch_is_32):
     """Symbols that some object calls (PLT32/PC32 relocation in a code section)."""
     calls, data_refs = set(), set()
-    for o in objects:
-        r = sh(["objdump", "-r", str(o)])
+    for batch in batches(objects):
+        r = sh(["objdump", "-r", *batch])
         sect = ""
         for line in r.stdout.splitlines():
             m = re.match(r"RELOCATION RECORDS FOR \[(.*)\]", line)
@@ -160,8 +168,8 @@ def main():
         sys.exit("gen_stubs: no object files found in " + args.objects_file)
 
     defined, undefined = set(), set()
-    for o in objs:
-        for n, t, _ in nm(o):
+    for batch in batches(objs):
+        for n, t, _ in nm(batch):
             if t == "U":
                 undefined.add(n)
             elif t in ("w", "v", "W", "V") and False:
