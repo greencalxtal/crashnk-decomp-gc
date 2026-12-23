@@ -3467,3 +3467,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_18cf18.cpp` | `fn_1_18CF18` | 228 | 93.0 | register allocation differs (r28/r31 and r3/r28 swapped; same calls, field offsets and stores) |
 | `rel/rel_18d0a4.cpp` | `fn_1_18D0A4` | 332 | 81.7 | register allocation differs (r10/r6, r10/r11 and r7/r8 swapped; same calls, refcount sequence and stores) |
 | `rel/rel_18d460.cpp` | `fn_1_18D460` | 332 | 81.1 | register allocation differs (r30/r0 and r5/r4 swapped; same calls, refcount sequence and stores) |
+| `rel/rel_193c08.cpp` | `fn_1_193C08` | 340 | 77.7 | same calls, offsets and refcount sequence as fn_1_18A390; register allocation and stack frame differ |
+| `rel/rel_193f60.cpp` | `fn_1_193F60` | 340 | 77.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ |
+| `rel/rel_194f7c.cpp` | `fn_1_194F7C` | 340 | 77.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ |
+| `rel/rel_194638.cpp` | `fn_1_194638` | 332 | 81.1 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ with the igCompoundMetaField getter |
+| `rel/rel_19427c.cpp` | `fn_1_19427C` | 332 | 81.7 | same calls, offsets and refcount sequence as the fn_1_18A390 shape; register allocation and stack frame differ with the igDataList getter and a NULL fifth slot |
+| `rel/rel_193db0.cpp` | `fn_1_193DB0` | 204 | 51.7 | same meta lookup, name, cache and fn_80056738 call; retail spills meta and index to saved registers, so the stack frame and register use differ |
+| `rel/rel_194108.cpp` | `fn_1_194108` | 204 | 51.7 | same as fn_1_193DB0 on the second meta object and cache; stack frame and register use differ |
+| `rel/rel_194894.cpp` | `fn_1_194894` | 1540 | 90.1 | seven registrations with the same calls, modes and refcount sequence; retail inlines the helper per block and allocates registers differently |
