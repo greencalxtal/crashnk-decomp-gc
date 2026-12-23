@@ -342,6 +342,9 @@ cflags_engine = [
     "-Iinclude",
 ]
 
+# zlib in main.dol is -O4,p (retail matches with it; the engine -O4 differs).
+cflags_zlib = [*cflags_base, "-sdata 0", "-sdata2 0", "-Iinclude"]
+
 # Dolphin SDK (2003 drop). Objects compiled by Nintendo with the 1.2.5n
 # family, *not* with the game's {2.5,2.6,2.7} compiler: the SDK pre-dates it
 # (see docs/SDK_TRANSFER.md "Phase 2 units"). Include dirs must be spelled
@@ -1977,6 +1980,14 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "ig/ig_80100988.cpp"),
             Equivalent("ig/ig_80082268.cpp"),
             Equivalent("ig/ig_80082340.cpp"),
+        ],
+    },
+    {
+        "lib": "zlib",
+        "mw_version": "GC/2.7",
+        "cflags": cflags_zlib,
+        "objects": [
+            Equivalent("zlib/zlib_8016338c.cpp"),
         ],
     },
     {
