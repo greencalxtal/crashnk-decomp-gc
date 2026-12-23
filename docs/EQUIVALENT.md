@@ -3829,3 +3829,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |
 | `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | mwcc emits rlwinm with a byte mask for the flag store where retail uses srwi; three compare forms tried, none matched |
 | `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 88.8 | the .tga/.png cut branches are laid out differently from retail (extra compare blocks), not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1AC4` | 320 | 78.8 | the switch on the record kind is ordered differently (retail tests 6 then the 2/10 arms) and the 0x1040 buffer block is scheduled apart; not chased |
+| `rel/rel_1b1ac4.cpp` | `fn_1_1B1C04` | 116 | 91.4 | the cache store and the p==NULL path are merged differently by mwcc than retail; not chased |
