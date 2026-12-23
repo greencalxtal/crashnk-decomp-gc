@@ -1903,13 +1903,13 @@ auto/tu_02f9b8.cpp:
 rel/twins/t_02ff50.cpp:
 	.text       start:0x0002FF50 end:0x0002FF58
 
-auto/tu_02ff58.cpp:
+rel/rel_2ff58.cpp:
 	.text       start:0x0002FF58 end:0x00030084
 
 rel/twins/t_030084.cpp:
 	.text       start:0x00030084 end:0x0003008C
 
-auto/tu_03008c.cpp:
+rel/rel_3008c.cpp:
 	.text       start:0x0003008C end:0x00030228
 
 rel/twins/t_030228.cpp:
@@ -1920,13 +1920,13 @@ rel/twins/t_030230.cpp:
 	.ctors      start:0x000000B0 end:0x000000B4
 	.bss        start:0x00009278 end:0x00009290
 
-auto/tu_030260.cpp:
+rel/rel_30260.cpp:
 	.text       start:0x00030260 end:0x000302FC
 
 rel/rel_302fc.cpp:
 	.text       start:0x000302FC end:0x00030368
 
-auto/tu_030368.cpp:
+rel/rel_30368.cpp:
 	.text       start:0x00030368 end:0x00030DB0
 
 rel/twins/t_030db0.cpp:
