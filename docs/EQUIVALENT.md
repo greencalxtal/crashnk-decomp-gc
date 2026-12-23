@@ -2874,3 +2874,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_1ecb94.cpp` | `fn_1_1ECBDC` | 276 | 95.1 | retail keeps the incoming self in r30 and a second copy in r31 for the base-class part of the constructor; same stores and calls |
 | `rel/rel_1eced0.cpp` | `fn_1_1ECFF0` | 480 | 99.0 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED3AC` | 444 | 99.1 | saved register assignment and load order of the pool, string base and meta object differ (same behaviour) |
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED568` | 388 | 98.8 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
