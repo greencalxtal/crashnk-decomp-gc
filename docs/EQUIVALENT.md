@@ -5317,3 +5317,17 @@ near zero even for identical instruction sequences.
 | `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
 | `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild; equivalent control flow, retail uses different release placement and register layout (audit: aligned call fn_800590E4 vs fn_80027B7C) |
 | `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 60.6 | path fetch via vtable slot 0xCC and separator cut; retail also reads obj+0xB4 before the store |
+| `ig/ig_80143b78.cpp` | `fn_80143B78` | 192 | 70.9 | not byte-matched, instruction schedule and register choice differ (match 70.9 pct) |
+| `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
+| `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |
+| `ig/ig_80144314.cpp` | `fn_80144314` | 204 | 93.7 | cache load and store order differs, 2 instructions long (match 93.7 pct) |
+| `ig/ig_80144668.cpp` | `fn_80144668` | 372 | 72.2 | release and null-check ordering in the 0x24 instance differs (match 72.2 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144990` | 116 | 69.4 | flag-select branch layout differs (match 69.4 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144A04` | 76 | 68.1 | flag-select branch layout differs (match 68.1 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144A50` | 108 | 69.4 | xor flag select compiled as another branch chain (match 69.4 pct) |
+| `ig/ig_80144b58.cpp` | `fn_80144B58` | 80 | 44.4 | float op scheduling and register swaps (match 44.4 pct) |
+| `ig/ig_80144ba8.cpp` | `fn_80144BA8` | 556 | 44.1 | mode switch layout and 27 register swaps, 9 instructions long (match 44.1 pct) |
+| `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
+| `ig/ig_80144f64.cpp` | `fn_80144F64` | 212 | 87.3 | loop register allocation and release order differ (match 87.3 pct) |
+| `ig/ig_80145038.cpp` | `fn_80145038` | 124 | 93.1 | tag load scheduled after the LR save, one instruction (match 93.1 pct) |
+| `ig/ig_801450b4.cpp` | `fn_801450B4` | 172 | 98.7 | register swaps in the copy loop (match 98.7 pct) |
