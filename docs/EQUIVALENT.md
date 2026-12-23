@@ -3246,3 +3246,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_287d60.cpp` | `fn_1_287DAC` | 192 | 46.9 | ctor store order and frame differ; same vptr writes, base calls and flag-gated fn_1_236F64 |
 | `rel/rel_287d60.cpp` | `fn_1_287E6C` | 36 | 64.4 | bit set/clear codegen (rlwimi vs and/or) differs; same two bit writes |
 | `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 60.5 | ctor frame and ceil loop codegen differ; same stores, sub-vector setup and ceil table fill |
+| `rel/rel_2881f8.cpp` | `fn_1_2881F8` | 524 | 42.7 | dtor frame and call order codegen differ; same vtable writes, member teardown and flag-gated delete |
+| `rel/rel_2881f8.cpp` | `fn_1_288404` | 288 | 74.8 | listener add codegen (loop, inlined compares) differs; same search, two vector inserts, back-link and virtual 0x5C call |
+| `rel/rel_2881f8.cpp` | `fn_1_288524` | 276 | 68.3 | listener remove codegen differs; same two searches, erases and element walk over the owner list |
