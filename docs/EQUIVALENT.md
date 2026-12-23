@@ -3127,3 +3127,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
 | `rel/rel_20d154.cpp` | `fn_1_20D154` | 468 | 99.0 | saved register allocation |
 | `rel/rel_20660c.cpp` | `fn_1_20660C` | 392 | 98.8 | same stores and releases; list-head store order and array-header release addressing differ |
+| `rel/rel_206ba0.cpp` | `fn_1_206BA0` | 436 | 98.9 | same stores and releases; array-header release addressing differs |
