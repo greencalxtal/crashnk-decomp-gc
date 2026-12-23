@@ -238,7 +238,8 @@ Channel* fn_1_17020C(Channel* self, short flag) {
 // Reads the packet header. Returns the payload size in bits, or 0 when the
 // packet is rejected (the stream is then emptied).
 u32 fn_1_170480(Channel* self, Stream* in) {
-    self->recvTime = lbl_1_bss_49064->time;
+    u32 now = lbl_1_bss_49064->time;
+    self->recvTime = now;
     u32 bits = in->end - in->pos;
     if (readValue(in, 8) != 1) {
         in->end = 0;
@@ -247,7 +248,7 @@ u32 fn_1_170480(Channel* self, Stream* in) {
     }
     u32 time = readValue(in, 24);
     if (self->synced)
-        fn_1_16A238(self->stats, bits >> 3, lbl_1_bss_49064->time, time + self->clockOffset);
+        fn_1_16A238(self->stats, bits >> 3, now, time + self->clockOffset);
     u32 sub = readValue(in, 7);
     u32 stamp = (time << 8) | sub;
     u8 flag = readBit(in);
