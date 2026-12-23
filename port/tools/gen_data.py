@@ -308,8 +308,8 @@ def main():
     if not objs:
         sys.exit("gen_data: no object files found in " + args.objects_file)
     defined, undefined = set(), set()
-    for o in objs:
-        for n, t, _ in nm(o):
+    for batch in gen_stubs.batches(objs):
+        for n, t, _ in nm(batch):
             if t == "U":
                 undefined.add(n)
             elif t not in ("w", "v"):
@@ -394,12 +394,8 @@ def main():
     # (a crash the first time the table is read). Walk the targets to a
     # closure, in the order the objects are emitted.
     pending = sorted(need)
-    done = set()
-    while pending:
-        n = pending.pop(0)
-        if n in done:
-            continue
-        done.add(n)
+    queued = set(pending)
+    for n in pending:   # grows while it is walked
         s = table.get(n)
         if s is None:
             skipped["no symbol info"].append(n)
@@ -415,7 +411,7 @@ def main():
         if s.module == "dol":
             siblings = dol_syms
         else:
-            siblings = sorted(rel_by_section.get(s.section, []))
+            siblings = rel_by_section.get(s.section, [])
         size = size_span(s, siblings)
         if s.module == "dol":
             if dol is None:
@@ -444,10 +440,12 @@ def main():
         if not raw:
             skipped["no file bytes"].append(n)
             continue
+        n_targets = len(w.targets)
         w.emit(s, raw, resolver)
         provided.append(n)
-        for target in w.targets:
-            if target not in done:
+        for target in list(w.targets)[n_targets:]:
+            if target not in queued:
+                queued.add(target)
                 pending.append(target)
 
     # 4. write the files
