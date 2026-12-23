@@ -3899,3 +3899,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_19d9a4.cpp` | `fn_1_19D9A4` | 452 | 89.4 | register allocation and instruction order differ; same calls, arguments and stores |
 | `rel/rel_19db90.cpp` | `fn_1_19DB90` | 340 | 84.7 | register allocation and instruction order differ; same calls, arguments and stores |
 | `rel/rel_19dd48.cpp` | `fn_1_19DD48` | 344 | 96.3 | register allocation and instruction order differ; same calls, arguments and stores |
+| `ig/ig_8003d11c.cpp` | `fn_8003D264` | 208 | 98.0 | retail keeps one extra register move around the current-thread call |
+| `ig/ig_8003d6d4.cpp` | `fn_8003D6D4` | 204 | 63.6 | retail keeps the data block base in a saved register; register allocation and prologue differ |
