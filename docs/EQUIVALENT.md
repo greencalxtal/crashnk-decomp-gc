@@ -3183,3 +3183,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_22b9c0.cpp` | `fn_1_22B9C0` | 192 | 57.2 | codegen differs from retail (equivalent, not byte-matched) |
 | `rel/rel_230f80.cpp` | `fn_1_230F80` | 436 | 97.5 | register allocation and address computation; item starts at 0 where retail leaves it uninitialised |
 | `rel/rel_2311d8.cpp` | `fn_1_2311D8` | 68 | 80.9 | loop shape of the entry search (register allocation) |
+| `rel/rel_2312f0.cpp` | `fn_1_2312F0` | 396 | 98.6 | register allocation in the entry search |
