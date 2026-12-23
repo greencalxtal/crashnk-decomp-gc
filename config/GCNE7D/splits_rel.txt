@@ -15661,8 +15661,9 @@ auto/tu_200930.cpp:
 rel/twins/t_200aec.cpp:
 	.text       start:0x00200AEC end:0x00200B2C
 
-auto/tu_200b2c.cpp:
+rel/rel_200b2c.cpp:
 	.text       start:0x00200B2C end:0x00200FBC
+	.rodata     start:0x000175C0 end:0x000175C8
 
 rel/twins/t_200fbc.cpp:
 	.text       start:0x00200FBC end:0x00201024
@@ -15673,7 +15674,7 @@ auto/tu_201024.cpp:
 rel/twins/t_2011b0.cpp:
 	.text       start:0x002011B0 end:0x00201218
 
-auto/tu_201218.cpp:
+rel/rel_201218.cpp:
 	.text       start:0x00201218 end:0x002017F4
 
 rel/twins/t_2017f4.cpp:
@@ -15695,7 +15696,7 @@ rel/equiv_201874.cpp:
 rel/twins/t_2018d8.cpp:
 	.text       start:0x002018D8 end:0x002018F8
 
-auto/tu_2018f8.cpp:
+rel/rel_2018f8.cpp:
 	.text       start:0x002018F8 end:0x002019D4
 
 rel/twins/t_2019d4.cpp:
@@ -15704,14 +15705,15 @@ rel/twins/t_2019d4.cpp:
 rel/twins/t_201a34.cpp:
 	.text       start:0x00201A34 end:0x00201A5C
 
-auto/tu_201a5c.cpp:
+rel/rel_201a5c.cpp:
 	.text       start:0x00201A5C end:0x00201BB0
 
 rel/twins/t_201bb0.cpp:
 	.text       start:0x00201BB0 end:0x00201C14
 
-auto/tu_201c14.cpp:
+rel/rel_201c14.cpp:
 	.text       start:0x00201C14 end:0x00201E3C
+	.rodata     start:0x000175D0 end:0x000175E0
 
 rel/twins/t_201e3c.cpp:
 	.text       start:0x00201E3C end:0x00201E5C
