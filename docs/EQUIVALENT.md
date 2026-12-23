@@ -3244,3 +3244,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_1691e0.cpp` | `fn_1_1691E0` | 576 | 93.8 | register numbering of the hoisted arguments and two address-copy/load orders differ |
 | `rel/rel_16963c.cpp` | `fn_1_169648` | 420 | 88.5 | same bit-append loop, register allocation differs |
+| `rel/rel_169a6c.cpp` | `fn_1_169B58` | 244 | 99.9 | same code, the three iterator temporaries take different stack slots |
