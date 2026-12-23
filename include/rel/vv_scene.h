@@ -41,7 +41,12 @@ struct Pool58968 {
     u8 pad0[0x505];
     u8 flag;    // 0x505
     s8 guard;   // 0x506
-    u8 pad507[0x560 - 0x507];
+    u8 pad507;
+    u32 splitRegister;    // 0x508 (retail lbl_1_bss_58E70)
+    u8 pad50C[0x528 - 0x50C];
+    u32 splitDispatcher;    // 0x528 (retail lbl_1_bss_58E90)
+    u32 splitInfoManager;    // 0x52C (retail lbl_1_bss_58E94)
+    u8 pad530[0x560 - 0x530];
     u32 splitInfo;    // 0x560 (retail lbl_1_bss_58EC8)
     u8 pad564[0x57C - 0x564];
     u32 splitRenderer;    // 0x57C (retail lbl_1_bss_58EE4)

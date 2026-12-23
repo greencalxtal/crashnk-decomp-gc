@@ -4279,6 +4279,16 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2f044c.cpp"),
     Equivalent("rel/rel_2f0798.cpp", cflags=[*cflags_rel_speed, "-use_lmw_stmw on"]),
     Equivalent("rel/rel_2f0934.cpp", cflags=[*cflags_rel_speed, "-use_lmw_stmw on"]),
+    Equivalent("rel/rel_1e94e8.cpp"),
+    Equivalent("rel/rel_1e974c.cpp"),
+    Equivalent("rel/rel_1e9808.cpp"),
+    Equivalent("rel/rel_1e9960.cpp"),
+    Equivalent("rel/rel_1e9b18.cpp"),
+    Equivalent("rel/rel_1e9ccc.cpp"),
+    Equivalent("rel/rel_1e9e54.cpp"),
+    Equivalent("rel/rel_1ea03c.cpp"),
+    Equivalent("rel/rel_1ea32c.cpp"),
+    Equivalent("rel/rel_1ea4d4.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources)

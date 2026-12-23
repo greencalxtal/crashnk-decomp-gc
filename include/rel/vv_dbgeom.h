@@ -47,7 +47,7 @@ struct DBAttr {
     virtual void v8C();
     virtual void create(s32 a, s32 b, s32 c);  // 0x90
     virtual void range(s32 first, s32 count);  // 0x94
-    virtual void attach(s32 index, s32 a);  // 0x98
+    virtual s32 attach(s32 index, s32 a);  // 0x98
     virtual void v9C();
     virtual void vA0();
     virtual void vA4();
