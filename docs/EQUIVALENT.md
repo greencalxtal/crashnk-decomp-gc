@@ -3520,3 +3520,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAA9C` | 472 | 55.9 | same flow (set init, triangle copy with vertex marks, kept-vertex append and index remap, set free); the temporaries retail stores on the stack for the mark calls are not reproduced; register allocation differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
+| `rel/rel_150a6c.cpp` | `fn_1_150A6C` | 508 | 77.6 | retail keeps owner, drv and state in callee-saved locals across the allocator call (32-byte frame); ours reuses the register set differently; same paths, calls and vtable stores |
+| `rel/rel_150a6c.cpp` | `fn_1_150C68` | 188 | 56.3 | same frame and register allocation difference as fn_1_150A6C; same single allocation path |
+| `rel/rel_150a6c.cpp` | `fn_1_150D24` | 740 | 46.7 | cursor and loop paths compile with different register assignment and scheduling; same control flow and calls |
