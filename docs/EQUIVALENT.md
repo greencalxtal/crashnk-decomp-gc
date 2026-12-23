@@ -3373,3 +3373,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_18ea5c.cpp` | `fn_1_18EA5C` | 332 | 90.2 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.2 %) |
 | `auto/tu_18ef30.cpp` | `fn_1_18EF30` | 332 | 90.7 | helper build_meta: same calls and arguments as retail, the frame and register colours of the refcount tail differ (90.7 %) |
 | `auto/tu_18e344.cpp` | `fn_1_18E344` | 692 | 83.6 | three name blocks: the helper name_node is called per block, retail keeps one frame and recomputes the string pool per block; same calls, string offsets and kinds (83.6 %) |
+| `auto/tu_18f0d0.cpp` | `fn_1_18F0D0` | 120 | 50.2 | retail keeps the base pointer in r31 across the calls and saves r29-r31 through _savegpr_29 with a 32-byte frame; mwcc recomputes the base per use in a 16-byte frame. Same calls and arguments (50.2 %) |
