@@ -5305,3 +5305,40 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801BA39C` | 2100 | 0.0 | retail unrolls halfword runs into sth stores; fill_u16 loops write the same halfwords |
+| `auto/tu_180ee8.cpp` | `fn_1_180FB8` | 868 | 80.3 | same vtable stores, release order and delete test as retail; register allocation differs |
+| `auto/tu_181344.cpp` | `vvActor_getMetaObject` | 340 | 76.9 | same calls, argument values, flag stores and addref/release order as retail; register allocation differs |
+| `auto/tu_1814ec.cpp` | `fn_1_1814EC` | 1036 | 90.0 | same calls, argument values, slot indices and stores as retail; the audit pairs one addi with a neighbouring slot offset (scheduling) and retail loads the cache fields with lwz displacement where ours forms the address first; register allocation differs |
+| `auto/tu_181ab4.cpp` | `fn_1_181AB4` | 96 | 84.2 | same range check, element load and vtable slot 0x70 call as retail; r4 array base passed through as retail; 64-bit result kept |
+| `auto/tu_181b20.cpp` | `fn_1_181B20` | 96 | 84.2 | same range check, element load and vtable slot 0x74 call as retail; r4 array base passed through as retail; 64-bit result kept |
+| `auto/tu_181b8c.cpp` | `fn_1_181B8C` | 144 | 92.6 | same bounds check, null-element helper call and vtable slot 0x50 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181C1C` | 128 | 91.7 | same bounds check, null-element helper call and vtable slot 0x58 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181C9C` | 84 | 99.2 | same vtable slot 0x50 out-parameter call and helper as retail; frame layout differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181CF0` | 176 | 80.4 | same bounds check, helper calls and vtable slot 0x60 as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181DA0` | 116 | 92.3 | same vtable slot 0x50 call with the two extra arguments and helper calls as retail; register allocation differs |
+| `auto/tu_181b8c.cpp` | `fn_1_181E14` | 92 | 81.0 | same bounds check and vtable slot 0x68 call as retail; register allocation differs |
+| `auto/tu_1a3d74.cpp` | `fn_1_1A3D74` | 1924 | 71.8 | same calls, argument values, vtable slots and refcount updates; register allocation and frame layout differ (about 48 percent of instructions align exactly) |
+| `ig/ig_80040e64.cpp` | `fn_80040E64` | 280 | 80.1 | stream open via fn_8003F3B0 with the failure-release path; retail also calls fn_800590E4 on the failure branch, ours does not |
+| `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
+| `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
+| `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild; equivalent control flow, retail uses different release placement and register layout (audit: aligned call fn_800590E4 vs fn_80027B7C) |
+| `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 60.6 | path fetch via vtable slot 0xCC and separator cut; retail also reads obj+0xB4 before the store |
+| `ig/ig_80143b78.cpp` | `fn_80143B78` | 192 | 70.9 | not byte-matched, instruction schedule and register choice differ (match 70.9 pct) |
+| `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
+| `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |
+| `ig/ig_80144314.cpp` | `fn_80144314` | 204 | 93.7 | cache load and store order differs, 2 instructions long (match 93.7 pct) |
+| `ig/ig_80144668.cpp` | `fn_80144668` | 372 | 72.2 | release and null-check ordering in the 0x24 instance differs (match 72.2 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144990` | 116 | 69.4 | flag-select branch layout differs (match 69.4 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144A04` | 76 | 68.1 | flag-select branch layout differs (match 68.1 pct) |
+| `ig/ig_80144990.cpp` | `fn_80144A50` | 108 | 69.4 | xor flag select compiled as another branch chain (match 69.4 pct) |
+| `ig/ig_80144b58.cpp` | `fn_80144B58` | 80 | 44.4 | float op scheduling and register swaps (match 44.4 pct) |
+| `ig/ig_80144ba8.cpp` | `fn_80144BA8` | 556 | 44.1 | mode switch layout and 27 register swaps, 9 instructions long (match 44.1 pct) |
+| `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
+| `ig/ig_80144f64.cpp` | `fn_80144F64` | 212 | 87.3 | loop register allocation and release order differ (match 87.3 pct) |
+| `ig/ig_80145038.cpp` | `fn_80145038` | 124 | 93.1 | tag load scheduled after the LR save, one instruction (match 93.1 pct) |
+| `ig/ig_801450b4.cpp` | `fn_801450B4` | 172 | 98.7 | register swaps in the copy loop (match 98.7 pct) |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2008` | 728 | 35.6 | equivalent, scale/bounds header, reg layout differs |
+| `auto/tu_2b2008.cpp` | `fn_1_2B22E0` | 164 | 62.1 | equivalent, scale record, audited clean |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2384` | 772 | 35.3 | equivalent, quantiser, audited near clean, rodata constants from m2c |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2688` | 244 | 57.5 | equivalent, classifier, branch tree checked against asm, li ordering differs |
+| `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
+| `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
