@@ -3164,3 +3164,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1755c8.cpp` | `fn_1_175C7C` | 1132 | 96.7 | register allocation in inlined bit writer; audit li 8/0 flag is a scheduling-order pairing artifact (both values present in retail and ours) |
 | `rel/rel_1755c8.cpp` | `fn_1_1760E8` | 428 | 99.9 | same instructions, iterator stack slots differ |
 | `rel/rel_1755c8.cpp` | `fn_1_176308` | 368 | 99.1 | same instructions, register allocation and stack slots differ |
+| `rel/rel_1787bc.cpp` | `fn_1_1787BC` | 376 | 54.3 | words serialised to big-endian bytes for portability, register allocation and code shape |
+| `rel/rel_1787bc.cpp` | `fn_1_178934` | 108 | 96.3 | register allocation |
+| `rel/rel_178a14.cpp` | `fn_1_178A14` | 56 | 61.2 | retail forms an address register per record; ours stores from one base |
+| `rel/rel_178a14.cpp` | `fn_1_178A4C` | 88 | 68.6 | retail forms an address register per record; ours stores from one base |

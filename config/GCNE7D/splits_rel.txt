@@ -10505,7 +10505,10 @@ rel/twins/t_1783cc.cpp:
 	.text       start:0x001783CC end:0x001783D0
 
 auto/tu_1783d0.cpp:
-	.text       start:0x001783D0 end:0x001789A0
+	.text       start:0x001783D0 end:0x001787BC
+
+rel/rel_1787bc.cpp:
+	.text       start:0x001787BC end:0x001789A0
 
 rel/twins/t_1789a0.cpp:
 	.text       start:0x001789A0 end:0x001789D0
@@ -10521,7 +10524,7 @@ rel/twins/t_178a00.cpp:
 rel/rel_178a08.cpp:
 	.text       start:0x00178A08 end:0x00178A14
 
-auto/tu_178a14.cpp:
+rel/rel_178a14.cpp:
 	.text       start:0x00178A14 end:0x00178AA4
 	.ctors      start:0x0000059C end:0x000005A0
 
