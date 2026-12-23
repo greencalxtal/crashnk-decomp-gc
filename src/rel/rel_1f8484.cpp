@@ -91,14 +91,14 @@ extern "C" void fn_1_1F8484(Group* g, u8 load) {
         g->f3C = 0;
     } else {
         for (u32 n = 0; n < g->pointCount; n++) {
-            swapWord(g->points + n * 0x20);
-            swapWord(g->points + (n * 0x20 + 0x4));
-            swapWord(g->points + (n * 0x20 + 0x8));
-            swapWord(g->points + (n * 0x20 + 0xC));
-            swapWord(g->points + (n * 0x20 + 0x10));
-            swapWord(g->points + (n * 0x20 + 0x14));
-            swapWord(g->points + (n * 0x20 + 0x18));
-            swapWord(g->points + (n * 0x20 + 0x1C));
+            swapWord(&g->points[n * 0x20]);
+            swapWord(&g->points[n * 0x20 + 0x4]);
+            swapWord(&g->points[n * 0x20 + 0x8]);
+            swapWord(&g->points[n * 0x20 + 0xC]);
+            swapWord(&g->points[n * 0x20 + 0x10]);
+            swapWord(&g->points[n * 0x20 + 0x14]);
+            swapWord(&g->points[n * 0x20 + 0x18]);
+            swapWord(&g->points[n * 0x20 + 0x1C]);
         }
         for (u32 k = 0; k < g->arrays->count; k++) {
             SpriteArray* a = (SpriteArray*)g->arrays->data[k];

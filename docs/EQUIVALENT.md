@@ -2925,3 +2925,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_20ee20.cpp` | `fn_1_20EE20` | 324 | 98.6 | register choice in the inlined array handle destructor |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta pointer load order (addi+lwz vs lwz with offset) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta pointer load order (addi+lwz vs lwz with offset) |
+| `rel/rel_1f7e54.cpp` | `fn_1_1F7E54` | 168 | 94.9 | scheduling and register choice around the meta pointer load |

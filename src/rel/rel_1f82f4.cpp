@@ -8,9 +8,10 @@ extern char lbl_1_data_2BEF8[];
 extern u32 lbl_1_bss_59E00;
 extern u32 lbl_80240A78;
 
+#pragma opt_propagation off
 void fn_1_1F82F4() {
-    void* meta = lbl_1_bss_59E44;
     char* d = lbl_1_data_2BEF8;
+    void* meta = lbl_1_bss_59E44;
     s32 base = fn_80056B18(meta, d);
     fn_800566BC(meta, d + 0x23C, 2);
     SceneField* f;
