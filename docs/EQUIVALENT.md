@@ -2876,3 +2876,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea9d0.cpp` | `fn_1_1EA9D0` | 160 | 94.1 | register allocation and reloads of the string table address |
 | `rel/rel_1ea9d0.cpp` | `fn_1_1EAA70` | 224 | 71.0 | vtable store order and saved registers in the inlined constructor |
 | `rel/rel_1ea9d0.cpp` | `fn_1_1EAB50` | 540 | 96.3 | member release register allocation; explicit destructor call |
+| `rel/rel_1eb030.cpp` | `fn_1_1EB030` | 964 | 99.0 | register allocation and scheduling in the field setup |
+| `rel/rel_1eb030.cpp` | `fn_1_1EB3F4` | 352 | 97.2 | vtable store ordered after the member initialisation |
