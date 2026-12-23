@@ -61,6 +61,38 @@ def struct_self_check():
                       (12, 8, "hooks"), (20, 4, "cap"), (24, 4, "items")], fields
     print("audit_equiv struct self-check: ok")
     equivalent_calls_self_check()
+    branch_target_self_check()
+
+
+def branch_target_self_check():
+    # li r5,1 then a label: the label is also reached from elsewhere, so r5 is
+    # not 1 there and the load keeps its own displacement
+    insns = seq(("li", "r5,0x1"), ("lbz", "r4,0x18(r5)"))
+    assert a.effective_disps(insns)[1][1] == 0x19
+    insns = seq(("li", "r5,0x1"), ("lbz", "r4,0x18(r5)"))
+    insns[1].target = True
+    assert a.effective_disps(insns)[1][1] == 0x18
+    # the asm parser marks the instruction after a label that a branch names
+    import tempfile
+    asm = (".fn f, global\n"
+           "/* 00000000 00000000  38 A0 00 01 */\tli r5, 0x1\n"
+           "/* 00000004 00000000  40 82 00 08 */\tbne .L_0000000C\n"
+           "/* 00000008 00000000  88 85 00 18 */\tlbz r4, 0x18(r5)\n"
+           ".L_0000000C:\n"
+           "/* 0000000C 00000000  88 85 00 18 */\tlbz r4, 0x18(r5)\n"
+           ".L_00000010:\n"
+           "/* 00000010 00000000  88 85 00 18 */\tlbz r4, 0x18(r5)\n"
+           ".endfn f\n")
+    with tempfile.TemporaryDirectory() as d:
+        path = Path(d) / "f.s"
+        path.write_text(asm)
+        body = a.parse_asm(path)["f"]
+    # the jump-table label .L_00000010 has no branch to it: not a target
+    assert [i.target for i in body] == [False, False, False, True, False], \
+        [i.target for i in body]
+    assert a.effective_disps(body)[2][1] == 0x19
+    assert a.effective_disps(body)[3][1] == 0x18
+    print("audit_equiv branch target self-check: ok")
 
 
 def equivalent_calls_self_check():

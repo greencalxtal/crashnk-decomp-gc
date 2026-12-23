@@ -123,7 +123,7 @@ def align_mnemonic(mnem):
 
 
 class Insn:
-    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff", "vslot")
+    __slots__ = ("mnem", "ops", "sym", "call", "relocs", "eff", "vslot", "target")
 
     def __init__(self, mnem, ops):
         self.mnem = mnem
@@ -133,6 +133,7 @@ class Insn:
         self.relocs = []
         self.eff = None
         self.vslot = False
+        self.target = False  # branch target: a value from the fall-through is not known here
 
     @property
     def token(self):
@@ -185,17 +186,38 @@ def operand_symbols(ops):
     return out
 
 
+def mark_asm_targets(at_label, refs):
+    """Flag the instruction each branched-to `.L_` label names.
+
+    Only labels a branch jumps to count: a jump-table entry is also a label,
+    but our object shows no branch to it, so both sides must skip it."""
+    for name in refs:
+        if name in at_label:
+            at_label[name].target = True
+
+
 def parse_asm(path):
     funcs = {}
     cur = None
+    pending = []   # labels waiting for the next instruction
+    at_label = {}  # label -> the instruction after it, in this function
+    refs = set()   # labels some branch in this function jumps to
     for line in path.read_text(errors="ignore").splitlines():
         if m := re.match(r"\.fn (\S+?)(?:,|$)", line):
+            if cur is not None:
+                mark_asm_targets(at_label, refs)
             cur = funcs.setdefault(m[1], [])
+            pending, at_label, refs = [], {}, set()
             continue
         if line.startswith(".endfn"):
+            if cur is not None:
+                mark_asm_targets(at_label, refs)
             cur = None
             continue
         if cur is None:
+            continue
+        if LABEL.match(line.strip()):
+            pending.append(line.strip()[:-1])
             continue
         m = re.match(r"\s*/\*[^*]*\*/\s*(.*)", line)
         if not m:
@@ -205,13 +227,33 @@ def parse_asm(path):
             continue
         parts = text.split(None, 1)
         ins = Insn(parts[0], parts[1] if len(parts) > 1 else "")
+        for name in pending:
+            at_label[name] = ins
+        pending = []
+        if base_mnemonic(ins.mnem).startswith("b"):
+            refs.update(re.findall(r"\.L_\w+", ins.ops))
         for s in operand_symbols(ins.ops):
             if base_mnemonic(ins.mnem) in CALLS and not ins.call:
                 ins.call = s
             else:
                 ins.sym = ins.sym or s
         cur.append(ins)
+    if cur is not None:
+        mark_asm_targets(at_label, refs)
     return funcs
+
+
+def mark_obj_targets(insns, by_addr):
+    """Flag the instructions a local branch jumps to (objdump has no labels).
+
+    A branch with a relocation or a call target leaves the function, so it
+    is skipped: its operand is not an address in this function."""
+    for ins in insns:
+        if ins.relocs or ins.call or not ins.mnem.startswith("b"):
+            continue
+        m = re.search(r"\b([0-9a-f]+) <", ins.ops)
+        if m and (t := by_addr.get(int(m[1], 16))) is not None:
+            t.target = True
 
 
 def parse_obj(path):
@@ -222,6 +264,8 @@ def parse_obj(path):
     by_addr = {}
     for line in out.splitlines():
         if m := re.match(r"^([0-9a-f]+) <(\S+)>:$", line):
+            if cur is not None:
+                mark_obj_targets(cur, by_addr)
             cur = funcs.setdefault(m[2], [])
             by_addr = {}
             continue
@@ -242,6 +286,8 @@ def parse_obj(path):
                     ins.call = sym
             elif not ins.sym:
                 ins.sym = sym
+    if cur is not None:
+        mark_obj_targets(cur, by_addr)
     return funcs
 
 
@@ -543,6 +589,8 @@ def effective_disps(insns):
     env = {}
     out = []
     for ins in insns:
+        if ins.target:
+            env.clear()  # reached from elsewhere: the value here is not the fall-through one
         mnem = base_mnemonic(ins.mnem)
         md = mem_disp(ins)
         if md:
