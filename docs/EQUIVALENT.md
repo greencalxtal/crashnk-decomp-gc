@@ -3245,3 +3245,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1764a8.cpp` | `fn_1_1764A8` | 360 | 65.5 | RNG seed table fill and refcount release are the same calls and arithmetic; retail schedules the loop with a different register layout and its dead branch after the early b is not reproduced |
 | `rel/rel_17669c.cpp` | `fn_1_17669C` | 200 | 91.1 | slot release through the heap vtable; retail register colouring differs |
 | `rel/rel_17669c.cpp` | `fn_1_176764` | 504 | 83.0 | bit-sized block setup; the two releases are inlined in retail and call fn_1_17669C here, register colouring differs |
+| `rel/rel_17698c.cpp` | `fn_1_17698C` | 316 | 10.0 | pool object and four-node ring built with the same calls; retail loads the ring head back from the object and uses different registers, the null frees are guarded here |
+| `rel/rel_17698c.cpp` | `fn_1_176AC8` | 308 | 75.4 | ring drain through the twin iterators; the frees are guarded for null, retail would fault |
