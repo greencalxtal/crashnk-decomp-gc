@@ -3828,3 +3828,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_274794.cpp` | `fn_1_274918` | 392 | 37.1 | mwcc keeps the 0x80-byte body copy rolled and schedules the field loads differently; the vtable call and the flag -1 match |
 | `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |
 | `ig/ig_80069c44.cpp` | `fn_80069C44` | 96 | 86.6 | caller r4 passed through; register numbering differs (r3 vs r5 for the held pointer) |
+| `ig/ig_8006a100.cpp` | `fn_8006A100` | 204 | 60.8 | temp object: the default-slot read and the null return are ordered differently, and the register numbering differs; null allocation returns 0 instead of a read at the slot offset |
