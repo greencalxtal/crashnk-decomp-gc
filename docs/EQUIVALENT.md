@@ -3014,3 +3014,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
 | `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
 | `rel/rel_20b150.cpp` | `vvGCEnvMapShader_getMetaObject` | 348 | 94.8 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20b2bc.cpp` | `fn_1_X0020B2BC` | 352 | 98.7 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
