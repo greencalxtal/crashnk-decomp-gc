@@ -28,11 +28,12 @@ extern const float lbl_1_rodata_17668;
 extern const float lbl_1_rodata_1766C;
 }
 
+static inline const float& larger(const float& a, const float& b) { return a > b ? a : b; }
+
 extern "C" int fn_1_2074A4(WeldClock* clock, WeldAnim* anim) {
     float now = lbl_1_rodata_17668 * (float)(clock->time() / 1000000);
     if (anim->last < lbl_1_rodata_1766C) anim->last = now;
-    float dt = now - anim->last;
-    anim->advance(lbl_1_rodata_1766C > dt ? lbl_1_rodata_1766C : dt);
+    anim->advance(larger(lbl_1_rodata_1766C, now - anim->last));
     anim->last = now;
     anim->apply(clock);
     return 0;
