@@ -3365,3 +3365,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 58.7 | register allocation: the string base and cleared-byte constants land in different registers, two extra address materialisations |
 | `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | destructor inlined through an explicit call: one extra null check and member addresses held in a register |
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | constant 1 and type-id load use different saved registers and order |
+| `rel/rel_18cf18.cpp` | `fn_1_18CF18` | 228 | 93.0 | register allocation differs (r28/r31 and r3/r28 swapped; same calls, field offsets and stores) |
