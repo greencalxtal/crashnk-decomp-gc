@@ -3742,3 +3742,14 @@ near zero even for identical instruction sequences.
 | `rel/rel_1bfecc.cpp` | `fn_1_1C0380` | 268 | 77.2 | same vtable call and tail; the dead index search is dropped; register allocation differs |
 | `rel/rel_1bfecc.cpp` | `fn_1_1C048C` | 264 | 79.4 | same rect hookup; float pair order and register allocation differ |
 | `rel/rel_1bfecc.cpp` | `fn_1_1C0594` | 3148 | 52.0 | same slot acquisitions, calls and refcounts in retail order; the global at lbl_502AC is read once; register allocation and scheduling differ |
+| `rel/rel_22d8e0.cpp` | `fn_1_22D8E0` | 920 | 71.6 | retail inlines frsqrte Newton sqrt (frsp round trip), sqrtf from fake_tgmath differs in shape; loop register allocation and the saved-register set differ |
+| `rel/rel_22dd48.cpp` | `vvOcclusionAttr_getMetaObject` | 332 | 88.1 | same calls and data, but mwcc reuses r4 and r9 across the fn_80057240 call (register allocation), 88 % |
+| `rel/rel_22dee8.cpp` | `fn_1_22DEE8` | 272 | 89.4 | same call sequence; retail keeps the index and field pointer in other saved registers, so the register allocation differs, 89 % |
+| `rel/rel_22e12c.cpp` | `fn_1_22E12C` | 332 | 91.9 | same shape as vvOcclusionAttr_getMetaObject; register allocation of the once-flag block and of the argument setup differs, 92 % |
+| `rel/rel_22e2cc.cpp` | `fn_1_22E2CC` | 120 | 50.2 | same three calls; retail keeps the object, descriptor and index in r29 to r31 and mwcc uses other registers with an extra address computation, 50 % |
+| `rel/rel_22e42c.cpp` | `vvOcclusionGamecubeBeginAttr_getMetaObject` | 324 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
+| `rel/rel_22e5c4.cpp` | `fn_1_22E5C4` | 240 | 83.2 | retail reads the layout word before its null test and reads low memory on a null allocation (not reproduced, returns 0); the vtable stores are compiled in a different order, 83 % |
+| `rel/rel_22e6dc.cpp` | `vvOcclusionGamecubeAttr_getMetaObject` | 332 | 91.9 | same shape; register allocation of the once-flag block and argument setup differs, 92 % |
+| `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 84.5 | same flag test, virtual call and float return; register use in the flag test differs, 84 % |
+| `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
+| `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
