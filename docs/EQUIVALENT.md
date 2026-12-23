@@ -3928,7 +3928,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2eb680.cpp` | `fn_1_2EBE08` | 684 | 15.9 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
 | `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
-| `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 0.0 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 4.1 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
 | `cri/cri_801b999c.cpp` | `fn_801BA39C` | 2100 | 0.0 | retail unrolls halfword runs into sth stores; fill_u16 loops write the same halfwords |

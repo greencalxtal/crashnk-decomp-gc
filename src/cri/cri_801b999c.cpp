@@ -24,7 +24,7 @@ static void fill_u16(unsigned short* p, int n, unsigned short v) {
     }
 }
 
-void fn_801B999C(void) {
+extern "C" void fn_801B999C(void) {
     unsigned char* p = lbl_8027E8C8;
 
     fill_u8(p, 0x100, 0x12);
@@ -41,7 +41,7 @@ void fn_801B999C(void) {
     fill_u8(p + 0x3FE, 2, 0xB9);
 }
 
-void fn_801B9EA4(void) {
+extern "C" void fn_801B9EA4(void) {
     unsigned char* p = lbl_8027ECC8;
 
     fill_u8(p, 0x20, 0x02);
@@ -55,7 +55,7 @@ void fn_801B9EA4(void) {
     fill_u8(p + 0x7F, 1, 0x88);
 }
 
-void fn_801BA118(void) {
+extern "C" void fn_801BA118(void) {
     unsigned char* p = lbl_8027ED48;
 
     fill_u8(p, 0x20, 0x12);
@@ -70,7 +70,7 @@ void fn_801BA118(void) {
 }
 
 // Writes 448 halfwords (0x380 bytes) and returns the pointer just past them.
-unsigned short* fn_801BA39C(unsigned short* dst) {
+extern "C" unsigned short* fn_801BA39C(unsigned short* dst) {
     unsigned short* p = dst;
 
     fill_u16(p, 4, 0xA207);
