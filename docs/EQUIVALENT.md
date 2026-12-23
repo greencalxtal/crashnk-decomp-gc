@@ -2991,3 +2991,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 99.3 | store order around the two flag bytes written to the fn_8008CFA0 node differs (scheduling) |
 | `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 99.2 | float register allocation in the inlined normalise (f2 vs f4) |
 | `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 98.1 | callee-saved register allocation in the item hand-over loop and the order of two float loads |
+| `rel/rel_21f6ec.cpp` | `fn_1_21F6EC` | 684 | 69.8 | same calls and writes; retail also fills a stack block from self+0x38..0x4B that nothing reads (omitted); loop and register allocation differ |
