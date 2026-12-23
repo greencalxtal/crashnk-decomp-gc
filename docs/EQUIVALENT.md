@@ -2896,3 +2896,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e39e8.cpp` | `fn_1_1E3A9C` | 100 | 80.4 | index register and struct copy load/store order differ |
 | `rel/rel_1e39e8.cpp` | `fn_1_1E3BBC` | 144 | 92.4 | register allocation and missing zero-extension in the table index |
 | `rel/rel_1e39e8.cpp` | `fn_1_1E3C4C` | 356 | 90.7 | register allocation and missing zero-extension in the table index |
+| `rel/rel_1ecb94.cpp` | `fn_1_1ECBDC` | 276 | 95.1 | retail keeps the incoming self in r30 and a second copy in r31 for the base-class part of the constructor; same stores and calls |
+| `rel/rel_1eced0.cpp` | `fn_1_1ECFF0` | 480 | 99.0 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED3AC` | 444 | 99.1 | saved register assignment and load order of the pool, string base and meta object differ (same behaviour) |
+| `rel/rel_1ed3ac.cpp` | `fn_1_1ED568` | 388 | 98.8 | retail keeps the array header pointer (data-8) in its own register on release; mwcc addresses it from the data pointer |
