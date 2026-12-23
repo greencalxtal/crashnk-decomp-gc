@@ -3186,3 +3186,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_148f74.cpp` | `fn_1_148F74` | 464 | 99.4 | register allocation only: same instruction count, saved registers coloured differently |
 | `rel/rel_1492ac.cpp` | `fn_1_1492AC` | 776 | 97.1 | register allocation only: same instruction count, saved registers coloured differently |
 | `rel/rel_14bc30.cpp` | `fn_1_14BC30` | 536 | 90.4 | register allocation differs (retail reloads self->0 and self->8 per block, mwcc CSEs them); semantics identical |
+| `rel/rel_149a1c.cpp` | `fn_1_149A4C` | 484 | 96.5 | register allocation in inlined node construction; 2 extra instructions |
+| `rel/rel_149a1c.cpp` | `fn_1_149C30` | 1092 | 94.2 | register allocation in inlined node construction; 6 extra instructions |
+| `rel/rel_149a1c.cpp` | `fn_1_14A074` | 456 | 98.2 | register allocation in inlined node construction; retail has a duplicated branch |
+| `rel/rel_149a1c.cpp` | `fn_1_14A23C` | 580 | 99.2 | register allocation in inlined node construction |
+| `rel/rel_149a1c.cpp` | `fn_1_14A480` | 344 | 90.9 | register allocation in inlined node construction; 2 extra instructions |
