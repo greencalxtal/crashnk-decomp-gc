@@ -2860,3 +2860,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2262a8.cpp` | `fn_1_226360` | 544 | 59.9 | vertex format bitfield stores folded to one constant; stack-held geometry reference; register allocation |
 | `rel/rel_2262a8.cpp` | `fn_1_226580` | 148 | 76.6 | item reference kept in a register instead of the stack |
 | `rel/rel_226634.cpp` | `fn_1_226634` | 1568 | 82.6 | float register allocation and scheduling; stack slots of the attribute pointers |
+| `rel/rel_226c58.cpp` | `fn_1_X00226C8C` | 480 | 74.4 | references held on the stack in retail; register allocation |
