@@ -3635,3 +3635,17 @@ near zero even for identical instruction sequences.
 | `rel/rel_13af40.cpp` | `fn_1_13B0B0` | 168 | 85.9 | 86 pct: one instruction short; the limit stores are placed after the matrix copy call in our code |
 | `rel/rel_13b1e0.cpp` | `fn_1_13B1E0` | 244 | 93.2 | 93 pct: same 61 instructions; the identity/copy/inverse calls are kept, register use differs |
 | `rel/rel_17ec08.cpp` | `fn_1_17EC08` | 220 | 99.6 | same instructions; r3/r4 swapped between the bit-array word pointer and the shift count |
+| `ig/ig_801aab38.cpp` | `fn_801AAB38` | 436 | 79.2 | retail inlines the mode 0 and mode 1 bodies with their own register use; the shared chan_take helper orders the loads and stores differently |
+| `ig/ig_801aadb4.cpp` | `fn_801AAE04` | 408 | 40.9 | retail unrolls the 256-entry free-slot search eight times and inlines the channel reset instead of calling fn_801AAD48, so the instruction stream differs |
+| `ig/ig_801aadb4.cpp` | `fn_801AAFEC` | 100 | 92.0 | the retail loads lbl_801EAE64 into a dead register before the lock call; that read is dropped |
+| `ig/ig_801ab078.cpp` | `fn_801AB114` | 532 | 32.1 | retail unrolls the seven-digit fold and the record loop; the C fold is a loop, so the instruction stream differs |
+| `ig/ig_801ab078.cpp` | `fn_801AB328` | 100 | 59.6 | retail reloads the stored fields between the stores and clamps in a different order; same result, different schedule |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB3AC` | 276 | 84.0 | retail schedules the enter and leave guards around the flag store differently; same semantics |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB4C0` | 168 | 68.0 | retail clears the ctr words and the 0xB0 pair with separate memsets; the shared mc_clear helper changes the order |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB568` | 152 | 86.2 | retail clears the groups in the same order as fn_801AB4C0 without the 0xB0 memset; the shared helper changes the schedule |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB600` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB690` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB720` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab3ac.cpp` | `fn_801AB7B0` | 144 | 68.3 | retail repeats the six-pair loop body inline with constant offsets; the shared mc_run helper differs in register use |
+| `ig/ig_801ab860.cpp` | `fn_801AB860` | 240 | 73.4 | retail stores the two arguments between the enter and leave guards in a different order; same semantics |
+| `ig/ig_801ab860.cpp` | `fn_801AB950` | 68 | 72.4 | retail computes the pair address with a shift and an add; the C array index differs in code shape |
