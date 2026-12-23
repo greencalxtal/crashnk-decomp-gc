@@ -3245,3 +3245,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_18a390.cpp` | `fn_1_18A390` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
 | `rel/rel_18a538.cpp` | `fn_1_18A538` | 204 | 93.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
 | `rel/rel_18a538.cpp` | `fn_1_18A604` | 396 | 75.4 | allocation path differs: retail keeps the object pointer in r31 across the field load; register allocation and frame differ, same calls and vtable stores |
+| `rel/rel_18a7b8.cpp` | `fn_1_18A7B8` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
