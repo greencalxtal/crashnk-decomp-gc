@@ -42,7 +42,7 @@ extern char lbl_1_data_37F4;
 extern char* lbl_1_bss_27C0;
 extern Game84* lbl_1_bss_84C0;
 void fn_1_AE7C0(void* p);
-void fn_1_9550(void* handle, void* block, ...);
+void fn_1_9550(void* handle, void* block);
 }
 
 extern "C" void* fn_1_30260(Obj* self, s32 arg1) {
@@ -53,9 +53,11 @@ extern "C" void* fn_1_30260(Obj* self, s32 arg1) {
     self->unk38 = 0;
     self->unk3C = 1;
     self->unk40 = 0;
-    self->unk10 = (Timer*)(lbl_1_bss_27C0 + 0x120);
+    volatile s32 spill = 0;  // retail keeps a zeroed stack slot here
+    Timer* t = (Timer*)(lbl_1_bss_27C0 + 0x120);
+    self->unk10 = t;
     self->unk14 = lbl_1_bss_84C0->unk4;
-    self->unk10->unk8 = 0;
-    fn_1_9550(self->unk10->unk10, self->unk10);
+    t->unk8 = 0;
+    fn_1_9550(t->unk10, t);
     return self;
 }
