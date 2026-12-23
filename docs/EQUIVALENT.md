@@ -3454,3 +3454,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_224930.cpp` | `fn_1_224930` | 592 | 86.1 | register allocation in the inlined push/pop helpers differs; same calls and list operations |
 | `rel/rel_224930.cpp` | `fn_1_224B80` | 880 | 88.7 | register allocation differs; same helper calls, same refcount sequence |
 | `rel/rel_224930.cpp` | `fn_1_224EF0` | 444 | 87.0 | retail reloads the float constants at each use, mwcc keeps them in registers; fn_800AD880 gets 0.0f as its 4th argument where retail passes whatever f1 holds (unset by the caller) |
+| `rel/rel_28fd4c.cpp` | `fn_1_28FD4C` | 140 | 44.1 | retail reads an uninitialised stack byte (lbz 0xc(r1)) and passes its address to fn_1_293C20, which never reads it; the byte is dropped and mwcc orders the stores differently (29 vs 35 instr) |
+| `rel/rel_28fdd8.cpp` | `fn_1_28FDD8` | 356 | 51.7 | same destructor chain, but mwcc orders the vtable stores and the redundant null re-tests differently (66 vs 89 instr) |
+| `rel/rel_28ff3c.cpp` | `fn_1_28FF3C` | 2388 | 13.9 | retail unrolls nine separate NaN/Inf tests and a 3x4 copy per path (155 vs 597 instr); the scaled temp translation column is zeroed here where retail copies stack garbage |
+| `rel/rel_290890.cpp` | `fn_1_290890` | 216 | 43.6 | retail copies the 12-word result inline; mwcc emits a different sequence (35 vs 54 instr) |
+| `rel/rel_290968.cpp` | `fn_1_290968` | 112 | 96.8 | same dataflow and instruction count, but mwcc assigns different FPRs (register swaps only) |
+| `rel/rel_290a30.cpp` | `fn_1_290A30` | 272 | 62.4 | element loop and the fn_1_2913B0 / fn_1_29117C pair in retail order; paired-single register saves and FPR assignment differ (74 vs 68 instr) |
