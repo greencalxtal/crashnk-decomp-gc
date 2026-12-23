@@ -2855,3 +2855,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_171094.cpp` | `fn_1_17176C` | 252 | 40.7 | same minimum squared distance over list; code generation differs |
 | `rel/rel_171094.cpp` | `fn_1_1719B0` | 640 | 60.3 | same clock-sync handling; shared copy loop instead of inlined read (audit stb/li notes are stack buffer and counters) |
 | `rel/rel_171094.cpp` | `fn_1_171C30` | 824 | 47.1 | same message build; shared copy loop instead of inlined writes (audit li/lbz notes are counters and fast path) |
+| `rel/rel_1fb714.cpp` | `fn_1_1FB714` | 448 | 96.1 | load order of the two size floats and handle temporary kept in a register differently |
+| `rel/rel_1fb714.cpp` | `fn_1_1FB8D4` | 224 | 95.5 | stack slot of the search key and list pointer register allocation |
