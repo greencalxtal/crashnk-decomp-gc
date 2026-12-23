@@ -3689,3 +3689,17 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a1644.cpp` | `fn_801A2004` | 80 | 53.5 | clamp sector count via C division (same value as the retail shift and round sequence) |
 | `cri/cri_801a2060.cpp` | `fn_801A2060` | 508 | 81.1 | stop sequence written with shared helpers (stmReset, stmEnd, stmTail, stmPump); branch layout differs |
 | `cri/cri_801a2060.cpp` | `fn_801A22F0` | 188 | 83.7 | open loop uses the shared stmPump helper; register layout differs |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD008` | 148 | 80.4 | lock and vtable call ordering and register copies differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD09C` | 16 | 68.8 | mwcc folds idx*0x74+0x1174 into addi and lwzx; same load |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD0AC` | 16 | 68.8 | mwcc folds idx*0x74+0x115C into addi and lwzx; same load |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD0BC` | 92 | 57.1 | register copies of the arguments differ; same stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD118` | 100 | 60.6 | register copies and read order differ; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD17C` | 588 | 88.1 | flag li 0/1 and the branch layout around the m1c calls differ; same vtable calls and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD3C8` | 316 | 87.1 | branch layout and register copies differ; same calls and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD504` | 364 | 84.6 | shared range_get body with a mode argument; zeroing and scheduling differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD670` | 364 | 84.6 | shared range_get body with a mode argument; zeroing and scheduling differ; same calls |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD7DC` | 52 | 66.3 | four word copy folded to other addressing; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD810` | 52 | 64.6 | four word copy folded to other addressing; same loads and stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD844` | 440 | 75.0 | cfg copy and zeroing scheduled differently; same stores |
+| `cri/cri_801ccfb4.cpp` | `fn_801CD9FC` | 204 | 86.1 | three vtable Destroy blocks; mwcc orders the li and cmpwi differently |
+| `cri/cri_801ccfb4.cpp` | `fn_801CDAC8` | 1632 | 40.2 | stores and table clears are in source order, mwcc schedules the li/addi constants differently; same calls and stores |
