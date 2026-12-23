@@ -3275,3 +3275,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80082340.cpp` | `fn_80082DE4` | 236 | 62.1 | status copy of four records; copy done by byte loop, not lwz/lhz (62%) |
 | `ig/ig_80082340.cpp` | `fn_80082ED0` | 204 | 58.1 | flag-check variant; branch layout differs (58%) |
 | `ig/ig_80082340.cpp` | `fn_80082F9C` | 208 | 58.5 | handle lookup; branch layout and return path differ (58%) |
+| `sdk/sdk_8018b3d8.cpp` | `DeleteCallback` | 164 | 97.3 | error-path branch layout differs from retail; same calls and order |
+| `sdk/sdk_8018b3d8.cpp` | `UpdateIconOffsets` | 504 | 98.4 | codegen of the unrolled icon loop differs; same offsets written |
+| `sdk/sdk_8018b3d8.cpp` | `__CARDSetStatusExAsync` | 596 | 86.4 | name-check loop and copy order differ from retail codegen; same effect |
+| `sdk/sdk_8018b3d8.cpp` | `CARDGetSerialNo` | 196 | 77.7 | u64 XOR loop instead of retail unrolled word XOR; same result |
+| `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTexRegionCallback` | 124 | 87.7 | format test and region index layout differ; same result |
+| `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTlutRegionCallback` | 36 | 54.4 | gx load order differs from retail; same result |
