@@ -3753,3 +3753,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 84.5 | same flag test, virtual call and float return; register use in the flag test differs, 84 % |
 | `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | 99.6 percent, one register swapped in the virtual call setup |
 | `rel/rel_22e904.cpp` | `fn_1_22E964` | 348 | 73.7 | loop and reference counting are equivalent; register allocation and block layout differ, 74 percent |
+| `rel/rel_26e7a4.cpp` | `fn_1_26E7A4` | 264 | 99.8 | every store is in retail order; mwcc swaps two register pairs (r6/r7, r0/r7) |
+| `rel/rel_26e7a4.cpp` | `fn_1_26E8AC` | 108 | 96.3 | retail repeats the null test (second beq on the same cr0), mwcc folds it away |
