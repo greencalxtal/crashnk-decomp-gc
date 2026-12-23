@@ -2872,3 +2872,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_21d354.cpp` | `fn_1_21D354` | 592 | 97.8 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21db90.cpp` | `fn_1_21DB90` | 140 | 57.0 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
 | `rel/rel_21e188.cpp` | `fn_1_21E188` | 144 | 58.2 | the meta object global is loaded directly into the saved register; retail forms its address with addi and copies the value with mr (same behaviour) |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3A9C` | 100 | 80.4 | index register and struct copy load/store order differ |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3BBC` | 144 | 92.4 | register allocation and missing zero-extension in the table index |
+| `rel/rel_1e39e8.cpp` | `fn_1_1E3C4C` | 356 | 90.7 | register allocation and missing zero-extension in the table index |
