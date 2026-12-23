@@ -4238,6 +4238,11 @@ sdk/si/SISamplingRate.c:
 main/twins/t_8008601c.cpp:
 	.text       start:0x8008601C end:0x80086020
 
+sdk/sdk_80086020.cpp:
+	.text       start:0x80086020 end:0x800867A4
+	.bss        start:0x802391D0 end:0x80239270
+	.sbss       start:0x802975B0 end:0x802975C0
+
 main/twins/t_800867a4.cpp:
 	.text       start:0x800867A4 end:0x800867AC
 
