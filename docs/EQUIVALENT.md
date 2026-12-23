@@ -3695,3 +3695,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_4fe94.cpp` | `fn_1_50058` | 108 | 90.7 | register and schedule differences only |
 | `rel/rel_4fe94.cpp` | `fn_1_500C4` | 288 | 55.8 | two-phase slot search: retail loop shape (bdnz, r28 index) differs |
 | `rel/rel_4fe94.cpp` | `fn_1_50238` | 1612 | 94.4 | retail CSEs the data addresses in different order (0x20c/0x1f0 addi) and one extra insn |
+| `rel/rel_4f518.cpp` | `fn_1_4F518` | 364 | 40.1 | retail copies bits through a byte buffer and byte-swaps; C uses a per-bit loop |
