@@ -3169,3 +3169,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_178a14.cpp` | `fn_1_178A14` | 56 | 61.2 | retail forms an address register per record; ours stores from one base |
 | `rel/rel_178a14.cpp` | `fn_1_178A4C` | 88 | 68.6 | retail forms an address register per record; ours stores from one base |
 | `sdk/sdk_80184850.cpp` | `WriteUARTN` | 540 | 99.2 | register allocation of the EXI poll result and the send loop (116/135 instructions exact after 3 attempts: globals, stack slot order, temp) |
+| `rel/rel_22a88c.cpp` | `fn_1_22A88C` | 416 | 96.6 | refcount and vcall order matches retail, mwcc schedules the release tail differently (96.6 %) |
+| `rel/rel_22a88c.cpp` | `fn_1_22AA2C` | 64 | 99.4 | tail call sequence differs in register use (99.4 %) |
+| `rel/rel_22aaac.cpp` | `fn_1_22AAAC` | 632 | 88.5 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22ad54.cpp` | `fn_1_22AD54` | 200 | 77.9 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b0bc.cpp` | `fn_1_22B0BC` | 436 | 65.5 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b450.cpp` | `fn_1_X0022B450` | 144 | 58.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22ae20.cpp` | `fn_1_22AE90` | 88 | 81.4 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22ae20.cpp` | `fn_1_22AF2C` | 300 | 71.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b298.cpp` | `vvScalableLightSet_getMetaObject` | 340 | 76.2 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b5c0.cpp` | `vvLightStateSetListList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b820.cpp` | `vvLightStateSetList_getMetaObject` | 332 | 76.0 | codegen differs from retail (equivalent, not byte-matched) |
+| `rel/rel_22b9c0.cpp` | `fn_1_22B9C0` | 192 | 57.2 | codegen differs from retail (equivalent, not byte-matched) |
