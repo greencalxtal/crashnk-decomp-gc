@@ -16795,7 +16795,7 @@ rel/rel_21a0c8.cpp:
 rel/twins/t_21a398.cpp:
 	.text       start:0x0021A398 end:0x0021A3C0
 
-auto/tu_21a3c0.cpp:
+rel/rel_21a3c0.cpp:
 	.text       start:0x0021A3C0 end:0x0021A514
 
 rel/twins/t_21a514.cpp:
