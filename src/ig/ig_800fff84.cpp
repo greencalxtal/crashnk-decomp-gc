@@ -90,9 +90,10 @@ extern "C" s32 fn_800FFF84(Host* host, Target* target) {
     target->v88(&m);
     value = entryValue(mgrEntry(host->_34, lbl_80239590));
     target->v8C((char*)value + 0xC);
+    s32 ret = 0;
     if (fn_801362B8(host, target) == 2)
-        return 2;
-    return 0;
+        ret = 2;
+    return ret;
 }
 
 extern "C" void fn_801000F4(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7) {

@@ -30,43 +30,7 @@ static inline void releaseMember(Handle* handle) {
     }
 }
 
-extern "C" void* fn_80100A9C(char* obj, igS16 flag) {
-    if (obj) {
-        *(void**)obj = lbl_80216578;
-        releaseMember((Handle*)(obj + 0x150));
-        releaseMember((Handle*)(obj + 0x10C));
-        releaseMember((Handle*)(obj + 0x108));
-        releaseMember((Handle*)(obj + 0x104));
-        releaseMember((Handle*)(obj + 0x100));
-        releaseMember((Handle*)(obj + 0xFC));
-        releaseMember((Handle*)(obj + 0xF8));
-        releaseMember((Handle*)(obj + 0xF4));
-        releaseMember((Handle*)(obj + 0xF0));
-        releaseMember((Handle*)(obj + 0xEC));
-        releaseMember((Handle*)(obj + 0xE8));
-        releaseMember((Handle*)(obj + 0x60));
-        releaseMember((Handle*)(obj + 0x5C));
-        releaseMember((Handle*)(obj + 0x58));
-        releaseMember((Handle*)(obj + 0x54));
-        releaseMember((Handle*)(obj + 0x50));
-        releaseMember((Handle*)(obj + 0x4C));
-        releaseMember((Handle*)(obj + 0x48));
-        releaseMember((Handle*)(obj + 0x44));
-        releaseMember((Handle*)(obj + 0x40));
-        releaseMember((Handle*)(obj + 0x3C));
-        releaseMember((Handle*)(obj + 0x38));
-        releaseMember((Handle*)(obj + 0x34));
-        releaseMember((Handle*)(obj + 0x24));
-        releaseMember((Handle*)(obj + 0x20));
-        if (obj) {
-            *(void**)obj = lbl_8021DCA8;
-            releaseMember((Handle*)(obj + 0x1C));
-        }
-        if (flag > 0)
-            __dl__8igObjectFPv((igObject*)obj);
-    }
-    return obj;
-}
+extern "C" void* fn_80100A9C(char* obj, igS16 flag);
 
 extern "C" void* fn_80100988() {
     char* obj = (char*)__nw__8igObjectFUlP12igMemoryPool(0x1D8, 0);
@@ -109,4 +73,42 @@ extern "C" void* fn_80100988() {
     void* result = *(void**)(obj + lbl_802329D0->_390);
     fn_80100A9C(obj, 1);
     return result;
+}
+
+extern "C" void* fn_80100A9C(char* obj, igS16 flag) {
+    if (obj) {
+        *(void**)obj = lbl_80216578;
+        releaseMember((Handle*)(obj + 0x150));
+        releaseMember((Handle*)(obj + 0x10C));
+        releaseMember((Handle*)(obj + 0x108));
+        releaseMember((Handle*)(obj + 0x104));
+        releaseMember((Handle*)(obj + 0x100));
+        releaseMember((Handle*)(obj + 0xFC));
+        releaseMember((Handle*)(obj + 0xF8));
+        releaseMember((Handle*)(obj + 0xF4));
+        releaseMember((Handle*)(obj + 0xF0));
+        releaseMember((Handle*)(obj + 0xEC));
+        releaseMember((Handle*)(obj + 0xE8));
+        releaseMember((Handle*)(obj + 0x60));
+        releaseMember((Handle*)(obj + 0x5C));
+        releaseMember((Handle*)(obj + 0x58));
+        releaseMember((Handle*)(obj + 0x54));
+        releaseMember((Handle*)(obj + 0x50));
+        releaseMember((Handle*)(obj + 0x4C));
+        releaseMember((Handle*)(obj + 0x48));
+        releaseMember((Handle*)(obj + 0x44));
+        releaseMember((Handle*)(obj + 0x40));
+        releaseMember((Handle*)(obj + 0x3C));
+        releaseMember((Handle*)(obj + 0x38));
+        releaseMember((Handle*)(obj + 0x34));
+        releaseMember((Handle*)(obj + 0x24));
+        releaseMember((Handle*)(obj + 0x20));
+        if (obj) {
+            *(void**)obj = lbl_8021DCA8;
+            releaseMember((Handle*)(obj + 0x1C));
+        }
+        if (flag > 0)
+            __dl__8igObjectFPv((igObject*)obj);
+    }
+    return obj;
 }

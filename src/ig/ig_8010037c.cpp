@@ -186,9 +186,10 @@ extern "C" s32 fn_8010044C(Host* host, Arg* arg) {
     fn_800F77D4(mgr, node);
     s32 result = fn_801362B8(host, arg);
     fn_800F791C(mgr, lbl_80239590);
+    s32 ret = 0;
     if (result == 2)
-        return 2;
-    return 0;
+        ret = 2;
+    return ret;
 }
 
 extern "C" s32 fn_80100574(Host* host, Arg* arg) {
@@ -212,9 +213,10 @@ extern "C" s32 fn_80100574(Host* host, Arg* arg) {
     fn_800F77D4(mgr, out);
     s32 result = fn_800FEF38(host, arg);
     fn_800F787C(mgr, out);
+    s32 ret = 0;
     if (result == 2)
-        return 2;
-    return 0;
+        ret = 2;
+    return ret;
 }
 
 extern "C" s32 fn_801006D0(void* host, Arg* arg) {

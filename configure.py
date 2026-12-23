@@ -1974,7 +1974,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("ig/ig_800ffcd0.cpp"),
             Equivalent("ig/ig_800fff84.cpp"),
             Equivalent("ig/ig_8010037c.cpp"),
-            Equivalent("ig/ig_80100988.cpp"),
+            Object(Matching, "ig/ig_80100988.cpp"),
         ],
     },
     {
