@@ -83,13 +83,14 @@ extern "C" void fn_1_1F4C24(Emitter* self, const f32* pos, int color) {
     Config* cfg = self->cfg;
     Pool* pool = (Pool*)self->pool;
     f32* s = pool->src;
+    Rng* rng = &lbl_1_bss_59A68;   // through a pointer: retail calls virtually
     Color* c = &cfg->colors[color];
     for (unsigned int i = 0; i < cfg->dirs; i++) {
         f32 sin1, cos1, sin2, cos2;
         fn_1_13A57C(&sin1, &cos1,
-                    lbl_1_rodata_1749C * (lbl_1_bss_59A68.next() / lbl_1_rodata_174A0) + lbl_1_rodata_17498);
+                    lbl_1_rodata_1749C * (rng->next() / lbl_1_rodata_174A0) + lbl_1_rodata_17498);
         fn_1_13A57C(&sin2, &cos2,
-                    lbl_1_rodata_1749C * (lbl_1_bss_59A68.next() / lbl_1_rodata_174A0) + lbl_1_rodata_17498);
+                    lbl_1_rodata_1749C * (rng->next() / lbl_1_rodata_174A0) + lbl_1_rodata_17498);
         f32 x = cos1 * cos2;
         f32 y = sin1 * cos2;
         f32 z = sin2;
@@ -98,7 +99,7 @@ extern "C" void fn_1_1F4C24(Emitter* self, const f32* pos, int color) {
         s[3] = pos[2] + z * lbl_1_data_2BE18;
         f32 max = cfg->speedMax;
         f32 min = cfg->speedMin;
-        f32 speed = (max - min) * (lbl_1_bss_59A68.next() / lbl_1_rodata_174A0) + min;
+        f32 speed = (max - min) * (rng->next() / lbl_1_rodata_174A0) + min;
         s[4] = x * speed;
         s[5] = y * speed;
         s[6] = z * speed;

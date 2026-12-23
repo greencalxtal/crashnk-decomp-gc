@@ -3066,4 +3066,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_2038bc.cpp` | `fn_1_203DB4` | 116 | 87.4 | same stores per particle; loop register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
 | `rel/rel_1f49c4.cpp` | `fn_1_1F49C4` | 480 | 96.6 | register allocation and scheduling in the 31-word particle copy loop; same calls and stores |
-| `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 70.4 | retail keeps dead stack temporaries of the direction vector math and loads the float constants once before the loop; same calls and stored values (the 0*c terms of the matrix product are folded) |
+| `rel/rel_1f4bec.cpp` | `fn_1_1F4C24` | 876 | 73.4 | retail keeps dead stack temporaries of the direction vector math and loads the float constants once before the loop; same calls and stored values (the 0*c terms of the matrix product are folded) |
