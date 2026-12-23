@@ -3529,3 +3529,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 80.9 | signed compare (x < 2) written in C instead of the srwi/adde pair |
 | `rel/rel_17af44.cpp` | `fn_1_17AF44` | 68 | 99.4 | register allocation of the held-pointer load differs; same calls and null result |
 | `rel/rel_17ba64.cpp` | `fn_1_17BA64` | 252 | 83.7 | null-path field load before the test and release order of the record handles differ; same stores and releases |
+| `rel/rel_17bf80.cpp` | `fn_1_17BF80` | 540 | 63.5 | vtable-store and release ordering of the record differ from retail codegen; same release sequence and free |
