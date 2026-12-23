@@ -11809,13 +11809,13 @@ rel/twins/t_190860.cpp:
 rel/twins/t_19086c.cpp:
 	.text       start:0x0019086C end:0x00190894
 
-auto/tu_190894.cpp:
+rel/rel_190894.cpp:
 	.text       start:0x00190894 end:0x001909E8
 
 rel/twins/t_1909e8.cpp:
 	.text       start:0x001909E8 end:0x00190A3C
 
-auto/tu_190a3c.cpp:
+rel/rel_190a3c.cpp:
 	.text       start:0x00190A3C end:0x00190B0C
 
 rel/twins/t_190b0c.cpp:
@@ -11824,7 +11824,7 @@ rel/twins/t_190b0c.cpp:
 rel/twins/t_190b8c.cpp:
 	.text       start:0x00190B8C end:0x00190BB4
 
-auto/tu_190bb4.cpp:
+rel/rel_190bb4.cpp:
 	.text       start:0x00190BB4 end:0x00190D00
 
 rel/twins/t_190d00.cpp:
@@ -11839,7 +11839,7 @@ rel/equiv_190e2c.cpp:
 rel/twins/t_190f48.cpp:
 	.text       start:0x00190F48 end:0x00190F70
 
-auto/tu_190f70.cpp:
+rel/rel_190f70.cpp:
 	.text       start:0x00190F70 end:0x001910BC
 
 rel/twins/t_1910bc.cpp:
