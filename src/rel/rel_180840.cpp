@@ -1,0 +1,66 @@
+// REL unit .text 0x180840..0x180994: vvActorAnimation_getMetaObject.
+// Builds the class meta object through fn_80057240 and hands back a refcounted
+// handle in *out. The create/init/getMeta hooks live in other units.
+//
+// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, arguments and
+// refcount sequence as the retail disassembly; register allocation differs.
+//
+// Flags (cflags_rel, GC/2.7):
+//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
+//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
+//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned long u32;
+typedef signed long s32;
+
+extern "C" {
+extern u8 lbl_1_bss_492A8[];
+extern char lbl_1_data_1F088[];
+extern char lbl_1_data_1F0A8[];
+void fn_800590E4(void* p);
+void fn_80057240(void* out, s32 abstract, void* slot, void* parent, void* hook, void* getMeta, void* name,
+                 u32 size, void* create, s32 z1, void* init, s32 z2, void* fields);
+void fn_80058D54(void);
+void fn_1_17D784(void);
+void fn_1_180994(void);
+void fn_1_180624(void);
+void fn_1_1809E8(void);
+}
+
+static void addRef(void* p) {
+    if (p) ((u32*)p)[1] += 1;
+}
+
+static void rel(void* p) {
+    if (p) {
+        u32 n = ((u32*)p)[1] - 1;
+        ((u32*)p)[1] = n;
+        if ((n & 0x7FFFFF) == 0) fn_800590E4(p);
+    }
+}
+
+// Copies the fresh handle into *out, keeping both counts balanced.
+static void metaStore(void** out, void* sret) {
+    void* t = sret;
+    addRef(t);
+    rel(sret);
+    *out = t;
+    addRef(*out);
+    rel(t);
+}
+
+extern "C" void vvActorAnimation_getMetaObject(void** out) {
+    u8* g = lbl_1_bss_492A8;
+    void* sret;
+    if ((s8)g[0x436] == 0) {
+        g[0x435] = 0;
+        g[0x436] = 1;
+    }
+    if (g[0x435] == 0) g[0x435] = 1;
+    fn_80057240(&sret, 0, g + 0x59c, (void*)fn_80058D54, (void*)fn_1_17D784, (void*)fn_1_180994,
+                (void*)lbl_1_data_1F0A8, 0x24, (void*)fn_1_180624, 0, (void*)fn_1_1809E8, 0,
+                (void*)lbl_1_data_1F088);
+    metaStore(out, sret);
+}
