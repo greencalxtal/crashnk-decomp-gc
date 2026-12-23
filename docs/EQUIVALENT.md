@@ -3292,3 +3292,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
 | `rel/rel_17c374.cpp` | `fn_1_17C374` | 180 | 58.7 | register allocation: the string base and cleared-byte constants land in different registers, two extra address materialisations |
+| `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | destructor inlined through an explicit call: one extra null check and member addresses held in a register |
