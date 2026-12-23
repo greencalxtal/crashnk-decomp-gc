@@ -5257,6 +5257,30 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007b74c.cpp` | `__sformatter` | 2476 | 26.1 | equivalent C: same scanf state machine and side effects, but register allocation, branch layout and the order of the conversion compares differ |
 | `runtime/runtime_8007b74c.cpp` | `fn_8007C0F8` | 1352 | 32.8 | equivalent C spec parser: same jump-table groups and char-set construction, the default spec is a literal instead of the lbl_801E6790 copy, switch order differs |
 | `ig/ig_80042bb0.cpp` | `readFile__9igIGBFileFPCc` | 1156 | 78.9 | as `fn_80042BB0` in this unit: vtable calls go through VFN casts and the list walk is a helper, retail inlines it; not byte-matched |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C76D4` | 676 | 86.0 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7978` | 244 | 94.1 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7A6C` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 99.2 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
+| `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
+| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB888` | 244 | 40.1 | retail stores NULL/0 then re-reads and emits dead AddRef/Release branches; those reads are dropped, regalloc differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB97C` | 268 | 61.2 | dead re-release of the just-cleared +0x18/+0x14 refs in retail is omitted; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBA88` | 844 | 70.2 | loop and vertex pass match in calls and offsets; the kind-switch is written as ternaries so mwcc schedules the float chain differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBDD4` | 732 | 93.9 | same vertex pass as fn_1_1CBA88; only the parity branch is ordered differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC0B0` | 516 | 73.7 | flag-to-mode mapping and calls match; r28 unset-register read documented, mode defaults to 0; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC2B4` | 436 | 77.3 | calls and stores match; redundant zero-stores and final refs written in a different order |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC468` | 1300 | 70.8 | 12 vtable calls and 8 releases in retail order; redundant NULL re-reads dropped; scheduling differs |
+| `rel/rel_2eb680.cpp` | `fn_1_2EB680` | 788 | 22.1 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EB994` | 1140 | 13.6 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EBE08` | 684 | 15.9 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EC0B4` | 520 | 8.4 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `rel/rel_2eb680.cpp` | `fn_1_2EC2BC` | 936 | 9.8 | straight-line stores in retail order; mwcc register allocation and scheduling differ, not byte-matching |
+| `cri/cri_801b999c.cpp` | `fn_801B999C` | 1288 | 4.1 | retail unrolls each byte run into 32 stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801B9EA4` | 628 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA118` | 644 | 0.0 | retail unrolls byte runs into stb stores; fill_u8 loops write the same bytes |
+| `cri/cri_801b999c.cpp` | `fn_801BA39C` | 2100 | 0.0 | retail unrolls halfword runs into sth stores; fill_u16 loops write the same halfwords |
 | `auto/tu_13c878.cpp` | `fn_1_13C8AC` | 312 | 97.0 | mwcc keeps the inner object in a register and drops the two reloads of *self that retail makes before the vtable calls (2 insns); same calls, state checks and loop order |
 | `auto/tu_13ca48.cpp` | `fn_1_13CA5C` | 152 | 99.7 | the vtable load for the flag-0x594 teardown lands in r4 where retail uses r12 (2 insns); same calls, branches and the delete on a positive flag |
 | `auto/tu_13ca48.cpp` | `vvFsDeviceGob_getMetaObject` | 180 | 71.4 | a failed allocation returns 0 early; retail runs the 0x20C strcpy on the null pointer there (a stray write to low memory), which the port drops; branch layout differs by one insn |
