@@ -3988,3 +3988,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
 | `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB888` | 244 | 40.1 | retail stores NULL/0 then re-reads and emits dead AddRef/Release branches; those reads are dropped, regalloc differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB97C` | 268 | 61.2 | dead re-release of the just-cleared +0x18/+0x14 refs in retail is omitted; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBA88` | 844 | 70.2 | loop and vertex pass match in calls and offsets; the kind-switch is written as ternaries so mwcc schedules the float chain differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBDD4` | 732 | 93.9 | same vertex pass as fn_1_1CBA88; only the parity branch is ordered differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC0B0` | 516 | 73.7 | flag-to-mode mapping and calls match; r28 unset-register read documented, mode defaults to 0; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC2B4` | 436 | 77.3 | calls and stores match; redundant zero-stores and final refs written in a different order |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC468` | 1300 | 70.8 | 12 vtable calls and 8 releases in retail order; redundant NULL re-reads dropped; scheduling differs |
