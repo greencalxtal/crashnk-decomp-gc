@@ -3075,3 +3075,8 @@ near zero even for identical instruction sequences.
 | `rel/rel_2038bc.cpp` | `fn_1_2038BC` | 1272 | 99.2 | same calls; register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203DB4` | 116 | 87.4 | same stores per particle; loop register choice differs |
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | same byte swaps and calls; induction-variable updates in the swap loops are scheduled differently |
+| `ig/ig_80131760.cpp` | `fn_80131760` | 440 | 92.1 | float temporaries and stack layout of the pivot copy differ |
+| `ig/ig_80131760.cpp` | `fn_80131990` | 896 | 91.9 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
+| `ig/ig_80131760.cpp` | `fn_80131D74` | 1036 | 90.2 | register allocation and inlined smart-pointer/vector code order; same calls and accesses |
+| `ig/ig_80131760.cpp` | `fn_801322E4` | 192 | 99.4 | register allocation only |
+| `ig/ig_80131760.cpp` | `fn_801323A4` | 740 | 78.6 | stack layout and float register order of the inlined pivot/interpolation code; retail also writes an unused second pivot copy |

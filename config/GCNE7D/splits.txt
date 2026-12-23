@@ -10749,6 +10749,9 @@ main/twins/t_80130de8.cpp:
 main/twins/t_80130e14.cpp:
 	.text       start:0x80130E14 end:0x80130E40
 
+ig/ig_80131760.cpp:
+	.text       start:0x80131760 end:0x80132688
+
 ig/igA_80132688.cpp:
 	.text       start:0x80132688 end:0x80133A74
 
