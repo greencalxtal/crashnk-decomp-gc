@@ -3095,3 +3095,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_ecf48.cpp` | `fn_1_ED15C` | 120 | 93.2 | float member copy scheduling |
 | `rel/rel_ecf48.cpp` | `fn_1_ED1D4` | 284 | 86.2 | stack layout of the temporaries and FP register allocation |
 | `rel/rel_ecf48.cpp` | `fn_1_ED2F0` | 48 | 99.2 | register used for the hand-written virtual call |
+| `rel/rel_ed344.cpp` | `fn_1_ED344` | 140 | 76.3 | branch layout and register allocation around the sound manager load |
+| `rel/rel_ed344.cpp` | `fn_1_ED3D0` | 252 | 93.3 | register allocation in the inlined reference releases |
