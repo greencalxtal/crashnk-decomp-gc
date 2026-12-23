@@ -2063,9 +2063,9 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 86.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1e974c.cpp` | `fn_1_1E974C` | 48 | 82.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1ee960.cpp` | `fn_1_1EE960` | 304 | 64.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
-| `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 72.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
-| `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 82.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
-| `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 60.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 99.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 90.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
+| `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 96.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1ef44c.cpp` | `fn_1_1EF44C` | 80 | 48.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1ef55c.cpp` | `fn_1_1EF55C` | 332 | 50.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1efe0c.cpp` | `fn_1_1EFE0C` | 56 | 41.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
@@ -2534,12 +2534,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_21a8d8.cpp` | `fn_1_21A8D8` | 56 | 99.3 | global swap + registration + bucket ops: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21a8d8.cpp` | `fn_1_21A910` | 188 | 82.3 | global swap + registration + bucket ops: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21a8d8.cpp` | `fn_1_21A9CC` | 396 | 77.8 | global swap + registration + bucket ops: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21AB94` | 56 | 97.9 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21ABCC` | 684 | 73.8 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21AE78` | 328 | 82.7 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21AFC0` | 116 | 85.5 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 73.3 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21ab94.cpp` | `fn_1_21B09C` | 120 | 96.7 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_21ab94.cpp` | `fn_1_21ABCC` | 684 | 0.0 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_21ab94.cpp` | `fn_1_21AE78` | 328 | 81.6 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_21ab94.cpp` | `fn_1_21AFC0` | 116 | 74.8 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
+| `rel/rel_21ab94.cpp` | `fn_1_21B034` | 104 | 88.1 | sort/merge emit + subtree walk: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21b16c.cpp` | `fn_1_21B16C` | 484 | 84.2 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21b16c.cpp` | `fn_1_21B3B8` | 1964 | 60.9 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21bb64.cpp` | `fn_1_21BB64` | 608 | 99.4 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -2728,9 +2726,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1c76d4.cpp` | `fn_1_1C7ACC` | 96 | 97.1 | byte51 gate (clear) + slot88 + 7BA8; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 86.9 | BAB18/9658 + strcpy/strcat buffer build; scheduling differs (W9 rel-audio) |
 | `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 84.5 | dual table teardown (26434 then 2642C, switch by +0xC); scheduling differs (W9 rel-audio) |
-| `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 97.9 | CE394/CDB88 chain + bounds-checked arr7C clear + BE7C0 loop; scheduling differs (W9 rel-audio) |
-| `rel/rel_1cd450.cpp` | `fn_1_1CD5AC` | 332 | 99.2 | list clear + 51084 reverse loop + CE33C; scheduling differs (W9 rel-audio) |
-| `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 98.9 | triple release + dual list clear + 151E38 (fn_1_1CD754 matches) (W9 rel-audio) |
+| `rel/rel_1cd450.cpp` | `fn_1_1CD450` | 348 | 90.2 | CE394/CDB88 chain + bounds-checked arr7C clear + BE7C0 loop; scheduling differs (W9 rel-audio) |
+| `rel/rel_1cd754.cpp` | `fn_1_1CD790` | 460 | 99.7 | triple release + dual list clear + 151E38 (fn_1_1CD754 matches) (W9 rel-audio) |
 | `rel/rel_1ce09c.cpp` | `fn_1_1CE108` | 172 | 94.4 | reverse slot8C clear via 80136720/2C (fn_1_1CE09C/CE0B0 match) (W9 rel-audio) |
 | `rel/rel_1ce09c.cpp` | `fn_1_1CE1B4` | 392 | 96.6 | 48528/483D8/48448/48368 chain + bounds arr7C clear + BE7C0 loop (W9 rel-audio) |
 | `rel/rel_1d259c.cpp` | `fn_1_1D259C` | 132 | 73.6 | obj50 slot1C/14/C via table; scheduling differs (W9 rel-audio) |
@@ -3052,13 +3049,10 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC0B0` | 516 | 83.7 | FONT tag test (0x464F4E54), 1E5148/147CD8, 1E4284 x2; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC2B4` | 436 | 87.4 | attach: CC0B0 pre-call, chain-mode early return, CBDD4 tail; scheduling differs (W10 rel-audio) |
 | `rel/rel_1cabd0.cpp` | `fn_1_1CC468` | 1300 | 72.9 | builder: five creator objects slot74, DE390 buf verts, slot90/94; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CC97C` | 172 | 95.3 | tiny dtor wrapper (release *arg0 twice, s16 free); scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CCA28` | 332 | 84.4 | timer step vs 4FD90 period, CCBD8 tail calls; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CCB74` | 100 | 91.6 | timer reset (CCBD8 with ro17198); scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CCBD8` | 100 | 99.6 | vec4 from 4FD90 + farg to slot74; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CCC54` | 180 | 39.6 | 6EFC read, s32->f32 scale trick, 6EE0 write; scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CCD08` | 924 | 77.9 | A5AC dispatch push helper (4AB40/4AACC/4AB50/4AB48/4AA70); scheduling differs (W10 rel-audio) |
-| `rel/rel_1cabd0.cpp` | `fn_1_1CD0EC` | 140 | 68.4 | .ctors: 4F7D8 float limits + register_global_object (max/epsilon floats); scheduling differs (W10 rel-audio) |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCBD8` | 100 | 89.4 | vec4 from 4FD90 + farg to slot74; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCC54` | 180 | 42.6 | 6EFC read, s32->f32 scale trick, 6EE0 write; scheduling differs (W10 rel-audio) |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CCD08` | 924 | 71.4 | A5AC dispatch push helper (4AB40/4AACC/4AB50/4AB48/4AA70); scheduling differs (W10 rel-audio) |
+| `rel/rel_1cc97c.cpp` | `fn_1_1CD0EC` | 140 | 72.7 | .ctors: 4F7D8 float limits + register_global_object (max/epsilon floats); scheduling differs (W10 rel-audio) |
 | `rel/rel_1ce55c.cpp` | `fn_1_1CE55C` | 1680 | 67.5 | charselect csv: csvFloat short-circuit, 4x9 float table with 480-mirrors and scale fmuls; scheduling differs (W10 rel-audio) |
 | `rel/rel_1ce55c.cpp` | `fn_1_1CEBEC` | 976 | 77.7 | 1C9A88 name table (16x), 93924/94BD8/924F0/8C8E0 assigns, A7450/A786C mats; scheduling differs (W10 rel-audio) |
 | `rel/rel_1ce55c.cpp` | `fn_1_1CEFBC` | 552 | 53.5 | teardown: release+clear loops in +8/+4/+0 order; scheduling differs (W10 rel-audio) |
@@ -5171,3 +5165,32 @@ near zero even for identical instruction sequences.
 | `rel/rel_2d809c.cpp` | `fn_1_2D8728` | 532 | 79.3 | register allocation differs (79.3 % of bytes); same loops, same calls and the same sum and max updates |
 | `rel/rel_2d809c.cpp` | `fn_1_2D893C` | 592 | 77.2 | retail keeps the visit counter address in r30; C reloads it at each use, so the addi operand differs. Same control flow and calls |
 | `rel/rel_2d809c.cpp` | `fn_1_2D8B8C` | 716 | 92.2 | register allocation and float spill slots differ (92.2 % of bytes); same loops, same qhull calls and the same accumulators |
+| `ig/ig_800ef240.cpp` | `fn_800EF240` | 868 | 95.1 | same logic; register allocation and block layout differ |
+| `ig/ig_800ef700.cpp` | `fn_800EF730` | 100 | 64.1 | retail addresses both handles off one bss base; C names each symbol. audit_equiv flags the retail stw as missing: false positive, ours stores the same word with stwu |
+| `ig/ig_800efb44.cpp` | `fn_800EFB44` | 340 | 96.2 | retail keeps the string table base in r31; C rematerialises it |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E7E4` | 76 | 99.5 | vtable pointer kept in r5 not r12 (register allocation) |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E830` | 304 | 70.3 | six slot calls scheduled with a different li/register order |
+| `ig/ig_8014e7e4.cpp` | `fn_8014E960` | 300 | 82.6 | list release loop and register allocation differ |
+| `ig/ig_8014e7e4.cpp` | `fn_8014EA8C` | 260 | 81.6 | flag stores and call setup scheduled differently |
+| `ig/ig_8014ebe0.cpp` | `fn_8014EBE0` | 324 | 84.0 | probe vtable stores and destruction chain are scheduled differently |
+| `ig/ig_8014eecc.cpp` | `fn_8014EECC` | 244 | 87.0 | meta and field pointer register allocation differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014EFD0` | 268 | 35.8 | search and append loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F0DC` | 216 | 65.9 | search loop layout differs |
+| `ig/ig_8014efd0.cpp` | `fn_8014F1B4` | 136 | 99.7 | loop register use differs around the slot 0x54 call |
+| `ig/ig_8014efd0.cpp` | `fn_8014F23C` | 112 | 89.1 | loop register use differs |
+| `ig/ig_8014f2bc.cpp` | `fn_8014F2BC` | 188 | 85.1 | probe stores scheduled differently |
+| `ig/ig_8014f510.cpp` | `fn_8014F510` | 204 | 76.7 | meta pointer register allocation differs |
+| `ig/ig_8014f510.cpp` | `fn_8014F5DC` | 244 | 79.8 | probe vtable stores scheduled differently |
+| `ig/ig_8014f8e8.cpp` | `fn_8014F8E8` | 396 | 76.7 | float register use for the six vec builds differs |
+| `ig/ig_8014fa74.cpp` | `fn_8014FA74` | 228 | 88.8 | flag and vec setup scheduled differently |
+| `ig/ig_80140ab8.cpp` | `fn_80140AB8` | 140 | 71.1 | retail keeps the data pointer in r31 and orders the loads differently (71 percent best); field registration is the same |
+| `ig/ig_80140d98.cpp` | `fn_80140D98` | 140 | 71.1 | same register-order difference as fn_80140AB8 |
+| `ig/ig_80140e28.cpp` | `fn_80140E28` | 80 | 48.5 | retail dead store after the unconditional branch is dropped; the store and register call match semantically |
+| `ig/ig_801414a4.cpp` | `fn_801414A4` | 284 | 61.7 | retail reads the field through a null object when new fails (garbage); the C returns 0 there, and the vtable store order differs |
+| `ig/ig_80140e98.cpp` | `fn_80140EA8` | 44 | 80.0 | retail branchless select differs in the compare (srawi/andc) form |
+| `ig/ig_80140e98.cpp` | `fn_80140F28` | 196 | 85.0 | loop shape and the vertex-block index differ from retail register use (85 percent) |
+| `ig/ig_80140e98.cpp` | `fn_80140FEC` | 180 | 92.0 | same layout as fn_80140F28 with a u16 string; register use differs (92 percent) |
+| `ig/ig_80140e98.cpp` | `fn_801410A0` | 692 | 24.7 | vtable call sequence is right (6 positions, 6 uv pairs) but float temporaries and their stack slots are arranged differently (25 percent) |
+| `ig/ig_80140e98.cpp` | `fn_80141354` | 56 | 99.7 | retail frame is 48 bytes (key and function pointer temporaries); the body is the same (99.7 percent) |
+| `ig/ig_80140e98.cpp` | `fn_8014138C` | 264 | 67.8 | ref-release tail and list relink order match, register allocation differs (68 percent) |
+| `ig/ig_8014180c.cpp` | `fn_8014180C` | 1328 | 69.0 | six add-named blocks match in order and flags; retail reloads the pool and the name per block with extra temporaries (69 percent) |

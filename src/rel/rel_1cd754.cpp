@@ -1,87 +1,55 @@
-// REL unit .text 0x1CD754..0x1CD95C (from tu_1cd754).
-//
-// fn_1_1CD754(self): fn_1_1CDB88(self); self+0x28/+0x2C/+0x30 = 0.
-// fn_1_1CD790(self): release+clear self+0x30, +0x34, +0x38 (each
-//   store 0 unconditional); clear list at self+0x2C (release items,
-//   zero items, count=0); clear list at self+0x28 (same);
-//   fn_80151E38(self, 0); self+0xC = 0.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
+// REL unit .text 0x1CD754..0x1CD95C (auto/tu_1cd754): two teardown/reset
+// functions over one object. Offsets: +0x28, +0x2C are list pointers (count
+// at +8, item array at +0x10); +0x30, +0x34, +0x38 are ref-counted objects
+// (count at +4, low 23 bits; the last release frees through fn_800590E4).
 
-typedef unsigned int u32;
-typedef signed int s32;
-
-struct RefObj {
-    u32 pad0;
-    u32 refs;  // 0x04
-};
-
-struct List {
-    char pad0[8];
-    s32 f8;          // 0x08
-    char padC[4];
-    RefObj** items;  // 0x10
-};
-
-struct Self {
-    char pad0[0xC];
-    s32 f0C;         // 0x0C
-    char pad10[0x18];
-    List* f28;       // 0x28
-    List* f2C;       // 0x2C
-    RefObj* f30;     // 0x30
-    RefObj* f34;     // 0x34
-    RefObj* f38;     // 0x38
-};
+typedef int s32;
 
 extern "C" {
-void fn_800590E4(void* p);
 void fn_1_1CDB88(void* self);
-void fn_80151E38(void* a, s32 b);
+void fn_800590E4(void* p);
+void fn_80151E38(void* object, s32 arg);
 }
 
-static inline void refRelease(RefObj* p) {
-    if (p != 0) {
-        p->refs = p->refs - 1;
-        if ((p->refs & 0x7FFFFF) == 0) {
-            fn_800590E4(p);
-        }
+#define S32(p, o) (*(s32*)((char*)(p) + (o)))
+#define PTR(p, o) (*(void**)((char*)(p) + (o)))
+
+static void release(void* obj) {
+    if (obj) {
+        S32(obj, 4) -= 1;
+        if (!(S32(obj, 4) & 0x7FFFFF)) fn_800590E4(obj);
     }
 }
 
-static inline void clearList(List* list) {
-    s32 i;
-    s32 count = list->f8;
-
-    for (i = 0; i < count; i++) {
-        refRelease(list->items[i]);
+// Releases every item of the list, then zeroes the item array and the count.
+static void clear_list(void* list) {
+    s32 count = S32(list, 8);
+    for (s32 i = 0; i < count; i++) {
+        release(((void**)PTR(list, 0x10))[i]);
     }
-    count = list->f8;
-    for (i = 0; i < count; i++) {
-        list->items[i] = 0;
+    count = S32(list, 8);
+    for (s32 i = 0; i < count; i++) {
+        ((void**)PTR(list, 0x10))[i] = 0;
     }
-    list->f8 = 0;
+    S32(list, 8) = 0;
 }
 
-extern "C" void fn_1_1CD754(Self* self) {
+extern "C" void fn_1_1CD754(void* self) {
     fn_1_1CDB88(self);
-    self->f28 = 0;
-    self->f2C = 0;
-    self->f30 = 0;
+    S32(self, 0x28) = 0;
+    S32(self, 0x2C) = 0;
+    S32(self, 0x30) = 0;
 }
 
-extern "C" void fn_1_1CD790(Self* self) {
-    refRelease(self->f30);
-    self->f30 = 0;
-    refRelease(self->f34);
-    self->f34 = 0;
-    refRelease(self->f38);
-    self->f38 = 0;
-    clearList(self->f2C);
-    clearList(self->f28);
+extern "C" void fn_1_1CD790(void* self) {
+    release(PTR(self, 0x30));
+    S32(self, 0x30) = 0;
+    release(PTR(self, 0x34));
+    S32(self, 0x34) = 0;
+    release(PTR(self, 0x38));
+    S32(self, 0x38) = 0;
+    clear_list(PTR(self, 0x2C));
+    clear_list(PTR(self, 0x28));
     fn_80151E38(self, 0);
-    self->f0C = 0;
+    S32(self, 0x0C) = 0;
 }

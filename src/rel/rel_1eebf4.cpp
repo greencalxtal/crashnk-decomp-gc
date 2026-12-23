@@ -1,52 +1,27 @@
-// REL unit .text 0x1EEBF4..0x1EECA8 (fn_1_1EEBF4): while slot 0x50 of
-// the object at +0x1C reports a positive count, take its slot-0x54
-// result, filter it through fn_8005A5AC and pass it with the object
-// to fn_8011318C (reloading the +0x1C object each round); finally set
-// the +0x14 byte. Verified against the retail disassembly.
-//
-// Flags (cflags_rel, GC/2.7):
-//     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
-//     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
-//     -align powerpc -sdata 0 -sdata2 0 -lang c++
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, stores
-// and arguments verified against the retail disassembly; GC/2.7
-// register allocation/scheduling differs (see the fuzzy rows).
+// REL unit .text 0x1EEBF4-0x1EECA8: drains the child at self+0x1c through vtable
+// slots 0x50 (count) and 0x54 (pop), hands each popped entry to fn_8011318C, then
+// sets the done flag at +0x14.
 
 typedef unsigned char u8;
-typedef signed long s32;
+typedef signed int s32;
 
-struct VtEB {
-    u8 pad000[0x50];
-    s32 (*slot50)(void* self);                // +0x50
-    void* (*slot54)(void* self, s32 a);        // +0x54 (returns the item in r3)
-};
-
-struct SelfEB {
-    u8 pad00[0x14];
-    u8 byte14;        // +0x14
-    u8 pad15[0x1C - 0x15];
-    void* f1C;        // +0x1C
-};
+#define FLD(p, off) (*(void**)((u8*)(p) + (off)))
+#define VFN(o, off) (((void**)(*(void**)(o)))[(off) / 4])
 
 extern "C" {
-unsigned char fn_8005A5AC(void* object, void* meta);
-void fn_8011318C(void* a, void* b);
 extern void* lbl_802408D8;
+u8 fn_8005A5AC(void* obj, void* meta);
+s32 fn_8011318C(void* a, void* b);
 }
 
-extern "C" void fn_1_1EEBF4(SelfEB* arg0) {
-    void* obj = arg0->f1C;
-    if (obj != 0) {
-        for (;;) {
-            if (((VtEB*)*(void***)obj)->slot50(obj) <= 0)
-                break;
-            void* var = ((VtEB*)*(void***)obj)->slot54(obj, 0);
-            void* filtered = 0;
-            if (var && fn_8005A5AC(var, lbl_802408D8) != 0)
-                filtered = var;
-            fn_8011318C(filtered, obj);
-            obj = arg0->f1C;
+extern "C" void fn_1_1EEBF4(void* self) {
+    if (FLD(self, 0x1c)) {
+        while (((s32 (*)(void*))VFN(FLD(self, 0x1c), 0x50))(FLD(self, 0x1c)) > 0) {
+            void* o = FLD(self, 0x1c);
+            void* c = ((void* (*)(void*, void*))VFN(o, 0x54))(o, 0);
+            if (c && (fn_8005A5AC(c, lbl_802408D8) & 0xFF) == 0) c = 0;
+            fn_8011318C(c, o);
         }
     }
-    arg0->byte14 = 1;
+    *(u8*)((u8*)self + 0x14) = 1;
 }

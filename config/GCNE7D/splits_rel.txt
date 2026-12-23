@@ -13968,7 +13968,10 @@ rel/twins/t_1cab88.cpp:
 	.text       start:0x001CAB88 end:0x001CABD0
 
 rel/rel_1cabd0.cpp:
-	.text       start:0x001CABD0 end:0x001CD178
+	.text       start:0x001CABD0 end:0x001CC97C
+
+rel/rel_1cc97c.cpp:
+	.text       start:0x001CC97C end:0x001CD178
 	.ctors      start:0x000005EC end:0x000005F0
 
 rel/rel_1cd178.cpp:
