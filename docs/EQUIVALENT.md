@@ -3296,3 +3296,15 @@ near zero even for identical instruction sequences.
 | `rel/rel_26a368.cpp` | `fn_1_26A720` | 932 | 66.5 | stack locals laid out differently (OwnVec destructor order) and register assignment differs; same calls, compares and key packing |
 | `rel/rel_26a368.cpp` | `fn_1_26AAC4` | 1312 | 79.0 | zeroing of stack vectors and register choice differ, plus the compiler spill layout; same calls, early returns and branches as retail |
 | `rel/rel_26a368.cpp` | `fn_1_26AFE4` | 424 | 82.8 | switch lowering differs from the retail compare tree (nested compares tried, matched worse); same handler per key and the flag-byte argument order |
+| `rel/rel_1764a8.cpp` | `fn_1_1764A8` | 360 | 65.5 | RNG seed table fill and refcount release are the same calls and arithmetic; retail schedules the loop with a different register layout and its dead branch after the early b is not reproduced |
+| `rel/rel_17669c.cpp` | `fn_1_17669C` | 200 | 91.1 | slot release through the heap vtable; retail register colouring differs |
+| `rel/rel_17669c.cpp` | `fn_1_176764` | 504 | 83.0 | bit-sized block setup; the two releases are inlined in retail and call fn_1_17669C here, register colouring differs |
+| `rel/rel_17698c.cpp` | `fn_1_17698C` | 316 | 10.0 | pool object and four-node ring built with the same calls; retail loads the ring head back from the object and uses different registers, the null frees are guarded here |
+| `rel/rel_17698c.cpp` | `fn_1_176AC8` | 308 | 75.4 | ring drain through the twin iterators; the frees are guarded for null, retail would fault |
+| `rel/rel_176c14.cpp` | `fn_1_176C14` | 104 | 87.3 | pop, push and link the node; same pointer writes in retail, schedule and register colouring differ |
+| `rel/rel_176c14.cpp` | `fn_1_176C7C` | 244 | 72.4 | key match walk moving nodes back to the free ring; same loop, reloads differ |
+| `rel/rel_176c14.cpp` | `fn_1_176D70` | 160 | 37.9 | keyed search over the in-use ring; same compares, register layout differs |
+| `rel/rel_176c14.cpp` | `fn_1_176E10` | 360 | 53.5 | payload init with the shared mgr; retail loads the key words into registers and sizes differ in li, values are the same |
+| `rel/rel_176c14.cpp` | `fn_1_176F78` | 316 | 24.9 | payload teardown; frees guarded for null (retail faults), same calls |
+| `rel/rel_177380.cpp` | `fn_1_177380` | 112 | 83.0 | key lookup then append; retail returns through a different register sequence, same calls |
+| `rel/rel_177380.cpp` | `fn_1_1773F0` | 644 | 56.2 | ring append of the record; retail writes the length through a stack word, here explicit big-endian bytes (same stream bytes), register colouring differs |
