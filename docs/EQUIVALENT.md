@@ -3013,3 +3013,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
 | `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
 | `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
+| `rel/rel_1d73fc.cpp` | `fn_1_1D73FC` | 436 | 92.7 | same calls, loop and lazy +0x3C handle as retail; differs in register allocation and prologue saved-register count; the fourth vector float is retail's uninitialised f31 |
