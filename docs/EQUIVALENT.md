@@ -3251,3 +3251,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 69.2 | loop and release ordering differs from retail; same calls |
 | `rel/rel_1e172c.cpp` | `fn_1_1E1A20` | 112 | 85.3 | float limit loads and frame setup differ; same stores and registration call |
 | `rel/rel_1e1a90.cpp` | `fn_1_1E1A90` | 356 | 83.5 | retail float-to-int uses the magic-number bias sequence, mwcc emits fctiwz directly; same truncation |
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C2C` | 92 | 78.8 | retail materialises the table addresses per use, mwcc pools them |
+| `rel/rel_1e1c2c.cpp` | `fn_1_1E1C88` | 436 | 81.5 | inlined constructor and teardown stores are folded differently; same final vtable and releases |
