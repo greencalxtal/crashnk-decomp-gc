@@ -3244,3 +3244,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_60f48.cpp` | `fn_1_60F48` | 244 | 99.6 | same slot setter; mwcc register allocation of the second obj/ctx pair (r28/r29) differs from retail |
 | `rel/rel_60f48.cpp` | `fn_1_6103C` | 244 | 99.6 | same as fn_1_60F48 with ctx offset 0x38; same register-allocation difference |
+| `rel/rel_21690c.cpp` | `fn_1_216A54` | 148 | 99.7 | pause/resume of the stream voices; only the mask width of the state value (u8 vs u16 extension of !pause) differs |
+| `rel/rel_216b88.cpp` | `fn_1_216C1C` | 236 | 94.1 | ring push of one 0x40C-byte command; register assignment and one load order in the struct copy differ |
+| `rel/rel_216fd8.cpp` | `fn_1_217090` | 732 | 97.1 | DSP file load into ARAM; same calls, register colouring differs and one extra addi for the lbl_1_bss_5D550 address |
