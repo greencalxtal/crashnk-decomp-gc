@@ -13883,7 +13883,10 @@ rel/twins/t_1cab88.cpp:
 	.text       start:0x001CAB88 end:0x001CABD0
 
 auto/tu_1cabd0.cpp:
-	.text       start:0x001CABD0 end:0x001CC97C
+	.text       start:0x001CABD0 end:0x001CB888
+
+auto/tu_1cb888.cpp:
+	.text       start:0x001CB888 end:0x001CC97C
 
 rel/rel_1cc97c.cpp:
 	.text       start:0x001CC97C end:0x001CD178

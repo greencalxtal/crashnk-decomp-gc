@@ -3916,3 +3916,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_8016a734.cpp` | `fn_8016A734` | 288 | 95.6 | mwcc reloads the default-value global for the stores instead of keeping it in a register (same values) |
 | `ig/ig_8016a864.cpp` | `fn_8016A864` | 496 | 52.0 | the float loads are scheduled in a different order (retail interleaves lfs with the stores); the 0x280-byte block holds the same values at the same offsets |
 | `ig/ig_8016aa54.cpp` | `fn_8016AA54` | 1652 | 55.2 | register order of the field loop (retail keeps the meta and the table in r28 and r29 across calls); same calls and arguments, guards on the constant name addresses dropped |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB888` | 244 | 40.1 | retail stores NULL/0 then re-reads and emits dead AddRef/Release branches; those reads are dropped, regalloc differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CB97C` | 268 | 61.2 | dead re-release of the just-cleared +0x18/+0x14 refs in retail is omitted; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBA88` | 844 | 70.2 | loop and vertex pass match in calls and offsets; the kind-switch is written as ternaries so mwcc schedules the float chain differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CBDD4` | 732 | 93.9 | same vertex pass as fn_1_1CBA88; only the parity branch is ordered differently |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC0B0` | 516 | 73.7 | flag-to-mode mapping and calls match; r28 unset-register read documented, mode defaults to 0; scheduling differs |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC2B4` | 436 | 77.3 | calls and stores match; redundant zero-stores and final refs written in a different order |
+| `auto/tu_1cb888.cpp` | `fn_1_1CC468` | 1300 | 70.8 | 12 vtable calls and 8 releases in retail order; redundant NULL re-reads dropped; scheduling differs |
