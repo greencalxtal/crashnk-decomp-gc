@@ -17434,7 +17434,10 @@ rel/twins/t_229ce8.cpp:
 	.text       start:0x00229CE8 end:0x00229D08
 
 auto/tu_229d08.cpp:
-	.text       start:0x00229D08 end:0x0022AA6C
+	.text       start:0x00229D08 end:0x0022A88C
+
+rel/rel_22a88c.cpp:
+	.text       start:0x0022A88C end:0x0022AA6C
 
 rel/twins/t_22aa6c.cpp:
 	.text       start:0x0022AA6C end:0x0022AA7C
@@ -17444,19 +17447,19 @@ rel/twins/t_22aa7c.cpp:
 	.ctors      start:0x00000688 end:0x0000068C
 	.bss        start:0x0005FCD8 end:0x000604C8
 
-auto/tu_22aaac.cpp:
+rel/rel_22aaac.cpp:
 	.text       start:0x0022AAAC end:0x0022AD24
 
 rel/twins/t_22ad24.cpp:
 	.text       start:0x0022AD24 end:0x0022AD54
 
-auto/tu_22ad54.cpp:
+rel/rel_22ad54.cpp:
 	.text       start:0x0022AD54 end:0x0022AE1C
 
 rel/twins/t_22ae1c.cpp:
 	.text       start:0x0022AE1C end:0x0022AE20
 
-auto/tu_22ae20.cpp:
+rel/rel_22ae20.cpp:
 	.text       start:0x0022AE20 end:0x0022B058
 
 rel/twins/t_22b058.cpp:
@@ -17468,19 +17471,19 @@ rel/twins/t_22b078.cpp:
 rel/rel_22b080.cpp:
 	.text       start:0x0022B080 end:0x0022B0BC
 
-auto/tu_22b0bc.cpp:
+rel/rel_22b0bc.cpp:
 	.text       start:0x0022B0BC end:0x0022B270
 
 rel/twins/t_22b270.cpp:
 	.text       start:0x0022B270 end:0x0022B298
 
-auto/tu_22b298.cpp:
+rel/rel_22b298.cpp:
 	.text       start:0x0022B298 end:0x0022B3EC
 
 rel/twins/t_22b3ec.cpp:
 	.text       start:0x0022B3EC end:0x0022B450
 
-auto/tu_22b450.cpp:
+rel/rel_22b450.cpp:
 	.text       start:0x0022B450 end:0x0022B4E0
 
 rel/twins/t_22b4e0.cpp:
@@ -17492,7 +17495,7 @@ rel/twins/t_22b500.cpp:
 rel/twins/t_22b598.cpp:
 	.text       start:0x0022B598 end:0x0022B5C0
 
-auto/tu_22b5c0.cpp:
+rel/rel_22b5c0.cpp:
 	.text       start:0x0022B5C0 end:0x0022B70C
 
 rel/twins/t_22b70c.cpp:
@@ -17504,13 +17507,13 @@ rel/twins/t_22b760.cpp:
 rel/twins/t_22b7f8.cpp:
 	.text       start:0x0022B7F8 end:0x0022B820
 
-auto/tu_22b820.cpp:
+rel/rel_22b820.cpp:
 	.text       start:0x0022B820 end:0x0022B96C
 
 rel/twins/t_22b96c.cpp:
 	.text       start:0x0022B96C end:0x0022B9C0
 
-auto/tu_22b9c0.cpp:
+rel/rel_22b9c0.cpp:
 	.text       start:0x0022B9C0 end:0x0022BA80
 
 rel/twins/t_22ba80.cpp:

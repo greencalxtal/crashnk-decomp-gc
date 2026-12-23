@@ -3150,3 +3150,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2665bc.cpp` | `fn_1_26668C` | 208 | 73.5 | value zeroing and register allocation |
 | `rel/rel_2667c0.cpp` | `fn_1_2667C0` | 276 | 29.0 | retail computes the key comparisons branchless (xor/cntlzw), ours branches |
 | `rel/rel_2667c0.cpp` | `fn_1_2668D4` | 812 | 79.6 | register allocation in the vector insert |
+| `rel/rel_22a88c.cpp` | `fn_1_22A88C` | 416 | 96.6 | refcount and vcall order matches retail, mwcc schedules the release tail differently (96.6 %) |
+| `rel/rel_22a88c.cpp` | `fn_1_22AA2C` | 64 | 99.4 | tail call sequence differs in register use (99.4 %) |
