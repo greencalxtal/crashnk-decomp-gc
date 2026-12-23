@@ -2921,6 +2921,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2f1758.cpp` | `fn_1_2F1884` | 136 | 95.0 | same float ops; mwcc register allocation/scheduling differs |
 | `rel/rel_2f1758.cpp` | `fn_1_2F190C` | 472 | 93.4 | unrolled tensor rotation; same float ops; mwcc register allocation/scheduling differs |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1AE4` | 608 | 78.6 | unrolled A*b*A^T product; same float ops; mwcc register allocation/scheduling differs |
-| `rel/rel_2f1758.cpp` | `fn_1_2F1D44` | 104 | 94.6 | retail stores an unset register (f6) into d[3]; not written |
-| `rel/rel_2f1758.cpp` | `fn_1_2F1DAC` | 128 | 88.3 | retail stores an unset register (f8) into d[3]; not written |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1D44` | 104 | 88.3 | retail stores an unset register (f6) into d[3]; zero is stored instead |
+| `rel/rel_2f1758.cpp` | `fn_1_2F1DAC` | 128 | 66.8 | retail stores an unset register (f8) into d[3]; zero is stored instead |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1E2C` | 100 | 91.6 | same float ops; mwcc register allocation/scheduling differs |

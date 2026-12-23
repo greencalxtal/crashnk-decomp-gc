@@ -139,8 +139,8 @@ extern "C" void fn_1_2F1AE4(Mtx34 d, const Mtx43 a, const Mtx34 b) {
     fn_1_2396A0(d, r, sizeof(Mtx34));
 }
 
-// Rotate v. Retail also stores d[3] from a register nothing set (f6); that
-// word holds garbage, so it is not written here.
+// Rotate v. Retail also stores d[3] from a register nothing set (f6); zero is
+// stored here instead.
 extern "C" void fn_1_2F1D44(float* d, const Mtx43 m, const float* v) {
     float x = m[0][0] * v[0] + m[1][0] * v[1] + m[2][0] * v[2];
     float y = m[0][1] * v[0] + m[1][1] * v[1] + m[2][1] * v[2];
@@ -148,9 +148,10 @@ extern "C" void fn_1_2F1D44(float* d, const Mtx43 m, const float* v) {
     d[0] = x;
     d[1] = y;
     d[2] = z;
+    d[3] = lbl_1_rodata_267A0;
 }
 
-// Transform point v. d[3] is not written, as above (retail stores f8).
+// Transform point v. d[3] is zero, as above (retail stores the unset f8).
 extern "C" void fn_1_2F1DAC(float* d, const Mtx43 m, const float* v) {
     float x = m[0][0] * v[0] + m[1][0] * v[1] + m[2][0] * v[2] + m[3][0];
     float y = m[0][1] * v[0] + m[1][1] * v[1] + m[2][1] * v[2] + m[3][1];
@@ -158,6 +159,7 @@ extern "C" void fn_1_2F1DAC(float* d, const Mtx43 m, const float* v) {
     d[0] = x;
     d[1] = y;
     d[2] = z;
+    d[3] = lbl_1_rodata_267A0;
 }
 
 // Rotate v in place.
