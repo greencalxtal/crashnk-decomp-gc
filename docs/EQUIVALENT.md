@@ -3759,3 +3759,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1c9658.cpp` | `fn_1_1C9658` | 336 | 57.8 | loop shape and register use differ (retail reloads the count per table, scans with a stride register); same lookups, same order and results |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97A8` | 84 | 68.1 | retail keeps the result in r31 and branches around it; the compare and strcmp are the same |
 | `rel/rel_1c9658.cpp` | `fn_1_1C97FC` | 120 | 55.9 | retail has an unreachable store after its unconditional branch that is not emitted; the float limits, the zero store and the registration call are the same |
+| `rel/rel_1c9874.cpp` | `fn_1_1C9874` | 384 | 78.5 | retail reads first+0x14 without a null check (shortcut, guarded here) and register allocation differs; same calls, tag and refcount releases |
