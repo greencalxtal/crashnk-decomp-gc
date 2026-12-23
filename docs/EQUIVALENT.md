@@ -3829,3 +3829,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_1a0d2c.cpp` | `fn_1_1A0D2C` | 48 | 77.5 | same strcmp call, register allocation differs |
 | `auto/tu_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 57.1 | same calls and branch structure, sscanf argument order and packing as retail, register allocation and frame differ |
 | `auto/tu_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 21.5 | same switch targets, vtable stores and release calls, the null checks and the type range test are compiled differently |
+| `auto/tu_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 69.0 | same alloc calls, vtable stores, kind switch and visitor slot, the payload copies are ordered differently, register allocation differs |
+| `auto/tu_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 53.4 | same comparator slot and append copy, the vtable slot load and the boolean are compiled differently |
