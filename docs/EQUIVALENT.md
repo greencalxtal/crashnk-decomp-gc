@@ -3523,3 +3523,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_287bb4.cpp` | `fn_1_287BB4` | 128 | 55.2 | retail keeps self in r31 across the call to fn_1_2349E8; mwcc schedules the stores and the flag bit edits differently |
 | `rel/rel_287bb4.cpp` | `fn_1_287C34` | 132 | 88.8 | mwcc orders the flag byte edit and the tail call differently from retail |
 | `rel/rel_287bb4.cpp` | `fn_1_287CB8` | 168 | 64.2 | mwcc lays out the early-out branches differently from retail; vtable call slot matches |
+| `rel/rel_286f28.cpp` | `fn_1_286F28` | 3164 | 22.3 | clean closest-point-on-triangle written from the retail edge, plane and sign tests; mwcc does not reproduce the retail schedule and register use, and out[3] is left unset on the interior branch |
