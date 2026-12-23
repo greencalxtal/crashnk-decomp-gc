@@ -2958,3 +2958,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e14d4.cpp` | `fn_800E1D6C` | 132 | 99.5 | vtable call through a function-pointer table and register choice differ |
 | `rel/rel_23006c.cpp` | `fn_1_23006C` | 2028 | 99.3 | store order around the two flag bytes written to the fn_8008CFA0 node differs (scheduling) |
 | `rel/rel_230868.cpp` | `fn_1_230868` | 456 | 99.2 | float register allocation in the inlined normalise (f2 vs f4) |
+| `rel/rel_230be4.cpp` | `fn_1_230BE4` | 924 | 98.1 | callee-saved register allocation in the item hand-over loop and the order of two float loads |
