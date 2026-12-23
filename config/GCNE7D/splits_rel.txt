@@ -16088,23 +16088,23 @@ rel/twins/t_20bdc4.cpp:
 rel/rel_20bdd4.cpp:
 	.text       start:0x0020BDD4 end:0x0020C344
 
-auto/tu_20c344.cpp:
+rel/rel_20c344.cpp:
 	.text       start:0x0020C344 end:0x0020C4B4
 
 rel/twins/t_20c4b4.cpp:
 	.text       start:0x0020C4B4 end:0x0020C4B8
 
-auto/tu_20c4b8.cpp:
+rel/rel_20c4b8.cpp:
 	.text       start:0x0020C4B8 end:0x0020C554
 	.ctors      start:0x0000066C end:0x00000670
 
-auto/tu_20c554.cpp:
+rel/rel_20c554.cpp:
 	.text       start:0x0020C554 end:0x0020CA1C
 
 rel/twins/t_20ca1c.cpp:
 	.text       start:0x0020CA1C end:0x0020CA74
 
-auto/tu_20ca74.cpp:
+rel/rel_20ca74.cpp:
 	.text       start:0x0020CA74 end:0x0020D144
 
 rel/twins/t_20d144.cpp:
@@ -16113,7 +16113,7 @@ rel/twins/t_20d144.cpp:
 rel/twins/t_20d14c.cpp:
 	.text       start:0x0020D14C end:0x0020D154
 
-auto/tu_20d154.cpp:
+rel/rel_20d154.cpp:
 	.text       start:0x0020D154 end:0x0020D328
 
 rel/twins/t_20d328.cpp:
