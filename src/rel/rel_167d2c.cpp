@@ -1,6 +1,6 @@
 // Only .text 0x167D2C..0x168718; the neighbours live in other units.
 // REL unit .text 0x167A90..0x16887C: card filename search (fn_1_167AA8,
-// wildcard pattern with '*' and '?' over fn_8018B898 file-info records,
+// wildcard pattern with '*' and '?' over CARDGetStatus file-info records,
 // gated on the disk ID), slot-array helpers (fn_1_167A90, fn_1_167CD4),
 // the write kick fn_1_167C50, the async completion state machine
 // fn_1_167D2C (switch on the state word at +0x30: mount/check at 2,
@@ -27,7 +27,7 @@ extern s32 CARDSetStatusAsync(s32 channel, s32 index, void* info, Rel167A90Callb
 extern s32 CARDWriteAsync(void* file, s32 buf, s32 len, s32 offset, Rel167A90Callback cb);
 extern const char* DVDGetCurrentDiskID();
 extern s32 fn_8018B070(void* file, s32 a, s32 b, s32 c, Rel167A90Callback cb);
-extern s32 fn_8018B898(s32 channel, s32 index, void* info);
+extern s32 CARDGetStatus(s32 channel, s32 index, void* info);
 extern s32 memcmp(const void* a, const void* b, u32 n);
 extern void* memcpy(void* dst, const void* src, u32 n);
 extern void fn_1_167D2C(s32 result, s32 channel);
@@ -220,7 +220,7 @@ extern "C" void fn_1_167D2C(s32 channel, s32 result) {
                     }
                 } else {
                     s32 idx = self->fB8;
-                    result = fn_8018B898(self->fC, idx, &lbl_1_bss_48EF0);
+                    result = CARDGetStatus(self->fC, idx, &lbl_1_bss_48EF0);
                     if (result == 0) {
                         s32 i;
                         if (self->fC8 != -1) {
