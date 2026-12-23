@@ -3343,3 +3343,22 @@ near zero even for identical instruction sequences.
 | `rel/rel_fd17c.cpp` | `fn_1_FDB00` | 116 | 99.5 | register swap at the vcall and vptr store order; same calls and frees |
 | `rel/rel_fdc88.cpp` | `fn_1_FDC88` | 184 | 66.1 | tail vcall and the temporary float block are scheduled differently; same loads, guard and call sequence |
 | `rel/rel_fdc88.cpp` | `fn_1_FDD40` | 844 | 62.6 | register allocation and refcount ordering differ; same calls, refcount edits and loops, with a NULL guard on the list walk |
+| `rel/rel_287d60.cpp` | `fn_1_287D60` | 76 | 77.1 | non-leaf frame (stwu/mflr) and rlwimi flag insert differ; same bit-0x20 write and slot 0x1C call |
+| `rel/rel_287d60.cpp` | `fn_1_287DAC` | 192 | 46.9 | ctor store order and frame differ; same vptr writes, base calls and flag-gated fn_1_236F64 |
+| `rel/rel_287d60.cpp` | `fn_1_287E6C` | 36 | 64.4 | bit set/clear codegen (rlwimi vs and/or) differs; same two bit writes |
+| `rel/rel_287ec4.cpp` | `fn_1_287EC4` | 420 | 60.5 | ctor frame and ceil loop codegen differ; same stores, sub-vector setup and ceil table fill |
+| `rel/rel_2881f8.cpp` | `fn_1_2881F8` | 524 | 42.7 | dtor frame and call order codegen differ; same vtable writes, member teardown and flag-gated delete |
+| `rel/rel_2881f8.cpp` | `fn_1_288404` | 288 | 74.8 | listener add codegen (loop, inlined compares) differs; same search, two vector inserts, back-link and virtual 0x5C call |
+| `rel/rel_2881f8.cpp` | `fn_1_288524` | 276 | 68.3 | listener remove codegen differs; same two searches, erases and element walk over the owner list |
+| `rel/rel_288648.cpp` | `fn_1_288648` | 44 | 99.1 | tail call codegen (frame) differs; same virtual slot 0x44 call |
+| `rel/rel_288648.cpp` | `fn_1_288674` | 128 | 93.3 | frame and register allocation differ; same index flip, slot 0x10 call on sub-object, element copy |
+| `rel/rel_2886fc.cpp` | `fn_1_2886FC` | 192 | 66.5 | element insert and flag word codegen differ; same two vector inserts, fn_1_288BF8 range and back-link record |
+| `rel/rel_2886fc.cpp` | `fn_1_2887FC` | 76 | 74.7 | branch layout differs; same dispatch on the two int args |
+| `rel/rel_2886fc.cpp` | `fn_1_288848` | 196 | 74.1 | erase loops codegen differ; same two searches, fn_1_288FB0 erase and owner-list walk |
+| `rel/rel_2886fc.cpp` | `fn_1_28890C` | 204 | 67.8 | loop and copy codegen differ; same vtable calls, key and float copy per element |
+| `rel/rel_2889dc.cpp` | `fn_1_2889DC` | 192 | 80.0 | loop and call codegen differ; same per-entry virtual sums and two 2574E0 table fills |
+| `rel/rel_2889dc.cpp` | `fn_1_288A9C` | 136 | 78.8 | loop codegen differs; same two 2574E0 fills with zero sum |
+| `rel/rel_2889dc.cpp` | `fn_1_288B24` | 156 | 73.1 | loop codegen differs; same vector reset and flag-gated insert |
+| `rel/rel_2889dc.cpp` | `fn_1_288BC0` | 52 | 84.6 | codegen differs; same record copy into +0x5C/+0x60 and table slot |
+| `rel/rel_288df0.cpp` | `fn_1_288DF0` | 116 | 70.7 | resize codegen differs; same grow fill with {0, 1.0f-frac} and tail erase |
+| `rel/rel_288df0.cpp` | `fn_1_288E64` | 176 | 64.5 | resize codegen differs; same temporary fill, tmp pointer free and tail erase |
