@@ -3387,3 +3387,10 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_80006ef0.cpp` | `fn_80007024` | 248 | 34.3 | array construct loop ctor(elem, 1); retail EH cleanup with the dtor argument not reproduced |
 | `runtime/runtime_80006ef0.cpp` | `fn_800071D4` | 256 | 37.6 | array new: writes {size, count} cookie, constructs elements, returns base; retail EH cleanup not reproduced |
 | `runtime/runtime_80006ef0.cpp` | `fn_800072D4` | 556 | 68.9 | wildcard/field matcher, block-by-block transliteration of retail control flow; the NUL guards in the digit and skip loops stop where retail would run past the terminator |
+| `rel/rel_2b5194.cpp` | `fn_1_2B5194` | 44 | 97.3 | retail loads the 1.0f and 0.5f constants into f1 and f0 in the other order; same stores, register swap only |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B51F0` | 616 | 57.0 | clamp and polynomial term written as helpers; retail inlines them, so register assignment and instruction order differ (branches and values identical) |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5458` | 424 | 56.0 | same helper form; retail sums the terms in a different register order |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5600` | 312 | 70.1 | same helper form plus the slot-5 virtual call; register allocation differs |
+| `rel/rel_2b51f0.cpp` | `fn_1_2B5744` | 140 | 72.6 | ctor copies six floats after the 2B5194 call; register order differs |
+| `rel/rel_2b5800.cpp` | `fn_1_2B5800` | 768 | 63.5 | pool seeding and entry setup match in shape; retail keeps the pool bases in different registers and orders the stores differently |
+| `rel/rel_2b5800.cpp` | `fn_1_2B5B5C` | 1712 | 54.1 | recursive builder; same calls and stores, but register allocation and block order differ from retail |
