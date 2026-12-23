@@ -8065,6 +8065,7 @@ rel/twins/t_101974.cpp:
 
 rel/rel_1019a4.cpp:
 	.text       start:0x001019A4 end:0x00101C60
+	.rodata     start:0x00015E00 end:0x00015E10
 
 rel/twins/t_101c60.cpp:
 	.text       start:0x00101C60 end:0x00101CC0
