@@ -3850,3 +3850,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1c76d4.cpp` | `fn_1_1C7BA8` | 228 | 93.7 | retail reads lbl_1_data_2643C x4 through a different base; ours uses the named accessor |
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7CC0` | 180 | 85.7 | same behavior, not byte-identical (register allocation and instruction order differ) |
 | `rel/rel_1c7ca0.cpp` | `fn_1_1C7E10` | 1552 | 78.6 | retail reads lbl_1_data_26370 and lbl_1_rodata_17190 directly and orders the string/list allocations differently; ours is the same logic |
+| `rel/rel_1c858c.cpp` | `fn_1_1C858C` | 588 | 74.8 | same behavior, not byte-identical (register allocation and instruction order differ) |
