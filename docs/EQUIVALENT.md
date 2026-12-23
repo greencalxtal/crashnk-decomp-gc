@@ -3827,3 +3827,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_274794.cpp` | `fn_1_274794` | 388 | 64.5 | mwcc keeps the element copy loop rolled where retail unrolls it, and the local swap order differs |
 | `rel/rel_274794.cpp` | `fn_1_274918` | 392 | 37.1 | mwcc keeps the 0x80-byte body copy rolled and schedules the field loads differently; the vtable call and the flag -1 match |
 | `rel/rel_274794.cpp` | `fn_1_274AA0` | 2776 | 0.0 | mwcc keeps the 0x80-byte element copies rolled where retail unrolls them 8x and the fill and tail loops are compiled in another order |
+| `rel/rel_2d809c.cpp` | `fn_1_2D809C` | 864 | 70.7 | retail keeps the global bases in r21-r30 and re-reads the set/facet pointers from registers; C re-derives the global addresses, so the li/addi operands and the register order differ. Same loops, same calls and argument values |
+| `rel/rel_2d809c.cpp` | `fn_1_2D83FC` | 396 | 84.9 | register allocation and branch layout differ (84.9 % of bytes); same loops, same calls and flag updates |
+| `rel/rel_2d809c.cpp` | `fn_1_2D8588` | 416 | 18.9 | retail keeps the facet pointer and the set bases in registers; C re-derives the global field addresses, so the addi operands differ. Same control flow and calls |
+| `rel/rel_2d809c.cpp` | `fn_1_2D8728` | 532 | 79.3 | register allocation differs (79.3 % of bytes); same loops, same calls and the same sum and max updates |
+| `rel/rel_2d809c.cpp` | `fn_1_2D893C` | 592 | 77.2 | retail keeps the visit counter address in r30; C reloads it at each use, so the addi operand differs. Same control flow and calls |
+| `rel/rel_2d809c.cpp` | `fn_1_2D8B8C` | 716 | 92.2 | register allocation and float spill slots differ (92.2 % of bytes); same loops, same qhull calls and the same accumulators |
