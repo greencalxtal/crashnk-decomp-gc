@@ -165,15 +165,52 @@ def norm_call(s):
     """
     if not s:
         return s
+    s = s.rsplit("::", 1)[-1]
     parts = s.split("__")
     if len(parts) > 1:
         return (parts[0] or "__" + parts[1])
     return s
 
 
+def member_name(sym):
+    """CodeWarrior member mangling to `Class::method`, else None.
+
+    `readFile__9igIGBFileFv` -> `igIGBFile::readFile`,
+    `get__Q23Gap4ListCFv` -> `Gap::List::get`."""
+    m = re.match(r"(.+?)__(?:Q(\d))?(?=\d)", sym)
+    if not m:
+        return None
+    method, rest, classes = m[1], sym[m.end():], []
+    for _ in range(int(m[2] or 1)):
+        n = re.match(r"\d+", rest)
+        if not n:
+            return None
+        end = n.end() + int(n[0])
+        classes.append(rest[n.end():end])
+        rest = rest[end:]
+    if not rest.startswith(("F", "CF")):
+        return None
+    method = {"__ct": classes[-1], "__dt": "~" + classes[-1]}.get(method, method)
+    return "::".join(classes + [method])
+
+
+def find_function(funcs, name):
+    """funcs[name], or the mangled C++ function retail calls `name`.
+
+    `name` is `Class::method` or a plain `method`; None when no or several
+    object functions (overloads, classes) could be meant."""
+    if name in funcs:
+        return funcs[name]
+    if "::" in name:
+        hits = [s for s in funcs if member_name(s) == name]
+    else:
+        hits = [s for s in funcs if s.startswith(name + "__") and norm_call(s) == name]
+    return funcs[hits[0]] if len(hits) == 1 else None
+
+
 def operand_symbols(ops):
     out = []
-    for tok in re.findall(r"(?<![\w$.])[A-Za-z_.$][\w$.]*(?:@\w+)?", ops):
+    for tok in re.findall(r"(?<![\w$.])[A-Za-z_.$](?:[\w$.]|::~?)*(?:@\w+)?", ops):
         name = clean_symbol(tok)
         if name.startswith(".L_"):
             continue
@@ -1428,7 +1465,7 @@ def main():
                 continue
             if not rinsns:
                 continue
-            minsns = mine.get(name)
+            minsns = find_function(mine, name)
             if not minsns:
                 rows.append({"unit": src, "function": name, "score": 999, "rank": 999,
                              "details": [["missing", "function is not in the object"]],
