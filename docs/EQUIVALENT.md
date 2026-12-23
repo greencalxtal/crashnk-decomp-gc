@@ -3826,3 +3826,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_269098.cpp` | `fn_1_269098` | 1552 | 49.9 | retail keeps no-op address checks (addic.) and a different branch layout; instruction alignment about 28 % (the vtable stores, owner unlinks and field frees are the same calls in the same order) |
 | `ig/ig_80140ab8.cpp` | `fn_80140AB8` | 140 | 71.1 | retail keeps the data pointer in r31 and orders the loads differently (71 percent best); field registration is the same |
 | `ig/ig_80140d98.cpp` | `fn_80140D98` | 140 | 71.1 | same register-order difference as fn_80140AB8 |
+| `ig/ig_80140e28.cpp` | `fn_80140E28` | 80 | 48.5 | retail dead store after the unconditional branch is dropped; the store and register call match semantically |
