@@ -3932,3 +3932,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80144ba8.cpp` | `fn_80144BA8` | 556 | 44.1 | mode switch layout and 27 register swaps, 9 instructions long (match 44.1 pct) |
 | `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
 | `ig/ig_80144f64.cpp` | `fn_80144F64` | 212 | 87.3 | loop register allocation and release order differ (match 87.3 pct) |
+| `ig/ig_80145038.cpp` | `fn_80145038` | 124 | 93.1 | tag load scheduled after the LR save, one instruction (match 93.1 pct) |
