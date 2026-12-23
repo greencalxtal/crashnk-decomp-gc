@@ -3544,3 +3544,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_18356c.cpp` | `fn_1_18356C` | 592 | 72.6 | detach and list-removal loops written with helpers; mwcc orders the vtable loads and bit clears differently (73 %) |
 | `rel/rel_18356c.cpp` | `fn_1_1837BC` | 652 | 69.6 | class-probe and owner branches laid out differently; the 64-bit scale is a helper; register swaps (70 %) |
 | `rel/rel_18356c.cpp` | `fn_1_183A48` | 644 | 70.7 | loop keeps an index instead of retail byte offset and count, so one addi differs; retail r6 (clobbered by fn_1_18419C) is passed as 0; register swaps (71 %) |
+| `rel/rel_2332e0.cpp` | `fn_1_2332E0` | 116 | 47.4 | ctor literal (vptr, AABB seed, call 233354); regalloc and scheduling differ |
+| `rel/rel_2332e0.cpp` | `fn_1_233354` | 404 | 2.8 | retail store of unset f3 to +0x4c not reproduced; length uses sqrtf instead of frsqrte Newton |
+| `rel/rel_2332e0.cpp` | `fn_1_2334E8` | 148 | 27.3 | AABB min/max literal; compare-select scheduling and regalloc differ |
+| `rel/rel_2332e0.cpp` | `fn_1_23357C` | 768 | 68.2 | triangle-sphere test kept literal; regalloc and scheduling differ |
+| `rel/rel_2332e0.cpp` | `fn_1_23387C` | 1172 | 39.3 | triangle plane test and hit branches kept literal; regalloc differs; retail f31 modelled as 0.0 |
+| `rel/rel_2332e0.cpp` | `fn_1_233D10` | 2268 | 37.6 | entity sweep keeps the retail test order (group, mask bits, type, AABB, sphere BVH) but regalloc and fmadd contraction differ; retail f31 modelled as 0.0 |
