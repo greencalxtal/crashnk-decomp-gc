@@ -3371,3 +3371,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_192b18.cpp` | `fn_1_192B18` | 704 | 75.3 | retail addi carries the table offset; mwcc folds it into the reloc addend, same ops otherwise (three 0x21C/0x230/0xB8C table offsets) |
 | `rel/rel_1917f4.cpp` | `fn_1_1917F4` | 332 | 81.0 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
 | `rel/rel_191bb0.cpp` | `fn_1_191BB0` | 332 | 80.6 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
+| `rel/rel_192500.cpp` | `fn_1_192500` | 332 | 81.0 | register allocation and store order of the state flags differ; same calls and ref-count shuffle |
