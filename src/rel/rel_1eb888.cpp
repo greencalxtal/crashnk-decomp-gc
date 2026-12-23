@@ -6,7 +6,7 @@
 extern "C" extern char lbl_1_data_2B200[];
 
 struct SceneInfoObj : SceneObj {
-    u8 padC[0x10];
+    u8 pad18[4];
     RefT r1C;
     SceneInfoObj() {
         vt = (void**)lbl_1_data_2B200;

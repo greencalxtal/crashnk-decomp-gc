@@ -6,9 +6,11 @@
 
 extern "C" void* lbl_1_bss_58F34;
 
+static inline void* loadSlot(void** slot) { return *slot; }
+
 #pragma opt_propagation off
 extern "C" void fn_1_1EBFB8() {
-    void* m = lbl_1_bss_58F34;
+    void* m = loadSlot(&lbl_1_bss_58F34);
     char* str = lbl_1_data_2A5F0;
     s32 idx = ((s32 (*)(void*))fn_80056B18)(m);
     fn_800566BC(m, str + 0x5B4, 5);

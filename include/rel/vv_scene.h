@@ -88,6 +88,7 @@ struct SceneMid : SceneBase {
 };
 
 struct SceneObj : SceneMid {
+    u8 padC[0x18 - 0xC];
     SceneObj() { vt = (void**)lbl_1_data_2AE34; }
     ~SceneObj() { vt = (void**)lbl_1_data_2AE34; }
 };
