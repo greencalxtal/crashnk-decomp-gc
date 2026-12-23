@@ -14245,31 +14245,34 @@ rel/rel_1dd144.cpp:
 	.text       start:0x001DD144 end:0x001DD184
 
 auto/tu_1dd184.cpp:
-	.text       start:0x001DD184 end:0x001DDBF4
+	.text       start:0x001DD184 end:0x001DDA18
+
+rel/rel_1dda18.cpp:
+	.text       start:0x001DDA18 end:0x001DDBF4
 
 rel/rel_1ddbf4.cpp:
 	.text       start:0x001DDBF4 end:0x001DDCDC
 
-auto/tu_1ddcdc.cpp:
+rel/rel_1ddcdc.cpp:
 	.text       start:0x001DDCDC end:0x001DE540
 
 rel/twins/t_1de540.cpp:
 	.text       start:0x001DE540 end:0x001DE550
 
-auto/tu_1de550.cpp:
+rel/rel_1de550.cpp:
 	.text       start:0x001DE550 end:0x001DE5DC
 	.ctors      start:0x0000061C end:0x00000620
 
 rel/rel_1de5dc.cpp:
 	.text       start:0x001DE5DC end:0x001DE670
 
-auto/tu_1de670.cpp:
+rel/rel_1de670.cpp:
 	.text       start:0x001DE670 end:0x001DE890
 
 rel/twins/t_1de890.cpp:
 	.text       start:0x001DE890 end:0x001DE8B8
 
-auto/tu_1de8b8.cpp:
+rel/rel_1de8b8.cpp:
 	.text       start:0x001DE8B8 end:0x001DEA14
 
 rel/twins/t_1dea14.cpp:

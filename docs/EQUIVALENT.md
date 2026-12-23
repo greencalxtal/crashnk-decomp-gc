@@ -2973,3 +2973,9 @@ near zero even for identical instruction sequences.
 | `rel/rel_1f82f4.cpp` | `fn_1_1F82F4` | 288 | 97.0 | scheduling and register choice around the meta pointer load |
 | `rel/rel_1f8484.cpp` | `fn_1_1F8484` | 1756 | 87.6 | byte-swap loop order of counter increments and address folding differ; audit offsets are those |
 | `rel/rel_1f8484.cpp` | `fn_1_1F8B60` | 236 | 98.2 | array entry pointer reloaded once less from the stack |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDCDC` | 576 | 87.8 | saved-register assignment of the two parameters and the empty-list test differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DDF1C` | 328 | 90.6 | register allocation and store order in the two descriptor setups differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE064` | 596 | 87.7 | float register allocation and scheduling of the quad corners differ |
+| `rel/rel_1ddcdc.cpp` | `fn_1_1DE2B8` | 308 | 98.4 | self and fx get each others saved register |
+| `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | address materialisation and load scheduling differ; same stores and registration call |
+| `rel/rel_1de670.cpp` | `fn_1_1DE670` | 544 | 99.1 | array header release at +8 addresses the header off the data pointer instead of a separate register |
