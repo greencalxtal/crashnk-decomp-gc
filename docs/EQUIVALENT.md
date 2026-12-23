@@ -3281,3 +3281,13 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8018b3d8.cpp` | `CARDGetSerialNo` | 196 | 77.7 | u64 XOR loop instead of retail unrolled word XOR; same result |
 | `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTexRegionCallback` | 124 | 87.7 | format test and region index layout differ; same result |
 | `sdk/sdk_8018b3d8.cpp` | `__GXDefaultTlutRegionCallback` | 36 | 54.4 | gx load order differs from retail; same result |
+| `rel/rel_653a8.cpp` | `fn_1_653A8` | 420 | 80.5 | sqrt is sqrtf not frsqrte Newton; branch and register order differ |
+| `rel/rel_653a8.cpp` | `fn_1_6554C` | 720 | 75.4 | sqrtf for the normalise; stack spills and register order differ |
+| `rel/rel_653a8.cpp` | `fn_1_6581C` | 340 | 77.0 | branch order and register allocation differ |
+| `rel/rel_653a8.cpp` | `fn_1_65970` | 224 | 75.2 | f31 kept in a different register across the call |
+| `rel/rel_653a8.cpp` | `fn_1_65A50` | 528 | 12.7 | retail keeps about 100 dead stack spills; the four kart stores match |
+| `rel/rel_65d10.cpp` | `fn_1_65D10` | 8 | 0.0 | tail branch in retail; this is a call plus return |
+| `rel/rel_65d10.cpp` | `fn_1_65D18` | 424 | 79.9 | register order and vtable call scheduling differ; the stores match |
+| `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
+| `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
+| `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
