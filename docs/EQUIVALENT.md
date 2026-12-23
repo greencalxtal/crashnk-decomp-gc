@@ -3243,3 +3243,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea03c.cpp` | `fn_1_1EA03C` | 688 | 92.4 | array destructors use different registers for the array header and keep extra null checks; same calls |
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_18a390.cpp` | `fn_1_18A390` | 340 | 77.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18a538.cpp` | `fn_1_18A538` | 204 | 93.7 | register allocation and scheduling differ; same calls, arguments, offsets and refcounts as retail |
+| `rel/rel_18a538.cpp` | `fn_1_18A604` | 396 | 75.4 | allocation path differs: retail keeps the object pointer in r31 across the field load; register allocation and frame differ, same calls and vtable stores |
