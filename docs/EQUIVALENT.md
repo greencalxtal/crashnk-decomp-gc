@@ -3246,3 +3246,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_e6d40.cpp` | `fn_1_E6FD0` | 896 | 49.2 | constant stores in a different order than retail; a NULL child skips its vtable call (retail calls through NULL) |
 | `rel/rel_e6d40.cpp` | `fn_1_E7350` | 56 | 99.3 | register choice for the forwarded arguments differs; same vtable call |
 | `rel/rel_e73f4.cpp` | `fn_1_E73F4` | 872 | 64.6 | the per-kind strchr is one call with a variable character (retail has one call per case); the closing bracket is NUL-checked instead of stored blindly; same control flow and calls |
+| `rel/rel_e7760.cpp` | `fn_1_E7760` | 104 | 99.6 | loop register allocation differs (99.6 %); same loop and call |
