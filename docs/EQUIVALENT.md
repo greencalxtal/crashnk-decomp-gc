@@ -3924,3 +3924,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
 | `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
 | `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild; equivalent control flow, retail uses different release placement and register layout (audit: aligned call fn_800590E4 vs fn_80027B7C) |
+| `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 60.6 | path fetch via vtable slot 0xCC and separator cut; retail also reads obj+0xB4 before the store |
