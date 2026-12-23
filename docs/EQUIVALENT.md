@@ -3120,3 +3120,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_2b06a8.cpp` | `fn_1_2B07C4` | 2072 | 82.6 | instruction order, scheduling and register allocation; same opcodes and data flow; radius scale uses mulli instead of slwi+add |
 | `rel/rel_20c4b8.cpp` | `fn_1_20C4B8` | 156 | 36.3 | static initializer of three handles written as explicit store plus __register_global_object calls; retail inlines the handle constructors with a dead branch |
 | `rel/rel_20c554.cpp` | `fn_1_20C568` | 1204 | 99.0 | register allocation of the view pointer and group address |
+| `rel/rel_20ca74.cpp` | `fn_1_20CA74` | 960 | 94.7 | register allocation and group copy loop codegen |
+| `rel/rel_20ca74.cpp` | `fn_1_20CE34` | 44 | 97.3 | register allocation in the addref of the returned handle |
