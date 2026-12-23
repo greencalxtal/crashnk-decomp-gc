@@ -3520,3 +3520,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAA9C` | 472 | 55.9 | same flow (set init, triangle copy with vertex marks, kept-vertex append and index remap, set free); the temporaries retail stores on the stack for the mark calls are not reproduced; register allocation differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
+| `rel/rel_182f04.cpp` | `fn_1_182F04` | 876 | 55.3 | mwcc lays out the slot-claim branches and the bit-set helper differently; register use differs across the release sequence (55 %) |
+| `rel/rel_182f04.cpp` | `fn_1_183270` | 448 | 83.6 | three class-gated loops reload their list bases differently; register swaps in the calls (84 %) |
+| `rel/rel_182f04.cpp` | `fn_1_183430` | 312 | 80.3 | vtable call and out-ref copy scheduled differently; register swaps (80 %) |
