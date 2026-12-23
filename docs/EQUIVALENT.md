@@ -3196,3 +3196,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_168a9c.cpp` | `fn_1_168A9C` | 148 | 85.2 | iterator comparison not materialised as retail bool; one extra stack reload |
 | `rel/rel_1e94e8.cpp` | `fn_1_1E94E8` | 560 | 96.1 | register allocation differs (copy of the shared buffer and loop variables); same calls, order and arguments |
 | `rel/rel_1e974c.cpp` | `fn_1_1E974C` | 48 | 82.3 | one load is scheduled after the LR save instead of before it |
+| `rel/rel_1e9ccc.cpp` | `fn_1_1E9CCC` | 352 | 98.9 | vtable and zero member stores of the constructor are ordered differently; same final state |
