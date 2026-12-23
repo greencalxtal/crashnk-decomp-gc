@@ -3189,3 +3189,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ff58.cpp` | `fn_1_2FF58` | 300 | 25.0 | writes bits one at a time; retail copies byte chunks from a byte-swapped stack word, so the instruction sequence differs |
 | `rel/rel_30260.cpp` | `fn_1_30260` | 156 | 97.2 | one instruction short: retail reloads the timer pointer from the object before the store; the compiled version reuses it |
 | `rel/rel_3008c.cpp` | `fn_1_3008C` | 412 | 31.2 | writes bits one at a time; retail copies byte chunks from a byte-swapped stack word, so the instruction sequence differs |
+| `rel/rel_30368.cpp` | `fn_1_30368` | 688 | 88.0 | state machine written as an if-chain; retail branch layout and global reloads differ |
+| `rel/rel_30368.cpp` | `fn_1_30640` | 152 | 94.2 | reset block stores in a different order; register choice differs |
+| `rel/rel_30368.cpp` | `fn_1_306D8` | 236 | 88.0 | type-check branch layout differs |
+| `rel/rel_30368.cpp` | `fn_1_307C4` | 476 | 67.7 | list walk rewritten as plain loops; iterator copies and branch order differ |
+| `rel/rel_30368.cpp` | `fn_1_309A0` | 196 | 56.2 | state dispatch as if-chain; retail compare tree differs |
+| `rel/rel_30368.cpp` | `fn_1_30AEC` | 448 | 60.4 | list walk rewritten as plain loops; vtable call and reload order differ |
+| `rel/rel_30368.cpp` | `fn_1_30D14` | 156 | 97.3 | same calls in the same order; frame and register use differ |
