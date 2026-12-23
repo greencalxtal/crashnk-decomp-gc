@@ -3933,3 +3933,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
 | `ig/ig_80144f64.cpp` | `fn_80144F64` | 212 | 87.3 | loop register allocation and release order differ (match 87.3 pct) |
 | `ig/ig_80145038.cpp` | `fn_80145038` | 124 | 93.1 | tag load scheduled after the LR save, one instruction (match 93.1 pct) |
+| `ig/ig_801450b4.cpp` | `fn_801450B4` | 172 | 98.7 | register swaps in the copy loop (match 98.7 pct) |
