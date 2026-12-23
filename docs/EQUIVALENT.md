@@ -3244,3 +3244,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_1ea4d4.cpp` | `fn_1_1EA4D4` | 512 | 91.6 | retail reloads the constant 4 for each field, ours keeps it in a register (audit flags the shifted addi); same calls and values |
 | `rel/rel_220724.cpp` | `fn_1_220724` | 312 | 68.9 | retail fills a dead stack block (0x2C..0x44) that is never read; omitted, so the frame and register use differ |
 | `rel/rel_220724.cpp` | `fn_1_22085C` | 172 | 84.2 | loop keeps the element pointer and reloads the list per iteration; mwcc register and addref order differ from retail |
+| `rel/rel_220954.cpp` | `fn_1_X00220954` | 448 | 80.6 | the retail reference-count and null-test order around the two callees differs from the C; equivalent |
