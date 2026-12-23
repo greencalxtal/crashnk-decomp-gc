@@ -13,6 +13,9 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
+ig/ig_80006474.cpp:
+	.text       start:0x80006474 end:0x80006A18
+
 runtime/__va_arg.c:
 	.text       start:0x80006A18 end:0x80006AE0
 
@@ -21,8 +24,18 @@ runtime/Runtime/global_destructor_chain.c:
 	.dtors      start:0x801E6188 end:0x801E618C
 	.sbss       start:0x80297538 end:0x8029753C
 
+runtime/runtime_80006b40.cpp:
+	extab       start:0x80005640 end:0x80005754
+	extabindex  start:0x80005840 end:0x80005894
+	.text       start:0x80006B40 end:0x80006ED8
+
 main/twins/t_80006ed8.cpp:
 	.text       start:0x80006ED8 end:0x80006EF0
+
+runtime/runtime_80006ef0.cpp:
+	extab       start:0x80005754 end:0x8000579C
+	extabindex  start:0x80005894 end:0x800058D0
+	.text       start:0x80006EF0 end:0x80007500
 
 runtime/Runtime/ptmf.c:
 	.text       start:0x80007598 end:0x800075F0

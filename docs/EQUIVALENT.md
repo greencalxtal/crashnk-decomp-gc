@@ -3291,3 +3291,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
+| `ig/ig_80006474.cpp` | `fn_80006474` | 212 | 0.0 | header fields assembled byte by byte from the little-endian file instead of lwz plus byte swap; same values, no byte-order dependence |
+| `ig/ig_80006474.cpp` | `fn_80006548` | 1232 | 31.7 | BMP to YUY2 converter with the same BT.601 formulas, clamps, 1-2-1 chroma filter, odd width/height and 16-pixel padding; retail register scheduling, the palette/bit-depth switch jump table and its panic strings are not reproduced |

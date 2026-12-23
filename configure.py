@@ -512,6 +512,8 @@ config.libs = [
             Object(Matching, "runtime/Runtime/Gecko_ExceptionPPC.cp"),
             Object(Matching, "runtime/MSL_C/Math/s_sin.c"),
             Object(Matching, "runtime/MSL_C/Math/s_tan.c"),
+            Equivalent("runtime/runtime_80006b40.cpp"),
+            Equivalent("runtime/runtime_80006ef0.cpp"),
         ],
     },
     {
@@ -1977,6 +1979,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Object(Matching, "ig/ig_80100988.cpp"),
             Equivalent("ig/ig_80082268.cpp"),
             Equivalent("ig/ig_80082340.cpp"),
+            Equivalent("ig/ig_80006474.cpp"),
         ],
     },
     {
