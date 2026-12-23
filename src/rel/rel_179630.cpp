@@ -1,14 +1,12 @@
 // REL unit .text 0x179630..0x1796B4 (carved from auto/tu_1795ac).
 //
 // fn_1_179630 releases the member at self+0x4: it destroys it through
-// fn_1_17929C, calls its virtual slot 9 with the member as the argument, clears
+// fn_1_17929C, calls virtual slot 9 of the object at member+0x0 with the member, clears
 // the member and, for a positive signed 16-bit flag, frees self through
 // fn_80006E00. It returns self (the deleting-destructor shape).
 //
-// The virtual call passes the vtable pointer in the first argument register
-// and the object in the second (retail: lwz r3,0(r31); mr r4,r31; lwz
-// r12,0x2C(r12); bctrl), so the slot is modelled as a table entry rather than
-// a C++ virtual method.
+// The virtual call is made on the pointer at obj+0x0, with obj as its argument
+// (retail: lwz r3,0(r31); mr r4,r31; lwz r12,0(r3); lwz r12,0x2C(r12); bctrl).
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
@@ -20,12 +18,19 @@
 
 typedef unsigned long u32;
 
-struct FuncTable {
-    void (*slots[16])(void*);   // retail reads the function at 0x2C
-};
+struct PoolObj;
 
-struct VTable {
-    FuncTable* table;           // first word of the object's vtable
+struct VTable {             // object at PoolObj+0x0, itself polymorphic
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C(PoolObj* obj);
 };
 
 struct PoolObj {
@@ -48,7 +53,7 @@ void* fn_1_179630(Reader* self, int flags) {
         PoolObj* obj = self->field04;
         if (obj != 0) {
             fn_1_17929C(obj, -1);
-            obj->vtable->table->slots[11](obj);
+            obj->vtable->v2C(obj);
         }
         self->field04 = 0;
         if ((short)flags > 0)
