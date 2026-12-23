@@ -86,7 +86,11 @@ struct Pool5D580 {
     u8 pad0[0x361];
     u8 flag;    // 0x361
     s8 guard;   // 0x362
-    u8 pad363[0x3A8 - 0x363];
+    u8 pad363[0x378 - 0x363];
+    Rt* sortNode;             // 0x378
+    u8 pad37C[0x38C - 0x37C];
+    Rt* dynamicProjection;    // 0x38C
+    u8 pad390[0x3A8 - 0x390];
     Rt* slots[16];    // 0x3A8
 };
 extern "C" Pool5D580 lbl_1_bss_5D580;
