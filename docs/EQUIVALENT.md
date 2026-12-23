@@ -3520,3 +3520,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAA9C` | 472 | 55.9 | same flow (set init, triangle copy with vertex marks, kept-vertex append and index remap, set free); the temporaries retail stores on the stack for the mark calls are not reproduced; register allocation differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAC74` | 728 | 49.4 | same packing, 2BB048 hull call, winding swap, object build and teardown; packing is not unrolled by four as in retail; instruction order differs |
 | `rel/rel_2ba5fc.cpp` | `fn_1_2BAF4C` | 204 | 72.6 | same push loop, weld call and 2BAC74 call; eps and flag handling scheduled differently by mwcc |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B67B0` | 1120 | 58.2 | if chain for the retail switch, f31 frame and register allocation differ |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B6C10` | 688 | 0.0 | axis loop not unrolled, float struct copies use lfs/stfs |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B6EC0` | 872 | 40.4 | stack pop/clear loops not unrolled as in retail |
+| `rel/rel_2b67b0.cpp` | `fn_1_2B7228` | 608 | 76.5 | single loop body covers the retail popped-item entry path |
