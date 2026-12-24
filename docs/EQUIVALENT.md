@@ -6025,3 +6025,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e5ee8.cpp` | `fn_1_2E6258` | 1560 | 94.8 | register allocation and address-materialization order around the float statistics and facet walks |
 | `auto/tu_2e5ee8.cpp` | `fn_1_2E6870` | 744 | 94.5 | register allocation and address-materialization order; global reloads differ |
 | `auto/tu_2e5ee8.cpp` | `fn_1_2E6B58` | 384 | 84.0 | set dump written inline with other register allocation than retail |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7AEC` | 636 | 83.9 | inlined set_new and set dump use other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7D68` | 356 | 79.3 | inlined set dump uses other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7ECC` | 344 | 83.6 | inlined set dump uses other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8024` | 236 | 72.4 | inlined set dump uses other registers |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8110` | 956 | 52.9 | retail unrolls the small copy counts as switches; C calls memcpy for every count |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E84CC` | 252 | 84.3 | inlined set_new uses other registers |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E85C8` | 72 | 98.9 | one register difference in the last load |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8610` | 724 | 88.5 | inlined set_new and set free use other registers |
