@@ -5405,3 +5405,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_03979c.cpp` | `fn_1_397B0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
