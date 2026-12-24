@@ -6034,3 +6034,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116a24.cpp` | `fn_1_116A24` | 464 | 87.2 | store base register and loop scheduling differ; same stores |
 | `auto/tu_0f0304.cpp` | `fn_1_F032C` | 604 | 74.3 | refcount release order and register allocation differ from retail (38% exact); same calls and effects |
+| `auto/tu_0f060c.cpp` | `fn_1_F0620` | 392 | 52.2 | clock constant loads via FP constant pool and varargs float regs differ (same calls and text) |
+| `auto/tu_0f060c.cpp` | `fn_1_F07A8` | 244 | 78.4 | strcmp chain laid out differently (same effects) |
+| `auto/tu_0f060c.cpp` | `fn_1_F089C` | 724 | 59.7 | pair copies and dead unk30 store differ, FP register use differs |
+| `auto/tu_0f060c.cpp` | `fn_1_F0BD0` | 420 | 66.8 | unsigned-to-float conversion through constant pool, arg reg reuse differs |
+| `auto/tu_0f060c.cpp` | `fn_1_F0D84` | 536 | 61.3 | lap shift loop and float register use differ; same result |
+| `auto/tu_0f060c.cpp` | `fn_1_F0F9C` | 44 | 75.8 | zero constant hoisted by retail, 82 % exact |
