@@ -6386,3 +6386,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cf1c4.cpp` | `fn_800CF264` | 88 | 99.5 | argument register order |
 | `ig/ig_800cf1c4.cpp` | `fn_800CF2BC` | 176 | 45.5 | table index arithmetic order |
 | `ig/ig_800cf1c4.cpp` | `fn_800CF36C` | 248 | 77.5 | release order |
+| `ig/ig_800cf47c.cpp` | `fn_800CF494` | 448 | 72.6 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CFAC4` | 568 | 71.1 | loop body scheduling |
