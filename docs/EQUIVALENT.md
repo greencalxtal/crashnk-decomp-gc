@@ -6511,3 +6511,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019cdec.cpp` | `fn_8019CE40` | 456 | 64.0 | slot scan is a plain loop, not the unrolled retail checks (64 %) |
 | `cri/cri_8019cdec.cpp` | `fn_8019D09C` | 52 | 95.4 | memcmp arg setup differs (95 %) |
 | `cri/cri_8019d0d0.cpp` | `fn_8019D0D0` | 728 | 44.0 | retail unrolls the copy by 8 and reorders loads, copy is plain loops (28 % insns) |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D4F90` | 752 | 99.1 | qhull merge.c transfer; retail keeps the getangle result in f1 and rounds into f2 for the compare, ours rounds in place |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D6494` | 372 | 98.0 | qhull merge.c transfer; register colouring of the eight vertex and neighbor locals differs |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D6608` | 2960 | 100.0 | qhull merge.c transfer; same instructions except a signed versus unsigned compare against zero |
