@@ -35,3 +35,9 @@ extern "C" void fn_800A8FA0(void) {
     lbl_80239A30[14] = zero;
     lbl_80239A30[15] = zero;
 }
+
+// fn_800A8FA0 is a static initializer: its .ctors word (0x801E613C) must exist
+// or the DOL hash breaks; mwcc only emits that word for a static object.
+#pragma force_active on
+__declspec(section ".ctors") static void* const ctor_ref = (void*)fn_800A8FA0;
+#pragma force_active off
