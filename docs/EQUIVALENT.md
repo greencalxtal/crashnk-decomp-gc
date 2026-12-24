@@ -6390,3 +6390,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_135698.cpp` | `fn_1_135B20` | 144 | 61.9 | loop keeps index and byte offset in two registers in retail; ours uses one (36 vs 35 instructions) |
 | `auto/tu_135c24.cpp` | `fn_1_135D00` | 8 | 20.0 | returns r2 (the loader TOC); C reads the _SDA2_BASE_ symbol instead |
 | `auto/tu_135c24.cpp` | `fn_1_135D08` | 72 | 79.4 | retail calls fn_1_135D00 out of line; mwcc inlines it here |
+| `auto/tu_135e5c.cpp` | `fn_1_135E5C` | 648 | 83.5 | state switch layout differs (8 instructions); equivalent |
+| `auto/tu_135e5c.cpp` | `fn_1_136128` | 116 | 72.9 | data label addressing (lis/addi pairs) differs from retail |
+| `auto/tu_135e5c.cpp` | `fn_1_13619C` | 88 | 68.9 | data label addressing (lis/addi pairs) differs from retail |
+| `auto/tu_135e5c.cpp` | `fn_1_1361F4` | 96 | 68.8 | mode dispatch order differs by two instructions |
+| `auto/tu_135e5c.cpp` | `fn_1_136254` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
+| `auto/tu_135e5c.cpp` | `fn_1_136294` | 256 | 84.2 | one register-allocation difference at 82 percent; not chased |
+| `auto/tu_135e5c.cpp` | `fn_1_136394` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
