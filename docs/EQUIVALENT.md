@@ -6914,3 +6914,12 @@ near zero even for identical instruction sequences.
 | `ig/ig_80166bf0.cpp` | `fn_80166E40` | 136 | 96.0 | register allocation and instruction order |
 | `ig/ig_80166bf0.cpp` | `fn_80166EC8` | 572 | 98.5 | register allocation and instruction order; string constructors inlined differently |
 | `ig/ig_80166bf0.cpp` | `fn_80167104` | 340 | 93.8 | register allocation and instruction order |
+| `ig/ig_801121d0.cpp` | `fn_801121D0` | 328 | 97.4 | register choice in the inlined field list search |
+| `ig/ig_80113974.cpp` | `fn_80113974` | 128 | 87.5 | load and compare of +0x24 scheduled around the saved register store |
+| `ig/ig_80113974.cpp` | `fn_801139F4` | 180 | 90.9 | register allocation |
+| `ig/ig_80113974.cpp` | `fn_80113AA8` | 280 | 95.6 | retail copies the found index into a second register |
+| `ig/ig_80113974.cpp` | `fn_80113BC0` | 224 | 93.2 | register allocation |
+| `ig/ig_80114c24.cpp` | `fn_80114C24` | 596 | 97.3 | register allocation of the zero constant |
+| `ig/ig_801152a8.cpp` | `fn_801152A8` | 260 | 87.8 | register allocation in the two list loops |
+| `ig/ig_801153ec.cpp` | `fn_801153EC` | 1220 | 94.2 | register allocation and stack layout |
+| `ig/ig_801153ec.cpp` | `fn_801158B0` | 2212 | 88.1 | register allocation and stack layout; retail calls vf_0a0 on a null pointer on the second geometry path, kept |
