@@ -6571,3 +6571,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800df1f8.cpp` | `fn_800DF1F8` | 244 | 73.3 | paired-single register save dropped, float constant read as a plain float; array loop same |
 | `ig/ig_800dd010.cpp` | `fn_800DD010` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800dd3b8.cpp` | `fn_800DD3B8` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
+| `ig/ig_800dda50.cpp` | `fn_800DDA50` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |

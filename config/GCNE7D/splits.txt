@@ -9003,6 +9003,9 @@ main/twins/t_800dd9a4.cpp:
 main/twins/t_800dd9f0.cpp:
 	.text       start:0x800DD9F0 end:0x800DDA50
 
+ig/ig_800dda50.cpp:
+	.text       start:0x800DDA50 end:0x800DDB60
+
 main/twins/t_800ddb60.cpp:
 	.text       start:0x800DDB60 end:0x800DDB88
 
