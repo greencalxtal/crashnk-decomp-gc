@@ -5571,6 +5571,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.8 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A4D0` | 324 | 80.4 | same calls, field offsets, vtable slots and refcounts as retail; retail leaves the bss pointer in r5 at the fn_80166B24 call (callee ignores it) and folds the table index into the load; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A614` | 316 | 71.3 | same calls, refcount release order and field stores as retail; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A750` | 1432 | 72.6 | same calls, offsets, list loop and float transform as retail; the dead rodata 15F20 copies (overwritten by the d/e stores) are not reproduced; GC/2.7 register allocation and scheduling differ |
