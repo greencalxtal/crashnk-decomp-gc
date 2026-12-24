@@ -1,8 +1,8 @@
 // Dolphin SDK: GXAttr (partial carve, vertex descriptor/format setters).
 // Source: doldecomp/dolsdk2004 src/gx/GXAttr.c, 2003-drop forms.
 //
-// Adapted for Crash Nitro Kart (GCNE7D): GXClearVtxDesc, GXSetVtxAttrFmt and
-//     GXSetVtxAttrFmtv (0x8018DFA8..0x8018E6B0); DEBUG verification is
+// Adapted for Crash Nitro Kart (GCNE7D): GXClearVtxDesc, GXSetVtxAttrFmt,
+//     GXSetVtxAttrFmtv and __GXSetVAT (0x8018DFA8..0x8018E74C); DEBUG verification is
 //     compiled out.  The two switch jump tables land in .data.
 //
 // Build: mwcc GC/1.2.5n with the SDK flag set in docs/SDK_TRANSFER.md.
@@ -111,4 +111,17 @@ void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, GXVtxAttrFmtList* list) {
     }
     gx->dirtyState |= 0x10;
     gx->dirtyVAT |= (u8)(1 << (u8)vtxfmt);
+}
+
+void __GXSetVAT(void) {
+    u8 i;
+
+    for (i = 0; i < 8; i++) {
+        if (gx->dirtyVAT & (1 << (u8)i)) {
+            GX_WRITE_SOME_REG4(8, i | 0x70, gx->vatA[i], i - 12);
+            GX_WRITE_SOME_REG4(8, i | 0x80, gx->vatB[i], i - 12);
+            GX_WRITE_SOME_REG4(8, i | 0x90, gx->vatC[i], i - 12);
+        }
+    }
+    gx->dirtyVAT = 0;
 }
