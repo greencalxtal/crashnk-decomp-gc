@@ -85,4 +85,16 @@ with tempfile.TemporaryDirectory() as tmp:
         (build / p).touch()
     for name in ("auto/a.cpp", "rel/auto/a.cpp", "src/rel/auto/a.cpp", "a"):
         assert ai_instr_align.find_objects(name, "V") == (build / "src/auto/a.o", build / "main_rel/obj/auto/a.o")
+def message(fn, *args):
+    try:
+        fn(*args)
+    except SystemExit as e:
+        return str(e.code)
+    return ""
+
+
+free = splits(auto(0x1000, 0x1100), auto(0x1200, 0x1400))
+assert "free but has no auto/ block" in message(unit.carve, free, "auto/tu_001100.cpp", 0x1100, 0x1200)
+assert "overlaps" in message(unit.carve, splits(own(0x1100, 0x1200)), "auto/tu_001150.cpp", 0x1150, 0x1250)
+assert "rel_1100.cpp's .text" in message(unit.carve, splits(own(0x1100, 0x1200)), "auto/tu_001150.cpp", 0x1150, 0x1250)
 print("ok")

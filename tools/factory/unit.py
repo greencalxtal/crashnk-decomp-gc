@@ -54,7 +54,11 @@ def carve(text, unit, start, end):
             if lo < hi:
                 units.update([automerge.auto_block(lo, hi)])
         return automerge.format_splits(header, units)
-    sys.exit(f"no auto/ unit holds 0x{start:X}-0x{end:X}: somebody owns part of it")
+    for name, lines in units.items():
+        for sec, a, z in automerge.ranges(lines):
+            if sec == ".text" and a < end and start < z:
+                sys.exit(f"0x{start:X}-0x{end:X} overlaps {name}'s .text (0x{a:X}-0x{z:X}): not an auto/ range")
+    sys.exit(f"0x{start:X}-0x{end:X} is free but has no auto/ block: pass a folder name instead")
 
 
 def insert(text, unit, start, end):
