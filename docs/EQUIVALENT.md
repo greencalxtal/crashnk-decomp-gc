@@ -6073,3 +6073,4 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_80165170.cpp` | `fn_80165268` | 476 | 68.4 | register allocation and argument load order |
 | `ig/ig_800dffd4.cpp` | `fn_800DFFD4` | 632 | 96.9 | same loads, stores and calls; only the order of the four divisions before sprintf and their float registers differ |
 | `ig/ig_800e0250.cpp` | `fn_800E03A0` | 368 | 96.2 | same instructions; config, database and list pointers get r29/r28/r30 instead of r30/r29/r28 |
+| `ig/ig_800e0778.cpp` | `fn_800E0778` | 64 | 87.5 | same instructions; the load of the context pointer is scheduled after the LR store |

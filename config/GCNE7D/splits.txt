@@ -8779,6 +8779,9 @@ main/twins/t_800e0760.cpp:
 main/twins/t_800e0770.cpp:
 	.text       start:0x800E0770 end:0x800E0778
 
+ig/ig_800e0778.cpp:
+	.text       start:0x800E0778 end:0x800E07B8
+
 main/twins/t_800e07b8.cpp:
 	.text       start:0x800E07B8 end:0x800E07C8
 
