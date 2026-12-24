@@ -6127,3 +6127,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b46c0.cpp` | `fn_1_2B4DB0` | 540 | 86.6 | shared inline projection helper, register allocation and scheduling |
 | `auto/tu_2b46c0.cpp` | `fn_1_2B4FCC` | 56 | 85.4 | array index folded differently |
 | `auto/tu_2b46c0.cpp` | `fn_1_2B5004` | 228 | 82.9 | member array destructor null checks and register allocation |
+| `png/png_801525d8.cpp` | `fn_8015262C` | 128 | 78.4 | signature compare copies the 8-byte PNG signature from a static const array; retail reads it from .rodata with different register allocation (78 % by instruction) |
