@@ -8383,6 +8383,9 @@ main/twins/t_800bd24c.cpp:
 main/twins/t_800bea0c.cpp:
 	.text       start:0x800BEA0C end:0x800BEA10
 
+ig/ig_800bea10.cpp:
+	.text       start:0x800BEA10 end:0x800BEB64
+
 main/twins/t_800beb64.cpp:
 	.text       start:0x800BEB64 end:0x800BEB68
 

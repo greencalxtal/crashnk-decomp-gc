@@ -7246,3 +7246,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800beb94.cpp` | `fn_800BEB94` | 40 | 97.0 | measured: 8 of 10 retail instructions equal, 2 in operands; diffcheck same |
 | `ig/ig_800bebc0.cpp` | `fn_800BEBFC` | 960 | 90.5 | measured: 155 of 240 retail instructions equal, 2 differ in registers, 75 in operands, 2 in opcode, 15 extra, 6 missing; diffcheck same |
 | `ig/ig_800bc5d8.cpp` | `fn_800BC5D8` | 352 | 82.6 | measured: 71 of 88 retail instructions equal, 1 differ in registers, 4 in operands, 2 in opcode, 3 extra, 10 missing; diffcheck same |
+| `ig/ig_800bea10.cpp` | `fn_800BEA10` | 148 | 82.8 | untestable in the harness; both loops compared with the asm: little endian load, then (v>>1)|(v<<15) when *state==100, else the four rlwinm/rlwimi fields written as shifts and masks, stored big endian |
+| `ig/ig_800bea10.cpp` | `fn_800BEAA4` | 140 | 93.7 | measured: 21 of 35 retail instructions equal, 10 differ in registers, 4 in operands; diffcheck same |
+| `ig/ig_800bea10.cpp` | `fn_800BEB30` | 52 | 90.4 | measured: 9 of 13 retail instructions equal, 2 differ in registers, 1 in operands, 1 missing; diffcheck same |
