@@ -6385,3 +6385,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80147058.cpp` | `fn_80147058` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
 | `ig/ig_80147130.cpp` | `fn_80147130` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
 | `auto/tu_13545c.cpp` | `fn_1_135518` | 340 | 93.6 | retail keeps the handle release order with extra dead tests; 4 instructions differ in the slot loop register use |
+| `auto/tu_135698.cpp` | `fn_1_135698` | 728 | 82.9 | slot store and float conversion order differs (9 instructions); not matched after the first draft |
+| `auto/tu_135698.cpp` | `fn_1_135970` | 432 | 98.5 | one register-allocation difference at 98.5 percent; not chased |
+| `auto/tu_135698.cpp` | `fn_1_135B20` | 144 | 61.9 | loop keeps index and byte offset in two registers in retail; ours uses one (36 vs 35 instructions) |
