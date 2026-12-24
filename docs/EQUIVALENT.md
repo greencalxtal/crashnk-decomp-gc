@@ -7358,3 +7358,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80103300.cpp` | `fn_80103584` | 120 | 93.0 | measured: 27 of 30 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_801045a0.cpp` | `fn_801045A0` | 96 | 75.2 | measured: 18 of 24 retail instructions equal, 6 in opcode; diffcheck same |
 | `ig/ig_801045a0.cpp` | `fn_80104600` | 556 | 98.7 | 4 removeAll passes over lists _44, _48, _30, _40 plus _38 count cleared, checked against the asm branch by branch; only register allocation differs |
+| `ig/ig_801048c0.cpp` | `fn_801048C0` | 204 | 98.4 | measured: 37 of 51 retail instructions equal, 14 differ in registers; diffcheck same |
+| `ig/ig_801048c0.cpp` | `fn_8010498C` | 920 | 65.2 | checked against the asm: same three sharing modes, list searches, copy and reuse paths; loop indices are kept as counters instead of retail byte offsets and registers differ |
+| `ig/ig_801048c0.cpp` | `fn_80104D24` | 396 | 96.7 | measured: 53 of 99 retail instructions equal, 24 differ in registers, 20 in operands, 2 missing; diffcheck same |
+| `ig/ig_801048c0.cpp` | `fn_80104EB0` | 856 | 90.1 | checked against the asm: same three node types, reference counts and index remap; differences are register allocation and scratch registers at the vslot 0x4C call |
+| `ig/ig_801048c0.cpp` | `fn_80105208` | 1168 | 97.2 | checked against the asm: same calls, early result codes 1, 3, 4, list copies and bounds copy; differences are register allocation and scheduling |
