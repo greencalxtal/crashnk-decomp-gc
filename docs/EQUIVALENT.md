@@ -5460,3 +5460,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b5c74.cpp` | `fn_801B63C8` | 396 | 88.2 | string-tag scan kept as strncmp calls; register allocation differs |
 | `cri/cri_801b5c74.cpp` | `fn_801B6554` | 440 | 90.0 | retail reloads the stored length from 0x1340 before memcpy, here the local is used |
 | `cri/cri_801b5c74.cpp` | `fn_801B670C` | 1104 | 32.2 | dispatch-table offsets computed in another order and register shape differs over the 1104-byte body |
+| `rel/rel_281954.cpp` | `fn_1_281954` | 1568 | 37.1 | compiled code is 392 insns vs retail 344 (different stack layout and float scheduling; no match attempt spent); diffcheck is untestable (paired singles), equivalence checked by tracing the asm: kind 0 vertex-fan test, kind 1 shared-edge test |
