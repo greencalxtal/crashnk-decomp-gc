@@ -6101,3 +6101,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801aee2c.cpp` | `SFX_CnvFrmYUV422` | 164 | 77.2 | dispatch on plane count; codegen differs |
 | `cri/cri_801aee2c.cpp` | `fn_801AF28C` | 172 | 0.0 | split and recombine in C; codegen differs |
 | `cri/cri_801aee2c.cpp` | `fn_801AF338` | 252 | 0.0 | shared half-select helper; codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF4F8` | 628 | 72.2 | entry search and init; loop and branch layout differ |
+| `cri/cri_801af44c.cpp` | `fn_801AF780` | 76 | 72.6 | codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF7CC` | 140 | 61.5 | codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF87C` | 124 | 69.2 | entry claim; codegen differs |
