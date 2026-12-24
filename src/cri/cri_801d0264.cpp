@@ -10,7 +10,7 @@ int fn_801CFBFC(void* self, unsigned code);
 void fn_801D0244(void);
 }
 
-int fn_801D0264(void* self) {
+extern "C" int fn_801D0264(void* self) {
     char* T = (char*)self + 0x1d04;
     FP(self, 0x1aec) = T;
     FI(self, 0x1d04) = 0;
