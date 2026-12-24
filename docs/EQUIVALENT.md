@@ -5573,3 +5573,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
 | `auto/tu_030de4.cpp` | `fn_1_30DE4` | 8 | 0.0 | retail subi r3 before the tail call is dead (fn_1_30CAC takes no args); 4 bytes shorter than retail |
 | `auto/tu_030de4.cpp` | `fn_1_30DEC` | 64 | 86.9 | the +4 pointer store order is kept but mwcc hoists the li of 5 past the lis, 3 instructions out of place |
+| `auto/tu_030e98.cpp` | `fn_1_30E98` | 3548 | 36.7 | bit reader is written bit by bit instead of retail chunked copy and byte-swap; same bitstream order, field offsets, callees, constants and call order, but registers and schedule differ |
