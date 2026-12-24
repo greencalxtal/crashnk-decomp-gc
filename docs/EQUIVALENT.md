@@ -5799,3 +5799,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80112d54.cpp` | `fn_8011336C` | 180 | 85.0 | loop register allocation differs, equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80113420` | 64 | 80.3 | retail computes the sign with subfc/adde, ours a compare, equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80113460` | 136 | 95.0 | loop register allocation differs, equivalent |
+| `ig/ig_80113538.cpp` | `fn_80113538` | 408 | 79.1 | retail tests the owned string (obj+8) with addic. and branches around the release (dead check), and the vtable stores are scheduled differently; equivalent |
