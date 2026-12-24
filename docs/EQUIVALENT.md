@@ -6459,3 +6459,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d52d4.cpp` | `fn_800D6454` | 68 | 87.9 | stack temporary copy scheduling |
 | `ig/ig_800d64b0.cpp` | `fn_800D64B0` | 396 | 87.4 | destructor chain written by hand instead of compiler-generated classes; no null checks on member addresses |
 | `ig/ig_800d67d4.cpp` | `fn_800D67D4` | 676 | 68.6 | register allocation and load scheduling only (retail keeps the string table and fields in more saved registers) |
+| `ig/ig_800d7074.cpp` | `fn_800D7074` | 232 | 91.0 | register allocation and load scheduling only |
