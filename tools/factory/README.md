@@ -70,7 +70,7 @@ without more rejections. Then delete the three rules, whatever the result.
 
 ## Claude Desktop (since 2026-12-20)
 
-Orca is retired and its code removed; `hooks/guard.py` refuses `fac run` (the headless daemon).
+`hooks/guard.py` refuses `fac run` (the headless daemon).
 A Claude Desktop session, or the scheduled task `cnk-decomp-loop`, drives the same queue with subagents:
 
 ```sh

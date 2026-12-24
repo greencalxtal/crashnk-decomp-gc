@@ -15,19 +15,20 @@ Two kinds of result are accepted:
 
 | You have or know | Good place to start |
 |---|---|
-| A Claude plan | [With Claude](#with-claude), below |
+| An AI coding assistant | [With an AI assistant](#with-an-ai-assistant), below |
 | Some C, new to decompilation | A pending function under about 200 bytes |
 | C++ and PowerPC assembly | Larger pending functions, or turning an `Equivalent` one into a match (`docs/EQUIVALENT.md` says why each one differs) |
 | Havok 1.x, qhull or Intrinsic Alchemy | Names, types and structure for that code (`docs/SUBSYSTEMS.md`, `docs/REFERENCES.md`) |
 | PS Vita homebrew (vitaGL, VitaSDK) or GameCube GX | The port: `port/README.md` and `PLAN.md` section 5. It is at an early stage and does not boot the game yet |
 | No programming | Report wrong names or documentation, and setup steps that failed for you |
 
-## With Claude
+## With an AI assistant
 
 This is the easiest way to help: you do not need to know C or decompilation.
-You need [Claude Code](https://claude.com/claude-code), Linux x86-64, a GitHub
-account and **your own dump** of the USA disc. It uses your own Claude plan's
-limits, or API credit.
+You need Linux x86-64, a GitHub account, **your own dump** of the USA disc and
+an AI coding assistant that can run terminal commands and edit files on your
+machine. Any one will do; a chat website alone is not enough. It uses your own
+plan or API credit.
 
 1. Install the packages and sign in to GitHub. On Debian/Ubuntu:
 
@@ -36,29 +37,31 @@ limits, or API credit.
    gh auth login
    ```
 
-2. Fork, clone and open Claude Code:
+2. Fork and clone:
 
    ```sh
    gh repo fork greencalxtal/crashnk-decomp-gc --clone
    cd crashnk-decomp-gc
-   claude
    ```
 
-3. Paste this, with the path of your disc image:
+3. Open your assistant in that folder and paste this, with the path of your
+   disc image:
 
    ```text
-   Read CONTRIBUTING.md and follow "Instructions for Claude" to contribute one
-   task card to this project. My disc image is at: /path/to/game.iso
+   Read CONTRIBUTING.md and follow "Instructions for AI assistants" to
+   contribute one task card to this project. My disc image is at: /path/to/game.iso
    You may download the toolchain with scripts/fetch_tools.sh, and, from my
    GitHub account, open one claim issue, push a branch to my fork and open one
    pull request. Do not upload any game data.
    ```
 
-Claude asks before running commands unless you allow them. To do another card,
+Read the commands it asks to run before you allow them. To do another card,
 start a new session and paste it again. If you hit your usage limit, reopen the
 session later and tell it to continue.
 
-### Instructions for Claude
+### Instructions for AI assistants
+
+Read [`AGENTS.md`](AGENTS.md) first if your tool did not load it.
 
 1. **Set up** if `build/GCNE7D/report.json` does not exist: the commands in
    [Setup](#setup), after the clone. Otherwise update `main` from

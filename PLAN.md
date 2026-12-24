@@ -63,7 +63,7 @@ deterministic loop replaces the coordinator session: it builds the queue from
 the census and the repo state, leases disjoint ranges, sends task cards to the
 cheapest model that can do them (OpenCode free model -> OpenCode Go -> Claude
 Sonnet -> Claude Opus for hot code), gates, merges and pushes `main`, and
-writes alerts to `alerts.log` (the Orca chat was retired on 2026-12-20). Claude stays under 70 % of
+writes alerts to `alerts.log`. Claude stays under 70 % of
 the Pro plan's weekly limit (`tools/factory/usage.py`). Why: in W1/W2 the
 coordinator sessions used 52 % of all Claude tokens (2 sessions at ~190k context, 962-1010 calls each),
 and 70 of the 78 worker escalations were stalls a script can handle.

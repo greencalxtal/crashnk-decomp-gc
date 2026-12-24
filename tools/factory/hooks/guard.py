@@ -5,7 +5,7 @@
 - Screenshots over 300 KB: downscale before reading.
 - Pushing build inputs to main by hand: 24 ungated merges went out that way on
   2026-12-20.  Branches go in through `fac submit` + `fac integrate`.
-- Starting the Orca daemon: automation lives in Claude Desktop since 2026-12-20.
+- Starting the headless daemon: automation lives in Claude Desktop since 2026-12-20.
 """
 import json
 import os
@@ -58,7 +58,7 @@ def main():
     if tool == "Bash" and EQUIV.search(inp.get("command", "")):
         deny("docs/EQUIVALENT.md is ~100k tokens. Use `grep -n <unit|function> docs/EQUIVALENT.md` instead.")
     if tool == "Bash" and DAEMON.search(inp.get("command", "")):
-        deny("The Orca daemon is retired: use `fac claim`, subagents, `fac finish` and `fac integrate` (tools/factory/README.md).")
+        deny("The headless daemon is retired: use `fac claim`, subagents, `fac finish` and `fac integrate` (tools/factory/README.md).")
     if tool == "Bash" and (files := ungated(inp.get("command", ""), d.get("cwd") or ".")):
         deny(f"{len(files)} build inputs would reach main without the gate ({files[0]}...). Commit them on a branch, "
              "then `tools/factory/fac submit <branch>` and `tools/factory/fac integrate`.")

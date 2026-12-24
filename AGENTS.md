@@ -71,7 +71,7 @@ then rerun `python3 configure.py`.
 ## Outside contributors
 
 If `origin` is not `greencalxtal/crashnk-decomp-gc`, or your user is not its
-maintainer, follow "With Claude" in [`CONTRIBUTING.md`](CONTRIBUTING.md) instead
+maintainer, follow "With an AI assistant" in [`CONTRIBUTING.md`](CONTRIBUTING.md) instead
 of the next section: work on a branch of the fork and finish with a pull
 request. Do not run `fac claim`, `finish`, `next`, `submit` or `integrate`, and
 never push to `main`.
