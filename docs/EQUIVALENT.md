@@ -5789,3 +5789,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d98d4.cpp` | `fn_801D9C64` | 56 | 63.9 | tail branch shape still differs by one compare from retail |
 | `cri/cri_801d98d4.cpp` | `fn_801D9C9C` | 156 | 86.0 | adaptive step is written with conditionals instead of the retail branch chain |
 | `cri/cri_801d98d4.cpp` | `fn_801D9D6C` | 800 | 9.6 | record fill goes through range helpers, retail is a flat list of stores |
+| `cri/cri_801da090.cpp` | `fn_801DA0A4` | 28 | 63.6 | channel offset folded into the load; retail adds the scaled index to the base first |
+| `cri/cri_801da090.cpp` | `fn_801DA0C0` | 16 | 68.8 | channel offset folded into the load; retail adds the scaled index to the base first |
+| `cri/cri_801da090.cpp` | `fn_801DA0D0` | 16 | 68.8 | channel offset folded into the store; retail adds the scaled index to the base first |
+| `cri/cri_801da090.cpp` | `fn_801DA0E0` | 16 | 68.8 | channel offset folded into the load; retail adds the scaled index to the base first |
+| `cri/cri_801da090.cpp` | `fn_801DA0F0` | 16 | 68.8 | channel offset folded into the store; retail adds the scaled index to the base first |
+| `cri/cri_801da090.cpp` | `fn_801DA100` | 84 | 65.2 | table load and dispatch call are ordered differently from retail |
+| `cri/cri_801da090.cpp` | `fn_801DA154` | 144 | 67.8 | loop over the 9 channel records compiles with a different branch layout |
+| `cri/cri_801da090.cpp` | `fn_801DA1E4` | 384 | 96.9 | store sequence within the branches is ordered differently from retail |
+| `cri/cri_801da090.cpp` | `fn_801DA364` | 456 | 91.4 | store sequence within the branches is ordered differently from retail |
+| `cri/cri_801da090.cpp` | `fn_801DA52C` | 244 | 81.5 | record fill loop body is ordered differently from retail |
+| `cri/cri_801da090.cpp` | `fn_801DA620` | 124 | 67.5 | callback loop branch layout differs from retail |
