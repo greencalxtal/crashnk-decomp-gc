@@ -6378,3 +6378,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019c4cc.cpp` | `fn_8019C564` | 16 | 68.8 | slwi/add/lha order differs (register allocation), same loads |
 | `cri/cri_8019c5cc.cpp` | `fn_8019C5CC` | 108 | 82.4 | mode switch branch layout differs (25 vs 27 insns) |
 | `cri/cri_8019c5cc.cpp` | `fn_8019C638` | 12 | 96.7 | extsb result lands in r0 not r3 (register swap) |
+| `cri/cri_8019d5cc.cpp` | `fn_8019D5CC` | 440 | 60.0 | vtable call sequence and loop shape differ (60 % insns) |
