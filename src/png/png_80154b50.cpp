@@ -1,7 +1,6 @@
 // DOL unit .text 0x80154B50..0x80154B64: fn_80154B50 (libpng 1.0.x read side).
-// fn_80154B64 (the 3960-byte transform routine, png_do_read_transformations
-// shape, paired-singles code) is not carved yet and stays in the original DOL
-// object. Struct layout: see png_80154224.cpp.
+// fn_80154B64 (png_init_read_transformations, 3960 bytes) is carved separately
+// in png_80154b64.cpp. Struct layout: see png_80154224.cpp.
 
 typedef unsigned char u8;
 typedef unsigned long u32;
