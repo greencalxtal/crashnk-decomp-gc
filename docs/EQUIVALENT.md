@@ -5863,3 +5863,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80187b64.cpp` | `__CARDFreeBlock` | 156 | 98.8 | register allocation swaps r8/r9 in the free loop (same logic) |
 | `sdk/sdk_80187b64.cpp` | `fn_801882C0` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
 | `sdk/sdk_80187b64.cpp` | `__CARDUpdateDir` | 196 | 93.7 | register allocation differs (r30/r31, r5/r6) (same logic) |
+| `auto/tu_27e8ac.cpp` | `fn_1_27E8AC` | 1952 | 41.2 | GJK closest point: loop and sums rebuilt from asm; retail register allocation and scheduling differ, rsqrt via sqrtf; uninitialised caller f28/f30/f31 and stack 0x8C lanes stored as 0.0 |

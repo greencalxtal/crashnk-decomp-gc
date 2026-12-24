@@ -20921,7 +20921,10 @@ rel/twins/t_27cf58.cpp:
 	.bss        start:0x00066BB8 end:0x00066BC4 align:4
 
 auto/tu_27cf88.cpp:
-	.text       start:0x0027CF88 end:0x0027F04C
+	.text       start:0x0027CF88 end:0x0027E8AC
+
+auto/tu_27e8ac.cpp:
+	.text       start:0x0027E8AC end:0x0027F04C
 
 rel/equiv_27f04c.cpp:
 	.text       start:0x0027F04C end:0x0027F2D8
