@@ -13836,6 +13836,9 @@ main/twins/t_801df4ac.cpp:
 main/twins/t_801df4e0.cpp:
 	.text       start:0x801DF4E0 end:0x801DF500
 
+cri/cri_801df500.cpp:
+	.text       start:0x801DF500 end:0x801DF560
+
 main/twins/t_801df560.cpp:
 	.text       start:0x801DF560 end:0x801DF580
 

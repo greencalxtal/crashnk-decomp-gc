@@ -5852,3 +5852,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `cri/cri_801df160.cpp` | `fn_801DF184` | 188 | 65.6 | variadic prologue and vsprintf argument setup are scheduled differently |
 | `cri/cri_801df448.cpp` | `fn_801DF448` | 68 | 56.5 | retail keeps one zero register for the four clears |
+| `cri/cri_801df500.cpp` | `fn_801DF500` | 96 | 86.7 | argument moves are scheduled differently |
