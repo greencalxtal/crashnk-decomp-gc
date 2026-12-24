@@ -6842,3 +6842,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_136ee0.cpp` | `fn_1_136F20` | 184 | 68.5 | loop and control-bit mapping (r6 and 3) compiled differently from retail |
 | `auto/tu_136ee0.cpp` | `fn_1_136FD8` | 120 | 99.7 | loop and register choice differ from retail |
 | `auto/tu_1372d4.cpp` | `fn_1_1372D4` | 196 | 67.8 | block-header and lock sequence scheduled differently from retail |
+| `auto/tu_2dc610.cpp` | `fn_1_2DC700` | 204 | 98.6 | qhull transfer; register colouring of the vertex walk differs |
+| `auto/tu_2dc610.cpp` | `fn_1_2DC880` | 212 | 85.5 | qhull transfer; register colouring and placement of the set iterator setup differ |
+| `auto/tu_2dc610.cpp` | `fn_1_2DCC18` | 1984 | 96.5 | qhull transfer; register colouring and a few address materialisations differ; same calls and fields |
+| `auto/tu_2dc610.cpp` | `fn_1_2DD768` | 500 | 89.7 | qhull transfer; register choice and block placement in the neighbor loops differ |
+| `auto/tu_2dc610.cpp` | `fn_1_2DD9E8` | 288 | 95.6 | qhull transfer; inlined qh_point_add keeps the qh base and argument registers differently (the r6 audit note is retail's address register) |
+| `auto/tu_2dc610.cpp` | `fn_1_2DDB08` | 236 | 90.4 | qhull transfer; register choice differs (the r7 audit note is retail's qh base register, not an fprintf argument) |
+| `auto/tu_2dc610.cpp` | `fn_1_2DDBF4` | 208 | 98.4 | qhull transfer; register colouring of the loop locals differs |
+| `auto/tu_2dc610.cpp` | `fn_1_2DDDFC` | 668 | 93.9 | qhull transfer; inlined sqrtf uses literal constants instead of the rodata labels, register colouring differs |
