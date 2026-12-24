@@ -6278,3 +6278,37 @@ near zero even for identical instruction sequences.
 | `auto/tu_07c768.cpp` | `fn_1_7CA80` | 828 | 78.1 | mwcc register allocation differs: same walks, erases and calls |
 | `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
 | `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
+| `ig/ig_8004c1a4.cpp` | `fn_8004C1A4` | 112 | 99.6 | x |
+| `ig/ig_8004c214.cpp` | `fn_8004C214` | 88 | 89.3 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004c29c.cpp` | `fn_8004C29C` | 332 | 72.8 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004c3e8.cpp` | `fn_8004C3E8` | 640 | 80.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004c690.cpp` | `fn_8004C690` | 804 | 67.6 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004c9c4.cpp` | `fn_8004C9C4` | 296 | 89.6 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004caf0.cpp` | `fn_8004CAF0` | 44 | 99.1 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004cb1c.cpp` | `fn_8004CB1C` | 316 | 90.6 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004cc98.cpp` | `fn_8004CC98` | 244 | 57.9 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004cf1c.cpp` | `fn_8004CF1C` | 296 | 95.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d070.cpp` | `fn_8004D070` | 80 | 74.5 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d0c0.cpp` | `fn_8004D0C0` | 168 | 78.9 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d24c.cpp` | `fn_8004D24C` | 256 | 81.3 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d358.cpp` | `fn_8004D358` | 244 | 83.6 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d478.cpp` | `fn_8004D478` | 152 | 95.8 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d5c8.cpp` | `fn_8004D5C8` | 72 | 99.4 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d628.cpp` | `fn_8004D628` | 116 | 63.9 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d6fc.cpp` | `fn_8004D6FC` | 216 | 59.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d964.cpp` | `fn_8004D964` | 120 | 50.2 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004dcb4.cpp` | `fn_8004DCB4` | 352 | 64.3 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004dfac.cpp` | `fn_8004DFAC` | 156 | 61.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e088.cpp` | `fn_8004E088` | 36 | 98.9 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e0cc.cpp` | `fn_8004E0CC` | 60 | 99.3 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e158.cpp` | `fn_8004E158` | 104 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e1fc.cpp` | `fn_8004E1FC` | 168 | 99.8 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e2a4.cpp` | `fn_8004E2A4` | 180 | 60.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e58c.cpp` | `fn_8004E58C` | 300 | 73.9 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e6b8.cpp` | `fn_8004E6B8` | 44 | 99.1 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e6e4.cpp` | `fn_8004E6E4` | 104 | 91.7 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e74c.cpp` | `fn_8004E74C` | 112 | 84.6 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e7c4.cpp` | `fn_8004E7C4` | 68 | 81.8 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e814.cpp` | `fn_8004E814` | 124 | 99.4 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e890.cpp` | `fn_8004E890` | 224 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004e970.cpp` | `fn_8004E970` | 216 | 80.2 | same calls and stores as retail; register temporaries and branch layout differ |
