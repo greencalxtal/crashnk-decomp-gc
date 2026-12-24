@@ -5663,3 +5663,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0ae06c.cpp` | `fn_1_AE06C` | 716 | 88.1 | lazy-init branches and the config loop are the same calls and stores; mwcc orders the vtable loads and the refcount updates differently (88.1 %) |
 | `auto/tu_0ae06c.cpp` | `fn_1_AE338` | 476 | 84.1 | the release sequence matches in calls and stores; register allocation and the order of the two repeated release checks differ (84.1 %) |
 | `auto/tu_0ae5ec.cpp` | `fn_1_AE61C` | 276 | 30.9 | kind tree and stores match retail; the float loads come from the symbols directly, not through a base register, so the instruction shape differs |
+| `auto/tu_0aea30.cpp` | `fn_1_AEA30` | 692 | 31.3 | written as a bit-by-bit WriteByte instead of the retail byte-merge loop; same bytes and writePos (diffcheck same on random inputs), shape differs (31.3 %) |
