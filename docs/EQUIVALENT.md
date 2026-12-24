@@ -5506,3 +5506,5 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CCE8` | 140 | 60.1 | atof: register allocation and range-check code shape differ |
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CD74` | 188 | 70.3 | strtod: range-check code shape differs; the diffcheck end-pointer diff is a harness limit (stub fill writes through a leftover stack pointer in a register at __dec2num) |
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CE30` | 4108 | 0.0 | __strtold: state machine rewritten in C, hex mantissa converted by halves (no __cvt_ull_dbl in the DOL) |
+| `auto/tu_072284.cpp` | `fn_1_72284` | 412 | 53.1 | same 22 fn_1_184068 calls and table offsets as retail; mwcc puts self in r31 and the table base in r30 (retail base r31, self r30) |
+| `auto/tu_072284.cpp` | `fn_1_72420` | 5232 | 45.3 | same 24-way switch targets (jumptable_1_data_E32C), field offsets, call args and state loops as retail; mwcc lays out the shared state-loop branches and inlines the repeated blocks differently |
