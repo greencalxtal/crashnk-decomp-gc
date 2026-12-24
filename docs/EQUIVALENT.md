@@ -5660,3 +5660,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_02ec5c.cpp` | `fn_1_2EC5C` | 328 | 70.2 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_02ec5c.cpp` | `fn_1_2EDA4` | 1880 | 80.7 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
+| `auto/tu_02f504.cpp` | `fn_1_2F504` | 1116 | 91.4 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
