@@ -6485,3 +6485,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003aa08.cpp` | `fn_8003AA08` | 144 | 58.4 | instruction order of the meta setup differs (58 %) |
 | `ig/ig_8003a658.cpp` | `fn_8003A658` | 168 | 79.4 | temporary register order and the refcount sequence differ (77 %) |
 | `ig/ig_80039094.cpp` | `fn_80039094` | 180 | 66.1 | temporary and call order differ from retail |
+| `ig/ig_80039420.cpp` | `fn_80039420` | 248 | 98.1 | branch layout of the null path differs from retail |

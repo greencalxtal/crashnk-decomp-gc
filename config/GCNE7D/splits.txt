@@ -1134,6 +1134,9 @@ ig/ig_8003935c.cpp:
 ig/ig_800393bc.cpp:
 	.text       start:0x800393BC end:0x80039420
 
+ig/ig_80039420.cpp:
+	.text       start:0x80039420 end:0x80039518
+
 ig/ig_80039518.cpp:
 	.text       start:0x80039518 end:0x80039574
 
