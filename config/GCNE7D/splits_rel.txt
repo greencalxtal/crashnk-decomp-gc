@@ -22104,7 +22104,13 @@ rel/rel_2d809c.cpp:
 	.text       start:0x002D809C end:0x002D8E58
 
 auto/tu_2d8e58.cpp:
-	.text       start:0x002D8E58 end:0x002E4294
+	.text       start:0x002D8E58 end:0x002DE64C
+
+auto/tu_2de64c.cpp:
+	.text       start:0x002DE64C end:0x002DFA44
+
+auto/tu_2dfa44.cpp:
+	.text       start:0x002DFA44 end:0x002E4294
 
 auto/tu_2e4294.cpp:
 	.text       start:0x002E4294 end:0x002E50DC
