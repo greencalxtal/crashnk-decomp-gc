@@ -13256,6 +13256,9 @@ cri/cri_801b7d3c.cpp:
 cri/cri_801b999c.cpp:
 	.text       start:0x801B999C end:0x801BABD0
 
+cri/cri_801babd0.cpp:
+	.text       start:0x801BABD0 end:0x801BB2C0
+
 cri/cri_801bb2c0.cpp:
 	.text       start:0x801BB2C0 end:0x801BCE54
 
