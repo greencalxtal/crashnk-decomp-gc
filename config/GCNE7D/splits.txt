@@ -4444,6 +4444,10 @@ runtime/MSL_C/strtoul.c:
 	.text       start:0x8007DE3C end:0x8007E8DC
 	.data       start:0x801FE648 end:0x801FE6D0
 
+runtime/MSL_C/uart_console_io.c:
+	.text       start:0x8007E8DC end:0x8007E9A0
+	.sbss       start:0x80297568 end:0x80297570
+
 runtime/MSL_C/wchar_io.c:
 	.text       start:0x8007E9A0 end:0x8007EA28
 
