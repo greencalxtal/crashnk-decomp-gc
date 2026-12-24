@@ -19,7 +19,7 @@ typedef signed int s32;
 
 #define OFS(T, p, off) (*(T*)((u8*)(p) + (off)))
 
-extern "C" void fn_1_69230(void* self, s32 idx, s32 flag);
+extern "C" s32 fn_1_69230(void* self, s32 idx, s32 flag);
 extern "C" void fn_1_69688(void* self);
 
 extern "C" void fn_1_69060(void* self, s32 key) {
@@ -34,6 +34,7 @@ extern "C" void fn_1_69060(void* self, s32 key) {
     fn_1_69688(self);
 }
 
-extern "C" void fn_1_69100(void* self, s32 idx) {
-    fn_1_69230(self, idx, 1);
+// returns fn_1_69230's result (1), as the retail tail-forwarded r3 does
+extern "C" s32 fn_1_69100(void* self, s32 idx) {
+    return fn_1_69230(self, idx, 1);
 }
