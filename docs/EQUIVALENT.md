@@ -6244,3 +6244,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013fc30.cpp` | `fn_8013FC98` | 108 | 93.9 | register allocation/frame layout, same logic |
 | `ig/ig_8013fc30.cpp` | `fn_8013FD04` | 248 | 92.3 | register allocation/frame layout, same logic |
 | `ig/ig_8013fc30.cpp` | `fn_8013FDFC` | 252 | 92.4 | register allocation/frame layout, same logic |
+| `ig/ig_8013ff78.cpp` | `fn_8013FF78` | 396 | 89.1 | retail string-return temporaries written by hand |
+| `ig/ig_8013ff78.cpp` | `fn_80140104` | 396 | 89.1 | retail string-return temporaries written by hand |
