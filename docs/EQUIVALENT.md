@@ -5307,3 +5307,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
 | `auto/tu_2b1cb4.cpp` | `fn_1_2B1CB4` | 852 | 31.6 | retail unrolls the copy loops by four (213 insns vs 130 here) and keeps a dead running max in r28; PSQ save of f31 and the paired-single prologue make diffcheck untestable |
+| `auto/tu_027fc0.cpp` | `fn_1_27FC0` | 468 | 0.0 | retail inlines the byte-chunked bit copy and keeps it in other registers; the C writes the same bits per bit through put_bits, so the stream bytes match but the instruction sequence does not |
+| `auto/tu_027fc0.cpp` | `fn_1_28194` | 1452 | 17.9 | same inlined bit copy in retail (three copies, one per value); clamp, scale and cvt order kept, bits written per bit |
