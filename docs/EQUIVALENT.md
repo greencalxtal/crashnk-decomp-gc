@@ -6087,3 +6087,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02aa68.cpp` | `fn_1_2AA68` | 1180 | 96.0 | list setup loop and register allocation |
 | `auto/tu_02b22c.cpp` | `fn_1_2B22C` | 616 | 88.3 | register allocation around inlined list erase |
 | `auto/tu_02b4ac.cpp` | `fn_1_2B4AC` | 400 | 84.4 | retail keeps the dead full iterator copy |
+| `auto/tu_02b6f4.cpp` | `fn_1_2B6F4` | 560 | 79.9 | retail keeps dead vector temporaries |
