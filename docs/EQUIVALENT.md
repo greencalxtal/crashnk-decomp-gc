@@ -6479,3 +6479,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800392f8.cpp` | `fn_800392F8` | 92 | 72.7 | the incoming r4 is reloaded before the vtable call (ours overwrites it, retail passes it through) |
 | `ig/ig_80039518.cpp` | `fn_80039518` | 92 | 99.6 | one instruction order difference at the callback call (99.6 %) |
 | `ig/ig_800393bc.cpp` | `fn_800393BC` | 100 | 77.7 | return path and strchr call order differ (78 %) |
+| `ig/ig_80039574.cpp` | `fn_80039574` | 192 | 77.9 | temporary and call order differ from retail (not byte-matched) |
