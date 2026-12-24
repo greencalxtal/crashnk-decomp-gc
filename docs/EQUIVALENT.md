@@ -6743,3 +6743,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `ig/ig_800cc3d0.cpp` | `fn_800CC3D0` | 788 | 82.4 | register allocation and index-expression order in the tile loops |
+| `ig/ig_800cc870.cpp` | `fn_800CC870` | 468 | 95.5 | compiler folds the string base instead of keeping it in r31 |
