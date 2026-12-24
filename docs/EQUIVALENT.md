@@ -6281,3 +6281,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_074128.cpp` | `fn_1_74128` | 352 | 53.1 | same calls, offsets and state transitions as retail; mwcc orders the branches differently |
 | `auto/tu_0743c4.cpp` | `fn_1_743C4` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
 | `auto/tu_0743c4.cpp` | `fn_1_74430` | 512 | 49.2 | same state machine as fn_1_74128 for actions 0 and 1; block layout differs |
+| `auto/tu_07476c.cpp` | `fn_1_7476C` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_07476c.cpp` | `fn_1_747D8` | 660 | 38.0 | same calls, offsets and transitions as retail; block layout and register use differ |
