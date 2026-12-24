@@ -5571,3 +5571,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_030de4.cpp` | `fn_1_30DE4` | 8 | 0.0 | retail subi r3 before the tail call is dead (fn_1_30CAC takes no args); 4 bytes shorter than retail |
+| `auto/tu_030de4.cpp` | `fn_1_30DEC` | 64 | 86.9 | the +4 pointer store order is kept but mwcc hoists the li of 5 past the lis, 3 instructions out of place |
