@@ -6387,3 +6387,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80044e38.cpp` | `fn_80044E38` | 112 | 84.8 | register allocation and scheduling only around the virtual getMeta call |
 | `ig/ig_80044e38.cpp` | `fn_80044EA8` | 216 | 90.4 | inline destructor written as explicit calls; retail repeats the null test |
 | `ig/ig_80045500.cpp` | `fn_80045500` | 112 | 99.6 | register allocation and scheduling only |
+| `ig/ig_800459b0.cpp` | `fn_800459B0` | 152 | 84.2 | register allocation and scheduling only; retail keeps the always-true buffer null test |
