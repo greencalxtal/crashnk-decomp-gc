@@ -38,7 +38,7 @@ int fn_801A6674(const signed char* in, int nblk, short* out, short* hist, short 
 int fn_801A60C0(const signed char* in, int nblk, short* outL, short* histL, short* outR,
                 short* histR, short c1, short c2, short* key, short mult, short add);
 
-extern void adxt_trap_entry(void);
+extern void adxt_trap_entry(AdxtObj* p);
 int fn_8019865C(void* h);
 int fn_80198628(void* h);
 int fn_80198604(void* h);
@@ -47,7 +47,7 @@ void fn_80198784(void* h, int v);
 void fn_8019878C(void* h, int v);
 void fn_8019877C(void* h, int v);
 void fn_801987A0(void* h, int v);
-void fn_80198794(void* h, void (*trap)(void), void* ctx);
+void fn_80198794(void* h, void (*trap)(AdxtObj*), void* ctx);
 
 // trap setup: caches four values from the handle and arms the trap
 void fn_801A50C8(AdxtObj* p) {

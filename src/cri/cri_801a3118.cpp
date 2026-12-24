@@ -24,7 +24,7 @@ int fn_8019DDC8(int a, int b, short* out);
 void* LSC_Create(void* p);
 unsigned int __cvt_fp2unsigned(double v);
 void* memset(void* p, int c, unsigned long n);
-short fn_80198510(void* h);
+short fn_80198510(void* h, int ch);
 int fn_80198508(void* h);
 short fn_80198580(void* h);
 unsigned int fn_801985E0(void* h);
@@ -124,7 +124,7 @@ void ADXT_SetOutPan(void* self, int ch, int pan) {
         fn_8019E588(lbl_801E95A0);
         return;
     }
-    v = fn_80198510(FLD(void*, self, 0x4));
+    v = fn_80198510(FLD(void*, self, 0x4), ch);
     if (v == -0x80) {
         v = 0;
     }
