@@ -6514,3 +6514,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019bfa8.cpp` | `fn_8019BFA8` | 1028 | 74.1 | register allocation and order of the block-count arithmetic; copy loops unrolled differently |
 | `cri/cri_8019c750.cpp` | `fn_8019C750` | 1692 | 80.9 | inlined key derivation and register allocation differ |
 | `cri/cri_8019db70.cpp` | `fn_8019DB70` | 208 | 75.2 | inlined header check is duplicated instead of merged |
+| `cri/cri_8019e02c.cpp` | `fn_8019E02C` | 1244 | 97.9 | register allocation |
