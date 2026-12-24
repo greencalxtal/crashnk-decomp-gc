@@ -6083,3 +6083,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
 | `auto/tu_02a6f4.cpp` | `fn_1_2A6F4` | 64 | 86.9 | li/lis order and base register differ |
 | `auto/tu_02a6f4.cpp` | `fn_1_2A734` | 124 | 95.3 | bitstream read codegen, one extra instruction |
+| `auto/tu_02a8a8.cpp` | `fn_1_2A8A8` | 64 | 79.7 | instruction scheduling of constant loads |
