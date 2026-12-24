@@ -6379,3 +6379,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d0128.cpp` | `fn_1_D0718` | 16 | 85.0 | equivalent |
 | `auto/tu_0d1530.cpp` | `fn_1_D1530` | 1864 | 34.2 | equivalent: bit reader is a plain loop, not the retail bit-unrolled reader (466 vs 247 insns) |
 | `auto/tu_0d1530.cpp` | `fn_1_D1C78` | 300 | 49.9 | equivalent: field copies, same stores as retail, 59 vs 75 insns |
+| `auto/tu_0d2144.cpp` | `fn_1_D2144` | 504 | 77.8 | equivalent: timer, flag gate and per-object dispatch from asm; 135 vs 126 insns |
+| `auto/tu_0d2144.cpp` | `fn_1_D233C` | 652 | 61.4 | equivalent: effect spawn from asm; 140 vs 163 insns, branch order not matched |
