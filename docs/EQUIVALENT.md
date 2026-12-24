@@ -6430,3 +6430,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_09d7b4.cpp` | `fn_1_9D7B4` | 376 | 53.0 | retail keeps dead stack-temporary stores of the vector copies; arithmetic and calls match |
 | `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
 | `auto/tu_0a16e4.cpp` | `fn_1_A16E4` | 220 | 79.6 | dead stores to +4 dropped, register use differs |
+| `auto/tu_0a17e4.cpp` | `fn_1_A17E4` | 20 | 98.0 | operand order of the indexed store differs |
+| `auto/tu_0a17e4.cpp` | `fn_1_A17F8` | 28 | 98.6 | operand order of the indexed load differs |
