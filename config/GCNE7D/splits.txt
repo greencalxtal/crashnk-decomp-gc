@@ -10138,6 +10138,9 @@ ig/ig_800f59d8.cpp:
 main/twins/t_800f5a48.cpp:
 	.text       start:0x800F5A48 end:0x800F5A58
 
+ig/ig_800f5a58.cpp:
+	.text       start:0x800F5A58 end:0x800F5AC8
+
 main/twins/t_800f5ad0.cpp:
 	.text       start:0x800F5AD0 end:0x800F5B10
 
