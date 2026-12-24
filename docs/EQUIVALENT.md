@@ -5409,3 +5409,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
 | `ig/ig_801679bc.cpp` | `fn_80167A5C` | 664 | 97.0 | retail keeps the flag in r31 and the holder in r30 (mwcc allocates them the other way round); the dead address tests before each release are emitted as extra compares only in part |
 | `ig/ig_80167e94.cpp` | `fn_80167E94` | 1112 | 98.8 | the table base and each cached global are materialised per use (lis/addi pairs), retail keeps them in registers, so the branch offsets differ; 98.8 percent objdiff, behaviour identical |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E6CD8` | 108 | 74.9 | mwcc lays out the found-flag loop with the return values swapped; a flag-variable rewrite matched fewer instructions, so the for-loop stays |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E6D44` | 352 | 72.5 | register choice for the set pointer and the dump call arguments; the retail error path falls through past errexit and so does ours |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E6EA4` | 748 | 72.3 | register choice in the tracing block and in the dump calls (r6 set for the variadic args); same calls in the same order |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E7190` | 896 | 71.8 | register choice in the pop and the tracing block; same calls, same order, same fall-through past errexit |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E7510` | 296 | 86.9 | the inlined qmem free has a different branch layout around the NULL checks (a NULL check moved in the helper made it worse, reverted) |
+| `auto/tu_2e6cd8.cpp` | `fn_1_2E7638` | 1204 | 71.0 | register choice in the mismatch-path dump calls; the variadic argument registers are set in a different order |
