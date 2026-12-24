@@ -2,6 +2,7 @@
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace
 
 import automerge
 import unit
@@ -62,6 +63,19 @@ paths = unit.commit_paths("src/rel/rel_1100.cpp")
 assert paths[0] == "src/rel/rel_1100.cpp" and "configure.py" in paths and "src/rel" not in paths
 assert not any(p.startswith("src/rel/rel_") and p != "src/rel/rel_1100.cpp" for p in paths)
 assert unit.set_matching(conf, "auto/a.cpp", True).startswith('Object(Matching, "auto/a.cpp", src_dir="src/rel", cflags=x)')
+
+# a lost extern "C" leaves a mangled free function: refused; a mangled member is fine
+symbols = {"a": [], "fn_1__Fv": [], "get__3FooFv": []}
+funcs = [(n, 8, pct) for n, pct in (("a", 0), ("Foo::get", 0), ("fn_1", 100), ("gone", 0), ("sinit", 100))]
+assert unit.not_in_object(funcs, symbols) == ["fn_1", "gone"]
+calls = []
+unit.build = lambda *flags: True
+unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
+unit.audit_equiv.parse_obj = lambda path: symbols
+unit.run = lambda cmd, tail=30: calls.append(cmd)
+before = unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text()
+assert refused(unit.done, SimpleNamespace(unit="rel/a.cpp", reason=["fn_1=x"], trailer=[]))
+assert not calls and before == (unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text())
 
 with tempfile.TemporaryDirectory() as tmp:
     ai_instr_align.ROOT = Path(tmp)
