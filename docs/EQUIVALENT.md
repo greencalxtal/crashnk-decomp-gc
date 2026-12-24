@@ -6750,3 +6750,4 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_80165444.cpp` | `fn_801655FC` | 40 | 80.0 | order of mr r4 and the LR store |
 | `ig/ig_801657e8.cpp` | `fn_801657E8` | 204 | 93.7 | addressing of the class-data globals and register choice |
 | `ig/ig_801678b0.cpp` | `fn_801678B0` | 204 | 93.7 | addressing of the class-data globals and register choice |
+| `ig/ig_8016760c.cpp` | `fn_8016760C` | 120 | 50.2 | data base kept as separate address materialisations instead of one saved register |
