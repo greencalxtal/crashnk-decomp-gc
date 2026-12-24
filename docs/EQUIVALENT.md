@@ -6743,3 +6743,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `ig/ig_800f8488.cpp` | `fn_800F8488` | 616 | 99.0 | this and flag land in swapped saved registers (r30/r31) |
+| `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
