@@ -6234,3 +6234,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_13c0f8.cpp` | `fn_1_13C0F8` | 204 | 97.9 | mr./cmplwi choice after strchr |
 | `auto/tu_13c290.cpp` | `fn_1_13C2F8` | 188 | 78.2 | member address this+0xC hoisted into a saved register |
 | `auto/tu_13c290.cpp` | `fn_1_13C3B4` | 144 | 78.2 | member address this+0xC hoisted into a saved register |
+| `auto/tu_13c44c.cpp` | `fn_1_13C51C` | 860 | 96.8 | register allocation and instruction order |
