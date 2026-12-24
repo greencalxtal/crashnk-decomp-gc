@@ -1912,6 +1912,9 @@ ig/ig_8004d358.cpp:
 main/twins/t_8004d44c.cpp:
 	.text       start:0x8004D44C end:0x8004D478
 
+ig/ig_8004d478.cpp:
+	.text       start:0x8004D478 end:0x8004D510
+
 main/twins/t_8004d510.cpp:
 	.text       start:0x8004D510 end:0x8004D518
 
