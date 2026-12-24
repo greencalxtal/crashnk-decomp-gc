@@ -181,10 +181,11 @@ For DOL code, use a folder of `src/` instead of `rel`, for example
 `unit.py add ig 0x80012340 0x80012380`.
 
 `done` marks the unit as matching or equivalent, and commits it. For an
-equivalent it asks for the reason of each difference
-(`--reason 'fn_1_A9D30=register choice only'`) and runs your C against the
-retail code on random inputs. A `DIFF` there means the C behaves differently:
-fix it.
+equivalent it runs your C against the retail code on random inputs. A `DIFF`
+there means the C behaves differently: fix it. If the results are the same, it
+writes down the measured difference itself; for the functions it cannot run, or
+whose C is much shorter than retail, it asks you for the reason
+(`--reason 'fn_1_A9D30=what differs and why it is equivalent'`).
 
 Use the retail symbol names, inside `extern "C"`. Solved units in the same
 folder are the best examples. `docs/MWEPPC_NOTES.md` has notes on the compiler

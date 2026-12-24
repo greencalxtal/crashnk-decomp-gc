@@ -47,20 +47,94 @@ def retail_asm(funcs, limit=60000):
     return "\n".join(text), left, sorted({where[n] for n in left if n in where})
 
 
-def declarations(asm, funcs):
-    """The most used declaration in src/ and include/ of each function the asm calls."""
-    called = sorted(set(re.findall(r"^\s*bl (\w+)", asm, re.M)) - {f["name"] for f in funcs})
-    called = [c for c in called if not re.match(r"_(save|rest)[gf]pr_", c)]
-    if not called:
-        return []
-    _, out = sh(["git", "grep", "-hwF", *(a for c in called for a in ("-e", c)), "--", "src", "include"], cwd=MAIN_CHECKOUT)
-    seen = {}
-    for line in out.splitlines():
-        line = line.strip()
-        m = re.match(r"(?:extern\b[^;=]*?|[A-Za-z_][\w \t*&:]*?)[\s*&](\w+)\([^;{]*\)\s*;", line)
-        if m and m.group(1) in called and not re.match(r"(return|else|goto)\b", line):
-            seen.setdefault(m.group(1), Counter())[re.sub(r'^extern "C" ', "", m.group(0))] += 1
-    return [seen[c].most_common(1)[0][0] for c in called if c in seen]
+def referenced(asm):
+    """(called functions, data and other symbols) the asm names, compiler helpers left out."""
+    called = set(re.findall(r"^\s*bl (\w+)", asm, re.M))
+    other = set(re.findall(r'([A-Za-z_]\w*)(?:\+0x\w+)?@(?:ha|l|h|sda21)\b', asm)) - called
+    return sorted(c for c in called if not re.match(r"_(save|rest)[gf]pr_", c)), sorted(
+        o for o in other if not o.startswith("jumptable_"))
+
+
+def declarations(names):
+    """({name: its most used declaration in src/ and include/}, {name: a file that has it in another form})."""
+    if not names:
+        return {}, {}
+    _, out = sh(["git", "grep", "-wF", *(a for n in names for a in ("-e", n)), "--", "src", "include"], cwd=MAIN_CHECKOUT)
+    wanted, seen, where = set(names), {}, {}
+    for hit in out.splitlines():
+        path, _, line = hit.partition(":")
+        line = re.sub(r'^extern "C" (?!\{)', "", line.strip())
+        for n in wanted.intersection(re.findall(r"\w+", line)):
+            where.setdefault(n, path)
+        if re.match(r"(return|else|goto)\b", line):
+            continue
+        found = []
+        m = re.match(r"((?:extern\b[^;=]*?|[A-Za-z_][\w \t*&:]*?)[\s*&](\w+)\([^;{]*\))\s*[;{]", line)
+        if m:
+            found = [(m[2], m[1] + ";")]
+        elif re.fullmatch(r"[A-Za-z_][\w ]*[\s*]+\w+[^;=()]*;.*", line):
+            first, *more = line.split(";")[0].split(",")
+            m = re.match(r"(.*?)([*\s]*\b\w+(?:\[\w*\])*)$", first.strip().removeprefix("extern "))
+            for d in [m[2], *more] if m else []:
+                found.append((re.search(r"\w+", d)[0], f"extern {m[1]} {d.strip()};"))
+        for n, text in found:
+            if n in wanted:
+                seen.setdefault(n, Counter())[text] += 1
+    known = {n: seen[n].most_common(1)[0][0] for n in names if n in seen}
+    return known, {n: f for n, f in where.items() if n not in known}
+
+
+def data_facts(names):
+    """{name: "section, size, first value"} from the symbol files and dtk's .s files."""
+    if not names:
+        return {}
+    config = MAIN_CHECKOUT / "config/GCNE7D"
+    wanted, out = set(names), {}
+    for path in (config / "symbols.txt", config / "symbols_rel.txt"):
+        for name, section, attrs in re.findall(r"^(\w+) = (\.\w+):\w+; // (.*)", path.read_text() if path.exists() else "", re.M):
+            if name in wanted:
+                size = re.search(r"size:(0x\w+)", attrs)
+                out[name] = f"{section} {size[1] if size else '?'}"
+    dirs = [str(d) for d in (MAIN_CHECKOUT / "build/GCNE7D/asm", MAIN_CHECKOUT / "build/GCNE7D/main_rel/asm") if d.is_dir()]
+    _, text = sh(["grep", "-rhF", "-A1", *(a for n in names for a in ("-e", f".obj {n},")), *dirs]) if dirs else (1, "")
+    for name, value in re.findall(r"^\.obj (\w+),.*\n\s+(\.(?:float|double|string|4byte|2byte|byte) .*)", text, re.M):
+        if name in out and "," not in out[name]:
+            out[name] += f", {value[:80]}"
+    return out
+
+
+def symbol_lines(asm, funcs):
+    """What a worker would grep for: (declarations of its functions, their callees and data; symbols without one)."""
+    called, other = referenced(asm)
+    own = [f["name"] for f in funcs]
+    names = list(dict.fromkeys(own + called + other))
+    (known, elsewhere), facts = declarations(names), data_facts(other)
+    notes = {n: "  // " + "; ".join(x for x in (facts.get(n), n in elsewhere and f"used in {elsewhere[n]}") if x)
+             for n in names if n in facts or n in elsewhere}
+    return ([known[n] + notes.get(n, "") for n in names if n in known],
+            [n + notes.get(n, "") for n in names if n not in known and n not in own])
+
+
+def add_command(funcs, module, off):
+    """The `unit.py add` calls that carve the card: one unit per run of adjacent functions,
+    in the folder of the closest unit below (REL: auto/, a carve stays inside one auto/ block)."""
+    placed = []
+    if module != "rel":
+        text = (MAIN_CHECKOUT / "config/GCNE7D/splits.txt").read_text()
+        placed = sorted((int(a, 16), u.split("/")[0]) for u, a in re.findall(
+            r"^((?!main/)[^\s:]+/[^\s:]+):\n\s+\.text\s+start:(0x\w+)", text, re.M))
+    runs = []
+    for f in funcs:
+        start, unit = f["addr"] - off, f["unit"]
+        if runs and runs[-1][1] == start and runs[-1][2] == unit:
+            runs[-1][1] = start + f["size"]
+        else:
+            runs.append([start, start + f["size"], unit])
+    dirs = defaultdict(list)
+    for start, end, _ in runs:
+        folder = "auto" if module == "rel" else max((p for p in placed if p[0] <= start), default=(0, "ig"))[1]
+        dirs[folder] += [f"0x{start:X}", f"0x{end:X}"]
+    return [f"python3 tools/factory/unit.py add {d} {' '.join(r)}" for d, r in dirs.items()]
 
 
 def shape(body):
@@ -185,10 +259,16 @@ def render(job, minutes):
     if notes:
         card += ["", "Nearby EQUIVALENT.md rows (format and known pitfalls):"] + notes
     asm, left, files = retail_asm(funcs)
-    decls = declarations(asm, funcs)
+    if kind == "decomp":
+        card += ["", "Carve them (one unit per run of adjacent functions; split a run further if you like):",
+                 "```", *add_command(funcs, job["module"], off), "```"]
+    decls, new = symbol_lines(asm, funcs)
     if decls:
-        card += ["", 'Callees already declared elsewhere (`extern "C"`; the most used form, check the arguments):',
+        card += ["", 'Already declared elsewhere (`extern "C"`; the most used form, check the arguments):',
                  "```", *decls, "```"]
+    if new:
+        card += ["", "No declaration in src/ or include/: write it yourself from the asm, do not search (a file is named where one uses it):",
+                 "```", *new, "```"]
     twins = similar(funcs)
     if twins:
         card += ["", "Already solved functions like yours: start from their C and change what the asm changes:", *twins]

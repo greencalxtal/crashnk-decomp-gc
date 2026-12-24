@@ -10,12 +10,14 @@
 0x1a0c00` is the carved REL unit `auto/tu_1a0b04.cpp` in src/rel/auto/.  `done` builds,
 reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
 otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
-non-matching function (each needs a `--reason`), audits it, runs it against the
-retail code (tools/diffcheck) and commits.  A unit whose object lacks one of its
-functions, that lacks a reason, or for which diffcheck reports a DIFF, is refused;
-the others given with it are still committed.  `--diff-ok fn=text` accepts the DIFF
-of one function, a proven harness artefact; the text goes into its row.  Give `add`
-and `done` several units at once: they share the build.
+non-matching function, audits it, runs it against the retail code (tools/diffcheck)
+and commits.  The row of a function diffcheck finds the same needs no `--reason`: it
+gets the measured difference.  A unit whose object lacks one of its functions, that
+has a function diffcheck cannot test (or much shorter than retail) and no reason for
+it, or for which it reports a DIFF, is refused; the others given with it are still
+committed.  `--diff-ok fn=text` accepts the DIFF of one function, a proven harness
+artefact; the text goes into its row.  Give `add` and `done` several units at once:
+they share the build.
 """
 import argparse
 import json
@@ -28,6 +30,7 @@ from pathlib import Path
 import automerge
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import ai_instr_align as align
 import audit_equiv
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -149,7 +152,7 @@ def rows(text, unit, funcs, reasons, waived={}):
     for name, size, pct in funcs:
         head = f"| `{unit}` | `{name}` |"
         old = re.compile(rf"^{re.escape(head)}.*\n", re.M)
-        why = [reasons[name]] if pct < 100 else []
+        why = [reasons[name]] if pct < 100 and name in reasons else []
         if name in waived:
             why.append(f"diffcheck DIFF is a harness artefact: {waived[name]}")
         row = f"{head} {size} | {pct:.1f} | {'; '.join(why)} |\n" if why else ""
@@ -174,15 +177,28 @@ def show(cmd, tail=40):
 
 
 def diffcheck(units):
-    """{(unit, function)} that differ from retail; None if diffcheck itself did not finish.
-    Untestable functions are printed and do not count."""
+    """{(unit, function): (state, why)} with state same, different or untestable;
+    None if diffcheck itself did not finish."""
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "diff.json"
         show([sys.executable, "tools/diffcheck/run.py", "--no-build", "--jobs", "4", "--json", str(out),
               *(a for u in units for a in ("--unit", u))])
         if not out.exists():
             return None
-        return {(r["unit"], r["function"]) for r in json.loads(out.read_text()) if r["state"] == "different"}
+        return {(r["unit"], r["function"]): (r["state"], r.get("reason", "")) for r in json.loads(out.read_text())}
+
+
+def measured_reason(source, name):
+    """The row text of a function that diffcheck finds the same: how its instructions differ.
+    None when the C is much shorter than retail: a branch the random inputs never took may be missing."""
+    ours, retail = (align.disassemble(obj, name) for obj in align.find_objects(source, "GCNE7D"))
+    n = align.compute_summary(ours, retail, align.needleman_wunsch(ours, retail))["counts"]
+    if len(retail) - len(ours) > max(4, len(retail) / 10):
+        return None
+    parts = [(n["regswap"], "differ in registers"), (n["opcode_match"], "in operands"),
+             (n["mismatch"], "in opcode"), (n["compiled_only"], "extra"), (n["target_only"], "missing")]
+    return (f"measured: {n['exact']} of {len(retail)} retail instructions equal, "
+            + ", ".join(f"{k} {what}" for k, what in parts if k) + "; diffcheck same")
 
 
 def build(*flags):
@@ -346,27 +362,40 @@ def done(args):
     for unit in measured:
         CONFIGURE.write_text(set_matching(CONFIGURE.read_text(), unit, False))
     matched = promote([u for u, (funcs, data) in measured.items() if data == 100 and all(p == 100 for _, _, p in funcs)])
-    ready = []
-    for unit, (funcs, _) in measured.items():
-        missing = [f"  {n} ({s} B, {p:.1f} %)" for n, s, p in funcs if p < 100 and n not in reasons]
-        if missing:
-            refused.append(f"{unit} not committed: pass --reason fn=text for:\n" + "\n".join(missing))
-        else:
-            ready.append(unit)
+    ready = list(measured)
     equivalent = [u for u in ready if u not in matched]
     for unit in equivalent:
         show([sys.executable, "tools/audit_equiv.py", "--unit", unit, "-v"])
-    different = diffcheck(equivalent) if equivalent else set()
-    if different is None:
+    states = diffcheck(equivalent) if equivalent else {}
+    if states is None:
         refused.append("not committed, diffcheck did not finish:\n  " + "\n  ".join(equivalent))
         ready = [u for u in ready if u in matched]
-        different = set()
+        states = {}
+    different = {k for k, (state, _) in states.items() if state == "different"}
     for unit in list(ready):
         names = {n for n, _, _ in measured[unit][0]}
         bad = sorted(f for u, f in different if u == unit and not (f in waived and f in names))
         if bad:
             refused.append(f"{unit} not committed: diffcheck DIFF, fix the C "
                            "(a proven harness artefact: --diff-ok fn=explanation):\n  " + "\n  ".join(bad))
+            ready.remove(unit)
+            continue
+        missing = []
+        for name, size, pct in measured[unit][0]:
+            if pct == 100 or name in reasons:
+                continue
+            state, why = states.get((unit, name), ("untestable", "not run"))
+            text = measured_reason(sources[unit], name) if state == "same" else None
+            if text:
+                reasons[name] = text
+                print(f"{name} ({size} B, {pct:.1f} %) {text}")
+            elif state == "same":
+                missing.append(f"  {name} ({size} B, {pct:.1f} %): the C is over 10 % shorter than retail, is a branch missing?")
+            elif state != "different":  # that one is waived, or refused above
+                missing.append(f"  {name} ({size} B, {pct:.1f} %): {why}")
+        if missing:
+            refused.append(f"{unit} not committed: not proven, compare these with the asm "
+                           "and pass --reason fn=text:\n" + "\n".join(missing))
             ready.remove(unit)
             continue
         mine = {f: t for f, t in waived.items() if (unit, f) in different}
@@ -396,7 +425,7 @@ def check(args):
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(required=True)
     p = sub.add_parser("add")
     p.add_argument("dir")

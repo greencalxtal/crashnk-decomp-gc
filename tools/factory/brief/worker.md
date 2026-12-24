@@ -14,21 +14,22 @@ C for every function, matching is a bonus.
 
 ## Loop per unit
 
-1. Start from the card: it has the retail asm of your functions and the known
-   declarations of what they call, and the C of solved functions that are the
+1. Start from the card: it has the retail asm of your functions, the known
+   declarations of them, their callees and their data (with section, size and first
+   value), the symbols nobody has declared yet, and the C of solved functions that are the
    same or nearly the same: copy that C and change what the asm changes (its
-   types are in the file the card names). Do not print or search for them again. For
-   anything else: `python3 tools/ai_context.py <symbol>`. Check `splits*.txt`
-   before carving.
+   types are in the file the card names). Do not print or search for them again, not
+   even the undeclared ones: declare those from the asm. For
+   anything else: `python3 tools/ai_context.py <symbol>`.
    Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
    zlib/libpng/qhull (public sources, `docs/REFERENCES.md`) are transferred,
    not decompiled from scratch.
    Engine code (`ig*`): Digimon World 4 uses a close Alchemy version. Look up
    layouts, names and structure there (DW4_Decomp, `docs/REFERENCES.md`), check
    offsets against the asm and never paste its code: it has no licence.
-   Register all the units of the card in one call:
-   `python3 tools/factory/unit.py add <dir> <start> <end> [<start> <end> ...]`
-   (`rel`, a DOL folder, or `auto` for a carved `auto/tu_<start>.cpp` unit; it
+   Register all the units of the card in one call: run the `unit.py add` line of the card
+   (`python3 tools/factory/unit.py add <dir> <start> <end> [<start> <end> ...]`,
+   to split a run further; `rel`, a DOL folder, or `auto` for a carved `auto/tu_<start>.cpp` unit; it
    carves splits, edits `configure.py` and stubs the source). Do not hand-edit splits or `configure.py` for that; add data ranges
    to the splits block yourself if the unit owns any.
 2. Draft: `python3 tools/draft_unit.py <unit>` (m2c with context), clean it into
@@ -50,14 +51,17 @@ C for every function, matching is a bonus.
    chase register allocation or scheduling: it costs more than the function.
 5. Close units in groups, one build for all of them:
    `python3 tools/factory/unit.py done rel/<unit>.cpp [rel/<unit2>.cpp ...] \
-   --reason 'fn_x=why it differs' --trailer 'Co-Authored-By: <your model>'`.
+   --trailer 'Co-Authored-By: <your model>'`.
    It builds, picks Matching or Equivalent from the report, writes the
    `docs/EQUIVALENT.md` rows, prints the audit and commits each unit. It also
    runs the equivalents against the retail code (`tools/diffcheck`): a `DIFF`
    line is wrong C and the unit is not committed, so do not run either by hand.
    Only for a harness artefact you have proven from the retail asm, add
    `--diff-ok 'fn_x=the proof'` (it is recorded in the row).
-   Without reasons it lists the functions that need one. Run it again after a fix.
+   Give no `--reason` at first: a function diffcheck finds the same gets its measured
+   difference as the reason. It lists the few that need yours: those diffcheck cannot run,
+   or whose C is much shorter than retail. Compare these with the asm, branch by branch,
+   then pass `--reason 'fn_x=what differs and why it is equivalent'`. Run it again after a fix.
 
 Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,
 `--non-matching` links). Fix or revert what breaks them.

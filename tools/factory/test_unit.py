@@ -2,6 +2,7 @@
 import contextlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -76,7 +77,7 @@ symbols = {"a": [], "fn_1__Fv": [], "get__3FooFv": []}
 funcs = [(n, 8, pct) for n, pct in (("a", 0), ("Foo::get", 0), ("fn_1", 100), ("gone", 0), ("sinit", 100))]
 assert unit.not_in_object(funcs, symbols) == ["fn_1", "gone"]
 real = unit.run, unit.ROOT
-real_diffcheck = unit.diffcheck
+real_diffcheck, real_reason = unit.diffcheck, unit.measured_reason
 calls = []
 unit.build = lambda *flags: True
 unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
@@ -158,7 +159,7 @@ with tempfile.TemporaryDirectory() as tmp:
     unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, scores[source.removeprefix("src/")])], 100.0)
     unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200", "1300")}
     unit.build = lambda *flags: f'Matching, "{bad_link}"' not in unit.CONFIGURE.read_text()
-    unit.diffcheck = lambda units: set()
+    unit.diffcheck = lambda units: {}
     left = message(unit.done, SimpleNamespace(units=names, reason=["fn_1300=why"], diff_ok=[], trailer=[]))
     assert "fn_1200" in left and "fn_1100" not in left
     head = unit.git("show", "HEAD:configure.py")
@@ -185,7 +186,7 @@ with tempfile.TemporaryDirectory() as tmp:
     unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, 100.0)], 100.0)
     unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200")}
     unit.build = lambda *flags: True
-    unit.diffcheck = lambda units: set()
+    unit.diffcheck = lambda units: {}
     real_commit = unit.commit
     unit.commit = lambda u, source, msg, trailers: u != failing and real_commit(u, source, msg, trailers)
     left = message(unit.done, SimpleNamespace(units=names, reason=[], diff_ok=[], trailer=[]))
@@ -238,14 +239,58 @@ with tempfile.TemporaryDirectory() as tmp:
     assert f"| `{fine}` | `fn_1100` | 8 | 50.0 | r |\n" in unit.git("show", "HEAD:docs/EQUIVALENT.md")
     assert done("fn_1000=stub order") == ""
     assert "| 50.0 | r; diffcheck DIFF is a harness artefact: stub order |" in unit.git("show", "HEAD:docs/EQUIVALENT.md")
+    # without --reason: a proven function gets the measured one, an untestable or much shorter one is refused
+    results.write_text(json.dumps([{"unit": bad, "function": "fn_1000", "state": "same"},
+                                   {"unit": fine, "function": "fn_1100", "state": "untestable", "reason": "segv"}]))
+    unit.measured_reason = lambda source, name: "measured"
+    left = message(unit.done, SimpleNamespace(units=names, reason=[], diff_ok=[], trailer=[]))
+    assert "fn_1100 (8 B, 50.0 %): segv" in left and bad not in left
+    assert f"| `{bad}` | `fn_1000` | 8 | 50.0 | measured |\n" in unit.git("show", "HEAD:docs/EQUIVALENT.md")
+    unit.measured_reason = lambda source, name: None
+    assert "shorter" in message(unit.done, SimpleNamespace(units=[bad], reason=[], diff_ok=[], trailer=[]))
     # a diffcheck that dies without results commits nothing
     put("tools/diffcheck/run.py", "raise SystemExit('boom')\n")
     head = unit.git("rev-parse", "HEAD")
     assert "did not finish" in done()
     assert unit.git("rev-parse", "HEAD") == head
 
-# the card shows the C of a solved function with the same instructions
+# the measured reason counts the instructions, and is withheld when the C is much shorter
+def instr(*ops):
+    return [ai_instr_align.Instruction(i * 4, "", op, "r3, r4", "") for i, op in enumerate(ops)]
+unit.align.find_objects = lambda source, version: ("ours", "retail")
+code = {"ours": instr("lwz", "add", "blr"), "retail": instr("lwz", "sub", "blr")}
+unit.align.disassemble = lambda obj, name: code[obj]
+assert real_reason("s", "f") == "measured: 2 of 3 retail instructions equal, 1 in opcode; diffcheck same"
+code["retail"] = instr(*["lwz"] * 9)
+assert real_reason("s", "f") is None
+
 import card
+# the card has the add command and the declarations a worker would search for
+with tempfile.TemporaryDirectory() as tmp:
+    card.MAIN_CHECKOUT = Path(tmp)
+    for path, text in (
+            ("config/GCNE7D/splits.txt", "ig/a.cpp:\n\t.text       start:0x80000100 end:0x80000200\n\n"
+                                         "cri/b.cpp:\n\t.text       start:0x80000300 end:0x80000400\n"),
+            ("config/GCNE7D/symbols.txt", "lbl_new = .sdata2:0x80001000; // type:object size:0x4\n"),
+            ("build/GCNE7D/asm/a.s", ".obj lbl_new, global\n\t.float 0.5\n.endobj lbl_new\n"),
+            ("src/ig/a.cpp", 'extern "C" void* lbl_a, *lbl_b;\nextern "C" int callee(int x) {\n}\nUSE(lbl_macro)\n')):
+        (Path(tmp) / path).parent.mkdir(parents=True, exist_ok=True)
+        (Path(tmp) / path).write_text(text)
+    subprocess.run("git init -q && git add src", shell=True, cwd=tmp, check=True)
+    todo = [{"name": n, "addr": a, "size": 0x10, "unit": ""} for n, a in
+            (("f", 0x80000200), ("g", 0x80000210), ("h", 0x80000400))]
+    assert card.add_command(todo, "dol", 0) == ["python3 tools/factory/unit.py add ig 0x80000200 0x80000220",
+                                                "python3 tools/factory/unit.py add cri 0x80000400 0x80000410"]
+    rel = [dict(f, addr=f["addr"] - 0x80000000 + 0xF0, unit=u) for f, u in zip(todo, "xyy")]
+    assert card.add_command(rel, "rel", 0xF0) == [
+        "python3 tools/factory/unit.py add auto 0x200 0x210 0x210 0x220 0x400 0x410"]
+    asm = "f:\n\tbl callee\n\tbl _savegpr_27\n\tlfs f1, lbl_new@sda21(r0)\n\tlis r3, lbl_a@ha\n" \
+          "\tlwz r3, lbl_b+0x4@l(r3)\n\tlis r4, lbl_macro@ha\n"
+    assert card.symbol_lines(asm, todo) == (
+        ["int callee(int x);", "extern void * lbl_a;", "extern void *lbl_b;"],
+        ["lbl_macro  // used in src/ig/a.cpp", "lbl_new  // .sdata2 0x4, .float 0.5"])
+
+# the card shows the C of a solved function with the same instructions
 with tempfile.TemporaryDirectory() as tmp:
     card.MAIN_CHECKOUT = Path(tmp)
     body = "/* 0 */\tlwz r3, lbl_{0}@sda21(r0)\n.L_{0}:\n/* 4 */\tbl fn_{0}\n"
