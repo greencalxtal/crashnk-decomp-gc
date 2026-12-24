@@ -5488,3 +5488,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d6edc.cpp` | `fn_801D7198` | 1352 | 70.7 | mwcc layout of the nested gate/fallback branches differs from retail (register and branch order); same calls and state writes |
 | `cri/cri_801d6edc.cpp` | `fn_801D76E0` | 900 | 82.2 | mwcc compiles the r31 switch as a compare chain, retail uses a different branch order; same calls and state writes |
 | `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |
+| `cri/cri_801d3e38.cpp` | `fn_801D3E38` | 2144 | 61.7 | structured C for the ring-buffer pump: copy loops and compare order differ from retail, not byte-matched |
+| `cri/cri_801d3e38.cpp` | `fn_801D4698` | 904 | 71.2 | ring-buffer header probe written with a shared ring search; compare order and register use differ from retail |
+| `cri/cri_801d3e38.cpp` | `fn_801D4A20` | 1868 | 66.4 | classifier with shared ring search helpers; compare order and register use differ from retail |
