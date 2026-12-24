@@ -6398,3 +6398,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_28ac68.cpp` | `fn_1_28C614` | 64 | 43.2 | retail does not fuse the multiply-adds |
 | `auto/tu_28ac68.cpp` | `fn_1_28C654` | 72 | 72.7 | retail keeps the base pointer in r6 before computing the three vertex addresses |
 | `auto/tu_28ac68.cpp` | `fn_1_28C69C` | 404 | 52.1 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `sdk/sdk_8018a5e4.cpp` | `__CARDCompareFileName` | 104 | 87.1 | register allocation of the compare loop differs from retail; same compares and return values |
+| `sdk/sdk_8018a5e4.cpp` | `fn_8018A64C` | 152 | 99.6 | one extra register move in the diskID memcmp setup; same checks and return values |
+| `sdk/sdk_8018a5e4.cpp` | `fn_8018A714` | 336 | 43.7 | retail inlines the access check and name compare into its scan loop; the C calls __CARDAccess and __CARDCompareFileName, same results |
+| `sdk/sdk_8018a5e4.cpp` | `fn_8018A864` | 376 | 70.6 | retail inlines the directory scan (access check and name compare); the C calls the helpers, same results and fileInfo writes |
+| `sdk/sdk_8018a5e4.cpp` | `CARDClose` | 84 | 94.8 | branch and register layout of the get/put path differs; same calls and values |
