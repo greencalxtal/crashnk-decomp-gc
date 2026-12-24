@@ -1,6 +1,6 @@
 // string.c: Metrowerks MSL/runtime unit transferred from
 // doldecomp/mkdd libs/PowerPC_EABI_Support (CC0 1.0).
-// retail .text 0x8007C8A4-0x8007CCE8 + the strpbrk bitset template (.rodata 0x801E67B8, 0x20). strpbrk/strncat reconstructed from the retail bytes (mkdd stubs them); strtok (fn_8007C768) drifted and is not included.
+// retail .text 0x8007C8A4-0x8007CCE8 + the strpbrk bitset template (.rodata 0x801E67B8, 0x20). strpbrk/strncat reconstructed from the retail bytes (mkdd stubs them); strtok is fn_8007C768; its two static pointers start at the "" that heads the string pool at 0x801E67F8, owned by another unit.
 
 // -inline auto,deferred emits functions in REVERSE definition order: the
 // source lists them last-to-first (strlen ... strpbrk).
@@ -280,4 +280,52 @@ char *strpbrk(const char *s1, const char *s2)
             return (char *)p;
     }
     return 0;
+}
+
+extern const unsigned char lbl_801E67F8[];
+
+char* fn_8007C768(char* str, const char* control)
+{
+	static unsigned char* s = (unsigned char*)lbl_801E67F8;
+	static unsigned char* n = (unsigned char*)lbl_801E67F8;
+	charset_t set = {{0}};
+	unsigned char* p;
+	int c;
+
+	if (str) {
+		n = (unsigned char*)str;
+	}
+
+	p = (unsigned char*)control - 1;
+	while ((c = *++p) != 0) {
+		set.b[(c >> 3) & 31] |= 1 << (c & 7);
+	}
+
+	p = n - 1;
+	while ((c = *++p) != 0) {
+		if (!(set.b[(c >> 3) & 31] & (1 << (c & 7)))) {
+			break;
+		}
+	}
+
+	if (!c) {
+		n = s;
+		return 0;
+	}
+
+	str = (char*)p;
+	while ((c = *++p) != 0) {
+		if (set.b[(c >> 3) & 31] & (1 << (c & 7))) {
+			break;
+		}
+	}
+
+	if (!c) {
+		n = s;
+	} else {
+		n  = p + 1;
+		*p = 0;
+	}
+
+	return str;
 }

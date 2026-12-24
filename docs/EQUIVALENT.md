@@ -6444,3 +6444,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CFAC4` | 568 | 71.1 | loop body scheduling |
+| `runtime/MSL_C/strtoul.c` | `__strtoull` | 1036 | 98.6 | register allocation and add/addi order of the chars_scanned sum; MSL strtoull source |
+| `runtime/MSL_C/strtoul.c` | `__strtoul` | 888 | 97.8 | register allocation only (r28-r30, r24/r25 swaps) and add/addi order of the chars_scanned sum; MSL strtoul source |

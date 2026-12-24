@@ -4433,8 +4433,9 @@ runtime/MSL_C/string_strstr.c:
 	.text       start:0x8007C700 end:0x8007C768
 
 runtime/MSL_C/string.c:
-	.text       start:0x8007C8A4 end:0x8007CCE8
-	.rodata     start:0x801E67B8 end:0x801E67D8
+	.text       start:0x8007C768 end:0x8007CCE8
+	.rodata     start:0x801E67B8 end:0x801E67F8
+	.sdata      start:0x80297348 end:0x80297350
 
 runtime/runtime_8007cce8.cpp:
 	.text       start:0x8007CCE8 end:0x8007DE3C

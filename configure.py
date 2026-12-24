@@ -529,7 +529,7 @@ config.libs = [
             Object(Matching, "runtime/MSL_C/critical_regions.gamecube.c"),
             Object(Matching, "runtime/MSL_C/direct_io.c"),
             Object(Matching, "runtime/MSL_C/scanf.c"),
-            Object(Matching, "runtime/MSL_C/strtoul.c"),
+            Equivalent("runtime/MSL_C/strtoul.c"),
             Object(Matching, "runtime/MSL_C/wchar_io.c"),
             Object(Matching, "runtime/MSL_C/misc_io.c"),
             Object(Matching, "runtime/MSL_C/printf_write.c"),
