@@ -3,6 +3,6 @@
 
 extern "C" int fn_801CD3C8(void* self, int slot, int a, int b);
 
-void fn_801CFF44(void* self, int a, int b) {
+extern "C" void fn_801CFF44(void* self, int a, int b) {
     fn_801CD3C8(self, FI(self, 0x1ab4), a, b);
 }
