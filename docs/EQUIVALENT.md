@@ -6081,3 +6081,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a3118.cpp` | `ADXT_ExecHndl` | 776 | 65.4 | register allocation and branch layout differ, 225 vs 194 insns (diffcheck same) |
 | `cri/cri_801a3118.cpp` | `adxt_stat_decinfo` | 948 | 24.7 | 358 vs 237 insns, 24.7 percent; the difference is the largest in this unit and diffcheck random trials may not reach every path, so the path coverage is unproven (diffcheck same on the trials run) |
 | `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
+| `cri/cri_801ae39c.cpp` | `fn_801AE39C` | 148 | 61.8 | loop over the 16 channels and 2 slots as nested C loops; register allocation differs |
+| `cri/cri_801ae39c.cpp` | `fn_801AE430` | 288 | 18.3 | same calls and vtable call as retail; codegen and loop layout differ |
+| `cri/cri_801ae39c.cpp` | `fn_801AE550` | 116 | 76.0 | retail's dead rodata load (lbl_801EB2F4) is not reproduced; codegen differs |
