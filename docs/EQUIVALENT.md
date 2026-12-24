@@ -6456,3 +6456,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d1530.cpp` | `fn_1_D1C78` | 300 | 49.9 | equivalent: field copies, same stores as retail, 59 vs 75 insns |
 | `auto/tu_0d2144.cpp` | `fn_1_D2144` | 504 | 77.8 | equivalent: timer, flag gate and per-object dispatch from asm; 135 vs 126 insns |
 | `auto/tu_0d2144.cpp` | `fn_1_D233C` | 652 | 61.4 | equivalent: effect spawn from asm; 140 vs 163 insns, branch order not matched |
+| `auto/tu_081244.cpp` | `fn_1_81244` | 104 | 37.1 | retail jump table, mwcc emits compare chain |
+| `auto/tu_081244.cpp` | `fn_1_812AC` | 248 | 75.4 | retail reloads base per test, C folds the address |
+| `auto/tu_081244.cpp` | `fn_1_813A4` | 168 | 22.0 | retail jump table, mwcc emits compare chain |
+| `auto/tu_081244.cpp` | `fn_1_8144C` | 532 | 69.5 | retail reorders the OR-pair tests |
+| `auto/tu_081244.cpp` | `fn_1_81660` | 172 | 65.5 | retail computes EA78 addresses in other order |
+| `auto/tu_081244.cpp` | `fn_1_8170C` | 132 | 66.9 | retail register allocation differs |
+| `auto/tu_081244.cpp` | `fn_1_81790` | 156 | 45.9 | stack record layout and arg order differ |
+| `auto/tu_081244.cpp` | `fn_1_8182C` | 304 | 92.7 | retail keeps loop pointer in a different register |
+| `auto/tu_08196c.cpp` | `fn_1_8196C` | 520 | 57.6 | retail iterator loop keeps other registers |
+| `auto/tu_08196c.cpp` | `fn_1_81B74` | 680 | 70.5 | retail prologue saves FPRs and reads unset f31/sp+0x1C |
+| `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
+| `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
