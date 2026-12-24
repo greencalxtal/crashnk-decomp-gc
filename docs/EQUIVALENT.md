@@ -6450,3 +6450,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d4afc.cpp` | `fn_800D4AFC` | 408 | 72.9 | retail reuses r28 for f and reloads no lbl addresses; 120 vs 102 instructions |
 | `ig/ig_800d4ca4.cpp` | `fn_800D4D00` | 396 | 89.9 | destructor null checks (addic.) not reproduced |
 | `ig/ig_800d5024.cpp` | `fn_800D5024` | 680 | 86.8 | retail reloads lbl globals per field; register order and temps differ (76.7% exact) |
+| `ig/ig_800d52d4.cpp` | `fn_800D52D4` | 600 | 95.9 | register allocation and load scheduling only |
+| `ig/ig_800d52d4.cpp` | `fn_800D552C` | 292 | 97.7 | register allocation and load scheduling only |
+| `ig/ig_800d52d4.cpp` | `fn_800D56F4` | 1744 | 86.8 | corner table built without the retail .rodata copy; inline helpers give a different stack layout and register allocation |
+| `ig/ig_800d52d4.cpp` | `fn_800D5DC4` | 640 | 84.0 | instruction order of the matrix stores and register allocation |
+| `ig/ig_800d52d4.cpp` | `fn_800D618C` | 52 | 83.7 | load of +0x18 scheduled after mulli |
+| `ig/ig_800d52d4.cpp` | `fn_800D61C0` | 52 | 83.7 | load of +0x18 scheduled after mulli |
+| `ig/ig_800d52d4.cpp` | `fn_800D6454` | 68 | 87.9 | stack temporary copy scheduling |
