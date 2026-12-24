@@ -10700,6 +10700,9 @@ ig/igA_8012AE14.cpp:
 main/twins/t_8012badc.cpp:
 	.text       start:0x8012BADC end:0x8012BB2C
 
+ig/ig_8012bb2c.cpp:
+	.text       start:0x8012BB2C end:0x8012BC50
+
 main/twins/t_8012bc50.cpp:
 	.text       start:0x8012BC50 end:0x8012BC78
 
@@ -10708,6 +10711,9 @@ ig/igMeta_8012BC78.cpp:
 
 main/twins/t_8012bd9c.cpp:
 	.text       start:0x8012BD9C end:0x8012BDE8
+
+ig/ig_8012bde8.cpp:
+	.text       start:0x8012BDE8 end:0x8012BFB0
 
 main/twins/t_8012bfb0.cpp:
 	.text       start:0x8012BFB0 end:0x8012BFC0
