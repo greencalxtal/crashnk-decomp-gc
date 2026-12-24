@@ -6232,3 +6232,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_2bb204.cpp` | `fn_1_2BB9E8` | 2320 | 96.3 | same instruction count; register allocation and address materialisation order |
 | `auto/tu_2bb204.cpp` | `fn_1_2BC47C` | 2168 | 93.1 | inlined sqrtf/fpclassify codegen (rodata addressing, NaN path layout) |
 | `auto/tu_2bb204.cpp` | `fn_1_2BCD1C` | 336 | 99.5 | register swap r5/r6 in the vertex loop |
+| `ig/ig_800b9440.cpp` | `fn_800B9440` | 156 | 73.2 | retail computes the base address and the meta pointer in a different order and reuses r30 across calls; GC/2.7 emits 4 extra address words (+4 instructions) |
+| `ig/ig_800bb730.cpp` | `fn_800BB730` | 84 | 99.5 | retail loads the vtable into r12, GC/2.7 uses r7 for the same load (2 words, register only) |
+| `ig/ig_800bb78c.cpp` | `fn_800BB78C` | 16 | 8.8 | the function only sets cr0 for the caller (r3 is returned unchanged); C returns r3 and drops the r4 null test, so cr0 is not reproduced |
+| `ig/ig_800b95f0.cpp` | `fn_800B962C` | 32 | 84.4 | same 8 instructions; the count check branches the other way (cmpw/blt in retail, bge with the early return in GC/2.7), a layout difference only (84 %) |
