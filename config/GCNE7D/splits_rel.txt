@@ -3985,7 +3985,10 @@ rel/twins/t_07edc0.cpp:
 	.bss        start:0x0001E120 end:0x0001E13C
 
 auto/tu_07edf0.cpp:
-	.text       start:0x0007EDF0 end:0x0007F828
+	.text       start:0x0007EDF0 end:0x0007F298
+
+auto/tu_07f298.cpp:
+	.text       start:0x0007F298 end:0x0007F828
 
 rel/rel_7f828.cpp:
 	.text       start:0x0007F828 end:0x0007F84C

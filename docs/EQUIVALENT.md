@@ -6416,3 +6416,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_80046fa0.cpp` | `fn_80046FA0` | 164 | 94.9 | register allocation and scheduling only |
 | `ig/ig_80046fa0.cpp` | `fn_8004710C` | 16 | 73.8 | retail converts to bool with subic/subfe; mwcc emits an equivalent sequence |
 | `ig/ig_80046fa0.cpp` | `fn_800472A4` | 176 | 96.4 | register allocation and scheduling only in the probe loop |
+| `auto/tu_07f298.cpp` | `fn_1_7F734` | 244 | 96.0 | result and list pointer swap callee-saved registers |
+| `auto/tu_07f84c.cpp` | `fn_1_7F84C` | 1652 | 100.0 | register choice in the event count sums |
+| `auto/tu_080264.cpp` | `fn_1_80264` | 172 | 89.8 | float register choice and one reload of 0.999 in the clamp |
+| `auto/tu_080334.cpp` | `fn_1_80334` | 1260 | 98.9 | u8 place id is masked at a different point |
+| `auto/tu_0808dc.cpp` | `fn_1_808DC` | 568 | 97.1 | switch dispatch and store order |
+| `auto/tu_080b18.cpp` | `fn_1_80B18` | 584 | 99.1 | callee-saved register assignment |
+| `auto/tu_080df4.cpp` | `fn_1_80E68` | 848 | 92.2 | iterator copy and register assignment |
