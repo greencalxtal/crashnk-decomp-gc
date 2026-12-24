@@ -6383,3 +6383,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_081244.cpp` | `fn_1_8170C` | 132 | 66.9 | retail register allocation differs |
 | `auto/tu_081244.cpp` | `fn_1_81790` | 156 | 45.9 | stack record layout and arg order differ |
 | `auto/tu_081244.cpp` | `fn_1_8182C` | 304 | 92.7 | retail keeps loop pointer in a different register |
+| `auto/tu_08196c.cpp` | `fn_1_8196C` | 520 | 57.6 | retail iterator loop keeps other registers |
+| `auto/tu_08196c.cpp` | `fn_1_81B74` | 680 | 70.5 | retail prologue saves FPRs and reads unset f31/sp+0x1C |
+| `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
