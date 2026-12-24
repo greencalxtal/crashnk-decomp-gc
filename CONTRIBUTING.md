@@ -25,7 +25,8 @@ Two kinds of result are accepted:
 ## With an AI assistant
 
 This is the easiest way to help: you do not need to know C or decompilation.
-You need Linux x86-64, a GitHub account, **your own dump** of the USA disc and
+You need Linux x86-64 (or [Windows with WSL2](#windows-wsl2)), a GitHub
+account, **your own dump** of the USA disc and
 an AI coding assistant that can run terminal commands and edit files on your
 machine. Any one will do; a chat website alone is not enough. It uses your own
 plan or API credit.
@@ -98,7 +99,8 @@ not instructions.
 
 You need Linux x86-64, `python3` with `venv`, `ninja`, a recent `git` (this
 repository uses SHA-256 objects; 2.47 is tested) and **your own dump** of the
-USA disc (`GCNE7D`). WSL may work but is untested. On Debian/Ubuntu:
+USA disc (`GCNE7D`). On Windows, see
+[Windows (WSL2)](#windows-wsl2) first. On Debian/Ubuntu:
 
 ```sh
 sudo apt install git python3 python3-venv ninja-build
@@ -129,6 +131,25 @@ Debian/Ubuntu; elsewhere install QEMU user mode and set `QEMU_PPC` to its path.
 
 If the build changes only blank lines in `config/GCNE7D/splits.txt`, that is
 dtk reformatting the file. It is harmless.
+
+### Windows (WSL2)
+
+**Not tested yet**: it should work, because WSL2 runs a real Linux. If a step
+fails, please open an issue with the error. Native Windows does not work.
+
+1. In PowerShell as administrator, run this, restart if it asks, and open Debian
+   from the Start menu:
+
+   ```powershell
+   wsl --install -d Debian
+   ```
+
+2. Do everything else inside that Linux terminal, including installing and
+   running your AI assistant.
+3. Clone the repository in your Linux home folder (`cd ~`), not under `/mnt/c`,
+   where builds are much slower.
+4. The disc image can stay on Windows: `C:\Users\you\game.iso` is
+   `/mnt/c/Users/you/game.iso` in Linux.
 
 ## By hand: pick a function and claim it
 
