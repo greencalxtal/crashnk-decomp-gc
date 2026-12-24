@@ -30,7 +30,7 @@ match their retail SHA-1s):
 |---|---|
 | Code decompiled | **28.50 %** (1,444,844 / 5,070,228 bytes) |
 | Functions matched | 13,896 / 22,050 |
-| Matched or equivalent (`docs/EQUIVALENT.md`) | 87.89 % (20,614 functions) |
+| Matched or equivalent (`docs/EQUIVALENT.md`) | 88.04 % (20,625 functions) |
 | Source units complete | 8,629 / 13,037 |
 
 After any build, `python3 tools/update_readme.py` rewrites this table from
