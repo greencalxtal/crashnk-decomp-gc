@@ -303,19 +303,23 @@ extern "C" void fn_1_11DEA8(char* self, s32 dt) {
         steer(self, dt);
     }
 
-    s32 mode = FLD(s32, self, 0x4C);
-    if (mode >= 0 && mode < 4) {
-        f32 a3;
-        if (mode == 0) {
-            a3 = lbl_1_rodata_16098;
-        } else if (mode == 1) {
-            a3 = lbl_1_rodata_16088;
-        } else if (mode == 2) {
-            a3 = lbl_1_rodata_1609C;
-        } else {
-            a3 = lbl_1_rodata_16018;
-        }
-        fn_800A7450((char*)FLD(void*, self, 0x48) + 0x20, lbl_1_rodata_16018, lbl_1_rodata_16018, a3);
+    switch (FLD(s32, self, 0x4C)) {
+    case 0:
+        fn_800A7450((char*)FLD(void*, self, 0x48) + 0x20, lbl_1_rodata_16018, lbl_1_rodata_16018,
+                    lbl_1_rodata_16098);
+        break;
+    case 1:
+        fn_800A7450((char*)FLD(void*, self, 0x48) + 0x20, lbl_1_rodata_16018, lbl_1_rodata_16018,
+                    lbl_1_rodata_16088);
+        break;
+    case 2:
+        fn_800A7450((char*)FLD(void*, self, 0x48) + 0x20, lbl_1_rodata_16018, lbl_1_rodata_16018,
+                    lbl_1_rodata_1609C);
+        break;
+    case 3:
+        fn_800A7450((char*)FLD(void*, self, 0x48) + 0x20, lbl_1_rodata_16018, lbl_1_rodata_16018,
+                    lbl_1_rodata_16018);
+        break;
     }
 
     if (FLD(u8, self, 0x50) != 0) {
@@ -499,7 +503,7 @@ extern "C" void fn_1_11E324(char* self, s32 dt) {
         }
         FLD(s32, self, 0x74) = mode;
 
-        f32* e1 = (f32*)fn_1_E82DC(lbl_1_bss_3AEC0, mode, -1);
+        f32* e1 = (f32*)fn_1_E82DC(lbl_1_bss_3AEC0, FLD(s32, self, 0x74), -1);
         f32 acc[4];
         acc[0] = e1[0];
         acc[1] = e1[1];
