@@ -6376,3 +6376,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
 | `auto/tu_07f298.cpp` | `fn_1_7F734` | 244 | 96.0 | result and list pointer swap callee-saved registers |
+| `auto/tu_07f84c.cpp` | `fn_1_7F84C` | 1652 | 100.0 | register choice in the event count sums |
