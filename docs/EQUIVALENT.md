@@ -6376,3 +6376,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
 | `cri/cri_8019c4cc.cpp` | `fn_8019C564` | 16 | 68.8 | slwi/add/lha order differs (register allocation), same loads |
+| `cri/cri_8019c5cc.cpp` | `fn_8019C5CC` | 108 | 82.4 | mode switch branch layout differs (25 vs 27 insns) |
+| `cri/cri_8019c5cc.cpp` | `fn_8019C638` | 12 | 96.7 | extsb result lands in r0 not r3 (register swap) |
