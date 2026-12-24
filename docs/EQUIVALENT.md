@@ -7391,3 +7391,14 @@ near zero even for identical instruction sequences.
 | `auto/tu_2c8d4c.cpp` | `fn_1_2CA188` | 1080 | 90.5 | qhull transfer checked branch by branch against retail: same calls, format strings and loops; induction variables differ |
 | `auto/tu_2c8d4c.cpp` | `fn_1_2CA5C0` | 180 | 49.1 | qhull transfer checked branch by branch against retail: same two calls with red then yellow and negated radius; the colour constants come from local initializers instead of the retail rodata copies |
 | `auto/tu_2c8d4c.cpp` | `fn_1_2CA674` | 1188 | 64.8 | qhull transfer checked branch by branch against retail: same normalise, projection, 1e-3 test and prints; retail unrolls the pad-to-3 loops by 8 |
+| `auto/tu_11f2e8.cpp` | `fn_1_11F2E8` | 684 | 69.5 | measured: 69 of 171 retail instructions equal, 55 differ in registers, 18 in operands, 16 in opcode, 18 extra, 13 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F5A4` | 644 | 71.6 | measured: 81 of 161 retail instructions equal, 24 differ in registers, 20 in operands, 32 in opcode, 10 extra, 4 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F828` | 548 | 75.3 | harness segfaults (model item vtables); compared by branch: position delta, model item loop (slot 0x78 with the matrix), five setPos calls with the same offsets |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FA4C` | 420 | 59.9 | harness segfaults (item vtables); straight-line: four offset positions from the layout at 0x38, sent to items 0x3C/0x44/0x40/0x48, then position stored at 0x28 |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FBF0` | 108 | 84.3 | harness segfaults (allocator vtable); alloc 0x68 bytes via slot 0x1C and construct if non-null |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FC5C` | 1788 | 82.3 | harness segfaults; compared by branch: base init, highlight bar condition (desc 0 == 2 and desc 8 != -1, else desc 0xC != -1), five entry rows, labels and time/rank text; inlining and the 8-float copy loop differ in code shape only |
+| `auto/tu_120360.cpp` | `fn_1_120360` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_120360.cpp` | `fn_1_1203CC` | 1008 | 79.7 | paired singles; compared by branch: base init, 16-entry name switch checked against jumptable_1_data_17144, five items with the same arguments; remaining differences are divide ordering |
+| `auto/tu_120360.cpp` | `fn_1_1207BC` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_120830.cpp` | `fn_1_120830` | 644 | 92.5 | harness segfaults (model vtables); same flag-4 colour loop over the four items at 0x4C..0x58 |
+| `auto/tu_120b18.cpp` | `fn_1_120B18` | 1292 | 86.3 | harness segfaults; compared by branch: base ctor, colour loops, pool reset and four parts with the same sizes and colours; retail r6/r7 before fn_1_1207BC are leftover address registers, not arguments |
