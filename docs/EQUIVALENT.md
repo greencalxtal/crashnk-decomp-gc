@@ -6746,3 +6746,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_136404.cpp` | `fn_1_136404` | 40 | 48.5 | mwcc orders the zeroing stores and the sink store differently (register choice) |
 | `auto/tu_136404.cpp` | `fn_1_13642C` | 208 | 95.6 | loop and vtable-call registers differ from retail (register allocation) |
 | `auto/tu_136404.cpp` | `fn_1_1364FC` | 76 | 2.3 | retail calls fn_1_136404 with bl; mwcc inlines it into the same unit |
+| `auto/tu_136568.cpp` | `fn_1_136568` | 352 | 80.7 | register allocation and call-argument reloads differ from retail |

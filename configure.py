@@ -4673,6 +4673,7 @@ _rel_lib["objects"] += [
     Object(Matching, "auto/tu_135dd4.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_135e5c.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_136404.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_136568.cpp", src_dir="src/rel"),
     Object(Matching, "auto/tu_1371fc.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2c52f4.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_02d414.cpp", src_dir="src/rel"),
