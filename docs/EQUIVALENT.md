@@ -5853,3 +5853,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
 | `auto/tu_023d30.cpp` | `fn_1_23D5C` | 364 | 97.5 | register swap between the two strength-reduced offsets |
 | `auto/tu_023d30.cpp` | `fn_1_23EC8` | 68 | 68.5 | retail compiles a result switch with dead cases, written as an if |
+| `auto/tu_024020.cpp` | `fn_1_24034` | 296 | 99.0 | swapped registers for slot index and card pointer |
