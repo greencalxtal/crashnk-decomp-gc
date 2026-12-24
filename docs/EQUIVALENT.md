@@ -6378,3 +6378,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801acd18.cpp` | `fn_801ACD18` | 12 | 33.3 | empty stub, retail only sets cr0 for the caller |
 | `cri/cri_801acd18.cpp` | `fn_801ACD24` | 20 | 59.0 | returns lbl_8022D6E0; retail also reads lbl_801EB060 (twice), the C returns only the table address |
 | `cri/cri_801acd18.cpp` | `fn_801ACD38` | 88 | 82.3 | strncpy into the shared msg buffer, retail uses different register allocation |
+| `cri/cri_801ac554.cpp` | `fn_801AC554` | 648 | 70.0 | stream read, retail register allocation differs from the C |
+| `cri/cri_801ac554.cpp` | `fn_801AC7DC` | 96 | 87.0 | returns pos or 0 for null, retail address load order differs |
+| `cri/cri_801ac554.cpp` | `fn_801AC83C` | 244 | 82.9 | seek with mode 0/1/2 and clamping, retail register allocation differs |
+| `cri/cri_801ac554.cpp` | `fn_801AC930` | 152 | 42.2 | release; retail h==0 error branch is unreachable (cr0 reused), C keeps the branch |
+| `cri/cri_801ac554.cpp` | `fn_801AC9C8` | 560 | 62.9 | claims a free stream slot, retail register allocation and addi order differ |
+| `cri/cri_801ac554.cpp` | `mfci_get_adr_size` | 268 | 73.0 | returns the second strtoul value, retail loads the lbl_802763E8 address differently |
