@@ -7005,3 +7005,12 @@ near zero even for identical instruction sequences.
 | `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
+| `auto/tu_045ca4.cpp` | `fn_1_45CA4` | 220 | 90.7 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_45D80` | 280 | 89.8 | shared menu_setup inline: register allocation |
+| `auto/tu_045ca4.cpp` | `fn_1_45E98` | 280 | 89.8 | shared menu_setup inline: register allocation |
+| `auto/tu_045ca4.cpp` | `fn_1_46078` | 596 | 59.8 | switch and jump-table lowering differ; case targets checked against jumptable_1_data_8FA4 |
+| `auto/tu_045ca4.cpp` | `fn_1_462CC` | 452 | 69.8 | key table loop and int-to-float conversion lower differently |
+| `auto/tu_045ca4.cpp` | `fn_1_46490` | 80 | 96.5 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_464E0` | 144 | 94.4 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_46570` | 312 | 87.9 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_466A8` | 656 | 78.3 | register allocation; same calls, args and data; loop reloads the entry passed to slot 0x80 |
