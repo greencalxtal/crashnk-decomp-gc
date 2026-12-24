@@ -7340,3 +7340,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80109fa8.cpp` | `fn_8010A0E8` | 236 | 78.4 | measured: 41 of 59 retail instructions equal, 1 differ in registers, 15 in operands, 10 extra, 2 missing; diffcheck same |
 | `ig/ig_80109fa8.cpp` | `fn_8010A1D4` | 1772 | 88.9 | same order of create, addRef, release, store and virtual calls on every branch as retail; frame temporaries and registers differ |
 | `auto/tu_11f2e8.cpp` | `fn_1_11F2E8` | 684 | 69.5 | measured: 69 of 171 retail instructions equal, 55 differ in registers, 18 in operands, 16 in opcode, 18 extra, 13 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F5A4` | 644 | 71.6 | measured: 81 of 161 retail instructions equal, 24 differ in registers, 20 in operands, 32 in opcode, 10 extra, 4 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F828` | 548 | 75.3 | harness segfaults (model item vtables); compared by branch: position delta, model item loop (slot 0x78 with the matrix), five setPos calls with the same offsets |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FA4C` | 420 | 59.9 | harness segfaults (item vtables); straight-line: four offset positions from the layout at 0x38, sent to items 0x3C/0x44/0x40/0x48, then position stored at 0x28 |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FBF0` | 108 | 84.3 | harness segfaults (allocator vtable); alloc 0x68 bytes via slot 0x1C and construct if non-null |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FC5C` | 1788 | 82.3 | harness segfaults; compared by branch: base init, highlight bar condition (desc 0 == 2 and desc 8 != -1, else desc 0xC != -1), five entry rows, labels and time/rank text; inlining and the 8-float copy loop differ in code shape only |
