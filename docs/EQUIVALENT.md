@@ -6540,3 +6540,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_107d98.cpp` | `fn_1_107D98` | 1008 | 56.5 | objdiff 56.5 percent, mwcc register allocation and float scheduling differ from retail, kept as equivalent |
 | `auto/tu_107d98.cpp` | `fn_1_108188` | 228 | 56.3 | objdiff 56.3 percent, clamp branch layout differs, kept as equivalent |
 | `auto/tu_10829c.cpp` | `fn_1_10829C` | 756 | 73.6 | objdiff not 100 percent, retail int return kept, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_108CE4` | 380 | 97.6 | objdiff 97.6 percent, string dispatch order matches, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_108E60` | 952 | 76.1 | objdiff 76.1 percent, float conversion sequence and branch layout differ, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_109218` | 104 | 92.1 | objdiff 92.1 percent, retail passes the caller r4 straight through to fn_1_EE418, kept as equivalent |
