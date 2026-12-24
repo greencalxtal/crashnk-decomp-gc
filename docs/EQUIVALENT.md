@@ -6572,3 +6572,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800dd010.cpp` | `fn_800DD010` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800dd3b8.cpp` | `fn_800DD3B8` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800dda50.cpp` | `fn_800DDA50` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
+| `ig/ig_800ddf48.cpp` | `fn_800DDF48` | 376 | 84.9 | same shape as fn_800F269C; dead first vtable store dropped, three refs released in a different order of stores |
