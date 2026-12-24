@@ -75,6 +75,12 @@ assert automerge.merge_splits(base, ours, theirs) == splits(hand(0x1000, 0x1100)
 # together they use the whole block: no auto/ rest
 assert automerge.merge_splits(base, ours, splits(auto(0x1000, 0x1100), hand(0x1100, 0x1400))) == splits(
     hand(0x1000, 0x1100), hand(0x1100, 0x1400))
+# an auto/ unit named after another address keeps that name, from either side
+kept = ("auto/rel_1100.cpp", auto(0x1200, 0x1400)[1])
+for sides in ((splits(hand(0x1000, 0x1100), auto(0x1100, 0x1200), kept), splits(auto(0x1000, 0x1200), kept)),
+              (splits(auto(0x1000, 0x1200), kept), splits(hand(0x1000, 0x1100), auto(0x1100, 0x1200), kept))):
+    assert automerge.merge_splits(splits(auto(0x1000, 0x1200), kept), *sides) == splits(
+        hand(0x1000, 0x1100), auto(0x1100, 0x1200), kept)
 # the same bytes claimed twice, or a block dropped: leave it to a conflict job
 assert automerge.merge_splits(base, ours, splits(hand(0x1080, 0x1200))) is None
 assert automerge.merge_splits(base, ours, splits(("rel/rel_1000.cpp", auto(0x1000, 0x1200)[1]))) is None
