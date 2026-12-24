@@ -147,6 +147,17 @@ def struct_self_check():
         assert a.parse_structs(p)["C"] == [(0, 4, "a"), (0x14C, 20, "pad"),
                                            (0x160, 4, "b"), (0x164, 24, "hk")], \
             a.parse_structs(p)["C"]
+    # nested struct members take the inner struct's size (10 bytes: u8 + 4 x u16,
+    # aligned to 2), arrays of them multiply, and `u16 a, b;` gives two fields
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "n.cpp"
+        p.write_text("struct N {\n    u8 index;\n    u16 red, green, blue, gray;\n};\n"
+                     "struct O {\n    u8 pad[2]; // 0x0\n    N c; // 0x2\n"
+                     "    N pair[2]; // 0x10\n    u32 tail; // 0x24\n};\n")
+        fields = a.parse_structs(p)
+        assert len(fields["N"]) == 5, fields["N"]
+        assert fields["O"] == [(0, 2, "pad"), (2, 10, "c"), (0x10, 20, "pair"),
+                               (0x24, 4, "tail")], fields["O"]
     assert a.const_int("0x160 - 0x14C") == 20 and a.const_int("(1 << 4) + 2") == 18
     assert a.const_int("1 / 0") is None and a.const_int("sizeof(x)") is None
     assert a.operand_symbols('r3, "@stringBase0"@ha') == []

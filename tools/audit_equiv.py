@@ -426,13 +426,19 @@ def parse_structs(path):
 
     Field offsets come from the explicit `// 0xNN` comments the units use;
     otherwise the fields are laid out cumulatively. Unknown types count as
-    one word, arrays multiply by their count (the count may be a constant
-    expression such as `[0x160 - 0x14C]`)."""
+    one word, a struct defined earlier in the file counts as its own size
+    (rounded up to its alignment), arrays multiply by their count (the count
+    may be a constant expression such as `[0x160 - 0x14C]`). Several
+    declarators on one line (`u16 red, green;`) are separate fields.
+    shortcut: fields without a comment get no natural alignment, so only a
+    struct's total size is aligned; upgrade if a check needs inner offsets."""
     text = path.read_text(errors="ignore")
     structs = {}
+    sized = {}  # struct name -> (sizeof, alignment) for later structs
     for m in re.finditer(r"struct (\w+) \{(.*?)\n\};", text, re.S):
         name, body = m[1], m[2]
-        off = 0
+        off = end = 0
+        align = 1
         fields = []
         for line in body.splitlines():
             cm = re.search(r"//\s*0x([0-9A-Fa-f]+)", line)
@@ -446,33 +452,39 @@ def parse_structs(path):
                 r"(?:\[\s*(?P<icount>[^\[\]]+?)\s*\])?\s*\)\s*\([^;]*\)\s*"
                 r"(?:\[\s*(?P<ocount>[^\[\]]+?)\s*\])?;", decl)
             if fp:
-                typ, fld = "*", fp["fname"]
                 dim = fp["icount"] or fp["ocount"]
-                count = f"[{dim}]" if dim else None
+                items = [("*", fp["fname"], f"[{dim}]" if dim else None)]
             else:
                 fm = re.match(
-                    r"(?P<type>[\w:]+(?:\s*\*)*)\s*(?P<name>\w+)"
-                    r"(?P<count>(?:\s*\[[^\[\]]+\])*);", decl)
+                    r"(?P<type>[\w:]+(?:\s*\*)*)\s*(?P<names>\w+(?:\s*\[[^\[\]]+\])*"
+                    r"(?:\s*,\s*\w+(?:\s*\[[^\[\]]+\])*)*);", decl)
                 if not fm:
                     continue
-                typ, fld, count = fm["type"].replace(" ", ""), fm["name"], fm["count"]
-            if typ.endswith("*") or "*" in typ:
-                size = 4
-            else:
-                size = TYPE_SIZE.get(typ)
-            if size is None:
-                size = 4
-            dims = [const_int(d) for d in re.findall(r"\[([^\[\]]+)\]", count or "")]
-            if None in dims:
-                continue
-            for dim in dims:
-                size *= dim
-            if cm:
-                off = int(cm[1], 16)
-            fields.append((off, size, fld))
-            off += size
+                typ = fm["type"].replace(" ", "")
+                items = [(typ, n, c or None) for n, c in
+                         re.findall(r"(\w+)((?:\s*\[[^\[\]]+\])*)", fm["names"])]
+            for i, (typ, fld, count) in enumerate(items):
+                if typ.endswith("*") or "*" in typ:
+                    size = a = 4
+                elif typ in sized:
+                    size, a = sized[typ]
+                else:
+                    size = TYPE_SIZE.get(typ, 4)
+                    a = size if size in (1, 2, 4, 8) else 4
+                dims = [const_int(d) for d in re.findall(r"\[([^\[\]]+)\]", count or "")]
+                if None in dims:
+                    continue
+                for dim in dims:
+                    size *= dim
+                if cm and i == 0:
+                    off = int(cm[1], 16)
+                fields.append((off, size, fld))
+                off += size
+                end = max(end, off)
+                align = max(align, a)
         if fields:
             structs[name] = sorted(fields)
+            sized[name] = (-(-end // align) * align, align)
     return structs
 
 
