@@ -6377,3 +6377,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
 | `auto/tu_09d60c.cpp` | `fn_1_9D60C` | 108 | 88.5 | the 0xB0 size store and the constructor call are the same; compiler keeps a different register layout |
 | `auto/tu_09d6b0.cpp` | `fn_1_9D6B0` | 140 | 83.7 | retail stores f31 (uninitialised leftover) at +0x7C; 0.0f is used as in fn_1_9C6C8 |
+| `auto/tu_09cfd0.cpp` | `fn_1_9CFD0` | 320 | 34.3 | retail keeps about 30 dead stack-temporary stores of the vector copies that this C omits; arithmetic, call order and stores to self are the same |
+| `auto/tu_09cfd0.cpp` | `fn_1_9D110` | 1228 | 58.1 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; the arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C60/14C68 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
