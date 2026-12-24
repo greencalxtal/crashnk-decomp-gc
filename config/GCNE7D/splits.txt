@@ -1981,6 +1981,9 @@ main/twins/t_8004dc08.cpp:
 main/twins/t_8004dc54.cpp:
 	.text       start:0x8004DC54 end:0x8004DCB4
 
+ig/ig_8004dcb4.cpp:
+	.text       start:0x8004DCB4 end:0x8004DE14
+
 main/twins/t_8004de14.cpp:
 	.text       start:0x8004DE14 end:0x8004DE3C
 
