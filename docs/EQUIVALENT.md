@@ -6745,3 +6745,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
 | `ig/ig_800cc3d0.cpp` | `fn_800CC3D0` | 788 | 82.4 | register allocation and index-expression order in the tile loops |
 | `ig/ig_800cc870.cpp` | `fn_800CC870` | 468 | 95.5 | compiler folds the string base instead of keeping it in r31 |
+| `zlib/zlib_80165444.cpp` | `fn_80165444` | 48 | 82.9 | order of the small-data loads and address materialisation |
+| `zlib/zlib_80165444.cpp` | `fn_80165474` | 392 | 89.7 | scheduling: load of s->read/write and checkfn call argument setup |
+| `zlib/zlib_80165444.cpp` | `fn_801655FC` | 40 | 80.0 | order of mr r4 and the LR store |
