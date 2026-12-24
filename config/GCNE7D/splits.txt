@@ -15009,6 +15009,9 @@ cri/cri_801b4e7c.cpp:
 main/twins/t_801b58e8.cpp:
 	.text       start:0x801B58E8 end:0x801B5904
 
+cri/cri_801b5904.cpp:
+	.text       start:0x801B5904 end:0x801B5B34
+
 main/twins/t_801b5b34.cpp:
 	.text       start:0x801B5B34 end:0x801B5B38
 
