@@ -7114,3 +7114,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_80102090.cpp` | `fn_80102BB8` | 244 | 95.0 | empty-test/last-index code shape, smaller frame |
 | `ig/ig_80102090.cpp` | `fn_80102CAC` | 1508 | 95.1 | register allocation, constant load order, empty-test/last-index code shape |
 | `auto/tu_2d7198.cpp` | `fn_1_2D78E0` | 1332 | 100.0 | stack slot order of inlined locals (waserror vs vneighbors set) |
+| `sdk/sdk_801957dc.cpp` | `fn_801957DC` | 160 | 30.9 | measured: 19 of 40 retail instructions equal, 10 differ in registers, 10 in operands, 1 in opcode, 24 extra; diffcheck same |
+| `sdk/sdk_801957dc.cpp` | `fn_801959A0` | 108 | 92.2 | measured: 25 of 27 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195CA0` | 316 | 47.7 | same loop over 0x2000 8-byte entries clearing both words then DCStoreRange(table, 0x10000); retail is unrolled 8x with the pointer reloaded, only codegen differs |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195DDC` | 216 | 42.4 | measured: 6 of 54 retail instructions equal, 15 differ in registers, 1 in operands, 28 in opcode, 4 extra, 4 missing; diffcheck same |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195EB4` | 120 | 7.9 | measured: 9 of 30 retail instructions equal, 10 differ in registers, 10 in operands, 1 in opcode, 24 extra; diffcheck same |
+| `sdk/sdk_801960d4.cpp` | `fn_801960D4` | 380 | 62.0 | same six patch and flush steps for the 0x300 and 0x400 vectors with identical branch words (the 26-bit mask is a no-op); register allocation and the placement of icbi operands differ |
+| `sdk/sdk_801960d4.cpp` | `fn_80196590` | 144 | 61.8 | measured: 19 of 36 retail instructions equal, 4 differ in registers, 5 in operands, 2 in opcode, 6 extra, 6 missing; diffcheck same |
+| `sdk/sdk_801960d4.cpp` | `fn_80196620` | 68 | 90.0 | same mtsr 7, MSR read with bits 0x30 cleared and call to fn_8019608C with the saved SDR1; only register choice differs, retail also sets an unused r5=0 |
+| `sdk/sdk_80196664.cpp` | `fn_801966B8` | 164 | 96.2 | same loop over 4 channels (delay, thread queue, param) and the same four init calls; only register assignment differs |
+| `sdk/sdk_80196664.cpp` | `fn_801967C0` | 144 | 99.9 | async request inlined, returns it if nonzero else fn_80197D84(chan); compare and branch layout differ only |
