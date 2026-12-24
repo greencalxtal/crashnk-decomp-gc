@@ -13641,17 +13641,35 @@ main/twins/t_801cfac4.cpp:
 main/twins/t_801cfcd8.cpp:
 	.text       start:0x801CFCD8 end:0x801CFCF4
 
+cri/cri_801cfedc.cpp:
+	.text       start:0x801CFEDC end:0x801CFEEC
+
 main/twins/t_801cfeec.cpp:
 	.text       start:0x801CFEEC end:0x801CFEF4
 
 main/twins/t_801cfef4.cpp:
 	.text       start:0x801CFEF4 end:0x801CFF44
 
+cri/cri_801cff44.cpp:
+	.text       start:0x801CFF44 end:0x801CFF74
+
+cri/cri_801cff74.cpp:
+	.text       start:0x801CFF74 end:0x801CFF9C
+
 main/twins/t_801cff9c.cpp:
 	.text       start:0x801CFF9C end:0x801CFFCC
 
+cri/cri_801cffcc.cpp:
+	.text       start:0x801CFFCC end:0x801CFFF8
+
 main/twins/t_801cfff8.cpp:
 	.text       start:0x801CFFF8 end:0x801D0008
+
+cri/cri_801d0008.cpp:
+	.text       start:0x801D0008 end:0x801D0014
+
+cri/cri_801d0014.cpp:
+	.text       start:0x801D0014 end:0x801D0130
 
 main/twins/t_801d0130.cpp:
 	.text       start:0x801D0130 end:0x801D01D0
@@ -13659,17 +13677,62 @@ main/twins/t_801d0130.cpp:
 main/twins/t_801d01d0.cpp:
 	.text       start:0x801D01D0 end:0x801D01F0
 
+cri/cri_801d01f0.cpp:
+	.text       start:0x801D01F0 end:0x801D0244
+
 main/twins/t_801d0244.cpp:
 	.text       start:0x801D0244 end:0x801D0264
 
+cri/cri_801d0264.cpp:
+	.text       start:0x801D0264 end:0x801D0414
+
+cri/cri_801d0414.cpp:
+	.text       start:0x801D0414 end:0x801D0710
+
+cri/cri_801d0710.cpp:
+	.text       start:0x801D0710 end:0x801D08B4
+
 main/twins/t_801d08b4.cpp:
 	.text       start:0x801D08B4 end:0x801D08BC
+
+cri/cri_801d08bc.cpp:
+	.text       start:0x801D08BC end:0x801D0C20
+
+cri/cri_801d0c20.cpp:
+	.text       start:0x801D0C20 end:0x801D0F1C
+
+cri/cri_801d0f1c.cpp:
+	.text       start:0x801D0F1C end:0x801D111C
+
+cri/cri_801d111c.cpp:
+	.text       start:0x801D111C end:0x801D138C
+
+cri/cri_801d138c.cpp:
+	.text       start:0x801D138C end:0x801D16A8
+
+cri/cri_801d16a8.cpp:
+	.text       start:0x801D16A8 end:0x801D17D8
 
 main/twins/t_801d17d8.cpp:
 	.text       start:0x801D17D8 end:0x801D17F8
 
 main/twins/t_801d17f8.cpp:
 	.text       start:0x801D17F8 end:0x801D181C
+
+cri/cri_801d181c.cpp:
+	.text       start:0x801D181C end:0x801D18A8
+
+cri/cri_801d18a8.cpp:
+	.text       start:0x801D18A8 end:0x801D1934
+
+cri/cri_801d1934.cpp:
+	.text       start:0x801D1934 end:0x801D1AA0
+
+cri/cri_801d1aa0.cpp:
+	.text       start:0x801D1AA0 end:0x801D1B58
+
+cri/cri_801d1b58.cpp:
+	.text       start:0x801D1B58 end:0x801D1C8C
 
 main/twins/t_801d1d28.cpp:
 	.text       start:0x801D1D28 end:0x801D1D78
