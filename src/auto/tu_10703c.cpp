@@ -80,7 +80,7 @@ struct Trigger {
 extern "C" {
 unsigned int fn_1_103858(void* g, char* name);
 void fn_1_1038D8(const char* s, void* out);
-void fn_1_10829C(void* self, int a, int b, int c, int d, int e, int f, int g,
+int fn_1_10829C(void* self, int a, int b, int c, int d, int e, int f, int g,
                  int h, int i);
 void fn_1_108590(void* self);
 void fn_1_1085DC(void* self);
