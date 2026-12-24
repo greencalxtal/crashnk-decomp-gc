@@ -5658,3 +5658,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C3B54` | 444 | 39.2 | retail copies the out vector through integer registers and uses stack temporaries; ours copies with float stores, so the instruction stream and register use differ. Arithmetic and offsets match the asm; diffcheck cannot run its paired-single prologue (untestable) |
 | `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
+| `auto/tu_0b5ca4.cpp` | `fn_1_B5CA4` | 60 | 50.2 | mwcc orders the field stores and the dead vtable store differently |
