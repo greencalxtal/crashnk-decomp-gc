@@ -1960,6 +1960,9 @@ main/twins/t_8004d7fc.cpp:
 main/twins/t_8004d918.cpp:
 	.text       start:0x8004D918 end:0x8004D964
 
+ig/ig_8004d964.cpp:
+	.text       start:0x8004D964 end:0x8004D9DC
+
 main/twins/t_8004d9dc.cpp:
 	.text       start:0x8004D9DC end:0x8004DA2C
 
