@@ -6560,3 +6560,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a12b4.cpp` | `fn_1_A1538` | 416 | 89.4 | call order and register use differ, same calls and buffers |
 | `ig/ig_80116180.cpp` | `fn_80116180` | 244 | 88.4 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
 | `ig/ig_80116180.cpp` | `fn_80116274` | 420 | 71.8 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116428.cpp` | `fn_80116428` | 864 | 79.2 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
