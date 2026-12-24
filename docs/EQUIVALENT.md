@@ -5448,3 +5448,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
 | `auto/tu_029130.cpp` | `fn_1_29130` | 60 | 77.7 | inlined base-ctor vtable stores kept in retail order, but mwcc schedules the lis/addi address pairs and registers differently (77.7 %) |
 | `auto/tu_029790.cpp` | `fn_1_29790` | 60 | 55.0 | inlined ctor vtable stores kept in retail order, but mwcc schedules the address pairs and registers differently (55.0 %) |
+| `auto/tu_029a18.cpp` | `fn_1_29A18` | 60 | 58.3 | event ctor store order and register allocation differ from retail (58.3 %) |
