@@ -6890,6 +6890,9 @@ main/twins/t_800a0054.cpp:
 ig/igA_800A0064.cpp:
 	.text       start:0x800A0064 end:0x800A01C8
 
+ig/ig_800a01c8.cpp:
+	.text       start:0x800A01C8 end:0x800A0704
+
 main/twins/t_800a0704.cpp:
 	.text       start:0x800A0704 end:0x800A0714
 
