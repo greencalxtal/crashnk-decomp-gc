@@ -7124,3 +7124,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_801960d4.cpp` | `fn_80196620` | 68 | 90.0 | same mtsr 7, MSR read with bits 0x30 cleared and call to fn_8019608C with the saved SDR1; only register choice differs, retail also sets an unused r5=0 |
 | `sdk/sdk_80196664.cpp` | `fn_801966B8` | 164 | 96.2 | same loop over 4 channels (delay, thread queue, param) and the same four init calls; only register assignment differs |
 | `sdk/sdk_80196664.cpp` | `fn_801967C0` | 144 | 99.9 | async request inlined, returns it if nonzero else fn_80197D84(chan); compare and branch layout differ only |
+| `auto/tu_2736d4.cpp` | `fn_1_2736D4` | 976 | 66.5 | measured: 67 of 244 retail instructions equal, 85 differ in registers, 47 in operands, 29 in opcode, 30 extra, 16 missing; diffcheck same |

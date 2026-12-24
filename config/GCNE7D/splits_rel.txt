@@ -20742,7 +20742,10 @@ rel/equiv_2734dc.cpp:
 	.text       start:0x002734DC end:0x002736D4
 
 auto/tu_2736d4.cpp:
-	.text       start:0x002736D4 end:0x00274530
+	.text       start:0x002736D4 end:0x00273AA4
+
+auto/tu_273aa4.cpp:
+	.text       start:0x00273AA4 end:0x00274530
 
 rel/rel_274530.cpp:
 	.text       start:0x00274530 end:0x00274680
