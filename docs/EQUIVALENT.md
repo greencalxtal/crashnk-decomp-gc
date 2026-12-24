@@ -6041,3 +6041,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_036e20.cpp` | `fn_1_37568` | 760 | 21.6 | emitOriented loop, 21.6 % byte match, diffcheck untestable |
 | `auto/tu_036e20.cpp` | `fn_1_37860` | 1048 | 45.2 | quaternion rotate, 45.2 % byte match, writes 0 to out2[7] where retail copies an unset word, diffcheck untestable |
 | `auto/tu_036e20.cpp` | `fn_1_37C78` | 380 | 64.1 | normalize copy, 64.1 % byte match, sqrtf for frsqrte, diffcheck untestable |
+| `auto/tu_0360e0.cpp` | `fn_1_360E0` | 388 | 16.2 | bit writer, 16.2 % byte match, retail lbz non-stack base form, diffcheck not run for this fn |
+| `auto/tu_0360e0.cpp` | `fn_1_36264` | 176 | 97.6 | nested scan, 97.6 % byte match, diffcheck same |
