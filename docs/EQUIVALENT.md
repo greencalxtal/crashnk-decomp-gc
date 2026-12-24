@@ -5919,3 +5919,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1159d4.cpp` | `fn_1_1159D4` | 396 | 79.7 | register allocation and branch layout differ; C keeps the retail branch order |
 | `auto/tu_115bf0.cpp` | `fn_1_115BF0` | 656 | 95.4 | store base register and loop scheduling differ; same stores |
 | `auto/tu_115ed0.cpp` | `fn_1_115ED0` | 1072 | 83.8 | loop scheduling of the virtual release sequence differs |
+| `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
