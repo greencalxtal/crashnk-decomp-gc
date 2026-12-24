@@ -7321,3 +7321,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80109770.cpp` | `fn_80109770` | 420 | 97.0 | same calls, four typed fields, count 10 and symbol offsets as retail; register and address-load differences only |
 | `ig/ig_80109a54.cpp` | `fn_80109A54` | 952 | 64.9 | same branches and call sequence as retail; globals at 0x534..0x54C are addressed by their own symbols lbl_8023FE4C/lbl_8023FE50 instead of off the lbl_8023F918 base |
 | `ig/ig_80109e2c.cpp` | `fn_80109E2C` | 364 | 83.3 | same release loop, null loop and count reset on both lists, then the same virtual calls; code shape and registers differ |
+| `ig/ig_80109fa8.cpp` | `fn_80109FA8` | 320 | 70.1 | measured: 45 of 80 retail instructions equal, 16 differ in registers, 10 in operands, 6 in opcode, 11 extra, 3 missing; diffcheck same |
+| `ig/ig_80109fa8.cpp` | `fn_8010A0E8` | 236 | 78.4 | measured: 41 of 59 retail instructions equal, 1 differ in registers, 15 in operands, 10 extra, 2 missing; diffcheck same |
+| `ig/ig_80109fa8.cpp` | `fn_8010A1D4` | 1772 | 88.9 | same order of create, addRef, release, store and virtual calls on every branch as retail; frame temporaries and registers differ |

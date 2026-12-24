@@ -10863,6 +10863,9 @@ ig/ig_80109e2c.cpp:
 main/twins/t_80109f98.cpp:
 	.text       start:0x80109F98 end:0x80109FA8
 
+ig/ig_80109fa8.cpp:
+	.text       start:0x80109FA8 end:0x8010A8C0
+
 main/twins/t_8010b128.cpp:
 	.text       start:0x8010B128 end:0x8010B12C
 
