@@ -10625,6 +10625,9 @@ ig/ig_80116e20.cpp:
 main/twins/t_80116eec.cpp:
 	.text       start:0x80116EEC end:0x80116F0C
 
+ig/ig_80116f0c.cpp:
+	.text       start:0x80116F0C end:0x80116F7C
+
 main/twins/t_80116f7c.cpp:
 	.text       start:0x80116F7C end:0x80116F8C
 
