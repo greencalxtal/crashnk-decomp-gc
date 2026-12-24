@@ -6748,3 +6748,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_03af54.cpp` | `fn_1_3AF90` | 596 | 74.3 | data base register and register allocation |
 | `auto/tu_03af54.cpp` | `fn_1_3B1E4` | 500 | 56.9 | data base register and register allocation |
 | `auto/tu_03af54.cpp` | `fn_1_3B3D8` | 352 | 69.4 | data base register and register allocation |
+| `auto/tu_03b6c8.cpp` | `fn_1_3B6C8` | 744 | 78.9 | data base addressing and register allocation |
