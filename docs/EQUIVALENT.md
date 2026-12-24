@@ -5819,3 +5819,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e5cb8.cpp` | `fn_800E5DD8` | 264 | 94.7 | register allocation in the level release loop |
 | `ig/ig_800e5cb8.cpp` | `fn_800E5EE0` | 408 | 96.7 | register allocation and prologue scheduling |
 | `ig/ig_800e5cb8.cpp` | `fn_800E6078` | 292 | 97.2 | register allocation in the inlined liveness test |
+| `ig/ig_800d34b0.cpp` | `fn_800D34B0` | 224 | 40.9 | mwcc contracts a*b+c into fmadds in the position sums; retail keeps separate fmuls/fadds there |
+| `ig/ig_800d34b0.cpp` | `fn_800D3590` | 552 | 8.5 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D37B8` | 272 | 37.9 | same fmadds contraction in the position and 2-vector sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D38C8` | 476 | 19.6 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D3AA4` | 264 | 31.2 | same fmadds contraction in the quadratic sums; the unused fourth pointer arg of the retail callers is not passed |
+| `ig/ig_800d34b0.cpp` | `fn_800D3BAC` | 520 | 4.4 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D3DB4` | 280 | 30.7 | same fmadds contraction in the sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D3ECC` | 552 | 2.7 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D40F4` | 304 | 31.2 | same fmadds contraction in the sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D4224` | 520 | 90.9 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
