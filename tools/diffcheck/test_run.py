@@ -31,4 +31,8 @@ with tempfile.TemporaryDirectory() as d:
     lines, code = run.run_side(str(endless), "world", "unit", 2, 1, 400)
 assert code == "hang"
 assert sum(len(x) + 1 for x in lines) <= run.MAX_OUTPUT + 1
+# auto units are keyed auto/...; the rel/ prefix maps there, hand rel/ units stay
+assert run.unit_key("rel/auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
+assert run.unit_key("auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
+assert run.unit_key("rel/rel_20f50.cpp") == "rel/rel_20f50.cpp"
 print("diffcheck run self-check OK")

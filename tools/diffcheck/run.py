@@ -508,7 +508,7 @@ def main():
     parser.add_argument("-v", "--verbose", action="store_true")
     options = parser.parse_args()
 
-    units = list(options.unit)
+    units = [unit_key(u) for u in options.unit]
     if options.function:
         units += find_units(options.function)
     if options.all_equivalent:
@@ -552,6 +552,15 @@ def main():
     if known and len(new) < sum(r["state"] == "different" for r in results):
         print("  (%d known differences, %d new)" % (len(known & {(r["unit"], r["function"]) for r in results}), len(new)))
     sys.exit(1 if new else 0)
+
+
+def unit_key(name):
+    """splits key of a --unit name: auto units are keyed 'auto/...', so 'rel/auto/...' maps there"""
+    if name.startswith("rel/"):
+        keys = set(image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt"))
+        if name not in keys and name[4:] in keys:
+            return name[4:]
+    return name
 
 
 def find_units(functions):
