@@ -37,7 +37,8 @@ void fn_1_2ED2D0(int exitcode, facetT* facet, ridgeT* ridge);       // qh_errexi
 }
 
 // Retail inlined these; their out-of-line copies are in tu_2d9c5c.cpp
-// (removevertex, removefacet), tu_2daa98.cpp (newfacet) and later units.
+// (removevertex, removefacet), tu_2daa98.cpp (newfacet) and right after this
+// unit (appendvertex fn_1_2DC610, appendfacet fn_1_2DC684).
 static inline void removevertex(vertexT* vertex) {
     vertexT* next = vertex->next;
     vertexT* previous = vertex->previous;
