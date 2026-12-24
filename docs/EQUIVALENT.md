@@ -7116,3 +7116,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2d7198.cpp` | `fn_1_2D78E0` | 1332 | 100.0 | stack slot order of inlined locals (waserror vs vneighbors set) |
 | `auto/tu_0795fc.cpp` | `fn_1_795FC` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
 | `auto/tu_0794b0.cpp` | `fn_1_794B0` | 260 | 99.1 | r4/r5 allocation differs; same iterator loop (mask/type filter, end test) counting each node |
+| `auto/tu_0797c4.cpp` | `fn_1_797C4` | 328 | 97.3 | address register order for lbl_1_bss_E78; same calls, rows, stores and release through the reader first word |
