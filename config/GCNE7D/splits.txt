@@ -8852,6 +8852,9 @@ ig/ig_800e5598.cpp:
 main/twins/t_800e5744.cpp:
 	.text       start:0x800E5744 end:0x800E5780
 
+ig/ig_800e5780.cpp:
+	.text       start:0x800E5780 end:0x800E57E8
+
 main/twins/t_800e57e8.cpp:
 	.text       start:0x800E57E8 end:0x800E57F0
 
