@@ -7326,3 +7326,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_121334.cpp` | `fn_1_121334` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_121334.cpp` | `fn_1_1213A0` | 1028 | 66.7 | measured: 136 of 257 retail instructions equal, 39 differ in registers, 15 in operands, 32 in opcode, 11 extra, 35 missing; diffcheck same |
 | `auto/tu_121334.cpp` | `fn_1_1217A4` | 44 | 98.2 | measured: 7 of 11 retail instructions equal, 4 differ in registers; diffcheck same |
+| `auto/tu_1217d8.cpp` | `fn_1_1217D8` | 1288 | 80.4 | register allocation and flag computation differ; compared with asm branch by branch, same calls, arguments and stores; diffcheck cannot run it (every trial segfaults) |
