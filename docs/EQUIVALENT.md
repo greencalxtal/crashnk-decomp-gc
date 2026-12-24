@@ -6444,3 +6444,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CFAC4` | 568 | 71.1 | loop body scheduling |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D4F90` | 752 | 99.1 | qhull merge.c transfer; retail keeps the getangle result in f1 and rounds into f2 for the compare, ours rounds in place |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D6494` | 372 | 98.0 | qhull merge.c transfer; register colouring of the eight vertex and neighbor locals differs |
+| `auto/tu_2d4d84.cpp` | `fn_1_2D6608` | 2960 | 100.0 | qhull merge.c transfer; same instructions except a signed versus unsigned compare against zero |
