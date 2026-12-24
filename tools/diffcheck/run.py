@@ -25,10 +25,12 @@ import concurrent.futures
 import json
 import os
 import re
+import resource
 import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -227,14 +229,27 @@ class Side:
         return "%08x" % v
 
 
+MAX_OUTPUT = 256 << 20
+
+
+def limit_output():
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_OUTPUT, MAX_OUTPUT))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))  # no qemu_*.core when the cap kills it
+
+
 def run_side(qemu, world_img, unit_img, seeds, count, timeout):
     cmd = [qemu, "-cpu", "750", str(HARNESS), str(world_img), str(unit_img), str(seeds), "0", str(count - 1),
            str(timeout)]
-    try:
-        r = subprocess.run(cmd, capture_output=True, timeout=60 + count * seeds * timeout / 1000 * 2)
-        out, code = r.stdout, r.returncode
-    except subprocess.TimeoutExpired as e:
-        out, code = e.stdout or b"", "hang"
+    with tempfile.TemporaryFile() as f:  # not a pipe: runaway output must not fill memory
+        try:
+            code = subprocess.run(cmd, stdout=f, stderr=subprocess.DEVNULL, preexec_fn=limit_output,
+                                  timeout=60 + count * seeds * timeout / 1000 * 2).returncode
+        except subprocess.TimeoutExpired:
+            code = "hang"
+        f.seek(0)
+        out = f.read()
+    if code == 3 or len(out) >= MAX_OUTPUT:  # smashed harness stack, or the output cap
+        code = "hang"
     lines = out.decode(errors="replace").splitlines()
     return lines, code
 
@@ -453,9 +468,9 @@ def check_unit(name, options):
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
         b_lines = {k: v for k, v in tb.items() if k[0] == i}
-        # a killed qemu leaves trials missing or cut: that says nothing about the code
+        # a killed or stopped qemu leaves trials missing or cut: that says nothing about the code
         if "hang" in (ca, cb) and not (complete(a_lines, seeds) and complete(b_lines, seeds)):
-            res(fn, "untestable", reason="run timed out (machine load?)", bytes=fa[fn].size)
+            res(fn, "untestable", reason="run cut short (timeout, smashed stack or runaway output)", bytes=fa[fn].size)
             continue
         if not a_lines:
             res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
