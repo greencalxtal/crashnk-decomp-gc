@@ -1,8 +1,8 @@
 // REL unit .text 0x20D80..0x20DBC: forward *p to the singleton's base
 // interface at vtable slot 0x28 (one argument).
 //
-// EQUIVALENT, not matching (see the unit.py done rows). Same shape as
-// fn_1_20EB0 (rel_20eb0.cpp), other slot and argument list.
+// Byte-matching. Same shape as fn_1_20EB0 (rel_20eb0.cpp), other slot and
+// argument list.
 
 extern "C" {
 
