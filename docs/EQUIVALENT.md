@@ -7359,3 +7359,111 @@ near zero even for identical instruction sequences.
 | `auto/tu_2bfd3c.cpp` | `fn_1_2C118C` | 472 | 95.3 | measured: 89 of 118 retail instructions equal, 1 differ in registers, 24 in operands, 1 extra, 4 missing; diffcheck same |
 | `auto/tu_2bfd3c.cpp` | `fn_1_2C1364` | 536 | 97.8 | outerplane maxouter value goes through one extra stack store; same branches and calls |
 | `auto/tu_2bfd3c.cpp` | `fn_1_2C1620` | 2376 | 99.4 | register allocation, one extra fmr; same branches and calls |
+| `cri/cri_801a23ac.cpp` | `fn_801A23AC` | 92 | 86.1 | measured: 21 of 23 retail instructions equal, 2 in opcode, 2 extra; diffcheck same |
+| `cri/cri_801a23ac.cpp` | `fn_801A2408` | 772 | 86.6 | measured: 130 of 193 retail instructions equal, 22 differ in registers, 23 in operands, 8 in opcode, 9 extra, 10 missing; diffcheck same |
+| `cri/cri_801a23ac.cpp` | `fn_801A270C` | 700 | 86.8 | measured: 131 of 175 retail instructions equal, 13 differ in registers, 17 in operands, 6 in opcode, 9 extra, 8 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_Pause` | 336 | 93.0 | measured: 70 of 84 retail instructions equal, 8 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `fn_801A2F44` | 184 | 87.4 | measured: 29 of 46 retail instructions equal, 5 differ in registers, 7 in operands, 4 in opcode, 2 extra, 1 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_SetOutVol` | 92 | 99.1 | measured: 20 of 23 retail instructions equal, 3 differ in registers; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_GetOutPan` | 68 | 99.4 | measured: 16 of 17 retail instructions equal, 1 differ in registers; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A079C` | 560 | 66.1 | measured: 75 of 140 retail instructions equal, 28 differ in registers, 15 in operands, 10 in opcode, 10 extra, 12 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A09CC` | 668 | 70.2 | measured: 49 of 167 retail instructions equal, 59 differ in registers, 27 in operands, 25 in opcode, 11 extra, 7 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0C68` | 576 | 79.5 | measured: 58 of 144 retail instructions equal, 42 differ in registers, 28 in operands, 11 in opcode, 8 extra, 5 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0EA8` | 564 | 50.4 | shorter only because mwcc emits compact clamps; checked branch by branch (null predictor, both clamps, rounded /0x1249, -8..7, byte reset every per samples, nibble shift); diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A10DC` | 1224 | 60.0 | diffcheck cannot run it; compared with asm branch by branch (both passes with reset at i==0 and null check, peak, scale = clamp of (peak-1)/7+1 by lbl_8022D410, gain 32767/peak, quantise, predictor update) |
+| `cri/cri_801a29cc.cpp` | `fn_801A2A00` | 384 | 47.5 | retail has the get/clear/split/put/unget block twice, C loops twice over one copy; same calls and arguments, result (cnt1+cnt2)/blk*32 |
+| `cri/cri_801a29cc.cpp` | `fn_801A2B80` | 48 | 69.9 | measured: 9 of 12 retail instructions equal, 2 in operands, 1 in opcode, 3 extra; diffcheck same |
+| `cri/cri_801a29cc.cpp` | `fn_801A2BB0` | 148 | 90.2 | measured: 30 of 37 retail instructions equal, 6 in operands, 1 in opcode, 3 extra; diffcheck same |
+| `cri/cri_801a29cc.cpp` | `fn_801A2C4C` | 356 | 65.1 | measured: 58 of 89 retail instructions equal, 11 differ in registers, 9 in operands, 6 in opcode, 16 extra, 5 missing; diffcheck same |
+| `auto/tu_121024.cpp` | `fn_1_121024` | 516 | 49.8 | measured: 83 of 129 retail instructions equal, 3 differ in registers, 16 in operands, 14 in opcode, 12 extra, 13 missing; diffcheck same |
+| `auto/tu_121024.cpp` | `fn_1_121228` | 176 | 99.0 | measured: 38 of 44 retail instructions equal, 6 differ in registers; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_121334` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_1213A0` | 1028 | 66.7 | measured: 136 of 257 retail instructions equal, 39 differ in registers, 15 in operands, 32 in opcode, 11 extra, 35 missing; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_1217A4` | 44 | 98.2 | measured: 7 of 11 retail instructions equal, 4 differ in registers; diffcheck same |
+| `auto/tu_1217d8.cpp` | `fn_1_1217D8` | 1288 | 80.4 | register allocation and flag computation differ; compared with asm branch by branch, same calls, arguments and stores; diffcheck cannot run it (every trial segfaults) |
+| `auto/tu_121ce8.cpp` | `fn_1_121CE8` | 272 | 68.3 | measured: 51 of 68 retail instructions equal, 3 in operands, 13 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_121ce8.cpp` | `fn_1_121DF8` | 84 | 99.5 | register use only; alloc 0x4C then construct, as retail; diffcheck cannot run it |
+| `auto/tu_121ce8.cpp` | `fn_1_121E4C` | 832 | 75.2 | struct and local layout, register allocation differ; same calls, colours and stores as the asm; diffcheck cannot run it |
+| `auto/tu_122194.cpp` | `fn_1_122194` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_122194.cpp` | `fn_1_122200` | 2172 | 80.9 | inline helpers and the 8-float colour copy compiled as a loop; compared with asm branch by branch; diffcheck cannot run it |
+| `auto/tu_122ae8.cpp` | `fn_1_122AE8` | 488 | 67.3 | register allocation and constant loads differ; same calls and stores as the asm; diffcheck cannot run it |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C8D4C` | 1144 | 66.0 | qhull transfer checked branch by branch against retail: same calls, sizes and order; retail unrolls the gm_row zeroing loop by 8, ours does not |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9220` | 852 | 97.6 | measured: 166 of 213 retail instructions equal, 44 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9574` | 544 | 95.0 | measured: 124 of 136 retail instructions equal, 9 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9794` | 88 | 63.4 | diffcheck DIFF is a harness artefact: void function (qh_appendprint): retail never writes r3, so the harness sees the incoming argument there; our code uses r3 as scratch |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C97EC` | 348 | 86.2 | qhull transfer checked branch by branch against retail: same parse loop, limits and error paths; register allocation differs |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9948` | 220 | 84.1 | qhull transfer checked branch by branch against retail: same fprintf arguments; retail evaluates the two point ids in the other order (no side effects) |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9A24` | 244 | 88.7 | measured: 37 of 61 retail instructions equal, 16 differ in registers, 4 in operands, 3 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9B18` | 1648 | 90.6 | qhull transfer checked branch by branch against retail: same calls, format strings and loops; induction variables differ |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA188` | 1080 | 90.5 | qhull transfer checked branch by branch against retail: same calls, format strings and loops; induction variables differ |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA5C0` | 180 | 49.1 | qhull transfer checked branch by branch against retail: same two calls with red then yellow and negated radius; the colour constants come from local initializers instead of the retail rodata copies |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA674` | 1188 | 64.8 | qhull transfer checked branch by branch against retail: same normalise, projection, 1e-3 test and prints; retail unrolls the pad-to-3 loops by 8 |
+| `auto/tu_11f2e8.cpp` | `fn_1_11F2E8` | 684 | 69.5 | measured: 69 of 171 retail instructions equal, 55 differ in registers, 18 in operands, 16 in opcode, 18 extra, 13 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F5A4` | 644 | 71.6 | measured: 81 of 161 retail instructions equal, 24 differ in registers, 20 in operands, 32 in opcode, 10 extra, 4 missing; diffcheck same |
+| `auto/tu_11f5a4.cpp` | `fn_1_11F828` | 548 | 75.3 | harness segfaults (model item vtables); compared by branch: position delta, model item loop (slot 0x78 with the matrix), five setPos calls with the same offsets |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FA4C` | 420 | 59.9 | harness segfaults (item vtables); straight-line: four offset positions from the layout at 0x38, sent to items 0x3C/0x44/0x40/0x48, then position stored at 0x28 |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FBF0` | 108 | 84.3 | harness segfaults (allocator vtable); alloc 0x68 bytes via slot 0x1C and construct if non-null |
+| `auto/tu_11f5a4.cpp` | `fn_1_11FC5C` | 1788 | 82.3 | harness segfaults; compared by branch: base init, highlight bar condition (desc 0 == 2 and desc 8 != -1, else desc 0xC != -1), five entry rows, labels and time/rank text; inlining and the 8-float copy loop differ in code shape only |
+| `auto/tu_120360.cpp` | `fn_1_120360` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_120360.cpp` | `fn_1_1203CC` | 1008 | 79.7 | paired singles; compared by branch: base init, 16-entry name switch checked against jumptable_1_data_17144, five items with the same arguments; remaining differences are divide ordering |
+| `auto/tu_120360.cpp` | `fn_1_1207BC` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_120830.cpp` | `fn_1_120830` | 644 | 92.5 | harness segfaults (model vtables); same flag-4 colour loop over the four items at 0x4C..0x58 |
+| `auto/tu_120b18.cpp` | `fn_1_120B18` | 1292 | 86.3 | harness segfaults; compared by branch: base ctor, colour loops, pool reset and four parts with the same sizes and colours; retail r6/r7 before fn_1_1207BC are leftover address registers, not arguments |
+| `ig/ig_8001f204.cpp` | `fn_8001F204` | 172 | 83.0 | measured: 33 of 43 retail instructions equal, 5 in operands, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_8001f90c.cpp` | `fn_8001F90C` | 240 | 95.8 | measured: 51 of 60 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8001fa4c.cpp` | `fn_8001FA4C` | 220 | 82.6 | measured: 34 of 55 retail instructions equal, 14 differ in registers, 1 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FB90` | 480 | 91.7 | measured: 87 of 120 retail instructions equal, 25 differ in registers, 2 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FD70` | 104 | 98.3 | measured: 18 of 26 retail instructions equal, 8 differ in registers; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FDD8` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FEB4` | 448 | 83.3 | measured: 81 of 112 retail instructions equal, 7 differ in registers, 12 in operands, 9 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_800212d8.cpp` | `fn_800212D8` | 140 | 96.1 | measured: 29 of 35 retail instructions equal, 5 differ in registers, 1 missing; diffcheck same |
+| `ig/ig_80021454.cpp` | `fn_80021454` | 156 | 89.7 | measured: 33 of 39 retail instructions equal, 2 in operands, 4 missing; diffcheck same |
+| `ig/ig_80022ca0.cpp` | `fn_80022CA0` | 640 | 98.7 | measured: 158 of 160 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80022f80.cpp` | `fn_80022F80` | 204 | 96.9 | measured: 32 of 51 retail instructions equal, 11 differ in registers, 7 in operands, 1 missing; diffcheck same |
+| `ig/ig_80022f80.cpp` | `fn_8002304C` | 256 | 96.6 | measured: 60 of 64 retail instructions equal, 3 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8001f49c.cpp` | `fn_8001F49C` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
+| `ig/ig_800204e8.cpp` | `fn_800204E8` | 180 | 98.6 | measured: 33 of 45 retail instructions equal, 8 differ in registers, 4 in operands; diffcheck same |
+| `ig/ig_800204e8.cpp` | `fn_8002059C` | 324 | 94.6 | register allocation and frame size (0x60 vs 0x70); same calls, arguments and stores, compared branch by branch |
+| `ig/ig_800204e8.cpp` | `fn_800206E0` | 1256 | 77.7 | escape letters written as if chains instead of retail compare trees, register allocation; same calls and arguments per format letter |
+| `ig/ig_80021624.cpp` | `fn_800216DC` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
+| `ig/ig_80022394.cpp` | `fn_80022394` | 172 | 99.2 | register allocation only |
+| `ig/ig_80022394.cpp` | `fn_80022440` | 172 | 99.2 | measured: 36 of 43 retail instructions equal, 7 differ in registers; diffcheck same |
+| `ig/ig_80022394.cpp` | `fn_800224EC` | 172 | 93.3 | register allocation and one reordered instruction |
+| `ig/ig_80022704.cpp` | `fn_80022704` | 612 | 87.5 | register allocation and temporary layout; same virtual calls, refcount updates and string writes |
+| `auto/tu_130ff8.cpp` | `fn_1_130FF8` | 88 | 90.4 | measured: 19 of 22 retail instructions equal, 1 differ in registers, 1 in operands, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_80103300` | 88 | 98.9 | measured: 17 of 22 retail instructions equal, 5 differ in registers; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_80103358` | 244 | 91.1 | measured: 47 of 61 retail instructions equal, 7 differ in registers, 4 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_8010344C` | 312 | 85.6 | measured: 58 of 78 retail instructions equal, 7 differ in registers, 7 in operands, 5 in opcode, 3 extra, 1 missing; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_80103584` | 120 | 93.0 | measured: 27 of 30 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_801045a0.cpp` | `fn_801045A0` | 96 | 75.2 | measured: 18 of 24 retail instructions equal, 6 in opcode; diffcheck same |
+| `ig/ig_801045a0.cpp` | `fn_80104600` | 556 | 98.7 | 4 removeAll passes over lists _44, _48, _30, _40 plus _38 count cleared, checked against the asm branch by branch; only register allocation differs |
+| `ig/ig_801048c0.cpp` | `fn_801048C0` | 204 | 98.4 | measured: 37 of 51 retail instructions equal, 14 differ in registers; diffcheck same |
+| `ig/ig_801048c0.cpp` | `fn_8010498C` | 920 | 65.2 | checked against the asm: same three sharing modes, list searches, copy and reuse paths; loop indices are kept as counters instead of retail byte offsets and registers differ |
+| `ig/ig_801048c0.cpp` | `fn_80104D24` | 396 | 96.7 | measured: 53 of 99 retail instructions equal, 24 differ in registers, 20 in operands, 2 missing; diffcheck same |
+| `ig/ig_801048c0.cpp` | `fn_80104EB0` | 856 | 90.1 | checked against the asm: same three node types, reference counts and index remap; differences are register allocation and scratch registers at the vslot 0x4C call |
+| `ig/ig_801048c0.cpp` | `fn_80105208` | 1168 | 97.2 | checked against the asm: same calls, early result codes 1, 3, 4, list copies and bounds copy; differences are register allocation and scheduling |
+| `ig/ig_80036d0c.cpp` | `fn_80036D40` | 136 | 97.1 | measured: 33 of 34 retail instructions equal, 1 missing; diffcheck same |
+| `ig/ig_80036d0c.cpp` | `fn_80036DC8` | 136 | 97.1 | measured: 33 of 34 retail instructions equal, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036F38` | 60 | 56.7 | measured: 8 of 15 retail instructions equal, 3 differ in registers, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036F94` | 60 | 56.7 | measured: 8 of 15 retail instructions equal, 3 differ in registers, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036FF0` | 52 | 98.5 | measured: 10 of 13 retail instructions equal, 3 differ in registers; diffcheck same |
+| `ig/ig_800370e0.cpp` | `fn_8003717C` | 616 | 96.8 | measured: 95 of 154 retail instructions equal, 11 differ in registers, 45 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003621C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003626C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800362BC` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003630C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003635C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800363AC` | 180 | 84.0 | measured: 28 of 45 retail instructions equal, 9 differ in registers, 5 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036460` | 416 | 93.1 | measured: 39 of 104 retail instructions equal, 58 differ in registers, 7 in opcode; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036600` | 240 | 78.9 | measured: 48 of 60 retail instructions equal, 1 differ in registers, 4 in operands, 4 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800366F0` | 116 | 85.9 | same loop: id starts at 0, calls +0x98(id) then id = +0x7C(id) until -1; only register allocation and layout differ |
+| `ig/ig_8003621c.cpp` | `fn_80036764` | 236 | 88.5 | same branches: skips -1 handles, +0x60 result against lbl_802339DC, request types 3/8/2/7 skipped, else +0x98; record destroyed once |
+| `ig/ig_8003621c.cpp` | `fn_80036850` | 352 | 86.9 | same calls in order: flag bit 1 set, +0xA8 if bit 2 clear, list count to capacity, directory load, count restored, reference released, flag bit 1 restored |
+| `ig/ig_8003621c.cpp` | `fn_800369B0` | 272 | 94.8 | measured: 35 of 68 retail instructions equal, 26 differ in registers, 6 in operands, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036AC0` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036AF0` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036B20` | 444 | 81.4 | measured: 47 of 111 retail instructions equal, 39 differ in registers, 10 in operands, 13 in opcode, 8 extra, 2 missing; diffcheck same |
+| `ig/ig_8003757c.cpp` | `fn_8003757C` | 1432 | 96.0 | same field sequence base+1..base+0x1E with the same stores and meta slots, then the same fn_80056738 tables |
+| `ig/ig_8003757c.cpp` | `fn_80037B14` | 276 | 98.8 | measured: 55 of 69 retail instructions equal, 14 differ in registers; diffcheck same |
+| `ig/ig_8003757c.cpp` | `fn_80037D40` | 384 | 86.3 | measured: 43 of 96 retail instructions equal, 36 differ in registers, 8 in operands, 7 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8003757c.cpp` | `fn_80037EC0` | 628 | 91.3 | same branches and calls; retail also has a release of the null reference before it is assigned, never taken, which mwcc drops here |

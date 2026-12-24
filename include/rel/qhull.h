@@ -135,7 +135,8 @@ struct qhT {
     boolT CHECKfrequently;         // 0x024
     char pad028[0x8];
     boolT DELAUNAY;                // 0x030
-    char pad034[0x8];
+    char pad034[0x4];
+    int DROPdim;                   // 0x038
     boolT FORCEoutput;             // 0x03C
     int GOODpoint;                 // 0x040
     pointT* GOODpointp;            // 0x044
@@ -164,7 +165,10 @@ struct qhT {
     char pad0E0[0x74];
     boolT PRINTstatistics;         // 0x154
     boolT PRINTsummary;            // 0x158
-    char pad15C[0x10];
+    char pad15C[0x4];
+    boolT PROJECTdelaunay;         // 0x160
+    int PROJECTinput;              // 0x164
+    char pad168[0x4];
     boolT RANDOMdist;              // 0x16C
     realT RANDOMfactor;            // 0x170
     realT RANDOMa;                 // 0x174
@@ -174,7 +178,8 @@ struct qhT {
     int REPORTfreq2;               // 0x184
     int RERUN;                     // 0x188
     int ROTATErandom;              // 0x18C
-    char pad190[0xC];
+    boolT SCALEinput;              // 0x190
+    char pad194[0x8];
     boolT SKIPcheckmax;            // 0x19C
     char pad1A0[0x4];
     int GOODvertex;                // 0x1A4
@@ -192,21 +197,24 @@ struct qhT {
     boolT VERIFYoutput;            // 0x1D4
     char pad1D8[0x4];
     boolT VORONOI;                 // 0x1DC
-    char pad1E0[0xC];
-    pointT* feasible_point;        // 0x1EC
+    char pad1E0[0x8];
+    char* feasible_string;         // 0x1E8
+    coordT* feasible_point;        // 0x1EC
     char pad1F0[0x8];
     int hull_dim;                  // 0x1F8
     int input_dim;                 // 0x1FC
     int num_points;                // 0x200
     pointT* first_point;           // 0x204
     boolT POINTSmalloc;            // 0x208
-    char pad20C[0x8];
+    pointT* input_points;          // 0x20C
+    boolT input_malloc;            // 0x210
     char qhull_command[256];        // 0x214
     char rbox_command[256];       // 0x314
     char pad414[0x208];
     boolT VERTEXneighbors;         // 0x61C
     boolT ZEROcentrum;             // 0x620
-    char pad624[0x8];
+    realT* upper_threshold;        // 0x624
+    realT* lower_threshold;        // 0x628
     realT* upper_bound;            // 0x62C
     realT* lower_bound;            // 0x630
     char pad634[0x4];
@@ -262,7 +270,8 @@ struct qhT {
     boolT NEWfacets;               // 0xA94
     boolT findbestnew;             // 0xA98
     boolT findbest_notsharp;       // 0xA9C
-    char padAA0[0xC];
+    boolT NOerrexit;               // 0xAA0
+    char padAA4[0x8];
     boolT POSTmerging;             // 0xAAC
     char padAB0[0x8];
     boolT QHULLfinished;           // 0xAB8
@@ -279,14 +288,19 @@ struct qhT {
     setT* del_vertices;            // 0xAE4
     coordT* gm_matrix;             // 0xAE8
     coordT** gm_row;               // 0xAEC
-    char padAF0[0x18];
+    char* line;                    // 0xAF0
+    char padAF4[0x4];
+    coordT* half_space;            // 0xAF8
+    coordT* temp_malloc;           // 0xAFC
+    char padB00[0x8];
     realT last_low;                // 0xB08
     realT last_high;               // 0xB0C
     realT last_newhigh;            // 0xB10
     char padB14[0x4];
     int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
-    char padB20[0x10];
+    char padB20[0xC];
+    setT* coplanarset;             // 0xB2C
 };
 
 struct qhmemT {
