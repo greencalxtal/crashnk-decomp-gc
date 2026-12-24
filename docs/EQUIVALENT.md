@@ -7046,3 +7046,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80169228.cpp` | `fn_80169228` | 288 | 95.6 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
 | `ig/ig_80169398.cpp` | `fn_80169398` | 240 | 93.3 | retail keeps two extra member-address null checks in the inlined destructor |
 | `ig/ig_80169620.cpp` | `fn_80169620` | 240 | 94.7 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
+| `ig/ig_800c9acc.cpp` | `fn_800C9C14` | 1840 | 94.7 | register allocation in the downsample loops, one width copy not made |
+| `ig/ig_800c9acc.cpp` | `fn_800CA558` | 120 | 97.7 | register allocation of the bit-width sum |
