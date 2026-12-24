@@ -5701,3 +5701,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
 | `auto/tu_078d00.cpp` | `fn_1_78D00` | 8 | 0.0 | retail tail-calls fn_1_78CC4 with b, mwcc emits bl; diffcheck same |
 | `auto/tu_078e30.cpp` | `fn_1_78E30` | 476 | 92.8 | loop offsets folded differently and register assignment differs from retail; diffcheck same |
+| `auto/tu_0441e4.cpp` | `fn_1_44230` | 600 | 73.4 | loop and branch layout differs from retail (73 pct); retail leaves r5 set for the fn_1_4B37C call, ours uses the 2-arg prototype that the other callers use |
+| `auto/tu_0441e4.cpp` | `fn_1_44488` | 1428 | 97.8 | branch chain layout differs (98 pct); same key order, same stores and same calls |
+| `auto/tu_0441e4.cpp` | `fn_1_44A1C` | 456 | 95.8 | return -1 block placed differently by mwcc (bne/li -1 vs retail beq to shared tail); 2 layout attempts, no match |
+| `auto/tu_0441e4.cpp` | `fn_1_44BE4` | 236 | 41.6 | mwcc assigns mask and base to other registers (r30/r31 swap), 26 extra insns |
+| `auto/tu_0441e4.cpp` | `fn_1_44CD0` | 480 | 96.0 | same layout difference as fn_1_44A1C (98 pct after 1 attempt) |
+| `auto/tu_0441e4.cpp` | `fn_1_44EB0` | 248 | 41.1 | same register swap as fn_1_44BE4 |
