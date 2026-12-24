@@ -13004,6 +13004,9 @@ main/twins/t_8018aa30.cpp:
 sdk/sdk_8018b3d8.cpp:
 	.text       start:0x8018B3D8 end:0x8018C064
 
+sdk/sdk_8018c064.cpp:
+	.text       start:0x8018C064 end:0x8018C8D0
+
 sdk/gx/GXInit.c:
 	.text       start:0x8018C8D0 end:0x8018D194
 	.sdata2     start:0x802981D8 end:0x80298200
