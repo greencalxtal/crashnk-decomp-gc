@@ -6347,3 +6347,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ba138.cpp` | `fn_800BA264` | 256 | 98.3 | retail copies obj to r30 before writing the last vtable and the member constructor; one mr missing |
 | `ig/ig_800bb17c.cpp` | `fn_800BB234` | 256 | 93.4 | same calls; operand order of the path length sum differs |
 | `ig/ig_800bb7dc.cpp` | `fn_800BBB9C` | 2244 | 97.9 | same calls; stack slot order of the row size out-parameter and one store of the name string differ |
+| `auto/tu_074128.cpp` | `fn_1_74128` | 352 | 53.1 | same calls, offsets and state transitions as retail; mwcc orders the branches differently |
+| `auto/tu_0743c4.cpp` | `fn_1_743C4` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_0743c4.cpp` | `fn_1_74430` | 512 | 49.2 | same state machine as fn_1_74128 for actions 0 and 1; block layout differs |
+| `auto/tu_07476c.cpp` | `fn_1_7476C` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_07476c.cpp` | `fn_1_747D8` | 660 | 38.0 | same calls, offsets and transitions as retail; block layout and register use differ |
+| `auto/tu_074bfc.cpp` | `fn_1_74BFC` | 444 | 43.9 | same calls, offsets and transitions as retail; block layout and register use differ |
+| `auto/tu_074ef4.cpp` | `fn_1_74EF4` | 124 | 59.0 | same four fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_074ef4.cpp` | `fn_1_74F70` | 772 | 51.6 | same calls, offsets and transitions as retail; block layout differs |
+| `auto/tu_0752a4.cpp` | `fn_1_752D0` | 120 | 88.0 | same vtable store, slot 0x2C release and delete when flag > 0; epilogue ordered differently |
+| `auto/tu_0752a4.cpp` | `fn_1_75348` | 596 | 27.5 | same allocation, slot 0x2C release and cross-product fill; float temporaries ordered differently |
+| `auto/tu_0752a4.cpp` | `fn_1_755AC` | 308 | 14.7 | same blend inputs and threshold; operand staging ordered differently |
+| `auto/tu_0752a4.cpp` | `fn_1_756E0` | 104 | 78.3 | same squared-distance arithmetic; temporaries differ |
+| `auto/tu_0752a4.cpp` | `fn_1_75748` | 164 | 97.4 | same nearest-index search over the segments; register use differs |
