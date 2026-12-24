@@ -7036,3 +7036,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c20a4.cpp` | `fn_800C20A4` | 212 | 91.1 | the vptr load is scheduled before the argument loads (retail loads it into r12 last); same calls and values |
 | `auto/tu_0556f4.cpp` | `fn_1_55778` | 528 | 91.4 | bit writer for a ranged float: same instruction count, clamp, scale and bit copy; the source, destination and count registers of the inlined copy are numbered differently |
 | `auto/tu_0556f4.cpp` | `fn_1_560B0` | 1028 | 98.9 | same instructions; self, other, amount and the iterator filters sit in other callee-saved registers |
+| `auto/tu_0574b4.cpp` | `fn_1_5754C` | 192 | 99.3 | same instructions; three FP registers of the division are numbered differently |
