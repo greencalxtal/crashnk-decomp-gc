@@ -6449,3 +6449,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cce18.cpp` | `fn_800CCE18` | 120 | 75.2 | loop shape and register allocation differ |
 | `ig/ig_800cce90.cpp` | `fn_800CCE90` | 224 | 77.9 | switch vs retail compare tree; same mapping |
 | `ig/ig_800cdc90.cpp` | `fn_800CDC90` | 144 | 58.2 | mwcc register use and call scheduling differ |
+| `ig/ig_800cdfd8.cpp` | `fn_800CDFD8` | 144 | 16.6 | loop instead of unrolled stfs run; same stores |
