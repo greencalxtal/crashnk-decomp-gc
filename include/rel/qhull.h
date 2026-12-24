@@ -1,0 +1,310 @@
+#ifndef REL_QHULL_H
+#define REL_QHULL_H
+
+// qhull (public source, qhull.org): the types and macros of qhull.h, qset.h,
+// mem.h, stat.h, poly.h and merge.h that the transferred units use. Built with
+// REALfloat 1 and qh_NOtrace. Retail is close to 2003.1, but its qhT sits at
+// slightly different offsets, so only the fields read by our units are named.
+
+typedef float realT;
+typedef float coordT;
+typedef coordT pointT;
+typedef unsigned int boolT;
+typedef unsigned int flagT;
+typedef unsigned int ptr_intT;  // retail pointers are 32 bits
+
+#ifndef NULL
+#define NULL 0
+#endif
+#define True 1
+#define False 0
+
+struct setT {
+    int maxsize;
+    void* e[1];  // NULL-terminated; the last slot of a non-full set holds size + 1
+};
+
+struct facetT;
+struct vertexT;
+
+struct facetT {
+    coordT furthestdist;
+    coordT maxoutside;
+    coordT offset;
+    coordT* normal;
+    union {
+        realT area;
+        facetT* replace;
+        facetT* samecycle;
+        facetT* newcycle;
+    } f;
+    coordT* center;
+    facetT* previous;
+    facetT* next;
+    setT* vertices;
+    setT* ridges;
+    setT* neighbors;
+    setT* outsideset;
+    setT* coplanarset;
+    unsigned visitid;
+    unsigned id;
+    unsigned nummerge : 9;
+    flagT tricoplanar : 1;
+    flagT newfacet : 1;
+    flagT visible : 1;
+    flagT toporient : 1;
+    flagT simplicial : 1;
+    flagT seen : 1;
+    flagT seen2 : 1;
+    flagT flipped : 1;
+    flagT upperdelaunay : 1;
+    flagT notfurthest : 1;
+    flagT good : 1;
+    flagT isarea : 1;
+    flagT dupridge : 1;
+    flagT mergeridge : 1;
+    flagT mergeridge2 : 1;
+    flagT coplanar : 1;
+    flagT mergehorizon : 1;
+    flagT cycledone : 1;
+    flagT tested : 1;
+    flagT keepcentrum : 1;
+    flagT newmerge : 1;
+    flagT degenerate : 1;
+    flagT redundant : 1;
+};
+
+struct ridgeT {
+    setT* vertices;
+    facetT* top;
+    facetT* bottom;
+    unsigned id : 24;
+    flagT seen : 1;
+    flagT tested : 1;
+    flagT nonconvex : 1;
+};
+
+struct vertexT {
+    vertexT* next;
+    vertexT* previous;
+    pointT* point;
+    setT* neighbors;
+    unsigned visitid;
+    unsigned id : 24;
+    flagT seen : 1;
+    flagT seen2 : 1;
+    flagT delridge : 1;
+    flagT deleted : 1;
+    flagT newlist : 1;
+};
+
+enum mergeType {
+    MRGnone = 0,
+    MRGcoplanar,
+    MRGanglecoplanar,
+    MRGconcave,
+    MRGflip,
+    MRGridge,
+    MRGdegen,
+    MRGredundant,
+    MRGmirror
+};
+
+struct mergeT {
+    realT angle;
+    facetT* facet1;
+    facetT* facet2;
+    mergeType type;
+};
+
+#define qh_ASvoronoi 1
+#define qh_ALL True
+#define qh_ALGORITHMfault 0
+#define qh_ERRqhull 5
+#define qh_DIMreduceBuild 5
+#define qh_MAXnewmerges 2
+
+struct qhT {
+    char pad000[0x4];
+    boolT ANGLEmerge;              // 0x004
+    boolT APPROXhull;              // 0x008
+    realT MINoutside;              // 0x00C
+    char pad010[0x14];
+    boolT CHECKfrequently;         // 0x024
+    char pad028[0x14];
+    boolT FORCEoutput;             // 0x03C
+    char pad040[0x18];
+    int IStracing;                 // 0x058
+    char pad05C[0x18];
+    boolT MERGEexact;              // 0x074
+    boolT MERGEindependent;        // 0x078
+    char pad07C[0x30];
+    boolT PREmerge;                // 0x0AC
+    char pad0B0[0xA4];
+    boolT PRINTstatistics;         // 0x154
+    char pad158[0x14];
+    boolT RANDOMdist;              // 0x16C
+    char pad170[0x10];
+    int REPORTfreq;                // 0x180
+    char pad184[0x74];
+    int hull_dim;                  // 0x1F8
+    char pad1FC[0x4];
+    int num_points;                // 0x200
+    pointT* first_point;           // 0x204
+    char pad208[0x414];
+    boolT VERTEXneighbors;         // 0x61C
+    boolT ZEROcentrum;             // 0x620
+    char pad624[0x14];
+    realT centrum_radius;          // 0x638
+    realT cos_max;                 // 0x63C
+    realT DISTround;               // 0x640
+    char pad644[0x3C0];
+    void* ferr;                    // 0xA04
+    pointT* interior_point;        // 0xA08
+    int normal_size;               // 0xA0C
+    int center_size;               // 0xA10
+    int TEMPsize;                  // 0xA14
+    facetT* facet_list;            // 0xA18
+    facetT* facet_tail;            // 0xA1C
+    facetT* facet_next;            // 0xA20
+    facetT* newfacet_list;         // 0xA24
+    facetT* visible_list;          // 0xA28
+    int num_visible;               // 0xA2C
+    unsigned tracefacet_id;        // 0xA30
+    facetT* tracefacet;            // 0xA34
+    char padA38[0x8];
+    vertexT* vertex_list;          // 0xA40
+    vertexT* vertex_tail;          // 0xA44
+    vertexT* newvertex_list;       // 0xA48
+    int num_facets;                // 0xA4C
+    int num_vertices;              // 0xA50
+    char padA54[0x8];
+    unsigned facet_id;             // 0xA5C
+    unsigned ridge_id;             // 0xA60
+    char padA64[0x10];
+    int CENTERtype;                // 0xA74
+    char padA78[0x4];
+    facetT* GOODclosest;           // 0xA7C
+    char padA80[0x14];
+    boolT NEWfacets;               // 0xA94
+    char padA98[0x14];
+    boolT POSTmerging;             // 0xAAC
+    char padAB0[0x14];
+    unsigned visit_id;             // 0xAC4
+    char padAC8[0xC];
+    setT* facet_mergeset;          // 0xAD4
+    setT* degen_mergeset;          // 0xAD8
+    char padADC[0x4];
+    setT* other_points;            // 0xAE0
+    setT* del_vertices;            // 0xAE4
+    char padAE8[0x34];
+    boolT old_randomdist;          // 0xB1C
+    char padB20[0x10];
+};
+
+struct qhmemT {
+    int BUFsize;
+    int BUFinit;
+    int TABLEsize;
+    int NUMsizes;
+    int LASTsize;
+    int ALIGNmask;
+    void** freelists;
+    int* sizetable;
+    int* indextable;
+    void* curbuffer;
+    void* freemem;
+    int freesize;
+    void* tempstack;
+    void* ferr;
+    int IStracing;
+    int cntquick;
+    int cntshort;
+    int cntlong;
+    int curlong;
+    int freeshort;
+    int freelong;
+    int totshort;
+    int totlong;
+    int maxlong;
+    int cntlarger;
+    int totlarger;
+};
+
+// Statistic numbers read from the retail offsets (offset / 4).
+enum {
+    Zdelvertextot = 0xB4 / 4,
+    Zdelvertexmax = 0xB8 / 4,
+    Zdistcheck = 0xC0 / 4,
+    Zflippedfacets = 0x13C / 4,
+    Zinsidevisible = 0x190 / 4,
+    Zpostfacets = 0x2A0 / 4,
+    Zpremergetot = 0x2A4 / 4,
+    Ztotmerge = 0x30C / 4,
+    Ztotridges = 0x318 / 4,
+    Zvisfacettot = 0x354 / 4,
+    Zvisfacetmax = 0x358 / 4
+};
+
+union intrealT {
+    int i;
+    realT r;
+};
+
+struct qhstatT {
+    intrealT stats[0xB68 / 4];  // the tail holds the id/doc/count tables
+};
+
+extern "C" {
+extern qhT lbl_1_bss_673E0;
+extern qhmemT lbl_1_bss_67F10;
+extern qhstatT lbl_1_bss_67F78;
+}
+
+#define qh lbl_1_bss_673E0.
+#define qhmem lbl_1_bss_67F10
+#define qhstat lbl_1_bss_67F78.
+
+#define zinc_(id) { qhstat stats[id].i++; }
+#define zadd_(id, val) { qhstat stats[id].i += (val); }
+#define zmax_(id, val) { if (qhstat stats[id].i < (val)) qhstat stats[id].i = (val); }
+#define zzval_(id) (qhstat stats[id].i)
+
+#define qh_memalloc_(size, freelistp, object, type) { \
+    freelistp = qhmem.freelists + qhmem.indextable[size]; \
+    if ((object = (type*)*freelistp) != NULL) { \
+        qhmem.cntquick++; \
+        *freelistp = *((void**)*freelistp); \
+    } else \
+        object = (type*)fn_1_2D4B38(size); }
+
+#define qh_memfree_(object, size, freelistp) { \
+    if (object) { \
+        qhmem.freeshort++; \
+        freelistp = qhmem.freelists + qhmem.indextable[size]; \
+        *((void**)object) = *freelistp; \
+        *freelistp = object; } }
+
+#define FOREACHsetelement_(type, set, variable) \
+    if (((variable = NULL), set)) \
+        for (variable##p = (type**)&((set)->e[0]); (variable = *variable##p++) != NULL;)
+#define FOREACHneighbor_(facet) FOREACHsetelement_(facetT, facet->neighbors, neighbor)
+#define FOREACHridge_(ridges) FOREACHsetelement_(ridgeT, ridges, ridge)
+#define FOREACHvertex_(vertices) FOREACHsetelement_(vertexT, vertices, vertex)
+#define FORALLvertex_(vertexlist) \
+    for (vertex = (vertexlist); vertex && vertex->next; vertex = vertex->next)
+#define FORALLvertices FORALLvertex_(qh vertex_list)
+#define FORALLnew_facets \
+    for (newfacet = qh newfacet_list; newfacet && newfacet->next; newfacet = newfacet->next)
+#define FORALLvisible_facets \
+    for (visible = qh visible_list; visible && visible->visible; visible = visible->next)
+
+#define SETref_(variable) variable##p[-1]
+#define SETelemaddr_(set, n, type) ((type**)(&((set)->e[n])))
+#define SETfirst_(set) ((set)->e[0])
+#define SETfirstt_(set, type) ((type*)((set)->e[0]))
+#define SETaddr_(set, type) ((type**)(&((set)->e[0])))
+#define SETindex_(set, elem) ((void**)elem##p - (void**)&(set)->e[1])
+#define otherfacet_(ridge, facet) (((ridge)->top == (facet)) ? (ridge)->bottom : (ridge)->top)
+
+#endif

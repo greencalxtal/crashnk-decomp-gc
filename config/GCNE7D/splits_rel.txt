@@ -22190,13 +22190,19 @@ rel/rel_2d809c.cpp:
 	.text       start:0x002D809C end:0x002D8E58
 
 auto/tu_2d8e58.cpp:
-	.text       start:0x002D8E58 end:0x002DAA98
+	.text       start:0x002D8E58 end:0x002D9C5C
+
+auto/tu_2d9c5c.cpp:
+	.text       start:0x002D9C5C end:0x002DAA98
 
 auto/tu_2daa98.cpp:
 	.text       start:0x002DAA98 end:0x002DB88C
 
 auto/tu_2db88c.cpp:
-	.text       start:0x002DB88C end:0x002DE64C
+	.text       start:0x002DB88C end:0x002DC610
+
+auto/tu_2dc610.cpp:
+	.text       start:0x002DC610 end:0x002DE64C
 
 auto/tu_2de64c.cpp:
 	.text       start:0x002DE64C end:0x002DFA44
