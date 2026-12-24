@@ -6232,3 +6232,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013cddc.cpp` | `fn_8013CDDC` | 452 | 87.5 | register allocation/frame layout, same logic; retail leaves r4 undefined in the vf54 call (0 passed) |
 | `ig/ig_8013cddc.cpp` | `fn_8013CFA0` | 252 | 66.4 | smart-pointer temporaries written out by hand, so the null slot is folded away |
 | `ig/ig_8013d0b8.cpp` | `fn_8013D0B8` | 300 | 75.4 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013d820.cpp` | `fn_8013D820` | 120 | 96.0 | register allocation; r4 passed to fn_8013CDDC is 0 (ignored) |
