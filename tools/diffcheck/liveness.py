@@ -249,6 +249,14 @@ class Liveness:
             return {3}, set()  # variadic: only the first argument is known
         return {r for r in range(3, 11) if m >> r & 1}, {f for f in range(1, 9) if m >> (32 + f) & 1}
 
+    def out_mask(self, name):
+        """bit i set: r3+i may be an out-pointer of the callee; all of
+        r3..r10 when it is unknown or variadic"""
+        m = self._args.get(name)
+        if m is None or m & VARIADIC == VARIADIC:
+            return 0xFF
+        return m >> 3 & 0xFF
+
     def returns(self, name):
         """return registers worth comparing: those a retail caller reads,
         else the declared type in our source (set by run.py), else r3 and f1"""

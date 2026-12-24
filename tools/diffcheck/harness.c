@@ -130,6 +130,7 @@ typedef struct {
 static Block s_blocks[MAX_BLOCKS];
 static int s_nblocks;
 static u32 s_stubHash[MAX_STUBS];
+static u32 s_stubOut[MAX_STUBS]; /* bit i: the callee reads r3+i */
 static int s_nstubs;
 static u32 s_funcs[MAX_FUNCS];
 static int s_nfuncs;
@@ -143,6 +144,25 @@ static u8* s_fileEnd = (u8*)FILE_AREA;
 static u8* s_shadowEnd = (u8*)SHADOW_AREA;
 
 static u32 be(const u8* p) { return (u32)p[0] << 24 | (u32)p[1] << 16 | (u32)p[2] << 8 | p[3]; }
+
+static const u8* s_icallOut; /* (address, outMask) pairs sorted by address */
+static int s_nicallOut;
+
+/* outMask of the function at pc; every register when pc is not one we know */
+static u32 icallMask(u32 pc) {
+    int lo = 0, hi = s_nicallOut;
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        u32 a = be(s_icallOut + 8 * mid);
+        if (a == pc)
+            return be(s_icallOut + 8 * mid + 4);
+        if (a < pc)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return 0xFF;
+}
 
 static void map(u32 addr, u32 size, u32 prot) {
     int r = sys(SYS_MMAP, addr, size, prot, 0x32, (u32)-1);
@@ -226,8 +246,8 @@ static void load(const char* path) {
                     s_shadowEnd += (b->size + 15) & ~15u;
                 }
             }
-        } else if (tag == 0x53545542) { /* STUB: addr hash */
-            for (i = 0; i < count; i++, p += 8) {
+        } else if (tag == 0x53545542) { /* STUB: addr hash outMask */
+            for (i = 0; i < count; i++, p += 12) {
                 u32* w = (u32*)be(p);
                 u32 target = (u32)stub_entry;
                 if (s_nstubs >= MAX_STUBS)
@@ -237,6 +257,7 @@ static void load(const char* path) {
                 w[2] = 0x7D8903A6u;                           /* mtctr r12 */
                 w[3] = 0x38000000u | (u32)s_nstubs;           /* li r0, index */
                 w[4] = 0x4E800420u;                           /* bctr */
+                s_stubOut[s_nstubs] = be(p + 8);
                 s_stubHash[s_nstubs++] = be(p + 4);
             }
         } else if (tag == 0x46554E43) { /* FUNC */
@@ -260,6 +281,10 @@ static void load(const char* path) {
                 s_alias[s_nalias][2] = be(p + 8);
                 s_nalias++;
             }
+        } else if (tag == 0x49434C4C) { /* ICLL: indirect call targets */
+            s_icallOut = p;
+            s_nicallOut = (int)count;
+            p += count * 8;
         } else if (tag == 0x5041524D) { /* PARM */
             s_r2 = be(p);
             s_r13 = be(p + 4);
@@ -419,12 +444,14 @@ static void result(u32 key, u32 count, u32* r3, u32* r4, double* f1) {
 /* out-parameters: a callee that is stubbed never writes through its
    pointer arguments, so locals the caller passes by address would stay
    uninitialised, and their garbage depends on the frame layout. Every
-   aligned argument that points into the stack gets a deterministic word. */
-static void fillOut(u32 key, u32 count, const u32* r) {
+   aligned argument that points into the stack gets a deterministic word.
+   Registers the callee does not read hold leftovers, possibly the address of
+   a live local of the caller: they are left alone. */
+static void fillOut(u32 key, u32 count, u32 mask, const u32* r) {
     int i;
     for (i = 0; i < 8; i++) {
         u32 p = r[i];
-        if (p >= STACK_LO && p + 4 <= s_stackTop && !(p & 3))
+        if ((mask >> i & 1) && p >= STACK_LO && p + 4 <= s_stackTop && !(p & 3))
             *(u32*)p = s_floats[mixw(mixw(key, count), i) % 8u];
     }
 }
@@ -441,7 +468,7 @@ extern "C" void stub_record(void) {
     for (i = 0; i < 8; i++)
         hexd(s->f[i]);
     putc_('\n');
-    fillOut(s_stubHash[s->index], s_callCount[s->index], s->r);
+    fillOut(s_stubHash[s->index], s_callCount[s->index], s_stubOut[s->index], s->r);
     result(s_stubHash[s->index], s_callCount[s->index]++, &s->ret3, &s->ret4, &s->retf);
 }
 
@@ -525,7 +552,7 @@ static void handler(int sig, void* info, void* context) {
         {
             u32 r3, r4;
             double f1;
-            fillOut(pc, s_icalls, gregs + 3);
+            fillOut(pc, s_icalls, icallMask(pc), gregs + 3);
             result(pc, s_icalls, &r3, &r4, &f1);
             gregs[3] = r3;
             gregs[4] = r4;
