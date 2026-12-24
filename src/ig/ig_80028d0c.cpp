@@ -37,7 +37,8 @@ void fn_800590E4(void* p);
 void fn_8006BD54(void* block, void* header);
 void fn_8006C4C0(void* object, igS32 count);
 void fn_80059028(void* self);
-void* fn_80058FD8(igS32 size, igS32 zero);
+void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, void* pool);
+void __dl__8igObjectFPv(void* object);
 void fn_80055B50(void* self);
 void fn_80071258(void);
 igS32 fn_80056B18(void* meta);
@@ -366,7 +367,7 @@ extern "C" igS32 fn_80029784(void* list, igU32* key) {
 // the object. Retail loads *(0 + off) before testing the allocation for null;
 // that value is never used here and the null path returns 0 instead.
 extern "C" void* fn_8002980C(void) {
-    void* obj = fn_80058FD8(0x38, 0);
+    void* obj = __nw__8igObjectFUlP12igMemoryPool(0x38, 0);
     if (obj) {
         fn_80055B50(obj);
         FLD(void*, obj, 0) = lbl_801F1534;
@@ -384,6 +385,6 @@ extern "C" void* fn_8002980C(void) {
     FLD(void*, obj, 0) = lbl_801F9E10;
     if (FLD(void*, obj, 0xC))
         releaseBuf(FLD(void*, obj, 0xC));
-    fn_80059028(obj);
+    __dl__8igObjectFPv(obj);
     return r30;
 }
