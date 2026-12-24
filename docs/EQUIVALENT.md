@@ -7352,3 +7352,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b7db4.cpp` | `fn_1_B810C` | 368 | 54.4 | no branch missing: the early return 1 and the final less-than (mfcr/srwi) are there; retail is longer by dead stack copies and frsp |
 | `auto/tu_0b7db4.cpp` | `fn_1_B827C` | 1288 | 49.4 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; the unused fn_800A9EA4 output and the 0x3C==5 branch are kept |
 | `auto/tu_0b7db4.cpp` | `fn_1_B8784` | 1564 | 50.0 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; near, node==-1 search loop and hit branches and the B810C/B7DB4 loop are all present |
+| `ig/ig_80103300.cpp` | `fn_80103300` | 88 | 98.9 | measured: 17 of 22 retail instructions equal, 5 differ in registers; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_80103358` | 244 | 91.1 | measured: 47 of 61 retail instructions equal, 7 differ in registers, 4 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_8010344C` | 312 | 85.6 | measured: 58 of 78 retail instructions equal, 7 differ in registers, 7 in operands, 5 in opcode, 3 extra, 1 missing; diffcheck same |
+| `ig/ig_80103300.cpp` | `fn_80103584` | 120 | 93.0 | measured: 27 of 30 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
