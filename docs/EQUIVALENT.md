@@ -6389,3 +6389,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80045500.cpp` | `fn_80045500` | 112 | 99.6 | register allocation and scheduling only |
 | `ig/ig_800459b0.cpp` | `fn_800459B0` | 152 | 84.2 | register allocation and scheduling only; retail keeps the always-true buffer null test |
 | `ig/ig_80045b6c.cpp` | `fn_80045C24` | 188 | 89.3 | inline destructor written as explicit calls; retail repeats the null test |
+| `ig/ig_80045f2c.cpp` | `fn_80045F2C` | 108 | 99.6 | register allocation and scheduling only |

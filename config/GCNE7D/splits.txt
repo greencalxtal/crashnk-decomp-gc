@@ -1624,6 +1624,9 @@ main/twins/t_80045e38.cpp:
 ig/igA_45ec8.cpp:
 	.text       start:0x80045EC8 end:0x80045F2C
 
+ig/ig_80045f2c.cpp:
+	.text       start:0x80045F2C end:0x80045F98
+
 ig/igA_45f98.cpp:
 	.text       start:0x80045F98 end:0x8004606C
 
