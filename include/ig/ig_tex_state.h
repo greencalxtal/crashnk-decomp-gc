@@ -22,7 +22,7 @@ public:
     virtual void copyFrom(TexImage* src, igS32 deep);                      // 0x50
     virtual void v0x054();
     virtual void scaleFrom(igS32 width, igS32 height, TexImage* src);      // 0x58
-    virtual void v0x05C();
+    virtual void halveFrom(TexImage* src);                                 // 0x5C
     IG_SLOTS4(v0x06)
     virtual void v0x070();
     virtual void v0x074();
@@ -58,7 +58,8 @@ struct TexEntry {
     igS32 minFilter;      // +0x0C
     igS32 wrapS;          // +0x10
     igS32 wrapT;          // +0x14
-    igU8 _18[8];
+    igS32 kind;           // +0x18
+    igS32 mipmap;         // +0x1C, nonzero: derive the level count
     igS32 width;          // +0x20
     igS32 height;         // +0x24
     igS32 depth;          // +0x28
@@ -69,13 +70,27 @@ struct TexEntry {
     igU32 levels;         // +0x3C
     igU8 _40[8];
     igS32 mapId;          // +0x48
-    igU8 _4C[0x88 - 0x4C];
+    igU8 texObj[0x20];    // +0x4C, GXTexObj
+    igU8 tlutObj[0x1C];   // +0x6C, GXTlutObj
     igU32 dirty;          // +0x88, bit n = level n, 0x400 image, 0x800 sampler
     igObject* palette;    // +0x8C
     void* paletteData;    // +0x90
-    igU8 _94[0x0C];
+    igS32 channelFormat;  // +0x94, class of the channel bit depths
+    igU32 stamp;          // +0x98
+    igU8 channelBits[4];  // +0x9C, r g b a
     igU8 ownsPalette;     // +0xA0
-    igU8 _A1[3];
+    igU8 indexed;         // +0xA1
+    igU8 _A2[2];
+};
+
+/* Row of the format table lbl_80212A58. */
+struct TexFormatInfo {
+    igS32 format;       // +0x00
+    igS32 imageFormat;  // +0x04
+    igS32 gxFormat;     // +0x08
+    igU8 indexed;       // +0x0C
+    igU8 native;        // +0x0D
+    igS32 palette;      // +0x10, -1 or index of a fixed palette
 };
 
 struct TexEntryPool {
@@ -170,6 +185,9 @@ public:
     RenderTargetList* targets;   // +0x3E8
     igU8 _3EC[0x518 - 0x3EC];
     igU32 flags;                 // +0x518, 0x40 tev, 0x800 textures
+    igU8 _51C[0x658 - 0x51C];
+    igS8 _658[0x40];             // +0x658
+    igU8 _698[0x40];             // +0x698
 };
 
 #endif /* IG_TEX_STATE_H */

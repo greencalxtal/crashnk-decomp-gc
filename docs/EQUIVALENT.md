@@ -6021,3 +6021,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_04b37c.cpp` | `fn_1_4B730` | 420 | 32.3 | set_entry helper, mwcc orders the loop and the enable store differently |
 | `auto/tu_04b37c.cpp` | `fn_1_4B8D4` | 456 | 36.8 | set_entry helper plus fn_1_13A2DC buffer, stack layout and call order differ |
 | `auto/tu_04b37c.cpp` | `fn_1_4BA9C` | 452 | 33.3 | set_entry helper, flag select compiled as a branch instead of a cmov-like sequence |
+| `ig/ig_800e790c.cpp` | `fn_800E790C` | 740 | 85.7 | register allocation and instruction order |
+| `ig/ig_800e790c.cpp` | `fn_800E7BF0` | 516 | 96.3 | branch layout of the depth classification |
+| `ig/ig_800e790c.cpp` | `fn_800E7E30` | 424 | 69.5 | bit expansion instruction selection in the palette loops |
+| `ig/ig_800e790c.cpp` | `fn_800E7FD8` | 1900 | 80.4 | register allocation; the palette swizzle reads the colour bytes one by one (endian-independent) instead of a byte-swapped word load |
