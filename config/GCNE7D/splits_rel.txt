@@ -2834,7 +2834,10 @@ rel/rel_57b2c.cpp:
 	.text       start:0x00057B2C end:0x00057B34
 
 auto/tu_057b34.cpp:
-	.text       start:0x00057B34 end:0x00058234
+	.text       start:0x00057B34 end:0x0005821C
+
+auto/tu_05821c.cpp:
+	.text       start:0x0005821C end:0x00058234
 
 rel/twins/t_058234.cpp:
 	.text       start:0x00058234 end:0x00058268
