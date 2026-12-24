@@ -6084,3 +6084,13 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ae39c.cpp` | `fn_801AE39C` | 148 | 61.8 | loop over the 16 channels and 2 slots as nested C loops; register allocation differs |
 | `cri/cri_801ae39c.cpp` | `fn_801AE430` | 288 | 18.3 | same calls and vtable call as retail; codegen and loop layout differ |
 | `cri/cri_801ae39c.cpp` | `fn_801AE550` | 116 | 76.0 | retail's dead rodata load (lbl_801EB2F4) is not reproduced; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AE648` | 264 | 39.0 | table scan as a plain loop; retail unrolls eight steps per iteration |
+| `cri/cri_801ae648.cpp` | `fn_801AE750` | 364 | 41.8 | table clear and ARFree length check kept; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AE8BC` | 376 | 45.4 | ARAM table fill as one C loop; retail unrolls it eight entries per iteration |
+| `cri/cri_801ae648.cpp` | `fn_801AEA34` | 128 | 73.8 | message strings addressed as lbl+offset, same calls; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEAB4` | 200 | 65.5 | memcmp scan with the out2 value as a conditional; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEB7C` | 80 | 97.0 | strncmp tag test; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEBCC` | 80 | 97.0 | strncmp tag test with the other offset; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC3C` | 48 | 98.3 | counter init; branch layout differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC6C` | 44 | 72.3 | half-size arithmetic in C; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC98` | 128 | 43.1 | half-size arithmetic in C; codegen differs |
