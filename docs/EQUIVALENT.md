@@ -7139,3 +7139,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_271a40.cpp` | `fn_1_272E38` | 268 | 30.0 | paired singles, compared with the asm by hand: matrix copied as a whole struct, same calls in the same order |
 | `auto/tu_271a40.cpp` | `fn_1_272F44` | 504 | 49.7 | paired singles, compared with the asm by hand: half extents and calls as retail; box w is 0 where retail stores an f31 it never set, matrix copied whole |
 | `auto/tu_271a40.cpp` | `fn_1_27313C` | 336 | 71.5 | measured: 42 of 84 retail instructions equal, 2 differ in registers, 20 in operands, 11 in opcode, 5 extra, 9 missing; diffcheck same |
+| `ig/ig_801100c8.cpp` | `fn_801100F4` | 100 | 99.6 | measured: 23 of 25 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_801100c8.cpp` | `fn_80110158` | 1876 | 88.7 | measured: 278 of 469 retail instructions equal, 53 differ in registers, 108 in operands, 11 in opcode, 24 extra, 19 missing; diffcheck same |
+| `ig/ig_801100c8.cpp` | `fn_801108B4` | 264 | 32.2 | measured: 18 of 66 retail instructions equal, 12 differ in registers, 3 in operands, 28 in opcode, 5 missing; diffcheck same |
+| `ig/ig_80111284.cpp` | `fn_80111284` | 532 | 97.6 | register/operand differences only; same meta calls and field stores in the same order |
+| `ig/ig_80111284.cpp` | `fn_80111498` | 344 | 80.0 | measured: 57 of 86 retail instructions equal, 10 differ in registers, 8 in operands, 6 in opcode, 6 extra, 5 missing; diffcheck same |
+| `ig/ig_80111284.cpp` | `fn_801115F0` | 436 | 71.4 | item loop and mode store are an inlined helper with a different block layout; same virtual calls, calls, early exits and stores to +0x18 |
+| `ig/ig_80111284.cpp` | `fn_801117A4` | 436 | 75.0 | same inlined helper as fn_801115F0, flags stored to +0x14 first; same calls and stores |
+| `ig/ig_80111284.cpp` | `fn_80111958` | 468 | 73.2 | sets or clears the mask in +0x14 then the same inlined helper as fn_801115F0; same calls and stores |
+| `ig/ig_80111284.cpp` | `fn_80111B2C` | 184 | 94.1 | measured: 33 of 46 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80111284.cpp` | `fn_80111C4C` | 156 | 99.5 | register differences only; same loop, virtual calls and field-offset lookup |
+| `ig/ig_80111284.cpp` | `fn_80111CE8` | 168 | 99.8 | measured: 40 of 42 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80110b18.cpp` | `fn_80110C10` | 292 | 98.8 | measured: 58 of 73 retail instructions equal, 13 differ in registers, 2 in opcode; diffcheck same |
