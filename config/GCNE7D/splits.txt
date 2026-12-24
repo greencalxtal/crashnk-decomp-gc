@@ -8410,6 +8410,9 @@ main/twins/t_800c1a98.cpp:
 ig/ig_800c1ab8.cpp:
 	.text       start:0x800C1AB8 end:0x800C1B14
 
+ig/ig_800c1b14.cpp:
+	.text       start:0x800C1B14 end:0x800C1D68
+
 main/twins/t_800c1d68.cpp:
 	.text       start:0x800C1D68 end:0x800C1D90
 
