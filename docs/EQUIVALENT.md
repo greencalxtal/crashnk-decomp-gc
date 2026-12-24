@@ -6224,3 +6224,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801af44c.cpp` | `fn_801AF87C` | 124 | 69.2 | entry claim; codegen differs |
 | `cri/cri_801af8fc.cpp` | `fn_801AF93C` | 216 | 53.2 | pair lookup; codegen differs |
 | `cri/cri_801af8fc.cpp` | `fn_801AFA38` | 112 | 59.8 | entry claim; codegen differs |
+| `ig/ig_80125230.cpp` | `fn_80125230` | 68 | 98.8 | retail keeps lbzu (load with update) for the second flag test where GC/2.7 reloads; same once-guard |
+| `ig/ig_80125230.cpp` | `fn_801252BC` | 44 | 94.5 | register allocation only; same bit test |
+| `ig/ig_801254f4.cpp` | `fn_80125594` | 204 | 99.7 | register allocation of the old count (r30, retail r31); same instructions |
+| `ig/ig_801254f4.cpp` | `fn_80125890` | 80 | 99.5 | operand order of the count comparison (cmpw r0,r4 for cmpw r4,r0); same equality test |
+| `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
