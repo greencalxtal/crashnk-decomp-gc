@@ -171,7 +171,8 @@ struct qhT {
     char pad168[0x4];
     boolT RANDOMdist;              // 0x16C
     realT RANDOMfactor;            // 0x170
-    char pad174[0x8];
+    realT RANDOMa;                 // 0x174
+    realT RANDOMb;                 // 0x178
     boolT RANDOMoutside;           // 0x17C
     int REPORTfreq;                // 0x180
     int REPORTfreq2;               // 0x184
@@ -291,7 +292,11 @@ struct qhT {
     char padAF4[0x4];
     coordT* half_space;            // 0xAF8
     coordT* temp_malloc;           // 0xAFC
-    char padB00[0x18];
+    char padB00[0x8];
+    realT last_low;                // 0xB08
+    realT last_high;               // 0xB0C
+    realT last_newhigh;            // 0xB10
+    char padB14[0x4];
     int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
     char padB20[0xC];
@@ -371,6 +376,10 @@ enum {
     Zdelvertextot = 0xB4 / 4,
     Zdelvertexmax = 0xB8 / 4,
     Zdistcheck = 0xC0 / 4,
+    Zdetsimplex = 0xBC / 4,
+    Zdistio = 0xCC / 4,
+    Zsearchpoints = 0x2F8 / 4,
+    Zsetplane = 0x2FC / 4,
     Zflippedfacets = 0x13C / 4,
     Zinsidevisible = 0x190 / 4,
     Zpostfacets = 0x2A0 / 4,

@@ -22208,7 +22208,10 @@ auto/tu_2be124.cpp:
 	.text       start:0x002BE124 end:0x002BFD3C
 
 auto/tu_2bfd3c.cpp:
-	.text       start:0x002BFD3C end:0x002C3B08
+	.text       start:0x002BFD3C end:0x002C1F68
+
+auto/tu_2c1f68.cpp:
+	.text       start:0x002C1F68 end:0x002C3B08
 
 auto/tu_2c3b08.cpp:
 	.text       start:0x002C3B08 end:0x002C52F4
