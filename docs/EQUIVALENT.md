@@ -5856,3 +5856,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801df5a4.cpp` | `fn_801DF5CC` | 44 | 94.5 | retail uses a cntlzw compare sequence |
 | `cri/cri_801dfb48.cpp` | `mwPlyFxCnvFrmYUV422` | 172 | 83.1 | stack block layout and call setup differ |
 | `cri/cri_801dfb48.cpp` | `fn_801DFBF4` | 620 | 55.0 | mode-table lowering and stack layout differ |
+| `cri/cri_801df680.cpp` | `fn_801DF680` | 396 | 73.3 | vtable call sequence and register allocation differ |
+| `cri/cri_801df680.cpp` | `fn_801DF80C` | 184 | 98.6 | one register choice differs in the span setup |
+| `cri/cri_801df680.cpp` | `fn_801DF918` | 108 | 80.7 | register allocation of the early-out differs |
+| `cri/cri_801df680.cpp` | `mwPlyCreate` | 140 | 81.8 | register allocation of the create path differs |
+| `cri/cri_801df680.cpp` | `fn_801DFA48` | 36 | 68.3 | compare sequence differs |
+| `cri/cri_801df680.cpp` | `mwPlyFxSetOutBufSize` | 112 | 78.4 | register allocation differs |
