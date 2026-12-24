@@ -10,14 +10,14 @@
 
 #include "ig/ig_object.h"
 
-/* [GC] 0x14 bytes: data pointer, count, capacity after the igObject header. */
+/* [GC] 0x14 bytes: count (+8), capacity (+0xC), data pointer (+0x10) after the igObject header. */
 class igDataList : public igObject {
 public:
     igDataList() {}
     virtual igMetaObject* getMeta();
-    void** _data;
     igS32  _count;
     igS32  _capacity;
+    void** _data;
 };
 
 class igTList_801F1880 : public igDataList {
