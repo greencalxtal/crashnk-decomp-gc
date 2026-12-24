@@ -5370,3 +5370,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_027fc0.cpp` | `fn_1_28194` | 1452 | 17.9 | same inlined bit copy in retail (three copies, one per value); clamp, scale and cvt order kept, bits written per bit |
 | `auto/tu_028838.cpp` | `fn_1_28838` | 568 | 34.2 | retail inlines the 4-bit index read and the vector sums with its own stack copies; the C reads the same bits through get_bits and sums in the same order, the instruction sequence differs |
 | `auto/tu_028838.cpp` | `fn_1_28A70` | 1316 | 11.1 | retail inlines three bit reads with byte-chunked copies; the C reads the same bits LSB first through get_bits, the decode (hi-lo)/maxq, q*scale+lo is kept |
+| `ig/ig_8014914c.cpp` | `fn_8014914C` | 148 | 74.6 | mwcc keeps the three vector floats in other registers than retail; same compares, stores and event call |
+| `ig/ig_8014914c.cpp` | `fn_801491E0` | 84 | 49.0 | mwcc orders the byte compare and store differently; same flag test, store and event call |
