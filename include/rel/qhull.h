@@ -129,46 +129,85 @@ struct qhT {
     boolT ANGLEmerge;              // 0x004
     boolT APPROXhull;              // 0x008
     realT MINoutside;              // 0x00C
-    char pad010[0x4];
+    boolT ATinfinity;              // 0x010
     boolT AVOIDold;                // 0x014
     char pad018[0xC];
     boolT CHECKfrequently;         // 0x024
-    char pad028[0x14];
+    char pad028[0x8];
+    boolT DELAUNAY;                // 0x030
+    char pad034[0x8];
     boolT FORCEoutput;             // 0x03C
-    char pad040[0x18];
+    int GOODpoint;                 // 0x040
+    pointT* GOODpointp;            // 0x044
+    int GOODthreshold;             // 0x048
+    int SPLITthresholds;           // 0x04C
+    char pad050[0x4];
+    boolT HALFspace;               // 0x054
     int IStracing;                 // 0x058
-    char pad05C[0x14];
+    char pad05C[0x4];
+    boolT KEEPcoplanar;            // 0x060
+    boolT KEEPinside;              // 0x064
+    char pad068[0x8];
     realT MAXcoplanar;             // 0x070
     boolT MERGEexact;              // 0x074
     boolT MERGEindependent;        // 0x078
-    char pad07C[0x30];
+    boolT MERGING;                 // 0x07C
+    char pad080[0x14];
+    boolT NOnearinside;            // 0x094
+    char pad098[0x4];
+    boolT ONLYgood;                // 0x09C
+    char pad0A0[0xC];
     boolT PREmerge;                // 0x0AC
-    char pad0B0[0xA4];
+    char pad0B0[0x28];
+    boolT PRINTprecision;          // 0x0D8
+    int PRINTout0;                 // 0x0DC
+    char pad0E0[0x74];
     boolT PRINTstatistics;         // 0x154
-    char pad158[0x14];
+    boolT PRINTsummary;            // 0x158
+    char pad15C[0x10];
     boolT RANDOMdist;              // 0x16C
-    char pad170[0x10];
+    char pad170[0xC];
+    boolT RANDOMoutside;           // 0x17C
     int REPORTfreq;                // 0x180
     int REPORTfreq2;               // 0x184
-    char pad188[0x2C];
+    int RERUN;                     // 0x188
+    int ROTATErandom;              // 0x18C
+    char pad190[0xC];
+    boolT SKIPcheckmax;            // 0x19C
+    char pad1A0[0x4];
+    int GOODvertex;                // 0x1A4
+    int STOPcone;                  // 0x1A8
+    int STOPpoint;                 // 0x1AC
+    char pad1B0[0x4];
     int TRACElevel;                // 0x1B4
-    char pad1B8[0xC];
+    char pad1B8[0x8];
+    realT TRACEdist;               // 0x1C0
     int TRACEmerge;                // 0x1C4
     char pad1C8[0x4];
     boolT TRInormals;              // 0x1CC
-    char pad1D0[0x28];
+    boolT UPPERdelaunay;           // 0x1D0
+    boolT VERIFYoutput;            // 0x1D4
+    char pad1D8[0x4];
+    boolT VORONOI;                 // 0x1DC
+    char pad1E0[0x18];
     int hull_dim;                  // 0x1F8
     char pad1FC[0x4];
     int num_points;                // 0x200
     pointT* first_point;           // 0x204
-    char pad208[0x414];
+    char pad208[0xC];
+    char qhull_command[256];        // 0x214
+    char rbox_command[256];       // 0x314
+    char pad414[0x208];
     boolT VERTEXneighbors;         // 0x61C
     boolT ZEROcentrum;             // 0x620
     char pad624[0x14];
     realT centrum_radius;          // 0x638
     realT cos_max;                 // 0x63C
     realT DISTround;               // 0x640
-    char pad644[0x3C0];
+    char pad644[0x30];
+    realT ONEmerge;                // 0x674
+    realT outside_err;             // 0x678
+    char pad67C[0x388];
     void* ferr;                    // 0xA04
     pointT* interior_point;        // 0xA08
     int normal_size;               // 0xA0C
@@ -182,26 +221,36 @@ struct qhT {
     int num_visible;               // 0xA2C
     unsigned tracefacet_id;        // 0xA30
     facetT* tracefacet;            // 0xA34
-    char padA38[0x8];
+    char padA38[0x4];
+    vertexT* tracevertex;          // 0xA3C
     vertexT* vertex_list;          // 0xA40
     vertexT* vertex_tail;          // 0xA44
     vertexT* newvertex_list;       // 0xA48
     int num_facets;                // 0xA4C
     int num_vertices;              // 0xA50
-    char padA54[0x8];
+    char padA54[0x4];
+    int num_good;                  // 0xA58
     unsigned facet_id;             // 0xA5C
     unsigned ridge_id;             // 0xA60
-    char padA64[0x10];
+    char padA64[0x4];
+    unsigned hulltime;             // 0xA68
+    char padA6C[0x4];
+    int build_cnt;                 // 0xA70
     int CENTERtype;                // 0xA74
     char padA78[0x4];
     facetT* GOODclosest;           // 0xA7C
-    char padA80[0x8];
+    realT JOGGLEmax;               // 0xA80
+    boolT maxoutdone;              // 0xA84
     realT max_outside;             // 0xA88
-    char padA8C[0x8];
+    char padA8C[0x4];
+    realT min_vertex;              // 0xA90
     boolT NEWfacets;               // 0xA94
     char padA98[0x14];
     boolT POSTmerging;             // 0xAAC
-    char padAB0[0x14];
+    char padAB0[0x8];
+    boolT QHULLfinished;           // 0xAB8
+    realT totarea;                 // 0xABC
+    realT totvol;                  // 0xAC0
     unsigned visit_id;             // 0xAC4
     unsigned vertex_visit;         // 0xAC8
     boolT ZEROall_ok;              // 0xACC
