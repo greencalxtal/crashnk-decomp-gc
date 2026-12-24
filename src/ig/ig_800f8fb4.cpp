@@ -45,9 +45,15 @@ static inline int parallel(const V3_800f8fb4& a, const V3_800f8fb4& b) {
 extern "C" void fn_800F8FB4(float* out, const V3_800f8fb4* upIn, const V3_800f8fb4* dirIn) {
     V3_800f8fb4 right;
     V3_800f8fb4 forward;
-    V3_800f8fb4 up = *upIn;
+    V3_800f8fb4 up;
+    up.x = upIn->x;
+    up.y = upIn->y;
+    up.z = upIn->z;
     normalize(up);
-    V3_800f8fb4 dir = *dirIn;
+    V3_800f8fb4 dir;
+    dir.x = dirIn->x;
+    dir.y = dirIn->y;
+    dir.z = dirIn->z;
     normalize(dir);
     if (parallel(up, dir)) {
         right.x = lbl_801E7A08;

@@ -4,7 +4,7 @@
 #include "ig/ig_object.h"
 
 extern "C" char lbl_802157E0[];
-extern "C" void* fn_800F8488(void* self, igS32 flag);
+extern "C" void* fn_800F8488(void* self, igS16 flag);
 
 extern "C" void* __nw__8igObjectFUlP12igMemoryPool(igU32 size, igU32 flag);
 extern "C" void __ct__8igObjectFv(void* object);
