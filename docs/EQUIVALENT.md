@@ -6231,3 +6231,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
 | `ig/ig_8013cddc.cpp` | `fn_8013CDDC` | 452 | 87.5 | register allocation/frame layout, same logic; retail leaves r4 undefined in the vf54 call (0 passed) |
 | `ig/ig_8013cddc.cpp` | `fn_8013CFA0` | 252 | 66.4 | smart-pointer temporaries written out by hand, so the null slot is folded away |
+| `ig/ig_8013d0b8.cpp` | `fn_8013D0B8` | 300 | 75.4 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
