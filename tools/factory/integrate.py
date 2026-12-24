@@ -185,6 +185,11 @@ def update_main_checkout():
     if code:
         log("main checkout not updated: " + out[-300:])
         notify.send("La copia principal no se ha podido poner al día con origin/main.", key="main-behind")
+        return
+    # in the background, ~25 s: the gate does not wait for it. --force: a merge may delete code
+    with open(STATE / "logs/graphify.log", "w") as out:
+        subprocess.Popen(["flock", str(STATE / "graphify.lock"), "nice", "-n", "19", "graphify", "update", ".", "--force"],
+                         cwd=MAIN_CHECKOUT, stdin=subprocess.DEVNULL, stdout=out, stderr=out, start_new_session=True)
 
 
 def record_progress(con, note):
