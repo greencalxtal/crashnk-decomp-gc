@@ -5863,3 +5863,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80187b64.cpp` | `__CARDFreeBlock` | 156 | 98.8 | register allocation swaps r8/r9 in the free loop (same logic) |
 | `sdk/sdk_80187b64.cpp` | `fn_801882C0` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
 | `sdk/sdk_80187b64.cpp` | `__CARDUpdateDir` | 196 | 93.7 | register allocation differs (r30/r31, r5/r6) (same logic) |
+| `auto/tu_086918.cpp` | `fn_1_86918` | 84 | 77.1 | register allocation differs from retail (same sequence as fn_1_89C84) |
