@@ -14716,6 +14716,9 @@ sdk/sdk_80196664.cpp:
 main/twins/t_801983e0.cpp:
 	.text       start:0x801983E0 end:0x80198428
 
+cri/cri_80198428.cpp:
+	.text       start:0x80198428 end:0x80198454
+
 main/twins/t_80198454.cpp:
 	.text       start:0x80198454 end:0x80198478
 
@@ -14728,17 +14731,32 @@ ig/igMeta_8019849C.cpp:
 main/twins/t_801984c0.cpp:
 	.text       start:0x801984C0 end:0x80198508
 
+cri/cri_80198508.cpp:
+	.text       start:0x80198508 end:0x801985E0
+
 main/twins/t_801985e0.cpp:
 	.text       start:0x801985E0 end:0x80198628
+
+cri/cri_80198628.cpp:
+	.text       start:0x80198628 end:0x8019865C
 
 main/twins/t_8019865c.cpp:
 	.text       start:0x8019865C end:0x8019877C
 
+cri/cri_8019877c.cpp:
+	.text       start:0x8019877C end:0x8019921C
+
 main/twins/t_8019921c.cpp:
 	.text       start:0x8019921C end:0x80199220
 
+cri/cri_80199220.cpp:
+	.text       start:0x80199220 end:0x80199270
+
 main/twins/t_80199270.cpp:
 	.text       start:0x80199270 end:0x8019927C
+
+cri/cri_8019927c.cpp:
+	.text       start:0x8019927C end:0x8019A1EC
 
 cri/cri_8019bf2c.cpp:
 	.text       start:0x8019BF2C end:0x8019BFA8
