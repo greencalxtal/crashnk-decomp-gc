@@ -5403,3 +5403,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801da69c.cpp` | `fn_801DA69C` | 244 | 56.8 | store order differs from retail (scheduling only), diffcheck same |
 | `cri/cri_801da860.cpp` | `fn_801DA860` | 120 | 55.3 | match, fn_801DA8D8=match |
 | `cri/cri_801da980.cpp` | `fn_801DA980` | 196 | 76.3 | r8 set for CFBFC differs (register liveness only), diffcheck same |
+| `cri/cri_801dab88.cpp` | `fn_801DAB88` | 244 | 93.8 | match |
