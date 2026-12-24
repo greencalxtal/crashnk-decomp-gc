@@ -4686,7 +4686,7 @@ rel/equiv_09ce48.cpp:
 rel/twins/t_09ceb4.cpp:
 	.text       start:0x0009CEB4 end:0x0009CEEC
 
-auto/tu_09ceec.cpp:
+rel/rel_9ceec.cpp:
 	.text       start:0x0009CEEC end:0x0009CF58
 
 rel/twins/t_09cf58.cpp:
