@@ -231,8 +231,7 @@ def run_side(qemu, world_img, unit_img, seeds, count, timeout):
     cmd = [qemu, "-cpu", "750", str(HARNESS), str(world_img), str(unit_img), str(seeds), "0", str(count - 1),
            str(timeout)]
     try:
-        r = subprocess.run(cmd, capture_output=True, # wall clock safety net only; trials are limited by CPU time in the harness
-                           timeout=600 + count * seeds * timeout / 1000 * 10)
+        r = subprocess.run(cmd, capture_output=True, timeout=60 + count * seeds * timeout / 1000 * 2)
         out, code = r.stdout, r.returncode
     except subprocess.TimeoutExpired as e:
         out, code = e.stdout or b"", "hang"
