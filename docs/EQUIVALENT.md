@@ -6481,3 +6481,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80130e40.cpp` | `fn_801310C4` | 316 | 87.7 | the list loop is written with reloads of the list pointer |
 | `ig/ig_80130e40.cpp` | `fn_8013120C` | 636 | 75.9 | the row lengths use sqrtf instead of the frsqrte Newton sequence |
 | `ig/ig_80130e40.cpp` | `fn_80131488` | 728 | 20.5 | the key insertions are written as one helper; the call order and the copies are the same |
+| `ig/ig_80130584.cpp` | `fn_80130584` | 456 | 77.1 | the stores of the vtables and the identity calls are scheduled differently; the object is built and destroyed the same way as fn_800FB788 |
