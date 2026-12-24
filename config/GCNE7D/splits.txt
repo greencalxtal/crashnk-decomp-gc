@@ -10800,6 +10800,9 @@ main/twins/t_80108af8.cpp:
 main/twins/t_80108d34.cpp:
 	.text       start:0x80108D34 end:0x80108D54
 
+ig/ig_80108d54.cpp:
+	.text       start:0x80108D54 end:0x80109070
+
 main/twins/t_80109070.cpp:
 	.text       start:0x80109070 end:0x80109080
 
