@@ -7034,3 +7034,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c8d40.cpp` | `fn_800C93D8` | 1780 | 87.4 | shared-string and refcount temporaries written explicitly, register allocation |
 | `ig/ig_800c1b14.cpp` | `fn_800C1B14` | 596 | 99.1 | retail keeps the new object in r30 across the field stores and the release order picks other registers; C is equivalent |
 | `ig/ig_800c20a4.cpp` | `fn_800C20A4` | 212 | 91.1 | the vptr load is scheduled before the argument loads (retail loads it into r12 last); same calls and values |
+| `auto/tu_0844d0.cpp` | `fn_1_84658` | 52 | 83.5 | index sum: retail computes the group base in r4 and adds entry first; mwcc reassociates the operands |
+| `auto/tu_0855f4.cpp` | `fn_1_855F4` | 420 | 84.5 | scheduling and register choice in the four unlock-count calls and the inlined award body |
+| `auto/tu_0855f4.cpp` | `fn_1_85798` | 268 | 99.0 | register allocation only (index and racer swap r29/r30) |
+| `auto/tu_0855f4.cpp` | `fn_1_85AA0` | 40 | 80.0 | scheduling: retail loads the member before saving LR |
+| `auto/tu_085d04.cpp` | `fn_1_85E48` | 496 | 86.7 | register allocation and string address computation (retail keeps the string base in a register) |
+| `auto/tu_0860d8.cpp` | `fn_1_860D8` | 48 | 78.3 | scheduling and the u8 to bool conversion of the callee result |
+| `auto/tu_086344.cpp` | `fn_1_86344` | 616 | 95.8 | register allocation (one-register shift of the loop variables) |
