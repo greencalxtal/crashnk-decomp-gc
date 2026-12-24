@@ -212,6 +212,17 @@ dol_a = unit.insert(dol, "cri/b.cpp", 0x1100, 0x1200)
 dol_ab = unit.insert(dol_a, "cri/d.cpp", 0x1300, 0x1400)
 assert unit.own_splits(dol, dol_ab, "cri/b.cpp", False) == dol_a
 
+# a new unit with only an .init range (sdk/os/__start.c) is placed by its address, not by a .text range
+init = "sdk/os/__start.c:\n\t.init       start:0x00001150 end:0x00001180\n"
+init_at = "Sections:\n\t.text  type:code\n\ncri/a.cpp:\n\t.text       start:0x00001000 end:0x00001100\n\n" \
+          "sdk/os/__start.c:\n\t.init       start:0x00001150 end:0x00001180\n\n" \
+          "cri/c.cpp:\n\t.text       start:0x00001200 end:0x00001300\n"
+assert unit.own_splits(dol, dol + "\n" + init, "sdk/os/__start.c", False) == init_at
+late = "sdk/os/__start.c:\n\t.init       start:0x00002000 end:0x00002030\n"
+assert unit.own_splits(dol, dol + "\n" + late, "sdk/os/__start.c", False).endswith(
+    "cri/c.cpp:\n\t.text       start:0x00001200 end:0x00001300\n\n" + late)
+assert "already" in message(unit.insert_block, dol + "\n" + init, "sdk/os/__start.c", [init.split("\n")[1]])
+
 free = splits(auto(0x1000, 0x1100), auto(0x1200, 0x1400))
 assert "free but has no auto/ block" in message(unit.carve, free, "auto/tu_001100.cpp", 0x1100, 0x1200)
 assert "overlaps" in message(unit.carve, splits(own(0x1100, 0x1200)), "auto/tu_001150.cpp", 0x1150, 0x1250)
