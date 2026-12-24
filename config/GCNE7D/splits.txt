@@ -12812,6 +12812,9 @@ png/png_80152748.cpp:
 main/twins/t_80152d74.cpp:
 	.text       start:0x80152D74 end:0x80152D7C
 
+png/png_80152d7c.cpp:
+	.text       start:0x80152D7C end:0x80152E24
+
 png/png_80154224.cpp:
 	.text       start:0x80154224 end:0x80154B30
 
