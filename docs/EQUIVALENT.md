@@ -5491,3 +5491,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d3e38.cpp` | `fn_801D3E38` | 2144 | 61.7 | structured C for the ring-buffer pump: copy loops and compare order differ from retail, not byte-matched |
 | `cri/cri_801d3e38.cpp` | `fn_801D4698` | 904 | 71.2 | ring-buffer header probe written with a shared ring search; compare order and register use differ from retail |
 | `cri/cri_801d3e38.cpp` | `fn_801D4A20` | 1868 | 66.4 | classifier with shared ring search helpers; compare order and register use differ from retail |
+| `ig/ig_8012bde8.cpp` | `fn_8012BDE8` | 456 | 97.2 | 93% of instructions exact; the remaining difference is the scheduling of the table base load (lbl_8021BEB0) relative to the fn_80056B18 call, which mwcc does not reproduce |
