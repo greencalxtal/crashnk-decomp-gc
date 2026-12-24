@@ -138,6 +138,17 @@ def struct_self_check():
         p = Path(d) / "m.cpp"
         p.write_text("struct B {\n    f32 m[3][4]; // 0x120\n    f32 n;\n};\n")
         assert a.parse_structs(p)["B"] == [(0x120, 48, "m"), (0x150, 4, "n")]
+    # array counts written as constant expressions, incl. function-pointer arrays
+    with tempfile.TemporaryDirectory() as d:
+        p = Path(d) / "e.cpp"
+        p.write_text("struct C {\n    u32 a; // 0x0\n"
+                     "    u8 pad[0x160 - 0x14C]; // 0x14C\n"
+                     "    u32 b;\n    void (*hk[2 * 3])(int);\n};\n")
+        assert a.parse_structs(p)["C"] == [(0, 4, "a"), (0x14C, 20, "pad"),
+                                           (0x160, 4, "b"), (0x164, 24, "hk")], \
+            a.parse_structs(p)["C"]
+    assert a.const_int("0x160 - 0x14C") == 20 and a.const_int("(1 << 4) + 2") == 18
+    assert a.const_int("1 / 0") is None and a.const_int("sizeof(x)") is None
     assert a.operand_symbols('r3, "@stringBase0"@ha') == []
     assert a.operand_symbols('r3, "foo"@ha') == ["foo"]
     print("audit_equiv struct self-check: ok")

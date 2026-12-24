@@ -57,6 +57,7 @@ must be current.
 import argparse
 import ast
 import json
+import operator
 import re
 import subprocess
 import sys
@@ -398,12 +399,35 @@ TYPE_SIZE = {
 }
 
 
+def const_int(expr):
+    """Value of a constant integer expression such as `0x160 - 0x14C`, else None."""
+    ops = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+           ast.FloorDiv: operator.floordiv, ast.LShift: operator.lshift,
+           ast.RShift: operator.rshift, ast.BitOr: operator.or_, ast.BitAnd: operator.and_}
+
+    def ev(n):
+        if isinstance(n, ast.Constant) and type(n.value) is int:
+            return n.value
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, (ast.USub, ast.UAdd)):
+            v = ev(n.operand)
+            return -v if isinstance(n.op, ast.USub) else v
+        if isinstance(n, ast.BinOp) and type(n.op) in ops:
+            return ops[type(n.op)](ev(n.left), ev(n.right))
+        raise ValueError(expr)
+
+    try:
+        return ev(ast.parse(expr.strip(), mode="eval").body)
+    except (SyntaxError, ValueError, TypeError, ZeroDivisionError, KeyError):
+        return None
+
+
 def parse_structs(path):
     """struct name -> sorted [(offset, size, field)] from one source file.
 
     Field offsets come from the explicit `// 0xNN` comments the units use;
     otherwise the fields are laid out cumulatively. Unknown types count as
-    one word, arrays multiply by their count."""
+    one word, arrays multiply by their count (the count may be a constant
+    expression such as `[0x160 - 0x14C]`)."""
     text = path.read_text(errors="ignore")
     structs = {}
     for m in re.finditer(r"struct (\w+) \{(.*?)\n\};", text, re.S):
@@ -419,15 +443,16 @@ def parse_structs(path):
             # function pointer `void (*dtor)(void*, s16);`, array `void (*hooks[2])(int);`
             fp = re.match(
                 r"[\w\s:*]+?\(\s*\*\s*(?P<fname>\w+)\s*"
-                r"(?:\[\s*(?P<icount>0x[0-9A-Fa-f]+|\d+)\s*\])?\s*\)\s*\([^;]*\)\s*"
-                r"(?:\[\s*(?P<ocount>0x[0-9A-Fa-f]+|\d+)\s*\])?;", decl)
+                r"(?:\[\s*(?P<icount>[^\[\]]+?)\s*\])?\s*\)\s*\([^;]*\)\s*"
+                r"(?:\[\s*(?P<ocount>[^\[\]]+?)\s*\])?;", decl)
             if fp:
                 typ, fld = "*", fp["fname"]
-                count = fp["icount"] or fp["ocount"]
+                dim = fp["icount"] or fp["ocount"]
+                count = f"[{dim}]" if dim else None
             else:
                 fm = re.match(
                     r"(?P<type>[\w:]+(?:\s*\*)*)\s*(?P<name>\w+)"
-                    r"(?P<count>(?:\s*\[\s*(?:0x[0-9A-Fa-f]+|\d+)\s*\])*);", decl)
+                    r"(?P<count>(?:\s*\[[^\[\]]+\])*);", decl)
                 if not fm:
                     continue
                 typ, fld, count = fm["type"].replace(" ", ""), fm["name"], fm["count"]
@@ -437,8 +462,11 @@ def parse_structs(path):
                 size = TYPE_SIZE.get(typ)
             if size is None:
                 size = 4
-            for dim in re.findall(r"0x[0-9A-Fa-f]+|\d+", count or ""):
-                size *= int(dim, 0)
+            dims = [const_int(d) for d in re.findall(r"\[([^\[\]]+)\]", count or "")]
+            if None in dims:
+                continue
+            for dim in dims:
+                size *= dim
             if cm:
                 off = int(cm[1], 16)
             fields.append((off, size, fld))
