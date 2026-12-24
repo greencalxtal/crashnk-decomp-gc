@@ -1268,6 +1268,7 @@ config.libs = [
             Object(Matching, "ig/igMeta_800231E0.cpp"),
             Object(Matching, "ig/igMeta_80023208.cpp"),
             Object(Matching, "ig/igMeta_80023314.cpp"),
+            Equivalent("ig/ig_800233b0.cpp"),
             Object(Matching, "ig/igMeta_800234A0.cpp"),
             Object(Matching, "ig/igMeta_80023710.cpp"),
             Object(Matching, "ig/igMeta_800239D4.cpp"),
