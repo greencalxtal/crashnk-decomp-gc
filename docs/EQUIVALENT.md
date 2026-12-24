@@ -5581,3 +5581,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801de318.cpp` | `fn_801DE5BC` | 208 | 78.4 | two-slot loop written with the same calls; register reuse differs |
 | `cri/cri_801de318.cpp` | `mwl_convPtypeFromSFD` | 564 | 50.1 | 64-bit products and divides as __div2i calls; retail uses mulhw/mulhwu pairs and different branch order |
 | `cri/cri_801de318.cpp` | `fn_801DE9E8` | 1036 | 82.0 | same control flow and calls; register use differs (retail sets r6 for the mwl call) |
+| `cri/cri_801dee8c.cpp` | `mwPlyLinkStm` | 168 | 93.8 | same state byte and error flow; retail branch layout and register use differ |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF34` | 44 | 94.5 | same null check and call; register use differs |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF60` | 44 | 94.5 | same compare with 3 as a boolean; retail uses subfic/cntlzw, C uses == |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF8C` | 468 | 76.4 | same checks, logs and calls in the same order; retail merges the error exits with shared branch targets, C repeats the checks |
