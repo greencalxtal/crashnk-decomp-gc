@@ -6476,3 +6476,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800381c4.cpp` | `fn_800381C4` | 404 | 87.0 | release order around the null checks differs from retail (90 insns) |
 | `ig/ig_800386c4.cpp` | `fn_800386C4` | 352 | 78.1 | refcount release and null-check layout differ from retail (78 %) |
 | `ig/ig_8003a270.cpp` | `fn_8003A270` | 196 | 89.6 | temporary register order differs from retail (90 %) |
+| `ig/ig_800392f8.cpp` | `fn_800392F8` | 92 | 72.7 | the incoming r4 is reloaded before the vtable call (ours overwrites it, retail passes it through) |
