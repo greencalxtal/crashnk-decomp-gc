@@ -5397,3 +5397,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c2e80.cpp` | `fn_800C2E80` | 340 | 83.4 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
 | `ig/ig_800c2e80.cpp` | `fn_800C2FD4` | 708 | 83.0 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
 | `ig/ig_800c344c.cpp` | `fn_800C344C` | 2968 | 90.4 | mwcc register allocation differs (r27/r30 vs r28/r31 for the field and meta pointers); zero vector for fn_800AEF1C loads through another register, and one li immediate sequence is scheduled differently; calls, field indices, stores and cached globals are in retail order |
+| `auto/tu_0330c4.cpp` | `fn_1_330C4` | 116 | 84.1 | same stores to the same offsets, but mwcc orders the lis/li constant loads and the self copies differently (retail keeps an extra mr r11,r31); scheduling only |
