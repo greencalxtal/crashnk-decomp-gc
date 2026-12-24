@@ -5378,3 +5378,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801496e4.cpp` | `fn_801496E4` | 436 | 88.0 | the probe is built and torn down in the retail order, but the aligned addic. and the r5/r6 argument registers for fn_800590E4 differ |
 | `ig/ig_80149a30.cpp` | `fn_80149A30` | 204 | 93.7 | mwcc keeps the table address in a register and rematerialises lis/addi per use; same calls, global init and stores |
 | `ig/ig_80149b3c.cpp` | `fn_80149B3C` | 344 | 87.2 | probe frame and register order differ from retail; same stores, four releases and free, same returned slot |
+| `ig/ig_80149e2c.cpp` | `fn_80149E2C` | 600 | 97.9 | address constants are rematerialised per use (lis/addi) and the lazy-init branch layout differs; same six meta field stores and final call |
