@@ -5509,3 +5509,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_06dca4.cpp` | `fn_1_6DCA4` | 312 | 72.9 | same calls and offsets; mwcc orders the loop branches and li differently |
 | `auto/tu_06df18.cpp` | `fn_1_6DF18` | 124 | 66.1 | retail keeps the table base in r31 across four calls; mwcc reloads it per call |
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
+| `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
+| `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
