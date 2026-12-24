@@ -279,7 +279,26 @@ def vtable_far_mtctr_self_check():
     print("audit_equiv far mtctr self-check: ok")
 
 
+def variadic_base_reg_self_check():
+    # retail keeps a global's address in r7 to load r3; ours uses another register
+    def diffs(*setup):
+        retail = seq(("addi", "r7,r4,0"), ("lwz", "r3,4(r7)"), *setup, ("bl", "f"))
+        ours = seq(("lwz", "r3,4(r3)"), ("bl", "f"))
+        retail[-1].call = ours[-1].call = "f"
+        return a.arg_reg_diffs(retail, ours)
+
+    params, a.callee_params = a.callee_params, lambda name: set(range(4, 11))
+    try:
+        assert diffs(("crclr", "cr1eq")) == []
+        assert diffs()  # not variadic: it may be a pointer argument
+        assert diffs(("mr", "r0,r7"), ("crclr", "cr1eq"))  # also read as a value
+    finally:
+        a.callee_params = params
+    print("audit_equiv variadic base register self-check: ok")
+
+
 if __name__ == "__main__":
+    variadic_base_reg_self_check()
     vtable_far_mtctr_self_check()
     main()
     unit_filter_self_check()
