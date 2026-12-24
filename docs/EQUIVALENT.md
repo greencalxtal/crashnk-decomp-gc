@@ -5572,3 +5572,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
 | `rel/rel_2919c0.cpp` | `fn_1_2919C0` | 1648 | 94.4 | shape factory: same calls, branches, fields and constants (411 vs 412 instr); retail stacks the case-2 identity transform below the other frames, keeps an extra copy of the case-4 allocation (mr r31,r3), interleaves the 12-word block copy differently, and colours r28/r31 and f29-f31 otherwise; diffcheck cannot run it (paired-single prologue) |
+| `auto/tu_112544.cpp` | `fn_1_11259C` | 2228 | 43.0 | same calls, field offsets and float expressions as retail; mwcc keeps the matrix temporaries in other stack slots and schedules the float math differently, and the dead retail stores of the unused locals are not emitted |
+| `auto/tu_112544.cpp` | `fn_1_112E50` | 344 | 81.2 | retail r7 holds the leftover tick value from the fn_1_112FA8 path; no argument, the callee takes only r3 |
+| `auto/tu_112544.cpp` | `fn_1_112FA8` | 232 | 96.5 | one register swap and one extra move in the widget sync (94.9 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_113090` | 156 | 94.7 | one register swap and one extra move in the widget sync (92.5 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_11312C` | 232 | 93.8 | register allocation of the loop body differs (70 % exact); the loop is the same calls in the same order |
+| `auto/tu_112544.cpp` | `fn_1_113268` | 112 | 85.2 | return 1 is set after the three stores instead of before them (scheduling only) |
+| `auto/tu_112544.cpp` | `fn_1_1132D8` | 164 | 64.5 | retail stores the vector to outB and negates it from memory; we negate in registers (same values, no aliasing) |
