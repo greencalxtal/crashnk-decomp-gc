@@ -7041,3 +7041,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_11337c.cpp` | `fn_1_11337C` | 312 | 76.7 | retail copies the camera row through several Vec4 temporaries |
 | `auto/tu_11337c.cpp` | `fn_1_11351C` | 192 | 95.5 | register allocation only |
 | `auto/tu_113628.cpp` | `fn_1_113628` | 380 | 79.3 | slot loop induction variables and vtable stores scheduled differently |
+| `auto/tu_1137a8.cpp` | `fn_1_11386C` | 620 | 98.3 | string table base is reloaded once; register allocation |
+| `auto/tu_1137a8.cpp` | `fn_1_113B70` | 348 | 80.7 | stack vector copies and loop registers differ |
+| `auto/tu_1137a8.cpp` | `fn_1_113CCC` | 484 | 84.0 | index search loop and vector copy compile differently |
+| `auto/tu_1137a8.cpp` | `fn_1_113F64` | 304 | 55.3 | loop bound and start flag are materialised differently |
