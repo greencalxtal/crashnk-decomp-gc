@@ -5852,3 +5852,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_801485d8.cpp` | `fn_801485D8` | 172 | 96.2 | register allocation in the reverse search loop |
 | `ig/ig_801485d8.cpp` | `fn_80148684` | 48 | 99.2 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_801488c4.cpp` | `fn_801488C4` | 124 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
