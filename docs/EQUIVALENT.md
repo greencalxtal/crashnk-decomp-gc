@@ -5689,3 +5689,15 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a5350.cpp` | `fn_801A53D8` | 36 | 74.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
 | `cri/cri_801a5350.cpp` | `fn_801A5674` | 536 | 83.5 | retail loads lbl_801E981C into r3 and drops it, and orders the table copy and thread-stack addis differently; same calls and stores, audit clean |
 | `cri/cri_801a58ac.cpp` | `fn_801A5B6C` | 108 | 90.4 | retail keeps the current thread in r30 across the suspend call and orders the savedPriority reload after it differently; same calls, audit clean |
+| `auto/tu_077cac.cpp` | `fn_1_77CAC` | 8 | 0.0 | retail tail-calls fn_1_77C70 with b, mwcc emits bl and a frame |
+| `auto/tu_077cac.cpp` | `fn_1_77CB4` | 100 | 83.7 | register assignment and store order differ from retail; diffcheck same |
+| `auto/tu_077cac.cpp` | `fn_1_77D18` | 236 | 85.1 | register assignment and vcall reload order differ from retail; diffcheck same |
+| `auto/tu_077e6c.cpp` | `fn_1_77E6C` | 564 | 87.2 | register assignment and call scheduling differ from retail; diffcheck cannot run (reader pointer segv on random input), checked by hand against the asm |
+| `auto/tu_0780b4.cpp` | `fn_1_780B4` | 1448 | 82.3 | retail word stores kept in retail order, register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
+| `auto/tu_078728.cpp` | `fn_1_78728` | 184 | 99.3 | retail int-to-float and float-to-int steps use lfd/fsubs/fctiwz, here plain casts (same values); register assignment differs; diffcheck same |
+| `auto/tu_07881c.cpp` | `fn_1_7881C` | 8 | 0.0 | retail tail-calls fn_1_78728 with b, mwcc emits bl; diffcheck same |
+| `auto/tu_07894c.cpp` | `fn_1_7894C` | 284 | 99.9 | register assignment and call scheduling differ from retail; diffcheck same |
+| `auto/tu_078a7c.cpp` | `fn_1_78A7C` | 500 | 67.9 | sqrt is sqrtf instead of the frsqrte refinement (last-bit differences possible), register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
+| `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
+| `auto/tu_078d00.cpp` | `fn_1_78D00` | 8 | 0.0 | retail tail-calls fn_1_78CC4 with b, mwcc emits bl; diffcheck same |
+| `auto/tu_078e30.cpp` | `fn_1_78E30` | 476 | 92.8 | loop offsets folded differently and register assignment differs from retail; diffcheck same |
