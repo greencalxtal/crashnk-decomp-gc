@@ -6384,3 +6384,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80146f6c.cpp` | `fn_80146F6C` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
 | `ig/ig_80147058.cpp` | `fn_80147058` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
 | `ig/ig_80147130.cpp` | `fn_80147130` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
+| `auto/tu_13545c.cpp` | `fn_1_135518` | 340 | 93.6 | retail keeps the handle release order with extra dead tests; 4 instructions differ in the slot loop register use |
