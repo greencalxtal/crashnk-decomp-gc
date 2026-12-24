@@ -6476,3 +6476,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80130964.cpp` | `fn_80130C3C` | 68 | 75.3 | the comparison chain is ordered differently |
 | `ig/ig_80130964.cpp` | `fn_80130C80` | 204 | 87.8 | the loop re-reads the vtable; the registers of the temporary matrix differ |
 | `ig/ig_80130d88.cpp` | `fn_80130D88` | 88 | 85.2 | the temporary matrix sits in another stack slot |
+| `ig/ig_80130e40.cpp` | `fn_80130E4C` | 300 | 78.5 | the 64-bit division goes through a C declaration of __div2u and a C remainder instead of the 32-bit multiply sequence |
+| `ig/ig_80130e40.cpp` | `fn_80130F78` | 292 | 87.2 | the dot product is written in C order; retail uses fmadds |
+| `ig/ig_80130e40.cpp` | `fn_801310C4` | 316 | 87.7 | the list loop is written with reloads of the list pointer |
+| `ig/ig_80130e40.cpp` | `fn_8013120C` | 636 | 75.9 | the row lengths use sqrtf instead of the frsqrte Newton sequence |
+| `ig/ig_80130e40.cpp` | `fn_80131488` | 728 | 20.5 | the key insertions are written as one helper; the call order and the copies are the same |
