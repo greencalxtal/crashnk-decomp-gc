@@ -7175,3 +7175,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011de34.cpp` | `fn_8011E054` | 1056 | 84.4 | same calls, dot product, epsilon test, 16-product scaling and 16 matrix stores checked against the asm; differs in FPR allocation and scheduling (retail uses paired-single saves of f22-f31) |
 | `ig/ig_8011de34.cpp` | `fn_8011E474` | 756 | 88.6 | same call sequence, loop, stack-top lookup and pool growth checked against the asm; differs in register allocation and saved-register count |
 | `ig/ig_8011de34.cpp` | `fn_8011EA48` | 840 | 83.5 | same releases in the same order with the same vtable stores; retail is longer because member destructors null-check each member address (addic.), which is never null |
+| `ig/ig_8011ef28.cpp` | `fn_8011EF28` | 1008 | 92.3 | same field indices, shared defaults, flag bytes and two vectors checked against the asm; differs in constant loading and register allocation |
+| `ig/ig_8011ef28.cpp` | `fn_8011F318` | 1312 | 65.7 | same virtual calls, arguments and stores in order checked against the asm; statics past lbl_80240E98 are addressed through lbl_80241318 (same addresses) instead of one base register |
