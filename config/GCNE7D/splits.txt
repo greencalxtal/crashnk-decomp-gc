@@ -8051,6 +8051,9 @@ main/twins/t_800c2cb0.cpp:
 main/twins/t_800c2cfc.cpp:
 	.text       start:0x800C2CFC end:0x800C2D0C
 
+ig/ig_800c2e80.cpp:
+	.text       start:0x800C2E80 end:0x800C3298
+
 main/twins/t_800c3298.cpp:
 	.text       start:0x800C3298 end:0x800C32A4
 
@@ -8065,6 +8068,9 @@ main/twins/t_800c33f0.cpp:
 
 main/twins/t_800c343c.cpp:
 	.text       start:0x800C343C end:0x800C344C
+
+ig/ig_800c344c.cpp:
+	.text       start:0x800C344C end:0x800C3FE4
 
 main/twins/t_800c3fe4.cpp:
 	.text       start:0x800C3FE4 end:0x800C4030

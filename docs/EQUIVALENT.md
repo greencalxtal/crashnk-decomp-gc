@@ -5372,3 +5372,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e4294.cpp` | `fn_1_2E4534` | 904 | 92.7 | register allocation and block order differ (6 register swaps, 11 full mismatches); same results on the random trials |
 | `auto/tu_2e4294.cpp` | `fn_1_2E48BC` | 716 | 85.8 | register allocation and block order differ (11 full mismatches); retail uses paired-single psq save, so diffcheck cannot run it |
 | `auto/tu_2e4294.cpp` | `fn_1_2E4B88` | 1364 | 67.2 | loop body register allocation and float scheduling differ (93 register swaps, 56 missing); retail uses paired-single psq save, so diffcheck cannot run it |
+| `ig/ig_800c2e80.cpp` | `fn_800C2E80` | 340 | 83.4 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
+| `ig/ig_800c2e80.cpp` | `fn_800C2FD4` | 708 | 83.0 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
