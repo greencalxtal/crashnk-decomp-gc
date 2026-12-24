@@ -14743,6 +14743,9 @@ cri/cri_80198628.cpp:
 main/twins/t_8019865c.cpp:
 	.text       start:0x8019865C end:0x8019877C
 
+cri/cri_8019877c.cpp:
+	.text       start:0x8019877C end:0x8019921C
+
 main/twins/t_8019921c.cpp:
 	.text       start:0x8019921C end:0x80199220
 

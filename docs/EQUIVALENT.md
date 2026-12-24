@@ -7151,3 +7151,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80111284.cpp` | `fn_80111C4C` | 156 | 99.5 | register differences only; same loop, virtual calls and field-offset lookup |
 | `ig/ig_80111284.cpp` | `fn_80111CE8` | 168 | 99.8 | measured: 40 of 42 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80110b18.cpp` | `fn_80110C10` | 292 | 98.8 | measured: 58 of 73 retail instructions equal, 13 differ in registers, 2 in opcode; diffcheck same |
+| `cri/cri_8019877c.cpp` | `fn_801987B0` | 656 | 93.0 | measured: 76 of 164 retail instructions equal, 64 differ in registers, 22 in operands, 5 extra, 2 missing; diffcheck same |
+| `cri/cri_8019877c.cpp` | `fn_80198A40` | 616 | 95.3 | measured: 92 of 154 retail instructions equal, 60 differ in registers, 2 extra, 2 missing; diffcheck same |
+| `cri/cri_8019877c.cpp` | `fn_80198CA8` | 520 | 87.3 | measured: 107 of 130 retail instructions equal, 11 differ in registers, 3 in operands, 3 in opcode, 6 extra, 6 missing; diffcheck same |
+| `cri/cri_8019877c.cpp` | `fn_80198EB0` | 248 | 97.5 | measured: 36 of 62 retail instructions equal, 26 differ in registers; diffcheck same |
+| `cri/cri_8019877c.cpp` | `ADXB_DecodeHeader` | 508 | 84.2 | measured: 82 of 127 retail instructions equal, 25 differ in registers, 10 in operands, 3 in opcode, 10 extra, 7 missing; diffcheck same |
