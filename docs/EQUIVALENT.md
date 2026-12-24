@@ -5308,3 +5308,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
 | `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 75.2 | retail loads the type-table offset before the NULL test (C reads it only for a valid object and returns 0 for NULL); register allocation and store order differ |
 | `ig/ig_800eaedc.cpp` | `fn_800EAEDC` | 524 | 96.8 | retail passes only the high half of lbl_80213080 as the name argument of fn_80056B18 (kept as is); load and store order differ slightly |
+| `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | retail reads the type-table offset before testing the object and passes a NULL object to fn_800EB40C; C reads the field only for a valid object (returns 0 for NULL); register allocation differs |
+| `ig/ig_800eb340.cpp` | `fn_800EB40C` | 532 | 78.1 | register allocation and branch layout differ; the same release sequence |
