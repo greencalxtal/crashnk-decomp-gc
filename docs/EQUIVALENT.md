@@ -5955,3 +5955,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800fb190.cpp` | `fn_800FB310` | 500 | 97.3 | register allocation in list loops |
 | `ig/ig_800fb190.cpp` | `fn_800FB504` | 532 | 70.2 | retail smart pointer temporaries on the stack |
 | `ig/ig_800fb72c.cpp` | `fn_800FB788` | 352 | 87.4 | retail class destructor chain |
+| `ig/ig_800fbb54.cpp` | `fn_800FBB54` | 104 | 82.2 | register use and store order |
+| `ig/ig_800fbb54.cpp` | `fn_800FBBBC` | 2108 | 60.4 | register allocation, inline vector math and stack layout |
