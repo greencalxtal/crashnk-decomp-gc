@@ -3960,7 +3960,6 @@ _rel_lib["objects"] += [
     Object(Matching, "auto/tu_138b4c.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_138e64.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b3398.cpp", src_dir="src/rel"),
-    Equivalent("auto/tu_2b3e04.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_030de4.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_030e98.cpp", src_dir="src/rel"),
 ]
@@ -5427,6 +5426,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2ea99c.cpp", cflags=cflags_rel_speed_stmw),
     Equivalent("rel/rel_2ed2d0.cpp", cflags=cflags_rel_speed_stmw),
     Equivalent("rel/rel_281954.cpp"),
+    Equivalent("rel/rel_2919c0.cpp", cflags=cflags_rel_speed),
 ]
 _engine_lib["objects"] += [
     Object(Matching, "ig/igMeta_8001C204.cpp"),
@@ -5570,6 +5570,7 @@ _engine_lib["objects"] += [
     Equivalent("ig/ig_801431f0.cpp"),
     Object(Matching, "ig/ig_801433c0.cpp"),
     Equivalent("ig/ig_80143578.cpp"),
+    Object(Matching, "ig/ig_8006c140.cpp"),
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
