@@ -5404,3 +5404,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2de64c.cpp` | `fn_1_2DE888` | 1464 | 58.0 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ |
 | `auto/tu_2de64c.cpp` | `fn_1_2DEE40` | 820 | 90.0 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ |
 | `auto/tu_2de64c.cpp` | `fn_1_2DF174` | 2256 | 77.1 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ; search and loop index folded differently |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CCE8` | 140 | 60.1 | atof: register allocation and range-check code shape differ |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CD74` | 188 | 70.3 | strtod: range-check code shape differs; the diffcheck end-pointer diff is a harness limit (stub fill writes through a leftover stack pointer in a register at __dec2num) |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CE30` | 4108 | 0.0 | __strtold: state machine rewritten in C, hex mantissa converted by halves (no __cvt_ull_dbl in the DOL) |

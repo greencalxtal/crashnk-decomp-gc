@@ -426,7 +426,8 @@ extern "C" double fn_8007CE30(int max_width, int (*ReadProc)(void*, int, int), v
 		} else if (mant == 0) {
 			v = 0.0;
 		} else {
-			v = scale2((double)mant, bexp);
+			// by halves: the retail DOL has no __cvt_ull_dbl; the sum rounds once
+			v = scale2((double)(unsigned long)(mant >> 32) * 4294967296.0 + (double)(unsigned long)mant, bexp);
 			if (v < DBL_MIN_VAL) {
 				*overflow = 1;
 			}
