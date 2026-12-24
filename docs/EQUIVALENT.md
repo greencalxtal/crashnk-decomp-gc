@@ -5409,3 +5409,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
 | `ig/ig_801679bc.cpp` | `fn_80167A5C` | 664 | 97.0 | retail keeps the flag in r31 and the holder in r30 (mwcc allocates them the other way round); the dead address tests before each release are emitted as extra compares only in part |
 | `ig/ig_80167e94.cpp` | `fn_80167E94` | 1112 | 98.8 | the table base and each cached global are materialised per use (lis/addi pairs), retail keeps them in registers, so the branch offsets differ; 98.8 percent objdiff, behaviour identical |
+| `cri/cri_801d3e38.cpp` | `fn_801D3E38` | 2144 | 61.7 | structured C for the ring-buffer pump: copy loops and compare order differ from retail, not byte-matched |
+| `cri/cri_801d3e38.cpp` | `fn_801D4698` | 904 | 71.2 | ring-buffer header probe written with a shared ring search; compare order and register use differ from retail |
+| `cri/cri_801d3e38.cpp` | `fn_801D4A20` | 1868 | 66.4 | classifier with shared ring search helpers; compare order and register use differ from retail |
