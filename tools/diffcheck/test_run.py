@@ -35,4 +35,12 @@ assert sum(len(x) + 1 for x in lines) <= run.MAX_OUTPUT + 1
 assert run.unit_key("rel/auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
 assert run.unit_key("auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
 assert run.unit_key("rel/rel_20f50.cpp") == "rel/rel_20f50.cpp"
+# the .cpp suffix is optional; unknown names are rejected instead of silently reading nothing
+assert run.unit_key("cri/cri_801a8300") == "cri/cri_801a8300.cpp"
+assert run.unit_key("rel/rel_20f50") == "rel/rel_20f50.cpp"
+try:
+    run.unit_key("cri/cri_nope")
+    raise AssertionError("unknown unit accepted")
+except SystemExit:
+    pass
 print("diffcheck run self-check OK")
