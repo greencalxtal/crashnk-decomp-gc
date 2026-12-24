@@ -5332,3 +5332,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dd56c.cpp` | `fn_801DE098` | 308 | 16.9 | pool init same, retail zeroing is an unrolled 32-word loop, here memset |
 | `cri/cri_801dd56c.cpp` | `fn_801DE1CC` | 136 | 90.3 | product compare in doubles from signed ints, retail uses the 0x8000 xor bias with lfd, same result |
 | `cri/cri_801dd56c.cpp` | `fn_801DE254` | 196 | 7.7 | word copy as plain loop, retail unrolled 16-word blocks, same n words copied |
+| `auto/tu_2e4294.cpp` | `fn_1_2E4308` | 556 | 83.4 | loop and branch block layout differs from retail (stmw/savegpr frame, extra and missing blocks); same results on the random trials, not matched |
+| `auto/tu_2e4294.cpp` | `fn_1_2E4534` | 904 | 92.7 | register allocation and block order differ (6 register swaps, 11 full mismatches); same results on the random trials |
+| `auto/tu_2e4294.cpp` | `fn_1_2E48BC` | 716 | 85.8 | register allocation and block order differ (11 full mismatches); retail uses paired-single psq save, so diffcheck cannot run it |
+| `auto/tu_2e4294.cpp` | `fn_1_2E4B88` | 1364 | 67.2 | loop body register allocation and float scheduling differ (93 register swaps, 56 missing); retail uses paired-single psq save, so diffcheck cannot run it |
