@@ -5660,3 +5660,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_0adddc.cpp` | `fn_1_ADDDC` | 96 | 82.9 | loop is written as plain for; retail keeps the count and item base in callee-saved registers and reloads them, mwcc register allocation differs (82.9 %) |
 | `auto/tu_0ade60.cpp` | `fn_1_ADE60` | 176 | 63.3 | the three register-object calls compute the handle and dso addresses from the base register in a different order (addi folding); same stores and calls |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE06C` | 716 | 88.1 | lazy-init branches and the config loop are the same calls and stores; mwcc orders the vtable loads and the refcount updates differently (88.1 %) |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE338` | 476 | 84.1 | the release sequence matches in calls and stores; register allocation and the order of the two repeated release checks differ (84.1 %) |
