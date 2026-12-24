@@ -114,13 +114,10 @@ void ADXF_Stop(AdxF* f) {
     lbl_8026CD3C.cmd3++;
     hpush(3, 0, lbl_8026CD3C.cmd3, f, -1, (void*)-1);
     if (!f) return;
+    // only a handle that is reading is cancelled here; the others just get cleared below
     if (f->stat == 2) {
         lbl_8026CD3C.cmd5++;
         hpush(5, 0, lbl_8026CD3C.cmd5, f, -1, (void*)-1);
-    }
-    if (f->stat == 3) {
-        f->stat = 1;
-    } else if (f->stat != 1) {
         if (!f->stm) {
             fn_8019E588(lbl_801E9AA8);
         } else {
