@@ -25,9 +25,11 @@ static void releaseRef(void* p) {
     }
 }
 
+#pragma dont_inline on
 extern "C" void* fn_800FA804(igU32* field) {
     return (void*)(*field - 8);
 }
+#pragma dont_inline reset
 
 extern "C" void* fn_800FA5A8(void) {
     igU8* obj = (igU8*)__nw__8igObjectFUlP12igMemoryPool(0xAC, 0);
