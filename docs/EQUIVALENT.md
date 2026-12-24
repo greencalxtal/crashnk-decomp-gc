@@ -5660,3 +5660,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_1353fc.cpp` | `fn_1_135410` | 28 | 98.3 | mwcc schedules the two lfs loads as f1 then f0 (retail f0 then f1); same loads and stores, so equivalent |
 | `auto/tu_105714.cpp` | `fn_1_105714` | 488 | 88.9 | format string is a literal (same bytes as lbl_1_data_15A30, audit sees no data reference); register allocation differs from retail |
+| `auto/tu_1340a0.cpp` | `fn_1_1340A0` | 4920 | 99.7 | f1/f2 load order and fmr f3/f4 in three Vec4 constructions, and the scheduling around the 0x3D0 store; 98.5% aligned |
