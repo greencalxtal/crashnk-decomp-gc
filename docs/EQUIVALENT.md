@@ -6748,3 +6748,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_043154.cpp` | `fn_1_43154` | 188 | 90.2 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
 | `auto/tu_043154.cpp` | `fn_1_43210` | 312 | 80.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
 | `auto/tu_043154.cpp` | `fn_1_43390` | 276 | 99.1 | register choice and scheduling |
+| `auto/tu_0434d4.cpp` | `fn_1_434D4` | 72 | 96.7 | scheduling of the flag computation |
+| `auto/tu_0434d4.cpp` | `fn_1_4354C` | 528 | 93.2 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_0434d4.cpp` | `fn_1_4375C` | 660 | 85.0 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_0434d4.cpp` | `fn_1_43A30` | 288 | 71.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
