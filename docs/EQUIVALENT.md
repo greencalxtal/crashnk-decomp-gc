@@ -5733,3 +5733,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
+| `auto/tu_07a2c4.cpp` | `fn_1_7A2C4` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
