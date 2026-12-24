@@ -5733,3 +5733,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
+| `cri/cri_801b6b5c.cpp` | `fn_801B6B5C` | 472 | 63.8 | retail reloads self+0x12D0 after storing it (same value, elided here); register allocation and tail shape differ (63.8 % objdiff) |
+| `cri/cri_801b6b5c.cpp` | `fn_801B6D34` | 1624 | 16.6 | retail reloads self+0x12D0 after storing it; diffcheck cannot run it (every trial faults on the harness heap-slot self, both sides alike); register use differs (16.6 % objdiff) |
+| `cri/cri_801b6b5c.cpp` | `fn_801B738C` | 176 | 79.3 | fn_801AA508 result and vtable calls in retail order; register use differs (79.3 % objdiff) |
+| `cri/cri_801b6b5c.cpp` | `fn_801B743C` | 1944 | 85.2 | tag dispatch uses one shared range loop where retail repeats it per tag; spills differ (85.2 % objdiff) |
