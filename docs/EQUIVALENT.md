@@ -6375,3 +6375,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `cri/cri_801acd18.cpp` | `fn_801ACD18` | 12 | 33.3 | empty stub, retail only sets cr0 for the caller |
+| `cri/cri_801acd18.cpp` | `fn_801ACD24` | 20 | 59.0 | returns lbl_8022D6E0 via a different address load than retail |
+| `cri/cri_801acd18.cpp` | `fn_801ACD38` | 88 | 82.3 | strncpy into the shared msg buffer, retail uses different register allocation |
