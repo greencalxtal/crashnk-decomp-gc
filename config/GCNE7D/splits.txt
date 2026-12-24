@@ -12494,6 +12494,9 @@ ig/ig_80146ae0.cpp:
 main/twins/t_80146bd4.cpp:
 	.text       start:0x80146BD4 end:0x80146BDC
 
+ig/ig_80146bdc.cpp:
+	.text       start:0x80146BDC end:0x80146CB4
+
 main/twins/t_80146cb4.cpp:
 	.text       start:0x80146CB4 end:0x80146CBC
 
