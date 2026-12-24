@@ -6231,3 +6231,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
 | `ig/ig_8004c1a4.cpp` | `fn_8004C1A4` | 112 | 99.6 | x |
 | `ig/ig_8004c214.cpp` | `fn_8004C214` | 88 | 89.3 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004c29c.cpp` | `fn_8004C29C` | 332 | 72.8 | same calls and stores as retail; register temporaries and branch layout differ |
