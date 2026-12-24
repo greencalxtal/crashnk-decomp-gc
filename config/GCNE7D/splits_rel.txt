@@ -22165,7 +22165,10 @@ rel/twins/t_2bb1b4.cpp:
 	.text       start:0x002BB1B4 end:0x002BB204
 
 auto/tu_2bb204.cpp:
-	.text       start:0x002BB204 end:0x002BD100
+	.text       start:0x002BB204 end:0x002BCE6C
+
+auto/tu_2bce6c.cpp:
+	.text       start:0x002BCE6C end:0x002BD100
 
 rel/rel_2bd100.cpp:
 	.text       start:0x002BD100 end:0x002BE124
