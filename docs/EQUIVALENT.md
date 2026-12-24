@@ -7282,3 +7282,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2f1e90.cpp` | `fn_1_2F20C8` | 76 | 97.9 | measured: 11 of 19 retail instructions equal, 8 differ in registers; diffcheck same |
 | `auto/tu_2f1e90.cpp` | `fn_1_2F2114` | 192 | 73.2 | same quaternion to 3x3 expansion; all nine outputs and their product pairs checked against the asm, differs in scheduling and register saves |
 | `auto/tu_2f1e90.cpp` | `fn_1_2F21D4` | 136 | 62.0 | measured: 8 of 34 retail instructions equal, 16 differ in registers, 7 in opcode, 1 extra, 3 missing; diffcheck same |
+| `auto/tu_2f22b4.cpp` | `fn_1_2F22B4` | 936 | 71.3 | both branches (largest-diagonal and positive-trace) and both inlined sqrt paths with NaN classification present and checked against the asm; shorter because index products are reused and the next[] table is a local constant {1,2,0} |
+| `auto/tu_2f22b4.cpp` | `fn_1_2F265C` | 236 | 61.0 | static constructor: same three limits, cos(0)/sin(0) quaternion writes; retail stores the never-written f31 into the 8th word, the C stores 0 |
