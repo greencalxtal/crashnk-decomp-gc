@@ -10,7 +10,8 @@
 0x1a0c00` is the carved REL unit `auto/tu_1a0b04.cpp` in src/rel/auto/.  `done` builds,
 reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
 otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
-non-matching function (each needs a `--reason`), audits it and commits.
+non-matching function (each needs a `--reason`), audits it and commits.  A unit
+whose object lacks one of its functions is refused.
 """
 import argparse
 import json
@@ -20,6 +21,9 @@ import sys
 from pathlib import Path
 
 import automerge
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import audit_equiv
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGURE = ROOT / "configure.py"
@@ -137,6 +141,21 @@ def measure(source):
     sys.exit(f"{source} is not in report.json: is it in splits and configure.py?")
 
 
+def not_in_object(funcs, symbols):
+    """Retail names of `funcs` that an object defining `symbols` does not provide.
+
+    A `Class::method` may be there mangled; a free function may not: mangled
+    means it lost its extern "C".  objdiff pairing a name that has no mangled
+    twin (score above 0) is a static or __sinit_ the compiler named itself."""
+    absent = []
+    for name, _, pct in funcs:
+        if name in symbols or ("::" in name and audit_equiv.find_function(symbols, name) is not None):
+            continue
+        if pct == 0 or any(s.startswith(name + "__") for s in symbols):
+            absent.append(name)
+    return absent
+
+
 def add(args):
     start, end = int(args.start, 16), int(args.end, 16)
     prefix = args.dir
@@ -171,6 +190,11 @@ def done(args):
     if not build():
         sys.exit("matching build failed")
     funcs, data = measure(source)
+    obj = ROOT / "build/GCNE7D/src" / Path(unit).with_suffix(".o")
+    absent = not_in_object(funcs, audit_equiv.parse_obj(obj))
+    if absent:
+        sys.exit(f"nothing committed: not in {obj.relative_to(ROOT)} under the retail name "
+                 '(not written, or lacking extern "C"?):\n  ' + "\n  ".join(absent))
     matched = all(p == 100 for _, _, p in funcs) and data == 100
     if matched:
         before = CONFIGURE.read_text()
