@@ -7275,3 +7275,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2be124.cpp` | `fn_1_2BF95C` | 992 | 77.7 | qhull source transferred and compared with the retail asm branch by branch; retail unrolls the scaling loop 8 times; same bounds, errors and clamping |
 | `png/png_8015fcd4.cpp` | `png_set_text` | 536 | 96.6 | measured: 124 of 134 retail instructions equal, 7 differ in registers, 1 in operands, 2 extra, 2 missing; diffcheck same |
 | `png/png_8015fcd4.cpp` | `fn_80160F3C` | 244 | 96.6 | measured: 52 of 61 retail instructions equal, 6 in operands, 1 in opcode, 2 missing; diffcheck same |
+| `auto/tu_2f225c.cpp` | `fn_1_2F225C` | 88 | 50.4 | measured: 10 of 22 retail instructions equal, 5 differ in registers, 5 in opcode, 1 extra, 2 missing; diffcheck same |
