@@ -6105,3 +6105,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801af44c.cpp` | `fn_801AF780` | 76 | 72.6 | codegen differs |
 | `cri/cri_801af44c.cpp` | `fn_801AF7CC` | 140 | 61.5 | codegen differs |
 | `cri/cri_801af44c.cpp` | `fn_801AF87C` | 124 | 69.2 | entry claim; codegen differs |
+| `cri/cri_801af8fc.cpp` | `fn_801AF93C` | 216 | 53.2 | pair lookup; codegen differs |
+| `cri/cri_801af8fc.cpp` | `fn_801AFA38` | 112 | 59.8 | entry claim; codegen differs |
