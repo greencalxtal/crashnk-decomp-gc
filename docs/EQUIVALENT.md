@@ -5666,3 +5666,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_078728.cpp` | `fn_1_78728` | 184 | 99.3 | retail int-to-float and float-to-int steps use lfd/fsubs/fctiwz, here plain casts (same values); register assignment differs; diffcheck same |
 | `auto/tu_07881c.cpp` | `fn_1_7881C` | 8 | 0.0 | retail tail-calls fn_1_78728 with b, mwcc emits bl; diffcheck same |
 | `auto/tu_07894c.cpp` | `fn_1_7894C` | 284 | 99.9 | register assignment and call scheduling differ from retail; diffcheck same |
+| `auto/tu_078a7c.cpp` | `fn_1_78A7C` | 500 | 67.9 | sqrt is sqrtf instead of the frsqrte refinement (last-bit differences possible), register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
+| `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
