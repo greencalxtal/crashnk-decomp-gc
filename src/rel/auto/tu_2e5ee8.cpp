@@ -20,7 +20,7 @@ typedef float f32;
 
 extern "C" {
 extern f32 __float_max;
-extern const f32 lbl_1_rodata_23B08;
+extern f32 lbl_1_rodata_23B08;
 extern char lbl_1_bss_673E0[];
 extern char lbl_1_bss_67F78[];
 extern char lbl_1_bss_67F10[];
