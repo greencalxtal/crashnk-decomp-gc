@@ -6390,3 +6390,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800459b0.cpp` | `fn_800459B0` | 152 | 84.2 | register allocation and scheduling only; retail keeps the always-true buffer null test |
 | `ig/ig_80045b6c.cpp` | `fn_80045C24` | 188 | 89.3 | inline destructor written as explicit calls; retail repeats the null test |
 | `ig/ig_80045f2c.cpp` | `fn_80045F2C` | 108 | 99.6 | register allocation and scheduling only |
+| `ig/ig_80046fa0.cpp` | `fn_80046FA0` | 164 | 94.9 | register allocation and scheduling only |
+| `ig/ig_80046fa0.cpp` | `fn_8004710C` | 16 | 73.8 | retail converts to bool with subic/subfe; mwcc emits an equivalent sequence |
+| `ig/ig_80046fa0.cpp` | `fn_800472A4` | 176 | 96.4 | register allocation and scheduling only in the probe loop |
