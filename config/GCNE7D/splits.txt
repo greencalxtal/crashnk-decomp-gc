@@ -9651,6 +9651,9 @@ main/twins/t_800faa94.cpp:
 ig/ig_800faab8.cpp:
 	.text       start:0x800FAAB8 end:0x800FABAC
 
+ig/ig_800fabac.cpp:
+	.text       start:0x800FABAC end:0x800FAD98
+
 ig/ig_800fb0a4.cpp:
 	.text       start:0x800FB0A4 end:0x800FB190
 
