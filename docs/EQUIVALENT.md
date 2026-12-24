@@ -7012,3 +7012,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1095b0.cpp` | `fn_1_109BA8` | 472 | 87.5 | inlined smart pointer register allocation |
 | `auto/tu_1095b0.cpp` | `fn_1_109D80` | 272 | 99.5 | one FP scheduling difference |
 | `auto/tu_1095b0.cpp` | `fn_1_109F38` | 172 | 95.2 | data base addressing (two extra instructions) |
+| `ig/ig_80168a70.cpp` | `fn_80168A70` | 200 | 98.7 | loop variables get different saved registers |
