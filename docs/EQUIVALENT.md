@@ -6232,3 +6232,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_13b8e0.cpp` | `fn_1_13B96C` | 408 | 93.4 | helper inlining and register allocation differ |
 | `auto/tu_13bcb0.cpp` | `fn_1_13BCB0` | 412 | 99.7 | register allocation (r0/r3) only |
 | `auto/tu_13c0f8.cpp` | `fn_1_13C0F8` | 204 | 97.9 | mr./cmplwi choice after strchr |
+| `auto/tu_13c290.cpp` | `fn_1_13C2F8` | 188 | 78.2 | member address this+0xC hoisted into a saved register |
+| `auto/tu_13c290.cpp` | `fn_1_13C3B4` | 144 | 78.2 | member address this+0xC hoisted into a saved register |
