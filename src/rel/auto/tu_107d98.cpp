@@ -8,8 +8,8 @@
 
 #include "fake_tgmath.h"
 
-double cos(double);
-double sin(double);
+extern "C" double cos(double);
+extern "C" double sin(double);
 
 extern "C" {
 extern const f32 lbl_1_rodata_15E88;
