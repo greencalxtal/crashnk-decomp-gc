@@ -5494,3 +5494,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f1f18.cpp` | `fn_800F1F18` | 252 | 93.3 | table address rematerialised after the calls and extra moves for the field stores (scheduling); 63 % exact |
 | `ig/ig_800f2450.cpp` | `fn_800F2450` | 188 | 93.2 | table address rematerialised after fn_80056674 (scheduling); 90 % exact |
 | `ig/ig_800f269c.cpp` | `fn_800F269C` | 272 | 76.1 | release chain order and register use differ (mwcc); 75 % exact |
+| `ig/ig_800f2944.cpp` | `fn_800F2944` | 192 | 93.3 | table address rematerialised after fn_80056674 (scheduling); 93 % exact |
