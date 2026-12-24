@@ -1513,6 +1513,9 @@ ig/ig_80044d68.cpp:
 main/twins/t_80044e28.cpp:
 	.text       start:0x80044E28 end:0x80044E38
 
+ig/ig_80044e38.cpp:
+	.text       start:0x80044E38 end:0x80044F80
+
 main/twins/t_80044f80.cpp:
 	.text       start:0x80044F80 end:0x80044FA8
 

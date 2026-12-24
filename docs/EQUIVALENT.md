@@ -6384,3 +6384,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800440f8.cpp` | `fn_800441E0` | 828 | 86.4 | destructor written as explicit releases instead of a class hierarchy; member null tests differ |
 | `ig/ig_800446cc.cpp` | `fn_800446CC` | 1660 | 92.9 | register allocation and scheduling only; field-registration table and lazy globals |
 | `ig/ig_80044d68.cpp` | `fn_80044D68` | 192 | 95.7 | register allocation and scheduling only |
+| `ig/ig_80044e38.cpp` | `fn_80044E38` | 112 | 84.8 | register allocation and scheduling only around the virtual getMeta call |
+| `ig/ig_80044e38.cpp` | `fn_80044EA8` | 216 | 90.4 | inline destructor written as explicit calls; retail repeats the null test |
