@@ -5401,3 +5401,14 @@ near zero even for identical instruction sequences.
 | `auto/tu_0330c4.cpp` | `fn_1_330C4` | 116 | 84.1 | same stores to the same offsets, but mwcc orders the lis/li constant loads and the self copies differently (retail keeps an extra mr r11,r31); scheduling only |
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
 | `auto/tu_10476c.cpp` | `fn_1_10476C` | 244 | 72.6 | retail reads the zero word at .data 0x15AF4 by label, ours stores literal 0 (same ring and handle logic) |
+| `auto/tu_104958.cpp` | `fn_1_104958` | 204 | 90.0 | retail reads the word 1 at .data 0x15AFC by label, ours stores literal 1 |
+| `auto/tu_104958.cpp` | `fn_1_104A24` | 204 | 80.2 | retail reads the word 0 at .data 0x15B00 by label, ours stores literal 0 |
+| `auto/tu_104958.cpp` | `fn_1_104AF0` | 48 | 66.7 | mwcc schedules the argument loads differently (66.7 percent objdiff) |
+| `auto/tu_104958.cpp` | `fn_1_104B20` | 40 | 80.0 | mwcc frame and argument order differ (80 percent objdiff) |
+| `auto/tu_104958.cpp` | `fn_1_104B48` | 40 | 80.0 | mwcc frame and argument order differ (80 percent objdiff) |
+| `auto/tu_104958.cpp` | `fn_1_104B70` | 376 | 93.0 | string literals instead of offsets into lbl_1_data_15888 (0xC0, 0x27C, 0x288, 0x290, 0x29C) |
+| `auto/tu_104958.cpp` | `fn_1_104CE8` | 236 | 94.7 | string literal instead of lbl_1_data_15960 |
+| `auto/tu_104958.cpp` | `fn_1_104DD4` | 924 | 68.2 | retail addresses the .data table at lbl_1_data_15888 and the flag bytes at 0x15B30 by label, ours uses string literals and an inline flag table (same calls and order) |
+| `auto/tu_104958.cpp` | `fn_1_105170` | 240 | 95.0 | mwcc orders the two stores of the record loop differently (95 percent objdiff) |
+| `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
+| `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
