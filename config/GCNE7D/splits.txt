@@ -12456,6 +12456,9 @@ main/twins/t_80167864.cpp:
 main/twins/t_8016797c.cpp:
 	.text       start:0x8016797C end:0x801679BC
 
+ig/ig_801679bc.cpp:
+	.text       start:0x801679BC end:0x80167CF4
+
 main/twins/t_80167cf4.cpp:
 	.text       start:0x80167CF4 end:0x80167D1C
 
@@ -12464,6 +12467,9 @@ ig/igMeta_80167D1C.cpp:
 
 main/twins/t_80167e48.cpp:
 	.text       start:0x80167E48 end:0x80167E94
+
+ig/ig_80167e94.cpp:
+	.text       start:0x80167E94 end:0x801682EC
 
 main/twins/t_801682ec.cpp:
 	.text       start:0x801682EC end:0x80168334
