@@ -5,6 +5,8 @@
 
 #include "ig/ig_types.h"
 
+#pragma auto_inline off
+
 extern "C" {
 extern int __float_max[];
 extern const igF32 lbl_801E6FC8; // 0.0f
