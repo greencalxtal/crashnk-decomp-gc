@@ -6762,3 +6762,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ccb5c.cpp` | `fn_801CCEC4` | 16 | 68.8 | register allocation / scheduling only |
 | `cri/cri_801ccb5c.cpp` | `fn_801CCED4` | 16 | 68.8 | register allocation / scheduling only |
 | `cri/cri_801ccb5c.cpp` | `fn_801CCF94` | 32 | 76.9 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE130` | 188 | 75.1 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE1EC` | 168 | 81.5 | register allocation / scheduling only |
