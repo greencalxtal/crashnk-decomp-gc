@@ -5872,3 +5872,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014ae9c.cpp` | `fn_8014B80C` | 88 | 75.6 | register allocation and argument setup order around the event post; same stores and calls (audit li 1/0 is the zero source field versus the flag byte, reordered) |
 | `ig/ig_8014ae9c.cpp` | `fn_8014B864` | 144 | 90.9 | register allocation and argument setup order around the event post; same stores and calls (retail leaves the incoming byte in r5 at the call, a leftover: fn_8014F1B4 takes two arguments) |
 | `ig/ig_8014bb7c.cpp` | `fn_8014BB7C` | 452 | 98.3 | destructor inlined by hand: register assignment differs |
+| `ig/ig_8014bed8.cpp` | `fn_8014BED8` | 512 | 97.5 | global-slot inline and register allocation differ |
