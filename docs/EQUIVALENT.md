@@ -6772,3 +6772,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0f1a7c.cpp` | `fn_1_F243C` | 432 | 87.9 | register allocation and load order in int to float conversion |
 | `auto/tu_0f260c.cpp` | `fn_1_F260C` | 492 | 94.3 | register allocation and load order, vector copy |
 | `auto/tu_0f260c.cpp` | `fn_1_F27F8` | 780 | 85.8 | register allocation and load order, colour word packing |
+| `auto/tu_0f3684.cpp` | `fn_1_F3684` | 244 | 97.6 | register allocation and load order |
