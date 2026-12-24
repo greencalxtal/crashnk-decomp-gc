@@ -165,6 +165,7 @@ class ProjectConfig:
         self.build_rels: bool = True  # Build REL files
         self.check_sha_path: Optional[Path] = None  # Path to version.sha1
         self.config_path: Optional[Path] = None  # Path to config.yml
+        self.pre_split_command: Optional[str] = None  # Run before dtk dol split
         self.generate_map: bool = False  # Generate map file(s)
         self.asflags: Optional[List[str]] = None  # Assembler flags
         self.ldflags: Optional[List[str]] = None  # Linker flags
@@ -1812,10 +1813,11 @@ def generate_build_ninja(
     ###
     build_config_path = build_path / "config.json"
     n.comment("Split DOL into relocatable objects")
+    pre_split = f"{config.pre_split_command} && " if config.pre_split_command else ""
     n.rule(
         name="split",
         command=(
-            f"{dtk} dol split $in $out_dir"
+            f"{pre_split}{dtk} dol split $in $out_dir"
             f" && $python {config.tools_dir / 'filter_rel_symbols.py'} $out_dir/dep"
         ),
         description="SPLIT $in",

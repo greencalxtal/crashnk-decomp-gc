@@ -224,6 +224,13 @@ if _needs_regen(generated_config_path, source_config_path, generated_splits_path
     write_generated_config(source_config_path, generated_config_path, generated_splits_path)
 
 config.config_path = generated_config_path
+# ninja may split before it reruns configure.py: without this, dtk rewrites a stale
+# generated splits file, which the sync-back above then copies over the splits.txt edit.
+config.pre_split_command = (
+    f"$python {normalize_tool_path} --splits-in {source_splits_path}"
+    f" --splits-out {generated_splits_path} --config-in {source_config_path}"
+    f" --config-out {generated_config_path}"
+)
 config.check_sha_path = Path("config") / config.version / "build.sha1"
 config.asflags = [
     "-mgekko",
