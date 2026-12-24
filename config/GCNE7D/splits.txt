@@ -12103,23 +12103,41 @@ ig/igMeta_80148368.cpp:
 ig/igMeta_801483D8.cpp:
 	.text       start:0x801483D8 end:0x80148448
 
+ig/ig_801485d8.cpp:
+	.text       start:0x801485D8 end:0x801486B4
+
 main/twins/t_801486b4.cpp:
 	.text       start:0x801486B4 end:0x801486D8
+
+ig/ig_801486d8.cpp:
+	.text       start:0x801486D8 end:0x801486E4
 
 main/twins/t_801486e4.cpp:
 	.text       start:0x801486E4 end:0x80148708
 
+ig/ig_80148708.cpp:
+	.text       start:0x80148708 end:0x80148714
+
 main/twins/t_80148714.cpp:
 	.text       start:0x80148714 end:0x8014875C
 
+ig/ig_8014875c.cpp:
+	.text       start:0x8014875C end:0x80148768
+
 ig/igMeta_80148768.cpp:
 	.text       start:0x80148768 end:0x8014878C
+
+ig/ig_8014878c.cpp:
+	.text       start:0x8014878C end:0x80148854
 
 main/twins/t_80148854.cpp:
 	.text       start:0x80148854 end:0x80148864
 
 main/twins/t_80148864.cpp:
 	.text       start:0x80148864 end:0x801488C4
+
+ig/ig_801488c4.cpp:
+	.text       start:0x801488C4 end:0x80148940
 
 main/twins/t_80148940.cpp:
 	.text       start:0x80148940 end:0x80148978
@@ -12130,11 +12148,20 @@ ig/igMeta_80148978.cpp:
 main/twins/t_80148a94.cpp:
 	.text       start:0x80148A94 end:0x80148AE0
 
+ig/ig_80148ae0.cpp:
+	.text       start:0x80148AE0 end:0x80148C08
+
 main/twins/t_80148c08.cpp:
 	.text       start:0x80148C08 end:0x80148C68
 
+ig/ig_80148c68.cpp:
+	.text       start:0x80148C68 end:0x80148D9C
+
 main/twins/t_80148d9c.cpp:
 	.text       start:0x80148D9C end:0x80148DA4
+
+ig/ig_80148da4.cpp:
+	.text       start:0x80148DA4 end:0x80148DB0
 
 main/twins/t_80148db0.cpp:
 	.text       start:0x80148DB0 end:0x80148DC0
@@ -12153,6 +12180,9 @@ ig/igMeta_80148E9C.cpp:
 
 main/twins/t_80148fb0.cpp:
 	.text       start:0x80148FB0 end:0x80148FFC
+
+ig/ig_80148ffc.cpp:
+	.text       start:0x80148FFC end:0x8014914C
 
 ig/ig_8014914c.cpp:
 	.text       start:0x8014914C end:0x80149234
@@ -12232,8 +12262,14 @@ main/twins/t_8014a2ac.cpp:
 ig/ig_8014a2cc.cpp:
 	.text       start:0x8014A2CC end:0x8014A7E4
 
+ig/ig_8014a7e4.cpp:
+	.text       start:0x8014A7E4 end:0x8014AE98
+
 main/twins/t_8014ae98.cpp:
 	.text       start:0x8014AE98 end:0x8014AE9C
+
+ig/ig_8014ae9c.cpp:
+	.text       start:0x8014AE9C end:0x8014B9F4
 
 main/twins/t_8014b9f4.cpp:
 	.text       start:0x8014B9F4 end:0x8014B9FC
@@ -12259,6 +12295,9 @@ main/twins/t_8014bb0c.cpp:
 main/twins/t_8014bb6c.cpp:
 	.text       start:0x8014BB6C end:0x8014BB7C
 
+ig/ig_8014bb7c.cpp:
+	.text       start:0x8014BB7C end:0x8014BD40
+
 main/twins/t_8014bd40.cpp:
 	.text       start:0x8014BD40 end:0x8014BD68
 
@@ -12267,6 +12306,9 @@ ig/igMeta_8014BD68.cpp:
 
 main/twins/t_8014be8c.cpp:
 	.text       start:0x8014BE8C end:0x8014BED8
+
+ig/ig_8014bed8.cpp:
+	.text       start:0x8014BED8 end:0x8014C0D8
 
 main/twins/t_8014c0d8.cpp:
 	.text       start:0x8014C0D8 end:0x8014C118

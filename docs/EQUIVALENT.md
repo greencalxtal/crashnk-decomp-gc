@@ -5881,3 +5881,26 @@ near zero even for identical instruction sequences.
 | `auto/tu_023d30.cpp` | `fn_1_23D5C` | 364 | 98.7 | register swap between the two strength-reduced offsets |
 | `auto/tu_023d30.cpp` | `fn_1_23EC8` | 68 | 68.5 | retail compiles a result switch with dead cases, written as an if |
 | `auto/tu_024020.cpp` | `fn_1_24034` | 296 | 99.0 | swapped registers for slot index and card pointer |
+| `ig/ig_801485d8.cpp` | `fn_801485D8` | 172 | 96.2 | register allocation in the reverse search loop |
+| `ig/ig_801485d8.cpp` | `fn_80148684` | 48 | 99.2 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_801488c4.cpp` | `fn_801488C4` | 124 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_80148ae0.cpp` | `fn_80148AE0` | 296 | 95.5 | stack vector initialisation order and register allocation |
+| `ig/ig_80148c68.cpp` | `fn_80148C68` | 308 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014a7e4.cpp` | `fn_8014A7E4` | 216 | 90.8 | reference temporary spelled as a volatile local: register allocation and reload order differ |
+| `ig/ig_8014a7e4.cpp` | `fn_8014A8BC` | 392 | 95.3 | register allocation and stack vector store order |
+| `ig/ig_8014a7e4.cpp` | `fn_8014AD80` | 108 | 95.9 | saved register assignment and branch layout |
+| `ig/ig_8014a7e4.cpp` | `fn_8014ADEC` | 80 | 94.5 | register assignment of the returned node |
+| `ig/ig_8014a7e4.cpp` | `fn_8014AE3C` | 92 | 99.6 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014ae9c.cpp` | `fn_8014AE9C` | 176 | 99.3 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014ae9c.cpp` | `fn_8014AF4C` | 96 | 99.2 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014ae9c.cpp` | `fn_8014AFAC` | 512 | 88.1 | reference temporaries spelled as volatile locals: extra reloads; audit addi 1/-1 is release versus addRef aligned across the reloads |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B1AC` | 184 | 92.6 | float register and save order |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B2FC` | 324 | 88.4 | register allocation and argument setup order around the event post; same stores and calls |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B4D4` | 172 | 99.8 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B690` | 108 | 97.8 | saved register assignment and boolean negation idiom |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B6FC` | 132 | 86.5 | register allocation and argument setup order around the event post; same stores and calls |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B780` | 140 | 76.8 | register allocation and argument setup order around the event post; same stores and calls |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B80C` | 88 | 75.6 | register allocation and argument setup order around the event post; same stores and calls (audit li 1/0 is the zero source field versus the flag byte, reordered) |
+| `ig/ig_8014ae9c.cpp` | `fn_8014B864` | 144 | 90.9 | register allocation and argument setup order around the event post; same stores and calls (retail leaves the incoming byte in r5 at the call, a leftover: fn_8014F1B4 takes two arguments) |
+| `ig/ig_8014bb7c.cpp` | `fn_8014BB7C` | 452 | 98.3 | destructor inlined by hand: register assignment differs |
+| `ig/ig_8014bed8.cpp` | `fn_8014BED8` | 512 | 97.5 | global-slot inline and register allocation differ |
