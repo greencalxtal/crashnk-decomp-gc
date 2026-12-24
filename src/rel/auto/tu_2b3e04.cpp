@@ -16,7 +16,9 @@ struct Dir {
 };
 
 struct Params {
-    f32 v[8];
+    f32 a[3];
+    f32 aw; // not copied by the constructor
+    f32 b[4];
     s32 n;
 };
 
@@ -89,7 +91,14 @@ extern "C" void fn_1_2B3E04(Obj *o, const Params *src, void *unkC, void *owner, 
         d[i].index = i;
     }
 
-    o->params = *src;
+    o->params.a[0] = src->a[0];
+    o->params.a[1] = src->a[1];
+    o->params.a[2] = src->a[2];
+    o->params.b[0] = src->b[0];
+    o->params.b[1] = src->b[1];
+    o->params.b[2] = src->b[2];
+    o->params.b[3] = src->b[3];
+    o->params.n = src->n;
     o->unkC = unkC;
     o->owner = owner;
     o->unk8 = 0;
