@@ -46,7 +46,7 @@ extern "C" void fn_1_179630(void* a, s32 b);
 extern "C" s32 fn_1_1796E8(void* a);
 extern "C" u32 fn_1_179734(void* a);
 extern "C" s32 fn_1_179780(void* a, s32 b, u32 c);
-extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c, void* d);
+extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c);
 extern "C" void fn_1_179B38(void* a, s32 b, u32 c, void* d, s32 e, ...);
 extern "C" u8 fn_1_179E94(void* a, s32 b, u32 c);
 extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, s32), void* e);
@@ -193,20 +193,20 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
             fn_1_13A2DC((u8*)&sp60, 0x40, lbl_1_data_10958, ent + off + 4);
             W(ent, off + 0x84) = fn_1_68BBC(lbl_1_bss_16CB0, &sp60, lbl_1_data_10964, 2, 0, 0, 1, fn_1_AAA28, (u8*)P(self, 0xC) + off);
             {
-                f32 z = fn_1_1798B0(mgr, idx, flag + 3, ent);
-                f32 y = fn_1_1798B0(mgr, idx, flag + 2, 0);
+                f32 z = fn_1_1798B0(mgr, idx, flag + 3);
+                f32 y = fn_1_1798B0(mgr, idx, flag + 2);
                 u8* v = ent + off + 0x88;
                 P(v, 0x0) = 0;
                 P(v, 0x4) = 0;
                 P(v, 0x8) = 0;
-                F(v, 0x0) = fn_1_1798B0(mgr, idx, flag + 1, 0);
+                F(v, 0x0) = fn_1_1798B0(mgr, idx, flag + 1);
                 F(v, 0x4) = y;
                 F(v, 0x8) = z;
             }
             {
-                f32 y = fn_1_1798B0(mgr, idx, flag + 6, 0);
-                f32 z = fn_1_1798B0(mgr, idx, flag + 5, 0);
-                f32 x = fn_1_1798B0(mgr, idx, flag + 4, 0);
+                f32 y = fn_1_1798B0(mgr, idx, flag + 6);
+                f32 z = fn_1_1798B0(mgr, idx, flag + 5);
+                f32 x = fn_1_1798B0(mgr, idx, flag + 4);
                 f32 len2;
                 sp30 = x;
                 sp34 = z;
@@ -227,7 +227,7 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
                 }
             }
             {
-                f32 ang = 0.5f * fn_1_1798B0(mgr, idx, flag + 7, 0);
+                f32 ang = 0.5f * fn_1_1798B0(mgr, idx, flag + 7);
                 u32 next = flag + 8;
                 f32 c = cos(ang);
                 f32 s = sin(ang);
@@ -251,7 +251,7 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
                     if (S(lbl_1_bss_28B0, 0x180) != 0 || S(lbl_1_bss_28B0, 0x184) != 4)
                         *(u8*)(ent + off + 0xAC) = 0;
                     W(ent, off + 0xB0) = fn_1_179780(mgr, idx, next + 1);
-                    W(ent, off + 0xB4) = (u32)(1000.0f * fn_1_1798B0(mgr, idx, next + 2, 0));
+                    W(ent, off + 0xB4) = (u32)(1000.0f * fn_1_1798B0(mgr, idx, next + 2));
                     next += 3;
                 } else {
                     W(ent, off + 0xAC) = 0;

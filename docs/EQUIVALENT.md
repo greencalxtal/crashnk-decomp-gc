@@ -3632,7 +3632,7 @@ out of the port.
 | `rel/equiv_a9fc4.cpp` | `fn_1_AA070` | 180 | 99.1 | record pool release: same ring walk `(pos + 1) % cap`, slot-0x2C release and fn_80006E00 on a positive count; register choice differs |
 | `rel/equiv_a9fc4.cpp` | `fn_1_AA124` | 200 | 99.8 | animation CSV loader: same two rodata names, fn_1_13A2DC/fn_1_6EE4/fn_1_179630/slot-0x2C chain; one schedule difference |
 | `rel/equiv_a9fc4.cpp` | `fn_1_AA1EC` | 360 | 81.8 | lazy animation table creation plus fn_1_6DD8 registration; same slots 0x1C, same 0xCC stride and name buffer; register allocation differs |
-| `rel/equiv_a9fc4.cpp` | `fn_1_AA354` | 1748 | 57.7 | animation entry fill: same fn_1_1798B0 field order (+3,+2,+1,+6,+5,+4,+7), sqrtf Newton-Raphson normalisation, cos/sin quaternion, optional +0xA5/+0xAC/+0xB0/+0xB4/+0xB8 fields, 0xBC handle release and fn_1_AAAC0 sub-entry marking; mwcc pairs the four quaternion stores into `psq_st` and schedules the float blocks differently, and the FPR-save prologue differs |
+| `rel/equiv_a9fc4.cpp` | `fn_1_AA354` | 1748 | 59.1 | animation entry fill: same fn_1_1798B0 field order (+3,+2,+1,+6,+5,+4,+7), sqrtf Newton-Raphson normalisation, cos/sin quaternion, optional +0xA5/+0xAC/+0xB0/+0xB4/+0xB8 fields, 0xBC handle release and fn_1_AAAC0 sub-entry marking; mwcc pairs the four quaternion stores into `psq_st` and schedules the float blocks differently, and the FPR-save prologue differs |
 | `rel/equiv_a9fc4.cpp` | `fn_1_AAA28` | 152 | 63.1 | animation event callback: same fn_1_69100 and per-entry `strcmp` loop over the 0xCC table setting +0xA4; register allocation differs |
 
 ### Hot HUD/audio units, second batch (2026-12-12, w2-e2)
