@@ -5408,3 +5408,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BAD78` | 988 | 13.0 | retail unrolls the head and tail stores and uses register reuse; ours writes the 16-entry blocks with counted loops, stores are identical (diffcheck same) |
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
 | `ig/ig_8011d09c.cpp` | `fn_8011D12C` | 324 | 72.5 | register allocation differs (retail keeps the default word in r30 and the object in r31); teardown block shape differs (13 instructions missing) |
+| `ig/ig_8011d408.cpp` | `fn_8011D408` | 340 | 87.7 | register allocation differs (retail holds the class meta in r29, the field in r31); two loads and a call are grouped differently |
