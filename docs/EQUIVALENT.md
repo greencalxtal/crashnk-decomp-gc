@@ -6745,3 +6745,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_06b418.cpp` | `fn_1_6B484` | 144 | 82.8 | same calls and loads; register assignment of the two global loads and the call-result move differ |
 | `auto/tu_06bd3c.cpp` | `fn_1_6BD3C` | 340 | 99.8 | r3 and r4 swapped in the two-word clear loop |
 | `auto/tu_06bf4c.cpp` | `fn_1_6C060` | 120 | 93.9 | manager pointer loaded through a different register; operand order of the time sum |
+| `auto/tu_06c198.cpp` | `fn_1_6C198` | 80 | 49.1 | callee declared with the 9-argument signature of its definition (the fourth, unread argument is passed explicitly), retail passes a 64-bit time; argument setup order differs |
+| `auto/tu_06c198.cpp` | `fn_1_6C1E8` | 80 | 49.1 | same as fn_1_6C198 |
+| `auto/tu_06c198.cpp` | `fn_1_6C238` | 196 | 98.1 | FP register allocation only |
