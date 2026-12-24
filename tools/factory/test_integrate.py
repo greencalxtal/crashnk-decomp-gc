@@ -116,6 +116,35 @@ def dropped():
         return git(["for-each-ref", "--format=%(refname)"]).split()
 
 
+def retried():
+    """prepare_branch() on a branch a session holds: a copy; on one a slot holds: the slot is detached."""
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    with tempfile.TemporaryDirectory() as d:
+        def git(args, cwd=f"{d}/work", check=True):
+            r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args], cwd=cwd,
+                               capture_output=True, text=True)
+            assert not check or not r.returncode, r.stderr
+            return r.stdout.strip()
+        git(["init", "-q", "-b", "main", "work"], cwd=d)
+        git(["commit", "-q", "--allow-empty", "-m", "base"])
+        git(["worktree", "add", "-q", "-b", "held", f"{d}/session"])
+        git(["worktree", "add", "-q", "-b", "factory/j1", f"{d}/slots/old"])
+        git(["worktree", "add", "-q", "--detach", f"{d}/slots/new"])
+        w = integrate.workers
+        w.git, w.sh, w.log = git, lambda *a, **k: (0, ""), lambda m: None
+        w.SLOTS_DIR, w.LEGACY_SLOTS = Path(d) / "slots", None
+        new = f"{d}/slots/new"
+        assert w.prepare_branch(new, "held", False, "factory/j9") == "factory/j9"
+        assert git(["branch", "--show-current"], f"{d}/session") == "held"
+        assert git(["rev-parse", "factory/j9"]) == git(["rev-parse", "held"])
+        assert w.prepare_branch(new, "factory/j1", False, "factory/j10") == "factory/j1"
+        assert git(["branch", "--show-current"], f"{d}/slots/old") == ""
+
+
+retried()
 assert dropped() == ["refs/heads/factory/j2", "refs/heads/factory/j3", "refs/heads/main", "refs/heads/session",
                      "refs/remotes/origin/main"]
 print("ok")
