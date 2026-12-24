@@ -45,7 +45,7 @@ extern "C" void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
 extern "C" void fn_1_13AE44(void* a, s32 b);
 extern "C" void fn_1_213748(void* out, void* a, void* b, s32 c);
 extern "C" s32 fn_1_214DD0(void* a, void* b);
-extern "C" void fn_1_6DD8(void* mgr, void* name, void* a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern "C" void fn_1_6DD8(void* mgr, void* name, void* a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b, void* c);
 extern "C" void fn_800590E4(void*);
@@ -168,7 +168,7 @@ extern "C" void fn_1_105FF4(void* self) {
     s32 one = 1;
     B(self, 0x2F9) = 0;
     (void)one;
-    fn_1_6DD8(lbl_1_bss_E78, lbl_1_data_15B34, h, 0, 0, 0, 0, 0);
+    fn_1_6DD8(lbl_1_bss_E78, lbl_1_data_15B34, h, 0, 0, 0, 0, 0, 1);
     W(self, 0x2A0) = W(lbl_1_bss_730, 0x80);
 }
 

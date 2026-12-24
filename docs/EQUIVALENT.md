@@ -3643,7 +3643,6 @@ out of the port.
 | `rel/equiv_ea9ac.cpp` | `fn_1_EAA84` | 488 | 68.9 | constructor: same base init, two vtable bases (lbl_1_data_138F8/138C0), owned handle at +0x5C, the full +0xE4..+0x158 parameter block, fn_1_E56D0 text child, slot-0x10 call and the +0x98 allocator slot 0x1C; mwcc loads the rodata floats directly instead of through the retail address registers |
 | `rel/equiv_ea9ac.cpp` | `fn_1_EAC6C` | 364 | 80.9 | destructor: same vtable restores, +0xE4/+0x60 child releases, handle release at +0x5C and fn_1_EFC8C; one store to +0x5C is kept differently |
 | `rel/equiv_ea9ac.cpp` | `fn_1_EADD8` | 956 | 74.6 | name-to-field callback: same strcmp chain over lbl_1_data_13528 at the same offsets, same +0xE8 modes, child virtual calls at slots 0xC and the fn_1_EA394/EA3EC/EA52C field writers; register allocation differs |
-| `rel/equiv_fb228.cpp` | `fn_1_FB228` | 108 | 68.0 | CSV registration: same fn_1_136A10(lbl_1_bss_730+0x54, 1) and fn_1_6DD8 with lbl_1_data_14C60; register choice differs |
 | `rel/equiv_fb228.cpp` | `fn_1_FB294` | 940 | 99.4 | item parameter load: the same 0x26 sequential fn_1_1798B0 reads into +0x4..+0x94, radians for the five angle fields; one schedule difference |
 | `rel/equiv_fb228.cpp` | `fn_1_FB640` | 340 | 81.4 | row-name dispatch: same lbl_1_data_14C78 offsets, field writers and the two child slot-0xC forwards; register allocation differs |
 | `rel/equiv_fb228.cpp` | `fn_1_FB794` | 96 | 99.2 | update forwarder: slot 0x10 on both children; register choice differs |

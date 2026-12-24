@@ -30,21 +30,18 @@ int fn_1_179780(void*, int, int);
 float fn_1_1798B0(void*, int, int);
 void fn_1_179630(void*, int);
 float fn_1_13A534(void*, float);
-void fn_1_6DD8(int, void*, int, int, int, void (*)(int, void*), void*, int);
+void fn_1_6DD8(int, void*, int, int, int, void (*)(int, void*), void*, int, int);
 void fn_1_985D0(int arg0, void* arg1);
 void fn_1_99970(int arg0, void* arg1);
 }
 
 extern "C" void fn_1_984C4(char* arg0, int arg1) {
     char* base = lbl_1_data_FAC0;
-    int sp8 = 0;
-    fn_1_6DD8(lbl_1_bss_E78, base + 0x1A4, arg1, 0, 0, fn_1_985D0, arg0 + 0x10, 0);
-    sp8 = 0;
-    fn_1_6DD8(lbl_1_bss_E78, base + 0x1B8, arg1, 0, 0, fn_1_985D0, arg0 + 0x1720, 0);
+    fn_1_6DD8(lbl_1_bss_E78, base + 0x1A4, arg1, 0, 0, fn_1_985D0, arg0 + 0x10, 0, 0);
+    fn_1_6DD8(lbl_1_bss_E78, base + 0x1B8, arg1, 0, 0, fn_1_985D0, arg0 + 0x1720, 0, 0);
     int i = 0, j = 0, k = 0;
     do {
-        sp8 = 0;
-        fn_1_6DD8(lbl_1_bss_E78, *(void**)(base + 0x164 + j), arg1, 0, 0, fn_1_99970, arg0 + (k + 0x360), 0);
+        fn_1_6DD8(lbl_1_bss_E78, *(void**)(base + 0x164 + j), arg1, 0, 0, fn_1_99970, arg0 + (k + 0x360), 0, 0);
         i++;
         j += 4;
         k += 0x13C;

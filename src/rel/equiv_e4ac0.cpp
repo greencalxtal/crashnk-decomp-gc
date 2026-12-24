@@ -51,7 +51,7 @@ extern "C" u32 fn_1_1796E8(void*** a);
 extern "C" u32 fn_1_179734(void*** a);
 extern "C" void fn_1_179B38(void*** a, s32 b, s32 c, void* d, s32 e);
 extern "C" void fn_1_198818(u32 a, s32 b);
-extern "C" void fn_1_6DD8(void* a, void* b, s32 c, s32 d, s32 e, void* f, s32 g, s32 h);
+extern "C" void fn_1_6DD8(void* a, void* b, s32 c, s32 d, s32 e, void* f, s32 g, s32 h, s32 i);
 extern "C" void*** fn_1_6EE4(void* a, void* name);
 extern "C" void fn_1_E3794();
 extern "C" void fn_1_E37C4();
@@ -133,7 +133,7 @@ extern "C" void fn_1_E4E48(void* arg0) {
     P(arg0, 0x494) = handle;
     REL(handle);
     fn_1_6DD8(P(lbl_1_bss_E78, 0), STR(0x8E8), fn_1_136A10(S(root, 0x54), 1), hud, hud,
-              (void*)&fn_1_E37C4, 0, 0);
+              (void*)&fn_1_E37C4, 0, 0, 0);
     if (S(mgr, 0x4C) == 2)
         fn_1_E9AF0(lbl_1_bss_3B46C, STR(0x8F8));
     else if (S(mgr, 0x4C) > 2)
@@ -203,7 +203,7 @@ extern "C" void fn_1_E4E48(void* arg0) {
         strcpy(text, STR(0xAB0));
     sprintf(out, STR(0xABC), STR(0xAC8), text);
     fn_1_6DD8(P(lbl_1_bss_E78, 0), out, fn_1_136A10(S(root, 0x54), 1), 0, 0,
-              (void*)&fn_1_E3794, 0, 0);
+              (void*)&fn_1_E3794, 0, 0, 0);
 }
 
 struct HudEntry {
