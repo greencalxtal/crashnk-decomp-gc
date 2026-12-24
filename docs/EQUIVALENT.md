@@ -7225,3 +7225,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003f344.cpp` | `fn_8003FEF8` | 540 | 89.2 | measured: 86 of 135 retail instructions equal, 25 differ in registers, 12 in operands, 5 in opcode, 2 extra, 7 missing; diffcheck same |
 | `ig/ig_8003f344.cpp` | `fn_80040114` | 552 | 83.0 | compared branch by branch: reference held on the list, size, header, lengths, strings, swap of count+3 words and release match; diffcheck segfaults on the list global |
 | `ig/ig_8003f344.cpp` | `fn_8004033C` | 428 | 99.0 | measured: 88 of 107 retail instructions equal, 19 differ in registers; diffcheck same |
+| `ig/ig_800a01c8.cpp` | `fn_800A032C` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_800a01c8.cpp` | `fn_800A0364` | 744 | 99.7 | measured: 176 of 186 retail instructions equal, 10 differ in registers; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A1B38` | 352 | 82.8 | measured: 38 of 88 retail instructions equal, 30 differ in registers, 9 in operands, 7 in opcode, 3 extra, 4 missing; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A1C98` | 80 | 74.8 | measured: 15 of 20 retail instructions equal, 1 differ in registers, 2 in operands, 1 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A1CE8` | 244 | 90.2 | measured: 58 of 61 retail instructions equal, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A1DDC` | 224 | 63.8 | measured: 26 of 56 retail instructions equal, 16 differ in registers, 4 in operands, 7 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A1EBC` | 236 | 73.6 | measured: 24 of 59 retail instructions equal, 11 differ in registers, 12 in operands, 12 in opcode, 2 extra; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A2024` | 124 | 71.6 | measured: 15 of 31 retail instructions equal, 6 differ in registers, 4 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_800a1b38.cpp` | `fn_800A211C` | 156 | 95.5 | measured: 16 of 39 retail instructions equal, 23 differ in registers; diffcheck same |
+| `ig/ig_800a16e8.cpp` | `fn_800A16E8` | 712 | 17.7 | paired singles are only the f23..f31 saves; same eight corners (all sums of the three scaled axes), min/max reset to +-FLT_MAX and grown per corner; loops are not unrolled as in retail |
+| `ig/ig_800a2648.cpp` | `fn_800A2648` | 1116 | 52.8 | paired singles are only the f31 save; traced branch by branch: normal, sqrt only if positive, cull modes and epsilon/NaN rejects, -2/-3/-4 returns, three edge crosses and sign-bit tests |
+| `ig/ig_800a2648.cpp` | `fn_800A2AA4` | 1060 | 89.6 | measured: 157 of 265 retail instructions equal, 30 differ in registers, 67 in operands, 9 in opcode, 19 extra, 2 missing; diffcheck same |
