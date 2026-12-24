@@ -5665,3 +5665,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b61b8.cpp` | `fn_1_B61C0` | 8 | 0.0 | tail call compiled as a call with a frame |
 | `auto/tu_0b61b8.cpp` | `fn_1_B61C8` | 56 | 52.1 | dead vtable stores kept but the scheduling differs |
 | `auto/tu_0b6458.cpp` | `fn_1_B6458` | 112 | 82.1 | the float constant loads and the forwarded call are scheduled differently |
+| `auto/tu_0b5990.cpp` | `fn_1_B5990` | 740 | 23.6 | bit reads written as a bit loop, not the retail chunked shifts (diffcheck same) |
