@@ -5401,3 +5401,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0330c4.cpp` | `fn_1_330C4` | 116 | 84.1 | same stores to the same offsets, but mwcc orders the lis/li constant loads and the self copies differently (retail keeps an extra mr r11,r31); scheduling only |
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
 | `cri/cri_801da69c.cpp` | `fn_801DA69C` | 244 | 56.8 | store order differs from retail (scheduling only), diffcheck same |
+| `cri/cri_801da860.cpp` | `fn_801DA860` | 120 | 55.3 | match, fn_801DA8D8=match |
