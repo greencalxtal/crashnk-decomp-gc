@@ -6128,3 +6128,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b46c0.cpp` | `fn_1_2B4FCC` | 56 | 85.4 | array index folded differently |
 | `auto/tu_2b46c0.cpp` | `fn_1_2B5004` | 228 | 82.9 | member array destructor null checks and register allocation |
 | `png/png_801525d8.cpp` | `fn_8015262C` | 128 | 78.4 | signature compare copies the 8-byte PNG signature from a static const array; retail reads it from .rodata with different register allocation (78 % by instruction) |
+| `cri/cri_801ce874.cpp` | `fn_801CE874` | 620 | 53.5 | inlined header parser/scan helpers: register allocation and struct-copy width differ |
+| `cri/cri_801ce874.cpp` | `fn_801CEAE0` | 656 | 71.2 | inlined start-code scans: instruction order and registers differ |
+| `cri/cri_801ce874.cpp` | `fn_801CED70` | 528 | 49.8 | inlined header parser/scan helpers: register allocation and struct-copy width differ |
+| `cri/cri_801cf0d0.cpp` | `fn_801CF0D0` | 1556 | 77.4 | getter default-value idiom and stack slot order differ; same calls and stores |
