@@ -6561,3 +6561,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800dd2b8.cpp` | `fn_800DD2B8` | 192 | 77.4 | same shape as fn_801502DC; register use of the meta-table call arguments differs |
 | `ig/ig_800dd660.cpp` | `fn_800DD660` | 252 | 83.9 | meta-table registration; callback store and call argument registers differ |
 | `ig/ig_800ddcf8.cpp` | `fn_800DDCF8` | 344 | 82.0 | meta-table registration of three callbacks; register use of the call arguments differs |
+| `ig/ig_800de258.cpp` | `fn_800DE258` | 312 | 85.4 | meta-table registration; register r8 holds the shared value in retail, our store reloads it |
