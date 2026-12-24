@@ -6743,3 +6743,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
+| `ig/ig_800c7a0c.cpp` | `fn_800C7A0C` | 236 | 96.5 | create/destroy shape of IG_CREATE5 plus release of +0x14; mwcc drops the addic. null test on obj+0x14 and reorders one load (95% instructions, rest register choice) |
