@@ -1855,6 +1855,9 @@ ig/ig_8004c690.cpp:
 main/twins/t_8004c9b4.cpp:
 	.text       start:0x8004C9B4 end:0x8004C9C4
 
+ig/ig_8004c9c4.cpp:
+	.text       start:0x8004C9C4 end:0x8004CAEC
+
 main/twins/t_8004caec.cpp:
 	.text       start:0x8004CAEC end:0x8004CAF0
 
