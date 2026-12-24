@@ -6754,3 +6754,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_08a930.cpp` | `fn_1_8AAA8` | 80 | 91.0 | index loop form differs; same result |
 | `auto/tu_08abd4.cpp` | `fn_1_8ABD4` | 12 | 96.7 | address form differs (add then lbz); same load |
 | `auto/tu_08abd4.cpp` | `fn_1_8ABE0` | 36 | 68.8 | retail bdnz loop with stbx; ours indexed loop, same stores |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC10` | 16 | 97.5 | slwi/add form vs indexed access; same load |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC20` | 16 | 97.5 | slwi/add form vs indexed access; same load |
