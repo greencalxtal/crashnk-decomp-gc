@@ -5659,3 +5659,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_1353fc.cpp` | `fn_1_135410` | 28 | 98.3 | mwcc schedules the two lfs loads as f1 then f0 (retail f0 then f1); same loads and stores, so equivalent |
+| `auto/tu_105714.cpp` | `fn_1_105714` | 488 | 88.9 | format string is a literal (same bytes as lbl_1_data_15A30, audit sees no data reference); register allocation differs from retail |
