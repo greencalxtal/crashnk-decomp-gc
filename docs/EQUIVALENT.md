@@ -6375,3 +6375,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `auto/tu_09d60c.cpp` | `fn_1_9D60C` | 108 | 88.5 | the 0xB0 size store and the constructor call are the same; compiler keeps a different register layout |
