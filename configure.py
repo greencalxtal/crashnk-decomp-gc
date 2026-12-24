@@ -2009,6 +2009,7 @@ config.libs = [
             Object(Matching, "ig/igMeta_80021FBC.cpp"),
             Object(Matching, "ig/igMeta_80022044.cpp"),
             Object(Matching, "ig/igMeta_80022314.cpp"),
+            Equivalent("ig/ig_80022394.cpp"),
             Object(Matching, "ig/igMeta_80028178.cpp"),
             Equivalent("ig/igNamedObject.cpp"),
             Equivalent("ig/igNonRefCountedObjectList.cpp"),
