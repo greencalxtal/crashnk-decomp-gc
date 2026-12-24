@@ -7356,3 +7356,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80103300.cpp` | `fn_80103358` | 244 | 91.1 | measured: 47 of 61 retail instructions equal, 7 differ in registers, 4 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
 | `ig/ig_80103300.cpp` | `fn_8010344C` | 312 | 85.6 | measured: 58 of 78 retail instructions equal, 7 differ in registers, 7 in operands, 5 in opcode, 3 extra, 1 missing; diffcheck same |
 | `ig/ig_80103300.cpp` | `fn_80103584` | 120 | 93.0 | measured: 27 of 30 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_801045a0.cpp` | `fn_801045A0` | 96 | 75.2 | measured: 18 of 24 retail instructions equal, 6 in opcode; diffcheck same |
+| `ig/ig_801045a0.cpp` | `fn_80104600` | 556 | 98.7 | 4 removeAll passes over lists _44, _48, _30, _40 plus _38 count cleared, checked against the asm branch by branch; only register allocation differs |
