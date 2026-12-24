@@ -7313,3 +7313,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0418b8.cpp` | `fn_1_421C8` | 320 | 90.8 | compared with retail: same call order, slot digit at byte 9, 0x20-byte widget field stores and vcalls; register allocation differs |
 | `ig/ig_8001f204.cpp` | `fn_8001F204` | 172 | 83.0 | measured: 33 of 43 retail instructions equal, 5 in operands, 2 extra, 5 missing; diffcheck same |
 | `ig/ig_8001f90c.cpp` | `fn_8001F90C` | 240 | 95.8 | measured: 51 of 60 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8001fa4c.cpp` | `fn_8001FA4C` | 220 | 82.6 | measured: 34 of 55 retail instructions equal, 14 differ in registers, 1 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
