@@ -188,6 +188,51 @@ def commit_paths(source):
     return [source, *(p for p in shared if (ROOT / p).exists())]
 
 
+def registered(text):
+    """Units that have a configure.py entry."""
+    return set(re.findall(r'^[ \t]*(?:Object\(\w+, |Equivalent\()"([^"]+)"', text, re.M))
+
+
+def own_splits(head, work, unit, rel):
+    """The committed splits file `head` with only what `work` has for `unit`."""
+    block = re.compile(rf"^{re.escape(unit)}:\n(?:\t.*\n?)*", re.M)
+    mine = block.search(work)
+    if not mine:
+        return head
+    if unit.startswith("auto/") or not block.search(head):
+        a, z = next((a, z) for s, a, z in automerge.ranges(mine[0].split("\n")) if s == ".text")
+        head = (carve if rel else insert)(head, unit, a, z)
+    return block.sub(lambda m: mine[0].rstrip("\n") + "\n", head, count=1)
+
+
+def git(*args, text=None):
+    return subprocess.run(["git", *args], cwd=ROOT, input=text, check=True, capture_output=True, text=True).stdout
+
+
+def commit(unit, source, message, trailers):
+    """Commit `unit` alone: units `add`ed but not yet `done` stay in the worktree only."""
+    if not run(["git", "add", "--", *commit_paths(source)]):
+        return False
+    conf = "configure.py"
+    text = (ROOT / conf).read_text()
+    others = registered(text) - registered(git("show", f"HEAD:{conf}")) - {unit}
+    if others:
+        staged = {conf: "".join(l for l in text.splitlines(True) if not registered(l) & others)}
+        doc = "docs/EQUIVALENT.md"
+        if (ROOT / doc).exists():
+            heads = tuple(f"| `{o}` |" for o in others)
+            staged[doc] = "".join(l for l in (ROOT / doc).read_text().splitlines(True) if not l.startswith(heads))
+        for name, rel in (("splits.txt", False), ("splits_rel.txt", True)):
+            path = f"config/GCNE7D/{name}"
+            if (ROOT / path).exists():
+                staged[path] = own_splits(git("show", f"HEAD:{path}"), (ROOT / path).read_text(), unit, rel)
+        for path, content in staged.items():
+            blob = git("hash-object", "-w", "--stdin", text=content).strip()
+            git("update-index", "--cacheinfo", f"100644,{blob},{path}")
+    trailer = [a for t in trailers for a in ("--trailer", t)]
+    return run(["git", "commit", "-q", "-m", message, *trailer])
+
+
 def done(args):
     unit = unit_name(args.unit)
     source = source_of(CONFIGURE.read_text(), unit)
@@ -222,9 +267,7 @@ def done(args):
     size = sum(s for _, s, _ in funcs)
     module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
     message = f"{module}: {Path(unit).stem} {'matched' if matched else 'equivalent'} ({size} B)"
-    trailer = [a for t in args.trailer for a in ("--trailer", t)]
-    if not (run(["git", "add", "--", *commit_paths(source)])
-            and run(["git", "commit", "-q", "-m", message, *trailer])):
+    if not commit(unit, source, message, args.trailer):
         sys.exit("commit failed")
     print("committed " + message)
 

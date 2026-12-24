@@ -3960,7 +3960,6 @@ _rel_lib["objects"] += [
     Object(Matching, "auto/tu_138b4c.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_138e64.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b3398.cpp", src_dir="src/rel"),
-    Equivalent("auto/tu_2b3e04.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2829ec.cpp", src_dir="src/rel"),
 ]
 _rel_lib["objects"] += [
@@ -5569,6 +5568,7 @@ _engine_lib["objects"] += [
     Equivalent("ig/ig_801431f0.cpp"),
     Object(Matching, "ig/ig_801433c0.cpp"),
     Equivalent("ig/ig_80143578.cpp"),
+    Object(Matching, "ig/ig_8006c140.cpp"),
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
