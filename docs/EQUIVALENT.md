@@ -5673,3 +5673,20 @@ near zero even for identical instruction sequences.
 | `auto/tu_02f9b8.cpp` | `fn_1_2F9B8` | 1432 | 90.6 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_0db288.cpp` | `fn_1_DB288` | 1616 | 47.1 | retail keeps the five list walks in one frame with float stack temps and a different block order; equivalent, not byte-matched |
 | `auto/tu_0db288.cpp` | `fn_1_DB8D8` | 724 | 31.6 | retail reuses f-registers across both fn_1_233D10 calls and orders its stack copies differently; equivalent, not byte-matched |
+| `auto/tu_117010.cpp` | `fn_1_117010` | 6820 | 79.5 | register allocation and inline/block layout (1612 vs 1705 insns); audit diffs are leftover address registers on vtable calls, bool materialisation and a string literal in place of lbl_1_data_16E90 |
+| `auto/tu_0adddc.cpp` | `fn_1_ADDDC` | 96 | 82.9 | loop is written as plain for; retail keeps the count and item base in callee-saved registers and reloads them, mwcc register allocation differs (82.9 %) |
+| `auto/tu_0ade60.cpp` | `fn_1_ADE60` | 176 | 63.3 | the three register-object calls compute the handle and dso addresses from the base register in a different order (addi folding); same stores and calls |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE06C` | 716 | 88.1 | lazy-init branches and the config loop are the same calls and stores; mwcc orders the vtable loads and the refcount updates differently (88.1 %) |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE338` | 476 | 84.1 | the release sequence matches in calls and stores; register allocation and the order of the two repeated release checks differ (84.1 %) |
+| `auto/tu_0ae5ec.cpp` | `fn_1_AE61C` | 276 | 30.9 | kind tree and stores match retail; the float loads come from the symbols directly, not through a base register, so the instruction shape differs |
+| `auto/tu_0aea30.cpp` | `fn_1_AEA30` | 692 | 31.3 | written as a bit-by-bit WriteByte instead of the retail byte-merge loop; same bytes and writePos (diffcheck same on random inputs), shape differs (31.3 %) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E50DC` | 780 | 64.0 | mwcc keeps the facet cursor and the loop state in memory, so the register use and the loop rotation differ (64 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E53E8` | 1152 | 88.8 | the loop shape and the order of the counter stores differ, and the int-to-float conversions are scheduled differently (89 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E58B4` | 1064 | 97.7 | the prologue saves r27 to r31 with stmw instead of _savegpr_27 and the register set differs in the fmt-argument block (98 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |
+| `cri/cri_801a50c8.cpp` | `fn_801A50C8` | 168 | 87.6 | retail keeps the four helper results in r27/r28/r31 and reuses them in a different call order; same calls and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5388` | 28 | 70.6 | mwcc hoists the three lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53B4` | 36 | 75.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53D8` | 36 | 74.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5674` | 536 | 83.5 | retail loads lbl_801E981C into r3 and drops it, and orders the table copy and thread-stack addis differently; same calls and stores, audit clean |
+| `cri/cri_801a58ac.cpp` | `fn_801A5B6C` | 108 | 90.4 | retail keeps the current thread in r30 across the suspend call and orders the savedPriority reload after it differently; same calls, audit clean |
