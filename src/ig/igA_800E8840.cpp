@@ -6,16 +6,6 @@
 #include "ig/ig_tex_state.h"
 #include "ig/ig_vtable.h"
 
-struct TexFormatInfo {
-    igS32 format;       // +0x00
-    igS32 imageFormat;  // +0x04
-    igS32 gxFormat;     // +0x08
-    igU8 indexed;       // +0x0C
-    igU8 native;        // +0x0D
-    igS32 _10;
-};
-
-
 extern "C" {
 extern TexFormatInfo lbl_80212A58[];
 extern igU32 lbl_80212CD4[];  // bits per pixel
