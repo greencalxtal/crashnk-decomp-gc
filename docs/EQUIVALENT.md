@@ -7318,3 +7318,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801093b8.cpp` | `fn_801093B8` | 192 | 93.3 | measured: 46 of 48 retail instructions equal, 1 in operands, 3 extra, 1 missing; diffcheck same |
 | `ig/ig_80109924.cpp` | `fn_80109924` | 296 | 98.7 | measured: 57 of 74 retail instructions equal, 17 differ in registers; diffcheck same |
 | `ig/ig_80108b54.cpp` | `fn_80108B54` | 480 | 97.3 | same calls, field indices 0-2 and 7-11, stored values and symbol offsets as retail; register and address-load differences only |
+| `ig/ig_80109770.cpp` | `fn_80109770` | 420 | 97.0 | same calls, four typed fields, count 10 and symbol offsets as retail; register and address-load differences only |
