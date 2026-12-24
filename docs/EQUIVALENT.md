@@ -5673,3 +5673,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_0db288.cpp` | `fn_1_DB288` | 1616 | 47.1 | retail keeps the five list walks in one frame with float stack temps and a different block order; equivalent, not byte-matched |
 | `auto/tu_0db288.cpp` | `fn_1_DB8D8` | 724 | 31.6 | retail reuses f-registers across both fn_1_233D10 calls and orders its stack copies differently; equivalent, not byte-matched |
 | `auto/tu_117010.cpp` | `fn_1_117010` | 6820 | 79.5 | register allocation and inline/block layout (1612 vs 1705 insns); audit diffs are leftover address registers on vtable calls, bool materialisation and a string literal in place of lbl_1_data_16E90 |
+| `auto/tu_0adddc.cpp` | `fn_1_ADDDC` | 96 | 82.9 | loop is written as plain for; retail keeps the count and item base in callee-saved registers and reloads them, mwcc register allocation differs (82.9 %) |
+| `auto/tu_0ade60.cpp` | `fn_1_ADE60` | 176 | 63.3 | the three register-object calls compute the handle and dso addresses from the base register in a different order (addi folding); same stores and calls |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE06C` | 716 | 88.1 | lazy-init branches and the config loop are the same calls and stores; mwcc orders the vtable loads and the refcount updates differently (88.1 %) |
+| `auto/tu_0ae06c.cpp` | `fn_1_AE338` | 476 | 84.1 | the release sequence matches in calls and stores; register allocation and the order of the two repeated release checks differ (84.1 %) |
+| `auto/tu_0ae5ec.cpp` | `fn_1_AE61C` | 276 | 30.9 | kind tree and stores match retail; the float loads come from the symbols directly, not through a base register, so the instruction shape differs |
+| `auto/tu_0aea30.cpp` | `fn_1_AEA30` | 692 | 31.3 | written as a bit-by-bit WriteByte instead of the retail byte-merge loop; same bytes and writePos (diffcheck same on random inputs), shape differs (31.3 %) |
