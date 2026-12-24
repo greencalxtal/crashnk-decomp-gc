@@ -6036,3 +6036,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_03634c.cpp` | `fn_1_363CC` | 64 | 73.7 | string tail wrapper, 73.7 % byte match, diffcheck same |
 | `auto/tu_03634c.cpp` | `fn_1_3640C` | 216 | 46.9 | list lookup, 46.9 % byte match, diffcheck same |
 | `auto/tu_03634c.cpp` | `fn_1_364E4` | 1564 | 74.6 | constructor, 74.6 % byte match, rodata load vs address form, diffcheck untestable (segv) |
+| `auto/tu_036e20.cpp` | `fn_1_36E20` | 1092 | 28.4 | emitOriented loops, 28.4 % byte match, unrolled stack-copy codegen, diffcheck same |
+| `auto/tu_036e20.cpp` | `fn_1_37264` | 772 | 28.6 | emitOriented loop, 28.6 % byte match, diffcheck untestable |
+| `auto/tu_036e20.cpp` | `fn_1_37568` | 760 | 21.6 | emitOriented loop, 21.6 % byte match, diffcheck untestable |
+| `auto/tu_036e20.cpp` | `fn_1_37860` | 1048 | 45.2 | quaternion rotate, 45.2 % byte match, writes 0 to out2[7] where retail copies an unset word, diffcheck untestable |
+| `auto/tu_036e20.cpp` | `fn_1_37C78` | 380 | 64.1 | normalize copy, 64.1 % byte match, sqrtf for frsqrte, diffcheck untestable |
