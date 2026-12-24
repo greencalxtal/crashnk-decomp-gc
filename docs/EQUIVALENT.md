@@ -6375,3 +6375,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `auto/tu_081244.cpp` | `fn_1_81244` | 104 | 37.1 | retail jump table, mwcc emits compare chain |
+| `auto/tu_081244.cpp` | `fn_1_812AC` | 248 | 75.4 | retail reloads base per test, C folds the address |
+| `auto/tu_081244.cpp` | `fn_1_813A4` | 168 | 22.0 | retail jump table, mwcc emits compare chain |
+| `auto/tu_081244.cpp` | `fn_1_8144C` | 532 | 69.5 | retail reorders the OR-pair tests |
+| `auto/tu_081244.cpp` | `fn_1_81660` | 172 | 65.5 | retail computes EA78 addresses in other order |
+| `auto/tu_081244.cpp` | `fn_1_8170C` | 132 | 66.9 | retail register allocation differs |
+| `auto/tu_081244.cpp` | `fn_1_81790` | 156 | 45.9 | stack record layout and arg order differ |
+| `auto/tu_081244.cpp` | `fn_1_8182C` | 304 | 92.7 | retail keeps loop pointer in a different register |
