@@ -13116,14 +13116,27 @@ sdk/pad/Pad.c:
 	.sdata      start:0x80297400 end:0x80297420
 	.sbss       start:0x802976F8 end:0x80297728
 
+sdk/sdk_8017561c.cpp:
+	.text       start:0x8017561C end:0x80175EC8
+	.sdata      start:0x80297420 end:0x80297428
+	.sbss       start:0x80297728 end:0x80297760
+
 sdk/ar/ar.c:
 	.text       start:0x80175EC8 end:0x80177A80
 	.data       start:0x802268C8 end:0x80226910
 	.sdata      start:0x80297428 end:0x80297430
 	.sbss       start:0x80297760 end:0x80297780
 
+sdk/sdk_80177a80.cpp:
+	.text       start:0x80177A80 end:0x80177B80
+	.sbss       start:0x80297780 end:0x802977A8
+
 main/twins/t_80177b80.cpp:
 	.text       start:0x80177B80 end:0x80177B84
+
+sdk/sdk_80177b84.cpp:
+	.text       start:0x80177B84 end:0x80177E98
+	.sdata      start:0x80297430 end:0x80297440
 
 sdk/ax/AXAlloc.c:
 	.text       start:0x80177EB0 end:0x801780AC

@@ -5987,3 +5987,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d54c0.cpp` | `fn_801D5964` | 384 | 81.1 | register allocation and scheduling |
 | `cri/cri_801d54c0.cpp` | `fn_801D5AE4` | 248 | 83.5 | register allocation and scheduling |
 | `cri/cri_801d54c0.cpp` | `fn_801D5BDC` | 44 | 30.5 | store ordering and branch layout |
+| `sdk/sdk_8017561c.cpp` | `AISetStreamPlayState` | 216 | 82.9 | register allocation and order of the volume save/restore differ; retail restores the volumes crosswise, kept |
+| `sdk/sdk_8017561c.cpp` | `AISetDSPSampleRate` | 224 | 81.5 | register allocation and instruction order differ; the same control-register sequence |
+| `sdk/sdk_8017561c.cpp` | `fn_8017589C` | 20 | 68.0 | shift and xor compile to a different sequence; same value |
+| `sdk/sdk_8017561c.cpp` | `__AI_set_stream_sample_rate` | 212 | 32.1 | register allocation and instruction order differ; same register writes |
+| `sdk/sdk_8017561c.cpp` | `AIInit` | 364 | 9.9 | sample-timing constants are computed with u64 mulhwu in C; retail folds and schedules them differently (42 instructions off) |
+| `sdk/sdk_8017561c.cpp` | `__AIDHandler` | 172 | 99.5 | the DSP register base is an absolute address in C, not a register; the callback stack switch is a direct call |
+| `sdk/sdk_8017561c.cpp` | `__AICallbackStackSwitch` | 88 | 26.9 | the stack switch is asm-only; the callback runs on the current stack |
+| `sdk/sdk_8017561c.cpp` | `__AI_SRC_INIT` | 484 | 56.3 | 64-bit compares written as s64; loop shape and register use differ |
+| `sdk/sdk_80177a80.cpp` | `__ARQServiceQueueLo` | 256 | 81.7 | the two DMA paths are separate calls in C; retail shares the tail and the register use differs |
+| `sdk/sdk_80177b84.cpp` | `__ARQInterruptServiceRoutine` | 204 | 89.8 | the hi-queue start is a helper in C; register use and branch shape differ |
+| `sdk/sdk_80177b84.cpp` | `ARQPostRequest` | 348 | 85.6 | the hi-queue start is a helper in C; register use and branch shape differ |
