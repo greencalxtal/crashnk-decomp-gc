@@ -5854,3 +5854,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801485d8.cpp` | `fn_80148684` | 48 | 99.2 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
 | `ig/ig_801488c4.cpp` | `fn_801488C4` | 124 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
 | `ig/ig_80148ae0.cpp` | `fn_80148AE0` | 296 | 95.5 | stack vector initialisation order and register allocation |
+| `ig/ig_80148c68.cpp` | `fn_80148C68` | 308 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
