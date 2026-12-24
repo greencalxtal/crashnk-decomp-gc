@@ -6475,3 +6475,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80130964.cpp` | `fn_80130B14` | 296 | 92.6 | the pivot test and the matrix write-back are scheduled differently; calls and stores are the same |
 | `ig/ig_80130964.cpp` | `fn_80130C3C` | 68 | 75.3 | the comparison chain is ordered differently |
 | `ig/ig_80130964.cpp` | `fn_80130C80` | 204 | 87.8 | the loop re-reads the vtable; the registers of the temporary matrix differ |
+| `ig/ig_80130d88.cpp` | `fn_80130D88` | 88 | 85.2 | the temporary matrix sits in another stack slot |
