@@ -8340,6 +8340,9 @@ main/twins/t_800c27e8.cpp:
 main/twins/t_800c28c0.cpp:
 	.text       start:0x800C28C0 end:0x800C28D0
 
+ig/ig_800c28d0.cpp:
+	.text       start:0x800C28D0 end:0x800C29B8
+
 main/twins/t_800c29b8.cpp:
 	.text       start:0x800C29B8 end:0x800C29E0
 
