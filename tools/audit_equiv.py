@@ -658,6 +658,22 @@ def align_with_leftovers(a, b):
     return pairs
 
 
+def same_immediates(a, b):
+    """The li/addi instructions of both sides that an alignment on their values
+    matches. In long repetitive code the mnemonic-only alignment pairs shifted
+    neighbours; a pair made of two such instructions is not a difference."""
+    def keyed(insns):
+        out = [((base_mnemonic(i.mnem), immediate(i.ops)), i) for i in insns
+               if base_mnemonic(i.mnem) in ("li", "addi", "subi", "addic") and not i.relocs]
+        return [k for k, _ in out], [i for _, i in out]
+
+    (ka, ia), (kb, ib) = keyed(a), keyed(b)
+    matched = set()
+    for block in SequenceMatcher(None, ka, kb, autojunk=False).get_matching_blocks():
+        matched.update(ia[block.a:block.a + block.size], ib[block.b:block.b + block.size])
+    return matched
+
+
 def const_env(insns, upto, lookback=12):
     # A call clobbers the argument registers: a constant set before the last
     # call is a caller leftover, not an argument of this call.
@@ -1376,6 +1392,7 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
     # retail spells a copy `addi rD,rS,0`; ours may spell it `mr`, which leaves
     # the retail `addi` to pair with an unrelated one
     spare_mr = sum(i.mnem == "mr" for i in mine) > sum(i.mnem == "mr" for i in retail)
+    same_imm = same_immediates(retail, mine)
     for r, m in align_with_leftovers(retail, mine):
         if r.call and m.call and norm_call(r.call) != norm_call(m.call) \
                 and not IGNORE_CALL.match(r.call) and not IGNORE_CALL.match(m.call):
@@ -1397,7 +1414,9 @@ def audit_function(name, retail, mine, mine_all=None, retail_all=None,
             add("disp_diff", f"aligned {r.mnem}: retail {rd[1]:#x}(r{rd[2]}), "
                              f"ours {md[1]:#x}(r{md[2]})")
         mnem = base_mnemonic(r.mnem)
-        if mnem == "li":
+        if r in same_imm and m in same_imm:
+            pass
+        elif mnem == "li":
             ri, mi = immediate(r.ops), immediate(m.ops)
             if ri is not None and mi is not None and ri != mi:
                 add("li_diff", f"aligned li: retail {ri:#x}, ours {mi:#x}")
