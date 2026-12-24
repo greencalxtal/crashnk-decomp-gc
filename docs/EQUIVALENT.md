@@ -5405,3 +5405,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801da980.cpp` | `fn_801DA980` | 196 | 76.3 | r8 set for CFBFC differs (register liveness only), diffcheck same |
 | `cri/cri_801dab88.cpp` | `fn_801DAB88` | 244 | 93.8 | match |
 | `cri/cri_801daa4c.cpp` | `fn_801DAA74` | 148 | 94.6 | 94.6 pct, store/branch order differs, diffcheck same |
+| `cri/cri_801dac8c.cpp` | `fn_801DAC8C` | 148 | 73.0 | match |
+| `cri/cri_801dac8c.cpp` | `fn_801DAD20` | 48 | 86.6 | 86.6 pct, scheduling differs, diffcheck same |
+| `cri/cri_801dac8c.cpp` | `fn_801DAD50` | 2768 | 61.0 | 61 pct, debug log tail and 64-bit codegen differ, diffcheck same on random inputs |
