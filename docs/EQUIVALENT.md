@@ -7182,3 +7182,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_03ec18.cpp` | `fn_1_3F1C4` | 388 | 92.6 | measured: 88 of 97 retail instructions equal, 3 differ in registers, 3 in operands, 4 extra, 3 missing; diffcheck same |
 | `auto/tu_03f580.cpp` | `fn_1_3F65C` | 356 | 95.2 | measured: 81 of 89 retail instructions equal, 4 differ in registers, 2 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_03f580.cpp` | `fn_1_3F998` | 156 | 88.7 | measured: 26 of 39 retail instructions equal, 6 differ in registers, 4 in operands, 1 extra, 3 missing; diffcheck same |
+| `auto/tu_03fa64.cpp` | `fn_1_3FC08` | 440 | 96.3 | retail also emits the member destructors of the two references after nulling them; the compiler folds most of that dead code, every live call and store is present |
+| `auto/tu_03fa64.cpp` | `fn_1_3FEF4` | 892 | 78.5 | compared branch by branch: paused test, controller loop, fade clamp computed with fewer reloads, per-slot stop/start/volume, one-shot icon link; same calls and arguments |
+| `auto/tu_03fa64.cpp` | `fn_1_40270` | 244 | 99.5 | measured: 56 of 61 retail instructions equal, 5 differ in registers; diffcheck same |
+| `auto/tu_03fa64.cpp` | `fn_1_40364` | 160 | 68.9 | same two format calls with the same arguments; address materialisation order differs |
+| `auto/tu_03fa64.cpp` | `fn_1_40534` | 1636 | 77.8 | compared call by call: text split, width, two titles, group/icon/texture attach, matrix, release order; differences are stack layout and constant addressing |
