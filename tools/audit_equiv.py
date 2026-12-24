@@ -1714,6 +1714,13 @@ def arg_counts(mask):
     return (mask & 0xFF).bit_length(), (mask >> 8).bit_length()
 
 
+def require_unit(args, names):
+    """--unit is a substring filter: a value that matches nothing must not read as a clean audit."""
+    if args.unit and not any(args.unit in n for n in names):
+        raise SystemExit(f"--unit {args.unit!r} matches no Equivalent unit "
+                         "(names are relative to src/ as configure.py writes them)")
+
+
 def audit_protos(args):
     """List declarations in Equivalent units with fewer parameters than the
     callee takes. The callee's retail code decides; its definition and the
@@ -1730,6 +1737,7 @@ def audit_protos(args):
     for p in paths | {p for p in equiv if p.exists()}:
         by_path[p] = declarations(p, retail, shared)
     definition, others = {}, {}
+    require_unit(args, [str(p.relative_to(ROOT)) for p in by_path])
     for p, (decls, _) in by_path.items():
         for name, ints, floats, _, is_def, _ in decls:
             others.setdefault(name, Counter())[(ints, floats)] += 1
@@ -1810,6 +1818,7 @@ def main():
     args = ap.parse_args()
     if args.protos:
         return audit_protos(args)
+    require_unit(args, [src for src, *_ in equivalent_units()])
 
     if not OBJDUMP.exists():
         raise SystemExit(f"missing {OBJDUMP}; run scripts/fetch_tools.sh")

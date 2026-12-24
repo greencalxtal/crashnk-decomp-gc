@@ -213,5 +213,25 @@ def instr_align_member_self_check():
     print("ai_instr_align Class::method self-check: ok")
 
 
+def unit_filter_self_check():
+    # --unit matching no Equivalent unit must fail, not print a clean 0-function audit
+    import subprocess
+    class Args:
+        unit = "rel/auto/no_such_unit.cpp"
+    try:
+        a.require_unit(Args, ["auto/tu_2a88b8.cpp"])
+    except SystemExit as e:
+        assert "matches no Equivalent unit" in str(e)
+    else:
+        raise AssertionError("require_unit accepted a unit that matches nothing")
+    Args.unit = "tu_2a88b8"
+    a.require_unit(Args, ["auto/tu_2a88b8.cpp"])
+    r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "audit_equiv.py"),
+                        "--unit", "rel/auto/no_such_unit.cpp"], capture_output=True, text=True)
+    assert r.returncode != 0 and "matches no Equivalent unit" in r.stderr, r
+    print("audit_equiv --unit filter self-check: ok")
+
+
 if __name__ == "__main__":
     main()
+    unit_filter_self_check()
