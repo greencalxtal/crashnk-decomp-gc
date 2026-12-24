@@ -7178,3 +7178,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019927c.cpp` | `fn_801992D8` | 656 | 99.7 | measured: 155 of 164 retail instructions equal, 9 differ in registers; diffcheck same |
 | `cri/cri_8019927c.cpp` | `fn_80199A30` | 932 | 95.2 | measured: 98 of 233 retail instructions equal, 132 differ in registers, 3 in operands, 1 extra; diffcheck same |
 | `cri/cri_8019927c.cpp` | `fn_80199DD4` | 812 | 59.5 | same branches as retail (decode state, stereo and mono byte-swap loops, delivery); retail unrolls the loops 8x, ours less |
+| `auto/tu_03ec18.cpp` | `fn_1_3EC18` | 928 | 88.1 | measured: 134 of 232 retail instructions equal, 67 differ in registers, 17 in operands, 9 in opcode, 10 extra, 5 missing; diffcheck same |
+| `auto/tu_03ec18.cpp` | `fn_1_3F1C4` | 388 | 92.6 | measured: 88 of 97 retail instructions equal, 3 differ in registers, 3 in operands, 4 extra, 3 missing; diffcheck same |
