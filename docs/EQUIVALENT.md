@@ -6388,7 +6388,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_135698.cpp` | `fn_1_135698` | 728 | 82.9 | slot store and float conversion order differs (9 instructions); not matched after the first draft |
 | `auto/tu_135698.cpp` | `fn_1_135970` | 432 | 98.5 | one register-allocation difference at 98.5 percent; not chased |
 | `auto/tu_135698.cpp` | `fn_1_135B20` | 144 | 61.9 | loop keeps index and byte offset in two registers in retail; ours uses one (36 vs 35 instructions) |
-| `auto/tu_135c24.cpp` | `fn_1_135D00` | 8 | 20.0 | returns r2 (the loader TOC); C reads the _SDA2_BASE_ symbol instead |
+| `auto/tu_135c24.cpp` | `fn_1_135D00` | 8 | 20.0 | returns r2 (the loader TOC); C cannot read r2 and _SDA2_BASE_ does not link in the REL, so it returns dtk_pad2 (shortcut) |
 | `auto/tu_135c24.cpp` | `fn_1_135D08` | 72 | 79.4 | retail calls fn_1_135D00 out of line; mwcc inlines it here |
 | `auto/tu_135e5c.cpp` | `fn_1_135E5C` | 648 | 83.5 | state switch layout differs (8 instructions); equivalent |
 | `auto/tu_135e5c.cpp` | `fn_1_136128` | 116 | 72.9 | data label addressing (lis/addi pairs) differs from retail |

@@ -1,9 +1,8 @@
 // main_rel unit .text 0x135C24-0x135D50
 //
 // _prolog / _epilog: run the .ctors / .dtors function tables. _unresolved:
-// OSPanic for an unresolved import. fn_1_135D00 returns r2 (the TOC the loader
-// sets); C cannot read r2, so it returns the SDA2 base the module is linked
-// against. fn_1_135D08 registers the fragment once (state word == -2 means unset).
+// OSPanic for an unresolved import. fn_1_135D08 registers the fragment once
+// (state word == -2 means unset).
 
 typedef signed int s32;
 
@@ -13,7 +12,6 @@ typedef void (*InitFn)(void);
 
 extern "C" InitFn _ctors[];
 extern "C" InitFn _dtors[];
-extern "C" char _SDA2_BASE_[];
 extern "C" char dtk_pad2[];
 extern "C" s32 lbl_1_data_18898;
 extern "C" char lbl_1_data_18868[];
@@ -38,8 +36,11 @@ extern "C" void _unresolved(void) {
     OSPanic(lbl_1_data_18868, 0x61, lbl_1_data_1887C);
 }
 
+// Returns r2 (the TOC the loader sets). C cannot read r2, and _SDA2_BASE_ does
+// not link in the REL, so this returns the pad symbol instead.
+// shortcut: stand-in for the loader TOC, upgrade when the REL TOC value is known
 extern "C" void* fn_1_135D00(void) {
-    return _SDA2_BASE_;
+    return dtk_pad2;
 }
 
 extern "C" void fn_1_135D08(void) {
