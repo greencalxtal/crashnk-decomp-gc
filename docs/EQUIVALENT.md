@@ -7008,3 +7008,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c7d3c.cpp` | `fn_800C7D3C` | 124 | 99.4 | static-init guard latch, register allocation |
 | `ig/ig_800c7d3c.cpp` | `fn_800C866C` | 660 | 82.3 | shared-string release and field copies, register allocation differs |
 | `ig/ig_800c7d3c.cpp` | `fn_800C8900` | 896 | 83.0 | refcount handles written as explicit releases, register allocation; diffcheck DIFF is a harness artefact: harness artefact: stub result 0x71000001 falls in our .rodata (the 0x4330 int-to-float double at offset 1 prints as str:0); same value on both sides |
+| `ig/ig_800c8d40.cpp` | `fn_800C8D40` | 1068 | 88.9 | register allocation and int-to-float conversion order |
+| `ig/ig_800c8d40.cpp` | `fn_800C916C` | 228 | 92.8 | register allocation; diffcheck DIFF is a harness artefact: harness artefact: the random bottom-row pointer falls in the code range and is named by symbol layout (fn_800C93D8+0x218 vs +0x22c) |
+| `ig/ig_800c8d40.cpp` | `fn_800C9250` | 196 | 99.8 | register choice for the vtable load |
+| `ig/ig_800c8d40.cpp` | `fn_800C9314` | 196 | 75.6 | refcounted handle temporaries written as explicit releases |
+| `ig/ig_800c8d40.cpp` | `fn_800C93D8` | 1780 | 87.4 | shared-string and refcount temporaries written explicitly, register allocation |

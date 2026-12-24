@@ -8800,6 +8800,9 @@ ig/ig_800c7d3c.cpp:
 main/twins/t_800c8cd0.cpp:
 	.text       start:0x800C8CD0 end:0x800C8D40
 
+ig/ig_800c8d40.cpp:
+	.text       start:0x800C8D40 end:0x800C9ACC
+
 ig/ig_800cb780.cpp:
 	.text       start:0x800CB780 end:0x800CBB2C
 
