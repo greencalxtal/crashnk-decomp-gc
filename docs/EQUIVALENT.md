@@ -7024,3 +7024,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_046fa4.cpp` | `fn_1_46FA4` | 1148 | 95.9 | state switch compare tree differs |
 | `auto/tu_046fa4.cpp` | `fn_1_4769C` | 116 | 56.0 | register allocation; same calls, args and data |
 | `auto/tu_046fa4.cpp` | `fn_1_477E4` | 508 | 94.1 | register allocation; same calls, args and data |
+| `cri/cri_801b2968.cpp` | `fn_801B2968` | 124 | 99.4 | same 31 instructions; only r5/r6 swapped around the div result |
+| `cri/cri_801b2968.cpp` | `fn_801B29E4` | 80 | 96.0 | same 20 instructions; register numbering differs |
+| `cri/cri_801b2968.cpp` | `fn_801B2AB4` | 1304 | 95.6 | same instruction count; a few add/scheduling operands differ in the block store loop |
+| `cri/cri_801b2968.cpp` | `fn_801B2FCC` | 612 | 91.3 | retail forms the chroma row bases (window+0x98, +0xD8) up front, ours adds the offset per use; same loads and stores |
