@@ -5409,3 +5409,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
 | `ig/ig_801679bc.cpp` | `fn_80167A5C` | 664 | 97.0 | retail keeps the flag in r31 and the holder in r30 (mwcc allocates them the other way round); the dead address tests before each release are emitted as extra compares only in part |
 | `ig/ig_80167e94.cpp` | `fn_80167E94` | 1112 | 98.8 | the table base and each cached global are materialised per use (lis/addi pairs), retail keeps them in registers, so the branch offsets differ; 98.8 percent objdiff, behaviour identical |
+| `cri/cri_801d6edc.cpp` | `fn_801D6EDC` | 700 | 91.3 | mwcc branch layout and the 8-slot loop differ from retail; same calls, same constants, same control flow |
+| `cri/cri_801d6edc.cpp` | `fn_801D7198` | 1352 | 70.7 | mwcc layout of the nested gate/fallback branches differs from retail (register and branch order); same calls and state writes |
+| `cri/cri_801d6edc.cpp` | `fn_801D76E0` | 900 | 82.2 | mwcc compiles the r31 switch as a compare chain, retail uses a different branch order; same calls and state writes |
+| `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |
