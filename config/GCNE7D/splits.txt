@@ -12500,6 +12500,9 @@ ig/ig_80146bdc.cpp:
 main/twins/t_80146cb4.cpp:
 	.text       start:0x80146CB4 end:0x80146CBC
 
+ig/ig_80146cbc.cpp:
+	.text       start:0x80146CBC end:0x80146E78
+
 main/twins/t_80146e78.cpp:
 	.text       start:0x80146E78 end:0x80146E80
 

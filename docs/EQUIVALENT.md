@@ -6378,3 +6378,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_801464bc.cpp` | `fn_80146598` | 580 | 99.7 | register allocation swap only (element pointer and count) |
 | `ig/ig_80146ae0.cpp` | `fn_80146AE0` | 244 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
 | `ig/ig_80146bdc.cpp` | `fn_80146BDC` | 216 | 98.0 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146cbc.cpp` | `fn_80146CBC` | 216 | 98.0 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146cbc.cpp` | `fn_80146D94` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
