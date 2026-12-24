@@ -6745,3 +6745,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
 | `ig/ig_800cc3d0.cpp` | `fn_800CC3D0` | 788 | 82.4 | register allocation and index-expression order in the tile loops |
 | `ig/ig_800cc870.cpp` | `fn_800CC870` | 468 | 95.5 | compiler folds the string base instead of keeping it in r31 |
+| `auto/tu_043154.cpp` | `fn_1_43154` | 188 | 90.2 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_043154.cpp` | `fn_1_43210` | 312 | 80.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_043154.cpp` | `fn_1_43390` | 276 | 99.1 | register choice and scheduling |
