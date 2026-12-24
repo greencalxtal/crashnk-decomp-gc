@@ -6468,3 +6468,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_08196c.cpp` | `fn_1_81B74` | 680 | 70.5 | retail prologue saves FPRs and reads unset f31/sp+0x1C |
 | `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
 | `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
+| `auto/tu_082618.cpp` | `fn_1_82618` | 400 | 68.3 | list loop and record fill are laid out differently; same calls and stores |
+| `auto/tu_082618.cpp` | `fn_1_827A8` | 940 | 75.5 | list walk and name-list scan inline differently (stack layout, register choice) |
+| `auto/tu_082618.cpp` | `fn_1_82DF4` | 632 | 92.2 | int-to-float conversion scheduling and register choice |
