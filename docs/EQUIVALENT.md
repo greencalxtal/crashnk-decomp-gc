@@ -6380,3 +6380,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80043c14.cpp` | `fn_80043E20` | 252 | 97.0 | register allocation and scheduling only in the pool virtual calls |
 | `ig/ig_80043c14.cpp` | `fn_80043F1C` | 260 | 97.6 | register allocation and scheduling only in the pool virtual calls |
 | `ig/ig_80043c14.cpp` | `fn_80044020` | 136 | 99.7 | register allocation and scheduling only |
+| `ig/ig_800440f8.cpp` | `fn_800440F8` | 232 | 72.7 | inline constructor chain written once; retail's dead intermediate vtable stores are omitted |
+| `ig/ig_800440f8.cpp` | `fn_800441E0` | 828 | 86.4 | destructor written as explicit releases instead of a class hierarchy; member null tests differ |
