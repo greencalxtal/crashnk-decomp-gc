@@ -7327,3 +7327,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800204e8.cpp` | `fn_800204E8` | 180 | 98.6 | measured: 33 of 45 retail instructions equal, 8 differ in registers, 4 in operands; diffcheck same |
 | `ig/ig_800204e8.cpp` | `fn_8002059C` | 324 | 94.6 | register allocation and frame size (0x60 vs 0x70); same calls, arguments and stores, compared branch by branch |
 | `ig/ig_800204e8.cpp` | `fn_800206E0` | 1256 | 77.7 | escape letters written as if chains instead of retail compare trees, register allocation; same calls and arguments per format letter |
+| `ig/ig_80021624.cpp` | `fn_800216DC` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
