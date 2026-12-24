@@ -13509,6 +13509,9 @@ ig/igMeta_801AFAF4.cpp:
 ig/igMeta_801AFB20.cpp:
 	.text       start:0x801AFB20 end:0x801AFB4C
 
+ig/ig_801afb4c.cpp:
+	.text       start:0x801AFB4C end:0x801AFB6C
+
 main/twins/t_801afb6c.cpp:
 	.text       start:0x801AFB6C end:0x801AFBAC
 
