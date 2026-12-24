@@ -7119,3 +7119,6 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80195ca0.cpp` | `fn_80195CA0` | 316 | 47.7 | same loop over 0x2000 8-byte entries clearing both words then DCStoreRange(table, 0x10000); retail is unrolled 8x with the pointer reloaded, only codegen differs |
 | `sdk/sdk_80195ca0.cpp` | `fn_80195DDC` | 216 | 42.4 | measured: 6 of 54 retail instructions equal, 15 differ in registers, 1 in operands, 28 in opcode, 4 extra, 4 missing; diffcheck same |
 | `sdk/sdk_80195ca0.cpp` | `fn_80195EB4` | 120 | 7.9 | measured: 9 of 30 retail instructions equal, 10 differ in registers, 10 in operands, 1 in opcode, 24 extra; diffcheck same |
+| `sdk/sdk_801960d4.cpp` | `fn_801960D4` | 380 | 62.0 | same six patch and flush steps for the 0x300 and 0x400 vectors with identical branch words (the 26-bit mask is a no-op); register allocation and the placement of icbi operands differ |
+| `sdk/sdk_801960d4.cpp` | `fn_80196590` | 144 | 61.8 | measured: 19 of 36 retail instructions equal, 4 differ in registers, 5 in operands, 2 in opcode, 6 extra, 6 missing; diffcheck same |
+| `sdk/sdk_801960d4.cpp` | `fn_80196620` | 68 | 90.0 | same mtsr 7, MSR read with bits 0x30 cleared and call to fn_8019608C with the saved SDR1; only register choice differs, retail also sets an unused r5=0 |
