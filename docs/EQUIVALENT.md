@@ -6232,3 +6232,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_2bb204.cpp` | `fn_1_2BB9E8` | 2320 | 96.3 | same instruction count; register allocation and address materialisation order |
 | `auto/tu_2bb204.cpp` | `fn_1_2BC47C` | 2168 | 93.1 | inlined sqrtf/fpclassify codegen (rodata addressing, NaN path layout) |
 | `auto/tu_2bb204.cpp` | `fn_1_2BCD1C` | 336 | 99.5 | register swap r5/r6 in the vertex loop |
+| `auto/tu_2895e8.cpp` | `fn_1_2895E8` | 224 | 70.7 | sort-3 by signed key, branch order differs from retail, diffcheck same |
+| `auto/tu_2895e8.cpp` | `fn_1_2896C8` | 408 | 59.9 | partition, codegen differs in scheduling, diffcheck same |
+| `auto/tu_2895e8.cpp` | `fn_1_289860` | 528 | 42.0 | partition variant, codegen differs (42 pct insn match), diffcheck same |
+| `auto/tu_2895e8.cpp` | `fn_1_289A70` | 140 | 67.5 | selection sort, codegen differs, diffcheck same |
+| `auto/tu_2895e8.cpp` | `fn_1_289AFC` | 336 | 39.3 | unrolled copy loop, same semantics |
+| `auto/tu_2895e8.cpp` | `fn_1_289C4C` | 972 | 6.0 | realloc path arg register diffs, diffcheck same |
+| `auto/tu_2895e8.cpp` | `fn_1_28A018` | 276 | 78.3 | unrolled move loop, same semantics |
+| `auto/tu_2895e8.cpp` | `fn_1_28A12C` | 1124 | 7.5 | structure differs (39/256 insns), diffcheck same |
