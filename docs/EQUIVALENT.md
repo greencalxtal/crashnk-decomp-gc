@@ -6809,3 +6809,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_08abd4.cpp` | `fn_1_8ABE0` | 36 | 68.8 | retail bdnz loop with stbx; ours indexed loop, same stores |
 | `auto/tu_08ac10.cpp` | `fn_1_8AC10` | 16 | 97.5 | slwi/add form vs indexed access; same load |
 | `auto/tu_08ac10.cpp` | `fn_1_8AC20` | 16 | 97.5 | slwi/add form vs indexed access; same load |
+| `auto/tu_11d5f0.cpp` | `fn_1_11D5F0` | 1152 | 65.9 | retail duplicates the extent loop per flag branch; register allocation |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DA70` | 56 | 92.1 | one field reload and register choice |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DAA8` | 960 | 81.5 | register allocation and inlined line-split helpers |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DE68` | 64 | 92.8 | one field reload and register choice |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DEA8` | 1148 | 63.6 | inlined tick/steer helpers schedule differently |
+| `auto/tu_11d5f0.cpp` | `fn_1_11E324` | 3416 | 75.5 | inlined helpers, register allocation, stack layout |
+| `auto/tu_11d5f0.cpp` | `fn_1_11F07C` | 488 | 65.0 | register allocation and float scheduling |
