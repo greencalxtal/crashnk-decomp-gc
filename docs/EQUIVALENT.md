@@ -5372,3 +5372,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_028838.cpp` | `fn_1_28A70` | 1316 | 11.1 | retail inlines three bit reads with byte-chunked copies; the C reads the same bits LSB first through get_bits, the decode (hi-lo)/maxq, q*scale+lo is kept |
 | `ig/ig_8014914c.cpp` | `fn_8014914C` | 148 | 74.6 | mwcc keeps the three vector floats in other registers than retail; same compares, stores and event call |
 | `ig/ig_8014914c.cpp` | `fn_801491E0` | 84 | 49.0 | mwcc orders the byte compare and store differently; same flag test, store and event call |
+| `ig/ig_80149274.cpp` | `fn_80149274` | 216 | 90.6 | the probe object vtable and ref stores are in the same order but retail frame and register use differ; same return and destruction |
