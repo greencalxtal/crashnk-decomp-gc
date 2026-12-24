@@ -5603,3 +5603,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dee8c.cpp` | `fn_801DEF34` | 44 | 94.5 | same null check and call; register use differs |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF60` | 44 | 94.5 | same compare with 3 as a boolean; retail uses subfic/cntlzw, C uses == |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF8C` | 468 | 76.4 | same checks, logs and calls in the same order; retail merges the error exits with shared branch targets, C repeats the checks |
+| `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
