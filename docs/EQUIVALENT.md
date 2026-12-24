@@ -6279,3 +6279,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
 | `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
 | `auto/tu_074128.cpp` | `fn_1_74128` | 352 | 53.1 | same calls, offsets and state transitions as retail; mwcc orders the branches differently |
+| `auto/tu_0743c4.cpp` | `fn_1_743C4` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_0743c4.cpp` | `fn_1_74430` | 512 | 49.2 | same state machine as fn_1_74128 for actions 0 and 1; block layout differs |
