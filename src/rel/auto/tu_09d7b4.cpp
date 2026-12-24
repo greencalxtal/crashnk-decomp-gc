@@ -123,7 +123,7 @@ extern "C" void fn_1_9D92C(void* self) {
     VT(self)->v44(self, lbl_1_bss_3ECE4, TUNE(0x1AC));
 
     void* p = *(void**)VP(self, 0x2C);
-    f32 dot = FP(p, 0x14) * FP(p, 0x54) + FP(p, 0x10) * FP(p, 0x50) + FP(p, 0x18) * FP(p, 0x58);
+    f32 dot = FP(p, 0x10) * FP(p, 0x50) + FP(p, 0x14) * FP(p, 0x54) + FP(p, 0x18) * FP(p, 0x58);
     if ((f32)fn_80082188(dot) > 1.0f) {
         VT(self)->v48(self, lbl_1_bss_3ECE4, TUNE(0x1B8), TUNE(0x1BC));
     } else {
