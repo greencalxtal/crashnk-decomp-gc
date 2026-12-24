@@ -5670,3 +5670,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_02ec5c.cpp` | `fn_1_2EDA4` | 1880 | 80.7 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_02f504.cpp` | `fn_1_2F504` | 1116 | 91.4 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_02f9b8.cpp` | `fn_1_2F9B8` | 1432 | 90.6 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
+| `auto/tu_0441e4.cpp` | `fn_1_44230` | 600 | 73.4 | loop and branch layout differs from retail (73 pct); retail leaves r5 set for the fn_1_4B37C call, ours uses the 2-arg prototype that the other callers use |
+| `auto/tu_0441e4.cpp` | `fn_1_44488` | 1428 | 97.8 | branch chain layout differs (98 pct); same key order, same stores and same calls |
+| `auto/tu_0441e4.cpp` | `fn_1_44A1C` | 456 | 95.8 | return -1 block placed differently by mwcc (bne/li -1 vs retail beq to shared tail); 2 layout attempts, no match |
+| `auto/tu_0441e4.cpp` | `fn_1_44BE4` | 236 | 41.6 | mwcc assigns mask and base to other registers (r30/r31 swap), 26 extra insns |
+| `auto/tu_0441e4.cpp` | `fn_1_44CD0` | 480 | 96.0 | same layout difference as fn_1_44A1C (98 pct after 1 attempt) |
+| `auto/tu_0441e4.cpp` | `fn_1_44EB0` | 248 | 41.1 | same register swap as fn_1_44BE4 |
