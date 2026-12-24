@@ -2032,6 +2032,9 @@ main/twins/t_8004e584.cpp:
 ig/ig_8004e58c.cpp:
 	.text       start:0x8004E58C end:0x8004E6B8
 
+ig/ig_8004e6b8.cpp:
+	.text       start:0x8004E6B8 end:0x8004E6E4
+
 main/twins/t_8004e7bc.cpp:
 	.text       start:0x8004E7BC end:0x8004E7C4
 
