@@ -5683,3 +5683,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e50dc.cpp` | `fn_1_2E53E8` | 1152 | 88.8 | the loop shape and the order of the counter stores differ, and the int-to-float conversions are scheduled differently (89 pct) |
 | `auto/tu_2e50dc.cpp` | `fn_1_2E58B4` | 1064 | 97.7 | the prologue saves r27 to r31 with stmw instead of _savegpr_27 and the register set differs in the fmt-argument block (98 pct) |
 | `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |
+| `cri/cri_801a50c8.cpp` | `fn_801A50C8` | 168 | 87.6 | retail keeps the four helper results in r27/r28/r31 and reuses them in a different call order; same calls and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5388` | 28 | 70.6 | mwcc hoists the three lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53B4` | 36 | 75.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53D8` | 36 | 74.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5674` | 536 | 83.5 | retail loads lbl_801E981C into r3 and drops it, and orders the table copy and thread-stack addis differently; same calls and stores, audit clean |
+| `cri/cri_801a58ac.cpp` | `fn_801A5B6C` | 108 | 90.4 | retail keeps the current thread in r30 across the suspend call and orders the savedPriority reload after it differently; same calls, audit clean |
