@@ -1,4 +1,5 @@
 """Self-check of the registration script: `python3 tools/factory/test_unit.py`."""
+import json
 import sys
 import tempfile
 from pathlib import Path
@@ -73,13 +74,14 @@ symbols = {"a": [], "fn_1__Fv": [], "get__3FooFv": []}
 funcs = [(n, 8, pct) for n, pct in (("a", 0), ("Foo::get", 0), ("fn_1", 100), ("gone", 0), ("sinit", 100))]
 assert unit.not_in_object(funcs, symbols) == ["fn_1", "gone"]
 real = unit.run, unit.ROOT
+real_diffcheck = unit.diffcheck
 calls = []
 unit.build = lambda *flags: True
 unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
 unit.audit_equiv.parse_obj = lambda path: symbols
 unit.run = lambda cmd, tail=30: calls.append(cmd)
 before = unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text()
-assert refused(unit.done, SimpleNamespace(units=["rel/a.cpp"], reason=["fn_1=x"], trailer=[]))
+assert refused(unit.done, SimpleNamespace(units=["rel/a.cpp"], reason=["fn_1=x"], diff_ok=[], trailer=[]))
 assert not calls and before == (unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text())
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -154,8 +156,8 @@ with tempfile.TemporaryDirectory() as tmp:
     unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, scores[source.removeprefix("src/")])], 100.0)
     unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200", "1300")}
     unit.build = lambda *flags: f'Matching, "{bad_link}"' not in unit.CONFIGURE.read_text()
-    unit.show = lambda cmd, tail=40: None
-    left = message(unit.done, SimpleNamespace(units=names, reason=["fn_1300=why"], trailer=[]))
+    unit.diffcheck = lambda units: set()
+    left = message(unit.done, SimpleNamespace(units=names, reason=["fn_1300=why"], diff_ok=[], trailer=[]))
     assert "fn_1200" in left and "fn_1100" not in left
     head = unit.git("show", "HEAD:configure.py")
     assert f'Object(Matching, "{good}")' in head and f'Equivalent("{bad_link}")' in head
@@ -181,16 +183,58 @@ with tempfile.TemporaryDirectory() as tmp:
     unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, 100.0)], 100.0)
     unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200")}
     unit.build = lambda *flags: True
-    unit.show = lambda cmd, tail=40: None
+    unit.diffcheck = lambda units: set()
     real_commit = unit.commit
     unit.commit = lambda u, source, msg, trailers: u != failing and real_commit(u, source, msg, trailers)
-    left = message(unit.done, SimpleNamespace(units=names, reason=[], trailer=[]))
+    left = message(unit.done, SimpleNamespace(units=names, reason=[], diff_ok=[], trailer=[]))
     assert failing in left and first not in left and last not in left
     assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
     assert f'Object(Matching, "{last}")' in unit.git("show", "HEAD:configure.py")
     # the same unit again: nothing new to commit, so it is not a failure
     assert real_commit(first, "src/" + first, "again", [])
     assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
+
+# a DIFF keeps its unit out unless that function is waived, with the text in its row; untestable does not
+with tempfile.TemporaryDirectory() as tmp:
+    unit.ROOT = Path(tmp)
+    unit.CONFIGURE, unit.EQUIVALENT = unit.ROOT / "configure.py", unit.ROOT / "docs/EQUIVALENT.md"
+    put(rel_splits, base)
+    put("configure.py", conf)
+    put("docs/EQUIVALENT.md", "| Unit |\n")
+    results = Path(tmp) / "results.json"
+    put("tools/diffcheck/run.py", "import shutil, sys\nshutil.copy('results.json', sys.argv[sys.argv.index('--json') + 1])\n")
+    unit.git("init", "-q")
+    unit.git("config", "user.name", "t")
+    unit.git("config", "user.email", "t@t")
+    unit.git("add", ".")
+    unit.git("commit", "-q", "-m", "base")
+    unit.run = lambda cmd, tail=30: cmd[0] == "ninja" or real[0](cmd, tail)
+    unit.add(SimpleNamespace(dir="rel", ranges=["0x1000", "0x1100", "0x1100", "0x1200"]))
+    bad, fine = names = [f"rel/rel_{a}.cpp" for a in ("1000", "1100")]
+    unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, 50.0)], 100.0)
+    unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100")}
+    unit.build = lambda *flags: True
+    unit.diffcheck, unit.show = real_diffcheck, lambda cmd, tail=40: real[0](cmd)
+    unit.commit = real_commit
+    results.write_text(json.dumps([{"unit": bad, "function": "fn_1000", "state": "different"},
+                                   {"unit": fine, "function": "fn_1100", "state": "untestable"}]))
+
+    def done(*diff_ok):
+        return message(unit.done, SimpleNamespace(units=names, reason=["fn_1000=r", "fn_1100=r"],
+                                                  diff_ok=list(diff_ok), trailer=[]))
+
+    assert "needs fn=explanation" in done("fn_1000=")
+    left = done("fn_1100=not the one that differs")
+    assert bad in left and "fn_1000" in left and fine not in left
+    assert bad not in unit.git("show", "HEAD:docs/EQUIVALENT.md") + unit.git("show", "HEAD:configure.py")
+    assert f"| `{fine}` | `fn_1100` | 8 | 50.0 | r |\n" in unit.git("show", "HEAD:docs/EQUIVALENT.md")
+    assert done("fn_1000=stub order") == ""
+    assert "| 50.0 | r; diffcheck DIFF is a harness artefact: stub order |" in unit.git("show", "HEAD:docs/EQUIVALENT.md")
+    # a diffcheck that dies without results commits nothing
+    put("tools/diffcheck/run.py", "raise SystemExit('boom')\n")
+    head = unit.git("rev-parse", "HEAD")
+    assert "did not finish" in done()
+    assert unit.git("rev-parse", "HEAD") == head
 
 # the card shows the C of a solved function with the same instructions
 import card

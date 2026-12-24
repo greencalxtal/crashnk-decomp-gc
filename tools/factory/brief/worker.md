@@ -54,7 +54,9 @@ C for every function, matching is a bonus.
    It builds, picks Matching or Equivalent from the report, writes the
    `docs/EQUIVALENT.md` rows, prints the audit and commits each unit. It also
    runs the equivalents against the retail code (`tools/diffcheck`): a `DIFF`
-   line is wrong C until you can explain it, so do not run either by hand.
+   line is wrong C and the unit is not committed, so do not run either by hand.
+   Only for a harness artefact you have proven from the retail asm, add
+   `--diff-ok 'fn_x=the proof'` (it is recorded in the row).
    Without reasons it lists the functions that need one. Run it again after a fix.
 
 Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,

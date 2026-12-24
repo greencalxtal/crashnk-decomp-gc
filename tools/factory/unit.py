@@ -2,7 +2,7 @@
 """The mechanical half of a decomp job, on the worktree this file is in.
 
     unit.py add <dir> <start> <end> [<start> <end> ...]   # carve, register, stub the source
-    unit.py done <unit> [<unit> ...] [--reason fn=text ...] [--trailer "Key: value"]
+    unit.py done <unit> [<unit> ...] [--reason fn=text ...] [--diff-ok fn=text ...] [--trailer "Key: value"]
     unit.py check                     # both final builds, then back to matching
 
 `add rel 0x1234 0x1300` is `rel/rel_1234.cpp`; any other <dir> is a DOL folder
@@ -12,14 +12,17 @@ reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
 otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
 non-matching function (each needs a `--reason`), audits it, runs it against the
 retail code (tools/diffcheck) and commits.  A unit whose object lacks one of its
-functions, or that lacks a reason, is refused; the others given with it are still
-committed.  Give `add` and `done` several units at once: they share the build.
+functions, that lacks a reason, or for which diffcheck reports a DIFF, is refused;
+the others given with it are still committed.  `--diff-ok fn=text` accepts the DIFF
+of one function, a proven harness artefact; the text goes into its row.  Give `add`
+and `done` several units at once: they share the build.
 """
 import argparse
 import json
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import automerge
@@ -141,12 +144,15 @@ def source_of(text, unit):
     return f"{m[1] if m else 'src'}/{unit}"
 
 
-def rows(text, unit, funcs, reasons):
+def rows(text, unit, funcs, reasons, waived={}):
     """EQUIVALENT.md with one up-to-date row per non-matching function of `unit`."""
     for name, size, pct in funcs:
         head = f"| `{unit}` | `{name}` |"
         old = re.compile(rf"^{re.escape(head)}.*\n", re.M)
-        row = f"{head} {size} | {pct:.1f} | {reasons[name]} |\n" if pct < 100 else ""
+        why = [reasons[name]] if pct < 100 else []
+        if name in waived:
+            why.append(f"diffcheck DIFF is a harness artefact: {waived[name]}")
+        row = f"{head} {size} | {pct:.1f} | {'; '.join(why)} |\n" if why else ""
         if old.search(text):
             text = old.sub(lambda m: row, text, count=1)
         else:
@@ -165,6 +171,18 @@ def show(cmd, tail=40):
     """Run a checker and print the end of its output; its findings do not stop the commit."""
     p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
     print("\n".join((p.stdout + p.stderr).splitlines()[-tail:]))
+
+
+def diffcheck(units):
+    """{(unit, function)} that differ from retail; None if diffcheck itself did not finish.
+    Untestable functions are printed and do not count."""
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "diff.json"
+        show([sys.executable, "tools/diffcheck/run.py", "--no-build", "--jobs", "4", "--json", str(out),
+              *(a for u in units for a in ("--unit", u))])
+        if not out.exists():
+            return None
+        return {(r["unit"], r["function"]) for r in json.loads(out.read_text()) if r["state"] == "different"}
 
 
 def build(*flags):
@@ -309,6 +327,9 @@ def done(args):
     if not build():
         sys.exit("matching build failed")
     reasons = dict(r.split("=", 1) for r in args.reason)
+    waived = dict(r.partition("=")[::2] for r in args.diff_ok)
+    if not all(text.strip() for text in waived.values()):
+        sys.exit("--diff-ok needs fn=explanation")
     measured, refused = {}, []
     for unit in names:
         funcs, data = measure(sources[unit])
@@ -328,14 +349,25 @@ def done(args):
         if missing:
             refused.append(f"{unit} not committed: pass --reason fn=text for:\n" + "\n".join(missing))
         else:
-            EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, funcs, reasons))
             ready.append(unit)
     equivalent = [u for u in ready if u not in matched]
     for unit in equivalent:
         show([sys.executable, "tools/audit_equiv.py", "--unit", unit, "-v"])
-    if equivalent:
-        show([sys.executable, "tools/diffcheck/run.py", "--no-build", "--jobs", "4",
-              *(a for u in equivalent for a in ("--unit", u))])
+    different = diffcheck(equivalent) if equivalent else set()
+    if different is None:
+        refused.append("not committed, diffcheck did not finish:\n  " + "\n  ".join(equivalent))
+        ready = [u for u in ready if u in matched]
+        different = set()
+    for unit in list(ready):
+        names = {n for n, _, _ in measured[unit][0]}
+        bad = sorted(f for u, f in different if u == unit and not (f in waived and f in names))
+        if bad:
+            refused.append(f"{unit} not committed: diffcheck DIFF, fix the C "
+                           "(a proven harness artefact: --diff-ok fn=explanation):\n  " + "\n  ".join(bad))
+            ready.remove(unit)
+            continue
+        mine = {f: t for f, t in waived.items() if (unit, f) in different}
+        EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, measured[unit][0], reasons, mine))
     for unit in ready:
         size = sum(s for _, s, _ in measured[unit][0])
         module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
@@ -367,6 +399,7 @@ def main():
     p = sub.add_parser("done")
     p.add_argument("units", nargs="+", metavar="unit")
     p.add_argument("--reason", action="append", default=[], metavar="FN=TEXT")
+    p.add_argument("--diff-ok", action="append", default=[], metavar="FN=TEXT")
     p.add_argument("--trailer", action="append", default=[])
     p.set_defaults(fn=done)
     sub.add_parser("check").set_defaults(fn=check)
