@@ -5661,3 +5661,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_077cac.cpp` | `fn_1_77CAC` | 8 | 0.0 | retail tail-calls fn_1_77C70 with b, mwcc emits bl and a frame |
 | `auto/tu_077cac.cpp` | `fn_1_77CB4` | 100 | 83.7 | register assignment and store order differ from retail; diffcheck same |
 | `auto/tu_077cac.cpp` | `fn_1_77D18` | 236 | 85.1 | register assignment and vcall reload order differ from retail; diffcheck same |
+| `auto/tu_077e6c.cpp` | `fn_1_77E6C` | 564 | 87.2 | register assignment and call scheduling differ from retail; diffcheck cannot run (reader pointer segv on random input), checked by hand against the asm |
