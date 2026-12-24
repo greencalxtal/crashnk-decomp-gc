@@ -5673,3 +5673,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0db288.cpp` | `fn_1_DB288` | 1616 | 47.1 | retail keeps the five list walks in one frame with float stack temps and a different block order; equivalent, not byte-matched |
 | `auto/tu_0db288.cpp` | `fn_1_DB8D8` | 724 | 31.6 | retail reuses f-registers across both fn_1_233D10 calls and orders its stack copies differently; equivalent, not byte-matched |
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
+| `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
+| `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
