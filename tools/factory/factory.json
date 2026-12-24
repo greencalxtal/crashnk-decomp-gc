@@ -133,7 +133,7 @@
     ]
   },
   "boost": {
-    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Since 2026-12-22 (user, to spend fewer tokens on a Pro plan): 4 Claude slots, all first attempts on Sonnet 5.6 medium, Opus 5.6 high only for retries. Since 2026-12-23: 5 h cap 60 % and weekly pacing (one run had used 89 % of a window in under 2 h), and a Haiku 5.5 trial on 30 small batches: the rules with 'starts' (Haiku medium, Haiku high, Sonnet medium as control; every function <= 800 B, no earlier attempts). Remove those rules once the trial is measured.",
+    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Since 2026-12-22 (user, to spend fewer tokens on a Pro plan): 4 Claude slots, all first attempts on Sonnet 5.6 medium, Opus 5.6 high only for retries. Since 2026-12-23: 5 h cap 60 % and weekly pacing (one run had used 89 % of a window in under 2 h). Haiku 5.5 trial measured 2026-12-24: high effort cost 25 % less per integrated KB than Sonnet medium with no more rejections (medium did not), so it takes the small first attempts.",
     "until": 1799017200,
     "slots": {
       "claude": 4
@@ -183,67 +183,11 @@
         "opus"
       ],
       "rules": [
-        {
-          "tier": "sonnet",
-          "if": {
-            "min_attempts": 1
-          }
-        },
-        {
-          "tier": "haiku",
-          "if": {
-            "starts": [
-              "rel:14df10",
-              "rel:14bd2c",
-              "rel:195220",
-              "rel:18d014",
-              "rel:195d44",
-              "rel:262758",
-              "dol:80082268",
-              "rel:22a988",
-              "rel:220820",
-              "rel:17fe98"
-            ]
-          }
-        },
-        {
-          "tier": "haiku-high",
-          "if": {
-            "starts": [
-              "dol:80191b50",
-              "rel:61044",
-              "rel:183dc8",
-              "dol:80184850",
-              "rel:190990",
-              "rel:30054",
-              "rel:17afa4",
-              "rel:18dab8",
-              "rel:18a48c",
-              "rel:1915d4"
-            ]
-          }
-        },
-        {
-          "tier": "sonnet",
-          "if": {
-            "starts": [
-              "rel:168848",
-              "dol:80177eb0",
-              "rel:15d24c",
-              "rel:192ff8",
-              "rel:149070",
-              "rel:150b68",
-              "rel:287e5c",
-              "rel:1765a4",
-              "rel:18b900",
-              "rel:1e95e4"
-            ]
-          }
-        },
-        {
-          "tier": "sonnet",
-          "if": {}
-        }
+        {"tier": "sonnet", "if": {"min_attempts": 1}},
+        {"tier": "sonnet", "if": {"min_bytes": 4096}},
+        {"tier": "sonnet", "if": {"min_function_bytes": 800}},
+        {"tier": "sonnet", "if": {"cls": "hot", "min_bytes": 2048}},
+        {"tier": "haiku-high", "if": {}}
       ]
     },
     "budget": {
