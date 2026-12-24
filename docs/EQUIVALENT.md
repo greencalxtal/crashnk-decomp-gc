@@ -5452,3 +5452,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_0353b0.cpp` | `fn_1_353B0` | 80 | 85.8 | the three table pointers are stored in retail order and the bss pointer register is scheduled differently (85 % exact instructions) |
 | `auto/tu_035188.cpp` | `fn_1_35188` | 412 | 27.3 | the bit copy loop is written as a plain loop with the byte-swap replaced by shifts; the instruction order and the count test differ from retail |
 | `auto/tu_03546c.cpp` | `fn_1_3546C` | 3188 | 62.9 | 3188-byte serialiser rewritten as structured C; retail branch layout and register use differ, so not byte-identical. diffcheck cannot run it (random list pointers stop every trial), equivalence is by review against the asm only |
+| `cri/cri_801b5c74.cpp` | `fn_801B5CD4` | 124 | 77.5 | memcpy of the 0x50-byte block instead of the 10-iteration word-pair loop; same bytes copied |
+| `cri/cri_801b5c74.cpp` | `fn_801B5D50` | 552 | 48.2 | window word and 0x12D0 kept in locals; retail reloads 0x12D0, register shape differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B5F78` | 108 | 13.7 | vtable reload for the second call not reproduced; same calls and arguments |
+| `cri/cri_801b5c74.cpp` | `fn_801B5FE4` | 656 | 76.0 | 0x6194 restart block is unreachable (clrrwi. of r25 is r25) and omitted; register setup differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B6274` | 340 | 92.3 | window word held in other registers; same control flow and calls |
+| `cri/cri_801b5c74.cpp` | `fn_801B63C8` | 396 | 88.2 | string-tag scan kept as strncmp calls; register allocation differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B6554` | 440 | 90.0 | retail reloads the stored length from 0x1340 before memcpy, here the local is used |
+| `cri/cri_801b5c74.cpp` | `fn_801B670C` | 1104 | 32.2 | dispatch-table offsets computed in another order and register shape differs over the 1104-byte body |
