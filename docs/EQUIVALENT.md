@@ -5372,3 +5372,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e4294.cpp` | `fn_1_2E4534` | 904 | 92.7 | register allocation and block order differ (6 register swaps, 11 full mismatches); same results on the random trials |
 | `auto/tu_2e4294.cpp` | `fn_1_2E48BC` | 716 | 85.8 | register allocation and block order differ (11 full mismatches); retail uses paired-single psq save, so diffcheck cannot run it |
 | `auto/tu_2e4294.cpp` | `fn_1_2E4B88` | 1364 | 67.2 | loop body register allocation and float scheduling differ (93 register swaps, 56 missing); retail uses paired-single psq save, so diffcheck cannot run it |
+| `auto/tu_0fe08c.cpp` | `fn_1_FE08C` | 196 | 62.5 | register allocation differs (r4/r5 swapped in the colour copy) |
+| `auto/tu_0fe214.cpp` | `fn_1_FE214` | 148 | 97.3 | 36 of 37 instructions identical; the missing one is the copy of self into r3 before the epilogue |
+| `auto/tu_0fe848.cpp` | `fn_1_FE848` | 204 | 48.6 | register choice in the timer clamp and format call (r7/r8) |
+| `auto/tu_0fe32c.cpp` | `fn_1_FE32C` | 1080 | 41.3 | register allocation differs (f0/f1/f3/f6 and r25/r30 in the list walk); control flow kept as labelled blocks of the retail walk |
+| `auto/tu_0fe9f8.cpp` | `fn_1_FE9F8` | 88 | 0.0 | register choice in the copies (f0/f2) |
+| `auto/tu_0fe9f8.cpp` | `fn_1_FEA50` | 724 | 13.6 | register allocation throughout (f4..f13 renumbered); sqrt via fake_tgmath sqrtf instead of the retail Newton sequence, same result within one ulp |
+| `auto/tu_0fee08.cpp` | `fn_1_FEE08` | 172 | 84.2 | register choice (r30/r31 swapped) |
+| `auto/tu_0fee08.cpp` | `fn_1_FEEB4` | 1220 | 83.0 | register choice in the timer block; 64-bit negate passed as s64 in r5:r6 |
