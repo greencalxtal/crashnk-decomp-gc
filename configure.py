@@ -554,6 +554,7 @@ config.libs = [
             Equivalent("runtime/runtime_80006b40.cpp"),
             Equivalent("runtime/runtime_80006ef0.cpp"),
             Object(Matching, "runtime/runtime_80007500.cpp", cflags=cflags_msl_eh),
+            Equivalent("runtime/runtime_800080c0.cpp", cflags=cflags_msl_eh),
             Equivalent("runtime/runtime_8007b74c.cpp"),
             Equivalent("runtime/runtime_8007cce8.cpp"),
         ],
