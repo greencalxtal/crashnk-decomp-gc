@@ -6774,3 +6774,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
 | `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
 | `ig/ig_800bc8e0.cpp` | `fn_800BC8E0` | 192 | 77.4 | Equivalent: same shape as fn_801502DC but the mwcc schedule of the four lbl_802095D0 loads differs (77.4 %) |
+| `ig/ig_800bca20.cpp` | `fn_800BCA20` | 836 | 42.3 | Equivalent: the 0x120-byte static table is written as element stores; the dead stack copy the retail code makes is not reproduced (42.3 %) |

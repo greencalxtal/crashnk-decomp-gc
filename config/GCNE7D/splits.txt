@@ -8271,6 +8271,10 @@ main/twins/t_800bc9dc.cpp:
 main/twins/t_800bca10.cpp:
 	.text       start:0x800BCA10 end:0x800BCA20
 
+ig/ig_800bca20.cpp:
+	.text       start:0x800BCA20 end:0x800BCD64
+	.ctors      start:0x801E614C end:0x801E6150
+
 main/twins/t_800bcd64.cpp:
 	.text       start:0x800BCD64 end:0x800BCDCC
 
