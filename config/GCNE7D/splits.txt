@@ -11085,6 +11085,9 @@ ig/ig_8012fd24.cpp:
 main/twins/t_8012fd30.cpp:
 	.text       start:0x8012FD30 end:0x8012FD40
 
+ig/ig_8012fd40.cpp:
+	.text       start:0x8012FD40 end:0x8012FF28
+
 main/twins/t_8012ff28.cpp:
 	.text       start:0x8012FF28 end:0x8012FF50
 
