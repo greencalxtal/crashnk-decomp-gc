@@ -6081,3 +6081,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a3118.cpp` | `ADXT_ExecHndl` | 776 | 65.4 | register allocation and branch layout differ, 225 vs 194 insns (diffcheck same) |
 | `cri/cri_801a3118.cpp` | `adxt_stat_decinfo` | 948 | 24.7 | 358 vs 237 insns, 24.7 percent; the difference is the largest in this unit and diffcheck random trials may not reach every path, so the path coverage is unproven (diffcheck same on the trials run) |
 | `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
+| `ig/ig_80125230.cpp` | `fn_80125230` | 68 | 98.8 | retail keeps lbzu (load with update) for the second flag test where GC/2.7 reloads; same once-guard |
+| `ig/ig_80125230.cpp` | `fn_801252BC` | 44 | 94.5 | register allocation only; same bit test |
