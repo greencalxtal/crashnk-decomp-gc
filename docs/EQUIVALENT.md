@@ -6566,3 +6566,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80116af0.cpp` | `fn_80116AF0` | 408 | 90.2 | register allocation and address materialisation differ; same calls, stores and control flow |
 | `ig/ig_80116e20.cpp` | `fn_80116E20` | 204 | 93.7 | register allocation and address materialisation differ; same calls, stores and control flow |
 | `ig/ig_80116f8c.cpp` | `fn_80116F8C` | 492 | 88.6 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_8011782c.cpp` | `fn_8011782C` | 28 | 41.4 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_8011782c.cpp` | `fn_801178F8` | 484 | 84.6 | register allocation and address materialisation differ; same calls, stores and control flow |
