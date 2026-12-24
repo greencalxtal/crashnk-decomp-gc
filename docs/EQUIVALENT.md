@@ -5380,3 +5380,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0fe9f8.cpp` | `fn_1_FEA50` | 724 | 13.6 | register allocation throughout (f4..f13 renumbered); sqrt via fake_tgmath sqrtf instead of the retail Newton sequence, same result within one ulp |
 | `auto/tu_0fee08.cpp` | `fn_1_FEE08` | 172 | 84.2 | register choice (r30/r31 swapped) |
 | `auto/tu_0fee08.cpp` | `fn_1_FEEB4` | 1220 | 83.0 | register choice in the timer block; 64-bit negate passed as s64 in r5:r6 |
+| `ig/ig_8012cc00.cpp` | `fn_8012CC00` | 2316 | 97.0 | same calls, globals and stores in retail order; retail keeps the field pointer in r28 (savegpr_28), ours in r29, so 138 register swaps |
