@@ -241,6 +241,9 @@ def add(args):
     # missing); the objdiff.json target re-runs the split first, then configure.py.
     if not run(["ninja", "-j3", "objdiff.json"]):
         sys.exit("ninja objdiff.json failed after add: objdiff.json is stale")
+    lost = [unit for unit, _, _ in units if f"{unit}:" not in splits.read_text()]
+    if lost:
+        sys.exit(f"{splits.name} lost the new blocks during the build: {' '.join(lost)}")
     print("\n".join(str(s.relative_to(ROOT)) for s in sources))
     print(f"(splits, configure.py) Add data ranges to {splits.name} for a unit that owns any.")
 
