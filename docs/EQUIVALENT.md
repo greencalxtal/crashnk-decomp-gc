@@ -5580,3 +5580,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_030e98.cpp` | `fn_1_30E98` | 3548 | 36.7 | bit reader is written bit by bit instead of retail chunked copy and byte-swap; same bitstream order, field offsets, callees, constants and call order, but registers and schedule differ |
 | `rel/rel_2919c0.cpp` | `fn_1_2919C0` | 1648 | 94.4 | shape factory: same calls, branches, fields and constants (411 vs 412 instr); retail stacks the case-2 identity transform below the other frames, keeps an extra copy of the case-4 allocation (mr r31,r3), interleaves the 12-word block copy differently, and colours r28/r31 and f29-f31 otherwise; diffcheck cannot run it (paired-single prologue) |
 | `cri/cri_801b7bd4.cpp` | `fn_801B7C58` | 224 | 54.7 | retail computes the ready-slot test as li r0,-1/0 and branches on it twice; mwcc folds it into a direct branch (52 vs 56 insns), 2 attempts used |
+| `cri/cri_801d1d80.cpp` | `fn_801D1D80` | 16 | 50.0 | returns 0; the cmplwi on the work pointer only sets cr0 and the callers do not read it, so the load and compare are dropped |
+| `cri/cri_801d1da0.cpp` | `fn_801D1DA0` | 248 | 63.5 | copies are memcpy calls and char-offset fields, retail-equal call trace, not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D1E98` | 68 | 81.2 | callback; the compare chain is one if, same results and same call |
+| `cri/cri_801d1da0.cpp` | `fn_801D1EDC` | 836 | 41.2 | retail unrolls the zero and pointer stores, the loops here build the same 16-slot table; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D2220` | 376 | 91.0 | same call order and constants; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D2398` | 596 | 68.3 | rounding chain as srawi+addze written as C division, copies as word loops; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D25EC` | 1036 | 63.9 | same calls in the same order, struct math through char offsets; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D29F8` | 980 | 74.6 | flag chain written with gotos, indirect call kept; diffcheck segfaults on random input so it is untested; not byte-matched |
