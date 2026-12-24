@@ -6749,3 +6749,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_08a568.cpp` | `fn_1_8A568` | 84 | 77.1 | same calls and order, branch layout differs |
 | `auto/tu_08a61c.cpp` | `fn_1_8A6C8` | 328 | 86.3 | loop addressing written as explicit offsets, same calls and stores |
 | `auto/tu_08a61c.cpp` | `fn_1_8A810` | 104 | 60.9 | retail copy loop counts down (bdnz), ours counts up; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A930` | 64 | 98.1 | add and bit-set order differs; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A970` | 312 | 94.5 | retail counted loops (bdnz) and sort layout differ; same calls |
+| `auto/tu_08a930.cpp` | `fn_1_8AAA8` | 80 | 91.0 | index loop form differs; same result |
