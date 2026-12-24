@@ -81,6 +81,23 @@ def insert(text, unit, start, end):
     return "\n\n".join(blocks) + "\n"
 
 
+def insert_block(text, unit, lines):
+    """splits.txt with a block of `lines` (no .text range) before the first block at a higher address."""
+    blocks = text.rstrip("\n").split("\n\n")
+    starts = [a for _, a, _ in automerge.ranges(lines)]
+    if not starts:
+        sys.exit(f"{unit} has no section ranges")
+    at = len(blocks)
+    for i, block in enumerate(blocks):
+        if block.startswith(unit + ":"):
+            sys.exit(f"{unit} is already in the splits file")
+        below = [a for _, a, _ in automerge.ranges(block.split("\n"))]
+        if below and min(below) > min(starts):
+            at = min(at, i)
+    blocks.insert(at, "\n".join([unit + ":", *lines]))
+    return "\n\n".join(blocks) + "\n"
+
+
 def address(unit):
     """The address in a unit name (rel_1234, tu_0a1234, ig_800e5cb8), or None."""
     m = re.search(r"_([0-9A-Fa-f]+)\.cp?p?$", unit)
@@ -228,8 +245,11 @@ def own_splits(head, work, unit, rel):
     if not mine:
         return head
     if unit.startswith("auto/") or not block.search(head):
-        a, z = next((a, z) for s, a, z in automerge.ranges(mine[0].split("\n")) if s == ".text")
-        head = (carve if rel else insert)(head, unit, a, z)
+        text = [(a, z) for s, a, z in automerge.ranges(mine[0].split("\n")) if s == ".text"]
+        if text:
+            head = (carve if rel else insert)(head, unit, *text[0])
+        else:  # e.g. an .init-only unit: its block goes at its lowest address
+            head = insert_block(head, unit, mine[0].rstrip("\n").split("\n")[1:])
     return block.sub(lambda m: mine[0].rstrip("\n") + "\n", head, count=1)
 
 
