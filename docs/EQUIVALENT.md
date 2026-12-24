@@ -5740,3 +5740,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_07b230.cpp` | `fn_1_7B230` | 196 | 37.5 | float fold and iterator loop differ from retail scheduling (37.5 %) |
 | `auto/tu_07b330.cpp` | `fn_1_7B330` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr |
 | `auto/tu_07b330.cpp` | `fn_1_7B338` | 1460 | 63.4 | ring and constructor call order differs from retail (63.4 %) |
+| `auto/tu_07a3f4.cpp` | `fn_1_7A3F4` | 368 | 91.1 | table store order in the 10-entry loop differs (91.1 %) |
