@@ -5529,7 +5529,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_02a2e4.cpp` | `fn_1_2A2E4` | 984 | 36.5 | bit writes through a per-bit helper; retail inlines byte-wise copy loops with different registers (36.5 %) |
 | `auto/tu_138344.cpp` | `fn_1_1383A4` | 308 | 82.9 | the bit-scan init is a -1 sentinel where retail loads 0x20 into the loop counter (77/77 insns, same result); the scan is kept |
 | `auto/tu_1384e0.cpp` | `fn_1_1384E0` | 288 | 87.8 | mwcc orders the Lock/Unlock and size-check branches differently from retail (87.8 %); same effects |
-| `auto/tu_13862c.cpp` | `fn_1_13862C` | 12 | 45.0 | retail returns the test through cr0 only and leaves r3 unset; the bool return makes mwcc set r3 (45 %) |
+| `auto/tu_13862c.cpp` | `fn_1_13862C` | 12 | 45.0 | retail returns the test through cr0 only (lwz r0,12(r3); cmplwi r0,0; blr) and leaves r3 unset; the bool return makes mwcc set r3 (45 %) |
 | `auto/tu_13893c.cpp` | `fn_1_13893C` | 92 | 94.7 | mwcc orders the two unlink stores and the head relink differently (94.7 %); same list effects |
 | `auto/tu_138e64.cpp` | `fn_1_138E64` | 140 | 79.1 | mwcc orders the count update and the handle clear differently (79 %); same effects |
 | `auto/tu_138e64.cpp` | `fn_1_138EF0` | 56 | 99.3 | vtable base register is r6 not r12 (one register swap, 99.3 %); same call |
