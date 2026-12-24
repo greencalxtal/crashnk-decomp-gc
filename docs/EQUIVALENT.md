@@ -5873,3 +5873,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_086c20.cpp` | `fn_1_86CC8` | 388 | 59.9 | loop register assignment differs (r24/r30, r26/r30), same stores |
 | `auto/tu_086c20.cpp` | `fn_1_86EC8` | 24 | 66.7 | store scheduling differs |
 | `auto/tu_086c20.cpp` | `fn_1_86EE0` | 192 | 89.5 | register order differs in the release calls |
+| `auto/tu_0870b0.cpp` | `fn_1_870EC` | 40 | 80.0 | add and call operand order differ |
+| `auto/tu_0870b0.cpp` | `fn_1_871BC` | 500 | 99.0 | branch chain compiled with different register use |
+| `auto/tu_0870b0.cpp` | `fn_1_873B0` | 864 | 84.7 | register allocation differs (r24/r25, r30/r28) |
