@@ -5661,3 +5661,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b5ca4.cpp` | `fn_1_B5CA4` | 60 | 50.2 | mwcc orders the field stores and the dead vtable store differently |
 | `auto/tu_0b5d3c.cpp` | `fn_1_B5D3C` | 64 | 0.0 | mwcc register and branch layout differs |
 | `auto/tu_0b5d3c.cpp` | `fn_1_B5D7C` | 144 | 33.9 | the float copies and the call argument setup differ from retail registers |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61B8` | 8 | 0.0 | tail call compiled as a call with a frame |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61C0` | 8 | 0.0 | tail call compiled as a call with a frame |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61C8` | 56 | 52.1 | dead vtable stores kept but the scheduling differs |

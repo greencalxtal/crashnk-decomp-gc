@@ -4000,6 +4000,7 @@ _rel_lib["objects"] += [
     Object(Matching, "auto/tu_0b58dc.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_0b5ca4.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_0b5d3c.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_0b61b8.cpp", src_dir="src/rel"),
 ]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
