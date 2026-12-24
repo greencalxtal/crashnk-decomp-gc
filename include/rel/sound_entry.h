@@ -133,8 +133,8 @@ void fn_1_1038D8(const char* text, f32* pair);
 s32 fn_1_179780(void* table, s32 row, s32 column);
 f32 fn_1_1798B0(void* table, s32 row, s32 column);
 void fn_1_179B38(void* table, s32 row, s32 column, char* out, s32 size);
-void fn_1_10829C(Voice* voice, void* table, s32 row, s32 column, u8 surround, bool stream, s32 column3d,
-                 s32 columnA, s32 columnB, s32 columnC);
+s32 fn_1_10829C(Voice* voice, void* table, s32 row, s32 column, u8 surround, bool stream, s32 column3d,
+                s32 columnA, s32 columnB, s32 columnC);
 void fn_1_108590(Voice* voice);
 void fn_1_213C98(Source* source, f32 pitch);
 void fn_1_213CB0(Source* source, f32 pan);
