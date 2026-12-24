@@ -46,7 +46,7 @@ static int scan_at(const unsigned char* src, int n, void* o) {
     unsigned char* c;
     int loc;
     if (n > 0x800) n = 0x800;
-    if (n > 0) memcpy(lbl_80280228, src, (unsigned long)n);
+    if (n >= 0) memcpy(lbl_80280228, src, (unsigned long)n);
     c = (unsigned char*)lbl_80280228;
     while (n > 0) {
         if (fn_801CC768(c, n, &loc) != 0) {
