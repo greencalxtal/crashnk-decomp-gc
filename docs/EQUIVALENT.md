@@ -5669,3 +5669,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_078a7c.cpp` | `fn_1_78A7C` | 500 | 67.9 | sqrt is sqrtf instead of the frsqrte refinement (last-bit differences possible), register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
 | `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
 | `auto/tu_078d00.cpp` | `fn_1_78D00` | 8 | 0.0 | retail tail-calls fn_1_78CC4 with b, mwcc emits bl; diffcheck same |
+| `auto/tu_078e30.cpp` | `fn_1_78E30` | 476 | 92.8 | loop offsets folded differently and register assignment differs from retail; diffcheck same |
