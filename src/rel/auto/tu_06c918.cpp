@@ -60,7 +60,7 @@ extern "C" s32 fn_1_6C918(s32 unused, void* self) {
 }
 
 // Starts a 6C198 playback with the object's two parameter bytes.
-static void play(u8* self, s32 idx) {
+static inline void play(u8* self, s32 idx) {
     fn_1_6C198(self, idx, SB(self, 0x20), SB(self, 0x21), 1);
 }
 
@@ -68,7 +68,7 @@ static void play(u8* self, s32 idx) {
 // step sets `again`. Retail runs the same loop with r30 as the repeat flag.
 
 // Standard: state 0 plays and marks done; state -1 waits for the timer, then restarts.
-static void tick_std(u8* self) {
+static inline void tick_std(u8* self) {
     s32 again;
     do {
         again = 0;
@@ -84,7 +84,7 @@ static void tick_std(u8* self) {
 }
 
 // State 0 only marks done (no playback); state -1 waits like tick_std.
-static void tick_d(u8* self) {
+static inline void tick_d(u8* self) {
     s32 again;
     do {
         again = 0;
@@ -99,7 +99,7 @@ static void tick_d(u8* self) {
 }
 
 // State 0 plays table entry 4 and arms state 1; states -1 and 1 wait for the timer.
-static void tick_c(u8* self) {
+static inline void tick_c(u8* self) {
     s32 again;
     do {
         again = 0;
@@ -118,7 +118,7 @@ static void tick_c(u8* self) {
 
 // Multi-step sequence: 0 plays and marks done; 1 re-arms from the bss object's
 // +0x198 timer; 2 and 4 wait; 3 re-plays with entry 0xF; -1 waits, then goes to 1.
-static void tick_f(u8* self) {
+static inline void tick_f(u8* self) {
     s32 again;
     do {
         again = 0;
