@@ -5507,3 +5507,6 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CD74` | 188 | 70.3 | strtod: range-check code shape differs; the diffcheck end-pointer diff is a harness limit (stub fill writes through a leftover stack pointer in a register at __dec2num) |
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CE30` | 4108 | 0.0 | __strtold: state machine rewritten in C, hex mantissa converted by halves (no __cvt_ull_dbl in the DOL) |
 | `cri/cri_801bd704.cpp` | `fn_801BD704` | 148 | 89.3 | register allocation and store order differ from retail (same stores and values); not chased further |
+| `auto/tu_04c2bc.cpp` | `fn_1_4C2BC` | 296 | 61.5 | register allocation and the dead null-release code of the retail smart pointer |
+| `auto/tu_04c764.cpp` | `fn_1_4C764` | 844 | 56.0 | register allocation and load/store order of the setup struct copies |
+| `auto/tu_04cca8.cpp` | `fn_1_4CCA8` | 3364 | 82.7 | register allocation in the list setup and flag stores |
