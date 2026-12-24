@@ -7368,3 +7368,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a29cc.cpp` | `fn_801A2B80` | 48 | 69.9 | measured: 9 of 12 retail instructions equal, 2 in operands, 1 in opcode, 3 extra; diffcheck same |
 | `cri/cri_801a29cc.cpp` | `fn_801A2BB0` | 148 | 90.2 | measured: 30 of 37 retail instructions equal, 6 in operands, 1 in opcode, 3 extra; diffcheck same |
 | `cri/cri_801a29cc.cpp` | `fn_801A2C4C` | 356 | 65.1 | measured: 58 of 89 retail instructions equal, 11 differ in registers, 9 in operands, 6 in opcode, 16 extra, 5 missing; diffcheck same |
+| `auto/tu_130ad0.cpp` | `fn_1_130AD0` | 416 | 90.3 | measured: 56 of 104 retail instructions equal, 13 differ in registers, 26 in operands, 9 in opcode, 2 extra; diffcheck same |
