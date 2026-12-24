@@ -7014,3 +7014,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1095b0.cpp` | `fn_1_109F38` | 172 | 95.2 | data base addressing (two extra instructions) |
 | `ig/ig_80168a70.cpp` | `fn_80168A70` | 200 | 98.7 | loop variables get different saved registers |
 | `ig/ig_80168fd0.cpp` | `fn_80168FD0` | 252 | 93.7 | retail keeps two extra member-address null checks in the inlined destructor |
+| `ig/ig_80169228.cpp` | `fn_80169228` | 288 | 95.6 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
