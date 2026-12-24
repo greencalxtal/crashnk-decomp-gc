@@ -16,6 +16,7 @@
 typedef unsigned char u8;
 typedef signed long s32;
 typedef unsigned long u32;
+typedef signed long long s64;
 
 extern "C" void fn_800590E4(void* p);
 extern "C" void fn_800282F4(void* vec, s32 n, s32 elem);
@@ -134,8 +135,8 @@ extern "C" void fn_1_186D84(Obj* obj, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-extern "C" s32 fn_1_186DBC(Obj* obj, s32 arg1) {
-    return ((Entry8*)obj->sub38->items + arg1)->f0;
+extern "C" s64 fn_1_186DBC(Obj* obj, s32 arg1) {
+    return *(s64*)((Entry8*)obj->sub38->items + arg1);
 }
 
 extern "C" void fn_1_186DD8(Obj* obj, s32 arg1, Vec3* arg2) {

@@ -2210,7 +2210,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_186050.cpp` | `fn_1_186050` | 2256 | 39.3 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_18698c.cpp` | `fn_1_18698C` | 124 | 79.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_18698c.cpp` | `fn_1_186A08` | 144 | 81.8 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
-| `rel/rel_186af0.cpp` | `fn_1_186DBC` | 28 | 62.9 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186af0.cpp` | `fn_1_186DD8` | 84 | 80.4 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186e54.cpp` | `fn_1_186E54` | 92 | 90.6 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
 | `rel/rel_186e54.cpp` | `fn_1_186EB0` | 68 | 75.2 | container accessors: same calls/stores; register allocation in the bounds checks differs (W5 rel-audio) |
