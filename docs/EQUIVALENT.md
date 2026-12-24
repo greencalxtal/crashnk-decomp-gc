@@ -5665,3 +5665,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0780b4.cpp` | `fn_1_780B4` | 1448 | 82.3 | retail word stores kept in retail order, register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
 | `auto/tu_078728.cpp` | `fn_1_78728` | 184 | 99.3 | retail int-to-float and float-to-int steps use lfd/fsubs/fctiwz, here plain casts (same values); register assignment differs; diffcheck same |
 | `auto/tu_07881c.cpp` | `fn_1_7881C` | 8 | 0.0 | retail tail-calls fn_1_78728 with b, mwcc emits bl; diffcheck same |
+| `auto/tu_07894c.cpp` | `fn_1_7894C` | 284 | 99.9 | register assignment and call scheduling differ from retail; diffcheck same |
