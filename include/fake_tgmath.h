@@ -45,10 +45,7 @@ extern inline float fabsf(float x) {
     return __fabsf(x);
 }
 
-extern float cosf(float);
-extern inline float cos(float x) {
-    return cosf(x);
-}
+extern "C" double cos(double x);
 
 inline float floor(float x) {
     int i=(int)x;   
