@@ -7034,3 +7034,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c8d40.cpp` | `fn_800C93D8` | 1780 | 87.4 | shared-string and refcount temporaries written explicitly, register allocation |
 | `ig/ig_800c1b14.cpp` | `fn_800C1B14` | 596 | 99.1 | retail keeps the new object in r30 across the field stores and the release order picks other registers; C is equivalent |
 | `ig/ig_800c20a4.cpp` | `fn_800C20A4` | 212 | 91.1 | the vptr load is scheduled before the argument loads (retail loads it into r12 last); same calls and values |
+| `auto/tu_110ac8.cpp` | `fn_1_110AC8` | 88 | 92.0 | register allocation of the gate test differs |
+| `auto/tu_110ac8.cpp` | `fn_1_110B20` | 516 | 84.0 | filtered iterator loop is laid out differently; same calls and field offsets |
+| `auto/tu_110ac8.cpp` | `fn_1_110DB8` | 568 | 96.8 | register allocation in the key-advance loop differs |
+| `auto/tu_110ac8.cpp` | `fn_1_110FF0` | 1832 | 52.4 | vector maths written as loops and plain arrays; retail keeps many Vec4 temporaries |
