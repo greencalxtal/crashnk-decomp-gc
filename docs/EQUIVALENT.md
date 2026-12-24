@@ -7238,3 +7238,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800a2648.cpp` | `fn_800A2648` | 1116 | 52.8 | paired singles are only the f31 save; traced branch by branch: normal, sqrt only if positive, cull modes and epsilon/NaN rejects, -2/-3/-4 returns, three edge crosses and sign-bit tests |
 | `ig/ig_800a2648.cpp` | `fn_800A2AA4` | 1060 | 89.6 | measured: 157 of 265 retail instructions equal, 30 differ in registers, 67 in operands, 9 in opcode, 19 extra, 2 missing; diffcheck same |
 | `ig/ig_801064a4.cpp` | `fn_801064A4` | 188 | 95.7 | measured: 42 of 47 retail instructions equal, 3 in operands, 2 missing; diffcheck same |
+| `ig/ig_801066f8.cpp` | `fn_801066F8` | 292 | 95.6 | measured: 70 of 73 retail instructions equal, 2 in operands, 3 extra, 1 missing; diffcheck same |
