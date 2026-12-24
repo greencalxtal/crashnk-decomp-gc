@@ -5380,3 +5380,17 @@ near zero even for identical instruction sequences.
 | `auto/tu_0fe9f8.cpp` | `fn_1_FEA50` | 724 | 13.6 | register allocation throughout (f4..f13 renumbered); sqrt via fake_tgmath sqrtf instead of the retail Newton sequence, same result within one ulp |
 | `auto/tu_0fee08.cpp` | `fn_1_FEE08` | 172 | 84.2 | register choice (r30/r31 swapped) |
 | `auto/tu_0fee08.cpp` | `fn_1_FEEB4` | 1220 | 83.0 | register choice in the timer block; 64-bit negate passed as s64 in r5:r6 |
+| `ig/ig_8014914c.cpp` | `fn_8014914C` | 148 | 74.6 | mwcc keeps the three vector floats in other registers than retail; same compares, stores and event call |
+| `ig/ig_8014914c.cpp` | `fn_801491E0` | 84 | 49.0 | mwcc orders the byte compare and store differently; same flag test, store and event call |
+| `ig/ig_80149274.cpp` | `fn_80149274` | 216 | 90.6 | the probe object vtable and ref stores are in the same order but retail frame and register use differ; same return and destruction |
+| `ig/ig_801494f4.cpp` | `fn_801494F4` | 264 | 77.3 | retail leaves a leftover lis value in r5 for fn_800ADC60 and the stack vector is placed differently; same calls and global init |
+| `ig/ig_801494f4.cpp` | `fn_801495FC` | 208 | 75.9 | stack temp and register order differ; same addRef, slot swap and release sequence |
+| `ig/ig_801496e4.cpp` | `fn_801496E4` | 436 | 88.0 | the probe is built and torn down in the retail order, but the aligned addic. and the r5/r6 argument registers for fn_800590E4 differ |
+| `ig/ig_80149a30.cpp` | `fn_80149A30` | 204 | 93.7 | mwcc keeps the table address in a register and rematerialises lis/addi per use; same calls, global init and stores |
+| `ig/ig_80149b3c.cpp` | `fn_80149B3C` | 344 | 87.2 | probe frame and register order differ from retail; same stores, four releases and free, same returned slot |
+| `ig/ig_80149e2c.cpp` | `fn_80149E2C` | 600 | 97.9 | address constants are rematerialised per use (lis/addi) and the lazy-init branch layout differs; same six meta field stores and final call |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A2CC` | 68 | 95.3 | mwcc orders the two flag byte stores differently; same latch logic |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A3A8` | 156 | 46.4 | stack temp for the vector sits at another offset (aligned addi); same calls and event |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A444` | 168 | 60.2 | address constants rematerialised per use; same event test, transform and event call |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A4EC` | 304 | 71.7 | retail re-reads the component slot register for fn_800590E4 arguments; same list push, slot swap and release |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A61C` | 456 | 81.3 | stack temp offsets and r5/r6 argument leftovers differ; same three event branches and calls |
