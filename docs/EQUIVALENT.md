@@ -5374,3 +5374,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0fe214.cpp` | `fn_1_FE214` | 148 | 97.3 | 36 of 37 instructions identical; the missing one is the copy of self into r3 before the epilogue |
 | `auto/tu_0fe848.cpp` | `fn_1_FE848` | 204 | 48.6 | register choice in the timer clamp and format call (r7/r8) |
 | `auto/tu_0fe32c.cpp` | `fn_1_FE32C` | 1080 | 41.3 | register allocation differs (f0/f1/f3/f6 and r25/r30 in the list walk); control flow kept as labelled blocks of the retail walk |
+| `auto/tu_0fe9f8.cpp` | `fn_1_FE9F8` | 88 | 0.0 | register choice in the copies (f0/f2) |
+| `auto/tu_0fe9f8.cpp` | `fn_1_FEA50` | 724 | 13.6 | register allocation throughout (f4..f13 renumbered); sqrt via fake_tgmath sqrtf instead of the retail Newton sequence, same result within one ulp |
