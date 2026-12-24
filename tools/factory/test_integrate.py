@@ -87,6 +87,24 @@ assert automerge.merge_splits(base, ours, splits(("rel/rel_1000.cpp", auto(0x100
 assert automerge.merge_splits(splits(hand(0, 8), hand(8, 16)), splits(hand(0, 8)), splits(hand(0, 8), hand(8, 16))) is None
 
 
+def conf(*units, tail="x = 1"):
+    return "\n".join(["units = [", *(f'    {u},' for u in units), "]", tail]) + "\n"
+
+
+a, b, c, d, z = (f'Equivalent("rel/rel_{n}.cpp")' for n in "abcdz")
+# each side adds a unit and one also moved a line: all entries stay, each once
+merged = automerge.merge_configure(conf(a, z), conf(a, b, z), conf(z, c, a))
+assert sorted(automerge.entries(merged.split("\n"))) == [f"rel/rel_{n}.cpp" for n in "abcz"]
+assert merged.startswith("units = [\n") and merged.endswith("]\nx = 1\n")
+# one side deletes or promotes, the other adds
+promoted = a.replace("Equivalent(", "Object(Matching, ")
+merged = automerge.merge_configure(conf(a, b), conf(promoted), conf(a, b, c))
+assert promoted in merged and b not in merged and c in merged and a not in merged
+# the same entry changed both ways, or other lines changed on both sides: a conflict job
+assert automerge.merge_configure(conf(a), conf(promoted), conf(a.replace(")", ", cflags=y)"))) is None
+assert automerge.merge_configure(conf(a), conf(a, tail="x = 2"), conf(a, tail="x = 3")) is None
+
+
 def dropped():
     """drop_branches() in a scratch repo: only merged branches that no job needs go."""
     import sqlite3

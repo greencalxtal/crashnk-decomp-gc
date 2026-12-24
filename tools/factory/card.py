@@ -1,9 +1,10 @@
 """Task cards: everything a worker needs, built without spending tokens."""
+import functools
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from common import BRIEF, MAIN_CHECKOUT, sh
-from workqueue import symbols
+from workqueue import pending_functions, symbols
 
 LIB_HINTS = {
     "qhull": "qhull is public source: transfer it (docs/REFERENCES.md), do not decompile from scratch.",
@@ -23,7 +24,7 @@ def equivalent_notes(funcs, limit=12):
     return lines[:limit]
 
 
-def retail_asm(funcs, limit=30000):
+def retail_asm(funcs, limit=60000):
     """(asm of the functions without address columns, functions that did not fit, their .s files)."""
     names = [f["name"] for f in funcs]
     root = MAIN_CHECKOUT / "build/GCNE7D"
@@ -60,6 +61,87 @@ def declarations(asm, funcs):
         if m and m.group(1) in called and not re.match(r"(return|else|goto)\b", line):
             seen.setdefault(m.group(1), Counter())[re.sub(r'^extern "C" ', "", m.group(0))] += 1
     return [seen[c].most_common(1)[0][0] for c in called if c in seen]
+
+
+def shape(body):
+    """(instructions with symbols and labels masked, the set of runs of 4 mnemonics)."""
+    code = [re.sub(r"^/\*.*?\*/\s*", "", l).strip() for l in body.splitlines()]
+    code = [l for l in code if l and not l.startswith(".")]
+    names = [l.split()[0] for l in code]
+    masked = tuple(re.sub(r"\.L_\w+|\b[A-Za-z_]\w{4,}(?:@\w+)?", "S", l) for l in code)
+    return masked, frozenset(zip(names, names[1:], names[2:], names[3:]))
+
+
+@functools.cache
+def shapes():
+    """({function: shape}, {solved function: unit}); about 5 s, once per `fac claim`."""
+    state = {f["name"]: f for f in pending_functions()}
+    root, out = MAIN_CHECKOUT / "build/GCNE7D", {}
+    for d in ("asm", "main_rel/asm"):
+        for path in (root / d).rglob("*.s"):
+            for name, body in re.findall(r"^\.fn ([^,\n]+),[^\n]*\n(.*?)^\.endfn", path.read_text(errors="replace"), re.S | re.M):
+                if name in state:
+                    out.setdefault(name, shape(body))
+    return out, {n: state[n]["unit"] for n in out if state[n]["unit"] and not state[n]["pending"]}
+
+
+@functools.cache
+def solved_index():
+    known, solved = shapes()
+    same, runs = {}, defaultdict(list)
+    for n in solved:
+        same.setdefault(known[n][0], n)
+        for x in known[n][1]:
+            runs[x].append(n)
+    return same, runs
+
+
+def closest(name):
+    """(solved function most like `name`, similarity 0..1); 1 means the same instructions."""
+    known, solved = shapes()
+    if name not in known:
+        return None, 0
+    same, runs = solved_index()
+    masked, mine = known[name]
+    if masked in same:
+        return same[masked], 1
+    if len(mine) < 8:  # too short for the score to mean anything
+        return None, 0
+    hits = Counter()
+    for x in mine:
+        if len(runs[x]) < 3000:  # prologue runs that everything shares
+            hits.update(runs[x])
+    best = max(((k / (len(mine) + len(known[n][1]) - k), n) for n, k in hits.most_common(40)), default=(0, None))
+    return best[1], min(best[0], 0.99)
+
+
+def source_of(name, unit):
+    """(path, C of `name`) in the source of `unit`, or None."""
+    for path in (f"src/{unit}", f"src/rel/{unit}", f"build/GCNE7D/twins/{unit}"):
+        path = MAIN_CHECKOUT / path
+        if path.is_file():
+            text = path.read_text(errors="replace")
+            m = re.search(rf"^[^\n;]*\b{re.escape(name)}\s*\([^;{{]*\{{.*?^\}}", text, re.S | re.M)
+            return (path.relative_to(MAIN_CHECKOUT), m[0]) if m else None
+    return None
+
+
+def similar(funcs, floor=0.75, limit=16000):
+    """Card lines: the C of the solved function closest to each one, when it is close."""
+    out, shown, used = [], set(), 0
+    for f in funcs:
+        twin, score = closest(f["name"])
+        found = twin and score >= floor and source_of(twin, shapes()[1][twin])
+        if not found:
+            continue
+        path, body = found
+        how = "same instructions, other symbols" if score == 1 else f"{score:.0%} alike"
+        out.append(f"- `{f['name']}`: {how} as `{twin}` ({path})")
+        if twin not in shown and used + len(body) <= limit:
+            shown.add(twin)
+            used += len(body)
+            out += ["```", body, "```"]
+    return out
 
 
 def render(job, minutes):
@@ -107,6 +189,9 @@ def render(job, minutes):
     if decls:
         card += ["", 'Callees already declared elsewhere (`extern "C"`; the most used form, check the arguments):',
                  "```", *decls, "```"]
+    twins = similar(funcs)
+    if twins:
+        card += ["", "Already solved functions like yours: start from their C and change what the asm changes:", *twins]
     if asm:
         card += ["", "Retail asm:", "```", asm.rstrip(), "```"]
     if left:

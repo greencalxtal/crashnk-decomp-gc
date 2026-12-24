@@ -13,7 +13,9 @@ whether the union builds.
 
 `splits*.txt` get a second chance (`merge_splits`): two workers that carve
 different units out of the same `auto/tu_X` edit the same base block, so the
-blocks are merged by name and the auto/ ones by address range.
+blocks are merged by name and the auto/ ones by address range.  `configure.py`
+goes through `merge_configure` first: a union that sorts its entries looks to
+git like moved lines, so the entries are merged by unit name instead of by hunk.
 """
 import re
 import subprocess
@@ -22,6 +24,8 @@ FILES = re.compile(r"^(configure\.py|config/GCNE7D/(splits\w*|symbols\w*)\.txt)$
 SPLITS = re.compile(r"^config/GCNE7D/splits\w*\.txt$")
 ADDR = re.compile(r"(?:0x)?([0-9A-Fa-f]{5,8})")
 RANGE = re.compile(r"^\s+(\.\w+)\s+start:0x([0-9A-Fa-f]+)\s+end:0x([0-9A-Fa-f]+)")
+
+ENTRY = re.compile(r'^\s*(?:Object\(\w+, |Equivalent\()"([^"]+)".*\),\s*$')
 
 
 def _git(repo, *args):
@@ -156,6 +160,49 @@ def merge_splits(base, ours, theirs):
     return format_splits(oh if oh != bh else th, merged)
 
 
+def entries(lines):
+    """{unit: its configure.py line}, or None if a unit is listed twice."""
+    found = [(m[1], l) for l in lines if (m := ENTRY.match(l))]
+    return dict(found) if len(dict(found)) == len(found) else None
+
+
+def merge_configure(base, ours, theirs):
+    """Three-way merge of configure.py by unit entry, or None if both sides changed anything else."""
+    b, o, t = (x.splitlines(keepends=True) for x in (base, ours, theirs))
+    rest = [[l for l in x if not ENTRY.match(l)] for x in (b, o, t)]
+    if rest[2] != rest[0]:
+        if rest[1] != rest[0]:
+            return None
+        o, t = t, o
+    was, mine, other = map(entries, (b, o, t))
+    if None in (was, mine, other):
+        return None
+    keep = {}
+    for unit in {**was, **mine, **other}:
+        w, m, x = was.get(unit), mine.get(unit), other.get(unit)
+        if m != x and w not in (m, x):
+            return None
+        keep[unit] = x if m == w else m
+    out = [keep[m[1]] if (m := ENTRY.match(l)) else l for l in o]
+    out = [l for l in out if l is not None]
+    names = [m[1] if (m := ENTRY.match(l)) else None for l in t]
+    for i, unit in enumerate(names):
+        if unit is None or unit in mine or keep[unit] is None:
+            continue
+        # next to the closest neighbour of the same list: the ones above are already in
+        placed = {m[1]: k for k, l in enumerate(out) if (m := ENTRY.match(l))}
+        for step in (-1, 1):
+            k = i + step
+            while 0 <= k < len(names) and names[k] is not None and names[k] not in placed:
+                k += step
+            if 0 <= k < len(names) and names[k] is not None:
+                out.insert(placed[names[k]] + (step < 0), keep[unit])
+                break
+        else:
+            return None
+    return "".join(out)
+
+
 def resolve(repo):
     """Resolve the conflicted merge in `repo`; True if it was committed."""
     files = _git(repo, "diff", "--name-only", "--diff-filter=U").stdout.split()
@@ -164,9 +211,12 @@ def resolve(repo):
     fixed = {}
     for f in files:
         text = (repo / f).read_text()
-        new = resolve_text(text)
+        stages = [_git(repo, "show", f":{stage}:{f}").stdout for stage in (1, 2, 3)]
+        new = merge_configure(*stages) if f == "configure.py" else None
+        if new is None:
+            new = resolve_text(text)
         if new is None and SPLITS.match(f):
-            new = merge_splits(*(_git(repo, "show", f":{stage}:{f}").stdout for stage in (1, 2, 3)))
+            new = merge_splits(*stages)
         if new is None or "<<<<<<< " in new:
             return False
         fixed[f] = new
