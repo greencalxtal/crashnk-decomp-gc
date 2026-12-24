@@ -6558,3 +6558,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a12b4.cpp` | `fn_1_A12B4` | 268 | 73.3 | register allocation and order of the vtable calls differ |
 | `auto/tu_0a12b4.cpp` | `fn_1_A13C0` | 264 | 81.0 | order of the vtable calls and register use differ |
 | `auto/tu_0a12b4.cpp` | `fn_1_A1538` | 416 | 89.4 | call order and register use differ, same calls and buffers |
+| `auto/tu_0ac6bc.cpp` | `fn_1_AC6BC` | 600 | 74.7 | same calls, stores and order; register allocation and the inlined release sequences are scheduled differently |
+| `auto/tu_0ac6bc.cpp` | `fn_1_AC914` | 644 | 69.2 | retail keeps always-true address tests on the lbl_1_data string symbols (addic.), dropped; the calls and stores are the same |
+| `auto/tu_0ac6bc.cpp` | `fn_1_ACB98` | 924 | 73.1 | retail keeps an always-true address test on obj+0xEC (addic.), dropped; the vtable sequence is the same, scheduling and register allocation differ |
