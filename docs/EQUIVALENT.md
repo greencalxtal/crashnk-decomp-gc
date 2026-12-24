@@ -6403,3 +6403,10 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8018a5e4.cpp` | `fn_8018A714` | 336 | 43.7 | retail inlines the access check and name compare into its scan loop; the C calls __CARDAccess and __CARDCompareFileName, same results |
 | `sdk/sdk_8018a5e4.cpp` | `fn_8018A864` | 376 | 70.6 | retail inlines the directory scan (access check and name compare); the C calls the helpers, same results and fileInfo writes |
 | `sdk/sdk_8018a5e4.cpp` | `CARDClose` | 84 | 94.8 | branch and register layout of the get/put path differs; same calls and values |
+| `sdk/sdk_8018aa38.cpp` | `CreateCallbackFat` | 304 | 82.6 | store order and register allocation differ; same values written and same callback path. Retail is left without a null check on the update path, mirrored as in retail |
+| `sdk/sdk_8018aa38.cpp` | `CARDCreateAsync` | 544 | 93.4 | loop layout and register allocation differ; same logic. Retail returns on a bad size without putting the control block back, mirrored |
+| `sdk/sdk_8018aa38.cpp` | `__CARDSeek` | 440 | 91.9 | fat-walk loop block layout differs from retail; same logic and values |
+| `sdk/sdk_8018aa38.cpp` | `fn_8018AF40` | 304 | 91.3 | register allocation of the read chain differs; same calls and order |
+| `sdk/sdk_8018aa38.cpp` | `fn_8018B070` | 328 | 95.2 | register allocation differs; same calls and order |
+| `sdk/sdk_8018aa38.cpp` | `fn_8018B1B8` | 368 | 55.1 | branch layout of the length checks and the update-dir path differs; same calls and values |
+| `sdk/sdk_8018aa38.cpp` | `fn_8018B328` | 176 | 100.0 | 99.98 percent fuzzy, one register differs in the __CARDWrite argument setup; same calls and values |

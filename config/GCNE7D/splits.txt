@@ -13857,6 +13857,9 @@ sdk/sdk_8018a5e4.cpp:
 main/twins/t_8018aa30.cpp:
 	.text       start:0x8018AA30 end:0x8018AA38
 
+sdk/sdk_8018aa38.cpp:
+	.text       start:0x8018AA38 end:0x8018B3D8
+
 sdk/sdk_8018b3d8.cpp:
 	.text       start:0x8018B3D8 end:0x8018C064
 
