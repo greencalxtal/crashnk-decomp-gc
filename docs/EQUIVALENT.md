@@ -6471,3 +6471,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_082618.cpp` | `fn_1_82618` | 400 | 68.3 | list loop and record fill are laid out differently; same calls and stores |
 | `auto/tu_082618.cpp` | `fn_1_827A8` | 940 | 75.5 | list walk and name-list scan inline differently (stack layout, register choice) |
 | `auto/tu_082618.cpp` | `fn_1_82DF4` | 632 | 92.2 | int-to-float conversion scheduling and register choice |
+| `auto/tu_0831b0.cpp` | `fn_1_831D8` | 1104 | 83.8 | list walk and name compare chain register choice and stack layout |
