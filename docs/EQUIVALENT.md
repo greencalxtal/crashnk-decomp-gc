@@ -5662,3 +5662,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_105714.cpp` | `fn_1_105714` | 488 | 88.9 | format string is a literal (same bytes as lbl_1_data_15A30, audit sees no data reference); register allocation differs from retail |
 | `auto/tu_1340a0.cpp` | `fn_1_1340A0` | 4920 | 99.7 | f1/f2 load order and fmr f3/f4 in three Vec4 constructions, and the scheduling around the 0x3D0 store; 98.5% aligned |
 | `auto/tu_116c18.cpp` | `fn_1_116C18` | 980 | 89.3 | register allocation differs (r27/r28 swap around the polymorphic release, vtable loads in r12 vs r5); structure and call order verified |
+| `auto/tu_117010.cpp` | `fn_1_117010` | 6820 | 79.5 | register allocation and inline/block layout (1612 vs 1705 insns); audit diffs are leftover address registers on vtable calls, bool materialisation and a string literal in place of lbl_1_data_16E90 |
