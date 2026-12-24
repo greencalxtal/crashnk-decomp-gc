@@ -13904,3 +13904,6 @@ main/twins/t_801e6110.cpp:
 
 runtime/__mem.c:
 	.init       start:0x80003100 end:0x8000328C
+
+sdk/os/__start.c:
+	.init       start:0x800052E4 end:0x8000558C
