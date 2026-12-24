@@ -5491,3 +5491,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0768dc.cpp` | `fn_1_768E8` | 512 | 77.2 | argument materialisation order for the iterator call (retail loads 0xFF before 4); the clamp is scheduled differently |
 | `auto/tu_076b60.cpp` | `fn_1_76B60` | 176 | 99.8 | three vtable stores to the same slot are scheduled differently (99.8 %) |
 | `auto/tu_077200.cpp` | `fn_1_77200` | 96 | 83.2 | the field stores are ordered and scheduled differently from retail (83 %) |
+| `auto/tu_07791c.cpp` | `fn_1_7791C` | 8 | 0.0 | retail is a tail jump (b); C emits a call and return (0 %) |
