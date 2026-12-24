@@ -14220,6 +14220,9 @@ sdk/sdk_8016b0c8.cpp:
 sdk/sdk_8016b17c.cpp:
 	.text       start:0x8016B17C end:0x8016B1AC
 
+sdk/sdk_8016b1ac.cpp:
+	.text       start:0x8016B1AC end:0x8016B248
+
 main/twins/t_8016b248.cpp:
 	.text       start:0x8016B248 end:0x8016B298
 
