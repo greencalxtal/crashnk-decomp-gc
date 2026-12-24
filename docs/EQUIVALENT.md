@@ -7294,3 +7294,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_04280c.cpp` | `fn_1_42B6C` | 304 | 89.8 | measured: 48 of 76 retail instructions equal, 25 differ in registers, 3 extra, 3 missing; diffcheck same |
 | `auto/tu_042d64.cpp` | `fn_1_42D64` | 140 | 87.3 | measured: 25 of 35 retail instructions equal, 8 differ in registers, 2 in operands, 4 extra; diffcheck same |
 | `auto/tu_042ffc.cpp` | `fn_1_42FFC` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
+| `auto/tu_040d10.cpp` | `fn_1_40D10` | 1160 | 81.4 | compared with retail branch by branch: same calls in the same order, vtable slots 0x74 and 0x90, vector and projection arguments, ref release order; inlined refcount code and register allocation differ |
