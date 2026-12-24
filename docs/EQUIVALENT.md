@@ -7352,3 +7352,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b7db4.cpp` | `fn_1_B810C` | 368 | 54.4 | no branch missing: the early return 1 and the final less-than (mfcr/srwi) are there; retail is longer by dead stack copies and frsp |
 | `auto/tu_0b7db4.cpp` | `fn_1_B827C` | 1288 | 49.4 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; the unused fn_800A9EA4 output and the 0x3C==5 branch are kept |
 | `auto/tu_0b7db4.cpp` | `fn_1_B8784` | 1564 | 50.0 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; near, node==-1 search loop and hit branches and the B810C/B7DB4 loop are all present |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C0094` | 720 | 95.4 | measured: 104 of 180 retail instructions equal, 57 differ in registers, 18 in operands, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C0364` | 256 | 89.4 | measured: 44 of 64 retail instructions equal, 2 differ in registers, 12 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C0830` | 1952 | 93.6 | register allocation and constant-address materialisation (retail reloads 1CA1C/__float_max via lis each time, 488 vs 477 insns); branches compared with asm, paraboloid loop counts down as retail |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C10D4` | 184 | 96.2 | measured: 31 of 46 retail instructions equal, 10 differ in registers, 4 in operands, 1 missing; diffcheck same |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C118C` | 472 | 95.3 | measured: 89 of 118 retail instructions equal, 1 differ in registers, 24 in operands, 1 extra, 4 missing; diffcheck same |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C1364` | 536 | 97.8 | outerplane maxouter value goes through one extra stack store; same branches and calls |
+| `auto/tu_2bfd3c.cpp` | `fn_1_2C1620` | 2376 | 99.4 | register allocation, one extra fmr; same branches and calls |

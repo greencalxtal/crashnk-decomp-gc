@@ -167,7 +167,8 @@ struct qhT {
     char pad15C[0x10];
     boolT RANDOMdist;              // 0x16C
     realT RANDOMfactor;            // 0x170
-    char pad174[0x8];
+    realT RANDOMa;                 // 0x174
+    realT RANDOMb;                 // 0x178
     boolT RANDOMoutside;           // 0x17C
     int REPORTfreq;                // 0x180
     int REPORTfreq2;               // 0x184
@@ -191,18 +192,24 @@ struct qhT {
     boolT VERIFYoutput;            // 0x1D4
     char pad1D8[0x4];
     boolT VORONOI;                 // 0x1DC
-    char pad1E0[0x18];
+    char pad1E0[0xC];
+    pointT* feasible_point;        // 0x1EC
+    char pad1F0[0x8];
     int hull_dim;                  // 0x1F8
-    char pad1FC[0x4];
+    int input_dim;                 // 0x1FC
     int num_points;                // 0x200
     pointT* first_point;           // 0x204
-    char pad208[0xC];
+    boolT POINTSmalloc;            // 0x208
+    char pad20C[0x8];
     char qhull_command[256];        // 0x214
     char rbox_command[256];       // 0x314
     char pad414[0x208];
     boolT VERTEXneighbors;         // 0x61C
     boolT ZEROcentrum;             // 0x620
-    char pad624[0x14];
+    char pad624[0x8];
+    realT* upper_bound;            // 0x62C
+    realT* lower_bound;            // 0x630
+    char pad634[0x4];
     realT centrum_radius;          // 0x638
     realT cos_max;                 // 0x63C
     realT DISTround;               // 0x640
@@ -272,7 +279,11 @@ struct qhT {
     setT* del_vertices;            // 0xAE4
     coordT* gm_matrix;             // 0xAE8
     coordT** gm_row;               // 0xAEC
-    char padAF0[0x28];
+    char padAF0[0x18];
+    realT last_low;                // 0xB08
+    realT last_high;               // 0xB0C
+    realT last_newhigh;            // 0xB10
+    char padB14[0x4];
     int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
     char padB20[0x10];
@@ -351,6 +362,10 @@ enum {
     Zdelvertextot = 0xB4 / 4,
     Zdelvertexmax = 0xB8 / 4,
     Zdistcheck = 0xC0 / 4,
+    Zdetsimplex = 0xBC / 4,
+    Zdistio = 0xCC / 4,
+    Zsearchpoints = 0x2F8 / 4,
+    Zsetplane = 0x2FC / 4,
     Zflippedfacets = 0x13C / 4,
     Zinsidevisible = 0x190 / 4,
     Zpostfacets = 0x2A0 / 4,
