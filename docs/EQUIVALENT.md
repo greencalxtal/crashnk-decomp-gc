@@ -5733,3 +5733,16 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
+| `ig/ig_80028d0c.cpp` | `fn_80028D0C` | 188 | 74.9 | the field stores use a generic byte-offset accessor; register choice differs; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80028DC8` | 324 | 58.3 | the two list walks are written as loops with break and goto-free returns; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80028F0C` | 140 | 98.4 | register allocation swaps r30 and r31 (list pointer and count); the code is the same |
+| `ig/ig_80028d0c.cpp` | `fn_80028F98` | 292 | 71.2 | the release and reinsert loops are structured; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_800290BC` | 896 | 46.2 | the three phases of the sweep are structured loops instead of the asm branches; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002943C` | 52 | 76.9 | argument registers are reassigned by the compiler; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80029470` | 220 | 75.0 | the search is a loop with break; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002954C` | 164 | 95.0 | reverse index loop; differs only in register allocation (95 percent); diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_800295F0` | 188 | 80.6 | the lazy pool creation is an if block; the string temp is a local; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_800296AC` | 144 | 49.4 | the old and new string refcounts go through releaseBuf; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002973C` | 72 | 43.9 | linear search as a for loop; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80029784` | 136 | 5.9 | the binary search is the lowerBound helper; the asm form differs; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_8002980C` | 284 | 57.6 | diffcheck mismatch is the harness only: retail calls __nw and __dl (igObject names) and the harness does not model fn_80058FD8, returning 1; the call arguments match |
