@@ -7,8 +7,16 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]          # the main checkout
-MAIN_CHECKOUT = Path(os.environ.get("CNK_MAIN", REPO))
+REPO = Path(__file__).resolve().parents[2]          # the checkout this code runs from
+
+
+def main_checkout(repo):
+    """The main checkout of `repo`: itself, or for a worktree (its .git is a file) the one it belongs to."""
+    link = repo / ".git"
+    return Path(link.read_text().split(":", 1)[1].strip()).parents[2] if link.is_file() else repo
+
+
+MAIN_CHECKOUT = Path(os.environ.get("CNK_MAIN") or main_checkout(REPO))
 STATE = Path(os.environ.get("CNK_FACTORY_STATE",
                             Path.home() / ".local/state/cnk-factory"))
 SLOTS_DIR = Path(os.environ.get("CNK_FACTORY_SLOTS", STATE / "slots"))

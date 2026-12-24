@@ -1,5 +1,9 @@
 """Self-check of the integration gate: `python3 tools/factory/test_integrate.py`."""
+import tempfile
+from pathlib import Path
+
 import automerge
+import common
 import integrate
 
 
@@ -103,6 +107,15 @@ assert promoted in merged and b not in merged and c in merged and a not in merge
 # the same entry changed both ways, or other lines changed on both sides: a conflict job
 assert automerge.merge_configure(conf(a), conf(promoted), conf(a.replace(")", ", cflags=y)"))) is None
 assert automerge.merge_configure(conf(a), conf(a, tail="x = 2"), conf(a, tail="x = 3")) is None
+
+
+# code run from a worktree (`fac submit`) still updates the main checkout
+with tempfile.TemporaryDirectory() as tmp:
+    top, tree = Path(tmp) / "top", Path(tmp) / "tree"
+    (top / ".git").mkdir(parents=True)
+    tree.mkdir()
+    (tree / ".git").write_text(f"gitdir: {top}/.git/worktrees/tree\n")
+    assert common.main_checkout(top) == common.main_checkout(tree) == top
 
 
 def dropped():
