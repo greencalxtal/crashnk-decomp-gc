@@ -166,7 +166,8 @@ struct qhT {
     boolT PRINTsummary;            // 0x158
     char pad15C[0x10];
     boolT RANDOMdist;              // 0x16C
-    char pad170[0xC];
+    realT RANDOMfactor;            // 0x170
+    char pad174[0x8];
     boolT RANDOMoutside;           // 0x17C
     int REPORTfreq;                // 0x180
     int REPORTfreq2;               // 0x184
@@ -180,7 +181,8 @@ struct qhT {
     int STOPpoint;                 // 0x1AC
     char pad1B0[0x4];
     int TRACElevel;                // 0x1B4
-    char pad1B8[0x8];
+    char pad1B8[0x4];
+    int TRACEpoint;                // 0x1BC
     realT TRACEdist;               // 0x1C0
     int TRACEmerge;                // 0x1C4
     char pad1C8[0x4];
@@ -204,7 +206,13 @@ struct qhT {
     realT centrum_radius;          // 0x638
     realT cos_max;                 // 0x63C
     realT DISTround;               // 0x640
-    char pad644[0x30];
+    realT MAXabs_coord;            // 0x644
+    char pad648[0xC];
+    realT MINdenom_1;              // 0x654
+    realT MINdenom;                // 0x658
+    char pad65C[0x10];
+    realT* NEARzero;               // 0x66C
+    char pad670[0x4];
     realT ONEmerge;                // 0x674
     realT outside_err;             // 0x678
     char pad67C[0x388];
@@ -237,7 +245,7 @@ struct qhT {
     char padA6C[0x4];
     int build_cnt;                 // 0xA70
     int CENTERtype;                // 0xA74
-    char padA78[0x4];
+    int furthest_id;               // 0xA78
     facetT* GOODclosest;           // 0xA7C
     realT JOGGLEmax;               // 0xA80
     boolT maxoutdone;              // 0xA84
@@ -245,7 +253,9 @@ struct qhT {
     char padA8C[0x4];
     realT min_vertex;              // 0xA90
     boolT NEWfacets;               // 0xA94
-    char padA98[0x14];
+    boolT findbestnew;             // 0xA98
+    boolT findbest_notsharp;       // 0xA9C
+    char padAA0[0xC];
     boolT POSTmerging;             // 0xAAC
     char padAB0[0x8];
     boolT QHULLfinished;           // 0xAB8
@@ -260,7 +270,9 @@ struct qhT {
     setT* hash_table;              // 0xADC
     setT* other_points;            // 0xAE0
     setT* del_vertices;            // 0xAE4
-    char padAE8[0x30];
+    coordT* gm_matrix;             // 0xAE8
+    coordT** gm_row;               // 0xAEC
+    char padAF0[0x28];
     int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
     char padB20[0x10];
@@ -316,6 +328,12 @@ enum {
     Zcyclehorizon = 0x94 / 4,
     Zcyclevertex = 0x98 / 4,
     Zdistzero = 0xDC / 4,
+    Zcentrumtests = 0x44 / 4,
+    Zdistplane = 0xD0 / 4,
+    Zfindbest = 0x140 / 4,
+    Zfindbestmax = 0x144 / 4,
+    Zfindbesttot = 0x148 / 4,
+    Zfindnewsharp = 0x174 / 4,
     Zdupridge = 0x128 / 4,
     Zflipped = 0x130 / 4,
     Wflippedmax = 0x134 / 4,
