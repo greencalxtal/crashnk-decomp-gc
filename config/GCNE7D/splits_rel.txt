@@ -5430,8 +5430,11 @@ rel/rel_aee48.cpp:
 rel/equiv_0af8b0.cpp:
 	.text       start:0x000AF8B0 end:0x000AF964
 
-auto/tu_0af964.cpp:
-	.text       start:0x000AF964 end:0x000B58DC
+rel/rel_af964.cpp:
+	.text       start:0x000AF964 end:0x000B16A4
+
+auto/tu_0b16a4.cpp:
+	.text       start:0x000B16A4 end:0x000B58DC
 
 auto/tu_0b58dc.cpp:
 	.text       start:0x000B58DC end:0x000B5910

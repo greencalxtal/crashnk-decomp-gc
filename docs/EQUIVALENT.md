@@ -6375,3 +6375,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `rel/rel_af964.cpp` | `fn_1_AF964` | 2252 | 68.2 | retail keeps dead vector copies on the stack and preloads the vectors; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B0230` | 1752 | 41.8 | retail keeps dead vector copies on the stack and holds the up vector in registers; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B0908` | 2512 | 55.1 | retail keeps dead vector copies on the stack and holds the up and right vectors in registers; the shot retail scales by 0 uninitialised when reversing is set to 0; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B12D8` | 972 | 58.8 | retail keeps dead vector copies on the stack, register allocation and load order differ; same calls, branches and float math |
