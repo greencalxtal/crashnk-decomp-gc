@@ -7601,6 +7601,9 @@ ig/ig_800b2a0c.cpp:
 ig/igA_800B2D50.cpp:
 	.text       start:0x800B2D50 end:0x800B2E2C
 
+ig/ig_800b2e2c.cpp:
+	.text       start:0x800B2E2C end:0x800B3308
+
 main/twins/t_800b3308.cpp:
 	.text       start:0x800B3308 end:0x800B333C
 
