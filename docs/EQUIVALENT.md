@@ -7037,3 +7037,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0556f4.cpp` | `fn_1_55778` | 528 | 91.4 | bit writer for a ranged float: same instruction count, clamp, scale and bit copy; the source, destination and count registers of the inlined copy are numbered differently |
 | `auto/tu_0556f4.cpp` | `fn_1_560B0` | 1028 | 98.9 | same instructions; self, other, amount and the iterator filters sit in other callee-saved registers |
 | `auto/tu_0574b4.cpp` | `fn_1_5754C` | 192 | 99.3 | same instructions; three FP registers of the division are numbered differently |
+| `auto/tu_057614.cpp` | `fn_1_57954` | 48 | 83.3 | same instructions; the load of the type and the save of LR are scheduled in the opposite order |
+| `auto/tu_057614.cpp` | `fn_1_57A18` | 188 | 67.9 | same stores; retail also keeps three stack copies of the position, two of them dead |
