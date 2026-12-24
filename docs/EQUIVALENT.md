@@ -7315,3 +7315,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b6ec4.cpp` | `fn_1_B6EC4` | 36 | 75.9 | measured: 4 of 9 retail instructions equal, 2 differ in registers, 2 in operands, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_0b6f3c.cpp` | `fn_1_B6F3C` | 88 | 80.4 | measured: 18 of 22 retail instructions equal, 2 in operands, 2 in opcode, 3 extra; diffcheck same |
 | `auto/tu_0b7cd4.cpp` | `fn_1_B7CD4` | 120 | 75.6 | measured: 18 of 30 retail instructions equal, 4 differ in registers, 2 in operands, 6 in opcode, 2 extra; diffcheck same |
+| `auto/tu_0b6ff4.cpp` | `fn_1_B6FF4` | 436 | 35.7 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; dt = (u32)ms / 15154, angles k*(k2*-w+euler) as in the fmadds chain |
+| `auto/tu_0b6ff4.cpp` | `fn_1_B71A8` | 420 | 51.1 | no branch missing: three fn_1_28A70 reads and one fn_1_62AC0; retail is longer only by dead stack copies |
+| `auto/tu_0b6ff4.cpp` | `fn_1_B734C` | 472 | 66.1 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; self+0x4C gets a never-set value in the no-object branch, as retail stores uninitialised f31 |
