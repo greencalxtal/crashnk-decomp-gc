@@ -973,7 +973,9 @@ def call_arg_states(insns):
     The state is 'in' (still the function's incoming value), 'set' (written
     since the last call and not read again before the call: an argument for
     it), 'tmp' (written and read: a temporary) or None (clobbered by an
-    earlier call). A linear scan:
+    earlier call). At a variadic call (`crclr`/`crset`) a register that was
+    written and only used to address a load or store is 'base': its callee
+    saves r4..r10, so nothing else tells it from an argument. A linear scan:
     branches are ignored, so a merge point can be misjudged. The key is the
     callee's base name, or the vtable slot of a bctrl, with its occurrence
     number, so the k-th call to the same target pairs across both sides.
@@ -983,9 +985,12 @@ def call_arg_states(insns):
     seen = Counter()
     out = []
     slot = None
+    variadic = False
     for ins in insns:
         mnem = base_mnemonic(ins.mnem)
         regs = registers(ins.ops)
+        if mnem in ("crclr", "crset"):
+            variadic = True
         if mnem == "lwz" and regs[:1] == [12]:
             m = MEM.search(ins.ops)
             if m and int(m[2]) == 12:
@@ -998,7 +1003,11 @@ def call_arg_states(insns):
             key = norm_call(ins.call)
         if key is not None:
             seen[key] += 1
-            out.append(((key, seen[key]), dict(state)))
+            # shortcut: a variadic argument that is also dereferenced and used
+            # no other way reads as 'base' too; upgrade if one is ever missed
+            out.append(((key, seen[key]), {r: "tmp" if v == "base" and not variadic else v
+                                           for r, v in state.items()}))
+            variadic = False
             for r in state:
                 state[r] = None
             slot = None
@@ -1010,12 +1019,15 @@ def call_arg_states(insns):
             and re.match(r"\s*r\d", ins.ops) is not None
         dst = regs[0] if writes else None
         srcs = regs[1:] if writes else regs
+        m = MEM.search(ins.ops) if mnem in LOADS | STORES else None
         for r in srcs:
             if r in state:
                 if state[r] == "in":
                     params.add(r)
-                elif state[r] == "set":
-                    state[r] = "tmp"     # read again: a temporary
+                elif state[r] in ("set", "base"):
+                    # read again: a temporary, or so far only an address
+                    state[r] = "base" if m and int(m[2]) == r and srcs.count(r) == 1 \
+                        else "tmp"
         if dst in state:
             state[dst] = "set"
     return out, params
@@ -1106,11 +1118,11 @@ def arg_reg_diffs(retail, mine):
             if rs[r] in ("set", "tmp") and ms[r] in (None, "in"):
                 # a missing argument only counts when ours sets no higher one
                 # either (else it is a different calling shape, scored elsewhere)
-                if not any(ms[q] in ("set", "tmp") for q in range(r + 1, 11)):
+                if not any(ms[q] in ("set", "tmp", "base") for q in range(r + 1, 11)):
                     kind = "arg_reg_diff" if rs[r] == "set" else "arg_reg_maybe"
                     out.append((kind, f"call {key[0]} #{key[1]}: retail sets r{r} "
                                       f"for it{'' if rs[r] == 'set' else ' (also used before)'}, ours not"))
-            elif rs[r] == "in" and r in rparams and ms[r] in ("set", "tmp"):
+            elif rs[r] == "in" and r in rparams and ms[r] in ("set", "tmp", "base"):
                 out.append(("arg_reg_diff", f"call {key[0]} #{key[1]}: retail passes "
                                             f"incoming r{r} through, ours overwrites it"))
     return out
