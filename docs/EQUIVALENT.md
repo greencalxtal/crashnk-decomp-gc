@@ -6371,3 +6371,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013582c.cpp` | `fn_8013582C` | 372 | 99.5 | register choice in release sequence |
 | `ig/ig_80135b48.cpp` | `fn_80135B48` | 808 | 99.8 | register choice in field lookup |
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
+| `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
