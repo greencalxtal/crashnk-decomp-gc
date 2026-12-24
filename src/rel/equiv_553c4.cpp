@@ -1,73 +1,87 @@
 // REL unit .text 0x553C4..0x55648 (hot census functions, front end): the
 // bit-stream writer helper fn_1_553C4. It writes (n-1) bits of a scaled
 // float value into the bit buffer at +4 (capacity +8, position +0x10), then
-// the sign bit of the original value.
+// the sign of the original value (1 = positive). Bits fill each byte from the
+// least significant one.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same bit layout, field
-// offsets and conversions as retail; mwcc expands the bit copy differently.
+// EQUIVALENT, not matching (see the ledger): same bit layout, field offsets
+// and conversions as retail; mwcc expands the bit copy differently.
 //
 // Every call argument count and every field offset below was read from the
-// retail disassembly (build/GCNE7D/main_rel/asm/auto/tu_053774.s).
+// retail disassembly (build/GCNE7D/main_rel/asm/rel/equiv_553c4.s).
 
 typedef unsigned char u8;
 typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
-#define U8(p, off) (*(u8*)((u8*)(p) + (off)))
-#define U32(p, off) (*(u32*)((u8*)(p) + (off)))
+struct BitStream {
+    /* 0x00 */ u32 unk0;
+    /* 0x04 */ u8* data;
+    /* 0x08 */ u32 capacity;
+    /* 0x0C */ u32 unkC;
+    /* 0x10 */ u32 pos;
+};
 
 extern "C" u32 __cvt_fp2unsigned(f32 f);
 
-static u32 bswap32(u32 v) {
-    return ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) | ((v & 0xFF0000) >> 8) |
-           (v >> 24);
+// Copy `count` bits from the start of src to bit `d` of the stream.
+static inline void copyBits(BitStream* bs, u32 d, const u8* src, u32 count) {
+    u32 s = 0;
+
+    if ((d & 7) == 0 && (count >> 3) != 0) {
+        u32 db = d >> 3;
+        u32 sb = 0;
+        u32 bytes;
+        for (bytes = count >> 3; bytes != 0; bytes--)
+            bs->data[db++] = src[sb++];
+        d = db << 3;
+        s = sb << 3;
+        count &= 7;
+    }
+    while (count != 0) {
+        u32 sbit = s & 7;
+        u32 dbit = d & 7;
+        u32 chunk = 8 - dbit;
+        u32 left = 8 - sbit;
+        if (count < left)
+            left = count;
+        if (left < chunk)
+            chunk = left;
+        bs->data[d >> 3] =
+            chunk == 8 ? 0 : bs->data[d >> 3] & ~(((1 << chunk) - 1) << dbit);
+        bs->data[d >> 3] |=
+            (chunk == 8 ? src[s >> 3] : (src[s >> 3] >> sbit) & ((1 << chunk) - 1))
+            << dbit;
+        s += chunk;
+        d += chunk;
+        count -= chunk;
+    }
 }
 
-// 0x553C4: write n bits of f1 (clamped to f2, magnitude) and the sign bit.
-extern "C" void fn_1_553C4(void* self, s32 n, f32 f1, f32 f2) {
+// 0x553C4: write n-1 bits of |f1| (clamped to f2) and the sign bit.
+extern "C" void fn_1_553C4(BitStream* bs, s32 n, f32 f1, f32 f2) {
     u8 src[4];
     s32 sign = (f1 > 0.0f);
-    u32 pos;
-    u32 n1;
     u32 value;
-    u32 i;
 
     f1 = f1 * (sign ? 1.0f : -1.0f);
-    if (f1 >= f2)
-        f1 = f2;
-    {
-        u32 mask = (1u << (n - 1)) - 1;
-        f32 scale = (f32)mask / f2;
-        value = (u32)(f1 * scale);
+    f1 = f1 < f2 ? f1 : f2;
+    value = __cvt_fp2unsigned(f1 * ((f32)((1 << (n - 1)) - 1) / f2));
+    if (bs->pos + n - 1 <= bs->capacity) {
+        src[0] = (u8)value;
+        src[1] = (u8)(value >> 8);
+        src[2] = (u8)(value >> 16);
+        src[3] = (u8)(value >> 24);
+        copyBits(bs, bs->pos, src, n - 1);
+        bs->pos = bs->pos + n - 1;
     }
-    pos = U32(self, 0x10);
-    n1 = (u32)(n - 1);
-    if (pos + n1 <= U32(self, 8)) {
-        u32 v = bswap32(value);
-        src[0] = (u8)(v >> 24);
-        src[1] = (u8)(v >> 16);
-        src[2] = (u8)(v >> 8);
-        src[3] = (u8)v;
-        for (i = 0; i < n1; i++) {
-            u32 bit = (src[i >> 3] >> (7 - (i & 7))) & 1;
-            u32 d = pos + i;
-            u8* p = (u8*)*(void**)((u8*)self + 4) + (d >> 3);
-            if (bit)
-                *p |= (u8)(1 << (7 - (d & 7)));
-            else
-                *p &= (u8)~(1 << (7 - (d & 7)));
-        }
-        U32(self, 0x10) = pos + n1;
-    }
-    pos = U32(self, 0x10);
-    if (pos + 1 <= U32(self, 8)) {
-        u8* p;
-        U32(self, 0x10) = pos + 1;
-        p = (u8*)*(void**)((u8*)self + 4) + (pos >> 3);
+    if (bs->pos + 1 <= bs->capacity) {
+        u32 pos = bs->pos;
+        bs->pos = pos + 1;
         if (sign)
-            *p |= (u8)(1 << (7 - (pos & 7)));
+            bs->data[pos >> 3] |= 1 << (pos & 7);
         else
-            *p &= (u8)~(1 << (7 - (pos & 7)));
+            bs->data[pos >> 3] &= ~(1 << (pos & 7));
     }
 }
