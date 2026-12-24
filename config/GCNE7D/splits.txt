@@ -1242,6 +1242,9 @@ main/twins/t_8003a478.cpp:
 main/twins/t_8003a4c4.cpp:
 	.text       start:0x8003A4C4 end:0x8003A554
 
+ig/ig_8003a554.cpp:
+	.text       start:0x8003A554 end:0x8003A658
+
 ig/ig_8003a658.cpp:
 	.text       start:0x8003A658 end:0x8003A700
 
