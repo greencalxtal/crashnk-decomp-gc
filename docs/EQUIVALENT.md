@@ -7072,3 +7072,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_1137a8.cpp` | `fn_1_113CCC` | 484 | 84.0 | index search loop and vector copy compile differently |
 | `auto/tu_1137a8.cpp` | `fn_1_113F64` | 304 | 55.3 | loop bound and start flag are materialised differently |
 | `auto/tu_114118.cpp` | `fn_1_114118` | 116 | 81.9 | argument load order differs |
+| `cri/cri_801a4c94.cpp` | `fn_801A4C94` | 552 | 67.9 | same pan logic and call order; mwcc keeps the handle and the t[] loads in other registers and lays out the pan select chain differently (67.9 %) |
+| `cri/cri_801a4c94.cpp` | `fn_801A4EBC` | 140 | 82.8 | same stat logic and calls; mwcc schedules the handle reload and the flag branch differently (82.8 %) |
+| `cri/cri_801a4c94.cpp` | `adxt_trap_entry` | 384 | 96.7 | same calls in the same order; register save set and vtable branch layout differ (96.7 %) |
