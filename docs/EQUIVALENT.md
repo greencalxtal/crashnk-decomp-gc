@@ -7380,3 +7380,14 @@ near zero even for identical instruction sequences.
 | `auto/tu_122194.cpp` | `fn_1_122194` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_122194.cpp` | `fn_1_122200` | 2172 | 80.9 | inline helpers and the 8-float colour copy compiled as a loop; compared with asm branch by branch; diffcheck cannot run it |
 | `auto/tu_122ae8.cpp` | `fn_1_122AE8` | 488 | 67.3 | register allocation and constant loads differ; same calls and stores as the asm; diffcheck cannot run it |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C8D4C` | 1144 | 66.0 | qhull transfer checked branch by branch against retail: same calls, sizes and order; retail unrolls the gm_row zeroing loop by 8, ours does not |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9220` | 852 | 97.6 | measured: 166 of 213 retail instructions equal, 44 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9574` | 544 | 95.0 | measured: 124 of 136 retail instructions equal, 9 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9794` | 88 | 63.4 | diffcheck DIFF is a harness artefact: void function (qh_appendprint): retail never writes r3, so the harness sees the incoming argument there; our code uses r3 as scratch |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C97EC` | 348 | 86.2 | qhull transfer checked branch by branch against retail: same parse loop, limits and error paths; register allocation differs |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9948` | 220 | 84.1 | qhull transfer checked branch by branch against retail: same fprintf arguments; retail evaluates the two point ids in the other order (no side effects) |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9A24` | 244 | 88.7 | measured: 37 of 61 retail instructions equal, 16 differ in registers, 4 in operands, 3 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2C9B18` | 1648 | 90.6 | qhull transfer checked branch by branch against retail: same calls, format strings and loops; induction variables differ |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA188` | 1080 | 90.5 | qhull transfer checked branch by branch against retail: same calls, format strings and loops; induction variables differ |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA5C0` | 180 | 49.1 | qhull transfer checked branch by branch against retail: same two calls with red then yellow and negated radius; the colour constants come from local initializers instead of the retail rodata copies |
+| `auto/tu_2c8d4c.cpp` | `fn_1_2CA674` | 1188 | 64.8 | qhull transfer checked branch by branch against retail: same normalise, projection, 1e-3 test and prints; retail unrolls the pad-to-3 loops by 8 |
