@@ -7100,3 +7100,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e88e4.cpp` | `fn_1_2E9C94` | 380 | 81.5 | global base address caching differs in inlined qh_newstats |
 | `auto/tu_2e88e4.cpp` | `fn_1_2E9E10` | 704 | 96.3 | register allocation and constant base addresses |
 | `auto/tu_2e88e4.cpp` | `fn_1_2EA0D0` | 1564 | 81.4 | retail reloads global base addresses, stack slots and switch layout of inlined sqrtf differ |
+| `auto/tu_0556f4.cpp` | `fn_1_55778` | 528 | 91.4 | bit writer for a ranged float: same instruction count, clamp, scale and bit copy; the source, destination and count registers of the inlined copy are numbered differently |
+| `auto/tu_0556f4.cpp` | `fn_1_560B0` | 1028 | 98.9 | same instructions; self, other, amount and the iterator filters sit in other callee-saved registers |
+| `auto/tu_0574b4.cpp` | `fn_1_5754C` | 192 | 99.3 | same instructions; three FP registers of the division are numbered differently |
+| `auto/tu_057614.cpp` | `fn_1_57954` | 48 | 83.3 | same instructions; the load of the type and the save of LR are scheduled in the opposite order |
+| `auto/tu_057614.cpp` | `fn_1_57A18` | 188 | 67.9 | same stores; retail also keeps three stack copies of the position, two of them dead |
+| `auto/tu_057b34.cpp` | `fn_1_57EC4` | 856 | 92.0 | same tree, loop and limits; retail divides twice in case 13, reloads 1.0f in the final clamp and keeps an unfolded max in case 12 |
