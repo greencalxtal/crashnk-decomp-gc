@@ -5701,3 +5701,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
 | `auto/tu_078d00.cpp` | `fn_1_78D00` | 8 | 0.0 | retail tail-calls fn_1_78CC4 with b, mwcc emits bl; diffcheck same |
 | `auto/tu_078e30.cpp` | `fn_1_78E30` | 476 | 92.8 | loop offsets folded differently and register assignment differs from retail; diffcheck same |
+| `auto/tu_068bbc.cpp` | `fn_1_68BBC` | 628 | 78.6 | count loaded from the table symbol each pass (retail takes its address and loads through it) and the 0x1FB4 flag store is computed, not an immediate; same calls and field writes |
+| `auto/tu_068bbc.cpp` | `fn_1_68E30` | 480 | 76.0 | pool flag store is computed (self+0x1FB4+k*0x48) instead of an immediate; same search, pool pick and virtual call |
