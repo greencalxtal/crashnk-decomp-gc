@@ -5635,3 +5635,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_112544.cpp` | `fn_1_1132D8` | 164 | 64.5 | retail stores the vector to outB and negates it from memory; we negate in registers (same values, no aliasing) |
 | `auto/tu_0d5c44.cpp` | `fn_1_D5C44` | 3632 | 47.2 | no FPR saves or dead vector temporaries, three pickup cases merged into one, different register allocation |
 | `sdk/sdk_8018c064.cpp` | `GXInit` | 2156 | 76.1 | retail pools gxData/FifoObj addressing and keeps a ctr loop (2x4) for the VAT registers; ours unrolls differently (-35/+31 insns); audit diffs are unrolling alignment only |
+| `auto/tu_06d7a0.cpp` | `fn_1_6D7A0` | 172 | 60.8 | retail keeps the name table base in r31 (table data is not owned by this unit), mwcc re-materialises the address at each call |
