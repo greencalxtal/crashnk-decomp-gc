@@ -6155,3 +6155,21 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a946c.cpp` | `fn_801A96F8` | 272 | 37.9 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
 | `cri/cri_801a946c.cpp` | `fn_801A9808` | 576 | 46.3 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
 | `cri/cri_801a946c.cpp` | `fn_801A9A80` | 216 | 38.6 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `auto/tu_0f0304.cpp` | `fn_1_F032C` | 604 | 74.3 | refcount release order and register allocation differ from retail (38% exact); same calls and effects |
+| `auto/tu_0f060c.cpp` | `fn_1_F0620` | 392 | 52.2 | clock constant loads via FP constant pool and varargs float regs differ (same calls and text) |
+| `auto/tu_0f060c.cpp` | `fn_1_F07A8` | 244 | 78.4 | strcmp chain laid out differently (same effects) |
+| `auto/tu_0f060c.cpp` | `fn_1_F089C` | 724 | 59.7 | pair copies and dead unk30 store differ, FP register use differs |
+| `auto/tu_0f060c.cpp` | `fn_1_F0BD0` | 420 | 66.8 | unsigned-to-float conversion through constant pool, arg reg reuse differs |
+| `auto/tu_0f060c.cpp` | `fn_1_F0D84` | 536 | 61.3 | lap shift loop and float register use differ; same result |
+| `auto/tu_0f060c.cpp` | `fn_1_F0F9C` | 44 | 75.8 | zero constant hoisted by retail, 82 % exact |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F0FD4` | 252 | 99.9 | one register choice differs, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F10D0` | 128 | 54.2 | arg setup order and register use differ, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F121C` | 56 | 99.3 | register allocation differs, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F1254` | 372 | 94.4 | vtable state machine same, FP constant loads differ |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F13C8` | 164 | 78.7 | call order same, register reuse differs |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F146C` | 84 | 99.5 | register allocation differs, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F14C0` | 676 | 81.6 | FP constant and unsigned-to-float conversion through the constant pool differ, same logic |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F1764` | 48 | 99.2 | register allocation differs, same call |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F1794` | 176 | 97.2 | vtable reload order differs slightly, same effects |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F1844` | 120 | 99.7 | register allocation differs, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F18BC` | 444 | 65.1 | float varargs passed as double promotion, register layout differs |
