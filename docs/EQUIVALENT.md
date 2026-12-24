@@ -5663,3 +5663,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_077cac.cpp` | `fn_1_77D18` | 236 | 85.1 | register assignment and vcall reload order differ from retail; diffcheck same |
 | `auto/tu_077e6c.cpp` | `fn_1_77E6C` | 564 | 87.2 | register assignment and call scheduling differ from retail; diffcheck cannot run (reader pointer segv on random input), checked by hand against the asm |
 | `auto/tu_0780b4.cpp` | `fn_1_780B4` | 1448 | 82.3 | retail word stores kept in retail order, register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
+| `auto/tu_078728.cpp` | `fn_1_78728` | 184 | 99.3 | retail int-to-float and float-to-int steps use lfd/fsubs/fctiwz, here plain casts (same values); register assignment differs; diffcheck same |
