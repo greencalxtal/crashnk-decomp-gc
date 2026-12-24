@@ -5455,3 +5455,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0291d8.cpp` | `fn_1_291D8` | 252 | 88.7 | vcall/alloc and queue sequence matches; retail keeps its register moves and the lbz/cmplwi order (88.7 %) |
 | `auto/tu_0291d8.cpp` | `fn_1_292D4` | 1080 | 39.5 | bit reads are a readBits helper, so the instruction mix differs from the inlined retail copy loop; same results (39.5 %) |
 | `auto/tu_029838.cpp` | `fn_1_29838` | 340 | 34.0 | 4-bit read through a helper; retail inlines the bit-copy loop with different registers (34.0 %) |
+| `auto/tu_029b1c.cpp` | `fn_1_29B1C` | 300 | 27.1 | 4-bit write as a per-bit helper; retail inlines a byte-wise copy loop with different registers (27.1 %) |
