@@ -7048,3 +7048,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_80169620.cpp` | `fn_80169620` | 240 | 94.7 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
 | `ig/ig_800c9acc.cpp` | `fn_800C9C14` | 1840 | 94.7 | register allocation in the downsample loops, one width copy not made |
 | `ig/ig_800c9acc.cpp` | `fn_800CA558` | 120 | 97.7 | register allocation of the bit-width sum |
+| `ig/ig_8002a3a0.cpp` | `fn_8002A3A0` | 456 | 98.8 | same calls and stores; the two address loads and r3/r30 are ordered differently in the prologue |
+| `ig/ig_8002a8c0.cpp` | `fn_8002A8C0` | 260 | 93.2 | same calls, strings and field stores; prologue address load order and register numbering differ |
+| `ig/ig_8002a9d4.cpp` | `fn_8002ACB4` | 124 | 80.6 | same loads and virtual slot 0x50 call; the +0x28 load and test are scheduled two instructions later |
+| `ig/ig_8002a9d4.cpp` | `fn_8002AD30` | 612 | 97.5 | same calls and stores; the igRef null path releases inline in retail, shorter branch here |
+| `ig/ig_8002afa4.cpp` | `fn_8002AFF0` | 204 | 94.5 | same search, release and fn_800288A4 call; retail spills the searched object to the stack and keeps a zero register |
+| `ig/ig_8002afa4.cpp` | `fn_8002B278` | 248 | 99.2 | same calls; retail returns the == -1 result without the 8-bit mask |
+| `ig/ig_8002b400.cpp` | `fn_8002B5E8` | 404 | 98.0 | same calls and stores; the index = 0 assignment is placed earlier |
+| `ig/ig_8002b400.cpp` | `fn_8002B8AC` | 68 | 75.9 | same lookup and result; the two return paths are laid out in the opposite order |
+| `ig/ig_8002b400.cpp` | `fn_8002B98C` | 180 | 99.7 | same calls and loads; one register differs |
+| `ig/ig_8002b400.cpp` | `fn_8002BAE8` | 164 | 95.1 | same calls; one load of the count is scheduled differently |
+| `ig/ig_8002bf54.cpp` | `fn_8002BF54` | 592 | 99.1 | same calls and field stores; prologue address load order and register numbering differ |
+| `ig/ig_8002c730.cpp` | `fn_8002C730` | 140 | 96.1 | same calls and arguments; prologue address load order and register numbering differ |
