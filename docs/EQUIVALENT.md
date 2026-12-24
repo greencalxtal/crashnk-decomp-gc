@@ -7349,3 +7349,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_120360.cpp` | `fn_1_1203CC` | 1008 | 79.7 | paired singles; compared by branch: base init, 16-entry name switch checked against jumptable_1_data_17144, five items with the same arguments; remaining differences are divide ordering |
 | `auto/tu_120360.cpp` | `fn_1_1207BC` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_120830.cpp` | `fn_1_120830` | 644 | 92.5 | harness segfaults (model vtables); same flag-4 colour loop over the four items at 0x4C..0x58 |
+| `auto/tu_120b18.cpp` | `fn_1_120B18` | 1292 | 86.3 | harness segfaults; compared by branch: base ctor, colour loops, pool reset and four parts with the same sizes and colours; retail r6/r7 before fn_1_1207BC are leftover address registers, not arguments |
