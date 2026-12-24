@@ -5851,3 +5851,5 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
+| `auto/tu_023d30.cpp` | `fn_1_23D5C` | 364 | 97.5 | register swap between the two strength-reduced offsets |
+| `auto/tu_023d30.cpp` | `fn_1_23EC8` | 68 | 68.5 | retail compiles a result switch with dead cases, written as an if |
