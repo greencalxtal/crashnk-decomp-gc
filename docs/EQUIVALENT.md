@@ -5371,3 +5371,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_028838.cpp` | `fn_1_28838` | 568 | 34.2 | retail inlines the 4-bit index read and the vector sums with its own stack copies; the C reads the same bits through get_bits and sums in the same order, the instruction sequence differs |
 | `auto/tu_028838.cpp` | `fn_1_28A70` | 1316 | 11.1 | retail inlines three bit reads with byte-chunked copies; the C reads the same bits LSB first through get_bits, the decode (hi-lo)/maxq, q*scale+lo is kept |
 | `auto/tu_0fe08c.cpp` | `fn_1_FE08C` | 196 | 62.5 | register allocation differs (r4/r5 swapped in the colour copy) |
+| `auto/tu_0fe214.cpp` | `fn_1_FE214` | 148 | 97.3 | 36 of 37 instructions identical; the missing one is the copy of self into r3 before the epilogue |
