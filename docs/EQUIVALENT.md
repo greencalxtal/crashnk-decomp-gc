@@ -6434,3 +6434,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cbf94.cpp` | `fn_800CBF94` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
 | `ig/ig_800cbe6c.cpp` | `fn_800CBE6C` | 296 | 9.3 | switch vs retail cascade of compares; same id set |
 | `ig/ig_800cbca0.cpp` | `fn_800CBCA0` | 208 | 78.4 | register allocation and the pool-pointer reload order differ |
+| `ig/ig_800cbd90.cpp` | `fn_800CBD90` | 220 | 87.9 | loop shape and register allocation differ from retail bdnz copy |
