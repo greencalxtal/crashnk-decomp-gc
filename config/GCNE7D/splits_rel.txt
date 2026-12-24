@@ -22159,7 +22159,10 @@ auto/tu_2c52f4.cpp:
 	.text       start:0x002C52F4 end:0x002C6A80
 
 auto/tu_2c6a80.cpp:
-	.text       start:0x002C6A80 end:0x002D809C
+	.text       start:0x002C6A80 end:0x002C8D4C
+
+auto/tu_2c8d4c.cpp:
+	.text       start:0x002C8D4C end:0x002D809C
 
 rel/rel_2d809c.cpp:
 	.text       start:0x002D809C end:0x002D8E58
