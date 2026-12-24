@@ -6344,3 +6344,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e2eb4.cpp` | `fn_801E3684` | 696 | 88.4 | data base and inlined pause/start address materialisation |
 | `cri/cri_801e3d40.cpp` | `fn_801E3E7C` | 164 | 73.2 | register allocation and stmw/stw choice |
 | `cri/cri_801e5890.cpp` | `fn_801E5890` | 364 | 8.3 | retail reloads a[] after every store with a different FP schedule; same products and store order |
+| `ig/ig_800ba138.cpp` | `fn_800BA264` | 256 | 98.3 | retail copies obj to r30 before writing the last vtable and the member constructor; one mr missing |
+| `ig/ig_800bb17c.cpp` | `fn_800BB234` | 256 | 93.4 | same calls; operand order of the path length sum differs |
+| `ig/ig_800bb7dc.cpp` | `fn_800BBB9C` | 2244 | 97.9 | same calls; stack slot order of the row size out-parameter and one store of the name string differ |
