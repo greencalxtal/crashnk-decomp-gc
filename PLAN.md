@@ -338,6 +338,7 @@ each merge here.
 | 2026-12-21 | 18.15 | 16.95 | ~16 (about +66 KB since 12-17; 12-20 evening integrated j558..j563, 12-21 j565 sdk/mix tail matched; j564 conflicts with main; claude 5h 93 %, 7d 82 %) | 1 |
 | 2026-12-22 | 18.56 | 17.16 | ~17 (about +87 KB matched since 12-17; functional 38.61 %; boost started: 6 opus + 2 sonnet workers at high effort; claude 5h 6 %, 7d 1 % after the weekly reset) | 8 |
 | 2026-12-23 | 19.51 | 17.69 | ~22 (7-day avg since 12-17: about +135 KB matched; functional 41.16 %; all integrations green after conflict retries; claude 5h 93 %, 7d 25 %) | 4 |
+| 2026-12-24 | 24.24 | 20.80 | ~53 matched (16.85 % -> 24.24 % since 12-17); functional 66.25 %; sprint of 12-slot haiku/sonnet workers; claude 5h 85 % (cap), 7d 64 % | 4 |
 | 2026-12-24 | 24.20 | 20.80 | ~34 (7-day avg since 12-18: about +229 KB matched since 12-17 over 7 days; functional 65.08 %; 12-worker Haiku sprint, about 48 jobs; claude 5h 58 %, 7d 60 %) | 12 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
