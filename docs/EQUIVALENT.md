@@ -5306,3 +5306,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B2688` | 244 | 57.5 | equivalent, classifier, branch tree checked against asm, li ordering differs |
 | `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
+| `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 75.2 | retail loads the type-table offset before the NULL test (C reads it only for a valid object and returns 0 for NULL); register allocation and store order differ |
