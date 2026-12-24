@@ -6071,3 +6071,4 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_80161ff4.cpp` | `inflate_blocks` | 3520 | 84.1 | register allocation; strings referenced by retail symbol |
 | `zlib/zlib_80165170.cpp` | `fn_80165170` | 248 | 78.1 | register allocation and argument load order |
 | `zlib/zlib_80165170.cpp` | `fn_80165268` | 476 | 68.4 | register allocation and argument load order |
+| `ig/ig_800dffd4.cpp` | `fn_800DFFD4` | 632 | 96.9 | same loads, stores and calls; only the order of the four divisions before sprintf and their float registers differ |
