@@ -5854,3 +5854,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012dd04.cpp` | `fn_8012DD04` | 88 | 82.9 | extra saved register; same calls and arguments |
 | `ig/ig_8012dd04.cpp` | `fn_8012DD5C` | 88 | 82.9 | extra saved register; same calls and arguments |
 | `ig/ig_8012dd04.cpp` | `fn_8012DDB4` | 144 | 87.6 | register allocation around the temporary reference release |
+| `ig/ig_8012e2ec.cpp` | `fn_8012E2EC` | 260 | 93.5 | register allocation |
+| `ig/ig_8012e2ec.cpp` | `fn_8012E3F0` | 236 | 72.8 | retail spills the searched pointer to the stack and reloads less; same swap-remove |
