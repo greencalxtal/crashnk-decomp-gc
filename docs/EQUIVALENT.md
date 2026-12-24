@@ -6537,3 +6537,24 @@ near zero even for identical instruction sequences.
 | `auto/tu_135e5c.cpp` | `fn_1_136254` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
 | `auto/tu_135e5c.cpp` | `fn_1_136294` | 256 | 84.2 | one register-allocation difference at 82 percent; not chased |
 | `auto/tu_135e5c.cpp` | `fn_1_136394` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
+| `auto/tu_0a16e4.cpp` | `fn_1_A16E4` | 220 | 79.6 | dead stores to +4 dropped, register use differs |
+| `auto/tu_0a17e4.cpp` | `fn_1_A17E4` | 20 | 98.0 | operand order of the indexed store differs |
+| `auto/tu_0a17e4.cpp` | `fn_1_A17F8` | 28 | 98.6 | operand order of the indexed load differs |
+| `auto/tu_0a1844.cpp` | `fn_1_A1844` | 8 | 0.0 | tail call emitted as bl plus frame, not b |
+| `auto/tu_0a1844.cpp` | `fn_1_A184C` | 8 | 0.0 | tail call emitted as bl plus frame, not b |
+| `auto/tu_0a1844.cpp` | `fn_1_A186C` | 140 | 99.4 | scheduling of the calls differs |
+| `auto/tu_0a1844.cpp` | `fn_1_A18F8` | 616 | 74.3 | loop structure and register use differ, same calls |
+| `auto/tu_0a1844.cpp` | `fn_1_A1B60` | 120 | 99.7 | register use differs |
+| `auto/tu_0a1844.cpp` | `fn_1_A1BD8` | 348 | 56.8 | u32-to-float done as a plain cast, scheduling differs |
+| `auto/tu_0a1844.cpp` | `fn_1_A1D34` | 248 | 71.0 | u32-to-float done as a plain cast, scheduling differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A1E5C` | 272 | 93.7 | scheduling of the calls differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A1F6C` | 152 | 87.8 | scheduling of the calls differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A2004` | 176 | 98.5 | scheduling of the calls differs |
+| `auto/tu_0a20f8.cpp` | `fn_1_A20F8` | 156 | 99.5 | scheduling of the calls differs |
+| `auto/tu_0a20f8.cpp` | `fn_1_A2194` | 324 | 92.8 | loop structure and register use differ |
+| `auto/tu_0a23f8.cpp` | `fn_1_A23F8` | 216 | 86.3 | string search loop layout differs |
+| `auto/tu_0a23f8.cpp` | `fn_1_A24D0` | 100 | 99.6 | scheduling differs |
+| `auto/tu_0a23f8.cpp` | `fn_1_A2534` | 92 | 99.6 | scheduling differs |
+| `auto/tu_0a12b4.cpp` | `fn_1_A12B4` | 268 | 73.3 | register allocation and order of the vtable calls differ |
+| `auto/tu_0a12b4.cpp` | `fn_1_A13C0` | 264 | 81.0 | order of the vtable calls and register use differ |
+| `auto/tu_0a12b4.cpp` | `fn_1_A1538` | 416 | 89.4 | call order and register use differ, same calls and buffers |
