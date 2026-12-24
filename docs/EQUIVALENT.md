@@ -7005,3 +7005,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
+| `ig/ig_800c7d3c.cpp` | `fn_800C7D3C` | 124 | 99.4 | static-init guard latch, register allocation |
+| `ig/ig_800c7d3c.cpp` | `fn_800C866C` | 660 | 82.3 | shared-string release and field copies, register allocation differs |
+| `ig/ig_800c7d3c.cpp` | `fn_800C8900` | 896 | 83.0 | refcount handles written as explicit releases, register allocation; diffcheck DIFF is a harness artefact: harness artefact: stub result 0x71000001 falls in our .rodata (the 0x4330 int-to-float double at offset 1 prints as str:0); same value on both sides |
