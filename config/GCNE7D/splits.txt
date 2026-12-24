@@ -9242,6 +9242,9 @@ ig/ig_800f2e54.cpp:
 main/twins/t_800f2ecc.cpp:
 	.text       start:0x800F2ECC end:0x800F2EDC
 
+ig/ig_800f2edc.cpp:
+	.text       start:0x800F2EDC end:0x800F2F98
+
 main/twins/t_800f2f98.cpp:
 	.text       start:0x800F2F98 end:0x800F2FC0
 
