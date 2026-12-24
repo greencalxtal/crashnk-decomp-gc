@@ -5460,3 +5460,11 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b5c74.cpp` | `fn_801B63C8` | 396 | 88.2 | string-tag scan kept as strncmp calls; register allocation differs |
 | `cri/cri_801b5c74.cpp` | `fn_801B6554` | 440 | 90.0 | retail reloads the stored length from 0x1340 before memcpy, here the local is used |
 | `cri/cri_801b5c74.cpp` | `fn_801B670C` | 1104 | 32.2 | dispatch-table offsets computed in another order and register shape differs over the 1104-byte body |
+| `cri/cri_801da69c.cpp` | `fn_801DA69C` | 244 | 56.8 | store order differs from retail (scheduling only), diffcheck same |
+| `cri/cri_801da860.cpp` | `fn_801DA860` | 120 | 55.3 | match, fn_801DA8D8=match |
+| `cri/cri_801da980.cpp` | `fn_801DA980` | 196 | 76.3 | r8 set for CFBFC differs (register liveness only), diffcheck same |
+| `cri/cri_801dab88.cpp` | `fn_801DAB88` | 244 | 93.8 | match |
+| `cri/cri_801daa4c.cpp` | `fn_801DAA74` | 148 | 94.6 | 94.6 pct, store/branch order differs, diffcheck same |
+| `cri/cri_801dac8c.cpp` | `fn_801DAC8C` | 148 | 73.0 | match |
+| `cri/cri_801dac8c.cpp` | `fn_801DAD20` | 48 | 86.6 | 86.6 pct, scheduling differs, diffcheck same |
+| `cri/cri_801dac8c.cpp` | `fn_801DAD50` | 2768 | 61.0 | 61 pct, debug log tail and 64-bit codegen differ, diffcheck same on random inputs |
