@@ -13,13 +13,13 @@ void fn_801D86CC(void* self, int k, int v);
 int fn_801DA0E0(void* self, int k);
 }
 
-void fn_801D0414(void* self) {
+extern "C" void fn_801D0414(void* self) {
     int r28 = 0;
     int r30 = 0;
     int h0 = FI(FP(self, 0x1aec), 0);
     char* st = (char*)FP(self, 0x1aec);
     for (int r29 = 0; r29 < 3; r29++) {
-        int b34[4];
+        int b34[8]; // fn_801B1AE0 writes 8 words
         fn_801B1AE0(h0, b34, r29);
         int m = b34[2];
         if (r28 > m) m = r28;
@@ -59,7 +59,7 @@ void fn_801D0414(void* self) {
     if (b8[2] != -1 && b8[2] > 0) {
         FI(self, 0x924) = b8[2];
     }
-    int b14[5];
+    int b14[8];
     fn_801B1AE0(h0, b14, 1);
     if (b14[4] != -1) {
         FI(self, 0x928) = b14[4];
