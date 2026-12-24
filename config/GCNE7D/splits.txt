@@ -1864,6 +1864,9 @@ main/twins/t_8004d044.cpp:
 ig/ig_8004d168.cpp:
 	.text       start:0x8004D168 end:0x8004D1E8
 
+ig/ig_8004d1e8.cpp:
+	.text       start:0x8004D1E8 end:0x8004D24C
+
 main/twins/t_8004d44c.cpp:
 	.text       start:0x8004D44C end:0x8004D478
 
