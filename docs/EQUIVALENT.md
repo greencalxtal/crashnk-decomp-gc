@@ -6272,3 +6272,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80142500.cpp` | `fn_80142630` | 268 | 92.1 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_8014273C` | 440 | 91.2 | register allocation/frame layout, same logic |
 | `ig/ig_800ba138.cpp` | `fn_800BA264` | 256 | 98.3 | retail copies obj to r30 before writing the last vtable and the member constructor; one mr missing |
+| `ig/ig_800bb17c.cpp` | `fn_800BB234` | 256 | 93.4 | same calls; operand order of the path length sum differs |
