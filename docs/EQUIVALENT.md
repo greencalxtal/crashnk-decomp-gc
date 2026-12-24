@@ -5860,3 +5860,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a9b58.cpp` | `fn_801AA2C8` | 148 | 82.3 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
 | `cri/cri_801a9b58.cpp` | `fn_801AA35C` | 232 | 85.8 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
 | `cri/cri_801aa4c8.cpp` | `fn_801AA508` | 296 | 51.2 | retail unrolls the slot search 8 times |
+| `cri/cri_801aa724.cpp` | `fn_801AA724` | 268 | 82.6 | register allocation in the min chain |
+| `cri/cri_801aa724.cpp` | `fn_801AA830` | 428 | 94.0 | register allocation around the modulo |
+| `cri/cri_801aa724.cpp` | `fn_801AA9DC` | 348 | 92.2 | register allocation in the wrap copies |
