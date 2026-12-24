@@ -88,6 +88,7 @@ tools/factory/fac integrate      # run the train by hand (the gate, the only way
 ```sh
 tools/factory/fac status          # running jobs, what is not in main yet, unsubmitted branches, last integrations
 tools/factory/fac queue 20        # next batches
+tools/factory/fac card [RANGE]    # task card of a range (default: random) for a contributor's clone, no lease
 tools/factory/fac run --dry-run   # what would start now
 tools/factory/fac log [JOB] -f    # loop log or one worker's log (python3 tools/factory/view.py JOB: readable Claude stream)
 tools/factory/fac usage           # fresh Claude plan reading

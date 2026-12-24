@@ -68,6 +68,14 @@ then rerun `python3 configure.py`.
   root `CLAUDE.md`: Claude Code 2.1+ reads `AGENTS.md` when `CLAUDE.md` is absent.
 - If a tool requires `CLAUDE.md`, make it a one-line `@AGENTS.md` import, never a copy.
 
+## Outside contributors
+
+If `origin` is not `greencalxtal/crashnk-decomp-gc`, or your user is not its
+maintainer, follow "With Claude" in [`CONTRIBUTING.md`](CONTRIBUTING.md) instead
+of the next section: work on a branch of the fork and finish with a pull
+request. Do not run `fac claim`, `finish`, `next`, `submit` or `integrate`, and
+never push to `main`.
+
 ## Autonomous factory
 
 `tools/factory/` (README there) runs the decomp unattended: queue from the

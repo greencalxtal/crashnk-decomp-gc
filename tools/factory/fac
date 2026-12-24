@@ -49,6 +49,21 @@ def cmd_queue(a):
         print(f"{workqueue.score(b):6.2f} {b.key():24} {b.cls:6} {b.bytes:6} B {len(b.funcs):3} fns  {b.subsystem}")
 
 
+def cmd_card(a):
+    """Task card for a contributor's clone: no database, lease or worktree."""
+    import random
+    import card
+    import workqueue
+    bs = workqueue.ranked()
+    if a.key:
+        bs = [b for b in bs if b.key() == a.key]
+    if not bs:
+        sys.exit(f"{a.key} is not in `fac queue` (any more)" if a.key else "nothing pending")
+    b = random.choice(bs)  # not the best one: every contributor would get the same
+    print(card.render({"id": b.key(), "tier_name": "contributor", "module": b.module, "start": b.start, "end": b.end,
+                       "bytes": b.bytes, "cls": b.cls, "funcs": b.funcs, "subsystem": b.subsystem}, 90), end="")
+
+
 def cmd_run(a):
     import daemon
     if not (a.dry_run or a.once):
@@ -281,6 +296,8 @@ def main():
     sub.add_parser("usage").set_defaults(f=cmd_usage)
     n = sub.add_parser("notify"); n.add_argument("text", nargs="+"); n.set_defaults(f=cmd_notify)
     c = sub.add_parser("census-import"); c.add_argument("tsv"); c.set_defaults(f=cmd_census_import)
+    cd = sub.add_parser("card", help="print the task card of a queue range, a random one by default (CONTRIBUTING.md)")
+    cd.add_argument("key", nargs="?"); cd.set_defaults(f=cmd_card)
     p = sub.add_parser("park"); p.add_argument("--clear", nargs="*"); p.set_defaults(f=cmd_park)
     t = sub.add_parser("task"); t.add_argument("action", nargs="?", default="list", choices=["list", "add"])
     t.add_argument("--model", default="sonnet"); t.add_argument("--title"); t.add_argument("--file"); t.add_argument("text", nargs="*")
