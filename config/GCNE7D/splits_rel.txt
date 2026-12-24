@@ -8660,7 +8660,10 @@ rel/twins/t_11c75c.cpp:
 	.text       start:0x0011C75C end:0x0011C764
 
 auto/tu_11c764.cpp:
-	.text       start:0x0011C764 end:0x0011F264
+	.text       start:0x0011C764 end:0x0011D5F0
+
+auto/tu_11d5f0.cpp:
+	.text       start:0x0011D5F0 end:0x0011F264
 
 rel/twins/t_11f264.cpp:
 	.text       start:0x0011F264 end:0x0011F26C

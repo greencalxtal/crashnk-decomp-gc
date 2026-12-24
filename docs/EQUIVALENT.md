@@ -6742,3 +6742,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
+| `auto/tu_11d5f0.cpp` | `fn_1_11D5F0` | 1152 | 65.9 | retail duplicates the extent loop per flag branch; register allocation |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DA70` | 56 | 92.1 | one field reload and register choice |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DAA8` | 960 | 81.5 | register allocation and inlined line-split helpers |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DE68` | 64 | 92.8 | one field reload and register choice |
+| `auto/tu_11d5f0.cpp` | `fn_1_11DEA8` | 1148 | 61.7 | inlined tick/steer helpers schedule differently; mode switch layout |
+| `auto/tu_11d5f0.cpp` | `fn_1_11E324` | 3416 | 75.2 | inlined helpers, register allocation, stack layout |
+| `auto/tu_11d5f0.cpp` | `fn_1_11F07C` | 488 | 65.0 | register allocation and float scheduling |
