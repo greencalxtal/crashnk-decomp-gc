@@ -5626,3 +5626,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
 | `auto/tu_0d6b20.cpp` | `fn_1_D6B20` | 2604 | 45.6 | byte-addressed stack frame reproduces the retail spills and offsets; uninitialised slot 0x10C read as zero (feeds only 0x1EC, never read by fn_1_D6A74); normalise uses the repo sqrtf (frsqrte Newton, same as retail) |
 | `auto/tu_0d6b20.cpp` | `fn_1_D754C` | 864 | 52.7 | byte-addressed stack frame reproduces the retail spills; uninitialised slot 0x6C read as zero once before the loop (becomes the w of the quaternion); vtable call as retail |
+| `auto/tu_112544.cpp` | `fn_1_11259C` | 2228 | 43.0 | same calls, field offsets and float expressions as retail; mwcc keeps the matrix temporaries in other stack slots and schedules the float math differently, and the dead retail stores of the unused locals are not emitted |
+| `auto/tu_112544.cpp` | `fn_1_112E50` | 344 | 81.2 | retail r7 holds the leftover tick value from the fn_1_112FA8 path; no argument, the callee takes only r3 |
+| `auto/tu_112544.cpp` | `fn_1_112FA8` | 232 | 96.5 | one register swap and one extra move in the widget sync (94.9 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_113090` | 156 | 94.7 | one register swap and one extra move in the widget sync (92.5 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_11312C` | 232 | 93.8 | register allocation of the loop body differs (70 % exact); the loop is the same calls in the same order |
+| `auto/tu_112544.cpp` | `fn_1_113268` | 112 | 85.2 | return 1 is set after the three stores instead of before them (scheduling only) |
+| `auto/tu_112544.cpp` | `fn_1_1132D8` | 164 | 64.5 | retail stores the vector to outB and negates it from memory; we negate in registers (same values, no aliasing) |
