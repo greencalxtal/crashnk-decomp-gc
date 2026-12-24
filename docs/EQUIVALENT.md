@@ -5943,3 +5943,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ab994.cpp` | `fn_801AC420` | 96 | 87.0 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC480` | 100 | 87.6 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC4E4` | 112 | 88.7 | error callback block address and register use differ |
+| `png/png_801525d8.cpp` | `fn_8015262C` | 128 | 78.4 | signature compare copies the 8-byte PNG signature from a static const array; retail reads it from .rodata with different register allocation (78 % by instruction) |
