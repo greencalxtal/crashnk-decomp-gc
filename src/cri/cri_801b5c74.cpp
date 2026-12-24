@@ -12,7 +12,7 @@
 typedef unsigned int u32;
 
 extern "C" {
-int fn_801B7C28(void);
+int fn_801B7C28(void* self);
 int fn_801B57D4(int kind, int code);
 int fn_801B5438(u32 p);
 u32 fn_801B524C(u32 p, int count, int limit);
@@ -62,7 +62,7 @@ extern "C" {
 
 // Retail fn_801B5C74: read self+0x278 into *out, or fail through fn_801B57D4.
 int fn_801B5C74(void* self, u32* out) {
-    if (fn_801B7C28() != 0) {
+    if (fn_801B7C28(self) != 0) {
         return fn_801B57D4(0, (int)0xFF03020D);
     }
     *out = (u32)w32(self, 0x278);
@@ -71,7 +71,7 @@ int fn_801B5C74(void* self, u32* out) {
 
 // Retail fn_801B5CD4: copy the 0x50-byte block at self+0x1D0 to dst.
 int fn_801B5CD4(void* self, void* dst) {
-    if (fn_801B7C28() != 0) {
+    if (fn_801B7C28(self) != 0) {
         return fn_801B57D4(0, (int)0xFF03020C);
     }
     memcpy(dst, (char*)self + 0x1D0, 0x50);
