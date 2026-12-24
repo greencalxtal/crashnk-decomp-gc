@@ -51,7 +51,7 @@ runtime/Runtime/runtime.c:
 	.rodata     start:0x801E6210 end:0x801E6228
 
 runtime/Runtime/__init_cpp_exceptions.cpp:
-	.text       start:0x80007E38 end:0x80007EAC
+	.text       start:0x80007E30 end:0x80007EAC
 	.ctors      start:0x801E6120 end:0x801E6124
 	.dtors      start:0x801E6180 end:0x801E6188
 	.sdata      start:0x80297320 end:0x80297324
