@@ -5510,3 +5510,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_04c2bc.cpp` | `fn_1_4C2BC` | 296 | 61.5 | register allocation and the dead null-release code of the retail smart pointer |
 | `auto/tu_04c764.cpp` | `fn_1_4C764` | 844 | 56.0 | register allocation and load/store order of the setup struct copies |
 | `auto/tu_04cca8.cpp` | `fn_1_4CCA8` | 3364 | 82.7 | register allocation in the list setup and flag stores |
+| `ig/ig_80019768.cpp` | `fn_80019768` | 580 | 76.8 | same calls, slots, refcount sequence and lock bit; retail keeps the hidden result and q in r30/r29 with a 0x30 frame and two extra temp copies, ours schedules them differently (138 vs 145 insns, register swaps only) |

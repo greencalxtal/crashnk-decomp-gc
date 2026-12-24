@@ -144,6 +144,9 @@ ig/igArena_18974.cpp:
 ig/igArenaMemoryPool_b.cpp:
 	.text       start:0x800194D0 end:0x80019768
 
+ig/ig_80019768.cpp:
+	.text       start:0x80019768 end:0x800199AC
+
 ig/igArenaMemoryPool_c.cpp:
 	.text       start:0x800199AC end:0x80019E8C
 
