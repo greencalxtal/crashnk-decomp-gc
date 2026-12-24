@@ -5514,3 +5514,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801431f0.cpp` | `fn_801431F0` | 280 | 80.3 | loop body matches, but retail keeps the box loads in other registers and schedules the lfs/stfs pairs differently (register and scheduling only, 80.3 %) |
 | `ig/ig_801431f0.cpp` | `fn_80143308` | 76 | 88.2 | retail loads the vtable through r4 and schedules the lwz of the argument before the frame store; register and scheduling only (88.2 %) |
 | `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 59.4 | retail re-tests the object for null before each release and reads the field before the last vtable store; the null path returns 0 instead of reading garbage (shortcut, 59.4 %) |
+| `auto/tu_0e285c.cpp` | `fn_1_E285C` | 1392 | 58.9 | string literal instead of the lbl_1_data_127B8 REL symbol; mwcc keeps the flags word and the zero-fill registers (r4,r6,r8,r9) in different registers and orders the flag constants differently |
