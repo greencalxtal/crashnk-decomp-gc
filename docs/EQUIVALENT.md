@@ -7287,3 +7287,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011be9c.cpp` | `fn_8011C284` | 376 | 79.6 | measured: 48 of 94 retail instructions equal, 21 differ in registers, 14 in operands, 1 in opcode, 7 extra, 10 missing; diffcheck same |
 | `ig/ig_8011be9c.cpp` | `fn_8011C3FC` | 2064 | 71.2 | compared with the asm branch by branch: same calls in the same order, same loop bounds, refcounting and vtable slots; differs in register allocation, combined index increments and the omitted unreachable null-ref release code (diffcheck cannot run it) |
 | `ig/ig_8011be9c.cpp` | `fn_8011CC3C` | 120 | 98.0 | measured: 19 of 30 retail instructions equal, 11 differ in registers; diffcheck same |
+| `auto/tu_2f225c.cpp` | `fn_1_2F225C` | 88 | 50.4 | measured: 10 of 22 retail instructions equal, 5 differ in registers, 5 in opcode, 1 extra, 2 missing; diffcheck same |
+| `auto/tu_2f2748.cpp` | `fn_1_2F2748` | 276 | 95.0 | measured: 38 of 69 retail instructions equal, 6 differ in registers, 22 in operands, 3 missing; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F1E90` | 148 | 94.6 | measured: 16 of 37 retail instructions equal, 21 differ in registers; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F1F24` | 420 | 34.2 | same 3x4 product written as a 4-column loop over a plain stack array (retail unrolls it two columns per pass with paired-single register saves); out[0..8] copied before a[9..11] are added, term order checked against the asm |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F20C8` | 76 | 97.9 | measured: 11 of 19 retail instructions equal, 8 differ in registers; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F2114` | 192 | 73.2 | same quaternion to 3x3 expansion; all nine outputs and their product pairs checked against the asm, differs in scheduling and register saves |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F21D4` | 136 | 62.0 | measured: 8 of 34 retail instructions equal, 16 differ in registers, 7 in opcode, 1 extra, 3 missing; diffcheck same |
+| `auto/tu_2f22b4.cpp` | `fn_1_2F22B4` | 936 | 71.3 | both branches (largest-diagonal and positive-trace) and both inlined sqrt paths with NaN classification present and checked against the asm; shorter because index products are reused and the next[] table is a local constant {1,2,0} |
+| `auto/tu_2f22b4.cpp` | `fn_1_2F265C` | 236 | 61.0 | static constructor: same three limits, cos(0)/sin(0) quaternion writes; retail stores the never-written f31 into the 8th word, the C stores 0 |
+| `auto/tu_2f2864.cpp` | `fn_1_2F2864` | 2160 | 37.5 | RK4 step: three resizes, three stage loops with their time normalisation (abs >= 1, floor for positive else ceil) and virtual calls at 0x14, and the h/3 combine checked against the asm; retail unrolls the loops by 8 and 4 |
+| `auto/tu_2f2864.cpp` | `fn_1_2F30D4` | 108 | 80.7 | measured: 20 of 27 retail instructions equal, 2 differ in registers, 2 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
