@@ -6746,3 +6746,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_08a2ec.cpp` | `fn_1_8A2EC` | 84 | 77.1 | same calls and order, branch and vtable-call layout differs |
 | `auto/tu_08a414.cpp` | `fn_1_8A414` | 160 | 94.5 | reader and handle register allocation differs; same calls and stores |
 | `auto/tu_08a414.cpp` | `fn_1_8A4B4` | 48 | 99.0 | constant store order (li scheduling) differs; same stores |
+| `auto/tu_08a568.cpp` | `fn_1_8A568` | 84 | 77.1 | same calls and order, branch layout differs |
