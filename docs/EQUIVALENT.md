@@ -5400,3 +5400,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012cc00.cpp` | `fn_8012CC00` | 2316 | 97.0 | same calls, globals and stores in retail order; retail keeps the field pointer in r28 (savegpr_28), ours in r29, so 138 register swaps |
 | `auto/tu_0330c4.cpp` | `fn_1_330C4` | 116 | 84.1 | same stores to the same offsets, but mwcc orders the lis/li constant loads and the self copies differently (retail keeps an extra mr r11,r31); scheduling only |
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
+| `auto/tu_13d7e8.cpp` | `fn_1_13D7E8` | 592 | 80.7 | mwcc lays out the 16-slot scan and the path loop differently (80.7 %) |
+| `auto/tu_13d7e8.cpp` | `fn_1_13DAC4` | 212 | 74.5 | the mode switch compiles as an if chain, not the retail compare tree (74.5 %) |
+| `auto/tu_13d7e8.cpp` | `fn_1_13DB98` | 140 | 85.0 | the error tail and the return of the out word are scheduled differently (85 %) |
+| `auto/tu_13d7e8.cpp` | `fn_1_13DC24` | 144 | 91.0 | the carry compare (subfc/subfze) compiles to a plain unsigned >=, same result (91 %) |
