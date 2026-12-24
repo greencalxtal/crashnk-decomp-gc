@@ -14475,6 +14475,9 @@ cri/cri_801dfec8.cpp:
 cri/cri_801e1628.cpp:
 	.text       start:0x801E1628 end:0x801E242C
 
+cri/cri_801e242c.cpp:
+	.text       start:0x801E242C end:0x801E2EA8
+
 main/twins/t_801e2ea8.cpp:
 	.text       start:0x801E2EA8 end:0x801E2EB4
 

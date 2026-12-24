@@ -6271,3 +6271,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80142500.cpp` | `fn_801425C0` | 112 | 94.3 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_80142630` | 268 | 92.1 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_8014273C` | 440 | 91.2 | register allocation/frame layout, same logic |
+| `cri/cri_801e242c.cpp` | `MWSFD_Malloc` | 588 | 99.7 | register allocation only (width/height registers swapped in the inlined size formula) |
+| `cri/cri_801e242c.cpp` | `mwPlyCalcWorkCprmSfd` | 132 | 89.9 | register allocation |
+| `cri/cri_801e242c.cpp` | `MwsfdCrePrm` | 448 | 89.7 | register allocation and order of the size sum |
+| `cri/cri_801e242c.cpp` | `fn_801E29B0` | 328 | 95.9 | register allocation of the two data bases |
+| `cri/cri_801e242c.cpp` | `fn_801E2BDC` | 676 | 84.0 | register allocation, data base addressing and scheduling of the inlined init |
