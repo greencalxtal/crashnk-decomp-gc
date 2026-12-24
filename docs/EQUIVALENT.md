@@ -6468,3 +6468,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_08196c.cpp` | `fn_1_81B74` | 680 | 70.5 | retail prologue saves FPRs and reads unset f31/sp+0x1C |
 | `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
 | `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
+| `ig/ig_800d84a4.cpp` | `fn_800D84C8` | 932 | 74.2 | vtable slot calls and loops are reordered by mwcc, same effects |
+| `ig/ig_800d84a4.cpp` | `fn_800D8A2C` | 168 | 2.9 | bit masks written in C, not retail rlwinm order |
+| `ig/ig_800d84a4.cpp` | `fn_800D8AD4` | 112 | 0.0 | flags arg passed through to fn_800D8A2C, codegen differs |
+| `ig/ig_800d84a4.cpp` | `fn_800D8B44` | 460 | 46.6 | loop layout differs, same effects |
