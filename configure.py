@@ -3886,6 +3886,17 @@ _rel_lib["objects"] += [
     Equivalent("auto/tu_13e134.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2de64c.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2e6cd8.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029130.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_0291d8.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029790.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029838.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029a18.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029b1c.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029ca4.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029ce8.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_029d90.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_02a1e0.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_02a2e4.cpp", src_dir="src/rel"),
 ]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
