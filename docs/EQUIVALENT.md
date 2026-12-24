@@ -5409,3 +5409,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_13dcbc.cpp` | `fn_1_13DE70` | 392 | 83.7 | the 0x400 copy loop and the two closes are laid out differently (83.7 %) |
 | `auto/tu_13dcbc.cpp` | `fn_1_13DFF8` | 236 | 87.5 | the flag stores are scheduled differently (87.5 %) |
 | `auto/tu_13dcbc.cpp` | `fn_1_13E0E4` | 72 | 99.7 | the retail stores are in a different order; same words written (99.7 %) |
+| `auto/tu_13e134.cpp` | `fn_1_13E134` | 124 | 12.4 | fn_1_13E1B0 is inlined here, so retail's call to it does not appear; diffcheck same |
+| `auto/tu_13e134.cpp` | `fn_1_13E1B0` | 224 | 53.4 | retail is a jump table (jumptable_1_data_1B144), mwcc emits a compare chain for the same mapping; diffcheck same |
+| `auto/tu_13e134.cpp` | `fn_1_13E290` | 476 | 75.5 | the DVD argument setup and the 0x800 clamp are laid out differently; diffcheck same |
+| `auto/tu_13e134.cpp` | `fn_1_13E46C` | 816 | 63.1 | loop and branch layout differ; diffcheck is untestable (random record pointers segv), checked by reading the asm only |
