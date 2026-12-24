@@ -179,6 +179,10 @@ def add(args):
     if not source.exists():
         source.parent.mkdir(parents=True, exist_ok=True)
         source.write_text(f"// {'main_rel' if rel else args.dir} unit .text 0x{start:X}-0x{end:X}\n")
+    # configure.py alone reads a stale build/GCNE7D/config.json (dtk split output, REL units
+    # missing); the objdiff.json target re-runs the split first, then configure.py.
+    if not run(["ninja", "-j3", "objdiff.json"]):
+        sys.exit("ninja objdiff.json failed after add: objdiff.json is stale")
     print(f"{source.relative_to(ROOT)} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
 
 
