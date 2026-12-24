@@ -5375,3 +5375,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80149274.cpp` | `fn_80149274` | 216 | 90.6 | the probe object vtable and ref stores are in the same order but retail frame and register use differ; same return and destruction |
 | `ig/ig_801494f4.cpp` | `fn_801494F4` | 264 | 77.3 | retail leaves a leftover lis value in r5 for fn_800ADC60 and the stack vector is placed differently; same calls and global init |
 | `ig/ig_801494f4.cpp` | `fn_801495FC` | 208 | 75.9 | stack temp and register order differ; same addRef, slot swap and release sequence |
+| `ig/ig_801496e4.cpp` | `fn_801496E4` | 436 | 88.0 | the probe is built and torn down in the retail order, but the aligned addic. and the r5/r6 argument registers for fn_800590E4 differ |
