@@ -9669,6 +9669,9 @@ main/twins/t_800fb718.cpp:
 main/twins/t_800fb728.cpp:
 	.text       start:0x800FB728 end:0x800FB72C
 
+ig/ig_800fb72c.cpp:
+	.text       start:0x800FB72C end:0x800FB8E8
+
 main/twins/t_800fb8e8.cpp:
 	.text       start:0x800FB8E8 end:0x800FB910
 
