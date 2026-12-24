@@ -7041,3 +7041,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_085d04.cpp` | `fn_1_85E48` | 496 | 86.7 | register allocation and string address computation (retail keeps the string base in a register) |
 | `auto/tu_0860d8.cpp` | `fn_1_860D8` | 48 | 78.3 | scheduling and the u8 to bool conversion of the callee result |
 | `auto/tu_086344.cpp` | `fn_1_86344` | 616 | 95.8 | register allocation (one-register shift of the loop variables) |
+| `cri/cri_801a4c94.cpp` | `fn_801A4C94` | 552 | 67.9 | same pan logic and call order; mwcc keeps the handle and the t[] loads in other registers and lays out the pan select chain differently (67.9 %) |
+| `cri/cri_801a4c94.cpp` | `fn_801A4EBC` | 140 | 82.8 | same stat logic and calls; mwcc schedules the handle reload and the flag branch differently (82.8 %) |
+| `cri/cri_801a4c94.cpp` | `adxt_trap_entry` | 384 | 96.7 | same calls in the same order; register save set and vtable branch layout differ (96.7 %) |
