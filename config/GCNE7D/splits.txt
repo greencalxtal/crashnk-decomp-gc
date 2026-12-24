@@ -11680,6 +11680,9 @@ ig/igMeta_80136154.cpp:
 main/twins/t_801361bc.cpp:
 	.text       start:0x801361BC end:0x801361E0
 
+ig/ig_801361e0.cpp:
+	.text       start:0x801361E0 end:0x801362B0
+
 main/twins/t_801362b0.cpp:
 	.text       start:0x801362B0 end:0x801362B8
 
