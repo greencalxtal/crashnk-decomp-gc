@@ -6381,3 +6381,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80146cbc.cpp` | `fn_80146CBC` | 216 | 98.0 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
 | `ig/ig_80146cbc.cpp` | `fn_80146D94` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
 | `ig/ig_80146e80.cpp` | `fn_80146E80` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146f6c.cpp` | `fn_80146F6C` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
