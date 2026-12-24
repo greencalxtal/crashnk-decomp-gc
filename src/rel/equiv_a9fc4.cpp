@@ -49,7 +49,7 @@ extern "C" s32 fn_1_179780(void* a, s32 b, u32 c);
 extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c);
 extern "C" void fn_1_179B38(void* a, s32 b, u32 c, void* d, s32 e, ...);
 extern "C" u8 fn_1_179E94(void* a, s32 b, u32 c);
-extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, s32), void* e);
+extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, void*), void* e);
 extern "C" void fn_1_69100(void* mgr, s32 a);
 extern "C" void fn_1_6DD8(void* mgr, void* name, void** vtable, s32 a, s32 b, void* cb, void* obj, s32 c, s32 d);
 extern "C" void*** fn_1_6EE4(void* mgr, void* p);
@@ -63,7 +63,7 @@ extern "C" double cos(double x);
 extern "C" double sin(double x);
 
 extern "C" void fn_1_AA354(void* self, s32 name);
-extern "C" void fn_1_AAA28(void* arg1, s32 arg2);
+extern "C" void fn_1_AAA28(void* unused, void* entry);
 
 extern "C" void* fn_1_A9FC4(void* self, void** arg1) {
     void* r3 = VFNR(*arg1, 0x1C)((void*)arg1, (void*)0x14);
@@ -299,13 +299,14 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
     }
 }
 
-extern "C" void fn_1_AAA28(void* arg1, s32 arg2) {
+// Retail never reads r3 (the first argument); the entry arrives in r4.
+extern "C" void fn_1_AAA28(void* unused, void* entry) {
     s32 i = 0;
     s32 off = 0;
     void* tab = lbl_1_bss_2B3D4;
-    fn_1_69100(lbl_1_bss_16CB0, W(arg1, 0x84));
+    fn_1_69100(lbl_1_bss_16CB0, W(entry, 0x84));
     while (i < S(tab, 0x8)) {
-        if (strcmp((char*)P(tab, 0xC) + (off + 4), (char*)arg1 + 4) == 0)
+        if (strcmp((char*)P(tab, 0xC) + (off + 4), (char*)entry + 4) == 0)
             *(u8*)((u8*)P(tab, 0xC) + (off + 0xA4)) = 1;
         i += 1;
         off += 0xCC;
