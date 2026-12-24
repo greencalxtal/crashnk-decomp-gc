@@ -8319,6 +8319,9 @@ main/twins/t_800bc574.cpp:
 main/twins/t_800bc594.cpp:
 	.text       start:0x800BC594 end:0x800BC5D8
 
+ig/ig_800bc5d8.cpp:
+	.text       start:0x800BC5D8 end:0x800BC738
+
 main/twins/t_800bc738.cpp:
 	.text       start:0x800BC738 end:0x800BC760
 
