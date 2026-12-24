@@ -10,7 +10,7 @@ import notify
 import usage
 import workers
 import workqueue
-from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now
+from common import LOGS, MAIN_CHECKOUT, STATE, cfg, db, kv_get, kv_set, log, now, sh
 
 LEASING = ("running", "done", "conflict", "rejected", "parked")
 REAL_ATTEMPT = ("integrated", "empty", "killed", "failed", "rejected", "conflict", "superseded", "parked")
@@ -111,11 +111,20 @@ def model_for(con, tier):
     return None
 
 
+def in_main(branch):
+    """The branch is already contained in origin/main: a fix or conflict job for it would be wasted."""
+    return bool(branch) and sh(["git", "merge-base", "--is-ancestor", branch, "origin/main"], cwd=MAIN_CHECKOUT)[0] == 0
+
+
 def follow_ups(con):
     """rejected/conflict -> a fix job one tier up on the same branch; else park."""
     ts = tiers()
     claude_ok, _ = usage.claude_allowed(con)
     for j in jobs(con, "status in ('rejected','conflict')"):
+        if in_main(j["branch"]):
+            con.execute("update jobs set status='superseded' where id=?", (j["id"],))
+            con.commit()
+            continue
         cur_tier = min(j["tier"], len(ts) - 1)
         if j["status"] == "conflict":
             nxt = next_tier(ts, cur_tier) if ts[cur_tier].get("disabled") else cur_tier
