@@ -6083,3 +6083,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
 | `ig/ig_80125230.cpp` | `fn_80125230` | 68 | 98.8 | retail keeps lbzu (load with update) for the second flag test where GC/2.7 reloads; same once-guard |
 | `ig/ig_80125230.cpp` | `fn_801252BC` | 44 | 94.5 | register allocation only; same bit test |
+| `ig/ig_801254f4.cpp` | `fn_80125594` | 204 | 99.7 | register allocation of the old count (r30, retail r31); same instructions |
+| `ig/ig_801254f4.cpp` | `fn_80125890` | 80 | 99.5 | operand order of the count comparison (cmpw r0,r4 for cmpw r4,r0); same equality test |
