@@ -555,12 +555,15 @@ def main():
 
 
 def unit_key(name):
-    """splits key of a --unit name: auto units are keyed 'auto/...', so 'rel/auto/...' maps there"""
-    if name.startswith("rel/"):
-        keys = set(image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt"))
-        if name not in keys and name[4:] in keys:
-            return name[4:]
-    return name
+    """splits key of a --unit name: 'rel/auto/...' maps to 'auto/...', a missing '.cpp' is added"""
+    keys = set(image.read_splits(ROOT / "config/GCNE7D/splits.txt"))
+    keys |= set(image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt"))
+    cands = [name] + ([name[4:]] if name.startswith("rel/") else [])
+    for c in cands:
+        for k in (c, c + ".cpp"):
+            if k in keys:
+                return k
+    sys.exit(f"diffcheck: unknown unit {name!r}: no splits.txt or splits_rel.txt entry (give e.g. cri/cri_801a8300.cpp)")
 
 
 def find_units(functions):
