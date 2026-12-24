@@ -6845,3 +6845,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_046a7c.cpp` | `fn_1_46AA0` | 248 | 92.0 | float-to-bytes path order differs, same stores |
 | `auto/tu_046a7c.cpp` | `fn_1_46B98` | 328 | 88.4 | table setup order differs, same calls |
 | `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
+| `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
+| `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
