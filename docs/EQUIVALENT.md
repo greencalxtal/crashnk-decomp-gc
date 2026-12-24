@@ -6375,3 +6375,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `auto/tu_0d0128.cpp` | `fn_1_D0128` | 1520 | 73.8 | equivalent: bit-writer order and lane-7 base verified against asm; compiled 320 vs 380 instructions |
+| `auto/tu_0d0128.cpp` | `fn_1_D0718` | 16 | 85.0 | equivalent |
