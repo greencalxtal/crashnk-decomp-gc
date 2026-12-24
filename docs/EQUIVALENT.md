@@ -6384,3 +6384,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019d8b4.cpp` | `fn_8019D8EC` | 360 | 66.0 | byte-wise magic and register allocation differ (66 %) |
 | `cri/cri_8019d8b4.cpp` | `fn_8019DA54` | 284 | 69.7 | argument store order differs (70 %) |
 | `cri/cri_8019d494.cpp` | `fn_8019D494` | 292 | 74.3 | store order and register use differ, same result (74 %) |
+| `cri/cri_8019cdec.cpp` | `fn_8019CE40` | 456 | 64.0 | slot scan is a plain loop, not the unrolled retail checks (64 %) |
+| `cri/cri_8019cdec.cpp` | `fn_8019D09C` | 52 | 95.4 | memcmp arg setup differs (95 %) |
