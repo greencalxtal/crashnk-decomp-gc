@@ -5491,3 +5491,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f16d4.cpp` | `fn_800F16D4` | 508 | 77.5 | mwcc compiles the release chain with its own null checks and vtable store order (about 17 instructions differ); same effects |
 | `ig/ig_800f1a68.cpp` | `fn_800F1A68` | 540 | 96.1 | table address rematerialised after fn_80056B18 (scheduling); 95.7 % of instructions exact |
 | `ig/ig_800f1cc4.cpp` | `fn_800F1CC4` | 188 | 76.0 | release check and vtable store order differ (mwcc emits extra moves); 62 % exact |
+| `ig/ig_800f1f18.cpp` | `fn_800F1F18` | 252 | 93.3 | table address rematerialised after the calls and extra moves for the field stores (scheduling); 63 % exact |
