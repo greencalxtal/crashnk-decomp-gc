@@ -12614,6 +12614,9 @@ ig/igMeta_80148368.cpp:
 ig/igMeta_801483D8.cpp:
 	.text       start:0x801483D8 end:0x80148448
 
+ig/ig_80148448.cpp:
+	.text       start:0x80148448 end:0x801485D8
+
 ig/ig_801485d8.cpp:
 	.text       start:0x801485D8 end:0x801486B4
 
