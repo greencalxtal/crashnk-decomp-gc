@@ -5730,3 +5730,4 @@ near zero even for identical instruction sequences.
 | `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | Call to NULL read function is a string literal, not the retail label |
 | `png/png_80154224.cpp` | `png_default_read_data` | 92 | 99.6 | Read Error is a string literal, not the retail label |
 | `png/png_80154224.cpp` | `png_set_read_fn` | 132 | 87.9 | error strings are literals, not the retail labels |
+| `png/png_80154b64.cpp` | `fn_80154B64` | 3960 | 95.6 | register allocation; palette fill keeps back.red/green/blue reload and two instructions of address setup differ |
