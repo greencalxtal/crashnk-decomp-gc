@@ -14639,6 +14639,9 @@ sdk/gx/GXPixel.c:
 sdk/gx/GXDstAlpha.c:
 	.text       start:0x801929D8 end:0x80192A14
 
+sdk/sdk_80192a14.cpp:
+	.text       start:0x80192A14 end:0x80192AC8
+
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
 
