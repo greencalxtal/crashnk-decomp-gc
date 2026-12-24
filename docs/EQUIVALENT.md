@@ -6439,3 +6439,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cbff4.cpp` | `fn_800CBFF4` | 96 | 59.1 | loop and register allocation differ from retail ctr loop |
 | `ig/ig_800cc0ec.cpp` | `fn_800CC0EC` | 224 | 85.0 | vtable call scheduling differs |
 | `ig/ig_800cc1cc.cpp` | `fn_800CC1CC` | 204 | 87.5 | vtable call scheduling differs |
+| `ig/ig_800cc330.cpp` | `fn_800CC330` | 160 | 10.2 | inner copy loop shape differs from retail unrolled word copies |
