@@ -6646,3 +6646,21 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019e700.cpp` | `fn_8019E700` | 424 | 87.5 | register allocation in the virtual calls |
 | `cri/cri_8019e8a8.cpp` | `fn_8019E8D8` | 92 | 93.0 | table address is copied through r0 |
 | `cri/cri_8019e8a8.cpp` | `fn_8019E934` | 400 | 93.1 | register allocation and loop counter order |
+| `ig/ig_80116180.cpp` | `fn_80116180` | 244 | 88.4 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116180.cpp` | `fn_80116274` | 420 | 71.8 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116428.cpp` | `fn_80116428` | 864 | 79.2 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116940.cpp` | `fn_80116940` | 92 | 91.1 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116940.cpp` | `fn_80116A0C` | 212 | 90.0 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_80116af0.cpp` | `fn_80116AF0` | 408 | 90.2 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80116e20.cpp` | `fn_80116E20` | 204 | 93.7 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80116f8c.cpp` | `fn_80116F8C` | 492 | 88.6 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_8011782c.cpp` | `fn_8011782C` | 28 | 41.4 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_8011782c.cpp` | `fn_801178F8` | 484 | 84.6 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80117c74.cpp` | `fn_80117C74` | 504 | 97.5 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80117c74.cpp` | `fn_80117E6C` | 436 | 88.0 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_801181b0.cpp` | `fn_801181B0` | 140 | 57.0 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80118494.cpp` | `fn_80118494` | 260 | 84.4 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
+| `ig/ig_801185a8.cpp` | `fn_801185D8` | 48 | 82.3 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80118648.cpp` | `fn_801186D8` | 472 | 85.9 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80118a48.cpp` | `fn_80118A48` | 760 | 98.3 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_801167a4.cpp` | `fn_801167A4` | 404 | 89.6 | register allocation differs; same calls, stores and control flow |
