@@ -5855,3 +5855,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_801488c4.cpp` | `fn_801488C4` | 124 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
 | `ig/ig_80148ae0.cpp` | `fn_80148AE0` | 296 | 95.5 | stack vector initialisation order and register allocation |
 | `ig/ig_80148c68.cpp` | `fn_80148C68` | 308 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
+| `ig/ig_8014a7e4.cpp` | `fn_8014A7E4` | 216 | 90.8 | reference temporary spelled as a volatile local: register allocation and reload order differ |
+| `ig/ig_8014a7e4.cpp` | `fn_8014A8BC` | 392 | 95.3 | register allocation and stack vector store order |
+| `ig/ig_8014a7e4.cpp` | `fn_8014AD80` | 108 | 95.9 | saved register assignment and branch layout |
+| `ig/ig_8014a7e4.cpp` | `fn_8014ADEC` | 80 | 94.5 | register assignment of the returned node |
+| `ig/ig_8014a7e4.cpp` | `fn_8014AE3C` | 92 | 99.6 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
