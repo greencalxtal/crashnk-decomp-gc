@@ -5859,3 +5859,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_0498c4.cpp` | `fn_1_49DA0` | 304 | 80.9 | menu dispatch shared as a helper, retail inlines the six compare branches per function |
 | `auto/tu_0498c4.cpp` | `fn_1_49ED0` | 620 | 99.1 | register allocation of the six argument spills differs |
 | `auto/tu_0498c4.cpp` | `fn_1_4A13C` | 732 | 77.1 | word-wrap loop written with while loops, register allocation and branch layout differ |
+| `auto/tu_04acd8.cpp` | `fn_1_4ACD8` | 192 | 88.4 | mwcc orders the state-row calls and reloads the table base differently |
+| `auto/tu_04acd8.cpp` | `fn_1_4AD98` | 732 | 96.8 | the six row branches are scheduled differently from retail |
+| `auto/tu_04acd8.cpp` | `fn_1_4B074` | 132 | 80.6 | register allocation of the table base and the flag store differs |
+| `auto/tu_04acd8.cpp` | `fn_1_4B0F8` | 288 | 96.0 | the trailing-character store and the flag test are scheduled differently |
+| `auto/tu_04acd8.cpp` | `fn_1_4B2C8` | 132 | 83.6 | the append stores are reordered by mwcc, same bytes written |
