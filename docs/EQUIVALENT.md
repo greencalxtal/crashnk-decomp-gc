@@ -5664,3 +5664,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a5350.cpp` | `fn_801A53B4` | 36 | 75.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
 | `cri/cri_801a5350.cpp` | `fn_801A53D8` | 36 | 74.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
 | `cri/cri_801a5350.cpp` | `fn_801A5674` | 536 | 83.5 | retail loads lbl_801E981C into r3 and drops it, and orders the table copy and thread-stack addis differently; same calls and stores, audit clean |
+| `cri/cri_801a58ac.cpp` | `fn_801A5B6C` | 108 | 90.4 | retail keeps the current thread in r30 across the suspend call and orders the savedPriority reload after it differently; same calls, audit clean |
