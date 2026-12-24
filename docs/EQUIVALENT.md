@@ -5613,3 +5613,14 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d5794.cpp` | `fn_1_D59E0` | 556 | 3.0 | same corner builder as fn_1_D5794 (float order differs, dead stack slots left unset) |
 | `auto/tu_06f088.cpp` | `fn_1_6F088` | 316 | 54.8 | Equivalent, not matching: 16 registration calls on lbl_1_data_E018 offsets; codegen differs in ordering (54.8 percent by objdiff). |
 | `auto/tu_06f088.cpp` | `fn_1_6F1C4` | 8628 | 73.4 | Equivalent, not matching: 8628-byte switch state machine (cases 0-16, tick loops, Entry lookups). Codegen differs in statement ordering, constant loads and register allocation (ai_instr_align: exact 875 of 2157 target insns). Diffcheck cannot test it because the psq_st prologue save is rejected by disallowed(). Manual asm review of cases 0-10 matched the C (case 10 unsigned B4 conversion fixed); cases 11-16 reviewed by structure only. |
+| `auto/tu_02b954.cpp` | `fn_1_2B954` | 336 | 64.6 | register shape differs (lbl_1_bss_8904 loaded through its address, leftover arg registers at the fn_1_AE978 call); diffcheck untestable (every random trial segv on the state pointers), verified by reading the asm only |
+| `auto/tu_02b954.cpp` | `fn_1_2BAA4` | 668 | 42.6 | record build: field-by-field copy and the switch layout differ from retail (audit: lbl_1_bss_27C0 load shape, li/cmpwi/addi values); diffcheck same on 10 of 16 trials |
+| `auto/tu_02b954.cpp` | `fn_1_2BD40` | 400 | 18.2 | retail dispatches through jumptable_1_data_36B0, mwcc emits a compare chain; diffcheck same on 9 of 16 trials |
+| `auto/tu_075954.cpp` | `fn_1_75954` | 260 | 99.8 | Equivalent: audit clean, see notes |
+| `auto/tu_075d08.cpp` | `fn_1_75D08` | 212 | 99.7 | Equivalent: same stores and table reads, loop unrolled differently, dead stores retained |
+| `auto/tu_075ac4.cpp` | `fn_1_75AC4` | 224 | 24.5 | Equivalent: retail jump table over the state value, ours range tests; same result for every input |
+| `auto/tu_075ac4.cpp` | `fn_1_75BA4` | 308 | 44.3 | Equivalent: retail jump table over state, ours compare chain; same result table from E614 |
+| `auto/tu_075ed8.cpp` | `fn_1_75ED8` | 896 | 64.4 | Equivalent: same table fills, loop bodies reordered (li alignment differs) |
+| `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
+| `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
+| `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
