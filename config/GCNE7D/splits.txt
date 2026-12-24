@@ -15005,6 +15005,9 @@ main/twins/t_801a2054.cpp:
 cri/cri_801a2060.cpp:
 	.text       start:0x801A2060 end:0x801A23AC
 
+cri/cri_801a23ac.cpp:
+	.text       start:0x801A23AC end:0x801A29C8
+
 main/twins/t_801a29c8.cpp:
 	.text       start:0x801A29C8 end:0x801A29CC
 
