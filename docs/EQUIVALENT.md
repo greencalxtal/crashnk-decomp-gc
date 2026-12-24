@@ -6763,3 +6763,10 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d85a0.cpp` | `fn_801D9224` | 64 | 99.1 | mullw/add operand order |
 | `cri/cri_801d85a0.cpp` | `fn_801D9264` | 168 | 83.7 | table address register allocation |
 | `cri/cri_801d85a0.cpp` | `fn_801D930C` | 16 | 97.5 | add operand order |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1A7C` | 296 | 84.6 | vector copy emitted as integer loads, register allocation |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1BA4` | 656 | 90.3 | register allocation, vector copy and stack layout |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1E34` | 180 | 90.7 | argument load order |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1EE8` | 200 | 91.1 | stack size and evaluation order of the three string arguments |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1FB0` | 432 | 95.7 | register allocation and load order in iterator setup |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F2244` | 504 | 82.2 | register allocation and load order, vector copies |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F243C` | 432 | 87.9 | register allocation and load order in int to float conversion |
