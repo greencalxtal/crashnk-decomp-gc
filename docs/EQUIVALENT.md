@@ -5332,3 +5332,12 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dd56c.cpp` | `fn_801DE098` | 308 | 16.9 | pool init same, retail zeroing is an unrolled 32-word loop, here memset |
 | `cri/cri_801dd56c.cpp` | `fn_801DE1CC` | 136 | 90.3 | product compare in doubles from signed ints, retail uses the 0x8000 xor bias with lfd, same result |
 | `cri/cri_801dd56c.cpp` | `fn_801DE254` | 196 | 7.7 | word copy as plain loop, retail unrolled 16-word blocks, same n words copied |
+| `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 75.2 | retail loads the type-table offset before the NULL test (C reads it only for a valid object and returns 0 for NULL); register allocation and store order differ |
+| `ig/ig_800eaedc.cpp` | `fn_800EAEDC` | 524 | 96.8 | retail passes only the high half of lbl_80213080 as the name argument of fn_80056B18 (kept as is); load and store order differ slightly |
+| `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | retail reads the type-table offset before testing the object and passes a NULL object to fn_800EB40C; C reads the field only for a valid object (returns 0 for NULL); register allocation differs |
+| `ig/ig_800eb340.cpp` | `fn_800EB40C` | 532 | 78.1 | register allocation and branch layout differ; the same release sequence |
+| `ig/ig_800ea480.cpp` | `fn_800EA480` | 84 | 77.6 | same reversed vec3 copy loop; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA4D4` | 668 | 91.9 | same flag tests and vtable begin/end sequence; register allocation and the manager reloads differ |
+| `ig/ig_800ea480.cpp` | `fn_800EA770` | 460 | 83.3 | same call sequence; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.4 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
+| `ig/ig_800eb7c8.cpp` | `fn_800EB7C8` | 1048 | 70.1 | retail passes an uninitialised r6 to the later fn_800A9634 calls (clobbered by intervening calls; C passes NULL) and the stack vec4 stores are dead; register allocation differs |
