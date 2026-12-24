@@ -7072,3 +7072,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1137a8.cpp` | `fn_1_113CCC` | 484 | 84.0 | index search loop and vector copy compile differently |
 | `auto/tu_1137a8.cpp` | `fn_1_113F64` | 304 | 55.3 | loop bound and start flag are materialised differently |
 | `auto/tu_114118.cpp` | `fn_1_114118` | 116 | 81.9 | argument load order differs |
+| `auto/tu_2d7198.cpp` | `fn_1_2D78E0` | 1332 | 100.0 | stack slot order of inlined locals (waserror vs vneighbors set) |
