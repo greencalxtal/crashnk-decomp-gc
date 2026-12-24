@@ -7288,3 +7288,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011be9c.cpp` | `fn_8011C3FC` | 2064 | 71.2 | compared with the asm branch by branch: same calls in the same order, same loop bounds, refcounting and vtable slots; differs in register allocation, combined index increments and the omitted unreachable null-ref release code (diffcheck cannot run it) |
 | `ig/ig_8011be9c.cpp` | `fn_8011CC3C` | 120 | 98.0 | measured: 19 of 30 retail instructions equal, 11 differ in registers; diffcheck same |
 | `auto/tu_042464.cpp` | `fn_1_42464` | 104 | 87.1 | measured: 22 of 26 retail instructions equal, 3 differ in registers, 2 extra, 1 missing; diffcheck same |
+| `auto/tu_0426bc.cpp` | `fn_1_426BC` | 108 | 99.3 | measured: 23 of 27 retail instructions equal, 4 differ in registers; diffcheck same |
