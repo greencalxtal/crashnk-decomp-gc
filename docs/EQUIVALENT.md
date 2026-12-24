@@ -6012,3 +6012,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d7cc4.cpp` | `fn_801D7DE4` | 40 | 94.0 | rlwinm instead of srwi on the boolean |
 | `cri/cri_801d7e2c.cpp` | `fn_801D7E70` | 336 | 72.4 | ring search register allocation and branch layout |
 | `cri/cri_801d7e2c.cpp` | `fn_801D7FC0` | 204 | 80.7 | inline push; registers |
+| `cri/cri_801d80a8.cpp` | `fn_801D80A8` | 640 | 81.0 | branch layout of inlined checks and divide sequence |
+| `cri/cri_801d80a8.cpp` | `fn_801D8328` | 408 | 85.8 | register allocation in inlined total calculation |
+| `cri/cri_801d80a8.cpp` | `fn_801D8510` | 144 | 83.2 | savegpr helper instead of individual stores |
