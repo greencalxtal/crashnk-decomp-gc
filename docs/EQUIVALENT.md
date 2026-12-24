@@ -5516,3 +5516,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 59.4 | retail re-tests the object for null before each release and reads the field before the last vtable store; the null path returns 0 instead of reading garbage (shortcut, 59.4 %) |
 | `auto/tu_2b3398.cpp` | `fn_1_2B3398` | 1360 | 20.3 | equivalent: the branch-A and child-flag loops are kept step by step (no unroll); the retail stack slots r1+0x18..0x2C that are written and never read are dropped; mwcc register and schedule differ from the retail loops, and the matching budget was not spent |
 | `auto/tu_2b3398.cpp` | `fn_1_2B38E8` | 1208 | 50.0 | equivalent: the bit-length search and the child min loop are kept step by step; dead stack slots dropped; the float-to-int min is computed as in the asm but the register and branch layout differ from retail |
+| `auto/tu_029130.cpp` | `fn_1_29130` | 60 | 77.7 | inlined base-ctor vtable stores kept in retail order, but mwcc schedules the lis/addi address pairs and registers differently (77.7 %) |
+| `auto/tu_029790.cpp` | `fn_1_29790` | 60 | 86.0 | inlined ctor vtable stores kept in retail order, but mwcc schedules the address pairs and registers differently (55.0 %) |
+| `auto/tu_029a18.cpp` | `fn_1_29A18` | 60 | 59.0 | event ctor store order and register allocation differ from retail (58.3 %) |
+| `auto/tu_029ce8.cpp` | `fn_1_29CE8` | 60 | 86.0 | inlined ctor vtable stores and register scheduling differ from retail (55.0 %) |
+| `auto/tu_02a1e0.cpp` | `fn_1_2A1E0` | 60 | 98.0 | ctor store order and register allocation differ from retail (51.7 %) |
+| `auto/tu_029ca4.cpp` | `fn_1_29CA4` | 20 | 86.0 | compare written as a plain u32 read; retail uses subf/cntlzw/srwi (86.0 %) |
+| `auto/tu_0291d8.cpp` | `fn_1_291D8` | 252 | 88.7 | vcall/alloc and queue sequence matches; retail keeps its register moves and the lbz/cmplwi order (88.7 %) |
+| `auto/tu_0291d8.cpp` | `fn_1_292D4` | 1080 | 39.5 | bit reads are a readBits helper, so the instruction mix differs from the inlined retail copy loop; same results (39.5 %) |
+| `auto/tu_029838.cpp` | `fn_1_29838` | 340 | 34.0 | 4-bit read through a helper; retail inlines the bit-copy loop with different registers (34.0 %) |
+| `auto/tu_029b1c.cpp` | `fn_1_29B1C` | 300 | 27.1 | 4-bit write as a per-bit helper; retail inlines a byte-wise copy loop with different registers (27.1 %) |
+| `auto/tu_029d90.cpp` | `fn_1_29D90` | 964 | 36.5 | bit reads through a readBits helper and a per-entry loop; retail inlines the copy loops with different registers (36.5 %) |
+| `auto/tu_02a2e4.cpp` | `fn_1_2A2E4` | 984 | 36.5 | bit writes through a per-bit helper; retail inlines byte-wise copy loops with different registers (36.5 %) |
