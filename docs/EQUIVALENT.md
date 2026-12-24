@@ -2420,7 +2420,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 57.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 24.3 | kind-switch release: same calls/stores; the shared release helper inlines differently than retail's duplicated bodies (W7 rel-audio) |
 | `rel/rel_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 91.9 | list reader: same calls/stores; GC/2.7 scheduling and register choices differ |
-| `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 52.5 | append-if-absent: retail keeps the finder flag behind a stack pointer and unrolls the copy differently; bool result of slot 2 tested as a byte |
+| `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 84.8 | same calls/stores (diffcheck: same); functor frame/scheduling differs; audit "stb never" is a false positive (retail writes the stack flag through r27, ours directly) |
 | `rel/rel_1a1810.cpp` | `fn_1_1A1810` | 992 | 61.2 | node interpreter: same calls/stores; register allocation/scheduling differs (W7 rel-audio) |
 | `rel/rel_1a1c64.cpp` | `fn_1_1A1C64` | 184 | 97.0 | same calls/stores; register allocation differs (W7 rel-audio) |
 | `rel/rel_1a1d54.cpp` | `fn_1_1A1DB8` | 112 | 95.5 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
@@ -4729,7 +4729,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a9c8.cpp` | `InquiryCallback` | 60 | 81.6 | compare written as an if/else, retail uses the same stores with a different branch layout |
 | `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
 | `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
-| `sdk/sdk_8017af14.cpp` | `OSExceptionInit` | 640 | 52.9 | the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
+| `sdk/sdk_8017af14.cpp` | `OSExceptionInit` | 640 | 88.9 | peephole off as in retail; the exception table is reached through lbl_8022A424 and indexed (retail walks a pointer from the pooled .data base), so the registers and frame shift |
 | `rel/rel_28fd4c.cpp` | `fn_1_28FD4C` | 140 | 44.1 | retail reads an uninitialised stack byte (lbz 0xc(r1)) and passes its address to fn_1_293C20, which never reads it; the byte is dropped and mwcc orders the stores differently (29 vs 35 instr) |
 | `rel/rel_28fdd8.cpp` | `fn_1_28FDD8` | 356 | 51.7 | same destructor chain, but mwcc orders the vtable stores and the redundant null re-tests differently (66 vs 89 instr) |
 | `rel/rel_28ff3c.cpp` | `fn_1_28FF3C` | 2388 | 13.9 | retail unrolls nine separate NaN/Inf tests and a 3x4 copy per path (155 vs 597 instr); the scaled temp translation column is zeroed here where retail copies stack garbage |
@@ -5311,3 +5311,44 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dfec8.cpp` | `MWSFCRE_DestroySfd` | 384 | 94.7 | teardown shared with fn_801E05B8 as an inline helper; literal strings; register save style differs |
 | `cri/cri_801dfec8.cpp` | `fn_801E02F4` | 708 | 59.7 | alloc/free helpers inlined differently; literal strings |
 | `cri/cri_801dfec8.cpp` | `fn_801E05B8` | 4208 | 81.4 | literal strings and FP constants; zero and copy loops unrolled differently; retail r4 at fn_801DF184 calls is a leftover value |
+| `auto/tu_27b354.cpp` | `fn_1_27B354` | 6472 | 68.7 | Havok GJK simplex solver written from the asm: retail keeps dead stores of the temporary closest points and unrolls the weight copy; register allocation differs (audit-flagged li/addi/offset differences reviewed by hand; diffcheck untestable, paired-single prologue) |
+| `auto/tu_10f450.cpp` | `fn_1_10F450` | 156 | 66.8 | same calls, offsets and float operands; the float temporaries are allocated to other registers |
+| `auto/tu_10f450.cpp` | `fn_1_10F4EC` | 956 | 63.8 | same calls, offsets, vtable slots and branch structure; the constants are reloaded per use and the 0x250 slot address is folded into the displacement |
+| `auto/tu_10f450.cpp` | `fn_1_10F8A8` | 232 | 84.4 | same sscanf call and result scaling; the float constant loads are ordered differently |
+| `auto/tu_10f450.cpp` | `fn_1_10F990` | 144 | 86.5 | same vtable calls and loop bound; register allocation differs |
+| `auto/tu_10faa4.cpp` | `fn_1_10FAA4` | 380 | 36.0 | same stores and loop; constants are loaded into registers in a different order and the 50-entry clear loop is scheduled differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FC20` | 288 | 76.2 | same release calls, refcount and vtable calls; the 50-slot loop body is laid out differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FD40` | 512 | 73.5 | same gate, calls and loop; literal argument registers and format selection are scheduled differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FF40` | 1240 | 80.0 | same calls, vector normalisation and slot tables; the 1240-byte body uses different temporaries and register allocation |
+| `cri/cri_801dd56c.cpp` | `fn_801DD56C` | 152 | 43.1 | word read as four byte loads (endian-neutral), retail lwz + bswap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD604` | 152 | 46.0 | halfword read as two byte loads with sign extend, retail rlwimi swap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD69C` | 136 | 48.8 | gate branch chain and register order differ, same semantics |
+| `cri/cri_801dd56c.cpp` | `fn_801DD724` | 152 | 43.1 | word read as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD7BC` | 420 | 70.7 | kind-only gate, memset/memcpy/strstr same, retail branch chain and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DD960` | 844 | 29.9 | class test as range compares, slot search shared with cri_find, retail branch chain differs |
+| `cri/cri_801dd56c.cpp` | `fn_801DDCAC` | 240 | 49.1 | gate and slot search same, retail branch chain and register use differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DDD9C` | 564 | 59.4 | header memcmp and text parse same, retail branch chain and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DDFFC` | 108 | 86.4 | free slot search and insert same, retail lwzu and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DE098` | 308 | 16.9 | pool init same, retail zeroing is an unrolled 32-word loop, here memset |
+| `cri/cri_801dd56c.cpp` | `fn_801DE1CC` | 136 | 90.3 | product compare in doubles from signed ints, retail uses the 0x8000 xor bias with lfd, same result |
+| `cri/cri_801dd56c.cpp` | `fn_801DE254` | 196 | 7.7 | word copy as plain loop, retail unrolled 16-word blocks, same n words copied |
+| `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 75.2 | retail loads the type-table offset before the NULL test (C reads it only for a valid object and returns 0 for NULL); register allocation and store order differ |
+| `ig/ig_800eaedc.cpp` | `fn_800EAEDC` | 524 | 96.8 | retail passes only the high half of lbl_80213080 as the name argument of fn_80056B18 (kept as is); load and store order differ slightly |
+| `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | retail reads the type-table offset before testing the object and passes a NULL object to fn_800EB40C; C reads the field only for a valid object (returns 0 for NULL); register allocation differs |
+| `ig/ig_800eb340.cpp` | `fn_800EB40C` | 532 | 78.1 | register allocation and branch layout differ; the same release sequence |
+| `ig/ig_800ea480.cpp` | `fn_800EA480` | 84 | 77.6 | same reversed vec3 copy loop; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA4D4` | 668 | 91.9 | same flag tests and vtable begin/end sequence; register allocation and the manager reloads differ |
+| `ig/ig_800ea480.cpp` | `fn_800EA770` | 460 | 83.3 | same call sequence; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.4 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
+| `ig/ig_800eb7c8.cpp` | `fn_800EB7C8` | 1048 | 70.1 | retail passes an uninitialised r6 to the later fn_800A9634 calls (clobbered by intervening calls; C passes NULL) and the stack vec4 stores are dead; register allocation differs |
+| `cri/cri_801a6e00.cpp` | `fn_801A6E00` | 92 | 93.0 | loop codegen differs (pointer walk, sign tests); same calls and order |
+| `cri/cri_801a6e00.cpp` | `ADXF_Stop` | 724 | 76.6 | register allocation and scheduling differ; retail dead branch for a null handle (after the null check) is dropped |
+| `cri/cri_801a6e00.cpp` | `ADXF_Open` | 632 | 67.3 | register allocation differs; same calls, same history entries, same ring index |
+| `cri/cri_801a73dc.cpp` | `cvFsGetStat` | 192 | 77.1 | register allocation and the vtable call sequence differ; same branches and messages |
+| `cri/cri_801a73dc.cpp` | `fn_801A749C` | 104 | 60.7 | loop codegen differs; same calls in the same order |
+| `cri/cri_801a73dc.cpp` | `cvFsStopTr` | 168 | 85.2 | register allocation differs; same calls |
+| `cri/cri_801a73dc.cpp` | `cvFsReqRd` | 192 | 79.7 | register allocation differs; same calls and return values |
+| `cri/cri_801a73dc.cpp` | `cvFsSeek` | 192 | 79.7 | register allocation differs; same calls and return values |
+| `cri/cri_801a73dc.cpp` | `cvFsTell` | 192 | 79.7 | register allocation differs; retail sets r4 to the vtable before the call, unused by the callee |
+| `cri/cri_801a73dc.cpp` | `cvFsClose` | 188 | 86.8 | register allocation differs; same calls, handle cleared after the close |
+| `cri/cri_801a73dc.cpp` | `fn_801A78A8` | 1636 | 50.6 | control flow rewritten from the asm: same device search, record table, probe and open calls; the retail 0xa70 message branch is dead (addic. on a non-null address) and not emitted |

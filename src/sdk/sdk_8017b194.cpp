@@ -8,8 +8,8 @@
 extern "C" {
 
 // OSExceptionTable (local in the OSInit unit): the table is at 0x80003000
-// and the pointer to it is stored at 0x8029787C.
-#define OS_EXCEPTION_TABLE (*(void***)0x8029787C)
+// and OSExceptionTable points to it.
+extern void** OSExceptionTable;
 
 asm void __OSDBIntegrator(void) {
     nofralloc
@@ -31,7 +31,7 @@ asm void fn_8017B1B8(void) {
 
 void* __OSSetExceptionHandler(u8 exception, void* handler)
 {
-    void** slot = &OS_EXCEPTION_TABLE[exception];
+    void** slot = &OSExceptionTable[exception];
     void* old = *slot;
 
     *slot = handler;
@@ -40,7 +40,7 @@ void* __OSSetExceptionHandler(u8 exception, void* handler)
 
 void* __OSGetExceptionHandler(u8 exception)
 {
-    return OS_EXCEPTION_TABLE[exception];
+    return OSExceptionTable[exception];
 }
 
 } // extern "C"

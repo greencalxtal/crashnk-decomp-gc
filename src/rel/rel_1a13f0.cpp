@@ -160,22 +160,44 @@ struct Self {
     s32 f10;    // 0x10 count
 };
 
+// Retail keeps the flag on the stack and writes it through a pointer (a
+// functor); the callback returns a bool (only the low byte is tested).
+struct Differs {
+    bool* unique;
+    Item* item;
+    Self* self;
+
+    Differs(bool* u, Item* i, Self* s) : unique(u), item(i), self(s) {}
+    inline int operator()(u8* elem) {
+        if (((bool (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, elem)) {
+            *unique = false;
+            return true;
+        }
+        return false;
+    }
+};
+
+static inline void forEach(Self* self, Item* item, bool* unique) {
+    Differs f(unique, item, self);
+    for (s32 i = 0; i < self->f10; i++) {
+        if (f(self->f4 + i * 0x10) == 1) break;
+    }
+}
+
 extern "C" s32 fn_1_1A16AC(Self* self, Item* item) {
     if (item == 0) return 0;
-    if (self->f0 <= self->f10) return 0;
-    s32 ok = 1;
-    for (s32 i = 0; i < self->f10; i++) {
-        if (((bool (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0x10)) {
-            ok = 0;
-            break;
-        }
+    if (self->f0 > self->f10) {
+        bool unique = true;
+        forEach(self, item, &unique);
+        if (!unique) return 0;
+        u32* dst = (u32*)(self->f4 + self->f10 * 0x10);
+        dst[0] = item->w[0];
+        dst[1] = item->w[1];
+        dst[2] = item->w[2];
+        dst[3] = item->w[3];
+        self->f10++;
+    } else {
+        return 0;
     }
-    if (ok == 0) return 0;
-    u32* dst = (u32*)(self->f4 + self->f10 * 0x10);
-    dst[0] = item->w[0];
-    dst[1] = item->w[1];
-    dst[2] = item->w[2];
-    dst[3] = item->w[3];
-    self->f10++;
     return 1;
 }

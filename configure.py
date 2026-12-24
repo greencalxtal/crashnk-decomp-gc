@@ -878,6 +878,9 @@ config.libs = [
             Object(Matching, "cri/cri_801db8b0.cpp"),
             Equivalent("cri/cri_801db918.cpp"),
             Equivalent("cri/cri_801b999c.cpp"),
+            Equivalent("cri/cri_801a6e00.cpp"),
+            Equivalent("cri/cri_801a73dc.cpp"),
+            Equivalent("cri/cri_801dd56c.cpp"),
             Object(Matching, "cri/cri_801dfea0.cpp"),
             Equivalent("cri/cri_801dfec8.cpp"),
             Object(Matching, "ig/igMeta_801AFAF4.cpp"),
@@ -3848,6 +3851,9 @@ _rel_lib["objects"] += [
     Equivalent("auto/tu_13ca48.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_13cbfc.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b2008.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_10f450.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_10faa4.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_27b354.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b1cb4.cpp", src_dir="src/rel"),
 ]
 _rel_lib["objects"] += [
@@ -5397,6 +5403,11 @@ _engine_lib["objects"] += [
     Equivalent("ig/igA_800B0F38.cpp"),
     Object(Matching, "ig/igA_801672C8.cpp"),
     Equivalent("ig/igA_8016A280.cpp"),
+    Equivalent("ig/ig_800ea480.cpp"),
+    Equivalent("ig/ig_800eab48.cpp"),
+    Equivalent("ig/ig_800eaedc.cpp"),
+    Equivalent("ig/ig_800eb340.cpp"),
+    Equivalent("ig/ig_800eb7c8.cpp"),
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
