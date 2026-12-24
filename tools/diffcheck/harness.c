@@ -40,16 +40,29 @@ u32 g_harness_sp;
 static char s_out[8192];
 static int s_used;
 
+static volatile int s_flushing; /* the timer must not abort a half-written buffer */
+
 static void flush(void) {
-    if (s_used)
-        sys(SYS_WRITE, 1, (u32)s_out, s_used, 0, 0);
+    int done = 0;
+    s_flushing = 1;
+    while (done < s_used) {
+        int n = sys(SYS_WRITE, 1, (u32)(s_out + done), s_used - done, 0, 0);
+        if (n > 0)
+            done += n;
+        else if (n != -4) /* EINTR */
+            break;
+    }
     s_used = 0;
+    s_flushing = 0;
 }
 
 static void putc_(char c) {
     if (s_used == (int)sizeof(s_out))
         flush();
     s_out[s_used++] = c;
+    /* flush between lines: the handler can only drop an unfinished line that is still buffered */
+    if (c == '\n' && s_used > (int)sizeof(s_out) - 512)
+        flush();
 }
 
 static void puts_(const char* s) {
@@ -437,7 +450,7 @@ extern "C" void stub_record(void) {
 #define SIGBUS 7
 #define SIGFPE 8
 #define SIGSEGV 11
-#define SIGALRM 14
+#define SIGPROF 27
 
 typedef struct {
     u32 handler, flags, restorer;
@@ -452,12 +465,18 @@ static int inCode(u32 pc) {
     return 0;
 }
 
+static void timer(u32 ms);
+
 static void handler(int sig, void* info, void* context) {
     u32* gregs = *(u32**)((u8*)context + 48); /* uc_regs */
     double* fregs = (double*)(gregs + 48);
     u32 pc = gregs[32];
     u32 addr = ((u32*)info)[3];
     int i;
+    if (sig == SIGPROF && s_flushing) {
+        timer(1); /* try again after the write */
+        return;
+    }
     if (!s_inTest) {
         puts_("! signal outside the test\n");
         die("harness fault");
@@ -504,7 +523,7 @@ static void handler(int sig, void* info, void* context) {
     while (s_used > 0 && s_out[s_used - 1] != '\n')
         s_used--;
     putc_('X');
-    puts_(sig == SIGALRM ? " timeout" : sig == SIGILL ? " ill" : sig == SIGTRAP ? " trap" : sig == SIGSEGV ? " segv" : " signal");
+    puts_(sig == SIGPROF ? " timeout" : sig == SIGILL ? " ill" : sig == SIGTRAP ? " trap" : sig == SIGSEGV ? " segv" : " signal");
     hex(inCode(pc) ? pc : 0);
     hex(pc);
     hex(addr);
@@ -528,7 +547,8 @@ static void timer(u32 ms) {
     t[1] = 0;
     t[2] = ms / 1000;
     t[3] = (ms % 1000) * 1000;
-    sys(SYS_SETITIMER, 0, (u32)t, 0, 0, 0);
+    /* ITIMER_PROF: CPU time, so that machine load cannot time out one side only */
+    sys(SYS_SETITIMER, 2, (u32)t, 0, 0, 0);
 }
 
 /* ---- main ------------------------------------------------------------ */
@@ -571,7 +591,7 @@ int main(int argc, char** argv) {
     install(SIGBUS);
     install(SIGFPE);
     install(SIGSEGV);
-    install(SIGALRM);
+    install(SIGPROF);
     for (f = first; f <= last && f < (u32)s_nfuncs; f++) {
         for (t = 0; t < seeds; t++) {
             u32 h;
