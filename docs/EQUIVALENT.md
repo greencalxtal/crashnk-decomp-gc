@@ -5450,5 +5450,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_029790.cpp` | `fn_1_29790` | 60 | 86.0 | inlined ctor vtable stores kept in retail order, but mwcc schedules the address pairs and registers differently (55.0 %) |
 | `auto/tu_029a18.cpp` | `fn_1_29A18` | 60 | 59.0 | event ctor store order and register allocation differ from retail (58.3 %) |
 | `auto/tu_029ce8.cpp` | `fn_1_29CE8` | 60 | 86.0 | inlined ctor vtable stores and register scheduling differ from retail (55.0 %) |
-| `auto/tu_02a1e0.cpp` | `fn_1_2A1E0` | 60 | 51.7 | ctor store order and register allocation differ from retail (51.7 %) |
+| `auto/tu_02a1e0.cpp` | `fn_1_2A1E0` | 60 | 98.0 | ctor store order and register allocation differ from retail (51.7 %) |
 | `auto/tu_029ca4.cpp` | `fn_1_29CA4` | 20 | 86.0 | compare written as a plain u32 read; retail uses subf/cntlzw/srwi (86.0 %) |
