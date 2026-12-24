@@ -7,7 +7,7 @@ int fn_801B1C04(int handle);
 int fn_801CFBFC(void* self, unsigned code);
 }
 
-int fn_801D01F0(void* self) {
+extern "C" int fn_801D01F0(void* self) {
     if (fn_801B1C04(FI(FP(self, 0x1aec), 0)) != 0) {
         return fn_801CFBFC(self, 0xFF000D0A);
     }
