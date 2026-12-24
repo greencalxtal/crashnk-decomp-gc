@@ -5447,3 +5447,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
 | `ig/ig_8012682c.cpp` | `fn_8012682C` | 300 | 69.8 | retail subic. sets CR0 on the count-1 result and branches on it; C does the same subtraction and tests cnt==0 (same behaviour, different instruction shape); with p==NULL retail returns a word read from address off (uninitialised), C returns 0 |
+| `ig/ig_8011d09c.cpp` | `fn_8011D12C` | 324 | 72.5 | register allocation differs (retail keeps the default word in r30 and the object in r31); teardown block shape differs (13 instructions missing) |
+| `ig/ig_8011d408.cpp` | `fn_8011D408` | 340 | 87.7 | register allocation differs (retail holds the class meta in r29, the field in r31); two loads and a call are grouped differently |

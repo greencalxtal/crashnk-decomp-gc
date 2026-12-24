@@ -10166,6 +10166,9 @@ main/twins/t_8011cdf8.cpp:
 main/twins/t_8011ce88.cpp:
 	.text       start:0x8011CE88 end:0x8011CE90
 
+ig/ig_8011d09c.cpp:
+	.text       start:0x8011D09C end:0x8011D270
+
 main/twins/t_8011d270.cpp:
 	.text       start:0x8011D270 end:0x8011D298
 
@@ -10174,6 +10177,9 @@ main/twins/t_8011d298.cpp:
 
 main/twins/t_8011d3bc.cpp:
 	.text       start:0x8011D3BC end:0x8011D408
+
+ig/ig_8011d408.cpp:
+	.text       start:0x8011D408 end:0x8011D55C
 
 main/twins/t_8011d55c.cpp:
 	.text       start:0x8011D55C end:0x8011D59C
