@@ -33,19 +33,23 @@ extern "C" void fn_8012EFC0() {
     fn_800566BC(meta, base + 0x30, 0x10);
     char* f = (char*)fn_80056674(meta, n);
     *(void (**)(void*))(f + 0x30) = fn_8012EC78;
-    s32 i;
-    for (i = 1; i <= 3; i++)
-        fn_80045A94(fn_80056674(meta, n + i), 1);
+    fn_80045A94(fn_80056674(meta, n + 1), 1);
+    fn_80045A94(fn_80056674(meta, n + 2), 1);
+    fn_80045A94(fn_80056674(meta, n + 3), 1);
     f = (char*)fn_80056674(meta, n + 4);
     *(void**)(f + 0x38) = defaultOf(&lbl_80239738);
     f = (char*)fn_80056674(meta, n + 5);
     *(void**)(f + 0x38) = defaultOf(&lbl_80239738);
     f = (char*)fn_80056674(meta, n + 7);
     *(void**)(f + 0x38) = defaultOf(&lbl_802397A0);
-    for (i = 8; i <= 15; i++) {
-        f = (char*)fn_80056674(meta, n + i);
-        f[0x26] = 0;
-    }
+    ((char*)fn_80056674(meta, n + 8))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 9))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 10))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 11))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 12))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 13))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 14))[0x26] = 0;
+    ((char*)fn_80056674(meta, n + 15))[0x26] = 0;
     fn_80056738(meta, base + 0x184, base + 0x1C4, base + 0x204, n);
 }
 
