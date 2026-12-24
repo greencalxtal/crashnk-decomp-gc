@@ -5856,3 +5856,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012dd04.cpp` | `fn_8012DDB4` | 144 | 87.6 | register allocation around the temporary reference release |
 | `ig/ig_8012e2ec.cpp` | `fn_8012E2EC` | 260 | 93.5 | register allocation |
 | `ig/ig_8012e2ec.cpp` | `fn_8012E3F0` | 236 | 72.8 | retail spills the searched pointer to the stack and reloads less; same swap-remove |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E798` | 236 | 91.4 | register allocation and load order around the two matrix updates |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E884` | 284 | 91.2 | load order of the int to float conversions and constants |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E9A0` | 488 | 97.8 | register allocation in the 64-bit tick division |
+| `ig/ig_8012e6f8.cpp` | `fn_8012EB88` | 204 | 26.7 | scheduling of the two int to float conversions; same vector |
