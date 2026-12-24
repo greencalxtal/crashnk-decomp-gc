@@ -6088,3 +6088,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e94b0.cpp` | `fn_800E95A8` | 56 | 52.0 | load and store scheduling |
 | `ig/ig_800e94b0.cpp` | `fn_800E967C` | 284 | 89.5 | register allocation |
 | `ig/ig_800e94b0.cpp` | `fn_800E9798` | 232 | 98.3 | register allocation |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E5EE8` | 880 | 66.2 | retail hoists the qh field addresses into saved registers and the stack; C reads each field directly |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6258` | 1560 | 96.8 | register allocation and address-materialization order around the float statistics and facet walks |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6870` | 744 | 94.5 | register allocation and address-materialization order; global reloads differ |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6B58` | 384 | 89.5 | set dump written inline with other register allocation than retail |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7AEC` | 636 | 88.8 | inlined set_new and set dump use other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7D68` | 356 | 83.9 | inlined set dump uses other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E7ECC` | 344 | 88.9 | inlined set dump uses other registers and block layout |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8024` | 236 | 80.9 | inlined set dump uses other registers |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8110` | 956 | 57.7 | retail unrolls the small copy counts as switches; C calls memcpy for every count |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E84CC` | 252 | 97.7 | inlined set_new uses other registers |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E85C8` | 72 | 98.9 | one register difference in the last load |
+| `auto/tu_2e7aec.cpp` | `fn_1_2E8610` | 724 | 90.3 | inlined set_new and set free use other registers |
