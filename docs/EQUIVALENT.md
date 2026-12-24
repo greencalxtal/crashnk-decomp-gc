@@ -5507,3 +5507,5 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CD74` | 188 | 70.3 | strtod: range-check code shape differs; the diffcheck end-pointer diff is a harness limit (stub fill writes through a leftover stack pointer in a register at __dec2num) |
 | `runtime/runtime_8007cce8.cpp` | `fn_8007CE30` | 4108 | 0.0 | __strtold: state machine rewritten in C, hex mantissa converted by halves (no __cvt_ull_dbl in the DOL) |
 | `auto/tu_06dca4.cpp` | `fn_1_6DCA4` | 312 | 72.9 | same calls and offsets; mwcc orders the loop branches and li differently |
+| `auto/tu_06df18.cpp` | `fn_1_6DF18` | 124 | 66.1 | retail keeps the table base in r31 across four calls; mwcc reloads it per call |
+| `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
