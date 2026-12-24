@@ -5503,3 +5503,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_034f94.cpp` | `fn_1_34F94` | 500 | 23.1 | bit loop replaces the retail byte-wise copy and bswap; same value, sign bit and stream position |
 | `auto/tu_034250.cpp` | `fn_1_34250` | 44 | 77.7 | the retail sign-bit trick (subfc/subfe) is written as a plain compare; same -1/0/1 result |
 | `auto/tu_034250.cpp` | `fn_1_3427C` | 3340 | 61.7 | control flow and stack slots follow the asm, but register allocation and the 10-arg call setup differ; same calls and stream reads |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CCE8` | 140 | 60.1 | atof: register allocation and range-check code shape differ |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CD74` | 188 | 70.3 | strtod: range-check code shape differs; the diffcheck end-pointer diff is a harness limit (stub fill writes through a leftover stack pointer in a register at __dec2num) |
+| `runtime/runtime_8007cce8.cpp` | `fn_8007CE30` | 4108 | 0.0 | __strtold: state machine rewritten in C, hex mantissa converted by halves (no __cvt_ull_dbl in the DOL) |

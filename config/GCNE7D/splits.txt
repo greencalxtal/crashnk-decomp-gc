@@ -4193,6 +4193,9 @@ runtime/MSL_C/string.c:
 	.text       start:0x8007C8A4 end:0x8007CCE8
 	.rodata     start:0x801E67B8 end:0x801E67D8
 
+runtime/runtime_8007cce8.cpp:
+	.text       start:0x8007CCE8 end:0x8007DE3C
+
 runtime/MSL_C/strtoul.c:
 	.text       start:0x8007DFBC end:0x8007E158
 
