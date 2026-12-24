@@ -2044,6 +2044,9 @@ ig/ig_8004e74c.cpp:
 main/twins/t_8004e7bc.cpp:
 	.text       start:0x8004E7BC end:0x8004E7C4
 
+ig/ig_8004e7c4.cpp:
+	.text       start:0x8004E7C4 end:0x8004E808
+
 main/twins/t_8004e808.cpp:
 	.text       start:0x8004E808 end:0x8004E814
 
