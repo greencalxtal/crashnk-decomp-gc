@@ -112,7 +112,7 @@ extern "C" void fn_801AB994(int id, int (*func)(void*), void* obj) {
 extern "C" void fn_801ABA98(int a, int b, int (*func)(void*), void* obj) {
     if (b < 0 || b >= 6)
         svmReport(lbl_801EAE88 + 0xD0);
-    if (a < 0 || a >= 8)
+    if (a < 0 || b >= 8)  // sic: retail tests b against 8 here
         svmReport(lbl_801EAE88 + 0xF4);
     svmLock(1);
     SvmFunc* p = &lbl_80276120.tbl[a][b];
