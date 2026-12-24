@@ -6581,3 +6581,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ace04.cpp` | `fn_801AD9E0` | 512 | 66.8 | busy-wait loop shape and induction variables |
 | `cri/cri_801ace04.cpp` | `fn_801ADBE0` | 208 | 84.3 | register allocation and induction variables |
 | `cri/cri_801ace04.cpp` | `fn_801ADCB0` | 1772 | 72.4 | inlined helpers laid out differently |
+| `ig/ig_800c2178.cpp` | `fn_800C21B4` | 36 | 75.0 | register choice and load order only |
