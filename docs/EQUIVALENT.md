@@ -6380,3 +6380,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019c5cc.cpp` | `fn_8019C638` | 12 | 96.7 | extsb result lands in r0 not r3 (register swap) |
 | `cri/cri_8019d5cc.cpp` | `fn_8019D5CC` | 440 | 60.0 | vtable call sequence and loop shape differ (60 % insns) |
 | `cri/cri_8019d818.cpp` | `fn_8019D818` | 156 | 59.8 | round-up arithmetic order differs (60 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019D8B4` | 56 | 74.2 | tail and register use differ, same result (74 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019D8EC` | 360 | 66.0 | byte-wise magic and register allocation differ (66 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019DA54` | 284 | 69.7 | argument store order differs (70 %) |
