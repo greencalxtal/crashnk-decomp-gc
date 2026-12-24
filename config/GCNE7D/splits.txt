@@ -13013,6 +13013,10 @@ sdk/ar/ar.c:
 	.sdata      start:0x80297428 end:0x80297430
 	.sbss       start:0x80297760 end:0x80297780
 
+sdk/sdk_80177a80.cpp:
+	.text       start:0x80177A80 end:0x80177B80
+	.sbss       start:0x80297780 end:0x802977A8
+
 main/twins/t_80177b80.cpp:
 	.text       start:0x80177B80 end:0x80177B84
 

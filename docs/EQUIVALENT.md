@@ -5859,3 +5859,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017561c.cpp` | `__AIDHandler` | 172 | 99.5 | the DSP register base is an absolute address in C, not a register; the callback stack switch is a direct call |
 | `sdk/sdk_8017561c.cpp` | `__AICallbackStackSwitch` | 88 | 26.9 | the stack switch is asm-only; the callback runs on the current stack |
 | `sdk/sdk_8017561c.cpp` | `__AI_SRC_INIT` | 484 | 56.3 | 64-bit compares written as s64; loop shape and register use differ |
+| `sdk/sdk_80177a80.cpp` | `__ARQServiceQueueLo` | 256 | 81.7 | the two DMA paths are separate calls in C; retail shares the tail and the register use differs |
