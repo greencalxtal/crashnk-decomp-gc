@@ -6247,3 +6247,27 @@ near zero even for identical instruction sequences.
 | `auto/tu_13e864.cpp` | `fn_1_13ECE8` | 560 | 99.1 | slot address computation (lwzu vs lwz/addi) |
 | `auto/tu_13f470.cpp` | `fn_1_13F470` | 472 | 90.0 | register allocation and scheduling |
 | `auto/tu_13f804.cpp` | `fn_1_13F830` | 816 | 85.4 | base pointer and loop-copy code shape differ |
+| `ig/ig_8013cddc.cpp` | `fn_8013CDDC` | 452 | 87.5 | register allocation/frame layout, same logic; retail leaves r4 undefined in the vf54 call (0 passed) |
+| `ig/ig_8013cddc.cpp` | `fn_8013CFA0` | 252 | 66.4 | smart-pointer temporaries written out by hand, so the null slot is folded away |
+| `ig/ig_8013d0b8.cpp` | `fn_8013D0B8` | 300 | 75.4 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013d820.cpp` | `fn_8013D820` | 120 | 96.0 | register allocation; r4 passed to fn_8013CDDC is 0 (ignored) |
+| `ig/ig_8013dbd4.cpp` | `fn_8013DBD4` | 208 | 92.7 | register allocation/frame layout, same logic |
+| `ig/ig_8013dcb4.cpp` | `fn_8013DCB4` | 396 | 80.5 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013dfd8.cpp` | `fn_8013DFD8` | 304 | 95.8 | register allocation/frame layout, same logic |
+| `ig/ig_8013ed60.cpp` | `fn_8013ED60` | 244 | 91.6 | register allocation/frame layout, same logic; retail has a dead branch |
+| `ig/ig_8013ed60.cpp` | `fn_8013EE54` | 248 | 91.7 | register allocation/frame layout, same logic; retail has a dead branch |
+| `ig/ig_8013f2b8.cpp` | `fn_8013F30C` | 68 | 87.9 | vtable load register differs |
+| `ig/ig_8013f6c4.cpp` | `fn_8013F6C4` | 140 | 55.3 | frame and register allocation (name-table base not kept in a register) |
+| `ig/ig_8013fc30.cpp` | `fn_8013FC30` | 104 | 93.7 | register allocation/frame layout, same logic |
+| `ig/ig_8013fc30.cpp` | `fn_8013FC98` | 108 | 93.9 | register allocation/frame layout, same logic |
+| `ig/ig_8013fc30.cpp` | `fn_8013FD04` | 248 | 92.3 | register allocation/frame layout, same logic |
+| `ig/ig_8013fc30.cpp` | `fn_8013FDFC` | 252 | 92.4 | register allocation/frame layout, same logic |
+| `ig/ig_8013ff78.cpp` | `fn_8013FF78` | 396 | 89.1 | retail string-return temporaries written by hand |
+| `ig/ig_8013ff78.cpp` | `fn_80140104` | 396 | 89.1 | retail string-return temporaries written by hand |
+| `ig/ig_801405bc.cpp` | `fn_801405BC` | 68 | 98.8 | r0/r4 swapped |
+| `ig/ig_8014205c.cpp` | `fn_80142090` | 408 | 79.1 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_801423d0.cpp` | `fn_801423D0` | 288 | 95.6 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_8014252C` | 148 | 94.3 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_801425C0` | 112 | 94.3 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_80142630` | 268 | 92.1 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_8014273C` | 440 | 91.2 | register allocation/frame layout, same logic |
