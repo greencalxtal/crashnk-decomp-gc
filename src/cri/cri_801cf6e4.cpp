@@ -70,10 +70,11 @@ extern "C" int fn_801CF8D4(void* a, int b) {
     return v;
 }
 
-static unsigned word_at(const unsigned char* a) {
-    return ((unsigned)a[0] << 24) | ((unsigned)a[1] << 16) | ((unsigned)a[2] << 8) | a[3];
-}
+#define WORD_AT(a) \
+    (((unsigned)(a)[0] << 24) | ((unsigned)(a)[1] << 16) | ((unsigned)(a)[2] << 8) | (a)[3])
 
+// Retail calls fn_801CF7E4 here instead of inlining it.
+#pragma dont_inline on
 // Finds the 0x1BF marker at a-6 (or a-8) and forwards the record at a-12 to fn_801CF7E4.
 extern "C" int fn_801CF930(void* self, int type, const unsigned char* a5, int v6, int* out) {
     const unsigned char* a = a5 - 6;
@@ -83,8 +84,8 @@ extern "C" int fn_801CF930(void* self, int type, const unsigned char* a5, int v6
     int ok;
     *out = 0;
     if (type != 2) return 0;
-    if (word_at(a) != 0x1BF) {
-        if (word_at(a - 2) != 0x1BF) return 0;
+    if (WORD_AT(a) != 0x1BF) {
+        if (WORD_AT(a - 2) != 0x1BF) return 0;
         a -= 2;
         r29 += 2;
     }
@@ -100,3 +101,4 @@ extern "C" int fn_801CF930(void* self, int type, const unsigned char* a5, int v6
     *out = fn_801CF7E4(self, a - 12, r29 + 12);
     return 1;
 }
+#pragma dont_inline reset
