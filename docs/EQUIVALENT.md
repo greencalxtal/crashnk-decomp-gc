@@ -6746,3 +6746,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_122cd8.cpp` | `fn_1_122D44` | 876 | 61.5 | below threshold 61.5 %, loop/switch shape from asm not reproduced |
 | `auto/tu_122cd8.cpp` | `fn_1_1230B0` | 180 | 73.1 | below threshold 73.1 %, register allocation differs |
 | `auto/tu_122cd8.cpp` | `fn_1_123164` | 204 | 52.6 | below threshold 52.6 %, flag test order differs from asm |
+| `auto/tu_123238.cpp` | `fn_1_123238` | 132 | 86.7 | below threshold 86.7 %, vtable/alloc shape not exact |
+| `auto/tu_123238.cpp` | `fn_1_1232BC` | 2136 | 60.1 | below threshold 60.1 %, large body; branch layout and call order not fully reproduced |
+| `auto/tu_123238.cpp` | `fn_1_123B14` | 620 | 82.2 | below threshold 82.2 %, pose-block ordering differs |
+| `auto/tu_123238.cpp` | `fn_1_123D80` | 772 | 69.1 | below threshold 69.1 %, loop bookkeeping approximated from asm |
+| `auto/tu_123238.cpp` | `fn_1_124084` | 88 | 90.6 | below threshold 90.6 %, copy order differs |
