@@ -3,6 +3,8 @@
 
 #include "ig/ig_object.h"
 
+#pragma auto_inline off
+
 extern "C" igU8 fn_8005A5AC(void* obj, void* meta);
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void* lbl_802408D8; /* meta class of the nodes with children */
