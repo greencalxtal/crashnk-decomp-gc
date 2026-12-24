@@ -5736,3 +5736,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c5908.cpp` | `fn_800C5908` | 272 | 96.9 | objdiff 96.9 pct; mwcc orders the null checks and the global reload differently (70 vs 68 instructions) |
 | `ig/ig_800c68ac.cpp` | `fn_800C68AC` | 272 | 96.9 | objdiff 96.9 pct; same skeleton as fn_800C5908 with one extra-branch placement difference |
 | `ig/ig_800c5ed4.cpp` | `fn_800C5ED4` | 284 | 91.4 | objdiff 91.4 pct; scheduling of the base ctor call and the 0x34 field stores differs |
+| `ig/ig_800c623c.cpp` | `fn_800C623C` | 704 | 77.5 | objdiff 77.5 pct; retail keeps always-taken addic. branches on constant addresses and schedules the three name blocks differently; not chased |
