@@ -6021,3 +6021,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_04b37c.cpp` | `fn_1_4B730` | 420 | 32.3 | set_entry helper, mwcc orders the loop and the enable store differently |
 | `auto/tu_04b37c.cpp` | `fn_1_4B8D4` | 456 | 36.8 | set_entry helper plus fn_1_13A2DC buffer, stack layout and call order differ |
 | `auto/tu_04b37c.cpp` | `fn_1_4BA9C` | 452 | 33.3 | set_entry helper, flag select compiled as a branch instead of a cmov-like sequence |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E5EE8` | 880 | 62.9 | retail hoists the qh field addresses into saved registers and the stack; C reads each field directly |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6258` | 1560 | 94.8 | register allocation and address-materialization order around the float statistics and facet walks |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6870` | 744 | 94.5 | register allocation and address-materialization order; global reloads differ |
+| `auto/tu_2e5ee8.cpp` | `fn_1_2E6B58` | 384 | 84.0 | set dump written inline with other register allocation than retail |
