@@ -5850,3 +5850,19 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
+| `cri/cri_801cfedc.cpp` | `fn_801CFEDC` | 16 | 85.0 | register allocation and branch layout differ |
+| `cri/cri_801d0014.cpp` | `fn_801D0014` | 284 | 86.8 | register allocation and branch layout differ |
+| `cri/cri_801d0264.cpp` | `fn_801D0264` | 432 | 41.5 | explicit zeroing store order and loop not reproduced |
+| `cri/cri_801d0414.cpp` | `fn_801D0414` | 764 | 87.1 | register allocation and branch layout differ |
+| `cri/cri_801d0710.cpp` | `fn_801D0710` | 420 | 66.4 | register allocation and branch layout differ |
+| `cri/cri_801d08bc.cpp` | `fn_801D08BC` | 868 | 93.7 | register allocation and branch layout differ |
+| `cri/cri_801d0c20.cpp` | `fn_801D0C20` | 764 | 78.0 | register allocation and branch layout differ |
+| `cri/cri_801d0f1c.cpp` | `fn_801D0F1C` | 512 | 92.0 | register allocation and branch layout differ |
+| `cri/cri_801d111c.cpp` | `fn_801D111C` | 624 | 82.4 | register allocation and branch layout differ |
+| `cri/cri_801d138c.cpp` | `fn_801D138C` | 796 | 76.6 | register allocation and branch layout differ |
+| `cri/cri_801d16a8.cpp` | `fn_801D16A8` | 304 | 67.9 | register allocation and branch layout differ |
+| `cri/cri_801d181c.cpp` | `fn_801D181C` | 140 | 64.0 | constant size check folded away, register use differs |
+| `cri/cri_801d18a8.cpp` | `fn_801D18A8` | 140 | 80.9 | register allocation and branch layout differ |
+| `cri/cri_801d1934.cpp` | `fn_801D1934` | 364 | 57.8 | header copy written as a loop, block layout differs |
+| `cri/cri_801d1aa0.cpp` | `fn_801D1AA0` | 184 | 97.3 | register allocation and branch layout differ |
+| `cri/cri_801d1b58.cpp` | `fn_801D1B58` | 308 | 63.7 | word copy load/store scheduling differs |
