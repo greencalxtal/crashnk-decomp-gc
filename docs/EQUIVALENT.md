@@ -5660,3 +5660,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_1353fc.cpp` | `fn_1_135410` | 28 | 98.3 | mwcc schedules the two lfs loads as f1 then f0 (retail f0 then f1); same loads and stores, so equivalent |
 | `cri/cri_801a50c8.cpp` | `fn_801A50C8` | 168 | 87.6 | retail keeps the four helper results in r27/r28/r31 and reuses them in a different call order; same calls and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5388` | 28 | 70.6 | mwcc hoists the three lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53B4` | 36 | 75.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A53D8` | 36 | 74.3 | mwcc hoists the four lha loads above the sth stores (retail interleaves them); same loads and stores, audit clean |
+| `cri/cri_801a5350.cpp` | `fn_801A5674` | 536 | 83.5 | retail loads lbl_801E981C into r3 and drops it, and orders the table copy and thread-stack addis differently; same calls and stores, audit clean |
