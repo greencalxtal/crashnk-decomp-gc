@@ -6569,3 +6569,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_0839a0.cpp` | `fn_1_839A0` | 1380 | 84.3 | register choice and stack slots in the row loops |
 | `auto/tu_084040.cpp` | `fn_1_84040` | 60 | 89.3 | register choice in the signed bit index |
 | `auto/tu_0842bc.cpp` | `fn_1_842BC` | 484 | 94.8 | register choice and the merged release tails |
+| `cri/cri_801ace04.cpp` | `fn_801ACE14` | 180 | 90.1 | pan clamp and register allocation |
+| `cri/cri_801ace04.cpp` | `fn_801ACEC8` | 172 | 76.1 | volume clamp idiom and loop pointer form |
+| `cri/cri_801ace04.cpp` | `fn_801ACF74` | 340 | 58.0 | constant division setup order and induction variables |
+| `cri/cri_801ace04.cpp` | `fn_801AD0D8` | 92 | 49.2 | loop addressing and frame size |
+| `cri/cri_801ace04.cpp` | `fn_801AD134` | 824 | 80.3 | register allocation and induction variables |
+| `cri/cri_801ace04.cpp` | `fn_801AD46C` | 204 | 81.4 | owner divide/modulo scheduling |
+| `cri/cri_801ace04.cpp` | `fn_801AD538` | 220 | 85.0 | owner divide/modulo scheduling |
+| `cri/cri_801ace04.cpp` | `fn_801AD614` | 376 | 82.8 | register allocation and position read as two halfwords (port endianness) |
+| `cri/cri_801ace04.cpp` | `fn_801AD840` | 416 | 81.5 | register allocation and induction variables |
+| `cri/cri_801ace04.cpp` | `fn_801AD9E0` | 512 | 66.8 | busy-wait loop shape and induction variables |
+| `cri/cri_801ace04.cpp` | `fn_801ADBE0` | 208 | 84.3 | register allocation and induction variables |
+| `cri/cri_801ace04.cpp` | `fn_801ADCB0` | 1772 | 72.4 | inlined helpers laid out differently |
