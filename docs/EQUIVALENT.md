@@ -6230,3 +6230,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801254f4.cpp` | `fn_80125890` | 80 | 99.5 | operand order of the count comparison (cmpw r0,r4 for cmpw r4,r0); same equality test |
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
 | `auto/tu_13b8e0.cpp` | `fn_1_13B96C` | 408 | 93.4 | helper inlining and register allocation differ |
+| `auto/tu_13bcb0.cpp` | `fn_1_13BCB0` | 412 | 99.7 | register allocation (r0/r3) only |
