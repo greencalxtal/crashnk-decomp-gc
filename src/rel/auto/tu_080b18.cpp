@@ -24,6 +24,10 @@ struct RngOwner {
     Rng rng;
 };
 
+struct Counts {
+    s32 v[4];
+};
+
 struct Order {
     u8 pad0[0x40];
     s32 order[0x1C];
@@ -33,11 +37,12 @@ extern "C" {
 extern Mgr* lbl_1_bss_B834;
 extern RngOwner* lbl_1_bss_730;
 extern const s32 lbl_1_rodata_14A38[4][4];
+extern const Counts lbl_1_rodata_14A78; // zeros
 Slot* fn_1_392DC(void* base, u32 index);
 s32 fn_1_59B08(s32 id);
 
 void fn_1_80B18(Order* self) {
-    s32 counts[4] = {0, 0, 0, 0};
+    Counts counts = lbl_1_rodata_14A78;
     u32 used = 0;
     s32 n = 0;
     s32 i;
@@ -45,14 +50,14 @@ void fn_1_80B18(Order* self) {
     for (i = 0; i < mgr->count; i++) {
         Slot* slot = fn_1_392DC(mgr, i);
         s32 group = fn_1_59B08(slot->id);
-        counts[group]++;
+        counts.v[group]++;
         used |= 1 << (slot->id - 1);
     }
     for (i = 0; i < 4; i++) {
         used |= 1 << (lbl_1_rodata_14A38[i][3] - 1);
     }
     for (i = 0; i <= 3; i++) {
-        while (counts[i] < 2) {
+        while (counts.v[i] < 2) {
             s32 skip = lbl_1_bss_730->rng.get(4);
             s32 pick = lbl_1_bss_730->rng.get(3);
             do {
@@ -60,7 +65,7 @@ void fn_1_80B18(Order* self) {
                 pick = (u32)(pick + 1) % 4;
             } while (skip > 0 || (used & (1 << (lbl_1_rodata_14A38[i][pick] - 1))));
             self->order[n] = lbl_1_rodata_14A38[i][pick];
-            counts[i]++;
+            counts.v[i]++;
             used |= 1 << (self->order[n] - 1);
             n++;
         }
