@@ -85,7 +85,7 @@ Confidence: high.
 | `png_set_error_fn` | `.text:0x801530C0` | `0x10` | stores error_ptr/+8, error_fn/+0, warning_fn/+4 |
 | `png_malloc_default` | `.text:0x8015347C` | `0x54` | "Out of Memory" (pngmem.c:455, exact spelling) |
 | `png_get_IHDR` | `.text:0x80153114` | `0x114` | "Width too large for libpng to process image data." (pngget.c png_get_IHDR) |
-| `png_read_info` | `.text:0x80154224` | `0x488` | "Too many IDAT's found"; calls png_crc_finish/png_read_data/png_handle_IEND |
+| `png_read_end` | `.text:0x80154224` | `0x488` | "Too many IDAT's found"; calls png_crc_finish/png_read_data/png_handle_IEND |
 | `png_read_data` | `.text:0x80154A00` | `0x40` | "Call to NULL read function" (pngrio.c) |
 | `png_default_read_data` | `.text:0x80154A40` | `0x5C` | "Read Error" (pngrio.c fread wrapper) |
 | `png_set_read_fn` | `.text:0x80154A9C` | `0x84` | "...same structure.  Resetting write_data_fn to NULL." (pngrio.c png_set_read_fn) |

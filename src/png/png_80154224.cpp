@@ -1,12 +1,12 @@
 // DOL unit .text 0x80154224..0x80154B30: libpng 1.0.x read side in main.dol
-// (Velocity engine). png_read_info and its chunk dispatch, png_destroy helpers
+// (Velocity engine). png_read_end and its chunk dispatch, png_destroy helpers
 // (fn_801546AC, fn_801547A0), png_read_data, png_default_read_data,
 // png_set_read_fn, and fn_80154B20. Struct offsets are read off the retail asm:
 // the libpng png_struct layout with z_stream embedded at 0x34 (inflateEnd gets
 // &png->zstream). Unknown helpers keep their retail names. Flags: cflags_zlib.
 //
 // Equivalent, not byte-matched: fn_801546AC guards a null png pointer that the
-// retail code dereferences unconditionally, and png_read_info builds the chunk
+// retail code dereferences unconditionally, and png_read_end builds the chunk
 // length from bytes (same value as the big-endian word load on GC).
 
 typedef unsigned char u8;
@@ -243,7 +243,7 @@ static u32 png_get_length(const u8* b) {
     return ((u32)b[0] << 24) | ((u32)b[1] << 16) | ((u32)b[2] << 8) | (u32)b[3];
 }
 
-void png_read_info(png_structp png, png_infop info) {
+void png_read_end(png_structp png, png_infop info) {
     u8 len_buf[4];
     u32 length;
 
