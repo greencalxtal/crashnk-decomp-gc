@@ -25,7 +25,7 @@ typedef float f32;
 #define HREF(o) (*(s32*)((u8*)(o) + 4))
 #define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
 
-#define VT(o, slot) (*(void**)((u8*)(o) + (slot)))
+#define VT(o, slot) (*(void**)((u8*)*(void**)(o) + (slot)))
 #define CALL0(o, slot) ((void (*)(void*))VT(o, slot))((void*)(o))
 #define CALLB(o, slot) ((u8 (*)(void*))VT(o, slot))((void*)(o))
 
