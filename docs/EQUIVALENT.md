@@ -5404,3 +5404,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2de64c.cpp` | `fn_1_2DE888` | 1464 | 58.0 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ |
 | `auto/tu_2de64c.cpp` | `fn_1_2DEE40` | 820 | 90.0 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ |
 | `auto/tu_2de64c.cpp` | `fn_1_2DF174` | 2256 | 77.1 | qhull transfer read at retail offsets; same calls and fields, register allocation and block layout differ; search and loop index folded differently |
+| `cri/cri_801babd0.cpp` | `fn_801BABD0` | 424 | 0.0 | retail keeps the constants in callee-saved registers and reuses them for store pairs; ours materialises each halfword, so register allocation and schedule differ, stores are identical (diffcheck same) |
+| `cri/cri_801babd0.cpp` | `fn_801BAD78` | 988 | 13.0 | retail unrolls the head and tail stores and uses register reuse; ours writes the 16-entry blocks with counted loops, stores are identical (diffcheck same) |
+| `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
