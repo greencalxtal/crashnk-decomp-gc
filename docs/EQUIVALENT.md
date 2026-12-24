@@ -6779,3 +6779,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800bcf7c.cpp` | `fn_800BCFB4` | 108 | 62.9 | Equivalent: halfword byte-swap plus fn_800BDA60 per 8-byte block; register allocation differs (62.9 %) |
 | `ig/ig_800bcf7c.cpp` | `fn_800BD020` | 104 | 92.1 | Equivalent: small block copy with a different load/store order (92.1 %) |
 | `ig/ig_800bcf7c.cpp` | `fn_800BD088` | 324 | 48.9 | Equivalent: format setup switch; the fmt 0x22 and 0xD..0x10 arms are merged differently by mwcc (48.9 %) |
+| `ig/ig_800bd20c.cpp` | `fn_800BD20C` | 64 | 87.2 | Equivalent: fn_800C866C call plus vcall 0x4C; the fn_800C866C prototype is assumed (void*) (87.2 %) |
