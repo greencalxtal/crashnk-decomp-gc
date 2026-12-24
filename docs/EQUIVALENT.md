@@ -5311,3 +5311,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dfec8.cpp` | `MWSFCRE_DestroySfd` | 384 | 94.7 | teardown shared with fn_801E05B8 as an inline helper; literal strings; register save style differs |
 | `cri/cri_801dfec8.cpp` | `fn_801E02F4` | 708 | 59.7 | alloc/free helpers inlined differently; literal strings |
 | `cri/cri_801dfec8.cpp` | `fn_801E05B8` | 4208 | 81.4 | literal strings and FP constants; zero and copy loops unrolled differently; retail r4 at fn_801DF184 calls is a leftover value |
+| `auto/tu_27b354.cpp` | `fn_1_27B354` | 6472 | 68.7 | Havok GJK simplex solver written from the asm: retail keeps dead stores of the temporary closest points and unrolls the weight copy; register allocation differs (audit-flagged li/addi/offset differences reviewed by hand; diffcheck untestable, paired-single prologue) |

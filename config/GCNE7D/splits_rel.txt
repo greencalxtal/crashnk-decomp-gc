@@ -20840,7 +20840,10 @@ rel/twins/t_27b324.cpp:
 	.bss        start:0x00066BA8 end:0x00066BB4
 
 auto/tu_27b354.cpp:
-	.text       start:0x0027B354 end:0x0027CF58
+	.text       start:0x0027B354 end:0x0027CC9C
+
+auto/tu_27cc9c.cpp:
+	.text       start:0x0027CC9C end:0x0027CF58
 
 rel/twins/t_27cf58.cpp:
 	.text       start:0x0027CF58 end:0x0027CF88
