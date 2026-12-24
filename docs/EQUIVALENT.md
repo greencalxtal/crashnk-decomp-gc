@@ -5868,4 +5868,3 @@ near zero even for identical instruction sequences.
 | `cri/cri_801cfb04.cpp` | `fn_801CFBFC` | 220 | 79.8 | callback path differs in branch layout |
 | `cri/cri_801cfcf4.cpp` | `fn_801CFCF4` | 200 | 56.3 | loop and call order, register allocation differs |
 | `cri/cri_801cfcf4.cpp` | `fn_801CFDBC` | 288 | 73.4 | init sequence, register allocation differs |
-| `cri/cri_801cf0d0.cpp` | `fn_801CF0D0` | 1556 | 50.1 | descriptor fill from 40 accessor queries, branch and fallback order not matched |
