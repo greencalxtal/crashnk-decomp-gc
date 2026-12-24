@@ -5480,3 +5480,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0398b8.cpp` | `fn_1_3A1F4` | 128 | 87.2 | retail orders the type tests as compare-and-branch chain; ours is a switch with the same two calls and the same default path, one register swap left |
 | `auto/tu_0398b8.cpp` | `fn_1_3A274` | 356 | 84.3 | retail keeps the manager in r31 and the result in r0 across the calls; ours uses named temporaries, same calls, offsets and return paths |
 | `auto/tu_0398b8.cpp` | `fn_1_3A3D8` | 188 | 89.5 | retail allocates the node and list pointers in different registers; the same linked-list operations, offsets and the vtable call at +0x14 are performed |
+| `ig/ig_80151680.cpp` | `fn_80151680` | 376 | 96.6 | the first fn_80056674 field pointer is kept in a different callee-saved register and the table address is rematerialised for the first call (3 extra lis/addi) |
+| `ig/ig_80151a74.cpp` | `fn_80151A74` | 140 | 57.0 | frame differs (retail keeps r29 and a 0x20 frame via savegpr_29, the table address is rematerialised instead of kept in r31) |
+| `ig/ig_80151d58.cpp` | `fn_80151D58` | 224 | 94.3 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
+| `ig/ig_8015207c.cpp` | `fn_8015207C` | 204 | 93.7 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
