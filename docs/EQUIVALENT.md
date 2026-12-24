@@ -6763,3 +6763,10 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d85a0.cpp` | `fn_801D9224` | 64 | 99.1 | mullw/add operand order |
 | `cri/cri_801d85a0.cpp` | `fn_801D9264` | 168 | 83.7 | table address register allocation |
 | `cri/cri_801d85a0.cpp` | `fn_801D930C` | 16 | 97.5 | add operand order |
+| `auto/tu_03a5b0.cpp` | `fn_1_3A5B0` | 960 | 37.5 | bit writer expressed per bit, retail copies byte-aligned chunks through a byte-swapped stack copy |
+| `auto/tu_03a9a8.cpp` | `fn_1_3A9A8` | 600 | 36.9 | stack parameter block and constant pool loads are ordered differently |
+| `auto/tu_03a9a8.cpp` | `fn_1_3AC00` | 188 | 44.7 | constant loads and stack stores are scheduled differently |
+| `auto/tu_03af54.cpp` | `fn_1_3AF90` | 596 | 74.3 | data base register and register allocation |
+| `auto/tu_03af54.cpp` | `fn_1_3B1E4` | 500 | 56.9 | data base register and register allocation |
+| `auto/tu_03af54.cpp` | `fn_1_3B3D8` | 352 | 69.4 | data base register and register allocation |
+| `auto/tu_03b6c8.cpp` | `fn_1_3B6C8` | 744 | 78.9 | data base addressing and register allocation |
