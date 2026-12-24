@@ -49,7 +49,7 @@ extern "C" s32 fn_1_179780(void* a, s32 b, u32 c);
 extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c, void* d);
 extern "C" void fn_1_179B38(void* a, s32 b, u32 c, void* d, s32 e, ...);
 extern "C" u8 fn_1_179E94(void* a, s32 b, u32 c);
-extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, s32));
+extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, s32), void* e);
 extern "C" void fn_1_69100(void* mgr, s32 a);
 extern "C" void fn_1_6DD8(void* mgr, void* name, void** vtable, s32 a, s32 b, void* cb, void* obj, s32 c, s32 d);
 extern "C" void*** fn_1_6EE4(void* mgr, void* p);
@@ -191,7 +191,7 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
                 flag = 1;
             fn_1_179B38(mgr, idx, flag, ent + off + 4, 0x40);
             fn_1_13A2DC((u8*)&sp60, 0x40, lbl_1_data_10958, ent + off + 4);
-            W(ent, off + 0x84) = fn_1_68BBC(lbl_1_bss_16CB0, &sp60, lbl_1_data_10964, 2, 0, 0, 1, fn_1_AAA28);
+            W(ent, off + 0x84) = fn_1_68BBC(lbl_1_bss_16CB0, &sp60, lbl_1_data_10964, 2, 0, 0, 1, fn_1_AAA28, ent + off);
             {
                 f32 z = fn_1_1798B0(mgr, idx, flag + 3, ent);
                 f32 y = fn_1_1798B0(mgr, idx, flag + 2, 0);

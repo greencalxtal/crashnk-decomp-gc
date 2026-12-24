@@ -21,7 +21,8 @@ void* fn_1_59B08(void*);
 int fn_1_59C14(void*);
 int fn_1_59CFC(void*);
 void fn_1_13A2DC(char*, int, const char*, ...);
-void fn_1_68BBC(void*, const char*, const char*, int, int, int, int, int);
+// Eighth argument (r10) is the callback, null here; the ninth is a stack word, 0.
+int fn_1_68BBC(void*, const char*, const char*, int, int, int, int, void (*)(void*, int), int);
 
 void fn_1_6B550(void* self, void* arg);
 }
@@ -34,9 +35,9 @@ void fn_1_6B550(void* self, void* arg) {
     void* b = fn_1_59B08(a);
     int charId = fn_1_59C14(b);
     fn_1_13A2DC(charPath, 0x40, lbl_1_data_D130 + 0x9DC, charId);
-    fn_1_68BBC(self, charPath, lbl_1_data_D130 + 0xD4, 2, -0x18, 0, 0, 0);
+    fn_1_68BBC(self, charPath, lbl_1_data_D130 + 0xD4, 2, -0x18, 0, 0, 0, 0);
 
     int kartId = fn_1_59CFC(b);
     fn_1_13A2DC(kartPath, 0x40, lbl_1_data_D130 + 0x9E8, kartId);
-    fn_1_68BBC(self, kartPath, lbl_1_data_D130 + 0xCC, 2, -0x10, 0, 0, 0);
+    fn_1_68BBC(self, kartPath, lbl_1_data_D130 + 0xCC, 2, -0x10, 0, 0, 0, 0);
 }
