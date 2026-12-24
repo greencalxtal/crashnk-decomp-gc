@@ -5850,3 +5850,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
+| `auto/tu_04bc60.cpp` | `fn_1_4BC60` | 492 | 42.7 | retail keeps the dead kind switch and reloads the stack request each pass; mwcc folds it, and the result and entry stores differ in register allocation and block order (2 matching attempts) |

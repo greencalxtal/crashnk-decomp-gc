@@ -2562,7 +2562,10 @@ rel/twins/t_04b34c.cpp:
 	.bss        start:0x00011078 end:0x00011244
 
 auto/tu_04b37c.cpp:
-	.text       start:0x0004B37C end:0x0004BEEC
+	.text       start:0x0004B37C end:0x0004BC60
+
+auto/tu_04bc60.cpp:
+	.text       start:0x0004BC60 end:0x0004BEEC
 
 auto/tu_04beec.cpp:
 	.text       start:0x0004BEEC end:0x0004C054
