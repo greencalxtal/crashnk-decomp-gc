@@ -5571,3 +5571,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_2829ec.cpp` | `fn_1_2829EC` | 2444 | 21.9 | the NaN, zero and infinity classification branches of the asm are dropped (inputs are fixed non-zero vectors, so they never run); the 4th word of each row is an uninitialised stack slot in retail and is copied the same way; the asm interleaves the seven normalizes and mwcc schedules them differently; r3 return value kept |
