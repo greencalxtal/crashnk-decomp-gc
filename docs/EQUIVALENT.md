@@ -5854,3 +5854,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801df448.cpp` | `fn_801DF448` | 68 | 56.5 | retail keeps one zero register for the four clears |
 | `cri/cri_801df500.cpp` | `fn_801DF500` | 96 | 86.7 | argument moves are scheduled differently |
 | `cri/cri_801df5a4.cpp` | `fn_801DF5CC` | 44 | 94.5 | retail uses a cntlzw compare sequence |
+| `cri/cri_801dfb48.cpp` | `mwPlyFxCnvFrmYUV422` | 172 | 83.1 | stack block layout and call setup differ |
+| `cri/cri_801dfb48.cpp` | `fn_801DFBF4` | 620 | 55.0 | mode-table lowering and stack layout differ |
