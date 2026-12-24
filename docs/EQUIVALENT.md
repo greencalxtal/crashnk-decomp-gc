@@ -5878,3 +5878,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
 | `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |
 | `ig/ig_8012fbe0.cpp` | `fn_8012FC9C` | 120 | 99.3 | operand order of the final 64-bit add |
+| `ig/ig_800ee354.cpp` | `fn_800EE7B0` | 392 | 95.3 | same calls and stores; base + 1 is computed after the bounds checks instead of before, and two argument moves are scheduled differently |
+| `ig/ig_800ee354.cpp` | `fn_800EEA1C` | 256 | 97.9 | same instruction stream; saved registers are numbered differently |
+| `ig/ig_800ee354.cpp` | `fn_800EEB1C` | 1116 | 97.3 | same instruction stream; saved registers are numbered differently |
