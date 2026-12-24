@@ -6001,3 +6001,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a8300.cpp` | `fn_801A8BFC` | 452 | 44.4 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a8300.cpp` | `fn_801A8DC0` | 528 | 71.4 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a8300.cpp` | `fn_801A8FD0` | 356 | 83.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a9148.cpp` | `fn_801A9148` | 376 | 61.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a9148.cpp` | `fn_801A92C0` | 108 | 57.8 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a9148.cpp` | `fn_801A9338` | 192 | 81.3 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
