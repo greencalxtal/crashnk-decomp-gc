@@ -5740,3 +5740,10 @@ near zero even for identical instruction sequences.
 | `png/png_80154b64.cpp` | `fn_80154B64` | 3960 | 95.6 | register allocation; palette fill keeps back.red/green/blue reload and two instructions of address setup differ |
 | `rel/rel_aee48.cpp` | `fn_1_AEE48` | 1884 | 76.6 | register allocation and vector scratch copies (retail keeps dead stack copies); same calls, branches and float math |
 | `rel/rel_aee48.cpp` | `fn_1_AF5A4` | 780 | 70.7 | retail keeps dead vector copies on the stack, including the unused velocity w |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAA98` | 304 | 76.0 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DABC8` | 164 | 42.4 | register assignment and loop layout differ |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAC6C` | 732 | 84.7 | register assignment and set-walk addressing differ |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAF48` | 1272 | 75.9 | register assignment, hash switch and inlined qh_matchvertices layout differ; audit stw note is indexed vs add+stw addressing |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB440` | 288 | 72.9 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB560` | 644 | 81.5 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB7E4` | 168 | 84.5 | float register and load order differ |

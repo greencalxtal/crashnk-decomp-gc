@@ -1,4 +1,4 @@
-// REL unit .text 0x2D8E58..0x2DE64C (tu_2d8e58). Card functions only:
+// REL unit .text 0x2DAA98..0x2DB88C (tu_2daa98):
 // 0x2DAA98, 0x2DABC8, 0x2DAC6C, 0x2DAF48, 0x2DB440, 0x2DB560, 0x2DB7E4.
 //
 // qhull (public source, qhull.org): qh_newfacet allocation, qh_matchvertices,
@@ -178,7 +178,7 @@ extern "C" void fn_1_2DAC6C(void) {
                 r28 += 4;
             }
         }
-        fn_1_2BB1B4(H_PTR(0xA04), lbl_1_rodata_21390);
+        fn_1_2BB1B4(H_PTR(0xA04), lbl_1_rodata_21390, flag);
         fn_1_2DD768(H_PTR(0xA04));
         fn_1_2ED2D0(5, 0, 0);
     }
@@ -189,7 +189,7 @@ extern "C" void fn_1_2DAC6C(void) {
         for (void* g = H_PTR(0xA24); g != 0 && F_PTR(g, 0x1C) != 0; g = F_PTR(g, 0x1C)) {
             if (F_PTR(g, 0x0C) == 0 || (F_U8(g, 0x3E) & 0x80)) continue;
             S_S32(0xC0) += 1;
-            f32 dist = 0.0f;
+            f32 dist;  // written by fn_1_2BE5E0; retail does not initialise it
             fn_1_2BE5E0((f32*)H_PTR(0xA08), g, &dist);
             if (dist > -H_F32(0x640)) {
                 F_U8(g, 0x3E) |= 0x80;
@@ -227,10 +227,9 @@ extern "C" void fn_1_2DAF48(void* f, s32 skip, s32 hashsize, s32* hashcount) {
             u32 r9 = *p;
             p++;
             if (sk != r9) {
-                u32 r5 = (32 - r7) >= 32 ? 0 : (r9 >> (32 - r7));
-                u32 r6 = (r7 >= 32) ? 0 : (r9 << r7);
+                // qh_gethash rotate; r7 is 0 only past 30 elements.
+                h ^= (r9 << r7) + (r9 >> (32 - r7));
                 r7 += 3;
-                h ^= r6 + r5;
                 if (r7 >= 0x20) r7 -= 0x20;
             }
             if (*p == 0) break;
@@ -238,19 +237,13 @@ extern "C" void fn_1_2DAF48(void* f, s32 skip, s32 hashsize, s32* hashcount) {
         break;
     }
     }
-    u32 hs = (u32)hashsize;
-    u32 h0 = (hs != 0) ? (h % hs) : 0;   // hash index, kept for fn_1_2E3554
-    u32 idx = h0;
+    u32 h0 = h % (u32)hashsize;   // hash index, kept for fn_1_2E3554
+    s32 idx = (s32)h0;
     S_S32(0x180) += 1;
     void* table = H_PTR(0xADC);
-    for (;;) {
+    void* slot;
+    for (; (slot = *(void**)((char*)table + 4 + idx * 4)) != 0; idx = (++idx < hashsize) ? idx : 0) {
         // Probe the hash table at idx.
-        void* slot = *(void**)((char*)table + 4 + idx * 4);
-        if (slot == 0) {
-            if (foundSelf == 0) *(void**)((char*)table + 4 + idx * 4) = f;
-            *hashcount += 1;
-            return;
-        }
         if (slot != f) {
             S_S32(0x18C) += 1;
             s32 skipB = 0;
@@ -306,10 +299,9 @@ extern "C" void fn_1_2DAF48(void* f, s32 skip, s32 hashsize, s32* hashcount) {
         } else {
             foundSelf = 1;
         }
-        // Next slot, wrapping at hashsize.
-        idx += 1;
-        if (idx >= hs) idx = 0;
     }
+    if (foundSelf == 0) *(void**)((char*)H_PTR(0xADC) + 4 + idx * 4) = f;
+    *hashcount += 1;
 }
 
 // qh_makenew_nonsimplicial: for each facet of the visible list with a ridge
@@ -418,8 +410,8 @@ extern "C" void* fn_1_2DB560(void* f22, void* v23, s32* counter24) {
             F_U8(r29, 0x3D) |= 0x02;
         }
     }
-    if (H_S32(0x9C) == 0 && set != 0) {
-        F_S32(set, 0x4) = 0;
+    if (H_S32(0x9C) == 0) {
+        F_S32(F_PTR(f22, 0x24), 0x4) = 0;
     }
     return ret;
 }
