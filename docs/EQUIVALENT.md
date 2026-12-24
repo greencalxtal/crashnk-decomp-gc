@@ -7324,3 +7324,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a23ac.cpp` | `fn_801A23AC` | 92 | 86.1 | measured: 21 of 23 retail instructions equal, 2 in opcode, 2 extra; diffcheck same |
 | `cri/cri_801a23ac.cpp` | `fn_801A2408` | 772 | 86.6 | measured: 130 of 193 retail instructions equal, 22 differ in registers, 23 in operands, 8 in opcode, 9 extra, 10 missing; diffcheck same |
 | `cri/cri_801a23ac.cpp` | `fn_801A270C` | 700 | 86.8 | measured: 131 of 175 retail instructions equal, 13 differ in registers, 17 in operands, 6 in opcode, 9 extra, 8 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_Pause` | 336 | 93.0 | measured: 70 of 84 retail instructions equal, 8 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `fn_801A2F44` | 184 | 87.4 | measured: 29 of 46 retail instructions equal, 5 differ in registers, 7 in operands, 4 in opcode, 2 extra, 1 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_SetOutVol` | 92 | 99.1 | measured: 20 of 23 retail instructions equal, 3 differ in registers; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_GetOutPan` | 68 | 99.4 | measured: 16 of 17 retail instructions equal, 1 differ in registers; diffcheck same |
