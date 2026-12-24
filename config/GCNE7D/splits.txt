@@ -14680,6 +14680,9 @@ sdk/gx/GXPerf.c:
 main/twins/t_80194fd4.cpp:
 	.text       start:0x80194FD4 end:0x80194FFC
 
+sdk/sdk_801957dc.cpp:
+	.text       start:0x801957DC end:0x80195C74
+
 main/twins/t_80195c74.cpp:
 	.text       start:0x80195C74 end:0x80195CA0
 
