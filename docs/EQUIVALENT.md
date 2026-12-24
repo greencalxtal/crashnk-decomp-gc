@@ -7339,3 +7339,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80109fa8.cpp` | `fn_80109FA8` | 320 | 70.1 | measured: 45 of 80 retail instructions equal, 16 differ in registers, 10 in operands, 6 in opcode, 11 extra, 3 missing; diffcheck same |
 | `ig/ig_80109fa8.cpp` | `fn_8010A0E8` | 236 | 78.4 | measured: 41 of 59 retail instructions equal, 1 differ in registers, 15 in operands, 10 extra, 2 missing; diffcheck same |
 | `ig/ig_80109fa8.cpp` | `fn_8010A1D4` | 1772 | 88.9 | same order of create, addRef, release, store and virtual calls on every branch as retail; frame temporaries and registers differ |
+| `auto/tu_11f2e8.cpp` | `fn_1_11F2E8` | 684 | 69.5 | measured: 69 of 171 retail instructions equal, 55 differ in registers, 18 in operands, 16 in opcode, 18 extra, 13 missing; diffcheck same |
