@@ -6842,3 +6842,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_136ee0.cpp` | `fn_1_136F20` | 184 | 68.5 | loop and control-bit mapping (r6 and 3) compiled differently from retail |
 | `auto/tu_136ee0.cpp` | `fn_1_136FD8` | 120 | 99.7 | loop and register choice differ from retail |
 | `auto/tu_1372d4.cpp` | `fn_1_1372D4` | 196 | 67.8 | block-header and lock sequence scheduled differently from retail |
+| `auto/tu_046a7c.cpp` | `fn_1_46AA0` | 248 | 92.0 | float-to-bytes path order differs, same stores |
+| `auto/tu_046a7c.cpp` | `fn_1_46B98` | 328 | 88.4 | table setup order differs, same calls |
+| `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
