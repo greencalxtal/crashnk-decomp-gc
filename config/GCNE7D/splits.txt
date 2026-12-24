@@ -9161,6 +9161,9 @@ main/twins/t_800f03a0.cpp:
 main/twins/t_800f03ec.cpp:
 	.text       start:0x800F03EC end:0x800F045C
 
+ig/ig_800f045c.cpp:
+	.text       start:0x800F045C end:0x800F0628
+
 main/twins/t_800f0628.cpp:
 	.text       start:0x800F0628 end:0x800F0650
 
