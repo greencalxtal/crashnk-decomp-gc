@@ -365,6 +365,9 @@ cflags_engine = [
 # zlib in main.dol is -O4,p (retail matches with it; the engine -O4 differs).
 cflags_zlib = [*cflags_base, "-sdata 0", "-sdata2 0", "-Iinclude"]
 
+# libpng in main.dol: same, with small data (its 5-byte chunk names are in .sdata2).
+cflags_png = [*cflags_base, "-Iinclude"]
+
 # Dolphin SDK (2003 drop). Objects compiled by Nintendo with the 1.2.5n
 # family, *not* with the game's {2.5,2.6,2.7} compiler: the SDK pre-dates it
 # (see docs/SDK_TRANSFER.md "Phase 2 units"). Include dirs must be spelled
@@ -2113,12 +2116,19 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         # libpng 1.2 read side in main.dol (png_read_info and its helpers).
         "lib": "png",
         "mw_version": "GC/2.7",
-        "cflags": cflags_zlib,
+        "cflags": cflags_png,
         "objects": [
             Equivalent("png/png_80154224.cpp"),
             Object(Matching, "png/png_80154b50.cpp"),
             Equivalent("png/png_80154b64.cpp"),
+            Object(Matching, "png/png_80155adc.cpp"),
             Equivalent("png/png_801525d8.cpp"),
+            Object(Matching, "png/png_80152748.cpp"),
+            Object(Matching, "png/png_80152d7c.cpp"),
+            Object(Matching, "png/png_80152e24.cpp"),
+            Object(Matching, "png/png_801530d0.cpp"),
+            Object(Matching, "png/png_80153338.cpp"),
+            Object(Matching, "png/png_8015362c.cpp"),
             Object(Matching, "png/png_80161aac.cpp"),
         ],
     },

@@ -12862,8 +12862,33 @@ png/png_801525d8.cpp:
 main/twins/t_80152728.cpp:
 	.text       start:0x80152728 end:0x80152748
 
+png/png_80152748.cpp:
+	.text       start:0x80152748 end:0x80152D74
+	.sdata2     start:0x80298068 end:0x80298100
+
 main/twins/t_80152d74.cpp:
 	.text       start:0x80152D74 end:0x80152D7C
+
+png/png_80152d7c.cpp:
+	.text       start:0x80152D7C end:0x80152E24
+
+png/png_80152e24.cpp:
+	.text       start:0x80152E24 end:0x801530D0
+	.rodata     start:0x801E8010 end:0x801E8020
+	.data       start:0x80221928 end:0x80221950
+
+png/png_801530d0.cpp:
+	.text       start:0x801530D0 end:0x80153338
+	.data       start:0x80221950 end:0x80221988
+
+png/png_80153338.cpp:
+	.text       start:0x80153338 end:0x8015362C
+	.data       start:0x80221988 end:0x802219D8
+
+png/png_8015362c.cpp:
+	.text       start:0x8015362C end:0x80154224
+	.data       start:0x802219D8 end:0x80221C44
+	.sdata      start:0x80297398 end:0x802973A0
 
 png/png_80154224.cpp:
 	.text       start:0x80154224 end:0x80154B30
@@ -12876,6 +12901,9 @@ png/png_80154b50.cpp:
 
 png/png_80154b64.cpp:
 	.text       start:0x80154B64 end:0x80155ADC
+
+png/png_80155adc.cpp:
+	.text       start:0x80155ADC end:0x80155D4C
 
 png/png_80161aac.cpp:
 	.text       start:0x80161AAC end:0x80161FF4
