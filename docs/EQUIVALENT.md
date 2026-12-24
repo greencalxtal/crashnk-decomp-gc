@@ -6033,3 +6033,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_115ed0.cpp` | `fn_1_115ED0` | 1072 | 83.8 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116a24.cpp` | `fn_1_116A24` | 464 | 87.2 | store base register and loop scheduling differ; same stores |
+| `auto/tu_2b3e04.cpp` | `fn_1_2B3E04` | 868 | 53.1 | dead header stores dropped, sqrtf inlined and table stores ordered differently; f6 (never set by retail) passed as a parameter |
+| `auto/tu_2b3e04.cpp` | `fn_1_2B41B8` | 108 | 72.8 | register allocation and address load order in the static init |
