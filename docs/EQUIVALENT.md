@@ -6472,3 +6472,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038a9c.cpp` | `fn_80038A9C` | 112 | 83.2 | branch layout and register order differ (83 %) |
 | `ig/ig_800389b4.cpp` | `fn_800389B4` | 232 | 73.6 | call setup order and temporaries differ (74 %) |
 | `ig/ig_80039fd0.cpp` | `fn_80039FD0` | 140 | 57.0 | temporary and argument register order differ (57 %) |
+| `ig/ig_8003a7bc.cpp` | `fn_8003A7BC` | 188 | 95.7 | null-check and temporary register order differ (96 %) |
