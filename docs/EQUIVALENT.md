@@ -6718,3 +6718,27 @@ near zero even for identical instruction sequences.
 | `auto/tu_290b40.cpp` | `fn_1_29153C` | 552 | 43.5 | same operations; retail f0 unset taken as 0.0f; sqrt is the Newton path via RetailSqrt |
 | `auto/tu_290b40.cpp` | `fn_1_291764` | 328 | 37.3 | same operations; retail stores the scalar after the matrix products |
 | `auto/tu_290b40.cpp` | `fn_1_2918AC` | 276 | 31.2 | same operations; retail f30 unset taken as 0.0f |
+| `ig/ig_80038658.cpp` | `fn_80038658` | 92 | 95.4 | register and temporary order differs from retail (95 %) |
+| `ig/ig_80038a9c.cpp` | `fn_80038A9C` | 112 | 83.2 | branch layout and register order differ (83 %) |
+| `ig/ig_800389b4.cpp` | `fn_800389B4` | 232 | 73.6 | call setup order and temporaries differ (74 %) |
+| `ig/ig_80039fd0.cpp` | `fn_80039FD0` | 140 | 57.0 | temporary and argument register order differ (57 %) |
+| `ig/ig_8003a7bc.cpp` | `fn_8003A7BC` | 188 | 95.7 | null-check and temporary register order differ (96 %) |
+| `ig/ig_800381c4.cpp` | `fn_800381C4` | 404 | 87.0 | release order around the null checks differs from retail (90 insns) |
+| `ig/ig_800386c4.cpp` | `fn_800386C4` | 352 | 78.1 | refcount release and null-check layout differ from retail (78 %) |
+| `ig/ig_8003a270.cpp` | `fn_8003A270` | 196 | 89.6 | temporary register order differs from retail (90 %) |
+| `ig/ig_800392f8.cpp` | `fn_800392F8` | 92 | 72.7 | the incoming r4 is reloaded before the vtable call (ours overwrites it, retail passes it through) |
+| `ig/ig_80039518.cpp` | `fn_80039518` | 92 | 99.6 | one instruction order difference at the callback call (99.6 %) |
+| `ig/ig_800393bc.cpp` | `fn_800393BC` | 100 | 77.7 | return path and strchr call order differ (78 %) |
+| `ig/ig_80039574.cpp` | `fn_80039574` | 192 | 77.9 | temporary and call order differ from retail (not byte-matched) |
+| `ig/ig_80039148.cpp` | `fn_80039148` | 264 | 92.3 | singleton init branch layout differs from retail |
+| `ig/ig_8003aae4.cpp` | `fn_8003AAE4` | 116 | 88.4 | register and branch layout differ from retail (88 %) |
+| `ig/ig_8003aa08.cpp` | `fn_8003AA08` | 144 | 58.4 | instruction order of the meta setup differs (58 %) |
+| `ig/ig_8003a658.cpp` | `fn_8003A658` | 168 | 79.4 | temporary register order and the refcount sequence differ (77 %) |
+| `ig/ig_80039094.cpp` | `fn_80039094` | 180 | 66.1 | temporary and call order differ from retail |
+| `ig/ig_80039420.cpp` | `fn_80039420` | 248 | 98.1 | branch layout of the null path differs from retail |
+| `ig/ig_8003a134.cpp` | `fn_8003A134` | 152 | 65.3 | stack buffer layout and float argument passing differ (not byte-matched) |
+| `ig/ig_8003965c.cpp` | `fn_8003965C` | 312 | 95.9 | branch and temporary order differ from retail |
+| `ig/ig_8003a554.cpp` | `fn_8003A554` | 260 | 86.5 | temporary and null-check order differ from retail (not byte-matched) |
+| `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
+| `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
+| `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
