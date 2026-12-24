@@ -10992,6 +10992,9 @@ ig/igMeta_8012DC28.cpp:
 main/twins/t_8012dc70.cpp:
 	.text       start:0x8012DC70 end:0x8012DC94
 
+ig/ig_8012dc94.cpp:
+	.text       start:0x8012DC94 end:0x8012DCE0
+
 ig/igMeta_8012DCE0.cpp:
 	.text       start:0x8012DCE0 end:0x8012DD04
 
