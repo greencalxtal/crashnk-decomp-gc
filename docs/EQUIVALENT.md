@@ -6063,3 +6063,11 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d1934.cpp` | `fn_801D1934` | 364 | 57.8 | header copy written as a loop, block layout differs |
 | `cri/cri_801d1aa0.cpp` | `fn_801D1AA0` | 184 | 97.3 | register allocation and branch layout differ |
 | `cri/cri_801d1b58.cpp` | `fn_801D1B58` | 308 | 63.7 | word copy load/store scheduling differs |
+| `zlib/zlib_80161ff4.cpp` | `fn_80161FF4` | 396 | 73.1 | unrolled DO16 register allocation and prologue (stmw helper vs stw) |
+| `zlib/zlib_80161ff4.cpp` | `fn_80162180` | 316 | 64.9 | crc pre/post inversion emitted as li/xor instead of xoris/xori; scheduling |
+| `zlib/zlib_80161ff4.cpp` | `fn_801622BC` | 284 | 97.2 | mtctr ordered after the second argument load |
+| `zlib/zlib_80161ff4.cpp` | `fn_801623D8` | 200 | 92.0 | mtctr ordered after the argument loads |
+| `zlib/zlib_80161ff4.cpp` | `fn_801624A0` | 300 | 89.0 | inflate_blocks_new register and schedule differences |
+| `zlib/zlib_80161ff4.cpp` | `inflate_blocks` | 3520 | 84.1 | register allocation; strings referenced by retail symbol |
+| `zlib/zlib_80165170.cpp` | `fn_80165170` | 248 | 78.1 | register allocation and argument load order |
+| `zlib/zlib_80165170.cpp` | `fn_80165268` | 476 | 68.4 | register allocation and argument load order |

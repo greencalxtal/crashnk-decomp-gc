@@ -12811,11 +12811,20 @@ png/png_80154b50.cpp:
 png/png_80154b64.cpp:
 	.text       start:0x80154B64 end:0x80155ADC
 
+png/png_80161aac.cpp:
+	.text       start:0x80161AAC end:0x80161FF4
+
+zlib/zlib_80161ff4.cpp:
+	.text       start:0x80161FF4 end:0x8016338C
+
 zlib/zlib_8016338c.cpp:
 	.text       start:0x8016338C end:0x801643A8
 
 zlib/zlib_801643a8.cpp:
 	.text       start:0x801643A8 end:0x80165170
+
+zlib/zlib_80165170.cpp:
+	.text       start:0x80165170 end:0x80165444
 
 main/twins/t_80165658.cpp:
 	.text       start:0x80165658 end:0x80165680

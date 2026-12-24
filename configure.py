@@ -2063,6 +2063,8 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         "objects": [
             Equivalent("zlib/zlib_8016338c.cpp"),
             Equivalent("zlib/zlib_801643a8.cpp"),
+            Equivalent("zlib/zlib_80165170.cpp"),
+            Equivalent("zlib/zlib_80161ff4.cpp"),
         ],
     },
     {
@@ -2074,6 +2076,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("png/png_80154224.cpp"),
             Object(Matching, "png/png_80154b50.cpp"),
             Equivalent("png/png_80154b64.cpp"),
+            Object(Matching, "png/png_80161aac.cpp"),
         ],
     },
     {
