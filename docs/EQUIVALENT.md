@@ -6499,3 +6499,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_2c3b08.cpp` | `fn_1_2C4AF0` | 164 | 82.5 | qh_copypoints: same allocation size and memcpy call; prologue and epilogue differ (83 percent) |
 | `auto/tu_2c3b08.cpp` | `fn_1_2C4C48` | 292 | 94.3 | qh_option: same sprintf, strlen and strncat call chain with the same rodata labels; frame layout differs (76 percent) |
 | `auto/tu_2c3b08.cpp` | `fn_1_2C4D6C` | 1416 | 61.9 | option parser, same section and loop logic; mwcc keeps different locals in registers (62 percent) |
+| `cri/cri_8019c4cc.cpp` | `fn_8019C564` | 16 | 68.8 | slwi/add/lha order differs (register allocation), same loads |
+| `cri/cri_8019c5cc.cpp` | `fn_8019C5CC` | 108 | 82.4 | mode switch branch layout differs (25 vs 27 insns) |
+| `cri/cri_8019c5cc.cpp` | `fn_8019C638` | 12 | 96.7 | extsb result lands in r0 not r3 (register swap) |
+| `cri/cri_8019d5cc.cpp` | `fn_8019D5CC` | 440 | 60.0 | vtable call sequence and loop shape differ (60 % insns) |
+| `cri/cri_8019d818.cpp` | `fn_8019D818` | 156 | 59.8 | round-up arithmetic order differs (60 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019D8B4` | 56 | 74.2 | tail and register use differ, same result (74 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019D8EC` | 360 | 66.0 | byte-wise magic and register allocation differ (66 %) |
+| `cri/cri_8019d8b4.cpp` | `fn_8019DA54` | 284 | 69.7 | argument store order differs (70 %) |
+| `cri/cri_8019d494.cpp` | `fn_8019D494` | 292 | 74.3 | store order and register use differ, same result (74 %) |
+| `cri/cri_8019cdec.cpp` | `fn_8019CE40` | 456 | 64.0 | slot scan is a plain loop, not the unrolled retail checks (64 %) |
+| `cri/cri_8019cdec.cpp` | `fn_8019D09C` | 52 | 95.4 | memcmp arg setup differs (95 %) |
+| `cri/cri_8019d0d0.cpp` | `fn_8019D0D0` | 728 | 44.0 | retail unrolls the copy by 8 and reorders loads, copy is plain loops (28 % insns) |
