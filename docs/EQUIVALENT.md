@@ -5707,3 +5707,19 @@ near zero even for identical instruction sequences.
 | `auto/tu_0441e4.cpp` | `fn_1_44BE4` | 236 | 41.6 | mwcc assigns mask and base to other registers (r30/r31 swap), 26 extra insns |
 | `auto/tu_0441e4.cpp` | `fn_1_44CD0` | 480 | 96.0 | same layout difference as fn_1_44A1C (98 pct after 1 attempt) |
 | `auto/tu_0441e4.cpp` | `fn_1_44EB0` | 248 | 41.1 | same register swap as fn_1_44BE4 |
+| `auto/tu_0b5ca4.cpp` | `fn_1_B5CA4` | 60 | 50.2 | mwcc orders the field stores and the dead vtable store differently |
+| `auto/tu_0b5d3c.cpp` | `fn_1_B5D3C` | 64 | 0.0 | mwcc register and branch layout differs |
+| `auto/tu_0b5d3c.cpp` | `fn_1_B5D7C` | 144 | 33.9 | the float copies and the call argument setup differ from retail registers |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61B8` | 8 | 0.0 | tail call compiled as a call with a frame |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61C0` | 8 | 0.0 | tail call compiled as a call with a frame |
+| `auto/tu_0b61b8.cpp` | `fn_1_B61C8` | 56 | 52.1 | dead vtable stores kept but the scheduling differs |
+| `auto/tu_0b6458.cpp` | `fn_1_B6458` | 112 | 82.1 | the float constant loads and the forwarded call are scheduled differently |
+| `auto/tu_0b5990.cpp` | `fn_1_B5990` | 740 | 23.6 | bit reads written as a bit loop, not the retail chunked shifts (diffcheck same) |
+| `auto/tu_0b626c.cpp` | `fn_1_B626C` | 404 | 8.7 | bit reads written as a bit loop, not the retail chunked shifts (diffcheck same) |
+| `auto/tu_0b5e3c.cpp` | `fn_1_B5E3C` | 200 | 68.5 | register use and store order differ from retail |
+| `auto/tu_0b5e3c.cpp` | `fn_1_B5F04` | 144 | 84.9 | store order and branch layout differ from retail |
+| `auto/tu_0b5e3c.cpp` | `fn_1_B5FBC` | 424 | 32.7 | bit writes as a loop, not the retail shifts (diffcheck same) |
+| `auto/tu_0b6528.cpp` | `fn_1_B6528` | 296 | 0.0 | copy and branch layout differ from retail |
+| `auto/tu_0b6528.cpp` | `fn_1_B6650` | 244 | 7.0 | the scale and blend loops are scheduled differently (diffcheck same) |
+| `auto/tu_0b6774.cpp` | `fn_1_B6774` | 300 | 29.6 | paired-single prologue and sin/cos scheduling differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
+| `auto/tu_0b6908.cpp` | `fn_1_B6908` | 688 | 55.4 | paired-single saves and the sin/cos block differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
