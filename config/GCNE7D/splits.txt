@@ -1128,6 +1128,9 @@ ig/ig_800393bc.cpp:
 ig/ig_80039518.cpp:
 	.text       start:0x80039518 end:0x80039574
 
+ig/ig_80039634.cpp:
+	.text       start:0x80039634 end:0x8003965C
+
 main/twins/t_80039840.cpp:
 	.text       start:0x80039840 end:0x80039850
 
