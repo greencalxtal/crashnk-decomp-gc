@@ -8856,6 +8856,7 @@ ig/ig_800c8d40.cpp:
 
 ig/ig_800c9acc.cpp:
 	.text       start:0x800C9ACC end:0x800CB780
+
 ig/ig_800cb780.cpp:
 	.text       start:0x800CB780 end:0x800CBB2C
 
@@ -14614,6 +14615,9 @@ sdk/gx/GXTexture.c:
 	.data       start:0x8022C9D8 end:0x8022CC00
 	.sdata      start:0x802974B8 end:0x802974F8
 	.sdata2     start:0x80298258 end:0x80298280
+
+sdk/sdk_801912e0.cpp:
+	.text       start:0x801912E0 end:0x8019145C
 
 sdk/sdk_8019145c.cpp:
 	.text       start:0x8019145C end:0x80191898

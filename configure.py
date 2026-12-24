@@ -2635,6 +2635,7 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
             Equivalent("sdk/sdk_8019145c.cpp"),
             Object(Matching, "sdk/sdk_80191898.cpp"),
             Equivalent("sdk/sdk_8018c064.cpp", extra_cflags=["-opt", "nopeep"]),
+            Object(Matching, "sdk/sdk_801912e0.cpp"),
         ],
     },
     {
