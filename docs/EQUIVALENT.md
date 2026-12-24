@@ -5878,3 +5878,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
 | `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |
 | `ig/ig_8012fbe0.cpp` | `fn_8012FC9C` | 120 | 99.3 | operand order of the final 64-bit add |
+| `auto/tu_023d30.cpp` | `fn_1_23D5C` | 364 | 98.7 | register swap between the two strength-reduced offsets |
+| `auto/tu_023d30.cpp` | `fn_1_23EC8` | 68 | 68.5 | retail compiles a result switch with dead cases, written as an if |
+| `auto/tu_024020.cpp` | `fn_1_24034` | 296 | 99.0 | swapped registers for slot index and card pointer |
