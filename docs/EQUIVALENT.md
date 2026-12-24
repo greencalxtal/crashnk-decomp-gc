@@ -7139,3 +7139,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80111284.cpp` | `fn_80111B2C` | 184 | 94.1 | measured: 33 of 46 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_80111284.cpp` | `fn_80111C4C` | 156 | 99.5 | register differences only; same loop, virtual calls and field-offset lookup |
 | `ig/ig_80111284.cpp` | `fn_80111CE8` | 168 | 99.8 | measured: 40 of 42 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80110b18.cpp` | `fn_80110C10` | 292 | 98.8 | measured: 58 of 73 retail instructions equal, 13 differ in registers, 2 in opcode; diffcheck same |
