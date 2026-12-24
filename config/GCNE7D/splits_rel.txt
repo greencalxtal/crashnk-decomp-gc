@@ -3173,7 +3173,13 @@ rel/twins/t_06988c.cpp:
 	.text       start:0x0006988C end:0x00069890
 
 auto/tu_069890.cpp:
-	.text       start:0x00069890 end:0x0006B3CC
+	.text       start:0x00069890 end:0x000699EC
+
+auto/tu_0699ec.cpp:
+	.text       start:0x000699EC end:0x0006ADA8
+
+auto/tu_06ada8.cpp:
+	.text       start:0x0006ADA8 end:0x0006B3CC
 
 rel/rel_6b3cc.cpp:
 	.text       start:0x0006B3CC end:0x0006B418
