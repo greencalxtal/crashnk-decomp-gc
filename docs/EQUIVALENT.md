@@ -7274,3 +7274,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_2be124.cpp` | `fn_1_2BF524` | 1080 | 71.7 | qhull source transferred and compared with the retail asm branch by branch; retail unrolls the dot product and divide loops 8 times; same branches, qh_divzero and trace calls |
 | `auto/tu_2be124.cpp` | `fn_1_2BF95C` | 992 | 77.7 | qhull source transferred and compared with the retail asm branch by branch; retail unrolls the scaling loop 8 times; same bounds, errors and clamping |
 | `ig/ig_8011ba88.cpp` | `fn_8011BA88` | 240 | 93.3 | measured: 51 of 60 retail instructions equal, 5 in operands, 4 missing; diffcheck same |
+| `ig/ig_8011ab94.cpp` | `fn_8011AB94` | 828 | 98.5 | field setup compared with the asm: same calls, order, offsets, constants and cached-meta slots; differences are register/address materialisation only (diffcheck cannot run it, fake meta segfaults) |
+| `ig/ig_8011ab94.cpp` | `fn_8011AED0` | 224 | 62.8 | measured: 49 of 56 retail instructions equal, 3 differ in registers, 1 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8011ab94.cpp` | `fn_8011AFB0` | 376 | 87.9 | measured: 71 of 94 retail instructions equal, 8 differ in registers, 9 in operands, 2 in opcode, 5 extra, 4 missing; diffcheck same |
+| `ig/ig_8011ab94.cpp` | `fn_8011B14C` | 672 | 93.3 | measured: 129 of 168 retail instructions equal, 17 differ in registers, 15 in operands, 4 in opcode, 1 extra, 3 missing; diffcheck same |
+| `ig/ig_8011ab94.cpp` | `fn_8011B3EC` | 292 | 91.8 | measured: 60 of 73 retail instructions equal, 7 in operands, 6 missing; diffcheck same |
