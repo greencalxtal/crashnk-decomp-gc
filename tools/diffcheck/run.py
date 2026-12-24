@@ -331,6 +331,12 @@ def parse_line(side, line, ret_regs, arg_regs):
 FLOAT_TYPES = {"float", "double", "f32", "f64"}
 
 
+def source_path(name, rel):
+    """our source of a unit: REL auto units are keyed auto/... but live in src/rel"""
+    path = ROOT / "src/rel" / name
+    return path if rel and path.exists() else ROOT / "src" / name
+
+
 def declared_returns(path, names):
     """return registers from the definitions in our source (C linkage names only)"""
     try:
@@ -464,7 +470,7 @@ def check_unit(name, options):
     ta, tb = split_trials(la), split_trials(lb)
     img_b.unit_rw = img_b.unit_rw + img_a.unit_rw  # our symbols aliased to the retail data
     sides = (Side(img_a, world, list(img_a.stubs)), Side(img_b, world, list(img_b.stubs)))
-    live.declared.update(declared_returns(ROOT / "src" / name, tested))
+    live.declared.update(declared_returns(source_path(name, u.rel), tested))
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
         b_lines = {k: v for k, v in tb.items() if k[0] == i}

@@ -43,4 +43,14 @@ try:
     raise AssertionError("unknown unit accepted")
 except SystemExit:
     pass
+# REL auto units live in src/rel, so their declared return types are found
+with tempfile.TemporaryDirectory() as d:
+    real_root, run.ROOT = run.ROOT, Path(d)
+    src = Path(d) / "src/rel/auto/tu_x.cpp"
+    src.parent.mkdir(parents=True)
+    src.write_text('extern "C" void fn_x(void* self) {\n}\n')
+    assert run.declared_returns(run.source_path("auto/tu_x.cpp", True), ["fn_x"]) == {"fn_x": ()}
+    assert run.source_path("auto/tu_x.cpp", False) == Path(d) / "src/auto/tu_x.cpp"
+    assert run.source_path("rel/rel_x.cpp", True) == Path(d) / "src/rel/rel_x.cpp"
+    run.ROOT = real_root
 print("diffcheck run self-check OK")
