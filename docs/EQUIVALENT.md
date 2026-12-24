@@ -5868,3 +5868,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_086a40.cpp` | `fn_1_86B08` | 52 | 52.2 | compare operands land in different registers, same result |
 | `auto/tu_086a40.cpp` | `fn_1_86B3C` | 104 | 87.3 | register order differs in the owner alloc call |
 | `auto/tu_086a40.cpp` | `fn_1_86BA4` | 112 | 83.4 | register order differs in the release call |
+| `auto/tu_086c20.cpp` | `fn_1_86C20` | 84 | 77.1 | register allocation differs (same sequence as fn_1_89F7C) |
+| `auto/tu_086c20.cpp` | `fn_1_86C74` | 84 | 90.2 | register order differs in the virtual call |
+| `auto/tu_086c20.cpp` | `fn_1_86CC8` | 388 | 59.9 | loop register assignment differs (r24/r30, r26/r30), same stores |
+| `auto/tu_086c20.cpp` | `fn_1_86EC8` | 24 | 66.7 | store scheduling differs |
+| `auto/tu_086c20.cpp` | `fn_1_86EE0` | 192 | 89.5 | register order differs in the release calls |
