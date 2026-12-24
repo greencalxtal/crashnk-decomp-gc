@@ -4433,20 +4433,34 @@ runtime/MSL_C/string_strstr.c:
 	.text       start:0x8007C700 end:0x8007C768
 
 runtime/MSL_C/string.c:
-	.text       start:0x8007C8A4 end:0x8007CCE8
-	.rodata     start:0x801E67B8 end:0x801E67D8
+	.text       start:0x8007C768 end:0x8007CCE8
+	.rodata     start:0x801E67B8 end:0x801E67F8
+	.sdata      start:0x80297348 end:0x80297350
 
 runtime/runtime_8007cce8.cpp:
 	.text       start:0x8007CCE8 end:0x8007DE3C
 
 runtime/MSL_C/strtoul.c:
-	.text       start:0x8007DFBC end:0x8007E158
+	.text       start:0x8007DE3C end:0x8007E8DC
+	.data       start:0x801FE648 end:0x801FE6D0
+
+runtime/MSL_C/uart_console_io.c:
+	.text       start:0x8007E8DC end:0x8007E9A0
+	.sbss       start:0x80297568 end:0x80297570
 
 runtime/MSL_C/wchar_io.c:
 	.text       start:0x8007E9A0 end:0x8007EA28
 
 main/twins/t_8007ea28.cpp:
 	.text       start:0x8007EA28 end:0x8007EA30
+
+runtime/MSL_C/Math/e_acos.c:
+	.text       start:0x8007EA30 end:0x8007ED40
+	.sdata2     start:0x80297B08 end:0x80297B98
+
+runtime/MSL_C/Math/e_asin.c:
+	.text       start:0x8007ED40 end:0x8007EFA4
+	.sdata2     start:0x80297B98 end:0x80297C30
 
 runtime/MSL_C/Math/e_atan2.c:
 	.text       start:0x8007EFA4 end:0x8007F234

@@ -1152,8 +1152,8 @@ main/twins/t_80073120
 main/twins/t_8007ea28
 	return_zero fn_8007EA28
 main/twins/t_80082188
-	forward_call fn_80082188 s1=fn_8007EA30
-	forward_call fn_800821A8 s1=fn_8007ED40
+	forward_call fn_80082188 s1=__ieee754_acos
+	forward_call fn_800821A8 s1=__ieee754_asin
 	forward_call fn_800821C8 s1=__ieee754_atan2
 	forward_call fn_800821E8 s1=__ieee754_fmod
 	forward_call fn_80082208 s1=__ieee754_log

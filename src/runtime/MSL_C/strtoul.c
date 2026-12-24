@@ -1,6 +1,7 @@
 // strtoul.c: Metrowerks MSL C library unit transferred from doldecomp/mkdd
 // libs/PowerPC_EABI_Support (CC0 1.0).
-// retail .text 0x8007DFBC-0x8007E158 (strtol, strtoul); __strtoul/__strtoull drifted from mkdd and stay extern.
+// retail .text 0x8007DE3C-0x8007E8DC (two atoi/atol copies, strtol, strtoul, __strtoull, __strtoul)
+// and the two state switch jump tables (.data 0x801FE648-0x801FE6D0).
 // Listed in reverse retail address order: -inline auto,deferred emits last-to-first.
 
 #include "PowerPC_EABI_Support/MSL_C/MSL_Common/strtoul.h"
@@ -23,6 +24,252 @@ enum scan_states {
 #define success(scan_state)     (scan_state & (leading_zero | digit_loop | finished))
 #define fetch()                 (count++, (*ReadProc)(ReadProcArg, 0, __GetAChar))
 #define unfetch(c)              (*ReadProc)(ReadProcArg, c, __UngetAChar)
+
+unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned, int* negative,
+                        int* overflow)
+{
+	int scan_state            = start;
+	int count                 = 0;
+	int spaces                = 0;
+	int c;
+	unsigned long value       = 0;
+	unsigned long value_max   = 0;
+
+	*negative = *overflow = 0;
+
+	if (base < 0 || base == 1 || base > 36 || max_width < 1) {
+		scan_state = failure;
+	} else {
+		c = fetch();
+	}
+
+	if (base != 0) {
+		value_max = ULONG_MAX / base;
+	}
+
+	while (count <= max_width && c != -1 && !final_state(scan_state)) {
+		switch (scan_state) {
+		case start:
+			if (_isspace(c)) {
+				c = (*ReadProc)(ReadProcArg, 0, __GetAChar);
+				spaces++;
+				break;
+			}
+
+			if (c == '+') {
+				c = fetch();
+			} else if (c == '-') {
+				c         = fetch();
+				*negative = 1;
+			}
+
+			scan_state = check_for_zero;
+			break;
+
+		case check_for_zero:
+			if (base == 0 || base == 16) {
+				if (c == '0') {
+					scan_state = leading_zero;
+					c          = fetch();
+					break;
+				}
+			}
+
+			scan_state = need_digit;
+			break;
+
+		case leading_zero:
+			if (c == 'X' || c == 'x') {
+				base       = 16;
+				scan_state = need_digit;
+				c          = fetch();
+				break;
+			}
+
+			if (base == 0) {
+				base = 8;
+			}
+
+			scan_state = digit_loop;
+			break;
+
+		case need_digit:
+		case digit_loop:
+			if (base == 0) {
+				base = 10;
+			}
+
+			if (!value_max) {
+				value_max = ULONG_MAX / base;
+			}
+
+			if (_isdigit(c)) {
+				if ((c -= '0') >= base) {
+					scan_state = scan_state == digit_loop ? finished : failure;
+					c += '0';
+					break;
+				}
+			} else if (!_isalpha(c) || (_toupper(c) - 'A' + 10) >= base) {
+				if (scan_state == digit_loop) {
+					scan_state = finished;
+				} else {
+					scan_state = failure;
+				}
+				break;
+			} else {
+				c = _toupper(c) - 'A' + 10;
+			}
+
+			if (value > value_max) {
+				*overflow = 1;
+			}
+
+			value *= base;
+
+			if (c > (ULONG_MAX - value)) {
+				*overflow = 1;
+			}
+
+			value += c;
+			scan_state = digit_loop;
+			c          = fetch();
+			break;
+		}
+	}
+
+	if (!success(scan_state)) {
+		value = *chars_scanned = 0;
+	} else {
+		*chars_scanned = spaces + count - 1;
+	}
+
+	unfetch(c);
+
+	return value;
+}
+
+unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned,
+                              int* negative, int* overflow)
+{
+	int scan_state               = start;
+	int count                    = 0;
+	int spaces                   = 0;
+	unsigned long long value     = 0;
+	unsigned long long value_max = 0;
+	int c;
+
+	*negative = *overflow = 0;
+
+	if (base < 0 || base == 1 || base > 36 || max_width < 1) {
+		scan_state = failure;
+	} else {
+		c = fetch();
+	}
+
+	if (base != 0) {
+		value_max = ULLONG_MAX / base;
+	}
+
+	while (count <= max_width && c != -1 && !final_state(scan_state)) {
+		switch (scan_state) {
+		case start:
+			if (_isspace(c)) {
+				c = (*ReadProc)(ReadProcArg, 0, __GetAChar);
+				spaces++;
+				break;
+			}
+
+			if (c == '+') {
+				c = fetch();
+			} else if (c == '-') {
+				c         = fetch();
+				*negative = 1;
+			}
+
+			scan_state = check_for_zero;
+			break;
+
+		case check_for_zero:
+			if (base == 0 || base == 16) {
+				if (c == '0') {
+					scan_state = leading_zero;
+					c          = fetch();
+					break;
+				}
+			}
+
+			scan_state = need_digit;
+			break;
+
+		case leading_zero:
+			if (c == 'X' || c == 'x') {
+				base       = 16;
+				scan_state = need_digit;
+				c          = fetch();
+				break;
+			}
+
+			if (base == 0) {
+				base = 8;
+			}
+
+			scan_state = digit_loop;
+			break;
+
+		case need_digit:
+		case digit_loop:
+			if (base == 0) {
+				base = 10;
+			}
+
+			if (!value_max) {
+				value_max = ULLONG_MAX / base;
+			}
+
+			if (_isdigit(c)) {
+				if ((c -= '0') >= base) {
+					scan_state = scan_state == digit_loop ? finished : failure;
+					c += '0';
+					break;
+				}
+			} else if (!_isalpha(c) || (_toupper(c) - 'A' + 10) >= base) {
+				if (scan_state == digit_loop) {
+					scan_state = finished;
+				} else {
+					scan_state = failure;
+				}
+				break;
+			} else {
+				c = _toupper(c) - 'A' + 10;
+			}
+
+			if (value > value_max) {
+				*overflow = 1;
+			}
+
+			value *= base;
+
+			if (c > (ULLONG_MAX - value)) {
+				*overflow = 1;
+			}
+
+			value += c;
+			scan_state = digit_loop;
+			c          = fetch();
+			break;
+		}
+	}
+
+	if (!success(scan_state)) {
+		value = *chars_scanned = 0;
+	} else {
+		*chars_scanned = spaces + count - 1;
+	}
+
+	unfetch(c);
+
+	return value;
+}
 
 unsigned long strtoul(const char* str, char** end, int base)
 {
@@ -64,6 +311,50 @@ long strtol(const char* str, char** end, int base)
 	if (end) {
 		*end = (char*)str + count;
 	}
+
+	if (overflow || (!negative && uvalue > LONG_MAX) || (negative && uvalue > -LONG_MIN)) {
+		svalue = (negative ? -LONG_MIN : LONG_MAX);
+		errno  = ERANGE;
+	} else {
+		svalue = (negative ? (long)-uvalue : (long)uvalue);
+	}
+
+	return svalue;
+}
+
+long fn_8007DEFC(const char* str)
+{
+	unsigned long uvalue;
+	long svalue;
+	int overflow, negative, count;
+
+	__InStrCtrl isc;
+	isc.NextChar         = (char*)str;
+	isc.NullCharDetected = 0;
+
+	uvalue = __strtoul(10, 0x7FFFFFFF, &__StringRead, (void*)&isc, &count, &negative, &overflow);
+
+	if (overflow || (!negative && uvalue > LONG_MAX) || (negative && uvalue > -LONG_MIN)) {
+		svalue = (negative ? -LONG_MIN : LONG_MAX);
+		errno  = ERANGE;
+	} else {
+		svalue = (negative ? (long)-uvalue : (long)uvalue);
+	}
+
+	return svalue;
+}
+
+long fn_8007DE3C(const char* str)
+{
+	unsigned long uvalue;
+	long svalue;
+	int overflow, negative, count;
+
+	__InStrCtrl isc;
+	isc.NextChar         = (char*)str;
+	isc.NullCharDetected = 0;
+
+	uvalue = __strtoul(10, 0x7FFFFFFF, &__StringRead, (void*)&isc, &count, &negative, &overflow);
 
 	if (overflow || (!negative && uvalue > LONG_MAX) || (negative && uvalue > -LONG_MIN)) {
 		svalue = (negative ? -LONG_MIN : LONG_MAX);

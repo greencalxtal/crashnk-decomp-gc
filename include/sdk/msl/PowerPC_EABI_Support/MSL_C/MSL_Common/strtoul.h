@@ -11,6 +11,8 @@ unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int
 unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned,
                               int* negative, int* overflow);
 int atoi(const char* str);
+long fn_8007DE3C(const char* str);
+long fn_8007DEFC(const char* str);
 
 #ifdef __cplusplus
 }
