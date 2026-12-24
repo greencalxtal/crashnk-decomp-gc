@@ -6568,3 +6568,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800de70c.cpp` | `fn_800DE70C` | 2244 | 52.7 | eight slot blocks share one helper for the vtable query fallback; branch layout and registers differ |
 | `ig/ig_800de70c.cpp` | `fn_800DEFD0` | 268 | 95.8 | table append and two flag copies; retail reloads the table pointer in a different order |
 | `ig/ig_800de70c.cpp` | `fn_800DF0DC` | 232 | 87.0 | table removal; a loop index of -1 is set with a different instruction |
+| `ig/ig_800df1f8.cpp` | `fn_800DF1F8` | 244 | 73.3 | paired-single register save dropped, float constant read as a plain float; array loop same |
