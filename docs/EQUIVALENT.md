@@ -6664,3 +6664,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_80118648.cpp` | `fn_801186D8` | 472 | 85.9 | register allocation and address materialisation differ; same calls, stores and control flow |
 | `ig/ig_80118a48.cpp` | `fn_80118A48` | 760 | 98.3 | register allocation and address materialisation differ; same calls, stores and control flow |
 | `ig/ig_801167a4.cpp` | `fn_801167A4` | 404 | 89.6 | register allocation differs; same calls, stores and control flow |
+| `ig/ig_800c2178.cpp` | `fn_800C21B4` | 36 | 75.0 | register choice and load order only |
+| `ig/ig_800c2b58.cpp` | `fn_800C2B58` | 344 | 96.2 | retail reloads the zero constant into r0 per store, ours keeps it in a saved register |
+| `ig/ig_800c2d0c.cpp` | `fn_800C2D68` | 280 | 95.2 | register allocation of the second this pointer |
+| `ig/ig_800c4284.cpp` | `fn_800C43B8` | 300 | 98.2 | register choice for the cached stream pointer and pool-null branch shape |
+| `ig/ig_800c4284.cpp` | `fn_800C44E4` | 1364 | 82.4 | stack slot and register allocation of the ref locals |
+| `ig/ig_800c4284.cpp` | `fn_800C4BE8` | 300 | 80.8 | register allocation in the removeAll inline |
+| `ig/ig_800c4284.cpp` | `fn_800C4D14` | 432 | 94.9 | retail recomputes the list offset each iteration, ours strength-reduces it |
+| `ig/ig_800c50dc.cpp` | `fn_800C50DC` | 44 | 75.0 | register choice only |

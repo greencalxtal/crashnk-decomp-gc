@@ -8295,8 +8295,14 @@ main/twins/t_800c1f00.cpp:
 main/twins/t_800c209c.cpp:
 	.text       start:0x800C209C end:0x800C20A4
 
+ig/ig_800c2178.cpp:
+	.text       start:0x800C2178 end:0x800C21D8
+
 main/twins/t_800c21d8.cpp:
 	.text       start:0x800C21D8 end:0x800C21E8
+
+ig/ig_800c21e8.cpp:
+	.text       start:0x800C21E8 end:0x800C232C
 
 main/twins/t_800c232c.cpp:
 	.text       start:0x800C232C end:0x800C2354
@@ -8309,6 +8315,9 @@ main/twins/t_800c2478.cpp:
 
 main/twins/t_800c24c4.cpp:
 	.text       start:0x800C24C4 end:0x800C24D4
+
+ig/ig_800c24d4.cpp:
+	.text       start:0x800C24D4 end:0x800C25C8
 
 main/twins/t_800c25c8.cpp:
 	.text       start:0x800C25C8 end:0x800C25D8
@@ -8331,6 +8340,9 @@ main/twins/t_800c27e8.cpp:
 main/twins/t_800c28c0.cpp:
 	.text       start:0x800C28C0 end:0x800C28D0
 
+ig/ig_800c28d0.cpp:
+	.text       start:0x800C28D0 end:0x800C29B8
+
 main/twins/t_800c29b8.cpp:
 	.text       start:0x800C29B8 end:0x800C29E0
 
@@ -8343,11 +8355,17 @@ main/twins/t_800c2afc.cpp:
 main/twins/t_800c2b48.cpp:
 	.text       start:0x800C2B48 end:0x800C2B58
 
+ig/ig_800c2b58.cpp:
+	.text       start:0x800C2B58 end:0x800C2CB0
+
 main/twins/t_800c2cb0.cpp:
 	.text       start:0x800C2CB0 end:0x800C2CFC
 
 main/twins/t_800c2cfc.cpp:
 	.text       start:0x800C2CFC end:0x800C2D0C
+
+ig/ig_800c2d0c.cpp:
+	.text       start:0x800C2D0C end:0x800C2E80
 
 ig/ig_800c2e80.cpp:
 	.text       start:0x800C2E80 end:0x800C3298
@@ -8394,8 +8412,14 @@ ig/igMeta_800C4124.cpp:
 main/twins/t_800c4238.cpp:
 	.text       start:0x800C4238 end:0x800C4284
 
+ig/ig_800c4284.cpp:
+	.text       start:0x800C4284 end:0x800C50CC
+
 main/twins/t_800c50cc.cpp:
 	.text       start:0x800C50CC end:0x800C50DC
+
+ig/ig_800c50dc.cpp:
+	.text       start:0x800C50DC end:0x800C5108
 
 main/twins/t_800c5108.cpp:
 	.text       start:0x800C5108 end:0x800C51E0
@@ -8408,6 +8432,9 @@ ig/igMeta_800C5208.cpp:
 
 main/twins/t_800c5324.cpp:
 	.text       start:0x800C5324 end:0x800C5370
+
+ig/ig_800c5370.cpp:
+	.text       start:0x800C5370 end:0x800C53E8
 
 main/twins/t_800c53e8.cpp:
 	.text       start:0x800C53E8 end:0x800C53F8
