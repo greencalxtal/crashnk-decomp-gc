@@ -6559,3 +6559,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a12b4.cpp` | `fn_1_A13C0` | 264 | 81.0 | order of the vtable calls and register use differ |
 | `auto/tu_0a12b4.cpp` | `fn_1_A1538` | 416 | 89.4 | call order and register use differ, same calls and buffers |
 | `ig/ig_800dd2b8.cpp` | `fn_800DD2B8` | 192 | 77.4 | same shape as fn_801502DC; register use of the meta-table call arguments differs |
+| `ig/ig_800dd660.cpp` | `fn_800DD660` | 252 | 83.9 | meta-table registration; callback store and call argument registers differ |
