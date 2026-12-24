@@ -6375,3 +6375,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `ig/ig_800ce068.cpp` | `fn_800CE068` | 888 | 71.0 | register and schedule order differs from retail |
+| `ig/ig_800ce068.cpp` | `fn_800CE3E0` | 68 | 99.4 | r4 passed through, a call order difference |
+| `ig/ig_800ce068.cpp` | `fn_800CE424` | 296 | 19.6 | copy loop unrolled differently |
+| `ig/ig_800ce068.cpp` | `fn_800CE54C` | 40 | 59.0 | bounds compare order |
