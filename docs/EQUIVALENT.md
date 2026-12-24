@@ -7060,3 +7060,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_8002b400.cpp` | `fn_8002BAE8` | 164 | 95.1 | same calls; one load of the count is scheduled differently |
 | `ig/ig_8002bf54.cpp` | `fn_8002BF54` | 592 | 99.1 | same calls and field stores; prologue address load order and register numbering differ |
 | `ig/ig_8002c730.cpp` | `fn_8002C730` | 140 | 96.1 | same calls and arguments; prologue address load order and register numbering differ |
+| `auto/tu_110ac8.cpp` | `fn_1_110AC8` | 88 | 92.0 | register allocation of the gate test differs |
+| `auto/tu_110ac8.cpp` | `fn_1_110B20` | 516 | 84.0 | filtered iterator loop is laid out differently; same calls and field offsets |
+| `auto/tu_110ac8.cpp` | `fn_1_110DB8` | 568 | 96.8 | register allocation in the key-advance loop differs |
+| `auto/tu_110ac8.cpp` | `fn_1_110FF0` | 1832 | 52.4 | vector maths written as loops and plain arrays; retail keeps many Vec4 temporaries |
+| `auto/tu_11337c.cpp` | `fn_1_11337C` | 312 | 76.7 | retail copies the camera row through several Vec4 temporaries |
+| `auto/tu_11337c.cpp` | `fn_1_11351C` | 192 | 95.5 | register allocation only |
+| `auto/tu_113628.cpp` | `fn_1_113628` | 380 | 79.3 | slot loop induction variables and vtable stores scheduled differently |
+| `auto/tu_1137a8.cpp` | `fn_1_11386C` | 620 | 98.3 | string table base is reloaded once; register allocation |
+| `auto/tu_1137a8.cpp` | `fn_1_113B70` | 348 | 80.7 | stack vector copies and loop registers differ |
+| `auto/tu_1137a8.cpp` | `fn_1_113CCC` | 484 | 84.0 | index search loop and vector copy compile differently |
+| `auto/tu_1137a8.cpp` | `fn_1_113F64` | 304 | 55.3 | loop bound and start flag are materialised differently |
+| `auto/tu_114118.cpp` | `fn_1_114118` | 116 | 81.9 | argument load order differs |
