@@ -6271,3 +6271,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_80142500.cpp` | `fn_801425C0` | 112 | 94.3 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_80142630` | 268 | 92.1 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_8014273C` | 440 | 91.2 | register allocation/frame layout, same logic |
+| `auto/tu_07c768.cpp` | `fn_1_7C768` | 36 | 77.8 | mwcc frame and call sequence differ from the retail wrapper: same call and return |
+| `auto/tu_07c768.cpp` | `fn_1_7C78C` | 36 | 77.8 | mwcc frame and call sequence differ from the retail wrapper: same call and return |
+| `auto/tu_07c768.cpp` | `fn_1_7C7B0` | 148 | 67.2 | mwcc register allocation differs: same list walk and calls; diffcheck DIFF is a harness artefact: retail is void and leaves r3 = end-cur = 0 from its loop exit test; the harness reads that residue as a return value |
+| `auto/tu_07c768.cpp` | `fn_1_7C844` | 572 | 37.0 | retail inlines the fn_1_7C344 attach body, ours calls it: same effects |
+| `auto/tu_07c768.cpp` | `fn_1_7CA80` | 828 | 78.1 | mwcc register allocation differs: same walks, erases and calls |
+| `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
+| `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
