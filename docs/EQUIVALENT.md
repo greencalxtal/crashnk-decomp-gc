@@ -5554,3 +5554,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0e285c.cpp` | `fn_1_E285C` | 1392 | 58.9 | string literal instead of the lbl_1_data_127B8 REL symbol; mwcc keeps the flags word and the zero-fill registers (r4,r6,r8,r9) in different registers and orders the flag constants differently |
 | `auto/tu_072284.cpp` | `fn_1_72284` | 412 | 53.1 | same 22 fn_1_184068 calls and table offsets as retail; mwcc puts self in r31 and the table base in r30 (retail base r31, self r30) |
 | `auto/tu_072284.cpp` | `fn_1_72420` | 5232 | 45.3 | same 24-way switch targets (jumptable_1_data_E32C), field offsets, call args and state loops as retail; mwcc lays out the shared state-loop branches and inlines the repeated blocks differently |
+| `auto/tu_087758.cpp` | `fn_1_87758` | 288 | 87.1 | retail keeps one exit with the result in r29; mwcc still schedules the reloads and the frame differently (87.1 %) |
+| `auto/tu_087758.cpp` | `fn_1_87878` | 6164 | 77.3 | the flat chain of 40 keyed guard/process calls is kept statement for statement, but mwcc register allocation over the unrolled chain differs (77.3 %) |
