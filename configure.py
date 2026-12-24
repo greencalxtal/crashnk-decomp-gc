@@ -532,6 +532,7 @@ config.libs = [
             Equivalent("runtime/MSL_C/strtoul.c"),
             Object(Matching, "runtime/MSL_C/wchar_io.c"),
             Object(Matching, "runtime/MSL_C/uart_console_io.c"),
+            Object(Matching, "runtime/MSL_C/Math/e_acos.c"),
             Object(Matching, "runtime/MSL_C/misc_io.c"),
             Object(Matching, "runtime/MSL_C/printf_write.c"),
             Equivalent("runtime/MSL_C/printf_fmt.c", cflags=[f for f in cflags_msl if f not in ("-str","readonly")] + ["-str", "pool,readonly"]),
