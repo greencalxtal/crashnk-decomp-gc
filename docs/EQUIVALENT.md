@@ -5624,3 +5624,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
+| `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
