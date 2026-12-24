@@ -1206,6 +1206,9 @@ main/twins/t_8003a05c.cpp:
 main/twins/t_8003a0ec.cpp:
 	.text       start:0x8003A0EC end:0x8003A134
 
+ig/ig_8003a134.cpp:
+	.text       start:0x8003A134 end:0x8003A1CC
+
 main/twins/t_8003a1cc.cpp:
 	.text       start:0x8003A1CC end:0x8003A1D4
 
