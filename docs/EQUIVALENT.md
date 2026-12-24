@@ -6744,3 +6744,12 @@ near zero even for identical instruction sequences.
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `cri/cri_801cb470.cpp` | `fn_801CB470` | 332 | 78.0 | register allocation / scheduling only |
 | `cri/cri_801cb470.cpp` | `fn_801CB5E8` | 96 | 99.0 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB650` | 224 | 53.4 | struct copy addressing (retail stwu base) and shared epilogue |
+| `cri/cri_801cb650.cpp` | `fn_801CB730` | 252 | 87.3 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB82C` | 524 | 79.1 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBA38` | 440 | 90.7 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBBF0` | 276 | 82.5 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBD04` | 344 | 84.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBE5C` | 612 | 86.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC0C0` | 272 | 80.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC1D0` | 892 | 82.7 | register allocation / scheduling only |
