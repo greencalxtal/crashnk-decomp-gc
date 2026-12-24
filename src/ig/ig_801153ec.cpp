@@ -231,6 +231,10 @@ static inline void* isA(void* obj, void* meta) {
     return 0;
 }
 
+static inline igU16* indexData(void* indexArray) {
+    return ((igU16* (*)(void*, igS32, igS32, igS32))VF(indexArray, 0x58))(indexArray, 0, 0, -1);
+}
+
 struct Geometry {
     igU8 _00[0x0C];
     void* _0C;     // vertex array
@@ -290,11 +294,7 @@ extern "C" igU8 fn_801158B0(Self*, void* obj, void* ray, Vec3* point, Vec3* norm
             verts = *(igU8**)((igU8*)positions + 0x10);
             stride = 0xC;
             if (fn_80116154(b)._p) {
-                {
-                    Ref t = fn_80116154(b);
-                    indices =
-                        ((igU16* (*)(void*, igS32, igS32, igS32))VF(t._p, 0x58))(t._p, 0, 0, -1);
-                }
+                indices = indexData(fn_80116154(b)._p);
                 indexArray = fn_80116154(b);
             }
             // Retail calls this on `a`, which is always null on this path.
