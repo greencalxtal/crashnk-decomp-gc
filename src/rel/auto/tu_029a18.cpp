@@ -6,6 +6,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned long u32;
 
+extern char lbl_1_data_1D70[];
+extern char lbl_1_data_362C[];
 extern char lbl_1_data_3610[];
 
 struct Ev {
@@ -20,9 +22,11 @@ struct Ev {
 extern "C" void* fn_1_29A18(void* mem, void* allocator, u32 slot, u32 value) {
     Ev* self = (Ev*)mem;
     self->allocator = allocator;
-    self->vtable = lbl_1_data_3610;
+    self->vtable = lbl_1_data_1D70;
     self->type = 2;
+    self->vtable = lbl_1_data_362C;
     self->w0c = slot;
+    self->vtable = lbl_1_data_3610;
     self->w10 = value;
     return mem;
 }
