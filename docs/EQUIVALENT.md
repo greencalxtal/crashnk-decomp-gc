@@ -6514,3 +6514,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_2d4d84.cpp` | `fn_1_2D4F90` | 752 | 99.1 | qhull merge.c transfer; retail keeps the getangle result in f1 and rounds into f2 for the compare, ours rounds in place |
 | `auto/tu_2d4d84.cpp` | `fn_1_2D6494` | 372 | 98.0 | qhull merge.c transfer; register colouring of the eight vertex and neighbor locals differs |
 | `auto/tu_2d4d84.cpp` | `fn_1_2D6608` | 2960 | 100.0 | qhull merge.c transfer; same instructions except a signed versus unsigned compare against zero |
+| `ig/ig_800d52d4.cpp` | `fn_800D52D4` | 600 | 95.9 | register allocation and load scheduling only |
+| `ig/ig_800d52d4.cpp` | `fn_800D552C` | 292 | 97.7 | register allocation and load scheduling only |
+| `ig/ig_800d52d4.cpp` | `fn_800D56F4` | 1744 | 86.8 | corner table built without the retail .rodata copy; inline helpers give a different stack layout and register allocation |
+| `ig/ig_800d52d4.cpp` | `fn_800D5DC4` | 640 | 84.0 | instruction order of the matrix stores and register allocation |
+| `ig/ig_800d52d4.cpp` | `fn_800D618C` | 52 | 83.7 | load of +0x18 scheduled after mulli |
+| `ig/ig_800d52d4.cpp` | `fn_800D61C0` | 52 | 83.7 | load of +0x18 scheduled after mulli |
+| `ig/ig_800d52d4.cpp` | `fn_800D6454` | 68 | 87.9 | stack temporary copy scheduling |
+| `ig/ig_800d64b0.cpp` | `fn_800D64B0` | 396 | 87.4 | destructor chain written by hand instead of compiler-generated classes; no null checks on member addresses |
+| `ig/ig_800d67d4.cpp` | `fn_800D67D4` | 676 | 68.6 | register allocation and load scheduling only (retail keeps the string table and fields in more saved registers) |
+| `ig/ig_800d7074.cpp` | `fn_800D7074` | 232 | 91.0 | register allocation and load scheduling only |
