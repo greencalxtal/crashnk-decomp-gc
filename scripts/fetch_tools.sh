@@ -5,7 +5,9 @@
 #   dtk v1.9.1, gc-wii-binutils 2.42-2, compilers_20251118,
 #   wibo 1.0.3 and objdiff-cli v3.5.1,
 #   plus m2c and decomp-permuter at the commits pinned below, with their
-#   Python dependencies in build/tools/venv
+#   Python dependencies in build/tools/venv,
+#   and qemu-ppc (user mode) from the distribution's qemu-user package for
+#   tools/diffcheck (no root: apt download + dpkg -x; optional)
 #
 # Usage: scripts/fetch_tools.sh [--force]
 set -euo pipefail
@@ -49,6 +51,33 @@ clone() { # clone <repo> <commit>
 
 clone matt-kempster/m2c             c632946b8cfbe8fce442b522dba92dfa72f1f317
 clone simonlindholm/decomp-permuter 860b6d95b5350c2677c89b0c195c7bf3bb6bad0b
+
+# qemu-ppc for tools/diffcheck (optional: a failure only warns). Debian/Ubuntu
+# qemu-user ships static binaries; $QEMU_PPC overrides the path.
+fetch_qemu() {
+  local out=build/tools/qemu/qemu-ppc
+  if [[ $FORCE -eq 0 && -x "$out" ]]; then
+    echo "== qemu-ppc already present ($out), skipping"
+    return
+  fi
+  if ! command -v apt >/dev/null || ! command -v dpkg >/dev/null; then
+    echo "== qemu-ppc: apt/dpkg not available, skipping (set QEMU_PPC for tools/diffcheck)"
+    return
+  fi
+  local tmp
+  tmp=$(mktemp -d)
+  echo "== qemu-ppc (qemu-user package) -> $out"
+  if (cd "$tmp" && apt download qemu-user >/dev/null 2>&1) &&
+     dpkg -x "$tmp"/qemu-user_*.deb "$tmp/x" &&
+     [[ -x "$tmp/x/usr/bin/qemu-ppc" ]]; then
+    mkdir -p build/tools/qemu
+    cp "$tmp/x/usr/bin/qemu-ppc" "$out"
+  else
+    echo "   qemu-ppc download failed, skipping (set QEMU_PPC for tools/diffcheck)"
+  fi
+  rm -rf "$tmp"
+}
+fetch_qemu
 
 [[ -x build/tools/venv/bin/pip ]] || python3 -m venv build/tools/venv
 build/tools/venv/bin/pip install -q --disable-pip-version-check \
