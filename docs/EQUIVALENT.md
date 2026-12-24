@@ -6754,3 +6754,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801cb650.cpp` | `fn_801CC0C0` | 272 | 80.9 | register allocation / scheduling only |
 | `cri/cri_801cb650.cpp` | `fn_801CC1D0` | 892 | 82.7 | register allocation / scheduling only |
 | `cri/cri_801cc56c.cpp` | `fn_801CC5D0` | 84 | 23.7 | retail stores each word in order; mwcc batches the loads |
+| `cri/cri_801cc768.cpp` | `fn_801CC768` | 120 | 98.0 | retail returns the comparison unmasked (srwi), C++ bool is masked |
