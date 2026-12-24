@@ -5571,6 +5571,12 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_10e65c.cpp` | `fn_1_10E65C` | 776 | 79.3 | register allocation and the 28-iteration float loop scheduling differ; audit flags stale r5 for the E56D0 call and li/addi operand order; calls, offsets, vtable slots and data refs match |
+| `auto/tu_10e65c.cpp` | `fn_1_10E964` | 156 | 60.9 | mwcc orders the vtable store and the release call differently; same stores, release and fn_80006E00 test |
+| `auto/tu_10e65c.cpp` | `fn_1_10EA00` | 732 | 69.7 | branch layout around the sp8/spC releases differs; audit aligns retail fn_8006BD54 with our fn_800590E4 at the spC block; all calls, data refs and refcount offsets are the same |
+| `auto/tu_10ed00.cpp` | `fn_1_10ED00` | 1444 | 91.1 | the 21 line-reader calls and the two float block copies are the same, but mwcc schedules the 8-float init and the copies differently |
+| `auto/tu_10ed00.cpp` | `fn_1_10F2A4` | 316 | 95.6 | strcmp dispatch and calls match; mwcc orders the set-call and the 8-slot loop differently |
+| `auto/tu_10ed00.cpp` | `fn_1_10F3E0` | 112 | 88.9 | same addref, release and store; mwcc orders the release differently |
 | `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.8 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
 | `auto/tu_14ac8c.cpp` | `fn_1_14AC8C` | 896 | 76.0 | register allocation and store scheduling differ from retail; audit clean |
 | `auto/tu_14ac8c.cpp` | `fn_1_14B00C` | 860 | 79.7 | register allocation and store scheduling differ from retail; audit clean |
