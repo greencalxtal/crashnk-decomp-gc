@@ -5863,3 +5863,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012efc0.cpp` | `fn_8012EFC0` | 592 | 66.8 | the repeated flag-clear and default-field steps are written as loops; retail has them unrolled |
 | `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
 | `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |
+| `ig/ig_8012fbe0.cpp` | `fn_8012FC9C` | 120 | 99.3 | operand order of the final 64-bit add |
