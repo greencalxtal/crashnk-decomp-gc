@@ -8657,7 +8657,10 @@ rel/equiv_1196c0.cpp:
 	.text       start:0x001196C0 end:0x00119938
 
 auto/tu_119938.cpp:
-	.text       start:0x00119938 end:0x0011C754
+	.text       start:0x00119938 end:0x0011B6E0
+
+auto/tu_11b6e0.cpp:
+	.text       start:0x0011B6E0 end:0x0011C754
 
 rel/rel_11c754.cpp:
 	.text       start:0x0011C754 end:0x0011C75C
