@@ -5852,3 +5852,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
 | `auto/tu_04bc60.cpp` | `fn_1_4BC60` | 492 | 42.7 | retail keeps the dead kind switch and reloads the stack request each pass; mwcc folds it, and the result and entry stores differ in register allocation and block order (2 matching attempts) |
+| `ig/ig_8014c354.cpp` | `fn_8014C354` | 316 | 97.9 | register assignment differs (retail keeps obj in r31, result in r30) and branch layout of the null tests differs; same operations |
+| `ig/ig_8014c83c.cpp` | `fn_8014C83C` | 304 | 99.6 | register-only and opcode-form differences in the null-test branches (92% exact); same operations |
+| `ig/ig_8014cc5c.cpp` | `fn_8014CC5C` | 428 | 97.6 | register assignment and null-test branch layout differ from retail (85% exact); same operations |
