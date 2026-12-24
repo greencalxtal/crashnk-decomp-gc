@@ -5487,3 +5487,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_138344.cpp` | `fn_1_1383A4` | 308 | 82.9 | retail stores mCount before mUsed and orders the failure check differently; the bit scan is kept |
 | `auto/tu_1384e0.cpp` | `fn_1_1384E0` | 288 | 87.8 | mwcc orders the Lock/Unlock and size-check branches differently from retail (87.8 %); same effects |
 | `auto/tu_13862c.cpp` | `fn_1_13862C` | 12 | 45.0 | retail returns the test through cr0 only and leaves r3 unset; the bool return makes mwcc set r3 (45 %) |
+| `auto/tu_13893c.cpp` | `fn_1_13893C` | 92 | 94.7 | mwcc orders the two unlink stores and the head relink differently (94.7 %); same list effects |
