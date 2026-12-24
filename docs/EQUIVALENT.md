@@ -7328,3 +7328,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a2db8.cpp` | `fn_801A2F44` | 184 | 87.4 | measured: 29 of 46 retail instructions equal, 5 differ in registers, 7 in operands, 4 in opcode, 2 extra, 1 missing; diffcheck same |
 | `cri/cri_801a2db8.cpp` | `ADXT_SetOutVol` | 92 | 99.1 | measured: 20 of 23 retail instructions equal, 3 differ in registers; diffcheck same |
 | `cri/cri_801a2db8.cpp` | `ADXT_GetOutPan` | 68 | 99.4 | measured: 16 of 17 retail instructions equal, 1 differ in registers; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A079C` | 560 | 66.1 | measured: 75 of 140 retail instructions equal, 28 differ in registers, 15 in operands, 10 in opcode, 10 extra, 12 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A09CC` | 668 | 70.2 | measured: 49 of 167 retail instructions equal, 59 differ in registers, 27 in operands, 25 in opcode, 11 extra, 7 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0C68` | 576 | 79.5 | measured: 58 of 144 retail instructions equal, 42 differ in registers, 28 in operands, 11 in opcode, 8 extra, 5 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0EA8` | 564 | 50.4 | shorter only because mwcc emits compact clamps; checked branch by branch (null predictor, both clamps, rounded /0x1249, -8..7, byte reset every per samples, nibble shift); diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A10DC` | 1224 | 60.0 | diffcheck cannot run it; compared with asm branch by branch (both passes with reset at i==0 and null check, peak, scale = clamp of (peak-1)/7+1 by lbl_8022D410, gain 32767/peak, quantise, predictor update) |
