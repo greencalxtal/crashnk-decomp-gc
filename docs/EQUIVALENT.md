@@ -6487,3 +6487,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80039094.cpp` | `fn_80039094` | 180 | 66.1 | temporary and call order differ from retail |
 | `ig/ig_80039420.cpp` | `fn_80039420` | 248 | 98.1 | branch layout of the null path differs from retail |
 | `ig/ig_8003a134.cpp` | `fn_8003A134` | 152 | 65.3 | stack buffer layout and float argument passing differ (not byte-matched) |
+| `ig/ig_8003965c.cpp` | `fn_8003965C` | 312 | 95.9 | branch and temporary order differ from retail |
