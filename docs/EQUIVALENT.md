@@ -7012,3 +7012,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_1095b0.cpp` | `fn_1_109BA8` | 472 | 87.5 | inlined smart pointer register allocation |
 | `auto/tu_1095b0.cpp` | `fn_1_109D80` | 272 | 99.5 | one FP scheduling difference |
 | `auto/tu_1095b0.cpp` | `fn_1_109F38` | 172 | 95.2 | data base addressing (two extra instructions) |
+| `auto/tu_045ca4.cpp` | `fn_1_45CA4` | 220 | 90.7 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_45D80` | 280 | 89.8 | shared menu_setup inline: register allocation |
+| `auto/tu_045ca4.cpp` | `fn_1_45E98` | 280 | 89.8 | shared menu_setup inline: register allocation |
+| `auto/tu_045ca4.cpp` | `fn_1_46078` | 596 | 59.8 | switch and jump-table lowering differ; case targets checked against jumptable_1_data_8FA4 |
+| `auto/tu_045ca4.cpp` | `fn_1_462CC` | 452 | 69.8 | key table loop and int-to-float conversion lower differently |
+| `auto/tu_045ca4.cpp` | `fn_1_46490` | 80 | 96.5 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_464E0` | 144 | 94.4 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_46570` | 312 | 87.9 | register allocation; same calls, args and data |
+| `auto/tu_045ca4.cpp` | `fn_1_466A8` | 656 | 78.3 | register allocation; same calls, args and data; loop reloads the entry passed to slot 0x80 |
+| `auto/tu_046fa4.cpp` | `fn_1_46FA4` | 1148 | 95.9 | state switch compare tree differs |
+| `auto/tu_046fa4.cpp` | `fn_1_4769C` | 116 | 56.0 | register allocation; same calls, args and data |
+| `auto/tu_046fa4.cpp` | `fn_1_477E4` | 508 | 94.1 | register allocation; same calls, args and data |
