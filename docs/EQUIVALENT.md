@@ -5490,3 +5490,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |
 | `ig/ig_800f16d4.cpp` | `fn_800F16D4` | 508 | 77.5 | mwcc compiles the release chain with its own null checks and vtable store order (about 17 instructions differ); same effects |
 | `ig/ig_800f1a68.cpp` | `fn_800F1A68` | 540 | 96.1 | table address rematerialised after fn_80056B18 (scheduling); 95.7 % of instructions exact |
+| `ig/ig_800f1cc4.cpp` | `fn_800F1CC4` | 188 | 76.0 | release check and vtable store order differ (mwcc emits extra moves); 62 % exact |
