@@ -7151,3 +7151,22 @@ near zero even for identical instruction sequences.
 | `ig/ig_80111284.cpp` | `fn_80111C4C` | 156 | 99.5 | register differences only; same loop, virtual calls and field-offset lookup |
 | `ig/ig_80111284.cpp` | `fn_80111CE8` | 168 | 99.8 | measured: 40 of 42 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80110b18.cpp` | `fn_80110C10` | 292 | 98.8 | measured: 58 of 73 retail instructions equal, 13 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145528` | 92 | 91.1 | measured: 21 of 23 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145584` | 88 | 99.5 | measured: 20 of 22 retail instructions equal, 2 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1455DC` | 56 | 41.4 | measured: 8 of 14 retail instructions equal, 2 differ in registers, 1 in operands, 3 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145614` | 212 | 87.5 | measured: 37 of 53 retail instructions equal, 6 differ in registers, 4 in operands, 5 in opcode, 1 missing; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1456E8` | 144 | 99.4 | measured: 32 of 36 retail instructions equal, 4 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145778` | 180 | 99.2 | measured: 39 of 45 retail instructions equal, 6 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_14582C` | 188 | 94.9 | measured: 38 of 47 retail instructions equal, 7 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1458E8` | 200 | 94.8 | measured: 38 of 50 retail instructions equal, 10 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1459B0` | 176 | 94.5 | measured: 35 of 44 retail instructions equal, 7 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145A60` | 240 | 99.3 | measured: 52 of 60 retail instructions equal, 8 differ in registers; diffcheck same |
+| `auto/tu_145c10.cpp` | `fn_1_145C10` | 196 | 99.2 | measured: 41 of 49 retail instructions equal, 8 differ in registers; diffcheck same |
+| `auto/tu_145ce4.cpp` | `fn_1_145CE4` | 352 | 96.1 | measured: 70 of 88 retail instructions equal, 15 differ in registers, 3 in opcode; diffcheck same |
+| `auto/tu_146064.cpp` | `fn_1_146064` | 640 | 84.5 | measured: 118 of 160 retail instructions equal, 23 differ in registers, 6 in operands, 8 in opcode, 13 extra, 5 missing; diffcheck same |
+| `auto/tu_146818.cpp` | `fn_1_146818` | 408 | 88.7 | measured: 68 of 102 retail instructions equal, 24 differ in registers, 3 in operands, 6 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_146c7c.cpp` | `fn_1_146C7C` | 380 | 90.1 | measured: 64 of 95 retail instructions equal, 22 differ in registers, 3 in operands, 6 in opcode, 2 extra; diffcheck same |
+| `auto/tu_147238.cpp` | `fn_1_147238` | 604 | 90.6 | measured: 106 of 151 retail instructions equal, 28 differ in registers, 10 in operands, 4 in opcode, 5 extra, 3 missing; diffcheck same |
+| `auto/tu_147238.cpp` | `fn_1_147494` | 808 | 86.8 | measured: 105 of 202 retail instructions equal, 64 differ in registers, 14 in operands, 17 in opcode, 5 extra, 2 missing; diffcheck same |
+| `auto/tu_147238.cpp` | `fn_1_1477BC` | 1156 | 86.9 | measured: 165 of 289 retail instructions equal, 76 differ in registers, 27 in operands, 13 in opcode, 12 extra, 8 missing; diffcheck same |
+| `auto/tu_147238.cpp` | `fn_1_147C40` | 1108 | 82.2 | measured: 129 of 277 retail instructions equal, 93 differ in registers, 26 in operands, 19 in opcode, 15 extra, 10 missing; diffcheck same |
