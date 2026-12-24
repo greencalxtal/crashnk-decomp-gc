@@ -6520,3 +6520,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019e508.cpp` | `fn_8019E5EC` | 72 | 64.6 | retail keeps the record base in a saved register |
 | `cri/cri_8019e508.cpp` | `fn_8019E634` | 72 | 64.6 | retail keeps the record base in a saved register |
 | `cri/cri_8019e700.cpp` | `fn_8019E700` | 424 | 87.5 | register allocation in the virtual calls |
+| `cri/cri_8019e8a8.cpp` | `fn_8019E8D8` | 92 | 93.0 | table address is copied through r0 |
+| `cri/cri_8019e8a8.cpp` | `fn_8019E934` | 400 | 93.1 | register allocation and loop counter order |
