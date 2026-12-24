@@ -11587,6 +11587,9 @@ ig/igMeta_80130774.cpp:
 main/twins/t_80130890.cpp:
 	.text       start:0x80130890 end:0x801308DC
 
+ig/ig_801308dc.cpp:
+	.text       start:0x801308DC end:0x80130954
+
 main/twins/t_80130954.cpp:
 	.text       start:0x80130954 end:0x80130964
 
