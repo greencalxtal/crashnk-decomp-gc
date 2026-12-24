@@ -5863,3 +5863,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801cf6e4.cpp` | `fn_801CF7E4` | 240 | 71.9 | state copy done with memcpy, register allocation differs |
 | `cri/cri_801cf6e4.cpp` | `fn_801CF8D4` | 92 | 91.3 | register allocation differs |
 | `cri/cri_801cf6e4.cpp` | `fn_801CF930` | 280 | 0.0 | header search and forwarding, register allocation differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFB04` | 44 | 80.0 | branch layout differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFB30` | 204 | 57.4 | callback and error path, register allocation differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFBFC` | 220 | 79.8 | callback path differs in branch layout |

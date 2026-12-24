@@ -879,6 +879,7 @@ config.libs = [
             Equivalent("cri/cri_801cf6e4.cpp"),
             Object(Matching, "cri/cri_801cfa48.cpp"),
             Object(Matching, "cri/cri_801cfa98.cpp"),
+            Equivalent("cri/cri_801cfb04.cpp"),
             Equivalent("cri/cri_801b0984.cpp"),
             Equivalent("cri/cri_801dc750.cpp"),
             Equivalent("cri/cri_801db820.cpp"),
