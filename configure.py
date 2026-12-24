@@ -5669,6 +5669,7 @@ _engine_lib["objects"] += [
     Equivalent("ig/ig_800c5908.cpp"),
     Object(Matching, "ig/ig_800c5ba8.cpp"),
     Object(Matching, "ig/ig_800c651c.cpp"),
+    Equivalent("ig/ig_800c68ac.cpp"),
     Object(Matching, "ig/ig_800c6b4c.cpp"),
 ]
 config.reconfig_deps += [

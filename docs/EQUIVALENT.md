@@ -5734,3 +5734,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
 | `ig/ig_800c5908.cpp` | `fn_800C5908` | 272 | 96.9 | objdiff 96.9 pct; mwcc orders the null checks and the global reload differently (70 vs 68 instructions) |
+| `ig/ig_800c68ac.cpp` | `fn_800C68AC` | 272 | 96.9 | objdiff 96.9 pct; same skeleton as fn_800C5908 with one extra-branch placement difference |
