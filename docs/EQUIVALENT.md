@@ -5446,3 +5446,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_105170` | 240 | 95.0 | mwcc orders the two stores of the record loop differently (95 percent objdiff) |
 | `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
+| `auto/tu_0341a8.cpp` | `fn_1_341A8` | 60 | 86.0 | lis/addi register picks (r4/r5) for the two symbol halves differ, same stores in the same order |

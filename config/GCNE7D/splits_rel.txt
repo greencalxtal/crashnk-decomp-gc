@@ -2016,7 +2016,10 @@ rel/twins/t_034f88.cpp:
 	.text       start:0x00034F88 end:0x00034F94
 
 auto/tu_034f94.cpp:
-	.text       start:0x00034F94 end:0x00035324
+	.text       start:0x00034F94 end:0x00035188
+
+auto/tu_035188.cpp:
+	.text       start:0x00035188 end:0x00035324
 
 rel/twins/t_035324.cpp:
 	.text       start:0x00035324 end:0x00035378
