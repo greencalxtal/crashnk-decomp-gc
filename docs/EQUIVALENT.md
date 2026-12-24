@@ -6239,3 +6239,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013ed60.cpp` | `fn_8013ED60` | 244 | 91.6 | register allocation/frame layout, same logic; retail has a dead branch |
 | `ig/ig_8013ed60.cpp` | `fn_8013EE54` | 248 | 91.7 | register allocation/frame layout, same logic; retail has a dead branch |
 | `ig/ig_8013f2b8.cpp` | `fn_8013F30C` | 68 | 87.9 | vtable load register differs |
+| `ig/ig_8013f6c4.cpp` | `fn_8013F6C4` | 140 | 55.3 | frame and register allocation (name-table base not kept in a register) |
