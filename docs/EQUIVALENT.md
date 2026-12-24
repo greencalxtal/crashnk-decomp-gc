@@ -6446,3 +6446,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cd738.cpp` | `fn_800CD738` | 100 | 74.8 | mode dispatch branch layout and register use differ |
 | `ig/ig_800cd7bc.cpp` | `fn_800CD7BC` | 108 | 76.7 | mode dispatch branch layout and register use differ |
 | `ig/ig_800ccd74.cpp` | `fn_800CCD74` | 84 | 90.1 | loop shape and register allocation differ |
+| `ig/ig_800cce18.cpp` | `fn_800CCE18` | 120 | 75.2 | loop shape and register allocation differ |
