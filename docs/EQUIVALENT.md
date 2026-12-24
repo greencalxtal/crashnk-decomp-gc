@@ -6745,7 +6745,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
 | `auto/tu_136404.cpp` | `fn_1_136404` | 40 | 48.5 | mwcc orders the zeroing stores and the sink store differently (register choice) |
 | `auto/tu_136404.cpp` | `fn_1_13642C` | 208 | 95.6 | loop and vtable-call registers differ from retail (register allocation) |
-| `auto/tu_136404.cpp` | `fn_1_1364FC` | 76 | 2.3 | retail calls fn_1_136404 with bl; mwcc inlines it into the same unit |
+| `auto/tu_136404.cpp` | `fn_1_1364FC` | 76 | 2.3 | retail keeps a bl to fn_1_136404; the compiled code has no call there (inlined by mwcc) |
 | `auto/tu_136568.cpp` | `fn_1_136568` | 352 | 80.7 | register allocation and call-argument reloads differ from retail |
 | `auto/tu_136a8c.cpp` | `fn_1_136A8C` | 192 | 81.3 | loop condition and vtable-call registers differ from retail |
 | `auto/tu_136c2c.cpp` | `fn_1_136C2C` | 176 | 99.7 | vtable and list-head register choice differs from retail (register allocation) |
@@ -6755,7 +6755,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_136c2c.cpp` | `fn_1_136DF0` | 52 | 99.2 | vtable-call register choice differs from retail |
 | `auto/tu_136c2c.cpp` | `fn_1_136E24` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
 | `auto/tu_136c2c.cpp` | `fn_1_136E38` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
-| `auto/tu_136c2c.cpp` | `fn_1_136E5C` | 88 | 47.2 | lowest-bit search loop differs from the retail counted loop |
+| `auto/tu_136c2c.cpp` | `fn_1_136E5C` | 88 | 47.2 | lowest-bit search loop differs from the retail counted loop; the 0x18 halfword is written as two byte stores |
 | `auto/tu_136ec4.cpp` | `fn_1_136EC4` | 20 | 33.0 | field extraction is written as byte shifts, not extrwi/slw |
 | `auto/tu_136ee0.cpp` | `fn_1_136EE0` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
 | `auto/tu_136ee0.cpp` | `fn_1_136EF4` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
