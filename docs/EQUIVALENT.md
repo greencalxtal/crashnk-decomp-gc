@@ -6491,3 +6491,11 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8018aa38.cpp` | `fn_8018B070` | 328 | 95.2 | register allocation differs; same calls and order |
 | `sdk/sdk_8018aa38.cpp` | `fn_8018B1B8` | 368 | 55.1 | branch layout of the length checks and the update-dir path differs; same calls and values |
 | `sdk/sdk_8018aa38.cpp` | `fn_8018B328` | 176 | 100.0 | 99.98 percent fuzzy, one register differs in the __CARDWrite argument setup; same calls and values |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C3BBC` | 172 | 54.8 | retail unrolls by 8 with a single fmadds chain; the C unroll keeps the order but mwcc register allocation differs (55 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C3C68` | 872 | 58.0 | dim 2 and 3 determinant expressions and the qh_gausselim call are the same; mwcc schedules the point copy loop differently (58 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C3FD0` | 2252 | 74.4 | qh_detroundoff transcribed from the retail asm; the float rounding points match but mwcc emits different scheduling (74 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C489C` | 500 | 37.9 | qh_maxouter column loop; retail keeps the loop-invariant pointers in different registers (38 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C4A90` | 96 | 35.7 | cross product, same three expressions; mwcc orders the loads differently (36 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C4AF0` | 164 | 82.5 | qh_copypoints: same allocation size and memcpy call; prologue and epilogue differ (83 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C4C48` | 292 | 94.3 | qh_option: same sprintf, strlen and strncat call chain with the same rodata labels; frame layout differs (76 percent) |
+| `auto/tu_2c3b08.cpp` | `fn_1_2C4D6C` | 1416 | 61.9 | option parser, same section and loop logic; mwcc keeps different locals in registers (62 percent) |
