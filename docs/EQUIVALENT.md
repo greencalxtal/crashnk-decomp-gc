@@ -6596,3 +6596,28 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d8d14.cpp` | `fn_800D9368` | 52 | 24.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D939C` | 68 | 76.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D93E0` | 640 | 40.5 | codegen differs, same loads and stores in another order |
+| `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
+| `ig/ig_800cbb7c.cpp` | `fn_800CBB7C` | 68 | 27.9 | mwcc branch shape differs from the retail carry/subf sequence; same result on all inputs |
+| `ig/ig_800cbc88.cpp` | `fn_800CBC88` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
+| `ig/ig_800cbf94.cpp` | `fn_800CBF94` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
+| `ig/ig_800cbe6c.cpp` | `fn_800CBE6C` | 296 | 9.3 | switch vs retail cascade of compares; same id set |
+| `ig/ig_800cbca0.cpp` | `fn_800CBCA0` | 208 | 78.4 | register allocation and the pool-pointer reload order differ |
+| `ig/ig_800cbd90.cpp` | `fn_800CBD90` | 220 | 87.9 | loop shape and register allocation differ from retail bdnz copy |
+| `ig/ig_800cbfac.cpp` | `fn_800CBFAC` | 72 | 71.9 | loop and register allocation differ from retail ctr loop |
+| `ig/ig_800cbff4.cpp` | `fn_800CBFF4` | 96 | 59.1 | loop and register allocation differ from retail ctr loop |
+| `ig/ig_800cc0ec.cpp` | `fn_800CC0EC` | 224 | 85.0 | vtable call scheduling differs |
+| `ig/ig_800cc1cc.cpp` | `fn_800CC1CC` | 204 | 87.5 | vtable call scheduling differs |
+| `ig/ig_800cc330.cpp` | `fn_800CC330` | 160 | 10.2 | inner copy loop shape differs from retail unrolled word copies |
+| `ig/ig_800cbbc0.cpp` | `fn_800CBBC0` | 200 | 38.0 | switch vs retail compare chain; same id set, call result tested by low byte as retail |
+| `ig/ig_800cc054.cpp` | `fn_800CC054` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B995C (self+0x44); same callee, same call sequence |
+| `ig/ig_800cc298.cpp` | `fn_800CC298` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B9B64 (self+0x44); same callee, same call sequence |
+| `ig/ig_800cd738.cpp` | `fn_800CD738` | 100 | 74.8 | mode dispatch branch layout and register use differ |
+| `ig/ig_800cd7bc.cpp` | `fn_800CD7BC` | 108 | 76.7 | mode dispatch branch layout and register use differ |
+| `ig/ig_800ccd74.cpp` | `fn_800CCD74` | 84 | 90.1 | loop shape and register allocation differ |
+| `ig/ig_800cce18.cpp` | `fn_800CCE18` | 120 | 75.2 | loop shape and register allocation differ |
+| `ig/ig_800cce90.cpp` | `fn_800CCE90` | 224 | 77.9 | switch vs retail compare tree; same mapping |
+| `ig/ig_800cdc90.cpp` | `fn_800CDC90` | 144 | 58.2 | mwcc register use and call scheduling differ |
+| `ig/ig_800cdfd8.cpp` | `fn_800CDFD8` | 144 | 16.6 | loop instead of unrolled stfs run; same stores |
+| `ig/ig_800cd4b4.cpp` | `fn_800CD4B4` | 224 | 90.6 | mwcc register use and branch layout differ |
+| `ig/ig_800cd9dc.cpp` | `fn_800CD9DC` | 300 | 95.7 | mwcc register use and store order differ |
+| `ig/ig_800cd594.cpp` | `fn_800CD594` | 384 | 87.9 | mwcc register use and loop shape differ |
