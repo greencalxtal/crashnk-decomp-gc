@@ -169,7 +169,7 @@ extern "C" void fn_1_111718(void* self) {
         f32 m[16];
         fn_800A66FC(m);
         fn_1_59DE8(holder, m);
-        f32 q[12];
+        f32 q[16];
         fn_800A6E3C(q, m);
         f32 tr[12];
         fn_800A6EFC(m, tr);
