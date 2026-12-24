@@ -6635,3 +6635,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_80130e40.cpp` | `fn_8013120C` | 636 | 75.9 | the row lengths use sqrtf instead of the frsqrte Newton sequence |
 | `ig/ig_80130e40.cpp` | `fn_80131488` | 728 | 20.5 | the key insertions are written as one helper; the call order and the copies are the same |
 | `ig/ig_80130584.cpp` | `fn_80130584` | 456 | 77.1 | the stores of the vtables and the identity calls are scheduled differently; the object is built and destroyed the same way as fn_800FB788 |
+| `cri/cri_8019bfa8.cpp` | `fn_8019BFA8` | 1028 | 74.1 | register allocation and order of the block-count arithmetic; copy loops unrolled differently |
+| `cri/cri_8019c750.cpp` | `fn_8019C750` | 1692 | 80.9 | inlined key derivation and register allocation differ |
+| `cri/cri_8019db70.cpp` | `fn_8019DB70` | 208 | 75.2 | inlined header check is duplicated instead of merged |
+| `cri/cri_8019e02c.cpp` | `fn_8019E02C` | 1244 | 97.9 | register allocation |
+| `cri/cri_8019e508.cpp` | `fn_8019E508` | 128 | 77.5 | address of the error record is materialised differently |
+| `cri/cri_8019e508.cpp` | `fn_8019E588` | 100 | 82.0 | address of the error record is materialised differently |
+| `cri/cri_8019e508.cpp` | `fn_8019E5EC` | 72 | 64.6 | retail keeps the record base in a saved register |
+| `cri/cri_8019e508.cpp` | `fn_8019E634` | 72 | 64.6 | retail keeps the record base in a saved register |
+| `cri/cri_8019e700.cpp` | `fn_8019E700` | 424 | 87.5 | register allocation in the virtual calls |
+| `cri/cri_8019e8a8.cpp` | `fn_8019E8D8` | 92 | 93.0 | table address is copied through r0 |
+| `cri/cri_8019e8a8.cpp` | `fn_8019E934` | 400 | 93.1 | register allocation and loop counter order |
