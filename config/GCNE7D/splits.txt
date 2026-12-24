@@ -8740,6 +8740,9 @@ main/twins/t_800cd714.cpp:
 ig/ig_800cd718.cpp:
 	.text       start:0x800CD718 end:0x800CD728
 
+ig/ig_800cd728.cpp:
+	.text       start:0x800CD728 end:0x800CD738
+
 main/twins/t_800cd848.cpp:
 	.text       start:0x800CD848 end:0x800CD860
 
