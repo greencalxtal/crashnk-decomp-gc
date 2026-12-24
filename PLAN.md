@@ -340,6 +340,7 @@ each merge here.
 | 2026-12-23 | 19.51 | 17.69 | ~22 (7-day avg since 12-17: about +135 KB matched; functional 41.16 %; all integrations green after conflict retries; claude 5h 93 %, 7d 25 %) | 4 |
 | 2026-12-24 | 24.24 | 20.80 | ~53 matched (16.85 % -> 24.24 % since 12-17); functional 66.25 %; sprint of 12-slot haiku/sonnet workers; claude 5h 85 % (cap), 7d 64 % | 4 |
 | 2026-12-24 | 24.20 | 20.80 | ~34 (7-day avg since 12-18: about +229 KB matched since 12-17 over 7 days; functional 65.08 %; 12-worker Haiku sprint, about 48 jobs; claude 5h 58 %, 7d 60 %) | 12 |
+| 2026-12-25 | 28.69 | 23.03 | ~85 (about +600 KB matched since 12-18; functional 88.71 %; 6 workers, jobs j1292..j1309; claude 5h 51 %, 7d 15 % after the weekly reset) | 6 |
 
 **Gate after 14 days of W1+:** below 30 KB/day -> stop and decide between
 more workers, looser stuck rule, or the hybrid fallback (decomp for engine and
