@@ -281,7 +281,9 @@ def train(con, jobs, base):
             log(f"twin adoption for {mod} skipped: it hung the link less than 12 h ago")
             continue
         code, out = sh(["python3", "tools/find_twins.py", "--apply", "--module", mod], cwd=REPO, timeout=3600)
-        if code == 0 and git(["status", "--porcelain"]):
+        if code:
+            log(f"twin adoption for {mod} did not run: {out[-300:].strip()}")
+        elif git(["status", "--porcelain"]):
             ok, tail = gate()
             if tail.startswith("timeout"):
                 # adopted twins made mwld 1.3.2 hang in the DOL link twice
@@ -293,7 +295,9 @@ def train(con, jobs, base):
             else:
                 git(["checkout", "-q", "--", "."])
                 git(["clean", "-fdq", "src", "config"])
-                log(f"twin adoption for {mod} failed the gate; left for the planner")
+                why = [l.strip() for l in tail.splitlines() if re.search(r"error|fail|multiply|overlap|timeout", l, re.I)]
+                log(f"twin adoption for {mod} failed the gate; left for the planner: {' | '.join(why)[:600]}")
+                build()  # the next module reads this build: it must not hold the dropped copies
     build()  # a rejected half leaves the report of another tree
     sh(["python3", "tools/update_readme.py"], cwd=REPO)
     if git(["status", "--porcelain", "README.md"]):

@@ -960,7 +960,9 @@ def keep_gap_symbols(units, symbols=SYMBOLS_REL):
 
 
 def auto_unit(module_name, unit):
-    return unit.startswith("auto_") if module_name == "dol" else unit.startswith("auto/")
+    if module_name == "dol":
+        return unit.startswith("auto_")
+    return unit.startswith("auto/") and not (ROOT / "src/rel" / f"{unit}.cpp").is_file()
 
 
 def twin_stem(module_name, address):
@@ -979,6 +981,28 @@ def splits_path(module_name):
 
 def is_twin_unit(name):
     return name.startswith(TWIN_PREFIXES)
+
+
+def write_result(module_name, units, manifest, header, manual, old):
+    """Write the manifest, the symbols and the splits of an adoption."""
+    import carve_rel
+
+    write_manifest(manifest)
+    pools = any(c.bss for run in units.values() for c in run)
+    if pools:
+        edit_symbols(units, symbols_path(module_name), module_name)
+
+    if module_name == "rel":
+        functions, objects, ctors = carve_rel.load_rel()
+        cuts, order = carve_rel.tu_boundaries(functions, objects, ctors)
+        auto = carve_rel.carve(order, cuts, ctors, functions, manual, old)
+        everything = {**manual, **auto}
+        keep_gap_symbols(everything)
+        carve_rel.write_splits(header, everything)
+    else:
+        if pools:
+            keep_gap_symbols(manual, symbols_path(module_name))
+        carve_rel.write_splits(header, manual, splits_path(module_name))
 
 
 def apply(module_name="rel", max_units=None, only_templates=()):
@@ -1065,28 +1089,12 @@ def apply(module_name="rel", max_units=None, only_templates=()):
             sections[".bss"] = run[-1].bss
         manual[f"{stem}.cpp"] = sections
 
-    write_manifest(manifest)
-    pools = any(c.bss for run in units.values() for c in run)
-    if pools:
-        edit_symbols(units, symbols_path(module_name), module_name)
-
-    auto = {}
-    if module_name == "rel":
-        functions, objects, ctors = carve_rel.load_rel()
-        cuts, order = carve_rel.tu_boundaries(functions, objects, ctors)
-        auto = carve_rel.carve(order, cuts, ctors, functions, manual, old)
-        everything = {**manual, **auto}
-        keep_gap_symbols(everything)
-        carve_rel.write_splits(header, everything)
-    else:
-        if pools:
-            keep_gap_symbols(manual, symbols_path(module_name))
-        carve_rel.write_splits(header, manual, splits_path(module_name))
-
+    if manifest != read_manifest():
+        write_result(module_name, units, manifest, header, manual, old)
     adopted = [c for run in units.values() for c in run]
     print(f"added {len(adopted)} functions, "
           f"{sum(c.function.size for c in adopted)} bytes, in {len(units)} units; "
-          f"manifest: {len(manifest)} units, {len(auto)} auto units")
+          f"manifest: {len(manifest)} units")
     for name, count in sorted(collections.Counter(
             c.template.name for c in adopted).items()):
         print(f"  {name}: {count}")

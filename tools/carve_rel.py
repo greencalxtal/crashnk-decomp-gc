@@ -131,11 +131,19 @@ def parse_splits(path=SPLITS):
     for block in blocks:
         name, *lines = block.splitlines()
         name = name.rstrip(":")
-        (old if name.startswith(AUTO) else units)[name] = {
-            m[1]: (int(m[2], 16), int(m[3], 16), *([m[4]] if m[4] else []))
-            for line in lines
-            if (m := re.match(r"\s+(\S+)\s+start:(0x\w+) end:(0x\w+)\s*(.*)", line))
-        }
+        # an auto unit with a source file is hand-owned: its range must not be re-carved
+        auto = name.startswith(AUTO) and not (ROOT / "src/rel" / name).exists()
+        sections = (old if auto else units)[name] = {}
+        for line in lines:
+            if not (m := re.match(r"\s+(\S+)\s+start:(0x\w+) end:(0x\w+)\s*(.*)", line)):
+                continue
+            start, end, attrs = int(m[2], 16), int(m[3], 16), [m[4]] if m[4] else []
+            if m[1] in sections:  # a section may be listed in touching pieces
+                first, last, *attrs = sections[m[1]]
+                if last != start:
+                    raise SystemExit(f"{name}: {m[1]} has a gap at {last:#x}")
+                start = first
+            sections[m[1]] = (start, end, *attrs)
     return header, units, old
 
 
@@ -208,9 +216,6 @@ def main():
     functions, objects, ctors = load_rel()
     cuts, order = tu_boundaries(functions, objects, ctors)
     header, manual, old = parse_splits()
-    # an auto unit with a source file is hand-owned: its range must not be re-carved
-    for name in [n for n in old if (ROOT / "src/rel" / n).exists()]:
-        manual[name] = old.pop(name)
     auto = carve(order, cuts, ctors, functions, manual, old)
     units = {**manual, **auto}
 
