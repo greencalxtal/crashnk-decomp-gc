@@ -5661,3 +5661,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02ec5c.cpp` | `fn_1_2EC5C` | 328 | 70.2 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_02ec5c.cpp` | `fn_1_2EDA4` | 1880 | 80.7 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_02f504.cpp` | `fn_1_2F504` | 1116 | 91.4 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
+| `auto/tu_02f9b8.cpp` | `fn_1_2F9B8` | 1432 | 90.6 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
