@@ -7210,3 +7210,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003ea9c.cpp` | `fn_8003EA9C` | 196 | 89.1 | measured: 41 of 49 retail instructions equal, 3 differ in registers, 2 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
 | `ig/ig_8003eb98.cpp` | `fn_8003EB98` | 224 | 99.5 | same calls and loop as retail (signed bound, entries from index 1, unlock on both exits); only register differences; diffcheck cannot build the thread list |
 | `ig/ig_8003ef04.cpp` | `fn_8003EF04` | 300 | 87.9 | measured: 61 of 75 retail instructions equal, 1 differ in registers, 5 in operands, 1 in opcode, 7 missing; diffcheck same |
+| `ig/ig_8003f1d8.cpp` | `fn_8003F1D8` | 288 | 84.2 | meta registration calls, arguments and stores match the asm; differs in instruction order and address materialisation; diffcheck segfaults on the meta globals |
