@@ -6469,3 +6469,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
 | `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
 | `ig/ig_80038658.cpp` | `fn_80038658` | 92 | 95.4 | register and temporary order differs from retail (95 %) |
+| `ig/ig_80038a9c.cpp` | `fn_80038A9C` | 112 | 83.2 | branch layout and register order differ (83 %) |
