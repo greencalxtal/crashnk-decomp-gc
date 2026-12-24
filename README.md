@@ -19,6 +19,8 @@ The living plan, current state and task order are in [`PLAN.md`](PLAN.md);
 the wiki/SDK transfer sources analysed are in
 [`docs/REFERENCES.md`](docs/REFERENCES.md).
 
+Want to help? Start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Progress
 
 Current status of the byte-exact matching (both `main.dol` and `main.rel`
