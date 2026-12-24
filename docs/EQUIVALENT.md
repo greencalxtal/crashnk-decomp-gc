@@ -5961,3 +5961,16 @@ near zero even for identical instruction sequences.
 | `cri/cri_801cfb04.cpp` | `fn_801CFBFC` | 220 | 79.8 | callback path differs in branch layout |
 | `cri/cri_801cfcf4.cpp` | `fn_801CFCF4` | 200 | 56.3 | loop and call order, register allocation differs |
 | `cri/cri_801cfcf4.cpp` | `fn_801CFDBC` | 288 | 73.4 | init sequence, register allocation differs |
+| `auto/tu_086918.cpp` | `fn_1_86918` | 84 | 77.1 | register allocation differs from retail (same sequence as fn_1_89C84) |
+| `auto/tu_086a40.cpp` | `fn_1_86A40` | 200 | 91.6 | loop and float register assignment differ (r27/r28, r5/r12) |
+| `auto/tu_086a40.cpp` | `fn_1_86B08` | 52 | 52.2 | compare operands land in different registers, same result |
+| `auto/tu_086a40.cpp` | `fn_1_86B3C` | 104 | 87.3 | register order differs in the owner alloc call |
+| `auto/tu_086a40.cpp` | `fn_1_86BA4` | 112 | 83.4 | register order differs in the release call |
+| `auto/tu_086c20.cpp` | `fn_1_86C20` | 84 | 77.1 | register allocation differs (same sequence as fn_1_89F7C) |
+| `auto/tu_086c20.cpp` | `fn_1_86C74` | 84 | 90.2 | register order differs in the virtual call |
+| `auto/tu_086c20.cpp` | `fn_1_86CC8` | 388 | 59.9 | loop register assignment differs (r24/r30, r26/r30), same stores |
+| `auto/tu_086c20.cpp` | `fn_1_86EC8` | 24 | 66.7 | store scheduling differs |
+| `auto/tu_086c20.cpp` | `fn_1_86EE0` | 192 | 89.5 | register order differs in the release calls |
+| `auto/tu_0870b0.cpp` | `fn_1_870EC` | 40 | 80.0 | add and call operand order differ |
+| `auto/tu_0870b0.cpp` | `fn_1_871BC` | 500 | 99.0 | branch chain compiled with different register use |
+| `auto/tu_0870b0.cpp` | `fn_1_873B0` | 864 | 84.7 | register allocation differs (r24/r25, r30/r28) |
