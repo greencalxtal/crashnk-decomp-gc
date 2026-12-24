@@ -5448,3 +5448,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
 | `auto/tu_0341a8.cpp` | `fn_1_341A8` | 60 | 86.0 | lis/addi register picks (r4/r5) for the two symbol halves differ, same stores in the same order |
 | `auto/tu_034f94.cpp` | `fn_1_34F94` | 500 | 23.1 | bit loop replaces the retail byte-wise copy and bswap; same value, sign bit and stream position |
+| `auto/tu_034250.cpp` | `fn_1_34250` | 44 | 77.7 | the retail sign-bit trick (subfc/subfe) is written as a plain compare; same -1/0/1 result |
+| `auto/tu_034250.cpp` | `fn_1_3427C` | 3340 | 61.7 | control flow and stack slots follow the asm, but register allocation and the 10-arg call setup differ; same calls and stream reads |
