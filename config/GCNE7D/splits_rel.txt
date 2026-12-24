@@ -8861,7 +8861,13 @@ rel/twins/t_132270.cpp:
 	.bss        start:0x00047B20 end:0x00047C78
 
 auto/tu_1322a0.cpp:
-	.text       start:0x001322A0 end:0x001353D8
+	.text       start:0x001322A0 end:0x00133FB4
+
+auto/tu_133fb4.cpp:
+	.text       start:0x00133FB4 end:0x001340A0
+
+auto/tu_1340a0.cpp:
+	.text       start:0x001340A0 end:0x001353D8
 
 rel/twins/t_1353d8.cpp:
 	.text       start:0x001353D8 end:0x001353FC
