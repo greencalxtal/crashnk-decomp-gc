@@ -5737,3 +5737,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b6b5c.cpp` | `fn_801B6D34` | 1624 | 16.6 | retail reloads self+0x12D0 after storing it; diffcheck cannot run it (every trial faults on the harness heap-slot self, both sides alike); register use differs (16.6 % objdiff) |
 | `cri/cri_801b6b5c.cpp` | `fn_801B738C` | 176 | 79.3 | fn_801AA508 result and vtable calls in retail order; register use differs (79.3 % objdiff) |
 | `cri/cri_801b6b5c.cpp` | `fn_801B743C` | 1944 | 85.2 | tag dispatch uses one shared range loop where retail repeats it per tag; spills differ (85.2 % objdiff) |
+| `png/png_80154b64.cpp` | `fn_80154B64` | 3960 | 95.6 | register allocation; palette fill keeps back.red/green/blue reload and two instructions of address setup differ |
