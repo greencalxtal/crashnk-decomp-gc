@@ -1993,6 +1993,9 @@ ig/igMeta_8004DE3C.cpp:
 main/twins/t_8004df60.cpp:
 	.text       start:0x8004DF60 end:0x8004DFAC
 
+ig/ig_8004dfac.cpp:
+	.text       start:0x8004DFAC end:0x8004E048
+
 main/twins/t_8004e048.cpp:
 	.text       start:0x8004E048 end:0x8004E088
 
