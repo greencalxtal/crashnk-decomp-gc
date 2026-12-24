@@ -6931,3 +6931,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_2dc610.cpp` | `fn_1_2DDB08` | 236 | 90.4 | qhull transfer; register choice differs (the r7 audit note is retail's qh base register, not an fprintf argument) |
 | `auto/tu_2dc610.cpp` | `fn_1_2DDBF4` | 208 | 98.4 | qhull transfer; register colouring of the loop locals differs |
 | `auto/tu_2dc610.cpp` | `fn_1_2DDDFC` | 668 | 93.9 | qhull transfer; inlined sqrtf uses literal constants instead of the rodata labels, register colouring differs |
+| `ig/ig_800bc8e0.cpp` | `fn_800BC8E0` | 192 | 77.4 | Equivalent: same shape as fn_801502DC but the mwcc schedule of the four lbl_802095D0 loads differs (77.4 %) |
+| `ig/ig_800bca20.cpp` | `fn_800BCA20` | 836 | 42.3 | Equivalent: the 0x120-byte static table is written as element stores; the dead stack copy the retail code makes is not reproduced (42.3 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BCF7C` | 56 | 99.3 | Equivalent: vcall of slot 0x7C after the type check; mwcc emits the compare in a different order (99.3 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BCFB4` | 108 | 62.9 | Equivalent: halfword byte-swap plus fn_800BDA60 per 8-byte block; register allocation differs (62.9 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BD020` | 104 | 92.1 | Equivalent: small block copy with a different load/store order (92.1 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BD088` | 324 | 48.9 | Equivalent: format setup switch; the fmt 0x22 and 0xD..0x10 arms are merged differently by mwcc (48.9 %) |
+| `ig/ig_800bd20c.cpp` | `fn_800BD20C` | 64 | 87.2 | Equivalent: fn_800C866C call plus vcall 0x4C; the fn_800C866C prototype is assumed (void*) (87.2 %) |
