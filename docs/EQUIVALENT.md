@@ -5284,8 +5284,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80040e64.cpp` | `fn_80040E64` | 280 | 80.1 | stream open via fn_8003F3B0 with the failure-release path; retail also calls fn_800590E4 on the failure branch, ours does not |
 | `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
 | `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
-| `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild; equivalent control flow, retail uses different release placement and register layout (audit: aligned call fn_800590E4 vs fn_80027B7C) |
-| `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 60.6 | path fetch via vtable slot 0xCC and separator cut; retail also reads obj+0xB4 before the store |
+| `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild, different register layout. The audit's aligned call (retail fn_800590E4, ours fn_80027B7C) is harmless: retail keeps the release of the local table before its first fetch although the local is still 0 there, mwcc drops it in ours; the other 5 missing release calls are retail's separate exit copies, shared in ours |
+| `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 89.4 | path fetch via vtable slot 0xCC and separator cut; register and scheduling differences |
 | `ig/ig_80143b78.cpp` | `fn_80143B78` | 192 | 70.9 | not byte-matched, instruction schedule and register choice differ (match 70.9 pct) |
 | `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
 | `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |

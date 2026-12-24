@@ -15,7 +15,7 @@ extern "C" void fn_80041C14(igResult* out, void* obj) {
         stream, FLD(void*, FLD(void*, obj, 0x5C), 0xC));
     FLD(void*, obj, 0xB4) = path;
 
-    char* s = (char*)path;
+    char*& s = FLD(char*, obj, 0xB4); // retail reloads the field on each use
     igS32 i = (igS32)strlen(s) - 1;
     for (; i >= 0; --i) {
         if (s[i] == '/' || s[i] == '\\') {
