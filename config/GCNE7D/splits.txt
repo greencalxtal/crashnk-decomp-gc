@@ -10741,6 +10741,9 @@ main/twins/t_80125a70.cpp:
 main/twins/t_80125b94.cpp:
 	.text       start:0x80125B94 end:0x80125BE0
 
+ig/ig_80125be0.cpp:
+	.text       start:0x80125BE0 end:0x80125E54
+
 main/twins/t_80125e54.cpp:
 	.text       start:0x80125E54 end:0x80125E78
 
