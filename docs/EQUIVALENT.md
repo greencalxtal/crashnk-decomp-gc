@@ -7211,3 +7211,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003eb98.cpp` | `fn_8003EB98` | 224 | 99.5 | same calls and loop as retail (signed bound, entries from index 1, unlock on both exits); only register differences; diffcheck cannot build the thread list |
 | `ig/ig_8003ef04.cpp` | `fn_8003EF04` | 300 | 87.9 | measured: 61 of 75 retail instructions equal, 1 differ in registers, 5 in operands, 1 in opcode, 7 missing; diffcheck same |
 | `ig/ig_8003f1d8.cpp` | `fn_8003F1D8` | 288 | 84.2 | meta registration calls, arguments and stores match the asm; differs in instruction order and address materialisation; diffcheck segfaults on the meta globals |
+| `ig/ig_8003f344.cpp` | `fn_8003F344` | 108 | 99.6 | measured: 25 of 27 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F3B0` | 516 | 83.6 | measured: 75 of 129 retail instructions equal, 16 differ in registers, 22 in operands, 2 in opcode, 2 extra, 14 missing; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F5B4` | 116 | 99.7 | measured: 27 of 29 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F72C` | 280 | 0.0 | measured: 36 of 70 retail instructions equal, 19 differ in registers, 13 in operands, 2 in opcode, 147 extra; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F844` | 268 | 90.8 | measured: 44 of 67 retail instructions equal, 7 differ in registers, 12 in operands, 1 in opcode, 2 extra, 3 missing; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F950` | 136 | 99.7 | measured: 32 of 34 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003F9D8` | 140 | 99.7 | measured: 33 of 35 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_8003FA64` | 1172 | 76.0 | compared branch by branch: count setters, both field loops, record words, name and field writes, byte swaps and releases match; the two fill values are read once per element as in retail; diffcheck segfaults on the meta globals |
+| `ig/ig_8003f344.cpp` | `fn_8003FEF8` | 540 | 89.2 | measured: 86 of 135 retail instructions equal, 25 differ in registers, 12 in operands, 5 in opcode, 2 extra, 7 missing; diffcheck same |
+| `ig/ig_8003f344.cpp` | `fn_80040114` | 552 | 83.0 | compared branch by branch: reference held on the list, size, header, lengths, strings, swap of count+3 words and release match; diffcheck segfaults on the list global |
+| `ig/ig_8003f344.cpp` | `fn_8004033C` | 428 | 99.0 | measured: 88 of 107 retail instructions equal, 19 differ in registers; diffcheck same |
