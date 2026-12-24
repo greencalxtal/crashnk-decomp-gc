@@ -1065,6 +1065,9 @@ main/twins/t_800326dc.cpp:
 main/twins/t_80036cdc.cpp:
 	.text       start:0x80036CDC end:0x80036D0C
 
+ig/ig_80036d0c.cpp:
+	.text       start:0x80036D0C end:0x80036E50
+
 main/twins/t_80036e50.cpp:
 	.text       start:0x80036E50 end:0x80036E8C
 
