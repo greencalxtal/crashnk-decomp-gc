@@ -5993,3 +5993,5 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_80161ff4.cpp` | `fn_801623D8` | 200 | 92.0 | mtctr ordered after the argument loads |
 | `zlib/zlib_80161ff4.cpp` | `fn_801624A0` | 300 | 89.0 | inflate_blocks_new register and schedule differences |
 | `zlib/zlib_80161ff4.cpp` | `inflate_blocks` | 3520 | 84.1 | register allocation; strings referenced by retail symbol |
+| `zlib/zlib_80165170.cpp` | `fn_80165170` | 248 | 78.1 | register allocation and argument load order |
+| `zlib/zlib_80165170.cpp` | `fn_80165268` | 476 | 68.4 | register allocation and argument load order |
