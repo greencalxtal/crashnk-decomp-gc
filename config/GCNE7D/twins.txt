@@ -3173,6 +3173,8 @@ main/twins/t_800c4238
 main/twins/t_800c50cc
 	const_m1 fn_800C50CC
 	const_m1 fn_800C50D4
+main/twins/t_800c5108
+	create_named_18 fn_800C5108 s3=__vt__13igNamedObject s4=lbl_8020CB0C
 main/twins/t_800c51e0
 	register_metaobject fn_800C51E0 s1=fn_800C5208 s2=fn_80057158
 main/twins/t_800c5324
