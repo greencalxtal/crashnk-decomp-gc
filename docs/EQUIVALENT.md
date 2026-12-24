@@ -5310,3 +5310,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_10f450.cpp` | `fn_1_10F4EC` | 956 | 63.8 | same calls, offsets, vtable slots and branch structure; the constants are reloaded per use and the 0x250 slot address is folded into the displacement |
 | `auto/tu_10f450.cpp` | `fn_1_10F8A8` | 232 | 84.4 | same sscanf call and result scaling; the float constant loads are ordered differently |
 | `auto/tu_10f450.cpp` | `fn_1_10F990` | 144 | 86.5 | same vtable calls and loop bound; register allocation differs |
+| `auto/tu_10faa4.cpp` | `fn_1_10FAA4` | 380 | 36.0 | same stores and loop; constants are loaded into registers in a different order and the 50-entry clear loop is scheduled differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FC20` | 288 | 76.2 | same release calls, refcount and vtable calls; the 50-slot loop body is laid out differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FD40` | 512 | 73.5 | same gate, calls and loop; literal argument registers and format selection are scheduled differently |
+| `auto/tu_10faa4.cpp` | `fn_1_10FF40` | 1240 | 80.0 | same calls, vector normalisation and slot tables; the 1240-byte body uses different temporaries and register allocation |
