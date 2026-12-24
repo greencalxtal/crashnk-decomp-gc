@@ -6173,3 +6173,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_0f0fd4.cpp` | `fn_1_F1794` | 176 | 97.2 | vtable reload order differs slightly, same effects |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F1844` | 120 | 99.7 | register allocation differs, same calls |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F18BC` | 444 | 65.1 | float varargs passed as double promotion, register layout differs |
+| `auto/tu_02a6f4.cpp` | `fn_1_2A6F4` | 64 | 86.9 | li/lis order and base register differ |
+| `auto/tu_02a6f4.cpp` | `fn_1_2A734` | 124 | 95.3 | bitstream read codegen, one extra instruction |
+| `auto/tu_02a8a8.cpp` | `fn_1_2A8A8` | 64 | 79.7 | instruction scheduling of constant loads |
+| `auto/tu_02aa68.cpp` | `fn_1_2AA68` | 1180 | 96.0 | list setup loop and register allocation |
+| `auto/tu_02b22c.cpp` | `fn_1_2B22C` | 616 | 88.3 | register allocation around inlined list erase |
+| `auto/tu_02b4ac.cpp` | `fn_1_2B4AC` | 400 | 84.4 | retail keeps the dead full iterator copy |
+| `auto/tu_02b6f4.cpp` | `fn_1_2B6F4` | 560 | 79.9 | retail keeps dead vector temporaries |
+| `auto/tu_02c544.cpp` | `fn_1_2C680` | 1152 | 91.8 | stack layout of aligned locals and dead copies |
+| `auto/tu_02cbac.cpp` | `fn_1_2CBAC` | 420 | 91.1 | register allocation of iterator locals |
+| `auto/tu_02cbac.cpp` | `fn_1_2CDF4` | 1168 | 80.0 | dead vector temporaries, stack alignment, register allocation |
