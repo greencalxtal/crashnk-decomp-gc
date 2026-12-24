@@ -13400,8 +13400,14 @@ main/twins/t_801dfadc.cpp:
 main/twins/t_801dfe60.cpp:
 	.text       start:0x801DFE60 end:0x801DFEA0
 
+cri/cri_801dfea0.cpp:
+	.text       start:0x801DFEA0 end:0x801DFEA8
+
 main/twins/t_801dfea8.cpp:
 	.text       start:0x801DFEA8 end:0x801DFEC8
+
+cri/cri_801dfec8.cpp:
+	.text       start:0x801DFEC8 end:0x801E1628
 
 main/twins/t_801e2ea8.cpp:
 	.text       start:0x801E2EA8 end:0x801E2EB4

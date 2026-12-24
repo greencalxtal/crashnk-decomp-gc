@@ -5307,3 +5307,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
 | `auto/tu_2b1cb4.cpp` | `fn_1_2B1CB4` | 852 | 31.6 | retail unrolls the copy loops by four (213 insns vs 130 here) and keeps a dead running max in r28; PSQ save of f31 and the paired-single prologue make diffcheck untestable |
+| `cri/cri_801dfec8.cpp` | `mwPlyGetHdrInf` | 516 | 65.2 | strings are literals instead of lbl_801ED0xx; out buffer copied by loop; branch order differs; same calls and stores |
+| `cri/cri_801dfec8.cpp` | `MWSFCRE_DestroySfd` | 384 | 94.7 | teardown shared with fn_801E05B8 as an inline helper; literal strings; register save style differs |
+| `cri/cri_801dfec8.cpp` | `fn_801E02F4` | 708 | 59.7 | alloc/free helpers inlined differently; literal strings |
+| `cri/cri_801dfec8.cpp` | `fn_801E05B8` | 4208 | 81.4 | literal strings and FP constants; zero and copy loops unrolled differently; retail r4 at fn_801DF184 calls is a leftover value |
