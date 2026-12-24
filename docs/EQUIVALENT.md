@@ -7370,3 +7370,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a29cc.cpp` | `fn_801A2C4C` | 356 | 65.1 | measured: 58 of 89 retail instructions equal, 11 differ in registers, 9 in operands, 6 in opcode, 16 extra, 5 missing; diffcheck same |
 | `ig/ig_80036d0c.cpp` | `fn_80036D40` | 136 | 97.1 | measured: 33 of 34 retail instructions equal, 1 missing; diffcheck same |
 | `ig/ig_80036d0c.cpp` | `fn_80036DC8` | 136 | 97.1 | measured: 33 of 34 retail instructions equal, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036F38` | 60 | 56.7 | measured: 8 of 15 retail instructions equal, 3 differ in registers, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036F94` | 60 | 56.7 | measured: 8 of 15 retail instructions equal, 3 differ in registers, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80036e8c.cpp` | `fn_80036FF0` | 52 | 98.5 | measured: 10 of 13 retail instructions equal, 3 differ in registers; diffcheck same |

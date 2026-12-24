@@ -1071,6 +1071,9 @@ ig/ig_80036d0c.cpp:
 main/twins/t_80036e50.cpp:
 	.text       start:0x80036E50 end:0x80036E8C
 
+ig/ig_80036e8c.cpp:
+	.text       start:0x80036E8C end:0x80037090
+
 main/twins/t_80037090.cpp:
 	.text       start:0x80037090 end:0x800370A0
 
