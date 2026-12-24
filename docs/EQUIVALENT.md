@@ -6388,3 +6388,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_af964.cpp` | `fn_1_B0230` | 1752 | 41.8 | retail keeps dead vector copies on the stack and holds the up vector in registers; same calls, branches and float math |
 | `rel/rel_af964.cpp` | `fn_1_B0908` | 2512 | 55.1 | retail keeps dead vector copies on the stack and holds the up and right vectors in registers; the shot retail scales by 0 uninitialised when reversing is set to 0; same calls, branches and float math |
 | `rel/rel_af964.cpp` | `fn_1_B12D8` | 972 | 58.8 | retail keeps dead vector copies on the stack, register allocation and load order differ; same calls, branches and float math |
+| `auto/tu_28ac68.cpp` | `fn_1_28AC68` | 100 | 47.0 | retail saves the unused out pointer in a callee register |
+| `auto/tu_28ac68.cpp` | `fn_1_28ACCC` | 564 | 91.2 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28AF00` | 64 | 81.2 | retail saves the unused out pointer in r31 |
+| `auto/tu_28ac68.cpp` | `fn_1_28B16C` | 3628 | 82.0 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28BF98` | 836 | 69.6 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C2DC` | 240 | 77.6 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C3CC` | 584 | 61.9 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C614` | 64 | 43.2 | retail does not fuse the multiply-adds |
+| `auto/tu_28ac68.cpp` | `fn_1_28C654` | 72 | 72.7 | retail keeps the base pointer in r6 before computing the three vertex addresses |
+| `auto/tu_28ac68.cpp` | `fn_1_28C69C` | 404 | 52.1 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
