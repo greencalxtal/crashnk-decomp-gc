@@ -49,25 +49,37 @@ def ensure_slot(name):
     return path
 
 
-def release_branch(branch, keep):
-    """Detach any other worktree that still has `branch` checked out."""
-    cur = None
+def release_branch(branch, keep, slots_only=False):
+    """Detach the other worktrees that have `branch` checked out; returns the ones that still hold it."""
+    cur, held = None, []
+    slots = {d.resolve() for d in (SLOTS_DIR, LEGACY_SLOTS) if d}
     for line in git(["worktree", "list", "--porcelain"]).splitlines():
         if line.startswith("worktree "):
             cur = line[9:]
         elif line == f"branch refs/heads/{branch}" and cur and Path(cur) != Path(keep):
+            if slots_only and Path(cur).resolve().parent not in slots:
+                held.append(cur)      # a session's worktree: not ours to move
+                continue
             git(["checkout", "-q", "--detach"], cwd=cur, check=False)
+            if git(["branch", "--show-current"], cwd=cur, check=False) == branch:
+                held.append(cur)      # e.g. an unresolved merge there
+    return held
 
 
-def prepare_branch(path, branch, fresh):
+def prepare_branch(path, branch, fresh, copy=None):
+    """Check `branch` out in the slot; returns the branch used, `copy` if another worktree keeps `branch`."""
     git(["reset", "--hard", "-q"], cwd=path)
     git(["clean", "-fdq"], cwd=path)          # ignored files (build/, orig links) stay
     if fresh:
         git(["checkout", "-q", "-B", branch, "origin/main"], cwd=path)
+    elif release_branch(branch, path, slots_only=True):
+        git(["checkout", "-q", "-B", copy, branch], cwd=path)
+        log(f"{branch} is checked out elsewhere: retrying on the copy {copy}")
+        branch = copy
     else:
-        release_branch(branch, path)
         git(["checkout", "-q", branch], cwd=path)
     sh(["python3", "configure.py"], cwd=path, timeout=600)
+    return branch
 
 
 def command(job, prompt_file, brief_file):
@@ -87,7 +99,9 @@ def command(job, prompt_file, brief_file):
 
 def launch(con, job):
     path = ensure_slot(job["slot"])
-    prepare_branch(path, job["branch"], fresh=job["kind"] in ("decomp", "task"))
+    job["branch"] = prepare_branch(path, job["branch"], job["kind"] in ("decomp", "task"), f"factory/j{job['id']}")
+    con.execute("update jobs set branch=? where id=?", (job["branch"], job["id"]))
+    con.commit()
     cards = STATE / "cards"
     cards.mkdir(parents=True, exist_ok=True)
     prompt = cards / f"j{job['id']}.md"
