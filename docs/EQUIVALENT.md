@@ -5670,3 +5670,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b5e3c.cpp` | `fn_1_B5E3C` | 200 | 68.5 | register use and store order differ from retail |
 | `auto/tu_0b5e3c.cpp` | `fn_1_B5F04` | 144 | 84.9 | store order and branch layout differ from retail |
 | `auto/tu_0b5e3c.cpp` | `fn_1_B5FBC` | 424 | 32.7 | bit writes as a loop, not the retail shifts (diffcheck same) |
+| `auto/tu_0b6528.cpp` | `fn_1_B6528` | 296 | 0.0 | copy and branch layout differ from retail |
+| `auto/tu_0b6528.cpp` | `fn_1_B6650` | 244 | 7.0 | the scale and blend loops are scheduled differently (diffcheck same) |
