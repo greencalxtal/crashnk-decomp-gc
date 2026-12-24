@@ -273,17 +273,17 @@ int fn_801D66D4(void* self) {
     return 0;
 }
 
-void fn_801D6750(void* self) {
+int fn_801D6750(void* self) {
     if (fn_801CFB04(self) != 0) {
-        fn_801CFBFC(0, 0xff000131);
-        return;
+        return fn_801CFBFC(0, 0xff000131);
     }
     if (FI(self, 0x48) != 1) recreate(self);
-    close_player(self);
+    int r = close_player(self);
     void** tab = (void**)(lbl_80280C3C + 0x204);
     for (int i = 0; i < 8; i++) {
         if (tab[i] == self) tab[i] = 0;
     }
+    return r;
 }
 
 void fn_801D6A98(void* self, int delta, int arg) {
