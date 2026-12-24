@@ -8370,7 +8370,10 @@ rel/twins/t_10a180.cpp:
 	.bss        start:0x000448D8 end:0x00044A04
 
 auto/tu_10a1b0.cpp:
-	.text       start:0x0010A1B0 end:0x0010ACE8
+	.text       start:0x0010A1B0 end:0x0010A4D0
+
+auto/tu_10a4d0.cpp:
+	.text       start:0x0010A4D0 end:0x0010ACE8
 
 rel/twins/t_10ace8.cpp:
 	.text       start:0x0010ACE8 end:0x0010AD5C
