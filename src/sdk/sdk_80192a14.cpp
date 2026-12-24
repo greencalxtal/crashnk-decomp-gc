@@ -2,7 +2,9 @@
 // Source: doldecomp/dolsdk2004 src/gx/GXPixel.c.
 
 #include <dolphin/gx.h>
+extern "C" {
 #include <dolphin/gx/__gx.h>
+}
 
 extern "C" void GXSetFieldMask(u8 odd_mask, u8 even_mask) {
     u32 reg = 0;
