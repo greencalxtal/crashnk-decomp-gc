@@ -5856,3 +5856,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ce294.cpp` | `fn_801CE3C4` | 48 | 89.2 | boolean lowering differs |
 | `cri/cri_801ce450.cpp` | `fn_801CE450` | 308 | 43.9 | loop and field stores ordered differently from retail |
 | `cri/cri_801ce450.cpp` | `fn_801CE584` | 752 | 90.8 | scan helper shares one copy loop, register allocation differs |
+| `cri/cri_801cef80.cpp` | `fn_801CEF80` | 244 | 86.1 | register allocation differs |
+| `cri/cri_801cef80.cpp` | `fn_801CF074` | 52 | 60.7 | branch layout differs |
+| `cri/cri_801cef80.cpp` | `fn_801CF0A8` | 40 | 59.0 | branch layout differs |
