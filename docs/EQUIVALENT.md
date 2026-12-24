@@ -5498,3 +5498,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c0804.cpp` | `fn_1_C1010` | 1312 | 89.1 | mwcc lowers the 22-way switch to a compare tree, not the jump table, and reorders the 19/20/10 selects; 328 vs 319 insns, same stores and calls |
 | `ig/ig_8013e848.cpp` | `fn_8013E848` | 120 | 50.2 | retail keeps the table base in r31 and the count in r29 (frame 0x20, _savegpr_29); the C variants tried (base local first or after meta) gave register swaps and a different frame; equivalent C |
 | `auto/tu_04dac4.cpp` | `fn_1_4DAC4` | 1476 | 78.1 | register allocation differs (r27/r28/r31/r30 swaps, about 115 register swaps), and the always-true addic. null tests on arg0+0x90 and arg0+0x7C are dropped; the L==NULL and holder==NULL paths are gated (retail would fault there) |
+| `auto/tu_04e0e8.cpp` | `fn_1_4E0E8` | 220 | 90.9 | register allocation and branch layout differ from retail |
+| `auto/tu_04e0e8.cpp` | `fn_1_4E1C4` | 288 | 53.9 | register allocation and iterator copy layout differ from retail |
