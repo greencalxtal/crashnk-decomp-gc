@@ -7277,3 +7277,8 @@ near zero even for identical instruction sequences.
 | `png/png_8015fcd4.cpp` | `fn_80160F3C` | 244 | 96.6 | measured: 52 of 61 retail instructions equal, 6 in operands, 1 in opcode, 2 missing; diffcheck same |
 | `auto/tu_2f225c.cpp` | `fn_1_2F225C` | 88 | 50.4 | measured: 10 of 22 retail instructions equal, 5 differ in registers, 5 in opcode, 1 extra, 2 missing; diffcheck same |
 | `auto/tu_2f2748.cpp` | `fn_1_2F2748` | 276 | 95.0 | measured: 38 of 69 retail instructions equal, 6 differ in registers, 22 in operands, 3 missing; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F1E90` | 148 | 94.6 | measured: 16 of 37 retail instructions equal, 21 differ in registers; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F1F24` | 420 | 34.2 | same 3x4 product written as a 4-column loop over a plain stack array (retail unrolls it two columns per pass with paired-single register saves); out[0..8] copied before a[9..11] are added, term order checked against the asm |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F20C8` | 76 | 97.9 | measured: 11 of 19 retail instructions equal, 8 differ in registers; diffcheck same |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F2114` | 192 | 73.2 | same quaternion to 3x3 expansion; all nine outputs and their product pairs checked against the asm, differs in scheduling and register saves |
+| `auto/tu_2f1e90.cpp` | `fn_1_2F21D4` | 136 | 62.0 | measured: 8 of 34 retail instructions equal, 16 differ in registers, 7 in opcode, 1 extra, 3 missing; diffcheck same |
