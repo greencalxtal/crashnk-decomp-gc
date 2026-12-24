@@ -6444,3 +6444,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CFAC4` | 568 | 71.1 | loop body scheduling |
+| `ig/ig_800d442c.cpp` | `fn_800D442C` | 288 | 25.6 | retail keeps p0..p2 in stack temps, scheduling differs |
+| `ig/ig_800d442c.cpp` | `fn_800D454C` | 552 | 0.0 | emitter loop, register allocation differs |
+| `ig/ig_800d442c.cpp` | `fn_800D4774` | 336 | 32.0 | same as fn_800D442C with o2 (scheduling differs) |
+| `ig/ig_800d4afc.cpp` | `fn_800D4AFC` | 408 | 72.9 | retail reuses r28 for f and reloads no lbl addresses; 120 vs 102 instructions |
+| `ig/ig_800d4ca4.cpp` | `fn_800D4D00` | 396 | 89.9 | destructor null checks (addic.) not reproduced |
+| `ig/ig_800d5024.cpp` | `fn_800D5024` | 680 | 86.8 | retail reloads lbl globals per field; register order and temps differ (76.7% exact) |
