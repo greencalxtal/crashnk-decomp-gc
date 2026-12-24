@@ -7295,3 +7295,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_042d64.cpp` | `fn_1_42D64` | 140 | 87.3 | measured: 25 of 35 retail instructions equal, 8 differ in registers, 2 in operands, 4 extra; diffcheck same |
 | `auto/tu_042ffc.cpp` | `fn_1_42FFC` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
 | `auto/tu_040d10.cpp` | `fn_1_40D10` | 1160 | 81.4 | compared with retail branch by branch: same calls in the same order, vtable slots 0x74 and 0x90, vector and projection arguments, ref release order; inlined refcount code and register allocation differ |
+| `auto/tu_041368.cpp` | `fn_1_41368` | 764 | 89.4 | compared with retail: same line-split loop (escape n/N or last char), position vector, ref releases and calls; register allocation differs |
