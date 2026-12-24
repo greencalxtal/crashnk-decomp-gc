@@ -7128,3 +7128,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0794b0.cpp` | `fn_1_794B0` | 260 | 99.1 | r4/r5 allocation differs; same iterator loop (mask/type filter, end test) counting each node |
 | `auto/tu_0797c4.cpp` | `fn_1_797C4` | 328 | 97.3 | address register order for lbl_1_bss_E78; same calls, rows, stores and release through the reader first word |
 | `auto/tu_079920.cpp` | `fn_1_79920` | 2124 | 90.0 | register allocation, shorter iterator/reload code; compared by branch: finish-time early return, two push_fronts, 17-slot fill, weighted pick from slot 16 down, removal from three lists, second pick below the first |
+| `ig/ig_801100c8.cpp` | `fn_801100F4` | 100 | 99.6 | measured: 23 of 25 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_801100c8.cpp` | `fn_80110158` | 1876 | 88.7 | measured: 278 of 469 retail instructions equal, 53 differ in registers, 108 in operands, 11 in opcode, 24 extra, 19 missing; diffcheck same |
+| `ig/ig_801100c8.cpp` | `fn_801108B4` | 264 | 32.2 | measured: 18 of 66 retail instructions equal, 12 differ in registers, 3 in operands, 28 in opcode, 5 missing; diffcheck same |
