@@ -6229,3 +6229,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801254f4.cpp` | `fn_80125594` | 204 | 99.7 | register allocation of the old count (r30, retail r31); same instructions |
 | `ig/ig_801254f4.cpp` | `fn_80125890` | 80 | 99.5 | operand order of the count comparison (cmpw r0,r4 for cmpw r4,r0); same equality test |
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
+| `ig/ig_800b9440.cpp` | `fn_800B9440` | 156 | 73.2 | retail computes the base address and the meta pointer in a different order and reuses r30 across calls; GC/2.7 emits 4 extra address words (+4 instructions) |
