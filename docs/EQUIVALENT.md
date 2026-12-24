@@ -5310,3 +5310,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800eaedc.cpp` | `fn_800EAEDC` | 524 | 96.8 | retail passes only the high half of lbl_80213080 as the name argument of fn_80056B18 (kept as is); load and store order differ slightly |
 | `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | retail reads the type-table offset before testing the object and passes a NULL object to fn_800EB40C; C reads the field only for a valid object (returns 0 for NULL); register allocation differs |
 | `ig/ig_800eb340.cpp` | `fn_800EB40C` | 532 | 78.1 | register allocation and branch layout differ; the same release sequence |
+| `ig/ig_800ea480.cpp` | `fn_800EA480` | 84 | 77.6 | same reversed vec3 copy loop; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA4D4` | 668 | 91.9 | same flag tests and vtable begin/end sequence; register allocation and the manager reloads differ |
+| `ig/ig_800ea480.cpp` | `fn_800EA770` | 460 | 83.3 | same call sequence; register allocation differs |
+| `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.4 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
