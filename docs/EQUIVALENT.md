@@ -6163,7 +6163,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0f060c.cpp` | `fn_1_F0D84` | 536 | 61.3 | lap shift loop and float register use differ; same result |
 | `auto/tu_0f060c.cpp` | `fn_1_F0F9C` | 44 | 75.8 | zero constant hoisted by retail, 82 % exact |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F0FD4` | 252 | 99.9 | one register choice differs, same calls |
-| `auto/tu_0f0fd4.cpp` | `fn_1_F10D0` | 128 | 54.2 | arg setup order and register use differ, same calls |
+| `auto/tu_0f0fd4.cpp` | `fn_1_F10D0` | 128 | 90.0 | one extra addi before the lbl_1_bss_1E6F0 load, same calls; diffcheck DIFF (trial 2, v == 0) is a harness artefact: the function is void and compares only the leftover r3 (retail still self, ours v = 0) |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F121C` | 56 | 99.3 | register allocation differs, same calls |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F1254` | 372 | 94.4 | vtable state machine same, FP constant loads differ |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F13C8` | 164 | 78.7 | call order same, register reuse differs |

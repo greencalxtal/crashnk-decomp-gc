@@ -84,11 +84,10 @@ extern "C" void fn_1_F0FD4(char* self) {
 }
 
 extern "C" void fn_1_F10D0(char* self) {
-    char buf[0x40];
+    char buf[0x32];
     u32 v = lbl_1_bss_1E6F0;
     if (v != 0) {
-        s32 sec = fn_1_7D448(v);
-        fn_1_13A2DC((u8*)buf, 0x32, lbl_1_data_13EB8, fn_1_7D460(v), sec);
+        fn_1_13A2DC((u8*)buf, 0x32, lbl_1_data_13EB8, fn_1_7D460(v), fn_1_7D448(v));
         fn_1_EDD8C(self, buf);
     }
 }
