@@ -5488,3 +5488,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d6edc.cpp` | `fn_801D7198` | 1352 | 70.7 | mwcc layout of the nested gate/fallback branches differs from retail (register and branch order); same calls and state writes |
 | `cri/cri_801d6edc.cpp` | `fn_801D76E0` | 900 | 82.2 | mwcc compiles the r31 switch as a compare chain, retail uses a different branch order; same calls and state writes |
 | `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |
+| `ig/ig_80019768.cpp` | `fn_80019768` | 580 | 76.8 | same calls, slots, refcount sequence and lock bit; retail keeps the hidden result and q in r30/r29 with a 0x30 frame and two extra temp copies, ours schedules them differently (138 vs 145 insns, register swaps only) |
