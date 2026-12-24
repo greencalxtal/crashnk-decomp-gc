@@ -6439,3 +6439,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a1844.cpp` | `fn_1_A1B60` | 120 | 99.7 | register use differs |
 | `auto/tu_0a1844.cpp` | `fn_1_A1BD8` | 348 | 56.8 | u32-to-float done as a plain cast, scheduling differs |
 | `auto/tu_0a1844.cpp` | `fn_1_A1D34` | 248 | 71.0 | u32-to-float done as a plain cast, scheduling differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A1E5C` | 272 | 93.7 | scheduling of the calls differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A1F6C` | 152 | 87.8 | scheduling of the calls differs |
+| `auto/tu_0a1e5c.cpp` | `fn_1_A2004` | 176 | 98.5 | scheduling of the calls differs |
