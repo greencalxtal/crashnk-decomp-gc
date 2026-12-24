@@ -4,10 +4,10 @@
 
 #define FI(p, off) (*(int*)((char*)(p) + (off)))
 #define FP(p, off) (*(void**)((char*)(p) + (off)))
+#define FU(p, off) (*(unsigned*)((char*)(p) + (off)))
 #define P2I(p) ((int)(unsigned long)(p))
 
 extern "C" {
-void* memcpy(void*, const void*, unsigned long);
 void fn_801B0964(void* dst, const void* src, int n);
 int fn_801D0008(void* self);
 void* fn_801DDFFC(int a, int b);
@@ -33,10 +33,11 @@ extern "C" void fn_801CF6E4(void* self) {
 
 extern "C" void fn_801CF738(void* self) {
     char* p;
+    int i;
     if (FP(self, 0x2908) == 0) return;
     p = fn_801D0008(self) > 0 ? 0 : (char*)FP(self, 0x2908) + 0xC;
     if (p == 0) return;
-    memcpy((char*)self + 0x78, p, 0x894);
+    for (i = 0; i < 549; i++) FU(self, 0x78 + i * 4) = ((unsigned*)p)[i];
     fn_801CF6E4((char*)self + 0x78);
     state_sync((char*)self);
 }
@@ -44,6 +45,7 @@ extern "C" void fn_801CF738(void* self) {
 extern "C" int fn_801CF7E4(void* self, const void* src, int size) {
     char* e = (char*)self;
     int n;
+    int i;
     char* p;
     if (FI(e, 0x78) != 0) return 0;
     n = size < 0x800 ? size : 0x800;
@@ -53,7 +55,9 @@ extern "C" int fn_801CF7E4(void* self, const void* src, int size) {
     state_sync(e);
     if (FP(e, 0x2908) == 0) return 1;
     p = fn_801D0008(e) > 0 ? 0 : (char*)FP(e, 0x2908) + 0xC;
-    if (p != 0) memcpy(p, e + 0x78, 0x894);
+    if (p != 0) {
+        for (i = 0; i < 549; i++) ((unsigned*)p)[i] = FU(e, 0x78 + i * 4);
+    }
     return 1;
 }
 
