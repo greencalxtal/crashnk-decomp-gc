@@ -5407,3 +5407,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BABD0` | 424 | 0.0 | retail keeps the constants in callee-saved registers and reuses them for store pairs; ours materialises each halfword, so register allocation and schedule differ, stores are identical (diffcheck same) |
 | `cri/cri_801babd0.cpp` | `fn_801BAD78` | 988 | 13.0 | retail unrolls the head and tail stores and uses register reuse; ours writes the 16-entry blocks with counted loops, stores are identical (diffcheck same) |
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
+| `ig/ig_80151680.cpp` | `fn_80151680` | 376 | 96.6 | the first fn_80056674 field pointer is kept in a different callee-saved register and the table address is rematerialised for the first call (3 extra lis/addi) |
