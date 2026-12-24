@@ -6472,3 +6472,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d84a4.cpp` | `fn_800D8A2C` | 168 | 2.9 | bit masks written in C, not retail rlwinm order |
 | `ig/ig_800d84a4.cpp` | `fn_800D8AD4` | 112 | 0.0 | flags arg passed through to fn_800D8A2C, codegen differs |
 | `ig/ig_800d84a4.cpp` | `fn_800D8B44` | 460 | 46.6 | loop layout differs, same effects |
+| `ig/ig_800d7f3c.cpp` | `fn_800D7F3C` | 212 | 96.2 | refcount release of the helper field is written inline, register choice differs |

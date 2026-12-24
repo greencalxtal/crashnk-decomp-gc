@@ -8851,6 +8851,9 @@ main/twins/t_800d7eec.cpp:
 main/twins/t_800d7efc.cpp:
 	.text       start:0x800D7EFC end:0x800D7F3C
 
+ig/ig_800d7f3c.cpp:
+	.text       start:0x800D7F3C end:0x800D8010
+
 main/twins/t_800d8010.cpp:
 	.text       start:0x800D8010 end:0x800D8038
 
