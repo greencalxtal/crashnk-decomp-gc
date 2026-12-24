@@ -23,7 +23,7 @@ igS32 fn_80056A68(void* self);
 void* fn_800569BC(void* self, igS32 target);
 void* fn_801361E0(void* t, void* value, void* fn);
 igS32 fn_801362B8(void* a, void* b);
-void fn_800FB148(void* self, igS32 idx, igU8 flag);
+void fn_800FB148(void* self, igS32 idx, igS32 flag); // uses the low byte
 igU8 fn_800FB188(void* self);
 }
 
@@ -79,7 +79,7 @@ extern "C" void fn_800FB27C(void* self, void* other) {
     if (n > 8)
         n = 8;
     for (igS32 i = 0; i < n; i++)
-        fn_800FB148(self, i, (igU8)fn_800F7650(key, ((igS32*)*(void**)(list + 0x10))[i]));
+        fn_800FB148(self, i, fn_800F7650(key, ((igS32*)*(void**)(list + 0x10))[i]));
 }
 
 extern "C" void fn_800FB310(void* self, void* other) {
