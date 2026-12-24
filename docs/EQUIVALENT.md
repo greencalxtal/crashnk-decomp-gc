@@ -6742,3 +6742,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
+| `auto/tu_122cd8.cpp` | `fn_1_122CD8` | 108 | 84.3 | below threshold 84.3 %, entry argument order not yet exact |
+| `auto/tu_122cd8.cpp` | `fn_1_122D44` | 876 | 61.5 | below threshold 61.5 %, loop/switch shape from asm not reproduced |
+| `auto/tu_122cd8.cpp` | `fn_1_1230B0` | 180 | 73.1 | below threshold 73.1 %, register allocation differs |
+| `auto/tu_122cd8.cpp` | `fn_1_123164` | 204 | 52.6 | below threshold 52.6 %, flag test order differs from asm |
