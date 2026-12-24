@@ -5785,3 +5785,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
 | `auto/tu_103380.cpp` | `fn_1_103380` | 560 | 83.2 | candidate tail moved to pickVoice (shared with fn_1_1035B0); retail register/loop layout not reproduced |
 | `auto/tu_103380.cpp` | `fn_1_1035B0` | 612 | 78.9 | shared pickVoice tail; position gate written as a float expression with retail operand order; retail loop layout not reproduced |
+| `auto/tu_103858.cpp` | `fn_1_103858` | 128 | 91.4 | retail keeps the index in a register across strcmp; C loop is equivalent |
+| `auto/tu_103858.cpp` | `fn_1_1038D8` | 240 | 87.1 | whitespace shift loop and sscanf argument order as retail; retail register use not reproduced |
