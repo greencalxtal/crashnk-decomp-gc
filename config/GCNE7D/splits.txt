@@ -13500,6 +13500,9 @@ main/twins/t_801af8f8.cpp:
 main/twins/t_801afaa8.cpp:
 	.text       start:0x801AFAA8 end:0x801AFAAC
 
+ig/ig_801afaac.cpp:
+	.text       start:0x801AFAAC end:0x801AFAF4
+
 ig/igMeta_801AFAF4.cpp:
 	.text       start:0x801AFAF4 end:0x801AFB20
 
