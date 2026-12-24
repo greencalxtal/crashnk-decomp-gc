@@ -6583,3 +6583,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ace04.cpp` | `fn_801ADCB0` | 1772 | 72.4 | inlined helpers laid out differently |
 | `ig/ig_800c2178.cpp` | `fn_800C21B4` | 36 | 75.0 | register choice and load order only |
 | `ig/ig_800c2b58.cpp` | `fn_800C2B58` | 344 | 96.1 | retail reloads the zero constant into r0 per store, ours keeps it in a saved register |
+| `ig/ig_800c2d0c.cpp` | `fn_800C2D68` | 280 | 70.1 | register allocation of the second this pointer |
