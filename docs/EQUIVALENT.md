@@ -6382,3 +6382,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ce580.cpp` | `fn_800CE580` | 2368 | 66.2 | large sampler, operand order and spills differ |
 | `ig/ig_800ce580.cpp` | `fn_800CEEC0` | 628 | 73.7 | switch lowered as compare chain |
 | `ig/ig_800ce580.cpp` | `fn_800CF134` | 128 | 90.3 | refcount order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF1C4` | 148 | 88.9 | order of release and clear |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF264` | 88 | 99.5 | argument register order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF2BC` | 176 | 45.5 | table index arithmetic order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF36C` | 248 | 77.5 | release order |
