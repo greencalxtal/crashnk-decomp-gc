@@ -7206,3 +7206,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800a1b38.cpp` | `fn_800A1EBC` | 236 | 73.6 | measured: 24 of 59 retail instructions equal, 11 differ in registers, 12 in operands, 12 in opcode, 2 extra; diffcheck same |
 | `ig/ig_800a1b38.cpp` | `fn_800A2024` | 124 | 71.6 | measured: 15 of 31 retail instructions equal, 6 differ in registers, 4 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_800a1b38.cpp` | `fn_800A211C` | 156 | 95.5 | measured: 16 of 39 retail instructions equal, 23 differ in registers; diffcheck same |
+| `ig/ig_800a16e8.cpp` | `fn_800A16E8` | 712 | 17.7 | paired singles are only the f23..f31 saves; same eight corners (all sums of the three scaled axes), min/max reset to +-FLT_MAX and grown per corner; loops are not unrolled as in retail |
