@@ -121,3 +121,57 @@ extern "C" void fn_1_2BD40(void* unused, void* obj) {
         break;
     }
 }
+
+// fn_1_2B954 (0x2B954, 336 B): release each flagged 0x20-byte record of self (8 of
+// them, flag at +0x1C, id at +0x20), drain the list at self+0x18 through the
+// object held by lbl_1_bss_2C320 / lbl_1_bss_48F78, then clear state+0x124.
+struct Out2B954 {
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned char d;
+};
+
+extern "C" void fn_1_2DA04(void* self, int idx);
+extern "C" int fn_1_274D8(void* self, int idx);
+extern "C" void fn_1_27410(void* self, int idx, int a, int b);
+extern "C" void fn_1_2B63C(void* out, int a, int b, int c);
+extern "C" void fn_1_AE978(void* list, void* arg);
+extern "C" void fn_1_1698AC(void* a, void* b);
+extern "C" void fn_1_2B4AC(void* list, void* iter);
+extern "C" void fn_1_2B4A0(void* out, void* in);
+extern "C" void* lbl_1_bss_8904;
+extern "C" void* lbl_1_bss_2C320;
+extern "C" void* lbl_1_bss_48F78;
+
+extern "C" void fn_1_2B954(void* self) {
+    unsigned char* p = (unsigned char*)self;
+    for (int i = 0; i < 8; i++) {
+        unsigned char* rec = p + i * 0x20;
+        if (rec[0x1C] != 0) {
+            int id = *(int*)(rec + 0x20);
+            fn_1_2DA04(self, id);
+            int flag = fn_1_274D8(lbl_1_bss_8904, id);
+            fn_1_27410(lbl_1_bss_8904, id, 0, flag);
+        }
+    }
+
+    Out2B954 o;
+    fn_1_2B63C(&o, *(int*)(p + 0x18), -1, 0xff);
+    for (;;) {
+        // shortcut: fn_1_2B4A0 is read only through its first word here; the 8-byte buffer is a guess at its output size
+        unsigned int t8[2];
+        fn_1_2B4A0(t8, (void*)(unsigned long)o.a);
+        if (t8[0] == o.b) {
+            break;
+        }
+        // each call reloads *(o.b + 8) from memory, as the retail code does
+        fn_1_AE978(lbl_1_bss_2C320, *(void**)((unsigned char*)(unsigned long)o.b + 8));
+        fn_1_1698AC(lbl_1_bss_48F78, *(void**)((unsigned char*)(unsigned long)o.b + 8));
+        void* obj = *(void**)((unsigned char*)(unsigned long)o.b + 8);
+        void (*m)(void*) = *(void (**)(void*))((unsigned char*)*(void**)((unsigned char*)obj + 4) + 0x24);
+        m(obj);
+        fn_1_2B4AC(*(void**)(p + 0x18), &o);
+    }
+    *(unsigned int*)((unsigned char*)lbl_1_bss_27C0 + 0x124) = 0;
+}

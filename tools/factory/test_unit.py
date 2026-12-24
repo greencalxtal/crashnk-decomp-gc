@@ -68,6 +68,7 @@ assert unit.set_matching(conf, "auto/a.cpp", True).startswith('Object(Matching, 
 symbols = {"a": [], "fn_1__Fv": [], "get__3FooFv": []}
 funcs = [(n, 8, pct) for n, pct in (("a", 0), ("Foo::get", 0), ("fn_1", 100), ("gone", 0), ("sinit", 100))]
 assert unit.not_in_object(funcs, symbols) == ["fn_1", "gone"]
+real = unit.run, unit.ROOT
 calls = []
 unit.build = lambda *flags: True
 unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
@@ -92,6 +93,44 @@ def message(fn, *args):
         return str(e.code)
     return ""
 
+
+# two units added, one done: the commit holds only its entry and its carve
+unit.run, unit.ROOT = real
+with tempfile.TemporaryDirectory() as tmp:
+    unit.ROOT = Path(tmp)
+    rel_splits = "config/GCNE7D/splits_rel.txt"
+
+    def put(path, text):
+        (unit.ROOT / path).parent.mkdir(parents=True, exist_ok=True)
+        (unit.ROOT / path).write_text(text)
+
+    base = splits(auto(0x1000, 0x1400))
+    conf = 'x = [\n    Equivalent("rel/z.cpp"),\n]\n'
+    put("configure.py", conf)
+    put(rel_splits, base)
+    unit.git("init", "-q")
+    unit.git("config", "user.name", "t")
+    unit.git("config", "user.email", "t@t")
+    unit.git("add", ".")
+    unit.git("commit", "-q", "-m", "base")
+    a, b = "rel/rel_1100.cpp", "rel/rel_1200.cpp"
+    both = unit.carve(unit.carve(base, a, 0x1100, 0x1200), b, 0x1200, 0x1300)
+    put(rel_splits, both)
+    put("configure.py", unit.register(unit.register(conf, a), b))
+    put("src/" + a, "a\n")
+    put("src/" + b, "b\n")
+    assert unit.commit(a, "src/" + a, "a", [])
+    assert unit.git("show", "HEAD:" + rel_splits) == unit.carve(base, a, 0x1100, 0x1200)
+    assert unit.git("show", "HEAD:configure.py") == unit.register(conf, a)
+    assert unit.git("ls-files", "src").split() == ["src/" + a]
+    assert (unit.ROOT / rel_splits).read_text() == both
+    assert unit.commit(b, "src/" + b, "b", [])
+    assert unit.git("status", "--porcelain") == ""
+    assert unit.git("show", "HEAD:" + rel_splits) == both
+
+dol_a = unit.insert(dol, "cri/b.cpp", 0x1100, 0x1200)
+dol_ab = unit.insert(dol_a, "cri/d.cpp", 0x1300, 0x1400)
+assert unit.own_splits(dol, dol_ab, "cri/b.cpp", False) == dol_a
 
 free = splits(auto(0x1000, 0x1100), auto(0x1200, 0x1400))
 assert "free but has no auto/ block" in message(unit.carve, free, "auto/tu_001100.cpp", 0x1100, 0x1200)
