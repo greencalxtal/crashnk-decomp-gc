@@ -163,6 +163,35 @@ with tempfile.TemporaryDirectory() as tmp:
     assert unit.git("rev-list", "--count", "HEAD").strip() == "4"
     assert unit.git("show", "HEAD:docs/EQUIVALENT.md") == f"| Unit |\n| `{equal}` | `fn_1300` | 8 | 50.0 | why |\n"
 
+# a commit that fails is reported after the others are committed; a unit already committed is not a failure
+with tempfile.TemporaryDirectory() as tmp:
+    unit.ROOT = Path(tmp)
+    unit.CONFIGURE, unit.EQUIVALENT = unit.ROOT / "configure.py", unit.ROOT / "docs/EQUIVALENT.md"
+    put(rel_splits, base)
+    put("configure.py", conf)
+    put("docs/EQUIVALENT.md", "| Unit |\n")
+    unit.git("init", "-q")
+    unit.git("config", "user.name", "t")
+    unit.git("config", "user.email", "t@t")
+    unit.git("add", ".")
+    unit.git("commit", "-q", "-m", "base")
+    unit.run = lambda cmd, tail=30: cmd[0] == "ninja" or real[0](cmd, tail)
+    unit.add(SimpleNamespace(dir="rel", ranges=["0x1000", "0x1100", "0x1100", "0x1200", "0x1200", "0x1300"]))
+    first, failing, last = names = [f"rel/rel_{a}.cpp" for a in ("1000", "1100", "1200")]
+    unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, 100.0)], 100.0)
+    unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200")}
+    unit.build = lambda *flags: True
+    unit.show = lambda cmd, tail=40: None
+    real_commit = unit.commit
+    unit.commit = lambda u, source, msg, trailers: u != failing and real_commit(u, source, msg, trailers)
+    left = message(unit.done, SimpleNamespace(units=names, reason=[], trailer=[]))
+    assert failing in left and first not in left and last not in left
+    assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
+    assert f'Object(Matching, "{last}")' in unit.git("show", "HEAD:configure.py")
+    # the same unit again: nothing new to commit, so it is not a failure
+    assert real_commit(first, "src/" + first, "again", [])
+    assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
+
 # the card shows the C of a solved function with the same instructions
 import card
 with tempfile.TemporaryDirectory() as tmp:
