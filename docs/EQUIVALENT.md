@@ -6240,3 +6240,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004cc98.cpp` | `fn_8004CC98` | 244 | 57.9 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004cf1c.cpp` | `fn_8004CF1C` | 296 | 95.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004d070.cpp` | `fn_8004D070` | 80 | 74.5 | same calls and stores as retail; register temporaries and branch layout differ |
+| `ig/ig_8004d0c0.cpp` | `fn_8004D0C0` | 168 | 78.9 | same calls and stores as retail; register temporaries and branch layout differ |
