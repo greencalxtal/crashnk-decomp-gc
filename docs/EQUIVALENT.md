@@ -5642,3 +5642,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_118abc.cpp` | `fn_1_118DD8` | 348 | 63.0 | same release sequence and stores, the four inline release blocks are compiled with a different register and branch layout (63.0 %) |
 | `auto/tu_118abc.cpp` | `fn_1_118F34` | 1216 | 79.4 | retail sets r4 (high half of the bss730 address, unused by the callee) before fn_8009ACD8; C leaves r4 unset. Format string addi offsets are the same data in another register order (79.4 %) |
 | `auto/tu_118abc.cpp` | `fn_1_1193F4` | 716 | 44.7 | steering step as in fn_1_1196C0: same float order, double Newton chain of three steps with the 3.0 constant; register allocation and scheduling differ (44.7 %) |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC20` | 108 | 68.7 | mwcc keeps self and the table base in the opposite callee-saved registers and adds two moves (29 vs 27 insns; calls and arguments identical) |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC8C` | 704 | 68.6 | mwcc schedules the per-mode li/cmpwi ordering differently from retail (same calls and branches, 170 vs 176 insns; register/immediate order differs) |
