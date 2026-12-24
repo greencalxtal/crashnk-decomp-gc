@@ -12805,6 +12805,10 @@ png/png_801525d8.cpp:
 main/twins/t_80152728.cpp:
 	.text       start:0x80152728 end:0x80152748
 
+png/png_80152748.cpp:
+	.text       start:0x80152748 end:0x80152D74
+	.sdata2     start:0x80298068 end:0x80298100
+
 main/twins/t_80152d74.cpp:
 	.text       start:0x80152D74 end:0x80152D7C
 
