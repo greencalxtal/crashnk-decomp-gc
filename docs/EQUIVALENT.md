@@ -5491,3 +5491,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_138e64.cpp` | `fn_1_138E64` | 140 | 79.1 | mwcc orders the count update and the handle clear differently (79 %); same effects |
 | `auto/tu_138e64.cpp` | `fn_1_138EF0` | 56 | 99.3 | vtable base register is r6 not r12 (one register swap, 99.3 %); same call |
 | `auto/tu_138e64.cpp` | `fn_1_138F28` | 56 | 77.9 | vtable base register and the struct-return buffer setup differ (78 %); same call |
+| `auto/tu_138698.cpp` | `fn_1_138698` | 200 | 97.8 | retail copies the allocation through r0 before the null test (2 instructions, 97.8 %); same effects |
+| `auto/tu_138698.cpp` | `fn_1_138760` | 144 | 69.8 | the threading loop is written as a for loop; mwcc schedules the stores and the tail store differently (69.8 %); same list |
+| `auto/tu_138698.cpp` | `fn_1_1387F0` | 144 | 92.2 | the vtable calls with an int argument are register-shuffled (92.2 %); same calls |
+| `auto/tu_138698.cpp` | `fn_1_138880` | 76 | 94.5 | mwcc puts the tail walk and the splice stores in a different order (94.5 %); same list effects |
+| `auto/tu_138698.cpp` | `fn_1_1388CC` | 88 | 92.5 | the pop and push stores are ordered differently by mwcc (92.5 %); same list effects |
