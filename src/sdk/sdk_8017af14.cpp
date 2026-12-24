@@ -2,14 +2,17 @@
 // Dolphin SDK OSExceptionInit: copies the exception vector stub into lowmem
 // for each exception (with its number patched into the stub), installs the
 // debugger integrator on first boot, and fills the default exception handlers.
-// Equivalent: written from the retail asm. The locations table sits in the
-// data at 0x8022A514 (no symbols.txt name) and is read by address.
+// Equivalent: written from the retail asm. The locations table sits at
+// lbl_8022A424 + 0xF0.
 #include "dolphin/os.h"
 #include "dolphin/db.h"
 #include "dolphin/ax.h"
 
 extern "C" {
 
+extern u32 lbl_8022A424[]; // OS.c .data; exception vector offsets at +0xF0
+extern u32* BI2DebugFlag;
+extern void** OSExceptionTable;
 extern u8 __OSEVStart[];
 extern u8 __OSEVEnd[];
 extern u32 __OSEVSetNumber[];
@@ -31,9 +34,7 @@ extern void* __OSSetExceptionHandler(u8 exception, void* handler);
 
 #define OS_EXCEPTION_COUNT 16
 #define OS_DBJUMP_POINT ((u8*)0x80000060)
-#define OS_BI2_DEBUG_FLAG (*(u32**)0x8029786C)
-#define OS_EXCEPTION_TABLE_PTR (*(void**)0x8029787C)
-#define OS_EXCEPTION_LOCATIONS ((u32*)0x8022A514)
+#define OS_EXCEPTION_LOCATIONS (&lbl_8022A424[0xF0 / 4])
 #define OS_SYNC() asm { sync }
 
 void OSExceptionInit(void)
@@ -59,7 +60,7 @@ void OSExceptionInit(void)
     }
 
     for (exc = 0; exc < OS_EXCEPTION_COUNT; exc++) {
-        u32* flag = OS_BI2_DEBUG_FLAG;
+        u32* flag = BI2DebugFlag;
 
         if (flag != 0 && *flag >= 2 && __DBIsExceptionMarked(exc)) {
             DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exc);
@@ -85,7 +86,7 @@ void OSExceptionInit(void)
         ICInvalidateRange(destAddr, handlerSize);
     }
 
-    OS_EXCEPTION_TABLE_PTR = (void*)0x80003000;
+    OSExceptionTable = (void**)0x80003000;
 
     for (exc = 0; exc < OS_EXCEPTION_COUNT; exc++) {
         __OSSetExceptionHandler((u8)exc, (void*)OSDefaultExceptionHandler);

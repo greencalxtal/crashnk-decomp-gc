@@ -15,14 +15,15 @@ extern AXPROFILE* lbl_80297858; // profile table base
 extern u32 lbl_8029785C;        // profile count
 extern u32 lbl_80297860;        // current profile index
 extern u32 lbl_80297864;        // profile table initialized flag
+extern u16 DriveInfo[];          // DVDDriveInfo; [1] is deviceCode
+extern u8* OSBootInfoPtr;        // BootInfo (lowmem pointer)
 extern u32 __OSSavedRegionEnd;
 extern u32 __OSSavedRegionStart;
 extern u32 OSGetResetCode(void);
 extern void* memset(void*, int, unsigned long);
 
-// BootInfo (lowmem pointer), DriveInfo.deviceCode and __OSDeviceCode.
-#define OS_BOOT_INFO (*(u8**)0x80297868)
-#define OS_DRIVE_DEVICE_CODE (*(u16*)0x8025D5E2)
+// DriveInfo.deviceCode and __OSDeviceCode.
+#define OS_DRIVE_DEVICE_CODE (DriveInfo[1])
 #define OS_DEVICE_CODE (*(u16*)0x800030E6)
 
 AXPROFILE* __AXGetCurrentProfile(void)
@@ -42,7 +43,7 @@ AXPROFILE* __AXGetCurrentProfile(void)
 
 u32 OSGetConsoleType(void)
 {
-    u8* bi = OS_BOOT_INFO;
+    u8* bi = OSBootInfoPtr;
     u32 type;
 
     if (bi != 0) {
