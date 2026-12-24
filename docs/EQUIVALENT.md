@@ -5990,3 +5990,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a7f0c.cpp` | `cvFsSetDefDev` | 308 | 61.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a7f0c.cpp` | `fn_801A8040` | 636 | 50.1 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a7f0c.cpp` | `fn_801A82BC` | 64 | 83.7 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8300` | 96 | 87.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8360` | 228 | 85.3 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8444` | 96 | 87.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A84A4` | 100 | 87.2 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8508` | 416 | 49.8 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A86A8` | 1064 | 63.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8AD0` | 96 | 87.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8B30` | 204 | 85.3 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8BFC` | 452 | 44.4 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8DC0` | 528 | 71.4 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a8300.cpp` | `fn_801A8FD0` | 356 | 83.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
