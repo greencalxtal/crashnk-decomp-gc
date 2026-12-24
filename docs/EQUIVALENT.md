@@ -6375,3 +6375,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `ig/ig_800d442c.cpp` | `fn_800D442C` | 288 | 25.6 | retail keeps p0..p2 in stack temps, scheduling differs |
+| `ig/ig_800d442c.cpp` | `fn_800D454C` | 552 | 0.0 | emitter loop, register allocation differs |
+| `ig/ig_800d442c.cpp` | `fn_800D4774` | 336 | 32.0 | same as fn_800D442C with o2 (scheduling differs) |
