@@ -6537,3 +6537,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_135e5c.cpp` | `fn_1_136254` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
 | `auto/tu_135e5c.cpp` | `fn_1_136294` | 256 | 84.2 | one register-allocation difference at 82 percent; not chased |
 | `auto/tu_135e5c.cpp` | `fn_1_136394` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
+| `auto/tu_107d98.cpp` | `fn_1_107D98` | 1008 | 56.5 | objdiff 56.5 percent, mwcc register allocation and float scheduling differ from retail, kept as equivalent |
+| `auto/tu_107d98.cpp` | `fn_1_108188` | 228 | 56.3 | objdiff 56.3 percent, clamp branch layout differs, kept as equivalent |
