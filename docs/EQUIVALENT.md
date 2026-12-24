@@ -5551,3 +5551,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_04e0e8.cpp` | `fn_1_4E0E8` | 220 | 90.9 | register allocation and branch layout differ from retail |
 | `auto/tu_04e0e8.cpp` | `fn_1_4E1C4` | 288 | 53.9 | register allocation and iterator copy layout differ from retail |
 | `auto/tu_04e350.cpp` | `fn_1_4E350` | 328 | 80.4 | register allocation differs from retail (loop and slot-clear order kept) |
+| `auto/tu_0e285c.cpp` | `fn_1_E285C` | 1392 | 58.9 | string literal instead of the lbl_1_data_127B8 REL symbol; mwcc keeps the flags word and the zero-fill registers (r4,r6,r8,r9) in different registers and orders the flag constants differently |
