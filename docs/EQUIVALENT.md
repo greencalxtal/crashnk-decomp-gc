@@ -2419,8 +2419,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1a0d2c.cpp` | `fn_1_1A0D2C` | 48 | 77.5 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0d2c.cpp` | `fn_1_1A0D5C` | 440 | 57.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
 | `rel/rel_1a0f44.cpp` | `fn_1_1A0F44` | 928 | 24.3 | kind-switch release: same calls/stores; the shared release helper inlines differently than retail's duplicated bodies (W7 rel-audio) |
-| `rel/rel_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 80.9 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
-| `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 63.0 | list reader + append: same calls/stores; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
+| `rel/rel_1a13f0.cpp` | `fn_1_1A13F0` | 700 | 91.9 | list reader: same calls/stores; GC/2.7 scheduling and register choices differ |
+| `rel/rel_1a13f0.cpp` | `fn_1_1A16AC` | 300 | 52.5 | append-if-absent: retail keeps the finder flag behind a stack pointer and unrolls the copy differently; bool result of slot 2 tested as a byte |
 | `rel/rel_1a1810.cpp` | `fn_1_1A1810` | 992 | 61.2 | node interpreter: same calls/stores; register allocation/scheduling differs (W7 rel-audio) |
 | `rel/rel_1a1c64.cpp` | `fn_1_1A1C64` | 184 | 97.0 | same calls/stores; register allocation differs (W7 rel-audio) |
 | `rel/rel_1a1d54.cpp` | `fn_1_1A1DB8` | 112 | 95.5 | string helpers + fixup loops: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |

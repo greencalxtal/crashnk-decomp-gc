@@ -7,7 +7,7 @@
 //     per entry reads a kind word and, by kind, 0xC/4/8 bytes or a
 //     fn_1_1B0520 word (kinds 6/7/10/11 also a trailing word) from the
 //     cursor, and calls vtable slot 3 of the list at arg0+8 with
-//     (list, &kind).
+//     (list, &entry), the 16-byte {kind, 12 data bytes} block.
 //   fn_1_1A16AC(arg0, arg1): append-if-absent on a 0x10-byte element
 //     array (same shape as fn_1_1A625C).
 //
@@ -53,6 +53,12 @@ struct Holder {
     ListObj* f8;  // 0x08
 };
 
+// What slot 3 receives: the append copies all 16 bytes (Item below).
+struct Entry {
+    s32 kind;
+    char data[0xC];
+};
+
 static inline s32 read32(Reader* r) {
     s32 v;
     memcpy(&v, r->cursor, 4);
@@ -80,62 +86,61 @@ extern "C" void fn_1_1A13F0(Holder* arg0, Reader* arg1) {
         arg0->f8 = obj;
     }
     for (s32 i = 0; i < count; i++) {
-        s32 kind = read32(arg1);
-        char buf[0x10];
-        s32 extra;
-        if ((u32)kind <= 0xC) {
-            switch (kind) {
-            case 0: {
-                char* cur = arg1->cursor;
-                memcpy(buf, cur, 0xC);
-                arg1->cursor += 0xC;
-                fn_1_1BB384(buf, cur);
-                break;
-            }
-            case 1:
-                memcpy(buf, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            case 2:
-                memcpy(buf, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            case 3:
-                memcpy(buf, arg1->cursor, 8);
-                arg1->cursor += 8;
-                break;
-            case 4:
-            case 12:
-                *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
-                break;
-            case 5:
-                *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
-                break;
-            case 6:
-                *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
-                memcpy(&extra, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            case 7:
-                *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
-                memcpy(&extra, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            case 9:
-                memcpy(buf, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            case 10:
-            case 11:
-                *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
-                memcpy(&extra, arg1->cursor, 4);
-                arg1->cursor += 4;
-                break;
-            }
+        Entry e;
+        memcpy(&e.kind, arg1->cursor, 4);
+        arg1->cursor += 4;
+        char* buf = e.data;
+        switch (e.kind) {
+        case 0: {
+            char* cur = arg1->cursor;
+            memcpy(buf, cur, 0xC);
+            arg1->cursor += 0xC;
+            fn_1_1BB384(buf, cur);
+            break;
+        }
+        case 1:
+            memcpy(buf, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
+        case 2:
+            memcpy(buf, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
+        case 3:
+            memcpy(buf, arg1->cursor, 8);
+            arg1->cursor += 8;
+            break;
+        case 4:
+        case 12:
+            *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
+            break;
+        case 5:
+            *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
+            break;
+        case 6:
+            *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
+            memcpy(buf + 4, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
+        case 7:
+            *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
+            memcpy(buf + 4, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
+        case 9:
+            memcpy(buf, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
+        case 10:
+        case 11:
+            *(s32*)buf = (s32)(u32)fn_1_1B0520(arg1);
+            memcpy(buf + 4, arg1->cursor, 4);
+            arg1->cursor += 4;
+            break;
         }
         ListObj* list = arg0->f8;
         void** vt = *(void***)((char*)list + 8);
-        ((void (*)(ListObj*, s32*))vt[3])(list, &kind);
+        ((void (*)(ListObj*, Entry*))vt[3])(list, &e);
     }
 }
 
@@ -160,7 +165,7 @@ extern "C" s32 fn_1_1A16AC(Self* self, Item* item) {
     if (self->f0 <= self->f10) return 0;
     s32 ok = 1;
     for (s32 i = 0; i < self->f10; i++) {
-        if (((int (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0x10) != 0) {
+        if (((bool (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0x10)) {
             ok = 0;
             break;
         }
