@@ -5788,3 +5788,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80112580.cpp` | `fn_801126F4` | 28 | 59.3 | register assignment of count and items differs (2 regions), equivalent |
 | `ig/ig_80112580.cpp` | `fn_80112710` | 44 | 94.5 | inlined compare of the count emitted differently (1 region), equivalent |
 | `ig/ig_80112798.cpp` | `fn_80112798` | 188 | 73.6 | retail tests (obj+8) with addic. before the inner release and keeps r30 in a different register (2 full mismatches), equivalent |
+| `ig/ig_801129ec.cpp` | `fn_801129EC` | 272 | 76.1 | retail schedules the field calls and stack vector differently (15 regions, 10 extra instructions), equivalent |

@@ -9972,6 +9972,9 @@ main/twins/t_8011287c.cpp:
 main/twins/t_801129a0.cpp:
 	.text       start:0x801129A0 end:0x801129EC
 
+ig/ig_801129ec.cpp:
+	.text       start:0x801129EC end:0x80112AFC
+
 main/twins/t_80112afc.cpp:
 	.text       start:0x80112AFC end:0x80112B0C
 
