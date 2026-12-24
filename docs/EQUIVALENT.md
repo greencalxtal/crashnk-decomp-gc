@@ -5449,3 +5449,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012682c.cpp` | `fn_8012682C` | 300 | 69.8 | retail subic. sets CR0 on the count-1 result and branches on it; C does the same subtraction and tests cnt==0 (same behaviour, different instruction shape); with p==NULL retail returns a word read from address off (uninitialised), C returns 0 |
 | `auto/tu_04c2bc.cpp` | `fn_1_4C2BC` | 296 | 61.5 | register allocation and the dead null-release code of the retail smart pointer |
 | `auto/tu_04c764.cpp` | `fn_1_4C764` | 844 | 56.0 | register allocation and load/store order of the setup struct copies |
+| `auto/tu_04cca8.cpp` | `fn_1_4CCA8` | 3364 | 82.7 | register allocation in the list setup and flag stores |
