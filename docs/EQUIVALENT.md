@@ -6239,3 +6239,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_13e864.cpp` | `fn_1_13EA38` | 284 | 96.9 | slot address computation and register allocation |
 | `auto/tu_13e864.cpp` | `fn_1_13ECE8` | 560 | 99.1 | slot address computation (lwzu vs lwz/addi) |
 | `auto/tu_13f470.cpp` | `fn_1_13F470` | 472 | 90.0 | register allocation and scheduling |
+| `auto/tu_13f804.cpp` | `fn_1_13F830` | 816 | 85.4 | base pointer and loop-copy code shape differ |
