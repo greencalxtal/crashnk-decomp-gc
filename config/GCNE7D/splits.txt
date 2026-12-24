@@ -2011,6 +2011,9 @@ ig/ig_8004e0cc.cpp:
 main/twins/t_8004e108.cpp:
 	.text       start:0x8004E108 end:0x8004E158
 
+ig/ig_8004e158.cpp:
+	.text       start:0x8004E158 end:0x8004E1C0
+
 ig/igMeta_8004E1C0.cpp:
 	.text       start:0x8004E1C0 end:0x8004E1FC
 
