@@ -6473,3 +6473,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d84a4.cpp` | `fn_800D8AD4` | 112 | 0.0 | flags arg passed through to fn_800D8A2C, codegen differs |
 | `ig/ig_800d84a4.cpp` | `fn_800D8B44` | 460 | 46.6 | loop layout differs, same effects |
 | `ig/ig_800d7f3c.cpp` | `fn_800D7F3C` | 212 | 96.2 | refcount release of the helper field is written inline, register choice differs |
+| `ig/ig_800d8d14.cpp` | `fn_800D8D14` | 612 | 69.6 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D8F78` | 356 | 79.4 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D90DC` | 108 | 92.2 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D9148` | 96 | 91.2 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D91A8` | 196 | 68.8 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D926C` | 96 | 91.2 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D92CC` | 92 | 90.9 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D9368` | 52 | 24.5 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D939C` | 68 | 76.5 | codegen differs, same loads and stores in another order |
+| `ig/ig_800d8d14.cpp` | `fn_800D93E0` | 640 | 40.5 | codegen differs, same loads and stores in another order |
