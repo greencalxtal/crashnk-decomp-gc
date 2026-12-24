@@ -13,6 +13,14 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
+main/main.cpp:
+	.text       start:0x80005980 end:0x80006474
+	.data       start:0x801EDC80 end:0x801EE8A8
+	.sdata      start:0x80297280 end:0x802972F8
+	.sbss       start:0x80297520 end:0x80297538
+	.sdata2     start:0x80297A20 end:0x80297A38
+	.sbss2      start:0x80298320 end:0x80298324
+
 ig/ig_80006474.cpp:
 	.text       start:0x80006474 end:0x80006A18
 
@@ -37,6 +45,12 @@ runtime/runtime_80006ef0.cpp:
 	extabindex  start:0x80005894 end:0x800058D0
 	.text       start:0x80006EF0 end:0x80007500
 
+runtime/runtime_80007500.cpp:
+	extab       start:0x8000579C end:0x800057BC
+	extabindex  start:0x800058D0 end:0x80005900
+	.text       start:0x80007500 end:0x80007598
+	.sdata      start:0x80297318 end:0x80297320
+
 runtime/Runtime/ptmf.c:
 	.text       start:0x80007598 end:0x800075F0
 
@@ -45,10 +59,20 @@ runtime/Runtime/runtime.c:
 	.rodata     start:0x801E6210 end:0x801E6228
 
 runtime/Runtime/__init_cpp_exceptions.cpp:
-	.text       start:0x80007E38 end:0x80007EAC
+	.text       start:0x80007E30 end:0x80007EAC
 	.ctors      start:0x801E6120 end:0x801E6124
 	.dtors      start:0x801E6180 end:0x801E6188
 	.sdata      start:0x80297320 end:0x80297324
+
+runtime/Runtime/Gecko_setjmp.c:
+	.text       start:0x80007EAC end:0x800080C0
+
+runtime/runtime_800080c0.cpp:
+	extab       start:0x800057BC end:0x8000580C
+	extabindex  start:0x80005900 end:0x80005930
+	.text       start:0x800080C0 end:0x8000896C
+	.rodata     start:0x801E6228 end:0x801E627C
+	.data       start:0x801EE960 end:0x801EE9A4
 
 runtime/Runtime/Gecko_ExceptionPPC.cp:
 	.text       start:0x80009484 end:0x800094EC
@@ -14280,3 +14304,6 @@ main/twins/t_801e6110.cpp:
 
 runtime/__mem.c:
 	.init       start:0x80003100 end:0x8000328C
+
+sdk/os/__start.c:
+	.init       start:0x800052E4 end:0x8000558C

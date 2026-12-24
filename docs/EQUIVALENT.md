@@ -6193,3 +6193,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_036e20.cpp` | `fn_1_37C78` | 380 | 64.1 | normalize copy, 64.1 % byte match, sqrtf for frsqrte, diffcheck untestable |
 | `auto/tu_0360e0.cpp` | `fn_1_360E0` | 388 | 16.2 | bit writer, 16.2 % byte match, retail lbz non-stack base form, diffcheck not run for this fn |
 | `auto/tu_0360e0.cpp` | `fn_1_36264` | 176 | 97.6 | nested scan, 97.6 % byte match, diffcheck same |
+| `main/main.cpp` | `fn_80005980` | 844 | 99.5 | one extra load: retail reloads the font pointer after storing it |
+| `main/main.cpp` | `fn_80005CCC` | 1028 | 86.6 | register allocation; mwcc keeps 1.0f and the int-to-float bias in f30/f31 across the draw loop, retail loads them inside it |
