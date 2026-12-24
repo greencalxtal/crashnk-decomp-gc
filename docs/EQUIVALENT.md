@@ -6672,3 +6672,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c4284.cpp` | `fn_800C4BE8` | 300 | 80.8 | register allocation in the removeAll inline |
 | `ig/ig_800c4284.cpp` | `fn_800C4D14` | 432 | 94.9 | retail recomputes the list offset each iteration, ours strength-reduces it |
 | `ig/ig_800c50dc.cpp` | `fn_800C50DC` | 44 | 75.0 | register choice only |
+| `cri/cri_801d933c.cpp` | `fn_801D933C` | 68 | 49.6 | register allocation and branch layout differ |
+| `cri/cri_801d933c.cpp` | `fn_801D9380` | 340 | 68.4 | register allocation and branch layout differ, same stores and probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D94D4` | 88 | 52.8 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D952C` | 112 | 69.9 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D959C` | 104 | 67.7 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D9604` | 180 | 66.4 | register allocation differs, same probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D96B8` | 256 | 75.2 | register allocation differs, same probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D97B8` | 284 | 78.8 | register allocation differs, same probe call |
