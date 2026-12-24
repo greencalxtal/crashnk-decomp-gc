@@ -8209,13 +8209,19 @@ rel/rel_103ac4.cpp:
 	.text       start:0x00103AC4 end:0x00103B9C
 
 auto/tu_103b9c.cpp:
-	.text       start:0x00103B9C end:0x00104860
+	.text       start:0x00103B9C end:0x0010476C
+
+auto/tu_10476c.cpp:
+	.text       start:0x0010476C end:0x00104860
 
 rel/rel_104860.cpp:
 	.text       start:0x00104860 end:0x00104958
 
 auto/tu_104958.cpp:
-	.text       start:0x00104958 end:0x001058FC
+	.text       start:0x00104958 end:0x00105714
+
+auto/tu_105714.cpp:
+	.text       start:0x00105714 end:0x001058FC
 
 rel/rel_1058fc.cpp:
 	.text       start:0x001058FC end:0x001059CC
