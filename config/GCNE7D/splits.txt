@@ -14630,8 +14630,13 @@ sdk/sdk_8019145c.cpp:
 sdk/sdk_80191898.cpp:
 	.text       start:0x80191898 end:0x80191A14
 
+sdk/sdk_80191b28.cpp:
+	.text       start:0x80191B28 end:0x80191B50
 sdk/sdk_80191b50.cpp:
 	.text       start:0x80191B50 end:0x80191CA4
+
+sdk/sdk_80191ca4.cpp:
+	.text       start:0x80191CA4 end:0x80191D70
 
 sdk/gx/GXBump.c:
 	.text       start:0x80191D70 end:0x80191D94
@@ -14647,6 +14652,9 @@ sdk/gx/GXPixel.c:
 
 sdk/gx/GXDstAlpha.c:
 	.text       start:0x801929D8 end:0x80192A14
+
+sdk/sdk_80192a14.cpp:
+	.text       start:0x80192A14 end:0x80192AC8
 
 main/twins/t_80192ac8.cpp:
 	.text       start:0x80192AC8 end:0x80192ACC
