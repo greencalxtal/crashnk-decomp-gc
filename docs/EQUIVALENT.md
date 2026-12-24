@@ -6033,3 +6033,17 @@ near zero even for identical instruction sequences.
 | `auto/tu_115ed0.cpp` | `fn_1_115ED0` | 1072 | 83.8 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116a24.cpp` | `fn_1_116A24` | 464 | 87.2 | store base register and loop scheduling differ; same stores |
+| `ig/ig_800f9e00.cpp` | `fn_800F9E00` | 296 | 97.9 | register and stack store order |
+| `ig/ig_800f9f40.cpp` | `fn_800FA0E8` | 332 | 48.7 | inline bit set resize; register allocation and loop form |
+| `ig/ig_800f9f40.cpp` | `fn_800FA234` | 208 | 49.6 | inline bit set store; register allocation |
+| `ig/ig_800fa5a8.cpp` | `fn_800FA5A8` | 604 | 86.0 | retail class destructor chain keeps null checks |
+| `ig/ig_800faab8.cpp` | `fn_800FAAF8` | 180 | 99.3 | register allocation |
+| `ig/ig_800fabac.cpp` | `fn_800FABAC` | 492 | 73.5 | inline accessors; register allocation |
+| `ig/ig_800fad98.cpp` | `fn_800FAD98` | 780 | 72.7 | retail smart pointer temporaries and inline helpers |
+| `ig/ig_800fb190.cpp` | `fn_800FB190` | 236 | 87.4 | smart pointer temporaries; register allocation |
+| `ig/ig_800fb190.cpp` | `fn_800FB27C` | 148 | 92.3 | register allocation |
+| `ig/ig_800fb190.cpp` | `fn_800FB310` | 500 | 97.3 | register allocation in list loops |
+| `ig/ig_800fb190.cpp` | `fn_800FB504` | 532 | 70.2 | retail smart pointer temporaries on the stack |
+| `ig/ig_800fb72c.cpp` | `fn_800FB788` | 352 | 87.4 | retail class destructor chain |
+| `ig/ig_800fbb54.cpp` | `fn_800FBB54` | 104 | 82.2 | register use and store order |
+| `ig/ig_800fbb54.cpp` | `fn_800FBBBC` | 2108 | 60.4 | register allocation, inline vector math and stack layout |
