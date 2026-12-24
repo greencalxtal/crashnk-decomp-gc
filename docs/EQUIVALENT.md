@@ -5916,3 +5916,11 @@ near zero even for identical instruction sequences.
 | `cri/cri_801df680.cpp` | `mwPlyCreate` | 140 | 81.8 | register allocation of the create path differs |
 | `cri/cri_801df680.cpp` | `fn_801DFA48` | 36 | 68.3 | compare sequence differs |
 | `cri/cri_801df680.cpp` | `mwPlyFxSetOutBufSize` | 112 | 78.4 | register allocation differs |
+| `ig/ig_801428f4.cpp` | `fn_801428F4` | 356 | 80.4 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142A58` | 288 | 80.6 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142B78` | 208 | 78.2 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142C48` | 340 | 70.4 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142D9C` | 248 | 78.5 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142E94` | 244 | 73.0 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142F88` | 48 | 99.2 | vtable load uses r4 where retail uses r12 (same stores and call) |
+| `ig/ig_801428f4.cpp` | `fn_80142FB8` | 568 | 68.6 | float register allocation and operation order differ from retail (same calls and stores) |
