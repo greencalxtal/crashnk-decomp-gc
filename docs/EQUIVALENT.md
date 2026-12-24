@@ -5404,3 +5404,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_13d7e8.cpp` | `fn_1_13DAC4` | 212 | 74.5 | the mode switch compiles as an if chain, not the retail compare tree (74.5 %) |
 | `auto/tu_13d7e8.cpp` | `fn_1_13DB98` | 140 | 85.0 | the error tail and the return of the out word are scheduled differently (85 %) |
 | `auto/tu_13d7e8.cpp` | `fn_1_13DC24` | 144 | 91.0 | the carry compare (subfc/subfze) compiles to a plain unsigned >=, same result (91 %) |
+| `auto/tu_13dcbc.cpp` | `fn_1_13DCBC` | 168 | 75.9 | the owner clear and the -1 store are placed differently by mwcc, same result |
+| `auto/tu_13dcbc.cpp` | `fn_1_13DD64` | 168 | 53.1 | three seeks compiled in a different order, same result |
+| `auto/tu_13dcbc.cpp` | `fn_1_13DE70` | 392 | 83.7 | the 0x400 copy loop and the two closes are laid out differently (83.7 %) |
+| `auto/tu_13dcbc.cpp` | `fn_1_13DFF8` | 236 | 87.5 | the flag stores are scheduled differently (87.5 %) |
+| `auto/tu_13dcbc.cpp` | `fn_1_13E0E4` | 72 | 99.7 | the retail stores are in a different order; same words written (99.7 %) |
