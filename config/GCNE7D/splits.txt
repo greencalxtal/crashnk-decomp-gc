@@ -7140,6 +7140,10 @@ ig/igA_800A82D4.cpp:
 ig/igA_800A8D18.cpp:
 	.text       start:0x800A8D18 end:0x800A8FA0
 
+ig/ig_800a8fa0.cpp:
+	.text       start:0x800A8FA0 end:0x800A9014
+	.ctors      start:0x801E613C end:0x801E6140
+
 main/twins/t_800a9014.cpp:
 	.text       start:0x800A9014 end:0x800A9084
 
