@@ -6231,3 +6231,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
 | `auto/tu_13b8e0.cpp` | `fn_1_13B96C` | 408 | 93.4 | helper inlining and register allocation differ |
 | `auto/tu_13bcb0.cpp` | `fn_1_13BCB0` | 412 | 99.7 | register allocation (r0/r3) only |
+| `auto/tu_13c0f8.cpp` | `fn_1_13C0F8` | 204 | 97.9 | mr./cmplwi choice after strchr |
