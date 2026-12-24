@@ -6770,3 +6770,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_03af54.cpp` | `fn_1_3B1E4` | 500 | 56.9 | data base register and register allocation |
 | `auto/tu_03af54.cpp` | `fn_1_3B3D8` | 352 | 69.4 | data base register and register allocation |
 | `auto/tu_03b6c8.cpp` | `fn_1_3B6C8` | 744 | 78.9 | data base addressing and register allocation |
+| `ig/ig_800f8488.cpp` | `fn_800F8488` | 616 | 99.0 | this and flag land in swapped saved registers (r30/r31) |
+| `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
+| `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
