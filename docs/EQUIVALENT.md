@@ -5791,3 +5791,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e57f0.cpp` | `fn_800E5B0C` | 128 | 81.6 | same token widening, retail keeps the masked token in r6 |
 | `ig/ig_800e57f0.cpp` | `fn_800E5BC4` | 72 | 94.2 | register allocation |
 | `ig/ig_800e57f0.cpp` | `fn_800E5C0C` | 156 | 97.3 | register allocation |
+| `ig/ig_800e5cb8.cpp` | `fn_800E5DD8` | 264 | 94.7 | register allocation in the level release loop |
+| `ig/ig_800e5cb8.cpp` | `fn_800E5EE0` | 408 | 96.7 | register allocation and prologue scheduling |
+| `ig/ig_800e5cb8.cpp` | `fn_800E6078` | 292 | 97.2 | register allocation in the inlined liveness test |
