@@ -5308,3 +5308,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
 | `ig/ig_8014cfb0.cpp` | `fn_8014CFB0` | 428 | 88.2 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014d16c.cpp` | `fn_8014D16C` | 188 | 81.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014d3c0.cpp` | `fn_8014D3C0` | 232 | 73.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
