@@ -6284,3 +6284,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07476c.cpp` | `fn_1_7476C` | 108 | 68.7 | same three fn_1_184068 calls; argument setup scheduled differently |
 | `auto/tu_07476c.cpp` | `fn_1_747D8` | 660 | 38.0 | same calls, offsets and transitions as retail; block layout and register use differ |
 | `auto/tu_074bfc.cpp` | `fn_1_74BFC` | 444 | 43.9 | same calls, offsets and transitions as retail; block layout and register use differ |
+| `auto/tu_074ef4.cpp` | `fn_1_74EF4` | 124 | 59.0 | same four fn_1_184068 calls; argument setup scheduled differently |
+| `auto/tu_074ef4.cpp` | `fn_1_74F70` | 772 | 51.6 | same calls, offsets and transitions as retail; block layout differs |
