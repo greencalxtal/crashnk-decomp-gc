@@ -3,7 +3,7 @@
 
 #include "ig/ig_twins.h"
 
-extern "C" char lbl_801F3060[], lbl_801F2F50[];
+extern "C" char __vt__13igNamedObject[], lbl_801F2F50[];
 
 struct Probe8002A648 {
     void* vtable;
@@ -15,7 +15,7 @@ extern "C" void* fn_8002A648() {
     Probe8002A648* o = (Probe8002A648*)__nw__8igObjectFUlP12igMemoryPool(0x1C, 0);
     if (o != 0) {
         __ct__8igObjectFv(o);
-        o->vtable = lbl_801F3060;
+        o->vtable = __vt__13igNamedObject;
         o->name = 0;
         o->vtable = lbl_801F2F50;
     }
@@ -23,7 +23,7 @@ extern "C" void* fn_8002A648() {
     if (o != 0) {
         o->vtable = lbl_801F2F50;
         if (o != 0) {
-            o->vtable = lbl_801F3060;
+            o->vtable = __vt__13igNamedObject;
             if (&o->name != 0) {
                 char* p = o->name;
                 if (p != 0) {
