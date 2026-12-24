@@ -6450,3 +6450,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d4afc.cpp` | `fn_800D4AFC` | 408 | 72.9 | retail reuses r28 for f and reloads no lbl addresses; 120 vs 102 instructions |
 | `ig/ig_800d4ca4.cpp` | `fn_800D4D00` | 396 | 89.9 | destructor null checks (addic.) not reproduced |
 | `ig/ig_800d5024.cpp` | `fn_800D5024` | 680 | 86.8 | retail reloads lbl globals per field; register order and temps differ (76.7% exact) |
+| `auto/tu_0d0128.cpp` | `fn_1_D0128` | 1520 | 73.8 | equivalent: bit-writer order and lane-7 base verified against asm; compiled 320 vs 380 instructions |
+| `auto/tu_0d0128.cpp` | `fn_1_D0718` | 16 | 85.0 | equivalent |
+| `auto/tu_0d1530.cpp` | `fn_1_D1530` | 1864 | 34.2 | equivalent: bit reader is a plain loop, not the retail bit-unrolled reader (466 vs 247 insns) |
+| `auto/tu_0d1530.cpp` | `fn_1_D1C78` | 300 | 49.9 | equivalent: field copies, same stores as retail, 59 vs 75 insns |
+| `auto/tu_0d2144.cpp` | `fn_1_D2144` | 504 | 77.8 | equivalent: timer, flag gate and per-object dispatch from asm; 135 vs 126 insns |
+| `auto/tu_0d2144.cpp` | `fn_1_D233C` | 652 | 61.4 | equivalent: effect spawn from asm; 140 vs 163 insns, branch order not matched |
