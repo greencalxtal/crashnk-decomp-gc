@@ -13137,6 +13137,9 @@ png/png_80154b64.cpp:
 png/png_80155adc.cpp:
 	.text       start:0x80155ADC end:0x80155D4C
 
+png/png_8015e140.cpp:
+	.text       start:0x8015E140 end:0x8015FCD4
+
 png/png_80161aac.cpp:
 	.text       start:0x80161AAC end:0x80161FF4
 

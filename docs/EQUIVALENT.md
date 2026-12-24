@@ -6312,3 +6312,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004e814.cpp` | `fn_8004E814` | 124 | 99.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e890.cpp` | `fn_8004E890` | 224 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e970.cpp` | `fn_8004E970` | 216 | 80.2 | same calls and stores as retail; register temporaries and branch layout differ |
+| `png/png_8015e140.cpp` | `fn_8015E140` | 392 | 92.4 | hIST: retail uses different register allocation and stack layout; same checks, reads and png_set_hIST call |
+| `png/png_8015e140.cpp` | `fn_8015E2C8` | 276 | 99.9 | pHYs: same error order and 9-byte read; compiler scheduling differs |
+| `png/png_8015e140.cpp` | `fn_8015E3DC` | 276 | 99.9 | oFFs: same error order and 9-byte read; compiler scheduling differs |
+| `png/png_8015e140.cpp` | `fn_8015E4F0` | 688 | 89.1 | pCAL: parameter string scan written as C loops, same checks and error order; codegen differs |
+| `png/png_8015e140.cpp` | `fn_8015E7A0` | 480 | 99.1 | sCAL: strtod-style width/height parse via fn_8007CD74; height passed as double argument, codegen differs |
+| `png/png_8015e140.cpp` | `fn_8015E980` | 304 | 83.1 | tIME: same length and order checks, fields copied into a C struct; codegen differs |
+| `png/png_8015e140.cpp` | `png_handle_tEXt` | 308 | 98.5 | tEXt: same flow, text struct built in C; string literals reference the message table by value |
+| `png/png_8015e140.cpp` | `png_handle_zTXt` | 372 | 91.6 | zTXt: same flow and decompress helper call; codegen differs |
+| `png/png_8015e140.cpp` | `png_handle_unknown` | 416 | 82.1 | unknown chunk: same critical-chunk and keep-unknown logic; codegen differs, chunk name check via png_check_chunk_name |
+| `png/png_8015e140.cpp` | `png_check_chunk_name` | 184 | 36.3 | chunk name check: same A-Z/a-z letter rule written as one loop; codegen differs |
+| `png/png_8015e140.cpp` | `fn_8015EFB0` | 836 | 30.8 | png_combine_row: sub-byte and whole-byte pass masks written as two helpers; same output, retail unrolls the loops |
+| `png/png_8015e140.cpp` | `png_read_filter_row` | 1764 | 56.2 | filter switch: same five filters and the bad-filter warning; retail unrolls and interleaves the loops |
+| `png/png_8015e140.cpp` | `fn_8015F9D8` | 764 | 90.7 | png_read_finish_row: same pass tables (local static arrays) and zlib loop; codegen differs; diffcheck DIFF is a harness artefact: inflate(strm, flush) takes two parameters; the extra words in the trace are leftover caller registers that the callee never reads, so only those words differ |
