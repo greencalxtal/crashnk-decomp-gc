@@ -8695,6 +8695,9 @@ ig/ig_800d442c.cpp:
 main/twins/t_800d48c4.cpp:
 	.text       start:0x800D48C4 end:0x800D4904
 
+ig/ig_800d4904.cpp:
+	.text       start:0x800D4904 end:0x800D496C
+
 main/twins/t_800d496c.cpp:
 	.text       start:0x800D496C end:0x800D4994
 
