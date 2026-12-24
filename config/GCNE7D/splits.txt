@@ -37,6 +37,12 @@ runtime/runtime_80006ef0.cpp:
 	extabindex  start:0x80005894 end:0x800058D0
 	.text       start:0x80006EF0 end:0x80007500
 
+runtime/runtime_80007500.cpp:
+	extab       start:0x8000579C end:0x800057BC
+	extabindex  start:0x800058D0 end:0x80005900
+	.text       start:0x80007500 end:0x80007598
+	.sdata      start:0x80297318 end:0x80297320
+
 runtime/Runtime/ptmf.c:
 	.text       start:0x80007598 end:0x800075F0
 

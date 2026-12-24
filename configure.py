@@ -330,6 +330,18 @@ cflags_msl = [
     "-Iinclude/sdk/msl",
 ]
 
+# The runtime's exception units carry extab/extabindex.
+cflags_msl_eh = ["on" if cflags_msl[i - 1] == "-Cpp_exceptions" else f for i, f in enumerate(cflags_msl)]
+
+# The boot loader: base flags at -O4 (no ,p) with small data and the SDK headers.
+cflags_main = [
+    *[flag for flag in cflags_base if flag != "-O4,p"],
+    "-O4",
+    "-I-",
+    "-Iinclude/sdk",
+    "-Iinclude/sdk/msl",
+]
+
 # REL flags
 cflags_rel = [
     *cflags_base,
@@ -479,6 +491,7 @@ config.libs = [
             Object(Matching, "runtime/rand.c"),
             Object(Matching, "runtime/Runtime/ptmf.c"),
             Object(Matching, "runtime/Runtime/runtime.c"),
+            # -O4, not -O4,p: main() calls _savegpr_28 (see cflags_engine)
         ],
     },
     {
@@ -539,6 +552,7 @@ config.libs = [
             Object(Matching, "runtime/MSL_C/Math/s_tan.c"),
             Equivalent("runtime/runtime_80006b40.cpp"),
             Equivalent("runtime/runtime_80006ef0.cpp"),
+            Object(Matching, "runtime/runtime_80007500.cpp", cflags=cflags_msl_eh),
             Equivalent("runtime/runtime_8007b74c.cpp"),
             Equivalent("runtime/runtime_8007cce8.cpp"),
         ],
