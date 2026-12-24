@@ -7122,3 +7122,5 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_801960d4.cpp` | `fn_801960D4` | 380 | 62.0 | same six patch and flush steps for the 0x300 and 0x400 vectors with identical branch words (the 26-bit mask is a no-op); register allocation and the placement of icbi operands differ |
 | `sdk/sdk_801960d4.cpp` | `fn_80196590` | 144 | 61.8 | measured: 19 of 36 retail instructions equal, 4 differ in registers, 5 in operands, 2 in opcode, 6 extra, 6 missing; diffcheck same |
 | `sdk/sdk_801960d4.cpp` | `fn_80196620` | 68 | 90.0 | same mtsr 7, MSR read with bits 0x30 cleared and call to fn_8019608C with the saved SDR1; only register choice differs, retail also sets an unused r5=0 |
+| `sdk/sdk_80196664.cpp` | `fn_801966B8` | 164 | 96.2 | same loop over 4 channels (delay, thread queue, param) and the same four init calls; only register assignment differs |
+| `sdk/sdk_80196664.cpp` | `fn_801967C0` | 144 | 99.9 | async request inlined, returns it if nonzero else fn_80197D84(chan); compare and branch layout differ only |

@@ -14531,6 +14531,7 @@ sdk/sdk_80184bec.cpp:
 
 sdk/sdk_80184c7c.cpp:
 	.text       start:0x80184C7C end:0x80184C8C
+
 main/twins/t_80184dc4.cpp:
 	.text       start:0x80184DC4 end:0x80184E14
 
@@ -14641,6 +14642,7 @@ sdk/sdk_80191898.cpp:
 
 sdk/sdk_80191b28.cpp:
 	.text       start:0x80191B28 end:0x80191B50
+
 sdk/sdk_80191b50.cpp:
 	.text       start:0x80191B50 end:0x80191CA4
 
@@ -14694,6 +14696,9 @@ main/twins/t_801960d0.cpp:
 
 sdk/sdk_801960d4.cpp:
 	.text       start:0x801960D4 end:0x80196664
+
+sdk/sdk_80196664.cpp:
+	.text       start:0x80196664 end:0x80196850
 
 main/twins/t_801983e0.cpp:
 	.text       start:0x801983E0 end:0x80198428
