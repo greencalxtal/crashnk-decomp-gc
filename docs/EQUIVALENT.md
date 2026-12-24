@@ -7314,3 +7314,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8001f204.cpp` | `fn_8001F204` | 172 | 83.0 | measured: 33 of 43 retail instructions equal, 5 in operands, 2 extra, 5 missing; diffcheck same |
 | `ig/ig_8001f90c.cpp` | `fn_8001F90C` | 240 | 95.8 | measured: 51 of 60 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_8001fa4c.cpp` | `fn_8001FA4C` | 220 | 82.6 | measured: 34 of 55 retail instructions equal, 14 differ in registers, 1 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FB90` | 480 | 91.7 | measured: 87 of 120 retail instructions equal, 25 differ in registers, 2 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FD70` | 104 | 98.3 | measured: 18 of 26 retail instructions equal, 8 differ in registers; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FDD8` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FEB4` | 448 | 83.3 | measured: 81 of 112 retail instructions equal, 7 differ in registers, 12 in operands, 9 in opcode, 4 extra, 3 missing; diffcheck same |
