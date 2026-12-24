@@ -12,7 +12,7 @@ struct Names {
 };
 
 extern "C" {
-extern void* lbl_802408F8;
+extern igMetaObject* lbl_802408F8;
 extern void* lbl_80242568;
 extern void* lbl_80240A78;
 extern void* lbl_802408E8;
@@ -25,25 +25,25 @@ void fn_80114EA4();
 }
 
 extern "C" void fn_80114C24() {
-    void* meta = lbl_802408F8;
+    igMetaObject* meta = lbl_802408F8;
     Names* tbl = (Names*)lbl_80218D70;
     igS32 n = fn_80056B18(meta);
     fn_800566BC(meta, tbl->fields, 7);
-    FieldDesc* f = fn_80056674(meta, n);
+    FieldDesc* f = fieldDesc(meta, n);
     f->_38 = lazyMeta(lbl_80242568);
     f->_34 = 1;
-    f = fn_80056674(meta, n + 1);
+    f = fieldDesc(meta, n + 1);
     f->_38 = lazyMeta(lbl_80240A78);
     f->_34 = 1;
-    f = fn_80056674(meta, n + 2);
+    f = fieldDesc(meta, n + 2);
     f->_38 = lazyMeta(lbl_802408E8);
     f->_34 = 1;
-    fn_80045A94(fn_80056674(meta, n + 3), 5);
-    fn_80056674(meta, n + 4)->_26 = 0;
-    f = fn_80056674(meta, n + 5);
+    fn_80045A94(fieldDesc(meta, n + 3), 5);
+    fieldDesc(meta, n + 4)->_26 = 0;
+    f = fieldDesc(meta, n + 5);
     f->_38 = lazyMeta(lbl_80239D48);
     f->_26 = 0;
-    f = fn_80056674(meta, n + 6);
+    f = fieldDesc(meta, n + 6);
     f->_38 = lazyMeta(lbl_80239A98);
     f->_34 = 1;
     f->_26 = 0;
