@@ -5707,3 +5707,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_069230.cpp` | `fn_1_69230` | 1112 | 73.1 | same calls, refcount order and list build as retail; mwcc schedules the strstr chain and the 0x448 flag setup differently (73 % by bytes) |
 | `auto/tu_069230.cpp` | `fn_1_69688` | 448 | 78.1 | same vcall chain and table walk; mwcc keeps the argument registers in other places |
 | `auto/tu_069230.cpp` | `fn_1_69848` | 68 | 86.9 | pair store computed the same way; mwcc folds the -8 into the store offsets |
+| `auto/tu_069890.cpp` | `fn_1_69890` | 348 | 61.7 | same six registrations, arguments, done-flag test and teardown call; mwcc keeps the argument registers in other places (62 % by bytes) |
