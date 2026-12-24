@@ -4241,7 +4241,10 @@ rel/twins/t_0862f0.cpp:
 	.text       start:0x000862F0 end:0x00086344
 
 auto/tu_086344.cpp:
-	.text       start:0x00086344 end:0x0008683C
+	.text       start:0x00086344 end:0x000865AC
+
+auto/tu_0865ac.cpp:
+	.text       start:0x000865AC end:0x0008683C
 
 rel/twins/t_08683c.cpp:
 	.text       start:0x0008683C end:0x00086840
