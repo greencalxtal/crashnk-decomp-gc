@@ -8791,6 +8791,9 @@ main/twins/t_800cd860.cpp:
 ig/igMeta_800CD8C8.cpp:
 	.text       start:0x800CD8C8 end:0x800CD9DC
 
+ig/ig_800cd9dc.cpp:
+	.text       start:0x800CD9DC end:0x800CDB08
+
 main/twins/t_800cdb08.cpp:
 	.text       start:0x800CDB08 end:0x800CDB30
 
