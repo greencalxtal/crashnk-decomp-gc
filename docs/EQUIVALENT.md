@@ -6386,3 +6386,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019d494.cpp` | `fn_8019D494` | 292 | 74.3 | store order and register use differ, same result (74 %) |
 | `cri/cri_8019cdec.cpp` | `fn_8019CE40` | 456 | 64.0 | slot scan is a plain loop, not the unrolled retail checks (64 %) |
 | `cri/cri_8019cdec.cpp` | `fn_8019D09C` | 52 | 95.4 | memcmp arg setup differs (95 %) |
+| `cri/cri_8019d0d0.cpp` | `fn_8019D0D0` | 728 | 44.0 | retail unrolls the copy by 8 and reorders loads, copy is plain loops (28 % insns) |
