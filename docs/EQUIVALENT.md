@@ -7281,3 +7281,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011ab94.cpp` | `fn_8011B3EC` | 292 | 91.8 | measured: 60 of 73 retail instructions equal, 7 in operands, 6 missing; diffcheck same |
 | `ig/ig_8011b6a8.cpp` | `fn_8011B6A8` | 392 | 96.7 | field setup compared with the asm: same calls, order, offsets, constants and cached-meta slots; differences are register/address materialisation only (diffcheck cannot run it, fake meta segfaults) |
 | `ig/ig_8011bd10.cpp` | `fn_8011BD10` | 380 | 92.3 | field setup compared with the asm: same calls, order, offsets, constants and cached-meta slots; differences are register/address materialisation only (diffcheck cannot run it, fake meta segfaults) |
+| `ig/ig_8011be9c.cpp` | `fn_8011BF54` | 816 | 86.0 | measured: 72 of 204 retail instructions equal, 90 differ in registers, 24 in operands, 10 in opcode, 7 extra, 8 missing; diffcheck same |
+| `ig/ig_8011be9c.cpp` | `fn_8011C284` | 376 | 79.6 | measured: 48 of 94 retail instructions equal, 21 differ in registers, 14 in operands, 1 in opcode, 7 extra, 10 missing; diffcheck same |
+| `ig/ig_8011be9c.cpp` | `fn_8011C3FC` | 2064 | 71.2 | compared with the asm branch by branch: same calls in the same order, same loop bounds, refcounting and vtable slots; differs in register allocation, combined index increments and the omitted unreachable null-ref release code (diffcheck cannot run it) |
+| `ig/ig_8011be9c.cpp` | `fn_8011CC3C` | 120 | 98.0 | measured: 19 of 30 retail instructions equal, 11 differ in registers; diffcheck same |
