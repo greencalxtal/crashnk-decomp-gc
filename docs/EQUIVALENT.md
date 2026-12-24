@@ -7008,3 +7008,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d07d4.cpp` | `fn_1_D07F8` | 952 | 15.4 | launch: solves the parabola v90*t^2+va0*t+vb0 to the target; retail keeps many dead stack vector copies and saves f23-f31 in a realigned frame |
 | `auto/tu_0d07d4.cpp` | `fn_1_D0BB0` | 1256 | 36.0 | per-frame flight then fall with ground ray cast; same dead stack copies and realigned frame, not reproduced |
 | `auto/tu_0844d0.cpp` | `fn_1_84658` | 52 | 83.5 | index sum: retail computes the group base in r4 and adds entry first; mwcc reassociates the operands |
+| `auto/tu_0855f4.cpp` | `fn_1_855F4` | 420 | 84.5 | scheduling and register choice in the four unlock-count calls and the inlined award body |
+| `auto/tu_0855f4.cpp` | `fn_1_85798` | 268 | 99.0 | register allocation only (index and racer swap r29/r30) |
+| `auto/tu_0855f4.cpp` | `fn_1_85AA0` | 40 | 80.0 | scheduling: retail loads the member before saving LR |
