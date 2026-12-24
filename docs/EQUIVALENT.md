@@ -5864,3 +5864,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_04acd8.cpp` | `fn_1_4B074` | 132 | 80.6 | register allocation of the table base and the flag store differs |
 | `auto/tu_04acd8.cpp` | `fn_1_4B0F8` | 288 | 96.0 | the trailing-character store and the flag test are scheduled differently |
 | `auto/tu_04acd8.cpp` | `fn_1_4B2C8` | 132 | 83.6 | the append stores are reordered by mwcc, same bytes written |
+| `auto/tu_04a48c.cpp` | `fn_1_4A48C` | 692 | 72.1 | row scan written as a for loop, mwcc keeps the flag in a different register and folds the boolean chain |
+| `auto/tu_04a48c.cpp` | `fn_1_4A740` | 792 | 64.2 | same scan as fn_1_4A48C plus the backward "||" search, mwcc orders the loop and the pointer arithmetic differently |
