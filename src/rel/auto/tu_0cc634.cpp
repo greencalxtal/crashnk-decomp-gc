@@ -14,7 +14,7 @@ static void drop_res(char* obj, unsigned long off) {
     char* r = *(char**)(obj + off);
     if (r) {
         *(unsigned long*)(r + 4) = *(unsigned long*)(r + 4) - 1;
-        if ((*(unsigned long*)(r + 4) & 0x1ff) == 0) {
+        if ((*(unsigned long*)(r + 4) & 0x7fffff) == 0) {
             fn_800590E4(r);
         }
     }

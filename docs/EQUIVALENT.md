@@ -5571,4 +5571,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
-| `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.5 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
+| `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.8 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
