@@ -5658,3 +5658,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C3B54` | 444 | 39.2 | retail copies the out vector through integer registers and uses stack temporaries; ours copies with float stores, so the instruction stream and register use differ. Arithmetic and offsets match the asm; diffcheck cannot run its paired-single prologue (untestable) |
 | `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E50DC` | 780 | 64.0 | mwcc keeps the facet cursor and the loop state in memory, so the register use and the loop rotation differ (64 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E53E8` | 1152 | 88.8 | the loop shape and the order of the counter stores differ, and the int-to-float conversions are scheduled differently (89 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E58B4` | 1064 | 97.7 | the prologue saves r27 to r31 with stmw instead of _savegpr_27 and the register set differs in the fmt-argument block (98 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |

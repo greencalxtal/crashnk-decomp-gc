@@ -22159,7 +22159,10 @@ auto/tu_2e4294.cpp:
 	.text       start:0x002E4294 end:0x002E50DC
 
 auto/tu_2e50dc.cpp:
-	.text       start:0x002E50DC end:0x002E6CD8
+	.text       start:0x002E50DC end:0x002E5EE8
+
+auto/tu_2e5ee8.cpp:
+	.text       start:0x002E5EE8 end:0x002E6CD8
 
 auto/tu_2e6cd8.cpp:
 	.text       start:0x002E6CD8 end:0x002E7AEC
