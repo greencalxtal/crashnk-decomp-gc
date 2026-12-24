@@ -7273,3 +7273,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2be124.cpp` | `fn_1_2BF428` | 252 | 91.6 | qhull source transferred and compared with the retail asm branch by branch; registers differ; same allocation, loop, error calls |
 | `auto/tu_2be124.cpp` | `fn_1_2BF524` | 1080 | 71.7 | qhull source transferred and compared with the retail asm branch by branch; retail unrolls the dot product and divide loops 8 times; same branches, qh_divzero and trace calls |
 | `auto/tu_2be124.cpp` | `fn_1_2BF95C` | 992 | 77.7 | qhull source transferred and compared with the retail asm branch by branch; retail unrolls the scaling loop 8 times; same bounds, errors and clamping |
+| `ig/ig_8011ba88.cpp` | `fn_8011BA88` | 240 | 93.3 | measured: 51 of 60 retail instructions equal, 5 in operands, 4 missing; diffcheck same |
