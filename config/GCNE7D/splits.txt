@@ -8967,6 +8967,9 @@ ig/ig_800dd2b8.cpp:
 main/twins/t_800dd378.cpp:
 	.text       start:0x800DD378 end:0x800DD3B8
 
+ig/ig_800dd3b8.cpp:
+	.text       start:0x800DD3B8 end:0x800DD4C8
+
 main/twins/t_800dd4c8.cpp:
 	.text       start:0x800DD4C8 end:0x800DD4F0
 
