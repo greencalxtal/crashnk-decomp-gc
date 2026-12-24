@@ -196,38 +196,39 @@ extern "C" void fn_1_10D200(void* arg0, u8 arg1) {
     }
 }
 
-extern "C" s32 fn_1_10D364(u8* arg1, void* arg2, s32 arg3) {
+// Retail: r3 is never read (overwritten before use); r4 = dst, r5 = size.
+extern "C" s32 fn_1_10D364(u8* self, void* dst, s32 size) {
     s32 secs = S(lbl_1_bss_28B0, 0x1A4);
     s32 t = fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x1C8);
 
     if (secs > 0)
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x1D8, t, secs / 60, secs % 60);
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x1D8, t, secs / 60, secs % 60);
     else
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x1E4, t,
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x1E4, t,
                     fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x1EC));
-    return (s32)arg1;
+    return (s32)dst;
 }
 
-extern "C" s32 fn_1_10D420(u8* arg1, void* arg2, s32 arg3) {
+extern "C" s32 fn_1_10D420(u8* self, void* dst, s32 size) {
     s32 n = S(lbl_1_bss_28B0, 0x1A0);
     s32 t = fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x1F8);
 
     if (n > 0)
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x208, t, n);
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x208, t, n);
     else
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x1E4, t,
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x1E4, t,
                     fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x1EC));
-    return (s32)arg1;
+    return (s32)dst;
 }
 
-extern "C" s32 fn_1_10D4D0(u8* arg1, void* arg2, s32 arg3) {
+extern "C" s32 fn_1_10D4D0(u8* self, void* dst, s32 size) {
     s32 n = S(lbl_1_bss_28B0, 0x19C);
     s32 t = fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x210);
 
     if (n > 0)
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x208, t, n);
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x208, t, n);
     else
-        fn_1_13A2DC(arg1, arg2, lbl_1_data_162D8 + 0x1E4, t,
+        fn_1_13A2DC(dst, (void*)size, lbl_1_data_162D8 + 0x1E4, t,
                     fn_1_9F9C(lbl_1_data_162D8 + 0xC4, lbl_1_data_162D8 + 0x1EC));
-    return (s32)arg1;
+    return (s32)dst;
 }
