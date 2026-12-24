@@ -14600,6 +14600,9 @@ sdk/sdk_80184bf4.cpp:
 sdk/sdk_80184c7c.cpp:
 	.text       start:0x80184C7C end:0x80184C8C
 
+sdk/sdk_80184c8c.cpp:
+	.text       start:0x80184C8C end:0x80184DC4
+
 main/twins/t_80184dc4.cpp:
 	.text       start:0x80184DC4 end:0x80184E14
 
