@@ -6232,3 +6232,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_2bb204.cpp` | `fn_1_2BB9E8` | 2320 | 96.3 | same instruction count; register allocation and address materialisation order |
 | `auto/tu_2bb204.cpp` | `fn_1_2BC47C` | 2168 | 93.1 | inlined sqrtf/fpclassify codegen (rodata addressing, NaN path layout) |
 | `auto/tu_2bb204.cpp` | `fn_1_2BCD1C` | 336 | 99.5 | register swap r5/r6 in the vertex loop |
+| `auto/tu_07c768.cpp` | `fn_1_7C768` | 36 | 77.8 | mwcc frame and call sequence differ from the retail wrapper: same call and return |
+| `auto/tu_07c768.cpp` | `fn_1_7C78C` | 36 | 77.8 | mwcc frame and call sequence differ from the retail wrapper: same call and return |
+| `auto/tu_07c768.cpp` | `fn_1_7C7B0` | 148 | 67.2 | mwcc register allocation differs: same list walk and calls; diffcheck DIFF is a harness artefact: retail is void and leaves r3 = end-cur = 0 from its loop exit test; the harness reads that residue as a return value |
+| `auto/tu_07c768.cpp` | `fn_1_7C844` | 572 | 37.0 | retail inlines the fn_1_7C344 attach body, ours calls it: same effects |
+| `auto/tu_07c768.cpp` | `fn_1_7CA80` | 828 | 78.1 | mwcc register allocation differs: same walks, erases and calls |
+| `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
+| `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
