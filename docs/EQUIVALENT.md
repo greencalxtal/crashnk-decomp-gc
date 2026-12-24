@@ -5733,3 +5733,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAA98` | 304 | 76.0 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DABC8` | 164 | 42.4 | register assignment and loop layout differ |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAC6C` | 732 | 84.7 | register assignment and set-walk addressing differ |
+| `auto/tu_2daa98.cpp` | `fn_1_2DAF48` | 1272 | 75.9 | register assignment, hash switch and inlined qh_matchvertices layout differ; audit stw note is indexed vs add+stw addressing |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB440` | 288 | 72.9 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB560` | 644 | 81.5 | register assignment differs |
+| `auto/tu_2daa98.cpp` | `fn_1_2DB7E4` | 168 | 84.5 | float register and load order differ |
