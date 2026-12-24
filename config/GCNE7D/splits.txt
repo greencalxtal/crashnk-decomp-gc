@@ -12220,6 +12220,9 @@ ig/igMeta_8014C1B4.cpp:
 main/twins/t_8014c2c8.cpp:
 	.text       start:0x8014C2C8 end:0x8014C354
 
+ig/ig_8014c354.cpp:
+	.text       start:0x8014C354 end:0x8014C490
+
 main/twins/t_8014c490.cpp:
 	.text       start:0x8014C490 end:0x8014C4B8
 

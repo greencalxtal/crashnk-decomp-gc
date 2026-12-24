@@ -5850,3 +5850,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
+| `ig/ig_8014c354.cpp` | `fn_8014C354` | 316 | 97.9 | register assignment differs (retail keeps obj in r31, result in r30) and branch layout of the null tests differs; same operations |
