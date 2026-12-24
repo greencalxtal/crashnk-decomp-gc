@@ -6247,3 +6247,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013ff78.cpp` | `fn_8013FF78` | 396 | 89.1 | retail string-return temporaries written by hand |
 | `ig/ig_8013ff78.cpp` | `fn_80140104` | 396 | 89.1 | retail string-return temporaries written by hand |
 | `ig/ig_801405bc.cpp` | `fn_801405BC` | 68 | 98.8 | r0/r4 swapped |
+| `ig/ig_8014205c.cpp` | `fn_80142090` | 408 | 79.1 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
