@@ -5486,3 +5486,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8015207c.cpp` | `fn_8015207C` | 204 | 93.7 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
 | `auto/tu_138344.cpp` | `fn_1_1383A4` | 308 | 82.9 | retail stores mCount before mUsed and orders the failure check differently; the bit scan is kept |
 | `auto/tu_1384e0.cpp` | `fn_1_1384E0` | 288 | 87.8 | mwcc orders the Lock/Unlock and size-check branches differently from retail (87.8 %); same effects |
+| `auto/tu_13862c.cpp` | `fn_1_13862C` | 12 | 45.0 | retail returns the test through cr0 only and leaves r3 unset; the bool return makes mwcc set r3 (45 %) |
