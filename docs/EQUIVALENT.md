@@ -6773,3 +6773,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f8488.cpp` | `fn_800F8488` | 616 | 99.0 | this and flag land in swapped saved registers (r30/r31) |
 | `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
 | `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
+| `ig/ig_801121d0.cpp` | `fn_801121D0` | 328 | 97.4 | register choice in the inlined field list search |
