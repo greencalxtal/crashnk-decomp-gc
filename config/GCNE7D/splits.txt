@@ -10542,6 +10542,10 @@ main/twins/t_800fc96c.cpp:
 main/twins/t_800fcae8.cpp:
 	.text       start:0x800FCAE8 end:0x800FCB18
 
+ig/ig_800fcb18.cpp:
+	.text       start:0x800FCB18 end:0x800FCEE4
+	.rodata     start:0x801E7A40 end:0x801E7B50
+
 ig/igMeta_800FCEE4.cpp:
 	.text       start:0x800FCEE4 end:0x800FCF30
 
