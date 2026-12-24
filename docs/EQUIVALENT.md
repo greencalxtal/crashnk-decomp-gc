@@ -6383,3 +6383,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800440f8.cpp` | `fn_800440F8` | 232 | 72.7 | inline constructor chain written once; retail's dead intermediate vtable stores are omitted |
 | `ig/ig_800440f8.cpp` | `fn_800441E0` | 828 | 86.4 | destructor written as explicit releases instead of a class hierarchy; member null tests differ |
 | `ig/ig_800446cc.cpp` | `fn_800446CC` | 1660 | 92.9 | register allocation and scheduling only; field-registration table and lazy globals |
+| `ig/ig_80044d68.cpp` | `fn_80044D68` | 192 | 95.7 | register allocation and scheduling only |
