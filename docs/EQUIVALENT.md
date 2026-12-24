@@ -4729,7 +4729,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a9c8.cpp` | `InquiryCallback` | 60 | 81.6 | compare written as an if/else, retail uses the same stores with a different branch layout |
 | `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
 | `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
-| `sdk/sdk_8017af14.cpp` | `OSExceptionInit` | 640 | 52.9 | the copy loops are C loops; retail unrolls the NOP fill and reorders the stores |
+| `sdk/sdk_8017af14.cpp` | `OSExceptionInit` | 640 | 88.9 | peephole off as in retail; the exception table is reached through lbl_8022A424 and indexed (retail walks a pointer from the pooled .data base), so the registers and frame shift |
 | `rel/rel_28fd4c.cpp` | `fn_1_28FD4C` | 140 | 44.1 | retail reads an uninitialised stack byte (lbz 0xc(r1)) and passes its address to fn_1_293C20, which never reads it; the byte is dropped and mwcc orders the stores differently (29 vs 35 instr) |
 | `rel/rel_28fdd8.cpp` | `fn_1_28FDD8` | 356 | 51.7 | same destructor chain, but mwcc orders the vtable stores and the redundant null re-tests differently (66 vs 89 instr) |
 | `rel/rel_28ff3c.cpp` | `fn_1_28FF3C` | 2388 | 13.9 | retail unrolls nine separate NaN/Inf tests and a 3x4 copy per path (155 vs 597 instr); the scaled temp translation column is zeroed here where retail copies stack garbage |
