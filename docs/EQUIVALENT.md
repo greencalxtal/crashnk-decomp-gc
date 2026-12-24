@@ -5987,3 +5987,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d54c0.cpp` | `fn_801D5964` | 384 | 81.1 | register allocation and scheduling |
 | `cri/cri_801d54c0.cpp` | `fn_801D5AE4` | 248 | 83.5 | register allocation and scheduling |
 | `cri/cri_801d54c0.cpp` | `fn_801D5BDC` | 44 | 30.5 | store ordering and branch layout |
+| `cri/cri_801a7f0c.cpp` | `cvFsSetDefDev` | 308 | 61.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a7f0c.cpp` | `fn_801A8040` | 636 | 50.1 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a7f0c.cpp` | `fn_801A82BC` | 64 | 83.7 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
