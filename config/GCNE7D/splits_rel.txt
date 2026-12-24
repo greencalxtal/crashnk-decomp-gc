@@ -22195,7 +22195,10 @@ auto/tu_2daa98.cpp:
 	.text       start:0x002DAA98 end:0x002DB88C
 
 auto/tu_2db88c.cpp:
-	.text       start:0x002DB88C end:0x002DE64C
+	.text       start:0x002DB88C end:0x002DC610
+
+auto/tu_2dc610.cpp:
+	.text       start:0x002DC610 end:0x002DE64C
 
 auto/tu_2de64c.cpp:
 	.text       start:0x002DE64C end:0x002DFA44
