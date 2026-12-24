@@ -9654,6 +9654,9 @@ ig/ig_800faab8.cpp:
 ig/ig_800fabac.cpp:
 	.text       start:0x800FABAC end:0x800FAD98
 
+ig/ig_800fad98.cpp:
+	.text       start:0x800FAD98 end:0x800FB0A4
+
 ig/ig_800fb0a4.cpp:
 	.text       start:0x800FB0A4 end:0x800FB190
 

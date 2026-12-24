@@ -5949,3 +5949,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800fa5a8.cpp` | `fn_800FA5A8` | 604 | 84.5 | retail class destructor chain keeps null checks |
 | `ig/ig_800faab8.cpp` | `fn_800FAAF8` | 180 | 99.3 | register allocation |
 | `ig/ig_800fabac.cpp` | `fn_800FABAC` | 492 | 73.5 | inline accessors; register allocation |
+| `ig/ig_800fad98.cpp` | `fn_800FAD98` | 780 | 72.7 | retail smart pointer temporaries and inline helpers |
