@@ -5783,3 +5783,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
 | `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
+| `auto/tu_103380.cpp` | `fn_1_103380` | 560 | 83.2 | candidate tail moved to pickVoice (shared with fn_1_1035B0); retail register/loop layout not reproduced |
+| `auto/tu_103380.cpp` | `fn_1_1035B0` | 612 | 78.9 | shared pickVoice tail; position gate written as a float expression with retail operand order; retail loop layout not reproduced |
+| `auto/tu_103858.cpp` | `fn_1_103858` | 128 | 91.4 | retail keeps the index in a register across strcmp; C loop is equivalent |
+| `auto/tu_103858.cpp` | `fn_1_1038D8` | 240 | 87.1 | whitespace shift loop and sscanf argument order as retail; retail register use not reproduced |
+| `auto/tu_103b9c.cpp` | `fn_1_103B9C` | 1156 | 30.2 | ring dispatch, refresh and drain moved into helpers shared with fn_1_104020; retail register allocation and loop layout not reproduced |
+| `auto/tu_103b9c.cpp` | `fn_1_104020` | 1868 | 13.8 | five-pass loop calls the shared refreshVoices/dispatch helpers; retail register layout not reproduced |
