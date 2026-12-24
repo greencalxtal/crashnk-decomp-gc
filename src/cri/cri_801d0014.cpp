@@ -8,7 +8,7 @@ int fn_801B16C0(int a, void* b, int c, int* o1, int* o2);
 int fn_801CFBFC(void* self, unsigned code);
 }
 
-int fn_801D0014(void* self) {
+extern "C" int fn_801D0014(void* self) {
     char* e;
     unsigned base = FI(self, 0x2908);
     if (base == 0) {
