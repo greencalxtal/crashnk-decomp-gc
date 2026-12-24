@@ -6767,3 +6767,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80165e2c.cpp` | `fn_80166A08` | 84 | 90.2 | register allocation and instruction order |
 | `ig/ig_80165e2c.cpp` | `fn_80166A5C` | 96 | 99.4 | register allocation and instruction order |
 | `ig/ig_80165e2c.cpp` | `fn_80166B74` | 88 | 97.3 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166C24` | 144 | 96.5 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166CB4` | 244 | 86.2 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166DA8` | 152 | 96.4 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166E40` | 136 | 96.0 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166EC8` | 572 | 98.5 | register allocation and instruction order; string constructors inlined differently |
+| `ig/ig_80166bf0.cpp` | `fn_80167104` | 340 | 93.8 | register allocation and instruction order |
