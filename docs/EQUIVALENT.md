@@ -6537,3 +6537,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_135e5c.cpp` | `fn_1_136254` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
 | `auto/tu_135e5c.cpp` | `fn_1_136294` | 256 | 84.2 | one register-allocation difference at 82 percent; not chased |
 | `auto/tu_135e5c.cpp` | `fn_1_136394` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
+| `cri/cri_801d933c.cpp` | `fn_801D933C` | 68 | 49.6 | register allocation and branch layout differ |
+| `cri/cri_801d933c.cpp` | `fn_801D9380` | 340 | 68.4 | register allocation and branch layout differ, same stores and probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D94D4` | 88 | 52.8 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D952C` | 112 | 69.9 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D959C` | 104 | 67.7 | branch layout differs, same stores |
+| `cri/cri_801d933c.cpp` | `fn_801D9604` | 180 | 66.4 | register allocation differs, same probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D96B8` | 256 | 75.2 | register allocation differs, same probe call |
+| `cri/cri_801d933c.cpp` | `fn_801D97B8` | 284 | 78.8 | register allocation differs, same probe call |
