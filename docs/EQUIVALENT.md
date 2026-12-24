@@ -5863,3 +5863,18 @@ near zero even for identical instruction sequences.
 | `cri/cri_801aa724.cpp` | `fn_801AA724` | 268 | 82.6 | register allocation in the min chain |
 | `cri/cri_801aa724.cpp` | `fn_801AA830` | 428 | 94.0 | register allocation around the modulo |
 | `cri/cri_801aa724.cpp` | `fn_801AA9DC` | 348 | 92.2 | register allocation in the wrap copies |
+| `cri/cri_801ab994.cpp` | `fn_801AB994` | 260 | 65.5 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABA98` | 436 | 58.3 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABC4C` | 328 | 66.0 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABD94` | 380 | 64.7 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC040` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC0D0` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC160` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC1C8` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC230` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC2C0` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC328` | 96 | 87.0 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC388` | 152 | 86.1 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC420` | 96 | 87.0 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC480` | 100 | 87.6 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC4E4` | 112 | 88.7 | error callback block address and register use differ |

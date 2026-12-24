@@ -13482,6 +13482,9 @@ main/twins/t_801ab840.cpp:
 ig/ig_801ab860.cpp:
 	.text       start:0x801AB860 end:0x801AB994
 
+cri/cri_801ab994.cpp:
+	.text       start:0x801AB994 end:0x801AC554
+
 main/twins/t_801acd04.cpp:
 	.text       start:0x801ACD04 end:0x801ACD18
 
