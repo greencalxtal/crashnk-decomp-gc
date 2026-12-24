@@ -342,6 +342,7 @@ void fn_80160720(png_structp png, png_infop info, int intent) {
 // png_set_sRGB_gAMA_and_cHRM
 #pragma dont_inline on
 void fn_80160748(png_structp png, png_infop info, int intent) {
+    float file_gamma = 0.45455f;
     float white_x = 0.3127f, white_y = 0.329f, red_x = 0.64f, red_y = 0.33f;
     float green_x = 0.3f, green_y = 0.6f, blue_x = 0.15f, blue_y = 0.06f;
 
@@ -349,7 +350,7 @@ void fn_80160748(png_structp png, png_infop info, int intent) {
         return;
     }
     fn_80160720(png, info, intent);
-    fn_801602DC(png, info, 0.45455f);
+    fn_801602DC(png, info, file_gamma);
     fn_8016032C(png, info, 45455);
     fn_8016015C(png, info, 31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000);
     fn_80160048(png, info, white_x, white_y, red_x, red_y, green_x, green_y, blue_x, blue_y);

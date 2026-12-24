@@ -7265,6 +7265,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800bd25c.cpp` | `fn_800BE2D0` | 580 | 80.7 | measured: 109 of 145 retail instructions equal, 9 differ in registers, 12 in operands, 4 in opcode, 11 extra, 11 missing; diffcheck same |
 | `ig/ig_800bd25c.cpp` | `fn_800BE514` | 580 | 68.4 | untestable in the harness; compared with the asm: same calls in the same order (create, vt 0x50, fn_800CC054, nine stream writes with magic 0x312A57F2 and the packed bytes, pixel data, close, release of stream and object) |
 | `ig/ig_800bd25c.cpp` | `fn_800BE758` | 568 | 78.4 | measured: 54 of 142 retail instructions equal, 49 differ in registers, 24 in operands, 7 in opcode, 10 extra, 8 missing; diffcheck same |
-| `png/png_8015fcd4.cpp` | `fn_80160748` | 208 | 98.8 | measured: 51 of 52 retail instructions equal, 1 in opcode; diffcheck same |
 | `png/png_8015fcd4.cpp` | `png_set_text` | 536 | 96.6 | measured: 124 of 134 retail instructions equal, 7 differ in registers, 1 in operands, 2 extra, 2 missing; diffcheck same |
 | `png/png_8015fcd4.cpp` | `fn_80160F3C` | 244 | 96.6 | measured: 52 of 61 retail instructions equal, 6 in operands, 1 in opcode, 2 missing; diffcheck same |
