@@ -6360,3 +6360,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0752a4.cpp` | `fn_1_755AC` | 308 | 14.7 | same blend inputs and threshold; operand staging ordered differently |
 | `auto/tu_0752a4.cpp` | `fn_1_756E0` | 104 | 78.3 | same squared-distance arithmetic; temporaries differ |
 | `auto/tu_0752a4.cpp` | `fn_1_75748` | 164 | 97.4 | same nearest-index search over the segments; register use differs |
+| `auto/tu_28c830.cpp` | `fn_1_28C830` | 316 | 69.2 | mwcc register allocation and frame differ from retail (r31/r29 swap, fewer instructions), same stores and calls in the same order |
+| `auto/tu_28c830.cpp` | `fn_1_28C96C` | 140 | 95.5 | same cross product, mwcc picks different registers for the loads and the fmsubs operand order |

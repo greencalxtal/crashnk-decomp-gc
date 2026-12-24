@@ -21147,7 +21147,10 @@ rel/twins/t_28ac40.cpp:
 	.text       start:0x0028AC40 end:0x0028AC68
 
 auto/tu_28ac68.cpp:
-	.text       start:0x0028AC68 end:0x0028C9F8
+	.text       start:0x0028AC68 end:0x0028C830
+
+auto/tu_28c830.cpp:
+	.text       start:0x0028C830 end:0x0028C9F8
 
 rel/twins/t_28c9f8.cpp:
 	.text       start:0x0028C9F8 end:0x0028CA70
