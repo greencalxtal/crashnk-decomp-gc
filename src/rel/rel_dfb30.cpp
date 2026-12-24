@@ -30,7 +30,7 @@ extern float lbl_1_rodata_157E8;
 extern char lbl_1_data_12520;
 void fn_1_CFD30(void* self, void* a, void* b, void* c, float* out, int n, int m);
 
-void fn_1_DFB30(Obj* self, void* a, void* b, void* c, void* d) {
+Obj* fn_1_DFB30(Obj* self, void* a, void* b, void* c, void* d) {
     float tmp[4] __attribute__((aligned(16)));
     float zero = lbl_1_rodata_157E8;
 
@@ -42,5 +42,6 @@ void fn_1_DFB30(Obj* self, void* a, void* b, void* c, void* d) {
     self->unk30 = (char*)&lbl_1_data_12520 + 0x10;
     self->unkD0 = d;
     self->unk24 = 1;
+    return self;
 }
 }
