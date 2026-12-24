@@ -7038,3 +7038,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_110ac8.cpp` | `fn_1_110B20` | 516 | 84.0 | filtered iterator loop is laid out differently; same calls and field offsets |
 | `auto/tu_110ac8.cpp` | `fn_1_110DB8` | 568 | 96.8 | register allocation in the key-advance loop differs |
 | `auto/tu_110ac8.cpp` | `fn_1_110FF0` | 1832 | 52.4 | vector maths written as loops and plain arrays; retail keeps many Vec4 temporaries |
+| `auto/tu_11337c.cpp` | `fn_1_11337C` | 312 | 76.7 | retail copies the camera row through several Vec4 temporaries |
+| `auto/tu_11337c.cpp` | `fn_1_11351C` | 192 | 95.5 | register allocation only |
