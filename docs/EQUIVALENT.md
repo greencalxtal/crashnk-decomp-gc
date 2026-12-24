@@ -5575,3 +5575,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_075d08.cpp` | `fn_1_75D08` | 212 | 99.7 | Equivalent: same stores and table reads, loop unrolled differently, dead stores retained |
 | `auto/tu_075ac4.cpp` | `fn_1_75AC4` | 224 | 24.5 | Equivalent: retail jump table over the state value, ours range tests; same result for every input |
 | `auto/tu_075ac4.cpp` | `fn_1_75BA4` | 308 | 44.3 | Equivalent: retail jump table over state, ours compare chain; same result table from E614 |
+| `auto/tu_075ed8.cpp` | `fn_1_75ED8` | 896 | 64.4 | Equivalent: same table fills, loop bodies reordered (li alignment differs) |
+| `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
+| `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
+| `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
