@@ -5571,7 +5571,18 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_10e65c.cpp` | `fn_1_10E65C` | 776 | 79.3 | register allocation and the 28-iteration float loop scheduling differ; audit flags stale r5 for the E56D0 call and li/addi operand order; calls, offsets, vtable slots and data refs match |
+| `auto/tu_10e65c.cpp` | `fn_1_10E964` | 156 | 60.9 | mwcc orders the vtable store and the release call differently; same stores, release and fn_80006E00 test |
+| `auto/tu_10e65c.cpp` | `fn_1_10EA00` | 732 | 69.7 | branch layout around the sp8/spC releases differs; audit aligns retail fn_8006BD54 with our fn_800590E4 at the spC block; all calls, data refs and refcount offsets are the same |
+| `auto/tu_10ed00.cpp` | `fn_1_10ED00` | 1444 | 91.1 | the 21 line-reader calls and the two float block copies are the same, but mwcc schedules the 8-float init and the copies differently |
+| `auto/tu_10ed00.cpp` | `fn_1_10F2A4` | 316 | 95.6 | strcmp dispatch and calls match; mwcc orders the set-call and the 8-slot loop differently |
+| `auto/tu_10ed00.cpp` | `fn_1_10F3E0` | 112 | 88.9 | same addref, release and store; mwcc orders the release differently |
 | `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.8 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
+| `auto/tu_14ac8c.cpp` | `fn_1_14AC8C` | 896 | 76.0 | register allocation and store scheduling differ from retail; audit clean |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B00C` | 860 | 79.7 | register allocation and store scheduling differ from retail; audit clean |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B368` | 980 | 72.2 | register allocation differs; calls fn_1_1458E8 without the stale r5/r6 retail passes (callee params unknown) |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B73C` | 648 | 74.2 | register allocation differs; calls fn_1_1458E8 without the stale r5/r6 retail passes (callee params unknown) |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B9C4` | 620 | 73.4 | register allocation differs; calls fn_1_14582C without the stale r5/r6 retail passes (callee params unknown) |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A4D0` | 324 | 80.4 | same calls, field offsets, vtable slots and refcounts as retail; retail leaves the bss pointer in r5 at the fn_80166B24 call (callee ignores it) and folds the table index into the load; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A614` | 316 | 71.3 | same calls, refcount release order and field stores as retail; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A750` | 1432 | 72.6 | same calls, offsets, list loop and float transform as retail; the dead rodata 15F20 copies (overwritten by the d/e stores) are not reproduced; GC/2.7 register allocation and scheduling differ |
@@ -5618,3 +5629,32 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
+| `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
+| `auto/tu_0d6b20.cpp` | `fn_1_D6B20` | 2604 | 45.6 | byte-addressed stack frame reproduces the retail spills and offsets; uninitialised slot 0x10C read as zero (feeds only 0x1EC, never read by fn_1_D6A74); normalise uses the repo sqrtf (frsqrte Newton, same as retail) |
+| `auto/tu_0d6b20.cpp` | `fn_1_D754C` | 864 | 52.7 | byte-addressed stack frame reproduces the retail spills; uninitialised slot 0x6C read as zero once before the loop (becomes the w of the quaternion); vtable call as retail |
+| `auto/tu_112544.cpp` | `fn_1_11259C` | 2228 | 43.0 | same calls, field offsets and float expressions as retail; mwcc keeps the matrix temporaries in other stack slots and schedules the float math differently, and the dead retail stores of the unused locals are not emitted |
+| `auto/tu_112544.cpp` | `fn_1_112E50` | 344 | 81.2 | retail r7 holds the leftover tick value from the fn_1_112FA8 path; no argument, the callee takes only r3 |
+| `auto/tu_112544.cpp` | `fn_1_112FA8` | 232 | 96.5 | one register swap and one extra move in the widget sync (94.9 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_113090` | 156 | 94.7 | one register swap and one extra move in the widget sync (92.5 % exact instructions) |
+| `auto/tu_112544.cpp` | `fn_1_11312C` | 232 | 93.8 | register allocation of the loop body differs (70 % exact); the loop is the same calls in the same order |
+| `auto/tu_112544.cpp` | `fn_1_113268` | 112 | 85.2 | return 1 is set after the three stores instead of before them (scheduling only) |
+| `auto/tu_112544.cpp` | `fn_1_1132D8` | 164 | 64.5 | retail stores the vector to outB and negates it from memory; we negate in registers (same values, no aliasing) |
+| `auto/tu_0d5c44.cpp` | `fn_1_D5C44` | 3632 | 47.2 | no FPR saves or dead vector temporaries, three pickup cases merged into one, different register allocation |
+| `sdk/sdk_8018c064.cpp` | `GXInit` | 2156 | 76.1 | retail pools gxData/FifoObj addressing and keeps a ctr loop (2x4) for the VAT registers; ours unrolls differently (-35/+31 insns); audit diffs are unrolling alignment only |
+| `auto/tu_06d7a0.cpp` | `fn_1_6D7A0` | 172 | 60.8 | retail keeps the name table base in r31 (table data is not owned by this unit), mwcc re-materialises the address at each call |
+| `auto/tu_118abc.cpp` | `fn_1_118ABC` | 200 | 69.5 | same calls and stores in order, but the callee sp buffer and the loop counter register allocation differ (69.5 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118B84` | 84 | 99.5 | alloc call and fn_1_118BD8 tail call are identical, only the branch layout of the null test differs (99.5 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118BD8` | 512 | 83.3 | same calls in the same order, the loop and result registers (r24-r31) are allocated differently (83.3 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118DD8` | 348 | 63.0 | same release sequence and stores, the four inline release blocks are compiled with a different register and branch layout (63.0 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118F34` | 1216 | 79.4 | retail sets r4 (high half of the bss730 address, unused by the callee) before fn_8009ACD8; C leaves r4 unset. Format string addi offsets are the same data in another register order (79.4 %) |
+| `auto/tu_118abc.cpp` | `fn_1_1193F4` | 716 | 44.7 | steering step as in fn_1_1196C0: same float order, double Newton chain of three steps with the 3.0 constant; register allocation and scheduling differ (44.7 %) |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC20` | 108 | 68.7 | mwcc keeps self and the table base in the opposite callee-saved registers and adds two moves (29 vs 27 insns; calls and arguments identical) |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC8C` | 704 | 68.6 | mwcc schedules the per-mode li/cmpwi ordering differently from retail (same calls and branches, 170 vs 176 insns; register/immediate order differs) |
+| `ig/ig_800b2a0c.cpp` | `fn_800B2A0C` | 836 | 98.0 | register allocation of the list and count temporaries in the reset loop (r28/r29/r30 swapped, 37 instructions); all calls and stores identical |
+| `ig/ig_800b2e2c.cpp` | `fn_800B2E2C` | 1244 | 84.1 | retail dispatches the mode switch through a jump table (bctr) and copies the 0x60-byte render-mode table to the stack; ours compares and indexes the table directly (same values, different code), so the instruction alignment differs (311/301); random-input diffcheck same |
+| `auto/tu_0699ec.cpp` | `fn_1_699EC` | 5052 | 90.8 | register allocation differs (state pointer in r5/r6 swapped, string base kept in a local instead of r31); mwcc merges identical jump-table case bodies that retail keeps as separate copies, and places the default branch further away; same calls, same arguments, same branch structure |
+| `auto/tu_0cb7cc.cpp` | `fn_1_CB7CC` | 1032 | 91.2 | 3 matching attempts used; differs in li/switch ordering of the 801E8 case map and the rodata/entry load layout (248 vs 258 insns); same calls, branches and writes, diffcheck same on random inputs |
+| `auto/tu_0cf234.cpp` | `fn_1_CF234` | 1656 | 42.5 | retail reads each field in byte-wide chunks through a byte-swapped stack word; this reads the same bits one at a time, LSB first, with the same overflow rule (field reads as zero, position not advanced), so the result is identical |
+| `auto/tu_0c3b54.cpp` | `fn_1_C3B54` | 444 | 39.2 | retail copies the out vector through integer registers and uses stack temporaries; ours copies with float stores, so the instruction stream and register use differ. Arithmetic and offsets match the asm; diffcheck cannot run its paired-single prologue (untestable) |
+| `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
+| `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |

@@ -7140,6 +7140,10 @@ ig/igA_800A82D4.cpp:
 ig/igA_800A8D18.cpp:
 	.text       start:0x800A8D18 end:0x800A8FA0
 
+ig/ig_800a8fa0.cpp:
+	.text       start:0x800A8FA0 end:0x800A9014
+	.ctors      start:0x801E613C end:0x801E6140
+
 main/twins/t_800a9014.cpp:
 	.text       start:0x800A9014 end:0x800A9084
 
@@ -7595,8 +7599,14 @@ ig/igA_800B2478.cpp:
 main/twins/t_800b29ec.cpp:
 	.text       start:0x800B29EC end:0x800B2A0C
 
+ig/ig_800b2a0c.cpp:
+	.text       start:0x800B2A0C end:0x800B2D50
+
 ig/igA_800B2D50.cpp:
 	.text       start:0x800B2D50 end:0x800B2E2C
+
+ig/ig_800b2e2c.cpp:
+	.text       start:0x800B2E2C end:0x800B3308
 
 main/twins/t_800b3308.cpp:
 	.text       start:0x800B3308 end:0x800B333C
@@ -13003,6 +13013,9 @@ main/twins/t_8018aa30.cpp:
 
 sdk/sdk_8018b3d8.cpp:
 	.text       start:0x8018B3D8 end:0x8018C064
+
+sdk/sdk_8018c064.cpp:
+	.text       start:0x8018C064 end:0x8018C8D0
 
 sdk/gx/GXInit.c:
 	.text       start:0x8018C8D0 end:0x8018D194
