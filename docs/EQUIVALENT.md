@@ -5379,3 +5379,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_80149a30.cpp` | `fn_80149A30` | 204 | 93.7 | mwcc keeps the table address in a register and rematerialises lis/addi per use; same calls, global init and stores |
 | `ig/ig_80149b3c.cpp` | `fn_80149B3C` | 344 | 87.2 | probe frame and register order differ from retail; same stores, four releases and free, same returned slot |
 | `ig/ig_80149e2c.cpp` | `fn_80149E2C` | 600 | 97.9 | address constants are rematerialised per use (lis/addi) and the lazy-init branch layout differs; same six meta field stores and final call |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A2CC` | 68 | 95.3 | mwcc orders the two flag byte stores differently; same latch logic |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A3A8` | 156 | 46.4 | stack temp for the vector sits at another offset (aligned addi); same calls and event |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A444` | 168 | 60.2 | address constants rematerialised per use; same event test, transform and event call |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A4EC` | 304 | 71.7 | retail re-reads the component slot register for fn_800590E4 arguments; same list push, slot swap and release |
+| `ig/ig_8014a2cc.cpp` | `fn_8014A61C` | 456 | 81.3 | stack temp offsets and r5/r6 argument leftovers differ; same three event branches and calls |
