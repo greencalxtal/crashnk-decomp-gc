@@ -897,6 +897,8 @@ config.libs = [
             Equivalent("cri/cri_801bd704.cpp"),
             Equivalent("cri/cri_801e1628.cpp"),
             Equivalent("cri/cri_801b7bd4.cpp"),
+            Equivalent("cri/cri_801d1d80.cpp"),
+            Equivalent("cri/cri_801d1da0.cpp"),
             Object(Matching, "ig/igMeta_801AFAF4.cpp"),
             Object(Matching, "ig/igMeta_801AFB20.cpp"),
             Equivalent("ig/igMeta_801AFBAC.cpp"),
@@ -3963,6 +3965,8 @@ _rel_lib["objects"] += [
     Equivalent("auto/tu_2b3398.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b3e04.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_0cc634.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_030de4.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_030e98.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_10a4d0.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2829ec.cpp", src_dir="src/rel"),
 ]
