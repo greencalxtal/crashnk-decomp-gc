@@ -6581,3 +6581,13 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ace04.cpp` | `fn_801AD9E0` | 512 | 66.8 | busy-wait loop shape and induction variables |
 | `cri/cri_801ace04.cpp` | `fn_801ADBE0` | 208 | 84.3 | register allocation and induction variables |
 | `cri/cri_801ace04.cpp` | `fn_801ADCB0` | 1772 | 72.4 | inlined helpers laid out differently |
+| `auto/tu_290b40.cpp` | `fn_1_290B40` | 344 | 38.5 | same operations, retail schedules the 3x3 subtraction and the matrix products differently |
+| `auto/tu_290b40.cpp` | `fn_1_290C98` | 1076 | 17.4 | same operations in the same order; retail unrolls the item loop by 8 and reorders the fmuls |
+| `auto/tu_290b40.cpp` | `fn_1_2910CC` | 176 | 0.0 | same copies; retail reorders the float loads |
+| `auto/tu_290b40.cpp` | `fn_1_29117C` | 368 | 8.2 | same operations; retail interleaves the float loads with the calls; diffcheck DIFF is a harness artefact: the only trace difference is the trailing float at the fn_1_17E3C call, the leftover f1 of the caller; fn_1_17E3C takes three pointers and reads only a[0], a[4..6] and v[0..2] (src/rel/rel_17d24.cpp:43), so the float is not an input |
+| `auto/tu_290b40.cpp` | `fn_1_2912EC` | 196 | 48.7 | same operations; retail fuses the final adds differently |
+| `auto/tu_290b40.cpp` | `fn_1_2913B0` | 232 | 41.1 | same operations; f31 unset in retail taken as 0.0f |
+| `auto/tu_290b40.cpp` | `fn_1_291498` | 164 | 56.1 | same copies; retail computes the dt-scaled velocities in a different register order |
+| `auto/tu_290b40.cpp` | `fn_1_29153C` | 552 | 43.5 | same operations; retail f0 unset taken as 0.0f; sqrt is the Newton path via RetailSqrt |
+| `auto/tu_290b40.cpp` | `fn_1_291764` | 328 | 37.3 | same operations; retail stores the scalar after the matrix products |
+| `auto/tu_290b40.cpp` | `fn_1_2918AC` | 276 | 31.2 | same operations; retail f30 unset taken as 0.0f |
