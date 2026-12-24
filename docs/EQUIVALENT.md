@@ -6377,3 +6377,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
 | `auto/tu_0d0128.cpp` | `fn_1_D0128` | 1520 | 73.8 | equivalent: bit-writer order and lane-7 base verified against asm; compiled 320 vs 380 instructions |
 | `auto/tu_0d0128.cpp` | `fn_1_D0718` | 16 | 85.0 | equivalent |
+| `auto/tu_0d1530.cpp` | `fn_1_D1530` | 1864 | 34.2 | equivalent: bit reader is a plain loop, not the retail bit-unrolled reader (466 vs 247 insns) |
+| `auto/tu_0d1530.cpp` | `fn_1_D1C78` | 300 | 49.9 | equivalent: field copies, same stores as retail, 59 vs 75 insns |
