@@ -213,6 +213,7 @@ extern "C" void fn_1_81790(void* arg0) {
     rec[6] = 0xA;
     rec[7] = 0xA;
     rec[8] = 0xA;
+    rec[13] = -1;
     bytes[0x30] = 1;
     fn_1_27180(lbl_1_bss_8904, FIELD(s32, arg0, 0xAC), rec, 1, 0xA, 0);
     fn_1_121C4(lbl_1_bss_4604);
