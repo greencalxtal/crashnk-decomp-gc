@@ -6773,3 +6773,25 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f8488.cpp` | `fn_800F8488` | 616 | 99.0 | this and flag land in swapped saved registers (r30/r31) |
 | `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
 | `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
+| `cri/cri_801cb470.cpp` | `fn_801CB470` | 332 | 78.0 | register allocation / scheduling only |
+| `cri/cri_801cb470.cpp` | `fn_801CB5E8` | 96 | 99.0 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB650` | 224 | 53.4 | struct copy addressing (retail stwu base) and shared epilogue |
+| `cri/cri_801cb650.cpp` | `fn_801CB730` | 252 | 87.3 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB82C` | 524 | 79.1 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBA38` | 440 | 90.7 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBBF0` | 276 | 82.5 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBD04` | 344 | 84.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBE5C` | 612 | 86.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC0C0` | 272 | 80.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC1D0` | 892 | 82.7 | register allocation / scheduling only |
+| `cri/cri_801cc56c.cpp` | `fn_801CC5D0` | 84 | 23.7 | retail stores each word in order; mwcc batches the loads |
+| `cri/cri_801cc768.cpp` | `fn_801CC768` | 120 | 98.0 | retail returns the comparison unmasked (srwi), C++ bool is masked |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCCE4` | 144 | 83.2 | retail saves three registers with stw, mwcc calls _savegpr |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCD74` | 304 | 86.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEA4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEB4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEC4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCED4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCF94` | 32 | 76.9 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE130` | 188 | 75.1 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE1EC` | 168 | 81.5 | register allocation / scheduling only |
