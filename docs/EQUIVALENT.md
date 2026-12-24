@@ -5619,3 +5619,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
 | `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
+| `auto/tu_0cb7cc.cpp` | `fn_1_CB7CC` | 1032 | 91.2 | 3 matching attempts used; differs in li/switch ordering of the 801E8 case map and the rodata/entry load layout (248 vs 258 insns); same calls, branches and writes, diffcheck same on random inputs |
