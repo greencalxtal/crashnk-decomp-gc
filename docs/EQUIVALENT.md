@@ -5577,6 +5577,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_10ed00.cpp` | `fn_1_10ED00` | 1444 | 91.1 | the 21 line-reader calls and the two float block copies are the same, but mwcc schedules the 8-float init and the copies differently |
 | `auto/tu_10ed00.cpp` | `fn_1_10F2A4` | 316 | 95.6 | strcmp dispatch and calls match; mwcc orders the set-call and the 8-slot loop differently |
 | `auto/tu_10ed00.cpp` | `fn_1_10F3E0` | 112 | 88.9 | same addref, release and store; mwcc orders the release differently |
+| `auto/tu_0cc634.cpp` | `fn_1_CC634` | 1176 | 79.8 | inlined helpers and loop shape differ from retail (compiled 314 vs 294 instr, 3 attempts spent), same effects per slot |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A4D0` | 324 | 80.4 | same calls, field offsets, vtable slots and refcounts as retail; retail leaves the bss pointer in r5 at the fn_80166B24 call (callee ignores it) and folds the table index into the load; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A614` | 316 | 71.3 | same calls, refcount release order and field stores as retail; GC/2.7 register allocation and scheduling differ |
 | `auto/tu_10a4d0.cpp` | `fn_1_10A750` | 1432 | 72.6 | same calls, offsets, list loop and float transform as retail; the dead rodata 15F20 copies (overwritten by the d/e stores) are not reproduced; GC/2.7 register allocation and scheduling differ |
@@ -5608,3 +5609,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dee8c.cpp` | `fn_801DEF34` | 44 | 94.5 | same null check and call; register use differs |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF60` | 44 | 94.5 | same compare with 3 as a boolean; retail uses subfic/cntlzw, C uses == |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF8C` | 468 | 76.4 | same checks, logs and calls in the same order; retail merges the error exits with shared branch targets, C repeats the checks |
+| `auto/tu_0d5794.cpp` | `fn_1_D5794` | 588 | 4.0 | float op order differs from retail; sp+0x6c and the unread quaternion words are left unset (retail stores stale FPRs there) |
+| `auto/tu_0d5794.cpp` | `fn_1_D59E0` | 556 | 3.0 | same corner builder as fn_1_D5794 (float order differs, dead stack slots left unset) |
+| `auto/tu_06f088.cpp` | `fn_1_6F088` | 316 | 54.8 | Equivalent, not matching: 16 registration calls on lbl_1_data_E018 offsets; codegen differs in ordering (54.8 percent by objdiff). |
+| `auto/tu_06f088.cpp` | `fn_1_6F1C4` | 8628 | 73.4 | Equivalent, not matching: 8628-byte switch state machine (cases 0-16, tick loops, Entry lookups). Codegen differs in statement ordering, constant loads and register allocation (ai_instr_align: exact 875 of 2157 target insns). Diffcheck cannot test it because the psq_st prologue save is rejected by disallowed(). Manual asm review of cases 0-10 matched the C (case 10 unsigned B4 conversion fixed); cases 11-16 reviewed by structure only. |
