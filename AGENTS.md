@@ -6,9 +6,9 @@ for GameCube, and the base of a PS Vita port, built around `decomp-toolkit` (dtk
 (the game code, REL v3, module id 1).
 
 [`PLAN.md`](PLAN.md) holds the verified facts, the phases and the work queue.
-Read it before starting work: a coordinator session takes the next queue
-item and splits it into parallel worker tasks (PLAN.md "How to work"). Do not
-add separate status, task or roadmap files.
+The factory ("Autonomous factory" below) is the default way of working. Read
+`PLAN.md` before you coordinate work by hand (its "How to work"). Do not add
+separate status, task or roadmap files.
 
 ## Build and verify
 
@@ -25,7 +25,7 @@ ninja baseline                   # save build/GCNE7D/baseline.json
 ninja changes                    # compare report.json against baseline
 ```
 
-Single-unit iteration once C units exist:
+Single-unit iteration:
 
 ```sh
 ninja build/GCNE7D/src/<unit>.o
@@ -78,8 +78,9 @@ never push to `main`.
 
 ## Autonomous factory
 
-`tools/factory/` (README there) runs the decomp unattended: queue from the
-census, workers on OpenCode/Claude, gate, merge and push. Workers get a task
+`tools/factory/` (README there) runs the decomp: queue from the census, Claude
+subagents started by a Claude Desktop session or the scheduled task
+`cnk-decomp-loop`, gate, merge and push. Workers get a task
 card and `tools/factory/brief/worker.md`; they do not read `PLAN.md` or
 `docs/EQUIVALENT.md` whole (grep them). Check `tools/factory/fac status`
 before starting manual work on a range.
@@ -106,15 +107,15 @@ logs, file dumps, assembly listings already acted on.
   section table; `asm/pad_sections.s` + `config/GCNE7D/module_ldscript.tpl`
   provide two empty pad sections for that.
 - `add_relocations` in `config.yml` recreates two HA/LO relocations that dtk
-  drops and the retail REL contains (target `.text+0x24F0`).
+  drops and the retail REL contains (target `dtk_pad2+0x24F0`, REL section 2).
 - Use `tools/ai_lookup_symbol.py`, `ai_lookup_unit.py`, `ai_context.py` and
   `ai_match_plan.py` before manual grep.
 - wibo is pinned to 1.0.3 (`scripts/fetch_tools.sh`, `configure.py`): mwld
   1.3.2 treats HANDLEs as signed 16-bit, and wibo 1.0.0 handed out handles past
   0x8000 after ~8,190 allocations, which broke the DOL link at ~600 input
   objects. wibo 1.0.3 keeps handles below 0x8000 and reuses freed ones. An
-  existing `build/tools/wibo` is not re-downloaded automatically; run
-  `scripts/fetch_tools.sh --force` (or delete it) once after the bump.
+  existing `build/tools/wibo` is not re-downloaded automatically; after a pin
+  change, run `scripts/fetch_tools.sh --force`.
 - Do not use interactive `objdiff-cli diff` in automation; use
   `ninja changes` + `python3 tools/changes_fmt.py build/GCNE7D/report_changes.json`.
 - No inline asm for matching work: express the target in C.
