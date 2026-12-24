@@ -8856,6 +8856,7 @@ ig/ig_800c8d40.cpp:
 
 ig/ig_800c9acc.cpp:
 	.text       start:0x800C9ACC end:0x800CB780
+
 ig/ig_800cb780.cpp:
 	.text       start:0x800CB780 end:0x800CBB2C
 
@@ -14515,6 +14516,9 @@ sdk/exi/EXIBios.c:
 
 sdk/sdk_80184850.cpp:
 	.text       start:0x80184850 end:0x80184BEC
+
+sdk/sdk_80184c7c.cpp:
+	.text       start:0x80184C7C end:0x80184C8C
 
 main/twins/t_80184dc4.cpp:
 	.text       start:0x80184DC4 end:0x80184E14
