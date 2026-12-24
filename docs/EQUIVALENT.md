@@ -5859,3 +5859,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a9b58.cpp` | `fn_801AA198` | 304 | 86.4 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
 | `cri/cri_801a9b58.cpp` | `fn_801AA2C8` | 148 | 82.3 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
 | `cri/cri_801a9b58.cpp` | `fn_801AA35C` | 232 | 85.8 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801aa4c8.cpp` | `fn_801AA508` | 296 | 51.2 | retail unrolls the slot search 8 times |
