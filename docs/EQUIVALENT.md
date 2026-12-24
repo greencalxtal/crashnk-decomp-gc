@@ -5540,3 +5540,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_138698.cpp` | `fn_1_1387F0` | 144 | 92.2 | the vtable calls with an int argument are register-shuffled (92.2 %); same calls |
 | `auto/tu_138698.cpp` | `fn_1_138880` | 76 | 94.5 | mwcc puts the tail walk and the splice stores in a different order (94.5 %); same list effects |
 | `auto/tu_138698.cpp` | `fn_1_1388CC` | 88 | 92.5 | the pop and push stores are ordered differently by mwcc (92.5 %); same list effects |
+| `ig/ig_800f16d4.cpp` | `fn_800F16D4` | 508 | 77.5 | mwcc compiles the release chain with its own null checks and vtable store order (about 17 instructions differ); same effects |
+| `ig/ig_800f1a68.cpp` | `fn_800F1A68` | 540 | 96.1 | table address rematerialised after fn_80056B18 (scheduling); 95.7 % of instructions exact |
+| `ig/ig_800f1cc4.cpp` | `fn_800F1CC4` | 188 | 76.0 | release check and vtable store order differ (mwcc emits extra moves); 62 % exact |
+| `ig/ig_800f1f18.cpp` | `fn_800F1F18` | 252 | 93.3 | table address rematerialised after the calls and extra moves for the field stores (scheduling); 63 % exact |
+| `ig/ig_800f2450.cpp` | `fn_800F2450` | 188 | 93.2 | table address rematerialised after fn_80056674 (scheduling); 90 % exact |
+| `ig/ig_800f269c.cpp` | `fn_800F269C` | 272 | 76.1 | release chain order and register use differ (mwcc); 75 % exact |
+| `ig/ig_800f2944.cpp` | `fn_800F2944` | 192 | 93.3 | table address rematerialised after fn_80056674 (scheduling); 93 % exact |
