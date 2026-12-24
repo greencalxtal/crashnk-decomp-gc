@@ -14159,6 +14159,9 @@ cri/cri_8019d8b4.cpp:
 cri/cri_8019ddc8.cpp:
 	.text       start:0x8019DDC8 end:0x8019DE44
 
+cri/cri_8019de44.cpp:
+	.text       start:0x8019DE44 end:0x8019E02C
+
 cri/cri_801a15a4.cpp:
 	.text       start:0x801A15A4 end:0x801A163C
 
