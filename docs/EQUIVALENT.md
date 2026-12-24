@@ -5320,3 +5320,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_10faa4.cpp` | `fn_1_10FC20` | 288 | 76.2 | same release calls, refcount and vtable calls; the 50-slot loop body is laid out differently |
 | `auto/tu_10faa4.cpp` | `fn_1_10FD40` | 512 | 73.5 | same gate, calls and loop; literal argument registers and format selection are scheduled differently |
 | `auto/tu_10faa4.cpp` | `fn_1_10FF40` | 1240 | 80.0 | same calls, vector normalisation and slot tables; the 1240-byte body uses different temporaries and register allocation |
+| `cri/cri_801dd56c.cpp` | `fn_801DD56C` | 152 | 43.1 | word read as four byte loads (endian-neutral), retail lwz + bswap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD604` | 152 | 46.0 | halfword read as two byte loads with sign extend, retail rlwimi swap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD69C` | 136 | 48.8 | gate branch chain and register order differ, same semantics |
+| `cri/cri_801dd56c.cpp` | `fn_801DD724` | 152 | 43.1 | word read as four byte loads (endian-neutral), retail bswap chain not reproduced |
+| `cri/cri_801dd56c.cpp` | `fn_801DD7BC` | 420 | 70.7 | kind-only gate, memset/memcpy/strstr same, retail branch chain and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DD960` | 844 | 29.9 | class test as range compares, slot search shared with cri_find, retail branch chain differs |
+| `cri/cri_801dd56c.cpp` | `fn_801DDCAC` | 240 | 49.1 | gate and slot search same, retail branch chain and register use differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DDD9C` | 564 | 59.4 | header memcmp and text parse same, retail branch chain and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DDFFC` | 108 | 86.4 | free slot search and insert same, retail lwzu and register order differ |
+| `cri/cri_801dd56c.cpp` | `fn_801DE098` | 308 | 16.9 | pool init same, retail zeroing is an unrolled 32-word loop, here memset |
+| `cri/cri_801dd56c.cpp` | `fn_801DE1CC` | 136 | 90.3 | product compare in doubles from signed ints, retail uses the 0x8000 xor bias with lfd, same result |
+| `cri/cri_801dd56c.cpp` | `fn_801DE254` | 196 | 7.7 | word copy as plain loop, retail unrolled 16-word blocks, same n words copied |
