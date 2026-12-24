@@ -5619,3 +5619,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
 | `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
+| `auto/tu_0cf234.cpp` | `fn_1_CF234` | 1656 | 42.5 | retail reads each field in byte-wide chunks through a byte-swapped stack word; this reads the same bits one at a time, LSB first, with the same overflow rule (field reads as zero, position not advanced), so the result is identical |
