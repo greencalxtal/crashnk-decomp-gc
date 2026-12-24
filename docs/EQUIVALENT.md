@@ -6757,3 +6757,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_136c2c.cpp` | `fn_1_136E38` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
 | `auto/tu_136c2c.cpp` | `fn_1_136E5C` | 88 | 47.2 | lowest-bit search loop differs from the retail counted loop |
 | `auto/tu_136ec4.cpp` | `fn_1_136EC4` | 20 | 33.0 | field extraction is written as byte shifts, not extrwi/slw |
+| `auto/tu_136ee0.cpp` | `fn_1_136EE0` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
+| `auto/tu_136ee0.cpp` | `fn_1_136EF4` | 20 | 68.0 | flag-byte update scheduled differently (rlwimi vs and/or) |
+| `auto/tu_136ee0.cpp` | `fn_1_136F08` | 24 | 50.0 | bool result written as a shift and mask, not the subfe sequence |
+| `auto/tu_136ee0.cpp` | `fn_1_136F20` | 184 | 68.5 | loop and control-bit mapping (r6 and 3) compiled differently from retail |
+| `auto/tu_136ee0.cpp` | `fn_1_136FD8` | 120 | 99.7 | loop and register choice differ from retail |
