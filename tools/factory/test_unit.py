@@ -9,6 +9,7 @@ import unit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ai_instr_align
+import carve_rel
 
 
 def splits(*units):
@@ -186,4 +187,17 @@ free = splits(auto(0x1000, 0x1100), auto(0x1200, 0x1400))
 assert "free but has no auto/ block" in message(unit.carve, free, "auto/tu_001100.cpp", 0x1100, 0x1200)
 assert "overlaps" in message(unit.carve, splits(own(0x1100, 0x1200)), "auto/tu_001150.cpp", 0x1150, 0x1250)
 assert "rel_1100.cpp's .text" in message(unit.carve, splits(own(0x1100, 0x1200)), "auto/tu_001150.cpp", 0x1150, 0x1250)
+
+# the twin adoption reads the splits here: touching pieces are one range, a carved auto unit is hand-owned
+with tempfile.TemporaryDirectory() as tmp:
+    carve_rel.ROOT, path = Path(tmp), Path(tmp) / "splits.txt"
+    (Path(tmp) / "src/rel/auto").mkdir(parents=True)
+    (Path(tmp) / "src/rel/auto/tu_001100.cpp").touch()
+    two = ("ig/a.cpp", auto(0x1000, 0x1080)[1] + auto(0x1080, 0x1100)[1])
+    path.write_text(splits(two, auto(0x1100, 0x1200), auto(0x1200, 0x1300)))
+    _, hand, free = carve_rel.parse_splits(path)
+    assert hand == {"ig/a.cpp": {".text": (0x1000, 0x1100)}, "auto/tu_001100.cpp": {".text": (0x1100, 0x1200)}}
+    assert list(free) == ["auto/tu_001200.cpp"]
+    path.write_text(splits(("ig/a.cpp", auto(0x1000, 0x1080)[1] + auto(0x1090, 0x1100)[1])))
+    assert refused(carve_rel.parse_splits, path)
 print("ok")
