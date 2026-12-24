@@ -5882,3 +5882,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d2dcc.cpp` | `fn_801D32C0` | 440 | 66.1 | division expression order and register allocation and scheduling |
 | `cri/cri_801d2dcc.cpp` | `fn_801D3478` | 500 | 58.0 | register allocation and scheduling |
 | `cri/cri_801d2dcc.cpp` | `fn_801D366C` | 1996 | 60.9 | struct copies, inlining and register allocation and scheduling |
+| `cri/cri_801d516c.cpp` | `fn_801D516C` | 784 | 91.6 | inline predicate layout and register allocation and scheduling |
