@@ -14097,6 +14097,9 @@ main/twins/t_801694b0.cpp:
 main/twins/t_801695d4.cpp:
 	.text       start:0x801695D4 end:0x80169620
 
+ig/ig_80169620.cpp:
+	.text       start:0x80169620 end:0x80169710
+
 main/twins/t_80169710.cpp:
 	.text       start:0x80169710 end:0x80169720
 
