@@ -7296,3 +7296,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_042ffc.cpp` | `fn_1_42FFC` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
 | `auto/tu_040d10.cpp` | `fn_1_40D10` | 1160 | 81.4 | compared with retail branch by branch: same calls in the same order, vtable slots 0x74 and 0x90, vector and projection arguments, ref release order; inlined refcount code and register allocation differ |
 | `auto/tu_041368.cpp` | `fn_1_41368` | 764 | 89.4 | compared with retail: same line-split loop (escape n/N or last char), position vector, ref releases and calls; register allocation differs |
+| `auto/tu_0418b8.cpp` | `fn_1_41A58` | 108 | 91.9 | measured: 24 of 27 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0418b8.cpp` | `fn_1_41BD0` | 944 | 94.9 | measured: 201 of 236 retail instructions equal, 26 differ in registers, 3 in operands, 1 in opcode, 4 extra, 5 missing; diffcheck same |
+| `auto/tu_0418b8.cpp` | `fn_1_41F80` | 336 | 90.8 | compared with retail: same call order, slot digit at byte 9, 0x20-byte widget field stores and vcalls; register allocation differs |
+| `auto/tu_0418b8.cpp` | `fn_1_421C8` | 320 | 90.8 | compared with retail: same call order, slot digit at byte 9, 0x20-byte widget field stores and vcalls; register allocation differs |
