@@ -4574,6 +4574,68 @@ near zero even for identical instruction sequences.
 | `rel/rel_8f994.cpp` | `fn_1_900E4` | 644 | 94.3 | stack layout of the target/position vector temporaries |
 | `rel/rel_8f994.cpp` | `fn_1_90590` | 388 | 96.9 | FP register allocation in the steering blend |
 | `rel/rel_1ba674.cpp` | `fn_1_1BAB18` | 132 | 86.7 | store order of the writer struct initialisation |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAB9C` | 464 | 88.2 | register and address reuse across the eight inlined stream reads |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAD6C` | 408 | 81.9 | retail addresses the globals from one bss base and inlines the array constructor |
+| `rel/rel_1ba674.cpp` | `fn_1_1BAF04` | 272 | 74.2 | inlined find functor keeps its captures on the stack; plain loop here |
+| `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 86.0 | global-defaults address is materialised and registers assigned differently |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8648` | 780 | 62.2 | loop strength reduction and address folding differ; the audit flags are addressing forms of the same stores, checked by hand |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8954` | 372 | 88.1 | vertex format word built as a constant instead of bitfield writes |
+| `rel/rel_1e8648.cpp` | `fn_1_1E8AC8` | 144 | 64.9 | bss base address is not kept in one saved register; the flagged addi is that base form |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E90B8` | 384 | 98.5 | register allocation and indexed load form |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92BC` | 64 | 92.2 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E92FC` | 64 | 92.2 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E933C` | 252 | 97.7 | indexed load form and register allocation |
+| `rel/rel_1e8fec.cpp` | `fn_1_1E9454` | 148 | 96.6 | current-buffer load uses add plus lwz instead of addi plus lwzx |
+| `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 89.8 | address computation scheduling in the inlined constructor chain |
+| `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 98.3 | registry pointer and string base load scheduling |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | register allocation / operand order only |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | two locals swap saved registers |
+| `rel/rel_1f280c.cpp` | `fn_1_1F280C` | 116 | 79.3 | prologue scheduling only: retail loads the flag byte after the register saves |
+| `rel/rel_22d0c4.cpp` | `fn_1_22D1BC` | 300 | 99.5 | register swap (r28/r30) for list and count in the second inlined removeAll loop |
+| `rel/rel_21f6ec.cpp` | `fn_1_21F6EC` | 684 | 92.7 | same calls and writes; loop and register allocation differ |
+| `rel/rel_21fa28.cpp` | `fn_1_21FA28` | 2292 | 95.7 | same calls, slot calls and refcounting in the same order; the inlined reference release and temporary stack slots differ |
+| `rel/rel_220368.cpp` | `fn_1_220368` | 956 | 77.4 | same lookup, creation and drain calls; register and stack slot allocation and the reference temporaries differ |
+| `rel/rel_1d634c.cpp` | `fn_1_1D634C` | 444 | 98.2 | register allocation and loop address operand order only |
+| `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | register allocation; retail also has an unreachable store (null handle refcount bump) after each handle clear, omitted |
+| `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 98.9 | destructor written as a free function; register allocation differs |
+| `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 67.6 | retail keeps the string base in a third saved register (savegpr_29 frame); same calls and arguments |
+| `rel/rel_1db248.cpp` | `fn_1_1DB248` | 64 | 99.4 | register/scheduling difference |
+| `rel/rel_1db248.cpp` | `fn_1_1DB288` | 48 | 98.3 | floats written through the extern .bss base instead of file statics |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB2B8` | 232 | 90.8 | register allocation and reload order |
+| `rel/rel_1db2b8.cpp` | `fn_1_1DB3A0` | 288 | 79.2 | register allocation (retail uses savegpr_24 frame) and evaluation order of the 64-bit time |
+| `rel/rel_1db530.cpp` | `fn_1_1DB530` | 476 | 99.5 | register assignment of the two list-head addresses and the vtable address |
+| `rel/rel_1db8ec.cpp` | `fn_1_X001DB8EC` | 168 | 77.7 | retail keeps the string base in a third saved register (savegpr_29 frame); same calls and arguments |
+| `rel/rel_1dba08.cpp` | `fn_1_1DBA08` | 496 | 95.5 | constant load order and register allocation in the description fill |
+| `rel/rel_1deee4.cpp` | `__dt__8Cls29024Fv` | 532 | 99.1 | array release in the inlined SceneBase destructor loads the header pointer in another form (one instruction shorter); same count decrement and free |
+| `rel/rel_1d73fc.cpp` | `fn_1_1D73FC` | 436 | 92.7 | same calls, loop and lazy +0x3C handle as retail; differs in register allocation and prologue saved-register count; the fourth vector float is retail's uninitialised f31 |
+| `rel/rel_2531e4.cpp` | `fn_1_2531E4` | 132 | 85.6 | loop register/scheduling differences only |
+| `rel/rel_2531e4.cpp` | `fn_1_253268` | 132 | 85.9 | loop register/scheduling differences only |
+| `rel/rel_2531e4.cpp` | `fn_1_2532EC` | 1844 | 90.1 | frame and register allocation; rodata string addresses hoisted differently |
+| `rel/rel_2531e4.cpp` | `fn_1_253A20` | 176 | 90.9 | register allocation around the statics base |
+| `rel/rel_2531e4.cpp` | `fn_1_253AD0` | 484 | 76.7 | member destructors written flat, retail has nested inline null checks |
+| `rel/rel_2531e4.cpp` | `fn_1_253D54` | 652 | 70.0 | retail unrolls the first copy loop by 8 (audit offsets 0x8..0x4c are that unroll); same elements copied |
+| `rel/rel_2530dc.cpp` | `fn_1_2530DC` | 132 | 85.6 | loop register/scheduling differences only |
+| `rel/rel_1f8c4c.cpp` | `fn_1_1F8C4C` | 876 | 99.4 | register allocation only (callee-saved assignment of the temporary references and loop variables), plus a weak out-of-line Ref destructor |
+| `rel/rel_20b150.cpp` | `vvGCEnvMapShader_getMetaObject` | 348 | 94.8 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20b2bc.cpp` | `fn_1_X0020B2BC` | 352 | 98.7 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20b544.cpp` | `fn_1_20B544` | 332 | 94.2 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20b6e4.cpp` | `fn_1_X0020B6E4` | 140 | 96.7 | meta field registration with the same calls and constants; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20b6e4.cpp` | `fn_1_20B7CC` | 548 | 92.6 | same constructor chain, default-word read and inlined destructor; register and vtable-store codegen of the class hierarchy differs |
+| `rel/rel_20ba24.cpp` | `vvEnvTextureContainer_getMetaObject` | 340 | 89.3 | meta registration through fn_80057240 with the same arguments and calls; retail copies the returned handle through an extra temporary (different refcount copy sequence) |
+| `rel/rel_20bbdc.cpp` | `fn_1_X0020BBDC` | 240 | 98.1 | meta field registration with the same calls, constants and stores; retail passes the meta pointer through r3 before saving it (load order differs) |
+| `rel/rel_20bdd4.cpp` | `fn_1_20BDD4` | 1064 | 82.2 | same push of the four attributes, render call and retire/pop sequence through the same stacks; register allocation and stack slots of the inlined helpers differ |
+| `rel/rel_20bdd4.cpp` | `fn_1_20C1FC` | 328 | 85.9 | same release, create and virtual calls on the three static handles; address computation and register allocation differ |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F59F8` | 80 | 99.0 | virtual calls through casted slot pointers, register use differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5A48` | 384 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5BC8` | 392 | 90.0 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5D50` | 536 | 95.8 | virtual calls through casted slot pointers; register and schedule differences |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F5F68` | 304 | 87.6 | handle construction and release codegen differs |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F6098` | 1344 | 93.1 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_1f58e8.cpp` | `fn_1_1F65D8` | 708 | 90.9 | handle codegen and virtual calls through casted slot pointers |
+| `rel/rel_218310.cpp` | `fn_1_2184B0` | 340 | 94.4 | register colouring: retail keeps the byte count in r30 and the write pointer in r29 (ours swapped); the align-up sum is reassociated (align + out - 1 against out + (align - 1)), same value |
+| `rel/rel_21cc24.cpp` | `fn_1_21CC24` | 804 | 96.8 | scheduling of constant stores and the meta pointer load differs |
+| `rel/rel_21c4e4.cpp` | `fn_1_21C4E4` | 268 | 92.2 | scheduling of constant stores and the meta pointer load differs |
+| `rel/rel_21bb64.cpp` | `fn_1_21BB64` | 608 | 99.4 | float register allocation in the vector add; own sqrtf constant pool |
 | `rel/rel_941f4.cpp` | `fn_1_94584` | 368 | 78.7 | stack temporaries of the position copy and load order differ |
 | `rel/rel_941f4.cpp` | `fn_1_948CC` | 328 | 94.3 | float register allocation |
 | `rel/rel_941f4.cpp` | `fn_1_94B3C` | 212 | 100.0 | stack frame 0x10 smaller than retail |
