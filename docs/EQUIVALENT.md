@@ -5490,3 +5490,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |
 | `ig/ig_801431f0.cpp` | `fn_801431F0` | 280 | 80.3 | loop body matches, but retail keeps the box loads in other registers and schedules the lfs/stfs pairs differently (register and scheduling only, 80.3 %) |
 | `ig/ig_801431f0.cpp` | `fn_80143308` | 76 | 88.2 | retail loads the vtable through r4 and schedules the lwz of the argument before the frame store; register and scheduling only (88.2 %) |
+| `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 59.4 | retail re-tests the object for null before each release and reads the field before the last vtable store; the null path returns 0 instead of reading garbage (shortcut, 59.4 %) |
