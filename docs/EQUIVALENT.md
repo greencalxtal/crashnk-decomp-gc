@@ -5738,3 +5738,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b6b5c.cpp` | `fn_801B738C` | 176 | 79.3 | fn_801AA508 result and vtable calls in retail order; register use differs (79.3 % objdiff) |
 | `cri/cri_801b6b5c.cpp` | `fn_801B743C` | 1944 | 85.2 | tag dispatch uses one shared range loop where retail repeats it per tag; spills differ (85.2 % objdiff) |
 | `png/png_80154b64.cpp` | `fn_80154B64` | 3960 | 95.6 | register allocation; palette fill keeps back.red/green/blue reload and two instructions of address setup differ |
+| `rel/rel_aee48.cpp` | `fn_1_AEE48` | 1884 | 76.6 | register allocation and vector scratch copies (retail keeps dead stack copies); same calls, branches and float math |
+| `rel/rel_aee48.cpp` | `fn_1_AF5A4` | 780 | 70.7 | retail keeps dead vector copies on the stack, including the unused velocity w |

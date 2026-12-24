@@ -5411,7 +5411,7 @@ rel/rel_aed24.cpp:
 rel/rel_aedb0.cpp:
 	.text       start:0x000AEDB0 end:0x000AEE48
 
-auto/tu_0aee48.cpp:
+rel/rel_aee48.cpp:
 	.text       start:0x000AEE48 end:0x000AF8B0
 
 rel/equiv_0af8b0.cpp:

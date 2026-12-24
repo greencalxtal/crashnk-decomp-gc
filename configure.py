@@ -5521,6 +5521,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2ed2d0.cpp", cflags=cflags_rel_speed_stmw),
     Equivalent("rel/rel_281954.cpp"),
     Equivalent("rel/rel_2919c0.cpp", cflags=cflags_rel_speed),
+    Equivalent("rel/rel_aee48.cpp"),
 ]
 _engine_lib["objects"] += [
     Object(Matching, "ig/igMeta_8001C204.cpp"),
