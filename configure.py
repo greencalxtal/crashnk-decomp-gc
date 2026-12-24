@@ -5702,6 +5702,7 @@ _engine_lib["objects"] += [
     Object(Matching, "ig/ig_800f2e54.cpp"),
     Object(Matching, "ig/ig_800f2edc.cpp"),
     Object(Matching, "ig/ig_800f3130.cpp"),
+    Object(Matching, "ig/ig_800f3448.cpp"),
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
