@@ -857,7 +857,9 @@ def vtable_slots(insns):
             continue
         ctr = None
         j_ctr = None
-        for j in range(i - 1, max(-1, i - 8), -1):
+        # only mtctr writes ctr, and argument setup can sit between it and bctrl:
+        # search back to the previous call, however far
+        for j in range(i - 1, -1, -1):
             prev = insns[j]
             mnem = base_mnemonic(prev.mnem)
             if mnem == "mtctr":
