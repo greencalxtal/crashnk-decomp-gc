@@ -1888,6 +1888,9 @@ ig/ig_8004cf1c.cpp:
 main/twins/t_8004d044.cpp:
 	.text       start:0x8004D044 end:0x8004D070
 
+ig/ig_8004d070.cpp:
+	.text       start:0x8004D070 end:0x8004D0C0
+
 ig/ig_8004d168.cpp:
 	.text       start:0x8004D168 end:0x8004D1E8
 
