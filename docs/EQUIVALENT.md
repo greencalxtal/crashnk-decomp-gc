@@ -6081,3 +6081,10 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a3118.cpp` | `ADXT_ExecHndl` | 776 | 65.4 | register allocation and branch layout differ, 225 vs 194 insns (diffcheck same) |
 | `cri/cri_801a3118.cpp` | `adxt_stat_decinfo` | 948 | 24.7 | 358 vs 237 insns, 24.7 percent; the difference is the largest in this unit and diffcheck random trials may not reach every path, so the path coverage is unproven (diffcheck same on the trials run) |
 | `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
+| `ig/ig_800e790c.cpp` | `fn_800E790C` | 740 | 85.7 | register allocation and instruction order |
+| `ig/ig_800e790c.cpp` | `fn_800E7BF0` | 516 | 96.3 | branch layout of the depth classification |
+| `ig/ig_800e790c.cpp` | `fn_800E7E30` | 424 | 69.5 | bit expansion instruction selection in the palette loops |
+| `ig/ig_800e790c.cpp` | `fn_800E7FD8` | 1900 | 80.2 | register allocation; the palette swizzle reads the colour bytes one by one (endian-independent) instead of a byte-swapped word load |
+| `ig/ig_800e94b0.cpp` | `fn_800E95A8` | 56 | 52.0 | load and store scheduling |
+| `ig/ig_800e94b0.cpp` | `fn_800E967C` | 284 | 89.5 | register allocation |
+| `ig/ig_800e94b0.cpp` | `fn_800E9798` | 232 | 98.3 | register allocation |

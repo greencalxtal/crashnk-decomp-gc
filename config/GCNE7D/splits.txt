@@ -8911,6 +8911,9 @@ ig/igA_800E61A4.cpp:
 main/twins/t_800e78ec.cpp:
 	.text       start:0x800E78EC end:0x800E790C
 
+ig/ig_800e790c.cpp:
+	.text       start:0x800E790C end:0x800E8744
+
 ig/igA_800E8744.cpp:
 	.text       start:0x800E8744 end:0x800E883C
 
@@ -8925,6 +8928,9 @@ main/twins/t_800e914c.cpp:
 
 ig/igA_800E916C.cpp:
 	.text       start:0x800E916C end:0x800E94B0
+
+ig/ig_800e94b0.cpp:
+	.text       start:0x800E94B0 end:0x800E99DC
 
 main/twins/t_800e99dc.cpp:
 	.text       start:0x800E99DC end:0x800E99E0
