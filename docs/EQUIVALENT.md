@@ -6004,3 +6004,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a9148.cpp` | `fn_801A9148` | 376 | 61.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a9148.cpp` | `fn_801A92C0` | 108 | 57.8 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a9148.cpp` | `fn_801A9338` | 192 | 81.3 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A958C` | 68 | 99.4 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A95D0` | 108 | 96.1 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A963C` | 188 | 36.3 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A96F8` | 272 | 37.9 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A9808` | 576 | 46.3 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
+| `cri/cri_801a946c.cpp` | `fn_801A9A80` | 216 | 38.6 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
