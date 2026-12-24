@@ -5735,3 +5735,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
 | `auto/tu_07a2c4.cpp` | `fn_1_7A2C4` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
 | `auto/tu_07a80c.cpp` | `fn_1_7A80C` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
+| `auto/tu_07afc4.cpp` | `fn_1_7AFC4` | 172 | 95.9 | scheduling of the float index chain differs (95.9 %) |
+| `auto/tu_07afc4.cpp` | `fn_1_7B070` | 428 | 93.7 | load order around the vtable calls differs (93.7 %) |
