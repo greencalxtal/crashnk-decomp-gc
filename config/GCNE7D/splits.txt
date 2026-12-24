@@ -11293,6 +11293,9 @@ ig/ig_8011ce18.cpp:
 main/twins/t_8011ce88.cpp:
 	.text       start:0x8011CE88 end:0x8011CE90
 
+ig/ig_8011ce90.cpp:
+	.text       start:0x8011CE90 end:0x8011D09C
+
 ig/ig_8011d09c.cpp:
 	.text       start:0x8011D09C end:0x8011D270
 
