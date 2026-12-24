@@ -173,7 +173,9 @@ extern "C" void fn_1_69688(void* selfp) {
     release(s);
 }
 
-extern "C" void fn_1_69848(u8* self, s32 a5, s32 a6) {
+// r4 is overwritten (the pair table pointer) before any use, so it is not a parameter:
+// the stored values arrive in r5 (a5) and r6 (a6).
+extern "C" void fn_1_69848(u8* self, void* unused_r4, s32 a5, s32 a6) {
     u8* P = OFS(u8*, self, 0xF0);
     s32 n = OFS(s32, P, 8);
     if (n == 0) {
