@@ -6362,3 +6362,16 @@ near zero even for identical instruction sequences.
 | `auto/tu_0752a4.cpp` | `fn_1_75748` | 164 | 97.4 | same nearest-index search over the segments; register use differs |
 | `auto/tu_28c830.cpp` | `fn_1_28C830` | 316 | 69.2 | mwcc register allocation and frame differ from retail (r31/r29 swap, fewer instructions), same stores and calls in the same order |
 | `auto/tu_28c830.cpp` | `fn_1_28C96C` | 140 | 95.5 | same cross product, mwcc picks different registers for the loads and the fmsubs operand order |
+| `ig/ig_80133adc.cpp` | `fn_80133CB8` | 84 | 90.0 | float copy load/store scheduling |
+| `ig/ig_80133adc.cpp` | `fn_80133D0C` | 92 | 90.6 | float copy load/store scheduling |
+| `ig/ig_80133adc.cpp` | `fn_80133D68` | 68 | 75.3 | float register choice and load order |
+| `ig/ig_80133adc.cpp` | `fn_80133DAC` | 84 | 90.0 | float copy load/store scheduling |
+| `ig/ig_80133e10.cpp` | `fn_80133E1C` | 88 | 73.0 | 64-bit delta load order and registers |
+| `ig/ig_80133e10.cpp` | `fn_80133F20` | 540 | 99.3 | register choice in release sequence |
+| `ig/ig_80134b7c.cpp` | `fn_80134B7C` | 560 | 98.8 | register choice in constructor and release sequences |
+| `ig/ig_80134f44.cpp` | `fn_80134F44` | 416 | 95.5 | identity matrix store order, unread local vector omitted |
+| `ig/ig_8013582c.cpp` | `fn_8013582C` | 372 | 99.5 | register choice in release sequence |
+| `ig/ig_80135b48.cpp` | `fn_80135B48` | 808 | 99.8 | register choice in field lookup |
+| `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
+| `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
+| `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
