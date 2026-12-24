@@ -5618,3 +5618,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
+| `auto/tu_0c3b54.cpp` | `fn_1_C3B54` | 444 | 39.2 | retail copies the out vector through integer registers and uses stack temporaries; ours copies with float stores, so the instruction stream and register use differ. Arithmetic and offsets match the asm; diffcheck cannot run its paired-single prologue (untestable) |
+| `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
+| `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
