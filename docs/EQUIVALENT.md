@@ -5772,3 +5772,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_80028d0c.cpp` | `fn_80029784` | 136 | 5.9 | the binary search is the lowerBound helper; the asm form differs; diffcheck same |
 | `ig/ig_80028d0c.cpp` | `fn_8002980C` | 284 | 57.6 | the object is allocated with __nw and freed with __dl (the igObject operators); when the allocation fails retail returns a word loaded from low address off, this port returns 0; the non-null path matches under diffcheck |
 | `ig/ig_80029b74.cpp` | `fn_80029B74` | 488 | 87.5 | two copies of the entry code in one helper; the stringPool and releaseObj helpers are out of line; diffcheck untestable (the harness stops on it) |
+| `auto/tu_07a2c4.cpp` | `fn_1_7A2C4` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
+| `auto/tu_07a80c.cpp` | `fn_1_7A80C` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
+| `auto/tu_07afc4.cpp` | `fn_1_7AFC4` | 172 | 95.9 | scheduling of the float index chain differs (95.9 %) |
+| `auto/tu_07afc4.cpp` | `fn_1_7B070` | 428 | 93.7 | load order around the vtable calls differs (93.7 %) |
+| `auto/tu_07b230.cpp` | `fn_1_7B230` | 196 | 37.5 | float fold and iterator loop differ from retail scheduling (37.5 %) |
+| `auto/tu_07b330.cpp` | `fn_1_7B330` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr |
+| `auto/tu_07b330.cpp` | `fn_1_7B338` | 1460 | 63.4 | ring and constructor call order differs from retail (63.4 %) |
+| `auto/tu_07a3f4.cpp` | `fn_1_7A3F4` | 368 | 91.1 | table store order in the 10-entry loop differs (91.1 %) |
+| `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
+| `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
+| `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
