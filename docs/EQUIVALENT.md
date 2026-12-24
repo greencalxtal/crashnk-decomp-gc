@@ -5376,3 +5376,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0fe32c.cpp` | `fn_1_FE32C` | 1080 | 41.3 | register allocation differs (f0/f1/f3/f6 and r25/r30 in the list walk); control flow kept as labelled blocks of the retail walk |
 | `auto/tu_0fe9f8.cpp` | `fn_1_FE9F8` | 88 | 0.0 | register choice in the copies (f0/f2) |
 | `auto/tu_0fe9f8.cpp` | `fn_1_FEA50` | 724 | 13.6 | register allocation throughout (f4..f13 renumbered); sqrt via fake_tgmath sqrtf instead of the retail Newton sequence, same result within one ulp |
+| `auto/tu_0fee08.cpp` | `fn_1_FEE08` | 172 | 84.2 | register choice (r30/r31 swapped) |
+| `auto/tu_0fee08.cpp` | `fn_1_FEEB4` | 1220 | 83.0 | register choice in the timer block; 64-bit negate passed as s64 in r5:r6 |
