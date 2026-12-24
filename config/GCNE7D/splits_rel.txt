@@ -2083,6 +2083,7 @@ rel/twins/t_037f70.cpp:
 
 auto/tu_038048.cpp:
 	.text       start:0x00038048 end:0x00038170
+	.rodata     start:0x00014290 end:0x000142AC
 
 rel/twins/t_038170.cpp:
 	.text       start:0x00038170 end:0x000382F8
