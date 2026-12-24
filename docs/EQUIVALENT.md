@@ -6235,3 +6235,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013d820.cpp` | `fn_8013D820` | 120 | 96.0 | register allocation; r4 passed to fn_8013CDDC is 0 (ignored) |
 | `ig/ig_8013dbd4.cpp` | `fn_8013DBD4` | 208 | 92.7 | register allocation/frame layout, same logic |
 | `ig/ig_8013dcb4.cpp` | `fn_8013DCB4` | 396 | 80.5 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013dfd8.cpp` | `fn_8013DFD8` | 304 | 95.8 | register allocation/frame layout, same logic |
