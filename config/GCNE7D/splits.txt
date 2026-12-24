@@ -8856,6 +8856,7 @@ ig/ig_800c8d40.cpp:
 
 ig/ig_800c9acc.cpp:
 	.text       start:0x800C9ACC end:0x800CB780
+
 ig/ig_800cb780.cpp:
 	.text       start:0x800CB780 end:0x800CBB2C
 
@@ -14572,7 +14573,7 @@ sdk/gx/GXFifo.c:
 	.text       start:0x8018D194 end:0x8018D988
 
 sdk/gx/GXAttr_a.c:
-	.text       start:0x8018D988 end:0x8018DE30
+	.text       start:0x8018D988 end:0x8018DE84
 	.data       start:0x8022C330 end:0x8022C398
 
 sdk/gx/GXAttrVLim.c:
@@ -14580,7 +14581,7 @@ sdk/gx/GXAttrVLim.c:
 	.sdata      start:0x802974A8 end:0x802974B8
 
 sdk/gx/GXAttrFmt.c:
-	.text       start:0x8018DFA8 end:0x8018E6B0
+	.text       start:0x8018DFA8 end:0x8018E74C
 	.data       start:0x8022C398 end:0x8022C420
 
 sdk/gx/GXAttr.c:

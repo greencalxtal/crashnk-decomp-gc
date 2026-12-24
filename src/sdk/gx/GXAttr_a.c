@@ -1,8 +1,8 @@
 // Dolphin SDK: GXAttr (partial carve).
 // Source: doldecomp/dolsdk2001 src/gx/GXAttr.c (CC0-style SDK source).
 //
-// Adapted for Crash Nitro Kart (GCNE7D): 0x8018D988..0x8018DE30 only
-//     (__GXXfVtxSpecs, GXSetVtxDesc).  GXSetVtxDesc's switch table
+// Adapted for Crash Nitro Kart (GCNE7D): 0x8018D988..0x8018DE84 only
+//     (__GXXfVtxSpecs, GXSetVtxDesc, __GXSetVCD).  GXSetVtxDesc's switch table
 //     (.data 0x8022C330, 0x68 bytes) is owned by this unit.  __GXXfVtxSpecs
 //     keeps the release-build form: no vNum check, bpSentNot = 1.
 //
@@ -85,4 +85,10 @@ void GXSetVtxDesc(GXAttr attr, GXAttrType type) {
         SET_REG_FIELD(0, gx->vcdLo, 2, 11, 0);
     }
     gx->dirtyState |= 8;
+}
+
+void __GXSetVCD(void) {
+    GX_WRITE_SOME_REG4(8, 0x50, gx->vcdLo, -12);
+    GX_WRITE_SOME_REG4(8, 0x60, gx->vcdHi, -12);
+    __GXXfVtxSpecs();
 }
