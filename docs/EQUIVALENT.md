@@ -5946,3 +5946,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f9e00.cpp` | `fn_800F9E00` | 296 | 97.9 | register and stack store order |
 | `ig/ig_800f9f40.cpp` | `fn_800FA0E8` | 332 | 48.7 | inline bit set resize; register allocation and loop form |
 | `ig/ig_800f9f40.cpp` | `fn_800FA234` | 208 | 49.6 | inline bit set store; register allocation |
+| `ig/ig_800fa5a8.cpp` | `fn_800FA5A8` | 604 | 84.5 | retail class destructor chain keeps null checks |
