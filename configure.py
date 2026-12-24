@@ -1955,6 +1955,15 @@ Object(Matching, "ig/igMeta_80061720.cpp"),
         ],
     },
     {
+        # libpng 1.2 read side in main.dol (png_read_info and its helpers).
+        "lib": "png",
+        "mw_version": "GC/2.7",
+        "cflags": cflags_zlib,
+        "objects": [
+            Object(Matching, "png/png_80154b50.cpp"),
+        ],
+    },
+    {
         "lib": "sdk",
         # Dolphin SDK (2003 drop): compiled by Nintendo with the 1.2.5n
         # family, not the game compiler (docs/SDK_TRANSFER.md "Phase 2
