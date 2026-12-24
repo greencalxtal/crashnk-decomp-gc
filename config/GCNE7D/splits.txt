@@ -13020,6 +13020,10 @@ sdk/sdk_80177a80.cpp:
 main/twins/t_80177b80.cpp:
 	.text       start:0x80177B80 end:0x80177B84
 
+sdk/sdk_80177b84.cpp:
+	.text       start:0x80177B84 end:0x80177E98
+	.sdata      start:0x80297430 end:0x80297440
+
 sdk/ax/AXAlloc.c:
 	.text       start:0x80177EB0 end:0x801780AC
 

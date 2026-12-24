@@ -5860,3 +5860,5 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017561c.cpp` | `__AICallbackStackSwitch` | 88 | 26.9 | the stack switch is asm-only; the callback runs on the current stack |
 | `sdk/sdk_8017561c.cpp` | `__AI_SRC_INIT` | 484 | 56.3 | 64-bit compares written as s64; loop shape and register use differ |
 | `sdk/sdk_80177a80.cpp` | `__ARQServiceQueueLo` | 256 | 81.7 | the two DMA paths are separate calls in C; retail shares the tail and the register use differs |
+| `sdk/sdk_80177b84.cpp` | `__ARQInterruptServiceRoutine` | 204 | 89.8 | the hi-queue start is a helper in C; register use and branch shape differ |
+| `sdk/sdk_80177b84.cpp` | `ARQPostRequest` | 348 | 85.6 | the hi-queue start is a helper in C; register use and branch shape differ |
