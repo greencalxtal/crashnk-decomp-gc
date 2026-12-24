@@ -398,6 +398,8 @@ Stub g_stub;
 static u32 s_callCount[MAX_STUBS];
 static u32 s_icalls;
 static int s_inTest;
+static int s_aborting; /* a signal redirected the trial to trial_abort */
+static u32 s_timeout;
 
 static void result(u32 key, u32 count, u32* r3, u32* r4, double* f1) {
     union { u32 w; float f; } u;
@@ -467,6 +469,14 @@ static int inCode(u32 pc) {
 
 static void timer(u32 ms);
 
+/* Tested code can smash the harness stack, and trial_abort restores from it.
+   The timer is armed again so that a silent loop on the way back ends too. */
+static void abortTrial(u32* gregs) {
+    s_aborting = 1;
+    gregs[32] = (u32)trial_abort;
+    timer(s_timeout);
+}
+
 static void handler(int sig, void* info, void* context) {
     u32* gregs = *(u32**)((u8*)context + 48); /* uc_regs */
     double* fregs = (double*)(gregs + 48);
@@ -476,6 +486,11 @@ static void handler(int sig, void* info, void* context) {
     if (sig == SIGPROF && s_flushing) {
         timer(1); /* try again after the write */
         return;
+    }
+    if (s_aborting) { /* trial_abort did not get back: nothing left to trust */
+        puts_("X smashed\n");
+        flush();
+        sys(SYS_EXIT, 3, 0, 0, 0, 0);
     }
     if (!s_inTest) {
         puts_("! signal outside the test\n");
@@ -504,7 +519,7 @@ static void handler(int sig, void* info, void* context) {
         putc_('\n');
         if (++s_icalls > 2000) {
             puts_("X loop\n");
-            gregs[32] = (u32)trial_abort;
+            abortTrial(gregs);
             return;
         }
         {
@@ -528,7 +543,7 @@ static void handler(int sig, void* info, void* context) {
     hex(pc);
     hex(addr);
     putc_('\n');
-    gregs[32] = (u32)trial_abort;
+    abortTrial(gregs);
 }
 
 static void install(int sig) {
@@ -576,6 +591,7 @@ int main(int argc, char** argv) {
     first = number(argv[4]);
     last = number(argv[5]);
     timeout = number(argv[6]);
+    s_timeout = timeout;
     if (last >= (u32)s_nfuncs)
         last = s_nfuncs - 1;
     {
@@ -635,6 +651,7 @@ int main(int argc, char** argv) {
             } else {
                 timer(0);
                 s_inTest = 0;
+                s_aborting = 0;
             }
             reportMemory();
         }
