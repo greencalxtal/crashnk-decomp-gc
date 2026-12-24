@@ -16,10 +16,19 @@ extern void* lbl_1_bss_28B0;
 extern s32 lbl_1_bss_4604;
 extern void* lbl_1_bss_8904;
 
+struct Cmd81790 {
+    s32 f00, f04, f08, f0C, f10, f14, f18, f1C, f20, f24, f28, f2C;
+    u8 f30;
+    s32 f34;
+    u8 f38, f39;
+    s32 f3C;
+    u8 f40;
+};
+
 extern "C" {
 s32 fn_8003D81C(void* a, void* b);
 void fn_1_121C4(s32 obj);
-void fn_1_27180(void* a, ...);
+void fn_1_27180(void* mgr, s32 id, struct Cmd81790* cmd, s32 a, s32 b, s32 c);
 void fn_1_4B730(void* msg, void* str);
 void fn_1_4B8D4(void* msg, s32 a);
 void fn_1_831D8(void* a, void* b, s32 c);
@@ -200,21 +209,29 @@ extern "C" s32 fn_1_8170C(s32 unused, s32 arg1) {
 }
 
 extern "C" void fn_1_81790(void* arg0) {
-    // scratch record passed to fn_1_27180 by address: word i is sp+8+4*i,
-    // byte stores at sp+0x38, sp+0x40, sp+0x41 and sp+0x48 (bytes index off-8)
-    s32 rec[17];
-    u8* bytes = (u8*)rec;
-    s32 i;
+    // 0x44-byte state block that fn_1_27180 copies
+    Cmd81790 cmd;
+    s32 id = FIELD(s32, arg0, 0xAC);
 
-    for (i = 0; i < 17; i++) {
-        rec[i] = 0;
-    }
-    rec[1] = FIELD(s32, arg0, 0xAC);
-    rec[6] = 0xA;
-    rec[7] = 0xA;
-    rec[8] = 0xA;
-    bytes[0x30] = 1;
-    fn_1_27180(lbl_1_bss_8904, FIELD(s32, arg0, 0xAC), rec, 1, 0xA, 0);
+    cmd.f00 = 0;
+    cmd.f04 = id;
+    cmd.f08 = 0;
+    cmd.f0C = 0;
+    cmd.f10 = 0;
+    cmd.f14 = 0;
+    cmd.f18 = 0xA;
+    cmd.f1C = 0xA;
+    cmd.f20 = 0xA;
+    cmd.f24 = 0;
+    cmd.f28 = 0;
+    cmd.f2C = 0;
+    cmd.f30 = 1;
+    cmd.f34 = -1;
+    cmd.f38 = 0;
+    cmd.f39 = 0;
+    cmd.f3C = 0;
+    cmd.f40 = 0;
+    fn_1_27180(lbl_1_bss_8904, id, &cmd, 1, 0xA, 0);
     fn_1_121C4(lbl_1_bss_4604);
 }
 
