@@ -76,8 +76,6 @@ void fn_1_23D5C(void* self, int* types, int delta) {
                 }
                 break;
             }
-            case 1:
-                break;
             }
         }
     }
