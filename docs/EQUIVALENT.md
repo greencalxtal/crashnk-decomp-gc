@@ -5571,3 +5571,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `cri/cri_801d1d80.cpp` | `fn_801D1D80` | 16 | 50.0 | returns 0; the cmplwi on the work pointer only sets cr0 and the callers do not read it, so the load and compare are dropped |
