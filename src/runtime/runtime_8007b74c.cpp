@@ -35,7 +35,7 @@ int fn_80078BC8(void* dst, const void* src, int n);
 double fn_8007CE30(int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned, int* overflow);
 unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned,
                         int* negative, int* overflow);
-unsigned long long fn_8007E158(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned,
+unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned,
                                int* negative, int* overflow);
 }
 
@@ -438,7 +438,7 @@ extern "C" int __sformatter(int (*ReadProc)(void*, int, int), void* ReadProcArg,
 			unsigned long long ll = 0;
 			unsigned long ul = 0;
 			if (fmt.argument_options == long_long_argument) {
-				ll = fn_8007E158(base, fmt.field_width, ReadProc, ReadProcArg, &nchars, &neg, &ovf);
+				ll = __strtoull(base, fmt.field_width, ReadProc, ReadProcArg, &nchars, &neg, &ovf);
 			} else {
 				ul = __strtoul(base, fmt.field_width, ReadProc, ReadProcArg, &nchars, &neg, &ovf);
 			}
