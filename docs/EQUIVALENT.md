@@ -5783,3 +5783,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
 | `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
+| `cri/cri_801d98d4.cpp` | `fn_801D98E0` | 124 | 79.2 | the e4 value is stored to out and reloaded; mwcc orders the r5/r31 loads differently from retail |
+| `cri/cri_801d98d4.cpp` | `fn_801D99B4` | 232 | 74.7 | operand order of the timer subtraction and the call to fn_801CFBFC differs from retail |
+| `cri/cri_801d98d4.cpp` | `fn_801D9A9C` | 456 | 68.8 | loop body branch layout and the callback call sequence differ from retail |
+| `cri/cri_801d98d4.cpp` | `fn_801D9C64` | 56 | 63.9 | tail branch shape still differs by one compare from retail |
+| `cri/cri_801d98d4.cpp` | `fn_801D9C9C` | 156 | 86.0 | adaptive step is written with conditionals instead of the retail branch chain |
+| `cri/cri_801d98d4.cpp` | `fn_801D9D6C` | 800 | 9.6 | record fill goes through range helpers, retail is a flat list of stores |
