@@ -5446,3 +5446,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_105170` | 240 | 95.0 | mwcc orders the two stores of the record loop differently (95 percent objdiff) |
 | `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
+| `ig/ig_8012682c.cpp` | `fn_8012682C` | 300 | 69.8 | retail subic. sets CR0 on the count-1 result and branches on it; C does the same subtraction and tests cnt==0 (same behaviour, different instruction shape); with p==NULL retail returns a word read from address off (uninitialised), C returns 0 |
