@@ -11,6 +11,7 @@ typedef double f64;
 
 #define NULL 0
 extern char lbl_1_bss_673E0[];
+extern char lbl_1_bss_67F10[];  // qhmem (mem.c); ferr at 0x34
 
 #define O_ALLpoints 0x0
 #define O_ANGLEmerge 0x4
@@ -26,7 +27,7 @@ extern char lbl_1_bss_673E0[];
 #define O_DOintersections 0x34
 #define O_DROPdim 0x38
 #define O_FORCEoutput 0x3c
-#define O_GETarea 0x1f8
+#define O_GETarea 0x1f0
 #define O_GOODpoint 0x40
 #define O_GOODvertex 0x4c
 #define O_HALFspace 0x54
@@ -62,33 +63,32 @@ extern char lbl_1_bss_673E0[];
 #define O_PRINToptions1st 0xd0
 #define O_PRINTouter 0xd4
 #define O_PRINTprecision 0xd8
-#define O_PRINTridges 0x150
-#define O_PRINTspheres 0x154
-#define O_PRINTstatistics 0x158
-#define O_PRINTsummary 0x15c
-#define O_PRINTtransparent 0x160
-#define O_PROJECTinput 0x168
-#define O_RANDOMdist 0x170
-#define O_RANDOMfactor 0x174
-#define O_RANDOMoutside 0x180
-#define O_REPORTfreq 0x184
-#define O_REPORTfreq2 0x188
-#define O_ROTATErandom 0x190
-#define O_SCALEinput 0x194
-#define O_SCALElast 0x198
-#define O_SETroundoff 0x19c
-#define O_SKIPcheckmax 0x1a0
-#define O_SKIPconvex 0x1a4
-#define O_STOPcone 0x1ac
-#define O_TESTpoints 0x1b4
-#define O_TESTvneighbors 0x1b8
-#define O_TRACEpoint 0x1c4
-#define O_TRIangulate 0x1d0
-#define O_TRInormals 0x1d4
-#define O_UPPERdelaunay 0x1d8
-#define O_VERIFYoutput 0x1dc
-#define O_VIRTUALmemory 0x1e0
-#define O_VORONOI 0x1e4
+#define O_PRINTridges 0x14c
+#define O_PRINTspheres 0x150
+#define O_PRINTstatistics 0x154
+#define O_PRINTsummary 0x158
+#define O_PRINTtransparent 0x15c
+#define O_PROJECTinput 0x164
+#define O_RANDOMdist 0x16c
+#define O_RANDOMfactor 0x170
+#define O_RANDOMoutside 0x17c
+#define O_REPORTfreq 0x180
+#define O_REPORTfreq2 0x184
+#define O_ROTATErandom 0x18c
+#define O_SCALEinput 0x190
+#define O_SCALElast 0x194
+#define O_SETroundoff 0x198
+#define O_SKIPcheckmax 0x19c
+#define O_SKIPconvex 0x1a0
+#define O_STOPcone 0x1a8
+#define O_TESTvneighbors 0x1b0
+#define O_TRACEpoint 0x1bc
+#define O_TRIangulate 0x1c8
+#define O_TRInormals 0x1cc
+#define O_UPPERdelaunay 0x1d0
+#define O_VERIFYoutput 0x1d4
+#define O_VIRTUALmemory 0x1d8
+#define O_VORONOI 0x1dc
 #define O_feasible_string 0x1e8
 #define O_ferr 0xa04
 #define O_fout 0xa00
@@ -98,17 +98,14 @@ extern char lbl_1_bss_673E0[];
 #define O_premerge_cos 0x28
 #define O_qhull_command 0x214
 #define O_PRINTout 0xdc
-#define O_RERUN 0x18c
-#define O_STOPpoint 0x1b0
-#define O_TRACEdist 0x1c8
-#define O_TRACEmerge 0x1cc
+#define O_RERUN 0x188
+#define O_STOPpoint 0x1ac
+#define O_TRACEdist 0x1c0
+#define O_TRACEmerge 0x1c4
 
 // qh_initflags (qhull 2003.1 global.c). The retail function reads the
-// non-reentrant qhT global at lbl_1_bss_673E0 by offset; offsets come from the
-// 2003.1 layout with REALfloat (checked against the retail stores), except
-// fout/ferr/JOGGLEmax/qhull_command/DISTround, which are verified from retail.
-// GETarea is not stored by any retail instruction in this function (unverified).
-// qhmem.ferr (set by 'Tz') is not reachable from this unit: shortcut, skipped.
+// non-reentrant qhT global at lbl_1_bss_673E0 by offset; every offset here is
+// taken from a retail store. This build has no 'FM' (Maple) or 'QTn' option.
 
 extern "C" {
 void fn_1_2C4C48(const char* option, s32* i, f32* r);   // qh_option
@@ -120,6 +117,7 @@ void fn_1_2BB1B4(void* stream, const char* fmt, ...);    // fprintf
 void* fn_1_2BB1A4(const char* path, const char* mode, void* stream); // freopen (NULL = standard stream)
 void* fn_1_236CD0(u32 size, s32 align);                  // retail allocator (calloc slot)
 char* strncat(char* dst, const char* src, u32 n);
+void* memset(void* dst, int c, u32 n);
 char* strncpy(char* dst, const char* src, u32 n);
 }
 
@@ -132,7 +130,7 @@ char* strncpy(char* dst, const char* src, u32 n);
 // qh_PRINT enum values (qhull.h).
 enum {
   PR_area = 1, PR_average, PR_coplanars, PR_centrums, PR_facets, PR_facets_xridge,
-  PR_geom, PR_ids, PR_inner, PR_neighbors, PR_normals, PR_outer, PR_maple,
+  PR_geom, PR_ids, PR_inner, PR_neighbors, PR_normals, PR_outer,
   PR_incidences, PR_mathematica, PR_merges, PR_off, PR_options, PR_pointintersect,
   PR_pointnearest, PR_points, PR_qhull, PR_size, PR_summary, PR_triangles,
   PR_vertices, PR_vneighbors, PR_extremes
@@ -265,6 +263,7 @@ extern "C" void fn_1_2C6A80(const char* command) {
           FPRINTF("qhull error: insufficient memory for 'Hn,n,n'\n");
           fn_1_2ED2D0(4, NULL, NULL);   /* qh_ERRmem */
         }
+        memset(feas, 1, (u32)(t - start + 1));
         strncpy((char*)feas, start, (u32)(t - start));
         fn_1_2C4C48("Halfspace-about", NULL, NULL);
         fn_1_2C4C48((const char*)QPTR(O_feasible_string), NULL, NULL);
@@ -351,10 +350,6 @@ extern "C" void fn_1_2C6A80(const char* command) {
         case 'm':
           fn_1_2C4C48("Fmerges", NULL, NULL);
           fn_1_2C9794(PR_merges);
-          break;
-        case 'M':
-          fn_1_2C4C48("FMaple", NULL, NULL);
-          fn_1_2C9794(PR_maple);
           break;
         case 'n':
           fn_1_2C4C48("Fneighbors", NULL, NULL);
@@ -643,15 +638,6 @@ extern "C" void fn_1_2C6A80(const char* command) {
           fn_1_2C4C48("Qtriangulate", NULL, NULL);
           QS32(O_TRIangulate) = 1;
           break;
-        case 'T':
-          fn_1_2C4C48("QTestPoints", NULL, NULL);
-          if (!is_digit(*s))
-            FPRINTF("qhull input error: missing number of test points for option 'QTn'\n");
-          else {
-            QS32(O_TESTpoints) = fn_1_2C4B94(s, &s);
-            fn_1_2C4C48("QTestPoints", (s32*)QADDR(O_TESTpoints), NULL);
-          }
-          break;
         case 'u':
           fn_1_2C4C48("QupperDelaunay", NULL, NULL);
           QS32(O_UPPERdelaunay) = 1;
@@ -815,7 +801,7 @@ extern "C" void fn_1_2C6A80(const char* command) {
             else {
               fn_1_2C4C48("Tz-stdout", NULL, NULL);
               QPTR(O_ferr) = QPTR(O_fout);
-              /* shortcut: qhmem.ferr (mem.c global) is not set here */
+              *(void**)(lbl_1_bss_67F10 + 0x34) = QPTR(O_fout);  /* qhmem.ferr */
             }
             break;
           case 'C':
