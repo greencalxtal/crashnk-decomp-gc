@@ -7009,3 +7009,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8002a8c0.cpp` | `fn_8002A8C0` | 260 | 93.2 | same calls, strings and field stores; prologue address load order and register numbering differ |
 | `ig/ig_8002a9d4.cpp` | `fn_8002ACB4` | 124 | 80.6 | same loads and virtual slot 0x50 call; the +0x28 load and test are scheduled two instructions later |
 | `ig/ig_8002a9d4.cpp` | `fn_8002AD30` | 612 | 97.5 | same calls and stores; the igRef null path releases inline in retail, shorter branch here |
+| `ig/ig_8002afa4.cpp` | `fn_8002AFF0` | 204 | 94.5 | same search, release and fn_800288A4 call; retail spills the searched object to the stack and keeps a zero register |
+| `ig/ig_8002afa4.cpp` | `fn_8002B278` | 248 | 99.2 | same calls; retail returns the == -1 result without the 8-bit mask |
