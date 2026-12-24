@@ -7240,3 +7240,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801064a4.cpp` | `fn_801064A4` | 188 | 95.7 | measured: 42 of 47 retail instructions equal, 3 in operands, 2 missing; diffcheck same |
 | `ig/ig_801066f8.cpp` | `fn_801066F8` | 292 | 95.6 | measured: 70 of 73 retail instructions equal, 2 in operands, 3 extra, 1 missing; diffcheck same |
 | `ig/ig_80106a74.cpp` | `fn_80106B48` | 916 | 99.7 | measured: 228 of 229 retail instructions equal, 1 in opcode; diffcheck same |
+| `ig/ig_80105698.cpp` | `fn_80105698` | 3512 | 61.6 | compared branch by branch with the asm; the C is shorter because retail inlines both paths (direct and aliased) of the 4x4 matrix product twice and unrolls them, ours calls one shared helper with the same operation order |
