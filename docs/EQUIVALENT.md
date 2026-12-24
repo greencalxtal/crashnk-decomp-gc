@@ -5851,3 +5851,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
+| `sdk/sdk_8017561c.cpp` | `AISetStreamPlayState` | 216 | 82.9 | register allocation and order of the volume save/restore differ; retail restores the volumes crosswise, kept |
+| `sdk/sdk_8017561c.cpp` | `AISetDSPSampleRate` | 224 | 81.5 | register allocation and instruction order differ; the same control-register sequence |
+| `sdk/sdk_8017561c.cpp` | `fn_8017589C` | 20 | 68.0 | shift and xor compile to a different sequence; same value |
+| `sdk/sdk_8017561c.cpp` | `__AI_set_stream_sample_rate` | 212 | 32.1 | register allocation and instruction order differ; same register writes |
+| `sdk/sdk_8017561c.cpp` | `AIInit` | 364 | 9.9 | sample-timing constants are computed with u64 mulhwu in C; retail folds and schedules them differently (42 instructions off) |
+| `sdk/sdk_8017561c.cpp` | `__AIDHandler` | 172 | 99.5 | the DSP register base is an absolute address in C, not a register; the callback stack switch is a direct call |
+| `sdk/sdk_8017561c.cpp` | `__AICallbackStackSwitch` | 88 | 26.9 | the stack switch is asm-only; the callback runs on the current stack |
+| `sdk/sdk_8017561c.cpp` | `__AI_SRC_INIT` | 484 | 56.3 | 64-bit compares written as s64; loop shape and register use differ |
