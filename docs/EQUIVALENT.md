@@ -6774,3 +6774,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
 | `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
 | `ig/ig_801121d0.cpp` | `fn_801121D0` | 328 | 97.4 | register choice in the inlined field list search |
+| `ig/ig_80113974.cpp` | `fn_80113974` | 128 | 87.5 | load and compare of +0x24 scheduled around the saved register store |
+| `ig/ig_80113974.cpp` | `fn_801139F4` | 180 | 90.9 | register allocation |
+| `ig/ig_80113974.cpp` | `fn_80113AA8` | 280 | 95.6 | retail copies the found index into a second register |
+| `ig/ig_80113974.cpp` | `fn_80113BC0` | 224 | 93.2 | register allocation |
