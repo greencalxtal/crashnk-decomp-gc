@@ -24,8 +24,8 @@ struct DirObjectList : igObject {
 struct DirEntry : igObject {
     igU8 _08[4];
     void* _0C;          /* owner / index */
-    igU8 _10;
-    igU8 _11[0x18 - 0x11];
+    igS32 _10;          /* flags */
+    igS32 _14;          /* kind: object, external, alias */
     igObject* _18;      /* referenced object */
     void* _1C;
     char* _20;          /* name */
