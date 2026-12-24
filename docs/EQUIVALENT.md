@@ -5789,3 +5789,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_103858.cpp` | `fn_1_1038D8` | 240 | 87.1 | whitespace shift loop and sscanf argument order as retail; retail register use not reproduced |
 | `auto/tu_103b9c.cpp` | `fn_1_103B9C` | 1156 | 30.2 | ring dispatch, refresh and drain moved into helpers shared with fn_1_104020; retail register allocation and loop layout not reproduced |
 | `auto/tu_103b9c.cpp` | `fn_1_104020` | 1868 | 13.8 | five-pass loop calls the shared refreshVoices/dispatch helpers; retail register layout not reproduced |
+| `ig/ig_800d34b0.cpp` | `fn_800D34B0` | 224 | 40.9 | mwcc contracts a*b+c into fmadds in the position sums; retail keeps separate fmuls/fadds there |
+| `ig/ig_800d34b0.cpp` | `fn_800D3590` | 552 | 8.5 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D37B8` | 272 | 37.9 | same fmadds contraction in the position and 2-vector sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D38C8` | 476 | 19.6 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D3AA4` | 264 | 31.2 | same fmadds contraction in the quadratic sums; the unused fourth pointer arg of the retail callers is not passed |
+| `ig/ig_800d34b0.cpp` | `fn_800D3BAC` | 520 | 4.4 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D3DB4` | 280 | 30.7 | same fmadds contraction in the sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D3ECC` | 552 | 2.7 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_800d34b0.cpp` | `fn_800D40F4` | 304 | 31.2 | same fmadds contraction in the sums |
+| `ig/ig_800d34b0.cpp` | `fn_800D4224` | 520 | 90.9 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
