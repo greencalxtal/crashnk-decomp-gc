@@ -7012,3 +7012,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0855f4.cpp` | `fn_1_85798` | 268 | 99.0 | register allocation only (index and racer swap r29/r30) |
 | `auto/tu_0855f4.cpp` | `fn_1_85AA0` | 40 | 80.0 | scheduling: retail loads the member before saving LR |
 | `auto/tu_085d04.cpp` | `fn_1_85E48` | 496 | 86.7 | register allocation and string address computation (retail keeps the string base in a register) |
+| `auto/tu_0860d8.cpp` | `fn_1_860D8` | 48 | 78.3 | scheduling and the u8 to bool conversion of the callee result |
