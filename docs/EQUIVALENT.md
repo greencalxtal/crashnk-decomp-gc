@@ -6743,3 +6743,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `auto/tu_03a5b0.cpp` | `fn_1_3A5B0` | 960 | 37.5 | bit writer expressed per bit, retail copies byte-aligned chunks through a byte-swapped stack copy |
+| `auto/tu_03a9a8.cpp` | `fn_1_3A9A8` | 600 | 36.9 | stack parameter block and constant pool loads are ordered differently |
+| `auto/tu_03a9a8.cpp` | `fn_1_3AC00` | 188 | 44.7 | constant loads and stack stores are scheduled differently |
