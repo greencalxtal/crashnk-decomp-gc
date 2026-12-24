@@ -5852,3 +5852,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
 | `auto/tu_04bc60.cpp` | `fn_1_4BC60` | 492 | 42.7 | retail keeps the dead kind switch and reloads the stack request each pass; mwcc folds it, and the result and entry stores differ in register allocation and block order (2 matching attempts) |
+| `auto/tu_0498c4.cpp` | `fn_1_498C4` | 332 | 65.0 | query dispatch, mwcc schedules the call chain differently |
+| `auto/tu_0498c4.cpp` | `fn_1_49A10` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49B40` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49C70` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49DA0` | 304 | 80.9 | menu dispatch shared as a helper, retail inlines the six compare branches per function |
+| `auto/tu_0498c4.cpp` | `fn_1_49ED0` | 620 | 99.1 | register allocation of the six argument spills differs |
+| `auto/tu_0498c4.cpp` | `fn_1_4A13C` | 732 | 77.1 | word-wrap loop written with while loops, register allocation and branch layout differ |
