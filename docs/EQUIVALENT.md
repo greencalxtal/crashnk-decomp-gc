@@ -6565,3 +6565,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80116940.cpp` | `fn_80116A0C` | 212 | 90.0 | virtual calls written through the vtable offset and register allocation differ; same calls and control flow |
 | `ig/ig_80116af0.cpp` | `fn_80116AF0` | 408 | 90.2 | register allocation and address materialisation differ; same calls, stores and control flow |
 | `ig/ig_80116e20.cpp` | `fn_80116E20` | 204 | 93.7 | register allocation and address materialisation differ; same calls, stores and control flow |
+| `ig/ig_80116f8c.cpp` | `fn_80116F8C` | 492 | 88.6 | register allocation and address materialisation differ; same calls, stores and control flow |
