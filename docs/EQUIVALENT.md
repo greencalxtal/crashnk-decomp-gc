@@ -5528,3 +5528,15 @@ near zero even for identical instruction sequences.
 | `auto/tu_029b1c.cpp` | `fn_1_29B1C` | 300 | 27.1 | 4-bit write as a per-bit helper; retail inlines a byte-wise copy loop with different registers (27.1 %) |
 | `auto/tu_029d90.cpp` | `fn_1_29D90` | 964 | 36.5 | bit reads through a readBits helper and a per-entry loop; retail inlines the copy loops with different registers (36.5 %) |
 | `auto/tu_02a2e4.cpp` | `fn_1_2A2E4` | 984 | 36.5 | bit writes through a per-bit helper; retail inlines byte-wise copy loops with different registers (36.5 %) |
+| `auto/tu_138344.cpp` | `fn_1_1383A4` | 308 | 82.9 | the bit-scan init is a -1 sentinel where retail loads 0x20 into the loop counter (77/77 insns, same result); the scan is kept |
+| `auto/tu_1384e0.cpp` | `fn_1_1384E0` | 288 | 87.8 | mwcc orders the Lock/Unlock and size-check branches differently from retail (87.8 %); same effects |
+| `auto/tu_13862c.cpp` | `fn_1_13862C` | 12 | 45.0 | retail returns the test through cr0 only and leaves r3 unset; the bool return makes mwcc set r3 (45 %) |
+| `auto/tu_13893c.cpp` | `fn_1_13893C` | 92 | 94.7 | mwcc orders the two unlink stores and the head relink differently (94.7 %); same list effects |
+| `auto/tu_138e64.cpp` | `fn_1_138E64` | 140 | 79.1 | mwcc orders the count update and the handle clear differently (79 %); same effects |
+| `auto/tu_138e64.cpp` | `fn_1_138EF0` | 56 | 99.3 | vtable base register is r6 not r12 (one register swap, 99.3 %); same call |
+| `auto/tu_138e64.cpp` | `fn_1_138F28` | 56 | 77.9 | vtable base register and the struct-return buffer setup differ (78 %); same call |
+| `auto/tu_138698.cpp` | `fn_1_138698` | 200 | 97.8 | retail copies the allocation through r0 before the null test (2 instructions, 97.8 %); same effects |
+| `auto/tu_138698.cpp` | `fn_1_138760` | 144 | 69.8 | the threading loop is written as a for loop; mwcc schedules the stores and the tail store differently (69.8 %); same list |
+| `auto/tu_138698.cpp` | `fn_1_1387F0` | 144 | 92.2 | the vtable calls with an int argument are register-shuffled (92.2 %); same calls |
+| `auto/tu_138698.cpp` | `fn_1_138880` | 76 | 94.5 | mwcc puts the tail walk and the splice stores in a different order (94.5 %); same list effects |
+| `auto/tu_138698.cpp` | `fn_1_1388CC` | 88 | 92.5 | the pop and push stores are ordered differently by mwcc (92.5 %); same list effects |

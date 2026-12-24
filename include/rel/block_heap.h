@@ -23,7 +23,7 @@ struct Heap {
     virtual void Init(void* mem, u32 size, u32 flag); // 0x14
     virtual void v18();
     virtual void* Alloc(u32 size);                    // 0x1C
-    virtual void v20();
+    virtual void v20(void* a, u32 r);                // 0x20
     virtual void v24();
     virtual void v28();
     virtual void Free(void* ptr);                     // 0x2C
@@ -31,6 +31,18 @@ struct Heap {
     virtual void v34();
     virtual void v38();
     virtual bool IsClosed();                          // 0x3C
+    virtual void v40();
+    virtual void v44();
+    virtual void v48();
+    virtual void v4C();
+    virtual void v50();
+    virtual void v54();
+    virtual void v58();
+    virtual void v5C();
+    virtual void v60();
+    virtual void v64();
+    virtual void v68();
+    virtual u32 v6C();                                // 0x6C
 
     Heap* mNext;          // 0x04
     Heap* mOwner;         // 0x08
@@ -79,5 +91,17 @@ union Block {
         free.size = size;
     }
 };
+
+// Free-list link at the start of a block (payload = block + 8).
+struct BlockLink {
+    BlockLink* prev; // +0x00
+    BlockLink* next; // +0x04
+};
+
+// Head of the list at +off in a Heap (0x20 and 0x24 are the two free lists).
+#define HEAP_LIST(h, off) (*(BlockLink**)((u8*)(h) + (off)))
+
+// Virtual call through the object's vtable at byte offset off (retail slot offset).
+#define HEAP_VCALL(T, obj, off) ((T)(((void**)*(void**)(obj))[(off) / 4]))
 
 #endif
