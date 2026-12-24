@@ -6795,3 +6795,17 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ccb5c.cpp` | `fn_801CCF94` | 32 | 76.9 | register allocation / scheduling only |
 | `cri/cri_801ce130.cpp` | `fn_801CE130` | 188 | 75.1 | register allocation / scheduling only |
 | `cri/cri_801ce130.cpp` | `fn_801CE1EC` | 168 | 81.5 | register allocation / scheduling only |
+| `auto/tu_08a1fc.cpp` | `fn_1_8A1FC` | 108 | 62.2 | retail loads the three float constants through lis/lfs base pairs, ours reads the symbols directly; same stores |
+| `auto/tu_08a2ec.cpp` | `fn_1_8A2EC` | 84 | 77.1 | same calls and order, branch and vtable-call layout differs |
+| `auto/tu_08a414.cpp` | `fn_1_8A414` | 160 | 94.5 | reader and handle register allocation differs; same calls and stores |
+| `auto/tu_08a414.cpp` | `fn_1_8A4B4` | 48 | 99.0 | constant store order (li scheduling) differs; same stores |
+| `auto/tu_08a568.cpp` | `fn_1_8A568` | 84 | 77.1 | same calls and order, branch layout differs |
+| `auto/tu_08a61c.cpp` | `fn_1_8A6C8` | 328 | 86.3 | loop addressing written as explicit offsets, same calls and stores |
+| `auto/tu_08a61c.cpp` | `fn_1_8A810` | 104 | 60.9 | retail copy loop counts down (bdnz), ours counts up; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A930` | 64 | 98.1 | add and bit-set order differs; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A970` | 312 | 94.5 | retail counted loops (bdnz) and sort layout differ; same calls |
+| `auto/tu_08a930.cpp` | `fn_1_8AAA8` | 80 | 91.0 | index loop form differs; same result |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABD4` | 12 | 96.7 | address form differs (add then lbz); same load |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABE0` | 36 | 68.8 | retail bdnz loop with stbx; ours indexed loop, same stores |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC10` | 16 | 97.5 | slwi/add form vs indexed access; same load |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC20` | 16 | 97.5 | slwi/add form vs indexed access; same load |
