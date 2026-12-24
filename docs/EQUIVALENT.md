@@ -5571,3 +5571,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `cri/cri_801b7bd4.cpp` | `fn_801B7C58` | 224 | 54.7 | retail computes the ready-slot test as li r0,-1/0 and branches on it twice; mwcc folds it into a direct branch (52 vs 56 insns), 2 attempts used |
