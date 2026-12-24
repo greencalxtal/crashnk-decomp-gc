@@ -7072,3 +7072,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1137a8.cpp` | `fn_1_113CCC` | 484 | 84.0 | index search loop and vector copy compile differently |
 | `auto/tu_1137a8.cpp` | `fn_1_113F64` | 304 | 55.3 | loop bound and start flag are materialised differently |
 | `auto/tu_114118.cpp` | `fn_1_114118` | 116 | 81.9 | argument load order differs |
+| `ig/ig_80101198.cpp` | `fn_80101198` | 2948 | 84.1 | the unused (1,0,0,0) stores beside each identity matrix are dropped; frame size and saved registers differ |
