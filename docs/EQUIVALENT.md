@@ -5679,3 +5679,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0ae06c.cpp` | `fn_1_AE338` | 476 | 84.1 | the release sequence matches in calls and stores; register allocation and the order of the two repeated release checks differ (84.1 %) |
 | `auto/tu_0ae5ec.cpp` | `fn_1_AE61C` | 276 | 30.9 | kind tree and stores match retail; the float loads come from the symbols directly, not through a base register, so the instruction shape differs |
 | `auto/tu_0aea30.cpp` | `fn_1_AEA30` | 692 | 31.3 | written as a bit-by-bit WriteByte instead of the retail byte-merge loop; same bytes and writePos (diffcheck same on random inputs), shape differs (31.3 %) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E50DC` | 780 | 64.0 | mwcc keeps the facet cursor and the loop state in memory, so the register use and the loop rotation differ (64 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E53E8` | 1152 | 88.8 | the loop shape and the order of the counter stores differ, and the int-to-float conversions are scheduled differently (89 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E58B4` | 1064 | 97.7 | the prologue saves r27 to r31 with stmw instead of _savegpr_27 and the register set differs in the fmt-argument block (98 pct) |
+| `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |
