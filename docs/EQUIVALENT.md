@@ -5783,3 +5783,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
 | `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
+| `ig/ig_800e5598.cpp` | `fn_800E5598` | 112 | 99.3 | register allocation around the lazy overflow flag |
+| `ig/ig_800e5598.cpp` | `fn_800E5608` | 316 | 62.1 | same pool initialisation, base-relative addressing and register allocation differ |
