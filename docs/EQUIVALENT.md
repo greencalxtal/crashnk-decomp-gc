@@ -5409,3 +5409,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801babd0.cpp` | `fn_801BB154` | 364 | 0.0 | retail reuses preloaded constant registers across the unrolled stores; ours writes each constant store explicitly, stores are identical (diffcheck same) |
 | `ig/ig_80151680.cpp` | `fn_80151680` | 376 | 96.6 | the first fn_80056674 field pointer is kept in a different callee-saved register and the table address is rematerialised for the first call (3 extra lis/addi) |
 | `ig/ig_80151a74.cpp` | `fn_80151A74` | 140 | 57.0 | frame differs (retail keeps r29 and a 0x20 frame via savegpr_29, the table address is rematerialised instead of kept in r31) |
+| `ig/ig_80151d58.cpp` | `fn_80151D58` | 224 | 94.3 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
