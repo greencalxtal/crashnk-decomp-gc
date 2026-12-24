@@ -1053,6 +1053,9 @@ main/twins/t_80037530.cpp:
 ig/ig_80038134.cpp:
 	.text       start:0x80038134 end:0x80038170
 
+ig/ig_80038170.cpp:
+	.text       start:0x80038170 end:0x800381B4
+
 main/twins/t_800381b4.cpp:
 	.text       start:0x800381B4 end:0x800381C4
 
