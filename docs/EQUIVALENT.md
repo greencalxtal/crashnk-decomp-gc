@@ -5683,3 +5683,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e50dc.cpp` | `fn_1_2E53E8` | 1152 | 88.8 | the loop shape and the order of the counter stores differ, and the int-to-float conversions are scheduled differently (89 pct) |
 | `auto/tu_2e50dc.cpp` | `fn_1_2E58B4` | 1064 | 97.7 | the prologue saves r27 to r31 with stmw instead of _savegpr_27 and the register set differs in the fmt-argument block (98 pct) |
 | `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |
+| `rel/rel_aee48.cpp` | `fn_1_AEE48` | 1884 | 76.6 | register allocation and vector scratch copies (retail keeps dead stack copies); same calls, branches and float math |
+| `rel/rel_aee48.cpp` | `fn_1_AF5A4` | 780 | 70.7 | retail keeps dead vector copies on the stack, including the unused velocity w |
