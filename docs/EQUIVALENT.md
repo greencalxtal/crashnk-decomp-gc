@@ -7039,3 +7039,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0574b4.cpp` | `fn_1_5754C` | 192 | 99.3 | same instructions; three FP registers of the division are numbered differently |
 | `auto/tu_057614.cpp` | `fn_1_57954` | 48 | 83.3 | same instructions; the load of the type and the save of LR are scheduled in the opposite order |
 | `auto/tu_057614.cpp` | `fn_1_57A18` | 188 | 67.9 | same stores; retail also keeps three stack copies of the position, two of them dead |
+| `auto/tu_057b34.cpp` | `fn_1_57EC4` | 856 | 92.0 | same tree, loop and limits; retail divides twice in case 13, reloads 1.0f in the final clamp and keeps an unfolded max in case 12 |
