@@ -6457,3 +6457,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d52d4.cpp` | `fn_800D618C` | 52 | 83.7 | load of +0x18 scheduled after mulli |
 | `ig/ig_800d52d4.cpp` | `fn_800D61C0` | 52 | 83.7 | load of +0x18 scheduled after mulli |
 | `ig/ig_800d52d4.cpp` | `fn_800D6454` | 68 | 87.9 | stack temporary copy scheduling |
+| `ig/ig_800d64b0.cpp` | `fn_800D64B0` | 396 | 87.4 | destructor chain written by hand instead of compiler-generated classes; no null checks on member addresses |
