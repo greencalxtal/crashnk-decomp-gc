@@ -5853,3 +5853,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801df160.cpp` | `fn_801DF184` | 188 | 65.6 | variadic prologue and vsprintf argument setup are scheduled differently |
 | `cri/cri_801df448.cpp` | `fn_801DF448` | 68 | 56.5 | retail keeps one zero register for the four clears |
 | `cri/cri_801df500.cpp` | `fn_801DF500` | 96 | 86.7 | argument moves are scheduled differently |
+| `cri/cri_801df5a4.cpp` | `fn_801DF5CC` | 44 | 94.5 | retail uses a cntlzw compare sequence |
