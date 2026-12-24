@@ -7900,6 +7900,9 @@ main/twins/t_800bb334.cpp:
 main/twins/t_800bb370.cpp:
 	.text       start:0x800BB370 end:0x800BB380
 
+ig/ig_800bb380.cpp:
+	.text       start:0x800BB380 end:0x800BB530
+
 main/twins/t_800bb530.cpp:
 	.text       start:0x800BB530 end:0x800BB558
 
