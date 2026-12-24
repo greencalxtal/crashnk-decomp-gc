@@ -7315,3 +7315,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800fcb18.cpp` | `fn_800FCDF0` | 172 | 99.8 | measured: 41 of 43 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_800fc3f8.cpp` | `fn_800FC3F8` | 148 | 83.6 | register allocation only; branch by branch the same: slot index from lbl_80239590+8, last value or 0, call of vtable slot 0x98 on lbl_8023F70C[0] with node and value, returns 0 |
 | `ig/ig_800fc3f8.cpp` | `fn_800FC48C` | 1248 | 94.9 | measured: 125 of 312 retail instructions equal, 168 differ in registers, 14 in operands, 3 in opcode, 3 extra, 2 missing; diffcheck same |
+| `ig/ig_800fca2c.cpp` | `fn_800FCA2C` | 188 | 77.9 | register allocation only; same source as fn_800F7A50: index from the two id halves, cursor init, append or grow by fn_800282F4, store, fn_800F7BCC(manager, entry, index) |
