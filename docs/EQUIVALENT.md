@@ -7402,3 +7402,24 @@ near zero even for identical instruction sequences.
 | `auto/tu_120360.cpp` | `fn_1_1207BC` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_120830.cpp` | `fn_1_120830` | 644 | 92.5 | harness segfaults (model vtables); same flag-4 colour loop over the four items at 0x4C..0x58 |
 | `auto/tu_120b18.cpp` | `fn_1_120B18` | 1292 | 86.3 | harness segfaults; compared by branch: base ctor, colour loops, pool reset and four parts with the same sizes and colours; retail r6/r7 before fn_1_1207BC are leftover address registers, not arguments |
+| `ig/ig_8001f204.cpp` | `fn_8001F204` | 172 | 83.0 | measured: 33 of 43 retail instructions equal, 5 in operands, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_8001f90c.cpp` | `fn_8001F90C` | 240 | 95.8 | measured: 51 of 60 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8001fa4c.cpp` | `fn_8001FA4C` | 220 | 82.6 | measured: 34 of 55 retail instructions equal, 14 differ in registers, 1 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FB90` | 480 | 91.7 | measured: 87 of 120 retail instructions equal, 25 differ in registers, 2 in operands, 4 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FD70` | 104 | 98.3 | measured: 18 of 26 retail instructions equal, 8 differ in registers; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FDD8` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_8001fb90.cpp` | `fn_8001FEB4` | 448 | 83.3 | measured: 81 of 112 retail instructions equal, 7 differ in registers, 12 in operands, 9 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_800212d8.cpp` | `fn_800212D8` | 140 | 96.1 | measured: 29 of 35 retail instructions equal, 5 differ in registers, 1 missing; diffcheck same |
+| `ig/ig_80021454.cpp` | `fn_80021454` | 156 | 89.7 | measured: 33 of 39 retail instructions equal, 2 in operands, 4 missing; diffcheck same |
+| `ig/ig_80022ca0.cpp` | `fn_80022CA0` | 640 | 98.7 | measured: 158 of 160 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80022f80.cpp` | `fn_80022F80` | 204 | 96.9 | measured: 32 of 51 retail instructions equal, 11 differ in registers, 7 in operands, 1 missing; diffcheck same |
+| `ig/ig_80022f80.cpp` | `fn_8002304C` | 256 | 96.6 | measured: 60 of 64 retail instructions equal, 3 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8001f49c.cpp` | `fn_8001F49C` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
+| `ig/ig_800204e8.cpp` | `fn_800204E8` | 180 | 98.6 | measured: 33 of 45 retail instructions equal, 8 differ in registers, 4 in operands; diffcheck same |
+| `ig/ig_800204e8.cpp` | `fn_8002059C` | 324 | 94.6 | register allocation and frame size (0x60 vs 0x70); same calls, arguments and stores, compared branch by branch |
+| `ig/ig_800204e8.cpp` | `fn_800206E0` | 1256 | 77.7 | escape letters written as if chains instead of retail compare trees, register allocation; same calls and arguments per format letter |
+| `ig/ig_80021624.cpp` | `fn_800216DC` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
+| `ig/ig_80022394.cpp` | `fn_80022394` | 172 | 99.2 | register allocation only |
+| `ig/ig_80022394.cpp` | `fn_80022440` | 172 | 99.2 | measured: 36 of 43 retail instructions equal, 7 differ in registers; diffcheck same |
+| `ig/ig_80022394.cpp` | `fn_800224EC` | 172 | 93.3 | register allocation and one reordered instruction |
+| `ig/ig_80022704.cpp` | `fn_80022704` | 612 | 87.5 | register allocation and temporary layout; same virtual calls, refcount updates and string writes |
