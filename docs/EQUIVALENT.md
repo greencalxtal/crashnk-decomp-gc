@@ -6375,3 +6375,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `ig/ig_80043c14.cpp` | `fn_80043C5C` | 124 | 71.0 | register allocation and scheduling only; success path shares no tail with the call path |
+| `ig/ig_80043c14.cpp` | `fn_80043CD8` | 328 | 87.9 | smart-pointer element reference modelled by addRef/release; stack slots and registers differ |
+| `ig/ig_80043c14.cpp` | `fn_80043E20` | 252 | 97.0 | register allocation and scheduling only in the pool virtual calls |
+| `ig/ig_80043c14.cpp` | `fn_80043F1C` | 260 | 97.6 | register allocation and scheduling only in the pool virtual calls |
+| `ig/ig_80043c14.cpp` | `fn_80044020` | 136 | 99.7 | register allocation and scheduling only |
