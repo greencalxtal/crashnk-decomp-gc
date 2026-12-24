@@ -63,6 +63,9 @@ static int GetLeapDays(int year) {
     return (year + 3) / 4 - (year - 1) / 100 + (year - 1) / 400;
 }
 
+// the calendar functions are never called in retail but were kept
+#pragma force_active on
+
 static void GetDates(int days, OSCalendarTime *td) {
     int year;
     int n;
@@ -136,6 +139,8 @@ OSTime OSCalendarTimeToTicks(const OSCalendarTime *td) {
     return OSSecondsToTicks(secs) + OSMillisecondsToTicks((OSTime)td->msec) +
            OSMicrosecondsToTicks((OSTime)td->usec);
 }
+
+#pragma force_active reset
 
 typedef void (*voidfunctionptr)(void);
 __declspec(section ".ctors") extern voidfunctionptr _ctors[];
