@@ -5974,3 +5974,16 @@ near zero even for identical instruction sequences.
 | `auto/tu_0870b0.cpp` | `fn_1_870EC` | 40 | 80.0 | add and call operand order differ |
 | `auto/tu_0870b0.cpp` | `fn_1_871BC` | 500 | 99.0 | branch chain compiled with different register use |
 | `auto/tu_0870b0.cpp` | `fn_1_873B0` | 864 | 84.7 | register allocation differs (r24/r25, r30/r28) |
+| `cri/cri_801d2dcc.cpp` | `fn_801D2DCC` | 1268 | 48.9 | loop unrolling and inlined slot setup differ |
+| `cri/cri_801d2dcc.cpp` | `fn_801D32C0` | 440 | 66.1 | division expression order and register allocation and scheduling |
+| `cri/cri_801d2dcc.cpp` | `fn_801D3478` | 500 | 58.0 | register allocation and scheduling |
+| `cri/cri_801d2dcc.cpp` | `fn_801D366C` | 1996 | 60.9 | struct copies, inlining and register allocation and scheduling |
+| `cri/cri_801d516c.cpp` | `fn_801D516C` | 784 | 91.6 | inline predicate layout and register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D54C0` | 232 | 44.7 | retail keeps folded size asserts and a dead hang loop, omitted |
+| `cri/cri_801d54c0.cpp` | `fn_801D55A8` | 212 | 76.4 | register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D56D0` | 172 | 75.6 | branch layout and register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D577C` | 136 | 56.5 | register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D5804` | 352 | 24.8 | copy and table loops unrolled differently |
+| `cri/cri_801d54c0.cpp` | `fn_801D5964` | 384 | 81.1 | register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D5AE4` | 248 | 83.5 | register allocation and scheduling |
+| `cri/cri_801d54c0.cpp` | `fn_801D5BDC` | 44 | 30.5 | store ordering and branch layout |

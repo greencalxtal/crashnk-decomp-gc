@@ -13839,6 +13839,9 @@ main/twins/t_801d17d8.cpp:
 main/twins/t_801d17f8.cpp:
 	.text       start:0x801D17F8 end:0x801D181C
 
+cri/cri_801d1c8c.cpp:
+	.text       start:0x801D1C8C end:0x801D1D28
+
 main/twins/t_801d1d28.cpp:
 	.text       start:0x801D1D28 end:0x801D1D78
 
@@ -13854,14 +13857,23 @@ main/twins/t_801d1d90.cpp:
 cri/cri_801d1da0.cpp:
 	.text       start:0x801D1DA0 end:0x801D2DCC
 
+cri/cri_801d2dcc.cpp:
+	.text       start:0x801D2DCC end:0x801D3E38
+
 cri/cri_801d3e38.cpp:
 	.text       start:0x801D3E38 end:0x801D516C
+
+cri/cri_801d516c.cpp:
+	.text       start:0x801D516C end:0x801D547C
 
 main/twins/t_801d547c.cpp:
 	.text       start:0x801D547C end:0x801D549C
 
 main/twins/t_801d549c.cpp:
 	.text       start:0x801D549C end:0x801D54C0
+
+cri/cri_801d54c0.cpp:
+	.text       start:0x801D54C0 end:0x801D5C08
 
 main/twins/t_801d5c5c.cpp:
 	.text       start:0x801D5C5C end:0x801D5C70
