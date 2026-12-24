@@ -46,6 +46,8 @@ static u32 get_bits(void* bs, s32 bits) {
     return v;
 }
 
+// kept out of line: retail calls fn_1_28A70 from fn_1_28838
+#pragma dont_inline on
 extern "C" void fn_1_28A70(void* bs, f32* out, s32 bits, f32 lo, f32 hi) {
     f32 scale = (hi - lo) / (f32)((1u << bits) - 1);
     s32 i;
@@ -57,6 +59,7 @@ extern "C" void fn_1_28A70(void* bs, f32* out, s32 bits, f32 lo, f32 hi) {
         out[i] = (f32)q * scale + lo;
     }
 }
+#pragma dont_inline reset
 
 extern "C" void fn_1_28838(void* unused, void* bs) {
     f32 base[3];
