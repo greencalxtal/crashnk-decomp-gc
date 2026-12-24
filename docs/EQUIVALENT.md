@@ -5723,7 +5723,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b6528.cpp` | `fn_1_B6650` | 244 | 7.0 | the scale and blend loops are scheduled differently (diffcheck same) |
 | `auto/tu_0b6774.cpp` | `fn_1_B6774` | 300 | 29.6 | paired-single prologue and sin/cos scheduling differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
 | `auto/tu_0b6908.cpp` | `fn_1_B6908` | 688 | 55.4 | paired-single saves and the sin/cos block differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
-| `png/png_80154224.cpp` | `png_read_info` | 1160 | 86.8 | chunk names and error strings are string literals (retail uses the rodata labels); the chain is scheduled differently |
+| `png/png_80154224.cpp` | `png_read_end` | 1160 | 86.8 | chunk names and error strings are string literals (retail uses the rodata labels); the chain is scheduled differently |
 | `png/png_80154224.cpp` | `fn_801546AC` | 244 | 91.5 | the null guard on the png pointer (retail dereferences it unconditionally) and register allocation |
 | `png/png_80154224.cpp` | `fn_801547A0` | 608 | 87.5 | same frees in the same order, register allocation differs (li/mr) |
 | `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | Call to NULL read function is a string literal, not the retail label |

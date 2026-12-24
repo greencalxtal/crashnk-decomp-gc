@@ -117,8 +117,7 @@ void fn_80153850(png_structp png, const char* user_png_ver, u32 png_struct_size,
     png_set_read_fn(png, 0, 0);
 }
 
-// png_read_info
-void fn_801539CC(png_structp png, png_infop info) {
+void png_read_info(png_structp png, png_infop info) {
     if (png->sig_bytes < 8) {
         u32 num_checked = png->sig_bytes;
         u32 num_to_check = 8 - num_checked;
