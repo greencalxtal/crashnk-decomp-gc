@@ -6384,3 +6384,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80146f6c.cpp` | `fn_80146F6C` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
 | `ig/ig_80147058.cpp` | `fn_80147058` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
 | `ig/ig_80147130.cpp` | `fn_80147130` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
+| `rel/rel_af964.cpp` | `fn_1_AF964` | 2252 | 68.2 | retail keeps dead vector copies on the stack and preloads the vectors; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B0230` | 1752 | 41.8 | retail keeps dead vector copies on the stack and holds the up vector in registers; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B0908` | 2512 | 55.1 | retail keeps dead vector copies on the stack and holds the up and right vectors in registers; the shot retail scales by 0 uninitialised when reversing is set to 0; same calls, branches and float math |
+| `rel/rel_af964.cpp` | `fn_1_B12D8` | 972 | 58.8 | retail keeps dead vector copies on the stack, register allocation and load order differ; same calls, branches and float math |
