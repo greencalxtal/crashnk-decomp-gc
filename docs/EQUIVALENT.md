@@ -5864,3 +5864,17 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80187b64.cpp` | `fn_801882C0` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
 | `sdk/sdk_80187b64.cpp` | `__CARDUpdateDir` | 196 | 93.7 | register allocation differs (r30/r31, r5/r6) (same logic) |
 | `auto/tu_27e8ac.cpp` | `fn_1_27E8AC` | 1952 | 41.2 | GJK closest point: loop and sums rebuilt from asm; retail register allocation and scheduling differ, rsqrt via sqrtf; uninitialised caller f28/f30/f31 and stack 0x8C lanes stored as 0.0 |
+| `ig/ig_8012dc94.cpp` | `fn_8012DC94` | 76 | 83.2 | same checks and store; instruction scheduling and registers differ |
+| `ig/ig_8012dd04.cpp` | `fn_8012DD04` | 88 | 82.9 | extra saved register; same calls and arguments |
+| `ig/ig_8012dd04.cpp` | `fn_8012DD5C` | 88 | 82.9 | extra saved register; same calls and arguments |
+| `ig/ig_8012dd04.cpp` | `fn_8012DDB4` | 144 | 87.6 | register allocation around the temporary reference release |
+| `ig/ig_8012e2ec.cpp` | `fn_8012E2EC` | 260 | 93.5 | register allocation |
+| `ig/ig_8012e2ec.cpp` | `fn_8012E3F0` | 236 | 72.8 | retail spills the searched pointer to the stack and reloads less; same swap-remove |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E798` | 236 | 91.4 | register allocation and load order around the two matrix updates |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E884` | 284 | 91.2 | load order of the int to float conversions and constants |
+| `ig/ig_8012e6f8.cpp` | `fn_8012E9A0` | 488 | 97.8 | register allocation in the 64-bit tick division |
+| `ig/ig_8012e6f8.cpp` | `fn_8012EB88` | 204 | 26.7 | scheduling of the two int to float conversions; same vector |
+| `ig/ig_8012efc0.cpp` | `fn_8012EFC0` | 592 | 81.2 | register allocation and base address handling in the field setup |
+| `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
+| `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |
+| `ig/ig_8012fbe0.cpp` | `fn_8012FC9C` | 120 | 99.3 | operand order of the final 64-bit add |
