@@ -7082,3 +7082,21 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b4e7c.cpp` | `fn_801B4E7C` | 976 | 97.4 | same 244 instructions; scratch registers r3/r4/r6 rotated in the increment decode, two adds scheduled differently |
 | `cri/cri_801b4e7c.cpp` | `fn_801B5438` | 176 | 97.5 | the final code == 0x1B8 ? 8 : 0 is branchless in ours, a branch in retail |
 | `cri/cri_801b4e7c.cpp` | `fn_801B54E8` | 748 | 98.8 | same 187 instructions; four register differences in the bit window setup |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E88E4` | 104 | 93.1 | register allocation in the inlined set size / size pointer |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E89E4` | 156 | 97.3 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E8A80` | 112 | 80.7 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E8BA8` | 156 | 90.4 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E8CD0` | 420 | 94.7 | register allocation in the inlined set size / size pointer |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E8E74` | 400 | 86.2 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9004` | 112 | 93.6 | register allocation in the inlined set size / size pointer |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9074` | 144 | 86.5 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9104` | 328 | 88.6 | register allocation and scheduling in inlined qh_setnew/setsize/setprint |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E924C` | 456 | 92.3 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9414` | 456 | 94.1 | register allocation and scheduling in inlined qh_setnew/setsize/setprint |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E95DC` | 172 | 81.9 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9688` | 812 | 90.5 | register allocation and scheduling in inlined qh_setnew/setsize/setprint |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E99B4` | 168 | 81.4 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9A5C` | 568 | 88.4 | register allocation and address arithmetic for set elements |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9C94` | 380 | 81.5 | global base address caching differs in inlined qh_newstats |
+| `auto/tu_2e88e4.cpp` | `fn_1_2E9E10` | 704 | 96.3 | register allocation and constant base addresses |
+| `auto/tu_2e88e4.cpp` | `fn_1_2EA0D0` | 1564 | 81.4 | retail reloads global base addresses, stack slots and switch layout of inlined sqrtf differ |
