@@ -6010,3 +6010,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d5c70.cpp` | `fn_801D6D94` | 328 | 57.9 | free-slot search not unrolled by this compile |
 | `cri/cri_801d7cc4.cpp` | `fn_801D7D20` | 196 | 54.8 | loop not unrolled the retail way |
 | `cri/cri_801d7cc4.cpp` | `fn_801D7DE4` | 40 | 94.0 | rlwinm instead of srwi on the boolean |
+| `cri/cri_801d7e2c.cpp` | `fn_801D7E70` | 336 | 72.4 | ring search register allocation and branch layout |
+| `cri/cri_801d7e2c.cpp` | `fn_801D7FC0` | 204 | 80.7 | inline push; registers |
