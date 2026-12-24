@@ -6743,3 +6743,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `auto/tu_06b418.cpp` | `fn_1_6B484` | 144 | 82.8 | same calls and loads; register assignment of the two global loads and the call-result move differ |
+| `auto/tu_06bd3c.cpp` | `fn_1_6BD3C` | 340 | 99.8 | r3 and r4 swapped in the two-word clear loop |
