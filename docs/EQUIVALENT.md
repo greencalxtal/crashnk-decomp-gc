@@ -5571,3 +5571,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `auto/tu_14ac8c.cpp` | `fn_1_14AC8C` | 896 | 76.0 | register allocation and store scheduling differ from retail; audit clean |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B00C` | 860 | 79.7 | register allocation and store scheduling differ from retail; audit clean |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B368` | 980 | 72.2 | register allocation differs; calls fn_1_1458E8 without the stale r5/r6 retail passes (callee params unknown) |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B73C` | 648 | 74.2 | register allocation differs; calls fn_1_1458E8 without the stale r5/r6 retail passes (callee params unknown) |
+| `auto/tu_14ac8c.cpp` | `fn_1_14B9C4` | 620 | 73.4 | register allocation differs; calls fn_1_14582C without the stale r5/r6 retail passes (callee params unknown) |
