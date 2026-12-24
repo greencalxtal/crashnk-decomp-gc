@@ -7326,3 +7326,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_800fc3f8.cpp` | `fn_800FC3F8` | 148 | 83.6 | register allocation only; branch by branch the same: slot index from lbl_80239590+8, last value or 0, call of vtable slot 0x98 on lbl_8023F70C[0] with node and value, returns 0 |
 | `ig/ig_800fc3f8.cpp` | `fn_800FC48C` | 1248 | 94.9 | measured: 125 of 312 retail instructions equal, 168 differ in registers, 14 in operands, 3 in opcode, 3 extra, 2 missing; diffcheck same |
 | `ig/ig_800fca2c.cpp` | `fn_800FCA2C` | 188 | 77.9 | register allocation only; same source as fn_800F7A50: index from the two id halves, cursor init, append or grow by fn_800282F4, store, fn_800F7BCC(manager, entry, index) |
+| `ig/ig_801087d4.cpp` | `fn_801087F0` | 88 | 85.2 | measured: 15 of 22 retail instructions equal, 5 differ in registers, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_80108d54.cpp` | `fn_80108D54` | 348 | 83.6 | measured: 64 of 87 retail instructions equal, 5 differ in registers, 7 in operands, 3 extra, 11 missing; diffcheck same |
+| `ig/ig_80108d54.cpp` | `fn_80108EB0` | 316 | 98.7 | measured: 75 of 79 retail instructions equal, 3 in operands, 1 missing; diffcheck same |
+| `ig/ig_80108d54.cpp` | `fn_80108FEC` | 132 | 92.7 | measured: 24 of 33 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_801093b8.cpp` | `fn_801093B8` | 192 | 93.3 | measured: 46 of 48 retail instructions equal, 1 in operands, 3 extra, 1 missing; diffcheck same |
+| `ig/ig_80109924.cpp` | `fn_80109924` | 296 | 98.7 | measured: 57 of 74 retail instructions equal, 17 differ in registers; diffcheck same |
+| `ig/ig_80108b54.cpp` | `fn_80108B54` | 480 | 97.3 | same calls, field indices 0-2 and 7-11, stored values and symbol offsets as retail; register and address-load differences only |
+| `ig/ig_80109770.cpp` | `fn_80109770` | 420 | 97.0 | same calls, four typed fields, count 10 and symbol offsets as retail; register and address-load differences only |
+| `ig/ig_80109a54.cpp` | `fn_80109A54` | 952 | 64.9 | same branches and call sequence as retail; globals at 0x534..0x54C are addressed by their own symbols lbl_8023FE4C/lbl_8023FE50 instead of off the lbl_8023F918 base |
+| `ig/ig_80109e2c.cpp` | `fn_80109E2C` | 364 | 83.3 | same release loop, null loop and count reset on both lists, then the same virtual calls; code shape and registers differ |
+| `ig/ig_80109fa8.cpp` | `fn_80109FA8` | 320 | 70.1 | measured: 45 of 80 retail instructions equal, 16 differ in registers, 10 in operands, 6 in opcode, 11 extra, 3 missing; diffcheck same |
+| `ig/ig_80109fa8.cpp` | `fn_8010A0E8` | 236 | 78.4 | measured: 41 of 59 retail instructions equal, 1 differ in registers, 15 in operands, 10 extra, 2 missing; diffcheck same |
+| `ig/ig_80109fa8.cpp` | `fn_8010A1D4` | 1772 | 88.9 | same order of create, addRef, release, store and virtual calls on every branch as retail; frame temporaries and registers differ |
