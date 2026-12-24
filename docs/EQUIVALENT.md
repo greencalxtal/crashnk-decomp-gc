@@ -6543,3 +6543,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_108ce4.cpp` | `fn_1_108CE4` | 380 | 97.6 | objdiff 97.6 percent, string dispatch order matches, kept as equivalent |
 | `auto/tu_108ce4.cpp` | `fn_1_108E60` | 952 | 76.1 | objdiff 76.1 percent, float conversion sequence and branch layout differ, kept as equivalent |
 | `auto/tu_108ce4.cpp` | `fn_1_109218` | 104 | 92.1 | objdiff 92.1 percent, retail passes the caller r4 straight through to fn_1_EE418, kept as equivalent |
+| `auto/tu_109300.cpp` | `fn_1_109300` | 472 | 39.4 | objdiff 39.4 percent, dead float block of retail omitted (its flag is always 0), kept as equivalent |
