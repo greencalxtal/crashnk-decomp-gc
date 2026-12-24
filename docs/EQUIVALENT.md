@@ -6565,3 +6565,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800de558.cpp` | `fn_800DE558` | 204 | 70.8 | meta-table registration; callback store and call argument registers differ |
 | `ig/ig_800de558.cpp` | `fn_800DE624` | 116 | 30.7 | packed-nibble max merge written as a loop; mwcc emits other instructions, same result |
 | `ig/ig_800de558.cpp` | `fn_800DE698` | 116 | 31.0 | packed-nibble min merge written as a loop; mwcc emits other instructions, same result |
+| `ig/ig_800de70c.cpp` | `fn_800DE70C` | 2244 | 52.7 | eight slot blocks share one helper for the vtable query fallback; branch layout and registers differ |
+| `ig/ig_800de70c.cpp` | `fn_800DEFD0` | 268 | 95.8 | table append and two flag copies; retail reloads the table pointer in a different order |
+| `ig/ig_800de70c.cpp` | `fn_800DF0DC` | 232 | 87.0 | table removal; a loop index of -1 is set with a different instruction |
