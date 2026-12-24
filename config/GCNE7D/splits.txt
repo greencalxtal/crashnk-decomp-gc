@@ -13,6 +13,14 @@ Sections:
 	.sdata2     type:rodata align:32
 	.sbss2      type:bss align:32
 
+main/main.cpp:
+	.text       start:0x80005980 end:0x80006474
+	.data       start:0x801EDC80 end:0x801EE8A8
+	.sdata      start:0x80297280 end:0x802972F8
+	.sbss       start:0x80297520 end:0x80297538
+	.sdata2     start:0x80297A20 end:0x80297A38
+	.sbss2      start:0x80298320 end:0x80298324
+
 ig/ig_80006474.cpp:
 	.text       start:0x80006474 end:0x80006A18
 

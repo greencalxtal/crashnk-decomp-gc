@@ -493,6 +493,7 @@ config.libs = [
             Object(Matching, "runtime/Runtime/runtime.c"),
             Object(Matching, "runtime/Runtime/Gecko_setjmp.c"),
             # -O4, not -O4,p: main() calls _savegpr_28 (see cflags_engine)
+            Equivalent("main/main.cpp", cflags=cflags_main),
         ],
     },
     {
