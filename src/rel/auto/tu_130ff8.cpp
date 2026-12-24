@@ -3,6 +3,11 @@ extern "C" void fn_800A6EE0(void* m, void* v);
 
 struct Vec3 {
     float x, y, z;
+    void set(float ax, float ay, float az) {
+        x = ax;
+        y = ay;
+        z = az;
+    }
 };
 
 struct Self {
@@ -13,7 +18,5 @@ struct Self {
 
 extern "C" void fn_1_130FF8(Self* self, Vec3* v) {
     fn_800A6EE0(self->node + 0x20, v);
-    self->pos.x = v->x;
-    self->pos.y = v->y;
-    self->pos.z = v->z;
+    self->pos.set(v->x, v->y, v->z);
 }
