@@ -6751,3 +6751,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_123238.cpp` | `fn_1_123B14` | 620 | 82.2 | below threshold 82.2 %, pose-block ordering differs |
 | `auto/tu_123238.cpp` | `fn_1_123D80` | 772 | 69.1 | below threshold 69.1 %, loop bookkeeping approximated from asm |
 | `auto/tu_123238.cpp` | `fn_1_124084` | 88 | 90.6 | below threshold 90.6 %, copy order differs |
+| `auto/tu_1240e4.cpp` | `fn_1_1240E4` | 108 | 84.3 | below threshold 84.3 %, entry check shape differs |
+| `auto/tu_1240e4.cpp` | `fn_1_124150` | 636 | 63.9 | below threshold 63.9 %, loop and vector setup approximated |
+| `auto/tu_1240e4.cpp` | `fn_1_1243CC` | 672 | 47.5 | below threshold 47.5 %, destructor redundant release sequence not reproduced |
