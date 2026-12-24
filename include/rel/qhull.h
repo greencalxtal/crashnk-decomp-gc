@@ -129,13 +129,16 @@ struct qhT {
     boolT ANGLEmerge;              // 0x004
     boolT APPROXhull;              // 0x008
     realT MINoutside;              // 0x00C
-    char pad010[0x14];
+    char pad010[0x4];
+    boolT AVOIDold;                // 0x014
+    char pad018[0xC];
     boolT CHECKfrequently;         // 0x024
     char pad028[0x14];
     boolT FORCEoutput;             // 0x03C
     char pad040[0x18];
     int IStracing;                 // 0x058
-    char pad05C[0x18];
+    char pad05C[0x14];
+    realT MAXcoplanar;             // 0x070
     boolT MERGEexact;              // 0x074
     boolT MERGEindependent;        // 0x078
     char pad07C[0x30];
@@ -146,7 +149,14 @@ struct qhT {
     boolT RANDOMdist;              // 0x16C
     char pad170[0x10];
     int REPORTfreq;                // 0x180
-    char pad184[0x74];
+    int REPORTfreq2;               // 0x184
+    char pad188[0x2C];
+    int TRACElevel;                // 0x1B4
+    char pad1B8[0xC];
+    int TRACEmerge;                // 0x1C4
+    char pad1C8[0x4];
+    boolT TRInormals;              // 0x1CC
+    char pad1D0[0x28];
     int hull_dim;                  // 0x1F8
     char pad1FC[0x4];
     int num_points;                // 0x200
@@ -185,19 +195,24 @@ struct qhT {
     int CENTERtype;                // 0xA74
     char padA78[0x4];
     facetT* GOODclosest;           // 0xA7C
-    char padA80[0x14];
+    char padA80[0x8];
+    realT max_outside;             // 0xA88
+    char padA8C[0x8];
     boolT NEWfacets;               // 0xA94
     char padA98[0x14];
     boolT POSTmerging;             // 0xAAC
     char padAB0[0x14];
     unsigned visit_id;             // 0xAC4
-    char padAC8[0xC];
+    unsigned vertex_visit;         // 0xAC8
+    boolT ZEROall_ok;              // 0xACC
+    char padAD0[0x4];
     setT* facet_mergeset;          // 0xAD4
     setT* degen_mergeset;          // 0xAD8
-    char padADC[0x4];
+    setT* hash_table;              // 0xADC
     setT* other_points;            // 0xAE0
     setT* del_vertices;            // 0xAE4
-    char padAE8[0x34];
+    char padAE8[0x30];
+    int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
     char padB20[0x10];
 };
@@ -233,6 +248,39 @@ struct qhmemT {
 
 // Statistic numbers read from the retail offsets (offset / 4).
 enum {
+    Zacoplanar = 0x0 / 4,
+    Wacoplanarmax = 0x4 / 4,
+    Wacoplanartot = 0x8 / 4,
+    Zavoidold = 0x2C / 4,
+    Wavoidoldmax = 0x30 / 4,
+    Wavoidoldtot = 0x34 / 4,
+    Zbestcentrum = 0x3C / 4,
+    Zbestdist = 0x40 / 4,
+    Zconcave = 0x50 / 4,
+    Wconcavemax = 0x54 / 4,
+    Wconcavetot = 0x58 / 4,
+    Zcoplanar = 0x64 / 4,
+    Wcoplanarmax = 0x68 / 4,
+    Wcoplanartot = 0x6C / 4,
+    Zcyclefacetmax = 0x8C / 4,
+    Zcyclefacettot = 0x90 / 4,
+    Zcyclehorizon = 0x94 / 4,
+    Zcyclevertex = 0x98 / 4,
+    Zdistzero = 0xDC / 4,
+    Zdupridge = 0x128 / 4,
+    Zflipped = 0x130 / 4,
+    Wflippedmax = 0x134 / 4,
+    Wflippedtot = 0x138 / 4,
+    Zfindfail = 0x150 / 4,
+    Zhashridge = 0x184 / 4,
+    Zhashridgetest = 0x188 / 4,
+    Zintersect = 0x194 / 4,
+    Zintersectmax = 0x19C / 4,
+    Zintersecttot = 0x1A4 / 4,
+    Zonehorizon = 0x270 / 4,
+    Zvertexridge = 0x344 / 4,
+    Zvertexridgetot = 0x348 / 4,
+    Zvertexridgemax = 0x34C / 4,
     Zdelvertextot = 0xB4 / 4,
     Zdelvertexmax = 0xB8 / 4,
     Zdistcheck = 0xC0 / 4,
