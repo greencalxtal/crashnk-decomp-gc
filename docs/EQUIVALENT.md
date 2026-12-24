@@ -7128,3 +7128,14 @@ near zero even for identical instruction sequences.
 | `auto/tu_0794b0.cpp` | `fn_1_794B0` | 260 | 99.1 | r4/r5 allocation differs; same iterator loop (mask/type filter, end test) counting each node |
 | `auto/tu_0797c4.cpp` | `fn_1_797C4` | 328 | 97.3 | address register order for lbl_1_bss_E78; same calls, rows, stores and release through the reader first word |
 | `auto/tu_079920.cpp` | `fn_1_79920` | 2124 | 90.0 | register allocation, shorter iterator/reload code; compared by branch: finish-time early return, two push_fronts, 17-slot fill, weighted pick from slot 16 down, removal from three lists, second pick below the first |
+| `auto/tu_2736d4.cpp` | `fn_1_2736D4` | 976 | 66.5 | measured: 67 of 244 retail instructions equal, 85 differ in registers, 47 in operands, 29 in opcode, 30 extra, 16 missing; diffcheck same |
+| `auto/tu_271a40.cpp` | `fn_1_271A40` | 1172 | 72.8 | paired singles, compared with the asm by hand: same calls and branches; matrices copied whole (16 words, retail 12) and register allocation differ |
+| `auto/tu_271a40.cpp` | `fn_1_271ED4` | 952 | 88.1 | paired singles, compared with the asm by hand: same calls and branches as the solved 0x2713A8; register allocation and contact helper layout differ |
+| `auto/tu_271a40.cpp` | `fn_1_27228C` | 912 | 71.9 | measured: 83 of 228 retail instructions equal, 63 differ in registers, 30 in operands, 22 in opcode, 8 extra, 30 missing; diffcheck same |
+| `auto/tu_271a40.cpp` | `fn_1_27261C` | 284 | 73.5 | diffcheck stops in every trial (ill); compared by hand: same calls in the same order, only stack slots and registers differ |
+| `auto/tu_271a40.cpp` | `fn_1_272738` | 708 | 85.7 | paired singles, compared with the asm by hand: same calls, leaf tests and volume comparison; no aligned stack frame, registers differ |
+| `auto/tu_271a40.cpp` | `fn_1_2729FC` | 232 | 41.9 | paired singles, compared with the asm by hand: matrix copied as a whole struct where retail copies 12 floats, same two calls |
+| `auto/tu_271a40.cpp` | `fn_1_272AE4` | 852 | 67.9 | paired singles, compared with the asm by hand: the seven slab tests are a loop where retail unrolls them; same leaf tests and recursion |
+| `auto/tu_271a40.cpp` | `fn_1_272E38` | 268 | 30.0 | paired singles, compared with the asm by hand: matrix copied as a whole struct, same calls in the same order |
+| `auto/tu_271a40.cpp` | `fn_1_272F44` | 504 | 49.7 | paired singles, compared with the asm by hand: half extents and calls as retail; box w is 0 where retail stores an f31 it never set, matrix copied whole |
+| `auto/tu_271a40.cpp` | `fn_1_27313C` | 336 | 71.5 | measured: 42 of 84 retail instructions equal, 2 differ in registers, 20 in operands, 11 in opcode, 5 extra, 9 missing; diffcheck same |
