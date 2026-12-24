@@ -5588,3 +5588,17 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d1da0.cpp` | `fn_801D2398` | 596 | 68.3 | rounding chain as srawi+addze written as C division, copies as word loops; not byte-matched |
 | `cri/cri_801d1da0.cpp` | `fn_801D25EC` | 1036 | 63.9 | same calls in the same order, struct math through char offsets; not byte-matched |
 | `cri/cri_801d1da0.cpp` | `fn_801D29F8` | 980 | 74.6 | flag chain written with gotos, indirect call kept; diffcheck segfaults on random input so it is untested; not byte-matched |
+| `cri/cri_801de318.cpp` | `fn_801DE318` | 120 | 29.5 | retail unrolls the 16-word store loop, C loop does the same fill |
+| `cri/cri_801de318.cpp` | `fn_801DE390` | 92 | 85.7 | same saturation for c==0; retail builds the 64-bit product with mullw/mulhw, C uses a long long multiply |
+| `cri/cri_801de318.cpp` | `fn_801DE3EC` | 168 | 99.6 | same rounding, only register assignment differs (40 of 42 instructions exact) |
+| `cri/cri_801de318.cpp` | `fn_801DE4A8` | 76 | 58.2 | timebase loop in C over an asm mfspr helper; register use differs |
+| `cri/cri_801de318.cpp` | `fn_801DE4F4` | 96 | 67.8 | bus clock read through a raw 0x800000F8 address, store order differs |
+| `cri/cri_801de318.cpp` | `fn_801DE554` | 52 | 20.8 | GQR loads via asm mtspr with numeric SPRs; no-op on host builds |
+| `cri/cri_801de318.cpp` | `fn_801DE588` | 52 | 20.8 | GQR stores via asm mfspr with numeric SPRs; no-op on host builds |
+| `cri/cri_801de318.cpp` | `fn_801DE5BC` | 208 | 78.4 | two-slot loop written with the same calls; register reuse differs |
+| `cri/cri_801de318.cpp` | `mwl_convPtypeFromSFD` | 564 | 50.1 | 64-bit products and divides as __div2i calls; retail uses mulhw/mulhwu pairs and different branch order |
+| `cri/cri_801de318.cpp` | `fn_801DE9E8` | 1036 | 82.0 | same control flow and calls; register use differs (retail sets r6 for the mwl call) |
+| `cri/cri_801dee8c.cpp` | `mwPlyLinkStm` | 168 | 93.8 | same state byte and error flow; retail branch layout and register use differ |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF34` | 44 | 94.5 | same null check and call; register use differs |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF60` | 44 | 94.5 | same compare with 3 as a boolean; retail uses subfic/cntlzw, C uses == |
+| `cri/cri_801dee8c.cpp` | `fn_801DEF8C` | 468 | 76.4 | same checks, logs and calls in the same order; retail merges the error exits with shared branch targets, C repeats the checks |
