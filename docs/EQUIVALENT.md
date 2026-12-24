@@ -5741,3 +5741,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07b330.cpp` | `fn_1_7B330` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr |
 | `auto/tu_07b330.cpp` | `fn_1_7B338` | 1460 | 63.4 | ring and constructor call order differs from retail (63.4 %) |
 | `auto/tu_07a3f4.cpp` | `fn_1_7A3F4` | 368 | 91.1 | table store order in the 10-entry loop differs (91.1 %) |
+| `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
+| `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
