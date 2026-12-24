@@ -5848,3 +5848,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113538.cpp` | `fn_80113538` | 408 | 79.1 | retail tests the owned string (obj+8) with addic. and branches around the release (dead check), and the vtable stores are scheduled differently; equivalent |
 | `ig/ig_80113868.cpp` | `fn_80113868` | 208 | 78.8 | retail schedules the field stores and the cached-value load differently, equivalent |
 | `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
+| `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
