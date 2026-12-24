@@ -3554,7 +3554,10 @@ rel/twins/t_075e70.cpp:
 	.text       start:0x00075E70 end:0x00075ED8
 
 auto/tu_075ed8.cpp:
-	.text       start:0x00075ED8 end:0x00076AE8
+	.text       start:0x00075ED8 end:0x000768DC
+
+auto/tu_0768dc.cpp:
+	.text       start:0x000768DC end:0x00076AE8
 
 rel/rel_76ae8.cpp:
 	.text       start:0x00076AE8 end:0x00076B30
