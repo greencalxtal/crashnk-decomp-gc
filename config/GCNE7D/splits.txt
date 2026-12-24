@@ -1080,6 +1080,9 @@ main/twins/t_80037090.cpp:
 main/twins/t_800370a0.cpp:
 	.text       start:0x800370A0 end:0x800370E0
 
+ig/ig_800370e0.cpp:
+	.text       start:0x800370E0 end:0x800373E4
+
 main/twins/t_800373e4.cpp:
 	.text       start:0x800373E4 end:0x8003740C
 
