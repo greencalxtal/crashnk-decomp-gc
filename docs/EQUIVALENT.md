@@ -6844,3 +6844,17 @@ near zero even for identical instruction sequences.
 | `auto/tu_1372d4.cpp` | `fn_1_1372D4` | 196 | 67.8 | block-header and lock sequence scheduled differently from retail |
 | `ig/ig_800c7a0c.cpp` | `fn_800C7A0C` | 236 | 96.5 | create/destroy shape of IG_CREATE5 plus release of +0x14; mwcc drops the addic. null test on obj+0x14 and reorders one load (95% instructions, rest register choice) |
 | `ig/ig_800c7c90.cpp` | `fn_800C7C90` | 140 | 50.7 | meta field registration; prologue and register order differ (same calls, same arguments) |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1A7C` | 296 | 84.6 | vector copy emitted as integer loads, register allocation |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1BA4` | 656 | 90.3 | register allocation, vector copy and stack layout |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1E34` | 180 | 90.7 | argument load order |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1EE8` | 200 | 91.1 | stack size and evaluation order of the three string arguments |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F1FB0` | 432 | 95.7 | register allocation and load order in iterator setup |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F2244` | 504 | 82.2 | register allocation and load order, vector copies |
+| `auto/tu_0f1a7c.cpp` | `fn_1_F243C` | 432 | 87.9 | register allocation and load order in int to float conversion |
+| `auto/tu_0f260c.cpp` | `fn_1_F260C` | 492 | 94.3 | register allocation and load order, vector copy |
+| `auto/tu_0f260c.cpp` | `fn_1_F27F8` | 780 | 85.8 | register allocation and load order, colour word packing |
+| `auto/tu_0f3684.cpp` | `fn_1_F3684` | 244 | 97.6 | register allocation and load order |
+| `auto/tu_0f377c.cpp` | `fn_1_F377C` | 344 | 84.0 | register allocation and load order, loop induction variables |
+| `auto/tu_0f3938.cpp` | `fn_1_F3938` | 472 | 95.3 | register allocation and load order in conversions |
+| `auto/tu_0f3938.cpp` | `fn_1_F3B10` | 288 | 97.4 | register allocation and load order |
+| `auto/tu_0f3938.cpp` | `fn_1_F3DB8` | 472 | 93.1 | register allocation and load order, vector copies |
