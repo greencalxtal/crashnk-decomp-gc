@@ -7172,3 +7172,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_147238.cpp` | `fn_1_147C40` | 1108 | 82.2 | measured: 129 of 277 retail instructions equal, 93 differ in registers, 26 in operands, 19 in opcode, 15 extra, 10 missing; diffcheck same |
 | `ig/ig_8011ccb4.cpp` | `fn_8011CCB4` | 168 | 81.1 | measured: 27 of 42 retail instructions equal, 5 differ in registers, 8 in operands, 1 in opcode, 6 extra, 1 missing; diffcheck same |
 | `ig/ig_8011ce90.cpp` | `fn_8011CF74` | 296 | 98.5 | measured: 62 of 74 retail instructions equal, 1 differ in registers, 10 in operands, 1 missing; diffcheck same |
+| `ig/ig_8011de34.cpp` | `fn_8011E054` | 1056 | 84.4 | same calls, dot product, epsilon test, 16-product scaling and 16 matrix stores checked against the asm; differs in FPR allocation and scheduling (retail uses paired-single saves of f22-f31) |
+| `ig/ig_8011de34.cpp` | `fn_8011E474` | 756 | 88.6 | same call sequence, loop, stack-top lookup and pool growth checked against the asm; differs in register allocation and saved-register count |
+| `ig/ig_8011de34.cpp` | `fn_8011EA48` | 840 | 83.5 | same releases in the same order with the same vtable stores; retail is longer because member destructors null-check each member address (addic.), which is never null |
