@@ -12745,6 +12745,9 @@ png/png_80154b64.cpp:
 png/png_80161aac.cpp:
 	.text       start:0x80161AAC end:0x80161FF4
 
+zlib/zlib_80161ff4.cpp:
+	.text       start:0x80161FF4 end:0x8016338C
+
 zlib/zlib_8016338c.cpp:
 	.text       start:0x8016338C end:0x801643A8
 
