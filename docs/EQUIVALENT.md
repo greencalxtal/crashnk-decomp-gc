@@ -5672,3 +5672,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02f9b8.cpp` | `fn_1_2F9B8` | 1432 | 90.6 | retail copies the field in byte chunks through a swapped stack word with different register allocation and load order; same stream bytes |
 | `auto/tu_0db288.cpp` | `fn_1_DB288` | 1616 | 47.1 | retail keeps the five list walks in one frame with float stack temps and a different block order; equivalent, not byte-matched |
 | `auto/tu_0db288.cpp` | `fn_1_DB8D8` | 724 | 31.6 | retail reuses f-registers across both fn_1_233D10 calls and orders its stack copies differently; equivalent, not byte-matched |
+| `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |

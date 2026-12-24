@@ -1853,7 +1853,10 @@ rel/twins/t_02d284.cpp:
 	.text       start:0x0002D284 end:0x0002D2D8
 
 auto/tu_02d2d8.cpp:
-	.text       start:0x0002D2D8 end:0x0002D79C
+	.text       start:0x0002D2D8 end:0x0002D414
+
+auto/tu_02d414.cpp:
+	.text       start:0x0002D414 end:0x0002D79C
 
 rel/rel_2d79c.cpp:
 	.text       start:0x0002D79C end:0x0002D7D0
