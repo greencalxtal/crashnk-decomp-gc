@@ -6775,3 +6775,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
 | `ig/ig_800bc8e0.cpp` | `fn_800BC8E0` | 192 | 77.4 | Equivalent: same shape as fn_801502DC but the mwcc schedule of the four lbl_802095D0 loads differs (77.4 %) |
 | `ig/ig_800bca20.cpp` | `fn_800BCA20` | 836 | 42.3 | Equivalent: the 0x120-byte static table is written as element stores; the dead stack copy the retail code makes is not reproduced (42.3 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BCF7C` | 56 | 99.3 | Equivalent: vcall of slot 0x7C after the type check; mwcc emits the compare in a different order (99.3 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BCFB4` | 108 | 62.9 | Equivalent: halfword byte-swap plus fn_800BDA60 per 8-byte block; register allocation differs (62.9 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BD020` | 104 | 92.1 | Equivalent: small block copy with a different load/store order (92.1 %) |
+| `ig/ig_800bcf7c.cpp` | `fn_800BD088` | 324 | 48.9 | Equivalent: format setup switch; the fmt 0x22 and 0xD..0x10 arms are merged differently by mwcc (48.9 %) |
