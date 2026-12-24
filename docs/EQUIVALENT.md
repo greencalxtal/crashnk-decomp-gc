@@ -6085,3 +6085,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_02a6f4.cpp` | `fn_1_2A734` | 124 | 95.3 | bitstream read codegen, one extra instruction |
 | `auto/tu_02a8a8.cpp` | `fn_1_2A8A8` | 64 | 79.7 | instruction scheduling of constant loads |
 | `auto/tu_02aa68.cpp` | `fn_1_2AA68` | 1180 | 96.0 | list setup loop and register allocation |
+| `auto/tu_02b22c.cpp` | `fn_1_2B22C` | 616 | 88.3 | register allocation around inlined list erase |
