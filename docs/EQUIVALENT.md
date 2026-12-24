@@ -5572,3 +5572,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
 | `cri/cri_801d1d80.cpp` | `fn_801D1D80` | 16 | 50.0 | returns 0; the cmplwi on the work pointer only sets cr0 and the callers do not read it, so the load and compare are dropped |
+| `cri/cri_801d1da0.cpp` | `fn_801D1DA0` | 248 | 63.5 | copies are memcpy calls and char-offset fields, retail-equal call trace, not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D1E98` | 68 | 81.2 | callback; the compare chain is one if, same results and same call |
+| `cri/cri_801d1da0.cpp` | `fn_801D1EDC` | 836 | 41.2 | retail unrolls the zero and pointer stores, the loops here build the same 16-slot table; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D2220` | 376 | 91.0 | same call order and constants; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D2398` | 596 | 68.3 | rounding chain as srawi+addze written as C division, copies as word loops; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D25EC` | 1036 | 63.9 | same calls in the same order, struct math through char offsets; not byte-matched |
+| `cri/cri_801d1da0.cpp` | `fn_801D29F8` | 980 | 74.6 | flag chain written with gotos, indirect call kept; diffcheck segfaults on random input so it is untested; not byte-matched |
