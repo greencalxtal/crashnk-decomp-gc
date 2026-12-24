@@ -7374,3 +7374,18 @@ near zero even for identical instruction sequences.
 | `ig/ig_80036e8c.cpp` | `fn_80036F94` | 60 | 56.7 | measured: 8 of 15 retail instructions equal, 3 differ in registers, 3 in opcode, 2 extra, 1 missing; diffcheck same |
 | `ig/ig_80036e8c.cpp` | `fn_80036FF0` | 52 | 98.5 | measured: 10 of 13 retail instructions equal, 3 differ in registers; diffcheck same |
 | `ig/ig_800370e0.cpp` | `fn_8003717C` | 616 | 96.8 | measured: 95 of 154 retail instructions equal, 11 differ in registers, 45 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003621C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003626C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800362BC` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003630C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_8003635C` | 80 | 99.5 | measured: 19 of 20 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800363AC` | 180 | 84.0 | measured: 28 of 45 retail instructions equal, 9 differ in registers, 5 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036460` | 416 | 93.1 | measured: 39 of 104 retail instructions equal, 58 differ in registers, 7 in opcode; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036600` | 240 | 78.9 | measured: 48 of 60 retail instructions equal, 1 differ in registers, 4 in operands, 4 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_800366F0` | 116 | 85.9 | same loop: id starts at 0, calls +0x98(id) then id = +0x7C(id) until -1; only register allocation and layout differ |
+| `ig/ig_8003621c.cpp` | `fn_80036764` | 236 | 88.5 | same branches: skips -1 handles, +0x60 result against lbl_802339DC, request types 3/8/2/7 skipped, else +0x98; record destroyed once |
+| `ig/ig_8003621c.cpp` | `fn_80036850` | 352 | 86.9 | same calls in order: flag bit 1 set, +0xA8 if bit 2 clear, list count to capacity, directory load, count restored, reference released, flag bit 1 restored |
+| `ig/ig_8003621c.cpp` | `fn_800369B0` | 272 | 94.8 | measured: 35 of 68 retail instructions equal, 26 differ in registers, 6 in operands, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036AC0` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036AF0` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003621c.cpp` | `fn_80036B20` | 444 | 81.4 | measured: 47 of 111 retail instructions equal, 39 differ in registers, 10 in operands, 13 in opcode, 8 extra, 2 missing; diffcheck same |
