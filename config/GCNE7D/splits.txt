@@ -4458,6 +4458,10 @@ runtime/MSL_C/Math/e_acos.c:
 	.text       start:0x8007EA30 end:0x8007ED40
 	.sdata2     start:0x80297B08 end:0x80297B98
 
+runtime/MSL_C/Math/e_asin.c:
+	.text       start:0x8007ED40 end:0x8007EFA4
+	.sdata2     start:0x80297B98 end:0x80297C30
+
 runtime/MSL_C/Math/e_atan2.c:
 	.text       start:0x8007EFA4 end:0x8007F234
 	.sdata2     start:0x80297C30 end:0x80297C88
