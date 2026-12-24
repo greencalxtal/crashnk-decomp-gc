@@ -191,7 +191,7 @@ extern "C" void fn_1_AA354(void* self, s32 name) {
                 flag = 1;
             fn_1_179B38(mgr, idx, flag, ent + off + 4, 0x40);
             fn_1_13A2DC((u8*)&sp60, 0x40, lbl_1_data_10958, ent + off + 4);
-            W(ent, off + 0x84) = fn_1_68BBC(lbl_1_bss_16CB0, &sp60, lbl_1_data_10964, 2, 0, 0, 1, fn_1_AAA28, ent + off);
+            W(ent, off + 0x84) = fn_1_68BBC(lbl_1_bss_16CB0, &sp60, lbl_1_data_10964, 2, 0, 0, 1, fn_1_AAA28, (u8*)P(self, 0xC) + off);
             {
                 f32 z = fn_1_1798B0(mgr, idx, flag + 3, ent);
                 f32 y = fn_1_1798B0(mgr, idx, flag + 2, 0);

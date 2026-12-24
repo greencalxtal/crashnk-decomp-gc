@@ -2,10 +2,10 @@
 //
 // EQUIVALENT, not matching (docs/EQUIVALENT.md): build the two resource
 // paths of a racer and hand them to the loader.
-//  - fn_1_59A10/59B08/59C14 walk the argument to the character name and the
-//    integer id; "chars/%s" is formatted into a 0x40-byte buffer and given to
+//  - fn_1_59A10 and 59B08 each map the argument to an id; the
+//    first gives the character name (59C14), "chars/%s" goes to a 0x40-byte buffer and on to
 //    fn_1_68BBC with the name "player" (kind 2, +0x18 bias).
-//  - fn_1_59CFC reads a second id from the same object; "karts/%s" is
+//  - fn_1_59CFC gives the kart name from the second id; "karts/%s" is
 //    formatted and given with the name "kart" (kind 2, +0x10 bias).
 // The format and name strings are the REL .data at lbl_1_data_D130
 // (+0x9DC "chars/%s", +0x9E8 "karts/%s", +0xD4 "player", +0xCC "kart").
@@ -31,13 +31,14 @@ void fn_1_6B550(void* self, void* arg) {
     char charPath[0x40];
     char kartPath[0x40];
 
+    char* data = lbl_1_data_D130;
     void* a = fn_1_59A10(arg);
-    void* b = fn_1_59B08(a);
-    int charId = fn_1_59C14(b);
-    fn_1_13A2DC(charPath, 0x40, lbl_1_data_D130 + 0x9DC, charId);
-    fn_1_68BBC(self, charPath, lbl_1_data_D130 + 0xD4, 2, -0x18, 0, 0, 0, 0);
+    void* b = fn_1_59B08(arg);
+    int charId = fn_1_59C14(a);
+    fn_1_13A2DC(charPath, 0x40, data + 0x9DC, charId);
+    fn_1_68BBC(self, charPath, data + 0xD4, 2, -0x18, 0, 0, 0, 0);
 
     int kartId = fn_1_59CFC(b);
-    fn_1_13A2DC(kartPath, 0x40, lbl_1_data_D130 + 0x9E8, kartId);
-    fn_1_68BBC(self, kartPath, lbl_1_data_D130 + 0xCC, 2, -0x10, 0, 0, 0, 0);
+    fn_1_13A2DC(kartPath, 0x40, data + 0x9E8, kartId);
+    fn_1_68BBC(self, kartPath, data + 0xCC, 2, -0x10, 0, 0, 0, 0);
 }
