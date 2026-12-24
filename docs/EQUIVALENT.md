@@ -5556,3 +5556,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_072284.cpp` | `fn_1_72420` | 5232 | 45.3 | same 24-way switch targets (jumptable_1_data_E32C), field offsets, call args and state loops as retail; mwcc lays out the shared state-loop branches and inlines the repeated blocks differently |
 | `auto/tu_087758.cpp` | `fn_1_87758` | 288 | 87.1 | retail keeps one exit with the result in r29; mwcc still schedules the reloads and the frame differently (87.1 %) |
 | `auto/tu_087758.cpp` | `fn_1_87878` | 6164 | 77.3 | the flat chain of 40 keyed guard/process calls is kept statement for statement, but mwcc register allocation over the unrolled chain differs (77.3 %) |
+| `auto/tu_06c918.cpp` | `fn_1_6C918` | 380 | 53.6 | mwcc keeps self in r31 and the table base in r30, retail is the other way round (register allocation only, same calls and order) |
+| `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 59.6 | mwcc register allocation differs (self/flag in r31/r30 swapped, 14 mismatch regions, no change in calls, stores or branch targets); the four tick loops are helpers |
