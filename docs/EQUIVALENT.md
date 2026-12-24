@@ -5402,3 +5402,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
 | `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 69.1 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
 | `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 73.8 | retail copies the incoming r7 to r4 before its stores and keeps r7; ours reads c later in the call, same calls and offsets |
+| `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
