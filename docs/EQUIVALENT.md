@@ -6743,3 +6743,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
+| `auto/tu_136404.cpp` | `fn_1_136404` | 40 | 48.5 | mwcc orders the zeroing stores and the sink store differently (register choice) |
+| `auto/tu_136404.cpp` | `fn_1_13642C` | 208 | 95.6 | loop and vtable-call registers differ from retail (register allocation) |
+| `auto/tu_136404.cpp` | `fn_1_1364FC` | 76 | 2.3 | retail calls fn_1_136404 with bl; mwcc inlines it into the same unit |
