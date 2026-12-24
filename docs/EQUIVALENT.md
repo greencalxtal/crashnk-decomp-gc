@@ -7040,3 +7040,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_110ac8.cpp` | `fn_1_110FF0` | 1832 | 52.4 | vector maths written as loops and plain arrays; retail keeps many Vec4 temporaries |
 | `auto/tu_11337c.cpp` | `fn_1_11337C` | 312 | 76.7 | retail copies the camera row through several Vec4 temporaries |
 | `auto/tu_11337c.cpp` | `fn_1_11351C` | 192 | 95.5 | register allocation only |
+| `auto/tu_113628.cpp` | `fn_1_113628` | 380 | 79.3 | slot loop induction variables and vtable stores scheduled differently |
