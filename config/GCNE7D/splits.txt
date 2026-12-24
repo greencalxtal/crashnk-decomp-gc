@@ -13028,8 +13028,14 @@ main/twins/t_801a6910.cpp:
 cri/cri_801a6930.cpp:
 	.text       start:0x801A6930 end:0x801A6E00
 
+cri/cri_801a6e00.cpp:
+	.text       start:0x801A6E00 end:0x801A73A8
+
 main/twins/t_801a73a8.cpp:
 	.text       start:0x801A73A8 end:0x801A73DC
+
+cri/cri_801a73dc.cpp:
+	.text       start:0x801A73DC end:0x801A7F0C
 
 main/twins/t_801a82fc.cpp:
 	.text       start:0x801A82FC end:0x801A8300

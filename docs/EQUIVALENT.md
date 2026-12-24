@@ -5306,3 +5306,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b2008.cpp` | `fn_1_2B2688` | 244 | 57.5 | equivalent, classifier, branch tree checked against asm, li ordering differs |
 | `auto/tu_2b2008.cpp` | `fn_1_2B277C` | 736 | 66.7 | equivalent, sub-record emitter, control flow follows asm |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2A5C` | 2364 | 50.6 | equivalent, recursive state walk, vtable slot 2 used for release, call alignment differs |
+| `cri/cri_801a6e00.cpp` | `fn_801A6E00` | 92 | 93.0 | loop codegen differs (pointer walk, sign tests); same calls and order |
+| `cri/cri_801a6e00.cpp` | `ADXF_Stop` | 724 | 75.4 | register allocation and scheduling differ; retail dead branch for a null handle (after the null check) is dropped |
+| `cri/cri_801a6e00.cpp` | `ADXF_Open` | 632 | 67.3 | register allocation differs; same calls, same history entries, same ring index |
