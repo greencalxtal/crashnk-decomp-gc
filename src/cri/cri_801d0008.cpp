@@ -2,6 +2,6 @@
 #define FI(p, off) (*(int*)((char*)(p) + (off)))
 #define FP(p, off) (*(void**)((char*)(p) + (off)))
 
-int fn_801D0008(void* self) {
+extern "C" int fn_801D0008(void* self) {
     return FI(FP(self, 0x1aec), 0x14);
 }
