@@ -5404,3 +5404,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 73.8 | retail copies the incoming r7 to r4 before its stores and keeps r7; ours reads c later in the call, same calls and offsets |
 | `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
