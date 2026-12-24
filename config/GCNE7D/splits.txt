@@ -10162,6 +10162,9 @@ ig/igMeta_800F5D24.cpp:
 main/twins/t_800f5e48.cpp:
 	.text       start:0x800F5E48 end:0x800F5E94
 
+ig/ig_800f5e94.cpp:
+	.text       start:0x800F5E94 end:0x800F5F60
+
 main/twins/t_800f5f60.cpp:
 	.text       start:0x800F5F60 end:0x800F5FF8
 
