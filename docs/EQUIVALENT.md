@@ -6379,3 +6379,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_07f84c.cpp` | `fn_1_7F84C` | 1652 | 100.0 | register choice in the event count sums |
 | `auto/tu_080264.cpp` | `fn_1_80264` | 172 | 89.8 | float register choice and one reload of 0.999 in the clamp |
 | `auto/tu_080334.cpp` | `fn_1_80334` | 1260 | 98.9 | u8 place id is masked at a different point |
+| `auto/tu_0808dc.cpp` | `fn_1_808DC` | 568 | 95.5 | switch dispatch emits two branches fewer; store order |
