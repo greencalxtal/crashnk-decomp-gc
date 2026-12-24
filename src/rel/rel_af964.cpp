@@ -1,3 +1,4 @@
+// Not registered yet: `python3 tools/factory/unit.py add rel 0xAF964 0xB0230`, then `done`, takes this file as it is.
 // REL unit .text 0xAF964..0xB0230: constructor of the second thrown object; a
 // trailing user (flag +0x73) also gets an aim point from two ray casts.
 

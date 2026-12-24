@@ -5685,4 +5685,3 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e50dc.cpp` | `fn_1_2E5CDC` | 524 | 79.2 | the facet sweep is loop-rotated differently and the register for the cursor differs (79 pct) |
 | `rel/rel_aee48.cpp` | `fn_1_AEE48` | 1884 | 76.6 | register allocation and vector scratch copies (retail keeps dead stack copies); same calls, branches and float math |
 | `rel/rel_aee48.cpp` | `fn_1_AF5A4` | 780 | 70.7 | retail keeps dead vector copies on the stack, including the unused velocity w |
-| `rel/rel_af964.cpp` | `fn_1_AF964` | 2252 | 59.7 | retail keeps dead vector copies and more saved FPRs; same calls, branches and float math |

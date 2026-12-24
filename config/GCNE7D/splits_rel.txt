@@ -5408,11 +5408,8 @@ rel/rel_aee48.cpp:
 rel/equiv_0af8b0.cpp:
 	.text       start:0x000AF8B0 end:0x000AF964
 
-rel/rel_af964.cpp:
-	.text       start:0x000AF964 end:0x000B0230
-
-auto/tu_0b0230.cpp:
-	.text       start:0x000B0230 end:0x000B5910
+auto/tu_0af964.cpp:
+	.text       start:0x000AF964 end:0x000B5910
 
 rel/twins/t_0b5910.cpp:
 	.text       start:0x000B5910 end:0x000B5940
