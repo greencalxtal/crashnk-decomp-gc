@@ -5484,3 +5484,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80151a74.cpp` | `fn_80151A74` | 140 | 57.0 | frame differs (retail keeps r29 and a 0x20 frame via savegpr_29, the table address is rematerialised instead of kept in r31) |
 | `ig/ig_80151d58.cpp` | `fn_80151D58` | 224 | 94.3 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
 | `ig/ig_8015207c.cpp` | `fn_8015207C` | 204 | 93.7 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
+| `auto/tu_138344.cpp` | `fn_1_1383A4` | 308 | 82.9 | retail stores mCount before mUsed and orders the failure check differently; the bit scan is kept |
