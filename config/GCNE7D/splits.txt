@@ -9615,6 +9615,9 @@ ig/igMeta_800FA3B8.cpp:
 main/twins/t_800fa4d4.cpp:
 	.text       start:0x800FA4D4 end:0x800FA520
 
+ig/ig_800fa520.cpp:
+	.text       start:0x800FA520 end:0x800FA598
+
 main/twins/t_800fa598.cpp:
 	.text       start:0x800FA598 end:0x800FA5A8
 
