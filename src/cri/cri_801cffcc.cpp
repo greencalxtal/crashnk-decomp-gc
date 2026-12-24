@@ -3,7 +3,7 @@
 
 extern "C" void fn_801CCED4(void* self, int slot, int v);
 
-int fn_801CFFCC(void* self) {
+extern "C" int fn_801CFFCC(void* self) {
     fn_801CCED4(self, FI(self, 0x1ab4), 1);
     return 0;
 }
