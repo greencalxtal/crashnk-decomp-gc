@@ -9660,6 +9660,9 @@ ig/ig_800fad98.cpp:
 ig/ig_800fb0a4.cpp:
 	.text       start:0x800FB0A4 end:0x800FB190
 
+ig/ig_800fb190.cpp:
+	.text       start:0x800FB190 end:0x800FB718
+
 main/twins/t_800fb718.cpp:
 	.text       start:0x800FB718 end:0x800FB728
 

@@ -5950,3 +5950,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800faab8.cpp` | `fn_800FAAF8` | 180 | 99.3 | register allocation |
 | `ig/ig_800fabac.cpp` | `fn_800FABAC` | 492 | 73.5 | inline accessors; register allocation |
 | `ig/ig_800fad98.cpp` | `fn_800FAD98` | 780 | 72.7 | retail smart pointer temporaries and inline helpers |
+| `ig/ig_800fb190.cpp` | `fn_800FB190` | 236 | 87.4 | smart pointer temporaries; register allocation |
+| `ig/ig_800fb190.cpp` | `fn_800FB27C` | 148 | 90.6 | register allocation |
+| `ig/ig_800fb190.cpp` | `fn_800FB310` | 500 | 97.3 | register allocation in list loops |
+| `ig/ig_800fb190.cpp` | `fn_800FB504` | 532 | 70.2 | retail smart pointer temporaries on the stack |
