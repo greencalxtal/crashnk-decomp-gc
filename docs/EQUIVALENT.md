@@ -6347,3 +6347,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ba138.cpp` | `fn_800BA264` | 256 | 98.3 | retail copies obj to r30 before writing the last vtable and the member constructor; one mr missing |
 | `ig/ig_800bb17c.cpp` | `fn_800BB234` | 256 | 93.4 | same calls; operand order of the path length sum differs |
 | `ig/ig_800bb7dc.cpp` | `fn_800BBB9C` | 2244 | 97.9 | same calls; stack slot order of the row size out-parameter and one store of the name string differ |
+| `auto/tu_28c830.cpp` | `fn_1_28C830` | 316 | 69.2 | mwcc register allocation and frame differ from retail (r31/r29 swap, fewer instructions), same stores and calls in the same order |
+| `auto/tu_28c830.cpp` | `fn_1_28C96C` | 140 | 95.5 | same cross product, mwcc picks different registers for the loads and the fmsubs operand order |
