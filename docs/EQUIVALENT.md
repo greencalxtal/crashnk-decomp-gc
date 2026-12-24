@@ -6752,3 +6752,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_801678b0.cpp` | `fn_801678B0` | 204 | 93.7 | addressing of the class-data globals and register choice |
 | `ig/ig_8016760c.cpp` | `fn_8016760C` | 120 | 50.2 | data base kept as separate address materialisations instead of one saved register |
 | `ig/ig_80165afc.cpp` | `fn_80165AFC` | 400 | 83.8 | retail tests the member address before each release; inlined release omits it |
+| `ig/ig_801688c4.cpp` | `fn_801688C4` | 68 | 98.8 | register choice |
+| `ig/ig_801688c4.cpp` | `fn_80168944` | 300 | 68.5 | register allocation and instruction order around the counted references |
