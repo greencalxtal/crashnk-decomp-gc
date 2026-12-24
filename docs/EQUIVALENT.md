@@ -6755,3 +6755,10 @@ near zero even for identical instruction sequences.
 | `cri/cri_801cb650.cpp` | `fn_801CC1D0` | 892 | 82.7 | register allocation / scheduling only |
 | `cri/cri_801cc56c.cpp` | `fn_801CC5D0` | 84 | 23.7 | retail stores each word in order; mwcc batches the loads |
 | `cri/cri_801cc768.cpp` | `fn_801CC768` | 120 | 98.0 | retail returns the comparison unmasked (srwi), C++ bool is masked |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCCE4` | 144 | 83.2 | retail saves three registers with stw, mwcc calls _savegpr |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCD74` | 304 | 86.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEA4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEB4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEC4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCED4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCF94` | 32 | 76.9 | register allocation / scheduling only |
