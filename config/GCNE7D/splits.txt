@@ -861,6 +861,9 @@ ig/igMeta_8002BDDC.cpp:
 ig/igMeta_8002BF08.cpp:
 	.text       start:0x8002BF08 end:0x8002BF54
 
+ig/ig_8002bf54.cpp:
+	.text       start:0x8002BF54 end:0x8002C1A4
+
 main/twins/t_8002c1a4.cpp:
 	.text       start:0x8002C1A4 end:0x8002C1C4
 

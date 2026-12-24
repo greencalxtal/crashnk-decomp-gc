@@ -7015,3 +7015,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8002b400.cpp` | `fn_8002B8AC` | 68 | 75.9 | same lookup and result; the two return paths are laid out in the opposite order |
 | `ig/ig_8002b400.cpp` | `fn_8002B98C` | 180 | 99.7 | same calls and loads; one register differs |
 | `ig/ig_8002b400.cpp` | `fn_8002BAE8` | 164 | 95.1 | same calls; one load of the count is scheduled differently |
+| `ig/ig_8002bf54.cpp` | `fn_8002BF54` | 592 | 99.1 | same calls and field stores; prologue address load order and register numbering differ |
