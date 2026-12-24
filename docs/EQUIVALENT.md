@@ -5855,3 +5855,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014c354.cpp` | `fn_8014C354` | 316 | 97.9 | register assignment differs (retail keeps obj in r31, result in r30) and branch layout of the null tests differs; same operations |
 | `ig/ig_8014c83c.cpp` | `fn_8014C83C` | 304 | 99.6 | register-only and opcode-form differences in the null-test branches (92% exact); same operations |
 | `ig/ig_8014cc5c.cpp` | `fn_8014CC5C` | 428 | 97.6 | register assignment and null-test branch layout differ from retail (85% exact); same operations |
+| `ig/ig_800e47cc.cpp` | `fn_800E4834` | 48 | 81.9 | four colour float copy; mwcc schedules the loads and stores in its own order (f0 for every value, retail alternates f1/f0) |
+| `ig/ig_800e47cc.cpp` | `fn_800E4864` | 36 | 75.9 | four colour float copy back; same schedule difference as fn_800E4834 |
+| `ig/ig_800e47cc.cpp` | `fn_800E48C0` | 444 | 37.4 | fog flush: same colour bytes, near/far selection and GXSetFog calls; mwcc schedules the fctiwz/stack stores and matrix loads differently (98 vs 111 instructions) and the branch tree is restructured |
