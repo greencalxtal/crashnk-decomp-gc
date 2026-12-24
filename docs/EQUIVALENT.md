@@ -6544,3 +6544,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_108ce4.cpp` | `fn_1_108E60` | 952 | 76.1 | objdiff 76.1 percent, float conversion sequence and branch layout differ, kept as equivalent |
 | `auto/tu_108ce4.cpp` | `fn_1_109218` | 104 | 92.1 | objdiff 92.1 percent, retail passes the caller r4 straight through to fn_1_EE418, kept as equivalent |
 | `auto/tu_109300.cpp` | `fn_1_109300` | 472 | 39.4 | objdiff 39.4 percent, dead float block of retail omitted (its flag is always 0), kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_1086D0` | 128 | 39.4 | objdiff 39.4 percent, allocator call and memset layout differ from retail, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108750` | 116 | 90.7 | objdiff 90.7 percent, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_1087C4` | 212 | 79.2 | objdiff 79.2 percent, loop layout differs, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108898` | 160 | 92.1 | objdiff 92.1 percent, argument register use differs around the string copy, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108938` | 504 | 63.8 | objdiff 63.8 percent, stack layout and call order differ, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108B30` | 344 | 60.5 | objdiff 63.1 percent, store and vcall order differ, kept as equivalent |
