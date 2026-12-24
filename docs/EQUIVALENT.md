@@ -6249,3 +6249,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_801405bc.cpp` | `fn_801405BC` | 68 | 98.8 | r0/r4 swapped |
 | `ig/ig_8014205c.cpp` | `fn_80142090` | 408 | 79.1 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
 | `ig/ig_801423d0.cpp` | `fn_801423D0` | 288 | 95.6 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_8014252C` | 148 | 94.3 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_801425C0` | 112 | 94.3 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_80142630` | 268 | 92.1 | register allocation/frame layout, same logic |
+| `ig/ig_80142500.cpp` | `fn_8014273C` | 440 | 91.2 | register allocation/frame layout, same logic |
