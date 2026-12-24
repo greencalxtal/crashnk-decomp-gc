@@ -5484,3 +5484,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80151a74.cpp` | `fn_80151A74` | 140 | 57.0 | frame differs (retail keeps r29 and a 0x20 frame via savegpr_29, the table address is rematerialised instead of kept in r31) |
 | `ig/ig_80151d58.cpp` | `fn_80151D58` | 224 | 94.3 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
 | `ig/ig_8015207c.cpp` | `fn_8015207C` | 204 | 93.7 | the table address is rematerialised for the first call (3 extra lis/addi), otherwise the same calls and stores |
+| `cri/cri_801d6edc.cpp` | `fn_801D6EDC` | 700 | 91.3 | mwcc branch layout and the 8-slot loop differ from retail; same calls, same constants, same control flow |
+| `cri/cri_801d6edc.cpp` | `fn_801D7198` | 1352 | 70.7 | mwcc layout of the nested gate/fallback branches differs from retail (register and branch order); same calls and state writes |
+| `cri/cri_801d6edc.cpp` | `fn_801D76E0` | 900 | 82.2 | mwcc compiles the r31 switch as a compare chain, retail uses a different branch order; same calls and state writes |
+| `cri/cri_801d6edc.cpp` | `fn_801D7A64` | 608 | 65.0 | jump table is rebuilt as a C switch, retail dispatches through the table at 0x8022E4B8; same case mapping and calls |

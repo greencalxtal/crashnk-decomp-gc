@@ -13430,6 +13430,9 @@ main/twins/t_801d549c.cpp:
 main/twins/t_801d5c5c.cpp:
 	.text       start:0x801D5C5C end:0x801D5C70
 
+cri/cri_801d6edc.cpp:
+	.text       start:0x801D6EDC end:0x801D7CC4
+
 main/twins/t_801d7e0c.cpp:
 	.text       start:0x801D7E0C end:0x801D7E2C
 
