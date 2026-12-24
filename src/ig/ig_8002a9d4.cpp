@@ -52,7 +52,7 @@ extern "C" void* fn_8002AA30() {
 }
 
 static inline void preload(igMetaObject* meta, void (*ark)()) {
-    if (meta == 0 || !(meta->_24 & 4))
+    if (meta == 0 || !(meta->_flags & 4))
         ark();
 }
 

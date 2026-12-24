@@ -18,7 +18,7 @@ static inline void* cached(void*& slot) {
 
 static inline char* editField(igMetaObject* meta, const char* name, igS32& index) {
     void* field = fn_80056688(meta, name);
-    index = ((igFieldArray*)meta->_28)->indexOf(field);
+    index = ((igFieldArray*)meta->_fields)->indexOf(field);
     return (char*)fn_8005A4DC(field, 1);
 }
 

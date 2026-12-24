@@ -12,20 +12,7 @@
  * Evidence tags: [GC] verified by matching retail code in src/ig/.
  * ========================================================================== */
 
-#include "ig/ig_object.h"
-
-/* igRef is defined in ig/ig_object.h. */
-
-/* [GC] Class description. Only the members the engine helpers read are
- * named: _24 bit 2 = "registered", _28 = the field list (data pointer at +8,
- * count at +0xC). Retail size is larger; no code here allocates one. */
-class igMetaObject : public igObject {
-public:
-    igU8 _08[0x18];
-    igU32 _20;
-    igU32 _24;
-    void* _28;
-};
+#include "ig/ig_object.h" /* igMetaObject, igRef */
 
 /* [GC] Meta system initialisation, called first by every getMetaObject
  * (retail fn_80028178, 0x70 bytes, lazy once-only setup). */

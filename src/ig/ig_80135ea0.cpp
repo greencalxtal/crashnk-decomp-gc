@@ -12,10 +12,10 @@ extern "C" void fn_801362B0();
 extern "C" void fn_801362B8();
 
 extern "C" void fn_80135EA0(void* list, void* object) {
-    if (lbl_80240A60 == 0 || !(lbl_80240A60->_24 & 4))
+    if (lbl_80240A60 == 0 || !(lbl_80240A60->_flags & 4))
         fn_8011D270();
     if (fn_8005695C(object, lbl_80240A60)) {
-        if (lbl_802408D8 == 0 || !(lbl_802408D8->_24 & 4))
+        if (lbl_802408D8 == 0 || !(lbl_802408D8->_flags & 4))
             fn_801136D0();
         if (fn_8005695C(object, lbl_802408D8))
             fn_801361E0(list, object, fn_801362B8);

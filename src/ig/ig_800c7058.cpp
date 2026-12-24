@@ -36,7 +36,7 @@ void fn_800565F4(igMetaObject* meta, igS32 index, igMetaField* field);
 extern "C" void fn_800C7058(void) {
     igMetaObject* meta = lbl_8023AA08;
     void* field = fn_80056688(meta, lbl_8020D598);
-    igS32 index = ((igFieldArray*)meta->_28)->indexOf(field);
+    igS32 index = ((igFieldArray*)meta->_fields)->indexOf(field);
     FieldRec* rec = (FieldRec*)fn_8005A4DC(field, 1);
     igObject* obj = (igObject*)fn_80031EB0(fn_8004E1C0());
     ((FnSlotObj*)obj)->_34 = (void*)&fn_800C8098;

@@ -71,7 +71,7 @@ extern "C" void fn_800446CC() {
     fn_800566BC(meta, tbl->creators, 0x39);
 
     f = fn_80056688(meta, tbl->field0);
-    index = ((igFieldArray*)meta->_28)->indexOf(f);
+    index = ((igFieldArray*)meta->_fields)->indexOf(f);
     rec = fn_8005A4DC(f, 1);
     if (!lbl_80233854)
         fn_8005DE90();
@@ -82,14 +82,14 @@ extern "C" void fn_800446CC() {
     fn_800565F4(meta, index, (igMetaField*)rec);
 
     f = fn_80056688(meta, tbl->field1);
-    index = ((igFieldArray*)meta->_28)->indexOf(f);
+    index = ((igFieldArray*)meta->_fields)->indexOf(f);
     rec = fn_8005A4DC(f, 1);
     FLD(igU8, rec, 0x26) = 0;
     FLD(void*, rec, 0x1C) = setters + 8;
     fn_800565F4(meta, index, (igMetaField*)rec);
 
     f = fn_80056688(meta, tbl->field2);
-    index = ((igFieldArray*)meta->_28)->indexOf(f);
+    index = ((igFieldArray*)meta->_fields)->indexOf(f);
     rec = fn_8005A4DC(f, 1);
     FLD(igU8, rec, 0x26) = 0;
     FLD(void*, rec, 0x1C) = setters + 12;

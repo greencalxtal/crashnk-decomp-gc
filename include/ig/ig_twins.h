@@ -53,7 +53,7 @@ extern "C" void __dl__8igObjectFPv(void* object);
     extern "C" igMetaObject* SLOT;                    \
     extern "C" void ARK();                            \
     extern "C" igMetaObject* NAME() {                 \
-        if (SLOT == 0 || !(SLOT->_24 & 4))            \
+        if (SLOT == 0 || !(SLOT->_flags & 4))            \
             ARK();                                    \
         return SLOT;                                  \
     }
@@ -266,7 +266,7 @@ extern "C" void fn_800565F4(igMetaObject* meta, igS32 index, igMetaField* field)
     extern "C" void NAME() {                                            \
         igMetaObject* meta = SLOT;                                      \
         void* field = fn_80056688(meta, FIELD);                         \
-        igS32 index = ((igFieldArray*)meta->_28)->indexOf(field);       \
+        igS32 index = ((igFieldArray*)meta->_fields)->indexOf(field);       \
         igMetaField* f = fn_8005A4DC(field, 1);                         \
         if (ELEMSLOT == 0)                                              \
             ELEMARK();                                                  \
@@ -321,7 +321,7 @@ extern "C" void fn_80054E54(void* object);
     extern "C" igMetaObject* SLOT;                \
     extern "C" void* FALLBACK(void* pool);        \
     extern "C" void* NAME(void* pool) {           \
-        if (SLOT != 0 && (SLOT->_24 & 4))         \
+        if (SLOT != 0 && (SLOT->_flags & 4))         \
             return fn_800561D8(SLOT, pool);       \
         return FALLBACK(pool);                   \
     }

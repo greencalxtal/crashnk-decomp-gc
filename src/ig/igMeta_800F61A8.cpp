@@ -276,7 +276,7 @@ extern "C" void fn_800F640C() {
 extern "C" void fn_800F6464(Ref* ref) {
     if (!lbl_802157C0)
         return;
-    if (lbl_802392B8 == 0 || !(lbl_802392B8->_24 & 4))
+    if (lbl_802392B8 == 0 || !(lbl_802392B8->_flags & 4))
         fn_80088048();
     if (!fn_8005695C(ref, lbl_802392B8) || ref->_1A != 0)
         return;
@@ -537,7 +537,7 @@ extern "C" igU8 fn_800F7650(Manager* manager, void* key) {
     igS32 found = findSorted(manager->_24, key);
     if (found == -1)
         return 0;
-    if (lbl_80239530 == 0 || !(lbl_80239530->_24 & 4))
+    if (lbl_80239530 == 0 || !(lbl_80239530->_flags & 4))
         fn_80091F80();
     igS32 metaIndex = *(igS32*)((char*)lbl_80239530 + 8);
     igS32 index = (igS32)manager->_28->_10[found] + manager->_44[metaIndex];

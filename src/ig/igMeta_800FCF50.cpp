@@ -437,11 +437,11 @@ extern "C" void fn_800FD4C4(Owner* self) {
 extern "C" void fn_800FD4F4(Owner* self, void* arg) {
     if (self->_3C != 0) {
         Manager* manager = self->_34;
-        if (lbl_80239358 == 0 || !(lbl_80239358->_24 & 4))
+        if (lbl_80239358 == 0 || !(lbl_80239358->_flags & 4))
             fn_8008A43C();
         Entry* entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_80239358)]];
         ((igObjectVt3*)entry->_14)->v0x05C(self->_3C, manager->_10->_10, manager);
-        if (lbl_802395D0 == 0 || !(lbl_802395D0->_24 & 4))
+        if (lbl_802395D0 == 0 || !(lbl_802395D0->_flags & 4))
             fn_80094CA0();
         entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_802395D0)]];
         ((igObjectVt3*)entry->_14)->v0x05C(self->_3C, manager->_10->_10, manager);
