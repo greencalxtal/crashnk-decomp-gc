@@ -33,7 +33,7 @@ extern "C" void fn_1_2B63C(char* self, char* list, unsigned mask, unsigned char 
         if ((*(unsigned*)(self + 0x8) & *(unsigned*)(record + 0x38)) != 0) {
             break;
         }
-        if (*(unsigned char*)(self + 0xC) != *(unsigned char*)(record + 0x8)) {
+        if (*(unsigned char*)(self + 0xC) == *(unsigned char*)(record + 0x8)) {
             break;
         }
         *(void**)(self + 0x4) = *(void**)node;
