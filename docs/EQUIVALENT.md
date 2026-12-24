@@ -6469,3 +6469,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
 | `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
 | `ig/ig_801304a0.cpp` | `fn_801304A0` | 80 | 89.0 | the matrix register (r0/r3) order of the retail code differs; same branch, same calls |
+| `ig/ig_801304f8.cpp` | `fn_801304F8` | 76 | 99.5 | one instruction of the identity call is scheduled differently |
