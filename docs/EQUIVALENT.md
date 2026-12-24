@@ -7237,3 +7237,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_800a16e8.cpp` | `fn_800A16E8` | 712 | 17.7 | paired singles are only the f23..f31 saves; same eight corners (all sums of the three scaled axes), min/max reset to +-FLT_MAX and grown per corner; loops are not unrolled as in retail |
 | `ig/ig_800a2648.cpp` | `fn_800A2648` | 1116 | 52.8 | paired singles are only the f31 save; traced branch by branch: normal, sqrt only if positive, cull modes and epsilon/NaN rejects, -2/-3/-4 returns, three edge crosses and sign-bit tests |
 | `ig/ig_800a2648.cpp` | `fn_800A2AA4` | 1060 | 89.6 | measured: 157 of 265 retail instructions equal, 30 differ in registers, 67 in operands, 9 in opcode, 19 extra, 2 missing; diffcheck same |
+| `ig/ig_801064a4.cpp` | `fn_801064A4` | 188 | 95.7 | measured: 42 of 47 retail instructions equal, 3 in operands, 2 missing; diffcheck same |
+| `ig/ig_801066f8.cpp` | `fn_801066F8` | 292 | 95.6 | measured: 70 of 73 retail instructions equal, 2 in operands, 3 extra, 1 missing; diffcheck same |
+| `ig/ig_80106a74.cpp` | `fn_80106B48` | 916 | 99.7 | measured: 228 of 229 retail instructions equal, 1 in opcode; diffcheck same |
+| `ig/ig_80105698.cpp` | `fn_80105698` | 3512 | 61.6 | compared branch by branch with the asm; the C is shorter because retail inlines both paths (direct and aliased) of the 4x4 matrix product twice and unrolls them, ours calls one shared helper with the same operation order |
+| `ig/ig_80107074.cpp` | `fn_80107074` | 1272 | 99.0 | same 15 field setups in the same order as retail (compared by branch); only the string-table base register reuse and branch offsets differ; harness cannot run it (needs a live meta object) |
+| `ig/ig_80107074.cpp` | `fn_80107624` | 908 | 85.1 | measured: 117 of 227 retail instructions equal, 71 differ in registers, 20 in operands, 9 in opcode, 10 extra, 10 missing; diffcheck same |
