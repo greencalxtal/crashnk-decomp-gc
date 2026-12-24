@@ -5851,3 +5851,13 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
+| `cri/cri_801a3118.cpp` | `ADXT_SetOutPan` | 176 | 83.5 | register allocation and scheduling differ (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `fn_801A32D0` | 1268 | 60.4 | register allocation and scheduling differ, 288 vs 317 insns (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `ADXT_Stop` | 252 | 92.3 | register allocation differs, 92 percent objdiff (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `ADXT_StartSj` | 492 | 85.9 | register allocation and scheduling differ, 122 vs 123 insns (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `fn_801A3AEC` | 328 | 71.3 | register allocation and scheduling differ, 87 vs 82 insns (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `ADXT_Destroy` | 680 | 92.0 | register allocation differs, 172 vs 170 insns; the self-field re-reads and the fn_801A5FFC/fn_8019927C argument order match retail (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `ADXT_Create` | 1052 | 49.7 | loop re-reads of self fields are kept to match the +0x18 aliasing with +0x2C and +0x34; 210 vs 263 insns from codegen, call trace equal (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `ADXT_ExecHndl` | 776 | 65.4 | register allocation and branch layout differ, 225 vs 194 insns (diffcheck same) |
+| `cri/cri_801a3118.cpp` | `adxt_stat_decinfo` | 948 | 24.7 | 358 vs 237 insns, 24.7 percent; the difference is the largest in this unit and diffcheck random trials may not reach every path, so the path coverage is unproven (diffcheck same on the trials run) |
+| `cri/cri_801a3118.cpp` | `fn_801A49B4` | 736 | 68.2 | register allocation and vtable call layout differ (diffcheck same) |
