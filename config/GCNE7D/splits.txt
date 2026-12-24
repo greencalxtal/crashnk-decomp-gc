@@ -12824,6 +12824,10 @@ png/png_801530d0.cpp:
 	.text       start:0x801530D0 end:0x80153338
 	.data       start:0x80221950 end:0x80221988
 
+png/png_80153338.cpp:
+	.text       start:0x80153338 end:0x8015362C
+	.data       start:0x80221988 end:0x802219D8
+
 png/png_80154224.cpp:
 	.text       start:0x80154224 end:0x80154B30
 
