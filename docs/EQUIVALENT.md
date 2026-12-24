@@ -5311,3 +5311,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014d3c0.cpp` | `fn_8014D3C0` | 232 | 73.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014d4f8.cpp` | `fn_8014D4F8` | 460 | 35.1 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014d86c.cpp` | `fn_8014D86C` | 616 | 90.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014dad4.cpp` | `fn_8014DAD4` | 44 | 0.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014dad4.cpp` | `fn_8014DB00` | 200 | 82.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014dad4.cpp` | `fn_8014DBC8` | 128 | 90.6 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014dad4.cpp` | `fn_8014DC48` | 128 | 90.6 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
