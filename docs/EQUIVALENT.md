@@ -5916,3 +5916,30 @@ near zero even for identical instruction sequences.
 | `cri/cri_801df680.cpp` | `mwPlyCreate` | 140 | 81.8 | register allocation of the create path differs |
 | `cri/cri_801df680.cpp` | `fn_801DFA48` | 36 | 68.3 | compare sequence differs |
 | `cri/cri_801df680.cpp` | `mwPlyFxSetOutBufSize` | 112 | 78.4 | register allocation differs |
+| `cri/cri_801a9b58.cpp` | `LSC_Create` | 396 | 60.7 | table search and vtable call scheduling and unrolled clear loop differ |
+| `cri/cri_801a9b58.cpp` | `fn_801A9CE4` | 164 | 97.4 | register allocation in the destroy loop |
+| `cri/cri_801a9b58.cpp` | `fn_801A9E00` | 584 | 87.1 | register allocation and reload order |
+| `cri/cri_801a9b58.cpp` | `fn_801AA048` | 76 | 86.3 | counter address materialised differently |
+| `cri/cri_801a9b58.cpp` | `fn_801AA0E0` | 184 | 80.7 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA198` | 304 | 86.4 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA2C8` | 148 | 82.3 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA35C` | 232 | 85.8 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801aa4c8.cpp` | `fn_801AA508` | 296 | 51.2 | retail unrolls the slot search 8 times |
+| `cri/cri_801aa724.cpp` | `fn_801AA724` | 268 | 82.6 | register allocation in the min chain |
+| `cri/cri_801aa724.cpp` | `fn_801AA830` | 428 | 94.0 | register allocation around the modulo |
+| `cri/cri_801aa724.cpp` | `fn_801AA9DC` | 348 | 92.2 | register allocation in the wrap copies |
+| `cri/cri_801ab994.cpp` | `fn_801AB994` | 260 | 65.5 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABA98` | 436 | 58.3 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABC4C` | 328 | 66.0 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801ABD94` | 380 | 64.7 | savegpr prologue and addressing of the SVM block and callback tables differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC040` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC0D0` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC160` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC1C8` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC230` | 144 | 83.4 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC2C0` | 104 | 95.9 | retail forms the callback address with addi before loading obj |
+| `cri/cri_801ab994.cpp` | `fn_801AC328` | 96 | 87.0 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC388` | 152 | 86.1 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC420` | 96 | 87.0 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC480` | 100 | 87.6 | error callback block address and register use differ |
+| `cri/cri_801ab994.cpp` | `fn_801AC4E4` | 112 | 88.7 | error callback block address and register use differ |
