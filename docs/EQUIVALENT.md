@@ -6029,3 +6029,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_801428f4.cpp` | `fn_80142E94` | 244 | 73.0 | register allocation differs from retail (same calls and stores) |
 | `ig/ig_801428f4.cpp` | `fn_80142F88` | 48 | 99.2 | vtable load uses r4 where retail uses r12 (same stores and call) |
 | `ig/ig_801428f4.cpp` | `fn_80142FB8` | 568 | 68.6 | the mode switch is compared in another order than retail; float register allocation differs (same calls and stores) |
+| `auto/tu_1159d4.cpp` | `fn_1_1159D4` | 396 | 79.7 | register allocation and branch layout differ; C keeps the retail branch order |
+| `auto/tu_115bf0.cpp` | `fn_1_115BF0` | 656 | 95.4 | store base register and loop scheduling differ; same stores |
+| `auto/tu_115ed0.cpp` | `fn_1_115ED0` | 1072 | 83.8 | loop scheduling of the virtual release sequence differs |
+| `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
+| `auto/tu_116a24.cpp` | `fn_1_116A24` | 464 | 87.2 | store base register and loop scheduling differ; same stores |
