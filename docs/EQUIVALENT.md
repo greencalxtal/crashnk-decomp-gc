@@ -6195,3 +6195,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0360e0.cpp` | `fn_1_36264` | 176 | 97.6 | nested scan, 97.6 % byte match, diffcheck same |
 | `main/main.cpp` | `fn_80005980` | 844 | 99.5 | one extra load: retail reloads the font pointer after storing it |
 | `main/main.cpp` | `fn_80005CCC` | 1028 | 86.6 | register allocation; mwcc keeps 1.0f and the int-to-float bias in f30/f31 across the draw loop, retail loads them inside it |
+| `ig/ig_800dffd4.cpp` | `fn_800DFFD4` | 632 | 96.9 | same loads, stores and calls; only the order of the four divisions before sprintf and their float registers differ |
+| `ig/ig_800e0250.cpp` | `fn_800E03A0` | 368 | 99.2 | same instructions; config, database and list pointers get r29/r28/r30 instead of r30/r29/r28 |
+| `ig/ig_800e0778.cpp` | `fn_800E0778` | 64 | 87.5 | same instructions; the load of the context pointer is scheduled after the LR store |
