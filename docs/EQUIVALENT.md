@@ -5659,3 +5659,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0c3b54.cpp` | `fn_1_C3D10` | 972 | 48.3 | retail saves f23-f31 with psq stores and reads back each control value; ours keeps the same arithmetic order with different register allocation. Diffcheck cannot run paired singles (untestable); checked against the asm by hand |
 | `auto/tu_0c3b54.cpp` | `fn_1_C40DC` | 340 | 42.7 | register allocation and scheduling of the partial sums differ from retail; arithmetic order is the same. Diffcheck: same on random inputs |
 | `auto/tu_0adddc.cpp` | `fn_1_ADDDC` | 96 | 82.9 | loop is written as plain for; retail keeps the count and item base in callee-saved registers and reloads them, mwcc register allocation differs (82.9 %) |
+| `auto/tu_0ade60.cpp` | `fn_1_ADE60` | 176 | 63.3 | the three register-object calls compute the handle and dso addresses from the base register in a different order (addi folding); same stores and calls |
