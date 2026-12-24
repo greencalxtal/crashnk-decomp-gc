@@ -5341,3 +5341,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ea480.cpp` | `fn_800EA770` | 460 | 83.3 | same call sequence; register allocation differs |
 | `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.4 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
 | `ig/ig_800eb7c8.cpp` | `fn_800EB7C8` | 1048 | 70.1 | retail passes an uninitialised r6 to the later fn_800A9634 calls (clobbered by intervening calls; C passes NULL) and the stack vec4 stores are dead; register allocation differs |
+| `cri/cri_801a6e00.cpp` | `fn_801A6E00` | 92 | 93.0 | loop codegen differs (pointer walk, sign tests); same calls and order |
+| `cri/cri_801a6e00.cpp` | `ADXF_Stop` | 724 | 76.6 | register allocation and scheduling differ; retail dead branch for a null handle (after the null check) is dropped |
+| `cri/cri_801a6e00.cpp` | `ADXF_Open` | 632 | 67.3 | register allocation differs; same calls, same history entries, same ring index |
+| `cri/cri_801a73dc.cpp` | `cvFsGetStat` | 192 | 77.1 | register allocation and the vtable call sequence differ; same branches and messages |
+| `cri/cri_801a73dc.cpp` | `fn_801A749C` | 104 | 60.7 | loop codegen differs; same calls in the same order |
+| `cri/cri_801a73dc.cpp` | `cvFsStopTr` | 168 | 85.2 | register allocation differs; same calls |
+| `cri/cri_801a73dc.cpp` | `cvFsReqRd` | 192 | 79.7 | register allocation differs; same calls and return values |
+| `cri/cri_801a73dc.cpp` | `cvFsSeek` | 192 | 79.7 | register allocation differs; same calls and return values |
+| `cri/cri_801a73dc.cpp` | `cvFsTell` | 192 | 79.7 | register allocation differs; retail sets r4 to the vtable before the call, unused by the callee |
+| `cri/cri_801a73dc.cpp` | `cvFsClose` | 188 | 86.8 | register allocation differs; same calls, handle cleared after the close |
+| `cri/cri_801a73dc.cpp` | `fn_801A78A8` | 1636 | 50.6 | control flow rewritten from the asm: same device search, record table, probe and open calls; the retail 0xa70 message branch is dead (addic. on a non-null address) and not emitted |
