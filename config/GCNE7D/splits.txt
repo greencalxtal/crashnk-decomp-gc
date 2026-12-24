@@ -1546,6 +1546,9 @@ main/twins/t_8003e8a0.cpp:
 main/twins/t_8003e8b0.cpp:
 	.text       start:0x8003E8B0 end:0x8003E8C0
 
+ig/ig_8003e8c0.cpp:
+	.text       start:0x8003E8C0 end:0x8003E96C
+
 main/twins/t_8003e96c.cpp:
 	.text       start:0x8003E96C end:0x8003E974
 
