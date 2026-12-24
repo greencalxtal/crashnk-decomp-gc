@@ -23,6 +23,7 @@ void fn_1_808DC(Self* self, s32 a, s32 type, s32 kind) {
     self->x182 = 1;
     if (award >= 3 && award <= 5) {
         switch (kind) {
+        case 3:
         default:
             if (fn_1_8468C(self->x8, a, 3) || fn_1_8468C(self->x8, a, 4) ||
                 fn_1_8468C(self->x8, a, 5)) {
