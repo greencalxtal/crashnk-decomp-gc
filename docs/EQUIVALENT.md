@@ -7194,3 +7194,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_03fa64.cpp` | `fn_1_40270` | 244 | 99.5 | measured: 56 of 61 retail instructions equal, 5 differ in registers; diffcheck same |
 | `auto/tu_03fa64.cpp` | `fn_1_40364` | 160 | 68.9 | same two format calls with the same arguments; address materialisation order differs |
 | `auto/tu_03fa64.cpp` | `fn_1_40534` | 1636 | 77.8 | compared call by call: text split, width, two titles, group/icon/texture attach, matrix, release order; differences are stack layout and constant addressing |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E3D4` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E40C` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E444` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E47C` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E4B4` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E4EC` | 316 | 86.3 | measured: 43 of 79 retail instructions equal, 21 differ in registers, 6 in operands, 9 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E630` | 132 | 87.0 | measured: 28 of 33 retail instructions equal, 2 differ in registers, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E6B4` | 188 | 92.3 | measured: 28 of 47 retail instructions equal, 17 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E770` | 60 | 96.0 | measured: 14 of 15 retail instructions equal, 1 in opcode; diffcheck same |
+| `ig/ig_8003e3d4.cpp` | `fn_8003E7AC` | 168 | 99.5 | measured: 38 of 42 retail instructions equal, 4 differ in registers; diffcheck same |
