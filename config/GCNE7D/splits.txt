@@ -13434,6 +13434,9 @@ main/twins/t_801aa4c0.cpp:
 main/twins/t_801aa6cc.cpp:
 	.text       start:0x801AA6CC end:0x801AA6F4
 
+cri/cri_801aa6f4.cpp:
+	.text       start:0x801AA6F4 end:0x801AA70C
+
 main/twins/t_801aa70c.cpp:
 	.text       start:0x801AA70C end:0x801AA714
 
