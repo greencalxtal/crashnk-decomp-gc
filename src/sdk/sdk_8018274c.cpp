@@ -20,12 +20,11 @@ int lbl_8022BCF8[MONTH_MAX] = { 0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305
 
 asm OSTime OSGetTime(void) {
     nofralloc
-loop:
     mftb r3, 269
     mftb r4, 268
     mftb r5, 269
     cmpw r3, r5
-    bne loop
+    bne OSGetTime
     blr
 }
 
