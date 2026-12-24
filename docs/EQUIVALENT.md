@@ -6680,3 +6680,18 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d933c.cpp` | `fn_801D9604` | 180 | 66.4 | register allocation differs, same probe call |
 | `cri/cri_801d933c.cpp` | `fn_801D96B8` | 256 | 75.2 | register allocation differs, same probe call |
 | `cri/cri_801d933c.cpp` | `fn_801D97B8` | 284 | 78.8 | register allocation differs, same probe call |
+| `ig/ig_800dd2b8.cpp` | `fn_800DD2B8` | 192 | 77.4 | same shape as fn_801502DC; register use of the meta-table call arguments differs |
+| `ig/ig_800dd660.cpp` | `fn_800DD660` | 252 | 83.9 | meta-table registration; callback store and call argument registers differ |
+| `ig/ig_800ddcf8.cpp` | `fn_800DDCF8` | 344 | 82.0 | meta-table registration of three callbacks; register use of the call arguments differs |
+| `ig/ig_800de258.cpp` | `fn_800DE258` | 312 | 85.4 | meta-table registration; register r8 holds the shared value in retail, our store reloads it |
+| `ig/ig_800de558.cpp` | `fn_800DE558` | 204 | 70.8 | meta-table registration; callback store and call argument registers differ |
+| `ig/ig_800de558.cpp` | `fn_800DE624` | 116 | 30.7 | packed-nibble max merge written as a loop; mwcc emits other instructions, same result |
+| `ig/ig_800de558.cpp` | `fn_800DE698` | 116 | 31.0 | packed-nibble min merge written as a loop; mwcc emits other instructions, same result |
+| `ig/ig_800de70c.cpp` | `fn_800DE70C` | 2244 | 52.7 | eight slot blocks share one helper for the vtable query fallback; branch layout and registers differ |
+| `ig/ig_800de70c.cpp` | `fn_800DEFD0` | 268 | 95.8 | table append and two flag copies; retail reloads the table pointer in a different order |
+| `ig/ig_800de70c.cpp` | `fn_800DF0DC` | 232 | 87.0 | table removal; a loop index of -1 is set with a different instruction |
+| `ig/ig_800df1f8.cpp` | `fn_800DF1F8` | 244 | 73.3 | paired-single register save dropped, float constant read as a plain float; array loop same |
+| `ig/ig_800dd010.cpp` | `fn_800DD010` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
+| `ig/ig_800dd3b8.cpp` | `fn_800DD3B8` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
+| `ig/ig_800dda50.cpp` | `fn_800DDA50` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
+| `ig/ig_800ddf48.cpp` | `fn_800DDF48` | 376 | 84.9 | same shape as fn_800F269C; dead first vtable store dropped, three refs released in a different order of stores |
