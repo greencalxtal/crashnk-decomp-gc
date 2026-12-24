@@ -5664,3 +5664,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_116c18.cpp` | `fn_1_116C18` | 980 | 89.3 | register allocation differs (r27/r28 swap around the polymorphic release, vtable loads in r12 vs r5); structure and call order verified |
 | `auto/tu_0d3b60.cpp` | `fn_1_D3B60` | 1416 | 48.8 | not byte-matched: register allocation and stack slots differ from retail; sqrt via fake_tgmath sqrtf (same frsqrte Newton, 3 steps); NOT diffcheck-verified: retail prologue uses psq_st/psq_l (paired singles), which the qemu 750 harness rejects as untestable |
 | `auto/tu_10bb5c.cpp` | `fn_1_10BB5C` | 4152 | 58.2 | register allocation and scheduling differ; retail keeps a dead refcount release (stw/cmplwi r4,0/beq around fn_800590E4) that mwcc folds out, so the call stream is shifted by one; all calls, vtable slots, offsets and refcount order match |
+| `png/png_80154224.cpp` | `png_read_info` | 1160 | 86.8 | chunk names and error strings are string literals (retail uses the rodata labels); the chain is scheduled differently |
+| `png/png_80154224.cpp` | `fn_801546AC` | 244 | 91.5 | the null guard on the png pointer (retail dereferences it unconditionally) and register allocation |
+| `png/png_80154224.cpp` | `fn_801547A0` | 608 | 87.5 | same frees in the same order, register allocation differs (li/mr) |
+| `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | Call to NULL read function is a string literal, not the retail label |
+| `png/png_80154224.cpp` | `png_default_read_data` | 92 | 99.6 | Read Error is a string literal, not the retail label |
+| `png/png_80154224.cpp` | `png_set_read_fn` | 132 | 87.9 | error strings are literals, not the retail labels |
