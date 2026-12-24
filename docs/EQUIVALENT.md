@@ -6468,3 +6468,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_08196c.cpp` | `fn_1_81B74` | 680 | 70.5 | retail prologue saves FPRs and reads unset f31/sp+0x1C |
 | `auto/tu_08196c.cpp` | `fn_1_81E1C` | 160 | 97.4 | retail register order differs |
 | `auto/tu_083148.cpp` | `fn_1_83148` | 56 | 52.4 | four signed byte loads and stores, equivalent |
+| `auto/tu_0ac6bc.cpp` | `fn_1_AC6BC` | 600 | 74.7 | same calls, stores and order; register allocation and the inlined release sequences are scheduled differently |
+| `auto/tu_0ac6bc.cpp` | `fn_1_AC914` | 644 | 69.2 | retail keeps always-true address tests on the lbl_1_data string symbols (addic.), dropped; the calls and stores are the same |
+| `auto/tu_0ac6bc.cpp` | `fn_1_ACB98` | 924 | 73.1 | retail keeps an always-true address test on obj+0xEC (addic.), dropped; the vtable sequence is the same, scheduling and register allocation differ |
