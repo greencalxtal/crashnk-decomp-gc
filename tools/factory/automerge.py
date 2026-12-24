@@ -140,10 +140,13 @@ def merge_splits(base, ours, theirs):
     for a, z in left[0]:
         for c, d in left[1]:
             if max(a, c) < min(z, d):
-                name, lines = auto_block(max(a, c), min(z, d))
+                new = auto_block(max(a, c), min(z, d))
+                # a unit that already has exactly this range keeps its name: configure.py lists it
+                name, lines = next(((n, l) for u in (o, t) for n, l in u.items()
+                                    if _pure_auto(n, l) and ranges(l) == ranges(new[1])), new)
                 if name in merged:
                     return None
-                merged[name] = next((u[name] for u in (o, t) if name in u and ranges(u[name]) == ranges(lines)), lines)
+                merged[name] = lines
     used = sorted(r for l in merged.values() for r in ranges(l))
     if any(x[0] == y[0] and y[1] < x[2] for x, y in zip(used, used[1:])):
         return None  # two units claim the same bytes
