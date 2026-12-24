@@ -6231,5 +6231,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012659c.cpp` | `fn_801266C4` | 176 | 96.5 | retail reloads the list pointer at +0x14 after the inlined search, C reuses it (nothing writes it in between); register allocation |
 | `ig/ig_800b9440.cpp` | `fn_800B9440` | 156 | 73.2 | retail computes the base address and the meta pointer in a different order and reuses r30 across calls; GC/2.7 emits 4 extra address words (+4 instructions) |
 | `ig/ig_800bb730.cpp` | `fn_800BB730` | 84 | 99.5 | retail loads the vtable into r12, GC/2.7 uses r7 for the same load (2 words, register only) |
-| `ig/ig_800bb78c.cpp` | `fn_800BB78C` | 16 | 8.8 | the function only sets cr0 for the caller; C returns the two null tests as a value, so the flags differ by construction |
+| `ig/ig_800bb78c.cpp` | `fn_800BB78C` | 16 | 8.8 | the function only sets cr0 for the caller (r3 is returned unchanged); C returns r3 and drops the r4 null test, so cr0 is not reproduced |
 | `ig/ig_800b95f0.cpp` | `fn_800B962C` | 32 | 84.4 | same 8 instructions; the count check branches the other way (cmpw/blt in retail, bge with the early return in GC/2.7), a layout difference only (84 %) |
