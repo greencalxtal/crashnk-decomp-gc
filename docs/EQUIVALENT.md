@@ -6515,3 +6515,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019c750.cpp` | `fn_8019C750` | 1692 | 80.9 | inlined key derivation and register allocation differ |
 | `cri/cri_8019db70.cpp` | `fn_8019DB70` | 208 | 75.2 | inlined header check is duplicated instead of merged |
 | `cri/cri_8019e02c.cpp` | `fn_8019E02C` | 1244 | 97.9 | register allocation |
+| `cri/cri_8019e508.cpp` | `fn_8019E508` | 128 | 77.5 | address of the error record is materialised differently |
+| `cri/cri_8019e508.cpp` | `fn_8019E588` | 100 | 82.0 | address of the error record is materialised differently |
+| `cri/cri_8019e508.cpp` | `fn_8019E5EC` | 72 | 64.6 | retail keeps the record base in a saved register |
+| `cri/cri_8019e508.cpp` | `fn_8019E634` | 72 | 64.6 | retail keeps the record base in a saved register |
