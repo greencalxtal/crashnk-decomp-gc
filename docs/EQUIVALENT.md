@@ -6561,3 +6561,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_0ac6bc.cpp` | `fn_1_AC6BC` | 600 | 74.7 | same calls, stores and order; register allocation and the inlined release sequences are scheduled differently |
 | `auto/tu_0ac6bc.cpp` | `fn_1_AC914` | 644 | 69.2 | retail keeps always-true address tests on the lbl_1_data string symbols (addic.), dropped; the calls and stores are the same |
 | `auto/tu_0ac6bc.cpp` | `fn_1_ACB98` | 924 | 73.1 | retail keeps an always-true address test on obj+0xEC (addic.), dropped; the vtable sequence is the same, scheduling and register allocation differ |
+| `auto/tu_082618.cpp` | `fn_1_82618` | 400 | 68.3 | list loop and record fill are laid out differently; same calls and stores |
+| `auto/tu_082618.cpp` | `fn_1_827A8` | 940 | 75.5 | list walk and name-list scan inline differently (stack layout, register choice) |
+| `auto/tu_082618.cpp` | `fn_1_82DF4` | 632 | 92.2 | int-to-float conversion scheduling and register choice |
+| `auto/tu_0831b0.cpp` | `fn_1_831D8` | 1104 | 83.8 | list walk and name compare chain register choice and stack layout |
+| `auto/tu_083814.cpp` | `fn_1_83814` | 136 | 59.0 | retail keeps a third saved register for the constructed object |
+| `auto/tu_0839a0.cpp` | `fn_1_839A0` | 1380 | 84.3 | register choice and stack slots in the row loops |
+| `auto/tu_084040.cpp` | `fn_1_84040` | 60 | 89.3 | register choice in the signed bit index |
+| `auto/tu_0842bc.cpp` | `fn_1_842BC` | 484 | 94.8 | register choice and the merged release tails |
