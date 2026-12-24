@@ -6754,3 +6754,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_80165afc.cpp` | `fn_80165AFC` | 400 | 83.8 | retail tests the member address before each release; inlined release omits it |
 | `ig/ig_801688c4.cpp` | `fn_801688C4` | 68 | 98.8 | register choice |
 | `ig/ig_801688c4.cpp` | `fn_80168944` | 300 | 68.5 | register allocation and instruction order around the counted references |
+| `ig/ig_80165e2c.cpp` | `fn_80165E2C` | 272 | 97.6 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80165F3C` | 592 | 64.3 | struct copy and repeated string-name blocks compiled differently |
+| `ig/ig_80165e2c.cpp` | `fn_8016618C` | 1144 | 90.3 | register allocation and instruction order; parameter block stores differ (same final values) |
+| `ig/ig_80165e2c.cpp` | `fn_80166604` | 216 | 94.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801666DC` | 104 | 99.6 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166744` | 108 | 92.4 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801667B0` | 92 | 76.5 | loop shape of the index search |
+| `ig/ig_80165e2c.cpp` | `fn_8016680C` | 104 | 99.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166874` | 104 | 99.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801668DC` | 300 | 91.7 | register allocation and instruction order around the counted references |
+| `ig/ig_80165e2c.cpp` | `fn_80166A08` | 84 | 90.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166A5C` | 96 | 99.4 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166B74` | 88 | 97.3 | register allocation and instruction order |
