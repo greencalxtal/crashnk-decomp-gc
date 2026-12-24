@@ -5618,3 +5618,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC20` | 108 | 68.7 | mwcc keeps self and the table base in the opposite callee-saved registers and adds two moves (29 vs 27 insns; calls and arguments identical) |
+| `auto/tu_06ec20.cpp` | `fn_1_6EC8C` | 704 | 68.6 | mwcc schedules the per-mode li/cmpwi ordering differently from retail (same calls and branches, 170 vs 176 insns; register/immediate order differs) |
