@@ -9028,6 +9028,9 @@ main/twins/t_800ec1dc.cpp:
 main/twins/t_800ec228.cpp:
 	.text       start:0x800EC228 end:0x800EC248
 
+ig/ig_800ec248.cpp:
+	.text       start:0x800EC248 end:0x800EC598
+
 main/twins/t_800ec598.cpp:
 	.text       start:0x800EC598 end:0x800EC5A8
 
