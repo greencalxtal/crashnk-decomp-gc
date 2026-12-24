@@ -5394,3 +5394,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014a2cc.cpp` | `fn_8014A444` | 168 | 60.2 | address constants rematerialised per use; same event test, transform and event call |
 | `ig/ig_8014a2cc.cpp` | `fn_8014A4EC` | 304 | 71.7 | retail re-reads the component slot register for fn_800590E4 arguments; same list push, slot swap and release |
 | `ig/ig_8014a2cc.cpp` | `fn_8014A61C` | 456 | 81.3 | stack temp offsets and r5/r6 argument leftovers differ; same three event branches and calls |
+| `ig/ig_800c2e80.cpp` | `fn_800C2E80` | 340 | 83.4 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
+| `ig/ig_800c2e80.cpp` | `fn_800C2FD4` | 708 | 83.0 | mwcc register allocation and the retail addic. address guards before each release differ; same stores, releases and delete order |
+| `ig/ig_800c344c.cpp` | `fn_800C344C` | 2968 | 90.4 | mwcc register allocation differs (r27/r30 vs r28/r31 for the field and meta pointers); zero vector for fn_800AEF1C loads through another register, and one li immediate sequence is scheduled differently; calls, field indices, stores and cached globals are in retail order |
