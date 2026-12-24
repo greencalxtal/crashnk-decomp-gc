@@ -6475,3 +6475,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003a7bc.cpp` | `fn_8003A7BC` | 188 | 95.7 | null-check and temporary register order differ (96 %) |
 | `ig/ig_800381c4.cpp` | `fn_800381C4` | 404 | 87.0 | release order around the null checks differs from retail (90 insns) |
 | `ig/ig_800386c4.cpp` | `fn_800386C4` | 352 | 78.1 | refcount release and null-check layout differ from retail (78 %) |
+| `ig/ig_8003a270.cpp` | `fn_8003A270` | 196 | 89.6 | temporary register order differs from retail (90 %) |
