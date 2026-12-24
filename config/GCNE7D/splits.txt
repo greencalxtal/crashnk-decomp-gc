@@ -8830,6 +8830,9 @@ main/twins/t_800e1308.cpp:
 main/twins/t_800e1354.cpp:
 	.text       start:0x800E1354 end:0x800E1374
 
+ig/ig_800e1374.cpp:
+	.text       start:0x800E1374 end:0x800E141C
+
 ig/ig_800e141c.cpp:
 	.text       start:0x800E141C end:0x800E14C4
 
