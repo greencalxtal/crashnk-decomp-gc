@@ -6281,3 +6281,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e2eb4.cpp` | `fn_801E33FC` | 648 | 92.3 | data base and inlined pause/start address materialisation |
 | `cri/cri_801e2eb4.cpp` | `fn_801E3684` | 696 | 87.8 | data base and inlined pause/start address materialisation |
 | `cri/cri_801e3d40.cpp` | `fn_801E3E7C` | 164 | 73.2 | register allocation and stmw/stw choice |
+| `cri/cri_801e5890.cpp` | `fn_801E5890` | 364 | 8.3 | retail reloads a[] after every store with a different FP schedule; same products and store order |
