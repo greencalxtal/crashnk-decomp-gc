@@ -1388,6 +1388,9 @@ def generate_build_ninja(
                         or flag.startswith("-I+")
                     ):
                         include_dirs.append(flag[3:])
+                    elif flag.startswith("-I") and not flag.startswith("-I-"):
+                        # attached form, e.g. "-Iinclude/sdk"
+                        include_dirs.append(flag[2:])
                 includes = " ".join([f"-I {d}" for d in include_dirs])
                 excludes = " ".join([f"-x {d}" for d in config.context_exclude_globs])
                 defines = " ".join([f"-D {d}" for d in config.context_defines])
