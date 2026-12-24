@@ -5904,3 +5904,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014ae9c.cpp` | `fn_8014B864` | 144 | 90.9 | register allocation and argument setup order around the event post; same stores and calls (retail leaves the incoming byte in r5 at the call, a leftover: fn_8014F1B4 takes two arguments) |
 | `ig/ig_8014bb7c.cpp` | `fn_8014BB7C` | 452 | 98.3 | destructor inlined by hand: register assignment differs |
 | `ig/ig_8014bed8.cpp` | `fn_8014BED8` | 512 | 97.5 | global-slot inline and register allocation differ |
+| `cri/cri_801df160.cpp` | `fn_801DF184` | 188 | 65.6 | variadic prologue and vsprintf argument setup are scheduled differently |
+| `cri/cri_801df448.cpp` | `fn_801DF448` | 68 | 56.5 | retail keeps one zero register for the four clears |
+| `cri/cri_801df500.cpp` | `fn_801DF500` | 96 | 86.7 | argument moves are scheduled differently |
+| `cri/cri_801df5a4.cpp` | `fn_801DF5CC` | 44 | 94.5 | retail uses a cntlzw compare sequence |
+| `cri/cri_801dfb48.cpp` | `mwPlyFxCnvFrmYUV422` | 172 | 83.1 | stack block layout and call setup differ |
+| `cri/cri_801dfb48.cpp` | `fn_801DFBF4` | 620 | 55.0 | mode-table lowering and stack layout differ |
+| `cri/cri_801df680.cpp` | `fn_801DF680` | 396 | 73.3 | vtable call sequence and register allocation differ |
+| `cri/cri_801df680.cpp` | `fn_801DF80C` | 184 | 98.6 | one register choice differs in the span setup |
+| `cri/cri_801df680.cpp` | `fn_801DF918` | 108 | 80.7 | register allocation of the early-out differs |
+| `cri/cri_801df680.cpp` | `mwPlyCreate` | 140 | 81.8 | register allocation of the create path differs |
+| `cri/cri_801df680.cpp` | `fn_801DFA48` | 36 | 68.3 | compare sequence differs |
+| `cri/cri_801df680.cpp` | `mwPlyFxSetOutBufSize` | 112 | 78.4 | register allocation differs |
