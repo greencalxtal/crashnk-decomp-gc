@@ -5787,3 +5787,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80112580.cpp` | `fn_80112640` | 180 | 80.8 | retail keeps the items pointer in r5 across the release call (register allocation) |
 | `ig/ig_80112580.cpp` | `fn_801126F4` | 28 | 59.3 | register assignment of count and items differs (2 regions), equivalent |
 | `ig/ig_80112580.cpp` | `fn_80112710` | 44 | 94.5 | inlined compare of the count emitted differently (1 region), equivalent |
+| `ig/ig_80112798.cpp` | `fn_80112798` | 188 | 73.6 | retail tests (obj+8) with addic. before the inner release and keeps r30 in a different register (2 full mismatches), equivalent |
