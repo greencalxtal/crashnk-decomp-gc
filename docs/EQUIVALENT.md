@@ -7331,3 +7331,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80022394.cpp` | `fn_80022394` | 172 | 99.2 | register allocation only |
 | `ig/ig_80022394.cpp` | `fn_80022440` | 172 | 99.2 | measured: 36 of 43 retail instructions equal, 7 differ in registers; diffcheck same |
 | `ig/ig_80022394.cpp` | `fn_800224EC` | 172 | 93.3 | register allocation and one reordered instruction |
+| `ig/ig_80022704.cpp` | `fn_80022704` | 612 | 87.5 | register allocation and temporary layout; same virtual calls, refcount updates and string writes |
