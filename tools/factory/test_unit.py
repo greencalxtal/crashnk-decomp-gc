@@ -202,6 +202,11 @@ with tempfile.TemporaryDirectory() as tmp:
         assert message(unit.done, SimpleNamespace(units=[first], reason=[], diff_ok=[], trailer=[])) == ""
     assert "nothing new to commit for " + first in out.getvalue() and "committed main" not in out.getvalue()
     assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
+    # the Equivalent fallback build fails too: nothing is committed
+    builds = iter([True])
+    unit.build = lambda *flags: next(builds, False)
+    assert "nothing committed" in message(unit.done, SimpleNamespace(units=[failing], reason=[], diff_ok=[], trailer=[]))
+    assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
 
 # a DIFF keeps its unit out unless that function is waived, with the text in its row; untestable does not
 with tempfile.TemporaryDirectory() as tmp:
