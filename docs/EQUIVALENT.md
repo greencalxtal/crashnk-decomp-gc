@@ -5633,3 +5633,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_112544.cpp` | `fn_1_11312C` | 232 | 93.8 | register allocation of the loop body differs (70 % exact); the loop is the same calls in the same order |
 | `auto/tu_112544.cpp` | `fn_1_113268` | 112 | 85.2 | return 1 is set after the three stores instead of before them (scheduling only) |
 | `auto/tu_112544.cpp` | `fn_1_1132D8` | 164 | 64.5 | retail stores the vector to outB and negates it from memory; we negate in registers (same values, no aliasing) |
+| `auto/tu_0d5c44.cpp` | `fn_1_D5C44` | 3632 | 47.2 | no FPR saves or dead vector temporaries, three pickup cases merged into one, different register allocation |
