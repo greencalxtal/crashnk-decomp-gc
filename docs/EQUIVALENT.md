@@ -7114,3 +7114,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80102090.cpp` | `fn_80102BB8` | 244 | 95.0 | empty-test/last-index code shape, smaller frame |
 | `ig/ig_80102090.cpp` | `fn_80102CAC` | 1508 | 95.1 | register allocation, constant load order, empty-test/last-index code shape |
 | `auto/tu_2d7198.cpp` | `fn_1_2D78E0` | 1332 | 100.0 | stack slot order of inlined locals (waserror vs vneighbors set) |
+| `auto/tu_0795fc.cpp` | `fn_1_795FC` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
