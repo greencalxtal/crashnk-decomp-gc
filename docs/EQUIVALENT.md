@@ -6524,3 +6524,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d64b0.cpp` | `fn_800D64B0` | 396 | 87.4 | destructor chain written by hand instead of compiler-generated classes; no null checks on member addresses |
 | `ig/ig_800d67d4.cpp` | `fn_800D67D4` | 676 | 68.6 | register allocation and load scheduling only (retail keeps the string table and fields in more saved registers) |
 | `ig/ig_800d7074.cpp` | `fn_800D7074` | 232 | 91.0 | register allocation and load scheduling only |
+| `auto/tu_13545c.cpp` | `fn_1_135518` | 340 | 93.6 | retail keeps the handle release order with extra dead tests; 4 instructions differ in the slot loop register use |
+| `auto/tu_135698.cpp` | `fn_1_135698` | 728 | 82.9 | slot store and float conversion order differs (9 instructions); not matched after the first draft |
+| `auto/tu_135698.cpp` | `fn_1_135970` | 432 | 98.5 | one register-allocation difference at 98.5 percent; not chased |
+| `auto/tu_135698.cpp` | `fn_1_135B20` | 144 | 61.9 | loop keeps index and byte offset in two registers in retail; ours uses one (36 vs 35 instructions) |
+| `auto/tu_135c24.cpp` | `fn_1_135D00` | 8 | 20.0 | returns r2 (the loader TOC); C cannot read r2 and _SDA2_BASE_ does not link in the REL, so it returns dtk_pad2 (shortcut) |
+| `auto/tu_135c24.cpp` | `fn_1_135D08` | 72 | 79.4 | retail calls fn_1_135D00 out of line; mwcc inlines it here |
+| `auto/tu_135e5c.cpp` | `fn_1_135E5C` | 648 | 83.5 | state switch layout differs (8 instructions); equivalent |
+| `auto/tu_135e5c.cpp` | `fn_1_136128` | 116 | 72.9 | data label addressing (lis/addi pairs) differs from retail |
+| `auto/tu_135e5c.cpp` | `fn_1_13619C` | 88 | 68.9 | data label addressing (lis/addi pairs) differs from retail |
+| `auto/tu_135e5c.cpp` | `fn_1_1361F4` | 96 | 68.8 | mode dispatch order differs by two instructions |
+| `auto/tu_135e5c.cpp` | `fn_1_136254` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
+| `auto/tu_135e5c.cpp` | `fn_1_136294` | 256 | 84.2 | one register-allocation difference at 82 percent; not chased |
+| `auto/tu_135e5c.cpp` | `fn_1_136394` | 64 | 56.9 | data label addressing returns the address via lis/addi in retail; ours uses a direct address |
