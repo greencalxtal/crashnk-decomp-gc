@@ -6117,3 +6117,13 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d80a8.cpp` | `fn_801D80A8` | 640 | 81.0 | branch layout of inlined checks and divide sequence |
 | `cri/cri_801d80a8.cpp` | `fn_801D8328` | 408 | 85.8 | register allocation in inlined total calculation |
 | `cri/cri_801d80a8.cpp` | `fn_801D8510` | 144 | 83.2 | savegpr helper instead of individual stores |
+| `auto/tu_2b3e04.cpp` | `fn_1_2B3E04` | 868 | 61.1 | dead header stores dropped, sqrtf inlined and table stores ordered differently; f6 (never set by retail) passed as a parameter |
+| `auto/tu_2b3e04.cpp` | `fn_1_2B41B8` | 108 | 72.8 | register allocation and address load order in the static init |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B46C0` | 488 | 36.3 | vector math scheduling and registers; w of clipped points is uninitialised f31 in retail, written 0 |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B48A8` | 140 | 69.1 | savegpr helper instead of individual register saves |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B4934` | 468 | 74.5 | vector copy and index code generation differ |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B4B08` | 148 | 62.8 | loop layout and register allocation |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B4B9C` | 532 | 86.6 | shared inline projection helper, register allocation and scheduling |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B4DB0` | 540 | 86.6 | shared inline projection helper, register allocation and scheduling |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B4FCC` | 56 | 85.4 | array index folded differently |
+| `auto/tu_2b46c0.cpp` | `fn_1_2B5004` | 228 | 82.9 | member array destructor null checks and register allocation |
