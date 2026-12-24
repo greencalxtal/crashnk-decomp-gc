@@ -7006,3 +7006,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
 | `ig/ig_8002a3a0.cpp` | `fn_8002A3A0` | 456 | 98.8 | same calls and stores; the two address loads and r3/r30 are ordered differently in the prologue |
+| `ig/ig_8002a8c0.cpp` | `fn_8002A8C0` | 260 | 93.2 | same calls, strings and field stores; prologue address load order and register numbering differ |
