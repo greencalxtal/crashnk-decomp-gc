@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The mechanical half of a decomp job, on the worktree this file is in.
 
-    unit.py add <dir> <start> <end>   # carve the unit, register it, stub the source
-    unit.py done <unit> [--reason fn=text ...] [--trailer "Key: value"]
+    unit.py add <dir> <start> <end> [<start> <end> ...]   # carve, register, stub the source
+    unit.py done <unit> [<unit> ...] [--reason fn=text ...] [--trailer "Key: value"]
     unit.py check                     # both final builds, then back to matching
 
 `add rel 0x1234 0x1300` is `rel/rel_1234.cpp`; any other <dir> is a DOL folder
@@ -10,8 +10,10 @@
 0x1a0c00` is the carved REL unit `auto/tu_1a0b04.cpp` in src/rel/auto/.  `done` builds,
 reads report.json, promotes a unit that matches to `Object(Matching, ...)`,
 otherwise keeps it `Equivalent` and writes one docs/EQUIVALENT.md row per
-non-matching function (each needs a `--reason`), audits it and commits.  A unit
-whose object lacks one of its functions is refused.
+non-matching function (each needs a `--reason`), audits it, runs it against the
+retail code (tools/diffcheck) and commits.  A unit whose object lacks one of its
+functions, or that lacks a reason, is refused; the others given with it are still
+committed.  Give `add` and `done` several units at once: they share the build.
 """
 import argparse
 import json
@@ -79,15 +81,26 @@ def insert(text, unit, start, end):
     return "\n\n".join(blocks) + "\n"
 
 
+def address(unit):
+    """The address in a unit name (rel_1234, tu_0a1234, ig_800e5cb8), or None."""
+    m = re.search(r"_([0-9A-Fa-f]+)\.cp?p?$", unit)
+    return int(m[1], 16) if m else None
+
+
 def register(text, unit):
-    """configure.py with `unit` next to the last one of its folder; auto/ ones live in src/rel."""
+    """configure.py with `unit` in its folder's list by address, so parallel workers insert at
+    different places; auto/ ones live in src/rel."""
     if f'"{unit}"' in text:
         return text
     lines = text.split("\n")
     entry = re.compile(rf'^(\s*)(?:Object\(\w+, |Equivalent\()"{unit.split("/")[0]}/.*\),\s*$')
-    last = max((i for i, l in enumerate(lines) if entry.match(l)), default=None)
-    if last is None:
+    listed = [i for i, l in enumerate(lines) if entry.match(l)]
+    if not listed:
         sys.exit(f"no unit of {unit.split('/')[0]}/ in configure.py: register {unit} by hand")
+    here = address(unit)
+    at = [(a, i) for i in listed if (a := address(lines[i].split('"')[1])) is not None]
+    # after the closest lower address (the list is not wholly sorted)
+    last = max([x for x in at if here is not None and x[0] < here], default=(0, listed[-1]))[1]
     src_dir = ', src_dir="src/rel"' if unit.startswith("auto/") else ""
     lines.insert(last + 1, f'{entry.match(lines[last])[1]}Equivalent("{unit}"{src_dir}),')
     return "\n".join(lines)
@@ -131,6 +144,12 @@ def run(cmd, tail=30):
     return p.returncode == 0
 
 
+def show(cmd, tail=40):
+    """Run a checker and print the end of its output; its findings do not stop the commit."""
+    p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
+    print("\n".join((p.stdout + p.stderr).splitlines()[-tail:]))
+
+
 def build(*flags):
     return run([sys.executable, "configure.py", *flags]) and run(["ninja", "-j4"])
 
@@ -161,29 +180,34 @@ def not_in_object(funcs, symbols):
 
 
 def add(args):
-    start, end = int(args.start, 16), int(args.end, 16)
-    prefix = args.dir
-    unit = f"{args.dir}/{prefix}_{start:x}.cpp"
-    if args.dir == "auto":
-        unit = automerge.auto_block(start, end)[0]
+    if len(args.ranges) % 2:
+        sys.exit("give <start> <end> pairs")
+    values = [int(v, 16) for v in args.ranges]
     rel = args.dir in ("rel", "auto")
     splits = ROOT / "config/GCNE7D" / ("splits_rel.txt" if rel else "splits.txt")
-    new_splits = (carve if rel else insert)(splits.read_text(), unit, start, end)
-    before = CONFIGURE.read_text()
-    if args.dir == "auto" and f'"{unit}"' in before and new_splits != splits.read_text():
-        sys.exit(f"{unit} is already registered with another range")
-    configure = register(before, unit)
+    new_splits, configure = splits.read_text(), CONFIGURE.read_text()
+    units = []
+    for start, end in zip(values[::2], values[1::2]):
+        unit = automerge.auto_block(start, end)[0] if args.dir == "auto" else f"{args.dir}/{args.dir}_{start:x}.cpp"
+        carved = (carve if rel else insert)(new_splits, unit, start, end)
+        if args.dir == "auto" and f'"{unit}"' in configure and carved != new_splits:
+            sys.exit(f"{unit} is already registered with another range")
+        new_splits, configure = carved, register(configure, unit)
+        units.append((unit, start, end))
+    # nothing is written until every range is accepted
     splits.write_text(new_splits)
     CONFIGURE.write_text(configure)
-    source = ROOT / source_of(configure, unit)
-    if not source.exists():
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_text(f"// {'main_rel' if rel else args.dir} unit .text 0x{start:X}-0x{end:X}\n")
+    sources = [ROOT / source_of(configure, unit) for unit, _, _ in units]
+    for source, (_, start, end) in zip(sources, units):
+        if not source.exists():
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_text(f"// {'main_rel' if rel else args.dir} unit .text 0x{start:X}-0x{end:X}\n")
     # configure.py alone reads a stale build/GCNE7D/config.json (dtk split output, REL units
     # missing); the objdiff.json target re-runs the split first, then configure.py.
     if not run(["ninja", "-j3", "objdiff.json"]):
         sys.exit("ninja objdiff.json failed after add: objdiff.json is stale")
-    print(f"{source.relative_to(ROOT)} (splits, configure.py). Add its data ranges to {splits.name} if it owns any.")
+    print("\n".join(str(s.relative_to(ROOT)) for s in sources))
+    print(f"(splits, configure.py) Add data ranges to {splits.name} for a unit that owns any.")
 
 
 def commit_paths(source):
@@ -237,43 +261,68 @@ def commit(unit, source, message, trailers):
     return run(["git", "commit", "-q", "-m", message, *trailer])
 
 
+def promote(units):
+    """The units whose link still matches as Object(Matching, ...); the rest go back to Equivalent."""
+    if not units:
+        return []
+    before = CONFIGURE.read_text()
+    text = before
+    for unit in units:
+        text = set_matching(text, unit, True)
+    CONFIGURE.write_text(text)
+    if build():
+        return units
+    CONFIGURE.write_text(before)
+    if len(units) > 1:  # find the one that breaks the link
+        return [u for unit in units for u in promote([unit])]
+    build()
+    print(f"{units[0]}: every function scores 100 but the link does not match: left Equivalent")
+    return []
+
+
 def done(args):
-    unit = unit_name(args.unit)
-    source = source_of(CONFIGURE.read_text(), unit)
+    names = list(dict.fromkeys(unit_name(u) for u in args.units))
+    text = CONFIGURE.read_text()
+    sources = {unit: source_of(text, unit) for unit in names}
     if not build():
         sys.exit("matching build failed")
-    funcs, data = measure(source)
-    obj = ROOT / "build/GCNE7D/src" / Path(unit).with_suffix(".o")
-    absent = not_in_object(funcs, audit_equiv.parse_obj(obj))
-    if absent:
-        sys.exit(f"nothing committed: not in {obj.relative_to(ROOT)} under the retail name "
-                 '(not written, or lacking extern "C"?):\n  ' + "\n  ".join(absent))
-    matched = all(p == 100 for _, _, p in funcs) and data == 100
-    if matched:
-        before = CONFIGURE.read_text()
-        CONFIGURE.write_text(set_matching(before, unit, True))
-        if not build():
-            CONFIGURE.write_text(before)
-            build()
-            matched = False
-            print("every function scores 100 but the link does not match: left Equivalent")
-    else:
-        CONFIGURE.write_text(set_matching(CONFIGURE.read_text(), unit, False))
     reasons = dict(r.split("=", 1) for r in args.reason)
-    missing = [f"  {n} ({s} B, {p:.1f} %)" for n, s, p in funcs if p < 100 and n not in reasons]
-    if missing:
-        sys.exit("pass --reason fn=text for:\n" + "\n".join(missing))
-    EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, funcs, reasons))
-    if not matched:
-        p = subprocess.run([sys.executable, "tools/audit_equiv.py", "--unit", unit, "-v"],
-                           cwd=ROOT, capture_output=True, text=True)
-        print("\n".join((p.stdout + p.stderr).splitlines()[-40:]))
-    size = sum(s for _, s, _ in funcs)
-    module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
-    message = f"{module}: {Path(unit).stem} {'matched' if matched else 'equivalent'} ({size} B)"
-    if not commit(unit, source, message, args.trailer):
-        sys.exit("commit failed")
-    print("committed " + message)
+    measured, refused = {}, []
+    for unit in names:
+        funcs, data = measure(sources[unit])
+        obj = ROOT / "build/GCNE7D/src" / Path(unit).with_suffix(".o")
+        absent = not_in_object(funcs, audit_equiv.parse_obj(obj))
+        if absent:
+            refused.append(f"{unit} not committed: not in {obj.relative_to(ROOT)} under the retail name "
+                           '(not written, or lacking extern "C"?):\n  ' + "\n  ".join(absent))
+        else:
+            measured[unit] = funcs, data
+    for unit in measured:
+        CONFIGURE.write_text(set_matching(CONFIGURE.read_text(), unit, False))
+    matched = promote([u for u, (funcs, data) in measured.items() if data == 100 and all(p == 100 for _, _, p in funcs)])
+    ready = []
+    for unit, (funcs, _) in measured.items():
+        missing = [f"  {n} ({s} B, {p:.1f} %)" for n, s, p in funcs if p < 100 and n not in reasons]
+        if missing:
+            refused.append(f"{unit} not committed: pass --reason fn=text for:\n" + "\n".join(missing))
+        else:
+            EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, funcs, reasons))
+            ready.append(unit)
+    equivalent = [u for u in ready if u not in matched]
+    for unit in equivalent:
+        show([sys.executable, "tools/audit_equiv.py", "--unit", unit, "-v"])
+    if equivalent:
+        show([sys.executable, "tools/diffcheck/run.py", "--no-build", "--jobs", "4",
+              *(a for u in equivalent for a in ("--unit", u))])
+    for unit in ready:
+        size = sum(s for _, s, _ in measured[unit][0])
+        module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
+        message = f"{module}: {Path(unit).stem} {'matched' if unit in matched else 'equivalent'} ({size} B)"
+        if not commit(unit, sources[unit], message, args.trailer):
+            sys.exit(f"commit of {unit} failed")
+        print("committed " + message)
+    if refused:
+        sys.exit("\n".join(refused))
 
 
 def check(args):
@@ -290,11 +339,10 @@ def main():
     sub = ap.add_subparsers(required=True)
     p = sub.add_parser("add")
     p.add_argument("dir")
-    p.add_argument("start")
-    p.add_argument("end")
+    p.add_argument("ranges", nargs="+", metavar="start end")
     p.set_defaults(fn=add)
     p = sub.add_parser("done")
-    p.add_argument("unit")
+    p.add_argument("units", nargs="+", metavar="unit")
     p.add_argument("--reason", action="append", default=[], metavar="FN=TEXT")
     p.add_argument("--trailer", action="append", default=[])
     p.set_defaults(fn=done)

@@ -15,7 +15,9 @@ C for every function, matching is a bonus.
 ## Loop per unit
 
 1. Start from the card: it has the retail asm of your functions and the known
-   declarations of what they call. Do not print or search for them again. For
+   declarations of what they call, and the C of solved functions that are the
+   same or nearly the same: copy that C and change what the asm changes (its
+   types are in the file the card names). Do not print or search for them again. For
    anything else: `python3 tools/ai_context.py <symbol>`. Check `splits*.txt`
    before carving.
    Library code first: SDK/MSL (`docs/SDK_TRANSFER.md`, `docs/MSL_TRANSFER.md`),
@@ -24,7 +26,8 @@ C for every function, matching is a bonus.
    Engine code (`ig*`): Digimon World 4 uses a close Alchemy version. Look up
    layouts, names and structure there (DW4_Decomp, `docs/REFERENCES.md`), check
    offsets against the asm and never paste its code: it has no licence.
-   Register the unit with `python3 tools/factory/unit.py add <dir> <start> <end>`
+   Register all the units of the card in one call:
+   `python3 tools/factory/unit.py add <dir> <start> <end> [<start> <end> ...]`
    (`rel`, a DOL folder, or `auto` for a carved `auto/tu_<start>.cpp` unit; it
    carves splits, edits `configure.py` and stubs the source). Do not hand-edit splits or `configure.py` for that; add data ranges
    to the splits block yourself if the unit owns any.
@@ -45,11 +48,14 @@ C for every function, matching is a bonus.
    (type, declaration order, inline). Then keep it equivalent, log its row, move
    on. Never write scripts that generate or permute source variants, and never
    chase register allocation or scheduling: it costs more than the function.
-5. Close the unit: `python3 tools/factory/unit.py done rel/<unit>.cpp \
+5. Close units in groups, one build for all of them:
+   `python3 tools/factory/unit.py done rel/<unit>.cpp [rel/<unit2>.cpp ...] \
    --reason 'fn_x=why it differs' --trailer 'Co-Authored-By: <your model>'`.
    It builds, picks Matching or Equivalent from the report, writes the
-   `docs/EQUIVALENT.md` rows, prints the audit and commits. Without reasons it
-   lists the functions that need one. Run it again after a fix.
+   `docs/EQUIVALENT.md` rows, prints the audit and commits each unit. It also
+   runs the equivalents against the retail code (`tools/diffcheck`): a `DIFF`
+   line is wrong C until you can explain it, so do not run either by hand.
+   Without reasons it lists the functions that need one. Run it again after a fix.
 
 Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,
 `--non-matching` links). Fix or revert what breaks them.
@@ -59,7 +65,7 @@ Before you finish: `python3 tools/factory/unit.py check` (retail hashes green,
 Every line you print is re-read on every later call. If the card says a function's
 asm did not fit, print only that one
 (`awk '/^.fn NAME,/,/^.endfn NAME/' file.s | sed 's#/\*.*\*/##'`), never a whole unit's asm, a whole long source or a full build log (`| tail -20`).
-Commit each unit as soon as it builds; you are stopped after 80 tool turns.
+Commit every few units, not all at the end; you are stopped after 120 tool turns.
 
 ## Hard rules (each one broke a past build)
 

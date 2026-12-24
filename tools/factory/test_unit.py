@@ -48,6 +48,9 @@ assert refused(unit.insert, dol, "cri/b.cpp", 0x10F0, 0x1200)
 conf = 'x = [\n    Equivalent("cri/a.cpp"),\n    Object(Matching, "rel/z.cpp"),\n]'
 new = unit.register(conf, "cri/b.cpp")
 assert new.split("\n")[2] == '    Equivalent("cri/b.cpp"),' and unit.register(new, "cri/b.cpp") == new
+conf2 = "\n".join(f'    Equivalent("cri/cri_{a}.cpp"),' for a in ("100", "300", "200"))
+assert [l[-10:-6] for l in unit.register(conf2, "cri/cri_250.cpp").split("\n")] == ["100.", "300.", "200.", "250."]
+assert [l[-10:-6] for l in unit.register(conf2, "cri/cri_150.cpp").split("\n")] == ["100.", "150.", "300.", "200."]
 assert 'Object(Matching, "cri/b.cpp")' in unit.set_matching(new, "cri/b.cpp", True)
 assert unit.set_matching(unit.set_matching(new, "cri/b.cpp", True), "cri/b.cpp", False) == new
 
@@ -75,7 +78,7 @@ unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
 unit.audit_equiv.parse_obj = lambda path: symbols
 unit.run = lambda cmd, tail=30: calls.append(cmd)
 before = unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text()
-assert refused(unit.done, SimpleNamespace(unit="rel/a.cpp", reason=["fn_1=x"], trailer=[]))
+assert refused(unit.done, SimpleNamespace(units=["rel/a.cpp"], reason=["fn_1=x"], trailer=[]))
 assert not calls and before == (unit.CONFIGURE.read_text(), unit.EQUIVALENT.read_text())
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -127,6 +130,53 @@ with tempfile.TemporaryDirectory() as tmp:
     assert unit.commit(b, "src/" + b, "b", [])
     assert unit.git("status", "--porcelain") == ""
     assert unit.git("show", "HEAD:" + rel_splits) == both
+
+# add takes several ranges and writes nothing if one is bad; done takes several units:
+# the bad ones are refused, the others committed, and only a unit that breaks the link loses Matching
+with tempfile.TemporaryDirectory() as tmp:
+    unit.ROOT = Path(tmp)
+    unit.CONFIGURE, unit.EQUIVALENT = unit.ROOT / "configure.py", unit.ROOT / "docs/EQUIVALENT.md"
+    put(rel_splits, base)
+    put("configure.py", conf)
+    put("docs/EQUIVALENT.md", "| Unit |\n")
+    unit.git("init", "-q")
+    unit.git("config", "user.name", "t")
+    unit.git("config", "user.email", "t@t")
+    unit.git("add", ".")
+    unit.git("commit", "-q", "-m", "base")
+    unit.run = lambda cmd, tail=30: cmd[0] == "ninja" or real[0](cmd, tail)
+    assert refused(unit.add, SimpleNamespace(dir="rel", ranges=["0x1000", "0x1100", "0x1080", "0x1200"]))
+    assert unit.git("status", "--porcelain") == ""
+    unit.add(SimpleNamespace(dir="rel", ranges=["0x1000", "0x1100", "0x1100", "0x1200", "0x1200", "0x1300", "0x1300", "0x1400"]))
+    good, bad_link, no_reason, equal = names = [f"rel/rel_{a}.cpp" for a in ("1000", "1100", "1200", "1300")]
+    scores = {good: 100.0, bad_link: 100.0, no_reason: 50.0, equal: 50.0}
+    unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, scores[source.removeprefix("src/")])], 100.0)
+    unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100", "1200", "1300")}
+    unit.build = lambda *flags: f'Matching, "{bad_link}"' not in unit.CONFIGURE.read_text()
+    unit.show = lambda cmd, tail=40: None
+    left = message(unit.done, SimpleNamespace(units=names, reason=["fn_1300=why"], trailer=[]))
+    assert "fn_1200" in left and "fn_1100" not in left
+    head = unit.git("show", "HEAD:configure.py")
+    assert f'Object(Matching, "{good}")' in head and f'Equivalent("{bad_link}")' in head
+    assert f'Equivalent("{equal}")' in head and no_reason not in head
+    assert unit.git("rev-list", "--count", "HEAD").strip() == "4"
+    assert unit.git("show", "HEAD:docs/EQUIVALENT.md") == f"| Unit |\n| `{equal}` | `fn_1300` | 8 | 50.0 | why |\n"
+
+# the card shows the C of a solved function with the same instructions
+import card
+with tempfile.TemporaryDirectory() as tmp:
+    card.MAIN_CHECKOUT = Path(tmp)
+    body = "/* 0 */\tlwz r3, lbl_{0}@sda21(r0)\n.L_{0}:\n/* 4 */\tbl fn_{0}\n"
+    for path, text in (("build/GCNE7D/asm/a.s", "".join(f".fn {n}, global\n{b}.endfn {n}\n" for n, b in (
+            ("todo", body.format("80001000")), ("solved", body.format("80002000")), ("other", "\tblr\n")))),
+            ("src/ig/a.cpp", "int solved(void) {\n    return g();\n}\nint other() {\n}\n")):
+        (Path(tmp) / path).parent.mkdir(parents=True, exist_ok=True)
+        (Path(tmp) / path).write_text(text)
+    card.pending_functions = lambda: [{"name": "todo", "unit": "", "pending": True}] + [
+        {"name": n, "unit": "ig/a.cpp", "pending": False} for n in ("other", "solved")]
+    assert card.similar([{"name": "todo"}]) == [
+        "- `todo`: same instructions, other symbols as `solved` (src/ig/a.cpp)",
+        "```", "int solved(void) {\n    return g();\n}", "```"]
 
 dol_a = unit.insert(dol, "cri/b.cpp", 0x1100, 0x1200)
 dol_ab = unit.insert(dol_a, "cri/d.cpp", 0x1300, 0x1400)
