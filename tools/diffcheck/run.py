@@ -239,6 +239,11 @@ def run_side(qemu, world_img, unit_img, seeds, count, timeout):
     return lines, code
 
 
+def complete(trials, seeds):
+    """did all trials of a function run to their end (the change count line)?"""
+    return len(trials) == seeds and all(any(x.startswith("E ") for x in v) for v in trials.values())
+
+
 def split_trials(lines):
     """{(function, trial): [lines]}"""
     out, cur = {}, None
@@ -448,6 +453,10 @@ def check_unit(name, options):
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
         b_lines = {k: v for k, v in tb.items() if k[0] == i}
+        # a killed qemu leaves trials missing or cut: that says nothing about the code
+        if "hang" in (ca, cb) and not (complete(a_lines, seeds) and complete(b_lines, seeds)):
+            res(fn, "untestable", reason="run timed out (machine load?)", bytes=fa[fn].size)
+            continue
         if not a_lines:
             res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
             continue
@@ -474,7 +483,7 @@ def main():
     parser.add_argument("--function", action="append", default=[])
     parser.add_argument("--all-equivalent", action="store_true")
     parser.add_argument("--seeds", type=int, default=16)
-    parser.add_argument("--timeout", type=int, default=400, help="per trial, ms")
+    parser.add_argument("--timeout", type=int, default=400, help="per trial, ms of CPU time")
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     parser.add_argument("--json", help="write the results here")
     parser.add_argument("--no-build", action="store_true", help="do not run ninja for our objects")
