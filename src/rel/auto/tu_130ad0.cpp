@@ -2,12 +2,7 @@
 #include "rel/postrace_dtor.h"
 
 extern "C" char lbl_1_data_1784C[];
-struct Self : Elem {
-    char pad40[8];
-    Ref* unk48;
-};
-
-extern "C" Self* fn_1_130AD0(Self* self, short flag) {
+extern "C" Elem* fn_1_130AD0(Elem* self, short flag) {
     if (self != NULL) {
         self->vtbl = lbl_1_data_1784C;
         refDtor(&self->unk48);

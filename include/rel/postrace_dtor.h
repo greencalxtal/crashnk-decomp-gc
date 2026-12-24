@@ -90,6 +90,8 @@ struct Elem {
         Ref* unk3C;
         Item* item3C;
     };
+    char pad40[8];
+    Ref* unk48; // only in the class with vtable lbl_1_data_1784C
 };
 
 static inline void rootDtor(Elem* self) {
