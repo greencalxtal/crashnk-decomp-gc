@@ -1,8 +1,9 @@
 // Engine unit .text 0x801AFB20..0x801AFB4C: forwarder around one call
 // (retail fn_801AFB20, 1 function). Flags: cflags_engine in configure.py (GC/2.7).
 
-extern "C" void fn_801AEBCC(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);
+extern "C" int fn_801AEBCC(char* p, int n);
 
-extern "C" void fn_801AFB20(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7) {
-    fn_801AEBCC(*(void**)((char*)a0 + 0x58), *(void**)((char*)a0 + 0x5C), a2, a3, a4, a5, a6, a7);
+// Returns the callee result (r3); the caller tests it against 1.
+extern "C" int fn_801AFB20(char* a0) {
+    return fn_801AEBCC(*(char**)(a0 + 0x58), *(int*)(a0 + 0x5C));
 }
