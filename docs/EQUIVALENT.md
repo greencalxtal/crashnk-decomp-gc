@@ -5851,3 +5851,11 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
+| `cri/cri_801a9b58.cpp` | `LSC_Create` | 396 | 60.7 | table search and vtable call scheduling and unrolled clear loop differ |
+| `cri/cri_801a9b58.cpp` | `fn_801A9CE4` | 164 | 97.4 | register allocation in the destroy loop |
+| `cri/cri_801a9b58.cpp` | `fn_801A9E00` | 584 | 87.1 | register allocation and reload order |
+| `cri/cri_801a9b58.cpp` | `fn_801AA048` | 76 | 86.3 | counter address materialised differently |
+| `cri/cri_801a9b58.cpp` | `fn_801AA0E0` | 184 | 80.7 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA198` | 304 | 86.4 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA2C8` | 148 | 82.3 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
+| `cri/cri_801a9b58.cpp` | `fn_801AA35C` | 232 | 85.8 | callee saves via stmw/savegpr helper and register order differ from the retail separate stores |
