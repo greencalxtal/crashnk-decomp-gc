@@ -5511,3 +5511,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_04c764.cpp` | `fn_1_4C764` | 844 | 56.0 | register allocation and load/store order of the setup struct copies |
 | `auto/tu_04cca8.cpp` | `fn_1_4CCA8` | 3364 | 82.7 | register allocation in the list setup and flag stores |
 | `ig/ig_80019768.cpp` | `fn_80019768` | 580 | 76.8 | same calls, slots, refcount sequence and lock bit; retail keeps the hidden result and q in r30/r29 with a 0x30 frame and two extra temp copies, ours schedules them differently (138 vs 145 insns, register swaps only) |
+| `ig/ig_801431f0.cpp` | `fn_801431F0` | 280 | 80.3 | loop body matches, but retail keeps the box loads in other registers and schedules the lfs/stfs pairs differently (register and scheduling only, 80.3 %) |
+| `ig/ig_801431f0.cpp` | `fn_80143308` | 76 | 88.2 | retail loads the vtable through r4 and schedules the lwz of the argument before the frame store; register and scheduling only (88.2 %) |
+| `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 59.4 | retail re-tests the object for null before each release and reads the field before the last vtable store; the null path returns 0 instead of reading garbage (shortcut, 59.4 %) |
