@@ -6481,3 +6481,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800393bc.cpp` | `fn_800393BC` | 100 | 77.7 | return path and strchr call order differ (78 %) |
 | `ig/ig_80039574.cpp` | `fn_80039574` | 192 | 77.9 | temporary and call order differ from retail (not byte-matched) |
 | `ig/ig_80039148.cpp` | `fn_80039148` | 264 | 92.3 | singleton init branch layout differs from retail |
+| `ig/ig_8003aae4.cpp` | `fn_8003AAE4` | 116 | 88.4 | register and branch layout differ from retail (88 %) |
