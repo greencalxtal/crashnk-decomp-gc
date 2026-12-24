@@ -17,7 +17,7 @@ struct Hk787Motion {
 extern "C" {
 void fn_1_28EFA0(void* elem, float* v);
 void fn_1_2913B0(void* obj, float* out3, float* outMat);
-void fn_1_29117C(void* obj, float* out3, float* outMat);
+void fn_1_29117C(void* obj, const float* out3, const float* outMat);
 }
 
 extern "C" void fn_1_290A30(Hk787Motion* self, const float* v) {
@@ -26,7 +26,7 @@ extern "C" void fn_1_290A30(Hk787Motion* self, const float* v) {
         float neg[3] = {-v[0], -v[1], -v[2]};
         fn_1_28EFA0(self->items[i], neg);
     }
-    float out3[3];
+    float out3[4];  // fn_1_2913B0 stores four lanes (outA[3] = 0.0f)
     float outMat[12];
     fn_1_2913B0(self, out3, outMat);
     self->acc[0] += v[0];

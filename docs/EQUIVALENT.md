@@ -6742,3 +6742,70 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
+| `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
+| `ig/ig_800cc3d0.cpp` | `fn_800CC3D0` | 788 | 82.4 | register allocation and index-expression order in the tile loops |
+| `ig/ig_800cc870.cpp` | `fn_800CC870` | 468 | 95.5 | compiler folds the string base instead of keeping it in r31 |
+| `cri/cri_801d85a0.cpp` | `fn_801D85A0` | 140 | 96.4 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D862C` | 16 | 97.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D863C` | 144 | 96.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D86CC` | 172 | 97.1 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D8778` | 484 | 92.8 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D89AC` | 280 | 98.2 | register allocation and block layout |
+| `cri/cri_801d85a0.cpp` | `fn_801D8AC4` | 732 | 80.3 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EA0` | 64 | 82.8 | constant register and store scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EE0` | 192 | 97.9 | scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8FA0` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9018` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9090` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9108` | 108 | 59.5 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9174` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D91CC` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9224` | 64 | 99.1 | mullw/add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D9264` | 168 | 83.7 | table address register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D930C` | 16 | 97.5 | add operand order |
+| `auto/tu_03a5b0.cpp` | `fn_1_3A5B0` | 960 | 37.5 | bit writer expressed per bit, retail copies byte-aligned chunks through a byte-swapped stack copy |
+| `auto/tu_03a9a8.cpp` | `fn_1_3A9A8` | 600 | 36.9 | stack parameter block and constant pool loads are ordered differently |
+| `auto/tu_03a9a8.cpp` | `fn_1_3AC00` | 188 | 44.7 | constant loads and stack stores are scheduled differently |
+| `auto/tu_03af54.cpp` | `fn_1_3AF90` | 596 | 74.3 | data base register and register allocation |
+| `auto/tu_03af54.cpp` | `fn_1_3B1E4` | 500 | 56.9 | data base register and register allocation |
+| `auto/tu_03af54.cpp` | `fn_1_3B3D8` | 352 | 69.4 | data base register and register allocation |
+| `auto/tu_03b6c8.cpp` | `fn_1_3B6C8` | 744 | 78.9 | data base addressing and register allocation |
+| `ig/ig_800f8488.cpp` | `fn_800F8488` | 616 | 99.0 | this and flag land in swapped saved registers (r30/r31) |
+| `ig/ig_800f8fb4.cpp` | `fn_800F8FB4` | 1924 | 91.7 | sqrtf/normalise register allocation and fabs done on a stack copy instead of the sign-byte rlwimi |
+| `ig/ig_800f9738.cpp` | `fn_800F9738` | 812 | 99.6 | float register allocation only |
+| `cri/cri_801cb470.cpp` | `fn_801CB470` | 332 | 78.0 | register allocation / scheduling only |
+| `cri/cri_801cb470.cpp` | `fn_801CB5E8` | 96 | 99.0 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB650` | 224 | 53.4 | struct copy addressing (retail stwu base) and shared epilogue |
+| `cri/cri_801cb650.cpp` | `fn_801CB730` | 252 | 87.3 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CB82C` | 524 | 79.1 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBA38` | 440 | 90.7 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBBF0` | 276 | 82.5 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBD04` | 344 | 84.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CBE5C` | 612 | 86.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC0C0` | 272 | 80.9 | register allocation / scheduling only |
+| `cri/cri_801cb650.cpp` | `fn_801CC1D0` | 892 | 82.7 | register allocation / scheduling only |
+| `cri/cri_801cc56c.cpp` | `fn_801CC5D0` | 84 | 23.7 | retail stores each word in order; mwcc batches the loads |
+| `cri/cri_801cc768.cpp` | `fn_801CC768` | 120 | 98.0 | retail returns the comparison unmasked (srwi), C++ bool is masked |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCCE4` | 144 | 83.2 | retail saves three registers with stw, mwcc calls _savegpr |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCD74` | 304 | 86.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEA4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEB4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCEC4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCED4` | 16 | 68.8 | register allocation / scheduling only |
+| `cri/cri_801ccb5c.cpp` | `fn_801CCF94` | 32 | 76.9 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE130` | 188 | 75.1 | register allocation / scheduling only |
+| `cri/cri_801ce130.cpp` | `fn_801CE1EC` | 168 | 81.5 | register allocation / scheduling only |
+| `auto/tu_08a1fc.cpp` | `fn_1_8A1FC` | 108 | 62.2 | retail loads the three float constants through lis/lfs base pairs, ours reads the symbols directly; same stores |
+| `auto/tu_08a2ec.cpp` | `fn_1_8A2EC` | 84 | 77.1 | same calls and order, branch and vtable-call layout differs |
+| `auto/tu_08a414.cpp` | `fn_1_8A414` | 160 | 94.5 | reader and handle register allocation differs; same calls and stores |
+| `auto/tu_08a414.cpp` | `fn_1_8A4B4` | 48 | 99.0 | constant store order (li scheduling) differs; same stores |
+| `auto/tu_08a568.cpp` | `fn_1_8A568` | 84 | 77.1 | same calls and order, branch layout differs |
+| `auto/tu_08a61c.cpp` | `fn_1_8A6C8` | 328 | 86.3 | loop addressing written as explicit offsets, same calls and stores |
+| `auto/tu_08a61c.cpp` | `fn_1_8A810` | 104 | 60.9 | retail copy loop counts down (bdnz), ours counts up; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A930` | 64 | 98.1 | add and bit-set order differs; same stores |
+| `auto/tu_08a930.cpp` | `fn_1_8A970` | 312 | 94.5 | retail counted loops (bdnz) and sort layout differ; same calls |
+| `auto/tu_08a930.cpp` | `fn_1_8AAA8` | 80 | 91.0 | index loop form differs; same result |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABD4` | 12 | 96.7 | address form differs (add then lbz); same load |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABE0` | 36 | 68.8 | retail bdnz loop with stbx; ours indexed loop, same stores |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC10` | 16 | 97.5 | slwi/add form vs indexed access; same load |
+| `auto/tu_08ac10.cpp` | `fn_1_8AC20` | 16 | 97.5 | slwi/add form vs indexed access; same load |
