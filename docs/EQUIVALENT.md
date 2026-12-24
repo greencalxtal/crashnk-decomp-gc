@@ -7041,3 +7041,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_085d04.cpp` | `fn_1_85E48` | 496 | 86.7 | register allocation and string address computation (retail keeps the string base in a register) |
 | `auto/tu_0860d8.cpp` | `fn_1_860D8` | 48 | 78.3 | scheduling and the u8 to bool conversion of the callee result |
 | `auto/tu_086344.cpp` | `fn_1_86344` | 616 | 95.8 | register allocation (one-register shift of the loop variables) |
+| `ig/ig_80168a70.cpp` | `fn_80168A70` | 200 | 98.7 | loop variables get different saved registers |
+| `ig/ig_80168fd0.cpp` | `fn_80168FD0` | 252 | 93.7 | retail keeps two extra member-address null checks in the inlined destructor |
+| `ig/ig_80169228.cpp` | `fn_80169228` | 288 | 95.6 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
+| `ig/ig_80169398.cpp` | `fn_80169398` | 240 | 93.3 | retail keeps two extra member-address null checks in the inlined destructor |
+| `ig/ig_80169620.cpp` | `fn_80169620` | 240 | 94.7 | string base is rematerialised instead of reused from r31 (lis/addi pair) |
