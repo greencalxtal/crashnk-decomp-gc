@@ -6757,3 +6757,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_044fa8.cpp` | `fn_1_453A4` | 444 | 37.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
 | `auto/tu_044fa8.cpp` | `fn_1_45560` | 148 | 82.3 | boolean materialisation and base register differ |
 | `auto/tu_044fa8.cpp` | `fn_1_455F4` | 132 | 80.3 | boolean materialisation and base register differ |
+| `auto/tu_045790.cpp` | `fn_1_45790` | 740 | 72.2 | base-class vtable store (lbl_1_data_2034) omitted, overwritten at once by the derived one; slot stores folded to constant offsets |
+| `auto/tu_045790.cpp` | `fn_1_45AF4` | 280 | 93.4 | register allocation differs |
