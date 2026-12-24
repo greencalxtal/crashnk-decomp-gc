@@ -22223,13 +22223,19 @@ auto/tu_2db88c.cpp:
 	.text       start:0x002DB88C end:0x002DC610
 
 auto/tu_2dc610.cpp:
-	.text       start:0x002DC610 end:0x002DE64C
+	.text       start:0x002DC610 end:0x002DE260
+
+auto/tu_2de260.cpp:
+	.text       start:0x002DE260 end:0x002DE64C
 
 auto/tu_2de64c.cpp:
 	.text       start:0x002DE64C end:0x002DFA44
 
 auto/tu_2dfa44.cpp:
-	.text       start:0x002DFA44 end:0x002E4294
+	.text       start:0x002DFA44 end:0x002E1B80
+
+auto/tu_2e1b80.cpp:
+	.text       start:0x002E1B80 end:0x002E4294
 
 auto/tu_2e4294.cpp:
 	.text       start:0x002E4294 end:0x002E50DC
