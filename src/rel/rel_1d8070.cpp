@@ -20,13 +20,13 @@ struct Vec3 {
 };
 
 extern "C" {
-void fn_1_1D80B0(void* self, Vec3* v, int flag);
+int fn_1_1D80B0(void* self, Vec3* v, int flag);
 
-void fn_1_1D8070(void* self, Vec3* v) {
+int fn_1_1D8070(void* self, Vec3* v) {
     Vec3 tmp;
     tmp.y = v->y;
     tmp.x = v->x;
     tmp.z = v->z;
-    fn_1_1D80B0(self, &tmp, 1);
+    return fn_1_1D80B0(self, &tmp, 1);
 }
 }
