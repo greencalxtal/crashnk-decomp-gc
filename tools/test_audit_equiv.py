@@ -271,6 +271,15 @@ def unit_filter_self_check():
     print("audit_equiv --unit filter self-check: ok")
 
 
+def vtable_far_mtctr_self_check():
+    # argument setup between mtctr and bctrl must not hide the slot load
+    insns = [a.Insn("lwz", "r12, 0x20(r29)"), a.Insn("mtctr", "r12")]
+    insns += [a.Insn("mr", "r20, r8") for _ in range(10)] + [a.Insn("bctrl", "")]
+    assert a.vtable_slots(insns) == [0x20] and insns[0].vslot
+    print("audit_equiv far mtctr self-check: ok")
+
+
 if __name__ == "__main__":
+    vtable_far_mtctr_self_check()
     main()
     unit_filter_self_check()
