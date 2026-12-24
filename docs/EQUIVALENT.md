@@ -6276,3 +6276,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e242c.cpp` | `MwsfdCrePrm` | 448 | 89.7 | register allocation and order of the size sum |
 | `cri/cri_801e242c.cpp` | `fn_801E29B0` | 328 | 95.9 | register allocation of the two data bases |
 | `cri/cri_801e242c.cpp` | `fn_801E2BDC` | 676 | 84.0 | register allocation, data base addressing and scheduling of the inlined init |
+| `cri/cri_801e2eb4.cpp` | `fn_801E2F10` | 280 | 97.7 | one extra instruction in the data base materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E3178` | 644 | 95.4 | data base and inlined pause/start address materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E33FC` | 648 | 92.3 | data base and inlined pause/start address materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E3684` | 696 | 87.8 | data base and inlined pause/start address materialisation |
