@@ -6759,3 +6759,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_044fa8.cpp` | `fn_1_455F4` | 132 | 80.3 | boolean materialisation and base register differ |
 | `auto/tu_045790.cpp` | `fn_1_45790` | 740 | 72.2 | base-class vtable store (lbl_1_data_2034) omitted, overwritten at once by the derived one; slot stores folded to constant offsets |
 | `auto/tu_045790.cpp` | `fn_1_45AF4` | 280 | 93.4 | register allocation differs |
+| `auto/tu_043c0c.cpp` | `fn_1_43C0C` | 1496 | 71.0 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs; request blocks built with different stack layout |
