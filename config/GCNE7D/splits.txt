@@ -8746,6 +8746,9 @@ ig/ig_800cd718.cpp:
 ig/ig_800cd728.cpp:
 	.text       start:0x800CD728 end:0x800CD738
 
+ig/ig_800cd738.cpp:
+	.text       start:0x800CD738 end:0x800CD79C
+
 ig/ig_800cd79c.cpp:
 	.text       start:0x800CD79C end:0x800CD7AC
 
