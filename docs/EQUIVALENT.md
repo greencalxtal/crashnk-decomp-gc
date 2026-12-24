@@ -6588,3 +6588,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c4284.cpp` | `fn_800C44E4` | 1364 | 82.4 | stack slot and register allocation of the ref locals |
 | `ig/ig_800c4284.cpp` | `fn_800C4BE8` | 300 | 80.8 | register allocation in the removeAll inline |
 | `ig/ig_800c4284.cpp` | `fn_800C4D14` | 432 | 94.9 | retail recomputes the list offset each iteration, ours strength-reduces it |
+| `ig/ig_800c50dc.cpp` | `fn_800C50DC` | 44 | 75.0 | register choice only |
