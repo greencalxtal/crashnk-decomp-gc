@@ -334,7 +334,8 @@ def promote(units):
     CONFIGURE.write_text(before)
     if len(units) > 1:  # find the one that breaks the link
         return [u for unit in units for u in promote([unit])]
-    build()
+    if not build():
+        sys.exit(f"the build still fails with {units[0]} back to Equivalent: nothing committed")
     print(f"{units[0]}: every function scores 100 but the link does not match: left Equivalent")
     return []
 
