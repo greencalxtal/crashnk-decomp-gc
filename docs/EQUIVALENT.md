@@ -5860,3 +5860,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012e6f8.cpp` | `fn_8012E884` | 284 | 91.2 | load order of the int to float conversions and constants |
 | `ig/ig_8012e6f8.cpp` | `fn_8012E9A0` | 488 | 97.8 | register allocation in the 64-bit tick division |
 | `ig/ig_8012e6f8.cpp` | `fn_8012EB88` | 204 | 26.7 | scheduling of the two int to float conversions; same vector |
+| `ig/ig_8012efc0.cpp` | `fn_8012EFC0` | 592 | 66.8 | the repeated flag-clear and default-field steps are written as loops; retail has them unrolled |
+| `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
+| `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |

@@ -11058,6 +11058,9 @@ main/twins/t_8012ee50.cpp:
 main/twins/t_8012ef74.cpp:
 	.text       start:0x8012EF74 end:0x8012EFC0
 
+ig/ig_8012efc0.cpp:
+	.text       start:0x8012EFC0 end:0x8012F444
+
 main/twins/t_8012f444.cpp:
 	.text       start:0x8012F444 end:0x8012F4C4
 
