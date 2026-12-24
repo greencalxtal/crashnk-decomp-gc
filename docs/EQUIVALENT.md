@@ -6360,3 +6360,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0752a4.cpp` | `fn_1_755AC` | 308 | 14.7 | same blend inputs and threshold; operand staging ordered differently |
 | `auto/tu_0752a4.cpp` | `fn_1_756E0` | 104 | 78.3 | same squared-distance arithmetic; temporaries differ |
 | `auto/tu_0752a4.cpp` | `fn_1_75748` | 164 | 97.4 | same nearest-index search over the segments; register use differs |
+| `ig/ig_80133adc.cpp` | `fn_80133CB8` | 84 | 90.0 | float copy load/store scheduling |
+| `ig/ig_80133adc.cpp` | `fn_80133D0C` | 92 | 90.6 | float copy load/store scheduling |
+| `ig/ig_80133adc.cpp` | `fn_80133D68` | 68 | 75.3 | float register choice and load order |
+| `ig/ig_80133adc.cpp` | `fn_80133DAC` | 84 | 90.0 | float copy load/store scheduling |

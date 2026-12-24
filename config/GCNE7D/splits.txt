@@ -11536,6 +11536,9 @@ main/twins/t_80133a84.cpp:
 main/twins/t_80133ab0.cpp:
 	.text       start:0x80133AB0 end:0x80133ADC
 
+ig/ig_80133adc.cpp:
+	.text       start:0x80133ADC end:0x80133E00
+
 main/twins/t_80133e00.cpp:
 	.text       start:0x80133E00 end:0x80133E10
 
