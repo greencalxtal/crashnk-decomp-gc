@@ -6621,3 +6621,17 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cd4b4.cpp` | `fn_800CD4B4` | 224 | 90.6 | mwcc register use and branch layout differ |
 | `ig/ig_800cd9dc.cpp` | `fn_800CD9DC` | 300 | 95.7 | mwcc register use and store order differ |
 | `ig/ig_800cd594.cpp` | `fn_800CD594` | 384 | 87.9 | mwcc register use and loop shape differ |
+| `ig/ig_801304a0.cpp` | `fn_801304A0` | 80 | 89.0 | the matrix register (r0/r3) order of the retail code differs; same branch, same calls |
+| `ig/ig_801304f8.cpp` | `fn_801304F8` | 76 | 99.5 | one instruction of the identity call is scheduled differently |
+| `ig/ig_801308dc.cpp` | `fn_801308DC` | 120 | 50.2 | the table and meta registers are reloaded in another order |
+| `ig/ig_80130964.cpp` | `fn_80130964` | 432 | 76.7 | the row lengths use sqrtf instead of the frsqrte Newton sequence (same value to single precision) |
+| `ig/ig_80130964.cpp` | `fn_80130B14` | 296 | 92.6 | the pivot test and the matrix write-back are scheduled differently; calls and stores are the same |
+| `ig/ig_80130964.cpp` | `fn_80130C3C` | 68 | 75.3 | the comparison chain is ordered differently |
+| `ig/ig_80130964.cpp` | `fn_80130C80` | 204 | 87.8 | the loop re-reads the vtable; the registers of the temporary matrix differ |
+| `ig/ig_80130d88.cpp` | `fn_80130D88` | 88 | 85.2 | the temporary matrix sits in another stack slot |
+| `ig/ig_80130e40.cpp` | `fn_80130E4C` | 300 | 78.5 | the 64-bit division goes through a C declaration of __div2u and a C remainder instead of the 32-bit multiply sequence |
+| `ig/ig_80130e40.cpp` | `fn_80130F78` | 292 | 87.2 | the dot product is written in C order; retail uses fmadds |
+| `ig/ig_80130e40.cpp` | `fn_801310C4` | 316 | 87.7 | the list loop is written with reloads of the list pointer |
+| `ig/ig_80130e40.cpp` | `fn_8013120C` | 636 | 75.9 | the row lengths use sqrtf instead of the frsqrte Newton sequence |
+| `ig/ig_80130e40.cpp` | `fn_80131488` | 728 | 20.5 | the key insertions are written as one helper; the call order and the copies are the same |
+| `ig/ig_80130584.cpp` | `fn_80130584` | 456 | 77.1 | the stores of the vtables and the identity calls are scheduled differently; the object is built and destroyed the same way as fn_800FB788 |
