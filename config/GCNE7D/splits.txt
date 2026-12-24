@@ -13873,6 +13873,9 @@ cri/cri_801ce294.cpp:
 cri/cri_801ce450.cpp:
 	.text       start:0x801CE450 end:0x801CE874
 
+cri/cri_801ce874.cpp:
+	.text       start:0x801CE874 end:0x801CEF80
+
 cri/cri_801cef80.cpp:
 	.text       start:0x801CEF80 end:0x801CF0D0
 

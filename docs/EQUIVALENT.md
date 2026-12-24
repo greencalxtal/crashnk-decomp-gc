@@ -6071,3 +6071,6 @@ near zero even for identical instruction sequences.
 | `zlib/zlib_80161ff4.cpp` | `inflate_blocks` | 3520 | 84.1 | register allocation; strings referenced by retail symbol |
 | `zlib/zlib_80165170.cpp` | `fn_80165170` | 248 | 78.1 | register allocation and argument load order |
 | `zlib/zlib_80165170.cpp` | `fn_80165268` | 476 | 68.4 | register allocation and argument load order |
+| `cri/cri_801ce874.cpp` | `fn_801CE874` | 620 | 53.5 | inlined header parser/scan helpers: register allocation and struct-copy width differ |
+| `cri/cri_801ce874.cpp` | `fn_801CEAE0` | 656 | 71.2 | inlined start-code scans: instruction order and registers differ |
+| `cri/cri_801ce874.cpp` | `fn_801CED70` | 528 | 49.8 | inlined header parser/scan helpers: register allocation and struct-copy width differ |
