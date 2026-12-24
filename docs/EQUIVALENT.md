@@ -6198,3 +6198,29 @@ near zero even for identical instruction sequences.
 | `ig/ig_800dffd4.cpp` | `fn_800DFFD4` | 632 | 96.9 | same loads, stores and calls; only the order of the four divisions before sprintf and their float registers differ |
 | `ig/ig_800e0250.cpp` | `fn_800E03A0` | 368 | 99.2 | same instructions; config, database and list pointers get r29/r28/r30 instead of r30/r29/r28 |
 | `ig/ig_800e0778.cpp` | `fn_800E0778` | 64 | 87.5 | same instructions; the load of the context pointer is scheduled after the LR store |
+| `cri/cri_801ae39c.cpp` | `fn_801AE39C` | 148 | 61.8 | loop over the 16 channels and 2 slots as nested C loops; register allocation differs |
+| `cri/cri_801ae39c.cpp` | `fn_801AE430` | 288 | 18.3 | same calls and vtable call as retail; codegen and loop layout differ |
+| `cri/cri_801ae39c.cpp` | `fn_801AE550` | 116 | 76.0 | retail's dead rodata load (lbl_801EB2F4) is not reproduced; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AE648` | 264 | 39.0 | table scan as a plain loop; retail unrolls eight steps per iteration |
+| `cri/cri_801ae648.cpp` | `fn_801AE750` | 364 | 41.8 | table clear and ARFree length check kept; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AE8BC` | 376 | 45.4 | ARAM table fill as one C loop; retail unrolls it eight entries per iteration |
+| `cri/cri_801ae648.cpp` | `fn_801AEA34` | 128 | 73.8 | message strings addressed as lbl+offset, same calls; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEAB4` | 200 | 65.5 | memcmp scan with the out2 value as a conditional; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEB7C` | 80 | 97.0 | strncmp tag test; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEBCC` | 80 | 97.0 | strncmp tag test with the other offset; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC3C` | 48 | 98.3 | counter init; branch layout differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC6C` | 44 | 72.3 | half-size arithmetic in C; codegen differs |
+| `cri/cri_801ae648.cpp` | `fn_801AEC98` | 128 | 43.1 | half-size arithmetic in C; codegen differs |
+| `cri/cri_801aed30.cpp` | `fn_801AED38` | 48 | 15.8 | two-output read; codegen differs |
+| `cri/cri_801aed30.cpp` | `fn_801AED68` | 156 | 64.7 | tag pair lookup via fn_801AB114; codegen differs |
+| `cri/cri_801aee2c.cpp` | `sfxcnv_IsCnvUpHalf` | 568 | 72.1 | switch collapsed to flags; local frame laid out as C arrays |
+| `cri/cri_801aee2c.cpp` | `CnvToYuv422` | 388 | 0.0 | switch with sub-paths as C branches; codegen differs |
+| `cri/cri_801aee2c.cpp` | `SFX_CnvFrmYUV422` | 164 | 77.2 | dispatch on plane count; codegen differs |
+| `cri/cri_801aee2c.cpp` | `fn_801AF28C` | 172 | 0.0 | split and recombine in C; codegen differs |
+| `cri/cri_801aee2c.cpp` | `fn_801AF338` | 252 | 0.0 | shared half-select helper; codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF4F8` | 628 | 72.2 | entry search and init; loop and branch layout differ |
+| `cri/cri_801af44c.cpp` | `fn_801AF780` | 76 | 72.6 | codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF7CC` | 140 | 61.5 | codegen differs |
+| `cri/cri_801af44c.cpp` | `fn_801AF87C` | 124 | 69.2 | entry claim; codegen differs |
+| `cri/cri_801af8fc.cpp` | `fn_801AF93C` | 216 | 53.2 | pair lookup; codegen differs |
+| `cri/cri_801af8fc.cpp` | `fn_801AFA38` | 112 | 59.8 | entry claim; codegen differs |
