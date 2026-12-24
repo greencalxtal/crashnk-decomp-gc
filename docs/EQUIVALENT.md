@@ -6375,3 +6375,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `auto/tu_28ac68.cpp` | `fn_1_28AC68` | 100 | 47.0 | retail saves the unused out pointer in a callee register |
+| `auto/tu_28ac68.cpp` | `fn_1_28ACCC` | 564 | 91.2 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28AF00` | 64 | 81.2 | retail saves the unused out pointer in r31 |
+| `auto/tu_28ac68.cpp` | `fn_1_28B16C` | 3628 | 82.0 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28BF98` | 836 | 69.6 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C2DC` | 240 | 77.6 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C3CC` | 584 | 61.9 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
+| `auto/tu_28ac68.cpp` | `fn_1_28C614` | 64 | 43.2 | retail does not fuse the multiply-adds |
+| `auto/tu_28ac68.cpp` | `fn_1_28C654` | 72 | 72.7 | retail keeps the base pointer in r6 before computing the three vertex addresses |
+| `auto/tu_28ac68.cpp` | `fn_1_28C69C` | 404 | 52.1 | has the retail calls and arithmetic; register allocation, scheduling and frame layout differ |
