@@ -5998,3 +5998,13 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80177a80.cpp` | `__ARQServiceQueueLo` | 256 | 81.7 | the two DMA paths are separate calls in C; retail shares the tail and the register use differs |
 | `sdk/sdk_80177b84.cpp` | `__ARQInterruptServiceRoutine` | 204 | 89.8 | the hi-queue start is a helper in C; register use and branch shape differ |
 | `sdk/sdk_80177b84.cpp` | `ARQPostRequest` | 348 | 85.6 | the hi-queue start is a helper in C; register use and branch shape differ |
+| `cri/cri_801d5c70.cpp` | `fn_801D5C70` | 136 | 98.4 | register allocation only |
+| `cri/cri_801d5c70.cpp` | `fn_801D5E7C` | 384 | 81.0 | pause step inlined; block layout differs |
+| `cri/cri_801d5c70.cpp` | `fn_801D5FFC` | 476 | 87.4 | same inlined pause step; block layout |
+| `cri/cri_801d5c70.cpp` | `fn_801D63F8` | 732 | 89.1 | inline recreate sequence; register allocation and exit paths |
+| `cri/cri_801d5c70.cpp` | `fn_801D66D4` | 124 | 93.0 | order of return value set |
+| `cri/cri_801d5c70.cpp` | `fn_801D6750` | 840 | 82.6 | same inline recreate and close; unrolled table clear differs |
+| `cri/cri_801d5c70.cpp` | `fn_801D6A98` | 116 | 86.4 | prologue scheduling and registers |
+| `cri/cri_801d5c70.cpp` | `fn_801D6B0C` | 116 | 83.9 | prologue scheduling and registers |
+| `cri/cri_801d5c70.cpp` | `fn_801D6B80` | 532 | 80.5 | store loop and scheduling differ |
+| `cri/cri_801d5c70.cpp` | `fn_801D6D94` | 328 | 57.9 | free-slot search not unrolled by this compile |
