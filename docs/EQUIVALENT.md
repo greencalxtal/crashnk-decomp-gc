@@ -7139,3 +7139,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_271a40.cpp` | `fn_1_272E38` | 268 | 30.0 | paired singles, compared with the asm by hand: matrix copied as a whole struct, same calls in the same order |
 | `auto/tu_271a40.cpp` | `fn_1_272F44` | 504 | 49.7 | paired singles, compared with the asm by hand: half extents and calls as retail; box w is 0 where retail stores an f31 it never set, matrix copied whole |
 | `auto/tu_271a40.cpp` | `fn_1_27313C` | 336 | 71.5 | measured: 42 of 84 retail instructions equal, 2 differ in registers, 20 in operands, 11 in opcode, 5 extra, 9 missing; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145528` | 92 | 91.1 | measured: 21 of 23 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145584` | 88 | 99.5 | measured: 20 of 22 retail instructions equal, 2 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1455DC` | 56 | 41.4 | measured: 8 of 14 retail instructions equal, 2 differ in registers, 1 in operands, 3 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145614` | 212 | 87.5 | measured: 37 of 53 retail instructions equal, 6 differ in registers, 4 in operands, 5 in opcode, 1 missing; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1456E8` | 144 | 99.4 | measured: 32 of 36 retail instructions equal, 4 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145778` | 180 | 99.2 | measured: 39 of 45 retail instructions equal, 6 differ in registers; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_14582C` | 188 | 94.9 | measured: 38 of 47 retail instructions equal, 7 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1458E8` | 200 | 94.8 | measured: 38 of 50 retail instructions equal, 10 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_1459B0` | 176 | 94.5 | measured: 35 of 44 retail instructions equal, 7 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_145528.cpp` | `fn_1_145A60` | 240 | 99.3 | measured: 52 of 60 retail instructions equal, 8 differ in registers; diffcheck same |
