@@ -5851,3 +5851,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `ig/ig_8012dc94.cpp` | `fn_8012DC94` | 76 | 83.2 | same checks and store; instruction scheduling and registers differ |
+| `ig/ig_8012dd04.cpp` | `fn_8012DD04` | 88 | 82.9 | extra saved register; same calls and arguments |
+| `ig/ig_8012dd04.cpp` | `fn_8012DD5C` | 88 | 82.9 | extra saved register; same calls and arguments |
+| `ig/ig_8012dd04.cpp` | `fn_8012DDB4` | 144 | 87.6 | register allocation around the temporary reference release |
