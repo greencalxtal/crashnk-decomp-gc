@@ -2020,6 +2020,9 @@ ig/igMeta_8004E1C0.cpp:
 ig/ig_8004e1fc.cpp:
 	.text       start:0x8004E1FC end:0x8004E2A4
 
+ig/ig_8004e2a4.cpp:
+	.text       start:0x8004E2A4 end:0x8004E358
+
 ig/igA_8004E358.cpp:
 	.text       start:0x8004E358 end:0x8004E584
 
