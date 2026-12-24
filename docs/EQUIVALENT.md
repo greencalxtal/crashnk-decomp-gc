@@ -7006,3 +7006,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
 | `ig/ig_800c1b14.cpp` | `fn_800C1B14` | 596 | 99.1 | retail keeps the new object in r30 across the field stores and the release order picks other registers; C is equivalent |
+| `ig/ig_800c20a4.cpp` | `fn_800C20A4` | 212 | 91.1 | the vptr load is scheduled before the argument loads (retail loads it into r12 last); same calls and values |
