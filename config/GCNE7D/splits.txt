@@ -11632,6 +11632,9 @@ main/twins/t_80135aec.cpp:
 main/twins/t_80135e70.cpp:
 	.text       start:0x80135E70 end:0x80135EA0
 
+ig/ig_80135ea0.cpp:
+	.text       start:0x80135EA0 end:0x80135F80
+
 ig/igMeta_80135F80.cpp:
 	.text       start:0x80135F80 end:0x80136008
 
