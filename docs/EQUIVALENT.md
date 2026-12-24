@@ -5806,3 +5806,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801da090.cpp` | `fn_801DA364` | 456 | 91.4 | store sequence within the branches is ordered differently from retail |
 | `cri/cri_801da090.cpp` | `fn_801DA52C` | 244 | 81.5 | record fill loop body is ordered differently from retail |
 | `cri/cri_801da090.cpp` | `fn_801DA620` | 124 | 67.5 | callback loop branch layout differs from retail |
+| `auto/tu_110418.cpp` | `fn_1_110590` | 416 | 65.5 | same refcount sequence and calls as retail, mwcc register allocation differs (65 % bytes) |
+| `auto/tu_110418.cpp` | `fn_1_110730` | 908 | 56.2 | same calls and offsets as retail, but mwcc register allocation and the t-selected name pointer order differ (227 of 267 insns aligned); the first fn_1_68E30 call passes 0 for its 4th argument (retail leaves r6 unset) |
