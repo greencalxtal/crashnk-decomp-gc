@@ -6368,3 +6368,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80133e10.cpp` | `fn_80133F20` | 540 | 99.3 | register choice in release sequence |
 | `ig/ig_80134b7c.cpp` | `fn_80134B7C` | 560 | 98.8 | register choice in constructor and release sequences |
 | `ig/ig_80134f44.cpp` | `fn_80134F44` | 416 | 95.5 | identity matrix store order, unread local vector omitted |
+| `ig/ig_8013582c.cpp` | `fn_8013582C` | 372 | 99.5 | register choice in release sequence |
