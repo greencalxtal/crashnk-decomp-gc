@@ -5636,3 +5636,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d5c44.cpp` | `fn_1_D5C44` | 3632 | 47.2 | no FPR saves or dead vector temporaries, three pickup cases merged into one, different register allocation |
 | `sdk/sdk_8018c064.cpp` | `GXInit` | 2156 | 76.1 | retail pools gxData/FifoObj addressing and keeps a ctr loop (2x4) for the VAT registers; ours unrolls differently (-35/+31 insns); audit diffs are unrolling alignment only |
 | `auto/tu_06d7a0.cpp` | `fn_1_6D7A0` | 172 | 60.8 | retail keeps the name table base in r31 (table data is not owned by this unit), mwcc re-materialises the address at each call |
+| `auto/tu_118abc.cpp` | `fn_1_118ABC` | 200 | 69.5 | same calls and stores in order, but the callee sp buffer and the loop counter register allocation differ (69.5 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118B84` | 84 | 99.5 | alloc call and fn_1_118BD8 tail call are identical, only the branch layout of the null test differs (99.5 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118BD8` | 512 | 83.3 | same calls in the same order, the loop and result registers (r24-r31) are allocated differently (83.3 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118DD8` | 348 | 63.0 | same release sequence and stores, the four inline release blocks are compiled with a different register and branch layout (63.0 %) |
+| `auto/tu_118abc.cpp` | `fn_1_118F34` | 1216 | 79.4 | retail sets r4 (high half of the bss730 address, unused by the callee) before fn_8009ACD8; C leaves r4 unset. Format string addi offsets are the same data in another register order (79.4 %) |
+| `auto/tu_118abc.cpp` | `fn_1_1193F4` | 716 | 44.7 | steering step as in fn_1_1196C0: same float order, double Newton chain of three steps with the 3.0 constant; register allocation and scheduling differ (44.7 %) |
