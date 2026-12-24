@@ -5603,3 +5603,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dee8c.cpp` | `fn_801DEF34` | 44 | 94.5 | same null check and call; register use differs |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF60` | 44 | 94.5 | same compare with 3 as a boolean; retail uses subfic/cntlzw, C uses == |
 | `cri/cri_801dee8c.cpp` | `fn_801DEF8C` | 468 | 76.4 | same checks, logs and calls in the same order; retail merges the error exits with shared branch targets, C repeats the checks |
+| `auto/tu_0d5794.cpp` | `fn_1_D5794` | 588 | 4.0 | float op order differs from retail; sp+0x6c and the unread quaternion words are left unset (retail stores stale FPRs there) |
+| `auto/tu_0d5794.cpp` | `fn_1_D59E0` | 556 | 3.0 | same corner builder as fn_1_D5794 (float order differs, dead stack slots left unset) |
