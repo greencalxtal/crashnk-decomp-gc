@@ -6842,3 +6842,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_136ee0.cpp` | `fn_1_136F20` | 184 | 68.5 | loop and control-bit mapping (r6 and 3) compiled differently from retail |
 | `auto/tu_136ee0.cpp` | `fn_1_136FD8` | 120 | 99.7 | loop and register choice differ from retail |
 | `auto/tu_1372d4.cpp` | `fn_1_1372D4` | 196 | 67.8 | block-header and lock sequence scheduled differently from retail |
+| `ig/ig_800c7a0c.cpp` | `fn_800C7A0C` | 236 | 96.5 | create/destroy shape of IG_CREATE5 plus release of +0x14; mwcc drops the addic. null test on obj+0x14 and reorders one load (95% instructions, rest register choice) |
+| `ig/ig_800c7c90.cpp` | `fn_800C7C90` | 140 | 50.7 | meta field registration; prologue and register order differ (same calls, same arguments) |
