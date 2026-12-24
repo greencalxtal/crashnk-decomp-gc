@@ -5400,3 +5400,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012cc00.cpp` | `fn_8012CC00` | 2316 | 97.0 | same calls, globals and stores in retail order; retail keeps the field pointer in r28 (savegpr_28), ours in r29, so 138 register swaps |
 | `auto/tu_0330c4.cpp` | `fn_1_330C4` | 116 | 84.1 | same stores to the same offsets, but mwcc orders the lis/li constant loads and the self copies differently (retail keeps an extra mr r11,r31); scheduling only |
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
+| `cri/cri_801b5c74.cpp` | `fn_801B5CD4` | 124 | 77.5 | memcpy of the 0x50-byte block instead of the 10-iteration word-pair loop; same bytes copied |
+| `cri/cri_801b5c74.cpp` | `fn_801B5D50` | 552 | 48.2 | window word and 0x12D0 kept in locals; retail reloads 0x12D0, register shape differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B5F78` | 108 | 13.7 | vtable reload for the second call not reproduced; same calls and arguments |
+| `cri/cri_801b5c74.cpp` | `fn_801B5FE4` | 656 | 76.0 | 0x6194 restart block is unreachable (clrrwi. of r25 is r25) and omitted; register setup differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B6274` | 340 | 92.3 | window word held in other registers; same control flow and calls |
+| `cri/cri_801b5c74.cpp` | `fn_801B63C8` | 396 | 88.2 | string-tag scan kept as strncmp calls; register allocation differs |
+| `cri/cri_801b5c74.cpp` | `fn_801B6554` | 440 | 90.0 | retail reloads the stored length from 0x1340 before memcpy, here the local is used |
+| `cri/cri_801b5c74.cpp` | `fn_801B670C` | 1104 | 32.2 | dispatch-table offsets computed in another order and register shape differs over the 1104-byte body |
