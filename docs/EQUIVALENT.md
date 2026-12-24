@@ -5864,3 +5864,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80187b64.cpp` | `fn_801882C0` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
 | `sdk/sdk_80187b64.cpp` | `__CARDUpdateDir` | 196 | 93.7 | register allocation differs (r30/r31, r5/r6) (same logic) |
 | `auto/tu_086918.cpp` | `fn_1_86918` | 84 | 77.1 | register allocation differs from retail (same sequence as fn_1_89C84) |
+| `auto/tu_086a40.cpp` | `fn_1_86A40` | 200 | 91.6 | loop and float register assignment differ (r27/r28, r5/r12) |
+| `auto/tu_086a40.cpp` | `fn_1_86B08` | 52 | 52.2 | compare operands land in different registers, same result |
+| `auto/tu_086a40.cpp` | `fn_1_86B3C` | 104 | 87.3 | register order differs in the owner alloc call |
+| `auto/tu_086a40.cpp` | `fn_1_86BA4` | 112 | 83.4 | register order differs in the release call |
