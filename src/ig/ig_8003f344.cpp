@@ -84,37 +84,8 @@ static inline void attachNewStream(void* obj) {
     release(stream);
 }
 
-/* Defined ahead of its two callees so that mwcc does not inline them. */
-extern "C" void fn_8003F3B0(igResult* out, void* obj, void* source, igS32 mode);
-extern "C" void fn_8003F628(void* obj);
-
-extern "C" void fn_8003F72C(igResult* out, void* obj, void* source) {
-    if (FLD(void*, obj, 0x5C) == 0 && source == 0) {
-        *out = lbl_802339DC;
-        return;
-    }
-    if (FLD(void*, obj, 0x5C) == 0) {
-        igResult tmp;
-        fn_8003F3B0(&tmp, obj, source, 5);
-        if (tmp.value == lbl_802339DC.value) {
-            if (source != 0) {
-                release(FLD(void*, obj, 0x5C));
-                FLD(void*, obj, 0x5C) = 0;
-            }
-            *out = lbl_802339DC;
-            return;
-        }
-        FLD(igS32, obj, 0xB0) = 1;
-    }
-    if (FLD(void*, obj, 0x5C) == 0) {
-        *out = lbl_802339DC;
-        return;
-    }
-    fn_8003F628(obj);
-    fn_80039354(FLD(void*, obj, 0x5C), 5);
-    *out = lbl_802339D8;
-}
-
+/* Out of line, as in retail. */
+#pragma dont_inline on
 /* retail fn_8003F3B0: opens the stream (slot 0x50) on `source`, creating the
  * stream object when there is none. */
 extern "C" void fn_8003F3B0(igResult* out, void* obj, void* source, igS32 mode) {
@@ -141,6 +112,7 @@ extern "C" void fn_8003F3B0(igResult* out, void* obj, void* source, igS32 mode) 
     fn_80039250(FLD(void*, obj, 0x5C), source);
     ((OpenFn)VF(FLD(void*, obj, 0x5C), 0x50))(out, FLD(void*, obj, 0x5C), mode);
 }
+#pragma dont_inline reset
 
 extern "C" void fn_8003F5B4(void* obj) {
     if (FLD(void*, obj, 0x5C)) {
@@ -150,6 +122,8 @@ extern "C" void fn_8003F5B4(void* obj) {
     }
 }
 
+/* Out of line, as in retail. */
+#pragma dont_inline on
 /* retail fn_8003F628: while the name at +0x14 is unset, takes it from the file
  * name part of the stream path. */
 extern "C" void fn_8003F628(void* obj) {
@@ -173,6 +147,34 @@ extern "C" void fn_8003F628(void* obj) {
             fn_8006BD54(h->block, h);
     }
     FLD(char*, obj, 0x14) = name;
+}
+#pragma dont_inline reset
+
+extern "C" void fn_8003F72C(igResult* out, void* obj, void* source) {
+    if (FLD(void*, obj, 0x5C) == 0 && source == 0) {
+        *out = lbl_802339DC;
+        return;
+    }
+    if (FLD(void*, obj, 0x5C) == 0) {
+        igResult tmp;
+        fn_8003F3B0(&tmp, obj, source, 5);
+        if (tmp.value == lbl_802339DC.value) {
+            if (source != 0) {
+                release(FLD(void*, obj, 0x5C));
+                FLD(void*, obj, 0x5C) = 0;
+            }
+            *out = lbl_802339DC;
+            return;
+        }
+        FLD(igS32, obj, 0xB0) = 1;
+    }
+    if (FLD(void*, obj, 0x5C) == 0) {
+        *out = lbl_802339DC;
+        return;
+    }
+    fn_8003F628(obj);
+    fn_80039354(FLD(void*, obj, 0x5C), 5);
+    *out = lbl_802339D8;
 }
 
 extern "C" igResult fn_8003F844(void* obj) {
