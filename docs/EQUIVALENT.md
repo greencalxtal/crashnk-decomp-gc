@@ -5366,3 +5366,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014e2cc.cpp` | `fn_8014E2CC` | 200 | 82.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014e5f8.cpp` | `fn_8014E5F8` | 96 | 73.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014e5f8.cpp` | `fn_8014E658` | 396 | 7.4 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `auto/tu_027fc0.cpp` | `fn_1_27FC0` | 468 | 0.0 | retail inlines the byte-chunked bit copy and keeps it in other registers; the C writes the same bits per bit through put_bits, so the stream bytes match but the instruction sequence does not |
+| `auto/tu_027fc0.cpp` | `fn_1_28194` | 1452 | 17.9 | same inlined bit copy in retail (three copies, one per value); clamp, scale and cvt order kept, bits written per bit |
+| `auto/tu_028838.cpp` | `fn_1_28838` | 568 | 34.2 | retail inlines the 4-bit index read and the vector sums with its own stack copies; the C reads the same bits through get_bits and sums in the same order, the instruction sequence differs |
+| `auto/tu_028838.cpp` | `fn_1_28A70` | 1316 | 11.1 | retail inlines three bit reads with byte-chunked copies; the C reads the same bits LSB first through get_bits, the decode (hi-lo)/maxq, q*scale+lo is kept |
