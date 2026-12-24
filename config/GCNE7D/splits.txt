@@ -1936,6 +1936,9 @@ main/twins/t_8004d618.cpp:
 main/twins/t_8004d620.cpp:
 	.text       start:0x8004D620 end:0x8004D628
 
+ig/ig_8004d628.cpp:
+	.text       start:0x8004D628 end:0x8004D69C
+
 main/twins/t_8004d69c.cpp:
 	.text       start:0x8004D69C end:0x8004D6A4
 
