@@ -5402,3 +5402,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0331a4.cpp` | `fn_1_331A4` | 3932 | 28.4 | retail inlines the bit writer about 20 times (byte-swap copy to stack, per-chunk masks); ours calls one putBits helper with the same LSB-first bit order and the same per-field capacity check, so the instruction shape differs (983 vs 555 insns), diffcheck same |
 | `auto/tu_00ed4c.cpp` | `fn_1_ED4C` | 424 | 90.1 | register allocation in the inlined bit copy (bitstream.h), one instruction short |
 | `auto/tu_00f0bc.cpp` | `fn_1_F0BC` | 608 | 94.1 | register allocation in the inlined bit copy (bitstream.h); diffcheck untestable (virtual calls), checked by hand against the asm |
+| `auto/tu_00ff3c.cpp` | `fn_1_FF3C` | 1232 | 93.3 | retail recursion inline levels written out by hand; codegen differs in flag test and zero-vector scheduling |
