@@ -3,7 +3,7 @@
 
 #include "ig/ig_twins.h"
 
-extern "C" char lbl_801F2BA0[], lbl_801F1880[], lbl_801F1828[], lbl_801F334C[], lbl_801F3138[];
+extern "C" char __vt__10igDataList[], __vt__16igTList_801F1880[], __vt__12igObjectList[], lbl_801F334C[], lbl_801F3138[];
 
 static inline void dropRef(igObject** slot) {
     if (slot != 0 && *slot != 0)
@@ -27,9 +27,9 @@ extern "C" void* fn_8002BBF8() {
     Probe8002BBF8* o = (Probe8002BBF8*)__nw__8igObjectFUlP12igMemoryPool(0x3C, 0);
     if (o) {
         __ct__8igObjectFv(o);
-        o->vtable = lbl_801F2BA0;
-        o->vtable = lbl_801F1880;
-        o->vtable = lbl_801F1828;
+        o->vtable = __vt__10igDataList;
+        o->vtable = __vt__16igTList_801F1880;
+        o->vtable = __vt__12igObjectList;
         o->vtable = lbl_801F334C;
         o->vtable = lbl_801F3138;
         o->name = 0;
