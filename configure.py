@@ -896,6 +896,8 @@ config.libs = [
             Equivalent("cri/cri_801dac8c.cpp"),
             Equivalent("cri/cri_801bd704.cpp"),
             Equivalent("cri/cri_801e1628.cpp"),
+            Equivalent("cri/cri_801de318.cpp"),
+            Equivalent("cri/cri_801dee8c.cpp"),
             Object(Matching, "ig/igMeta_801AFAF4.cpp"),
             Object(Matching, "ig/igMeta_801AFB20.cpp"),
             Equivalent("ig/igMeta_801AFBAC.cpp"),

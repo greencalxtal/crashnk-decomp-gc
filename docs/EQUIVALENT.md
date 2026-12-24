@@ -5571,3 +5571,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_06df18.cpp` | `fn_1_6DF94` | 1540 | 81.3 | same calls, offsets and transitions; mwcc orders the seven case bodies and the mode-3 float path differently |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E6D4` | 148 | 81.1 | same three named-field checks as retail; the and-chain is written as one expression |
 | `auto/tu_06e6d4.cpp` | `fn_1_6E768` | 892 | 72.5 | same calls, offsets and transitions; mwcc orders the state-machine branches and the rand() arm differently |
+| `cri/cri_801de318.cpp` | `fn_801DE318` | 120 | 29.5 | retail unrolls the 16-word store loop, C loop does the same fill |
+| `cri/cri_801de318.cpp` | `fn_801DE390` | 92 | 85.7 | same saturation for c==0; retail builds the 64-bit product with mullw/mulhw, C uses a long long multiply |
+| `cri/cri_801de318.cpp` | `fn_801DE3EC` | 168 | 99.6 | same rounding, only register assignment differs (40 of 42 instructions exact) |
+| `cri/cri_801de318.cpp` | `fn_801DE4A8` | 76 | 58.2 | timebase loop in C over an asm mfspr helper; register use differs |
+| `cri/cri_801de318.cpp` | `fn_801DE4F4` | 96 | 67.8 | bus clock read through a raw 0x800000F8 address, store order differs |
+| `cri/cri_801de318.cpp` | `fn_801DE554` | 52 | 20.8 | GQR loads via asm mtspr with numeric SPRs; no-op on host builds |
+| `cri/cri_801de318.cpp` | `fn_801DE588` | 52 | 20.8 | GQR stores via asm mfspr with numeric SPRs; no-op on host builds |
+| `cri/cri_801de318.cpp` | `fn_801DE5BC` | 208 | 78.4 | two-slot loop written with the same calls; register reuse differs |
+| `cri/cri_801de318.cpp` | `mwl_convPtypeFromSFD` | 564 | 50.1 | 64-bit products and divides as __div2i calls; retail uses mulhw/mulhwu pairs and different branch order |
+| `cri/cri_801de318.cpp` | `fn_801DE9E8` | 1036 | 82.0 | same control flow and calls; register use differs (retail sets r6 for the mwl call) |
