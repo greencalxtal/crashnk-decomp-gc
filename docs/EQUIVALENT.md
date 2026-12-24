@@ -5415,3 +5415,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e6cd8.cpp` | `fn_1_2E7190` | 896 | 71.8 | register choice in the pop and the tracing block; same calls, same order, same fall-through past errexit |
 | `auto/tu_2e6cd8.cpp` | `fn_1_2E7510` | 296 | 86.9 | the inlined qmem free has a different branch layout around the NULL checks (a NULL check moved in the helper made it worse, reverted) |
 | `auto/tu_2e6cd8.cpp` | `fn_1_2E7638` | 1204 | 71.0 | register choice in the mismatch-path dump calls; the variadic argument registers are set in a different order |
+| `ig/ig_800c7058.cpp` | `fn_800C7058` | 324 | 95.2 | retail keeps the new object in a stack slot and reloads it after fn_80054E54 (lwz 8(r1)); mwcc keeps it in r29, and the register numbering of the release path differs |
+| `ig/ig_800c71e8.cpp` | `fn_800C71E8` | 324 | 79.1 | the retail code reads the default slot before its null test (lwzx ahead of beq), this unit returns 0 when the allocation fails; the addic. checks on the field addresses (+0x24, +0x10, +0x8) are compiled as branches |
+| `ig/ig_800c74c4.cpp` | `fn_800C74C4` | 304 | 91.5 | register numbering differs (retail keeps the table base in r30 and the meta object in r29), and base+offset is recomputed as lis/addi per call; same calls and stores in the same order |
