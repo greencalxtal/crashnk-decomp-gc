@@ -896,6 +896,7 @@ config.libs = [
             Equivalent("cri/cri_801dac8c.cpp"),
             Equivalent("cri/cri_801bd704.cpp"),
             Equivalent("cri/cri_801e1628.cpp"),
+            Equivalent("cri/cri_801b7bd4.cpp"),
             Object(Matching, "ig/igMeta_801AFAF4.cpp"),
             Object(Matching, "ig/igMeta_801AFB20.cpp"),
             Equivalent("ig/igMeta_801AFBAC.cpp"),
@@ -3962,6 +3963,8 @@ _rel_lib["objects"] += [
     Equivalent("auto/tu_2b3398.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_2b3e04.cpp", src_dir="src/rel"),
     Equivalent("auto/tu_0cc634.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_10a4d0.cpp", src_dir="src/rel"),
+    Equivalent("auto/tu_2829ec.cpp", src_dir="src/rel"),
 ]
 _rel_lib["objects"] += [
     Object(Matching, name, src_dir=_twin_sources, cflags=_twin_flags.get(name))
@@ -5426,6 +5429,7 @@ _rel_lib["objects"] += [
     Equivalent("rel/rel_2ea99c.cpp", cflags=cflags_rel_speed_stmw),
     Equivalent("rel/rel_2ed2d0.cpp", cflags=cflags_rel_speed_stmw),
     Equivalent("rel/rel_281954.cpp"),
+    Equivalent("rel/rel_2919c0.cpp", cflags=cflags_rel_speed),
 ]
 _engine_lib["objects"] += [
     Object(Matching, "ig/igMeta_8001C204.cpp"),
