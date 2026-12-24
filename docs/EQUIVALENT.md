@@ -7005,3 +7005,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
+| `auto/tu_1095b0.cpp` | `fn_1_1095B0` | 1144 | 86.3 | register allocation and address forming; string release reloads the block at -8 from the string instead of from the header pointer (same address) |
+| `auto/tu_1095b0.cpp` | `fn_1_109A28` | 384 | 74.2 | slot indexing and float register allocation |
+| `auto/tu_1095b0.cpp` | `fn_1_109BA8` | 472 | 87.5 | inlined smart pointer register allocation |
+| `auto/tu_1095b0.cpp` | `fn_1_109D80` | 272 | 99.5 | one FP scheduling difference |
+| `auto/tu_1095b0.cpp` | `fn_1_109F38` | 172 | 95.2 | data base addressing (two extra instructions) |
