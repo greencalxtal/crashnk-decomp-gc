@@ -120,8 +120,8 @@ typedef struct MethodTable {
     void* m0;
     void* m1;
     void* m2;
-    void (*m3)(void*);
-    void (*m4)(void*);
+    void (*m3)(void*, s32, s32, void*, void*);
+    void (*m4)(void*, void*, void*);
 } MethodTable;
 
 typedef struct MethodHolder {
@@ -129,15 +129,16 @@ typedef struct MethodHolder {
     MethodTable* vt;
 } MethodHolder;
 
-void fn_1_9F060(void* self) {
+/* Retail never touches r4-r7: the caller's extra arguments reach m3 as they are. */
+void fn_1_9F060(void* self, s32 b, s32 c, void* d, void* e) {
     MethodHolder* o = (MethodHolder*)PTR(self, 0x28);
-    o->vt->m3(o);
+    o->vt->m3(o, b, c, d, e);
 }
 
-/* Same as fn_1_9F060 with the slot at +0x10. */
-void fn_1_9F090(void* self) {
+/* Same as fn_1_9F060 with the slot at +0x10; r4/r5 are forwarded (fn_1_8BB00 passes two buffers). */
+void fn_1_9F090(void* self, void* a, void* b) {
     MethodHolder* o = (MethodHolder*)PTR(self, 0x28);
-    o->vt->m4(o);
+    o->vt->m4(o, a, b);
 }
 
 /* Per-frame list walk. */
