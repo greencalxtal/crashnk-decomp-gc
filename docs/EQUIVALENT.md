@@ -5494,3 +5494,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07791c.cpp` | `fn_1_7791C` | 8 | 0.0 | retail is a tail jump (b); C emits a call and return (0 %) |
 | `auto/tu_077a4c.cpp` | `fn_1_77A4C` | 244 | 96.2 | scheduling of the float reads and the cvt calls differs from retail (96 %) |
 | `auto/tu_077b54.cpp` | `fn_1_77B54` | 272 | 64.5 | the list walk is written as a plain while loop, retail schedules the clamp and the cursor advance differently (64.5 %) |
+| `auto/tu_077374.cpp` | `fn_1_77374` | 180 | 94.8 | the float table loads and the index conversion are scheduled differently (94.8 %) |
+| `auto/tu_077374.cpp` | `fn_1_77428` | 428 | 86.4 | loop body order and the count reads differ from retail schedule (86.4 %) |
