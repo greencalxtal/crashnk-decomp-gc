@@ -5998,3 +5998,6 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80177a80.cpp` | `__ARQServiceQueueLo` | 256 | 81.7 | the two DMA paths are separate calls in C; retail shares the tail and the register use differs |
 | `sdk/sdk_80177b84.cpp` | `__ARQInterruptServiceRoutine` | 204 | 89.8 | the hi-queue start is a helper in C; register use and branch shape differ |
 | `sdk/sdk_80177b84.cpp` | `ARQPostRequest` | 348 | 85.6 | the hi-queue start is a helper in C; register use and branch shape differ |
+| `ig/ig_800ee354.cpp` | `fn_800EE7B0` | 392 | 95.3 | same calls and stores; base + 1 is computed after the bounds checks instead of before, and two argument moves are scheduled differently |
+| `ig/ig_800ee354.cpp` | `fn_800EEA1C` | 256 | 97.9 | same instruction stream; saved registers are numbered differently |
+| `ig/ig_800ee354.cpp` | `fn_800EEB1C` | 1116 | 97.3 | same instruction stream; saved registers are numbered differently |

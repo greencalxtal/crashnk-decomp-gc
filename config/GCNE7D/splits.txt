@@ -8998,11 +8998,17 @@ ig/igA_800EBBF0.cpp:
 main/twins/t_800ebf94.cpp:
 	.text       start:0x800EBF94 end:0x800EBF9C
 
+ig/ig_800ebf9c.cpp:
+	.text       start:0x800EBF9C end:0x800EBFC4
+
 main/twins/t_800ebfc4.cpp:
 	.text       start:0x800EBFC4 end:0x800EBFCC
 
 main/twins/t_800ebfcc.cpp:
 	.text       start:0x800EBFCC end:0x800EBFD4
+
+ig/ig_800ebfd4.cpp:
+	.text       start:0x800EBFD4 end:0x800EBFFC
 
 main/twins/t_800ebffc.cpp:
 	.text       start:0x800EBFFC end:0x800EC000
@@ -9022,11 +9028,20 @@ main/twins/t_800ec1dc.cpp:
 main/twins/t_800ec228.cpp:
 	.text       start:0x800EC228 end:0x800EC248
 
+ig/ig_800ec248.cpp:
+	.text       start:0x800EC248 end:0x800EC598
+
 main/twins/t_800ec598.cpp:
 	.text       start:0x800EC598 end:0x800EC5A8
 
+ig/ig_800ec5a8.cpp:
+	.text       start:0x800EC5A8 end:0x800EC758
+
 main/twins/t_800ec758.cpp:
 	.text       start:0x800EC758 end:0x800EC798
+
+ig/ig_800ec798.cpp:
+	.text       start:0x800EC798 end:0x800EC8BC
 
 main/twins/t_800ec8bc.cpp:
 	.text       start:0x800EC8BC end:0x800EC8E4
@@ -9036,6 +9051,9 @@ main/twins/t_800ec8e4.cpp:
 
 main/twins/t_800eca08.cpp:
 	.text       start:0x800ECA08 end:0x800ECA54
+
+ig/ig_800eca54.cpp:
+	.text       start:0x800ECA54 end:0x800ECBF0
 
 main/twins/t_800ecbf0.cpp:
 	.text       start:0x800ECBF0 end:0x800ECC00
@@ -9060,6 +9078,9 @@ ig/igA_800ECE48.cpp:
 
 main/twins/t_800ee328.cpp:
 	.text       start:0x800EE328 end:0x800EE354
+
+ig/ig_800ee354.cpp:
+	.text       start:0x800EE354 end:0x800EF240
 
 ig/ig_800ef240.cpp:
 	.text       start:0x800EF240 end:0x800EF6E8
@@ -9140,6 +9161,9 @@ main/twins/t_800f03a0.cpp:
 main/twins/t_800f03ec.cpp:
 	.text       start:0x800F03EC end:0x800F045C
 
+ig/ig_800f045c.cpp:
+	.text       start:0x800F045C end:0x800F0628
+
 main/twins/t_800f0628.cpp:
 	.text       start:0x800F0628 end:0x800F0650
 
@@ -9151,6 +9175,9 @@ main/twins/t_800f077c.cpp:
 
 main/twins/t_800f07c8.cpp:
 	.text       start:0x800F07C8 end:0x800F07D8
+
+ig/ig_800f07d8.cpp:
+	.text       start:0x800F07D8 end:0x800F0A7C
 
 main/twins/t_800f0a7c.cpp:
 	.text       start:0x800F0A7C end:0x800F0ACC
