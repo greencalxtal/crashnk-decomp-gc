@@ -5,7 +5,7 @@
 // EQUIVALENT: reconstructed from the retail disassembly, not matched.
 
 extern "C" {
-void fn_801ABF68(void* p, int a, int b);
+void fn_801ABF68(const char* fmt, ...);
 extern char lbl_801EAEBC[];
 }
 
