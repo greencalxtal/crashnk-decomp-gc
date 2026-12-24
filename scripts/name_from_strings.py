@@ -12,7 +12,7 @@ report of candidates. It never edits ``symbols.txt``: names are applied by hand
 after review.
 
 Usage:
-    python3 scripts/name_from_strings.py                # main.dol -> docs/SYMBOLS.md
+    python3 scripts/name_from_strings.py                # main.dol -> build/GCNE7D/name_from_strings.md
     python3 scripts/name_from_strings.py --min-len 8 --out /tmp/report.md
 """
 
@@ -113,7 +113,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dol", default="orig/GCNE7D/sys/main.dol")
     ap.add_argument("--symbols", default="config/GCNE7D/symbols.txt")
-    ap.add_argument("--out", default="docs/SYMBOLS.md")
+    # Default is generated output: docs/SYMBOLS.md holds hand-written sections.
+    ap.add_argument("--out", default="build/GCNE7D/name_from_strings.md")
     ap.add_argument("--min-len", type=int, default=6)
     ap.add_argument("--max-string-len", type=int, default=120)
     args = ap.parse_args()
