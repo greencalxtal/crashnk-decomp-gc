@@ -5943,3 +5943,21 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ab994.cpp` | `fn_801AC420` | 96 | 87.0 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC480` | 100 | 87.6 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC4E4` | 112 | 88.7 | error callback block address and register use differ |
+| `cri/cri_801ce294.cpp` | `fn_801CE294` | 128 | 81.6 | ring index written as count mod 32, same result as retail rotate form, registers differ |
+| `cri/cri_801ce294.cpp` | `fn_801CE314` | 88 | 82.0 | retail branch layout differs |
+| `cri/cri_801ce294.cpp` | `fn_801CE36C` | 88 | 82.0 | retail branch layout differs |
+| `cri/cri_801ce294.cpp` | `fn_801CE3C4` | 48 | 89.2 | boolean lowering differs |
+| `cri/cri_801ce450.cpp` | `fn_801CE450` | 308 | 43.9 | loop and field stores ordered differently from retail |
+| `cri/cri_801ce450.cpp` | `fn_801CE584` | 752 | 90.8 | scan helper shares one copy loop, register allocation differs |
+| `cri/cri_801cef80.cpp` | `fn_801CEF80` | 244 | 86.1 | register allocation differs |
+| `cri/cri_801cef80.cpp` | `fn_801CF074` | 52 | 60.7 | branch layout differs |
+| `cri/cri_801cef80.cpp` | `fn_801CF0A8` | 40 | 59.0 | branch layout differs |
+| `cri/cri_801cf6e4.cpp` | `fn_801CF738` | 172 | 55.7 | state copy as a word loop, register allocation differs |
+| `cri/cri_801cf6e4.cpp` | `fn_801CF7E4` | 240 | 75.5 | state copy as a word loop, register allocation differs |
+| `cri/cri_801cf6e4.cpp` | `fn_801CF8D4` | 92 | 91.3 | register allocation differs |
+| `cri/cri_801cf6e4.cpp` | `fn_801CF930` | 280 | 0.0 | header search and forwarding, register allocation differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFB04` | 44 | 80.0 | branch layout differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFB30` | 204 | 57.4 | callback and error path, register allocation differs |
+| `cri/cri_801cfb04.cpp` | `fn_801CFBFC` | 220 | 79.8 | callback path differs in branch layout |
+| `cri/cri_801cfcf4.cpp` | `fn_801CFCF4` | 200 | 56.3 | loop and call order, register allocation differs |
+| `cri/cri_801cfcf4.cpp` | `fn_801CFDBC` | 288 | 73.4 | init sequence, register allocation differs |
