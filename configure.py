@@ -909,6 +909,7 @@ config.libs = [
             Equivalent("cri/cri_801b1c04.cpp"),
             Equivalent("cri/cri_801b2968.cpp", cflags=[*cflags_zlib, "-use_lmw_stmw on"]),
             Equivalent("cri/cri_801b34b8.cpp"),
+            Equivalent("cri/cri_801b4e7c.cpp", cflags=cflags_zlib),
             Equivalent("cri/cri_801b7d3c.cpp"),
             Equivalent("cri/cri_801bb2c0.cpp"),
             Equivalent("cri/cri_801bce54.cpp"),

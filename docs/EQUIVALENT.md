@@ -7028,3 +7028,6 @@ near zero even for identical instruction sequences.
 | `cri/cri_801b2968.cpp` | `fn_801B29E4` | 80 | 96.0 | same 20 instructions; register numbering differs |
 | `cri/cri_801b2968.cpp` | `fn_801B2AB4` | 1304 | 95.6 | same instruction count; a few add/scheduling operands differ in the block store loop |
 | `cri/cri_801b2968.cpp` | `fn_801B2FCC` | 612 | 91.3 | retail forms the chroma row bases (window+0x98, +0xD8) up front, ours adds the offset per use; same loads and stores |
+| `cri/cri_801b4e7c.cpp` | `fn_801B4E7C` | 976 | 97.4 | same 244 instructions; scratch registers r3/r4/r6 rotated in the increment decode, two adds scheduled differently |
+| `cri/cri_801b4e7c.cpp` | `fn_801B5438` | 176 | 97.5 | the final code == 0x1B8 ? 8 : 0 is branchless in ours, a branch in retail |
+| `cri/cri_801b4e7c.cpp` | `fn_801B54E8` | 748 | 98.8 | same 187 instructions; four register differences in the bit window setup |
