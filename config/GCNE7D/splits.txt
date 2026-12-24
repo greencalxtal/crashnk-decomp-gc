@@ -14577,6 +14577,10 @@ sdk/os/OSThread.c:
 	.sdata      start:0x80297470 end:0x80297478
 	.sbss       start:0x80297918 end:0x80297928
 
+sdk/sdk_8018274c.cpp:
+	.text       start:0x8018274C end:0x80182EE4
+	.data       start:0x8022BCC8 end:0x8022BD28
+
 sdk/exi/EXIBios.c:
 	.text       start:0x80182EE4 end:0x80184850
 	.data       start:0x8022BD28 end:0x8022BE38
