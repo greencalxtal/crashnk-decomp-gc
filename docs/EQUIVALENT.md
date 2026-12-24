@@ -5547,3 +5547,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f2450.cpp` | `fn_800F2450` | 188 | 93.2 | table address rematerialised after fn_80056674 (scheduling); 90 % exact |
 | `ig/ig_800f269c.cpp` | `fn_800F269C` | 272 | 76.1 | release chain order and register use differ (mwcc); 75 % exact |
 | `ig/ig_800f2944.cpp` | `fn_800F2944` | 192 | 93.3 | table address rematerialised after fn_80056674 (scheduling); 93 % exact |
+| `auto/tu_04dac4.cpp` | `fn_1_4DAC4` | 1476 | 78.1 | register allocation differs (r27/r28/r31/r30 swaps, about 115 register swaps), and the always-true addic. null tests on arg0+0x90 and arg0+0x7C are dropped; the L==NULL and holder==NULL paths are gated (retail would fault there) |
+| `auto/tu_04e0e8.cpp` | `fn_1_4E0E8` | 220 | 90.9 | register allocation and branch layout differ from retail |
+| `auto/tu_04e0e8.cpp` | `fn_1_4E1C4` | 288 | 53.9 | register allocation and iterator copy layout differ from retail |
+| `auto/tu_04e350.cpp` | `fn_1_4E350` | 328 | 80.4 | register allocation differs from retail (loop and slot-clear order kept) |
