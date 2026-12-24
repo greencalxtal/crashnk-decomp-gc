@@ -14686,6 +14686,9 @@ sdk/sdk_801957dc.cpp:
 main/twins/t_80195c74.cpp:
 	.text       start:0x80195C74 end:0x80195CA0
 
+sdk/sdk_80195ca0.cpp:
+	.text       start:0x80195CA0 end:0x801960D0
+
 main/twins/t_801960d0.cpp:
 	.text       start:0x801960D0 end:0x801960D4
 

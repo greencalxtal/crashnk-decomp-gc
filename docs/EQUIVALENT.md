@@ -7116,3 +7116,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2d7198.cpp` | `fn_1_2D78E0` | 1332 | 100.0 | stack slot order of inlined locals (waserror vs vneighbors set) |
 | `sdk/sdk_801957dc.cpp` | `fn_801957DC` | 160 | 30.9 | measured: 19 of 40 retail instructions equal, 10 differ in registers, 10 in operands, 1 in opcode, 24 extra; diffcheck same |
 | `sdk/sdk_801957dc.cpp` | `fn_801959A0` | 108 | 92.2 | measured: 25 of 27 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195CA0` | 316 | 47.7 | same loop over 0x2000 8-byte entries clearing both words then DCStoreRange(table, 0x10000); retail is unrolled 8x with the pointer reloaded, only codegen differs |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195DDC` | 216 | 42.4 | measured: 6 of 54 retail instructions equal, 15 differ in registers, 1 in operands, 28 in opcode, 4 extra, 4 missing; diffcheck same |
+| `sdk/sdk_80195ca0.cpp` | `fn_80195EB4` | 120 | 7.9 | measured: 9 of 30 retail instructions equal, 10 differ in registers, 10 in operands, 1 in opcode, 24 extra; diffcheck same |
