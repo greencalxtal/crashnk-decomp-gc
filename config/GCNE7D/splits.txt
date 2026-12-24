@@ -9993,6 +9993,9 @@ main/twins/t_80112ce8.cpp:
 main/twins/t_80112d34.cpp:
 	.text       start:0x80112D34 end:0x80112D54
 
+ig/ig_80112d54.cpp:
+	.text       start:0x80112D54 end:0x801134E8
+
 main/twins/t_801134e8.cpp:
 	.text       start:0x801134E8 end:0x801134F8
 
