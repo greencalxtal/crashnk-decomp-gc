@@ -6,7 +6,7 @@
 
 extern "C" {
 void* memset(void* p, int v, unsigned long n);
-void fn_801ABF68(void* p, int a, int b);
+void fn_801ABF68(const char* fmt, ...);
 extern char lbl_801EAEBC[];
 }
 
