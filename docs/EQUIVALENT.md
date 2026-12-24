@@ -6426,9 +6426,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_09d60c.cpp` | `fn_1_9D60C` | 108 | 88.5 | the 0xB0 size store and the constructor call are the same; retail keeps the result in r4 and returns that copy, the C with that shape matched worse (79.3 %), so the plain return is kept |
 | `auto/tu_09d6b0.cpp` | `fn_1_9D6B0` | 140 | 83.7 | retail stores f31 (uninitialised leftover) at +0x7C; 0.0f is used as in fn_1_9C6C8 |
 | `auto/tu_09cfd0.cpp` | `fn_1_9CFD0` | 320 | 34.3 | retail keeps about 30 dead stack-temporary stores of the vector copies that this C omits; arithmetic, call order and stores to self are the same |
-| `auto/tu_09cfd0.cpp` | `fn_1_9D110` | 1228 | 58.1 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; the arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C60/14C68 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
+| `auto/tu_09cfd0.cpp` | `fn_1_9D110` | 1228 | 58.1 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; the arithmetic, calls and stores match |
 | `auto/tu_09d7b4.cpp` | `fn_1_9D7B4` | 376 | 53.0 | retail keeps dead stack-temporary stores of the vector copies; arithmetic and calls match |
-| `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
+| `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; the arithmetic, calls and stores match |
 | `ig/ig_800ce068.cpp` | `fn_800CE068` | 888 | 71.0 | register and schedule order differs from retail |
 | `ig/ig_800ce068.cpp` | `fn_800CE3E0` | 68 | 99.4 | r4 passed through, a call order difference |
 | `ig/ig_800ce068.cpp` | `fn_800CE424` | 296 | 19.6 | copy loop unrolled differently |
