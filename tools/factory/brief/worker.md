@@ -32,6 +32,7 @@ C for every function, matching is a bonus.
    plausible source (types, inline accessors, loops).
 3. Compile the unit while iterating: `ninja build/GCNE7D/src/<path>.o`. Always pass
    `-j4` to full builds: up to 8 workers share the machine.
+   An auto unit `auto/tu_<addr>` builds to `build/GCNE7D/src/auto/tu_<addr>.o` (never `rel/auto/`): use `ninja build/GCNE7D/src/auto/tu_<addr>.o`, `draft_unit.py auto/tu_<addr>`, `audit_equiv.py --unit tu_<addr>` and `ai_instr_align.py rel/auto/tu_<addr>.cpp <symbol>`; `draft_unit.py rel/auto/...` matches nothing.
    A full `ninja` (both links + hash check) takes under a minute thanks to
    the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
