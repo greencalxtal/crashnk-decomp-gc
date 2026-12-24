@@ -6752,3 +6752,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_08a930.cpp` | `fn_1_8A930` | 64 | 98.1 | add and bit-set order differs; same stores |
 | `auto/tu_08a930.cpp` | `fn_1_8A970` | 312 | 94.5 | retail counted loops (bdnz) and sort layout differ; same calls |
 | `auto/tu_08a930.cpp` | `fn_1_8AAA8` | 80 | 91.0 | index loop form differs; same result |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABD4` | 12 | 96.7 | address form differs (add then lbz); same load |
+| `auto/tu_08abd4.cpp` | `fn_1_8ABE0` | 36 | 68.8 | retail bdnz loop with stbx; ours indexed loop, same stores |
