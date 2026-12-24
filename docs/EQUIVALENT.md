@@ -5446,3 +5446,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_105170` | 240 | 95.0 | mwcc orders the two stores of the record loop differently (95 percent objdiff) |
 | `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
+| `auto/tu_0c0804.cpp` | `fn_1_C0804` | 2060 | 32.2 | bit-by-bit put_bits loop instead of the byte-chunked copy of the 22-bit flag word and the 5/2-bit fields through a byte-swapped local (515 vs 395 insns); the same bits are written, LSB first |
+| `auto/tu_0c0804.cpp` | `fn_1_C1010` | 1312 | 89.1 | mwcc lowers the 22-way switch to a compare tree, not the jump table, and reorders the 19/20/10 selects; 328 vs 319 insns, same stores and calls |
