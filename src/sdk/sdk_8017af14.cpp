@@ -22,7 +22,7 @@ extern void __OSDBIntegrator(void);
 extern void fn_8017B1B8(void);
 extern u8 __DBVECTOR[];
 extern void OSDefaultExceptionHandler(void);
-extern s32 __DBIsExceptionMarked(s32 exception);
+extern s32 __DBIsExceptionMarked(__OSException exception);
 extern void* memcpy(void*, const void*, unsigned long);
 extern void DCFlushRangeNoSync(void* addr, u32 nBytes);
 extern void ICInvalidateRange(void* addr, u32 nBytes);
@@ -32,54 +32,56 @@ extern void* __OSSetExceptionHandler(u8 exception, void* handler);
 #define __OSDBINTEND ((u8*)fn_8017B1B8)
 #define __OSDBJUMPEND ((u8*)__OSSetExceptionHandler)
 
-#define OS_EXCEPTION_COUNT 16
-#define OS_DBJUMP_POINT ((u8*)0x80000060)
+#define OS_DBJUMP_POINT ((void*)0x80000060)
 #define OS_EXCEPTION_LOCATIONS (&lbl_8022A424[0xF0 / 4])
 #define OS_SYNC() asm { sync }
 
+// Retail has the peephole pass off here (an asm function precedes it in OS.c).
+#pragma peephole off
 void OSExceptionInit(void)
 {
-    u32 exc;
+    __OSException exception;
+    void* destAddr;
+    u32 dbSize;
+    u32 jumpSize;
     u32* opCodeAddr = __OSEVSetNumber;
     u32 oldOpCode = *opCodeAddr;
     u8* handlerStart = __OSEVStart;
     u32 handlerSize = (u32)(__OSEVEnd - __OSEVStart);
-    u8* destAddr;
-    u32 dbSize = (u32)(__OSDBINTEND - __OSDBINTSTART);
-    u32 jumpSize = (u32)(__OSDBJUMPEND - __OSDBINTEND);
-    u32* ops;
-    u32 cb;
 
     // First boot only: lowmem at 0x80000060 is still zero.
-    if (*(u32*)OS_DBJUMP_POINT == 0) {
+    destAddr = OS_DBJUMP_POINT;
+    if (*(u32*)destAddr == 0) {
         DBPrintf("Installing OSDBIntegrator\n");
-        memcpy(OS_DBJUMP_POINT, __OSDBINTSTART, dbSize);
-        DCFlushRangeNoSync(OS_DBJUMP_POINT, dbSize);
+        dbSize = (u32)(__OSDBINTEND - __OSDBINTSTART);
+        memcpy(destAddr, __OSDBINTSTART, dbSize);
+        DCFlushRangeNoSync(destAddr, dbSize);
         OS_SYNC();
-        ICInvalidateRange(OS_DBJUMP_POINT, dbSize);
+        ICInvalidateRange(destAddr, dbSize);
     }
 
-    for (exc = 0; exc < OS_EXCEPTION_COUNT; exc++) {
-        u32* flag = BI2DebugFlag;
-
-        if (flag != 0 && *flag >= 2 && __DBIsExceptionMarked(exc)) {
-            DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exc);
+    jumpSize = (u32)(__OSDBJUMPEND - __OSDBINTEND);
+    for (exception = 0; exception < __OS_EXCEPTION_MAX; exception++) {
+        if (BI2DebugFlag != 0 && *BI2DebugFlag >= 2 && __DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exception);
             continue;
         }
 
-        *opCodeAddr = oldOpCode | exc;
+        *opCodeAddr = oldOpCode | exception;
 
-        if (__DBIsExceptionMarked(exc)) {
-            DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exc);
+        if (__DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
             memcpy(__DBVECTOR, __OSDBINTEND, jumpSize);
         } else {
-            ops = (u32*)__DBVECTOR;
-            for (cb = 0; cb < jumpSize; cb += 4) {
+            u32* ops = (u32*)__DBVECTOR;
+            u32 cb;
+
+            for (cb = 0; cb < jumpSize; cb += sizeof(u32)) {
                 *ops++ = 0x60000000;
             }
         }
 
-        destAddr = (u8*)(OS_EXCEPTION_LOCATIONS[exc] + 0x80000000u);
+        destAddr = (void*)(OS_EXCEPTION_LOCATIONS[(u32)exception] + 0x80000000u);
         memcpy(destAddr, handlerStart, handlerSize);
         DCFlushRangeNoSync(destAddr, handlerSize);
         OS_SYNC();
@@ -88,8 +90,8 @@ void OSExceptionInit(void)
 
     OSExceptionTable = (void**)0x80003000;
 
-    for (exc = 0; exc < OS_EXCEPTION_COUNT; exc++) {
-        __OSSetExceptionHandler((u8)exc, (void*)OSDefaultExceptionHandler);
+    for (exception = 0; exception < __OS_EXCEPTION_MAX; exception++) {
+        __OSSetExceptionHandler(exception, (void*)OSDefaultExceptionHandler);
     }
 
     // Put the original opcode back so an application restart can reuse the text.
