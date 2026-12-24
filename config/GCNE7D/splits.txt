@@ -1999,6 +1999,9 @@ ig/ig_8004dfac.cpp:
 main/twins/t_8004e048.cpp:
 	.text       start:0x8004E048 end:0x8004E088
 
+ig/ig_8004e088.cpp:
+	.text       start:0x8004E088 end:0x8004E0AC
+
 main/twins/t_8004e0ac.cpp:
 	.text       start:0x8004E0AC end:0x8004E0CC
 
