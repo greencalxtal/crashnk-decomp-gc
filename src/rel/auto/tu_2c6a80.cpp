@@ -89,7 +89,7 @@ extern char lbl_1_bss_673E0[];
 #define O_VERIFYoutput 0x1dc
 #define O_VIRTUALmemory 0x1e0
 #define O_VORONOI 0x1e4
-#define O_feasible_string 0x1f0
+#define O_feasible_string 0x1e8
 #define O_ferr 0xa04
 #define O_fout 0xa00
 #define O_postmerge_centrum 0x84
@@ -118,7 +118,7 @@ s32 fn_1_2C4B94(const char* s, char** end);              // qh_strtol
 void fn_1_2ED2D0(s32 code, void* facet, void* vertex);   // qh_errexit
 void fn_1_2BB1B4(void* stream, const char* fmt, ...);    // fprintf
 void* fn_1_2BB1A4(const char* path, const char* mode, void* stream); // freopen (NULL = standard stream)
-void* calloc(u32 n, u32 size);
+void* fn_1_236CD0(u32 size, s32 align);                  // retail allocator (calloc slot)
 char* strncat(char* dst, const char* src, u32 n);
 char* strncpy(char* dst, const char* src, u32 n);
 }
@@ -259,7 +259,7 @@ extern "C" void fn_1_2C6A80(const char* command) {
         fn_1_2C4BF0(s, &t);
       }
       if (start < t) {
-        void* feas = calloc((u32)(t - start + 1), 1);
+        void* feas = fn_1_236CD0((u32)(t - start + 1), 0x12);
         QPTR(O_feasible_string) = feas;
         if (!feas) {
           FPRINTF("qhull error: insufficient memory for 'Hn,n,n'\n");
