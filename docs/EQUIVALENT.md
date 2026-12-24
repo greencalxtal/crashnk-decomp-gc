@@ -5878,3 +5878,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8012efc0.cpp` | `fn_8012F210` | 456 | 78.1 | switch layout and float register allocation; same wrap modes |
 | `ig/ig_8012efc0.cpp` | `fn_8012F3D8` | 108 | 81.7 | register allocation in the binary search |
 | `ig/ig_8012fbe0.cpp` | `fn_8012FC9C` | 120 | 99.3 | operand order of the final 64-bit add |
+| `cri/cri_801d2dcc.cpp` | `fn_801D2DCC` | 1268 | 48.9 | loop unrolling and inlined slot setup differ |
+| `cri/cri_801d2dcc.cpp` | `fn_801D32C0` | 440 | 66.1 | division expression order and register allocation and scheduling |
+| `cri/cri_801d2dcc.cpp` | `fn_801D3478` | 500 | 58.0 | register allocation and scheduling |
+| `cri/cri_801d2dcc.cpp` | `fn_801D366C` | 1996 | 60.9 | struct copies, inlining and register allocation and scheduling |

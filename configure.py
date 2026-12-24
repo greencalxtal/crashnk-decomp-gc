@@ -900,6 +900,7 @@ config.libs = [
             Equivalent("cri/cri_801b7bd4.cpp"),
             Equivalent("cri/cri_801d1d80.cpp"),
             Equivalent("cri/cri_801d1da0.cpp"),
+            Equivalent("cri/cri_801d2dcc.cpp"),
             Equivalent("cri/cri_801de318.cpp"),
             Equivalent("cri/cri_801dee8c.cpp"),
             Equivalent("cri/cri_801a50c8.cpp"),
