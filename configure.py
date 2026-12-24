@@ -1014,6 +1014,7 @@ config.libs = [
             Equivalent("cri/cri_8019c5cc.cpp"),
             Object(Matching, "cri/cri_8019c64c.cpp"),
             Object(Matching, "cri/cri_8019c65c.cpp"),
+            Object(Matching, "cri/cri_8019d3a8.cpp"),
             Object(Matching, "cri/cri_8019d5c0.cpp"),
             Equivalent("cri/cri_8019d5cc.cpp"),
             Equivalent("cri/cri_8019d818.cpp"),

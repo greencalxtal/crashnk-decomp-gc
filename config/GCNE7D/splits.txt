@@ -13941,6 +13941,9 @@ main/twins/t_8019c654.cpp:
 cri/cri_8019c65c.cpp:
 	.text       start:0x8019C65C end:0x8019C668
 
+cri/cri_8019d3a8.cpp:
+	.text       start:0x8019D3A8 end:0x8019D494
+
 main/twins/t_8019d5b8.cpp:
 	.text       start:0x8019D5B8 end:0x8019D5C0
 
