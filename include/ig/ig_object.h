@@ -148,7 +148,10 @@ public:
     igU8        _abstract;       /* +0x1A: first argument of the builder */
     igU8        _1B[0x20 - 0x1B];
     igU32       _20;             /* +0x20: second argument of fn_80058F80 */
-    igU32       _flags;          /* +0x24: 1 = parent set, 2 = fields done, 4 = ready, 8 = building */
+    union {
+        igU32   _flags;          /* +0x24: 1 = parent set, 2 = fields done, 4 = ready, 8 = building */
+        igU32   _24;             /* old name, still used by src/ig/ig_800fcb18.cpp */
+    };
     igMetaList* _fields;         /* +0x28 */
     igS32       _instanceCount;  /* +0x2C */
     igMetaList* _instances;      /* +0x30 */
