@@ -5499,3 +5499,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013e848.cpp` | `fn_8013E848` | 120 | 50.2 | retail keeps the table base in r31 and the count in r29 (frame 0x20, _savegpr_29); the C variants tried (base local first or after meta) gave register swaps and a different frame; equivalent C |
 | `rel/rel_281954.cpp` | `fn_1_281954` | 1568 | 37.1 | compiled code is 392 insns vs retail 344 (different stack layout and float scheduling; no match attempt spent); diffcheck is untestable (paired singles), equivalence checked by tracing the asm: kind 0 vertex-fan test, kind 1 shared-edge test |
 | `auto/tu_1322a0.cpp` | `fn_1_1322A0` | 7444 | 67.9 | same key/value logic and call order as retail; retail keeps the key table base in r31 and the args in r27-r31, ours reloads lbl+off per lookup (register allocation and scheduling differ, 1823 vs 1861 insns); not chased |
+| `auto/tu_0341a8.cpp` | `fn_1_341A8` | 60 | 86.0 | lis/addi register picks (r4/r5) for the two symbol halves differ, same stores in the same order |
+| `auto/tu_034f94.cpp` | `fn_1_34F94` | 500 | 23.1 | bit loop replaces the retail byte-wise copy and bswap; same value, sign bit and stream position |
+| `auto/tu_034250.cpp` | `fn_1_34250` | 44 | 77.7 | the retail sign-bit trick (subfc/subfe) is written as a plain compare; same -1/0/1 result |
+| `auto/tu_034250.cpp` | `fn_1_3427C` | 3340 | 61.7 | control flow and stack slots follow the asm, but register allocation and the 10-arg call setup differ; same calls and stream reads |
