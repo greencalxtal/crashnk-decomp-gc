@@ -77,6 +77,11 @@ char* fn_801AF4F8(unsigned int size, int extra) {
         return 0;
     }
     memset(e, 0, 0x90);
+    *(int*)(e + 0x4) = 0;
+    *(int*)(e + 0x8) = 0;
+    *(int*)(e + 0xC) = 0;
+    *(int*)(e + 0x28) = 0;
+    *(int*)(e + 0x34) = 0;
     *(int*)(e + 0x24) = 1;
     unsigned int buf = (size + 0x1F) & ~0x1FU;
     *(unsigned int*)(e + 0x38) = buf;
