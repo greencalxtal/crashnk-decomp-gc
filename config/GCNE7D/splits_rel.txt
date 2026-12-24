@@ -2441,7 +2441,10 @@ rel/rel_45734.cpp:
 	.text       start:0x00045734 end:0x00045790
 
 auto/tu_045790.cpp:
-	.text       start:0x00045790 end:0x00046938
+	.text       start:0x00045790 end:0x00045CA4
+
+auto/tu_045ca4.cpp:
+	.text       start:0x00045CA4 end:0x00046938
 
 rel/twins/t_046938.cpp:
 	.text       start:0x00046938 end:0x0004698C

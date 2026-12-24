@@ -6858,3 +6858,18 @@ near zero even for identical instruction sequences.
 | `auto/tu_0f3938.cpp` | `fn_1_F3938` | 472 | 95.3 | register allocation and load order in conversions |
 | `auto/tu_0f3938.cpp` | `fn_1_F3B10` | 288 | 97.4 | register allocation and load order |
 | `auto/tu_0f3938.cpp` | `fn_1_F3DB8` | 472 | 93.1 | register allocation and load order, vector copies |
+| `auto/tu_043154.cpp` | `fn_1_43154` | 188 | 90.2 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_043154.cpp` | `fn_1_43210` | 312 | 80.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_043154.cpp` | `fn_1_43390` | 276 | 99.1 | register choice and scheduling |
+| `auto/tu_0434d4.cpp` | `fn_1_434D4` | 72 | 96.7 | scheduling of the flag computation |
+| `auto/tu_0434d4.cpp` | `fn_1_4354C` | 528 | 93.2 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_0434d4.cpp` | `fn_1_4375C` | 660 | 85.0 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_0434d4.cpp` | `fn_1_43A30` | 288 | 71.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_044fa8.cpp` | `fn_1_44FA8` | 644 | 98.9 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs; last return is a ternary in retail |
+| `auto/tu_044fa8.cpp` | `fn_1_4522C` | 212 | 87.9 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_044fa8.cpp` | `fn_1_453A4` | 444 | 37.5 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs |
+| `auto/tu_044fa8.cpp` | `fn_1_45560` | 148 | 82.3 | boolean materialisation and base register differ |
+| `auto/tu_044fa8.cpp` | `fn_1_455F4` | 132 | 80.3 | boolean materialisation and base register differ |
+| `auto/tu_045790.cpp` | `fn_1_45790` | 740 | 72.2 | base-class vtable store (lbl_1_data_2034) omitted, overwritten at once by the derived one; slot stores folded to constant offsets |
+| `auto/tu_045790.cpp` | `fn_1_45AF4` | 280 | 93.4 | register allocation differs |
+| `auto/tu_043c0c.cpp` | `fn_1_43C0C` | 1496 | 71.0 | retail keeps the data-table base in a saved register, GC/2.7 rematerialises it at each use; register allocation differs; request blocks built with different stack layout |
