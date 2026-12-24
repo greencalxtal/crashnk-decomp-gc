@@ -6276,9 +6276,9 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e242c.cpp` | `MwsfdCrePrm` | 448 | 89.7 | register allocation and order of the size sum |
 | `cri/cri_801e242c.cpp` | `fn_801E29B0` | 328 | 95.9 | register allocation of the two data bases |
 | `cri/cri_801e242c.cpp` | `fn_801E2BDC` | 676 | 84.0 | register allocation, data base addressing and scheduling of the inlined init |
-| `cri/cri_801e2eb4.cpp` | `fn_801E2F10` | 280 | 97.7 | one extra instruction in the data base materialisation |
-| `cri/cri_801e2eb4.cpp` | `fn_801E3178` | 644 | 95.4 | data base and inlined pause/start address materialisation |
-| `cri/cri_801e2eb4.cpp` | `fn_801E33FC` | 648 | 92.3 | data base and inlined pause/start address materialisation |
-| `cri/cri_801e2eb4.cpp` | `fn_801E3684` | 696 | 87.8 | data base and inlined pause/start address materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E2F10` | 280 | 97.0 | instruction selection around the two data base offsets |
+| `cri/cri_801e2eb4.cpp` | `fn_801E3178` | 644 | 95.2 | data base and inlined pause/start address materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E33FC` | 648 | 92.1 | data base and inlined pause/start address materialisation |
+| `cri/cri_801e2eb4.cpp` | `fn_801E3684` | 696 | 88.4 | data base and inlined pause/start address materialisation |
 | `cri/cri_801e3d40.cpp` | `fn_801E3E7C` | 164 | 73.2 | register allocation and stmw/stw choice |
 | `cri/cri_801e5890.cpp` | `fn_801E5890` | 364 | 8.3 | retail reloads a[] after every store with a different FP schedule; same products and store order |

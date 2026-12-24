@@ -114,7 +114,11 @@ static inline void mw_pause(void* obj, int sw) {
     }
     if (fn_801D5FFC(dec, sw) != 0) {
         fn_801E2AF8(-0x136);
-        fn_801DF184(tbl + 0xAC, sw == 1 ? tbl + 0xD0 : tbl + 0xD4);
+        const char* mode = tbl + 0xD4;
+        if (sw == 1) {
+            mode = tbl + 0xD0;
+        }
+        fn_801DF184(tbl + 0xAC, mode);
     }
     fn_801E49D4((char*)obj + 0x1EC, sw);
     S8AT(obj, 0x72) = sw;
