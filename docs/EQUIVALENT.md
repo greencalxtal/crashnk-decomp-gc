@@ -6447,3 +6447,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a23f8.cpp` | `fn_1_A23F8` | 216 | 86.3 | string search loop layout differs |
 | `auto/tu_0a23f8.cpp` | `fn_1_A24D0` | 100 | 99.6 | scheduling differs |
 | `auto/tu_0a23f8.cpp` | `fn_1_A2534` | 92 | 99.6 | scheduling differs |
+| `auto/tu_0a12b4.cpp` | `fn_1_A12B4` | 268 | 73.3 | register allocation and order of the vtable calls differ |
+| `auto/tu_0a12b4.cpp` | `fn_1_A13C0` | 264 | 81.0 | order of the vtable calls and register use differ |
+| `auto/tu_0a12b4.cpp` | `fn_1_A1538` | 416 | 89.4 | call order and register use differ, same calls and buffers |
