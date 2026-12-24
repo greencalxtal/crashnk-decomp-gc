@@ -586,7 +586,8 @@ Findings:
 | `fn_80197FAC` / `fn_80198088` | `GBAKey.c` | file name in an assert macro, no method name; two functions share it |
 | `fn_801A8300` / `fn_801A8360` / `fn_801A8444` / `fn_801A84A4` / `fn_801A8AD0` / `fn_801A8B30` / `fn_801AC328`... | `E0092912:handl is null.` etc. | CRI asserts without a function-name prefix, one string shared by many functions |
 | `fn_801AED68` / `fn_801DF80C` | `SFXZ` / `SFXINFE` / `SFXINFS` | CRI chunk tags, no function name |
-| `fn_8019D818` / `fn_801CC768` | `(c)CRI` | copyright banner, shared by two functions |
+| `fn_8019D818` | `(c)CRI` | not a banner: `strlen` of this string feeds a size rounded up to a multiple of arg3 (`bl strlen`, `divwu`, `mullw`, `subf`) |
+| `fn_801CC768` | `(c)CRI` | copyright banner per an earlier note, not re-checked against asm |
 | `fn_801DDD9C` | `SofdecStream` | class name only (pending PS2 transfer) |
 | `fn_801DF680` | `CRITAGE` / `CRITAGS` | chunk tags |
 | REL `fn_1_X001DB8EC` (+23 like it) | class-name string refs (vvCarSmoke, vvScalableLightSet, vvRocketTrail, igSwitch, ...) | these are the `<Class>_getMetaObject` *companions* (meta-field/callback helpers, same shape as DOL `fn_801181B0`): they call `fn_80056B18`/`fn_800566BC`/`fn_80056674`/`fn_80056738` instead of `fn_80057240`; the getMetaObject functions themselves were already named in round 1 |
@@ -777,7 +778,7 @@ Naming conventions applied (198 symbols):
 | `fn_80197FAC` | `.text:0x80197FAC` | `0xDC` | GBAKey.c | — |
 | `fn_80198088` | `.text:0x80198088` | `0xA8` | GBAKey.c | — |
 | `fn_80198FA8` | `.text:0x80198FA8` | `0x1FC` | Can not decode this file format.<br>E03010901 ADXB_DecodeHeader:  | — |
-| `fn_8019D818` | `.text:0x8019D818` | `0x9C` | (c)CRI | — |
+| `fn_8019D818` | `.text:0x8019D818` | `0x9C` | (c)CRI | — (not a banner: size helper, see the rejected-candidates table) |
 | `fn_801A16DC` | `.text:0x801A16DC` | `0x218` | E02110501 adxstmf_stat_exec: can't open  | — |
 | `fn_801A2DB8` | `.text:0x801A2DB8` | `0x150` | E02080846 ADXT_Pause: parameter error | — |
 | `fn_801A2F08` | `.text:0x801A2F08` | `0x3C` | E02080843 ADXT_GetErrCode: parameter error | — |
