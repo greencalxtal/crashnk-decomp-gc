@@ -5786,3 +5786,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e5598.cpp` | `fn_800E5598` | 112 | 99.3 | register allocation around the lazy overflow flag |
 | `ig/ig_800e5598.cpp` | `fn_800E5608` | 316 | 62.1 | same pool initialisation, base-relative addressing and register allocation differ |
 | `ig/ig_800e5780.cpp` | `fn_800E5780` | 44 | 99.1 | register allocation |
+| `ig/ig_800e57f0.cpp` | `fn_800E57F0` | 316 | 95.4 | scheduling of the statistics snapshot copy |
+| `ig/ig_800e57f0.cpp` | `fn_800E592C` | 480 | 91.6 | same cases and arithmetic, address materialisation and block layout differ |
+| `ig/ig_800e57f0.cpp` | `fn_800E5B0C` | 128 | 81.6 | same token widening, retail keeps the masked token in r6 |
+| `ig/ig_800e57f0.cpp` | `fn_800E5BC4` | 72 | 94.2 | register allocation |
+| `ig/ig_800e57f0.cpp` | `fn_800E5C0C` | 156 | 97.3 | register allocation |
