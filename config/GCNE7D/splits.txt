@@ -9360,6 +9360,9 @@ ig/igMeta_800F44B0.cpp:
 main/twins/t_800f45d4.cpp:
 	.text       start:0x800F45D4 end:0x800F4620
 
+ig/ig_800f4620.cpp:
+	.text       start:0x800F4620 end:0x800F4854
+
 main/twins/t_800f4854.cpp:
 	.text       start:0x800F4854 end:0x800F4864
 
