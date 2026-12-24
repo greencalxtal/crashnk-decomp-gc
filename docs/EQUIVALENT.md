@@ -6094,3 +6094,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ae648.cpp` | `fn_801AEC3C` | 48 | 98.3 | counter init; branch layout differs |
 | `cri/cri_801ae648.cpp` | `fn_801AEC6C` | 44 | 72.3 | half-size arithmetic in C; codegen differs |
 | `cri/cri_801ae648.cpp` | `fn_801AEC98` | 128 | 43.1 | half-size arithmetic in C; codegen differs |
+| `cri/cri_801aed30.cpp` | `fn_801AED38` | 48 | 15.8 | two-output read; codegen differs |
+| `cri/cri_801aed30.cpp` | `fn_801AED68` | 156 | 64.7 | tag pair lookup via fn_801AB114; codegen differs |
