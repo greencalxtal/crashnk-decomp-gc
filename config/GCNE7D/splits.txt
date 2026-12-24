@@ -12253,6 +12253,9 @@ main/twins/t_8014cab8.cpp:
 ig/ig_8014cb04.cpp:
 	.text       start:0x8014CB04 end:0x8014CC5C
 
+ig/ig_8014cc5c.cpp:
+	.text       start:0x8014CC5C end:0x8014CE08
+
 main/twins/t_8014ce08.cpp:
 	.text       start:0x8014CE08 end:0x8014CE30
 
