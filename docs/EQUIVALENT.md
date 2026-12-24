@@ -6742,3 +6742,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
+| `cri/cri_801cb470.cpp` | `fn_801CB470` | 332 | 78.0 | register allocation / scheduling only |
+| `cri/cri_801cb470.cpp` | `fn_801CB5E8` | 96 | 99.0 | register allocation / scheduling only |

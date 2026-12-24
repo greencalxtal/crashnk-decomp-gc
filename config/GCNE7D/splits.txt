@@ -14914,6 +14914,9 @@ cri/cri_801cb300.cpp:
 main/twins/t_801cb3d0.cpp:
 	.text       start:0x801CB3D0 end:0x801CB470
 
+cri/cri_801cb470.cpp:
+	.text       start:0x801CB470 end:0x801CB648
+
 main/twins/t_801cb648.cpp:
 	.text       start:0x801CB648 end:0x801CB650
 
