@@ -11994,8 +11994,14 @@ main/twins/t_8014ce30.cpp:
 main/twins/t_8014cf54.cpp:
 	.text       start:0x8014CF54 end:0x8014CFB0
 
+ig/ig_8014cfb0.cpp:
+	.text       start:0x8014CFB0 end:0x8014D15C
+
 main/twins/t_8014d15c.cpp:
 	.text       start:0x8014D15C end:0x8014D16C
+
+ig/ig_8014d16c.cpp:
+	.text       start:0x8014D16C end:0x8014D228
 
 main/twins/t_8014d228.cpp:
 	.text       start:0x8014D228 end:0x8014D250
@@ -12006,8 +12012,14 @@ main/twins/t_8014d250.cpp:
 main/twins/t_8014d374.cpp:
 	.text       start:0x8014D374 end:0x8014D3C0
 
+ig/ig_8014d3c0.cpp:
+	.text       start:0x8014D3C0 end:0x8014D4A8
+
 main/twins/t_8014d4a8.cpp:
 	.text       start:0x8014D4A8 end:0x8014D4F8
+
+ig/ig_8014d4f8.cpp:
+	.text       start:0x8014D4F8 end:0x8014D6C4
 
 main/twins/t_8014d6c4.cpp:
 	.text       start:0x8014D6C4 end:0x8014D6EC
@@ -12018,8 +12030,17 @@ main/twins/t_8014d6ec.cpp:
 main/twins/t_8014d810.cpp:
 	.text       start:0x8014D810 end:0x8014D86C
 
+ig/ig_8014d86c.cpp:
+	.text       start:0x8014D86C end:0x8014DAD4
+
+ig/ig_8014dad4.cpp:
+	.text       start:0x8014DAD4 end:0x8014DCC8
+
 main/twins/t_8014dcc8.cpp:
 	.text       start:0x8014DCC8 end:0x8014DD18
+
+ig/ig_8014dd18.cpp:
+	.text       start:0x8014DD18 end:0x8014DDD4
 
 main/twins/t_8014ddd4.cpp:
 	.text       start:0x8014DDD4 end:0x8014DDFC
@@ -12029,6 +12050,9 @@ main/twins/t_8014ddfc.cpp:
 
 main/twins/t_8014df20.cpp:
 	.text       start:0x8014DF20 end:0x8014DF6C
+
+ig/ig_8014df6c.cpp:
+	.text       start:0x8014DF6C end:0x8014E074
 
 main/twins/t_8014e074.cpp:
 	.text       start:0x8014E074 end:0x8014E084
@@ -12048,6 +12072,9 @@ main/twins/t_8014e260.cpp:
 main/twins/t_8014e2ac.cpp:
 	.text       start:0x8014E2AC end:0x8014E2CC
 
+ig/ig_8014e2cc.cpp:
+	.text       start:0x8014E2CC end:0x8014E394
+
 main/twins/t_8014e394.cpp:
 	.text       start:0x8014E394 end:0x8014E3BC
 
@@ -12059,6 +12086,9 @@ main/twins/t_8014e4e0.cpp:
 
 main/twins/t_8014e52c.cpp:
 	.text       start:0x8014E52C end:0x8014E5F8
+
+ig/ig_8014e5f8.cpp:
+	.text       start:0x8014E5F8 end:0x8014E7E4
 
 ig/ig_8014e7e4.cpp:
 	.text       start:0x8014E7E4 end:0x8014EB90
