@@ -51,7 +51,7 @@ extern "C" void fn_1_179B38(void* a, s32 b, u32 c, void* d, s32 e, ...);
 extern "C" u8 fn_1_179E94(void* a, s32 b, u32 c);
 extern "C" s32 fn_1_68BBC(void* mgr, void* name, const char* kind, s32 a, s32 b, s32 c, s32 d, void (*cb)(void*, s32));
 extern "C" void fn_1_69100(void* mgr, s32 a);
-extern "C" void fn_1_6DD8(void* mgr, void* name, void** vtable, s32 a, s32 b, void* cb, void* obj, s32 c);
+extern "C" void fn_1_6DD8(void* mgr, void* name, void** vtable, s32 a, s32 b, void* cb, void* obj, s32 c, s32 d);
 extern "C" void*** fn_1_6EE4(void* mgr, void* p);
 extern "C" s32 fn_1_AAAC0(void* self, void* buf);
 extern "C" void* fn_1_AE5EC(s32 a);
@@ -154,7 +154,7 @@ extern "C" void fn_1_AA1EC(s32 arg0, void** arg1) {
     {
         s32 one = 1;
         (void)one;
-        fn_1_6DD8(lbl_1_bss_E78, name, arg1, 0, 0, (void*)&fn_1_ABBC8, (void*)arg1, 0);
+        fn_1_6DD8(lbl_1_bss_E78, name, arg1, 0, 0, (void*)&fn_1_ABBC8, (void*)arg1, 0, 1);
     }
 }
 

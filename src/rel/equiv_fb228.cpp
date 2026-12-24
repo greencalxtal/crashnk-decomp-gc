@@ -34,7 +34,7 @@ extern "C" s32 fn_1_136A10(void* a, s32 b);
 extern "C" void fn_1_179630(void* a, s32 b);
 extern "C" s32 fn_1_179780(void* a, s32 row, s32 col);
 extern "C" f32 fn_1_1798B0(void* a, s32 b, s32 c);
-extern "C" void fn_1_6DD8(void* mgr, void* name, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f);
+extern "C" void fn_1_6DD8(void* mgr, void* name, s32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern "C" void* fn_1_6EE4(void* mgr, void* name, void* out);
 extern "C" void fn_1_EA2F4(void* self, void* name, void* value);
 extern "C" void fn_1_EA394(void* a, void* field);
@@ -46,7 +46,7 @@ extern "C" void fn_1_FB228(void) {
     s32 sp8;
     s32 r3 = fn_1_136A10(P(lbl_1_bss_730, 0x54), 1);
     sp8 = 0;
-    fn_1_6DD8(lbl_1_bss_E78, lbl_1_data_14C60, r3, 0, 0, 0, 0, 0);
+    fn_1_6DD8(lbl_1_bss_E78, lbl_1_data_14C60, r3, 0, 0, 0, 0, 0, 0);
 }
 
 extern "C" void fn_1_FB294(void* self) {
