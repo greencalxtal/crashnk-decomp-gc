@@ -7861,6 +7861,9 @@ main/twins/t_800ba950.cpp:
 main/twins/t_800baa6c.cpp:
 	.text       start:0x800BAA6C end:0x800BAAB8
 
+ig/ig_800baab8.cpp:
+	.text       start:0x800BAAB8 end:0x800BAB5C
+
 main/twins/t_800bab5c.cpp:
 	.text       start:0x800BAB5C end:0x800BAB6C
 
