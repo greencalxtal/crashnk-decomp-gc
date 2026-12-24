@@ -5434,3 +5434,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_13e134.cpp` | `fn_1_13E1B0` | 224 | 53.4 | retail is a jump table (jumptable_1_data_1B144), mwcc emits a compare chain for the same mapping; diffcheck same |
 | `auto/tu_13e134.cpp` | `fn_1_13E290` | 476 | 75.5 | the DVD argument setup and the 0x800 clamp are laid out differently; diffcheck same |
 | `auto/tu_13e134.cpp` | `fn_1_13E46C` | 816 | 63.1 | loop and branch layout differ; diffcheck is untestable (random record pointers segv), checked by reading the asm only |
+| `cri/cri_801e1628.cpp` | `fn_801E1628` | 256 | 66.4 | register allocation and branch layout differ from retail (66 % instruction match); same on diffcheck |
+| `cri/cri_801e1628.cpp` | `fn_801E1728` | 3332 | 65.0 | work-buffer planner, built from the asm with the call-side register noise of variadic fn_801DF184 and an unrolled 17-word copy loop instead of the lwzu/stwu pair; same on diffcheck |
