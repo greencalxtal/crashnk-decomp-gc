@@ -6437,3 +6437,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cbd90.cpp` | `fn_800CBD90` | 220 | 87.9 | loop shape and register allocation differ from retail bdnz copy |
 | `ig/ig_800cbfac.cpp` | `fn_800CBFAC` | 72 | 71.9 | loop and register allocation differ from retail ctr loop |
 | `ig/ig_800cbff4.cpp` | `fn_800CBFF4` | 96 | 59.1 | loop and register allocation differ from retail ctr loop |
+| `ig/ig_800cc0ec.cpp` | `fn_800CC0EC` | 224 | 85.0 | vtable call scheduling differs |

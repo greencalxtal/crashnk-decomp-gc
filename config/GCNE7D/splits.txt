@@ -8659,6 +8659,9 @@ ig/ig_800cbfac.cpp:
 ig/ig_800cbff4.cpp:
 	.text       start:0x800CBFF4 end:0x800CC054
 
+ig/ig_800cc0ec.cpp:
+	.text       start:0x800CC0EC end:0x800CC1CC
+
 main/twins/t_800cc6e4.cpp:
 	.text       start:0x800CC6E4 end:0x800CC74C
 
