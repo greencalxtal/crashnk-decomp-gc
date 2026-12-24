@@ -4,6 +4,8 @@
 typedef unsigned char u8;
 typedef unsigned long u32;
 
+extern char lbl_1_data_35B8[];
+extern char lbl_1_data_35C8[];
 extern char lbl_1_data_35F8[];
 
 struct Rec {
@@ -19,7 +21,9 @@ struct Rec {
 
 extern "C" void fn_1_29790(Rec* self, void* allocator) {
     self->allocator = allocator;
-    self->vtable = lbl_1_data_35F8;
+    self->vtable = lbl_1_data_35B8;
+    self->vtable = lbl_1_data_35C8;
     self->b08 = 2;
     self->w0c = 0;
+    self->vtable = lbl_1_data_35F8;
 }
