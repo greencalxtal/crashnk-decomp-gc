@@ -6762,3 +6762,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_136ee0.cpp` | `fn_1_136F08` | 24 | 50.0 | bool result written as a shift and mask, not the subfe sequence |
 | `auto/tu_136ee0.cpp` | `fn_1_136F20` | 184 | 68.5 | loop and control-bit mapping (r6 and 3) compiled differently from retail |
 | `auto/tu_136ee0.cpp` | `fn_1_136FD8` | 120 | 99.7 | loop and register choice differ from retail |
+| `auto/tu_1372d4.cpp` | `fn_1_1372D4` | 196 | 67.8 | block-header and lock sequence scheduled differently from retail |
