@@ -12536,6 +12536,9 @@ ig/ig_80147294.cpp:
 main/twins/t_80147320.cpp:
 	.text       start:0x80147320 end:0x80147330
 
+ig/ig_80147330.cpp:
+	.text       start:0x80147330 end:0x80147474
+
 main/twins/t_80147474.cpp:
 	.text       start:0x80147474 end:0x8014749C
 
