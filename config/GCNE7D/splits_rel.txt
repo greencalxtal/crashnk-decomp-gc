@@ -5493,7 +5493,10 @@ rel/twins/t_0b68a0.cpp:
 	.text       start:0x000B68A0 end:0x000B6908
 
 auto/tu_0b6908.cpp:
-	.text       start:0x000B6908 end:0x000B6E10
+	.text       start:0x000B6908 end:0x000B6BB8
+
+auto/tu_0b6bb8.cpp:
+	.text       start:0x000B6BB8 end:0x000B6E10
 
 rel/equiv_0b6e10.cpp:
 	.text       start:0x000B6E10 end:0x000B6EBC

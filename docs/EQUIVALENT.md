@@ -5673,3 +5673,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b6528.cpp` | `fn_1_B6528` | 296 | 0.0 | copy and branch layout differ from retail |
 | `auto/tu_0b6528.cpp` | `fn_1_B6650` | 244 | 7.0 | the scale and blend loops are scheduled differently (diffcheck same) |
 | `auto/tu_0b6774.cpp` | `fn_1_B6774` | 300 | 29.6 | paired-single prologue and sin/cos scheduling differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
+| `auto/tu_0b6908.cpp` | `fn_1_B6908` | 688 | 55.4 | paired-single saves and the sin/cos block differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
