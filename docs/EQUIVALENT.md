@@ -7005,3 +7005,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_046a7c.cpp` | `fn_1_46CE0` | 136 | 70.1 | sth width and table setup order differ, same effects |
 | `auto/tu_046df4.cpp` | `fn_1_46DF4` | 140 | 67.7 | reset order differs, same stores and calls |
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
+| `auto/tu_0d07d4.cpp` | `fn_1_D07F8` | 952 | 15.4 | launch: solves the parabola v90*t^2+va0*t+vb0 to the target; retail keeps many dead stack vector copies and saves f23-f31 in a realigned frame |
+| `auto/tu_0d07d4.cpp` | `fn_1_D0BB0` | 1256 | 36.0 | per-frame flight then fall with ground ray cast; same dead stack copies and realigned frame, not reproduced |
