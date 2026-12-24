@@ -8764,6 +8764,9 @@ main/twins/t_800e051c.cpp:
 main/twins/t_800e0520.cpp:
 	.text       start:0x800E0520 end:0x800E0530
 
+ig/ig_800e0530.cpp:
+	.text       start:0x800E0530 end:0x800E0664
+
 main/twins/t_800e0664.cpp:
 	.text       start:0x800E0664 end:0x800E0688
 
