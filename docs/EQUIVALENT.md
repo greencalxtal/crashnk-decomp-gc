@@ -6444,3 +6444,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a1e5c.cpp` | `fn_1_A2004` | 176 | 98.5 | scheduling of the calls differs |
 | `auto/tu_0a20f8.cpp` | `fn_1_A20F8` | 156 | 99.5 | scheduling of the calls differs |
 | `auto/tu_0a20f8.cpp` | `fn_1_A2194` | 324 | 92.8 | loop structure and register use differ |
+| `auto/tu_0a23f8.cpp` | `fn_1_A23F8` | 216 | 86.3 | string search loop layout differs |
+| `auto/tu_0a23f8.cpp` | `fn_1_A24D0` | 100 | 99.6 | scheduling differs |
+| `auto/tu_0a23f8.cpp` | `fn_1_A2534` | 92 | 99.6 | scheduling differs |
