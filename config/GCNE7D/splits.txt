@@ -14276,14 +14276,23 @@ ig/ig_801ab860.cpp:
 cri/cri_801ab994.cpp:
 	.text       start:0x801AB994 end:0x801AC554
 
+cri/cri_801ac554.cpp:
+	.text       start:0x801AC554 end:0x801ACD04
+
 main/twins/t_801acd04.cpp:
 	.text       start:0x801ACD04 end:0x801ACD18
+
+cri/cri_801acd18.cpp:
+	.text       start:0x801ACD18 end:0x801ACD90
 
 main/twins/t_801acd90.cpp:
 	.text       start:0x801ACD90 end:0x801ACDA4
 
 main/twins/t_801acda4.cpp:
 	.text       start:0x801ACDA4 end:0x801ACDE4
+
+cri/cri_801acde4.cpp:
+	.text       start:0x801ACDE4 end:0x801ACDF4
 
 main/twins/t_801acdf4.cpp:
 	.text       start:0x801ACDF4 end:0x801ACE04
