@@ -13172,6 +13172,9 @@ sdk/card/CARDUnlock.c:
 	.data       start:0x8022C060 end:0x8022C1C0
 	.sdata      start:0x80297490 end:0x80297494
 
+sdk/sdk_80187b64.cpp:
+	.text       start:0x80187B64 end:0x8018844C
+
 sdk/card/CARDCheck.c:
 	.text       start:0x8018844C end:0x80189388
 

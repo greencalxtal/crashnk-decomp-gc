@@ -5858,3 +5858,8 @@ near zero even for identical instruction sequences.
 | `ig/ig_800e47cc.cpp` | `fn_800E4834` | 48 | 81.9 | four colour float copy; mwcc schedules the loads and stores in its own order (f0 for every value, retail alternates f1/f0) |
 | `ig/ig_800e47cc.cpp` | `fn_800E4864` | 36 | 75.9 | four colour float copy back; same schedule difference as fn_800E4834 |
 | `ig/ig_800e47cc.cpp` | `fn_800E48C0` | 444 | 37.4 | fog flush: same colour bytes, near/far selection and GXSetFog calls; mwcc schedules the fctiwz/stack stores and matrix loads differently (98 vs 111 instructions) and the branch tree is restructured |
+| `sdk/sdk_80187b64.cpp` | `EraseCallback` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
+| `sdk/sdk_80187b64.cpp` | `__CARDAllocBlock` | 280 | 85.6 | register allocation and loop block layout differ from retail (same logic) |
+| `sdk/sdk_80187b64.cpp` | `__CARDFreeBlock` | 156 | 98.8 | register allocation swaps r8/r9 in the free loop (same logic) |
+| `sdk/sdk_80187b64.cpp` | `fn_801882C0` | 200 | 54.6 | register allocation of the __CARDWrite argument setup differs from retail (same calls and values) |
+| `sdk/sdk_80187b64.cpp` | `__CARDUpdateDir` | 196 | 93.7 | register allocation differs (r30/r31, r5/r6) (same logic) |
