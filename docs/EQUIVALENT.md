@@ -7352,3 +7352,19 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b7db4.cpp` | `fn_1_B810C` | 368 | 54.4 | no branch missing: the early return 1 and the final less-than (mfcr/srwi) are there; retail is longer by dead stack copies and frsp |
 | `auto/tu_0b7db4.cpp` | `fn_1_B827C` | 1288 | 49.4 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; the unused fn_800A9EA4 output and the 0x3C==5 branch are kept |
 | `auto/tu_0b7db4.cpp` | `fn_1_B8784` | 1564 | 50.0 | paired singles keep diffcheck out; compared with the asm branch by branch: same calls, loads and stores, retail extra code is dead stack copies and the aligned frame; near, node==-1 search loop and hit branches and the B810C/B7DB4 loop are all present |
+| `cri/cri_801a23ac.cpp` | `fn_801A23AC` | 92 | 86.1 | measured: 21 of 23 retail instructions equal, 2 in opcode, 2 extra; diffcheck same |
+| `cri/cri_801a23ac.cpp` | `fn_801A2408` | 772 | 86.6 | measured: 130 of 193 retail instructions equal, 22 differ in registers, 23 in operands, 8 in opcode, 9 extra, 10 missing; diffcheck same |
+| `cri/cri_801a23ac.cpp` | `fn_801A270C` | 700 | 86.8 | measured: 131 of 175 retail instructions equal, 13 differ in registers, 17 in operands, 6 in opcode, 9 extra, 8 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_Pause` | 336 | 93.0 | measured: 70 of 84 retail instructions equal, 8 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `fn_801A2F44` | 184 | 87.4 | measured: 29 of 46 retail instructions equal, 5 differ in registers, 7 in operands, 4 in opcode, 2 extra, 1 missing; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_SetOutVol` | 92 | 99.1 | measured: 20 of 23 retail instructions equal, 3 differ in registers; diffcheck same |
+| `cri/cri_801a2db8.cpp` | `ADXT_GetOutPan` | 68 | 99.4 | measured: 16 of 17 retail instructions equal, 1 differ in registers; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A079C` | 560 | 66.1 | measured: 75 of 140 retail instructions equal, 28 differ in registers, 15 in operands, 10 in opcode, 10 extra, 12 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A09CC` | 668 | 70.2 | measured: 49 of 167 retail instructions equal, 59 differ in registers, 27 in operands, 25 in opcode, 11 extra, 7 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0C68` | 576 | 79.5 | measured: 58 of 144 retail instructions equal, 42 differ in registers, 28 in operands, 11 in opcode, 8 extra, 5 missing; diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A0EA8` | 564 | 50.4 | shorter only because mwcc emits compact clamps; checked branch by branch (null predictor, both clamps, rounded /0x1249, -8..7, byte reset every per samples, nibble shift); diffcheck same |
+| `cri/cri_801a079c.cpp` | `fn_801A10DC` | 1224 | 60.0 | diffcheck cannot run it; compared with asm branch by branch (both passes with reset at i==0 and null check, peak, scale = clamp of (peak-1)/7+1 by lbl_8022D410, gain 32767/peak, quantise, predictor update) |
+| `cri/cri_801a29cc.cpp` | `fn_801A2A00` | 384 | 47.5 | retail has the get/clear/split/put/unget block twice, C loops twice over one copy; same calls and arguments, result (cnt1+cnt2)/blk*32 |
+| `cri/cri_801a29cc.cpp` | `fn_801A2B80` | 48 | 69.9 | measured: 9 of 12 retail instructions equal, 2 in operands, 1 in opcode, 3 extra; diffcheck same |
+| `cri/cri_801a29cc.cpp` | `fn_801A2BB0` | 148 | 90.2 | measured: 30 of 37 retail instructions equal, 6 in operands, 1 in opcode, 3 extra; diffcheck same |
+| `cri/cri_801a29cc.cpp` | `fn_801A2C4C` | 356 | 65.1 | measured: 58 of 89 retail instructions equal, 11 differ in registers, 9 in operands, 6 in opcode, 16 extra, 5 missing; diffcheck same |
