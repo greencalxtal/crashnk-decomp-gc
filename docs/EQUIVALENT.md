@@ -6021,3 +6021,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_04b37c.cpp` | `fn_1_4B730` | 420 | 32.3 | set_entry helper, mwcc orders the loop and the enable store differently |
 | `auto/tu_04b37c.cpp` | `fn_1_4B8D4` | 456 | 36.8 | set_entry helper plus fn_1_13A2DC buffer, stack layout and call order differ |
 | `auto/tu_04b37c.cpp` | `fn_1_4BA9C` | 452 | 33.3 | set_entry helper, flag select compiled as a branch instead of a cmov-like sequence |
+| `ig/ig_801428f4.cpp` | `fn_801428F4` | 356 | 80.4 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142A58` | 288 | 80.6 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142B78` | 208 | 78.2 | the kind switch is compared in another order than retail; register allocation differs (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142C48` | 340 | 70.4 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142D9C` | 248 | 78.5 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142E94` | 244 | 73.0 | register allocation differs from retail (same calls and stores) |
+| `ig/ig_801428f4.cpp` | `fn_80142F88` | 48 | 99.2 | vtable load uses r4 where retail uses r12 (same stores and call) |
+| `ig/ig_801428f4.cpp` | `fn_80142FB8` | 568 | 68.6 | the mode switch is compared in another order than retail; float register allocation differs (same calls and stores) |
