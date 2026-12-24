@@ -6100,3 +6100,20 @@ near zero even for identical instruction sequences.
 | `auto/tu_2e7aec.cpp` | `fn_1_2E84CC` | 252 | 97.7 | inlined set_new uses other registers |
 | `auto/tu_2e7aec.cpp` | `fn_1_2E85C8` | 72 | 98.9 | one register difference in the last load |
 | `auto/tu_2e7aec.cpp` | `fn_1_2E8610` | 724 | 90.3 | inlined set_new and set free use other registers |
+| `cri/cri_801d5c70.cpp` | `fn_801D5C70` | 136 | 98.4 | register allocation only |
+| `cri/cri_801d5c70.cpp` | `fn_801D5E7C` | 384 | 81.0 | pause step inlined; block layout differs |
+| `cri/cri_801d5c70.cpp` | `fn_801D5FFC` | 476 | 87.4 | same inlined pause step; block layout |
+| `cri/cri_801d5c70.cpp` | `fn_801D63F8` | 732 | 89.1 | inline recreate sequence; register allocation and exit paths |
+| `cri/cri_801d5c70.cpp` | `fn_801D66D4` | 124 | 93.0 | order of return value set |
+| `cri/cri_801d5c70.cpp` | `fn_801D6750` | 840 | 82.6 | same inline recreate and close; unrolled table clear differs |
+| `cri/cri_801d5c70.cpp` | `fn_801D6A98` | 116 | 86.4 | prologue scheduling and registers |
+| `cri/cri_801d5c70.cpp` | `fn_801D6B0C` | 116 | 83.9 | prologue scheduling and registers |
+| `cri/cri_801d5c70.cpp` | `fn_801D6B80` | 532 | 80.5 | store loop and scheduling differ |
+| `cri/cri_801d5c70.cpp` | `fn_801D6D94` | 328 | 57.9 | free-slot search not unrolled by this compile |
+| `cri/cri_801d7cc4.cpp` | `fn_801D7D20` | 196 | 54.8 | loop not unrolled the retail way |
+| `cri/cri_801d7cc4.cpp` | `fn_801D7DE4` | 40 | 94.0 | rlwinm instead of srwi on the boolean |
+| `cri/cri_801d7e2c.cpp` | `fn_801D7E70` | 336 | 72.4 | ring search register allocation and branch layout |
+| `cri/cri_801d7e2c.cpp` | `fn_801D7FC0` | 204 | 80.7 | inline push; registers |
+| `cri/cri_801d80a8.cpp` | `fn_801D80A8` | 640 | 81.0 | branch layout of inlined checks and divide sequence |
+| `cri/cri_801d80a8.cpp` | `fn_801D8328` | 408 | 85.8 | register allocation in inlined total calculation |
+| `cri/cri_801d80a8.cpp` | `fn_801D8510` | 144 | 83.2 | savegpr helper instead of individual stores |
