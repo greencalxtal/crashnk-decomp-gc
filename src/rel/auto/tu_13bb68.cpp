@@ -12,10 +12,10 @@ extern "C" void* fn_1_13BB68(void* self, void* heap, void* name) {
     *(void**)STR(self, 4) = lbl_1_data_1AFA0;
     *(void**)STR(self, 8) = name;
     *(u8*)STR(self, 0x38E) = 0;
-    I32(self, 0x390) = 0;
-    strcpy(STR(self, 0x28C), lbl_1_data_1AF90);
-    strcpy(STR(self, 0x30C), lbl_1_data_1AF90);
-    strcpy(STR(self, 0x20C), lbl_1_data_1AF90);
-    strcpy(STR(self, 0xC), lbl_1_data_1AF90);
+    ((VVFs*)self)->error = 0;
+    strcpy(((VVFs*)self)->prefix, lbl_1_data_1AF90);
+    strcpy(((VVFs*)self)->suffix, lbl_1_data_1AF90);
+    strcpy(((VVFs*)self)->cwd, lbl_1_data_1AF90);
+    strcpy(((VVFs*)self)->paths, lbl_1_data_1AF90);
     return self;
 }
