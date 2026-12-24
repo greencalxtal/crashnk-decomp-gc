@@ -7249,3 +7249,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_800bea10.cpp` | `fn_800BEA10` | 148 | 82.8 | untestable in the harness; both loops compared with the asm: little endian load, then (v>>1)|(v<<15) when *state==100, else the four rlwinm/rlwimi fields written as shifts and masks, stored big endian |
 | `ig/ig_800bea10.cpp` | `fn_800BEAA4` | 140 | 93.7 | measured: 21 of 35 retail instructions equal, 10 differ in registers, 4 in operands; diffcheck same |
 | `ig/ig_800bea10.cpp` | `fn_800BEB30` | 52 | 90.4 | measured: 9 of 13 retail instructions equal, 2 differ in registers, 1 in operands, 1 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BD25C` | 532 | 88.5 | measured: 79 of 133 retail instructions equal, 4 differ in registers, 43 in operands, 1 in opcode, 8 extra, 6 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BD470` | 156 | 71.3 | measured: 5 of 39 retail instructions equal, 17 differ in registers, 8 in operands, 7 in opcode, 2 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BD5A4` | 88 | 85.9 | measured: 19 of 22 retail instructions equal, 1 differ in registers, 1 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BD5FC` | 108 | 90.2 | measured: 25 of 27 retail instructions equal, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BD668` | 1016 | 56.4 | diffcheck DIFF is a harness artefact: harness artefact: both sides pass the same value 0x700040c0 to memcpy, only its symbol offset is printed differently |
+| `ig/ig_800bd25c.cpp` | `fn_800BDAA4` | 1232 | 34.1 | measured: 83 of 308 retail instructions equal, 48 differ in registers, 45 in operands, 107 in opcode, 40 extra, 25 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BDF74` | 860 | 86.4 | measured: 104 of 215 retail instructions equal, 59 differ in registers, 34 in operands, 12 in opcode, 7 extra, 6 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BE2D0` | 580 | 80.7 | measured: 109 of 145 retail instructions equal, 9 differ in registers, 12 in operands, 4 in opcode, 11 extra, 11 missing; diffcheck same |
+| `ig/ig_800bd25c.cpp` | `fn_800BE514` | 580 | 68.4 | untestable in the harness; compared with the asm: same calls in the same order (create, vt 0x50, fn_800CC054, nine stream writes with magic 0x312A57F2 and the packed bytes, pixel data, close, release of stream and object) |
+| `ig/ig_800bd25c.cpp` | `fn_800BE758` | 568 | 78.4 | measured: 54 of 142 retail instructions equal, 49 differ in registers, 24 in operands, 7 in opcode, 10 extra, 8 missing; diffcheck same |
