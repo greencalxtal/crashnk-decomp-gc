@@ -5783,3 +5783,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
 | `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
+| `auto/tu_110418.cpp` | `fn_1_110590` | 416 | 65.5 | same refcount sequence and calls as retail, mwcc register allocation differs (65 % bytes) |
+| `auto/tu_110418.cpp` | `fn_1_110730` | 908 | 56.2 | same calls and offsets as retail, but mwcc register allocation and the t-selected name pointer order differ (227 of 267 insns aligned); the first fn_1_68E30 call passes 0 for its 4th argument (retail leaves r6 unset) |
