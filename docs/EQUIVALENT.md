@@ -6379,3 +6379,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ce068.cpp` | `fn_800CE3E0` | 68 | 99.4 | r4 passed through, a call order difference |
 | `ig/ig_800ce068.cpp` | `fn_800CE424` | 296 | 19.6 | copy loop unrolled differently |
 | `ig/ig_800ce068.cpp` | `fn_800CE54C` | 40 | 59.0 | bounds compare order |
+| `ig/ig_800ce580.cpp` | `fn_800CE580` | 2368 | 66.2 | large sampler, operand order and spills differ |
+| `ig/ig_800ce580.cpp` | `fn_800CEEC0` | 628 | 73.7 | switch lowered as compare chain |
+| `ig/ig_800ce580.cpp` | `fn_800CF134` | 128 | 90.3 | refcount order |

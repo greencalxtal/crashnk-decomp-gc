@@ -8677,6 +8677,9 @@ main/twins/t_800cdea8.cpp:
 ig/ig_800ce068.cpp:
 	.text       start:0x800CE068 end:0x800CE580
 
+ig/ig_800ce580.cpp:
+	.text       start:0x800CE580 end:0x800CF1B4
+
 main/twins/t_800cf1b4.cpp:
 	.text       start:0x800CF1B4 end:0x800CF1BC
 
