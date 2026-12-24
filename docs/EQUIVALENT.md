@@ -5373,3 +5373,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014914c.cpp` | `fn_8014914C` | 148 | 74.6 | mwcc keeps the three vector floats in other registers than retail; same compares, stores and event call |
 | `ig/ig_8014914c.cpp` | `fn_801491E0` | 84 | 49.0 | mwcc orders the byte compare and store differently; same flag test, store and event call |
 | `ig/ig_80149274.cpp` | `fn_80149274` | 216 | 90.6 | the probe object vtable and ref stores are in the same order but retail frame and register use differ; same return and destruction |
+| `ig/ig_801494f4.cpp` | `fn_801494F4` | 264 | 77.3 | retail leaves a leftover lis value in r5 for fn_800ADC60 and the stack vector is placed differently; same calls and global init |
+| `ig/ig_801494f4.cpp` | `fn_801495FC` | 208 | 75.9 | stack temp and register order differ; same addRef, slot swap and release sequence |
