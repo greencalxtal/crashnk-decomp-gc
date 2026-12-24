@@ -5730,3 +5730,6 @@ near zero even for identical instruction sequences.
 | `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | Call to NULL read function is a string literal, not the retail label |
 | `png/png_80154224.cpp` | `png_default_read_data` | 92 | 99.6 | Read Error is a string literal, not the retail label |
 | `png/png_80154224.cpp` | `png_set_read_fn` | 132 | 87.9 | error strings are literals, not the retail labels |
+| `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
+| `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
+| `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
