@@ -6745,3 +6745,21 @@ near zero even for identical instruction sequences.
 | `auto/tu_06665c.cpp` | `fn_1_6665C` | 492 | 50.3 | mwcc keeps self in r29 and a savegpr frame where retail uses r30/r31 with stwu -0x10; the switch and the 3-call entry order match |
 | `ig/ig_800cc3d0.cpp` | `fn_800CC3D0` | 788 | 82.4 | register allocation and index-expression order in the tile loops |
 | `ig/ig_800cc870.cpp` | `fn_800CC870` | 468 | 95.5 | compiler folds the string base instead of keeping it in r31 |
+| `cri/cri_801d85a0.cpp` | `fn_801D85A0` | 140 | 96.4 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D862C` | 16 | 97.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D863C` | 144 | 96.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D86CC` | 172 | 97.1 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D8778` | 484 | 92.8 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D89AC` | 280 | 98.2 | register allocation and block layout |
+| `cri/cri_801d85a0.cpp` | `fn_801D8AC4` | 732 | 80.3 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EA0` | 64 | 82.8 | constant register and store scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EE0` | 192 | 97.9 | scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8FA0` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9018` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9090` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9108` | 108 | 59.5 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9174` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D91CC` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9224` | 64 | 99.1 | mullw/add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D9264` | 168 | 83.7 | table address register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D930C` | 16 | 97.5 | add operand order |
