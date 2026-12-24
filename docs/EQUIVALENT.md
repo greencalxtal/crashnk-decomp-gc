@@ -6278,3 +6278,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_07c768.cpp` | `fn_1_7CA80` | 828 | 78.1 | mwcc register allocation differs: same walks, erases and calls |
 | `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
 | `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
+| `auto/tu_074128.cpp` | `fn_1_74128` | 352 | 53.1 | same calls, offsets and state transitions as retail; mwcc orders the branches differently |
