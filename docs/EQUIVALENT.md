@@ -6744,3 +6744,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
 | `auto/tu_08a1fc.cpp` | `fn_1_8A1FC` | 108 | 62.2 | retail loads the three float constants through lis/lfs base pairs, ours reads the symbols directly; same stores |
 | `auto/tu_08a2ec.cpp` | `fn_1_8A2EC` | 84 | 77.1 | same calls and order, branch and vtable-call layout differs |
+| `auto/tu_08a414.cpp` | `fn_1_8A414` | 160 | 94.5 | reader and handle register allocation differs; same calls and stores |
+| `auto/tu_08a414.cpp` | `fn_1_8A4B4` | 48 | 99.0 | constant store order (li scheduling) differs; same stores |
