@@ -36,6 +36,7 @@ extern "C" {
 extern u8* lbl_1_bss_4604;
 extern void* lbl_1_bss_7178;
 extern char lbl_1_data_4F94[];
+extern const f32 lbl_1_rodata_14350;
 
 void* fn_1_1C4D6C(void);
 void fn_1_1B1AB0(s32 a, s32 b);
@@ -51,7 +52,7 @@ void fn_1_1BBC64(void* self, void* fn, s32 arg);
 extern "C" Screen* fn_1_3F378(Screen* self, void* mgr) {
     self->mgr = mgr;
     self->flag = 0;
-    self->time = 0.0f;
+    self->time = lbl_1_rodata_14350;
     void* scene = fn_1_1C4D6C();
     fn_1_1B1AB0(1, 0);
     fn_1_1BBAF8(scene, fn_1_10598(lbl_1_bss_4604).p, lbl_1_data_4F94);
