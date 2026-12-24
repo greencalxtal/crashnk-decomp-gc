@@ -5442,6 +5442,9 @@ _engine_lib["objects"] += [
     Equivalent("ig/ig_80149b3c.cpp"),
     Equivalent("ig/ig_80149e2c.cpp"),
     Equivalent("ig/ig_8014a2cc.cpp"),
+    Equivalent("ig/ig_800c7058.cpp"),
+    Equivalent("ig/ig_800c71e8.cpp"),
+    Equivalent("ig/ig_800c74c4.cpp"),
 ]
 config.reconfig_deps += [
     Path("tools") / "find_twins.py",
