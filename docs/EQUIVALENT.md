@@ -6429,3 +6429,18 @@ near zero even for identical instruction sequences.
 | `auto/tu_09cfd0.cpp` | `fn_1_9D110` | 1228 | 58.1 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; the arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C60/14C68 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
 | `auto/tu_09d7b4.cpp` | `fn_1_9D7B4` | 376 | 53.0 | retail keeps dead stack-temporary stores of the vector copies; arithmetic and calls match |
 | `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
+| `ig/ig_800ce068.cpp` | `fn_800CE068` | 888 | 71.0 | register and schedule order differs from retail |
+| `ig/ig_800ce068.cpp` | `fn_800CE3E0` | 68 | 99.4 | r4 passed through, a call order difference |
+| `ig/ig_800ce068.cpp` | `fn_800CE424` | 296 | 19.6 | copy loop unrolled differently |
+| `ig/ig_800ce068.cpp` | `fn_800CE54C` | 40 | 59.0 | bounds compare order |
+| `ig/ig_800ce580.cpp` | `fn_800CE580` | 2368 | 66.2 | large sampler, operand order and spills differ |
+| `ig/ig_800ce580.cpp` | `fn_800CEEC0` | 628 | 73.7 | switch lowered as compare chain |
+| `ig/ig_800ce580.cpp` | `fn_800CF134` | 128 | 90.3 | refcount order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF1C4` | 148 | 88.9 | order of release and clear |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF264` | 88 | 99.5 | argument register order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF2BC` | 176 | 45.5 | table index arithmetic order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF36C` | 248 | 77.5 | release order |
+| `ig/ig_800cf47c.cpp` | `fn_800CF494` | 448 | 72.6 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |
+| `ig/ig_800cf47c.cpp` | `fn_800CFAC4` | 568 | 71.1 | loop body scheduling |
