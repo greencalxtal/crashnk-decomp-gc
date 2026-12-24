@@ -327,6 +327,13 @@ class Image:
         return addr
 
 
+def alias_size(size, retail_size):
+    """Alias range length for a loaded copy: our size, clamped to the retail size
+    so a larger copy never covers the next retail function (the harness takes the
+    first matching alias, which would send its calls into our copy's tail)."""
+    return min(size, retail_size) if retail_size else size
+
+
 def is_retail_writable_data(name):
     return name in (".data", ".bss", ".sdata", ".sbss")
 
@@ -472,6 +479,8 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
                                        data[y.value:y.value + y.size]))
 
     # symbols for tokens and the tested functions
+    retail_sizes = {a: sz for a, sz, _ in world.syms}
+    alias_seen = set()
     for o in objs:
         for y in o.elf.symbols:
             if y.shndx in (E.SHN_UNDEF, E.SHN_ABS, E.SHN_COMMON) or y.type == E.STT_SECTION:
@@ -485,7 +494,10 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
                 img.functions[y.name] = addr
             if (s.is_exec and y.size and true_text(y.name) is not None
                     and (y.bind == E.STB_LOCAL or defs.get(y.name, (None, None))[1] is y)):
-                img.aliases.append((true_text(y.name), y.size, addr))
+                t = true_text(y.name)
+                if t not in alias_seen:  # the harness takes the first match anyway
+                    alias_seen.add(t)
+                    img.aliases.append((t, alias_size(y.size, retail_sizes.get(t)), addr))
     for name, addr in img.stubs.items():
         img.syms.append((addr, 32, name, "func"))
     img.syms.sort()
