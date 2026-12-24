@@ -7124,3 +7124,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_801960d4.cpp` | `fn_80196620` | 68 | 90.0 | same mtsr 7, MSR read with bits 0x30 cleared and call to fn_8019608C with the saved SDR1; only register choice differs, retail also sets an unused r5=0 |
 | `sdk/sdk_80196664.cpp` | `fn_801966B8` | 164 | 96.2 | same loop over 4 channels (delay, thread queue, param) and the same four init calls; only register assignment differs |
 | `sdk/sdk_80196664.cpp` | `fn_801967C0` | 144 | 99.9 | async request inlined, returns it if nonzero else fn_80197D84(chan); compare and branch layout differ only |
+| `auto/tu_0795fc.cpp` | `fn_1_795FC` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_0794b0.cpp` | `fn_1_794B0` | 260 | 99.1 | r4/r5 allocation differs; same iterator loop (mask/type filter, end test) counting each node |
+| `auto/tu_0797c4.cpp` | `fn_1_797C4` | 328 | 97.3 | address register order for lbl_1_bss_E78; same calls, rows, stores and release through the reader first word |
+| `auto/tu_079920.cpp` | `fn_1_79920` | 2124 | 90.0 | register allocation, shorter iterator/reload code; compared by branch: finish-time early return, two push_fronts, 17-slot fill, weighted pick from slot 16 down, removal from three lists, second pick below the first |
