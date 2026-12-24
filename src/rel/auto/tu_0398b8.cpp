@@ -1,4 +1,4 @@
-// REL unit .text 0x398B8..0x3A3D8 (Front end: menu logic, saves, network setup).
+// REL unit .text 0x398B8..0x3A494 (Front end: menu logic, saves, network setup).
 // fn_1_398B8 resets the node at self+0x158; fn_1_398F4/fn_1_3991C write the
 // global record at lbl_1_bss_B834; fn_1_39948 is the object factory (jump
 // table over 0x34 type codes, every case reads the allocator at
