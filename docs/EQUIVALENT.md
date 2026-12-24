@@ -5829,3 +5829,22 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d34b0.cpp` | `fn_800D3ECC` | 552 | 2.7 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
 | `ig/ig_800d34b0.cpp` | `fn_800D40F4` | 304 | 31.2 | same fmadds contraction in the sums |
 | `ig/ig_800d34b0.cpp` | `fn_800D4224` | 520 | 90.9 | emitter: same refcount, vtable and call order; stack scratch and register layout differ from retail |
+| `ig/ig_80112580.cpp` | `fn_80112580` | 192 | 84.6 | loop and register order differs (9 regions), equivalent |
+| `ig/ig_80112580.cpp` | `fn_80112640` | 180 | 80.8 | retail keeps the items pointer in r5 across the release call (register allocation) |
+| `ig/ig_80112580.cpp` | `fn_801126F4` | 28 | 59.3 | register assignment of count and items differs (2 regions), equivalent |
+| `ig/ig_80112580.cpp` | `fn_80112710` | 44 | 94.5 | inlined compare of the count emitted differently (1 region), equivalent |
+| `ig/ig_80112798.cpp` | `fn_80112798` | 188 | 73.6 | retail tests (obj+8) with addic. before the inner release and keeps r30 in a different register (2 full mismatches), equivalent |
+| `ig/ig_801129ec.cpp` | `fn_801129EC` | 272 | 76.1 | retail schedules the field calls and stack vector differently (15 regions, 10 extra instructions), equivalent |
+| `ig/ig_80112d54.cpp` | `fn_80112D54` | 320 | 88.6 | retail orders the two child-count loops and register use differently, equivalent |
+| `ig/ig_80112d54.cpp` | `fn_80112E94` | 100 | 91.6 | the unused r4 is copied to r5 by retail (dead value), not reproduced |
+| `ig/ig_80112d54.cpp` | `fn_80112EF8` | 168 | 65.4 | return value materialised in a different order (aligned li only), equivalent |
+| `ig/ig_80112d54.cpp` | `fn_80112FA0` | 140 | 95.1 | loop register allocation differs, equivalent |
+| `ig/ig_80112d54.cpp` | `fn_8011302C` | 352 | 70.9 | retail uses r6 as the zero register for the slot store, register only |
+| `ig/ig_80112d54.cpp` | `fn_8011318C` | 200 | 0.0 | retail tests the found flag as a byte, ours as a bool (codegen only) |
+| `ig/ig_80112d54.cpp` | `fn_80113254` | 280 | 0.0 | retail keeps the flag mask in fewer registers and reuses the global load (70 vs 189 insns), equivalent |
+| `ig/ig_80112d54.cpp` | `fn_8011336C` | 180 | 85.0 | loop register allocation differs, equivalent |
+| `ig/ig_80112d54.cpp` | `fn_80113420` | 64 | 80.3 | retail computes the sign with subfc/adde, ours a compare, equivalent |
+| `ig/ig_80112d54.cpp` | `fn_80113460` | 136 | 95.0 | loop register allocation differs, equivalent |
+| `ig/ig_80113538.cpp` | `fn_80113538` | 408 | 79.1 | retail tests the owned string (obj+8) with addic. and branches around the release (dead check), and the vtable stores are scheduled differently; equivalent |
+| `ig/ig_80113868.cpp` | `fn_80113868` | 208 | 78.8 | retail schedules the field stores and the cached-value load differently, equivalent |
+| `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
