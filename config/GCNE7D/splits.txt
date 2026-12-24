@@ -594,6 +594,9 @@ ig/igMeta_80022C94.cpp:
 ig/igMeta_80022C98.cpp:
 	.text       start:0x80022C98 end:0x80022CA0
 
+ig/ig_80022ca0.cpp:
+	.text       start:0x80022CA0 end:0x80022F20
+
 ig/igMeta_80022F20.cpp:
 	.text       start:0x80022F20 end:0x80022F30
 
