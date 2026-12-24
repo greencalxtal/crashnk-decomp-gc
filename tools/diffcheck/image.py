@@ -14,7 +14,7 @@ redirected to the world copy (our initial bytes are patched over it), so both
 sides read and write the same addresses.
 
 Image file: "DCK1", then tagged records (u32 tag, u32 count, payload): MAPS
-(addr size prot), BLKS (addr size mode flags [bytes]), STUB (addr hash), FUNC
+(addr size prot), BLKS (addr size mode flags [bytes]), STUB (addr hash outmask), ICLL (addr outmask), FUNC
 (entry), CODE (addr size), PARM (r2 r13 stack heap slots).
 """
 import bisect
@@ -241,7 +241,7 @@ def load_world():
     return w
 
 
-def write_image(path, maps=(), blocks=(), stubs=(), funcs=(), code=(), params=None, aliases=()):
+def write_image(path, maps=(), blocks=(), stubs=(), funcs=(), code=(), params=None, aliases=(), icalls=()):
     out = [b"DCK1"]
 
     def rec(tag, items):
@@ -256,8 +256,11 @@ def write_image(path, maps=(), blocks=(), stubs=(), funcs=(), code=(), params=No
         if mode == MODE_STATIC:
             out.append(bytes(data).ljust(align(size, 4), b"\0"))
     rec(b"STUB", stubs)
-    for addr, h in stubs:
-        out.append(struct.pack(">II", addr, h))
+    for entry in stubs:
+        out.append(struct.pack(">III", *entry))
+    rec(b"ICLL", icalls)
+    for entry in icalls:
+        out.append(struct.pack(">II", *entry))
     rec(b"FUNC", funcs)
     for entry in funcs:
         out.append(struct.pack(">I", entry))
@@ -549,8 +552,9 @@ def apply(img, data, base, r, value, sec):
         raise Untestable(f"relocation type {t}")
 
 
-def finish(img, path, tested):
-    """Write the unit image; tested: function names in harness order."""
+def finish(img, path, tested, live):
+    """Write the unit image; tested: function names in harness order,
+    live: liveness.Liveness (which arguments of a stub may be out-pointers)."""
     maps = []
     spans = [(CODE_BASE, img.code_end, 7), (HEAP_BASE, HEAP_BASE + HEAP_SIZE, 3),
              (STACK_BASE, STACK_BASE + STACK_SIZE, 3)]
@@ -564,9 +568,11 @@ def finish(img, path, tested):
     blocks = list(img.blocks)
     blocks.append((HEAP_BASE, HEAP_SIZE, MODE_RANDOM, FLAG_WATCH, b""))
     blocks.append((STACK_BASE, STACK_SIZE, MODE_ZERO, FLAG_RESET, b""))
-    stubs = [(addr, name_hash(name)) for name, addr in img.stubs.items()]
+    stubs = [(addr, name_hash(name), live.out_mask(name)) for name, addr in img.stubs.items()]
     funcs = [img.functions[n] for n in tested]
+    # sorted like world.syms; functions not listed get all of r3..r10
+    icalls = [(s[0], m) for s in img.world.syms if (m := live.out_mask(s[2])) != 0xFF]
     code = [(CODE_BASE, img.code_end - CODE_BASE)]
     params = (img.world.r2, img.world.r13, STACK_TOP, HEAP_LO, HEAP_SLOTS)
     write_image(path, maps=maps, blocks=blocks, stubs=stubs, funcs=funcs, code=code, params=params,
-                aliases=img.aliases)
+                aliases=img.aliases, icalls=icalls)

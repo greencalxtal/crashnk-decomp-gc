@@ -449,8 +449,9 @@ def check_unit(name, options):
     path_a = OUT / "units" / f"{u.tag}.retail.img"
     path_b = OUT / "units" / f"{u.tag}.ours.img"
     path_a.parent.mkdir(parents=True, exist_ok=True)
-    image.finish(img_a, path_a, tested)
-    image.finish(img_b, path_b, tested)
+    live = liveness.load()
+    image.finish(img_a, path_a, tested, live)
+    image.finish(img_b, path_b, tested, live)
     qemu = qemu_path()
     seeds = options.seeds
     la, ca = run_side(qemu, OUT / "world.img", path_a, seeds, len(tested), options.timeout)
@@ -463,7 +464,6 @@ def check_unit(name, options):
     ta, tb = split_trials(la), split_trials(lb)
     img_b.unit_rw = img_b.unit_rw + img_a.unit_rw  # our symbols aliased to the retail data
     sides = (Side(img_a, world, list(img_a.stubs)), Side(img_b, world, list(img_b.stubs)))
-    live = liveness.load()
     live.declared.update(declared_returns(ROOT / "src" / name, tested))
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
