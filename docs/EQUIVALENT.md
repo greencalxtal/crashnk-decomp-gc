@@ -7323,3 +7323,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_119938.cpp` | `fn_1_11B460` | 640 | 95.6 | register allocation and scheduling in the slide step (int-to-float and speed load order); compared with retail branch by branch: same delay timer, target step, snap or partial move and child updates |
 | `auto/tu_121024.cpp` | `fn_1_121024` | 516 | 49.8 | measured: 83 of 129 retail instructions equal, 3 differ in registers, 16 in operands, 14 in opcode, 12 extra, 13 missing; diffcheck same |
 | `auto/tu_121024.cpp` | `fn_1_121228` | 176 | 99.0 | measured: 38 of 44 retail instructions equal, 6 differ in registers; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_121334` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_1213A0` | 1028 | 66.7 | measured: 136 of 257 retail instructions equal, 39 differ in registers, 15 in operands, 32 in opcode, 11 extra, 35 missing; diffcheck same |
+| `auto/tu_121334.cpp` | `fn_1_1217A4` | 44 | 98.2 | measured: 7 of 11 retail instructions equal, 4 differ in registers; diffcheck same |
