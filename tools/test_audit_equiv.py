@@ -29,6 +29,23 @@ def main():
     sda21_self_check()
     pooled_base_self_check()
     member_self_check()
+    repeated_immediates_self_check()
+
+
+def repeated_immediates_self_check():
+    # ours has one extra leading pair: the mnemonic alignment shifts every pair
+    def block(vals):
+        return [x for v in vals for x in (("li", f"r4,{v}"), ("addi", f"r3,r31,{v + 8}"),
+                                          ("bl", "f"))]
+    retail = seq(*block(range(100, 140)))
+    ours = seq(("li", "r4,7"), ("addi", "r3,r31,9"), *block(range(100, 140)))
+    kinds = lambda d: [k for _, m in d[1] for k in (m.split(":")[0],) if "li" in k or "addi" in k]
+    assert kinds(a.audit_function("fn", retail, ours)) == []
+    # a real wrong constant in the middle is still reported
+    wrong = seq(*block([*range(100, 120), 999, *range(121, 140)]))
+    msgs = [m for _, m in a.audit_function("fn", retail, wrong)[1]]
+    assert "aligned li: retail 0x78, ours 0x3e7" in msgs, msgs
+    print("audit_equiv repeated immediates self-check: ok")
 
 
 def member_self_check():

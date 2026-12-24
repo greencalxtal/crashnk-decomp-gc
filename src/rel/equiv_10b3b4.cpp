@@ -154,18 +154,18 @@ extern "C" void fn_1_10B3B4(void* arg0, void* arg1) {
         while (i < S(list, 8)) {
             void* elem = *(void**)((u8*)P(list, 0x10) + off);
             void* o = P(elem, 0xC);
-            s32 flags = W(((void* (*)(void*))VT(o, 0x58))(o), 0);
+            s32 flags = W(((void* (*)(void*))VT(P(o, 0), 0x58))(o), 0);
             s32 n = S(o, 0xC);
             s32 j;
             flags |= 4;
-            ((void (*)(void*, s32*, s32, s32, void*))VT(o, 0xDC))(o, &flags, n, 2, fn_800E02FC());
+            ((void (*)(void*, s32*, s32, s32, void*))VT(P(o, 0), 0xDC))(o, &flags, n, 2, fn_800E02FC());
             for (j = 0; j < (s32)W(o, 0xC); j++) {
                 f32 q[4];
                 q[0] = lbl_1_rodata_15F3C;
                 q[1] = lbl_1_rodata_15F3C;
                 q[2] = lbl_1_rodata_15F3C;
                 q[3] = lbl_1_rodata_15F28;
-                ((void (*)(void*, s32, f32*))VT(o, 0x9C))(o, j, q);
+                ((void (*)(void*, s32, f32*))VT(P(o, 0), 0x9C))(o, j, q);
             }
             i++;
             off += 4;
