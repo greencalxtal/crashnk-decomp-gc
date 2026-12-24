@@ -5492,3 +5492,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d3e38.cpp` | `fn_801D4698` | 904 | 71.2 | ring-buffer header probe written with a shared ring search; compare order and register use differ from retail |
 | `cri/cri_801d3e38.cpp` | `fn_801D4A20` | 1868 | 66.4 | classifier with shared ring search helpers; compare order and register use differ from retail |
 | `ig/ig_8012bde8.cpp` | `fn_8012BDE8` | 456 | 97.2 | 93% of instructions exact; the remaining difference is the scheduling of the table base load (lbl_8021BEB0) relative to the fn_80056B18 call, which mwcc does not reproduce |
+| `cri/cri_801e1628.cpp` | `fn_801E1628` | 256 | 66.4 | register allocation and branch layout differ from retail (66 % instruction match); same on diffcheck |
+| `cri/cri_801e1628.cpp` | `fn_801E1728` | 3332 | 65.0 | work-buffer planner, built from the asm with the call-side register noise of variadic fn_801DF184 and an unrolled 17-word copy loop instead of the lwzu/stwu pair; same on diffcheck |
