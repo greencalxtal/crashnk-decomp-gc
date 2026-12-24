@@ -7243,3 +7243,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80105698.cpp` | `fn_80105698` | 3512 | 61.6 | compared branch by branch with the asm; the C is shorter because retail inlines both paths (direct and aliased) of the 4x4 matrix product twice and unrolls them, ours calls one shared helper with the same operation order |
 | `ig/ig_80107074.cpp` | `fn_80107074` | 1272 | 99.0 | same 15 field setups in the same order as retail (compared by branch); only the string-table base register reuse and branch offsets differ; harness cannot run it (needs a live meta object) |
 | `ig/ig_80107074.cpp` | `fn_80107624` | 908 | 85.1 | measured: 117 of 227 retail instructions equal, 71 differ in registers, 20 in operands, 9 in opcode, 10 extra, 10 missing; diffcheck same |
+| `ig/ig_800beb94.cpp` | `fn_800BEB94` | 40 | 97.0 | measured: 8 of 10 retail instructions equal, 2 in operands; diffcheck same |
