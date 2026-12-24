@@ -6001,3 +6001,23 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ee354.cpp` | `fn_800EE7B0` | 392 | 95.3 | same calls and stores; base + 1 is computed after the bounds checks instead of before, and two argument moves are scheduled differently |
 | `ig/ig_800ee354.cpp` | `fn_800EEA1C` | 256 | 97.9 | same instruction stream; saved registers are numbered differently |
 | `ig/ig_800ee354.cpp` | `fn_800EEB1C` | 1116 | 97.3 | same instruction stream; saved registers are numbered differently |
+| `auto/tu_0498c4.cpp` | `fn_1_498C4` | 332 | 65.0 | query dispatch, mwcc schedules the call chain differently |
+| `auto/tu_0498c4.cpp` | `fn_1_49A10` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49B40` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49C70` | 304 | 80.9 | same dispatch helper as fn_1_49DA0 |
+| `auto/tu_0498c4.cpp` | `fn_1_49DA0` | 304 | 80.9 | menu dispatch shared as a helper, retail inlines the six compare branches per function |
+| `auto/tu_0498c4.cpp` | `fn_1_49ED0` | 620 | 99.1 | register allocation of the six argument spills differs |
+| `auto/tu_0498c4.cpp` | `fn_1_4A13C` | 732 | 77.1 | word-wrap loop written with while loops, register allocation and branch layout differ |
+| `auto/tu_04acd8.cpp` | `fn_1_4ACD8` | 192 | 88.4 | mwcc orders the state-row calls and reloads the table base differently |
+| `auto/tu_04acd8.cpp` | `fn_1_4AD98` | 732 | 96.8 | the six row branches are scheduled differently from retail |
+| `auto/tu_04acd8.cpp` | `fn_1_4B074` | 132 | 80.6 | register allocation of the table base and the flag store differs |
+| `auto/tu_04acd8.cpp` | `fn_1_4B0F8` | 288 | 96.0 | the trailing-character store and the flag test are scheduled differently |
+| `auto/tu_04acd8.cpp` | `fn_1_4B2C8` | 132 | 83.6 | the append stores are reordered by mwcc, same bytes written |
+| `auto/tu_04a48c.cpp` | `fn_1_4A48C` | 692 | 72.1 | row scan written as a for loop, mwcc keeps the flag in a different register and folds the boolean chain |
+| `auto/tu_04a48c.cpp` | `fn_1_4A740` | 792 | 64.2 | same scan as fn_1_4A48C plus the backward "||" search, mwcc orders the loop and the pointer arithmetic differently |
+| `auto/tu_04b37c.cpp` | `fn_1_4B37C` | 304 | 58.6 | lookup written with a shared static helper, mwcc schedules the sscanf call and the out flag differently |
+| `auto/tu_04b37c.cpp` | `fn_1_4B4AC` | 272 | 60.3 | lookup written with a shared static helper, register allocation differs |
+| `auto/tu_04b37c.cpp` | `fn_1_4B5BC` | 372 | 51.1 | three string compares written as separate ifs, mwcc folds the chain differently |
+| `auto/tu_04b37c.cpp` | `fn_1_4B730` | 420 | 32.3 | set_entry helper, mwcc orders the loop and the enable store differently |
+| `auto/tu_04b37c.cpp` | `fn_1_4B8D4` | 456 | 36.8 | set_entry helper plus fn_1_13A2DC buffer, stack layout and call order differ |
+| `auto/tu_04b37c.cpp` | `fn_1_4BA9C` | 452 | 33.3 | set_entry helper, flag select compiled as a branch instead of a cmov-like sequence |
