@@ -7330,3 +7330,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_121ce8.cpp` | `fn_1_121CE8` | 272 | 68.3 | measured: 51 of 68 retail instructions equal, 3 in operands, 13 in opcode, 3 extra, 1 missing; diffcheck same |
 | `auto/tu_121ce8.cpp` | `fn_1_121DF8` | 84 | 99.5 | register use only; alloc 0x4C then construct, as retail; diffcheck cannot run it |
 | `auto/tu_121ce8.cpp` | `fn_1_121E4C` | 832 | 75.2 | struct and local layout, register allocation differ; same calls, colours and stores as the asm; diffcheck cannot run it |
+| `auto/tu_122194.cpp` | `fn_1_122194` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_122194.cpp` | `fn_1_122200` | 2172 | 80.9 | inline helpers and the 8-float colour copy compiled as a loop; compared with asm branch by branch; diffcheck cannot run it |
