@@ -6754,3 +6754,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_1240e4.cpp` | `fn_1_1240E4` | 108 | 84.3 | below threshold 84.3 %, entry check shape differs |
 | `auto/tu_1240e4.cpp` | `fn_1_124150` | 636 | 63.9 | below threshold 63.9 %, loop and vector setup approximated |
 | `auto/tu_1240e4.cpp` | `fn_1_1243CC` | 672 | 47.5 | below threshold 47.5 %, destructor redundant release sequence not reproduced |
+| `auto/tu_1246e8.cpp` | `fn_1_1246E8` | 1936 | 60.9 | below threshold 60.9 %, large body; per-item vec setup and time-text branches approximated |
