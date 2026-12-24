@@ -6474,3 +6474,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0831b0.cpp` | `fn_1_831D8` | 1104 | 83.8 | list walk and name compare chain register choice and stack layout |
 | `auto/tu_083814.cpp` | `fn_1_83814` | 136 | 59.0 | retail keeps a third saved register for the constructed object |
 | `auto/tu_0839a0.cpp` | `fn_1_839A0` | 1380 | 84.3 | register choice and stack slots in the row loops |
+| `auto/tu_084040.cpp` | `fn_1_84040` | 60 | 89.3 | register choice in the signed bit index |
