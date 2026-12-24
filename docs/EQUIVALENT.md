@@ -6236,3 +6236,14 @@ near zero even for identical instruction sequences.
 | `ig/ig_800bb730.cpp` | `fn_800BB730` | 84 | 99.5 | retail loads the vtable into r12, GC/2.7 uses r7 for the same load (2 words, register only) |
 | `ig/ig_800bb78c.cpp` | `fn_800BB78C` | 16 | 8.8 | the function only sets cr0 for the caller (r3 is returned unchanged); C returns r3 and drops the r4 null test, so cr0 is not reproduced |
 | `ig/ig_800b95f0.cpp` | `fn_800B962C` | 32 | 84.4 | same 8 instructions; the count check branches the other way (cmpw/blt in retail, bge with the early return in GC/2.7), a layout difference only (84 %) |
+| `auto/tu_13b8e0.cpp` | `fn_1_13B96C` | 408 | 93.4 | helper inlining and register allocation differ |
+| `auto/tu_13bcb0.cpp` | `fn_1_13BCB0` | 412 | 99.7 | register allocation (r0/r3) only |
+| `auto/tu_13c0f8.cpp` | `fn_1_13C0F8` | 204 | 97.9 | mr./cmplwi choice after strchr |
+| `auto/tu_13c290.cpp` | `fn_1_13C2F8` | 188 | 78.2 | member address this+0xC hoisted into a saved register |
+| `auto/tu_13c290.cpp` | `fn_1_13C3B4` | 144 | 78.2 | member address this+0xC hoisted into a saved register |
+| `auto/tu_13c44c.cpp` | `fn_1_13C51C` | 860 | 96.8 | register allocation and instruction order |
+| `auto/tu_13e864.cpp` | `vvFsDeviceGCNDvd_getMetaObject` | 468 | 71.0 | constructor and slot-init loop not inlined as in retail, register allocation |
+| `auto/tu_13e864.cpp` | `fn_1_13EA38` | 284 | 96.9 | slot address computation and register allocation |
+| `auto/tu_13e864.cpp` | `fn_1_13ECE8` | 560 | 99.1 | slot address computation (lwzu vs lwz/addi) |
+| `auto/tu_13f470.cpp` | `fn_1_13F470` | 472 | 90.0 | register allocation and scheduling |
+| `auto/tu_13f804.cpp` | `fn_1_13F830` | 816 | 85.4 | base pointer and loop-copy code shape differ |
