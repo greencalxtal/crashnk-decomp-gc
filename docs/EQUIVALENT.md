@@ -6519,3 +6519,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019e508.cpp` | `fn_8019E588` | 100 | 82.0 | address of the error record is materialised differently |
 | `cri/cri_8019e508.cpp` | `fn_8019E5EC` | 72 | 64.6 | retail keeps the record base in a saved register |
 | `cri/cri_8019e508.cpp` | `fn_8019E634` | 72 | 64.6 | retail keeps the record base in a saved register |
+| `cri/cri_8019e700.cpp` | `fn_8019E700` | 424 | 87.5 | register allocation in the virtual calls |
