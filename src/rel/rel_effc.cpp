@@ -31,7 +31,7 @@ extern "C" void fn_1_EFFC(char* self) {
         fn_1_F0BC(self, entry, out1);
         if (out2 != 0) {
             char* listener = *(char**)(self + 0x8);
-            ((void (*)(void*, int))(*(void***)listener)[0x14 / 4])(listener, out2);
+            ((void (*)(void*, int))(*(void***)(listener + 4))[0x14 / 4])(listener, out2);
         }
     }
 }
