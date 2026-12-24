@@ -47,13 +47,13 @@ extern "C" void fn_1_7A8E0(void* self_) {
     void* reader = fn_1_6EE4(lbl_1_bss_E78, name);
     *(s32*)(self + 0xc) = fn_1_179780(reader, 2, 0);
     *(s32*)(self + 0x10) = fn_1_179780(reader, 3, 0);
-    for (s32 j = 0; j <= 10; j++) {
+    for (s32 j = 10; j >= 0; j--) {
         *(f32*)(self + 0x14 + 4 * j) = fn_1_1798B0(reader, j + 11, 0);
     }
-    for (s32 j = 0; j <= 7; j++) {
+    for (s32 j = 7; j >= 0; j--) {
         *(f32*)(self + 0x40 + 4 * j) = fn_1_1798B0(reader, j + 0x1f, 0);
     }
-    for (s32 j = 0; j <= 19; j++) {
+    for (s32 j = 19; j >= 0; j--) {
         *(f32*)(self + 0x60 + 4 * j) = fn_1_1798B0(reader, j + 0x33, 0);
     }
     *(f32*)(self + 0xb0) = fn_1_1798B0(reader, 0x51, 0);
