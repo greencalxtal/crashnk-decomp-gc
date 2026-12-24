@@ -7289,3 +7289,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011be9c.cpp` | `fn_8011CC3C` | 120 | 98.0 | measured: 19 of 30 retail instructions equal, 11 differ in registers; diffcheck same |
 | `auto/tu_042464.cpp` | `fn_1_42464` | 104 | 87.1 | measured: 22 of 26 retail instructions equal, 3 differ in registers, 2 extra, 1 missing; diffcheck same |
 | `auto/tu_0426bc.cpp` | `fn_1_426BC` | 108 | 99.3 | measured: 23 of 27 retail instructions equal, 4 differ in registers; diffcheck same |
+| `auto/tu_04280c.cpp` | `fn_1_4280C` | 348 | 91.6 | measured: 65 of 87 retail instructions equal, 19 differ in registers, 3 extra, 3 missing; diffcheck same |
+| `auto/tu_04280c.cpp` | `fn_1_429CC` | 344 | 91.5 | measured: 64 of 86 retail instructions equal, 19 differ in registers, 3 extra, 3 missing; diffcheck same |
+| `auto/tu_04280c.cpp` | `fn_1_42B6C` | 304 | 89.8 | measured: 48 of 76 retail instructions equal, 25 differ in registers, 3 extra, 3 missing; diffcheck same |
