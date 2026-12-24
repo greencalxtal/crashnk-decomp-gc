@@ -7007,3 +7007,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_046df4.cpp` | `fn_1_46E80` | 284 | 51.2 | registration sequence same shape, instruction order differs |
 | `auto/tu_0d07d4.cpp` | `fn_1_D07F8` | 952 | 15.4 | launch: solves the parabola v90*t^2+va0*t+vb0 to the target; retail keeps many dead stack vector copies and saves f23-f31 in a realigned frame |
 | `auto/tu_0d07d4.cpp` | `fn_1_D0BB0` | 1256 | 36.0 | per-frame flight then fall with ground ray cast; same dead stack copies and realigned frame, not reproduced |
+| `auto/tu_1095b0.cpp` | `fn_1_1095B0` | 1144 | 86.3 | register allocation and address forming; string release reloads the block at -8 from the string instead of from the header pointer (same address) |
+| `auto/tu_1095b0.cpp` | `fn_1_109A28` | 384 | 74.2 | slot indexing and float register allocation |
+| `auto/tu_1095b0.cpp` | `fn_1_109BA8` | 472 | 87.5 | inlined smart pointer register allocation |
+| `auto/tu_1095b0.cpp` | `fn_1_109D80` | 272 | 99.5 | one FP scheduling difference |
+| `auto/tu_1095b0.cpp` | `fn_1_109F38` | 172 | 95.2 | data base addressing (two extra instructions) |
