@@ -7106,3 +7106,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_057614.cpp` | `fn_1_57954` | 48 | 83.3 | same instructions; the load of the type and the save of LR are scheduled in the opposite order |
 | `auto/tu_057614.cpp` | `fn_1_57A18` | 188 | 67.9 | same stores; retail also keeps three stack copies of the position, two of them dead |
 | `auto/tu_057b34.cpp` | `fn_1_57EC4` | 856 | 92.0 | same tree, loop and limits; retail divides twice in case 13, reloads 1.0f in the final clamp and keeps an unfolded max in case 12 |
+| `ig/ig_80101198.cpp` | `fn_80101198` | 2948 | 84.1 | the unused (1,0,0,0) stores beside each identity matrix are dropped; frame size and saved registers differ |
+| `ig/ig_80101e98.cpp` | `fn_80101E98` | 440 | 99.0 | register allocation only |
+| `ig/ig_80102090.cpp` | `fn_80102638` | 76 | 98.4 | register allocation only (saved registers of the two arguments swapped) |
+| `ig/ig_80102090.cpp` | `fn_80102684` | 1192 | 93.8 | register allocation and the empty-test/last-index code shape |
+| `ig/ig_80102090.cpp` | `fn_80102B2C` | 140 | 99.1 | register allocation only |
+| `ig/ig_80102090.cpp` | `fn_80102BB8` | 244 | 95.0 | empty-test/last-index code shape, smaller frame |
+| `ig/ig_80102090.cpp` | `fn_80102CAC` | 1508 | 95.1 | register allocation, constant load order, empty-test/last-index code shape |
