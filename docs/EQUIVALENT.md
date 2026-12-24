@@ -7014,3 +7014,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_045ca4.cpp` | `fn_1_464E0` | 144 | 94.4 | register allocation; same calls, args and data |
 | `auto/tu_045ca4.cpp` | `fn_1_46570` | 312 | 87.9 | register allocation; same calls, args and data |
 | `auto/tu_045ca4.cpp` | `fn_1_466A8` | 656 | 78.3 | register allocation; same calls, args and data; loop reloads the entry passed to slot 0x80 |
+| `auto/tu_046fa4.cpp` | `fn_1_46FA4` | 1148 | 95.9 | state switch compare tree differs |
+| `auto/tu_046fa4.cpp` | `fn_1_4769C` | 116 | 56.0 | register allocation; same calls, args and data |
+| `auto/tu_046fa4.cpp` | `fn_1_477E4` | 508 | 94.1 | register allocation; same calls, args and data |
