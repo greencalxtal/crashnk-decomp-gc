@@ -13832,6 +13832,9 @@ zlib/zlib_801643a8.cpp:
 zlib/zlib_80165170.cpp:
 	.text       start:0x80165170 end:0x80165444
 
+zlib/zlib_80165444.cpp:
+	.text       start:0x80165444 end:0x80165658
+
 main/twins/t_80165658.cpp:
 	.text       start:0x80165658 end:0x80165680
 
@@ -13840,6 +13843,9 @@ ig/igMeta_80165680.cpp:
 
 main/twins/t_8016579c.cpp:
 	.text       start:0x8016579C end:0x801657E8
+
+ig/ig_801657e8.cpp:
+	.text       start:0x801657E8 end:0x801658B4
 
 main/twins/t_801658b4.cpp:
 	.text       start:0x801658B4 end:0x8016594C
@@ -13856,6 +13862,9 @@ main/twins/t_80165a90.cpp:
 main/twins/t_80165adc.cpp:
 	.text       start:0x80165ADC end:0x80165AFC
 
+ig/ig_80165afc.cpp:
+	.text       start:0x80165AFC end:0x80165C8C
+
 main/twins/t_80165c8c.cpp:
 	.text       start:0x80165C8C end:0x80165CB4
 
@@ -13868,8 +13877,14 @@ main/twins/t_80165dd0.cpp:
 main/twins/t_80165e1c.cpp:
 	.text       start:0x80165E1C end:0x80165E2C
 
+ig/ig_80165e2c.cpp:
+	.text       start:0x80165E2C end:0x80166BCC
+
 main/twins/t_80166bcc.cpp:
 	.text       start:0x80166BCC end:0x80166BF0
+
+ig/ig_80166bf0.cpp:
+	.text       start:0x80166BF0 end:0x801672C8
 
 ig/igA_801672C8.cpp:
 	.text       start:0x801672C8 end:0x80167398
@@ -13889,6 +13904,9 @@ ig/igMeta_80167494.cpp:
 main/twins/t_801675b0.cpp:
 	.text       start:0x801675B0 end:0x8016760C
 
+ig/ig_8016760c.cpp:
+	.text       start:0x8016760C end:0x80167684
+
 main/twins/t_80167684.cpp:
 	.text       start:0x80167684 end:0x801676A4
 
@@ -13903,6 +13921,9 @@ ig/igMeta_80167740.cpp:
 
 main/twins/t_80167864.cpp:
 	.text       start:0x80167864 end:0x801678B0
+
+ig/ig_801678b0.cpp:
+	.text       start:0x801678B0 end:0x8016797C
 
 main/twins/t_8016797c.cpp:
 	.text       start:0x8016797C end:0x801679BC
@@ -13957,6 +13978,9 @@ main/twins/t_8016885c.cpp:
 
 main/twins/t_80168878.cpp:
 	.text       start:0x80168878 end:0x801688C4
+
+ig/ig_801688c4.cpp:
+	.text       start:0x801688C4 end:0x80168A70
 
 main/twins/t_80168dd0.cpp:
 	.text       start:0x80168DD0 end:0x80168E08

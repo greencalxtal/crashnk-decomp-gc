@@ -6886,3 +6886,31 @@ near zero even for identical instruction sequences.
 | `auto/tu_1240e4.cpp` | `fn_1_124150` | 636 | 63.9 | below threshold 63.9 %, loop and vector setup approximated |
 | `auto/tu_1240e4.cpp` | `fn_1_1243CC` | 672 | 47.5 | below threshold 47.5 %, destructor redundant release sequence not reproduced |
 | `auto/tu_1246e8.cpp` | `fn_1_1246E8` | 1936 | 60.9 | below threshold 60.9 %, large body; per-item vec setup and time-text branches approximated |
+| `zlib/zlib_80165444.cpp` | `fn_80165444` | 48 | 82.9 | order of the small-data loads and address materialisation |
+| `zlib/zlib_80165444.cpp` | `fn_80165474` | 392 | 89.7 | scheduling: load of s->read/write and checkfn call argument setup |
+| `zlib/zlib_80165444.cpp` | `fn_801655FC` | 40 | 80.0 | order of mr r4 and the LR store |
+| `ig/ig_801657e8.cpp` | `fn_801657E8` | 204 | 93.7 | addressing of the class-data globals and register choice |
+| `ig/ig_801678b0.cpp` | `fn_801678B0` | 204 | 93.7 | addressing of the class-data globals and register choice |
+| `ig/ig_8016760c.cpp` | `fn_8016760C` | 120 | 50.2 | data base kept as separate address materialisations instead of one saved register |
+| `ig/ig_80165afc.cpp` | `fn_80165AFC` | 400 | 83.8 | retail tests the member address before each release; inlined release omits it |
+| `ig/ig_801688c4.cpp` | `fn_801688C4` | 68 | 98.8 | register choice |
+| `ig/ig_801688c4.cpp` | `fn_80168944` | 300 | 68.5 | register allocation and instruction order around the counted references |
+| `ig/ig_80165e2c.cpp` | `fn_80165E2C` | 272 | 97.6 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80165F3C` | 592 | 64.3 | struct copy and repeated string-name blocks compiled differently |
+| `ig/ig_80165e2c.cpp` | `fn_8016618C` | 1144 | 90.3 | register allocation and instruction order; parameter block stores differ (same final values) |
+| `ig/ig_80165e2c.cpp` | `fn_80166604` | 216 | 94.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801666DC` | 104 | 99.6 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166744` | 108 | 92.4 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801667B0` | 92 | 76.5 | loop shape of the index search |
+| `ig/ig_80165e2c.cpp` | `fn_8016680C` | 104 | 99.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166874` | 104 | 99.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_801668DC` | 300 | 91.7 | register allocation and instruction order around the counted references |
+| `ig/ig_80165e2c.cpp` | `fn_80166A08` | 84 | 90.2 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166A5C` | 96 | 99.4 | register allocation and instruction order |
+| `ig/ig_80165e2c.cpp` | `fn_80166B74` | 88 | 97.3 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166C24` | 144 | 96.5 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166CB4` | 244 | 86.2 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166DA8` | 152 | 96.4 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166E40` | 136 | 96.0 | register allocation and instruction order |
+| `ig/ig_80166bf0.cpp` | `fn_80166EC8` | 572 | 98.5 | register allocation and instruction order; string constructors inlined differently |
+| `ig/ig_80166bf0.cpp` | `fn_80167104` | 340 | 93.8 | register allocation and instruction order |
