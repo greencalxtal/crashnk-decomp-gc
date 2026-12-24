@@ -8833,20 +8833,40 @@ ig/igA_800E4B5C.cpp:
 main/twins/t_800e54d0.cpp:
 	.text       start:0x800E54D0 end:0x800E54E0
 
+ig/ig_800e54e0.cpp:
+	.text       start:0x800E54E0 end:0x800E5564
+
 main/twins/t_800e5564.cpp:
 	.text       start:0x800E5564 end:0x800E5574
+
+ig/ig_800e5574.cpp:
+	.text       start:0x800E5574 end:0x800E5584
 
 main/twins/t_800e5584.cpp:
 	.text       start:0x800E5584 end:0x800E5598
 
+ig/ig_800e5598.cpp:
+	.text       start:0x800E5598 end:0x800E5744
+	.ctors      start:0x801E6154 end:0x801E6158
+
 main/twins/t_800e5744.cpp:
 	.text       start:0x800E5744 end:0x800E5780
+
+ig/ig_800e5780.cpp:
+	.text       start:0x800E5780 end:0x800E57E8
 
 main/twins/t_800e57e8.cpp:
 	.text       start:0x800E57E8 end:0x800E57F0
 
+ig/ig_800e57f0.cpp:
+	.text       start:0x800E57F0 end:0x800E5CA8
+
 main/twins/t_800e5ca8.cpp:
 	.text       start:0x800E5CA8 end:0x800E5CB8
+
+ig/ig_800e5cb8.cpp:
+	.text       start:0x800E5CB8 end:0x800E619C
+	.ctors      start:0x801E6158 end:0x801E615C
 
 main/twins/t_800e619c.cpp:
 	.text       start:0x800E619C end:0x800E61A4

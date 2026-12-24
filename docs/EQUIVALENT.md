@@ -5808,3 +5808,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_801da090.cpp` | `fn_801DA620` | 124 | 67.5 | callback loop branch layout differs from retail |
 | `auto/tu_110418.cpp` | `fn_1_110590` | 416 | 65.5 | same refcount sequence and calls as retail, mwcc register allocation differs (65 % bytes) |
 | `auto/tu_110418.cpp` | `fn_1_110730` | 908 | 56.2 | same calls and offsets as retail, but mwcc register allocation and the t-selected name pointer order differ (227 of 267 insns aligned); the first fn_1_68E30 call passes 0 for its 4th argument (retail leaves r6 unset) |
+| `ig/ig_800e5598.cpp` | `fn_800E5598` | 112 | 99.3 | register allocation around the lazy overflow flag |
+| `ig/ig_800e5598.cpp` | `fn_800E5608` | 316 | 62.1 | same pool initialisation, base-relative addressing and register allocation differ |
+| `ig/ig_800e5780.cpp` | `fn_800E5780` | 44 | 99.1 | register allocation |
+| `ig/ig_800e57f0.cpp` | `fn_800E57F0` | 316 | 95.4 | scheduling of the statistics snapshot copy |
+| `ig/ig_800e57f0.cpp` | `fn_800E592C` | 480 | 91.6 | same cases and arithmetic, address materialisation and block layout differ |
+| `ig/ig_800e57f0.cpp` | `fn_800E5B0C` | 128 | 81.6 | same token widening, retail keeps the masked token in r6 |
+| `ig/ig_800e57f0.cpp` | `fn_800E5BC4` | 72 | 94.2 | register allocation |
+| `ig/ig_800e57f0.cpp` | `fn_800E5C0C` | 156 | 97.3 | register allocation |
+| `ig/ig_800e5cb8.cpp` | `fn_800E5DD8` | 264 | 94.7 | register allocation in the level release loop |
+| `ig/ig_800e5cb8.cpp` | `fn_800E5EE0` | 408 | 96.7 | register allocation and prologue scheduling |
+| `ig/ig_800e5cb8.cpp` | `fn_800E6078` | 292 | 97.2 | register allocation in the inlined liveness test |
