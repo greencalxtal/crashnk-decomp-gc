@@ -6366,3 +6366,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80133adc.cpp` | `fn_80133DAC` | 84 | 90.0 | float copy load/store scheduling |
 | `ig/ig_80133e10.cpp` | `fn_80133E1C` | 88 | 73.0 | 64-bit delta load order and registers |
 | `ig/ig_80133e10.cpp` | `fn_80133F20` | 540 | 99.3 | register choice in release sequence |
+| `ig/ig_80134b7c.cpp` | `fn_80134B7C` | 560 | 98.8 | register choice in constructor and release sequences |
