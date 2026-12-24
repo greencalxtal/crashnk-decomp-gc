@@ -6375,3 +6375,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `cri/cri_8019c4cc.cpp` | `fn_8019C564` | 16 | 68.8 | slwi/add/lha order differs (register allocation), same loads |
