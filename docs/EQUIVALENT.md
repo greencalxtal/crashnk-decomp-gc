@@ -6471,3 +6471,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_801304a0.cpp` | `fn_801304A0` | 80 | 89.0 | the matrix register (r0/r3) order of the retail code differs; same branch, same calls |
 | `ig/ig_801304f8.cpp` | `fn_801304F8` | 76 | 99.5 | one instruction of the identity call is scheduled differently |
 | `ig/ig_801308dc.cpp` | `fn_801308DC` | 120 | 50.2 | the table and meta registers are reloaded in another order |
+| `ig/ig_80130964.cpp` | `fn_80130964` | 432 | 76.7 | the row lengths use sqrtf instead of the frsqrte Newton sequence (same value to single precision) |
+| `ig/ig_80130964.cpp` | `fn_80130B14` | 296 | 92.6 | the pivot test and the matrix write-back are scheduled differently; calls and stores are the same |
+| `ig/ig_80130964.cpp` | `fn_80130C3C` | 68 | 75.3 | the comparison chain is ordered differently |
+| `ig/ig_80130964.cpp` | `fn_80130C80` | 204 | 87.8 | the loop re-reads the vtable; the registers of the temporary matrix differ |
