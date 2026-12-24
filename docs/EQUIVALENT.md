@@ -5758,3 +5758,17 @@ near zero even for identical instruction sequences.
 | `ig/ig_800c68ac.cpp` | `fn_800C68AC` | 272 | 96.9 | objdiff 96.9 pct; same skeleton as fn_800C5908 with one extra-branch placement difference |
 | `ig/ig_800c5ed4.cpp` | `fn_800C5ED4` | 284 | 91.4 | objdiff 91.4 pct; scheduling of the base ctor call and the 0x34 field stores differs |
 | `ig/ig_800c623c.cpp` | `fn_800C623C` | 704 | 77.5 | objdiff 77.5 pct; retail keeps always-taken addic. branches on constant addresses and schedules the three name blocks differently; not chased |
+| `ig/ig_80028d0c.cpp` | `fn_80028D0C` | 188 | 74.9 | the field stores use a generic byte-offset accessor; register choice differs; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80028DC8` | 324 | 58.3 | the two list walks are written as loops with break and goto-free returns; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80028F0C` | 140 | 98.4 | register allocation swaps r30 and r31 (list pointer and count); the code is the same |
+| `ig/ig_80028d0c.cpp` | `fn_80028F98` | 292 | 71.2 | the release and reinsert loops are structured; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_800290BC` | 896 | 46.2 | the three phases of the sweep are structured loops instead of the asm branches; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002943C` | 52 | 76.9 | argument registers are reassigned by the compiler; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80029470` | 220 | 75.0 | the search is a loop with break; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002954C` | 164 | 95.0 | reverse index loop; differs only in register allocation (95 percent); diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_800295F0` | 188 | 80.6 | the lazy pool creation is an if block; the string temp is a local; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_800296AC` | 144 | 49.4 | the old and new string refcounts go through releaseBuf; diffcheck untestable (the harness stops on it) |
+| `ig/ig_80028d0c.cpp` | `fn_8002973C` | 72 | 43.9 | linear search as a for loop; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_80029784` | 136 | 5.9 | the binary search is the lowerBound helper; the asm form differs; diffcheck same |
+| `ig/ig_80028d0c.cpp` | `fn_8002980C` | 284 | 57.6 | the object is allocated with __nw and freed with __dl (the igObject operators); when the allocation fails retail returns a word loaded from low address off, this port returns 0; the non-null path matches under diffcheck |
+| `ig/ig_80029b74.cpp` | `fn_80029B74` | 488 | 87.5 | two copies of the entry code in one helper; the stringPool and releaseObj helpers are out of line; diffcheck untestable (the harness stops on it) |
