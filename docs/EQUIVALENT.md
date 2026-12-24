@@ -6780,3 +6780,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113974.cpp` | `fn_80113BC0` | 224 | 93.2 | register allocation |
 | `ig/ig_80114c24.cpp` | `fn_80114C24` | 596 | 97.3 | register allocation of the zero constant |
 | `ig/ig_801152a8.cpp` | `fn_801152A8` | 260 | 87.8 | register allocation in the two list loops |
+| `ig/ig_801153ec.cpp` | `fn_801153EC` | 1220 | 94.2 | register allocation and stack layout |
+| `ig/ig_801153ec.cpp` | `fn_801158B0` | 2212 | 88.1 | register allocation and stack layout; retail calls vf_0a0 on a null pointer on the second geometry path, kept |
