@@ -14359,7 +14359,7 @@ sdk/sdk_80177b84.cpp:
 	.sdata      start:0x80297430 end:0x80297440
 
 sdk/ax/AXAlloc.c:
-	.text       start:0x80177EB0 end:0x801780AC
+	.text       start:0x80177E98 end:0x801780BC
 
 sdk/sdk_801780bc.cpp:
 	.text       start:0x801780BC end:0x80178360
