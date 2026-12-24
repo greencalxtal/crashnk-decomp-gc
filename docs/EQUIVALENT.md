@@ -5783,3 +5783,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_07a8e0.cpp` | `fn_1_7A8E0` | 328 | 91.1 | loop and store order differs from retail (91.1 %) |
 | `auto/tu_07a8e0.cpp` | `fn_1_7AA28` | 936 | 47.2 | register and branch scheduling of the clamp chain differs (47.2 %) |
 | `auto/tu_07a584.cpp` | `fn_1_7A584` | 588 | 61.1 | clamp and distance chain are reordered relative to retail (61.1 %) |
+| `ig/ig_80112580.cpp` | `fn_80112580` | 192 | 84.6 | loop and register order differs (9 regions), equivalent |
+| `ig/ig_80112580.cpp` | `fn_80112640` | 180 | 80.8 | retail keeps the items pointer in r5 across the release call (register allocation) |
+| `ig/ig_80112580.cpp` | `fn_801126F4` | 28 | 59.3 | register assignment of count and items differs (2 regions), equivalent |
+| `ig/ig_80112580.cpp` | `fn_80112710` | 44 | 94.5 | inlined compare of the count emitted differently (1 region), equivalent |

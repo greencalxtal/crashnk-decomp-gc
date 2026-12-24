@@ -9954,6 +9954,9 @@ main/twins/t_80112514.cpp:
 main/twins/t_80112560.cpp:
 	.text       start:0x80112560 end:0x80112580
 
+ig/ig_80112580.cpp:
+	.text       start:0x80112580 end:0x80112748
+
 main/twins/t_80112748.cpp:
 	.text       start:0x80112748 end:0x80112798
 
