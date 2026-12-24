@@ -172,6 +172,9 @@ int fn_801A86A8(Stm* a, int len, void* buf) {
         d->f4 = 1;
         return 0;
     }
+    a->x20 = 0;
+    a->buf = buf;
+    a->x24 = len;
     for (int k = 0; k < 40; k++) {
         Stm* s = &d->slots[k];
         if (s->b0 != 1 || s->b2 != 2) continue;

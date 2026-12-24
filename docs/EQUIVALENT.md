@@ -6133,7 +6133,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ce874.cpp` | `fn_801CED70` | 528 | 49.8 | inlined header parser/scan helpers: register allocation and struct-copy width differ |
 | `cri/cri_801cf0d0.cpp` | `fn_801CF0D0` | 1556 | 77.4 | getter default-value idiom and stack slot order differ; same calls and stores |
 | `cri/cri_801a7f0c.cpp` | `cvFsSetDefDev` | 308 | 61.9 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
-| `cri/cri_801a7f0c.cpp` | `fn_801A8040` | 636 | 50.1 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
+| `cri/cri_801a7f0c.cpp` | `fn_801A8040` | 636 | 50.1 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined); diffcheck DIFF on the arg1() indirect call is a harness artefact (arg1 takes no arguments, retail r3 is the leftover string loop pointer) |
 | `cri/cri_801a7f0c.cpp` | `fn_801A82BC` | 64 | 83.7 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a8300.cpp` | `fn_801A8300` | 96 | 87.0 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
 | `cri/cri_801a8300.cpp` | `fn_801A8360` | 228 | 85.3 | Equivalent: reconstructed from retail asm, instruction sequence differs (compiler scheduling, helper not inlined) |
