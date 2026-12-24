@@ -12,17 +12,17 @@ struct Names {
 };
 
 extern "C" {
-extern void* lbl_802408E0;
+extern igMetaObject* lbl_802408E0;
 extern void* lbl_80241390;
 extern char lbl_80218B30[];
 }
 
 extern "C" void fn_801140A0() {
-    void* meta = lbl_802408E0;
+    igMetaObject* meta = lbl_802408E0;
     Names* tbl = (Names*)lbl_80218B30;
     igS32 n = fn_80056B18(meta);
     fn_800566BC(meta, tbl->fields, 1);
-    FieldDesc* f = fn_80056674(meta, n);
+    FieldDesc* f = fieldDesc(meta, n);
     f->_38 = lazyMeta(lbl_80241390);
     f->_26 = 0;
     fn_80056738(meta, tbl->a, tbl->b, tbl->c, n);

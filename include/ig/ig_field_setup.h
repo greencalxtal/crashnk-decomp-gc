@@ -2,7 +2,7 @@
 #define IG_FIELD_SETUP_H
 /* Members and calls used by the field setup functions of the classes
  * (the init argument of fn_80057240). */
-#include "ig/ig_meta_object.h"
+#include "ig/ig_meta_class.h"
 
 struct FieldDesc {
     igU8 _00[0x26];
@@ -14,11 +14,12 @@ struct FieldDesc {
 };
 
 extern "C" {
-igS32 fn_80056B18(void* meta);
-void fn_800566BC(void* meta, const char* name, igS32 n);
-FieldDesc* fn_80056674(void* meta, igS32 index);
 void* fn_800575B0(void* p);
-void fn_80056738(void* meta, const char* a, const char* b, const char* c, igS32 idx);
+}
+
+/* fn_80056674 (ig_meta_class.h) seen through the members set here. */
+static inline FieldDesc* fieldDesc(igMetaObject* meta, igS32 index) {
+    return (FieldDesc*)fn_80056674(meta, index);
 }
 
 /* Class meta slot resolved on first use. */
