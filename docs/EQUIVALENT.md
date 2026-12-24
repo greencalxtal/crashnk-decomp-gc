@@ -6779,3 +6779,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80113974.cpp` | `fn_80113AA8` | 280 | 95.6 | retail copies the found index into a second register |
 | `ig/ig_80113974.cpp` | `fn_80113BC0` | 224 | 93.2 | register allocation |
 | `ig/ig_80114c24.cpp` | `fn_80114C24` | 596 | 97.3 | register allocation of the zero constant |
+| `ig/ig_801152a8.cpp` | `fn_801152A8` | 260 | 87.8 | register allocation in the two list loops |
