@@ -5851,3 +5851,4 @@ near zero even for identical instruction sequences.
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
 | `rel/rel_9ceec.cpp` | `fn_1_9CEEC` | 108 | 84.9 | constructor: (0,1,0) at +0x70; retail stores uninitialised f31 at +0x7C (and saves it), ours stores 0.0f |
 | `cri/cri_801df160.cpp` | `fn_801DF184` | 188 | 65.6 | variadic prologue and vsprintf argument setup are scheduled differently |
+| `cri/cri_801df448.cpp` | `fn_801DF448` | 68 | 56.5 | retail keeps one zero register for the four clears |
