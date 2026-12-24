@@ -5468,3 +5468,15 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dac8c.cpp` | `fn_801DAC8C` | 148 | 73.0 | match |
 | `cri/cri_801dac8c.cpp` | `fn_801DAD20` | 48 | 86.6 | 86.6 pct, scheduling differs, diffcheck same |
 | `cri/cri_801dac8c.cpp` | `fn_801DAD50` | 2768 | 61.0 | 61 pct, debug log tail and 64-bit codegen differ, diffcheck same on random inputs |
+| `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 69.1 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
+| `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 73.8 | retail copies the incoming r7 to r4 before its stores and keeps r7; ours reads c later in the call, same calls and offsets |
+| `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_03979c.cpp` | `fn_1_397B0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_0398b8.cpp` | `fn_1_398B8` | 60 | 93.3 | retail reloads the object and the zero stores differently; same calls, offsets and stores, register allocation only |
+| `auto/tu_0398b8.cpp` | `fn_1_39948` | 2036 | 97.2 | the 0x34-case switch is written as grouped TWO/ONE macros; retail register assignment and reloads differ, same callees, argument order and offsets |
+| `auto/tu_0398b8.cpp` | `fn_1_3A13C` | 80 | 89.2 | retail keeps obj in r31 across both vtable calls; ours uses a different register set, same calls and offsets |
+| `auto/tu_0398b8.cpp` | `fn_1_3A1F4` | 128 | 87.2 | retail orders the type tests as compare-and-branch chain; ours is a switch with the same two calls and the same default path, one register swap left |
+| `auto/tu_0398b8.cpp` | `fn_1_3A274` | 356 | 84.3 | retail keeps the manager in r31 and the result in r0 across the calls; ours uses named temporaries, same calls, offsets and return paths |
+| `auto/tu_0398b8.cpp` | `fn_1_3A3D8` | 188 | 89.5 | retail allocates the node and list pointers in different registers; the same linked-list operations, offsets and the vtable call at +0x14 are performed |
