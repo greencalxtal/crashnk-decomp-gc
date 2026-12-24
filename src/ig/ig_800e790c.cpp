@@ -36,7 +36,6 @@ extern const igS32 lbl_801E75A0[];  // GX mag filters
 extern const igF32 lbl_801E75D0;    // 0.0f
 extern FixedPalette lbl_8023E174[];
 extern igU8 lbl_8023E161;     // drop the image after the upload
-extern igU8 lbl_8023E198;     // alignment warning muted
 extern igS64 lbl_8023E168;    // texture bytes in use
 
 void* fn_8004B15C(igU32 size, igU32 align);
@@ -63,6 +62,9 @@ void GXInitTexObjLOD(void* obj, igS32 minFilter, igS32 magFilter, igF32 minLod, 
                      igU8 biasClamp, igU8 edgeLod, igS32 maxAniso);
 void GXInitTlutObj(void* obj, const void* data, igS32 format, igU16 entries);
 }
+
+/* Byte after the three fixed palettes (0x8023E198): alignment warning muted. */
+#define ALIGN_WARNING_MUTED (*(igU8*)&lbl_8023E174[3])
 
 /* Reference returned by the image factory: owned without another addRef. */
 struct TexImageTemp {
@@ -285,12 +287,12 @@ extern "C" void fn_800E7FD8(TexState* self, TexEntry* tex) {
                 if (info->native) {
                     keepImage = 1;
                     tex->data = *(void**)((char*)tex->image._p + 0x34);
-                    if (((igU32)tex->data & 0x1F) && !lbl_8023E198) {
+                    if (((igU32)tex->data & 0x1F) && !ALIGN_WARNING_MUTED) {
                         switch (fn_80064468(lbl_80212EE0)) {
                         case 1:
                             break;
                         case 2:
-                            lbl_8023E198 = 1;
+                            ALIGN_WARNING_MUTED = 1;
                             break;
                         }
                     }
