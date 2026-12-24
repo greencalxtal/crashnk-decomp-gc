@@ -126,14 +126,14 @@ extern "C" void fn_1_D2674(Self* self, void* event) {
         return;
     }
     // Base interface at +0x04; its methods are called with the full object.
-    void** vt = *(void***)self->f4;
+    void** vt = (void**)self->f4;
     if (!((u8(*)(void*))vt[0x30 / 4])(self)) {
         return;
     }
     ((void (*)(void*, s32))vt[0x34 / 4])(self, 0);
     self->fDC = 0x64;
     {
-        void** evtVt = *(void***)event;
+        void** evtVt = *(void***)((u8*)event + 4);
         ((void (*)(void*, void*, s32, u8))evtVt[0x2C / 4])(
             event, self->fD8, 2, self->bD4);
     }
