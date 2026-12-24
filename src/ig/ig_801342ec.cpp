@@ -39,7 +39,7 @@ extern "C" void fn_801342EC() {
     f[0x34] = 1;
 
     void* field = fn_80056688(meta, base->s + 0x184);
-    igS32 index = ((igFieldArray*)meta->_28)->indexOf(field);
+    igS32 index = ((igFieldArray*)meta->_fields)->indexOf(field);
     f = (char*)fn_8005A4DC(field, 1);
     fn_8005D548(f, 0);
     f[0x34] = 0;

@@ -13,7 +13,7 @@ extern "C" void fn_80052DC8(void* field, igU32 value);
 extern "C" void fn_800D6DB4() {
     igMetaObject* meta = lbl_8023ACC0;
     void* field = fn_80056688(meta, lbl_80210E58);
-    igS32 index = ((igFieldArray*)meta->_28)->indexOf(field);
+    igS32 index = ((igFieldArray*)meta->_fields)->indexOf(field);
     igMetaField* f = fn_8005A4DC(field, 1);
     if (lbl_80233D34 == 0)
         fn_80071C74();

@@ -23,7 +23,7 @@ void fn_80116428();
 
 #define LAZY_META(NAME, SLOT, ARK)        \
     static inline igMetaObject* NAME() {  \
-        if (SLOT == 0 || !(SLOT->_24 & 4)) \
+        if (SLOT == 0 || !(SLOT->_flags & 4)) \
             ARK();                        \
         return SLOT;                      \
     }

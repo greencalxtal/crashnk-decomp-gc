@@ -2,52 +2,14 @@
 #define IG_META_CLASS_H
 
 /* ============================================================================
- * include/ig/ig_meta_class.h - igMetaObject (runtime meta class) and the
- * helpers every <Class>_getMetaObject block of the engine calls.
+ * include/ig/ig_meta_class.h - the helpers every <Class>_getMetaObject block of
+ * the engine calls, on igMetaObject (ig/ig_object.h).
  *
  * Members are named by offset where their role is not understood. Evidence
  * tags as in ig_object.h.
  * ========================================================================== */
 
 #include "ig/ig_object.h"
-
-/* [GC] Growable pointer array (igObjectList-like): data at +8, count at +0xC. */
-class igMetaList {
-public:
-    igU8   _00[8];
-    void** _data;   /* +8 */
-    igS32  _count;  /* +0xC */
-
-    /* [GC] linear search, inlined as a CTR loop by the retail code */
-    igS32 indexOf(void* p) const {
-        void** d = _data;
-        igS32 i;
-        for (i = 0; i < _count; i++)
-            if (d[i] == p)
-                return i;
-        return -1;
-    }
-};
-
-/* [GC] Runtime class description. Built by fn_80057240 (the generic builder). */
-class igMetaObject : public igObject {
-public:
-    igU8        _08[0x1A - 0x08];
-    igU8        _abstract;       /* +0x1A: first argument of the builder */
-    igU8        _1B[0x24 - 0x1B];
-    igU32       _flags;          /* +0x24: 1 = parent set, 2 = fields done, 4 = ready, 8 = building */
-    igMetaList* _fields;         /* +0x28 */
-    igS32       _instanceCount;  /* +0x2C */
-    igMetaList* _instances;      /* +0x30 */
-    igU8        _34[0x48 - 0x34];
-    igU32       _size;           /* +0x48: sizeof the described class */
-    void      (*_postInit)(igMetaObject*); /* +0x4C */
-    igU8        _50[4];
-    igU32       _54;
-    igU32       _getClassMeta;   /* +0x58: own class getter */
-    igU8        _5C[4];
-    igU32       _defaultValue;   /* +0x60: default content of the hidden slot */
-};
 
 typedef igRef<igMetaObject> igMetaObjectRef;
 typedef igMetaObjectRef (*igMetaObjectGetter)();

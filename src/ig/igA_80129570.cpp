@@ -582,7 +582,7 @@ extern "C" void* fn_8012A3B8(Manager* self, Context* context) {
             break;
         case 2: {
             fn_80129768(self, self->_18, self->_38, self->_2C, context);
-            if (lbl_802393E0 == 0 || !(lbl_802393E0->_24 & 4))
+            if (lbl_802393E0 == 0 || !(lbl_802393E0->_flags & 4))
                 fn_8008BB40();
             igMetaObject* meta = lbl_802393E0;
             igObject* found = 0;
@@ -594,10 +594,10 @@ extern "C" void* fn_8012A3B8(Manager* self, Context* context) {
                     found = object;
                     appendPtr(self->_14, object);
                 } else {
-                    if (lbl_802394C0 == 0 || !(lbl_802394C0->_24 & 4))
+                    if (lbl_802394C0 == 0 || !(lbl_802394C0->_flags & 4))
                         fn_80090CD8();
                     if (fn_8005A5AC(object, lbl_802394C0) == 0) {
-                        if (lbl_80239490 == 0 || !(lbl_80239490->_24 & 4))
+                        if (lbl_80239490 == 0 || !(lbl_80239490->_flags & 4))
                             fn_8009005C();
                         if (fn_8005A5AC(object, lbl_80239490) != 0)
                             goto block_74;

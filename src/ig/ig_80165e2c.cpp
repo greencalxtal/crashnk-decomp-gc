@@ -344,7 +344,7 @@ extern "C" void fn_80166874(Child* self, void* arg) {
 extern "C" void fn_80166A08(Owner* self, void* child);
 
 extern "C" void fn_801668DC(Owner* self) {
-    if (!lbl_80242960 || !(lbl_80242960->_24 & 4))
+    if (!lbl_80242960 || !(lbl_80242960->_flags & 4))
         fn_8016830C();
     igMetaObject* meta = lbl_80242960;
     igS32 n = fn_80056A68(meta);
