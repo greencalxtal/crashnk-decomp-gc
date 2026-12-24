@@ -7178,3 +7178,10 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019927c.cpp` | `fn_801992D8` | 656 | 99.7 | measured: 155 of 164 retail instructions equal, 9 differ in registers; diffcheck same |
 | `cri/cri_8019927c.cpp` | `fn_80199A30` | 932 | 95.2 | measured: 98 of 233 retail instructions equal, 132 differ in registers, 3 in operands, 1 extra; diffcheck same |
 | `cri/cri_8019927c.cpp` | `fn_80199DD4` | 812 | 59.5 | same branches as retail (decode state, stereo and mono byte-swap loops, delivery); retail unrolls the loops 8x, ours less |
+| `ig/ig_8011ccb4.cpp` | `fn_8011CCB4` | 168 | 81.1 | measured: 27 of 42 retail instructions equal, 5 differ in registers, 8 in operands, 1 in opcode, 6 extra, 1 missing; diffcheck same |
+| `ig/ig_8011ce90.cpp` | `fn_8011CF74` | 296 | 98.5 | measured: 62 of 74 retail instructions equal, 1 differ in registers, 10 in operands, 1 missing; diffcheck same |
+| `ig/ig_8011de34.cpp` | `fn_8011E054` | 1056 | 84.4 | same calls, dot product, epsilon test, 16-product scaling and 16 matrix stores checked against the asm; differs in FPR allocation and scheduling (retail uses paired-single saves of f22-f31) |
+| `ig/ig_8011de34.cpp` | `fn_8011E474` | 756 | 88.6 | same call sequence, loop, stack-top lookup and pool growth checked against the asm; differs in register allocation and saved-register count |
+| `ig/ig_8011de34.cpp` | `fn_8011EA48` | 840 | 83.5 | same releases in the same order with the same vtable stores; retail is longer because member destructors null-check each member address (addic.), which is never null |
+| `ig/ig_8011ef28.cpp` | `fn_8011EF28` | 1008 | 92.3 | same field indices, shared defaults, flag bytes and two vectors checked against the asm; differs in constant loading and register allocation |
+| `ig/ig_8011ef28.cpp` | `fn_8011F318` | 1312 | 65.7 | same virtual calls, arguments and stores in order checked against the asm; statics past lbl_80240E98 are addressed through lbl_80241318 (same addresses) instead of one base register |
