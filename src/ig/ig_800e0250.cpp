@@ -36,16 +36,16 @@ extern "C" void fn_800282F4(void* array, igS32 count, igS32 elementSize);
 
 struct ObjectArray : igContainer {
     igObject** _10;
-};
 
-static inline void append(ObjectArray* list, igObject* object) {
-    igS32 n = list->_08;
-    if (n < list->_0C)
-        list->_08 = n + 1;
-    else
-        fn_800282F4(list, n + 1, 4);
-    list->_10[n] = object;
-}
+    void append(igObject* object) {
+        igS32 n = _08;
+        if (n < _0C)
+            _08 = n + 1;
+        else
+            fn_800282F4(this, n + 1, 4);
+        _10[n] = object;
+    }
+};
 
 // Owned reference: released, not counted again, by its destructor.
 template <class T>
@@ -106,7 +106,8 @@ void fn_800E03A0(igObject* self) {
     fn_800627B4(config, 4, lbl_80211E28, &ignore, 0, 1);
     if (ignore)
         return;
-    append(objects._p, self);
+    ObjectArray* list = objects._p;
+    list->append(self);
     fn_8002D6AC(database, objects._p);
     if (fn_800617B0() && fn_8002D828(database, lbl_80211E40, lbl_80211E40))
         fn_8002DF40(database, config, 4, 0);
