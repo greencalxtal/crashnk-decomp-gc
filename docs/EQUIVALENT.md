@@ -6008,3 +6008,5 @@ near zero even for identical instruction sequences.
 | `cri/cri_801d5c70.cpp` | `fn_801D6B0C` | 116 | 83.9 | prologue scheduling and registers |
 | `cri/cri_801d5c70.cpp` | `fn_801D6B80` | 532 | 80.5 | store loop and scheduling differ |
 | `cri/cri_801d5c70.cpp` | `fn_801D6D94` | 328 | 57.9 | free-slot search not unrolled by this compile |
+| `cri/cri_801d7cc4.cpp` | `fn_801D7D20` | 196 | 54.8 | loop not unrolled the retail way |
+| `cri/cri_801d7cc4.cpp` | `fn_801D7DE4` | 40 | 94.0 | rlwinm instead of srwi on the boolean |
