@@ -47,11 +47,12 @@ IG_STATIC_ASSERT(IG_OFFSETOF(igArenaBlock, w4) == 4, igarenablock_w4_at_4);
 
 /* [GC] Memory pool lock object held by the pool at +0x10 (class unknown):
  * the pool calls vtable +0x78 before a critical section and +0x70 after it.
- * Both take the pool-side result by hidden pointer. */
+ * vf_050, vf_054, vf_070 and vf_078 all return igResult by hidden pointer
+ * (retail passes it in r3, verified in fn_80019768 / fn_80019BE4). */
 class igPoolLock : public igObject {
 public:
-    virtual void vf_050();
-    virtual void vf_054();
+    virtual igResult vf_050();
+    virtual igResult vf_054();
     virtual void vf_058();
     virtual void vf_05C();
     virtual void vf_060();
