@@ -991,6 +991,7 @@ config.libs = [
             Equivalent("cri/cri_801d7cc4.cpp"),
             Equivalent("cri/cri_801d7e2c.cpp"),
             Equivalent("cri/cri_801d80a8.cpp"),
+            Equivalent("cri/cri_801d85a0.cpp", cflags=cflags_zlib),  # -O4,p: mulhw division
             Equivalent("cri/cri_801d933c.cpp"),
             Equivalent("cri/cri_801da69c.cpp"),
             Equivalent("cri/cri_801da860.cpp"),

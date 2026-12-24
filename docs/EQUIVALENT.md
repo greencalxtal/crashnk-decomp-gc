@@ -6742,3 +6742,21 @@ near zero even for identical instruction sequences.
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
 | `ig/ig_800384f8.cpp` | `fn_800384F8` | 352 | 84.0 | table search and object setup order differ from retail (not byte-matched) |
 | `ig/ig_80039a18.cpp` | `fn_80039A18` | 336 | 73.8 | field setup and callback hookup order differ from retail (not byte-matched) |
+| `cri/cri_801d85a0.cpp` | `fn_801D85A0` | 140 | 96.4 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D862C` | 16 | 97.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D863C` | 144 | 96.5 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D86CC` | 172 | 97.1 | add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D8778` | 484 | 92.8 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D89AC` | 280 | 98.2 | register allocation and block layout |
+| `cri/cri_801d85a0.cpp` | `fn_801D8AC4` | 732 | 80.3 | stmw and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EA0` | 64 | 82.8 | constant register and store scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8EE0` | 192 | 97.9 | scheduling |
+| `cri/cri_801d85a0.cpp` | `fn_801D8FA0` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9018` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9090` | 120 | 33.4 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9108` | 108 | 59.5 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9174` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D91CC` | 88 | 77.0 | multiply-add order and register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D9224` | 64 | 99.1 | mullw/add operand order |
+| `cri/cri_801d85a0.cpp` | `fn_801D9264` | 168 | 83.7 | table address register allocation |
+| `cri/cri_801d85a0.cpp` | `fn_801D930C` | 16 | 97.5 | add operand order |
