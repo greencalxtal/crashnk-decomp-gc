@@ -6375,3 +6375,12 @@ near zero even for identical instruction sequences.
 | `ig/ig_801361e0.cpp` | `fn_801361E0` | 208 | 97.9 | register choice |
 | `ig/ig_80136394.cpp` | `fn_80136394` | 188 | 99.8 | register choice in release sequence |
 | `ig/ig_80136954.cpp` | `fn_80136B0C` | 1224 | 84.7 | register allocation and stack slot layout in vertex blend |
+| `ig/ig_801464bc.cpp` | `fn_80146598` | 580 | 99.7 | register allocation swap only (element pointer and count) |
+| `ig/ig_80146ae0.cpp` | `fn_80146AE0` | 244 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146bdc.cpp` | `fn_80146BDC` | 216 | 98.0 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146cbc.cpp` | `fn_80146CBC` | 216 | 98.0 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146cbc.cpp` | `fn_80146D94` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146e80.cpp` | `fn_80146E80` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80146f6c.cpp` | `fn_80146F6C` | 228 | 98.2 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register |
+| `ig/ig_80147058.cpp` | `fn_80147058` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
+| `ig/ig_80147130.cpp` | `fn_80147130` | 208 | 96.1 | retail spills the key argument to a 0x10 larger stack frame; C keeps it in a register; saved registers shift |
