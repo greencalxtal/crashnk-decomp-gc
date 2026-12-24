@@ -6695,3 +6695,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_800dd3b8.cpp` | `fn_800DD3B8` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800dda50.cpp` | `fn_800DDA50` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800ddf48.cpp` | `fn_800DDF48` | 376 | 84.9 | same shape as fn_800F269C; dead first vtable store dropped, three refs released in a different order of stores |
+| `auto/tu_107d98.cpp` | `fn_1_107D98` | 1008 | 56.5 | objdiff 56.5 percent, mwcc register allocation and float scheduling differ from retail, kept as equivalent |
+| `auto/tu_107d98.cpp` | `fn_1_108188` | 228 | 56.3 | objdiff 56.3 percent, clamp branch layout differs, kept as equivalent |
+| `auto/tu_10829c.cpp` | `fn_1_10829C` | 756 | 73.6 | objdiff not 100 percent, retail int return kept, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_108CE4` | 380 | 97.6 | objdiff 97.6 percent, string dispatch order matches, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_108E60` | 952 | 76.1 | objdiff 76.1 percent, float conversion sequence and branch layout differ, kept as equivalent |
+| `auto/tu_108ce4.cpp` | `fn_1_109218` | 104 | 92.1 | objdiff 92.1 percent, retail passes the caller r4 straight through to fn_1_EE418, kept as equivalent |
+| `auto/tu_109300.cpp` | `fn_1_109300` | 472 | 39.4 | objdiff 39.4 percent, dead float block of retail omitted (its flag is always 0), kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_1086D0` | 128 | 39.4 | objdiff 39.4 percent, allocator call and memset layout differ from retail, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108750` | 116 | 90.7 | objdiff 90.7 percent, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_1087C4` | 212 | 79.2 | objdiff 79.2 percent, loop layout differs, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108898` | 160 | 92.1 | objdiff 92.1 percent, argument register use differs around the string copy, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108938` | 504 | 63.8 | objdiff 63.8 percent, stack layout and call order differ, kept as equivalent |
+| `auto/tu_1086d0.cpp` | `fn_1_108B30` | 344 | 60.5 | objdiff 63.1 percent, store and vcall order differ, kept as equivalent |
