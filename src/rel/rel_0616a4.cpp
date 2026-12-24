@@ -49,8 +49,8 @@ extern void fn_80006E00(void* p);
 extern void fn_1_5B118(float* matrix, float* axis);
 extern void fn_1_5AF9C(float* out, float* matrix, float* rotation);
 extern void fn_1_61AB4(float* out, const float* in);
-extern float cos(float x);
-extern float sin(float x);
+extern double cos(double x);
+extern double sin(double x);
 }
 
 extern "C" void* fn_1_616A4(void* self, s16 flags) {
@@ -102,12 +102,12 @@ extern "C" void fn_1_61774(void* self, u32 ms) {
 
     if (U8(self, 0x30) == 0) {
         float half = 0.5f * (FLT(self, 0x80) * dt);
-        rot[0] = cos(half);
+        rot[0] = (float)cos((double)half);
         rot[4] = axis[0];
         rot[5] = axis[1];
         rot[6] = axis[2];
         rot[7] = axis[3];
-        float s = sin(half);
+        float s = (float)sin((double)half);
         rot[4] = rot[4] * s;
         rot[5] = rot[5] * s;
         rot[6] = rot[6] * s;

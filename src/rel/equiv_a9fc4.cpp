@@ -59,8 +59,8 @@ extern "C" void fn_80006E00(void* a);
 extern "C" void fn_800590E4(void*);
 extern "C" void* memset(void* d, s32 c, s32 n);
 extern "C" int strcmp(const char* a, const char* b);
-extern "C" float cos(float x);
-extern "C" float sin(float x);
+extern "C" double cos(double x);
+extern "C" double sin(double x);
 
 extern "C" void fn_1_AA354(void* self, s32 name);
 extern "C" void fn_1_AAA28(void* arg1, s32 arg2);
