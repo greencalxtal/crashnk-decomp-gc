@@ -6452,3 +6452,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cdfd8.cpp` | `fn_800CDFD8` | 144 | 16.6 | loop instead of unrolled stfs run; same stores |
 | `ig/ig_800cd4b4.cpp` | `fn_800CD4B4` | 224 | 90.6 | mwcc register use and branch layout differ |
 | `ig/ig_800cd9dc.cpp` | `fn_800CD9DC` | 300 | 95.7 | mwcc register use and store order differ |
+| `ig/ig_800cd594.cpp` | `fn_800CD594` | 384 | 87.9 | mwcc register use and loop shape differ |
