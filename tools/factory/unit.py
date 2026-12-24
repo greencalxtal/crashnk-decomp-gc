@@ -299,7 +299,7 @@ def commit(unit, source, message, trailers):
             blob = git("hash-object", "-w", "--stdin", text=content).strip()
             git("update-index", "--cacheinfo", f"100644,{blob},{path}")
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
-        return True  # nothing new for this unit: an earlier done already committed it
+        return "unchanged"  # nothing new for this unit: an earlier done already committed it
     trailer =[a for t in trailers for a in ("--trailer", t)]
     return run(["git", "commit", "-q", "-m", message, *trailer])
 
@@ -375,10 +375,13 @@ def done(args):
         size = sum(s for _, s, _ in measured[unit][0])
         module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
         message = f"{module}: {Path(unit).stem} {'matched' if unit in matched else 'equivalent'} ({size} B)"
-        if not commit(unit, sources[unit], message, args.trailer):
+        made = commit(unit, sources[unit], message, args.trailer)
+        if made is False:
             refused.append(f"{unit} not committed: git commit failed (the other units are committed)")
-            continue
-        print("committed " + message)
+        elif made == "unchanged":
+            print(f"nothing new to commit for {unit} (HEAD already has it): {message}")
+        else:
+            print("committed " + message)
     if refused:
         sys.exit("\n".join(refused))
 

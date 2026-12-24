@@ -1,4 +1,6 @@
 """Self-check of the registration script: `python3 tools/factory/test_unit.py`."""
+import contextlib
+import io
 import json
 import sys
 import tempfile
@@ -190,8 +192,14 @@ with tempfile.TemporaryDirectory() as tmp:
     assert failing in left and first not in left and last not in left
     assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
     assert f'Object(Matching, "{last}")' in unit.git("show", "HEAD:configure.py")
-    # the same unit again: nothing new to commit, so it is not a failure
-    assert real_commit(first, "src/" + first, "again", [])
+    # the same unit again: nothing new to commit, so it is not a failure and no commit is claimed
+    assert real_commit(first, "src/" + first, "again", []) == "unchanged"
+    assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
+    unit.commit = real_commit
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        assert message(unit.done, SimpleNamespace(units=[first], reason=[], diff_ok=[], trailer=[])) == ""
+    assert "nothing new to commit for " + first in out.getvalue() and "committed main" not in out.getvalue()
     assert unit.git("rev-list", "--count", "HEAD").strip() == "3"
 
 # a DIFF keeps its unit out unless that function is waived, with the text in its row; untestable does not
