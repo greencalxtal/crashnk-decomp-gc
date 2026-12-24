@@ -5943,3 +5943,4 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ab994.cpp` | `fn_801AC420` | 96 | 87.0 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC480` | 100 | 87.6 | error callback block address and register use differ |
 | `cri/cri_801ab994.cpp` | `fn_801AC4E4` | 112 | 88.7 | error callback block address and register use differ |
+| `ig/ig_800f9e00.cpp` | `fn_800F9E00` | 296 | 97.9 | register and stack store order |
