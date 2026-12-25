@@ -6656,7 +6656,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d8d14.cpp` | `fn_800D9368` | 52 | 24.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D939C` | 68 | 76.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D93E0` | 640 | 40.5 | codegen differs, same loads and stores in another order |
-| `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
 | `ig/ig_800cbb7c.cpp` | `fn_800CBB7C` | 68 | 27.9 | mwcc branch shape differs from the retail carry/subf sequence; same result on all inputs |
 | `ig/ig_800cbc88.cpp` | `fn_800CBC88` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
 | `ig/ig_800cbf94.cpp` | `fn_800CBF94` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
