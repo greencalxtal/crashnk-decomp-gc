@@ -105,7 +105,7 @@ void * fn_1_2A9EDC(void *arg0, void *arg1, void *arg2) {
     var_r27 = (void **)((char *)arg1 + (temp_r6 << 7));
 loop_7:
     if ((u32)var_r27 < temp_r28) {
-        (((SlotFn_fn_1_2A9EDC_1*)(*(void**)((char*)(*var_r27) + 0)))[2])(var_r27, -1);
+        (((SlotFn_fn_1_2A9EDC_1*)(*(void**)((char*)(var_r27) + 0)))[2])(var_r27, -1);
         var_r27 = (void **)((char*)(void **)((char*)var_r27 + 0x80));
         goto loop_7;
     }

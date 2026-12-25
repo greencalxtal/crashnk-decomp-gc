@@ -317,17 +317,6 @@ static void move18(char* dst, char* src) {
     *(u32*)(dst + 0x14) = *(u32*)(src + 0x14);
 }
 
-static char* construct18(char* dst, char* src) {
-    *(u32*)dst = 0;
-    *(u32*)(dst + 4) = 0;
-    *(u32*)(dst + 8) = 0;
-    fn_1_27A8DC(dst, *(char**)(src + 8),
-                *(char**)(src + 8) + *(u32*)(src + 4) * 0x60);
-    *(u8*)(dst + 0xC) = *(u8*)(src + 0xC);
-    *(f32*)(dst + 0x10) = *(f32*)(src + 0x10);
-    return dst;
-}
-
 extern "C" char* fn_1_279AB8(Vec* v, char* first, char* last) {
     char* end;
     s32 n;
@@ -390,18 +379,18 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         s = v->data;
         end = v->data + v->size * 0x18;
         while (s < pos) {
-            construct18(d, s);
+            fn_1_27A084(&tmpv, d, s);
             d += 0x18;
             s += 0x18;
             tmpv.size++;
         }
         for (k = 0; k < n; k++) {
-            construct18(d, tmp);
+            fn_1_27A084(&tmpv, d, tmp);
             d += 0x18;
             tmpv.size++;
         }
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(&tmpv, d, s);
             d += 0x18;
             s += 0x18;
             tmpv.size++;
@@ -426,14 +415,14 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         d = end;
         k = n;
         while (k > after) {
-            construct18(d, tmp);
+            fn_1_27A084(v, d, tmp);
             d += 0x18;
             k--;
             v->size++;
         }
         s = pos;
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(v, d, s);
             d += 0x18;
             s += 0x18;
             v->size++;
@@ -443,7 +432,7 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         s = end - n * 0x18;
         d = end;
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(v, d, s);
             d += 0x18;
             s += 0x18;
             v->size++;
