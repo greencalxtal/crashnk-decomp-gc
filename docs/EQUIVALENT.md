@@ -8010,3 +8010,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a89f8.cpp` | `fn_1_A89F8` | 160 | 61.2 | measured: 32 of 40 retail instructions equal, 1 differ in registers, 1 in operands, 2 in opcode, 5 extra, 4 missing; diffcheck same |
 | `auto/tu_0a9070.cpp` | `fn_1_A9070` | 160 | 83.4 | measured: 31 of 40 retail instructions equal, 6 differ in registers, 1 in opcode, 2 extra, 2 missing; diffcheck same |
 | `auto/tu_0a935c.cpp` | `fn_1_A935C` | 224 | 75.7 | measured: 31 of 56 retail instructions equal, 14 differ in registers, 3 in operands, 3 in opcode, 4 extra, 5 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A7D50` | 520 | 70.3 | measured: 44 of 130 retail instructions equal, 45 differ in registers, 13 in operands, 15 in opcode, 6 extra, 13 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A8024` | 500 | 92.9 | measured: 115 of 125 retail instructions equal, 2 differ in registers, 3 in operands, 4 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A8218` | 204 | 96.9 | measured: 35 of 51 retail instructions equal, 10 differ in registers, 4 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A82E4` | 624 | 44.5 | compared by hand: same three exits, the same two fn_800A6E3C matrix copies and sqrtf-guarded distance test against +0x1C with fn_1_574A4(target,0); retail keeps extra Vec4 copies on the stack (116 vs 156 instructions); out->w is uninitialised in retail too |
