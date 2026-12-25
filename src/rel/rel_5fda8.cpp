@@ -80,18 +80,18 @@ extern "C" void* fn_1_5FDA8(s32 a) {
 extern "C" void fn_1_5FE7C(void* self) {
     void* child = *(void**)P(self, 8);
     u32 v = U32(child, 0x8C);
-    u32 old = U32(self, 0x908);
-    if (v == old) {
+    s32 old = *(s32*)((u8*)self + 0x908);
+    if (v == (u32)old) {
         return;
     }
-    if ((s32)v > (s32)old) {
+    if ((s32)v > old) {
+        s32 n;
+        s32 prev = *(s32*)((u8*)self + 0x90C);
         void* p = *(void**)((u8*)lbl_1_bss_84C0 + 0x10);
-        s32 n = *(s32*)((u8*)p + 0xC) - *(s32*)((u8*)p + 8);
-        if (n < 0) {
-            n = 0;
-        }
+        n = *(s32*)((u8*)p + 0xC) - *(s32*)((u8*)p + 8);
+        n = n < 0 ? 0 : n;
         s32 m = n - n % 10;
-        U32(self, 0x910) = m - old;
+        U32(self, 0x910) = m - prev;
         U32(self, 0x90C) = m;
     }
     U32(self, 0x908) = v;

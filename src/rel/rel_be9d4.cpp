@@ -50,8 +50,8 @@ s32 fn_1_BE9D4(void* self, void* arg) {
 
 s32 fn_1_BEA4C(void* self, void* arg) {
     void* owner = *(void**)((char*)self + 0x1C);
-    u8 kind = *(u8*)((char*)arg + 8);
-    if (owner != 0 && (kind == 0x1B || kind == 0x1C)) {
+    u8 kind;
+    if (owner != 0 && ((kind = *(u8*)((char*)arg + 8)) == 0x1B || kind == 0x1C)) {
         ((VObj*)arg)->unk4->fn40(arg, owner);
         return 1;
     }
