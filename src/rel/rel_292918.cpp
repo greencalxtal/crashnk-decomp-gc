@@ -356,7 +356,7 @@ void fn_1_292F50(void *arg0) {
     void *var_r5;
     void *var_r6;
 
-    if ((s8) ((s32) ((*(u32*)((char*)(arg0)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F) != 0) {
+    if ((s8) ((s32) ((*(u8*)((char*)(arg0) + 0x18) << 0x18) & 0xC0000000) >> 0x1F) != 0) {
         fn_1_290C98(arg0, lbl_1_rodata_1B060);
         return;
     }
