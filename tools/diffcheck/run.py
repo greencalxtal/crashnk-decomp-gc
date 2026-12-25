@@ -43,7 +43,8 @@ import image  # noqa: E402
 import liveness  # noqa: E402
 
 # memcpy, memset and __fill_mem run for real, like the rest of image.LIBRARY
-image.LIBRARY.append("runtime/__mem.o")
+MEM = "runtime/__mem.o"
+image.LIBRARY.append(MEM)
 # registers the liveness pass wrongly takes as arguments, because it lets a bctr jump to any
 # label: GXGetTexBufferSize takes r3..r7 and sets r10 itself, inflate takes (strm, flush)
 LEFTOVER = {"GXGetTexBufferSize": {10}, "inflate": {5, 6}}
@@ -225,6 +226,8 @@ class Side:
         return self.string(data, off) or "ro:" + data[off:off + 16].hex()
 
     def token(self, v):
+        if v in self.plain:
+            return "%08x" % v
         img, w = self.img, self.world
         if image.CODE_BASE <= v < img.code_end:
             hit = self.lookup(img.syms, self.sym_addrs, v)
@@ -240,7 +243,7 @@ class Side:
         if image.STACK_BASE <= v < image.STACK_BASE + image.STACK_SIZE:
             return "stack"  # frame layouts differ between the two compilers' output
         for lo, hi, data in img.local_ro:
-            if lo <= v < hi and v not in self.plain:
+            if lo <= v < hi:
                 return self.content(data, v - lo)
         for lo, hi, data in img.unit_rw:
             if lo <= v < hi:
@@ -502,6 +505,22 @@ def trace_window(a, b, size=40):
 
 def check_unit(name, options):
     """-> list of per-function result dicts"""
+    results = run_unit(name, options)
+    # a real memcpy or memset given random pointers or sizes can stop every trial: such a
+    # function is run again with them stubbed, and only a "same" from that run is taken
+    blind = {r["function"] for r in results if r["state"] == "untestable"
+             and r.get("reason", "").startswith(("every trial stops", "run cut short"))}
+    if blind:
+        image.LIBRARY.remove(MEM)
+        try:
+            again = {r["function"]: r for r in run_unit(name, options) if r["state"] == "same"}
+        finally:
+            image.LIBRARY.append(MEM)
+        results = [again.get(r["function"], r) if r["function"] in blind else r for r in results]
+    return results
+
+
+def run_unit(name, options):
     world = image.load_world()
     splits_dol = image.read_splits(ROOT / "config/GCNE7D/splits.txt")
     splits_rel = image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt")
