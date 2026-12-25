@@ -7616,3 +7616,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_2845a4.cpp` | `fn_1_285138` | 1544 | 84.4 | same relative-transform stores and 15 axis tests in the same order; register allocation and frame differ |
 | `auto/tu_2845a4.cpp` | `fn_1_285740` | 248 | 84.9 | same 10 reads and stores in the same order; no FPR save helper and stack realignment |
 | `auto/tu_285868.cpp` | `fn_1_285868` | 5824 | 28.6 | PQP TriDist with the same segment clamp, early exits, face tests and returns, checked against the asm compare by compare; retail unrolls the loops and uses paired-single prologue; w lane of the projected point left alone where retail stores an unset stack word |
+| `auto/tu_273aa4.cpp` | `fn_1_273AA4` | 304 | 56.4 | same branches (n==0, length throw, alloc, fill); retail unrolls the fill loop by 8, ours is a plain loop |
+| `auto/tu_273aa4.cpp` | `fn_1_273BD4` | 2396 | 39.9 | same paths (length throw, in-place append, in-place shift with self-alias fix, regrow and swap); retail expands the 0x60-byte member copy at each of 7 sites, ours copies the arrays in loops |
