@@ -528,6 +528,8 @@ config.libs = [
             Object(Matching, "runtime/MSL_C/printf_io.c"),
             Object(Matching, "runtime/MSL_C/printf_v.c"),
             Object(Matching, "runtime/MSL_C/string.c"),
+            # REL copy of Runtime/global_destructor_chain.c: no small data in the REL
+            Object(Matching, "rel_runtime/global_destructor_chain.c", cflags=cflags_trk),
             Object(Matching, "runtime/MSL_C/arith.c"),
             Object(Matching, "runtime/MSL_C/buffer_io.c"),
             Object(Matching, "runtime/MSL_C/critical_regions.gamecube.c"),
