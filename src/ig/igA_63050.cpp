@@ -47,7 +47,7 @@ extern "C" void fn_80063050(void* self, void* file, igU8 flag) {
     }
     igS8 enabled = *(igU8*)((char*)self + 0x14);
     void* ctx = (void*)lbl_802329D0->_38;
-    fn_800627B4(ctx, (void*)2, lbl_801FB690 + 0x120, &enabled, 0, 0);
+    fn_800627B4(ctx, (void*)2, lbl_801FB690 + 0x120, &enabled, enabled, 0);
     *(igU8*)((char*)self + 0x14) = enabled;
     if (enabled && ctx == self)
         fn_800627B4(ctx, (void*)2, lbl_801FB690 + 0x120, &enabled, enabled, 0);
