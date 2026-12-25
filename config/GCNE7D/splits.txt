@@ -14971,8 +14971,14 @@ sdk/gx/GXTransform.c:
 sdk/gx/GXPerf.c:
 	.text       start:0x8019327C end:0x80193C3C
 
+sdk/sdk_80193c3c.cpp:
+	.text       start:0x80193C3C end:0x80194FD4
+
 main/twins/t_80194fd4.cpp:
 	.text       start:0x80194FD4 end:0x80194FFC
+
+sdk/sdk_80194ffc.cpp:
+	.text       start:0x80194FFC end:0x801957DC
 
 sdk/sdk_801957dc.cpp:
 	.text       start:0x801957DC end:0x80195C74
