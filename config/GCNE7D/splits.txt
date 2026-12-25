@@ -2607,6 +2607,9 @@ main/twins/t_8004f740.cpp:
 ig/igA_4f750.cpp:
 	.text       start:0x8004F750 end:0x8004F7CC
 
+ig/ig_8004f7cc.cpp:
+	.text       start:0x8004F7CC end:0x8004F844
+
 ig/igA_4f844.cpp:
 	.text       start:0x8004F844 end:0x8004F888
 
