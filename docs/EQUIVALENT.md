@@ -3688,8 +3688,8 @@ out of the port.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 86.5 | measured: 134 of 259 retail instructions equal, 75 differ in registers, 30 in operands, 18 in opcode, 5 extra, 2 missing; diffcheck same |
-| `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 87.5 | paired singles, not run; same Tev setup, coord-gen passes and stage loops; fn_800E5598 results are truncated to u8 as in retail |
+| `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 87.5 | measured: 135 of 259 retail instructions equal, 76 differ in registers, 30 in operands, 16 in opcode, 5 extra, 2 missing; diffcheck same |
+| `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 87.5 | paired singles, not run; same Tev setup, coord-gen passes and stage loops; TevOrder channel 5/4 is computed as 4 + (mode == 2) where retail branches, and the +0x454 table address is hoisted out of the loop; fn_800E5598 results are truncated to u8 as in retail |
 Merge note (card 53): this branch and origin/main both implemented
 0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
 main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded

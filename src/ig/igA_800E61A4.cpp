@@ -50,7 +50,7 @@ struct Tex {
     s32 mapId;       // +0x48
     u8 texObj[0x20]; // +0x4C
     u8 obj6C[0x1C];  // +0x6C
-    s32 field88;     // +0x88
+    u32 field88;     // +0x88
     TexSub* sub;     // +0x8C
     u8 _90[8];
     u32 stamp;       // +0x98
@@ -271,7 +271,7 @@ extern "C" void fn_800E6308(Material* self) {
             tex->stamp = 0;
         if (tex->stamp == self->stamp) {
             keptMask |= 1u << j;
-            usedMask |= 1u << ((u32)(s32)tex->slot & 31);
+            usedMask |= 1u << tex->slot;
         } else {
             while (cursor < 20) {
                 if ((self->usedMask & (1u << cursor)) == 0) {
