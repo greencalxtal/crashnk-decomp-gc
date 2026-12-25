@@ -569,7 +569,7 @@ config.libs = [
             Equivalent("runtime/runtime_80006ef0.cpp"),
             Object(Matching, "runtime/runtime_80007500.cpp", cflags=cflags_msl_eh),
             Equivalent("runtime/runtime_800080c0.cpp", cflags=cflags_msl_eh),
-            Equivalent("runtime/runtime_8000a588.cpp"),
+            Object(Matching, "runtime/runtime_8000a588.cpp"),
             Equivalent("runtime/runtime_8000a75c.cpp"),
             Equivalent("runtime/runtime_8000ab24.cpp"),
             Object(Matching, "runtime/runtime_80077a34.cpp", cflags=cflags_msl),
