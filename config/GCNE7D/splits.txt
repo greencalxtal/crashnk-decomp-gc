@@ -2024,6 +2024,9 @@ ig/igMeta_80047A08.cpp:
 main/twins/t_80047b2c.cpp:
 	.text       start:0x80047B2C end:0x80047B78
 
+ig/ig_80047b78.cpp:
+	.text       start:0x80047B78 end:0x80047D40
+
 main/twins/t_80047d40.cpp:
 	.text       start:0x80047D40 end:0x80047DB0
 
