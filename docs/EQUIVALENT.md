@@ -7619,3 +7619,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_8009c150.cpp` | `fn_8009C150` | 264 | 92.9 | measured: 43 of 66 retail instructions equal, 12 differ in registers, 7 in operands, 4 missing; diffcheck same |
 | `ig/ig_8009c150.cpp` | `fn_8009C258` | 1060 | 86.4 | all 16 matrix elements checked against the same bounds as retail (1 range on the diagonal, 0 range elsewhere), then both copies and the set flag; shorter only because mwcc keeps constants in registers and reloads less |
 | `ig/ig_8009c150.cpp` | `fn_8009C67C` | 324 | 94.3 | measured: 71 of 81 retail instructions equal, 6 differ in registers, 4 in opcode; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12EB0C` | 1024 | 97.0 | measured: 209 of 256 retail instructions equal, 6 differ in registers, 37 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12EF0C` | 1108 | 77.4 | measured: 151 of 277 retail instructions equal, 26 differ in registers, 58 in operands, 29 in opcode, 15 extra, 13 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F360` | 284 | 79.9 | measured: 53 of 71 retail instructions equal, 6 differ in registers, 5 in operands, 6 in opcode, 6 extra, 1 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F47C` | 892 | 82.0 | measured: 111 of 223 retail instructions equal, 67 differ in registers, 18 in operands, 18 in opcode, 11 extra, 9 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F84C` | 52 | 82.5 | measured: 10 of 13 retail instructions equal, 2 in operands, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F898` | 132 | 91.2 | measured: 20 of 33 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_12fa98.cpp` | `fn_1_12FA98` | 276 | 94.5 | measured: 58 of 69 retail instructions equal, 6 in operands, 3 in opcode, 2 missing; diffcheck same |
+| `auto/tu_12fa98.cpp` | `fn_1_12FBDC` | 240 | 95.6 | measured: 47 of 60 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_12fcdc.cpp` | `fn_1_12FD34` | 92 | 97.4 | measured: 16 of 23 retail instructions equal, 7 differ in registers; diffcheck same |
+| `auto/tu_12ff74.cpp` | `fn_1_1301E0` | 456 | 98.4 | measured: 111 of 114 retail instructions equal, 3 in opcode; diffcheck same |
