@@ -5616,7 +5616,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_087758.cpp` | `fn_1_87758` | 288 | 87.1 | retail keeps one exit with the result in r29; mwcc still schedules the reloads and the frame differently (87.1 %) |
 | `auto/tu_087758.cpp` | `fn_1_87878` | 6164 | 77.3 | the flat chain of 40 keyed guard/process calls is kept statement for statement, but mwcc register allocation over the unrolled chain differs (77.3 %) |
 | `auto/tu_06c918.cpp` | `fn_1_6C918` | 380 | 53.6 | mwcc keeps self in r31 and the table base in r30, retail is the other way round (register allocation only, same calls and order) |
-| `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 59.6 | mwcc register allocation differs (self/flag in r31/r30 swapped, 14 mismatch regions, no change in calls, stores or branch targets); the four tick loops are helpers |
+| `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 61.9 | mwcc register allocation differs and retail shares code layout the C does not (self/flag/again in other registers); same switch table (r7 + 1, 0..17), calls and stores; the four tick loops are helpers |
 | `auto/tu_0768dc.cpp` | `fn_1_768E8` | 512 | 77.2 | argument materialisation order for the iterator call (retail loads 0xFF before 4); the clamp is scheduled differently |
 | `auto/tu_076b60.cpp` | `fn_1_76B60` | 176 | 99.8 | three vtable stores to the same slot are scheduled differently (99.8 %) |
 | `auto/tu_077200.cpp` | `fn_1_77200` | 96 | 83.2 | the field stores are ordered and scheduled differently from retail (83 %) |
