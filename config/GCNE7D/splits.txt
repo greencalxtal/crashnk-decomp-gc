@@ -1044,6 +1044,9 @@ main/twins/t_800313f0.cpp:
 main/twins/t_80031400.cpp:
 	.text       start:0x80031400 end:0x80031440
 
+ig/ig_80031440.cpp:
+	.text       start:0x80031440 end:0x8003154C
+
 main/twins/t_8003154c.cpp:
 	.text       start:0x8003154C end:0x80031574
 
