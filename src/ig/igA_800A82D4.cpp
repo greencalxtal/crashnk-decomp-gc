@@ -31,21 +31,13 @@ static inline f32 fabsf_(f32 x) {
     return v.f;
 }
 
-// Square root without libm (the retail DOL has no sqrtf symbol): the retail
-// code inlines frsqrte plus Newton steps. Bit-hack estimate, then Newton.
+// sqrt(x) through frsqrte and three Newton steps (retail inlines the same).
 static inline f32 sqrt_approx(f32 x) {
-    union {
-        f32 f;
-        u32 u;
-    } v;
-    v.f = x;
-    v.u = 0x1FBD1DF5 + (v.u >> 1);
-    f32 y = v.f;
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    return y;
+    double e = __frsqrte(x);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    return (f32)(x * e);
 }
 
 extern "C" {
