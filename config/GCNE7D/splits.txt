@@ -86,6 +86,9 @@ runtime/Runtime/Gecko_ExceptionPPC.cp:
 main/twins/t_800094ec.cpp:
 	.text       start:0x800094EC end:0x800094F8
 
+runtime/runtime_800094f8.cpp:
+	.text       start:0x800094F8 end:0x800095F0
+
 main/twins/t_800095f0.cpp:
 	.text       start:0x800095F0 end:0x80009614
 
