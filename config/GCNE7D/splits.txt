@@ -996,6 +996,9 @@ main/twins/t_8002c970.cpp:
 main/twins/t_8002c990.cpp:
 	.text       start:0x8002C990 end:0x8002C9D0
 
+ig/ig_8002c9d0.cpp:
+	.text       start:0x8002C9D0 end:0x8002CA94
+
 main/twins/t_8002ca94.cpp:
 	.text       start:0x8002CA94 end:0x8002CABC
 
