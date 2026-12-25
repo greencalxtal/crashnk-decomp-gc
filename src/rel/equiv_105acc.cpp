@@ -1,10 +1,9 @@
-// REL unit .text 0x105ACC..0x106180 (game audio): the sound-bank object.
-// fn_1_105ACC/fn_1_105C30/fn_1_1060B0 release the three 4-byte-stride handle
+// REL unit .text 0x105ACC..0x105FF4 (game audio): the sound-bank object.
+// fn_1_105ACC/fn_1_105C30 (and fn_1_1060B0) release the three 4-byte-stride handle
 // arrays through the allocator at lbl_1_bss_730+0x54, fn_1_105BA4 is the
 // destructor, fn_1_105D24/fn_1_105D98 search the bank tables with
 // fn_80077A34, fn_1_105E38 rebuilds the parameter name (lbl_1_data_15888)
-// and fn_1_105FF4 registers the bank CSV. fn_1_105FAC formats one entry name
-// from the 0x1C-name table.
+// and fn_1_105FAC formats one entry name from the 0x1C-name table.
 // Every field offset, call argument and data symbol was read from the retail
 // disassembly (build/GCNE7D/main_rel/asm/auto/tu_105acc.s).
 //
@@ -29,23 +28,18 @@ typedef void (*VFn)(void*, void*);
 #define VFN(o, slot) (*(VFn*)((u8*)(o) + (slot)))
 
 extern "C" void* lbl_1_bss_730;
-extern "C" void* lbl_1_bss_E78;
 extern "C" u8 lbl_1_data_15888[];
-extern "C" char lbl_1_data_15B34[];
 extern "C" void* lbl_1_data_15C24[];
 extern "C" char lbl_1_data_15C94[];
 extern "C" u8 lbl_1_data_15CA0[];
 extern "C" void fn_1_104B20(void);
 extern "C" void fn_1_104B48(void);
 
-extern "C" void fn_1_104DD4(void* a, s32 b, s32 c);
-extern "C" void fn_1_106A44(void* a, s32 b);
 extern "C" void* fn_1_136A10(void* a, s32 b);
 extern "C" void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
 extern "C" void fn_1_13AE44(void* a, s32 b);
 extern "C" void fn_1_213748(void* out, void* a, void* b, s32 c);
 extern "C" s32 fn_1_214DD0(void* a, void* b);
-extern "C" void fn_1_6DD8(void* mgr, void* name, void* a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b, void* c);
 extern "C" void fn_800590E4(void*);
@@ -161,35 +155,4 @@ extern "C" void fn_1_105E38(void* self, void* arg1) {
 extern "C" u8 fn_1_105FAC(u8* buf, s32 size, s32 index, void* a, void* b) {
     fn_1_13A2DC(buf, size, lbl_1_data_15C94, lbl_1_data_15C24[index], a, b);
     return 1;
-}
-
-extern "C" void fn_1_105FF4(void* self) {
-    void** h = (void**)fn_1_136A10(P(lbl_1_bss_730, 0x54), 1);
-    s32 one = 1;
-    B(self, 0x2F9) = 0;
-    (void)one;
-    fn_1_6DD8(lbl_1_bss_E78, lbl_1_data_15B34, h, 0, 0, 0, 0, 0, 1);
-    W(self, 0x2A0) = W(lbl_1_bss_730, 0x80);
-}
-
-extern "C" void fn_1_106088(void* self) {
-    fn_1_104DD4(self, 0, 1);
-}
-
-extern "C" void fn_1_1060B0(void* self) {
-    if (W(self, 0x2AC) != 0) {
-        void** h = (void**)fn_1_136A10(P(lbl_1_bss_730, 0x54), 1);
-        s32 i = S(self, 0x2B4) - 1;
-        s32 off = i * 4;
-        while (i >= 0) {
-            fn_1_106A44(*(void**)(W(self, 0x2B0) + off), -1);
-            VFN(*h, 0x2C)(h, *(void**)(W(self, 0x2B0) + off));
-            i -= 1;
-            off -= 4;
-        }
-        VFN(*h, 0x2C)(h, (void*)W(self, 0x2AC));
-        W(self, 0x2AC) = 0;
-        W(self, 0x2B0) = 0;
-    }
-    W(self, 0x2B4) = 0;
 }

@@ -68,8 +68,12 @@ struct Entry {
 extern const f32 lbl_1_rodata_174D4;  // 255.0
 
 static inline u32 bswap32(u32 value) {
+#ifdef PORT
+    return value;  // little-endian host: the bytes are already in vertex-colour order
+#else
     return ((value >> 24) & 0xFF) | ((value >> 8) & 0xFF00) |
            ((value << 8) & 0xFF0000) | (value << 24);
+#endif
 }
 
 extern "C" void fn_1_1F9380(Arg0* arg0, Entry* entry, u32* count,

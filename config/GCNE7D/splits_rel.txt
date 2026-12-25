@@ -8307,7 +8307,13 @@ rel/rel_1059cc.cpp:
 	.text       start:0x001059CC end:0x00105ACC
 
 rel/equiv_105acc.cpp:
-	.text       start:0x00105ACC end:0x00106180
+	.text       start:0x00105ACC end:0x00105FF4
+
+rel/rel_105ff4.cpp:
+	.text       start:0x00105FF4 end:0x001060B0
+
+rel/equiv_1060b0.cpp:
+	.text       start:0x001060B0 end:0x00106180
 
 rel/twins/t_106180.cpp:
 	.text       start:0x00106180 end:0x001061B0
