@@ -249,7 +249,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80072174.cpp` | `fn_80072174` | 140 | 57.0 | same field-registration shape with the table at lbl_801FD9D0 (offsets 0x28, 0x34/38/3C), same base-hoist difference |
 | `ig/igMeta_80072B24.cpp` | `fn_80072B24` | 140 | 57.0 | same field-registration shape with the table at lbl_801FDC10 (offsets 0x28, 0x34/38/3C), same base-hoist difference |
 | `ig/igMeta_8006A66C.cpp` | `fn_8006A66C` | 300 | 90.5 | string-buffer insert/replace at a position: same branches, memcpy calls and lengths; GC/2.7 colours the saved registers one lower and keeps a 0x30 frame against retail's 0x20 |
-| `ig/igMeta_8006A798.cpp` | `fn_8006A798` | 76 | 96.6 | lowercase-in-place loop: same ctype test and store, GC/2.7 emits an `extsb` for the index where retail has one `clrlwi` (4 bytes) |
 | `ig/igMeta_8006D4DC.cpp` | `fn_8006D4DC` | 276 | 95.4 | field registration with two lazy globals: retail holds the `lbl_8020C9F0` base in `r31` across the calls, GC/2.7 rematerialises it (`lis`/`addi`) at the first use, 8 bytes longer |
 | `ig/igMeta_8006C988.cpp` | `fn_8006C988` | 92 | 90.8 | guard + vtable +0x58 call; GC/2.7 schedules the buffer reload differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006C9E4` | 184 | 81.3 | buffer and hash reset; GC/2.7 reorders the reloads around the two resize calls |
