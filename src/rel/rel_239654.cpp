@@ -5,10 +5,10 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern "C" {
-void fn_1_239654(u8* arg0);
+u8* fn_1_239654(u8* arg0);
 }
 
-extern "C" void fn_1_239654(u8* arg0) {
+extern "C" u8* fn_1_239654(u8* arg0) {
     u8* p = arg0;
     for (;;) {
         u8 c = *p;
@@ -22,4 +22,5 @@ extern "C" void fn_1_239654(u8* arg0) {
         *p = (u8)sc;
         p++;
     }
+    return arg0;
 }
