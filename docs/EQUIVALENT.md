@@ -7888,3 +7888,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80035044.cpp` | `fn_80035044` | 40 | 94.0 | measured: 9 of 10 retail instructions equal, 1 in opcode; diffcheck same |
 | `ig/ig_80035044.cpp` | `fn_8003506C` | 312 | 89.6 | measured: 41 of 78 retail instructions equal, 33 differ in registers, 2 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_80035044.cpp` | `fn_800351A4` | 316 | 71.1 | measured: 51 of 79 retail instructions equal, 8 differ in registers, 5 in operands, 9 in opcode, 7 extra, 6 missing; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_800343BC` | 108 | 96.5 | measured: 21 of 27 retail instructions equal, 5 differ in registers, 1 in opcode; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_80034428` | 268 | 86.3 | measured: 34 of 67 retail instructions equal, 18 differ in registers, 7 in operands, 4 in opcode, 4 missing; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_80034534` | 332 | 72.7 | retail assembles the leading little-endian word of the record into a stack slot that is never read; the C skips it (p += 4), the rest of the branch is the same |
