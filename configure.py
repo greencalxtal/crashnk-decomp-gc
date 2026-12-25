@@ -929,7 +929,7 @@ config.libs = [
             Equivalent("cri/cri_801b1880.cpp"),
             Equivalent("cri/cri_801b1c04.cpp"),
             Equivalent("cri/cri_801b2968.cpp", cflags=[*cflags_zlib, "-use_lmw_stmw on"]),
-            Equivalent("cri/cri_801b34b8.cpp"),
+            Equivalent("cri/cri_801b34b8.cpp", cflags=[*cflags_zlib, "-use_lmw_stmw on"]),
             Equivalent("cri/cri_801b4e7c.cpp", cflags=cflags_zlib),
             Object(Matching, "cri/cri_801b5904.cpp", cflags=[*cflags_zlib, "-use_lmw_stmw on"]),
             Object(Matching, "cri/cri_801b5b38.cpp", cflags=cflags_zlib),
