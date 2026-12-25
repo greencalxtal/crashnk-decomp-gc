@@ -22,7 +22,7 @@
 typedef void (*VoidFn)(void*);
 typedef void (*VoidFn2)(void*, void*);
 typedef void (*VoidFnI)(void*, int);
-typedef int (*IntFnI)(void*, int);
+typedef void* (*AllocFn)(void*, int);
 
 extern char lbl_1_data_CEFC[];
 extern void* lbl_1_bss_84C0;
@@ -32,9 +32,9 @@ void fn_1_645F8(Drv* self, int arg);
 void* fn_1_63FAC(void* self, void* a1, void* a2, void* a3, void* a4, void* a5,
                  void* a6, void* a7);
 void* fn_1_6614C(u32 type);
-void* fn_1_66B0C(void* a, void* b, void* c);
-void* fn_1_67360(void* a, void* b, void* c);
-void* fn_1_675D4(void* a, void* b, void* c);
+void* fn_1_66B0C(void* mem, void* a, void* b, void* c);
+void* fn_1_67360(void* mem, void* a, void* b, void* c);
+void* fn_1_675D4(void* mem, void* a, void* b, void* c);
 void fn_1_66994(void* p);
 void fn_1_67254(void* p);
 void fn_1_6754C(void* p);
@@ -68,24 +68,28 @@ extern "C" void* fn_1_65D18(void* self, void* a4, u32 a5, void* a6, void* a7,
     F32AT(self, 0x278) = f8[6];
     F32AT(self, 0x27C) = f8[7];
 
+    void* mem;
     void* r0 = 0;
     void* p = fn_1_6614C(a5);
-    if (((IntFnI)SLOT(*(void**)a4, 0x1c))(a4, 0x60)) {
-        r0 = fn_1_66B0C(a4, p, self);
+    mem = ((AllocFn)SLOT(*(void**)a4, 0x1c))(a4, 0x60);
+    if (mem) {
+        r0 = fn_1_66B0C(mem, a4, p, self);
     }
     PTR(self, 0x238) = r0;
 
     p = fn_1_6614C(a5);
     r0 = 0;
-    if (((IntFnI)SLOT(*(void**)a4, 0x1c))(a4, 0x24)) {
-        r0 = fn_1_67360(a4, p, self);
+    mem = ((AllocFn)SLOT(*(void**)a4, 0x1c))(a4, 0x24);
+    if (mem) {
+        r0 = fn_1_67360(mem, a4, p, self);
     }
     PTR(self, 0x23C) = r0;
 
     p = fn_1_6614C(a5);
     r0 = 0;
-    if (((IntFnI)SLOT(*(void**)a4, 0x1c))(a4, 0x48)) {
-        r0 = fn_1_675D4(a4, p, self);
+    mem = ((AllocFn)SLOT(*(void**)a4, 0x1c))(a4, 0x48);
+    if (mem) {
+        r0 = fn_1_675D4(mem, a4, p, self);
     }
     PTR(self, 0x240) = r0;
     return self;
