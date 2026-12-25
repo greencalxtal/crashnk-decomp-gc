@@ -13,7 +13,7 @@ typedef float f32;
 
 extern float lbl_1_rodata_17B40;
 extern s32 lbl_1_bss_65938;
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 extern char lbl_1_data_34710[];
 
 extern "C" {
@@ -70,7 +70,7 @@ extern "C" void fn_1_23E70C() {
 
 extern "C" void fn_1_23E810(void* arg0_, s32 arg1) {
     char* arg0 = (char*)arg0_;
-    if (*lbl_1_bss_65944 != 0) {
+    if (lbl_1_bss_65944 != 0) {
         ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0xC / 4](arg0_);
     }
     fn_1_23E628(arg0_);
@@ -86,7 +86,7 @@ extern "C" void fn_1_23E810(void* arg0_, s32 arg1) {
     s32 work = mwPlyCalcWorkCprmSfd(bufB, 0x100, 0x3D0900, 3, 0);
     *(s32*)(bufB + 0x1C) = work;
     *(s32*)(bufB + 0x18) = lbl_1_bss_65938;
-    *lbl_1_bss_65944 = fn_801E05B8(bufB);
+    lbl_1_bss_65944 = fn_801E05B8(bufB);
     fn_1_13A2DC(arg0 + 8, 0x80, lbl_1_data_34710, (void*)arg1);
     ((void (**)(void*, void*))((char*)*(void**)(arg0 + 4)))[0x3C / 4](
         arg0_, arg0 + 8);
@@ -94,14 +94,14 @@ extern "C" void fn_1_23E810(void* arg0_, s32 arg1) {
 
 extern "C" s32 fn_1_23E90C(void* arg0_) {
     char* arg0 = (char*)arg0_;
-    void* obj = *(void**)*lbl_1_bss_65944;
-    ((void (**)(void*, void*))*(void**)obj)[0x1C / 4](
-        *lbl_1_bss_65944, obj);
+    void* obj = *(void**)lbl_1_bss_65944;
+    ((void (**)(void*, void*))obj)[0x1C / 4](
+        lbl_1_bss_65944, obj);
     ((void (**)(void*))((char*)*(void**)(arg0 + 4)))[0x40 / 4](arg0_);
-    void* obj2 = *(void**)*lbl_1_bss_65944;
-    ((void (**)(void*, void*))*(void**)obj2)[0x14 / 4](
-        *lbl_1_bss_65944, obj2);
-    *lbl_1_bss_65944 = 0;
+    void* obj2 = *(void**)lbl_1_bss_65944;
+    ((void (**)(void*, void*))obj2)[0x14 / 4](
+        lbl_1_bss_65944, obj2);
+    lbl_1_bss_65944 = 0;
     fn_801DFF20((void*)fn_1_23E3A4, (void*)fn_1_23E3E0, 0);
     return 1;
 }
