@@ -8011,3 +8011,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80121e4c.cpp` | `fn_80123878` | 480 | 71.6 | same first-run init, lbl_8023F720 swap/restore and draw sequence under self->active, compared branch by branch; nodes addressed from lbl_80241A58 |
 | `auto/tu_0de44c.cpp` | `fn_1_DE44C` | 736 | 94.6 | measured: 158 of 184 retail instructions equal, 16 differ in registers, 8 in opcode, 2 extra, 2 missing; diffcheck same |
 | `auto/tu_0de44c.cpp` | `fn_1_DE72C` | 364 | 78.0 | measured: 41 of 91 retail instructions equal, 27 differ in registers, 9 in operands, 11 in opcode, 7 extra, 3 missing; diffcheck same |
+| `auto/tu_0dda30.cpp` | `fn_1_DDA30` | 592 | 77.1 | same branches (shake counter, timeout, threshold, three effect ids) and same throw-off call; retail keeps dead stack copies of the position vector and builds the target through temporaries |
+| `auto/tu_0dda30.cpp` | `fn_1_DDC80` | 784 | 72.2 | same branches and calls; retail keeps dead stack copies of the position and up vector, ours copies the floats directly |
+| `auto/tu_0dda30.cpp` | `fn_1_DDF90` | 396 | 92.3 | measured: 82 of 99 retail instructions equal, 3 differ in registers, 11 in operands, 1 in opcode, 5 extra, 2 missing; diffcheck same |
