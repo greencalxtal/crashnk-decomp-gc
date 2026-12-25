@@ -216,8 +216,10 @@ class Side:
         img, w = self.img, self.world
         if image.CODE_BASE <= v < img.code_end:
             hit = self.lookup(img.syms, self.sym_addrs, v)
-            if hit:
-                return "fn:%s+%x" % hit
+            # only a function start is a code pointer: any other value here (pointer
+            # arithmetic on random input) would be named differently by each layout
+            if hit and not hit[1]:
+                return "fn:%s+0" % hit[0]
         for lo, hi in w.text:
             if lo <= v < hi:
                 hit = self.lookup(w.syms, self.wsym_addrs, v)

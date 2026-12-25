@@ -82,4 +82,10 @@ run.normalise = lambda side, lines, *_: (lines, [])
 a, b = {(0, 0): [("call", "f"), ("stop", "ill")]}, {(0, 0): [("call", "f"), ("return",)]}
 assert run.compare_function("caller", a, b, (), None, (None, None))[0] == "different"
 assert run.compare_function("caller", a, b, (), None, (None, None), ("ill",))[0] == "same"
+# a value inside our code that is not a function start reads the same on both layouts
+base = run.image.CODE_BASE
+img = NS(syms=[(base, 0x100, "f", "func")], code_end=base + 0x100, local_ro=[], unit_rw=[])
+side = run.Side(img, NS(syms=[], text=[], bss=[], rw=[], ro=[]), [])
+assert side.token(base) == "fn:f+0"
+assert side.token(base + 0x40) == "%08x" % (base + 0x40)
 print("diffcheck run self-check OK")
