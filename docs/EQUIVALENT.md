@@ -256,7 +256,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8006C988.cpp` | `fn_8006C988` | 92 | 90.8 | guard + vtable +0x58 call; GC/2.7 schedules the buffer reload differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006C9E4` | 184 | 81.3 | buffer and hash reset; GC/2.7 reorders the reloads around the two resize calls |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CAC8` | 76 | 83.4 | empty-string count loop; GC/2.7 keeps the counter and pointer in other registers |
-| `ig/igMeta_8006C988.cpp` | `fn_8006CB14` | 276 | 86.6 | index-to-offset resolve; register allocation and branch layout differ |
+| `ig/igMeta_8006C988.cpp` | `fn_8006CB14` | 276 | 86.6 | index-to-offset resolve; register allocation and branch layout differ; retail never advances the data pointer (only byte 0 is tested), kept; audit r7 is the hoisted counter, not an argument |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CC28` | 76 | 89.5 | bounds-checked string pointer; GC/2.7 orders the two guards differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CC74` | 200 | 79.7 | append with capacity growth; GC/2.7 colours the saved length and buffer differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CD8C` | 300 | 91.6 | hash-then-linear name lookup; register allocation differs, same calls and probes |
@@ -817,7 +817,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800B1708.cpp` | `fn_800B1C34` | 252 | 91.6 | same download path plus the 0x14-record table search on tex->f00 and fn_8018F618(..., tbl.f10, 0); only the loop shape differs |
 | `ig/igA_800B1708.cpp` | `fn_800B1D30` | 648 | 76.3 | swizzled copy: same bpp switch (4/8/16/32), source offset bpp*(bh*(bw*(col+row*w)))>>1, per-format inner loops and destination strides; register allocation differs |
 | `ig/igA_800B1708.cpp` | `fn_800B1FB8` | 280 | 90.0 | flush path: same table search on f2C (0x12 default), fn_8018F618, vtable 0x70, DCStoreRangeNoSync(f34, f30), PPCSync, GX calls; one compare order differs |
-| `ig/igA_800B1708.cpp` | `fn_800B20D0` | 904 | 83.2 | texture convert: same kind/sub switch (0, 1..23, 24), table search, GXGetTexBufferSize, two vtable 0xB8 allocations, fn_800B1D30, fn_800CC1CC(buf, f04, w, h), fn_800C93D8(obj, type, h), vtable 0x64/0x68/0x6C/0x70/0x74 and the refcount release; register allocation differs |
+| `ig/igA_800B1708.cpp` | `fn_800B20D0` | 904 | 83.2 | texture convert: same kind/sub switch (0, 1..23, 24), table search, GXGetTexBufferSize, two vtable 0xB8 allocations, fn_800B1D30, fn_800CC1CC(buf, f04, w, h), fn_800C93D8(obj, type, h), vtable 0x64/0x68/0x6C/0x70/0x74 and the refcount release; register allocation differs; diffcheck GXGetTexBufferSize 6th value is a leftover r8 (the function takes 5 args and writes r8 before reading it) |
 | `ig/igA_8009B63C.cpp` | `fn_8009B63C` | 144 | 50.1 | table setup: same fn_80056B18/fn_800566BC/fn_80056674/fn_80048270/fn_80056738 calls with the lbl_80204178 fields; the two argument-less calls reuse the previous return registers in retail, mwcc passes zeros |
 | `ig/igA_8009B63C.cpp` | `fn_8009B764` | 196 | 93.4 | copies the four floats from the per-index table entry to the node, with the same vtable 0x88 / fn_8008BDE0 fallback; one word differs |
 | `ig/igA_8009B63C.cpp` | `fn_8009B828` | 196 | 93.4 | same fallback and table lookup storing the node's four floats into the entry; one word differs |

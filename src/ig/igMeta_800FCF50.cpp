@@ -308,6 +308,14 @@ static void releaseObject(igObject* object) {
     }
 }
 
+/* releaseObject without the null test, as retail releases the named-map
+ * key and value. */
+static void releaseHeld(igObject* object) {
+    object->_refCount--;
+    if ((object->_refCount & 0x7FFFFF) == 0)
+        fn_800590E4(object);
+}
+
 static void assignObject(igObject** slot, igObject* object) {
     addRefObject(object);
     releaseObject(*slot);
@@ -531,13 +539,13 @@ extern "C" void fn_800FD8AC(Owner* self, void* keyArg, void* valueArg) {
         igObject* madeRef = made;
         addRefObject(made);
         fn_800286D8(self->_108, at, 1, (void**)&madeRef);
-        releaseObject(made);
+        releaseHeld(made);
         result = made;
     } else {
         result = (igObject*)self->_108->_10[found];
     }
     fn_8005B9F8(result, valueArg);
-    releaseObject((igObject*)key);
+    releaseHeld((igObject*)key);
 }
 
 extern "C" igObject* fn_800FD9FC(Owner* self, void* keyArg) {
@@ -562,7 +570,7 @@ extern "C" igObject* fn_800FD9FC(Owner* self, void* keyArg) {
         fn_800288A4(self->_108, found);
         self->_108->_10[self->_108->_08] = 0;
     }
-    releaseObject((igObject*)key);
+    releaseHeld((igObject*)key);
     return popped;
 }
 
@@ -688,10 +696,8 @@ static void* lastValue(Entry* entry) {
 }
 
 extern "C" void* fn_800FE118(ModeSelf* self, PoolHolder* holder) {
-    /* Retail passes the v0x05C pair words to the v0x090 in r4/r5/r6
-     * (second, first, second); see fn_800FDD9C. */
     Pair pair = ((PairVt*)holder)->s05C();
-    ((igObjectVt3*)self)->v0x090(pair.second, pair.first, pair.second);
+    ((igObjectVt3*)self)->v0x090(pairTime(pair));
     Manager* manager = holder->_34;
     igS32 mode = self->_60;
     if (mode < 9 && mode == 0) {
