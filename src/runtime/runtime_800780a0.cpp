@@ -9,7 +9,7 @@ extern "C" {
 #include "PowerPC_EABI_Support/MSL_C/MSL_Common/critical_regions.h"
 #include "string.h"
 
-int fn_8007424C(void); // __flush_line_buffered_output_files
+int __flush_line_buffered_output_files(void);
 int fn_80077BE4(FILE* file, size_t* bytes_loaded, int alignment);
 size_t fn_800780A0(void* ptr, size_t memb_size, size_t memb_count, FILE* file);
 
@@ -60,7 +60,7 @@ size_t fn_800780A0(void* ptr, size_t memb_size, size_t memb_count, FILE* file)
 	}
 
 	if (file->mMode.buffer_mode & 1) {
-		if (fn_8007424C()) {
+		if (__flush_line_buffered_output_files()) {
 			file->mState.error  = 1;
 			file->mBufferLength = 0;
 			return 0;

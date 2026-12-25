@@ -7476,4 +7476,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2d30dc.cpp` | `fn_1_2D3334` | 2472 | 98.3 | 616 of 618 instructions; FP register assignment in the unrolled midpoint/difference loops and one reload of the 0.0 constant; compared with asm and qhull qh_detvnorm branch by branch |
 | `auto/tu_2d30dc.cpp` | `fn_1_2D3CDC` | 868 | 94.9 | register assignment and order of the initialisations around the facetlist NULL test; same loads, calls and branches as qh_countfacets with qh_skipfacet inlined twice |
 | `auto/tu_2d30dc.cpp` | `fn_1_2D43FC` | 476 | 99.7 | measured: 111 of 119 retail instructions equal, 8 differ in registers; diffcheck same |
-| `runtime/runtime_800780a0.cpp` | `fn_800780A0` | 848 | 99.3 | measured: 189 of 212 retail instructions equal, 22 differ in registers, 1 in operands; diffcheck same |
+| `runtime/runtime_800780a0.cpp` | `fn_800780A0` | 848 | 99.3 | measured: 190 of 212 retail instructions equal, 22 differ in registers; diffcheck same |
