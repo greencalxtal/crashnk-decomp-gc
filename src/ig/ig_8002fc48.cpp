@@ -83,6 +83,9 @@ ElfShdr* fn_80030594(ElfLoader* self, igU32 index);
 void* fn_8002FFB8();
 }
 
+/* Retail calls the small functions of this unit instead of inlining them. */
+#pragma auto_inline off
+
 static inline void setRef(igU8* f, void*& slot) {
     *(void**)(f + 0x38) = lazyMeta(slot);
 }
