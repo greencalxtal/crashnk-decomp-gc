@@ -15,11 +15,11 @@ void fn_1_263CE8(void* arg0, void* a, void* b, void* arr);
 extern "C" void fn_1_2636B8(void* arg0_, s32 arg1) {
     char* arg0 = (char*)arg0_;
     s32 count = *(s32*)(arg0 + 4);
-    if (arg1 > count) {
+    if ((unsigned int)arg1 > (unsigned int)count) {
         char tmp[12];
         fn_1_263EA8(arg0_, *(char**)(arg0 + 8) + count * 12,
                     arg1 - count, tmp, *(void**)(arg0 + 8));
-    } else if (arg1 < count) {
+    } else if ((unsigned int)arg1 < (unsigned int)count) {
         fn_1_263CE8(arg0_, *(char**)(arg0 + 8) + arg1 * 12,
                     *(char**)(arg0 + 8) + count * 12,
                     *(void**)(arg0 + 8));
