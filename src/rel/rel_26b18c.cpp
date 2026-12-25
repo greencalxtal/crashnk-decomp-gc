@@ -35,7 +35,8 @@ typedef u8 (*UserFn0)(void* a, void* b, int zero);
 typedef u8 (*UserFn3)(void* a, void* b, f32* c);
 typedef void (*Slot10Fn)(void* self, void* list);
 typedef void (*Slot10Fn4)(void* self, void* buf, void* listA, void* listB);
-typedef void (*Slot2Fn)(void* self, f32* out, f32 in, f32* outA, f32* outB);
+typedef void (*Slot2Fn)(void* self, void* obj, void* contact, s32 id, f32* outA,
+                        f32* outB);
 
 extern "C" {
 void fn_1_26A368(void* arg0, u8 arg1);
@@ -81,9 +82,12 @@ void fn_1_26F884(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_26FB9C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_270020(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27089C(void* arg0, void* arg1);
-void fn_1_2713A8(void* arg0, f32 f);
-void fn_1_271A40(void* a, void* b, void* c, f32 f);
-void fn_1_271ED4(void* a, void* b, void* c, f32 f);
+u8 fn_1_2713A8(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271A40(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271ED4(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
 void fn_1_27228C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27328C(void* arg0);
 void fn_1_27329C(void* list);
@@ -233,8 +237,8 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
     } else {
         f32 sp14 = -1.0f;
         f32 sp10 = -1.0f;
-        ((Slot2Fn*)(*(char**)hook1))[2](arg1_, arg3 + 0x10,
-                                        *(f32*)((char*)arg3 + 0x58), &sp14,
+        ((Slot2Fn*)(*(char**)hook1))[2](hook1, arg1_, arg3 + 4,
+                                        *(s32*)((char*)arg3 + 0x58), &sp14,
                                         &sp10);
         *(f32*)((char*)arg3 + 0x48) =
             (sp14 == -1.0f) ? *(f32*)(body1 + 0x1B8) : sp14;
@@ -248,8 +252,8 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
     } else {
         f32 spC = -1.0f;
         f32 sp8 = -1.0f;
-        ((Slot2Fn*)(*(char**)hook2))[2](arg2_, arg3 + 0x10,
-                                        *(f32*)((char*)arg3 + 0x5C), &spC,
+        ((Slot2Fn*)(*(char**)hook2))[2](hook2, arg2_, arg3 + 4,
+                                        *(s32*)((char*)arg3 + 0x5C), &spC,
                                         &sp8);
         *(f32*)((char*)arg3 + 0x4C) =
             (spC == -1.0f) ? *(f32*)(body2 + 0x1B8) : spC;
@@ -261,14 +265,13 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
 
 extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
                             void* arg3_, void* arg4_, void* arg5_) {
-    (void)arg3_;
     (void)arg4_;
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     char* arg2 = (char*)arg2_;
     u32 t9 = *(u32*)(arg1 + 0x1EC);
     if (t9 != 0 && *(u32*)(arg2 + 0x1EC) != 0) {
-        fn_1_2713A8(arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_2713A8(arg0_, arg1_, arg2_, arg3_, arg5_, *(f32*)(arg0 + 0x14));
         return;
     }
     u32 t7 = *(u32*)(arg1 + 0x1E8);
@@ -283,7 +286,8 @@ extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
             var_r7 = arg2_;
             var_r10 = arg1_;
         }
-        fn_1_271ED4(var_r7, var_r10, arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_271ED4(arg0_, var_r7, var_r10, arg3_, arg5_,
+                    *(f32*)(arg0 + 0x14));
         return;
     }
     u32 t7_2 = *(u32*)(arg1 + 0x1E4);
@@ -298,7 +302,8 @@ extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
             var_r7_2 = arg2_;
             var_r10_2 = arg1_;
         }
-        fn_1_271A40(var_r7_2, var_r10_2, arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_271A40(arg0_, var_r7_2, var_r10_2, arg3_, arg5_,
+                    *(f32*)(arg0 + 0x14));
     }
 }
 
@@ -702,13 +707,13 @@ extern "C" void fn_1_26C818(void* arg0_, f32* arg1) {
             *(f32*)(p + 0x4C) = arg1[19];
             *(f32*)(p + 0x50) = arg1[20];
             *(f32*)(p + 0x54) = arg1[21];
-            *(s32*)(p + 0x68) = *(s32*)((char*)arg1 + 0x58);
-            *(s32*)(p + 0x6C) = *(s32*)((char*)arg1 + 0x5C);
+            *(s32*)(p + 0x58) = *(s32*)((char*)arg1 + 0x58);
+            *(s32*)(p + 0x5C) = *(s32*)((char*)arg1 + 0x5C);
             return;
         }
         p += 0x60;
     }
-    fn_1_273BD4(arg0_, recEnd, 1, 0);
+    fn_1_273BD4(arg0_, recEnd, 1, arg1);
 }
 
 extern "C" void* fn_1_26C994(void* arg0_, s16 arg1) {
