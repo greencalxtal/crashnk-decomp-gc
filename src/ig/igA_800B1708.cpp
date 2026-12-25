@@ -35,7 +35,7 @@ extern void* fn_8004B38C(...);
 extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
 extern u8 fn_800C93D8(void* obj, s32 kind, void* handle);
-extern void fn_800CC1CC(void* image, void* src, s32 format, u16 width, u16 height);
+extern void fn_800CC1CC(void* image, void* src, s32 format, s32 width, s32 height);
 extern void* fn_800CC6E4(void*);
 extern s32 fn_800DF1D8(void*);
 extern void fn_800E7FD8(void* cache, void* tex);
@@ -136,13 +136,14 @@ extern "C" void fn_800B1708(CacheObj* self) {
 
 extern "C" void fn_800B17D4(CacheObj* self) {
     EntryPool* e;
-    for (s16 i = ((EntryPool*)self->entries)->count - 1; i > -1; i--) {
+    for (s32 i = ((EntryPool*)self->entries)->count - 1; i > -1; i--) {
         e = (EntryPool*)self->entries;
         u8 free;
         if (i < (s32)e->count && i >= 0) {
             u8 found = 0;
-            for (u16 j = 0; j < e->used; j++) {
-                if (i == (s16)e->indices[j]) {
+            s32 used = e->used;
+            for (s32 j = 0; j < used; j++) {
+                if (i == e->indices[j]) {
                     found = 1;
                     break;
                 }
@@ -226,13 +227,13 @@ extern "C" void fn_800B1B34(CacheObj* self, s32 idx, s32* out0, s32* out1) {
     *out1 = *(s32*)(data + idx * 0x2C + 4);
 }
 
-extern "C" s32 fn_800B1B5C(CacheObj* self, s32 unused, s32 index, u16 a,
-                           u16 b, u16 c, u16 d) {
+extern "C" s32 fn_800B1B5C(CacheObj* self, s32 unused, s32 index, s32 a,
+                           s32 b, s32 c, s32 d) {
     TexRec* tex = (TexRec*)(((Sub*)self->sub)->data + index * 0xA4);
     if (tex->f88 != 0)
         fn_800E7FD8(self, tex);
     u8 flag = 0;
-    if ((s32)(c / 2) == (s32)tex->f20 && (s32)(d / 2) == (s32)tex->f24)
+    if (c / 2 == (s32)tex->f20 && d / 2 == (s32)tex->f24)
         flag = 1;
     GXSetTexCopySrc(a, b, c, d);
     GXSetTexCopyDst((u16)tex->f20, (u16)tex->f24, tex->f04, flag);
@@ -242,8 +243,8 @@ extern "C" s32 fn_800B1B5C(CacheObj* self, s32 unused, s32 index, u16 a,
     return 1;
 }
 
-extern "C" s32 fn_800B1C34(CacheObj* self, s32 unused, s32 index, u16 a,
-                           u16 b, u16 c, u16 d) {
+extern "C" s32 fn_800B1C34(CacheObj* self, s32 unused, s32 index, s32 a,
+                           s32 b, s32 c, s32 d) {
     TexRec* tex = (TexRec*)(((Sub*)self->sub)->data + index * 0xA4);
     if (tex->f88 != 0)
         fn_800E7FD8(self, tex);
@@ -261,8 +262,8 @@ extern "C" s32 fn_800B1C34(CacheObj* self, s32 unused, s32 index, u16 a,
     return 1;
 }
 
-extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
-                            s8 bw, s8 bh) {
+extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s32 fmt,
+                            s32 bw, s32 bh) {
     s32 w = width / bw;
     s32 bpp;
     switch (fmt) {
@@ -292,7 +293,7 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
                 for (u32 r = 0; r < (u32)bh; r++) {
                     u8* sp = s + r * bw;
                     u8* dp = dst + colOff + width * (rowOff + r);
-                    for (s32 k = 0; k < bw / 2; k++)
+                    for (u32 k = 0; k < (u32)(bw / 2); k++)
                         *dp++ = *sp++;
                 }
                 break;
@@ -300,7 +301,7 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
                 for (u32 r = 0; r < (u32)bh; r++) {
                     u8* sp = s + r * bw;
                     u8* dp = dst + colOff + width * (rowOff + r);
-                    for (s32 k = 0; k < bw; k++)
+                    for (u32 k = 0; k < (u32)bw; k++)
                         *dp++ = *sp++;
                 }
                 break;
@@ -308,7 +309,7 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
                 for (u32 r = 0; r < (u32)bh; r++) {
                     s16* sp = (s16*)(s + r * bw * 2);
                     s32 k = 0;
-                    for (s32 c2 = 0; c2 < bw; c2++) {
+                    for (u32 c2 = 0; c2 < (u32)bw; c2++) {
                         s16 v = sp[k];
                         k++;
                         *(s16*)(dst + (colOff + (c2 + width * (rowOff + r))) * 2) = v;
@@ -318,7 +319,7 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
             case 32:
                 for (u32 r = 0; r < (u32)bh; r++) {
                     s32 k = 0;
-                    for (s32 c2 = 0; c2 < bw; c2++) {
+                    for (u32 c2 = 0; c2 < (u32)bw; c2++) {
                         u32 hi = *(u16*)(s + 0x20 + r * bw * 2 + k * 2);
                         u32 lo = *(u16*)(s + r * bw * 2 + k * 2);
                         k++;
@@ -332,8 +333,8 @@ extern "C" void fn_800B1D30(u8* src, u8* dst, s32 width, s32 height, s8 fmt,
     }
 }
 
-extern "C" s32 fn_800B1FB8(void* unused0, void* unused1, TexObj* obj, u16 a,
-                           u16 b, u16 c, u16 d) {
+extern "C" s32 fn_800B1FB8(void* unused0, void* unused1, TexObj* obj, s32 a,
+                           s32 b, s32 c, s32 d) {
     GXSetTexCopySrc(a, b, c, d);
     s32 idx = obj->f2C;
     if (idx == -1)
@@ -370,8 +371,8 @@ struct TexHandle {
     }
 };
 
-extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
-                           u16 b, s32 format, u16 height) {
+extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, s32 x,
+                           s32 y, s32 w, s32 height) {
     Entry* en = (Entry*)(((EntryPool*)self->entries)->data + idx * 0x2C);
     s32 kind = en->f08;
     s32 sub = en->f10;
@@ -409,7 +410,7 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
     s32 f08 = t->f08;
     s32 m1 = f0C - 1;
     s32 f04 = t->f04;
-    u16 width = (a + m1) & ~m1;
+    s32 width = (w + m1) & ~m1;
     s8 f0D = (s8)t->f0D;
     s8 f0E = (s8)t->f0E;
     s32 size = GXGetTexBufferSize(width, height, f08, 0, 0);
@@ -418,7 +419,7 @@ extern "C" s32 fn_800B20D0(CacheObj* self, s32 idx, TexObj* obj, u16 a,
     if (buf == 0)
         return 0;
     GXSetTexCopyDst(width, height, (u32)f08, 0);
-    GXSetTexCopySrc(a, b, width, height);
+    GXSetTexCopySrc(x, y, width, height);
     DCFlushRange(buf, size);
     GXFlush();
     GXDrawDone();
