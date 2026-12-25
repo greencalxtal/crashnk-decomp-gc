@@ -1011,6 +1011,9 @@ main/twins/t_8002cbd8.cpp:
 main/twins/t_8002cc24.cpp:
 	.text       start:0x8002CC24 end:0x8002CCB4
 
+ig/ig_8002ccb4.cpp:
+	.text       start:0x8002CCB4 end:0x8002CDF8
+
 main/twins/t_8002cdf8.cpp:
 	.text       start:0x8002CDF8 end:0x8002CE2C
 
