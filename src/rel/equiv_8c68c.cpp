@@ -65,7 +65,7 @@ extern "C" s32 fn_8005A5AC(void*, void*);
 struct Kart {
     virtual void dummy();
 };
-typedef u8 (Kart::*EnterFn)(s32, s32);
+typedef s32 (Kart::*EnterFn)(s32, s32);
 typedef u8 (Kart::*ExitFn)(s32);
 
 // State switch: runs the exit handler of the old state, then the enter
@@ -77,8 +77,7 @@ extern "C" void fn_1_8C68C(void* self, s32 state, s32 arg) {
         S32(self, 0x3E0) = state;
         u8* exitp = lbl_1_bss_2025C + old * 0x24 + 0x18;
         if (__ptmf_test(exitp) != 0) {
-            ExitFn f = *(ExitFn*)exitp;
-            if ((((Kart*)self)->*f)(state) == 0) {
+            if ((((Kart*)self)->*(*(ExitFn*)exitp))(state) == 0) {
                 S32(self, 0x3E0) = old;
                 return;
             }
@@ -87,8 +86,7 @@ extern "C" void fn_1_8C68C(void* self, s32 state, s32 arg) {
         if (__ptmf_test(enterp) == 0) {
             return;
         }
-        EnterFn g = *(EnterFn*)enterp;
-        u8 next = (((Kart*)self)->*g)(old, arg);
+        s32 next = (((Kart*)self)->*(*(EnterFn*)enterp))(old, arg);
         if (next == 0) {
             return;
         }
