@@ -7050,7 +7050,10 @@ rel/rel_d8150.cpp:
 	.text       start:0x000D8150 end:0x000D81C8
 
 auto/tu_0d81c8.cpp:
-	.text       start:0x000D81C8 end:0x000DB0B8
+	.text       start:0x000D81C8 end:0x000DA288
+
+auto/tu_0da288.cpp:
+	.text       start:0x000DA288 end:0x000DB0B8
 
 rel/twins/t_0db0b8.cpp:
 	.text       start:0x000DB0B8 end:0x000DB0F0
