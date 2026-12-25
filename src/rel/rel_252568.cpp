@@ -24,7 +24,7 @@ struct HashObj {
 
 extern "C" {
 void fn_1_252568(void* arg0, void* arg1);
-void fn_1_252590(void* arg0, void* arg1);
+char* fn_1_252590(void* arg0, void* arg1);
 void fn_1_2525DC(void* arg0, u8* arg1);
 s32 fn_1_252604(HashObj* self, const s8* str);
 s32 fn_1_25269C(void* arg0, void* arg1);
@@ -39,14 +39,15 @@ extern "C" void fn_1_252568(void* arg0_, void* arg1) {
     *(void**)(arg0 + 8) = (void*)0x550;
 }
 
-extern "C" void fn_1_252590(void* arg0, void* arg1) {
+extern "C" char* fn_1_252590(void* arg0, void* arg1) {
     (void)arg0;
-    u8* p = (u8*)fn_1_23960C((const char*)arg1);
-    for (; *p != 0; p++) {
+    char* str = (char*)fn_1_23960C((const char*)arg1);
+    for (u8* p = (u8*)str; *p != 0; p++) {
         if (*p < 0x21) {
             *p = 0x80;
         }
     }
+    return str;
 }
 
 extern "C" void fn_1_2525DC(void* arg0, u8* arg1) {

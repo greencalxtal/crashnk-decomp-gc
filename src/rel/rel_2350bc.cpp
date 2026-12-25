@@ -18,7 +18,7 @@ extern char lbl_1_data_33F30[];
 extern char lbl_1_data_3CF0[];
 
 extern "C" {
-void* fn_1_2350BC(void* arg0, s32 unused, void* arg2);
+void* fn_1_2350BC(void* arg0, void* arg2);
 void* fn_1_235120(void* arg0, s16 arg1);
 void* fn_1_2351FC(void* arg0, void* arg1);
 s32 fn_1_235274(void* arg0, u32 key, s32 index);
@@ -32,9 +32,8 @@ void* fn_1_236D64(int size, int align);
 void* fn_1_234A24(void* arg0, s16 flag);
 }
 
-extern "C" void* fn_1_2350BC(void* arg0_, s32 unused, void* arg2) {
+extern "C" void* fn_1_2350BC(void* arg0_, void* arg2) {
     char* arg0 = (char*)arg0_;
-    (void)unused;
     fn_1_2347AC(arg0_, lbl_1_bss_60EB8, arg2);
     *(void**)(arg0 + 0) = lbl_1_data_33F00;
     *(void**)(arg0 + 0x2C) = 0;

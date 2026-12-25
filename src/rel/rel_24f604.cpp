@@ -63,8 +63,8 @@ unsigned char fn_1_23FA04(void* a);
 void* fn_1_24E5D0(void* a, void* b);
 void* fn_1_24E658(void* a, void* b);
 s32 fn_1_239428(void* a, void* b);
-void fn_1_23960C(void* a);
-void* fn_1_239654();
+void* fn_1_23960C(void* str);
+void* fn_1_239654(void* str);
 void fn_1_236D24(void* p);
 void fn_1_252930(void* out, const char* str, int n, ...);
 void* fn_1_2561E8(void* self, void* str);
@@ -94,7 +94,7 @@ void fn_1_288404(void* a, void* b);
 void fn_1_25057C(void* out, void* list, void* pair);
 void fn_1_27B1D4(void* a, void* b, void* c);
 void fn_1_23A1C8(void* list, void* slot, int one, void* item);
-void fn_1_250158(void* list);
+void fn_1_250158(void* list, void* node);
 void fn_1_24686C(void* self, int zero);
 void fn_1_236F64(void* self, void* a, int flag);
 void fn_1_2468D4(void* self);
@@ -174,8 +174,7 @@ extern "C" void* fn_1_24F808(void* arg0_, void* arg1) {
         if (fn_1_239428(*(void**)(*ptr + 0x14), arg1) == 0) {
             return *ptr;
         }
-        fn_1_23960C(arg1);
-        void* tmp = fn_1_239654();
+        void* tmp = fn_1_239654(fn_1_23960C(arg1));
         if (fn_1_239428(*(void**)(*ptr + 0x14), tmp) == 0) {
             fn_1_236D24(tmp);
             return *ptr;
@@ -390,7 +389,7 @@ extern "C" void* fn_1_24FF34(void* arg0_, s16 arg1) {
         ((SlotOne*)(*(char**)obj))[2](obj, 1);
     }
     if (*(s32*)(arg0 + 0x10C) != 0) {
-        fn_1_250158(arg0 + 0x108);
+        fn_1_250158(arg0 + 0x108, *(void**)(arg0 + 0x10C));
     }
     if (*(void**)(arg0 + 0xFC) != 0) {
         fn_1_236D24(*(void**)(arg0 + 0xFC));

@@ -57,7 +57,7 @@ void fn_1_2886FC(void* a, void* b, s32 c);
 
 extern "C" void fn_1_242CA4(void** arg0) {
     void* obj = *arg0;
-    ((void (**)(void*))*(void**)obj)[0x34 / 4](obj);
+    ((void (**)(void*))obj)[0x34 / 4](arg0);
 }
 
 extern "C" s32 fn_1_242CD0(void* arg0_, void* arg1) {

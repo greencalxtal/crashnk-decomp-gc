@@ -74,7 +74,7 @@ void fn_800590E4(void* p);
 void* fn_8005A8B4(void* arg0);
 void fn_80112E94(void* a, void* b);
 void fn_80112FA0(void* arg0);
-void fn_8011CE18(void* arg0);
+void fn_8011CE18(void* arg0, u8 flag);
 void* fn_1_2065CC();
 void* fn_1_2070D8();
 extern u8 lbl_1_bss_5C25C[];
@@ -89,9 +89,9 @@ static inline void releaseRef(Rt* o) {
     }
 }
 
-extern "C" void fn_1_209000(Arg9000* arg0) {
+extern "C" void fn_1_209000(Arg9000* arg0, u8 flag) {
     arg0->f34 = lbl_1_rodata_1768C;
-    fn_8011CE18(arg0);
+    fn_8011CE18(arg0, flag);
     ((Vt64*)arg0->vt)->slot64(arg0, 0x40, 1);
 }
 
