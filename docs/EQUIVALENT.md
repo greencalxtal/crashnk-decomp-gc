@@ -7729,3 +7729,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_066994.cpp` | `fn_1_66994` | 168 | 95.9 | measured: 30 of 42 retail instructions equal, 9 differ in registers, 3 in operands, 1 extra; diffcheck same |
 | `auto/tu_066994.cpp` | `fn_1_66B0C` | 124 | 92.4 | measured: 15 of 31 retail instructions equal, 12 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
 | `auto/tu_066994.cpp` | `fn_1_66B88` | 236 | 86.5 | measured: 29 of 59 retail instructions equal, 12 differ in registers, 10 in operands, 8 in opcode, 1 extra; diffcheck same |
+| `auto/tu_066cb8.cpp` | `fn_1_66CB8` | 608 | 94.5 | same table reads, unit scaling, four allocations and per-row loop, checked against the asm; diffcheck cannot run it (segv) |
+| `auto/tu_066cb8.cpp` | `fn_1_66F18` | 536 | 86.6 | same branches and interpolations checked against the asm (paired singles, not runnable); squared distance may fuse multiply-adds, rounding only |
