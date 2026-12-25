@@ -7893,3 +7893,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800343bc.cpp` | `fn_80034534` | 332 | 72.7 | retail assembles the leading little-endian word of the record into a stack slot that is never read; the C skips it (p += 4), the rest of the branch is the same |
 | `ig/ig_80034680.cpp` | `fn_80034680` | 856 | 82.1 | C written branch by branch from the asm: skip loop, stats loop with the type switch (1 alloc, 3 free, 13 markers), live count over the hash table; diffcheck cannot run it (segv on random objects) |
 | `ig/ig_80034680.cpp` | `fn_800349D8` | 428 | 87.6 | C written branch by branch from the asm: skip loop, name compare, type 6 and 8 totals; diffcheck cannot run it (loops or segv on random objects) |
+| `ig/ig_800352e0.cpp` | `fn_800352E0` | 3900 | 77.2 | measured: 406 of 975 retail instructions equal, 72 differ in registers, 389 in operands, 15 in opcode, 104 extra, 93 missing; diffcheck same |
