@@ -85,11 +85,11 @@ extern "C" void fn_1_24966C(void* arg0_, void* arg1) {
     fn_1_2528AC(buf50, -1);
     fn_1_256A7C(arg1, 0);
     u32 i = 0;
-    while ((s32)i < *(s32*)(*(char**)(arg0 + 0xF4) + 0x38) - 1) {
+    while (i < *(u32*)(*(char**)(arg0 + 0xF4) + 0x38) - 1) {
         char* f4 = *(char**)(arg0 + 0xF4);
         u32 idx = i + (u32)*(s32*)(f4 + 0x34);
         u32 perChunk = *(u32*)(f4 + 0x20);
-        char* chunk = (char*)fn_1_249F9C(f4 + 0x24, idx / perChunk);
+        char* chunk = *(char**)fn_1_249F9C(f4 + 0x24, idx / perChunk);
         char* entry = chunk + (idx % perChunk) * 0x60;
         u32 buf8[3];
         fn_1_252930(buf8, lbl_1_rodata_189BC, 0);
