@@ -8009,3 +8009,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80121e4c.cpp` | `fn_801235A8` | 592 | 92.8 | same two calls and both registration loops (7 metas with fn_801362B8, 4 meta/handler pairs from the lbl_801E7E24 contents), written as local arrays; diffcheck times out |
 | `ig/ig_80121e4c.cpp` | `fn_801237F8` | 128 | 99.7 | 30 of 32 instructions equal, the other 2 differ only in registers (four float copies, fn_800AE070, one virtual call); diffcheck run is cut short |
 | `ig/ig_80121e4c.cpp` | `fn_80123878` | 480 | 71.6 | same first-run init, lbl_8023F720 swap/restore and draw sequence under self->active, compared branch by branch; nodes addressed from lbl_80241A58 |
+| `auto/tu_127674.cpp` | `fn_1_127674` | 132 | 86.7 | measured: 30 of 33 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_127674.cpp` | `fn_1_1276F8` | 948 | 77.0 | register use and inline tint loops differ; calls, stores and constants checked against the asm in order |
+| `auto/tu_127674.cpp` | `fn_1_127AAC` | 1180 | 89.1 | register use and stack layout differ; name fallbacks, texture paths and UV pairs checked branch by branch against the asm |
+| `auto/tu_127674.cpp` | `fn_1_127F48` | 696 | 76.4 | measured: 70 of 174 retail instructions equal, 53 differ in registers, 37 in operands, 2 in opcode, 21 extra, 12 missing; diffcheck same |
+| `auto/tu_127674.cpp` | `fn_1_128200` | 928 | 69.7 | register use and constant load order differ; rank and racer loops, call arguments and positions checked against the asm |
+| `auto/tu_127674.cpp` | `fn_1_1285A0` | 476 | 96.6 | measured: 95 of 119 retail instructions equal, 13 differ in registers, 9 in operands, 2 in opcode, 2 extra; diffcheck same |
