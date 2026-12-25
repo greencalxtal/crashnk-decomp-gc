@@ -1395,6 +1395,10 @@ main/twins/t_8003ad64.cpp:
 main/twins/t_8003ad74.cpp:
 	.text       start:0x8003AD74 end:0x8003AD90
 
+ig/ig_8003ad90.cpp:
+	.text       start:0x8003AD90 end:0x8003B134
+	.rodata     start:0x801E6428 end:0x801E6628
+
 main/twins/t_8003b134.cpp:
 	.text       start:0x8003B134 end:0x8003B160
 
