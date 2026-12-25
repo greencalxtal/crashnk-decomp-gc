@@ -88,11 +88,12 @@ extern "C" MetaRef fn_80057240(
     igU32 (*defaultValue)(), igU32 a10, void (*fieldInit)(), void* a12,
     void** a13) {
     char buf[0x100];
+    void* ctx34 = ((CtxView*)lbl_802329D0)->_34; // retail reads it even when unused
     if (*pStatic == 0) {
         strcpy(buf, lbl_801FA1C8);
         if (name)
             strcat(buf, name);
-        *pStatic = (MetaView*)fn_800575B0(((CtxView*)lbl_802329D0)->_34);
+        *pStatic = (MetaView*)fn_800575B0(ctx34);
     }
     MetaView* meta = *pStatic;
     MetaRef tmp;
