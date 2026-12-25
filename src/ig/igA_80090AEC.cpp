@@ -21,7 +21,7 @@ struct Holder {
 };
 
 typedef void (*Fn64)(void*);
-typedef void (*Fn2F4)(void*);
+typedef void (*Fn2F4)(void*, igS32);
 
 extern "C" void fn_80090AEC(Holder* self) {
     if (self->list14 != 0) {
@@ -31,7 +31,7 @@ extern "C" void fn_80090AEC(Holder* self) {
         }
     }
     if (self->index10 != -1)
-        ((Fn2F4)((void**)(void*)self->ref0C)[0x2F4 / 4])(self->ref0C);
+        ((Fn2F4)(*(void***)(void*)self->ref0C)[0x2F4 / 4])(self->ref0C, self->index10);
     self->index10 = -1;
     if (self->ref0C != 0)
         self->ref0C->release();
