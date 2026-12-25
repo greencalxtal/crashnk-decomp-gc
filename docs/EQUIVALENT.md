@@ -4058,7 +4058,7 @@ near zero even for identical instruction sequences.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `cri/cri_801b34b8.cpp` | `fn_801B34B8` | 312 | 18.5 | measured: 14 of 78 retail instructions equal, 33 differ in registers, 7 in operands, 23 in opcode, 27 extra, 1 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B34B8` | 312 | 95.2 | measured: 73 of 78 retail instructions equal, 2 differ in opcode, 2 other, 1 missing (skip branch of the mask test and the `src` advance); diffcheck same |
 | `cri/cri_801b34b8.cpp` | `fn_801B39EC` | 348 | 46.1 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines lha/lbzx/stb |
 | `cri/cri_801b34b8.cpp` | `fn_801B35F0` | 572 | 72.3 | motion-compensation dispatch: same callback at +0x290, same table index maths and context stores; register colouring and scheduling differ |
 | `cri/cri_801b34b8.cpp` | `fn_801B382C` | 132 | 74.3 | same calls and arguments; frame setup and addi order differ |

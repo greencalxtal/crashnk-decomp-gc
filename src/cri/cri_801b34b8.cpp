@@ -211,16 +211,29 @@ static inline int tableValue(BitReader& r, short* tbl, int nbits) {
 // (shifting) coded mask is set, then copy the block to dst.
 #pragma dont_inline on
 extern "C" void fn_801B34B8(u8* dst, void* blk, int mask) {
-    u8* clip = *(u8**)blk;
-    short* res = *(short**)((char*)blk + 4);
     u8* src = *(u8**)((char*)blk + 8);
+    short* res = *(short**)((char*)blk + 4);
+    u8* clip = *(u8**)blk;
     int i, k;
     for (i = 0; i < 6; i++) {
-        if (mask < 0) {
-            for (k = 0; k < 64; k++) src[k] = clip[src[k] + res[k]];
+        if (mask >= 0) {
+            res += 64;
+        } else {
+            for (k = 0; k < 8; k++) {
+                src[0] = clip[src[0] + res[0]];
+                src[1] = clip[src[1] + res[1]];
+                src[2] = clip[src[2] + res[2]];
+                src[3] = clip[src[3] + res[3]];
+                src[4] = clip[src[4] + res[4]];
+                src[5] = clip[src[5] + res[5]];
+                src[6] = clip[src[6] + res[6]];
+                src[7] = clip[src[7] + res[7]];
+                res += 8;
+                src += 8;
+            }
+            src -= 64;
         }
-        res += 64;
-        for (k = 0; k < 64; k++) dst[k] = src[k];
+        for (k = 0; k < 8; k++) ((double*)dst)[k] = ((double*)src)[k];
         dst += 0x40;
         src += 0x40;
         mask <<= 1;
