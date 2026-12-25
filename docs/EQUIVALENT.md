@@ -7630,3 +7630,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_800befbc.cpp` | `fn_800BF588` | 48 | 93.8 | measured: 10 of 12 retail instructions equal, 1 in operands, 1 in opcode; diffcheck same |
 | `ig/ig_800befbc.cpp` | `fn_800BF5B8` | 44 | 93.2 | measured: 9 of 11 retail instructions equal, 2 in operands; diffcheck same |
 | `ig/ig_800befbc.cpp` | `fn_800BF5E4` | 64 | 98.1 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800c008c.cpp` | `fn_800C015C` | 128 | 79.4 | register allocation and switch layout; checked against the asm: channel 1 writes self+0x18+stage*2+input, 0 writes +0x58, 2 writes both, then fn_800C01DC(self, stage) |
+| `ig/ig_800c008c.cpp` | `fn_800C01DC` | 5196 | 91.6 | measured: 610 of 1299 retail instructions equal, 552 differ in registers, 83 in operands, 38 in opcode, 30 extra, 16 missing; diffcheck same |

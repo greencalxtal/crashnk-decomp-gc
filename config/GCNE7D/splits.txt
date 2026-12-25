@@ -8687,6 +8687,9 @@ main/twins/t_800c0038.cpp:
 main/twins/t_800c0084.cpp:
 	.text       start:0x800C0084 end:0x800C008C
 
+ig/ig_800c008c.cpp:
+	.text       start:0x800C008C end:0x800C1628
+
 main/twins/t_800c1628.cpp:
 	.text       start:0x800C1628 end:0x800C1638
 
