@@ -25,7 +25,6 @@ void fn_800972CC(void*, void*);
 struct MetaField {
     igU8 _00[0x30];
     void* f30; // 0x30
-    igU8 _34[0x04];
     void* f34; // 0x34
 };
 

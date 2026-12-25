@@ -216,7 +216,12 @@ void fn_801DE098(int cap, int* arr) {
     if (lbl_80294730 > 0) return;
     lbl_80294730 = lbl_80294730 + 1;
     lbl_80294734.name = lbl_801EC2E8;
-    if (cap > 0) memset(arr, 0, cap * 16);
+    for (int i = 0; i < cap; i++) {  // retail stores the words itself, no memset
+        arr[i * 4] = 0;
+        arr[i * 4 + 1] = 0;
+        arr[i * 4 + 2] = 0;
+        arr[i * 4 + 3] = 0;
+    }
     lbl_80294734.cap = cap;
     lbl_80294734.count = 0;
     lbl_80294734.arr = arr;

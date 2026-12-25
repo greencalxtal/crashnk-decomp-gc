@@ -13,18 +13,18 @@ typedef signed int s32;
 #define S(p, o) (*(s32*)((u8*)(p) + (o)))
 
 extern "C" void* lbl_1_bss_7178;
-extern "C" void* fn_1_208DC(void* list);
+extern "C" void* fn_1_208DC(void* list, void* index);  // list + index * 0x170 + 0x168
 extern "C" void fn_1_208F0(void* list, s32 index, void* obj);
 extern "C" void fn_1_13A368(u8* dst, const u8* src, s32 size);
 
 // r4 is not read by the retail code.
 extern "C" void fn_1_39238(u8* self, void* unused, s32 a, s32 b, const u8* c) {
     void* list = lbl_1_bss_7178;
-    void* obj = fn_1_208DC(list);
+    void* obj = fn_1_208DC(list, unused);
     fn_1_208F0(list, S(self, 0x154), obj);
     u8* rec = self + S(self, 0x154) * 0x18;
     S(rec, 0xF4) = a;
-    S(rec, 0xF8) = b;
-    fn_1_13A368(rec + 0xFC, c, 0x10);
+    S(self + S(self, 0x154) * 0x18, 0xF8) = b;
+    fn_1_13A368(self + S(self, 0x154) * 0x18 + 0xFC, c, 0x10);
     S(self, 0x154) = S(self, 0x154) + 1;
 }

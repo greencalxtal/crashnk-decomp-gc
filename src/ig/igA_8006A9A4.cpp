@@ -76,6 +76,8 @@ extern "C" igU32 fn_8006AA88(void* self, const char* fmt, va_list args) {
     igS32 n = vsprintf(buf, fmt, args);
     if (n > 0x7FF)
         n = -1;
+    else
+        fn_8006A538(self, buf, (igU32)n);
     if (n < 0)
         fn_8006A538(self, buf, 0x7FF);
     else
@@ -96,8 +98,7 @@ extern "C" void fn_8006AB14(StrBuf* self) {
     if (base == 0)
         return;
     char* p = base + self->len;
-    while (p > base) {
-        p--;
+    while (--p > base) {
         signed char c = *p;
         if (c == '\\' || c == '/') {
             *p = 0;
@@ -105,7 +106,7 @@ extern "C" void fn_8006AB14(StrBuf* self) {
             break;
         }
     }
-    if (p == base)
+    if (p == self->buf)
         fn_8006A5D0(self, lbl_801FC674);
 }
 
@@ -135,8 +136,9 @@ extern "C" void fn_8006AC88(StrBuf* self, int sep, StrList* list) {
     int off = 0;
     for (igU32 i = 0; i < n; i++) {
         ensureTable();
-        void* old = *(void**)((char*)list->items + off);
-        void* s = fn_800468DC(lbl_802333A8, old);
+        char* items = (char*)list->items;
+        void* s = fn_800468DC(lbl_802333A8, 0);
+        void* old = *(void**)(items + off);
         if (old != 0)
             releaseStr(old);
         *(void**)((char*)list->items + off) = s;

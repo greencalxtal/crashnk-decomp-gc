@@ -41,16 +41,19 @@ static void releaseStr(void* s) {
         fn_8006BD54(h->vt, h);
 }
 
-extern "C" int fn_800699AC(Holder* self, igU32 off) {
-    void* s = *(void**)((char*)self + 0x20);
+static inline void* intern(void* s) {
     if (s == 0)
         return 0;
     ensureTable();
-    void* interned = fn_800468DC(lbl_802333A8, s);
+    return fn_800468DC(lbl_802333A8, s);
+}
+
+extern "C" void fn_800699AC(Holder* self, igU32 off) {
+    void* s = **(void***)((char*)self + 0x20);
+    void* interned = intern(s);  // a null string is still stored
     fn_800694A4(self, off, &interned);
     if (interned != 0)
         releaseStr(interned);
-    return 0;
 }
 
 extern "C" void fn_80069A78(Holder* self, igU32 off, void* elem) {

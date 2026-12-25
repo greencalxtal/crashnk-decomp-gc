@@ -27,7 +27,7 @@ struct Holder {
 struct FactoryObject {
     void** vtable;   // 0x00
     igU32 refCount;  // 0x04
-    igU8 _08[4];
+    igU8 _08[8];
     igObject* ref10; // 0x10
 };
 

@@ -53,9 +53,10 @@ static void setSlot(void** slot, void* s) {
 }
 
 extern "C" void fn_80069550(void* self, void* key) {
+    void** slot = *(void***)((char*)self + 0x20);
     ensureTable();
     void* interned = fn_800468DC(lbl_802333A8, key);
-    setSlot((void**)((char*)self + 0x20), interned);
+    setSlot(slot, interned);
 }
 
 extern "C" igU32 fn_800695F8(void* self, void* arg) {

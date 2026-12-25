@@ -34,7 +34,7 @@ extern "C" void* fn_80065F34(Sub* self, int flags);
 extern "C" void* fn_80065E98() {
     Sub* o = (Sub*)igObject::operator new(0x48, 0);
     if (o) {
-        o = (Sub*)::new ((void*)o) igObject();
+        ::new ((void*)o) igObject();
         *(void**)o = lbl_801FBC58;
         o->f08 = 0;
         o->f0C = 0;

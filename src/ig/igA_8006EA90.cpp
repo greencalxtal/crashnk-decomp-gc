@@ -18,7 +18,7 @@ extern "C" igS32 fn_8006EA90(void** arg0, const char* arg1) {
         src = lbl_801FCD64;
     igS32 size = strlen(src) + 1;
     char* dst =
-        (char*)((void* (*)(void**, igS32))(*(void***)*arg0)[0x10 / 4])(arg0, size);
+        (char*)((void* (*)(void**, igS32))((void**)*arg0)[0x10 / 4])(arg0, size);
     if (dst != 0)
         strcpy(dst, src);
     return (igS32)dst;

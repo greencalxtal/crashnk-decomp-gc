@@ -25,7 +25,7 @@ extern "C" void fn_8009E3D8() {
     fn_800566BC(object, base + 0x10, 2);
     void* item = fn_80056674(object, value);
     if (lbl_80233394 == 0)
-        lbl_80233394 = fn_80045CE0();
+        fn_80045CE0();  // sets lbl_80233394 itself
     *(void**)((char*)item + 0x3C) = lbl_80233394;
     *(igU8*)((char*)item + 0x35) = 1;
     *(igU8*)((char*)item + 0x40) = 1;

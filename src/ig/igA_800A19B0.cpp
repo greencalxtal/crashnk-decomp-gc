@@ -13,15 +13,12 @@ igS32 fn_800AA5C8(void* object, igF32* point);
 }
 
 extern "C" igS32 fn_800A19B0(igF32* self, igF32* other) {
+    if (self[2] > self[5])
+        return 0;
     igF32 bound = other[5];
-    igF32 acc;
-    if (self[2] > self[5]) {
-        acc = self[5];
-    } else {
-        if (bound < lbl_801E6FC8)
-            return 0;
-        acc = lbl_801E6FC8;
-    }
+    if (bound < lbl_801E6FC8)
+        return 0;
+    igF32 acc = lbl_801E6FC8;
     for (igS32 i = 0; i < 3; i++) {
         igF32 value = other[2 + i];
         igF32 low = self[2 + i];

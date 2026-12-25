@@ -190,7 +190,7 @@ extern "C" s32 fn_800A9EF0(Plane* self, Blk* b) {
 extern "C" s32 fn_800A9F60(Plane* self, Blk* b) {
     if (b->z1 < 0.0f)
         return 0;
-    f32 t = self->nx * b->x0 + self->ny * b->y0 + self->nz * b->z0;
+    f32 t = self->nx * b->z0 + self->ny * b->x1 + self->nz * b->y1;
     return (t - self->d) <= b->z1;
 }
 
@@ -310,7 +310,7 @@ extern "C" s32 fn_800AA19C(Plane* self, Blk* b) {
 extern "C" s32 fn_800AA498(Plane* self, Blk* b) {
     if (b->z1 < 0.0f)
         return 0;
-    f32 t = self->nx * b->x0 + self->ny * b->y0 + self->nz * b->z0 - self->d;
+    f32 t = self->nx * b->z0 + self->ny * b->x1 + self->nz * b->y1 - self->d;
     if (t <= -b->z1)
         return 2;
     return t <= b->z1;

@@ -28,8 +28,8 @@ match their retail SHA-1s):
 
 | metric | value |
 |---|---|
-| Code decompiled | **30.91 %** (1,567,240 / 5,070,228 bytes) |
-| Functions matched | 14,420 / 22,050 |
+| Code decompiled | **30.92 %** (1,567,812 / 5,070,228 bytes) |
+| Functions matched | 14,425 / 22,050 |
 | Matched or equivalent (`docs/EQUIVALENT.md`) | 98.77 % (21,829 functions) |
 | Source units complete | 8,740 / 13,094 |
 

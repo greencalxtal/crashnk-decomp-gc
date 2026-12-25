@@ -20,7 +20,6 @@ extern "C" void fn_80063BB8() {
     igMetaField* field = fn_80056674(meta, n + 1);
     if (!lbl_80233AF0)
         lbl_80233AF0 = fn_800575B0(lbl_802329D0->_34);
-    fn_80056738(meta, base + 0x44, base + 0x50, base + 0x5C, n);
     *(void**)((char*)field + 0x38) = lbl_80233AF0;
     *(igU8*)((char*)field + 0x34) = 1;
     field = fn_80056674(meta, n + 2);
@@ -28,4 +27,5 @@ extern "C" void fn_80063BB8() {
         lbl_80233AF0 = fn_800575B0(lbl_802329D0->_34);
     *(void**)((char*)field + 0x38) = lbl_80233AF0;
     *(igU8*)((char*)field + 0x34) = 1;
+    fn_80056738(meta, base + 0x44, base + 0x50, base + 0x5C, n);
 }

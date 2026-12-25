@@ -74,7 +74,8 @@ int fn_801B5CD4(void* self, void* dst) {
     if (fn_801B7C28(self) != 0) {
         return fn_801B57D4(0, (int)0xFF03020C);
     }
-    memcpy(dst, (char*)self + 0x1D0, 0x50);
+    struct Info { int w[20]; };  // copied as a struct, not through memcpy
+    *(Info*)dst = *(Info*)((char*)self + 0x1D0);
     return 0;
 }
 

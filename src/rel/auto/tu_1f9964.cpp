@@ -107,7 +107,7 @@ extern "C" Elem* fn_1_1F9FBC(Owner* self, s32 n) {
     node->count = n;
     Elem* elems = (Elem*)fn_8005A648(self, (u32)n * 0x34);
     node->elems = elems;
-    for (s32 i = 0; i < n; i++) {
+    for (u32 i = 0; i < (u32)n; i++) {  // retail compares unsigned
         Elem* e = &elems[i];
         e->f00 = 0;
         e->f04 = 0;
