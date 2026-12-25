@@ -45,12 +45,17 @@ extern "C" {
 
 void fn_1_62AC0(BitStream* s, f32* out, u32 nbits, f32 lo, f32 hi) {
     f32 step = (hi - lo) / (f32)((1 << nbits) - 1);
-    out[3] = -((f32)readBits(s, nbits) * step + lo);
-    f32 x = (f32)readBits(s, nbits) * step + lo;
-    f32 y = (f32)readBits(s, nbits) * step + lo;
+    // separate products: retail does not fuse the multiply-adds
+    f32 t = (f32)readBits(s, nbits) * step;
+    out[3] = -(t + lo);
+    t = (f32)readBits(s, nbits) * step;
+    f32 x = t + lo;
+    t = (f32)readBits(s, nbits) * step;
+    f32 y = t + lo;
     out[0] = x;
     out[1] = y;
-    out[2] = (f32)readBits(s, nbits) * step + lo;
+    t = (f32)readBits(s, nbits) * step;
+    out[2] = t + lo;
 }
 
 static inline f32 readSigned(BitStream* s, u32 n, f32 step) {
