@@ -7751,3 +7751,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_066cb8.cpp` | `fn_1_66F18` | 536 | 86.6 | same branches and interpolations checked against the asm (paired singles, not runnable); squared distance may fuse multiply-adds, rounding only |
 | `auto/tu_06776c.cpp` | `fn_1_6776C` | 552 | 99.6 | same table reads and fills checked against the asm (paired singles, not runnable); differs only in register or constant placement |
 | `auto/tu_06776c.cpp` | `fn_1_67B1C` | 316 | 90.8 | measured: 63 of 79 retail instructions equal, 2 differ in registers, 10 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `auto/tu_0dd530.cpp` | `fn_1_DD530` | 1280 | 94.5 | measured: 287 of 320 retail instructions equal, 11 differ in registers, 14 in operands, 1 in opcode, 9 extra, 7 missing; diffcheck same |
