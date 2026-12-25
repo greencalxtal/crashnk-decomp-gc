@@ -9893,6 +9893,9 @@ ig/ig_800df1f8.cpp:
 main/twins/t_800df2ec.cpp:
 	.text       start:0x800DF2EC end:0x800DF2F4
 
+ig/ig_800df2f4.cpp:
+	.text       start:0x800DF2F4 end:0x800DF858
+
 ig/ig_800df858.cpp:
 	.text       start:0x800DF858 end:0x800DFFD4
 

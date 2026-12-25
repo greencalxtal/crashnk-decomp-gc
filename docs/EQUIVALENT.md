@@ -7973,3 +7973,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800db0a0.cpp` | `fn_800DC7C4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
 | `ig/ig_800db0a0.cpp` | `fn_800DC7F4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
 | `ig/ig_800db0a0.cpp` | `fn_800DC824` | 820 | 79.9 | measured: 76 of 205 retail instructions equal, 79 differ in registers, 18 in operands, 21 in opcode, 4 extra, 11 missing; diffcheck same |
+| `ig/ig_800df2f4.cpp` | `fn_800DF2F4` | 1380 | 84.4 | same calls, loops and float math; virtuals go through an explicit vtable load instead of a C++ virtual call and the two format bitfield clears are one store; differences are register use (checked branch by branch against asm) |
