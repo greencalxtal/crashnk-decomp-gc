@@ -273,7 +273,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igHeap_800731B0.cpp` | `fn_80073644` | 1152 | 23.4 | malloc: same fastbin/tree/bitmap/top algorithm and chunk fields; GC/2.7 does not merge the repeated split tails, so 338 instructions instead of 288 |
 | `ig/igHeap_800731B0.cpp` | `free` | 360 | 51.4 | fastbin insert, backward/forward coalesce and top path in the same order; GC/2.7 keeps different registers and does not share the tails |
 | `ig/igHeap_800731B0.cpp` | `fn_80073C2C` | 376 | 51.4 | consolidate all bins into the unsorted list; same loop and merges, register allocation differs |
-| `ig/igHeap_800731B0.cpp` | `fn_80073DA4` | 612 | 84.0 | realloc: same in-place/next-merge/copy paths and calloc-style word copy; GC/2.7 schedules the header tests differently |
+| `ig/igHeap_800731B0.cpp` | `fn_80073DA4` | 612 | 86.17 | realloc: same in-place/next-merge/copy paths and calloc-style word copy; GC/2.7 schedules the header tests differently |
 | `ig/igHeap_800731B0.cpp` | `fn_80074008` | 184 | 95.8 | calloc: same allocation plus unrolled clear of up to nine words; the size test order differs by two words |
 | `ig/igMemoryPool_80066EF0.cpp` | `fn_80066EF0` | 60 | 96.00 | `max((s64)cur_end - cur, 0)` of the two pointers at 0x20/0x1C; same value, a few words differ |
 | `ig/igMemoryPool_80066EF0.cpp` | `fn_80066FC0` | 60 | 96.00 | `max((s64)cur_end - cur, 0)` of the two pointers at 0x20/0x1C; same value, a few words differ |
