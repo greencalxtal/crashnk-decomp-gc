@@ -7656,3 +7656,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_0775e8.cpp` | `fn_1_775E8` | 608 | 83.4 | measured: 72 of 152 retail instructions equal, 27 differ in registers, 27 in operands, 15 in opcode, 11 missing; diffcheck same |
 | `auto/tu_076d0c.cpp` | `fn_1_76D0C` | 484 | 90.8 | register allocation and the row indices a+0xB and b+0x1F recomputed in the loop instead of kept in saved registers; same calls, offsets and loop bounds checked against the asm |
 | `auto/tu_076d0c.cpp` | `fn_1_76EF0` | 724 | 99.3 | register allocation and instruction order in the squared-distance and clamp code; branches, offsets, the two virtual calls and the roulette loop checked against the asm |
+| `auto/tu_273aa4.cpp` | `fn_1_273AA4` | 304 | 56.4 | same branches (n==0, length throw, alloc, fill); retail unrolls the fill loop by 8, ours is a plain loop |
+| `auto/tu_273aa4.cpp` | `fn_1_273BD4` | 2396 | 39.9 | same paths (length throw, in-place append, in-place shift with self-alias fix, regrow and swap); retail expands the 0x60-byte member copy at each of 7 sites, ours copies the arrays in loops |
+| `auto/tu_275578.cpp` | `fn_1_275578` | 368 | 26.7 | same guard, forward copy of 12-byte elements and count decrement; retail unrolls the copy by 8 |
+| `auto/tu_275578.cpp` | `fn_1_2756E8` | 396 | 77.2 | measured: 34 of 99 retail instructions equal, 22 differ in registers, 27 in operands, 10 in opcode, 6 extra, 6 missing; diffcheck same |
+| `auto/tu_275578.cpp` | `fn_1_275874` | 304 | 58.8 | measured: 26 of 76 retail instructions equal, 17 differ in registers, 7 in operands, 19 in opcode, 6 extra, 7 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_2766E4` | 372 | 48.1 | measured: 11 of 93 retail instructions equal, 39 differ in registers, 14 in operands, 20 in opcode, 12 extra, 9 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_276858` | 924 | 42.1 | same entry cases and same partition loop; retail emits the loop twice (with and without the initial swap), ours merges the two copies |
+| `auto/tu_2766e4.cpp` | `fn_1_276BF4` | 948 | 45.1 | same entry cases and same partition loop with the <= predicate; retail emits the loop twice, ours merges the two copies |
+| `auto/tu_2766e4.cpp` | `fn_1_276FA8` | 204 | 74.4 | measured: 15 of 51 retail instructions equal, 20 differ in registers, 10 in operands, 4 in opcode, 4 extra, 2 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_277074` | 240 | 77.1 | measured: 30 of 60 retail instructions equal, 16 differ in registers, 5 in operands, 6 in opcode, 3 extra, 3 missing; diffcheck same |
