@@ -179,7 +179,8 @@ struct qhT {
     int RERUN;                     // 0x188
     int ROTATErandom;              // 0x18C
     boolT SCALEinput;              // 0x190
-    char pad194[0x8];
+    boolT SCALElast;               // 0x194
+    char pad198[0x4];
     boolT SKIPcheckmax;            // 0x19C
     char pad1A0[0x4];
     int GOODvertex;                // 0x1A4
@@ -197,7 +198,8 @@ struct qhT {
     boolT VERIFYoutput;            // 0x1D4
     char pad1D8[0x4];
     boolT VORONOI;                 // 0x1DC
-    char pad1E0[0x8];
+    realT AREAfactor;              // 0x1E0
+    char pad1E4[0x4];
     char* feasible_string;         // 0x1E8
     coordT* feasible_point;        // 0x1EC
     char pad1F0[0x8];
@@ -222,15 +224,20 @@ struct qhT {
     realT cos_max;                 // 0x63C
     realT DISTround;               // 0x640
     realT MAXabs_coord;            // 0x644
-    char pad648[0xC];
+    realT MAXlastcoord;            // 0x648
+    realT MAXsumcoord;             // 0x64C
+    realT MAXwidth;                // 0x650
     realT MINdenom_1;              // 0x654
     realT MINdenom;                // 0x658
-    char pad65C[0x10];
+    char pad65C[0x8];
+    realT MINlastcoord;            // 0x664
+    char pad668[0x4];
     realT* NEARzero;               // 0x66C
     char pad670[0x4];
     realT ONEmerge;                // 0x674
     realT outside_err;             // 0x678
-    char pad67C[0x388];
+    realT WIDEfacet;               // 0x67C
+    char pad680[0x384];
     void* ferr;                    // 0xA04
     pointT* interior_point;        // 0xA08
     int normal_size;               // 0xA0C
@@ -280,7 +287,7 @@ struct qhT {
     unsigned visit_id;             // 0xAC4
     unsigned vertex_visit;         // 0xAC8
     boolT ZEROall_ok;              // 0xACC
-    char padAD0[0x4];
+    boolT WAScoplanar;             // 0xAD0
     setT* facet_mergeset;          // 0xAD4
     setT* degen_mergeset;          // 0xAD8
     setT* hash_table;              // 0xADC

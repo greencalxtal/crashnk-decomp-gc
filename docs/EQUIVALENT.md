@@ -7716,3 +7716,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_80030594.cpp` | `fn_800310CC` | 332 | 99.9 | measured: 81 of 83 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80030594.cpp` | `fn_80031218` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
 | `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C1F68` | 36 | 98.9 | measured: 8 of 9 retail instructions equal, 1 differ in registers; diffcheck same |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C1F8C` | 848 | 87.2 | qhull qh_maxmin transfer; compared branch by branch (same loops, tests and calls), differences are register choice and fewer reloads of __float_max |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C22DC` | 88 | 90.9 | measured: 21 of 22 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C2334` | 1696 | 94.0 | qhull qh_joggleinput with inlined setdelaunay/scalelast/divzero; same branches and calls, differences are base-register reuse and addressing |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C29D4` | 264 | 92.2 | measured: 49 of 66 retail instructions equal, 7 differ in registers, 9 in operands, 2 extra, 1 missing; diffcheck same |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C2ADC` | 1060 | 82.9 | qhull qh_gram_schmidt; same loops and return values, sqrtf from fake_tgmath omits the retail NaN classification (only reachable for NaN input) |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C2F00` | 644 | 94.1 | qhull qh_getarea with inlined qh_facetarea; same branches, calls and accumulators, register choice differs |
+| `auto/tu_2c1f68.cpp` | `fn_1_2C3184` | 432 | 92.7 | measured: 77 of 108 retail instructions equal, 9 differ in registers, 17 in operands, 2 extra, 5 missing; diffcheck same |
