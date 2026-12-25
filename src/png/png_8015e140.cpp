@@ -479,47 +479,69 @@ void fn_8015EFB0(png_structp png, u8* row, int mask) {
 
 // png_read_filter_row
 void png_read_filter_row(png_structp png, png_row_info* row_info, u8* row, u8* prev_row, int filter) {
-    u32 rowbytes = row_info->rowbytes;
-    u32 bpp = (row_info->pixel_depth + 7) >> 3;
     u32 i;
 
     switch (filter) {
     case 0:
         break;
-    case 1:  // sub
+    case 1: {  // sub
+        u32 rowbytes = row_info->rowbytes;
+        u32 bpp = (row_info->pixel_depth + 7) >> 3;
+        u8* rp = row + bpp;
+        u8* lp = row;
         for (i = bpp; i < rowbytes; i++) {
-            row[i] += row[i - bpp];
+            *rp++ += *lp++;
         }
         break;
-    case 2:  // up
+    }
+    case 2: {  // up
+        u32 rowbytes = row_info->rowbytes;
+        u8* rp = row;
+        u8* pp = prev_row;
         for (i = 0; i < rowbytes; i++) {
-            row[i] += prev_row[i];
+            *rp++ += *pp++;
         }
         break;
-    case 3:  // average
+    }
+    case 3: {  // average
+        u32 rowbytes = row_info->rowbytes;
+        u32 bpp = (row_info->pixel_depth + 7) >> 3;
+        u8* rp = row;
+        u8* pp = prev_row;
+        u8* lp = row;
+        u32 istop = rowbytes - bpp;
         for (i = 0; i < bpp; i++) {
-            row[i] += prev_row[i] >> 1;
+            *rp++ += *pp++ >> 1;
         }
-        for (i = bpp; i < rowbytes; i++) {
-            row[i] += (u8)((prev_row[i] + row[i - bpp]) >> 1);
+        for (i = 0; i < istop; i++) {
+            *rp++ += (u8)((*pp++ + *lp++) >> 1);
         }
         break;
-    case 4:  // paeth
+    }
+    case 4: {  // paeth
+        u32 rowbytes = row_info->rowbytes;
+        u32 bpp = (row_info->pixel_depth + 7) >> 3;
+        u8* rp = row;
+        u8* pp = prev_row;
+        u8* lp = row;
+        u8* cp = prev_row;
+        u32 istop = rowbytes - bpp;
         for (i = 0; i < bpp; i++) {
-            row[i] += prev_row[i];
+            *rp++ += *pp++;
         }
-        for (i = bpp; i < rowbytes; i++) {
-            int a = row[i - bpp];
-            int b = prev_row[i];
-            int c = prev_row[i - bpp];
-            int p = a + b - c;
-            int pa = png_iabs(p - a);
-            int pb = png_iabs(p - b);
-            int pc = png_iabs(p - c);
-            int pred = (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c);
-            row[i] += (u8)pred;
+        for (i = 0; i < istop; i++) {
+            int left = *lp++;
+            int above = *pp++;
+            int corner = *cp++;
+            int p = left + above - corner;
+            int pa = png_iabs(p - left);
+            int pb = png_iabs(p - above);
+            int pc = png_iabs(p - corner);
+            int pred = (pa <= pb && pa <= pc) ? left : (pb <= pc ? above : corner);
+            *rp++ += (u8)pred;
         }
         break;
+    }
     default:
         png_warning(png, "Ignoring bad adaptive filter type");
         row[0] = 0;
