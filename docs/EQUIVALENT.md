@@ -7609,3 +7609,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
 | `png/png_80155d4c.cpp` | `fn_80155D4C` | 1096 | 100.0 | measured: 270 of 274 retail instructions equal, 4 in operands; diffcheck same |
+| `ig/ig_80118d40.cpp` | `fn_80118D40` | 804 | 0.0 | measured: 103 of 201 retail instructions equal, 59 differ in registers, 32 in operands, 2 in opcode, 5 extra, 5 missing; diffcheck same |
+| `ig/ig_80118d40.cpp` | `fn_80119064` | 2100 | 76.0 | register allocation and the two inlined blend loops keep the list pointers in locals; checked branch by branch: flag tests, four vertex locks, bit-set reads, sentinel append, normalise and unlock order are the same |
+| `ig/ig_80118d40.cpp` | `fn_801198E8` | 1580 | 0.0 | default values of lbl_80219688+0x14 are addressed directly instead of through a saved base register, so registers differ; same calls, reference counts and loops |
+| `ig/ig_80118d40.cpp` | `fn_80119F14` | 1076 | 98.4 | register allocation only; same calls, count switch and transform loops |
