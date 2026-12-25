@@ -9623,6 +9623,9 @@ main/twins/t_800da508.cpp:
 main/twins/t_800da510.cpp:
 	.text       start:0x800DA510 end:0x800DA520
 
+ig/ig_800da520.cpp:
+	.text       start:0x800DA520 end:0x800DB0A0
+
 main/twins/t_800dcb58.cpp:
 	.text       start:0x800DCB58 end:0x800DCB60
 
