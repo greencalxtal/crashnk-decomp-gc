@@ -7653,3 +7653,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800befbc.cpp` | `fn_800BF5E4` | 64 | 98.1 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
 | `ig/ig_800c008c.cpp` | `fn_800C015C` | 128 | 79.4 | register allocation and switch layout; checked against the asm: channel 1 writes self+0x18+stage*2+input, 0 writes +0x58, 2 writes both, then fn_800C01DC(self, stage) |
 | `ig/ig_800c008c.cpp` | `fn_800C01DC` | 5196 | 91.6 | measured: 610 of 1299 retail instructions equal, 552 differ in registers, 83 in operands, 38 in opcode, 30 extra, 16 missing; diffcheck same |
+| `auto/tu_0775e8.cpp` | `fn_1_775E8` | 608 | 83.4 | measured: 72 of 152 retail instructions equal, 27 differ in registers, 27 in operands, 15 in opcode, 11 missing; diffcheck same |
+| `auto/tu_076d0c.cpp` | `fn_1_76D0C` | 484 | 90.8 | register allocation and the row indices a+0xB and b+0x1F recomputed in the loop instead of kept in saved registers; same calls, offsets and loop bounds checked against the asm |
+| `auto/tu_076d0c.cpp` | `fn_1_76EF0` | 724 | 99.3 | register allocation and instruction order in the squared-distance and clamp code; branches, offsets, the two virtual calls and the roulette loop checked against the asm |
