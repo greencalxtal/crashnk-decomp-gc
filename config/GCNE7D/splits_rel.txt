@@ -5253,6 +5253,7 @@ rel/twins/t_0a954c.cpp:
 
 auto/tu_0a95d0.cpp:
 	.text       start:0x000A95D0 end:0x000A970C
+	.rodata     start:0x00014FC8 end:0x00014FD0
 
 rel/twins/t_0a970c.cpp:
 	.text       start:0x000A970C end:0x000A9710
@@ -5281,6 +5282,7 @@ rel/twins/t_0a9b44.cpp:
 
 auto/tu_0a9bc8.cpp:
 	.text       start:0x000A9BC8 end:0x000A9CD4
+	.rodata     start:0x00014FD0 end:0x00014FD8
 
 rel/twins/t_0a9cd4.cpp:
 	.text       start:0x000A9CD4 end:0x000A9D30
@@ -5326,6 +5328,7 @@ rel/twins/t_0abac0.cpp:
 
 auto/tu_0abaf0.cpp:
 	.text       start:0x000ABAF0 end:0x000AC650
+	.rodata     start:0x00015008 end:0x00015030
 
 rel/twins/t_0ac650.cpp:
 	.text       start:0x000AC650 end:0x000AC680
