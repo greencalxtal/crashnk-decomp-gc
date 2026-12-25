@@ -340,6 +340,9 @@ cflags_msl = [
 # The runtime's exception units carry extab/extabindex.
 cflags_msl_eh = ["on" if cflags_msl[i - 1] == "-Cpp_exceptions" else f for i, f in enumerate(cflags_msl)]
 
+# MetroTRK: the same without small data (retail addresses its globals absolutely).
+cflags_trk = [*cflags_msl, "-sdata", "0", "-sdata2", "0"]
+
 # The boot loader: base flags at -O4 (no ,p) with small data and the SDK headers.
 cflags_main = [
     *[flag for flag in cflags_base if flag != "-O4,p"],
@@ -575,6 +578,10 @@ config.libs = [
             Equivalent("runtime/runtime_8000c41c.cpp"),
             Equivalent("runtime/runtime_8000d4a8.cpp"),
             Equivalent("runtime/runtime_8000dd80.cpp"),
+            Equivalent("runtime/runtime_8000896c.cpp", cflags=cflags_msl_eh),
+            Object(Matching, "runtime/runtime_800094f8.cpp", cflags=cflags_trk),
+            Equivalent("runtime/runtime_80009614.cpp", cflags=cflags_msl),
+            Equivalent("runtime/runtime_80009864.cpp", cflags=cflags_trk),
             Object(Matching, "runtime/runtime_80077a34.cpp", cflags=cflags_msl),
             Object(Matching, "runtime/runtime_80077be4.cpp", cflags=cflags_msl),
             Equivalent("runtime/runtime_800780a0.cpp", cflags=cflags_msl),
