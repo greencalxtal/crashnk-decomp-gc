@@ -61,7 +61,7 @@ char* strcpy(char*, const char*);
 extern "C" void fn_1_27A8DC(void* vec_, void* begin_, void* end) {
     char* vec = (char*)vec_;
     char* src = (char*)begin_;
-    u32 n = (u32)((char*)end - src) / 0x60;
+    u32 n = (s32)((char*)end - src) / 0x60;
     if (*(u32*)(vec + 4) > 0x02AAAAAAu) {
         Guard g;
         char* buf;
@@ -94,7 +94,7 @@ extern "C" void fn_1_27A8DC(void* vec_, void* begin_, void* end) {
 extern "C" void fn_1_27AAC8(void* vec_, void* begin_, void* end) {
     char* vec = (char*)vec_;
     char* src = (char*)begin_;
-    u32 n = (u32)((char*)end - src) / 0x60;
+    u32 n = (s32)((char*)end - src) / 0x60;
     if (n <= *(u32*)vec) {
         u32 size = *(u32*)(vec + 4);
         u32 copyCount = size < n ? size : n;
