@@ -90,7 +90,7 @@ void fn_1_29364C(void *arg0, f32 farg0) {
     void **temp_r3;
     void **temp_r4;
 
-    if ((s8) ((s32) ((*(u32*)((char*)(*(void**)((char*)(arg0) + 0x18)) + 0x18) << 0x18) & 0xC0000000) >> 0x1F) != 0) {
+    if ((*(u8*)((char*)(*(void**)((char*)(arg0) + 0x18)) + 0x18) & 0x80) != 0) {
         temp_r4 = *(void ***)((char*)(arg0)  + 0x1e0);
         (((SlotFn_fn_1_29364C_1*)(*(void**)((char*)(*(void ***)((char*)(arg0) + 0x1e0)) + 0)))[3])(&*( f32 *)((char*)_spbuf32 + 128), *(void ***)((char*)(arg0) + 0x1e0));
         *( f32 *)((char*)_spbuf32 + 160) = *( f32 *)((char*)_spbuf32 + 128);
@@ -140,7 +140,7 @@ void fn_1_29364C(void *arg0, f32 farg0) {
     *( f32 *)((char*)_spbuf32 + 92) = *(f32*)((char*)&(lbl_1_bss_68C50)  + 0xc);
     *( f32 *)((char*)_spbuf32 + 0) = 0.0f;
     temp_r3 = *(void ***)((char*)(arg0)  + 0x1e0);
-    (((SlotFn_fn_1_29364C_2*)(*(void**)((char*)(*temp_r3) + 0)))[4])(temp_r3, &*( f32 *)((char*)_spbuf32 + 0), &*( f32 *)((char*)_spbuf32 + 80), &lbl_1_bss_68C50, *(f32*)((char*)&(lbl_1_bss_68C50)  + 0xc), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x8), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x4), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x0));
+    (((SlotFn_fn_1_29364C_2*)(*(void**)((char*)(temp_r3) + 0)))[4])(temp_r3, &*( f32 *)((char*)_spbuf32 + 0), &*( f32 *)((char*)_spbuf32 + 80), &lbl_1_bss_68C50, *(f32*)((char*)&(lbl_1_bss_68C50)  + 0xc), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x8), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x4), *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x0));
     fn_1_2F1DAC(&*( f32 *)((char*)_spbuf32 + 32), (void *)((char*)arg0 + 0x60), &*( f32 *)((char*)_spbuf32 + 80));
     *(f32*)((char*)(arg0)  + 0x40) = *( f32 *)((char*)_spbuf32 + 32);
     *(f32*)((char*)(arg0)  + 0x44) = *(f32*)((char*)_spbuf32 + 36);

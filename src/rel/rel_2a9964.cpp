@@ -125,7 +125,7 @@ void fn_1_2A9964(void *arg0, void *arg1) {
             return;
         }
         fn_1_382F8(&sp20);
-        (((SlotFn_fn_1_2A9964_6*)(*(void**)((char*)(*var_r29) + 0)))[11])(var_r29, var_f28);
+        (((SlotFn_fn_1_2A9964_6*)(*(void**)((char*)(var_r29) + 0)))[11])(var_r29, var_f28);
         fn_1_27B24C(*(void**)((char*)(arg0)  + 0x70), temp_r28, temp_r27, &sp9, &sp20);
         if (sp9 == 0) {
             if ((sp24 != 0U) && (*(f32*)((char*)(*( void* *)((char*)_cspbuf32 + 28))  + 0x54) <(((SlotFn_fn_1_2A9964_1*)(*(void**)((char*)(arg0) + 0)))[8])(arg0))) {
@@ -137,13 +137,13 @@ void fn_1_2A9964(void *arg0, void *arg1) {
 loop_20:
             if (!(var_f27 > 0.0001f)) {
                 if (sp9 == 0) {
-                    (((SlotFn_fn_1_2A9964_7*)(*(void**)((char*)(*var_r29) + 0)))[11])(var_r29, var_f28);
+                    (((SlotFn_fn_1_2A9964_7*)(*(void**)((char*)(var_r29) + 0)))[11])(var_r29, var_f28);
                     fn_1_38238(&sp20, 0);
                     return;
                 }
                 goto block_23;
             }
-            (((SlotFn_fn_1_2A9964_8*)(*(void**)((char*)(*var_r29) + 0)))[11])(var_r29, var_f26);
+            (((SlotFn_fn_1_2A9964_8*)(*(void**)((char*)(var_r29) + 0)))[11])(var_r29, var_f26);
             fn_1_27B24C(*(void**)((char*)(arg0)  + 0x70), temp_r28, temp_r27, &sp9, &sp20);
             if (sp9 != 0) {
                 var_f27 *= 0.5f;
@@ -184,9 +184,9 @@ loop_34:
             *( f32 *)((char*)_cspbuf32 + 4) = *(f32*)((char*)(arg1)  + 0x4);
             fn_1_270D60(*(void **)((char *)(*(void **)((char *)arg0 + 0x70)) + 0x14), &*(f32 *)((char *)_cspbuf32 + 0));
             temp_r3 = *(void ***)((char*)(*(void**)((char*)(arg1) + 0x0)) + 0x18);
-            (((SlotFn_fn_1_2A9964_9*)(*(void**)((char*)(*temp_r3) + 0)))[11])(temp_r3, temp_f30);
+            (((SlotFn_fn_1_2A9964_9*)(*(void**)((char*)(temp_r3) + 0)))[11])(temp_r3, temp_f30);
             temp_r3_2 = *(void ***)((char*)(*(void**)((char*)(arg1) + 0x4)) + 0x18);
-            (((SlotFn_fn_1_2A9964_10*)(*(void**)((char*)(*temp_r3_2) + 0)))[11])(temp_r3_2, temp_f29);
+            (((SlotFn_fn_1_2A9964_10*)(*(void**)((char*)(temp_r3_2) + 0)))[11])(temp_r3_2, temp_f29);
         }
         fn_1_38238(&sp14, 0);
         return;
