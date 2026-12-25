@@ -8015,3 +8015,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_127674.cpp` | `fn_1_127F48` | 696 | 76.4 | measured: 70 of 174 retail instructions equal, 53 differ in registers, 37 in operands, 2 in opcode, 21 extra, 12 missing; diffcheck same |
 | `auto/tu_127674.cpp` | `fn_1_128200` | 928 | 69.7 | register use and constant load order differ; rank and racer loops, call arguments and positions checked against the asm |
 | `auto/tu_127674.cpp` | `fn_1_1285A0` | 476 | 96.6 | measured: 95 of 119 retail instructions equal, 13 differ in registers, 9 in operands, 2 in opcode, 2 extra; diffcheck same |
+| `auto/tu_128784.cpp` | `fn_1_128784` | 608 | 65.4 | struct return temporaries and registers differ; the nine helper/widget offset pairs and arguments checked against the asm |
+| `auto/tu_128784.cpp` | `fn_1_1289E4` | 992 | 35.6 | C merges the identical per-state store blocks with a flag (states 0 and 2 off screen), hence shorter; every player count, mode, player and state case checked against the asm |
+| `auto/tu_128784.cpp` | `fn_1_128DC4` | 144 | 48.0 | measured: 9 of 36 retail instructions equal, 7 differ in registers, 13 in operands, 6 in opcode, 10 extra, 1 missing; diffcheck same |
+| `auto/tu_128784.cpp` | `fn_1_128E54` | 136 | 47.6 | measured: 8 of 34 retail instructions equal, 4 differ in registers, 13 in operands, 9 in opcode, 8 extra; diffcheck same |
+| `auto/tu_128784.cpp` | `fn_1_128EDC` | 912 | 58.9 | register use differs and the dead stack stores are omitted; both caption measurements and the resulting vector checked against the asm |
