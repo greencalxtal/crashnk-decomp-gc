@@ -76,8 +76,8 @@ extern "C" u8 fn_1_262B38(void* arg0_, void* arg1_, void* arg2_) {
     if (body1 == body2) {
         return 0;
     }
-    if ((*(u8*)(body1 + 0x18) & 0x20) == 0 &&
-        (*(u8*)(body2 + 0x18) & 0x20) == 0) {
+    if ((*(u8*)(body1 + 0x18) & 0x40) == 0 &&
+        (*(u8*)(body2 + 0x18) & 0x40) == 0) {
         return 0;
     }
     u8 overlap = 0;
@@ -121,7 +121,7 @@ extern "C" u8 fn_1_262B38(void* arg0_, void* arg1_, void* arg2_) {
                                  l110[9], l110[8], l110[7], l110[6],
                                  l110[5], l110[4], l110[3], l110[2],
                                  l110[1], l110[0]);
-            if (res == 0) {
+            if (res != 0) {
                 return 0;
             }
         }
