@@ -41,8 +41,8 @@ C for every function, matching is a bonus.
    the chunked link (`tools/chunk_link.py`); use it whenever a link check helps. Audit equivalents with
    `python3 tools/audit_equiv.py --unit <unit> -v` and fix what it rejects.
    To see how a function differs from retail, use only
-   `python3 tools/ai_instr_align.py rel/<unit>.cpp <symbol>` (`-s` for the
-   summary; calls are compared by name, data relocations are not). Do not write
+   `python3 tools/ai_instr_align.py <dir>/<unit>.cpp <symbol>` (`<dir>` is `rel`
+   or the DOL folder, e.g. `ig`; `-s` for the summary; calls are compared by name, data relocations are not). Do not write
    your own comparison scripts.
 4. Matching budget: once a function builds and `audit_equiv` is clean, you get
    **3 more compile attempts** to match it, each for a difference you can name
@@ -50,7 +50,7 @@ C for every function, matching is a bonus.
    on. Never write scripts that generate or permute source variants, and never
    chase register allocation or scheduling: it costs more than the function.
 5. Close units in groups, one build for all of them:
-   `python3 tools/factory/unit.py done rel/<unit>.cpp [rel/<unit2>.cpp ...] \
+   `python3 tools/factory/unit.py done <dir>/<unit>.cpp [<dir>/<unit2>.cpp ...] \
    --trailer 'Co-Authored-By: <your model>'`.
    It builds, picks Matching or Equivalent from the report, writes the
    `docs/EQUIVALENT.md` rows, prints the audit and commits each unit. It also
