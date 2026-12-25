@@ -5782,12 +5782,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b6528.cpp` | `fn_1_B6650` | 244 | 7.0 | the scale and blend loops are scheduled differently (diffcheck same) |
 | `auto/tu_0b6774.cpp` | `fn_1_B6774` | 300 | 29.6 | paired-single prologue and sin/cos scheduling differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
 | `auto/tu_0b6908.cpp` | `fn_1_B6908` | 688 | 55.4 | paired-single saves and the sin/cos block differ; reads an unwritten stack word into self+0x6c (diffcheck cannot run paired singles) |
-| `png/png_80154224.cpp` | `png_read_end` | 1160 | 86.8 | chunk names and error strings are string literals (retail uses the rodata labels); the chain is scheduled differently |
-| `png/png_80154224.cpp` | `fn_801546AC` | 244 | 91.5 | the null guard on the png pointer (retail dereferences it unconditionally) and register allocation |
-| `png/png_80154224.cpp` | `fn_801547A0` | 608 | 87.5 | same frees in the same order, register allocation differs (li/mr) |
-| `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | Call to NULL read function is a string literal, not the retail label |
-| `png/png_80154224.cpp` | `png_default_read_data` | 92 | 99.6 | Read Error is a string literal, not the retail label |
-| `png/png_80154224.cpp` | `png_set_read_fn` | 132 | 87.9 | error strings are literals, not the retail labels |
+| `png/png_80154224.cpp` | `png_read_end` | 1160 | 91.2 | measured: 137 of 290 retail instructions equal, 102 differ in registers, 48 in operands, 2 in opcode, 17 extra, 1 missing; diffcheck same |
+| `png/png_80154224.cpp` | `fn_801546AC` | 244 | 91.5 | measured: 35 of 61 retail instructions equal, 23 differ in registers, 3 in operands, 4 extra; diffcheck same |
+| `png/png_80154224.cpp` | `fn_801547A0` | 608 | 87.5 | measured: 41 of 152 retail instructions equal, 77 differ in registers, 24 in operands, 4 in opcode, 6 extra, 6 missing; diffcheck same |
+| `png/png_80154224.cpp` | `png_read_data` | 64 | 49.4 | measured: 12 of 16 retail instructions equal, 1 in opcode, 3 extra, 3 missing; diffcheck same |
+| `png/png_80154224.cpp` | `png_default_read_data` | 92 | 99.6 | measured: 22 of 23 retail instructions equal, 1 differ in registers; diffcheck same |
 | `auto/tu_02d414.cpp` | `fn_1_2D414` | 724 | 99.4 | register allocation and the stack offset of the counts array |
 | `auto/tu_02d870.cpp` | `fn_1_2D890` | 372 | 96.0 | register allocation and one extra branch |
 | `auto/tu_02d870.cpp` | `fn_1_2DA04` | 804 | 88.0 | register allocation and instruction order in the event construction and list walk |
@@ -6382,7 +6381,7 @@ near zero even for identical instruction sequences.
 | `png/png_8015e140.cpp` | `png_handle_unknown` | 416 | 82.1 | unknown chunk: same critical-chunk and keep-unknown logic; codegen differs, chunk name check via png_check_chunk_name |
 | `png/png_8015e140.cpp` | `png_check_chunk_name` | 184 | 36.3 | chunk name check: same A-Z/a-z letter rule written as one loop; codegen differs |
 | `png/png_8015e140.cpp` | `fn_8015EFB0` | 836 | 30.8 | png_combine_row: sub-byte and whole-byte pass masks written as two helpers; same output, retail unrolls the loops |
-| `png/png_8015e140.cpp` | `png_read_filter_row` | 1764 | 56.2 | filter switch: same five filters and the bad-filter warning; retail unrolls and interleaves the loops |
+| `png/png_8015e140.cpp` | `png_read_filter_row` | 1764 | 87.8 | filter switch: same five filters and the bad-filter warning; retail unrolls and interleaves the loops |
 | `png/png_8015e140.cpp` | `fn_8015F9D8` | 764 | 90.7 | png_read_finish_row: same pass tables (local static arrays) and zlib loop; codegen differs; diffcheck DIFF is a harness artefact: inflate(strm, flush) takes two parameters; the extra words in the trace are leftover caller registers that the callee never reads, so only those words differ |
 | `auto/tu_2895e8.cpp` | `fn_1_2895E8` | 224 | 70.7 | sort-3 by signed key, branch order differs from retail, diffcheck same |
 | `auto/tu_2895e8.cpp` | `fn_1_2896C8` | 408 | 59.9 | partition, codegen differs in scheduling, diffcheck same |
