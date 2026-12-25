@@ -12,6 +12,8 @@
 extern "C" {
 
 void* gDBCommTable[7] = {0};
+// .data bytes of the string table that other units reference by name.
+u8 lbl_801EEB98[8] = {0x07, 0x00, 0x3d, 0x74, 0x07, 0x00, 0x3d, 0x78};
 
 // Receive side: wrCount at +0 is the write index of lbl_80231784, rdPos/rdLen at
 // +4/+8 are the read cursor of rdBuf at +0x10.
