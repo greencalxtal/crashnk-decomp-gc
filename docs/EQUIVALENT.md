@@ -8014,3 +8014,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0dda30.cpp` | `fn_1_DDA30` | 592 | 77.1 | same branches (shake counter, timeout, threshold, three effect ids) and same throw-off call; retail keeps dead stack copies of the position vector and builds the target through temporaries |
 | `auto/tu_0dda30.cpp` | `fn_1_DDC80` | 784 | 72.2 | same branches and calls; retail keeps dead stack copies of the position and up vector, ours copies the floats directly |
 | `auto/tu_0dda30.cpp` | `fn_1_DDF90` | 396 | 92.3 | measured: 82 of 99 retail instructions equal, 3 differ in registers, 11 in operands, 1 in opcode, 5 extra, 2 missing; diffcheck same |
+| `auto/tu_0deac0.cpp` | `fn_1_DEAC0` | 304 | 38.3 | measured: 17 of 76 retail instructions equal, 7 differ in registers, 15 in operands, 29 in opcode, 2 extra, 8 missing; diffcheck same |
+| `auto/tu_0deac0.cpp` | `fn_1_DEBF0` | 512 | 27.1 | same inlined target search and same nine stores; retail routes the vectors through stack temporaries and integer copies |
+| `auto/tu_0deac0.cpp` | `fn_1_DEDF0` | 944 | 64.3 | same seven bit reads in order, sign negation and stores; retail unrolls the 16-bit reader bytewise and byte-swaps the word, ours loops bit by bit LSB first with the same value and overflow behaviour |
