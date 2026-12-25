@@ -7487,3 +7487,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_04918c.cpp` | `fn_1_49434` | 104 | 82.5 | measured: 16 of 26 retail instructions equal, 7 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_04918c.cpp` | `fn_1_49620` | 144 | 56.1 | measured: 19 of 36 retail instructions equal, 7 differ in registers, 4 in operands, 2 in opcode, 8 extra, 4 missing; diffcheck same |
 | `auto/tu_04918c.cpp` | `fn_1_49760` | 184 | 92.7 | measured: 43 of 46 retail instructions equal, 1 differ in registers, 1 in operands, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_04894c.cpp` | `fn_1_4894C` | 316 | 89.7 | register allocation and address materialisation only; checked branch by branch against retail (mode store, 4-slot clear, signed racer loop with inner break, C8 fallback, same clearing stores); the harness cannot run it because the racer count is random |
