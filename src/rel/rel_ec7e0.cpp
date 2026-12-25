@@ -79,9 +79,9 @@ struct Entry {
 
 extern "C" void fn_800590E4(void*);
 extern "C" RefObj* fn_80134B3C(void* pool);
-extern "C" s32 fn_8012DD04(void* handle);
-extern "C" void fn_8012DC28(void* handle);
-extern "C" void fn_8012DC94(void* handle);
+extern "C" s32 fn_8012DD04(void* handle, void* sound);
+extern "C" void fn_8012DC28(void* handle, s32 voice);
+extern "C" void fn_8012DC94(void* handle, s32 voice);
 extern "C" u8 fn_8005A5AC(void* obj, void* type);
 extern "C" List* fn_1_E9180(void* p);
 extern "C" u32 fn_1_E9188(void* p);
@@ -175,13 +175,13 @@ extern "C" Elem* fn_1_EC7E0(Elem* self, void* mgr) {
 
 extern "C" void fn_1_EC91C(Elem* self, SoundMgr* snd) {
     if (self->unk24.p != NULL) {
-        self->voice = fn_8012DD04(snd->handles[self->player]) - 1;
+        self->voice = fn_8012DD04(snd->handles[self->player], self->unk24.p) - 1;
     }
     if (self->voice >= 0) {
         if (self->soundOn) {
-            fn_8012DC28(snd->handles[self->player]);
+            fn_8012DC28(snd->handles[self->player], self->voice);
         } else {
-            fn_8012DC94(snd->handles[self->player]);
+            fn_8012DC94(snd->handles[self->player], self->voice);
         }
     }
 }

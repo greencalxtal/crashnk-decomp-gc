@@ -31,7 +31,7 @@ double cos(double x);
 double sin(double x);
 void fn_1_17E3C(f32* out, f32* rot, void* v);
 void fn_1_37C78(void* obj, f32* q);
-void fn_1_53A74(s8 a);
+void fn_1_53A74(void* obj, s8 a);
 u8 fn_1_56EDC(void* drv);
 void fn_1_8C9C8(void* kart, int a, int b);
 void fn_1_99DF4(int a, int b, void* c);
@@ -180,7 +180,7 @@ extern "C" void fn_1_91FA8(void* k, s8 v) {
     if (drvHas(k, 0xD)) fn_1_C1604(PT(PT(k, 0x38), 0x88), 0xD, 0);
     B(k, 0x505) = v;
     fn_1_8C9C8(k, 9, 0);
-    if (PT(k, 0x38)) fn_1_53A74(v);
+    if (PT(k, 0x38)) fn_1_53A74(PT(k, 0x38), v);
 }
 
 static inline f32 maxf(f32 a, f32 b) { return a > b ? a : b; }

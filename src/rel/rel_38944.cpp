@@ -15,7 +15,7 @@ struct Iter {
 
 extern "C" {
 void fn_1_26B3C(Iter* out, void* container, int a, int b);
-char* fn_1_269A0(Iter* out, char* node);
+void fn_1_269A0(char** out, char* list);
 void fn_1_269AC(void* container, Iter* iter);
 }
 
@@ -23,13 +23,10 @@ extern "C" void fn_1_38944(char* self) {
     Iter iter;
     fn_1_26B3C(&iter, *(void**)(self + 0x164), -1, 0xFF);
     Iter copy = iter;
-    while (true) {
-        char* node = fn_1_269A0(&copy, copy.current);
-        if (node == 0) {
-            break;
-        }
-        node = *(char**)(node + 0x8);
-        ((void (*)(void*))(*(void***)node)[0x14 / 4])(node);
+    char* last;
+    while (fn_1_269A0(&last, copy.current), last != copy.end) {
+        char* node = *(char**)(copy.end + 0x8);
+        ((void (*)(void*))(*(void***)(node + 4))[0x14 / 4])(node);
         fn_1_269AC(*(void**)(self + 0x164), &copy);
     }
 }
