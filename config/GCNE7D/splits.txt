@@ -74,6 +74,11 @@ runtime/runtime_800080c0.cpp:
 	.rodata     start:0x801E6228 end:0x801E627C
 	.data       start:0x801EE960 end:0x801EE9A4
 
+runtime/runtime_8000896c.cpp:
+	extab       start:0x8000580C end:0x80005830
+	extabindex  start:0x80005930 end:0x80005954
+	.text       start:0x8000896C end:0x80009484
+
 runtime/Runtime/Gecko_ExceptionPPC.cp:
 	.text       start:0x80009484 end:0x800094EC
 	.bss        start:0x8022E6C0 end:0x8022E6CC
