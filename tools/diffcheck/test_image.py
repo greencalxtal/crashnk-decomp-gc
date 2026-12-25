@@ -1,5 +1,6 @@
 """Self-check for diffcheck alias sizes and stub out-pointer masks: run `python3 tools/diffcheck/test_image.py`."""
 
+import re
 import sys
 import tempfile
 from pathlib import Path
@@ -27,4 +28,10 @@ with tempfile.TemporaryDirectory() as d:
     data = path.read_bytes()
     assert bytes.fromhex("53545542" "00000001" "00000100" "00000200" "00000001") in data
     assert bytes.fromhex("49434c4c" "00000001" "00000300" "00000003") in data
+# the REL world sits at the retail offsets the splits use (needs a full ninja)
+if (image.BUILD / "main_rel/main_rel.plf").exists():
+    w = image.build_world()
+    for prefix, sec in (("fn_1_", ".text"), ("lbl_1_rodata_", ".rodata"), ("lbl_1_data_", ".data"), ("lbl_1_bss_", ".bss")):
+        offs = [(n, a - w.rel_base[sec]) for n, a in w.names.items() if re.fullmatch(prefix + "[0-9A-F]+", n)]
+        assert offs and all(int(n[len(prefix):], 16) == o for n, o in offs), sec
 print("diffcheck image self-check OK")
