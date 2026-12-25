@@ -5282,6 +5282,7 @@ rel/twins/t_0a9b44.cpp:
 
 auto/tu_0a9bc8.cpp:
 	.text       start:0x000A9BC8 end:0x000A9CD4
+	.rodata     start:0x00014FD0 end:0x00014FD8
 
 rel/twins/t_0a9cd4.cpp:
 	.text       start:0x000A9CD4 end:0x000A9D30
