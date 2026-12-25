@@ -6520,6 +6520,7 @@ _rel_lib["objects"] += [
 ]
 _engine_lib["objects"] += [
     Object(Matching, "ig/igMeta_8001C204.cpp"),
+    Object(Matching, "ig/ig_8001c2cc.cpp"),
     Equivalent("ig/igA_4ff48.cpp"),
     Equivalent("ig/igMeta_80050970.cpp"),
     Equivalent("ig/igA_50a68.cpp"),
