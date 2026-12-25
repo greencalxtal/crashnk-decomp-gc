@@ -3265,8 +3265,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26f81c.cpp` | `fn_1_270020` | 1576 | 51.6 | sphere-sphere test with fn_1_26CA0C/fn_1_27D7DC fallback and fn_1_26B18C gate; scheduling differs (W10 vendor) |
 | `rel/rel_270648.cpp` | `fn_1_270648` | 596 | 98.7 | record scan with pair dedupe/append via fn_1_23A1C8/fn_1_2632EC; scheduling differs (W10 vendor) |
 | `rel/rel_270648.cpp` | `fn_1_270A54` | 776 | 99.1 | recursive unlink: slot-7 call, fn_1_23A1C8 append, fn_1_2632EC pair insert; scheduling differs (W10 vendor) |
-| `rel/rel_26d35c.cpp` | `fn_1_26D35C` | 1484 | 41.3 | tri-list contact test: slot-10 fill, fn_1_280FF4 distance, fn_1_26B18C gate, record append; scheduling differs (W10 vendor) |
-| `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 51.6 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; scheduling differs (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26D35C` | 1484 | 41.3 | tri-list contact test: slot-10 fill, fn_1_280FF4 distance, fn_1_26B18C gate, record append; scheduling differs; paired singles, diffcheck cannot run |
+| `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 56.4 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; same calls and call counts as retail, key words, contact flag byte and fn_1_2759A4 lists checked against asm; scheduling differs; paired singles, diffcheck cannot run |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E7A4` | 264 | 99.8 | record builder: stamp chain, pair words, vec word copy with byte at +0x50 (W10 vendor) |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E8AC` | 108 | 96.3 | list deleting dtor: fn_1_236F64 if cap positive, fn_80006E00 if arg1>0 (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25D990` | 172 | 28.8 | unregister: scan arg1+8 list, fn_1_97CE0 erase match, slot-3 call, fn_1_2A6B1C; scheduling differs (W10 vendor) |
@@ -3284,11 +3284,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25d990.cpp` | `fn_1_25EEC4` | 2328 | 53.2 | insert fill: in-place head/suffix shift or grow+copy+fill; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25F7DC` | 616 | 66.5 | push-back word: fn_1_249F9C slot store or grow+copy; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25FA44` | 24 | 47.3 | returns 0x3FFFFFFF max size (W10 vendor) |
-| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 83.3 | sweep: fn_1_26AAC4 twice around fn_1_27089C, B0/BC pair dedupe with fn_1_274680 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 83.3 | measured: 57 of 91 retail instructions equal, 9 differ in registers, 11 in operands, 4 in opcode, 1 extra, 10 missing; diffcheck same |
 | `rel/rel_26a4d4.cpp` | `fn_1_26A4D4` | 588 | 83.1 | broadphase: slot-10 fills into arg0+0x1D0 list, fn_1_26AFE4 per pair, new-record tolerance scan (W10 vendor) |
 | `rel/rel_26a4d4.cpp` | `fn_1_26A720` | 932 | 66.5 | pair build: fn_1_262B38 overlap, key-ordered pair, fn_1_263250 lookup, fn_1_2632EC append (W10 vendor) |
 | `rel/rel_26a4d4.cpp` | `fn_1_26AAC4` | 1312 | 79.0 | pair flush: B0/BC membership gates, fn_1_383CC clear, new-record appends (W10 vendor) |
-| `rel/rel_26afe4.cpp` | `fn_1_26AFE4` | 424 | 90.5 | type-pair switch on arg1+arg2 type sum, six-arg passthrough (W10 vendor) |
+| `rel/rel_26afe4.cpp` | `fn_1_26AFE4` | 424 | 90.5 | measured: 34 of 106 retail instructions equal, 2 differ in registers, 63 in operands, 2 extra, 7 missing; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B18C` | 428 | 85.5 | measured: 53 of 107 retail instructions equal, 28 differ in registers, 15 in operands, 2 in opcode, 3 extra, 9 missing; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B338` | 288 | 98.8 | measured: 54 of 72 retail instructions equal, 18 differ in registers; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B458` | 908 | 55.8 | same calls and branches as the asm (fn_1_27F04C distance, s64 pair key, fn_1_276294 contact, negated normal, fn_1_26B18C with swapped bodies); record copied by loops instead of f25-f31, retail also writes the negated normal back to its dead local |
