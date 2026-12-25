@@ -592,7 +592,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_e1e4c.cpp` | `fn_1_E1E4C` | 60 | 86.0 | same shape as `fn_1_E1B6C` (byte 14, 12788) |
 | `rel/rel_e2564.cpp` | `fn_1_E2564` | 60 | 86.0 | same shape as `fn_1_E1B6C` (byte 17, 127A0) |
 | `rel/rel_bd830.cpp` | `fn_1_BD830` | 128 | 95.8 | bit-array advance and read; same cursor/capacity test, shift and byte load; GC/2.7 keeps the mask and byte in other registers, one word longer |
-| `rel/rel_bd830.cpp` | `fn_1_BD8B0` | 24 | 90.0 | nonzero test of the word at +0x104 stored as a byte; GC/2.7 emits the same `neg`/`andc`/`srwi` idiom with one register choice differing |
+| `rel/rel_bd830.cpp` | `fn_1_BD8B0` | 24 | 90.0 | signed > 0 test of the word at +0x104 stored as a byte; GC/2.7 emits the same `neg`/`andc`/`srwi` idiom with one register choice differing |
 | `rel/rel_c1604.cpp` | `fn_1_C1604` | 216 | 73.5 | mask test, index switch (9: flush and reset the +0x80 pair, 0: arm a 1000-unit timer) and the two bit clears; GC/2.7 colours the switch temporaries differently and drops four dead words |
 | `rel/rel_c4fa0.cpp` | `fn_1_C4FA0` | 300 | 73.4 | type switch creating one of five named resources through fn_1_68E30, then configure and tail call; GC/2.7 rematerialises the name-table base per case and keeps 82 instructions against 75 |
 | `rel/rel_c43a4.cpp` | `fn_1_C43A4` | 124 | 67.7 | base constructor, two vtable/field stores, saved argument and handle release; one word differs: GC/2.7 loads the rodata float with an updating `lfsu` where retail uses plain `lfs` |
@@ -829,7 +829,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_be9d4.cpp` | `fn_1_BEA4C` | 104 | 64.7 | projectile hit dispatch: same owner checks, sound call and virtual slots 0x30/0x40; fn_1_BEA4C's tail call to fn_1_E024C keeps fewer registers |
 | `rel/rel_e0e70.cpp` | `fn_1_E0E70` | 276 | 73.8 | explosion setup: same stream calls, event registration and manager float select; register allocation around the position vector differs |
 | `rel/rel_dd378.cpp` | `fn_1_DD378` | 188 | 87.9 | crate ctors: same fn_1_CFD30 argument registers, vtable pair and field clears; fn_1_DD434 matches exactly, fn_1_DD378 differs in the aligned vector frame |
-| `rel/rel_d2f48.cpp` | `fn_1_D2F48` | 328 | 76.3 | crate update: same stream creation, event and mode select; the 64-bit window test is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze rounding sequence |
+| `rel/rel_d2f48.cpp` | `fn_1_D2F48` | 328 | 76.3 | crate update: same stream creation, event and mode select; the signed 64-bit window test compiles differently from retail's rotate/addze halving of the +0xA8 pair |
 | `rel/rel_c3828.cpp` | `fn_1_C3828` | 324 | 62.4 | effect emitter ctor: same base call, stream callbacks and four-times matrix copy; base-ctor argument registers are declared as observed |
 | `rel/rel_d3788.cpp` | `fn_1_D37D0` | 312 | 56.4 | crate pickup: same stream/event calls and mode select; retail leaves r8 undefined in the fn_1_1031B8 call, so it is not passed |
 | `rel/rel_dbbdc.cpp` | `fn_1_DBBDC` | 8 | 0 | nitro crate: same dtor thunk, ctor and update; the 5.0f store and mode select are reproduced, register allocation differs |
@@ -848,8 +848,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A66FC.cpp` | `fn_800A6FB8` | 208 | 26.9 | per-row scale by w*v; retail unrolls all four rows reloading w, mwcc keeps the loop |
 | `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | 99.4 | identity then diagonal scale; `#pragma dont_inline` keeps the fn_800A66FC call, only the x/y load order differs |
 | `ig/igA_800A253C.cpp` | `fn_800A253C` | 204 | 92.2 | table setup: same calls and lbl_80206550 offsets (+8, +0x20/+0x28/+0x30) through a `char*` base; only the two `__float_max` load/address instruction pairs swap order (W3) |
-| `rel/rel_d4cd8.cpp` | `fn_1_D4D48` | 208 | 74.8 | stream ctor/update: same base call (a, b, 0x1C), stream creation/start and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze rounding sequence, so the schedule differs throughout |
-| `rel/rel_df2bc.cpp` | `fn_1_DF31C` | 208 | 74.8 | stream ctor/update, same shape as `rel_d4cd8.cpp`: same forwarded base call (a, b, 0x20), stream creation and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze sequence |
+| `rel/rel_d4cd8.cpp` | `fn_1_D4D48` | 208 | 74.8 | stream ctor/update: same base call (a, b, 0x1C), stream creation/start and mode select; the signed 64-bit window guard compiles differently from retail's rotate/addze halving of the +0xA8 pair, so the schedule differs throughout |
+| `rel/rel_df2bc.cpp` | `fn_1_DF31C` | 208 | 74.8 | stream ctor/update, same shape as `rel_d4cd8.cpp`: same forwarded base call (a, b, 0x20), stream creation and mode select; the signed 64-bit window guard compiles differently from retail's rotate/addze halving of the +0xA8 pair |
 | `rel/rel_c4be4.cpp` | `fn_1_C4BE4` | 344 | 18.1 | bit-stream read helper: same 3-bit extract from stream+4 at +0xC into +0x40 with the byte-swap, and the +0x100 field copy; the byte-chunk loop is transcribed instruction for instruction, mwcc keeps it 0x14 bytes longer |
 | `rel/rel_c88cc.cpp` | `fn_1_C88CC` | 344 | 18.1 | same 3-bit read helper as `rel_c4be4.cpp` after fn_1_C2F58, second function copies arg1->0x70 to +0x40 |
 | `rel/rel_c9ef8.cpp` | `fn_1_C9EF8` | 344 | 18.1 | same 3-bit read helper as `rel_c4be4.cpp` after fn_1_C2F58, second function copies arg1->0x70 to +0x40 |
@@ -1534,7 +1534,7 @@ retail hashes stay green with the units linked from their target objects.
 | `rel/rel_d7e7c.cpp` | `fn_1_D8034` | 284 | 42.5 | same iterator filter, sets +0x60 on each entry, then clears +0x14/+0x18/+0x1C/+0x20; the loop body is two words and the score is dominated by the shared inlined iterator |
 | `rel/rel_e30ac.cpp` | `fn_1_E30AC` | 884 | 73.9 | effect-buffer flush: same three fn_800D84A4 descriptors, vtable 0x60/0x64 pairs, byte-lane fade, per-block/element vertex/index/table writes and 0x108 cursor wrap; the object is only 20 bytes shorter, but mwcc orders the buffer preparation and the block loop differently (unit score 27/430 words) |
 | `rel/rel_e30ac.cpp` | `fn_1_E3420` | 836 | 67.0 | particle spawn: same fn_1_59F14 / fn_800AD76C / fn_1_59F14 / fn_800A8D9C calls with the same arguments, the same length gate, item flag test, count bumps and position/rotation split; the inlined sqrt Newton sequence uses local statics instead of the retail rodata constants (unit score) |
-| `rel/rel_c26bc.cpp` | `fn_1_C26BC` | 380 | 0.0 | position pull-back: same length normalisation, manager +0x4E4 step scale, 1/len scale, step-versus-vector restore choice and subtraction from +0x14/+0x18/+0x1C; mwcc schedules the int-to-float conversion after the length block and its sqrt inline adds a sign test retail does not have (2/123 words) |
+| `rel/rel_c26bc.cpp` | `fn_1_C26BC` | 380 | 0.0 | position pull-back: same length normalisation, manager +0x4E4 step scale, length scale, step-versus-vector restore choice and subtraction from +0x14/+0x18/+0x1C; mwcc schedules the int-to-float conversion after the length block and its sqrt inline adds a sign test retail does not have (2/123 words) |
 | `rel/rel_c26bc.cpp` | `fn_1_C2838` | 112 | 63.3 | descriptor copy: same +8/+0xC/+0x68/+0x80/+0x84 stores and the fn_1_53774 non-zero flag at +0x20; register colouring differs (unit score) |
 | `rel/rel_bfe84.cpp` | `fn_1_BFE84` | 536 | 91.1 | effect on/off switch: same five calls with the same arguments, the +0x8B0 id gate, +0x159 byte writes and +0x94 handle lifecycle; retail makes two more dead copies of the position on the stack |
 | `rel/rel_d546c.cpp` | `fn_1_D546C` | 808 | 61.6 | per-entry item update: same init calls (fn_1_D78D0, fn_1_D6B20), same iterator/filter, the +0x38 bit-2 aim call through vtable 0x40 and the per-kind switch (0x24..0x28, default) with the rodata limit, manager +0x50 offset and vtable 0x44 dispatch; register colouring and the entry tests are scheduled differently (18/202 words) |
@@ -4745,7 +4745,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | measured: 12 of 15 retail instructions equal, 1 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
 | `rel/rel_e6d40.cpp` | `fn_1_E6D40` | 656 | 54.9 | constant stores (li) in a different order than retail; same stores and calls |
-| `rel/rel_e6d40.cpp` | `fn_1_E6FD0` | 896 | 49.2 | constant stores in a different order than retail; a NULL child skips its vtable call (retail calls through NULL) |
+| `rel/rel_e6d40.cpp` | `fn_1_E6FD0` | 896 | 49.2 | constant stores in a different order than retail |
 | `rel/rel_e6d40.cpp` | `fn_1_E7350` | 56 | 99.3 | register choice for the forwarded arguments differs; same vtable call |
 | `rel/rel_e73f4.cpp` | `fn_1_E73F4` | 872 | 64.6 | the per-kind strchr is one call with a variable character (retail has one call per case); the closing bracket is NUL-checked instead of stored blindly; same control flow and calls |
 | `rel/rel_e7760.cpp` | `fn_1_E7760` | 104 | 99.6 | loop register allocation differs (99.6 %); same loop and call |
@@ -5037,7 +5037,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_2ede8c.cpp` | `fn_1_2EF500` | 1824 | 39.7 | four-point circumsphere rewritten as a direct 3x3 solve, same 0.0001 threshold, centroid + max-distance fallback; fp order differs (W12-B) |
 | `rel/rel_2ede8c.cpp` | `fn_1_2EFC20` | 1300 | 47.8 | circumcircle plus the three diameter spheres, same updates; sqrt refinement and register use differ (W12-B) |
 | `rel/rel_2ea99c.cpp` | `fn_1_2EA99C` | 1360 | 89.4 | qhull summary walk over facets/vertices: same branches, field offsets, calls and stat accumulators; loop rotation and register colouring differ (W12-B) |
-| `rel/rel_2ea99c.cpp` | `fn_1_2EAEEC` | 48 | 77.9 | clears z[1..0xDB]: same downward byte loop; GC/2.7 folds the base into the pointer and uses `addic.` for the countdown (W12-B) |
+| `rel/rel_2ea99c.cpp` | `fn_1_2EAEEC` | 48 | 77.9 | clears z[0..0xDA]: same downward byte loop; GC/2.7 folds the base into the pointer and uses `addic.` for the countdown (W12-B) |
 | `rel/rel_2ea99c.cpp` | `fn_1_2EAF1C` | 848 | 50.2 | statistics registration: every id/name/short/byte entry and the print list verified against retail; register allocation and save style differ (W12-B) |
 | `rel/rel_2ea99c.cpp` | `fn_1_2EB26C` | 1044 | 48.2 | statistics registration: same tables (verified); register allocation differs (W12-B) |
 | `rel/rel_2ea99c.cpp` | `fn_1_2EB680` | 788 | 36.9 | statistics registration: same tables (verified); register allocation differs (W12-B) |
