@@ -7907,3 +7907,4 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_80009864.cpp` | `fn_80009F68` | 128 | 91.1 | diffcheck cannot finish (random buffer lengths run away in the copy); checked by hand against the asm: one inlined TRKReadBuffer of length 1, same 0x302 clamp and position update |
 | `runtime/runtime_80009864.cpp` | `fn_80009FE8` | 252 | 99.8 | diffcheck cannot finish (random buffer lengths run away in the copy); checked by hand against the asm: appends each word, swapped when little-endian, until count or first error; 0x301 clamp as retail |
 | `runtime/runtime_80009864.cpp` | `fn_8000A0E4` | 104 | 95.4 | diffcheck cannot finish (random buffer lengths run away in the copy); checked by hand against the asm: appends bytes while position < 0x880, increments position and length, stops with 0x301 |
+| `ig/ig_80038b0c.cpp` | `fn_80038B0C` | 584 | 99.7 | measured: 138 of 146 retail instructions equal, 8 differ in registers; diffcheck same |
