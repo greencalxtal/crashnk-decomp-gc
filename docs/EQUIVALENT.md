@@ -7614,3 +7614,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2845a4.cpp` | `fn_1_284CA0` | 1176 | 78.3 | same 15 separating-axis tests in the same order and operand order; register allocation and frame differ |
 | `auto/tu_2845a4.cpp` | `fn_1_285138` | 1544 | 84.4 | same relative-transform stores and 15 axis tests in the same order; register allocation and frame differ |
 | `auto/tu_2845a4.cpp` | `fn_1_285740` | 248 | 84.9 | same 10 reads and stores in the same order; no FPR save helper and stack realignment |
+| `auto/tu_285868.cpp` | `fn_1_285868` | 5824 | 28.6 | PQP TriDist with the same segment clamp, early exits, face tests and returns, checked against the asm compare by compare; retail unrolls the loops and uses paired-single prologue; w lane of the projected point left alone where retail stores an unset stack word |
