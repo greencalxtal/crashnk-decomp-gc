@@ -7468,3 +7468,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003757c.cpp` | `fn_80037D40` | 384 | 86.3 | measured: 43 of 96 retail instructions equal, 36 differ in registers, 8 in operands, 7 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037EC0` | 628 | 91.3 | same branches and calls; retail also has a release of the null reference before it is assigned, never taken, which mwcc drops here |
 | `ig/ig_8003b160.cpp` | `fn_8003B160` | 768 | 98.7 | measured: 145 of 192 retail instructions equal, 47 differ in registers; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003BE48` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003BFC8` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003C148` | 372 | 97.8 | measured: 92 of 93 retail instructions equal, 1 extra, 1 missing; diffcheck same |

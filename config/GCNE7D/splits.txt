@@ -1444,6 +1444,9 @@ ig/igMeta_8003BBD8.cpp:
 main/twins/t_8003bcfc.cpp:
 	.text       start:0x8003BCFC end:0x8003BD0C
 
+ig/ig_8003bd0c.cpp:
+	.text       start:0x8003BD0C end:0x8003C2BC
+
 main/twins/t_8003c2bc.cpp:
 	.text       start:0x8003C2BC end:0x8003C2CC
 
