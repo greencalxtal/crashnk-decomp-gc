@@ -28,10 +28,10 @@ match their retail SHA-1s):
 
 | metric | value |
 |---|---|
-| Code decompiled | **29.68 %** (1,504,856 / 5,070,228 bytes) |
-| Functions matched | 14,156 / 22,050 |
-| Matched or equivalent (`docs/EQUIVALENT.md`) | 92.44 % (21,182 functions) |
-| Source units complete | 8,695 / 13,061 |
+| Code decompiled | **29.74 %** (1,508,076 / 5,070,228 bytes) |
+| Functions matched | 14,174 / 22,050 |
+| Matched or equivalent (`docs/EQUIVALENT.md`) | 92.65 % (21,214 functions) |
+| Source units complete | 8,698 / 13,062 |
 
 After any build, `python3 tools/update_readme.py` rewrites this table from
 `build/GCNE7D/report.json` (objdiff format); `--check` fails when it drifts.
