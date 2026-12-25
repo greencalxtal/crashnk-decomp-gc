@@ -7542,3 +7542,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_04894c.cpp` | `fn_1_4894C` | 316 | 89.7 | register allocation and address materialisation only; checked branch by branch against retail (mode store, 4-slot clear, signed racer loop with inner break, C8 fallback, same clearing stores); the harness cannot run it because the racer count is random |
 | `auto/tu_148094.cpp` | `fn_1_148094` | 920 | 98.4 | measured: 199 of 230 retail instructions equal, 30 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_148094.cpp` | `fn_1_14842C` | 404 | 96.5 | measured: 75 of 101 retail instructions equal, 25 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8010a8c0.cpp` | `fn_8010A8C0` | 736 | 99.8 | compared with the asm: the two list clears and nine release-and-null fields in retail order; only register or scheduling differences |
+| `ig/ig_8010a8c0.cpp` | `fn_8010ABA0` | 620 | 91.5 | measured: 58 of 155 retail instructions equal, 71 differ in registers, 20 in operands, 4 in opcode, 2 missing; diffcheck same |
