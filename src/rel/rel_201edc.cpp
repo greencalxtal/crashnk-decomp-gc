@@ -21,7 +21,7 @@ struct Arg1EDC {
     u8 pad04[0x58 - 4];
     u8 byte58;             // +0x58
     u8 pad59[0x5C - 0x59];
-    s32 count5C;           // +0x5C
+    u32 count5C;           // +0x5C
     u8* arr60;             // +0x60
     u32 f64;               // +0x64
     u8* arr68;             // +0x68
@@ -42,7 +42,7 @@ extern f32 lbl_1_rodata_175E0;
 
 static inline void buildLoop(Arg1EDC* arg0) {
     arg0->arr68 = (u8*)((VtA8*)arg0->vt)->slotA8(arg0, arg0->f64);
-    for (s32 i = 0; i < arg0->count5C; i++) {
+    for (u32 i = 0; i < arg0->count5C; i++) {
         u8* rec60 = arg0->arr60 + i * 0x1C;
         u8* rec68 = arg0->arr68 + i * 0x34;
         *(void**)(rec60 + 0x18) = rec68;
