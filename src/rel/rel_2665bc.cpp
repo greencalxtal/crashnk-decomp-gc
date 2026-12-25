@@ -68,8 +68,8 @@ extern "C" Pair2665* fn_1_26668C(Map2665* map, u32* key) {
     Node2665* n = map->root;
     u32 k = *key;
     while (n != 0) {
+        parent = n;
         if (k < n->pair.key) {
-            parent = n;
             n = n->left;
             isLeft = 1;
         } else {
