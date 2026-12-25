@@ -4782,7 +4782,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017a668.cpp` | `AXSetVoiceAddr` | 272 | 88.0 | word copy loops are unrolled differently; asserts dropped |
 | `sdk/sdk_8017a9c8.cpp` | `__AXGetCurrentProfile` | 72 | 49.4 | mod and the index reload order differ from retail |
 | `sdk/sdk_8017a9c8.cpp` | `OSGetConsoleType` | 40 | 57.0 | branch layout differs from retail |
-| `sdk/sdk_8017a9c8.cpp` | `ClearArena` | 296 | 58.4 | saved-region branches reordered; same stores and memset calls, different instruction order |
+| `sdk/sdk_8017a9c8.cpp` | `ClearArena` | 296 | 81.9 | same branches and calls as retail; register choice and reload placement differ |
 | `sdk/sdk_8017a9c8.cpp` | `InquiryCallback` | 60 | 81.6 | compare written as an if/else, retail uses the same stores with a different branch layout |
 | `sdk/sdk_8017b194.cpp` | `__OSSetExceptionHandler` | 28 | 77.1 | C form of the table store; retail reloads the table base before the slot |
 | `sdk/sdk_8017b194.cpp` | `__OSGetExceptionHandler` | 20 | 68.0 | C form of the table load |
