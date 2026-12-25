@@ -46,6 +46,7 @@ void fn_1_275A04(void* obj, int n);
 void fn_1_275AC4(void* obj, int n);
 void fn_1_27A8DC(void* vec, void* begin, void* end);
 void fn_1_27AAC8(void* vec, void* begin, void* end);
+void fn_1_27A084(Vec* v, char* dst, char* src);
 void fn_1_23B41C(void* node, void* tree);
 void* fn_80006D70(u32 size);
 void fn_800081C4(char* msg, Guard* g, void* dtor);
@@ -111,10 +112,9 @@ static char* construct34(char* dst, char* src) {
 }
 
 extern "C" void fn_1_279164(Vec* v, char* begin, char* end) {
-    s32 n = (s32)(end - begin) >> 2;
+    s32 n = (s32)(end - begin) / 4;
     u32* dst;
     u32* src;
-    u32 count;
     v->cap = n;
     v->size = n;
     if (v->size > 0x3FFFFFFFu) {
@@ -126,12 +126,10 @@ extern "C" void fn_1_279164(Vec* v, char* begin, char* end) {
     v->data = (char*)fn_1_236CD0(v->size * 4, 0xE);
     dst = (u32*)v->data;
     src = (u32*)begin;
-    count = (u32)(end - begin) / 4;
-    while (count != 0) {
+    while (src < (u32*)end) {
         *dst = *src;
         dst++;
         src++;
-        count--;
     }
 }
 
@@ -319,17 +317,6 @@ static void move18(char* dst, char* src) {
     *(u32*)(dst + 0x14) = *(u32*)(src + 0x14);
 }
 
-static char* construct18(char* dst, char* src) {
-    *(u32*)dst = 0;
-    *(u32*)(dst + 4) = 0;
-    *(u32*)(dst + 8) = 0;
-    fn_1_27A8DC(dst, *(char**)(src + 8),
-                *(char**)(src + 8) + *(u32*)(src + 4) * 0x60);
-    *(u8*)(dst + 0xC) = *(u8*)(src + 0xC);
-    *(f32*)(dst + 0x10) = *(f32*)(src + 0x10);
-    return dst;
-}
-
 extern "C" char* fn_1_279AB8(Vec* v, char* first, char* last) {
     char* end;
     s32 n;
@@ -347,7 +334,7 @@ extern "C" char* fn_1_279AB8(Vec* v, char* first, char* last) {
         destroy18(p);
         p += 0x18;
     }
-    v->size -= (u32)(last - first) / 0x18;
+    v->size -= (s32)(last - first) / 0x18;
     return first;
 }
 
@@ -392,18 +379,18 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         s = v->data;
         end = v->data + v->size * 0x18;
         while (s < pos) {
-            construct18(d, s);
+            fn_1_27A084(&tmpv, d, s);
             d += 0x18;
             s += 0x18;
             tmpv.size++;
         }
         for (k = 0; k < n; k++) {
-            construct18(d, tmp);
+            fn_1_27A084(&tmpv, d, tmp);
             d += 0x18;
             tmpv.size++;
         }
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(&tmpv, d, s);
             d += 0x18;
             s += 0x18;
             tmpv.size++;
@@ -428,14 +415,14 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         d = end;
         k = n;
         while (k > after) {
-            construct18(d, tmp);
+            fn_1_27A084(v, d, tmp);
             d += 0x18;
             k--;
             v->size++;
         }
         s = pos;
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(v, d, s);
             d += 0x18;
             s += 0x18;
             v->size++;
@@ -445,7 +432,7 @@ extern "C" void fn_1_279C44(Vec* v, char* pos, u32 n, char* tmp) {
         s = end - n * 0x18;
         d = end;
         while (s < end) {
-            construct18(d, s);
+            fn_1_27A084(v, d, s);
             d += 0x18;
             s += 0x18;
             v->size++;
@@ -512,7 +499,7 @@ extern "C" char* fn_1_27A19C(Vec* tree, char* parent, u8 dir, u8 isLeftmost,
     }
     *(u32*)(node + 4) = 0;
     *(u32*)(node + 0) = 0;
-    *(u32*)(node + 8) = (*(u32*)(node + 8) & ~1u) | ((u32)parent & 1u);
+    *(u32*)(node + 8) = (*(u32*)(node + 8) & 1u) | (u32)parent;
     if (dir != 0) {
         *(char**)parent = node;
     } else {
