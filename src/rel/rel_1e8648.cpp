@@ -50,6 +50,7 @@ static inline void set(Point1E8648* p, f32 x, f32 y, f32 z) {
     p->z = z;
 }
 
+#pragma fp_contract off
 extern "C" void fn_1_1E8648() {
     Grid1E8648* grid = &lbl_1_bss_56BA8;
     f32 zero = lbl_1_rodata_173AC;
@@ -89,6 +90,7 @@ extern "C" void fn_1_1E8648() {
         grid->longest = grid->length[k] > grid->longest ? grid->length[k] : grid->longest;
     }
 }
+#pragma fp_contract reset
 
 struct Owner1E8954 {
     u8 pad0[0x20];

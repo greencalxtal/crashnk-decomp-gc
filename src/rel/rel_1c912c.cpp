@@ -68,7 +68,7 @@ extern "C" void fn_1_1C912C() {
     *(void**)(base + 0x5F8) = 0;
     o = *(SlotObj**)(base + 0x5FC);
     destroySlot(o);
-    *(void**)(base + 0x5FC) = 0;
+    *(void**)(base + 0x5F8) = 0; // retail clears 5F8 again, not 5FC
     o = *(SlotObj**)(base + 0x600);
     destroySlot(o);
     *(void**)(base + 0x600) = 0;
