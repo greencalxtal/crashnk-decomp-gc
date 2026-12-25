@@ -40,12 +40,12 @@ void fn_1_292208(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
 void fn_1_2925C8(void *arg0, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6);
 void fn_1_292918(void *arg0);
 s32 fn_1_2929A4(void *arg0, void*arg1, u8 arg2, u8 arg3, void*arg4, f32 arg_spC4, f32 arg_spC8, f32 arg_spD0, f32 arg_spD4, f32 arg_spD8);
-void fn_1_292EF8(void *arg0, u8 arg1, u8 arg2);
+void fn_1_292EF8(void *arg0, u32 arg1, u32 arg2);
 void fn_1_292F50(void *arg0);
 void* fn_1_236CD0(s32 size, s32 align);
 void fn_1_236D24(void* p);
 void fn_1_2493F0(void);
-void fn_1_287C34(void* arg0, s32 arg1, s32 arg2);
+void fn_1_287C34(void* arg0, u32 arg1, u32 arg2);
 s32 fn_1_28FF3C(void *, f32 *);
 void fn_1_290890(void* self);
 s32 fn_1_290A30(void *, f32 *, f32, f32, f32, f32);
@@ -307,8 +307,8 @@ block_27:
     }
     return var_r31;
 }
-void fn_1_292EF8(void *arg0, u8 arg1, u8 arg2) {
-    if ((arg1 != 0) && (arg2 != 0)) {
+void fn_1_292EF8(void *arg0, u32 arg1, u32 arg2) {
+    if (((u8)arg1 != 0) && ((u8)arg2 != 0)) {
         *(f32*)((char*)(arg0)  + 0x250) = (f32) lbl_1_bss_66D3C;
         *(f32*)((char*)(arg0)  + 0x254) = (f32) lbl_1_bss_66D3C;
         *(f32*)((char*)(arg0)  + 0x258) = (f32) lbl_1_bss_66D3C;
