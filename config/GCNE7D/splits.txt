@@ -4586,6 +4586,9 @@ runtime/runtime_80077a34.cpp:
 runtime/MSL_C/buffer_io.c:
 	.text       start:0x80077B20 end:0x80077BE4
 
+runtime/runtime_80077be4.cpp:
+	.text       start:0x80077BE4 end:0x80077CB4
+
 runtime/MSL_C/buffer_prep.c:
 	.text       start:0x80077CB4 end:0x80077CE8
 
