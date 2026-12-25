@@ -4826,10 +4826,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_801270b0.cpp` | `fn_801270B0` | 308 | 99.9 | vtable call temporary in r6 where retail uses r12 (register choice only) |
 | `ig/ig_801270b0.cpp` | `fn_801271E4` | 128 | 69.2 | virtual-call helper: register allocation differs, and the 64-bit result is passed as r4 twice (see source) |
 | `ig/ig_801270b0.cpp` | `fn_80127264` | 60 | 84.0 | argument registers of the virtual forwarder differ (r3/r4/r5 shifted) |
-| `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 43.7 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
-| `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 75.7 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
+| `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 60.6 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
+| `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 100.0 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
 | `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
-| `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 72.3 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
+| `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 75.5 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
 | `rel/rel_dab4.cpp` | `fn_1_DAB4` | 456 | 69.3 | vtable calls via byte-offset casts; copy loop and 0x578 release branch in C order, same calls (69%) |
 | `rel/rel_dab4.cpp` | `fn_1_DC7C` | 196 | 64.9 | same calls and order, codegen differs around the null test on lbl_34B8 (65%) |
 | `rel/rel_dab4.cpp` | `fn_1_DD40` | 344 | 75.0 | same five owner calls, register allocation differs across the E768 pair (75%) |
@@ -5227,21 +5227,21 @@ near zero even for identical instruction sequences.
 | `ig/ig_8014e7e4.cpp` | `fn_8014E830` | 304 | 70.3 | six slot calls scheduled with a different li/register order |
 | `ig/ig_8014e7e4.cpp` | `fn_8014E960` | 300 | 82.6 | list release loop and register allocation differ |
 | `ig/ig_8014e7e4.cpp` | `fn_8014EA8C` | 260 | 81.6 | flag stores and call setup scheduled differently |
-| `ig/ig_8014ebe0.cpp` | `fn_8014EBE0` | 324 | 84.0 | probe vtable stores and destruction chain are scheduled differently |
+| `ig/ig_8014ebe0.cpp` | `fn_8014EBE0` | 324 | 90.1 | probe vtable stores and destruction chain are scheduled differently |
 | `ig/ig_8014eecc.cpp` | `fn_8014EECC` | 244 | 87.0 | meta and field pointer register allocation differs |
 | `ig/ig_8014efd0.cpp` | `fn_8014EFD0` | 268 | 35.8 | search and append loop layout differs |
 | `ig/ig_8014efd0.cpp` | `fn_8014F0DC` | 216 | 65.9 | search loop layout differs |
 | `ig/ig_8014efd0.cpp` | `fn_8014F1B4` | 136 | 99.7 | loop register use differs around the slot 0x54 call |
 | `ig/ig_8014efd0.cpp` | `fn_8014F23C` | 112 | 89.1 | loop register use differs |
-| `ig/ig_8014f2bc.cpp` | `fn_8014F2BC` | 188 | 85.1 | probe stores scheduled differently |
+| `ig/ig_8014f2bc.cpp` | `fn_8014F2BC` | 188 | 95.7 | probe stores scheduled differently |
 | `ig/ig_8014f510.cpp` | `fn_8014F510` | 204 | 76.7 | meta pointer register allocation differs |
-| `ig/ig_8014f510.cpp` | `fn_8014F5DC` | 244 | 79.8 | probe vtable stores scheduled differently |
+| `ig/ig_8014f510.cpp` | `fn_8014F5DC` | 244 | 83.5 | probe vtable stores scheduled differently |
 | `ig/ig_8014f8e8.cpp` | `fn_8014F8E8` | 396 | 76.7 | float register use for the six vec builds differs |
 | `ig/ig_8014fa74.cpp` | `fn_8014FA74` | 228 | 88.8 | flag and vec setup scheduled differently |
 | `ig/ig_80140ab8.cpp` | `fn_80140AB8` | 140 | 71.1 | retail keeps the data pointer in r31 and orders the loads differently (71 percent best); field registration is the same |
 | `ig/ig_80140d98.cpp` | `fn_80140D98` | 140 | 71.1 | same register-order difference as fn_80140AB8 |
 | `ig/ig_80140e28.cpp` | `fn_80140E28` | 80 | 48.5 | retail dead store after the unconditional branch is dropped; the store and register call match semantically |
-| `ig/ig_801414a4.cpp` | `fn_801414A4` | 284 | 61.7 | retail reads the field through a null object when new fails (garbage); the C returns 0 there, and the vtable store order differs |
+| `ig/ig_801414a4.cpp` | `fn_801414A4` | 284 | 76.9 | vtable store order differs |
 | `ig/ig_80140e98.cpp` | `fn_80140EA8` | 44 | 80.0 | retail branchless select differs in the compare (srawi/andc) form |
 | `ig/ig_80140e98.cpp` | `fn_80140F28` | 196 | 85.0 | loop shape and the vertex-block index differ from retail register use (85 percent) |
 | `ig/ig_80140e98.cpp` | `fn_80140FEC` | 180 | 92.0 | same layout as fn_80140F28 with a u16 string; register use differs (92 percent) |
@@ -5347,7 +5347,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80143c78.cpp` | `fn_80143C78` | 264 | 93.9 | ctor and dtor vtable stores and the post-ctor slot read are ordered differently, 4 instructions short (match 65.2 pct) |
 | `ig/ig_80143f18.cpp` | `fn_80143F18` | 324 | 91.9 | register swaps and store ordering in the three setup blocks (match 91.9 pct) |
 | `ig/ig_80144314.cpp` | `fn_80144314` | 204 | 93.7 | cache load and store order differs, 2 instructions long (match 93.7 pct) |
-| `ig/ig_80144668.cpp` | `fn_80144668` | 372 | 72.2 | release and null-check ordering in the 0x24 instance differs (match 72.2 pct) |
+| `ig/ig_80144668.cpp` | `fn_80144668` | 372 | 83.6 | release and null-check ordering in the 0x24 instance differs |
 | `ig/ig_80144990.cpp` | `fn_80144990` | 116 | 69.4 | flag-select branch layout differs (match 69.4 pct) |
 | `ig/ig_80144990.cpp` | `fn_80144A04` | 76 | 68.1 | flag-select branch layout differs (match 68.1 pct) |
 | `ig/ig_80144990.cpp` | `fn_80144A50` | 108 | 69.4 | xor flag select compiled as another branch chain (match 69.4 pct) |
@@ -5389,14 +5389,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dd56c.cpp` | `fn_801DE098` | 308 | 16.9 | pool init same, retail zeroing is an unrolled 32-word loop, here memset |
 | `cri/cri_801dd56c.cpp` | `fn_801DE1CC` | 136 | 90.3 | product compare in doubles from signed ints, retail uses the 0x8000 xor bias with lfd, same result |
 | `cri/cri_801dd56c.cpp` | `fn_801DE254` | 196 | 7.7 | word copy as plain loop, retail unrolled 16-word blocks, same n words copied |
-| `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 75.2 | retail loads the type-table offset before the NULL test (C reads it only for a valid object and returns 0 for NULL); register allocation and store order differ |
+| `ig/ig_800eab48.cpp` | `fn_800EAB48` | 508 | 79.4 | register allocation and store order differ |
 | `ig/ig_800eaedc.cpp` | `fn_800EAEDC` | 524 | 96.8 | retail passes only the high half of lbl_80213080 as the name argument of fn_80056B18 (kept as is); load and store order differ slightly |
-| `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | retail reads the type-table offset before testing the object and passes a NULL object to fn_800EB40C; C reads the field only for a valid object (returns 0 for NULL); register allocation differs |
+| `ig/ig_800eb340.cpp` | `fn_800EB340` | 204 | 0.0 | register allocation differs |
 | `ig/ig_800eb340.cpp` | `fn_800EB40C` | 532 | 78.1 | register allocation and branch layout differ; the same release sequence |
 | `ig/ig_800ea480.cpp` | `fn_800EA480` | 84 | 77.6 | same reversed vec3 copy loop; register allocation differs |
 | `ig/ig_800ea480.cpp` | `fn_800EA4D4` | 668 | 91.9 | same flag tests and vtable begin/end sequence; register allocation and the manager reloads differ |
 | `ig/ig_800ea480.cpp` | `fn_800EA770` | 460 | 83.3 | same call sequence; register allocation differs |
-| `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.4 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
+| `ig/ig_800ea480.cpp` | `fn_800EA93C` | 508 | 47.5 | same three flag branches and trailing calls; register allocation and the reuse of the scratch record differ |
 | `ig/ig_800eb7c8.cpp` | `fn_800EB7C8` | 1048 | 70.1 | retail passes an uninitialised r6 to the later fn_800A9634 calls (clobbered by intervening calls; C passes NULL) and the stack vec4 stores are dead; register allocation differs |
 | `cri/cri_801a6e00.cpp` | `fn_801A6E00` | 92 | 93.0 | loop codegen differs (pointer walk, sign tests); same calls and order |
 | `cri/cri_801a6e00.cpp` | `ADXF_Stop` | 724 | 76.6 | register allocation and scheduling differ; retail dead branch for a null handle (after the null check) is dropped |
@@ -5410,17 +5410,17 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a73dc.cpp` | `cvFsClose` | 188 | 86.8 | register allocation differs; same calls, handle cleared after the close |
 | `cri/cri_801a73dc.cpp` | `fn_801A78A8` | 1636 | 50.6 | control flow rewritten from the asm: same device search, record table, probe and open calls; the retail 0xa70 message branch is dead (addic. on a non-null address) and not emitted |
 | `ig/ig_8014cfb0.cpp` | `fn_8014CFB0` | 428 | 88.2 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
-| `ig/ig_8014d16c.cpp` | `fn_8014D16C` | 188 | 81.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014d16c.cpp` | `fn_8014D16C` | 188 | 95.7 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014d3c0.cpp` | `fn_8014D3C0` | 232 | 73.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
-| `ig/ig_8014d4f8.cpp` | `fn_8014D4F8` | 460 | 35.1 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014d4f8.cpp` | `fn_8014D4F8` | 460 | 35.5 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014d86c.cpp` | `fn_8014D86C` | 616 | 90.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014dad4.cpp` | `fn_8014DAD4` | 44 | 0.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014dad4.cpp` | `fn_8014DB00` | 200 | 82.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014dad4.cpp` | `fn_8014DBC8` | 128 | 90.6 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014dad4.cpp` | `fn_8014DC48` | 128 | 90.6 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
-| `ig/ig_8014dd18.cpp` | `fn_8014DD18` | 188 | 81.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014dd18.cpp` | `fn_8014DD18` | 188 | 95.7 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014df6c.cpp` | `fn_8014DF6C` | 264 | 75.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
-| `ig/ig_8014e2cc.cpp` | `fn_8014E2CC` | 200 | 82.9 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
+| `ig/ig_8014e2cc.cpp` | `fn_8014E2CC` | 200 | 96.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014e5f8.cpp` | `fn_8014E5F8` | 96 | 73.0 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `ig/ig_8014e5f8.cpp` | `fn_8014E658` | 396 | 7.4 | re-expressed from retail asm; instruction order and register use differ (not byte-matched) |
 | `auto/tu_027fc0.cpp` | `fn_1_27FC0` | 468 | 0.0 | retail inlines the byte-chunked bit copy and keeps it in other registers; the C writes the same bits per bit through put_bits, so the stream bytes match but the instruction sequence does not |
@@ -5505,8 +5505,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_104958.cpp` | `fn_1_105170` | 240 | 95.0 | mwcc orders the two stores of the record loop differently (95 percent objdiff) |
 | `auto/tu_104958.cpp` | `fn_1_105260` | 404 | 88.7 | mwcc orders the size constant differently; same calls and result |
 | `auto/tu_104958.cpp` | `fn_1_1053F4` | 800 | 76.6 | string literals instead of lbl_1_data_15A50/15A6C; the .rodata 15E50 load is dead (both slots are overwritten) |
-| `ig/ig_8012682c.cpp` | `fn_8012682C` | 300 | 69.8 | retail subic. sets CR0 on the count-1 result and branches on it; C does the same subtraction and tests cnt==0 (same behaviour, different instruction shape); with p==NULL retail returns a word read from address off (uninitialised), C returns 0 |
-| `ig/ig_8011d09c.cpp` | `fn_8011D12C` | 324 | 72.5 | register allocation differs (retail keeps the default word in r30 and the object in r31); teardown block shape differs (13 instructions missing) |
+| `ig/ig_8012682c.cpp` | `fn_8012682C` | 300 | 85.0 | retail subic. sets CR0 on the count-1 result and branches on it; C does the same subtraction and tests cnt==0 (same behaviour, different instruction shape) |
+| `ig/ig_8011d09c.cpp` | `fn_8011D12C` | 324 | 87.5 | register allocation differs (retail keeps the default word in r30 and the object in r31); teardown block shape differs (13 instructions missing) |
 | `ig/ig_8011d408.cpp` | `fn_8011D408` | 340 | 87.7 | register allocation differs (retail holds the class meta in r29, the field in r31); two loads and a call are grouped differently |
 | `auto/tu_0353b0.cpp` | `fn_1_353B0` | 80 | 85.8 | the three table pointers are stored in retail order and the bss pointer register is scheduled differently (85 % exact instructions) |
 | `auto/tu_035188.cpp` | `fn_1_35188` | 412 | 27.3 | the bit copy loop is written as a plain loop with the byte-swap replaced by shifts; the instruction order and the count test differ from retail |
@@ -5572,7 +5572,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80019768.cpp` | `fn_80019768` | 580 | 76.8 | same calls, slots, refcount sequence and lock bit; retail keeps the hidden result and q in r30/r29 with a 0x30 frame and two extra temp copies, ours schedules them differently (138 vs 145 insns, register swaps only) |
 | `ig/ig_801431f0.cpp` | `fn_801431F0` | 280 | 80.3 | loop body matches, but retail keeps the box loads in other registers and schedules the lfs/stfs pairs differently (register and scheduling only, 80.3 %) |
 | `ig/ig_801431f0.cpp` | `fn_80143308` | 76 | 88.2 | retail loads the vtable through r4 and schedules the lwz of the argument before the frame store; register and scheduling only (88.2 %) |
-| `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 59.4 | retail re-tests the object for null before each release and reads the field before the last vtable store; the null path returns 0 instead of reading garbage (shortcut, 59.4 %) |
+| `ig/ig_80143578.cpp` | `fn_80143578` | 300 | 74.1 | retail re-tests the object for null before each release and reads the field before the last vtable store |
 | `auto/tu_2b3398.cpp` | `fn_1_2B3398` | 1360 | 20.3 | equivalent: the branch-A and child-flag loops are kept step by step (no unroll); the retail stack slots r1+0x18..0x2C that are written and never read are dropped; mwcc register and schedule differ from the retail loops, and the matching budget was not spent |
 | `auto/tu_2b3398.cpp` | `fn_1_2B38E8` | 1208 | 50.0 | equivalent: the bit-length search and the child min loop are kept step by step; dead stack slots dropped; the float-to-int min is computed as in the asm but the register and branch layout differ from retail |
 | `auto/tu_029130.cpp` | `fn_1_29130` | 60 | 77.7 | inlined base-ctor vtable stores kept in retail order, but mwcc schedules the lis/addi address pairs and registers differently (77.7 %) |
@@ -5599,12 +5599,12 @@ near zero even for identical instruction sequences.
 | `auto/tu_138698.cpp` | `fn_1_1387F0` | 144 | 92.2 | the vtable calls with an int argument are register-shuffled (92.2 %); same calls |
 | `auto/tu_138698.cpp` | `fn_1_138880` | 76 | 94.5 | mwcc puts the tail walk and the splice stores in a different order (94.5 %); same list effects |
 | `auto/tu_138698.cpp` | `fn_1_1388CC` | 88 | 92.5 | the pop and push stores are ordered differently by mwcc (92.5 %); same list effects |
-| `ig/ig_800f16d4.cpp` | `fn_800F16D4` | 508 | 77.5 | mwcc compiles the release chain with its own null checks and vtable store order (about 17 instructions differ); same effects |
+| `ig/ig_800f16d4.cpp` | `fn_800F16D4` | 508 | 83.3 | mwcc compiles the release chain with its own null checks and vtable store order (about 17 instructions differ); same effects |
 | `ig/ig_800f1a68.cpp` | `fn_800F1A68` | 540 | 96.1 | table address rematerialised after fn_80056B18 (scheduling); 95.7 % of instructions exact |
-| `ig/ig_800f1cc4.cpp` | `fn_800F1CC4` | 188 | 76.0 | release check and vtable store order differ (mwcc emits extra moves); 62 % exact |
+| `ig/ig_800f1cc4.cpp` | `fn_800F1CC4` | 188 | 86.6 | release check and vtable store order differ (mwcc emits extra moves); 62 % exact |
 | `ig/ig_800f1f18.cpp` | `fn_800F1F18` | 252 | 93.3 | table address rematerialised after the calls and extra moves for the field stores (scheduling); 63 % exact |
 | `ig/ig_800f2450.cpp` | `fn_800F2450` | 188 | 93.2 | table address rematerialised after fn_80056674 (scheduling); 90 % exact |
-| `ig/ig_800f269c.cpp` | `fn_800F269C` | 272 | 76.1 | release chain order and register use differ (mwcc); 75 % exact |
+| `ig/ig_800f269c.cpp` | `fn_800F269C` | 272 | 85.0 | release chain order and register use differ (mwcc); 75 % exact |
 | `ig/ig_800f2944.cpp` | `fn_800F2944` | 192 | 93.3 | table address rematerialised after fn_80056674 (scheduling); 93 % exact |
 | `auto/tu_04dac4.cpp` | `fn_1_4DAC4` | 1476 | 78.1 | register allocation differs (r27/r28/r31/r30 swaps, about 115 register swaps), and the always-true addic. null tests on arg0+0x90 and arg0+0x7C are dropped; the L==NULL and holder==NULL paths are gated (retail would fault there) |
 | `auto/tu_04e0e8.cpp` | `fn_1_4E0E8` | 220 | 90.9 | register allocation and branch layout differ from retail |
@@ -5892,7 +5892,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80112580.cpp` | `fn_80112640` | 180 | 80.8 | retail keeps the items pointer in r5 across the release call (register allocation) |
 | `ig/ig_80112580.cpp` | `fn_801126F4` | 28 | 59.3 | register assignment of count and items differs (2 regions), equivalent |
 | `ig/ig_80112580.cpp` | `fn_80112710` | 44 | 94.5 | inlined compare of the count emitted differently (1 region), equivalent |
-| `ig/ig_80112798.cpp` | `fn_80112798` | 188 | 73.6 | retail tests (obj+8) with addic. before the inner release and keeps r30 in a different register (2 full mismatches), equivalent |
+| `ig/ig_80112798.cpp` | `fn_80112798` | 188 | 95.7 | retail tests (obj+8) with addic. before the inner release and keeps r30 in a different register (2 full mismatches), equivalent |
 | `ig/ig_801129ec.cpp` | `fn_801129EC` | 272 | 76.1 | retail schedules the field calls and stack vector differently (15 regions, 10 extra instructions), equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80112D54` | 320 | 88.6 | retail orders the two child-count loops and register use differently, equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80112E94` | 100 | 91.6 | the unused r4 is copied to r5 by retail (dead value), not reproduced |
@@ -5904,7 +5904,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80112d54.cpp` | `fn_8011336C` | 180 | 85.0 | loop register allocation differs, equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80113420` | 64 | 80.3 | retail computes the sign with subfc/adde, ours a compare, equivalent |
 | `ig/ig_80112d54.cpp` | `fn_80113460` | 136 | 95.0 | loop register allocation differs, equivalent |
-| `ig/ig_80113538.cpp` | `fn_80113538` | 408 | 79.1 | retail tests the owned string (obj+8) with addic. and branches around the release (dead check), and the vtable stores are scheduled differently; equivalent |
+| `ig/ig_80113538.cpp` | `fn_80113538` | 408 | 88.2 | retail tests the owned string (obj+8) with addic. and branches around the release (dead check), and the vtable stores are scheduled differently; equivalent |
 | `ig/ig_80113868.cpp` | `fn_80113868` | 208 | 78.8 | retail schedules the field stores and the cached-value load differently, equivalent |
 | `ig/ig_80113868.cpp` | `fn_80113938` | 60 | 83.1 | retail keeps the two handle loads in other registers, equivalent |
 | `rel/rel_714b4.cpp` | `fn_1_714B4` | 108 | 68.7 | retail keeps the table base in r31 and loads the arguments in another order; same calls and values |
@@ -6094,7 +6094,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_116398.cpp` | `fn_1_116398` | 988 | 86.2 | loop scheduling of the virtual release sequence differs |
 | `auto/tu_116a24.cpp` | `fn_1_116A24` | 464 | 87.2 | store base register and loop scheduling differ; same stores |
 | `ig/ig_800f9e00.cpp` | `fn_800F9E00` | 296 | 97.9 | register and stack store order |
-| `ig/ig_800f9f40.cpp` | `fn_800FA0E8` | 332 | 48.7 | inline bit set resize; register allocation and loop form |
+| `ig/ig_800f9f40.cpp` | `fn_800FA0E8` | 332 | 53.5 | inline bit set resize; register allocation and loop form |
 | `ig/ig_800f9f40.cpp` | `fn_800FA234` | 208 | 49.6 | inline bit set store; register allocation |
 | `ig/ig_800fa5a8.cpp` | `fn_800FA5A8` | 604 | 86.0 | retail class destructor chain keeps null checks |
 | `ig/ig_800faab8.cpp` | `fn_800FAAF8` | 180 | 99.3 | register allocation |
@@ -6309,10 +6309,10 @@ near zero even for identical instruction sequences.
 | `auto/tu_13f804.cpp` | `fn_1_13F830` | 816 | 85.4 | base pointer and loop-copy code shape differ |
 | `ig/ig_8013cddc.cpp` | `fn_8013CDDC` | 452 | 87.5 | register allocation/frame layout, same logic; retail leaves r4 undefined in the vf54 call (0 passed) |
 | `ig/ig_8013cddc.cpp` | `fn_8013CFA0` | 252 | 66.4 | smart-pointer temporaries written out by hand, so the null slot is folded away |
-| `ig/ig_8013d0b8.cpp` | `fn_8013D0B8` | 300 | 75.4 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013d0b8.cpp` | `fn_8013D0B8` | 300 | 87.9 | teardown inline helpers compile differently |
 | `ig/ig_8013d820.cpp` | `fn_8013D820` | 120 | 96.0 | register allocation; r4 passed to fn_8013CDDC is 0 (ignored) |
 | `ig/ig_8013dbd4.cpp` | `fn_8013DBD4` | 208 | 92.7 | register allocation/frame layout, same logic |
-| `ig/ig_8013dcb4.cpp` | `fn_8013DCB4` | 396 | 80.5 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8013dcb4.cpp` | `fn_8013DCB4` | 396 | 89.9 | teardown inline helpers compile differently |
 | `ig/ig_8013dfd8.cpp` | `fn_8013DFD8` | 304 | 95.8 | register allocation/frame layout, same logic |
 | `ig/ig_8013ed60.cpp` | `fn_8013ED60` | 244 | 91.6 | register allocation/frame layout, same logic; retail has a dead branch |
 | `ig/ig_8013ed60.cpp` | `fn_8013EE54` | 248 | 91.7 | register allocation/frame layout, same logic; retail has a dead branch |
@@ -6325,7 +6325,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013ff78.cpp` | `fn_8013FF78` | 396 | 89.1 | retail string-return temporaries written by hand |
 | `ig/ig_8013ff78.cpp` | `fn_80140104` | 396 | 89.1 | retail string-return temporaries written by hand |
 | `ig/ig_801405bc.cpp` | `fn_801405BC` | 68 | 98.8 | r0/r4 swapped |
-| `ig/ig_8014205c.cpp` | `fn_80142090` | 408 | 79.1 | teardown inline helpers compile differently; allocation-failure slot read not reproduced |
+| `ig/ig_8014205c.cpp` | `fn_80142090` | 408 | 88.2 | teardown inline helpers compile differently |
 | `ig/ig_801423d0.cpp` | `fn_801423D0` | 288 | 95.6 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_8014252C` | 148 | 94.3 | register allocation/frame layout, same logic |
 | `ig/ig_80142500.cpp` | `fn_801425C0` | 112 | 94.3 | register allocation/frame layout, same logic |
@@ -6670,7 +6670,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cc330.cpp` | `fn_800CC330` | 160 | 10.2 | inner copy loop shape differs from retail unrolled word copies |
 | `ig/ig_800cbbc0.cpp` | `fn_800CBBC0` | 200 | 38.0 | switch vs retail compare chain; same id set, call result tested by low byte as retail |
 | `ig/ig_800cc054.cpp` | `fn_800CC054` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B995C (self+0x44); same callee, same call sequence |
-| `ig/ig_800cc298.cpp` | `fn_800CC298` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B9B64 (self+0x44); same callee, same call sequence |
+| `ig/ig_800cc298.cpp` | `fn_800CC298` | 152 | 82.6 | call order and branch layout differ |
 | `ig/ig_800cd738.cpp` | `fn_800CD738` | 100 | 74.8 | mode dispatch branch layout and register use differ |
 | `ig/ig_800cd7bc.cpp` | `fn_800CD7BC` | 108 | 76.7 | mode dispatch branch layout and register use differ |
 | `ig/ig_800ccd74.cpp` | `fn_800CCD74` | 84 | 90.1 | loop shape and register allocation differ |
@@ -6749,7 +6749,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800de558.cpp` | `fn_800DE698` | 116 | 31.0 | packed-nibble min merge written as a loop; mwcc emits other instructions, same result |
 | `ig/ig_800de70c.cpp` | `fn_800DE70C` | 2244 | 52.7 | eight slot blocks share one helper for the vtable query fallback; branch layout and registers differ |
 | `ig/ig_800de70c.cpp` | `fn_800DEFD0` | 268 | 95.8 | table append and two flag copies; retail reloads the table pointer in a different order |
-| `ig/ig_800de70c.cpp` | `fn_800DF0DC` | 232 | 87.0 | table removal; a loop index of -1 is set with a different instruction |
+| `ig/ig_800de70c.cpp` | `fn_800DF0DC` | 232 | 88.2 | table removal; a loop index of -1 is set with a different instruction |
 | `ig/ig_800df1f8.cpp` | `fn_800DF1F8` | 244 | 73.3 | paired-single register save dropped, float constant read as a plain float; array loop same |
 | `ig/ig_800dd010.cpp` | `fn_800DD010` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |
 | `ig/ig_800dd3b8.cpp` | `fn_800DD3B8` | 272 | 85.0 | same shape as fn_800F269C; dead first vtable store dropped, release null tests scheduled differently |

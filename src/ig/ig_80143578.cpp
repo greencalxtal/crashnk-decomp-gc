@@ -19,16 +19,18 @@ static void releaseRef(void* p) {
 
 extern "C" void* fn_80143578() {
     void* obj = __nw__8igObjectFUlP12igMemoryPool(0x28, 0);
-    if (obj == 0)
-        // shortcut: retail reads through a null obj here (garbage), this returns 0 instead.
-        return 0;
-    __ct__8igObjectFv(obj);
-    *(void**)obj = lbl_80220E40;
-    *(igU32*)((char*)obj + 8) = 0;
-    *(void**)obj = lbl_8021EAD0;
-    *(void**)obj = lbl_8021F010;
-    *(igU32*)((char*)obj + 0x24) = 0;
+    if (obj) {
+        __ct__8igObjectFv(obj);
+        *(void**)obj = lbl_80220E40;
+        *(igU32*)((char*)obj + 8) = 0;
+        *(void**)obj = lbl_8021EAD0;
+        *(void**)obj = lbl_8021F010;
+        *(igU32*)((char*)obj + 0x24) = 0;
+    }
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
     void* result = *(void**)((char*)obj + lbl_802329D0->_390);
+    if (obj == 0)
+        return result;
     *(void**)obj = lbl_8021F010;
     releaseRef(*(void**)((char*)obj + 0x24));
     *(void**)obj = lbl_8021EAD0;

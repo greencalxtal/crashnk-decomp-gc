@@ -19,8 +19,8 @@ extern "C" void* fn_8014E2CC() {
         *(void**)obj = lbl_80220A50;
         *(void**)((char*)obj + 8) = 0;
     }
-    // shortcut: retail reads obj+0x390 even when obj is null; that path is not reached in practice.
-    void* result = obj ? *(void**)((char*)obj + lbl_802329D0->_390) : 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    void* result = *(void**)((char*)obj + lbl_802329D0->_390);
     if (obj) {
         *(void**)obj = lbl_80220A50;
         igObject* ref = *(igObject**)((char*)obj + 8);
