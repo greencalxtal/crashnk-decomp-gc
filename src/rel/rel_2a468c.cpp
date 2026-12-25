@@ -19,7 +19,6 @@ extern "C" {
 void fn_1_2A468C(void *arg0);
 void fn_1_2A4838(void*arg0, void *arg1);
 
-// Retail stores an unloaded FPR to the +0x6c/+0x7c words (f3/f7); 0.0f here.
 void fn_1_2A468C(void *arg0) {
     f32 temp_f3;
     f32 temp_f4;
@@ -32,7 +31,7 @@ void fn_1_2A468C(void *arg0) {
     temp_r4 = *(void **)((char*)(*(void**)((char*)(arg0) + 0x8)) + 0x18);
     temp_r5 = *(void **)((char*)(*(void**)((char*)(arg0) + 0xc)) + 0x18);
     temp_r3 = (s32) ((*(u32*)((char*)(temp_r4)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F;
-    if (((s8) temp_r3 != 0) && ((s8) ((s32) ((u32)*(u8*)((char*)(temp_r5)  + 0x18) << 0x18) >> 0x1F) == 0)) {
+    if (((s8) temp_r3 != 0) && ((s8) ((s32) ((*(u32*)((char*)(temp_r5)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F) == 0)) {
         *(f32*)((char*)(temp_r5)  + 0x60) = (f32) -*(f32*)((char*)(temp_r5)  + 0x60);
         *(f32*)((char*)(temp_r5)  + 0x64) = (f32) -*(f32*)((char*)(temp_r5)  + 0x64);
         *(f32*)((char*)(temp_r5)  + 0x68) = (f32) -*(f32*)((char*)(temp_r5)  + 0x68);
@@ -43,7 +42,7 @@ void fn_1_2A468C(void *arg0) {
         *(f32*)((char*)(temp_r5)  + 0x7c) = 0.0f;
         return;
     }
-    if (((s8) temp_r3 == 0) && ((s8) ((s32) ((u32)*(u8*)((char*)(temp_r5)  + 0x18) << 0x18) >> 0x1F) != 0)) {
+    if (((s8) temp_r3 == 0) && ((s8) ((s32) ((*(u32*)((char*)(temp_r5)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F) != 0)) {
         *(f32*)((char*)(temp_r4)  + 0x60) = (f32) -*(f32*)((char*)(temp_r4)  + 0x60);
         *(f32*)((char*)(temp_r4)  + 0x64) = (f32) -*(f32*)((char*)(temp_r4)  + 0x64);
         *(f32*)((char*)(temp_r4)  + 0x68) = (f32) -*(f32*)((char*)(temp_r4)  + 0x68);
@@ -54,7 +53,7 @@ void fn_1_2A468C(void *arg0) {
         *(f32*)((char*)(temp_r4)  + 0x7c) = 0.0f;
         return;
     }
-    if (((s8) temp_r3 == 0) && ((s8) ((s32) ((u32)*(u8*)((char*)(temp_r5)  + 0x18) << 0x18) >> 0x1F) == 0)) {
+    if (((s8) temp_r3 == 0) && ((s8) ((s32) ((*(u32*)((char*)(temp_r5)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F) == 0)) {
         temp_f3 = *(f32*)((char*)(temp_r4)  + 0x70);
         temp_f4 = *(f32*)((char*)(temp_r4)  + 0x74);
         temp_f5 = *(f32*)((char*)(temp_r4)  + 0x78);

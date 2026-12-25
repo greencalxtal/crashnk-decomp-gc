@@ -39,7 +39,7 @@ extern "C" {
 void fn_1_2493F0(void);
 void fn_1_25BF20(void);
 void fn_1_25BF24(void);
-void* fn_1_25B7A4(void* arg0, void* a, void* b);
+void* fn_1_25B7A4(void* arg0);
 void fn_1_25B8AC(void* arg0, void* arg1, f32* arg2);
 void fn_1_25BCF4(void* arg0, void* arg1);
 void fn_1_258D58(void* self, void* a, void* b, s32 n);
@@ -54,9 +54,9 @@ void* fn_1_236D64(u32 size, int align);
 void fn_1_29AF44(void* self, void* arg1, void* params, s32 a, s32 b);
 }
 
-extern "C" void* fn_1_25B7A4(void* arg0_, void* a, void* b) {
+extern "C" void* fn_1_25B7A4(void* arg0_) {
     char* arg0 = (char*)arg0_;
-    fn_1_258D58(arg0_, a, b, 2);
+    fn_1_258D58(arg0_, 0, 0, 2);
     *(void**)(arg0 + 0) = lbl_1_data_35A60;
     fn_80007024(arg0 + 0x30, (void*)&fn_1_2493F0, 0, 0x10, 2);
     fn_80007024(arg0 + 0x50, (void*)&fn_1_2493F0, 0, 0x10, 2);

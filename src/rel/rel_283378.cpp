@@ -327,7 +327,7 @@ extern "C" u8 fn_1_284264(void* tree, char* box, Vec* out, Node* node) {
     {
         u8 r1 = fn_1_284264(tree, box, out, node->child1);
         u8 r2 = fn_1_284264(tree, box, out, node->child0);
-        return r1 || r2;
+        return r1 | r2;
     }
 }
 
