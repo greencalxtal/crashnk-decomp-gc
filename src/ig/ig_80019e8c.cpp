@@ -94,7 +94,9 @@ extern "C" igResult fn_80019E8C(igArenaMemoryPool* pool, igU16 count, igU32* siz
         if (pool->vf_050(total, 1))
             continue;
         if (pool->_70 & 0x20) {
-            ARENA_CHECK(pool, pool->_20 + total > pool->_48, lbl_80232930, lbl_801EFCE4);
+            // retail reports only if the limit holds the request after all
+            ARENA_CHECK(pool, !(pool->_20 + total > pool->_48), lbl_80232930, lbl_801EFCE4,
+                        (igU32)pool->_48, (igU32)pool->_20);
         } else if (pool->_6C >= 3 && !lbl_80232931) {
             // retail passes the size table itself where the text expects a size
             ARENA_REPORT(lbl_80232931, lbl_801EFD48, pool->_64, sizes, (igU32)pool->_20,

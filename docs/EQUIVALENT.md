@@ -7467,7 +7467,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003757c.cpp` | `fn_80037B14` | 276 | 98.8 | measured: 55 of 69 retail instructions equal, 14 differ in registers; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037D40` | 384 | 86.3 | measured: 43 of 96 retail instructions equal, 36 differ in registers, 8 in operands, 7 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037EC0` | 628 | 91.3 | same branches and calls; retail also has a release of the null reference before it is assigned, never taken, which mwcc drops here |
-| `ig/ig_80019e8c.cpp` | `fn_80019E8C` | 1916 | 96.4 | measured: 308 of 479 retail instructions equal, 162 differ in registers, 9 in opcode; diffcheck same |
-| `ig/ig_8001a68c.cpp` | `fn_8001A68C` | 1348 | 99.1 | measured: 277 of 337 retail instructions equal, 23 differ in registers, 34 in operands, 2 in opcode, 1 missing; diffcheck same |
-| `ig/ig_8001ae40.cpp` | `fn_8001AE40` | 492 | 99.9 | measured: 121 of 123 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80019e8c.cpp` | `fn_80019E8C` | 1916 | 96.5 | measured: 314 of 479 retail instructions equal, 157 differ in registers, 8 in opcode; diffcheck same |
+| `ig/ig_8001a68c.cpp` | `fn_8001A68C` | 1348 | 99.2 | measured: 283 of 337 retail instructions equal, 17 differ in registers, 35 in operands, 1 in opcode, 1 missing; diffcheck same |
 | `ig/ig_8001c6f8.cpp` | `fn_8001C6F8` | 484 | 98.9 | one instruction shorter: 113 of 121 instructions equal; retail loads the class pointer into r3 and copies it to r30, ours loads r30 directly and swaps the two lis registers; every call, argument, field index and store after that is the same instruction (checked in the alignment; diffcheck cannot run it) |
