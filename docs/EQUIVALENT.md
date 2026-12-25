@@ -7526,3 +7526,5 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d81c8.cpp` | `fn_1_D9B5C` | 1836 | 33.3 | shorter: dead copies of the quad, axis and quaternion temporaries are not reproduced; start angle, plane projection, random spread and speed, strip arguments and the unused fn_1_5AF9C result compared with the asm; unwritten stack words are zero |
 | `ig/ig_8006ae88.cpp` | `fn_8006AE88` | 196 | 93.3 | measured: 39 of 49 retail instructions equal, 6 differ in registers, 2 in operands, 1 extra, 2 missing; diffcheck same |
 | `ig/ig_8006b184.cpp` | `fn_8006B184` | 188 | 93.2 | measured: 45 of 47 retail instructions equal, 1 in operands, 3 extra, 1 missing; diffcheck same |
+| `ig/ig_80068d04.cpp` | `fn_80068D04` | 128 | 96.6 | register allocation only (32/32 insns, same calls, loop over self+0x3C, returns bytes consumed) |
+| `ig/ig_80068d04.cpp` | `fn_80068D84` | 136 | 96.8 | register allocation only (34/34 insns, same calls, returns bytes written rounded up to 4) |
