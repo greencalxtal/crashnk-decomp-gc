@@ -44,7 +44,7 @@ void fn_1_1DAA48(void* obj, int zero);
 extern "C" s32 fn_1_23B73C(void* arg0_, s32 arg1, f32 f28) {
     char* arg0 = (char*)arg0_;
     void* streamObj[2];
-    fn_1_237DCC(streamObj, *(s32*)arg0);
+    fn_1_237DCC(streamObj, (s32)arg0_);
     if (fn_1_2375F4(streamObj) == 0) {
         void* ctx = fn_1_237F48((char*)fn_1_23624C() + 0x18, arg0_);
         fn_1_237F48(ctx, lbl_1_data_34298);
@@ -58,7 +58,7 @@ extern "C" s32 fn_1_23B73C(void* arg0_, s32 arg1, f32 f28) {
     s32* sp8 = (s32*)buf;
     fn_1_2396A0(buf, arg0_, len + 1);
     s32 result;
-    if (*(u8*)(buf + len - 1) == 0x6C) {
+    if (*(u8*)(buf + *(s32*)bufAlloc - 1) == 0x6C) {
         result = fn_1_23BB18(streamObj, arg1);
     } else {
         fn_1_23B85C(streamObj, arg1, f28);
