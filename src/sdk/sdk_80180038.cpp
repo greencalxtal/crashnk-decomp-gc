@@ -215,7 +215,7 @@ void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext* context) {
   while (__OSGetSystemTime() - HoldDown < OSMicrosecondsToTicks(100) && !(__PIRegs[0] & 0x10000)) {
   }
   if (!(__PIRegs[0] & 0x10000)) {
-    lbl_802978FC = lbl_80297900[0] = TRUE;
+    lbl_80297900[0] = lbl_802978FC = TRUE;
     __OSMaskInterrupts(0x200);
     if (lbl_802978F8) {
       OSResetCallback callback = lbl_802978F8;
