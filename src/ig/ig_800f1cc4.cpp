@@ -21,7 +21,8 @@ extern "C" igU32 fn_800F1CC4(void) {
         *(void**)obj = lbl_80214208;
         *(void**)(obj + 0xC) = 0;
     }
-    igU32 value = obj ? *(igU32*)(obj + lbl_802329D0->_390) : 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    igU32 value = *(igU32*)(obj + lbl_802329D0->_390);
     if (!obj)
         return value;
 

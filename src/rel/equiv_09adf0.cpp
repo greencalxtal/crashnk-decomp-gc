@@ -86,8 +86,6 @@ static inline f32 acos_f(f32 c) {
 //   G is the engine vec at lbl_1_bss_60E68 and Q = P->0x94.
 // farg0 != 0: body velocity += G.xyz * farg0 * Q.1B0.
 extern "C" void fn_1_9ADF0(void* self, f32 farg0, f32 farg1) {
-    void* P = PHYS(self);
-
     if (farg1 != 0.0f) {
         void* G = lbl_1_bss_60E68;
         f32 gx = F32(G, 0x30);
@@ -96,6 +94,8 @@ extern "C" void fn_1_9ADF0(void* self, f32 farg0, f32 farg1) {
         f32 var = gz * gz + (gx * gx + gy * gy);
         f32 len = sqrtf(var);  // retail: sqrt only when var > 0; else var, which is 0 here
 
+        // Retail loads the physics pointer only inside each branch.
+        void* P = PHYS(self);
         f32 v0 = F32(P, 0x20);
         f32 v1 = F32(P, 0x24);
         f32 v2 = F32(P, 0x28);
@@ -109,6 +109,7 @@ extern "C" void fn_1_9ADF0(void* self, f32 farg0, f32 farg1) {
 
     if (farg0 != 0.0f) {
         void* G = lbl_1_bss_60E68;
+        void* P = PHYS(self);
         void* Q = PTR(P, 0x94);
         f32 t = farg0 * F32(Q, 0x1B0);
         F32(Q, 0x80) = F32(Q, 0x80) + F32(G, 0x30) * t;

@@ -8,18 +8,17 @@
 extern "C" void fn_800282F4(void* array, igS32 count, igS32 elementSize);
 
 /* Writes bit `bit` of the array (words at c+0x10, count words at c+0x8).
- * Retail skips the write when the array is empty or the word lies past it. */
-static void putBit(char* c, igS32 bit, igU8 value) {
+ * Retail reads the word first and skips only the write when the array is empty
+ * or the word lies past it. */
+static inline void putBit(char* c, igS32 bit, igU8 value) {
     igS32 count = *(igS32*)(c + 0x8);
     igS32 word = (igS32)((igU32)bit >> 5);
-    if (count == 0 || word >= count)
-        return;
     igU32* words = *(igU32**)(c + 0x10);
     igU32 mask = 1u << (bit & 31);
-    if (value)
-        words[word] |= mask;
-    else
-        words[word] &= ~mask;
+    igU32 v = words[word];
+    v = value ? (v | mask) : (v & ~mask);
+    if (count != 0 && word < count)
+        words[word] = v;
 }
 
 extern "C" void fn_80127380(char* self, igS32 index, igU8 flag) {
@@ -34,7 +33,7 @@ extern "C" void fn_80127380(char* self, igS32 index, igU8 flag) {
         else
             *(igS32*)(c + 0x8) = words;
         for (igS32 b = old; b <= index; b++)
-            putBit(c, b, 1);
+            putBit(*(char**)(self + 0x2C), b, 1);
     }
-    putBit(c, index, flag);
+    putBit(*(char**)(self + 0x2C), index, flag);
 }

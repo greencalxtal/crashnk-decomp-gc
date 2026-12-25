@@ -25,8 +25,9 @@ extern "C" void* fn_80144668() {
         *(igU32*)(obj + 0x1C) = 0;
         *(void**)obj = lbl_8021F2F0;
     }
-    if (!obj) return 0; // shortcut: retail reads through a null obj here, the allocator never fails
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
     void* result = *(void**)(obj + lbl_802329D0->_390);
+    if (!obj) return result;
     *(void**)obj = lbl_8021F2F0;
     *(void**)obj = lbl_8021FB28;
     ig_unref(*(void**)(obj + 0x1C));

@@ -8,7 +8,7 @@
 
 extern "C" {
 extern char ${s1}[];   // tag string
-extern int ${s2}(void* tag, char* expected);
+extern u8 ${s2}(void* tag, char* expected);
 extern char* ${s3}(u32 size, int align);
 extern void ${s4}(void* node, void* arg);
 extern char ${s5}[];   // vtable

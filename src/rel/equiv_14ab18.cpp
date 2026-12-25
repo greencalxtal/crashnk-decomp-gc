@@ -57,7 +57,7 @@ extern "C" u32 fn_1_14AB18(Eq1470C4Self* self) {
     }
     void** alloc = self->f0;
     Eq1470C4Mid* mid = self->f8;
-    Eq1470C4Node* n1 = (Eq1470C4Node*)((Eq1470C4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+    Eq1470C4Node* n1 = (Eq1470C4Node*)((Eq1470C4Alloc)(*(void***)alloc)[0x1C / 4])(alloc, 0x10);
     if (n1 != 0) {
         n1->f0 = (u32)alloc;
         n1->f4 = (u32)&lbl_1_data_1C858;
@@ -67,7 +67,7 @@ extern "C" u32 fn_1_14AB18(Eq1470C4Self* self) {
     }
     alloc = self->f0;
     mid = self->f8;
-    Eq1470C4Node* n2 = (Eq1470C4Node*)((Eq1470C4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+    Eq1470C4Node* n2 = (Eq1470C4Node*)((Eq1470C4Alloc)(*(void***)alloc)[0x1C / 4])(alloc, 0x10);
     if (n2 != 0) {
         n2->f0 = (u32)alloc;
         n2->f4 = (u32)&lbl_1_data_1C858;
@@ -77,7 +77,7 @@ extern "C" u32 fn_1_14AB18(Eq1470C4Self* self) {
     }
     alloc = self->f0;
     mid = self->f8;
-    Eq1470C4Node* n3 = (Eq1470C4Node*)((Eq1470C4Alloc)alloc[0x1C / 4])(alloc, 0x18);
+    Eq1470C4Node* n3 = (Eq1470C4Node*)((Eq1470C4Alloc)(*(void***)alloc)[0x1C / 4])(alloc, 0x18);
     if (n3 != 0) {
         n3->f0 = (u32)alloc;
         n3->f4 = (u32)&lbl_1_data_1C858;

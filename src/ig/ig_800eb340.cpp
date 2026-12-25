@@ -90,7 +90,8 @@ extern "C" igU32 fn_800EB340(void) {
     // The type-table offset is read unconditionally; the field load only for a
     // valid object (retail loads it from the NULL-based address otherwise).
     igU32 off = *(igU32*)((igU8*)lbl_802329D0 + 0x390);
-    igU32 result = (p != 0) ? *(igU32*)(p + off) : 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    igU32 result = *(igU32*)(p + off);
     fn_800EB40C(p, 1);
     return result;
 }
