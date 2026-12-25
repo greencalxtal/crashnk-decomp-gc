@@ -55,6 +55,19 @@ with tempfile.TemporaryDirectory() as d:
     assert run.source_path("auto/tu_x.cpp", False) == Path(d) / "src/auto/tu_x.cpp"
     assert run.source_path("rel/rel_x.cpp", True) == Path(d) / "src/rel/rel_x.cpp"
     run.ROOT = real_root
+# a stop on both sides is discounted; on one side only it must not hide what follows
+side = run.Side.__new__(run.Side)
+run.parse_line = lambda side, line, *a: ("stop", line) if line in ("segv", "loop") else ("call", line)
+
+
+def state(a, b):
+    return run.compare_function("f", {(0, 0): a}, {(0, 0): b}, (), None, (side, side))[0]
+
+
+assert state(["a", "segv"], ["a", "loop"]) == "same"
+assert state(["a", "segv"], ["a", "b"]) == "different"
+assert state(["a", "b"], ["a", "loop"]) == "different"
+assert state(["segv"], ["a"]) == "different"
 # paired singles in a same-object callee make the caller untestable
 E = run.E
 sec = NS(data=struct.pack(">4I", 0x48000001, 0x4E800020, 0x10000000, 0x4E800020),

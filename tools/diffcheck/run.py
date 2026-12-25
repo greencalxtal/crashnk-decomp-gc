@@ -384,11 +384,7 @@ def declared_returns(path, names):
     return out
 
 
-# stops caused by the random input rather than by the code
-SOFT_STOPS = ("segv", "loop")
-
-
-def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=SOFT_STOPS):
+def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
     stopped = 0
@@ -406,6 +402,8 @@ def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=SO
             # a fault on a random pointer: the input was not valid for the
             # function. The two sides may load in a different order, so only
             # the events before the earlier stop are compared, not the memory.
+            # One side alone stopping is a difference: the other ran through
+            # (except the stops in `soft`, caused by the harness, not the code).
             stopped += 1
             cut = min(i for i in (stop_a, stop_b) if i is not None)
             ta, tb = ta[:cut], tb[:cut]
@@ -506,7 +504,7 @@ def check_unit(name, options):
             res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
             continue
         state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), live.args, sides,
-                                         SOFT_STOPS + ("ill",) if fn in callee_why else SOFT_STOPS)
+                                         ("ill",) if fn in callee_why else ())
         if state == "same" and detail["stopped"] == detail["trials"]:
             kinds = sorted({x[1] for lines in list(a_lines.values()) + list(b_lines.values())
                             for x in normalise(sides[0], lines, (), live.args)[0] if x[0] == "stop"})
