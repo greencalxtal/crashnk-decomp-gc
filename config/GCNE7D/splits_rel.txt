@@ -7144,7 +7144,10 @@ rel/twins/t_0dd4c8.cpp:
 	.text       start:0x000DD4C8 end:0x000DD530
 
 auto/tu_0dd530.cpp:
-	.text       start:0x000DD530 end:0x000DE11C
+	.text       start:0x000DD530 end:0x000DDA30
+
+auto/tu_0dda30.cpp:
+	.text       start:0x000DDA30 end:0x000DE11C
 
 rel/rel_de11c.cpp:
 	.text       start:0x000DE11C end:0x000DE44C
