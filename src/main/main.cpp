@@ -26,18 +26,11 @@ struct BmpInfo {
     u32 paletteOffset; // 0x18
 };
 
-// The SDK header stops at version 2 of the module format.
-struct OverlayHeader {
-    OSModuleHeader header;
-    u32 fixSize;           // 0x48: end of the part that must stay loaded
-};
-
 extern "C" {
 s32 fn_80006474(BmpInfo* info, const void* file);
 s32 fn_80006548(const BmpInfo* info, const void* file, void* out);
 BOOL fn_8017E1D0(void* font);                       // OSInitFont
 const char* fn_8017E2B0(const char* text, void** image, s32* x, s32* y, s32* width); // OSGetFontTexture
-BOOL OSLinkFixed(OSModuleInfo* module, void* bss);
 BOOL fn_80180584(void);                             // reset switch state
 void fn_80194BD0(u32 a, u32 b, u32 c);
 void fn_8019502C(s32 a);
@@ -507,7 +500,7 @@ int main(int argc, char** argv) {
         return 1;
     }
     u32 size = OSRoundUp32B(file.length);
-    OverlayHeader* module = (OverlayHeader*)OSAllocFromArenaLo(size, 32);
+    OSModuleHeader* module = (OSModuleHeader*)OSAllocFromArenaLo(size, 32);
     if (!DVDReadAsyncPrio(&file, module, size, 0, NULL, 2)) {
         OSPanic("main.cpp", 0x286, "Failed to read OVERLAY module");
         return 1;
@@ -519,9 +512,9 @@ int main(int argc, char** argv) {
     lbl_80297520 = (void*)0x7E000000;
     lbl_80297524 = 0x800000;
 
-    void* bss = OSAllocFromArenaHi(module->header.bssSize, 32);
-    memset(bss, 0, module->header.bssSize);
-    OSLinkFixed(&module->header.info, bss);
+    void* bss = OSAllocFromArenaHi(module->bssSize, 32);
+    memset(bss, 0, module->bssSize);
+    OSLinkFixed(&module->info, bss);
     OSSetArenaLo((void*)OSRoundUp32B(module->fixSize));
     OSReport("Relocatable : Fix-up tables cost (%d) RAM\n", (u32)module + size - module->fixSize);
     GXFlush();
@@ -529,8 +522,8 @@ int main(int argc, char** argv) {
     VIFlush();
     VIWaitForRetrace();
 
-    ((void (*)(void))module->header.prolog)();
-    ((void (*)(void))module->header.epilog)();
+    ((void (*)(void))module->prolog)();
+    ((void (*)(void))module->epilog)();
 
     OSFreeToHeap(__OSCurrHeap, bss);
     OSFreeToHeap(__OSCurrHeap, module);
