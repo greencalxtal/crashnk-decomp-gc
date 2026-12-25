@@ -84,7 +84,9 @@ extern "C" void* fn_8001A68C(igArenaMemoryPool* pool, igU32 size) {
         if (pool->vf_050(size, 1))
             continue;
         if (pool->_70 & 0x20) {
-            ARENA_CHECK(pool, pool->_20 + size > pool->_48, silenced[0x9B], strings + 0x1268);
+            // retail reports only if the limit holds the request after all
+            ARENA_CHECK(pool, !(pool->_20 + size > pool->_48), silenced[0x9B], strings + 0x1268,
+                        (igU32)pool->_48, (igU32)pool->_20);
         } else if (pool->_6C >= 3 && !silenced[0x9C]) {
             ARENA_REPORT(silenced[0x9C], strings + 0x12CC, pool->_64, size, (igU32)pool->_20,
                          (igU32)pool->_48);
