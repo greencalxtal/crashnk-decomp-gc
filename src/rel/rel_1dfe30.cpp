@@ -65,7 +65,7 @@ struct Cls : ObjBase {
     u32 pad8, padC;
     RefT r10;
     RefT r14;
-    u32 pad18;
+    u32 pad18, pad1C;
     Cls() {
         vt = lbl_1_data_28DC4;
         r10.p = 0;
