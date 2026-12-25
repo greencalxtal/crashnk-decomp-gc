@@ -15342,6 +15342,9 @@ sdk/sdk_8019145c.cpp:
 sdk/sdk_80191898.cpp:
 	.text       start:0x80191898 end:0x80191A14
 
+sdk/sdk_80191a14.cpp:
+	.text       start:0x80191A14 end:0x80191B28
+
 sdk/sdk_80191b28.cpp:
 	.text       start:0x80191B28 end:0x80191B50
 
