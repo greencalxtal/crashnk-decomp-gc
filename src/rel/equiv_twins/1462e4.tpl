@@ -51,7 +51,7 @@ extern void ${s6}(void* self, u32 arg);
 }
 
 extern "C" u32 ${name}(Eq1462E4Self* self) {
-    u32 arg;
+    u8 arg[0x21];               // stack buffer: the first call writes 0x21 bytes
     Eq1462E4Inner* a = self->f8->f8;
     ((Eq1462E4Fn6C)a->vt[0x6C / 4])(a, &arg, 0x21);
     Eq1462E4Inner* b = self->f8->f8->f1C;
@@ -62,7 +62,7 @@ extern "C" u32 ${name}(Eq1462E4Self* self) {
     }
     void** alloc = self->f0;
     Eq1462E4Mid* mid = self->f8;
-    Eq1462E4Node* n1 = (Eq1462E4Node*)((Eq1462E4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+    Eq1462E4Node* n1 = (Eq1462E4Node*)((Eq1462E4Alloc)((void**)alloc[0])[0x1C / 4])(alloc, 0x10);
     if (n1 != 0) {
         n1->f0 = (u32)alloc;
         n1->f4 = (u32)&${s1};
@@ -73,7 +73,7 @@ extern "C" u32 ${name}(Eq1462E4Self* self) {
     }
     alloc = self->f0;
     mid = self->f8;
-    Eq1462E4Node* n2 = (Eq1462E4Node*)((Eq1462E4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+    Eq1462E4Node* n2 = (Eq1462E4Node*)((Eq1462E4Alloc)((void**)alloc[0])[0x1C / 4])(alloc, 0x10);
     if (n2 != 0) {
         n2->f0 = (u32)alloc;
         n2->f4 = (u32)&${s1};
@@ -83,7 +83,7 @@ extern "C" u32 ${name}(Eq1462E4Self* self) {
     }
     alloc = self->f0;
     mid = self->f8;
-    Eq1462E4Node* n3 = (Eq1462E4Node*)((Eq1462E4Alloc)alloc[0x1C / 4])(alloc, 0x18);
+    Eq1462E4Node* n3 = (Eq1462E4Node*)((Eq1462E4Alloc)((void**)alloc[0])[0x1C / 4])(alloc, 0x18);
     if (n3 != 0) {
         n3->f0 = (u32)alloc;
         n3->f4 = (u32)&${s1};
