@@ -19,6 +19,6 @@ extern "C" void fn_80058074() {
     if (!_Meta__17igNamedObjectList)
         _Meta__17igNamedObjectList = fn_800575B0(*(void**)((char*)lbl_802329D0 + 0x34));
     field->_38 = (igS32)_Meta__17igNamedObjectList;
-    field->_34 = 1;
+    *(igU8*)&field->_34 = 1; // retail stb
     fn_80056738(meta, base + 0x2C, base + 0x30, base + 0x34, n);
 }
