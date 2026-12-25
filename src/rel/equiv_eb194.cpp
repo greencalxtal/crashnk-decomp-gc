@@ -39,7 +39,7 @@ extern "C" s32 fn_1_EC614(void*, void*);
 extern "C" void* fn_1_813A4(void*);
 extern "C" s32 fn_8003D81C(void*, void*);
 extern "C" void* fn_1_68E30(void*, void*, s32);
-extern "C" void fn_800AAE38(void*, void*, void*, f32, f32, f32);
+extern "C" void fn_800AAE38(void*, f32, f32, f32);
 extern "C" void fn_1_6C3A8(void*, void*);
 extern "C" void fn_80112E94(void*, void*);
 extern "C" void fn_1_EC244(void*, void*);
@@ -79,8 +79,8 @@ extern "C" void fn_1_EB194(void* self) {
             u8* inner = (u8*)PTR(w, 0);
             U8(inner, 0x108) = 1;
             U8(inner, 0x60) = 0;
-            f32 sp[3];
-            fn_800AAE38(sp, inner, w, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
+            f32 sp[4];
+            fn_800AAE38(sp, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
                         lbl_1_rodata_159CC);
             fn_1_6C3A8(PTR(self, 0xE4), sp);
             fn_80112E94(PTR(self, 0x5C), *(void**)PTR(self, 0xE4));

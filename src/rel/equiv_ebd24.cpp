@@ -36,7 +36,7 @@ extern "C" f32 lbl_1_rodata_15A14;
 extern "C" f32 lbl_1_rodata_15A10;
 
 extern "C" void* fn_1_68E30(void*, void*, s32);
-extern "C" void fn_800AAE38(void*, void*, void*, f32, f32, f32);
+extern "C" void fn_800AAE38(void*, f32, f32, f32);
 extern "C" void fn_1_6C3A8(void*, void*);
 extern "C" s32 fn_8003D81C(void*, void*);
 extern "C" void fn_1_6C160(void*, s32, s32);
@@ -67,7 +67,7 @@ static void hud_create(void* self) {
     U8(inner, 0x108) = 1;
     U8(inner, 0x60) = 0;
     u8 sp[0x10];
-    fn_800AAE38(sp, inner, obj, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
+    fn_800AAE38(sp, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
                 lbl_1_rodata_159CC);
     fn_1_6C3A8(PTR(self, 0x60), sp);
     if (fn_8003D81C((u8*)self + 0x64, lbl_1_data_13528 + 0xC8) == 0) {
@@ -111,7 +111,7 @@ extern "C" void fn_1_EBD24(void* self) {
                 U8(inner, 0x108) = 1;
                 U8(inner, 0x60) = 0;
                 u8 sp[0x10];
-                fn_800AAE38(sp, inner, obj, lbl_1_rodata_159C8,
+                fn_800AAE38(sp, lbl_1_rodata_159C8,
                             lbl_1_rodata_159CC, lbl_1_rodata_159CC);
                 fn_1_6C3A8(PTR(self, 0x60), sp);
                 fn_80112E94(PTR(self, 0x5C), PTR(PTR(self, 0x60), 0));

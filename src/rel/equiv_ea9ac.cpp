@@ -60,7 +60,7 @@ extern "C" void fn_1_EFDCC(void* self, void* name, void* value);
 extern "C" void fn_80006E00(void* a);
 extern "C" s32 fn_8003D81C(void* a, void* b);
 extern "C" void fn_800590E4(void*);
-extern "C" void fn_800AAE38(void* out, void* a, void** b, s32 c, f32 d, f32 e, f32 f);
+extern "C" void fn_800AAE38(void* quat, f32 x, f32 y, f32 z);
 extern "C" void fn_80112E94(void* a, void* b);
 extern "C" void fn_8011318C(void* a, s32 b);
 extern "C" void* fn_801134F8(s32 a);
@@ -76,7 +76,7 @@ extern "C" void fn_1_EA9AC(void* self) {
         B(*h, 0x108) = 1;
         draw = *h;
         B(draw, 0x60) = 0;
-        fn_800AAE38(sp8, draw, h, 1, 1.5707964f, 0.0f, 0.0f);
+        fn_800AAE38(sp8, 1.5707964f, 0.0f, 0.0f);
         fn_1_6C3A8(P(self, 0x60), sp8);
         if (fn_8003D81C((u8*)self + 0x64, lbl_1_data_135F0) == 0)
             fn_1_6C160(P(self, 0x60), 1, 0);

@@ -15,7 +15,7 @@ extern "C" {
 void* fn_1_6C40C(void*, ...);
 void* fn_1_6C4B4(void*);
 void fn_800A76F8(void*, const f32*);
-void fn_800AAE38(void*, const void*, const void*, const void*, f32, f32, f32, f64);
+void fn_800AAE38(f32*, f32, f32, f32);
 void fn_800AB71C(void*, const void*, const void*);
 }
 
@@ -113,12 +113,11 @@ extern "C" void fn_1_5B378(void* self) {
     *(f32*)B(self, 0x8EC) *= 6.2831855f;
 
     f32 q[4];
-    fn_800AAE38(q, &k2Pi, &kMagic, &kInv2Pi, *(f32*)B(self, 0x8EC), 0.0f, 0.0f, kMagic);
+    fn_800AAE38(q, *(f32*)B(self, 0x8EC), 0.0f, 0.0f);
     fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 2), 0x20), q);
     fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 3), 0x20), q);
     f32 q2[4];
-    fn_800AAE38(q2, &kDeg2Rad, &kZero, 0, 0.0f, 0.0f,
-                 kDeg2Rad * (45.0f * *(f32*)B(scene, 0x4C)), 0.0);
+    fn_800AAE38(q2, 0.0f, 0.0f, kDeg2Rad * (45.0f * *(f32*)B(scene, 0x4C)));
     fn_800AB71C(q, q, q2);
     fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 0), 0x20), q);
     fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 1), 0x20), q);

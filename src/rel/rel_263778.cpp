@@ -400,7 +400,7 @@ extern "C" void fn_1_263EA8(void* arg0_, void* arg1_, u32 count_,
                 }
                 u32 shiftBytes = (tail - remaining) * 12;
                 char* bound = end - shiftBytes;
-                if ((u32)valueObj <= (u32)bound && valueObj < end) {
+                if ((u32)valueObj >= (u32)bound && valueObj < end) {
                     srcAdj = valueObj + bytes;
                 }
                 char* mv = arg1 + shiftBytes;

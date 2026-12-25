@@ -44,7 +44,7 @@
 //   0): fn_8012DC28(first678, half); if fn_1_4B37C()!=0:
 //   fn_1_4B8D4(...,0); fn_1_1A2D64();
 //   fn_80112E94(arg0, *(511B8+0x678)).
-// fn_1_1D30E0(void): obj = *lbl_1_bss_65944; if !obj return 0;
+// fn_1_1D30E0(void): obj = lbl_1_bss_65944; if !obj return 0;
 //   return slot20(obj) == 2 (subfic/cntlzw/srwi bool idiom).
 // fn_1_1D3134 (static initializer, .ctors): obj = &lbl_1_bss_511B8;
 //   floats eps/max/min at +0x3C8/+0x3CC/+0x3D0; *(obj+0x678) = 0;
@@ -71,7 +71,7 @@ extern char lbl_1_data_271A8[];
 extern char lbl_1_bss_511B8[];
 extern void* lbl_1_bss_84C0;
 extern void* lbl_1_bss_4C070;
-extern void** lbl_1_bss_65944;
+extern void* lbl_1_bss_65944;
 extern f32 __float_epsilon;
 extern f32 __float_max;
 extern f32 __float_min;
@@ -289,7 +289,7 @@ extern "C" void fn_1_1D2BE4(void* arg0) {
 }
 
 extern "C" s32 fn_1_1D30E0(void) {
-    void* obj = *lbl_1_bss_65944;
+    void* obj = lbl_1_bss_65944;
     void** vt;
     s32 result;
 
