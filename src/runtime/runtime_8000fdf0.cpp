@@ -12,7 +12,15 @@
 extern "C" {
 
 u8 gTRKCPUState[0x430];
+u8 gTRKSaveState[0x94];
+u8 lbl_80230644[0x14];
+u8 lbl_80230658[8];
 u8 gTRKRestoreFlags[9] = {0};
+// .data words at their symbols.txt addresses; gTRKExceptionStatus is referenced
+// from the REL link by its address-suffixed name.
+u8 pad_801EEB11[3] = {0};
+u32 gTRKExceptionStatus_801EEB14[4] = {0, 0, 0, 1};
+u8 lbl_801EEB24[0x14] = {0};
 static int TRK_mainError_80230660;
 
 int TRKInitializeNub(void);
