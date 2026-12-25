@@ -347,7 +347,7 @@ extern "C" s32 fn_1_1F20A4(Self1A6C* arg0, Arg1A6C* arg1, s32 arg2) {
     void* created = fn_8005A8B4(arg0, &lbl_1_rodata_17458, temp_f1);
     releaseRef(sp8);
     sp8 = fn_8009001C(created);
-    arg0->f44 = fn_800DE390(fn_8005A8B4(arg0, 0, 0.0f));
+    arg0->f44 = fn_800DE390(((void* (*)(void*))fn_8005A8B4)(arg0));
     spC = spC | 1;
     u32 t2 = (u32)spC & 0xFFFFFFFD;
     u32 t5 = t2 | 4;

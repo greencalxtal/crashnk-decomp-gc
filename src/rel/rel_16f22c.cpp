@@ -216,8 +216,11 @@ extern "C" void fn_1_16F5EC(Rel16F22CSelf* self, Rel16F22CPair* pair) {
         Rel16F22CStream* stream;
         u32 zero = 0;
         u32 swapped;
-        if (pair->f0 == lbl_1_bss_490B0.f0 && pair->f4 == lbl_1_bss_490B0.f4
-            && (u32)(now - self->f14) < 0x5DC) {
+        bool equal = false;
+        if (pair->f0 == lbl_1_bss_490B0.f0 && pair->f4 == lbl_1_bss_490B0.f4) {
+            equal = true;
+        }
+        if (equal && (u32)(now - self->f14) < 0x5DC) {
             return;
         }
         stream = big->f18;
@@ -282,6 +285,7 @@ extern "C" void fn_1_16F29C(Rel16F22CTable* self, Rel16F22CStream* arg1, Rel16F2
         arg1->fC = 0;
         return;
     }
+    s32 now = lbl_1_bss_49064->f9E8;
     Rel16F22CRecord* rec = ((Rel16F22CEntry*)((char*)self->f4 + idx * 0xC))->f0;
     rec->f4 = arg2->f0;
     rec->f8 = arg2->f4;
@@ -294,5 +298,5 @@ extern "C" void fn_1_16F29C(Rel16F22CTable* self, Rel16F22CStream* arg1, Rel16F2
     e = (Rel16F22CEntry*)((char*)self->f4 + idx * 0xC);
     e->f8 = 1;
     e = (Rel16F22CEntry*)((char*)self->f4 + idx * 0xC);
-    e->f4 = lbl_1_bss_49064->f9E8;
+    e->f4 = now;
 }
