@@ -829,7 +829,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_be9d4.cpp` | `fn_1_BEA4C` | 104 | 64.7 | projectile hit dispatch: same owner checks, sound call and virtual slots 0x30/0x40; fn_1_BEA4C's tail call to fn_1_E024C keeps fewer registers |
 | `rel/rel_e0e70.cpp` | `fn_1_E0E70` | 276 | 73.8 | explosion setup: same stream calls, event registration and manager float select; register allocation around the position vector differs |
 | `rel/rel_dd378.cpp` | `fn_1_DD378` | 188 | 87.9 | crate ctors: same fn_1_CFD30 argument registers, vtable pair and field clears; fn_1_DD434 matches exactly, fn_1_DD378 differs in the aligned vector frame |
-| `rel/rel_d2f48.cpp` | `fn_1_D2F48` | 328 | 76.3 | crate update: same stream creation, event and mode select; the 64-bit window test is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze rounding sequence |
 | `rel/rel_c3828.cpp` | `fn_1_C3828` | 324 | 62.4 | effect emitter ctor: same base call, stream callbacks and four-times matrix copy; base-ctor argument registers are declared as observed |
 | `rel/rel_d3788.cpp` | `fn_1_D37D0` | 312 | 56.4 | crate pickup: same stream/event calls and mode select; retail leaves r8 undefined in the fn_1_1031B8 call, so it is not passed |
 | `rel/rel_dbbdc.cpp` | `fn_1_DBBDC` | 8 | 0 | nitro crate: same dtor thunk, ctor and update; the 5.0f store and mode select are reproduced, register allocation differs |
@@ -848,8 +847,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A66FC.cpp` | `fn_800A6FB8` | 208 | 26.9 | per-row scale by w*v; retail unrolls all four rows reloading w, mwcc keeps the loop |
 | `ig/igA_800A66FC.cpp` | `fn_800A7088` | 80 | 99.4 | identity then diagonal scale; `#pragma dont_inline` keeps the fn_800A66FC call, only the x/y load order differs |
 | `ig/igA_800A253C.cpp` | `fn_800A253C` | 204 | 92.2 | table setup: same calls and lbl_80206550 offsets (+8, +0x20/+0x28/+0x30) through a `char*` base; only the two `__float_max` load/address instruction pairs swap order (W3) |
-| `rel/rel_d4cd8.cpp` | `fn_1_D4D48` | 208 | 74.8 | stream ctor/update: same base call (a, b, 0x1C), stream creation/start and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze rounding sequence, so the schedule differs throughout |
-| `rel/rel_df2bc.cpp` | `fn_1_DF31C` | 208 | 74.8 | stream ctor/update, same shape as `rel_d4cd8.cpp`: same forwarded base call (a, b, 0x20), stream creation and mode select; the 64-bit window guard is plain 64-bit arithmetic while retail halves the +0xA8 pair with a rotate/addze sequence |
 | `rel/rel_c4be4.cpp` | `fn_1_C4BE4` | 344 | 18.1 | bit-stream read helper: same 3-bit extract from stream+4 at +0xC into +0x40 with the byte-swap, and the +0x100 field copy; the byte-chunk loop is transcribed instruction for instruction, mwcc keeps it 0x14 bytes longer |
 | `rel/rel_c88cc.cpp` | `fn_1_C88CC` | 344 | 18.1 | same 3-bit read helper as `rel_c4be4.cpp` after fn_1_C2F58, second function copies arg1->0x70 to +0x40 |
 | `rel/rel_c9ef8.cpp` | `fn_1_C9EF8` | 344 | 18.1 | same 3-bit read helper as `rel_c4be4.cpp` after fn_1_C2F58, second function copies arg1->0x70 to +0x40 |
