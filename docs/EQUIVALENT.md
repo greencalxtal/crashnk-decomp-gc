@@ -7990,3 +7990,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f0d28.cpp` | `fn_800F0D28` | 856 | 98.6 | measured: 174 of 214 retail instructions equal, 37 differ in registers, 3 in operands, 1 extra; diffcheck same |
 | `ig/ig_800f0d28.cpp` | `fn_800F1080` | 424 | 100.0 | measured: 102 of 106 retail instructions equal, 4 in operands; diffcheck same |
 | `ig/ig_800f0d28.cpp` | `fn_800F1228` | 1180 | 99.0 | same 295 instructions as retail in the same order, differing only in register allocation and branch offsets; compared branch by branch |
+| `ig/ig_80136fd4.cpp` | `fn_80136FD4` | 176 | 95.3 | measured: 42 of 44 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_80137084` | 384 | 81.4 | measured: 34 of 96 retail instructions equal, 36 differ in registers, 10 in operands, 12 in opcode, 4 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_80137204` | 1144 | 70.9 | measured: 87 of 286 retail instructions equal, 85 differ in registers, 44 in operands, 42 in opcode, 5 extra, 28 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_8013767C` | 776 | 77.2 | measured: 38 of 194 retail instructions equal, 90 differ in registers, 39 in operands, 13 in opcode, 10 extra, 14 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_80137984` | 696 | 80.6 | measured: 45 of 174 retail instructions equal, 73 differ in registers, 33 in operands, 10 in opcode, 8 extra, 13 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_80137C3C` | 496 | 76.9 | measured: 43 of 124 retail instructions equal, 50 differ in registers, 12 in operands, 10 in opcode, 6 extra, 9 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_80137E2C` | 624 | 80.1 | measured: 44 of 156 retail instructions equal, 69 differ in registers, 20 in operands, 16 in opcode, 4 extra, 7 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_8013809C` | 1408 | 73.6 | measured: 85 of 352 retail instructions equal, 136 differ in registers, 58 in operands, 51 in opcode, 8 extra, 22 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_8013861C` | 688 | 73.2 | measured: 50 of 172 retail instructions equal, 60 differ in registers, 24 in operands, 31 in opcode, 7 missing; diffcheck same |
+| `ig/ig_80136fd4.cpp` | `fn_801388CC` | 1500 | 85.8 | register allocation and stack layout; same branches, vtable offsets (6c 78 a0 ac b8 c0 cc d4 90 84), bit fields and compare order as retail, checked from the asm (diffcheck cannot run: paired singles) |
