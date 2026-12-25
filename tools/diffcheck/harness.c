@@ -3,7 +3,9 @@
  * and every changed memory word). The same harness runs the retail image and
  * ours; run.py compares the traces. Image format: see image.py.
  *
- *   harness <world.img> <unit.img> <seeds> <first-function> <last-function> <timeout-ms>
+ *   harness <world.img> <unit.img> <seeds> <first-function> <last-function> <timeout-ms> [lenient]
+ *
+ * lenient: a load from an unmapped address reads 0 instead of stopping the trial.
  */
 typedef unsigned int u32;
 typedef unsigned char u8;
@@ -461,15 +463,22 @@ static u32 narrow(u32 width, u32 v) {
 /* out-parameters: a callee that is stubbed never writes through its
    pointer arguments, so locals the caller passes by address would stay
    uninitialised, and their garbage depends on the frame layout. Every
-   aligned argument that points into the stack gets a deterministic word.
+   argument that points into the stack gets a deterministic word. An odd
+   pointer can only be a byte, one at 2 mod 4 at most a halfword: they get the
+   leading bytes of that word, which is what the same read sees when aligned.
    Registers the callee does not read hold leftovers, possibly the address of
    a live local of the caller: they are left alone. */
 static void fillOut(u32 key, u32 count, u32 mask, const u32* r) {
     int i;
     for (i = 0; i < 8; i++) {
         u32 p = r[i];
-        if ((mask >> i & 1) && p >= STACK_LO && p + 4 <= s_stackTop && !(p & 3))
-            *(u32*)p = s_floats[mixw(mixw(key, count), i) % 8u];
+        u32 size = p & 1 ? 1 : p & 2 ? 2 : 4;
+        if ((mask >> i & 1) && p >= STACK_LO && p < s_stackTop && size <= s_stackTop - p) /* p + size may wrap */ {
+            const u8* v = (const u8*)&s_floats[mixw(mixw(key, count), i) % 8u];
+            u32 n;
+            for (n = 0; n < size; n++)
+                ((u8*)p)[n] = v[n];
+        }
     }
 }
 
@@ -522,6 +531,60 @@ static void abortTrial(u32* gregs) {
     timer(s_timeout);
 }
 
+static int s_lenient;
+
+/* emulates the load at pc as reading 0; 0 when the instruction is not a load */
+static int skipLoad(u32* gregs, double* fregs) {
+    u32 w = *(const u32*)gregs[32];
+    u32 op = w >> 26, rd = w >> 21 & 31, ra = w >> 16 & 31;
+    u32 ea = ra ? gregs[ra] : 0;
+    int fp, update;
+    if (op >= 32 && op <= 51 && (op < 36 || (op >= 40 && op < 44) || op >= 48)) {
+        fp = op >= 48;
+        update = op & 1;
+        ea += (u32)(int)(short)w;
+    } else if (op == 31) {
+        switch (w >> 1 & 0x3FF) {
+        case 23: case 87: case 279: case 343: case 534: case 790: fp = 0, update = 0; break;
+        case 55: case 119: case 311: case 375: fp = 0, update = 1; break;
+        case 535: case 599: fp = 1, update = 0; break;
+        case 567: case 631: fp = 1, update = 1; break;
+        default: return 0;
+        }
+        ea += gregs[w >> 11 & 31];
+    } else {
+        return 0;
+    }
+    if (fp)
+        fregs[rd] = 0.0;
+    else
+        gregs[rd] = 0;
+    if (update)
+        gregs[ra] = ea;
+    gregs[32] += 4;
+    return 1;
+}
+
+/* the counter of a delay loop at pc (bdnz to itself, or addic. rD,rD,-1; bne) is set to
+   its last turn; 0 when pc is not in one */
+static int endDelayLoop(u32* gregs) {
+    const u32* p = (const u32*)gregs[32];
+    u32 w = p[0], rd;
+    if ((w & 0xFFDFFFFFu) == 0x42000000u) {
+        gregs[35] = 1; /* CTR */
+        return 1;
+    }
+    if (w == 0x4082FFFCu)
+        w = p[-1];
+    else if (p[1] != 0x4082FFFCu)
+        return 0;
+    rd = w >> 21 & 31;
+    if (w != (0x3400FFFFu | rd << 21 | rd << 16))
+        return 0;
+    gregs[rd] = 1;
+    return 1;
+}
+
 static void handler(int sig, void* info, void* context) {
     u32* gregs = *(u32**)((u8*)context + 48); /* uc_regs */
     double* fregs = (double*)(gregs + 48);
@@ -541,6 +604,13 @@ static void handler(int sig, void* info, void* context) {
         puts_("! signal outside the test\n");
         die("harness fault");
     }
+    /* a delay loop only counts down: finish it at once */
+    if (sig == SIGPROF && inCode(pc) && endDelayLoop(gregs)) {
+        timer(s_timeout);
+        return;
+    }
+    if (sig == SIGSEGV && s_lenient && inCode(pc) && pc != addr && skipLoad(gregs, fregs))
+        return;
     /* pc outside the tested code and outside the harness: an instruction
        fetch fault (qemu reports si_addr 0 for mapped, non-executable pages) */
     if ((sig == SIGSEGV || sig == SIGILL) && !inCode(pc) && pc >= 0x02000000u) {
@@ -637,6 +707,7 @@ int main(int argc, char** argv) {
     last = number(argv[5]);
     timeout = number(argv[6]);
     s_timeout = timeout;
+    s_lenient = argc > 7;
     if (last >= (u32)s_nfuncs)
         last = s_nfuncs - 1;
     {

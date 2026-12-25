@@ -42,6 +42,13 @@ import elf as E  # noqa: E402
 import image  # noqa: E402
 import liveness  # noqa: E402
 
+# memcpy, memset and __fill_mem run for real, like the rest of image.LIBRARY
+MEM = "runtime/__mem.o"
+image.LIBRARY.append(MEM)
+# registers the liveness pass wrongly takes as arguments, because it lets a bctr jump to any
+# label: GXGetTexBufferSize takes r3..r7 and sets r10 itself, inflate takes (strm, flush)
+LEFTOVER = {"GXGetTexBufferSize": {10}, "inflate": {5, 6}}
+
 ROOT = image.ROOT
 BUILD = image.BUILD
 OUT = image.OUT
@@ -191,6 +198,7 @@ class Side:
         self.img = img
         self.world = world
         self.names = names  # stub index -> name
+        self.plain = frozenset()  # values that are constants, not pointers into our local data
         self.sym_addrs = [s[0] for s in img.syms]
         self.wsym_addrs = [s[0] for s in world.syms]
 
@@ -207,7 +215,7 @@ class Side:
     def string(self, data, off):
         # a printable NUL-terminated string gives a "str:" token whatever its section, so the
         # same string in .rodata and writable data compares equal; None otherwise
-        chunk = data[off:off + 16]
+        chunk = data[off:off + 128]
         if b"\0" in chunk:
             s = chunk[:chunk.index(b"\0")]
             if s and all(32 <= c < 127 for c in s):
@@ -218,6 +226,8 @@ class Side:
         return self.string(data, off) or "ro:" + data[off:off + 16].hex()
 
     def token(self, v):
+        if v in self.plain:
+            return "%08x" % v
         img, w = self.img, self.world
         if image.CODE_BASE <= v < img.code_end:
             hit = self.lookup(img.syms, self.sym_addrs, v)
@@ -250,11 +260,11 @@ class Side:
                 return "bss"
         for lo, hi in w.rw:
             if lo <= v < hi:
-                data = w.read(v, 16)
+                data = w.read(v, 128)
                 return self.string(data, 0) or "rw:" + data[:8].hex()
         for lo, hi in w.ro:
             if lo <= v < hi:
-                data = w.read(v, 16)
+                data = w.read(v, 128)
                 if data:
                     return self.content(data + b"\0" * 16, 0)
         return "%08x" % v
@@ -268,9 +278,9 @@ def limit_output():
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))  # no qemu_*.core when the cap kills it
 
 
-def run_side(qemu, world_img, unit_img, seeds, count, timeout):
+def run_side(qemu, world_img, unit_img, seeds, count, timeout, lenient=False):
     cmd = [qemu, "-cpu", "750", str(HARNESS), str(world_img), str(unit_img), str(seeds), "0", str(count - 1),
-           str(timeout)]
+           str(timeout)] + ["lenient"] * lenient
     with tempfile.TemporaryFile() as f:  # not a pipe: runaway output must not fill memory
         try:
             code = subprocess.run(cmd, stdout=f, stderr=subprocess.DEVNULL, preexec_fn=limit_output,
@@ -425,6 +435,25 @@ def declared_noargs(path, names):
     return {n for n in names if re.search(decl % re.escape(n), text, re.M)}
 
 
+def constants(events):
+    """raw values retail passes or stores that fall in the range of our local sections.
+    Retail places nothing there, so they are constants and ours are the same ones."""
+    out = set()
+    for x in events:
+        for t in x[1:]:
+            if isinstance(t, str) and re.fullmatch("[0-9a-f]{8}", t):
+                v = int(t, 16)
+                if image.LOCAL_BASE <= v < image.LOCAL_BASE + 0x1000000:
+                    out.add(v)
+    return out
+
+
+def retail_only_segv(a_lines, b_lines):
+    """trials in which retail alone stops on an invalid access"""
+    return [k for k, v in a_lines.items()
+            if any(x.startswith("X segv") for x in v) and not any(x.startswith("X ") for x in b_lines.get(k, ["X "]))]
+
+
 def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
@@ -434,6 +463,8 @@ def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()
             return "different", {"trial": key[1], "retail": "missing" if key not in a_lines else "ran",
                                  "ours": "missing" if key not in b_lines else "ran"}
         ta, ma = normalise(ra, a_lines[key], ret_regs, arg_regs)
+        if rb is not None:
+            rb.plain = constants(ta + ma)
         tb, mb = normalise(rb, b_lines[key], ret_regs, arg_regs)
         stop_a = next((i for i, x in enumerate(ta) if x[0] == "stop"), None)
         stop_b = next((i for i, x in enumerate(tb) if x[0] == "stop"), None)
@@ -464,8 +495,32 @@ def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()
     return "same", {"trials": len(a_lines), "stopped": stopped}
 
 
+def trace_window(a, b, size=40):
+    """the part of two traces around their first difference, for -v"""
+    i = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    lo = max(0, i - size // 4)
+    skipped = ["... %d equal events" % lo] if lo else []
+    return [(label, skipped + t[lo:lo + size]) for label, t in (("retail", a), ("ours", b))]
+
+
 def check_unit(name, options):
     """-> list of per-function result dicts"""
+    results = run_unit(name, options)
+    # a real memcpy or memset given random pointers or sizes can stop every trial: such a
+    # function is run again with them stubbed, and only a "same" from that run is taken
+    blind = {r["function"] for r in results if r["state"] == "untestable"
+             and r.get("reason", "").startswith(("every trial stops", "run cut short"))}
+    if blind:
+        image.LIBRARY.remove(MEM)
+        try:
+            again = {r["function"]: r for r in run_unit(name, options) if r["state"] == "same"}
+        finally:
+            image.LIBRARY.append(MEM)
+        results = [again.get(r["function"], r) if r["function"] in blind else r for r in results]
+    return results
+
+
+def run_unit(name, options):
     world = image.load_world()
     splits_dol = image.read_splits(ROOT / "config/GCNE7D/splits.txt")
     splits_rel = image.read_splits(ROOT / "config/GCNE7D/splits_rel.txt")
@@ -536,6 +591,11 @@ def check_unit(name, options):
     sides = (Side(img_a, world, list(img_a.stubs)), Side(img_b, world, list(img_b.stubs)))
     live.declared.update(declared_returns(source_path(name, u.rel), tested))
     live.noargs.update(declared_noargs(source_path(name, u.rel), {*img_a.stubs, *img_b.stubs}))
+    def arg_regs(callee):
+        gregs, fregs = live.args(callee)
+        return gregs - LEFTOVER.get(callee, set()), fregs
+
+    lenient = None  # retail trace with invalid loads reading 0, run only when needed
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
         b_lines = {k: v for k, v in tb.items() if k[0] == i}
@@ -546,11 +606,25 @@ def check_unit(name, options):
         if not a_lines:
             res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
             continue
-        state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), live.args, sides,
-                                         ("ill",) if fn in callee_why else ())
+        soft = ("ill",) if fn in callee_why else ()
+        state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), arg_regs, sides, soft)
+        # retail loads early (before a guard or a loop count test) from a random pointer
+        # where our build does not load at all: run retail again with such loads reading 0.
+        # Ours is never run that way, so a load of ours that retail guards still stops.
+        eager = retail_only_segv(a_lines, b_lines) if state == "different" else []
+        if eager:
+            if lenient is None:
+                lenient = split_trials(run_side(qemu, OUT / "world.img", path_a, seeds, len(tested),
+                                                options.timeout, True)[0])
+            merged = {**a_lines, **{k: lenient[k] for k in eager if k in lenient and complete({k: lenient[k]}, 1)}}
+            again = compare_function(fn, merged, b_lines, live.returns(fn), arg_regs, sides, soft)
+            if again[0] == "same":
+                state, detail = again[0], {**again[1], "eager_loads": len(eager)}
+                a_lines = merged
+                ta.update(merged)
         if state == "same" and detail["stopped"] == detail["trials"]:
             kinds = sorted({x[1] for lines in list(a_lines.values()) + list(b_lines.values())
-                            for x in normalise(sides[0], lines, (), live.args)[0] if x[0] == "stop"})
+                            for x in normalise(sides[0], lines, (), arg_regs)[0] if x[0] == "stop"})
             state, detail = "untestable", {"reason": "every trial stops (%s)" % ",".join(kinds)}
             if "ill" in kinds and fn in callee_why:
                 detail["reason"] = callee_why[fn]
@@ -558,10 +632,12 @@ def check_unit(name, options):
         if options.verbose and state == "different":
             key = (i, detail["trial"])
             print(f"--- {fn} trial {detail['trial']}")
-            for label, side, lines in (("retail", sides[0], ta), ("ours", sides[1], tb)):
+            t, m = normalise(sides[0], ta.get(key, []), live.returns(fn), arg_regs)
+            sides[1].plain = constants(t + m)
+            u, n = normalise(sides[1], tb.get(key, []), live.returns(fn), arg_regs)
+            for label, events in trace_window(t + m, u + n):
                 print(f"  {label}:")
-                t, m = normalise(side, lines.get(key, []), live.returns(fn), live.args)
-                for x in (t + m)[:40]:
+                for x in events:
                     print("    ", x)
     return results
 
