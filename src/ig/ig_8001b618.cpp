@@ -109,10 +109,11 @@ extern "C" void* fn_8001B618(igArenaMemoryPool* self, void* ptr, int size,
                     block = getBlock(ptr);
                     if (*getTail(block) != IG_ARENA_TAIL_SENTINEL && self->_6C >= 1) {
                         ARENA_REPORT(0xA4, (strings + 0x14F8, (char*)ptr + 8,
-                                            IG_ARENA_TAIL_SENTINEL));
+                                            IG_ARENA_TAIL_SENTINEL, *getTail(block)));
                     }
                 } else if (self->_6C >= 1) {
-                    ARENA_REPORT(0xA5, (strings + 0x1554, ptr, IG_ARENA_HEAD_SENTINEL));
+                    ARENA_REPORT(0xA5, (strings + 0x1554, ptr, IG_ARENA_HEAD_SENTINEL,
+                                        *(igU32*)((char*)ptr - 4)));
                 }
             } else {
                 block = getBlock(ptr);
@@ -161,8 +162,9 @@ extern "C" void* fn_8001B618(igArenaMemoryPool* self, void* ptr, int size,
         if (self->_70 & 0x20) {
             if (self->_68 >= 1) {
                 igU8 check = self->_6C >= 1;
-                if (check && self->_48 < self->_20 + size && self->_6C >= 1) {
-                    ARENA_REPORT(0xA8, (strings + 0x1630));
+                if (check && self->_48 >= self->_20 + size && self->_6C >= 1) {
+                    ARENA_REPORT(0xA8, (strings + 0x1630, (igU32)self->_48,
+                                        (igU32)self->_20));
                 }
             }
         } else if (self->_6C >= 3) {
@@ -184,10 +186,11 @@ extern "C" void* fn_8001B618(igArenaMemoryPool* self, void* ptr, int size,
                     block = getBlock(ptr);
                     if (*getTail(block) != IG_ARENA_TAIL_SENTINEL && self->_6C >= 1) {
                         ARENA_REPORT(0xAA, (strings + 0x1728, (char*)ptr + oldPrefix,
-                                            IG_ARENA_TAIL_SENTINEL));
+                                            IG_ARENA_TAIL_SENTINEL, *getTail(block)));
                     }
                 } else if (self->_6C >= 1) {
-                    ARENA_REPORT(0xAB, (strings + 0x1784, ptr, IG_ARENA_HEAD_SENTINEL));
+                    ARENA_REPORT(0xAB, (strings + 0x1784, ptr, IG_ARENA_HEAD_SENTINEL,
+                                        *(igU32*)((char*)ptr - 4)));
                 }
             } else {
                 block = getBlock(ptr);
