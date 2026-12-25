@@ -9545,6 +9545,9 @@ main/twins/t_800d7300.cpp:
 ig/ig_800d7320.cpp:
 	.text       start:0x800D7320 end:0x800D75B4
 
+ig/ig_800d75b4.cpp:
+	.text       start:0x800D75B4 end:0x800D7EEC
+
 main/twins/t_800d7eec.cpp:
 	.text       start:0x800D7EEC end:0x800D7EFC
 
