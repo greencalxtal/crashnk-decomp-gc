@@ -11038,6 +11038,9 @@ ig/ig_8010e914.cpp:
 main/twins/t_8010e978.cpp:
 	.text       start:0x8010E978 end:0x8010E988
 
+ig/ig_8010e988.cpp:
+	.text       start:0x8010E988 end:0x801100C8
+
 ig/ig_801100c8.cpp:
 	.text       start:0x801100C8 end:0x801109BC
 	.ctors      start:0x801E6164 end:0x801E6168
