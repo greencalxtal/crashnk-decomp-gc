@@ -7797,3 +7797,23 @@ near zero even for identical instruction sequences.
 | `auto/tu_27cc9c.cpp` | `fn_1_27CE5C` | 152 | 9.0 | measured: 6 of 38 retail instructions equal, 9 differ in registers, 11 in operands, 12 in opcode, 14 extra; diffcheck same |
 | `auto/tu_27cc9c.cpp` | `fn_1_27CEF4` | 100 | 0.0 | measured: 5 of 25 retail instructions equal, 5 differ in registers, 7 in operands, 8 in opcode, 7 extra; diffcheck same |
 | `cri/cri_80198214.cpp` | `fn_801982A4` | 316 | 94.6 | measured: 76 of 79 retail instructions equal, 1 differ in registers, 2 extra, 2 missing; diffcheck same |
+| `sdk/sdk_80196850.cpp` | `fn_801968B4` | 144 | 99.9 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80196954` | 372 | 88.8 | alignment with retail: register choice and scheduling of the 64-bit percent * elapsed multiply; retail adds the sign word of the u8 percent, which is always 0 |
+| `sdk/sdk_80196850.cpp` | `fn_80196C04` | 168 | 97.1 | alignment with retail: one extra register move before the callback call; same call to fn_80196850, stores and branches |
+| `sdk/sdk_80196850.cpp` | `fn_80196CAC` | 208 | 99.8 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80196D7C` | 208 | 99.8 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80196E4C` | 128 | 99.8 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80196ECC` | 476 | 89.1 | alignment with retail: register choice, address materialisation order and stack frame; same loads of the key table, stores and calls |
+| `sdk/sdk_80196850.cpp` | `fn_801970A8` | 1176 | 60.9 | alignment with retail: the send-final-read block is placed earlier, the CRC loop counts with bdnz (its bound is a constant table byte), dummyWord stores use indexed addressing; same calls, table bytes and stores |
+| `sdk/sdk_80196850.cpp` | `fn_80197540` | 372 | 79.5 | alignment with retail: the key index byte is loaded once where retail reloads it four times, and the low-byte test keeps fewer temporaries; same comparison, loop bounds and calls |
+| `sdk/sdk_80196850.cpp` | `fn_801976B4` | 348 | 99.9 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80197810` | 252 | 99.9 | alignment with retail: the low-byte zero test is clrlwi. where retail has slwi. by 24 (same condition); otherwise stack offsets only |
+| `sdk/sdk_80196850.cpp` | `fn_8019790C` | 128 | 99.8 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80197A58` | 148 | 99.9 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80197BB0` | 196 | 99.8 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80197C74` | 220 | 97.8 | alignment with retail: one extra register move before the indirect call; same calls and stores |
+| `sdk/sdk_80196850.cpp` | `fn_80197DF0` | 292 | 98.4 | alignment with retail: one extra register move before the indirect call; same calls and stores |
+| `sdk/sdk_80196850.cpp` | `fn_80197F14` | 116 | 98.6 | alignment with retail: apart from register choice, the only differing rows are stack frame size/offsets |
+| `sdk/sdk_80196850.cpp` | `fn_80197FAC` | 220 | 95.4 | measured: 32 of 55 retail instructions equal, 4 differ in registers, 17 in operands, 2 missing; diffcheck same |
+| `sdk/sdk_80196850.cpp` | `fn_80198088` | 168 | 90.9 | measured: 20 of 42 retail instructions equal, 9 differ in registers, 10 in operands, 3 missing; diffcheck same |
+| `sdk/sdk_80196850.cpp` | `fn_80198130` | 228 | 91.9 | alignment with retail: only instruction order and registers when filling the DSP task fields |
