@@ -8010,3 +8010,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80121e4c.cpp` | `fn_801237F8` | 128 | 99.7 | 30 of 32 instructions equal, the other 2 differ only in registers (four float copies, fn_800AE070, one virtual call); diffcheck run is cut short |
 | `ig/ig_80121e4c.cpp` | `fn_80123878` | 480 | 71.6 | same first-run init, lbl_8023F720 swap/restore and draw sequence under self->active, compared branch by branch; nodes addressed from lbl_80241A58 |
 | `auto/tu_1146ac.cpp` | `fn_1_1146AC` | 724 | 82.9 | measured: 83 of 181 retail instructions equal, 38 differ in registers, 27 in operands, 18 in opcode, 1 extra, 15 missing; diffcheck same |
+| `auto/tu_114984.cpp` | `fn_1_114AC4` | 888 | 98.8 | measured: 181 of 222 retail instructions equal, 1 differ in registers, 39 in operands, 1 in opcode, 2 extra; diffcheck same |
+| `auto/tu_114984.cpp` | `fn_1_115020` | 1212 | 94.6 | measured: 223 of 303 retail instructions equal, 30 differ in registers, 43 in operands, 4 in opcode, 5 extra, 3 missing; diffcheck same |
+| `auto/tu_114984.cpp` | `fn_1_115670` | 256 | 71.2 | measured: 21 of 64 retail instructions equal, 17 differ in registers, 15 in operands, 1 in opcode, 4 extra, 10 missing; diffcheck same |
