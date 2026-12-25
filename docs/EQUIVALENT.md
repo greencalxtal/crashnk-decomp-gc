@@ -7613,3 +7613,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80118d40.cpp` | `fn_80119064` | 2100 | 76.0 | register allocation and the two inlined blend loops keep the list pointers in locals; checked branch by branch: flag tests, four vertex locks, bit-set reads, sentinel append, normalise and unlock order are the same |
 | `ig/ig_80118d40.cpp` | `fn_801198E8` | 1580 | 0.0 | default values of lbl_80219688+0x14 are addressed directly instead of through a saved base register, so registers differ; same calls, reference counts and loops |
 | `ig/ig_80118d40.cpp` | `fn_80119F14` | 1076 | 98.4 | register allocation only; same calls, count switch and transform loops |
+| `ig/ig_8011a394.cpp` | `fn_8011A394` | 408 | 98.6 | register allocation only (102/102 instructions, same opcodes and calls) |
