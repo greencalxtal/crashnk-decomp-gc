@@ -7684,3 +7684,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b16a4.cpp` | `fn_1_B1B74` | 1280 | 75.9 | diffcheck DIFF is a harness artefact: only the stale f1 at the fn_1_232BAC call differs: fn_1_232BAC never reads f1 and fn_1_2332E0, which gets it unchanged, overwrites it (lfs f1) before any use |
 | `auto/tu_0b16a4.cpp` | `fn_1_B2074` | 3292 | 46.0 | target search and aim/lead vector helpers are factored differently, retail dead stack copies are absent; same list filter, quadratic lead, clamped acos, rotation and object setup, checked against the asm |
 | `auto/tu_0b16a4.cpp` | `fn_1_B2D50` | 3580 | 46.1 | as fn_1_B2074 plus the ground probe, the fixed up axis and the backwards speed; retail dead stack copies are absent; checked branch by branch against the asm |
+| `ig/ig_80118d40.cpp` | `fn_80118D40` | 804 | 0.0 | measured: 103 of 201 retail instructions equal, 59 differ in registers, 32 in operands, 2 in opcode, 5 extra, 5 missing; diffcheck same |
+| `ig/ig_80118d40.cpp` | `fn_80119064` | 2100 | 76.0 | register allocation and the two inlined blend loops keep the list pointers in locals; checked branch by branch: flag tests, four vertex locks, bit-set reads, sentinel append, normalise and unlock order are the same |
+| `ig/ig_80118d40.cpp` | `fn_801198E8` | 1580 | 0.0 | default values of lbl_80219688+0x14 are addressed directly instead of through a saved base register, so registers differ; same calls, reference counts and loops |
+| `ig/ig_80118d40.cpp` | `fn_80119F14` | 1076 | 98.4 | register allocation only; same calls, count switch and transform loops |
+| `ig/ig_8011a394.cpp` | `fn_8011A394` | 408 | 98.6 | register allocation only (102/102 instructions, same opcodes and calls) |

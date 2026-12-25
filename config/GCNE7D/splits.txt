@@ -11641,11 +11641,20 @@ main/twins/t_801189fc.cpp:
 ig/ig_80118a48.cpp:
 	.text       start:0x80118A48 end:0x80118D40
 
+ig/ig_80118d40.cpp:
+	.text       start:0x80118D40 end:0x8011A384
+
 main/twins/t_8011a384.cpp:
 	.text       start:0x8011A384 end:0x8011A394
 
+ig/ig_8011a394.cpp:
+	.text       start:0x8011A394 end:0x8011A570
+
 main/twins/t_8011a570.cpp:
 	.text       start:0x8011A570 end:0x8011A580
+
+ig/ig_8011a580.cpp:
+	.text       start:0x8011A580 end:0x8011A9FC
 
 main/twins/t_8011a9fc.cpp:
 	.text       start:0x8011A9FC end:0x8011AA24
