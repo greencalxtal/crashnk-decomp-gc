@@ -7484,3 +7484,15 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80193c3c.cpp` | `fn_80194CF4` | 48 | 24.8 | same arena calls and store; frame and register use differ; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
 | `sdk/sdk_80193c3c.cpp` | `fn_80194D24` | 508 | 42.0 | same page-fault sequence and call arguments; register use and time conversion codegen differ; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
 | `sdk/sdk_80193c3c.cpp` | `fn_80194F20` | 180 | 68.9 | measured: 35 of 45 retail instructions equal, 4 differ in registers, 1 in operands, 3 in opcode, 2 extra, 2 missing; diffcheck same |
+| `sdk/sdk_80194ffc.cpp` | `fn_80194FFC` | 48 | 66.5 | same three calls with the same arguments; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195044` | 68 | 76.4 | same policy dispatch 0, 1, other; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195088` | 464 | 71.4 | same page-replacement candidates, exit conditions and counter wrap; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195258` | 148 | 65.2 | same random or sequential frame choice loop; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_801952EC` | 108 | 60.3 | same FIFO frame choice loop; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195358` | 256 | 76.9 | same limit check and free-slot search for each 4 KiB page; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195458` | 264 | 73.6 | same table release loop and unmap loop; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195560` | 272 | 7.1 | clears the same 0x2000 and 0x1000 words, with another unroll factor; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195670` | 64 | 74.9 | same entry mask and panic path; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_801956B0` | 32 | 76.9 | same masked non-zero test; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `sdk/sdk_80194ffc.cpp` | `fn_801956D0` | 56 | 28.5 | measured: 8 of 14 retail instructions equal, 1 in operands, 3 in opcode, 2 extra, 2 missing; diffcheck same |
+| `sdk/sdk_80194ffc.cpp` | `fn_80195734` | 168 | 15.5 | same arena reserve and 0x2000 word clear, with another unroll factor; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
