@@ -7508,3 +7508,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_07edf0.cpp` | `fn_1_7EEF4` | 80 | 95.0 | measured: 18 of 20 retail instructions equal, 2 in operands, 1 extra; diffcheck same |
 | `auto/tu_07d494.cpp` | `fn_1_7D4B8` | 896 | 78.8 | compared branch by branch: all mode cases (2/5, 1/3/4, 6, 7-9, 10, default), offset scales, height formula, signed sum<total and the fn_1_1031B8 arguments match; retail is longer by dead stack copies of the vectors |
 | `auto/tu_07dc84.cpp` | `fn_1_7DC84` | 2596 | 0.0 | compared case by case (types 27-30, 43, 47 with sub-kinds 1/2/5, list filter, zero fill); retail inlines the angle block six times and keeps dead stack copies; sqrt is sqrtf, frsqrte expansion |
+| `auto/tu_07e75c.cpp` | `fn_1_7E988` | 1080 | 55.1 | compared case by case (kinds 1-9 to the four lists, element sizes and fields); retail copies the floats through FPRs, ours copies words |
