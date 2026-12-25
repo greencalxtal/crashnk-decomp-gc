@@ -11615,6 +11615,9 @@ main/twins/t_8011eedc.cpp:
 ig/ig_8011ef28.cpp:
 	.text       start:0x8011EF28 end:0x8011F838
 
+ig/ig_8011f838.cpp:
+	.text       start:0x8011F838 end:0x80120EEC
+
 main/twins/t_80120eec.cpp:
 	.text       start:0x80120EEC end:0x80120F14
 

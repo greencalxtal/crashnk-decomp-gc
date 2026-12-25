@@ -7504,3 +7504,10 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80194ffc.cpp` | `fn_80195734` | 168 | 15.5 | same arena reserve and 0x2000 word clear, with another unroll factor; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
 | `ig/ig_801210ac.cpp` | `fn_801210AC` | 240 | 99.6 | measured: 56 of 60 retail instructions equal, 2 differ in registers, 2 in operands; diffcheck same |
 | `ig/ig_801218f8.cpp` | `fn_801218F8` | 456 | 93.8 | measured: 104 of 114 retail instructions equal, 1 differ in registers, 4 in operands, 1 in opcode, 1 extra, 4 missing; diffcheck same |
+| `ig/ig_8011f838.cpp` | `fn_8011F838` | 1176 | 73.2 | paired-single prologue stops diffcheck; compared with asm: same calls, args, quad and uv tables, both ceil branches and loop bounds; differs in how the constant tables are stored and in registers |
+| `ig/ig_8011f838.cpp` | `fn_8011FCD0` | 1788 | 87.3 | diffcheck cannot run it (virtual calls); compared with asm in store order: same calls, arguments, ref assignments and field stores |
+| `ig/ig_8011f838.cpp` | `fn_801203CC` | 904 | 91.4 | measured: 194 of 226 retail instructions equal, 12 differ in registers, 13 in operands, 4 in opcode, 11 extra, 3 missing; diffcheck same |
+| `ig/ig_8011f838.cpp` | `fn_80120754` | 316 | 67.3 | diffcheck cannot run it; same two virtual calls, push/pop list and order as retail, straight-line; extra instructions are per-global address reloads |
+| `ig/ig_8011f838.cpp` | `fn_801209C8` | 136 | 87.2 | measured: 30 of 34 retail instructions equal, 2 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8011f838.cpp` | `fn_80120C0C` | 224 | 76.0 | straight-line, no branch missing: same seven calls and vectors (0.5,-0.5,0) and (0.5,0.5,1); shorter only because the constants are not loaded one by one from rodata |
+| `ig/ig_8011f838.cpp` | `fn_80120CEC` | 328 | 78.5 | measured: 30 of 82 retail instructions equal, 25 differ in registers, 14 in operands, 8 in opcode, 2 extra, 5 missing; diffcheck same |
