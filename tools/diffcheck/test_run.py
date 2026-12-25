@@ -128,4 +128,58 @@ assert run.Side(ro_img, rw_world, []).token(RO) == "str:hello world"
 blob = bytes(range(1, 17))
 rw_blob = NS(syms=[], code_end=base, local_ro=[], unit_rw=[(0x2000, 0x2010, blob)])
 assert run.Side(rw_blob, world, []).token(0x2000) == "rw:" + blob[:8].hex()
+# retail passing a constant that falls in our local data reads the same on our side
+L = run.image.LOCAL_BASE
+assert run.constants([("call", "f", "%08x" % (L + 1), "20000000", "str:a")]) == {L + 1}
+ours = run.Side(NS(syms=[], code_end=base, local_ro=[(L, L + 8, b"C0\0\0abcd")], unit_rw=[]), world, [])
+assert ours.token(L + 1) == "str:0"
+ours.plain = {L + 1}
+assert ours.token(L + 1) == "%08x" % (L + 1)
+# a string longer than one 16-byte chunk is still the same string in rodata and data
+long = b"a rather long diagnostic string\0"
+long_world = NS(syms=[], text=[], bss=[], rw=[], ro=[(RO, RO + len(long))], read=lambda v, n: long[v - RO:v - RO + n])
+long_img = NS(syms=[], code_end=base, local_ro=[], unit_rw=[(0x3000, 0x3000 + len(long), long)])
+assert run.Side(long_img, long_world, []).token(0x3000) == run.Side(ro_img, long_world, []).token(RO)
+# only trials in which retail alone faults are run again with lenient loads
+a = {(0, 0): ["X segv"], (0, 1): ["X segv"], (0, 2): ["X trap"]}
+assert run.retail_only_segv(a, {(0, 0): ["R"], (0, 1): ["X segv"], (0, 2): ["R"]}) == [(0, 0)]
+# -v shows the events around the first difference
+x = [("call", i) for i in range(100)]
+(_, ta), (_, tb) = run.trace_window(x, x[:70] + [("return",)])
+assert ta[0] == "... 60 equal events" and tb[-1] == ("return",) and x[70] in ta
+# the harness itself, on hand-assembled functions (needs the toolchain and qemu)
+if (run.ROOT / "build/compilers/GC/2.7/mwcceppc.exe").exists():
+    run.build_harness()
+    code, stub = run.image.CODE_BASE, run.image.CODE_BASE + 0x600
+
+    def out_byte(at, pc):  # byte = 0; callee(&byte); return byte
+        # r4 = -1 must not be written through (pointer + size wraps)
+        return [0x9421FFE0, 0x7C0802A6, 0x90010024, 0x38000000, 0x90010008, 0x38610000 | at, 0x3880FFFF,
+                0x48000001 | (stub - (pc + 28)), 0x88610000 | at, 0x80010024, 0x7C0803A6, 0x38210020, 0x4E800020]
+
+    funcs = [[0x80600000, 0x4E800020],  # lwz r3,0(0); blr
+             [0x3C807FFF, 0x7C8903A6, 0x42000000, 0x38600005, 0x4E800020],  # bdnz self
+             [0x3C807FFF, 0x3484FFFF, 0x4082FFFC, 0x38600006, 0x4E800020]]  # addic. r4; bne
+    funcs += [out_byte(8, code + 0x300), out_byte(9, code + 0x400)]
+    blocks = []
+    addrs = [code, code + 0x40, code + 0x80, code + 0x300, code + 0x400]
+    for addr, w in zip(addrs, funcs):
+        blocks.append((addr, 4 * len(w), 0, 0, struct.pack(">%dI" % len(w), *w)))
+    image = run.image
+    with tempfile.TemporaryDirectory() as d:
+        image.write_image(Path(d) / "world.img")
+        image.write_image(Path(d) / "u.img", maps=[(code, 0x1000, 7), (image.STACK_BASE, image.STACK_SIZE, 3)],
+                          blocks=blocks, stubs=[(stub, 2, 3)], funcs=addrs, code=[(code, 0x1000)],
+                          params=(0, 0, image.STACK_TOP, image.HEAP_LO, image.HEAP_SLOTS))
+
+        def returns(lenient):
+            lines, _ = run.run_side(run.qemu_path(), Path(d) / "world.img", Path(d) / "u.img", 8, 5, 400, lenient)
+            return {k: [x.split()[0] + " " + x.split()[1] for x in v if x[:1] in "RX"]
+                    for k, v in run.split_trials(lines).items()}
+
+        strict, lenient = returns(False), returns(True)
+    assert strict[0, 0] == ["X segv"] and lenient[0, 0] == ["R 00000000"]
+    assert strict[1, 0] == ["R 00000005"] and strict[2, 0] == ["R 00000006"]
+    bytes_read = [strict[3, t] for t in range(8)]
+    assert bytes_read == [strict[4, t] for t in range(8)] and bytes_read[0] != ["R 00000000"]
 print("diffcheck run self-check OK")
