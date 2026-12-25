@@ -7702,3 +7702,17 @@ near zero even for identical instruction sequences.
 | `auto/tu_126598.cpp` | `fn_1_126740` | 420 | 67.3 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; matrix is a 16-float local |
 | `auto/tu_126598.cpp` | `fn_1_1268E4` | 132 | 86.7 | measured: 30 of 33 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_126598.cpp` | `fn_1_126968` | 3332 | 76.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; record and colours copied with integer or looped moves, recolour and label rebuild are inlines |
+| `ig/ig_80031c14.cpp` | `fn_80031C14` | 140 | 96.7 | measured: 32 of 35 retail instructions equal, 2 differ in registers, 1 missing; diffcheck same |
+| `ig/ig_80031da4.cpp` | `fn_80031DA4` | 152 | 84.2 | measured: 31 of 38 retail instructions equal, 2 in operands, 1 extra, 5 missing; diffcheck same |
+| `ig/ig_80031f3c.cpp` | `fn_80031F3C` | 184 | 94.8 | measured: 33 of 46 retail instructions equal, 7 differ in registers, 4 in operands, 2 missing; diffcheck same |
+| `ig/ig_80032210.cpp` | `fn_80032210` | 140 | 83.7 | measured: 17 of 35 retail instructions equal, 13 differ in registers, 2 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800326e4.cpp` | `fn_80032AF8` | 3928 | 98.7 | measured: 735 of 982 retail instructions equal, 28 differ in registers, 207 in operands, 4 in opcode, 1 extra, 8 missing; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_800305CC` | 128 | 99.7 | measured: 31 of 32 retail instructions equal, 1 differ in registers; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_80030680` | 736 | 95.2 | Register allocation and block layout; compared branch by branch with the asm: symtab lookup, string table candidates next/prev/next2 (type 3, size != strSize), both error paths, both reads and the byte swap |
+| `ig/ig_80030594.cpp` | `fn_80030960` | 556 | 96.9 | measured: 127 of 139 retail instructions equal, 1 differ in registers, 7 in operands, 2 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_80030B8C` | 408 | 96.6 | measured: 77 of 102 retail instructions equal, 23 differ in registers, 2 in opcode; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_80030D58` | 184 | 92.8 | measured: 39 of 46 retail instructions equal, 3 differ in registers, 3 in operands, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_80031048` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_800310CC` | 332 | 99.9 | measured: 81 of 83 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80030594.cpp` | `fn_80031218` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
+| `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
