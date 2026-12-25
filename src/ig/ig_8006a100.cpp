@@ -21,7 +21,7 @@ extern "C" igU32 fn_8006A100(void) {
     void* obj = __nw__8igObjectFUlP12igMemoryPool(0x3C, 0);
     if (obj)
         obj = fn_8006A00C(obj);
-    igU32 value = obj ? *(igU32*)((igU8*)obj + lbl_802329D0->_390) : 0;
+    igU32 value = *(igU32*)((igU8*)obj + lbl_802329D0->_390); // retail loads before the null test
     if (!obj)
         return value;
 
