@@ -7587,3 +7587,24 @@ near zero even for identical instruction sequences.
 | `ig/ig_8010b12c.cpp` | `fn_8010BE08` | 1288 | 93.3 | compared with the asm: same four face cases, per-axis normalisation and texel copy; the 0.5 factors are read from the same .data words through lbl_80217D50 |
 | `ig/ig_8010c32c.cpp` | `fn_8010C32C` | 80 | 48.5 | retail keeps a never-executed store to address 4 (li r4,0 then an unconditional branch over it); the store of 0 and the __register_global_object call are the same |
 | `ig/ig_8010c580.cpp` | `fn_8010C580` | 1388 | 95.8 | compared with the asm: same 21 field writes with the same globals and offsets, then fn_80056738 and the store at meta+0x3C |
+| `ig/ig_80047888.cpp` | `fn_80047888` | 344 | 90.7 | measured: 69 of 86 retail instructions equal, 9 in operands, 8 missing; diffcheck same |
+| `ig/ig_80048064.cpp` | `fn_80048064` | 140 | 57.0 | measured: 12 of 35 retail instructions equal, 9 differ in registers, 5 in operands, 6 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_800481c8.cpp` | `fn_800481C8` | 160 | 74.6 | measured: 25 of 40 retail instructions equal, 9 in operands, 2 in opcode, 4 extra, 4 missing; diffcheck same |
+| `ig/ig_8004878c.cpp` | `fn_8004878C` | 164 | 63.2 | measured: 18 of 41 retail instructions equal, 9 differ in registers, 5 in operands, 6 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_8004878c.cpp` | `fn_80048874` | 548 | 93.8 | measured: 96 of 137 retail instructions equal, 6 differ in registers, 30 in operands, 2 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048B98` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048BC8` | 64 | 99.4 | measured: 14 of 16 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C08` | 64 | 99.4 | measured: 14 of 16 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C48` | 60 | 99.3 | measured: 13 of 15 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C84` | 80 | 89.0 | measured: 15 of 20 retail instructions equal, 4 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048CD4` | 996 | 56.0 | measured: 76 of 249 retail instructions equal, 93 differ in registers, 38 in operands, 21 in opcode, 56 extra, 21 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_800490B8` | 1144 | 61.2 | measured: 112 of 286 retail instructions equal, 82 differ in registers, 43 in operands, 26 in opcode, 60 extra, 23 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80049530` | 92 | 81.3 | measured: 15 of 23 retail instructions equal, 5 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_8004958C` | 96 | 82.1 | measured: 16 of 24 retail instructions equal, 5 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_800495EC` | 1360 | 63.3 | measured: 79 of 340 retail instructions equal, 152 differ in registers, 60 in operands, 41 in opcode, 70 extra, 8 missing; diffcheck same |
+| `ig/ig_80047354.cpp` | `fn_80047354` | 344 | 90.8 | register allocation and loop layout differ; same calls (slot 0x6C, fn_8006CC28, strncpy) and stores per branch: probe until slot -1 or matching key, status written to *out (diffcheck: segv, compared by asm) |
+| `ig/ig_80047354.cpp` | `fn_800474AC` | 136 | 73.9 | measured: 30 of 34 retail instructions equal, 4 extra, 4 missing; diffcheck same |
+| `ig/ig_80047354.cpp` | `fn_80047534` | 308 | 88.5 | measured: 36 of 77 retail instructions equal, 31 differ in registers, 3 in operands, 6 in opcode, 1 missing; diffcheck same |
+| `ig/ig_80047354.cpp` | `fn_8004768C` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
+| `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |

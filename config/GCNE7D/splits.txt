@@ -2015,8 +2015,14 @@ main/twins/t_80046f98.cpp:
 ig/ig_80046fa0.cpp:
 	.text       start:0x80046FA0 end:0x80047354
 
+ig/ig_80047354.cpp:
+	.text       start:0x80047354 end:0x80047878
+
 main/twins/t_80047878.cpp:
 	.text       start:0x80047878 end:0x80047888
+
+ig/ig_80047888.cpp:
+	.text       start:0x80047888 end:0x800479E0
 
 main/twins/t_800479e0.cpp:
 	.text       start:0x800479E0 end:0x80047A08
@@ -2026,6 +2032,9 @@ ig/igMeta_80047A08.cpp:
 
 main/twins/t_80047b2c.cpp:
 	.text       start:0x80047B2C end:0x80047B78
+
+ig/ig_80047b78.cpp:
+	.text       start:0x80047B78 end:0x80047D40
 
 main/twins/t_80047d40.cpp:
 	.text       start:0x80047D40 end:0x80047DB0
@@ -2051,11 +2060,17 @@ main/twins/t_80048008.cpp:
 main/twins/t_80048054.cpp:
 	.text       start:0x80048054 end:0x80048064
 
+ig/ig_80048064.cpp:
+	.text       start:0x80048064 end:0x800480F0
+
 main/twins/t_800480f0.cpp:
 	.text       start:0x800480F0 end:0x80048180
 
 main/twins/t_80048180.cpp:
 	.text       start:0x80048180 end:0x800481C8
+
+ig/ig_800481c8.cpp:
+	.text       start:0x800481C8 end:0x80048268
 
 main/twins/t_80048268.cpp:
 	.text       start:0x80048268 end:0x80048270
@@ -2071,6 +2086,9 @@ main/twins/t_800482b0.cpp:
 
 main/twins/t_800482d0.cpp:
 	.text       start:0x800482D0 end:0x80048310
+
+ig/ig_80048310.cpp:
+	.text       start:0x80048310 end:0x800483D4
 
 main/twins/t_800483d4.cpp:
 	.text       start:0x800483D4 end:0x800483FC
@@ -2096,8 +2114,14 @@ main/twins/t_80048730.cpp:
 main/twins/t_8004877c.cpp:
 	.text       start:0x8004877C end:0x8004878C
 
+ig/ig_8004878c.cpp:
+	.text       start:0x8004878C end:0x80048AB0
+
 main/twins/t_80048ab0.cpp:
 	.text       start:0x80048AB0 end:0x80048AC0
+
+ig/ig_80048ac0.cpp:
+	.text       start:0x80048AC0 end:0x80048B18
 
 main/twins/t_80048b18.cpp:
 	.text       start:0x80048B18 end:0x80048B20
@@ -2110,6 +2134,9 @@ main/twins/t_80048b3c.cpp:
 
 main/twins/t_80048b7c.cpp:
 	.text       start:0x80048B7C end:0x80048B98
+
+ig/ig_80048b98.cpp:
+	.text       start:0x80048B98 end:0x80049B3C
 
 main/twins/t_8004a214.cpp:
 	.text       start:0x8004A214 end:0x8004A224
