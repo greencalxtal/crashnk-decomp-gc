@@ -6866,6 +6866,7 @@ rel/rel_d2f08.cpp:
 
 rel/rel_d2f48.cpp:
 	.text       start:0x000D2F48 end:0x000D3090
+	.rodata     start:0x00015658 end:0x00015660
 
 rel/twins/t_0d3090.cpp:
 	.text       start:0x000D3090 end:0x000D30E8
@@ -6971,6 +6972,7 @@ rel/twins/t_0d4ca8.cpp:
 
 rel/rel_d4cd8.cpp:
 	.text       start:0x000D4CD8 end:0x000D4E18
+	.rodata     start:0x000156D8 end:0x000156E0
 
 rel/twins/t_0d4e18.cpp:
 	.text       start:0x000D4E18 end:0x000D4E70
@@ -7194,6 +7196,7 @@ rel/twins/t_0df28c.cpp:
 
 rel/rel_df2bc.cpp:
 	.text       start:0x000DF2BC end:0x000DF3EC
+	.rodata     start:0x000157D0 end:0x000157D8
 
 rel/twins/t_0df3ec.cpp:
 	.text       start:0x000DF3EC end:0x000DF444
