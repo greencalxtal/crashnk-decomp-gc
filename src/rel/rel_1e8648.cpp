@@ -50,7 +50,6 @@ static inline void set(Point1E8648* p, f32 x, f32 y, f32 z) {
     p->z = z;
 }
 
-#pragma fp_contract off
 extern "C" void fn_1_1E8648() {
     Grid1E8648* grid = &lbl_1_bss_56BA8;
     f32 zero = lbl_1_rodata_173AC;
@@ -77,7 +76,13 @@ extern "C" void fn_1_1E8648() {
         Point1E8648* d = &grid->direction[k];
         set(d, p->x - lbl_1_rodata_173B4, p->y - lbl_1_rodata_173B4, p->z - lbl_1_rodata_173AC);
         if (d->x != lbl_1_rodata_173AC || d->y != lbl_1_rodata_173AC || d->z != lbl_1_rodata_173AC) {
-            f32 scale = lbl_1_rodata_173C8 / sqrtf(d->x * d->x + d->y * d->y + d->z * d->z);
+            // separate statements: retail does not fuse these multiply-adds
+            f32 xx = d->x * d->x;
+            f32 yy = d->y * d->y;
+            f32 zz = d->z * d->z;
+            f32 sum = xx + yy;
+            sum = zz + sum;
+            f32 scale = lbl_1_rodata_173C8 / sqrtf(sum);
             d->x *= scale;
             d->y *= scale;
             d->z *= scale;
@@ -86,11 +91,15 @@ extern "C" void fn_1_1E8648() {
         rel.x = p->x - lbl_1_rodata_173B4;
         rel.y = p->y - lbl_1_rodata_173B4;
         rel.z = p->z - lbl_1_rodata_173AC;
-        grid->length[k] = sqrtf(rel.x * rel.x + rel.y * rel.y + rel.z * rel.z);
+        f32 xx = rel.x * rel.x;
+        f32 yy = rel.y * rel.y;
+        f32 zz = rel.z * rel.z;
+        f32 sum = xx + yy;
+        sum = zz + sum;
+        grid->length[k] = sqrtf(sum);
         grid->longest = grid->length[k] > grid->longest ? grid->length[k] : grid->longest;
     }
 }
-#pragma fp_contract reset
 
 struct Owner1E8954 {
     u8 pad0[0x20];

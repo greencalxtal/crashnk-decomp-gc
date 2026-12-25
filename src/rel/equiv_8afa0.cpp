@@ -291,7 +291,6 @@ void fn_1_8B78C(void* obj, void* q) {
 
 // Copy the vector at +0x70 from the body at +0x94 into +0x70/+0x80 and
 // normalise +0x80 (length kept at +0x90).
-#pragma fp_contract off
 void fn_1_8B7D0(void* o) {
     void* body = PTR(o, 0x94);
     F32(o, 0x70) = F32(body, 0x70);
@@ -302,8 +301,12 @@ void fn_1_8B7D0(void* o) {
     F32(o, 0x84) = F32(o, 0x74);
     F32(o, 0x88) = F32(o, 0x78);
     F32(o, 0x8C) = F32(o, 0x7C);
-    f32 x = F32(o, 0x80), y = F32(o, 0x84), z = F32(o, 0x88);
-    f32 len = z * z + (x * x + y * y);
+    // separate statements: retail does not fuse these multiply-adds
+    f32 xx = F32(o, 0x80) * F32(o, 0x80);
+    f32 yy = F32(o, 0x84) * F32(o, 0x84);
+    f32 zz = F32(o, 0x88) * F32(o, 0x88);
+    f32 len = xx + yy;
+    len = zz + len;
     if (len > lbl_1_rodata_14AD0) {
         len = sqrtf(len);
     }
@@ -323,7 +326,6 @@ void fn_1_8B7D0(void* o) {
         F32(o, 0x8C) = F32(o, 0x7C);
     }
 }
-#pragma fp_contract reset
 
 // Set the body's matrix (+0x40, +0x50..+0x5C) from `m`, rebuild the
 // transform at +0xE0 and refresh the object basis vectors.
