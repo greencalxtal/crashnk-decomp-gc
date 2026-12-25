@@ -35,7 +35,7 @@ typedef void (*VCallV)(void* self);
 #define VCALL_S(o, slot) ((VCallS)PTR(o, slot))
 #define VCALL_V(o, slot) ((VCallV)PTR(o, slot))
 
-typedef s32 (*HandleFn)(void** h, s32 id);
+typedef s32 (*HandleFn)(void* obj, void** h, s32 id);
 
 extern "C" {
 extern void* lbl_1_bss_730;
@@ -44,21 +44,21 @@ extern void* lbl_1_bss_27C0;
 extern u32 lbl_1_bss_967C;
 
 void** fn_1_136A10(void* alloc, s32 mode);
-s32 fn_1_61418(void** h, s32 id);
-s32 fn_1_BEB44(void** h, s32 id);
-s32 fn_1_BC188(void** h, s32 id);
-s32 fn_1_BA1F8(void** h, s32 id);
-s32 fn_1_BB554(void** h, s32 id);
-s32 fn_1_BD76C(void** h, s32 id);
-s32 fn_1_D2D08(void** h, s32 id);
-s32 fn_1_D4568(void** h, s32 id);
-s32 fn_1_D3588(void** h, s32 id);
-s32 fn_1_D5224(void** h, s32 id);
-s32 fn_1_DC5E8(void** h, s32 id);
-s32 fn_1_DEA24(void** h, s32 id);
-s32 fn_1_DFF6C(void** h, s32 id);
-s32 fn_1_DF81C(void** h, s32 id);
-s32 fn_1_CF18C(void** h, s32 id);
+s32 fn_1_61418(void* obj, void** h, s32 id);
+s32 fn_1_BEB44(void* obj, void** h, s32 id);
+s32 fn_1_BC188(void* obj, void** h, s32 id);
+s32 fn_1_BA1F8(void* obj, void** h, s32 id);
+s32 fn_1_BB554(void* obj, void** h, s32 id);
+s32 fn_1_BD76C(void* obj, void** h, s32 id);
+s32 fn_1_D2D08(void* obj, void** h, s32 id);
+s32 fn_1_D4568(void* obj, void** h, s32 id);
+s32 fn_1_D3588(void* obj, void** h, s32 id);
+s32 fn_1_D5224(void* obj, void** h, s32 id);
+s32 fn_1_DC5E8(void* obj, void** h, s32 id);
+s32 fn_1_DEA24(void* obj, void** h, s32 id);
+s32 fn_1_DFF6C(void* obj, void** h, s32 id);
+s32 fn_1_DF81C(void* obj, void** h, s32 id);
+s32 fn_1_CF18C(void* obj, void** h, s32 id);
 s32 fn_1_29130(void* mem, void** h, s32 idx);
 s32 fn_1_2A6F4(void* mem, void** h, s32 idx);
 s32 fn_1_2C544(u32 self, u8 mode, u32 id);
@@ -135,7 +135,7 @@ extern "C" void fn_1_2768C(void* unused, u32 id) {
 static s32 request(void** h, s32 size, HandleFn worker, s32 id) {
     s32 r = VCALL_S(*h, 0x1C)(h, size);
     if (r != 0) {
-        r = worker(h, id);
+        r = worker((void*)r, h, id);
     }
     return r;
 }
@@ -241,7 +241,7 @@ extern "C" s32 fn_1_27BA0(void* unused, u8 arg1, u32 arg2) {
         return r;
     default:
         if (lbl_1_bss_967C != 0) {
-            return fn_1_2C544(lbl_1_bss_967C, arg1, arg2);
+            return fn_1_2C544(lbl_1_bss_967C, arg1, idx);
         }
         return 0;
     }
