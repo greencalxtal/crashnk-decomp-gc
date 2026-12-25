@@ -8023,3 +8023,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013cacc.cpp` | `fn_8013CB60` | 212 | 5.4 | same min/else-max scan from element 0, scale=max-min and call to fn_8013CACC |
 | `ig/ig_8013cacc.cpp` | `fn_8013CC34` | 176 | 36.5 | measured: 18 of 44 retail instructions equal, 6 differ in registers, 3 in operands, 14 in opcode, 3 extra, 3 missing; diffcheck same |
 | `ig/ig_8013cacc.cpp` | `fn_8013CCE4` | 248 | 3.8 | same min/else-max scan over 4 components, scale=max-min and call to fn_8013CC34 |
+| `cri/cri_801c5eec.cpp` | `fn_801C5EEC` | 16904 | 69.8 | measured: 429 of 4226 retail instructions equal, 2807 differ in registers, 289 in operands, 302 in opcode, 263 extra, 399 missing; diffcheck same |

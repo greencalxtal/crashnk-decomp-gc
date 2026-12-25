@@ -1,0 +1,799 @@
+// cri unit .text 0x801C5EEC-0x801CA0F4
+// CRI MPS/GC bitstream decoder, sibling of fn_801C1CBC (cri_801c1cbc.cpp, which
+// documents the two argument layouts). Differences: the leading decode is the
+// MPEG DC form (byte table at ctx+0x2c: size in the high nibble, code length in
+// the low one), there is no early return and no 32..39 preamble.
+// Flags: cflags_engine in configure.py (GC/2.7).
+
+#ifdef __MWERKS__
+#pragma always_inline on  // retail expands the helpers in every case body
+#endif
+
+extern "C" {
+extern float lbl_801EBC40;
+}
+
+static inline int wordAt(const void* base, int off) {
+    return *(const int*)((const char*)base + off);
+}
+static inline void setWord(void* base, int off, int value) {
+    *(int*)((char*)base + off) = value;
+}
+static inline void* ptrAt(void* base, int off) {
+    return *(void**)((char*)base + off);
+}
+static inline int halfAtByteOff(const void* table, int off) {
+    return *(const short*)((const char*)table + off);
+}
+
+// PowerPC srw takes six bits of the shift amount; 32..63 give zero. Only the
+// two table-driven amounts need it, every other shift here is below 32.
+static inline unsigned int srw32(unsigned int v, int n) {
+    return (n & 32) ? 0 : v >> (n & 31);
+}
+
+// The inline (escape) form: a 6-bit cursor offset, then a signed value byte.
+// When its low 7 bits are zero the next 8 stream bits extend the value
+// (0x1C bits consumed instead of 0x14). `w` is the doubled peek word.
+static inline void decodeEscape(void* ctx, unsigned int w) {
+    int field = (int)((w >> 11) & 0xFFFFu) >> 2;
+    int bitsToConsume = 0x14;
+    int value = (signed char)field;
+    setWord(ctx, 0, (signed char)(field >> 8));
+    if ((value & 0x7F) == 0) {
+        bitsToConsume = 0x1C;
+        value = (value << 1) | (int)((w >> 5) & 0xFFu);
+    }
+    setWord(ctx, 0xC, bitsToConsume);
+    setWord(ctx, 8, value < 0 ? 1 : 0);
+    setWord(ctx, 4, value < 0 ? -value : value);
+}
+
+struct BitReader {
+    unsigned int left;
+    unsigned int next;
+    int bits;
+    unsigned int* ptr;
+};
+
+// Consume k bits: shift the remaining bits of `left` out, pulling in
+// `next` (and the following word) once a whole word is consumed.
+static inline void refillBits(BitReader* reader, int k) {
+    reader->bits += k;
+    if (reader->bits >= 32) {
+        reader->bits -= 32;
+        reader->left = reader->next << reader->bits;
+        reader->next = *reader->ptr++;
+    } else {
+        reader->left = reader->left << k;
+    }
+}
+
+// One fixed-parameter coefficient: index stored at ctx+0x14, value
+// floatTable[index] * oddified-signed scaled product.
+static inline void emitStatic(void* bs, void* ctx, int index, int factor, int negated) {
+    int scaled;
+    setWord(ctx, 0x14, index);
+    scaled = wordAt(ctx, 0x24) * factor;
+    scaled *= ((const unsigned char*)ptrAt(ctx, 0x20))[index];
+    scaled = (scaled >> 4) - 1;
+    scaled |= 1;
+    if (negated) {
+        scaled = -scaled;
+    }
+    ((float*)ptrAt(ctx, 0x1C))[index] = ((const float*)ptrAt(bs, 0x34))[index] * (float)scaled;
+}
+
+// The single-coefficient form the variable-bit opcodes use: the cursor
+// first advances by the decoded offset at ctx+0x00, and the product is
+// ((decodedValue << 1) * scale) * table[index], negated when the sign
+// flag at ctx+0x08 is set.
+static inline void emitDynamic(void* bs, void* ctx, unsigned char** cursor) {
+    int index;
+    int scaled;
+    *cursor += wordAt(ctx, 0);
+    index = (signed char)(*cursor)[1];
+    *cursor += 1;
+    setWord(ctx, 0x14, index);
+    scaled = (wordAt(ctx, 4) << 1) * wordAt(ctx, 0x24);
+    scaled *= ((const unsigned char*)ptrAt(ctx, 0x20))[index];
+    scaled = (scaled >> 4) - 1;
+    scaled |= 1;
+    if (wordAt(ctx, 8) != 0) {
+        scaled = -scaled;
+    }
+    ((float*)ptrAt(ctx, 0x1C))[index] = ((const float*)ptrAt(bs, 0x34))[index] * (float)scaled;
+}
+
+extern "C" int fn_801C5EEC(void* bs, void* ctx) {
+    BitReader bits;
+    unsigned char* cursor;
+    unsigned int peekWord;
+    int opcode;
+
+    bits.bits = wordAt(bs, 8);
+    bits.left = (unsigned int)wordAt(bs, 0);
+    bits.next = (unsigned int)wordAt(bs, 4);
+    bits.ptr = (unsigned int*)ptrAt(bs, 0xC);
+
+    {
+        // Leading decode: DC size and code length from the top 10 bits, then
+        // `size` differential bits, added into the predictor at ctx+0x28.
+        unsigned int peek = bits.left;
+        unsigned int code;
+        int size;
+        int length;
+        int delta;
+        int* accumulator;
+        int total;
+
+        if (bits.bits != 0) {
+            peek |= bits.next >> (32 - bits.bits);
+        }
+        code = ((const unsigned char*)ptrAt(ctx, 0x2C))[peek >> 22];
+        size = (int)(code >> 4);
+        length = (int)(code & 15);
+        delta = size;
+        if (size != 0) {
+            int value = (int)(((unsigned int)((int)(peek << length) >> 1)) ^ 0x80000000u);
+            length += size;
+            delta = (int)((unsigned int)value >> 31) + (value >> (31 - size));
+        }
+        refillBits(&bits, length);
+        accumulator = (int*)ptrAt(ctx, 0x28);
+        total = *accumulator + delta;
+        *accumulator = total;
+        ((float*)ptrAt(ctx, 0x1C))[0] = lbl_801EBC40 * (float)total;
+        setWord(ctx, 0x10, 0);
+        setWord(ctx, 0x14, 0);
+    }
+
+    cursor = (unsigned char*)ptrAt(bs, 0x2C);
+
+    for (;;) {
+        if (bits.bits == 0) {
+            peekWord = bits.left;
+        } else {
+            peekWord = bits.left | (bits.next >> (32 - bits.bits));
+        }
+        opcode = (int)(peekWord >> 24);
+        if ((unsigned int)opcode > 255) {
+            break;
+        }
+        switch (opcode) {
+        case 0: {
+            // Variable-length form: the low bits of the doubled peek
+            // word select one of four halfword tables (bits consumed
+            // 14..17); the chosen entry splits into a cursor offset
+            // (low byte) and a value byte, and the field's low bit is
+            // the sign flag.
+            unsigned int w = peekWord << 1;
+            int entry;
+            int sign;
+            if ((w >> 24) != 0) {
+                unsigned int field = w >> 19;
+                setWord(ctx, 0xC, 14);
+                entry = halfAtByteOff(ptrAt(bs, 0x1C), (int)(field & ~1u));
+                sign = (int)(field & 1u);
+            } else if ((w & 0x800000u) != 0) {
+                unsigned int field = (w >> 18) & 0x1Fu;
+                setWord(ctx, 0xC, 15);
+                entry = halfAtByteOff(ptrAt(bs, 0x20), (int)(field & ~1u));
+                sign = (int)(field & 1u);
+            } else if ((w & 0x400000u) != 0) {
+                unsigned int field = (w >> 17) & 0x1Fu;
+                setWord(ctx, 0xC, 16);
+                entry = halfAtByteOff(ptrAt(bs, 0x24), (int)(field & ~1u));
+                sign = (int)(field & 1u);
+            } else {
+                unsigned int field = (w >> 16) & 0x1Fu;
+                setWord(ctx, 0xC, 17);
+                entry = halfAtByteOff(ptrAt(bs, 0x28), (int)(field & ~1u));
+                sign = (int)(field & 1u);
+            }
+            setWord(ctx, 0, entry & 0xFF);
+            setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
+            setWord(ctx, 8, sign);
+            refillBits(&bits, wordAt(ctx, 0xC));
+            emitDynamic(bs, ctx, &cursor);
+            break;
+        }
+        case 1: {
+            // 13 bits: 11-bit table index at bits 20..30, sign bit 19.
+            int entry;
+            setWord(ctx, 0xC, 13);
+            entry = halfAtByteOff(ptrAt(bs, 0x18), (int)(((peekWord >> 20) & 0x7FFu) << 1));
+            setWord(ctx, 0, entry & 0xFF);
+            setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
+            setWord(ctx, 8, (int)((peekWord >> 19) & 1u));
+            refillBits(&bits, 13);
+            emitDynamic(bs, ctx, &cursor);
+            break;
+        }
+        case 2:
+        case 3: {
+            // 11 bits: 9-bit table index at bits 22..30, sign bit 21.
+            int entry;
+            setWord(ctx, 0xC, 11);
+            entry = halfAtByteOff(ptrAt(bs, 0x14), (int)(((peekWord >> 22) & 0x1FFu) << 1));
+            setWord(ctx, 0, entry & 0xFF);
+            setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
+            setWord(ctx, 8, (int)((peekWord >> 21) & 1u));
+            refillBits(&bits, 11);
+            emitDynamic(bs, ctx, &cursor);
+            break;
+        }
+        case 4:
+        case 5:
+        case 6:
+        case 7: {
+            decodeEscape(ctx, peekWord << 1);
+            refillBits(&bits, wordAt(ctx, 0xC));
+            emitDynamic(bs, ctx, &cursor);
+            break;
+        }
+        case 252:
+        case 253:
+        case 255:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 1);
+            refillBits(&bits, 6);
+            break;
+        case 248:
+        case 249:
+        case 251:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 0);
+            refillBits(&bits, 6);
+            break;
+        case 238:
+        case 239:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 236:
+        case 237:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 235:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 234:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 233:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 1);
+            refillBits(&bits, 8);
+            break;
+        case 232:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 0);
+            refillBits(&bits, 8);
+            break;
+        case 224:
+        case 225:
+        case 226:
+        case 227:
+        case 228:
+        case 229:
+        case 230:
+        case 231:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 2, 1);
+            refillBits(&bits, 3);
+            break;
+        case 220:
+        case 221:
+        case 223:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 1);
+            refillBits(&bits, 6);
+            break;
+        case 216:
+        case 217:
+        case 219:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 0);
+            refillBits(&bits, 6);
+            break;
+        case 206:
+        case 207:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 204:
+        case 205:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 203:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 202:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 201:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 1);
+            refillBits(&bits, 8);
+            break;
+        case 200:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 0);
+            refillBits(&bits, 8);
+            break;
+        case 192:
+        case 193:
+        case 194:
+        case 195:
+        case 196:
+        case 197:
+        case 198:
+        case 199:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 2, 0);
+            refillBits(&bits, 3);
+            break;
+        case 126:
+        case 127:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 124:
+        case 125:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 119:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 118:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 112:
+        case 113:
+        case 114:
+        case 115:
+        case 116:
+        case 117:
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 1);
+            refillBits(&bits, 4);
+            break;
+        case 110:
+        case 111:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 108:
+        case 109:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 103:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 102:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 96:
+        case 97:
+        case 98:
+        case 99:
+        case 100:
+        case 101:
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 0);
+            refillBits(&bits, 4);
+            break;
+        case 95:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 94:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 88:
+        case 89:
+        case 90:
+        case 91:
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 1);
+            refillBits(&bits, 5);
+            break;
+        case 87:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 86:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 80:
+        case 81:
+        case 82:
+        case 83:
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 2, 0);
+            refillBits(&bits, 5);
+            break;
+        case 79:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 78:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 1);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 72:
+        case 73:
+        case 74:
+        case 75:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 4, 1);
+            refillBits(&bits, 5);
+            break;
+        case 71:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 70:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 0);
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 64:
+        case 65:
+        case 66:
+        case 67:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 4, 0);
+            refillBits(&bits, 5);
+            break;
+        case 60:
+        case 61:
+        case 63:
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 1);
+            refillBits(&bits, 6);
+            break;
+        case 56:
+        case 57:
+        case 59:
+            emitStatic(bs, ctx, (signed char)*(cursor += 4), 2, 0);
+            refillBits(&bits, 6);
+            break;
+        case 52:
+        case 53:
+        case 55:
+            emitStatic(bs, ctx, (signed char)*(cursor += 5), 2, 1);
+            refillBits(&bits, 6);
+            break;
+        case 48:
+        case 49:
+        case 51:
+            emitStatic(bs, ctx, (signed char)*(cursor += 5), 2, 0);
+            refillBits(&bits, 6);
+            break;
+        case 44:
+        case 45:
+        case 47:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 6, 1);
+            refillBits(&bits, 6);
+            break;
+        case 40:
+        case 41:
+        case 43:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 6, 0);
+            refillBits(&bits, 6);
+            break;
+        case 32:
+        case 33:
+        case 34:
+        case 35:
+        case 36:
+        case 37:
+        case 38:
+        case 39: {
+            // A word-table entry (7-bit index from the doubled peek
+            // word) whose low byte is the cursor offset. Offset 0x40
+            // switches to the inline escape form of the
+            // opcodes 4..7 case; otherwise the entry's top half is the
+            // bit count, its middle byte the value, and the sign flag
+            // is the stream bit just past the consumed field.
+            unsigned int w = peekWord << 1;
+            int entry = ((const int*)ptrAt(bs, 0x10))[(w >> 25) & 0x7Fu];
+            int offset = entry & 0xFF;
+            setWord(ctx, 0, offset);
+            if (offset == 0x40) {
+                decodeEscape(ctx, w);
+            } else {
+                int bitsToConsume = (int)((unsigned int)entry >> 16);
+                setWord(ctx, 0xC, bitsToConsume);
+                setWord(ctx, 4, (signed char)(((unsigned int)entry >> 8) & 0xFF));
+                setWord(ctx, 8, (int)(srw32(w, 0x21 - bitsToConsume) & 1u));
+            }
+            refillBits(&bits, wordAt(ctx, 0xC));
+            emitDynamic(bs, ctx, &cursor);
+            break;
+        }
+        case 30:
+        case 31:
+            emitStatic(bs, ctx, (signed char)*(cursor += 6), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 28:
+        case 29:
+            emitStatic(bs, ctx, (signed char)*(cursor += 6), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 26:
+        case 27:
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 1);
+            refillBits(&bits, 7);
+            break;
+        case 24:
+        case 25:
+            emitStatic(bs, ctx, (signed char)*(cursor += 2), 4, 0);
+            refillBits(&bits, 7);
+            break;
+        case 22:
+        case 23:
+            emitStatic(bs, ctx, (signed char)*(cursor += 7), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 20:
+        case 21:
+            emitStatic(bs, ctx, (signed char)*(cursor += 7), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 18:
+        case 19:
+            emitStatic(bs, ctx, (signed char)*(cursor += 8), 2, 1);
+            refillBits(&bits, 7);
+            break;
+        case 16:
+        case 17:
+            emitStatic(bs, ctx, (signed char)*(cursor += 8), 2, 0);
+            refillBits(&bits, 7);
+            break;
+        case 15:
+            emitStatic(bs, ctx, (signed char)*(cursor += 9), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 14:
+            emitStatic(bs, ctx, (signed char)*(cursor += 9), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 13:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 8, 1);
+            refillBits(&bits, 8);
+            break;
+        case 12:
+            emitStatic(bs, ctx, (signed char)*(cursor += 1), 8, 0);
+            refillBits(&bits, 8);
+            break;
+        case 11:
+            emitStatic(bs, ctx, (signed char)*(cursor += 10), 2, 1);
+            refillBits(&bits, 8);
+            break;
+        case 10:
+            emitStatic(bs, ctx, (signed char)*(cursor += 10), 2, 0);
+            refillBits(&bits, 8);
+            break;
+        case 9:
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 4, 1);
+            refillBits(&bits, 8);
+            break;
+        case 8:
+            emitStatic(bs, ctx, (signed char)*(cursor += 3), 4, 0);
+            refillBits(&bits, 8);
+            break;
+        case 254:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            refillBits(&bits, 8);
+            goto done;
+        case 250:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            refillBits(&bits, 8);
+            goto done;
+        case 240:
+        case 241:
+        case 242:
+        case 243:
+        case 244:
+        case 245:
+        case 246:
+        case 247:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 1);
+            refillBits(&bits, 5);
+            goto done;
+        case 222:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            refillBits(&bits, 8);
+            goto done;
+        case 218:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            refillBits(&bits, 8);
+            goto done;
+        case 208:
+        case 209:
+        case 210:
+        case 211:
+        case 212:
+        case 213:
+        case 214:
+        case 215:
+            emitStatic(bs, ctx, (signed char)cursor[1], 2, 0);
+            refillBits(&bits, 5);
+            goto done;
+        case 128:
+        case 129:
+        case 130:
+        case 131:
+        case 132:
+        case 133:
+        case 134:
+        case 135:
+        case 136:
+        case 137:
+        case 138:
+        case 139:
+        case 140:
+        case 141:
+        case 142:
+        case 143:
+        case 144:
+        case 145:
+        case 146:
+        case 147:
+        case 148:
+        case 149:
+        case 150:
+        case 151:
+        case 152:
+        case 153:
+        case 154:
+        case 155:
+        case 156:
+        case 157:
+        case 158:
+        case 159:
+        case 160:
+        case 161:
+        case 162:
+        case 163:
+        case 164:
+        case 165:
+        case 166:
+        case 167:
+        case 168:
+        case 169:
+        case 170:
+        case 171:
+        case 172:
+        case 173:
+        case 174:
+        case 175:
+        case 176:
+        case 177:
+        case 178:
+        case 179:
+        case 180:
+        case 181:
+        case 182:
+        case 183:
+        case 184:
+        case 185:
+        case 186:
+        case 187:
+        case 188:
+        case 189:
+        case 190:
+        case 191:
+            refillBits(&bits, 2);
+            goto done;
+        case 120:
+        case 121:
+        case 122:
+        case 123:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 1);
+            refillBits(&bits, 6);
+            goto done;
+        case 104:
+        case 105:
+        case 106:
+        case 107:
+            emitStatic(bs, ctx, (signed char)cursor[2], 2, 0);
+            refillBits(&bits, 6);
+            goto done;
+        case 92:
+        case 93:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 1);
+            refillBits(&bits, 7);
+            goto done;
+        case 84:
+        case 85:
+            emitStatic(bs, ctx, (signed char)cursor[3], 2, 0);
+            refillBits(&bits, 7);
+            goto done;
+        case 76:
+        case 77:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 1);
+            refillBits(&bits, 7);
+            goto done;
+        case 68:
+        case 69:
+            emitStatic(bs, ctx, (signed char)cursor[1], 4, 0);
+            refillBits(&bits, 7);
+            goto done;
+        case 62:
+            emitStatic(bs, ctx, (signed char)cursor[4], 2, 1);
+            refillBits(&bits, 8);
+            goto done;
+        case 58:
+            emitStatic(bs, ctx, (signed char)cursor[4], 2, 0);
+            refillBits(&bits, 8);
+            goto done;
+        case 54:
+            emitStatic(bs, ctx, (signed char)cursor[5], 2, 1);
+            refillBits(&bits, 8);
+            goto done;
+        case 50:
+            emitStatic(bs, ctx, (signed char)cursor[5], 2, 0);
+            refillBits(&bits, 8);
+            goto done;
+        case 46:
+            emitStatic(bs, ctx, (signed char)cursor[1], 6, 1);
+            refillBits(&bits, 8);
+            goto done;
+        case 42:
+            emitStatic(bs, ctx, (signed char)cursor[1], 6, 0);
+            refillBits(&bits, 8);
+            goto done;
+        }
+    }
+
+done:
+    setWord(bs, 0, (int)bits.left);
+    setWord(bs, 4, (int)bits.next);
+    setWord(bs, 8, bits.bits);
+    setWord(bs, 0xC, (int)(unsigned int*)bits.ptr);
+    {
+        int result = wordAt(ctx, 0x14);
+        if (result != wordAt(ctx, 0x10)) {
+            result = -result;
+        }
+        setWord(ctx, 0x14, result);
+        return result;
+    }
+}

@@ -15977,6 +15977,9 @@ cri/cri_801bd824.cpp:
 cri/cri_801c1cbc.cpp:
 	.text       start:0x801C1CBC end:0x801C5EEC
 
+cri/cri_801c5eec.cpp:
+	.text       start:0x801C5EEC end:0x801CA0F4
+
 cri/cri_801ca0f4.cpp:
 	.text       start:0x801CA0F4 end:0x801CB2DC
 
