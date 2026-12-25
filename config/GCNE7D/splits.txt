@@ -4028,6 +4028,9 @@ main/twins/t_8006b46c.cpp:
 main/twins/t_8006b4b8.cpp:
 	.text       start:0x8006B4B8 end:0x8006B4D8
 
+ig/ig_8006b4d8.cpp:
+	.text       start:0x8006B4D8 end:0x8006B514
+
 main/twins/t_8006b514.cpp:
 	.text       start:0x8006B514 end:0x8006B524
 
