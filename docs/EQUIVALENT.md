@@ -232,7 +232,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8005AA98.cpp` | `fn_8005AA98` | 788 | 77.5 | container get-or-create: same calls, refcount blocks, grow guard and match loop; retail keeps the list ref in a stack slot (inlined `igRef`) and colours the saved registers differently, and the 0xE0 frame area of the TU family is absent |
 | `ig/igMeta_80055CDC.cpp` | `fn_80055CDC` | 448 | 90.0 | meta field-set registration: same call order, indices and flag stores; GC/2.7 colours the object/count registers differently and schedules the flag stores apart |
 | `ig/igMeta_80055CDC.cpp` | `fn_80055E9C` | 92 | 78.8 | lazy singleton of a built map; same guard, builder arguments and store, GC/2.7 materialises the two global bases in a different order |
-| `ig/igMeta_80055CDC.cpp` | `fn_80055EF8` | 184 | 70.6 | reference copy into an out slot; same addRef/release sequence, GC/2.7 keeps the temporary in a register where retail keeps it in a stack slot |
+| `ig/igMeta_80055CDC.cpp` | `fn_80055EF8` | 184 | 78.78 | reference copy into an out slot; same addRef/release sequence, GC/2.7 keeps the temporary in a register where retail keeps it in a stack slot |
 | `ig/igMeta_8005606C.cpp` | `fn_8005606C` | 320 | 98.4 | meta object constructor: same vtable store, field zeroing, empty-string intern/release and defaults; GC/2.7 colours the object/string registers differently |
 | `ig/igMeta_8005606C.cpp` | `fn_800561D8` | 244 | 86.6 | instantiate-from-meta: same flag guard, hook recursion, abstract test, factory branches and registration; register allocation differs |
 | `ig/igMeta_8005606C.cpp` | `fn_800562CC` | 196 | 83.3 | the same instantiate path without the global-settings branch; register allocation and the vtable call setup differ |
