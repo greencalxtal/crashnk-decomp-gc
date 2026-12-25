@@ -17,7 +17,7 @@ typedef void (*FnObjPtr)(void*, void*);
 typedef void (*FnMix)(void*, void*, void*, f32);
 
 extern "C" {
-void* fn_1_120B18(void* result, void* object, void* arg);
+void* fn_1_120B18(void* result, void* object, f32* dims);
 void fn_1_120830(void* self, f32* v);
 void* fn_1_1240E4(void* self, f32* v, s32 idx);
 void* fn_1_11C7B0(void* owner, void* a, void* b);

@@ -3,11 +3,10 @@
 //@ group: fn_1_1C4154
 //@ reference: fn_1_1C4154
 // 196 B, 2 copies. Registration into the +0x90 array with count at +0x94:
-// the id comes from the engine call that receives all seven register
-// arguments; the array is scanned downward from count-1 remembering the
-// lowest empty slot, an equal id returns at once, and the id either fills
-// that slot or is appended while the count is below 0x10000. The two stack
-// arguments are copied to dead locals.
+// the id comes from the engine call that receives all the arguments (seven in
+// r4-r10, two on the stack); the array is scanned downward from count-1
+// remembering the lowest empty slot, an equal id returns at once, and the id
+// either fills that slot or is appended while the count is below 0x10000.
 #include "rel/twins.h"
 
 struct Eq1C4154Self {
@@ -17,12 +16,12 @@ struct Eq1C4154Self {
 };
 
 extern "C" {
-extern u32 fn_8004EBEC(void* self, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
+extern u32 fn_8004EBEC(void* self, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, u32 i);
 }
 
 extern "C" void fn_1_1C4154(Eq1C4154Self* self, u32 a, u32 b, u32 c, u32 d,
                         u32 e, u32 f, u32 g, u32 h, u32 i) {
-    u32 id = fn_8004EBEC(self, a, b, c, d, e, f, g);
+    u32 id = fn_8004EBEC(self, a, b, c, d, e, f, g, h, i);
     s32 n = self->f94;
     s32 freeIdx = -1;
     for (s32 j = n - 1; j >= 0; j--) {
