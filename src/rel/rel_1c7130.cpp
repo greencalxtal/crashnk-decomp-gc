@@ -61,7 +61,7 @@ u32 fn_8004679C(void);
 void* fn_800468DC(u32 a, void* b, void* c);
 void fn_8006BD54(void* block, void* header);
 void fn_800590E4(void* p);
-void fn_1_69010(void* a);
+void fn_1_69010(void* a, void* handle);
 void fn_80166B74(void* a, void* b);
 void fn_80166BF0(void* a, void* b, void* c);
 void fn_80006FAC(void* a, void* b, s32 c, s32 d);
@@ -138,7 +138,7 @@ extern "C" Self* fn_1_1C7130(Self* arg0, s16 arg1) {
                     char* entry = (char*)arg0 + ooff + ioff;
 
                     if (*(u32*)(entry + 0x34) != 0) {
-                        fn_1_69010(lbl_1_bss_16CB0);
+                        fn_1_69010(lbl_1_bss_16CB0, *(void**)(entry + 0x34));
                         *(u32*)(entry + 0x34) = 0;
                     }
                     {
@@ -180,7 +180,7 @@ extern "C" Self* fn_1_1C7130(Self* arg0, s16 arg1) {
 
             for (idx = 0; idx < 3; idx++) {
                 if (*(u32*)((char*)arg0 + off + 0x4C) != 0) {
-                    fn_1_69010(lbl_1_bss_16CB0);
+                    fn_1_69010(lbl_1_bss_16CB0, *(void**)((char*)arg0 + off + 0x4C));
                     *(u32*)((char*)arg0 + off + 0x4C) = 0;
                     *(u8*)((char*)arg0 + idx + 0x58) = 0;
                     *(u8*)((char*)arg0 + idx + 0x5B) = 0;

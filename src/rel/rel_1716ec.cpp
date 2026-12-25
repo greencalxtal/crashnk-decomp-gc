@@ -365,4 +365,4 @@ extern "C" void fn_1_171908(Rel16FEA0Obj* self);
 
 extern "C" void fn_1_171950(Rel16FEA0Obj* self, void* arg1);
 
-extern "C" void fn_1_1719B0(Rel16FEA0Obj* self, s32 arg1, Rel16FEA0Stream* arg3);
+extern "C" void fn_1_1719B0(Rel16FEA0Obj* self, s32 arg1, u32 arg2, Rel16FEA0Stream* arg3);

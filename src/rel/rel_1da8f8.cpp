@@ -48,9 +48,11 @@ extern "C" void fn_1_1DA8F8(Vec4Array* self, u32 n) {
     tmp.cap = n;
     Vec4* src = self->begin;
     Vec4* end = src + self->size;
+    Vec4* dst = tmp.begin;
     while (src < end) {
-        if (tmp.begin)
-            tmp.begin[tmp.size] = *src;
+        if (dst)
+            *dst = *src;
+        dst++;
         src++;
         tmp.size++;
     }

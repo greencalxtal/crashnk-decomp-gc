@@ -628,7 +628,7 @@ extern "C" void fn_1_1C5E34(Self* self, char* name, s32 index) {
         break;
     }
     fn_80112E94(self->f10, obj);
-    fn_80112E94(obj, *(void**)(baseInSelf + 0x48));
+    fn_80112E94(obj, **(void***)(baseInSelf + 0x48));
     refRelease(obj);
 }
 
@@ -899,7 +899,7 @@ extern "C" void fn_1_1C6B94(Self* self) {
     s32 off;
 
     for (i = 0, off = 0; i < 3; i++, off += 4) {
-        char* entry = (char*)self + off;
+        char* entry = (char*)self + i;
         void* h;
 
         *(u8*)(entry + 0x5B) = 0;
@@ -962,10 +962,10 @@ extern "C" void fn_1_1C6CD8(Self* self) {
                 if ((flags & 8) != 0) {
                     if (masked == 1) {
                         fn_1_106270(*(void**)(entry + 0x60), 0,
-                                    &lbl_1_rodata_17138, 0, lbl_1_rodata_17138);
+                                    0, 0, lbl_1_rodata_17138);
                     } else {
                         fn_1_106270(*(void**)(entry + 0x78), 0,
-                                    &lbl_1_rodata_17138, 0, lbl_1_rodata_17138);
+                                    0, 0, lbl_1_rodata_17138);
                     }
                 }
                 v = 0;
@@ -973,14 +973,14 @@ extern "C" void fn_1_1C6CD8(Self* self) {
                     *(s8*)((char*)h + 0x1E) != 2) {
                     v = 1;
                 }
-                fn_1_106270(*(void**)(entry + 0x60), v, &lbl_1_rodata_17138, 0,
+                fn_1_106270(*(void**)(entry + 0x60), v, 0, 0,
                             lbl_1_rodata_17138);
                 v = 0;
                 if ((self->f2C - 1) == row && masked == 2 &&
                     *(s8*)((char*)h + 0x1E) != 2) {
                     v = 1;
                 }
-                fn_1_106270(*(void**)(entry + 0x78), v, &lbl_1_rodata_17138, 0,
+                fn_1_106270(*(void**)(entry + 0x78), v, 0, 0,
                             lbl_1_rodata_17138);
             }
         }
@@ -997,9 +997,9 @@ extern "C" void fn_1_1C6CD8(Self* self) {
             for (col = 0, coloff = 0; col < 3; col++, coloff += 4) {
                 char* entry = (char*)self + rowoff + coloff;
 
-                fn_1_106270(*(void**)(entry + 0x60), 0, &lbl_1_rodata_17138, 0,
+                fn_1_106270(*(void**)(entry + 0x60), 0, 0, 0,
                             lbl_1_rodata_17138);
-                fn_1_106270(*(void**)(entry + 0x78), 0, &lbl_1_rodata_17138, 0,
+                fn_1_106270(*(void**)(entry + 0x78), 0, 0, 0,
                             lbl_1_rodata_17138);
             }
         }

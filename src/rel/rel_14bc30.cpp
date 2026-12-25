@@ -47,7 +47,7 @@ static inline void* rel14bc_slot(const void* obj, u32 off) {
 }
 
 static inline void* rel14bc_alloc(void* owner, u32 size) {
-    return ((void* (*)(void*, u32))rel14bc_slot(owner, 0x1C))(owner, size);
+    return ((void* (*)(void*, u32))*(void**)(*(u8**)owner + 0x1C))(owner, size);
 }
 
 extern "C" int fn_1_14BC30(Rel14BCSelf* self) {

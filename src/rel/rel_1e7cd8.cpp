@@ -7,12 +7,12 @@ extern "C" {
 extern float lbl_1_rodata_17388;
 extern unsigned char lbl_1_bss_566C8[];
 
-void fn_1_1E7CD8(unsigned int a, unsigned int b) {
+void fn_1_1E7CD8(int a, int b) {
     float fa = (float)a;
     float fb = (float)b;
-    *(float*)(lbl_1_bss_566C8 + 0x4CC) = fa;
-    *(float*)(lbl_1_bss_566C8 + 0x4C8) = fb;
-    *(float*)(lbl_1_bss_566C8 + 0x4C4) = lbl_1_rodata_17388 / fa;
-    *(float*)(lbl_1_bss_566C8 + 0x4C0) = lbl_1_rodata_17388 / fb;
+    *(float*)(lbl_1_bss_566C8 + 0x4CC) = fb;
+    *(float*)(lbl_1_bss_566C8 + 0x4C8) = fa;
+    *(float*)(lbl_1_bss_566C8 + 0x4C4) = lbl_1_rodata_17388 / fb;
+    *(float*)(lbl_1_bss_566C8 + 0x4C0) = lbl_1_rodata_17388 / fa;
 }
 }

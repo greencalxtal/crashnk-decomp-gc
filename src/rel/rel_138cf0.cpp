@@ -17,7 +17,7 @@ int fn_1_138CF0(void* self) {
     }
     obj = *(void**)((char*)self + 4);
     out = 0;
-    ((Method)(*(char**)*(char**)obj + 0x98))(buf, obj, 1, &out);
+    (*(Method*)(*(char**)obj + 0x98))(buf, obj, 1, &out);
     *(unsigned char*)((char*)self + 9) = 0;
     return out;
 }

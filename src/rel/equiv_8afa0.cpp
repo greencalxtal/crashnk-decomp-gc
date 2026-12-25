@@ -80,7 +80,7 @@ void fn_1_8B920(void*, void*);
 void fn_1_8B9C8(void*);
 
 // Constructor: (this, unused, s32 id, u8 flagA, u8 flagB)
-void fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
+void* fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
     s32 kind = 6;
     if (!flagB) {
         kind = flagA ? 8 : 7;
@@ -152,6 +152,7 @@ void fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
         fn_1_2921D8(PTR(obj, 0x94), 0x100);
         fn_1_2319B8(lbl_1_bss_60E68, PTR(PTR(self, 0x2C), 0));
     }
+    return self;
 }
 
 // Callback for the member array at +0x1E4: resets one 12-byte element.
@@ -300,8 +301,12 @@ void fn_1_8B7D0(void* o) {
     F32(o, 0x84) = F32(o, 0x74);
     F32(o, 0x88) = F32(o, 0x78);
     F32(o, 0x8C) = F32(o, 0x7C);
-    f32 x = F32(o, 0x80), y = F32(o, 0x84), z = F32(o, 0x88);
-    f32 len = z * z + (x * x + y * y);
+    // separate statements: retail does not fuse these multiply-adds
+    f32 xx = F32(o, 0x80) * F32(o, 0x80);
+    f32 yy = F32(o, 0x84) * F32(o, 0x84);
+    f32 zz = F32(o, 0x88) * F32(o, 0x88);
+    f32 len = xx + yy;
+    len = zz + len;
     if (len > lbl_1_rodata_14AD0) {
         len = sqrtf(len);
     }

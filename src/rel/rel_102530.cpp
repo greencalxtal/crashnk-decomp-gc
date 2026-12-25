@@ -72,9 +72,9 @@ extern "C" BootObject* fn_1_102530(BootObject* self, s16 freeIt) {
                 u32 c = t->cursor + 1;
                 t->cursor = c - (c / n) * n;
             }
-            ((void (*)(void*, void*))((void**)t->owner)[0x2C / 4])(t->owner, t->data);
+            ((void (*)(void*, void*))((void**)*t->owner)[0x2C / 4])(t->owner, t->data);
         }
-        ((void (*)(void*, void*))((void**)t->owner)[0x2C / 4])(t->owner, t);
+        ((void (*)(void*, void*))((void**)*t->owner)[0x2C / 4])(t->owner, t);
 
         if (self->field2D8 != 0) {
             self->field2D8->ref = self->field2D8->ref - 1;
