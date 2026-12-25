@@ -4538,7 +4538,7 @@ near zero even for identical instruction sequences.
 | `rel/rel_138148.cpp` | `fn_1_138148` | 196 | 97.8 | retail has an extra register copy of the allocation result before its null test |
 | `ig/ig_8001b060.cpp` | `fn_8001B060` | 200 | 88.4 | register allocation and instruction order in the pool index decode |
 | `ig/ig_8001b2f8.cpp` | `fn_8001B2F8` | 360 | 96.2 | register allocation and string address setup order |
-| `ig/ig_8001b618.cpp` | `fn_8001B618` | 3052 | 81.3 | register allocation and block layout; audit constant and li differences are aligner pairing, same values (0xAAAAAAAF/0xBBBBBBBF sentinels, 12/4 header size) |
+| `ig/ig_8001b618.cpp` | `fn_8001B618` | 3052 | 77.0 | register allocation and block layout; audit constant and li differences are aligner pairing, same values (0xAAAAAAAF/0xBBBBBBBF sentinels, 12/4 header size) |
 | `rel/rel_102288.cpp` | `fn_1_102288` | 680 | 94.6 | same stores, calls and refcount handling; scheduling and register allocation differ |
 | `rel/rel_10274c.cpp` | `fn_1_10274C` | 412 | 96.7 | listener position copy load order differs |
 | `rel/rel_10274c.cpp` | `fn_1_1028E8` | 316 | 69.3 | string table base is rematerialised per call instead of kept in a saved register |
