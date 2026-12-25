@@ -7504,3 +7504,5 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80194ffc.cpp` | `fn_80195734` | 168 | 15.5 | same arena reserve and 0x2000 word clear, with another unroll factor; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
 | `auto/tu_07d0d4.cpp` | `fn_1_7D0D4` | 216 | 88.4 | measured: 46 of 54 retail instructions equal, 5 differ in registers, 3 extra, 3 missing; diffcheck same |
 | `auto/tu_07d378.cpp` | `fn_1_7D378` | 208 | 95.8 | measured: 49 of 52 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_07edf0.cpp` | `fn_1_7EDF0` | 144 | 90.3 | measured: 24 of 36 retail instructions equal, 6 differ in registers, 3 in operands, 2 in opcode, 1 missing; diffcheck same |
+| `auto/tu_07edf0.cpp` | `fn_1_7EEF4` | 80 | 95.0 | measured: 18 of 20 retail instructions equal, 2 in operands, 1 extra; diffcheck same |
