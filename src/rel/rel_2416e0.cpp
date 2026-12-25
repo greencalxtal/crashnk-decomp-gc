@@ -6,7 +6,7 @@
 typedef unsigned int u32;
 typedef signed int s32;
 
-extern void** lbl_1_bss_6647C;
+extern void* lbl_1_bss_6647C[];
 extern char lbl_1_rodata_17DC8[];
 extern char lbl_1_rodata_17DF8[];
 
@@ -21,8 +21,8 @@ void fn_1_23960C(void* msg);
 
 extern "C" void fn_1_2416E0(void* arg0, void* arg1, void* arg2, void* arg3) {
     (void)arg0;
-    if (lbl_1_bss_6647C != 0) {
-        void* obj = lbl_1_bss_6647C;
+    if (lbl_1_bss_6647C[0] != 0) {
+        void* obj = lbl_1_bss_6647C[0];
         ((void (**)(void*, void*))*(void**)obj)[8 / 4](obj, arg1);
     }
     u32 sp8[3];
@@ -36,8 +36,8 @@ extern "C" void fn_1_2416E0(void* arg0, void* arg1, void* arg2, void* arg3) {
         return;
     }
     fn_1_23939C(msgBuf, lbl_1_rodata_17DF8, (void*)temp);
-    if (lbl_1_bss_6647C != 0) {
-        void* obj = lbl_1_bss_6647C;
+    if (lbl_1_bss_6647C[0] != 0) {
+        void* obj = lbl_1_bss_6647C[0];
         ((void (**)(void*, void*))*(void**)obj)[8 / 4](obj, arg1);
     }
 }
