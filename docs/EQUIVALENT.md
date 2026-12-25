@@ -7751,3 +7751,20 @@ near zero even for identical instruction sequences.
 | `auto/tu_066cb8.cpp` | `fn_1_66F18` | 536 | 86.6 | same branches and interpolations checked against the asm (paired singles, not runnable); squared distance may fuse multiply-adds, rounding only |
 | `auto/tu_06776c.cpp` | `fn_1_6776C` | 552 | 99.6 | same table reads and fills checked against the asm (paired singles, not runnable); differs only in register or constant placement |
 | `auto/tu_06776c.cpp` | `fn_1_67B1C` | 316 | 90.8 | measured: 63 of 79 retail instructions equal, 2 differ in registers, 10 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_800d1900.cpp` | `fn_800D1900` | 240 | 34.2 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D19F0` | 552 | 86.7 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, slots 84/8C/fn_800D6454 and 68/98/D0, sampler fn_800D1C18 |
+| `ig/ig_800d1900.cpp` | `fn_800D1C18` | 288 | 28.8 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D1D38` | 564 | 74.9 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, inlined quadratic position, slot 84 or 68 only |
+| `ig/ig_800d1900.cpp` | `fn_800D1F6C` | 648 | 71.5 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, inlined position and linear scalar s21+s23*t, slot 84/fn_800D6424 and 68/C8 |
+| `ig/ig_800d1900.cpp` | `fn_800D21F4` | 464 | 84.8 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D23C4, slot 84/fn_800D6454 and 68/D0, no 4-vector |
+| `ig/ig_800d1900.cpp` | `fn_800D23C4` | 160 | 40.1 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D2464` | 664 | 67.2 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, inlined position and quadratic scalar s21+s23*t+s25*t2, slot 84/fn_800D6424 and 68/C8 |
+| `ig/ig_800d1900.cpp` | `fn_800D26FC` | 464 | 84.8 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D28CC, slot 84/fn_800D6454 and 68/D0 |
+| `ig/ig_800d1900.cpp` | `fn_800D28CC` | 192 | 30.2 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D298C` | 476 | 90.8 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D2B68, slots 84/8C and 68/98, unread scalar pointer passed |
+| `ig/ig_800d1900.cpp` | `fn_800D2B68` | 200 | 37.1 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D2C30` | 520 | 90.9 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D2E38, slots 84/8C/fn_800D6424 and 68/98/C8 |
+| `ig/ig_800d1900.cpp` | `fn_800D2E38` | 280 | 30.8 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D2F50` | 552 | 86.7 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D3178, slots 84/8C/fn_800D6454 and 68/98/D0 |
+| `ig/ig_800d1900.cpp` | `fn_800D3178` | 304 | 31.3 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
+| `ig/ig_800d1900.cpp` | `fn_800D32A8` | 520 | 90.9 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D34B0, slots 84/8C/fn_800D6424 and 68/98/C8 |
