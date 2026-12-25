@@ -3289,14 +3289,14 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26a4d4.cpp` | `fn_1_26A720` | 932 | 66.5 | pair build: fn_1_262B38 overlap, key-ordered pair, fn_1_263250 lookup, fn_1_2632EC append (W10 vendor) |
 | `rel/rel_26a4d4.cpp` | `fn_1_26AAC4` | 1312 | 79.0 | pair flush: B0/BC membership gates, fn_1_383CC clear, new-record appends (W10 vendor) |
 | `rel/rel_26afe4.cpp` | `fn_1_26AFE4` | 424 | 90.5 | type-pair switch on arg1+arg2 type sum, six-arg passthrough (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26B18C` | 428 | 85.5 | callback gate at arg0+0xAC, slot-2 hook fills for arg3+0x48..54 with body fallbacks (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26B338` | 288 | 98.8 | unk1EC/1E8/1E4 presence dispatch to fn_1_2713A8/271A40/271ED4 (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26B458` | 908 | 15.5 | fn_1_27F04C distance, fn_1_276294 contact, negated vec record, fn_1_26B18C swapped gate (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26B828` | 924 | 9.8 | fn_1_275D60 contact, fn_1_27CF88 distance, record append + fn_1_28039C (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26BC08` | 896 | 5.7 | fn_1_27F2D8 distance, fn_1_276294 contact, record append + fn_1_27F9A0 (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26BF88` | 2192 | 13.1 | tri-list test: slot-10 fill, fn_1_27E040 distance, degenerate merge via fn_1_26C818 (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26C818` | 380 | 69.9 | record merge: nearest within tol^2 and dot>0.8 copy, else fn_1_273BD4 (W10 vendor) |
-| `rel/rel_26b18c.cpp` | `fn_1_26C994` | 120 | 80.0 | deleting dtor: fn_1_2759A4 at +0x24, fn_1_236F64(arg0,0x30,0x13) (W10 vendor) |
+| `rel/rel_26b18c.cpp` | `fn_1_26B18C` | 428 | 85.5 | measured: 53 of 107 retail instructions equal, 28 differ in registers, 15 in operands, 2 in opcode, 3 extra, 9 missing; diffcheck same |
+| `rel/rel_26b18c.cpp` | `fn_1_26B338` | 288 | 98.8 | measured: 54 of 72 retail instructions equal, 18 differ in registers; diffcheck same |
+| `rel/rel_26b18c.cpp` | `fn_1_26B458` | 908 | 55.8 | same calls and branches as the asm (fn_1_27F04C distance, s64 pair key, fn_1_276294 contact, negated normal, fn_1_26B18C with swapped bodies); record copied by loops instead of f25-f31, retail also writes the negated normal back to its dead local |
+| `rel/rel_26b18c.cpp` | `fn_1_26B828` | 924 | 52.8 | same calls and branches as the asm (fn_1_275D60 contact, fn_1_27CF88 distance, fn_1_28039C); record copied by loops instead of f25-f31, stack frame not 16-aligned |
+| `rel/rel_26b18c.cpp` | `fn_1_26BC08` | 896 | 49.5 | same calls and branches as the asm (fn_1_27F2D8 distance, fn_1_276294 contact, fn_1_27F9A0); record copied by loops instead of f25-f31, stack frame not 16-aligned |
+| `rel/rel_26b18c.cpp` | `fn_1_26BF88` | 2192 | 27.8 | same calls and branches as the asm (slot 10 fill, fn_1_27E040 per triangle, list at out70+0x24 freed on every path, fn_1_26C818 merge or fn_1_274AA0 append); records and triangles copied by loops, constant null tests folded |
+| `rel/rel_26b18c.cpp` | `fn_1_26C818` | 380 | 69.9 | both exits and all 24 record fields compared with the asm; 16 floats copied by a loop where retail unrolls, which is the shorter C |
+| `rel/rel_26b18c.cpp` | `fn_1_26C994` | 120 | 80.0 | retail repeats the null test of arg0+0x24 three times from nested inlined destructors; it cannot be null after the arg0 test |
 | `rel/rel_270d60.cpp` | `fn_1_270D60` | 164 | 98.2 | pair-list append-if-absent at arg0+0xB0; loop/register scheduling differs (W11 audio) |
 | `rel/rel_270d60.cpp` | `fn_1_270EF8` | 792 | 94.0 | sorted pair merge diff: s64-key emits vs unordered-pair dedupe, stamp vt chain 3CF0/3CFC/36244/36238 through slot 0xC, fn_1_253D54 tail; loop shape differs (W11 audio) |
 | `rel/rel_270d60.cpp` | `fn_1_271294` | 276 | 96.0 | emit 0x80 records at arg0+0x100 (count arg0+0xFC) through slot 0xC with vt 3D08 stamp (W11 audio) |
