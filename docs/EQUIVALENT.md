@@ -1555,8 +1555,8 @@ retail hashes stay green with the units linked from their target objects.
 | `rel/rel_1058fc.cpp` | `fn_1_1058FC` | 208 | 91.7 | pool teardown: release the owned object, walk the array backwards, clear; same slots and loop, two words differ in the loop bookkeeping |
 | `rel/rel_1b8878.cpp` | `fn_1_1B8878` | 208 | 69.8 | global teardown: singleton release through `+0x388` vtable and payload slot `+0x2C`, pool return, four fields cleared; same calls, GC/2.7 colours the chain differently |
 | `rel/rel_5a3ac.cpp` | `fn_1_5A3AC` | 976 | 74.5 | per-frame HUD update: speed easing to the class table value, two transform submissions through fn_1_6C40C slots and the item timer; same offsets, calls and arguments, scalar float C (headless worker: objdiff TUI unavailable, score not measured) |
-| `rel/rel_5b378.cpp` | `fn_1_5B378` | 1056 | 65.2 | steering lean: mode-group switch, busy check, clamped lean ease and the two quaternion submissions; same calls and offsets (headless worker: score not measured) |
-| `rel/rel_5b378.cpp` | `fn_1_5B798` | 416 | 62.4 | ready predicate: twelve scene-flag early-outs, override pair, speed cap and the widget-id test; same tests in retail order (headless worker: score not measured) |
+| `rel/rel_5b378.cpp` | `fn_1_5B378` | 1056 | 68.3 | steering lean, compared branch by branch: same mode groups, busy check, constants, clamped ease and two quaternion submissions; retail also copies two vectors to the stack that are only read back |
+| `rel/rel_5b378.cpp` | `fn_1_5B798` | 416 | 62.4 | diffcheck DIFF is a harness artefact: only r4 differs at return; it is scratch there: both callers (rel_5bd04.s) test r3 only and write r4 before reading it |
 | `rel/rel_5a830.cpp` | `fn_1_5A830` | 328 | 98.8 | player-list search for a node whose object (+0x14 == 0xE) has the local player's u16 id and a set +0x72 byte; the iterator sentinel and bucket filter follow retail (headless worker: score not measured) |
 | `rel/rel_5b938.cpp` | `fn_1_5B938` | 972 | 73.9 | item-box open/close animation: lazy static vectors in lbl_1_bss_13AE8, timer drive, fn_800AD840 scale interpolation and fn_1_184708 submission to two widgets (headless worker: score not measured) |
 | `rel/rel_5d324.cpp` | `fn_1_5D324` | 644 | 73.5 | creates/releases the two item icon objects at +0x50/+0x54 and syncs their widget state from scene flags and speed; same fn_1_68E30 ids and state calls (headless worker: score not measured) |
@@ -1681,7 +1681,7 @@ per unit because the prologue/frame and register colouring differ.
 | `rel/rel_2282ac.cpp` | `fn_1_2282AC` | 1264 | 67.3 | two-phase scene-entry submission: same calls, pools, high-water marks and +0x1C callbacks; the pool lookup helper folds one `lwz 0x44` away (audit delta 1) |
 | `rel/rel_21736c.cpp` | `fn_1_21736C` | 1824 | 82.0 | AX voice state machine: same calls (OSDisableInterrupts/OSRestoreInterrupts, MIXReleaseChannel, AXFreeVoice/AXAcquireVoice, fn_8016B458, AXSetVoiceSrcRatio, MIXSetInput/Pan/SPan, fn_827AA0), the +0x4C voice, +0x54 info and +0x50 ratio fields and the whole parameter-block copy; every offset traced (audit clean) |
 | `rel/rel_1f5004.cpp` | `fn_1_1F5004` | 1892 | 61.9 | per-frame particle emitter: 8 random draws through the global object's +0x2C slot, three fn_1_13A57C sin/cos pairs, the rotated offsets and scale into the trail matrix at +0x74..+0x94, the per-iteration fn_1_1F444C decay loop and the threshold callback; same calls, slots and offsets (audit delta 2: mwcc pools the int-to-float magic double locally, and retail's +0x2C vtable load sits 16 instructions before mtctr so the audit does not pair it) |
-| `rel/equiv_ebd24.cpp` | `fn_1_EBD24` | 1312 | 77.3 | HUD page panel: same calls, vtable slots (0x34 on +0, 0x2C/0x20 on +4), field offsets and page table; mwcc lays the 13-way state switch out as a local jump table and colours the temporaries differently |
+| `rel/equiv_ebd24.cpp` | `fn_1_EBD24` | 1312 | 79.1 | measured: 145 of 328 retail instructions equal, 93 differ in registers, 67 in operands, 14 in opcode, 34 extra, 9 missing; diffcheck same |
 | `rel/equiv_9a54c.cpp` | `fn_1_9A54C` | 1192 | 45.1 | kart separation: same filtered intrusive-list walk, pair selection (4 parameter structs from +0x28/38/48/58 by the +0x38 flags) and perpendicular push; the reciprocal-sqrt refinement is written as sqrtf from `fake_tgmath.h` (same frsqrte + 3 Newton steps), so the constant pool and the dead Vec4 w lanes differ while the math is the same |
 | `rel/equiv_fb8b4.cpp` | `fn_1_FB8B4` | 2008 | 69.7 | HUD counter panel animation: same calls, vtable slots (0x20/0x2C on +0x20/+0x24 objects whose vtable is at +4), field offsets and vector updates; mwcc schedules the float temporaries differently (unit score) |
 | `rel/equiv_fb8b4.cpp` | `fn_1_FC08C` | 148 | 92.4 | HUD element destructor: same vtable installs (lbl_1_data_14D88 then lbl_1_data_13500) and +0x24 virtual releases, the conditional fn_80006E00 delete helper on a positive s16 flag (unit score) |
@@ -1693,7 +1693,7 @@ per unit because the prologue/frame and register colouring differ.
 | `rel/rel_1e7d9c.cpp` | `fn_1_1E7EEC` | 188 | 60.1 | same slot-selected update path as `fn_1_1E7D9C`; instruction-level diff not recorded in this pass |
 | `rel/rel_1e7d9c.cpp` | `fn_1_1E7FA8` | 480 | 84.5 | same table-entry push/pop sequence and calls; instruction-level diff not recorded in this pass |
 | `rel/rel_1e8188.cpp` | `fn_1_1E8188` | 1024 | 80.0 | same init sequence of calls, vtable slots and field offsets; instruction-level diff not recorded in this pass |
-| `rel/equiv_eb194.cpp` | `fn_1_EB194` | 1048 | 64.8 | HUD widget driver: same calls (fn_1_EC614 lookup, fn_1_68E30 create, fn_800AAE38/fn_1_6C3A8 setup, fn_1_EC244/fn_1_6C33C transform, the fn_1_1031B8 event and the 0x19C state switch), field offsets and scale/teardown compare; only the compare/branch order and register colouring differ |
+| `rel/equiv_eb194.cpp` | `fn_1_EB194` | 1048 | 83.8 | HUD widget driver, compared branch by branch: same calls, reloads, scale >= len teardown and move-back branch; register colouring, constant load order and one elided vector copy differ |
 
 ### Twin-group equivalents (2026-12-11, n1-tools)
 
@@ -3221,12 +3221,12 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_267aa0.cpp` | `fn_1_268188` | 484 | 59.6 | centroid + variance over u16-triple items with 1/3f and magic count scaling; scheduling differs (W10 vendor) |
 | `rel/rel_267aa0.cpp` | `fn_1_26836C` | 268 | 67.8 | vector construct from range with "vector length error" throw; scheduling differs (W10 vendor) |
 | `rel/rel_267aa0.cpp` | `fn_1_268478` | 300 | 81.6 | vector assign from range with "vector::assign length error" throw and realloc; scheduling differs (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263778` | 288 | 85.3 | median-of-3 partial sort (min to arg0, max to arg1) via precomputed mfcr flags; scheduling differs (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263898` | 448 | 76.2 | ascending Hoare partition (pivot via arg2+4, entry-flag degenerate tails); scheduling differs (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263A58` | 496 | 67.0 | descending Hoare partition (mirrored compares); scheduling differs (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263C48` | 160 | 86.4 | selection sort over 12-byte elements; scheduling differs (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263CE8` | 448 | 21.0 | erase range for 0x60-byte elements: unrolled move loop differs from retail unroll form; empty tail loop mirrored (W10 vendor) |
-| `rel/rel_263778.cpp` | `fn_1_263EA8` | 1052 | 66.1 | vector insert_n for 12-byte elements with length throw, fast/grow paths, fn_1_263718 cleanup; EH pad stores skipped (W10 vendor) |
+| `rel/rel_263778.cpp` | `fn_1_263778` | 288 | 85.3 | measured: 35 of 72 retail instructions equal, 27 differ in registers, 8 in opcode, 2 extra, 2 missing; diffcheck same |
+| `rel/rel_263778.cpp` | `fn_1_263898` | 448 | 76.2 | measured: 25 of 112 retail instructions equal, 55 differ in registers, 15 in operands, 9 in opcode, 11 extra, 8 missing; diffcheck same |
+| `rel/rel_263778.cpp` | `fn_1_263A58` | 496 | 67.0 | measured: 39 of 124 retail instructions equal, 38 differ in registers, 12 in operands, 17 in opcode, 6 extra, 18 missing; diffcheck same |
+| `rel/rel_263778.cpp` | `fn_1_263C48` | 160 | 86.4 | measured: 12 of 40 retail instructions equal, 20 differ in registers, 5 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `rel/rel_263778.cpp` | `fn_1_263CE8` | 448 | 21.0 | erase range for 12-byte elements: retail unrolls the 8-element copy into 24 load/store pairs, the C loops over the same 24 words; tail copy, empty destroy loop and count update are the same |
+| `rel/rel_263778.cpp` | `fn_1_263EA8` | 1052 | 66.2 | measured: 76 of 263 retail instructions equal, 78 differ in registers, 45 in operands, 42 in opcode, 32 extra, 22 missing; diffcheck same |
 | `rel/rel_2531e4.cpp` | `fn_1_2531E4` | 132 | 85.6 | slot-12 first-match search over the +0x100 array; scheduling differs (W10 vendor) |
 | `rel/rel_2531e4.cpp` | `fn_1_253268` | 132 | 85.9 | name find via fn_1_239428 over the +0x100 array; scheduling differs (W10 vendor) |
 | `rel/rel_2531e4.cpp` | `fn_1_2532EC` | 1844 | 90.1 | subspace parser: token reads (fn_1_252930/fn_1_25585C/fn_1_255EA8), factory singletons, resolver/action/collection dispatch loop; scheduling differs (W10 vendor) |
