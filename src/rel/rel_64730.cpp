@@ -107,7 +107,10 @@ void fn_1_64994(Drv* self) {
     DrvVec v;
     if (self->f1F8 < 0.0000005f) {
         v = body->vel;
-        f32 inv = 1.0f / len3(v);
+        f32 xx = v.x * v.x;
+        f32 yy = v.y * v.y;
+        f32 zz = v.z * v.z;
+        f32 inv = 1.0f / sqrtf(zz + (xx + yy));
         v.x *= inv;
         v.y *= inv;
         v.z *= inv;
@@ -118,7 +121,11 @@ void fn_1_64994(Drv* self) {
     v.x *= s;
     v.y *= s;
     v.z *= s;
-    self->lookRad2 = len2(v);
+    // separate squares: retail does not fuse these multiply-adds
+    f32 xx = v.x * v.x;
+    f32 yy = v.y * v.y;
+    f32 zz = v.z * v.z;
+    self->lookRad2 = zz + (xx + yy);
     self->look = self->pos;
     self->look.x += v.x;
     self->look.y += v.y;
