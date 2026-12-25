@@ -55,6 +55,7 @@ struct Self {
     f32 f58;          // +0x58
     Rt* f5C;          // +0x5C
     Rt* f60;          // +0x60
+    Rt* f64; // +0x64
     Rt* f68;          // +0x68
     Rt* f6C;          // +0x6C
     Rt* f70;          // +0x70
