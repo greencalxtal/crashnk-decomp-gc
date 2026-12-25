@@ -5615,7 +5615,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_087758.cpp` | `fn_1_87758` | 288 | 87.1 | retail keeps one exit with the result in r29; mwcc still schedules the reloads and the frame differently (87.1 %) |
 | `auto/tu_087758.cpp` | `fn_1_87878` | 6164 | 77.3 | the flat chain of 40 keyed guard/process calls is kept statement for statement, but mwcc register allocation over the unrolled chain differs (77.3 %) |
 | `auto/tu_06c918.cpp` | `fn_1_6C918` | 380 | 53.6 | mwcc keeps self in r31 and the table base in r30, retail is the other way round (register allocation only, same calls and order) |
-| `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 59.6 | mwcc register allocation differs (self/flag in r31/r30 swapped, 14 mismatch regions, no change in calls, stores or branch targets); the four tick loops are helpers |
+| `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 61.9 | mwcc register allocation differs and retail shares code layout the C does not (self/flag/again in other registers); same switch table (r7 + 1, 0..17), calls and stores; the four tick loops are helpers |
 | `auto/tu_0768dc.cpp` | `fn_1_768E8` | 512 | 77.2 | argument materialisation order for the iterator call (retail loads 0xFF before 4); the clamp is scheduled differently |
 | `auto/tu_076b60.cpp` | `fn_1_76B60` | 176 | 99.8 | three vtable stores to the same slot are scheduled differently (99.8 %) |
 | `auto/tu_077200.cpp` | `fn_1_77200` | 96 | 83.2 | the field stores are ordered and scheduled differently from retail (83 %) |
@@ -6215,11 +6215,11 @@ near zero even for identical instruction sequences.
 | `cri/cri_801a946c.cpp` | `fn_801A9808` | 576 | 46.3 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
 | `cri/cri_801a946c.cpp` | `fn_801A9A80` | 216 | 38.6 | Equivalent: reconstructed from retail asm; instruction sequence differs (compiler scheduling, helper lscClose not inlined) |
 | `auto/tu_0f0304.cpp` | `fn_1_F032C` | 604 | 74.3 | refcount release order and register allocation differ from retail (38% exact); same calls and effects |
-| `auto/tu_0f060c.cpp` | `fn_1_F0620` | 392 | 52.2 | clock constant loads via FP constant pool and varargs float regs differ (same calls and text) |
+| `auto/tu_0f060c.cpp` | `fn_1_F0620` | 392 | 57.4 | clock constant loads via FP constant pool and varargs float regs differ (same calls and text) |
 | `auto/tu_0f060c.cpp` | `fn_1_F07A8` | 244 | 78.4 | strcmp chain laid out differently (same effects) |
-| `auto/tu_0f060c.cpp` | `fn_1_F089C` | 724 | 59.7 | pair copies and dead unk30 store differ, FP register use differs |
-| `auto/tu_0f060c.cpp` | `fn_1_F0BD0` | 420 | 66.8 | unsigned-to-float conversion through constant pool, arg reg reuse differs |
-| `auto/tu_0f060c.cpp` | `fn_1_F0D84` | 536 | 61.3 | lap shift loop and float register use differ; same result |
+| `auto/tu_0f060c.cpp` | `fn_1_F089C` | 724 | 62.0 | pair copies and dead unk30 store differ, FP register use differs |
+| `auto/tu_0f060c.cpp` | `fn_1_F0BD0` | 420 | 67.0 | register use and scheduling around the unsigned clock-to-float conversion and the time formatting differ; same calls and stores |
+| `auto/tu_0f060c.cpp` | `fn_1_F0D84` | 536 | 62.1 | lap shift loop and float register use differ; same result |
 | `auto/tu_0f060c.cpp` | `fn_1_F0F9C` | 44 | 75.8 | zero constant hoisted by retail, 82 % exact |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F0FD4` | 252 | 99.9 | one register choice differs, same calls |
 | `auto/tu_0f0fd4.cpp` | `fn_1_F10D0` | 128 | 90.0 | one extra addi before the lbl_1_bss_1E6F0 load, same calls; diffcheck DIFF (trial 2, v == 0) is a harness artefact: the function is void and compares only the leftover r3 (retail still self, ours v = 0) |
@@ -6655,7 +6655,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d8d14.cpp` | `fn_800D9368` | 52 | 24.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D939C` | 68 | 76.5 | codegen differs, same loads and stores in another order |
 | `ig/ig_800d8d14.cpp` | `fn_800D93E0` | 640 | 40.5 | codegen differs, same loads and stores in another order |
-| `auto/tu_09d7b4.cpp` | `fn_1_9D92C` | 1312 | 56.5 | retail keeps dead stack-temporary stores and schedules the fmadds/fmuls chain differently; arithmetic, calls and stores match; diffcheck DIFF is a harness artefact: the retail trace reads the rsqrt doubles (lbl_1_rodata_14C98/14CA0 = 0.5, 3.0 in main.rel) as 0xFF55.. garbage on trial 4, ours reads the same 0.5 and 3.0 the asm loads |
 | `ig/ig_800cbb7c.cpp` | `fn_800CBB7C` | 68 | 27.9 | mwcc branch shape differs from the retail carry/subf sequence; same result on all inputs |
 | `ig/ig_800cbc88.cpp` | `fn_800CBC88` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |
 | `ig/ig_800cbf94.cpp` | `fn_800CBF94` | 24 | 90.0 | mwcc compare instead of the retail lis/subf/cntlzw sequence |

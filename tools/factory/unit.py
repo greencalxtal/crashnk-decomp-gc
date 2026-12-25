@@ -403,7 +403,7 @@ def done(args):
         EQUIVALENT.write_text(rows(EQUIVALENT.read_text(), unit, measured[unit][0], reasons, mine))
     for unit in ready:
         size = sum(s for _, s, _ in measured[unit][0])
-        module = "main_rel" if unit.startswith(("rel/", "auto/")) else "main"
+        module = "main_rel" if unit.startswith(("rel/", "auto/", "rel_runtime/")) else "main"
         message = f"{module}: {Path(unit).stem} {'matched' if unit in matched else 'equivalent'} ({size} B)"
         made = commit(unit, sources[unit], message, args.trailer)
         if made is False:
