@@ -105,6 +105,11 @@ main/twins/t_8000dd68.cpp:
 main/twins/t_8000fc18.cpp:
 	.text       start:0x8000FC18 end:0x8000FC38
 
+runtime/runtime_8000fdf0.cpp:
+	.text       start:0x8000FDF0 end:0x8001007C
+	.data       start:0x801EEB08 end:0x801EEB38
+	.bss        start:0x80230180 end:0x80230668
+
 main/twins/t_8001007c.cpp:
 	.text       start:0x8001007C end:0x80010080
 
