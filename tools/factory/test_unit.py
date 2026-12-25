@@ -78,6 +78,7 @@ funcs = [(n, 8, pct) for n, pct in (("a", 0), ("Foo::get", 0), ("fn_1", 100), ("
 assert unit.not_in_object(funcs, symbols) == ["fn_1", "gone"]
 real = unit.run, unit.ROOT
 real_diffcheck, real_reason = unit.diffcheck, unit.measured_reason
+unit.show = lambda cmd, tail=40: None  # the temporary roots below have no tools/audit_equiv.py
 calls = []
 unit.build = lambda *flags: True
 unit.measure = lambda source: ([("fn_1", 8, 0.0)], 100.0)
@@ -228,7 +229,8 @@ with tempfile.TemporaryDirectory() as tmp:
     unit.measure = lambda source: ([(f"fn_{source[-8:-4]}", 8, 50.0)], 100.0)
     unit.audit_equiv.parse_obj = lambda path: {f"fn_{a}": [] for a in ("1000", "1100")}
     unit.build = lambda *flags: True
-    unit.diffcheck, unit.show = real_diffcheck, lambda cmd, tail=40: real[0](cmd)
+    unit.diffcheck = real_diffcheck
+    unit.show = lambda cmd, tail=40: cmd[1] == "tools/diffcheck/run.py" and real[0](cmd)
     unit.commit = real_commit
     results.write_text(json.dumps([{"unit": bad, "function": "fn_1000", "state": "different"},
                                    {"unit": fine, "function": "fn_1100", "state": "untestable"}]))
