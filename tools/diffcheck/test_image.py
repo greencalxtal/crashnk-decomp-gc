@@ -3,6 +3,7 @@
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace as NS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import image  # noqa: E402
@@ -12,6 +13,10 @@ import liveness  # noqa: E402
 assert image.alias_size(704, 700) == 700
 # smaller copy keeps its own size
 assert image.alias_size(0x40, 76) == 0x40
+# a jump-table entry (data -> function + offset) resolves into the loaded copy
+assert image.interior_from_data(NS(addend=0x2C0), NS(is_exec=False))
+assert not image.interior_from_data(NS(addend=0), NS(is_exec=False))  # function pointer
+assert not image.interior_from_data(NS(addend=4), NS(is_exec=True))
 # unknown retail size: keep ours
 assert image.alias_size(0x500, None) == 0x500
 assert image.alias_size(0x500, 0) == 0x500

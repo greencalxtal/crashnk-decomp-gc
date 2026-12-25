@@ -288,7 +288,8 @@ def parse_asm(path):
         if base_mnemonic(ins.mnem).startswith("b"):
             refs.update(re.findall(r"\.L_\w+", ins.ops))
         for s in operand_symbols(ins.ops):
-            if base_mnemonic(ins.mnem) in CALLS and not ins.call:
+            # a conditional branch out of the function (REL14) is a call too
+            if (base_mnemonic(ins.mnem) in CALLS or base_mnemonic(ins.mnem).startswith("b")) and not ins.call:
                 ins.call = s
             else:
                 ins.sym = ins.sym or s
