@@ -8124,3 +8124,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2cab18.cpp` | `fn_1_2CB48C` | 2212 | 93.8 | measured: 319 of 553 retail instructions equal, 112 differ in registers, 109 in operands, 7 in opcode, 12 extra, 6 missing; diffcheck same |
 | `auto/tu_2cab18.cpp` | `fn_1_2CBD30` | 1492 | 98.4 | measured: 304 of 373 retail instructions equal, 16 differ in registers, 50 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
 | `auto/tu_2cab18.cpp` | `fn_1_2CC304` | 2744 | 94.5 | measured: 505 of 686 retail instructions equal, 64 differ in registers, 90 in operands, 15 in opcode, 11 extra, 12 missing; diffcheck same |
+| `auto/tu_2d13c0.cpp` | `fn_1_2D13C0` | 3844 | 96.4 | qh_printafacet, compared case by case with the retail jump table: only register allocation, address recomputation and load order differ (inlined qh_projectdim3 and reverse vertex loop); calls, arguments and branches are the same |

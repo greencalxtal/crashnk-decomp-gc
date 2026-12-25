@@ -22259,7 +22259,10 @@ auto/tu_2ccdbc.cpp:
 	.text       start:0x002CCDBC end:0x002CE9AC
 
 auto/tu_2ce9ac.cpp:
-	.text       start:0x002CE9AC end:0x002D30DC
+	.text       start:0x002CE9AC end:0x002D13C0
+
+auto/tu_2d13c0.cpp:
+	.text       start:0x002D13C0 end:0x002D30DC
 
 auto/tu_2d30dc.cpp:
 	.text       start:0x002D30DC end:0x002D4D84
