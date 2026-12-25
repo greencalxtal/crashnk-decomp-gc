@@ -85,7 +85,7 @@ extern "C" int fn_1_2038BC(SmokeObj* self, SmokeArgs* args) {
         fn_80112E94(group.p, self);
         self->owner = group.p;
     } else {
-        fn_80112E94(args->reuse, self);
+        fn_80112E94(args->parent, self);
         self->owner = args->reuse;
     }
     return 1;
