@@ -8005,3 +8005,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a6a60.cpp` | `fn_1_A6A60` | 208 | 74.3 | measured: 41 of 52 retail instructions equal, 3 differ in registers, 1 in operands, 4 in opcode, 3 extra, 3 missing; diffcheck same |
 | `auto/tu_0a7144.cpp` | `fn_1_A7144` | 308 | 96.2 | measured: 28 of 77 retail instructions equal, 34 differ in registers, 14 in operands, 1 missing; diffcheck same |
 | `auto/tu_0a73d0.cpp` | `fn_1_A73D0` | 120 | 98.0 | measured: 29 of 30 retail instructions equal, 1 in opcode; diffcheck same |
+| `auto/tu_0a778c.cpp` | `fn_1_A778C` | 244 | 84.5 | measured: 39 of 61 retail instructions equal, 14 differ in registers, 6 in opcode, 2 extra, 2 missing; diffcheck same |
