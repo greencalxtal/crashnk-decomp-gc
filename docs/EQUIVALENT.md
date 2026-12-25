@@ -1197,8 +1197,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/equiv_1aef4c.cpp` | `fn_1_1AEF4C` | 284 | 85.1 | append-if-absent on an 8-byte array: capacity check, per-element vtable +8 call, duplicate reject via a stack-held flag and the two-word append; mwcc keeps the flag in a register |
 | `rel/equiv_27a2f4.cpp` | `fn_1_27A2F4` | 484 | 0 | three-element ordering on 0x14-byte elements by a cached key behind the first word: two branchless compares, early out on neither, then element swaps of words 0, 8, 0xC, 0x10 (word 4 stays); no symbol references and no fuzzy score in the report |
 | `rel/equiv_27a4d8.cpp` | `fn_1_27A4D8` | 484 | 0 | three-element ordering on 0x14-byte elements by a cached key behind the first word: two branchless compares, early out on neither, then element swaps of words 0, 8, 0xC, 0x10 (word 4 stays); no symbol references and no fuzzy score in the report |
-| `rel/equiv_1a09b0.cpp` | `fn_1_1A09B0` | 284 | 64.8 | append-if-absent on an 8-byte array: capacity check, per-element vtable +8 call, duplicate reject via a stack-held flag and the two-word append; mwcc keeps the flag in a register |
-| `rel/equiv_1aef4c.cpp` | `fn_1_1AEF4C` | 284 | 64.8 | append-if-absent on an 8-byte array: capacity check, per-element vtable +8 call, duplicate reject via a stack-held flag and the two-word append; mwcc keeps the flag in a register |
 | `rel/equiv_274680.cpp` | `fn_1_274680` | 276 | 34.1 | erase one 8-byte element and shift the tail left (count-1 iterations, mwcc unrolls 8x), count decrement, position returned; mwcc does not unroll |
 | `rel/equiv_288fb0.cpp` | `fn_1_288FB0` | 276 | 34.1 | erase one 8-byte element and shift the tail left (count-1 iterations, mwcc unrolls 8x), count decrement, position returned; mwcc does not unroll |
 | `rel/equiv_2590c4.cpp` | `fn_1_2590C4` | 260 | 81.6 | mode-1 teardown: erase self from the two lists at +0x1C/+0x20 through fn_1_97CE0(list+8, entry), vtable +0xC call, fn_1_2A6B1C(self, 1), both pointers cleared; register allocation and the loop-end computation order differ |
@@ -3642,7 +3640,7 @@ out of the port.
 | `rel/equiv_105acc.cpp` | `fn_1_105C30` | 244 | 94.7 | second handle-array release plus the +0x2F4 object teardown (fn_1_13AE44 then slot 0x2C); register allocation differs |
 | `rel/equiv_105acc.cpp` | `fn_1_105D24` | 116 | 93.1 | bank search: same +0x2B4 guard, fn_80077A34 over +0x2AC with fn_1_104B20 and the (result - base) / 4 index |
 | `rel/equiv_105acc.cpp` | `fn_1_105E38` | 372 | 63.8 | parameter name rebuild: same five lbl_1_data_15888 offsets, 0xA0 buffer format, fn_1_213748 with fn_1_214DD0 and the +0x2D8 handle swap; register allocation and scheduling differ |
-| `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 100.0 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; register choice differs |
+| `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 100.0 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; all 37 instructions align exact (ai_instr_align), kept Equivalent only because the unit is not closed as Matching |
 | `rel/equiv_105acc.cpp` | `fn_1_1060B0` | 208 | 90.9 | third handle-array release with fn_1_106A44 on each element; register allocation differs |
 
 ### Hot audio fade unit (2026-12-12, w2-e2)
@@ -4280,7 +4278,7 @@ near zero even for identical instruction sequences.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `ig/igA_800B90B4.cpp` | `fn_800B90B4` | 336 | 99.3 | same 84 instructions and calls (fn_8005A8B4 + manager slots +0xB4/+0xE4, fn_8005A728, fn_800E5C0C), same register roles except one copy: retail materialises the zero token of the new-slot loop with `li r29,0`, GC/2.7 copies the loop counter's zero (`mr r29,r28`); fn_800B9204 in the same unit matches |
-| `rel/equiv_8c68c.cpp` | `fn_1_8C68C` | 828 | 26.9 | kart state switch: same exit/enter member-pointer handlers and chaining; retail unrolls the chain four times before recursing, ours loops |
+| `rel/equiv_8c68c.cpp` | `fn_1_8C68C` | 828 | 26.9 | kart state switch: same exit/enter member-pointer handlers and chaining; retail unrolls the chain four times before recursing, ours recurses once per link |
 | `rel/equiv_8c68c.cpp` | `fn_1_8C9C8` | 64 | 0.0 | state-switch gate: same condition; retail tail-calls fn_1_8C68C forwarding r5 untouched, ours takes it as a third parameter |
 | `rel/equiv_8c68c.cpp` | `fn_1_8CA08` | 2076 | 75.2 | pickup/trigger volume scan: same fn_1_13AF40/13AD88 calls, table offsets, quaternion plane push-out; retail saves f25-f31 (register pressure) and reads f27/f28 uninitialised (0 here) |
 | `rel/equiv_8c68c.cpp` | `fn_1_8D224` | 1140 | 67.7 | ground probe: same fn_1_232BAC probes and field writes; f2 (second float arg) is read uninitialised by retail on the no-ground path; scheduling of the vector temporaries differs |

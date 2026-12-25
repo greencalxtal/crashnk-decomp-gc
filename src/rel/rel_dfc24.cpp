@@ -25,7 +25,11 @@ void fn_1_CFF2C(void* self);
 void fn_1_D0128(void* self, void* stream);
 
 static inline u32 bswap32(u32 v) {
+#ifdef PORT
+    return v;  // little-endian host: the value is already in stream order
+#else
     return (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
+#endif
 }
 
 // Writes `count` bits of `value` (big-endian) into the stream.
