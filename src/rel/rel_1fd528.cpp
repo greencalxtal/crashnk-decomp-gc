@@ -83,7 +83,7 @@ void fn_80112E94(void* a, void* b);
 void* fn_80100948(void* a, void* b, s32 c);
 void fn_801361BC(void* self, void* meta, void* fn, void* slot);
 void* fn_1_136A10(u32 pool, s32 flag);
-void* fn_1_1FCDDC(void* obj);
+void* fn_1_1FCDDC(void* mem, void* pool);
 void fn_1_1FBF08();
 void fn_1_1FECE8(void* slot, void* fn, s32 arg);
 void fn_1_1FDF34(void* a, void* b);
@@ -104,7 +104,7 @@ static inline void releaseRef(Rt* o) {
 }
 
 static inline void call74Seq(Self* arg0) {
-    arg0->f60->rc = arg0->f28;
+    *(f32*)((char*)arg0->f60 + 0x10) = arg0->f28;
     ((Vt74*)arg0->f68->vt)->slot74(arg0->f68, 1);
     ((Vt74*)arg0->f6C->vt)->slot74(arg0->f6C, 0);
     ((Vt74*)arg0->f70->vt)->slot74(arg0->f70, 0);
@@ -206,7 +206,7 @@ extern "C" void fn_1_1FDA04(Self* arg0) {
     void* poolObj = fn_1_136A10(lbl_1_bss_730->f54, 1);
     void* v = ((Vt1C*)*(void***)poolObj)->slot1C(poolObj, 0x40);
     if (v != 0)
-        v = fn_1_1FCDDC(poolObj);
+        v = fn_1_1FCDDC(v, poolObj);
     arg0->f5C = (Rt*)v;
     call74Seq(arg0);
 }
