@@ -1099,19 +1099,19 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800AAAA8.cpp` | `fn_800AB71C` | 292 | 69.21 | quaternion product: same four 0.5-scaled combinations; mwcc reuses the products differently |
 | `ig/igA_800AAAA8.cpp` | `fn_800AB840` | 276 | 82.94 | segment start/delta/length with the normalise guard; same stores and 5e-7 test |
 | `ig/igA_800AAAA8.cpp` | `fn_800AB954` | 368 | 63.45 | transforms the segment direction through the matrix (two fn_800AD8E4 calls with the same arguments) and renormalises; register allocation differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC22C` | 304 | 94.28 | sphere radius scaled by the matrix and renormalised through `fn_800AD8E4` (3 args, the matrix traced in r5); same stores, mwcc schedules the squared row lengths differently |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC35C` | 148 | 77.38 | sphere vs AABB: same early-outs, per-axis squared excess and radius test; loop kept as the 3-iteration unrolled compare |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC3F0` | 96 | 95.63 | sphere vs plane: same centre dot normal, radius add and `<= 0` result; one register differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC450` | 124 | 85.74 | sphere vs sphere: squared centre distance <= squared radius sum; register allocation and load order differ |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC4CC` | 332 | 70.40 | segment vs box slab: same normal dot, radius expansion and two clamped distance tests; retail keeps values in different registers |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 75.95 | sphere guard then `fn_800B0F94(arg1, arg0)` (u8 result) and boolean normalise; register allocation differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC66C` | 260 | 69.38 | sphere vs box: same per-axis max/min squared distances and the `<= r2` / `< sum` results; register allocation differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC770` | 164 | 81.68 | sphere vs sphere with the exact-touch 2/1 results; same compares |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC904` | 116 | 99.79 | point vs sphere: same radius guard and squared-distance test, one word differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 63.58 | segment vs sphere: same midpoint grow path, `fn_800A156C` + `fn_800B1144(..., 8)` path and radius store; the normalise chain is scheduled differently |
-| `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 64.08 | sphere merge: same adopt/grow/average branches and radius arithmetic; retail keeps the operands in other registers |
-| `ig/igA_800ABFE8.cpp` | `fn_800ACC84` | 124 | 65.90 | sphere vs box: the same two `fn_800B10E8(arg0, ...)` calls (corner point traced); register choice differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800ACD00` | 356 | 70.20 | point vs sphere: same adopt-centre path and centre move along the delta; register allocation and schedule differ |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC22C` | 304 | 94.3 | measured: 61 of 76 retail instructions equal, 2 differ in registers, 10 in operands, 1 extra, 3 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC35C` | 148 | 77.4 | measured: 14 of 37 retail instructions equal, 13 differ in registers, 5 in operands, 4 in opcode, 3 extra, 1 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC3F0` | 96 | 95.6 | measured: 10 of 24 retail instructions equal, 13 differ in registers, 1 in operands; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC450` | 124 | 85.7 | measured: 25 of 31 retail instructions equal, 2 differ in registers, 2 in operands, 2 extra, 2 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC4CC` | 332 | 70.4 | measured: 25 of 83 retail instructions equal, 26 differ in registers, 17 in operands, 9 in opcode, 2 extra, 6 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 76.0 | measured: 17 of 21 retail instructions equal, 1 differ in registers, 1 in operands, 3 extra, 2 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC66C` | 260 | 69.4 | measured: 25 of 65 retail instructions equal, 29 differ in registers, 7 in operands, 13 extra, 4 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC770` | 164 | 81.7 | measured: 18 of 41 retail instructions equal, 8 differ in registers, 7 in operands, 6 in opcode, 2 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC904` | 116 | 99.8 | measured: 23 of 29 retail instructions equal, 6 in operands; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 63.6 | measured: 29 of 77 retail instructions equal, 19 differ in registers, 13 in operands, 8 in opcode, 6 extra, 8 missing; diffcheck same |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 64.1 | paired singles; same adopt/grow/average branches and radius arithmetic, other registers |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACC84` | 124 | 65.9 | sphere vs box: same two fn_800B10E8(arg0, ...) calls with the corner point traced; retail is longer through paired singles |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACD00` | 356 | 75.2 | measured: 42 of 89 retail instructions equal, 25 differ in registers, 13 in operands, 4 in opcode, 7 extra, 5 missing; diffcheck same |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3A7C` | 44 | 99.09 | virtual slot 0x10C on the object; one word differs in the vtable load |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3AE8` | 152 | 64.29 | unpacks the ARGB word at +0x43C into four 1/255-scaled floats; the unsigned-int-to-float conversions are scheduled differently |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3B94` | 20 | 59.0 | two stores to the out word (0, then +0x438); retail keeps the value in r4, mwcc reloads it |
@@ -3688,8 +3688,8 @@ out of the port.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 86.5 | texture-slot assignment: same leading-enable count, kept/new slot masks, the 20-slot free search with GXInitTexObjCI (wrap tables lbl_80212D24, mipmap bool, slot as tlut) + fn_80190FB4, stamp-bump overflow reassign loop and the two fn_80190F18 map loops through lbl_8023B750; register allocation differs (audit: one lwzx-vs-lwz 0x88 access) |
-| `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 84.4 | GX material setup: same Tev op/in tables off lbl_80212A50, ind-mode switch with the 0x18-byte fn_80191738 copy, the three coord-gen passes (matrix copy/identity, row patches, PSMTXScale/Trans/Concat, GXLoadTexMtxImm/Nrm and GXSetTexCoordGen2 argument sets per genMode 0/1/2/3/5/6/7), ind-stage and TevOrder loops, tail stage and empty-material fallbacks; GXSetTexCoordGen2 li constants pair differently across the switch cases (audit: 6, all in fn_800E6714) |
+| `ig/igA_800E61A4.cpp` | `fn_800E6308` | 1036 | 86.5 | measured: 134 of 259 retail instructions equal, 75 differ in registers, 30 in operands, 18 in opcode, 5 extra, 2 missing; diffcheck same |
+| `ig/igA_800E61A4.cpp` | `fn_800E6714` | 4468 | 87.5 | paired singles, not run; same Tev setup, coord-gen passes and stage loops; fn_800E5598 results are truncated to u8 as in retail |
 Merge note (card 53): this branch and origin/main both implemented
 0x801CA0F4..0x801CB2DC as Equivalent (branch: `ig/igA_801CA0F4.cpp`,
 main: `cri/cri_801ca0f4.cpp`). The main CRI unit is kept (rounded
@@ -5054,7 +5054,7 @@ near zero even for identical instruction sequences.
 | `ig/igA_8006BBC0.cpp` | `fn_8006BDC0` | 132 | 87.2 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF1C` | 56 | 98.2 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF54` | 64 | 99.4 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.8 | box vs box: same two `fn_800B0F38` calls (arg0, point or corner) and `fn_800B1010` fallback, 2/1/0 result |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.8 | paired singles; same two fn_800B0F38 calls (arg0, point or corner) and fn_800B1010 fallback, 2/1/0 result |
 | `ig/igA_800AF860.cpp` | `fn_800AF968` | 164 | 0.0 | as `fn_800AF860` in this unit: weighted skinning: out = sum_j w_j * (pos * M_j + t_j) with the w > threshold skip; same three rows and stride, mwcc schedules the fmadd chains differently |
 | `rel/rel_a99c.cpp` | `fn_1_A99C` | 108 | 73.0 | as `fn_1_AA38` in this unit: sign-magnitude bit writer (magnitude bits with byte-aligned fast path, then sign bit); one instruction fewer and the byte RMW address is formed differently; behaviour identical |
 | `rel/rel_132c8.cpp` | `fn_1_13830` | 152 | 99.7 | as `fn_1_132C8` in this unit: same calls, offsets and branches in retail order (name/texture table loader and 4-viewport camera set); register allocation and constant/loop-counter scheduling differ (audit clean or only reordered immediates) |
@@ -6484,10 +6484,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_800ce580.cpp` | `fn_800CE580` | 2368 | 66.2 | large sampler, operand order and spills differ |
 | `ig/ig_800ce580.cpp` | `fn_800CEEC0` | 628 | 73.7 | switch lowered as compare chain |
 | `ig/ig_800ce580.cpp` | `fn_800CF134` | 128 | 90.3 | refcount order |
-| `ig/ig_800cf1c4.cpp` | `fn_800CF1C4` | 148 | 88.9 | order of release and clear |
-| `ig/ig_800cf1c4.cpp` | `fn_800CF264` | 88 | 99.5 | argument register order |
-| `ig/ig_800cf1c4.cpp` | `fn_800CF2BC` | 176 | 45.5 | table index arithmetic order |
-| `ig/ig_800cf1c4.cpp` | `fn_800CF36C` | 248 | 77.5 | release order |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF1C4` | 148 | 88.9 | measured: 28 of 37 retail instructions equal, 1 differ in registers, 4 in operands, 2 in opcode, 2 missing; diffcheck same |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF264` | 88 | 99.5 | measured: 20 of 22 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF2BC` | 176 | 97.8 | same field reads, clamps and stack copy of the 36-word table indexed [b][a][c][d] when b >= 0; index arithmetic order and registers differ (random inputs index far outside the table and stop) |
+| `ig/ig_800cf1c4.cpp` | `fn_800CF36C` | 248 | 77.5 | measured: 30 of 62 retail instructions equal, 14 differ in registers, 7 in operands, 6 in opcode, 2 extra, 5 missing; diffcheck same |
 | `ig/ig_800cf47c.cpp` | `fn_800CF494` | 448 | 72.6 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CF654` | 532 | 70.2 | loop body scheduling |
 | `ig/ig_800cf47c.cpp` | `fn_800CF868` | 604 | 59.1 | loop body scheduling |

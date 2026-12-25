@@ -144,7 +144,7 @@ extern TexIdPool lbl_8023B720;
 extern TexIdPool lbl_8023B750;
 extern u8 lbl_8023E163;
 extern void fn_800E7FD8(Material* self, Tex* tex);
-extern s32 fn_800E5598(TexIdPool* pool, s32 idx);
+extern u8 fn_800E5598(TexIdPool* pool, s32 idx); // every caller here truncates to u8
 extern void fn_800A66FC(M44* m);
 extern void fn_800A6E3C(M44* dst, M44* src);
 extern void fn_800A67F4(M44* out, M44* a, M44* b);
