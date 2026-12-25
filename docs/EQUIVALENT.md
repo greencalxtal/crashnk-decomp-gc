@@ -7716,3 +7716,24 @@ near zero even for identical instruction sequences.
 | `ig/ig_80030594.cpp` | `fn_800310CC` | 332 | 99.9 | measured: 81 of 83 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80030594.cpp` | `fn_80031218` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
 | `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
+| `ig/ig_8008306c.cpp` | `fn_8008306C` | 188 | 24.8 | measured: 31 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 3 in opcode, 4 extra, 8 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_80083128` | 188 | 24.8 | measured: 31 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 3 in opcode, 4 extra, 8 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800831E4` | 188 | 24.8 | measured: 31 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 3 in opcode, 4 extra, 8 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800832A0` | 132 | 27.8 | retail unrolls the word clear by 8; same n>=32 word part, n&=3 and byte tail |
+| `ig/ig_8008306c.cpp` | `fn_80083324` | 112 | 88.6 | same calls and stores in order (filter reset, gain 0xff, 64 slots 0, one-time curve table) |
+| `ig/ig_8008306c.cpp` | `fn_80083394` | 216 | 70.1 | measured: 25 of 54 retail instructions equal, 12 differ in registers, 11 in operands, 6 in opcode, 4 extra; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_8008346C` | 188 | 79.6 | measured: 31 of 47 retail instructions equal, 3 differ in registers, 4 in operands, 4 in opcode, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_80083528` | 68 | 60.0 | measured: 9 of 17 retail instructions equal, 1 differ in registers, 1 in operands, 5 in opcode, 1 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_8008356C` | 40 | 37.0 | measured: 2 of 10 retail instructions equal, 2 differ in registers, 1 in operands, 4 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_80083594` | 64 | 57.5 | measured: 8 of 16 retail instructions equal, 1 differ in registers, 1 in operands, 5 in opcode, 1 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800835D4` | 64 | 57.5 | measured: 8 of 16 retail instructions equal, 1 differ in registers, 1 in operands, 5 in opcode, 1 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_8008367C` | 112 | 54.4 | measured: 12 of 28 retail instructions equal, 5 differ in registers, 2 in operands, 6 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800836EC` | 264 | 55.1 | same clear, one-time guard and two 64-entry tables (i*0x400/63, 1024*sin); only FPR saves and code shape differ |
+| `ig/ig_8008306c.cpp` | `fn_800837F4` | 812 | 43.9 | all four kind branches and the default checked against the asm; clamps and angle reduction are written as inline helpers |
+| `ig/ig_8008306c.cpp` | `fn_80083B7C` | 992 | 84.4 | measured: 154 of 248 retail instructions equal, 26 differ in registers, 38 in operands, 13 in opcode, 9 extra, 17 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_80083F5C` | 196 | 81.3 | measured: 5 of 49 retail instructions equal, 30 differ in registers, 8 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_80084020` | 180 | 85.6 | measured: 38 of 45 retail instructions equal, 4 differ in registers, 1 in operands, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800840D4` | 160 | 5.8 | both deadband sides and the middle zero checked; retail repeats the clamp per side, C shares it |
+| `ig/ig_8008306c.cpp` | `fn_80084174` | 96 | 84.6 | measured: 10 of 24 retail instructions equal, 11 differ in registers, 1 in operands, 1 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_8008306c.cpp` | `fn_800841D4` | 324 | 82.5 | same resets and coefficient load; retail first copies a mostly uninitialised stack array (only word 0 = 0x1000) into coeff, all overwritten, omitted |
+| `ig/ig_8008306c.cpp` | `fn_80084318` | 924 | 79.9 | velocity ring, 10-tap filter, effect mix, gain, curve lookup, clamps and SIControlSteering calls checked branch by branch |
