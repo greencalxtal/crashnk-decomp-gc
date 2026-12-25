@@ -7718,3 +7718,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
 | `auto/tu_066920.cpp` | `fn_1_66920` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
 | `auto/tu_0671e0.cpp` | `fn_1_671E0` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_067254.cpp` | `fn_1_67254` | 268 | 99.9 | measured: 66 of 67 retail instructions equal, 1 differ in registers; diffcheck same |
