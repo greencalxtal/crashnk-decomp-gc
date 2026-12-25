@@ -5063,7 +5063,6 @@ near zero even for identical instruction sequences.
 | `ig/igA_61c88.cpp` | `fn_80061C88` | 376 | 81.9 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BC70` | 228 | 37.6 | from the runtime-verify waves; see the unit header |
 | `ig/igA_8006BBC0.cpp` | `fn_8006BDC0` | 132 | 87.2 | from the runtime-verify waves; see the unit header |
-| `ig/igMeta_8006C988.cpp` | `fn_8006CD3C` | 80 | 0.0 | as `fn_8006C988` in this unit: guard + vtable +0x58 call; GC/2.7 schedules the buffer reload differently |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF1C` | 56 | 98.2 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
 | `ig/igA_8009CEA4.cpp` | `fn_8009CF54` | 64 | 99.4 | as `fn_8009CEA4` in this unit: registers lbl_802397E0: `fn_800566BC(object, table+0x18, 1)` then `fn_80056738(object, +0x28, +0x2C, +0x30, fn_80056B18())`; same calls and arguments, GC/2.7 materialises the table base per use (`fn_8009CF1C`/`fn_8009CF54` of the unit are near-matches) |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC814` | 240 | 66.8 | box vs box: same two `fn_800B0F38` calls (arg0, point or corner) and `fn_800B1010` fallback, 2/1/0 result |

@@ -98,7 +98,7 @@ void fn_1_4B8D4(void* a, s32 b);
 void fn_1_1A2D64(void);
 void* fn_1_1B18D4(void* a);
 void* fn_8009768C(void* a, s32 b);
-void fn_800C93D8(void* a, s32 b, void* c);
+u8 fn_800C93D8(void* a, s32 b, void* c);
 void fn_1_23D804(void* a, void* b);
 void* memcpy(void* dst, const void* src, u32 n);
 void fn_80112E94(void* a, void* b);

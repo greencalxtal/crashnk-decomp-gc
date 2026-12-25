@@ -34,7 +34,7 @@ extern void fn_8004B32C(void* block);
 extern void* fn_8004B38C(...);
 extern void fn_800590E4(void*);
 extern void* fn_8005A8B4(void* obj);
-extern void fn_800C93D8(void* obj, s32 kind, void* handle);
+extern u8 fn_800C93D8(void* obj, s32 kind, void* handle);
 extern void fn_800CC1CC(void* image, void* src, s32 format, u16 width, u16 height);
 extern void* fn_800CC6E4(void*);
 extern s32 fn_800DF1D8(void*);

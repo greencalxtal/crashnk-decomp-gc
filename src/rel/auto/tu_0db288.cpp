@@ -63,11 +63,11 @@ void* fn_1_C5E28(void* handle, f32* pos, f32* quat, s32 idx);
 void* fn_1_C699C(void* handle, f32* pos, f32* quat);
 void fn_1_2D6E8(void* a, void* b);
 void fn_1_DB0F0(void* self, f32* vec, f32* quat, f32 scale);
-void fn_1_D81C8(void* self, void* elem);
-void fn_1_D8404(void* self, void* elem);
-void fn_1_D8A7C(void* self);
-void fn_1_D8CA0(void* self, void* elem);
-void fn_1_D8E74(void* self, void* elem);
+void* fn_1_D81C8(void* self, void* elem);
+void* fn_1_D8404(void* self, void* elem);
+void* fn_1_D8A7C(void* self);
+void* fn_1_D8CA0(void* self, void* elem);
+void* fn_1_D8E74(void* self, void* elem);
 void fn_1_17E3C(f32* out, f32* rot, f32* v);
 s32 fn_1_233D10(void* world, f32* start, f32* end, u32 a, u32 b, f32 radius, f32 fw);
 

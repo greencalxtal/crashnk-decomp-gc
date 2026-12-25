@@ -44,7 +44,7 @@ void* fn_8004B38C(void* ptr);
 void* fn_8005A6D8(void* object, igS32 size, igS32 align);
 void* fn_8005A8B4(void* object);
 int fn_80064468(const char* fmt, ...);
-void fn_800C93D8(TexImage* dst, igS32 format, TexImage* src);
+igU8 fn_800C93D8(TexImage* dst, igS32 format, TexImage* src);
 void fn_800CC3D0(TexImage* image, void* dst);
 TexImage* fn_800CC6E4(void* pool);
 igS32 fn_800E5CD0(igS32 format);

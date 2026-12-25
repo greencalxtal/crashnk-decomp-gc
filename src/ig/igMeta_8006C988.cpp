@@ -163,12 +163,16 @@ extern "C" int fn_8006CC74(StringTable* self, const char* s) {
     return oldLength;
 }
 
-extern "C" void fn_8006CD3C(StringTable* self, const char* s) {
+// retail calls fn_8006CC74 here
+#pragma dont_inline on
+extern "C" int fn_8006CD3C(StringTable* self, const char* s) {
     extern int fn_8006CD8C(StringTable*, const char*);
-    if (fn_8006CD8C(self, s) != -1)
-        return;
-    fn_8006CC74(self, s);
+    int offset = fn_8006CD8C(self, s);
+    if (offset != -1)
+        return offset;
+    return fn_8006CC74(self, s);
 }
+#pragma dont_inline reset
 
 extern "C" int fn_8006CD8C(StringTable* self, const char* s) {
     HashArray* h = self->hash;
