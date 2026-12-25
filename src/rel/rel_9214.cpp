@@ -51,10 +51,10 @@ void fn_1_9214() {
     Slot* args = (Slot*)(lbl_1_bss_F18 + 0x08);
     Slot* results = (Slot*)(lbl_1_bss_F18 + 0x608);
     Slot* callbacks = (Slot*)(lbl_1_bss_F18 + 0xC08);
-    u32 start = loader->tableD0[loader->count];
-    u32 end = loader->tableBC[loader->count];
+    s32 start = loader->tableD0[loader->count];
+    s32 end = loader->tableBC[loader->count];
 
-    for (u32 i = start; i < end; i++) {
+    for (s32 i = start; i < end; i++) {
         loader->current = i;
         void* obj = fn_1_6EE4(lbl_1_bss_E78, args[loader->count].words[i]);
         results[loader->count].words[i] =

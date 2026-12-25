@@ -30,7 +30,7 @@ struct Root {
 
 extern "C" {
 extern Root* lbl_1_bss_84C0;
-void fn_1_F3DB8(s32 v);
+s32 fn_1_F3DB8(s32 v);
 }
 
 static u32 bitAt(const BitIn* in, u32 bit) {
@@ -38,8 +38,10 @@ static u32 bitAt(const BitIn* in, u32 bit) {
 }
 
 extern "C" s32 fn_1_4F518(void* unused, BitIn* in) {
-    s32 v = 0;
-    if (in->pos + 3 <= in->end) {
+    s32 v;
+    if (in->pos + 3 > in->end) {
+        v = 0;
+    } else {
         u32 field = 0;
         for (u32 i = 0; i < 3; i++) {
             field |= bitAt(in, in->pos + i) << i;
@@ -48,6 +50,5 @@ extern "C" s32 fn_1_4F518(void* unused, BitIn* in) {
         v = (s32)field;
     }
     lbl_1_bss_84C0->acc->total += v * 1000;
-    fn_1_F3DB8(v);
-    return v;
+    return fn_1_F3DB8(v);
 }
