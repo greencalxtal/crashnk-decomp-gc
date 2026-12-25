@@ -44,7 +44,7 @@ void * fn_1_2A63B4(void *arg0, void *arg1, void *arg2) {
     s32 temp_r8;
     s32 temp_r8_2;
     s32 var_ctr;
-    u32 temp_r11;
+    s32 temp_r11;
     u32 temp_r6;
     u32 temp_r7;
     u32 var_ctr_2;
@@ -58,7 +58,7 @@ void * fn_1_2A63B4(void *arg0, void *arg1, void *arg2) {
         return arg1;
     }
     temp_r6 = (u32)*(void **)((char *)arg0 + 0x8) + (*(u32 *)((char *)arg0 + 0x4) * 0x30);
-    temp_r11 = (temp_r6 - (u32)arg2) / 48;
+    temp_r11 = (s32)(temp_r6 - (u32)arg2) / 48;
     if (temp_r11 != 0) {
         var_r9 = arg2;
         temp_r7 = (temp_r6 + 0x2F - (u32)var_r9);
@@ -105,7 +105,7 @@ block_7:
             var_ctr_3 -= 1;
         } while (var_ctr_3 != 0);
     }
-    *(u32 *)((char *)arg0 + 0x4) = *(u32 *)((char *)arg0 + 0x4) - (((u32)arg2 - (u32)arg1) / 48);
+    *(u32 *)((char *)arg0 + 0x4) = *(u32 *)((char *)arg0 + 0x4) - ((s32)((u32)arg2 - (u32)arg1) / 48);
     return arg1;
 }
 void fn_1_2A65BC(void *arg0, void *arg1, u32 arg2, void *arg3) {
