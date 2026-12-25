@@ -46,7 +46,8 @@ struct Sub {
 
 struct Obj {
     Base* unk0;       // 0x00
-    unsigned char pad4[0xD0 - 4];
+    Vtbl* vt;         // 0x04
+    unsigned char pad8[0xD0 - 8];
     u32 unkD0;        // 0xD0
 };
 
@@ -67,17 +68,19 @@ void fn_1_27E48(void* p, int n);
 void fn_1_DFDD8(Obj* self, Sub* o) {
     Inner* r;
     u32 d;
+    Base* m;
     Global* g;
 
-    if (self->unk0->vt->fn30(self->unk0, o) == 0)
+    if (self->vt->fn30(self, o) == 0)
         return;
-    self->unk0->vt->fn34(self->unk0, 0);
+    self->vt->fn34(self, 0);
     if (o->unk7C != 0 && o->unk7C->unk15 != 0)
         return;
-    r = (Inner*)self->unk0->vt->fn1C(self->unk0, 0x10);
+    m = self->unk0;
     d = self->unkD0;
+    r = (Inner*)m->vt->fn1C(m, 0x10);
     if (r) {
-        r->unk0 = self->unk0;
+        r->unk0 = m;
         r->unk4 = &lbl_1_data_1D70;
         r->unk8 = 0x10;
         r->unk4 = &lbl_1_data_1D54;

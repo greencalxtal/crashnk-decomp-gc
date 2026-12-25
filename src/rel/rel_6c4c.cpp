@@ -25,7 +25,7 @@ char* fn_1_6C4C(char* self, int flags) {
         fn_1_7164(self);
         char* obj = *(char**)(self + 0x5DCC);
         fn_1_138C70(obj, -1);
-        ReleaseFn release = (ReleaseFn)(*(void**)(*(char**)obj + 0x2C));
+        ReleaseFn release = (ReleaseFn)(*(void**)(**(char***)obj + 0x2C));
         release(*(char**)obj, obj);
         fn_1_17A8F4();
         fn_1_6BDC();

@@ -19,13 +19,13 @@ typedef unsigned char u8;
 typedef signed long s32;
 
 extern "C" {
-s32 fn_1_CFF2C(void* self);
-s32 fn_1_D3B60(void* self);
+u8 fn_1_CFF2C(void* self);
+u8 fn_1_D3B60(void* self);
 }
 
 struct VTable {
     u8 pad0[0x30];
-    s32 (*fn30)(void*);  // 0x30
+    u8 (*fn30)(void*);  // 0x30
 };
 
 struct ItemD3ABC {

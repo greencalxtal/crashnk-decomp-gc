@@ -24,7 +24,7 @@ struct Bss84C0 {
 
 struct At8 {
     u8 pad[8];
-    f32 f8;
+    s32 f8;
 };
 
 extern "C" void* lbl_1_bss_84C0;

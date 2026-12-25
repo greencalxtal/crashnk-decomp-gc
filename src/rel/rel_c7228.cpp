@@ -29,8 +29,9 @@ struct Obj {
 struct Stream {
     u8 pad0[4];
     u8* data;      // 0x04
-    u32 cap;       // 0x08
+    u8 pad8[4];
     u32 bit;       // 0x0C
+    u32 cap;       // 0x10
 };
 
 struct Src {

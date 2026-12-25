@@ -273,23 +273,21 @@ extern "C" f32* fn_1_E82DC(Hud* h, s32 kind, s32 id) {
 }
 
 // Project a HUD point through per-player matrices into screen space.
-extern "C" void fn_1_E84B4(s32 player, s32 /*unused*/, f32* p) {
+extern "C" void fn_1_E84B4(s32 player, f32* in, f32* p) {
     char* base = lbl_1_bss_58FB8;
+    Viewport* vp = ((Viewport**)(base + 0x14))[player];
     char* mtx = base + (player << 6);
-    Viewport* vp = *(Viewport**)(base + player * 4 + 0x14);
-    fn_800AD8E4(p, (f32*)(mtx + 0x24), (f32*)base);   // r6 not used by callee in retail
+    fn_800AD8E4(p, in, (f32*)(mtx + 0x24));
     fn_800AD8E4(p, p, (f32*)(mtx + 0x124));
     f32 x = p[0];
-    if (fabsf(x) >= 1.0f || fabsf(p[1]) >= 1.0f) {
+    if ((f32)__fabs(x) >= 1.0f || (f32)__fabs(p[1]) >= 1.0f) {
         p[2] = -1.0f;
         return;
     }
-    s32 sw = lbl_1_bss_4604->w;
-    s32 sh = lbl_1_bss_4604->h;
-    f32 w = (f32)(vp->w * 0x280 / sw);
-    p[0] = 0.5f * ((1.0f + x) * w) + (f32)(vp->x * 0x280 / sw);
-    f32 h = (f32)(vp->h * 0x1E0 / sh);
-    p[1] = -(0.5f * ((1.0f + p[1]) * h) - ((f32)(vp->y * 0x1E0 / sh) + h));
+    f32 w = (f32)(vp->w * 0x280 / lbl_1_bss_4604->w);
+    p[0] = 0.5f * ((1.0f + x) * w) + (f32)(vp->x * 0x280 / lbl_1_bss_4604->w);
+    f32 h = (f32)(vp->h * 0x1E0 / lbl_1_bss_4604->h);
+    p[1] = -(0.5f * ((1.0f + p[1]) * h) - ((f32)(vp->y * 0x1E0 / lbl_1_bss_4604->h) + h));
 }
 
 static inline NamedEntry* findChild(Hud* h, const char* name, s32 id) {

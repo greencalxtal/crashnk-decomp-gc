@@ -30,6 +30,7 @@ struct Dst4C8 {
     f32 x;       // 0x30
     f32 y;       // 0x34
     f32 z;       // 0x38
+    s32 pad3C;
     f32 a;       // 0x40
     f32 b;       // 0x44
     f32 c;       // 0x48
@@ -55,13 +56,20 @@ s32 fn_1_2B4478(Obj78 *o, Obj78 *arg) {
 }
 
 void fn_1_2B44C8(Dst4C8 *d, Src4C8 *s) {
-    d->x = s->x;
-    d->y = s->y;
-    d->z = s->z;
-    d->a = s->a;
-    d->b = s->b;
-    d->c = s->c;
-    d->d = s->d;
+    f32 x = s->x;
+    f32 y = s->y;
+    d->x = x;
+    x = s->z;
+    d->y = y;
+    y = s->a;
+    d->z = x;
+    x = s->b;
+    d->a = y;
+    y = s->c;
+    d->b = x;
+    x = s->d;
+    d->c = y;
+    d->d = x;
     d->f50 = s->f20;
 }
 

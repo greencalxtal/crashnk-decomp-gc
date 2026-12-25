@@ -10,12 +10,18 @@ typedef float f32;
 #define VCALL(T, obj, off) (*(T*)((char*)*(void**)(obj) + (off)))
 
 extern "C" char* fn_1_892BC(char* self, s32 kind, s32 sub);
-extern "C" s32 fn_1_8913C(char* self, s32 kind, s32 sub, u32 value);
+extern "C" char* fn_1_8931C(char* self, s32 kind, s32 sub);
 extern "C" void fn_1_13A2DC(u8* buf, s32 n, const char* fmt, ...);
 extern "C" char lbl_1_data_F270[];
 
 extern "C" s32 fn_1_891A0(char* self, s32 kind, s32 sub, s32 key, s32 arg, u32 value) {
-    s32 idx = fn_1_8913C(self, kind, sub, value);
+    char* table = fn_1_8931C(self, kind, sub);
+    s32 idx = 0;
+    for (s32 i = 0; i < 5; i++, idx++) {
+        if (value < *(u32*)(table + i * 0x18 + 0x14)) goto found;
+    }
+    idx = -1;
+found:
     char* p = fn_1_892BC(self, kind, sub);
     if (idx < 4) {
         s32 off = 0x60;

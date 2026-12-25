@@ -10,7 +10,7 @@ void fn_80006E00(void*);
 char* fn_1_9ECE4(char* self, short mode) {
     if (self != 0) {
         char* obj = *(char**)(self + 0x28);
-        (*(void (**)(char*))(*(char**)(*(char**)obj + 4) + 8))(obj);
+        (*(void (**)(char*))(*(char**)(obj + 4) + 8))(obj);
         *(void**)(self + 0x28) = 0;
         fn_1_9EF18(self);
         volatile int spin = 8;

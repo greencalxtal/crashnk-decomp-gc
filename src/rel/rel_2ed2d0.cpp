@@ -33,7 +33,7 @@ extern char lbl_1_data_3CF0[];
 extern "C" {
 void fn_80007FB0(void* pool, void* object);
 void* fn_80007EAC(void* pool);
-void fn_800071D4(void* dst, void* a, void* b, s32 elemSize, s32 count);
+void* fn_800071D4(void* dst, void* a, void* b, s32 elemSize, s32 count);
 void fn_80006EF0(void* ptr, void* a, void* b, s32 c);
 void exit(s32 code);
 
@@ -168,8 +168,8 @@ extern "C" s32 fn_1_2ED510(void* set_, void* elems_, s32 n) {
     }
     u8* oldItems = set->items;
     s32 total = set->count + n;
-    set->items = (u8*)fn_1_236CD0(total * 6 + 0x10, 0x12);
-    fn_800071D4(set->items, (void*)fn_1_2493EC, (void*)fn_1_231E0C, 6, total);
+    set->items = (u8*)fn_800071D4(fn_1_236CD0(total * 6 + 0x10, 0x12), (void*)fn_1_2493EC,
+                                  (void*)fn_1_231E0C, 6, total);
     fn_1_2396A0(set->items, oldItems, set->count * 6);
     fn_80006EF0(oldItems, (void*)fn_1_231E0C, (void*)fn_1_2493CC, 0);
     for (s32 i = 0; i < n; i++) {

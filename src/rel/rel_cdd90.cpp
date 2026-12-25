@@ -310,18 +310,19 @@ void fn_1_CDD90(Self* self) {
     Handle* w4C = self->w4C;
     Handle* w58 = self->w58;
     s32 mountState = m->state;
-    signed char k4C = w4C->b1E;
-    signed char k58 = w58 ? w58->b1E : 1;
-    u8 b4C = w4C->b1C;
-    u8 b58 = w58 ? w58->b1C : 1;
+    s32 k4C = w4C->b1E;
+    s32 k58 = w58 ? w58->b1E : 1;
+    s32 b4C = w4C->b1C;
+    s32 b58 = w58 ? w58->b1C : 1;
 
     s32 mode = 0;
     s32 bar = 0;
     u8 enable = 0;
 
+    s32 r24 = fn_1_13E8C(lbl_1_bss_4AD4, 0);
+
     if (mountState == 2 || (mountState == 3 && self->b5C != 0)) {
         // Active item: animation bookkeeping shared by states 2 and 3.
-        s32 r24 = fn_1_13E8C(lbl_1_bss_4AD4, 0);
         self->b5C = 1;
         if (self->f60 == 4)
             self->f60 = fn_1_209B0(lbl_1_bss_7178);

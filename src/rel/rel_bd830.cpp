@@ -51,7 +51,7 @@ void fn_1_BD830(Obj* self, Sub* s) {
 }
 
 void fn_1_BD8B0(Obj* self, Sub* s) {
-    u32 x = s->unk104;
-    self->unk70 = (x & -x) >> 31;
+    int x = s->unk104;
+    self->unk70 = x > 0;
 }
 }

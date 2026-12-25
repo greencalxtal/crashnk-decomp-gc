@@ -74,10 +74,11 @@ Obj* fn_1_38770(Obj* self, s16 freeIt) {
     fn_1_38944(self);
 
     {
-        ListOwner* owner = (ListOwner*)self->field164;
-        if (owner != 0) {
-            Node* node = owner->field04;
-            if (node != 0) {
+        // retail frees wrap and owner even when they are null
+        ListOwner* wrap = (ListOwner*)self->field164;
+        if (wrap != 0) {
+            ListOwner* owner = (ListOwner*)wrap->field04;
+            if (owner != 0) {
                 Node* it;
                 Node* end;
 
@@ -105,6 +106,7 @@ Obj* fn_1_38770(Obj* self, s16 freeIt) {
             }
             virtual2C(owner->field00, owner);
         }
+        virtual2C(wrap->field00, wrap);
     }
 
     virtual2C(self->field00, self->field04);

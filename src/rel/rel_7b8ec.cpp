@@ -50,8 +50,8 @@ extern void* lbl_1_bss_4A248;
 extern void* lbl_1_bss_4929C;
 extern char lbl_1_data_E980[];
 
-It fn_1_77854(List* l);  // begin
-It fn_1_77848(List* l);  // end
+void fn_1_77854(It* out, List* l);  // begin
+void fn_1_77848(It* out, List* l);  // end
 void fn_1_7BF30(void* self);
 void fn_1_7CA80(void* self);
 void fn_1_AE80C(void* obj, s32 a);
@@ -141,11 +141,23 @@ static inline void listErase(List* l, Node* n) {
     l->size--;
 }
 
+static inline Node* listBegin(List* l) {
+    It it;
+    fn_1_77854(&it, l);
+    return it.n;
+}
+
+static inline Node* listEnd(List* l) {
+    It it;
+    fn_1_77848(&it, l);
+    return it.n;
+}
+
 static inline void listClear(List* l) {
-    Node* it = fn_1_77854(l).n;
-    while (it != fn_1_77848(l).n) {
+    Node* it = listBegin(l);
+    while (it != listEnd(l)) {
         Node* n = it;
-        if (n == fn_1_77848(l).n) break;
+        if (n == listEnd(l)) break;
         it = it->next;
         listErase(l, n);
     }

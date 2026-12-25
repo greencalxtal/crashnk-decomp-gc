@@ -54,7 +54,9 @@ extern "C" int fn_1_2F0934(float (*m)[4], int maxIter) {
     float diag[3];
 
     if (lbl_1_rodata_26768 != m[2][0]) {
-        float len = Sqrt(m[1][0] * m[1][0] + m[2][0] * m[2][0]);
+        float xx = m[1][0] * m[1][0];
+        float yy = m[2][0] * m[2][0];
+        float len = Sqrt(xx + yy);  // not fused in retail
         subd[2] = lbl_1_rodata_26768;
         diag[0] = m[0][0];
         float b = m[1][0] / len;

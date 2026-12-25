@@ -10,5 +10,5 @@ extern "C" extern void* lbl_1_bss_84C0;
 
 extern "C" void fn_1_4CB88(char* arg0) {
     *(int*)(arg0 + 8) = *(int*)(*(char**)((char*)lbl_1_bss_84C0 + 8) + 0xC);
-    *(int*)(arg0 + 4) = 1;
+    *(unsigned char*)(arg0 + 4) = 1;
 }

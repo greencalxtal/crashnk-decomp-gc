@@ -57,7 +57,7 @@ extern "C" void fn_1_FDC88(void* self) {
         return;
     }
     fn_800AE3C0(tmp, 1, *(u32*)(*(char**)((char*)self + 0x5C) + 0x1C));
-    if (tmp[3] <= 0.0f) {
+    if (!(tmp[3] <= 0.0f)) {
         return;
     }
     target = fn_1_E82DC(lbl_1_bss_3AEC0, *(s32*)(obj + 0x24), *(unsigned short*)(obj + 8));

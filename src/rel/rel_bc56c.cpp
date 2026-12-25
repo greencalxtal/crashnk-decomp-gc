@@ -24,7 +24,7 @@ typedef unsigned int u32;
 struct Meta;
 struct VTable {
     char pad[0x2C];
-    void (*fn2C)(void* self);
+    void (*fn2C)(Meta* meta, void* self);
 };
 struct Meta {
     VTable* vt;
@@ -98,6 +98,6 @@ void fn_1_BC6EC(void* self) {
         fn_1_B7BCC(self, 0);
     }
     Meta* meta = *(Meta**)self;
-    meta->vt->fn2C(self);
+    meta->vt->fn2C(meta, self);
 }
 }

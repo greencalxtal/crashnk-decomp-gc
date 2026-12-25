@@ -45,7 +45,7 @@ static int in_window(void* obj) {
     u64 now = ((u64)*(u32*)((char*)obj + 0x28) << 32) | *(u32*)((char*)obj + 0x2C);
     u64 start = ((u64)*(u32*)((char*)obj + 0x38) << 32) | *(u32*)((char*)obj + 0x3C);
     u64 span = ((u64)*(u32*)((char*)obj + 0xA8) << 32) | *(u32*)((char*)obj + 0xAC);
-    return span >> 1 >= now - start;
+    return (long long)(now - start) > (long long)span / 2;
 }
 
 void* fn_1_D4CD8(void* self, u32 a, u32 b) {
@@ -64,7 +64,7 @@ void fn_1_D4D48(void* self) {
         if (*(u8*)((char*)*(void**)((char*)self + 8) + 0x40) == 0) {
             fn_1_CFC34(self);
         } else {
-            if (*(s32*)((char*)stream + 0x1E) == 2) {
+            if (*(u8*)((char*)stream + 0x1E) == 2) {
                 *(f32*)((char*)obj + 0x114) = 1.5f;
             }
             fn_1_6C160(stream, 0, 0);

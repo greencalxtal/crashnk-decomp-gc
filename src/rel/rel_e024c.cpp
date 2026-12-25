@@ -79,7 +79,7 @@ u8 fn_1_C15BC(void* self, s32 bit);
 #include "fake_tgmath.h"
 
 u32 fn_1_E024C(void* self, void* obj) {
-    (*(void (**)(void*))(*(char**)obj + 0x28))(obj);
+    (*(void (**)(void*))(*(char**)((char*)obj + 4) + 0x28))(obj);
     return 1;
 }
 
