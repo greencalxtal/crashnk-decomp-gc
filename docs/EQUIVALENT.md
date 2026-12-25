@@ -7608,3 +7608,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_8004768C` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
+| `auto/tu_2845a4.cpp` | `fn_1_2845A4` | 408 | 54.5 | plain C for the same copy/identity/cross-product sign fix; w lanes written 0 where retail stores an unset f31; no 16-byte stack realignment |
+| `auto/tu_2845a4.cpp` | `fn_1_28473C` | 1220 | 3.2 | retail unrolls the 3 vertices x 3 axes min/max loop; C keeps the loops; half-extent w written 0 where retail stores an unset f0; compared with the asm branch by branch |
+| `auto/tu_2845a4.cpp` | `fn_1_284C00` | 160 | 47.6 | same calls and arguments; prologue and stack layout differ; diffcheck DIFF is a harness artefact: harness artefact: retail trace stops with ill inside the emulated callee fn_1_2845A4, whose prologue is psq_st f31; our build has no paired singles; the three calls and arguments checked against the asm |
+| `auto/tu_2845a4.cpp` | `fn_1_284CA0` | 1176 | 78.3 | same 15 separating-axis tests in the same order and operand order; register allocation and frame differ |
+| `auto/tu_2845a4.cpp` | `fn_1_285138` | 1544 | 84.4 | same relative-transform stores and 15 axis tests in the same order; register allocation and frame differ |
+| `auto/tu_2845a4.cpp` | `fn_1_285740` | 248 | 84.9 | same 10 reads and stores in the same order; no FPR save helper and stack realignment |
