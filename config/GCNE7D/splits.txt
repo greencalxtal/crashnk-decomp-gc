@@ -93,14 +93,23 @@ main/twins/t_8000a754.cpp:
 main/twins/t_8000ab20.cpp:
 	.text       start:0x8000AB20 end:0x8000AB24
 
+runtime/runtime_8000c41c.cpp:
+	.text       start:0x8000C41C end:0x8000D48C
+
 main/twins/t_8000d48c.cpp:
 	.text       start:0x8000D48C end:0x8000D498
 
 main/twins/t_8000d498.cpp:
 	.text       start:0x8000D498 end:0x8000D4A8
 
+runtime/runtime_8000d4a8.cpp:
+	.text       start:0x8000D4A8 end:0x8000DD68
+
 main/twins/t_8000dd68.cpp:
 	.text       start:0x8000DD68 end:0x8000DD80
+
+runtime/runtime_8000dd80.cpp:
+	.text       start:0x8000DD80 end:0x8000E128
 
 main/twins/t_8000fc18.cpp:
 	.text       start:0x8000FC18 end:0x8000FC38

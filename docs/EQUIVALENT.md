@@ -7879,3 +7879,10 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017f28c.cpp` | `OSLinkFixed` | 60 | 77.9 | measured: 9 of 15 retail instructions equal, 2 in operands, 3 in opcode, 1 missing; diffcheck same |
 | `sdk/sdk_8017f28c.cpp` | `Undo` | 568 | 96.4 | measured: 80 of 142 retail instructions equal, 20 differ in registers, 41 in operands, 3 extra, 1 missing; diffcheck same |
 | `sdk/sdk_8017f28c.cpp` | `OSUnlink` | 468 | 99.9 | diffcheck cannot run it (random module pointers fault on the retail side). Compared branch by branch, the asm is the same: 117 of 117 instructions align, 110 exact; the only difference is the prologue and epilogue frame (mwcc reserves 0x30 bytes, retail 0x18), which does not change the queue unlink, the Undo calls, the prolog/epilog/unresolved/import/section rebasing or the return value. |
+| `runtime/runtime_8000d4a8.cpp` | `fn_8000D638` | 288 | 99.2 | measured: 61 of 72 retail instructions equal, 11 differ in registers; diffcheck same |
+| `runtime/runtime_8000d4a8.cpp` | `fn_8000D900` | 420 | 98.6 | measured: 78 of 105 retail instructions equal, 27 differ in registers; diffcheck same |
+| `runtime/runtime_8000d4a8.cpp` | `fn_8000DAA4` | 708 | 87.6 | measured: 75 of 177 retail instructions equal, 62 differ in registers, 24 in operands, 14 in opcode, 2 missing; diffcheck same |
+| `runtime/runtime_8000dd80.cpp` | `fn_8000DE90` | 184 | 98.2 | measured: 31 of 46 retail instructions equal, 15 differ in registers; diffcheck same |
+| `runtime/runtime_8000c41c.cpp` | `fn_8000C41C` | 1040 | 92.8 | measured: 242 of 260 retail instructions equal, 9 in operands, 9 extra, 9 missing; diffcheck same |
+| `runtime/runtime_8000c41c.cpp` | `fn_8000C82C` | 920 | 98.3 | measured: 227 of 230 retail instructions equal, 1 in operands, 2 extra, 2 missing; diffcheck same |
+| `runtime/runtime_8000c41c.cpp` | `fn_8000CDF4` | 728 | 97.8 | measured: 179 of 182 retail instructions equal, 1 in operands, 2 extra, 2 missing; diffcheck same |
