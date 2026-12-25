@@ -7609,3 +7609,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
 | `png/png_80155d4c.cpp` | `fn_80155D4C` | 1096 | 100.0 | measured: 270 of 274 retail instructions equal, 4 in operands; diffcheck same |
+| `ig/ig_8002c894.cpp` | `fn_8002C894` | 152 | 89.5 | measured: 32 of 38 retail instructions equal, 2 in operands, 4 missing; diffcheck same |
