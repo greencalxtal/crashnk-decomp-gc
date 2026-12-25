@@ -8,6 +8,8 @@ extern "C" void fn_800590E4(igObject* object);
 extern "C" void* lbl_80233488;
 
 extern "C" void fn_8004D070() {
-    RELEASE(lbl_80233488);
+    void* r = lbl_80233488; // retail has no null test here
+    if (!((FLD(igU32, r, 4) -= 1) & 0x7FFFFF))
+        fn_800590E4((igObject*)r);
     lbl_80233488 = 0;
 }
