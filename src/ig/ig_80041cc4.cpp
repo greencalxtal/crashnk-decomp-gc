@@ -76,15 +76,15 @@ extern "C" void fn_80041D10(igResult* out, void* obj) {
 
 /* Returns the next record in *out (0 when the buffer has no record left). */
 extern "C" void fn_80041DE4(igObject** out, void* obj) {
-    igS32 chunk = FLD(igS32, obj, 0xEC);
     igS32 cur = FLD(igS32, obj, 0x44);
-    if (cur > chunk - 9 ||
-        fn_8003F344(obj, (const igS32*)((igU8*)FLD(void*, obj, 0xF0) + cur)) +
-            (FLD(igS32, obj, 0xC0) << 2) + cur > chunk) {
-        igU32 r;
+    const igS32* record = (const igS32*)(FLD(igU8*, obj, 0xF0) + cur);
+    if (cur > FLD(igS32, obj, 0xEC) - 9 ||
+        FLD(igS32, obj, 0x44) + (fn_8003F344(obj, record) + (FLD(igS32, obj, 0xC0) << 2)) > FLD(igS32, obj, 0xEC)) {
+        igS32 r;
         fn_80041D10((igResult*)&r, obj);
-        if (r == lbl_802339DC.value) {
+        if (r == (igS32)lbl_802339DC.value) {
             *out = 0;
+            ADDREF(*out);
             return;
         }
     }
