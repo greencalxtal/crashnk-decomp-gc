@@ -12,12 +12,15 @@
  * Evidence tags: [GC] verified by matching retail code in src/ig/.
  * ========================================================================== */
 
+/* ig_meta_class.h and ig_meta_object.h spell fn_80057240 and fn_80057158
+ * differently: the first one included declares them. */
 #include "ig/ig_object.h" /* igMetaObject, igRef */
 
 /* [GC] Meta system initialisation, called first by every getMetaObject
  * (retail fn_80028178, 0x70 bytes, lazy once-only setup). */
 extern "C" void fn_80028178();
 
+#ifndef IG_META_CLASS_H
 /* [GC] Creates and registers the meta object of one class
  * (retail fn_80057240, outside the memory range). `result` receives a counted
  * reference (the callee adds one). Arguments:
@@ -41,9 +44,12 @@ extern "C" void fn_80057240(igMetaObject** result, igU8 abstract, igMetaObject**
                             igMetaObject* (*getMeta)(), const char* name, igU32 size,
                             void* create, void* unused1, void* init, void* unused2,
                             void* fields);
+#endif
 
+#ifndef IG_META_CLASS_H
 /* [GC] Registers a class by calling its getMetaObject (retail fn_80057158). */
 extern "C" void fn_80057158(void (*getMetaObject)(igMetaObject**));
+#endif
 
 /* [GC] Places an instance of a class in a pool (retail fn_800561D8). */
 extern "C" void* fn_800561D8(igMetaObject* meta, void* pool);
