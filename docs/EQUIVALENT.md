@@ -7506,3 +7506,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003bd0c.cpp` | `fn_8003BE48` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_8003bd0c.cpp` | `fn_8003BFC8` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_8003bd0c.cpp` | `fn_8003C148` | 372 | 97.8 | measured: 92 of 93 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_11b6e0.cpp` | `fn_1_11B6E0` | 3952 | 85.3 | paired singles, so diffcheck cannot run it; compared with the retail asm branch by branch. Differences: steer vector kept in registers instead of the stack, inline expansion and register allocation |
+| `auto/tu_11b6e0.cpp` | `fn_1_11C650` | 260 | 93.0 | measured: 54 of 65 retail instructions equal, 8 differ in registers, 1 in operands, 2 extra, 2 missing; diffcheck same |
+| `auto/tu_11c764.cpp` | `fn_1_11C81C` | 876 | 81.5 | paired singles, so diffcheck cannot run it; compared with the retail asm branch by branch. Differences: repeated refcount release and label layout inlines allocate registers differently; leftover argument registers at fn_800590E4 are not set |
+| `auto/tu_11c764.cpp` | `fn_1_11CB88` | 1264 | 77.9 | paired singles, so diffcheck cannot run it; compared with the retail asm branch by branch. Differences: steer vector kept in registers instead of the stack, child slot address reused |
+| `auto/tu_11c764.cpp` | `fn_1_11D078` | 260 | 81.8 | paired singles, so diffcheck cannot run it; compared with the retail asm branch by branch. Differences: stack vector copy order and register allocation |
+| `auto/tu_11c764.cpp` | `fn_1_11D17C` | 112 | 70.6 | measured: 19 of 28 retail instructions equal, 3 differ in registers, 2 in operands, 4 extra, 4 missing; diffcheck same |
+| `auto/tu_11c764.cpp` | `fn_1_11D1EC` | 1028 | 72.1 | paired singles, so diffcheck cannot run it; compared with the retail asm branch by branch. Differences: steer vector kept in registers instead of the stack; the bounce loop addresses differ |
