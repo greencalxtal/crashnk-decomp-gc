@@ -2255,6 +2255,9 @@ ig/igA_4b198.cpp:
 ig/igA_4b1d4.cpp:
 	.text       start:0x8004B1D4 end:0x8004B244
 
+ig/ig_8004b244.cpp:
+	.text       start:0x8004B244 end:0x8004B2C0
+
 main/twins/t_8004b2c0.cpp:
 	.text       start:0x8004B2C0 end:0x8004B2E0
 
