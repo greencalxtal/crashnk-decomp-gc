@@ -44,7 +44,7 @@ void fn_1_236F64(void* p, u32 size, int n);
 void fn_1_2574E0(Vec* v, s32 n, void* alloc);
 void fn_1_23A1C8(void* list, void* at, int n, void* item, ...);
 void fn_1_2824DC(f32* out, void* verts, u16* indices);
-s32 fn_1_28262C(f32* mins, void* planes);
+u8 fn_1_28262C(f32* mins, void* planes);
 u32 fn_1_237424(s32 i);
 f32 fn_1_237474(s32 i);
 }
@@ -83,7 +83,7 @@ extern "C" void** fn_1_283378(void** out, char* src) {
 
 extern "C" Node* fn_1_283538(Node* node, s16 flag) {
     if (node != 0) {
-        fn_1_283C44(*(void**)node, node);
+        fn_1_283C44((void*)node, (Node*)*(void**)node);
         if (flag > 0) {
             fn_1_236F64(node, 4, 0x15);
         }
@@ -279,10 +279,10 @@ extern "C" Node* fn_1_284040(void** tree, void* mesh, s32 index, Node* parent) {
         }
     }
     bits = fn_1_237424(index);
-    for (i = 1; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         node->min[i] = fn_1_237474(index);
     }
-    for (i = 1; i < 7; i++) {
+    for (i = 0; i < 7; i++) {
         node->max[i] = fn_1_237474(index);
     }
     if (bits >> 31) {
@@ -327,7 +327,7 @@ extern "C" u8 fn_1_284264(void* tree, char* box, Vec* out, Node* node) {
     {
         u8 r1 = fn_1_284264(tree, box, out, node->child1);
         u8 r2 = fn_1_284264(tree, box, out, node->child0);
-        return r1 | r2;
+        return r1 || r2;
     }
 }
 
@@ -344,9 +344,9 @@ extern "C" u8 fn_1_284468(void* tree, char* planes, Vec* out, Node* node) {
         return 1;
     }
     {
-        u8 r1 = fn_1_284468(tree, planes, out, node->child1);
-        u8 r2 = fn_1_284468(tree, planes, out, node->child0);
-        return r1 | r2;
+        u8 r1 = fn_1_284468(tree, planes, out, node->child0);
+        u8 r2 = fn_1_284468(tree, planes, out, node->child1);
+        return r1 || r2;
     }
 }
 
