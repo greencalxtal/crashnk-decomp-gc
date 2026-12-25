@@ -212,7 +212,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_541bc.cpp` | `fn_800541BC` | 228 | 92.5 | name lookup over two parallel arrays; same strcmp walk, string release and result stores, register choice differs |
 | `ig/igA_541bc.cpp` | `fn_800542A0` | 136 | 79.7 | id lookup; same guard, element scan and out store, GC/2.7 keeps the out pointer in r3 (retail r31) and colours the index and data base differently |
 | `ig/igA_541bc.cpp` | `fn_80054328` | 724 | 77.2 | map entry builder (intern, array sizing, per-element ref assignments); same call sequence and refcount blocks, register colouring and the pool reload order differ |
-| `ig/igA_552e0.cpp` | `fn_800552E0` | 644 | 87.6 | gathers strings through stream vtable 0xD8, joins them with sprintf and interns the result; same slots, refcount blocks and loop, register colouring differs |
+| `ig/igA_552e0.cpp` | `fn_800552E0` | 644 | 91.1 | gathers strings through stream vtable 0xD8 (string reference returned by hidden pointer), joins them with sprintf and interns the result; same slots, refcount blocks and loop, frame and registers differ |
 | `ig/igA_552e0.cpp` | `fn_80055564` | 172 | 85.8 | writes a run of items through vtable 0xD4 accumulating the returned sizes; same calls and offsets, register choice differs |
 | `ig/igA_80055650.cpp` | `fn_80055650` | 64 | 80.6 | forwards to stream vtable 0xD8 at a byte offset; same one call, GC/2.7 swaps the this/argument registers (retail keeps self in r3 and saves an unused r31) |
 | `ig/igA_569bc.cpp` | `fn_800569BC` | 172 | 91.5 | recursive descent to the child that holds a target offset; same size accounting and recursion, GC/2.7 schedules the running size differently |
@@ -357,9 +357,9 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8006FA80.cpp` | `fn_8006FCFC` | 188 | 78.5 | release the singleton and its cached object; same refcount masks and calls |
 | `ig/igA_800692B0.cpp` | `fn_800692E8` | 68 | 87.9 | notify then clear vtable slot +0x80; same calls |
 | `ig/igA_800692B0.cpp` | `fn_8006932C` | 176 | 94.6 | intern a string and swap it into *out; same lazy table, lookup and release |
-| `ig/igA_800692B0.cpp` | `fn_800693DC` | 200 | 92.0 | intern *str into an array slot; same table ensure, swap and release |
+| `ig/igA_800692B0.cpp` | `fn_800693DC` | 200 | 95.3 | intern *str into an array slot; same table ensure, swap and release |
 | `ig/igA_800692B0.cpp` | `fn_800694A4` | 128 | 88.9 | refcounted slot assignment; same bump, release and store |
-| `ig/igA_800699AC.cpp` | `fn_800699AC` | 204 | 90.0 | intern the string at self+0x20 into a slot; same table ensure, swap and release |
+| `ig/igA_800699AC.cpp` | `fn_800699AC` | 204 | 95.4 | intern the string at self+0x20 into a slot; same table ensure, swap and release |
 | `ig/igA_800699AC.cpp` | `fn_80069B68` | 216 | 88.1 | build two strings then compare them; same three calls, the null cases are computed exactly as retail |
 | `ig/igA_80069550.cpp` | `fn_80069550` | 168 | 92.6 | intern a key into self+0x20; same lazy table, swap and release |
 | `ig/igA_80069550.cpp` | `fn_800695F8` | 144 | 85.5 | aligned size of the interned string; same guard, build and release |
@@ -395,7 +395,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80067BE4.cpp` | `fn_80067BE4` | 200 | 96.0 | pool factory: allocate, install vtable, read context +0x390, release the +0x28 object, free; retail tests the member address before the release |
 | `ig/igA_80068680.cpp` | `fn_80068680` | 304 | 95.1 | stream seek: store past-limit positions directly, else flush both cursors and move; same virtual slots (0x78/0x64/0x70) and arguments, register allocation and stack-slot reuse differ |
 | `ig/igA_800687C8.cpp` | `fn_800687C8` | 376 | 80.8 | factory: allocate 0x2C, construct, read context +0x390, release the +0x14/+0x10/+0x0C/+0x08 objects, delete; retail's repeated vtable stores are implicit here |
-| `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 68.3 | factory: allocate 0x40, run fn_8006A00C, read context +0x390, release the +0x0C string, delete; the dead vtable stores are elided |
+| `ig/igA_80068F08.cpp` | `fn_80068F08` | 228 | 78.9 | factory: allocate 0x40, run fn_8006A00C, set the vtable, read context +0x390, release the +0x0C string, delete; part of the vtable stores is elided |
 | `ig/igA_80086A64.cpp` | `fn_80086A64` | 156 | 73.2 | register one engine class and its field tables; same calls and arguments, GC/2.7 rematerialises the data-table base instead of holding it in r30 and colours the field index/meta differently |
 | `ig/igA_8008E698.cpp` | `fn_8008E698` | 216 | 99.8 | lazily create the +0x0C object and forward four arguments to vtable slot 0x54; one word differs (the vtable load uses an extra register) |
 | `ig/igA_8008E698.cpp` | `fn_8008E770` | 328 | 93.3 | reset the +0x30 object for one context id, size it from the +0x20 source and loop the per-item callback; same calls and arguments, register allocation differs |
@@ -526,7 +526,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8006D710.cpp` | `fn_8006D710` | 196 | 89.5 (unit) | 0x38-byte object factory with a string handle: same fn_80055B50 call, vtable chain, header count decrement and fn_8006BD54 destroy; schedule differs |
 | `ig/igA_80097AA4.cpp` | `fn_80097AA4` | 368 | 90.17 (unit) | 0x48-byte object factory: same allocation, vtable chain, four releases and delete; register choice differs |
 | `ig/igA_80097DAC.cpp` | `fn_80097DAC` | 764 | 91.88 (unit) | fifteen-field registration with four callbacks and three shared values; same calls, offsets and stores, register allocation differs |
-| `ig/igA_8006E9A4.cpp` | `fn_8006E9A4` | 120 | 95.8 (unit) | registered-slot clear loop: same 0x40 iteration, +0x80 vtable call per live slot and zero store; loop rotation differs |
+| `ig/igA_8006E9A4.cpp` | `fn_8006E9A4` | 120 | 99.7 | registered-slot clear loop: same 0x40 iteration, +0x80 vtable call per live slot and zero store; loop rotation differs |
 | `ig/igA_8006EA90.cpp` | `fn_8006EA90` | 124 | 81.77 (unit) | string duplicate through the +0x10 allocator with the default string: same strlen+1, allocation and strcpy; register choice differs |
 | `rel/rel_138f60.cpp` | `fn_1_138F60` | 1988 | 53.1 | REL formatter core (printf parser writing through fn_1_13A2BC and dispatching to fn_1_139844/fn_1_139E64/fn_1_139724): the same state machine, helper calls and arguments; GC/2.7 lays the 8 parser states and the 0x53-entry conversion switch out as compare chains where retail uses jump tables, so the block order differs throughout |
 | `rel/rel_20610.cpp` | `fn_1_20610` | 340 | 65.5 | destructor: same calls, list moves and virtual slot 0x2C; retail tests `&this->list738` with `addic.` (never zero) where the source has no such test, and GC/2.7 reloads the list nodes into different registers |
@@ -945,15 +945,15 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_bd94c.cpp` | `fn_1_BD9A0` | 388 | 72.3 | race event stream update: same event restart, three-name stream create by object bytes, one-shot event and vector submits; register allocation differs |
 | `rel/rel_bd94c.cpp` | `fn_1_BDB24` | 264 | 99.6 | destroying destructor: same vtable restore, releases, flag-gated event and slot-0x2C tail call; one word differs |
 | `ig/igA_800A70D8.cpp` | `fn_800A70F4` | 160 | 29.5 | 4x4 row scale: same per-row products; retail unrolls, the equivalent loop keeps the multiply order |
-| `ig/igA_800A70D8.cpp` | `fn_800A7194` | 160 | 36.9 | 4x4 scale of all four rows: same products, loop instead of retail's unrolled 12/16 stores |
+| `ig/igA_800A70D8.cpp` | `fn_800A7194` | 160 | 98.4 | scales x, y, z of all four rows: same 12 products and stores, instruction order differs |
 | `ig/igA_800A70D8.cpp` | `fn_800A730C` | 324 | 54.5 | axis-angle rotation: same sin/cos, 1-cos products and 9 stores (identity path stores the same 9 entries); retail interleaves the products |
 | `ig/igA_800A70D8.cpp` | `fn_800A7450` | 448 | 90.5 | Euler rotation: same three sin/cos branches and the same 9 entries; branch-local temporaries scheduled differently |
 | `ig/igA_800A70D8.cpp` | `fn_800A76F8` | 372 | 74.2 | quaternion to 3x3: same length from frsqrte + three Newton steps and the same 9 entries; a few products contracted in another order |
 | `ig/igA_800A70D8.cpp` | `fn_800A786C` | 176 | 39.6 | projection from six bounds: same 1/(max-min) scales and -2/(far-near); mwcc rewrites 2*a as a+a and schedules differently |
 | `ig/igA_800A70D8.cpp` | `fn_800A791C` | 228 | 56.0 | projection with the near-plane scale: same products, division order, -1 entry and -2*near*far term; schedule differs |
 | `ig/igA_800A70D8.cpp` | `fn_800A7A00` | 356 | 33.6 | off-axis perspective: the same tan/atan calls with arguments traced in the asm and the fn_800A791C call; mwcc orders the branch temporaries differently |
-| `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 69.6 | basis matrix from p-q and s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus translation row; `#pragma always_inline` inlines the basis helper (was out of line at 6.5), frame and float scheduling still differ |
-| `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 71.4 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper inlined via `#pragma always_inline` (was 7.0) |
+| `ig/igA_800A7B64.cpp` | `fn_800A7B64` | 952 | 81.0 | basis matrix from p-q and a copy of s: same normalize (frsqrte + three Newton steps), two fn_800AD72C crosses and the same stores plus the negated translation row; register and float scheduling differ |
+| `ig/igA_800A7B64.cpp` | `fn_800A7F1C` | 952 | 82.1 | same as fn_800A7B64 with -q as the first vector and the translation from arg1; helper inlined via `#pragma always_inline` (was 7.0) |
 | `ig/igA_800B0918.cpp` | `fn_800B0918` | 444 | 84.5 | ref-counted container copy: same count/resize, per-element `fn_80055FB0` and the addRef-before-release element assignment; register allocation differs (the unit's two hash lookups are 100.0) |
 | `ig/igA_800B33D4.cpp` | `fn_800B33D4` | 296 | 83.55 | id-pool allocate: same entries growth, 4-id free-list refill and `fn_800DF1D8` pop; register allocation differs |
 | `ig/igA_800B33D4.cpp` | `fn_800B34FC` | 444 | 89.18 | id-pool free: same membership scan, per-element vtable 0xE4 call with the ref releases, entry release and free-list push; register allocation differs |
@@ -5527,8 +5527,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801dac8c.cpp` | `fn_801DAC8C` | 148 | 73.0 | match |
 | `cri/cri_801dac8c.cpp` | `fn_801DAD20` | 48 | 86.6 | 86.6 pct, scheduling differs, diffcheck same |
 | `cri/cri_801dac8c.cpp` | `fn_801DAD50` | 2768 | 61.0 | 61 pct, debug log tail and 64-bit codegen differ, diffcheck same on random inputs |
-| `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 69.1 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
-| `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 73.8 | retail copies the incoming r7 to r4 before its stores and keeps r7; ours reads c later in the call, same calls and offsets |
+| `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 80.6 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
+| `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 78.9 | same calls and offsets; reloads self+0xF0 for each store, register handling around r7 differs |
 | `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
@@ -5687,7 +5687,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_75ED8` | 896 | 64.4 | Equivalent: same table fills, loop bodies reordered (li alignment differs) |
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
-| `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 56.8 | Equivalent: same list walk and mask, list-head call register handling differs |
+| `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 60.2 | Equivalent: same list walk and mask, list-head call register handling differs |
 | `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
 | `auto/tu_0d6b20.cpp` | `fn_1_D6B20` | 2604 | 45.6 | byte-addressed stack frame reproduces the retail spills and offsets; uninitialised slot 0x10C read as zero (feeds only 0x1EC, never read by fn_1_D6A74); normalise uses the repo sqrtf (frsqrte Newton, same as retail) |
 | `auto/tu_0d6b20.cpp` | `fn_1_D754C` | 864 | 52.7 | byte-addressed stack frame reproduces the retail spills; uninitialised slot 0x6C read as zero once before the loop (becomes the w of the quaternion); vtable call as retail |
@@ -7742,7 +7742,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_067d2c.cpp` | `fn_1_67D34` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
 | `auto/tu_067d9c.cpp` | `fn_1_67D9C` | 148 | 86.6 | measured: 29 of 37 retail instructions equal, 5 differ in registers, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_067eec.cpp` | `fn_1_67EEC` | 348 | 73.4 | measured: 45 of 87 retail instructions equal, 19 differ in registers, 13 in operands, 6 in opcode, 10 extra, 4 missing; diffcheck same |
-| `auto/tu_066994.cpp` | `fn_1_66994` | 168 | 95.9 | measured: 30 of 42 retail instructions equal, 9 differ in registers, 3 in operands, 1 extra; diffcheck same |
+| `auto/tu_066994.cpp` | `fn_1_66994` | 168 | 98.7 | measured: 30 of 42 retail instructions equal, 9 differ in registers, 3 in operands, 1 extra; diffcheck same |
 | `auto/tu_066994.cpp` | `fn_1_66B0C` | 124 | 92.4 | measured: 15 of 31 retail instructions equal, 12 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
 | `auto/tu_066994.cpp` | `fn_1_66B88` | 236 | 86.5 | measured: 29 of 59 retail instructions equal, 12 differ in registers, 10 in operands, 8 in opcode, 1 extra; diffcheck same |
 | `auto/tu_066cb8.cpp` | `fn_1_66CB8` | 608 | 94.5 | same table reads, unit scaling, four allocations and per-row loop, checked against the asm; diffcheck cannot run it (segv) |
