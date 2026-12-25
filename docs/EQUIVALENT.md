@@ -8009,3 +8009,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80121e4c.cpp` | `fn_801235A8` | 592 | 92.8 | same two calls and both registration loops (7 metas with fn_801362B8, 4 meta/handler pairs from the lbl_801E7E24 contents), written as local arrays; diffcheck times out |
 | `ig/ig_80121e4c.cpp` | `fn_801237F8` | 128 | 99.7 | 30 of 32 instructions equal, the other 2 differ only in registers (four float copies, fn_800AE070, one virtual call); diffcheck run is cut short |
 | `ig/ig_80121e4c.cpp` | `fn_80123878` | 480 | 71.6 | same first-run init, lbl_8023F720 swap/restore and draw sequence under self->active, compared branch by branch; nodes addressed from lbl_80241A58 |
+| `auto/tu_0de44c.cpp` | `fn_1_DE44C` | 736 | 94.6 | measured: 158 of 184 retail instructions equal, 16 differ in registers, 8 in opcode, 2 extra, 2 missing; diffcheck same |
+| `auto/tu_0de44c.cpp` | `fn_1_DE72C` | 364 | 78.0 | measured: 41 of 91 retail instructions equal, 27 differ in registers, 9 in operands, 11 in opcode, 7 extra, 3 missing; diffcheck same |
