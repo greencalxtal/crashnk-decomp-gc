@@ -7938,3 +7938,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80034680.cpp` | `fn_80034680` | 856 | 82.1 | C written branch by branch from the asm: skip loop, stats loop with the type switch (1 alloc, 3 free, 13 markers), live count over the hash table; diffcheck cannot run it (segv on random objects) |
 | `ig/ig_80034680.cpp` | `fn_800349D8` | 428 | 87.6 | C written branch by branch from the asm: skip loop, name compare, type 6 and 8 totals; diffcheck cannot run it (loops or segv on random objects) |
 | `ig/ig_800352e0.cpp` | `fn_800352E0` | 3900 | 77.2 | measured: 406 of 975 retail instructions equal, 72 differ in registers, 389 in operands, 15 in opcode, 104 extra, 93 missing; diffcheck same |
+| `ig/ig_80099850.cpp` | `fn_8009997C` | 980 | 91.8 | measured: 116 of 245 retail instructions equal, 70 differ in registers, 51 in operands, 5 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_80099850.cpp` | `fn_80099D50` | 344 | 96.3 | measured: 74 of 86 retail instructions equal, 2 differ in registers, 8 in operands, 1 extra, 2 missing; diffcheck same |
