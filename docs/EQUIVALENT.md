@@ -7724,3 +7724,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_2c1f68.cpp` | `fn_1_2C2ADC` | 1060 | 82.9 | qhull qh_gram_schmidt; same loops and return values, sqrtf from fake_tgmath omits the retail NaN classification (only reachable for NaN input) |
 | `auto/tu_2c1f68.cpp` | `fn_1_2C2F00` | 644 | 94.1 | qhull qh_getarea with inlined qh_facetarea; same branches, calls and accumulators, register choice differs |
 | `auto/tu_2c1f68.cpp` | `fn_1_2C3184` | 432 | 92.7 | measured: 77 of 108 retail instructions equal, 9 differ in registers, 17 in operands, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_800d75b4.cpp` | `fn_800D7718` | 2004 | 77.9 | measured: 163 of 501 retail instructions equal, 167 differ in registers, 86 in operands, 42 in opcode, 18 extra, 43 missing; diffcheck same |
+| `ig/ig_800d9660.cpp` | `fn_800D9660` | 56 | 98.6 | measured: 10 of 14 retail instructions equal, 4 differ in registers; diffcheck same |
+| `ig/ig_800d9660.cpp` | `fn_800D96F8` | 56 | 98.6 | measured: 10 of 14 retail instructions equal, 4 differ in registers; diffcheck same |
+| `ig/ig_800d9660.cpp` | `fn_800D97F8` | 140 | 81.6 | measured: 23 of 35 retail instructions equal, 8 differ in registers, 1 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_800d9660.cpp` | `fn_800D98EC` | 176 | 93.2 | measured: 26 of 44 retail instructions equal, 17 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_800da520.cpp` | `fn_800DA520` | 2944 | 79.8 | measured: 244 of 736 retail instructions equal, 249 differ in registers, 131 in operands, 46 in opcode, 16 extra, 66 missing; diffcheck same |
+| `ig/ig_800d9b40.cpp` | `fn_800D9B40` | 440 | 93.0 | read against retail: same calls and field stores in the same order (n..n+5, fn_80056738 strings at +0x88/+0xA0/+0xB8, meta +0x3C = fn_800C2AFC); differs in register use and the base address of the string table |
+| `ig/ig_800d9d18.cpp` | `fn_800D9D18` | 184 | 84.7 | read against retail: same loop over list +0x10 (count +8, data +0x10), fn_8005A5AC cast against lbl_8023AD40, null element falls through to the +0x10/+0x14 compare, first hit returned; differs in registers, one branch sense and the hoisted address of lbl_8023AD40 |
+| `ig/ig_800d9d18.cpp` | `fn_800D9DD0` | 164 | 93.7 | read against retail: fn_800D9D18(attrs, 1, index), then virtual 0x4C of attr +0xC compared with lbl_80239990 then lbl_802399C8, returns +8 of attr +0xC on a hit, else 0; differs in register use and load order |
+| `ig/ig_800d9d18.cpp` | `fn_800D9E74` | 1556 | 77.6 | measured: 137 of 389 retail instructions equal, 114 differ in registers, 63 in operands, 35 in opcode, 3 extra, 40 missing; diffcheck same |
