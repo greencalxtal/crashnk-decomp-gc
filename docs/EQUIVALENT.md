@@ -7722,3 +7722,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d9660.cpp` | `fn_800D97F8` | 140 | 81.6 | measured: 23 of 35 retail instructions equal, 8 differ in registers, 1 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_800d9660.cpp` | `fn_800D98EC` | 176 | 93.2 | measured: 26 of 44 retail instructions equal, 17 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_800da520.cpp` | `fn_800DA520` | 2944 | 79.8 | measured: 244 of 736 retail instructions equal, 249 differ in registers, 131 in operands, 46 in opcode, 16 extra, 66 missing; diffcheck same |
+| `ig/ig_800d9b40.cpp` | `fn_800D9B40` | 440 | 93.0 | read against retail: same calls and field stores in the same order (n..n+5, fn_80056738 strings at +0x88/+0xA0/+0xB8, meta +0x3C = fn_800C2AFC); differs in register use and the base address of the string table |
