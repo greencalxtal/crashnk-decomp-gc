@@ -7838,3 +7838,4 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_8000d4a8.cpp` | `fn_8000D638` | 288 | 99.2 | measured: 61 of 72 retail instructions equal, 11 differ in registers; diffcheck same |
 | `runtime/runtime_8000d4a8.cpp` | `fn_8000D900` | 420 | 98.6 | measured: 78 of 105 retail instructions equal, 27 differ in registers; diffcheck same |
 | `runtime/runtime_8000d4a8.cpp` | `fn_8000DAA4` | 708 | 87.6 | measured: 75 of 177 retail instructions equal, 62 differ in registers, 24 in operands, 14 in opcode, 2 missing; diffcheck same |
+| `runtime/runtime_8000dd80.cpp` | `fn_8000DE90` | 184 | 98.2 | measured: 31 of 46 retail instructions equal, 15 differ in registers; diffcheck same |
