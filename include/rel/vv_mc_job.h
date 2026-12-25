@@ -9,9 +9,20 @@ typedef signed long s32;
 typedef unsigned char u8;
 typedef unsigned long u32;
 
+struct McJob;
+
 struct McObj {                  // object with its vtable at +4
     u32 f0;
     void** vt;
+};
+
+struct McAllocator {           // vtable at +0, alloc at offset 0x1C
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual McJob* alloc(u32 size);
 };
 
 struct McFs : McObj {
@@ -60,8 +71,7 @@ void fn_1_1458E8(McJob* self, u32 err);
 }
 
 inline McJob* McAlloc(McJob* self, u32 size) {
-    void** alloc = self->alloc;
-    return (McJob*)((void* (*)(void*, u32))(*(void***)alloc)[0x1C / 4])(alloc, size);
+    return ((McAllocator*)self->alloc)->alloc(size);
 }
 
 // job whose class derives directly from the base job
@@ -80,10 +90,10 @@ inline McJob* McNewJob(McJob* self, void* vt) {
 }
 
 // job with one intermediate class (lbl_1_data_1C844)
-inline McJob* McNewJob2(McJob* self, void* vt, u32 size = 0x10) {
+inline McJob* McNewJob2(McJob* self, void* vt) {
     void** alloc = self->alloc;
     McOwner* owner = self->owner;
-    McJob* n = McAlloc(self, size);
+    McJob* n = McAlloc(self, 0x10);
     if (n != 0) {
         n->alloc = alloc;
         n->vt = &lbl_1_data_1C858;
@@ -97,8 +107,16 @@ inline McJob* McNewJob2(McJob* self, void* vt, u32 size = 0x10) {
 
 // runs a, then b on success or c on failure
 inline McJob* McNewBranch(McJob* self, McJob* ok, McJob* fail) {
-    McJob* n = McNewJob2(self, &lbl_1_data_1C93C, 0x18);
+    void** alloc = self->alloc;
+    McOwner* owner = self->owner;
+    McJob* n = McAlloc(self, 0x18);
     if (n != 0) {
+        n->alloc = alloc;
+        n->vt = &lbl_1_data_1C858;
+        n->owner = owner;
+        n->fC = 0;
+        n->vt = &lbl_1_data_1C844;
+        n->vt = &lbl_1_data_1C93C;
         n->f10 = ok;
         n->f14 = fail;
     }
