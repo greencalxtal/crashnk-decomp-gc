@@ -119,7 +119,7 @@ extern "C" void fn_1_EBD24(void* self) {
 
     f32 flash = F32(self, 0x154);
     if (flash > lbl_1_rodata_159CC) {
-        s32 timer = U32(PTR(lbl_1_bss_84C0, 4), 8);
+        u32 timer = U32(PTR(lbl_1_bss_84C0, 4), 8);
         F32(self, 0x154) = flash - lbl_1_rodata_15A14 * (f32)timer;
     }
 
@@ -140,7 +140,7 @@ extern "C" void fn_1_EBD24(void* self) {
             s32 frames = U32(PTR(lbl_1_bss_84C0, 4), 0xC);
             s32 total = base + frames;
             fn_1_6C054(PTR(self, 0x60), lbl_1_rodata_15A00, total, base,
-                       (f32)(total % count) / (f32)count);
+                       (f32)(s32)((u32)total % (u32)count) / (f32)count);
         }
     }
 
