@@ -20,7 +20,7 @@ igU8 fn_8005A5AC(void* obj, void* meta);
 void fn_80058BDC(void* self, void* a);
 igS32 fn_80059848(igS32 self, igS32 a, void* b, igU32 c, igU8 d);
 igS32 fn_80059B54(void* self, igS32 a, void* b, void* c, igU8 d);
-igS32 fn_8003F344(void* obj);
+igS32 fn_8003F344(void* obj, const igS32* record);
 void* fn_800254E0(void* pool);
 void fn_800282F4(void* array, igS32 count, igS32 elementSize);
 void fn_8005BAB8(void* list, igS32 newCount);
@@ -76,14 +76,15 @@ extern "C" void fn_80041D10(igResult* out, void* obj) {
 
 /* Returns the next record in *out (0 when the buffer has no record left). */
 extern "C" void fn_80041DE4(igObject** out, void* obj) {
-    igS32 chunk = FLD(igS32, obj, 0xEC);
     igS32 cur = FLD(igS32, obj, 0x44);
-    if (cur > chunk - 9 ||
-        fn_8003F344(obj) + (FLD(igS32, obj, 0xC0) << 2) + cur > chunk) {
-        igU32 r;
+    const igS32* record = (const igS32*)(FLD(igU8*, obj, 0xF0) + cur);
+    if (cur > FLD(igS32, obj, 0xEC) - 9 ||
+        FLD(igS32, obj, 0x44) + (fn_8003F344(obj, record) + (FLD(igS32, obj, 0xC0) << 2)) > FLD(igS32, obj, 0xEC)) {
+        igS32 r;
         fn_80041D10((igResult*)&r, obj);
-        if (r == lbl_802339DC.value) {
+        if (r == (igS32)lbl_802339DC.value) {
             *out = 0;
+            ADDREF(*out);
             return;
         }
     }
@@ -221,7 +222,7 @@ extern "C" void fn_80042410(void* obj, void* value) {
         fn_80041D10((igResult*)&r, obj);
         return;
     }
-    if (fn_8003F344(obj) + (FLD(igS32, obj, 0xC0) << 2) + FLD(igS32, obj, 0x44) > FLD(igS32, obj, 0xEC))
+    if (fn_8003F344(obj, (const igS32*)value) + (FLD(igS32, obj, 0xC0) << 2) + FLD(igS32, obj, 0x44) > FLD(igS32, obj, 0xEC))
         fn_80041D10((igResult*)&r, obj);
 }
 

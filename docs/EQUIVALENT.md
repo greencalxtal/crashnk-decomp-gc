@@ -4928,13 +4928,13 @@ near zero even for identical instruction sequences.
 | `cri/cri_801ccfb4.cpp` | `fn_801CD844` | 440 | 75.0 | cfg copy and zeroing scheduled differently; same stores |
 | `cri/cri_801ccfb4.cpp` | `fn_801CD9FC` | 204 | 86.1 | three vtable Destroy blocks; mwcc orders the li and cmpwi differently |
 | `cri/cri_801ccfb4.cpp` | `fn_801CDAC8` | 1632 | 40.2 | stores and table clears are in source order, mwcc schedules the li/addi constants differently; same calls and stores |
-| `ig/ig_80041cc4.cpp` | `fn_80041D10` | 212 | 95.2 | register allocation (r28/r29 and r4/r6 swaps) and the chunk reload order differ |
-| `ig/ig_80041cc4.cpp` | `fn_80041DE4` | 612 | 79.1 | stack frame is 48 bytes in retail (ours 32), result temporaries and the release/branch layout differ |
-| `ig/ig_80041cc4.cpp` | `fn_80042048` | 928 | 81.9 | loop body branch layout and slot-pointer register allocation differ |
-| `ig/ig_80041cc4.cpp` | `fn_80042410` | 200 | 90.0 | register allocation of the cursor arithmetic differs |
-| `ig/ig_80041cc4.cpp` | `fn_800424D8` | 96 | 99.6 | register allocation (r5/r12) differs |
-| `ig/ig_80041cc4.cpp` | `fn_80042538` | 504 | 90.8 | register allocation and the name-table loop layout differ |
-| `ig/ig_80041cc4.cpp` | `fn_80042838` | 888 | 84.9 | stack frame and branch layout differ; the literal 0x10 stored for an unmatched name is kept as in retail |
+| `ig/ig_80041cc4.cpp` | `fn_80041D10` | 212 | 95.2 | measured: 32 of 53 retail instructions equal, 13 differ in registers, 6 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_80041cc4.cpp` | `fn_80041DE4` | 612 | 88.0 | measured: 65 of 153 retail instructions equal, 54 differ in registers, 23 in operands, 6 in opcode, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_80041cc4.cpp` | `fn_80042048` | 928 | 81.9 | measured: 92 of 232 retail instructions equal, 77 differ in registers, 34 in operands, 9 in opcode, 8 extra, 20 missing; diffcheck same |
+| `ig/ig_80041cc4.cpp` | `fn_80042410` | 200 | 90.6 | measured: 36 of 50 retail instructions equal, 9 differ in registers, 2 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_80041cc4.cpp` | `fn_800424D8` | 96 | 99.6 | measured: 22 of 24 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80041cc4.cpp` | `fn_80042538` | 504 | 90.8 | same calls, loads, stores and branches in the same order; retail tests the found flag (0 or 1) as a byte with bne instead of a word with beq, keeps the size-table base and offset in two registers (r29+r25) where ours advances one pointer, and allocates r20-r31 differently |
+| `ig/ig_80041cc4.cpp` | `fn_80042838` | 888 | 84.9 | measured: 80 of 222 retail instructions equal, 84 differ in registers, 36 in operands, 6 in opcode, 8 extra, 16 missing; diffcheck same |
 | `rel/rel_8908c.cpp` | `fn_1_8908C` | 124 | 86.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_891a0.cpp` | `fn_1_891A0` | 284 | 24.9 | retail calls fn_1_8931C directly; ours calls fn_1_8913C, which calls it and returns the same index |
 | `rel/rel_892bc.cpp` | `fn_1_892BC` | 96 | 53.7 | mwcc schedule and register use differ from retail; same calls, offsets and results |
