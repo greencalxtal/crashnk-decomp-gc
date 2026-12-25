@@ -7632,3 +7632,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80030594.cpp` | `fn_80031048` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
 | `ig/ig_80030594.cpp` | `fn_800310CC` | 332 | 99.9 | measured: 81 of 83 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80030594.cpp` | `fn_80031218` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
+| `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
