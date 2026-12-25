@@ -8040,3 +8040,8 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e59fc.cpp` | `fn_801E59FC` | 392 | 62.1 | register allocation and scheduling only; same 3x3 inverse (determinant and nine cofactors times lbl_801EDC78) checked term by term against retail, the only paired-single instructions are FPR saves so diffcheck cannot run it |
 | `cri/cri_801e59fc.cpp` | `fn_801E5B84` | 1380 | 73.6 | measured: 128 of 345 retail instructions equal, 138 differ in registers, 39 in operands, 39 in opcode, 31 extra, 1 missing; diffcheck same |
 | `auto/tu_071520.cpp` | `fn_1_71520` | 580 | 74.8 | measured: 70 of 145 retail instructions equal, 13 differ in registers, 34 in operands, 11 in opcode, 7 extra, 17 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CAB18` | 1252 | 95.7 | measured: 263 of 313 retail instructions equal, 36 differ in registers, 6 in operands, 4 in opcode, 5 extra, 4 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CAFFC` | 1168 | 76.6 | checked against asm: retail uses paired-single register saves and unrolled loops; call arguments, branches and projectdim3 logic are the same (qhull io.c qh_printhyperplaneintersection) |
+| `auto/tu_2cab18.cpp` | `fn_1_2CB48C` | 2212 | 93.8 | measured: 319 of 553 retail instructions equal, 112 differ in registers, 109 in operands, 7 in opcode, 12 extra, 6 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CBD30` | 1492 | 98.4 | measured: 304 of 373 retail instructions equal, 16 differ in registers, 50 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CC304` | 2744 | 94.5 | measured: 505 of 686 retail instructions equal, 64 differ in registers, 90 in operands, 15 in opcode, 11 extra, 12 missing; diffcheck same |

@@ -131,7 +131,8 @@ struct qhT {
     realT MINoutside;              // 0x00C
     boolT ATinfinity;              // 0x010
     boolT AVOIDold;                // 0x014
-    char pad018[0xC];
+    char pad018[0x8];
+    boolT CDDoutput;               // 0x020
     boolT CHECKfrequently;         // 0x024
     char pad028[0x8];
     boolT DELAUNAY;                // 0x030
@@ -141,7 +142,7 @@ struct qhT {
     int GOODpoint;                 // 0x040
     pointT* GOODpointp;            // 0x044
     int GOODthreshold;             // 0x048
-    int SPLITthresholds;           // 0x04C
+    int GOODvertex;                // 0x04C
     char pad050[0x4];
     boolT HALFspace;               // 0x054
     int IStracing;                 // 0x058
@@ -159,7 +160,13 @@ struct qhT {
     boolT ONLYgood;                // 0x09C
     char pad0A0[0xC];
     boolT PREmerge;                // 0x0AC
-    char pad0B0[0x28];
+    char pad0B0[0x8];
+    int PRINTdim;                  // 0x0B8
+    char pad0BC[0x4];
+    boolT PRINTgood;               // 0x0C0
+    char pad0C4[0x4];
+    boolT PRINTneighbors;          // 0x0C8
+    char pad0CC[0xC];
     boolT PRINTprecision;          // 0x0D8
     int PRINTout0;                 // 0x0DC
     char pad0E0[0x74];
@@ -183,7 +190,7 @@ struct qhT {
     char pad198[0x4];
     boolT SKIPcheckmax;            // 0x19C
     char pad1A0[0x4];
-    int GOODvertex;                // 0x1A4
+    boolT SPLITthresholds;         // 0x1A4
     int STOPcone;                  // 0x1A8
     int STOPpoint;                 // 0x1AC
     char pad1B0[0x4];
@@ -202,7 +209,8 @@ struct qhT {
     char pad1E4[0x4];
     char* feasible_string;         // 0x1E8
     coordT* feasible_point;        // 0x1EC
-    char pad1F0[0x8];
+    char pad1F0[0x4];
+    boolT KEEPnearinside;          // 0x1F4
     int hull_dim;                  // 0x1F8
     int input_dim;                 // 0x1FC
     int num_points;                // 0x200
@@ -212,7 +220,7 @@ struct qhT {
     boolT input_malloc;            // 0x210
     char qhull_command[256];        // 0x214
     char rbox_command[256];       // 0x314
-    char pad414[0x208];
+    char qhull_options[0x208];     // 0x414
     boolT VERTEXneighbors;         // 0x61C
     boolT ZEROcentrum;             // 0x620
     realT* upper_threshold;        // 0x624
@@ -280,7 +288,8 @@ struct qhT {
     boolT NOerrexit;               // 0xAA0
     char padAA4[0x8];
     boolT POSTmerging;             // 0xAAC
-    char padAB0[0x8];
+    int printoutvar;               // 0xAB0
+    char padAB4[0x4];
     boolT QHULLfinished;           // 0xAB8
     realT totarea;                 // 0xABC
     realT totvol;                  // 0xAC0
