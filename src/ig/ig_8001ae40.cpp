@@ -34,7 +34,7 @@ extern "C" void fn_8001AE40(igArenaMemoryPool* pool) {
 
     if (pool->_20 != 0) {
         if (pool->_6C >= 3 && !globals[0x9F])
-            ARENA_REPORT(globals[0x9F], lbl_801EFF04, pool->_64);
+            ARENA_REPORT(globals[0x9F], lbl_801EFF04, pool->_64, (igU32)pool->_20);
     } else if (pool->_3C != pool->_40) {
         if (pool->_6C >= 3 && !globals[0xA0])
             ARENA_REPORT(globals[0xA0], lbl_801EFF58, pool->_64, pool->_3C, pool->_40);
