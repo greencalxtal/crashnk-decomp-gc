@@ -44,14 +44,14 @@ f32 fn_1_2A4928(void *arg0, void *arg1) {
     *(f32*)((char*)(arg1)  + 0x4) = (f32) *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x4);
     *(f32*)((char*)(arg1)  + 0x8) = (f32) *(f32*)((char*)&(lbl_1_bss_68C50)  + 0x8);
     *(f32*)((char*)(arg1)  + 0xc) = (f32) *(f32*)((char*)&(lbl_1_bss_68C50)  + 0xc);
-    if ((s8) ((s32) ((*(u32 *)((char *)(*(void **)((char *)(*(void **)((char *)arg0 + 0x8)) + 0x18)) + 0x18) << 0x18) & 0xC0000000) >> 0x1F) == 0) {
+    if ((*(u8 *)((char *)(*(void **)((char *)(*(void **)((char *)arg0 + 0x8)) + 0x18)) + 0x18) & 0x80) == 0) {
         fn_1_290968(&*( f32 *)((char*)_spbuf32 + 16), *(void **)((char *)(*(void **)((char *)arg0 + 0x8)) + 0x18), (void *)((char *)arg0 + 0x20));
         *(f32*)((char*)(arg1)  + 0x0) = *( f32 *)((char*)_spbuf32 + 16);
         *(f32*)((char*)(arg1)  + 0x4) = *(f32 *)((char *)_spbuf32 + 20);
         *(f32*)((char*)(arg1)  + 0x8) = *(f32 *)((char *)_spbuf32 + 24);
         *(f32*)((char*)(arg1)  + 0xc) = *(f32 *)((char *)_spbuf32 + 28);
     }
-    if ((s8) ((s32) ((*(u32*)((char*)(temp_r31)  + 0x18) << 0x18) & 0xC0000000) >> 0x1F) == 0) {
+    if ((*(u8*)((char*)(temp_r31)  + 0x18) & 0x80) == 0) {
         fn_1_290968(&*( f32 *)((char*)_spbuf32 + 0), temp_r31, (void*)((char*)arg0 + 0x20));
         *(f32*)((char*)(arg1)  + 0x0) = (f32) (*(f32*)((char*)(arg1)  + 0x0) - *( f32 *)((char*)_spbuf32 + 0));
         *(f32*)((char*)(arg1)  + 0x4) = (f32) (*(f32 *)((char *)(arg1)  + 0x4) - *(f32 *)((char *)_spbuf32 + 4));
