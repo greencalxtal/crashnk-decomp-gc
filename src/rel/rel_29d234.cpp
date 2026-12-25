@@ -17,7 +17,7 @@ extern "C" {
 void fn_1_29D234(void *arg0);
 
 void fn_1_29D234(void *arg0) {
-    *(u32*)((char*)(arg0)  + 0x0) = 0;
+    *(u8*)((char*)(arg0)  + 0x0) = 0;
     *(u8*)((char*)(arg0)  + 0x1) = 0;
     *(f32*)((char*)(arg0)  + 0x4) = 0.0f;
     *(f32*)((char*)(arg0)  + 0x8) = 0.0f;
