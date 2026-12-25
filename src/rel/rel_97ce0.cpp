@@ -28,6 +28,7 @@ extern "C" Pair* fn_1_97CE0(u32* self, Pair* pos) {
             } while (--n);
         }
     }
-    self[1] = count - 1;
+    // re-read: the shifted range may overlap self
+    self[1] = self[1] - 1;
     return pos;
 }
