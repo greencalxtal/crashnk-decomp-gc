@@ -36,19 +36,19 @@ void fn_800A768C(M44* m, s32 axis);              // axis rotation
 void fn_800AD8E4(f32* out, f32* a, f32* m);      // vec3 through a 4x4
 }
 
+// retail inlines frsqrte + 3 Newton steps (fake_tgmath's sqrtf; including the
+// header changes the code of this unit's other functions)
 static inline f32 sqrt_approx(f32 x) {
-    union {
-        f32 f;
-        u32 u;
-    } v;
-    v.f = x;
-    v.u = 0x1FBD1DF5 + (v.u >> 1);
-    f32 y = v.f;
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    return y;
+    volatile f32 y;
+    if (x > 0.0f) {
+        f64 guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        y = (f32)(x * guess);
+        return y;
+    }
+    return x;
 }
 
 // 4x4 rotation matrix -> quaternion, picking the largest diagonal element.
@@ -76,9 +76,7 @@ extern "C" void fn_800AAAA8(V4* q, const M44* m) {
     // The asm takes the trace path when trace >= 0 (cror eq,gt,eq; bne).
     if (temp_f6 >= 0.0f) {
         var_f6 = 1.0f + temp_f6;
-        if (var_f6 > 0.0f) {
-            var_f6 = sqrt_approx(var_f6);
-        }
+        var_f6 = sqrt_approx(var_f6);
         temp_f7 = 0.5f / var_f6;
         q->w = 0.5f * var_f6;
         q->x = temp_f7 * (m->m[9] - m->m[6]);
@@ -96,9 +94,7 @@ extern "C" void fn_800AAAA8(V4* q, const M44* m) {
     switch (var_r6) {
     case 0:
         var_f6_2 = m->m[15] + (temp_f3 - (temp_f4 + temp_f2));
-        if (var_f6_2 > 0.0f) {
-            var_f6_2 = sqrt_approx(var_f6_2);
-        }
+        var_f6_2 = sqrt_approx(var_f6_2);
         temp_f7_2 = 0.5f / var_f6_2;
         q->x = 0.5f * var_f6_2;
         q->y = temp_f7_2 * (m->m[1] + m->m[4]);
@@ -107,9 +103,7 @@ extern "C" void fn_800AAAA8(V4* q, const M44* m) {
         return;
     case 1:
         var_f6_3 = m->m[15] + (temp_f4 - (temp_f2 + temp_f3));
-        if (var_f6_3 > 0.0f) {
-            var_f6_3 = sqrt_approx(var_f6_3);
-        }
+        var_f6_3 = sqrt_approx(var_f6_3);
         temp_f7_3 = 0.5f / var_f6_3;
         q->y = 0.5f * var_f6_3;
         q->z = temp_f7_3 * (m->m[6] + m->m[9]);
@@ -118,9 +112,7 @@ extern "C" void fn_800AAAA8(V4* q, const M44* m) {
         return;
     case 2:
         var_f6_4 = m->m[15] + (temp_f2 - temp_f5);
-        if (var_f6_4 > 0.0f) {
-            var_f6_4 = sqrt_approx(var_f6_4);
-        }
+        var_f6_4 = sqrt_approx(var_f6_4);
         temp_f7_4 = 0.5f / var_f6_4;
         q->z = 0.5f * var_f6_4;
         q->x = temp_f7_4 * (m->m[8] + m->m[2]);
@@ -429,9 +421,7 @@ extern "C" void fn_800AB840(f32* out, const f32* a, const f32* b) {
     temp_f1_2 = out[6];
     temp_f3 = out[7];
     var_f4 = (temp_f3 * temp_f3) + ((temp_f2_2 * temp_f2_2) + (temp_f1_2 * temp_f1_2));
-    if (var_f4 > 0.0f) {
-        var_f4 = sqrt_approx(var_f4);
-    }
+    var_f4 = sqrt_approx(var_f4);
     out[8] = var_f4;
     temp_f2_3 = out[8];
     if (temp_f2_3 > 0.0000005f) {
@@ -469,9 +459,7 @@ extern "C" void fn_800AB954(M44* self, const M44* arg1) {
     temp_f1_2 = self->m[6];
     temp_f3 = self->m[7];
     var_f4 = (temp_f3 * temp_f3) + ((temp_f2_2 * temp_f2_2) + (temp_f1_2 * temp_f1_2));
-    if (var_f4 > 0.0f) {
-        var_f4 = sqrt_approx(var_f4);
-    }
+    var_f4 = sqrt_approx(var_f4);
     temp_f1_6 = 1.0f / var_f4;
     self->m[5] = self->m[5] * temp_f1_6;
     self->m[6] = self->m[6] * temp_f1_6;

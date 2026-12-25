@@ -91,19 +91,17 @@ static igS32 findWord(void* list, igU32 v) {
 }
 
 // Lower bound on a sorted word list; an exact hit returns its own index.
-static igS32 lowerBound(void* list, igU32 key) {
+static igS32 lowerBound(void* list, const volatile igU32& key) { // retail reads the key only when used
     igS32 n = LCOUNT(list);
     igS32 lo = 0, hi = n - 1;
     while (lo < hi) {
         igS32 mid = (lo + hi) >> 1;
-        igU32 v = LWORDS(list)[mid];
-        if (v >= key) {
-            if (v == key)
-                return mid;
-            hi = mid - 1;
-        } else {
+        if (LWORDS(list)[mid] < key)
             lo = mid + 1;
-        }
+        else if (LWORDS(list)[mid] > key)
+            hi = mid - 1;
+        else
+            return mid;
     }
     if (n == 0)
         return 0;
@@ -375,7 +373,7 @@ extern "C" void* fn_8002980C(void) {
         FLD(void*, obj, 0) = lbl_801F2C80;
     }
     igS32 off = FLD(igS32, lbl_802329D0, 0x390);
-    void* r30 = obj ? FLD(void*, obj, off) : 0;
+    void* r30 = FLD(void*, obj, off); // retail loads before the null test
     if (!obj)
         return r30;
     FLD(void*, obj, 0) = lbl_801F2C80;

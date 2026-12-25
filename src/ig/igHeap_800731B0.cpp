@@ -612,8 +612,8 @@ split:
     {
         igU32 rem = avail - req;
         if (rem < 0x10) {
-            word(c, avail + 4) |= 1;
             c->head = (c->head & 1) | avail;
+            word(c, avail + 4) |= 1;
         } else {
             Chunk* r = (Chunk*)((char*)c + req);
             igU32 hw = (c->head & 1) | req;

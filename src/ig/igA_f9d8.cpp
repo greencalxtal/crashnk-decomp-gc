@@ -23,7 +23,7 @@ public:
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void vf20(void* out); // +0x58
+    virtual igResult vf20(); // +0x58
     virtual void v21();
     virtual igS32 vf22(void* buf, void* size, igS32 one); // +0x60
     virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26();
@@ -37,8 +37,7 @@ extern "C" igResult fn_8005F9D8(Owner* a, void* b, void* c, void** d) {
     if (index == -1) {
         fn_8005E220(lbl_801FAFF8 + 0x14, b, a->_08);
         fn_8005E4F8();
-        igS32 local;
-        ((igVt*)a)->vf20(&local);
+        ((igVt*)a)->vf20();
         return lbl_802339DC;
     }
     if (*d == 0) {
@@ -46,8 +45,7 @@ extern "C" igResult fn_8005F9D8(Owner* a, void* b, void* c, void** d) {
         if (*d == 0) {
             fn_8005E220(lbl_801FAFF8 + 0x3C, c, a->_08);
             fn_8005E4F8();
-            igS32 local2;
-            ((igVt*)a)->vf20(&local2);
+            ((igVt*)a)->vf20();
             return lbl_802339DC;
         }
     }
@@ -55,8 +53,7 @@ extern "C" igResult fn_8005F9D8(Owner* a, void* b, void* c, void** d) {
     if (((igVt*)a->_0C)->vf22(*d, c, 1) != 1) {
         fn_8005E220(lbl_801FAFF8 + 0x68, (void*)a->_08, 0);
         fn_8005E4F8();
-        igS32 local3;
-        ((igVt*)a)->vf20(&local3);
+        ((igVt*)a)->vf20();
         return lbl_802339DC;
     }
     return lbl_802339D8;

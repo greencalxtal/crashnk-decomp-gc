@@ -198,6 +198,8 @@ extern "C" void fn_800B3D08(Self* arg0, s32 arg1, s32 arg2, s32 arg3) {
     case 0x3E8:
         fn_800B4F90(arg0, arg2, arg3, 0x98);
         goto block_29;
+    default:
+        goto block_29;
     }
     return;
 block_29:

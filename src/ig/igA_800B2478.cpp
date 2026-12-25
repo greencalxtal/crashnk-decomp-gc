@@ -68,7 +68,7 @@ static void publishColor(Self* self) {
     GXSetCopyClear(rgba, __cvt_fp2unsigned(lbl_801E719C * self->f408));
 }
 
-extern "C" void fn_800B2478(Self* self, igS16 a, igS16 b, igS16 c, igS16 d,
+extern "C" void fn_800B2478(Self* self, igS32 a, igS32 b, igS32 c, igS32 d,
                            igF32 f1, igF32 f2) {
     self->f418 = a;
     self->f41A = b;

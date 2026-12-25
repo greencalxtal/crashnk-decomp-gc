@@ -35,9 +35,9 @@ extern "C" igU32 fn_8004DCB4() {
         FLD(void*, obj, 0x28) = 0;
         FLD(void*, obj, 0) = (void*)lbl_801F8940;
     }
+    igU32 value = FLD(igU32, obj, FLD(igU32, lbl_802329D0, 0x390)); // retail loads before the null test
     if (!obj)
-        return 0;
-    igU32 value = FLD(igU32, obj, FLD(igU32, lbl_802329D0, 0x390));
+        return value;
     FLD(void*, obj, 0) = (void*)lbl_801F8940;
     FLD(void*, obj, 0) = (void*)lbl_801F5C54;
     release_str(obj, 0x28);

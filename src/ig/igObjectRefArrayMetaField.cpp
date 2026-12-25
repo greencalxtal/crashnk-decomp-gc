@@ -10,7 +10,7 @@ extern igMetaObject* lbl_80233844; // its list meta
 extern igMetaObject* lbl_80233850; // meta returned by fn_8005D2DC
 extern igU8 lbl_801FAB08[];       // registration tables (list pair first)
 extern char lbl_801FAB10[];       // "igObjectRefArrayMetaField"
-extern igU8 lbl_802335F0[];       // global read by fn_80046340
+extern igU8* lbl_802335F0;        // global read by fn_80046340
 igMetaObjectRef fn_8005DEB8();
 igMetaObject* fn_8004E1C0();
 igMetaObject* fn_800561D8(igMetaObject*, igMetaObject*);
@@ -62,9 +62,9 @@ extern "C" void fn_8005D378() {
     if (!lbl_80233844) {
         lbl_80233844 = fn_800561D8(lbl_80233840, fn_8004E1C0());
         if (lbl_80233844) {
-            fn_80046340(*(igU8**)lbl_802335F0, lbl_80233844);
+            fn_80046340(lbl_802335F0, lbl_80233844);
             *(igS16*)((char*)lbl_80233844 + 18) =
-                *(igS32*)((char*)lbl_802335F0 + 12) - 1;
+                *(igS32*)(lbl_802335F0 + 12) - 1;
             fn_80054E54(lbl_80233844);
         }
     }

@@ -145,7 +145,8 @@ extern "C" void fn_80047768(void* self, igS32 n) {
     }
     hash = FLD(void*, self, 0x14);
     igS32 i;
-    for (i = 0; i < FLD(igS32, hash, 8); i++)
+    igS32 count = FLD(igS32, hash, 8);
+    for (i = 0; i < count; i++)
         FLD(igS32*, hash, 0x10)[i] = lbl_801F7D10;
     void* list = FLD(void*, self, 0x10);
     igS32* data = FLD(igS32*, list, 0x10);
