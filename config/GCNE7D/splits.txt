@@ -14629,6 +14629,9 @@ png/png_8015ae44.cpp:
 png/png_8015b324.cpp:
 	.text       start:0x8015B324 end:0x8015B7D8
 
+png/png_8015b7d8.cpp:
+	.text       start:0x8015B7D8 end:0x8015BC30
+
 png/png_8015c510.cpp:
 	.text       start:0x8015C510 end:0x8015E140
 
