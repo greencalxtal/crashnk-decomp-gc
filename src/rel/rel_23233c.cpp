@@ -28,7 +28,7 @@ extern "C" void* fn_1_23233C(void* arg0_) {
     fn_1_2324BC(arg0_);
     *(void**)(arg0 + 0) = lbl_1_data_33E30;
     *(void**)(arg0 + 8) = lbl_1_data_33E30 + 0x14;
-    ((void (**)(void*, void*))*(void**)*(void**)(arg0 + 8))[0xC / 4](arg0 + 8,
+    ((void (**)(void*, void*))*(void**)(arg0 + 8))[0xC / 4](arg0 + 8,
                                                                       lbl_1_data_33E30);
     *(s32*)(arg0 + 0x20) = 0;
     return arg0_;
@@ -40,7 +40,7 @@ extern "C" void* fn_1_23239C(void* arg0_, s16 arg1) {
         *(void**)(arg0 + 0) = lbl_1_data_363AC;
         *(void**)(arg0 + 8) = lbl_1_data_363AC + 0x14;
         fn_1_2A6B1C(arg0 + 8, 1);
-        ((void (**)(void*))*(void**)*(void**)(arg0 + 8))[0xC / 4](arg0 + 8);
+        ((void (**)(void*))*(void**)(arg0 + 8))[0xC / 4](arg0 + 8);
         if (arg0 + 0x1C != 0) {
             u32 cap = *(u32*)(arg0 + 0x24);
             if ((cap & 0x80000000) == 0) {
