@@ -570,6 +570,7 @@ config.libs = [
             Equivalent("runtime/runtime_80006ef0.cpp"),
             Object(Matching, "runtime/runtime_80007500.cpp", cflags=cflags_msl_eh),
             Equivalent("runtime/runtime_800080c0.cpp", cflags=cflags_msl_eh),
+            Equivalent("runtime/runtime_8000e128.c", cflags=cflags_trk, mw_version="GC/1.3.2"),
             Object(Matching, "runtime/runtime_8000fc38.cpp", cflags=cflags_trk, mw_version="GC/1.3.2"),
             Object(Matching, "runtime/runtime_80077a34.cpp", cflags=cflags_msl),
             Object(Matching, "runtime/runtime_80077be4.cpp", cflags=cflags_msl),
