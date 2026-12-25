@@ -86,15 +86,14 @@ void fn_1_5AF9C(f32* out, f32* vector, Rotation* rotation);
 f64 cos(f64 x);
 f64 sin(f64 x);
 
+// Retail byte-swaps into a stack word and streams its bytes: LSB first of v.
 static inline void writeBits2(Stream* s, u32 v) {
-    u32 w = ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) |
-            ((v >> 8) & 0xFF00) | ((v >> 24) & 0xFF);
     u32 pos = s->bit;
     if (pos + 2 > s->cap)
         return;
     for (u32 i = 0; i < 2; i++) {
         u32 b = pos + i;
-        if ((w >> i) & 1)
+        if ((v >> i) & 1)
             s->data[b >> 3] |= 1 << (b & 7);
         else
             s->data[b >> 3] &= ~(1 << (b & 7));
