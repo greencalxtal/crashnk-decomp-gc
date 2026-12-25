@@ -98,6 +98,9 @@ runtime/runtime_80009614.cpp:
 main/twins/t_80009840.cpp:
 	.text       start:0x80009840 end:0x80009864
 
+runtime/runtime_80009864.cpp:
+	.text       start:0x80009864 end:0x8000A588
+
 main/twins/t_8000a754.cpp:
 	.text       start:0x8000A754 end:0x8000A75C
 
@@ -9474,6 +9477,7 @@ ig/ig_800cfcfc.cpp:
 
 ig/ig_800d1900.cpp:
 	.text       start:0x800D1900 end:0x800D34B0
+
 ig/ig_800d34b0.cpp:
 	.text       start:0x800D34B0 end:0x800D442C
 
