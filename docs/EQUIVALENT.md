@@ -7525,3 +7525,18 @@ near zero even for identical instruction sequences.
 | `auto/tu_0d81c8.cpp` | `fn_1_D94E0` | 1660 | 39.8 | shorter: dead copies of the quad, axis and quaternion temporaries are not reproduced; fan start angle, loop, virtual random call, both rotations and the strip arguments compared with the asm; unwritten stack words are zero |
 | `auto/tu_0d81c8.cpp` | `fn_1_D9B5C` | 1836 | 33.3 | shorter: dead copies of the quad, axis and quaternion temporaries are not reproduced; start angle, plane projection, random spread and speed, strip arguments and the unused fn_1_5AF9C result compared with the asm; unwritten stack words are zero |
 | `runtime/runtime_800780a0.cpp` | `fn_800780A0` | 848 | 99.3 | measured: 190 of 212 retail instructions equal, 22 differ in registers; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_479E0` | 168 | 92.4 | measured: 34 of 42 retail instructions equal, 4 differ in registers, 2 in operands, 1 extra, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47A88` | 380 | 97.7 | measured: 92 of 95 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47C04` | 324 | 97.3 | measured: 78 of 81 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47D48` | 164 | 94.7 | measured: 38 of 41 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47E5C` | 400 | 68.9 | measured: 61 of 100 retail instructions equal, 14 differ in registers, 18 in operands, 5 in opcode, 20 extra, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47FEC` | 268 | 92.7 | measured: 57 of 67 retail instructions equal, 3 differ in registers, 3 in operands, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_48240` | 540 | 98.4 | measured: 112 of 135 retail instructions equal, 21 in operands, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_48624` | 180 | 97.8 | measured: 41 of 45 retail instructions equal, 3 in operands, 1 missing; diffcheck same |
+| `auto/tu_0486f0.cpp` | `fn_1_486F0` | 428 | 94.1 | measured: 84 of 107 retail instructions equal, 8 differ in registers, 13 in operands, 1 in opcode, 4 extra, 1 missing; diffcheck same |
+| `auto/tu_048b60.cpp` | `fn_1_48B78` | 76 | 91.6 | measured: 14 of 19 retail instructions equal, 3 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `auto/tu_04918c.cpp` | `fn_1_49268` | 460 | 69.0 | measured: 56 of 115 retail instructions equal, 26 differ in registers, 9 in operands, 11 in opcode, 5 extra, 13 missing; diffcheck same |
+| `auto/tu_04918c.cpp` | `fn_1_49434` | 104 | 82.5 | measured: 16 of 26 retail instructions equal, 7 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_04918c.cpp` | `fn_1_49620` | 144 | 56.1 | measured: 19 of 36 retail instructions equal, 7 differ in registers, 4 in operands, 2 in opcode, 8 extra, 4 missing; diffcheck same |
+| `auto/tu_04918c.cpp` | `fn_1_49760` | 184 | 92.7 | measured: 43 of 46 retail instructions equal, 1 differ in registers, 1 in operands, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_04894c.cpp` | `fn_1_4894C` | 316 | 89.7 | register allocation and address materialisation only; checked branch by branch against retail (mode store, 4-slot clear, signed racer loop with inner break, C8 fallback, same clearing stores); the harness cannot run it because the racer count is random |
