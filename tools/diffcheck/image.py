@@ -1,6 +1,6 @@
 """Memory images for the diffcheck harness.
 
-The world image holds the retail DOL (main.elf) and REL (main_rel.preplf) data
+The world image holds the retail DOL (main.elf) and REL (main_rel.plf) data
 at fixed addresses: the DOL at its real addresses, the REL sections from
 REL_BASE on. Code of the world is mapped but not executable, so a call through
 a pointer into it is caught by the harness and recorded as an indirect call.
@@ -163,7 +163,8 @@ def build_world():
         sec = dol.sections[y.shndx]
         add_symbol(y.name, y.value, y.size, "func" if sec.is_exec else "data")
 
-    rel = E.Elf(BUILD / "main_rel/main_rel.preplf", reloc_sections={".data", ".rodata", ".ctors", ".dtors"})
+    # not the preplf: it keeps unused constants the final link strips, so its addresses are not the split's
+    rel = E.Elf(BUILD / "main_rel/main_rel.plf", reloc_sections={".data", ".rodata", ".ctors", ".dtors"})
     base = REL_BASE
     for s in rel.sections:
         if s.is_alloc and s.size:
@@ -228,7 +229,7 @@ def build_world():
 def load_world():
     """World, cached in build/diffcheck (rebuilt when the inputs change)."""
     OUT.mkdir(parents=True, exist_ok=True)
-    inputs = [BUILD / "main.elf", BUILD / "main_rel/main_rel.preplf", Path(__file__)]
+    inputs = [BUILD / "main.elf", BUILD / "main_rel/main_rel.plf", Path(__file__)]
     stamp = max(p.stat().st_mtime for p in inputs)
     cache = OUT / "world.pkl"
     if cache.exists() and cache.stat().st_mtime > stamp and (OUT / "world.img").exists():
