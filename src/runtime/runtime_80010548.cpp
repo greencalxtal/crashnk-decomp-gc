@@ -8,9 +8,23 @@
 
 extern "C" {
 
-// 16 bytes, not the 8 retail uses: an 8-byte object goes to small data and
-// would be addressed through r13 (SDA21); the retail code addresses it absolutely.
-u8 lbl_80232890[0x10];
+// The owned .bss words, each at its symbols.txt address (other units reference
+// them by name). Sizes follow symbols.txt; the 0x802328D6 pad keeps lbl_802328D8 at
+// its address.
+u8 lbl_80232890[8];
+u8 lbl_80232898[0x3C];
+u8 lbl_802328D4;
+u8 lbl_802328D5;
+u8 pad_802328D6[2];
+u8 lbl_802328D8[0x20];
+u8 lbl_802328F8[0xF];
+u8 lbl_80232907;
+u8 lbl_80232908;
+u8 lbl_80232909;
+u8 lbl_8023290A[0xB];
+u8 lbl_80232915[9];
+u8 lbl_8023291E;
+u8 lbl_8023291F;
 
 u32 fn_80010538(void);
 int fn_8000D498(void);
