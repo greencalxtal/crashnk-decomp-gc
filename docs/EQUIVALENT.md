@@ -7716,3 +7716,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80030594.cpp` | `fn_800310CC` | 332 | 99.9 | measured: 81 of 83 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_80030594.cpp` | `fn_80031218` | 132 | 96.5 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
 | `ig/ig_800316ec.cpp` | `fn_800316EC` | 352 | 99.3 | Register allocation of the meta pointer and name base; same stores (meta+0x19, field +0x14/+0x26) and calls in the asm order |
+| `ig/ig_8004a224.cpp` | `fn_8004A224` | 268 | 86.8 | measured: 44 of 67 retail instructions equal, 15 differ in registers, 2 in operands, 3 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A330` | 280 | 88.3 | measured: 55 of 70 retail instructions equal, 6 differ in registers, 6 in operands, 2 in opcode, 4 extra, 1 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A448` | 496 | 90.8 | measured: 76 of 124 retail instructions equal, 32 differ in registers, 11 in operands, 3 in opcode, 4 extra, 2 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A638` | 336 | 93.9 | measured: 74 of 84 retail instructions equal, 8 differ in registers, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A788` | 260 | 96.8 | measured: 53 of 65 retail instructions equal, 8 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A88C` | 136 | 95.0 | measured: 30 of 34 retail instructions equal, 2 differ in registers, 1 in operands, 1 in opcode, 1 extra; diffcheck same |

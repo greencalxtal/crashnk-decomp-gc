@@ -20,7 +20,8 @@ struct igMallocPool {
     igU64 limit;        /* +0x30 */
     igU64 _38;
     igU16 alignment;    /* +0x40 */
-    igU8 _42[6];
+    igU8 _42[2];
+    igObject* tracker;  /* +0x44: event tracker */
     igS32 debugLevel;   /* +0x48 */
     igU8 _4C[4];
     igU64 peakUsed;     /* +0x50 */
