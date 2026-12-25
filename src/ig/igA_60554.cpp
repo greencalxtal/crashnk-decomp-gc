@@ -15,7 +15,7 @@ extern char lbl_801F9E10[];
 extern "C" igU32 fn_80060554() {
     igObject* o = (igObject*)igObject::operator new(0x3C, 0);
     if (o) {
-        o = (igObject*)fn_80060A7C(o);
+        fn_80060A7C(o);
         *(void**)o = lbl_801FB1F0;
     }
     igU32 v = *(igU32*)((char*)o + lbl_802329D0->_390);
