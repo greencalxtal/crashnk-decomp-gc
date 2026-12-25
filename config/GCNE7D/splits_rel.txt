@@ -8843,7 +8843,10 @@ rel/twins/t_12ccf4.cpp:
 	.text       start:0x0012CCF4 end:0x0012CD18
 
 auto/tu_12cd18.cpp:
-	.text       start:0x0012CD18 end:0x0012EB0C
+	.text       start:0x0012CD18 end:0x0012CDEC
+
+auto/tu_12cdec.cpp:
+	.text       start:0x0012CDEC end:0x0012EB0C
 
 auto/tu_12eb0c.cpp:
 	.text       start:0x0012EB0C end:0x0012F91C

@@ -8075,3 +8075,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_128784.cpp` | `fn_1_128DC4` | 144 | 48.0 | measured: 9 of 36 retail instructions equal, 7 differ in registers, 13 in operands, 6 in opcode, 10 extra, 1 missing; diffcheck same |
 | `auto/tu_128784.cpp` | `fn_1_128E54` | 136 | 47.6 | measured: 8 of 34 retail instructions equal, 4 differ in registers, 13 in operands, 9 in opcode, 8 extra; diffcheck same |
 | `auto/tu_128784.cpp` | `fn_1_128EDC` | 912 | 58.9 | register use differs and the dead stack stores are omitted; both caption measurements and the resulting vector checked against the asm |
+| `auto/tu_12cd18.cpp` | `fn_1_12CD18` | 212 | 94.0 | measured: 50 of 53 retail instructions equal, 3 in opcode; diffcheck same |
+| `auto/tu_12af6c.cpp` | `fn_1_12AF6C` | 704 | 94.5 | slide-toward-target step (same inline as fn_1_11A4C8) then update() of the +0x58 children at +0x38; compared branch by branch with retail, differences are register and float scheduling |
+| `auto/tu_12b4dc.cpp` | `fn_1_12B4DC` | 228 | 81.8 | measured: 47 of 57 retail instructions equal, 2 differ in registers, 3 in operands, 4 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_12b4dc.cpp` | `fn_1_12B5C0` | 2556 | 73.3 | creates panel, two icons and caption per player once +0x18C <= 0, buttons 0xD/0xE toggle the caption text; compared with retail: same calls, offsets and branch conditions, differences are inline expansion, register choice and block order of the font/string selects |
+| `auto/tu_12b4dc.cpp` | `fn_1_12BFBC` | 860 | 80.2 | measured: 97 of 215 retail instructions equal, 56 differ in registers, 42 in operands, 16 in opcode, 17 extra, 4 missing; diffcheck same |
+| `auto/tu_12b4dc.cpp` | `fn_1_12C318` | 1028 | 97.0 | measured: 210 of 257 retail instructions equal, 6 differ in registers, 37 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `auto/tu_12b4dc.cpp` | `fn_1_12C71C` | 604 | 80.2 | measured: 62 of 151 retail instructions equal, 54 differ in registers, 23 in operands, 11 in opcode, 13 extra, 1 missing; diffcheck same |
+| `auto/tu_12b4dc.cpp` | `fn_1_12C978` | 892 | 82.0 | measured: 111 of 223 retail instructions equal, 67 differ in registers, 18 in operands, 18 in opcode, 11 extra, 9 missing; diffcheck same |
