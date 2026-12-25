@@ -2204,6 +2204,9 @@ main/twins/t_8004a96c.cpp:
 main/twins/t_8004a974.cpp:
 	.text       start:0x8004A974 end:0x8004A9E4
 
+ig/ig_8004a9e4.cpp:
+	.text       start:0x8004A9E4 end:0x8004AB20
+
 main/twins/t_8004ab20.cpp:
 	.text       start:0x8004AB20 end:0x8004AB30
 
