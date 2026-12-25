@@ -7836,3 +7836,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_0da288.cpp` | `fn_1_DAE4C` | 620 | 17.7 | paired singles in retail prologue; compared with the asm: same calls, arguments, constants and offsets; loops and register use differ (C helpers are not unrolled the same way); w lanes retail never writes are zero or unused |
 | `auto/tu_0dc770.cpp` | `fn_1_DC770` | 2476 | 66.9 | paired singles in retail prologue; compared branch by branch with the asm: same calls, arguments, data offsets and branch conditions; difference is loads versus address forming for data, stack layout and loop shape; spin axis w is zero where retail never writes it |
 | `runtime/runtime_8000a75c.cpp` | `fn_8000A868` | 696 | 97.8 | measured: 128 of 174 retail instructions equal, 19 differ in registers, 24 in operands, 3 in opcode, 1 extra; diffcheck same |
+| `runtime/runtime_8000ab24.cpp` | `fn_8000AB24` | 136 | 93.8 | measured: 31 of 34 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `runtime/runtime_8000ab24.cpp` | `TRKDispatchMessage` | 132 | 96.8 | measured: 30 of 33 retail instructions equal, 1 differ in registers, 1 in operands, 1 missing; diffcheck same |
+| `runtime/runtime_8000ab24.cpp` | `fn_8000AEEC` | 1328 | 99.6 | measured: 330 of 332 retail instructions equal, 2 in opcode; diffcheck same |
+| `runtime/runtime_8000ab24.cpp` | `fn_8000B570` | 760 | 90.5 | measured: 94 of 190 retail instructions equal, 75 differ in registers, 13 in operands, 1 in opcode, 5 extra, 7 missing; diffcheck same |
+| `runtime/runtime_8000ab24.cpp` | `fn_8000BFFC` | 1056 | 97.2 | measured: 161 of 264 retail instructions equal, 102 differ in registers, 1 extra, 1 missing; diffcheck same |
