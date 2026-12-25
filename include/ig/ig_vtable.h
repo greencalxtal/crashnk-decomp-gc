@@ -321,7 +321,7 @@ public:
     virtual void* v0x084(void* a, void* b, void* c);
     virtual void* v0x088(void* a, void* b, void* c);
     virtual void* v0x08C(void* a, void* b, void* c);
-    virtual void* v0x090(void* a, void* b, void* c);
+    virtual void* v0x090(long long time);
     virtual void* v0x094(void* a, void* b, void* c);
     virtual void* v0x098(void* a, void* b, void* c);
     virtual void* v0x09C(void* a, void* b, void* c);

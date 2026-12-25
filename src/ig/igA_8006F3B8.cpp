@@ -8,7 +8,7 @@
 
 extern "C" {
 extern igU32* lbl_80233B7C[64];
-extern char lbl_801FCD60[];
+extern igU32 lbl_801FCD60[];  // strings follow the word
 int sprintf(char* buf, const char* fmt, ...);
 char* strcpy(char* dst, const char* src);
 void fn_8005E220(const char* fmt, ...);
@@ -29,12 +29,12 @@ extern "C" void fn_8006F3B8(void* sink) {
             igU32 addr = 0;
             for (igU32 i = 0; i < 0x4000; i++) {
                 if ((i & 0x3F) == 0) {
-                    sprintf(buf, lbl_801FCD60 + 8, (page << 26) + addr);
+                    sprintf(buf, (char*)lbl_801FCD60 + 8, (page << 26) + addr);
                     len = 11;
                 }
                 buf[len++] = fn_8006F790(table, i) + 0x30;
                 if ((i & 0x3F) == 0x3F) {
-                    strcpy(buf + len, lbl_801FCD60 + 0x10);
+                    strcpy(buf + len, (char*)lbl_801FCD60 + 0x10);
                     fn_8005E220(buf);
                     fn_8005E4F8();
                     len = 0;
@@ -42,17 +42,17 @@ extern "C" void fn_8006F3B8(void* sink) {
                 addr += 0x1000;
             }
         } else {
-            fn_8005E220(lbl_801FCD60 + 0x14, page << 26);
+            fn_8005E220((char*)lbl_801FCD60 + 0x14, page << 26);
             fn_8005E4F8();
         }
     }
     igU32 vals[7];
     void** vt = *(void***)sink;
     ((DumpFn)vt[0x48 / 4])(sink, vals);
-    fn_8005E220(lbl_801FCD60 + 0x24);
+    fn_8005E220((char*)lbl_801FCD60 + 0x24);
     fn_8005E4F8();
     for (igU32 i = 0; i < 7; i++) {
-        fn_8005E220(lbl_801FCD60 + 0x40 + i * 0x28, vals[i], vals[i]);
+        fn_8005E220((char*)lbl_801FCD60 + 0x40 + i * 0x28, vals[i], vals[i]);
         fn_8005E4F8();
     }
 }
@@ -77,12 +77,12 @@ extern "C" void fn_8006F574(void* self, igU32 start, igU32 count) {
             while (off < limit) {
                 fn_8006F790(table, off);
                 if ((total & 0x3F) == 0) {
-                    sprintf(buf, lbl_801FCD60 + 8, start);
+                    sprintf(buf, (char*)lbl_801FCD60 + 8, start);
                     len = 11;
                 }
                 buf[len++] = fn_8006F790(table, total) + 0x30;
                 if ((total & 0x3F) == 0x3F) {
-                    strcpy(buf + len, lbl_801FCD60 + 0x10);
+                    strcpy(buf + len, (char*)lbl_801FCD60 + 0x10);
                     fn_8005E220(buf);
                     fn_8005E4F8();
                     len = 0;
@@ -94,7 +94,7 @@ extern "C" void fn_8006F574(void* self, igU32 start, igU32 count) {
         }
     }
     if ((total & 0x3F) != 0) {
-        strcpy(buf + len, lbl_801FCD60 + 0x10);
+        strcpy(buf + len, (char*)lbl_801FCD60 + 0x10);
         fn_8005E220(buf);
         fn_8005E4F8();
     }

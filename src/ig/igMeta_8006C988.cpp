@@ -121,9 +121,12 @@ extern "C" void fn_8006CB14(int* out, StringTable* self, int index) {
         *out = lbl_802339D8;
         return;
     }
+    // retail never advances p: only the first byte is tested, each pass
+    char* p = b->data;
+    int n = b->length;
     int found = 0;
-    for (int i = 0; i < b->length; i++) {
-        if (b->data[i] != 0)
+    for (int i = 0; i < n; i++) {
+        if (*p != 0)
             continue;
         found++;
         if (found != index)

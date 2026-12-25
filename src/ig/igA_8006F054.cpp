@@ -9,7 +9,7 @@
 
 extern "C" {
 extern void* lbl_80233B7C[64];
-extern igU32 lbl_801FCD60;
+extern igU32 lbl_801FCD60[];
 extern igU32 lbl_80233C7C;
 
 igU32 fn_8006F790(void* page, igU32 off);
@@ -35,8 +35,8 @@ extern "C" void fn_8006F054(igResult* out, void* self, void* src, igU32 start, i
         igU32 lim = (p == lastPage) ? lastOff : 0x4000;
         fn_8006F7D0(page, off, lim - off, src);
     }
-    if (start < lbl_801FCD60)
-        lbl_801FCD60 = start;
+    if (start < lbl_801FCD60[0])
+        lbl_801FCD60[0] = start;
     if (end > lbl_80233C7C)
         lbl_80233C7C = end;
     out->value = lbl_802339D8.value;
@@ -68,7 +68,7 @@ extern "C" igU32 fn_8006F160(void* unused, igU32 start, igU32 size) {
 }
 
 extern "C" igU32 fn_8006F240(void* unused, igU32 arg) {
-    igU32 minAddr = lbl_801FCD60;
+    igU32 minAddr = lbl_801FCD60[0];
     igU32 maxAddr = lbl_80233C7C;
     igU32 firstPage = minAddr >> 26;
     igU32 lastPage = maxAddr >> 26;
