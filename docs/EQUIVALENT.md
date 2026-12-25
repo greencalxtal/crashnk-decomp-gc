@@ -8115,3 +8115,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0a9bc8.cpp` | `fn_1_A9BC8` | 268 | 83.3 | same four calls in the same order and the same stores; the position goes to the object as floats where retail copies the stack temporary as words, and row/col swap registers |
 | `auto/tu_0abaf0.cpp` | `fn_1_ABBC8` | 1124 | 93.1 | compared branch by branch: same calls, arguments, strings and stores; saved registers are assigned differently and one extra one holds a copy of the row |
 | `auto/tu_0abaf0.cpp` | `fn_1_AC02C` | 1572 | 97.1 | compared branch by branch: same calls, conditions and stores; retail also stores a dead copy of the matrix translation at sp+0xC and reloads y/z from the stack, so the frame offsets and some FPRs differ |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CD224` | 420 | 99.4 | measured: 96 of 105 retail instructions equal, 9 differ in registers; diffcheck same |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CD3C8` | 1916 | 93.0 | read against retail branch by branch: same geomplanes, calls and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CDD50` | 1984 | 92.8 | read against retail branch by branch: same geomplanes, ridge loop and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CE510` | 1180 | 98.5 | read against retail: same facet2point, offsets, colour flip and frees; only two load-order and argument-register setup differences |
