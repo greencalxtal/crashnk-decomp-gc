@@ -46,7 +46,7 @@ struct Word {
     igU32 value;
 };
 
-typedef Word (*FnWord)(void*);
+typedef void (*FnWord)(Word*, void*);  // the result comes back through a hidden pointer
 
 extern "C" void fn_800901EC() {
     igMetaObject* meta = lbl_80239490;
@@ -86,6 +86,7 @@ extern "C" void fn_80090418(EObj* self, void* arg) {
 }
 
 extern "C" void fn_80090450(EObj* self, void* arg) {
-    Word w = ((FnWord)VT(arg)[0x108 / 4])(arg);
+    Word w;
+    ((FnWord)VT(arg)[0x108 / 4])(&w, arg);
     self->_0C = w.value;
 }
