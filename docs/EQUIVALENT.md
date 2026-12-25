@@ -8119,3 +8119,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_2ccdbc.cpp` | `fn_1_2CD3C8` | 1916 | 93.0 | read against retail branch by branch: same geomplanes, calls and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
 | `auto/tu_2ccdbc.cpp` | `fn_1_2CDD50` | 1984 | 92.8 | read against retail branch by branch: same geomplanes, ridge loop and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
 | `auto/tu_2ccdbc.cpp` | `fn_1_2CE510` | 1180 | 98.5 | read against retail: same facet2point, offsets, colour flip and frees; only two load-order and argument-register setup differences |
+| `auto/tu_2cab18.cpp` | `fn_1_2CAB18` | 1252 | 95.7 | measured: 263 of 313 retail instructions equal, 36 differ in registers, 6 in operands, 4 in opcode, 5 extra, 4 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CAFFC` | 1168 | 76.6 | checked against asm: retail uses paired-single register saves and unrolled loops; call arguments, branches and projectdim3 logic are the same (qhull io.c qh_printhyperplaneintersection) |
+| `auto/tu_2cab18.cpp` | `fn_1_2CB48C` | 2212 | 93.8 | measured: 319 of 553 retail instructions equal, 112 differ in registers, 109 in operands, 7 in opcode, 12 extra, 6 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CBD30` | 1492 | 98.4 | measured: 304 of 373 retail instructions equal, 16 differ in registers, 50 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_2cab18.cpp` | `fn_1_2CC304` | 2744 | 94.5 | measured: 505 of 686 retail instructions equal, 64 differ in registers, 90 in operands, 15 in opcode, 11 extra, 12 missing; diffcheck same |
