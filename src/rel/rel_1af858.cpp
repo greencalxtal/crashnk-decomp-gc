@@ -229,7 +229,7 @@ extern "C" void fn_1_1AFB3C() {
     Cache* c = &lbl_1_bss_4C088;
     void* handle = c->f594;
     fn_1_179630(handle, -1);
-    ((void (*)(void*, void*))(*(void***)handle)[11])(*(void**)handle, handle);
+    ((void (*)(void*, void*))(*(void***)*(void**)handle)[11])(*(void**)handle, handle);
     c->f594 = 0;
     refRelease(c->f590);
     c->f590 = 0;

@@ -102,7 +102,7 @@ extern "C" void* fn_1_167700(Rel167684Obj* self, s16 arg1) {
 
 extern "C" void fn_1_1677E0(Rel167684Obj* self, s32 arg1, u32 arg2) {
     if ((arg1 & 0x1F) == 0) {
-        if (arg2 < (u32)-0x4000) {
+        if (arg2 < 0xC000) {
             return;
         }
         self->f2C = arg1;

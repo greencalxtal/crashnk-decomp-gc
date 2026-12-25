@@ -230,7 +230,7 @@ extern "C" int fn_1_150D24(void* self) {
     u32 idx = inner->f54;
     Rel150680Entry* entry = &entries[idx];
     Rel150680Target* target = (Rel150680Target*)entry->f0;
-    if ((s32)target->f10 < (s32)(target->fC - 1)) {
+    if ((u32)target->f10 < (u32)(target->fC - 1)) {
         target->f10++;
         void* node = fn_1_151008(*(void**)self, *(void**)((char*)self + 8));
         REL150680_INSTALL(self, node);

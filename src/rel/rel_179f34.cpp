@@ -128,7 +128,6 @@ struct Owner {
     virtual void v6();
     virtual void v7();
     virtual void v8();
-    virtual void v9();
     virtual void slot2C(void* ptr);            // +0x2C
 };
 
