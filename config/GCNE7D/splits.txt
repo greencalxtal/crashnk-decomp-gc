@@ -14754,6 +14754,9 @@ sdk/sdk_8017fcdc.cpp:
 	.text       start:0x8017FCDC end:0x80180038
 	.bss        start:0x8025D680 end:0x8025D6A0
 
+sdk/sdk_80180038.cpp:
+	.text       start:0x80180038 end:0x80180510
+
 sdk/os/OSReset.c:
 	.text       start:0x80180510 end:0x8018081C
 	.sbss       start:0x802978E0 end:0x80297918
