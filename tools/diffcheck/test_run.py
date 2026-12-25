@@ -1,9 +1,11 @@
 """Self-check for diffcheck load timeouts and the output cap: run `python3 tools/diffcheck/test_run.py`."""
 
+import struct
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from types import SimpleNamespace as NS
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run  # noqa: E402
@@ -53,4 +55,18 @@ with tempfile.TemporaryDirectory() as d:
     assert run.source_path("auto/tu_x.cpp", False) == Path(d) / "src/auto/tu_x.cpp"
     assert run.source_path("rel/rel_x.cpp", True) == Path(d) / "src/rel/rel_x.cpp"
     run.ROOT = real_root
+# paired singles in a same-object callee make the caller untestable
+E = run.E
+sec = NS(data=struct.pack(">4I", 0x48000001, 0x4E800020, 0x10000000, 0x4E800020),
+         relocs=[NS(offset=0, type=E.R_PPC_REL24, sym=1, addend=0)])
+syms = [NS(name=n, type=E.STT_FUNC, shndx=1, value=v, size=8, bind=1) for n, v in (("caller", 0), ("callee", 8))]
+obj = NS(symbols=syms, sections=[None, sec])
+assert run.callee_disallowed(obj, "caller", frozenset()) == "paired singles in callee callee"
+assert run.callee_disallowed(obj, "callee", frozenset()) == "paired singles"
+assert run.callee_disallowed(obj, "caller", frozenset({"callee"})) is None  # stubbed, never runs
+# an ill stop is then soft: the events before it still compare
+run.normalise = lambda side, lines, *_: (lines, [])
+a, b = {(0, 0): [("call", "f"), ("stop", "ill")]}, {(0, 0): [("call", "f"), ("return",)]}
+assert run.compare_function("caller", a, b, (), None, (None, None))[0] == "different"
+assert run.compare_function("caller", a, b, (), None, (None, None), ("ill",))[0] == "same"
 print("diffcheck run self-check OK")
