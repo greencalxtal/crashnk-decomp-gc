@@ -7610,3 +7610,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
 | `ig/ig_800bf644.cpp` | `fn_800BF644` | 64 | 98.1 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
 | `ig/ig_800bf644.cpp` | `fn_800BF684` | 56 | 94.5 | measured: 10 of 14 retail instructions equal, 4 in operands; diffcheck same |
+| `ig/ig_800bf72c.cpp` | `fn_800BF72C` | 296 | 78.1 | measured: 56 of 74 retail instructions equal, 2 differ in registers, 4 in operands, 6 in opcode, 2 extra, 6 missing; diffcheck same |

@@ -8612,6 +8612,9 @@ main/twins/t_800bf6bc.cpp:
 main/twins/t_800bf70c.cpp:
 	.text       start:0x800BF70C end:0x800BF72C
 
+ig/ig_800bf72c.cpp:
+	.text       start:0x800BF72C end:0x800BF854
+
 main/twins/t_800bf854.cpp:
 	.text       start:0x800BF854 end:0x800BF87C
 
