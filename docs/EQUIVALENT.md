@@ -3651,7 +3651,7 @@ out of the port.
 | `rel/equiv_105acc.cpp` | `fn_1_105C30` | 244 | 94.7 | second handle-array release plus the +0x2F4 object teardown (fn_1_13AE44 then slot 0x2C); register allocation differs |
 | `rel/equiv_105acc.cpp` | `fn_1_105D24` | 116 | 93.1 | bank search: same +0x2B4 guard, fn_80077A34 over +0x2AC with fn_1_104B20 and the (result - base) / 4 index |
 | `rel/equiv_105acc.cpp` | `fn_1_105E38` | 372 | 63.8 | parameter name rebuild: same five lbl_1_data_15888 offsets, 0xA0 buffer format, fn_1_213748 with fn_1_214DD0 and the +0x2D8 handle swap; register allocation and scheduling differ |
-| `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 81.2 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; register choice differs |
+| `rel/equiv_105acc.cpp` | `fn_1_105FF4` | 148 | 100.0 | CSV registration: same allocator call, +0x2F9 byte clear, fn_1_6DD8 with lbl_1_data_15B34 and +0x2A0 from lbl_1_bss_730+0x80; register choice differs |
 | `rel/equiv_105acc.cpp` | `fn_1_1060B0` | 208 | 90.9 | third handle-array release with fn_1_106A44 on each element; register allocation differs |
 
 ### Hot audio fade unit (2026-12-12, w2-e2)
@@ -4327,7 +4327,7 @@ near zero even for identical instruction sequences.
 | `rel/equiv_09c7ac.cpp` | `fn_1_9C924` | 1268 | 62.0 | kart heading/orientation update; same virtual calls, rsqrt and tuning-table reads; aligned-frame prologue and scheduling differ |
 | `rel/rel_8ac70.cpp` | `fn_1_8AC70` | 520 | 97.3 | surfparm table builder: same call sequence (fn_80007024 with fn_1_8AE78, fn_1_6EE4, fn_1_179780, two fn_1_1796E8 reads, fn_1_1798B0 x110 in order, fn_1_179630, vtable+0x2C close), same fsubs/fadds constant folding; MWCC assigns self/reader/index/offset to r31/r29/r28/r27 where retail uses r25/r28/r29/r31 (audit clean) |
 | `rel/rel_8aef4.cpp` | `fn_1_8AEF4` | 116 | 89.3 | 0x570-byte object alloc through fn_1_236D64 (align 0x11), size store at +4 before the null test, then fn_1_8AFA0(obj, a, b, c, d) on success; same 29 instructions and the same call/argument set, but GC/2.7 keeps the return value in r0 and emits two extra `mr` copies (after the store and after the call); retail uses r4 for it and joins with `mr r3,r4`; reordering the store/test and void*/u32* variants did not remove the copies (W0.4) |
-| `rel/equiv_09adf0.cpp` | `fn_1_9ADF0` | 464 | 51.7 | kart physics: two impulses along the track frame and the engine vector, same Q.1B0 scale; retail also spills dead vec4 temps (the w loads the audit lists) to an aligned stack frame |
+| `rel/equiv_09adf0.cpp` | `fn_1_9ADF0` | 464 | 54.5 | kart physics: two impulses along the track frame and the engine vector, same Q.1B0 scale; retail also spills dead vec4 temps (the w loads the audit lists) to an aligned stack frame |
 | `rel/equiv_09adf0.cpp` | `fn_1_9AFC0` | 508 | 58.6 | kart physics: ground contact query through fn_1_232BAC, same surface kind ranges and contact fields; retail also spills dead vec4 temps (the w loads the audit lists) to an aligned stack frame |
 | `rel/equiv_09adf0.cpp` | `fn_1_9B1BC` | 320 | 49.0 | kart physics: lateral impulses on rows P.30 and P.10; retail also spills dead vec4 temps (the w loads the audit lists) to an aligned stack frame |
 | `rel/equiv_09adf0.cpp` | `fn_1_9B2FC` | 152 | 44.6 | kart physics: impulse on P.40 scaled by P.60; retail also spills dead vec4 temps (the w loads the audit lists) to an aligned stack frame |
@@ -5105,7 +5105,7 @@ near zero even for identical instruction sequences.
 | `rel/equiv_0de898.cpp` | `fn_1_DE898` | 172 | 59.6 | from the runtime-verify waves; see the unit header |
 | `rel/rel_df67c.cpp` | `fn_1_DF730` | 104 | 99.6 | as `fn_1_DF67C` in this unit: walks the +0xD4 slots and calls fn_1_A3778 with {1, source+0x78, self}, then vtable +0x34 with +0xE4; same calls and arguments, loop register allocation differs (fn_1_DF730 99.6) |
 | `rel/equiv_10ad5c.cpp` | `fn_1_10AD5C` | 244 | 88.5 | from the runtime-verify waves; see the unit header |
-| `rel/equiv_10ae50.cpp` | `fn_1_10AE50` | 1380 | 67.8 | from the runtime-verify waves; see the unit header |
+| `rel/equiv_10ae50.cpp` | `fn_1_10AE50` | 1380 | 83.4 | from the runtime-verify waves; see the unit header |
 | `rel/equiv_10b3b4.cpp` | `fn_1_10B3B4` | 1960 | 65.0 | from the runtime-verify waves; see the unit header |
 | `rel/rel_13ef18.cpp` | `fn_1_13EF18` | 464 | 67.9 | from the runtime-verify waves; see the unit header |
 | `rel/rel_13f3bc.cpp` | `fn_1_13F3BC` | 180 | 92.0 | from the runtime-verify waves; see the unit header |
