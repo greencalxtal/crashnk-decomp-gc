@@ -7619,3 +7619,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8009c150.cpp` | `fn_8009C150` | 264 | 92.9 | measured: 43 of 66 retail instructions equal, 12 differ in registers, 7 in operands, 4 missing; diffcheck same |
 | `ig/ig_8009c150.cpp` | `fn_8009C258` | 1060 | 86.4 | all 16 matrix elements checked against the same bounds as retail (1 range on the diagonal, 0 range elsewhere), then both copies and the set flag; shorter only because mwcc keeps constants in registers and reloads less |
 | `ig/ig_8009c150.cpp` | `fn_8009C67C` | 324 | 94.3 | measured: 71 of 81 retail instructions equal, 6 differ in registers, 4 in opcode; diffcheck same |
+| `auto/tu_124e80.cpp` | `fn_1_124E80` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_124e80.cpp` | `fn_1_124EEC` | 656 | 79.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; vectors built from layout+0x110..0x124 |

@@ -12,6 +12,9 @@ typedef float f32;
 #define FLD(T, p, off) (*(T*)((char*)(p) + (off)))
 
 typedef void* (*FnAlloc)(void*, u32);
+typedef u32* (*FnFlags)(void*);
+typedef void (*FnSetColor)(void*, s32, const f32*);
+typedef void (*FnSetInt)(void*, s32);
 
 struct Vec3f {
     f32 x, y, z;
@@ -104,6 +107,24 @@ static inline void placeText(void* widget, Vec3f* from) {
     FLD(f32, widget, 0x34) = from->x;
     FLD(f32, widget, 0x38) = from->y;
     FLD(f32, widget, 0x3C) = from->z;
+}
+
+// Recolours every drawable (flag 4) under a widget's +0x28 text node; entries
+// 1, 2 and 5 take `alt`.
+static inline void tint(void* widget, const f32* color, const f32* alt) {
+    char* node = FLD(char*, FLD(void*, widget, 0x28), 8);
+    s32 n = FLD(s32, FLD(void*, node, 0x20), 8);
+    for (s32 i = 0; i < n; i++) {
+        void* item = FLD(void*, FLD(void**, FLD(void*, node, 0x20), 0x10)[i], 0xC);
+        u32* flags = VCALL(FnFlags, item, 0x58)(item);
+        if (*flags & 4) {
+            s32 count = FLD(s32, item, 0xC);
+            for (s32 j = 0; j < count; j++) {
+                const f32* c = (j == 1 || j == 2 || j == 5) ? alt : color;
+                VCALL(FnSetColor, item, 0x9C)(item, j, c);
+            }
+        }
+    }
 }
 
 #endif
