@@ -1020,6 +1020,9 @@ main/twins/t_8002cdf8.cpp:
 main/twins/t_8002def8.cpp:
 	.text       start:0x8002DEF8 end:0x8002DF40
 
+ig/ig_8002df40.cpp:
+	.text       start:0x8002DF40 end:0x8002E030
+
 main/twins/t_8002e030.cpp:
 	.text       start:0x8002E030 end:0x8002E038
 
