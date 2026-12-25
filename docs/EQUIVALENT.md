@@ -7727,3 +7727,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004b244.cpp` | `fn_8004B244` | 124 | 99.7 | measured: 29 of 31 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_8004b3ac.cpp` | `fn_8004B3AC` | 108 | 96.1 | measured: 26 of 27 retail instructions equal, 1 differ in registers, 1 extra; diffcheck same |
 | `ig/ig_8004b458.cpp` | `fn_8004B458` | 3404 | 94.0 | measured: 286 of 851 retail instructions equal, 388 differ in registers, 153 in operands, 7 in opcode, 2 extra, 17 missing; diffcheck same |
+| `ig/ig_80049b3c.cpp` | `fn_80049B3C` | 220 | 86.4 | measured: 44 of 55 retail instructions equal, 6 differ in registers, 1 in operands, 2 in opcode, 3 extra, 2 missing; diffcheck same |
+| `ig/ig_80049b3c.cpp` | `fn_80049C18` | 1532 | 93.1 | compared branch by branch with the asm: aligned path (temporary u16 alignment array from slot 0xB4, unlock, slot 0xD8, free by slot 0xE4), size sum, limit test, counters and peaks, both chunk header writes and the failure path agree; differences are register allocation, instruction order and the header size select |
