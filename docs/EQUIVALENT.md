@@ -7553,3 +7553,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8006b184.cpp` | `fn_8006B184` | 188 | 93.2 | measured: 45 of 47 retail instructions equal, 1 in operands, 3 extra, 1 missing; diffcheck same |
 | `ig/ig_80068d04.cpp` | `fn_80068D04` | 128 | 96.6 | register allocation only (32/32 insns, same calls, loop over self+0x3C, returns bytes consumed) |
 | `ig/ig_80068d04.cpp` | `fn_80068D84` | 136 | 96.8 | register allocation only (34/34 insns, same calls, returns bytes written rounded up to 4) |
+| `ig/ig_8010e2f8.cpp` | `fn_8010E420` | 276 | 95.1 | measured: 60 of 69 retail instructions equal, 6 differ in registers, 3 missing; diffcheck same |
