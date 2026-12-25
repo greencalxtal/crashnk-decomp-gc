@@ -162,8 +162,10 @@ extern "C" void fn_800FA0E8(igBitSet* self, igU32 n) {
     else
         self->words = words;
     if (rb != 0) {
+        // Retail reads the old last word before the range test.
+        igU32 v = self->data[oldWords - 1] & ((1u << rb) - 1);
         if (self->words != 0 && (igS32)(oldWords - 1) >= 0 && (igS32)(oldWords - 1) < (igS32)self->words)
-            self->data[oldWords - 1] &= (1u << rb) - 1;
+            self->data[oldWords - 1] = v;
     }
     for (igS32 i = oldWords; i < (igS32)self->words; i++)
         self->data[i] = lbl_802160E8;

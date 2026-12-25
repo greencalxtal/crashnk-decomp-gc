@@ -45,9 +45,7 @@ static u32 clockTicks() {
 // Writes "M:SS.CC" for v seconds (clamped to 5999.991) into buf; returns the
 // minutes and stores the seconds in *sec.
 static s32 fmtClock(char* buf, f32 v, const char* fmt, s32* sec) {
-    if (!(v < 5999.991f)) {
-        v = 5999.991f;
-    }
+    v = v < 5999.991f ? v : 5999.991f;
     s32 min = (s32)(v / 60.0f);
     f32 minf = (f32)min;
     *sec = (s32)(v - 60.0f * minf);
@@ -176,8 +174,7 @@ extern "C" void fn_1_F0BD0(char* self) {
             return;
         }
         if (laps == a8 || a8 == 0) {
-            u32 now = clockTicks();
-            F32AT(self, 0xAC) = 0.001f * (f32)(s32)(now - (u32)S32AT(kart, 0x90C));
+            F32AT(self, 0xAC) = 0.001f * (f32)(clockTicks() - U32AT(kart, 0x90C));
         }
         fmtClock(buf, F32AT(self, 0xAC), lbl_1_data_13D58 + 0xC8, &sec);
         fn_1_EDD8C(self, buf);

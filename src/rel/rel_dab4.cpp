@@ -121,7 +121,7 @@ extern "C" void fn_1_DC7C(void) {
     void* p = lbl_1_bss_34B8;
     void* o = *(void**)p;
     if (p) {
-        fn_1_DE98(o, -1);
+        fn_1_DE98(p, -1);
         ((void (*)(void*, void*))VFN(o, 0x2c))(o, p);
         lbl_1_bss_34B8 = 0;
     }

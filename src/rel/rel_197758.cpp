@@ -363,7 +363,8 @@ extern "C" void fn_1_1983C0(Walker* arg0) {
         return;
     case 0:
         return;
-    default:
+    case 1:
+    case 2:
         if (arg0->flag != 0) {
             s32 idx = arg0->index;
             if (idx < arg0->list->count - 1) {

@@ -36,6 +36,7 @@ struct Holder14 {
 struct Holder10 {
     u8 pad000[0x10];
     Rt* f10;          // +0x10
+    u32 pad14;
     void* f18;        // +0x18
     void* f1C;        // +0x1C
 };

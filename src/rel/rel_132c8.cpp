@@ -302,7 +302,7 @@ extern "C" void fn_1_13CA0(void* self) {
         void* p = fn_1_10BB0(a, i);
         void* q = fn_1_10B98(a, i);
         void* v = (char*)self + off + 8;
-        ((TickFn)(*(void***)*(void**)v)[8 / 4])(v, q, p);
+        ((TickFn)(*(void***)v)[8 / 4])(v, q, p);
         off += 0x3C;
     }
 }

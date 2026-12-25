@@ -24,7 +24,7 @@ void fn_80142630(void* self, igS32 index);
 void fn_8014252C(void* self, igS32 a, void* elem, igS32 b);
 void fn_80151184(void* ctl);
 void fn_801486B4(void* p, igS32 flag);
-void fn_80148C68();
+void fn_80148C68(void* self, const void* ev);
 igS32 fn_80150C74(void* self);
 void fn_80150C9C(void* self);
 void fn_80150E4C(void* self);
@@ -147,10 +147,10 @@ extern "C" void fn_80150F1C(void* selfp, void* msgp) {
         fn_80150E4C(selfp);
     } else {
         if (m->type == 0) {
-            fn_80148C68();
+            fn_80148C68(selfp, msgp);
             fn_80150E4C(selfp);
         } else {
-            fn_80148C68();
+            fn_80148C68(selfp, msgp);
         }
     }
 }

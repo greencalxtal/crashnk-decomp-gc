@@ -96,7 +96,7 @@ void fn_1_80334(void* a, s32 b);
 void fn_1_944E4(void* a, s32 b);
 void fn_1_9550(void* handle, void* block);
 s32 fn_1_AAAC0(s32 mgr, void* buf);
-void* fn_1_AAB3C(s32 mgr);
+void* fn_1_AAB3C(s32 mgr, s32 index);
 char* fn_1_AE5EC(s32 a);
 void fn_1_D9270(void* o);
 }
@@ -401,10 +401,11 @@ extern "C" u32 fn_1_30D14(Ent* self) {
     s32 mgr = lbl_1_bss_2B3D4;
     char buf[0x100];
     fn_1_13A2DC(buf, 0x100, &lbl_1_data_37E8, fn_1_AE5EC(FLD(s32, lbl_1_bss_27C0, 0x50)));
-    if (fn_1_AAAC0(mgr, buf) == -1) {
+    s32 index = fn_1_AAAC0(mgr, buf);
+    if (index == -1) {
         return 0;
     }
-    void* o = fn_1_AAB3C(mgr);
+    void* o = fn_1_AAB3C(mgr, index);
     if (o != 0) {
         return fn_1_6C2FC(o, 0);
     }

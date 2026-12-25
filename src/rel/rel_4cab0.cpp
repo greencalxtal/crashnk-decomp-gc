@@ -10,8 +10,16 @@ extern "C" {
 void fn_1_4C764(void* arg0, int arg1, int arg2, int arg3, int arg4);
 }
 
+struct Source {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual int get(int a, int b); // 0x1C
+};
+
 extern "C" void fn_1_4CAB0(char* arg0) {
-    void* object = *(void**)(arg0 + 0x14);
-    int value = ((int (*)(void*, int, int))(*(void***)object)[0x1C / 4])(arg0 + 0x14, 2, 0xD);
+    int value = ((Source*)(arg0 + 0x14))->get(2, 0xD);
     fn_1_4C764(arg0, value, 5, 0, 8);
 }

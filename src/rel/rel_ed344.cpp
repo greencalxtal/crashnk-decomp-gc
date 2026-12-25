@@ -39,8 +39,8 @@ struct Elem {
 
 extern "C" void fn_800590E4(void*);
 extern "C" void fn_80006E00(void*);
-extern "C" void fn_8012DC28(void* handle);
-extern "C" void fn_8012DC94(void* handle);
+extern "C" void fn_8012DC28(void* handle, s32 voice);
+extern "C" void fn_8012DC94(void* handle, s32 voice);
 
 extern "C" SoundMgr* lbl_1_bss_3AEC0;
 extern "C" char lbl_1_data_13500[];
@@ -68,9 +68,9 @@ extern "C" void fn_1_ED344(Elem* self, u8 on) {
         if (self->unk24.p != NULL && self->voice >= 0) {
             SoundMgr* snd = lbl_1_bss_3AEC0;
             if (self->soundOn) {
-                fn_8012DC28(snd->handles[self->player]);
+                fn_8012DC28(snd->handles[self->player], self->voice);
             } else {
-                fn_8012DC94(snd->handles[self->player]);
+                fn_8012DC94(snd->handles[self->player], self->voice);
             }
         }
     }

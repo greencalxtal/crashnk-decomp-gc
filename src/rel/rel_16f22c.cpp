@@ -59,13 +59,19 @@ struct Rel16F22CPair {
 
 extern "C" Rel16F22CPair lbl_1_bss_490B0;
 
+struct Rel16F22CRecord {
+    u8 pad0[4];
+    u32 f4;
+    u16 f8;
+    s32 fC;
+    Rel16F22CStream* f10;
+};
+
 struct Rel16F22CEntry {
-    s32 f0;
+    Rel16F22CRecord* f0;
     s32 f4;
     u8 f8;
     u8 pad9[3];
-    s32 fC;
-    Rel16F22CStream* f10;
 };
 
 struct Rel16F22CTable {
@@ -77,7 +83,7 @@ struct Rel16F22CTable {
 struct Rel16F22CSelf {
     u8 pad0[0xC];
     Rel16F22CStream* fC;
-    u32 f10;
+    u8 f10;
     s32 f14;
 };
 
@@ -183,7 +189,7 @@ extern "C" s32 fn_1_16F4E0(Rel16F22CTable* table, Rel16F22CPair* pair) {
     for (i = 0; i < table->f8; i++) {
         Rel16F22CEntry* e = (Rel16F22CEntry*)((char*)table->f4 + i * 0xC);
         if (e->f8 != 0) {
-            if ((u32)e->f4 == pair->f0 && *(u16*)((char*)e + 8) == pair->f4) {
+            if (e->f0->f4 == pair->f0 && e->f0->f8 == pair->f4) {
                 return (s32)i;
             }
         }
@@ -210,8 +216,11 @@ extern "C" void fn_1_16F5EC(Rel16F22CSelf* self, Rel16F22CPair* pair) {
         Rel16F22CStream* stream;
         u32 zero = 0;
         u32 swapped;
-        if (pair->f0 == lbl_1_bss_490B0.f0 && pair->f4 == lbl_1_bss_490B0.f4
-            && (u32)(now - self->f14) < 0x5DC) {
+        bool equal = false;
+        if (pair->f0 == lbl_1_bss_490B0.f0 && pair->f4 == lbl_1_bss_490B0.f4) {
+            equal = true;
+        }
+        if (equal && (u32)(now - self->f14) < 0x5DC) {
             return;
         }
         stream = big->f18;
@@ -239,9 +248,10 @@ extern "C" void fn_1_16F5EC(Rel16F22CSelf* self, Rel16F22CPair* pair) {
 
 extern "C" void fn_1_16FE14(Rel16F22CTable* table) {
     u32 i;
+    s32 now = lbl_1_bss_49064->f9E8;
     for (i = 0; i < table->f8; i++) {
         Rel16F22CEntry* e = (Rel16F22CEntry*)((char*)table->f4 + i * 0xC);
-        if (e->f8 != 0 && (u32)(lbl_1_bss_49064->f9E8 - e->f4) >= 0xBB8) {
+        if (e->f8 != 0 && (u32)(now - e->f4) >= 0xBB8) {
             e->f8 = 0;
         }
     }
@@ -261,7 +271,7 @@ extern "C" s32 fn_1_16F268(Rel16F22CTable* self, u32 arg1) {
     if (e->f8 == 0) {
         return 0;
     }
-    return e->f0;
+    return (s32)e->f0;
 }
 
 extern "C" void fn_1_16F29C(Rel16F22CTable* self, Rel16F22CStream* arg1, Rel16F22CPair* arg2) {
@@ -275,15 +285,18 @@ extern "C" void fn_1_16F29C(Rel16F22CTable* self, Rel16F22CStream* arg1, Rel16F2
         arg1->fC = 0;
         return;
     }
-    e = (Rel16F22CEntry*)((char*)self->f4 + idx * 0xC);
-    e->f4 = arg2->f0;
-    *(u16*)((char*)e + 8) = arg2->f4;
-    e->fC = stamp;
-    e->f10->f10 = 0;
-    e->f10->fC = 0;
-    REL16F22C_COPYBITS(e->f10, arg1);
+    s32 now = lbl_1_bss_49064->f9E8;
+    Rel16F22CRecord* rec = ((Rel16F22CEntry*)((char*)self->f4 + idx * 0xC))->f0;
+    rec->f4 = arg2->f0;
+    rec->f8 = arg2->f4;
+    rec->fC = stamp;
+    rec->f10->f10 = 0;
+    rec->f10->fC = 0;
+    REL16F22C_COPYBITS(rec->f10, arg1);
     arg1->f10 = 0;
     arg1->fC = 0;
+    e = (Rel16F22CEntry*)((char*)self->f4 + idx * 0xC);
     e->f8 = 1;
-    e->f4 = lbl_1_bss_49064->f9E8;
+    e = (Rel16F22CEntry*)((char*)self->f4 + idx * 0xC);
+    e->f4 = now;
 }

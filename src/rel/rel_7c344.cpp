@@ -65,8 +65,8 @@ extern float lbl_1_rodata_149D8;
 extern float lbl_1_rodata_149DC;
 extern float lbl_1_rodata_149E0;
 
-It fn_1_77854(List* l);  // begin
-It fn_1_77848(List* l);  // end
+void fn_1_77854(It* out, List* l);  // begin
+void fn_1_77848(It* out, List* l);  // end
 void fn_1_64730(Obj* o, void* a);
 void fn_1_6554C(Obj* o);
 
@@ -86,12 +86,24 @@ static inline void listErase(List* l, Node* n) {
     l->size--;
 }
 
+static inline Node* listBegin(List* l) {
+    It it;
+    fn_1_77854(&it, l);
+    return it.n;
+}
+
+static inline Node* listEnd(List* l) {
+    It it;
+    fn_1_77848(&it, l);
+    return it.n;
+}
+
 static inline void listRemoveAll(List* l, Obj* obj) {
-    Node* it = fn_1_77854(l).n;
-    while (it != fn_1_77848(l).n) {
+    Node* it = listBegin(l);
+    while (it != listEnd(l)) {
         if (it->val == obj) {
             Node* n = it;
-            if (it == fn_1_77848(l).n) break;
+            if (it == listEnd(l)) break;
             it = it->next;
             listErase(l, n);
         } else {

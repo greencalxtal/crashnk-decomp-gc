@@ -4,8 +4,8 @@
 // (returning 0x1D); either way the result is installed at self->8->0x10.
 #include "rel/twins.h"
 
-extern "C" void* fn_1_15CAC0(void* allocator);
-extern "C" void* fn_1_15C980(void* allocator);
+extern "C" void* fn_1_15CAC0(void* allocator, void* sink);
+extern "C" void* fn_1_15C980(void* allocator, void* sink);
 
 struct Rel15C908Leaf {
     u8 pad0[8];
@@ -37,10 +37,10 @@ extern "C" int fn_1_15C908(Rel15C908Self* self) {
     Rel15C908Inner* inner = mid->f8;
     if (inner->f14 != 0) {
         if (inner->f68->f8 != 0) {
-            self->f8->f10 = fn_1_15CAC0(self->allocator);
+            self->f8->f10 = fn_1_15CAC0(self->allocator, self->f8);
             return 0x19;
         }
     }
-    self->f8->f10 = fn_1_15C980(self->allocator);
+    self->f8->f10 = fn_1_15C980(self->allocator, self->f8);
     return 0x1D;
 }

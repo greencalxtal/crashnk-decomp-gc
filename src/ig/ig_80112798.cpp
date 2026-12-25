@@ -34,7 +34,10 @@ extern "C" void* fn_80112798(void) {
         __ct__8igObjectFv(obj);
         obj->vtable = (void**)lbl_80218874;
         obj->ptr08 = 0;
-        value = *(void**)((igU8*)obj + lbl_802329D0->slot390);
+    }
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    value = *(void**)((igU8*)obj + lbl_802329D0->slot390);
+    if (obj) {
         obj->vtable = (void**)lbl_80218874;
         ProbeObj* inner = (ProbeObj*)obj->ptr08;
         if (inner) {

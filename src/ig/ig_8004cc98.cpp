@@ -21,10 +21,10 @@ extern "C" void* fn_8004CC98() {
         FLD(void*, obj, 0) = (void*)lbl_801F2F50;
         FLD(void*, obj, 0) = (void*)lbl_801F8788;
     }
-    if (!obj)
-        return 0;
     igU32 off = FLD(igU32, lbl_802329D0, 0x390);
-    void* result = FLD(void*, obj, off);
+    void* result = FLD(void*, obj, off); // retail loads before the null test
+    if (!obj)
+        return result;
     FLD(void*, obj, 0) = (void*)lbl_801F8788;
     FLD(void*, obj, 0) = (void*)lbl_801F2F50;
     FLD(void*, obj, 0) = (void*)__vt__13igNamedObject;

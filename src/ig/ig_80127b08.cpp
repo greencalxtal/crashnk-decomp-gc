@@ -37,9 +37,8 @@ extern "C" void* fn_80127B08() {
         *(igS32*)(o + 0x20) = 0;
         *(void**)o = lbl_8021B7A0;
     }
-    /* shortcut: retail reads the slot even when the allocation failed; here a
-     * failed allocation yields 0 instead. */
-    void* result = o ? *(void**)(o + lbl_802329D0->_390) : 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    void* result = *(void**)(o + lbl_802329D0->_390);
     if (o) {
         *(void**)o = lbl_80218B6C;
         releaseRef(*(void**)(o + 0x20));

@@ -76,6 +76,8 @@ extern "C" void fn_80055EF8(igObject** out, void* owner) {
     igObject* object = (igObject*)fn_800561AC(owner);
     if (object)
         object->addRef();
+    if (object)
+        object->release();
     *out = object;
     if (*out)
         (*out)->addRef();

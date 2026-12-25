@@ -61,11 +61,11 @@ void fn_1_579A8(void* a, s32 b);
 void fn_1_CAD14(void);
 
 void fn_1_CBBD4(SelfCBB* self, ArgCBB* a, u8 b, u8 c) {
-    if (c != 0) {
+    if (b != 0) {
         fn_1_CB7CC(self, a, c);
         return;
     }
-    if (b == 0) {
+    if (c == 0) {
         return;
     }
     if (self->bA8 != 0) {

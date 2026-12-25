@@ -172,10 +172,8 @@ static inline void writeBits(BitStream* s, u32 value, u32 n) {
 
 void fn_1_C4510(Self* self, BitStream* s) {
     fn_1_C2BC0(self, s);
-    u32 v = self->f100;
-    u32 swapped = ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) |
-                  ((v >> 8) & 0xFF00) | (v >> 24);
-    writeBits(s, swapped, 3);
+    // Retail byte-swaps into a stack word and streams its bytes: LSB first of f100.
+    writeBits(s, self->f100, 3);
 }
 
 // Retail reads the settings block again at every use.

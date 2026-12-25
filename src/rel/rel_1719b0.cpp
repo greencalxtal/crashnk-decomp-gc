@@ -335,28 +335,29 @@ extern "C" void fn_1_171908(Rel16FEA0Obj* self);
 
 extern "C" void fn_1_171950(Rel16FEA0Obj* self, void* arg1);
 
-extern "C" void fn_1_1719B0(Rel16FEA0Obj* self, s32 arg1, Rel16FEA0Stream* arg3) {
+extern "C" void fn_1_1719B0(Rel16FEA0Obj* self, s32 arg1, u32 arg2, Rel16FEA0Stream* arg3) {
     u32 value;
     u32 now = (u32)lbl_1_bss_49064->f9E8;
     REL16FEA0_READBITS(arg3, 0x20, value);
     switch (arg1) {
     case 7:
         self->f2C = (s32)now;
-        fn_1_171C30(self, (u32)(arg1 + 1), (u32)(unsigned long)arg3);
+        fn_1_171C30(self, (u32)(arg1 + 1), arg2);
         break;
-    default: {
+    case 8:
+    case 9: {
         u32 delta = now - (u32)self->f2C;
         if (delta < (u32)self->f30) {
             self->f30 = (s32)delta;
             self->f24 = (s32)((u32)self->f2C - (value - (delta >> 1)));
         }
-        fn_1_171C30(self, (u32)(arg1 + 1), (u32)(unsigned long)arg3);
+        fn_1_171C30(self, (u32)(arg1 + 1), arg2);
         break;
     }
     case 10:
         self->f38 = 10;
         if (self->f34 < 2) {
-            fn_1_171C30(self, 7, (u32)(unsigned long)arg3);
+            fn_1_171C30(self, 7, arg2);
             self->f2C = (s32)now;
         }
         break;

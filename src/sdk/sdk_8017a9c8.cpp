@@ -60,17 +60,13 @@ u32 OSGetConsoleType(void)
 // Not static: OSInit (next unit) calls it.
 void ClearArena(void)
 {
-    u32 lo;
-    u32 hi;
     u32 start;
     u32 end;
 
     if (OSGetResetCode() != 0x80000000) {
         __OSSavedRegionStart = 0;
         __OSSavedRegionEnd = 0;
-        lo = (u32)OSGetArenaLo();
-        hi = (u32)OSGetArenaHi();
-        memset((void*)lo, 0, hi - lo);
+        memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
         return;
     }
 
@@ -79,20 +75,17 @@ void ClearArena(void)
     __OSSavedRegionStart = start;
     __OSSavedRegionEnd = end;
 
-    lo = (u32)OSGetArenaLo();
-    hi = (u32)OSGetArenaHi();
-    if (start == 0 || hi <= start) {
-        memset((void*)lo, 0, hi - lo);
-        return;
-    }
-    if (lo >= start) {
-        return;
-    }
-    memset((void*)lo, 0, start - lo);
-    hi = (u32)OSGetArenaHi();
-    end = __OSSavedRegionEnd;
-    if (hi > end) {
-        memset((void*)end, 0, hi - end);
+    if (__OSSavedRegionStart == 0) {
+        memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+    } else if ((u32)OSGetArenaLo() < __OSSavedRegionStart) {
+        if ((u32)OSGetArenaHi() <= __OSSavedRegionStart) {
+            memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+        } else {
+            memset(OSGetArenaLo(), 0, __OSSavedRegionStart - (u32)OSGetArenaLo());
+            if ((u32)OSGetArenaHi() > __OSSavedRegionEnd) {
+                memset((void*)__OSSavedRegionEnd, 0, (u32)OSGetArenaHi() - __OSSavedRegionEnd);
+            }
+        }
     }
 }
 

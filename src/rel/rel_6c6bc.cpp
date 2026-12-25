@@ -11,7 +11,7 @@ void fn_1_6C6BC(char* self, char* obj, int value, unsigned char flag);
 }
 
 void fn_1_6C6BC(char* self, char* obj, int value, unsigned char flag) {
-    if ((signed char)value == (signed char)*(unsigned char*)(obj + 0x1E) && flag != 0)
+    if ((signed char)value == (signed char)*(unsigned char*)(obj + 0x1E) && flag == 0)
         return;
     unsigned char old = *(unsigned char*)(obj + 0x1C);
     *(unsigned char*)(obj + 0x1C) = 0;

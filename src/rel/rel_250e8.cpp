@@ -19,6 +19,7 @@ typedef unsigned char u8;
 
 struct Obj {
     u8 field00;  // 0x00
+    u8 pad01[3];
     char array04[4 * 0xA0]; // 0x04
 };
 

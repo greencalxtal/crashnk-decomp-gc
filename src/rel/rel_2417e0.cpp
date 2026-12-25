@@ -4,7 +4,7 @@
 // arg0 is null; fn_1_2418B4 pushes a CLASS entry, repairs a
 // missing name to "<no_name>", fans out slot 0xC over the
 // lbl_1_bss_6648C list and pops; fn_1_2419B0 calls slot 0x8
-// on *lbl_1_bss_6647C. Arguments checked against the retail
+// on lbl_1_bss_6647C. Arguments checked against the retail
 // registers (free/intern calls take the loaded pointer).
 
 typedef unsigned char u8;
@@ -79,8 +79,8 @@ extern "C" s32 fn_1_2418B4(void* arg0_, void* arg1) {
 }
 
 extern "C" void fn_1_2419B0() {
-    if (*lbl_1_bss_6647C != 0) {
-        void* obj = *lbl_1_bss_6647C;
+    if (lbl_1_bss_6647C != 0) {
+        void* obj = lbl_1_bss_6647C;
         ((void (**)(void*))*(void**)obj)[8 / 4](obj);
     }
 }

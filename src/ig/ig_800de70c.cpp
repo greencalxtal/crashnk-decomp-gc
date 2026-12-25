@@ -125,7 +125,11 @@ extern "C" void fn_800DEFD0(void* self) {
 
 extern "C" void fn_800DF0DC(void* self) {
     igU8* s = (igU8*)self;
-    refRelease(*(void**)(s + 0x34));
+    // No NULL test in retail on this slot.
+    igU32* rc = (igU32*)(*(char**)(s + 0x34) + 4);
+    *rc -= 1;
+    if ((*rc & 0x7FFFFF) == 0)
+        fn_800590E4(*(igObject**)(s + 0x34));
 
     igU8* t = (igU8*)lbl_8023AFA0;
     igS32 idx = -1;

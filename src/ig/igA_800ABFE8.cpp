@@ -46,7 +46,7 @@ void fn_800B0E84(void* h, void* cb, void** out);
 void fn_800B0EC0(void* h, void* cb, void** out);
 void fn_800B0EFC(void* h, void* cb, void** out);
 s32 fn_800B0F38(void* self, void* arg);
-s32 fn_800B0F94(void* a, void* b);
+u8 fn_800B0F94(void* a, void* b);
 s32 fn_800B1010(void* self, void* arg);
 void fn_800B10E8(void* self, void* arg);
 void fn_800B1144(void* self, char* base, s32 count);
@@ -72,19 +72,19 @@ void fn_800ACE94();
 void fn_800ACEB0();
 }
 
+// retail inlines frsqrte + 3 Newton steps (fake_tgmath's sqrtf; including the
+// header changes the code of this unit's other functions)
 static inline f32 sqrt_approx(f32 x) {
-    union {
-        f32 f;
-        u32 u;
-    } v;
-    v.f = x;
-    v.u = 0x1FBD1DF5 + (v.u >> 1);
-    f32 y = v.f;
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    return y;
+    volatile f32 y;
+    if (x > 0.0f) {
+        double guess = __frsqrte(x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        guess = 0.5 * guess * (3.0 - guess * guess * x);
+        y = (f32)(x * guess);
+        return y;
+    }
+    return x;
 }
 
 // Registers every collision callback on the three broad-phase objects.
@@ -156,11 +156,7 @@ extern "C" void fn_800AC22C(M44* arg0, M44* arg1) {
         } else {
             var_f4 = temp_f0_2;
         }
-        if (var_f4 > 0.0f) {
-            var_f1 = sqrt_approx(var_f4);
-        } else {
-            var_f1 = var_f4;
-        }
+        var_f1 = sqrt_approx(var_f4);
         arg0->m[5] = arg0->m[5] * var_f1;
         fn_800AD8E4(&arg0->m[2], &arg0->m[2], arg1->m);
     }
@@ -223,30 +219,19 @@ extern "C" s32 fn_800AC3F0(M44* arg0, M44* arg1) {
 }
 
 // Sphere vs sphere, radii squared.
+// retail keeps these multiplies and adds unfused
+#pragma fp_contract off
 extern "C" s32 fn_800AC450(M44* arg0, M44* arg1) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f2;
-    f32 temp_f3;
-    f32 temp_f4;
-    f32 temp_f5;
-
-    temp_f0 = 0.0f;
-    if (arg0->m[5] < temp_f0 || arg1->m[5] < temp_f0) {
+    if (arg0->m[5] < 0.0f || arg1->m[5] < 0.0f) {
         return 0;
     }
-    temp_f4 = arg0->m[5] + arg1->m[5];
-    temp_f5 = arg0->m[2] - arg1->m[2];
-    temp_f4 = arg0->m[3] - arg1->m[3];
-    temp_f3 = arg0->m[4] - arg1->m[4];
-    temp_f0 = temp_f4 * temp_f4;
-    temp_f2 = temp_f5 * temp_f5;
-    temp_f1 = temp_f4 * temp_f4;
-    temp_f3 = temp_f3 * temp_f3;
-    temp_f1 = temp_f2 + temp_f1;
-    temp_f1 = temp_f3 + temp_f1;
-    return temp_f0 >= temp_f1;
+    f32 r = arg0->m[5] + arg1->m[5];
+    f32 dx = arg0->m[2] - arg1->m[2];
+    f32 dy = arg0->m[3] - arg1->m[3];
+    f32 dz = arg0->m[4] - arg1->m[4];
+    return dz * dz + (dx * dx + dy * dy) <= r * r;
 }
+#pragma fp_contract reset
 
 // Ray/segment vs box: distance along the plane normal to the box slab.
 extern "C" s32 fn_800AC4CC(M44* arg0, M44* arg1) {
@@ -271,11 +256,7 @@ extern "C" s32 fn_800AC4CC(M44* arg0, M44* arg1) {
     if (temp_f5 < 0.0f) {
         return 0;
     }
-    if (temp_f5 > 0.0f) {
-        var_f1 = sqrt_approx(temp_f5);
-    } else {
-        var_f1 = temp_f5;
-    }
+    var_f1 = sqrt_approx(temp_f5);
     temp_f2 = temp_f8 - var_f1;
     if (temp_f2 >= 0.0f && temp_f2 <= arg1->m[8]) {
         return 1;
@@ -463,9 +444,7 @@ extern "C" void fn_800AC978(M44* arg0, M44* arg1) {
             temp_f0 = arg0->m[3] - temp_f4;
             temp_f2_2 = arg0->m[4] - temp_f2;
             var_f4 = (temp_f2_2 * temp_f2_2) + ((temp_f3 * temp_f3) + (temp_f0 * temp_f0));
-            if (var_f4 > 0.0f) {
-                var_f4 = sqrt_approx(var_f4);
-            }
+            var_f4 = sqrt_approx(var_f4);
             arg0->m[5] = var_f4;
             return;
         }
@@ -530,9 +509,7 @@ extern "C" void fn_800ACAAC(M44* arg0, M44* arg1) {
                 arg0->m[5] = temp_f8;
             }
         } else {
-            if (var_f0 > 0.0f) {
-                var_f0 = sqrt_approx(var_f0);
-            }
+            var_f0 = sqrt_approx(var_f0);
             temp_f9 = arg1->m[5];
             temp_f13 = -temp_f9;
             temp_f31 = 1.0f / var_f0;
@@ -600,9 +577,7 @@ extern "C" void fn_800ACD00(M44* arg0, M44* arg1) {
     temp_f3 = arg0->m[4] - arg1->m[2];
     var_f7 = (temp_f3 * temp_f3) + ((temp_f6 * temp_f6) + (temp_f4 * temp_f4));
     if (var_f7 > temp_f0 * temp_f0) {
-        if (var_f7 > 0.0f) {
-            var_f7 = sqrt_approx(var_f7);
-        }
+        var_f7 = sqrt_approx(var_f7);
         temp_f11 = arg0->m[2];
         temp_f0_2 = arg0->m[5] / var_f7;
         temp_f10 = arg1->m[0];

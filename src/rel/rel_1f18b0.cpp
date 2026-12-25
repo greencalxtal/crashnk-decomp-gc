@@ -50,7 +50,7 @@ struct Inner18 {
 
 extern "C" {
 void fn_80112FA0(void* a);
-void fn_1_1F143C(void* a, void* b, f32 c);
+void fn_1_1F143C(void* a, void* b, u32 phase, f32 c);
 void fn_801362B8(void* a, void* b, void* c);
 extern GlobFB* lbl_1_bss_58FB8;
 }
@@ -70,9 +70,10 @@ extern "C" void fn_1_1F18F0(void* arg0, Inner18* arg1) {
     f32 diff = t - arg1->f2C;
     if (!(diff < 0.0f))
         var1 = diff;
-    if ((u32)(lbl_1_bss_58FB8->f244 % arg1->f30) == (u32)(arg1->f30 - 1))
+    u32 phase = lbl_1_bss_58FB8->f244 % arg1->f30;
+    if (phase == (u32)(arg1->f30 - 1))
         arg1->f2C = t;
-    fn_1_1F143C(arg1, arg0, var1);
+    fn_1_1F143C(arg1, arg0, phase, var1);
     FlagObj* flagObj = *(FlagObj**)((char*)arg0 + 0x44);
     flagObj->fC = flagObj->fC | 4;
     fn_801362B8(arg0, arg1, flagObj);

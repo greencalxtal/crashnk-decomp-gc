@@ -36,7 +36,7 @@ s32 fn_1_57954(void* obj);
 struct VTable {
     u8 pad0[0x2C];
     void (*fn2C)(void*, ...);       // 0x2C
-    s32 (*fn30)(void*);            // 0x30
+    u8 (*fn30)(void*);            // 0x30
     void (*fn34)(void*, s32);      // 0x34
 };
 

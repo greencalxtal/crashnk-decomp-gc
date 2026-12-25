@@ -16,7 +16,7 @@ void fn_1_235FF4(void* arg0, u32 arg1, u16 arg2);
 void fn_1_236040(void* arg0, s32 arg1);
 void* fn_1_2360BC(void* arg0, void* arg1);
 void fn_1_2360DC(void* arg0, int minus1);
-void fn_8004B15C(u32 size, u16 align);
+void fn_8004B15C(u32 size, u32 align);
 void fn_8004B2E0(s32 arg);
 }
 

@@ -1,7 +1,7 @@
 // Engine unit .text 0x8014F510..0x8014F6D0: fn_8014F510 (the same registration as
 // fn_8014EECC for a second class, bound to lbl_802428D0) and fn_8014F5DC, a probe
 // that builds a 0x28-byte object, reads the default word at +0x390 and destroys it.
-// Equivalent C: retail vtable store order kept; the NULL allocation returns NULL.
+// Equivalent C: retail vtable store order kept; a failed allocation faults as in retail.
 
 #include "ig/ig_types.h"
 
@@ -62,8 +62,8 @@ extern "C" void* fn_8014F5DC() {
         *(void**)obj = lbl_8021EAD0;
         *(void**)obj = lbl_80220EE0;
     }
-    if (obj)
-        result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
 
     if (obj) {
         *(void**)obj = lbl_80220EE0;

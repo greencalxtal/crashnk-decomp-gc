@@ -50,6 +50,19 @@ struct Obj {
 extern "C" {
 extern Mgr* lbl_1_bss_3ECF0;
 extern void* lbl_1_bss_730;
+struct Sub98 {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual f32 get(f32 x); // 0x20
+};
+struct Host730 {
+    u8 pad[0x98];
+    Sub98 sub;
+};
 extern Counted* lbl_1_bss_36DB4;
 extern u32 lbl_1_data_11900;
 
@@ -60,16 +73,14 @@ void fn_80006E00(void* self);
 void* fn_1_C78C4(void* self, void* a, void* b, void* c, void* d) {
     Obj* o = (Obj*)self;
     Mgr* mgr = lbl_1_bss_3ECF0;
-    void* sub;
     f32 r;
 
     fn_1_C3974(self, a, b, c, d, 0x30, mgr->unk4C);
     o->vt = &lbl_1_data_11900;
     o->vt30 = (u8*)&lbl_1_data_11900 + 0x10;
-    o->unk74 = mgr->unk50;
-    o->unk7C = mgr->unk58;
-    sub = (u8*)*(void**)lbl_1_bss_730 + 0x98;
-    r = (*(VCall*)((u8*)*(void**)sub + 0x20))(sub, mgr->unk5C);
+    o->unk74 = lbl_1_bss_3ECF0->unk50;
+    o->unk7C = lbl_1_bss_3ECF0->unk58;
+    r = ((Host730*)lbl_1_bss_730)->sub.get(lbl_1_bss_3ECF0->unk5C);
     o->unk7C += r;
     lbl_1_bss_36DB4->refcount += 1;
     return self;

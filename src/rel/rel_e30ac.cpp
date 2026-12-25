@@ -57,7 +57,7 @@ struct BlkE30 {
 };
 
 struct SelfE30 {
-    BlkE30 blk[8];  // 0x000
+    u8 blocks[0x6A8];  // 8 overlapping BlkE30 views, 0xD4 apart
     void* f6A8;     // 0x6A8 render manager
     u32 f6AC;       // 0x6AC cursor
 };
@@ -147,7 +147,7 @@ void fn_1_E30AC(SelfE30* self) {
     }
 
     for (i = 0; i < 8; i++) {
-        BlkE30* blk = &self->blk[i];
+        BlkE30* blk = (BlkE30*)(self->blocks + i * 0xD4);
         for (j = 0; j < 4; j++) {
             char* el;
             char* vp;

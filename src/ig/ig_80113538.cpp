@@ -60,11 +60,9 @@ extern "C" void* fn_80113538(void) {
         obj->vtable = (void**)lbl_80218990;
         obj->_1C = 0;
     }
-    // shortcut: retail reads the slot even when the allocation failed; that
-    // read from address `offset` is not reproduced here.
-    void* value = 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    void* value = *(void**)((igU8*)obj + lbl_802329D0->slot390);
     if (obj) {
-        value = *(void**)((igU8*)obj + lbl_802329D0->slot390);
         obj->vtable = (void**)lbl_80218990;
         releaseRef(obj->_1C);
         obj->vtable = (void**)lbl_80219D14;

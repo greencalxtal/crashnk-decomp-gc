@@ -42,7 +42,7 @@ void fn_1_2ED7D4(void* obj, void* buf);
 void fn_1_2ED510(void* obj, void* buf, s32 n);
 void fn_1_23C304(void* obj, int zero);
 void fn_1_1DAA48(void* obj, int zero);
-void fn_1_1DA4C4(void* dst, s32 n, void* local, void* buf);
+void fn_1_1DA4C4(void* vec, void* pos, u32 n, void* value);
 void* fn_1_23C364(void* vec, void* first, void* last);
 void* fn_1_236CD0(int size, int align);
 int fprintf(void* fp, const char* fmt, ...);
@@ -116,8 +116,8 @@ extern "C" void fn_1_23BD40(void* arg0_, u32 arg1) {
     u32 cap = *(u32*)(arg0 + 4);
     if (arg1 > cap) {
         char* buf = *(char**)(arg0 + 8);
-        s32 local;
-        fn_1_1DA4C4(buf + cap * 0x10, (s32)(arg1 - cap), &local, buf);
+        s32 local[4] __attribute__((aligned(16)));
+        fn_1_1DA4C4(arg0_, buf + cap * 0x10, arg1 - cap, local);
         return;
     }
     if (arg1 < cap) {

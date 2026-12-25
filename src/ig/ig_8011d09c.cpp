@@ -66,9 +66,10 @@ extern "C" igU32 fn_8011D12C() {
         *(void**)o = lbl_80219D14;
         *(igS32*)(o + 0xC) = 0;
         *(igS32*)(o + 0x10) = 0;
-        /* shortcut: retail reads the default word even when the allocation
-         * failed (a wild load); here a failed allocation yields 0. */
-        result = *(igU32*)(o + lbl_802329D0->_390);
+    }
+    /* Retail loads the word before the NULL test (faults on a failed allocation). */
+    result = *(igU32*)(o + lbl_802329D0->_390);
+    if (o) {
         /* teardown: derived vtable, members +0x10 and +0xC, base vtable, the
          * name string at +8, then free the object. */
         *(void**)o = lbl_80219D14;

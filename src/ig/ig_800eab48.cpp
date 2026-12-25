@@ -37,12 +37,10 @@ extern "C" igU32 fn_800EAB48(void) {
         *(igU32*)(p + 0x18) = 0;
         *(igU32*)(p + 0x1C) = 0;
         *(igU32*)(p + 0x20) = 0;
-        *(igU32*)(p + 0x24) = 0;
-        // Type-table offset read from a global; retail reads it before the NULL
-        // test, C only when p is valid (see EQUIVALENT.md).
-        igU32 off = *(igU32*)((igU8*)lbl_802329D0 + 0x390);
-        result = *(igU32*)(p + off);
-
+        *(igU32*)(p + 0x24) = 0;    }
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    result = *(igU32*)(p + *(igU32*)((igU8*)lbl_802329D0 + 0x390));
+    if (p != 0) {
         *(void**)p = (void*)lbl_8021313C;
         release_ref(*(void**)(p + 0x24));
         release_ref(*(void**)(p + 0x20));

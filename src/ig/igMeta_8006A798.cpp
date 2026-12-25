@@ -15,12 +15,13 @@ struct StringBuf {
 extern "C" {
 extern unsigned char __ctype_map[256];
 
+static inline int isUp(int c) { return __ctype_map[(unsigned char)c] & 0x80; }
 void fn_8006A798(StringBuf* self) {
     char* p = self->_8;
     char* end = p + self->_C;
     for (; p < end; p++) {
-        unsigned int c = *p;
-        if (__ctype_map[c] & 0x80)
+        int c = (unsigned char)*p;
+        if (isUp(c))
             *p = c + 0x20;
     }
 }

@@ -162,7 +162,8 @@ void fn_1_C8F20(Obj* self, StreamW* s) {
 void fn_1_C8FC0(Obj* self, void* unused) {
     World28B0* w = (World28B0*)lbl_1_bss_28B0;
     Sub2b* sub = (Sub2b*)((Sub2*)lbl_1_bss_84C0)->p4;
-    if (self->b70 == 0 && (u32)(sub->unkC - self->unk74) > 0x2EE0U) {
+    u32 now = sub->unkC;
+    if (self->b70 == 0 && (u32)(now - self->unk74) > 0x2EE0U) {
         Blk blk;
         blk.a0 = w->unk98;
         blk.a4 = w->unk9C;

@@ -29,7 +29,9 @@ void* fn_1_57474(void* arg);
 float fn_1_57534(void* arg);
 
 struct BitStream {
+    u32 pad0;
     u8* data;   // 0x04
+    u32 pad8;
     u32 pos;    // 0x0C
     u32 limit;  // 0x10
 };
@@ -52,7 +54,7 @@ f32 fn_1_637F0(BitStream* stream, u32 nbits, f32 lo, f32 hi) {
         }
         stream->pos += nbits;
     }
-    f32 max = (f32)((1u << nbits) - 1);
+    f32 max = (f32)(int)((1u << nbits) - 1);
     f32 step = (hi - lo) / max;
     f32 value = (f32)raw * step;
     return value + lo;

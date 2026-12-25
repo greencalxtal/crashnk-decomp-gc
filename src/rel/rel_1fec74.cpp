@@ -184,13 +184,16 @@ extern "C" void fn_1_1FECE8() {
 extern "C" void fn_1_1FEE0C() {
     PoolAE68* pool = &lbl_1_bss_5AE68;
     void* a = pool->f390;
-    ((VtE4*)*(void***)fn_8004E1C0())->slotE4(fn_8004E1C0(), a);
+    void* ha = fn_8004E1C0();
+    ((VtE4*)*(void***)ha)->slotE4(ha, a);
     void* b = pool->f394;
     pool->f390 = 0;
-    ((VtE4*)*(void***)fn_8004E1C0())->slotE4(fn_8004E1C0(), b);
+    void* hb = fn_8004E1C0();
+    ((VtE4*)*(void***)hb)->slotE4(hb, b);
     void* c = pool->f398;
     pool->f394 = 0;
-    ((VtE4*)*(void***)fn_8004E1C0())->slotE4(fn_8004E1C0(), c);
+    void* hc = fn_8004E1C0();
+    ((VtE4*)*(void***)hc)->slotE4(hc, c);
     pool->f398 = 0;
     pool->f39C = 0;
 }
