@@ -7467,3 +7467,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003757c.cpp` | `fn_80037B14` | 276 | 98.8 | measured: 55 of 69 retail instructions equal, 14 differ in registers; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037D40` | 384 | 86.3 | measured: 43 of 96 retail instructions equal, 36 differ in registers, 8 in operands, 7 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037EC0` | 628 | 91.3 | same branches and calls; retail also has a release of the null reference before it is assigned, never taken, which mwcc drops here |
+| `auto/tu_2d30dc.cpp` | `fn_1_2D3334` | 2472 | 98.3 | 616 of 618 instructions; FP register assignment in the unrolled midpoint/difference loops and one reload of the 0.0 constant; compared with asm and qhull qh_detvnorm branch by branch |
+| `auto/tu_2d30dc.cpp` | `fn_1_2D3CDC` | 868 | 94.9 | register assignment and order of the initialisations around the facetlist NULL test; same loads, calls and branches as qh_countfacets with qh_skipfacet inlined twice |
+| `auto/tu_2d30dc.cpp` | `fn_1_2D43FC` | 476 | 99.7 | measured: 111 of 119 retail instructions equal, 8 differ in registers; diffcheck same |
