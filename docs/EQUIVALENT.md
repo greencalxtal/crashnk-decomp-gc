@@ -7476,3 +7476,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2d30dc.cpp` | `fn_1_2D3334` | 2472 | 98.3 | 616 of 618 instructions; FP register assignment in the unrolled midpoint/difference loops and one reload of the 0.0 constant; compared with asm and qhull qh_detvnorm branch by branch |
 | `auto/tu_2d30dc.cpp` | `fn_1_2D3CDC` | 868 | 94.9 | register assignment and order of the initialisations around the facetlist NULL test; same loads, calls and branches as qh_countfacets with qh_skipfacet inlined twice |
 | `auto/tu_2d30dc.cpp` | `fn_1_2D43FC` | 476 | 99.7 | measured: 111 of 119 retail instructions equal, 8 differ in registers; diffcheck same |
+| `ig/ig_80019e8c.cpp` | `fn_80019E8C` | 1916 | 96.5 | measured: 314 of 479 retail instructions equal, 157 differ in registers, 8 in opcode; diffcheck same |
+| `ig/ig_8001a68c.cpp` | `fn_8001A68C` | 1348 | 99.2 | measured: 283 of 337 retail instructions equal, 17 differ in registers, 35 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_8001c6f8.cpp` | `fn_8001C6F8` | 484 | 98.9 | one instruction shorter: 113 of 121 instructions equal; retail loads the class pointer into r3 and copies it to r30, ours loads r30 directly and swaps the two lis registers; every call, argument, field index and store after that is the same instruction (checked in the alignment; diffcheck cannot run it) |
