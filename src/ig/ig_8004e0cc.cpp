@@ -7,8 +7,9 @@
 
 extern "C" void* lbl_802334DC;
 
-extern "C" igS32 fn_8004E0CC() {
+// r3..r5 are forwarded to the hook (retail builds the address in r6)
+extern "C" igS32 fn_8004E0CC(void* a, void* b, void* c) {
     if (!lbl_802334DC)
         return 0;
-    return ((igS32 (*)())lbl_802334DC)();
+    return ((igS32 (*)(void*, void*, void*))lbl_802334DC)(a, b, c);
 }
