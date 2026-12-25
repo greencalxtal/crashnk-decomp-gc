@@ -8,6 +8,7 @@
 extern "C" void fn_8004B2E0(void* p);
 extern "C" void* fn_800E02FC();
 extern "C" igU8 lbl_801E735C[];
+struct SubTable { igU32 v[2][3][3][2]; };
 
 typedef void (*FnSub)(void* self, igU32 a, igU32 b, void* sub, igF32 f1, igF32 f2);
 typedef void (*FnSelf)(void* self);
@@ -49,9 +50,9 @@ extern "C" void fn_800CF2BC(void* self, igU32* arg2) {
     if (a < 0) a = 0;
     if (c < 0) c = 0;
     if (d < 0) d = 0;
+    SubTable table = *(SubTable*)lbl_801E735C; // retail indexes a stack copy
     if (b >= 0) {
-        igU32 off = (igU32)(b * 0x48 + a * 0x18 + c * 8 + d * 4);
-        FLD(igU32, self, 0x4C) = *(igU32*)(lbl_801E735C + off);
+        FLD(igU32, self, 0x4C) = table.v[b][a][c][d];
     }
 }
 
