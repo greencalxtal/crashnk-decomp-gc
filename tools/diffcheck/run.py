@@ -530,7 +530,7 @@ def main():
     parser.add_argument("--unit", action="append", default=[])
     parser.add_argument("--function", action="append", default=[])
     parser.add_argument("--all-equivalent", action="store_true")
-    parser.add_argument("--seeds", type=int, default=16)
+    parser.add_argument("--seeds", type=int, default=32)
     parser.add_argument("--timeout", type=int, default=400, help="per trial, ms of CPU time")
     parser.add_argument("--jobs", type=int, default=os.cpu_count())
     parser.add_argument("--json", help="write the results here")
