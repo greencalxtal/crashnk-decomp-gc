@@ -7876,3 +7876,6 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80196850.cpp` | `fn_80197FAC` | 220 | 95.4 | measured: 32 of 55 retail instructions equal, 4 differ in registers, 17 in operands, 2 missing; diffcheck same |
 | `sdk/sdk_80196850.cpp` | `fn_80198088` | 168 | 90.9 | measured: 20 of 42 retail instructions equal, 9 differ in registers, 10 in operands, 3 missing; diffcheck same |
 | `sdk/sdk_80196850.cpp` | `fn_80198130` | 228 | 91.9 | alignment with retail: only instruction order and registers when filling the DSP task fields |
+| `sdk/sdk_8017f28c.cpp` | `OSLinkFixed` | 60 | 77.9 | measured: 9 of 15 retail instructions equal, 2 in operands, 3 in opcode, 1 missing; diffcheck same |
+| `sdk/sdk_8017f28c.cpp` | `Undo` | 568 | 96.4 | measured: 80 of 142 retail instructions equal, 20 differ in registers, 41 in operands, 3 extra, 1 missing; diffcheck same |
+| `sdk/sdk_8017f28c.cpp` | `OSUnlink` | 468 | 99.9 | diffcheck cannot run it (random module pointers fault on the retail side). Compared branch by branch, the asm is the same: 117 of 117 instructions align, 110 exact; the only difference is the prologue and epilogue frame (mwcc reserves 0x30 bytes, retail 0x18), which does not change the queue unlink, the Undo calls, the prolog/epilog/unresolved/import/section rebasing or the return value. |
