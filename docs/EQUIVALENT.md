@@ -8025,3 +8025,15 @@ near zero even for identical instruction sequences.
 | `ig/ig_8013cacc.cpp` | `fn_8013CCE4` | 248 | 3.8 | same min/else-max scan over 4 components, scale=max-min and call to fn_8013CC34 |
 | `cri/cri_801c5eec.cpp` | `fn_801C5EEC` | 16904 | 69.8 | measured: 429 of 4226 retail instructions equal, 2807 differ in registers, 289 in operands, 302 in opcode, 263 extra, 399 missing; diffcheck same |
 | `sdk/sdk_8017f6ec.cpp` | `OnReset` | 60 | 86.7 | the compiled code loads 0xFF (li r0) before the high half of 0xCC004010 (lis r3), retail does it the other way round; same halfword store of 0xFF to 0xCC004010, same __OSMaskInterrupts(0xF0000000) call and TRUE return, same 15 instructions otherwise (14 exact, 1 moved). diffcheck cannot run it: the MMIO store segfaults on the host, so every trial stops |
+| `ig/ig_80138ea8.cpp` | `fn_80138EA8` | 88 | 88.4 | copies data[*a] and data[*b] of lbl_802424E8 to the stack and tail-returns fn_801388CC on them, same order |
+| `ig/ig_80138ea8.cpp` | `fn_80138F00` | 444 | 80.9 | measured: 65 of 111 retail instructions equal, 23 differ in registers, 9 in operands, 9 in opcode, 5 extra, 5 missing; diffcheck same |
+| `ig/ig_80138ea8.cpp` | `fn_8013915C` | 172 | 97.4 | append with fn_800282F4 growth, fn_80138F00 on the last element, pop with fn_800288A4 when it welds; same single branch |
+| `ig/ig_80138ea8.cpp` | `fn_80139208` | 400 | 89.9 | measured: 57 of 100 retail instructions equal, 18 differ in registers, 15 in operands, 5 in opcode, 5 missing; diffcheck same |
+| `ig/ig_80138ea8.cpp` | `fn_80139398` | 876 | 28.9 | same resizes, comparator globals, index loop, 16/32-bit index paths, vertex copy loop and releases, checked call by call; callees inlined by mwcc |
+| `ig/ig_80138ea8.cpp` | `fn_80139704` | 52 | 99.2 | measured: 11 of 13 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80138ea8.cpp` | `fn_80139738` | 664 | 71.1 | same null check, three clamps, AND/OR masks, early exit, copy loop and reference hand-over; retail only adds redundant stack stores and branchy clamps |
+| `ig/ig_80138ea8.cpp` | `fn_801399D0` | 488 | 85.0 | same swap, pair search, crease dot test (>=), removals and appends including the 12-byte normal |
+| `ig/ig_80138ea8.cpp` | `fn_80139BB8` | 244 | 86.1 | measured: 51 of 61 retail instructions equal, 6 differ in registers, 1 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_80138ea8.cpp` | `fn_80139CAC` | 2932 | 70.4 | paired singles; compared branch by branch: split or shared arrays, triangle and strip walks, face normal, outline vertex build and release order |
+| `ig/ig_80138ea8.cpp` | `fn_8013A820` | 224 | 79.5 | same geometry creation, four virtual calls with the same arguments and release |
+| `ig/ig_80138ea8.cpp` | `fn_8013A900` | 1204 | 71.9 | measured: 125 of 301 retail instructions equal, 92 differ in registers, 31 in operands, 24 in opcode, 12 extra, 29 missing; diffcheck same |
