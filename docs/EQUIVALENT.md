@@ -7579,3 +7579,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_0b3b4c.cpp` | `fn_1_B4CAC` | 716 | 30.4 | compared with the asm: modes 0/3 add, 1 adds up*z, axisB*y, axisC*x in retail order, 2 copies 16 bytes, returns 1; retail keeps extra stack copies of the axes |
 | `auto/tu_0b3b4c.cpp` | `fn_1_B4F78` | 836 | 60.1 | compared with both retail jump tables: all 27 types reach the same calls and arguments; shorter because retail builds the direction vector through extra stack temporaries in each case |
 | `auto/tu_0b3b4c.cpp` | `fn_1_B52BC` | 1568 | 92.1 | measured: 295 of 392 retail instructions equal, 49 differ in registers, 26 in operands, 10 in opcode, 12 extra, 12 missing; diffcheck same |
+| `ig/ig_8010a8c0.cpp` | `fn_8010A8C0` | 736 | 99.8 | compared with the asm: the two list clears and nine release-and-null fields in retail order; only register or scheduling differences |
+| `ig/ig_8010a8c0.cpp` | `fn_8010ABA0` | 620 | 91.5 | measured: 58 of 155 retail instructions equal, 71 differ in registers, 20 in operands, 4 in opcode, 2 missing; diffcheck same |
+| `ig/ig_8010b12c.cpp` | `fn_8010B12C` | 1752 | 54.0 | compared branch by branch: the three exits (missing face, conversion failure after the first face, end) release the same references; retail inlines the six releases at each exit, ours shares them, hence shorter |
+| `ig/ig_8010b12c.cpp` | `fn_8010B804` | 1264 | 92.2 | compared with the asm: same two passes, face selection and neighbour average; differs in paired-single register saves, loop unrolling and dead argument registers |
+| `ig/ig_8010b12c.cpp` | `fn_8010BCF4` | 276 | 90.8 | measured: 59 of 69 retail instructions equal, 3 differ in registers, 4 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8010b12c.cpp` | `fn_8010BE08` | 1288 | 93.3 | compared with the asm: same four face cases, per-axis normalisation and texel copy; the 0.5 factors are read from the same .data words through lbl_80217D50 |
+| `ig/ig_8010c32c.cpp` | `fn_8010C32C` | 80 | 48.5 | retail keeps a never-executed store to address 4 (li r4,0 then an unconditional branch over it); the store of 0 and the __register_global_object call are the same |
+| `ig/ig_8010c580.cpp` | `fn_8010C580` | 1388 | 95.8 | compared with the asm: same 21 field writes with the same globals and offsets, then fn_80056738 and the store at meta+0x3C |
