@@ -157,6 +157,8 @@ def build_world():
         elif y.name == "_SDA2_BASE_":
             w.r2 = y.value
         if y.shndx == E.SHN_ABS:
+            if y.name.startswith("_"):  # linker symbols (_db_stack_addr): a name, no bytes
+                seen[y.name] = y.value
             continue
         sec = dol.sections[y.shndx]
         add_symbol(y.name, y.value, y.size, "func" if sec.is_exec else "data")
@@ -337,6 +339,10 @@ def alias_size(size, retail_size):
     return min(size, retail_size) if retail_size else size
 
 
+def interior_from_data(r, sec):
+    return not sec.is_exec and r.addend != 0
+
+
 def is_retail_writable_data(name):
     return name in (".data", ".bss", ".sdata", ".sbss")
 
@@ -400,7 +406,9 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
             oo, yy = owner
             ts = oo.elf.sections[yy.shndx]
             if ts.is_exec:
-                if not branch and true_text(yy.name) is not None:
+                # a jump-table entry (data -> function + offset) goes straight to the
+                # loaded copy: past the retail size no alias would cover the offset
+                if not branch and not interior_from_data(r, sec) and true_text(yy.name) is not None:
                     return true_text(yy.name)
                 return oo.addr[yy.shndx] + yy.value
             # data
