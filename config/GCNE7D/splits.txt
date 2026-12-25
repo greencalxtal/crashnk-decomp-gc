@@ -98,11 +98,12 @@ runtime/runtime_80009614.cpp:
 main/twins/t_80009840.cpp:
 	.text       start:0x80009840 end:0x80009864
 
+runtime/runtime_80009864.cpp:
+	.text       start:0x80009864 end:0x8000A588
+
 runtime/runtime_8000a588.cpp:
 	.text       start:0x8000A588 end:0x8000A754
 
-runtime/runtime_80009864.cpp:
-	.text       start:0x80009864 end:0x8000A588
 main/twins/t_8000a754.cpp:
 	.text       start:0x8000A754 end:0x8000A75C
 
@@ -112,11 +113,12 @@ runtime/runtime_8000a75c.cpp:
 main/twins/t_8000ab20.cpp:
 	.text       start:0x8000AB20 end:0x8000AB24
 
+runtime/runtime_8000ab24.cpp:
+	.text       start:0x8000AB24 end:0x8000C41C
+
 runtime/runtime_8000c41c.cpp:
 	.text       start:0x8000C41C end:0x8000D48C
 
-runtime/runtime_8000ab24.cpp:
-	.text       start:0x8000AB24 end:0x8000C41C
 main/twins/t_8000d48c.cpp:
 	.text       start:0x8000D48C end:0x8000D498
 
@@ -134,6 +136,7 @@ runtime/runtime_8000dd80.cpp:
 
 runtime/runtime_8000e128.c:
 	.text       start:0x8000E128 end:0x8000FC18
+
 main/twins/t_8000fc18.cpp:
 	.text       start:0x8000FC18 end:0x8000FC38
 
@@ -144,6 +147,7 @@ runtime/runtime_8000fdf0.cpp:
 	.text       start:0x8000FDF0 end:0x8001007C
 	.data       start:0x801EEB08 end:0x801EEB38
 	.bss        start:0x80230180 end:0x80230668
+
 main/twins/t_8001007c.cpp:
 	.text       start:0x8001007C end:0x80010080
 
