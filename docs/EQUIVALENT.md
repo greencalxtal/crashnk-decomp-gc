@@ -7835,3 +7835,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_0da288.cpp` | `fn_1_DABF4` | 600 | 23.3 | paired singles in retail prologue; compared with the asm: same calls, arguments, constants and offsets; loops and register use differ (C helpers are not unrolled the same way); w lanes retail never writes are zero or unused |
 | `auto/tu_0da288.cpp` | `fn_1_DAE4C` | 620 | 17.7 | paired singles in retail prologue; compared with the asm: same calls, arguments, constants and offsets; loops and register use differ (C helpers are not unrolled the same way); w lanes retail never writes are zero or unused |
 | `auto/tu_0dc770.cpp` | `fn_1_DC770` | 2476 | 66.9 | paired singles in retail prologue; compared branch by branch with the asm: same calls, arguments, data offsets and branch conditions; difference is loads versus address forming for data, stack layout and loop shape; spin axis w is zero where retail never writes it |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B77D0` | 676 | 90.3 | measured: 99 of 169 retail instructions equal, 44 differ in registers, 15 in operands, 3 in opcode, 4 extra, 8 missing; diffcheck same |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B7A74` | 1092 | 77.5 | measured: 79 of 273 retail instructions equal, 60 differ in registers, 83 in operands, 22 in opcode, 7 extra, 29 missing; diffcheck same |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B7EB8` | 608 | 79.7 | measured: 56 of 152 retail instructions equal, 46 differ in registers, 31 in operands, 7 in opcode, 9 extra, 12 missing; diffcheck same |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B8118` | 972 | 72.8 | same branches in order; shorter because the valence-count loop is not unrolled by hand (retail unrolls it 2x3) |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B84E4` | 44 | 88.2 | measured: 8 of 11 retail instructions equal, 3 in opcode; diffcheck same |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B8510` | 72 | 88.3 | measured: 15 of 18 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B8558` | 128 | 46.7 | same call to fn_1_2B9334 with a copy of pos and the same two result words; retail also writes three dead stack iterator temporaries |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B85D8` | 1064 | 45.0 | same length check, in-place and reallocate branches; retail unrolls every 8-byte copy/fill loop 8x (lfd/stfd), ours are plain u64 loops |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B8A00` | 1528 | 61.7 | same length check, both in-place cases, value rebasing and reallocate with swap; retail unrolls the copy and fill loops 8x and has an empty destroy loop |
+| `auto/tu_2b77d0.cpp` | `fn_1_2B8FF8` | 828 | 92.8 | measured: 89 of 207 retail instructions equal, 73 differ in registers, 35 in operands, 5 in opcode, 1 extra, 5 missing; diffcheck same |
