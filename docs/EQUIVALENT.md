@@ -7880,3 +7880,8 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017f28c.cpp` | `Undo` | 568 | 96.4 | measured: 80 of 142 retail instructions equal, 20 differ in registers, 41 in operands, 3 extra, 1 missing; diffcheck same |
 | `sdk/sdk_8017f28c.cpp` | `OSUnlink` | 468 | 99.9 | diffcheck cannot run it (random module pointers fault on the retail side). Compared branch by branch, the asm is the same: 117 of 117 instructions align, 110 exact; the only difference is the prologue and epilogue frame (mwcc reserves 0x30 bytes, retail 0x18), which does not change the queue unlink, the Undo calls, the prolog/epilog/unresolved/import/section rebasing or the return value. |
 | `ig/ig_80033a50.cpp` | `fn_80033A50` | 2412 | 91.2 | measured: 156 of 603 retail instructions equal, 274 differ in registers, 143 in operands, 22 in opcode, 2 extra, 8 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034B84` | 200 | 85.8 | measured: 33 of 50 retail instructions equal, 14 differ in registers, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034C4C` | 116 | 86.9 | measured: 18 of 29 retail instructions equal, 9 differ in registers, 2 in opcode; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034CC0` | 220 | 85.4 | measured: 37 of 55 retail instructions equal, 12 differ in registers, 3 in operands, 2 in opcode, 5 extra, 1 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034D9C` | 256 | 84.4 | measured: 33 of 64 retail instructions equal, 19 differ in registers, 7 in operands, 4 in opcode, 5 extra, 1 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034E9C` | 424 | 97.1 | measured: 95 of 106 retail instructions equal, 9 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
