@@ -133,13 +133,13 @@ extern "C" void* fn_1_23C698(void* arg0_, s16 arg1) {
 extern "C" void fn_1_23C72C(void* arg0_, void* arg1, s32 arg2, void* arg3_) {
     char* arg0 = (char*)arg0_;
     char* arg3 = (char*)arg3_;
-    *(f32*)((char*)arg1 + 0x1A0) = 0.0f;
     char local[0x20] __attribute__((aligned(16)));
     *(f32*)(local + 0) = *(f32*)(arg3 + 0);
     *(f32*)(local + 0x10) = *(f32*)(arg3 + 0x10);
     *(f32*)(local + 0x14) = *(f32*)(arg3 + 0x14);
     *(f32*)(local + 0x18) = *(f32*)(arg3 + 0x18);
     *(f32*)(local + 0x1C) = *(f32*)(arg3 + 0x1C);
+    *(f32*)((char*)arg1 + 0x1A0) = 0.0f;
     f32 lenSq = *(f32*)(local + 0x10) * *(f32*)(local + 0x10) +
                 *(f32*)(local + 0x14) * *(f32*)(local + 0x14) +
                 *(f32*)(local + 0x18) * *(f32*)(local + 0x18) +
