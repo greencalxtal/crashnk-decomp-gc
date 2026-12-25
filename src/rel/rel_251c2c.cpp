@@ -27,7 +27,7 @@ extern "C" void* fn_1_251C2C(void* arg0, void* arg1, void* arg2) {
         *(s32*)(made + 4) = 0x104;
         char* obj = made;
         if (made != 0) {
-            obj = (char*)fn_1_23FCA0(obj, arg2);
+            fn_1_23FCA0(obj, arg2);
             *(void**)(obj + 0) = lbl_1_data_35374;
             fn_1_2419F0(obj);
             *(void**)(obj + 0xF4) = 0;

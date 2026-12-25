@@ -33,7 +33,7 @@ void fn_1_236D24(void* p);
 void fn_1_2A6B1C(void* self, int one);
 void fn_1_2321F8(void* self, int zero);
 void fn_1_2349E8(void* self);
-void fn_1_23A1C8(void* slot, s32 n, s32 flag, void* arr);
+void fn_1_23A1C8(void* arr, void* pos, u32 n, void* value);
 }
 
 extern "C" u32* fn_1_257158(void* arg0_, u32 arg1) {
@@ -189,7 +189,7 @@ extern "C" void fn_1_2574E0(void* arg0_, u32 arg1, s32 arg2) {
     u32 count = *(u32*)(arg0 + 4);
     if (arg1 > count) {
         char* arr = *(char**)(arg0 + 8);
-        fn_1_23A1C8(arr + count * 4, (s32)(arg1 - count), arg2, arr);
+        fn_1_23A1C8(arg0_, arr + count * 4, arg1 - count, (void*)arg2);
         return;
     }
     if (arg1 < count) {
