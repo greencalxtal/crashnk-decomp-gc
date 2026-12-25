@@ -3711,7 +3711,7 @@ byte (100%) and are not listed.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `ig/igMeta_801AFBAC.cpp` | `fn_801AFBAC` | 692 | 26.5 | 8x8x8 matrix product twice (second result stored transposed) with the same k-ascending fmadd accumulation; retail fully unrolls with two accumulators per pair, scalar triple loop here |
+| `ig/igMeta_801AFBAC.cpp` | `fn_801AFBAC` | 692 | 23.30 | 8x8x8 matrix product twice (second result stored transposed) with the same k-ascending fmadd accumulation; retail fully unrolls with two accumulators per pair, scalar triple loop here |
 | `ig/igMeta_801AFBAC.cpp` | `fn_801AFE88` | 256 | 60.6 | builds the DCT matrix (row scale sqrt(2)/4 then 0.5, `cos(i*(pi/8)*(j+0.5))`) plus its transpose and stores the version-string pointer at +0x400; retail uses the 2^52 int-to-double magic and unrolled stores, mwcc folds conversions differently |
 | `ig/igMeta_801AFBAC.cpp` | `fn_801AFF9C` | 240 | 42.9 | 64-byte index shuffle through the divmod-by-8 permutation (including the retail >=256 trap loop); helper spells out the compiler's divmod sequence in scalar form, pair loop restructured |
 | `ig/igMeta_801AFBAC.cpp` | `fn_801B00B0` | 904 | 3.3 | six-channel two-stage paired transform: constants sqrt(2)/2.6131260/1.0823922/0.7653668 from `lbl_8022D7C8` appear as float literals, ps_merge store order and the striding second-stage loads reproduced lane by lane, ps_sel +/-0.5 bias and GQR7 s16 quantization as a saturating truncating cast; scalar loop code cannot reproduce the paired-single instruction stream |
