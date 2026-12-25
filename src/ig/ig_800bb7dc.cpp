@@ -87,7 +87,7 @@ File* fn_80039850(void* pool);
 void fn_8004B2E0(void* p);
 Clut* fn_800B9F00(void* pool);
 Converter* fn_800CD18C(void* pool);
-igU8 fn_800CBB7C(void);
+igU8 fn_800CBB7C(igS32 id);
 igU8 fn_800CBBC0(igS32 fmt);
 void fn_800CB130(Image* self, igS32 fmt, igU32 width, igU32 height, igS32* size, igS32* out10, igS32* stride);
 void fn_800CA3B0(void* obj);
@@ -348,7 +348,7 @@ extern "C" igU8 fn_800BBB9C(Image* self, const char* name) {
     self->fmt = fn_800BB8F4(self, newDepth, newType, sbit, &srcFmt);
     if (self->fmt == -1)
         return fn_800BB7DC(self, png, info, endInfo, 0, 0, 0, 1);
-    if (isSmallPalette && fn_800CBB7C())
+    if (isSmallPalette && fn_800CBB7C(self->fmt))
         self->fmt = 0x10001;
     self->width = newWidth;
     self->height = newHeight;
