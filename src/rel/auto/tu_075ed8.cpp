@@ -32,11 +32,6 @@ struct AiIter {          // 16 bytes, returned through a hidden pointer
     u8 kind;             // 0xC
 };
 
-struct AiRef {           // NodeRef: first word is the list position
-    void* first;
-    void* second;
-};
-
 template <class T>
 inline T& fld(void* p, s32 off) {
     return *reinterpret_cast<T*>(static_cast<char*>(p) + off);
@@ -65,7 +60,7 @@ u32 fn_1_767B8(void* self, void* key);
 u32 fn_1_768DC(void* self, void* p);
 void fn_1_768E8(void* self, void* p, s32* a, s32* b);
 AiIter fn_1_2D79C(void* manager, s32 a, s32 b);
-AiRef fn_1_2B4A0(void* list);
+void fn_1_2B4A0(void** out, void* list);  // *out = list->0x10
 s32 fn_1_57474(void* p);
 f32 fn_1_5754C(void* p);
 s32 fn_1_57B34(void* p, s32 k);
@@ -281,7 +276,8 @@ u32 fn_1_767B8(void* self, void* key) {
     u8 kind = it.kind;
     u32 mask = 0;
 
-    while (fn_1_2B4A0(list).first != node) {
+    void* end;
+    while (fn_1_2B4A0(&end, list), end != node) {
         void* payload = fld<void*>(node, 8);
         if (fld<u32>(payload, 0x40) == keyWord) {
             u32 sh = (fld<u32>(payload, 0x3C) - 1) & 63;   // slw semantics
@@ -289,7 +285,7 @@ u32 fn_1_767B8(void* self, void* key) {
         }
         node = fld<void*>(node, 0);
 
-        while (fn_1_2B4A0(list).first != node) {
+        while (fn_1_2B4A0(&end, list), end != node) {
             if (filter == 0xFFFFFFFFu) break;
             void* p2 = fld<void*>(node, 8);
             if (fld<u32>(p2, 0x38) & filter) break;
