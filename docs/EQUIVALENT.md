@@ -7549,3 +7549,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8010b12c.cpp` | `fn_8010BCF4` | 276 | 90.8 | measured: 59 of 69 retail instructions equal, 3 differ in registers, 4 in operands, 1 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_8010b12c.cpp` | `fn_8010BE08` | 1288 | 93.3 | compared with the asm: same four face cases, per-axis normalisation and texel copy; the 0.5 factors are read from the same .data words through lbl_80217D50 |
 | `ig/ig_8010c32c.cpp` | `fn_8010C32C` | 80 | 48.5 | retail keeps a never-executed store to address 4 (li r4,0 then an unconditional branch over it); the store of 0 and the __register_global_object call are the same |
+| `ig/ig_8010c580.cpp` | `fn_8010C580` | 1388 | 95.8 | compared with the asm: same 21 field writes with the same globals and offsets, then fn_80056738 and the store at meta+0x3C |
