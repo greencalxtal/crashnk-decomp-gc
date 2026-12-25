@@ -7502,3 +7502,7 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_80194ffc.cpp` | `fn_801956B0` | 32 | 76.9 | same masked non-zero test; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
 | `sdk/sdk_80194ffc.cpp` | `fn_801956D0` | 56 | 28.5 | measured: 8 of 14 retail instructions equal, 1 in operands, 3 in opcode, 2 extra, 2 missing; diffcheck same |
 | `sdk/sdk_80194ffc.cpp` | `fn_80195734` | 168 | 15.5 | same arena reserve and 0x2000 word clear, with another unroll factor; compared with the retail asm branch by branch; diffcheck cannot run it (every trial segfaults) |
+| `ig/ig_8003b160.cpp` | `fn_8003B160` | 768 | 98.7 | measured: 145 of 192 retail instructions equal, 47 differ in registers; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003BE48` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003BFC8` | 384 | 97.9 | measured: 95 of 96 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_8003bd0c.cpp` | `fn_8003C148` | 372 | 97.8 | measured: 92 of 93 retail instructions equal, 1 extra, 1 missing; diffcheck same |
