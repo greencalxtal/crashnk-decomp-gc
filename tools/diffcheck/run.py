@@ -386,6 +386,26 @@ def declared_returns(path, names):
     return out
 
 
+NARROW = {"u8": 1, "unsigned char": 1, "s8": 2, "u16": 3, "unsigned short": 3, "s16": 4, "short": 4, "bool": 5}
+
+
+def narrow_returns(path, names):
+    """{name: harness width code} of the callees our source declares narrower than a word:
+    retail relies on such a callee to return a clean r3 (our code may mask it again).
+    shortcut: the unit's own source only, not headers; follow includes if a unit needs it."""
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return {}
+    decl = r'^[ \t]*(?:extern\s+(?:"C"\s+)?)?(?:static\s+)?(%s)\s+%s\s*\('
+    out = {}
+    for n in names:
+        m = re.search(decl % ("|".join(NARROW), re.escape(n)), text, re.M)
+        if m:
+            out[n] = NARROW[m.group(1)]
+    return out
+
+
 def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
@@ -471,7 +491,7 @@ def check_unit(name, options):
     libs = lib_splits(splits_dol)
     try:
         img_a = image.link(world, "retail", u.retail, u.splits, u.rel, stub_only, libs)
-        img_b = image.link(world, "ours", u.ours, u.splits, u.rel, stub_only, libs)
+        img_b = image.link(world, "ours", u.ours, image.shared_bss(u.splits, ra, rb), u.rel, stub_only, libs)
     except image.Untestable as e:
         for fn in tested:
             res(fn, "untestable", reason=str(e), bytes=fa[fn].size)
@@ -480,8 +500,9 @@ def check_unit(name, options):
     path_b = OUT / "units" / f"{u.tag}.ours.img"
     path_a.parent.mkdir(parents=True, exist_ok=True)
     live = liveness.load()
-    image.finish(img_a, path_a, tested, live)
-    image.finish(img_b, path_b, tested, live)
+    narrow = narrow_returns(source_path(name, u.rel), {*img_a.stubs, *img_b.stubs})
+    image.finish(img_a, path_a, tested, live, narrow)
+    image.finish(img_b, path_b, tested, live, narrow)
     qemu = qemu_path()
     seeds = options.seeds
     la, ca = run_side(qemu, OUT / "world.img", path_a, seeds, len(tested), options.timeout)

@@ -5,8 +5,8 @@
 //     0x80192ACC..0x80192CD8 = GXBeginDisplayList, GXEndDisplayList,
 //     GXCallDisplayList.  The file's static state (DisplayListFifo,
 //     OldCPUFifo, __savedGXdata) is private to this unit and is kept
-//     local; the retail copies in the auto data fragments are separate
-//     and only matter to the retail object linked in matching mode.
+//     local; splits.txt gives the unit the retail .bss/.sbss
+//     (lbl_8025E968, lbl_802979B0).
 //
 // Build: mwcc GC/1.2.5n with the SDK flag set in docs/SDK_TRANSFER.md.
 // Equivalent: the 2003 drop's GXBeginDisplayList/GXEndDisplayList differ

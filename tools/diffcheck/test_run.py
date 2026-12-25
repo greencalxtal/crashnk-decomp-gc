@@ -58,6 +58,11 @@ with tempfile.TemporaryDirectory() as d:
     assert run.source_path("auto/tu_x.cpp", False) == Path(d) / "src/auto/tu_x.cpp"
     assert run.source_path("rel/rel_x.cpp", True) == Path(d) / "src/rel/rel_x.cpp"
     run.ROOT = real_root
+# callees declared narrower than a word, as prototypes or definitions
+with tempfile.TemporaryDirectory() as d:
+    src = Path(d) / "x.cpp"
+    src.write_text('u8 fn_a(u32 i);\nextern "C" s16 fn_b();\nu32 fn_c();\n    x = fn_d();\nbool fn_d() {\n}\n')
+    assert run.narrow_returns(src, ["fn_a", "fn_b", "fn_c", "fn_d"]) == {"fn_a": 1, "fn_b": 4, "fn_d": 5}
 # a stop on both sides is discounted; on one side only it must not hide what follows
 side = run.Side.__new__(run.Side)
 run.parse_line = lambda side, line, *a: ("stop", line) if line in ("segv", "loop") else ("call", line)

@@ -340,6 +340,18 @@ def alias_size(size, retail_size):
     return min(size, retail_size) if retail_size else size
 
 
+def shared_bss(splits, retail, ours):
+    """Split starts our .bss/.sbss can take: only where ours fits in retail's section,
+    so that it never covers a neighbour's data.
+    shortcut: offsets are assumed to follow retail's order; map per symbol if a unit's does not."""
+    out = {}
+    for name in (".bss", ".sbss"):
+        a, b = retail.section(name), ours.section(name)
+        if name in splits and a and b and b.size <= a.size:
+            out[name] = splits[name]
+    return out
+
+
 def interior_from_data(r, sec):
     return not sec.is_exec and r.addend != 0
 
@@ -377,7 +389,8 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
             if s.is_exec:
                 o.addr[s.index] = img.place_code(s.size, max(s.align, 4))
                 continue
-            if retail_like:
+            # our statics have names retail does not: share retail's .bss/.sbss by offset
+            if retail_like or (s.is_bss and s.name in o.splits):
                 start = o.splits.get(s.name)
                 if start is None:
                     raise Untestable(f"{o.path.name}: no split address for {s.name}")
@@ -443,7 +456,7 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
             if s.index not in o.addr:
                 continue
             retail_like = o.kind == "lib" or side == "retail"
-            if not s.is_exec and retail_like:
+            if not s.is_exec and (retail_like or (s.is_bss and s.name in o.splits)):
                 if o.kind == "test" and (s.is_write or s.is_bss):
                     lo = o.addr[s.index]
                     img.unit_rw.append((lo, lo + s.size, None if s.is_bss else world.read(lo, s.size)))
@@ -521,6 +534,9 @@ def apply(img, data, base, r, value, sec):
     p = base + r.offset
     o = r.offset
     t = r.type
+    if t == E.R_PPC_EMB_SDA21:  # mwcc points at the immediate (insn+2), dtk at the instruction
+        o &= ~3
+        p = base + o
     if t == E.R_PPC_ADDR32:
         struct.pack_into(">I", data, o, v)
     elif t == E.R_PPC_REL32:
@@ -561,9 +577,10 @@ def apply(img, data, base, r, value, sec):
         raise Untestable(f"relocation type {t}")
 
 
-def finish(img, path, tested, live):
+def finish(img, path, tested, live, narrow=None):
     """Write the unit image; tested: function names in harness order,
-    live: liveness.Liveness (which arguments of a stub may be out-pointers)."""
+    live: liveness.Liveness (which arguments of a stub may be out-pointers),
+    narrow: stub name -> return width code of the harness (see run.narrow_returns)."""
     maps = []
     spans = [(CODE_BASE, img.code_end, 7), (HEAP_BASE, HEAP_BASE + HEAP_SIZE, 3),
              (STACK_BASE, STACK_BASE + STACK_SIZE, 3)]
@@ -577,7 +594,8 @@ def finish(img, path, tested, live):
     blocks = list(img.blocks)
     blocks.append((HEAP_BASE, HEAP_SIZE, MODE_RANDOM, FLAG_WATCH, b""))
     blocks.append((STACK_BASE, STACK_SIZE, MODE_ZERO, FLAG_RESET, b""))
-    stubs = [(addr, name_hash(name), live.out_mask(name)) for name, addr in img.stubs.items()]
+    stubs = [(addr, name_hash(name), live.out_mask(name) | (narrow or {}).get(name, 0) << 8)
+             for name, addr in img.stubs.items()]
     funcs = [img.functions[n] for n in tested]
     # sorted like world.syms; functions not listed get all of r3..r10
     icalls = [(s[0], m) for s in img.world.syms if (m := live.out_mask(s[2])) != 0xFF]

@@ -15445,6 +15445,8 @@ main/twins/t_80192ac8.cpp:
 
 sdk/gx/GXDisplayList.c:
 	.text       start:0x80192ACC end:0x80192CD8
+	.bss        start:0x8025E968 end:0x8025EEA0
+	.sbss       start:0x802979B0 end:0x802979B8
 
 sdk/gx/GXTransform.c:
 	.text       start:0x80192CD8 end:0x8019327C
