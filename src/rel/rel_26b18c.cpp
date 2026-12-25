@@ -27,15 +27,16 @@ struct List3 {
 };
 
 struct PairKey {
-    u32 lo;
     u32 hi;
+    u32 lo;
 };
 
 typedef u8 (*UserFn0)(void* a, void* b, int zero);
 typedef u8 (*UserFn3)(void* a, void* b, f32* c);
 typedef void (*Slot10Fn)(void* self, void* list);
 typedef void (*Slot10Fn4)(void* self, void* buf, void* listA, void* listB);
-typedef void (*Slot2Fn)(void* self, f32* out, f32 in, f32* outA, f32* outB);
+typedef void (*Slot2Fn)(void* self, void* obj, void* contact, s32 id, f32* outA,
+                        f32* outB);
 
 extern "C" {
 void fn_1_26A368(void* arg0, u8 arg1);
@@ -81,22 +82,21 @@ void fn_1_26F884(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_26FB9C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_270020(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27089C(void* arg0, void* arg1);
-void fn_1_2713A8(void* arg0, f32 f);
-void fn_1_271A40(void* a, void* b, void* c, f32 f);
-void fn_1_271ED4(void* a, void* b, void* c, f32 f);
+u8 fn_1_2713A8(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271A40(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271ED4(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
 void fn_1_27228C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27328C(void* arg0);
 void fn_1_27329C(void* list);
 void fn_1_273BD4(void* list, void* pos, u32 n, void* value);
 u8* fn_1_274680(void* self, u8* pos);
-void fn_1_274AA0(void* list, void* end, s32 one, void* rec, u8 byte,
-                 void* stamp, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5,
-                 f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11,
-                 f32 f12, f32 f13);
+void fn_1_274AA0(void* list, void* end, s32 one, void* rec);
 void fn_1_2759A4(void* handle, int zero);
-void* fn_1_275D60(void* desc, u8* flag, void* key, u16 idx, void* arg,
-                  void* arg2);
-void* fn_1_276294(void* desc, u8* flag, void* key, void* arg2, u16 idx);
+void* fn_1_275D60(void* desc, u8* flag, void* key);
+void* fn_1_276294(void* desc, u8* flag, void* key);
 f32 fn_1_27CF88(void** a, void** b, f32* c, void* d);
 f32 fn_1_27F04C(void* a, void* b, f32* out);
 f32 fn_1_27F2D8(void* a, void* b, f32* out, u16 idx);
@@ -116,11 +116,9 @@ extern void fn_1_2493F0(void);
 }
 
 static inline void makeKey(PairKey* key, void* a_, void* b_) {
-    s32 sgn = (s32)b_ >> 31;
-    u32 hi = (u32)b_ + (u32)(sgn & 1);
-    u32 carry = (hi < (u32)b_) ? 1u : 0u;
-    key->lo = (u32)a_ + (u32)sgn + carry;
-    key->hi = hi;
+    // ((s64)a << 32) + (s64)(s32)b, high word first
+    key->hi = (u32)a_ + (u32)((s32)b_ >> 31);
+    key->lo = (u32)b_;
 }
 
 static inline void appendPair(void* list, void* a, void* b) {
@@ -179,14 +177,7 @@ static inline void appendRec(void* arg5, char* rec) {
     fn_1_274AA0(arg5,
                 *(char**)((char*)arg5 + 8) +
                     *(s32*)((char*)arg5 + 4) * 0x80,
-                1, rec, *(u8*)(rec + 0x50), &lbl_1_data_3D14,
-                *(f32*)(rec + 0x54), *(f32*)(rec + 0x58),
-                *(f32*)(rec + 0x5C), *(f32*)(rec + 0x60),
-                *(f32*)(rec + 0x64), *(f32*)(rec + 0x68),
-                *(f32*)(rec + 0x6C), *(f32*)(rec + 0x70),
-                *(f32*)(rec + 0x74), *(f32*)(rec + 0x78),
-                *(f32*)(rec + 0x7C), *(f32*)(rec + 0x80),
-                *(f32*)(rec + 0x84));
+                1, rec);
 }
 
 static inline void buildRecData(char* rec, char* src) {
@@ -215,6 +206,8 @@ extern "C" void fn_1_26AAC4(void* arg0_, void* arg1_, void* arg2_,
 extern "C" void fn_1_26AFE4(void* arg0_, void* arg1_, void* arg2_,
                             void* arg3_, void* arg4_, void* arg5_);
 
+// Retail calls this out of line from every contact test below.
+#pragma dont_inline on
 extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
                           f32* arg3) {
     char* arg0 = (char*)arg0_;
@@ -233,8 +226,8 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
     } else {
         f32 sp14 = -1.0f;
         f32 sp10 = -1.0f;
-        ((Slot2Fn*)(*(char**)hook1))[2](arg1_, arg3 + 0x10,
-                                        *(f32*)((char*)arg3 + 0x58), &sp14,
+        ((Slot2Fn*)(*(char**)hook1))[2](hook1, arg1_, arg3 + 4,
+                                        *(s32*)((char*)arg3 + 0x58), &sp14,
                                         &sp10);
         *(f32*)((char*)arg3 + 0x48) =
             (sp14 == -1.0f) ? *(f32*)(body1 + 0x1B8) : sp14;
@@ -248,8 +241,8 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
     } else {
         f32 spC = -1.0f;
         f32 sp8 = -1.0f;
-        ((Slot2Fn*)(*(char**)hook2))[2](arg2_, arg3 + 0x10,
-                                        *(f32*)((char*)arg3 + 0x5C), &spC,
+        ((Slot2Fn*)(*(char**)hook2))[2](hook2, arg2_, arg3 + 4,
+                                        *(s32*)((char*)arg3 + 0x5C), &spC,
                                         &sp8);
         *(f32*)((char*)arg3 + 0x4C) =
             (spC == -1.0f) ? *(f32*)(body2 + 0x1B8) : spC;
@@ -258,17 +251,17 @@ extern "C" u8 fn_1_26B18C(void* arg0_, void* arg1_, void* arg2_,
     }
     return 1;
 }
+#pragma dont_inline reset
 
 extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
                             void* arg3_, void* arg4_, void* arg5_) {
-    (void)arg3_;
     (void)arg4_;
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     char* arg2 = (char*)arg2_;
     u32 t9 = *(u32*)(arg1 + 0x1EC);
     if (t9 != 0 && *(u32*)(arg2 + 0x1EC) != 0) {
-        fn_1_2713A8(arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_2713A8(arg0_, arg1_, arg2_, arg3_, arg5_, *(f32*)(arg0 + 0x14));
         return;
     }
     u32 t7 = *(u32*)(arg1 + 0x1E8);
@@ -283,7 +276,8 @@ extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
             var_r7 = arg2_;
             var_r10 = arg1_;
         }
-        fn_1_271ED4(var_r7, var_r10, arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_271ED4(arg0_, var_r7, var_r10, arg3_, arg5_,
+                    *(f32*)(arg0 + 0x14));
         return;
     }
     u32 t7_2 = *(u32*)(arg1 + 0x1E4);
@@ -298,7 +292,8 @@ extern "C" void fn_1_26B338(void* arg0_, void* arg1_, void* arg2_,
             var_r7_2 = arg2_;
             var_r10_2 = arg1_;
         }
-        fn_1_271A40(var_r7_2, var_r10_2, arg5_, *(f32*)(arg0 + 0x14));
+        fn_1_271A40(arg0_, var_r7_2, var_r10_2, arg3_, arg5_,
+                    *(f32*)(arg0 + 0x14));
     }
 }
 
@@ -331,11 +326,11 @@ extern "C" void fn_1_26B458(void* arg0_, void* arg1_, void* arg2_,
             makeKey(&key, arg1_, arg2_);
             u8 flag = 0;
             char* contact =
-                (char*)fn_1_276294(arg0 + 0x23C, &flag, &key, arg2_, 0);
+                (char*)fn_1_276294(arg0 + 0x23C, &flag, &key);
             if (flag == 0) {
                 f32 t = *(f32*)(arg0 + 0x14);
                 *(f32*)(contact + 0x10) = t * t;
-                *(s32*)(contact + 0xC) = 1;
+                *(u8*)(contact + 0xC) = 1;
                 fn_1_27329C(contact);
             }
             char rec[0x90];
@@ -403,7 +398,7 @@ extern "C" void fn_1_26B828(void* arg0_, void* arg1_, void* arg2_,
     makeKey(&key, arg1_, arg2_);
     u8 flag = 1;
     char* contact =
-        (char*)fn_1_275D60(arg0 + 0x1F4, &flag, &key, idx2, arg4_, arg5_);
+        (char*)fn_1_275D60(arg0 + 0x1F4, &flag, &key);
     if (flag == 0) {
         *(s32*)(contact + 0x20) = 0;
         fn_1_27329C(contact + 0x24);
@@ -488,11 +483,11 @@ extern "C" void fn_1_26BC08(void* arg0_, void* arg1_, void* arg2_,
             makeKey(&key, arg1_, arg2_);
             u8 flag = 0;
             char* contact =
-                (char*)fn_1_276294(arg0 + 0x23C, &flag, &key, arg2_, 0);
+                (char*)fn_1_276294(arg0 + 0x23C, &flag, &key);
             if (flag == 0) {
                 f32 t = *(f32*)(arg0 + 0x14);
                 *(f32*)(contact + 0x10) = t * t;
-                *(s32*)(contact + 0xC) = 1;
+                *(u8*)(contact + 0xC) = 1;
                 fn_1_27329C(contact);
             }
             char rec[0x90];
@@ -557,15 +552,14 @@ extern "C" void fn_1_26BF88(void* arg0_, void* arg1_, void* arg2_,
     makeKey(&key, arg1_, arg2_);
     u8 flag = 0;
     char* contact =
-        (char*)fn_1_276294(arg0 + 0x23C, &flag, &key, arg2_, pidx);
+        (char*)fn_1_276294(arg0 + 0x23C, &flag, &key);
     if (flag == 0) {
         f32 t = *(f32*)(arg0 + 0x14);
         *(f32*)(contact + 0x10) = t * t;
-        *(s32*)(contact + 0xC) = 1;
+        *(u8*)(contact + 0xC) = 1;
         fn_1_27329C(contact);
     }
     char bufD0[0x40];
-    char buf94[0x40];
     fn_1_2F1758(bufD0);
     fn_1_28EE64(arg2_);
     fn_1_28EE64(arg1_);
@@ -641,14 +635,14 @@ extern "C" void fn_1_26BF88(void* arg0_, void* arg1_, void* arg2_,
                     appendPair(arg3_, arg1_, arg2_);
                 }
             }
-            fn_1_2759A4(buf94, 0);
+            fn_1_2759A4(out70 + 0x24, 0);
             fn_1_1DAA48(&listB, 0);
             fn_1_23C304(&listA, 0);
             return;
         }
         if (dist < *(f32*)(arg0 + 0x14)) {
             if (*(u8*)(arg1 + 0x58) != 0 || *(u8*)(arg2 + 0x58) != 0) {
-                fn_1_2759A4(buf94, 0);
+                fn_1_2759A4(out70 + 0x24, 0);
             } else {
                 fn_1_28EE64(arg2_);
                 fn_1_2F1E90(arg2 + 0x190, &out210[12]);
@@ -671,10 +665,10 @@ extern "C" void fn_1_26BF88(void* arg0_, void* arg1_, void* arg2_,
                         *(void**)(rec + 0) = lbl_1_data_3CF0;
                     }
                 }
-                fn_1_2759A4(buf94, 0);
+                fn_1_2759A4(out70 + 0x24, 0);
             }
         } else {
-            fn_1_2759A4(buf94, 0);
+            fn_1_2759A4(out70 + 0x24, 0);
         }
         p += 6;
     }
@@ -702,13 +696,13 @@ extern "C" void fn_1_26C818(void* arg0_, f32* arg1) {
             *(f32*)(p + 0x4C) = arg1[19];
             *(f32*)(p + 0x50) = arg1[20];
             *(f32*)(p + 0x54) = arg1[21];
-            *(s32*)(p + 0x68) = *(s32*)((char*)arg1 + 0x58);
-            *(s32*)(p + 0x6C) = *(s32*)((char*)arg1 + 0x5C);
+            *(s32*)(p + 0x58) = *(s32*)((char*)arg1 + 0x58);
+            *(s32*)(p + 0x5C) = *(s32*)((char*)arg1 + 0x5C);
             return;
         }
         p += 0x60;
     }
-    fn_1_273BD4(arg0_, recEnd, 1, 0);
+    fn_1_273BD4(arg0_, recEnd, 1, arg1);
 }
 
 extern "C" void* fn_1_26C994(void* arg0_, s16 arg1) {
