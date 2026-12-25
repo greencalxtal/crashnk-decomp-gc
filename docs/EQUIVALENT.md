@@ -8058,3 +8058,9 @@ near zero even for identical instruction sequences.
 | `auto/tu_0deac0.cpp` | `fn_1_DEAC0` | 304 | 38.3 | measured: 17 of 76 retail instructions equal, 7 differ in registers, 15 in operands, 29 in opcode, 2 extra, 8 missing; diffcheck same |
 | `auto/tu_0deac0.cpp` | `fn_1_DEBF0` | 512 | 27.1 | same inlined target search and same nine stores; retail routes the vectors through stack temporaries and integer copies |
 | `auto/tu_0deac0.cpp` | `fn_1_DEDF0` | 944 | 64.3 | same seven bit reads in order, sign negation and stores; retail unrolls the 16-bit reader bytewise and byte-swaps the word, ours loops bit by bit LSB first with the same value and overflow behaviour |
+| `auto/tu_12926c.cpp` | `fn_1_12926C` | 548 | 75.2 | register allocation and inline temporaries; asm compared: calls fn_1_129524, takes the wider of the two headings (keys 0x808/0x81C if bss_28B0+0x184 is 15, else 0x830/0x840) plus 160B4, returns x+0, y+0.5*42, z+0 |
+| `auto/tu_12926c.cpp` | `fn_1_129490` | 148 | 87.4 | register allocation; asm compared: fn_1_129524 position plus (1610C, self+0x18 > 2 ? 16154 : 16158, 0) |
+| `auto/tu_12926c.cpp` | `fn_1_129524` | 1528 | 74.3 | register allocation and stack temporaries; asm compared per branch: player count 1, 2, 3/4 position tables, slot remap 1->3 2->1 3->2 for mode 3/4, and x = 0.5*(span - width) + base when the flag is set |
+| `auto/tu_12926c.cpp` | `fn_1_129B1C` | 104 | 96.0 | measured: 13 of 26 retail instructions equal, 13 differ in registers; diffcheck same |
+| `auto/tu_12926c.cpp` | `fn_1_129B84` | 1076 | 81.6 | measured: 112 of 269 retail instructions equal, 31 differ in registers, 90 in operands, 1 in opcode, 10 extra, 35 missing; diffcheck same |
+| `auto/tu_12926c.cpp` | `fn_1_129FB8` | 4020 | 78.7 | measured: 443 of 1005 retail instructions equal, 266 differ in registers, 161 in operands, 44 in opcode, 51 extra, 91 missing; diffcheck same |
