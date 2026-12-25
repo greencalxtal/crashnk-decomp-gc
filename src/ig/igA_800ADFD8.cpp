@@ -105,37 +105,37 @@ extern "C" void fn_800AE3C0(Vec4* v, u32 format, u32 packed) {
         v->z = (f32)(packed >> 0x18) / 255.0f;
         v->y = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->x = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->w = (f32)packed / 255.0f;
+        v->w = (f32)((igU8)packed) / 255.0f;
         return;
     case 0:
         v->x = (f32)(packed >> 0x18) / 255.0f;
         v->y = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->z = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->w = (f32)packed / 255.0f;
+        v->w = (f32)((igU8)packed) / 255.0f;
         return;
     case 3:
         v->w = 0.0f;
         v->x = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->y = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->z = (f32)packed / 255.0f;
+        v->z = (f32)((igU8)packed) / 255.0f;
         return;
     case 4:
         v->w = 0.0f;
         v->z = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->y = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->x = (f32)packed / 255.0f;
+        v->x = (f32)((igU8)packed) / 255.0f;
         return;
     case 1:
         v->w = (f32)(packed >> 0x18) / 255.0f;
         v->z = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->y = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->x = (f32)packed / 255.0f;
+        v->x = (f32)((igU8)packed) / 255.0f;
         return;
     case 6:
         v->w = (f32)(packed >> 0x18) / 255.0f;
         v->x = (f32)((igU8)(packed >> 0x10)) / 255.0f;
         v->y = (f32)((igU8)(packed >> 8)) / 255.0f;
-        v->z = (f32)packed / 255.0f;
+        v->z = (f32)((igU8)packed) / 255.0f;
         return;
     default:
         return;
