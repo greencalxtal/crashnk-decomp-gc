@@ -8000,3 +8000,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136fd4.cpp` | `fn_8013809C` | 1408 | 73.6 | measured: 85 of 352 retail instructions equal, 136 differ in registers, 58 in operands, 51 in opcode, 8 extra, 22 missing; diffcheck same |
 | `ig/ig_80136fd4.cpp` | `fn_8013861C` | 688 | 73.2 | measured: 50 of 172 retail instructions equal, 60 differ in registers, 24 in operands, 31 in opcode, 7 missing; diffcheck same |
 | `ig/ig_80136fd4.cpp` | `fn_801388CC` | 1500 | 85.8 | register allocation and stack layout; same branches, vtable offsets (6c 78 a0 ac b8 c0 cc d4 90 84), bit fields and compare order as retail, checked from the asm (diffcheck cannot run: paired singles) |
+| `cri/cri_801e59fc.cpp` | `fn_801E59FC` | 392 | 62.1 | register allocation and scheduling only; same 3x3 inverse (determinant and nine cofactors times lbl_801EDC78) checked term by term against retail, the only paired-single instructions are FPR saves so diffcheck cannot run it |
+| `cri/cri_801e59fc.cpp` | `fn_801E5B84` | 1380 | 73.6 | measured: 128 of 345 retail instructions equal, 138 differ in registers, 39 in operands, 39 in opcode, 31 extra, 1 missing; diffcheck same |
