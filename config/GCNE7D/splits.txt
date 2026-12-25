@@ -10375,6 +10375,9 @@ main/twins/t_800f0cbc.cpp:
 main/twins/t_800f0d08.cpp:
 	.text       start:0x800F0D08 end:0x800F0D28
 
+ig/ig_800f0d28.cpp:
+	.text       start:0x800F0D28 end:0x800F16C4
+
 main/twins/t_800f16c4.cpp:
 	.text       start:0x800F16C4 end:0x800F16D4
 
