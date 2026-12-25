@@ -8009,3 +8009,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80121e4c.cpp` | `fn_801235A8` | 592 | 92.8 | same two calls and both registration loops (7 metas with fn_801362B8, 4 meta/handler pairs from the lbl_801E7E24 contents), written as local arrays; diffcheck times out |
 | `ig/ig_80121e4c.cpp` | `fn_801237F8` | 128 | 99.7 | 30 of 32 instructions equal, the other 2 differ only in registers (four float copies, fn_800AE070, one virtual call); diffcheck run is cut short |
 | `ig/ig_80121e4c.cpp` | `fn_80123878` | 480 | 71.6 | same first-run init, lbl_8023F720 swap/restore and draw sequence under self->active, compared branch by branch; nodes addressed from lbl_80241A58 |
+| `auto/tu_12926c.cpp` | `fn_1_12926C` | 548 | 75.2 | register allocation and inline temporaries; asm compared: calls fn_1_129524, takes the wider of the two headings (keys 0x808/0x81C if bss_28B0+0x184 is 15, else 0x830/0x840) plus 160B4, returns x+0, y+0.5*42, z+0 |
+| `auto/tu_12926c.cpp` | `fn_1_129490` | 148 | 87.4 | register allocation; asm compared: fn_1_129524 position plus (1610C, self+0x18 > 2 ? 16154 : 16158, 0) |
+| `auto/tu_12926c.cpp` | `fn_1_129524` | 1528 | 74.3 | register allocation and stack temporaries; asm compared per branch: player count 1, 2, 3/4 position tables, slot remap 1->3 2->1 3->2 for mode 3/4, and x = 0.5*(span - width) + base when the flag is set |
+| `auto/tu_12926c.cpp` | `fn_1_129B1C` | 104 | 96.0 | measured: 13 of 26 retail instructions equal, 13 differ in registers; diffcheck same |
+| `auto/tu_12926c.cpp` | `fn_1_129B84` | 1076 | 81.6 | measured: 112 of 269 retail instructions equal, 31 differ in registers, 90 in operands, 1 in opcode, 10 extra, 35 missing; diffcheck same |
+| `auto/tu_12926c.cpp` | `fn_1_129FB8` | 4020 | 78.7 | measured: 443 of 1005 retail instructions equal, 266 differ in registers, 161 in operands, 44 in opcode, 51 extra, 91 missing; diffcheck same |
