@@ -11,7 +11,7 @@ extern const igU64 lbl_801E6630; /* no size limit (all ones) */
 extern igU8 lbl_80233418;
 void fn_80048BC8(igMallocPool* self);
 void fn_80048C48(igMallocPool* self);
-void* fn_8004E544(igU8 slot);
+void* fn_8004E544(igU32 id);
 void fn_8004A638(igMallocPool* self, igU8* ptr);
 void fn_8004A788(igMallocPool* self, igU8* ptr);
 }
@@ -75,7 +75,7 @@ extern "C" void fn_8004A448(igMallocPool* self, igU8* ptr) {
         return;
     }
     /* Retail returns here with the pool still locked. */
-    if (lbl_802329D0->_00[0] && fn_8004E544((igU8)chunkTag(chunk)) != self)
+    if (lbl_802329D0->_00[0] && fn_8004E544(chunkTag(chunk)) != self)
         return;
     if (chunkHead(chunk)->flag4) {
         fn_80048C48(self);
@@ -136,7 +136,7 @@ extern "C" int fn_8004A88C(igMallocPool* self, igU8* ptr) {
     Chunk* chunk = chunkOfMemory(ptr);
     if (!chunk)
         return 0;
-    return fn_8004E544((igU8)chunkTag(chunk)) == self;
+    return fn_8004E544(chunkTag(chunk)) == self;
 }
 
 extern "C" igU32 fn_8004A914(igMallocPool* self, igU8* ptr) {
