@@ -43,21 +43,84 @@ static void assignString(char*& slot, char* p) {
     slot = p;
 }
 
+// Returned by hidden pointer (r3), so the stream goes in r4.
+struct StrRef {
+    char* p;
+    StrRef() : p(0) {}
+    StrRef(const StrRef& o) : p(o.p) {
+        if (p)
+            ((igStringHeader*)(p - 8))->count++;
+    }
+    ~StrRef() { releaseString(p); }
+};
+class StrStreamVt {
+public:
+    virtual void v008();
+    virtual void v00C();
+    virtual void v010();
+    virtual void v014();
+    virtual void v018();
+    virtual void v01C();
+    virtual void v020();
+    virtual void v024();
+    virtual void v028();
+    virtual void v02C();
+    virtual void v030();
+    virtual void v034();
+    virtual void v038();
+    virtual void v03C();
+    virtual void v040();
+    virtual void v044();
+    virtual void v048();
+    virtual void v04C();
+    virtual void v050();
+    virtual void v054();
+    virtual void v058();
+    virtual void v05C();
+    virtual void v060();
+    virtual void v064();
+    virtual void v068();
+    virtual void v06C();
+    virtual void v070();
+    virtual void v074();
+    virtual void v078();
+    virtual void v07C();
+    virtual void v080();
+    virtual void v084();
+    virtual void v088();
+    virtual void v08C();
+    virtual void v090();
+    virtual void v094();
+    virtual void v098();
+    virtual void v09C();
+    virtual void v0A0();
+    virtual void v0A4();
+    virtual void v0A8();
+    virtual void v0AC();
+    virtual void v0B0();
+    virtual void v0B4();
+    virtual void v0B8();
+    virtual void v0BC();
+    virtual void v0C0();
+    virtual void v0C4();
+    virtual void v0C8();
+    virtual void v0CC();
+    virtual void v0D0();
+    virtual void v0D4();
+    virtual StrRef v0x0D8(void* source, void* arg4);
+};
+
 extern "C" void fn_800552E0(char** out, void* stream, void* table,
                             igS32 count, void* arg4) {
     char** first = (char**)fn_8005A648(stream, count * 4);
     igS32 total = 0;
     igS32 stored = 0;
-    igS32 tableOff = 0;
+    char* source = (char*)table;
     igS32 arrayOff = 0;
 
     for (igS32 i = 0; i < count; i++) {
-        char* str;
-        ((igObjectVt3*)stream)->v0x0D8(&str, (void*)tableOff, arg4);
-        char* copy = str;
-        if (copy)
-            ((igStringHeader*)(copy - 8))->count++;
-        releaseString(str);
+        StrRef ref = ((StrStreamVt*)stream)->v0x0D8(source, arg4);
+        char* copy = ref.p;
 
         if (copy) {
             igS32 off = arrayOff;
@@ -65,9 +128,8 @@ extern "C" void fn_800552E0(char** out, void* stream, void* table,
             arrayOff += 4;
             assignString(*(char**)((char*)first + off), copy);
             total += (igS32)strlen(copy);
-            tableOff += (igS32)((igObjectVt0*)stream)->v0x05C();
+            source += (igS32)((igObjectVt0*)stream)->v0x05C();
         }
-        releaseString(copy);
     }
 
     char* buffer = (char*)fn_8005A648(stream, total + 1);
