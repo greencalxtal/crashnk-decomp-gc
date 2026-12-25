@@ -4827,7 +4827,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_801270b0.cpp` | `fn_801271E4` | 128 | 69.2 | virtual-call helper: register allocation differs, and the 64-bit result is passed as r4 twice (see source) |
 | `ig/ig_801270b0.cpp` | `fn_80127264` | 60 | 84.0 | argument registers of the virtual forwarder differ (r3/r4/r5 shifted) |
 | `ig/ig_80127380.cpp` | `fn_80127380` | 372 | 60.6 | bit loop compiled as a plain for loop: retail uses a count-down bdnz loop with the word address in registers (21 instructions short, many register swaps) |
-| `ig/ig_80127504.cpp` | `fn_80127504` | 192 | 100.0 | the null check on the object before the default-slot read is compiled as a branch; retail reads the slot unconditionally and the register choice for the result differs |
 | `ig/ig_8012776c.cpp` | `fn_8012776C` | 456 | 87.9 | register for the cached object (retail r28/r29 order) differs and the cache checks are folded slightly differently |
 | `ig/ig_80127b08.cpp` | `fn_80127B08` | 528 | 75.5 | the constructor zero stores are visible to mwcc, which drops the release tests that retail repeats after them; register choice also differs |
 | `rel/rel_dab4.cpp` | `fn_1_DAB4` | 456 | 69.3 | vtable calls via byte-offset casts; copy loop and 0x578 release branch in C order, same calls (69%) |
