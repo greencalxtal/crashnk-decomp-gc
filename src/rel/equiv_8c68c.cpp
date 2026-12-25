@@ -311,6 +311,7 @@ extern "C" void fn_1_8CA08(void* self) {
 
 // Retail also receives a second float argument in f2 (stored to 0x41C on the
 // no-ground path); the caller never sets it, so it is read uninitialised.
+#pragma fp_contract off
 extern "C" void fn_1_8D224(void* self, f32 unused, f32 f2) {
     if (U8(self, 0x402) != 0) {
         f32 x = F32(self, 0x410);
@@ -411,6 +412,7 @@ extern "C" void fn_1_8D224(void* self, f32 unused, f32 f2) {
         }
     }
 }
+#pragma fp_contract reset
 
 extern "C" void fn_1_8D698(void* self) {
     void* drv = PTR(self, 0x38);

@@ -80,7 +80,7 @@ void fn_1_8B920(void*, void*);
 void fn_1_8B9C8(void*);
 
 // Constructor: (this, unused, s32 id, u8 flagA, u8 flagB)
-void fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
+void* fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
     s32 kind = 6;
     if (!flagB) {
         kind = flagA ? 8 : 7;
@@ -152,6 +152,7 @@ void fn_1_8AFA0(void* self, void* unused, s32 id, u8 flagA, u8 flagB) {
         fn_1_2921D8(PTR(obj, 0x94), 0x100);
         fn_1_2319B8(lbl_1_bss_60E68, PTR(PTR(self, 0x2C), 0));
     }
+    return self;
 }
 
 // Callback for the member array at +0x1E4: resets one 12-byte element.
@@ -290,6 +291,7 @@ void fn_1_8B78C(void* obj, void* q) {
 
 // Copy the vector at +0x70 from the body at +0x94 into +0x70/+0x80 and
 // normalise +0x80 (length kept at +0x90).
+#pragma fp_contract off
 void fn_1_8B7D0(void* o) {
     void* body = PTR(o, 0x94);
     F32(o, 0x70) = F32(body, 0x70);
@@ -321,6 +323,7 @@ void fn_1_8B7D0(void* o) {
         F32(o, 0x8C) = F32(o, 0x7C);
     }
 }
+#pragma fp_contract reset
 
 // Set the body's matrix (+0x40, +0x50..+0x5C) from `m`, rebuild the
 // transform at +0xE0 and refresh the object basis vectors.
