@@ -24,7 +24,7 @@ void *fn_1_2A184C(void *arg0, u32 *arg1);
 void fn_1_236D24(void *p);
 void fn_1_236F64(void *self, unsigned index, int flags);
 void fn_1_274AA0(void *list, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s32 fn_1_2A1D28(void *);
+s32 fn_1_2A1D28(void *, void *);
 void *fn_1_2A1DE0(void *self, void *out, s32 first, s32 second, void *value);
 s32 fn_1_2A85C8(s32, s32);
 u8 fn_1_2A8A50(s32, s32 *);
@@ -34,7 +34,7 @@ void * fn_1_2A16D0(void *arg0, s16 arg1) {
     if (arg0 != NULL) {
         fn_1_2A85C8((s32)(*(s32*)((char*)(arg0)  + 0x14)), 1);
         if ((((void *)((char*)arg0 + 4)) != NULL) && (((void *)((char*)arg0 + 4)) != NULL) && (((void *)((char*)arg0 + 4)) != NULL) && ((u32) *(u32*)((char*)(arg0)  + 0x8) != 0U)) {
-            fn_1_2A1D28((void *)((char*)arg0 + 4));
+            fn_1_2A1D28((void *)((char*)arg0 + 4), *(void **)((char*)arg0 + 8));
         }
         if (arg1 > 0) {
             fn_1_236F64(arg0, 0x18, 0xD);

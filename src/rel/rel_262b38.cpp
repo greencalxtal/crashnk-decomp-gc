@@ -40,14 +40,40 @@ void* fn_1_263898(void* begin, void* end, void* pivotHolder);
 void* fn_1_263A58(void* begin, void* end, void* pivotHolder);
 void fn_1_2632EC(void* list, void* end, int one, void** item);
 void fn_1_263C48(void* begin, void* end);
-u8 fn_1_284CA0(void* a, void* b, void* c, void* d, f32 f1, f32 f2,
-               f32 f3, f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9,
-               f32 f10, f32 f11);
+u8 fn_1_284CA0(void* shape, const f32* xf, const void* halfA,
+               const void* halfB, f32 margin);  // 1 = separated
 void fn_1_28EE64(void* self);
 void fn_1_2F1884(f32* out, void* src);
 void fn_1_2F1F24(f32* out, void* a, void* b);
 void fn_1_23A1C8(void* list, void* slot, int one, void* item);
 }
+
+// Four rows of three used floats; the callees fill the first 12.
+struct Xform {
+    f32 m[16];
+
+    void set(f32 a, f32 b, f32 c, f32 d, f32 e, f32 f, f32 g, f32 h,
+             f32 i, f32 j, f32 k, f32 l) {
+        m[0] = a;
+        m[1] = b;
+        m[2] = c;
+        m[3] = d;
+        m[4] = e;
+        m[5] = f;
+        m[6] = g;
+        m[7] = h;
+        m[8] = i;
+        m[9] = j;
+        m[10] = k;
+        m[11] = l;
+    }
+} __attribute__((aligned(16)));
+
+struct BodyFlags {
+    signed char fHigh : 1;  // mask 0x80
+    signed char fMid : 1;   // mask 0x40: active
+    signed char fRest : 6;
+};
 
 struct Vec3 {
     s32 f0;
@@ -67,17 +93,15 @@ extern "C" void fn_1_2623FC(void* arg0_, void* arg1_);
 
 extern "C" void fn_1_26265C(void* arg0_);
 
+#pragma push
+#pragma use_lmw_stmw on
 extern "C" u8 fn_1_262B38(void* arg0_, void* arg1_, void* arg2_) {
-    char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     char* arg2 = (char*)arg2_;
     char* body1 = *(char**)(arg1 + 0x18);
     char* body2 = *(char**)(arg2 + 0x18);
-    if (body1 == body2) {
-        return 0;
-    }
-    if ((*(u8*)(body1 + 0x18) & 0x20) == 0 &&
-        (*(u8*)(body2 + 0x18) & 0x20) == 0) {
+    if (body1 == body2 || (!((BodyFlags*)(body1 + 0x18))->fMid &&
+                           !((BodyFlags*)(body2 + 0x18))->fMid)) {
         return 0;
     }
     u8 overlap = 0;
@@ -97,31 +121,23 @@ extern "C" u8 fn_1_262B38(void* arg0_, void* arg1_, void* arg2_) {
         void* t28 = *(void**)(arg1 + 0x1F0);
         void* t27 = *(void**)(arg2 + 0x1F0);
         if (t28 != 0 && t27 != 0) {
+            Xform copy, l110, lD0, l90, l50, l10;  // retail stack order
             fn_1_28EE64(arg1_);
             fn_1_28EE64(arg2_);
             fn_1_28EE64(arg2_);
             fn_1_28EE64(arg1_);
-            f32 l10[16];
-            fn_1_2F1884(l10, arg1 + 0x150);
-            f32 l50[12];
-            fn_1_2F1F24(l50, l10, arg2 + 0x150);
-            f32 l90[12];
-            fn_1_2F1884(l90, (char*)t28 + 0x20);
-            f32 lD0[12];
-            fn_1_2F1F24(lD0, l90, l50);
-            f32 l110[12];
-            fn_1_2F1F24(l110, lD0, (char*)t27 + 0x20);
-            f32 copy150[12];
-            for (s32 i = 0; i < 12; i++) {
-                copy150[i] = l110[i];
-            }
-            u8 res = fn_1_284CA0(t28, copy150,
-                                 (char*)t28 + 0x10, (char*)t27 + 0x10,
-                                 *(f32*)(arg0 + 0x14),
-                                 l110[9], l110[8], l110[7], l110[6],
-                                 l110[5], l110[4], l110[3], l110[2],
-                                 l110[1], l110[0]);
-            if (res == 0) {
+            fn_1_2F1884(l10.m, arg1 + 0x150);
+            fn_1_2F1F24(l50.m, l10.m, arg2 + 0x150);
+            fn_1_2F1884(l90.m, (char*)t28 + 0x20);
+            fn_1_2F1F24(lD0.m, l90.m, l50.m);
+            fn_1_2F1F24(l110.m, lD0.m, (char*)t27 + 0x20);
+            copy.set(l110.m[0], l110.m[1], l110.m[2], l110.m[3],
+                     l110.m[4], l110.m[5], l110.m[6], l110.m[7],
+                     l110.m[8], l110.m[9], l110.m[10], l110.m[11]);
+            u8 touching = fn_1_284CA0(t28, copy.m, (char*)t28 + 0x10,
+                                      (char*)t27 + 0x10,
+                                      *(f32*)((char*)arg0_ + 0x14)) == 0;
+            if (!touching) {
                 return 0;
             }
         }
@@ -131,12 +147,13 @@ extern "C" u8 fn_1_262B38(void* arg0_, void* arg1_, void* arg2_) {
                     *(u32*)(arg2 + 0x54)) == 0) {
         return 0;
     }
-    UserFn userFn = *(UserFn*)(arg0 + 0xA8);
+    UserFn userFn = *(UserFn*)((char*)arg0_ + 0xA8);
     if (userFn != 0) {
         return userFn(arg1_, arg2_);
     }
     return 1;
 }
+#pragma pop
 
 extern "C" void fn_1_262DAC(void* arg0_, void* arg1_, void* arg2_) {
     char* arg0 = (char*)arg0_;

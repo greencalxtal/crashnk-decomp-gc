@@ -26,11 +26,8 @@ void fn_1_29D604(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 f
 f64 fn_80082188(f32 x);
 
 void fn_1_29D298(void *arg0, void *arg1, void*arg2, void*arg3, void*arg4, void*arg5, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5) {
-    f32 _cspbuf32[19];
-    s32 sp28;
-    s32 sp24;
-    s32 sp20;
-    f32 sp1C;
+    f32 q[4];
+    s32 next[3];
     f32 spC;
     f32 sp8;
     f32 temp_f2;
@@ -108,9 +105,9 @@ void fn_1_29D298(void *arg0, void *arg1, void*arg2, void*arg3, void*arg4, void*a
         return;
     }
     var_r8 = 0;
-    sp20 = *(f32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x0);
-    sp24 = *(f32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x4);
-    sp28 = *(f32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x8);
+    next[0] = *(s32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x0);
+    next[1] = *(s32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x4);
+    next[2] = *(s32*)((char*)&(lbl_1_rodata_1B7A0)  + 0x8);
     if (temp_f3 > temp_f2) {
         var_r8 = 1;
     }
@@ -118,10 +115,10 @@ void fn_1_29D298(void *arg0, void *arg1, void*arg2, void*arg3, void*arg4, void*a
         var_r8 = 2;
     }
     temp_r5_2 = var_r8 * 4;
-    temp_r6 = (&sp20)[var_r8];
+    temp_r6 = next[var_r8];
     temp_r8 = (void *)((char*)arg1 + (var_r8 * 0x10));
     temp_r0 = temp_r6 * 4;
-    temp_r12 = (&sp20)[temp_r6];
+    temp_r12 = next[temp_r6];
     temp_r6_2 = (void *)((char*)arg1 + (temp_r6 * 0x10));
     temp_r7 = temp_r12 * 4;
     temp_r4 = (void *)((char*)arg1 + (temp_r12 * 0x10));
@@ -160,14 +157,14 @@ void fn_1_29D298(void *arg0, void *arg1, void*arg2, void*arg3, void*arg4, void*a
         }
     }
     temp_f7_2 = 0.5f / var_f6_2;
-    (&*( f32 *)((char*)_cspbuf32 + 0)[0])[var_r8] = 0.5f * var_f6_2;
-    sp1C = temp_f7_2 * (*(f32 *)((char *)temp_r6_2 + temp_r7) - *(f32 *)((char *)temp_r4 + temp_r0));
-    (&*( f32 *)((char*)_cspbuf32 + 0)[0])[temp_r6] = temp_f7_2 * (*(f32 *)((char *)temp_r8 + temp_r0) + *(f32 *)((char *)temp_r6_2 + temp_r5_2));
-    (&*( f32 *)((char*)_cspbuf32 + 0)[0])[temp_r12] = temp_f7_2 * (*(f32 *)((char *)temp_r8 + temp_r7) + *(f32 *)((char *)temp_r4 + temp_r5_2));
-    *(f32 *)((char *)arg0 + 0x0) = *(f32 *)((char *)_cspbuf32 + 0);
-    *(f32*)((char*)(arg0)  + 0x4) = *( f32 *)((char*)_cspbuf32 + 4);
-    *(f32*)((char*)(arg0)  + 0x8) = *( f32 *)((char*)_cspbuf32 + 8);
-    *(f32*)((char*)(arg0)  + 0xc) = sp1C;
+    q[var_r8] = 0.5f * var_f6_2;
+    q[3] = temp_f7_2 * (*(f32 *)((char *)temp_r6_2 + temp_r7) - *(f32 *)((char *)temp_r4 + temp_r0));
+    q[temp_r6] = temp_f7_2 * (*(f32 *)((char *)temp_r8 + temp_r0) + *(f32 *)((char *)temp_r6_2 + temp_r5_2));
+    q[temp_r12] = temp_f7_2 * (*(f32 *)((char *)temp_r8 + temp_r7) + *(f32 *)((char *)temp_r4 + temp_r5_2));
+    *(f32 *)((char *)arg0 + 0x0) = q[0];
+    *(f32*)((char*)(arg0)  + 0x4) = q[1];
+    *(f32*)((char*)(arg0)  + 0x8) = q[2];
+    *(f32*)((char*)(arg0)  + 0xc) = q[3];
 }
 void fn_1_29D604(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7, f32 farg8) {
     f32 sp10;

@@ -47,8 +47,7 @@ void fn_1_2AB95C(void *arg0, f32 farg0) {
 }
 void fn_1_2AB974(s32 *arg0, s32 *arg1, s32 *arg2) {
     f32 _cspbuf32[29];
-    s32 sp3C;
-    s32 sp38;
+    struct { s32 cap; s32 count; s32 *data; } vec;
     s32 spC;
     s32 sp8;
     s32 *temp_r10;
@@ -59,35 +58,35 @@ void fn_1_2AB974(s32 *arg0, s32 *arg1, s32 *arg2) {
     u32 var_ctr;
 
     var_r3 = &spC;
-    temp_r4 = (s32) (arg1 - arg0) / 4;
+    temp_r4 = (arg1 - arg0);
     spC = temp_r4;
-    temp_r0 = (s32) (arg2 - arg1) / 4;
+    temp_r0 = (arg2 - arg1);
     sp8 = temp_r0;
     if (temp_r0 < temp_r4) {
         var_r3 = &sp8;
     }
     fn_1_2ABB00((s32 **)((char *)_cspbuf32), *var_r3);
-    sp38 = *(s32 *)((char *)_cspbuf32 + 4);
+    vec.cap = *(s32 *)((char *)_cspbuf32 + 4);
     temp_r10 = (s32 *)((char *)(*(s32 **)((char *)_cspbuf32 + 0)) + *(s32 *)((char *)_cspbuf32 + 4) * 4);
-    *(void **)((char *)_cspbuf32 + 48) = *(void **)((char *)_cspbuf32 + 0);
-    sp3C = 0;
+    vec.data = *(s32 **)((char *)_cspbuf32 + 0);
+    vec.count = 0;
     *(void **)((char *)_cspbuf32 + 8) = temp_r10;
-    *( void* *)((char*)_cspbuf32 + 12) = &sp38;
+    *( void* *)((char*)_cspbuf32 + 12) = &vec;
     *(void **)((char *)_cspbuf32 + 16) = temp_r10;
-    *( void* *)((char*)_cspbuf32 + 20) = &sp38;
+    *( void* *)((char*)_cspbuf32 + 20) = &vec;
     *(void **)((char *)_cspbuf32 + 24) = *(void **)((char *)_cspbuf32 + 0);
-    *( void* *)((char*)_cspbuf32 + 28) = &sp38;
+    *( void* *)((char*)_cspbuf32 + 28) = &vec;
     *(void **)((char *)_cspbuf32 + 32) = *(void **)((char *)_cspbuf32 + 0);
-    *( void* *)((char*)_cspbuf32 + 36) = &sp38;
+    *( void* *)((char*)_cspbuf32 + 36) = &vec;
     fn_1_2ABB94(arg0, arg1, arg2, spC, sp8, (s32 **)((char *)_cspbuf32 + 32), (s32 **)((char *)_cspbuf32 + 16));
-    temp_r4_2 = (s32 *)((char *)(*(s32 **)((char *)_cspbuf32 + 48)) + sp3C * 4);
-    var_ctr = (((u32)temp_r4_2 + 3) - (u32)*(s32 **)((char *)_cspbuf32 + 48)) >> 2;
-    if (*(s32 **)((char *)_cspbuf32 + 48) < temp_r4_2) {
+    temp_r4_2 = (s32 *)((char *)(vec.data) + vec.count * 4);
+    var_ctr = (((u32)temp_r4_2 + 3) - (u32)vec.data) >> 2;
+    if (vec.data < temp_r4_2) {
         do {
             var_ctr -= 1;
         } while (var_ctr != 0);
     }
-    fn_80006B40(*(void **)((char *)_cspbuf32 + 48));
+    fn_80006B40(vec.data);
 }
 void * fn_1_2ABA84(void *arg0, s16 arg1) {
     u32 temp_r3;
@@ -167,7 +166,7 @@ loop_9:
             temp_r7 = *(s32 **)((char*)(temp_r1)  + 0x58);
             *(void**)((char*)(temp_r1)  + 0x18) = temp_r7;
             *(void**)((char*)(temp_r1)  + 0x1c) = temp_r6;
-            if ((s32) ((s32) (temp_r7 - *(void**)((char*)(temp_r6)  + 0x8)) / 4) < (s32) *(u32*)((char*)(temp_r6)  + 0x4)) {
+            if ((s32) ((s32) ((char*)temp_r7 - *(char**)((char*)(temp_r6)  + 0x8)) / 4) < (s32) *(u32*)((char*)(temp_r6)  + 0x4)) {
                 *temp_r7 = *var_r10;
             } else {
                 if (temp_r7 != NULL) {
@@ -204,7 +203,7 @@ loop_15:
             *(void**)((char*)(temp_r1)  + 0x28) = temp_r4_2;
             *(void **)((char *)temp_r1 + 0x2C) = *(void **)((char *)temp_r1 + 0x4C);
             var_r5 = (s32 *)((char*)(s32 *)((char*)var_r5 - 4));
-            *(u32*)((char*)(var_r5)  - 0x4) = (s32) *(u32*)((char*)(temp_r4)  - 0x4);
+            *var_r5 = *(s32*)((char*)(temp_r4)  - 0x4);
             goto loop_15;
         }
         return var_r5;
@@ -219,7 +218,7 @@ loop_25:
             temp_r7_2 = *(s32 **)((char*)(temp_r1)  + 0x40);
             *(void**)((char*)(temp_r1)  + 0x10) = temp_r7_2;
             *(void**)((char*)(temp_r1)  + 0x14) = temp_r6_3;
-            if ((s32) ((s32) (temp_r7_2 - *(void**)((char*)(temp_r6_3)  + 0x8)) / 4) < (s32) *(u32*)((char*)(temp_r6_3)  + 0x4)) {
+            if ((s32) ((s32) ((char*)temp_r7_2 - *(char**)((char*)(temp_r6_3)  + 0x8)) / 4) < (s32) *(u32*)((char*)(temp_r6_3)  + 0x4)) {
                 *temp_r7_2 = *var_r10_2;
             } else {
                 if (temp_r7_2 != NULL) {
@@ -240,7 +239,7 @@ loop_28:
             temp_r0_3 = *(u32*)((char*)(var_r4)  - 0x4);
             var_r4 = (s32 *)((char*)(s32 *)((char*)var_r4 - 4));
             var_r5 = (s32 *)((char*)(s32 *)((char*)var_r5 - 4));
-            *(u32*)((char*)(var_r5)  - 0x4) = temp_r0_3;
+            *var_r5 = temp_r0_3;
             goto loop_28;
         }
         var_r3 = arg0;
@@ -260,8 +259,7 @@ loop_31:
         }
         return var_r3;
     }
-    *(u8 *)((char *)temp_r1 + 0xC) = *(u8 *)((char *)temp_r1 + 0x8);
-    fn_1_2ABE4C(arg0, var_r3, temp_r7_3);
+    fn_1_2ABE4C(arg0, arg1, arg2);
     return &arg0[arg4];
 }
 void fn_1_2ABE4C(s32 *arg0, s32 *arg1, s32 *arg2) {

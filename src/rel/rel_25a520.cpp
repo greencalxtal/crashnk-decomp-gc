@@ -286,6 +286,6 @@ extern "C" void fn_1_25AB1C(void* arg0_, void* arg1_) {
         *(f32*)(buf + 0x10) = div;
         *(f32*)(buf + 0x14) = y;
         *(f32*)(buf + 0x18) = y + f64v;
-        fn_1_2A0A28(*(char**)(arg0 + 0x1C), buf + 8, 0);
+        fn_1_2A0A28(*(char**)*(char**)(arg0 + 0x1C), buf + 8, 0);
     }
 }

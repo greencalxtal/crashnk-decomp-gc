@@ -67,7 +67,7 @@ struct GIter {
 typedef void (*Slot3Fn)(void* self);
 
 extern "C" {
-s32 fn_1_25D990(void* arg0, void* arg1, s32 arg3);
+s32 fn_1_25D990(void* arg0, void* arg1, void* arg2, s32 arg3);
 void fn_1_25DA3C(Grid* arg0);
 void fn_1_25DBEC(Grid* arg0);
 void fn_1_25DCB0(Grid* arg0, void* params);
@@ -82,7 +82,7 @@ void fn_1_25E728(GIter* out, Grid* arg1, u32 arg2);
 void fn_1_25E7D4(Grid* arg0, GIter* arg1, GIter* arg2);
 void fn_1_25E980(Deque* arg0, WIter* arg1, WIter* arg2);
 void fn_1_25EBF4(WIter* out, Deque* arg1, WIter* arg2, WIter* arg3);
-void fn_1_25EEC4(WIter* arg0, u32 arg1, u32* arg2, Deque* arg3);
+void fn_1_25EEC4(Deque* arg3, WIter* arg0, u32 arg1, u32* arg2);
 void fn_1_25F7DC(Deque* arg0, u32** arg1);
 u32 fn_1_25FA44(void);
 void* fn_1_236CD0(s32 size, s32 align);
@@ -137,7 +137,7 @@ static inline void iterDec(WIter* it) {
     it->cur -= 1;
 }
 
-extern "C" s32 fn_1_25D990(void* arg0_, void* arg1_, s32 arg3) {
+extern "C" s32 fn_1_25D990(void* arg0_, void* arg1_, void* arg2_, s32 arg3) {
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     if (arg3 == 1) {
@@ -353,7 +353,7 @@ extern "C" void fn_1_25E2F4(Deque* arg0, u32 arg1, s32 arg2) {
     if (arg1 > arg0->used) {
         WIter endIt = iterAt(arg0, arg0->used);
         s32 val = arg2;
-        fn_1_25EEC4(&endIt, arg1 - arg0->used, (u32*)&val, arg0);
+        fn_1_25EEC4(arg0, &endIt, arg1 - arg0->used, (u32*)&val);
         return;
     }
     if (arg1 < arg0->used) {
@@ -381,7 +381,7 @@ extern "C" u8 fn_1_25E49C(Grid* arg0, s32 arg1, Deque* arg2, s32* arg3,
         *fn_1_249F9C(&arg0->inner, arg0->inner.used - 1) = chunk;
         fn_1_25F7DC(&arg0->inner, &chunk);
         *arg3 += 1;
-        if (remaining > (s32)arg0->chunkElems) {
+        if ((u32)remaining > arg0->chunkElems) {
             remaining -= (s32)arg0->chunkElems;
             continue;
         }
@@ -508,7 +508,7 @@ extern "C" void fn_1_25EBF4(WIter* out, Deque* arg1, WIter* arg2, WIter* arg3) {
     *out = *arg2;
 }
 
-extern "C" void fn_1_25EEC4(WIter* arg0, u32 arg1, u32* arg2, Deque* arg3) {
+extern "C" void fn_1_25EEC4(Deque* arg3, WIter* arg0, u32 arg1, u32* arg2) {
     if (arg1 != 0) {
         u32 maxSize = fn_1_25FA44();
         if (arg1 > maxSize || arg3->used > maxSize - arg1) {

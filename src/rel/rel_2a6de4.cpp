@@ -18,7 +18,7 @@ extern float __float_epsilon;
 extern float __float_max;
 extern float __float_min;
 void fn_1_2A6DE4(void);
-void fn_1_2A6D18(void *arg0);
+void * fn_1_2A6D18(void *arg0);
 void *fn_1_2A6D80(void *self, short flags);
 void __register_global_object(void *object, void *dtor, void *node);
 
@@ -26,8 +26,7 @@ void fn_1_2A6DE4(void) {
     *(f32 *)((char *)&lbl_1_bss_67040 + 0x0) = __float_epsilon;
     *(f32 *)((char *)&lbl_1_bss_67040 + 0x4) = __float_max;
     *(f32 *)((char *)&lbl_1_bss_67040 + 0x8) = __float_min;
-    fn_1_2A6D18((void *)((char *)&lbl_1_bss_67040 + 0x18));
-    __register_global_object((void *)((char *)&lbl_1_bss_67040 + 0x18), (void *)fn_1_2A6D80,
+    __register_global_object(fn_1_2A6D18((void *)((char *)&lbl_1_bss_67040 + 0x18)), (void *)fn_1_2A6D80,
                              (void *)((char *)&lbl_1_bss_67040 + 0xC));
 }
 

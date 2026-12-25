@@ -31,7 +31,7 @@ extern "C" Obj28FDD8* fn_1_28FDD8(Obj28FDD8* self, short flags) {
     }
     self->vt = &lbl_1_data_369A4;
     fn_1_2A6B1C(self, 1);
-    for (int i = 0; i < self->count28c; i++) {
+    for (unsigned i = 0; i < (unsigned)self->count28c; i++) {
         void* p = self->items290[i];
         if (p != 0) {
             ((void (**)(void*, int))(*(void**)p))[2](p, 1);

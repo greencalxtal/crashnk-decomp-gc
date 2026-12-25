@@ -5,6 +5,8 @@
 // scaled result (by 1/dt) goes to +0x1F0, then fn_1_290890 runs.
 
 typedef float Mtx34[3][4];
+struct MtxBits { unsigned w[12]; };
+static inline void CopyMtx(void* dst, const void* src) { *(MtxBits*)dst = *(const MtxBits*)src; }
 
 struct Hk787Motion {
     void* vt;               // 0x000
@@ -69,8 +71,8 @@ extern "C" void fn_1_28FF3C(Hk787Motion* self, const Mtx34 in) {
     if (self->dt == lbl_1_rodata_1B060) {
         return;
     }
-    fn_1_2396A0(self->cur, in, sizeof(Mtx34));
-    fn_1_2396A0(self->prev, self->cur, sizeof(Mtx34));
+    CopyMtx(self->cur, in);
+    CopyMtx(self->prev, self->cur);
     if (self->cur[0][0] == lbl_1_rodata_1B060 || self->cur[1][1] == lbl_1_rodata_1B060 ||
         self->cur[2][2] == lbl_1_rodata_1B060) {
         // Zero diagonal: diagonal of reciprocals of the input diagonal, zero
@@ -82,8 +84,8 @@ extern "C" void fn_1_28FF3C(Hk787Motion* self, const Mtx34 in) {
     } else {
         fn_1_2F1188(self->cur);
         if (!AllFinite3x3(self->cur)) {
-            fn_1_2396A0(self->prev, lbl_1_bss_68BC0, sizeof(Mtx34));
-            fn_1_2396A0(self->cur, lbl_1_bss_68BC0, sizeof(Mtx34));
+            CopyMtx(self->prev, lbl_1_bss_68BC0);
+            CopyMtx(self->cur, self->prev);
         }
     }
     // shortcut: retail copies uninitialised stack words into the translation
@@ -95,6 +97,8 @@ extern "C" void fn_1_28FF3C(Hk787Motion* self, const Mtx34 in) {
             scaled[r][c] = self->cur[r][c] * inv;
         }
     }
-    fn_1_2396A0(self->vel34, scaled, sizeof(Mtx34));
+    Mtx34 tmp;
+    fn_1_2396A0(tmp, scaled, sizeof(Mtx34));
+    CopyMtx(self->vel34, tmp);
     fn_1_290890(self);
 }

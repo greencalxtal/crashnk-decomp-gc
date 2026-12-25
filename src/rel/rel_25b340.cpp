@@ -91,10 +91,10 @@ extern "C" u8 fn_1_25B50C(void* arg0_, void* arg1_) {
         return 0;
     }
     if (*(u8*)(arg0 + 0x5C) != 0) {
-        s32 flag1 = (f32)(*(s32*)(arg0 + 0x48) - *(s32*)(arg1 + 0)) +
+        s32 flag1 = (f32)(*(s32*)(arg1 + 0) - *(s32*)(arg0 + 0x48)) +
                         (*(f32*)(arg1 + 4) - *(f32*)(arg0 + 0x4C)) >
                     *(f32*)(arg0 + 0x44);
-        s32 flag2 = (f32)(*(s32*)(arg0 + 0x54) - *(s32*)(arg1 + 0)) +
+        s32 flag2 = (f32)(*(s32*)(arg1 + 0) - *(s32*)(arg0 + 0x54)) +
                         (*(f32*)(arg1 + 4) - *(f32*)(arg0 + 0x58)) >
                     *(f32*)(arg0 + 0x50);
         if (flag1 == 0 && flag2 == 0) {
@@ -130,7 +130,7 @@ extern "C" u8 fn_1_25B50C(void* arg0_, void* arg1_) {
     s32 count = *(s32*)(arg0 + 0x3C);
     for (s32 i = 0; i < count; i++) {
         void* entry = *(void**)(*(char**)(arg0 + 0x40) + i * 4);
-        if ((*(u8*)((char*)entry + 0x18) & 0x20) != 0) {
+        if ((*(u8*)((char*)entry + 0x18) & 0x40) != 0) {
             *(u8*)(arg0 + 0x5C) = 1;
             for (s32 j = 0; j < count; j++) {
                 void* e2 = *(void**)(*(char**)(arg0 + 0x40) + j * 4);

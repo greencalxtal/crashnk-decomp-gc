@@ -140,9 +140,10 @@ extern "C" void fn_1_28EE64(void* arg0_) {
     f32 local10[12];
     f32 local50[12];
     s32 i;
-    do {
-        token = *(s32*)(*(char**)(arg0 + 0x18) + 0x294);
-    } while (*(s32*)(arg0 + 0x13C) == token);
+    token = *(s32*)(*(char**)(arg0 + 0x18) + 0x294);
+    if (*(s32*)(arg0 + 0x13C) == token) {
+        return;
+    }
     *(s32*)(arg0 + 0x13C) = token;
     fn_1_2F1F24(local90, *(void**)(arg0 + 0xE0), arg0 + 0x60);
     for (i = 0; i < 12; i++) {

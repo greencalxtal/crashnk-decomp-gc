@@ -11,9 +11,9 @@ void fn_1_269AC(char* self, char* a) {
     *(int*)(a + 4) = *(int*)(*(char**)(a + 4));
     while (1) {
         int next;
-        fn_1_269A0(&next, *(char**)self);
+        fn_1_269A0(&next, *(char**)a);
         int cur = *(int*)(a + 4);
-        if (!(next > cur))
+        if (next == cur)
             break;
         char* node = (char*)cur;
         char* info = *(char**)(node + 8);
@@ -39,7 +39,7 @@ void fn_1_269AC(char* self, char* a) {
             int nxt;
             fn_1_269A0(&nxt, list);
             if (node == (char*)nxt)
-                break;
+                continue;
             char* prev = *(char**)(list + 8);
             char* cur = node;
             node = *(char**)(node + 0);
@@ -53,7 +53,7 @@ void fn_1_269AC(char* self, char* a) {
             *(char**)(*(char**)(list + 0xC) + 4) = cur;
             *(char**)(list + 0xC) = cur;
             *(int*)(list + 0x14) = *(int*)(list + 0x14) - 1;
-            break;
+            continue;
         }
         node = *(char**)(node + 0);
     }

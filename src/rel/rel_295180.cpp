@@ -647,7 +647,7 @@ u32 fn_1_2960C8(void *arg0, void *arg1) {
     fn_1_2F1DAC(buf, (void *)((char *)arg0 + 0xA0), arg1);
     f32 sum = buf[1] * buf[1] + buf[0] * buf[0] + buf[2] * buf[2];
     f32 bound = *(f32 *)((char *)arg0 + 0x1E0);
-    return sum > bound * bound ? 1 : 0;
+    return sum < bound * bound ? 1 : 0;
 }
 
 }

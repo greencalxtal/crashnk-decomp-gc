@@ -40,7 +40,7 @@ char *strcpy(char *dst, const char *src);
 void * fn_1_2A3A38(void *arg0, void *arg1, void *arg2) {
     f64 temp_f0;
     f64 temp_f1;
-    u32 temp_r10;
+    s32 temp_r10;
     u32 temp_r9;
     u32 var_ctr;
     u32 var_ctr_2;
@@ -52,7 +52,7 @@ void * fn_1_2A3A38(void *arg0, void *arg1, void *arg2) {
         return arg1;
     }
     temp_r9 = (u32)*(void **)((char *)arg0 + 0x8) + (*(u32 *)((char *)arg0 + 0x4) * 0x90);
-    temp_r10 = (temp_r9 - (u32)arg2) / 144;
+    temp_r10 = (s32)(temp_r9 - (u32)arg2) / 144;
     if (temp_r10 != 0) {
         var_r7 = arg2;
         var_r8 = arg1;
@@ -60,7 +60,7 @@ void * fn_1_2A3A38(void *arg0, void *arg1, void *arg2) {
         if ((u32)var_r7 < temp_r9) {
             do {
                 *(f64*)((char*)(var_r8)  + 0x0) = (f64) *(f64*)((char*)(var_r7)  + 0x0);
-                *(f64*)((char*)(var_r8)  + 0x8) = (f64) *(f32*)((char*)(var_r7)  + 0x8);
+                *(f64*)((char*)(var_r8)  + 0x8) = (f64) *(f64*)((char*)(var_r7)  + 0x8);
                 *(f64*)((char*)(var_r8)  + 0x10) = (f64) *(f64*)((char*)(var_r7)  + 0x10);
                 *(f64*)((char*)(var_r8)  + 0x18) = (f64) *(f64*)((char*)(var_r7)  + 0x18);
                 *(f64*)((char*)(var_r8)  + 0x20) = (f64) *(f64*)((char*)(var_r7)  + 0x20);
@@ -78,8 +78,8 @@ void * fn_1_2A3A38(void *arg0, void *arg1, void *arg2) {
                 temp_f1 = *(f64*)((char*)(var_r7)  + 0x80);
                 temp_f0 = *(f64*)((char*)(var_r7)  + 0x88);
                 var_r7 = (void *)((char*)(void *)((char*)var_r7 + 0x90));
-                *(f32*)((char*)(var_r8)  + 0x80) = temp_f1;
-                *(f32*)((char*)(var_r8)  + 0x88) = temp_f0;
+                *(f64*)((char*)(var_r8)  + 0x80) = temp_f1;
+                *(f64*)((char*)(var_r8)  + 0x88) = temp_f0;
                 var_r8 = (void *)((char*)(void *)((char*)var_r8 + 0x90));
                 var_ctr -= 1;
             } while (var_ctr != 0);
@@ -92,7 +92,7 @@ void * fn_1_2A3A38(void *arg0, void *arg1, void *arg2) {
             var_ctr_2 -= 1;
         } while (var_ctr_2 != 0);
     }
-    *(u32 *)((char *)arg0 + 0x4) = *(u32 *)((char *)arg0 + 0x4) - (((u32)arg2 - (u32)arg1) / 144);
+    *(u32 *)((char *)arg0 + 0x4) = *(u32 *)((char *)arg0 + 0x4) - ((s32)((u32)arg2 - (u32)arg1) / 144);
     return arg1;
 }
 void fn_1_2A3B90(void *arg0, void *arg1, u32 arg2, void *arg3) {

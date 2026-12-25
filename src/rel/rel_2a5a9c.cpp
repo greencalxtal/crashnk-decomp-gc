@@ -31,8 +31,8 @@ void * fn_1_2A4210(void *arg0);
 void * fn_1_2A425C(void *arg0, s16 arg1);
 void fn_1_2A42F8(void *arg0, void *arg1);
 s32 fn_1_2A6354(void *, s32);
-s32 fn_1_2A63B4(s32, s32, s32);
-s32 fn_1_2A65BC(s32, s32, void*, s32);
+void * fn_1_2A63B4(void *, void *, void *);
+void fn_1_2A65BC(void *, void *, u32, void *);
 s32 fn_1_2F1188(f32 *);
 
 void * fn_1_2A5A9C(void *arg0) {
@@ -345,20 +345,19 @@ void fn_1_2A5D58(void *arg0, void *arg1, void *arg2, void *arg3, f32 farg0, f32 
     *(f32*)((char*)(arg0)  + 0x8) = (f32) (temp_f29_2 + (var_f27 * temp_f8));
 }
 void fn_1_2A62E4(void *arg0, u32 arg1) {
-    f32 _spbuf32[17];
-    s32 temp_r6;
-    s32 temp_r7;
+    f32 _spbuf32[12];
     u32 temp_r5;
+    char *temp_r7;
 
     temp_r5 = *(u32*)((char*)(arg0)  + 0x4);
     if (arg1 > temp_r5) {
-        temp_r7 = *(u32*)((char*)(arg0)  + 0x8);
-        fn_1_2A65BC(temp_r7 + (temp_r5 * 0x30), arg1 - temp_r5, &*( f32 *)((char*)_spbuf32 + 0), temp_r7);
+        temp_r7 = *(char **)((char*)(arg0)  + 0x8);
+        fn_1_2A65BC(arg0, temp_r7 + (temp_r5 * 0x30), arg1 - temp_r5, _spbuf32);
         return;
     }
     if (arg1 < temp_r5) {
-        temp_r6 = *(u32*)((char*)(arg0)  + 0x8);
-        fn_1_2A63B4(temp_r6 + (arg1 * 0x30), temp_r6 + (temp_r5 * 0x30), temp_r6);
+        temp_r7 = *(char **)((char*)(arg0)  + 0x8);
+        fn_1_2A63B4(arg0, temp_r7 + (arg1 * 0x30), temp_r7 + (temp_r5 * 0x30));
     }
 }
 

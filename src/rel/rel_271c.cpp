@@ -95,9 +95,9 @@ void* fn_1_3EFB8();
 void* fn_1_AE5EC(s32 id);
 void fn_1_4E0E8();
 void fn_1_1C886C();
-void fn_1_6665C(BootMgr*);
-void fn_1_7BEB4(BootMgr*);
-void fn_1_758EC(BootMgr*);
+void fn_1_6665C(void*);
+void fn_1_7BEB4(void*);
+void fn_1_758EC(void*);
 void fn_1_E4E48(void* obj);
 void fn_1_10FD40(void* obj);
 void fn_1_F8E48(void* obj);
@@ -250,9 +250,9 @@ extern "C" void fn_1_2D1C(BootMgr* mgr) {
     REG(b310, pool, mgr->_60, mgr->_60);
     if (lbl_1_bss_28B0->flag80) {
         if (lbl_1_bss_27C0->kind == 0 && lbl_1_bss_27C0->sub == 4)
-            fn_1_6665C(mgr);
-        fn_1_7BEB4(mgr);
-        fn_1_758EC(mgr);
+            fn_1_6665C(pool);
+        fn_1_7BEB4(pool);
+        fn_1_758EC(pool);
         REG0(D(0x690), pool);
         fn_1_13A2DC(b210, 0x100, D(0x6A8), fn_1_AE5EC(lbl_1_bss_27C0->name));
         REG1(b210, pool);

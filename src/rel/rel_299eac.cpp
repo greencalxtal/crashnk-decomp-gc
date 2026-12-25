@@ -129,35 +129,34 @@ loop_10:
     }
 }
 s32 fn_1_29A0C4(void *arg0) {
-    f32 _cspbuf32[52];
-    f32 sp8;
+    f32 buf[40];
 
-    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 8, 5, &sp8, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
-    *(f32*)((char*)(arg0)  + 0x10) = sp8;
-    *(f32*)((char*)(arg0)  + 0x14) = *( f32 *)((char*)_cspbuf32 + 0);
-    *(f32*)((char*)(arg0)  + 0x18) = *( f32 *)((char*)_cspbuf32 + 4);
-    *(f32*)((char*)(arg0)  + 0x1c) = *( f32 *)((char*)_cspbuf32 + 8);
-    *(f32*)((char*)(arg0)  + 0x20) = *( f32 *)((char*)_cspbuf32 + 12);
-    *(f32*)((char*)(arg0)  + 0x30) = *( f32 *)((char*)_cspbuf32 + 28);
-    *(f32*)((char*)(arg0)  + 0x34) = *( f32 *)((char*)_cspbuf32 + 32);
-    *(f32*)((char*)(arg0)  + 0x38) = *( f32 *)((char*)_cspbuf32 + 36);
-    *(f32*)((char*)(arg0)  + 0x3c) = *( f32 *)((char*)_cspbuf32 + 40);
-    *(f32*)((char*)(arg0)  + 0x40) = *( f32 *)((char*)_cspbuf32 + 44);
-    *(f32*)((char*)(arg0)  + 0x50) = *( f32 *)((char*)_cspbuf32 + 60);
-    *(f32*)((char*)(arg0)  + 0x54) = *( f32 *)((char*)_cspbuf32 + 64);
-    *(f32*)((char*)(arg0)  + 0x58) = *( f32 *)((char*)_cspbuf32 + 68);
-    *(f32*)((char*)(arg0)  + 0x5c) = *( f32 *)((char*)_cspbuf32 + 72);
-    *(f32*)((char*)(arg0)  + 0x60) = *( f32 *)((char*)_cspbuf32 + 76);
-    *(f32*)((char*)(arg0)  + 0x70) = *( f32 *)((char*)_cspbuf32 + 92);
-    *(f32*)((char*)(arg0)  + 0x74) = *( f32 *)((char*)_cspbuf32 + 96);
-    *(f32*)((char*)(arg0)  + 0x78) = *( f32 *)((char*)_cspbuf32 + 100);
-    *(f32*)((char*)(arg0)  + 0x7c) = *( f32 *)((char*)_cspbuf32 + 104);
-    *(f32*)((char*)(arg0)  + 0x80) = *( f32 *)((char*)_cspbuf32 + 108);
-    *(f32*)((char*)(arg0)  + 0x90) = *( f32 *)((char*)_cspbuf32 + 124);
-    *(f32*)((char*)(arg0)  + 0x94) = *( f32 *)((char*)_cspbuf32 + 128);
-    *(f32*)((char*)(arg0)  + 0x98) = *( f32 *)((char*)_cspbuf32 + 132);
-    *(f32*)((char*)(arg0)  + 0x9c) = *( f32 *)((char*)_cspbuf32 + 136);
-    *(f32*)((char*)(arg0)  + 0xa0) = *( f32 *)((char*)_cspbuf32 + 140);
+    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 8, 5, buf, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    *(f32*)((char*)(arg0)  + 0x10) = buf[0];
+    *(f32*)((char*)(arg0)  + 0x14) = buf[1];
+    *(f32*)((char*)(arg0)  + 0x18) = buf[2];
+    *(f32*)((char*)(arg0)  + 0x1c) = buf[3];
+    *(f32*)((char*)(arg0)  + 0x20) = buf[4];
+    *(f32*)((char*)(arg0)  + 0x30) = buf[8];
+    *(f32*)((char*)(arg0)  + 0x34) = buf[9];
+    *(f32*)((char*)(arg0)  + 0x38) = buf[10];
+    *(f32*)((char*)(arg0)  + 0x3c) = buf[11];
+    *(f32*)((char*)(arg0)  + 0x40) = buf[12];
+    *(f32*)((char*)(arg0)  + 0x50) = buf[16];
+    *(f32*)((char*)(arg0)  + 0x54) = buf[17];
+    *(f32*)((char*)(arg0)  + 0x58) = buf[18];
+    *(f32*)((char*)(arg0)  + 0x5c) = buf[19];
+    *(f32*)((char*)(arg0)  + 0x60) = buf[20];
+    *(f32*)((char*)(arg0)  + 0x70) = buf[24];
+    *(f32*)((char*)(arg0)  + 0x74) = buf[25];
+    *(f32*)((char*)(arg0)  + 0x78) = buf[26];
+    *(f32*)((char*)(arg0)  + 0x7c) = buf[27];
+    *(f32*)((char*)(arg0)  + 0x80) = buf[28];
+    *(f32*)((char*)(arg0)  + 0x90) = buf[32];
+    *(f32*)((char*)(arg0)  + 0x94) = buf[33];
+    *(f32*)((char*)(arg0)  + 0x98) = buf[34];
+    *(f32*)((char*)(arg0)  + 0x9c) = buf[35];
+    *(f32*)((char*)(arg0)  + 0xa0) = buf[36];
     return 0;
 }
 void fn_1_29A1CC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, void*arg4, void*arg5, void*arg6, void*arg7, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
@@ -422,26 +421,25 @@ loop_35:
     }
 }
 s32 fn_1_29A4F0(void *arg0) {
-    f32 _cspbuf32[31];
-    f32 sp8;
+    f32 buf[16];
 
-    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 4, 4, &sp8, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
-    *(f32*)((char*)(arg0)  + 0x10) = sp8;
-    *(f32*)((char*)(arg0)  + 0x14) = *( f32 *)((char*)_cspbuf32 + 0);
-    *(f32*)((char*)(arg0)  + 0x18) = *( f32 *)((char*)_cspbuf32 + 4);
-    *(f32*)((char*)(arg0)  + 0x1c) = *( f32 *)((char*)_cspbuf32 + 8);
-    *(f32*)((char*)(arg0)  + 0x20) = *( f32 *)((char*)_cspbuf32 + 12);
-    *(f32*)((char*)(arg0)  + 0x24) = *( f32 *)((char*)_cspbuf32 + 16);
-    *(f32*)((char*)(arg0)  + 0x28) = *( f32 *)((char*)_cspbuf32 + 20);
-    *(f32*)((char*)(arg0)  + 0x2c) = *( f32 *)((char*)_cspbuf32 + 24);
-    *(f32*)((char*)(arg0)  + 0x30) = *( f32 *)((char*)_cspbuf32 + 28);
-    *(f32*)((char*)(arg0)  + 0x34) = *( f32 *)((char*)_cspbuf32 + 32);
-    *(f32*)((char*)(arg0)  + 0x38) = *( f32 *)((char*)_cspbuf32 + 36);
-    *(f32*)((char*)(arg0)  + 0x3c) = *( f32 *)((char*)_cspbuf32 + 40);
-    *(f32*)((char*)(arg0)  + 0x40) = *( f32 *)((char*)_cspbuf32 + 44);
-    *(f32*)((char*)(arg0)  + 0x44) = *( f32 *)((char*)_cspbuf32 + 48);
-    *(f32*)((char*)(arg0)  + 0x48) = *( f32 *)((char*)_cspbuf32 + 52);
-    *(f32*)((char*)(arg0)  + 0x4c) = *( f32 *)((char*)_cspbuf32 + 56);
+    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 4, 4, buf, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    *(f32*)((char*)(arg0)  + 0x10) = buf[0];
+    *(f32*)((char*)(arg0)  + 0x14) = buf[1];
+    *(f32*)((char*)(arg0)  + 0x18) = buf[2];
+    *(f32*)((char*)(arg0)  + 0x1c) = buf[3];
+    *(f32*)((char*)(arg0)  + 0x20) = buf[4];
+    *(f32*)((char*)(arg0)  + 0x24) = buf[5];
+    *(f32*)((char*)(arg0)  + 0x28) = buf[6];
+    *(f32*)((char*)(arg0)  + 0x2c) = buf[7];
+    *(f32*)((char*)(arg0)  + 0x30) = buf[8];
+    *(f32*)((char*)(arg0)  + 0x34) = buf[9];
+    *(f32*)((char*)(arg0)  + 0x38) = buf[10];
+    *(f32*)((char*)(arg0)  + 0x3c) = buf[11];
+    *(f32*)((char*)(arg0)  + 0x40) = buf[12];
+    *(f32*)((char*)(arg0)  + 0x44) = buf[13];
+    *(f32*)((char*)(arg0)  + 0x48) = buf[14];
+    *(f32*)((char*)(arg0)  + 0x4c) = buf[15];
     return 0;
 }
 s32 fn_1_29A5B0(void *arg0, f32 farg0) {
