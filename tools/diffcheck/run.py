@@ -414,6 +414,17 @@ def narrow_returns(path, names):
     return out
 
 
+def declared_noargs(path, names):
+    """names our source declares or defines without parameters.
+    shortcut: the unit's own source only, like narrow_returns."""
+    try:
+        text = path.read_text(errors="replace")
+    except OSError:
+        return set()
+    decl = r'^[ \t]*(?:extern\s+(?:"C"\s+)?)?(?:static\s+)?[A-Za-z_][\w \t\*]*?[ \t\*]%s\s*\(\s*(?:void)?\s*\)\s*[;{]'
+    return {n for n in names if re.search(decl % re.escape(n), text, re.M)}
+
+
 def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=()):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
@@ -524,6 +535,7 @@ def check_unit(name, options):
     img_b.unit_rw = img_b.unit_rw + img_a.unit_rw  # our symbols aliased to the retail data
     sides = (Side(img_a, world, list(img_a.stubs)), Side(img_b, world, list(img_b.stubs)))
     live.declared.update(declared_returns(source_path(name, u.rel), tested))
+    live.noargs.update(declared_noargs(source_path(name, u.rel), {*img_a.stubs, *img_b.stubs}))
     for i, fn in enumerate(tested):
         a_lines = {k: v for k, v in ta.items() if k[0] == i}
         b_lines = {k: v for k, v in tb.items() if k[0] == i}

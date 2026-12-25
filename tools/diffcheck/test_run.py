@@ -63,6 +63,24 @@ with tempfile.TemporaryDirectory() as d:
     src = Path(d) / "x.cpp"
     src.write_text('u8 fn_a(u32 i);\nextern "C" s16 fn_b();\nu32 fn_c();\n    x = fn_d();\nbool fn_d() {\n}\n')
     assert run.narrow_returns(src, ["fn_a", "fn_b", "fn_c", "fn_d"]) == {"fn_a": 1, "fn_b": 4, "fn_d": 5}
+# r3 passing into an indirect call is no evidence against our void / no-parameter declaration
+lv = run.liveness
+asm = {"term": [(0, 0, "icall", None, [])],
+       "f": [(0, 0, "ret", None, [])],
+       "pass": [(0, 0, "call", "f", []), (0, 0, "call", "term", []), (0, 0, "ret", None, [])],
+       "reads": [(0, 0, "call", "g", []), (lv.R3, 0, "op", None, []), (0, 0, "ret", None, [])],
+       "g": [(0, 0, "ret", None, [])]}
+(args, used), (sargs, sused) = lv.solve(asm, lv.R3), lv.solve(asm, 0)
+live = lv.Liveness({"args": args, "returns": used, "strict_args": sargs, "strict_returns": sused})
+assert live.returns("f") == ("r3",) and live.args("term") == ({3}, set())
+live.declared = {"f": (), "g": ()}
+live.noargs = {"term"}
+assert live.returns("f") == () and live.args("term") == (set(), set())
+assert live.returns("g") == ("r3",)  # a direct read still exposes a wrong void
+with tempfile.TemporaryDirectory() as d:
+    src = Path(d) / "x.cpp"
+    src.write_text('extern "C" void fn_a(void);\nvoid* fn_b() {\n}\nvoid fn_c(int x);\n    fn_d();\n')
+    assert run.declared_noargs(src, ["fn_a", "fn_b", "fn_c", "fn_d"]) == {"fn_a", "fn_b"}
 # a stop on both sides is discounted; on one side only it must not hide what follows
 side = run.Side.__new__(run.Side)
 run.parse_line = lambda side, line, *a: ("stop", line) if line in ("segv", "loop") else ("call", line)

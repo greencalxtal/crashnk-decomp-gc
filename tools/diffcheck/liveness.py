@@ -3,7 +3,8 @@
 A backward liveness pass over each function's control flow (labels and
 branches of the asm) gives the argument registers it reads before writing
 (r3..r10, f1..f8). Calls read the live-in set of their callee (worklist over
-the call graph), indirect calls read r3, a `bctr` (switch) may go to any label.
+the call graph), indirect calls read r3 (a second, "strict" pass without that
+guess is used where our source declares void / no parameters), a `bctr` (switch) may go to any label.
 At every `bl F` the registers live after the call tell whether some caller
 uses F's r3, r4 or f1. Cached in build/diffcheck/liveness.json.
 """
@@ -125,7 +126,7 @@ def parse_file(path):
     return funcs
 
 
-def analyse(insns, livein_of):
+def analyse(insns, livein_of, icall_use=R3):
     """backward liveness; -> (live-in mask, {call index: live-after mask})"""
     n = len(insns)
     labels = {}
@@ -154,7 +155,7 @@ def analyse(insns, livein_of):
         elif kind == "tail":
             use_def.append((livein_of(target), 0))
         elif kind == "icall":
-            use_def.append((R3, VOLATILE))
+            use_def.append((icall_use, VOLATILE))
         else:
             use_def.append((use, define))
     live = [0] * (n + 1)
@@ -180,12 +181,8 @@ def analyse(insns, livein_of):
     return (live[0] if n else 0) & ARGS, after
 
 
-def build():
-    files = [str(p) for d in ASM for p in sorted(d.rglob("*.s"))]
-    funcs = {}
-    with ProcessPoolExecutor(os.cpu_count()) as pool:
-        for part in pool.map(parse_file, files, chunksize=16):
-            funcs.update(part)
+def solve(funcs, icall_use):
+    """-> ({function: live-in}, {callee: return registers its callers read})"""
     livein = {name: 0 for name in funcs}
     callers = {name: set() for name in funcs}
     for name, insns in funcs.items():
@@ -204,7 +201,7 @@ def build():
     while work:
         name = work.pop()
         queued.discard(name)
-        v, _ = analyse(funcs[name], livein_of)
+        v, _ = analyse(funcs[name], livein_of, icall_use)
         if v != livein[name]:
             livein[name] |= v
             for c in callers[name]:
@@ -213,10 +210,21 @@ def build():
                     work.append(c)
     used = {}
     for name, insns in funcs.items():
-        _, after = analyse(insns, livein_of)
+        _, after = analyse(insns, livein_of, icall_use)
         for i, out in after.items():
             t = insns[i][3]
             used[t] = used.get(t, 0) | (out & (R3 | R4 | F1))
+    return livein, used
+
+
+def build():
+    files = [str(p) for d in ASM for p in sorted(d.rglob("*.s"))]
+    funcs = {}
+    with ProcessPoolExecutor(os.cpu_count()) as pool:
+        for part in pool.map(parse_file, files, chunksize=16):
+            funcs.update(part)
+    livein, used = solve(funcs, R3)
+    strict_args, strict_used = solve(funcs, 0)
     # registers each function writes itself (for functions without callers)
     writes = {}
     for name, insns in funcs.items():
@@ -227,7 +235,8 @@ def build():
             else:
                 m |= define & (R3 | R4 | F1)
         writes[name] = m
-    data = {"args": {k: v for k, v in livein.items()}, "returns": used, "writes": writes}
+    data = {"args": livein, "returns": used, "writes": writes,
+            "strict_args": strict_args, "strict_returns": strict_used}
     CACHE.parent.mkdir(parents=True, exist_ok=True)
     CACHE.write_text(json.dumps(data))
     return data
@@ -238,11 +247,16 @@ class Liveness:
         self._args = data["args"]
         self._ret = data["returns"]
         self._writes = data.get("writes", {})
+        self._strict_args = data.get("strict_args", {})
+        self._strict_ret = data.get("strict_returns", {})
         self.declared = {}
+        self.noargs = set()
 
     def args(self, name):
         """(gpr numbers, fpr numbers) the callee reads; unknown -> r3 only"""
         m = self._args.get(name)
+        if name in self.noargs:  # r3 passing into an indirect call is then a leftover
+            m = self._strict_args.get(name, m)
         if m is None:
             return {3}, set()
         if m & VARIADIC == VARIADIC:
@@ -261,6 +275,11 @@ class Liveness:
         """return registers worth comparing: those a retail caller reads,
         else the declared type in our source (set by run.py), else r3 and f1"""
         m = self._ret.get(name)
+        # declared void: r3 merely passing into a caller's indirect call is no read;
+        # a caller that reads it directly still counts
+        # shortcut: a wrong void whose result is only passed on by `fp(f())` is missed
+        if m is not None and self.declared.get(name) == ():
+            m = self._strict_ret.get(name, m)
         if m is None and name in self.declared:
             return self.declared[name]
         if m is None:
