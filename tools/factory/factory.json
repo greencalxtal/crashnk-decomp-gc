@@ -133,10 +133,10 @@
     ]
   },
   "boost": {
-    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Since 2026-12-22 (user, to spend fewer tokens on a Pro plan): 4 Claude slots, all first attempts on Sonnet 5.6 medium, Opus 5.6 high only for retries. Since 2026-12-23: 5 h cap 60 % and weekly pacing (one run had used 89 % of a window in under 2 h). Haiku 5.5 trial measured 2026-12-24: high effort cost 25 % less per integrated KB than Sonnet medium with no more rejections (medium did not), so it takes the small first attempts.",
+    "_doc": "Temporary full-power mode, expires by itself at 'until' (epoch; end of 2027-01-03 CET, while the Claude plan has double usage). Keys here override the same keys above while active; lists (tiers, rules) are replaced whole, and tiers must keep their order (jobs store the index). Since 2026-12-22 (user, to spend fewer tokens on a Pro plan): 4 Claude slots, all first attempts on Sonnet 5.6 medium, Opus 5.6 high only for retries. Since 2026-12-23: 5 h cap 60 % and weekly pacing (one run had used 89 % of a window in under 2 h). Haiku 5.5 trial measured 2026-12-24: high effort cost 25 % less per integrated KB than Sonnet medium with no more rejections (medium did not), so it takes the small first attempts. Since 2026-12-25 (user: spend more before the weekly reset): 10 Claude slots, 5 h cap 85 %.",
     "until": 1799017200,
     "slots": {
-      "claude": 6
+      "claude": 10
     },
     "tiers": [
       {
@@ -192,7 +192,7 @@
     },
     "budget": {
       "claude_weekly_cap_pct": 90,
-      "claude_five_hour_cap_pct": 60,
+      "claude_five_hour_cap_pct": 85,
       "paced": true,
       "probe_every_minutes": 5
     },
