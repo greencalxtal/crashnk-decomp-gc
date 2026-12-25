@@ -14383,6 +14383,10 @@ png/png_80155d4c.cpp:
 png/png_80156194.cpp:
 	.text       start:0x80156194 end:0x80156308
 
+png/png_80156308.cpp:
+	.text       start:0x80156308 end:0x80156AF8
+	.data       start:0x80221E80 end:0x80221EC4
+
 png/png_8015c510.cpp:
 	.text       start:0x8015C510 end:0x8015E140
 
