@@ -7616,3 +7616,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2845a4.cpp` | `fn_1_285138` | 1544 | 84.4 | same relative-transform stores and 15 axis tests in the same order; register allocation and frame differ |
 | `auto/tu_2845a4.cpp` | `fn_1_285740` | 248 | 84.9 | same 10 reads and stores in the same order; no FPR save helper and stack realignment |
 | `auto/tu_285868.cpp` | `fn_1_285868` | 5824 | 28.6 | PQP TriDist with the same segment clamp, early exits, face tests and returns, checked against the asm compare by compare; retail unrolls the loops and uses paired-single prologue; w lane of the projected point left alone where retail stores an unset stack word |
+| `ig/ig_8009c150.cpp` | `fn_8009C150` | 264 | 92.9 | measured: 43 of 66 retail instructions equal, 12 differ in registers, 7 in operands, 4 missing; diffcheck same |
+| `ig/ig_8009c150.cpp` | `fn_8009C258` | 1060 | 86.4 | all 16 matrix elements checked against the same bounds as retail (1 range on the diagonal, 0 range elsewhere), then both copies and the set flag; shorter only because mwcc keeps constants in registers and reloads less |
+| `ig/ig_8009c150.cpp` | `fn_8009C67C` | 324 | 94.3 | measured: 71 of 81 retail instructions equal, 6 differ in registers, 4 in opcode; diffcheck same |
