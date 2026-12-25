@@ -34,7 +34,7 @@ extern void fn_1_236F64(Eq257E14Obj* self, void* p, int n);
 extern "C" Eq257E14Obj* fn_1_257E14(Eq257E14Obj* self, short flag) {
     if (self != 0) {
         self->vt = (Eq257E14Vt*)&lbl_1_data_35500;
-        self->vt->v1();
+        ((Eq257E14Vt*)self)->v1(); // self holds the vtable itself, one load
         fn_1_2A6B1C(self, 1);
         if (self != 0) {
             self->vt = (Eq257E14Vt*)&lbl_1_data_33EE0;
