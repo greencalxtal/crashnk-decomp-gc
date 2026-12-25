@@ -9611,6 +9611,9 @@ ig/ig_800d9b40.cpp:
 main/twins/t_800d9cf8.cpp:
 	.text       start:0x800D9CF8 end:0x800D9D18
 
+ig/ig_800d9d18.cpp:
+	.text       start:0x800D9D18 end:0x800DA4E8
+
 main/twins/t_800da4e8.cpp:
 	.text       start:0x800DA4E8 end:0x800DA4F8
 
