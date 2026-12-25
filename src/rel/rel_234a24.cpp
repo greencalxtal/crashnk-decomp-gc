@@ -71,19 +71,19 @@ extern "C" void* fn_1_234A24(void* arg0_, s16 arg1) {
 }
 
 extern "C" void fn_1_234B0C(void* arg0) {
-    fn_1_2886FC(*(void**)(*(char**)(*(char**)lbl_1_bss_60E68 + 0x64) + 0x10), arg0, 0);
+    fn_1_2886FC(*(void**)(*(char**)((char*)lbl_1_bss_60E68 + 0x64) + 0x10), arg0, 0);
     *(u8*)((char*)arg0 + 0x1C) = 1;
 }
 
 extern "C" void fn_1_234B5C(void* arg0) {
-    fn_1_288848(*(void**)(*(char**)(*(char**)lbl_1_bss_60E68 + 0x64) + 0x10), arg0);
+    fn_1_288848(*(void**)(*(char**)((char*)lbl_1_bss_60E68 + 0x64) + 0x10), arg0);
     *(u8*)((char*)arg0 + 0x1C) = 0;
 }
 
 extern "C" void fn_1_234BA8() {
     lbl_1_bss_60ED8 = 0;
     lbl_1_bss_60EB8 = 1;
-    void* holder = *(void**)(*(char**)(*(char**)lbl_1_bss_60E68 + 0x64) + 0xC);
+    void* holder = *(void**)(*(char**)((char*)lbl_1_bss_60E68 + 0x64) + 0xC);
     s32 result = fn_1_2AAA90(holder, &lbl_1_bss_60EB8, &lbl_1_bss_60ED8);
     fn_1_2AB91C(holder, result);
     fn_1_2963D4(result, (void*)fn_1_234D80, lbl_1_rodata_1B404);
