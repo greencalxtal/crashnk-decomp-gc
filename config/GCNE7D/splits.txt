@@ -9756,11 +9756,12 @@ ig/ig_800db0a0.cpp:
 main/twins/t_800dcb58.cpp:
 	.text       start:0x800DCB58 end:0x800DCB60
 
+ig/ig_800dcb60.cpp:
+	.text       start:0x800DCB60 end:0x800DCDCC
+
 ig/ig_800dcdcc.cpp:
 	.text       start:0x800DCDCC end:0x800DCF68
 
-ig/ig_800dcb60.cpp:
-	.text       start:0x800DCB60 end:0x800DCDCC
 main/twins/t_800dcf68.cpp:
 	.text       start:0x800DCF68 end:0x800DCF78
 
@@ -15940,6 +15941,9 @@ cri/cri_801bd824.cpp:
 
 cri/cri_801c1cbc.cpp:
 	.text       start:0x801C1CBC end:0x801C5EEC
+
+cri/cri_801c5eec.cpp:
+	.text       start:0x801C5EEC end:0x801CA0F4
 
 cri/cri_801ca0f4.cpp:
 	.text       start:0x801CA0F4 end:0x801CB2DC

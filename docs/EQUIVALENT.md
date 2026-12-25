@@ -7973,3 +7973,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_800db0a0.cpp` | `fn_800DC7C4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
 | `ig/ig_800db0a0.cpp` | `fn_800DC7F4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
 | `ig/ig_800db0a0.cpp` | `fn_800DC824` | 820 | 79.9 | measured: 76 of 205 retail instructions equal, 79 differ in registers, 18 in operands, 21 in opcode, 4 extra, 11 missing; diffcheck same |
+| `cri/cri_801c5eec.cpp` | `fn_801C5EEC` | 16904 | 69.8 | measured: 429 of 4226 retail instructions equal, 2807 differ in registers, 289 in operands, 302 in opcode, 263 extra, 399 missing; diffcheck same |
