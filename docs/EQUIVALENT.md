@@ -7879,3 +7879,4 @@ near zero even for identical instruction sequences.
 | `sdk/sdk_8017f28c.cpp` | `OSLinkFixed` | 60 | 77.9 | measured: 9 of 15 retail instructions equal, 2 in operands, 3 in opcode, 1 missing; diffcheck same |
 | `sdk/sdk_8017f28c.cpp` | `Undo` | 568 | 96.4 | measured: 80 of 142 retail instructions equal, 20 differ in registers, 41 in operands, 3 extra, 1 missing; diffcheck same |
 | `sdk/sdk_8017f28c.cpp` | `OSUnlink` | 468 | 99.9 | diffcheck cannot run it (random module pointers fault on the retail side). Compared branch by branch, the asm is the same: 117 of 117 instructions align, 110 exact; the only difference is the prologue and epilogue frame (mwcc reserves 0x30 bytes, retail 0x18), which does not change the queue unlink, the Undo calls, the prolog/epilog/unresolved/import/section rebasing or the return value. |
+| `ig/ig_80038b0c.cpp` | `fn_80038B0C` | 584 | 99.7 | measured: 138 of 146 retail instructions equal, 8 differ in registers; diffcheck same |
