@@ -7923,3 +7923,18 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_80010548.cpp` | `fn_800105D8` | 188 | 82.8 | retail 0x800105D8: fn_80010538 low byte zero -> 1, fn_8000D498 zero -> 1, io=*count, fn_8000FAC0(0xd0,1,&io,buf) at 0x80010634, *count=io, same status tree. Our con_io does the same steps; the length gap is compiler shape. |
 | `runtime/runtime_80010548.cpp` | `__read_console` | 188 | 82.8 | retail 0x80010694: same shape as fn_800105D8 with op 0xd1 and flag 0 (li r3,209; li r4,0 path). Our __read_console calls con_io(0xd1,0,...), the same steps; the length gap is compiler shape. |
 | `runtime/runtime_80010548.cpp` | `fn_80010548` | 12 | 46.7 | retail 0x80010548 is lis r4,0x8023; stb r3,0x2890(r4) (absolute). Ours is one stb through an SDA21 reloc to lbl_80232890 (8 bytes, small-data placement). The linker resolved the offset, so the store hits the same address; the encoding differs (1 insn vs 2), and the harness cannot model r13. Not byte-matching. |
+| `ig/ig_80033a50.cpp` | `fn_80033A50` | 2412 | 91.2 | measured: 156 of 603 retail instructions equal, 274 differ in registers, 143 in operands, 22 in opcode, 2 extra, 8 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034B84` | 200 | 85.8 | measured: 33 of 50 retail instructions equal, 14 differ in registers, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034C4C` | 116 | 86.9 | measured: 18 of 29 retail instructions equal, 9 differ in registers, 2 in opcode; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034CC0` | 220 | 85.4 | measured: 37 of 55 retail instructions equal, 12 differ in registers, 3 in operands, 2 in opcode, 5 extra, 1 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034D9C` | 256 | 84.4 | measured: 33 of 64 retail instructions equal, 19 differ in registers, 7 in operands, 4 in opcode, 5 extra, 1 missing; diffcheck same |
+| `ig/ig_80034b84.cpp` | `fn_80034E9C` | 424 | 97.1 | measured: 95 of 106 retail instructions equal, 9 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80035044.cpp` | `fn_80035044` | 40 | 94.0 | measured: 9 of 10 retail instructions equal, 1 in opcode; diffcheck same |
+| `ig/ig_80035044.cpp` | `fn_8003506C` | 312 | 89.6 | measured: 41 of 78 retail instructions equal, 33 differ in registers, 2 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_80035044.cpp` | `fn_800351A4` | 316 | 71.1 | measured: 51 of 79 retail instructions equal, 8 differ in registers, 5 in operands, 9 in opcode, 7 extra, 6 missing; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_800343BC` | 108 | 96.5 | measured: 21 of 27 retail instructions equal, 5 differ in registers, 1 in opcode; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_80034428` | 268 | 86.3 | measured: 34 of 67 retail instructions equal, 18 differ in registers, 7 in operands, 4 in opcode, 4 missing; diffcheck same |
+| `ig/ig_800343bc.cpp` | `fn_80034534` | 332 | 72.7 | retail assembles the leading little-endian word of the record into a stack slot that is never read; the C skips it (p += 4), the rest of the branch is the same |
+| `ig/ig_80034680.cpp` | `fn_80034680` | 856 | 82.1 | C written branch by branch from the asm: skip loop, stats loop with the type switch (1 alloc, 3 free, 13 markers), live count over the hash table; diffcheck cannot run it (segv on random objects) |
+| `ig/ig_80034680.cpp` | `fn_800349D8` | 428 | 87.6 | C written branch by branch from the asm: skip loop, name compare, type 6 and 8 totals; diffcheck cannot run it (loops or segv on random objects) |
+| `ig/ig_800352e0.cpp` | `fn_800352E0` | 3900 | 77.2 | measured: 406 of 975 retail instructions equal, 72 differ in registers, 389 in operands, 15 in opcode, 104 extra, 93 missing; diffcheck same |

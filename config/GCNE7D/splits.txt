@@ -1236,6 +1236,24 @@ main/twins/t_800326dc.cpp:
 ig/ig_800326e4.cpp:
 	.text       start:0x800326E4 end:0x80033A50
 
+ig/ig_80033a50.cpp:
+	.text       start:0x80033A50 end:0x800343BC
+
+ig/ig_800343bc.cpp:
+	.text       start:0x800343BC end:0x80034680
+
+ig/ig_80034680.cpp:
+	.text       start:0x80034680 end:0x80034B84
+
+ig/ig_80034b84.cpp:
+	.text       start:0x80034B84 end:0x80035044
+
+ig/ig_80035044.cpp:
+	.text       start:0x80035044 end:0x800352E0
+
+ig/ig_800352e0.cpp:
+	.text       start:0x800352E0 end:0x8003621C
+
 ig/ig_8003621c.cpp:
 	.text       start:0x8003621C end:0x80036CDC
 
