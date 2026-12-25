@@ -7908,3 +7908,6 @@ near zero even for identical instruction sequences.
 | `runtime/runtime_80009864.cpp` | `fn_80009FE8` | 252 | 99.8 | diffcheck cannot finish (random buffer lengths run away in the copy); checked by hand against the asm: appends each word, swapped when little-endian, until count or first error; 0x301 clamp as retail |
 | `runtime/runtime_80009864.cpp` | `fn_8000A0E4` | 104 | 95.4 | diffcheck cannot finish (random buffer lengths run away in the copy); checked by hand against the asm: appends bytes while position < 0x880, increments position and length, stops with 0x301 |
 | `ig/ig_80038b0c.cpp` | `fn_80038B0C` | 584 | 99.7 | measured: 138 of 146 retail instructions equal, 8 differ in registers; diffcheck same |
+| `runtime/runtime_8000e128.c` | `TRKTargetSupportRequest` | 520 | 98.4 | same instructions, two loads and the handle clrlwi scheduled in another order before the fn_8000DAA4 call |
+| `runtime/runtime_8000e128.c` | `fn_8000EF48` | 368 | 97.7 | one addi placed one instruction earlier and r3/r4 swapped while forming the data pointer; same arithmetic |
+| `runtime/runtime_8000e128.c` | `fn_8000F6C4` | 332 | 99.3 | retail passes !read with srwi, ours adds a u8 truncation (rlwinm) of the same 0/1 value |
