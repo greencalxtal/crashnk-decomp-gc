@@ -7,13 +7,13 @@ typedef signed long s32;
 
 extern "C" {
 void fn_1_23AC64(void* arg0);
-void fn_1_23A838(void* arg0);
+void fn_1_23A838(void* self, void* node);
 }
 
 extern "C" void fn_1_23AC64(void* arg0_) {
     char* arg0 = (char*)arg0_;
     if (*(u32*)(arg0 + 4) != 0) {
-        fn_1_23A838(arg0_);
+        fn_1_23A838(arg0_, *(void**)(arg0 + 4));
         *(s32*)(arg0 + 0) = 0;
         *(s32*)(arg0 + 4) = 0;
         *(void**)(arg0 + 8) = arg0 + 4;

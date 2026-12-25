@@ -33,6 +33,7 @@ struct Desc {
 
 struct Self {
     void* vt;        // 0x00
+    igU32 _04;
     void* s08;       // 0x08 Sub*
     igU32 count0C;   // 0x0C
     igU8 _10[8];

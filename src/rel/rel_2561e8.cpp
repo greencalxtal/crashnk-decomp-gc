@@ -180,7 +180,7 @@ extern "C" void* fn_1_2561E8(void* arg0_, void* arg1) {
 extern "C" s32 fn_1_2566A8(s32 arg0, void* arg1_) {
     char* arg1 = (char*)arg1_;
     s32 v0 = *(s32*)(arg1 + 0);
-    f64 sum = (f64)v0 + (f64)*(f32*)(arg1 + 4);
+    f32 sum = (f32)v0 + *(f32*)(arg1 + 4);
     fn_1_256BC8((void*)arg0, sum);
     return arg0;
 }
@@ -231,8 +231,8 @@ extern "C" void* fn_1_256704(void* arg0, void* arg1_) {
 
 extern "C" s32 fn_1_256920(s32 arg0, void* arg1_) {
     char* arg1 = (char*)arg1_;
-    fn_1_256BC8((void*)arg0, (f64)*(f32*)(arg1 + 0));
-    fn_1_256BC8((void*)arg0, (f64)*(f32*)(arg1 + 4));
-    fn_1_256BC8((void*)arg0, (f64)*(f32*)(arg1 + 8));
+    void* p = fn_1_256BC8((void*)arg0, (f64)*(f32*)(arg1 + 0));
+    p = fn_1_256BC8(p, (f64)*(f32*)(arg1 + 4));
+    fn_1_256BC8(p, (f64)*(f32*)(arg1 + 8));
     return arg0;
 }

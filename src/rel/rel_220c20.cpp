@@ -13,7 +13,7 @@ struct Obj20C {
 };
 
 extern "C" {
-void fn_8011CE18(void* self, u32 flag);
+void fn_8011CE18(void* self, u8 flag);
 void* fn_1_1E8B78(int v);
 void fn_8005B9F8(void* list, void* obj);
 void fn_800288A4(void* list, s32 index);

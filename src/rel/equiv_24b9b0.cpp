@@ -10,7 +10,7 @@
 
 extern "C" {
 extern char lbl_1_rodata_18C68[];   // tag string
-extern int fn_1_2526B8(void* tag, char* expected);
+extern u8 fn_1_2526B8(void* tag, char* expected);
 extern char* fn_1_236D64(u32 size, int align);
 extern void fn_1_23FCA0(void* node, void* arg);
 extern char lbl_1_data_35004[];   // vtable

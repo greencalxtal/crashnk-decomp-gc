@@ -74,10 +74,8 @@ extern "C" void fn_1_13B468(void* self) {
             int state = ((int (*)(void*))vt[0x90 / 4])(obj);
             int done = (state == 1 || state == 0x13 || (state >= 0xD && state < 0x10));
             if (!done) {
-                if (any != 0) {
-                    if (((u8 (*)(void*))vt[0x94 / 4])(obj) != 0) {
-                        continue;
-                    }
+                if (any == 0 || ((u8 (*)(void*))vt[0x94 / 4])(obj) != 0) {
+                    continue;
                 }
             }
             fn_1_13BB20(p, 0, (void*)(any != 0 ? 2 : 1), 0);

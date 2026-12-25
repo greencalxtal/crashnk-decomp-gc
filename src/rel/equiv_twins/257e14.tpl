@@ -32,7 +32,7 @@ extern void ${s8}(Eq257E14Obj* self, void* p, int n);
 extern "C" Eq257E14Obj* ${name}(Eq257E14Obj* self, short flag) {
     if (self != 0) {
         self->vt = (Eq257E14Vt*)&${s1};
-        self->vt->v1();
+        ((Eq257E14Vt*)self)->v1(); // self holds the vtable itself, one load
         ${s2}(self, 1);
         if (self != 0) {
             self->vt = (Eq257E14Vt*)&${s3};

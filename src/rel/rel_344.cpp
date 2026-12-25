@@ -77,7 +77,7 @@ Mgr* fn_1_344(Mgr* self, Alloc* alloc) {
     while (self->countA0 < 624) {
         u32 i = self->countA0;
         u32 key = self->tableA4[i - 1];
-        self->tableA4[i] = i + (key ^ (key >> 30)) * 0x6C088965u;
+        self->tableA4[i] = i + (key ^ (key >> 30)) * 0x6C078965u;
         self->countA0 = i + 1;
     }
     self->fieldA64 = 0;

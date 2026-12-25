@@ -475,9 +475,12 @@ extern "C" void fn_1_2E9D8(void* body, Vec4* impulse) {
     float len;
     Vec4 d;
 
-    AT(float, phys, 0x60) = AT(float, phys, 0x60) + scale * impulse->x;
-    AT(float, phys, 0x64) = AT(float, phys, 0x64) + scale * impulse->y;
-    AT(float, phys, 0x68) = AT(float, phys, 0x68) + scale * impulse->z;
+    float ix = scale * impulse->x;
+    float iy = scale * impulse->y;
+    float iz = scale * impulse->z;
+    AT(float, phys, 0x60) += ix;
+    AT(float, phys, 0x64) += iy;
+    AT(float, phys, 0x68) += iz;
 
     {
         void* p2 = AT(void*, body, 0x94);
@@ -494,7 +497,10 @@ extern "C" void fn_1_2E9D8(void* body, Vec4* impulse) {
     d.x = AT(float, body, 0x50);
     d.y = AT(float, body, 0x54);
     d.z = AT(float, body, 0x58);
-    lenSq = d.z * d.z + (d.x * d.x + d.y * d.y);
+    float xx = d.x * d.x;
+    float yy = d.y * d.y;
+    float zz = d.z * d.z;
+    lenSq = zz + (xx + yy);
     len = lenSq;
     if (len > 0.0f) {
         len = sqrtf(len);

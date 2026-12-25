@@ -281,7 +281,7 @@ extern "C" void fn_1_24E6DC(void* arg0_, void* arg1) {
     u32 buf40[3];
     fn_1_252930(buf40, lbl_1_rodata_19190, 0);
     p = fn_1_2561E8(arg1, buf40);
-    fn_1_256AE4(p, (*(u8*)(*(char**)(arg0 + 0x100) + 0x18) & 0x20) != 0);
+    fn_1_256AE4(p, (*(u8*)(*(char**)(arg0 + 0x100) + 0x18) & 0x40) != 0);
     fn_1_2528AC(buf40, -1);
     fn_1_256A7C(arg1, 0);
     u32 buf34[3];
@@ -291,7 +291,8 @@ extern "C" void fn_1_24E6DC(void* arg0_, void* arg1) {
     fn_1_2528AC(buf34, -1);
     fn_1_256A7C(arg1, 0);
     char* displayObj =
-        *(char**)(*(char**)(*(char**)(arg0 + 0xF0) + 0xF0) + 0x124);
+        *(char**)(*(char**)(*(char**)(*(char**)(arg0 + 0xF0) + 0xF0) + 0xF0) +
+                  0x124);
     if (*(void**)(arg0 + 0x108) != 0 && displayObj != 0) {
         void* refObj = *(void**)(displayObj + 0x118);
         u32 buf28[3];
@@ -399,9 +400,11 @@ extern "C" void fn_1_24EC0C(void* arg0_, void* arg1) {
     f32 dispVec[4];
     fn_1_255C2C(arg1, dispVec);
     f32 accum = lbl_1_rodata_1902C;
-    char* displayObj =
-        *(char**)(*(char**)(*(char**)(arg0 + 0xF0) + 0xF0) + 0x124);
-    void* slot70 = *(void**)(displayObj + 0x70);
+    void* slot70 = *(void**)(*(char**)(*(char**)(*(char**)(arg0 + 0xF0) + 0xF0) +
+                                       0x124) +
+                             0x70);
+    char* displayObj = *(char**)(
+        *(char**)(*(char**)(*(char**)(arg0 + 0xF0) + 0xF0) + 0xF0) + 0x124);
     fn_1_2559BC(arg1, arg0 + 0xE0);
     if (fn_1_2526B8(arg0 + 0xE0, lbl_1_rodata_191A8) != 0) {
         fn_1_255FD4(arg1, arg0 + 0x18);

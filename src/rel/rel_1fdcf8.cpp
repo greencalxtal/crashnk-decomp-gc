@@ -191,7 +191,8 @@ extern "C" void fn_1_1FDED8(Self* arg0) {
     Rt* o = arg0->f5C;
     if (o != 0) {
         fn_1_1FCE6C(o, -1);
-        ((Vt2C*)o->vt)->slot2C(o, o);
+        void* pool = o->vt; // +0x00 is the owning pool object
+        ((Vt2C*)*(void***)pool)->slot2C(pool, o);
     }
 }
 

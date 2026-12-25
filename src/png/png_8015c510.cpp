@@ -105,6 +105,13 @@ u8* fn_8015C6E8(png_structp png, int comp_type, u8* chunkdata, u32 chunklength,
     if (comp_type != 0) {
         sprintf(msg, "Unknown zTXt compression type %d", comp_type);
         png_warning(png, msg);
+        // Retail copies the message to text, still NULL here; the length is
+        // clamped from chunklength - (text - chunkdata).
+        u32 n = chunklength + (u32)chunkdata;
+        if (n > 0x1f) {
+            n = 0x1f;
+        }
+        memcpy(text, "Error decoding compressed text", n);
         return chunkdata;
     }
 
@@ -128,6 +135,13 @@ u8* fn_8015C6E8(png_structp png, int comp_type, u8* chunkdata, u32 chunklength,
                 text = (u8*)fn_8015342C(png, text_size);
                 memcpy(text, chunkdata, prefix_length);
             }
+            // Retail then appends the message and reports its length.
+            text[text_size - 1] = 0;
+            text_size = chunklength - (u32)(text - chunkdata) - 1;
+            if (text_size > 0x1f) {
+                text_size = 0x1f;
+            }
+            memcpy(text + prefix_length, "Error decoding compressed text", text_size + 1);
             break;
         }
         if (zs->avail_out != 0 && ret != 1) {
@@ -271,7 +285,14 @@ void fn_8015CC50(png_structp png, png_infop info, u32 length) {
     }
     num = length / 3;
     palette = (png_color*)fn_801526AC(png, num, 3);
-    fn_8015C510(png, (u8*)palette, num * 3);
+    png_color* entry = palette;
+    for (int i = 0; i < (int)num; i++, entry++) {
+        u8 rgb[3];
+        fn_8015C510(png, rgb, 3);
+        entry->red = rgb[0];
+        entry->green = rgb[1];
+        entry->blue = rgb[2];
+    }
     png_crc_finish(png, 0);
     png->palette = palette;
     png->num_palette = (u16)num;
@@ -318,11 +339,9 @@ void fn_8015CEEC(png_structp png, png_infop info, u32 length) {
         png_warning(png, "Invalid gAMA after IDAT");
         png_crc_finish(png, length);
         return;
-    }
-    if (png->mode & PNG_HAVE_PLTE) {
+    } else if (png->mode & PNG_HAVE_PLTE) {
         png_warning(png, "Out of place gAMA chunk");
-    }
-    if (info != 0 && (info->valid & PNG_INFO_gAMA) && !(info->valid & PNG_INFO_sRGB)) {
+    } else if (info != 0 && (info->valid & PNG_INFO_gAMA) && !(info->valid & PNG_INFO_sRGB)) {
         png_warning(png, "Duplicate gAMA chunk");
         png_crc_finish(png, length);
         return;
@@ -364,11 +383,9 @@ void fn_8015D0A8(png_structp png, png_infop info, u32 length) {
         png_warning(png, "Invalid sBIT after IDAT");
         png_crc_finish(png, length);
         return;
-    }
-    if (png->mode & PNG_HAVE_PLTE) {
+    } else if (png->mode & PNG_HAVE_PLTE) {
         png_warning(png, "Out of place sBIT chunk");
-    }
-    if (info != 0 && (info->valid & PNG_INFO_sBIT)) {
+    } else if (info != 0 && (info->valid & PNG_INFO_sBIT)) {
         png_warning(png, "Duplicate sBIT chunk");
         png_crc_finish(png, length);
         return;

@@ -77,7 +77,7 @@ void fn_1_C26BC(SelfC26* self, s32 count) {
     f32 s;
 
     if (len2 > lbl_1_rodata_15344) {
-        inv = 1.0f / sqrtf(len2);
+        inv = sqrtf(len2); // the vector length, despite the name
     }
     step = ((f32)count / lbl_1_rodata_15340) *
            *(f32*)((char*)*(void**)&lbl_1_bss_3ECE4 + 0x4E4);

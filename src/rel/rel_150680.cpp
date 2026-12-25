@@ -228,9 +228,8 @@ extern "C" int fn_1_150D24(void* self) {
     Rel150680Inner* inner = *(Rel150680Inner**)((char*)*(void**)((char*)self + 8) + 8);
     Rel150680Entry* entries = inner->entries;
     u32 idx = inner->f54;
-    Rel150680Entry* entry = &entries[idx];
-    Rel150680Target* target = (Rel150680Target*)entry->f0;
-    if ((s32)target->f10 < (s32)(target->fC - 1)) {
+    Rel150680Target* target = (Rel150680Target*)entries[idx].f0;
+    if ((u32)target->f10 < (u32)(target->fC - 1)) {
         target->f10++;
         void* node = fn_1_151008(*(void**)self, *(void**)((char*)self + 8));
         REL150680_INSTALL(self, node);
@@ -241,7 +240,7 @@ extern "C" int fn_1_150D24(void* self) {
         int a = REL150680_VCALL30(inner, inner);
         int b = REL150680_VCALL88(inner->f1C);
         if (b >= a) {
-            entry->fD = 1;
+            entries[idx].fD = 1;
         }
     }
     idx++;

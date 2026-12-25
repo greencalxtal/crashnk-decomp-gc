@@ -90,7 +90,7 @@ extern "C" void fn_1_FB294(void* self) {
     F(self, 0x90) = fn_1_1798B0(tab, 0x24, 0);
     F(self, 0x94) = fn_1_1798B0(tab, 0x25, 0);
     fn_1_179630(tab, -1);
-    VFN(*tab, 0x2C)(tab, -1);
+    VFN(*(void**)*tab, 0x2C)(*tab, (s32)tab);
 }
 
 extern "C" void fn_1_FB640(void* self, void* arg1, void* arg2) {

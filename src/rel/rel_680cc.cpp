@@ -114,13 +114,15 @@ static void* alloc8(Obj* alloc) {
 
 extern "C" {
 
+extern "C" void* memset(void* dst, int c, unsigned long n);
+
 void* fn_1_680CC(Manager* self, Obj* alloc) {
     self->field0 = alloc;
     self->field1F8C = 0;
     fn_80007024(self->container, (void*)fn_1_6BCA4, (void*)fn_1_6BD00, 0x48, 0x100);
     self->field4 = alloc;
     self->field8 = 0;
-    for (unsigned i = 0; i < 0x1F80; i++) self->pad0C[i] = 0;
+    memset(self->pad0C, 0, 0x1F80);
 
     CREATE(lbl_1_bss_1A190, fn_1_738C0);
     CREATE(lbl_1_bss_19DC8, fn_1_72178);

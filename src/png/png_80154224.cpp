@@ -128,7 +128,8 @@ void png_set_read_fn(png_structp png, void* io_ptr, png_rw_ptr read_fn) {
     }
     if (png->write_data_fn != 0) {
         png->write_data_fn = 0;
-        png_warning(png, "It's an error to set both read_data_fn and write_data_fn in the same structure.  Resetting write_data_fn to NULL.");
+        png_warning(png, "It's an error to set both read_data_fn and write_data_fn in the ");
+        png_warning(png, "same structure.  Resetting write_data_fn to NULL.");
     }
     png->f10c = 0;
 }

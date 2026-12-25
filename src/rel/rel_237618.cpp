@@ -35,12 +35,10 @@ static inline int isWs(u8 c) {
 extern "C" s32 fn_1_237618(void* stream, u8* arg1) {
     s32 idx = 0;
     u32 reads = 0;
-    for (;;) {
-        if (fn_1_238788(stream, arg1, 1) == 0) {
-            break;
-        }
+    while (fn_1_238788(stream, arg1, 1) != 0) {
+        s8 w = (s8)arg1[0];
         reads++;
-        if (!isWs(arg1[0])) {
+        if (w != 0x20 && w != 9 && w != 0xD && w != 0xA) {
             break;
         }
     }
@@ -51,26 +49,29 @@ extern "C" s32 fn_1_237618(void* stream, u8* arg1) {
             return 0;
         }
         idx = 1;
-        for (;;) {
-            if (idx >= 0x200) {
-                break;
-            }
-            u8* slot = &arg1[idx];
-            if (fn_1_238788(stream, slot, 1) == 0) {
-                break;
-            }
-            s8 sc = (s8)*slot;
-            if (sc == 0x20 || sc == 9) {
-                break;
-            }
-            if (sc == 0xD || sc == 0xA) {
-                if (sc == 0xD) {
-                    fn_1_238788(stream, slot, 1);
-                }
-                break;
-            }
-            idx++;
+    }
+    for (;;) {
+        if (idx >= 0x200) {
+            break;
         }
+        u8* slot = &arg1[idx];
+        if (fn_1_238788(stream, slot, 1) == 0) {
+            break;
+        }
+        s8 sc = (s8)*slot;
+        if (sc == 0x20 || sc == 9) {
+            break;
+        }
+        if (sc == 0xD || sc == 0xA) {
+            if (sc == 0xD) {
+                fn_1_238788(stream, slot, 1);
+            }
+            break;
+        }
+        if ((sc < 0x30 || sc > 0x39) && sc != 0x2B && sc != 0x2D) {
+            break;
+        }
+        idx++;
     }
     arg1[idx] = 0;
     return idx;
@@ -95,26 +96,30 @@ extern "C" f32 fn_1_237788(void* stream, u8* arg1) {
             return 0.0f;
         }
         idx = 1;
-        for (;;) {
-            if (idx >= 0x200) {
-                break;
-            }
-            u8* slot = &arg1[idx];
-            if (fn_1_238788(stream, slot, 1) == 0) {
-                break;
-            }
-            s8 sc = (s8)*slot;
-            if (sc == 0x20 || sc == 9) {
-                break;
-            }
-            if (sc == 0xD || sc == 0xA) {
-                if (sc == 0xD) {
-                    fn_1_238788(stream, slot, 1);
-                }
-                break;
-            }
-            idx++;
+    }
+    for (;;) {
+        if (idx >= 0x200) {
+            break;
         }
+        u8* slot = &arg1[idx];
+        if (fn_1_238788(stream, slot, 1) == 0) {
+            break;
+        }
+        s8 sc = (s8)*slot;
+        if (sc == 0x20 || sc == 9) {
+            break;
+        }
+        if (sc == 0xD || sc == 0xA) {
+            if (sc == 0xD) {
+                fn_1_238788(stream, slot, 1);
+            }
+            break;
+        }
+        if ((sc < 0x30 || sc > 0x39) && sc != 0x2B && sc != 0x2D &&
+            sc != 0x45 && sc != 0x65 && sc != 0x2E) {
+            break;
+        }
+        idx++;
     }
     arg1[idx] = 0;
     if (idx > 0) {

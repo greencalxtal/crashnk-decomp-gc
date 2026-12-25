@@ -103,9 +103,6 @@ extern "C" void fn_1_236568(void* arg0, void* arg1, char* path, s32 arg3) {
                 LAZY_SINGLETON();
                 singleton = (char*)lbl_1_bss_60EF0;
                 if (arg3 == *(s32*)(*(char**)(singleton + 8) + off + 4)) {
-                    void* logger = (char*)fn_1_23624C() + 0x18;
-                    assertTail(logger, path, arg3, arg0, arg1);
-                    *(s32*)0 = 0;
                     return;
                 }
             }

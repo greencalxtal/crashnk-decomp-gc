@@ -37,10 +37,10 @@ extern "C" void* fn_801414A4() {
         *(igU32*)((char*)obj + 0x34) = 0;
         *(void**)obj = lbl_8021EBDC;
     }
-    // shortcut: retail reads through a null obj here (garbage), this returns 0 instead.
-    if (obj == 0)
-        return 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
     void* result = *(void**)((char*)obj + lbl_802329D0->_390);
+    if (obj == 0)
+        return result;
     *(void**)obj = lbl_8021EBDC;
     *(void**)obj = lbl_801F1534;
     releaseRef(*(void**)((char*)obj + 0x34));

@@ -36,7 +36,7 @@ static inline u8 mergeMask(u32 chunk) {
     return chunk == 8 ? 0 : (u8)~(((1 << chunk) - 1));
 }
 
-extern "C" void fn_1_177758(BitWriter* w, u8* out) {
+extern "C" void fn_1_177758(void* unused, BitWriter* w, u8* out) {
     u32 srcBit = w->readPos;
     if (srcBit + 0x20 <= w->writePos) {
         u32 remaining = 0x20;

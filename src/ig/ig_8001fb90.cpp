@@ -149,7 +149,8 @@ extern "C" void fn_8001FEB4(StringTable* self, igS32 n) {
                 fn_800282F4(h, n, 4);
         }
         h = self->hash;
-        for (igS32 i = 0; i < h->count; i++)
+        igS32 count = h->count;
+        for (igS32 i = 0; i < count; i++)
             h->slots[i] = lbl_801F1050;
         List* list = self->list;
         igU32* data = list->data;

@@ -41,10 +41,9 @@ extern "C" igU32 fn_80142090() {
         *(void**)(p + 0x1C) = 0;
         *(void**)(p + 0x20) = 0;
     }
-    // shortcut: retail reads the slot even when the allocation failed
-    igU32 value = 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    igU32 value = *(igU32*)(p + lbl_802329D0->_390);
     if (p) {
-        value = *(igU32*)(p + lbl_802329D0->_390);
         *(void**)p = lbl_8021EB20;
         release(*(void**)(p + 0x20));
         release(*(void**)(p + 0x1C));

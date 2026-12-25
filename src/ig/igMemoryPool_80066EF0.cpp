@@ -36,7 +36,8 @@ static inline void* vslot(void* obj, igU32 off) {
 extern "C" igS64 fn_80066EF0(void* self) {
     igS64 a = *(igU32*)((char*)self + 0x20);
     igS64 b = *(igU32*)((char*)self + 0x1C);
-    return a - b;
+    igS64 d = a - b;
+    return d > 0 ? d : 0;
 }
 
 extern "C" igU64 fn_80066F2C(void* self) {
@@ -60,7 +61,8 @@ extern "C" igU64 fn_80066F78(void* self) {
 extern "C" igS64 fn_80066FC0(void* self) {
     igS64 a = *(igU32*)((char*)self + 0x20);
     igS64 b = *(igU32*)((char*)self + 0x1C);
-    return a - b;
+    igS64 d = a - b;
+    return d > 0 ? d : 0;
 }
 
 extern "C" void* fn_80066FFC(Pool* p) {
@@ -74,7 +76,7 @@ extern "C" void* fn_80066FFC(Pool* p) {
     igU32 mask = align - 1;
     igU32 pad = mask & (align - (cur & mask));
     igU32 need = size + pad;
-    if ((igS32)(p->unk20 - cur) < (igS32)need)
+    if ((igS32)((igU32)p->unk20 - cur) < (igS32)need)
         return 0;
     p->unk1C = cur + need;
     *p->unk20 = need;
@@ -90,7 +92,7 @@ extern "C" void* fn_80067088(Pool* p, igU32 size) {
     igU32 mask = align - 1;
     igU32 pad = mask & (align - (cur & mask));
     igU32 need = size + pad;
-    if ((igS32)(p->unk20 - cur) < (igS32)need)
+    if ((igS32)((igU32)p->unk20 - cur) < (igS32)need)
         return 0;
     p->unk1C = cur + need;
     *p->unk20 = need;
@@ -108,7 +110,7 @@ extern "C" void* fn_800670F0(Pool* p, igU32 size, igU16 minAlign) {
     igU32 mask = align - 1;
     igU32 pad = mask & (align - (cur & mask));
     igU32 need = size + pad;
-    if ((igS32)(p->unk20 - cur) < (igS32)need)
+    if ((igS32)((igU32)p->unk20 - cur) < (igS32)need)
         return 0;
     p->unk1C = cur + need;
     *p->unk20 = need;
@@ -127,7 +129,7 @@ extern "C" void* fn_80067178(Pool* p, igS32 n, igS32 elemSize) {
     igU32 mask = align - 1;
     igU32 pad = mask & (align - (cur & mask));
     igU32 need = size + pad;
-    if ((igS32)(p->unk20 - cur) < (igS32)need)
+    if ((igS32)((igU32)p->unk20 - cur) < (igS32)need)
         return 0;
     p->unk1C = cur + need;
     *p->unk20 = need;
@@ -149,7 +151,7 @@ extern "C" void* fn_8006721C(Pool* p, igS32 n, igS32 elemSize, igU16 minAlign) {
     igU32 mask = align - 1;
     igU32 pad = mask & (align - (cur & mask));
     igU32 need = size + pad;
-    if ((igS32)(p->unk20 - cur) < (igS32)need)
+    if ((igS32)((igU32)p->unk20 - cur) < (igS32)need)
         return 0;
     p->unk1C = cur + need;
     *p->unk20 = need;
@@ -159,35 +161,33 @@ extern "C" void* fn_8006721C(Pool* p, igS32 n, igS32 elemSize, igU16 minAlign) {
 }
 
 extern "C" igU32 fn_800672D4(void** self, igU32 src, igU32 len) {
-    igU32 dst = 0;
-    if (len != 0)
-        dst = ((igU32(*)(void*, igU32))vslot(*self, 0xB4))(*self, len);
+    igU32 dst = len != 0 ? ((igU32(*)(void*, igU32))vslot(self, 0xB4))(self, len) : 0;
     if (src != 0) {
         if (dst != 0) {
-            igU32 cap = ((igU32(*)(void*, igU32))vslot(*self, 0x128))(self, src);
+            igU32 cap = ((igU32(*)(void*, igU32))vslot(self, 0x128))(self, src);
             igU32 n = len;
             if (cap < len)
                 n = cap;
-            memcpy((void*)dst, (void*)src, n);
+            if (dst != 0) // retail tests dst again
+                memcpy((void*)dst, (void*)src, n);
         }
-        ((void(*)(void*, igU32))vslot(*self, 0xE4))(self, src);
+        ((void(*)(void*, igU32))vslot(self, 0xE4))(self, src);
     }
     return dst;
 }
 
 extern "C" igU32 fn_80067398(void** self, igU32 src, igU32 len, igS32 arg3) {
-    igU32 dst = 0;
-    if (len != 0)
-        dst = ((igU32(*)(void*, igU32, igS32))vslot(*self, 0xB8))(*self, len, arg3);
+    igU32 dst = len != 0 ? ((igU32(*)(void*, igU32, igS32))vslot(self, 0xB8))(self, len, arg3) : 0;
     if (src != 0) {
         if (dst != 0) {
-            igU32 cap = ((igU32(*)(void*, igU32))vslot(*self, 0x128))(self, src);
+            igU32 cap = ((igU32(*)(void*, igU32))vslot(self, 0x128))(self, src);
             igU32 n = len;
             if (cap < len)
                 n = cap;
-            memcpy((void*)dst, (void*)src, n);
+            if (dst != 0) // retail tests dst again
+                memcpy((void*)dst, (void*)src, n);
         }
-        ((void(*)(void*, igU32))vslot(*self, 0xE4))(self, src);
+        ((void(*)(void*, igU32))vslot(self, 0xE4))(self, src);
     }
     return dst;
 }
@@ -344,7 +344,7 @@ extern "C" void fn_80067608(igS32* out, Pool* p, igU16 count, igU32 sizes, igU32
 }
 
 extern "C" igS32 fn_80067814(Pool* p, igU32 arg1) {
-    if (((igS32(*)(void*))vslot(p, 0x12C))(p) == 0)
+    if (((igU8(*)(void*))vslot(p, 0x12C))(p) == 0)
         return 0;
     igU32* hdr = p->unk20;
     igU32* walk = hdr + 1;
@@ -360,7 +360,7 @@ extern "C" igS32 fn_80067814(Pool* p, igU32 arg1) {
 extern "C" igS32 fn_800678A8(Pool* p, igU32 arg1) {
     if (arg1 < p->unkC)
         return 0;
-    return arg1 <= (igU32)(p->unk10 + p->unkC) ? 1 : 0;
+    return (igU64)arg1 < p->unk10 + p->unkC;
 }
 
 extern "C" void fn_800678E8(Pool* p, igU32 count, igU32 addrs) {
@@ -371,7 +371,7 @@ extern "C" void fn_800678E8(Pool* p, igU32 count, igU32 addrs) {
     if (cur <= a[-1]) {
         p->unk1C = cur;
         for (igU32 k = count - 1; k != 0; k--) {
-            p->unk1C -= *walk++ & 0x7FFFFFFF;
+            p->unk1C -= *++walk & 0x7FFFFFFF;
         }
         while (p->unk1C != p->unkC && (*walk & 0x80000000)) {
             p->unk1C -= *walk++ & 0x7FFFFFFF;
@@ -380,17 +380,16 @@ extern "C" void fn_800678E8(Pool* p, igU32 count, igU32 addrs) {
         return;
     }
     igU32* walk2 = walk + 1;
-    igU32 left = cur - (walk[0] & 0x7FFFFFFF);
+    igU32 left = cur - (walk2[0] & 0x7FFFFFFF);
     while (left > *(igU32*)(addrs + count * 4 - 4)) {
-        left -= walk2[0] & 0x7FFFFFFF;
-        walk2++;
+        left -= *++walk2 & 0x7FFFFFFF;
     }
     for (igU32 k = count; k != 0; k--)
         *walk2++ |= 0x80000000;
 }
 
 extern "C" void fn_800679C8(Pool* p, igU32 arg1) {
-    if (arg1 != 0 && ((igS32(*)(void*))vslot(p, 0x12C))(p) != 0) {
+    if (arg1 != 0 && ((igU8(*)(void*))vslot(p, 0x12C))(p) != 0) {
         igU32* hdr = p->unk20;
         igU32 cur = p->unk1C;
         igU32 head = hdr[1];
@@ -407,8 +406,7 @@ extern "C" void fn_800679C8(Pool* p, igU32 arg1) {
         igU32* walk = hdr + 2;
         igU32 left = size - (hdr[2] & 0x7FFFFFFF);
         while (left > arg1) {
-            left -= walk[0] & 0x7FFFFFFF;
-            walk++;
+            left -= *++walk & 0x7FFFFFFF;
         }
         walk[0] |= 0x80000000;
     }

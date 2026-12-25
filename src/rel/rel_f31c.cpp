@@ -22,7 +22,7 @@ extern "C" void fn_1_F31C(char* self, void* resource) {
     *(void**)(self + 4) = resource;
     if (*(unsigned*)((char*)resource + 0x11944) != 0 &&
         (changed || *(unsigned*)(self + 8) == 0))
-        *(int*)(self + 0x10) = 1;
+        *(unsigned char*)(self + 0x10) = 1;
     fn_1_EB6C(resource);
     fn_1_F3C4(self);
 }

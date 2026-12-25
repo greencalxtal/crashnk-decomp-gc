@@ -602,7 +602,7 @@ extern "C" s32 fn_800FF514(Host* host, Arg1_514* arg) {
 
 extern "C" s32 fn_800FF834(void* arg0, void* arg1) {
     void* tmp = fn_800FE118(arg1, arg0);
-    return fn_800FE6E4(tmp, arg0, arg1);
+    return fn_800FE6E4(tmp, arg1, arg0);
 }
 
 extern "C" s32 fn_800FF880(Host* host, Arg1_1CList* arg) {

@@ -35,8 +35,7 @@ struct InputInterface {
 
 struct InputManager {
     u8 pad[8];                        // 0x00
-    InputInterface** items;           // 0x08
-    u8 pad2[0x28 - 0x0C];              // 0x0C
+    InputInterface* items[8];         // 0x08
     s32 count;                        // 0x28
 };
 

@@ -12,18 +12,14 @@ extern char lbl_1_bss_667D4;   // storage: its first word is the singleton point
 
 // mwcc puts two hidden slots (the destructors) before the declared virtuals,
 // so the first declared one is at vtable +0x08.
-struct Eq2431E8Vt {
-    virtual void release(int flag);   // vtable +0x08
-};
-
 struct Eq2431E8Obj {
-    Eq2431E8Vt* vt;   // 0x00
+    virtual void release(int flag);   // vtable +0x08
 };
 
 extern "C" void fn_1_24F55C() {
     Eq2431E8Obj* o = *(Eq2431E8Obj**)&lbl_1_bss_667D4;
     if (o != 0) {
-        o->vt->release(1);
+        o->release(1);
         *(Eq2431E8Obj**)&lbl_1_bss_667D4 = 0;
     }
 }

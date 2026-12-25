@@ -31,7 +31,7 @@ typedef void (*VFn)(void*, void*);
 extern "C" void* lbl_1_bss_730;
 extern "C" void* lbl_1_bss_E78;
 extern "C" u8 lbl_1_data_15888[];
-extern "C" void* lbl_1_data_15B34;
+extern "C" char lbl_1_data_15B34[];
 extern "C" void* lbl_1_data_15C24[];
 extern "C" char lbl_1_data_15C94[];
 extern "C" u8 lbl_1_data_15CA0[];

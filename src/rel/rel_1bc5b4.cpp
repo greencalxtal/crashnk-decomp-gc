@@ -34,7 +34,7 @@ extern u8 lbl_1_bss_4AB78[];
 extern s32 lbl_1_bss_4AB7C;
 extern u8 lbl_1_bss_4ABB0[];
 extern void* lbl_1_bss_4FD8C;
-extern void** lbl_80233CF8;
+extern void* lbl_80233CF8;
 extern char lbl_1_data_25500[];
 extern char lbl_1_data_25614[];
 extern f32 lbl_1_rodata_170F0;
@@ -441,7 +441,7 @@ extern "C" void fn_1_1BCE8C(char* arg0) {
         void* t26 = *(void**)t4inner;
         f32 sp34[16];
         fn_800A66FC(sp34);
-        u64 ret2 = ((u64 (*)(void*))(*(void***)lbl_80233CF8)[0x5C / 4])(*lbl_80233CF8);
+        u64 ret2 = ((u64 (*)(void*))(*(void***)lbl_80233CF8)[0x5C / 4])(lbl_80233CF8);
         void* t28 = *(void**)(arg0 + 0x70);
         void** vt28 = *(void***)t28;
         u64 ret3 = ((u64 (*)(void*, u64, u32))vt28[0x98 / 4])(t28, ret2, (u32)ret2);
@@ -738,8 +738,8 @@ extern "C" void fn_1_1BD8B8(char* arg0) {
     void* list24 = *(void**)((char*)t26 + 0x24);
     s32 cnt = *(s32*)((char*)list24 + 8);
     for (s32 i = 0; i < cnt; i++) {
-        void* e = *(void***)((char*)list24 + 0x10 + i * 4);
-        void* other = *(void***)((char*)*(void**)(arg0 + 0x30) + 0x10 + i * 4);
+        void* e = (*(void***)((char*)*(void**)((char*)t26 + 0x24) + 0x10))[i];
+        void* other = (*(void***)((char*)*(void**)(arg0 + 0x30) + 0x10))[i];
         if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AA70) == 0) {
             if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AB50) != 0) {
                 void** vt = *(void***)e;
@@ -760,7 +760,7 @@ extern "C" void fn_1_1BD8B8(char* arg0) {
 
 extern "C" void fn_1_1BDA20(char* arg0) {
     if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
-        void* obj802 = *lbl_80233CF8;
+        void* obj802 = lbl_80233CF8;
         u64 ret = ((u64 (*)(void*))(*(void***)obj802)[0x5C / 4])(obj802);
         s64 nv = -(s64)ret;
         void* obj2 = fn_1_1C7C8C(*(void**)(arg0 + 0x24));
@@ -790,7 +790,7 @@ extern "C" void fn_1_1BDAAC(void* arg0) {
 
 static inline void storeOut(s32* arg1, void* holder) {
     if (holder != 0) {
-        *(u8*)((char*)arg1 + *(s32*)((char*)holder + 0x20)) = *(u8*)((char*)holder + 0x24);
+        *(u8*)(*(char**)arg1 + *(s32*)((char*)holder + 0x20)) = *(u8*)((char*)holder + 0x24);
     }
 }
 

@@ -65,36 +65,30 @@ extern "C" s32 fn_8005A5AC(void*, void*);
 struct Kart {
     virtual void dummy();
 };
-typedef u8 (Kart::*EnterFn)(s32, s32);
+typedef s32 (Kart::*EnterFn)(s32, s32);
 typedef u8 (Kart::*ExitFn)(s32);
 
 // State switch: runs the exit handler of the old state, then the enter
 // handler of the new one; a non-zero result chains to that state. Retail
 // inlines the first four chain steps and recurses for the fifth.
 extern "C" void fn_1_8C68C(void* self, s32 state, s32 arg) {
-    for (;;) {
-        s32 old = S32(self, 0x3E0);
-        S32(self, 0x3E0) = state;
-        u8* exitp = lbl_1_bss_2025C + old * 0x24 + 0x18;
-        if (__ptmf_test(exitp) != 0) {
-            ExitFn f = *(ExitFn*)exitp;
-            if ((((Kart*)self)->*f)(state) == 0) {
-                S32(self, 0x3E0) = old;
-                return;
-            }
-        }
-        u8* enterp = lbl_1_bss_2025C + state * 0x24;
-        if (__ptmf_test(enterp) == 0) {
+    s32 old = S32(self, 0x3E0);
+    S32(self, 0x3E0) = state;
+    u8* exitp = lbl_1_bss_2025C + old * 0x24 + 0x18;
+    if (__ptmf_test(exitp) != 0) {
+        if ((((Kart*)self)->*(*(ExitFn*)exitp))(state) == 0) {
+            S32(self, 0x3E0) = old;
             return;
         }
-        EnterFn g = *(EnterFn*)enterp;
-        u8 next = (((Kart*)self)->*g)(old, arg);
-        if (next == 0) {
-            return;
-        }
+    }
+    u8* enterp = lbl_1_bss_2025C + state * 0x24;
+    if (__ptmf_test(enterp) == 0) {
+        return;
+    }
+    s32 next = (((Kart*)self)->*(*(EnterFn*)enterp))(old, arg);
+    if (next != 0) {
         S32(self, 0x3E0) = 0;
-        state = next;
-        arg = 0;
+        fn_1_8C68C(self, next, 0);
     }
 }
 
@@ -316,7 +310,12 @@ extern "C" void fn_1_8D224(void* self, f32 unused, f32 f2) {
         f32 x = F32(self, 0x410);
         f32 y = F32(self, 0x414);
         f32 z = F32(self, 0x418);
-        f32 len2 = x * x + y * y + z * z;
+        // separate statements: retail does not fuse these multiply-adds
+        f32 xx = x * x;
+        f32 yy = y * y;
+        f32 zz = z * z;
+        f32 len2 = xx + yy;
+        len2 = zz + len2;
         if (len2 > 0.0f) {
             len2 = sqrtf(len2);
         }

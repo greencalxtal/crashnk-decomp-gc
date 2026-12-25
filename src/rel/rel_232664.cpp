@@ -49,7 +49,7 @@ void fn_1_236F64(void* p, void* size, int n);
 void fn_1_236A84(void* listObj, s32 n, int elem);
 s32 fn_1_231290(void* self, u32 key);
 char* fn_1_23147C(void* self, u32 key, int index);
-s32 fn_1_231854(void* self, int a, int b);
+u8 fn_1_231854(void* self, int a, int b);
 s32 fn_1_2A6C20(void* item, void* key);
 void fn_1_231E50(Vec8* v, u32* pos, u32 n, u32* value);
 void* fn_1_2330B0(void* arg0, void* arg1);
@@ -73,7 +73,7 @@ static inline s32 findInWordList(char* list, void* key) {
 }
 
 static inline void slotC(char* sub) {
-    ((void (**)(void*))*(void**)*(void**)(sub + 8))[0xC / 4](sub + 8);
+    ((void (**)(void*))*(void**)(sub + 8))[0xC / 4](sub + 8);
 }
 
 extern "C" void* fn_1_232664(void* arg0_, s16 arg1) {
@@ -81,7 +81,7 @@ extern "C" void* fn_1_232664(void* arg0_, s16 arg1) {
     if (arg0 != 0) {
         *(void**)(arg0 + 0) = lbl_1_data_33E30;
         *(void**)(arg0 + 8) = lbl_1_data_33E30 + 0x14;
-        ((void (**)(void*, void*))*(void**)*(void**)(arg0 + 8))[0xC / 4](arg0 + 8,
+        ((void (**)(void*, void*))*(void**)(arg0 + 8))[0xC / 4](arg0 + 8,
                                                                           lbl_1_data_33E30);
         *(s32*)(arg0 + 0x20) = 0;
         if (arg0 != 0) {

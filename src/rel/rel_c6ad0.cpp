@@ -56,6 +56,19 @@ extern "C" {
 extern Mgr* lbl_1_bss_3ECF0;
 extern void* lbl_1_bss_27C0;
 extern void* lbl_1_bss_730;
+struct Sub98 {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual f32 get(f32 x); // 0x20
+};
+struct Host730 {
+    u8 pad[0x98];
+    Sub98 sub;
+};
 extern u32 lbl_1_data_11888;
 
 void fn_1_C3828(void* self, void* a, void* b, void* c, s32 d, f32 e);
@@ -72,7 +85,6 @@ void* fn_1_C6AD0(void* self, void* a, void* b, void* c) {
 void* fn_1_C6B30(void* self, void* a, void* b, void* c, void* d) {
     Obj* o = (Obj*)self;
     Mgr* mgr = lbl_1_bss_3ECF0;
-    void* sub;
     f32 r;
 
     fn_1_C3974(self, a, b, c, d, 0x2B, mgr->unk4);
@@ -80,12 +92,11 @@ void* fn_1_C6B30(void* self, void* a, void* b, void* c, void* d) {
     o->vt30 = (u8*)&lbl_1_data_11888 + 0x10;
     o->unk100 = 1;
     if (((Sub*)lbl_1_bss_27C0)->unk58 == 0xB)
-        o->unk74 = mgr->unk10;
+        o->unk74 = lbl_1_bss_3ECF0->unk10;
     else
-        o->unk74 = mgr->unkC;
-    o->unk7C = mgr->unk18;
-    sub = (u8*)*(void**)lbl_1_bss_730 + 0x98;
-    r = (*(VCall*)((u8*)*(void**)sub + 0x20))(sub, mgr->unk1C);
+        o->unk74 = lbl_1_bss_3ECF0->unkC;
+    o->unk7C = lbl_1_bss_3ECF0->unk18;
+    r = ((Host730*)lbl_1_bss_730)->sub.get(lbl_1_bss_3ECF0->unk1C);
     o->unk7C += r;
     return self;
 }

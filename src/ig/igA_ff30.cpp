@@ -13,14 +13,14 @@ public:
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17();
     virtual void* vf18(); // +0x50
-    virtual void vf19(void* out, void* arg); // +0x54
+    virtual igResult vf19(void* arg); // +0x54
     virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26();
     virtual igU8 vf27(); // +0x74
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38();
-    virtual void vf39(void* out, void* arg); // +0xA4
+    virtual igResult vf39(); // +0xA4
 };
 
 extern "C" void fn_8005FF30(void* self) {
@@ -28,13 +28,11 @@ extern "C" void fn_8005FF30(void* self) {
     igS32 count = *(igS32*)((char*)list + 8);
     for (igS32 i = 0; i < count; i++) {
         igObject* obj = (*(igObject***)((char*)list + 0x10))[i];
-        igS32 local1;
-        igS32 local2;
         if (((igVt*)obj)->vf27())
-            ((igVt*)obj)->vf39(&local1, obj);
+            ((igVt*)obj)->vf39();
         if (((igVt*)obj)->vf27()) {
             void* q = ((igVt*)lbl_80233C80)->vf18();
-            ((igVt*)q)->vf19(&local2, obj);
+            ((igVt*)q)->vf19(obj);
         }
         obj->release();
     }

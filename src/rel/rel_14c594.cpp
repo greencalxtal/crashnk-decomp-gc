@@ -52,7 +52,7 @@ struct Rel14C594Self {
     u8 pad0[0x3C];
     u32 f3C;                // 0x3C
     u8 pad40[0x6C - 0x40];
-    char buf6C[0x40];       // 0x6C
+    char buf6C[0x20];       // 0x6C
     char buf8C[0x20];       // 0x8C
     char bufAC[0x20];       // 0xAC
     void* fCC;              // 0xCC

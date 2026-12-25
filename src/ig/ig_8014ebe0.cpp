@@ -1,7 +1,7 @@
 // Engine unit .text 0x8014EBE0..0x8014ED24: fn_8014EBE0, a probe that builds an
 // igObject (0x38 bytes), reads one default word through the engine global
 // (+0x390) and destroys the object again. Equivalent C: the vtable stores and the
-// destruction chain follow the retail order; a failed allocation returns NULL
+// destruction chain follow the retail order; a failed allocation faults as in retail
 // (retail would read the low memory word at offset 0).
 
 #include "ig/ig_types.h"
@@ -40,8 +40,8 @@ extern "C" void* fn_8014EBE0() {
         *(void**)obj = lbl_80220D18;
         *(void**)(obj + 0x2C) = NULL;
     }
-    if (obj)
-        result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
 
     if (obj) {
         *(void**)obj = lbl_80220D18;

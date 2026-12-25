@@ -661,7 +661,7 @@ extern "C" void fn_1_3CD24(void) {
                 }
                 {
                     void* x = PTR(lbl_1_bss_8904, 0);
-                    U8(lbl_1_bss_D271, 0) = 1;
+                    lbl_1_bss_D271 = 1;
                     if (x != 0) {
                         void* p = lbl_1_bss_27C0;
                         void* r = fn_1_81200(lbl_1_bss_1ED2C);

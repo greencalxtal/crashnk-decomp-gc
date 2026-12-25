@@ -9,6 +9,6 @@ typedef unsigned char u8;
 
 extern "C" void fn_1_4E4CC(void*, void*, u32, u8);
 
-extern "C" void fn_1_4E498(void* self, void* o, u32 a, u8 b) {
+extern "C" void fn_1_4E498(void* self, void* o, u32 a, u32 b) {
     fn_1_4E4CC(self, *(void**)((char*)o + 4), a, b);
 }

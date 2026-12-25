@@ -3,5 +3,5 @@
 
 extern "C" igS32 fn_80062E24(void* self, igS32 index) {
     char* table = *(char**)((char*)self + 8);
-    return ((igS32*)(table + 0x10))[index];
+    return (*(igS32**)(table + 0x10))[index];
 }

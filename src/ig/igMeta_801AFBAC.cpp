@@ -79,6 +79,13 @@ static s16 quantize_s16(f32 x) {
     return (s16)x;
 }
 
+// Retail fuses both passes; mwcc leaves this one as fmul+fadd (1 ulp off).
+#ifdef __MWERKS__
+#define FUSED(a, b, c) __fmadd(a, b, c)
+#else
+#define FUSED(a, b, c) ((a) * (b) + (c))
+#endif
+
 // ---------------------------------------------------------------------------
 // fn_801AFBAC: out = (a * mat) then a second multiply by mat, the second
 // result stored transposed. mat is the 8x8 matrix built by fn_801AFE88.
@@ -98,7 +105,7 @@ extern "C" void fn_801AFBAC(const double* a, double* out, const double* mat) {
         for (j = 0; j < 8; j++) {
             double acc = 0.0;
             for (k = 0; k < 8; k++) {
-                acc += mat[k * 8 + j] * tmp[k * 8 + i];
+                acc = FUSED(mat[k * 8 + j], tmp[k * 8 + i], acc);
             }
             out[j * 8 + i] = acc;
         }

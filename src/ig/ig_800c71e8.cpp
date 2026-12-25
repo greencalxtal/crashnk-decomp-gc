@@ -35,7 +35,7 @@ extern "C" igU32 fn_800C71E8(void) {
         *(void**)(obj + 0x10) = 0;
         *(void**)(obj + 0x24) = 0;
     }
-    igU32 value = obj ? *(igU32*)(obj + lbl_802329D0->_390) : 0;
+    igU32 value = *(igU32*)(obj + lbl_802329D0->_390); // retail loads before the null test
     if (!obj)
         return value;
 

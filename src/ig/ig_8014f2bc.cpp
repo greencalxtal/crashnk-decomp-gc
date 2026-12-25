@@ -34,8 +34,8 @@ extern "C" void* fn_8014F2BC() {
         *(void**)obj = lbl_80220E40;
         *(igU32*)(obj + 0x8) = 0;
     }
-    if (obj)
-        result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    result = *(void**)(obj + *(igU32*)(lbl_802329D0 + 0x390));
 
     if (obj) {
         *(void**)obj = lbl_80220E40;

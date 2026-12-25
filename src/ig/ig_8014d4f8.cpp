@@ -20,8 +20,8 @@ extern "C" void* fn_8014D4F8() {
         for (igS32 off = 8; off <= 0x1C; off += 4)
             *(void**)((char*)obj + off) = 0;
     }
-    // shortcut: retail reads obj+0x390 even when obj is null; that path is not reached in practice.
-    void* result = obj ? *(void**)((char*)obj + lbl_802329D0->_390) : 0;
+    // Retail loads the slot before the NULL test (faults on a failed allocation).
+    void* result = *(void**)((char*)obj + lbl_802329D0->_390);
     if (obj) {
         *(void**)obj = lbl_802201B8;
         for (igS32 off = 0x1C; off >= 8; off -= 4) {

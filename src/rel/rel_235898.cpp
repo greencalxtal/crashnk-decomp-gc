@@ -93,8 +93,9 @@ extern "C" void* fn_1_235898(void* arg0_, s16 arg1) {
 }
 
 extern "C" s32 fn_1_235974(void* arg0, void* arg1, void* name) {
-    if (fn_1_2312F0(lbl_1_bss_60E68, (u32)arg1, name, 1) != 0) {
-        return fn_1_235D3C(arg0, arg1);
+    char* item = fn_1_2312F0(lbl_1_bss_60E68, (u32)arg1, name, 1);
+    if (item != 0) {
+        return fn_1_235D3C(arg0, item);
     }
     return -1;
 }

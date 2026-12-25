@@ -251,10 +251,9 @@ void fn_1_2EC0B4(void);
 // Clears z[1..0xDB] of the statistics arrays (index 0 is unused).
 extern "C" void fn_1_2EAEEC(void) {
     s32 i = 0xDB;
-    do {
+    while (i-- != 0) {
         *(u8*)(lbl_1_bss_67F78 + 0xA51 + i) = 0;
-        i--;
-    } while (i != 0);
+    }
 }
 
 static inline void stat_add(u8 id) {

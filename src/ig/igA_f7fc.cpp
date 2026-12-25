@@ -33,7 +33,7 @@ public:
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17();
-    virtual void vf18(void* out, igS32 size); // +0x50
+    virtual igResult vf18(igS32 size); // +0x50
 };
 
 extern "C" igResult fn_8005F7FC(void* self, void* arg) {
@@ -58,9 +58,8 @@ extern "C" igResult fn_8005F7FC(void* self, void* arg) {
         (*sub)->release();
     *sub = (igObject*)fn_80039850(value);
     fn_80039250(*sub, *name);
-    igS32 result = 0;
-    (*(igVtArgs**)((char*)self + 0xC))->vf18(&result, 4);
-    if (result == (igS32)lbl_802339DC.value) {
+    igResult result = (*(igVtArgs**)((char*)self + 0xC))->vf18(4);
+    if (result.value == lbl_802339DC.value) {
         fn_8005E220(lbl_801FAFF8, *name);
         fn_8005E4F8();
         return lbl_802339DC;

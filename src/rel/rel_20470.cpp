@@ -46,6 +46,7 @@ struct Self {
     u8 field71F0;               // 0x71F0
     u32 field71F4;              // 0x71F4
     void** field71F8;           // 0x71F8
+    char pad71FC[4];            // 0x71FC
     u8 field7200;               // 0x7200
 };
 
