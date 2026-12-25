@@ -7473,3 +7473,11 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9D28` | 168 | 73.8 | retail spills extra iterator temporaries; same grow (fn_1_2B9334) and shrink (fn_1_2B9DD0) branches and arguments |
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9DD0` | 180 | 73.6 | register allocation and copy order of the iterator temporaries; same early return, move call and size update |
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9E84` | 1312 | 41.7 | retail unrolls the word loops 8x, ours does not; same mask cases including the last-word quirk, checked against a bit-array model on the host |
+| `auto/tu_0479e0.cpp` | `fn_1_479E0` | 168 | 92.4 | measured: 34 of 42 retail instructions equal, 4 differ in registers, 2 in operands, 1 extra, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47A88` | 380 | 97.7 | measured: 92 of 95 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47C04` | 324 | 97.3 | measured: 78 of 81 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47D48` | 164 | 94.7 | measured: 38 of 41 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47E5C` | 400 | 68.9 | measured: 61 of 100 retail instructions equal, 14 differ in registers, 18 in operands, 5 in opcode, 20 extra, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_47FEC` | 268 | 92.7 | measured: 57 of 67 retail instructions equal, 3 differ in registers, 3 in operands, 3 in opcode, 2 extra, 1 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_48240` | 540 | 98.4 | measured: 112 of 135 retail instructions equal, 21 in operands, 2 missing; diffcheck same |
+| `auto/tu_0479e0.cpp` | `fn_1_48624` | 180 | 97.8 | measured: 41 of 45 retail instructions equal, 3 in operands, 1 missing; diffcheck same |
