@@ -84,6 +84,9 @@ main/twins/t_800094ec.cpp:
 main/twins/t_800095f0.cpp:
 	.text       start:0x800095F0 end:0x80009614
 
+runtime/runtime_80009614.cpp:
+	.text       start:0x80009614 end:0x80009840
+
 main/twins/t_80009840.cpp:
 	.text       start:0x80009840 end:0x80009864
 
