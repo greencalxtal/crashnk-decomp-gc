@@ -170,7 +170,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
     }
 
     switch (k) {
-    case 0:
+    case 1:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -178,7 +178,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             SB(self, 0x1C) = 1;
         }
         return 1;
-    case 1:
+    case 2:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -189,7 +189,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_std(self);
         }
         return 1;
-    case 2:
+    case 3:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -197,7 +197,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             SB(self, 0x1C) = 1;
         }
         return 1;
-    case 3:
+    case 4:
         if (flag) {
             SB(self, 0x1F) = -1;
             play(self, 1);
@@ -207,7 +207,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_std(self);
         }
         return 1;
-    case 4:
+    case 5:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
@@ -218,7 +218,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_c(self);
         }
         return 1;
-    case 5:
+    case 6:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
@@ -229,7 +229,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_std(self);
         }
         return 1;
-    case 6:
+    case 7:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -240,7 +240,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_d(self);
         }
         return 1;
-    case 7:
+    case 8:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -248,7 +248,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             SB(self, 0x1C) = 1;
         }
         return 1;
-    case 8:
+    case 9:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
@@ -259,7 +259,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_std(self);
         }
         return 1;
-    case 9:
+    case 10:
         if (flag) {
             SB(self, 0x1F) = -1;
             if (b == -1) {
@@ -270,14 +270,14 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             SB(self, 0x1C) = 1;
         }
         return 1;
-    case 10:
+    case 11:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
             play(self, 0xA);
         }
         return 1;
-    case 11:
+    case 12:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
@@ -288,7 +288,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_d(self);
         }
         return 1;
-    case 12:
+    case 13:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -299,7 +299,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_f(self);
         }
         return 1;
-    case 13:
+    case 14:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 0);
@@ -307,7 +307,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             SB(self, 0x1C) = 1;
         }
         return 1;
-    case 14:
+    case 15:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -318,7 +318,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_d(self);
         }
         return 1;
-    case 15:
+    case 16:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -329,7 +329,7 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
             tick_std(self);
         }
         return 1;
-    case 16:
+    case 17:
         if (flag) {
             SB(self, 0x1F) = -1;
             fn_1_6C3D0(self, 2);
@@ -339,6 +339,8 @@ extern "C" s32 fn_1_6CA94(s32 unused, void* selfp, u32 flagIn, s32 b6, s32 sel) 
         } else {
             tick_d(self);
         }
+        return 1;
+    case 0:
         return 1;
     default:
         return 0;
