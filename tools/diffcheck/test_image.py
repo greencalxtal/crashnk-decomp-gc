@@ -55,4 +55,12 @@ if (image.BUILD / "main_rel/main_rel.plf").exists():
     for prefix, sec in (("fn_1_", ".text"), ("lbl_1_rodata_", ".rodata"), ("lbl_1_data_", ".data"), ("lbl_1_bss_", ".bss")):
         offs = [(n, a - w.rel_base[sec]) for n, a in w.names.items() if re.fullmatch(prefix + "[0-9A-F]+", n)]
         assert offs and all(int(n[len(prefix):], 16) == o for n, o in offs), sec
+# pointers in our static tables are relocated in the initial contents too (needs a full ninja)
+obj_path = image.BUILD / "src/ig/igNamedObject.o"
+if obj_path.exists():
+    w = image.load_world()
+    dol = image.read_splits(image.ROOT / "config/GCNE7D/splits.txt")
+    libs = {n.rsplit(".", 1)[0]: {s: lo for s, (lo, hi) in v.items()} for n, v in dol.items()}
+    img = image.link(w, "ours", obj_path, {}, False, lib_splits=libs)
+    assert any(data and struct.pack(">I", w.names["fn_80069FBC"]) in data for _, _, data in img.unit_rw)
 print("diffcheck image self-check OK")
