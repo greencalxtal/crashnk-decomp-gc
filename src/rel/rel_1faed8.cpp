@@ -102,7 +102,7 @@ struct Arg4D0 {
     f32 f2C;   // +0x2C
     f32 f30;   // +0x30
     u32 f34;   // +0x34
-    u8 pad38[4];   // +0x38
+    u32 f38;       // +0x38
     void* arr3C; // +0x3C
     f32 f40;   // +0x40
     Rt* f44;   // +0x44
@@ -315,7 +315,7 @@ extern "C" s32 fn_1_1FB4D0(Self* arg0, Arg4D0* arg1) {
     KeyTable* table = (KeyTable*)arg0->arr30;
     table->f3C = 1;
     arg0->f3C = 1.0f / arg1->f40;
-    arg0->f34 = arg1->f34;
+    arg0->f34 = arg1->f38;
     arg0->f38 = (s32*)fn_8005A648(arg0, arg0->f34 * 4);
     fn_1_1F9B34(table, arg0->f34, arg1->arr3C, arg0->f38);
     arg0->f1C = (ChunkElem*)fn_1_1F9FBC(table, 1);
