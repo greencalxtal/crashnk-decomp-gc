@@ -40,6 +40,15 @@ extern "C" void fn_1_AE7C0(void* p);
 extern "C" void fn_1_AE80C(void* p, int flag);
 extern "C" void fn_80006E00(void* p);
 
+struct Obj66994 {  // vtable pointer at +0xC
+    u8 pad[0xC];
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18(s32 flag);
+};
+
 extern "C" void fn_1_66994(void* self) {
     if (U8(self, 0x18)) {
         if (U32(PTR(lbl_1_bss_84C0, 0x10), 0xC) > U32(self, 0x1C)) {
@@ -49,7 +58,7 @@ extern "C" void fn_1_66994(void* self) {
         }
     } else {
         fn_1_66CB8(self, fn_1_66C74(PTR(self, 0x10)));
-        ((void (*)(void*, s32))(*(void***)PTR(self, 0xC))[0x18 / 4])(self, 0);
+        ((Obj66994*)self)->v18(0);
     }
 }
 

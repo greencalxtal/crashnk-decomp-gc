@@ -312,7 +312,7 @@ int fn_801A1EDC(AdxStm* s, int lim58) {
 }
 
 int fn_801A1F64(AdxStm* s) {
-    return stmStart(s, 0xFFFF);
+    return stmStart(s, 0xFFFFF);
 }
 
 int fn_801A1FE8(AdxStm* s) {
@@ -322,7 +322,7 @@ int fn_801A1FE8(AdxStm* s) {
 
 int fn_801A2004(AdxStm* s, int ofs) {
     s->cur = ofs;
-    if ((s->cur << 11) > s->size) s->cur = stmSect(s->size);
+    if ((s->cur << 11) > s->size) s->cur = stmSect(s->size) + (s->size % 2048 > 0);  // rounds up
     return s->cur;
 }
 }

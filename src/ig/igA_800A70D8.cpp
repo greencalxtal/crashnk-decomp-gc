@@ -98,13 +98,18 @@ extern "C" void fn_800A70F4(f32* m, const f32* s) {
 
 extern "C" void fn_800A7194(f32* m, const f32* s) {
     f32 x = s[0], y = s[1], z = s[2];
-    s32 i;
-    for (i = 0; i < 4; i++) {
-        m[i] *= x;
-        m[4 + i] *= y;
-        m[8 + i] *= z;
-        m[12 + i] *= x;
-    }
+    m[0] *= x;
+    m[1] *= y;
+    m[2] *= z;
+    m[4] *= x;
+    m[5] *= y;
+    m[6] *= z;
+    m[8] *= x;
+    m[9] *= y;
+    m[10] *= z;
+    m[12] *= x;
+    m[13] *= y;
+    m[14] *= z;
 }
 
 extern "C" void fn_800A730C(M4* out, const f32* axis, f32 angle);

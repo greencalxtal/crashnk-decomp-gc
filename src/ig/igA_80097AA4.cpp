@@ -21,7 +21,9 @@ struct EngineObj48 {
     igObject* ref0C; // 0x0C
     igU8 _10[0x20];
     igObject* ref30; // 0x30
+    igU8 _34[4];
     igObject* ref38; // 0x38
+    igU8 _3C[4];
     igObject* ref40; // 0x40
 };
 

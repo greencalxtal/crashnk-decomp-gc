@@ -633,11 +633,14 @@ typedef int (*CriHookFn)(void* self);
 
 // Retail fn_801BC2FC: q = arg1 / word[self+0x1D8], then writes the
 // (scale 8 / scale 16) pair scaled by the geometry halves at geom+0xC/+0xE.
+typedef struct { int quot; int rem; } div_t;
+extern "C" div_t div(int numer, int denom);
+
 extern "C" void fn_801BC2FC(void* self, int arg1, int* out, const void* geom) {
     int divisor = wordAt(self, 0x1D8);
-    int q = arg1 / divisor;
-    out[0] = divisor * 8 + q * 8 * halfAt(geom, 0xC);
-    out[1] = divisor * 16 + q * 16 * halfAt(geom, 0xE);
+    div_t d = div(arg1, divisor);
+    out[0] = d.rem * 8 + d.quot * 8 * halfAt(geom, 0xC);
+    out[1] = d.rem * 16 + d.quot * 16 * halfAt(geom, 0xE);
 }
 
 // Retail fn_801BC378: reads the signed byte pair at

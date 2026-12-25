@@ -472,7 +472,7 @@ void fn_801E52E8() {
     float* p1000 = pC00 + 0x100;
     int i;
 
-    PTRAT(lbl_80295B20, 0x1400) = &lbl_8022E660;
+    PTRAT(lbl_80295B20, 0x1400) = *(void**)&lbl_8022E660;  // its first word, a string pointer
     for (i = 0; i < 0x100; i++) {
         int t = i - 0x10;
         int u = i - 0x80;

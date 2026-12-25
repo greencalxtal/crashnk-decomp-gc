@@ -50,7 +50,7 @@ extern "C" void fn_800AA710(S* dst, S* src) {
     v[0] = src->f08 + src->f20 * src->f14;
     v[1] = src->f0C + src->f20 * src->f18;
     v[2] = src->f10 + src->f20 * src->f1C;
-    fn_800AA618(src, v);
+    fn_800AA618(dst, &src->f08);
     fn_800AA618(dst, v);
 }
 

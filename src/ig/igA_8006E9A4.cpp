@@ -14,7 +14,7 @@ extern "C" void fn_8006E9A4(void** arg0) {
     igU32 i = 0;
     while (i < 0x40) {
         if (lbl_80233B7C[i] != 0) {
-            ((void (*)(void**))(*(void***)*arg0)[0x80 / 4])(arg0);
+            ((void (*)(void**, void*))((void**)*arg0)[0x80 / 4])(arg0, lbl_80233B7C[i]);
             lbl_80233B7C[i] = 0;
         }
         i++;

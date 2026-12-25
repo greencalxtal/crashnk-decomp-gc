@@ -68,16 +68,19 @@ extern "C" igU32 fn_8006932C(void* unused, void** out, const char* str) {
     return strlen(str);
 }
 
-extern "C" int fn_800693DC(Holder* self, igU32 off, void** str) {
-    void* s = *str;
+static inline void* intern(void* s) {
     if (s == 0)
         return 0;
     ensureTable();
-    void* interned = fn_800468DC(lbl_802333A8, s);
+    return fn_800468DC(lbl_802333A8, s);
+}
+
+extern "C" void fn_800693DC(Holder* self, igU32 off, void** str) {
+    void* s = *str;
+    void* interned = intern(s);  // a null string is still stored
     fn_800694A4(self, off, &interned);
     if (interned != 0)
         releaseStr(interned);
-    return 0;
 }
 
 extern "C" void fn_800694A4(Holder* self, igU32 off, void** src) {
