@@ -13080,10 +13080,12 @@ ig/ig_80136954.cpp:
 ig/ig_80136fd4.cpp:
 	.text       start:0x80136FD4 end:0x80138EA8
 
-ig/ig_8013adb4.cpp:
-	.text       start:0x8013ADB4 end:0x8013C60C
 ig/ig_80138ea8.cpp:
 	.text       start:0x80138EA8 end:0x8013ADB4
+
+ig/ig_8013adb4.cpp:
+	.text       start:0x8013ADB4 end:0x8013C60C
+
 main/twins/t_8013c60c.cpp:
 	.text       start:0x8013C60C end:0x8013C61C
 
@@ -14669,14 +14671,19 @@ png/png_80158380.cpp:
 png/png_8015a2ec.cpp:
 	.text       start:0x8015A2EC end:0x8015AE44
 	.data       start:0x80221F24 end:0x80221F40
+
 png/png_8015ae44.cpp:
 	.text       start:0x8015AE44 end:0x8015B324
+
 png/png_8015b324.cpp:
 	.text       start:0x8015B324 end:0x8015B7D8
+
 png/png_8015b7d8.cpp:
 	.text       start:0x8015B7D8 end:0x8015BC30
+
 png/png_8015bc30.cpp:
 	.text       start:0x8015BC30 end:0x8015C510
+
 png/png_8015c510.cpp:
 	.text       start:0x8015C510 end:0x8015E140
 

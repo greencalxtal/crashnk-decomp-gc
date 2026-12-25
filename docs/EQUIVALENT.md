@@ -8040,3 +8040,7 @@ near zero even for identical instruction sequences.
 | `cri/cri_801e59fc.cpp` | `fn_801E59FC` | 392 | 62.1 | register allocation and scheduling only; same 3x3 inverse (determinant and nine cofactors times lbl_801EDC78) checked term by term against retail, the only paired-single instructions are FPR saves so diffcheck cannot run it |
 | `cri/cri_801e59fc.cpp` | `fn_801E5B84` | 1380 | 73.6 | measured: 128 of 345 retail instructions equal, 138 differ in registers, 39 in operands, 39 in opcode, 31 extra, 1 missing; diffcheck same |
 | `auto/tu_071520.cpp` | `fn_1_71520` | 580 | 74.8 | measured: 70 of 145 retail instructions equal, 13 differ in registers, 34 in operands, 11 in opcode, 7 extra, 17 missing; diffcheck same |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CD224` | 420 | 99.4 | measured: 96 of 105 retail instructions equal, 9 differ in registers; diffcheck same |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CD3C8` | 1916 | 93.0 | read against retail branch by branch: same geomplanes, calls and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CDD50` | 1984 | 92.8 | read against retail branch by branch: same geomplanes, ridge loop and printline3geom projections; differs in constant/address hoisting and registers (leftover r9/r10 at the varargs call) |
+| `auto/tu_2ccdbc.cpp` | `fn_1_2CE510` | 1180 | 98.5 | read against retail: same facet2point, offsets, colour flip and frees; only two load-order and argument-register setup differences |
