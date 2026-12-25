@@ -7608,3 +7608,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_8004768C` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
+| `auto/tu_12eb0c.cpp` | `fn_1_12EB0C` | 1024 | 97.0 | measured: 209 of 256 retail instructions equal, 6 differ in registers, 37 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12EF0C` | 1108 | 77.4 | measured: 151 of 277 retail instructions equal, 26 differ in registers, 58 in operands, 29 in opcode, 15 extra, 13 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F360` | 284 | 79.9 | measured: 53 of 71 retail instructions equal, 6 differ in registers, 5 in operands, 6 in opcode, 6 extra, 1 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F47C` | 892 | 82.0 | measured: 111 of 223 retail instructions equal, 67 differ in registers, 18 in operands, 18 in opcode, 11 extra, 9 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F84C` | 52 | 82.5 | measured: 10 of 13 retail instructions equal, 2 in operands, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_12eb0c.cpp` | `fn_1_12F898` | 132 | 91.2 | measured: 20 of 33 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
