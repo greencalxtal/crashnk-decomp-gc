@@ -462,7 +462,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8008BCD0.cpp` | `fn_8008BD6C` | 100 | 91.4 | type-checked teardown: same calls; register choice differs around the vtable target kept across the check |
 | `ig/igA_8008C1BC.cpp` | `fn_8008C1BC` | 72 | 98.89 | forward through global vtable: one word differs in the global reload |
 | `ig/igA_8008C1BC.cpp` | `fn_8008C204` | 120 | 82.5 | lazy global creation: same calls and arguments; retail keeps the argument in a callee-saved register and reuses the global address register, GC/2.7 rematerialises both |
-| `ig/igA_8008D940.cpp` | `fn_8008D940` | 152 | 96.47 | one-field registration with three immediate words; same calls and constants, register choice differs in the immediate materialisation |
 | `ig/igA_8008D9E8.cpp` | `fn_8008D9E8` | 80 | 48.5 | static initializer of a global ref: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_8008E1C0.cpp` | `fn_8008E238` | 160 | 91.75 | reference lookup copied into +0: same calls and refcount sequence (addRef on the stored copy, release of the temporary); register allocation differs |
 | `ig/igA_8008E598.cpp` | `fn_8008E598` | 72 | 99.44 | ten-register vtable call with two by-pointer results: one word differs in the local slot setup |
@@ -4740,10 +4739,10 @@ near zero even for identical instruction sequences.
 | `rel/rel_653a8.cpp` | `fn_1_6581C` | 340 | 77.0 | branch order and register allocation differ |
 | `rel/rel_653a8.cpp` | `fn_1_65970` | 224 | 75.2 | f31 kept in a different register across the call |
 | `rel/rel_653a8.cpp` | `fn_1_65A50` | 528 | 12.7 | retail keeps about 100 dead stack spills; the four kart stores match |
-| `rel/rel_65d10.cpp` | `fn_1_65D10` | 8 | 0.0 | tail branch in retail; this is a call plus return |
-| `rel/rel_65d10.cpp` | `fn_1_65D18` | 424 | 79.9 | register order and vtable call scheduling differ; the stores match |
-| `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | register allocation and the extra saved-register frame differ |
-| `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | compare order and register allocation differ |
+| `rel/rel_65d10.cpp` | `fn_1_65D10` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `rel/rel_65d10.cpp` | `fn_1_65D18` | 424 | 80.4 | measured: 50 of 106 retail instructions equal, 18 differ in registers, 24 in operands, 8 in opcode, 6 extra, 6 missing; diffcheck same |
+| `rel/rel_65d10.cpp` | `fn_1_65EC0` | 276 | 75.4 | measured: 39 of 69 retail instructions equal, 12 differ in registers, 4 in operands, 13 in opcode, 2 extra, 1 missing; diffcheck same |
+| `rel/rel_65d10.cpp` | `fn_1_66050` | 60 | 72.3 | measured: 12 of 15 retail instructions equal, 1 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
 | `rel/rel_6614c.cpp` | `fn_1_661F4` | 1004 | 82.5 | the switch is rebuilt from the calls, but retail keeps the scratch slots and register order of each case; equivalent calls and arguments |
 | `rel/rel_e6d40.cpp` | `fn_1_E6D40` | 656 | 54.9 | constant stores (li) in a different order than retail; same stores and calls |
 | `rel/rel_e6d40.cpp` | `fn_1_E6FD0` | 896 | 49.2 | constant stores in a different order than retail; a NULL child skips its vtable call (retail calls through NULL) |
