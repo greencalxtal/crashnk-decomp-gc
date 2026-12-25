@@ -2,7 +2,7 @@
 // bit-stream reader; auto unit tu_0c1f24).
 //
 // fn_1_C1F24(self, stream) reads the item descriptor from a bit stream:
-// a 22-bit flag mask (byte-swapped), a 1-bit "has parameters" flag that gates
+// a 22-bit flag mask, a 1-bit "has parameters" flag that gates
 // the 5-bit and 2-bit parameter words, then for every set mask bit a 1-bit
 // value into self+8, plus the per-bit extras: bit 3 reads the +0x10 byte,
 // bit 8 reads the +0xC two-bit word, bit 0x15 reads the +0x11 byte and, when
@@ -11,8 +11,9 @@
 //
 // The bit reader is the inlined byte-wise copier (source low bits first,
 // result low bits first); it returns 0 and consumes nothing when the stream
-// would run past its limit. Bit values are byte-swapped after 22/5/2-bit
-// reads, as retail does.
+// would run past its limit. Retail assembles 22/5/2-bit values in a
+// little-endian byte buffer and byte-reverses the loaded word, so the stored
+// value is the logical one.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail (build/GCNE7D/main_rel/asm/auto/tu_0c1f24.s).
@@ -84,19 +85,14 @@ static u32 readBits(BitStream* bs, int n) {
     return out;
 }
 
-static u32 bswap32(u32 v) {
-    return (v << 24) | ((v << 8) & 0x00FF0000) | ((v >> 8) & 0x0000FF00) |
-           (v >> 24);
-}
-
 // Retail's bit stream object is the second argument.
 extern "C" void fn_1_C1F24(Self* self, BitStream* bs) {
-    self->f4 = bswap32(readBits(bs, 0x16));
+    self->f4 = readBits(bs, 0x16);
     self->b20 = (u8)readBits(bs, 1);
     self->f8 = 0;
     if (readBits(bs, 1)) {
-        self->f24 = bswap32(readBits(bs, 5));
-        self->f28 = bswap32(readBits(bs, 2));
+        self->f24 = readBits(bs, 5);
+        self->f28 = readBits(bs, 2);
     } else {
         self->f24 = 0;
         self->f28 = 0;
@@ -115,7 +111,7 @@ extern "C" void fn_1_C1F24(Self* self, BitStream* bs) {
                 self->b10 = (u8)readBits(bs, 1);
                 break;
             case 8:
-                self->fC = bswap32(readBits(bs, 2));
+                self->fC = readBits(bs, 2);
                 break;
             case 0x15: {
                 self->b11 = (u8)readBits(bs, 1);
