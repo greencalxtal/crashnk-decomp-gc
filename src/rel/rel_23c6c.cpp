@@ -6,7 +6,7 @@
 extern "C" {
 extern char lbl_1_bss_7B90[];
 
-void fn_801966B8(void* self);
+void fn_801966B8(void);
 
 struct Entry {
     char pad0[4];  // 0x0
@@ -23,7 +23,7 @@ void fn_1_23C6C(void) {
 }
 
 void* fn_1_23C98(void* self) {
-    fn_801966B8(self);
+    fn_801966B8();
     Entry* entries = (Entry*)lbl_1_bss_7B90;
     for (int i = 0; i < 4; i++) {
         entries[i].field8 = i;

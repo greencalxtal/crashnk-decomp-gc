@@ -80,9 +80,12 @@ void fn_1_26F884(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_26FB9C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_270020(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27089C(void* arg0, void* arg1);
-void fn_1_2713A8(void* arg0, f32 f);
-void fn_1_271A40(void* a, void* b, void* c, f32 f);
-void fn_1_271ED4(void* a, void* b, void* c, f32 f);
+u8 fn_1_2713A8(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271A40(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
+u8 fn_1_271ED4(void* world, void* a, void* b, void* pairs, void* contacts,
+               f32 tolerance);
 void fn_1_27228C(void* a, void* b, void* c, void* d, void* e, void* f);
 void fn_1_27328C(void* arg0);
 void fn_1_27329C(void* list);

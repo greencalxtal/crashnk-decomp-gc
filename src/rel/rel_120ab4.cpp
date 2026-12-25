@@ -22,9 +22,9 @@ struct VirtObj {
 };
 
 extern "C" {
-void* fn_1_120B18(void* result, void* object, s32 arg);
+void* fn_1_120B18(void* result, void* object, float* dims);
 
-void* fn_1_120AB4(void* arg0, s32 arg1) {
+void* fn_1_120AB4(void* arg0, float* arg1) {
     void* result = ((VirtObj*)arg0)->slot7(0x5C);
     if (result != 0) {
         result = fn_1_120B18(result, arg0, arg1);
