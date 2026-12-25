@@ -30,9 +30,9 @@ struct TwinVOwned12 : TwinVBase {
     virtual void v11();
 };
 
-extern "C" void fn_1_B6908(void* p);
+extern "C" int fn_1_B6908(void* p);
 
-extern "C" void fn_1_B79AC(TwinVOwned12* p) {
+extern "C" int fn_1_B79AC(TwinVOwned12* p) {
     p->v10();
-    fn_1_B6908(p);
+    return fn_1_B6908(p);
 }

@@ -27,6 +27,7 @@ def equivalent_notes(funcs, limit=12):
 def retail_asm(funcs, limit=60000):
     """(asm of the functions without address columns, functions that did not fit, their .s files)."""
     names = [f["name"] for f in funcs]
+    addrs = {f["name"]: f["addr"] for f in funcs}
     root = MAIN_CHECKOUT / "build/GCNE7D"
     dirs = [str(d) for d in (root / "asm", root / "main_rel/asm") if d.is_dir()]
     _, out = sh(["grep", "-rlF", *(a for n in names for a in ("-e", f".fn {n},")), *dirs]) if dirs else (1, "")
@@ -34,7 +35,9 @@ def retail_asm(funcs, limit=60000):
     for path in out.splitlines():
         with open(path, errors="replace") as f:
             for name, body in re.findall(r"^\.fn ([^,\n]+),[^\n]*\n(.*?)^\.endfn", f.read(), re.S | re.M):
-                if name in names:
+                # names repeat (OnReset x3): the first line's address or file offset must be the function's
+                start = re.match(r"/\* ([0-9A-F]+) ([0-9A-F]+) ", body)
+                if name in names and (not start or addrs[name] in (int(start[1], 16), int(start[2], 16))):
                     bodies[name] = re.sub(r"^/\*.*?\*/\s*", "", body, flags=re.M)
                     where[name] = path
     text, left, used = [], [], 0
@@ -149,7 +152,9 @@ def shape(body):
 @functools.cache
 def shapes():
     """({function: shape}, {solved function: unit}); about 5 s, once per `fac claim`."""
-    state = {f["name"]: f for f in pending_functions()}
+    funcs = pending_functions()
+    repeated = {n for n, k in Counter(f["name"] for f in funcs).items() if k > 1}
+    state = {f["name"]: f for f in funcs if f["name"] not in repeated}
     root, out = MAIN_CHECKOUT / "build/GCNE7D", {}
     for d in ("asm", "main_rel/asm"):
         for path in (root / d).rglob("*.s"):
