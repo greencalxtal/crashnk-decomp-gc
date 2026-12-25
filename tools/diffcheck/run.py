@@ -363,10 +363,6 @@ def declared_returns(path, names):
     return out
 
 
-# stops caused by the random input rather than by the code
-SOFT_STOPS = ("segv", "loop")
-
-
 def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
@@ -379,12 +375,11 @@ def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides):
         tb, mb = normalise(rb, b_lines[key], ret_regs, arg_regs)
         stop_a = next((i for i, x in enumerate(ta) if x[0] == "stop"), None)
         stop_b = next((i for i, x in enumerate(tb) if x[0] == "stop"), None)
-        soft_a = stop_a is not None and ta[stop_a][1] in SOFT_STOPS
-        soft_b = stop_b is not None and tb[stop_b][1] in SOFT_STOPS
-        if (stop_a is not None and stop_b is not None) or soft_a or soft_b:
+        if stop_a is not None and stop_b is not None:
             # a fault on a random pointer: the input was not valid for the
             # function. The two sides may load in a different order, so only
             # the events before the earlier stop are compared, not the memory.
+            # One side alone stopping is a difference: the other ran through.
             stopped += 1
             cut = min(i for i in (stop_a, stop_b) if i is not None)
             ta, tb = ta[:cut], tb[:cut]
