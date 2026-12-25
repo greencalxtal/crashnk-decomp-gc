@@ -1014,6 +1014,9 @@ main/twins/t_8002e030.cpp:
 main/twins/t_8002e0ec.cpp:
 	.text       start:0x8002E0EC end:0x8002E170
 
+ig/ig_8002e808.cpp:
+	.text       start:0x8002E808 end:0x8002F86C
+
 main/twins/t_8002f86c.cpp:
 	.text       start:0x8002F86C end:0x8002F87C
 
