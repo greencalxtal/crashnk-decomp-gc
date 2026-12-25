@@ -1,5 +1,5 @@
-// igGamecubeThread: stack allocation, adoption of the running thread, and the
-// manager's join. .text 0x8003DD60-0x8003DF50.
+// igGamecubeThread: stack allocation and adoption of the running thread. .text 0x8003DD60-0x8003DEDC.
+// fn_8003DEDC is a unit of its own: mwcc emits a function that copies an OSThread after the ones that follow it.
 #include "ig/ig_gamecube_thread.h"
 
 extern "C" {
@@ -18,10 +18,4 @@ extern "C" void fn_8003DDC8(igGamecubeThread* self) {
     self->_thread = *OSGetCurrentThread();
     fn_8005A814(self, self->_stack);
     self->_stack = 0;
-}
-
-extern "C" igResult fn_8003DEDC(void* manager, igGamecubeThread* thread) {
-    thread->_semaphore->lock(1);
-    thread->_semaphore->signal();
-    return lbl_802339D8;
 }

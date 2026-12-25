@@ -1623,7 +1623,7 @@ ig/ig_8003dc14.cpp:
 	.ctors      start:0x801E6124 end:0x801E6128
 
 ig/ig_8003dd60.cpp:
-	.text       start:0x8003DD60 end:0x8003DF50
+	.text       start:0x8003DD60 end:0x8003DEDC
 
 main/twins/t_8003df50.cpp:
 	.text       start:0x8003DF50 end:0x8003DF74
