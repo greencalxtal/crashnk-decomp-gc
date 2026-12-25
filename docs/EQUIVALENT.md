@@ -3251,8 +3251,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2623fc.cpp` | `fn_1_2623FC` | 608 | 63.5 | sweep pair finder over built list + arg0 arrays (cror >= inner matches, membership-gated second list); scheduling differs (W10 vendor) |
 | `rel/rel_26265c.cpp` | `fn_1_26265C` | 412 | 64.2 | sweep pair finder over arg0's own arrays; scheduling differs (W10 vendor) |
 | `rel/rel_2627f8.cpp` | `fn_1_262828` | 784 | 7.1 | bitmask field test over 32 fields at +0x104: loop form vs retail unroll (W10 vendor) |
-| `rel/rel_262b38.cpp` | `fn_1_262B38` | 628 | 71.2 | overlap test: same-body/flag gates, AABB, type-0x400 transforms via fn_1_284CA0, mask test, user callback; scheduling differs (W10 vendor) |
-| `rel/rel_262b38.cpp` | `fn_1_262DAC` | 256 | 78.4 | ordered pair emit with dedupe search via fn_1_263250; scheduling differs (W10 vendor) |
+| `rel/rel_262b38.cpp` | `fn_1_262DAC` | 256 | 78.4 | measured: 23 of 64 retail instructions equal, 10 differ in registers, 18 in operands, 6 in opcode, 2 extra, 7 missing; diffcheck same |
 | `rel/rel_262eac.cpp` | `fn_1_262EAC` | 372 | 92.0 | list migration by flag byte with swap-remove and unk185 dirty marking; scheduling differs (W10 vendor) |
 | `rel/rel_263020.cpp` | `fn_1_263020` | 560 | 62.5 | quicksort: insertion cutoff, cycling pseudo-random pivots via bss counter, partition + recurse-smaller; scheduling differs (W10 vendor) |
 | `rel/rel_25c454.cpp` | `fn_1_25C454` | 316 | 99.8 | deleting dtor: stamp 35B44 + slot-3, fn_1_25DA3C subobject, base stamp chain; scheduling differs (W10 vendor) |
