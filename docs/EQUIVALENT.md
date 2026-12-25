@@ -7473,3 +7473,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9D28` | 168 | 73.8 | retail spills extra iterator temporaries; same grow (fn_1_2B9334) and shrink (fn_1_2B9DD0) branches and arguments |
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9DD0` | 180 | 73.6 | register allocation and copy order of the iterator temporaries; same early return, move call and size update |
 | `auto/tu_2b9b7c.cpp` | `fn_1_2B9E84` | 1312 | 41.7 | retail unrolls the word loops 8x, ours does not; same mask cases including the last-word quirk, checked against a bit-array model on the host |
+| `ig/ig_8010e2f8.cpp` | `fn_8010E420` | 276 | 95.1 | measured: 60 of 69 retail instructions equal, 6 differ in registers, 3 missing; diffcheck same |
