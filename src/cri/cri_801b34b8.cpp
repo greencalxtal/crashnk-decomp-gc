@@ -2,7 +2,8 @@
 // reconstruction (residual add with clip table, motion-compensation
 // dispatch), the macroblock-header loops of the three picture types and the
 // motion-vector VLC reader. Surrounding range: CRI middleware
-// (docs/CENSUS.md). Flags: cflags_engine in configure.py (GC/2.7).
+// (docs/CENSUS.md). Flags: cflags_zlib + `-use_lmw_stmw on` in configure.py
+// (GC/2.7, the CRI decoder family of cri_801b2968.cpp).
 //
 // `self` is the big CRI decoder context; its layout is not recovered, fields
 // are reached by fixed byte offsets (same convention as cri_801bce54.cpp).

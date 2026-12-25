@@ -4058,21 +4058,21 @@ near zero even for identical instruction sequences.
 
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
-| `cri/cri_801b34b8.cpp` | `fn_801B34B8` | 312 | 19.4 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines `lha`/`lbzx`/`stb` |
-| `cri/cri_801b34b8.cpp` | `fn_801B39EC` | 348 | 7.4 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines `lha`/`lbzx`/`stb` |
-| `cri/cri_801b34b8.cpp` | `fn_801B35F0` | 572 | 64.7 | motion-compensation dispatch: same callback at +0x290, same table index maths and context stores; register colouring and scheduling differ |
-| `cri/cri_801b34b8.cpp` | `fn_801B382C` | 132 | 74.3 | same calls and arguments; frame setup and `addi` order differ |
-| `cri/cri_801b34b8.cpp` | `fn_801B38B0` | 96 | 76.7 | same calls and arguments; frame setup and `addi` order differ |
-| `cri/cri_801b34b8.cpp` | `fn_801B3910` | 96 | 76.7 | same calls and arguments; frame setup and `addi` order differ |
-| `cri/cri_801b34b8.cpp` | `fn_801B3970` | 124 | 72.1 | same calls and arguments; frame setup and `addi` order differ |
-| `cri/cri_801b34b8.cpp` | `fn_801B3B84` | 220 | 29.7 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
-| `cri/cri_801b34b8.cpp` | `fn_801B3C80` | 64 | 87.4 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
-| `cri/cri_801b34b8.cpp` | `fn_801B3CC0` | 140 | 75.4 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
-| `cri/cri_801b34b8.cpp` | `fn_801B3C60` | 32 | 99.1 | field stores in another order; `3C60`/`3C80` swap the two `li` arms of `mode ? 4 : -1`; `3B84` leaves r7 (callback arg 5) uninitialised in retail, 0 here |
-| `cri/cri_801b34b8.cpp` | `fn_801B3D4C` | 936 | 65.6 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
-| `cri/cri_801b34b8.cpp` | `fn_801B40F4` | 1556 | 66.1 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
-| `cri/cri_801b34b8.cpp` | `fn_801B48D0` | 1452 | 64.2 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
-| `cri/cri_801b34b8.cpp` | `fn_801B4708` | 412 | 61.0 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases `pos == 31` / `pos == 27` in single skips and keeps the reader in r28..r31, ours uses the generic refill |
+| `cri/cri_801b34b8.cpp` | `fn_801B34B8` | 312 | 18.5 | measured: 14 of 78 retail instructions equal, 33 differ in registers, 7 in operands, 23 in opcode, 27 extra, 1 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B39EC` | 348 | 46.1 | block add/clip and intra reconstruction as plain loops; retail unrolls the 8-element rows and pipelines lha/lbzx/stb |
+| `cri/cri_801b34b8.cpp` | `fn_801B35F0` | 572 | 72.3 | motion-compensation dispatch: same callback at +0x290, same table index maths and context stores; register colouring and scheduling differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B382C` | 132 | 74.3 | same calls and arguments; frame setup and addi order differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B38B0` | 96 | 76.7 | measured: 14 of 24 retail instructions equal, 5 differ in registers, 1 in operands, 1 in opcode, 3 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B3910` | 96 | 76.7 | same calls and arguments; frame setup and addi order differ |
+| `cri/cri_801b34b8.cpp` | `fn_801B3970` | 124 | 72.1 | same calls and arguments; retail keeps self+0x110 in r30 across the fn_801B34B8 call and saves r29/r30 (six more instructions), ours recomputes the addresses per use |
+| `cri/cri_801b34b8.cpp` | `fn_801B3B84` | 220 | 41.6 | field stores in another order; 3C60/3C80 swap the two li arms of mode ? 4 : -1; 3B84 leaves r7 (callback arg 5) uninitialised in retail, 0 here |
+| `cri/cri_801b34b8.cpp` | `fn_801B3C80` | 64 | 87.4 | measured: 6 of 16 retail instructions equal, 8 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B3CC0` | 140 | 75.4 | measured: 13 of 35 retail instructions equal, 4 differ in registers, 14 in operands, 2 in opcode, 4 extra, 2 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B3C60` | 32 | 99.1 | measured: 5 of 8 retail instructions equal, 2 in operands, 1 in opcode; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B3D4C` | 936 | 68.6 | measured: 50 of 234 retail instructions equal, 101 differ in registers, 30 in operands, 36 in opcode, 15 extra, 17 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B40F4` | 1556 | 69.0 | bit reader kept in a local struct: same peeks, skips, VLC tables, callbacks and stream calls; retail special-cases pos == 31 / pos == 27 in single skips and keeps the reader in r28..r31, ours uses the generic refill |
+| `cri/cri_801b34b8.cpp` | `fn_801B48D0` | 1452 | 65.9 | measured: 71 of 363 retail instructions equal, 167 differ in registers, 53 in operands, 48 in opcode, 35 extra, 24 missing; diffcheck same |
+| `cri/cri_801b34b8.cpp` | `fn_801B4708` | 412 | 63.7 | measured: 35 of 103 retail instructions equal, 33 differ in registers, 13 in operands, 20 in opcode, 10 extra, 2 missing; diffcheck same |
 | `ig/igA_4606c.cpp` | `fn_8004606C` | 192 | 99.3 | retail releases the string temporary through `addi r4,r4,-8` and reads the count at +4 (the header pointer is a separate register value); GC/2.7 folds the -8 into the load offsets (`lwz -4(r4)`, `lwz -8(r4)`), one instruction shorter; the loop index and the bool take r29/r30 swapped; the same behaviour (strcmp == 0 returns the element, the temporary is released before the test) |
 
 ### Scene object pair fn_1_184068 / fn_1_18419C (2026-12-16, card 331)
