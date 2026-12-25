@@ -4,7 +4,7 @@
 #include "ig/ig_vtable.h"
 
 extern "C" {
-extern void* lbl_801F7B70;
+extern char lbl_801F7B70[];  // vtable
 
 void fn_800589A4(void* self);
 void* fn_8005A8B4(void* self);
