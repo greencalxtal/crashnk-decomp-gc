@@ -7621,3 +7621,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_8009c150.cpp` | `fn_8009C67C` | 324 | 94.3 | measured: 71 of 81 retail instructions equal, 6 differ in registers, 4 in opcode; diffcheck same |
 | `auto/tu_124e80.cpp` | `fn_1_124E80` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_124e80.cpp` | `fn_1_124EEC` | 656 | 79.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; vectors built from layout+0x110..0x124 |
+| `auto/tu_1251f8.cpp` | `fn_1_1251F8` | 1008 | 73.5 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; recolour loop is a shared inline with equal colours |
+| `auto/tu_1251f8.cpp` | `fn_1_1255E8` | 556 | 85.3 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming |
