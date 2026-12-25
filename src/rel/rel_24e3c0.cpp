@@ -281,7 +281,7 @@ extern "C" void fn_1_24E6DC(void* arg0_, void* arg1) {
     u32 buf40[3];
     fn_1_252930(buf40, lbl_1_rodata_19190, 0);
     p = fn_1_2561E8(arg1, buf40);
-    fn_1_256AE4(p, (*(u8*)(*(char**)(arg0 + 0x100) + 0x18) & 0x20) != 0);
+    fn_1_256AE4(p, (*(u8*)(*(char**)(arg0 + 0x100) + 0x18) & 0x40) != 0);
     fn_1_2528AC(buf40, -1);
     fn_1_256A7C(arg1, 0);
     u32 buf34[3];

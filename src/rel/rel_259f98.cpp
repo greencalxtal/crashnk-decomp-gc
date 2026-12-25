@@ -14,19 +14,20 @@ typedef float f32;
 extern char lbl_1_data_357A8[];
 
 extern "C" {
-void fn_1_259F98(void* self, f32 f1, f32 f2);
+void* fn_1_259F98(void* self, f32 f1, f32 f2);
 void fn_1_259FF4(void* arg0, void* arg1);
 void* fn_1_2348C8(void* self);
 s32 fn_1_2AA8D8(void* list);
 void* fn_1_2AA8E0(void* list, s32 index);
 }
 
-extern "C" void fn_1_259F98(void* self_, f32 f1, f32 f2) {
+extern "C" void* fn_1_259F98(void* self_, f32 f1, f32 f2) {
     char* self = (char*)self_;
     fn_1_2348C8(self_);
     *(void**)(self + 0) = lbl_1_data_357A8;
     *(f32*)(self + 0x1C) = f1;
     *(f32*)(self + 0x20) = f2;
+    return self_;
 }
 
 extern "C" void fn_1_259FF4(void* arg0_, void* arg1) {
