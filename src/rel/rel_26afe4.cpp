@@ -25,11 +25,6 @@ struct List3 {
     void* data;
 };
 
-struct PairKey {
-    u32 lo;
-    u32 hi;
-};
-
 typedef u8 (*UserFn0)(void* a, void* b, int zero);
 typedef u8 (*UserFn3)(void* a, void* b, f32* c);
 typedef void (*Slot10Fn)(void* self, void* list);
@@ -112,14 +107,6 @@ void fn_1_38298(void* vec, int flag);
 void fn_1_383CC(void* vec);
 void fn_80007024(void* ptr, void* ctor, void* dtor, s32 size, s32 count);
 extern void fn_1_2493F0(void);
-}
-
-static inline void makeKey(PairKey* key, void* a_, void* b_) {
-    s32 sgn = (s32)b_ >> 31;
-    u32 hi = (u32)b_ + (u32)(sgn & 1);
-    u32 carry = (hi < (u32)b_) ? 1u : 0u;
-    key->lo = (u32)a_ + (u32)sgn + carry;
-    key->hi = hi;
 }
 
 static inline void appendPair(void* list, void* a, void* b) {

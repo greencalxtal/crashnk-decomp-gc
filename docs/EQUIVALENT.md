@@ -3284,11 +3284,11 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_25d990.cpp` | `fn_1_25EEC4` | 2328 | 53.2 | insert fill: in-place head/suffix shift or grow+copy+fill; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25F7DC` | 616 | 66.5 | push-back word: fn_1_249F9C slot store or grow+copy; scheduling differs (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25FA44` | 24 | 47.3 | returns 0x3FFFFFFF max size (W10 vendor) |
-| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 83.3 | sweep: fn_1_26AAC4 twice around fn_1_27089C, B0/BC pair dedupe with fn_1_274680 (W10 vendor) |
+| `rel/rel_26a368.cpp` | `fn_1_26A368` | 364 | 83.3 | measured: 57 of 91 retail instructions equal, 9 differ in registers, 11 in operands, 4 in opcode, 1 extra, 10 missing; diffcheck same |
 | `rel/rel_26a4d4.cpp` | `fn_1_26A4D4` | 588 | 83.1 | broadphase: slot-10 fills into arg0+0x1D0 list, fn_1_26AFE4 per pair, new-record tolerance scan (W10 vendor) |
 | `rel/rel_26a4d4.cpp` | `fn_1_26A720` | 932 | 66.5 | pair build: fn_1_262B38 overlap, key-ordered pair, fn_1_263250 lookup, fn_1_2632EC append (W10 vendor) |
 | `rel/rel_26a4d4.cpp` | `fn_1_26AAC4` | 1312 | 79.0 | pair flush: B0/BC membership gates, fn_1_383CC clear, new-record appends (W10 vendor) |
-| `rel/rel_26afe4.cpp` | `fn_1_26AFE4` | 424 | 90.5 | type-pair switch on arg1+arg2 type sum, six-arg passthrough (W10 vendor) |
+| `rel/rel_26afe4.cpp` | `fn_1_26AFE4` | 424 | 90.5 | measured: 34 of 106 retail instructions equal, 2 differ in registers, 63 in operands, 2 extra, 7 missing; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B18C` | 428 | 85.5 | measured: 53 of 107 retail instructions equal, 28 differ in registers, 15 in operands, 2 in opcode, 3 extra, 9 missing; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B338` | 288 | 98.8 | measured: 54 of 72 retail instructions equal, 18 differ in registers; diffcheck same |
 | `rel/rel_26b18c.cpp` | `fn_1_26B458` | 908 | 55.8 | same calls and branches as the asm (fn_1_27F04C distance, s64 pair key, fn_1_276294 contact, negated normal, fn_1_26B18C with swapped bodies); record copied by loops instead of f25-f31, retail also writes the negated normal back to its dead local |
