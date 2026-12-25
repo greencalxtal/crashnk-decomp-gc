@@ -4639,6 +4639,9 @@ runtime/runtime_800793f0.cpp:
 runtime/MSL_C/printf_v.c:
 	.text       start:0x8007947C end:0x800795F4
 
+runtime/runtime_800795f4.cpp:
+	.text       start:0x800795F4 end:0x800796DC
+
 runtime/MSL_C/printf_write.c:
 	.text       start:0x800796DC end:0x800797A0
 
