@@ -7940,3 +7940,10 @@ near zero even for identical instruction sequences.
 | `ig/ig_800352e0.cpp` | `fn_800352E0` | 3900 | 77.2 | measured: 406 of 975 retail instructions equal, 72 differ in registers, 389 in operands, 15 in opcode, 104 extra, 93 missing; diffcheck same |
 | `ig/ig_80099850.cpp` | `fn_8009997C` | 980 | 91.8 | measured: 116 of 245 retail instructions equal, 70 differ in registers, 51 in operands, 5 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_80099850.cpp` | `fn_80099D50` | 344 | 96.3 | measured: 74 of 86 retail instructions equal, 2 differ in registers, 8 in operands, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013ADB4` | 568 | 26.7 | same per-axis edges, cross product e1 x e2, 1e-6 guard and -y/x, -z/x stores; loop not unrolled |
+| `ig/ig_8013adb4.cpp` | `fn_8013AFEC` | 512 | 86.2 | same element addresses, call to fn_8013ADB4 and s/t accumulation into the three indexed elements; codegen differs |
+| `ig/ig_8013adb4.cpp` | `fn_8013B1EC` | 3572 | 88.3 | measured: 484 of 893 retail instructions equal, 117 differ in registers, 236 in operands, 26 in opcode, 34 extra, 30 missing; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013BFE0` | 920 | 86.9 | same guards, array creation, attribute copy loop and flat-normal loop with e1=v1-v0 e2=v2-v0, checked branch by branch |
+| `ig/ig_8013adb4.cpp` | `fn_8013C378` | 136 | 84.1 | measured: 23 of 34 retail instructions equal, 6 differ in registers, 2 in operands, 3 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013C400` | 328 | 77.4 | same three reads, degenerate test a==b b==c a==c, compaction writes and final resize call |
+| `ig/ig_8013adb4.cpp` | `fn_8013C548` | 196 | 92.3 | measured: 29 of 49 retail instructions equal, 12 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
