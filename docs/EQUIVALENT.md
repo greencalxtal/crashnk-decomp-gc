@@ -8002,3 +8002,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80136fd4.cpp` | `fn_801388CC` | 1500 | 85.8 | register allocation and stack layout; same branches, vtable offsets (6c 78 a0 ac b8 c0 cc d4 90 84), bit fields and compare order as retail, checked from the asm (diffcheck cannot run: paired singles) |
 | `auto/tu_0a6560.cpp` | `fn_1_A6560` | 36 | 98.9 | measured: 7 of 9 retail instructions equal, 2 differ in registers; diffcheck same |
 | `auto/tu_0a69a8.cpp` | `fn_1_A69A8` | 52 | 84.6 | measured: 12 of 13 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0a6a60.cpp` | `fn_1_A6A60` | 208 | 74.3 | measured: 41 of 52 retail instructions equal, 3 differ in registers, 1 in operands, 4 in opcode, 3 extra, 3 missing; diffcheck same |
