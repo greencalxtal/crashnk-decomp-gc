@@ -349,7 +349,7 @@ def parse_line(side, line, ret_regs, arg_regs):
     return None
 
 
-FLOAT_TYPES = {"float", "double", "f32", "f64"}
+FLOAT_TYPES = {"float", "double", "f32", "f64", "igF32", "igF64", "coordT", "realT"}
 
 
 def source_path(name, rel):

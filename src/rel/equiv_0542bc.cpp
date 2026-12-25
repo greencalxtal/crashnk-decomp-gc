@@ -51,7 +51,7 @@ extern "C" void fn_1_AA38(void* bs, u32 value, s32 bits);
 extern "C" void fn_1_55778(void* bs, s32 bits, f32 value, f32 min, f32 max);
 extern "C" void fn_1_28194(void* bs, f32* v, s32 bits, f32 a, f32 b, f32 c, f32 d);
 extern "C" void fn_1_556F4(void* bs, f32* v, s32 bits, f32 a, f32 b, f32 c);
-extern "C" void fn_1_553C4(void* bs, s32 bits, const f32* table, f32 a, f32 b, f32 c, f32 d);
+extern "C" void fn_1_553C4(void* bs, s32 bits, f32 value, f32 range);
 extern "C" void fn_1_2EDA4(void* bs, f32* v, s32 bits, f32 a, f32 b);
 extern "C" void fn_1_55648(f32* out, f32* in);
 extern "C" void fn_1_AE61C(f32* out, void* obj, f32 a, f32 b);
@@ -141,10 +141,10 @@ extern "C" void fn_1_542BC(void* st, void* bs) {
     fn_1_556F4(bs, v44, 0x10, lbl_1_rodata_1464C, F(krt, 0x44), F(krt, 0x40));
     fn_1_55648(v28, v70);
     fn_1_2EDA4(bs, v28, 8, lbl_1_rodata_14640, lbl_1_rodata_14624);
-    fn_1_553C4(bs, 8, &lbl_1_rodata_14650,
+    fn_1_553C4(bs, 8,
                F(krt, 0x78) * F(krt, 0x28) +
                    (F(krt, 0x70) * F(krt, 0x20) + F(krt, 0x74) * F(krt, 0x24)),
-               lbl_1_rodata_14650, F(krt, 0x28), F(krt, 0x78));
+               lbl_1_rodata_14650);
     fn_1_55778(bs, 8, F(sub, 0x42C), lbl_1_rodata_14620, lbl_1_rodata_1464C);
     fn_1_55778(bs, 8, F(st, 0x64), lbl_1_rodata_14640, lbl_1_rodata_14624);
     if (B(st, 0xBC)) {

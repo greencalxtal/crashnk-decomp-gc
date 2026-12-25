@@ -36,7 +36,7 @@ typedef struct _TRK_Msg {
  * @size{0xC}
  */
 typedef struct TRKEvent {
-	int mEventType;
+	u8 mEventType;
 	int _04;
 	int mBufferIndex;
 } TRKEvent;
@@ -107,8 +107,7 @@ typedef struct TRKBuffer {
 	u32 _04;
 	s32 _08;
 	u32 _0C;
-	u32 _10;
-	u8 mBuffer[0x87C]; /* _10 */
+	u8 mBuffer[0x880]; /* _10 */
 } TRKBuffer;
 typedef enum { TRKSuccess = 0, TRKError100 = 0x100, TRKError301 = 0x301, TRKError302 = 0x302 } TRKResult;
 

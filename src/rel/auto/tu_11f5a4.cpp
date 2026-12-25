@@ -29,7 +29,7 @@ void fn_1_11C764(void* o, s32 n);
 void fn_1_119C44(void* self, void* a, void* b);
 void* fn_1_1207BC(void* owner, f32* size, char* name);
 void* fn_1_120360(void* owner, void* desc, void* arg);
-void* fn_1_120AB4(void* arg0, s32 arg1);
+void* fn_1_120AB4(void* arg0, f32* arg1);
 void fn_1_120830(void* self, f32* v);
 void* fn_1_80004(void* a, s32 b, void* c, u32 d);
 char* fn_1_4B4AC(void* a, s32 b);
@@ -264,9 +264,9 @@ extern "C" void* fn_1_11FC5C(void* self, void* owner, void* desc, void* data) {
         p[0] = FLD(f32, d, 0x450);
         p[1] = FLD(f32, d, 0x454);
         p[1] = FLD(f32, d, 0x454) - lbl_1_rodata_160B4;
-        FLD(void*, self, 0x5C) = fn_1_120AB4(owner, (s32)p);
+        FLD(void*, self, 0x5C) = fn_1_120AB4(owner, p);
     } else {
-        FLD(void*, self, 0x5C) = fn_1_120AB4(owner, (s32)(FLD(char*, self, 0x38) + 0x450));
+        FLD(void*, self, 0x5C) = fn_1_120AB4(owner, (f32*)(FLD(char*, self, 0x38) + 0x450));
     }
 
     f32 white[4];

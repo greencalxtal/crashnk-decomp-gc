@@ -52,6 +52,9 @@ with tempfile.TemporaryDirectory() as d:
     src.parent.mkdir(parents=True)
     src.write_text('extern "C" void fn_x(void* self) {\n}\n')
     assert run.declared_returns(run.source_path("auto/tu_x.cpp", True), ["fn_x"]) == {"fn_x": ()}
+    # the engine's float typedefs return in f1, not r3
+    src.write_text('extern "C" igF32 fn_x(void* self) {\n}\n')
+    assert run.declared_returns(src, ["fn_x"]) == {"fn_x": ("f1",)}
     assert run.source_path("auto/tu_x.cpp", False) == Path(d) / "src/auto/tu_x.cpp"
     assert run.source_path("rel/rel_x.cpp", True) == Path(d) / "src/rel/rel_x.cpp"
     run.ROOT = real_root

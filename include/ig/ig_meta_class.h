@@ -9,6 +9,8 @@
  * tags as in ig_object.h.
  * ========================================================================== */
 
+/* ig_meta_class.h and ig_meta_object.h spell fn_80057240 and fn_80057158
+ * differently: the first one included declares them. */
 #include "ig/ig_object.h"
 
 typedef igRef<igMetaObject> igMetaObjectRef;
@@ -18,6 +20,7 @@ typedef igMetaObject* (*igClassMetaGetter)();
 /* [GC] Engine start-up once-guard called first by most getMetaObject blocks. */
 extern "C" void fn_80028178();
 
+#ifndef IG_META_OBJECT_H
 /* [GC] Meta builder: see fn_80057240. `pStatic` is the class's static meta
  * pointer slot; arg9..arg13 come on the stack. */
 extern "C" igMetaObjectRef fn_80057240(igU8 abstractFlag,
@@ -26,9 +29,12 @@ extern "C" igMetaObjectRef fn_80057240(igU8 abstractFlag,
     const char* name, igU32 size,
     igU32 (*defaultValue)(), igU32 a10, void (*fieldInit)(),
     void* a12, void** a13);
+#endif
 
+#ifndef IG_META_OBJECT_H
 /* [GC] arkRegister-like: call a getMetaObject and run the per-class callbacks. */
 extern "C" void fn_80057158(igMetaObjectGetter getter);
+#endif
 
 /* Field-list helpers used by the per-class field initialisers. */
 extern "C" igS32 fn_80056B18(igMetaObject* meta);
