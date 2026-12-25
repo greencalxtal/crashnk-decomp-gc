@@ -7724,3 +7724,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_0675d4.cpp` | `fn_1_6765C` | 204 | 84.5 | measured: 24 of 51 retail instructions equal, 10 differ in registers, 9 in operands, 8 in opcode, 1 extra; diffcheck same |
 | `auto/tu_067d2c.cpp` | `fn_1_67D2C` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
 | `auto/tu_067d2c.cpp` | `fn_1_67D34` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_067d9c.cpp` | `fn_1_67D9C` | 148 | 86.6 | measured: 29 of 37 retail instructions equal, 5 differ in registers, 2 in opcode, 1 extra, 1 missing; diffcheck same |
