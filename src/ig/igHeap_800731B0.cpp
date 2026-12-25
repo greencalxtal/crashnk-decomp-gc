@@ -437,8 +437,10 @@ extern "C" void free(void* mem) {
             b->fd = f;
         }
         if (next != h->top) {
+            // read first: with nsize 0 this word is next->head itself
+            igU32 after = word(next, nsize + 4);
             next->head = nsize;
-            if (!(word(next, nsize + 4) & 1)) {
+            if (!(after & 1)) {
                 Chunk* f = next->fd;
                 Chunk* b = next->bk;
                 size += nsize;
@@ -501,8 +503,10 @@ extern "C" void fn_80073C2C(Heap* h) {
                         b->fd = f;
                     }
                     if (n != h->top) {
+                        // read first: with nsize 0 this word is n->head itself
+                        igU32 after = word(n, nsize + 4);
                         n->head = nsize;
-                        if (!(word(n, nsize + 4) & 1)) {
+                        if (!(after & 1)) {
                             Chunk* f = n->fd;
                             size += nsize;
                             Chunk* b = n->bk;
