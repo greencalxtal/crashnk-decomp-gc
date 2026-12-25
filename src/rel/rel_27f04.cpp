@@ -14,7 +14,7 @@ extern char lbl_1_data_3580[];
 extern float lbl_1_rodata_14108[];
 }
 
-extern "C" void fn_1_27F04(char* self, void* arg1, void* arg2, float* vector) {
+extern "C" void fn_1_27F04(char* self, void* arg1, float* vector, void* arg2) {
     *(void**)self = arg1;
     *(void**)(self + 0x4) = lbl_1_data_1D70;
     *(unsigned short*)(self + 0x8) = 0x14;
