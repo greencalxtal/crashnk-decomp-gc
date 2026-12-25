@@ -260,13 +260,12 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_8006C988.cpp` | `fn_8006CF1C` | 116 | 69.1 | string hash modulo bucket count; GC/2.7 colours the accumulator and pointer differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006CF90` | 220 | 64.0 | hash insert with grow-at-half; GC/2.7 colours the probe index and slot pointer differently |
 | `ig/igMeta_8006C988.cpp` | `fn_8006D06C` | 408 | 81.2 | hash rebuild; same calls, GC/2.7 schedules the loop and refcount release differently |
-| `ig/igMeta_8006DC30.cpp` | `fn_8006DC30` | 100 | 87.0 | entry-buffer resize; GC/2.7 reorders the capacity reload |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006DDC0` | 392 | 87.9 | range lookup by hash slot; register allocation and the backward scan layout differ |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006DF48` | 192 | 88.7 | two vtable dispatches with an aggregate out slot; GC/2.7 colours the saved arguments differently |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E008` | 132 | 70.0 | find-or-create forward; GC/2.7 schedules the two vtable loads apart |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E08C` | 268 | 89.1 | append record and register; same calls, GC/2.7 materialises the buffer pointer differently |
 | `ig/igMeta_8006DC30.cpp` | `fn_8006E1D4` | 220 | 64.0 | hash insert with grow-at-half; GC/2.7 colours probe index and slot pointer differently |
-| `ig/igMeta_8006DC30.cpp` | `fn_8006E2B0` | 364 | 74.6 | hash rebuild and stride computation; same calls, loop and register allocation differ |
+| `ig/igMeta_8006DC30.cpp` | `fn_8006E2B0` | 364 | 88.16 | hash rebuild and stride computation; same calls, loop and register allocation differ |
 | `ig/igMeta_8006D5F8.cpp` | `fn_8006D61C` | 140 | 96.8 | intern through the lazy `lbl_802333A8` table: same calls, GC/7.2 tests the allocation result in place (`cmplwi`) where retail moves it to r0, and stores the null result early instead of sharing the tail store |
 | `ig/igHeap_800731B0.cpp` | `fn_800731B0` | 116 | 81.0 | bin index by normalising shifts and counting; same arithmetic, GC/2.7 keeps the running value and the shift total in swapped registers (r4/r5) |
 | `ig/igHeap_800731B0.cpp` | `fn_800732B4` | 716 | 85.3 | segment grow (sbrk, fencepost, old top release); same calls, branches and chunk fields, GC/2.7 colours the many locals differently |

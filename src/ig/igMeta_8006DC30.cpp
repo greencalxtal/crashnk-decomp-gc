@@ -71,8 +71,8 @@ static inline void** vt(void* self) {
 
 extern "C" void fn_8006DC30(int* out, Table* self, int n) {
     int size = n * 4;
+    Buffer* b = self->entries; // retail loads it before the sign test
     if (size >= 0) {
-        Buffer* b = self->entries;
         if (size <= b->capacity)
             b->length = size;
         else
@@ -247,18 +247,20 @@ extern "C" void fn_8006E2B0(Table* self, int arg) {
         else
             fn_800282F4(h, arg, 4);
     }
-    for (int i = 0; i < h->count; i++)
+    h = self->hash;
+    int count = h->count;
+    for (int i = 0; i < count; i++)
         h->slots[i] = lbl_801FCBA8;
     if (self->_C != 0) {
-        self->stride = (self->_14 - self->_10) / self->_C;
-        if ((self->_14 - self->_10) % self->_C != 0)
+        self->stride = (unsigned)(self->_14 - self->_10) / (unsigned)self->_C;
+        if ((unsigned)(self->_14 - self->_10) % (unsigned)self->_C != 0)
             self->stride++;
     } else {
         self->stride = 1;
     }
     Buffer* b = self->entries;
     Entry* p = (Entry*)b->data;
-    Entry* end = (Entry*)(b->data + ((b->length >> 2) + ((b->length >> 1) & 1)) * 0x10);
+    Entry* end = (Entry*)(b->data + (b->length / 4) * 0x10);
     while (p < end) {
         if (((V70Fn)self->vtable[0x70 / 4])(self, p->id, p->typeId,
                                            ((char*)p - b->data) / 16) == 0)
