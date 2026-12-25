@@ -6,7 +6,7 @@
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 
 extern "C" {
-igS32 fn_800B995C();
+igS32 fn_800B995C(void* clut);
 igU8 fn_800CBB7C(igS32 mode);
 igU8 fn_800CBE6C(igS32 mode);
 void fn_800CBFF4(igU8* buf, igS32 count, igS32 mode);
@@ -19,6 +19,6 @@ extern "C" igS32 fn_800CC054(void* self) {
     if (FLD(void*, self, 0x34) != 0)
         fn_800CBFF4(FLD(igU8*, self, 0x34), FLD(igS32, self, 0x8) * FLD(igS32, self, 0xC), mode);
     if (fn_800CBB7C(mode) && FLD(void*, self, 0x44) != 0)
-        return fn_800B995C();
+        return fn_800B995C(FLD(void*, self, 0x44));
     return 1;
 }
