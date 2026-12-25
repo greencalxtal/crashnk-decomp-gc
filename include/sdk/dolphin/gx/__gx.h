@@ -4,6 +4,10 @@
 #include <dolphin/gx.h>
 #include <dolphin/os.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Release build: verification/assert code is compiled out. */
 #ifndef DEBUG
 #define ASSERTMSGLINE(line, exp, ...) ((void)0)
@@ -230,5 +234,9 @@ void __GXPEInit(void);
 void __GXSetSUTexRegs(void);
 void __GXFlushTextureState(void);
 void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif
