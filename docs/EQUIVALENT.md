@@ -1100,7 +1100,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800A82D4.cpp` | `fn_800A83BC` | 844 | 58.36 | adjugate: the same 16 cofactor expressions over the input's 16 floats; retail spills float products through `stfd`/`lfd` pairs and mwcc schedules the products in a different order |
 | `ig/igA_800A82D4.cpp` | `fn_800A8708` | 252 | 86.06 | 4x4 determinant: same fully expanded cofactor expression; two products are scheduled apart |
 | `ig/igA_800A82D4.cpp` | `fn_800A8804` | 1300 | 26.96 | Gram-Schmidt with homogeneous divide, three rsqrt Newton chains, cross product and determinant sign fix; same calls/arguments and the same six output stores, scalar sqrt instead of the inlined paired-single rsqrt sequence |
-| `ig/igA_800AAAA8.cpp` | `fn_800AAAA8` | 912 | 21.37 | matrix -> quaternion with largest-diagonal selection; same reads, branch structure, sqrt and four output stores in every path, mwcc schedules the products differently and the sqrt sequence is the bit-hack Newton one |
+| `ig/igA_800AAAA8.cpp` | `fn_800AAAA8` | 912 | 77.71 | matrix -> quaternion with largest-diagonal selection; same reads, branch structure, sqrt and four output stores in every path, mwcc schedules the products differently and the sqrt sequence is the bit-hack Newton one |
 | `ig/igA_800AAAA8.cpp` | `fn_800AAE38` | 352 | 95.80 | Euler -> quaternion (half angles): same six cos/sin calls with the same arguments and the same four products |
 | `ig/igA_800AAAA8.cpp` | `fn_800AAF98` | 248 | 90.81 | quaternion -> 4x4 matrix: same 2x products and identity tail; register allocation differs |
 | `ig/igA_800AAAA8.cpp` | `fn_800AB090` | 192 | 95.31 | quaternion -> 3x3 matrix: same nine products; one register choice differs |
@@ -1108,21 +1108,21 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `ig/igA_800AAAA8.cpp` | `fn_800AB260` | 1048 | 48.33 | quaternion slerp: same dot, hemisphere flip and degree-6 polynomial weights (same constants in the same order), polynomial evaluation scheduled differently |
 | `ig/igA_800AAAA8.cpp` | `fn_800AB678` | 164 | 76.34 | quaternion nlerp with the hemisphere flip: same dot test and four lerps |
 | `ig/igA_800AAAA8.cpp` | `fn_800AB71C` | 292 | 69.21 | quaternion product: same four 0.5-scaled combinations; mwcc reuses the products differently |
-| `ig/igA_800AAAA8.cpp` | `fn_800AB840` | 276 | 31.55 | segment start/delta/length with the normalise guard; same stores and 5e-7 test |
-| `ig/igA_800AAAA8.cpp` | `fn_800AB954` | 368 | 27.64 | transforms the segment direction through the matrix (two fn_800AD8E4 calls with the same arguments) and renormalises; register allocation differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC22C` | 304 | 52.30 | sphere radius scaled by the matrix and renormalised through `fn_800AD8E4` (3 args, the matrix traced in r5); same stores, mwcc schedules the squared row lengths differently |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB840` | 276 | 82.94 | segment start/delta/length with the normalise guard; same stores and 5e-7 test |
+| `ig/igA_800AAAA8.cpp` | `fn_800AB954` | 368 | 63.45 | transforms the segment direction through the matrix (two fn_800AD8E4 calls with the same arguments) and renormalises; register allocation differs |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC22C` | 304 | 94.28 | sphere radius scaled by the matrix and renormalised through `fn_800AD8E4` (3 args, the matrix traced in r5); same stores, mwcc schedules the squared row lengths differently |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC35C` | 148 | 77.38 | sphere vs AABB: same early-outs, per-axis squared excess and radius test; loop kept as the 3-iteration unrolled compare |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC3F0` | 96 | 95.63 | sphere vs plane: same centre dot normal, radius add and `<= 0` result; one register differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC450` | 124 | 82.26 | sphere vs sphere: same radii sum and squared centre distance; the radius sum is squared twice in retail, kept |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC4CC` | 332 | 32.61 | segment vs box slab: same normal dot, radius expansion and two clamped distance tests; retail keeps values in different registers |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 71.19 | sphere guard then `fn_800B0F94(arg1, arg0)` (arguments swapped in the asm) and boolean normalise |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC450` | 124 | 85.74 | sphere vs sphere: squared centre distance <= squared radius sum; register allocation and load order differ |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC4CC` | 332 | 70.40 | segment vs box slab: same normal dot, radius expansion and two clamped distance tests; retail keeps values in different registers |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC618` | 84 | 75.95 | sphere guard then `fn_800B0F94(arg1, arg0)` (u8 result) and boolean normalise; register allocation differs |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC66C` | 260 | 69.38 | sphere vs box: same per-axis max/min squared distances and the `<= r2` / `< sum` results; register allocation differs |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC770` | 164 | 81.68 | sphere vs sphere with the exact-touch 2/1 results; same compares |
 | `ig/igA_800ABFE8.cpp` | `fn_800AC904` | 116 | 99.79 | point vs sphere: same radius guard and squared-distance test, one word differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 26.62 | segment vs sphere: same midpoint grow path, `fn_800A156C` + `fn_800B1144(..., 8)` path and radius store; the normalise chain is scheduled differently |
-| `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 41.37 | sphere merge: same adopt/grow/average branches and radius arithmetic; retail keeps the operands in other registers |
+| `ig/igA_800ABFE8.cpp` | `fn_800AC978` | 308 | 63.58 | segment vs sphere: same midpoint grow path, `fn_800A156C` + `fn_800B1144(..., 8)` path and radius store; the normalise chain is scheduled differently |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACAAC` | 472 | 64.08 | sphere merge: same adopt/grow/average branches and radius arithmetic; retail keeps the operands in other registers |
 | `ig/igA_800ABFE8.cpp` | `fn_800ACC84` | 124 | 65.90 | sphere vs box: the same two `fn_800B10E8(arg0, ...)` calls (corner point traced); register choice differs |
-| `ig/igA_800ABFE8.cpp` | `fn_800ACD00` | 356 | 33.48 | point vs sphere: same adopt-centre path and centre move along the delta; register allocation and schedule differ |
+| `ig/igA_800ABFE8.cpp` | `fn_800ACD00` | 356 | 70.20 | point vs sphere: same adopt-centre path and centre move along the delta; register allocation and schedule differ |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3A7C` | 44 | 99.09 | virtual slot 0x10C on the object; one word differs in the vtable load |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3AE8` | 152 | 64.29 | unpacks the ARGB word at +0x43C into four 1/255-scaled floats; the unsigned-int-to-float conversions are scheduled differently |
 | `ig/igA_800B3A7C.cpp` | `fn_800B3B94` | 20 | 59.0 | two stores to the out word (0, then +0x438); retail keeps the value in r4, mwcc reloads it |
@@ -3853,7 +3853,7 @@ near zero even for identical instruction sequences.
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FEF38` | 456 | 54.0 | same shape as fn_800FED3C without the +0x18 marking/reset, and the reverse-pop +0x1C callback fires unconditionally on the last value; retail walks the list by pointer (audit 4: pointer-walk addi/loads) |
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FF100` | 1044 | 80.1 | gated on arg +0x24 byte and +0x14 bit 0x20; lbl_802397C0 entry count selects the pool +0x58/+0x5C rebuild through fn_800936D8, fn_8005BAB8/fn_800281F0/fn_8004B244 sizing, fn_8009C258 and per-element matrix copies, or the lbl_802397E0 entry-value byte test with pool +0x48 wrapper; fn_8012AF7C then unregistering in both arms; same calls/accesses (audit clean) |
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FF514` | 800 | 81.9 | per arg +0x20 node gated by fn_801252BC: fn_801252A8 object gets fn_80125294 source through identity+entry matrix (vtable +0x74), node elements registered, mode +0x38 0/1 fn_80136080 dispatch, reverse unregister when +0x28 byte clear; outer reverse pass when set; one aligned cmpwi differs (audit 2) |
-| `ig/igMeta_800FE7FC.cpp` | `fn_800FF834` | 76 | 98.9 | fn_800FE118(arg1,arg0) discarded into fn_800FE6E4(tmp,arg0,arg1) and returned; swapped argument order vs fn_800FE920 preserved; same calls (audit clean) |
+| `ig/igMeta_800FE7FC.cpp` | `fn_800FF834` | 76 | 98.42 | `fn_800FE118(arg1,arg0)` fed into `fn_800FE6E4(tmp,arg1,arg0)` and returned; callee-saved registers r30/r31 swapped |
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FF880` | 372 | 92.7 | fn_8012B714(host +0x44, mgr), entry-value matrix combined with host +0xA4 into a local matrix, per arg +0x1C item fn_800AD8E4 through lbl_802394EC offset stored at +0x74.. and fn_800AD880 through lbl_802394FC offset at +0x80.. when mode +0xC is 0 or 2; same calls/accesses (audit clean) |
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FF9F4` | 176 | 76.7 | fn_8012973C(host +0x44, mgr), fn_80105698 state: 0 flushes arg +0x20 list through fn_8002878C, 1/4 return 0, else fn_801362B8 mapped 2-or-0; aligned li scheduling differs (audit 3) |
 | `ig/igMeta_800FE7FC.cpp` | `fn_800FFAA4` | 180 | 87.4 | fn_800F6FB0(mgr, ref, 0) per arg +0x20 ref, fn_801362B8 discarded, fn_800F72C8(mgr, ref, 0) in reverse; same calls/accesses (audit clean) |
@@ -6669,7 +6669,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cc1cc.cpp` | `fn_800CC1CC` | 204 | 87.5 | vtable call scheduling differs |
 | `ig/ig_800cc330.cpp` | `fn_800CC330` | 160 | 10.2 | inner copy loop shape differs from retail unrolled word copies |
 | `ig/ig_800cbbc0.cpp` | `fn_800CBBC0` | 200 | 38.0 | switch vs retail compare chain; same id set, call result tested by low byte as retail |
-| `ig/ig_800cc054.cpp` | `fn_800CC054` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B995C (self+0x44); same callee, same call sequence |
+| `ig/ig_800cc054.cpp` | `fn_800CC054` | 152 | 82.58 | same calls and branches (`fn_800B995C` takes self+0x44); branch layout differs |
 | `ig/ig_800cc298.cpp` | `fn_800CC298` | 152 | 82.3 | call order and branch layout differ; diffcheck DIFF is a harness artefact: harness artefact: the only trace difference is the token of the pointer passed to fn_800B9B64 (self+0x44); same callee, same call sequence |
 | `ig/ig_800cd738.cpp` | `fn_800CD738` | 100 | 74.8 | mode dispatch branch layout and register use differ |
 | `ig/ig_800cd7bc.cpp` | `fn_800CD7BC` | 108 | 76.7 | mode dispatch branch layout and register use differ |
