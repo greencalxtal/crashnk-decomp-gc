@@ -7597,7 +7597,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_800474AC` | 136 | 73.9 | measured: 30 of 34 retail instructions equal, 4 extra, 4 missing; diffcheck same |
 | `ig/ig_80047354.cpp` | `fn_80047534` | 308 | 88.5 | measured: 36 of 77 retail instructions equal, 31 differ in registers, 3 in operands, 6 in opcode, 1 missing; diffcheck same |
 | `ig/ig_80047354.cpp` | `fn_8004768C` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
-| `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
+| `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 85.71 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
 | `png/png_80155d4c.cpp` | `fn_80155D4C` | 1096 | 100.0 | measured: 270 of 274 retail instructions equal, 4 in operands; diffcheck same |
 | `auto/tu_2845a4.cpp` | `fn_1_2845A4` | 408 | 54.5 | plain C for the same copy/identity/cross-product sign fix; w lanes written 0 where retail stores an unset f31; no 16-byte stack realignment |
