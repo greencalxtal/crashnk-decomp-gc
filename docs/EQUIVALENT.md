@@ -7680,3 +7680,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8002ce2c.cpp` | `fn_8002D828` | 1340 | 78.9 | checked against retail asm: default name, open, the two directory fallbacks, releases and return values are the same; ours is longer from inlined intern/cstr expansion (null checks, stack slots) |
 | `ig/ig_8002ce2c.cpp` | `fn_8002DD88` | 180 | 96.2 | measured: 29 of 45 retail instructions equal, 11 differ in registers, 4 in operands, 1 in opcode, 1 extra; diffcheck same |
 | `ig/ig_8002ce2c.cpp` | `fn_8002DE3C` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
+| `auto/tu_0b16a4.cpp` | `fn_1_B16A4` | 1232 | 49.9 | register use, frame layout and retail dead stack copies differ; same gate, vector math, calls and object field stores, checked branch by branch against the asm |
+| `auto/tu_0b16a4.cpp` | `fn_1_B1B74` | 1280 | 75.9 | diffcheck DIFF is a harness artefact: only the stale f1 at the fn_1_232BAC call differs: fn_1_232BAC never reads f1 and fn_1_2332E0, which gets it unchanged, overwrites it (lfs f1) before any use |
+| `auto/tu_0b16a4.cpp` | `fn_1_B2074` | 3292 | 46.0 | target search and aim/lead vector helpers are factored differently, retail dead stack copies are absent; same list filter, quadratic lead, clamped acos, rotation and object setup, checked against the asm |
+| `auto/tu_0b16a4.cpp` | `fn_1_B2D50` | 3580 | 46.1 | as fn_1_B2074 plus the ground probe, the fixed up axis and the backwards speed; retail dead stack copies are absent; checked branch by branch against the asm |
