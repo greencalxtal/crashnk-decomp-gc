@@ -43,23 +43,22 @@ extern "C" void fn_1_2593F8(void* dst_, void* src_) {
     *(f32*)(dst + 0x14) = *(f32*)(src + 0x14);
 }
 
+// 4x4 to 4x3: drops the fourth word of each row.
 extern "C" void fn_1_259434(void* dst_, void* src_) {
     char* dst = (char*)dst_;
     char* src = (char*)src_;
     *(f32*)(dst + 0x00) = *(f32*)(src + 0x00);
     *(f32*)(dst + 0x04) = *(f32*)(src + 0x04);
     *(f32*)(dst + 0x08) = *(f32*)(src + 0x08);
-    *(f32*)(dst + 0x10) = *(f32*)(src + 0x10);
-    *(f32*)(dst + 0x14) = *(f32*)(src + 0x14);
-    *(f32*)(dst + 0x18) = *(f32*)(src + 0x18);
-    *(f32*)(dst + 0x1C) = *(f32*)(src + 0x1C);
-    *(f32*)(dst + 0x20) = *(f32*)(src + 0x20);
-    *(f32*)(dst + 0x24) = *(f32*)(src + 0x24);
-    *(f32*)(dst + 0x28) = *(f32*)(src + 0x28);
-    *(f32*)(dst + 0x2C) = *(f32*)(src + 0x2C);
-    *(f32*)(dst + 0x30) = *(f32*)(src + 0x30);
-    *(f32*)(dst + 0x34) = *(f32*)(src + 0x34);
-    *(f32*)(dst + 0x38) = *(f32*)(src + 0x38);
+    *(f32*)(dst + 0x0C) = *(f32*)(src + 0x10);
+    *(f32*)(dst + 0x10) = *(f32*)(src + 0x14);
+    *(f32*)(dst + 0x14) = *(f32*)(src + 0x18);
+    *(f32*)(dst + 0x18) = *(f32*)(src + 0x20);
+    *(f32*)(dst + 0x1C) = *(f32*)(src + 0x24);
+    *(f32*)(dst + 0x20) = *(f32*)(src + 0x28);
+    *(f32*)(dst + 0x24) = *(f32*)(src + 0x30);
+    *(f32*)(dst + 0x28) = *(f32*)(src + 0x34);
+    *(f32*)(dst + 0x2C) = *(f32*)(src + 0x38);
 }
 
 extern "C" void fn_1_2592E8(void* dst_, void* src_) {

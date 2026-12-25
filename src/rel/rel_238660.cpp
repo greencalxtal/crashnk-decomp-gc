@@ -11,7 +11,7 @@
 
 typedef unsigned int u32;
 
-extern "C" void* memcpy(void*, const void*, u32);
+extern "C" void fn_1_2396A0(void*, const void*, u32);   // memcpy wrapper
 
 struct Stream {
     void** vt;   // +0
@@ -41,11 +41,11 @@ extern "C" u32 fn_1_238660(Writer* w, const char* src, u32 n) {
         u32 done = 0;
         for (;;) {
             if (n - done <= w->cap - w->pos) {
-                memcpy(w->buf + w->pos, src + done, n - done);
+                fn_1_2396A0(w->buf + w->pos, src + done, n - done);
                 w->pos += n - done;
                 return n;
             }
-            memcpy(w->buf + w->pos, src + done, w->cap - w->pos);
+            fn_1_2396A0(w->buf + w->pos, src + done, w->cap - w->pos);
             done += w->cap - w->pos;
             u32 r = ((u32 (*)(Writer*, char*, u32))w->vt[3])(w, w->buf, w->total);
             w->pos = 0;
@@ -68,11 +68,11 @@ extern "C" u32 fn_1_238788(Reader* r, char* dst, u32 n) {
         u32 done = 0;
         for (;;) {
             if (n - done <= r->len - r->pos) {
-                memcpy(dst + done, r->buf + r->pos, n - done);
+                fn_1_2396A0(dst + done, r->buf + r->pos, n - done);
                 r->pos += n - done;
                 return n;
             }
-            memcpy(dst + done, r->buf + r->pos, r->len - r->pos);
+            fn_1_2396A0(dst + done, r->buf + r->pos, r->len - r->pos);
             done += r->len - r->pos;
             u32 got = ((u32 (*)(Reader*, char*, u32))r->vt[4])(r, r->buf, r->avail);
             r->len = got;

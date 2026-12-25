@@ -167,7 +167,26 @@ extern "C" void fn_1_24B24(void* self, void* arg1, void* arg2) {
         s32 old = A<s32>(self, 0x18);
         A<s32>(self, 0x18) = A<s32>(src, 0x4C0);
         s32 cur = A<s32>(self, 0x18);
-        if (cur == 8 || cur >= 6) {
+        switch (cur) {
+        case 0: case 1: case 2: case 3: case 4: case 5:
+            if (old != cur) {
+                if (lbl_1_bss_7FFD != 0) {
+                    s32 n = A<s32>(lbl_1_bss_8000, 0x24C);
+                    for (s32 i = 0; i < n; i++) sum += A<f32>(lbl_1_bss_8000, 0x1BC + i * 0xC);
+                    A<u8>(self, 0x4D) = 0;
+                    if (A<u8>(self, 0x4C) == 0) {
+                        A<u8>(self, 0x4C) = 1;
+                        A<f32>(self, 0x58) = sum;
+                        A<s32>(self, 0x50) = 0;
+                        A<f32>(self, 0x54) = 0.0f;
+                    } else if (A<f32>(self, 0x58) <= sum) {
+                        A<f32>(self, 0x58) = sum;
+                    }
+                }
+                break;
+            }
+            // unchanged mode: same as below
+        case 6: case 7: case 9: case 10: case 11:
             r0 = 1;
             if (old != cur && lbl_1_bss_7FFD != 0) {
                 A<u8>(self, 0x5D) = 0;
@@ -180,18 +199,7 @@ extern "C" void fn_1_24B24(void* self, void* arg1, void* arg2) {
                     A<f32>(self, 0x68) = -1.0f;
                 }
             }
-        } else if (cur >= 3 && lbl_1_bss_7FFD != 0) {
-            s32 n = A<s32>(lbl_1_bss_8000, 0x24C);
-            for (s32 i = 0; i < n; i++) sum += A<f32>(lbl_1_bss_8000, 0x1BC + i * 0xC);
-            A<u8>(self, 0x4D) = 0;
-            if (A<u8>(self, 0x4C) == 0) {
-                A<u8>(self, 0x4C) = 1;
-                A<f32>(self, 0x58) = sum;
-                A<s32>(self, 0x50) = 0;
-                A<f32>(self, 0x54) = 0.0f;
-            } else if (A<f32>(self, 0x58) <= sum) {
-                A<f32>(self, 0x58) = sum;
-            }
+            break;
         }
     } else {
         A<s32>(self, 0x18) = 0xC;

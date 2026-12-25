@@ -1,7 +1,7 @@
 // REL unit .text 0x2578C..0x258D0 (auto/tu_02578c).
 // Destructor pair: releases the four element pointers at +4..+0x10, then the
-// two sub-objects at +0x14 and +0x18 (finish with -1, then the vtable slot
-// 0x2C), and frees when the size argument is positive. Reconstructed from
+// two sub-objects at +0x14 and +0x18 (finish with -1, then slot 0x2C
+// of the allocator at +0), and frees when the size argument is positive. Reconstructed from
 // build/GCNE7D/main_rel/asm/auto/tu_02578c.s.
 extern "C" {
 extern void* lbl_1_bss_28B0;
@@ -14,6 +14,7 @@ void fn_80006E00(void* self);
 void* fn_1_2578C(void* self, int size) {
     int i;
     void* object;
+    void* allocator;
 
     if (self != 0) {
         for (i = 0; i < 4; i++) {
@@ -26,10 +27,12 @@ void* fn_1_2578C(void* self, int size) {
         }
         object = *(void**)((char*)self + 0x14);
         fn_1_25A64(object, -1);
-        (*(void (**)(void*, void*))(*(char**)object + 0x2C))(object, object);
+        allocator = *(void**)object;
+        (*(void (**)(void*, void*))(*(char**)allocator + 0x2C))(allocator, object);
         object = *(void**)((char*)self + 0x18);
         fn_1_25F10(object, -1);
-        (*(void (**)(void*, void*))(*(char**)object + 0x2C))(object, object);
+        allocator = *(void**)object;
+        (*(void (**)(void*, void*))(*(char**)allocator + 0x2C))(allocator, object);
         if ((short)size > 0) {
             fn_80006E00(self);
         }

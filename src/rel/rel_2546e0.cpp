@@ -33,10 +33,10 @@ void fn_1_256DA8(void* self, void* val);
 void fn_1_23939C(void* dst, const char* fmt, ...);
 s32 fn_1_2382F4(void* path, s32 mode);
 void fn_1_237E44(void* file, s32 fd, s32 one);
-void fn_1_238008(void* file, s32 count);
-void fn_1_238074(void* file, f32 val);
+void* fn_1_238008(void* file, s32 count);
+void* fn_1_238074(void* file, f32 val);
 void fn_1_237F9C(void* file, u16 val);
-void fn_1_237F48(void* file, const char* str);
+void* fn_1_237F48(void* file, const char* str);
 void fn_1_237E68(void* file, s32 n);
 void fn_1_255FD4(void* a, void* b);
 void fn_1_2417E0(void* a, void* b);
@@ -59,19 +59,19 @@ extern "C" void fn_1_2546E0(void* arg0_, void* arg1) {
     fn_1_256A7C(arg1, 0);
     *(s32*)((char*)arg1 + 0x78) = *(s32*)((char*)arg1 + 0x78) + 1;
     fn_1_23939C(arg0 + 0x18, lbl_1_rodata_19A00, *(void**)(arg0 + 0x14));
-    u32 fileLocal[4];
+    u32 fileLocal[5];
     fn_1_237E44(fileLocal, fn_1_2382F4(arg0 + 0x18, 2), 1);
     char* joint = *(char**)(arg0 + 0xF4);
     s32 countF = *(s32*)(joint + 0x14);
     s32 countI = *(s32*)(joint + 0x20);
-    fn_1_238008(fileLocal, countF);
-    fn_1_237F48(fileLocal, lbl_1_rodata_19A08);
+    // the stream writers return the stream; retail chains through r3
+    fn_1_237F48(fn_1_238008(fileLocal, countF), lbl_1_rodata_19A08);
     for (s32 i = 0, off = 0; i < countF; i++, off += 0x10) {
         char* row = *(char**)(joint + 0x18) + off;
-        fn_1_238074(fileLocal, *(f32*)(row + 0));
-        fn_1_238074(fileLocal, *(f32*)(row + 4));
-        fn_1_238074(fileLocal, *(f32*)(row + 8));
-        fn_1_237F48(fileLocal, lbl_1_rodata_19A08);
+        void* stream = fn_1_238074(fileLocal, *(f32*)(row + 0));
+        stream = fn_1_238074(stream, *(f32*)(row + 4));
+        stream = fn_1_238074(stream, *(f32*)(row + 8));
+        fn_1_237F48(stream, lbl_1_rodata_19A08);
     }
     fn_1_238008(fileLocal, countI);
     fn_1_256A7C(arg1, 0);
