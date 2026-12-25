@@ -99,6 +99,9 @@ main/twins/t_8000d48c.cpp:
 main/twins/t_8000d498.cpp:
 	.text       start:0x8000D498 end:0x8000D4A8
 
+runtime/runtime_8000d4a8.cpp:
+	.text       start:0x8000D4A8 end:0x8000DD68
+
 main/twins/t_8000dd68.cpp:
 	.text       start:0x8000DD68 end:0x8000DD80
 
