@@ -14750,6 +14750,10 @@ sdk/sdk_8017f728.cpp:
 sdk/sdk_8017fa90.cpp:
 	.text       start:0x8017FA90 end:0x8017FCDC
 
+sdk/sdk_8017fcdc.cpp:
+	.text       start:0x8017FCDC end:0x80180038
+	.bss        start:0x8025D680 end:0x8025D6A0
+
 sdk/os/OSReset.c:
 	.text       start:0x80180510 end:0x8018081C
 	.sbss       start:0x802978E0 end:0x80297918
