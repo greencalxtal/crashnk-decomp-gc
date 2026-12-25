@@ -7945,3 +7945,31 @@ near zero even for identical instruction sequences.
 | `ig/ig_800404e8.cpp` | `fn_800407B8` | 492 | 84.9 | measured: 57 of 123 retail instructions equal, 49 differ in registers, 6 in operands, 8 in opcode, 3 extra, 3 missing; diffcheck same |
 | `ig/ig_800404e8.cpp` | `fn_800409EC` | 224 | 97.7 | measured: 30 of 56 retail instructions equal, 26 differ in registers; diffcheck same |
 | `ig/ig_800404e8.cpp` | `fn_80040B38` | 812 | 91.1 | measured: 149 of 203 retail instructions equal, 1 differ in registers, 35 in operands, 15 in opcode, 6 extra, 3 missing; diffcheck same |
+| `ig/ig_800dcb60.cpp` | `fn_800DCB60` | 620 | 87.6 | measured: 128 of 155 retail instructions equal, 7 differ in registers, 6 in operands, 3 in opcode, 3 extra, 11 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB0A0` | 228 | 75.9 | measured: 29 of 57 retail instructions equal, 13 differ in registers, 9 in operands, 4 in opcode, 5 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB1B4` | 180 | 92.9 | measured: 35 of 45 retail instructions equal, 2 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB268` | 152 | 97.1 | differs from retail only by one redundant unconditional branch after the checked cast; same loads of data[i] (stride 0xC) and stores to *out in the same order, no bounds check in either; diffcheck cannot run it (random list pointers fault) |
+| `ig/ig_800db0a0.cpp` | `fn_800DB300` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB37C` | 180 | 92.9 | measured: 35 of 45 retail instructions equal, 2 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB430` | 152 | 97.1 | differs from retail only by one redundant unconditional branch after the checked cast; same loads of data[i] (stride 0xC) and stores to *out in the same order, no bounds check in either; diffcheck cannot run it (random list pointers fault) |
+| `ig/ig_800db0a0.cpp` | `fn_800DB4C8` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB544` | 180 | 92.9 | measured: 35 of 45 retail instructions equal, 2 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB5F8` | 152 | 97.1 | measured: 35 of 38 retail instructions equal, 1 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB690` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB70C` | 180 | 92.9 | measured: 35 of 45 retail instructions equal, 2 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB7C0` | 152 | 97.1 | differs from retail only by one redundant unconditional branch after the checked cast; same loads of data[i] (stride 0xC) and stores to *out in the same order, no bounds check in either; diffcheck cannot run it (random list pointers fault) |
+| `ig/ig_800db0a0.cpp` | `fn_800DB858` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB8D4` | 272 | 98.9 | measured: 58 of 68 retail instructions equal, 10 differ in registers; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DB9E4` | 296 | 99.0 | measured: 64 of 74 retail instructions equal, 10 differ in registers; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DBEF8` | 424 | 100.0 | diffcheck DIFF is a harness artefact: returns igF32 in f1; the compared r3 is the leftover of retail's lis r3,lbl_801E7468@ha before lfs f1 |
+| `ig/ig_800db0a0.cpp` | `fn_800DC26C` | 324 | 99.8 | measured: 79 of 81 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC3B0` | 172 | 92.5 | measured: 33 of 43 retail instructions equal, 3 differ in registers, 4 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC45C` | 144 | 96.9 | measured: 33 of 36 retail instructions equal, 1 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC4EC` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC568` | 164 | 97.3 | measured: 35 of 41 retail instructions equal, 4 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC60C` | 124 | 90.0 | measured: 27 of 31 retail instructions equal, 1 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC688` | 172 | 97.4 | measured: 37 of 43 retail instructions equal, 4 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC734` | 144 | 96.9 | differs from retail only by one redundant unconditional branch after the checked cast; same loads of data[i] (stride 8) and stores to *out, no bounds check in either; diffcheck cannot run it (random list pointers fault) |
+| `ig/ig_800db0a0.cpp` | `fn_800DC7C4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC7F4` | 48 | 78.3 | measured: 9 of 12 retail instructions equal, 1 in operands, 2 in opcode; diffcheck same |
+| `ig/ig_800db0a0.cpp` | `fn_800DC824` | 820 | 79.9 | measured: 76 of 205 retail instructions equal, 79 differ in registers, 18 in operands, 21 in opcode, 4 extra, 11 missing; diffcheck same |
