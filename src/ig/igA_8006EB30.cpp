@@ -133,7 +133,7 @@ extern "C" int fn_8006EED8(void* self) {
 }
 
 extern "C" void* fn_8006EF14() {
-    void* p = *(void**)lbl_801FCD60;
+    void* p = lbl_801FCD60;
     if (p == (void*)-1)
         return 0;
     return p;

@@ -26,7 +26,7 @@ int fn_801643A8(png_zstream*);                           // inflateReset
 void png_set_IHDR(png_structp, png_infop, u32 width, u32 height, int bit_depth, int color_type,
                   int interlace, int compression, int filter);
 void fn_8016069C(png_structp, png_infop, png_color* palette, int num);   // png_set_PLTE
-void fn_801602DC(png_structp, png_infop, float gamma);                   // png_set_gAMA
+void fn_801602DC(png_structp, png_infop, double gamma);                  // png_set_gAMA
 void fn_8016032C(png_structp, png_infop, u32 int_gamma);                 // png_set_gAMA_fixed
 void fn_80160048(png_structp, png_infop, float wx, float wy, float rx, float ry,
                  float gx, float gy, float bx, float by);                // png_set_cHRM
