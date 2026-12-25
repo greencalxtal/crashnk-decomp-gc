@@ -21,7 +21,7 @@ extern "C" {
 void fn_1_29435C(void *arg0, s32 *arg1);
 void fn_1_294410(void *arg0, s32 *arg1, s32 *arg2);
 void fn_1_2944D4(void *arg0, void *arg1, s32 arg2, s32 arg3);
-void fn_1_291498(void *item);
+void fn_1_291498(void *item, s32 out);
 void fn_1_291764(void *item);
 s32 fn_1_2396C0(s32 dst, s32 zero, s32 stride4);
 
@@ -35,7 +35,7 @@ void fn_1_29435C(void *arg0, s32 *arg1) {
         void *item = *(void **)p;
         u8 flag = *(u8 *)((char *)item + 0x18);
         if ((((s32)((flag << 0x1A) & 0xC0000000) >> 0x1F) | ((s32)((flag << 0x18) & 0xC0000000) >> 0x1F)) == 0) {
-            fn_1_291498(item);
+            fn_1_291498(item, *arg1 + offset * 4);
         } else {
             fn_1_2396C0(*arg1 + offset * 4, 0, stride4);
         }
