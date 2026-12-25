@@ -207,7 +207,7 @@ extern "C" s32* fn_1_257540(void* arg0_, s32* arg1, s32* arg2) {
     if ((end - arg2) != 0) {
         s32* dst = arg1;
         s32* src = arg2;
-        u32 words = (u32)((end - src) + 3) >> 2;
+        u32 words = (u32)(((char*)end - (char*)src) + 3) >> 2;  // byte distance
         if (src < end) {
             u32 chunks = words >> 3;
             u32 ctr = chunks;
