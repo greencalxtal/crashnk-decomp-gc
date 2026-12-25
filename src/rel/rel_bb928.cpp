@@ -200,7 +200,7 @@ void fn_1_55988(void* o, s32 a, void* b);
 u8 fn_1_57954(void* o);
 void fn_1_27E48(void* o, s32 a);
 
-void fn_1_BB928(Self* self, void* a2, void* a3, void* a4) {
+void* fn_1_BB928(Self* self, void* a2, void* a3, void* a4) {
     f32 block[3];
 
     fn_1_B7744(self, a2, 0x27, a3, 0, 8, a4, lbl_1_rodata_15278,
@@ -226,6 +226,7 @@ void fn_1_BB928(Self* self, void* a2, void* a3, void* a4) {
     self->f64 = t->m54;
     self->f68 = t->m58;
     self->f6C = t->m5C;
+    return self;
 }
 
 void* fn_1_BBA58(Self* self, s16 count) {
