@@ -3265,8 +3265,8 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_26f81c.cpp` | `fn_1_270020` | 1576 | 51.6 | sphere-sphere test with fn_1_26CA0C/fn_1_27D7DC fallback and fn_1_26B18C gate; scheduling differs (W10 vendor) |
 | `rel/rel_270648.cpp` | `fn_1_270648` | 596 | 98.7 | record scan with pair dedupe/append via fn_1_23A1C8/fn_1_2632EC; scheduling differs (W10 vendor) |
 | `rel/rel_270648.cpp` | `fn_1_270A54` | 776 | 99.1 | recursive unlink: slot-7 call, fn_1_23A1C8 append, fn_1_2632EC pair insert; scheduling differs (W10 vendor) |
-| `rel/rel_26d35c.cpp` | `fn_1_26D35C` | 1484 | 41.3 | tri-list contact test: slot-10 fill, fn_1_280FF4 distance, fn_1_26B18C gate, record append; scheduling differs (W10 vendor) |
-| `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 51.6 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; scheduling differs (W10 vendor) |
+| `rel/rel_26d35c.cpp` | `fn_1_26D35C` | 1484 | 41.3 | tri-list contact test: slot-10 fill, fn_1_280FF4 distance, fn_1_26B18C gate, record append; scheduling differs; paired singles, diffcheck cannot run |
+| `rel/rel_26d35c.cpp` | `fn_1_26D928` | 3708 | 56.4 | two-branch mesh contact: fn_1_276294 pair register, fn_1_27E040 tests, fn_1_26C818/fn_1_26E7A4 record paths; same calls and call counts as retail, key words, contact flag byte and fn_1_2759A4 lists checked against asm; scheduling differs; paired singles, diffcheck cannot run |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E7A4` | 264 | 99.8 | record builder: stamp chain, pair words, vec word copy with byte at +0x50 (W10 vendor) |
 | `rel/rel_26e7a4.cpp` | `fn_1_26E8AC` | 108 | 96.3 | list deleting dtor: fn_1_236F64 if cap positive, fn_80006E00 if arg1>0 (W10 vendor) |
 | `rel/rel_25d990.cpp` | `fn_1_25D990` | 172 | 28.8 | unregister: scan arg1+8 list, fn_1_97CE0 erase match, slot-3 call, fn_1_2A6B1C; scheduling differs (W10 vendor) |

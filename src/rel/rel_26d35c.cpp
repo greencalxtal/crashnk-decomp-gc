@@ -51,7 +51,7 @@ void fn_1_26CAFC(void* arg0, void* arg1, void* arg2);
 void fn_1_26E990(void* out, void* mat);
 void fn_1_272E38(void* desc, void* countArg, void* mat, void* list,
                  f32 radius);
-void fn_1_27329C(void);
+void fn_1_27329C(void* list);
 void fn_1_274AA0(void* list, void* end, s32 one, void* rec, u8 byte,
                  void* stamp, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5,
                  f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11,
@@ -256,8 +256,8 @@ extern "C" void fn_1_26E7A4(void* rec_, void* pair_, void* vec_);
 extern "C" void* fn_1_26E8AC(void* arg0_, s16 arg1);
 
 struct PairKey {
-    u32 lo;
     u32 hi;
+    u32 lo;
 };
 
 struct PairObj {
@@ -275,11 +275,9 @@ struct List860 {
 };
 
 static inline void makeKey(PairKey* key, void* arg1_, void* arg2_) {
-    s32 sgn = (s32)arg2_ >> 31;
-    u32 hi = (u32)arg2_ + (u32)(sgn & 1);
-    u32 carry = (hi < (u32)arg2_) ? 1u : 0u;
-    key->lo = (u32)arg1_ + (u32)sgn + carry;
-    key->hi = hi;
+    // ((s64)arg1 << 32) + (s64)(s32)arg2, high word first
+    key->hi = (u32)arg1_ + (u32)((s32)arg2_ >> 31);
+    key->lo = (u32)arg2_;
 }
 
 extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
@@ -340,8 +338,8 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
             if (flag10 == 0) {
                 f32 t = *(f32*)(arg0 + 0x14);
                 *(f32*)(contact + 0x10) = t * t;
-                *(s32*)(contact + 0xC) = 1;
-                fn_1_27329C();
+                *(u8*)(contact + 0xC) = 1;
+                fn_1_27329C(contact);
             }
             char buf430[0x40];
             fn_1_2F1758(buf430);
@@ -409,7 +407,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                                 appendPair(arg3_, arg4_, arg1_, arg2_);
                             }
                         }
-                        fn_1_2759A4(buf430, 0);
+                        fn_1_2759A4(out400 + 0x24, 0);
                         if ((list860.cap & 0x80000000) == 0) {
                             fn_1_236F64(list860.data, list860.cap * 8, 4);
                         }
@@ -420,7 +418,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                     }
                     if (*(u8*)(arg1 + 0x58) != 0 ||
                         *(u8*)(arg2 + 0x58) != 0) {
-                        fn_1_2759A4(buf430, 0);
+                        fn_1_2759A4(out400 + 0x24, 0);
                     } else {
                         if (dist < *(f32*)(arg0 + 0x14) &&
                             fn_1_26B18C(arg0_, arg1_, arg2_, out7B0, 0.0f,
@@ -438,7 +436,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                                 *(void**)(rec + 0) = lbl_1_data_3CF0;
                             }
                         }
-                        fn_1_2759A4(buf430, 0);
+                        fn_1_2759A4(out400 + 0x24, 0);
                     }
                     voff += 8;
                     vi += 1;
@@ -550,8 +548,8 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
             if (flag10 == 0) {
                 f32 t = *(f32*)(arg0 + 0x14);
                 *(f32*)(contact2 + 0x10) = t * t;
-                *(s32*)(contact2 + 0xC) = 1;
-                fn_1_27329C();
+                *(u8*)(contact2 + 0xC) = 1;
+                fn_1_27329C(contact2);
             }
             fn_1_28EE64(arg2_);
             fn_1_28EE64(arg1_);
@@ -560,7 +558,6 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                 *(char**)(*(char**)(arg2 + 0x1E0) + 0x24);
             char* itemPtr = (char*)listE0.data;
             char* itemEnd = itemPtr + listE0.count * 4;
-            char buf304[0x40];
             while (itemPtr != itemEnd) {
                 char* chunk18 = *(char**)(arg2 + 0x1E0);
                 char* base18 = *(char**)(chunk18 + 0x18);
@@ -617,14 +614,14 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                             appendPair(arg3_, arg4_, arg1_, arg2_);
                         }
                     }
-                    fn_1_2759A4(buf304, 0);
+                    fn_1_2759A4(out2E0 + 0x24, 0);
                     if (listE0.data != 0) {
                         fn_1_236D24(listE0.data);
                     }
                     return;
                 }
                 if (*(u8*)(arg1 + 0x58) != 0 || *(u8*)(arg2 + 0x58) != 0) {
-                    fn_1_2759A4(buf304, 0);
+                    fn_1_2759A4(out2E0 + 0x24, 0);
                 } else {
                     if (dist < *(f32*)(arg0 + 0x14)) {
                         s32 q = (s32)((item - chunk24) / 6);
@@ -645,7 +642,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                             }
                         }
                     }
-                    fn_1_2759A4(buf304, 0);
+                    fn_1_2759A4(out2E0 + 0x24, 0);
                 }
                 itemPtr += 4;
             }
