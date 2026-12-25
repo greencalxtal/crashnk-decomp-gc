@@ -2,7 +2,7 @@
 //
 // fn_1_1C444C(pool90, value): like rel_1c3dd8 (zero table entries at +0x90
 //   equal to value, trim trailing zeros by +0x94 count), then
-//   fn_8004F544(pool90) (r3 passes through).
+//   fn_8004F544(pool90, value, r5..r10) (incoming args pass through).
 // fn_1_1C44F8(self): slot64(self+0x14, self+0x8).
 // fn_1_1C4530(self): release self+0x18 (and clear if it was set); slot64
 //   (self+0x14, 0); release+clear self+0x8; release+clear self+0x14.
@@ -99,7 +99,7 @@ extern f32 lbl_1_rodata_170F0;
 extern f32 lbl_1_rodata_170F4;
 extern f32 lbl_1_rodata_17128;
 
-void fn_8004F544(void* self, void* ptr);
+void fn_8004F544(void* self, void* ptr, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g);
 void fn_800590E4(void* p);
 void fn_800A66FC(void* a);
 void fn_800A6E3C(void* a, void* b);
@@ -178,9 +178,10 @@ done:
     ;
 }
 
-extern "C" void fn_1_1C444C(Pool90* self, u32 value) {
+// r5..r10 are passed through untouched to fn_8004F544.
+extern "C" void fn_1_1C444C(Pool90* self, u32 value, u32 b, u32 c, u32 d, u32 e, u32 f, u32 g) {
     trimPool90(self, value);
-    fn_8004F544(self, (void*)value);
+    fn_8004F544(self, (void*)value, b, c, d, e, f, g);
 }
 
 extern "C" void fn_1_1C44F8(Self* self) {

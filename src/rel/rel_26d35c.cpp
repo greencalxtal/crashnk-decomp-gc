@@ -58,9 +58,7 @@ void fn_1_274AA0(void* list, void* end, s32 one, void* rec, u8 byte,
                  f32 f12, f32 f13);
 void fn_1_2759A4(void* handle, int zero);
 void* fn_1_276294(void* desc, u8* flag, void* key, void* arg2, u16 idx);
-f32 fn_1_27E040(void* a, void* b, f32* c, void* d, f32 f1, f32 f2, f32 f3,
-                f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10,
-                f32 f11, f32 f12);
+f32 fn_1_27E040(void* a, void* b, f32* c, void* d);
 f32 fn_1_280FF4(void* a, f32* b, void* c, u32* d, f32 e, f32 f, f32 g);
 void fn_1_282794(void* out, void* src, void* mat, f32 f);
 void fn_1_284264(void* src, void* out, void* list, void* arg);
@@ -389,11 +387,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                     *(s32*)((char*)out7B0 + 0x58) = -1;
                     *(s32*)((char*)out7B0 + 0x5C) = -1;
                     f32* triPtr = tri;
-                    f32 dist = fn_1_27E040(&pair60.c, &triPtr, out7B0, out400,
-                                          0.0f, bufB0[2], bufB0[1], bufB0[0],
-                                          bufC0[3], bufC0[2], bufC0[1],
-                                          bufC0[0], bufD0[3], bufD0[2],
-                                          bufD0[1], bufD0[0]);
+                    f32 dist = fn_1_27E040(&pair60.c, &triPtr, out7B0, out400);
                     fn_1_28EE64(arg2_);
                     f32 out7E0[4];
                     fn_1_2F1E90(arg2 + 0x190, out7E0);
@@ -597,10 +591,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                 *(s32*)((char*)out6F0 + 0x58) = -1;
                 *(s32*)((char*)out6F0 + 0x5C) = -1;
                 f32* triPtr = tri;
-                f32 dist = fn_1_27E040(&pair50.c, &triPtr, out6F0, out2E0,
-                                      0.0f, buf70[2], buf70[1], buf70[0],
-                                      buf80[3], buf80[2], buf80[1], buf80[0],
-                                      buf90[3], buf90[2], buf90[1], buf90[0]);
+                f32 dist = fn_1_27E040(&pair50.c, &triPtr, out6F0, out2E0);
                 fn_1_28EE64(arg2_);
                 f32 out720[4];
                 fn_1_2F1E90(arg2 + 0x190, out720);

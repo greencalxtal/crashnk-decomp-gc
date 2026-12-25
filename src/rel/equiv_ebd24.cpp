@@ -27,16 +27,16 @@ extern "C" void* lbl_1_bss_7178;
 extern "C" void* lbl_1_bss_1ED2C;
 extern "C" u8 lbl_1_data_13528[];
 extern "C" u8 lbl_1_rodata_15A00[];
-extern "C" f32 lbl_1_rodata_159C8;
-extern "C" f32 lbl_1_rodata_159CC;
-extern "C" f32 lbl_1_rodata_159D4;
-extern "C" f32 lbl_1_rodata_159E0;
-extern "C" f32 lbl_1_rodata_15A0C;
-extern "C" f32 lbl_1_rodata_15A14;
-extern "C" f32 lbl_1_rodata_15A10;
+extern "C" const f32 lbl_1_rodata_159C8;
+extern "C" const f32 lbl_1_rodata_159CC;
+extern "C" const f32 lbl_1_rodata_159D4;
+extern "C" const f32 lbl_1_rodata_159E0;
+extern "C" const f32 lbl_1_rodata_15A0C;
+extern "C" const f32 lbl_1_rodata_15A14;
+extern "C" const f32 lbl_1_rodata_15A10;
 
 extern "C" void* fn_1_68E30(void*, void*, s32);
-extern "C" void fn_800AAE38(void*, void*, void*, f32, f32, f32);
+extern "C" void fn_800AAE38(void*, f32, f32, f32);
 extern "C" void fn_1_6C3A8(void*, void*);
 extern "C" s32 fn_8003D81C(void*, void*);
 extern "C" void fn_1_6C160(void*, s32, s32);
@@ -49,7 +49,7 @@ extern "C" s32 fn_1_6C2FC(void*, void*);
 extern "C" void fn_1_6C054(void*, void*, s32, s32, f32);
 extern "C" void fn_1_ED1D4(void*, void*);
 extern "C" void fn_1_EB95C(void*);
-extern "C" s32 fn_1_EC524(void*, s32, s32);
+extern "C" u8 fn_1_EC524(void*, s32, s32);
 extern "C" s32 fn_1_7FF50(void*, s32);
 extern "C" void fn_1_EDD8C(void*, void*);
 extern "C" void fn_1_ED0E8(void*, void*, f32, f32);
@@ -63,11 +63,10 @@ typedef s32 (*VFn32)(void*, s32);
 static void hud_create(void* self) {
     void* obj = fn_1_68E30(lbl_1_bss_16CB0, (u8*)self + 0x64, 1);
     PTR(self, 0x60) = obj;
-    void* inner = PTR(obj, 0);
-    U8(inner, 0x108) = 1;
-    U8(inner, 0x60) = 0;
+    U8(PTR(PTR(self, 0x60), 0), 0x108) = 1;
+    U8(PTR(PTR(self, 0x60), 0), 0x60) = 0;
     u8 sp[0x10];
-    fn_800AAE38(sp, inner, obj, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
+    fn_800AAE38(sp, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
                 lbl_1_rodata_159CC);
     fn_1_6C3A8(PTR(self, 0x60), sp);
     if (fn_8003D81C((u8*)self + 0x64, lbl_1_data_13528 + 0xC8) == 0) {
@@ -107,11 +106,10 @@ extern "C" void fn_1_EBD24(void* self) {
                 fn_1_69010(lbl_1_bss_16CB0, PTR(self, 0x60));
                 void* obj = fn_1_68E30(lbl_1_bss_16CB0, target, 1);
                 PTR(self, 0x60) = obj;
-                void* inner = PTR(obj, 0);
-                U8(inner, 0x108) = 1;
-                U8(inner, 0x60) = 0;
+                U8(PTR(PTR(self, 0x60), 0), 0x108) = 1;
+                U8(PTR(PTR(self, 0x60), 0), 0x60) = 0;
                 u8 sp[0x10];
-                fn_800AAE38(sp, inner, obj, lbl_1_rodata_159C8,
+                fn_800AAE38(sp, lbl_1_rodata_159C8,
                             lbl_1_rodata_159CC, lbl_1_rodata_159CC);
                 fn_1_6C3A8(PTR(self, 0x60), sp);
                 fn_80112E94(PTR(self, 0x5C), PTR(PTR(self, 0x60), 0));

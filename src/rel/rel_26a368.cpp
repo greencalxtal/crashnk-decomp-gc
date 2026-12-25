@@ -100,9 +100,7 @@ f32 fn_1_27F2D8(void* a, void* b, f32* out, u16 idx);
 void fn_1_27F9A0(void* a, void* b, void* c, void* d, f32 threshold);
 void fn_1_27FE84(void* a, void* b, void* c, void* d, f32 threshold);
 void fn_1_28039C(void* a, void* b, void* c, void* d, f32 threshold);
-f32 fn_1_27E040(void* a, void* b, f32* c, void* d, f32 f1, f32 f2, f32 f3,
-                f32 f4, f32 f5, f32 f6, f32 f7, f32 f8, f32 f9, f32 f10,
-                f32 f11, f32 f12);
+f32 fn_1_27E040(void* a, void* b, f32* c, void* d);
 void fn_1_28EE64(void* self);
 void* fn_1_2F1758(void* self);
 void fn_1_2F1E90(void* a, f32* b);

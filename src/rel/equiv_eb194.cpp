@@ -30,16 +30,16 @@ extern "C" void* lbl_1_bss_16CB0;
 extern "C" void* lbl_1_bss_43CDC;
 extern "C" u8 lbl_1_bss_3BFC1[];
 extern "C" u8 lbl_1_data_13608[];
-extern "C" f32 lbl_1_rodata_159C8;
-extern "C" f32 lbl_1_rodata_159CC;
-extern "C" f32 lbl_1_rodata_159D4;
-extern "C" f32 lbl_1_rodata_159E8;
+extern "C" const f32 lbl_1_rodata_159C8;
+extern "C" const f32 lbl_1_rodata_159CC;
+extern "C" const f32 lbl_1_rodata_159D4;
+extern "C" const f32 lbl_1_rodata_159E8;
 
-extern "C" s32 fn_1_EC614(void*, void*);
+extern "C" u8 fn_1_EC614(void*, void*);
 extern "C" void* fn_1_813A4(void*);
 extern "C" s32 fn_8003D81C(void*, void*);
 extern "C" void* fn_1_68E30(void*, void*, s32);
-extern "C" void fn_800AAE38(void*, void*, void*, f32, f32, f32);
+extern "C" void fn_800AAE38(void*, f32, f32, f32);
 extern "C" void fn_1_6C3A8(void*, void*);
 extern "C" void fn_80112E94(void*, void*);
 extern "C" void fn_1_EC244(void*, void*);
@@ -63,24 +63,23 @@ extern "C" void fn_1_EB194(void* self) {
         void* h = PTR(g, 0x188);
         if (fn_1_EC614(self, h) && PTR(self, 0xE4) == 0) {
             void* key = fn_1_813A4(h);
-            u8* mgr = (u8*)PTR(g, 0x34);
-            u8* base = (u8*)PTR(mgr, 0x10);
-            void* found = 0;
+            u8* mgr = (u8*)PTR(lbl_1_bss_1ED2C, 0x34);
+            u8* found = 0;
             for (s32 i = 0; i < S32(mgr, 0x14); i++) {
-                if (fn_8003D81C(*(void**)(base + i * 8), key) == 0) {
-                    found = base + i * 8;
+                if (fn_8003D81C(PTR(PTR(mgr, 0x10), i * 8), key) == 0) {
+                    found = (u8*)PTR(mgr, 0x10) + i * 8;
                     break;
                 }
             }
-            s32 slot = found ? (s32)((u8*)found - base) / 8 : -1;
-            void* w = fn_1_68E30(*(void**)lbl_1_bss_16CB0,
-                                 *(void**)(base + slot * 8 + 4), 1);
+            u8* base = (u8*)PTR(PTR(lbl_1_bss_1ED2C, 0x34), 0x10);
+            s32 slot = found ? (found - (u8*)PTR(mgr, 0x10)) / 8 : -1;
+            void* w = fn_1_68E30(lbl_1_bss_16CB0,
+                                 PTR(base + slot * 8, 4), 1);
             PTR(self, 0xE4) = w;
-            u8* inner = (u8*)PTR(w, 0);
-            U8(inner, 0x108) = 1;
-            U8(inner, 0x60) = 0;
-            f32 sp[3];
-            fn_800AAE38(sp, inner, w, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
+            U8(PTR(PTR(self, 0xE4), 0), 0x108) = 1;
+            U8(PTR(PTR(self, 0xE4), 0), 0x60) = 0;
+            f32 sp[4];
+            fn_800AAE38(sp, lbl_1_rodata_159C8, lbl_1_rodata_159CC,
                         lbl_1_rodata_159CC);
             fn_1_6C3A8(PTR(self, 0xE4), sp);
             fn_80112E94(PTR(self, 0x5C), *(void**)PTR(self, 0xE4));
@@ -116,26 +115,29 @@ extern "C" void fn_1_EB194(void* self) {
         f32 len = sqrtf(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
         f32 k = lbl_1_rodata_159D4 / len;
         f32 scale = f30 * f31;
-        v[0] *= k;
-        v[1] *= k;
-        v[2] *= k;
-        if (!(scale <= len)) {
-            f32 x = v[0] - v[0] * scale;
-            f32 y = v[1] - v[1] * scale;
-            f32 z = v[2] - v[2] * scale;
-            f32 out[3];
-            out[0] = x;
-            out[1] = y;
-            out[2] = z;
-            fn_1_6C33C(PTR(self, 0xE4), out);
-        } else {
-            S32(g, 0x19C) = 0;
+        f32 nx = v[0] * k;
+        f32 ny = v[1] * k;
+        f32 nz = v[2] * k;
+        if (scale >= len) {
+            S32(lbl_1_bss_1ED2C, 0x19C) = 0;
             fn_8011318C(PTR(self, 0x5C), *(void**)PTR(self, 0xE4));
-            fn_1_69010(*(void**)lbl_1_bss_16CB0, PTR(self, 0xE4));
-            fn_1_1031B8(*(void**)lbl_1_bss_43CDC, lbl_1_data_13608,
+            fn_1_69010(lbl_1_bss_16CB0, PTR(self, 0xE4));
+            fn_1_1031B8(lbl_1_bss_43CDC, lbl_1_data_13608,
                         lbl_1_rodata_159CC, lbl_1_rodata_159D4, 0, 0, 0);
             PTR(self, 0xE4) = 0;
             U8(lbl_1_bss_3BFC1, 0) = 0;
+        } else {
+            nx *= scale;
+            ny *= scale;
+            nz *= scale;
+            v[0] -= nx;
+            v[1] -= ny;
+            v[2] -= nz;
+            f32 out[3];
+            out[0] = v[0];
+            out[1] = v[1];
+            out[2] = v[2];
+            fn_1_6C33C(PTR(self, 0xE4), out);
         }
     }
 l574:
