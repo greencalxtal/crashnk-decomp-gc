@@ -8819,7 +8819,10 @@ rel/twins/t_12877c.cpp:
 	.text       start:0x0012877C end:0x00128784
 
 auto/tu_128784.cpp:
-	.text       start:0x00128784 end:0x0012B22C
+	.text       start:0x00128784 end:0x0012AF6C
+
+auto/tu_12af6c.cpp:
+	.text       start:0x0012AF6C end:0x0012B22C
 
 rel/equiv_12b22c.cpp:
 	.text       start:0x0012B22C end:0x0012B4A4
