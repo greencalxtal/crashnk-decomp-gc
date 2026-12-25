@@ -7563,3 +7563,11 @@ near zero even for identical instruction sequences.
 | `ig/ig_8011f838.cpp` | `fn_801209C8` | 136 | 87.2 | measured: 30 of 34 retail instructions equal, 2 differ in registers, 1 in opcode, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_8011f838.cpp` | `fn_80120C0C` | 224 | 76.0 | straight-line, no branch missing: same seven calls and vectors (0.5,-0.5,0) and (0.5,0.5,1); shorter only because the constants are not loaded one by one from rodata |
 | `ig/ig_8011f838.cpp` | `fn_80120CEC` | 328 | 78.5 | measured: 30 of 82 retail instructions equal, 25 differ in registers, 14 in operands, 8 in opcode, 2 extra, 5 missing; diffcheck same |
+| `ig/ig_8002fc48.cpp` | `fn_8003025C` | 680 | 96.8 | measured: 143 of 170 retail instructions equal, 22 in operands, 5 in opcode, 2 extra; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002E808` | 76 | 94.5 | measured: 17 of 19 retail instructions equal, 1 differ in registers, 1 missing; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002E854` | 108 | 83.0 | measured: 17 of 27 retail instructions equal, 8 differ in registers, 2 in opcode; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002EAA8` | 700 | 88.8 | measured: 146 of 175 retail instructions equal, 5 differ in registers, 10 in operands, 10 in opcode, 5 extra, 4 missing; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002ED64` | 412 | 93.9 | measured: 97 of 103 retail instructions equal, 1 differ in registers, 1 in operands, 2 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002EFD4` | 628 | 87.8 | measured: 69 of 157 retail instructions equal, 35 differ in registers, 40 in operands, 5 in opcode, 3 extra, 8 missing; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002F574` | 300 | 99.9 | measured: 73 of 75 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8002e808.cpp` | `fn_8002F710` | 348 | 99.9 | measured: 85 of 87 retail instructions equal, 2 differ in registers; diffcheck same |
