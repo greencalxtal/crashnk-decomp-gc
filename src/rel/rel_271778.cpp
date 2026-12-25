@@ -78,8 +78,6 @@ void fn_1_270E34(void* arg0);
 void fn_1_270EF8(void* arg0, void* arg1);
 void* fn_1_271210(void* arg0, s16 arg1);
 void fn_1_271294(void* arg0, void* arg1);
-s32 fn_1_2713A8(void* arg0, void* arg1, void* arg2, void* list3,
-                void* list4, f32 tol);
 void fn_1_271778(void* arg0, void* node, void* mat, void* list3,
                  void* list4, f32 tol);
 
@@ -126,9 +124,6 @@ extern "C" void fn_1_270EF8(void* arg0_, void* arg1);
 extern "C" void* fn_1_271210(void* arg0, s16 arg1);
 
 extern "C" void fn_1_271294(void* arg0_, void* arg1);
-
-extern "C" s32 fn_1_2713A8(void* arg0, void* arg1_, void* arg2_,
-                           void* list3, void* list4_, f32 tol);
 
 extern "C" void fn_1_271778(void* arg0, void* node_, void* mat,
                             void* list3, void* list4_, f32 tol) {
