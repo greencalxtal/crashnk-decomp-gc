@@ -7613,3 +7613,20 @@ near zero even for identical instruction sequences.
 | `ig/ig_800bf72c.cpp` | `fn_800BF72C` | 296 | 78.1 | measured: 56 of 74 retail instructions equal, 2 differ in registers, 4 in operands, 6 in opcode, 2 extra, 6 missing; diffcheck same |
 | `ig/ig_800bf9f4.cpp` | `fn_800BF9F4` | 172 | 54.0 | measured: 17 of 43 retail instructions equal, 8 differ in registers, 5 in operands, 10 in opcode, 5 extra, 3 missing; diffcheck same |
 | `ig/ig_800bfda4.cpp` | `fn_800BFDA4` | 216 | 83.1 | measured: 45 of 54 retail instructions equal, 1 differ in registers, 2 in operands, 1 in opcode, 4 extra, 5 missing; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF094` | 92 | 96.3 | register allocation only; checked against the asm: sets palette+0x1C to 1, walks src and dst from the last element, clamps each index to palette+0xC (signed) and stores palette+0x14[index] |
+| `ig/ig_800befbc.cpp` | `fn_800BF0F0` | 76 | 96.1 | measured: 17 of 19 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF18C` | 112 | 64.6 | measured: 12 of 28 retail instructions equal, 8 differ in registers, 7 in opcode, 2 extra, 1 missing; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF1FC` | 132 | 90.3 | measured: 16 of 33 retail instructions equal, 12 differ in registers, 3 in operands, 2 missing; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF280` | 108 | 53.1 | measured: 9 of 27 retail instructions equal, 9 differ in registers, 2 in operands, 4 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF2EC` | 60 | 96.7 | measured: 8 of 15 retail instructions equal, 7 differ in registers; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF328` | 56 | 97.7 | measured: 10 of 14 retail instructions equal, 4 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF394` | 52 | 97.7 | measured: 11 of 13 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF3C8` | 84 | 98.6 | measured: 19 of 21 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF41C` | 60 | 96.7 | measured: 8 of 15 retail instructions equal, 7 differ in registers; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF458` | 88 | 95.9 | measured: 18 of 22 retail instructions equal, 2 differ in registers, 1 in operands, 1 in opcode; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF4C4` | 88 | 69.1 | measured: 7 of 22 retail instructions equal, 7 differ in registers, 2 in operands, 3 in opcode, 1 extra, 3 missing; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF51C` | 64 | 95.3 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF55C` | 44 | 93.2 | measured: 9 of 11 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF588` | 48 | 93.8 | measured: 10 of 12 retail instructions equal, 1 in operands, 1 in opcode; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF5B8` | 44 | 93.2 | measured: 9 of 11 retail instructions equal, 2 in operands; diffcheck same |
+| `ig/ig_800befbc.cpp` | `fn_800BF5E4` | 64 | 98.1 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
