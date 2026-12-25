@@ -7621,3 +7621,8 @@ near zero even for identical instruction sequences.
 | `auto/tu_275578.cpp` | `fn_1_275578` | 368 | 26.7 | same guard, forward copy of 12-byte elements and count decrement; retail unrolls the copy by 8 |
 | `auto/tu_275578.cpp` | `fn_1_2756E8` | 396 | 77.2 | measured: 34 of 99 retail instructions equal, 22 differ in registers, 27 in operands, 10 in opcode, 6 extra, 6 missing; diffcheck same |
 | `auto/tu_275578.cpp` | `fn_1_275874` | 304 | 58.8 | measured: 26 of 76 retail instructions equal, 17 differ in registers, 7 in operands, 19 in opcode, 6 extra, 7 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_2766E4` | 372 | 48.1 | measured: 11 of 93 retail instructions equal, 39 differ in registers, 14 in operands, 20 in opcode, 12 extra, 9 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_276858` | 924 | 42.1 | same entry cases and same partition loop; retail emits the loop twice (with and without the initial swap), ours merges the two copies |
+| `auto/tu_2766e4.cpp` | `fn_1_276BF4` | 948 | 45.1 | same entry cases and same partition loop with the <= predicate; retail emits the loop twice, ours merges the two copies |
+| `auto/tu_2766e4.cpp` | `fn_1_276FA8` | 204 | 74.4 | measured: 15 of 51 retail instructions equal, 20 differ in registers, 10 in operands, 4 in opcode, 4 extra, 2 missing; diffcheck same |
+| `auto/tu_2766e4.cpp` | `fn_1_277074` | 240 | 77.1 | measured: 30 of 60 retail instructions equal, 16 differ in registers, 5 in operands, 6 in opcode, 3 extra, 3 missing; diffcheck same |
