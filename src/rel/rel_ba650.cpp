@@ -106,7 +106,7 @@ void* fn_1_BA650(Obj* self, void* a2, void* a3, void* a4) {
                            lbl_1_rodata_15254);
     self->s70 = fn_1_9C624(self->unk0, self->s74, self);
 
-    Inner94* in = (Inner94*)((Sub78*)((Outer78*)a4)->s)->p2C;
+    Inner94* in = *(Inner94**)(*(char**)((Outer78*)a4)->s->p2C + 0x94);
     self->f50 = in->f40;
     self->f60 = in->f50;
     self->f64 = in->f54;
