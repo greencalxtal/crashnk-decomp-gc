@@ -7734,3 +7734,20 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d9d18.cpp` | `fn_800D9D18` | 184 | 84.7 | read against retail: same loop over list +0x10 (count +8, data +0x10), fn_8005A5AC cast against lbl_8023AD40, null element falls through to the +0x10/+0x14 compare, first hit returned; differs in registers, one branch sense and the hoisted address of lbl_8023AD40 |
 | `ig/ig_800d9d18.cpp` | `fn_800D9DD0` | 164 | 93.7 | read against retail: fn_800D9D18(attrs, 1, index), then virtual 0x4C of attr +0xC compared with lbl_80239990 then lbl_802399C8, returns +8 of attr +0xC on a hit, else 0; differs in register use and load order |
 | `ig/ig_800d9d18.cpp` | `fn_800D9E74` | 1556 | 77.6 | measured: 137 of 389 retail instructions equal, 114 differ in registers, 63 in operands, 35 in opcode, 3 extra, 40 missing; diffcheck same |
+| `auto/tu_066920.cpp` | `fn_1_66920` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_0671e0.cpp` | `fn_1_671E0` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_067254.cpp` | `fn_1_67254` | 268 | 99.9 | measured: 66 of 67 retail instructions equal, 1 differ in registers; diffcheck same |
+| `auto/tu_067414.cpp` | `fn_1_67414` | 156 | 96.9 | measured: 37 of 39 retail instructions equal, 2 in opcode; diffcheck same |
+| `auto/tu_0675d4.cpp` | `fn_1_675D4` | 136 | 92.8 | measured: 16 of 34 retail instructions equal, 14 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `auto/tu_0675d4.cpp` | `fn_1_6765C` | 204 | 84.5 | measured: 24 of 51 retail instructions equal, 10 differ in registers, 9 in operands, 8 in opcode, 1 extra; diffcheck same |
+| `auto/tu_067d2c.cpp` | `fn_1_67D2C` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_067d2c.cpp` | `fn_1_67D34` | 8 | 0.0 | measured: 1 of 2 retail instructions equal, 1 in opcode, 7 extra; diffcheck same |
+| `auto/tu_067d9c.cpp` | `fn_1_67D9C` | 148 | 86.6 | measured: 29 of 37 retail instructions equal, 5 differ in registers, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_067eec.cpp` | `fn_1_67EEC` | 348 | 73.4 | measured: 45 of 87 retail instructions equal, 19 differ in registers, 13 in operands, 6 in opcode, 10 extra, 4 missing; diffcheck same |
+| `auto/tu_066994.cpp` | `fn_1_66994` | 168 | 95.9 | measured: 30 of 42 retail instructions equal, 9 differ in registers, 3 in operands, 1 extra; diffcheck same |
+| `auto/tu_066994.cpp` | `fn_1_66B0C` | 124 | 92.4 | measured: 15 of 31 retail instructions equal, 12 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `auto/tu_066994.cpp` | `fn_1_66B88` | 236 | 86.5 | measured: 29 of 59 retail instructions equal, 12 differ in registers, 10 in operands, 8 in opcode, 1 extra; diffcheck same |
+| `auto/tu_066cb8.cpp` | `fn_1_66CB8` | 608 | 94.5 | same table reads, unit scaling, four allocations and per-row loop, checked against the asm; diffcheck cannot run it (segv) |
+| `auto/tu_066cb8.cpp` | `fn_1_66F18` | 536 | 86.6 | same branches and interpolations checked against the asm (paired singles, not runnable); squared distance may fuse multiply-adds, rounding only |
+| `auto/tu_06776c.cpp` | `fn_1_6776C` | 552 | 99.6 | same table reads and fills checked against the asm (paired singles, not runnable); differs only in register or constant placement |
+| `auto/tu_06776c.cpp` | `fn_1_67B1C` | 316 | 90.8 | measured: 63 of 79 retail instructions equal, 2 differ in registers, 10 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
