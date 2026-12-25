@@ -2006,6 +2006,9 @@ main/twins/t_80046f98.cpp:
 ig/ig_80046fa0.cpp:
 	.text       start:0x80046FA0 end:0x80047354
 
+ig/ig_80047354.cpp:
+	.text       start:0x80047354 end:0x80047878
+
 main/twins/t_80047878.cpp:
 	.text       start:0x80047878 end:0x80047888
 
