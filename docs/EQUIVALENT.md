@@ -8083,3 +8083,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_12b4dc.cpp` | `fn_1_12C318` | 1028 | 97.0 | measured: 210 of 257 retail instructions equal, 6 differ in registers, 37 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
 | `auto/tu_12b4dc.cpp` | `fn_1_12C71C` | 604 | 80.2 | measured: 62 of 151 retail instructions equal, 54 differ in registers, 23 in operands, 11 in opcode, 13 extra, 1 missing; diffcheck same |
 | `auto/tu_12b4dc.cpp` | `fn_1_12C978` | 892 | 82.0 | measured: 111 of 223 retail instructions equal, 67 differ in registers, 18 in operands, 18 in opcode, 11 extra, 9 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12CDEC` | 912 | 64.3 | measured: 110 of 228 retail instructions equal, 33 differ in registers, 53 in operands, 19 in opcode, 46 extra, 13 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12D17C` | 1084 | 27.6 | checked against the asm by hand: the three state cases (rebuild and clear tint; slide cars out by their +0x4C tables; save positions, slide off, reset banner) and the final store of +0x94 agree; differs in inlining, registers and code layout |
+| `auto/tu_12cdec.cpp` | `fn_1_12D5B8` | 228 | 69.4 | measured: 32 of 57 retail instructions equal, 9 differ in registers, 10 in operands, 6 in opcode, 10 extra; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12D69C` | 188 | 91.7 | same loop, format string, call arguments (owner, index, +8, +4) and attach; differs in registers and offsets computation |
+| `auto/tu_12cdec.cpp` | `fn_1_12D758` | 956 | 58.0 | measured: 120 of 239 retail instructions equal, 43 differ in registers, 25 in operands, 24 in opcode, 39 extra, 27 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12DB14` | 672 | 69.4 | measured: 75 of 168 retail instructions equal, 68 differ in registers, 17 in operands, 5 in opcode, 36 extra, 3 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12DDB4` | 816 | 75.4 | measured: 117 of 204 retail instructions equal, 37 differ in registers, 29 in operands, 14 in opcode, 27 extra, 7 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12E0E4` | 1060 | 52.9 | measured: 73 of 265 retail instructions equal, 55 differ in registers, 83 in operands, 40 in opcode, 61 extra, 14 missing; diffcheck same |
+| `auto/tu_12cdec.cpp` | `fn_1_12E508` | 944 | 33.4 | retail repeats one return block per slot and mode (12 blocks); the C selects y by slot (0/3 vs 1/2) and x by slot<2 and mode 0/2, same values checked block by block |
+| `auto/tu_12cdec.cpp` | `fn_1_12E8B8` | 596 | 78.7 | measured: 103 of 149 retail instructions equal, 2 differ in registers, 27 in operands, 14 in opcode, 16 extra, 3 missing; diffcheck same |
