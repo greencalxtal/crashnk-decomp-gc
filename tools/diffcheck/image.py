@@ -490,7 +490,7 @@ def link(world, side, test_obj, splits_for_test, rel_unit, stub_only=frozenset()
         elif s.is_write:
             img.blocks.append((base, s.size, MODE_STATIC, FLAG_WATCH, data))
             img.local_rw.append((base, base + s.size))
-            img.unit_rw.append((base, base + s.size, bytes(s.data)))
+            img.unit_rw.append((base, base + s.size, data))  # relocated: pointer tables
         else:
             img.blocks.append((base, s.size, MODE_STATIC, 0, data))
             img.local_ro.append((base, base + s.size, data))
