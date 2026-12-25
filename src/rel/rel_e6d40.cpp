@@ -59,7 +59,7 @@ extern u8 lbl_1_data_14960[];
 }
 
 static void callFn2c(Widget* w) {
-    if (w) w->vt->fn2c(w, 0);
+    w->vt->fn2c(w, 0);  // retail: no null check on a failed alloc
 }
 
 // Shared widget setup: base constructor, field defaults, then vtable slot 0x2C.
