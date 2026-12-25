@@ -208,9 +208,8 @@ static inline void writeBits(BitStream* s, u32 value, u32 n) {
 void fn_1_C5488(SelfC* self, BitStream* s) {
     fn_1_C2BC0(self, s);
     u32 v = self->f70;
-    u32 swapped = ((v & 0xFF) << 24) | ((v & 0xFF00) << 8) |
-                  ((v >> 8) & 0xFF00) | (v >> 24);
-    writeBits(s, swapped, 3);
+    // retail copies the bytes of byte-swapped v in memory order: v's low bits
+    writeBits(s, v, 3);
     writeBits(s, self->f74 != 0, 1);
 }
 

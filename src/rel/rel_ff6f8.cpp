@@ -102,7 +102,7 @@ igObject* fn_801134F8(void* pool);
 s32 fn_8003D81C(const char* a, const char* b);
 void fn_800A6EE0(void* matrixRow, Vec3* pos);
 void fn_800AD840(Vec3* out, const Vec3* a, const Vec3* b, f32 t);
-void fn_1_ED4FC(void* self);
+void fn_1_ED4FC(void* self, void* mgr);
 void fn_1_ED9DC(void* self, const char* name, const char* value);
 void* fn_1_E56D0(void* mgr, const char* name);
 void fn_1_ED0E8(void* widget, Vec3* pos);
@@ -141,9 +141,9 @@ extern "C" void fn_1_FF6F8(Fly* self) {
     self->visible = 1;
 }
 
-extern "C" HudWumpa* fn_1_FF798(HudWumpa* self) {
+extern "C" HudWumpa* fn_1_FF798(HudWumpa* self, void* mgr) {
     char* strings = lbl_1_data_15478;
-    fn_1_ED4FC(self);
+    fn_1_ED4FC(self, mgr);
     self->vtable = lbl_1_data_155D4;
     self->shown = 0;
     self->time = lbl_1_rodata_15DA0[0];
@@ -156,10 +156,10 @@ extern "C" HudWumpa* fn_1_FF798(HudWumpa* self) {
     fn_80007024(self->fly, (void*)fn_1_FF6F8, (void*)fn_1_FF960, sizeof(Fly), 1);
     self->hidden = 0;
 
-    void* mgr = lbl_1_bss_3AEC0;
+    void* hud = lbl_1_bss_3AEC0;
     strncpy(self->format, STR(0xC0), 10);
-    self->graph = fn_1_E56D0(mgr, STR(0xC4));
-    (*(void (**)(void*, void*))VSLOT(self->graph, 0x10))(self->graph, mgr);
+    self->graph = fn_1_E56D0(hud, STR(0xC4));
+    (*(void (**)(void*, void*))VSLOT(self->graph, 0x10))(self->graph, hud);
     Vec3 origin;
     origin.x = lbl_1_rodata_15DA4[0];
     origin.y = lbl_1_rodata_15DA4[0];
