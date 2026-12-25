@@ -2099,6 +2099,9 @@ main/twins/t_80048730.cpp:
 main/twins/t_8004877c.cpp:
 	.text       start:0x8004877C end:0x8004878C
 
+ig/ig_8004878c.cpp:
+	.text       start:0x8004878C end:0x80048AB0
+
 main/twins/t_80048ab0.cpp:
 	.text       start:0x80048AB0 end:0x80048AC0
 
