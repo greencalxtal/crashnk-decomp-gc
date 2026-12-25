@@ -68,7 +68,11 @@ struct RStream {
 };
 
 static inline u32 bswap32(u32 x) {
+#ifdef PORT
+    return x;  // little-endian host: the value is already in stream order
+#else
     return (x >> 24) + (((x >> 8) & 0xFF00) + ((x << 8) & 0xFF0000) + (x << 24));
+#endif
 }
 
 // Copy n bits from data (bit offset 0) into the stream at its position,
