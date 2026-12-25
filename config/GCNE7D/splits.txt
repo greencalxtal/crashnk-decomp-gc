@@ -121,6 +121,10 @@ runtime/runtime_80010080.cpp:
 main/twins/t_80010538.cpp:
 	.text       start:0x80010538 end:0x80010548
 
+runtime/runtime_80010548.cpp:
+	.text       start:0x80010548 end:0x80010750
+	.bss        start:0x80232890 end:0x80232920
+
 ig/igMeta_80010750.cpp:
 	.text       start:0x80010750 end:0x80010760
 
