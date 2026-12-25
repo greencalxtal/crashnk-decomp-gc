@@ -14390,6 +14390,9 @@ png/png_80156308.cpp:
 png/png_80156af8.cpp:
 	.text       start:0x80156AF8 end:0x80156BC0
 
+png/png_80156bc0.cpp:
+	.text       start:0x80156BC0 end:0x80157270
+
 png/png_8015c510.cpp:
 	.text       start:0x8015C510 end:0x8015E140
 
