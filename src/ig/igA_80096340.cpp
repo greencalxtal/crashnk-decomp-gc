@@ -33,10 +33,8 @@ extern "C" void fn_80096340(EmitSource* src, igS32 out) {
 }
 
 extern "C" void fn_800963B8(void** arg0, void** arg1) {
-    void* a0 = *arg0;
-    void* a1 = *arg1;
-    ((void (*)(void*, void*))(*(void***)a0)[0x74 / 4])(
-        a0, ((void* (*)(void*))(*(void***)a1)[0x278 / 4])(a1));
-    ((void (*)(void*, void*))(*(void***)a0)[0x7C / 4])(
-        a0, ((void* (*)(void*))(*(void***)a1)[0x280 / 4])(a1));
+    ((void (*)(void*, void*))((void**)*arg0)[0x74 / 4])(
+        arg0, ((void* (*)(void*))((void**)*arg1)[0x278 / 4])(arg1));
+    ((void (*)(void*, void*))((void**)*arg0)[0x7C / 4])(
+        arg0, ((void* (*)(void*))((void**)*arg1)[0x280 / 4])(arg1));
 }
