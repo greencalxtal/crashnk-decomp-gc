@@ -4615,6 +4615,9 @@ runtime/MSL_C/mbstring_wcstombs.c:
 	.text       start:0x80078AB0 end:0x80078BC8
 	.sdata2     start:0x80297AE0 end:0x80297AE4
 
+runtime/runtime_80078bc8.cpp:
+	.text       start:0x80078BC8 end:0x80078CE8
+
 runtime/MSL_C/mbstring_utf8.c:
 	.text       start:0x80078CE8 end:0x80078DD4
 
