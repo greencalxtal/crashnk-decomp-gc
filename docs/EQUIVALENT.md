@@ -8039,3 +8039,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_80138ea8.cpp` | `fn_8013A900` | 1204 | 71.9 | measured: 125 of 301 retail instructions equal, 92 differ in registers, 31 in operands, 24 in opcode, 12 extra, 29 missing; diffcheck same |
 | `cri/cri_801e59fc.cpp` | `fn_801E59FC` | 392 | 62.1 | register allocation and scheduling only; same 3x3 inverse (determinant and nine cofactors times lbl_801EDC78) checked term by term against retail, the only paired-single instructions are FPR saves so diffcheck cannot run it |
 | `cri/cri_801e59fc.cpp` | `fn_801E5B84` | 1380 | 73.6 | measured: 128 of 345 retail instructions equal, 138 differ in registers, 39 in operands, 39 in opcode, 31 extra, 1 missing; diffcheck same |
+| `auto/tu_071520.cpp` | `fn_1_71520` | 580 | 74.8 | measured: 70 of 145 retail instructions equal, 13 differ in registers, 34 in operands, 11 in opcode, 7 extra, 17 missing; diffcheck same |
