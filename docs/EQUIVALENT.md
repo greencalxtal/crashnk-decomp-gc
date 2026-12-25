@@ -7939,3 +7939,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_800352e0.cpp` | `fn_800352E0` | 3900 | 77.2 | measured: 406 of 975 retail instructions equal, 72 differ in registers, 389 in operands, 15 in opcode, 104 extra, 93 missing; diffcheck same |
 | `ig/ig_80099850.cpp` | `fn_8009997C` | 980 | 91.8 | measured: 116 of 245 retail instructions equal, 70 differ in registers, 51 in operands, 5 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_80099850.cpp` | `fn_80099D50` | 344 | 96.3 | measured: 74 of 86 retail instructions equal, 2 differ in registers, 8 in operands, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_800404e8.cpp` | `fn_800404E8` | 224 | 96.6 | register allocation of the two loop counters; same calls (fn_800595EC per item, pool alloc, fn_800596C4 per item) and stores, checked branch by branch |
+| `ig/ig_800404e8.cpp` | `fn_800405C8` | 164 | 93.7 | register allocation around the virtual calls; same alloc, stores to 0xA0/0xE4 and per-item slot 0x84 call, checked branch by branch |
+| `ig/ig_800404e8.cpp` | `fn_8004066C` | 332 | 88.7 | measured: 33 of 83 retail instructions equal, 44 differ in registers, 3 in operands, 1 in opcode, 3 extra, 2 missing; diffcheck same |
+| `ig/ig_800404e8.cpp` | `fn_800407B8` | 492 | 84.9 | measured: 57 of 123 retail instructions equal, 49 differ in registers, 6 in operands, 8 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_800404e8.cpp` | `fn_800409EC` | 224 | 97.7 | measured: 30 of 56 retail instructions equal, 26 differ in registers; diffcheck same |
+| `ig/ig_800404e8.cpp` | `fn_80040B38` | 812 | 91.1 | measured: 149 of 203 retail instructions equal, 1 differ in registers, 35 in operands, 15 in opcode, 6 extra, 3 missing; diffcheck same |

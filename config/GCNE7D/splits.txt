@@ -1887,6 +1887,9 @@ main/twins/t_8003f2f8.cpp:
 ig/ig_8003f344.cpp:
 	.text       start:0x8003F344 end:0x800404E8
 
+ig/ig_800404e8.cpp:
+	.text       start:0x800404E8 end:0x80040E64
+
 ig/ig_80040e64.cpp:
 	.text       start:0x80040E64 end:0x80041C04
 
