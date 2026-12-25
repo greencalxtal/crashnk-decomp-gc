@@ -7689,3 +7689,16 @@ near zero even for identical instruction sequences.
 | `ig/ig_80118d40.cpp` | `fn_801198E8` | 1580 | 0.0 | default values of lbl_80219688+0x14 are addressed directly instead of through a saved base register, so registers differ; same calls, reference counts and loops |
 | `ig/ig_80118d40.cpp` | `fn_80119F14` | 1076 | 98.4 | register allocation only; same calls, count switch and transform loops |
 | `ig/ig_8011a394.cpp` | `fn_8011A394` | 408 | 98.6 | register allocation only (102/102 instructions, same opcodes and calls) |
+| `auto/tu_124e80.cpp` | `fn_1_124E80` | 108 | 84.3 | measured: 24 of 27 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_124e80.cpp` | `fn_1_124EEC` | 656 | 79.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; vectors built from layout+0x110..0x124 |
+| `auto/tu_1251f8.cpp` | `fn_1_1251F8` | 1008 | 73.5 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; recolour loop is a shared inline with equal colours |
+| `auto/tu_1251f8.cpp` | `fn_1_1255E8` | 556 | 85.3 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming |
+| `auto/tu_12593c.cpp` | `fn_1_12593C` | 628 | 88.1 | measured: 65 of 157 retail instructions equal, 52 differ in registers, 27 in operands, 5 in opcode, 3 extra, 8 missing; diffcheck same |
+| `auto/tu_12593c.cpp` | `fn_1_125BB0` | 188 | 97.2 | measured: 43 of 47 retail instructions equal, 2 differ in registers, 2 in opcode; diffcheck same |
+| `auto/tu_12593c.cpp` | `fn_1_125C6C` | 776 | 95.6 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; same slide step as fn_1_119938 |
+| `auto/tu_12593c.cpp` | `fn_1_125F74` | 716 | 95.9 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; same slide step as fn_1_119938 |
+| `auto/tu_12593c.cpp` | `fn_1_126240` | 848 | 73.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; colour copied in array order |
+| `auto/tu_126598.cpp` | `fn_1_126598` | 424 | 68.0 | measured: 52 of 106 retail instructions equal, 22 differ in registers, 10 in operands, 20 in opcode, 8 extra, 2 missing; diffcheck same |
+| `auto/tu_126598.cpp` | `fn_1_126740` | 420 | 67.3 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; matrix is a 16-float local |
+| `auto/tu_126598.cpp` | `fn_1_1268E4` | 132 | 86.7 | measured: 30 of 33 retail instructions equal, 2 in opcode, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_126598.cpp` | `fn_1_126968` | 3332 | 76.1 | checked against retail branch by branch: same calls, arguments, stores and order; differences are register allocation, scheduling and address forming; record and colours copied with integer or looped moves, recolour and label rebuild are inlines |
