@@ -7617,3 +7617,9 @@ near zero even for identical instruction sequences.
 | `ig/ig_8002e170.cpp` | `fn_8002E428` | 352 | 97.5 | measured: 75 of 88 retail instructions equal, 11 in operands, 2 in opcode, 2 extra; diffcheck same |
 | `ig/ig_8002e170.cpp` | `fn_8002E588` | 264 | 94.5 | measured: 52 of 66 retail instructions equal, 6 differ in registers, 5 in operands, 3 in opcode, 3 extra; diffcheck same |
 | `ig/ig_8002e170.cpp` | `fn_8002E690` | 376 | 80.7 | measured: 65 of 94 retail instructions equal, 6 differ in registers, 10 in operands, 10 in opcode, 4 extra, 3 missing; diffcheck same |
+| `ig/ig_8002ce2c.cpp` | `fn_8002CE8C` | 1340 | 95.2 | checked against retail asm: create-or-copy branch, key lookup, in-place string store or two appends and release order are the same; differences are register use and instruction form |
+| `ig/ig_8002ce2c.cpp` | `fn_8002D3C8` | 696 | 97.1 | measured: 154 of 174 retail instructions equal, 18 in operands, 2 in opcode, 3 extra; diffcheck same |
+| `ig/ig_8002ce2c.cpp` | `fn_8002D6AC` | 380 | 96.5 | measured: 80 of 95 retail instructions equal, 12 in operands, 3 in opcode, 3 extra; diffcheck same |
+| `ig/ig_8002ce2c.cpp` | `fn_8002D828` | 1340 | 78.9 | checked against retail asm: default name, open, the two directory fallbacks, releases and return values are the same; ours is longer from inlined intern/cstr expansion (null checks, stack slots) |
+| `ig/ig_8002ce2c.cpp` | `fn_8002DD88` | 180 | 96.2 | measured: 29 of 45 retail instructions equal, 11 differ in registers, 4 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8002ce2c.cpp` | `fn_8002DE3C` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
