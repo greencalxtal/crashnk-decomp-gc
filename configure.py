@@ -1100,6 +1100,7 @@ config.libs = [
             Equivalent("cri/cri_8019877c.cpp"),
             Object(Matching, "cri/cri_80199220.cpp"),
             Equivalent("cri/cri_8019927c.cpp"),
+            Equivalent("cri/cri_80198214.cpp"),
             Object(Matching, "ig/igMeta_801AFAF4.cpp"),
             Object(Matching, "ig/igMeta_801AFB20.cpp"),
             Object(Matching, "ig/ig_801afb4c.cpp"),

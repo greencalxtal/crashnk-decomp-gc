@@ -7796,3 +7796,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_27cc9c.cpp` | `fn_1_27CD04` | 212 | 0.0 | compared with the asm: the same three dot products dot(a-x,a) for x=b,c,d written to the three outputs; only the stack temporaries and scheduling differ |
 | `auto/tu_27cc9c.cpp` | `fn_1_27CE5C` | 152 | 9.0 | measured: 6 of 38 retail instructions equal, 9 differ in registers, 11 in operands, 12 in opcode, 14 extra; diffcheck same |
 | `auto/tu_27cc9c.cpp` | `fn_1_27CEF4` | 100 | 0.0 | measured: 5 of 25 retail instructions equal, 5 differ in registers, 7 in operands, 8 in opcode, 7 extra; diffcheck same |
+| `cri/cri_80198214.cpp` | `fn_801982A4` | 316 | 94.6 | measured: 76 of 79 retail instructions equal, 1 differ in registers, 2 extra, 2 missing; diffcheck same |

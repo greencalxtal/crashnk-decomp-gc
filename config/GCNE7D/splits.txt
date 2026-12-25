@@ -15292,6 +15292,9 @@ sdk/sdk_801960d4.cpp:
 sdk/sdk_80196664.cpp:
 	.text       start:0x80196664 end:0x80196850
 
+cri/cri_80198214.cpp:
+	.text       start:0x80198214 end:0x801983E0
+
 main/twins/t_801983e0.cpp:
 	.text       start:0x801983E0 end:0x80198428
 
