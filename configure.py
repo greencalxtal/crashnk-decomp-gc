@@ -1362,6 +1362,7 @@ config.libs = [
             Equivalent("ig/ig_800d9b40.cpp"),
             Equivalent("ig/ig_800d9d18.cpp"),
             Equivalent("ig/ig_800da520.cpp"),
+            Equivalent("ig/ig_800db0a0.cpp"),
             Equivalent("ig/ig_800dcb60.cpp"),
             Equivalent("ig/ig_800dd010.cpp"),
             Equivalent("ig/ig_800dd2b8.cpp"),
