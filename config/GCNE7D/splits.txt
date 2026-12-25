@@ -14744,6 +14744,19 @@ sdk/os/OSInterrupt.c:
 main/twins/t_8017ecc4.cpp:
 	.text       start:0x8017ECC4 end:0x8017ECCC
 
+sdk/sdk_8017f728.cpp:
+	.text       start:0x8017F728 end:0x8017FA90
+
+sdk/sdk_8017fa90.cpp:
+	.text       start:0x8017FA90 end:0x8017FCDC
+
+sdk/sdk_8017fcdc.cpp:
+	.text       start:0x8017FCDC end:0x80180038
+	.bss        start:0x8025D680 end:0x8025D6A0
+
+sdk/sdk_80180038.cpp:
+	.text       start:0x80180038 end:0x80180510
+
 sdk/os/OSReset.c:
 	.text       start:0x80180510 end:0x8018081C
 	.sbss       start:0x802978E0 end:0x80297918
