@@ -7545,3 +7545,13 @@ near zero even for identical instruction sequences.
 | `ig/ig_800481c8.cpp` | `fn_800481C8` | 160 | 74.6 | measured: 25 of 40 retail instructions equal, 9 in operands, 2 in opcode, 4 extra, 4 missing; diffcheck same |
 | `ig/ig_8004878c.cpp` | `fn_8004878C` | 164 | 63.2 | measured: 18 of 41 retail instructions equal, 9 differ in registers, 5 in operands, 6 in opcode, 5 extra, 3 missing; diffcheck same |
 | `ig/ig_8004878c.cpp` | `fn_80048874` | 548 | 93.8 | measured: 96 of 137 retail instructions equal, 6 differ in registers, 30 in operands, 2 in opcode, 5 extra, 3 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048B98` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048BC8` | 64 | 99.4 | measured: 14 of 16 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C08` | 64 | 99.4 | measured: 14 of 16 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C48` | 60 | 99.3 | measured: 13 of 15 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048C84` | 80 | 89.0 | measured: 15 of 20 retail instructions equal, 4 differ in registers, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80048CD4` | 996 | 56.0 | measured: 76 of 249 retail instructions equal, 93 differ in registers, 38 in operands, 21 in opcode, 56 extra, 21 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_800490B8` | 1144 | 61.2 | measured: 112 of 286 retail instructions equal, 82 differ in registers, 43 in operands, 26 in opcode, 60 extra, 23 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_80049530` | 92 | 81.3 | measured: 15 of 23 retail instructions equal, 5 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_8004958C` | 96 | 82.1 | measured: 16 of 24 retail instructions equal, 5 differ in registers, 1 in operands, 1 in opcode, 1 extra, 1 missing; diffcheck same |
+| `ig/ig_80048b98.cpp` | `fn_800495EC` | 1360 | 63.3 | measured: 79 of 340 retail instructions equal, 152 differ in registers, 60 in operands, 41 in opcode, 70 extra, 8 missing; diffcheck same |
