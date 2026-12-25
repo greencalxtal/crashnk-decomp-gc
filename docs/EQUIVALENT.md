@@ -7845,3 +7845,13 @@ near zero even for identical instruction sequences.
 | `auto/tu_2b77d0.cpp` | `fn_1_2B85D8` | 1064 | 45.0 | same length check, in-place and reallocate branches; retail unrolls every 8-byte copy/fill loop 8x (lfd/stfd), ours are plain u64 loops |
 | `auto/tu_2b77d0.cpp` | `fn_1_2B8A00` | 1528 | 61.7 | same length check, both in-place cases, value rebasing and reallocate with swap; retail unrolls the copy and fill loops 8x and has an empty destroy loop |
 | `auto/tu_2b77d0.cpp` | `fn_1_2B8FF8` | 828 | 92.8 | measured: 89 of 207 retail instructions equal, 73 differ in registers, 35 in operands, 5 in opcode, 1 extra, 5 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019A1EC` | 616 | 78.1 | measured: 76 of 154 retail instructions equal, 27 differ in registers, 27 in operands, 19 in opcode, 11 extra, 5 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019A510` | 824 | 87.0 | measured: 52 of 206 retail instructions equal, 112 differ in registers, 14 in operands, 27 in opcode, 1 extra, 1 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019A848` | 944 | 97.3 | measured: 138 of 236 retail instructions equal, 97 differ in registers, 1 in opcode; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019ABF8` | 388 | 93.3 | measured: 79 of 97 retail instructions equal, 5 differ in registers, 9 in operands, 3 in opcode, 1 extra, 1 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019ADE4` | 624 | 32.4 | every retail branch present (FORM, AIFF, COMM with repeat/size guards, SSND with repeat guard, other-chunk skip, both early exits); shorter because retail stores each COMM field little-endian then reloads and byte-swaps it, while the C reads bytes big-endian directly, and the 80-bit rate shift keeps the sraw over-32 rule |
+| `cri/cri_8019a1ec.cpp` | `fn_8019B098` | 964 | 95.6 | measured: 107 of 241 retail instructions equal, 131 differ in registers, 3 in operands, 1 extra; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019B45C` | 824 | 87.0 | measured: 52 of 206 retail instructions equal, 112 differ in registers, 14 in operands, 27 in opcode, 1 extra, 1 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019B794` | 944 | 97.3 | measured: 138 of 236 retail instructions equal, 97 differ in registers, 1 in opcode; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019BB44` | 376 | 93.1 | measured: 75 of 94 retail instructions equal, 6 differ in registers, 9 in operands, 3 in opcode, 1 extra, 1 missing; diffcheck same |
+| `cri/cri_8019a1ec.cpp` | `fn_8019BD24` | 520 | 70.3 | measured: 44 of 130 retail instructions equal, 15 differ in registers, 47 in operands, 5 in opcode, 6 extra, 19 missing; diffcheck same |
