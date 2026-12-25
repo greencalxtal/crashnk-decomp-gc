@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 
 extern "C" {
-void* fn_1_6C40C(void*, ...);
+void* fn_1_6C40C(void*, s32);
 void* fn_1_6C4B4(void*);
 void fn_800A76F8(void*, const f32*);
 void fn_800AAE38(f32*, f32, f32, f32);
@@ -23,12 +23,7 @@ extern void* lbl_1_bss_46584;
 extern void* lbl_1_bss_28B0;
 extern void* lbl_1_bss_84C0;
 
-// Constants the retail code passes by address (rodata 0x146xx).
-static const f32 kZero = 0.0f;
-static const f32 k2Pi = 6.2831855f;
-static const f32 kInv2Pi = 0.15915494f;
 static const f32 kDeg2Rad = 0.017453292f;
-static const f64 kMagic = 4503599627370496.0;
 
 static inline u8* B(void* p, u32 off) { return (u8*)p + off; }
 
@@ -65,7 +60,7 @@ extern "C" void fn_1_5B378(void* self) {
         q[1] = 0.0f;
         q[2] = 0.0f;
         q[3] = 1.0f;
-        fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 0, &kZero, 0.0f), 0x20), q);
+        fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 0), 0x20), q);
         fn_800A76F8(B(fn_1_6C40C(*(void**)B(self, 0x40), 1), 0x20), q);
         return;
     }
