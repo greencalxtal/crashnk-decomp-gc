@@ -113,6 +113,11 @@ runtime/runtime_8000fdf0.cpp:
 main/twins/t_8001007c.cpp:
 	.text       start:0x8001007C end:0x80010080
 
+runtime/runtime_80010080.cpp:
+	.text       start:0x80010080 end:0x80010538
+	.data       start:0x801EEB78 end:0x801EEBA0
+	.bss        start:0x80230668 end:0x80232890
+
 main/twins/t_80010538.cpp:
 	.text       start:0x80010538 end:0x80010548
 
