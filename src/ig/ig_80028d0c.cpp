@@ -375,7 +375,7 @@ extern "C" void* fn_8002980C(void) {
         FLD(void*, obj, 0) = lbl_801F2C80;
     }
     igS32 off = FLD(igS32, lbl_802329D0, 0x390);
-    void* r30 = obj ? FLD(void*, obj, off) : 0;
+    void* r30 = FLD(void*, obj, off); // retail loads before the null test
     if (!obj)
         return r30;
     FLD(void*, obj, 0) = lbl_801F2C80;

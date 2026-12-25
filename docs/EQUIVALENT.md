@@ -5822,7 +5822,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80028d0c.cpp` | `fn_800296AC` | 144 | 49.4 | the old and new string refcounts go through releaseBuf; diffcheck untestable (the harness stops on it) |
 | `ig/ig_80028d0c.cpp` | `fn_8002973C` | 72 | 43.9 | linear search as a for loop; diffcheck same |
 | `ig/ig_80028d0c.cpp` | `fn_80029784` | 136 | 5.9 | the binary search is the lowerBound helper; the asm form differs; diffcheck same |
-| `ig/ig_80028d0c.cpp` | `fn_8002980C` | 284 | 57.6 | the object is allocated with __nw and freed with __dl (the igObject operators); when the allocation fails retail returns a word loaded from low address off, this port returns 0; the non-null path matches under diffcheck |
+| `ig/ig_80028d0c.cpp` | `fn_8002980C` | 284 | 63.75 | the object is allocated with __nw and freed with __dl (the igObject operators); when the allocation fails retail returns a word loaded from low address off, this port returns 0; the non-null path matches under diffcheck |
 | `ig/ig_80029b74.cpp` | `fn_80029B74` | 488 | 87.5 | two copies of the entry code in one helper; the stringPool and releaseObj helpers are out of line; diffcheck untestable (the harness stops on it) |
 | `auto/tu_07a2c4.cpp` | `fn_1_7A2C4` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
 | `auto/tu_07a80c.cpp` | `fn_1_7A80C` | 8 | 0.0 | tail call b in retail, mwcc emits bl plus blr for the forwarded call |
