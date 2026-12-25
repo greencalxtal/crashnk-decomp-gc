@@ -822,7 +822,7 @@ config.libs = [
             Object(Matching, "ig/igA_8008DE2C.cpp"),
             Object(Matching, "ig/igA_8008DC1C.cpp"),
             Equivalent("ig/igA_8008D9E8.cpp"),
-            Equivalent("ig/igA_8008D940.cpp"),
+            Object(Matching, "ig/igA_8008D940.cpp"),
             Object(Matching, "ig/igA_8008D5E4.cpp"),
             Object(Matching, "ig/igA_8008D364.cpp"),
             Object(Matching, "ig/igA_8008CEA4.cpp"),

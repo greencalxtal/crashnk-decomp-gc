@@ -37,8 +37,8 @@ void fn_800A6E3C(void* dst, void* src);
 void fn_800A82D4(void* out, void* dst, void* src);
 void fn_800AD8E4(igF32* out, igF32* in, void* matrix);
 igS32 fn_800FF100(void* self, void* arg);
-void fn_80119898(void* arg, void* second, void* first, void* secondAgain);
-void fn_8011A52C(void* arg, void* second, void* first, void* secondAgain);
+void fn_80119898(void* arg, long long time);
+void fn_8011A52C(void* arg, long long time);
 void fn_8011BF54(void* arg, igF32 value);
 igObject* fn_8011D55C(void* pool);
 void fn_8012973C(void* object, void* value);
@@ -244,6 +244,11 @@ struct Pair {
     void* first;
     void* second;
 };
+
+/* The pair as the 64-bit time it holds: first is the high word. */
+static inline long long pairTime(const Pair& p) {
+    return (long long)(((unsigned long long)(igU32)p.first << 32) | (igU32)p.second);
+}
 
 class PairVt {
 public:
@@ -602,10 +607,8 @@ extern "C" igS32 fn_800FDCE0(void* self, BitsetArg* arg) {
 extern "C" igS32 fn_800FDD9C(Owner* self, CurveArg* arg) {
     if (arg->_14 & 0x20)
         return 0;
-    /* fn_80119898 reads only its first argument (its asm); the pair words
-     * retail passes in r4/r5/r6 are passed through unchanged here. */
     Pair pair = ((PairVt*)self)->s05C();
-    fn_80119898(arg, pair.second, pair.first, pair.second);
+    fn_80119898(arg, pairTime(pair));
     return fn_800FF100(self, arg);
 }
 
@@ -613,7 +616,7 @@ extern "C" igS32 fn_800FDE10(Owner* self, CurveArg* arg) {
     if (arg->_14 & 0x20)
         return 0;
     Pair pair = ((PairVt*)self)->s05C();
-    fn_8011A52C(arg, pair.second, pair.first, pair.second);
+    fn_8011A52C(arg, pairTime(pair));
     fn_800F77D4(self->_34, self->_EC);
     igS32 result = fn_800FF100(self, arg);
     fn_800F787C(self->_34, self->_EC);

@@ -3,7 +3,8 @@
 #include "ig/ig_object.h"
 
 extern "C" {
-void fn_80036DC8(void* out, igS32 bit, igS32 a, igS32 b, igS32 c, igS32 d, igS32 e, igS32 f);
+void fn_80036DC8(void* out, igS32 bit, igS32 a, igS32 b, igS32 c, igS32 d, igS32 e, igS32 f,
+                 igS32 g, igS32 h);
 void fn_80036E50(void* out, igS32 value);
 }
 
@@ -30,14 +31,10 @@ extern "C" void fn_80051FB8(void* object, igS32 bit, igS32 a, igS32 b) {
         }
         if (found == 0 && (*(igU32*)((char*)meta + 0xC) & 0x2000) &&
             (*(igU32*)((char*)meta + 0x10) & mask)) {
-            igS32 zero8 = 0;
-            igS32 zeroC = 0;
             char text[0xC0];
-            fn_80036DC8(text, bit, a, b, 0, 0, 0, 0);
+            fn_80036DC8(text, bit, a, b, 0, 0, 0, 0, 0, 0);
             ((ApplyFn)((void**)*(void**)meta)[0x5C / 4])(meta, text, -1);
             fn_80036E50(text, -1);
-            (void)zero8;
-            (void)zeroC;
         }
     }
 }
