@@ -140,11 +140,24 @@ main/twins/t_8000fc18.cpp:
 runtime/runtime_8000fc38.cpp:
 	.text       start:0x8000FC38 end:0x8000FDF0
 
+runtime/runtime_8000fdf0.cpp:
+	.text       start:0x8000FDF0 end:0x8001007C
+	.data       start:0x801EEB08 end:0x801EEB38
+	.bss        start:0x80230180 end:0x80230668
 main/twins/t_8001007c.cpp:
 	.text       start:0x8001007C end:0x80010080
 
+runtime/runtime_80010080.cpp:
+	.text       start:0x80010080 end:0x80010538
+	.data       start:0x801EEB78 end:0x801EEBA0
+	.bss        start:0x80230668 end:0x80232890
+
 main/twins/t_80010538.cpp:
 	.text       start:0x80010538 end:0x80010548
+
+runtime/runtime_80010548.cpp:
+	.text       start:0x80010548 end:0x80010750
+	.bss        start:0x80232890 end:0x80232920
 
 ig/igMeta_80010750.cpp:
 	.text       start:0x80010750 end:0x80010760
