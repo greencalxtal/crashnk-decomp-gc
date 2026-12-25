@@ -6,8 +6,7 @@
 // traced in the asm.
 #include "ig/ig_object.h"
 
-// Unknown class; layout read from the retail code (plain layout: the retail
-// vtable stores of the dying object have no observable effect).
+// Unknown class; layout read from the retail code.
 struct Obj {
     void* vt;         // 0
     igU32 refCount;   // 4
@@ -18,12 +17,18 @@ struct Obj {
 
 extern "C" Obj* fn_800669DC(void*);
 
+extern "C" char lbl_801FBF1C[];
+extern "C" char lbl_801F9E10[];
+
 extern "C" igS32 fn_80066AD0() {
     Obj* o = (Obj*)igObject::operator new(0x34, (igMemoryPool*)0);
     if (o)
         o = fn_800669DC(o);
     igS32 v = *(igS32*)((char*)o + lbl_802329D0->_390);
     if (o) {
+        // destructor chain: the class vtables are restored before the release
+        o->vt = lbl_801FBF1C;
+        o->vt = lbl_801F9E10;
         o->_0C.~igStringRef();
         igObject::operator delete(o);
     }
