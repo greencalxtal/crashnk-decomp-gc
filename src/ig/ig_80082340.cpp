@@ -33,7 +33,7 @@ s32 SIResetSteeringAsync(s32 chan, SteerCallback cb);
 void fn_80083324(void* p);
 void fn_80083614(void* a, void* b, void* c);
 void fn_80083648(void* p);
-s32 fn_8008346C(void* p);
+s32 fn_8008346C(void* wheel, u32* out, const u8* params);
 s32 fn_80083528(void* a, u32 b, void* c);
 void fn_80084318(void* p);
 void fn_800865D4(void (*cb)(void));
@@ -320,7 +320,7 @@ s32 fn_80082ED0(u8* rec, void* a, void* b) {
     if (!rec || rec == (u8*)-1) return -2;
     if (!(rec[4] & 0x80)) return -2;
     if (!a || !b) return -2;
-    if (!(rec[4] & 0x40)) return fn_8008346C(rec + 0x50);
+    if (!(rec[4] & 0x40)) return fn_8008346C(rec + 0x50, (u32*)a, (const u8*)b);
     rec[4] &= ~0xC0;
     fn_80083648(rec + 0x50);
     *(s32*)(rec + 8) = -1;
