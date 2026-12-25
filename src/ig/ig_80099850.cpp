@@ -18,7 +18,7 @@ void* fn_80056688(void* meta, const char* name);
 void fn_8005B9F8(void* list, void* value);
 igObject* fn_8005BFD8(void* list, void* field);
 void* fn_8009768C(void* self, igS32 index);
-igS32 fn_80038B0C(void* directory, void* source, const char* name, igObject* obj);
+igU8 fn_80038B0C(void* directory, void* source, const char* name, igObject* obj);
 }
 
 /* vtable +0x88: a copy of the object's name, allocated from the pool. */
@@ -90,8 +90,8 @@ extern "C" void* fn_80099850(NamedList* self, const char* name) {
     return 0;
 }
 
-extern "C" igS32 fn_8009997C(NamedList* self, void* directory, igObject* object) {
-    igS32 result = 0;
+extern "C" igU8 fn_8009997C(NamedList* self, void* directory, igObject* object) {
+    igU8 result = 0;
     Ref held(object);
     Ref entry(cast(held.p, lbl_80239688));
     void* pool = lbl_802334E4;

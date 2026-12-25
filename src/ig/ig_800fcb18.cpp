@@ -103,7 +103,7 @@ struct Handler {
 
 extern "C" void fn_800FCB18(void* self, void* meta) {
     fn_80135EA0(self, meta);
-    if (lbl_80240A60 == 0 || !(lbl_80240A60->_24 & 4))
+    if (lbl_80240A60 == 0 || !(lbl_80240A60->_flags & 4))
         fn_8011D270();
     if (!fn_8005695C(meta, lbl_80240A60))
         return;

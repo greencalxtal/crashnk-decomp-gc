@@ -5,9 +5,8 @@
 // 188 B, 3 copies. Register a returned id in the u32 table at +0x90 (count
 // +0x94): fn_8004EB10(self, ...) returns the id; scan the table backwards, return if
 // the id is already there, remember the last empty slot; reuse that slot, else
-// append while the count is non-negative and below 0x10000. Retail homes the
-// 5th argument at 8(r1) before the call; here it is passed as the 5th
-// parameter (same value, register r7 instead of the parameter save area).
+// append while the count is non-negative and below 0x10000. The call takes nine
+// words: seven pass through in r4-r10, the last one is a stack argument.
 #include "rel/twins.h"
 
 struct Eq1C3FDCSelf {
@@ -17,11 +16,11 @@ struct Eq1C3FDCSelf {
 };
 
 extern "C" {
-u32 fn_8004EB10(Eq1C3FDCSelf* self, void* a, void* b, void* c, void* d, void* e, void* f, void* g);
+u32 fn_8004EB10(Eq1C3FDCSelf* self, void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);
 }
 
-extern "C" void fn_1_1C4098(Eq1C3FDCSelf* self, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10) {
-    u32 id = fn_8004EB10(self, a4, a5, a6, a7, a8, a9, a10);
+extern "C" void fn_1_1C4098(Eq1C3FDCSelf* self, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10, void* a11) {
+    u32 id = fn_8004EB10(self, a4, a5, a6, a7, a8, a9, a10, a11);
     int count = self->f94;
     int idx = -1;
     for (int i = count - 1; i >= 0; i--) {

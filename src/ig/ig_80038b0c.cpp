@@ -60,7 +60,7 @@ static inline void setString(void*& slot, char* text) {
     slot = text;
 }
 
-extern "C" igS32 fn_80038B0C(Directory* self, LinkSource* source, const char* name,
+extern "C" igU8 fn_80038B0C(Directory* self, LinkSource* source, const char* name,
                              igObject* obj) {
     igS32 index = fn_8005C0B0(self, lbl_80232B98, obj);
     if (index >= 0 && index < self->_08 && fn_8002AC84(self, index) == obj)
