@@ -8093,3 +8093,18 @@ near zero even for identical instruction sequences.
 | `auto/tu_12cdec.cpp` | `fn_1_12E0E4` | 1060 | 52.9 | measured: 73 of 265 retail instructions equal, 55 differ in registers, 83 in operands, 40 in opcode, 61 extra, 14 missing; diffcheck same |
 | `auto/tu_12cdec.cpp` | `fn_1_12E508` | 944 | 33.4 | retail repeats one return block per slot and mode (12 blocks); the C selects y by slot (0/3 vs 1/2) and x by slot<2 and mode 0/2, same values checked block by block |
 | `auto/tu_12cdec.cpp` | `fn_1_12E8B8` | 596 | 78.7 | measured: 103 of 149 retail instructions equal, 2 differ in registers, 27 in operands, 14 in opcode, 16 extra, 3 missing; diffcheck same |
+| `auto/tu_0a6560.cpp` | `fn_1_A6560` | 36 | 98.9 | measured: 7 of 9 retail instructions equal, 2 differ in registers; diffcheck same |
+| `auto/tu_0a69a8.cpp` | `fn_1_A69A8` | 52 | 84.6 | measured: 12 of 13 retail instructions equal, 1 extra, 1 missing; diffcheck same |
+| `auto/tu_0a6a60.cpp` | `fn_1_A6A60` | 208 | 74.3 | measured: 41 of 52 retail instructions equal, 3 differ in registers, 1 in operands, 4 in opcode, 3 extra, 3 missing; diffcheck same |
+| `auto/tu_0a7144.cpp` | `fn_1_A7144` | 308 | 96.2 | measured: 28 of 77 retail instructions equal, 34 differ in registers, 14 in operands, 1 missing; diffcheck same |
+| `auto/tu_0a73d0.cpp` | `fn_1_A73D0` | 120 | 98.0 | measured: 29 of 30 retail instructions equal, 1 in opcode; diffcheck same |
+| `auto/tu_0a778c.cpp` | `fn_1_A778C` | 244 | 84.5 | measured: 39 of 61 retail instructions equal, 14 differ in registers, 6 in opcode, 2 extra, 2 missing; diffcheck same |
+| `auto/tu_0a78dc.cpp` | `fn_1_A78DC` | 212 | 99.0 | measured: 42 of 53 retail instructions equal, 9 differ in registers, 2 in operands; diffcheck same |
+| `auto/tu_0a89f8.cpp` | `fn_1_A89F8` | 160 | 61.2 | measured: 32 of 40 retail instructions equal, 1 differ in registers, 1 in operands, 2 in opcode, 5 extra, 4 missing; diffcheck same |
+| `auto/tu_0a9070.cpp` | `fn_1_A9070` | 160 | 83.4 | measured: 31 of 40 retail instructions equal, 6 differ in registers, 1 in opcode, 2 extra, 2 missing; diffcheck same |
+| `auto/tu_0a935c.cpp` | `fn_1_A935C` | 224 | 75.7 | measured: 31 of 56 retail instructions equal, 14 differ in registers, 3 in operands, 3 in opcode, 4 extra, 5 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A7D50` | 520 | 70.3 | measured: 44 of 130 retail instructions equal, 45 differ in registers, 13 in operands, 15 in opcode, 6 extra, 13 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A8024` | 500 | 92.9 | measured: 115 of 125 retail instructions equal, 2 differ in registers, 3 in operands, 4 in opcode, 3 extra, 1 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A8218` | 204 | 96.9 | measured: 35 of 51 retail instructions equal, 10 differ in registers, 4 in operands, 1 in opcode, 1 missing; diffcheck same |
+| `auto/tu_0a7d50.cpp` | `fn_1_A82E4` | 624 | 44.5 | compared by hand: same three exits, the same two fn_800A6E3C matrix copies and sqrtf-guarded distance test against +0x1C with fn_1_574A4(target,0); retail keeps extra Vec4 copies on the stack (116 vs 156 instructions); out->w is uninitialised in retail too |
+| `auto/tu_0a85f4.cpp` | `fn_1_A85F4` | 444 | 72.3 | compared by hand: same defaults, same column checks and reads in the same order, same stores to +0x8..+0x1C; point[3] is uninitialised in retail too (f29); differs in register allocation and prologue |
