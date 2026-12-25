@@ -1,7 +1,7 @@
 // REL unit .text 0xC644C..0xC65A4 (weapons: orientation stream read).
 //
-// fn_1_C644C runs the fn_1_C2F58 base write and reads two bits (LSB first,
-// byte-swapped like the 16-bit reader) into +0x40.
+// fn_1_C644C runs the fn_1_C2F58 base write and reads two bits (LSB first)
+// into +0x40.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
@@ -44,13 +44,8 @@ static inline u32 readBits(Stream* s, u32 n) {
     return v;
 }
 
-static inline u32 bswap32(u32 v) {
-    return (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) |
-           (v << 24);
-}
-
 void fn_1_C644C(Obj* self, Stream* s) {
     fn_1_C2F58(self, s);
-    self->u40 = bswap32(readBits(s, 2));
+    self->u40 = readBits(s, 2);
 }
 }
