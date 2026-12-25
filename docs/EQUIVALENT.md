@@ -8012,3 +8012,14 @@ near zero even for identical instruction sequences.
 | `cri/cri_8019eac4.cpp` | `fn_8019EB78` | 260 | 99.5 | measured: 59 of 65 retail instructions equal, 6 differ in registers; diffcheck same |
 | `cri/cri_8019eac4.cpp` | `fn_8019ED08` | 1572 | 64.1 | measured: 151 of 393 retail instructions equal, 68 differ in registers, 81 in operands, 67 in opcode, 49 extra, 26 missing; diffcheck same |
 | `cri/cri_8019eac4.cpp` | `fn_8019F3B4` | 5096 | 62.3 | measured: 642 of 1274 retail instructions equal, 112 differ in registers, 269 in operands, 174 in opcode, 222 extra, 77 missing; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013ADB4` | 568 | 26.7 | same per-axis edges, cross product e1 x e2, 1e-6 guard and -y/x, -z/x stores; loop not unrolled |
+| `ig/ig_8013adb4.cpp` | `fn_8013AFEC` | 512 | 86.2 | same element addresses, call to fn_8013ADB4 and s/t accumulation into the three indexed elements; codegen differs |
+| `ig/ig_8013adb4.cpp` | `fn_8013B1EC` | 3572 | 88.3 | measured: 484 of 893 retail instructions equal, 117 differ in registers, 236 in operands, 26 in opcode, 34 extra, 30 missing; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013BFE0` | 920 | 86.9 | same guards, array creation, attribute copy loop and flat-normal loop with e1=v1-v0 e2=v2-v0, checked branch by branch |
+| `ig/ig_8013adb4.cpp` | `fn_8013C378` | 136 | 84.1 | measured: 23 of 34 retail instructions equal, 6 differ in registers, 2 in operands, 3 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8013adb4.cpp` | `fn_8013C400` | 328 | 77.4 | same three reads, degenerate test a==b b==c a==c, compaction writes and final resize call |
+| `ig/ig_8013adb4.cpp` | `fn_8013C548` | 196 | 92.3 | measured: 29 of 49 retail instructions equal, 12 differ in registers, 5 in operands, 1 in opcode, 1 extra, 2 missing; diffcheck same |
+| `ig/ig_8013cacc.cpp` | `fn_8013CACC` | 148 | 28.4 | measured: 17 of 37 retail instructions equal, 2 differ in registers, 1 in operands, 15 in opcode, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8013cacc.cpp` | `fn_8013CB60` | 212 | 5.4 | same min/else-max scan from element 0, scale=max-min and call to fn_8013CACC |
+| `ig/ig_8013cacc.cpp` | `fn_8013CC34` | 176 | 36.5 | measured: 18 of 44 retail instructions equal, 6 differ in registers, 3 in operands, 14 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_8013cacc.cpp` | `fn_8013CCE4` | 248 | 3.8 | same min/else-max scan over 4 components, scale=max-min and call to fn_8013CC34 |
