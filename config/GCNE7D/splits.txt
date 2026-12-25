@@ -2192,8 +2192,14 @@ main/twins/t_80048b7c.cpp:
 ig/ig_80048b98.cpp:
 	.text       start:0x80048B98 end:0x80049B3C
 
+ig/ig_80049b3c.cpp:
+	.text       start:0x80049B3C end:0x8004A214
+
 main/twins/t_8004a214.cpp:
 	.text       start:0x8004A214 end:0x8004A224
+
+ig/ig_8004a224.cpp:
+	.text       start:0x8004A224 end:0x8004A96C
 
 main/twins/t_8004a96c.cpp:
 	.text       start:0x8004A96C end:0x8004A974
@@ -2201,8 +2207,14 @@ main/twins/t_8004a96c.cpp:
 main/twins/t_8004a974.cpp:
 	.text       start:0x8004A974 end:0x8004A9E4
 
+ig/ig_8004a9e4.cpp:
+	.text       start:0x8004A9E4 end:0x8004AB20
+
 main/twins/t_8004ab20.cpp:
 	.text       start:0x8004AB20 end:0x8004AB30
+
+ig/ig_8004ab30.cpp:
+	.text       start:0x8004AB30 end:0x8004AB98
 
 main/twins/t_8004ab98.cpp:
 	.text       start:0x8004AB98 end:0x8004AB9C
@@ -2216,6 +2228,9 @@ main/twins/t_8004abb0.cpp:
 main/twins/t_8004abc0.cpp:
 	.text       start:0x8004ABC0 end:0x8004ABE0
 
+ig/ig_8004abe0.cpp:
+	.text       start:0x8004ABE0 end:0x8004ACDC
+
 main/twins/t_8004acdc.cpp:
 	.text       start:0x8004ACDC end:0x8004AD04
 
@@ -2224,6 +2239,9 @@ ig/igMeta_8004AD04.cpp:
 
 main/twins/t_8004ae28.cpp:
 	.text       start:0x8004AE28 end:0x8004AE74
+
+ig/ig_8004ae74.cpp:
+	.text       start:0x8004AE74 end:0x8004B0A8
 
 main/twins/t_8004b0a8.cpp:
 	.text       start:0x8004B0A8 end:0x8004B0E8
@@ -2234,11 +2252,17 @@ ig/igA_4b0e8.cpp:
 main/twins/t_8004b124.cpp:
 	.text       start:0x8004B124 end:0x8004B15C
 
+ig/ig_8004b15c.cpp:
+	.text       start:0x8004B15C end:0x8004B198
+
 ig/igA_4b198.cpp:
 	.text       start:0x8004B198 end:0x8004B1D4
 
 ig/igA_4b1d4.cpp:
 	.text       start:0x8004B1D4 end:0x8004B244
+
+ig/ig_8004b244.cpp:
+	.text       start:0x8004B244 end:0x8004B2C0
 
 main/twins/t_8004b2c0.cpp:
 	.text       start:0x8004B2C0 end:0x8004B2E0
@@ -2255,8 +2279,14 @@ ig/igA_4b34c.cpp:
 main/twins/t_8004b38c.cpp:
 	.text       start:0x8004B38C end:0x8004B3AC
 
+ig/ig_8004b3ac.cpp:
+	.text       start:0x8004B3AC end:0x8004B418
+
 main/twins/t_8004b418.cpp:
 	.text       start:0x8004B418 end:0x8004B458
+
+ig/ig_8004b458.cpp:
+	.text       start:0x8004B458 end:0x8004C1A4
 
 ig/ig_8004c1a4.cpp:
 	.text       start:0x8004C1A4 end:0x8004C214

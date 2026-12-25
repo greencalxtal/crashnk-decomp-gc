@@ -7813,3 +7813,18 @@ near zero even for identical instruction sequences.
 | `ig/ig_800d1900.cpp` | `fn_800D2F50` | 552 | 86.7 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D3178, slots 84/8C/fn_800D6454 and 68/98/D0 |
 | `ig/ig_800d1900.cpp` | `fn_800D3178` | 304 | 31.3 | diffcheck same; branchless sampler, retail is longer only because it also spills the intermediate vector temporaries to the stack |
 | `ig/ig_800d1900.cpp` | `fn_800D32A8` | 520 | 90.9 | paired-single prologue only; compared with retail by hand: both loops, bind/unbind, sampler fn_800D34B0, slots 84/8C/fn_800D6424 and 68/98/C8 |
+| `ig/ig_8004a224.cpp` | `fn_8004A224` | 268 | 86.8 | measured: 44 of 67 retail instructions equal, 15 differ in registers, 2 in operands, 3 in opcode, 3 extra, 3 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A330` | 280 | 88.3 | measured: 55 of 70 retail instructions equal, 6 differ in registers, 6 in operands, 2 in opcode, 4 extra, 1 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A448` | 496 | 90.8 | measured: 76 of 124 retail instructions equal, 32 differ in registers, 11 in operands, 3 in opcode, 4 extra, 2 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A638` | 336 | 93.9 | measured: 74 of 84 retail instructions equal, 8 differ in registers, 2 extra, 2 missing; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A788` | 260 | 96.8 | measured: 53 of 65 retail instructions equal, 8 differ in registers, 3 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8004a224.cpp` | `fn_8004A88C` | 136 | 95.0 | measured: 30 of 34 retail instructions equal, 2 differ in registers, 1 in operands, 1 in opcode, 1 extra; diffcheck same |
+| `ig/ig_8004a9e4.cpp` | `fn_8004A9E4` | 316 | 93.5 | measured: 49 of 79 retail instructions equal, 21 differ in registers, 9 in operands, 4 extra; diffcheck same |
+| `ig/ig_8004b15c.cpp` | `fn_8004B15C` | 60 | 92.0 | measured: 12 of 15 retail instructions equal, 3 differ in registers, 1 extra; diffcheck same |
+| `ig/ig_8004b244.cpp` | `fn_8004B244` | 124 | 99.7 | measured: 29 of 31 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8004b3ac.cpp` | `fn_8004B3AC` | 108 | 96.1 | measured: 26 of 27 retail instructions equal, 1 differ in registers, 1 extra; diffcheck same |
+| `ig/ig_8004b458.cpp` | `fn_8004B458` | 3404 | 94.0 | measured: 286 of 851 retail instructions equal, 388 differ in registers, 153 in operands, 7 in opcode, 2 extra, 17 missing; diffcheck same |
+| `ig/ig_80049b3c.cpp` | `fn_80049B3C` | 220 | 86.4 | measured: 44 of 55 retail instructions equal, 6 differ in registers, 1 in operands, 2 in opcode, 3 extra, 2 missing; diffcheck same |
+| `ig/ig_80049b3c.cpp` | `fn_80049C18` | 1532 | 93.1 | compared branch by branch with the asm: aligned path (temporary u16 alignment array from slot 0xB4, unlock, slot 0xD8, free by slot 0xE4), size sum, limit test, counters and peaks, both chunk header writes and the failure path agree; differences are register allocation, instruction order and the header size select |
+| `ig/ig_8004ae74.cpp` | `fn_8004AE74` | 380 | 96.6 | compared with the asm: same calls, arguments and stores in the same order; only the string base and the all-ones constant address are loaded in a different order |
+| `ig/ig_8004ae74.cpp` | `fn_8004B078` | 48 | 99.2 | measured: 10 of 12 retail instructions equal, 2 differ in registers; diffcheck same |
