@@ -4,16 +4,10 @@
 // stores the vtable-ish pointer lbl_1_data_12110 at +4, creates the
 // "powerups/crate_fruit" stream through fn_1_68E30 at +0x14 and starts it with
 // fn_1_6C160(stream, 0, 0).
-// fn_1_D4D48 runs the 64-bit guard: the pair at +0x28/+0x2C minus the pair at
-// +0x38/+0x3C must not exceed the pair at +0xA8/+0xAC halved; while inside the
-// window, self+8->0x40 decides between fn_1_CFC34(self) and (when
-// stream->0x1E == 2) storing 1.5f at obj+0x114 before fn_1_6C160(stream,0,0).
-// fn_1_CFA64(self) runs last.
-//
-// The 64-bit guard is written as plain 64-bit arithmetic (same shape as
-// rel_d2f48.cpp): retail computes the difference with subfc/subfe and halves
-// the +0xA8 pair with a rotate/addze rounding sequence, so the exact rounding
-// is not reproduced (equivalent, not matching).
+// fn_1_D4D48 runs the 64-bit guard: once the s64 at obj+0x28 minus the s64 at
+// obj+0x38 exceeds half of the s64 at obj+0xA8, self+8->0x40 decides between
+// fn_1_CFC34(self) and (when the byte at stream+0x1E is 2) storing 1.5f at
+// obj+0x114, then fn_1_6C160(stream,0,0). fn_1_CFA64(self) runs last.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail (build/GCNE7D/main_rel/asm/auto/tu_0d4cd8.s).
@@ -25,7 +19,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef unsigned long long u64;
+typedef signed long long s64;
 typedef signed long s32;
 typedef float f32;
 
@@ -40,12 +34,12 @@ extern void* lbl_1_bss_16CB0;
 extern char lbl_1_data_120F8[];
 extern char lbl_1_data_12110[];
 
-// 64-bit window test: (pair at +0x28) - (pair at +0x38) <= (pair at +0xA8)/2
-static int in_window(void* obj) {
-    u64 now = ((u64)*(u32*)((char*)obj + 0x28) << 32) | *(u32*)((char*)obj + 0x2C);
-    u64 start = ((u64)*(u32*)((char*)obj + 0x38) << 32) | *(u32*)((char*)obj + 0x3C);
-    u64 span = ((u64)*(u32*)((char*)obj + 0xA8) << 32) | *(u32*)((char*)obj + 0xAC);
-    return (long long)(now - start) > (long long)span / 2;
+// True once (pair at +0x28) - (pair at +0x38) is past half of the pair at +0xA8.
+static int past_half(void* obj) {
+    char* p = (char*)obj;
+    s64 now = *(s64*)(p + 0x28);
+    s64 start = *(s64*)(p + 0x38);
+    return now - start > *(s64*)(p + 0xA8) / 2;
 }
 
 void* fn_1_D4CD8(void* self, u32 a, u32 b) {
@@ -60,14 +54,15 @@ void* fn_1_D4CD8(void* self, u32 a, u32 b) {
 void fn_1_D4D48(void* self) {
     void* stream = *(void**)((char*)self + 0x14);
     void* obj = *(void**)stream;
-    if (in_window(obj)) {
-        if (*(u8*)((char*)*(void**)((char*)self + 8) + 0x40) == 0) {
+    char* data = *(char**)((char*)self + 8);
+    if (past_half(obj)) {
+        if (*(u8*)(data + 0x40) == 0) {
             fn_1_CFC34(self);
         } else {
-            if (*(u8*)((char*)stream + 0x1E) == 2) {
+            if ((s32)*(u8*)((char*)stream + 0x1E) == 2) {
                 *(f32*)((char*)obj + 0x114) = 1.5f;
             }
-            fn_1_6C160(stream, 0, 0);
+            fn_1_6C160(*(void**)((char*)self + 0x14), 0, 0);
         }
     }
     fn_1_CFA64(self);

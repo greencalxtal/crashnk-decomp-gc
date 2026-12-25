@@ -26,7 +26,11 @@ void fn_1_25B08(void* h, u32 value);
 extern void* lbl_1_bss_84C0;
 
 static inline u32 bswap32(u32 v) {
+#ifdef PORT
+    return v;  // little-endian host: the value is already in stream order
+#else
     return (v >> 24) | ((v >> 8) & 0xFF00) | ((v << 8) & 0xFF0000) | (v << 24);
+#endif
 }
 
 // Reads `count` bits from the stream into a 32-bit word, byte-swapped.

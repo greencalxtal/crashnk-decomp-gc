@@ -319,12 +319,17 @@ static u32 heapPointer(u32 h) { return s_heapLo + (h % s_heapSlots) * 16u; }
 
 /* the initial word at an address of a random block */
 static u32 s_pointerPct;
+static int s_cursor;
 static const u32 s_pointerPcts[4] = {97, 80, 60, 35};
 
 static u32 randomWord(u32 addr) {
     u32 h = mixw(addr, s_seed);
     u32 k = h % 100u;
     h >>= 8;
+    /* trials 16 up: a non-pointer word is a small value that rises with its offset,
+       so a stream's position is below its limit and a bit read succeeds */
+    if (s_cursor)
+        return k < 50u ? heapPointer(h) : (addr & 0xFCu) * 8u + (h & 31u);
     /* the share of pointers changes per trial: pointer chains through
        globals and heap objects (vtables, lists) need dense pointers, flag
        and counter logic needs zeros and small values */
@@ -640,6 +645,7 @@ int main(int argc, char** argv) {
             u32 h;
             s_seed = mixw(t + 1, 0x5EED);
             s_pointerPct = s_pointerPcts[t & 3];
+            s_cursor = t >= 16;
             resetMemory();
             for (i = 0; i < s_nstubs; i++)
                 s_callCount[i] = 0;
@@ -650,7 +656,7 @@ int main(int argc, char** argv) {
             }
             for (i = 0; i < 8; i++) {
                 h = mixw(mixw(f, t), 100 + i);
-                if (i == 0 || (h & 1) || t == 0)
+                if (i == 0 || (h & 1) || t == 0 || s_cursor)
                     s_regs.gpr[3 + i] = heapPointer(h >> 4);
                 else if (h & 2)
                     s_regs.gpr[3 + i] = (h >> 4) % 4u;
