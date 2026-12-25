@@ -1,6 +1,7 @@
 """Self-check for diffcheck alias sizes and stub out-pointer masks: run `python3 tools/diffcheck/test_image.py`."""
 
 import re
+import struct
 import sys
 import tempfile
 from pathlib import Path
@@ -33,6 +34,21 @@ with tempfile.TemporaryDirectory() as d:
     data = path.read_bytes()
     assert bytes.fromhex("53545542" "00000001" "00000100" "00000200" "00000001") in data
     assert bytes.fromhex("49434c4c" "00000001" "00000300" "00000003") in data
+# mwcc's SDA21 reloc points at the immediate (insn + 2): the instruction stays whole
+data = bytearray(struct.pack(">II", 0x80600000, 0x4E800020))  # lwz r3, x@sda21; blr
+w = NS(small={".sbss": (0x80297000, 0x80298000)}, r13=0x80297000, r2=0)
+image.apply(NS(world=w), data, 0x1000, NS(offset=2, type=image.E.R_PPC_EMB_SDA21, addend=0), 0x80297010, None)
+assert bytes(data) == struct.pack(">II", 0x806D0010, 0x4E800020)
+
+
+# our statics take retail's .bss/.sbss only where ours fits
+def obj(**sizes):
+    return NS(section=lambda n: NS(size=sizes[n[1:]]) if n[1:] in sizes else None)
+
+
+splits = {".text": 1, ".bss": 2, ".sbss": 3}
+assert image.shared_bss(splits, obj(bss=0x20, sbss=4), obj(bss=0x1C, sbss=8)) == {".bss": 2}
+assert image.shared_bss({}, obj(bss=4), obj(bss=4)) == {}
 # the REL world sits at the retail offsets the splits use (needs a full ninja)
 if (image.BUILD / "main_rel/main_rel.plf").exists():
     w = image.build_world()

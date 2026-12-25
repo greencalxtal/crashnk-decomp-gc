@@ -130,7 +130,7 @@ typedef struct {
 static Block s_blocks[MAX_BLOCKS];
 static int s_nblocks;
 static u32 s_stubHash[MAX_STUBS];
-static u32 s_stubOut[MAX_STUBS]; /* bit i: the callee reads r3+i */
+static u32 s_stubOut[MAX_STUBS]; /* bit i: the callee reads r3+i; bits 8..: return width */
 static int s_nstubs;
 static u32 s_funcs[MAX_FUNCS];
 static int s_nfuncs;
@@ -441,6 +441,18 @@ static void result(u32 key, u32 count, u32* r3, u32* r4, double* f1) {
     *f1 = u.f;
 }
 
+/* a callee declared narrower than a word returns a clean r3 (run.narrow_returns) */
+static u32 narrow(u32 width, u32 v) {
+    switch (width) {
+    case 1: return v & 0xFFu;
+    case 2: return (u32)(int)(signed char)v;
+    case 3: return v & 0xFFFFu;
+    case 4: return (u32)(int)(short)v;
+    case 5: return v != 0;
+    }
+    return v;
+}
+
 /* out-parameters: a callee that is stubbed never writes through its
    pointer arguments, so locals the caller passes by address would stay
    uninitialised, and their garbage depends on the frame layout. Every
@@ -470,6 +482,7 @@ extern "C" void stub_record(void) {
     putc_('\n');
     fillOut(s_stubHash[s->index], s_callCount[s->index], s_stubOut[s->index], s->r);
     result(s_stubHash[s->index], s_callCount[s->index]++, &s->ret3, &s->ret4, &s->retf);
+    s->ret3 = narrow(s_stubOut[s->index] >> 8, s->ret3);
 }
 
 /* ---- signals --------------------------------------------------------- */
