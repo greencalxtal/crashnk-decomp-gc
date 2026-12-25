@@ -1,5 +1,5 @@
 // REL unit .text 0x2416E0..0x2417DC: recover helper. Calls
-// slot 0x8 of *lbl_1_bss_6647C with arg1, searches for arg3
+// slot 0x8 of lbl_1_bss_6647C with arg1, searches for arg3
 // through fn_1_252930/fn_1_255D38, reports via fn_1_23939C/
 // fn_1_23960C, and calls slot 0x8 again on success.
 
@@ -21,8 +21,8 @@ void fn_1_23960C(void* msg);
 
 extern "C" void fn_1_2416E0(void* arg0, void* arg1, void* arg2, void* arg3) {
     (void)arg0;
-    if (*lbl_1_bss_6647C != 0) {
-        void* obj = *lbl_1_bss_6647C;
+    if (lbl_1_bss_6647C != 0) {
+        void* obj = lbl_1_bss_6647C;
         ((void (**)(void*, void*))*(void**)obj)[8 / 4](obj, arg1);
     }
     u32 sp8[3];
@@ -36,8 +36,8 @@ extern "C" void fn_1_2416E0(void* arg0, void* arg1, void* arg2, void* arg3) {
         return;
     }
     fn_1_23939C(msgBuf, lbl_1_rodata_17DF8, (void*)temp);
-    if (*lbl_1_bss_6647C != 0) {
-        void* obj = *lbl_1_bss_6647C;
+    if (lbl_1_bss_6647C != 0) {
+        void* obj = lbl_1_bss_6647C;
         ((void (**)(void*, void*))*(void**)obj)[8 / 4](obj, arg1);
     }
 }

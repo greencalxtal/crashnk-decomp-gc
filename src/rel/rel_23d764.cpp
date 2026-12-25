@@ -76,14 +76,14 @@ static inline void slot64(void* obj) {
 extern "C" s32 fn_1_23D764() {
     fn_1_13B7E8(lbl_1_bss_48BE0);
     void* temp = *(void**)lbl_1_bss_65944;
-    ((void (**)(void*, int, void*))*(void**)temp)[0x28 / 4](
+    ((void (**)(void*, int, void*))temp)[0x28 / 4](
         lbl_1_bss_65944, 0, temp);
     return 1;
 }
 
 extern "C" s32 fn_1_23D7B4() {
     void* temp = *(void**)lbl_1_bss_65944;
-    ((void (**)(void*, int, void*))*(void**)temp)[0x28 / 4](
+    ((void (**)(void*, int, void*))temp)[0x28 / 4](
         lbl_1_bss_65944, 1, temp);
     fn_1_13B864(lbl_1_bss_48BE0);
     return 1;
@@ -118,7 +118,7 @@ extern "C" s32 fn_1_23D804(void* arg0_, void* arg1) {
 extern "C" s32 fn_1_23D9AC(void* arg0_) {
     char* arg0 = (char*)arg0_;
     void* temp = *(void**)lbl_1_bss_65944;
-    ((void (**)(void*, int, void*))*(void**)temp)[0x28 / 4](
+    ((void (**)(void*, int, void*))temp)[0x28 / 4](
         lbl_1_bss_65944, 1, temp);
     fn_1_13B864(lbl_1_bss_48BE0);
     if (*(void**)(arg0 + 0x18AC) != 0) {
@@ -156,7 +156,7 @@ extern "C" s32 fn_1_23DA64(void* arg0_) {
     fn_801DE9E8(lbl_1_bss_65944, &frame.buf);
     void* singleObj = *(void**)lbl_1_bss_65944;
     *(s32*)(arg0 + 0xA8) =
-        ((s32 (**)(void*, void*))*(void**)singleObj)[0x20 / 4](
+        ((s32 (**)(void*, void*))singleObj)[0x20 / 4](
             lbl_1_bss_65944, singleObj);
     if (frame.buf != 0) {
         if (*(s32*)(arg0 + 0xA8) == 2) {
@@ -211,7 +211,7 @@ extern "C" s32 fn_1_23DA64(void* arg0_) {
         mwPlyRelCurFrm(lbl_1_bss_65944);
     }
     void* singleObj2 = *(void**)lbl_1_bss_65944;
-    if (((s32 (**)(void*, void*))*(void**)singleObj2)[0x20 / 4](
+    if (((s32 (**)(void*, void*))singleObj2)[0x20 / 4](
             lbl_1_bss_65944, singleObj2) == 3) {
         return 0;
     }
