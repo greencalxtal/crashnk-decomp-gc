@@ -96,4 +96,18 @@ img = NS(syms=[(base, 0x100, "f", "func")], code_end=base + 0x100, local_ro=[], 
 side = run.Side(img, NS(syms=[], text=[], bss=[], rw=[], ro=[]), [])
 assert side.token(base) == "fn:f+0"
 assert side.token(base + 0x40) == "%08x" % (base + 0x40)
+# the same string is one token whether it sits in read-only or writable data
+text = b"hello world\0\0\0\0"
+RO = 0x80400000
+world = NS(syms=[], text=[], bss=[], rw=[], ro=[(RO, RO + 16)], read=lambda v, n: text[v - RO:v - RO + n])
+ro_img = NS(syms=[], code_end=base, local_ro=[], unit_rw=[])
+rw_img = NS(syms=[], code_end=base, local_ro=[], unit_rw=[(0x1000, 0x1010, text)])
+assert run.Side(ro_img, world, []).token(RO) == "str:hello world"
+assert run.Side(rw_img, world, []).token(0x1000) == "str:hello world"
+rw_world = NS(syms=[], text=[], bss=[], rw=[(RO, RO + 16)], ro=[], read=world.read)
+assert run.Side(ro_img, rw_world, []).token(RO) == "str:hello world"
+# non-string bytes keep their section tag
+blob = bytes(range(1, 17))
+rw_blob = NS(syms=[], code_end=base, local_ro=[], unit_rw=[(0x2000, 0x2010, blob)])
+assert run.Side(rw_blob, world, []).token(0x2000) == "rw:" + blob[:8].hex()
 print("diffcheck run self-check OK")

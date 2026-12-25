@@ -204,13 +204,18 @@ class Side:
             return None
         return None
 
-    def content(self, data, off):
+    def string(self, data, off):
+        # a printable NUL-terminated string gives a "str:" token whatever its section, so the
+        # same string in .rodata and writable data compares equal; None otherwise
         chunk = data[off:off + 16]
-        if b"\0" in chunk[:16]:
+        if b"\0" in chunk:
             s = chunk[:chunk.index(b"\0")]
             if s and all(32 <= c < 127 for c in s):
                 return "str:" + s.decode()
-        return "ro:" + chunk.hex()
+        return None
+
+    def content(self, data, off):
+        return self.string(data, off) or "ro:" + data[off:off + 16].hex()
 
     def token(self, v):
         img, w = self.img, self.world
@@ -235,7 +240,9 @@ class Side:
                 # the unit's own writable data: retail has it at its true address,
                 # ours wherever it was placed (names differ: lbl_ vs @N); compare
                 # by initial content
-                return "rw:" + data[v - lo:v - lo + 8].hex() if data is not None else "bss"
+                if data is None:
+                    return "bss"
+                return self.string(data, v - lo) or "rw:" + data[v - lo:v - lo + 8].hex()
         # other data: our unnamed statics (@N) sit in our own sections, retail's
         # in shared data objects, so data addresses compare by initial content
         for lo, hi in w.bss:
@@ -243,7 +250,8 @@ class Side:
                 return "bss"
         for lo, hi in w.rw:
             if lo <= v < hi:
-                return "rw:" + w.read(v, 8).hex()
+                data = w.read(v, 16)
+                return self.string(data, 0) or "rw:" + data[:8].hex()
         for lo, hi in w.ro:
             if lo <= v < hi:
                 data = w.read(v, 16)
