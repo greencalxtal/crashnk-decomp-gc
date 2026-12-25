@@ -5253,6 +5253,7 @@ rel/twins/t_0a954c.cpp:
 
 auto/tu_0a95d0.cpp:
 	.text       start:0x000A95D0 end:0x000A970C
+	.rodata     start:0x00014FC8 end:0x00014FD0
 
 rel/twins/t_0a970c.cpp:
 	.text       start:0x000A970C end:0x000A9710
