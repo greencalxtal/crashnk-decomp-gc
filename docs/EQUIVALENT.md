@@ -7608,3 +7608,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80047354.cpp` | `fn_8004768C` | 220 | 85.5 | measured: 35 of 55 retail instructions equal, 9 differ in registers, 7 in operands, 1 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_80047354.cpp` | `fn_80047768` | 272 | 73.9 | measured: 44 of 68 retail instructions equal, 7 differ in registers, 6 in operands, 9 in opcode, 4 extra, 2 missing; diffcheck same |
 | `ig/ig_80047b78.cpp` | `fn_80047B78` | 456 | 97.2 | retail keeps the data base in r31, ours relocates each string offset; same calls, fields n+2..n+5 and value slots (diffcheck: segv, compared by asm) |
+| `ig/ig_8009c150.cpp` | `fn_8009C150` | 264 | 92.9 | measured: 43 of 66 retail instructions equal, 12 differ in registers, 7 in operands, 4 missing; diffcheck same |
+| `ig/ig_8009c150.cpp` | `fn_8009C258` | 1060 | 86.4 | all 16 matrix elements checked against the same bounds as retail (1 range on the diagonal, 0 range elsewhere), then both copies and the set flag; shorter only because mwcc keeps constants in registers and reloads less |
+| `ig/ig_8009c150.cpp` | `fn_8009C67C` | 324 | 94.3 | measured: 71 of 81 retail instructions equal, 6 differ in registers, 4 in opcode; diffcheck same |
