@@ -134,9 +134,10 @@ struct qhT {
     char pad018[0x8];
     boolT CDDoutput;               // 0x020
     boolT CHECKfrequently;         // 0x024
-    char pad028[0x8];
+    realT premerge_cos;            // 0x028
+    realT postmerge_cos;           // 0x02C
     boolT DELAUNAY;                // 0x030
-    char pad034[0x4];
+    boolT DOintersections;         // 0x034
     int DROPdim;                   // 0x038
     boolT FORCEoutput;             // 0x03C
     int GOODpoint;                 // 0x040
@@ -154,22 +155,32 @@ struct qhT {
     boolT MERGEexact;              // 0x074
     boolT MERGEindependent;        // 0x078
     boolT MERGING;                 // 0x07C
-    char pad080[0x14];
+    realT premerge_centrum;        // 0x080
+    realT postmerge_centrum;       // 0x084
+    char pad088[0x4];
+    realT MINvisible;              // 0x08C
+    char pad090[0x4];
     boolT NOnearinside;            // 0x094
     char pad098[0x4];
     boolT ONLYgood;                // 0x09C
-    char pad0A0[0xC];
+    char pad0A0[0x8];
+    boolT POSTmerge;               // 0x0A8
     boolT PREmerge;                // 0x0AC
-    char pad0B0[0x8];
+    boolT PRINTcentrums;           // 0x0B0
+    boolT PRINTcoplanar;           // 0x0B4
     int PRINTdim;                  // 0x0B8
-    char pad0BC[0x4];
+    boolT PRINTdots;               // 0x0BC
     boolT PRINTgood;               // 0x0C0
-    char pad0C4[0x4];
+    boolT PRINTinner;              // 0x0C4
     boolT PRINTneighbors;          // 0x0C8
-    char pad0CC[0xC];
+    boolT PRINTnoplanes;           // 0x0CC
+    char pad0D0[0x4];
+    boolT PRINTouter;              // 0x0D4
     boolT PRINTprecision;          // 0x0D8
     int PRINTout0;                 // 0x0DC
-    char pad0E0[0x74];
+    char pad0E0[0x6C];
+    boolT PRINTridges;             // 0x14C
+    boolT PRINTspheres;            // 0x150
     boolT PRINTstatistics;         // 0x154
     boolT PRINTsummary;            // 0x158
     char pad15C[0x4];
@@ -245,7 +256,8 @@ struct qhT {
     realT ONEmerge;                // 0x674
     realT outside_err;             // 0x678
     realT WIDEfacet;               // 0x67C
-    char pad680[0x384];
+    char pad680[0x380];
+    void* fout;                    // 0xA00
     void* ferr;                    // 0xA04
     pointT* interior_point;        // 0xA08
     int normal_size;               // 0xA0C
@@ -270,7 +282,7 @@ struct qhT {
     int num_good;                  // 0xA58
     unsigned facet_id;             // 0xA5C
     unsigned ridge_id;             // 0xA60
-    char padA64[0x4];
+    unsigned vertex_id;            // 0xA64
     unsigned hulltime;             // 0xA68
     char padA6C[0x4];
     int build_cnt;                 // 0xA70
@@ -286,10 +298,11 @@ struct qhT {
     boolT findbestnew;             // 0xA98
     boolT findbest_notsharp;       // 0xA9C
     boolT NOerrexit;               // 0xAA0
-    char padAA4[0x8];
+    realT PRINTcradius;            // 0xAA4
+    realT PRINTradius;             // 0xAA8
     boolT POSTmerging;             // 0xAAC
     int printoutvar;               // 0xAB0
-    char padAB4[0x4];
+    int printoutnum;               // 0xAB4
     boolT QHULLfinished;           // 0xAB8
     realT totarea;                 // 0xABC
     realT totvol;                  // 0xAC0
@@ -308,14 +321,16 @@ struct qhT {
     char padAF4[0x4];
     coordT* half_space;            // 0xAF8
     coordT* temp_malloc;           // 0xAFC
-    char padB00[0x8];
+    char padB00[0x4];
+    boolT firstcentrum;            // 0xB04
     realT last_low;                // 0xB08
     realT last_high;               // 0xB0C
     realT last_newhigh;            // 0xB10
     char padB14[0x4];
     int mergereport;               // 0xB18
     boolT old_randomdist;          // 0xB1C
-    char padB20[0xC];
+    int ridgeoutnum;               // 0xB20
+    char padB24[0x8];
     setT* coplanarset;             // 0xB2C
 };
 
