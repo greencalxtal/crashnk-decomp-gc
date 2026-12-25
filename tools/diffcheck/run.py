@@ -163,6 +163,27 @@ def disallowed(words):
     return None
 
 
+def callee_disallowed(o, name, stub_only):
+    """reason a function or a same-object function it branches to cannot run under qemu"""
+    funcs = [y for y in o.symbols if y.type == E.STT_FUNC and y.shndx not in (0, E.SHN_ABS)]
+    todo, seen = [y for y in funcs if y.name == name][:1], {name}
+    for f in todo:  # grows while iterating
+        why = disallowed(function_words(o, f.name)[0])
+        if why:
+            return why if f.name == name else "%s in callee %s" % (why, f.name)
+        for r in o.sections[f.shndx].relocs:
+            if r.type not in image.BRANCH_RELOCS or not f.value <= r.offset < f.value + f.size:
+                continue
+            y = o.symbols[r.sym]
+            if y.shndx in (0, E.SHN_ABS) or (y.bind != E.STB_LOCAL and y.name in stub_only):
+                continue  # the link stubs it
+            for g in funcs:  # by address: the target may be section symbol + addend
+                if g.shndx == y.shndx and g.value <= y.value + r.addend < g.value + g.size and g.name not in seen:
+                    seen.add(g.name)
+                    todo.append(g)
+    return None
+
+
 # ---- traces ---------------------------------------------------------------
 
 class Side:
@@ -367,7 +388,7 @@ def declared_returns(path, names):
 SOFT_STOPS = ("segv", "loop")
 
 
-def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides):
+def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides, soft=SOFT_STOPS):
     """-> (state, detail, trials compared, trials both stopped)"""
     ra, rb = sides
     stopped = 0
@@ -379,8 +400,8 @@ def compare_function(fname, a_lines, b_lines, ret_regs, arg_regs, sides):
         tb, mb = normalise(rb, b_lines[key], ret_regs, arg_regs)
         stop_a = next((i for i, x in enumerate(ta) if x[0] == "stop"), None)
         stop_b = next((i for i, x in enumerate(tb) if x[0] == "stop"), None)
-        soft_a = stop_a is not None and ta[stop_a][1] in SOFT_STOPS
-        soft_b = stop_b is not None and tb[stop_b][1] in SOFT_STOPS
+        soft_a = stop_a is not None and ta[stop_a][1] in soft
+        soft_b = stop_b is not None and tb[stop_b][1] in soft
         if (stop_a is not None and stop_b is not None) or soft_a or soft_b:
             # a fault on a random pointer: the input was not valid for the
             # function. The two sides may load in a different order, so only
@@ -425,7 +446,7 @@ def check_unit(name, options):
     und_a = {y.name for y in ra.symbols if y.shndx == 0}
     und_b = {y.name for y in rb.symbols if y.shndx == 0}
     stub_only = frozenset((set(fb) - set(fa)) & und_a | (set(fa) - set(fb)) & und_b)
-    tested = []
+    tested, callee_why = [], {}
     for fn in sorted(fa, key=lambda n: fa[n].value):
         if options.function and fn not in options.function:
             continue
@@ -441,6 +462,9 @@ def check_unit(name, options):
         if why:
             res(fn, "untestable", reason=why, bytes=fa[fn].size)
             continue
+        why = callee_disallowed(ra, fn, stub_only) or callee_disallowed(rb, fn, stub_only)
+        if why:  # still run it: only the trials that reach the callee hit SIGILL
+            callee_why[fn] = why
         tested.append(fn)
     if not tested:
         return results
@@ -481,11 +505,14 @@ def check_unit(name, options):
         if not a_lines:
             res(fn, "untestable", reason=f"retail run produced no trace (exit {ca})", bytes=fa[fn].size)
             continue
-        state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), live.args, sides)
+        state, detail = compare_function(fn, a_lines, b_lines, live.returns(fn), live.args, sides,
+                                         SOFT_STOPS + ("ill",) if fn in callee_why else SOFT_STOPS)
         if state == "same" and detail["stopped"] == detail["trials"]:
             kinds = sorted({x[1] for lines in list(a_lines.values()) + list(b_lines.values())
                             for x in normalise(sides[0], lines, (), live.args)[0] if x[0] == "stop"})
             state, detail = "untestable", {"reason": "every trial stops (%s)" % ",".join(kinds)}
+            if "ill" in kinds and fn in callee_why:
+                detail["reason"] = callee_why[fn]
         res(fn, state, bytes=fa[fn].size, **detail)
         if options.verbose and state == "different":
             key = (i, detail["trial"])
