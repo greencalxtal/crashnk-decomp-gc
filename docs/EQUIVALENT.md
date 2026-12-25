@@ -7618,3 +7618,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_285868.cpp` | `fn_1_285868` | 5824 | 28.6 | PQP TriDist with the same segment clamp, early exits, face tests and returns, checked against the asm compare by compare; retail unrolls the loops and uses paired-single prologue; w lane of the projected point left alone where retail stores an unset stack word |
 | `auto/tu_273aa4.cpp` | `fn_1_273AA4` | 304 | 56.4 | same branches (n==0, length throw, alloc, fill); retail unrolls the fill loop by 8, ours is a plain loop |
 | `auto/tu_273aa4.cpp` | `fn_1_273BD4` | 2396 | 39.9 | same paths (length throw, in-place append, in-place shift with self-alias fix, regrow and swap); retail expands the 0x60-byte member copy at each of 7 sites, ours copies the arrays in loops |
+| `auto/tu_275578.cpp` | `fn_1_275578` | 368 | 26.7 | same guard, forward copy of 12-byte elements and count decrement; retail unrolls the copy by 8 |
+| `auto/tu_275578.cpp` | `fn_1_2756E8` | 396 | 77.2 | measured: 34 of 99 retail instructions equal, 22 differ in registers, 27 in operands, 10 in opcode, 6 extra, 6 missing; diffcheck same |
+| `auto/tu_275578.cpp` | `fn_1_275874` | 304 | 58.8 | measured: 26 of 76 retail instructions equal, 17 differ in registers, 7 in operands, 19 in opcode, 6 extra, 7 missing; diffcheck same |
