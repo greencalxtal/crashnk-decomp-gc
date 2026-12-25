@@ -6653,6 +6653,7 @@ _engine_lib["objects"] += [
     Equivalent("ig/ig_801679bc.cpp"),
     Equivalent("ig/ig_80167e94.cpp"),
     Equivalent("ig/ig_80019768.cpp"),
+    Equivalent("ig/ig_80019e8c.cpp"),
     Object(Matching, "ig/ig_80023e18.cpp"),
     Equivalent("ig/ig_800f16d4.cpp"),
     Equivalent("ig/ig_800f1a68.cpp"),

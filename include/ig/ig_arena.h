@@ -133,7 +133,7 @@ public:
     virtual void vf_0CC();
     virtual void vf_0D0();
     virtual void vf_0D4();
-    virtual igResult vf_0D8(igU32 count, igU32* sizes, void** out, void* mem);
+    virtual igResult vf_0D8(igU16 count, igU32* sizes, void** out, igU16* aligns);
     virtual void vf_0DC();
     virtual void vf_0E0();
     virtual void vf_0E4(void* ptr); /* free */
