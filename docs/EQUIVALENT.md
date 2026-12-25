@@ -6789,7 +6789,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003a658.cpp` | `fn_8003A658` | 168 | 79.4 | temporary register order and the refcount sequence differ (77 %) |
 | `ig/ig_80039094.cpp` | `fn_80039094` | 180 | 66.1 | temporary and call order differ from retail |
 | `ig/ig_80039420.cpp` | `fn_80039420` | 248 | 98.1 | branch layout of the null path differs from retail |
-| `ig/ig_8003a134.cpp` | `fn_8003A134` | 152 | 65.3 | stack buffer layout and float argument passing differ (not byte-matched) |
+| `ig/ig_8003a134.cpp` | `fn_8003A134` | 152 | 63.16 | stack buffer layout and float argument passing differ (not byte-matched) |
 | `ig/ig_8003965c.cpp` | `fn_8003965C` | 312 | 95.9 | branch and temporary order differ from retail |
 | `ig/ig_8003a554.cpp` | `fn_8003A554` | 260 | 86.5 | temporary and null-check order differ from retail (not byte-matched) |
 | `ig/ig_80038da4.cpp` | `fn_80038DA4` | 352 | 87.4 | release order and the field stores differ from retail |
