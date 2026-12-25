@@ -50,7 +50,7 @@ struct Tex {
     s32 mapId;       // +0x48
     u8 texObj[0x20]; // +0x4C
     u8 obj6C[0x1C];  // +0x6C
-    s32 field88;     // +0x88
+    u32 field88;     // +0x88
     TexSub* sub;     // +0x8C
     u8 _90[8];
     u32 stamp;       // +0x98
@@ -144,7 +144,7 @@ extern TexIdPool lbl_8023B720;
 extern TexIdPool lbl_8023B750;
 extern u8 lbl_8023E163;
 extern void fn_800E7FD8(Material* self, Tex* tex);
-extern s32 fn_800E5598(TexIdPool* pool, s32 idx);
+extern u8 fn_800E5598(TexIdPool* pool, s32 idx); // every caller here truncates to u8
 extern void fn_800A66FC(M44* m);
 extern void fn_800A6E3C(M44* dst, M44* src);
 extern void fn_800A67F4(M44* out, M44* a, M44* b);
@@ -271,7 +271,7 @@ extern "C" void fn_800E6308(Material* self) {
             tex->stamp = 0;
         if (tex->stamp == self->stamp) {
             keptMask |= 1u << j;
-            usedMask |= 1u << ((u32)(s32)tex->slot & 31);
+            usedMask |= 1u << tex->slot;
         } else {
             while (cursor < 20) {
                 if ((self->usedMask & (1u << cursor)) == 0) {

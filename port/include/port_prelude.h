@@ -102,6 +102,7 @@ static inline gc_addr_t port_ptr_to_addr(const void *p) { return (gc_addr_t)(uin
  * (include/fake_tgmath.h, the sqrt approximations). The host has no such
  * instructions; the compiler's builtins give the correctly rounded values. */
 static inline double __frsqrte(double x) { return 1.0 / __builtin_sqrt(x); }
+static inline float __fmadds(float a, float b, float c) { return __builtin_fmaf(a, b, c); }
 static inline float __fabsf(float x) { return __builtin_fabsf(x); }
 
 #endif /* PORT_PRELUDE_H */

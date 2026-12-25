@@ -549,6 +549,7 @@ extern "C" void fn_800ACC84(void* arg0, M44* arg1) {
 }
 
 // Point vs sphere: move the sphere centre onto the point (or just touch it).
+#pragma fp_contract off
 extern "C" void fn_800ACD00(M44* arg0, M44* arg1) {
     f32 sp8;
     f32 temp_f0;
@@ -585,9 +586,11 @@ extern "C" void fn_800ACD00(M44* arg0, M44* arg1) {
         temp_f4_2 = arg0->m[3];
         temp_f6_2 = arg1->m[2];
         temp_f9 = arg0->m[4];
-        arg0->m[2] = (0.5f * (temp_f11 + ((temp_f11 - temp_f10) * temp_f0_2))) + (0.5f * temp_f10);
-        arg0->m[3] = (0.5f * (temp_f4_2 + ((temp_f4_2 - temp_f2) * temp_f0_2))) + (0.5f * temp_f2);
-        arg0->m[4] = (0.5f * (temp_f9 + ((temp_f9 - temp_f6_2) * temp_f0_2))) + (0.5f * temp_f6_2);
+        // midpoint of the shifted centre and the point; only the outer sum is fused
+        arg0->m[2] = __fmadds(0.5f, temp_f11 + ((temp_f11 - temp_f10) * temp_f0_2), 0.5f * temp_f10);
+        arg0->m[3] = __fmadds(0.5f, temp_f4_2 + ((temp_f4_2 - temp_f2) * temp_f0_2), 0.5f * temp_f2);
+        arg0->m[4] = __fmadds(0.5f, temp_f9 + ((temp_f9 - temp_f6_2) * temp_f0_2), 0.5f * temp_f6_2);
         arg0->m[5] = 0.5f * (var_f7 + arg0->m[5]);
     }
 }
+#pragma fp_contract reset
