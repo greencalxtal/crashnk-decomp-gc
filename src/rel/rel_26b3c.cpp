@@ -19,7 +19,7 @@ void fn_1_26B3C(char* self, char* a, int mask, char kind) {
         int next;
         fn_1_269A0(&next, *(char**)self);
         int cur = *(int*)(self + 4);
-        if (!(next > cur))
+        if (next == cur)
             break;
         char* node = (char*)cur;
         char* info = *(char**)(node + 8);
