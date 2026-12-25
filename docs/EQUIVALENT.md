@@ -8037,3 +8037,5 @@ near zero even for identical instruction sequences.
 | `ig/ig_80138ea8.cpp` | `fn_80139CAC` | 2932 | 70.4 | paired singles; compared branch by branch: split or shared arrays, triangle and strip walks, face normal, outline vertex build and release order |
 | `ig/ig_80138ea8.cpp` | `fn_8013A820` | 224 | 79.5 | same geometry creation, four virtual calls with the same arguments and release |
 | `ig/ig_80138ea8.cpp` | `fn_8013A900` | 1204 | 71.9 | measured: 125 of 301 retail instructions equal, 92 differ in registers, 31 in operands, 24 in opcode, 12 extra, 29 missing; diffcheck same |
+| `cri/cri_801e59fc.cpp` | `fn_801E59FC` | 392 | 62.1 | register allocation and scheduling only; same 3x3 inverse (determinant and nine cofactors times lbl_801EDC78) checked term by term against retail, the only paired-single instructions are FPR saves so diffcheck cannot run it |
+| `cri/cri_801e59fc.cpp` | `fn_801E5B84` | 1380 | 73.6 | measured: 128 of 345 retail instructions equal, 138 differ in registers, 39 in operands, 39 in opcode, 31 extra, 1 missing; diffcheck same |
