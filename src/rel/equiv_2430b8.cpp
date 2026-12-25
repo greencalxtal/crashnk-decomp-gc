@@ -10,12 +10,8 @@
 // a positive short flag, the finaliser with the +4 word and 0x1A.
 #include "rel/twins.h"
 
-struct Eq2430B8ElemVt {
-    virtual void v2(int one);   // vtable +0x08 (first declared virtual)
-};
-
 struct Eq2430B8Elem {
-    Eq2430B8ElemVt* vt;     // 0x00
+    virtual void v2(int one);   // vtable +0x08 (first declared virtual)
 };
 
 struct Eq2430B8Self {
@@ -41,7 +37,7 @@ extern "C" Eq2430B8Self* fn_1_2430B8(Eq2430B8Self* self, short flag) {
         while (p < self->fFC + self->fF8) {
             Eq2430B8Elem* e = *p;
             if (e != 0) {
-                e->vt->v2(1);
+                e->v2(1);
             }
             p++;
         }

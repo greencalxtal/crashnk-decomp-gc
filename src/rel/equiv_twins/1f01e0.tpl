@@ -18,6 +18,7 @@ struct Eq1F01E0Obj {
     Eq1F01E0Ref* fC;         // 0x0C
     Eq1F01E0Ref* f10;        // 0x10
     u32 pad14;               // 0x14
+    u32 pad18;               // 0x18
     Eq1F01E0Ref* f1C;        // 0x1C
     Eq1F01E0Ref* f20;        // 0x20
     u32 pad24;               // 0x24

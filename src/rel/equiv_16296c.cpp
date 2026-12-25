@@ -46,7 +46,7 @@ extern "C" u32 fn_1_16296C(Eq1503F4Self* self) {
     Eq1503F4Mid* mid = self->f8;
     if (mid->f8->f34 == 0x12) {
         void** alloc = self->f0;
-        Eq1503F4Node* n = (Eq1503F4Node*)((Eq1503F4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+        Eq1503F4Node* n = (Eq1503F4Node*)((Eq1503F4Alloc)(*(void***)alloc)[0x1C / 4])(alloc, 0x10);
         if (n != 0) {
             n->f0 = (u32)alloc;
             n->f4 = (u32)&lbl_1_data_1C858;
@@ -58,7 +58,7 @@ extern "C" u32 fn_1_16296C(Eq1503F4Self* self) {
         self->f8->f10 = n;
     } else {
         void** alloc = self->f0;
-        Eq1503F4Node* n = (Eq1503F4Node*)((Eq1503F4Alloc)alloc[0x1C / 4])(alloc, 0x10);
+        Eq1503F4Node* n = (Eq1503F4Node*)((Eq1503F4Alloc)(*(void***)alloc)[0x1C / 4])(alloc, 0x10);
         if (n != 0) {
             n->f0 = (u32)alloc;
             n->f4 = (u32)&lbl_1_data_1C858;
