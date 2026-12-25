@@ -89,8 +89,9 @@ void fn_8010FCD0(EnvMap* self, void* arg);
  * start of its .bss as retail does. */
 #define HANDLE(off) (*(igObject**)(bss + (off)))
 
-template <class T>
-static inline T load(T& slot) { return slot; }
+// not a template: mwcc emits functions that instantiate one out of order
+static inline igObject* load(igObject*& slot) { return slot; }
+static inline void* load(void*& slot) { return slot; }
 
 // virtual call through the slot at byte offset `off`, with one argument
 #define call(obj, off, arg) ((igObjectVt*)(obj))->v##off((void*)(arg))
