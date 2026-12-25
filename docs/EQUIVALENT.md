@@ -7468,3 +7468,4 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003757c.cpp` | `fn_80037D40` | 384 | 86.3 | measured: 43 of 96 retail instructions equal, 36 differ in registers, 8 in operands, 7 in opcode, 2 extra, 2 missing; diffcheck same |
 | `ig/ig_8003757c.cpp` | `fn_80037EC0` | 628 | 91.3 | same branches and calls; retail also has a release of the null reference before it is assigned, never taken, which mwcc drops here |
 | `auto/tu_2b9334.cpp` | `fn_1_2B9334` | 416 | 88.4 | measured: 67 of 104 retail instructions equal, 29 differ in registers, 2 in operands, 4 in opcode, 3 extra, 2 missing; diffcheck same |
+| `auto/tu_2b9840.cpp` | `fn_1_2B9840` | 780 | 31.4 | retail unrolls both shift loops, ours does not; same word moves, mask cases and shift-by-32 behaviour, checked against a naive bit-array model on the host |
