@@ -87,26 +87,16 @@ struct CountObj {
     char* _10;
 };
 
-/* Square root without libm: the retail DOL has no sqrtf symbol, it inlines
- * frsqrte plus Newton steps. Bit-hack estimate, then Newton (each step doubles
- * the correct bits, four are enough for single precision). */
+// sqrt(x) through frsqrte and three Newton steps (retail inlines the same).
 static inline igF32 sqrt_approx(igF32 x) {
-    union {
-        igF32 f;
-        igU32 u;
-    } v;
-    v.f = x;
-    v.u = 0x1FBD1DF5 + (v.u >> 1);
-    igF32 y = v.f;
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    y = 0.5f * (y + x / y);
-    return y;
+    igF64 e = __frsqrte(x);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    e = 0.5 * e * -(x * (e * e) - 3.0);
+    return (igF32)(x * e);
 }
 
-/* Retail computes the length with a fast inverse square root; the result is
- * the Euclidean length, so the equivalent uses sqrt_approx. */
+/* Retail computes the length inline with frsqrte; same here. */
 static inline void normalize3(char* v) {
     igF32 x = *(igF32*)(v + 0);
     igF32 y = *(igF32*)(v + 4);
