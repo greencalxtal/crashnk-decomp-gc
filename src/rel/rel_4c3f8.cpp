@@ -8,7 +8,7 @@
 
 extern "C" extern void* lbl_80233CF8;
 
-extern "C" void fn_1_4C3F8(void) {
+extern "C" long long fn_1_4C3F8(void) {
     void* object = lbl_80233CF8;
-    ((void (*)(void*))(*(void***)object)[0x5C / 4])(object);
+    return ((long long (*)(void*))(*(void***)object)[0x5C / 4])(object);
 }

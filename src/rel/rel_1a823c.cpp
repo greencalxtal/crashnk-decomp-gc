@@ -188,7 +188,7 @@ void fn_1_1ABDF0(void** a, s32 b);
 void fn_1_1ABF9C(void** a, s32 b);
 void fn_1_1AC148(void** a, s32 b);
 void fn_1_1C28D4(void** a, s32 b);
-s32 fn_1_1ABA68(s32 a);
+s32 fn_1_1ABA68(void* o, s32 i);
 void fn_1_1ABA44(void** a, void** b);
 void fn_1_1ACB34(void** a, s32 b);
 void fn_1_1ACCE0(void** a, s32 b);
@@ -735,7 +735,7 @@ extern "C" void fn_1_1A9D40(void* arg0, void* arg1) {
         if (*(u8*)((char*)sp114 + 0x65) != 0) {
             for (s32 k = 0; k < W32(sp10C, 0x38) - 1; k++) {
                 void* sp48 = 0;
-                fn_1_1C28D4((void**)&sp48, fn_1_1ABA68(k));
+                fn_1_1C28D4((void**)&sp48, fn_1_1ABA68(sp10C, k));
                 void* spD0 = 0;
                 fn_1_1ABA44((void**)&spD0, (void**)&sp48);
                 fn_1_1AC148((void**)&sp48, -1);

@@ -137,7 +137,7 @@ struct MaskVt {
 
 struct WalkNode {
     void** vt;
-    u8 pad08[0x1C - 8];
+    u8 pad04[0x1C - 4];
     List* list1C;     // +0x1C
     u8 pad20[0x64 - 0x20];
     void* slot64self;

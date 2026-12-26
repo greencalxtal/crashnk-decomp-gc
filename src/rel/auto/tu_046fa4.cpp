@@ -166,7 +166,7 @@ extern "C" void fn_1_47710(void)
     fn_1_1A2E6C(r31 + 0x454, 0);
 }
 
-extern "C" void fn_1_477E4(void)
+extern "C" s32 fn_1_477E4(void)
 {
     u8* r31 = lbl_1_data_9210;
     u8* r27 = (u8*)lbl_1_bss_950;
@@ -217,4 +217,5 @@ extern "C" void fn_1_477E4(void)
         t = fn_1_9F9C(r31 + 0x470, r31 + 0x534);
         fn_1_4B730(r31 + 0x518, t);
     }
+    return 1;
 }

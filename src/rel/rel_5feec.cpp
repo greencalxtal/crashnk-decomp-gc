@@ -372,6 +372,7 @@ extern "C" void fn_1_606D0(void* self_, f32* dir, f32 dt, f32 arg1, f32 arg2) {
         side[0] = dx * k + (side[0] * inv);
         side[1] = dy * k + (side[1] * inv);
     } else if (blend <= 0.0f) {
+        blend = 0.0f;
         f32 k = arg1 * A<f32>(lbl_1_bss_13AE8, 0x7D4);
         if (k >= 1.0f) k = 1.0f;
         f32 inv = 1.0f - k;

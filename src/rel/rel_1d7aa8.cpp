@@ -30,7 +30,7 @@ struct Ref {
 
 extern "C" {
 void fn_800590E4(void* p);
-void fn_80112D54();
+void fn_80112D54(void* self);
 void fn_1_1DAA48(void* p, s16 flags);
 void fn_1_236F64(void* p, int a, int b);
 u32 fn_1_1D7844(Rt** handle, int* out);
@@ -59,12 +59,12 @@ s32 fn_1_1D7AA8(s32 arg0, s16 arg1) {
     return arg0;
 }
 
-void fn_1_1D7B0C() {
-    fn_80112D54();
+void fn_1_1D7B0C(void* self) {
+    fn_80112D54(self);
 }
 
 void fn_1_1D7B2C(Cached* self) {
-    fn_80112D54();
+    fn_80112D54(self);
     if (self->unk3C == 0) {
         Ref h(self->unk40);
         if (h.p) h.p->rc = h.p->rc + 1;

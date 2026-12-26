@@ -131,13 +131,13 @@ extern "C" void fn_1_2581F8(void* arg0_, void* arg1_, void* arg2_) {
     char* arg1 = (char*)arg1_;
     char* arg2 = (char*)arg2_;
     char* body1 = *(char**)(arg0 + 0x1C);
-    u32 flagA = (*(u8*)(body1 + 0x18) & 0x20) != 0;
+    u32 flagA = (*(u8*)(body1 + 0x18) & 0x40) != 0;
     if (flagA == 0) {
         char* body2get = *(char**)(arg0 + 0x20);
         if (body2get == 0) {
             return;
         }
-        if ((*(u8*)(body2get + 0x18) & 0x20) == 0) {
+        if ((*(u8*)(body2get + 0x18) & 0x40) == 0) {
             return;
         }
     }
@@ -145,7 +145,7 @@ extern "C" void fn_1_2581F8(void* arg0_, void* arg1_, void* arg2_) {
         ((Slot7Fn*)(*(char**)body1))[7](body1, 1, 1);
     }
     char* body2 = *(char**)(arg0 + 0x20);
-    if (body2 != 0 && (*(u8*)(body2 + 0x18) & 0x70) == 0) {
+    if (body2 != 0 && (*(u8*)(body2 + 0x18) & 0xE0) == 0) {
         ((Slot7Fn*)(*(char**)body2))[7](body2, 1, 1);
     }
     s32 int58 = *(s32*)(arg1 + 0x58);
@@ -219,13 +219,8 @@ extern "C" void fn_1_2581F8(void* arg0_, void* arg1_, void* arg2_) {
     f32 res26 = accY + (tf24b * var26);
     f32 res25 = accX + (tf24b * var27);
     f32 res27 = accZ + (tf24b * var25);
-    *(f32*)(arg0 + 0x60) = res25;
-    *(f32*)(arg0 + 0x64) = res26;
-    *(f32*)(arg0 + 0x68) = res27;
-    f32 ambient;
-    *(f32*)(arg0 + 0x6C) = ambient;
     u8 byte1 = *(u8*)(body1 + 0x18);
-    if ((byte1 & 0x50) == 0) {
+    if ((byte1 & 0xA0) == 0) {
         f32 n0 = -res25;
         f32 n1 = -res26;
         f32 n2 = -res27;
@@ -247,7 +242,7 @@ extern "C" void fn_1_2581F8(void* arg0_, void* arg1_, void* arg2_) {
     }
     if (body2 != 0) {
         u8 byte2 = *(u8*)(body2 + 0x18);
-        if ((byte2 & 0x50) == 0) {
+        if ((byte2 & 0xA0) == 0) {
             f32 b0 = *(f32*)(body2 + 0x130) * res26;
             b0 += *(f32*)(body2 + 0x120) * res25;
             b0 += *(f32*)(body2 + 0x140) * res27;
@@ -265,7 +260,6 @@ extern "C" void fn_1_2581F8(void* arg0_, void* arg1_, void* arg2_) {
             fn_1_2909D8(body2, &lbl_1_rodata_19C38, lbl_1_rodata_19C38);
         }
     }
-    (void)ambient;
 }
 
 extern "C" s32 fn_1_258798(void* arg0_) {

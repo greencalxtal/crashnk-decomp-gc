@@ -26,7 +26,7 @@ typedef unsigned int u32;
 typedef signed int s32;
 
 extern "C" {
-void fn_1_1B8948(void* a);
+void fn_1_1B8948(void* a, short arg1);
 extern char lbl_1_data_24B64[];
 extern char lbl_1_data_24B70[];
 extern char lbl_1_data_24B80[];
@@ -43,140 +43,140 @@ s32 fn_1_1A0CB8(s32 a, void* b);
 void fn_1_1BA114(void* a);
 }
 
-extern "C" void fn_1_1B8F28(char* arg0) {
-    fn_1_1B8948(arg0 - 0x4);
+extern "C" void fn_1_1B8F28(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x4, arg1);
 }
-extern "C" void fn_1_1B8F30(char* arg0) {
-    fn_1_1B8948(arg0 - 0x18);
+extern "C" void fn_1_1B8F30(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x18, arg1);
 }
-extern "C" void fn_1_1B8F38(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2c);
+extern "C" void fn_1_1B8F38(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2c, arg1);
 }
-extern "C" void fn_1_1B8F40(char* arg0) {
-    fn_1_1B8948(arg0 - 0x40);
+extern "C" void fn_1_1B8F40(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x40, arg1);
 }
-extern "C" void fn_1_1B8F48(char* arg0) {
-    fn_1_1B8948(arg0 - 0x54);
+extern "C" void fn_1_1B8F48(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x54, arg1);
 }
-extern "C" void fn_1_1B8F50(char* arg0) {
-    fn_1_1B8948(arg0 - 0x68);
+extern "C" void fn_1_1B8F50(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x68, arg1);
 }
-extern "C" void fn_1_1B8F58(char* arg0) {
-    fn_1_1B8948(arg0 - 0x7c);
+extern "C" void fn_1_1B8F58(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x7c, arg1);
 }
-extern "C" void fn_1_1B8F60(char* arg0) {
-    fn_1_1B8948(arg0 - 0x90);
+extern "C" void fn_1_1B8F60(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x90, arg1);
 }
-extern "C" void fn_1_1B8F68(char* arg0) {
-    fn_1_1B8948(arg0 - 0xa4);
+extern "C" void fn_1_1B8F68(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0xa4, arg1);
 }
-extern "C" void fn_1_1B8F70(char* arg0) {
-    fn_1_1B8948(arg0 - 0xb8);
+extern "C" void fn_1_1B8F70(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0xb8, arg1);
 }
-extern "C" void fn_1_1B8F78(char* arg0) {
-    fn_1_1B8948(arg0 - 0xcc);
+extern "C" void fn_1_1B8F78(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0xcc, arg1);
 }
-extern "C" void fn_1_1B8F80(char* arg0) {
-    fn_1_1B8948(arg0 - 0xe0);
+extern "C" void fn_1_1B8F80(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0xe0, arg1);
 }
-extern "C" void fn_1_1B8F88(char* arg0) {
-    fn_1_1B8948(arg0 - 0xf4);
+extern "C" void fn_1_1B8F88(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0xf4, arg1);
 }
-extern "C" void fn_1_1B8F90(char* arg0) {
-    fn_1_1B8948(arg0 - 0x108);
+extern "C" void fn_1_1B8F90(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x108, arg1);
 }
-extern "C" void fn_1_1B8F98(char* arg0) {
-    fn_1_1B8948(arg0 - 0x11c);
+extern "C" void fn_1_1B8F98(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x11c, arg1);
 }
-extern "C" void fn_1_1B8FA0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x130);
+extern "C" void fn_1_1B8FA0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x130, arg1);
 }
-extern "C" void fn_1_1B8FA8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x144);
+extern "C" void fn_1_1B8FA8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x144, arg1);
 }
-extern "C" void fn_1_1B8FB0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x158);
+extern "C" void fn_1_1B8FB0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x158, arg1);
 }
-extern "C" void fn_1_1B8FB8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x16c);
+extern "C" void fn_1_1B8FB8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x16c, arg1);
 }
-extern "C" void fn_1_1B8FC0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x180);
+extern "C" void fn_1_1B8FC0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x180, arg1);
 }
-extern "C" void fn_1_1B8FC8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x194);
+extern "C" void fn_1_1B8FC8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x194, arg1);
 }
-extern "C" void fn_1_1B8FD0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x1a8);
+extern "C" void fn_1_1B8FD0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x1a8, arg1);
 }
-extern "C" void fn_1_1B8FD8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x1bc);
+extern "C" void fn_1_1B8FD8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x1bc, arg1);
 }
-extern "C" void fn_1_1B8FE0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x1d0);
+extern "C" void fn_1_1B8FE0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x1d0, arg1);
 }
-extern "C" void fn_1_1B8FE8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x1e4);
+extern "C" void fn_1_1B8FE8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x1e4, arg1);
 }
-extern "C" void fn_1_1B8FF0(char* arg0) {
-    fn_1_1B8948(arg0 - 0x1f8);
+extern "C" void fn_1_1B8FF0(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x1f8, arg1);
 }
-extern "C" void fn_1_1B8FF8(char* arg0) {
-    fn_1_1B8948(arg0 - 0x20c);
+extern "C" void fn_1_1B8FF8(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x20c, arg1);
 }
-extern "C" void fn_1_1B9000(char* arg0) {
-    fn_1_1B8948(arg0 - 0x220);
+extern "C" void fn_1_1B9000(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x220, arg1);
 }
-extern "C" void fn_1_1B9008(char* arg0) {
-    fn_1_1B8948(arg0 - 0x234);
+extern "C" void fn_1_1B9008(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x234, arg1);
 }
-extern "C" void fn_1_1B9010(char* arg0) {
-    fn_1_1B8948(arg0 - 0x248);
+extern "C" void fn_1_1B9010(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x248, arg1);
 }
-extern "C" void fn_1_1B9018(char* arg0) {
-    fn_1_1B8948(arg0 - 0x25c);
+extern "C" void fn_1_1B9018(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x25c, arg1);
 }
-extern "C" void fn_1_1B9020(char* arg0) {
-    fn_1_1B8948(arg0 - 0x270);
+extern "C" void fn_1_1B9020(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x270, arg1);
 }
-extern "C" void fn_1_1B9028(char* arg0) {
-    fn_1_1B8948(arg0 - 0x284);
+extern "C" void fn_1_1B9028(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x284, arg1);
 }
-extern "C" void fn_1_1B9030(char* arg0) {
-    fn_1_1B8948(arg0 - 0x298);
+extern "C" void fn_1_1B9030(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x298, arg1);
 }
-extern "C" void fn_1_1B9038(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2ac);
+extern "C" void fn_1_1B9038(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2ac, arg1);
 }
-extern "C" void fn_1_1B9040(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2c0);
+extern "C" void fn_1_1B9040(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2c0, arg1);
 }
-extern "C" void fn_1_1B9048(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2d4);
+extern "C" void fn_1_1B9048(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2d4, arg1);
 }
-extern "C" void fn_1_1B9050(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2e8);
+extern "C" void fn_1_1B9050(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2e8, arg1);
 }
-extern "C" void fn_1_1B9058(char* arg0) {
-    fn_1_1B8948(arg0 - 0x2fc);
+extern "C" void fn_1_1B9058(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x2fc, arg1);
 }
-extern "C" void fn_1_1B9060(char* arg0) {
-    fn_1_1B8948(arg0 - 0x310);
+extern "C" void fn_1_1B9060(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x310, arg1);
 }
-extern "C" void fn_1_1B9068(char* arg0) {
-    fn_1_1B8948(arg0 - 0x324);
+extern "C" void fn_1_1B9068(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x324, arg1);
 }
-extern "C" void fn_1_1B9070(char* arg0) {
-    fn_1_1B8948(arg0 - 0x338);
+extern "C" void fn_1_1B9070(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x338, arg1);
 }
-extern "C" void fn_1_1B9078(char* arg0) {
-    fn_1_1B8948(arg0 - 0x34c);
+extern "C" void fn_1_1B9078(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x34c, arg1);
 }
-extern "C" void fn_1_1B9080(char* arg0) {
-    fn_1_1B8948(arg0 - 0x360);
+extern "C" void fn_1_1B9080(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x360, arg1);
 }
-extern "C" void fn_1_1B9088(char* arg0) {
-    fn_1_1B8948(arg0 - 0x374);
+extern "C" void fn_1_1B9088(char* arg0, short arg1) {
+    fn_1_1B8948(arg0 - 0x374, arg1);
 }
 
 struct Reader {

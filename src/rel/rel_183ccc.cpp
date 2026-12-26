@@ -33,7 +33,7 @@ extern "C" void fn_800288A4(void* cont, s32 index);
 extern "C" u8 fn_8005A5AC(void* obj, void* klass);
 extern "C" void fn_800EF004(void* obj);
 extern "C" void fn_800EF6B8(void* obj, void* a, s32 b, s32 c, s32 d);
-extern "C" void fn_800EF5A4(void* obj, void* a, s32 b, s32 c, s32 d, void* e, s32 f, void* g, float h, float i);
+extern "C" void fn_800EF5A4(void* obj, void* a, s32 b, s32 c, s32 d, void* e, s32 f, float start, float end, u64 v58, u64 len);
 extern "C" u64 __cvt_dbl_usll(double v);
 extern "C" s64 fn_1_18419C(void* obj, s32 arg);
 extern void* lbl_8023E668;
@@ -145,9 +145,12 @@ struct Holder50 {
 
 struct SearchEntry {
     u8 pad00[8];
-    s32 f08;          // +0x08
-    u8 pad0C[0x38 - 0x10];
+    void* f08;        // +0x08
+    u8 pad0C[0x18 - 0x0C];
+    void* f18;        // +0x18
+    u8 pad1C[0x38 - 0x1C];
     float f38;        // +0x38
+    u8 pad3C[4];
     s32 f40;          // +0x40
     s32 f44;          // +0x44
 };
@@ -166,13 +169,13 @@ static inline void storeTimePair(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg
 
 static inline void scaledStore(SearchEntry* entry, s32 hi, s32 lo) {
     u64 pair = ((u64)(u32)hi << 32) | (u32)lo;
-    u64 res = __cvt_dbl_usll((double)(u32)(pair << 14) * (double)entry->f38);
+    u64 res = __cvt_dbl_usll((float)(u32)(pair >> 18) * entry->f38);
     s64 neg = -(s64)(res << 18);
     entry->f40 = (s32)(neg >> 32);
     entry->f44 = (s32)neg;
 }
 
-extern "C" s32 fn_1_183CCC(void* arg0, s32 arg1, s32 arg2, s32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 flag);
+extern "C" s32 fn_1_183CCC(void* arg0, s32 arg1, s32 arg2, s32 arg4, s32 hi, s32 lo, s32 a, s32 b);
 
 extern "C" void fn_1_1837BC(Obj37BC* arg0, Arg37BC* arg1, s32 arg2, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 flag);
 
@@ -184,87 +187,67 @@ struct ObjCCC {
     Sub* list1C;      // +0x1C
 };
 
-extern "C" s32 fn_1_183CCC(void* arg0v, s32 arg1, s32 arg2, s32 arg4, u32 arg5, s32 arg6, s32 arg7, s32 flag) {
+struct TargetEntry {
+    u8 pad00[0xC];
+    s32 f0C;          // +0x0C
+    u8 pad10[0x18 - 0x10];
+    Sub* f18;         // +0x18
+    u8 pad1C[0x30 - 0x1C];
+    s32 f30;          // +0x30, high word of a 64-bit duration
+    u32 f34;          // +0x34, low word
+};
+
+static inline SearchEntry* findEntry(Sub* list, void* key) {
+    for (s32 i = 0; i < list->count; i++) {
+        SearchEntry* e = (SearchEntry*)list->items[i];
+        if (e->f08 == key) {
+            return e;
+        }
+    }
+    return 0;
+}
+
+extern "C" s32 fn_1_183CCC(void* arg0v, s32 arg1, s32 arg2, s32 arg4, s32 hi, s32 lo, s32 a, s32 b) {
     ObjCCC* arg0 = (ObjCCC*)arg0v;
-    Sub* list1C = arg0->list1C;
-    if (arg2 >= list1C->count) {
+    if (arg2 >= arg0->list1C->count) {
         return 0;
     }
-    u32 offset = arg2 * 4;
-    void* target = list1C->items[arg2];
-    if (target == 0) {
+    if (arg0->list1C->items[arg2] == 0) {
         return 0;
     }
-    Node* node18 = arg0->node18;
-    void* resolvedPtr = ((void**)node18->sub20->items)[arg1];
-    Rt* var31 = (Rt*)(*(void**)((char*)resolvedPtr + 0x20));
-    if (var31 != 0 && fn_8005A5AC(var31, lbl_8023E668) != 0) {
-    } else {
-        var31 = 0;
+    void* node = arg0->node18->sub20->items[arg1];
+    void* rt = *(void**)((char*)node + 0x20);
+    if (rt == 0 || fn_8005A5AC(rt, lbl_8023E668) == 0) {
+        rt = 0;
     }
-    Sub* sub18 = *(Sub**)((char*)var31 + 0x18);
-    SearchEntry* found = 0;
-    for (s32 i = 0; i < sub18->count; i++) {
-        SearchEntry* cand = (SearchEntry*)sub18->items[i];
-        if (cand->f08 == *(s32*)target) {
-            found = cand;
-            break;
-        }
-    }
+    Sub* list = *(Sub**)((char*)rt + 0x18);
+    SearchEntry* found = findEntry(list, arg0->list1C->items[arg2]);
     if (found != 0) {
-        s32 foundFlag = 0;
-        for (s32 i = 0; i < sub18->count; i++) {
-            SearchEntry* cand = (SearchEntry*)sub18->items[i];
-            if ((void*)cand->f08 == found) {
-                fn_800EF004(var31);
-                fn_800EF6B8(var31, (void*)cand->f08, 0, flag, 0);
-                foundFlag = 1;
+        u8 readded = 0;
+        for (s32 i = 0; i < list->count; i++) {
+            SearchEntry* e = (SearchEntry*)list->items[i];
+            if (e->f18 == found) {
+                void* key = e->f08;
+                fn_800EF004(rt);
+                fn_800EF6B8(rt, key, 0, b, 0);
+                readded = 1;
+                break;
             }
-            (void)i;
         }
-        if (foundFlag == 0) {
-            fn_800EF004(var31);
-        }
-    }
-    void* entryObj = list1C->items[arg2];
-    SearchEntry* tailEntry = 0;
-    for (s32 i = 0; i < sub18->count; i++) {
-        SearchEntry* cand = (SearchEntry*)sub18->items[i];
-        if (cand->f08 == *(s32*)entryObj) {
-            tailEntry = cand;
-            break;
+        if (readded == 0) {
+            fn_800EF004(rt);
         }
     }
-    if (sub18->count > 0 && tailEntry == 0) {
-        s64 q = (((s64)*(s32*)((char*)entryObj + 0x30) << 32) | (u32)*(s32*)((char*)entryObj + 0x34)) / 3;
-        struct Sp88 {
-            s32 hi;
-            s32 lo;
-            s32 zero10;
-            s32 zero14;
-            s32 entryF;
-        };
-        Sp88 sp;
-        sp.hi = (s32)(q >> 32);
-        sp.lo = (s32)q;
-        sp.zero10 = 0;
-        sp.zero14 = 0;
-        sp.entryF = *(s32*)((char*)entryObj + 0xC);
-        fn_800EF5A4(var31, entryObj, arg6, flag, 0, &sp.entryF, 0, entryObj, lbl_1_rodata_17000, lbl_1_rodata_16FF0);
+    TargetEntry* target = (TargetEntry*)arg0->list1C->items[arg2];
+    if (list->count > 0 &&
+        findEntry(target->f18, ((SearchEntry*)list->items[list->count - 1])->f08) == 0) {
+        s64 third = (((s64)target->f30 << 32) | target->f34) / 3;
+        s32 tmp = target->f0C;
+        fn_800EF5A4(rt, target, a, b, 0, &tmp, 0, lbl_1_rodata_17000, lbl_1_rodata_16FF0, third, 0);
     } else {
-        fn_800EF6B8(var31, entryObj, arg6, flag, 0);
+        fn_800EF6B8(rt, arg0->list1C->items[arg2], a, b, 0);
     }
-    SearchEntry* found2 = 0;
-    for (s32 i = 0; i < sub18->count; i++) {
-        SearchEntry* cand = (SearchEntry*)sub18->items[i];
-        if (cand->f08 == *(s32*)entryObj) {
-            found2 = cand;
-            break;
-        }
-    }
-    if (found2 != 0) {
-        scaledStore(found2, (s32)(arg5 >> 32), (s32)arg5);
-    }
+    scaledStore(findEntry(*(Sub**)((char*)rt + 0x18), arg0->list1C->items[arg2]), hi, lo);
     return 1;
 }
 

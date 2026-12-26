@@ -107,7 +107,7 @@ extern "C" void fn_1_28CCD0(f32* out, char* self) {
     f32 w;
     s32 count;
     s32 i;
-    f32 p[3];
+    f32 p[4];
     count = *(s32*)(*(char**)(self + 0x1E0) + 0x14);
     for (i = 0; i < count; i++) {
         fn_1_28AF00(p, self, i);
@@ -274,7 +274,7 @@ extern "C" int fn_1_28D2D8(char* a, void* b, void* c, char* node) {
 
 extern "C" int fn_1_28D3E4(char* self, f32* vec) {
     f32 m[12];
-    char box[0x70];
+    char box[0x80];
     f32 corners[8];
     f32 w;
     fn_1_2F1884(m, self + 0x20);

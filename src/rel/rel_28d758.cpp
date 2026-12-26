@@ -68,7 +68,7 @@ extern "C" s32 fn_1_28D758(void* arg0_, void* arg1_) {
     {
         f32 local50[12];
         f32 localC0[12];
-        f32 local100[12];
+        f32 local100[32];
         struct Seg {
             void* vt;      // 0x00
             void* pad4;    // 0x04

@@ -17,7 +17,7 @@
 extern "C" {
 extern char lbl_1_data_1D258;
 extern char lbl_1_data_1D228;
-void* fn_1_145614(void* self);
+void* fn_1_145614(void* self, void* a);
 void* fn_1_165D30(void* arg);
 void fn_1_13A368(char* dst, const char* src, int size);
 void fn_1_145778(void* self, int arg);
@@ -73,7 +73,7 @@ extern "C" int fn_1_14CF20(Rel14CECCSelf* self, int index, void* a, void* b, voi
 }
 
 extern "C" void* fn_1_14CF3C(Rel14CF3CSelf* self, void* arg) {
-    fn_1_145614(self);
+    fn_1_145614(self, arg);
     self->vptr = &lbl_1_data_1D258;
     self->f1C = fn_1_165D30(arg);
     self->f18 = 1;

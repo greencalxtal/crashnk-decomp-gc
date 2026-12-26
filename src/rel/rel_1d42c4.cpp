@@ -14,13 +14,13 @@ typedef signed int s32;
 extern "C" {
 extern s32 lbl_1_data_278F4;
 extern void* lbl_1_bss_43CDC;
-void fn_1_103308(void* a);
+void fn_1_103308(void* a, s32 arg);
 }
 
 extern "C" void fn_1_1D42C4(void) {
     s32 value = lbl_1_data_278F4;
     if (value != -1) {
-        fn_1_103308(lbl_1_bss_43CDC);
+        fn_1_103308(lbl_1_bss_43CDC, value);
         lbl_1_data_278F4 = -1;
     }
 }

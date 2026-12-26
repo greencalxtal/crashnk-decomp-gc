@@ -87,12 +87,12 @@ void fn_1_2B4A0(void* out, void* list);
 void fn_1_2D2D8(void* mgr, void* o);
 void fn_1_2D354(void* mgr);
 void fn_1_2D79C(void* out, void* mgr, s32 a, s32 b);
-s32 fn_1_353B0(void* obj);
+s32 fn_1_353B0(s32 var, s32 obj);
 void fn_1_391D8(void* self, s32 arg);
 s32 fn_1_57474(void* o);
 void fn_1_57AD4(void* o, s32 b);
 u32 fn_1_6C2FC(void* o, s32 a);
-void fn_1_80334(void* a, s32 b);
+void fn_1_80334(void* a, s32 b, s32 mode, s32 type, void* player);
 void fn_1_944E4(void* a, s32 b);
 void fn_1_9550(void* handle, void* block);
 s32 fn_1_AAAC0(s32 mgr, void* buf);
@@ -315,7 +315,7 @@ extern "C" void fn_1_309A0(Ent* self, void* a1) {
     if (st == 0) {
         if (FLD(s32, lbl_1_bss_27C0, 0x58) == 5 &&
             FLD(u32, a1, 0x130) >= (u32)FLD(u32, lbl_1_bss_36DB4, 0x18)) {
-            fn_1_80334(lbl_1_bss_1ED2C, FLD(s32, lbl_1_bss_27C0, 0x50));
+            fn_1_80334(lbl_1_bss_1ED2C, FLD(s32, lbl_1_bss_27C0, 0x50), st, FLD(s32, lbl_1_bss_27C0, 0x58), a1);
             fn_1_30AEC(self);
         }
     }
@@ -378,7 +378,7 @@ extern "C" void fn_1_30AEC(Ent* self) {
     VFn virt = *(VFn*)((char*)*(void**)obj + 0x1C);
     s32 var = virt(obj, 0x14);
     if (var != 0) {
-        var = fn_1_353B0(obj);
+        var = fn_1_353B0(var, (s32)obj);
     }
     fn_1_1698D0(lbl_1_bss_48F78, (void*)var);
     Tim* t = self->unk10;

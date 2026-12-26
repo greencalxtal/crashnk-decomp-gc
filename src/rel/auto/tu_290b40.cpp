@@ -174,7 +174,7 @@ extern "C" void fn_1_2912EC(float* rot, float* p, const float* a) {
     d[1] = p[1] - a[1];
     d[2] = p[2] - a[2];
     d[3] = 0.0f;  // retail stores the unset f5 as the fourth lane
-    float v[3];
+    float v[4];
     fn_1_17E3C(v, rot, d);
     p[0] = p[0] + (v[0] - d[0]);
     p[1] = p[1] + (v[1] - d[1]);

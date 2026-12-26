@@ -86,7 +86,7 @@ message(STATUS "Full report: ${PORT_GEN}/report.txt")
 include("${PORT_GEN}/sources.cmake")
 # Re-run the generator when the decompiled sources change.
 file(GLOB_RECURSE PORT_WATCH CONFIGURE_DEPENDS "${PORT_REPO}/src/ig/*" "${PORT_REPO}/src/rel/*"
-     "${PORT_REPO}/src/auto/*"
+     "${PORT_REPO}/src/auto/*" "${PORT_REPO}/src/png/*" "${PORT_REPO}/src/zlib/*"
      "${PORT_REPO}/config/GCNE7D/twins.txt")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_WATCH}
   "${PORT_REPO}/config/GCNE7D/twins.txt" "${PORT_REPO}/port/tools/gen_port.py")
@@ -100,6 +100,9 @@ target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 if(PORT_NO_X86_SSE)
   # Anchors address a unit's .bss without its symbol, past the retail-layout block.
   target_compile_options(port_game PRIVATE -fno-section-anchors)
+  # PowerPC returns every struct through a pointer; ARM returns one of a word, or
+  # of floats, in registers. Declarations that spell the pointer out must agree.
+  target_compile_options(port_game PRIVATE -fpcc-struct-return)
 endif()
 set_target_properties(port_game PROPERTIES LINKER_LANGUAGE CXX POSITION_INDEPENDENT_CODE OFF)
 

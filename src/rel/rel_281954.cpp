@@ -40,7 +40,7 @@ static inline float planeDot(const float *n, const float *v) {
 // Edge directions from vertex self to a and b, transformed by xform.
 // Returns 1 when either faces along the plane normal.
 static int edgeFaces(const float *plane, void *xform, const Vec4 *self, const Vec4 *a, const Vec4 *b) {
-    float d1[3], d2[3], o1[3], o2[3];
+    float d1[3], d2[3], o1[4], o2[4];
     d1[0] = a->x - self->x;
     d1[1] = a->y - self->y;
     d1[2] = a->z - self->z;
@@ -94,7 +94,7 @@ extern "C" s32 fn_1_281954(const float *plane, const u16 *curTri, const Vec4 *ve
         const u16 e1 = curTri[(*flags >> 4) & 3];
         for (i = 0; i < list->count; i++) {
             const u16 *tri = tris + list->items[i].tri * 3;
-            float q[3];
+            float q[4];
             u16 third;
             if (tri == curTri) {
                 continue;

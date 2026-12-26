@@ -162,7 +162,7 @@ extern "C" void fn_1_24C69C(void* arg0_, void* arg1) {
     fn_1_252930(buf28, lbl_1_rodata_18D14, 0);
     fn_1_25585C(arg1, buf28);
     fn_1_2528AC(buf28, -1);
-    f32 quat[4];
+    f32 quat[8];
     fn_1_255B18(arg1, quat);
     u32 buf1C[3];
     fn_1_252930(buf1C, lbl_1_rodata_18D20, 0);

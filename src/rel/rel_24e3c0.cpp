@@ -122,7 +122,7 @@ extern "C" s32 fn_1_24E3C0(void* arg0_, void* arg1) {
     fn_1_2418B4(arg0_, arg1);
     char* obj100 = *(char**)(arg0 + 0x100);
     u8 flags = *(u8*)(obj100 + 0x18);
-    if ((flags & 0x40) == 0 && (flags & 0x10) == 0) {
+    if ((flags & 0x80) == 0 && (flags & 0x20) == 0) {
         f32 mass = *(f32*)(obj100 + 0x1AC);
         f32 density;
         if (mass > lbl_1_rodata_18FA4) {

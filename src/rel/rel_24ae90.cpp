@@ -37,7 +37,7 @@ extern "C" void fn_1_24AE90(void* arg0_, void* arg1) {
     fn_1_252930(buf1C, lbl_1_rodata_18BE4, 0);
     fn_1_25585C(arg1, buf1C);
     fn_1_2528AC(buf1C, -1);
-    f32 quat[4];
+    f32 quat[8];
     fn_1_255B18(arg1, quat);
     f32 mat[9];
     fn_1_2F2114(mat, quat);

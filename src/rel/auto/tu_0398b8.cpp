@@ -37,7 +37,7 @@ extern "C" void* fn_1_29CE8(void* res, void* mgr);
 extern "C" void* fn_1_29790(void* res, void* mgr);
 extern "C" void fn_1_4E2E4(void* global, void* handle);
 extern "C" void fn_1_4E350(void* global, void* handle);
-extern "C" void fn_1_4E584(void* global);
+extern "C" void fn_1_4E584(void* global, void* obj);
 extern "C" void* fn_1_4E5B8(void* global, s32 flag);
 
 extern "C" void* fn_1_61418(void* obj, void* mgr, s32 arg);
@@ -198,7 +198,7 @@ extern "C" void fn_1_3A1F4(void* unused, u8* obj) {
         ((FnV)P(P(obj, 0x4), 0xC))(obj);
         return;
     default:
-        if (lbl_1_bss_12C5C != 0) fn_1_4E584(lbl_1_bss_12C5C);
+        if (lbl_1_bss_12C5C != 0) fn_1_4E584(lbl_1_bss_12C5C, obj);
         return;
     }
 }

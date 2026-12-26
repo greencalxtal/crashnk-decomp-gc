@@ -39,8 +39,9 @@ extern void* lbl_1_data_10830;   // REL .data:0x10830 (hitwallharsh)
 
 
 // unit auto_00_000A6328 — evt_conditionalsandworm's apply fn
-extern "C" extern void fn_1_A6328(struct EvtData* p, s32 arg) {
+extern "C" extern s32 fn_1_A6328(struct EvtData* p, s32 arg) {
     p->evtSet = &lbl_1_data_104C4;
     p->evtSet = &lbl_1_data_10510;
     p->field4 = (s32)((u64)arg & 0xFFFFFFFFFFFFFFFFu);
+    return (s32)p; // retail leaves r3 (p) untouched; evt_conditionalsandworm uses it
 }

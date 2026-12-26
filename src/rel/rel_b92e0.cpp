@@ -342,7 +342,7 @@ void fn_1_B9804(Obj* self) {
     Sub2b* s = (Sub2b*)((Sub2*)lbl_1_bss_84C0)->p4;
     if (self->pB8 != 0 && self->pB8 < s->unkC) {
         World* w = (World*)lbl_1_bss_3ECE4;
-        f32 v = self->f90 - 0.001f * w->f74 * (f32)(u32)s->unk8;
+        f32 v = self->f90 - 0.001f * w->f74 * (f32)(s32)s->unk8;
         if (!(v < w->f78))
             v = w->f78;
         fn_1_B6EBC(self, v);

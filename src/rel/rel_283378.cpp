@@ -49,10 +49,10 @@ u32 fn_1_237424(s32 i);
 f32 fn_1_237474(s32 i);
 }
 
-extern "C" void fn_1_283904(f32* varOut, void** verts, char* mesh, Vec* list,
+extern "C" void fn_1_283904(f32* varOut, void** unusedR4, char* verts, Vec* list,
                             f32* meanOut);
-extern "C" void fn_1_283AB8(void** verts, void* mesh, Vec* list, s32 axis,
-                            Vec* outA, Vec* outB, f32 pivot);
+extern "C" void fn_1_283AB8(void* unusedR3, void* verts, Vec* list, s32 axis,
+                            Vec* outA, Vec* outB, f32 pivot); // retail ignores r3
 
 extern "C" Node* fn_1_283594(void** tree, void* mesh, Vec* list, Node* parent);
 extern "C" void fn_1_283CA0(f32* out, void* tree, Node* node);
@@ -95,7 +95,7 @@ extern "C" Node* fn_1_283594(void** tree, void* mesh, Vec* list, Node* parent) {
     Node* node;
     Vec left;
     Vec right;
-    f32 var[3];
+    f32 var[4];
     f32 center[4];
     s32 axis;
     node = (Node*)fn_1_236D64(0x44, 0x15);
@@ -154,7 +154,7 @@ extern "C" Node* fn_1_283594(void** tree, void* mesh, Vec* list, Node* parent) {
     return node;
 }
 
-extern "C" void fn_1_283904(f32* varOut, void** verts, char* mesh, Vec* list,
+extern "C" void fn_1_283904(f32* varOut, void** unusedR4, char* verts, Vec* list,
                             f32* meanOut) {
     f32 sx, sy, sz;
     u32 count = list->count;
@@ -174,9 +174,9 @@ extern "C" void fn_1_283904(f32* varOut, void** verts, char* mesh, Vec* list,
         char* v2;
         f32 cx, cy, cz;
         it++;
-        v0 = (char*)verts + tri[0] * 0x10;
-        v1 = (char*)verts + tri[1] * 0x10;
-        v2 = (char*)verts + tri[2] * 0x10;
+        v0 = verts + tri[0] * 0x10;
+        v1 = verts + tri[1] * 0x10;
+        v2 = verts + tri[2] * 0x10;
         cx = 0.33333334f * ((*(f32*)(v0 + 0) + *(f32*)(v1 + 0)) +
                            *(f32*)(v2 + 0));
         cy = 0.33333334f * ((*(f32*)(v0 + 4) + *(f32*)(v1 + 4)) +
@@ -202,7 +202,7 @@ extern "C" void fn_1_283904(f32* varOut, void** verts, char* mesh, Vec* list,
     }
 }
 
-extern "C" void fn_1_283AB8(void** verts, void* mesh, Vec* list, s32 axis,
+extern "C" void fn_1_283AB8(void* unusedR3, void* verts, Vec* list, s32 axis,
                             Vec* outA, Vec* outB, f32 pivot) {
     u32 i;
     for (i = 0; i < list->count; i++) {

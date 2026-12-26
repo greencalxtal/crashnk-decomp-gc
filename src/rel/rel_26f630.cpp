@@ -65,8 +65,7 @@ u8 fn_1_281338(void* out, void* item, void* points, u32* arg,
                void* list, void* mat);
 u8 fn_1_281954(void* out, void* item, void* points, u32* arg,
                void* triangles, void** indices, void* mat);
-void fn_1_282588(void* out, void* in, void* triangles, f32 f,
-                 f32* vec);
+void fn_1_282588(void* out, void* in, f32 a, f32 b);
 void fn_1_284264(void* src, void* out320, void* list, void* arg);
 void fn_1_28EE64(void* self);
 void fn_1_2B06A8(void* out, u32 n, void* in130, void** indices,

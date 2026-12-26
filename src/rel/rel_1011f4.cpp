@@ -55,7 +55,7 @@ extern "C" f32 lbl_1_bss_42BDC; // added to the distance behind
 extern "C" signed char lbl_1_bss_42BE0; // its init guard
 extern "C" char lbl_1_data_15608[]; // string pool, see the offsets below
 
-extern "C" void fn_1_EA2F4(void* self);
+extern "C" void fn_1_EA2F4(void* self, const char* name, const char* value);
 extern "C" void fn_1_EA3EC(const char* value, void* field);
 extern "C" int fn_8003D81C(const char* a, const char* b); // strcmp
 extern "C" Kart* fn_1_4EDC8(void* list, s32 idx);
@@ -71,7 +71,7 @@ extern "C" void* fn_1_E82DC(void* mgr, s32 team, s32 id);
 
 extern "C" void fn_1_1011F4(Panel* self, const char* name, const char* value) {
     char* names = lbl_1_data_15608;
-    fn_1_EA2F4(self);
+    fn_1_EA2F4(self, name, value);
     if (fn_8003D81C(name, names + 0xEC) == 0 ||   // "size"
         fn_8003D81C(name, names + 0xF4) == 0) {   // "texture"
         for (int i = 0; i < 7; i++)

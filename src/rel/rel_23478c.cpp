@@ -5,18 +5,18 @@
 typedef signed long s32;
 
 extern "C" {
-void* fn_1_28239C(void* p);
-void* fn_1_23471C(void* p);
+void* fn_1_28239C(void* p, void* a1, void* a2, s32 mode);
+void* fn_1_23471C(void* p, s32 arg1);
 void* fn_1_234744(void* p);
 void* fn_1_232664(void* p, s32 flag);
 }
 
-extern "C" void* fn_1_23478C(char* p) {
-    return fn_1_28239C(p - 8);
+extern "C" void* fn_1_23478C(char* p, void* arg1, void* arg2, s32 mode) {
+    return fn_1_28239C(p - 8, arg1, arg2, mode);
 }
 
-extern "C" void* fn_1_234794(char* p) {
-    return fn_1_23471C(p - 8);
+extern "C" void* fn_1_234794(char* p, s32 arg1) {
+    return fn_1_23471C(p - 8, arg1);
 }
 
 extern "C" void* fn_1_23479C(char* p) {

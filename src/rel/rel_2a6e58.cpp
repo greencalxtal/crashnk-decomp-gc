@@ -31,9 +31,7 @@ void fn_80006EF0(void* base, void* ctor, void* dtor, s32 zero);
 void* fn_800071D4(void* base, void* ctor, void* dtor, s32 size, s32 count);
 
 void fn_1_2A6E58(void *arg0, void *arg1, void *arg2, void*arg3, void*arg4, f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4, f32 farg5, f32 farg6, f32 farg7) {
-    u16 sp10;
-    u16 spE;
-    u16 spC;
+    struct { u16 spC; u16 spE; u16 sp10; } atC; // contiguous in retail, read through its address
     f32 sp8;
     f32 temp_f3;
     f32 temp_f3_2;
@@ -202,10 +200,10 @@ loop_19:
         goto loop_41;
     }
     temp_r3_5 = (void *)((char *)(*(void **)((char *)(*(void **)((char *)arg0 + 0x1E0)) + 0x24)) + var_r25);
-    spC = *(u16*)((char*)(temp_r3_5)  + 0x0);
-    spE = *(u16*)((char*)(temp_r3_5)  + 0x2);
-    sp10 = *(u16*)((char*)(temp_r3_5)  + 0x4);
-    temp_r0_2 = *(&spC + ((var_r7_2 * 2) & 0x1FE));
+    atC.spC = *(u16*)((char*)(temp_r3_5)  + 0x0);
+    atC.spE = *(u16*)((char*)(temp_r3_5)  + 0x2);
+    atC.sp10 = *(u16*)((char*)(temp_r3_5)  + 0x4);
+    temp_r0_2 = *(&atC.spC + ((var_r7_2 * 2) & 0x1FE));
     if ((s32) temp_r0_2 == -1) {
         fn_1_2380DC((void *)((char *)fn_1_23624C() + 8), "Invalid vertext index in Intertia Tensor computation");
         return;

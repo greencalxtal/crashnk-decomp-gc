@@ -5,7 +5,7 @@
 //     (delta from *(*lbl_1_bss_84C0+8)+0xC) for 0 <= idx < 0x10.
 //   fn_1_1B045C(idx): lbl_1_bss_4C6B0[idx] = -1.0f, same range check.
 //   fn_1_1B0488(idx, f): 0 out of range or entry == rodata float;
-//     else (f + entry == delta).
+//     else (f + entry <= delta).
 //   fn_1_1B0520(arg0): reader creating a 0x14 list (vtables
 //     2481C/24828/24838) of 0x14-byte entries; per entry two words,
 //     kind 0 copies 0x10 bytes + fn_1_1BB384, else 4 bytes; vtable
@@ -61,7 +61,7 @@ s32 fn_1_1BA1BC(void* a);
 }
 
 static inline f32 deltaFloat() {
-    return 0.001f * (f32)*(s32*)((char*)*(void***)((char*)lbl_1_bss_84C0 + 8) + 0xC);
+    return 0.001f * (f32)*(u32*)((char*)*(void***)((char*)lbl_1_bss_84C0 + 8) + 0xC);
 }
 
 extern "C" void fn_1_1B03F4(s32 arg0) {
@@ -84,7 +84,7 @@ extern "C" s32 fn_1_1B0488(s32 arg0, f32 farg0) {
     if (t == lbl_1_rodata_170E0) {
         return 0;
     }
-    return (farg0 + t) == deltaFloat();
+    return (farg0 + t) <= deltaFloat();
 }
 
 struct Reader {

@@ -56,7 +56,7 @@ struct Glob340 {
 };
 
 extern "C" {
-void fn_1_1F0EE8(void* a);
+void fn_1_1F0EE8(void* a, void* b);
 void fn_80112E94(void* a, void* b);
 void fn_800A66FC(void* m);
 void fn_800A82D4(void* out, void* in, void* c, s32 d, f32 e);
@@ -71,7 +71,7 @@ extern "C" s32 fn_1_1F13BC(Self13* arg0, u32* arg1) {
         return 0;
     if (*arg1 == 0)
         return 0;
-    fn_1_1F0EE8(arg0);
+    fn_1_1F0EE8(arg0, arg1);
     if (*arg1 != 0)
         fn_80112E94((void*)*arg1, arg0);
     arg0->byte20 = 1;

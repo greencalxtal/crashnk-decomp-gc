@@ -31,7 +31,7 @@ typedef signed int s32;
 
 extern "C" {
 void fn_800590E4(void* p);
-s32 fn_1_1C0194(void* a);
+s32 fn_1_1C0194(void* a, const char* b);
 }
 
 struct Entry {
@@ -132,12 +132,12 @@ struct RefHolder {
     RefObj* f4;  // 0x04
 };
 
-extern "C" s32 fn_1_1B9CA8(RefHolder* arg0) {
+extern "C" s32 fn_1_1B9CA8(RefHolder* arg0, const char* name) {
     RefObj* ref = arg0->f4;
     if (ref != 0) {
         ref->refs = ref->refs + 1;
     }
-    s32 result = fn_1_1C0194(ref);
+    s32 result = fn_1_1C0194(ref, name);
     if (ref != 0) {
         ref->refs = ref->refs - 1;
         if ((ref->refs & 0x7FFFFF) == 0) {

@@ -46,8 +46,8 @@ void fn_1_2F1D44(f32* out, void* a, void* b);
 extern "C" s32 fn_1_28E194(void* arg0_, void* arg1_) {
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
-    f32 local20[3];
-    f32 local10[3];
+    f32 local20[4];
+    f32 local10[4];
     f32 d1;
     f32 d2;
     f32 t;
@@ -205,9 +205,9 @@ extern "C" void fn_1_28E5A4(void* arg0_, f32 farg0) {
     f32 maxZ = ext;
     f32 w0;
     f32 w1;
-    f32 dir[3];
+    f32 dir[4];
     f32 zero3[3];
-    f32 local10[3];
+    f32 local10[4];
     f32 half = farg0 * lbl_1_rodata_1AF98;
     f32 zero = lbl_1_rodata_1AF68;
     f32 one = lbl_1_rodata_1AF88;

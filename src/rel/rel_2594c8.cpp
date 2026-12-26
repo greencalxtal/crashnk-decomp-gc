@@ -129,8 +129,8 @@ extern "C" void fn_1_2597D4(void* arg0_, void* arg1_, void* arg2_) {
     char* body2 = *(char**)(arg0 + 0x20);
     char* body1 = *(char**)(arg0 + 0x1C);
     s32 flagB = 1;
-    u32 flagA = (*(u8*)(body1 + 0x18) & 0x20) != 0;
-    if (body2 != 0 && (*(u8*)(body2 + 0x18) & 0x20) == 0) {
+    u32 flagA = (*(u8*)(body1 + 0x18) & 0x40) != 0;
+    if (body2 != 0 && (*(u8*)(body2 + 0x18) & 0x40) == 0) {
         flagB = 0;
     }
     *(f32*)(arg0 + 0x60) = lbl_1_bss_68C50[0];
@@ -190,7 +190,7 @@ extern "C" void fn_1_2597D4(void* arg0_, void* arg1_, void* arg2_) {
     *(f32*)(arg0 + 0x64) = tf2 + (tf7 * (*(f32*)(body1 + 0x64) - var9));
     *(f32*)(arg0 + 0x68) = tf12 + (tf7 * (*(f32*)(body1 + 0x68) - var10));
     *(f32*)(arg0 + 0x6C) = ambient;
-    if ((*(u8*)(body1 + 0x18) & 0x50) == 0) {
+    if ((*(u8*)(body1 + 0x18) & 0xA0) == 0) {
         f32 imp = *(f32*)(body1 + 0xA4);
         f32 n0 = -*(f32*)(arg0 + 0x60);
         f32 n1 = -*(f32*)(arg0 + 0x64);
@@ -232,7 +232,7 @@ extern "C" void fn_1_2597D4(void* arg0_, void* arg1_, void* arg2_) {
                     m134 * c30, m124, m144, d12, d13);
     }
     if (body2 != 0) {
-        if ((*(u8*)(body2 + 0x18) & 0x50) == 0) {
+        if ((*(u8*)(body2 + 0x18) & 0xA0) == 0) {
             f32 imp2 = *(f32*)(body2 + 0xA4);
             *(f32*)(body2 + 0x60) =
                 *(f32*)(body2 + 0x60) + (imp2 * *(f32*)(arg0 + 0x60));

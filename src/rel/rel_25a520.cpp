@@ -50,7 +50,7 @@ void fn_1_23A1C8(void* list, void* slot, int one, void* item);
 void fn_1_231E50(void* self, void* end, int one, void** item);
 s32 fn_1_2A6C20(void* item, void* key);
 void fn_1_25ADA4(void** slot, void* container, void** saved);
-void* fn_1_25ACF4(void** saved);
+void* fn_1_25ACF4(void* tree, void** saved);
 void fn_1_25B38C(void* self, void* item);
 void fn_1_287CB8(void* self, int one);
 void fn_1_25B3D0(void* self, void* item);
@@ -206,7 +206,7 @@ extern "C" void fn_1_25A82C(void* arg0_, void* arg1_) {
     }
     for (s32 i = 0; i < 2; i++) {
         char* item = *(char**)(arg1 + 0x1C + i * 4);
-        if (item != 0 && (*(u8*)(item + 0x18) & 0x40) == 0) {
+        if (item != 0 && (*(u8*)(item + 0x18) & 0x80) == 0) {
             void* slot;
             void* savedItem = item;
             fn_1_25ADA4(&slot, *(char**)(arg0 + 0x1C) + 8, &savedItem);
@@ -214,7 +214,7 @@ extern "C" void fn_1_25A82C(void* arg0_, void* arg1_) {
                 *(s32*)((char*)slot + 0x10) =
                     *(s32*)((char*)slot + 0x10) + 1;
             } else {
-                *(s32*)((char*)fn_1_25ACF4(&savedItem) + 4) = 1;
+                *(s32*)((char*)fn_1_25ACF4(*(char**)(arg0 + 0x1C) + 8, &savedItem) + 4) = 1;
                 fn_1_25B38C(*(void**)(*(char**)(arg0 + 0x1C) + 4),
                             savedItem);
                 fn_1_287CB8(savedItem, 1);
@@ -245,7 +245,7 @@ extern "C" void fn_1_25A9A0(void* arg0_, void* arg1_) {
         fn_1_25AE08(arg0 + 0x20, p);
         for (s32 i = 0; i < 2; i++) {
             char* item = *(char**)(arg1 + 0x1C + i * 4);
-            if (item != 0 && (*(u8*)(item + 0x18) & 0x40) == 0) {
+            if (item != 0 && (*(u8*)(item + 0x18) & 0x80) == 0) {
                 void* slot;
                 void* savedItem = item;
                 fn_1_25ADA4(&slot, *(char**)(arg0 + 0x1C) + 8, &savedItem);

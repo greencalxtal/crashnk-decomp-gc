@@ -8,10 +8,10 @@
 
 typedef unsigned long u32;
 
-extern "C" void fn_80019E8C(void* out);
+extern "C" void fn_80019E8C(void* out, u32 a, u32 b, u32 c, u32 d);
 
-extern "C" void fn_1_23D2FC(u32* self) {
+extern "C" void fn_1_23D2FC(u32* self, u32 a, u32 b, u32 c, u32 d) {
     u32 tmp[4];
-    fn_80019E8C(tmp);
+    fn_80019E8C(tmp, a, b, c, d);
     self[0] = tmp[0];
 }

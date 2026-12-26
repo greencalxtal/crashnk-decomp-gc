@@ -31,14 +31,14 @@ extern char lbl_1_data_3683C[];
 extern char lbl_1_data_3CF0[];
 
 extern "C" {
-void fn_1_28A89C(void* arg0);
+void fn_1_28A89C(void* arg0, s16 arg1);
 void* fn_1_28A8A4(void* arg0, void* arg1, void* arg2, void* arg3,
                   void* arg4, f32 farg0);
 void* fn_1_28A914(void* arg0, s16 arg1);
 void* fn_1_28A9E4(void* arg0, s16 arg1);
 void* fn_1_28AB44(void* arg0, void* arg1);
 
-void fn_1_2881F8(void* arg0);
+void fn_1_2881F8(void* arg0, s16 arg1);
 void fn_1_28EB44(void* arg0, void* size, void* arg1, void* a,
                  void* b, f32 farg0);
 void fn_1_2A6B1C(void* self, int one);
@@ -59,8 +59,8 @@ void fn_1_28B11C(void* obj);
 void fn_1_28F3D0(void* dest, void* src);
 }
 
-extern "C" void fn_1_28A89C(void* arg0) {
-    fn_1_2881F8((char*)arg0 - 0x14);
+extern "C" void fn_1_28A89C(void* arg0, s16 arg1) {
+    fn_1_2881F8((char*)arg0 - 0x14, arg1);
 }
 
 extern "C" void* fn_1_28A8A4(void* arg0, void* arg1, void* arg2,

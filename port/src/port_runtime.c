@@ -184,8 +184,9 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
     const mcontext_t *m = &((ucontext_t *)ctx)->uc_mcontext;
     extern char __executable_start[], etext[];
     uintptr_t base = (uintptr_t)__executable_start;
-    fprintf(stderr, "port: registers r0 0x%lx r1 0x%lx r2 0x%lx r3 0x%lx sp 0x%lx\nport: maybe called from 0x%lx",
-            m->arm_r0, m->arm_r1, m->arm_r2, m->arm_r3, m->arm_sp, m->arm_lr);
+    fprintf(stderr, "port: registers r0 0x%lx r1 0x%lx r2 0x%lx r3 0x%lx r4 0x%lx r5 0x%lx r6 0x%lx r7 0x%lx sp 0x%lx\nport: maybe called from 0x%lx",
+            m->arm_r0, m->arm_r1, m->arm_r2, m->arm_r3, m->arm_r4, m->arm_r5, m->arm_r6, m->arm_r7,
+            m->arm_sp, m->arm_lr);
     const unsigned long *sp = (const unsigned long *)m->arm_sp;
     for (int i = 0, shown = 0; i < 512 && shown < 16; i++)
         if ((sp[i] & 1) && sp[i] > base && sp[i] < (uintptr_t)etext) {

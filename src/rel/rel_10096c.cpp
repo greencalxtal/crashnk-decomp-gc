@@ -64,7 +64,7 @@ extern "C" u8* lbl_1_bss_28B0;
 extern "C" char lbl_1_data_15608[]; // string pool, see the offsets below
 extern "C" char lbl_1_data_15778[]; // vtable
 
-extern "C" void fn_1_EA2F4(void* self);
+extern "C" void fn_1_EA2F4(void* self, const char* name, const char* value);
 extern "C" void fn_1_EA3EC(const char* value, void* field);
 extern "C" void fn_1_EA444(const char* value, void* field);
 extern "C" void fn_1_EA4AC(const char* value, void* field);
@@ -84,7 +84,7 @@ extern "C" s32 fn_1_E8AB0(void* mgr, s32 id);
 
 extern "C" void fn_1_10096C(Markers* self, const char* name, const char* value) {
     char* names = lbl_1_data_15608;
-    fn_1_EA2F4(self);
+    fn_1_EA2F4(self, name, value);
     if (strcmp(name, names + 0xCC) == 0) {          // "zOffset"
         fn_1_EA3EC(value, &self->zOffset);
     } else if (strcmp(name, names + 0xD4) == 0) {   // "maxDistance"

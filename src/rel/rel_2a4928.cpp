@@ -31,7 +31,7 @@ void fn_1_2A5008(void*arg0, void *arg1);
 void* fn_1_236D64(u32 arg0, int align);
 void fn_1_236F64(void *self, unsigned index, int flags);
 void fn_1_290968(void* out, void* transform, void* point);
-s32 fn_1_2A519C();
+s32 fn_1_2A519C(void *arg0);
 void *fn_1_2A51FC(void *arg0, s16 arg1);
 s32 fn_1_2A557C(f32 *, void*, f32, f32, f32);
 
@@ -62,7 +62,7 @@ f32 fn_1_2A4928(void *arg0, void *arg1) {
 void * fn_1_2A4A60(void *arg0) {
     void *temp_r3;
 
-    fn_1_2A519C();
+    fn_1_2A519C(arg0);
     *(void**)((char*)(arg0)  + 0x0) = &lbl_1_data_37D04;
     temp_r3 = fn_1_236D64(0x30, 0xD);
     if (temp_r3 != NULL) {

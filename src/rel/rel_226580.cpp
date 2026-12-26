@@ -52,7 +52,7 @@ struct DescLocal {
     s32 f18;  // fn_800D84A4 clears 7 words
 };
 
-extern "C" void fn_1_226360(void* arg0_);
+extern "C" void fn_1_226360(void* arg0_, unsigned char flag);
 
 extern "C" void fn_1_226580(void* arg0) {
     fn_801115F0(arg0);

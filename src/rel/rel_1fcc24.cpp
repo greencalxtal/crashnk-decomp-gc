@@ -83,7 +83,7 @@ extern f32 lbl_1_data_2CE08;
 }
 
 static inline f32 rand01() {
-    return (f32)(((Vt2C*)*(void***)lbl_1_bss_5AE2C)->slot2C(lbl_1_bss_5AE2C)) / 2147483648.0f;
+    return (f32)(s32)(((Vt2C*)*(void***)lbl_1_bss_5AE2C)->slot2C(lbl_1_bss_5AE2C)) / 2147483648.0f;
 }
 
 extern "C" void fn_1_1FCC24() {

@@ -64,8 +64,7 @@ u8 fn_1_281338(void* out, void* item, void* points, u32* arg,
                void* list, void* mat);
 u8 fn_1_281954(void* out, void* item, void* points, u32* arg,
                void* triangles, void** indices, void* mat);
-void fn_1_282588(void* out, void* in, void* triangles, f32 f,
-                 f32* vec);
+void fn_1_282588(void* out, void* in, f32 a, f32 b);
 void fn_1_284264(void* src, void* out320, void* list, void* arg);
 void fn_1_28EE64(void* self);
 void fn_1_2B06A8(void* out, u32 n, void* in130, void** indices,
@@ -131,7 +130,7 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
     char* arg1 = (char*)arg1_;
     char* arg2 = (char*)arg2_;
     char* bodyA = *(char**)(arg2 + 0x18);
-    if ((*(u8*)(bodyA + 0x18) & 0x40) != 0 &&
+    if ((*(u8*)(bodyA + 0x18) & 0x80) != 0 &&
         *(u32*)(arg2 + 0x1E4) != 0) {
         fn_1_28EE64(arg2_);
         f32 local140[4];
@@ -195,11 +194,10 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                 fn_1_2F1DAC(out110, (f32*)mat, p1);
                 fn_1_2F1DAC(out120, (f32*)mat, p0);
                 fn_1_26F698(triVec, out120, out110, out100);
-                f32 rec[4];
-                rec[0] = 0.0f;
-                rec[1] = 0.0f;
-                rec[2] = -1.0f;
-                rec[3] = -1.0f;
+                f32 rec[24];  // 0x60-byte contact
+                *(u8*)(rec + 16) = 0;
+                *(s32*)(rec + 22) = -1;
+                *(s32*)(rec + 23) = -1;
                 f32 localF0[4];
                 fn_1_26F630(localF0, arg1_);
                 u32 distSlot;
@@ -207,7 +205,7 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                                        &distSlot,
                                        *(f32*)(arg1 + 0x1E0),
                                        *(f32*)(arg0 + 0x14), localF0[0]);
-                s32 recIdx = (s32)(((char*)item -
+                *(s32*)(rec + 23) = (s32)(((char*)item -
                                    *(char**)(triBase + 0x24)) / 6);
                 if (dist < 0.0f) {
                     fn_1_26F550(arg0_, arg1_, arg2_, arg3_, arg4_);
@@ -220,11 +218,10 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                     *(u8*)(arg2 + 0x58) == 0 &&
                     dist < *(f32*)(arg0 + 0x14) &&
                     fn_1_26B18C(arg0_, arg1_, arg2_, rec) != 0) {
-                    f32 rec2[12];
+                    f32 rec2[32];  // 0x80-byte record, contact at +0x10
                     fn_1_26E7A4(rec2, pair3C, rec);
                     u32 distU = distSlot;
-                    char out590[32];
-                    if (fn_1_281954(out590, item, points, &distU,
+                    if (fn_1_281954(rec2 + 4, item, points, &distU,
                                     (void*)triangles,
                                     (void**)&idx.indices, mat) != 0) {
                         fn_1_274AA0(arg5_,
@@ -234,21 +231,17 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                     }
                     *(void**)(rec2 + 0) = lbl_1_data_3D14;
                     *(void**)(rec2 + 0) = lbl_1_data_3CF0;
-                } else if (*(u8*)(arg1 + 0x58) != 0 ||
-                           *(u8*)(arg2 + 0x58) != 0) {
-                    if ((idx.capFlag & 0x80000000) == 0) {
-                        fn_1_236F64(idx.indices, idx.capFlag * 8, 4);
-                    }
-                } else if ((idx.capFlag & 0x80000000) == 0) {
-                    fn_1_236F64(idx.indices, idx.capFlag * 8, 4);
                 }
                 off += 8;
                 i += 1;
             }
+            if ((idx.capFlag & 0x80000000) == 0) {
+                fn_1_236F64(idx.indices, idx.capFlag * 8, 4);
+            }
         }
         return;
     }
-    if ((*(u8*)(bodyA + 0x18) & 0x40) != 0) {
+    if ((*(u8*)(bodyA + 0x18) & 0x80) != 0) {
         char* listSrc = *(char**)(arg2 + 0x1E8);
         if (listSrc != 0) {
             fn_1_28EE64(arg2_);
@@ -262,8 +255,8 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
             in1A0[2] = localE0[2];
             in1A0[3] = localE0[3];
             f32 out320[12];
-            fn_1_282588(out320, in1A0, *(void**)(arg1 + 0x1E0),
-                        *(f32*)(arg0 + 0x14), localE0);
+            fn_1_282588(out320, in1A0, *(f32*)(arg1 + 0x1E0),
+                        *(f32*)(arg0 + 0x14));
             struct Vec3 list190;
             list190.f0 = 0;
             list190.count = 0;
@@ -305,11 +298,10 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                 fn_1_2F1DAC(outB0, (f32*)mat, p1);
                 fn_1_2F1DAC(outC0, (f32*)mat, p0);
                 fn_1_26F698(triVec, outC0, outB0, outA0);
-                f32 rec2[4];
-                rec2[0] = 0.0f;
-                rec2[1] = 0.0f;
-                rec2[2] = -1.0f;
-                rec2[3] = -1.0f;
+                f32 rec2[24];  // 0x60-byte contact
+                *(u8*)(rec2 + 16) = 0;
+                *(s32*)(rec2 + 22) = -1;
+                *(s32*)(rec2 + 23) = -1;
                 f32 local90[4];
                 fn_1_26F630(local90, arg1_);
                 f32 in180[4];
@@ -324,6 +316,8 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                                        local90[0]);
                 (void)idxB;
                 (void)p2;
+                *(s32*)(rec2 + 23) =
+                    (s32)(((char*)item - *(char**)(*(char**)(arg2 + 0x1E0) + 0x24)) / 6);
                 if (dist < 0.0f) {
                     fn_1_26F550(arg0_, arg1_, arg2_, arg3_, arg4_);
                     fn_1_267268(&list190, -1);
@@ -333,10 +327,9 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                     *(u8*)(arg2 + 0x58) == 0 &&
                     dist < *(f32*)(arg0 + 0x14) &&
                     fn_1_26B18C(arg0_, arg1_, arg2_, rec2) != 0) {
-                    f32 rec4A0[12];
+                    f32 rec4A0[32];
                     fn_1_26E7A4(rec4A0, pair34, rec2);
-                    char out4B0[32];
-                    if (fn_1_281338(out4B0, item, pointsB, &distU,
+                    if (fn_1_281338(rec4A0 + 4, item, pointsB, &distU,
                                     &list190, mat) != 0) {
                         fn_1_274AA0(arg5_,
                                     *(char**)((char*)arg5_ + 8) +
@@ -429,11 +422,10 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
             fn_1_2F1DAC(out80, (f32*)mat, p0);
             (void)p2;
             fn_1_26F698(triVec, out80, out70, out60);
-            f32 rec[4];
-            rec[0] = 0.0f;
-            rec[1] = 0.0f;
-            rec[2] = -1.0f;
-            rec[3] = -1.0f;
+            f32 rec[24];  // 0x60-byte contact
+            *(u8*)(rec + 16) = 0;
+            *(s32*)(rec + 22) = -1;
+            *(s32*)(rec + 23) = -1;
             f32 local50[4];
             fn_1_26F630(local50, arg1_);
             f32 in160[4];
@@ -445,6 +437,8 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
             f32 dist = fn_1_280FF4(triVec, in160, (f32*)rec, &distU,
                                    *(f32*)(arg1 + 0x1E0),
                                    *(f32*)(arg0 + 0x14), local50[0]);
+            *(s32*)(rec + 23) =
+                (s32)(((char*)item - *(char**)(*(char**)(arg2 + 0x1E0) + 0x24)) / 6);
             if (dist < 0.0f) {
                 fn_1_26F550(arg0_, arg1_, arg2_, arg3_, arg4_);
                 fn_1_267268(&list170, -1);
@@ -454,11 +448,10 @@ extern "C" void fn_1_26EA6C(void* arg0_, void* arg1_, void* arg2_,
                 *(u8*)(arg2 + 0x58) == 0 &&
                 dist < *(f32*)(arg0 + 0x14) &&
                 fn_1_26B18C(arg0_, arg1_, arg2_, rec) != 0) {
-                f32 rec3C0[12];
+                f32 rec3C0[32];
                 fn_1_26E7A4(rec3C0, pair2C, rec);
                 u32 distU2 = distU;
-                char out3D0[32];
-                if (fn_1_281338(out3D0, item, pointsB, &distU2,
+                if (fn_1_281338(rec3C0 + 4, item, pointsB, &distU2,
                                 &list170, mat) != 0) {
                     fn_1_274AA0(arg5_,
                                 *(char**)((char*)arg5_ + 8) +

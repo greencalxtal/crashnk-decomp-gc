@@ -22,7 +22,7 @@ void *fn_1_2B2008(void *out, void *in, void *p);
 void fn_1_2B22E0(void *unused, void *in, void *out, float f1, float f2, float f3);
 void fn_1_2B19C8(void *w, s32 v);
 void fn_1_2B12FC(void *w, s32 v);
-void fn_1_2B1928(void *w, s32 tag);
+void fn_1_2B1928(void *w, s32 tag, s32 v);
 void fn_1_2B1814(void *w, s32 tag, s32 v);
 void fn_1_2B1684(void *w, s32 tag, s32 v);
 void fn_1_2B1484(void *w, s32 tag, s32 v);
@@ -385,7 +385,7 @@ s32 fn_1_2B2A5C(void *ctx, void *node, void *ref, void *st) {
         C = P(ctx, 0xc);
         r25 = W(C, 4);
         v = (u32)(W(P(node, 0xb8), 0) - W(st, 0x34));
-        if (v < 0x20) fn_1_2B1928(C, 0x30);
+        if (v < 0x20) fn_1_2B1928(C, 0x30, (s32)v);
         else if (v < 0x100) fn_1_2B1814(C, 0x50, (s32)v);
         else if (v < 0x10000) fn_1_2B1684(C, 0x51, (s32)v);
         else if (v < 0x1000000) fn_1_2B1484(C, 0x52, (s32)v);

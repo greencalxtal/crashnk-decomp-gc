@@ -434,9 +434,7 @@ extern "C" void fn_800AB840(f32* out, const f32* a, const f32* b) {
 
 // Transforms the segment's direction by the matrix and re-normalises.
 extern "C" void fn_800AB954(M44* self, const M44* arg1) {
-    f32 sp14;
-    f32 sp10;
-    f32 spC;
+    struct { f32 spC; f32 sp10; f32 sp14; } atC; // contiguous in retail, read through its address
     f32 temp_f1;
     f32 temp_f1_2;
     f32 temp_f1_6;
@@ -446,15 +444,15 @@ extern "C" void fn_800AB954(M44* self, const M44* arg1) {
     f32 var_f4;
 
     temp_f2 = self->m[8];
-    spC = (temp_f2 * self->m[5]) + self->m[2];
-    sp10 = (temp_f2 * self->m[6]) + self->m[3];
+    atC.spC = (temp_f2 * self->m[5]) + self->m[2];
+    atC.sp10 = (temp_f2 * self->m[6]) + self->m[3];
     temp_f1 = self->m[7];
-    sp14 = (temp_f2 * temp_f1) + self->m[4];
+    atC.sp14 = (temp_f2 * temp_f1) + self->m[4];
     fn_800AD8E4(&self->m[2], &self->m[2], (f32*) arg1);
-    fn_800AD8E4(&spC, &spC, (f32*) arg1);
-    self->m[5] = spC - self->m[2];
-    self->m[6] = sp10 - self->m[3];
-    self->m[7] = sp14 - self->m[4];
+    fn_800AD8E4(&atC.spC, &atC.spC, (f32*) arg1);
+    self->m[5] = atC.spC - self->m[2];
+    self->m[6] = atC.sp10 - self->m[3];
+    self->m[7] = atC.sp14 - self->m[4];
     temp_f2_2 = self->m[5];
     temp_f1_2 = self->m[6];
     temp_f3 = self->m[7];

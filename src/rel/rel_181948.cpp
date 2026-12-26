@@ -16,11 +16,11 @@ struct Obj {
     u8 f40;           // 0x40
 };
 
-extern "C" s32 fn_800EDCB8();
+extern "C" s32 fn_800EDCB8(Obj* self, void** source);
 
-extern "C" s32 fn_1_181948(Obj* obj) {
+extern "C" s32 fn_1_181948(Obj* obj, void** source) {
     if (obj->f40 != 0) {
-        return fn_800EDCB8();
+        return fn_800EDCB8(obj, source);
     }
     return obj->f20;
 }

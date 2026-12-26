@@ -222,7 +222,7 @@ void fn_1_184314(Self* self, VObj* arg1, Arg2* arg2) {
     }
     arg2->f30 = arg1->get5C();
     f32 f = arg2->f5C;
-    if (f == 0.0f) {
+    if (f >= 0.0f) {
         u64 acc = 0;
         s32 key = arg2->f20;
         u64 base = arg2->f38;

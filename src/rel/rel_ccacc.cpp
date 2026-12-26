@@ -239,7 +239,7 @@ static void setColor(Handle* w, f32 r, f32 g, f32 b, f32 value) {
 
 void fn_1_CCACC(Self* self) {
     WeaponMount* m = self->mount;
-    f32 step = 0.001f * (f32)lbl_1_bss_84C0->f4->count;
+    f32 step = 0.001f * (f32)(s32)lbl_1_bss_84C0->f4->count;
 
     // Filtered walk of the active weapon list.
     if (self->b55 == 0) {

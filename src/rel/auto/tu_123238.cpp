@@ -26,7 +26,7 @@ void fn_1_119C44(void* self, void* a, void* b);
 void fn_1_13A2DC(char* buf, s32 n, const char* fmt, ...);
 s32 fn_1_4B4AC(void* a, s32 b);
 void fn_1_11C764(void* o, s32 n);
-void fn_1_11F828(void* e);
+void fn_1_11F828(void* e, f32* pos);
 void fn_80112E94(void* a, void* b);
 void* fn_801134F8(void* pool);
 void fn_800A6EE0(void* m, void* v);
@@ -305,7 +305,7 @@ extern "C" void fn_1_123B14(void* self, f32* v) {
 
 extern "C" void fn_1_123D80(void* self, f32* v) {
     char* e = (char*)self;
-    fn_1_11F828(e);
+    fn_1_11F828(e, v);
     f32 A[3];   // sp+0x38 block
     f32 B[3];   // sp+0x2C block
     A[0] = v[0];

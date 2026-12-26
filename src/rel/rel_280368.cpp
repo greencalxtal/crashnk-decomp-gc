@@ -178,8 +178,8 @@ extern "C" void fn_1_28039C(void** arg0, void** arg1_,
         char* cur;
         void* objA;
         void* objB;
-        f32 pa[3];
-        f32 pb[3];
+        f32 pa[4];
+        f32 pb[4];
         f32 diff[3];
         f32 dist2;
         count -= 1;

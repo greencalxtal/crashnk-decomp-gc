@@ -41,7 +41,7 @@ int fn_801B54E8(void* a, int b, int c);
 int fn_801B59CC(void* h, void* sj, void* out);
 void fn_801B5B38(void* h, int* a, int* b);
 void fn_801B7E24(void* h, int* o1, int* o2);
-void* fn_801D5C70(void);
+void* fn_801D5C70(void* self);
 void fn_801D5BDC(void* p);
 void fn_801D5C34(void* p);
 void fn_801D5C48(void* p);
@@ -177,7 +177,7 @@ extern "C" int fn_801D2398(void* self, void* A, void* dst, void** pp) {
     if (FW(wk, 0x130) != 0) {
         *pp = FP(wk, 0x130);
     } else {
-        *pp = fn_801D5C70();
+        *pp = fn_801D5C70(self);
         if (*pp == 0) {
             FW(self, 0x970) = 1;
             return -1;

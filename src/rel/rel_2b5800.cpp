@@ -281,6 +281,7 @@ extern "C" HkTreeNode* fn_1_2B5B5C(HkTreeBuild* self, HkTreeNode* parent, HkEntr
         ((void (*)(void*, void*, u32*, s32, void*, void*))VSLOT(self->src, 5))(
             self->src, e, ents->list, ents->count, &l18[0], &l18[1]);
         fn_1_2B620C(ents->list, ents->count);
+        last = e;
         fn_1_2B6EC0(self, node, e, ents, l18, depth);
     }
 

@@ -57,6 +57,7 @@ struct Obj380 {
 struct Container {
     char pad[8];
     int count;    // 0x8
+    int padC;
     Key* entries; // 0x10
 };
 

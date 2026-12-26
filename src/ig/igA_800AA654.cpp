@@ -29,7 +29,7 @@ extern void fn_800AA618(void* dst, f32* v);
 
 extern "C" void fn_800AA654(void* out, S* src) {
     if (src->f08 <= src->f14) {
-        f32 buf[16];
+        f32 buf[24];
         fn_800A156C(src, buf);
         fn_800B1144(out, buf, 8);
     }

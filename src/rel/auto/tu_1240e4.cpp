@@ -92,7 +92,7 @@ extern "C" void* fn_1_124150(void* e, void* self, f32* a1, s32 a2) {
     f32 k = lbl_1_rodata_16008;
     f32 zero = lbl_1_rodata_16018;
 
-    f32 outv[3];
+    f32 outv[16];
     fn_800A66FC(outv, FLD(void*, e, 0x28));
     f32 f4 = k * -FLD(f32, e, 0x68);
     f32 f3 = k * -FLD(f32, e, 0x64);

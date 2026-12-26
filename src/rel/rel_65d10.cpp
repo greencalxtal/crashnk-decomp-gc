@@ -41,7 +41,7 @@ void fn_1_6754C(void* p);
 void fn_1_64170(Drv* self);
 void* fn_1_64108(void* a, int b);
 void fn_80006E00(void* p);
-void* fn_1_55B40(void* self, void* arg);
+void* fn_1_55B40(void* self, void* arg, int kind, unsigned char alt);
 void fn_1_661D4(void* self, void* obj);
 }
 
@@ -158,8 +158,8 @@ extern "C" void fn_1_6608C(void* self, u32 add) {
 }
 
 // Calls fn_1_55B40 and then sets the flag from the object's bit 1.
-extern "C" void* fn_1_660B8(void* self, void* arg) {
-    void* r = fn_1_55B40(self, arg);
+extern "C" void* fn_1_660B8(void* self, void* arg, int kind, unsigned char alt) {
+    void* r = fn_1_55B40(self, arg, kind, alt);
     fn_1_661D4(self, arg);
     return r;
 }

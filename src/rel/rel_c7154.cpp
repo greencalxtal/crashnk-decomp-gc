@@ -27,10 +27,10 @@ extern "C" {
 extern char lbl_1_data_116C8;
 extern char lbl_1_data_118B8;
 extern void* lbl_1_bss_3ECF0;
-void fn_1_C2D88(void*);
+void fn_1_C2D88(void* self, void* owner, unsigned long flags);
 
-Obj* fn_1_C7154(Obj* self) {
-    fn_1_C2D88(self);
+Obj* fn_1_C7154(Obj* self, void* owner, unsigned long arg) {
+    fn_1_C2D88(self, owner, arg);
     self->unk4 = &lbl_1_data_116C8;
     self->unk4 = &lbl_1_data_118B8;
     self->unk40 = *(f32*)((char*)lbl_1_bss_3ECF0 + 12);

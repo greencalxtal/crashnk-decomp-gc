@@ -123,14 +123,15 @@ extern "C" void* fn_1_238F50(void* arg0_, void* arg1, s32 arg2, u8 arg3) {
 }
 
 extern "C" s32 fn_1_239080(void* arg0_, void* arg1, s32 arg2) {
+    struct { void* sp8; s32 spC; s32 sp10; } at8; // contiguous in retail, read through its address
     char* arg0 = (char*)arg0_;
-    void* sp8 = arg1;
-    s32 spC = arg2;
-    s32 sp10 = arg2 | (s32)0x80000000;
-    (void)spC;
-    fn_1_2391C8(arg0 + 0x2C, *(s32*)(arg0 + 0x30) - 1, &sp8, arg0_);
-    if ((sp10 & 0x80000000) == 0) {
-        fn_1_236F64(sp8, sp10 & 0x7FFFFFFF, 4);
+    at8.sp8 = arg1;
+    at8.spC = arg2;
+    at8.sp10 = arg2 | (s32)0x80000000;
+    (void)at8.spC;
+    fn_1_2391C8(arg0 + 0x2C, *(s32*)(arg0 + 0x30) - 1, &at8.sp8, arg0_);
+    if ((at8.sp10 & 0x80000000) == 0) {
+        fn_1_236F64(at8.sp8, at8.sp10 & 0x7FFFFFFF, 4);
     }
     return arg2;
 }

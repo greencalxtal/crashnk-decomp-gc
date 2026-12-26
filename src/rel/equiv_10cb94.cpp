@@ -72,8 +72,10 @@ extern "C" void fn_1_10CB94(void*** arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
                             void** arg5, s32 arg6) {
     void** sys = fn_800E02FC();
     void** obj;
-    f32 xy[2];
+    f32 pos[3];
     f32 uv[2];
+    s32 rows;
+    s32 k;
     s32 sx;
     s32 sy;
     s32 step;
@@ -105,65 +107,19 @@ extern "C" void fn_1_10CB94(void*** arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4
     if (sy > 1)
         i = sy;
 
-    if (B(lbl_1_bss_4610, 0) != 0) {
-        s32 h = arg1 * step;
-        f32 dy = (f32)(arg2 * sx);
-        f32 y = 70.0f + dy;
-        xy[0] = 0.0f;
-        xy[1] = y;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32*, f32, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 0, xy, &lbl_1_rodata_15F40, dy, 70.0f);
-        h = step * (arg1 + arg3);
-        xy[0] = y;
-        xy[1] = 0.0f;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 1, uv, (f32)h);
-        dy = (f32)(sx * (arg2 + arg4));
-        y = 70.0f + dy;
-        xy[0] = 0.0f;
-        xy[1] = y;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32*, f32, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 2, xy, &lbl_1_rodata_15F4C, dy, 70.0f);
-        xy[0] = y;
-        xy[1] = 0.0f;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 3, uv, (f32)h);
-    } else {
-        s32 h = arg1 * step;
-        f32 dy = (f32)(arg2 * i);
-        f32 y = 70.0f + dy;
-        xy[0] = 0.0f;
-        xy[1] = y;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32*, f32, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 0, xy, &lbl_1_rodata_15F40, dy, 70.0f);
-        h = step * (arg1 + arg3);
-        xy[0] = y;
-        xy[1] = 0.0f;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 1, uv, (f32)h);
-        dy = (f32)(i * (arg2 + arg4));
-        y = 70.0f + dy;
-        xy[0] = 0.0f;
-        xy[1] = y;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32*, f32, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 2, xy, &lbl_1_rodata_15F4C, dy, 70.0f);
-        xy[0] = y;
-        xy[1] = 0.0f;
-        uv[0] = (f32)h;
-        ((void (*)(void*, s32, f32*, f32))VT(P(arg0, 8), 0x68))(P(arg0, 8), 3, uv, (f32)h);
+    // Corners as (x, y + 70, 0); retail repeats this block for both row scales.
+    rows = B(lbl_1_bss_4610, 0) != 0 ? sx : i;
+    for (k = 0; k < 4; k++) {
+        pos[0] = (f32)(step * ((k & 1) ? arg1 + arg3 : arg1));
+        pos[1] = 70.0f + (f32)(rows * ((k & 2) ? arg2 + arg4 : arg2));
+        pos[2] = 0.0f;
+        ((void (*)(void*, s32, f32*))VT(P(arg0, 8), 0x68))(P(arg0, 8), k, pos);
     }
-    xy[0] = 0.0f;
-    xy[1] = 0.0f;
-    ((void (*)(void*, s32, s32, f32*))VT(P(arg0, 8), 0xBC))(P(arg0, 8), 0, 0, xy);
-    uv[0] = 1.0f;
-    uv[1] = 0.0f;
-    ((void (*)(void*, s32, s32, f32*, f32))VT(P(arg0, 8), 0xBC))(P(arg0, 8), 0, 1, uv, 1.0f);
-    xy[0] = 0.0f;
-    xy[1] = 1.0f;
-    ((void (*)(void*, s32, s32, f32*, f32))VT(P(arg0, 8), 0xBC))(P(arg0, 8), 0, 2, xy, 0.0f);
-    uv[0] = 1.0f;
-    uv[1] = 1.0f;
-    ((void (*)(void*, s32, s32, f32*))VT(P(arg0, 8), 0xBC))(P(arg0, 8), 0, 3, uv);
+    for (k = 0; k < 4; k++) {
+        uv[0] = (k & 1) ? 1.0f : 0.0f;
+        uv[1] = (k & 2) ? 1.0f : 0.0f;
+        ((void (*)(void*, s32, s32, f32*))VT(P(arg0, 8), 0xBC))(P(arg0, 8), 0, k, uv);
+    }
 }
 
 extern "C" void fn_1_10D200(void* arg0, u8 arg1) {

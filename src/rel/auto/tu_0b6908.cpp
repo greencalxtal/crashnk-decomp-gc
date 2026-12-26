@@ -36,7 +36,7 @@ extern "C" s32 fn_1_B6908(char* self) {
     if (*(void**)(self + 0x70) != 0) {
         char* q = *(char**)(*(char**)(self + 0x70) + 0x2C);
         void* obj = *(void**)(*(char**)q + 0x94);
-        f32 out3[3];
+        f32 out3[4];
         fn_1_2913B0(obj, out3, (f32*)(self + 0x50));
         *(f32*)(self + 0x10) = out3[0];
         *(f32*)(self + 0x14) = out3[1];

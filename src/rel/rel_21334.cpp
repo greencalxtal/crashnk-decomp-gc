@@ -109,6 +109,6 @@ extern "C" void fn_1_21334(Controller* c) {
         fn_1_4CC74(lbl_1_bss_12464);
         c->timer = 0.0f;
     } else {
-        c->timer = c->timer + 0.001f * (f32)lbl_1_bss_84C0->sub->count;
+        c->timer = c->timer + 0.001f * (f32)(unsigned int)lbl_1_bss_84C0->sub->count;
     }
 }

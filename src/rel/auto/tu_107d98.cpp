@@ -68,7 +68,7 @@ Emit* fn_1_107D98(Emit* self, void* p4, void* table, s32 row, void* list) {
     f32 pts[4][3]; // P0, P1, P2, centre
     f32 size[3];
     f32 pos[3];
-    f32 v70[3], v60[3], v50[3];
+    f32 v70[4], v60[4], v50[4];
 
     self->p0 = p4;
     self->obj = 0;

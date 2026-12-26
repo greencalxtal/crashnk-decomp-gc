@@ -196,8 +196,7 @@ block_4:
     var_f2 = (temp_f9 * temp_f8) - (temp_f6 * temp_f1);
     var_f8 = (var_f2 * var_f2) + ((var_f0 * var_f0) + (var_f1 * var_f1));
     if (var_f8 < 0.01f) {
-        0.0f;
-        if (var_f8 != 1e-16f) {
+        if (!(var_f8 <= 1e-16f)) {
             if (var_f8 != 0.0f) {
                 if (var_f8 > 0.0f) {
                     temp_f4 = __frsqrte(var_f8);
@@ -421,11 +420,11 @@ void fn_1_29E538(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
 }
 void fn_1_29E7FC(void *arg0, void *arg1) {
     f32 _spbuf32[165];
-    *( void* *)((char*)_spbuf32 + 416) = &*( f32 *)((char*)_spbuf32 + 0) + 0x1B0;
-    *( f32 *)((char*)_spbuf32 + 420) = 3;
-    *( f32 *)((char*)_spbuf32 + 424) = 3;
-    *( f32 *)((char*)_spbuf32 + 428) = 4;
-    fn_80007024(&*( f32 *)((char*)_spbuf32 + 0) + 0x250, &fn_1_29CD10, &fn_1_297E1C, 0xD0, 3);
+    *( void* *)((char*)_spbuf32 + 416) = (char*)_spbuf32 + 0x1B0;
+    *( s32 *)((char*)_spbuf32 + 420) = 3;
+    *( s32 *)((char*)_spbuf32 + 424) = 3;
+    *( s32 *)((char*)_spbuf32 + 428) = 4;
+    fn_80007024((char*)_spbuf32 + 0x250, &fn_1_29CD10, &fn_1_297E1C, 0xD0, 3);
     fn_1_29E8C4(arg0, arg1, &*(f32 *)((char *)_spbuf32 + 0), 1.0f, 1.0f, 0.0f, 0.0f);
     fn_80006FAC(&*( f32 *)((char*)_spbuf32 + 592), &fn_1_297E1C, 0xD0, 3);
 }

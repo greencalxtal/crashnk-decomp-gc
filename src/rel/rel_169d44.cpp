@@ -37,7 +37,7 @@ float fn_1_169D44(Entity* e, Replica* r, u32 now, float dist) {
     }
     if (dist < lbl_1_rodata_169D8)
         return lbl_1_rodata_169D0;
-    if (now - r->lastSent < 2000)
+    if (now - r->lastSent >= 2000)
         return lbl_1_rodata_169D0;
 
     float range2 = e->range * e->range;
@@ -46,7 +46,7 @@ float fn_1_169D44(Entity* e, Replica* r, u32 now, float dist) {
     float dx = e->pos[0] - r->pos[0];
     float dz = e->pos[2] - r->pos[2];
     float dy = e->pos[1] - r->pos[1];
-    float moved = dx * dx + dz * dz + dy * dy;
+    float moved = dx * dx + dy * dy + dz * dz;
     if (near >= lbl_1_rodata_169D0)
         near = lbl_1_rodata_169D0;
     moved /= falloff2;

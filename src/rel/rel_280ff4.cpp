@@ -37,15 +37,13 @@ struct Obj0 {
 };
 
 extern "C" {
-f32 fn_1_286F28(f32* a, f32* b, f32* c, f32 d, f32 e, f32 f, f32 g, f32 h,
-                f32 i, f32 j, f32 k, f32 l, f32 m, f32 n);
-void fn_1_2F1D44(void* out, void* m, void* v, void* a, void* b, f32 c, f32 d,
-                 f32 e, f32 f);
+f32 fn_1_286F28(f32* p, f32* tri, f32* out, unsigned char* flags);
+void fn_1_2F1D44(void* out, void* m, void* v);
 void fn_1_2F1DAC(void* out, void* m, void* v);
 }
 
-extern "C" f32 fn_1_280FF4(char* arg0, char* arg1, char* arg2, f32 farg0,
-                           f32 farg1) {
+extern "C" f32 fn_1_280FF4(char* arg0, char* arg1, char* arg2,
+                           unsigned char* flags, f32 farg0, f32 farg1) {
     f32 m0[12];
     f32 v1[4];
     f32 out[12];
@@ -60,9 +58,7 @@ extern "C" f32 fn_1_280FF4(char* arg0, char* arg1, char* arg2, f32 farg0,
     for (i = 0; i < 4; i++) {
         v1[i] = *(f32*)(arg1 + i * 4);
     }
-    t = fn_1_286F28(v1, m0, out, m0[10], m0[9], m0[8], m0[7], m0[6], m0[5],
-                    m0[4], m0[3], m0[2], m0[1], m0[0]) -
-        farg0;
+    t = fn_1_286F28(v1, m0, out, flags) - farg0;
     if (t < 0.00001f) {
         return -1.0f;
     }
@@ -102,6 +98,25 @@ extern "C" f32 fn_1_280FF4(char* arg0, char* arg1, char* arg2, f32 farg0,
     return t;
 }
 
+// Does either edge leaving vertex `from` point along the normal once rotated?
+static inline bool edgesFaceOut(Obj0* n, char* mtx, char* verts, u16 from,
+                                u16 to0, u16 to1) {
+    f32 d0[3], r0[4], d1[3], r1[4];
+    Vec4* a = (Vec4*)(verts + from * 0x10);
+    Vec4* b = (Vec4*)(verts + to0 * 0x10);
+    d0[0] = b->x - a->x;
+    d0[1] = b->y - a->y;
+    d0[2] = b->z - a->z;
+    fn_1_2F1D44(r0, mtx, d0);
+    b = (Vec4*)(verts + to1 * 0x10);
+    d1[0] = b->x - a->x;
+    d1[1] = b->y - a->y;
+    d1[2] = b->z - a->z;
+    fn_1_2F1D44(r1, mtx, d1);
+    return n->unk8 * r0[2] + (n->unk0 * r0[0] + n->unk4 * r0[1]) > 0.00001f ||
+           n->unk8 * r1[2] + (n->unk0 * r1[0] + n->unk4 * r1[1]) > 0.00001f;
+}
+
 extern "C" s32 fn_1_281338(void* arg0_, void* arg1_, void* arg2_, u8* arg3,
                            void* arg4_, void* arg5) {
     Obj0* arg0 = (Obj0*)arg0_;
@@ -115,9 +130,7 @@ extern "C" s32 fn_1_281338(void* arg0_, void* arg1_, void* arg2_, u8* arg3,
     Tri* temp_r28;
     void** var_r31;
     void** temp_r29;
-    f32 t0, t1;
-    f32 f5, f6, f7;
-    f32 a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10;
+    f32 p[4];
 
     temp_r3 = *arg3;
     temp_r0 = (s32)(signed char)temp_r3 & 3;
@@ -130,98 +143,23 @@ extern "C" s32 fn_1_281338(void* arg0_, void* arg1_, void* arg2_, u8* arg3,
         temp_r29 = (void**)((char*)arg4->data + arg4->count * 4);
         while (var_r31 != temp_r29) {
             temp_r28 = (Tri*)*var_r31;
-            t0 = temp_r28->unk0;
             if (arg1_ != temp_r28 &&
                 ((temp_r30 == temp_r28->unk0) || (temp_r30 == temp_r28->unk2) ||
                  (temp_r30 == temp_r28->unk4))) {
-                if (temp_r30 == temp_r28->unk0) {
-                    Vec4* v7 = (Vec4*)(arg2 + ((temp_r28->unk0 * 0x10) & 0xFFFF0));
-                    Vec4* v6 = (Vec4*)(arg2 + ((temp_r28->unk2 * 0x10) & 0xFFFF0));
-                    f32 f3 = v6->y;
-                    f32 f4 = v6->z - v7->z;
-                    f32 f1 = v6->x;
-                    f32 f2 = f3 - v7->y;
-                    a0 = f1 - v7->x;
-                    a1 = f2;
-                    a2 = f4;
-                    fn_1_2F1D44(&a3, arg5m, &a0, v6, v7, f1, f2, f3, f4);
-                    v7 = (Vec4*)(arg2 + ((temp_r28->unk0 * 0x10) & 0xFFFF0));
-                    v6 = (Vec4*)(arg2 + ((temp_r28->unk4 * 0x10) & 0xFFFF0));
-                    f3 = v6->y;
-                    f4 = v6->z - v7->z;
-                    f1 = v6->x;
-                    f2 = f3 - v7->y;
-                    a4 = f1 - v7->x;
-                    a5 = f2;
-                    a6 = f4;
-                    fn_1_2F1D44(&a7, arg5m, &a4, v6, v7, f1, f2, f3, f4);
-                    f5 = arg0->unk4;
-                    f6 = arg0->unk0;
-                    f7 = arg0->unk8;
-                    if ((((f7 * a6) + ((f6 * a3) + (f5 * a4))) > 0.00001f) ||
-                        (((f7 * a10) + ((f6 * a7) + (f5 * a8))) > 0.00001f)) {
-                        return 0;
-                    }
+                if (temp_r30 == temp_r28->unk0 &&
+                    edgesFaceOut(arg0, arg5m, arg2, temp_r28->unk0,
+                                 temp_r28->unk2, temp_r28->unk4)) {
+                    return 0;
                 }
-                t1 = temp_r28->unk2;
-                if (temp_r30 == t1) {
-                    Vec4* v6 = (Vec4*)(arg2 + (((u16)t1 * 0x10) & 0xFFFF0));
-                    Vec4* v5 = (Vec4*)(arg2 + ((temp_r28->unk0 * 0x10) & 0xFFFF0));
-                    f32 f3 = v5->y;
-                    f32 f4 = v5->z - v6->z;
-                    f32 f1 = v5->x;
-                    f32 f2 = f3 - v6->y;
-                    a0 = f1 - v6->x;
-                    a1 = f2;
-                    a2 = f4;
-                    fn_1_2F1D44(&a3, arg5m, &a0, v6, v5, f1, f2, f3, f4);
-                    Vec4* v7 = (Vec4*)(arg2 + ((temp_r28->unk2 * 0x10) & 0xFFFF0));
-                    Vec4* v6b = (Vec4*)(arg2 + ((temp_r28->unk4 * 0x10) & 0xFFFF0));
-                    f3 = v6b->y;
-                    f4 = v6b->z - v7->z;
-                    f1 = v6b->x;
-                    f2 = f3 - v7->y;
-                    a4 = f1 - v7->x;
-                    a5 = f2;
-                    a6 = f4;
-                    fn_1_2F1D44(&a7, arg5m, &a4, v6b, v7, f1, f2, f3, f4);
-                    f5 = arg0->unk4;
-                    f6 = arg0->unk0;
-                    f7 = arg0->unk8;
-                    if ((((f7 * a6) + ((f6 * a3) + (f5 * a4))) > 0.00001f) ||
-                        (((f7 * a10) + ((f6 * a7) + (f5 * a8))) > 0.00001f)) {
-                        return 0;
-                    }
+                if (temp_r30 == temp_r28->unk2 &&
+                    edgesFaceOut(arg0, arg5m, arg2, temp_r28->unk2,
+                                 temp_r28->unk0, temp_r28->unk4)) {
+                    return 0;
                 }
-                t1 = temp_r28->unk4;
-                if (temp_r30 == t1) {
-                    Vec4* v6 = (Vec4*)(arg2 + (((u16)t1 * 0x10) & 0xFFFF0));
-                    Vec4* v5 = (Vec4*)(arg2 + ((temp_r28->unk2 * 0x10) & 0xFFFF0));
-                    f32 f3 = v5->y;
-                    f32 f4 = v5->z - v6->z;
-                    f32 f1 = v5->x;
-                    f32 f2 = f3 - v6->y;
-                    a0 = f1 - v6->x;
-                    a1 = f2;
-                    a2 = f4;
-                    fn_1_2F1D44(&a3, arg5m, &a0, v6, v5, f1, f2, f3, f4);
-                    Vec4* v7 = (Vec4*)(arg2 + ((temp_r28->unk4 * 0x10) & 0xFFFF0));
-                    Vec4* v6b = (Vec4*)(arg2 + ((temp_r28->unk0 * 0x10) & 0xFFFF0));
-                    f3 = v6b->y;
-                    f4 = v6b->z - v7->z;
-                    f1 = v6b->x;
-                    f2 = f3 - v7->y;
-                    a4 = f1 - v7->x;
-                    a5 = f2;
-                    a6 = f4;
-                    fn_1_2F1D44(&a7, arg5m, &a4, v6b, v7, f1, f2, f3, f4);
-                    f5 = arg0->unk4;
-                    f6 = arg0->unk0;
-                    f7 = arg0->unk8;
-                    if ((((f7 * a6) + ((f6 * a3) + (f5 * a4))) > 0.00001f) ||
-                        (((f7 * a10) + ((f6 * a7) + (f5 * a8))) > 0.00001f)) {
-                        return 0;
-                    }
+                if (temp_r30 == temp_r28->unk4 &&
+                    edgesFaceOut(arg0, arg5m, arg2, temp_r28->unk4,
+                                 temp_r28->unk2, temp_r28->unk0)) {
+                    return 0;
                 }
             }
             var_r31++;
@@ -253,10 +191,10 @@ extern "C" s32 fn_1_281338(void* arg0_, void* arg1_, void* arg2_, u8* arg3,
                         v = (Vec4*)(arg2 + ((tri->unk4 * 0x10) & 0xFFFF0));
                     }
                 }
-                fn_1_2F1DAC(&a0, arg5m, v);
-                if ((((a2 - arg0->unk38) * arg0->unk8) +
-                     (((a0 - arg0->unk30) * arg0->unk0) +
-                      ((a1 - arg0->unk34) * arg0->unk4))) > 0.00001f) {
+                fn_1_2F1DAC(p, arg5m, v);
+                if ((((p[2] - arg0->unk38) * arg0->unk8) +
+                     (((p[0] - arg0->unk30) * arg0->unk0) +
+                      ((p[1] - arg0->unk34) * arg0->unk4))) > 0.00001f) {
                     return 0;
                 }
             }

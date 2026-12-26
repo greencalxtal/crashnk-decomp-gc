@@ -49,6 +49,9 @@ extern "C" s32 fn_1_7194C(s32 unused, void* self, u8 flag, s8 mode, s8 action) {
     s32 again;
 
     switch (action) {
+    case -1:
+        return 1;
+
     case 0:
         if (flag != 0) {
             S8(self, 0x1F) = -1;
@@ -249,8 +252,8 @@ extern "C" s32 fn_1_7194C(s32 unused, void* self, u8 flag, s8 mode, s8 action) {
                 case 1: {
                     s32 total = fn_1_6C2FC(self, 4);
                     f32 v = lbl_1_rodata_148B8 -
-                            (f32)(unsigned)(total - S32(self, 0x8)) /
-                                (f32)(unsigned)total;
+                            (f32)(s32)(total - S32(self, 0x8)) /
+                                (f32)total;
                     if (!(v >= lbl_1_rodata_148BC))
                         v = lbl_1_rodata_148BC;
                     fn_1_6C054(self, v);

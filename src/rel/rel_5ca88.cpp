@@ -128,14 +128,14 @@ extern "C" void fn_1_5CA88(void* self_, f32 amount) {
     if ((lean_on != 0 && *(f32*)B(*(void**)B(self, 0x8D0), 0x550) > 0.0f) ||
         (lean_on == 0 && *(u8*)B(src, 0x37) != 0)) {
         if (lean < 0.785f) {
-            f32 speed = (f32)*(s32*)B(*(void**)B(lbl_1_bss_84C0, 4), 8) / 1000.0f;
+            f32 speed = (f32)*(u32*)B(*(void**)B(lbl_1_bss_84C0, 4), 8) / 1000.0f;
             lean = (3.3647666f * speed) + lean;
             if (lean > 0.785f) lean = 0.785f;
             *(f32*)B(self, 0x964) = lean;
         }
         active = 1;
     } else if (lean < 0.2f) {
-        f32 speed = (f32)*(s32*)B(*(void**)B(lbl_1_bss_84C0, 4), 8) / 1000.0f;
+        f32 speed = (f32)*(u32*)B(*(void**)B(lbl_1_bss_84C0, 4), 8) / 1000.0f;
         lean = -((3.3647666f * speed) - lean);
         if (lean < 0.0f) lean = 0.0f;
         *(f32*)B(self, 0x964) = lean;
@@ -182,7 +182,7 @@ extern "C" void fn_1_5CA88(void* self_, f32 amount) {
     vec[2] = nz;
     fn_1_6C33C(*(void**)B(self, 0x3C), vec);
 
-    u8* obj = *(u8**)B(self, 0x3C);
+    u8* obj = **(u8***)B(self, 0x3C);
     f32 sp20[3];
     fn_800A6EFC(obj + 0x64, sp20);
     f32 w = *(f32*)B(obj, 0x114);
@@ -253,7 +253,7 @@ extern "C" void fn_1_5CDEC(void* self_) {
         if ((lean_on != 0 && *(u8*)B(*(void**)B(self, 0x8D0), 0x450) != 0) ||
             (lean_on == 0 && *(u8*)B(src, 0x2A) != 0)) {
             set_widget(w, 3, 0);
-        } else if (wanted == 0 && *(f32*)B(self, 0x964) == 0.2f) {
+        } else if (wanted == 0 && *(f32*)B(self, 0x964) >= 0.2f) {
             *(f32*)B(self, 0x964) = 0.0f;
             set_widget(w, 0xB, 0);
         } else {
@@ -277,7 +277,7 @@ extern "C" void fn_1_5CDEC(void* self_) {
                         *(s32*)B(self, 0x8B0) != -1) {
                         u8* e = (u8*)fn_1_4EDD8((void*)lbl_1_bss_12C5C, 0);
                         f32 frac = *(f32*)B(e, 8) / *(f32*)B(e, 0xC);
-                        if (frac == *(f32*)B(e, 0x44) && frac > 0.05f) r5 = 1;
+                        if (frac >= *(f32*)B(e, 0x44) && frac > 0.05f) r5 = 1;
                     }
                     if (r5 != 0) {
                         set_widget(w, 0xF, 0);

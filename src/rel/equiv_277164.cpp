@@ -6,7 +6,7 @@
 // low at +0x14) and a hidden return slot; the header sentinel is map+4.
 #include "rel/twins.h"
 
-typedef unsigned long long u64;
+typedef long long s64;
 
 struct Eq263250Node {
     Eq263250Node* left;   // 0x00
@@ -29,8 +29,8 @@ extern "C" void fn_1_277164(Eq263250Node** out, Eq263250Map* map, u32* key) {
     u32 kHi = key[0];
     u32 kLo = key[1];
     while (n != 0) {
-        u64 nk = ((u64)n->keyHi << 32) | n->keyLo;
-        u64 k = ((u64)kHi << 32) | kLo;
+        s64 nk = ((s64)n->keyHi << 32) | n->keyLo;
+        s64 k = ((s64)kHi << 32) | kLo;
         if (nk < k) {
             n = n->right;
         } else {
@@ -42,8 +42,8 @@ extern "C" void fn_1_277164(Eq263250Node** out, Eq263250Map* map, u32* key) {
         *out = sentinel;
         return;
     }
-    u64 pk = ((u64)parent->keyHi << 32) | parent->keyLo;
-    u64 k = ((u64)kHi << 32) | kLo;
+    s64 pk = ((s64)parent->keyHi << 32) | parent->keyLo;
+    s64 k = ((s64)kHi << 32) | kLo;
     if (k < pk) {
         *out = sentinel;
     } else {

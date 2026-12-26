@@ -46,7 +46,7 @@ u32 strlen(const char* s);
 void fn_1_2921A8(void* obj, int zero);
 s32 fn_1_2A6C20(void* item, void* key);
 void fn_1_231E50(Vec8* v, u32* pos, u32 n, u32* value);
-void* fn_1_97CE0(void* p);
+void* fn_1_97CE0(void* p, void* q);
 }
 
 static inline s32 findInWordList(char* list, void* key) {
@@ -216,7 +216,7 @@ extern "C" s32 fn_1_235D3C(void* arg0_, void* arg1_) {
             char* p = *(char**)(item + 0x10);
             while (p < *(char**)(item + 0x10) + *(s32*)(item + 0xC) * 8) {
                 if (*(void**)p == key) {
-                    p = (char*)fn_1_97CE0(item + 8);
+                    p = (char*)fn_1_97CE0(item + 8, p);
                 } else {
                     p += 8;
                 }

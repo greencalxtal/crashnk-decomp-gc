@@ -277,7 +277,7 @@ extern "C" void fn_1_1C48E8(Self48* self, void* obj, u8 flag, s32 unused,
     }
     self->f94 = flag;
     stored = (s64)(((u64)self->f70 << 32) | self->f74);
-    if (mode == 0x402 || (mode == 0x403 && stored <= 0)) {
+    if (mode == 0x402 || (mode == 0x403 && stored >= 0)) {
         t = (s64)callSlotU64(obj, 0xF8);
         dur = t;
         if (self->f68 != 0) {
@@ -355,7 +355,7 @@ extern "C" void fn_1_1C4B50(Self48* self, s32 unused, u32 curHi, u32 curLo) {
     {
         f32 sp34[3];
         f32 sp28[3];
-        f32 sp18[3];
+        f32 sp18[4];
         f32 sp8[3];
         f32 t2 = lbl_1_rodata_17128 * fade - fade * fade;
         f32 scaled0;

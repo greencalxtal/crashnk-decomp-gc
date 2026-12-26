@@ -13,7 +13,7 @@ struct Cont {
 };
 Elem* fn_1_235C98(Cont* c, int i);
 void fn_1_235AC0(Cont* c, int i);
-int fn_1_235D3C(void);
+int fn_1_235D3C(void* arg0, void* arg1);
 
 // removes the first element whose id (+0x94) equals id
 void fn_1_9EA80(Cont* c, unsigned id) {
@@ -26,8 +26,8 @@ void fn_1_9EA80(Cont* c, unsigned id) {
     }
 }
 
-void fn_1_9EAF4(Cont* c, int, int v) {
-    int i = fn_1_235D3C();
+void fn_1_9EAF4(Cont* c, int a2, int v) {
+    int i = fn_1_235D3C(c, (void*)a2);
     fn_1_235C98(c, i)->f98 = v;
 }
 }

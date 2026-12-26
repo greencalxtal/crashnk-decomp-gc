@@ -30,7 +30,7 @@ s32 fn_1_236C2C();
 void* fn_1_236CD0(s32 size, s32 align);
 void* fn_1_236D64(int size, int align);
 void fn_1_236F64(void* p, u32 size, int n);
-void fn_1_2372CC(void* obj);
+void fn_1_2372CC(void* obj, void* slot);
 void* fn_1_23624C();
 void* fn_1_237F48(void* ctx, void* str);
 void* fn_1_237F08(void* ctx, int ch);
@@ -60,7 +60,7 @@ void fn_1_2396A0(void* dst, void* src, s32 size);
                 *(u32*)(created + 0x10) = 0x80000000;                           \
             }                                                                   \
             lbl_1_bss_60EF0 = created;                                          \
-            fn_1_2372CC(created);                                               \
+            fn_1_2372CC(created, &lbl_1_bss_60EF0);                             \
         }                                                                       \
     } while (0)
 

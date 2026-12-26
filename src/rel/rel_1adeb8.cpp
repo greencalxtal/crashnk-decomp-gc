@@ -20,7 +20,7 @@ extern "C" {
 int memcmp(const void*, const void*, unsigned long);
 void fn_1_1B8E20(void* ptr);
 void fn_8014339C(s32, s32);
-s32 fn_801433C0();
+s32 fn_801433C0(s32);
 void* fn_1_1AED28(void* obj, s16 flags);
 
 bool fn_1_1ADEB8(s32 arg0, s32 arg1, s32 arg2) {
@@ -34,7 +34,7 @@ bool fn_1_1ADEF0(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 void fn_1_1ADF28(s32 arg0) {
-    for (s32 i = fn_801433C0() - 1; i >= 0; i--) {
+    for (s32 i = fn_801433C0(arg0) - 1; i >= 0; i--) {
         fn_8014339C(arg0, i);
     }
 }

@@ -20,7 +20,7 @@ extern void fn_1_169A54(void** out, void* list);
 extern u32 fn_1_16E18C(void* self, void* out, u32 len, void* pair, void* arg);
 extern void fn_1_16F29C(void* table, void* stream, void* pair);
 extern void fn_1_16F5EC(void* self, void* pair);
-extern void fn_1_173BA8(void* obj, void* stream);
+extern void fn_1_173BA8(void* obj, void* stream, void* socket, void* addr);
 extern void fn_1_1789D0(void* out);
 }
 
@@ -199,7 +199,7 @@ extern "C" void fn_1_1720E4(void* arg1, void* arg2, Rel171F98Stream* arg3stream,
             break;
         case 1:
             if (lbl_1_bss_49064->fC != 0) {
-                fn_1_173BA8(lbl_1_bss_49064->fC, arg3stream);
+                fn_1_173BA8(lbl_1_bss_49064->fC, arg3stream, arg2, pair);
                 arg3stream->f10 = 0;
                 arg3stream->fC = 0;
                 return;

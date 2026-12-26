@@ -108,7 +108,7 @@ extern "C" igS32 fn_8008EB08(EObj* self, void* a1, void* a2, void* a3,
                 igF32 d = fn_800A2648(a1, it._10 + list[off + 0] * it._14,
                                       it._10 + list[off + 2] * it._14,
                                       it._10 + list[off + 4] * it._14, a2, a3, a6);
-                if (d > zero && index > *pIndex) {
+                if (d >= zero && index > *pIndex) {
                     found = 1;
                     goto done;
                 }
@@ -120,7 +120,7 @@ extern "C" igS32 fn_8008EB08(EObj* self, void* a1, void* a2, void* a3,
                 igF32 d = fn_800A2648(a1, it._10 + off * it._14,
                                       it._10 + (off + 1) * it._14,
                                       it._10 + (off + 2) * it._14, a2, a3, a6);
-                if (d > zero && index > *pIndex) {
+                if (d >= zero && index > *pIndex) {
                     found = 1;
                     goto done;
                 }
@@ -148,7 +148,7 @@ extern "C" igS32 fn_8008EB08(EObj* self, void* a1, void* a2, void* a3,
                         d = fn_800A2648(a1, it._10 + list[i0] * it._14,
                                         it._10 + list[i1] * it._14,
                                         it._10 + list[i2] * it._14, a2, a3, a6);
-                    if (d > zero && exceeds(index, sub, pIndex, pSub)) {
+                    if (d >= zero && exceeds(index, sub, pIndex, pSub)) {
                         found = 1;
                         goto done;
                     }
@@ -175,7 +175,7 @@ extern "C" igS32 fn_8008EB08(EObj* self, void* a1, void* a2, void* a3,
                         d = fn_800A2648(a1, it._10 + i0 * it._14,
                                         it._10 + i2 * it._14,
                                         it._10 + i1 * it._14, a2, a3, a6);
-                    if (d > zero && exceeds(index, sub, pIndex, pSub)) {
+                    if (d >= zero && exceeds(index, sub, pIndex, pSub)) {
                         found = 1;
                         goto done;
                     }

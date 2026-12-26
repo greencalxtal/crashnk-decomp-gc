@@ -86,7 +86,7 @@ Rt* fn_800924F0(void* a);
 Rt* fn_8009A8B4(void* a);
 MidObj* fn_80097A64(void* a);
 Rt* fn_800CC6E4();
-void fn_80097578(void* a, s32 b);
+void fn_80097578(void* self, void* arg1, s32 index);
 Rt* fn_80098284();
 Rt* fn_8009A3FC(void* a);
 void fn_800A66FC(void* a);
@@ -164,7 +164,7 @@ extern "C" s32 fn_1_1F0EE8(SelfBD8* arg0, Rec10* arg1) {
                 MidObj* mid = fn_80097A64(created);
                 mid->f3C = 1;
                 var = (Rt*)mid;
-                fn_80097578(pool, 0);
+                fn_80097578(mid, pool, 0);
                 releaseRef(pool);
             } else {
                 releaseRef(pool);

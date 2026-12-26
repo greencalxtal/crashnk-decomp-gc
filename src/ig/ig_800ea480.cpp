@@ -7,7 +7,7 @@
 
 extern "C" {
 void fn_800D84A4(void* desc);
-void fn_800D8938(void);
+void fn_800D8938(void* self);
 void fn_800D8B44(void* self, void* v);
 void fn_800ADDB8(void);
 void fn_800AD50C(void);
@@ -170,7 +170,7 @@ extern "C" void fn_800EA770(void* self) {
 
 extern "C" void fn_800EA93C(void* self, void* v) {
     Self* s = (Self*)self;
-    fn_800D8938();
+    fn_800D8938(self);
     if (lbl_8023ADA8 == v) {
         fn_800D8B44(self, v);
     }

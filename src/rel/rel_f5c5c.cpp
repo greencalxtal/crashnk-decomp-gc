@@ -150,7 +150,7 @@ extern "C" void* fn_8009ACD8(void* pool);
 extern "C" void fn_8005B9F8(void* list, void* child);
 extern "C" void fn_80112E94(void* parent, void* child);
 extern "C" u32 fn_80046988(s32 size);
-extern "C" u32 fn_8004679C(void);
+extern "C" u32 fn_8004679C(u32 table);
 extern "C" void* fn_800468DC(u32 table, char* name);
 extern "C" void fn_80112030(void);
 extern "C" void fn_1_EFFB8(void* out, void* from, void* name, void* cls);
@@ -205,7 +205,7 @@ static inline void* internName(char* name) {
     if (lbl_802333A8 == 0) {
         u32 table = fn_80046988(0x10);
         if (table != 0)
-            table = fn_8004679C();
+            table = fn_8004679C(table);
         lbl_802333A8 = table;
     }
     return fn_800468DC(lbl_802333A8, name);

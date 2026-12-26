@@ -15,10 +15,10 @@ struct TwinObj0 {
     void* f0;               // 0x00
 };
 
-extern "C" void fn_1_13CA48();
+extern "C" void fn_1_13CA48(void* self);
 
 extern "C" TwinObj0* fn_1_13CA10(TwinObj0* s) {
     s->f0 = 0;
-    fn_1_13CA48();
+    fn_1_13CA48(s);
     return s;
 }

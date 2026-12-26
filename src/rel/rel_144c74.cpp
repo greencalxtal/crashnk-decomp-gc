@@ -10,8 +10,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" void fn_1_13A368(void*, void*);
+extern "C" void fn_1_13A368(void*, void*, void*);
 
 extern "C" void fn_1_144C74(void* a, void* b, void* c, void* d) {
-    fn_1_13A368(b, d);
+    fn_1_13A368(b, d, c);
 }

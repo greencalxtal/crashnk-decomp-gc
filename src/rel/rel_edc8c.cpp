@@ -13,10 +13,10 @@ struct Obj {
     char pad0[0x3C];
 };
 
-extern "C" void fn_1_ED088();
+extern "C" void fn_1_ED088(void* self);
 extern "C" void fn_1_ED1D4(void* self, void* p);
 
 extern "C" void fn_1_EDC8C(Obj* self) {
-    fn_1_ED088();
+    fn_1_ED088(self);
     fn_1_ED1D4(self, (char*)self + 0x3C);
 }

@@ -166,8 +166,8 @@ extern "C" void fn_1_10A750(void* out, void* a, void* b, s32 c, u32 d, u32 e, s3
     if (B(lbl_1_bss_4610, 0) != 0) {
         f3 = (lbl_1_rodata_15F38 - F(r31, 0xC)) - F(lbl_1_rodata_15EE0, 8);
     } else {
-        // retail folds 0x50 & 0 into the 2^31 magic word here; constant 2^31
-        f3 = ((f4 - 2147483648.0f) - F(r31, 0xC)) - F(lbl_1_rodata_15EE0, 8);
+        // retail also subtracts (flag ? 0x50 : 0), always 0 on this branch
+        f3 = (f4 - F(r31, 0xC)) - F(lbl_1_rodata_15EE0, 8);
     }
 
     f32 v[3];

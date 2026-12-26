@@ -29,7 +29,7 @@ extern "C" void fn_1_2698A4(void* arg0_, void* arg1_) {
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     *(u8*)(arg0 + 0x184) = 0;
-    u8 flag = (*(u8*)(*(char**)(arg1 + 0x18) + 0x18) & 0x40) != 0;
+    u8 flag = (*(u8*)(*(char**)(arg1 + 0x18) + 0x18) & 0x80) != 0;
     u32 heavyTarget = (u32)*(void**)(arg1 + 0x18);
     if (flag != 0) {
     {

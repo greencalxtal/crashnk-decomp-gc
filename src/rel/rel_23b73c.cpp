@@ -35,7 +35,7 @@ void fn_1_237C94(void* stream, f32* out);
 void fn_1_23BD40(void* obj, s32 n);
 void fn_1_23C1B8(void* obj, s32 n);
 void fn_1_23BDB0(void* obj, void* ptr, int one, void* shorts, s16 a, s16 b, s16 c);
-void fn_1_2ED7D4(void* obj, void* buf);
+void fn_1_2ED7D4(void* obj, void* buf, s32 n);
 void fn_1_2ED510(void* obj, void* buf, s32 n);
 void fn_1_23C304(void* obj, int zero);
 void fn_1_1DAA48(void* obj, int zero);
@@ -43,7 +43,7 @@ void fn_1_1DAA48(void* obj, int zero);
 
 extern "C" s32 fn_1_23B73C(void* arg0_, s32 arg1, f32 f28) {
     char* arg0 = (char*)arg0_;
-    void* streamObj[2];
+    void* streamObj[5];
     fn_1_237DCC(streamObj, arg0_);
     if (fn_1_2375F4(streamObj) == 0) {
         void* ctx = fn_1_237F48((char*)fn_1_23624C() + 0x18, arg0_);
@@ -74,6 +74,12 @@ extern "C" s32 fn_1_23B73C(void* arg0_, s32 arg1, f32 f28) {
     return result;
 }
 
+struct Vec {
+    s32 cap;
+    s32 size;
+    void* data;
+};
+
 struct TriShorts {
     s16 a;
     s16 b;
@@ -88,15 +94,11 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
     if (created != 0) {
         obj31 = fn_1_2EDBD8(created);
     }
-    s32 local4C = 0;
-    void* local50 = 0;
-    s32 local54 = 0;
-    s32 local40 = 0;
-    s32 local44 = 0;
-    void* local48 = 0;
+    Vec points = {0, 0, 0};
+    Vec tris = {0, 0, 0};
     s32 count14 = 0;
     fn_1_237C30(stream, &count14);
-    fn_1_23BD40(&local4C, count14);
+    fn_1_23BD40(&points, count14);
     f32* scale = (f32*)arg1;
     f32 scaleX = scale[0];
     f32 scaleY = scale[1];
@@ -108,7 +110,7 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
         fn_1_237C94(stream, &v[0]);
         fn_1_237C94(stream, &v[1]);
         fn_1_237C94(stream, &v[2]);
-        char* entry = (char*)local54 + off;
+        char* entry = (char*)points.data + off;
         *(f32*)(entry + 0) = v[0] * scaleX;
         *(f32*)(entry + 4) = v[1] * scaleY;
         *(f32*)(entry + 8) = v[2] * scaleZ;
@@ -116,10 +118,10 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
         i++;
         off += 0x10;
     }
-    fn_1_2ED7D4(obj31, (void*)local54);
+    fn_1_2ED7D4(obj31, (void*)points.data, count14);
     s32 count10 = 0;
     fn_1_237C30(stream, &count10);
-    fn_1_23C1B8(&local40, count10);
+    fn_1_23C1B8(&tris, count10);
     s32 j = 0;
     while (j < count10) {
         s32 innerCount = 0;
@@ -136,7 +138,7 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
             shorts.a = shortA;
             shorts.b = shortB;
             shorts.c = shortC;
-            fn_1_23BDB0(&local40, (char*)local48 + local44 * 6, 1, &shorts, shortC,
+            fn_1_23BDB0(&tris, (char*)tris.data + tris.size * 6, 1, &shorts, shortC,
                         shortB, shortB);
             k++;
             shortA = shortB;
@@ -144,7 +146,7 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
         }
         j++;
     }
-    fn_1_2ED510(obj31, local48, local44);
-    fn_1_23C304(&local40, 0);
-    fn_1_1DAA48(&local4C, 0);
+    fn_1_2ED510(obj31, tris.data, tris.size);
+    fn_1_23C304(&tris, 0);
+    fn_1_1DAA48(&points, 0);
 }

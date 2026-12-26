@@ -41,7 +41,7 @@ s32 fn_1_2528A4(void* p);
 s32 fn_1_252774(void* p);
 void fn_1_252910(void* out, s32 tag, s32 zero);
 void fn_1_2528AC(void* p, s32 minus1);
-void* fn_1_256BC8(void* self, f64 val);
+void* fn_1_256BC8(void* self, f32 val);
 f64 fn_80082188(f32 x);
 }
 
@@ -222,17 +222,17 @@ extern "C" void* fn_1_256704(void* arg0, void* arg1_) {
         vecB[2] = 0.0f;
         vec = vecB;
     }
-    fn_1_256BC8(arg0, (f64)head);
-    fn_1_256BC8(arg0, (f64)vec[0]);
-    fn_1_256BC8(arg0, (f64)vec[1]);
-    fn_1_256BC8(arg0, (f64)vec[2]);
+    fn_1_256BC8(arg0, head);
+    fn_1_256BC8(arg0, vec[0]);
+    fn_1_256BC8(arg0, vec[1]);
+    fn_1_256BC8(arg0, vec[2]);
     return arg0;
 }
 
 extern "C" s32 fn_1_256920(s32 arg0, void* arg1_) {
     char* arg1 = (char*)arg1_;
-    void* p = fn_1_256BC8((void*)arg0, (f64)*(f32*)(arg1 + 0));
-    p = fn_1_256BC8(p, (f64)*(f32*)(arg1 + 4));
-    fn_1_256BC8(p, (f64)*(f32*)(arg1 + 8));
+    void* p = fn_1_256BC8((void*)arg0, *(f32*)(arg1 + 0));
+    p = fn_1_256BC8(p, *(f32*)(arg1 + 4));
+    fn_1_256BC8(p, *(f32*)(arg1 + 8));
     return arg0;
 }

@@ -208,7 +208,7 @@ void fn_1_C009C(SelfC00* self) {
         VecC00 m;
         SubC00* s;
         fn_800AD840(&m, &lbl_1_bss_2EE40.f584, &lbl_1_bss_2EE40.f594,
-                    (f32)self->f18 / (f32)lbl_1_bss_2EE40.f5A0);
+                    (f32)self->f18 / (f32)(s32)lbl_1_bss_2EE40.f5A0);
         s = (SubC00*)in->f38->target;
         s->fEC = m.x;
         s->fF0 = m.y;

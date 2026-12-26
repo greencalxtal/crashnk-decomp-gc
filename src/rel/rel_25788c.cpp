@@ -34,7 +34,7 @@ void fn_1_2F1D44(void* out, void* a, void* b);
 extern "C" void fn_1_25788C(void* arg0_) {
     char* arg0 = (char*)arg0_;
     char* temp = *(char**)(arg0 + 0x1C);
-    f32 local50[4];
+    f32 local50[12];
     f32 local40[4];
     f32 local20[3];
     f32 local30[4];

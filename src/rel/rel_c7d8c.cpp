@@ -24,10 +24,10 @@ extern "C" {
 extern char lbl_1_data_116C8;
 extern char lbl_1_data_11930;
 extern void* lbl_1_bss_3ECF0;
-void fn_1_C2D88(void*);
+void fn_1_C2D88(void*, void*, unsigned short);
 
-Obj* fn_1_C7D8C(Obj* self) {
-    fn_1_C2D88(self);
+Obj* fn_1_C7D8C(Obj* self, void* owner, unsigned short flags) {
+    fn_1_C2D88(self, owner, flags);
     self->unk4 = &lbl_1_data_116C8;
     self->unk4 = &lbl_1_data_11930;
     self->unk40 = *(f32*)((char*)lbl_1_bss_3ECF0 + 80);

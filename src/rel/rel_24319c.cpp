@@ -4,13 +4,13 @@
 extern char lbl_1_data_34AA8[];
 
 extern "C" {
-void* fn_1_24319C(void* arg0);
-void fn_1_23FCA0(void* arg0);
+void* fn_1_24319C(void* arg0, void* arg1);
+void fn_1_23FCA0(void* arg0, void* arg1);
 }
 
-extern "C" void* fn_1_24319C(void* arg0_) {
+extern "C" void* fn_1_24319C(void* arg0_, void* arg1) {
     char* arg0 = (char*)arg0_;
-    fn_1_23FCA0(arg0_);
+    fn_1_23FCA0(arg0_, arg1);
     *(void**)(arg0 + 0) = lbl_1_data_34AA8;
     *(void**)(arg0 + 0xF4) = 0;
     *(void**)(arg0 + 0xF8) = 0;

@@ -22,10 +22,10 @@ struct Obj {
 
 extern "C" {
 extern char lbl_1_data_117C0[];
-void fn_1_C2D88(void*);
+void fn_1_C2D88(void* self, void* owner, unsigned long flags);
 
-Obj* fn_1_C58E4(Obj* self) {
-    fn_1_C2D88(self);
+Obj* fn_1_C58E4(Obj* self, void* owner, unsigned long arg) {
+    fn_1_C2D88(self, owner, arg);
     self->unk4 = lbl_1_data_117C0;
     self->unk40 = 0;
     return self;

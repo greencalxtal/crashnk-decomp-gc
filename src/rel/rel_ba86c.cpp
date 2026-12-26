@@ -43,7 +43,7 @@ struct Mtx {
 
 struct Sub70 {
     u8 pad0[0x2C];
-    Mtx* f2C;
+    Mtx** f2C;
 };
 
 struct TimerHolder {
@@ -120,13 +120,13 @@ extern "C" int fn_1_BA86C(Self* self) {
     if (self->bB8) {
         f32 range = eng->f4B8 - eng->f4BC;
         f32 ratio = (self->f90 - eng->f4BC) / range;
-        f32 frac = (f32)timer->f8 / lbl_1_rodata_15254;
-        Mtx* mtx = ((Sub70*)self->f70)->f2C;
+        f32 frac = (f32)(s32)timer->f8 / lbl_1_rodata_15254;
+        Mtx* mtx = *((Sub70*)self->f70)->f2C;
         f32 qx = mtx->f20, qy = mtx->f24, qz = mtx->f28, qw = mtx->f2C;
         f32 angle =
-            frac * ((-ratio) * eng->f4D8 +
-                    (self->b44 ? eng->f4C8 : eng->f4C0)) *
-            self->fB0;
+            frac * (((-ratio) * eng->f4D8 +
+                     (self->b44 ? eng->f4C8 : eng->f4C0)) *
+                    self->fB0);
         angle *= lbl_1_rodata_1524C;
         f32 mtxBuf[16];
         fn_800A66FC(mtxBuf);

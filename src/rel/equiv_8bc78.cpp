@@ -41,13 +41,13 @@ extern "C" void fn_1_37C78(void*, void*);
 extern "C" void fn_1_8B78C(void*, void*);
 extern "C" void fn_1_8CA08(void*);
 extern "C" void fn_1_8D224(void*);
-extern "C" s32 fn_1_232BAC(void*, void*, void*, s32, s32);
+extern "C" u8 fn_1_232BAC(void*, void*, void*, s32, s32);
 extern "C" void fn_1_8C9C8(void*, s32, s32);
 extern "C" void fn_1_8D698(void*, f32);
 extern "C" void fn_1_8D960(void*, f32);
 extern "C" void fn_1_8DD48(void*, f32);
 extern "C" void fn_1_8DE90(void*, f32);
-extern "C" s32 fn_8005A5AC(void*, void*);
+extern "C" u8 fn_8005A5AC(void*, void*);
 extern "C" void fn_1_197278(void*, s32, void*, void*);
 extern "C" void fn_1_92BC4(void*, void*, f32, f32);
 extern "C" void fn_1_931CC(void*, f32);
@@ -81,7 +81,6 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
             len = 0.0f;
         }
         u8* body = *(u8**)PTR(self, 0x2C);
-        body = *(u8**)body;
         f32 dx = F32(body, 0x40) - F32(self, 0x3D0);
         f32 dy = F32(body, 0x44) - F32(self, 0x3D4);
         f32 dz = F32(body, 0x48) - F32(self, 0x3D8);
@@ -92,14 +91,14 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
             }
             f32 t = dot / len;
             u8* body2 = *(u8**)PTR(self, 0x2C);
-            body2 = *(u8**)body2;
-            u8* col = *(u8**)PTR(body2, 0x94);
+            u8* col = (u8*)PTR(body2, 0x94);
             f32 k = lbl_1_rodata_14AD4 * F32(col, 0x1B0) * t;
-            f32 push[3];
+            f32 push[4];
             push[0] = F32(self, 0x3B0) * k;
             push[1] = F32(self, 0x3B4) * k;
             push[2] = F32(self, 0x3B8) * k;
-            fn_1_2E9D8(col, push);
+            push[3] = F32(self, 0x3BC);
+            fn_1_2E9D8(body2, push);
         }
         F32(self, 0x3B0) = lbl_1_bss_68C50[0];
         F32(self, 0x3B4) = lbl_1_bss_68C50[1];
@@ -131,9 +130,8 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
         F32(self, 0x528) += dt;
         if (F32(self, 0x528) > lbl_1_rodata_14B00) {
             u8* body = *(u8**)PTR(self, 0x2C);
-            body = *(u8**)body;
             f32 k = lbl_1_rodata_14B04;
-            u8* col = *(u8**)PTR(body, 0x94);
+            u8* col = (u8*)PTR(body, 0x94);
             f32 va[4];
             va[0] = F32(col, 0x30);
             va[1] = F32(col, 0x34);
@@ -143,7 +141,7 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
             vb[0] = F32(body, 0x20) * k + F32(col, 0x30);
             vb[1] = F32(body, 0x24) * k + F32(col, 0x34);
             vb[2] = F32(body, 0x28) * k + F32(col, 0x38);
-            vb[3] = F32(col, 0x3C);
+            vb[3] = F32(body, 0x2C);
             if (!fn_1_232BAC(PTR(lbl_1_bss_60E68, 0x74), va, vb, 0, 0)) {
                 F32(self, 0x528) = lbl_1_rodata_14AD0;
                 U8(self, 0x505) = 0;
@@ -158,19 +156,18 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
     fn_1_8B78C(*(void**)PTR(self, 0x2C), lbl_1_bss_68C50);
     f32 ground[4];
     if (U8(self, 0x428) && S32(self, 0x464) != -1 && S32(self, 0x46C) != -1) {
-        u8* list = *(u8**)PTR(PTR(self, 0xAC), 0x8);
-        list = *(u8**)PTR(list, 0x10);
+        u8* list = (u8*)PTR(PTR(PTR(self, 0xAC), 0x8), 0x10);
         u8* ent = *(u8**)(list + S32(self, 0x464) * 4);
         if (ent != 0 && !fn_8005A5AC(ent, lbl_1_bss_4A10C)) {
             ent = 0;
         }
         u8* body = *(u8**)PTR(self, 0x2C);
-        body = *(u8**)body;
+        u8* col = (u8*)PTR(body, 0x94);
         f32 probe[4];
-        probe[0] = F32(body, 0x30);
-        probe[1] = F32(body, 0x34);
-        probe[2] = F32(body, 0x38);
-        probe[3] = F32(body, 0x3C);
+        probe[0] = F32(col, 0x30);
+        probe[1] = F32(col, 0x34);
+        probe[2] = F32(col, 0x38);
+        probe[3] = F32(col, 0x3C);
         fn_1_197278(ent, S32(self, 0x46C), probe, ground);
         f32 c = lbl_1_rodata_14AD4;
         ground[0] = ground[0] * c;
@@ -183,10 +180,9 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
         ground[2] = F32(self, 0x418);
         ground[3] = F32(self, 0x41C);
     }
-    fn_1_92BC4(self, ground, lbl_1_rodata_14B08, dt);
+    fn_1_92BC4(self, ground, dt, lbl_1_rodata_14B08);
     if (U8(self, 0x428)) {
         u8* body = *(u8**)PTR(self, 0x2C);
-        body = *(u8**)body;
         f32 f4 = F32(body, 0x44);
         f32 f1 = f4 * F32(body, 0x14);
         f32 f3 = f4 * F32(body, 0x34);
@@ -204,7 +200,6 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
         F32(self, 0x42C) = f4;
     } else {
         u8* body = *(u8**)PTR(self, 0x2C);
-        body = *(u8**)body;
         f32 f2 = F32(body, 0x40);
         f32 f1 = F32(body, 0x44);
         f2 = f2 * f2;
@@ -215,7 +210,7 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
         }
         F32(self, 0x42C) = f4;
     }
-    if (!(F32(self, 0x42C) > 0.0f)) {
+    if (F32(self, 0x42C) <= lbl_1_rodata_14B08) {
         F32(self, 0x54C) += dt;
     } else if (F32(self, 0x3EC) > 0.0f) {
         F32(self, 0x54C) = lbl_1_rodata_14AD0;
@@ -236,12 +231,11 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
         f32 z = F32(self, 0x3B8);
         if (x * x + y * y + z * z > 0.0f) {
             u8* body = *(u8**)PTR(self, 0x2C);
-            body = *(u8**)body;
             F32(self, 0x3D0) = F32(body, 0x40);
             F32(self, 0x3D4) = F32(body, 0x44);
             F32(self, 0x3D8) = F32(body, 0x48);
             F32(self, 0x3DC) = F32(body, 0x4C);
-            u8* col = *(u8**)PTR(body, 0x94);
+            u8* col = (u8*)PTR(body, 0x94);
             f32 s = lbl_1_rodata_14AF8 / F32(col, 0x1B0);
             f32 px = F32(col, 0x80) * s;
             f32 py = F32(col, 0x84) * s;
@@ -255,7 +249,7 @@ extern "C" void fn_1_8BC78(void* self, f32 dt) {
             n[1] = F32(self, 0x3B4) * scale;
             n[2] = F32(self, 0x3B8) * scale;
             n[3] = F32(self, 0x3BC);
-            fn_1_2E9D8(col, n);
+            fn_1_2E9D8(body, n);
         }
     }
     U8(self, 0x402) = 0;

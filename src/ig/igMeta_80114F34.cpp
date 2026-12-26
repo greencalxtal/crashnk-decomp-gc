@@ -4,7 +4,7 @@
 #include "ig/ig_object.h"
 
 extern "C" igObject* lbl_80240930;
-extern "C" void fn_80135F80();
+extern "C" void fn_80135F80(void* self, igU8 flag);
 
 struct S {
     char _00[0x1C];
@@ -12,7 +12,7 @@ struct S {
 };
 
 extern "C" void fn_80114F34(S* self, igU8 flag) {
-    fn_80135F80();
+    fn_80135F80(self, flag);
     if (flag == 0) {
         igObject* p = lbl_80240930;
         if (p)

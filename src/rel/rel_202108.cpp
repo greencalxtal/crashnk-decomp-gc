@@ -208,7 +208,7 @@ static inline void releaseRef(Rt* o) {
 
 static inline f32 rand01() {
     u32 v = ((Vt2C*)*(void***)lbl_1_bss_5B9FC)->slot2C(lbl_1_bss_5B9FC);
-    return (f32)(((double)v - lbl_1_rodata_175F0) / (double)lbl_1_rodata_175E8);
+    return (f32)(s32)v / 2147483648.0f;
 }
 
 static inline void call74(Rt* o, s32 a) { ((Vt74*)o->vt)->slot74(o, a); }

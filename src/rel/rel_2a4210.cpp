@@ -26,12 +26,12 @@ void fn_1_2A45E4(void *arg0, void *arg1, void *arg2, void *arg3);
 void fn_1_236D24(void *p);
 void fn_1_236F64(void *self, unsigned index, int flags);
 void fn_1_2574E0(void* arg0_, u32 arg1, s32 arg2);
-s32 fn_1_2A4A60();
+s32 fn_1_2A4A60(void* self);
 s32 fn_1_2A4ABC(void *, s32);
 s32 fn_1_2A5008(void *, void *);
 
 void * fn_1_2A4210(void *arg0) {
-    fn_1_2A4A60();
+    fn_1_2A4A60(arg0);
     *(void**)((char*)(arg0)  + 0x0) = &lbl_1_data_37B44;
     *(u32*)((char*)(arg0)  + 0x2c) = 0;
     *(u32*)((char*)(arg0)  + 0x30) = 0;

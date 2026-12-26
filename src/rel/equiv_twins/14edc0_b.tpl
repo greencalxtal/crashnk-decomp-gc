@@ -35,6 +35,7 @@ struct Eq14EDC0Self {
 struct Eq14EDC0Inner {
     u8 pad0[0x17];
     u8 f17;                     // 0x17
+    u8 pad18[4];
     void* f1C;                  // 0x1C
     u8 pad20[0x2C];
     u32 f4C;                    // 0x4C

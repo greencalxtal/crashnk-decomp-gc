@@ -790,16 +790,8 @@ block_4:
     }
 }
 void fn_1_299B2C(void *arg0, void*arg1, void *arg2, f32 farg0, f32 farg1) {
+    struct { f32 sp38; f32 sp3C; f32 sp40; f32 sp44; } at38; // contiguous in retail, read through its address
     f32 _cspbuf32[25];
-    f32 sp44;
-    f32 sp40;
-    f32 sp3C;
-    f32 sp38;
-    s32 sp30;
-    s32 sp2C;
-    f32 sp18;
-    s32 sp10;
-    s32 spC;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f1;
@@ -857,20 +849,20 @@ void fn_1_299B2C(void *arg0, void*arg1, void *arg2, f32 farg0, f32 farg1) {
             *(f32 *)((char *)temp_r29 + temp_r0_4) = *(f32 *)((char *)temp_r29 + temp_r0_4) + (temp_f5_2 + ((temp_f4_2 * *(f32*)((char*)(temp_r30)  + 0x68)) + temp_f0_2));
         } while (var_r4_2 >= 0);
     }
-    *( void* *)((char*)_cspbuf32 + 32) = &sp38;
-    sp2C = 4;
-    sp30 = 4;
+    *( void* *)((char*)_cspbuf32 + 32) = &at38.sp38;
+    ((s32*)_cspbuf32)[9] = 4;
+    ((s32*)_cspbuf32)[10] = 4;
     temp_f4_3 = -1.0f * *(f32*)((char*)(arg0)  + 0x1c);
     temp_f3 = *(f32*)((char*)(arg0)  + 0x18) * farg0;
     temp_f2 = temp_f4_3 * farg1;
-    sp44 = (*(f32*)((char*)(arg2)  + 0x1c) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0xc));
-    sp40 = (*(f32*)((char*)(arg2)  + 0x18) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0x8));
-    sp3C = (*(f32*)((char*)(arg2)  + 0x14) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0x4));
+    at38.sp44 = (*(f32*)((char*)(arg2)  + 0x1c) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0xc));
+    at38.sp40 = (*(f32*)((char*)(arg2)  + 0x18) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0x8));
+    at38.sp3C = (*(f32*)((char*)(arg2)  + 0x14) * temp_f3) + (temp_f2 * *(f32*)((char*)(temp_r29)  + 0x4));
     temp_f1 = *(f32*)((char*)(arg2)  + 0x10);
-    *( void* *)((char*)_cspbuf32 + 0) = &sp18;
-    spC = 4;
-    sp10 = 4;
-    sp38 = (temp_f1 * temp_f3) + (temp_f2 * *(f32*)((char*)(arg2)  + 0x20));
+    *( void* *)((char*)_cspbuf32 + 0) = _cspbuf32 + 4;
+    ((s32*)_cspbuf32)[1] = 4;
+    ((s32*)_cspbuf32)[2] = 4;
+    at38.sp38 = (temp_f1 * temp_f3) + (temp_f2 * *(f32*)((char*)(arg2)  + 0x20));
     fn_1_299EAC((f32 *)((char *)temp_r29 + 0x210), (f32 **)(&*(void **)((char *)_cspbuf32 + 32)), (f32 **)(&*(void **)((char *)_cspbuf32 + 0)), &lbl_1_rodata_1B4F4, 4, temp_f1, temp_f2, temp_f3, temp_f4_3);
     fn_1_2A129C(temp_r31, (void *)((char *)temp_r29 + 0x260), (void *)(*(u32 *)((char *)_cspbuf32 + 0)));
     fn_1_2A129C(temp_r30, (void *)((char *)temp_r29 + 0x26C), (void *)(*(u32 *)((char *)_cspbuf32 + 0)));
