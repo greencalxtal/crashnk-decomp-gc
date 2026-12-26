@@ -26,20 +26,39 @@ struct Node {
     Node* prev; // 0x4
 };
 
-struct Obj {
-    void* field00; // 0x00
-    void* field04; // 0x04
-    char pad08[0x15C];
-    Node* field164; // 0x164
+// allocator-like object: slot 0x2C frees a block
+struct Heap {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void release(void* p); // 0x2C
 };
 
 struct ListOwner {
-    Node* field00; // 0x00
+    Heap* field00; // 0x00
     Node* field04; // 0x04
     Node* field08; // 0x08
     Node* field0C; // 0x0C
     char pad10[0x4];
     int field14; // 0x14
+};
+
+struct ListWrap {
+    Heap* field00;      // 0x0
+    ListOwner* field04; // 0x4
+};
+
+struct Obj {
+    Heap* field00; // 0x00
+    void* field04; // 0x04
+    char pad08[0x15C];
+    ListWrap* field164; // 0x164
 };
 
 extern "C" {
@@ -49,69 +68,73 @@ extern u8 lbl_1_bss_B838;
 void fn_1_A5B0(void* p, int value);
 void fn_1_38700(void);
 void fn_1_38944(void* self);
-void fn_1_26994(Node** out, ListOwner* list);
-void fn_1_269A0(Node** out, ListOwner* list);
+void fn_1_26994(Node** out, ListOwner* list); // begin
+void fn_1_269A0(Node** out, ListOwner* list); // end
 void fn_80006E00(void* p);
 
-static void virtual2C(void* obj, void* arg) {
-    void** vt = *(void***)obj;
-    ((void (*)(void*, void*))vt[0x2C / 4])(obj, arg);
+static inline Node* listBegin(ListOwner* l) {
+    Node* it;
+    fn_1_26994(&it, l);
+    return it;
+}
+
+static inline Node* listEnd(ListOwner* l) {
+    Node* it;
+    fn_1_269A0(&it, l);
+    return it;
+}
+
+// unlink n and put it on the list's free chain (head at field0C)
+static inline void listErase(ListOwner* l, Node* n) {
+    if (n == l->field08)
+        l->field08 = n->next;
+    n->next->prev = n->prev;
+    n->prev->next = n->next;
+    n->next = l->field0C;
+    n->prev = l->field0C->prev;
+    l->field0C->prev->next = n;
+    l->field0C->prev = n;
+    l->field0C = n;
+    l->field14--;
 }
 
 Obj* fn_1_38770(Obj* self, s16 freeIt) {
-    if (self == 0)
-        return self;
-
-    lbl_1_bss_B838 = 0;
-    if (lbl_1_bss_28B0 != 0) {
-        void* inner = *(void**)((char*)lbl_1_bss_28B0 + 0x44);
-        fn_1_A5B0(lbl_1_bss_28B0, -1);
-        virtual2C(inner, lbl_1_bss_28B0);
-        lbl_1_bss_28B0 = 0;
-    }
-
-    fn_1_38700();
-    fn_1_38944(self);
-
-    {
-        // retail frees wrap and owner even when they are null
-        ListOwner* wrap = (ListOwner*)self->field164;
-        if (wrap != 0) {
-            ListOwner* owner = (ListOwner*)wrap->field04;
-            if (owner != 0) {
-                Node* it;
-                Node* end;
-
-                fn_1_26994(&it, owner);
-                for (;;) {
-                    fn_1_269A0(&end, owner);
-                    if (it == end)
-                        break;
-                    {
-                        Node* next = it->next;
-                        if (it == owner->field08)
-                            owner->field08 = next;
-                        it->prev->next = it->next;
-                        it->next->prev = it->prev;
-                        it->next = owner->field0C;
-                        it->prev = owner->field0C->prev;
-                        owner->field0C->prev->next = it;
-                        owner->field0C->prev = it;
-                        owner->field0C = it;
-                        owner->field14--;
-                        it = next;
-                    }
-                }
-                virtual2C(owner->field00, owner->field04);
-            }
-            virtual2C(owner->field00, owner);
+    if (self != 0) {
+        lbl_1_bss_B838 = 0;
+        if (lbl_1_bss_28B0 != 0) {
+            Heap* inner = *(Heap**)((char*)lbl_1_bss_28B0 + 0x44);
+            fn_1_A5B0(lbl_1_bss_28B0, -1);
+            inner->release(lbl_1_bss_28B0);
+            lbl_1_bss_28B0 = 0;
         }
-        virtual2C(wrap->field00, wrap);
-    }
 
-    virtual2C(self->field00, self->field04);
-    if (freeIt > 0)
-        fn_80006E00(self);
+        fn_1_38700();
+        fn_1_38944(self);
+
+        // retail frees wrap and owner even when they are null
+        ListWrap* wrap = self->field164;
+        if (wrap != 0) {
+            ListOwner* owner = wrap->field04;
+            if (owner != 0) {
+                Node* end;
+                Node* it = listBegin(owner);
+                while (fn_1_269A0(&end, owner), it != end) {
+                    if (it == listEnd(owner))
+                        continue; // back to the loop test, as retail
+                    Node* n = it;
+                    it = it->next;
+                    listErase(owner, n);
+                }
+                owner->field00->release(owner->field04);
+            }
+            owner->field00->release(owner);
+        }
+        wrap->field00->release(wrap);
+
+        self->field00->release(self->field04);
+        if (freeIt > 0)
+            fn_80006E00(self);
+    }
     return self;
 }
 } // extern "C"
