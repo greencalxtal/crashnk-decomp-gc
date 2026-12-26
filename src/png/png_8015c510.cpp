@@ -497,17 +497,17 @@ void fn_8015D7E4(png_structp png, png_infop info, u32 length) {
     u32 intent;
     int i;
 
+    /* Retail: a missing IHDR or PLTE warns and goes straight to the length
+     * check, skipping the duplicate test (png_error returns in the harness). */
     if (!(png->mode & PNG_HAVE_IHDR)) {
         png_error(png, "Missing IHDR before sRGB");
     } else if (png->mode & PNG_HAVE_IDAT) {
         png_warning(png, "Invalid sRGB after IDAT");
         png_crc_finish(png, length);
         return;
-    }
-    if (png->mode & PNG_HAVE_PLTE) {
+    } else if (png->mode & PNG_HAVE_PLTE) {
         png_warning(png, "Out of place sRGB chunk");
-    }
-    if (info != 0 && (info->valid & PNG_INFO_sRGB)) {
+    } else if (info != 0 && (info->valid & PNG_INFO_sRGB)) {
         png_warning(png, "Duplicate sRGB chunk");
         png_crc_finish(png, length);
         return;
