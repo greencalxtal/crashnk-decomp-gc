@@ -84,6 +84,7 @@ cmake --build build/port-vita -j
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
 | `tools/gen_data.py` | `.data`/`.rodata` objects from the user's `main.dol`/`main.rel`, big-endian converted, pointers relocated by symbol |
 | `tools/gen_stubs.py` | trap stubs for every undefined symbol, generated after compiling |
+| `tools/gc_assets.py` | lists, checks and extracts `assets.gfc`/`assets.gob` from the image into `build/assets/`; self-check in `tools/test_gc_assets.py` |
 
 Generated, under the build directory (`build/` is gitignored): `gen/sources.cmake`
 (the list), `gen/report.txt` (compiled / shimmed / pending / replaced),
@@ -214,12 +215,65 @@ code is not enough yet. The fifth pass loaded the game data the units reference
 directory, replaced the retail MSL heap with the host libc, and added the
 engine-context stage before the meta registry ones.
 
+## Assets (P2)
+
+```sh
+python3 port/tools/gc_assets.py [ISO] [--list]   # default image: as scripts/extract_iso.py
+python3 port/tools/test_gc_assets.py             # self-check on synthetic data
+```
+
+Checked on the retail image (2026-12-26): 2091 files, 136,301,962 bytes, 3684
+blocks, no error in any bound, size, path crc32, contents crc32 or block
+adler32. All 487 `.igb` files parse to the last byte. The container layout is in
+the docstring of `gc_assets.py`. `include/ig/ig_gfc.h` and the endianness note in
+`include/ig/ig_igb.h` predate this and are wrong for the GameCube files.
+
+**IGB files are little-endian on the GameCube too**: magic `0xFADA`, version
+`0x80000005`, the layout of the PS2 files. The GameCube engine swaps them while
+loading: `fn_80040F7C` compares the header magic in host order and sets the flag
+at `igIGBFile+0x94` only if it matches after swapping. On a little-endian host
+that flag stays 0, so **no IGB field needs swapping on PC or Vita**. Swapping
+them as well would corrupt them.
+
+| Data | Byte order | On a little-endian host |
+|---|---|---|
+| `assets.gfc` | big, all u32 (path text excepted) | swap |
+| `assets.gob` | frame tags and bytes only | nothing |
+| `.igb` header, tables, fields, pixels, vertices, indices | little | nothing |
+| `.dsp`, `.rcf`, `.gst`, `.dct`, `desc.dat`, `idesc.dat` | look big (first words only, unverified) | layouts still to find |
+| `.hke` | looks little (first words only, unverified) | still to check |
+
+A big-endian reader would swap by type: header and tables u32, struct field
+triplets u16, object fields by meta type. Element type is not enough for static
+data: blocks typed `Char`/`UnsignedChar` also hold float vertex arrays and u16
+index arrays, and `igStructMetaField` blocks need a layout per class.
+
+Differences from what the PS2 repository documents (its text only: there were no
+PS2 assets to compare):
+
+- Textures: `igImage` format 14 (1249 images) is DXT1 in the PC layout: linear
+  4x4 blocks, little-endian endpoints, first texel in the low bits. Format 34 (6
+  images, all in `gcn/gfx/hud/startsignal.igb`) is DXT1 in GameCube tile order
+  (8x8 texels, 2x2 blocks) with the same endpoint and index order, so it must be
+  untiled. Both were checked by rendering samples. Formats 5 (RGB888, 220), 7
+  (RGBA8888, 203) and 65536 (8-bit indexed, 317) are linear.
+- Unverified: format 1 (56 images, 8-bit, probably alpha or intensity), and the
+  nibble order and linearity of format 65537 (4-bit indexed, 89).
+- Vertices are `igVertexArray1_1` everywhere: one plain array per attribute.
+- The section the PS2 parser calls shader symbols holds memory pool names
+  (`ImageData`, `VertexData`, `VertexArrayData`); the last word of a data ref
+  indexes it, -1 for none.
+- 52 images use an older `igImage` with its slots shifted by one. Read fields
+  through the struct table of the file, never by fixed slot.
+- Padding holds uninitialised `0xCD` bytes; do not test it for zero.
+
 ## Hazards for the next steps
 
 - **Bitfields**: mwcc allocates from the most significant bit (big endian);
   g++ on little-endian hosts from the least. `igArenaBlock` (`ig_arena.h`) is
   self-consistent for memory the port allocates itself, wrong for any block read
-  from game data. Data loaded from disc needs swapping at load (P2) and
+  from game data. Big-endian data loaded from disc needs swapping at load (see
+  Assets; the IGB files are little-endian) and
   bitfield structs a reversed field order under `#ifdef PORT`.
 - **Virtual tables**: g++ (Itanium ABI) and mwcc lay vtables differently
   (mwcc: two header words, slot at `8 + 4 * n`). Source-level virtuals are fine;
@@ -296,7 +350,7 @@ W are relative to each repository. Licences are what the files say; see
 | File access | W `port/src/port_fs.c` (index of the extracted tree); model for the API: G `platform/src/dvd/dvd.cpp` | MIT; Unlicense | neutral | Real DVD calls over W's index: entry numbers, directories, async reads on a worker, cancel, status. Both lack DVDGetTransferredSize and DVDCheckDisk | **Medium**: W stubs DVD, G expects its own cooked disc |
 | OS threads and time | G `platform/src/os/{os_thread,os_alarm,os_mem}.cpp`; W `port/src/port_os.c` (clock only) | Unlicense; MIT | neutral, with Vita branches | One guest thread at a time, SDK priorities. Add semaphores and mutexes (CNK `src/sdk/os/OSSemaphore.c`, `src/sdk/sdk_8017fa90.cpp`), language, sound mode, reset callback; replace OSLinkFixed. Keep our heap | **Medium**: it matches, but is large and tied to G's memory |
 | Video interface, matrices | G `platform/src/vi/vi.cpp`, `platform/src/sdk/mtx.c` | Unlicense | neutral | All 7 VI and 7 MTX calls exist; 60 Hz pacing | **Low** |
-| Endian swaps | W `port/src/port_endian.c` (`port_swap_layout`) | MIT | neutral | Layout strings for CNK's formats (P2) | **Low** for the helper; the IGB layouts are P2 work |
+| Endian swaps | W `port/src/port_endian.c` (`port_swap_layout`) | MIT | neutral | Only for what is big-endian: `assets.gfc` and the small data files; IGB files need no swap ("Assets" above) | **Low** |
 | Data generation | ours: `port/tools/gen_data.py`; W `port/tools/gen_dol_data.py`; G `tools/cook/` | MIT; Unlicense | neutral | Keep ours. W's takes field types from the DWARF of the port objects: an idea if ours meets data it cannot type. G cooks Galaxy formats | n/a |
 | armhf harness | G `armhf/` (`toolchain.cmake`, `glue/{vclock,vgl_stub,vita_shim}`) | Unlicense | neutral (Linux host) | We already have the linux-arm qemu variant; take the virtual clock, the null back end and instruction counting | **Low** |
 | PGO, Clang | G `tools/pgo/`, `vita/pgo/` | Unlicense; compiler-rt Apache-2.0 with LLVM exceptions | tooling neutral, profile runtime Vita | New routes and profile; G's `smg.profdata.gz` is useless here. Profiles come from qemu, no console needed | **Medium**: needs the armhf game playable |
@@ -319,6 +373,13 @@ hardware:
 - **GXSetTevIndBumpST, GXInitLightAttnK, GXGetPointSize**: absent from G's
   library, present in ours. Only stream writes or state, so covered; the picture
   is not verified.
+
+Memory the library only points at has its own byte order. VGX reads indexed
+vertex arrays in either order (`vgx_state.h:118`), chosen per array, so CNK's
+can stay little-endian. Textures and palettes must be big-endian GX tiles
+(`platform/src/gx/tex_decode.h:28-30`; VGX's own decoder follows the same
+layout): what the engine's IGB-to-GX conversion writes on a little-endian host
+is not verified, and is the first thing to check with step 1.
 
 If W's `gx_gl.c` were used instead, these 37 calls have no definition there:
 GXInit, GXSetMisc, GXAbortFrame, GXSetDrawSync, GXReadDrawSync,
@@ -367,7 +428,8 @@ GXSetTevColor exist there but do nothing.
 1. **GX on PC**: compile `src/sdk/gx` for the host with a FIFO buffer, feed it to
    VGX with the null back end, then EGL. First check that VGX builds without
    Galaxy: this is the largest unknown, so it goes first.
-2. **OS threads, semaphores and DVD** on W's file index. The engine and CRI need
+2. **OS threads, semaphores and DVD** on W's file index (loose files) and the P2
+   archive reader. The engine and CRI need
    them to boot. Alongside P2 (assets).
 3. **VI, MTX and PAD**, wheel answered as absent: menus become reachable.
 4. **Audio**: AX voices and MIX, then ADX. Skip Sofdec videos at first.

@@ -414,8 +414,8 @@ GameCube build untouched) with the renderer and platform pieces of
   Done when: a table of components, licence and adaptation cost exists.
   Result: `port/README.md` "Reuse audit" (our `src/sdk/gx` feeding VGX; the
   rest mostly from `crashwoc-vita`).
-- [ ] **P2 Assets**: IGB/GFC/GOB loading with big-endian swaps at load time,
-  using the PS2 decomp's verified IGB layouts (`docs/PS2_TRANSFER.md`).
+- [ ] **P2 Assets**: IGB/GFC/GOB loading. The GFC is big-endian, the IGB files are
+  little-endian (no swap on Vita/PC): `port/README.md`, "Assets".
 - [ ] **P3 PC playable**: boot -> menus -> one race, sound, saves.
   Reference for behaviour and pictures: Dolphin.
 - [ ] **P4 armhf harness** (qemu-arm, Cortex-A9) in CI: crashes, alignment,
