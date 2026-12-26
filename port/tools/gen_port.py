@@ -161,6 +161,14 @@ SHIMS = [
      r'\*\((?:volatile )?(?:u32|igU32)\*\)0x800000F8',
      '162000000u',
      'the OS globals in low memory are not mapped on the host; 162 MHz is the retail bus clock'),
+    ("u64-halves", r"rel/rel_138d64\.cpp$",
+     r'(\(unsigned int\)\(value >> 32\))(,\s*)(\(unsigned int\)value)\b',
+     r'\3\2\1',
+     'a 64-bit argument passed as (high, low) registers; a little-endian host takes (low, high)'),
+    ("alarm-thread", r"ig/ig_8003df74\.cpp$",
+     r'_alarm\.start = \(igU32\)thread;',
+     '_alarm.start = (igS64)((igU64)(igU32)thread << 32);',
+     'fn_8003DF50 reads the thread at +0x24, the low word of start on the console and the high one here'),
     ("refcount-byte", r"ig/ig(A_4f5f8|A_589a4|A_5a8b4|Meta_80058A78|Meta_80058B68)\.cpp$",
      r'(\((?:igU8|Byte5)\*\)\(\(char\*\)|\(\(igU8\*\))((?:self|pool) \+ )([45])\)',
      lambda m: f"{m[1]}{m[2]}{11 - int(m[3])})",
@@ -232,9 +240,8 @@ NOT_CODE = re.compile(rf"{COMMENT}|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'")
 def vtable_headers(text):
     """Add the dummy virtuals to each class without a base that lacks them.
 
-    shortcut: the host puts the vptr at 0 even when members precede the first
-    virtual (about 70 classes, nearly all in the REL), and a virtual destructor
-    called by `delete` gets no mwcc flag argument; fix when such a unit runs.
+    shortcut: a virtual destructor called by `delete` gets no mwcc flag
+    argument; fix when such a unit runs (late_vptr already passes it).
     """
     if "virtual" not in text:
         return text
@@ -260,6 +267,145 @@ def vtable_headers(text):
     return text
 
 
+LATE_WHY = ("mwcc puts the vptr where the first virtual is declared, the host always at 0: a class with members "
+            "before its first virtual gets an explicit pointer there, and its virtuals become calls through it")
+LATE_HEAD = re.compile(r"\b(?:class|struct)\s+(\w+)\s*(?::([^{};()]*))?\{")
+LATE_VIRTUAL = re.compile(r"\bvirtual\s+(?:([\w:<>\s*&]+?)\s*\b(\w+)|~\w+)\s*\(((?:[^();]|\([^()]*\))*)\)\s*(const)?\s*(?:=\s*0\s*)?;")
+LATE_MACRO = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)\((\w+)\)((?:[^\n]*\\\n)*[^\n]*)", re.M)
+LATE_HEADERS = {}
+
+
+def blank(text):
+    """The text without comments, literals and preprocessor lines, at the same offsets."""
+    code = NOT_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), text)
+    return re.sub(r"^[ \t]*#(?:[^\n]*\\\n)*[^\n]*", lambda m: re.sub(r"[^\n]", " ", m[0]), code, flags=re.M)
+
+
+def late_params(params):
+    """(declarations, types, names) of a parameter list; unnamed ones get a name."""
+    decls, types, names = [], [], []
+    for i, p in enumerate(re.split(r",(?![^()]*\))", params)):
+        p = p.split("=")[0].strip()
+        if p in ("", "void"):
+            continue
+        ptr = re.match(r"(.*\(\s*\*)\s*(\w*)\s*(\).*)$", p, re.S)    # function pointer
+        m = ptr or re.match(r"(.*?[\s*&])(\w+)\s*((?:\[\w*\])?)$", p, re.S)
+        if not ptr and (not m or m[2] in ("int", "char", "short", "long", "float", "double", "unsigned", "signed", "const")
+                        or not re.sub(r"\b(const|struct|class|unsigned|signed)\b", "", m[1]).strip()):
+            m = re.match(r"(.*)()()$", p, re.S)
+        typ, name, tail = m[1].strip(), m[2] or f"_a{i}", m[3]
+        if tail.startswith("["):
+            typ, tail = typ + "*", ""
+        decls.append(f"{typ} {name}{tail}")
+        types.append(typ + tail)
+        names.append(name)
+    return decls, types, names
+
+
+def late_classes(text):
+    """name -> (bases, offset of the body, own code, data before the first virtual?) of each class."""
+    code, out = blank(text), {}
+    macros = {m[1]: (m[2], m[3]) for m in LATE_MACRO.finditer(text) if "virtual" in m[3]}
+    macro = re.compile(r"\b(" + "|".join(macros) + r")\s*\(\s*(\w+)\s*\)\s*;?") if macros else None
+    # `#define V void` style wrappers: a use inside a class is a virtual too
+    plain = re.findall(r"#[ \t]*define[ \t]+(\w+)[^\n]*\bvirtual\b", text)
+    word = re.compile(r"\b(?:" + "|".join(["virtual", "IG_MWCC_VT_HEADER", "TWIN_MWCC_VT_HEADER", *plain]) + r")\b")
+    for m in LATE_HEAD.finditer(code):
+        end, depth, own = m.end(), 1, []
+        while depth and end < len(code):
+            depth += {"{": 1, "}": -1}.get(code[end], 0)
+            own.append(code[end] if depth == 1 else "\n" if code[end] == "\n" else " ")
+            end += 1
+        own = "".join(own)
+        first = word.search(own)
+        head = re.sub(r"\b(public|private|protected)\s*:", " ", own[:first.start()]) if first else ""
+        data = any(s.strip() and "(" not in s and not re.match(r"\s*(typedef|static|enum|friend)\b|\s*(struct|class)\s+\w+\s*$", s)
+                   for s in head.split(";"))
+        bases = [re.findall(r"\w+", b)[-1] for b in (m[2] or "").split(",") if b.strip()]
+        out[m[1]] = (bases, m.end(), own, first, data, macros, macro)
+    return out
+
+
+def late_vptr(text):
+    """Give the classes whose vptr is not at 0 in retail an explicit one.
+
+    They are views: none of them defines a virtual, the tables are retail data.
+    """
+    if not re.search(r"\bvirtual\b|:\s*(public\s+)?(" + "|".join(LATE_HEADERS or ["~"]) + r")\b", text):
+        return text
+    local = late_classes(text)
+
+    def info(n):
+        return local.get(n) or LATE_HEADERS.get(n)
+
+    def poly(n):
+        c = info(n)
+        return bool(c) and (bool(c[3]) or any(map(poly, c[0])))
+
+    def late(n):
+        c = info(n)
+        if not c:
+            return False
+        if c[0] and late(c[0][0]):
+            return True
+        return bool(c[3]) and not any(map(poly, c[0])) and (c[4] or bool(c[0] and info(c[0][0])))
+
+    def expand(c, own=None):
+        """The class body with the uses of its virtual-declaring macros expanded."""
+        own, macros, macro = own or c[2], c[5], c[6]
+        if not macro:
+            return own
+        return macro.sub(lambda u: re.sub(rf"\s*##\s*{macros[u[1]][0]}\b", u[2], macros[u[1]][1]).replace("\\\n", " ").rstrip("; ") + ";", own)
+
+    def slots(n):
+        """{(name, types): index} of a late class, bases first."""
+        c = info(n)
+        table = dict(slots(c[0][0])) if c[0] and late(c[0][0]) else {}
+        for v in LATE_VIRTUAL.finditer(expand(c)):
+            table.setdefault((v[2] or "~", tuple(late_params(v[3])[1])), 2 + len(table))
+        return table
+
+    edits, dtor = [], False
+    for n, c in local.items():
+        if not c[3] or not late(n):
+            continue
+        end, table = c[1] + len(c[2]), slots(n)
+        body = NOT_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]) if m[0][0] == "/" else m[0], text[c[1]:end])
+        body = expand(c, re.sub(r"^[ \t]*#[ \t]*(define|undef)\b(?:[^\n]*\\\n)*[^\n]*", "", body, flags=re.M))
+        want = len(LATE_VIRTUAL.findall(expand(c)))
+        if not want == len(LATE_VIRTUAL.findall(body)) == len(re.findall(r"\bvirtual\b", body)):
+            print(f"gen_port: late vptr of {n} not converted: virtual not understood", file=sys.stderr)
+            continue
+        own_vptr = not (c[0] and late(c[0][0]))
+
+        def forward(v):
+            nonlocal own_vptr, dtor
+            decls, types, names = late_params(v[3])
+            ret, name = (v[1], v[2]) if v[2] else ("void", "_mwccDelete")
+            if not v[2]:
+                types, names, dtor = ["int"], ["1"], True
+            slot = table[(v[2] or "~", tuple(types if v[2] else ()))]
+            out = "void** _mwccVptr; " if own_vptr else ""
+            own_vptr = False
+            return (f"{out}{ret} {name}({', '.join(decls)}) {v[4] or ''} {{ return (({ret}(*)({', '.join(['void*', *types])}))"
+                    f"_mwccVptr[{slot}])({', '.join(['(void*)this', *names])}); }}")
+        edits.append((c[1], end, LATE_VIRTUAL.sub(forward, body)))
+    for start, end, body in sorted(edits, reverse=True):
+        lost = text[start:end].count("\n") - body.count("\n")
+        assert lost >= 0, body
+        text = text[:start] + body[:-1] + "\n" * lost + body[-1:] + text[end:]
+    if dtor:
+        text = re.sub(r"\bdelete (\w+);", r"if (\1) \1->_mwccDelete();", text)
+    return text
+
+
+def load_late_headers():
+    for name in OVERLAY:
+        target = ROOT / "include" / name
+        for src in sorted(target.rglob("*.h")) if target.is_dir() else [target]:
+            LATE_HEADERS.update(late_classes(src.read_text(errors="surrogateescape")))
+
+
 def static_names(text):
     """Give a class's static `_Meta` its mwcc symbol name (`_Meta__13igNamedObject`)."""
     def run(m):
@@ -269,7 +415,7 @@ def static_names(text):
 
 
 def fix_layout(text):
-    return static_names(vtable_headers(reverse_bitfields(text)))
+    return static_names(vtable_headers(late_vptr(reverse_bitfields(text))))
 
 
 def self_check():
@@ -284,6 +430,16 @@ def self_check():
             "struct C : A { virtual void c(); };\nstruct D { struct E {%s virtual void e(); }; int d; };\n"
             "struct F { TWIN_MWCC_VT_HEADER(); virtual void f(); }; // struct G { virtual\n")
     assert vtable_headers(code % ("", "", "")) == code % (two, one, two), vtable_headers(code % ("", "", ""))
+    got = late_vptr("#define W(n) virtual int w##n(int);\nstruct L {\n    void* heap;\n    virtual void a(const char* s, int);\n"
+                    "    W(1)\n    int tail;\n};\nstruct M : L { virtual void b(); virtual ~M(); };\nstruct N { virtual void c(); int d; };\n"
+                    "void f(M* m) { delete m; }\n")
+    for want in ("void* heap;\n    void** _mwccVptr; void a(const char* s, int _a1)  "
+                 "{ return ((void(*)(void*, const char*, int))_mwccVptr[2])((void*)this, s, _a1); }",
+                 "int w1(int _a0)  { return ((int(*)(void*, int))_mwccVptr[3])((void*)this, _a0); }",
+                 "struct M : L { void b()  { return ((void(*)(void*))_mwccVptr[4])((void*)this); }",
+                 "((void(*)(void*, int))_mwccVptr[5])((void*)this, 1)", "if (m) m->_mwccDelete();",
+                 "struct N { virtual void c(); int d; };"):
+        assert want in got, (want, got)
     got = static_names("class A;\nclass igB : public A {\n    static igMetaObject* _Meta;\n};\n")
     assert '_Meta __asm__("_Meta__3igB");' in got, got
 
@@ -293,6 +449,8 @@ def self_check():
     assert shim("libc-redecl", 'extern "C" char* strcpy(char* d, const char* s);\nextern "C" int strcpyx(int);\n') \
         == 'extern "C" int strcpyx(int);\n'
     assert shim("bus-clock", "x = *(volatile u32*)0x800000F8 / 4;") == "x = 162000000u / 4;"
+    assert shim("u64-halves", "f(o, (unsigned int)(value >> 32),\n  (unsigned int)value);") \
+        == "f(o, (unsigned int)value,\n  (unsigned int)(value >> 32));"
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
     got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
     assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got
@@ -356,7 +514,8 @@ def apply_shims(path, gen):
         if re.search(applies, rel) and re.search(pat, text):
             text = re.sub(pat, repl, text)
             used.append(name)
-    for name, fix in (("bitfield-order", reverse_bitfields), ("vtable-header", vtable_headers),
+    for name, fix in (("bitfield-order", reverse_bitfields), ("late-vptr", late_vptr),
+                      ("vtable-header", vtable_headers),
                       ("static-name", static_names)):
         fixed = fix(text)
         if fixed != text:
@@ -452,6 +611,7 @@ def main():
     prelude = ROOT / "port/include/port_prelude.h"
     inc = out / "inc"
     gen = out / "gen"
+    load_late_headers()
     make_overlay(inc)
 
     cands = collect()
@@ -514,7 +674,8 @@ def main():
         lines.append(f"- {d} ({len(files)} units, {passed} compile on the host): {why}")
     lines.append("")
     lines.append("## shims")
-    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("vtable-header", VTABLE_WHY),
+    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("late-vptr", LATE_WHY),
+                                                       ("vtable-header", VTABLE_WHY),
                                                        ("static-name", STATIC_WHY)]:
         users = [disp(o) for o, u in shimmed if name in u]
         lines.append(f"- {name}: {why}; {len(users)} units")

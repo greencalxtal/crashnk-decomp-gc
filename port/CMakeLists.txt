@@ -103,9 +103,10 @@ endif()
 set_target_properties(port_game PROPERTIES LINKER_LANGUAGE CXX POSITION_INDEPENDENT_CODE OFF)
 
 # --- port runtime and main ----------------------------------------------------------
-add_library(port_rt OBJECT src/port_runtime.c src/gc_replacements.c)
+# OSAlloc.c is the decompiled SDK heap, built against port/include/sdk.
+add_library(port_rt OBJECT src/port_runtime.c src/gc_replacements.c "${PORT_REPO}/src/sdk/os/OSAlloc.c")
 target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-aliasing -include "${PORT_PRELUDE}")
-target_include_directories(port_rt PRIVATE include)
+target_include_directories(port_rt PRIVATE include include/sdk)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
 add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp src/os_host.cpp src/dvd_host.cpp)

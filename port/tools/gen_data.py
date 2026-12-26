@@ -232,6 +232,9 @@ def infer_rel_symbol(name, table):
 
 # --- code generation ------------------------------------------------------------
 
+IGB_MAGIC = bytes.fromhex("dafa0000")
+
+
 class DataWriter:
     def __init__(self, pointer_size=4):
         self.pointer_size = pointer_size
@@ -257,7 +260,8 @@ class DataWriter:
         """(C type, count, values) of one symbol's bytes."""
         width = sym.data_width()
         n = len(raw)
-        if width == 1 or n % width:
+        # an .igb file linked into the REL (the fonts, lbl_1_rodata_1B8) is little-endian already
+        if width == 1 or n % width or raw[0x28:0x2C] == IGB_MAGIC:
             return "uint8_t", n, [f"0x{b:02X}" for b in raw]
         text = string_words(raw) if width == 4 else set()
         vals = []
@@ -347,6 +351,8 @@ def string_words(raw):
 def self_check():
     raw = b"igMetaField\0" + bytes.fromhex("801F9EF8" "42480000" "00000001") + b"id\0\0%s\n\0"
     assert string_words(raw) == {0, 1, 2, 6, 7}
+    igb = bytes(0x28) + IGB_MAGIC
+    assert DataWriter().member(Sym("a", "rel", ".rodata", 0, 0, "", False), igb, None)[0] == "uint8_t"
     w = DataWriter()
     syms = [Sym("a", "dol", ".data", 0x100, 4, "", True), Sym("b", "dol", ".data", 0x108, 2, "data:string", True)]
     w.emit_region("r", 0x100, bytes(range(1, 13)), syms, lambda v: None)

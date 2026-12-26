@@ -260,6 +260,20 @@ static void stage_igb_load(void *)
     expect_result(objects == expected, "11 objects, as gc_assets.py reads them");
 }
 
+// --boot: the real REL entry in a fresh process instead of the stages. It runs
+// fn_1_208, builds the manager and enters fn_1_760, which holds the main loop,
+// so a run that works does not return.
+extern "C" int fn_1_8(void* argc, void* argv);
+
+static void stage_boot(void *)
+{
+    lbl_80297520 = malloc(0x800000); // as in stage 6
+    lbl_80297524 = 0x800000;
+    fn_1_8(nullptr, nullptr);
+}
+
+static const Stage kBoot[] = {{"boot", "REL entry fn_1_8 -> fn_1_760", stage_boot, 0}};
+
 static const Stage kStages[] = {
     {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
@@ -273,7 +287,7 @@ static const Stage kStages[] = {
 
 int main(int argc, char **argv)
 {
-    bool mode_set = false;
+    bool mode_set = false, boot = false;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--survey")) {
             port_trap_set_mode(PORT_TRAP_CONTINUE);
@@ -281,11 +295,13 @@ int main(int argc, char **argv)
         } else if (!strcmp(argv[i], "--abort")) {
             port_trap_set_mode(PORT_TRAP_ABORT);
             mode_set = true;
+        } else if (!strcmp(argv[i], "--boot")) {
+            boot = true;
         } else if (!strcmp(argv[i], "--list")) {
             printf("%zu function stubs, %zu data stubs\n", port_fn_stub_count, port_data_stub_count);
             return 0;
         } else {
-            fprintf(stderr, "usage: %s [--survey | --abort | --list]\n", argv[0]);
+            fprintf(stderr, "usage: %s [--boot] [--survey | --abort | --list]\n", argv[0]);
             return 64;
         }
     }
@@ -303,11 +319,12 @@ int main(int argc, char **argv)
            port_data_stub_count,
            port_trap_get_mode() == PORT_TRAP_ABORT ? "abort" : port_trap_get_mode() == PORT_TRAP_STAGE ? "stage" : "continue");
 
-    const size_t n = sizeof kStages / sizeof kStages[0];
+    const Stage *stages = boot ? kBoot : kStages;
+    const size_t n = boot ? 1 : sizeof kStages / sizeof kStages[0];
     int passed = 0, blocked = 0;
     const char *first_blocker = nullptr;
     for (size_t i = 0; i < n; i++) {
-        const Stage &s = kStages[i];
+        const Stage &s = stages[i];
         printf("[%zu/%zu] %s: %s\n", i + 1, n, s.name, s.what);
         fflush(stdout);
         size_t traps_before = port_trap_calls();

@@ -1,6 +1,6 @@
 /* port/src/gc_replacements.c - SDK/runtime symbols the port provides itself.
  *
- * The port links neither src/sdk nor src/runtime (their code is mwcc-only:
+ * The port links neither src/sdk (except OSAlloc.c) nor src/runtime (mwcc-only:
  * asm bodies, SDK headers, lvalue casts); the host libc and this file replace
  * what the decompiled game code calls. Only symbols the boot path reaches are
  * here, so the list stays short. */
@@ -70,97 +70,18 @@ void DCStoreRangeNoSync(void *addr, unsigned long nBytes)
     (void)nBytes;
 }
 
-/* Dolphin SDK heap allocator (src/sdk/os/OSAlloc.c, DOL 0x8017BC3C..0x8017C078).
- * fn_1_8 carves the engine heap out of the arena with OSInitAlloc and
- * OSCreateHeap, and the engine allocator then walks the same free-list cells,
- * so the port keeps retail's 3-word heap table and cell protocol:
- *
- *   OSHeapDesc { long size; Cell* ptr; Cell* end; }   (0xC bytes)
- *   Cell       { Cell* prev; Cell* next; long size; }  (0xC bytes)
- *
- * The statics are retail's lbl_802978A0 (table), lbl_802978A4 (count),
- * lbl_802978A8 (first free block), lbl_802978AC (arena end) and
- * __OSCurrHeap (current heap, through OSSetCurrentHeap). */
-typedef struct OSHeapCell {
-    struct OSHeapCell *prev;
-    struct OSHeapCell *next;
-    long size;
-} OSHeapCell;
-
-typedef struct OSHeapDesc {
-    long size;
-    OSHeapCell *ptr;
-    OSHeapCell *end;
-} OSHeapDesc;
-
-static OSHeapDesc *s_heap_array;
-static int s_heap_count;
-static void *s_heap_start;
-static void *s_heap_end;
-static void *s_current_heap;
-
-void *OSInitAlloc(void *arenaStart, void *arenaEnd, int maxHeaps)
-{
-    int i;
-
-    s_heap_array = (OSHeapDesc *)arenaStart;
-    s_heap_count = maxHeaps;
-    for (i = 0; i < maxHeaps; i++) {
-        s_heap_array[i].size = -1;
-        s_heap_array[i].ptr = 0;
-        s_heap_array[i].end = 0;
-    }
-    s_heap_end = (void *)((unsigned long)arenaEnd & ~31u);
-    s_current_heap = (void *)-1;
-    s_heap_start = (void *)(((unsigned long)arenaStart + (unsigned long)maxHeaps * 0xC + 0x1f) & ~31u);
-    return s_heap_start;
-}
-
-void *OSCreateHeap(void *start, void *end)
-{
-    unsigned long cell = ((unsigned long)start + 0x1f) & ~31u;
-    unsigned long limit = (unsigned long)end & ~31u;
-    int i;
-
-    for (i = 0; i < s_heap_count; i++) {
-        OSHeapDesc *heap = &s_heap_array[i];
-        if (heap->size < 0) {
-            OSHeapCell *c = (OSHeapCell *)cell;
-            heap->size = (long)(limit - cell);
-            c->prev = 0;
-            c->next = 0;
-            c->size = heap->size;
-            heap->ptr = c;
-            heap->end = 0;
-            return c;
-        }
-    }
-    return (void *)-1;
-}
-
-/* Debug-only heap consistency walk. Its only caller (fn_1_13706C) ignores the
- * result; the port keeps the same allocator, so a full walk would only repeat
- * retail's diagnostics. Report "no error" (0) like a sound heap. */
-int OSCheckHeap(int heap)
-{
-    (void)heap;
-    return 0;
-}
-
-/* Retail accessor of __OSCurrHeap: returns the previous current heap. */
-void *OSSetCurrentHeap(void *heap)
-{
-    void *old = s_current_heap;
-    s_current_heap = heap;
-    return old;
-}
-
 /* Dolphin SI bus probe (SIGetType + SIDecodeType). The port has no SI
  * hardware; 0 is SI_TYPE_NONE, and the PAD/input layer (P5) feeds the game
  * instead of the SI devices. */
 int SIProbe(int chan)
 {
     (void)chan;
+    return 0;
+}
+
+/* OSGetResetButtonState (src/sdk/os/OSReset.c): a host has no reset button. */
+int fn_80180584(void)
+{
     return 0;
 }
 
@@ -373,4 +294,42 @@ void OSResumeThread(void *thread)
     long *suspend = (long *)((char *)thread + 0x2CC);
     long count = *suspend - 1;
     *suspend = count < 0 ? 0 : count;
+}
+
+/* MSL qsort (src/runtime/MSL_C/printf_fmt.c, DOL 0x8007B464): a heap sort. Not
+ * the host's qsort, which would leave equal elements in another order. */
+static void swap_bytes(char *a, char *b, int size)
+{
+    while (size-- > 0) {
+        char t = *a;
+        *a++ = *b;
+        *b++ = t;
+    }
+}
+
+void fn_8007B464(void *array, unsigned int count, int size, int (*cmp)(void *, void *))
+{
+    char *base = (char *)array - size; /* elements count from 1 */
+    unsigned int i = count / 2 + 1;
+    unsigned int n = count;
+
+    if (count < 2)
+        return;
+    for (;;) {
+        unsigned int parent, child;
+        if (i > 1) {
+            i--;
+        } else {
+            swap_bytes(base + size, base + n * size, size);
+            if (--n == 1)
+                return;
+        }
+        for (parent = i; (child = 2 * parent) <= n; parent = child) {
+            if (child < n && cmp(base + child * size, base + (child + 1) * size) < 0)
+                child++;
+            if (cmp(base + parent * size, base + child * size) >= 0)
+                break;
+            swap_bytes(base + parent * size, base + child * size, size);
+        }
+    }
 }
