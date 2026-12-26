@@ -21,20 +21,32 @@ struct SlotTable {
     u32 f54;
 };
 
+// Both helpers were inlined by the retail compiler (bool materialised in r0).
+static inline bool readMatches(SlotTable* t, u32 v) {
+    u32 got;
+    if (fn_801967C0(t->chan, &t->f4C) == 0 && t->f4C == 0x28 &&
+        fn_80197A58(t->chan, &got, &t->f4C) == 0 && v == got)
+        return true;
+    return false;
+}
+
+static inline bool writeWord(SlotTable* t, u32 a) {
+    u32 tmp = a;
+    if (fn_801967C0(t->chan, &t->f4C) == 0 && t->f4C == 0x20 &&
+        fn_80197BB0(t->chan, &tmp, &t->f4C) == 0 &&
+        fn_801967C0(t->chan, &t->f4C) == 0 && t->f4C == 0x30)
+        return true;
+    return false;
+}
+
 s32 fn_1_136568(void* self, u32 a, u32* vals, s32 count) {
     SlotTable* t = (SlotTable*)self;
     for (s32 i = 0; i < count; i++) {
-        u32 v = vals[i];
         if (SIProbe(t->chan) != 0x40000) continue;
         if (fn_801968B4(t->chan, &t->f4C) != 0) continue;
-        u32 got = 0;
-        if (fn_801967C0(t->chan, &t->f4C) != 0 || t->f4C != 0x28) continue;
-        if (fn_80197A58(t->chan, &got, &t->f4C) != 0 || got != v) continue;
-        u32 tmp = a;
-        if (fn_801967C0(t->chan, &t->f4C) != 0 || t->f4C != 0x20) continue;
-        if (fn_80197BB0(t->chan, &tmp, &t->f4C) != 0) continue;
-        if (fn_801967C0(t->chan, &t->f4C) != 0 || t->f4C != 0x30) continue;
-        t->f50 = v;
+        if (!readMatches(t, vals[i])) continue;
+        if (!writeWord(t, a)) continue;
+        t->f50 = vals[i];
         return 1;
     }
     return 0;
