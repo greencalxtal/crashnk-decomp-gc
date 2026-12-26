@@ -992,4 +992,10 @@ struct fields whose 32-bit offset differs from their name or comment.
 Open: a 900-frame boot still aborts with `malloc(): corrupted top size`. The
 overflowed block is image memory reached from `fn_800C9C14` (mipmap generator,
 `src/ig/ig_800c9acc.cpp`) on compressed format 14, where `fn_800CB130` returns
-without setting the component count. Sizes not yet traced.
+without setting the component count. Traced: a 64x64 format 14 image (4
+components) gets 128 bytes per row written into a level with 64-byte rows and
+512 bytes in total. Check in the retail assembly whether it reaches the filter.
+
+The sysroot and disc files used by `run_arm.sh` are kept in the main checkout,
+`build/port-data/`; in a worktree, link them as `build/armhf-root` and
+`build/assets`.
