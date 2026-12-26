@@ -79,7 +79,7 @@ static void lengthError(char* msg) {
 // ---- 0x34-element vector -------------------------------------------------
 
 static void destroy34(char* p) {
-    if (p + 0x24 != 0) {
+    if (p != 0 && p + 0x24 != 0) {
         fn_1_2759A4(p + 0x24, 0);
     }
 }
@@ -150,7 +150,7 @@ extern "C" char* fn_1_2792E0(Vec* v, char* first, char* last) {
         destroy34(p);
         p += 0x34;
     }
-    v->size -= (u32)(last - first) / 0x34;
+    v->size -= (s32)(last - first) / 0x34;
     return first;
 }
 

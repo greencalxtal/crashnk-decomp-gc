@@ -19,6 +19,7 @@
 // +0x14..+0x28 fields from arg1.
 
 typedef signed int s32;
+typedef unsigned int u32;
 typedef float f32;
 typedef double f64;
 
@@ -160,8 +161,8 @@ extern "C" void* fn_1_28F814(void* arg0_) {
     char* arg0 = (char*)arg0_;
     char* made = (char*)fn_1_236D64(0x2B0, 8);
     void** p;
-    s32 count;
-    s32 i;
+    u32 count;
+    u32 i;
     *(s32*)(made + 4) = 0x2B0;
     if (made != 0) {
         fn_1_28F944(made, arg0_);
@@ -169,7 +170,7 @@ extern "C" void* fn_1_28F814(void* arg0_) {
     fn_1_232258(made + 8);
     *(s32*)(made + 0x28C) = 0;
     p = *(void***)(arg0 + 0x290);
-    count = *(s32*)(arg0 + 0x28C);
+    count = *(u32*)(arg0 + 0x28C);
     for (i = 0; i < count; i++) {
         void* item = *p;
         void* result = ((Slot2CFn*)(*(char**)item))[11](item,
