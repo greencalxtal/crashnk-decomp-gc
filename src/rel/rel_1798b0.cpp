@@ -3,6 +3,18 @@
 // base + offset) and returns it as float; 0.0f when the owner is absent or the
 // type is unknown.
 
+struct Cell {
+    unsigned off : 24;
+    signed char type;
+};
+
+static inline Cell unpackCell(unsigned word) {
+    Cell c;
+    c.type = word >> 24;
+    c.off = word;
+    return c;
+}
+
 extern "C" {
 extern void* lbl_1_data_1E2C0;
 extern float lbl_1_rodata_16ED8;
@@ -10,11 +22,11 @@ void* memcpy(void*, const void*, unsigned long);
 
 float fn_1_1798B0(char* self, int row, int col) {
     char* owner = *(char**)(self + 4);
-    int found = 0;
+    bool found = false;
     if (owner != 0) {
         char* desc = *(char**)(owner + 0xC);
         if (lbl_1_data_1E2C0 == *(void**)desc)
-            found = 1;
+            found = true;
     }
     if (!found)
         return lbl_1_rodata_16ED8;
@@ -22,9 +34,9 @@ float fn_1_1798B0(char* self, int row, int col) {
     char* table = *(char**)(owner + 0x10);
     int stride = *(int*)(desc + 8);
     char* base = *(char**)(owner + 0x14);
-    unsigned word = *(unsigned*)(table + (row * stride + col) * 4);
-    char* payload = base + (word & 0xFFFFFF);
-    switch ((signed char)(word >> 24)) {
+    Cell cell = unpackCell(*(unsigned*)(table + (col + row * stride) * 4));
+    char* payload = base + cell.off;
+    switch (cell.type) {
     case 0:
         return lbl_1_rodata_16ED8;
     case 1:

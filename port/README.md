@@ -211,7 +211,7 @@ calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it wit
 and decompresses the configuration `.csv` files from `assets.gob`, and goes
 through the audio start against `AX*`/`MIX*` stubs. The game's one extra thread is
 not created (`OSCreateThread`, from `fn_8003E4EC`). It then starts on the 3D code and
-stops at the first matrix stubs (`PSMTXIdentity`, `PSMTXInverse`).
+stops at `fn_1_1EDC44`, which has no C yet.
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead

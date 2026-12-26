@@ -2,6 +2,18 @@
 // tagged variant value as fn_1_1798B0 (type:8 | offset:24) through the
 // variadic fn_1_13A2DC, or copies a string with fn_1_13A368 for type 5.
 
+struct Cell {
+    unsigned off : 24;
+    signed char type;
+};
+
+static inline Cell unpackCell(unsigned word) {
+    Cell c;
+    c.type = word >> 24;
+    c.off = word;
+    return c;
+}
+
 extern "C" {
 extern void* lbl_1_data_1E2C0;
 void* memcpy(void*, const void*, unsigned long);
@@ -10,11 +22,11 @@ void fn_1_13A368(void* dst, void* src, int size);
 
 void fn_1_179B38(char* self, int row, int col, char* out, int ctx) {
     char* owner = *(char**)(self + 4);
-    int found = 0;
+    bool found = false;
     if (owner != 0) {
         char* desc = *(char**)(owner + 0xC);
         if (lbl_1_data_1E2C0 == *(void**)desc)
-            found = 1;
+            found = true;
     }
     if (!found) {
         *out = 0;
@@ -24,9 +36,9 @@ void fn_1_179B38(char* self, int row, int col, char* out, int ctx) {
     char* table = *(char**)(owner + 0x10);
     int stride = *(int*)(desc + 8);
     char* base = *(char**)(owner + 0x14);
-    unsigned word = *(unsigned*)(table + (row * stride + col) * 4);
-    char* payload = base + (word & 0xFFFFFF);
-    switch ((signed char)(word >> 24)) {
+    Cell cell = unpackCell(*(unsigned*)(table + (col + row * stride) * 4));
+    char* payload = base + cell.off;
+    switch (cell.type) {
     case 0:
         *out = 0;
         break;

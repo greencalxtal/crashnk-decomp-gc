@@ -572,8 +572,8 @@ def apply_shims(path, gen):
 # Compiled as C++ against include/sdk, with the hardware behind it replaced by
 # port/src/gx_host.cpp (port/README.md, "Graphics"). Unlike SHIMS, every row must
 # apply to its file: a silent miss would leave a write to a hardware address.
-# plus the pad clamp and the engine's wheel functions at the end of an SI unit
-GX_UNITS = ["src/sdk/gx", "src/sdk/pad/Padclamp.c", "src/sdk/sdk_80086020.cpp"] + [f"src/sdk/sdk_{a}.cpp" for a in (
+# plus the matrices, the pad clamp and the engine's wheel functions at the end of an SI unit
+GX_UNITS = ["src/sdk/gx", "src/sdk/mtx/mtx.c", "src/sdk/pad/Padclamp.c", "src/sdk/sdk_80086020.cpp"] + [f"src/sdk/sdk_{a}.cpp" for a in (
     "8018b3d8", "8018c064", "801912e0", "8019145c", "80191898", "80191a14",
     "80191b28", "80191b50", "80191ca4", "80192a14")]
 GX_HEADERS = ["types.h", "dolphin/os.h", "dolphin/gx/GXVert.h", "dolphin/os/OSFastCast.h"]
