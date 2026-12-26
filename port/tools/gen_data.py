@@ -111,8 +111,6 @@ class RelImage:
         self.blob = Path(path).read_bytes()
         h = self.blob
         self.num_sections, info_off = struct.unpack(">2I", h[0x0C:0x14])
-        # OSModuleHeader: ... fixSize is the 19th word (0x48) when present
-        self.fix_size = struct.unpack(">I", h[0x48:0x4C])[0] if len(h) >= 0x4C else 0
         entries = []
         for i in range(self.num_sections):
             off, size = struct.unpack(">2I", h[info_off + 8 * i:info_off + 8 * i + 8])
@@ -132,8 +130,7 @@ class RelImage:
                     break
                 names.append((m.group(1), m.group(2)))
         self.sections = {}   # name -> (file offset, size, is_bss)
-        self.runtime = {}    # name -> runtime offset from the module base
-        rt = 0
+        index = {}           # section number -> name
         it = iter(entries[3:])  # sections 0-2 are empty in the retail REL
         for name, typ in names:
             try:
@@ -142,13 +139,23 @@ class RelImage:
                 break
             is_bss = typ == "bss"
             self.sections[name] = (off, size, is_bss)
-            if not is_bss:
-                # the file keeps a 0xFC header prefix before .text (text entry
-                # is 0xFD in the table, one past it; every other entry agrees)
-                rt = (rt + 3) & ~3
-                self.runtime[name] = rt
-                rt += size
-        self.runtime[".bss"] = (rt + 15) & ~15
+            index[len(index) + 3] = name
+        # name -> {offset: (module, target section, addend)} of the ADDR32 words
+        self.pointers = {}
+        imp_off, imp_size = struct.unpack(">2I", h[0x28:0x30])
+        for module, pos in struct.iter_unpack(">2I", h[imp_off:imp_off + imp_size]):
+            words, at = {}, 0
+            while True:
+                delta, typ, section, addend = struct.unpack(">HBBI", h[pos:pos + 8])
+                pos += 8
+                if typ == 203:      # R_DOLPHIN_END
+                    break
+                if typ == 202:      # R_DOLPHIN_SECTION
+                    words, at = self.pointers.setdefault(index[section], {}), 0
+                    continue
+                at += delta
+                if typ == 1:        # R_PPC_ADDR32
+                    words[at] = (module, index.get(section), addend)
 
     def locate(self, section, addr):
         """File offset of a section-relative address, None for bss."""
@@ -267,12 +274,27 @@ class DataWriter:
             vals.append(expr or f"0x{v:0{width * 2}X}")
         return {2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}[width], n // width, vals
 
-    def emit_region(self, cid, base, blob, syms, resolver):
+    def emit_region(self, cid, base, blob, syms, resolver, pointers=None):
         """One section as a single object: mwcc code addresses a unit's data as
-        base symbol + offset, so neighbours must keep their retail distance."""
+        base symbol + offset, so neighbours must keep their retail distance.
+        `pointers` holds the relocated words of a REL section by offset."""
+        pointers = pointers or {}
+        cuts = sorted(pointers)
         fields, inits = [], []
 
-        def add(sym, raw):
+        def add(sym, start, end):
+            for off in cuts[bisect.bisect_left(cuts, start):bisect.bisect_left(cuts, end)]:
+                if start < off:
+                    add_plain(sym, blob[start:off])
+                expr = self.pointer_expr(*pointers[off])
+                fields.append(f"    uint32_t m{len(fields)}[1];")
+                inits.append(f"    {{{expr or 0}}},")
+                self.stats["ptr_words"] += expr is not None
+                start = off + 4
+            if start < end:
+                add_plain(sym, blob[start:end])
+
+        def add_plain(sym, raw):
             typ, count, vals = self.member(sym, raw, resolver)
             fields.append(f"    {typ} m{len(fields)}[{count}];")
             inits.append("    {" + ",\n     ".join(
@@ -285,13 +307,13 @@ class DataWriter:
             if start < pos:
                 continue    # a second name for the same address
             if start > pos:
-                add(Sym("", s.module, s.section, base + pos, 0, "data:byte", False), blob[pos:start])
+                add(Sym("", s.module, s.section, base + pos, 0, "data:byte", False), pos, start)
             end = min(start + s.size, limit) if s.size else limit
             if end > start:
-                add(s, blob[start:end])
+                add(s, start, end)
             pos = max(end, start)
         if pos < len(blob):
-            add(Sym("", "", "", base + pos, 0, "data:byte", False), blob[pos:])
+            add(Sym("", "", "", base + pos, 0, "data:byte", False), pos, len(blob))
         self.lines += ["struct __attribute__((packed)) " + cid + "_t {"] + fields + ["};",
                        f"struct {cid}_t {cid} __attribute__((aligned(32))) = {{"] + inits + ["};"]
         self.stats["bytes"] += len(blob)
@@ -305,15 +327,16 @@ def string_words(raw):
     """Indices of the 32-bit words of a table that hold text.
 
     shortcut: a guess from the bytes (NUL-terminated, zero-padded to a word;
-    under 4 characters only when it starts in lower case, 0x42480000 is 50.0f);
+    under 4 characters only when it starts in lower case or with "%",
+    0x42480000 is 50.0f);
     give the string its own symbol in symbols.txt if one is misread."""
     words, i = set(), 0
     while i + 4 <= len(raw):
         end = raw.find(b"\0", i)
         stop = (end + 4) & ~3
         s = raw[i:end] if end >= 0 else b""
-        if (s and all(0x20 <= c < 0x7F for c in s) and not any(raw[end:stop])
-                and (len(s) >= 4 or (len(s) >= 2 and s[:1].islower()))):
+        if (s and all(0x20 <= c < 0x7F or c in b"\t\n\r" for c in s) and not any(raw[end:stop])
+                and (len(s) >= 4 or (len(s) >= 2 and (s[:1].islower() or s[:1] == b"%")))):
             words.update(range(i // 4, stop // 4))
             i = stop
         else:
@@ -322,12 +345,16 @@ def string_words(raw):
 
 
 def self_check():
-    raw = b"igMetaField\0" + bytes.fromhex("801F9EF8" "42480000" "00000001") + b"id\0\0"
-    assert string_words(raw) == {0, 1, 2, 6}
+    raw = b"igMetaField\0" + bytes.fromhex("801F9EF8" "42480000" "00000001") + b"id\0\0%s\n\0"
+    assert string_words(raw) == {0, 1, 2, 6, 7}
     w = DataWriter()
     syms = [Sym("a", "dol", ".data", 0x100, 4, "", True), Sym("b", "dol", ".data", 0x108, 2, "data:string", True)]
     w.emit_region("r", 0x100, bytes(range(1, 13)), syms, lambda v: None)
     assert w.lines[1:5] == ["    uint32_t m0[1];", "    uint8_t m1[4];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
+    w = DataWriter()
+    w.emit_region("r", 0, bytes(12), [Sym("a", "rel", ".data", 0, 10, "", True)], lambda v: None, {4: ("t", 8)})
+    assert w.lines[1:5] == ["    uint8_t m0[4];", "    uint32_t m1[1];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
+    assert "gc_tgt_0 + 0x8" in "".join(w.lines)
 
 
 def main():
@@ -344,7 +371,6 @@ def main():
     ap.add_argument("--symbols", default="config/GCNE7D/symbols.txt")
     ap.add_argument("--symbols-rel", default="config/GCNE7D/symbols_rel.txt")
     ap.add_argument("--splits-rel", default="config/GCNE7D/splits_rel.txt")
-    ap.add_argument("--rel-base", default="", help="runtime load address of main.rel (hex); enables REL pointer relocation")
     ap.add_argument("--pointer-size", type=int, default=4, choices=(4, 8),
                     help="size of a pointer in the port build (4 = ILP32, the real layout; 8 = host-dev smoke build)")
     args = ap.parse_args()
@@ -383,7 +409,6 @@ def main():
 
     dol = DolImage(args.dol) if Path(args.dol).is_file() else None
     rel = RelImage(args.rel, args.splits_rel) if Path(args.rel).is_file() else None
-    rel_base = int(args.rel_base, 0) if args.rel_base else None
 
     # sorted symbol lists for nearest-symbol pointer resolution
     dol_syms = sorted((s.addr, s.name) for s in table.values() if s.module == "dol")
@@ -404,36 +429,24 @@ def main():
         a, n = dol_syms[i]
         return (n, v - a)
 
-    def resolve_rel(v):
-        if rel is None or rel_base is None or not (rel_base <= v < rel_base + rel.fix_size):
-            return None
-        off = v - rel_base
-        # find the section whose runtime range holds the offset
-        best = None
-        for sec, start in rel.runtime.items():
-            if sec == ".bss":
-                continue
-            size = rel.sections[sec][1]
-            if start <= off < start + size:
-                best = (sec, off - start)
-        if best is None:
-            return None
-        sec, saddr = best
-        lst = rel_by_section.get(sec, [])
-        addrs = [a for a, _ in lst]
-        i = bisect.bisect_right(addrs, saddr) - 1
-        if i < 0:
-            return None
-        a, n = lst[i]
-        return (n, saddr - a)
+    def rel_pointers(section):
+        """Offset -> (symbol, delta) of the relocated words of a REL section.
 
-    def resolver(v):
-        if v == 0:
-            return None
-        r = resolve_dol(v)
-        if r is None:
-            r = resolve_rel(v)
-        return r
+        The retail file keeps those words at zero; the targets are only in the
+        relocation table."""
+        out = {}
+        for off, (module, target_section, addend) in rel.pointers.get(section, {}).items():
+            if module == 0:
+                tgt = resolve_dol(addend)
+            else:
+                lst = rel_by_section.get(target_section, [])
+                i = bisect.bisect_right(lst, (addend, "\x7f")) - 1
+                tgt = (lst[i][1], addend - lst[i][0]) if i >= 0 else None
+            if tgt is None:
+                w.stats["ptr_unmapped"] += 1
+            else:
+                out[off] = tgt
+        return out
 
     # 3. emit
     w = DataWriter(args.pointer_size)
@@ -475,7 +488,11 @@ def main():
                              and (s.module == "dol" or x.section == s.section)),
                             key=lambda x: (x.addr, -x.size))
             n_targets = len(w.targets)
-            w.emit_region(cid, base, image.blob[off:off + size], inside, resolver)
+            if s.module == "dol":
+                w.emit_region(cid, base, image.blob[off:off + size], inside, resolve_dol)
+            else:
+                w.emit_region(cid, base, image.blob[off:off + size], inside, lambda v: None,
+                              rel_pointers(s.section))
             for target in list(w.targets)[n_targets:]:
                 if target not in queued and target not in defined:
                     queued.add(target)
@@ -497,7 +514,7 @@ def main():
     rep = ["# data loaded from the user's main.dol/main.rel (generated, not committed)",
            f"# provided: {len(provided)} symbols, {w.stats['bytes']} bytes, "
            f"{w.stats['ptr_words']} pointer words relocated"
-           + (f" (REL base {rel_base:#x})" if rel_base is not None else " (REL pointers left numeric: no --rel-base)")]
+           f", {w.stats['ptr_unmapped']} without a target symbol"]
     if dol is None or rel is None:
         rep.append(f"# main.dol: {'found' if dol else 'MISSING'}, main.rel: {'found' if rel else 'MISSING'}"
                    " - missing modules are not loaded")

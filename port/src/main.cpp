@@ -24,8 +24,12 @@
 // Each getMetaObject returns its meta object through a hidden result pointer
 // (mwcc ABI: igMetaObject** in the first argument slot), as the IG_GMO_*
 // macros of include/ig/ig_twins.h declare it. igMetaObject is forward-declared
-// by ig/ig_object.h.
+// by ig/ig_object.h. The result is the list of classes this call added, null
+// for a class that was registered before (retail fn_80057240); the meta object
+// itself is in the class's slot.
 extern "C" {
+extern igMetaObject* lbl_80232948; // igArenaMemoryPool
+extern igMetaObject* lbl_80233500; // igMemoryPool
 // DOL 0x8001C578: decompiled (src/ig/igMeta_8001C578.cpp). Builds the
 // igArenaMemoryPool igMetaObject through fn_80057240 (the generic
 // igMetaObject builder, "igMetaObject: " string).
@@ -129,25 +133,35 @@ static void stage_engine_context(void *)
 // Real decompiled code (igMeta_8001C578.cpp) from here on.
 static void stage_meta_registry(void *)
 {
-    igMetaObject *meta = nullptr;
-    igArenaMemoryPool_getMetaObject(&meta);
-    printf("      igArenaMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
+    igMetaObject *added = nullptr;
+    igArenaMemoryPool_getMetaObject(&added);
+    printf("      igArenaMemoryPool meta object = %p\n", (void *)lbl_80232948);
+    expect_result(lbl_80232948 != nullptr, "igArenaMemoryPool_getMetaObject registered the class");
 }
 
 // 5. igMemory pools: the pool base class meta object.
 static void stage_memory_pool_meta(void *)
 {
-    igMetaObject *meta = nullptr;
-    igMemoryPool_getMetaObject(&meta);
-    printf("      igMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
+    igMetaObject *added = nullptr;
+    igMemoryPool_getMetaObject(&added);
+    printf("      igMemoryPool meta object = %p\n", (void *)lbl_80233500);
+    expect_result(lbl_80233500 != nullptr, "igMemoryPool_getMetaObject registered the class");
 }
 
 // 6. The engine memory subsystem: fn_1_208 ends by creating the global
 // allocator (lbl_1_bss_894) that the pool table and everything after use.
+// The DOL main() hands the REL an 8 MB extra heap first (src/main/main.cpp:
+// base 0x7E000000, paged from ARAM); fn_1_3DEC carves the allocator out of it.
+extern "C" {
+extern void* lbl_80297520;
+extern igU32 lbl_80297524;
+}
+
 static void stage_memory_subsystem(void *)
 {
+    lbl_80297524 = 0x800000;
+    lbl_80297520 = aligned_alloc(0x1000, lbl_80297524);
+    expect(lbl_80297520 != nullptr, "8 MB extra heap reserved");
     fn_1_208();
 }
 
@@ -172,6 +186,7 @@ extern "C" {
 extern void* lbl_1_bss_730;
 extern void* lbl_1_bss_894;
 void* fn_1_344(void* self, void* alloc);
+void fn_1_3EF4(void* mgr);
 }
 
 // 7. The REL boot step "initIGMemPools".
@@ -186,9 +201,11 @@ static void stage_init_igmempools(void *)
     } else if (lbl_1_bss_730 == 0) {
         printf("      boot manager not built: allocator arena lbl_1_bss_894 is null\n");
     }
-    alignas(16) static unsigned char self[0x100];
-    memset(self, 0, sizeof self);
-    fn_1_4030(self);
+    expect(lbl_1_bss_730 != nullptr, "boot manager built");
+    // The two steps of fn_1_760 this stage covers: the pool array, then the pools.
+    fn_1_3EF4(lbl_1_bss_730);
+    fn_1_4030(lbl_1_bss_730);
+    expect(((void**)lbl_1_bss_730)[0x7C / 4] != nullptr, "manager +0x7C holds the pool the engine context takes");
 }
 
 static const Stage kStages[] = {
