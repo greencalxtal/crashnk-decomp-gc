@@ -199,8 +199,17 @@ numbers move as units are added.
 | 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | passes: `fn_1_3EF4` and `fn_1_4030` on the boot manager, as in `fn_1_760`; creates the six pools with a budget at UI level |
 | 8 | IGB load: the engine's own `igIGBFile::readFile` on `gcn/gfx/ui/butanim.igb` | passes with `PORT_DISC_ROOT` set, skipped without it: 11 objects, the classes `gc_assets.py` lists |
 
-No stage hits a stub today (`--survey`, ARM). The next step is the rest of
-`fn_1_760` (`src/rel/rel_760.cpp`), the REL boot.
+No stage hits a stub today (`--survey`, ARM).
+
+`--boot` runs the game's real entry point instead of the stages: `fn_1_8`, which
+calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it with
+`--survey` to go past stubs. It does not reach the main loop yet. On ARM
+(2026-12-26) it gets through the engine start, the loading loop (`fn_1_6D24`,
+real sleeps included) and the fonts, an `.igb` file linked into `main.rel`; then
+it starts creating the display and the renderer in `fn_1_9214` against 28 distinct
+`GX*`/`VI*`/`PAD*`/cache stubs, and stops in `fn_8009B764` (`igA_8009B63C.cpp:104`, a
+bad index while a texture is created). The next step is the graphics layer
+(see "Decision: feed the game's own GX library to VGX").
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -292,11 +301,19 @@ The port reads extracted files, not the image. Without an argument
   sees the mirrored byte. The object reference word (+4: pool id in the top
   byte, count in the low 23 bits) is handled by the `refcount-byte` shims; other
   such accesses are not searched for.
+- **64-bit values in halves**: the console passes and stores (high, low), ARM
+  and x86 (low, high). Code that splits a 64-bit argument or reads one word of a
+  64-bit field gets the wrong half; the `u64-halves` and `alarm-thread` shims
+  fix the two on the boot path. Other splits, not checked (it matters only if the
+  callee takes a 64-bit argument): `ig_80130e40`, `igMeta_800FE7FC`,
+  `ig_801270b0`, `rel_1db3a0`, `rel_1bc5b4`, `rel_21ab94`, `rel_1c5340`,
+  `rel_1c444c`, `rel_18356c`.
 - **Virtual tables**: mwcc's slot n is at `8 + 4 * n` from the vptr, g++'s at
   `4 * n`. `gen_port.py` adds the two dummy virtuals to every class that
-  introduces virtuals without `IG_MWCC_VT_HEADER()`. Not handled: about 70
-  classes, nearly all in the REL, with members before the first virtual (mwcc
-  puts the vptr after them, g++ at 0), and the mwcc flag argument of a virtual
+  introduces virtuals without `IG_MWCC_VT_HEADER()`. A class with members before
+  the first virtual (mwcc puts the vptr after them, g++ at 0) gets an
+  explicit pointer there from the `late-vptr` shim, and its virtuals become calls
+  through it. Not handled: the mwcc flag argument of a virtual
   destructor called by `delete`. A `_ZTVx` that no unit defines is the retail
   `__vt__x` table from `gen_data.py`, labelled 8 bytes earlier.
 - **Neighbouring data**: mwcc addresses data as one symbol plus an offset that
@@ -874,3 +891,20 @@ hits no stub. Not run on a Vita. What was wrong:
 
 At that point `DVDOpen` reported every file as missing; stage 8 came after, with
 `src/dvd_host.cpp`. The engine asks for `alchemy.ini` here, which the retail disc does not have either.
+
+## Verified here (2026-12-26): the real boot reaches the renderer
+
+`crashnk_port --boot --survey` under `qemu-arm` stops where "Engine core
+bring-up" says; the eight stages still pass, with and without the disc files.
+`host-dev` was rebuilt. Not run on a Vita. What was wrong:
+
+- **Heap**: the hand-written `OSCreateHeap` family is gone; the port now compiles
+  the decompiled `src/sdk/os/OSAlloc.c` (`include/sdk/dolphin/os.h` stands in for
+  the SDK header).
+- **Sleep**: `src/os_host.cpp` has alarms and `OSSuspendThread` for the main
+  thread; the 16 ms were passed as swapped halves (about two years).
+- **Embedded fonts**: `gen_data.py` swapped the words of the little-endian `.igb`
+  file at `lbl_1_rodata_1B8`, so nothing loaded and `make_node` got a null object.
+- `OSGetResetButtonState` and the MSL `qsort` (`fn_8007B464`) are provided.
+
+A crash on ARM now prints the registers and the likely callers.

@@ -170,6 +170,21 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
     fprintf(stderr, "port: registers eax %p ebx %p ecx %p edx %p esi %p edi %p esp %p ebp %p\n",
             (void *)g[11], (void *)g[8], (void *)g[10], (void *)g[9], (void *)g[5],
             (void *)g[4], (void *)g[7], (void *)g[6]);
+#elif defined(__arm__)
+    /* backtrace() finds no frames here without unwind tables, so list what looks
+     * like a return address on the stack: candidates, some are stale. */
+    const mcontext_t *m = &((ucontext_t *)ctx)->uc_mcontext;
+    extern char __executable_start[], etext[];
+    uintptr_t base = (uintptr_t)__executable_start;
+    fprintf(stderr, "port: registers r0 0x%lx r1 0x%lx r2 0x%lx r3 0x%lx sp 0x%lx\nport: maybe called from 0x%lx",
+            m->arm_r0, m->arm_r1, m->arm_r2, m->arm_r3, m->arm_sp, m->arm_lr);
+    const unsigned long *sp = (const unsigned long *)m->arm_sp;
+    for (int i = 0, shown = 0; i < 512 && shown < 16; i++)
+        if ((sp[i] & 1) && sp[i] > base && sp[i] < (uintptr_t)etext) {
+            fprintf(stderr, " 0x%lx", sp[i]);
+            shown++;
+        }
+    fputc('\n', stderr);
 #endif
     int survey = g_guard && port_trap_get_mode() == PORT_TRAP_CONTINUE;
     const port_data_stub *s = find_data_stub(info->si_addr);

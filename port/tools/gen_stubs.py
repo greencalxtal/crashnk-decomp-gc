@@ -39,7 +39,7 @@ DECOMP_LIKE = re.compile(
 # Names the host toolchain provides even when the library lookup is not possible.
 HOST_LIKE = re.compile(r"^(__cxa_|__gxx_|_Unwind_|__stack_chk|__dso_handle|_GLOBAL_OFFSET_TABLE_|"
                        r"_ZNSt|_ZNKSt|_ZSt|_ZTVN10__cxxabiv|_Znw|_Zna|_Zdl|_Zda|_ZTI[A-Za-z]|"
-                       r"__gmon_start__|_ITM_|_init|_fini|_start|__libc|__asan|__ubsan)")
+                       r"__gmon_start__|__executable_start$|etext$|_ITM_|_init|_fini|_start|__libc|__asan|__ubsan)")
 
 
 def sh(cmd):
