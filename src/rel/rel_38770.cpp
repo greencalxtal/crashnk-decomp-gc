@@ -81,18 +81,21 @@ Obj* fn_1_38770(Obj* self, s16 freeIt) {
             if (owner != 0) {
                 Node* it;
                 Node* end;
+                Node* last;
 
                 fn_1_26994(&it, owner);
                 for (;;) {
                     fn_1_269A0(&end, owner);
                     if (it == end)
                         break;
-                    {
+                    // retail asks for end() a second time before unlinking
+                    fn_1_269A0(&last, owner);
+                    if (it != last) {
                         Node* next = it->next;
                         if (it == owner->field08)
                             owner->field08 = next;
-                        it->prev->next = it->next;
                         it->next->prev = it->prev;
+                        it->prev->next = it->next;
                         it->next = owner->field0C;
                         it->prev = owner->field0C->prev;
                         owner->field0C->prev->next = it;

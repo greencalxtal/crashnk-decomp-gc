@@ -103,7 +103,7 @@ static inline void listRemoveAll(List* l, Obj* obj) {
     while (it != listEnd(l)) {
         if (it->val == obj) {
             Node* n = it;
-            if (it == listEnd(l)) break;
+            if (it == listEnd(l)) continue;  // back to the loop test, as retail
             it = it->next;
             listErase(l, n);
         } else {

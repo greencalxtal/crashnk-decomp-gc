@@ -29,8 +29,9 @@ extern "C" void fn_1_F408(char* self) {
     if (second != 0)
         second = fn_1_58768(second, manager, first, id);
     *(void**)(self + 0xC) = second;
-    *(void**)((char*)first + 0x1C) = second;
-    fn_1_4E2E4(*(void**)lbl_1_bss_12C5C, second);
-    *(unsigned char*)((char*)second + 0x960) = 1;
-    fn_1_F4F4(self, second);
+    // retail reloads both handles from self at each use
+    *(void**)(*(char**)(self + 8) + 0x1C) = *(void**)(self + 0xC);
+    fn_1_4E2E4(*(void**)lbl_1_bss_12C5C, *(void**)(self + 0xC));
+    *(*(unsigned char**)(self + 0xC) + 0x960) = 1;
+    fn_1_F4F4(self, *(void**)(self + 0xC));
 }

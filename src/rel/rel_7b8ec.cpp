@@ -157,7 +157,7 @@ static inline void listClear(List* l) {
     Node* it = listBegin(l);
     while (it != listEnd(l)) {
         Node* n = it;
-        if (n == listEnd(l)) break;
+        if (n == listEnd(l)) continue;  // back to the loop test, as retail
         it = it->next;
         listErase(l, n);
     }

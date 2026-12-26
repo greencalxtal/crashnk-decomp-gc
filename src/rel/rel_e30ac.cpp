@@ -44,6 +44,7 @@ struct BufE30 {
     u32 fC;   // 0x0C
     u32 f10;  // 0x10 base
     u32 f14;  // 0x14 stride
+    u32 f18;  // 0x18 fn_800D84A4 clears 0x1C bytes
 };
 
 struct BlkE30 {
