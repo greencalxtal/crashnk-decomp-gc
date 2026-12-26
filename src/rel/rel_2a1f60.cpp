@@ -37,7 +37,7 @@ s32 fn_1_290B40(f32 *, void *, void *, f32 *);
 s32 fn_1_2A39D8(void *, s32);
 void *fn_1_2A3A38(void *arg0, void *arg1, void *arg2);
 s32 fn_1_2A3B90(void *, s32, s32, f32 *);
-s32 fn_1_2A4A60();
+s32 fn_1_2A4A60(void* self);
 s32 fn_1_2A4ABC(void *, s32);
 s32 fn_1_2A5008(void *, void *);
 s32 fn_1_2F10CC(void *);
@@ -47,7 +47,7 @@ s32 fn_1_2F1488(f32 *, f32 *, f32 *);
 void * fn_1_2A1F60(void *arg0) {
     void *temp_r3;
 
-    fn_1_2A4A60();
+    fn_1_2A4A60(arg0);
     *(void**)((char*)(arg0)  + 0x0) = &lbl_1_data_37A20;
     *(f32*)((char*)(arg0)  + 0x2c) = 0.1f;
     temp_r3 = fn_1_236D64(0xC, 0xE);
@@ -456,8 +456,7 @@ loop_1:
         temp_f3 = *(f32*)((char*)(arg1)  + 0x20);
         temp_f22_3 = *(f32*)((char*)(arg1)  + 0x28);
         temp_f13 = farg0 * temp_f22_3;
-        0.0f;
-        if (((temp_f3 * temp_f3) + (temp_f0 * temp_f0)) == (temp_f13 * temp_f13)) {
+        if (((temp_f3 * temp_f3) + (temp_f0 * temp_f0)) <= (temp_f13 * temp_f13)) {
             temp_f1 = var_f27 * var_f27;
             var_f11 = 0.0f;
             var_f27 = farg1;
@@ -673,8 +672,7 @@ loop_20:
         temp_f1_2 = *(f32*)((char*)(arg1)  + 0x24);
         temp_f3_2 = *(f32*)((char*)(arg1)  + 0x28);
         temp_f0_2 = *( f32 *)((char*)_spbuf32 + 0) * temp_f3_2;
-        0.0f;
-        if (((temp_f0 * temp_f0) + (temp_f1_2 * temp_f1_2)) == (temp_f0_2 * temp_f0_2)) {
+        if (((temp_f0 * temp_f0) + (temp_f1_2 * temp_f1_2)) <= (temp_f0_2 * temp_f0_2)) {
             var_f17 = 0.0f;
             var_f18 = 0.0f;
             temp_f4_2 = ((*( f32 *)((char*)_spbuf32 + 4) - var_f29) * (2.0f / temp_f3_2)) + (var_f16 * var_f16);

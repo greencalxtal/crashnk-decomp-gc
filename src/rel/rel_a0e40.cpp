@@ -15,10 +15,10 @@ typedef int s32;
 
 extern "C" {
 extern char lbl_1_data_10038;
-void fn_1_A01A8(void* object);
+void fn_1_A01A8(void* object, void* owner);
 
-void* fn_1_A0E40(void* arg0) {
-    fn_1_A01A8(arg0);
+void* fn_1_A0E40(void* arg0, void* owner) {
+    fn_1_A01A8(arg0, owner);
     *(void**)((char*)arg0 + 4) = &lbl_1_data_10038;
     return arg0;
 }

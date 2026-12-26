@@ -8,7 +8,7 @@ typedef short s16;
 typedef long long s64;
 
 extern "C" {
-void fn_1_1E10A8(void);
+void fn_1_1E10A8(void* self);
 void fn_1_1E0F98(void* self);
 void fn_1_1E17E0(void* self, s32 idx);
 void fn_1_1E18B4(void* self);
@@ -55,7 +55,7 @@ extern u8 lbl_1_bss_5551C;
 
 extern "C" void fn_1_1E0B24(char* self, char* obj) {
     if (self[0x24] != 0) {
-        if (self[0x34] == 1) fn_1_1E10A8();
+        if (self[0x34] == 1) fn_1_1E10A8(self);
         fn_1_1E0F98(self);
         self[0x24] = 0;
     }

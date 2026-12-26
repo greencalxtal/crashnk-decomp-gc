@@ -11,7 +11,7 @@ typedef float f32;
 
 extern "C" {
 void fn_1_C2BB8(void* self);
-void fn_1_C35D8(f32* out, void* a, void* b, s32 zero, void* c, f32 f);
+void fn_1_C35D8(f32* out, void* a, void* b, s32 zero, f32 f);
 void fn_1_C40DC(void* self, f32* out, f32 t);
 void fn_1_C3D10(void* self, void* in);
 void fn_1_C3B54(void* self);
@@ -127,14 +127,8 @@ extern "C" void fn_1_C3B54(void* self) {
             *(f32*)(s + 0x58) = *(f32*)(s + 0xD8);
             *(f32*)(s + 0x5C) = *(f32*)(s + 0xDC);
 
-            // Retail passes the bits of out[1] (same word as +0x14) as the 5th argument.
-            union {
-                f32 f;
-                u32 w;
-            } yb;
-            yb.f = out[1];
-            f32 res[4];
-            fn_1_C35D8(res, s + 0x40, s + 0xE0, 0, (void*)yb.w, *(f32*)(s + 0x78));
+            f32 res[8];
+            fn_1_C35D8(res, s + 0x40, s + 0xE0, 0, *(f32*)(s + 0x78));
             *(u8*)(s + 0xC) = 1;
         }
 

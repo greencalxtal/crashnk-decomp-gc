@@ -121,7 +121,7 @@ extern "C" int fn_1_1DBD08(Self* self, u8 flag, f32 dt, f32 f2, f32 f3) {
     lazyInit(st->f390, st->b394, lbl_1_rodata_172F4);
     lazyInit(st->f398, st->b39C, lbl_1_rodata_172E4);
     lazyInit(st->f3A0, st->b3A4, lbl_1_rodata_172D0);
-    lazyInit(st->f3A8, st->b3AC, lbl_1_rodata_172D0);
+    lazyInit(st->f3A8, st->b3AC, lbl_1_rodata_172DC);
     lazyInit(st->f3B0, st->b3B4, lbl_1_rodata_172D0);
     lazyInit(st->f3B8, st->b3BC, lbl_1_rodata_172D0);
     lazyInit(st->f3C0, st->b3C4, lbl_1_rodata_172D0);
@@ -138,7 +138,7 @@ extern "C" int fn_1_1DBD08(Self* self, u8 flag, f32 dt, f32 f2, f32 f3) {
     f32 ratio = f2 / st->f3D0;
     f3 = maxF(f3, lbl_1_rodata_172D0);
 
-    self->f11C += dt * f3 * st->f3D8 - dt * (lbl_1_rodata_172E4 - f3) * st->f3E0;
+    self->f11C += dt * (f3 * st->f3D8) - dt * ((lbl_1_rodata_172E4 - f3) * st->f3E0);
 
     f32 progress = self->f11C;
     if (progress >= lbl_1_rodata_172E4) {

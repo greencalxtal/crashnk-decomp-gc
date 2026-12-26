@@ -109,7 +109,7 @@ extern "C" void fn_1_2623FC(void* arg0_, void* arg1_) {
                 while (s != arrEnd && *s != (u32)*(void**)(q + 8)) {
                     s++;
                 }
-                if (s != arrEnd) {
+                if (s == arrEnd) {
                     emitPair(arg0_, *(void**)(cur + 8),
                              *(void**)(q + 8));
                 }

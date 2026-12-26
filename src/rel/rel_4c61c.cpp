@@ -7,14 +7,14 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_4CB88(void);
+void fn_1_4CB88(void* self);
 unsigned fn_1_4CBAC(void* stream);
 void fn_1_4CAB0(void* stream);
 }
 
 extern "C" void fn_1_4C61C(char* self) {
     if (*(unsigned char*)(self + 0x4) == 0) {
-        fn_1_4CB88();
+        fn_1_4CB88(self);
     }
     if (fn_1_4CBAC(self) > *(unsigned*)(self + 0x20)) {
         fn_1_4CAB0(self);

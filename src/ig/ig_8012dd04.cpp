@@ -3,7 +3,7 @@
 #include "ig/ig_object.h"
 
 extern "C" void* fn_80112E94(void* self, void* child);
-extern "C" void* fn_80112EF8(void* self, void* child);
+extern "C" void* fn_80112EF8(void* self, void* child, void* obj);
 extern "C" void fn_8011302C(igObject** out, void* self, void* child);
 extern "C" void fn_800FA0E8(void* rec, igS32 n);
 
@@ -29,8 +29,8 @@ extern "C" void* fn_8012DD04(Node* self, void* child) {
     return r;
 }
 
-extern "C" void* fn_8012DD5C(Node* self, void* child) {
-    void* r = fn_80112EF8(self, child);
+extern "C" void* fn_8012DD5C(Node* self, void* child, void* obj) {
+    void* r = fn_80112EF8(self, child, obj);
     sync(self);
     return r;
 }

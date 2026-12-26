@@ -48,7 +48,7 @@ typedef struct Self {
     f32 x;  // 0x10
     f32 y;
     f32 z;
-    u8 pad2C[0x7C];
+    u8 pad1C[0x8C];
     u8 bA8;
     u8 bA9;
     u8 bAA;

@@ -341,7 +341,7 @@ extern "C" void fn_1_2EDE8C(char* verts, Tri* tris, s32 ntri, f32* accum,
         }
         centroid += 4;
     }
-    if (area == 0.0f) {
+    if (area <= 0.0f) {
         center[0] = 0.0f;
         center[1] = 0.0f;
         center[2] = 0.0f;

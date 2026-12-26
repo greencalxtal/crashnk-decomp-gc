@@ -49,7 +49,7 @@ DEFINES = ["PORT=1"]
 # Headers of include/ exposed to port sources. The rest of include/ (stdio.h,
 # string.h, stdlib.h, stdarg.h, stddef.h, stdbool.h, sdk/) is the MSL/SDK
 # tree and would shadow the host libc.
-OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h", "fake_tgmath.h",
+OVERLAY = ["dolphin", "ig", "rel", "main", "png", "macros.h", "global.h", "fake_tgmath.h",
            "postrace_inl.h", "target_cam.h", "vvfs.h"]
 
 # Units never compiled by the port, with the reason.
@@ -78,8 +78,6 @@ SHIMS = [
      'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
     ("gxcolor-by-address", r"ig_800c008c\.cpp$", r'(?<=struct GXColor \{\n    igU8 r, g, b, a;)', ' ~GXColor() {}',
      'the PowerPC ABI passes a struct by address (see GXStruct.h in GX_SHIMS)'),
-    ("noderef-by-address", r"(rel_(50884|5feec|ccacc)|tu_(0f1a7c|110ac8))\.cpp$", r'(?<=struct NodeRef \{\n    Node\* node;)', ' ~NodeRef() {}',
-     'fn_1_1B804 writes its result through a pointer; ARM returns a trivial 4-byte struct in r0 instead'),
     ("palette-endian", r"ig/ig_800e790c\.cpp$", r'DCStoreRange(NoSync)?\((pal|dst), (0x400|count \* 2)\);',
      lambda m: f"port_be16_swap({m[2]}, {'256' if m[2] == 'pal' else 'count'}); {m[0]}",
      'the renderer reads palettes as the GameCube stores them, big-endian; the code writes host halfwords'),
@@ -131,6 +129,16 @@ SHIMS = [
      r'(^|\n)([ \t]*(?:extern[ \t]+"C"[ \t]+)?)(?:unsigned long|u32|igU32|igSize|unsigned|int)([ \t]+strlen\()',
      r'\1\2size_t\3',
      'strlen returns size_t in the host libc; the decompiled declaration uses unsigned long'),
+    ("libpng-stdio", r"png/png_80152e24\.cpp$",
+     r'struct FILE \{[^}]*\};|(?m:^extern FILE __files\[\];$|^#define stderr .*$)',
+     lambda m: '#include <stdio.h>' if m[0].startswith('struct') else '',
+     'the host stdio.h has FILE and stderr'),
+    ("libpng-files-decl", r"png/png_8015c510\.cpp$", r'(?m)^char __files\[\];.*$', '',
+     'stderr comes from the host stdio.h (stderr-decl, stderr-stream)'),
+    ("mwcc-memcpy", r"png/png_80154b64\.cpp$", r'\b__memcpy\(', 'memcpy(',
+     '__memcpy is the mwcc intrinsic'),
+    ("declspec-sdata2", r"zlib/zlib_80165444\.cpp$", r'__declspec\(section "\.sdata2"\) ', '',
+     'the small-data section only matters to mwcc'),
     ("declspec-ctors", r"\.(cpp|c)$",
      r'__declspec\(section "(\.ctors|\.rodata)"\)',
      r'__attribute__((section("\1")))',
@@ -169,7 +177,7 @@ SHIMS = [
      r'(?m)^int fprintf\(void ?\* ?(?:stream|fp), const char ?\* ?fmt, \.\.\.\);$', '#include <stdio.h>',
      'the host stdio.h declares fprintf with FILE*'),
     ("stderr-stream", r"\.cpp$",
-     r'fprintf\((?:&__files\[0x[aA]0\]|\(void\*\)\(\(char\*\)__files \+ 0xA0\)), ', 'fprintf(stderr, ',
+     r'fprintf\((?:&__files\[0x[aA]0\]|\(void\*\)\(\(char\*\)__files \+ 0xA0\)|__files \+ 0xA0), ', 'fprintf(stderr, ',
      'the third 0x50-byte MSL FILE is stderr'),
     ("fabsf-decl", r"rel_e7ea4\.cpp$", r'(?m)^extern "C" float fabsf\(float\);$', '',
      'the host math headers already declare fabsf'),
@@ -538,6 +546,8 @@ def sh(cmd, **kw):
 # it would define the same symbols as the twin.
 SPLITS = [
     ("src/ig", "config/GCNE7D/splits.txt", "ig/"),
+    ("src/png", "config/GCNE7D/splits.txt", "png/"),
+    ("src/zlib", "config/GCNE7D/splits.txt", "zlib/"),
     ("src/rel", "config/GCNE7D/splits_rel.txt", "rel/"),
     ("src/auto", "config/GCNE7D/splits_rel.txt", "auto/"),
 ]

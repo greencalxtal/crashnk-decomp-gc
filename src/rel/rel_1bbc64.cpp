@@ -44,7 +44,7 @@ extern s32 lbl_80233D30;
 void fn_1_106D8(void* ctx, s32 flag);
 void* fn_800468DC(u32 pool, const char* text);
 u32 fn_80046988(s32 size);
-u32 fn_8004679C();
+u32 fn_8004679C(u32 self);
 void fn_8006BD54(void* block, void* header);
 void fn_800590E4(void* p);
 void* fn_80056688(void* meta, const char* name);
@@ -102,7 +102,7 @@ static inline void* internOrNull(const char* name) {
     if (lbl_802333A8 == 0) {
         u32 v = fn_80046988(0x10);
         if (v != 0) {
-            v = fn_8004679C();
+            v = fn_8004679C(v);
         }
         lbl_802333A8 = v;
     }

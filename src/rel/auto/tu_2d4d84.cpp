@@ -32,7 +32,7 @@ unsigned int fn_1_23737C(void);                                                /
 int abs(int x);
 void fn_1_2BB1B4(void* fp, const char* fmt, ...);                              // fprintf
 void* fn_1_2BCE6C(void* facet);                                                // qh_getcentrum
-double fn_1_2BD21C(void* a, void* b);                                          // qh_getangle
+float fn_1_2BD21C(void* a, void* b);                                           // qh_getangle
 void fn_1_2BE5E0(pointT* point, facetT* facet, realT* dist);                   // qh_distplane
 void fn_1_2D4A70(void* object, int size);                                      // qh_memfree
 int fn_1_2D809C(void);                                                         // qh_merge_degenredundant

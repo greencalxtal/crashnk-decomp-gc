@@ -38,7 +38,7 @@ void fn_1_237BCC(void* stream, u16* out);
 void fn_1_237C94(void* stream, f32* out);
 void* fn_1_236D64(int size, int align);
 void* fn_1_2EDBD8(void* arg0);
-void fn_1_2ED7D4(void* obj, void* buf);
+void fn_1_2ED7D4(void* obj, void* buf, s32 n);
 void fn_1_2ED510(void* obj, void* buf, s32 n);
 void fn_1_23C304(void* obj, int zero);
 void fn_1_1DAA48(void* obj, int zero);
@@ -51,6 +51,12 @@ void fn_1_23C424(void* vec);
 void fn_1_236D24(void* p);
 }
 
+struct Vec {
+    s32 cap;
+    s32 size;
+    void* data;
+};
+
 extern "C" void fn_1_23BB18(void* arg0_, s32 arg1, f32 f28) {
     char* stream = (char*)arg0_;
     f32* scale = (f32*)arg1;
@@ -60,15 +66,11 @@ extern "C" void fn_1_23BB18(void* arg0_, s32 arg1, f32 f28) {
     if (created != 0) {
         obj = fn_1_2EDBD8(created);
     }
-    s32 local4C = 0;
-    void* local50 = 0;
-    s32 local54 = 0;
-    s32 local40 = 0;
-    s32 local44 = 0;
-    void* local48 = 0;
+    Vec points = {0, 0, 0};
+    Vec tris = {0, 0, 0};
     s32 count14 = 0;
     fn_1_237C30(stream, &count14);
-    fn_1_23BD40(&local4C, (u32)count14);
+    fn_1_23BD40(&points, (u32)count14);
     f32 scaleX = scale[0];
     f32 scaleY = scale[1];
     f32 scaleZ = scale[2];
@@ -79,7 +81,7 @@ extern "C" void fn_1_23BB18(void* arg0_, s32 arg1, f32 f28) {
         fn_1_237C94(stream, &v[0]);
         fn_1_237C94(stream, &v[1]);
         fn_1_237C94(stream, &v[2]);
-        char* entry = (char*)local54 + off;
+        char* entry = (char*)points.data + off;
         *(f32*)(entry + 0) = v[0] * scaleX;
         *(f32*)(entry + 4) = v[1] * scaleY;
         *(f32*)(entry + 8) = v[2] * scaleZ;
@@ -87,10 +89,10 @@ extern "C" void fn_1_23BB18(void* arg0_, s32 arg1, f32 f28) {
         i++;
         off += 0x10;
     }
-    fn_1_2ED7D4(obj, (void*)local54);
+    fn_1_2ED7D4(obj, (void*)points.data, count14);
     s32 count10 = 0;
     fn_1_237C30(stream, &count10);
-    fn_1_23C1B8(&local40, (u32)count10);
+    fn_1_23C1B8(&tris, (u32)count10);
     s32 j = 0;
     while (j < count10) {
         u16 shortA = 0;
@@ -103,12 +105,12 @@ extern "C" void fn_1_23BB18(void* arg0_, s32 arg1, f32 f28) {
         shorts.a = shortA;
         shorts.b = shortB;
         shorts.c = shortC;
-        fn_1_23BDB0(&local40, (char*)local48 + local44 * 6, 1, &shorts);
+        fn_1_23BDB0(&tris, (char*)tris.data + tris.size * 6, 1, &shorts);
         j++;
     }
-    fn_1_2ED510(obj, local48, local44);
-    fn_1_23C304(&local40, 0);
-    fn_1_1DAA48(&local4C, 0);
+    fn_1_2ED510(obj, tris.data, tris.size);
+    fn_1_23C304(&tris, 0);
+    fn_1_1DAA48(&points, 0);
 }
 
 extern "C" void fn_1_23BD40(void* arg0_, u32 arg1) {

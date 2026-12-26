@@ -28,8 +28,8 @@ void png_set_IHDR(png_structp, png_infop, u32 width, u32 height, int bit_depth, 
 void fn_8016069C(png_structp, png_infop, png_color* palette, int num);   // png_set_PLTE
 void fn_801602DC(png_structp, png_infop, double gamma);                  // png_set_gAMA
 void fn_8016032C(png_structp, png_infop, u32 int_gamma);                 // png_set_gAMA_fixed
-void fn_80160048(png_structp, png_infop, float wx, float wy, float rx, float ry,
-                 float gx, float gy, float bx, float by);                // png_set_cHRM
+void fn_80160048(png_structp, png_infop, double wx, double wy, double rx, double ry,
+                 double gx, double gy, double bx, double by);                // png_set_cHRM
 void fn_8016015C(png_structp, png_infop, u32 wx, u32 wy, u32 rx, u32 ry,
                  u32 gx, u32 gy, u32 bx, u32 by);                        // png_set_cHRM_fixed
 void fn_80160748(png_structp, png_infop, int intent);                    // png_set_sRGB
@@ -472,20 +472,20 @@ void fn_8015D248(png_structp png, png_infop info, u32 length) {
         if (mismatch) {
             png_warning(png, "Ignoring incorrect cHRM value when sRGB is also present");
             fprintf(__files + 0xA0, "wx=%f, wy=%f, rx=%f, ry=%f\n",
-                    (double)((float)v[0] / 100000.0f), (double)((float)v[1] / 100000.0f),
-                    (double)((float)v[2] / 100000.0f), (double)((float)v[3] / 100000.0f));
+                    (double)((float)(s32)v[0] / 100000.0f), (double)((float)(s32)v[1] / 100000.0f),
+                    (double)((float)(s32)v[2] / 100000.0f), (double)((float)(s32)v[3] / 100000.0f));
             fprintf(__files + 0xA0, "gx=%f, gy=%f, bx=%f, by=%f\n",
-                    (double)((float)v[4] / 100000.0f), (double)((float)v[5] / 100000.0f),
-                    (double)((float)v[6] / 100000.0f), (double)((float)v[7] / 100000.0f));
+                    (double)((float)(s32)v[4] / 100000.0f), (double)((float)(s32)v[5] / 100000.0f),
+                    (double)((float)(s32)v[6] / 100000.0f), (double)((float)(s32)v[7] / 100000.0f));
             png_crc_finish(png, 0);
             return;
         }
     }
     fn_80160048(png, info,
-                (float)v[0] / 100000.0f, (float)v[1] / 100000.0f,
-                (float)v[2] / 100000.0f, (float)v[3] / 100000.0f,
-                (float)v[4] / 100000.0f, (float)v[5] / 100000.0f,
-                (float)v[6] / 100000.0f, (float)v[7] / 100000.0f);
+                (float)(s32)v[0] / 100000.0f, (float)(s32)v[1] / 100000.0f,
+                (float)(s32)v[2] / 100000.0f, (float)(s32)v[3] / 100000.0f,
+                (float)(s32)v[4] / 100000.0f, (float)(s32)v[5] / 100000.0f,
+                (float)(s32)v[6] / 100000.0f, (float)(s32)v[7] / 100000.0f);
     fn_8016015C(png, info, v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]);
     png_crc_finish(png, 0);
 }

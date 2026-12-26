@@ -97,7 +97,7 @@ data), `stubs.c`, `stubs.txt` (the stub list).
 
 ## Sources
 
-`gen_port.py` takes `src/ig`, `src/auto`, `src/rel`, the game's GX library
+`gen_port.py` takes `src/ig`, `src/png`, `src/zlib`, `src/auto`, `src/rel`, the game's GX library
 (`GX_UNITS`, see Graphics) and the twin sources
 (`tools/find_twins.py --sources`), applies shims to a copy, compiles each unit
 with the host compiler (`-fsyntax-only`, the flags of the build) and puts the
@@ -982,3 +982,14 @@ bring-up" says. What was wrong after the GX library was in:
   wrong bits of its cell, and `rel_24224.cpp` called the first as variadic (see
   Hazards).
 - **ARAM**: `gc_replacements.c` has a 16 MB host buffer; transfers finish at once.
+
+## Run with drawing, and open problems (2026-12-26)
+
+`port/tools/run_arm.sh` boots the ARM build under qemu and dumps frames.
+`port/tools/heapcheck.c` finds heap overflows; `port/tools/padcheck.py` lists
+struct fields whose 32-bit offset differs from their name or comment.
+
+Open: a 900-frame boot still aborts with `malloc(): corrupted top size`. The
+overflowed block is image memory reached from `fn_800C9C14` (mipmap generator,
+`src/ig/ig_800c9acc.cpp`) on compressed format 14, where `fn_800CB130` returns
+without setting the component count. Sizes not yet traced.

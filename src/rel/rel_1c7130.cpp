@@ -57,7 +57,7 @@ extern u32 lbl_802333A8;
 extern char lbl_1_data_26348[];
 extern char lbl_1_data_26350[];
 u32 fn_80046988(s32 a);
-u32 fn_8004679C(void);
+u32 fn_8004679C(u32 self);
 void* fn_800468DC(u32 a, void* b, void* c);
 void fn_8006BD54(void* block, void* header);
 void fn_800590E4(void* p);
@@ -98,7 +98,7 @@ static inline void* intern7130(char* s) {
             u32 t = fn_80046988(0x10);
 
             if (t != 0) {
-                t = fn_8004679C();
+                t = fn_8004679C(t);
             }
             lbl_802333A8 = t;
         }

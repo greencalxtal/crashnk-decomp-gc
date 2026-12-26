@@ -15,7 +15,11 @@ struct Deriv {
     virtual void v08();
     virtual void v0C();
     virtual void v10();
+#ifdef PORT  // PowerPC passes a struct by address
+    virtual void eval(const Time& t, f32** y, f32** dydt);
+#else
     virtual void eval(Time t, f32** y, f32** dydt);
+#endif
 };
 
 struct Vec {

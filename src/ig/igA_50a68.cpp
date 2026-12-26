@@ -22,8 +22,8 @@ extern "C" void fn_8001EBF8(igContext*, void* value);
 extern "C" void* fn_80031400(igU32 id);
 extern "C" void* fn_800370A0(igU32 id);
 extern "C" void fn_800326D4(void* self, igS32 value);
-extern "C" void fn_8004B0E8(int value);
-extern "C" void fn_8004B2E0();
+extern "C" void* fn_8004B0E8(int value);
+extern "C" void fn_8004B2E0(void* p);
 extern "C" void fn_8004E808(void* value);
 extern "C" void fn_800590E4(igObject* object);
 extern "C" void fn_80062054(void* config, int mode, const char* name,
@@ -159,8 +159,7 @@ extern "C" void fn_80050A68(AppSettings* settings, void* arg1) {
         ((igObjectVt*)object)->v0x050(object);
         ((igObjectVt*)head)->v0x138(object);
         releasePoolObject(object);
-        fn_8004B0E8(4);
-        fn_8004B2E0();
+        fn_8004B2E0(fn_8004B0E8(4));
         object->_24++;
         if (sp20._p[0] != 0 && current != head) {
             PoolObject* other = (PoolObject*)fn_800370A0(id);

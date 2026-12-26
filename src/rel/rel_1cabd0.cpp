@@ -159,6 +159,7 @@ struct Pool {
     s32 mode4;     // 0x04
     char pad8[0x10];
     void** arr18;  // 0x18
+    char pad1C[4];
     s32 next20;    // 0x20
     void* verts24; // 0x24
     s32 cur28;     // 0x28
@@ -375,7 +376,7 @@ extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5
                     lbl_1_rodata_1719C + *(f32*)(cfg + 0x2C));
         fn_800A8D9C(mat, &vec, &vec, 1);
         fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
-                    lbl_1_rodata_171A0 * *(f32*)(cfg + 0x2C) / (f32)n);
+                    lbl_1_rodata_171A0 * *(f32*)(cfg + 0x2C) / (f32)(s32)n);
         half = n >> 1;
         verts = entry->verts0;
         for (i = 0, off = 0; i < (s32)half; i++, off += 0x10) {
@@ -407,7 +408,7 @@ extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5
                     lbl_1_rodata_171A8);
         fn_800A8D9C(mat, &vec, &vec, 1);
         fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
-                    lbl_1_rodata_171AC * *(f32*)(cfg + 0x2C) / (f32)n);
+                    lbl_1_rodata_171AC * *(f32*)(cfg + 0x2C) / (f32)(s32)n);
         for (i = (s32)half, off = (s32)half * 0x10; i < (s32)n; i++, off += 0x10) {
             s32 r1;
             s32 r2;

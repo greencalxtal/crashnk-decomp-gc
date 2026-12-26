@@ -154,12 +154,8 @@ extern "C" s32 fn_1_197758(Spline* arg0, Vec* arg1) {
     }
     for (s32 k = 0; k < 4; k++) {
         if (fn_1_1979B0(arg0, best, arg1) == 0) {
-            s32 cand = best + 1;
-            s32 limit = list->count - 2;
-            if (cand > limit) {
-                cand = limit;
-            }
-            best = cand;
+            // Past the last segment it wraps to the first one.
+            best = best < list->count - 2 ? best + 1 : 0;
         } else if (fn_1_197A2C(arg0, best, arg1) == 0) {
             if (best <= 0) {
                 best = list->count - 2;

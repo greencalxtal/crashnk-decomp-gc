@@ -11,10 +11,10 @@
 typedef signed long s32;
 
 extern "C" {
-void fn_800A66FC();
+void fn_800A66FC(void* m);
 
 s32 fn_1_1DAC08(s32 arg0) {
-    fn_800A66FC();
+    fn_800A66FC((void*)arg0);
     return arg0;
 }
 }

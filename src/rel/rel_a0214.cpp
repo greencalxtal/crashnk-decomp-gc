@@ -173,7 +173,7 @@ extern "C" void fn_1_A04E8(void* self, void* owner, void* out1, void* out2) {
         u16 b = U16(r24, 0x1E);
         if (r23 == (s32)a && r22 == (s32)b) {
             s32 N = S32(PTR(stage, 0x10), 8) - 2;
-            r22 = ((u32)r22 < (u32)N) ? r22 + 1 : 0;
+            r22 = (r22 < N) ? r22 + 1 : 0;
         } else {
             r22 = (s32)b;
             r23 = (s32)a;

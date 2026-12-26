@@ -41,7 +41,7 @@ extern "C" void fn_1_7AFC4(void* self_) {
     }
     char* obj = (char*)lbl_1_bss_27C0;
     f32 t = fn_1_80264(lbl_1_bss_1ED2C, *(void**)(obj + 0x54), *(void**)(obj + 0x58));
-    f32 nf = (f32)*(u32*)(self + 0x20);
+    f32 nf = (f32)*(s32*)(self + 0x20);
     s32 idx = (s32)(t * nf);
     *(f32*)(self + 0x2c) = ((f32*)*(char**)(self + 0x24))[idx];
     *(f32*)(self + 0x30) = ((f32*)*(char**)(self + 0x28))[idx];

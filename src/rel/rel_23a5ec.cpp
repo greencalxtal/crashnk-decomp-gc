@@ -70,9 +70,9 @@ extern "C" void fn_1_23A690(void* arg0_) {
 }
 
 extern "C" void fn_1_23A71C(s32 arg0, s32 arg1) {
-    s32 spC;
+    s32 spC[2];
     s32 sp8 = arg1;
-    fn_1_23ACB0(&spC, (void*)(arg0 + 8), &sp8, arg0);
+    fn_1_23ACB0(spC, (void*)(arg0 + 8), &sp8, arg0);
 }
 
 extern "C" void fn_1_23A750(s32 arg0, s32 arg1) {

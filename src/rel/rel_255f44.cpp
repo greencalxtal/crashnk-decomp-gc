@@ -31,7 +31,7 @@ void* fn_1_256054(void* arg0, s16 arg1);
 void* fn_1_25610C(void* arg0, void* arg1);
 void fn_1_237C30(void* src, u32* out);
 void* fn_1_237DA8(void* src, void* out, s32 count);
-void fn_1_2379C0(void* src);
+void fn_1_2379C0(void* src, void* dst);
 void fn_1_2525DC(void* a, u8* str);
 void fn_1_237CDC(void* src, void* a, s32 b, s32 c);
 void fn_1_252568(void* self, void* arg);
@@ -47,9 +47,11 @@ extern "C" void* fn_1_255F44(void* arg0_, u32* arg1) {
         break;
     case 1: {
         fn_1_237DA8(*(void**)(arg0 + 0x78), arg1, 4);
+#ifndef PORT  // the stream is already little-endian
         u32 v = *arg1;
         *arg1 = (v << 24) + ((v << 8) & 0xFF0000) + ((v >> 8) & 0xFF00) +
                 (v >> 24);
+#endif
         break;
     }
     }
@@ -60,7 +62,7 @@ extern "C" void* fn_1_255FD4(void* arg0_, void* arg1) {
     char* arg0 = (char*)arg0_;
     switch (*(s32*)(arg0 + 0xC)) {
     case 0:
-        fn_1_2379C0(*(void**)(arg0 + 0x78));
+        fn_1_2379C0(*(void**)(arg0 + 0x78), arg1);
         fn_1_2525DC(arg0_, (u8*)arg1);
         break;
     case 1:

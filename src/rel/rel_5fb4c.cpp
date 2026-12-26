@@ -73,14 +73,14 @@ extern "C" void fn_1_5FB4C(void* self, void* ui, void* posA, void* posB, f32 sca
     s32 cls = 0;
     if (*(s32*)B(self, 0x8B0) != -1 && 0.1f < t) cls = *(s32*)B(scene, 0x2C);
 
-    fn_1_106270(B(self, 0xA88), is(self, cls, 0xF), posA, posB, scale);
-    fn_1_106270(B(self, 0xAAC), is(self, cls, 0x10), posA, posB, scale);
-    fn_1_106270(B(self, 0xAD0), is(self, cls, 0x11), posA, posB, scale);
-    fn_1_106270(B(self, 0xAF4), is(self, cls, 0x14) || is(self, cls, 0x12), posA, posB, scale);
-    fn_1_106270(B(self, 0xB18), is(self, cls, 0x13), posA, posB, scale);
-    fn_1_106270(B(self, 0xB3C), is(self, cls, 0x15), posA, posB, scale);
-    fn_1_106270(B(self, 0xB60), is(self, cls, 0x16), posA, posB, scale);
-    fn_1_106270(B(self, 0xB84), is(self, cls, 0x5), posA, posB, scale);
+    fn_1_106270(B(self, 0xA88), is(self, cls, 0xF), posA, posB, t);
+    fn_1_106270(B(self, 0xAAC), is(self, cls, 0x10), posA, posB, t);
+    fn_1_106270(B(self, 0xAD0), is(self, cls, 0x11), posA, posB, t);
+    fn_1_106270(B(self, 0xAF4), is(self, cls, 0x14) || is(self, cls, 0x12), posA, posB, t);
+    fn_1_106270(B(self, 0xB18), is(self, cls, 0x13), posA, posB, t);
+    fn_1_106270(B(self, 0xB3C), is(self, cls, 0x15), posA, posB, t);
+    fn_1_106270(B(self, 0xB60), is(self, cls, 0x16), posA, posB, t);
+    fn_1_106270(B(self, 0xB84), is(self, cls, 0x5), posA, posB, t);
 }
 
 // Speed-class icon: picks the icon string for the current class/state.

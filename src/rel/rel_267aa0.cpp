@@ -54,7 +54,7 @@ void fn_80006EF0(void* base, void* ctor, void* dtor, s32 zero);
 void* fn_800071D4(void* base, void* ctor, void* dtor, s32 size, s32 count);
 void fn_800081C4(const char* str, void** exc, void* fn);
 void fn_1_258AA8(void** out, void* buf);
-void fn_1_284C00(void* params, void* arg1, void* buf);
+void fn_1_284C00(void* params, void* arg1, void* buf, s32 ntri);
 void fn_1_23A1C8(void* list, void* slot, int one, void* item);
 void fn_1_2F1884(f32* out, void* src);
 void fn_1_2F1F24(f32* out, void* a, void* b);
@@ -211,11 +211,11 @@ extern "C" void fn_1_268188(void* x0, void* points_, void* list_,
             ctr -= 1;
         } while (ctr != 0);
     }
-    f32 inv = 1.0f / (f32)count;
+    f32 inv = 1.0f / (f32)(u32)count;
     outSum[0] *= inv;
     outSum[1] *= inv;
     outSum[2] *= inv;
-    f32 inv2 = 1.0f / (f32)count;
+    f32 inv2 = 1.0f / (f32)(u32)count;
     outVar[0] = (var3 * inv2) - (outSum[0] * outSum[0]);
     outVar[1] = (var0 * inv2) - (outSum[1] * outSum[1]);
     outVar[2] = (var1 * inv2) - (outSum[2] * outSum[2]);
@@ -308,7 +308,7 @@ extern "C" void* fn_1_267AA0(void* arg0, void* arg1, void* arg2_,
             i += 1;
         }
     }
-    fn_1_284C00(params, arg1, buf);
+    fn_1_284C00(params, arg1, buf, *(s32*)(arg2 + 4));
     fn_80006EF0(buf, (void*)&fn_1_231E0C, (void*)&fn_1_2493CC, 0);
     void* node_ = fn_1_236D64(0xC0, 0x13);
     char* node = (char*)node_;

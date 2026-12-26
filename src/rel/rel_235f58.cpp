@@ -12,11 +12,11 @@ typedef signed long s32;
 extern "C" {
 s32 fn_1_235F58(void* arg0);
 void fn_1_235FAC(void* arg0);
-void fn_1_235FF4(void* arg0, u32 arg1, u16 arg2);
+void* fn_1_235FF4(void* arg0, u32 arg1, u16 arg2);
 void fn_1_236040(void* arg0, s32 arg1);
 void* fn_1_2360BC(void* arg0, void* arg1);
 void fn_1_2360DC(void* arg0, int minus1);
-void fn_8004B15C(u32 size, u32 align);
+void* fn_8004B15C(u32 size, u32 align);
 void fn_8004B2E0(s32 arg);
 }
 
@@ -38,18 +38,17 @@ extern "C" void fn_1_235FAC(void* arg0_) {
     ((void (**)(void*, void*))((VtObj*)obj4)->vt)[0x2C / 4](obj4, arg0_);
 }
 
-extern "C" void fn_1_235FF4(void* arg0_, u32 arg1, u16 arg2) {
+extern "C" void* fn_1_235FF4(void* arg0_, u32 arg1, u16 arg2) {
     if (arg1 > 0x100000) {
-        fn_8004B15C(arg1, arg2);
-        return;
+        return fn_8004B15C(arg1, arg2);
     }
     void* obj4 = *(void**)((char*)arg0_ + 4);
-    ((void (**)(void*))((VtObj*)obj4)->vt)[0x20 / 4](obj4);
+    return ((void* (**)(void*, u32, u16))((VtObj*)obj4)->vt)[0x20 / 4](obj4, arg1, arg2);
 }
 
 extern "C" void fn_1_236040(void* arg0_, s32 arg1) {
     void* obj4 = *(void**)((char*)arg0_ + 4);
-    u32 r = ((u32 (**)(void*))((VtObj*)obj4)->vt)[0x58 / 4](obj4);
+    u32 r = ((u32 (**)(void*, s32))((VtObj*)obj4)->vt)[0x58 / 4](obj4, arg1);
     if ((r & 0xFF) != 0) {
         void* obj4b = *(void**)((char*)arg0_ + 4);
         ((void (**)(void*, s32))((VtObj*)obj4b)->vt)[0x2C / 4](obj4b, arg1);

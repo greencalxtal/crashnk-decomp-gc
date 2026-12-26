@@ -39,7 +39,7 @@ void fn_1_CA9DC(void* self, s32 arg) {
     f32 angle;
     f32 axis[3];
     f32 q[4];
-    f32 tmp[4];
+    f32 tmp[8];
 
     fn_1_C2F54(self);
     angle = lbl_1_rodata_154DC *

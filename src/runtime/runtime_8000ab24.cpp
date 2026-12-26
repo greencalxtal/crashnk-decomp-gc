@@ -16,7 +16,7 @@ int fn_80009EB0(TrkBuf*, u16*);
 int fn_8000A320(TrkBuf*, u16);
 int fn_8000A3E8(TrkBuf*, u8*, u32);
 int fn_8000E2EC(TrkBuf*);
-int fn_8000E324(u8);
+int fn_8000E324(u8, u32, u32);
 u32 fn_8000E568();
 void fn_8000E578(u32, u32, int);
 void fn_8000E5F4(u8, int);
@@ -257,7 +257,7 @@ extern "C" void fn_8000B570(TrkBuf* buf) {
         return;
     }
     if (err == 0) {
-        err = fn_8000E324(type);
+        err = fn_8000E324(type, first, last);
     }
     if (err == 0) {
         Prepare(buf, 0);

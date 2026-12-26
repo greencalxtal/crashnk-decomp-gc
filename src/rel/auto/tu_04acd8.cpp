@@ -67,7 +67,7 @@ extern "C" s32 fn_1_4ACD8(s32 arg0) {
 // 0x4AD98: dispatch on the table row and hand the buffer to the matching parser.
 extern "C" s32 fn_1_4AD98(void) {
     u8* base = lbl_1_data_9ED0;
-    s32 sp20, sp18, sp10, sp8;
+    s32 sp20[2], sp18[2], sp10[2], sp8[2];  // {value; u16}
     void* temp_r30;
 
     temp_r30 = fn_1_4B4AC(base + 0x13C, 0);
@@ -90,19 +90,19 @@ extern "C" s32 fn_1_4AD98(void) {
     } else if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x1B4)) == 0) {
         fn_1_38AE8(lbl_1_bss_B834, lbl_1_bss_1153C, &lbl_1_bss_B834);
     } else if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x1C4)) == 0) {
-        fn_1_1789E8(&sp20, lbl_1_bss_1153C);
-        *(s32*)((u8*)lbl_1_bss_1E11C + 0x58) = sp20;
+        fn_1_1789E8(sp20, lbl_1_bss_1153C);
+        *(s32*)((u8*)lbl_1_bss_1E11C + 0x58) = sp20[0];
     } else if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x1C8)) == 0) {
-        fn_1_1789E8(&sp18, lbl_1_bss_1153C);
-        *(s32*)((u8*)lbl_1_bss_1E11C + 0x5C) = sp18;
+        fn_1_1789E8(sp18, lbl_1_bss_1153C);
+        *(s32*)((u8*)lbl_1_bss_1E11C + 0x5C) = sp18[0];
         *(u8*)((u8*)lbl_1_bss_1E11C + 0x68) = 1;
     } else if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x1D0)) == 0) {
-        fn_1_1789E8(&sp10, lbl_1_bss_1153C);
-        *(s32*)((u8*)lbl_1_bss_1E11C + 0x60) = sp10;
+        fn_1_1789E8(sp10, lbl_1_bss_1153C);
+        *(s32*)((u8*)lbl_1_bss_1E11C + 0x60) = sp10[0];
         *(u8*)((u8*)lbl_1_bss_1E11C + 0x68) = 1;
     } else if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x1D8)) == 0) {
-        fn_1_1789E8(&sp8, lbl_1_bss_1153C);
-        *(s32*)((u8*)lbl_1_bss_1E11C + 0x64) = sp8;
+        fn_1_1789E8(sp8, lbl_1_bss_1153C);
+        *(s32*)((u8*)lbl_1_bss_1E11C + 0x64) = sp8[0];
         *(u8*)((u8*)lbl_1_bss_1E11C + 0x68) = 1;
     }
     return 1;

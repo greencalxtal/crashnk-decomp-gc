@@ -249,7 +249,7 @@ extern "C" void fn_800B3F70(Self* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
             while (var_r25 < arg2) {
                 temp_r4 = *var_r31;
                 temp_f1 = lbl_8023A278[3];
-                lbl_8023A278[3] = temp_f1 + (f32) (temp_r4 - 2);
+                lbl_8023A278[3] = temp_f1 + (f32) (u32) (temp_r4 - 2);
                 fn_800B4F90(arg0, temp_r4, var_r30, 0xA0);
                 temp_r0 = *var_r31;
                 var_r25 += 1;
@@ -262,7 +262,7 @@ extern "C" void fn_800B3F70(Self* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) 
             while (var_r25 < arg2) {
                 temp_r4 = *var_r31;
                 temp_f1 = lbl_8023A278[3];
-                lbl_8023A278[3] = temp_f1 + (f32) (temp_r4 - 2);
+                lbl_8023A278[3] = temp_f1 + (f32) (u32) (temp_r4 - 2);
                 fn_800B4F90(arg0, temp_r4, var_r30, 0x98);
                 temp_r0 = *var_r31;
                 var_r25 += 1;

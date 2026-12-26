@@ -48,6 +48,7 @@ struct Sub54 {
 struct Arg0 {
     u8 pad00[0x08];
     Sub08* f08;  // 0x08
+    u8 pad0C[4];
     f32 f10;     // 0x10
     f32 f14;     // 0x14
     u8 pad18[0x04];

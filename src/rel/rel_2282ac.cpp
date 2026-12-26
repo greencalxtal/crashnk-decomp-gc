@@ -70,7 +70,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
     if (lbl_1_bss_5F8F8 != 0) {
         if (entry->field30 != 0) {
             Node* node = entry->field34;
-            s32 index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+            s32 index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
             Pool* pool = poolFor(scene, index);
             if (pool->highWater < 0) {
                 pool->highWater = pool->count;
@@ -87,7 +87,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
         fn_801362B8(arg0, arg1);
         if (entry->field30 != 0) {
             Node* node = entry->field34;
-            s32 index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+            s32 index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
             Pool* pool = poolFor(scene, index);
             if (pool->count > 0) {
                 void* item = pool->items[pool->count - 1];
@@ -106,7 +106,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
     fn_1_2288FC(entry, valid);
 
     Node* node = entry->field40;
-    s32 index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+    s32 index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
     Pool* pool = poolFor(scene, index);
     s32 n = pool->count;
     if (n < pool->capacity) {
@@ -118,7 +118,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
     fn_800F7BCC(scene, pool, index);
 
     node = entry->field38;
-    index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+    index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
     pool = poolFor(scene, index);
     n = pool->count;
     if (n < pool->capacity) {
@@ -131,7 +131,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
 
     if (entry->field30 != 0) {
         node = entry->field34;
-        index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+        index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
         pool = poolFor(scene, index);
         if (pool->highWater < 0) {
             pool->highWater = pool->count;
@@ -150,7 +150,7 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
 
     if (entry->field30 != 0) {
         node = entry->field34;
-        index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+        index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
         pool = poolFor(scene, index);
         if (pool->callback != 0) {
             void* item = pool->items[pool->count - 1];
@@ -166,33 +166,21 @@ extern "C" s32 fn_1_2282AC(void* arg0, void* arg1) {
     }
 
     node = entry->field38;
-    index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+    index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
     pool = poolFor(scene, index);
     if (pool->callback != 0) {
-        void* item = pool->items[pool->count - 1];
-        if (item == node) {
-            pool->callback(item, *(void**)(scene + 0x30));
-        }
+        pool->callback(pool->items[pool->count - 1], *(void**)(scene + 0x30));
     }
     pool->count--;
-    if (pool->count == pool->highWater) {
-        pool->highWater = -1;
-    }
     fn_800F7BCC(scene, pool, index);
 
     node = entry->field40;
-    index = node->fieldA + *(s32*)(scene + 0x44 + node->field8 * 4);
+    index = node->fieldA + (*(s32**)(scene + 0x44))[node->field8];
     pool = poolFor(scene, index);
     if (pool->callback != 0) {
-        void* item = pool->items[pool->count - 1];
-        if (item == node) {
-            pool->callback(item, *(void**)(scene + 0x30));
-        }
+        pool->callback(pool->items[pool->count - 1], *(void**)(scene + 0x30));
     }
     pool->count--;
-    if (pool->count == pool->highWater) {
-        pool->highWater = -1;
-    }
     fn_800F7BCC(scene, pool, index);
 
     return 0;

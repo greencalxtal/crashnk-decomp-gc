@@ -150,11 +150,9 @@ void fn_1_29BDDC(void *arg0, void *arg1, void *arg2, f32 farg0, f32 farg1) {
         }
         temp_f3_3 = *(f32*)((char*)(var_r27)  + 0xa8);
         temp_f1 = -((*(f32*)((char*)(var_r29)  + 0x220) * *(f32*)((char*)(arg1)  + 0x4)) - *(f32*)((char*)(var_r28)  + 0x200));
-        0.0f;
-        if (temp_f1 == temp_f3_3) {
+        if (temp_f1 >= temp_f3_3) {
             temp_f0_3 = *(f32*)((char*)(var_r27)  + 0xac);
-            0.0f;
-            if (temp_f1 != temp_f0_3) {
+            if (!(temp_f1 <= temp_f0_3)) {
                 var_f3 = temp_f1 - temp_f0_3;
                 goto block_11;
             }
@@ -243,11 +241,11 @@ block_11:
 }
 void fn_1_29C294(void *arg0, void *arg1) {
     f32 _spbuf32[153];
-    *( void* *)((char*)_spbuf32 + 416) = &*( f32 *)((char*)_spbuf32 + 0) + 0x1B0;
-    *( f32 *)((char*)_spbuf32 + 420) = 3;
-    *( f32 *)((char*)_spbuf32 + 424) = 3;
-    *( f32 *)((char*)_spbuf32 + 428) = 4;
-    fn_80007024(&*( f32 *)((char*)_spbuf32 + 0) + 0x220, fn_1_29CD10, &fn_1_297E1C, 0xD0, 3);
+    *( void* *)((char*)_spbuf32 + 416) = (char*)_spbuf32 + 0x1B0;
+    *( s32 *)((char*)_spbuf32 + 420) = 3;
+    *( s32 *)((char*)_spbuf32 + 424) = 3;
+    *( s32 *)((char*)_spbuf32 + 428) = 4;
+    fn_80007024((char*)_spbuf32 + 0x220, fn_1_29CD10, &fn_1_297E1C, 0xD0, 3);
     fn_1_29C35C(arg0, arg1, &*( f32 *)((char*)_spbuf32 + 0), 1.0f);
     fn_80006FAC(&*( f32 *)((char*)_spbuf32 + 544), &fn_1_297E1C, 0xD0, 3);
 }
@@ -452,11 +450,9 @@ loop_14:
         *(f32*)((char*)(var_r23)  + 0x210) = (f32) (1.0f / *(f32 *)(*(void **)((char *)temp_r19_2 + 0x90)));
         temp_f3 = *(f32*)((char*)(var_r22_2)  + 0xa8);
         temp_f1 = -((*(f32*)((char*)(var_r25)  + 0x220) * *(f32*)((char*)(arg1)  + 0x4)) - *(f32*)((char*)(var_r23)  + 0x200));
-        0.0f;
-        if (temp_f1 == temp_f3) {
+        if (temp_f1 >= temp_f3) {
             temp_f0 = *(f32*)((char*)(var_r22_2)  + 0xac);
-            0.0f;
-            if (temp_f1 != temp_f0) {
+            if (!(temp_f1 <= temp_f0)) {
                 var_f3 = temp_f1 - temp_f0;
                 goto block_19;
             }

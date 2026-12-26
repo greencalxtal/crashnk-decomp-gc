@@ -212,7 +212,12 @@ BYTE_WORDS = {"lbl_1_data_C40": 0xB0 // 4, "lbl_1_rodata_178": 2, "lbl_1_rodata_
     lbl_1_rodata_20094 lbl_1_rodata_200B8 lbl_1_rodata_200D8 lbl_1_rodata_20668
     lbl_1_rodata_217BC lbl_1_rodata_21818 lbl_1_rodata_23C04 lbl_1_rodata_24344
     lbl_1_rodata_24348 lbl_1_rodata_246C0
+    lbl_1_data_2808C lbl_1_data_2EAD8 lbl_1_data_2EEC0 lbl_1_data_36578 lbl_1_data_AB50
 """.split(), 1)
+
+# Words inside a REL symbol that retail reads with lbz or lhz: {offset: width}.
+SUBWORDS = {"lbl_1_data_1E2B0": {0: 2}, "lbl_1_data_27A60": {0xBC: 1}, "lbl_1_data_27FC8": {0xC4: 1},
+            "lbl_1_data_3FE8": {0xC8: 1}, "lbl_1_data_9210": {0x53C: 1, 0x540: 1}, "lbl_1_data_A9E8": {0xC0: 1, 0xC8: 1}}
 
 class Sym:
     __slots__ = ("name", "module", "section", "addr", "size", "attrs", "listed")
@@ -278,7 +283,9 @@ IGB_MAGIC = bytes.fromhex("dafa0000")
 STRUCTS = [
     (0x801EB8E0, 0x801EB9A0, "16H160B"),    # CRI video: clip words, then scan and quantiser tables
     (0x80208370, 0x80208500, "3I4BI"),      # igImage formats: TblRec[]
+    (0x80209FE0, 0x80209FE8, "4B"),         # two GXColor constants
     (0x80212A58, 0x80212CD4, "3I4BI" * 31 + "4I"),  # TexFormatInfo[31], then four words
+    (0x802231F8, 0x802242F8, "4BI"),        # zlib's fixed Huffman tables: {u8 exop, bits; u32 base}
     (0x8022C244, 0x8022C314, "3I4B"),       # GXDefaultVATList: GXVtxAttrFmtList[]
     (0x8022C490, 0x8022C9B8, "I7H2xI36B"),  # the SDK's GXRenderModeObj tables
 ]
@@ -344,17 +351,21 @@ class DataWriter:
         base symbol + offset, so neighbours must keep their retail distance.
         `pointers` holds the relocated words of a REL section by offset."""
         pointers = pointers or {}
-        cuts = sorted(pointers)
+        narrow = {s.addr - base + o: w for s in syms for o, w in SUBWORDS.get(s.name, {}).items()}
+        cuts = sorted({**pointers, **narrow})
         fields, inits = [], []
 
         def add(sym, start, end):
             for off in cuts[bisect.bisect_left(cuts, start):bisect.bisect_left(cuts, end)]:
                 if start < off:
                     add_plain(sym, blob[start:off])
-                expr = self.pointer_expr(*pointers[off])
-                fields.append(f"    uint32_t m{len(fields)}[1];")
-                inits.append(f"    {{{expr or 0}}},")
-                self.stats["ptr_words"] += expr is not None
+                if off in narrow:
+                    add_plain(Sym("", "", "", 0, 0, f"data:{narrow[off]}byte", False), blob[off:off + 4])
+                else:
+                    expr = self.pointer_expr(*pointers[off])
+                    fields.append(f"    uint32_t m{len(fields)}[1];")
+                    inits.append(f"    {{{expr or 0}}},")
+                    self.stats["ptr_words"] += expr is not None
                 start = off + 4
                 sym = Sym("", sym.module, sym.section, sym.addr, sym.size, sym.attrs, False)    # past its BYTE_WORDS
             if start < end:
@@ -443,6 +454,10 @@ def self_check():
     w.emit_region("r", 0, bytes(12), [Sym("a", "rel", ".data", 0, 10, "", True)], lambda v: None, {4: ("t", 8)})
     assert w.lines[1:5] == ["    uint8_t m0[4];", "    uint32_t m1[1];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
     assert "gc_tgt_0 + 0x8" in "".join(w.lines)
+    w = DataWriter()
+    w.emit_region("r", 0, bytes(0x53C) + b"%s %s\0\1\0" + bytes(4),
+                  [Sym("lbl_1_data_9210", "rel", ".data", 0, 0, "", False)], lambda v: None)
+    assert w.lines[2:5] == ["    uint8_t m1[4];", "    uint8_t m2[4];", "    uint32_t m3[1];"] and "0x73, 0x00, 0x01, 0x00" in "".join(w.lines)
 
 
 def main():

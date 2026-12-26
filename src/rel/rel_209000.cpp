@@ -134,13 +134,13 @@ extern "C" s32 fn_1_2091C0(Arg9000* arg0, f32 farg0) {
     if (!(arg0->f34 < arg0->f30)) {
         arg0->f34 = lbl_1_rodata_1768C;
         if (arg0->byte2C != 0) {
-            f32 rnd = (f32)(((Vt2C*)*(void***)lbl_1_bss_5C25C)->slot2C(lbl_1_bss_5C25C)) / lbl_1_rodata_17690;
+            f32 rnd = (f32)(s32)(((Vt2C*)*(void***)lbl_1_bss_5C25C)->slot2C(lbl_1_bss_5C25C)) / lbl_1_rodata_17690;
             arg0->f30 = (arg0->f44 - arg0->f40) * rnd + arg0->f40;
             Rt* o = (Rt*)arg0->f24;
             if (o != 0)
                 ((Vt90*)o->vt)->slot94(o);
         } else {
-            f32 rnd = (f32)(((Vt2C*)*(void***)lbl_1_bss_5C25C)->slot2C(lbl_1_bss_5C25C)) / lbl_1_rodata_17690;
+            f32 rnd = (f32)(s32)(((Vt2C*)*(void***)lbl_1_bss_5C25C)->slot2C(lbl_1_bss_5C25C)) / lbl_1_rodata_17690;
             arg0->f30 = (arg0->f3C - arg0->f38) * rnd + arg0->f38;
             Rt* o = (Rt*)arg0->f24;
             if (o != 0)

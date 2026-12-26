@@ -2,11 +2,13 @@
 // fn_1_76258(self->0x28) when bit 1 of arg->0x38 is set, else returns 0.
 
 extern "C" {
-int fn_1_76258(void*);
+typedef signed long s32;
 
-int fn_1_7C30C(char* self, char* arg) {
+int fn_1_76258(void*, void*, s32);
+
+int fn_1_7C30C(char* self, char* arg, s32 flag) {
     if (*(unsigned*)(arg + 0x38) & 2)
-        return fn_1_76258(*(void**)(self + 0x28));
+        return fn_1_76258(*(void**)(self + 0x28), arg, flag);
     return 0;
 }
 }

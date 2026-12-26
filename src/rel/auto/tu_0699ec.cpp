@@ -25,13 +25,13 @@ extern "C" {
 extern char lbl_1_data_D130[];
 extern u8* lbl_1_bss_28B0;
 
-void fn_1_6ADA8(void);
+void fn_1_6ADA8(void* self);
 void fn_1_6B310(void*);
-void fn_1_6B3CC(void);
+void fn_1_6B3CC(void* self);
 void fn_1_6B418(void*);
-void fn_1_6B484(void);
+void fn_1_6B484(void* self);
 void fn_1_6B514(void*);
-void fn_1_6B644(void);
+void fn_1_6B644(void* self);
 s32 fn_1_68BBC(void* mgr, const char* name, const char* kind, s32 a, s32 b, s32 c, s32 d,
                void (*cb)(void*, s32), s32 e);
 }
@@ -49,16 +49,16 @@ extern "C" void fn_1_699EC(void* mgr) {
     case 0:
         switch (S(lbl_1_bss_28B0, 0x184)) {
         case 0:
-            fn_1_6ADA8();
+            fn_1_6ADA8(mgr);
             fn_1_6B310(mgr);
             r30 = 1;
             break;
         case 1:
-            fn_1_6B484();
+            fn_1_6B484(mgr);
             fn_1_6B418(mgr);
             break;
         case 4:
-            fn_1_6B644();
+            fn_1_6B644(mgr);
             fn_1_6B418(mgr);
             break;
         case 5:
@@ -68,11 +68,11 @@ extern "C" void fn_1_699EC(void* mgr) {
             fn_1_6B418(mgr);
             break;
         case 2:
-            fn_1_6B484();
+            fn_1_6B484(mgr);
             fn_1_6B418(mgr);
             break;
         case 3:
-            fn_1_6B484();
+            fn_1_6B484(mgr);
             fn_1_6B418(mgr);
             break;
         }
@@ -82,7 +82,7 @@ extern "C" void fn_1_699EC(void* mgr) {
         fn_1_6B514(mgr);
         break;
     case 2:
-        fn_1_6B484();
+        fn_1_6B484(mgr);
         fn_1_6B418(mgr);
         break;
     case 3:
@@ -92,13 +92,13 @@ extern "C" void fn_1_699EC(void* mgr) {
         fn_1_6B418(mgr);
         break;
     case 5:
-        fn_1_6B484();
+        fn_1_6B484(mgr);
         break;
     case 6:
         fn_1_6B418(mgr);
         break;
     case 7:
-        fn_1_6B3CC();
+        fn_1_6B3CC(mgr);
         break;
     }
 

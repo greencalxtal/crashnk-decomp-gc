@@ -111,9 +111,9 @@ extern "C" void fn_1_5A3AC(void* self) {
             if (*(u32*)B(self, 0xC88) > lbl_1_bss_14258) {
                 void* item = *(void**)*(void**)B(self, 0xC84);
                 void* base = lbl_80242144;
-                f32 v44[3];
+                f32 v44[16];
                 fn_800A6E3C(v44, B(item, *(s32*)B(base, 8)), item);
-                f32 v84[3];
+                f32 v84[16];
                 fn_800A6E3C(v84, v44);
                 fn_800A6E3C(fn_1_6C4B4(*(void**)B(self, 0x3C)), v84);
                 void* own2 = *(void**)*(void**)B(self, 0x3C);

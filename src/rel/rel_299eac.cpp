@@ -421,7 +421,7 @@ loop_35:
     }
 }
 s32 fn_1_29A4F0(void *arg0) {
-    f32 buf[16];
+    f32 buf[18];
 
     fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 4, 4, buf);
     *(f32*)((char*)(arg0)  + 0x10) = buf[0];

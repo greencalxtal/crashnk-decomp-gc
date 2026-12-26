@@ -496,7 +496,7 @@ extern "C" s32 fn_800ED200(Self* self, s64 now) {
 // Tick the player: fetch the current time from the clock source (vtable slot
 // 0x5C), update the entries when it changed, and blend the evaluated tracks.
 extern "C" void* fn_800EDCB8(Self* self, void** source) {
-    u64 now = ((u64(*)(void**))((Obj*)*source)->vtable[0x5C / 4])(source);
+    u64 now = ((u64(*)(void**))((Obj*)source)->vtable[0x5C / 4])(source);
     s32 count = ((s32 (*)(Obj*))self->p0C->vtable[0x54 / 4])(self->p0C);
     if (self->valid30 != 0 && self->t28 == now)
         return self->p20;
@@ -524,8 +524,8 @@ extern "C" void* fn_800EDCB8(Self* self, void** source) {
                             ((void (*)(Eval*, void*, u64, void*, s32))ev->vtable[0x5C / 4])(
                                 ev, &tr->quat14, owner->time28, &tr->id08, 0);
                         } else {
-                            ((void (*)(Eval*, void*, void*))ev->vtable[0x64 / 4])(
-                                ev, &tr->quat14, &tr->trans24);
+                            ((void (*)(Eval*, void*, void*, u64, void*, s32))ev->vtable[0x64 / 4])(
+                                ev, &tr->quat14, &tr->trans24, owner->time28, &tr->id08, 0);
                         }
                         if (tr->mirror38 != -1) {
                             u8* extra = (u8*)tr + tr->mirror38 * 4;

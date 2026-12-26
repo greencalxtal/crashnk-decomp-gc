@@ -11,10 +11,10 @@ typedef unsigned int u32;
 
 extern "C" {
 extern char lbl_1_data_10018[];
-void fn_1_A01A8(void* self);
+void* fn_1_A01A8(void* self, void* owner);
 
-void* fn_1_A086C(void* self) {
-    fn_1_A01A8(self);
+void* fn_1_A086C(void* self, void* a) {
+    fn_1_A01A8(self, a);
     *(void**)((char*)self + 4) = lbl_1_data_10018;
     *(u32*)((char*)self + 0x14) = 0;
     return self;

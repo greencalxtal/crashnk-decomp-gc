@@ -262,8 +262,8 @@ extern "C" void fn_1_53C40(u8* self, u8* arg) {
 
 // 0x53D84: per-frame HUD update (see the file header).
 extern "C" s32 fn_1_53D84(u8* self) {
-    f32 v[3];
-    f32 m[4];
+    f32 v[4];
+    f32 m[8];
     f32 f2;
     f32 f1;
     f32 f0;

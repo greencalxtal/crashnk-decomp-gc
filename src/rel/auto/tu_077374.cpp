@@ -33,7 +33,7 @@ extern "C" void fn_1_77374(char* self) {
     if (self[0x10] != 0) {
         void* g = lbl_1_bss_27C0;
         f32 k = fn_1_80264(lbl_1_bss_1ED2C, *(void**)((char*)g + 0x54), *(void**)((char*)g + 0x58));
-        s32 idx = (s32)(k * (f32)*(u32*)(self + 0x20));
+        s32 idx = (s32)(k * (f32)*(s32*)(self + 0x20));
         *(f32*)(self + 0x2C) = ((f32*)*(void**)(self + 0x24))[idx];
         *(f32*)(self + 0x30) = ((f32*)*(void**)(self + 0x28))[idx];
     }

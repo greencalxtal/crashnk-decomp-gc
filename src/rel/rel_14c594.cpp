@@ -45,7 +45,7 @@ void fn_1_167960(void* obj);
 void fn_1_167A84(void* obj, void* arg);
 void fn_1_1679EC(void* obj);
 void fn_1_167A78(void* obj, int mode);
-void fn_1_167A90(void* obj, void* a, void* b);
+void fn_1_167A90(void* obj, int idx, void* a, void* b);
 }
 
 struct Rel14C594Self {
@@ -202,7 +202,7 @@ extern "C" int fn_1_14C7FC(Rel14C594Self* self, int mode, void** out1, u32* out2
                 continue;
             }
             char* entryBase = (char*)self + index * 4;
-            fn_1_167A90(obj, *(void**)(entryBase + 0xFC), *(void**)(entryBase + 0x11C));
+            fn_1_167A90(obj, index, *(void**)(entryBase + 0xFC), *(void**)(entryBase + 0x11C));
             *out1 = *(void**)(entryBase + 0xDC);
             *out2 = 0x400;
             if (*(u32*)(entryBase + 0xFC) == 2) {

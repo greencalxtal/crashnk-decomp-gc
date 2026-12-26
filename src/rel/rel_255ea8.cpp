@@ -12,12 +12,14 @@ char* fn_1_255EA8(char* self, char* value) {
         fn_1_237C94(*(void**)(self + 0x78), value);
     } else if (kind == 1) {
         fn_1_237DA8(*(void**)(self + 0x78), value, 4);
+#ifndef PORT  // the stream is already little-endian
         unsigned char* b = (unsigned char*)value;
         unsigned char b0 = b[0], b1 = b[1];
         b[0] = b[3];
         b[1] = b[2];
         b[2] = b1;
         b[3] = b0;
+#endif
     }
     return self;
 }

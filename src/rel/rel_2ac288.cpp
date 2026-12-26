@@ -122,17 +122,17 @@ void fn_1_2AC304(void *arg0, void *arg1, s32 *arg2, f32 *arg3, void *arg4, f32 f
     temp_f20_2 = *(f32*)((char*)(arg2)  + 0x2c);
     temp_f12 = *(f32*)((char*)(arg2)  + 0x28);
     temp_f1_2 = temp_f1 + ((f32) fabsf(temp_f5 * (f32) temp_f11) + ((f32) fabsf(temp_f3 * (f32) temp_f7) + (f32) fabsf(temp_f4 * (f32) temp_f9)));
-    *(f32*)((char*)(arg0)  + 0x20) = (s32) (((((0.0f - temp_f7_2) + temp_f19_2) - *(f32 *)((char *)temp_r8 + 0x10)) * *(f32*)((char*)(temp_r8)  + 0x1c)) - 0.5f);
+    *(s32*)((char*)(arg0)  + 0x20) = (s32) (((((0.0f - temp_f7_2) + temp_f19_2) - *(f32 *)((char *)temp_r8 + 0x10)) * *(f32*)((char*)(temp_r8)  + 0x1c)) - 0.5f);
     temp_r4 = *(void **)((char*)(arg0)  + 0x44);
-    *(f32 *)((char *)arg0 + 0x10) = (s32) ((((temp_f7_2 + temp_f19_2) - *(f32 *)((char *)temp_r4 + 0x10)) * *(f32*)((char*)(temp_r4)  + 0x1c)) - 0.5f);
+    *(s32 *)((char *)arg0 + 0x10) = (s32) ((((temp_f7_2 + temp_f19_2) - *(f32 *)((char *)temp_r4 + 0x10)) * *(f32*)((char*)(temp_r4)  + 0x1c)) - 0.5f);
     temp_r4_2 = *(void **)((char*)(arg0)  + 0x44);
-    *(f32*)((char*)(arg0)  + 0x24) = (s32) (((((0.0f - temp_f13) + temp_f12) - *(f32 *)((char *)temp_r4_2 + 0x14)) * *(f32*)((char*)(temp_r4_2)  + 0x1c)) - 0.5f);
+    *(s32*)((char*)(arg0)  + 0x24) = (s32) (((((0.0f - temp_f13) + temp_f12) - *(f32 *)((char *)temp_r4_2 + 0x14)) * *(f32*)((char*)(temp_r4_2)  + 0x1c)) - 0.5f);
     temp_r4_3 = *(void **)((char*)(arg0)  + 0x44);
-    *(f32*)((char*)(arg0)  + 0x14) = (s32) ((((temp_f13 + temp_f12) - *(f32 *)((char *)temp_r4_3 + 0x14)) * *(f32*)((char*)(temp_r4_3)  + 0x1c)) - 0.5f);
+    *(s32*)((char*)(arg0)  + 0x14) = (s32) ((((temp_f13 + temp_f12) - *(f32 *)((char *)temp_r4_3 + 0x14)) * *(f32*)((char*)(temp_r4_3)  + 0x1c)) - 0.5f);
     temp_r4_4 = *(void **)((char*)(arg0)  + 0x44);
-    *(f32*)((char*)(arg0)  + 0x28) = (s32) (((((0.0f - temp_f1_2) + temp_f20_2) - *(f32 *)((char *)temp_r4_4 + 0x18)) * *(f32*)((char*)(temp_r4_4)  + 0x1c)) - 0.5f);
+    *(s32*)((char*)(arg0)  + 0x28) = (s32) (((((0.0f - temp_f1_2) + temp_f20_2) - *(f32 *)((char *)temp_r4_4 + 0x18)) * *(f32*)((char*)(temp_r4_4)  + 0x1c)) - 0.5f);
     temp_r4_5 = *(void **)((char*)(arg0)  + 0x44);
-    *(f32 *)((char *)arg0 + 0x18) = (s32) ((((temp_f1_2 + temp_f20_2) - *(f32 *)((char *)temp_r4_5 + 0x18)) * *(f32*)((char*)(temp_r4_5)  + 0x1c)) - 0.5f);
+    *(s32 *)((char *)arg0 + 0x18) = (s32) ((((temp_f1_2 + temp_f20_2) - *(f32 *)((char *)temp_r4_5 + 0x18)) * *(f32*)((char*)(temp_r4_5)  + 0x1c)) - 0.5f);
     *(u32 *)((char *)arg0 + 0x30) = (s32)((*(s32 *)((char *)arg0 + 0x20) + *(s32 *)((char *)arg0 + 0x10)) >> 1);
     var_f4 = (temp_f5 * temp_f5) + ((temp_f3 * temp_f3) + (temp_f4 * temp_f4));
     *(u32 *)((char *)arg0 + 0x34) = (s32)((*(s32 *)((char *)arg0 + 0x24) + *(s32 *)((char *)arg0 + 0x14)) >> 1);
@@ -189,24 +189,7 @@ void fn_1_2AC304(void *arg0, void *arg1, s32 *arg2, f32 *arg3, void *arg4, f32 f
     *(u32*)((char*)(arg4)  + 0x44) = 0;
 }
 void fn_1_2AC88C(void *arg0, s32 *arg1, void *arg2) {
-    s32 sp4C;
-    s32 sp48;
-    s32 sp44;
-    s32 sp40;
-    s32 sp3C;
-    s32 sp38;
-    s32 sp34;
-    s32 sp30;
-    s32 sp2C;
-    s32 sp28;
-    s32 sp24;
-    s32 sp20;
-    s32 sp1C;
-    s32 sp18;
-    s32 sp14;
-    s32 sp10;
-    s32 spC;
-    s32 sp8;
+    s32 sp[18];
     s32 *temp_r3_2;
     s32 *temp_r3_3;
     s32 *temp_r4_3;
@@ -271,8 +254,8 @@ loop_1:
         switch (temp_r3) {
         case 0x13:
             temp_r7 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r3 = temp_r7 + ((temp_r7 >> 1) + 1);
             var_r0 = *(u32*)((char*)(var_r28)  + 0x24) + *(u32*)((char*)(var_r28)  + 0x28);
 block_14:
@@ -287,60 +270,60 @@ block_14:
             goto loop_1;
         case 0x14:
             temp_r7_2 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x24) + (0xFF - *(u32*)((char*)(var_r28)  + 0x28));
             var_r3 = temp_r7_2 + ((temp_r7_2 >> 1) + 1);
             goto block_14;
         case 0x15:
             temp_r7_3 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r3 = temp_r7_3 + ((temp_r7_3 >> 1) + 1);
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + *(u32*)((char*)(var_r28)  + 0x28);
             goto block_14;
         case 0x16:
             temp_r7_4 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + (0xFF - *(u32*)((char*)(var_r28)  + 0x28));
             var_r3 = temp_r7_4 + ((temp_r7_4 >> 1) + 1);
             goto block_14;
         case 0x17:
             temp_r7_5 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r3 = temp_r7_5 + ((temp_r7_5 >> 1) + 1);
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + *(u32*)((char*)(var_r28)  + 0x24);
             goto block_14;
         case 0x18:
             temp_r7_6 = *(u32*)((char*)(var_r28)  + 0x2c);
-            var_r4 = *(u32*)((char*)(var_r29)  + 0x1) * 2;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 2;
+            var_r4 = *(u8*)((char*)var_r29 + 0x1) * 2;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 2;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + (0xFF - *(u32*)((char*)(var_r28)  + 0x24));
             var_r3 = temp_r7_6 + ((temp_r7_6 >> 1) + 1);
             goto block_14;
         case 0x19:
             var_r4 = *(u8*)((char*)(var_r29)  + 0x1) * 3;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 3;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 3;
             var_r3 = *(u32*)((char*)(var_r28)  + 0x2c) * 4;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + (*(u32*)((char*)(var_r28)  + 0x24) + *(u32*)((char*)(var_r28)  + 0x28));
             goto block_14;
         case 0x1A:
             var_r4 = *(u8*)((char*)(var_r29)  + 0x1) * 3;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 3;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 3;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + (*(u32*)((char*)(var_r28)  + 0x24) + (0xFF - *(u32*)((char*)(var_r28)  + 0x28)));
             var_r3 = *(u32*)((char*)(var_r28)  + 0x2c) * 4;
             goto block_14;
         case 0x1B:
             var_r4 = *(u8*)((char*)(var_r29)  + 0x1) * 3;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 3;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 3;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + ((0xFF - *(u32*)((char*)(var_r28)  + 0x24)) + *(u32*)((char*)(var_r28)  + 0x28));
             var_r3 = *(u32*)((char*)(var_r28)  + 0x2c) * 4;
             goto block_14;
         case 0x1C:
             var_r4 = *(u8*)((char*)(var_r29)  + 0x1) * 3;
-            var_r5 = *(u32*)((char*)(var_r29)  + 0x2) * 3;
+            var_r5 = *(u8*)((char*)var_r29 + 0x2) * 3;
             var_r3 = *(u32*)((char*)(var_r28)  + 0x2c) * 4;
             var_r0 = *(u32*)((char*)(var_r28)  + 0x20) + ((0xFF - *(u32*)((char*)(var_r28)  + 0x24)) + (0xFF - *(u32*)((char*)(var_r28)  + 0x28)));
             goto block_14;
@@ -377,13 +360,13 @@ block_14:
         case 0x24:
         case 0x25:
             temp_r5_3 = &var_r28[temp_r3];
-            temp_r6 = (*(u32*)((char*)(var_r29)  + 0x3) << 8) + *(u32*)((char*)(var_r29)  + 0x4);
+            temp_r6 = (*(u8*)((char*)var_r29 + 0x3) << 8) + *(u8*)((char*)var_r29 + 0x4);
             temp_r29 = (void *)((char*)var_r29 + 7);
             if ((s32) *(u32*)((char*)(temp_r5_3)  - 0x8c) <= (s32) *(u8*)((char*)(var_r29)  + 0x2)) {
                 var_r29 = (void *)((char *)(u32)temp_r29 + temp_r6);
             } else {
-                temp_cr0_lt = (s32) *(u32*)((char*)(temp_r5_3)  - 0x7c) < (s32) *(u32*)((char*)(var_r29)  + 0x1);
-                temp_r0_3 = (*(u32*)((char*)(temp_r29)  - 0x2) << 8) + *(u32*)((char*)(temp_r29)  - 0x1);
+                temp_cr0_lt = (s32) *(u32*)((char*)(temp_r5_3)  - 0x7c) < (s32) *(u8*)((char*)var_r29 + 0x1);
+                temp_r0_3 = (*(u8*)((char*)(temp_r29)  - 0x2) << 8) + *(u8*)((char*)(temp_r29)  - 0x1);
                 var_r29 = (void *)((char *)(u32)temp_r29 + temp_r0_3);
                 if (temp_cr0_lt != 0) {
                     fn_1_2AC88C(arg0, var_r28, (void *)((char *)var_r29 - temp_r0_3 + temp_r6));
@@ -403,7 +386,7 @@ block_14:
         case 0x2A:
         case 0x2B:
             temp_r8 = (void *)((char*)arg0 + (temp_r3 * 4));
-            if (((s32) *(u32*)((char*)(temp_r8)  - 0x94) >= (s32) ((*(u8*)((char*)(var_r29)  + 0x1) << 0x10) + ((*(u8*)((char*)(var_r29)  + 0x2) << 8) + *(u8*)((char*)(var_r29)  + 0x3)))) && ((s32) *(u32*)((char*)(temp_r8)  - 0x84) <= (s32) ((*(u32*)((char*)(var_r29)  + 0x4) << 0x10) + ((*(u8*)((char*)(var_r29)  + 0x5) << 8) + *(u8*)((char*)(var_r29)  + 0x6))))) {
+            if (((s32) *(u32*)((char*)(temp_r8)  - 0x94) >= (s32) ((*(u8*)((char*)(var_r29)  + 0x1) << 0x10) + ((*(u8*)((char*)(var_r29)  + 0x2) << 8) + *(u8*)((char*)(var_r29)  + 0x3)))) && ((s32) *(u32*)((char*)(temp_r8)  - 0x84) <= (s32) ((*(u8*)((char*)var_r29 + 0x4) << 0x10) + ((*(u8*)((char*)(var_r29)  + 0x5) << 8) + *(u8*)((char*)(var_r29)  + 0x6))))) {
                 var_r29 = (void *)((char*)(void *)((char*)var_r29 + 7));
                 goto loop_1;
             }
@@ -424,133 +407,133 @@ block_14:
         case 0x4:
             temp_r3_4 = *(u8*)((char*)(var_r29)  + 0x2);
             temp_r5_4 = *(u8*)((char*)(var_r29)  + 0x3);
-            temp_r4_4 = (*(u32*)((char*)(var_r29)  + 0x1) + *(u32*)((char*)(var_r28)  + 0x30)) << temp_r3;
+            temp_r4_4 = (*(u8*)((char*)var_r29 + 0x1) + *(u32*)((char*)(var_r28)  + 0x30)) << temp_r3;
             var_r29 = (void *)((char*)(void *)((char*)var_r29 + 4));
-            sp38 = temp_r4_4;
+            sp[12] = temp_r4_4;
             temp_r3_5 = (temp_r3_4 + *(u32*)((char*)(var_r28)  + 0x34)) << temp_r3;
-            sp3C = temp_r3_5;
+            sp[13] = temp_r3_5;
             temp_r0_4 = (temp_r5_4 + *(u32*)((char*)(var_r28)  + 0x38)) << temp_r3;
-            sp40 = temp_r0_4;
+            sp[14] = temp_r0_4;
             temp_r5_5 = *(u32*)((char*)(var_r28)  + 0x40) + temp_r3;
-            sp48 = temp_r5_5;
+            sp[16] = temp_r5_5;
             temp_r5_6 = 0x10 - temp_r5_5;
             temp_r6_2 = (s32) *(u32*)((char*)(arg0)  + 0x20) >> temp_r5_6;
-            sp18 = temp_r6_2;
-            sp18 = temp_r6_2 - temp_r4_4;
+            sp[4] = temp_r6_2;
+            sp[4] = temp_r6_2 - temp_r4_4;
             temp_r6_3 = (s32) *(u32*)((char*)(arg0)  + 0x24) >> temp_r5_6;
-            sp1C = temp_r6_3;
-            sp1C = temp_r6_3 - temp_r3_5;
+            sp[5] = temp_r6_3;
+            sp[5] = temp_r6_3 - temp_r3_5;
             temp_r6_4 = (s32) *(u32*)((char*)(arg0)  + 0x28) >> temp_r5_6;
-            sp20 = temp_r6_4;
-            sp20 = temp_r6_4 - temp_r0_4;
+            sp[6] = temp_r6_4;
+            sp[6] = temp_r6_4 - temp_r0_4;
             temp_r6_5 = (s32) *(u32*)((char*)(arg0)  + 0x10) >> temp_r5_6;
-            sp8 = temp_r6_5;
+            sp[0] = temp_r6_5;
             temp_r7_7 = temp_r6_5 + 1;
-            sp8 = temp_r7_7;
-            sp8 = temp_r7_7 - temp_r4_4;
+            sp[0] = temp_r7_7;
+            sp[0] = temp_r7_7 - temp_r4_4;
             temp_r6_6 = (s32) *(u32*)((char*)(arg0)  + 0x14) >> temp_r5_6;
-            spC = temp_r6_6;
+            sp[1] = temp_r6_6;
             temp_r7_8 = temp_r6_6 + 1;
-            spC = temp_r7_8;
-            spC = temp_r7_8 - temp_r3_5;
+            sp[1] = temp_r7_8;
+            sp[1] = temp_r7_8 - temp_r3_5;
             temp_r6_7 = (s32) *(u32*)((char*)(arg0)  + 0x18) >> temp_r5_6;
-            sp10 = temp_r6_7;
+            sp[2] = temp_r6_7;
             temp_r7_9 = temp_r6_7 + 1;
-            sp10 = temp_r7_9;
-            sp10 = temp_r7_9 - temp_r0_4;
+            sp[2] = temp_r7_9;
+            sp[2] = temp_r7_9 - temp_r0_4;
             temp_r6_8 = (s32) *(u32*)((char*)(arg0)  + 0x30) >> temp_r5_6;
-            sp28 = temp_r6_8;
-            sp28 = temp_r6_8 - temp_r4_4;
+            sp[8] = temp_r6_8;
+            sp[8] = temp_r6_8 - temp_r4_4;
             temp_r4_5 = (s32) *(u32*)((char*)(arg0)  + 0x34) >> temp_r5_6;
-            sp2C = temp_r4_5;
-            sp2C = temp_r4_5 - temp_r3_5;
+            sp[9] = temp_r4_5;
+            sp[9] = temp_r4_5 - temp_r3_5;
             temp_r3_6 = (s32) *(u32*)((char*)(arg0)  + 0x38) >> temp_r5_6;
-            sp30 = temp_r3_6;
-            sp30 = temp_r3_6 - temp_r0_4;
-            sp34 = ((s32) *(u32*)((char*)(arg0)  + 0x3c) >> temp_r5_6) + 1;
-            sp4C = *(u32*)((char*)(var_r28)  + 0x44);
+            sp[10] = temp_r3_6;
+            sp[10] = temp_r3_6 - temp_r0_4;
+            sp[11] = ((s32) *(u32*)((char*)(arg0)  + 0x3c) >> temp_r5_6) + 1;
+            sp[17] = *(u32*)((char*)(var_r28)  + 0x44);
             temp_r0_5 = *(u32*)((char*)(var_r28)  + 0x3c);
-            var_r28 = &sp8;
-            sp44 = temp_r0_5;
+            var_r28 = sp;
+            sp[15] = temp_r0_5;
             goto loop_1;
         case 0x9:
             temp_r4_6 = *(u8*)((char*)(var_r29)  + 0x1);
-            if (var_r28 != &sp8) {
-                sp8 = *(u32*)((char*)(var_r28)  + 0x0);
-                spC = *(u32*)((char*)(var_r28)  + 0x4);
-                sp10 = *(u32*)((char*)(var_r28)  + 0x8);
-                sp14 = *(u32*)((char*)(var_r28)  + 0xc);
-                sp18 = *(u32*)((char*)(var_r28)  + 0x10);
-                sp1C = *(u32*)((char*)(var_r28)  + 0x14);
-                sp20 = *(u32*)((char*)(var_r28)  + 0x18);
-                sp24 = *(u32*)((char*)(var_r28)  + 0x1c);
-                sp28 = *(u32*)((char*)(var_r28)  + 0x20);
-                sp2C = *(u32*)((char*)(var_r28)  + 0x24);
-                sp30 = *(u32*)((char*)(var_r28)  + 0x28);
-                sp34 = *(u32*)((char*)(var_r28)  + 0x2c);
-                sp38 = *(u32*)((char*)(var_r28)  + 0x30);
-                sp3C = *(u32*)((char*)(var_r28)  + 0x34);
-                sp40 = *(u32*)((char*)(var_r28)  + 0x38);
-                sp44 = *(u32*)((char*)(var_r28)  + 0x3c);
-                sp48 = *(u32*)((char*)(var_r28)  + 0x40);
+            if (var_r28 != sp) {
+                sp[0] = *(u32*)((char*)(var_r28)  + 0x0);
+                sp[1] = *(u32*)((char*)(var_r28)  + 0x4);
+                sp[2] = *(u32*)((char*)(var_r28)  + 0x8);
+                sp[3] = *(u32*)((char*)(var_r28)  + 0xc);
+                sp[4] = *(u32*)((char*)(var_r28)  + 0x10);
+                sp[5] = *(u32*)((char*)(var_r28)  + 0x14);
+                sp[6] = *(u32*)((char*)(var_r28)  + 0x18);
+                sp[7] = *(u32*)((char*)(var_r28)  + 0x1c);
+                sp[8] = *(u32*)((char*)(var_r28)  + 0x20);
+                sp[9] = *(u32*)((char*)(var_r28)  + 0x24);
+                sp[10] = *(u32*)((char*)(var_r28)  + 0x28);
+                sp[11] = *(u32*)((char*)(var_r28)  + 0x2c);
+                sp[12] = *(u32*)((char*)(var_r28)  + 0x30);
+                sp[13] = *(u32*)((char*)(var_r28)  + 0x34);
+                sp[14] = *(u32*)((char*)(var_r28)  + 0x38);
+                sp[15] = *(u32*)((char*)(var_r28)  + 0x3c);
+                sp[16] = *(u32*)((char*)(var_r28)  + 0x40);
                 temp_r0_6 = *(u32*)((char*)(var_r28)  + 0x44);
-                var_r28 = &sp8;
-                sp4C = temp_r0_6;
+                var_r28 = sp;
+                sp[17] = temp_r0_6;
             }
             var_r29 = (void *)((char*)(void *)((char*)var_r29 + 2));
-            sp44 += temp_r4_6;
+            sp[15] += temp_r4_6;
             goto loop_1;
         case 0xA:
             temp_r4_7 = (*(u8*)((char*)(var_r29)  + 0x1) << 8) + *(u8*)((char*)(var_r29)  + 0x2);
-            if (var_r28 != &sp8) {
-                sp8 = *(u32*)((char*)(var_r28)  + 0x0);
-                spC = *(u32*)((char*)(var_r28)  + 0x4);
-                sp10 = *(u32*)((char*)(var_r28)  + 0x8);
-                sp14 = *(u32*)((char*)(var_r28)  + 0xc);
-                sp18 = *(u32*)((char*)(var_r28)  + 0x10);
-                sp1C = *(u32*)((char*)(var_r28)  + 0x14);
-                sp20 = *(u32*)((char*)(var_r28)  + 0x18);
-                sp24 = *(u32*)((char*)(var_r28)  + 0x1c);
-                sp28 = *(u32*)((char*)(var_r28)  + 0x20);
-                sp2C = *(u32*)((char*)(var_r28)  + 0x24);
-                sp30 = *(u32*)((char*)(var_r28)  + 0x28);
-                sp34 = *(u32*)((char*)(var_r28)  + 0x2c);
-                sp38 = *(u32*)((char*)(var_r28)  + 0x30);
-                sp3C = *(u32*)((char*)(var_r28)  + 0x34);
-                sp40 = *(u32*)((char*)(var_r28)  + 0x38);
-                sp44 = *(u32*)((char*)(var_r28)  + 0x3c);
-                sp48 = *(u32*)((char*)(var_r28)  + 0x40);
+            if (var_r28 != sp) {
+                sp[0] = *(u32*)((char*)(var_r28)  + 0x0);
+                sp[1] = *(u32*)((char*)(var_r28)  + 0x4);
+                sp[2] = *(u32*)((char*)(var_r28)  + 0x8);
+                sp[3] = *(u32*)((char*)(var_r28)  + 0xc);
+                sp[4] = *(u32*)((char*)(var_r28)  + 0x10);
+                sp[5] = *(u32*)((char*)(var_r28)  + 0x14);
+                sp[6] = *(u32*)((char*)(var_r28)  + 0x18);
+                sp[7] = *(u32*)((char*)(var_r28)  + 0x1c);
+                sp[8] = *(u32*)((char*)(var_r28)  + 0x20);
+                sp[9] = *(u32*)((char*)(var_r28)  + 0x24);
+                sp[10] = *(u32*)((char*)(var_r28)  + 0x28);
+                sp[11] = *(u32*)((char*)(var_r28)  + 0x2c);
+                sp[12] = *(u32*)((char*)(var_r28)  + 0x30);
+                sp[13] = *(u32*)((char*)(var_r28)  + 0x34);
+                sp[14] = *(u32*)((char*)(var_r28)  + 0x38);
+                sp[15] = *(u32*)((char*)(var_r28)  + 0x3c);
+                sp[16] = *(u32*)((char*)(var_r28)  + 0x40);
                 temp_r0_7 = *(u32*)((char*)(var_r28)  + 0x44);
-                var_r28 = &sp8;
-                sp4C = temp_r0_7;
+                var_r28 = sp;
+                sp[17] = temp_r0_7;
             }
             var_r29 = (void *)((char*)(void *)((char*)var_r29 + 3));
-            sp44 += temp_r4_7;
+            sp[15] += temp_r4_7;
             goto loop_1;
         case 0xB:
-            if (var_r28 != &sp8) {
-                sp8 = *(u32*)((char*)(var_r28)  + 0x0);
-                spC = *(u32*)((char*)(var_r28)  + 0x4);
-                sp10 = *(u32*)((char*)(var_r28)  + 0x8);
-                sp14 = *(u32*)((char*)(var_r28)  + 0xc);
-                sp18 = *(u32*)((char*)(var_r28)  + 0x10);
-                sp1C = *(u32*)((char*)(var_r28)  + 0x14);
-                sp20 = *(u32*)((char*)(var_r28)  + 0x18);
-                sp24 = *(u32*)((char*)(var_r28)  + 0x1c);
-                sp28 = *(u32*)((char*)(var_r28)  + 0x20);
-                sp2C = *(u32*)((char*)(var_r28)  + 0x24);
-                sp30 = *(u32*)((char*)(var_r28)  + 0x28);
-                sp34 = *(u32*)((char*)(var_r28)  + 0x2c);
-                sp38 = *(u32*)((char*)(var_r28)  + 0x30);
-                sp3C = *(u32*)((char*)(var_r28)  + 0x34);
-                sp40 = *(u32*)((char*)(var_r28)  + 0x38);
-                sp44 = *(u32*)((char*)(var_r28)  + 0x3c);
-                sp48 = *(u32*)((char*)(var_r28)  + 0x40);
+            if (var_r28 != sp) {
+                sp[0] = *(u32*)((char*)(var_r28)  + 0x0);
+                sp[1] = *(u32*)((char*)(var_r28)  + 0x4);
+                sp[2] = *(u32*)((char*)(var_r28)  + 0x8);
+                sp[3] = *(u32*)((char*)(var_r28)  + 0xc);
+                sp[4] = *(u32*)((char*)(var_r28)  + 0x10);
+                sp[5] = *(u32*)((char*)(var_r28)  + 0x14);
+                sp[6] = *(u32*)((char*)(var_r28)  + 0x18);
+                sp[7] = *(u32*)((char*)(var_r28)  + 0x1c);
+                sp[8] = *(u32*)((char*)(var_r28)  + 0x20);
+                sp[9] = *(u32*)((char*)(var_r28)  + 0x24);
+                sp[10] = *(u32*)((char*)(var_r28)  + 0x28);
+                sp[11] = *(u32*)((char*)(var_r28)  + 0x2c);
+                sp[12] = *(u32*)((char*)(var_r28)  + 0x30);
+                sp[13] = *(u32*)((char*)(var_r28)  + 0x34);
+                sp[14] = *(u32*)((char*)(var_r28)  + 0x38);
+                sp[15] = *(u32*)((char*)(var_r28)  + 0x3c);
+                sp[16] = *(u32*)((char*)(var_r28)  + 0x40);
                 temp_r0_8 = *(u32*)((char*)(var_r28)  + 0x44);
-                var_r28 = &sp8;
-                sp4C = temp_r0_8;
+                var_r28 = sp;
+                sp[17] = temp_r0_8;
             }
-            sp44 = (*(u8*)((char*)(var_r29)  + 0x1) << 0x18) + ((*(u8*)((char*)(var_r29)  + 0x2) << 0x10) + (*(u8*)((char*)(var_r29)  + 0x3) << 8) + *(u32 *)((char *)var_r29 + 0x4));
+            sp[15] = (*(u8*)((char*)(var_r29)  + 0x1) << 0x18) + ((*(u8*)((char*)(var_r29)  + 0x2) << 0x10) + (*(u8*)((char*)(var_r29)  + 0x3) << 8) + *(u8*)((char*)var_r29 + 0x4));
             var_r29 = (void *)((char*)(void *)((char*)var_r29 + 5));
             goto loop_1;
         case 0x30:
@@ -607,30 +590,30 @@ block_14:
         case 0x6E:
         case 0x6F:
             temp_r0_9 = *(u8*)((char*)(var_r29)  + 0x1);
-            if (var_r28 != &sp8) {
-                sp8 = *(u32*)((char*)(var_r28)  + 0x0);
-                spC = *(u32*)((char*)(var_r28)  + 0x4);
-                sp10 = *(u32*)((char*)(var_r28)  + 0x8);
-                sp14 = *(u32*)((char*)(var_r28)  + 0xc);
-                sp18 = *(u32*)((char*)(var_r28)  + 0x10);
-                sp1C = *(u32*)((char*)(var_r28)  + 0x14);
-                sp20 = *(u32*)((char*)(var_r28)  + 0x18);
-                sp24 = *(u32*)((char*)(var_r28)  + 0x1c);
-                sp28 = *(u32*)((char*)(var_r28)  + 0x20);
-                sp2C = *(u32*)((char*)(var_r28)  + 0x24);
-                sp30 = *(u32*)((char*)(var_r28)  + 0x28);
-                sp34 = *(u32*)((char*)(var_r28)  + 0x2c);
-                sp38 = *(u32*)((char*)(var_r28)  + 0x30);
-                sp3C = *(u32*)((char*)(var_r28)  + 0x34);
-                sp40 = *(u32*)((char*)(var_r28)  + 0x38);
-                sp44 = *(u32*)((char*)(var_r28)  + 0x3c);
-                sp48 = *(u32*)((char*)(var_r28)  + 0x40);
+            if (var_r28 != sp) {
+                sp[0] = *(u32*)((char*)(var_r28)  + 0x0);
+                sp[1] = *(u32*)((char*)(var_r28)  + 0x4);
+                sp[2] = *(u32*)((char*)(var_r28)  + 0x8);
+                sp[3] = *(u32*)((char*)(var_r28)  + 0xc);
+                sp[4] = *(u32*)((char*)(var_r28)  + 0x10);
+                sp[5] = *(u32*)((char*)(var_r28)  + 0x14);
+                sp[6] = *(u32*)((char*)(var_r28)  + 0x18);
+                sp[7] = *(u32*)((char*)(var_r28)  + 0x1c);
+                sp[8] = *(u32*)((char*)(var_r28)  + 0x20);
+                sp[9] = *(u32*)((char*)(var_r28)  + 0x24);
+                sp[10] = *(u32*)((char*)(var_r28)  + 0x28);
+                sp[11] = *(u32*)((char*)(var_r28)  + 0x2c);
+                sp[12] = *(u32*)((char*)(var_r28)  + 0x30);
+                sp[13] = *(u32*)((char*)(var_r28)  + 0x34);
+                sp[14] = *(u32*)((char*)(var_r28)  + 0x38);
+                sp[15] = *(u32*)((char*)(var_r28)  + 0x3c);
+                sp[16] = *(u32*)((char*)(var_r28)  + 0x40);
                 temp_r3_7 = *(u32*)((char*)(var_r28)  + 0x44);
-                var_r28 = &sp8;
-                sp4C = temp_r3_7;
+                var_r28 = sp;
+                sp[17] = temp_r3_7;
             }
             var_r29 = (void *)((char*)(void *)((char*)var_r29 + 2));
-            *(s32 *)((char *)&sp8 + (temp_r3 - 0x60) * 4 + 0x44) = (s32)temp_r0_9;
+            *(s32 *)((char *)sp + (temp_r3 - 0x60) * 4 + 0x44) = (s32)temp_r0_9;
             goto loop_1;
         default:
             fn_1_2380DC((void *)((char *)fn_1_23624C() + 8), "unknown command %i\n", temp_r3);

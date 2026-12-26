@@ -10,9 +10,9 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" void fn_1_25B340(void*);
+extern "C" void fn_1_25B340(void*, float);
 
-extern "C" void fn_1_25AC18(void* arg0) {
+extern "C" void fn_1_25AC18(void* arg0, float farg0) {
     void* p = *(void**)((char*)arg0 + 0x1c);
-    fn_1_25B340(*(void**)((char*)p + 4));
+    fn_1_25B340(*(void**)((char*)p + 4), farg0);
 }

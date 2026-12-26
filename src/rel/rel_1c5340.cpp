@@ -191,7 +191,7 @@ struct ListObj {
 struct ListEntry {
     char pad0[8];
     char* name8;      // 0x08
-    char pad10[0x58];
+    char padC[0x5C];
     void* obj68;      // 0x68
 };
 
@@ -279,7 +279,7 @@ void fn_1_1031B8(void* ctx, void* name, s32 a, s32 b, s32 c, f32 x, f32 y);
 void* fn_1_198C6C(void* a);
 void fn_1_10598(void** out, void* boot);
 u32 fn_80046988(s32 a);
-u32 fn_8004679C(void);
+u32 fn_8004679C(u32 self);
 void* fn_800468DC(void* table, char* text);
 void fn_8006BD54(void* block, void* header);
 void fn_80166BCC(void* a, void* b, void* c);
@@ -337,7 +337,7 @@ static inline void* internStr(char* s) {
         if (lbl_802333A8 == 0) {
             t = fn_80046988(0x10);
             if (t != 0) {
-                t = fn_8004679C();
+                t = fn_8004679C(t);
             }
             lbl_802333A8 = t;
         }
@@ -888,7 +888,7 @@ extern "C" s32 fn_1_1C6AB0(Self* self, void* arg1) {
     a = callSlotU64(obj, 0xF0, 0);
     b = callSlotU64(obj, 0xF8, 0);
     c = callSlotU64(lbl_80233CF8, 0x5C, arg1);
-    if ((s64)a <= (s64)c && (s64)c < (s64)(a + b)) {
+    if ((s64)a <= (s64)c && (s64)c <= (s64)(a + b)) {
         return 1;
     }
     return 0;

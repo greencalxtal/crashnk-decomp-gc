@@ -43,8 +43,8 @@ s32 fn_1_233D10(void* self, void* vecA, void* vecB, u32 maskA, u32 maskB, f32 ra
 s32 fn_1_2345EC(void* arg0, void* arg1, f32 fW);
 void fn_1_234664(void* dst, void* src);
 void fn_1_2346B0(void* arg0, f32* arg1, f32 fW);
-s32 fn_1_23471C(void* arg0);
-s32* fn_1_23474C(void* p);
+s32 fn_1_23471C(void* arg0, s32 arg1);
+s32* fn_1_23474C(void* p, s32 n);
 s32 fn_1_231854(void* self, int a, int b);
 void fn_1_236F64(void* p, u32 size, int n);
 void fn_1_28EE64(void* obj);
@@ -625,7 +625,7 @@ extern "C" void fn_1_2346B0(void* arg0_, f32* arg1, f32 fW) {
     fn_1_2334E8(arg0_);
 }
 
-extern "C" s32 fn_1_23471C(void* arg0_) {
+extern "C" s32 fn_1_23471C(void* arg0_, s32 arg1) {
     char* arg0 = (char*)arg0_;
-    return *fn_1_23474C(arg0 + 0x1C);
+    return *fn_1_23474C(arg0 + 0x1C, arg1);
 }

@@ -66,11 +66,8 @@ f32 fn_1_27F564(void** a, void* b, f32* c);
 void fn_1_272F44(void* a, u32 n, void* mat, void* list, f32 f);
 s32 fn_1_273344(s32 n);
 void fn_1_2732D8(void* list, s32 count, void* data);
-void fn_1_274AA0(void* list, void* end, s32 one, void* rec, u8 byte,
-                 void* stamp, f32 f1, f32 f2, f32 f3, f32 f4, f32 f5,
-                 f32 f6, f32 f7, f32 f8, f32 f9, f32 f10, f32 f11,
-                 f32 f12, f32 f13);
-void fn_1_2759A4(int zero);
+void fn_1_274AA0(void* list, void* end, s32 one, void* rec);
+void fn_1_2759A4(void* vec, int zero);
 void fn_1_28EE64(void* self);
 void fn_1_2F1884(f32* out, void* src);
 void fn_1_2F1DAC(f32* out, void* transform, void* point);
@@ -95,6 +92,19 @@ extern "C" void fn_1_26F81C(void* arg0_, void* arg1_) {
     *(f32*)(arg0 + 8) = 0.5f * sz;
 }
 
+// Closest-point result, copied whole into the 0x80-byte record at +0x10.
+struct Contact {
+    f32 normal[4];   // 0x00
+    f32 mid[4];      // 0x10
+    f32 localA[4];   // 0x20
+    f32 localB[4];   // 0x30
+    u8 valid;        // 0x40
+    f32 dist;        // 0x44
+    f32 pad48[4];    // 0x48
+    s32 f58;
+    s32 f5C;
+};
+
 extern "C" void fn_1_26F884(void* arg0_, void* arg1_, void* arg2_,
                             void* arg3_, void* arg4_, void* arg5_) {
     char* arg0 = (char*)arg0_;
@@ -102,12 +112,13 @@ extern "C" void fn_1_26F884(void* arg0_, void* arg1_, void* arg2_,
     char* arg2 = (char*)arg2_;
     void* pair[2];
     pair[0] = arg1_;
-    void* savedArg1 = arg1_;
-    f32 localC0[16];
-    u8 flag100 = 0;
-    s32 neg118 = -1;
-    s32 neg11C = -1;
-    f32 dist = fn_1_27F564(&savedArg1, arg2_, localC0);
+    void* shape[8];  // fn_1_27F564 caches points after the body pointer
+    shape[0] = arg1_;
+    Contact c;
+    c.valid = 0;
+    c.f58 = -1;
+    c.f5C = -1;
+    f32 dist = fn_1_27F564(shape, arg2_, c.normal);
     if (dist < *(f32*)(arg0 + 0x14)) {
         if (dist < 0.0f) {
             UserFn fn = *(UserFn*)(arg0 + 0xAC);
@@ -138,45 +149,39 @@ extern "C" void fn_1_26F884(void* arg0_, void* arg1_, void* arg2_,
                 return;
             }
             fn_1_28EE64(arg1_);
-            f32 lE0[12];
-            fn_1_2F1E90(arg1 + 0x190, lE0);
-            if (fn_1_26B18C(arg0_, arg1_, arg2_, localC0, 0.0f, 0.0f,
+            fn_1_2F1E90(arg1 + 0x190, c.localA);
+            if (fn_1_26B18C(arg0_, arg1_, arg2_, c.normal, 0.0f, 0.0f,
                             0.0f, 0.0f, 0.0f) != 0) {
-                char rec[0x70];
+                char rec[0x90];
                 *(void**)(rec + 0x00) = 0;
                 *(void**)(rec + 0x04) = 0;
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x08) = arg1_;
                 *(void**)(rec + 0x0C) = arg2_;
-                for (s32 i = 0; i < 16; i++) {
-                    *(f32*)(rec + 0x10 + i * 4) = localC0[i];
-                }
-                *(u8*)(rec + 0x50) = flag100;
-                *(f32*)(rec + 0x54) = lE0[0];
-                *(f32*)(rec + 0x58) = lE0[1];
-                *(f32*)(rec + 0x5C) = lE0[2];
-                *(f32*)(rec + 0x60) = lE0[3];
-                *(f32*)(rec + 0x64) = lE0[4];
-                *(f32*)(rec + 0x68) = lE0[5];
-                *(f32*)(rec + 0x6C) = lE0[6];
-                *(f32*)(rec + 0x70) = lE0[7];
-                *(f32*)(rec + 0x74) = lE0[8];
-                *(f32*)(rec + 0x78) = lE0[9];
-                *(f32*)(rec + 0x7C) = lE0[10];
-                *(f32*)(rec + 0x80) = lE0[11];
-                *(s32*)(rec + 0x88) = neg118;
-                *(s32*)(rec + 0x8C) = neg11C;
+                *(Contact*)(rec + 0x10) = c;
                 fn_1_274AA0(arg5_,
                             *(char**)((char*)arg5_ + 8) +
                                 *(s32*)((char*)arg5_ + 4) * 0x80,
-                            1, rec, flag100, &lbl_1_data_3D14, *(f32*)(rec + 0x54), *(f32*)(rec + 0x58), *(f32*)(rec + 0x5c), *(f32*)(rec + 0x60), *(f32*)(rec + 0x64), *(f32*)(rec + 0x68), *(f32*)(rec + 0x6c), *(f32*)(rec + 0x70), *(f32*)(rec + 0x74), *(f32*)(rec + 0x78), *(f32*)(rec + 0x7c), *(f32*)(rec + 0x80), *(f32*)(rec + 0x84));
+                            1, rec);
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
             }
         }
     }
 }
+
+// Simplex cache filled by fn_1_26CA0C; the vector at 0x24 is freed by fn_1_2759A4.
+struct SimplexCache {
+    void* points[8];
+    s32 n;           // 0x20
+    s32 vec[3];      // 0x24
+};
+
+struct TriArg {
+    void* obj;
+    u16 idx;         // 0x04
+};
 
 extern "C" void fn_1_26FB9C(void* arg0_, void* arg1_, void* arg2_,
                             void* arg3_, void* arg4_, void* arg5_) {
@@ -189,18 +194,19 @@ extern "C" void fn_1_26FB9C(void* arg0_, void* arg1_, void* arg2_,
     in70[1] = *(f32*)(arg1 + 0x178);
     in70[2] = *(f32*)(arg1 + 0x17C);
     in70[3] = *(f32*)(arg1 + 0x180);
-    void* pair20[2];
-    pair20[0] = arg2_;
-    void* savedArg2 = arg2_;
     u16 idx0 = *(u16*)(*(char**)(*(char**)(arg2 + 0x1E0) + 0x24));
-    void* out80[8];
-    fn_1_26CA0C(out80, 0, idx0, in70[1], in70[2]);
+    TriArg pair20;
+    pair20.obj = arg2_;
+    pair20.idx = idx0;
+    SimplexCache out80;
+    fn_1_26CA0C(&out80, 0, idx0, in70[1], in70[2]);
     f32 base1E0 = *(f32*)(arg1 + 0x1E0);
-    f32 out130[4];
-    f32 dist = fn_1_27E8AC(in70, pair20, out130, out80) - base1E0;
-    u8 flag170 = 0;
-    s32 neg188 = -1;
-    s32 neg18C = -1;
+    Contact c;
+    c.valid = 0;
+    c.f58 = -1;
+    c.f5C = -1;
+    f32 dist = fn_1_27E8AC(in70, (void**)&pair20, c.normal, (void**)&out80) - base1E0;
+    c.dist = dist;
     if (dist < *(f32*)(arg0 + 0x14)) {
         if (dist < 0.0f) {
             UserFn fn = *(UserFn*)(arg0 + 0xAC);
@@ -227,78 +233,47 @@ extern "C" void fn_1_26FB9C(void* arg0_, void* arg1_, void* arg2_,
             goto cleanup;
         }
         if (*(u8*)(arg1 + 0x58) != 0 || *(u8*)(arg2 + 0x58) != 0) {
-            if ((void*)&flag170 != 0) {
-                fn_1_2759A4(0);
-            }
             goto cleanup;
         }
         {
             fn_1_28EE64(arg1_);
             f32 c60[4];
-            c60[0] = in70[0] - (base1E0 * out130[0]);
-            c60[1] = in70[1] - (base1E0 * out130[1]);
-            c60[2] = in70[2] - (base1E0 * out130[2]);
+            c60[0] = in70[0] - (base1E0 * c.normal[0]);
+            c60[1] = in70[1] - (base1E0 * c.normal[1]);
+            c60[2] = in70[2] - (base1E0 * c.normal[2]);
             c60[3] = in70[3];
-            f32 out50[4];
-            fn_1_2F1DAC(out50, arg1 + 0x190, c60);
-            f32 in160[4];
-            in160[0] = out50[0];
-            in160[1] = out50[1];
-            in160[2] = out50[2];
-            in160[3] = out50[3];
+            fn_1_2F1DAC(c.localA, arg1 + 0x190, c60);
             fn_1_28EE64(arg2_);
             f32 out40[4];
-            fn_1_2F1DAC(out40, arg2 + 0x150, in160);
+            fn_1_2F1DAC(out40, arg2 + 0x150, c.localB);
             f32 s0 = c60[0] + out40[0];
             f32 s1 = c60[1] + out40[1];
             f32 s2 = c60[2] + out40[2];
-            f32 mid0 = 0.5f * s0;
-            f32 mid1 = 0.5f * s1;
-            f32 mid2 = 0.5f * s2;
-            if (fn_1_26B18C(arg0_, arg1_, arg2_, out130, mid1, mid0,
+            c.mid[0] = 0.5f * s0;
+            c.mid[1] = 0.5f * s1;
+            c.mid[2] = 0.5f * s2;
+            c.mid[3] = in70[3];
+            if (fn_1_26B18C(arg0_, arg1_, arg2_, c.normal, 0.0f, 0.0f,
                             s2, s1, s0) != 0) {
-                char rec[0x70];
+                char rec[0x90];
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
                 *(void**)(rec + 0x08) = 0;
                 *(void**)(rec + 0x0C) = 0;
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x08) = arg1_;
                 *(void**)(rec + 0x0C) = arg2_;
-                *(f32*)(rec + 0x10) = out130[0];
-                *(f32*)(rec + 0x14) = out130[1];
-                *(f32*)(rec + 0x18) = out130[2];
-                *(f32*)(rec + 0x1C) = out130[3];
-                *(f32*)(rec + 0x20) = mid0;
-                *(f32*)(rec + 0x24) = mid1;
-                *(f32*)(rec + 0x28) = mid2;
-                *(f32*)(rec + 0x2C) = *(f32*)(out130 + 0xC);
-                *(f32*)(rec + 0x30) = out50[0];
-                *(f32*)(rec + 0x34) = out50[1];
-                *(f32*)(rec + 0x38) = out50[2];
-                *(f32*)(rec + 0x3C) = out50[3];
-                *(f32*)(rec + 0x40) = out40[0];
-                *(f32*)(rec + 0x44) = out40[1];
-                *(f32*)(rec + 0x48) = out40[2];
-                *(f32*)(rec + 0x4C) = out40[3];
-                *(u8*)(rec + 0x50) = flag170;
-                *(f32*)(rec + 0x54) = dist;
-                *(s32*)(rec + 0x68) = neg188;
-                *(s32*)(rec + 0x6C) = neg18C;
+                *(Contact*)(rec + 0x10) = c;
                 fn_1_274AA0(arg5_,
                             *(char**)((char*)arg5_ + 8) +
                                 *(s32*)((char*)arg5_ + 4) * 0x80,
-                            1, rec, flag170, &lbl_1_data_3D14, *(f32*)(rec + 0x54), *(f32*)(rec + 0x58), *(f32*)(rec + 0x5c), *(f32*)(rec + 0x60), *(f32*)(rec + 0x64), *(f32*)(rec + 0x68), *(f32*)(rec + 0x6c), *(f32*)(rec + 0x70), *(f32*)(rec + 0x74), *(f32*)(rec + 0x78), *(f32*)(rec + 0x7c), *(f32*)(rec + 0x80), *(f32*)(rec + 0x84));
+                            1, rec);
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
             }
         }
     }
 cleanup:
-    if ((void*)&flag170 != 0) {
-        fn_1_2759A4(0);
-    }
-    (void)savedArg2;
-    (void)pair20;
+    fn_1_2759A4(out80.vec, 0);
 }
 
 extern "C" void fn_1_270020(void* arg0_, void* arg1_, void* arg2_,
@@ -375,7 +350,7 @@ extern "C" void fn_1_270020(void* arg0_, void* arg1_, void* arg2_,
             f32 s0 = b174 + m0;
             f32 s1 = b178 + m1;
             f32 s2 = b17C + m2;
-            char rec[0x70];
+            char rec[0x90];
             *(void**)(rec + 0x00) = lbl_1_data_3CF0;
             *(void**)(rec + 0x08) = 0;
             *(void**)(rec + 0x0C) = 0;
@@ -385,35 +360,40 @@ extern "C" void fn_1_270020(void* arg0_, void* arg1_, void* arg2_,
             *(f32*)(rec + 0x10) = d0;
             *(f32*)(rec + 0x14) = d1;
             *(f32*)(rec + 0x18) = d2;
-            *(f32*)(rec + 0x1C) = gap;
+            *(u8*)(rec + 0x50) = 0;
+            *(s32*)(rec + 0x68) = -1;
+            *(s32*)(rec + 0x6C) = -1;
+            *(f32*)(rec + 0x54) = gap;
             *(f32*)(rec + 0x20) = s0;
             *(f32*)(rec + 0x24) = s1;
             *(f32*)(rec + 0x28) = s2;
-            if (fn_1_26B18C(arg0_, arg1_, arg2_, (f32*)rec,
+            if (fn_1_26B18C(arg0_, arg1_, arg2_, (f32*)(rec + 0x10),
                             0.0f, 0.0f, s1, s2, m0) != 0) {
                 fn_1_274AA0(arg5_,
                             *(char**)((char*)arg5_ + 8) +
                                 *(s32*)((char*)arg5_ + 4) * 0x80,
-                            1, rec, 0, &lbl_1_data_3D14, *(f32*)(rec + 0x54), *(f32*)(rec + 0x58), *(f32*)(rec + 0x5c), *(f32*)(rec + 0x60), *(f32*)(rec + 0x64), *(f32*)(rec + 0x68), *(f32*)(rec + 0x6c), *(f32*)(rec + 0x70), *(f32*)(rec + 0x74), *(f32*)(rec + 0x78), *(f32*)(rec + 0x7c), *(f32*)(rec + 0x80), *(f32*)(rec + 0x84));
+                            1, rec);
             }
             *(void**)(rec + 0x00) = lbl_1_data_3D14;
             *(void**)(rec + 0x00) = lbl_1_data_3CF0;
         }
     } else {
-        char arr1B0[0x40];
-        fn_80007024(arr1B0, (void*)&fn_1_2493F0, 0, 0x10, 4);
-        void* saved1 = arg1_;
-        char arr160[0x40];
-        fn_80007024(arr160, (void*)&fn_1_2493F0, 0, 0x10, 4);
-        void* saved2 = arg2_;
-        s32 local130 = 0;
-        s32 neg148 = -1;
-        s32 neg14C = -1;
-        f32 local190local[4];
-        f32 outF0[4];
-        fn_1_26CA0C(&local130, 0, 0, 0.0f, 0.0f);
-        f32 dist = fn_1_27D7DC(&saved1, &saved2, outF0,
-                               (void*)&local130);
+        // {object, 0xC pad, four support points}
+        char support1[0x50];
+        char support2[0x50];
+        fn_80007024(support1 + 0x10, (void*)&fn_1_2493F0, 0, 0x10, 4);
+        *(void**)support1 = arg1_;
+        fn_80007024(support2 + 0x10, (void*)&fn_1_2493F0, 0, 0x10, 4);
+        *(void**)support2 = arg2_;
+        Contact c;
+        c.valid = 0;
+        c.f58 = -1;
+        c.f5C = -1;
+        SimplexCache cache;
+        fn_1_26CA0C(&cache, 0, 0, 0.0f, 0.0f);
+        f32 dist = fn_1_27D7DC((void**)support1, (void**)support2, c.normal,
+                               &cache);
+        c.dist = dist;
         if (dist < *(f32*)(arg0 + 0x14)) {
             if (dist < 0.0f) {
                 UserFn fn = *(UserFn*)(arg0 + 0xAC);
@@ -441,36 +421,30 @@ extern "C" void fn_1_270020(void* arg0_, void* arg1_, void* arg2_,
             }
             if (*(u8*)(arg1 + 0x58) != 0 ||
                 *(u8*)(arg2 + 0x58) != 0) {
-                fn_1_2759A4(0);
                 goto cleanup2;
             }
             {
-                char rec[0x70];
+                char rec[0x90];
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
                 *(void**)(rec + 0x08) = 0;
                 *(void**)(rec + 0x0C) = 0;
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x08) = arg1_;
                 *(void**)(rec + 0x0C) = arg2_;
-                *(f32*)(rec + 0x10) = outF0[0];
-                *(f32*)(rec + 0x14) = outF0[1];
-                *(f32*)(rec + 0x18) = outF0[2];
-                *(f32*)(rec + 0x1C) = outF0[3];
-                *(f32*)(rec + 0x20) = dist;
-                if (fn_1_26B18C(arg0_, arg1_, arg2_, outF0, 0.0f,
-                                *(f32*)(rec + 0x20), outF0[2], outF0[1],
-                                outF0[0]) != 0) {
+                *(Contact*)(rec + 0x10) = c;
+                if (fn_1_26B18C(arg0_, arg1_, arg2_, c.normal, 0.0f, dist,
+                                0.0f, 0.0f, 0.0f) != 0) {
                     fn_1_274AA0(arg5_,
                                 *(char**)((char*)arg5_ + 8) +
                                     *(s32*)((char*)arg5_ + 4) * 0x80,
-                                1, rec, 0, &lbl_1_data_3D14, *(f32*)(rec + 0x54), *(f32*)(rec + 0x58), *(f32*)(rec + 0x5c), *(f32*)(rec + 0x60), *(f32*)(rec + 0x64), *(f32*)(rec + 0x68), *(f32*)(rec + 0x6c), *(f32*)(rec + 0x70), *(f32*)(rec + 0x74), *(f32*)(rec + 0x78), *(f32*)(rec + 0x7c), *(f32*)(rec + 0x80), *(f32*)(rec + 0x84));
+                                1, rec);
                 }
                 *(void**)(rec + 0x00) = lbl_1_data_3D14;
                 *(void**)(rec + 0x00) = lbl_1_data_3CF0;
             }
         }
     cleanup2:
-        fn_1_2759A4(0);
+        fn_1_2759A4(cache.vec, 0);
     }
 }
 

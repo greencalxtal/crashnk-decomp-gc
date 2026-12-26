@@ -16,7 +16,7 @@ int strncmp(const char*, const char*, unsigned long);
 int sprintf(char*, const char*, ...);
 void* fn_80056688(void* meta, const char* name);
 void fn_8005B9F8(void* list, void* value);
-igObject* fn_8005BFD8(void* list, void* field);
+igObject* fn_8005BFD8(void* list, void* field, void* value);
 void* fn_8009768C(void* self, igS32 index);
 igU8 fn_80038B0C(void* directory, void* source, const char* name, igObject* obj);
 }
@@ -110,7 +110,7 @@ extern "C" igU8 fn_8009997C(NamedList* self, void* directory, igObject* object) 
             lbl_80239728 = cast(
                 (igObject*)fn_80056688(lbl_80239688, lbl_80203AD8 + 0xC), lbl_80233850);
         if (other.p) {
-            Ref image(fn_8005BFD8(self->_14, lbl_80239728));
+            Ref image(fn_8005BFD8(self->_14, lbl_80239728, other.p));
             if (image.p) {
                 char* name = copyName(image.p, pool);
                 igS32 prefix = strlen(lbl_80203AD8);

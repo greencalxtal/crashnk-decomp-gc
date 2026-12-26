@@ -47,7 +47,7 @@ extern const f32 lbl_1_rodata_1795C;
 extern s32 lbl_1_bss_58960;
 extern void* lbl_1_bss_58950;
 extern void fn_8011D09C(void* self);
-extern void fn_8011CE18(void* self);
+extern void fn_8011CE18(void* self, unsigned char flag);
 extern void fn_801115F0(void* self);
 extern void* fn_8005A8B4(void* obj);
 extern void* fn_1_1E8B78(void* pool);
@@ -94,12 +94,12 @@ extern "C" void fn_1_226304(Self226* self) {
     ((igObjectVt*)self->f48)->v0x074(color);
 }
 
-extern "C" void fn_1_226360(Self226* self) {
+extern "C" void fn_1_226360(Self226* self, unsigned char flag) {
     u32 format;
     void* geom;
     Desc226 desc;
 
-    fn_8011CE18(self);
+    fn_8011CE18(self, flag);
     format = 0x10001; // retail builds this from three bitfield stores
     geom = fn_1_1E8B78(fn_8005A8B4(self));
     (*(VtAlloc*)(*(char**)geom + 0x74))(geom, &format, 4, 0, 0);

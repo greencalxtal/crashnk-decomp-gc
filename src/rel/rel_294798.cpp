@@ -53,22 +53,16 @@ void fn_1_293394(void *arg0);
 void fn_1_294610(void *arg0);
 void fn_1_294668(void *arg0, void *arg1);
 void fn_1_294798(void *arg0, void *arg1) {
+    struct { s32 sp34; f32 sp38; } at34; // contiguous in retail, read through its address
+    struct { s32 sp2C; f32 sp30; } at2C; // contiguous in retail, read through its address
+    struct { s32 sp24; f32 sp28; } at24; // contiguous in retail, read through its address
+    struct { s32 sp1C; f32 sp20; } at1C; // contiguous in retail, read through its address
+    struct { s32 sp14; f32 sp18; } at14; // contiguous in retail, read through its address
+    struct { s32 spC; f32 sp10; } atC; // contiguous in retail, read through its address
     s32 sp54;
     s32 sp50;
     f32 sp40;
     s32 sp3C;
-    f32 sp38;
-    s32 sp34;
-    f32 sp30;
-    s32 sp2C;
-    f32 sp28;
-    s32 sp24;
-    f32 sp20;
-    s32 sp1C;
-    f32 sp18;
-    s32 sp14;
-    f32 sp10;
-    s32 spC;
     s32 sp8;
     f32 temp_f1;
     f32 temp_f1_2;
@@ -115,9 +109,9 @@ void fn_1_294798(void *arg0, void *arg1) {
     fn_1_288B24(arg0);
     if ((u8) *(u8*)((char*)(arg0)  + 0xa5) != 0) {
         temp_r5 = *(u32*)((char*)(arg1)  + 0x0);
-        sp34 = temp_r5;
-        sp38 = *(f32*)((char*)(arg1)  + 0x4);
-        fn_1_294668(arg0, &sp34);
+        at34.sp34 = temp_r5;
+        at34.sp38 = *(f32*)((char*)(arg1)  + 0x4);
+        fn_1_294668(arg0, &at34.sp34);
         return;
     }
     for (char *p = *(char **)((char *)arg0 + 0x34); p != *(char **)((char *)arg0 + 0x34) + *(u32 *)((char *)arg0 + 0x30) * 4; p += 4) {
@@ -125,7 +119,7 @@ void fn_1_294798(void *arg0, void *arg1) {
     }
     temp_r7 = *(char**)((char*)(arg0)  + 0x40) + (*(u32*)((char*)(arg0)  + 0x68) * 8);
     sp8 = 0;
-    temp_f31 = (f32) (*(f32*)((char*)(arg1)  + 0x0) - *(f32*)((char*)(temp_r7)  + 0x0)) + (*(f32*)((char*)(arg1)  + 0x4) - *(f32*)((char*)(temp_r7)  + 0x4));
+    temp_f31 = (f32) (*(s32*)((char*)(arg1)  + 0x0) - *(s32*)((char*)(temp_r7)  + 0x0)) + (*(f32*)((char*)(arg1)  + 0x4) - *(f32*)((char*)(temp_r7)  + 0x4));
     if ((*(void **)((char *)arg0 + 0x80) != NULL) && ((s32) *(u32*)((char*)(arg0)  + 0x30) > 0)) {
         temp_f1 = *(f32*)((char*)(arg0)  + 0x88);
         if ((temp_f1 > 0.0f) && (temp_f31 > temp_f1)) {
@@ -148,8 +142,8 @@ loop_23:
                     var_r5 = 1;
                 }
                 if (var_r5 != 0) {
-                    sp2C = sp3C;
-                    sp30 = sp40;(((SlotFn_fn_1_294798_2*)(*(void**)((char*)(arg0) + 0)))[19])(arg0, &sp2C, sp3C);
+                    at2C.sp2C = sp3C;
+                    at2C.sp30 = sp40;(((SlotFn_fn_1_294798_2*)(*(void**)((char*)(arg0) + 0)))[19])(arg0, &at2C.sp2C, sp3C);
                 }
                 temp_r28 = var_r27 * 0x10;(((SlotFn_fn_1_294798_3*)(*(void**)((char*)(arg0) + 0)))[22])(arg0, *(char**)((char*)(arg0)  + 0xa0) + temp_r28, &sp8);(((SlotFn_fn_1_294798_4*)(*(void**)((char*)(arg0) + 0)))[24])(arg0, *(char**)((char*)(arg0)  + 0x94) + temp_r28);
                 temp_r5_2 = *(u32*)((char*)(arg0)  + 0x94);
@@ -158,17 +152,16 @@ loop_23:
                 if (arg0 != NULL) {
                     var_r7 = (void *)((char*)arg0 + 0x14);
                 }
-                sp24 = sp3C;
-                sp28 = sp40;
+                at24.sp24 = sp3C;
+                at24.sp28 = sp40;
                 temp_r3_3 = *(void ***)((char*)(arg0)  + 0x80);
-                (((SlotFn_fn_1_294798_13*)(*temp_r3_3))[3])(temp_r3_3, &sp24, (void *)(temp_r5_2 + temp_r28), *(char**)((char*)(arg0)  + 0xa0) + temp_r28, var_r7, (void *)(temp_r5_2 + (((u32) __cntlzw((var_r27)) >> 1U) & 0xFF0)), sp8, *(f32*)((char*)(arg0)  + 0x88));
+                (((SlotFn_fn_1_294798_13*)(*temp_r3_3))[3])(temp_r3_3, &at24.sp24, (void *)(temp_r5_2 + temp_r28), *(char**)((char*)(arg0)  + 0xa0) + temp_r28, var_r7, (void *)(temp_r5_2 + (((u32) __cntlzw((var_r27)) >> 1U) & 0xFF0)), sp8, *(f32*)((char*)(arg0)  + 0x88));
                 temp_r0 = (temp_r27 * 0x10) & 0xFF0;
                 var_r27 = temp_r27;(((SlotFn_fn_1_294798_5*)(*(void**)((char*)(arg0) + 0)))[25])(arg0, *(char**)((char*)(arg0)  + 0x94) + temp_r0);
                 temp_f1_2 = sp40 + *(f32*)((char*)(arg0)  + 0x88);
                 temp_f0 = fabsf(temp_f1_2);
                 sp40 = temp_f1_2;
-                0.0f;
-                if ((f32) temp_f0 == 1.0f) {
+                if ((f32) temp_f0 >= 1.0f) {
                     if (temp_f1_2 > 0.0f) {
                         var_f2 = (f32)floor((double)temp_f1_2);
                     } else {
@@ -188,18 +181,18 @@ loop_23:
                     var_r5_2 = 1;
                 }
                 if (var_r5_2 != 0) {
-                    sp1C = sp3C;
-                    sp20 = sp40;(((SlotFn_fn_1_294798_6*)(*(void**)((char*)(arg0) + 0)))[19])(arg0, &sp1C, sp3C);
+                    at1C.sp1C = sp3C;
+                    at1C.sp20 = sp40;(((SlotFn_fn_1_294798_6*)(*(void**)((char*)(arg0) + 0)))[19])(arg0, &at1C.sp1C, sp3C);
                 }
                 temp_r25 = var_r27 * 0x10;(((SlotFn_fn_1_294798_7*)(*(void**)((char*)(arg0) + 0)))[22])(arg0, *(char**)((char*)(arg0)  + 0xa0) + temp_r25, &sp8);(((SlotFn_fn_1_294798_8*)(*(void**)((char*)(arg0) + 0)))[24])(arg0, *(char**)((char*)(arg0)  + 0x94) + temp_r25);
                 var_r7_2 = arg0;
                 if (arg0 != NULL) {
                     var_r7_2 = (void *)((char*)arg0 + 0x14);
                 }
-                sp14 = sp3C;
-                sp18 = sp40;
+                at14.sp14 = sp3C;
+                at14.sp18 = sp40;
                 temp_r3_4 = *(void ***)((char*)(arg0)  + 0x80);
-                (((SlotFn_fn_1_294798_14*)(*temp_r3_4))[3])(temp_r3_4, &sp14, *(char**)((char*)(arg0)  + 0x94) + temp_r25, *(char**)((char*)(arg0)  + 0xa0) + temp_r25, var_r7_2, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)), sp8, temp_f30);(((SlotFn_fn_1_294798_9*)(*(void**)((char*)(arg0) + 0)))[25])(arg0, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)));
+                (((SlotFn_fn_1_294798_14*)(*temp_r3_4))[3])(temp_r3_4, &at14.sp14, *(char**)((char*)(arg0)  + 0x94) + temp_r25, *(char**)((char*)(arg0)  + 0xa0) + temp_r25, var_r7_2, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)), sp8, temp_f30);(((SlotFn_fn_1_294798_9*)(*(void**)((char*)(arg0) + 0)))[25])(arg0, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)));
             } else {
                 temp_r5_3 = *(u32*)((char*)(arg0)  + 0x4c);
                 temp_r25_2 = temp_r5_3 + (((u32) __cntlzw(*(u32 *)((char *)(arg0) + 0x68)) >> 1U) & 0xFF0);
@@ -215,10 +208,10 @@ loop_23:
             }
             temp_r12 = *(char**)((char*)(arg0)  + 0x40) + (temp_r6 * 8);
             temp_r11 = temp_r6 * 0x10;
-            spC = *(u32*)((char*)(temp_r12)  + 0x0);
-            sp10 = *(f32*)((char*)(temp_r12)  + 0x4);
+            atC.spC = *(u32*)((char*)(temp_r12)  + 0x0);
+            atC.sp10 = *(f32*)((char*)(temp_r12)  + 0x4);
             temp_r3_5 = *(void ***)((char*)(arg0)  + 0x80);
-            (((SlotFn_fn_1_294798_15*)(*temp_r3_5))[3])(temp_r3_5, &spC, (void *)(temp_r10 + temp_r11), *(char**)((char*)(arg0)  + 0x58) + temp_r11, var_r7_3, (void *)(temp_r10 + (((u32) __cntlzw((temp_r6)) >> 1U) & 0xFF0)), sp8, (f32)(*(f32 *)((char *)(arg1) + 0x0) - *(f32 *)((char *)(temp_r12) + 0x0)) + (*(f32 *)((char *)(arg1) + 0x4) - *(f32 *)((char *)(temp_r12) + 0x4)));(((SlotFn_fn_1_294798_12*)(*(void**)((char*)(arg0) + 0)))[25])(arg0, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)));
+            (((SlotFn_fn_1_294798_15*)(*temp_r3_5))[3])(temp_r3_5, &atC.spC, (void *)(temp_r10 + temp_r11), *(char**)((char*)(arg0)  + 0x58) + temp_r11, var_r7_3, (void *)(temp_r10 + (((u32) __cntlzw((temp_r6)) >> 1U) & 0xFF0)), sp8, (f32)(*(f32 *)((char *)(arg1) + 0x0) - *(f32 *)((char *)(temp_r12) + 0x0)) + (*(f32 *)((char *)(arg1) + 0x4) - *(f32 *)((char *)(temp_r12) + 0x4)));(((SlotFn_fn_1_294798_12*)(*(void**)((char*)(arg0) + 0)))[25])(arg0, (void *)(*(char **)((char *)(arg0) + 0x4c) + (((u32) __cntlzw((*(s32*)((char *)(arg0) + 0x68))) >> 1U) & 0xFF0)));
         }
         *(u32*)((char*)(arg0)  + 0x5c) = *(u32 *)((char *)(arg1) + 0x0);
         *(f32*)((char*)(arg0)  + 0x60) = (f32) *(f32*)((char*)(arg1)  + 0x4);

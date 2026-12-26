@@ -13,11 +13,11 @@
 
 extern "C" {
 extern char lbl_1_data_343A0;
-void fn_8001B5E0();
+void fn_8001B5E0(void* self);
 void fn_1_23D1F4(void* self, void* data);
 
 void fn_1_23D1B8(void* self) {
-    fn_8001B5E0();
+    fn_8001B5E0(self);
     fn_1_23D1F4(self, &lbl_1_data_343A0);
 }
 } // extern "C"

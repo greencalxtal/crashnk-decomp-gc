@@ -115,8 +115,6 @@ struct Arg710 {
     void* f0;    // +0x00
     void* f4;    // +0x04
     u32 f8;      // +0x08
-    u8 byte9;    // +0x09
-    u8 byteA;    // +0x0A
     u8 byteC;    // +0x0C (also read as float word at +0xC in fn_207BC4)
     u8 byteD;    // +0x0D
     u8 byteE;    // +0x0E
@@ -276,7 +274,7 @@ static inline void call58(Rt* o, s16 a) { ((Vt58*)o->vt)->slot58(o, a); }
 
 static inline f32 rand01() {
     u32 v = ((Vt2C*)*(void***)lbl_1_bss_5C244)->slot2C(lbl_1_bss_5C244);
-    return (f32)v / 2147483648.0f;
+    return (f32)(s32)v / 2147483648.0f;
 }
 
 extern "C" void fn_1_207608(SelfFull* arg0, u8 arg1);

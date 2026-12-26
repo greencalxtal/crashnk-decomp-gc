@@ -7,10 +7,10 @@ typedef unsigned int u32;
 
 extern "C" {
 
-u32 fn_1_168DAC(void* self);
+u32 fn_1_168DAC(void* self, void* b);
 
-u32 fn_1_168EB4(void* self) {
-    u32 value = fn_1_168DAC(self);
+u32 fn_1_168EB4(void* self, void* b) {
+    u32 value = fn_1_168DAC(self, b);
     u32 cap = *(u32*)((char*)self + 0x34);
     if (cap != 0 && value > cap) {
         value = cap;

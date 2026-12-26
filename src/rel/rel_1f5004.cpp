@@ -132,7 +132,7 @@ extern "C" void fn_1_1F5004(Cmd* cmd, In* in, f32 dt) {
         return;
     }
     cmd->f08 -= dt;
-    if (cmd->f08 == 0.0f) {
+    if (cmd->f08 <= 0.0f) {
         Trail* trail = cmd->trail;
         s32 n = sub->count - 1;
         cmd->index = (n == 0) ? 0 : rnd() % n;
@@ -247,7 +247,7 @@ extern "C" void fn_1_1F5004(Cmd* cmd, In* in, f32 dt) {
         cmd->f2C = 1;
         return;
     }
-    if (cmd->f08 == sub->threshold && cmd->f2C != 0) {
+    if (cmd->f08 <= sub->threshold && cmd->f2C != 0) {
         cmd->f2C = 0;
         fn_1_1F4C24(cmd->f0C, &cmd->f20, cmd->index);
         if (cmd->callback != 0) {

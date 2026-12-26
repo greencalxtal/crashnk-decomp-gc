@@ -50,7 +50,11 @@ extern char lbl_1_data_B2F0[];
 extern char lbl_1_data_11E3C[];
 extern void* lbl_1_bss_36990;
 
+#ifdef PORT  // PowerPC passes a struct by address
+void fn_1_169C94(void* self, void* a2, void* a3, const Vec3& v, f32 f1, f32 f2, f32 f3, f32 f4);
+#else
 void fn_1_169C94(void* self, void* a2, void* a3, Vec3 v, f32 f1, f32 f2, f32 f3, f32 f4);
+#endif
 void fn_1_AE7C0(void* p);
 u32 fn_1_D5794(void* global, void* self, f32* a5);
 

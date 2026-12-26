@@ -444,7 +444,7 @@ extern "C" void fn_1_1CEFBC(void) {
 extern "C" void fn_1_1CF1E4(void* arg0, s32 arg1) {
     char* base = lbl_1_bss_50790;
     char* group = base + 0x5CC + arg1 * 0x94;
-    f32 stepF = lbl_1_rodata_171FC * (f32)stepWord84C0();
+    f32 stepF = lbl_1_rodata_171FC * (f32)(u32)stepWord84C0();
     f32 f27 = stepF * *(f32*)(base + 0x81C);
     Vec3 vecScale;
     s32 i;
@@ -605,7 +605,7 @@ extern "C" s32 fn_1_1CF660(void* arg0) {
 extern "C" s32 fn_1_1CF860(void) {
     char* base51154 = lbl_1_bss_51154;
     char* base50D34 = lbl_1_bss_50D34;
-    f32 stepF = lbl_1_rodata_171FC * (f32)stepWord84C0();
+    f32 stepF = lbl_1_rodata_171FC * (f32)(u32)stepWord84C0();
     s32 i;
 
     for (i = 0; i < 4; i++) {
@@ -625,7 +625,7 @@ extern "C" s32 fn_1_1CF860(void) {
 extern "C" s32 fn_1_1CF998(void* arg0) {
     char* base = lbl_1_data_26DB8;
     char* gbase = lbl_1_bss_50790;
-    f32 stepF = lbl_1_rodata_171FC * (f32)stepWord84C0();
+    f32 stepF = lbl_1_rodata_171FC * (f32)(u32)stepWord84C0();
     void* mgr3C = *(void**)((char*)fn_1_1A2CC4() + 0x3C);
     s32 i;
     s32 off4;

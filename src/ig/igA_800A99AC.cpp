@@ -145,18 +145,18 @@ extern "C" void fn_800A99AC(void) {
 }
 
 extern "C" void fn_800A9C14(Plane* self, s32 arg) {
-    f32 sp14, sp10, spC;
+    struct { f32 spC; f32 sp10; f32 sp14; } atC; // contiguous in retail, read through its address
     f32 d = self->d;
-    spC = d * self->nx;
-    sp10 = d * self->ny;
-    sp14 = d * self->nz;
+    atC.spC = d * self->nx;
+    atC.sp10 = d * self->ny;
+    atC.sp14 = d * self->nz;
     fn_800AD880(&self->nx, &self->nx, arg, d);
-    fn_800AD8E4(&spC, &spC, arg);
+    fn_800AD8E4(&atC.spC, &atC.spC, arg);
     f32 inv = normalize3(&self->nx);
     f32 nx = self->nx;
     f32 nz = self->nz;
-    self->d = nz * sp14 + (nx * spC + self->ny * sp10);
-    self->idx = fn_800AD7AC(&self->nx, &lbl_801E7050, spC, nx, sp14, nz);
+    self->d = nz * atC.sp14 + (nx * atC.spC + self->ny * atC.sp10);
+    self->idx = fn_800AD7AC(&self->nx, &lbl_801E7050, atC.spC, nx, atC.sp14, nz);
     (void)inv;
 }
 

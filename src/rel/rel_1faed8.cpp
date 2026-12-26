@@ -299,7 +299,7 @@ extern "C" s32 fn_1_1FB328(Self328* arg0, void* arg1) {
         if (!(len2 > lbl_1_data_2C810)) {
             s64 stamp = ((Vt5C*)*(void***)arg1)->slot5C(arg1);
             s32 t = (s32)(0.001f * (f32)(stamp / 1000000) * arg0->f3C);
-            u32 at = t < 0 ? (u32)(-(s32)t) : (u32)t;
+            u32 at = t < 0 ? 0 : (u32)t;
             arg0->f1C->f8 = arg0->f38[at % arg0->f34];
         }
         Self* ctx2 = (Self*)arg0->f30;

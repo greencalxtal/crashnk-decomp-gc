@@ -216,7 +216,7 @@ extern "C" void fn_1_24A698(void* arg0_, void* arg1) {
     fn_1_252930(bufA4, lbl_1_rodata_18AC0, 0);
     fn_1_25585C(arg1, bufA4);
     fn_1_2528AC(bufA4, -1);
-    f32 quatA[4];
+    f32 quatA[8];
     fn_1_255B18(arg1, quatA);
     if (twoBodied != 0) {
         u32 buf98[3];
@@ -242,7 +242,7 @@ extern "C" void fn_1_24A698(void* arg0_, void* arg1) {
     fn_1_252930(buf80, lbl_1_rodata_18AE8, 0);
     fn_1_25585C(arg1, buf80);
     fn_1_2528AC(buf80, -1);
-    f32 quatB[4];
+    f32 quatB[8];
     fn_1_255B18(arg1, quatB);
     f32 twistMin, twistMax, parallelMin, parallelMax, perpMin, perpMax;
     u32 buf74[3];

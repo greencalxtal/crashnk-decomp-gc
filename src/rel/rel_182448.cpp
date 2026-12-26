@@ -53,7 +53,7 @@ extern "C" void fn_80112E94(void* a, void* b);
 extern "C" void* fn_80092D18();
 extern "C" void* fn_8008ABC0();
 extern "C" u32 fn_80046988(u32 size);
-extern "C" u32 fn_8004679C();
+extern "C" u32 fn_8004679C(u32 self);
 extern "C" u32 fn_800468DC(u32 a, const char* name, u32* slot);
 extern "C" void* fn_1_17C8E8(void* ctx);
 extern "C" void* fn_1_17D50C();
@@ -190,7 +190,7 @@ extern "C" void fn_1_182448(Obj448* obj, u8 arg1, s8 arg2) {
         if (lbl_802333A8 == 0) {
             u32 v = fn_80046988(0x10);
             if (v != 0) {
-                v = fn_8004679C();
+                v = fn_8004679C(v);
             }
             lbl_802333A8 = v;
         }
@@ -307,8 +307,9 @@ extern "C" s32 fn_1_18296C(Obj6C0* obj, Out96C* arg1) {
             fn_1_184708(obj, arg1);
         }
     }
-    if (*(u32*)((char*)obj + 0x50) != 0) {
-        s32 v = fn_1_182B94(obj);
+    void* cont50 = *(void**)((char*)obj + 0x50);
+    if (cont50 != 0) {
+        s32 v = fn_1_182B94(cont50);
         if (found == 0) {
             arg1->f54 = v;
         }

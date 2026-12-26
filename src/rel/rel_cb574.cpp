@@ -54,7 +54,7 @@ static inline void writeBit(Stream* s, u8 v) {
 void fn_1_CB574(void* self, Stream* stream) {
     f32 p[3];
     f32 off[3];
-    f32 q[2];
+    f32 q[4];
 
     p[0] = *(f32*)((u8*)self + 0x10);
     p[1] = *(f32*)((u8*)self + 0x14);

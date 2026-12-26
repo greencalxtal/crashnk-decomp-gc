@@ -80,7 +80,7 @@ extern "C" void fn_1_10BB5C(void* arg0, s32 arg1, u8 arg2) {
     void** sys = fn_800E02FC();
     u8 buf[0x100];
     void* rec[12];        // four 3-slot records: {handle, sys obj, DE390 obj}
-    f32 mtx[12];
+    f32 mtx[16];       // 4x4, written by fn_800A786C
     f32 v40[3];
     f32 v34[3];
     f32 v28[3];

@@ -159,7 +159,7 @@ extern void GXSetTevSwapMode(s32 stage, s32 a, s32 b);
 extern void GXSetTevSwapModeTable(s32 a, s32 b, s32 c, s32 d, s32 e);
 extern void GXSetTevOrder(s32 stage, s32 coord, s32 map, s32 chan);
 extern void GXSetNumTevStages(s32 a);
-extern void fn_800E790C(void* self, void* a4, void* a5, void* a6, void* a7, void* a8, s32 a9);
+extern s32 fn_800E790C(void* self, void* a4, void* a5, void* a6, void* a7, void* a8, s32 a9);
 extern void GXInitTexObjCI(void* obj, void* data, igU16 width, igU16 height, s32 format,
                            s32 wrapS, s32 wrapT, s32 mipmap, s32 tlut);
 extern void GXLoadTexMtxImm(void* mtx, s32 id, s32 normalize);
@@ -654,9 +654,7 @@ extern "C" s32 fn_800E78BC(Material* self, s32 idx) {
     return self->enable[idx];
 }
 
-/* Retail forwards r4-r8 (set by its caller, unset in this function) to
- * fn_800E790C and forces r9 = 1. The extra parameters only name those
- * registers so the values are preserved unchanged. */
-extern "C" void fn_800E78C8(void* self, void* a4, void* a5, void* a6, void* a7, void* a8) {
-    fn_800E790C(self, a4, a5, a6, a7, a8, 1);
+/* fn_800E790C with a9 = 1; returns the index of the new texture. */
+extern "C" s32 fn_800E78C8(void* self, void* a4, void* a5, void* a6, void* a7, void* a8) {
+    return fn_800E790C(self, a4, a5, a6, a7, a8, 1);
 }

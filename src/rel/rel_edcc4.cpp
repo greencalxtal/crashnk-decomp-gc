@@ -139,7 +139,7 @@ extern "C" void fn_1_EDEE8(HudElem* self) {
         char* q = *(char**)(p + 4);
         u32 fade_src = *(u32*)(q + 8);
         float alpha_in = (float)(pair[0] >> 24) / 255.0f;
-        float t = alpha_in - 0.001f * lbl_1_bss_3CA6C * (float)fade_src;
+        float t = alpha_in - 0.001f * lbl_1_bss_3CA6C * (float)(s32)fade_src;
         float var = (t >= 0.0f) ? t : 0.0f;
         s32 a = (s32)(255.0f * var);
         pair[0] = ((u32)a << 24) | (pair[0] & 0xFFFFFF);

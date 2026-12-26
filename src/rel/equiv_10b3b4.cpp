@@ -26,7 +26,7 @@ typedef float f32;
 #define REL(o) do { if (o) { HREF(o) -= 1; if (!(HREF(o) & 0x7FFFFF)) fn_800590E4(o); } } while (0)
 #define VT(o, slot) (*(void**)((u8*)(o) + (slot)))
 
-extern "C" u8 lbl_1_bss_4604[];
+extern "C" void* lbl_1_bss_4604;
 extern "C" u8 lbl_1_bss_4610[];
 extern "C" u8 lbl_1_rodata_15EE0[];
 extern "C" f32 lbl_1_rodata_15F28;

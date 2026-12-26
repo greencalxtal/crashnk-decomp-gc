@@ -25,7 +25,7 @@ void fn_801D7E2C(void);
 void fn_801CFA98(void);
 void fn_801DE318(void* dst, int val, int words);
 void fn_801B0964(void* dst, const void* src, int n);
-void fn_801DA090(void* p);
+void fn_801DA090(void* p, int v);
 }
 
 extern "C" int fn_801CFCF4(void) {
@@ -63,7 +63,7 @@ extern "C" int fn_801CFDBC(void* s) {
     FI(b, 0x1A4) = 0;
     FI(b, 0x1A8) = 0;
     FI(b, 0x1AC) = 0;
-    fn_801DA090(b + 0x1B0);
+    fn_801DA090(b + 0x1B0, FI(s, 0x4));
     fn_801CE12C(b + 0x1BC);
     FI(b, 0x1FC) = 0;
     FI(b, 0x200) = 0;

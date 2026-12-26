@@ -307,7 +307,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
             list860.tail = 0;
             fn_1_2F1F24(mat230, mat4B0, *(char**)(arg1 + 0x1F0) + 0x20);
             fn_1_26E990(mat470, mat230);
-            char list810[0x20];
+            char list810[0x50];
             fn_1_2AEAE4(list810, (void*)r15, mat470,
                        *(char**)(arg1 + 0x1F0) + 0x10, arg0 + 0x14, &list860);
             char* chunk24 =
@@ -389,8 +389,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                     f32* triPtr = tri;
                     f32 dist = fn_1_27E040(&pair60.c, &triPtr, out7B0, out400);
                     fn_1_28EE64(arg2_);
-                    f32 out7E0[4];
-                    fn_1_2F1E90(arg2 + 0x190, out7E0);
+                    fn_1_2F1E90(arg2 + 0x190, out7B0 + 12);
                     if (dist < 0.0f) {
                         UserFn fn = *(UserFn*)(arg0 + 0xAC);
                         if (fn == 0 || fn(arg1_, arg2_, 0) != 0) {
@@ -495,6 +494,7 @@ extern "C" void fn_1_26D928(void* arg0_, void* arg1_, void* arg2_,
                     *(f32*)(rec750 + 0x10) = 0.5f * f3;
                     *(f32*)(rec750 + 0x14) = 0.5f * f4;
                     *(f32*)(rec750 + 0x18) = 0.5f * f5;
+                    *(f32*)(rec750 + 0x1C) = 0.0f;
                     fn_1_28EE64(arg2_);
                     fn_1_28EE64(arg1_);
                     f32 mat1B0[16];

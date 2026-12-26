@@ -369,9 +369,7 @@ extern "C" s32 fn_800AC770(M44* arg0, M44* arg1) {
 
 // Box-vs-box through the pair protocol (2 when both, 1 when either).
 extern "C" s32 fn_800AC814(M44* arg0, M44* arg1) {
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    struct { f32 sp8; f32 spC; f32 sp10; } at8; // contiguous in retail, read through its address
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
@@ -389,10 +387,10 @@ extern "C" s32 fn_800AC814(M44* arg0, M44* arg1) {
     temp_f4 = (temp_f5 * arg1->m[5]) + arg1->m[2];
     temp_f1 = arg1->m[7];
     temp_f2 = (temp_f5 * temp_f3) + arg1->m[3];
-    sp8 = temp_f4;
-    spC = temp_f2;
-    sp10 = (temp_f5 * temp_f1) + arg1->m[4];
-    temp_r3 = fn_800B0F38(arg0, &sp8) != 0;
+    at8.sp8 = temp_f4;
+    at8.spC = temp_f2;
+    at8.sp10 = (temp_f5 * temp_f1) + arg1->m[4];
+    temp_r3 = fn_800B0F38(arg0, &at8.sp8) != 0;
     if ((temp_r30 != 0) && (temp_r3 != 0)) {
         return 2;
     }
@@ -527,9 +525,7 @@ extern "C" void fn_800ACAAC(M44* arg0, M44* arg1) {
 
 // Sphere vs box through the pair protocol (the B0F38 pair + B1010).
 extern "C" void fn_800ACC84(void* arg0, M44* arg1) {
-    f32 sp10;
-    f32 spC;
-    f32 sp8;
+    struct { f32 sp8; f32 spC; f32 sp10; } at8; // contiguous in retail, read through its address
     f32 temp_f1;
     f32 temp_f2;
     f32 temp_f3;
@@ -542,10 +538,10 @@ extern "C" void fn_800ACC84(void* arg0, M44* arg1) {
     temp_f4 = (temp_f5 * arg1->m[5]) + arg1->m[2];
     temp_f1 = arg1->m[7];
     temp_f2 = (temp_f5 * temp_f3) + arg1->m[3];
-    sp8 = temp_f4;
-    spC = temp_f2;
-    sp10 = (temp_f5 * temp_f1) + arg1->m[4];
-    fn_800B10E8(arg0, &sp8);
+    at8.sp8 = temp_f4;
+    at8.spC = temp_f2;
+    at8.sp10 = (temp_f5 * temp_f1) + arg1->m[4];
+    fn_800B10E8(arg0, &at8.sp8);
 }
 
 // Point vs sphere: move the sphere centre onto the point (or just touch it).

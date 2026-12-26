@@ -16,9 +16,9 @@ typedef unsigned long u32;
 
 extern "C" {
 extern u32 lbl_1_bss_48ED8;
-u32 fn_1_1449E8();
+u32 fn_1_1449E8(void* self, void* a, void* b);
 
-void fn_1_144944() {
-    lbl_1_bss_48ED8 = fn_1_1449E8();
+void fn_1_144944(void* self, void* a, void* b) {
+    lbl_1_bss_48ED8 = fn_1_1449E8(self, a, b);
 }
 }

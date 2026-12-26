@@ -83,7 +83,7 @@ s32 fn_1_6EE4(void* self, const char* name);
 u32 fn_1_1796E8(void* r);
 u32 fn_1_179734(void* r);
 s32 fn_1_179780(void* r, s32 row, s32 col);
-f64 fn_1_1798B0(void* r, s32 row, s32 col);
+f32 fn_1_1798B0(void* r, s32 row, s32 col);
 void fn_1_179630(void* r, s32 flags);
 void* fn_8005A8B4(void* self);
 

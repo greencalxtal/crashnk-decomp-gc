@@ -24,7 +24,7 @@ void* fn_1_258B84();
 void* fn_1_236D64(int size, int align);
 void fn_1_28F4A8(void* obj);
 void fn_1_290C98(void* obj, f32 val);
-void fn_1_2372CC(void* obj);
+void fn_1_2372CC(void* obj, void* arg1);
 }
 
 extern "C" void* fn_1_258B84() {
@@ -51,7 +51,7 @@ extern "C" void* fn_1_258B84() {
             fn_1_290C98(*(void**)(holder + 8), lbl_1_rodata_19CB0);
         }
         lbl_1_bss_669C4 = made;
-        fn_1_2372CC(made);
+        fn_1_2372CC(made, &lbl_1_bss_669C4);
     }
     return lbl_1_bss_669C4;
 }

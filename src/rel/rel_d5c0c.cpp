@@ -16,10 +16,10 @@ struct TwinObj10 {
     void* p;                // 0x10
 };
 
-extern "C" void fn_1_13AEC4(void* p);
+extern "C" void fn_1_13AEC4(void* p, unsigned int key);
 extern "C" void fn_1_13A6D8(void* p);
 
 extern "C" void fn_1_D5C0C(TwinObj10* s, void* q) {
-    fn_1_13AEC4(s->p);
+    fn_1_13AEC4(s->p, (unsigned int)q);
     fn_1_13A6D8(q);
 }

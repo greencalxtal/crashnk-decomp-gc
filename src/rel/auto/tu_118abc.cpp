@@ -74,7 +74,7 @@ extern "C" void* fn_1_118F34(char* a, void* owner, f32* size, char* name);
 
 extern "C" void fn_1_118ABC(char* self, f32* v) {
     f32 dv[3];
-    f32 m[4];
+    f32 m[16];
     dv[0] = v[0] - FLD(f32, self, 0x30);
     dv[1] = v[1] - FLD(f32, self, 0x34);
     dv[2] = v[2] - FLD(f32, self, 0x38);

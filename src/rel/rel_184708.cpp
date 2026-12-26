@@ -61,8 +61,8 @@ extern "C" void fn_8012DC94(void* a, void* b);
 extern "C" void fn_801173DC(void* obj, const void* a, float b);
 extern "C" void* fn_80117ADC();
 extern "C" s32 fn_801362B8(void* arg1, void* arg0);
-extern "C" s32 fn_80132F74(void* a, void* b, void* c, s32 d, s32 e, s32 f, s32* g, s32 h);
-extern "C" s32 fn_801334C8(void* a, void* b, s32 c, s32 d, s32* e, s32 f);
+extern "C" s32 fn_80132F74(void* a, void* b, void* c, s64 time, s32* cursor, s32 h);
+extern "C" s32 fn_801334C8(void* a, void* b, s64 time, s32* cursor, s32 f);
 extern "C" u64 __cvt_dbl_usll(double v);
 extern "C" float __cvt_sll_flt(u32 hi, u32 lo);
 extern "C" void fn_800AD840(void* a, void* b, void* c, float d);
@@ -506,7 +506,6 @@ typedef void* (*Slot9C2Fn)(void* self, s32 a, void* b);
 
 typedef s32 (*Slot90Fn)(void* self);
 
-extern "C" s32 fn_1_186050(void* arg0, void* arg1, Vec3* arg2, s32 arg3, s32 arg4, s32 arg5, s32* arg6, s32 arg7);
 
 struct Obj57BC {
     u8 pad00[8];

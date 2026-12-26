@@ -67,7 +67,7 @@ extern "C" void fn_1_542BC(void* st, void* bs) {
     f32 v50[3];    // 0x50
     f32 v44[3];    // 0x44
     f32 v38[3];    // 0x38
-    f32 v28[3];    // 0x28
+    f32 v28[4];    // 0x28
     f32 v1C[3];    // 0x1C
     f32 v10[3];    // 0x10
     void* sub = P(st, 0x78);

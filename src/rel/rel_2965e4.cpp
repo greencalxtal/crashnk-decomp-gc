@@ -32,11 +32,11 @@ void fn_1_296E94(void *out1, void *out2, void *out3);
 void fn_80006E00(void *p);
 
 void fn_1_2965E4(void *arg0, s32 arg1, s32 arg2) {
-    s32 sp10;
+    s32 sp10[2];
     s32 spC = arg2;
     s32 sp8 = arg1;
     void *slot = fn_1_2966E0((char *)arg0 + 8, &spC);
-    fn_1_2969F0(&sp10, (char *)slot + 4, &sp8);
+    fn_1_2969F0(sp10, (char *)slot + 4, &sp8);
 }
 
 void fn_1_296624(void *arg0, void *arg1) {

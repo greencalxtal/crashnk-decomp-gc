@@ -94,13 +94,14 @@ extern "C" s32 fn_1_9FF4(void* unused, s32 arg) {
 }
 
 // fn_1_A04C: allocate 0x10 bytes, tag them 0x54585444 at +8 and keep arg0
-// at +0xC.
-extern "C" void fn_1_A04C(void* arg0) {
+// at +0xC. The loader (fn_1_9214) keeps the returned object.
+extern "C" void* fn_1_A04C(void* arg0) {
     char* p = (char*)fn_1_8D8C(0x10);
     if (p != 0) {
         st32(p, 0x8, 0x54585444);
         st32(p, 0xC, A(arg0));
     }
+    return p;
 }
 
 // fn_1_A094: when arg0 is set, release its +0xC object: call the object's

@@ -16,7 +16,7 @@ extern "C" void fn_800282F4(void* list, s32 count, s32 elementSize);
 extern "C" void fn_80058A38(void* self);
 extern "C" void fn_80058A3C(void* self);
 extern "C" void fn_8005B9F8(void* list, void* obj);
-extern "C" void* fn_8005A8B4();
+extern "C" void* fn_8005A8B4(void* self);
 extern "C" igObject* fn_80093924(void* pool);
 extern "C" void fn_800FA234(void* bits, s32 a, s32 b);
 
@@ -184,7 +184,7 @@ struct Temp1E7568 {
 
 extern "C" void fn_1_1E7568(Queue1E7568* self, Context1E7568* context, void* drawArg, u8 useAttr) {
     if (self->_50 == self->_58->_08) {
-        Temp1E7568 attr(fn_80093924(fn_8005A8B4()));
+        Temp1E7568 attr(fn_80093924(fn_8005A8B4(self)));
         fn_8005B9F8(self->_54, attr._p);
         self->_58->append(0);
         fn_800FA234(self->_5C, 0, 0);

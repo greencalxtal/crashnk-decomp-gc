@@ -271,7 +271,7 @@ void fn_1_E3420(SelfE30* self, int index, ItemE30* item, s32 value) {
 
     len = tmp.x * tmp.x + tmp.y * tmp.y + tmp.z * tmp.z;
     if (len > lbl_1_rodata_158EC) {
-        inv = 1.0f / sqrtf(len);
+        inv = sqrtf(len);
     } else {
         inv = len;
     }

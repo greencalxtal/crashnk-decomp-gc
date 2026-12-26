@@ -102,7 +102,7 @@ extern "C" s32 fn_1_23EE14(void* arg0_) {
     s32 var_r6 = *(s32*)(arg0 + 0x94);
     s32 temp_r7 = *(s16*)(lbl_8022C544 + 8) - var_r6;
     s32 var_r5;
-    if ((f32)temp_r7 == 0.0f) {
+    if ((f32)temp_r7 <= 0.0f) {
         var_r6 = *(s16*)(lbl_8022C544 + 8);
         var_r5 = 0;
     } else {

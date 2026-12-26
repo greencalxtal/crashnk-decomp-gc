@@ -119,7 +119,7 @@ u8 fn_1_48B78(void);
 void fn_1_1CA9EC(void* a);
 s32 fn_1_1A2EDC(s32 a, s32 b, s32 c);
 s32 fn_1_1031B8(void* mgr, void* name, s32 a, s32 b, s32 c, f32 f1, f32 f2);
-void fn_1_103308(void* a);
+void fn_1_103308(void* a, s32 arg);
 void fn_800A72A0(void* out, f32 x, f32 y, f32 z);
 void fn_800A70F4(void* a, void* b);
 void fn_800A67F4(void* a, void* b, void* c);
@@ -228,7 +228,7 @@ extern "C" s32 fn_1_1D36D8(s32 arg0, u8 arg1) {
             fn_800A67F4(r27, mat, g519 + 0x600);
             if (*(u8*)(g519 + 0x5E0) != 0) {
                 if (G27830(0xC4) != -1) {
-                    fn_1_103308(lbl_1_bss_43CDC);
+                    fn_1_103308(lbl_1_bss_43CDC, G27830(0xC4));
                     G27830(0xC4) = -1;
                     fn_1_1031B8(lbl_1_bss_43CDC, g271 + 0xE0, 0, 0, 0,
                                 lbl_1_rodata_17260, lbl_1_rodata_17290);

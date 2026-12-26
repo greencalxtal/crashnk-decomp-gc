@@ -23,7 +23,7 @@ extern "C" void fn_800590E4(void* p);
 extern "C" void fn_8006BD54(void* block, void* header);
 extern "C" void fn_8004E1C0();
 extern "C" u32 fn_80046988(u32 size);
-extern "C" u32 fn_8004679C();
+extern "C" u32 fn_8004679C(u32);
 extern "C" char* fn_800468DC(u32 handle, const char* name);
 extern "C" void fn_80054CEC(void* obj, void** strPtr);
 extern "C" void fn_80054E54(void* obj);
@@ -60,7 +60,7 @@ static inline void addEntry(void* arg0, Rt* obj, const char* name, s32 id) {
         if (lbl_802333A8 == 0) {
             u32 v = fn_80046988(0x10);
             if (v != 0) {
-                v = fn_8004679C();
+                v = fn_8004679C(v);
             }
             lbl_802333A8 = v;
         }

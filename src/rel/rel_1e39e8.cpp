@@ -115,7 +115,11 @@ extern const float lbl_1_rodata_17360;
 PoolObj* fn_1_136A10(void* pools, s32 index);
 void fn_1_1E4080(void* self);
 void fn_1_1E412C(void* self);
+#ifdef PORT  // PowerPC passes a struct by address
+void fn_1_1E423C(void* target, const Pair& value);
+#else
 void fn_1_1E423C(void* target, Pair value);
+#endif
 void fn_80058A2C(void* self);
 void fn_80058A30(void* self);
 u8 fn_8005A5AC(void* obj, void* meta);

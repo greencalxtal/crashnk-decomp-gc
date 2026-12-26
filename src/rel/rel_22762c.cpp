@@ -38,7 +38,7 @@ struct DescLocal {
 };
 
 extern "C" {
-void fn_1_22454C(void* arg0);
+void fn_1_22454C(void* arg0, u8 arg1);
 void* fn_1_1E8B78(int v);
 void fn_1_224930(void* a, void* b);
 void fn_1_2250AC(f32* buf, s32 stride, f32* a, f32* b, f32 v);
@@ -63,7 +63,7 @@ extern float lbl_1_rodata_1799C;
 
 extern "C" void fn_1_22762C(void* arg0_, u8 arg1) {
     char* arg0 = (char*)arg0_;
-    fn_1_22454C(arg0_);
+    fn_1_22454C(arg0_, arg1);
     if (arg1 != 0) {
         return;
     }

@@ -271,10 +271,8 @@ s32 fn_1_295428(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 far
     }
     temp_f27 = temp_f30 - var_f31;
     var_r3 = 0;
-    0.0f;
-    if (temp_f27 == 0.0f) {
-        0.0f;
-        if (temp_f27 == *(f32*)((char*)(arg1)  + 0xc0)) {
+    if (temp_f27 >= 0.0f) {
+        if (temp_f27 <= *(f32*)((char*)(arg1)  + 0xc0)) {
             temp_f4_2 = temp_f27 * *(f32*)((char*)(arg1)  + 0xd0);
             temp_f5_2 = *(f32*)((char*)(arg1)  + 0xa0);
             temp_f2_2 = temp_f27 * *(f32*)((char*)(arg1)  + 0xd4);
@@ -355,10 +353,8 @@ s32 fn_1_295428(void *arg0, void *arg1, f32 farg0, f32 farg1, f32 farg2, f32 far
         }
     }
     temp_f28_2 = temp_f30 + var_f31;
-    0.0f;
-    if (temp_f28_2 == 0.0f) {
-        0.0f;
-        if (temp_f28_2 == *(f32*)((char*)(arg1)  + 0xc0)) {
+    if (temp_f28_2 >= 0.0f) {
+        if (temp_f28_2 <= *(f32*)((char*)(arg1)  + 0xc0)) {
             temp_f4_5 = temp_f28_2 * *(f32*)((char*)(arg1)  + 0xd0);
             temp_f5_6 = *(f32*)((char*)(arg1)  + 0xa0);
             temp_f2_3 = temp_f28_2 * *(f32*)((char*)(arg1)  + 0xd4);

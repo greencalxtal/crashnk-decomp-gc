@@ -160,43 +160,43 @@ extern "C" void fn_1_E4E48(void* arg0) {
         break;
     case 2:
         if (S(mgr, 0x18C) != 0 || S(mgr, 0x4C) == 1)
-            sprintf(out, STR(0x994), S(mgr, 0x4C));
+            sprintf(text, STR(0x994), S(mgr, 0x4C));
         else
-            sprintf(out, STR(0x9A0));
+            sprintf(text, STR(0x9A0));
         break;
     case 3:
         if (S(mgr, 0x184) != 0xB)
-            sprintf(out, STR(0x9B8), S(mgr, 0x4C));
+            sprintf(text, STR(0x9B8), S(mgr, 0x4C));
         else
-            sprintf(out, STR(0x9B0), S(mgr, 0x4C));
+            sprintf(text, STR(0x9B0), S(mgr, 0x4C));
         break;
     case 4: {
         u8 paired = S(mgr, 0x18C) != 0;
         fn_1_E9D88(lbl_1_bss_3B46C);
         if (B(lbl_1_bss_950, 0x369) == 0) {
             switch (S(mgr, 0x184)) {
-            case 12: sprintf(out, paired ? STR(0x9C0) : STR(0x9CC), S(mgr, 0x4C)); break;
-            case 13: sprintf(out, paired ? STR(0x9DC) : STR(0x9EC), S(mgr, 0x4C)); break;
-            case 14: sprintf(out, STR(0xA00), S(mgr, 0x4C)); break;
-            case 15: sprintf(out, STR(0xA0C), S(mgr, 0x4C)); break;
-            case 16: sprintf(out, STR(0xA00), S(mgr, 0x4C)); break;
-            case 17: sprintf(out, paired ? STR(0xA18) : STR(0xA24), S(mgr, 0x4C)); break;
+            case 12: sprintf(text, paired ? STR(0x9C0) : STR(0x9CC), S(mgr, 0x4C)); break;
+            case 13: sprintf(text, paired ? STR(0x9DC) : STR(0x9EC), S(mgr, 0x4C)); break;
+            case 14: sprintf(text, STR(0xA00), S(mgr, 0x4C)); break;
+            case 15: sprintf(text, STR(0xA0C), S(mgr, 0x4C)); break;
+            case 16: sprintf(text, STR(0xA00), S(mgr, 0x4C)); break;
+            case 17: sprintf(text, paired ? STR(0xA18) : STR(0xA24), S(mgr, 0x4C)); break;
             }
         } else {
             switch (S(mgr, 0x184)) {
-            case 12: sprintf(out, paired ? STR(0xA34) : STR(0xA40), S(mgr, 0x4C)); break;
-            case 13: sprintf(out, paired ? STR(0xA50) : STR(0xA5C), S(mgr, 0x4C)); break;
-            case 14: sprintf(out, STR(0xA00), S(mgr, 0x4C)); break;
-            case 15: sprintf(out, STR(0xA6C), S(mgr, 0x4C)); break;
-            case 16: sprintf(out, STR(0xA00), S(mgr, 0x4C)); break;
-            case 17: sprintf(out, paired ? STR(0xA78) : STR(0xA84), S(mgr, 0x4C)); break;
+            case 12: sprintf(text, paired ? STR(0xA34) : STR(0xA40), S(mgr, 0x4C)); break;
+            case 13: sprintf(text, paired ? STR(0xA50) : STR(0xA5C), S(mgr, 0x4C)); break;
+            case 14: sprintf(text, STR(0xA00), S(mgr, 0x4C)); break;
+            case 15: sprintf(text, STR(0xA6C), S(mgr, 0x4C)); break;
+            case 16: sprintf(text, STR(0xA00), S(mgr, 0x4C)); break;
+            case 17: sprintf(text, paired ? STR(0xA78) : STR(0xA84), S(mgr, 0x4C)); break;
             }
         }
         break;
     }
     case 5: strcpy(text, STR(0xA94)); break;
     case 6: strcpy(text, STR(0xA9C)); break;
-    case 7: sprintf(out, STR(0xAA8), S(mgr, 0x4C)); break;
+    case 7: sprintf(text, STR(0xAA8), S(mgr, 0x4C)); break;
     default: strcpy(text, STR(0x970)); break;
     }
     if (B(lbl_1_bss_28B0, 0x8C) != 0)

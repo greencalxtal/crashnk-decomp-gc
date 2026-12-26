@@ -30,8 +30,8 @@ extern "C" Eq2483C0Self* fn_1_2483C0(Eq2483C0Self* self) {
     self->fC = 0;
     self->f10 = 0;
     u32 v = fn_1_254A48();
-    fn_1_23A1C8(&self->f8, self->f10 + self->fC * 4, 1, &v);
+    fn_1_23A1C8(&self->f8, self->f10 + self->fC, 1, &v);
     u32 w = fn_1_24945C();
-    fn_1_23A1C8(&self->f8, self->f10 + self->fC * 4, 1, &w);
+    fn_1_23A1C8(&self->f8, self->f10 + self->fC, 1, &w);
     return self;
 }

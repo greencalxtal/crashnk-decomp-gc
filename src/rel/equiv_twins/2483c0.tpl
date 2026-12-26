@@ -28,8 +28,8 @@ extern "C" Eq2483C0Self* ${name}(Eq2483C0Self* self) {
     self->fC = 0;
     self->f10 = 0;
     u32 v = ${s3}();
-    ${s4}(&self->f8, self->f10 + self->fC * 4, 1, &v);
+    ${s4}(&self->f8, self->f10 + self->fC, 1, &v);
     u32 w = ${s5}();
-    ${s4}(&self->f8, self->f10 + self->fC * 4, 1, &w);
+    ${s4}(&self->f8, self->f10 + self->fC, 1, &w);
     return self;
 }

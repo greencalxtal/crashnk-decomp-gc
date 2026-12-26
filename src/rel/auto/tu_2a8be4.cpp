@@ -153,7 +153,11 @@ void fn_1_288BC0(Listener* l, Time* t);
 void fn_1_270E34(World* w);
 void fn_1_270EF8(World* w, u32 a);
 void fn_1_271294(World* w, u32 a);
+#ifdef PORT  // PowerPC passes a struct by address
+Time fn_1_2AB314(Sim* self, const Time& t);
+#else
 Time fn_1_2AB314(Sim* self, Time t);
+#endif
 void fn_1_2A9160(Sim* self);
 void fn_1_2A9964(Sim* self, Pair* p);
 
@@ -183,7 +187,11 @@ extern "C" void fn_1_2A8BE4(void* mgr, Sim* self, void* arg) {
 }
 
 // Returns the time reached (hidden result pointer in r3, this in r4).
+#ifdef PORT  // PowerPC passes a struct by address
+extern "C" Time fn_1_2A8C28(Sim* self, const Time& target) {
+#else
 extern "C" Time fn_1_2A8C28(Sim* self, Time target) {
+#endif
     if (self->island == 0)
         return fn_1_2AB314(self, target);
 

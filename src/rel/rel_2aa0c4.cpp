@@ -75,7 +75,7 @@ void * fn_1_2AA0C4(void *arg0) {
     temp_r3_2 = fn_1_236D64(0x38, 0x11);
     *(u32*)((char*)(temp_r3_2)  + 0x4) = 0x38;
     if (temp_r3_2 != NULL) {
-        fn_1_2610DC(&lbl_1_rodata_1C120, 5.0f, 0.1f);
+        fn_1_2610DC(temp_r3_2, lbl_1_rodata_1C11C, lbl_1_rodata_1C120);
     }
     *(void**)((char*)(arg0)  + 0x84) = temp_r3_2;
     fn_1_2AA680((void*)(arg0), *(void**)((char*)(arg0)  + 0x84));

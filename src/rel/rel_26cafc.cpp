@@ -186,7 +186,7 @@ extern "C" void fn_1_26CD3C(void* arg0_, void* arg1_, void* arg2_,
             *(u8*)(rec + 0x40) = 0;
             *(s32*)(rec + 0x58) = -1;
             *(s32*)(rec + 0x5C) = -1;
-            f32 center[3];
+            f32 center[4];
             fn_1_28AC68(center, arg1_, idx);
             char* srcPt = (char*)(list70.data + off28);
             f32 dist = *(f32*)(list7C.data + off24);
@@ -210,7 +210,7 @@ extern "C" void fn_1_26CD3C(void* arg0_, void* arg1_, void* arg2_,
             *(f32*)(rec + 0x18) = q2;
             if (fn_1_26B18C(arg0_, arg1_, arg2_, (f32*)rec, q1, q0, p2,
                             p1, p0) != 0) {
-                char record[0x70];
+                char record[0x80];
                 *(void**)(record + 0x00) = lbl_1_data_3CF0;
                 *(void**)(record + 0x08) = 0;
                 *(void**)(record + 0x0C) = 0;

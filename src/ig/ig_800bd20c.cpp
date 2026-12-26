@@ -4,10 +4,10 @@
 
 #include "ig/ig_types.h"
 
-extern "C" void fn_800C866C(void* self);
+extern "C" void fn_800C866C(void* self, void* other, igU8 flag);
 
-extern "C" void fn_800BD20C(void* a, void* b) {
-    fn_800C866C(a);
+extern "C" void fn_800BD20C(void* a, void* b, igU8 flag) {
+    fn_800C866C(a, b, flag);
     char* vt = *(char**)b;
     void (*fn)(void*) = *(void (**)(void*))(vt + 0x4C);
     fn(b);

@@ -16,12 +16,12 @@ typedef unsigned char u8;
 typedef unsigned long u32;
 
 extern "C" {
-void fn_1_7100();
+void fn_1_7100(void* self);
 void fn_1_7134(int v);
 
 void fn_1_6F94(u8* self) {
     if (self[0x5DC8] == 0) {
-        fn_1_7100();
+        fn_1_7100(self);
         self[0x5DC8] = 1;
         *(u32*)(self + 0x5DD4) = 0;
         fn_1_7134(0);

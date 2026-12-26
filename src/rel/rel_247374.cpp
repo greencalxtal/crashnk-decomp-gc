@@ -225,7 +225,7 @@ extern "C" s32 fn_1_2477B4(void* arg0_, void* arg1) {
         }
     } else {
         u8 temp_r29 = fn_1_2BA824(temp_r28, lbl_1_rodata_187B0);
-        char buf[0xA0];
+        char buf[0xa8];
         fn_1_247B5C((s32*)buf);
         *(s32*)(buf + 0x10) = 0;
         *(s32*)(buf + 0x14) = 0;

@@ -9,6 +9,7 @@
 // below 1e-5).
 
 typedef unsigned short u16;
+typedef short s16;
 typedef float f32;
 
 extern float __float_nan;
@@ -24,22 +25,22 @@ static inline f32 sqrtApprox(f32 x) {
 }
 
 extern "C" {
-void fn_1_2685D4(void* arg0);
-void fn_1_2685DC(void* arg0);
+int fn_1_2685D4(void* arg0, void* body, int a2, int event);
+void* fn_1_2685DC(void* arg0, s16 arg1);
 f32 fn_1_2685E4(void* arg0, void* arg1, void* arg2, void* arg3, void* arg4,
                 void* arg5, void* arg6, f32 ambient);
-void fn_1_265E24(void* self);
-void* fn_1_266220(void* self);
+int fn_1_265E24(void* self, void* body, int a2, int event);
+void* fn_1_266220(void* self, s16 arg1);
 void fn_1_2F1DAC(void* out, void* transform, void* point);
 f32 fn_1_285868(void* a, void* b, void* c, void* d);
 }
 
-extern "C" void fn_1_2685D4(void* arg0) {
-    fn_1_265E24((char*)arg0 - 8);
+extern "C" int fn_1_2685D4(void* arg0, void* body, int a2, int event) {
+    return fn_1_265E24((char*)arg0 - 8, body, a2, event);
 }
 
-extern "C" void fn_1_2685DC(void* arg0) {
-    fn_1_266220((char*)arg0 - 8);
+extern "C" void* fn_1_2685DC(void* arg0, s16 arg1) {
+    return fn_1_266220((char*)arg0 - 8, arg1);
 }
 
 extern "C" f32 fn_1_2685E4(void* arg0_, void* arg1, void* arg2_, void* arg3,

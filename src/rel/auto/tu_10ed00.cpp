@@ -28,7 +28,7 @@ extern "C" s32 fn_1_179780(void* reader, s32 row, s32 col);
 extern "C" void fn_1_179630(void* reader, s32 flags);
 extern "C" void fn_1_179B38(void* src, s32 line, s32 column, u8* out, s32 size);
 extern "C" void fn_1_10F8A8(void* self, const void* in, void* out);
-extern "C" void fn_1_EA2F4(void* self);
+extern "C" void fn_1_EA2F4(void* self, const char* key, const char* value);
 extern "C" void fn_1_EA394(const char* value, s32* out);
 extern "C" u8 fn_1_EA444(const char* value, f32* out2);
 extern "C" void fn_1_EA4AC(const char* value, void* out);
@@ -149,7 +149,7 @@ extern "C" void fn_1_10ED00(void* self) {
 
 extern "C" void fn_1_10F2A4(void* self, const char* name, const char* val) {
     u8* tbl = lbl_1_data_16548;
-    fn_1_EA2F4(self);
+    fn_1_EA2F4(self, name, val);
     if (strcmp(name, (const char*)(tbl + 0x124)) == 0) {
         fn_1_EA4AC(val, (u8*)self + 0x20);
     } else if (strcmp(name, (const char*)(tbl + 0x128)) == 0) {

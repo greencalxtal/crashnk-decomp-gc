@@ -137,7 +137,7 @@ extern "C" void fn_1_5D6C8(void* self) {
     u8* data = lbl_1_data_B318;
 
     // Frame delta in seconds and the clamped speed factor.
-    f32 dt = (f32)U32(PTR(lbl_1_bss_84C0, 4), 8) / 1000.0f;
+    f32 dt = (f32)S32(PTR(lbl_1_bss_84C0, 4), 8) / 1000.0f;
     f32 raw = (F32(rec, 0x6C) - 0.5f) / 40.0f;
     f32 clamped = 0.0f;
     if (raw >= 0.0f) {
@@ -414,7 +414,7 @@ extern "C" void fn_1_5D6C8(void* self) {
     // heading difference beyond +-2.1 plays a cue.
     if (S32(self, 0x8B0) != -1 && now > S32(self, 0xD18)) {
         void* list = lbl_1_bss_14254;
-        f32 myLapEnd = (f32)U32(rec, 0x8C) + F32(rec, 0x94);
+        f32 myLapEnd = (f32)S32(rec, 0x8C) + F32(rec, 0x94);
         void* first;
         void* cur;
         void* end;
@@ -429,7 +429,7 @@ extern "C" void fn_1_5D6C8(void* self) {
             s32 played = 0;
             if (other != self && other != 0 && PTR(other, 8) != 0) {
                 void* otherRec = PTR(other, 8);
-                f32 diff = myLapEnd - ((f32)U32(otherRec, 0x8C) + F32(otherRec, 0x94));
+                f32 diff = myLapEnd - ((f32)S32(otherRec, 0x8C) + F32(otherRec, 0x94));
                 if (diff < 0.02f && diff > -0.02f) {
                     f32 angle = F32(rec, 0x3C) - F32(otherRec, 0x3C);
                     if (diff > 0.01f) {

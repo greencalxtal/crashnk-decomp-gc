@@ -322,7 +322,13 @@ extern "C" void fn_800C9C14(Image* self, Image* src, igS32 point) {
     }
 
     self->data = dst;
+#ifdef PORT
+    // Without a converter the rows point into the images. Retail frees them
+    // anyway and its allocator survives it; the host one aborts.
+    if (toLinear && fn_800CBBC0(src->fmt)) {
+#else
     if (fn_800CBBC0(src->fmt)) {
+#endif
         fn_8005A814(self, row0);
         fn_8005A814(self, out);
         fn_8005A814(self, row1);

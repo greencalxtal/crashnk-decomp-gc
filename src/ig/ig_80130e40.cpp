@@ -56,9 +56,9 @@ extern "C" void fn_80130E40(igU8* self) {
     *(igS32*)(self + 0x28) = 1;
 }
 
-// Cached division: x = (xHi:xLo) divided by d = (dHi:dLo). The last result (quotient low
+// Cached division: x divided by d. The last result (quotient low
 // word and remainder) is kept in lbl_80242150 with its key, and written to *out as 64 bits.
-extern "C" igU32 fn_80130E4C(igU32 xHi, igU32 xLo, igU32 dHi, igU32 dLo, igU64* out) {
+extern "C" igU32 fn_80130E4C(igU64 x, igU64 d, igU64* out) {
     igU8* st = (igU8*)lbl_80242150;
     if (st[0xF8] == 0) {
         *(igU64*)(st + 0xF0) = 0;
@@ -68,8 +68,6 @@ extern "C" igU32 fn_80130E4C(igU32 xHi, igU32 xLo, igU32 dHi, igU32 dLo, igU64* 
         *(igU64*)(st + 0x100) = 0;
         st[0x108] = 1;
     }
-    igU64 x = ((igU64)xHi << 32) | xLo;
-    igU64 d = ((igU64)dHi << 32) | dLo;
     if (*(igU64*)(st + 0xF0) == x && *(igU64*)(st + 0x100) == d) {
         *out = *(igU64*)(st + 0x110);
         return *(igU32*)(st + 0x10C);

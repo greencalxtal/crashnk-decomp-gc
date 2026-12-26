@@ -62,8 +62,8 @@ extern "C" void fn_8012DC94(void* a, void* b);
 extern "C" void fn_801173DC(void* obj, const void* a, float b);
 extern "C" void* fn_80117ADC();
 extern "C" s32 fn_801362B8(void* arg1, void* arg0);
-extern "C" s32 fn_80132F74(void* a, void* b, void* c, s32 d, s32 e, s32 f, s32* g, s32 h);
-extern "C" s32 fn_801334C8(void* a, void* b, s32 c, s32 d, s32* e, s32 f);
+extern "C" s32 fn_80132F74(void* a, void* b, void* c, s64 time, s32* cursor, s32 h);
+extern "C" s32 fn_801334C8(void* a, void* b, s64 time, s32* cursor, s32 f);
 extern "C" u64 __cvt_dbl_usll(double v);
 extern "C" float __cvt_sll_flt(u32 hi, u32 lo);
 extern "C" void fn_800AD840(void* a, void* b, void* c, float d);
@@ -462,183 +462,181 @@ struct ObjD38Full {
 
 extern "C" s32 fn_1_185D38(ObjD38Full* arg0, void** arg1);
 
-typedef void (*Slot9CFn)(void* self, s32 a);
-typedef s32 (*SlotE4Fn)(void* self, void* a);
-typedef s64 (*SlotF0Fn)(void* self);
-typedef s64 (*SlotF8Fn3)(void* self, s32 a, void* b);
-typedef void* (*Slot9C2Fn)(void* self, s32 a, void* b);
+struct TimeVec {
+    u8 pad00[8];
+    s32 count;        // +0x08
+    s32 capacity;     // +0x0C
+    s64* times;       // +0x10
+};
 
-typedef s32 (*Slot90Fn)(void* self);
+struct TanVec {
+    u8 pad00[0x10];
+    Vec3* items;      // +0x10, two per key
+};
 
-extern "C" s32 fn_1_186050(void* arg0, void* arg1, Vec3* arg2, s32 arg3, s32 arg4, s32 arg5, s32* arg6, s32 arg7) {
+struct Track {
+    void** vt;
+    u8 pad04[0x24 - 0x04];
+    s32 mode;         // +0x24 (0/3 repeat, 1 hold last, 2 ping-pong, else first key)
+    u8 pad28[0x38 - 0x28];
+    TimeVec* keys;    // +0x38
+    TanVec* tangents; // +0x3C
+};
+
+typedef s32 (*TrackIntFn)(Track* self);
+typedef s64 (*TrackTimeFn)(Track* self);
+typedef Vec3* (*TrackKeyFn)(Track* self, s32 idx);
+
+#define TRACK_FLAGS(t) (((TrackIntFn)(t)->vt[0xE4 / 4])(t))
+#define TRACK_KEY(t, i) (((TrackKeyFn)(t)->vt[0x9C / 4])((t), (i)))
+
+static inline s32 snapToKey(Track* self, Vec3* vec, s32 idx) {
+    Vec3* v = TRACK_KEY(self, idx);
+    vec->x = v->x;
+    vec->y = v->y;
+    vec->z = v->z;
+    return 1;
+}
+
+// remainder of num / den; the last operands and result are cached.
+static inline u32 cachedDiv(s64 num, s64 den, s64* rem) {
     Pool498B0* pool = &lbl_1_bss_498B0;
-    void* obj = arg0;
-    if (((SlotE4Fn*)((void**)obj)[0])[0xE4 / 4](obj, arg1) & 1) {
-        if (((SlotE4Fn*)((void**)obj)[0])[0xE4 / 4](obj, arg1) & 2) {
-            return fn_80132F74(obj, arg1, arg2, arg3, arg4, arg5, arg6, arg7);
+    s32 numHi = (s32)(num >> 32);
+    s32 denHi = (s32)(den >> 32);
+    if (pool->f4E0 == 0) {
+        pool->f4DC = 0;
+        pool->f4D8 = 0;
+        pool->f4E0 = 1;
+    }
+    if (pool->f4F0 == 0) {
+        pool->f4EC = 0;
+        pool->f4E8 = 0;
+        pool->f4F0 = 1;
+    }
+    if (pool->f4DC != (s32)num || pool->f4D8 != numHi || pool->f4EC != (u32)den || pool->f4E8 != denHi) {
+        pool->f4DC = (s32)num;
+        pool->f4D8 = numHi;
+        pool->f4EC = (u32)den;
+        pool->f4E8 = denHi;
+        u64 q = (u64)num / (u64)den;
+        s64 r = num - (s64)q * den;
+        pool->f4F4 = (s32)q;
+        pool->f4FC = (s32)r;
+        pool->f4F8 = (s32)(r >> 32);
+    }
+    *rem = ((s64)pool->f4F8 << 32) | (u32)pool->f4FC;
+    return pool->f4F4;
+}
+
+static inline float u18(s64 x) {
+    return (float)(u32)(x >> 18);
+}
+
+extern "C" s32 fn_1_186050(Track* self, Vec4* quat, Vec3* vec, s64 time, s32* cursor, s32 arg7) {
+    if (TRACK_FLAGS(self) & 1) {
+        if (TRACK_FLAGS(self) & 2) {
+            return fn_80132F74(self, quat, vec, time, cursor, arg7);
         }
-        s64 t0 = ((SlotF0Fn*)((void**)obj)[0])[0xF0 / 4](obj);
-        Sub* cont38 = *(Sub**)((char*)obj + 0x38);
-        s64 delta = (((s64)(u32)arg5 << 32) | (u32)arg4) - t0;
-        s32 lastIdx = cont38->count - 1;
-        EntryCC0* first = (EntryCC0*)cont38->items;
-        EntryCC0* last = (EntryCC0*)cont38->items + lastIdx;
-        s64 firstPair = (((s64)first->f4 << 32) | (u32)first->f0);
-        s64 lastPair = (((s64)last->f4 << 32) | (u32)last->f0);
-        s64 base = ((SlotF8Fn3*)((void**)obj)[0])[0xF8 / 4](obj, (s32)cont38->count, (void*)cont38->items);
-        s64 lowPair = firstPair + base;
-        s64 t3 = ((SlotF8Fn3*)((void**)obj)[0])[0xF8 / 4](obj, 0, 0);
-        if (t3 == 0) {
-            Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, 0, 0);
-            arg2->x = v->x;
-            arg2->y = v->y;
-            arg2->z = v->z;
-            return 1;
+        s64 rel = time - ((TrackTimeFn)self->vt[0xF0 / 4])(self);
+        TimeVec* keys = self->keys;
+        s64 base = keys->times[0];
+        s64 last = keys->times[keys->count - 1];
+        s64 end = base + ((TrackTimeFn)self->vt[0xF8 / 4])(self);
+        s64 dur = ((TrackTimeFn)self->vt[0xF8 / 4])(self);
+        if (dur == 0) {
+            return snapToKey(self, vec, 0);
         }
-        s32 mode = *(s32*)((char*)obj + 0x24);
-        s64 sum;
-        if (lowPair < 0) {
-            if (mode == 1) {
-                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, lastIdx, 0);
-                arg2->x = v->x;
-                arg2->y = v->y;
-                arg2->z = v->z;
-                return 1;
-            }
-            if (mode == 3 || mode == 0 || mode == 2) {
-                if (pool->f4E0 == 0) {
-                    pool->f4DC = 0;
-                    pool->f4D8 = 0;
-                    pool->f4E0 = 1;
+        s64 t;
+        s64 rem;
+        if (rel > end) {
+            switch (self->mode) {
+            case 1:
+                return snapToKey(self, vec, self->keys->count - 1);
+            case 0:
+            case 3:
+                cachedDiv(rel - base, dur, &rem);
+                t = base + rem;
+                if (*cursor != 1 && t < self->keys->times[*cursor - 1]) {
+                    *cursor = 1;
                 }
-                if (pool->f4F0 == 0) {
-                    pool->f4EC = 0;
-                    pool->f4E8 = 0;
-                    pool->f4F0 = 1;
-                }
-                s64 num = delta - firstPair;
-                s64 den = t3;
-                s64 remHi;
-                s64 remLo;
-                s32 q;
-                if (pool->f4DC == (s32)num && pool->f4D8 == (s32)(num >> 32) && pool->f4EC == (s32)den && pool->f4E8 == (s32)(den >> 32)) {
-                    remHi = pool->f4F8;
-                    remLo = pool->f4FC;
-                    q = pool->f4F4;
+                break;
+            case 2:
+                if (cachedDiv(rel - base, dur, &rem) & 1) {
+                    t = end - rem;
                 } else {
-                    pool->f4DC = (s32)num;
-                    pool->f4D8 = (s32)(num >> 32);
-                    pool->f4EC = (s32)den;
-                    pool->f4E8 = (s32)(den >> 32);
-                    u64 qq = (u64)num / (u64)den;
-                    q = (s32)qq;
-                    pool->f4F4 = q;
-                    s64 r = (s64)num - (s64)qq * den;
-                    pool->f4FC = (s32)r;
-                    remLo = r;
-                    remHi = (s32)(r >> 32);
-                    pool->f4F8 = (s32)remHi;
+                    t = base + rem;
                 }
-                remHi &= 0xFFFFFFFFLL;
-                remLo &= 0xFFFFFFFFLL;
-                if (mode == 2) {
-                    sum = (q & 1) ? (lowPair - remLo - (remHi << 32)) : (firstPair + remLo + (remHi << 32));
-                } else {
-                    sum = firstPair + remLo + (remHi << 32);
-                    if (*arg6 != 1 && sum < 0) {
-                        *arg6 = 1;
-                    }
-                }
-            } else {
-                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, 0, 0);
-                arg2->x = v->x;
-                arg2->y = v->y;
-                arg2->z = v->z;
-                return 1;
+                break;
+            default:
+                return snapToKey(self, vec, 0);
             }
         } else {
-            if (delta < 0) {
-                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, 0, 0);
-                arg2->x = v->x;
-                arg2->y = v->y;
-                arg2->z = v->z;
-                return 1;
+            if (rel < base) {
+                return snapToKey(self, vec, 0);
             }
-            sum = delta;
+            t = rel;
+            // Retail leaves this one unset (r19:r21 keep the caller's values).
+            rem = rel;
         }
-        if (lastPair < 0) {
-            if (mode == 3) {
-                s32 idx = lastIdx;
-                s64 span = lowPair - lastPair;
-                float spanF = (float)span;
-                float ratio = spanF < lbl_1_rodata_17020 ? 0.0f : (float)(sum - lastPair) / spanF;
-                *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
-                void* cont3C = *(void**)((char*)obj + 0x3C);
-                if (cont3C == 0) {
-                    void* a = ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, 0, 0);
-                    fn_800AD840(arg2, ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, idx, 0), a, ratio);
-                } else {
-                    void* items3C = *(void**)((char*)cont3C + 0x10);
-                    void* a = ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, (idx * 2 + 1) * 0xC, items3C);
-                    fn_800AD9F4(arg2, ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, idx, 0), (char*)items3C + idx * 0x18, (char*)items3C + (idx * 2 + 1) * 0xC, a, ratio);
-                }
-                return 1;
+        s32 i0;
+        s32 i1;
+        float num;
+        float den;
+        if (t > last) {
+            if (self->mode != 3) {
+                return snapToKey(self, vec, ((TrackIntFn)self->vt[0x90 / 4])(self) - 1);
             }
-            {
-                s32 slotVal = ((Slot90Fn*)((void**)obj)[0])[0x90 / 4](obj);
-                Vec3* v = (Vec3*)((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, slotVal - 1, 0);
-                arg2->x = v->x;
-                arg2->y = v->y;
-                arg2->z = v->z;
-                return 1;
-            }
-        }
-        {
-            s32 idx = *arg6;
-            if (idx < 0) {
-                idx = 0;
-            }
-            while (idx < cont38->count) {
-                EntryCC0* kc = (EntryCC0*)cont38->items + idx;
-                s64 kv = (((s64)kc->f4 << 32) | (u32)kc->f0);
-                if (kv >= 0) {
-                    break;
-                }
-                idx++;
-            }
-            *arg6 = idx;
-            EntryCC0* e0 = (EntryCC0*)cont38->items + (idx - 1);
-            EntryCC0* e1 = (EntryCC0*)cont38->items + idx;
-            s64 e0Pair = (((s64)e0->f4 << 32) | (u32)e0->f0);
-            s64 span = (((s64)e1->f4 << 32) | (u32)e1->f0) - e0Pair;
-            float spanF = (float)span;
-            float ratio = spanF < lbl_1_rodata_17020 ? 0.0f : (float)(sum - e0Pair) / spanF;
-            *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
-            void* cont3C = *(void**)((char*)obj + 0x3C);
-            s32 var15 = idx - 1;
-            if (cont3C == 0) {
-                void* a = ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, 0, 0);
-                fn_800AD840(arg2, ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, var15, 0), a, ratio);
+            num = u18(t - last);
+            den = u18(end - last);
+            i0 = self->keys->count - 1;
+            i1 = 0;
+        } else {
+            // Forward with t, backward and the fraction with rem, as in retail.
+            if (self->keys->times[*cursor] < t) {
+                do {
+                    ++*cursor;
+                } while (self->keys->times[*cursor] < t);
             } else {
-                void* items3C = *(void**)((char*)cont3C + 0x10);
-                void* a = ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, (var15 * 2 + 1) * 0xC, items3C);
-                fn_800AD9F4(arg2, ((Slot9C2Fn*)((void**)obj)[0])[0x9C / 4](obj, var15, 0), (char*)items3C + var15 * 0x18, (char*)items3C + (var15 * 2 + 1) * 0xC, a, ratio);
+                while (rem < self->keys->times[*cursor - 1]) {
+                    --*cursor;
+                }
             }
-            return 1;
+            i1 = *cursor;
+            i0 = i1 - 1;
+            s64* times = self->keys->times;
+            num = u18(rem - times[i0]);
+            den = u18(times[i1] - times[i0]);
         }
-    } else {
-        if (((SlotE4Fn*)((void**)obj)[0])[0xE4 / 4](obj, arg1) & 2) {
-            arg2->x = 0.0f;
-            arg2->y = 0.0f;
-            arg2->z = 0.0f;
-            return fn_801334C8(obj, arg1, arg4, arg5, arg6, arg7);
+        float frac = den < lbl_1_rodata_17020 ? 0.0f : num / den;
+        quat->x = 0.0f;
+        quat->y = 0.0f;
+        quat->z = 0.0f;
+        quat->w = 1.0f;
+        if (self->tangents == 0) {
+            Vec3* k1 = TRACK_KEY(self, i1);
+            fn_800AD840(vec, TRACK_KEY(self, i0), k1, frac);
+        } else {
+            Vec3* out = &self->tangents->items[i0 * 2];
+            Vec3* in = &self->tangents->items[i0 * 2 + 1];
+            Vec3* k1 = TRACK_KEY(self, i1);
+            fn_800AD9F4(vec, TRACK_KEY(self, i0), out, in, k1, frac);
         }
-        *(Vec4*)arg1 = (Vec4){0.0f, 0.0f, 0.0f, 1.0f};
-        arg2->x = 0.0f;
-        arg2->y = 0.0f;
-        arg2->z = 0.0f;
-        return 0;
+        return 1;
     }
+    if (TRACK_FLAGS(self) & 2) {
+        vec->x = 0.0f;
+        vec->y = 0.0f;
+        vec->z = 0.0f;
+        return fn_801334C8(self, quat, time, cursor, arg7);
+    }
+    quat->x = 0.0f;
+    quat->y = 0.0f;
+    quat->z = 0.0f;
+    quat->w = 1.0f;
+    vec->x = 0.0f;
+    vec->y = 0.0f;
+    vec->z = 0.0f;
+    return 0;
 }
 
 struct Obj57BC {

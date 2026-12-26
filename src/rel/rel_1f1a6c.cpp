@@ -44,6 +44,7 @@ struct ListHolder {
     s32 count;        // +0x08
     s32 cap;          // +0x0C
     void** items;     // +0x10
+    u8 pad14[4];
     s32 f18;          // +0x18 (head index)
     void* (*cb1C)(void* a); // +0x1C (function pointer field)
     u8 pad20[0x30 - 0x20];
@@ -65,8 +66,8 @@ struct Holder34 {
 };
 
 struct Arg1A6C {
-    f32 f0;           // +0x00
-    f32 f4;           // +0x04
+    s32 f0;           // +0x00
+    s32 f4;           // +0x04
     f32 f8;           // +0x08
     f32 fC;           // +0x0C
     f32 f10;          // +0x10
@@ -76,8 +77,8 @@ struct Arg1A6C {
     f32 f20;          // +0x20
     f32 f24;          // +0x24
     u8 pad28[0x30 - 0x28];
-    s32 f30;          // +0x30
-    s32 f34;          // +0x34
+    f32 f30;          // +0x30
+    f32 f34;          // +0x34
     f32 f38;          // +0x38
     f32 f3C;          // +0x3C
     f32 f40;          // +0x40
@@ -200,7 +201,7 @@ extern "C" s32 fn_1_1F1A6C(Self1A6C* arg0, Arg1A6C* arg1) {
     f32 temp_f27 = arg1->f8;
     f32 temp_f26 = 0.5f * arg1->fC;
     f32 temp_f25 = 0.5f * arg1->f10;
-    f32 temp_f17 = 1.0f / (f32)var_r30;
+    f32 temp_f17 = 1.0f / (f32)(s32)var_r30;
     f32 temp_f1 = temp_f26 - temp_f25;
     f32 temp_f24 = 0.5f * arg1->f14;
     f32 var_f16;
@@ -216,16 +217,16 @@ extern "C" s32 fn_1_1F1A6C(Self1A6C* arg0, Arg1A6C* arg1) {
     } else {
         var_f15 = 1.0f / temp_f1_2;
     }
-    f64 sp60 = 5.263544247e-315;
-    f64 sp68 = 5.263544247e-315;
-    f64 sp70 = 5.263544247e-315;
-    f64 sp78 = 5.263544247e-315;
-    f64 sp80 = 5.263544247e-315;
-    f64 sp88 = 5.263544247e-315;
-    f64 sp90 = 5.263544247e-315;
-    f64 sp98 = 5.263544247e-315;
+    f64 sp60 = 1.0;
+    f64 sp68 = 1.0;
+    f64 sp70 = 1.0;
+    f64 sp78 = 1.0;
+    f64 sp80 = 1.0;
+    f64 sp88 = 1.0;
+    f64 sp90 = 1.0;
+    f64 sp98 = 1.0;
     f32 sp4C = arg1->f20 / (f32)temp_r8;
-    f32 sp48 = (0.5f * arg1->f24) / (f32)var_r30;
+    f32 sp48 = (0.5f * arg1->f24) / (f32)(s32)var_r30;
     f32 sp50 = 6.2831855f * (temp_f18 * 0.0f);
     f32 var_f14 = 1.0f;
     for (u32 row = 0; row < 2; row++) {
@@ -233,7 +234,7 @@ extern "C" s32 fn_1_1F1A6C(Self1A6C* arg0, Arg1A6C* arg1) {
         f32 temp_f19 = sp48 * var_f14;
         f32 var_f28 = var_f29 + temp_f19;
         for (u32 col = 0; col < var_r30; col++) {
-            f32 temp_f0 = temp_f26 * (temp_f17 * (f32)col);
+            f32 temp_f0 = temp_f26 * (temp_f17 * (f32)(s32)col);
             f32 var_f3 = -((var_f16 * (temp_f0 - temp_f25)) - (f32)sp60);
             if (var_f3 < (f32)sp68) {
             } else {
@@ -257,7 +258,7 @@ extern "C" s32 fn_1_1F1A6C(Self1A6C* arg0, Arg1A6C* arg1) {
             s32 temp_r0 = (s32)(255.0f * var_f2);
             if (temp_r0 < 0xFF)
                 var_r4 = temp_r0;
-            f32 temp_f4 = temp_f26 * (temp_f17 * (f32)(col + 1));
+            f32 temp_f4 = temp_f26 * (temp_f17 * (f32)(s32)(col + 1));
             f32 var_f3_2 = -((var_f16 * (temp_f4 - temp_f25)) - (f32)sp80);
             if (var_f3_2 < (f32)sp88) {
             } else {
@@ -290,7 +291,7 @@ extern "C" s32 fn_1_1F1A6C(Self1A6C* arg0, Arg1A6C* arg1) {
                 if (k == (u32)temp_r8) {
                     var_f1 = sp50;
                 } else {
-                    var_f1 = 6.2831855f * (temp_f18 * (f32)k);
+                    var_f1 = 6.2831855f * (temp_f18 * (f32)(s32)k);
                 }
                 f32 sinv, cosv;
                 fn_1_13A57C(&sinv, &cosv, var_f1);
@@ -336,9 +337,9 @@ extern "C" s32 fn_1_1F20A4(Self1A6C* arg0, Arg1A6C* arg1, s32 arg2) {
     if (arg1->f4 > 3)
         v34 = arg1->f4;
     arg0->f34 = v34;
-    arg0->f38 = (f32)arg1->f30;
+    arg0->f38 = arg1->f30;
     Rt* sp8 = 0;
-    arg0->f3C = (f32)arg1->f34;
+    arg0->f3C = arg1->f34;
     f32 temp_f1 = arg1->f38;
     arg0->f40 = temp_f1;
     arg0->f40 = 0.0f;

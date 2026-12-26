@@ -86,10 +86,14 @@ extern "C" void* fn_1_256BC8(void* arg0_, f32 arg1) {
         f32 raw = arg1;
         u8* b = (u8*)&raw;
         u8 rev[4];
+#ifdef PORT  // the stream is little-endian, like the host
+        for (int i = 0; i < 4; i++) rev[i] = b[i];
+#else
         rev[0] = b[3];
         rev[1] = b[2];
         rev[2] = b[1];
         rev[3] = b[0];
+#endif
         fn_1_2381C4(*(void**)(arg0 + 0x80), rev, 4);
         break;
     }
@@ -106,8 +110,12 @@ extern "C" void* fn_1_256CC0(void* arg0_, u32 arg1) {
                     lbl_1_rodata_19BF0);
         break;
     case 1: {
+#ifdef PORT  // the stream is little-endian, like the host
+        u32 v = arg1;
+#else
         u32 v = (arg1 << 24) + ((arg1 << 8) & 0xFF0000) +
                 ((arg1 >> 8) & 0xFF00) + (arg1 >> 24);
+#endif
         fn_1_2381C4(*(void**)(arg0 + 0x80), &v, 4);
         break;
     }

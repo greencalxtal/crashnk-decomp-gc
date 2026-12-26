@@ -79,7 +79,7 @@ extern "C" void fn_1_239820(void* arg0_, void* arg1, s32 arg2, s32 arg3, s32 arg
     if (arg3 == 1) {
         *(u8*)(*(char**)(arg0 + 0x20) + 0x128) = 1;
     }
-    s32 local[2];
+    s32 local[32];
     fn_1_25610C(local, arg2);
     fn_1_254E84(*(void**)(arg0 + 0x20), local, 0x11C1);
     *(s32*)(arg0 + 8) = *(s32*)(*(char**)(arg0 + 0x20) + 0x120);

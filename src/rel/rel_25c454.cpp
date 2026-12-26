@@ -57,13 +57,28 @@ void fn_1_290890(void* self);
 void fn_1_293394(void* self);
 void fn_1_2A6B1C(void* self, int one);
 void fn_1_2F2114(void* a, void* b);
-void fn_1_C35D8(f32* out, void* a, void* b, s32 zero, void* c, f32 f);
+void fn_1_C35D8(f32* out, void* a, void* b, s32 zero, f32 f);
 f64 fn_80082188(f32 x);
 }
 
 static inline char* gridCell(void* desc, u32 flatIdx, u32 cols) {
     char* chunk = *(char**)fn_1_249F9C(desc, flatIdx / cols);
     return chunk + (flatIdx % cols) * 0x60;
+}
+
+// a key is {s32 whole; f32 fraction}
+static inline u32 keyLess(char* a, char* b) {
+    if (*(s32*)a < *(s32*)b) {
+        return 1;
+    }
+    if (*(s32*)a == *(s32*)b) {
+        return *(f32*)(a + 4) < *(f32*)(b + 4);
+    }
+    return 0;
+}
+
+static inline f32 keyDiff(char* a, char* b) {
+    return (f32)(*(s32*)a - *(s32*)b) + (*(f32*)(a + 4) - *(f32*)(b + 4));
 }
 
 extern "C" void* fn_1_25C454(void* arg0_, s16 arg1) {
@@ -167,10 +182,10 @@ extern "C" void fn_1_25C590(void* arg0_, void* arg1_, void* arg2_,
                 *(f32*)(arg1 + 4), lbl_1_bss_68C50[0],
                 lbl_1_bss_68C50[1], lbl_1_bss_68C50[2],
                 lbl_1_bss_68C50[3]);
+    base34 = *(s32*)(arg0 + 0x34);
     char* cellA = gridCell(desc, (u32)(idxBase + base34), cols);
     char* cellB = gridCell(desc, (u32)(idxBase + 1 + base34), cols);
-    f32 delta = (*(f32*)(cellB + 0) - *(f32*)(cellA + 0)) +
-                (*(f32*)(cellB + 4) - *(f32*)(cellA + 4));
+    f32 delta = keyDiff(cellB, cellA);
     char* cellC = gridCell(desc, (u32)(idxBase + base34), cols);
     char* cellD = gridCell(desc, (u32)(idxBase + 1 + base34), cols);
     f32 invD = 1.0f / delta;
@@ -199,7 +214,7 @@ extern "C" void fn_1_25C590(void* arg0_, void* arg1_, void* arg2_,
     }
     char* cellH = gridCell(desc, (u32)(idxBase + base34), cols);
     char* cellI = gridCell(desc, (u32)(idxBase + 1 + base34), cols);
-    f32 cross[4];
+    f32 cross[8];
     fn_1_257CD4(cross, cellI + 0x20, cellH + 0x20, 0.0f);
     f32 vlen2 = -((cross[0] * cross[0]) - 1.0f);
     f32 vlen = vlen2;
@@ -240,8 +255,7 @@ extern "C" void fn_1_25C590(void* arg0_, void* arg1_, void* arg2_,
     }
     char* cellJ = gridCell(desc, (u32)(idxBase + base34), cols);
     char* cellK = gridCell(desc, (u32)(idxBase + 1 + base34), cols);
-    f32 dist = (*(f32*)(cellK + 0) - *(f32*)(cellJ + 0)) +
-               (*(f32*)(cellK + 4) - *(f32*)(cellJ + 4));
+    f32 dist = keyDiff(cellK, cellJ);
     f32 ax = cross[0] > 0.0f ? cross[0] : -cross[0];
     f32 scaled = (f32)fn_80082188(ax);
     f32 ratio = (scaled * 2.0f) / dist;
@@ -269,24 +283,13 @@ extern "C" void fn_1_25CFB8(void* arg0_, void* unused_r4, void* arg2_) {
     char* desc = arg0 + 0x24;
     u32 cols = *(u32*)(arg0 + 0x20);
     s32 base = *(s32*)(arg0 + 0x34);
-    u32 greater = 0;
-    if (*(f32*)(arg2 + 0) > *(f32*)(arg0 + 0x40)) {
-        greater = 1;
-    } else if (*(f32*)(arg2 + 0) == *(f32*)(arg0 + 0x40)) {
-        greater = *(f32*)(arg2 + 4) > *(f32*)(arg0 + 0x44);
-    }
-    if (greater != 0) {
+    if (keyLess(arg0 + 0x40, arg2)) {
         for (;;) {
             if ((u32)*(s32*)(arg0 + 0x38) > 2) {
                 char* cell = gridCell(desc, (u32)(base + 1), cols);
-                u32 less = 0;
-                if (*(f32*)(cell + 0) < *(f32*)(arg0 + 0x40)) {
-                    less = 1;
-                } else if (*(f32*)(cell + 0) == *(f32*)(arg0 + 0x40)) {
-                    less = *(f32*)(cell + 4) < *(f32*)(arg0 + 0x44);
-                }
-                if (less != 0) {
+                if (keyLess(cell, arg0 + 0x40)) {
                     fn_1_25DBEC(arg0 + 0x20);
+                    base = *(s32*)(arg0 + 0x34);
                     continue;
                 }
             }
@@ -298,13 +301,7 @@ extern "C" void fn_1_25CFB8(void* arg0_, void* unused_r4, void* arg2_) {
     u32 idx = 1;
     while (idx < (u32)(*(s32*)(arg0 + 0x38) - 1)) {
         char* cell = gridCell(desc, idx + base, cols);
-        u32 less = 0;
-        if (*(f32*)(cell + 0) < *(f32*)(arg2 + 0)) {
-            less = 1;
-        } else if (*(f32*)(cell + 0) == *(f32*)(arg2 + 0)) {
-            less = *(f32*)(cell + 4) < *(f32*)(arg2 + 4);
-        }
-        if (less != 0) {
+        if (keyLess(cell, arg2)) {
             idx += 1;
             continue;
         }
@@ -313,10 +310,8 @@ extern "C" void fn_1_25CFB8(void* arg0_, void* unused_r4, void* arg2_) {
     s32 prev = (s32)idx - 1;
     char* cellA = gridCell(desc, (u32)(prev + base), cols);
     char* cellB = gridCell(desc, (u32)(idx + base), cols);
-    f32 segLen = (*(f32*)(cellB + 0) - *(f32*)(cellA + 0)) +
-                 (*(f32*)(cellB + 4) - *(f32*)(cellA + 4));
-    f32 t = ((*(f32*)(arg2 + 0) - *(f32*)(cellA + 0)) +
-             (*(f32*)(arg2 + 4) - *(f32*)(cellA + 4))) / segLen;
+    f32 segLen = keyDiff(cellB, cellA);
+    f32 t = keyDiff(arg2, cellA) / segLen;
     if (t < 0.0f) {
         return;
     }
@@ -329,15 +324,15 @@ extern "C" void fn_1_25CFB8(void* arg0_, void* unused_r4, void* arg2_) {
         f32 m2 = invT * *(f32*)(c1 + 0x18);
         f32 ambient;
         char* midObj = *(char**)(arg0 + 0x1C);
-        f32 spliced[4];
-        fn_1_C35D8(spliced, c0 + 0x20, c1 + 0x20, 0, c0, t);
+        f32 spliced[8];
+        fn_1_C35D8(spliced, c1 + 0x20, c0 + 0x20, 0, t);
         char* body = *(char**)(arg0 + 0x1C);
         ((Slot7Fn3*)(*(char**)body))[7](body, 1, 1);
         *(f32*)(body + 0x40) = spliced[0];
-        *(f32*)(body + 0x50) = spliced[2];
-        *(f32*)(body + 0x54) = spliced[3];
-        *(f32*)(body + 0x58) = spliced[4];
-        *(f32*)(body + 0x5C) = spliced[5];
+        *(f32*)(body + 0x50) = spliced[4];
+        *(f32*)(body + 0x54) = spliced[5];
+        *(f32*)(body + 0x58) = spliced[6];
+        *(f32*)(body + 0x5C) = spliced[7];
         fn_1_2F2114(body + 0xE0, body + 0x40);
         *(f32*)(body + 0x160) = *(f32*)(body + 0x40);
         *(f32*)(body + 0x170) = *(f32*)(body + 0x50);

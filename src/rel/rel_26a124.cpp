@@ -22,6 +22,6 @@ void fn_1_26A124(char* self, char* a, char* b) {
         q = a;
     }
     long long key = ((long long)(int)p << 32) | (unsigned int)q;
-    int out;
-    fn_1_275BE4(&out, self + 0x50, &key);
+    int out[2];
+    fn_1_275BE4(out, self + 0x50, &key);
 }

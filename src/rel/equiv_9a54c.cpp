@@ -107,7 +107,7 @@ extern "C" void fn_1_9A54C(void* self_) {
             if (dist2 > F32(prm, 0x0)) {
                 continue;
             }
-            if (dist2 == lbl_1_rodata_14B9C) {
+            if (dist2 <= lbl_1_rodata_14B9C) {
                 continue;
             }
             f32 norm = dist2;
