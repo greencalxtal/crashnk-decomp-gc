@@ -171,6 +171,7 @@ struct VertBuf {
     s32 f0, f4, f8, fC;
     f32* verts10;  // 0x10
     s32 stride14;  // 0x14
+    s32 f18;       // fn_800D84A4 clears 7 words
 };
 
 struct Vec3 {

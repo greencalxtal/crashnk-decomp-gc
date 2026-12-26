@@ -35,6 +35,7 @@ struct DescLocal {
     s32 fC;
     f32* buf;
     s32 bufStride;
+    s32 f18;  // fn_800D84A4 clears 7 words
 };
 
 extern void* lbl_1_bss_56B98;

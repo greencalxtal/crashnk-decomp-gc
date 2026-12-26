@@ -87,6 +87,7 @@ struct Desc {
     u32 count;          // 0x2C
     void* lo;           // 0x30, filled by fn_800D84A4
     void* hi;           // 0x34
+    u32 f18;            // fn_800D84A4 clears 7 words
 };
 
 // 0x224060: arm/drop an object's two references (r3 = ref, r4 = obj).

@@ -76,6 +76,7 @@ struct MixStruct {
     s32 f4;    // +0x04
     s32 f8;    // +0x08
     s32 fC;    // +0x0C
+    s32 pad10[3];  // fn_800D84A4 clears 7 words
 };
 
 struct Self {

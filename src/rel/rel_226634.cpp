@@ -77,6 +77,7 @@ struct Desc634 {
     u32 fC;     // 0x0C
     char* data; // 0x10
     s32 stride; // 0x14
+    u32 f18;    // fn_800D84A4 clears 7 words
 };
 
 typedef u32 (*VtTime)(void*);

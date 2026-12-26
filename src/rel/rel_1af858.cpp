@@ -277,7 +277,7 @@ extern "C" void fn_1_1AFC18() {
                 spC = spC | 4;
                 RefObj* obj18 = cell->fC;
                 if (obj18 != 0) {
-                    u32 buf[4];
+                    u32 buf[7]; // fn_800D84A4 clears 7 words
                     fn_800D84A4(buf);
                     buf[0] = 0;
                     buf[1] = 0;
