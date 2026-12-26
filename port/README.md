@@ -190,18 +190,14 @@ numbers move as units are added.
 |---|---|---|
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
-| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | runs deep into the engine-context init; blocked by the `fn_80021624` stub, then a null virtual call |
-| 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | fatal signal in `igObject::addRef` reached from `fn_80058CAC` (the field-list finaliser) |
-| 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | fatal signal in `igMemoryPool_getMetaObject` |
-| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | fatal signal in `fn_80056CA8`: the class meta `lbl_80233368` is null because stage 3 does not finish |
-| 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | blocked: `lbl_1_bss_894` is null (stage 6), so the boot manager cannot be built; the stage now builds it with `fn_1_344` exactly as `fn_1_8` does once the arena exists |
+| 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | passes |
+| 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | passes |
+| 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | passes |
+| 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | passes; the stage first reserves the 8 MB extra heap (`lbl_80297520`) that the DOL `main()` provides |
+| 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | passes: `fn_1_3EF4` and `fn_1_4030` on the boot manager, as in `fn_1_760`; creates the six pools with a budget at UI level |
 
-**Blockers, in order** (what `--survey` reports): the `fn_80021624` stub in
-stage 3, then the field-list finaliser in stage 4, then the same engine state
-in stages 5-6 (they re-run a partially initialised engine). Stage 7 needs the
-boot manager that `fn_1_8` builds, so it stays blocked until stage 6 reaches
-`fn_1_3DEC` (allocator arena at `lbl_1_bss_894`) and `fn_1_344` (manager
-constructor).
+No stage hits a stub today (`--survey`, ARM). The next step is the rest of
+`fn_1_760` (`src/rel/rel_760.cpp`), the REL boot.
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -287,15 +283,16 @@ PS2 assets to compare):
 - **Neighbouring data**: mwcc addresses data as one symbol plus an offset that
   may pass its end. `gen_data.py` and `gen_stubs.py` emit each `.data` and
   `.bss` section as one block with every label at its retail offset.
-- **Hardware addresses**: some engine code reads low memory directly (the bus
-  clock at `0x800000F8`), which is unmapped on the host.
+- **Hardware addresses**: some engine code reads low memory directly, which
+  is unmapped on the host. The bus clock at `0x800000F8` is replaced by its
+  value (162 MHz) in `gen_port.py`.
 - **`this == 0` and signed wrap** are tolerated by the flags above, not by `-O2`
   without them.
 - **Pointers in loaded data** stay 4 bytes on an ILP32 host: `gen_data.py`
   replaces a DOL pointer word by an expression naming the target symbol, so the
   host linker assigns the port address (a raw GameCube address would be
-  wrong); a REL pointer cannot be relocated until the REL load address is
-  known, so REL data stays numeric for now. The Vita (ARMv7) is ILP32 too.
+  wrong). REL pointers come from the REL relocation table in the same way. The
+  Vita (ARMv7) is ILP32 too.
 - **Static initializers**: every REL unit copies FLT_EPSILON/MAX/MIN at start-up
   (`include/rel/float_statics.h`); the port defines the three int arrays.
 
@@ -804,6 +801,9 @@ Bugs fixed, by kind:
   now forwards to `igArenaMemoryPool::getMemorySize` under `PORT`, and the
   host `igObject::operator new/delete` forward to the decompiled `__nw__`/
   `__dl__` bodies (`port/src/ig_object.cpp`).
+- **Static members**: other units and the retail data use the mwcc name
+  (`_Meta__13igNamedObject`). `gen_port.py` gives each declaration that name;
+  without it the host links two separate variables and one stays zero.
 - **Data closure**: `gen_data.py` emitted only the data objects the linked
   objects referenced by name; a pointer table whose target was referenced
   only from another data object's word left that target a guarded stub,
@@ -832,3 +832,23 @@ Stage 3 stops at the `0x800000F8` read in `fn_8003C9AC`, after the stubs
 `DVDInit`, `fn_8003935C`, `fn_800393BC` and `fn_8003965C`. Stages 4 and 5 then
 get a null meta object (cause not checked). Stage 6 jumps to a
 null function pointer reached from `fn_800566BC`; stage 7 needs stage 6.
+
+## Verified here (2026-12-26): all seven stages pass on ARM
+
+`crashnk_port` under `qemu-arm` passes 7 of 7 stages in the three trap modes and
+hits no stub. Not run on a Vita. What was wrong:
+
+- **Missing units**: `gen_port.py` looked for `rel/<name>` in the splits, but the
+  factory's units are `auto/<name>`, so 616 decompiled files were left out. Older
+  stub counts on this page are too high for that reason. Now 12,036 units
+  compile, 10 do not yet, and 664 function stubs are left (1,635 before).
+- **Static members** had two storages (see Hazards): the engine's semaphore was
+  created with a count of 0 and stage 3 aborted.
+- **One-line bitfields** (`struct { u32 tag : 8; ... } bits;` in
+  `rel_179780.cpp`) were not reversed, so every number of the pool table read as
+  0 and no pool was created, without any crash.
+- **Boot order**: stages 6 and 7 skipped the extra heap and `fn_1_3EF4`.
+- REL pointers in data, the bus clock, the semaphore calls and `DVDInit`.
+
+`DVDOpen` reports every file as missing until the port opens extracted files. The
+engine asks for `alchemy.ini` here, which the retail disc does not have either.
