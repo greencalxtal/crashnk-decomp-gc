@@ -54,7 +54,7 @@ extern "C" void* fn_1_2672D8(void* arg0_, char* first, char* last) {
         return first;
     }
     char* end = *(char**)(vec + 8) + *(s32*)(vec + 4) * 12;
-    u32 tail = (u32)(end - last) / 12;
+    s32 tail = (s32)(end - last) / 12;
     if (tail != 0) {
         char* d = first;
         char* s = last;
