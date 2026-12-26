@@ -421,3 +421,72 @@ void fn_8007B464(void *array, unsigned int count, int size, int (*cmp)(void *, v
         }
     }
 }
+
+/* --- ARAM: the GameCube's 16 MB of sound memory --------------------------- */
+/* shortcut: plain host memory and a synchronous copy; becomes real voice storage when AX plays sound. */
+
+typedef struct PortArqRequest {
+    struct PortArqRequest *next;
+    unsigned int owner, type, priority, source, dest, length;
+    void (*callback)(unsigned long);
+} PortArqRequest;
+
+static unsigned char s_aram[16 * 1024 * 1024];
+static unsigned int s_aram_top;
+static unsigned int *s_aram_blocks;
+
+unsigned int ARInit(unsigned int *blocks, unsigned int count)
+{
+    (void)count;
+    if (s_aram_top == 0) {
+        s_aram_top = 0x4000;    /* the SDK keeps the first 16 KB */
+        s_aram_blocks = blocks;
+    }
+    return 0x4000;
+}
+
+void ARReset(void)
+{
+    s_aram_top = 0;
+}
+
+unsigned int ARAlloc(unsigned int length)
+{
+    unsigned int at = s_aram_top;
+    s_aram_top += length;
+    *s_aram_blocks++ = length;
+    return at;
+}
+
+unsigned int ARFree(unsigned int *length)
+{
+    unsigned int n = *--s_aram_blocks;
+    if (length)
+        *length = n;
+    return s_aram_top -= n;
+}
+
+void ARQInit(void)
+{
+}
+
+void fn_80177CC0(void)          /* ARQReset */
+{
+}
+
+void ARQPostRequest(PortArqRequest *r, unsigned int owner, unsigned int type, unsigned int priority,
+                    unsigned int source, unsigned int dest, unsigned int length, void (*callback)(unsigned long))
+{
+    unsigned int aram = type == 0 ? dest : source;      /* 0: main memory to ARAM */
+    *r = (PortArqRequest){0, owner, type, priority, source, dest, length, callback};
+    if (aram > sizeof(s_aram) || length > sizeof(s_aram) - aram) {
+        fprintf(stderr, "port: ARAM transfer out of range: 0x%x + 0x%x\n", aram, length);
+        abort();
+    }
+    if (type == 0)
+        memcpy(s_aram + aram, (const void *)(uintptr_t)source, length);
+    else
+        memcpy((void *)(uintptr_t)dest, s_aram + aram, length);
+    if (callback)
+        callback((unsigned long)(uintptr_t)r);
+}

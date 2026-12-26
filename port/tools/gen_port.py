@@ -76,6 +76,10 @@ SHIMS = [
      r'd->read\(h, (&magic|&vv\.\w+|vv\.(?:sizes|cksum|names)), ([^;]*?)\)\) return 3;',
      r'port_be32_read(d->read(h, \1, \2), \1, \2)) return 3;',
      'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
+    ("vv-handler-type", r"rel_1(3fb60|40c00)\.cpp$",
+     r'\b(u8|Byte) type;(\s+)\1 pad\[11\];',
+     r'\1 pad0[3];\2\1 type;\2\1 pad[8];',
+     'the table in lbl_1_rodata_16340 is copied as words: its type byte ends up last in its word'),
     ("extern-c-extern", r"\.cpp$", r'extern\s+"C"\s+extern\b', 'extern "C"',
      'mwcc accepts `extern "C" extern`, g++ does not'),
     ("memset-size-t", r"ui_1b228c\.cpp$",
@@ -479,6 +483,8 @@ def self_check():
         == "f(o, (unsigned int)value,\n  (unsigned int)(value >> 32));"
     assert shim("gfc-endian", "if (a && !d->read(h, vv.names, vv.n * sizeof(VVName))) return 3;") \
         == "if (a && !port_be32_read(d->read(h, vv.names, vv.n * sizeof(VVName)), vv.names, vv.n * sizeof(VVName))) return 3;"
+    assert shim("vv-handler-type", "    u8 type;\n    u8 pad[11];") \
+        == "    u8 pad0[3];\n    u8 type;\n    u8 pad[8];"
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
     got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
     assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got

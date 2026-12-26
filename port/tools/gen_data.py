@@ -189,6 +189,9 @@ NARROW = {name: width for width, names in {
     2: "__MIXVolumeTable lbl_8022B2A8 lbl_8022D210 lbl_8022D830",
 }.items() for name in names.split()}
 
+# zlib's fixed Huffman tables in lbl_1_data_1B5D0: {u8 exop, bits; u32 base} from +0xD0 to its end.
+HUFT_WORDS = range(0xD0 // 4, 0x11D0 // 4, 2)
+
 # The same for the REL, whose symbols have no size: leading words that are bytes.
 # The one-word ones are the strings of 1 to 3 characters that string_words does
 # not dare to guess ("/" is also 0x2F000000); dtk's analysis lists them as .string.
@@ -319,6 +322,8 @@ class DataWriter:
             return "uint8_t", n, [f"0x{b:02X}" for b in raw]
         text = string_words(raw) if width == 4 else set()
         text.update(range(BYTE_WORDS.get(sym.name, 0)))
+        if sym.name == "lbl_1_data_1B5D0" and n >= 0x11D0:
+            text.update(HUFT_WORDS)
         vals = []
         for i in range(n // width):
             chunk = raw[i * width:(i + 1) * width]
