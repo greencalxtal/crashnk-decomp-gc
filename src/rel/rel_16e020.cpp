@@ -22,7 +22,8 @@ struct Elem {
 extern "C" void fn_1_16AFA4(void** out, void* list);
 extern "C" void fn_1_16AF98(void** out, void* list);
 
-extern "C" void* fn_1_16E020(void* self, unsigned short id) {
+// id is a full word: retail compares r4 without masking it to 16 bits.
+extern "C" void* fn_1_16E020(void* self, unsigned int id) {
     char* p = (char*)self;
     Node* node;
     fn_1_16AFA4((void**)&node, *(void**)(p + 0x2C));
