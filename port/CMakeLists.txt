@@ -86,6 +86,7 @@ message(STATUS "Full report: ${PORT_GEN}/report.txt")
 include("${PORT_GEN}/sources.cmake")
 # Re-run the generator when the decompiled sources change.
 file(GLOB_RECURSE PORT_WATCH CONFIGURE_DEPENDS "${PORT_REPO}/src/ig/*" "${PORT_REPO}/src/rel/*"
+     "${PORT_REPO}/src/auto/*"
      "${PORT_REPO}/config/GCNE7D/twins.txt")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_WATCH}
   "${PORT_REPO}/config/GCNE7D/twins.txt" "${PORT_REPO}/port/tools/gen_port.py")
@@ -109,19 +110,42 @@ target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-ali
 target_include_directories(port_rt PRIVATE include include/sdk)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
-add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp src/os_host.cpp src/dvd_host.cpp)
+add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp src/os_host.cpp src/dvd_host.cpp src/gx_host.cpp)
 target_compile_options(port_main PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++17 -fno-exceptions -fno-rtti -g -O1 -Wall -include "${PORT_PRELUDE}")
 target_include_directories(port_main PRIVATE include "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_main PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
+
+# The game's own GX library (gen_port.py, GX_UNITS).
+add_library(port_gx OBJECT ${PORT_GX_SOURCES})
+target_compile_options(port_gx PRIVATE ${PORT_ARCH_FLAGS} ${PORT_CXX_FLAGS} -g -O1 -include "${PORT_PRELUDE}")
+target_include_directories(port_gx PRIVATE "${PORT_GX_INC}" "${PORT_REPO}/include/sdk" "${PORT_REPO}/include")
+target_compile_definitions(port_gx PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
+
+# The renderer behind it: VGX (Unlicense), from a checkout that is not part of
+# this repository. Without it the GX stream is dropped.
+set(PORT_VGX_DIR "" CACHE PATH "platform/ directory of a galaxy-vita checkout (its vgx/ renderer)")
+if(PORT_VGX_DIR)
+  file(GLOB PORT_VGX_SOURCES CONFIGURE_DEPENDS "${PORT_VGX_DIR}/vgx/src/*.cpp")
+  if(NOT PORT_VGX_SOURCES)
+    message(FATAL_ERROR "PORT_VGX_DIR=${PORT_VGX_DIR} has no vgx/src/*.cpp")
+  endif()
+  list(FILTER PORT_VGX_SOURCES EXCLUDE REGEX "/vgx_backend_gl\\.cpp$") # the null back end for now
+  add_library(port_vgx STATIC ${PORT_VGX_SOURCES})
+  target_compile_options(port_vgx PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++20 -O2 -fno-exceptions -fno-rtti -w
+                         "SHELL:-idirafter ${PORT_VGX_DIR}/include")
+  target_include_directories(port_vgx PUBLIC "${PORT_VGX_DIR}/vgx/src" "${PORT_VGX_DIR}/vgx/third_party")
+  set_source_files_properties(src/gx_host.cpp PROPERTIES COMPILE_DEFINITIONS PORT_VGX=1
+    COMPILE_OPTIONS "-std=gnu++20;-w;-I${PORT_VGX_DIR}/vgx/src;-I${PORT_VGX_DIR}/vgx/third_party;-idirafter;${PORT_VGX_DIR}/include")
+endif()
 
 # --- stubs: every undefined symbol of the objects above, found after compiling ----
 # Two object lists: the data generator runs on the compiled game/runtime/main
 # objects, the stub generator runs on those plus the generated data objects
 # (so a symbol only the data references still gets a stub).
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/objects-base.txt"
-     CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n")
+     CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_gx>,\n>\n")
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/objects.txt"
-     CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_data>,\n>\n")
+     CONTENT "$<JOIN:$<TARGET_OBJECTS:port_game>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_rt>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_main>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_gx>,\n>\n$<JOIN:$<TARGET_OBJECTS:port_data>,\n>\n")
 
 # --- game data, from the user's own main.dol/main.rel (never committed) -----------
 set(PORT_DATA_C "${CMAKE_BINARY_DIR}/data.c")
@@ -154,12 +178,12 @@ add_custom_command(
           --symbols-rel "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
           --splits-rel "${PORT_REPO}/config/GCNE7D/splits_rel.txt"
           --pointer-size ${PORT_POINTER_SIZE}
-  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main>
+  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_gx>
           ${PORT_DATA_DEPS}
   COMMENT "Generating game data from main.dol/main.rel (build directory only)"
   VERBATIM)
 add_library(port_data OBJECT "${PORT_DATA_C}")
-add_dependencies(port_data port_game port_rt port_main)
+add_dependencies(port_data port_game port_rt port_main port_gx)
 target_compile_options(port_data PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w -fno-pic -fno-pie)
 target_include_directories(port_data PRIVATE include)
 target_compile_definitions(port_data PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
@@ -175,7 +199,7 @@ add_custom_command(
   # The object files, not the object-library targets: a target dependency does
   # not order this command after the compilations, so a newly added unit could
   # still be missing from the stub list (duplicate definitions at link).
-  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main>
+  DEPENDS $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_gx>
           $<TARGET_OBJECTS:port_data> "${PORT_DATA_PROVIDED}"
           "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_stubs.py"
           "${PORT_REPO}/config/GCNE7D/symbols.txt" "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
@@ -186,7 +210,7 @@ add_library(port_stubs OBJECT "${PORT_STUBS_C}")
 # (so the stub list is complete), which only works once those targets are
 # built: order them explicitly or a parallel clean build runs the generator
 # before any object exists.
-add_dependencies(port_stubs port_game port_rt port_main port_data)
+add_dependencies(port_stubs port_game port_rt port_main port_gx port_data)
 target_compile_options(port_stubs PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w)
 target_include_directories(port_stubs PRIVATE include)
 
@@ -194,7 +218,7 @@ target_include_directories(port_stubs PRIVATE include)
 # definitions, and the first definition wins. gen_stubs.py rejects any other
 # duplicate, since the linker no longer does.
 add_executable(crashnk_port $<TARGET_OBJECTS:port_stubs> $<TARGET_OBJECTS:port_game>
-               $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_data>)
+               $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_gx> $<TARGET_OBJECTS:port_data>)
 target_link_options(crashnk_port PRIVATE -Wl,--allow-multiple-definition)
 set_target_properties(crashnk_port PROPERTIES LINKER_LANGUAGE CXX)
 if(PORT_ARCH STREQUAL "vita-arm")
@@ -205,3 +229,6 @@ else()
   target_link_options(crashnk_port PRIVATE ${PORT_ARCH_FLAGS} -no-pie)
 endif()
 target_link_libraries(crashnk_port PRIVATE m)
+if(PORT_VGX_DIR)
+  target_link_libraries(crashnk_port PRIVATE port_vgx pthread)
+endif()

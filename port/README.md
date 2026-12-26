@@ -82,6 +82,7 @@ cmake --build build/port-vita -j
 | `src/main.cpp` | engine-core bring-up: staged init that reports how far it gets |
 | `src/msl_heap.cpp` | the MSL heap entry point (`fn_80073644` = retail malloc) mapped to the host libc; `free` is the host symbol already |
 | `src/dvd_host.cpp` | the `DVD*` calls over an extracted tree (`PORT_DISC_ROOT`, default the current directory; see Assets); synchronous reads only |
+| `src/gx_host.cpp`, `include/port_fifo.h` | the hardware behind the game's GX library: the command FIFO, the draw-done and token interrupts, the feed to VGX (see Graphics) |
 | `src/arena_host.cpp` | `fn_8001B618`, the core of the engine's arena allocator, on host memory |
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
 | `tools/gen_data.py` | `.data`/`.rodata` objects from the user's `main.dol`/`main.rel`, big-endian converted, pointers relocated by symbol |
@@ -95,13 +96,14 @@ data), `stubs.c`, `stubs.txt` (the stub list).
 
 ## Sources
 
-`gen_port.py` takes `src/ig`, `src/rel` and the twin sources
+`gen_port.py` takes `src/ig`, `src/auto`, `src/rel`, the game's GX library
+(`GX_UNITS`, see Graphics) and the twin sources
 (`tools/find_twins.py --sources`), applies shims to a copy, compiles each unit
 with the host compiler (`-fsyntax-only`, the flags of the build) and puts the
 ones that pass in the build. Units that do not pass are listed as **pending**
-with their first error in `gen/report.txt`; they never stop the build. `src/` is
-never edited; when decompiled code needs a port-only change it goes in an
-`#ifdef PORT` guard.
+with their first error in `gen/report.txt`; they never stop the build. The
+generators never edit `src/`; it changes by hand only to fix a decompilation error,
+and port-only code there goes in an `#ifdef PORT` guard.
 
 Today on the 64-bit host-dev probe: 7682 units compile, 30 pending (libc
 declaration conflicts that only exist where `size_t` is 8 bytes; the real
@@ -186,10 +188,11 @@ numbers move as units are added.
 
 ## Engine core bring-up
 
-`crashnk_port` runs eight stages (`src/main.cpp`):
+`crashnk_port` runs nine stages (`src/main.cpp`):
 
 | # | Stage | Today |
 |---|---|---|
+| first | `gx-fifo`: the write FIFO of the GX library (see Graphics) | passes |
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
 | 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | passes |
@@ -204,12 +207,11 @@ No stage hits a stub today (`--survey`, ARM).
 `--boot` runs the game's real entry point instead of the stages: `fn_1_8`, which
 calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it with
 `--survey` to go past stubs. It does not reach the main loop yet. On ARM
-(2026-12-26) it gets through the engine start, the loading loop (`fn_1_6D24`,
-real sleeps included) and the fonts, an `.igb` file linked into `main.rel`; then
-it starts creating the display and the renderer in `fn_1_9214` against 28 distinct
-`GX*`/`VI*`/`PAD*`/cache stubs, and stops in `fn_8009B764` (`igA_8009B63C.cpp:104`, a
-bad index while a texture is created). The next step is the graphics layer
-(see "Decision: feed the game's own GX library to VGX").
+(2026-12-26) it creates the display and the renderer, opens `assets.gfc`, reads
+and decompresses the configuration `.csv` files from `assets.gob`, and goes
+through the audio start against `AX*`/`MIX*` stubs. The game's one extra thread is
+not created (`OSCreateThread`, from `fn_8003E4EC`). It then starts on the 3D code and
+stops at `fn_1_1EDC44`, which has no C yet.
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -244,7 +246,7 @@ them as well would corrupt them.
 
 | Data | Byte order | On a little-endian host |
 |---|---|---|
-| `assets.gfc` | big, all u32 (path text excepted) | swap |
+| `assets.gfc` | big, all u32 (path text excepted) | swapped by the `gfc-endian` shim (the game reads it itself) |
 | `assets.gob` | frame tags and bytes only | nothing |
 | `.igb` header, tables, fields, pixels, vertices, indices | little | nothing |
 | `.dsp`, `.rcf`, `.gst`, `.dct`, `desc.dat`, `idesc.dat` | look big (first words only, unverified) | layouts still to find |
@@ -279,11 +281,39 @@ the 61 field values and data blocks compared with `gc_assets.py` are equal. One
 small file was loaded; textures and geometry were not.
 
 The port reads extracted files, not the image. Without an argument
-`gc_assets.py` writes them to `build/assets/`; run with
-`PORT_DISC_ROOT=build/assets`.
+`gc_assets.py` writes them to `build/assets/`, together with `assets.gfc` and
+`assets.gob`, which the boot opens itself; run with
+`PORT_DISC_ROOT=$PWD/build/assets`.
+
+## Graphics
+
+The port compiles the game's own decompiled GX library (`GX_UNITS` in
+`gen_port.py`). What it would store to the write-gather pipe is appended, big
+endian, to a buffer (`include/port_fifo.h`), and `src/gx_host.cpp` feeds that
+stream to the VGX renderer of [galaxy-vita](#reuse-audit-p1-2026-12-26) and
+delivers the draw-done and token callbacks.
+
+VGX (Unlicense; its bundled xxHash is BSD-2) is not in this repository. Point
+the build at a checkout:
+
+```sh
+cmake -S port -B build/port-arm ... -DPORT_VGX_DIR=/path/to/galaxy-vita/platform
+```
+
+Without `PORT_VGX_DIR` the stream is dropped and draws complete at once. With it,
+VGX runs with its **null back end**: it decodes every command but draws nothing.
+The GL back end is the next step. The first survey stage, `gx-fifo`, checks the
+library and the stream.
+
+Unverified: whether the engine's texture conversion leaves big-endian GX tiles
+on a little-endian host, as VGX expects.
 
 ## Hazards for the next steps
 
+- **False `...` in a declaration**: never declare a function with `...` to force a
+  register when it takes or returns a float and is not variadic. On hard-float ARM
+  a variadic call passes and returns floats in integer registers, so both sides
+  read garbage. The five known cases (2026-12-26) are fixed.
 - **Arguments left in registers**: some Equivalent units call a function with
   fewer arguments than it uses, or forward parameters they do not declare. The
   PowerPC code works because the value is still in its register; on ARM it is
@@ -908,3 +938,21 @@ bring-up" says; the eight stages still pass, with and without the disc files.
 - `OSGetResetButtonState` and the MSL `qsort` (`fn_8007B464`) are provided.
 
 A crash on ARM now prints the registers and the likely callers.
+
+## Verified here (2026-12-26): the boot reads the game's archive
+
+`crashnk_port` under `qemu-arm` passes 9 of 9 stages, in the default and
+`--survey` modes, with and without the disc files, using VGX's null back end:
+nothing is drawn yet. Not run on a Vita. `--boot` stops where "Engine core
+bring-up" says. What was wrong after the GX library was in:
+
+- **Archive close** (`tu_13cbfc.cpp`): four virtual calls dropped the file handle
+  that retail passes in `r4`.
+- **Decompressor lookup**: the handler table is copied as words, so its type byte
+  moved within the word and no handler matched (`vv-handler-type` in `gen_port.py`).
+- **zlib's fixed Huffman tables** are byte/halfword records inside untyped data
+  (`HUFT_WORDS` in `gen_data.py`); only small files use them.
+- **Tuning tables**: `fn_1_1798B0`/`fn_1_179B38` took a value's offset from the
+  wrong bits of its cell, and `rel_24224.cpp` called the first as variadic (see
+  Hazards).
+- **ARAM**: `gc_replacements.c` has a 16 MB host buffer; transfers finish at once.

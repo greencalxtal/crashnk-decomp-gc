@@ -72,6 +72,14 @@ REPLACED = [
 FWD_LIBC = ("memcpy|memmove|memset|memcmp|memchr|strcmp|strncmp|strcpy|strncpy|strlen|"
             "strchr|strrchr|strcat|strstr|sprintf|printf|atoi|atof|rand|srand|free|malloc|abort|exit")
 SHIMS = [
+    ("gfc-endian", r"rel_13fb60\.cpp$",
+     r'd->read\(h, (&magic|&vv\.\w+|vv\.(?:sizes|cksum|names)), ([^;]*?)\)\) return 3;',
+     r'port_be32_read(d->read(h, \1, \2), \1, \2)) return 3;',
+     'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
+    ("vv-handler-type", r"rel_1(3fb60|40c00)\.cpp$",
+     r'\b(u8|Byte) type;(\s+)\1 pad\[11\];',
+     r'\1 pad0[3];\2\1 type;\2\1 pad[8];',
+     'the table in lbl_1_rodata_16340 is copied as words: its type byte ends up last in its word'),
     ("extern-c-extern", r"\.cpp$", r'extern\s+"C"\s+extern\b', 'extern "C"',
      'mwcc accepts `extern "C" extern`, g++ does not'),
     ("memset-size-t", r"ui_1b228c\.cpp$",
@@ -140,6 +148,9 @@ SHIMS = [
      '',
      'the host libc headers (force-included by the prelude) already declare these functions; '
      'the decompiled prototypes differ in return type or const-ness, which C++ rejects'),
+    ("gx-fifo", r"igA_800B4F90\.cpp$", r"\*\(volatile ([fu])(8|16|32)\*\)0xCC008000 = ([^;]+);",
+     r"port_fifo_\1\2(\3);",
+     "the renderer's vertex writers store to the GX FIFO by address"),
     ("tgmath-path", r"\.cpp$", r'#include "include/fake_tgmath\.h"', '#include "fake_tgmath.h"',
      'the port has no repository root on its include path, only the overlay of include/'),
     ("va-copy", r"rel_138f60\.cpp$", r'args\[0\] = ap\[0\];', 'va_copy(args, ap);',
@@ -157,6 +168,10 @@ SHIMS = [
      rf'(?m)^extern "C" int (?:{FWD_LIBC})\([^)]*\);$',
      '',
      'the matching declaration, which contradicts the host header'),
+    ("libm-pow", r"twins/.*\.cpp$",
+     r'(?m)^extern "C" int pow\([^)]*\) \{\n[^}]*\}$',
+     '',
+     "the game's pow would replace the host libm's, which __ieee754_pow calls: endless recursion"),
     ("bus-clock", r"\.(cpp|c)$",
      r'\*\((?:volatile )?(?:u32|igU32)\*\)0x800000F8',
      '162000000u',
@@ -414,6 +429,18 @@ def static_names(text):
     return re.sub(r"(static igMetaObject\* _Meta);", run, text)
 
 
+DYN_WHY = ("a virtual call on a member object: the host compiler takes the declared class for the real one and calls "
+           "the method directly, the console reads the vtable")
+
+
+def dynamic_calls(text):
+    names = set(re.findall(r"\bvirtual\b[^;{}()]*?\b(\w+)\s*\(", text))
+    if not names:
+        return text
+    return re.sub(r"(?<![\w.>])((?:\(\(\w+\*\)\s*\w+\)|\w+)(?:(?:->|\.)\w+)*)\.(%s)\(" % "|".join(sorted(names)),
+                  r"port_dyn(\1).\2(", text)
+
+
 def fix_layout(text):
     return static_names(vtable_headers(late_vptr(reverse_bitfields(text))))
 
@@ -440,6 +467,9 @@ def self_check():
                  "((void(*)(void*, int))_mwccVptr[5])((void*)this, 1)", "if (m) m->_mwccDelete();",
                  "struct N { virtual void c(); int d; };"):
         assert want in got, (want, got)
+    code = "struct R { virtual f32 next(f32); };\nx = ((H*)g)->sub.next(1) + self->r.next(2) + p->next(3) + self->r.last(4);"
+    assert dynamic_calls(code).endswith("x = port_dyn(((H*)g)->sub).next(1) + port_dyn(self->r).next(2) + p->next(3) "
+                                        "+ self->r.last(4);"), dynamic_calls(code)
     got = static_names("class A;\nclass igB : public A {\n    static igMetaObject* _Meta;\n};\n")
     assert '_Meta __asm__("_Meta__3igB");' in got, got
 
@@ -451,6 +481,10 @@ def self_check():
     assert shim("bus-clock", "x = *(volatile u32*)0x800000F8 / 4;") == "x = 162000000u / 4;"
     assert shim("u64-halves", "f(o, (unsigned int)(value >> 32),\n  (unsigned int)value);") \
         == "f(o, (unsigned int)value,\n  (unsigned int)(value >> 32));"
+    assert shim("gfc-endian", "if (a && !d->read(h, vv.names, vv.n * sizeof(VVName))) return 3;") \
+        == "if (a && !port_be32_read(d->read(h, vv.names, vv.n * sizeof(VVName)), vv.names, vv.n * sizeof(VVName))) return 3;"
+    assert shim("vv-handler-type", "    u8 type;\n    u8 pad[11];") \
+        == "    u8 pad0[3];\n    u8 type;\n    u8 pad[8];"
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
     got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
     assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got
@@ -467,6 +501,7 @@ def sh(cmd, **kw):
 SPLITS = [
     ("src/ig", "config/GCNE7D/splits.txt", "ig/"),
     ("src/rel", "config/GCNE7D/splits_rel.txt", "rel/"),
+    ("src/auto", "config/GCNE7D/splits_rel.txt", "auto/"),
 ]
 
 
@@ -514,7 +549,7 @@ def apply_shims(path, gen):
         if re.search(applies, rel) and re.search(pat, text):
             text = re.sub(pat, repl, text)
             used.append(name)
-    for name, fix in (("bitfield-order", reverse_bitfields), ("late-vptr", late_vptr),
+    for name, fix in (("dynamic-call", dynamic_calls), ("bitfield-order", reverse_bitfields), ("late-vptr", late_vptr),
                       ("vtable-header", vtable_headers),
                       ("static-name", static_names)):
         fixed = fix(text)
@@ -531,6 +566,93 @@ def apply_shims(path, gen):
     if not dest.exists() or dest.read_text() != body:
         dest.write_text(body)
     return dest, used
+
+
+# --- the game's own GX library ---------------------------------------------------
+# Compiled as C++ against include/sdk, with the hardware behind it replaced by
+# port/src/gx_host.cpp (port/README.md, "Graphics"). Unlike SHIMS, every row must
+# apply to its file: a silent miss would leave a write to a hardware address.
+# plus the matrices, the pad clamp and the engine's wheel functions at the end of an SI unit
+GX_UNITS = ["src/sdk/gx", "src/sdk/mtx/mtx.c", "src/sdk/pad/Padclamp.c", "src/sdk/sdk_80086020.cpp"] + [f"src/sdk/sdk_{a}.cpp" for a in (
+    "8018b3d8", "8018c064", "801912e0", "8019145c", "80191898", "80191a14",
+    "80191b28", "80191b50", "80191ca4", "80192a14")]
+GX_HEADERS = ["types.h", "dolphin/os.h", "dolphin/gx/GXVert.h", "dolphin/os/OSFastCast.h"]
+GX_SHIMS = [  # (file name, search regex, replacement)
+    ("types.h", r"typedef unsigned long size_t;", ""),
+    # variables at fixed addresses, defined by every unit that includes it
+    ("os.h", r"(?m)^(.*) AT_ADDRESS\(.*\);", r"extern \1;"),
+    ("GXVert.h", r"#define GXWGFifo .*", "static PortFifo GXWGFifo;"),
+    # psq_st saturates
+    ("OSFastCast.h", r"asm \{\s*psq_st inF[^}]*OS_FASTCAST_S16[^}]*\}",
+     "out = inF >= 32767.0f ? 32767 : inF <= -32768.0f ? -32768 : (s16)inF;"),
+    ("OSFastCast.h", r"asm \{\s*psq_st inF[^}]*OS_FASTCAST_U8[^}]*\}",
+     "out = inF >= 255.0f ? 255 : inF > 0.0f ? (u8)inF : 0;"),
+    # only the two GX callbacks at the end of this CARD unit
+    ("sdk_8018b3d8.cpp", r'(?s)(extern "C" \{\n).*(?=// GX default texture)', r"\1"),
+    ("sdk_80086020.cpp", r'(?s)^.*(typedef struct SteeringTuning \{.*?\} SteeringTuning;).*(?=extern "C" void fn_800866C8)',
+     r"#include <dolphin/types.h>\nvoid fn_800E421C(void*, s32);\nvoid fn_800E4238(void*, f32);\n\1\n"),
+    ("sdk_8018c064.cpp", r"\(void\*\)|OSPhysicalToUncached\(0x0C00(\d)000\)",
+     lambda m: f"port_gx_regs[{m[1]}]" if m[1] else m[0]),
+    ("sdk_8018c064.cpp", r"#define FifoObj .*", "static GXFifoObj FifoObj;\nextern u32 port_gx_regs[5][64];"),
+    ("sdk_8018c064.cpp", r"\n    EnableWriteGatherPipe\(\);", ""),
+    ("sdk_8018c064.cpp", r"\bOS_BUS_CLOCK\b", "162000000u"),
+    # the write pointer is the host writer's, and only a FIFO other than the
+    # GP's (a display list) goes to the game's memory
+    ("GXFifo.c", r"OSPhysicalToCached\(__piReg\[3\]\)", "CPUFifo->base"),
+    ("GXFifo.c", r"OSPhysicalToCached\(__piReg\[4\]\)", "CPUFifo->top"),
+    ("GXFifo.c", r"OSPhysicalToCached\(__piReg\[5\] & 0xFBFFFFFF\)", "port_fifo_wrptr(CPUFifo->wrPtr)"),
+    ("GXFifo.c", r"if \(CPUFifo == GPFifo\) \{", r"\g<0> port_fifo_target(0, 0, 0);"),
+    ("GXFifo.c", r"__GXWriteFifoIntEnable\(GX_FALSE, FALSE\);",
+     r"\g<0> port_fifo_target(realFifo->base, realFifo->size, realFifo->wrPtr);"),
+    ("GXFifo.c", r"extern u32\* __piReg;", r"""\g<0>
+void* port_fifo_wrptr(void* gp);
+void port_fifo_target(void* base, u32 size, void* wrPtr);"""),
+    ("GXMisc.c", r"\(volatile u32\*\)0xCC003000", "__piReg"),
+    ("GXMisc.c", r"u16 token = __peReg\[7\];", r"extern void port_gx_poll(void); port_gx_poll(); \g<0>"),
+    ("GXInit.c", r"extern GXTexRegion\* __GXDefaultTexRegionCallback", r"""void GXClearBoundingBox(void);
+void GXPokeColorUpdate(GXBool);
+void GXPokeDither(GXBool);
+void GXPokeBlendMode(GXBlendMode, GXBlendFactor, GXBlendFactor, GXLogicOp);
+\g<0>"""),
+    ("GXTransform.c", r"asm \{[^}]*psq_l[^}]*\}", "for (int i = 0; i < 6; i++) dest[i] = src[i];"),
+    ("GXLight.c", r"\bsqrtf\b", "gx_sqrtf"),
+    # a GXColor read as one word: r is the top byte
+    ("GXLight.c", r"\*\(u32\*\)&obj->Color = \*\(u32\*\)&color;",
+     "*(u32*)&obj->Color = port_load_be32(&color);"),
+    ("GXLightChan.c", r"\(\*\(\(u32\*\)&\(color\)\)\)", "((u32)port_load_be32(&(color)))"),
+]
+
+
+def gx_shim(name, text):
+    for file, pat, repl in GX_SHIMS:
+        if file == name:
+            text, n = re.subn(pat, repl, text)
+            if not n:
+                raise SystemExit(f"gen_port.py: the GX shim /{pat}/ does not apply to {name} any more")
+    return text
+
+
+def make_gx(gen):
+    """Writes the GX sources and headers under gen/gx; returns (sources, include dir)."""
+    def put(dest, body):
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if not dest.exists() or dest.read_text() != body:
+            dest.write_text(body)
+
+    inc = gen / "gx/inc"
+    for name in GX_HEADERS:
+        src = ROOT / "include/sdk" / name
+        put(inc / name, f'#line 1 "{src}"\n' + gx_shim(src.name, src.read_text()))
+    sources = []
+    for unit in GX_UNITS:
+        path = ROOT / unit
+        for src in sorted(path.glob("*.c")) if path.is_dir() else [path]:
+            dest = gen / "gx" / (src.name + ".cpp" if src.suffix == ".c" else src.name)
+            # C linkage for all; host headers first, outside of it
+            put(dest, f'#include <math.h>\nextern "C" {{\n#line 1 "{src}"\n'
+                      + gx_shim(src.name, src.read_text()) + "\n}\n")
+            sources.append(dest)
+    return sources, inc
 
 
 def make_overlay(inc):
@@ -613,6 +735,7 @@ def main():
     gen = out / "gen"
     load_late_headers()
     make_overlay(inc)
+    gx_sources, gx_inc = make_gx(gen)
 
     cands = collect()
     items = []  # (original, compile path, shims)
@@ -653,6 +776,8 @@ def main():
         for orig, path, used, err in ok:
             f.write(f'  "{path}"\n')
         f.write(")\n")
+        f.write(f'set(PORT_GX_INC "{gx_inc}")\n')
+        f.write("set(PORT_GX_SOURCES\n" + "".join(f'  "{p}"\n' for p in gx_sources) + ")\n")
 
     n_twin = sum(1 for o, *_ in ok if "build/GCNE7D/twins" in o.as_posix())
     lines = ["# port source report (generated by port/tools/gen_port.py)", ""]
@@ -674,7 +799,7 @@ def main():
         lines.append(f"- {d} ({len(files)} units, {passed} compile on the host): {why}")
     lines.append("")
     lines.append("## shims")
-    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("late-vptr", LATE_WHY),
+    for name, why in [(s[0], s[4]) for s in SHIMS] + [("dynamic-call", DYN_WHY), ("bitfield-order", BITFIELD_WHY), ("late-vptr", LATE_WHY),
                                                        ("vtable-header", VTABLE_WHY),
                                                        ("static-name", STATIC_WHY)]:
         users = [disp(o) for o, u in shimmed if name in u]

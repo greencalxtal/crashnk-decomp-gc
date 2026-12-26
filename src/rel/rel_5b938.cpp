@@ -19,7 +19,7 @@ void fn_1_6C3A8(void*, void*);
 void fn_1_6C4C0(void*);
 void fn_1_69010(void*, ...);
 void fn_1_184708(void*, void*);
-void fn_800AD840(f32*, const f32*, const f32*, f32, ...);
+void fn_800AD840(f32*, const f32*, const f32*, f32);
 }
 
 extern u8 lbl_1_bss_13AE8[];
@@ -103,7 +103,7 @@ extern "C" void fn_1_5B938(void* self) {
         f32 s1[3];
         f32 s2[3];
         fn_800AD840(s1, (f32*)B(lbl_1_bss_13AE8, 0x788), (f32*)B(lbl_1_bss_13AE8, 0x798),
-                    frac, 1.0f);
+                    frac);
         fn_800AD840(s2, (f32*)B(lbl_1_bss_13AE8, 0x7A8), (f32*)B(lbl_1_bss_13AE8, 0x7B8),
                     frac);
         void* o1 = *(void**)*(void**)B(self, 0x38);

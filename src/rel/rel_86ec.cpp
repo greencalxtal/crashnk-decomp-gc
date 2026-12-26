@@ -116,7 +116,7 @@ extern "C" void fn_1_86EC(void* unused, s32 action) {
                 fn_1_13B5B4(*(void**)((char*)lbl_1_bss_E78 + 4),
                             lbl_1_data_1930);
             if (found) {
-                value = ((s32(*)(void*))vtOf(found)[0x90 / 4])(found);
+                value = ((s32(*)(void*))(*(void***)((char*)found + 4))[0x90 / 4])(found);
                 settled = (value == 0xD);
             }
             for (s32 i = 0; i < 8; i++) {

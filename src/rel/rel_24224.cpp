@@ -20,7 +20,7 @@ extern "C" {
 void fn_80006FAC(void* a, void* b, s32 c, s32 d);
 void* fn_1_6EE4(void* a, s32 b, void* c);
 void fn_1_179780(void* a, s32 b, s32 c);
-f32 fn_1_1798B0(void* a, s32 b, s32 c, ...);
+f32 fn_1_1798B0(void* a, s32 b, s32 c);
 void fn_1_179630(void* a, s32 b);
 void fn_1_24688(void* p);
 }
@@ -59,7 +59,7 @@ extern "C" void fn_1_2425C(s32 arg0) {
             if (entry < 0xC) {
                 u8* e = lbl_1_bss_8000 + group * 0x94 + entry * 0xC;
                 A<f32>(e, 0) = f;
-                A<f32>(e, 4) = fn_1_1798B0(table, index, 1, lbl_1_bss_8000 + group * 0x94);
+                A<f32>(e, 4) = fn_1_1798B0(table, index, 1);
                 A<f32>(e, 8) = fn_1_1798B0(table, index, 2);
             }
             entry++;

@@ -248,6 +248,9 @@ def main():
     args = ap.parse_args()
 
     gfc, gob = read_iso_files(args.iso, ("assets.gfc", "assets.gob"))
+    if not args.list:   # the game itself reads the two archives
+        write_if_different(str(args.out / "assets.gfc"), gfc)
+        write_if_different(str(args.out / "assets.gob"), gob)
     kinds, size, bad_igb = Counter(), 0, []
     for path, data, timestamp in read_archive(gfc, gob):
         if args.list:

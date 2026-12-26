@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 #include "port_stub.h"
@@ -59,6 +60,12 @@ void DCInvalidateRange(void *addr, unsigned long nBytes)
 }
 
 void DCFlushRange(void *addr, unsigned long nBytes)
+{
+    (void)addr;
+    (void)nBytes;
+}
+
+void DCStoreRange(void *addr, unsigned long nBytes)
 {
     (void)addr;
     (void)nBytes;
@@ -154,6 +161,23 @@ unsigned long long __cvt_dbl_usll(float v)
     return (unsigned long long)(double)v;
 }
 
+/* 64-bit runtime helpers of mwcc. The console returns 0 for a division by
+ * zero; ARM and x86 would trap or call the host's handler. */
+long long __div2i(long long a, long long b)
+{
+    return b ? a / b : 0;
+}
+
+unsigned long long __div2u(unsigned long long a, unsigned long long b)
+{
+    return b ? a / b : 0;
+}
+
+double __cvt_sll_dbl(long long v)
+{
+    return (double)v;
+}
+
 /* fdlibm pow (src/runtime/MSL_C/Math/e_pow.c); the host libm replaces it. */
 double __ieee754_pow(double x, double y)
 {
@@ -223,6 +247,70 @@ unsigned long long OSGetTime(void)
     ns -= s_base;
     /* 40.5 ticks per microsecond: ns * 405 / 10000. */
     return ns / 10000ULL * 405ULL + (ns % 10000ULL) * 405ULL / 10000ULL;
+}
+
+/* The low word of the timebase. */
+unsigned int OSGetTick(void)
+{
+    return (unsigned int)OSGetTime();
+}
+
+/* The GBA link library: no link cable on the host. */
+void fn_801966B8(void)
+{
+}
+
+/* Controllers (dolphin/pad.h).
+ * shortcut: one idle pad in port 1, until the port reads the host's input. */
+typedef struct { unsigned short button; signed char stick[4]; unsigned char analog[4]; signed char err; } PortPad;
+
+int PADInit(void)
+{
+    return 1;
+}
+
+unsigned int PADRead(PortPad *pads)
+{
+    int i;
+
+    memset(pads, 0, 4 * sizeof(*pads));
+    for (i = 1; i < 4; i++)
+        pads[i].err = -1; /* PAD_ERR_NO_CONTROLLER */
+    return 0;
+}
+
+int PADReset(unsigned int mask)
+{
+    (void)mask;
+    return 1;
+}
+
+/* The steering wheel (tail of src/sdk/sdk_80086020.cpp): none is connected. */
+int SIResetSteeringAsync(int chan, void (*done)(int, int))
+{
+    (void)chan;
+    (void)done;
+    return 0;
+}
+
+int SIReadSteering(int chan, signed char *packet)
+{
+    (void)chan;
+    if (packet)
+        packet[8] = -1; /* its error byte: no controller */
+    return -1;
+}
+
+void *fn_800865D4(void *callback)
+{
+    (void)callback;
+    return 0;
+}
+
+void PADControlMotor(int chan, unsigned int command)
+{
+    (void)chan;
+    (void)command;
 }
 
 /* Dolphin DVD drive status (dvd.h). The port loads everything from the host
@@ -332,4 +420,73 @@ void fn_8007B464(void *array, unsigned int count, int size, int (*cmp)(void *, v
             swap_bytes(base + parent * size, base + child * size, size);
         }
     }
+}
+
+/* --- ARAM: the GameCube's 16 MB of sound memory --------------------------- */
+/* shortcut: plain host memory and a synchronous copy; becomes real voice storage when AX plays sound. */
+
+typedef struct PortArqRequest {
+    struct PortArqRequest *next;
+    unsigned int owner, type, priority, source, dest, length;
+    void (*callback)(unsigned long);
+} PortArqRequest;
+
+static unsigned char s_aram[16 * 1024 * 1024];
+static unsigned int s_aram_top;
+static unsigned int *s_aram_blocks;
+
+unsigned int ARInit(unsigned int *blocks, unsigned int count)
+{
+    (void)count;
+    if (s_aram_top == 0) {
+        s_aram_top = 0x4000;    /* the SDK keeps the first 16 KB */
+        s_aram_blocks = blocks;
+    }
+    return 0x4000;
+}
+
+void ARReset(void)
+{
+    s_aram_top = 0;
+}
+
+unsigned int ARAlloc(unsigned int length)
+{
+    unsigned int at = s_aram_top;
+    s_aram_top += length;
+    *s_aram_blocks++ = length;
+    return at;
+}
+
+unsigned int ARFree(unsigned int *length)
+{
+    unsigned int n = *--s_aram_blocks;
+    if (length)
+        *length = n;
+    return s_aram_top -= n;
+}
+
+void ARQInit(void)
+{
+}
+
+void fn_80177CC0(void)          /* ARQReset */
+{
+}
+
+void ARQPostRequest(PortArqRequest *r, unsigned int owner, unsigned int type, unsigned int priority,
+                    unsigned int source, unsigned int dest, unsigned int length, void (*callback)(unsigned long))
+{
+    unsigned int aram = type == 0 ? dest : source;      /* 0: main memory to ARAM */
+    *r = (PortArqRequest){0, owner, type, priority, source, dest, length, callback};
+    if (aram > sizeof(s_aram) || length > sizeof(s_aram) - aram) {
+        fprintf(stderr, "port: ARAM transfer out of range: 0x%x + 0x%x\n", aram, length);
+        abort();
+    }
+    if (type == 0)
+        memcpy(s_aram + aram, (const void *)(uintptr_t)source, length);
+    else
+        memcpy((void *)(uintptr_t)dest, s_aram + aram, length);
+    if (callback)
+        callback((unsigned long)(uintptr_t)r);
 }

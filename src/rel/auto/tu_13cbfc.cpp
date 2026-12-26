@@ -180,7 +180,7 @@ extern "C" int fn_1_13CEFC(int* idx) {
     void* inner = *(void**)h;
     unsigned char ok = 0;
     if (inner != 0) {
-        ok = ((unsigned char (*)(void*))VT4(inner, 0x38))(inner);
+        ok = ((unsigned char (*)(void*, void*))VT4(inner, 0x38))(inner, h);
     }
     if (ok) {
         lbl_1_data_1B070[*idx] = 0;
@@ -242,7 +242,7 @@ extern "C" int fn_1_13D108(void* arg) {
     }
     inner = *(void**)lbl_1_bss_48BF0;
     if (inner != 0) {
-        ((void (*)(void*))VT4(inner, 0x38))(inner);
+        ((void (*)(void*, void*))VT4(inner, 0x38))(inner, lbl_1_bss_48BF0);
     }
     lbl_1_bss_48BF0 = 0;
     return 0;
@@ -255,7 +255,7 @@ extern "C" int fn_1_13D1F8(void) {
     }
     void* inner = *(void**)h;
     if (inner != 0) {
-        ((void (*)(void*))VT4(inner, 0x38))(inner);
+        ((void (*)(void*, void*))VT4(inner, 0x38))(inner, h);
     }
     lbl_1_bss_48BF0 = 0;
     return 1;
@@ -354,7 +354,7 @@ extern "C" void fn_1_13D4B8(void* p, int n) {
     h = lbl_1_bss_48BE8.b10;
     inner = *(void**)h;
     if (inner != 0) {
-        ((void (*)(void*))VT4(inner, 0x34))(inner);
+        ((void (*)(void*, void*))VT4(inner, 0x34))(inner, h);
     }
 }
 

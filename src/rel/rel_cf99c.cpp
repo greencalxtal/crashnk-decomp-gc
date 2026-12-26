@@ -68,6 +68,10 @@ struct World {
     s32 unk180;    // 0x180
 };
 
+struct Vec3 {
+    f32 x, y, z;
+};
+
 struct Arg14 {
     u8 pad0[0x114];
     f32 f114;      // 0x114
@@ -91,8 +95,7 @@ void fn_1_6C3A8(void* a, void* b);
 void fn_1_6C4C0(void* a);
 void fn_1_6C0D8(void* a);
 void fn_1_6C160(void* a, s32 b, s32 c);
-void fn_1_1031B8(s32 a, char* b, f32* c, s32 d, s32 e, f32 f1, f32 f2,
-                 ...);
+void fn_1_1031B8(s32 a, char* b, f32* c, s32 d, s32 e, f32 f1, f32 f2);
 void fn_80006E00(void* p);
 
 static void fn_1_CFB88(f32* out, f32* m) {
@@ -161,22 +164,22 @@ void fn_1_CFA64(Obj* self) {
 }
 
 void fn_1_CFC34(Obj* self) {
-    Sub14* s = (Sub14*)self->p14;
-    if (s->unk1E != 2) {
+    if (((Sub14*)self->p14)->unk1E != 2) {
         Src* src = (Src*)self->p8;
-        f32 f7 = src->fC;
-        f32 f6 = src->f10;
-        f32 f5 = src->f14;
-        f32 f4 = f7;
-        f32 f3 = f6;
-        f32 sp20[3];
-        sp20[0] = f4;
-        sp20[1] = f3;
-        sp20[2] = f5;
-        fn_1_1031B8(lbl_1_bss_43CDC, "game:crate_smash", sp20, 0, 0, 1.0f,
-                    1.0f, f3, f4, f5, f6, f7);
+        Vec3 a, b, pos;
+        a.x = src->fC;
+        a.y = src->f10;
+        a.z = src->f14;
+        b.x = a.x;
+        b.y = a.y;
+        b.z = a.z;
+        pos.x = (f32)(double)b.x;
+        pos.y = (f32)(double)b.y;
+        pos.z = (f32)(double)b.z;
+        fn_1_1031B8(lbl_1_bss_43CDC, "game:crate_smash", &pos.x, 0, 0, 1.0f,
+                    1.0f);
         fn_1_6C160(self->p14, 2, 0);
-        ((Arg14*)s->p0)->f114 = 5.0f;
+        (*(Arg14**)self->p14)->f114 = 5.0f;
     }
 }
 }
