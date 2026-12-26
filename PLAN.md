@@ -407,11 +407,13 @@ GameCube build untouched) with the renderer and platform pieces of
   Linux x86-32 target (32-bit keeps the GameCube pointer layout), links
   whatever is decompiled and stubs the rest with loud traps.
   Done when: the engine core initialises in the PC build.
-- [ ] **P1 Reuse audit**: what of `galaxy-vita` (VGX renderer, vitaGL
+- [x] **P1 Reuse audit**: what of `galaxy-vita` (VGX renderer, vitaGL
   patches, platform layer, shader pack and PGO tooling, armhf harness)
   applies to a GameCube Dolphin-SDK game; what `crashwoc-vita` adds
   (endian swaps at load, `gen_dol_data.py`, DTK audio, CARD on files).
   Done when: a table of components, licence and adaptation cost exists.
+  Result: `port/README.md` "Reuse audit" (our `src/sdk/gx` feeding VGX; the
+  rest mostly from `crashwoc-vita`).
 - [ ] **P2 Assets**: IGB/GFC/GOB loading. The GFC is big-endian, the IGB files are
   little-endian (no swap on Vita/PC): `port/README.md`, "Assets".
 - [ ] **P3 PC playable**: boot -> menus -> one race, sound, saves.

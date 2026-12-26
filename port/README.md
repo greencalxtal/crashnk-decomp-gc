@@ -288,6 +288,161 @@ PS2 assets to compare):
 - **Static initializers**: every REL unit copies FLT_EPSILON/MAX/MIN at start-up
   (`include/rel/float_statics.h`); the port defines the three int arrays.
 
+## Reuse audit (P1, 2026-12-26)
+
+What this port can take from two finished Vita ports. Read in the sources only;
+nothing was built or run. "Not verified" marks what the code did not settle.
+
+| Short name | Source | Commit |
+|---|---|---|
+| **G** | `~/vita-dev/third_party/ref/galaxy-vita` (Super Mario Galaxy, RVL SDK) | `3e4082dc9a38` (2026-11-27, 3.0.1) |
+| **W** | `~/projects/crashwoc-vita` (Wrath of Cortex, Dolphin SDK) | `ea30f879240c` (2026-12-08, 0.4.0) |
+
+The second copy, `~/vita-dev/third_party/ext-galaxy/galaxy-vita`, is at the same
+commit with the same files (`diff -rq` without `.git`); `ref/` is only a partial
+clone. `ref/` was used.
+
+**What CNK needs** (calls in the retail asm from engine, REL and CRI code into
+the SDK; 286 functions; indirect calls may be missing): GX including display lists,
+palettes, indirect stages, lines/points, draw-sync tokens and pixel metrics; OS
+threads, semaphores, mutexes and alarms; synchronous and asynchronous DVD with
+directories; asynchronous CARD; PAD plus the SI steering wheel; AX, MIX, AR/ARQ
+and a DSP task; CRI ADX/Sofdec. DTK audio and THP are not used.
+
+### Decision: feed the game's own GX library to VGX
+
+W replaces GX **at the API**: `port/src/gx_gl.c` writes OpenGL for the calls its
+game makes. G replaces the hardware **below** the library: the decompiled GX
+library writes its command stream and VGX parses it (`vgx_state.h` holds the
+BP/XF/CP registers). CNK has its own GX library decompiled (`src/sdk/gx`, 20
+files, Matching or Equivalent), so with G's approach every GX call that only
+writes the stream is covered by construction. W's file lacks 37 of the GX
+calls CNK makes, and several that it has are empty.
+
+The cost is one change of rule: today the port links nothing of `src/sdk`
+(`port/src/gc_replacements.c`). `src/sdk/gx` has to compile on the host, with
+its FIFO writes sent to a buffer. Outside the SDK only two places write the
+FIFO: `fn_800B4F90` (`src/ig/igA_800B4F90.cpp`, skinned vertices) and
+`fn_80005CCC` (`src/main/main.cpp`, the disc error screen).
+
+### Components
+
+Scope: **neutral** = PC, arm64 and Vita; **Vita** = Vita only. Paths under G and
+W are relative to each repository. Licences are what the files say; see
+"Licences" below.
+
+| Component | Source | Licence stated | Scope | What must change for CNK | Cost |
+|---|---|---|---|---|---|
+| GX command stream | CNK `src/sdk/gx/*`; model: G `platform/src/gx/gx_fifo.cpp` (staging buffer, display lists) | CNK's own; G Unlicense | neutral | Host-compilable headers; `0xCC008000` and register writes redirected; the two direct writers; big-endian stream | **Medium**: the code exists, its hardware access does not port |
+| VGX renderer core | G `platform/vgx/src` (134 files, ~96,000 lines) | Unlicense; xxHash BSD-2-Clause | neutral, with `__vita__` branches | `GuestHooks.resolve` for CNK addresses; drop the Galaxy/J3D paths (46 files mention them); pixel metrics | **High**: size and game-specific fast paths |
+| VGX glue | G `platform/src/gx/vgx_galaxy.{h,cpp}` | Unlicense | neutral | Rewrite as a small CNK file: consume, publish, `port_vgx_notify_write` on `DCFlushRange`/`DCStoreRange` | **Medium**: interface is small, the file is full of Galaxy cases |
+| VGX hosts | G `platform/vgx/host/vgx_host_egl.cpp`; `platform/vgx/src/vgx_backend_null.cpp`; `platform/vgx/vita/vgx_host_galaxy_vita.cpp` | Unlicense | EGL and null: neutral; last: Vita | PC window (EGL host is offscreen); Vita memory sizes. Not `vgx_host_vita.cpp`: it is written against Aurora | **Low** (null, EGL) / **medium** (Vita) |
+| GX at API level | W `port/src/gx_gl.c`, `gx_rec.inc`, `tools/gen_gx_rec.py` | MIT | neutral | Not recommended: 4 TEV stages, 1 texcoord, 1 colour channel, no palettes, no indirect stages, no display lists | **High**: most of it would be rewritten |
+| vitaGL patches | G `tools/vitagl/` (upstream `9a14d178`); W `patches/vitagl.patch` (upstream `86a0c901`) | vitaGL sources: LGPL-3.0-or-later | Vita | Take G's set: VGX was tuned on it. The two sets have different bases, do not mix them | **Low**: build scripts and host tests come with it |
+| Shader pack | G `platform/vgx/vita/vgx_shader_pack.h`, `vgx_cook_pack.h`, `tools/bundle_vita_shaders.py`; W `shader-seed/`, `scripts/shader_seed.py` | Unlicense; MIT | Vita | Format and loader stay; every record must be collected again from CNK | **Low** for code; needs a playable game first |
+| Audio, voices | W `port/src/port_audio.c` (AX voices, ARAM buffer, DSP-ADPCM, 48 kHz SDL output) | MIT | neutral | Remove `sssp.h`; add ARFree, ARReset, ARQPostRequest, AXSetMode, AXSetCompressor, AXRegisterAuxACallback and the four AXSetVoice* setters; compile CNK's `src/sdk/mix`, `src/sdk/ax/AXVPB.c` | **Medium**: right model, half the interface |
+| Audio, output | G `vita/runtime/audio.cpp` (sceAudioOut) | Unlicense | Vita | Reference only | **Low** |
+| Audio, G mixer | G `platform/src/audio/{ai_dsp,dsp_mixer}.cpp` | Unlicense | neutral | Do not use: it emulates the JAudio2 microcode, CNK uses AX | n/a |
+| CRI ADX and Sofdec | none in G or W | n/a | neutral | CNK's CRI code on host threads, or a new ADX decoder; video needs a decoder or a skip | **High**: nothing to reuse |
+| Input | W `port/src/port_pad.c` (SDL2 and sceCtrl) | MIT | neutral, with a Vita branch | Real `PADClamp`; "no wheel" answers for SIProbe, SIResetSteeringAsync, SIReadSteering, SIControlSteering | **Low**: same PAD API |
+| Input, G | G `vita/runtime/input.cpp`, `platform/src/input/` | Unlicense | mostly Vita | Do not use: Wii pointer and tilt | n/a |
+| Saves | W `port/src/port_card.c` (card on files, slot A) | MIT | neutral | Asynchronous calls with callbacks, serial number, memory size, attributes, error codes | **Low** to **medium**: W is synchronous, CNK is not |
+| File access | W `port/src/port_fs.c` (index of the extracted tree); model for the API: G `platform/src/dvd/dvd.cpp` | MIT; Unlicense | neutral | Real DVD calls over W's index: entry numbers, directories, async reads on a worker, cancel, status. Both lack DVDGetTransferredSize and DVDCheckDisk | **Medium**: W stubs DVD, G expects its own cooked disc |
+| OS threads and time | G `platform/src/os/{os_thread,os_alarm,os_mem}.cpp`; W `port/src/port_os.c` (clock only) | Unlicense; MIT | neutral, with Vita branches | One guest thread at a time, SDK priorities. Add semaphores and mutexes (CNK `src/sdk/os/OSSemaphore.c`, `src/sdk/sdk_8017fa90.cpp`), language, sound mode, reset callback; replace OSLinkFixed. Keep our heap | **Medium**: it matches, but is large and tied to G's memory |
+| Video interface, matrices | G `platform/src/vi/vi.cpp`, `platform/src/sdk/mtx.c` | Unlicense | neutral | All 7 VI and 7 MTX calls exist; 60 Hz pacing | **Low** |
+| Endian swaps | W `port/src/port_endian.c` (`port_swap_layout`) | MIT | neutral | Only for what is big-endian: `assets.gfc` and the small data files; IGB files need no swap ("Assets" above) | **Low** |
+| Data generation | ours: `port/tools/gen_data.py`; W `port/tools/gen_dol_data.py`; G `tools/cook/` | MIT; Unlicense | neutral | Keep ours. W's takes field types from the DWARF of the port objects: an idea if ours meets data it cannot type. G cooks Galaxy formats | n/a |
+| armhf harness | G `armhf/` (`toolchain.cmake`, `glue/{vclock,vgl_stub,vita_shim}`) | Unlicense | neutral (Linux host) | We already have the linux-arm qemu variant; take the virtual clock, the null back end and instruction counting | **Low** |
+| PGO, Clang | G `tools/pgo/`, `vita/pgo/` | Unlicense; compiler-rt Apache-2.0 with LLVM exceptions | tooling neutral, profile runtime Vita | New routes and profile; G's `smg.profdata.gz` is useless here. Profiles come from qemu, no console needed | **Medium**: needs the armhf game playable |
+| PGO, GCC | W `scripts/pgo_train.py`, `port/src/port_pgo.c` | MIT | Vita | Fallback only: trains on a real console | n/a |
+
+### GX calls not covered
+
+With VGX and `src/sdk/gx`, what is left is what the library **reads back** from
+hardware:
+
+- **GXReadPixMetric, GXClearPixMetric** (REL `fn_1_22E904`, `fn_1_22E8E4`): no
+  support found in G. Needs an occlusion query, an estimate from the depth
+  buffer, or a fixed answer. What the game uses the count for is not verified.
+- **GXReadDrawSync**: reads a PE register. VGX reports tokens (`peToken`), so
+  the host must store the last one. GXDrawDone and the draw-sync callback use
+  the same hooks.
+- **GXAbortFrame, GXInit**: touch the PI/CP registers; to be stubbed by hand.
+- **Lines and points** (GXSetPointSize): VGX widens them only with
+  `GXV_FIX_LINES=1` (`vgx_draw.cpp:4835`). Turn it on.
+- **GXSetTevIndBumpST, GXInitLightAttnK, GXGetPointSize**: absent from G's
+  library, present in ours. Only stream writes or state, so covered; the picture
+  is not verified.
+
+Memory the library only points at has its own byte order. VGX reads indexed
+vertex arrays in either order (`vgx_state.h:118`), chosen per array, so CNK's
+can stay little-endian. Textures and palettes must be big-endian GX tiles
+(`platform/src/gx/tex_decode.h:28-30`; VGX's own decoder follows the same
+layout): what the engine's IGB-to-GX conversion writes on a little-endian host
+is not verified, and is the first thing to check with step 1.
+
+If W's `gx_gl.c` were used instead, these 37 calls have no definition there:
+GXInit, GXSetMisc, GXAbortFrame, GXSetDrawSync, GXReadDrawSync,
+GXSetDrawSyncCallback, GXSetPointSize, GXGetPointSize, GXEnableTexOffsets,
+GXSetDispCopySrc, GXSetDispCopyDst, GXGetYScaleFactor, GXSetDispCopyYScale,
+GXSetCopyFilter, GXSetDispCopyGamma, GXInitLightAttn, GXInitLightAttnK,
+GXInitLightSpot, GXInitSpecularDir, GXInitTexObjCI, GXInitTlutObj, GXLoadTlut,
+GXSetIndTexCoordScale, GXSetIndTexOrder, GXSetNumIndStages, GXSetTevDirect,
+GXSetTevIndBumpST, GXSetTevSwapMode, GXSetTevSwapModeTable, GXSetPixelFmt,
+GXSetDstAlpha, GXSetFieldMode, GXBeginDisplayList, GXEndDisplayList,
+GXCallDisplayList, GXReadPixMetric, GXClearPixMetric. Also missing:
+GXSetIndTexMtx (still named `fn_80191738` here). GXLoadTexMtxImm and
+GXSetTevColor exist there but do nothing.
+
+### Batching checklist (from `PLAN.md`, P5 only if profiling shows the cost)
+
+- [ ] Index repeated state setups instead of comparing them whole. VGX already
+  skips unchanged state with dirty bits (`vgx_draw.cpp:2503-2576`): measure first.
+- [ ] Reject work outside the viewport before converting it. No such test was
+  found in VGX.
+- [ ] Texture-dependency lookups by page. VGX already keeps a write counter per
+  4 KiB page (`vgx_guestmem.cpp`, `GuestWriteGeneration`): only CNK's
+  `DCFlushRange`/`DCStoreRange` calls have to report to it.
+
+### Licences
+
+- **G** is under the Unlicense (`LICENSE`), which by its own
+  `THIRD_PARTY_NOTICES.md` does not cover its dependencies. **W**'s `port/`,
+  `scripts/` and `docs/` are MIT (`README.md`). Almost no file in either repeats
+  its licence, so copy the root notice next to any file taken.
+- **vitaGL**: G's notice calls it GPL-3.0 in one line and LGPL-3.0-or-later in
+  another. The source headers in W's checkout (`build-vitagl/src/source`) say
+  LGPL, version 3 or later, and it ships `COPYING.LESSER`. It is linked statically,
+  so a release must let users relink (publish the source or the objects).
+- **Missing notices in G**: `THIRD_PARTY_NOTICES.md` and `CREDITS.md` say the
+  Aurora and stb notices are in `platform/vgx/third_party/`; only xxHash is
+  there. Find which VGX files come from Aurora and add its notice before
+  publishing any VGX code.
+- Some VGX comments refer to Dolphin (GPL-2.0-or-later) behaviour and tables
+  (`vgx_fixes.h:43,118`, `vgx_draw.cpp:972`, `vgx_shadergen.cpp:3875`). They do
+  not say code was copied; not verified either way.
+- G's and W's game code, assets, LiveArea art and profiles are not to be taken.
+
+### Recommended order
+
+1. **GX on PC**: compile `src/sdk/gx` for the host with a FIFO buffer, feed it to
+   VGX with the null back end, then EGL. First check that VGX builds without
+   Galaxy: this is the largest unknown, so it goes first.
+2. **OS threads, semaphores and DVD** on W's file index (loose files) and the P2
+   archive reader. The engine and CRI need
+   them to boot. Alongside P2 (assets).
+3. **VI, MTX and PAD**, wheel answered as absent: menus become reachable.
+4. **Audio**: AX voices and MIX, then ADX. Skip Sofdec videos at first.
+5. **CARD** with asynchronous calls. This closes P3.
+6. **armhf**: virtual clock and null back end in our qemu variant (P4); it can
+   start as soon as step 1 works.
+7. **Vita**: G's vitaGL set, Vita host, sceAudioOut; then collect the shader pack
+   (P5).
+8. **Clang PGO** from qemu routes, then the batching checklist (P6).
+
+Steps 1 to 6 use only neutral parts, so a PC or arm64 port can stop there. Keep
+the Vita files in their own directory (`port/vita/`) from the start.
+
 ## Verified here (2026-12-09, second pass)
 
 - `PORT_ARCH=host-dev` (64-bit): configure, build (1915 units + runtime +
