@@ -19,7 +19,7 @@ static inline f32 fabsf(f32 x) { return __fabsf(x); }
 extern "C" {
 void fn_1_299EAC(void *arg0, s32 *arg1, void *arg2, void*arg3, void*arg4);
 s32 fn_1_29A0C4(void *arg0);
-void fn_1_29A1CC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, void*arg4, void*arg5, void*arg6, void*arg7, f32 farg0, f32 farg1, f32 farg2, f32 farg3);
+void fn_1_29A1CC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3);
 s32 fn_1_29A4F0(void *arg0);
 s32 fn_1_29A5B0(void *arg0, f32 farg0);
 
@@ -131,7 +131,7 @@ loop_10:
 s32 fn_1_29A0C4(void *arg0) {
     f32 buf[40];
 
-    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 8, 5, buf, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 8, 5, buf);
     *(f32*)((char*)(arg0)  + 0x10) = buf[0];
     *(f32*)((char*)(arg0)  + 0x14) = buf[1];
     *(f32*)((char*)(arg0)  + 0x18) = buf[2];
@@ -159,7 +159,7 @@ s32 fn_1_29A0C4(void *arg0) {
     *(f32*)((char*)(arg0)  + 0xa0) = buf[36];
     return 0;
 }
-void fn_1_29A1CC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3, void*arg4, void*arg5, void*arg6, void*arg7, f32 farg0, f32 farg1, f32 farg2, f32 farg3) {
+void fn_1_29A1CC(s32 arg0, s32 arg1, s32 arg2, f32 *arg3) {
     f32 *temp_r12;
     f32 *temp_r9;
     f32 *temp_r9_2;
@@ -304,7 +304,7 @@ block_10:
             var_ctr_4 = var_r7_2;
             do {
                 *var_r9 = 1.0f;
-                var_r9 += temp_r8;
+                var_r9 = (f32 *)((char*)var_r9 + temp_r8);
                 var_ctr_4 -= 1;
             } while (var_ctr_4 != 0);
         }
@@ -338,7 +338,7 @@ loop_25:
         if (temp_r27 < arg2) {
             do {
                 var_r29 += temp_r11;
-                var_r28 += temp_r11;
+                var_r28 = (f32 *)((char*)var_r28 + temp_r11);
                 temp_f4 = *(f32 *)((char *)var_r10 + var_r29);
                 if (temp_f4 != 0.0f) {
                     var_r8_4 = var_r6;
@@ -366,7 +366,7 @@ loop_25:
             } while (var_ctr_5 != 0);
         }
         var_r3 += temp_r11;
-        var_r6 += temp_r11;
+        var_r6 = (f32 *)((char*)var_r6 + temp_r11);
         var_r10 += 4;
         var_r30 += 1;
         var_r7_3 += 4;
@@ -379,14 +379,14 @@ loop_35:
     if (var_r11 >= 0) {
         temp_r28 = var_r11 - 1;
         var_r3 -= temp_r9_8;
-        var_r6 -= temp_r9_8;
+        var_r6 = (f32 *)((char*)var_r6 - temp_r9_8);
         var_r12 = var_r3;
         var_r27 = var_r6;
         var_ctr_6 = temp_r28 + 1;
         if (temp_r28 >= 0) {
             do {
                 var_r12 -= temp_r9_8;
-                var_r27 -= temp_r9_8;
+                var_r27 = (f32 *)((char*)var_r27 - temp_r9_8);
                 temp_f3 = *(f32 *)((char *)var_r8_6 + var_r12);
                 if (temp_f3 != 0.0f) {
                     var_r10_2 = arg2 - 1;
@@ -423,7 +423,7 @@ loop_35:
 s32 fn_1_29A4F0(void *arg0) {
     f32 buf[16];
 
-    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 4, 4, buf, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    fn_1_29A1CC((s32)((void *)((char *)arg0 + 0x10)), 4, 4, buf);
     *(f32*)((char*)(arg0)  + 0x10) = buf[0];
     *(f32*)((char*)(arg0)  + 0x14) = buf[1];
     *(f32*)((char*)(arg0)  + 0x18) = buf[2];
