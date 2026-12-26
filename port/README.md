@@ -225,8 +225,7 @@ python3 port/tools/test_gc_assets.py             # self-check on synthetic data
 Checked on the retail image (2026-12-26): 2091 files, 136,301,962 bytes, 3684
 blocks, no error in any bound, size, path crc32, contents crc32 or block
 adler32. All 487 `.igb` files parse to the last byte. The container layout is in
-the docstring of `gc_assets.py`. `include/ig/ig_gfc.h` and the endianness note in
-`include/ig/ig_igb.h` predate this and are wrong for the GameCube files.
+the docstring of `gc_assets.py` and in `include/ig/ig_gfc.h`, `include/ig/ig_igb.h`.
 
 **IGB files are little-endian on the GameCube too**: magic `0xFADA`, version
 `0x80000005`, the layout of the PS2 files. The GameCube engine swaps them while

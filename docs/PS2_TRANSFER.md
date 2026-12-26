@@ -93,8 +93,8 @@ New headers under `include/ig/`. Every definition carries an origin tag:
 |---|---|---|
 | `include/ig/ig_types.h` | `igU8..igS64`, `igF32/F64`, `igVec2f/3f/4f`, `igVec4uc`, `igMatrix44f` | names `[GC][PS2]`; element counts `[PS2]`; member names conventional `[U]` |
 | `include/ig/ig_meta.h` | serialized `igMetaFieldDef` (12 B), `igMetaObjectDef` (24 B), `igMetaFieldEntry` (6 B); shared meta-field name pool; opaque `igMetaObject`/`igMetaField` | record layout `[PS2]` (byte-verified parser); runtime class layout **not** transferred `[U]` |
-| `include/ig/ig_igb.h` | `igIGBHeader` (48 B), `igIGBSection`, `igIGBShaderSection`, ref/object records, magic/version/ref enums, stream order | `[PS2]` verified across 454 PS2 assets; GCNE7D has `igIGBFile::readFile` and the type-name pool `[GC]`; on-disc GC version/endianness `[U]` |
-| `include/ig/ig_gfc.h` | `igGfcHeader` (24 B), `igGfcRecord` (12 B), `igStblFrameHeader` (5 B), zlib/raw flags, type-A record tag | `[PS2]` verified on PS2 assets; GCNE7D ships the same `assets.gfc`/`assets.gob` and `%s.gfc` strings `[GC]`; GC field values `[U]` |
+| `include/ig/ig_igb.h` | `igIGBHeader` (48 B), `igIGBSection`, `igIGBPoolSection`, ref/object records, magic/version/ref enums, stream order | `[GC]` all 487 GCNE7D files parse with it (`port/tools/gc_assets.py`); version 5, little-endian as on the PS2 |
+| `include/ig/ig_gfc.h` | `igGfcHeader` (16 B), `igGfcBlock` (12 B), `igGfcFile` (12 B), `igGfcName` (72 B), `igStblFrameHeader` (5 B) | `[GC]` checked on the whole GCNE7D archive; big-endian. Corrects the PS2 notes (`port/README.md`, "Assets") |
 | `include/ig/ig_arena.h` | `igArenaBlock` (12 B, bitfields `{pad4:4,size:20,f24:7,bit:1}` + u16 `{extra:12,eflag:4}`), head sentinel `0xAAAAAAAF`, partial `igArenaMemoryPool` (+0x6C/+0x70) | `[GC]` verified: matched by `src/ig/igArenaMemoryPool.cpp` |
 
 Deliberately **not** defined, because no source has evidence:
@@ -118,7 +118,7 @@ The headers do not include `dolphin/types.h` (its `s32` is `signed long`,
 compile check is meaningful on the host as well as in a 32-bit target build.
 A small probe (`sizeof`) prints the expected record sizes on both `-m32` and
 `-m64`: `igIGBHeader` 48, `igMetaObjectDef` 24, `igMetaFieldEntry` 6,
-`igGfcHeader` 24, `igGfcRecord` 12, `igStblFrameHeader` 5, `igArenaBlock` 12.
+`igGfcHeader` 16, `igGfcBlock` 12, `igGfcFile` 12, `igGfcName` 72, `igStblFrameHeader` 5, `igArenaBlock` 12.
 
 ## 4. Candidate symbol names
 
@@ -223,9 +223,8 @@ and race code from the PS2 side has no names to transfer today.
    in the REL; `string-xref` alone won't name the accessor, but the table
    offsets PS2 found (`+0x24/+0x28`, `+0x268`, `+0x170/+0x174`) are useful
    structural hints when matching the GC function.
-3. If an IGB asset from GCNE7D is ever extracted, parse it with
-   `cnk-decomp:tools/igb_lib.py` to confirm the GC endianness/version before
-   promoting `include/ig/ig_igb.h` from `[PS2]` to `[GC]`.
+3. Done 2026-12-26: the GCNE7D IGB files are version 5 and little-endian
+   (`port/README.md`, "Assets").
 4. The arena header (`include/ig/ig_arena.h`) can be used now for the
    remaining pool methods (`trimArenaBlock`, `free`, `realloc`,
    `memoryOperation`, `dump`) that `docs/SYMBOLS.md` lists as unreferenced —

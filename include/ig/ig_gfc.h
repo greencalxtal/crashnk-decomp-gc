@@ -2,75 +2,71 @@
 #define IG_GFC_H
 
 /* ============================================================================
- * include/ig/ig_gfc.h - ASSETS.GFC / ASSETS.GOB container layout.
+ * include/ig/ig_gfc.h - assets.gfc / assets.gob container layout.
  *
- * Origin: PS2 decomp reference YacaloX-Studios/cnk-decomp
- *   docs/05_GFC_SPEC.md   verified against the PS2 ASSETS.GFC (222968 B) and
- *                         ASSETS.GOB (88710144 B)
- *   docs/01_FORMATS.md    earlier, partly superseded notes
- * Evidence tags: [GC] verified on GCNE7D, [PS2] PS2-side, [U] unverified.
+ * [GC] Everything here is checked on the whole GCNE7D archive (2091 files,
+ * 3684 blocks) by port/tools/gc_assets.py. The gfc is big-endian:
  *
- * GCNE7D relevance: the image file table (orig/GCNE7D/files.txt) lists
- * `assets.gfc` and `assets.gob`, and the DOL contains "%s.gfc", "%s.gob",
- * "%s.igm" and the "eventTrackerFileName = Velocity.igm" /
- * "resourceTempMemoryPool.igm" strings. [GC]
- * Both the PS2 format and the GameCube are big-endian, but the GCNE7D
- * container contents were not parsed for this transfer: field semantics are
- * [PS2], the layout on GCNE7D is [U] until verified.
+ *   igGfcHeader
+ *   igGfcBlock  [blockCount]
+ *   igU32       [blockCount]   adler32 of each whole frame
+ *   igGfcFile   [fileCount]
+ *   igGfcName   [fileCount]
+ *
+ * The PS2 notes this file first came from (YacaloX-Studios/cnk-decomp,
+ * docs/05_GFC_SPEC.md) describe the same tables as "type A/B records".
  * ========================================================================== */
 
 #include "ig/ig_types.h"
 
-#define IG_GFC_MAGIC      0x00008008u  /* [PS2] "GFC" endianness cookie */
-#define IG_GFC_RECORD_TAG 0x00007FFFu  /* [PS2] field0 of a type-A record */
+#define IG_GFC_MAGIC        0x00008008u
+#define IG_GFC_END_OF_CHAIN 0x00007FFFu /* igGfcBlock.next of a last block */
+#define IG_GFC_CHUNK_SIZE   0x10000u    /* contents of every block but the last */
+#define IG_GOB_ALIGNMENT    0x800u      /* every frame starts on this boundary */
 
-#define IG_STBL_FORMAT_ZLIB 0x7Au      /* [PS2] zlib payload */
-#define IG_STBL_FORMAT_RAW  0x30u      /* [PS2] uncompressed payload */
-
-/* --- ASSETS.GFC: master header, 24 bytes, big-endian u32 [PS2] ----------- */
 typedef struct igGfcHeader {
-    igU32 magic;             /* IG_GFC_MAGIC */
-    igU32 gobSize;           /* size of ASSETS.GOB in bytes */
-    igU32 stblCount;         /* number of STBL frames in the GOB */
-    igU32 namedRecordCount;  /* number of type-A (named) records */
-    igU32 unk10;             /* PS2: 0x113; meaning unknown [U] */
-    igU32 firstDataOffset;   /* GOB offset of the first data block */
+    igU32 magic;      /* IG_GFC_MAGIC */
+    igU32 gobSize;    /* size of assets.gob in bytes */
+    igU32 blockCount;
+    igU32 fileCount;
 } igGfcHeader;
 
-IG_STATIC_ASSERT(sizeof(igGfcHeader) == 24, iggfcheader_is_24_bytes);
+IG_STATIC_ASSERT(sizeof(igGfcHeader) == 16, iggfcheader_is_16_bytes);
 
-/* --- ASSETS.GFC: master record table, 12 bytes per record [PS2] --------
- * The table starts at +24 and runs to EOF, 12 bytes per record. Two record
- * kinds are interleaved in GOB order:
- *
- *   type A: field0 == 0x7FFF, field1 = stored frame size (5-byte STBL header
- *           + payload + 4-byte "ENBL" trailer), field2 = GOB offset.
- *   type B: field0 = sequential id, field1 = size, field2 = GOB offset.
- *           The type-B size field does NOT match the STBL framing on PS2 and
- *           its layout is unresolved; do not trust field1 for type B. [U]
- *
- * The name pool (section 4 of docs/05_GFC_SPEC.md) is a separate,
- * variable-length structure; it is intentionally not typed here because its
- * CRC/extra fields are only partly explained. */
-typedef struct igGfcRecord {
-    igU32 field0;
-    igU32 field1;
-    igU32 field2;
-} igGfcRecord;
+typedef struct igGfcBlock {
+    igU32 frameSize;  /* 5-byte header + payload + trailer, without padding */
+    igU32 gobOffset;
+    igU32 next;       /* index of the next block of the file */
+} igGfcBlock;
 
-IG_STATIC_ASSERT(sizeof(igGfcRecord) == 12, iggfcrecord_is_12_bytes);
+IG_STATIC_ASSERT(sizeof(igGfcBlock) == 12, iggfcblock_is_12_bytes);
 
-/* --- ASSETS.GOB: STBL frame header, 5 bytes [PS2] -----------------------
- * Payload length is implicit: it runs to the next "STBL" magic. A zlib
- * payload decompresses to the asset; a raw payload is already the asset.
- * Frame size in the GFC record covers 5 + payload + 4-byte "ENBL" trailer. */
+typedef struct igGfcFile {
+    igU32 pathCrc;    /* crc32 of the path, ".\\dir\\name" */
+    igU32 size;       /* decompressed */
+    igU32 firstBlock;
+} igGfcFile;
+
+IG_STATIC_ASSERT(sizeof(igGfcFile) == 12, iggfcfile_is_12_bytes);
+
+typedef struct igGfcName {
+    char  path[64];   /* NUL-terminated; stale bytes follow */
+    igU32 dataCrc;    /* crc32 of the decompressed contents */
+    igU32 time;       /* Unix time */
+} igGfcName;
+
+IG_STATIC_ASSERT(sizeof(igGfcName) == 72, iggfcname_is_72_bytes);
+
+/* assets.gob: frame header, 5 bytes, then the payload and "ENBL". */
+#define IG_STBL_FORMAT_ZLIB  0x7Au
+#define IG_STBL_FORMAT_RAW   0x30u
+#define IG_STBL_TRAILER_SIZE 4u
+
 typedef struct igStblFrameHeader {
-    char   magic[4];  /* "STBL" */
-    igU8   format;    /* IG_STBL_FORMAT_ZLIB or IG_STBL_FORMAT_RAW */
+    char magic[4];    /* "STBL" */
+    igU8 format;      /* IG_STBL_FORMAT_ZLIB or IG_STBL_FORMAT_RAW */
 } igStblFrameHeader;
 
 IG_STATIC_ASSERT(sizeof(igStblFrameHeader) == 5, igstblframeheader_is_5_bytes);
-
-#define IG_STBL_TRAILER_SIZE 4u  /* [PS2] "ENBL" trailer, not part of payload */
 
 #endif /* IG_GFC_H */
