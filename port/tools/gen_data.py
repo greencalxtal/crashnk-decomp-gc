@@ -384,8 +384,15 @@ class DataWriter:
         self.stats["bytes"] += len(blob)
 
     def label(self, name, cid, offset):
+        name = asm_name(name)
         self.lines.append(f'__asm__(".globl \\"{name}\\"\\n.set \\"{name}\\", {cid} + 0x{offset:X}");')
         self.stats["symbols"] += 1
+
+
+def asm_name(name):
+    """mwcc's local "@1": the compilers print it unquoted in a pointer, and ARM
+    assemblers start a comment at "@" (a null pointer, no error)."""
+    return name.replace("@", "port_at_")
 
 
 def string_words(raw):
@@ -611,7 +618,7 @@ def main():
            " * Do not edit; do not commit (it contains game data). */",
            "#include <stdint.h>", ""]
     for name, cid in w.targets.items():
-        hdr.append(f'extern char {cid}[] __asm__("{name}");')
+        hdr.append(f'extern char {cid}[] __asm__("{asm_name(name)}");')
     if w.targets:
         hdr.append("")
     out.write_text("\n".join(hdr + w.lines) + "\n")

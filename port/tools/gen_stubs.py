@@ -201,7 +201,8 @@ def main():
             if t == "U":
                 undefined.add(n)
             elif t not in ("w", "v"):
-                if t in "TDRB" and n in defined:
+                # __x86.get_pc_thunk.*: GCC repeats them per object, the linker merges them
+                if t in "TDRB" and n in defined and not n.startswith("__x86."):
                     twice.add(n)
                 defined.add(n)
                 if t == "B":
