@@ -49,9 +49,9 @@ public:
     virtual void v40();
     virtual void v41();
     virtual void v42();
-    virtual void v43(void*);
+    virtual void* v43(void*);
 };
 #endif
-extern "C" void ${name}(void* a, TwinVirtF* self) {
-    self->v43(a);
+extern "C" void* ${name}(void* a, TwinVirtF* self) {
+    return self->v43(a);
 }

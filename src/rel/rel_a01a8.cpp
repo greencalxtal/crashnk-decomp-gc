@@ -14,11 +14,12 @@ struct Obj {
     u32 c;         // 0x10
 };
 
-void fn_1_A01A8(Obj* self, void* owner) {
+void* fn_1_A01A8(Obj* self, void* owner) {
     self->owner = owner;
     self->table = lbl_1_data_FFF8;
     self->a = 0;
     self->b = 0;
     self->c = 0;
+    return self;
 }
 }

@@ -76,6 +76,13 @@ SHIMS = [
      r'd->read\(h, (&magic|&vv\.\w+|vv\.(?:sizes|cksum|names)), ([^;]*?)\)\) return 3;',
      r'port_be32_read(d->read(h, \1, \2), \1, \2)) return 3;',
      'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
+    ("gxcolor-by-address", r"ig_800c008c\.cpp$", r'(?<=struct GXColor \{\n    igU8 r, g, b, a;)', ' ~GXColor() {}',
+     'the PowerPC ABI passes a struct by address (see GXStruct.h in GX_SHIMS)'),
+    ("noderef-by-address", r"(rel_(50884|5feec|ccacc)|tu_(0f1a7c|110ac8))\.cpp$", r'(?<=struct NodeRef \{\n    Node\* node;)', ' ~NodeRef() {}',
+     'fn_1_1B804 writes its result through a pointer; ARM returns a trivial 4-byte struct in r0 instead'),
+    ("palette-endian", r"ig/ig_800e790c\.cpp$", r'DCStoreRange(NoSync)?\((pal|dst), (0x400|count \* 2)\);',
+     lambda m: f"port_be16_swap({m[2]}, {'256' if m[2] == 'pal' else 'count'}); {m[0]}",
+     'the renderer reads palettes as the GameCube stores them, big-endian; the code writes host halfwords'),
     ("ui-stream-endian", r"rel_1(a03f0|a0b04|a13f0|a4574|b03f4|b06cc|b0ebc|b8f28|b9d8c|ba1bc|ba674|c76d4)\.cpp$",
      r'\bmemcpy\((?!key,|name,|item\.buf,|sub, reader->cursor, 0x44\)|buf, arg0->cursor, 0x10\)|lbl_1_bss_4DFF0\[0\],)([^;]*?), '
      r'(\w+->cur(?:sor)?|cursor\(\w+\)|cur), (\w+)\);',
@@ -607,12 +614,16 @@ def apply_shims(path, gen):
 GX_UNITS = ["src/sdk/gx", "src/sdk/mtx/mtx.c", "src/sdk/pad/Padclamp.c", "src/sdk/sdk_80086020.cpp"] + [f"src/sdk/sdk_{a}.cpp" for a in (
     "8018b3d8", "8018c064", "801912e0", "8019145c", "80191898", "80191a14",
     "80191b28", "80191b50", "80191ca4", "80192a14")]
-GX_HEADERS = ["types.h", "dolphin/os.h", "dolphin/gx/GXVert.h", "dolphin/os/OSFastCast.h"]
+GX_HEADERS = ["types.h", "dolphin/os.h", "dolphin/gx/GXVert.h", "dolphin/gx/GXStruct.h",
+              "dolphin/os/OSFastCast.h"]
 GX_SHIMS = [  # (file name, search regex, replacement)
     ("types.h", r"typedef unsigned long size_t;", ""),
     # variables at fixed addresses, defined by every unit that includes it
     ("os.h", r"(?m)^(.*) AT_ADDRESS\(.*\);", r"extern \1;"),
     ("GXVert.h", r"#define GXWGFifo .*", "static PortFifo GXWGFifo;"),
+    # The PowerPC ABI passes a struct by address, and callers in the game declare these
+    # parameters as pointers; a class with a destructor is passed by address on the host too.
+    ("GXStruct.h", r"typedef struct (_GXColor(?:S10)?) \{[^}]*(?=\})", r"\g<0>  ~\1() {}\n"),
     # psq_st saturates
     ("OSFastCast.h", r"asm \{\s*psq_st inF[^}]*OS_FASTCAST_S16[^}]*\}",
      "out = inF >= 32767.0f ? 32767 : inF <= -32768.0f ? -32768 : (s16)inF;"),

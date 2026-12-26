@@ -79,7 +79,7 @@ extern "C" void fn_800AD840(void* a, void* b, void* c, f32 d);
 
 // fn_1_10FAA4: state block initialiser. Stores the kind word at +0 and the
 // default constants, then clears the 50 slots (12 bytes each from +0xDC).
-extern "C" void fn_1_10FAA4(void* self, void* kind) {
+extern "C" void* fn_1_10FAA4(void* self, void* kind) {
     P(self, 0x0) = kind;
     W(self, 0x4) = 0;
     W(self, 0x8) = 0;
@@ -136,6 +136,7 @@ extern "C" void fn_1_10FAA4(void* self, void* kind) {
         W(self, 0xdc + o) = 0;
         W(self, 0xe0 + o) = 0;
     }
+    return self;
 }
 
 // fn_1_10FC20: releases the two pools, the refcounted handle at +8 and the

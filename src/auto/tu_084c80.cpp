@@ -83,11 +83,12 @@ s32 fn_1_8144C(char* s);
 int fn_1_84800(void* self, int kind, unsigned int required);
 }
 
-extern "C" void fn_1_84C80(Tracks* self, AllocObj* alloc) {
+extern "C" void* fn_1_84C80(Tracks* self, AllocObj* alloc) {
     self->alloc = alloc;
     self->loaded = 0;
     self->ready = 0;
     self->table = 0;
+    return self;
 }
 
 extern "C" Tracks* fn_1_84C98(Tracks* self, s16 flags) {

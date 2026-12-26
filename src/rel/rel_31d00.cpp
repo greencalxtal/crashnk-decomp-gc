@@ -16,11 +16,12 @@ struct Node31D00 {
     s32 f0c;
 };
 
-extern "C" void fn_1_31D00(Node31D00* self, s32 arg) {
+extern "C" void* fn_1_31D00(Node31D00* self, s32 arg) {
     self->f00 = arg;
     self->f04 = &lbl_1_data_35B8;
     self->f04 = &lbl_1_data_35C8;
     self->f08 = 7;
     self->f0c = 0;
     self->f04 = &lbl_1_data_3828;
+    return self;
 }

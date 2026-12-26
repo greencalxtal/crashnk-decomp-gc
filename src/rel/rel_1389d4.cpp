@@ -19,11 +19,11 @@ extern "C" {
 extern char lbl_1_data_E930[];
 extern char lbl_1_data_18D84[];
 
-void fn_1_1389D4(char* self, s32 value);
+void* fn_1_1389D4(char* self, s32 value);
 void fn_1_138A30(void** self);
 }
 
-void fn_1_1389D4(char* self, s32 value) {
+void* fn_1_1389D4(char* self, s32 value) {
     *(s32*)(self + 0x00) = value;
     *(s32*)(self + 0x14) = -1;
     *(s32*)(self + 0x18) = 0;
@@ -33,6 +33,7 @@ void fn_1_1389D4(char* self, s32 value) {
         *(s32*)(self + 4 + i * 4) = 0;
     for (int i = 0; i < 0x40; i++)
         *(s32*)(self + 0x20 + i * 4) = -1;
+    return self;
 }
 
 void fn_1_138A30(void** self) {

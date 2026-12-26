@@ -6,7 +6,7 @@ extern "C" {
 extern char lbl_1_data_15D40[];
 extern float lbl_1_rodata_15E58;
 
-void fn_1_1061B0(char* self, int owner, float x, float y, float z) {
+void* fn_1_1061B0(char* self, int owner, float x, float y, float z) {
     float scale = lbl_1_rodata_15E58;
     *(void**)self = lbl_1_data_15D40;
     *(int*)(self + 4) = owner;
@@ -17,5 +17,6 @@ void fn_1_1061B0(char* self, int owner, float x, float y, float z) {
     *(float*)(self + 0x18) = x;
     *(int*)(self + 0x1C) = 1;
     *(int*)(self + 0x20) = 0;
+    return self;
 }
 }

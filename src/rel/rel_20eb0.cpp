@@ -8,9 +8,9 @@
 
 extern "C" extern char lbl_1_bss_7178[];
 
-extern "C" void fn_1_20EB0(char* self) {
+extern "C" int fn_1_20EB0(char* self) {
     void* object = *(void**)self;
     void* singleton = *(void**)lbl_1_bss_7178;
     void* table = *(void**)((char*)singleton + 4);
-    ((void (*)(void*, void*))((void**)table)[0x34 / 4])((char*)singleton + 4, object);
+    return ((int (*)(void*, void*))((void**)table)[0x34 / 4])((char*)singleton + 4, object);
 }

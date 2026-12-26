@@ -21,7 +21,7 @@ extern char lbl_1_rodata_182D0[];
 
 extern "C" {
 void fn_1_244568(void* arg0, void* arg1);
-void fn_1_244918(void* arg0);
+void* fn_1_244918(void* arg0);
 void* fn_1_236D64(int size, int align);
 void fn_1_255FD4(void* a, void* b);
 void fn_1_2417E0(void* a, void* b);
@@ -138,7 +138,7 @@ extern "C" void fn_1_244568(void* arg0_, void* arg1) {
     fn_1_2528AC(buf24, -1);
 }
 
-extern "C" void fn_1_244918(void* arg0_) {
+extern "C" void* fn_1_244918(void* arg0_) {
     char* arg0 = (char*)arg0_;
     *(s32*)(arg0 + 0x00) = 0;
     *(s32*)(arg0 + 0x04) = 0;
@@ -149,4 +149,5 @@ extern "C" void fn_1_244918(void* arg0_) {
     *(s32*)(arg0 + 0x18) = 0;
     *(s32*)(arg0 + 0x1C) = 0;
     *(s32*)(arg0 + 0x20) = 0;
+    return arg0_;
 }

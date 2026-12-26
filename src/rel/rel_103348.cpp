@@ -7,12 +7,12 @@ typedef short s16;
 typedef int s32;
 
 extern "C" {
-void fn_1_106E48(void* bank, s16 voice);
+s32 fn_1_106E48(void* bank, s16 voice);
 
-void fn_1_103348(char* self, s32 handle) {
+s32 fn_1_103348(char* self, s32 handle) {
     s16 bank = (s16)(handle >> 16);
     s16 voice = (s16)handle;
     void** banks = *(void***)(self + 0x2AC);
-    fn_1_106E48(banks[bank], voice);
+    return fn_1_106E48(banks[bank], voice);
 }
 } // extern "C"

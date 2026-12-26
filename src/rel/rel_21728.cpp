@@ -44,7 +44,7 @@ extern "C" u64 fn_1_21728(InputSlots* self, s32 slot) {
         case 1: count1++; break;
         }
     }
-    return ((u64)(u32)count1 << 32) | (u32)count0;
+    return ((u64)(u32)count0 << 32) | (u32)count1;
 }
 
 extern "C" s32 fn_1_21870(InputSlots* self, s32 slot);

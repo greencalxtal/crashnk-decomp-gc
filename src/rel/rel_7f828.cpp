@@ -12,9 +12,9 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_868E0(void* arg);
+unsigned char fn_1_868E0(void* arg);
 
-void fn_1_7F828(void* self) {
-    fn_1_868E0(*(void**)((char*)self + 0x14));
+unsigned char fn_1_7F828(void* self) {
+    return fn_1_868E0(*(void**)((char*)self + 0x14));
 }
 }

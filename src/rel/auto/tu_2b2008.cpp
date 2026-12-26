@@ -19,7 +19,7 @@ typedef unsigned int u32;
 extern "C" {
 double floor(double);
 void *fn_1_2B2008(void *out, void *in, void *p);
-void fn_1_2B22E0(void *unused, void *in, void *out, float f3);
+void fn_1_2B22E0(void *unused, void *in, void *out, float f1, float f2, float f3);
 void fn_1_2B19C8(void *w, s32 v);
 void fn_1_2B12FC(void *w, s32 v);
 void fn_1_2B1928(void *w, s32 tag);
@@ -168,10 +168,13 @@ void *fn_1_2B2008(void *out, void *in, void *p) {
 }
 
 // Scale record from the node's bounds: 65536 * 254 / max extent.
-void fn_1_2B22E0(void *unused, void *in, void *out, float f3) {
+// f1 and f2 are placeholders so that f3 is the third float argument, as in retail.
+void fn_1_2B22E0(void *unused, void *in, void *out, float f1, float f2, float f3) {
     float m = 0.0f;
     float d;
     (void)unused;
+    (void)f1;
+    (void)f2;
 
     F(out, 0) = F(in, 0xc);
     F(out, 4) = F(in, 0x14);

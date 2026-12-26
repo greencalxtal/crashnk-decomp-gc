@@ -8,9 +8,9 @@
 
 extern "C" void fn_801672C8(void* object);
 
-extern "C" void fn_1_AD170(char* self) {
+extern "C" unsigned char fn_1_AD170(char* self) {
     fn_801672C8(*(void**)self);
     void** object = *(void***)(self + 0x4);
     void** vtable = (void**)object[0];
-    ((void (*)(void*))vtable[0xA0 / 4])(object);
+    return ((unsigned char (*)(void*))vtable[0xA0 / 4])(object);
 }

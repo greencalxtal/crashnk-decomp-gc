@@ -36,7 +36,7 @@ typedef void (*SlotCFn)(void* self, void* rec, f32 a, f32 b,
 
 extern "C" {
 s32 fn_1_28D758(void* arg0, void* arg1);
-void fn_1_28DA10(void* arg0, void* arg1, f32 farg0);
+void fn_1_28DA10(void* arg0, void* arg1, f32 unused_f1, f32 farg0);
 void fn_1_28DA5C(void* arg0, f32 farg0);
 void fn_1_28EE64(void* obj);
 void fn_1_2F1884(f32* out, void* src);
@@ -162,7 +162,8 @@ extern "C" s32 fn_1_28D758(void* arg0_, void* arg1_) {
     }
 }
 
-extern "C" void fn_1_28DA10(void* arg0_, void* arg1_, f32 farg0) {
+extern "C" void fn_1_28DA10(void* arg0_, void* arg1_, f32 unused_f1, f32 farg0) {
+    (void)unused_f1;
     char* arg0 = (char*)arg0_;
     char* arg1 = (char*)arg1_;
     char* mesh = *(char**)(arg1 + 0x1E0);

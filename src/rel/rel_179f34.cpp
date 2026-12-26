@@ -138,7 +138,7 @@ struct FreeObj {
 
 extern "C" void fn_80006E00(void* obj);
 
-extern "C" void fn_1_17A134(TableObj* obj, void* owner, TableInner* inner, s32 total) {
+extern "C" void* fn_1_17A134(TableObj* obj, void* owner, TableInner* inner, s32 total) {
     obj->owner = owner;
     obj->inner = inner;
     obj->width = inner->width;
@@ -149,6 +149,7 @@ extern "C" void fn_1_17A134(TableObj* obj, void* owner, TableInner* inner, s32 t
     s32 bytes = count * 0xC + 0xC;
     obj->f08 = total - bytes;
     obj->f14 = (char*)inner + bytes;
+    return obj;
 }
 
 extern "C" FreeObj* fn_1_17A188(FreeObj* obj, short flag) {

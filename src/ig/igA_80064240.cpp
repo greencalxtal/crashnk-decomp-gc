@@ -86,22 +86,22 @@ extern "C" void fn_80064240() {
     fn_80056738(reg, base + 0x8C, base + 0xA0, base + 0xB4, idx);
 }
 
-extern "C" void fn_800643C8(char* fmt, ...) {
+extern "C" igS32 fn_800643C8(char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    fn_800646C0(4, fmt, ap);
+    return fn_800646C0(4, fmt, ap);
 }
 
-extern "C" void fn_80064468(char* fmt, ...) {
+extern "C" igS32 fn_80064468(char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    fn_800646C0(1, fmt, ap);
+    return fn_800646C0(1, fmt, ap);
 }
 
-extern "C" void fn_80064508(char* fmt, ...) {
+extern "C" igS32 fn_80064508(char* fmt, ...) {
     va_list ap;
     va_start(ap, fmt);
-    fn_800646C0(2, fmt, ap);
+    return fn_800646C0(2, fmt, ap);
 }
 
 extern "C" igS32 fn_800645A8(igS32 id, char* message) {

@@ -12,9 +12,10 @@ typedef unsigned char u8;
 typedef unsigned long u32;
 
 extern "C" {
-void fn_1_178AA4(u8* self, u32 owner) {
+void* fn_1_178AA4(u8* self, u32 owner) {
     *(u32*)self = owner;
     *(u32*)(self + 0x204) = 0;
     *(u32*)(self + 0x208) = 0;
+    return self;
 }
 }

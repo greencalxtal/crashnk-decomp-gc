@@ -20,10 +20,11 @@ struct Obj {
 extern "C" void* lbl_1_data_23E8[];
 extern "C" void* lbl_1_data_25D8[];
 
-extern "C" void fn_1_1E0C0(Obj* self, u32 arg) {
+extern "C" void* fn_1_1E0C0(Obj* self, u32 arg) {
     self->f0 = arg;
     self->f4 = lbl_1_data_23E8;
     self->f8 = 0;
     self->f4 = lbl_1_data_25D8;
     self->b10 = 1;
+    return self;
 }

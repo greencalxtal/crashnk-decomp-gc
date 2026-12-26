@@ -64,8 +64,8 @@ extern "C" void fn_1_AD258(void* self) {
         void* bane;
         void* slots[5];
         u32 flags = 0;
-        f32 fx;
-        f32 fy;
+        f32 height;
+        f32 width;
         u8 sF2, sF1, sF0;
         s32 s25, s24, s23, s22, s21, s20, s19, s18;
         float v[4];
@@ -76,8 +76,8 @@ extern "C" void fn_1_AD258(void* self) {
         GXSetDispCopyDst((u16)S32(self, 0xC), (u16)S32(self, 0x10));
         scene = (void*)((void* (*)(void*))VFN(PTR(self, 4), 0x8C))(PTR(self, 4));
 
-        fx = (f32)(u32)S32(lbl_1_bss_4604, 0x38);
-        fy = (f32)(u32)S32(lbl_1_bss_4604, 0x34);
+        height = (f32)S32(lbl_1_bss_4604, 0x38);
+        width = (f32)S32(lbl_1_bss_4604, 0x34);
         flags = 0;
         flags = 1;
         fade = fn_800DE390(0);
@@ -96,7 +96,7 @@ extern "C" void fn_1_AD258(void* self) {
         ((void (*)(void*, s32, float*, f32, f32))VFN(fade, 0x9C))(
             fade, 0, v, v[3], 1.0f);
 
-        v[0] = fx;
+        v[0] = width;
         v[1] = lbl_1_rodata_15034;
         v[2] = lbl_1_rodata_15034;
         ((void (*)(void*, s32, float*))VFN(fade, 0x68))(fade, 1, v);
@@ -107,8 +107,8 @@ extern "C" void fn_1_AD258(void* self) {
         ((void (*)(void*, s32, float*, f32, f32))VFN(fade, 0x9C))(
             fade, 1, v, v[3], 1.0f);
 
-        v[0] = fy;
-        v[1] = lbl_1_rodata_15034;
+        v[0] = lbl_1_rodata_15034;
+        v[1] = height;
         v[2] = lbl_1_rodata_15034;
         ((void (*)(void*, s32, float*))VFN(fade, 0x68))(fade, 2, v);
         v[0] = lbl_1_rodata_15034;
@@ -118,8 +118,8 @@ extern "C" void fn_1_AD258(void* self) {
         ((void (*)(void*, s32, float*, f32, f32))VFN(fade, 0x9C))(
             fade, 2, v, v[3], 1.0f);
 
-        v[0] = fx;
-        v[1] = fy;
+        v[0] = width;
+        v[1] = height;
         v[2] = lbl_1_rodata_15034;
         ((void (*)(void*, s32, float*))VFN(fade, 0x68))(fade, 3, v);
         v[0] = lbl_1_rodata_15034;
@@ -130,7 +130,7 @@ extern "C" void fn_1_AD258(void* self) {
             fade, 3, v, v[3], 1.0f);
 
         fn_800A66FC(m);
-        fn_800A786C(m, lbl_1_rodata_15034, fy, fx, lbl_1_rodata_15034,
+        fn_800A786C(m, lbl_1_rodata_15034, width, height, lbl_1_rodata_15034,
                     lbl_1_rodata_15034, 1.0f);
         ((void (*)(void*, s32, void*))VFN(scene, 0x31C))(scene, 0, m);
         ((void (*)(void*, s32, void*))VFN(scene, 0x31C))(scene, 1,
@@ -195,8 +195,8 @@ extern "C" void fn_1_AD258(void* self) {
                 slots[i], &flags, fn_80147C6C(bane, p, masked) * 3, 1, scene);
             fn_1_1E4830(bane, slots[i], p, -1, -1, lbl_802399F0);
             fn_800A66FC(m);
-            v[0] = (f32)(u32)(((s32)S32(self, 0xC)) / 2);
-            v[1] = (f32)(u32)(i * 0x14 + 0xBE);
+            v[0] = (f32)(S32(self, 0xC) / 2);
+            v[1] = (f32)(i * 0x14 + 0xBE);
             v[2] = lbl_1_rodata_15034;
             fn_800A6EE0(m, v);
             ((void (*)(void*, s32, void*))VFN(scene, 0x31C))(scene, 1, m);

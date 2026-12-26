@@ -19,7 +19,7 @@ extern "C" u8 lbl_1_data_1D70[];
 extern "C" u8 lbl_1_data_1D54[];
 extern "C" u8 lbl_1_data_39C8[];
 
-extern "C" void fn_1_353B0(void* obj, s32 arg) {
+extern "C" void* fn_1_353B0(void* obj, s32 arg) {
     W(obj, 0x0) = arg;
     P(obj, 0x4) = lbl_1_data_1D70;
     H(obj, 0x8) = 0x12;
@@ -28,4 +28,5 @@ extern "C" void fn_1_353B0(void* obj, s32 arg) {
     void* g = lbl_1_bss_27C0;
     W(obj, 0xC) = W(g, 0x54);
     W(obj, 0x10) = W(g, 0x58);
+    return obj;
 }

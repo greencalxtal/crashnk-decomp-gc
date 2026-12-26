@@ -56,13 +56,14 @@ void fn_1_AE978(List* list, int arg) {
     }
 }
 
-void fn_1_AE9D4(List* list, void* a, Node* b) {
+void* fn_1_AE9D4(List* list, void* a, Node* b) {
     list->field0 = a;
     list->first = b;
     *(void**)((char*)list + 0x8) = 0;
     *(void**)((char*)list + 0xC) = 0;
     *(void**)((char*)list + 0x10) = 0;
     *(void**)((char*)list + 0x14) = 0;
+    return list;
 }
 
 }

@@ -22,7 +22,7 @@ extern "C" void fn_8001CC80(void* self, igS32 value) {
     }
 }
 
-extern "C" void fn_8001CCF4(void* self) {
+extern "C" void* fn_8001CCF4(void* self) {
     char* p = (char*)self;
     *(igU32*)(p + 0x394) = 0;
     *(igU32*)(p + 0x398) = 0;
@@ -68,4 +68,5 @@ extern "C" void fn_8001CCF4(void* self) {
     *(igU32*)(p + 0x390) = 0;
     *(igU32*)(p + 0x4C) = 0;
     *(igU32*)(p + 0x6C) = 0;
+    return self;
 }

@@ -278,6 +278,7 @@ IGB_MAGIC = bytes.fromhex("dafa0000")
 STRUCTS = [
     (0x801EB8E0, 0x801EB9A0, "16H160B"),    # CRI video: clip words, then scan and quantiser tables
     (0x80208370, 0x80208500, "3I4BI"),      # igImage formats: TblRec[]
+    (0x80212A58, 0x80212CD4, "3I4BI" * 31 + "4I"),  # TexFormatInfo[31], then four words
     (0x8022C244, 0x8022C314, "3I4B"),       # GXDefaultVATList: GXVtxAttrFmtList[]
     (0x8022C490, 0x8022C9B8, "I7H2xI36B"),  # the SDK's GXRenderModeObj tables
 ]

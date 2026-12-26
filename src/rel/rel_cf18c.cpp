@@ -28,12 +28,13 @@ extern char lbl_1_data_CD54[];
 extern char lbl_1_data_CD70[];
 extern char lbl_1_data_11DF0[];
 
-void fn_1_CF18C(Obj* self, void* a, u16 b) {
+void* fn_1_CF18C(Obj* self, void* a, u16 b) {
     self->unk0 = a;
     self->unk4 = lbl_1_data_CD70;
     self->unk8 = b;
     self->unk4 = lbl_1_data_CD54;
     self->unk1C = 0;
     self->unk4 = lbl_1_data_11DF0;
+    return self;
 }
 }

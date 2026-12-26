@@ -18,10 +18,11 @@ extern "C" {
 extern char lbl_1_data_2738[];
 extern char lbl_1_data_2778[];
 
-void fn_1_21D30(void* self) {
+void* fn_1_21D30(void* self) {
     *(void**)self = lbl_1_data_2738;
     *((unsigned char*)self + 4) = 1;
     *(void**)self = lbl_1_data_2778;
     *(unsigned int*)((char*)self + 0x28) = 0;
+    return self;
 }
 }

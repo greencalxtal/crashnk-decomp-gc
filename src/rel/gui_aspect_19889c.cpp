@@ -17,14 +17,14 @@ struct TwinRefObj {
 
 extern "C" TwinRefObj* lbl_1_bss_4A4EC;
 
-extern "C" void fn_800561D8(void* a, void* b);
+extern "C" void* fn_800561D8(void* a, void* b);
 extern "C" void fn_1_1989C0();
 
 extern "C" TwinRefObj* fn_1_19889C() {
     return lbl_1_bss_4A4EC;
 }
 
-extern "C" void fn_1_1988AC(void* p) {
+extern "C" void* fn_1_1988AC(void* p) {
     fn_1_1989C0();
-    fn_800561D8(lbl_1_bss_4A4EC, p);
+    return fn_800561D8(lbl_1_bss_4A4EC, p);
 }

@@ -299,7 +299,7 @@ void fn_800566BC(void* meta, const char* name, int n);
 void fn_80056738(void* meta, const char* a, const char* b, const char* c, s32 idx);
 u8* fn_80056674(void* meta, s32 idx);
 void fn_800565F4(void* meta, s32 idx, void* obj);
-void fn_800561D8(void* meta, s32 arg);
+void* fn_800561D8(void* meta, s32 arg);
 u32 fn_800575B0(u32 x);
 void* fn_8005A4DC(u32 a, int n);
 void fn_8006D7D4();
@@ -365,9 +365,9 @@ void fn_1_1D55DC(void* meta) {
     fn_80056738(m, str + 0x54, str + 0x58, str + 0x5C, idx);
 }
 
-void fn_1_1D5654(s32 arg) {
+void* fn_1_1D5654(s32 arg) {
     fn_1_1D5714();
-    fn_800561D8(lbl_1_bss_531EC, arg);
+    return fn_800561D8(lbl_1_bss_531EC, arg);
 }
 
 INSTANTIATE(fn_1_1D5694, Cls4)

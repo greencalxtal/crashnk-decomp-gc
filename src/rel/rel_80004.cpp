@@ -10,9 +10,9 @@
 
 #pragma force_active on
 
-extern "C" void fn_1_89108(void*);
+extern "C" char* fn_1_89108(void*, int, int, int);
 
 // const: the load is scheduled before the LR store, as in retail.
-extern "C" void fn_1_80004(const void* self) {
-    fn_1_89108(*(void**)((char*)self + 56));
+extern "C" char* fn_1_80004(const void* self, int kind, int sub, int idx) {
+    return fn_1_89108(*(void**)((char*)self + 56), kind, sub, idx);
 }

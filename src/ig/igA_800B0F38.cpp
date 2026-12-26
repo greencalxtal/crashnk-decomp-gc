@@ -29,20 +29,20 @@ static inline void* slot4C(VObj* o) {
     return ((igObjectVt0*)o)->v0x04C();
 }
 
-extern "C" void fn_800B0F38(VObj* self, void* arg) {
+extern "C" void* fn_800B0F38(VObj* self, void* arg) {
     slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0B7C())(self, arg);
+    return ((void* (*)(VObj*, void*))fn_800B0B7C())(self, arg);
 }
 
-extern "C" void fn_800B0F94(VObj* self, VObj* other) {
+extern "C" void* fn_800B0F94(VObj* self, VObj* other) {
     void* a = slot4C(other);
     void* b = slot4C(self);
-    ((void (*)(VObj*, VObj*))fn_800B0AD4(b, a))(self, other);
+    return ((void* (*)(VObj*, VObj*))fn_800B0AD4(b, a))(self, other);
 }
 
-extern "C" void fn_800B1010(VObj* self, void* arg) {
+extern "C" void* fn_800B1010(VObj* self, void* arg) {
     slot4C(self);
-    ((void (*)(VObj*, void*))fn_800B0B5C())(self, arg);
+    return ((void* (*)(VObj*, void*))fn_800B0B5C())(self, arg);
 }
 
 extern "C" void fn_800B106C(VObj* self, VObj* other) {

@@ -82,6 +82,7 @@ cmake --build build/port-vita -j
 | `src/main.cpp` | engine-core bring-up: staged init that reports how far it gets |
 | `src/msl_heap.cpp` | the MSL heap entry point (`fn_80073644` = retail malloc) mapped to the host libc; `free` is the host symbol already |
 | `src/dvd_host.cpp` | the `DVD*` calls over an extracted tree (`PORT_DISC_ROOT`, default the current directory; see Assets); synchronous reads only |
+| `src/audio_host.cpp` | silent AI, MIX and AX: voices can be taken and set, nothing plays |
 | `src/gx_host.cpp`, `include/port_fifo.h` | the hardware behind the game's GX library: the command FIFO, the draw-done and token interrupts, the feed to VGX (see Graphics) |
 | `src/arena_host.cpp` | `fn_8001B618`, the core of the engine's arena allocator, on host memory |
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
@@ -208,12 +209,14 @@ No stage hits a stub today (`--survey`, ARM).
 `--boot` runs the game's real entry point instead of the stages: `fn_1_8`, which
 calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it with
 `--survey` to go past stubs, and with `--frames N` to stop after N video retraces
-(without it the run does not end). On ARM (2026-12-26) it reaches the main loop: it creates the display and the renderer, opens `assets.gfc`, reads
-and decompresses the configuration `.csv` files from `assets.gob`, and goes
-through the audio start against `AX*`/`MIX*` stubs. The game's one extra thread is
-not created (`OSCreateThread`, from `fn_8003E4EC`). It then loads the
-menu scripts, dictionaries and images, and draws and presents frames until the limit.
-No picture has been looked at yet: VGX runs with its null back end.
+(without it the run does not end). On ARM (2026-12-26) it reaches the main loop: it
+creates the display and the renderer, opens `assets.gfc`, reads and decompresses
+the configuration `.csv` files from `assets.gob`, and starts the audio, which is
+silent (`src/audio_host.cpp`). The game's one extra thread is not created
+(`OSCreateThread`, from `fn_8003E4EC`). It then loads the menu scripts,
+dictionaries and images, and draws and presents frames until the limit. With the
+GL back end the first logo of the intro (`ui/introdsc.dat`) looks right; the
+intro stays on it (state 11, `src/rel/rel_12a0.cpp`).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -306,11 +309,30 @@ cmake -S port -B build/port-arm ... -DPORT_VGX_DIR=/path/to/galaxy-vita/platform
 
 Without `PORT_VGX_DIR` the stream is dropped and draws complete at once. With it,
 VGX runs with its **null back end**: it decodes every command but draws nothing.
-The GL back end is the next step. The first survey stage, `gx-fifo`, checks the
+The first survey stage, `gx-fifo`, checks the
 library and the stream.
 
-Unverified: whether the engine's texture conversion leaves big-endian GX tiles
-on a little-endian host, as VGX expects.
+To get pictures, add `-DPORT_GL=ON`: VGX then draws with OpenGL ES through EGL,
+without a window (Mesa's software renderer is enough). `PORT_KHR_INCLUDE` and
+`PORT_GL_LIBDIR` point at the headers and libraries when they are not installed;
+for ARM, unpack Debian's armhf Mesa packages in a directory and pass that
+directory to `qemu-arm -L`.
+
+```sh
+EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 GXV_FIX_LINES=1 \
+PORT_DISC_ROOT=$PWD/build/assets PORT_GX_DUMP=/tmp/f PORT_GX_DUMP_EVERY=50 \
+  qemu-arm -L build/armhf-root build/port-arm/crashnk_port --boot --frames 300
+```
+
+`PORT_GX_DUMP` writes a frame every `PORT_GX_DUMP_EVERY` as `<prefix>NNNNN.ppm`
+(game art: keep them out of the repository). `GXV_TRACE=<frame>` prints that
+frame's draws.
+
+Palettes are swapped to big-endian when they are built (`palette-endian` shim).
+Vertex colours stay host words: CMake builds a patched copy of `vgx_state.cpp`.
+
+The engine's texture conversion leaves big-endian GX tiles for CI8, checked on the
+first logo. The other formats have not been looked at.
 
 ## Hazards for the next steps
 

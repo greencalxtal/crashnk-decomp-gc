@@ -114,7 +114,7 @@ void* fn_1_136A10(u32 pool, s32 flag);
 void* fn_1_1FCDDC(void* obj);
 void fn_1_1E92BC(void* obj, MixStruct* m, s32 a);
 void fn_1_1E92FC(void* obj, MixStruct* m, s32 a);
-void fn_1_1E7AFC(f32* a, f32* b, s32* c);
+void fn_1_1E7AFC(void* self, f32* a, f32* b, void* display);
 void fn_1_1E7568(void* obj, void* a, void* b, s32 zero);
 void fn_1_1E933C(void* obj, s32 a);
 double sin(double x);
@@ -303,7 +303,6 @@ extern "C" void fn_1_1FF1F4(s32 arg1unused, s32 idx, f32* vec3, Arg4Obj* arg4, A
                             f32 farg0, f32 farg1, f32 farg2, f32 farg3, f32 farg4,
                             void* sarg1, void* sarg2, f32 sarg3) {
     (void)arg1unused;
-    (void)sarg1;
     (void)sarg2;
     (void)sarg3;
     f32* var29 = (f32*)((u8*)arg4->arr10 + (s32)arg4->stride14 * idx * 0x10);
@@ -315,7 +314,7 @@ extern "C" void fn_1_1FF1F4(s32 arg1unused, s32 idx, f32* vec3, Arg4Obj* arg4, A
     f32 sp18v[2];
     f32 sp10v[2];
     if (lbl_1_bss_56B98 != 0) {
-        fn_1_1E7AFC(&sp18v[0], &sp10v[0], (s32*)arg6);
+        fn_1_1E7AFC((void*)lbl_1_bss_56B98, &sp18v[0], &sp10v[0], sarg1);
     } else {
         sp18v[0] = 0.0f;
         sp18v[1] = 0.0f;

@@ -57,8 +57,8 @@ struct RefObj {
 
 extern "C" s32 fn_1_1B9AE4(List* list, Entry* item, u32 id, u8 flag, void* unused);
 
-extern "C" void fn_1_1B9A90(Entry* arg0, u32 arg1, u8 arg2) {
-    fn_1_1B9AE4(lbl_1_bss_4DA90, arg0, arg1, arg2, arg0);
+extern "C" s32 fn_1_1B9A90(Entry* arg0, u32 arg1, u8 arg2) {
+    return fn_1_1B9AE4(lbl_1_bss_4DA90, arg0, arg1, arg2, arg0);
 }
 
 extern "C" void fn_1_1B9ACC() {

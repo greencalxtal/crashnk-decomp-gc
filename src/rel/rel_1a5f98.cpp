@@ -12,7 +12,7 @@ extern char lbl_1_data_24C00[];
 extern char lbl_1_data_24B90[];
 extern float lbl_1_rodata_17098;
 
-void fn_1_1A5F98(char* self) {
+void* fn_1_1A5F98(char* self) {
     float f = lbl_1_rodata_17098;
     *(void**)self = lbl_1_data_24810;
     *(int*)(self + 0x04) = 0;
@@ -59,5 +59,6 @@ void fn_1_1A5F98(char* self) {
     *(int*)(self + 0x64) = -0x7BA;
     *(int*)(self + 0x6C) = -0x7BA;
     *(int*)(self + 0x74) = -0x7BA;
+    return self;
 }
 }

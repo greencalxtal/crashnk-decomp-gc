@@ -14,10 +14,11 @@ struct ${name}_obj {
 extern "C" void* ${s1}[];
 extern "C" void* ${s2}[];
 
-extern "C" void ${name}(${name}_obj* self, u32 arg) {
+extern "C" void* ${name}(${name}_obj* self, u32 arg) {
     self->f0 = arg;
     self->f4 = ${s1};
     self->f8 = 0;
     self->f4 = ${s2};
     self->b10 = 1;
+    return self;
 }

@@ -34,7 +34,8 @@ struct NodeRef {
     friend u8 operator!=(const NodeRef& a, const NodeRef& b) { return a.node != b.node; }
 };
 
-extern "C" NodeRef fn_1_1B804(List* list);   // end of list
+extern "C" void fn_1_1B804(void** dst, List* src);   // end of list
+static inline NodeRef ListEnd(List* list) { NodeRef end; fn_1_1B804((void**)&end.node, list); return end; }
 
 // Same iterator source as the matched fn_1_57228 (rel_564b4.cpp): the u8 layer
 // around the comparisons and the base class are what mwcc needs.
@@ -55,7 +56,7 @@ struct Iterator : ListIt {
 
     void next(u32 filterMask, u8 filterType) {
         cur.node = cur.node->next;
-        while (Test(cur != fn_1_1B804(list))) {
+        while (Test(cur != ListEnd(list))) {
             Item* object = (Item*)cur.node->obj;
             if (filterMask == 0xFFFFFFFF || (filterMask & object->flags) ||
                 filterType == object->type) {
@@ -81,7 +82,7 @@ extern "C" void fn_1_5A830(void* self) {
     it = fn_1_4E498(g, 8, 0xFF);
     u8 type = it.type;
     u32 mask = it.mask;
-    while (!Test(it.cur == fn_1_1B804(it.list))) {
+    while (!Test(it.cur == ListEnd(it.list))) {
         Item* o = it.cur.node->obj;
         if (*(s32*)B(o, 0x14) == 0xE) {
             void* sub = *(void**)B(o, 8);

@@ -8,10 +8,10 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" void fn_1_198EE0();
-extern "C" void fn_800561D8(void* a, void* b);
+extern "C" void* fn_800561D8(void* a, void* b);
 extern "C" void* lbl_1_bss_4AA0C;
 
-extern "C" void fn_1_198C6C(void* p) {
+extern "C" void* fn_1_198C6C(void* p) {
     fn_1_198EE0();
-    fn_800561D8(lbl_1_bss_4AA0C, p);
+    return fn_800561D8(lbl_1_bss_4AA0C, p);
 }

@@ -18,11 +18,12 @@ struct Ev {
     u32 w10;          // 0x10
 };
 
-extern "C" void fn_1_2A1E0(Ev* self, void* allocator) {
+extern "C" void* fn_1_2A1E0(Ev* self, void* allocator) {
     self->allocator = allocator;
     self->vtable = lbl_1_data_1D70;
     self->type = 3;
     self->vtable = lbl_1_data_1D54;
     self->vtable = lbl_1_data_3660;
     *((u8*)self + 0xc) = 0;
+    return self;
 }
