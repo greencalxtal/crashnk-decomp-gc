@@ -84,6 +84,7 @@ cmake --build build/port-vita -j
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
 | `tools/gen_data.py` | `.data`/`.rodata` objects from the user's `main.dol`/`main.rel`, big-endian converted, pointers relocated by symbol |
 | `tools/gen_stubs.py` | trap stubs for every undefined symbol, generated after compiling |
+| `tools/gc_assets.py` | lists, checks and extracts `assets.gfc`/`assets.gob` from the image into `build/assets/`; self-check in `tools/test_gc_assets.py` |
 
 Generated, under the build directory (`build/` is gitignored): `gen/sources.cmake`
 (the list), `gen/report.txt` (compiled / shimmed / pending / replaced),
@@ -214,12 +215,65 @@ code is not enough yet. The fifth pass loaded the game data the units reference
 directory, replaced the retail MSL heap with the host libc, and added the
 engine-context stage before the meta registry ones.
 
+## Assets (P2)
+
+```sh
+python3 port/tools/gc_assets.py [ISO] [--list]   # default image: as scripts/extract_iso.py
+python3 port/tools/test_gc_assets.py             # self-check on synthetic data
+```
+
+Checked on the retail image (2026-12-26): 2091 files, 136,301,962 bytes, 3684
+blocks, no error in any bound, size, path crc32, contents crc32 or block
+adler32. All 487 `.igb` files parse to the last byte. The container layout is in
+the docstring of `gc_assets.py`. `include/ig/ig_gfc.h` and the endianness note in
+`include/ig/ig_igb.h` predate this and are wrong for the GameCube files.
+
+**IGB files are little-endian on the GameCube too**: magic `0xFADA`, version
+`0x80000005`, the layout of the PS2 files. The GameCube engine swaps them while
+loading: `fn_80040F7C` compares the header magic in host order and sets the flag
+at `igIGBFile+0x94` only if it matches after swapping. On a little-endian host
+that flag stays 0, so **no IGB field needs swapping on PC or Vita**. Swapping
+them as well would corrupt them.
+
+| Data | Byte order | On a little-endian host |
+|---|---|---|
+| `assets.gfc` | big, all u32 (path text excepted) | swap |
+| `assets.gob` | frame tags and bytes only | nothing |
+| `.igb` header, tables, fields, pixels, vertices, indices | little | nothing |
+| `.dsp`, `.rcf`, `.gst`, `.dct`, `desc.dat`, `idesc.dat` | look big (first words only, unverified) | layouts still to find |
+| `.hke` | looks little (first words only, unverified) | still to check |
+
+A big-endian reader would swap by type: header and tables u32, struct field
+triplets u16, object fields by meta type. Element type is not enough for static
+data: blocks typed `Char`/`UnsignedChar` also hold float vertex arrays and u16
+index arrays, and `igStructMetaField` blocks need a layout per class.
+
+Differences from what the PS2 repository documents (its text only: there were no
+PS2 assets to compare):
+
+- Textures: `igImage` format 14 (1249 images) is DXT1 in the PC layout: linear
+  4x4 blocks, little-endian endpoints, first texel in the low bits. Format 34 (6
+  images, all in `gcn/gfx/hud/startsignal.igb`) is DXT1 in GameCube tile order
+  (8x8 texels, 2x2 blocks) with the same endpoint and index order, so it must be
+  untiled. Both were checked by rendering samples. Formats 5 (RGB888, 220), 7
+  (RGBA8888, 203) and 65536 (8-bit indexed, 317) are linear.
+- Unverified: format 1 (56 images, 8-bit, probably alpha or intensity), and the
+  nibble order and linearity of format 65537 (4-bit indexed, 89).
+- Vertices are `igVertexArray1_1` everywhere: one plain array per attribute.
+- The section the PS2 parser calls shader symbols holds memory pool names
+  (`ImageData`, `VertexData`, `VertexArrayData`); the last word of a data ref
+  indexes it, -1 for none.
+- 52 images use an older `igImage` with its slots shifted by one. Read fields
+  through the struct table of the file, never by fixed slot.
+- Padding holds uninitialised `0xCD` bytes; do not test it for zero.
+
 ## Hazards for the next steps
 
 - **Bitfields**: mwcc allocates from the most significant bit (big endian);
   g++ on little-endian hosts from the least. `igArenaBlock` (`ig_arena.h`) is
   self-consistent for memory the port allocates itself, wrong for any block read
-  from game data. Data loaded from disc needs swapping at load (P2) and
+  from game data. Big-endian data loaded from disc needs swapping at load (see
+  Assets; the IGB files are little-endian) and
   bitfield structs a reversed field order under `#ifdef PORT`.
 - **Virtual tables**: g++ (Itanium ABI) and mwcc lay vtables differently
   (mwcc: two header words, slot at `8 + 4 * n`). Source-level virtuals are fine;
