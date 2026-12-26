@@ -64,7 +64,7 @@ static void expect(bool ok, const char *msg)
 {
     if (!ok) {
         fprintf(stderr, "port: SELF-CHECK FAILED: %s\n", msg);
-        g_failed_check = 1;
+        g_failed_check++;
     }
 }
 

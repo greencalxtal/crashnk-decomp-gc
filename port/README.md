@@ -269,15 +269,26 @@ PS2 assets to compare):
 
 ## Hazards for the next steps
 
-- **Bitfields**: mwcc allocates from the most significant bit (big endian);
-  g++ on little-endian hosts from the least. `igArenaBlock` (`ig_arena.h`) is
-  self-consistent for memory the port allocates itself, wrong for any block read
-  from game data. Big-endian data loaded from disc needs swapping at load (see
-  Assets; the IGB files are little-endian) and
-  bitfield structs a reversed field order under `#ifdef PORT`.
-- **Virtual tables**: g++ (Itanium ABI) and mwcc lay vtables differently
-  (mwcc: two header words, slot at `8 + 4 * n`). Source-level virtuals are fine;
-  anything that indexes a vtable by offset, or reads one from data, is not.
+- **Bitfields**: mwcc allocates from the most significant bit, g++ on
+  little-endian hosts from the least. `gen_port.py` reverses the fields of each
+  word in the sources and headers it hands to the host compiler, so whole-word
+  masks agree and `src/` stays untouched. Big-endian data loaded from disc still
+  needs swapping at load (see Assets; the IGB files are little-endian).
+- **Bytes of a word**: code that reaches one byte of a wider field by address
+  sees the mirrored byte. The object reference word (+4: pool id in the top
+  byte, count in the low 23 bits) is handled by the `refcount-byte` shims; other
+  such accesses are not searched for.
+- **Virtual tables**: mwcc's slot n is at `8 + 4 * n` from the vptr, g++'s at
+  `4 * n`. `gen_port.py` adds the two dummy virtuals to every class that
+  introduces virtuals without `IG_MWCC_VT_HEADER()`. Not handled: about 70
+  classes, nearly all in the REL, with members before the first virtual (mwcc
+  puts the vptr after them, g++ at 0), and the mwcc flag argument of a virtual
+  destructor called by `delete`.
+- **Neighbouring data**: mwcc addresses data as one symbol plus an offset that
+  may pass its end. `gen_data.py` and `gen_stubs.py` emit each `.data` and
+  `.bss` section as one block with every label at its retail offset.
+- **Hardware addresses**: some engine code reads low memory directly (the bus
+  clock at `0x800000F8`), which is unmapped on the host.
 - **`this == 0` and signed wrap** are tolerated by the flags above, not by `-O2`
   without them.
 - **Pointers in loaded data** stay 4 bytes on an ILP32 host: `gen_data.py`
@@ -806,9 +817,18 @@ virtual call), stage 4 in `igObject::addRef` from `fn_80058CAC`, stage 5 in
 because stage 3 does not finish) and stage 7 at the null `lbl_1_bss_894`
 (stage 6) as before.
 
-The next real hazard is the data layout: `gen_data.py` emits one array per
-symbol and the linker packs them, so retail-relative order holds only while
-every symbol between two offsets is emitted. Code that does `base + 0xNN`
-across symbols (`fn_8006FF54` was one, now addressed through
-`lbl_801FD088` under `PORT`) breaks silently when a neighbour is missing; a
-layout-preserving generator or per-region blobs is the durable fix.
+## Verified here (2026-12-26): ARM survey after the layout fixes
+
+`--survey` under `qemu-arm`: stages 1 and 2 of 7 pass. Stage 5 counted as a pass
+until now because a second failed self-check was not noticed (`main.cpp`). But
+stage 3 now runs from the engine context through the meta registry and the
+thread objects to `fn_8001D3FC`, the platform start-up. The causes were all
+compiler layout differences, fixed in the generators (see Hazards): section
+contiguity, bitfield order, the pool id byte that overwrote the reference
+count, and the view classes that read their vtable two slots low.
+`src/os_host.cpp` provides the main thread and `OSInitSemaphore`.
+
+Stage 3 stops at the `0x800000F8` read in `fn_8003C9AC`, after the stubs
+`DVDInit`, `fn_8003935C`, `fn_800393BC` and `fn_8003965C`. Stages 4 and 5 then
+get a null meta object (cause not checked). Stage 6 jumps to a
+null function pointer reached from `fn_800566BC`; stage 7 needs stage 6.

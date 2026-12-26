@@ -72,9 +72,34 @@ def load_symbols_files():
     return info
 
 
-def alignment(addr):
-    """Natural alignment implied by a retail address (capped: enough for u64)."""
-    return min(addr & -addr, 16) if addr else 4
+def bss_regions(bss, info):
+    """One block per retail .bss section with the symbols as labels in it: mwcc
+    code addresses a unit's data as base symbol + offset, so neighbours must
+    keep their retail distance. REL addresses are section-relative (small)."""
+    spans = {}
+    for _, size, section, addr in info.values():
+        key = (section, addr >= 0x80000000)
+        lo, hi = spans.get(key, (addr, addr))
+        spans[key] = (min(lo, addr), max(hi, addr + max(size, 4)))
+    lines, blocks = [], {}
+    for name, _, section, addr in bss:
+        key = (section, addr >= 0x80000000)
+        lo, hi = spans[key]
+        lo &= ~31
+        if key not in blocks:
+            blocks[key] = f"port_bss_{len(blocks)}"
+            lines.append(f'char {blocks[key]}[{hi - lo}] '
+                         f'__attribute__((aligned(32), used, section(".bss.portbss")));')
+        lines.append(f'__asm__(".globl \\"{c_escape(name)}\\"\\n'
+                     f'.set \\"{c_escape(name)}\\", {blocks[key]} + 0x{addr - lo:X}");')
+    return lines
+
+
+def self_check():
+    info = {"a": ("object", 8, ".bss", 0x80000010), "b": ("object", 4, ".bss", 0x80000018),
+            "r": ("object", 4, ".bss", 0x10)}
+    out = bss_regions([("b", 4, ".bss", 0x80000018), ("r", 4, ".bss", 0x10)], info)
+    assert "port_bss_0[28]" in out[0] and "port_bss_0 + 0x18" in out[1] and "port_bss_1 + 0x10" in out[3], out
 
 
 def host_exports(cxx, arch):
@@ -153,6 +178,7 @@ def c_escape(s):
 
 
 def main():
+    self_check()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", required=True)
@@ -205,7 +231,7 @@ def main():
             fns.append(n)
         elif kind == "object":
             if section in (".bss", ".sbss", ".sbss2"):
-                bss.append((n, size, addr))
+                bss.append((n, size, section, addr))
             else:
                 datas.append((n, size))
         elif re.match(r"^(fn_|sub_)", n):
@@ -247,9 +273,7 @@ def main():
     out.append(f"const size_t port_data_stub_count = {len(datas)};")
     out.append("")
     out.append("/* .bss/.sbss: zero at start-up, so a plain definition is the real value. */")
-    for i, (n, size, addr) in enumerate(bss):
-        out.append(f'char port_bss_{i}[{max(size, 4)}] __asm__("{c_escape(n)}") '
-                   f'__attribute__((aligned({alignment(addr)}), used, section(".bss.portbss")));')
+    out += bss_regions(bss, info)
     Path(args.out).write_text("\n".join(out) + "\n")
 
     rep = [f"# stubs: {len(fns)} functions (trap), {len(datas)} data (PROT_NONE), {len(bss)} .bss (zero-filled)"]
@@ -263,7 +287,7 @@ def main():
     rep += [f"{n}\t{size or 4}" for n, size in datas]
     rep.append("")
     rep.append("## bss")
-    rep += [f"{n}\t{max(size, 4)}" for n, size, _ in bss]
+    rep += [f"{n}\t{max(size, 4)}" for n, size, *_ in bss]
     Path(args.report).write_text("\n".join(rep) + "\n")
     print(f"stubs: {len(fns)} functions, {len(datas)} data, {len(bss)} .bss" + (f" ({note})" if note else ""))
 
