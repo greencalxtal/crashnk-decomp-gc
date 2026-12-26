@@ -138,7 +138,121 @@ SHIMS = [
      '',
      'the host libc headers (force-included by the prelude) already declare these functions; '
      'the decompiled prototypes differ in return type or const-ness, which C++ rejects'),
+    ("refcount-byte", r"ig/ig(A_4f5f8|A_589a4|A_5a8b4|Meta_80058A78|Meta_80058B68)\.cpp$",
+     r'(\((?:igU8|Byte5)\*\)\(\(char\*\)|\(\(igU8\*\))((?:self|pool) \+ )([45])\)',
+     lambda m: f"{m[1]}{m[2]}{11 - int(m[3])})",
+     'the reference word at +4 holds the pool id in its top byte and the count in the low 23 bits; '
+     'the code reaches the top bytes by address, which is mirrored in the word on a little-endian host'),
+    ("refcount-byte-arena", r"ig/igArena_1abd0\.cpp$",
+     r'\*\(igU8\*\)&pool->_refCount',
+     '((igU8*)&pool->_refCount)[3]',
+     'same top byte of the reference word, reached through the member'),
 ]
+
+
+BITFIELD_WHY = ("mwcc allocates bitfields from the most significant bit, the little-endian hosts from "
+                "the least: reverse the fields of each word so masks on the whole word still agree")
+BITFIELD = r"[ \t]*(?:(?:volatile|const|unsigned|signed)[ \t]+)*\w+[ \t]*\w*[ \t]*:[ \t]*\d+[ \t]*;"
+FIELD_PARTS = re.compile(r"[ \t]*(.*?)[ \t]*(\w*)[ \t]*:[ \t]*(\d+)[ \t]*;")
+COMMENT = r"(?://[^\n]*|/\*(?:[^*]|\*(?!/))*\*/)"
+BITFIELD_RUN = re.compile(rf"(?m)^{BITFIELD}(?:(?:\s|{COMMENT})*{BITFIELD})*")
+
+
+def type_bits(typ):
+    if re.search(r"(8|char)$", typ):
+        return 8
+    return 16 if re.search(r"(16|short)$", typ) else 32
+
+
+def reverse_bitfields(text):
+    """Emit every run of bitfields in the bit order mwcc gives it."""
+    def run(m):
+        fields = []
+        for f in re.finditer(BITFIELD, re.sub(COMMENT, "", m[0])):
+            typ, name, width = FIELD_PARTS.match(f[0]).groups()
+            if typ in ("", "unsigned", "signed") and name in ("int", "char", "short"):
+                typ, name = f"{typ} {name}".strip(), ""
+            elif not typ:
+                typ, name = name, ""
+            if typ in ("case", "goto", "return", "public", "private", "protected"):
+                return m[0]
+            fields.append((typ, name, int(width)))
+        unit = max(type_bits(t) for t, _, _ in fields)
+        wide = next(t for t, _, _ in fields if type_bits(t) == unit)
+        out, word, used = [], [], 0
+        for f in fields + [None]:
+            if f:
+                word.insert(0, f)
+                used += f[2]
+            elif used:      # unused low bits of the last word
+                word.insert(0, (wide, "", unit - used))
+                used = unit
+            if used > unit:
+                raise ValueError(f"bitfield {f[1]} crosses a word: {m[0]}")
+            if used == unit:
+                out += [f"{t} {n} : {w};" for t, n, w in word]
+                word, used = [], 0
+        # one line per retail line, so that diagnostics keep their numbers
+        return " ".join(out) + "\n" * m[0].count("\n")
+    return BITFIELD_RUN.sub(run, text)
+
+
+VTABLE_WHY = ("mwcc's vptr points at the two header words of the vtable, the host's past them: a class that "
+              "introduces virtuals gets two dummy ones, so slot n is read at 8 + 4n of the retail table")
+VTABLE_DUMMIES = [f"virtual void _mwccHeader{n}() {{}}" for n in range(2)]
+CLASS_HEAD = re.compile(r"\b(?:class|struct)\s+\w+\s*\{")
+NOT_CODE = re.compile(rf"{COMMENT}|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*'")
+
+
+def vtable_headers(text):
+    """Add the dummy virtuals to each class without a base that lacks them.
+
+    shortcut: the host puts the vptr at 0 even when members precede the first
+    virtual (about 70 classes, nearly all in the REL), and a virtual destructor
+    called by `delete` gets no mwcc flag argument; fix when such a unit runs.
+    """
+    if "virtual" not in text:
+        return text
+    code = NOT_CODE.sub(lambda m: re.sub(r"[^\n]", " ", m[0]), text)   # same offsets
+    macros = re.findall(r"#[ \t]*define[ \t]+(\w+)[^\n]*\bvirtual\b", code)
+    virtual = re.compile(r"\b(?:" + "|".join(["virtual", *macros]) + r")\b")
+    adds = []
+    for m in CLASS_HEAD.finditer(code):
+        end, depth, own = m.end(), 1, []   # own: the body without nested braces
+        while depth and end < len(code):
+            depth += {"{": 1, "}": -1}.get(code[end], 0)
+            if depth == 1:
+                own.append(code[end])
+            end += 1
+        own = "".join(own)
+        first = virtual.search(own)
+        if first and not re.search(r"VT_HEADER|_portHeader|_mwcc_header|_twinHeader", own):
+            # the host gives a virtual destructor two slots; `delete` uses the second
+            dtor = re.match(r"virtual\s+~", own[first.start():])
+            adds.append((m.end(), " " + "; ".join(VTABLE_DUMMIES[:1 if dtor else 2]) + ";"))
+    for at, add in reversed(adds):
+        text = text[:at] + add + text[at:]
+    return text
+
+
+def fix_layout(text):
+    return vtable_headers(reverse_bitfields(text))
+
+
+def self_check():
+    got = reverse_bitfields("    u32 a : 24; /* x */\n    flagT b : 1;\n    u32 w; /* y */\n    u8 c : 1;\n    u8 d : 7;\n")
+    want = "u32  : 7; flagT b : 1; u32 a : 24;\n\n    u32 w; /* y */\nu8 d : 7; u8 c : 1;\n\n"
+    assert got == want, got
+    code = "    case 3:\n    default: x = a ? b : 1;\n"
+    assert reverse_bitfields(code) == code
+    two, one = (" " + "; ".join(VTABLE_DUMMIES[:n]) + ";" for n in (2, 1))
+    code = ("#define V(n) virtual void v##n();\nstruct A {%s V(0) };\nclass B {%s virtual ~B(); };\n"
+            "struct C : A { virtual void c(); };\nstruct D { struct E {%s virtual void e(); }; int d; };\n"
+            "struct F { TWIN_MWCC_VT_HEADER(); virtual void f(); }; // struct G { virtual\n")
+    assert vtable_headers(code % ("", "", "")) == code % (two, one, two), vtable_headers(code % ("", "", ""))
+    _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
+    got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
+    assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got
 
 
 def sh(cmd, **kw):
@@ -195,6 +309,11 @@ def apply_shims(path, gen):
         if re.search(applies, rel) and re.search(pat, text):
             text = re.sub(pat, repl, text)
             used.append(name)
+    for name, fix in (("bitfield-order", reverse_bitfields), ("vtable-header", vtable_headers)):
+        fixed = fix(text)
+        if fixed != text:
+            text = fixed
+            used.append(name)
     if not used:
         return path, used
     # keep the path under gen/ unique and readable
@@ -208,13 +327,32 @@ def apply_shims(path, gen):
 
 
 def make_overlay(inc):
-    inc.mkdir(parents=True, exist_ok=True)
+    """Links to the headers of OVERLAY; a header that needs fix_layout is a fixed copy."""
+    keep = set()
     for name in OVERLAY:
-        link = inc / name
+        if (inc / name).is_symlink():   # whole-directory links of older builds
+            (inc / name).unlink()
         target = ROOT / "include" / name
-        if link.is_symlink() or link.exists():
-            link.unlink()
-        link.symlink_to(target)
+        for src in sorted(target.rglob("*")) if target.is_dir() else [target]:
+            if not src.is_file():
+                continue
+            dest = inc / src.relative_to(ROOT / "include")
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            keep.add(dest)
+            text = src.read_text(errors="surrogateescape")
+            fixed = fix_layout(text)
+            body = f'#line 1 "{src}"\n' + fixed
+            if fixed == text:
+                if not (dest.is_symlink() and dest.readlink() == src):
+                    dest.unlink(missing_ok=True)
+                    dest.symlink_to(src)
+            elif dest.is_symlink() or not dest.exists() \
+                    or dest.read_text(errors="surrogateescape") != body:
+                dest.unlink(missing_ok=True)
+                dest.write_text(body, errors="surrogateescape")
+    for old in inc.rglob("*"):
+        if not old.is_dir() and old not in keep:
+            old.unlink()
 
 
 def probe_replaced(args):
@@ -243,6 +381,7 @@ EXTRA_DEFS = []
 
 def main():
     global EXTRA_DEFS
+    self_check()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True, help="build directory of the port")
     ap.add_argument("--cxx", default="g++")
@@ -324,7 +463,7 @@ def main():
         lines.append(f"- {d} ({len(files)} units, {passed} compile on the host): {why}")
     lines.append("")
     lines.append("## shims")
-    for name, applies, pat, repl, why in SHIMS:
+    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("vtable-header", VTABLE_WHY)]:
         users = [disp(o) for o, u in shimmed if name in u]
         lines.append(f"- {name}: {why}; {len(users)} units")
         lines.extend(f"    {u}" for u in users[:20])

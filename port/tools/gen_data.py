@@ -91,6 +91,14 @@ class DolImage:
             return None
         return -1
 
+    def region(self, sym):
+        """(base, size, file offset) of the section around a symbol; None for
+        bss, -1 for unmapped."""
+        for seg in self.segments:
+            if seg[0] <= sym.addr < seg[0] + seg[1]:
+                return seg
+        return self.locate(sym.addr)
+
     def mapped(self, addr):
         return self.locate(addr) != -1
 
@@ -152,6 +160,12 @@ class RelImage:
             return -1
         return None if is_bss else off + addr
 
+    def region(self, sym):
+        off = self.locate(sym.section, sym.addr)
+        if off is None or off == -1:
+            return off
+        return 0, self.sections[sym.section][1], self.sections[sym.section][0]
+
 
 # --- symbols ------------------------------------------------------------------
 
@@ -209,18 +223,6 @@ def infer_rel_symbol(name, table):
     return s
 
 
-def size_span(sym, siblings):
-    """Size for a symbol without one: up to the next symbol of its section."""
-    if sym.size:
-        return sym.size
-    i = bisect.bisect_right(siblings, (sym.addr, ""))
-    if i < len(siblings):
-        nxt = siblings[i][0]
-        if nxt > sym.addr:
-            return min(nxt - sym.addr, 0x10000)
-    return 4
-
-
 # --- code generation ------------------------------------------------------------
 
 class DataWriter:
@@ -244,43 +246,92 @@ class DataWriter:
         cid = self.target(name)
         return f"((uint32_t)(uintptr_t)({cid}" + (f" + 0x{delta:X}" if delta else "") + "))"
 
-    def emit(self, sym, raw, resolver):
+    def member(self, sym, raw, resolver):
+        """(C type, count, values) of one symbol's bytes."""
         width = sym.data_width()
         n = len(raw)
-        align = max(width, min(sym.addr & -sym.addr if sym.addr else width, 32))
-        if width == 1 or n < width:
-            vals = [f"0x{b:02X}" for b in raw]
-            typ = "uint8_t"
-            count = n
-        else:
-            count = n // width
-            vals = []
-            for i in range(count):
-                chunk = raw[i * width:(i + 1) * width]
-                v = int.from_bytes(chunk, "big")
-                if width == 4:
-                    tgt = resolver(v) if sym.section not in (".sdata2",) else None
-                    if tgt is not None:
-                        name, delta = tgt
-                        expr = self.pointer_expr(name, delta)
-                        if expr is not None:
-                            vals.append(expr)
-                            self.stats["ptr_words"] += 1
-                            continue
-                vals.append(f"0x{v:0{width * 2}X}")
-            typ = {2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}[width]
-        cid = f"gc_data_{self.stats['symbols']}"
-        arr = f"[{count}]" if count != 1 else ""
-        self.lines.append(f"{typ} {cid}{arr} __asm__(\"{sym.name}\") "
-                          f"__attribute__((aligned({align}))) = {{")
-        for i in range(0, len(vals), 8):
-            self.lines.append("    " + ", ".join(vals[i:i + 8]) + ",")
-        self.lines.append("};")
+        if width == 1 or n % width:
+            return "uint8_t", n, [f"0x{b:02X}" for b in raw]
+        text = string_words(raw) if width == 4 else set()
+        vals = []
+        for i in range(n // width):
+            chunk = raw[i * width:(i + 1) * width]
+            if i in text:   # characters keep their byte order on the host
+                vals.append(f"0x{int.from_bytes(chunk, sys.byteorder):08X}")
+                continue
+            v = int.from_bytes(chunk, "big")
+            tgt = resolver(v) if width == 4 and sym.section != ".sdata2" else None
+            expr = self.pointer_expr(*tgt) if tgt is not None else None
+            if expr is not None:
+                self.stats["ptr_words"] += 1
+            vals.append(expr or f"0x{v:0{width * 2}X}")
+        return {2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}[width], n // width, vals
+
+    def emit_region(self, cid, base, blob, syms, resolver):
+        """One section as a single object: mwcc code addresses a unit's data as
+        base symbol + offset, so neighbours must keep their retail distance."""
+        fields, inits = [], []
+
+        def add(sym, raw):
+            typ, count, vals = self.member(sym, raw, resolver)
+            fields.append(f"    {typ} m{len(fields)}[{count}];")
+            inits.append("    {" + ",\n     ".join(
+                ", ".join(vals[i:i + 8]) for i in range(0, len(vals), 8)) + "},")
+
+        pos = 0
+        for i, s in enumerate(syms):
+            start = s.addr - base
+            limit = syms[i + 1].addr - base if i + 1 < len(syms) else len(blob)
+            if start < pos:
+                continue    # a second name for the same address
+            if start > pos:
+                add(Sym("", s.module, s.section, base + pos, 0, "data:byte", False), blob[pos:start])
+            end = min(start + s.size, limit) if s.size else limit
+            if end > start:
+                add(s, blob[start:end])
+            pos = max(end, start)
+        if pos < len(blob):
+            add(Sym("", "", "", base + pos, 0, "data:byte", False), blob[pos:])
+        self.lines += ["struct __attribute__((packed)) " + cid + "_t {"] + fields + ["};",
+                       f"struct {cid}_t {cid} __attribute__((aligned(32))) = {{"] + inits + ["};"]
+        self.stats["bytes"] += len(blob)
+
+    def label(self, name, cid, offset):
+        self.lines.append(f'__asm__(".globl \\"{name}\\"\\n.set \\"{name}\\", {cid} + 0x{offset:X}");')
         self.stats["symbols"] += 1
-        self.stats["bytes"] += n
+
+
+def string_words(raw):
+    """Indices of the 32-bit words of a table that hold text.
+
+    shortcut: a guess from the bytes (NUL-terminated, zero-padded to a word;
+    under 4 characters only when it starts in lower case, 0x42480000 is 50.0f);
+    give the string its own symbol in symbols.txt if one is misread."""
+    words, i = set(), 0
+    while i + 4 <= len(raw):
+        end = raw.find(b"\0", i)
+        stop = (end + 4) & ~3
+        s = raw[i:end] if end >= 0 else b""
+        if (s and all(0x20 <= c < 0x7F for c in s) and not any(raw[end:stop])
+                and (len(s) >= 4 or (len(s) >= 2 and s[:1].islower()))):
+            words.update(range(i // 4, stop // 4))
+            i = stop
+        else:
+            i += 4
+    return words
+
+
+def self_check():
+    raw = b"igMetaField\0" + bytes.fromhex("801F9EF8" "42480000" "00000001") + b"id\0\0"
+    assert string_words(raw) == {0, 1, 2, 6}
+    w = DataWriter()
+    syms = [Sym("a", "dol", ".data", 0x100, 4, "", True), Sym("b", "dol", ".data", 0x108, 2, "data:string", True)]
+    w.emit_region("r", 0x100, bytes(range(1, 13)), syms, lambda v: None)
+    assert w.lines[1:5] == ["    uint32_t m0[1];", "    uint8_t m1[4];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
 
 
 def main():
+    self_check()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     ap.add_argument("--provided", required=True, help="names defined by the generated data")
@@ -387,6 +438,7 @@ def main():
     # 3. emit
     w = DataWriter(args.pointer_size)
     provided = []
+    regions = {}    # retail section -> C object that holds it
     skipped = {"bss (gen_stubs zero-fills)": [], "no symbol info": [],
                "no file bytes": [], "not data": []}
     # Pointer words are emitted as expressions naming their target symbol, so
@@ -406,47 +458,30 @@ def main():
         if s.section not in FILE_SECTIONS:
             skipped["not data"].append(n)
             continue
-        # a same-address symbol of the same section, for span inference
-        siblings = []
-        if s.module == "dol":
-            siblings = dol_syms
-        else:
-            siblings = rel_by_section.get(s.section, [])
-        size = size_span(s, siblings)
-        if s.module == "dol":
-            if dol is None:
-                skipped["no file bytes"].append(n)
-                continue
-            off = dol.locate(s.addr)
-            if off is None:
-                skipped["bss (gen_stubs zero-fills)"].append(n)
-                continue
-            if off < 0:
-                skipped["no file bytes"].append(n)
-                continue
-            raw = dol.blob[off:off + size]
-        else:
-            if rel is None:
-                skipped["no file bytes"].append(n)
-                continue
-            off = rel.locate(s.section, s.addr)
-            if off is None:
-                skipped["bss (gen_stubs zero-fills)"].append(n)
-                continue
-            if off < 0:
-                skipped["no file bytes"].append(n)
-                continue
-            raw = rel.blob[off:off + size]
-        if not raw:
+        image = dol if s.module == "dol" else rel
+        region = image.region(s) if image is not None else -1
+        if region is None:
+            skipped["bss (gen_stubs zero-fills)"].append(n)
+            continue
+        if region == -1:
             skipped["no file bytes"].append(n)
             continue
-        n_targets = len(w.targets)
-        w.emit(s, raw, resolver)
+        base, size, off = region
+        key = (s.module, base if s.module == "dol" else s.section)
+        if key not in regions:
+            regions[key] = cid = f"gc_region_{len(regions)}"
+            inside = sorted((x for x in table.values() if x.module == s.module
+                             and base <= x.addr < base + size
+                             and (s.module == "dol" or x.section == s.section)),
+                            key=lambda x: (x.addr, -x.size))
+            n_targets = len(w.targets)
+            w.emit_region(cid, base, image.blob[off:off + size], inside, resolver)
+            for target in list(w.targets)[n_targets:]:
+                if target not in queued and target not in defined:
+                    queued.add(target)
+                    pending.append(target)
+        w.label(n, regions[key], s.addr - base)
         provided.append(n)
-        for target in list(w.targets)[n_targets:]:
-            if target not in queued:
-                queued.add(target)
-                pending.append(target)
 
     # 4. write the files
     hdr = ["/* Generated by port/tools/gen_data.py from the user's own main.dol/main.rel.",
