@@ -9,8 +9,8 @@ igU32 fn_80056688(void* meta, const char* name);
 void fn_80069550(void* field, const char* name);
 void fn_80056738(void* meta, const char* a, const char* b, const char* c, igS32 idx);
 void fn_800565F4(void* meta, igS32 index, void* field, igS32 flag);
-void fn_8004E1C0(void);
-void* fn_8005DC80(void);
+void* fn_8004E1C0(void);
+void* fn_8005DC80(void* pool);
 void fn_80054B30(void* self, const char* a, const char* b, igS32 c, void* d);
 extern void* lbl_80232F48;
 extern char lbl_801F5840[];
@@ -33,8 +33,7 @@ extern "C" void fn_800384F8(void) {
             break;
         }
     }
-    fn_8004E1C0();
-    char* obj = (char*)fn_8005DC80();
+    char* obj = (char*)fn_8005DC80(fn_8004E1C0());
     fn_80054B30(obj, base + 0x90, lbl_80232F4C, 0x18, meta);
     *(igU32*)(obj + 0x38) = lbl_802337FC;
     *(igU8*)(obj + 0x26) = 0;

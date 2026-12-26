@@ -164,7 +164,7 @@ extern "C" void fn_8012A26C(Manager* self, igU8 arg1);
 extern "C" void* fn_8012A3B8(Manager* self, Context* context);
 extern "C" void fn_8012AD5C(Manager* self);
 
-#define VT(obj) (*(igObjectVt**)(obj))
+#define VT(obj) ((igObjectVt*)(obj))
 
 static inline void addRefObject(igObject* object) {
     if (object)

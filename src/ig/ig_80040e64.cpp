@@ -156,8 +156,8 @@ extern "C" void fn_80040F7C(igResult* out, void* obj) {
     *out = lbl_802339D8;
 }
 
-/* retail fn_800411A8: reads one flag through the stream's vtable (slot 0x60)
- * when the count at +0x70 is non-zero. */
+/* retail fn_800411A8: reads the +0x70 bytes of the meta block through the
+ * stream's vtable (slot 0x60: buffer, size, count). */
 extern "C" void fn_800411A8(igResult* out, void* obj) {
     igResult tmp;
     fn_80043F1C(&tmp, obj, FLD(igS32, obj, 0x70));
@@ -169,7 +169,7 @@ extern "C" void fn_800411A8(igResult* out, void* obj) {
     FLD(void*, obj, 0x98) = FLD(void*, obj, 0xF0);
     if (FLD(igS32, obj, 0x70) != 0) {
         void* s = FLD(void*, obj, 0x5C);
-        ok = ((igS32(*)(void*, void*, igS32))VF(s, 0x60))(s, FLD(void*, obj, 0x98), 1) == 1;
+        ok = ((igS32(*)(void*, void*, igS32, igS32))VF(s, 0x60))(s, FLD(void*, obj, 0x98), FLD(igS32, obj, 0x70), 1) == 1;
     }
     *out = ok ? lbl_802339D8 : lbl_802339DC;
 }

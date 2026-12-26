@@ -380,3 +380,11 @@ igS32 igIGBFile::readFile(const char* name) {
     fn_80042F48(self);
     return FLD(igS32, self, 8);
 }
+
+#ifdef PORT
+// The retail vtable slot 0x68 names this method with mwcc's mangling; see
+// igArenaMemoryPool.cpp.
+extern "C" igS32 readFile__9igIGBFileFPCc(igIGBFile* self, const char* name) {
+    return self->readFile(name);
+}
+#endif

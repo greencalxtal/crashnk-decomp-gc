@@ -24,8 +24,12 @@
 // Each getMetaObject returns its meta object through a hidden result pointer
 // (mwcc ABI: igMetaObject** in the first argument slot), as the IG_GMO_*
 // macros of include/ig/ig_twins.h declare it. igMetaObject is forward-declared
-// by ig/ig_object.h.
+// by ig/ig_object.h. The result is the list of classes this call added, null
+// for a class that was registered before (retail fn_80057240); the meta object
+// itself is in the class's slot.
 extern "C" {
+extern igMetaObject* lbl_80232948; // igArenaMemoryPool
+extern igMetaObject* lbl_80233500; // igMemoryPool
 // DOL 0x8001C578: decompiled (src/ig/igMeta_8001C578.cpp). Builds the
 // igArenaMemoryPool igMetaObject through fn_80057240 (the generic
 // igMetaObject builder, "igMetaObject: " string).
@@ -37,8 +41,6 @@ void fn_8001CA00(int arg);
 // DOL 0x80052638: not decompiled yet (trap stub). Same shape for igMemoryPool,
 // the pool base class.
 void igMemoryPool_getMetaObject(igMetaObject** out);
-extern igMetaObject* lbl_80232948; // the class objects those two fill
-extern igMetaObject* lbl_80233500;
 // REL .text 0x208: decompiled in src/rel/rel_8.cpp (equivalent). The memory
 // subsystem init that fn_1_8 runs before the pool table; it ends by creating
 // the global allocator at lbl_1_bss_894 (lbl_1_bss_760 + 0x134) through
@@ -131,27 +133,35 @@ static void stage_engine_context(void *)
 // Real decompiled code (igMeta_8001C578.cpp) from here on.
 static void stage_meta_registry(void *)
 {
-    igMetaObject *list = nullptr; // null when an earlier stage registered the class
-    igArenaMemoryPool_getMetaObject(&list);
-    igMetaObject *meta = lbl_80232948;
-    printf("      igArenaMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject registered the class");
+    igMetaObject *added = nullptr;
+    igArenaMemoryPool_getMetaObject(&added);
+    printf("      igArenaMemoryPool meta object = %p\n", (void *)lbl_80232948);
+    expect_result(lbl_80232948 != nullptr, "igArenaMemoryPool_getMetaObject registered the class");
 }
 
 // 5. igMemory pools: the pool base class meta object.
 static void stage_memory_pool_meta(void *)
 {
-    igMetaObject *list = nullptr;
-    igMemoryPool_getMetaObject(&list);
-    igMetaObject *meta = lbl_80233500;
-    printf("      igMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igMemoryPool_getMetaObject registered the class");
+    igMetaObject *added = nullptr;
+    igMemoryPool_getMetaObject(&added);
+    printf("      igMemoryPool meta object = %p\n", (void *)lbl_80233500);
+    expect_result(lbl_80233500 != nullptr, "igMemoryPool_getMetaObject registered the class");
 }
 
 // 6. The engine memory subsystem: fn_1_208 ends by creating the global
 // allocator (lbl_1_bss_894) that the pool table and everything after use.
+// The DOL main() hands the REL an 8 MB extra heap first (src/main/main.cpp:
+// base 0x7E000000, paged from ARAM); fn_1_3DEC carves the allocator out of it.
+extern "C" {
+extern void* lbl_80297520;
+extern igU32 lbl_80297524;
+}
+
 static void stage_memory_subsystem(void *)
 {
+    lbl_80297524 = 0x800000;
+    lbl_80297520 = aligned_alloc(0x1000, lbl_80297524);
+    expect(lbl_80297520 != nullptr, "8 MB extra heap reserved");
     fn_1_208();
 }
 
@@ -176,6 +186,7 @@ extern "C" {
 extern void* lbl_1_bss_730;
 extern void* lbl_1_bss_894;
 void* fn_1_344(void* self, void* alloc);
+void fn_1_3EF4(void* mgr);
 }
 
 // 7. The REL boot step "initIGMemPools".
@@ -190,9 +201,63 @@ static void stage_init_igmempools(void *)
     } else if (lbl_1_bss_730 == 0) {
         printf("      boot manager not built: allocator arena lbl_1_bss_894 is null\n");
     }
-    alignas(16) static unsigned char self[0x100];
-    memset(self, 0, sizeof self);
-    fn_1_4030(self);
+    expect(lbl_1_bss_730 != nullptr, "boot manager built");
+    // The two steps of fn_1_760 this stage covers: the pool array, then the pools.
+    fn_1_3EF4(lbl_1_bss_730);
+    fn_1_4030(lbl_1_bss_730);
+    expect(((void**)lbl_1_bss_730)[0x7C / 4] != nullptr, "manager +0x7C holds the pool the engine context takes");
+}
+
+// 8. Loads a small .igb of the disc with the engine's own reader and compares
+// what it built with what port/tools/gc_assets.py reads from the same file.
+extern "C" {
+void* fn_800440B8(void* pool);         // creates an igIGBFile
+void fn_1_1254(void* mgr, void* ctx);  // boot step after fn_1_4030: registers the library classes
+}
+
+template <class T> static T& field(void* obj, int offset)
+{
+    return *(T*)((char*)obj + offset);
+}
+
+typedef int (*ReadFileFn)(void* self, const char* name); // igIGBFile vtable +0x68
+typedef void* (*GetMetaFn)(void* self);                  // igObject vtable +0x4C
+
+static void stage_igb_load(void *)
+{
+    static const char* const kClasses[] = {
+        "igInfoList", "igNodeList", "igTextureList", "igTransformSequence1_5", "igLongList", "igSceneInfo",
+        "igTransform", "igGraphPathList", "igNodeList", "igVec3fList", "igQuaternionfList"};
+    const size_t expected = sizeof kClasses / sizeof kClasses[0];
+    if (!getenv("PORT_DISC_ROOT")) {
+        printf("      skipped: PORT_DISC_ROOT is not set\n");
+        return;
+    }
+    // As fn_1_760 does before anything loads: the pool the context takes, then the classes.
+    field<void*>(lbl_802329D0, 0x34) = field<void*>(lbl_1_bss_730, 0x7C);
+    fn_1_1254(lbl_1_bss_730, lbl_802329D0);
+    void* file = fn_800440B8(nullptr);
+    expect_result(file != nullptr, "fn_800440B8 created an igIGBFile");
+    if (!file)
+        return;
+    int entries = field<ReadFileFn>(field<void*>(file, 0), 0x68)(file, "gcn/gfx/ui/butanim.igb");
+    printf("      readFile = %d entries, magic 0x%X, version 0x%X, byte swap %d\n", entries, field<igU32>(file, 0x54),
+           field<igU32>(file, 0x58), field<igU8>(file, 0x94));
+    expect_result(entries > 0, "igIGBFile::readFile");
+    expect_result(field<igU8>(file, 0x94) == 0, "the little-endian file needs no byte swap");
+    size_t objects = 0;
+    for (int i = 0; i < entries; i++) {
+        void* entry = field<void**>(file, 0x10)[i];
+        void* entry_meta = field<GetMetaFn>(field<void*>(entry, 0), 0x4C)(entry);
+        void* object = field<void*>(entry, 0x18);
+        if (strcmp(field<const char*>(entry_meta, 0x1C), "igObjectDirEntry") || !object)
+            continue;
+        const char* name = field<const char*>(field<GetMetaFn>(field<void*>(object, 0), 0x4C)(object), 0x1C);
+        printf("      object %zu: %s\n", objects, name);
+        expect_result(objects < expected && !strcmp(name, kClasses[objects]), "object class as gc_assets.py reads it");
+        objects++;
+    }
+    expect_result(objects == expected, "11 objects, as gc_assets.py reads them");
 }
 
 static const Stage kStages[] = {
@@ -203,6 +268,7 @@ static const Stage kStages[] = {
     {"pool-meta", "igMemoryPool_getMetaObject", stage_memory_pool_meta, 0},
     {"memory-subsystem", "REL boot: fn_1_208 (creates lbl_1_bss_894)", stage_memory_subsystem, 0},
     {"initIGMemPools", "REL boot step fn_1_4030 (\"initIGMemPools\")", stage_init_igmempools, 0},
+    {"igb-load", "igIGBFile::readFile on gcn/gfx/ui/butanim.igb", stage_igb_load, 0},
 };
 
 int main(int argc, char **argv)

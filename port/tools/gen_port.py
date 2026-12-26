@@ -49,7 +49,8 @@ DEFINES = ["PORT=1"]
 # Headers of include/ exposed to port sources. The rest of include/ (stdio.h,
 # string.h, stdlib.h, stdarg.h, stddef.h, stdbool.h, sdk/) is the MSL/SDK
 # tree and would shadow the host libc.
-OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h", "fake_tgmath.h"]
+OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h", "fake_tgmath.h",
+           "postrace_inl.h", "vvfs.h"]
 
 # Units never compiled by the port, with the reason.
 REPLACED = [
@@ -102,18 +103,9 @@ SHIMS = [
      r'\1\2size_t\3',
      'strlen returns size_t in the host libc; the decompiled declaration uses unsigned long'),
     ("declspec-ctors", r"\.(cpp|c)$",
-     r'__declspec\(section "\.ctors"\)',
-     '__attribute__((section(".ctors")))',
+     r'__declspec\(section "(\.ctors|\.rodata)"\)',
+     r'__attribute__((section("\1")))',
      'mwcc `__declspec(section ...)` has no g++ spelling; the attribute selects the same section'),
-    ("fwd-args-decl", r"twins/.*\.cpp$",
-     rf'(?m)^extern "C" (\w+\*?) ({FWD_LIBC})\((.*double.*)\);$',
-     r'extern "C" \1 port_fwd_\2(\3) __asm__("\2");',
-     'a thunk that passes every argument register on declares the libc function with 13 '
-     'arguments: declare it under another name for the same symbol'),
-    ("fwd-args-call", r"twins/.*\.cpp$",
-     rf'(?m)^(    (?:return )?)({FWD_LIBC})\((a0, .*)\);$',
-     r'\1port_fwd_\2(\3);',
-     'the same thunk calls it through that name'),
     ("fwd-call-decl", r"twins/.*\.cpp$",
      rf'extern\s+"C"\s+void\s+({FWD_LIBC})\(\);\s*\n',
      '',
@@ -137,21 +129,38 @@ SHIMS = [
      r'\1((void (*)(void))(void* (*)(void*, int, size_t))memchr)();',
      'memchr is an overload set in C++: cast through the exact C signature to select it'),
     ("tentative-array-extern", r"\.(cpp|c)$",
-     r'(?m)^void\* (lbl_\w+)\[\];$',
-     r'extern void* \1[];',
+     r'(?m)^(void\*|char) (lbl_\w+)\[\];$',
+     r'extern \1 \2[];',
      'mwcc accepts a tentative array definition at namespace scope; C++ needs the extern'),
     ("libc-redecl", r"\.(cpp|c)$",
-     r'(?m)^[ \t]*(?:extern[ \t]+"C"[ \t]+)?(?:void|char|int|s32|igS32|u32|igU32|unsigned|size_t)'
-     r'(?:[ \t]+int)?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strcpy|strncpy|strcat|strncat|strchr|strrchr|'
-     r'memcpy|memset|memmove|memcmp|rand)'
+     r'(?m)^[ \t]*(?:extern[ \t]+(?:"C"[ \t]+)?)?(?:void|char|int|s32|igS32|u32|igU32|unsigned|size_t)'
+     r'(?:[ \t]+(?:int|long))?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strcpy|strncpy|strcat|strncat|'
+     r'strchr|strrchr|memcpy|memset|memmove|memcmp|rand|strtoul)'
      r'[ \t]*\([^;\n]*\);[ \t]*\n',
      '',
      'the host libc headers (force-included by the prelude) already declare these functions; '
      'the decompiled prototypes differ in return type or const-ness, which C++ rejects'),
-    ("bus-clock", r"\.cpp$",
-     r'\*\((?:volatile )?(?:igU32|u32)\*\)0x800000F8', '162000000u',
-     'OS_BUS_CLOCK is a word of the console low memory, which a host does not map: 162 MHz, '
-     'the clock OSGetTime of port/src/gc_replacements.c is scaled to'),
+    ("tgmath-path", r"\.cpp$", r'#include "include/fake_tgmath\.h"', '#include "fake_tgmath.h"',
+     'the port has no repository root on its include path, only the overlay of include/'),
+    ("va-copy", r"rel_138f60\.cpp$", r'args\[0\] = ap\[0\];', 'va_copy(args, ap);',
+     'the copy relies on va_list being an array type, which it is not on every host'),
+    ("size-t-typedef", r"\.(cpp|c)$",
+     r'(?m)^[ \t]*typedef unsigned long size_t;',
+     '',
+     'the host headers define size_t, as `unsigned int` on ILP32'),
+    ("fwd-call-args", r"twins/.*\.cpp$",
+     rf'return ({FWD_LIBC})\((a0[^)]*)\);',
+     lambda m: "return ((int (*)(%s))%s)(%s);" % (
+         ", ".join("double" if a.strip()[0] == "f" else "void*" for a in m[2].split(",")), m[1], m[2]),
+     'a thunk that passes every argument register on: call the libc function through that type'),
+    ("fwd-call-args-decl", r"twins/.*\.cpp$",
+     rf'(?m)^extern "C" int (?:{FWD_LIBC})\([^)]*\);$',
+     '',
+     'the matching declaration, which contradicts the host header'),
+    ("bus-clock", r"\.(cpp|c)$",
+     r'\*\((?:volatile )?(?:u32|igU32)\*\)0x800000F8',
+     '162000000u',
+     'the OS globals in low memory are not mapped on the host; 162 MHz is the retail bus clock'),
     ("refcount-byte", r"ig/ig(A_4f5f8|A_589a4|A_5a8b4|Meta_80058A78|Meta_80058B68)\.cpp$",
      r'(\((?:igU8|Byte5)\*\)\(\(char\*\)|\(\(igU8\*\))((?:self|pool) \+ )([45])\)',
      lambda m: f"{m[1]}{m[2]}{11 - int(m[3])})",
@@ -161,12 +170,6 @@ SHIMS = [
      r'\*\(igU8\*\)&pool->_refCount',
      '((igU8*)&pool->_refCount)[3]',
      'same top byte of the reference word, reached through the member'),
-    ("static-meta-name", r"ig/igNamedObject\.cpp$",
-     r'(?m)^igMetaObject\* (\w+)::_Meta;',
-     lambda m: (f'{m[0]} extern "C" igMetaObject* _Meta__{len(m[1])}{m[1]} '
-                f'__attribute__((alias("_ZN{len(m[1])}{m[1]}5_MetaE")));'),
-     'other units name this static member by its mwcc symbol; g++ mangles it differently, '
-     'which made two variables of it (the registered class looked empty to its children)'),
 ]
 
 
@@ -175,7 +178,7 @@ BITFIELD_WHY = ("mwcc allocates bitfields from the most significant bit, the lit
 BITFIELD = r"[ \t]*(?:(?:volatile|const|unsigned|signed)[ \t]+)*\w+[ \t]*\w*[ \t]*:[ \t]*\d+[ \t]*;"
 FIELD_PARTS = re.compile(r"[ \t]*(.*?)[ \t]*(\w*)[ \t]*:[ \t]*(\d+)[ \t]*;")
 COMMENT = r"(?://[^\n]*|/\*(?:[^*]|\*(?!/))*\*/)"
-BITFIELD_RUN = re.compile(rf"(?m)^{BITFIELD}(?:(?:\s|{COMMENT})*{BITFIELD})*")
+BITFIELD_RUN = re.compile(rf"(?m)(?:^|(?<=\{{)){BITFIELD}(?:(?:\s|{COMMENT})*{BITFIELD})*")
 
 
 def type_bits(typ):
@@ -217,6 +220,8 @@ def reverse_bitfields(text):
     return BITFIELD_RUN.sub(run, text)
 
 
+STATIC_WHY = ("other units and the retail data use the mwcc symbol name of the static member; "
+              "without it the host links two separate variables")
 VTABLE_WHY = ("mwcc's vptr points at the two header words of the vtable, the host's past them: a class that "
               "introduces virtuals gets two dummy ones, so slot n is read at 8 + 4n of the retail table")
 VTABLE_DUMMIES = [f"virtual void _mwccHeader{n}() {{}}" for n in range(2)]
@@ -255,8 +260,16 @@ def vtable_headers(text):
     return text
 
 
+def static_names(text):
+    """Give a class's static `_Meta` its mwcc symbol name (`_Meta__13igNamedObject`)."""
+    def run(m):
+        cls = re.findall(r"\bclass (\w+)[^;{]*\{", text[:m.start()])[-1]
+        return f'{m[1]} __asm__("_Meta__{len(cls)}{cls}");'
+    return re.sub(r"(static igMetaObject\* _Meta);", run, text)
+
+
 def fix_layout(text):
-    return vtable_headers(reverse_bitfields(text))
+    return static_names(vtable_headers(reverse_bitfields(text)))
 
 
 def self_check():
@@ -265,20 +278,24 @@ def self_check():
     assert got == want, got
     code = "    case 3:\n    default: x = a ? b : 1;\n"
     assert reverse_bitfields(code) == code
+    assert reverse_bitfields("struct { u32 a : 8; u32 b : 24; } s;") == "struct {u32 b : 24; u32 a : 8; } s;"
     two, one = (" " + "; ".join(VTABLE_DUMMIES[:n]) + ";" for n in (2, 1))
     code = ("#define V(n) virtual void v##n();\nstruct A {%s V(0) };\nclass B {%s virtual ~B(); };\n"
             "struct C : A { virtual void c(); };\nstruct D { struct E {%s virtual void e(); }; int d; };\n"
             "struct F { TWIN_MWCC_VT_HEADER(); virtual void f(); }; // struct G { virtual\n")
     assert vtable_headers(code % ("", "", "")) == code % (two, one, two), vtable_headers(code % ("", "", ""))
+    got = static_names("class A;\nclass igB : public A {\n    static igMetaObject* _Meta;\n};\n")
+    assert '_Meta __asm__("_Meta__3igB");' in got, got
+
+    def shim(name, code):
+        _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == name)
+        return re.sub(pat, repl, code)
+    assert shim("libc-redecl", 'extern "C" char* strcpy(char* d, const char* s);\nextern "C" int strcpyx(int);\n') \
+        == 'extern "C" int strcpyx(int);\n'
+    assert shim("bus-clock", "x = *(volatile u32*)0x800000F8 / 4;") == "x = 162000000u / 4;"
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
     got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
     assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got
-
-    decl, call = (next(s for s in SHIMS if s[0] == n) for n in ("fwd-args-decl", "fwd-args-call"))
-    got = 'extern "C" int free(void*, double);\n    return free(a0, f1);\n'
-    for _, _, pat, repl, _ in (decl, call):
-        got = re.sub(pat, repl, got)
-    assert got == 'extern "C" int port_fwd_free(void*, double) __asm__("free");\n    return port_fwd_free(a0, f1);\n', got
 
 
 def sh(cmd, **kw):
@@ -319,9 +336,13 @@ def collect():
     for d, splits, prefix in SPLITS:
         units = split_units(splits)
         for p in sorted((ROOT / d).rglob("*")):
-            if p.suffix in (".c", ".cpp") and prefix + p.relative_to(ROOT / d).as_posix() in units \
+            name = p.relative_to(ROOT / d).as_posix()
+            # the factory's units are named `auto/tu_x.cpp`, without the `rel/` prefix
+            if p.suffix in (".c", ".cpp") and (prefix + name in units or name in units) \
                     and not replaced(p.relative_to(ROOT).as_posix()):
                 out.append(p)
+    # array constructor/destructor helpers: plain C++, no host equivalent
+    out.append(ROOT / "src/runtime/runtime_80006ef0.cpp")
     twins = ROOT / "build/GCNE7D/twins"
     out += sorted(twins.rglob("*.cpp"))
     return out
@@ -335,7 +356,8 @@ def apply_shims(path, gen):
         if re.search(applies, rel) and re.search(pat, text):
             text = re.sub(pat, repl, text)
             used.append(name)
-    for name, fix in (("bitfield-order", reverse_bitfields), ("vtable-header", vtable_headers)):
+    for name, fix in (("bitfield-order", reverse_bitfields), ("vtable-header", vtable_headers),
+                      ("static-name", static_names)):
         fixed = fix(text)
         if fixed != text:
             text = fixed
@@ -367,6 +389,9 @@ def make_overlay(inc):
             keep.add(dest)
             text = src.read_text(errors="surrogateescape")
             fixed = fix_layout(text)
+            for shim, _, pat, repl, _ in SHIMS:
+                if shim in ("size-t-typedef", "libc-redecl"):
+                    fixed = re.sub(pat, repl, fixed)
             body = f'#line 1 "{src}"\n' + fixed
             if fixed == text:
                 if not (dest.is_symlink() and dest.readlink() == src):
@@ -489,7 +514,8 @@ def main():
         lines.append(f"- {d} ({len(files)} units, {passed} compile on the host): {why}")
     lines.append("")
     lines.append("## shims")
-    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("vtable-header", VTABLE_WHY)]:
+    for name, why in [(s[0], s[4]) for s in SHIMS] + [("bitfield-order", BITFIELD_WHY), ("vtable-header", VTABLE_WHY),
+                                                       ("static-name", STATIC_WHY)]:
         users = [disp(o) for o, u in shimmed if name in u]
         lines.append(f"- {name}: {why}; {len(users)} units")
         lines.extend(f"    {u}" for u in users[:20])

@@ -1,9 +1,11 @@
 // port/src/os_host.cpp - the part of the Dolphin OS the engine boot calls.
 //
 // shortcut: one thread and no scheduler, enough to build the engine objects;
-// OSCreateThread stays a trap stub until the port maps it to host threads, when
-// a stage really runs a second thread.
-#include "port_stub.h"
+// OSCreateThread stays a trap stub until the port maps threads to host
+// threads, when a stage really runs a second one.
+#include <stdio.h>
+#include <stdlib.h>
+
 #include "ig/ig_gamecube_thread.h"
 
 // The thread running main(), as OSInit leaves it: running, default priority.
@@ -31,15 +33,10 @@ extern "C" void OSInitSemaphore(OSSemaphore* sem, igS32 count)
     sem->count = count;
 }
 
+// Each of these returns the count before the call, as the SDK does.
 extern "C" igS32 OSGetSemaphoreCount(OSSemaphore* sem)
 {
     return sem->count;
-}
-
-// Both return the count before the call.
-extern "C" igS32 OSSignalSemaphore(OSSemaphore* sem)
-{
-    return sem->count++;
 }
 
 extern "C" igS32 OSTryWaitSemaphore(OSSemaphore* sem)
@@ -50,10 +47,17 @@ extern "C" igS32 OSTryWaitSemaphore(OSSemaphore* sem)
     return count;
 }
 
-// With one thread nobody can signal it: waiting on an empty one is a deadlock.
 extern "C" igS32 OSWaitSemaphore(OSSemaphore* sem)
 {
-    if (sem->count <= 0)
-        port_trap("OSWaitSemaphore (deadlock: count 0, one thread)", __builtin_return_address(0));
+    if (sem->count <= 0) {
+        // Only another thread could signal it: report the deadlock.
+        fprintf(stderr, "port: OSWaitSemaphore would block forever (one thread)\n");
+        abort();
+    }
     return OSTryWaitSemaphore(sem);
+}
+
+extern "C" igS32 OSSignalSemaphore(OSSemaphore* sem)
+{
+    return sem->count++;
 }
