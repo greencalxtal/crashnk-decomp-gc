@@ -25,7 +25,7 @@ assert not run.complete(trials, 2)  # second trial cut
 assert not run.complete(trials, 3)  # trial missing
 assert run.complete({k: v for k, v in trials.items() if k[1] == 0}, 1)
 run.subprocess.run = real_run
-run.MAX_OUTPUT = 1 << 16
+full_output, run.MAX_OUTPUT = run.MAX_OUTPUT, 1 << 16
 with tempfile.TemporaryDirectory() as d:
     endless = Path(d) / "qemu"
     endless.write_text("#!/bin/sh\nexec yes 'X loop'\n")
@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as d:
     lines, code = run.run_side(str(endless), "world", "unit", 2, 1, 400)
 assert code == "hang"
 assert sum(len(x) + 1 for x in lines) <= run.MAX_OUTPUT + 1
+run.MAX_OUTPUT = full_output
 # auto units are keyed auto/...; the rel/ prefix maps there, hand rel/ units stay
 assert run.unit_key("rel/auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
 assert run.unit_key("auto/tu_004c14.cpp") == "auto/tu_004c14.cpp"
@@ -155,6 +156,12 @@ assert run.retail_only_segv(a, {(0, 0): ["R"], (0, 1): ["X segv"], (0, 2): ["R"]
 x = [("call", i) for i in range(100)]
 (_, ta), (_, tb) = run.trace_window(x, x[:70] + [("return",)])
 assert ta[0] == "... 60 equal events" and tb[-1] == ("return",) and x[70] in ta
+# only whole out-parameter writers are emulated
+assert run.image.out_writer((0x80040010, 0x90030000, 0x4E800020))  # lwz r0,16(r4); stw r0,0(r3)
+assert run.image.out_writer((0x38000000, 0x90030000, 0x4E800020))  # li r0,0; stw r0,0(r3)
+assert not run.image.out_writer((0x80630008, 0x4E800020))  # returns a value
+assert not run.image.out_writer((0x90030000, 0x4E800020))  # r0 is the caller's
+assert not run.image.out_writer((0x800D0010, 0x90030000, 0x4E800020))  # small data
 # the harness itself, on hand-assembled functions (needs the toolchain and qemu)
 if (run.ROOT / "build/compilers/GC/2.7/mwcceppc.exe").exists():
     run.build_harness()
@@ -169,19 +176,27 @@ if (run.ROOT / "build/compilers/GC/2.7/mwcceppc.exe").exists():
              [0x3C807FFF, 0x7C8903A6, 0x42000000, 0x38600005, 0x4E800020],  # bdnz self
              [0x3C807FFF, 0x3484FFFF, 0x4082FFFC, 0x38600006, 0x4E800020]]  # addic. r4; bne
     funcs += [out_byte(8, code + 0x300), out_byte(9, code + 0x400)]
+    getter, copy_to = code + 0x620, code + 0x500
+    # callee(&local, &local2) copies local2[1] = 7 to local; return local
+    funcs.append([0x9421FFE0, 0x7C0802A6, 0x90010024, 0x38000007, 0x90010014, 0x38610008, 0x38810010,
+                  0x48000001 | (getter - (copy_to + 28)), 0x80610008, 0x80010024, 0x7C0803A6, 0x38210020,
+                  0x4E800020])
+    # for (;;) callee();
+    funcs.append([0x48000001 | (stub - (code + 0x580)), 0x4BFFFFFC])
     blocks = []
-    addrs = [code, code + 0x40, code + 0x80, code + 0x300, code + 0x400]
+    addrs = [code, code + 0x40, code + 0x80, code + 0x300, code + 0x400, copy_to, code + 0x580]
     for addr, w in zip(addrs, funcs):
         blocks.append((addr, 4 * len(w), 0, 0, struct.pack(">%dI" % len(w), *w)))
     image = run.image
     with tempfile.TemporaryDirectory() as d:
         image.write_image(Path(d) / "world.img")
         image.write_image(Path(d) / "u.img", maps=[(code, 0x1000, 7), (image.STACK_BASE, image.STACK_SIZE, 3)],
-                          blocks=blocks, stubs=[(stub, 2, 3)], funcs=addrs, code=[(code, 0x1000)],
+                          blocks=blocks, stubs=[(stub, 2, 3), (getter, 3, 3, (0x80040004, 0x90030000, 0x4E800020))],
+                          funcs=addrs, code=[(code, 0x1000)],
                           params=(0, 0, image.STACK_TOP, image.HEAP_LO, image.HEAP_SLOTS))
 
         def returns(lenient):
-            lines, _ = run.run_side(run.qemu_path(), Path(d) / "world.img", Path(d) / "u.img", 8, 5, 400, lenient)
+            lines, _ = run.run_side(run.qemu_path(), Path(d) / "world.img", Path(d) / "u.img", 8, 7, 400, lenient)
             return {k: [x.split()[0] + " " + x.split()[1] for x in v if x[:1] in "RX"]
                     for k, v in run.split_trials(lines).items()}
 
@@ -190,4 +205,6 @@ if (run.ROOT / "build/compilers/GC/2.7/mwcceppc.exe").exists():
     assert strict[1, 0] == ["R 00000005"] and strict[2, 0] == ["R 00000006"]
     bytes_read = [strict[3, t] for t in range(8)]
     assert bytes_read == [strict[4, t] for t in range(8)] and bytes_read[0] != ["R 00000000"]
+    assert strict[5, 0] == ["R 00000007"]  # the emulated getter
+    assert strict[6, 0] == ["X loop"]  # ended by call count, not by CPU time
 print("diffcheck run self-check OK")

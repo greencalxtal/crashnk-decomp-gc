@@ -22,6 +22,7 @@ inputs tried; a "different" can also be a harness limit, so read the retail asm.
 """
 import argparse
 import concurrent.futures
+import contextlib
 import json
 import os
 import re
@@ -288,6 +289,9 @@ class Side:
 
 
 MAX_OUTPUT = 256 << 20
+# stub calls per trial. Long loops that do end reach a few thousand calls, and a difference can
+# sit that late; several runaway functions then fill MAX_OUTPUT, hence the retry at SHORT_CALLS
+MAX_CALLS, SHORT_CALLS = 20000, 2000
 
 
 def limit_output():
@@ -297,7 +301,7 @@ def limit_output():
 
 def run_side(qemu, world_img, unit_img, seeds, count, timeout, lenient=False):
     cmd = [qemu, "-cpu", "750", str(HARNESS), str(world_img), str(unit_img), str(seeds), "0", str(count - 1),
-           str(timeout)] + ["lenient"] * lenient
+           str(timeout), str(MAX_CALLS)] + ["lenient"] * lenient
     with tempfile.TemporaryFile() as f:  # not a pipe: runaway output must not fill memory
         try:
             code = subprocess.run(cmd, stdout=f, stderr=subprocess.DEVNULL, preexec_fn=limit_output,
@@ -523,18 +527,47 @@ def trace_window(a, b, size=40):
 def check_unit(name, options):
     """-> list of per-function result dicts"""
     results = run_unit(name, options)
-    # a real memcpy or memset given random pointers or sizes can stop every trial: such a
-    # function is run again with them stubbed, and only a "same" from that run is taken
-    blind = {r["function"] for r in results if r["state"] == "untestable"
-             and r.get("reason", "").startswith(("every trial stops", "run cut short"))}
-    if blind:
-        image.LIBRARY.remove(MEM)
-        try:
-            again = {r["function"]: r for r in run_unit(name, options) if r["state"] == "same"}
-        finally:
-            image.LIBRARY.append(MEM)
-        results = [again.get(r["function"], r) if r["function"] in blind else r for r in results]
+    # a real memcpy or memset given random pointers or sizes, or an emulated out-writer given
+    # a random source, can stop every trial: such a function is run again with them stubbed,
+    # and only a "same" from that run is taken. A run cut short by the output of runaway
+    # loops is first repeated with shorter loops, which is as good a run: any result counts
+    for switch, taken in ((short_loops, ("same", "different")), (stubbed_mem, ("same",)),
+                          (stubbed_writers, ("same",))):
+        blind = {r["function"] for r in results if r["state"] == "untestable"
+                 and r.get("reason", "").startswith(("every trial stops", "run cut short"))}
+        if blind:
+            with switch():
+                again = {r["function"]: r for r in run_unit(name, options) if r["state"] in taken}
+            results = [again.get(r["function"], r) if r["function"] in blind else r for r in results]
     return results
+
+
+@contextlib.contextmanager
+def short_loops():
+    global MAX_CALLS
+    full, MAX_CALLS = MAX_CALLS, SHORT_CALLS
+    try:
+        yield
+    finally:
+        MAX_CALLS = full
+
+
+@contextlib.contextmanager
+def stubbed_mem():
+    image.LIBRARY.remove(MEM)
+    try:
+        yield
+    finally:
+        image.LIBRARY.append(MEM)
+
+
+@contextlib.contextmanager
+def stubbed_writers():
+    image.EMULATE = False
+    try:
+        yield
+    finally:
+        image.EMULATE = True
 
 
 def run_unit(name, options):
