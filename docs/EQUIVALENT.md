@@ -337,8 +337,8 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_7cf80.cpp` | `fn_1_7CF80` | 8 | 0 | adjustor thunks (`this - 4` then tail call); GC/2.7 emits a full call frame instead of retail's `b`, so objdiff cannot align the two 2-instruction functions |
 | `rel/rel_7cf80.cpp` | `fn_1_7CF88` | 8 | 0 | adjustor thunks (`this - 4` then tail call); GC/2.7 emits a full call frame instead of retail's `b`, so objdiff cannot align the two 2-instruction functions |
 | `rel/rel_f75c8.cpp` | `fn_1_F75C8` | 148 | 94.3 | refcounted member release, clear, dead second release and fn_1_8E10 call; same instructions, the retail reload of the cleared field is scheduled before the store |
-| `ig/igA_8006F3B8.cpp` | `fn_8006F3B8` | 444 | 63.2 | debug dump of the page-tag table; same loops, format offsets and sink vtable call, register allocation differs |
-| `ig/igA_8006F3B8.cpp` | `fn_8006F574` | 360 | 72.3 | dump of one address window; same page walk, bounds and formats, different schedule |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F3B8` | 444 | 63.2 | debug dump of the page-tag table; diffcheck cannot run it (loop), compared with the asm by hand: same page and tag loops, format offsets, sink vtable call at 0x48 and six counter lines; retail unrolls the counter loop |
+| `ig/igA_8006F3B8.cpp` | `fn_8006F574` | 360 | 72.3 | measured: 26 of 90 retail instructions equal, 33 differ in registers, 10 in operands, 18 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/igA_8006F790.cpp` | `fn_8006F7D0` | 96 | 0.0 | fill a run of tags; retail keeps the loop counter in the condition, no diff row was produced |
 | `ig/igA_8006F790.cpp` | `fn_8006F830` | 144 | 22.2 | compare a run against a value; same loop and early exits, mwcc hoists the count test |
 | `ig/igA_8006F790.cpp` | `fn_8006F8C0` | 96 | 21.0 | tag histogram; same table read and increment, different index registers |
