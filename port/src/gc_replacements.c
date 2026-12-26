@@ -306,21 +306,7 @@ unsigned long long OSGetTime(void)
 
 /* Dolphin DVD drive status (dvd.h). The port loads everything from the host
  * filesystem, so the drive always reads as idle/ready: DVD_STATE_END (0), the
- * value the callers treat as "no pending transfer", and needs no set-up. */
-void DVDInit(void)
-{
-}
-
-/* shortcut: every file reads as "not on the disc", until the port opens the
- * extracted files. Right for alchemy.ini, the only one asked for so far: the
- * retail disc does not have it and the engine falls back to its defaults. */
-int DVDOpen(const char *fileName, void *fileInfo)
-{
-    (void)fileInfo;
-    fprintf(stderr, "port: DVDOpen(\"%s\"): not found\n", fileName);
-    return 0;
-}
-
+ * value the callers treat as "no pending transfer". */
 int DVDGetDriveStatus(void)
 {
     return 0;

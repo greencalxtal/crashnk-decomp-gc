@@ -3790,11 +3790,11 @@ byte (100%) and are not listed.
 | `ig/igA_80129570.cpp` | `fn_801295C0` | 60 | 73.3 | same global addressing and index order as `fn_80129570`; the `divw 12` is identical (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_801295FC` | 108 | 98.9 | index delta first, float tie-break; same instructions, only register numbers differ (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_80129668` | 212 | 92.0 | releases the +0x64/+0x20 list entries and clears it; four bytes shorter, register allocation only (audit clean) |
-| `ig/igA_80129570.cpp` | `fn_80129768` | 1344 | 43.6 | dependency walk over the package graph; retail reloads the list pointer at each guarded access (18 more instructions), every aligned instruction has the same operands (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_80129768` | 1344 | 77.6 | dependency walk over the package graph, including retail's skip of an element list equal to the previous group's; retail reloads the list pointer at each guarded access (2026-12-26) |
 | `ig/igA_80129570.cpp` | `fn_80129CA8` | 1032 | 71.4 | quicksort partition; the same guarded swaps and pivot scans, retail repeats list loads (18 more instructions), operands align (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_8012A0B0` | 156 | 91.5 | two-element sort path; same instructions, other registers (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_8012A14C` | 288 | 23.4 | insertion sort; the swap is written as an explicit `slot[-1]` pair so the retail `stw -4(base)` shape is reproduced (audit clean) |
-| `ig/igA_80129570.cpp` | `fn_8012A26C` | 332 | 92.2 | five vtable calls plus two list appends; same call slots (0x74/0x78) and accesses (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_8012A26C` | 332 | 99.5 | five vtable calls plus two list appends; same call slots (0x74/0x78) and accesses (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_8012A3B8` | 2468 | 82.0 | the ordering pass itself; one aligned `lwz` pairs retail's list capacity (+0xC) with ours (+0x8) after alignment drift, every struct offset was re-checked against the draft and the frame is 16 bytes larger (audit 617/643) |
 | `ig/igA_80129570.cpp` | `fn_8012AD5C` | 184 | 97.4 | appends _24 and _28 to the +0x08 list; same instructions, other registers (audit clean) |
 
@@ -5326,7 +5326,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_13cbfc.cpp` | `fn_1_13D624` | 452 | 84.3 | same flag and dst guards, string list loop and 0x80/0xa0 buffers; branch layout of the break paths differs |
 | `ig/ig_80040e64.cpp` | `fn_80040E64` | 280 | 80.1 | stream open via fn_8003F3B0 with the failure-release path; retail also calls fn_800590E4 on the failure branch, ours does not |
 | `ig/ig_80040e64.cpp` | `fn_80040F7C` | 556 | 85.0 | header copy and sub-table rebind; flag bits and copy order are the same but register allocation differs |
-| `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.6 | single vcall gated on count; instruction order differs |
+| `ig/ig_80040e64.cpp` | `fn_800411A8` | 188 | 86.9 | single vcall gated on count; instruction order differs |
 | `ig/ig_80040e64.cpp` | `fn_80041264` | 2464 | 76.8 | three-loop table rebuild, different register layout. The audit's aligned call (retail fn_800590E4, ours fn_80027B7C) is harmless: retail keeps the release of the local table before its first fetch although the local is still 0 there, mwcc drops it in ours; the other 5 missing release calls are retail's separate exit copies, shared in ours |
 | `ig/ig_80041c14.cpp` | `fn_80041C14` | 176 | 89.4 | path fetch via vtable slot 0xCC and separator cut; register and scheduling differences |
 | `ig/ig_80143b78.cpp` | `fn_80143B78` | 192 | 70.9 | not byte-matched, instruction schedule and register choice differ (match 70.9 pct) |

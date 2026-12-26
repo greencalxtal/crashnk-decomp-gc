@@ -81,6 +81,8 @@ cmake --build build/port-vita -j
 | `include/port_stub.h`, `src/port_runtime.c` | trap runtime, data-stub guard pages, the MSL float limits the port provides (`__float_epsilon/max/min`, checked against the DOL) |
 | `src/main.cpp` | engine-core bring-up: staged init that reports how far it gets |
 | `src/msl_heap.cpp` | the MSL heap entry point (`fn_80073644` = retail malloc) mapped to the host libc; `free` is the host symbol already |
+| `src/dvd_host.cpp` | the `DVD*` calls over an extracted tree (`PORT_DISC_ROOT`, default the current directory; see Assets); synchronous reads only |
+| `src/arena_host.cpp` | `fn_8001B618`, the core of the engine's arena allocator, on host memory |
 | `tools/gen_port.py` | source list from what is decompiled today (compile probe, shims, report) |
 | `tools/gen_data.py` | `.data`/`.rodata` objects from the user's `main.dol`/`main.rel`, big-endian converted, pointers relocated by symbol |
 | `tools/gen_stubs.py` | trap stubs for every undefined symbol, generated after compiling |
@@ -184,7 +186,7 @@ numbers move as units are added.
 
 ## Engine core bring-up
 
-`crashnk_port` runs seven stages (`src/main.cpp`):
+`crashnk_port` runs eight stages (`src/main.cpp`):
 
 | # | Stage | Today |
 |---|---|---|
@@ -195,6 +197,7 @@ numbers move as units are added.
 | 5 | `igMemoryPool_getMetaObject` (DOL `0x80052638`) | passes |
 | 6 | engine memory subsystem: REL `fn_1_208` (`src/rel/rel_8.cpp`) | passes; the stage first reserves the 8 MB extra heap (`lbl_80297520`) that the DOL `main()` provides |
 | 7 | REL boot step `fn_1_4030` (REL `.text 0x4030`, the "initIGMemPools" string, called from `0x81C`) | passes: `fn_1_3EF4` and `fn_1_4030` on the boot manager, as in `fn_1_760`; creates the six pools with a budget at UI level |
+| 8 | IGB load: the engine's own `igIGBFile::readFile` on `gcn/gfx/ui/butanim.igb` | passes with `PORT_DISC_ROOT` set, skipped without it: 11 objects, the classes `gc_assets.py` lists |
 
 No stage hits a stub today (`--survey`, ARM). The next step is the rest of
 `fn_1_760` (`src/rel/rel_760.cpp`), the REL boot.
@@ -262,7 +265,23 @@ PS2 assets to compare):
   through the struct table of the file, never by fixed slot.
 - Padding holds uninitialised `0xCD` bytes; do not test it for zero.
 
+Seen running (stage 8, ARM under qemu, 2026-12-26): the swap flag stays 0, and
+the 61 field values and data blocks compared with `gc_assets.py` are equal. One
+small file was loaded; textures and geometry were not.
+
+The port reads extracted files, not the image. Without an argument
+`gc_assets.py` writes them to `build/assets/`; run with
+`PORT_DISC_ROOT=build/assets`.
+
 ## Hazards for the next steps
+
+- **Arguments left in registers**: some Equivalent units call a function with
+  fewer arguments than it uses, or forward parameters they do not declare. The
+  PowerPC code works because the value is still in its register; on ARM it is
+  garbage. The units on the path of stage 8 are fixed. A heuristic scan of the
+  rest listed about 2,500 calls in 831 units; look there first when a value is
+  garbage. Also found on that path: a private zeroed `static` in place of a
+  retail data symbol, and one dereference too many in a vtable macro.
 
 - **Bitfields**: mwcc allocates from the most significant bit, g++ on
   little-endian hosts from the least. `gen_port.py` reverses the fields of each
@@ -278,10 +297,14 @@ PS2 assets to compare):
   introduces virtuals without `IG_MWCC_VT_HEADER()`. Not handled: about 70
   classes, nearly all in the REL, with members before the first virtual (mwcc
   puts the vptr after them, g++ at 0), and the mwcc flag argument of a virtual
-  destructor called by `delete`.
+  destructor called by `delete`. A `_ZTVx` that no unit defines is the retail
+  `__vt__x` table from `gen_data.py`, labelled 8 bytes earlier.
 - **Neighbouring data**: mwcc addresses data as one symbol plus an offset that
   may pass its end. `gen_data.py` and `gen_stubs.py` emit each `.data` and
-  `.bss` section as one block with every label at its retail offset.
+  `.bss` section as one block with every label at its retail offset. This
+  includes the `.bss` symbols that a unit defines: the block's copy wins
+  (`--allow-multiple-definition`, stubs linked first), and `gen_stubs.py` stops
+  on any other duplicate definition.
 - **Hardware addresses**: some engine code reads low memory directly, which
   is unmapped on the host. The bus clock at `0x800000F8` is replaced by its
   value (162 MHz) in `gen_port.py`.
@@ -849,5 +872,5 @@ hits no stub. Not run on a Vita. What was wrong:
 - **Boot order**: stages 6 and 7 skipped the extra heap and `fn_1_3EF4`.
 - REL pointers in data, the bus clock, the semaphore calls and `DVDInit`.
 
-`DVDOpen` reports every file as missing until the port opens extracted files. The
-engine asks for `alchemy.ini` here, which the retail disc does not have either.
+At that point `DVDOpen` reported every file as missing; stage 8 came after, with
+`src/dvd_host.cpp`. The engine asks for `alchemy.ini` here, which the retail disc does not have either.

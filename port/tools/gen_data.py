@@ -462,6 +462,10 @@ def main():
     queued = set(pending)
     for n in pending:   # grows while it is walked
         s = table.get(n)
+        header = 0
+        if s is None and n.startswith("_ZTV"):
+            # A host vptr is _ZTVx + 8 (offset-to-top, typeinfo): make that the mwcc table.
+            s, header = table.get("__vt__" + n[4:]), 8
         if s is None:
             skipped["no symbol info"].append(n)
             continue
@@ -497,7 +501,7 @@ def main():
                 if target not in queued and target not in defined:
                     queued.add(target)
                     pending.append(target)
-        w.label(n, regions[key], s.addr - base)
+        w.label(n, regions[key], s.addr - base - header)
         provided.append(n)
 
     # 4. write the files

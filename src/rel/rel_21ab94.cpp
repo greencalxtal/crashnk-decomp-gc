@@ -17,7 +17,7 @@ typedef unsigned long long u64;
 
 extern "C" {
 void* fn_1_219434(void);
-void* fn_1_219948(void);
+void* fn_1_219948(void* pool);
 void fn_1_219B3C(void);
 void* fn_8004E1C0(void);
 void fn_800590E4(void* p);
@@ -190,8 +190,7 @@ extern "C" void fn_1_21B034(char* self) {
 }
 
 extern "C" void fn_1_21B09C(void) {
-    fn_8004E1C0();
-    lbl_1_bss_5E018 = fn_1_219948();
+    lbl_1_bss_5E018 = fn_1_219948(fn_8004E1C0());
     void* f = lbl_8023F720;
     if (lbl_1_bss_5D944 == 0 || !(FIELD_S32(lbl_1_bss_5D944, 0x24) & 4)) {
         fn_1_219B3C();

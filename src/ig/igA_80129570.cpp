@@ -164,7 +164,7 @@ extern "C" void fn_8012A26C(Manager* self, igU8 arg1);
 extern "C" void* fn_8012A3B8(Manager* self, Context* context);
 extern "C" void fn_8012AD5C(Manager* self);
 
-#define VT(obj) (*(igObjectVt**)(obj))
+#define VT(obj) ((igObjectVt*)(obj))
 
 static inline void addRefObject(igObject* object) {
     if (object)
@@ -288,6 +288,7 @@ extern "C" void fn_80129768(Manager* self, Array* packages, Array* order,
     Package** lookup = (Package**)context->_10->_10;
     igS32 inSublist = 0;
     igS32 subIndex = 0;
+    Array* lastElements = 0;
 
     for (igS32 i = 0; i < packageCount; i++) {
         Package* package = (Package*)packages->_10[(igS32)order->_10[i]];
@@ -307,54 +308,58 @@ extern "C" void fn_80129768(Manager* self, Array* packages, Array* order,
                 i--;
         }
         Array* elements = group->_0C;
-        igS32 elementCount = elements->_08;
-        igS32 outCount = outList->_08;
-        igS32 base = outCount + (elementCount + self->_6C->_08);
-        setCount(outList, base);
-        setCount(self->_68, elementCount);
-        igS32 writeIndex = 0;
-        for (igS32 k = 0; k < elementCount; k++) {
-            Element* elem = (Element*)elements->_10[k];
-            igS32 value;
-            if (VT(elem)->v0x04C(elem) == (void*)lbl_80239530) {
-                igS32 index = findSorted(context->_24, (igU32)elem->_10);
-                value = (igS32)context->_28->_10[index] +
-                        context->_44[elem->_08];
-            } else {
-                value = elem->_0A + context->_44[elem->_08];
+        /* Groups in a row may share one element list: emit it once. */
+        if (elements != lastElements) {
+            lastElements = elements;
+            igS32 elementCount = elements->_08;
+            igS32 outCount = outList->_08;
+            igS32 base = outCount + (elementCount + self->_6C->_08);
+            setCount(outList, base);
+            setCount(self->_68, elementCount);
+            igS32 writeIndex = 0;
+            for (igS32 k = 0; k < elementCount; k++) {
+                Element* elem = (Element*)elements->_10[k];
+                igS32 value;
+                if (VT(elem)->v0x04C(elem) == (void*)lbl_80239530) {
+                    igS32 index = findSorted(context->_24, (igU32)elem->_10);
+                    value = (igS32)context->_28->_10[index] +
+                            context->_44[elem->_08];
+                } else {
+                    value = elem->_0A + context->_44[elem->_08];
+                }
+                self->_68->_10[writeIndex] = (void*)value;
+                Package* entry = lookup[value];
+                entry->_30 = (igObject*)group;
+                if ((igObject*)elem != entry->_24) {
+                    entry->_24 = (igObject*)elem;
+                    outList->_10[outCount] = elem;
+                    outCount++;
+                }
+                writeIndex++;
             }
-            self->_68->_10[writeIndex] = (void*)value;
-            Package* entry = lookup[value];
-            entry->_30 = (igObject*)group;
-            if ((igObject*)elem != entry->_24) {
-                entry->_24 = (igObject*)elem;
-                outList->_10[outCount] = elem;
-                outCount++;
-            }
-            writeIndex++;
-        }
-        igS32 storeIndex = outCount;
-        for (igS32 k = 0; k < self->_6C->_08; k++) {
-            Package* entry = lookup[(igS32)self->_6C->_10[k]];
-            if (entry->_30 != (igObject*)group) {
-                igObject* value = (igObject*)entry->_14;
-                if (entry->_24 != value) {
-                    entry->_24 = value;
-                    outList->_10[storeIndex] = value;
-                    storeIndex++;
+            igS32 storeIndex = outCount;
+            for (igS32 k = 0; k < self->_6C->_08; k++) {
+                Package* entry = lookup[(igS32)self->_6C->_10[k]];
+                if (entry->_30 != (igObject*)group) {
+                    igObject* value = (igObject*)entry->_14;
+                    if (entry->_24 != value) {
+                        entry->_24 = value;
+                        outList->_10[storeIndex] = value;
+                        storeIndex++;
+                    }
                 }
             }
-        }
-        outCount = storeIndex;
-        setCount(outList, outCount);
+            outCount = storeIndex;
+            setCount(outList, outCount);
 
-        /* Swap the two work lists and clear the new spare one. */
-        Array* tmp = self->_6C;
-        addRefObject((igObject*)tmp);
-        assignArray(&self->_6C, self->_68);
-        assignArray(&self->_68, tmp);
-        releaseObject((igObject*)tmp);
-        self->_68->_08 = 0;
+            /* Swap the two work lists and clear the new spare one. */
+            Array* tmp = self->_6C;
+            addRefObject((igObject*)tmp);
+            assignArray(&self->_6C, self->_68);
+            assignArray(&self->_68, tmp);
+            releaseObject((igObject*)tmp);
+            self->_68->_08 = 0;
+        }
 
         Variant* variant = group->_10;
         switch (variant->_08) {

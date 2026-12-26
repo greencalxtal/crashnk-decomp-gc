@@ -11,7 +11,7 @@
 
 extern "C" {
 void* fn_8004E1C0(void);
-void* fn_80060A2C(void);
+void* fn_80060A2C(void* pool);
 igU32 fn_80046988(igS32 size);
 igU32 fn_8004679C(igU32 memory);
 void* fn_800468DC(void* pool, const char* text);
@@ -52,8 +52,8 @@ static void* stringPool(void) {
 }
 
 // Adds one named entry: the object takes the name, the kind word and joins the list.
-static void addEntry(void* list, const char* name, igU32 kind) {
-    void* obj = fn_80060A2C();
+static void addEntry(void* list, void* pool, const char* name, igU32 kind) {
+    void* obj = fn_80060A2C(pool);
     void* tmp = fn_800468DC(stringPool(), name);
     fn_80054CEC(obj, &tmp);
     if (tmp)
@@ -65,8 +65,6 @@ static void addEntry(void* list, const char* name, igU32 kind) {
 }
 
 extern "C" void fn_80029B74(void* self) {
-    fn_8004E1C0();
-    addEntry(self, lbl_801F2C70, 0);
-    fn_8004E1C0();
-    addEntry(self, lbl_801F2C78, 4);
+    addEntry(self, fn_8004E1C0(), lbl_801F2C70, 0);
+    addEntry(self, fn_8004E1C0(), lbl_801F2C78, 4);
 }

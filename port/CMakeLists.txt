@@ -96,6 +96,10 @@ add_library(port_game OBJECT ${PORT_SOURCES})
 target_compile_options(port_game PRIVATE ${PORT_ARCH_FLAGS} ${PORT_CXX_FLAGS} -g -O1 -include "${PORT_PRELUDE}")
 target_include_directories(port_game PRIVATE "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
+if(PORT_NO_X86_SSE)
+  # Anchors address a unit's .bss without its symbol, past the retail-layout block.
+  target_compile_options(port_game PRIVATE -fno-section-anchors)
+endif()
 set_target_properties(port_game PROPERTIES LINKER_LANGUAGE CXX POSITION_INDEPENDENT_CODE OFF)
 
 # --- port runtime and main ----------------------------------------------------------
@@ -104,7 +108,7 @@ target_compile_options(port_rt PRIVATE ${PORT_ARCH_FLAGS} -g -O1 -fno-strict-ali
 target_include_directories(port_rt PRIVATE include)
 target_compile_definitions(port_rt PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 
-add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp src/os_host.cpp)
+add_library(port_main OBJECT src/main.cpp src/ig_object.cpp src/msl_heap.cpp src/arena_host.cpp src/os_host.cpp src/dvd_host.cpp)
 target_compile_options(port_main PRIVATE ${PORT_ARCH_FLAGS} -std=gnu++17 -fno-exceptions -fno-rtti -g -O1 -Wall -include "${PORT_PRELUDE}")
 target_include_directories(port_main PRIVATE include "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_main PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
@@ -185,8 +189,12 @@ add_dependencies(port_stubs port_game port_rt port_main port_data)
 target_compile_options(port_stubs PRIVATE ${PORT_ARCH_FLAGS} -g -O0 -w)
 target_include_directories(port_stubs PRIVATE include)
 
-add_executable(crashnk_port $<TARGET_OBJECTS:port_game> $<TARGET_OBJECTS:port_rt>
-               $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_data> $<TARGET_OBJECTS:port_stubs>)
+# port_stubs first: its .bss block (retail layout) replaces the units' own
+# definitions, and the first definition wins. gen_stubs.py rejects any other
+# duplicate, since the linker no longer does.
+add_executable(crashnk_port $<TARGET_OBJECTS:port_stubs> $<TARGET_OBJECTS:port_game>
+               $<TARGET_OBJECTS:port_rt> $<TARGET_OBJECTS:port_main> $<TARGET_OBJECTS:port_data>)
+target_link_options(crashnk_port PRIVATE -Wl,--allow-multiple-definition)
 set_target_properties(crashnk_port PROPERTIES LINKER_LANGUAGE CXX)
 if(PORT_ARCH STREQUAL "vita-arm")
   # ARMv7 ELF for the Vita: the toolchain file adds -Wl,-q (keeps the relocation

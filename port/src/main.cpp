@@ -208,6 +208,58 @@ static void stage_init_igmempools(void *)
     expect(((void**)lbl_1_bss_730)[0x7C / 4] != nullptr, "manager +0x7C holds the pool the engine context takes");
 }
 
+// 8. Loads a small .igb of the disc with the engine's own reader and compares
+// what it built with what port/tools/gc_assets.py reads from the same file.
+extern "C" {
+void* fn_800440B8(void* pool);         // creates an igIGBFile
+void fn_1_1254(void* mgr, void* ctx);  // boot step after fn_1_4030: registers the library classes
+}
+
+template <class T> static T& field(void* obj, int offset)
+{
+    return *(T*)((char*)obj + offset);
+}
+
+typedef int (*ReadFileFn)(void* self, const char* name); // igIGBFile vtable +0x68
+typedef void* (*GetMetaFn)(void* self);                  // igObject vtable +0x4C
+
+static void stage_igb_load(void *)
+{
+    static const char* const kClasses[] = {
+        "igInfoList", "igNodeList", "igTextureList", "igTransformSequence1_5", "igLongList", "igSceneInfo",
+        "igTransform", "igGraphPathList", "igNodeList", "igVec3fList", "igQuaternionfList"};
+    const size_t expected = sizeof kClasses / sizeof kClasses[0];
+    if (!getenv("PORT_DISC_ROOT")) {
+        printf("      skipped: PORT_DISC_ROOT is not set\n");
+        return;
+    }
+    // As fn_1_760 does before anything loads: the pool the context takes, then the classes.
+    field<void*>(lbl_802329D0, 0x34) = field<void*>(lbl_1_bss_730, 0x7C);
+    fn_1_1254(lbl_1_bss_730, lbl_802329D0);
+    void* file = fn_800440B8(nullptr);
+    expect_result(file != nullptr, "fn_800440B8 created an igIGBFile");
+    if (!file)
+        return;
+    int entries = field<ReadFileFn>(field<void*>(file, 0), 0x68)(file, "gcn/gfx/ui/butanim.igb");
+    printf("      readFile = %d entries, magic 0x%X, version 0x%X, byte swap %d\n", entries, field<igU32>(file, 0x54),
+           field<igU32>(file, 0x58), field<igU8>(file, 0x94));
+    expect_result(entries > 0, "igIGBFile::readFile");
+    expect_result(field<igU8>(file, 0x94) == 0, "the little-endian file needs no byte swap");
+    size_t objects = 0;
+    for (int i = 0; i < entries; i++) {
+        void* entry = field<void**>(file, 0x10)[i];
+        void* entry_meta = field<GetMetaFn>(field<void*>(entry, 0), 0x4C)(entry);
+        void* object = field<void*>(entry, 0x18);
+        if (strcmp(field<const char*>(entry_meta, 0x1C), "igObjectDirEntry") || !object)
+            continue;
+        const char* name = field<const char*>(field<GetMetaFn>(field<void*>(object, 0), 0x4C)(object), 0x1C);
+        printf("      object %zu: %s\n", objects, name);
+        expect_result(objects < expected && !strcmp(name, kClasses[objects]), "object class as gc_assets.py reads it");
+        objects++;
+    }
+    expect_result(objects == expected, "11 objects, as gc_assets.py reads them");
+}
+
 static const Stage kStages[] = {
     {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
@@ -216,6 +268,7 @@ static const Stage kStages[] = {
     {"pool-meta", "igMemoryPool_getMetaObject", stage_memory_pool_meta, 0},
     {"memory-subsystem", "REL boot: fn_1_208 (creates lbl_1_bss_894)", stage_memory_subsystem, 0},
     {"initIGMemPools", "REL boot step fn_1_4030 (\"initIGMemPools\")", stage_init_igmempools, 0},
+    {"igb-load", "igIGBFile::readFile on gcn/gfx/ui/butanim.igb", stage_igb_load, 0},
 };
 
 int main(int argc, char **argv)

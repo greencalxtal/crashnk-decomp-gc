@@ -70,7 +70,7 @@ void fn_1_760(void* mgr, void* a, void* b);
 void fn_1_0();
 
 void* fn_8004E1C0();
-void* fn_8005DC80();
+void* fn_8005DC80(void* pool);
 void* fn_80046988(u32 size);
 void* fn_8004679C(void* p);
 void* fn_800468DC(void* table, void* key);
@@ -130,9 +130,9 @@ static inline void* internString(void* key) {
 }
 
 void fn_1_208() {
-    fn_8004E1C0();
+    void* pool = fn_8004E1C0();
     {
-    ObjRef obj(fn_8005DC80());
+    ObjRef obj(fn_8005DC80(pool));
     {
     StrRef value(internString(&lbl_1_data_548));
     fn_80054CEC(obj.p, &value.p);
