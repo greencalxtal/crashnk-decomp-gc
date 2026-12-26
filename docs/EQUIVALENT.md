@@ -3790,7 +3790,7 @@ byte (100%) and are not listed.
 | `ig/igA_80129570.cpp` | `fn_801295C0` | 60 | 73.3 | same global addressing and index order as `fn_80129570`; the `divw 12` is identical (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_801295FC` | 108 | 98.9 | index delta first, float tie-break; same instructions, only register numbers differ (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_80129668` | 212 | 92.0 | releases the +0x64/+0x20 list entries and clears it; four bytes shorter, register allocation only (audit clean) |
-| `ig/igA_80129570.cpp` | `fn_80129768` | 1344 | 43.2 | dependency walk over the package graph; retail reloads the list pointer at each guarded access (18 more instructions), every aligned instruction has the same operands (audit clean) |
+| `ig/igA_80129570.cpp` | `fn_80129768` | 1344 | 77.6 | dependency walk over the package graph, including retail's skip of an element list equal to the previous group's; retail reloads the list pointer at each guarded access (2026-12-26) |
 | `ig/igA_80129570.cpp` | `fn_80129CA8` | 1032 | 71.4 | quicksort partition; the same guarded swaps and pivot scans, retail repeats list loads (18 more instructions), operands align (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_8012A0B0` | 156 | 91.5 | two-element sort path; same instructions, other registers (audit clean) |
 | `ig/igA_80129570.cpp` | `fn_8012A14C` | 288 | 23.4 | insertion sort; the swap is written as an explicit `slot[-1]` pair so the retail `stw -4(base)` shape is reproduced (audit clean) |
