@@ -13,14 +13,14 @@
  * GCNE7D relevance: the DOL contains "igIGBFile::readFile(%s)",
  * "igIGBFile::readFile() - External Entry ...", the ig*MetaField type-name
  * pool and ".igb"/"%s.igm" strings, so the same loader family is present. [GC]
- * The on-disc GCNE7D IGB *version* and endianness are NOT verified here; the
- * PS2 asset files are little-endian, a GameCube build is expected to be
- * big-endian. Treat all field endianness as [U] until a GC asset is parsed.
+ * All 487 GCNE7D .igb files parse completely with this layout
+ * (port/tools/gc_assets.py): version 5 and little-endian, as on the PS2. The
+ * GameCube engine swaps them at load (fn_80040F7C). [GC]
  *
- * Stream order (PS2, verified):
+ * Stream order:
  *   header (5 x {size,count}, magic 0xFADA, version)
  *   type table           (sections[4]): count x igMetaFieldDef + names,
- *                        then igIGBShaderSection + symbol names
+ *                        then igIGBPoolSection + memory pool names
  *   struct table         (sections[1]): count x igMetaObjectDef + names +
  *                        fieldCount x igMetaFieldEntry
  *   ref table            (sections[0]): count x igIGBRefHeader + payload
@@ -64,16 +64,16 @@ IG_STATIC_ASSERT(sizeof(igIGBHeader) == 48, igigbheader_is_48_bytes);
 IG_STATIC_ASSERT(IG_OFFSETOF(igIGBHeader, magic)   == 40, magic_at_0x28);
 IG_STATIC_ASSERT(IG_OFFSETOF(igIGBHeader, version) == 44, version_at_0x2c);
 
-/* Shader subsection that follows the type table. [PS2]
- * Followed by `symbolCount` u32 name lengths and that many NUL-terminated
- * shader-symbol names. */
-typedef struct igIGBShaderSection {
+/* Memory pool names, after the type table ("ImageData", "VertexData", ...;
+ * the PS2 parser calls them shader symbols). Followed by `poolCount` u32 name
+ * lengths and that many NUL-terminated names. [GC] */
+typedef struct igIGBPoolSection {
     igU32 size;
-    igU32 unk04;        /* parser: shader_val */
-    igU32 symbolCount;
-} igIGBShaderSection;
+    igU32 unk04;        /* meaning unknown [U] */
+    igU32 poolCount;
+} igIGBPoolSection;
 
-IG_STATIC_ASSERT(sizeof(igIGBShaderSection) == 12, igigbshadersection);
+IG_STATIC_ASSERT(sizeof(igIGBPoolSection) == 12, igigbpoolsection);
 
 /* Reference kinds. [PS2] */
 #define IG_IGB_REF_OBJECT 3u
@@ -99,14 +99,14 @@ typedef struct igIGBObjectRef {
 
 /* Static-data reference payload (+12..+28). [PS2]
  *   dataSize  byte length of the block in the static-data section
- *   dataType  consumer-defined type tag [U]
- *   unk08     unknown (parser: unk2)
- *   unk0c     unknown signed word (parser: unk3) */
+ *   dataType  element type, index into the type table [GC]
+ *   unk08     low byte 0 or 1, the rest may be 0xCD fill; meaning unknown [U]
+ *   pool      index into the memory pool names, -1 for none [GC] */
 typedef struct igIGBDataRef {
     igU32 dataSize;
     igU32 dataType;
     igU32 unk08;
-    igS32 unk0c;
+    igS32 pool;
 } igIGBDataRef;
 
 _Static_assert(sizeof(igIGBObjectRef) == 4,  "object ref payload");
