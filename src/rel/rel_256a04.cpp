@@ -30,8 +30,8 @@ void* fn_1_256CC0(void* arg0, u32 arg1);
 void* fn_1_256DA8(void* arg0, void* arg1);
 void fn_1_237F48(void* stream, const char* str);
 void fn_1_237F08(void* stream, s8 value);
-void fn_1_238074(void* stream, f32 value);
-void fn_1_238008(void* stream, u32 value);
+void* fn_1_238074(void* stream, f32 value);
+void* fn_1_238008(void* stream, u32 value);
 void fn_1_2381C4(void* stream, void* data, s32 size);
 char* fn_1_252590(void* a, void* str);
 void fn_1_236D24(void* p);
@@ -79,8 +79,8 @@ extern "C" void* fn_1_256BC8(void* arg0_, f32 arg1) {
     switch (*(s32*)(arg0 + 0xC)) {
     case 0:
         indent256A04(arg0);
-        fn_1_238074(*(void**)(arg0 + 0x80), arg1);
-        fn_1_237F48(*(void**)(arg0 + 0x80), lbl_1_rodata_19BF0);
+        fn_1_237F48(fn_1_238074(*(void**)(arg0 + 0x80), arg1),
+                    lbl_1_rodata_19BF0);
         break;
     case 1: {
         f32 raw = arg1;
@@ -102,8 +102,8 @@ extern "C" void* fn_1_256CC0(void* arg0_, u32 arg1) {
     switch (*(s32*)(arg0 + 0xC)) {
     case 0:
         indent256A04(arg0);
-        fn_1_238008(*(void**)(arg0 + 0x80), arg1);
-        fn_1_237F48(*(void**)(arg0 + 0x80), lbl_1_rodata_19BF0);
+        fn_1_237F48(fn_1_238008(*(void**)(arg0 + 0x80), arg1),
+                    lbl_1_rodata_19BF0);
         break;
     case 1: {
         u32 v = (arg1 << 24) + ((arg1 << 8) & 0xFF0000) +
