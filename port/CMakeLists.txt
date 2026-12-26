@@ -12,7 +12,7 @@ cmake_minimum_required(VERSION 3.16)
 project(crashnk_port C CXX)
 
 set(PORT_ARCH "x86-32" CACHE STRING "x86-32 (GameCube pointer layout), host-dev (64-bit smoke build, NOT the real layout) or vita-arm (PS Vita ELF, needs the VitaSDK toolchain)")
-set_property(CACHE PORT_ARCH PROPERTY STRINGS x86-32 host-dev vita-arm)
+set_property(CACHE PORT_ARCH PROPERTY STRINGS x86-32 linux-arm host-dev vita-arm)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 get_filename_component(PORT_REPO "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
@@ -37,6 +37,11 @@ if(PORT_ARCH STREQUAL "x86-32")
       "To only check that the scaffold compiles and links with the 64-bit host toolchain\n"
       "(NOT the GameCube layout): -DPORT_ARCH=host-dev")
   endif()
+elseif(PORT_ARCH STREQUAL "linux-arm")
+  # ARMv7 Linux build of the Vita CPU, run under qemu-arm (PLAN.md P4):
+  #   -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++
+  set(PORT_ARCH_FLAGS -march=armv7-a -mfpu=neon -mfloat-abi=hard -fsigned-char) # mwcc: -char signed
+  set(PORT_NO_X86_SSE TRUE)
 elseif(PORT_ARCH STREQUAL "host-dev")
   set(PORT_ARCH_DEFS PORT_HOST_DEV=1)
   message(WARNING "PORT_ARCH=host-dev: 64-bit smoke build, not the GameCube pointer layout")
@@ -50,11 +55,11 @@ elseif(PORT_ARCH STREQUAL "vita-arm")
       "  cmake -S port -B build/port-vita -DPORT_ARCH=vita-arm \\\n"
       "      -DCMAKE_TOOLCHAIN_FILE=$ENV{VITASDK}/share/vita.toolchain.cmake")
   endif()
-  set(PORT_ARCH_FLAGS -march=armv7-a -mfpu=neon -mfloat-abi=hard)
+  set(PORT_ARCH_FLAGS -march=armv7-a -mfpu=neon -mfloat-abi=hard -fsigned-char)
   set(PORT_ARCH_DEFS PORT_VITA=1)
   set(PORT_NO_X86_SSE TRUE)
 else()
-  message(FATAL_ERROR "PORT_ARCH must be x86-32, host-dev or vita-arm")
+  message(FATAL_ERROR "PORT_ARCH must be x86-32, linux-arm, host-dev or vita-arm")
 endif()
 
 # --- source list, generated from what is decompiled today ----------------------
@@ -122,7 +127,7 @@ set(PORT_DATA_DEPS
   "${CMAKE_CURRENT_SOURCE_DIR}/tools/gen_data.py"
   "${PORT_REPO}/config/GCNE7D/symbols.txt" "${PORT_REPO}/config/GCNE7D/symbols_rel.txt"
   "${PORT_REPO}/config/GCNE7D/splits_rel.txt")
-if(PORT_ARCH STREQUAL "x86-32" OR PORT_ARCH STREQUAL "vita-arm")
+if(PORT_ARCH STREQUAL "x86-32" OR PORT_ARCH STREQUAL "vita-arm" OR PORT_ARCH STREQUAL "linux-arm")
   set(PORT_POINTER_SIZE 4)
 else()
   set(PORT_POINTER_SIZE 8)

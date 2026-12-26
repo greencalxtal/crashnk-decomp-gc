@@ -47,6 +47,20 @@ cmake -S port -B build/port-dev -DPORT_ARCH=host-dev && cmake --build build/port
 `host-dev` is a 64-bit smoke build: `sizeof(long)` is 8, so it does **not**
 have the GameCube layout and says so at start-up. Never judge behaviour with it.
 
+The same CPU can be run on the PC under qemu (`sudo apt install
+g++-arm-linux-gnueabihf qemu-user-static`; on Debian this removes
+`g++-multilib`). Prefer it for behaviour: on x86-32 a function returning a
+ref object and one writing to an out pointer do not share a calling
+convention, on ARM (and PowerPC) they do.
+
+```sh
+cmake -S port -B build/port-arm -DPORT_ARCH=linux-arm -DCMAKE_SYSTEM_NAME=Linux \
+    -DCMAKE_SYSTEM_PROCESSOR=arm -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc \
+    -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++
+cmake --build build/port-arm -j
+qemu-arm -L /usr/arm-linux-gnueabihf build/port-arm/crashnk_port --survey
+```
+
 The PS Vita target is an ARMv7 ILP32 ELF built with the VitaSDK toolchain
 (compile and link only: it is not deployed from this scaffold):
 
