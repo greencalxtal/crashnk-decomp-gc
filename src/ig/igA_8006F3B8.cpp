@@ -18,7 +18,7 @@ igU32 fn_8006F790(igU32* table, igU32 index);
 
 typedef void (*DumpFn)(void* self, void* out);
 
-// Dump every non-null page of the 2-bit tag table, then the seven counters
+// Dump every non-null page of the 2-bit tag table, then the six counters
 // the sink object fills in.
 extern "C" void fn_8006F3B8(void* sink) {
     char buf[0x100];
@@ -46,12 +46,12 @@ extern "C" void fn_8006F3B8(void* sink) {
             fn_8005E4F8();
         }
     }
-    igU32 vals[7];
+    igU32 vals[6];
     void** vt = *(void***)sink;
     ((DumpFn)vt[0x48 / 4])(sink, vals);
     fn_8005E220((char*)lbl_801FCD60 + 0x24);
     fn_8005E4F8();
-    for (igU32 i = 0; i < 7; i++) {
+    for (igU32 i = 0; i < 6; i++) {
         fn_8005E220((char*)lbl_801FCD60 + 0x40 + i * 0x28, vals[i], vals[i]);
         fn_8005E4F8();
     }
@@ -93,7 +93,9 @@ extern "C" void fn_8006F574(void* self, igU32 start, igU32 count) {
             }
         }
     }
-    if ((total & 0x3F) != 0) {
+    // Retail quirk, kept: the tail flush runs only when total is a multiple of 64
+    // (a partial last line is dropped, a full one is followed by a blank line).
+    if ((total & 0x3F) == 0) {
         strcpy(buf + len, (char*)lbl_801FCD60 + 0x10);
         fn_8005E220(buf);
         fn_8005E4F8();
