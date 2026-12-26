@@ -11,7 +11,8 @@
 // The arena block header at payload-4 is emulated for the short form, because
 // igArenaMemoryPool::getMemorySize (a matched retail unit) reads it:
 //   word +0  size bits 27..8 (payload size, low 20 bits), bit 0 = long header.
-// The host base pointer of the malloc block is kept at payload-8.
+// The host base pointer of the malloc block is kept at payload-8 and the whole
+// size at payload-12 (the short header loses it from 1 MB on).
 
 #include <stdlib.h>
 #include <string.h>
@@ -41,19 +42,25 @@ extern "C" void* fn_8001B618(void* pool, void* ptr, port_u32 size, port_u32 alig
     }
 
     if (ptr == 0) { // allocate
-        char* raw = (char*)malloc((size_t)size + align + 8);
+        char* raw = (char*)malloc((size_t)size + align + 12);
         if (raw == 0)
             return 0;
-        // Align the payload, keeping room for base (payload-8) and header
-        // (payload-4).
-        unsigned long p = ((unsigned long)raw + 8 + align - 1) & ~(unsigned long)(align - 1);
+        // Align the payload, keeping room for size, base and header.
+        unsigned long p = ((unsigned long)raw + 12 + align - 1) & ~(unsigned long)(align - 1);
+        *(port_u32*)(p - 12) = size;
         *(void**)(p - 8) = raw;
         *(port_u32*)(p - 4) = (size << 8) & 0x0FFFFF00u; // short header, payload size
+        // As at the end of the retail function: fn_80019D24 (calloc) relies on it.
+        port_u32 flags = *(port_u32*)((char*)pool + 0x70);
+        if (flags & 2)
+            memset((void*)p, 0xCD, size);
+        else if (flags & 4)
+            memset((void*)p, 0, size);
         return (void*)p;
     }
 
     // realloc
-    port_u32 oldSize = (*(port_u32*)((char*)ptr - 4) >> 8) & 0xFFFFFu;
+    port_u32 oldSize = *(port_u32*)((char*)ptr - 12);
     void* fresh = fn_8001B618(pool, 0, size, align);
     if (fresh == 0)
         return 0;

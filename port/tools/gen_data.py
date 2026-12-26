@@ -20,6 +20,8 @@ What it does
      big-endian scalars converted to host order and 32-bit pointer words
      replaced by expressions that name the target symbol, so the host linker
      assigns the real port address (a raw GameCube address would be wrong).
+     DOL pointers are recognised by value; main.rel holds zeros there and names
+     every pointer word in its own relocation table.
 
 No game byte is ever written into the repository: the output lives under the
 port's build directory, and the tool runs only when the user's image exists.
@@ -111,8 +113,6 @@ class RelImage:
         self.blob = Path(path).read_bytes()
         h = self.blob
         self.num_sections, info_off = struct.unpack(">2I", h[0x0C:0x14])
-        # OSModuleHeader: ... fixSize is the 19th word (0x48) when present
-        self.fix_size = struct.unpack(">I", h[0x48:0x4C])[0] if len(h) >= 0x4C else 0
         entries = []
         for i in range(self.num_sections):
             off, size = struct.unpack(">2I", h[info_off + 8 * i:info_off + 8 * i + 8])
@@ -132,8 +132,6 @@ class RelImage:
                     break
                 names.append((m.group(1), m.group(2)))
         self.sections = {}   # name -> (file offset, size, is_bss)
-        self.runtime = {}    # name -> runtime offset from the module base
-        rt = 0
         it = iter(entries[3:])  # sections 0-2 are empty in the retail REL
         for name, typ in names:
             try:
@@ -142,13 +140,28 @@ class RelImage:
                 break
             is_bss = typ == "bss"
             self.sections[name] = (off, size, is_bss)
-            if not is_bss:
-                # the file keeps a 0xFC header prefix before .text (text entry
-                # is 0xFD in the table, one past it; every other entry agrees)
-                rt = (rt + 3) & ~3
-                self.runtime[name] = rt
-                rt += size
-        self.runtime[".bss"] = (rt + 15) & ~15
+        self.relocs = self._read_relocs(["", "", ""] + [n for n, _ in names])
+
+    def _read_relocs(self, names):
+        """{section: {offset: (target section or None for the DOL, address)}} of
+        the absolute 32-bit relocations (R_PPC_ADDR32) outside .text."""
+        h, out = self.blob, {}
+        imp, size = struct.unpack(">2I", h[0x28:0x30])
+        for entry in range(imp, imp + size, 8):
+            module, pos = struct.unpack(">2I", h[entry:entry + 8])
+            sec, addr = "", 0
+            while True:
+                delta, typ, target, value = struct.unpack(">HBBI", h[pos:pos + 8])
+                pos += 8
+                if typ == 203:      # R_DOLPHIN_END
+                    break
+                if typ == 202:      # R_DOLPHIN_SECTION
+                    sec, addr = names[target], 0
+                    continue
+                addr += delta
+                if typ == 1 and sec != ".text":
+                    out.setdefault(sec, {})[addr] = (names[target] if module else None, value)
+        return out
 
     def locate(self, section, addr):
         """File offset of a section-relative address, None for bss."""
@@ -267,13 +280,26 @@ class DataWriter:
             vals.append(expr or f"0x{v:0{width * 2}X}")
         return {2: "uint16_t", 4: "uint32_t", 8: "uint64_t"}[width], n // width, vals
 
-    def emit_region(self, cid, base, blob, syms, resolver):
+    def emit_region(self, cid, base, blob, syms, resolver, relocs=None):
         """One section as a single object: mwcc code addresses a unit's data as
-        base symbol + offset, so neighbours must keep their retail distance."""
+        base symbol + offset, so neighbours must keep their retail distance.
+        `relocs` maps the offset of a pointer word to its (symbol, delta)."""
         fields, inits = [], []
+        relocs = relocs or {}
+        offsets = sorted(relocs)
 
-        def add(sym, raw):
-            typ, count, vals = self.member(sym, raw, resolver)
+        def add(sym, start, end):
+            for off in offsets[bisect.bisect_left(offsets, start):bisect.bisect_left(offsets, end)]:
+                if off > start:
+                    put(*self.member(sym, blob[start:off], resolver))
+                expr = self.pointer_expr(*relocs[off])
+                self.stats["ptr_words"] += expr is not None
+                put("uint32_t", 1, [expr or "0x00000000"])
+                start = off + 4
+            if end > start:
+                put(*self.member(sym, blob[start:end], resolver))
+
+        def put(typ, count, vals):
             fields.append(f"    {typ} m{len(fields)}[{count}];")
             inits.append("    {" + ",\n     ".join(
                 ", ".join(vals[i:i + 8]) for i in range(0, len(vals), 8)) + "},")
@@ -285,13 +311,13 @@ class DataWriter:
             if start < pos:
                 continue    # a second name for the same address
             if start > pos:
-                add(Sym("", s.module, s.section, base + pos, 0, "data:byte", False), blob[pos:start])
+                add(Sym("", s.module, s.section, base + pos, 0, "data:byte", False), pos, start)
             end = min(start + s.size, limit) if s.size else limit
             if end > start:
-                add(s, blob[start:end])
+                add(s, start, end)
             pos = max(end, start)
         if pos < len(blob):
-            add(Sym("", "", "", base + pos, 0, "data:byte", False), blob[pos:])
+            add(Sym("", "", "", base + pos, 0, "data:byte", False), pos, len(blob))
         self.lines += ["struct __attribute__((packed)) " + cid + "_t {"] + fields + ["};",
                        f"struct {cid}_t {cid} __attribute__((aligned(32))) = {{"] + inits + ["};"]
         self.stats["bytes"] += len(blob)
@@ -327,7 +353,11 @@ def self_check():
     w = DataWriter()
     syms = [Sym("a", "dol", ".data", 0x100, 4, "", True), Sym("b", "dol", ".data", 0x108, 2, "data:string", True)]
     w.emit_region("r", 0x100, bytes(range(1, 13)), syms, lambda v: None)
-    assert w.lines[1:5] == ["    uint32_t m0[1];", "    uint8_t m1[4];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
+    fields = w.lines[1:5]
+    w.emit_region("s", 0, bytes(12), [], lambda v: None, {4: ("f", 0)})
+    assert w.lines[-4:-1] == ["    {0x00, 0x00, 0x00, 0x00},", "    {((uint32_t)(uintptr_t)(gc_tgt_0))},",
+                                  "    {0x00, 0x00, 0x00, 0x00},"]
+    assert fields == ["    uint32_t m0[1];", "    uint8_t m1[4];", "    uint8_t m2[2];", "    uint8_t m3[2];"]
 
 
 def main():
@@ -344,7 +374,6 @@ def main():
     ap.add_argument("--symbols", default="config/GCNE7D/symbols.txt")
     ap.add_argument("--symbols-rel", default="config/GCNE7D/symbols_rel.txt")
     ap.add_argument("--splits-rel", default="config/GCNE7D/splits_rel.txt")
-    ap.add_argument("--rel-base", default="", help="runtime load address of main.rel (hex); enables REL pointer relocation")
     ap.add_argument("--pointer-size", type=int, default=4, choices=(4, 8),
                     help="size of a pointer in the port build (4 = ILP32, the real layout; 8 = host-dev smoke build)")
     args = ap.parse_args()
@@ -383,7 +412,6 @@ def main():
 
     dol = DolImage(args.dol) if Path(args.dol).is_file() else None
     rel = RelImage(args.rel, args.splits_rel) if Path(args.rel).is_file() else None
-    rel_base = int(args.rel_base, 0) if args.rel_base else None
 
     # sorted symbol lists for nearest-symbol pointer resolution
     dol_syms = sorted((s.addr, s.name) for s in table.values() if s.module == "dol")
@@ -395,8 +423,8 @@ def main():
     for v in rel_by_section.values():
         v.sort()
 
-    def resolve_dol(v):
-        if dol is None or not dol.mapped(v):
+    def resolver(v):
+        if v == 0 or dol is None or not dol.mapped(v):
             return None
         i = bisect.bisect_right(dol_addrs, v) - 1
         if i < 0:
@@ -404,36 +432,24 @@ def main():
         a, n = dol_syms[i]
         return (n, v - a)
 
-    def resolve_rel(v):
-        if rel is None or rel_base is None or not (rel_base <= v < rel_base + rel.fix_size):
-            return None
-        off = v - rel_base
-        # find the section whose runtime range holds the offset
-        best = None
-        for sec, start in rel.runtime.items():
-            if sec == ".bss":
-                continue
-            size = rel.sections[sec][1]
-            if start <= off < start + size:
-                best = (sec, off - start)
-        if best is None:
-            return None
-        sec, saddr = best
-        lst = rel_by_section.get(sec, [])
-        addrs = [a for a, _ in lst]
-        i = bisect.bisect_right(addrs, saddr) - 1
-        if i < 0:
-            return None
-        a, n = lst[i]
-        return (n, saddr - a)
-
-    def resolver(v):
-        if v == 0:
-            return None
-        r = resolve_dol(v)
-        if r is None:
-            r = resolve_rel(v)
-        return r
+    def rel_pointers(section):
+        """{offset: (symbol, delta)} for the pointer words of a REL section."""
+        out = {}
+        for off, (sec, v) in rel.relocs.get(section, {}).items():
+            if sec is None:
+                hit = resolver(v)
+            else:
+                lst = rel_by_section.get(sec, [])
+                i = bisect.bisect_right(lst, (v, "\x7f")) - 1
+                hit = (lst[i][1], v - lst[i][0]) if i >= 0 else None
+                if sec == ".text" and hit and hit[1]:
+                    continue    # jump table: a label inside a PowerPC function
+                if hit is None:
+                    hit = (f"lbl_1_{sec[1:]}_{v:X}", 0)
+                    infer_rel_symbol(hit[0], table)
+            if hit:
+                out[off] = hit
+        return out
 
     # 3. emit
     w = DataWriter(args.pointer_size)
@@ -475,7 +491,8 @@ def main():
                              and (s.module == "dol" or x.section == s.section)),
                             key=lambda x: (x.addr, -x.size))
             n_targets = len(w.targets)
-            w.emit_region(cid, base, image.blob[off:off + size], inside, resolver)
+            w.emit_region(cid, base, image.blob[off:off + size], inside, resolver,
+                          rel_pointers(s.section) if s.module == "rel" else None)
             for target in list(w.targets)[n_targets:]:
                 if target not in queued and target not in defined:
                     queued.add(target)
@@ -496,8 +513,7 @@ def main():
 
     rep = ["# data loaded from the user's main.dol/main.rel (generated, not committed)",
            f"# provided: {len(provided)} symbols, {w.stats['bytes']} bytes, "
-           f"{w.stats['ptr_words']} pointer words relocated"
-           + (f" (REL base {rel_base:#x})" if rel_base is not None else " (REL pointers left numeric: no --rel-base)")]
+           f"{w.stats['ptr_words']} pointer words relocated"]
     if dol is None or rel is None:
         rep.append(f"# main.dol: {'found' if dol else 'MISSING'}, main.rel: {'found' if rel else 'MISSING'}"
                    " - missing modules are not loaded")

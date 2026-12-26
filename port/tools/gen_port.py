@@ -105,6 +105,15 @@ SHIMS = [
      r'__declspec\(section "\.ctors"\)',
      '__attribute__((section(".ctors")))',
      'mwcc `__declspec(section ...)` has no g++ spelling; the attribute selects the same section'),
+    ("fwd-args-decl", r"twins/.*\.cpp$",
+     rf'(?m)^extern "C" (\w+\*?) ({FWD_LIBC})\((.*double.*)\);$',
+     r'extern "C" \1 port_fwd_\2(\3) __asm__("\2");',
+     'a thunk that passes every argument register on declares the libc function with 13 '
+     'arguments: declare it under another name for the same symbol'),
+    ("fwd-args-call", r"twins/.*\.cpp$",
+     rf'(?m)^(    (?:return )?)({FWD_LIBC})\((a0, .*)\);$',
+     r'\1port_fwd_\2(\3);',
+     'the same thunk calls it through that name'),
     ("fwd-call-decl", r"twins/.*\.cpp$",
      rf'extern\s+"C"\s+void\s+({FWD_LIBC})\(\);\s*\n',
      '',
@@ -133,11 +142,16 @@ SHIMS = [
      'mwcc accepts a tentative array definition at namespace scope; C++ needs the extern'),
     ("libc-redecl", r"\.(cpp|c)$",
      r'(?m)^[ \t]*(?:extern[ \t]+"C"[ \t]+)?(?:void|char|int|s32|igS32|u32|igU32|unsigned|size_t)'
-     r'(?:[ \t]+int)?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strncpy|memcpy|memset|memmove|memcmp)'
+     r'(?:[ \t]+int)?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strcpy|strncpy|strcat|strncat|strchr|strrchr|'
+     r'memcpy|memset|memmove|memcmp|rand)'
      r'[ \t]*\([^;\n]*\);[ \t]*\n',
      '',
      'the host libc headers (force-included by the prelude) already declare these functions; '
      'the decompiled prototypes differ in return type or const-ness, which C++ rejects'),
+    ("bus-clock", r"\.cpp$",
+     r'\*\((?:volatile )?(?:igU32|u32)\*\)0x800000F8', '162000000u',
+     'OS_BUS_CLOCK is a word of the console low memory, which a host does not map: 162 MHz, '
+     'the clock OSGetTime of port/src/gc_replacements.c is scaled to'),
     ("refcount-byte", r"ig/ig(A_4f5f8|A_589a4|A_5a8b4|Meta_80058A78|Meta_80058B68)\.cpp$",
      r'(\((?:igU8|Byte5)\*\)\(\(char\*\)|\(\(igU8\*\))((?:self|pool) \+ )([45])\)',
      lambda m: f"{m[1]}{m[2]}{11 - int(m[3])})",
@@ -147,6 +161,12 @@ SHIMS = [
      r'\*\(igU8\*\)&pool->_refCount',
      '((igU8*)&pool->_refCount)[3]',
      'same top byte of the reference word, reached through the member'),
+    ("static-meta-name", r"ig/igNamedObject\.cpp$",
+     r'(?m)^igMetaObject\* (\w+)::_Meta;',
+     lambda m: (f'{m[0]} extern "C" igMetaObject* _Meta__{len(m[1])}{m[1]} '
+                f'__attribute__((alias("_ZN{len(m[1])}{m[1]}5_MetaE")));'),
+     'other units name this static member by its mwcc symbol; g++ mangles it differently, '
+     'which made two variables of it (the registered class looked empty to its children)'),
 ]
 
 
@@ -253,6 +273,12 @@ def self_check():
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")
     got = re.sub(pat, repl, "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 5) + *((igU8*)self + 4);")
     assert got == "*(igU32*)((char*)self + 4) = *(igU8*)((char*)self + 6) + *((igU8*)self + 7);", got
+
+    decl, call = (next(s for s in SHIMS if s[0] == n) for n in ("fwd-args-decl", "fwd-args-call"))
+    got = 'extern "C" int free(void*, double);\n    return free(a0, f1);\n'
+    for _, _, pat, repl, _ in (decl, call):
+        got = re.sub(pat, repl, got)
+    assert got == 'extern "C" int port_fwd_free(void*, double) __asm__("free");\n    return port_fwd_free(a0, f1);\n', got
 
 
 def sh(cmd, **kw):

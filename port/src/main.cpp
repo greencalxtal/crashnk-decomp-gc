@@ -37,6 +37,8 @@ void fn_8001CA00(int arg);
 // DOL 0x80052638: not decompiled yet (trap stub). Same shape for igMemoryPool,
 // the pool base class.
 void igMemoryPool_getMetaObject(igMetaObject** out);
+extern igMetaObject* lbl_80232948; // the class objects those two fill
+extern igMetaObject* lbl_80233500;
 // REL .text 0x208: decompiled in src/rel/rel_8.cpp (equivalent). The memory
 // subsystem init that fn_1_8 runs before the pool table; it ends by creating
 // the global allocator at lbl_1_bss_894 (lbl_1_bss_760 + 0x134) through
@@ -129,19 +131,21 @@ static void stage_engine_context(void *)
 // Real decompiled code (igMeta_8001C578.cpp) from here on.
 static void stage_meta_registry(void *)
 {
-    igMetaObject *meta = nullptr;
-    igArenaMemoryPool_getMetaObject(&meta);
+    igMetaObject *list = nullptr; // null when an earlier stage registered the class
+    igArenaMemoryPool_getMetaObject(&list);
+    igMetaObject *meta = lbl_80232948;
     printf("      igArenaMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject returned a meta object");
+    expect_result(meta != nullptr, "igArenaMemoryPool_getMetaObject registered the class");
 }
 
 // 5. igMemory pools: the pool base class meta object.
 static void stage_memory_pool_meta(void *)
 {
-    igMetaObject *meta = nullptr;
-    igMemoryPool_getMetaObject(&meta);
+    igMetaObject *list = nullptr;
+    igMemoryPool_getMetaObject(&list);
+    igMetaObject *meta = lbl_80233500;
     printf("      igMemoryPool meta object = %p\n", (void *)meta);
-    expect_result(meta != nullptr, "igMemoryPool_getMetaObject returned a meta object");
+    expect_result(meta != nullptr, "igMemoryPool_getMetaObject registered the class");
 }
 
 // 6. The engine memory subsystem: fn_1_208 ends by creating the global

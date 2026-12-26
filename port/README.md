@@ -293,8 +293,9 @@ PS2 assets to compare):
 - **Pointers in loaded data** stay 4 bytes on an ILP32 host: `gen_data.py`
   replaces a DOL pointer word by an expression naming the target symbol, so the
   host linker assigns the port address (a raw GameCube address would be
-  wrong); a REL pointer cannot be relocated until the REL load address is
-  known, so REL data stays numeric for now. The Vita (ARMv7) is ILP32 too.
+  wrong). `main.rel` holds zeros in its pointer words; the tool takes them
+  from the REL's own relocation table (jump tables stay zero, no C code reads
+  them). The Vita (ARMv7) is ILP32 too.
 - **Static initializers**: every REL unit copies FLT_EPSILON/MAX/MIN at start-up
   (`include/rel/float_statics.h`); the port defines the three int arrays.
 
