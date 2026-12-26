@@ -224,7 +224,7 @@ extern "C" void fn_80142FB8(Node* self) {
     igS32 count = hdr->count;
     float c = lbl_801E7F70;
     float v[3] = {c, c, c};
-    float vtx[3];
+    float vtx[16]; /* a 4x4 matrix */
     float accX = box->box[0];
     float accY = box->box[1];
     float accZ = box->box[2];

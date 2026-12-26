@@ -35,7 +35,7 @@ void* fn_1_1B8D78(s32 size);
 void* fn_1_1B8E40(s32 size);
 void* memcpy(void* dst, const void* src, int n);
 void* fn_1_1B0520(void* a);
-void fn_1_1BB384(void* a, void* b);
+void fn_1_1BB384(void* a);
 void* fn_1_1A23AC();
 u8 fn_1_1B06CC(void* a, void* b);
 void fn_1_1B1A94(s32 a);
@@ -192,6 +192,12 @@ struct ListObj {
     s32 f10;    // 0x10
 };
 
+struct Item9090 {
+    s32 f0;          // 0x00
+    s32 kind;        // 0x04
+    char data[0xC];  // 0x08
+};
+
 struct Wrap {
     ListObj* f0;  // 0x00
     s32 f4;       // 0x04
@@ -229,26 +235,28 @@ extern "C" Wrap* fn_1_1B9090(Reader* arg0) {
         wrap->f0 = list;
     }
     for (s32 i = 0; i < count; i++) {
-        s32 pair0 = -1;
-        s32 pair1 = -1;
-        pair0 = read32(arg0);
-        pair1 = read32(arg0);
-        if ((u32)pair1 <= 0xBU) {
-            char buf[0x10];
-            s32 word;
-            switch (pair1) {
+        // one 0x14-byte entry on the stack: the list copies it whole
+        Item9090 item;
+        item.f0 = -1;
+        item.kind = -1;
+        memcpy(&item.f0, arg0->cursor, 4);
+        arg0->cursor += 4;
+        memcpy(&item.kind, arg0->cursor, 4);
+        arg0->cursor += 4;
+        if ((u32)item.kind <= 0xBU) {
+            switch (item.kind) {
             case 0:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
-            case 1: {
-                char* cur = arg0->cursor;
-                memcpy(buf, cur, 0xC);
+            case 1:
+                memcpy(item.data, arg0->cursor, 0xC);
                 arg0->cursor += 0xC;
-                fn_1_1BB384(buf, cur);
+                fn_1_1BB384(item.data);
                 break;
-            }
             case 2:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
             case 3:
             case 4: {
@@ -260,23 +268,27 @@ extern "C" Wrap* fn_1_1B9090(Reader* arg0) {
                 w2->f0 = (ListObj*)fn_1_1B0520(arg0);
                 memcpy(&w2->f4, arg0->cursor, 4);
                 arg0->cursor += 4;
-                word = (s32)(u32)w2;
+                *(Wrap**)item.data = w2;
                 break;
             }
             case 5:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
             case 6:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
             case 8:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
             case 9:
-                word = read32(arg0);
+                memcpy(item.data, arg0->cursor, 4);
+                arg0->cursor += 4;
                 break;
             case 10:
-                memcpy(buf, arg0->cursor, 8);
+                memcpy(item.data, arg0->cursor, 8);
                 arg0->cursor += 8;
                 break;
             case 7:
@@ -285,7 +297,7 @@ extern "C" Wrap* fn_1_1B9090(Reader* arg0) {
             }
             ListObj* list = wrap->f0;
             void** vt = *(void***)((char*)list + 8);
-            ((void (*)(ListObj*, s32*))vt[3])(list, &pair0);
+            ((void (*)(ListObj*, Item9090*))vt[3])(list, &item);
         }
     }
     return wrap;

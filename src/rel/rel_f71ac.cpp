@@ -11,7 +11,8 @@
 // goes to lbl_1_bss_1520[idx][count], its +0 word is patched from
 // lbl_1_bss_F20, its +4 word is the file name of that pointer, and
 // lbl_1_bss_2120[idx][count] gets the destructor fn_1_F75C8 before the count
-// advances. It finally releases self and returns the second node.
+// advances. It finally releases self and returns the first node, whose +0/+4
+// words the caller (fn_1_9214) overwrites with the file path and name.
 //
 // Names are local placeholders: only offsets and call targets are verified
 // from retail.
@@ -50,9 +51,9 @@ extern void* lbl_802425E8;
 extern int lbl_1_data_1B38;
 extern int lbl_1_data_1B3C;
 extern int lbl_1_data_1B2C[];
-extern int lbl_1_bss_F20[];
-extern int lbl_1_bss_1520[];
-extern int lbl_1_bss_2120[];
+extern int lbl_1_bss_F20[][128];
+extern Node* lbl_1_bss_1520[][128];
+extern int lbl_1_bss_2120[][128];
 extern int lbl_1_bss_3E658;
 
 void* fn_1_8D8C(int size);
@@ -95,27 +96,23 @@ static Node* make_node(Obj* self) {
 
 void* fn_1_F71AC(Obj* self) {
     Node* a = make_node(self);
-    if (a != 0) {
-        int i = lbl_1_data_1B38;
-        lbl_1_bss_F20[(i << 7) + lbl_1_data_1B3C] = a->obj->field8;
-    }
+    if (a != 0)
+        lbl_1_bss_F20[lbl_1_data_1B38][lbl_1_data_1B3C] = a->obj->field8;
 
     Node* b = make_node(self);
-    if (b != 0) {
-        int i = lbl_1_data_1B38;
-        lbl_1_bss_F20[(i << 7) + lbl_1_data_1B2C[i]] = b->obj->field8;
-    }
+    if (b != 0)
+        lbl_1_bss_F20[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]] = b->obj->field8;
 
-    int i = lbl_1_data_1B38;
-    int count = lbl_1_data_1B2C[i];
-    int k = (i << 7) + count;
-    lbl_1_bss_1520[k] = (int)b;
-    b->ptr = (void*)lbl_1_bss_F20[k];
-    b->name = fn_1_91A8((char*)b->ptr);
-    lbl_1_bss_2120[k] = (int)fn_1_F75C8;
-    lbl_1_data_1B2C[i] = count + 1;
+    lbl_1_bss_1520[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]] = b;
+    lbl_1_bss_1520[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]]->ptr =
+        (void*)lbl_1_bss_F20[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]];
+    char* name = fn_1_91A8(
+        (char*)lbl_1_bss_1520[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]]->ptr);
+    lbl_1_bss_1520[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]]->name = name;
+    lbl_1_bss_2120[lbl_1_data_1B38][lbl_1_data_1B2C[lbl_1_data_1B38]] = (int)fn_1_F75C8;
+    lbl_1_data_1B2C[lbl_1_data_1B38]++;
 
     release(self);
-    return b;
+    return a;
 }
 } // extern "C"

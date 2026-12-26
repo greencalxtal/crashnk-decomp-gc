@@ -88,7 +88,7 @@ s32 fn_1_1C014C(void* a, void* b);
 void fn_1_1C02C0(void* a, void* b, s32 c);
 void fn_1_1031B8(void* ctx, void* name, s32 a, s32 b, s32 c, f32 x, f32 y);
 u8 fn_1_3BAC8(u32 a);
-void fn_80142B78(void* a);
+void fn_80142B78(void* a, void* msg);
 void fn_1_1BDFF4(void* arg0, void* arg1, s32 arg2);
 s32 fn_1_1BE7C0(void* arg0, s32 arg1, void* arg2);
 }
@@ -702,5 +702,5 @@ extern "C" void fn_1_1BF8B8(void* arg0, void* arg1) {
         ((void (*)(void*))(*(void***)arg0)[27])(arg0);
         return;
     }
-    fn_80142B78(arg0);
+    fn_80142B78(arg0, arg1);
 }

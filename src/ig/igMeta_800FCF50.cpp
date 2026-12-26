@@ -156,7 +156,7 @@ struct Sub44 {
  * functions. Only the members the retail code touches are named. */
 struct Owner {
     igU8 _00[0x10];
-    void* _10; /* argument of the owner's v0x074 */
+    void* _10; /* _10 and _14: the 64-bit time v0x074 takes */
     void* _14;
     igU8 _18; /* flag: run v0x074/v0x078 on detach */
     igU8 _19[0x20 - 0x19];
@@ -180,7 +180,7 @@ struct Owner {
     igU8 _64[0xA4 - 0x64]; /* embedded subobject, address handed to helpers */
     igU8 _A4[0xEC - 0xA4];
     Ref* _EC;
-    Array* _F0; /* (first, second) pairs, 8-byte elements */
+    Array* _F0; /* 64-bit times */
     void* _F4;
     Zero8* _F8;
     Zero8* _FC;
@@ -240,16 +240,6 @@ struct WrapObj {
 
 /* Two-word value returned in r3:r4 by the v0x05C of Owner, CurveArg's
  * counterpart and the pool holder. */
-struct Pair {
-    void* first;
-    void* second;
-};
-
-/* The pair as the 64-bit time it holds: first is the high word. */
-static inline long long pairTime(const Pair& p) {
-    return (long long)(((unsigned long long)(igU32)p.first << 32) | (igU32)p.second);
-}
-
 class PairVt {
 public:
 #ifdef PORT
@@ -277,7 +267,13 @@ public:
     virtual void* s050();
     virtual void* s054();
     virtual void* s058();
-    virtual Pair s05C();
+    virtual long long s05C(); /* 64-bit time */
+    virtual void* s060();
+    virtual void* s064();
+    virtual void* s068();
+    virtual void* s06C();
+    virtual void* s070();
+    virtual void* s074(long long time);
 };
 
 typedef igS32 (*KeyCmp)(KeyObj**, KeyObj**);
@@ -458,18 +454,13 @@ extern "C" void fn_800FD4F4(Owner* self, void* arg) {
             fn_80094CA0();
         entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_802395D0)]];
         ((igObjectVt3*)entry->_14)->v0x05C(self->_3C, manager->_10->_10, manager);
-    } else {
-        fn_800FD42C(self, (char*)self + 0x64);
     }
-    if (self->_18 != 0) {
-        /* Retail passes in r4 the pointer set up for the fn_800FD42C call
-         * above (self+0x64); it is never stored again before this call. */
-        ((igObjectVt3*)self)->v0x074((char*)self + 0x64, self->_10, self->_14);
-    }
-    Pair pair = ((PairVt*)self)->s05C();
+    fn_800FD42C(self, (char*)self + 0x64);
+    if (self->_18 != 0)
+        ((PairVt*)self)->s074(*(long long*)&self->_10);
+    long long time = ((PairVt*)self)->s05C();
+    *(long long*)&self->_150->_10 = time;
     Ref150* ref = self->_150;
-    ref->_14 = pair.second;
-    ref->_10 = pair.first;
     Manager* manager = self->_34;
     igS32 slot = ref->_0A + manager->_44[ref->_08];
     Entry* entry = (Entry*)manager->_10->_10[slot];
@@ -478,17 +469,14 @@ extern "C" void fn_800FD4F4(Owner* self, void* arg) {
     fn_8013614C(self, arg);
 }
 
-extern "C" void fn_800FD6EC(Owner* self, void* unused, void* first, void* second) {
-    (void)unused; /* r4 is never read in retail */
+extern "C" void fn_800FD6EC(Owner* self, long long time) {
     Array* array = self->_F0;
     igS32 count = array->_08;
     if (count < array->_0C)
         array->_08 = count + 1;
     else
         fn_800282F4(array, count + 1, 8);
-    Pair* pair = (Pair*)((char*)array->_10 + count * 8);
-    pair->second = second;
-    pair->first = first;
+    ((long long*)array->_10)[count] = time;
 }
 
 extern "C" void fn_800FD764(Owner* self, void* arg) {
@@ -615,16 +603,16 @@ extern "C" igS32 fn_800FDCE0(void* self, BitsetArg* arg) {
 extern "C" igS32 fn_800FDD9C(Owner* self, CurveArg* arg) {
     if (arg->_14 & 0x20)
         return 0;
-    Pair pair = ((PairVt*)self)->s05C();
-    fn_80119898(arg, pairTime(pair));
+    long long time = ((PairVt*)self)->s05C();
+    fn_80119898(arg, time);
     return fn_800FF100(self, arg);
 }
 
 extern "C" igS32 fn_800FDE10(Owner* self, CurveArg* arg) {
     if (arg->_14 & 0x20)
         return 0;
-    Pair pair = ((PairVt*)self)->s05C();
-    fn_8011A52C(arg, pairTime(pair));
+    long long time = ((PairVt*)self)->s05C();
+    fn_8011A52C(arg, time);
     fn_800F77D4(self->_34, self->_EC);
     igS32 result = fn_800FF100(self, arg);
     fn_800F787C(self->_34, self->_EC);
@@ -696,11 +684,11 @@ static void* lastValue(Entry* entry) {
 }
 
 extern "C" void* fn_800FE118(ModeSelf* self, PoolHolder* holder) {
-    Pair pair = ((PairVt*)holder)->s05C();
-    ((igObjectVt3*)self)->v0x090(pairTime(pair));
+    ((igObjectVt3*)self)->v0x090(((PairVt*)holder)->s05C());
     Manager* manager = holder->_34;
     igS32 mode = self->_60;
-    if (mode < 9 && mode == 0) {
+    switch (mode) {
+    case 0: {
         Entry* entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_80239590)]];
         void* protoObj = lastValue(entry);
         void* proto = protoObj != 0 ? (char*)protoObj + 0xC : 0;
@@ -708,7 +696,7 @@ extern "C" void* fn_800FE118(ModeSelf* self, PoolHolder* holder) {
         void* item = poolAlloc(holder->_48, (void*)&fn_80093924, &poolIndex);
         return finishPoolItem(self, manager, item, 0xC, proto, false, 0, poolIndex);
     }
-    if (mode >= 9 && mode < 0x11) {
+    case 9: case 10: case 11: case 12: case 13: case 14: case 15: case 16: {
         igS16 shortIndex = (igS16)(mode - 9);
         Entry* entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_80239738)] + shortIndex];
         void* protoObj = lastValue(entry);
@@ -718,7 +706,7 @@ extern "C" void* fn_800FE118(ModeSelf* self, PoolHolder* holder) {
         void* item = poolAlloc(holder->_54, (void*)&fn_8009A3FC, &poolIndex);
         return finishPoolItem(self, manager, item, offset, proto, true, shortIndex, poolIndex);
     }
-    {
+    default: {
         igS16 shortIndex = (igS16)(mode - 1);
         Entry* entry = (Entry*)manager->_10->_10[manager->_44[metaIndex(lbl_802397B0)] + shortIndex];
         void* protoObj = lastValue(entry);
@@ -727,6 +715,7 @@ extern "C" void* fn_800FE118(ModeSelf* self, PoolHolder* holder) {
         igS32 poolIndex;
         void* item = poolAlloc(holder->_50, (void*)&fn_8009BEF8, &poolIndex);
         return finishPoolItem(self, manager, item, offset, proto, true, shortIndex, poolIndex);
+    }
     }
 }
 

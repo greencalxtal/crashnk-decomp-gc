@@ -188,12 +188,13 @@ numbers move as units are added.
 
 ## Engine core bring-up
 
-`crashnk_port` runs nine stages (`src/main.cpp`):
+`crashnk_port` runs ten stages (`src/main.cpp`):
 
 | # | Stage | Today |
 |---|---|---|
 | first | `gx-fifo`: the write FIFO of the GX library (see Graphics) | passes |
 | 1 | platform: ILP32 layout, endian helpers, MSL float limits | passes |
+| after 1 | static-init: the constructors that the source registers in `.ctors`. The host compiler drops them, so `gen_data.py` rebuilds the list (`port_ctors`) from the image, in retail order; `--boot` runs them first too | passes |
 | 2 | `igArenaMemoryPool::getMemorySize` (decompiled, `src/ig`) on a synthetic block | passes: returns `0x40`, the expected value |
 | 3 | engine context: `fn_8001CA00` (DOL `0x8001CA00`, `src/ig/igMeta_8001CA00.cpp`), the `lbl_802329D0` creator of the boot | passes |
 | 4 | igMetaObject registry: `igArenaMemoryPool_getMetaObject` (DOL `0x8001C578`, real code from `src/ig/igMeta_8001C578.cpp`) | passes |
@@ -206,12 +207,13 @@ No stage hits a stub today (`--survey`, ARM).
 
 `--boot` runs the game's real entry point instead of the stages: `fn_1_8`, which
 calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it with
-`--survey` to go past stubs. It does not reach the main loop yet. On ARM
-(2026-12-26) it creates the display and the renderer, opens `assets.gfc`, reads
+`--survey` to go past stubs, and with `--frames N` to stop after N video retraces
+(without it the run does not end). On ARM (2026-12-26) it reaches the main loop: it creates the display and the renderer, opens `assets.gfc`, reads
 and decompresses the configuration `.csv` files from `assets.gob`, and goes
 through the audio start against `AX*`/`MIX*` stubs. The game's one extra thread is
-not created (`OSCreateThread`, from `fn_8003E4EC`). It then starts on the 3D code and
-stops at `fn_1_1EDC44`, which has no C yet.
+not created (`OSCreateThread`, from `fn_8003E4EC`). It then loads the
+menu scripts, dictionaries and images, and draws and presents frames until the limit.
+No picture has been looked at yet: VGX runs with its null back end.
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -249,7 +251,9 @@ them as well would corrupt them.
 | `assets.gfc` | big, all u32 (path text excepted) | swapped by the `gfc-endian` shim (the game reads it itself) |
 | `assets.gob` | frame tags and bytes only | nothing |
 | `.igb` header, tables, fields, pixels, vertices, indices | little | nothing |
-| `.dsp`, `.rcf`, `.gst`, `.dct`, `desc.dat`, `idesc.dat` | look big (first words only, unverified) | layouts still to find |
+| `gcn/ui/introdsc.dat`, `desc.dat`, `idesc.dat` (menu scripts) | big, all u32 or float, except the names and the string pool | swapped by the `ui-stream-endian` shim |
+| `.dct` (dictionaries) | big, all u32 up to the text pool | swapped by the `dct-endian` shim |
+| `.dsp`, `.rcf`, `.gst` | look big (first words only, unverified) | layouts still to find |
 | `.hke` | looks little (first words only, unverified) | still to check |
 
 A big-endian reader would swap by type: header and tables u32, struct field

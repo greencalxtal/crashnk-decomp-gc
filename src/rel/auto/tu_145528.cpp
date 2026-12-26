@@ -156,9 +156,11 @@ extern "C" u8 fn_1_145A60(McJob* self) {
                 break;
             }
             dev = self->owner->fs->dev;
-            u32 idle = MC_VF(dev, 0x80, u32, (void*))(dev);
-            self->owner->fs->f34 = idle;
-            return 0;
+            {
+                u32 idle = MC_VF(dev, 0x80, u32, (void*))(dev);
+                self->owner->fs->f34 = idle;
+                return 0;
+            }
         case -1: {
             dev = self->owner->fs->dev;
             u32 err = MC_VF(dev, 0x80, u32, (void*))(dev);

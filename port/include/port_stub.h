@@ -31,6 +31,10 @@ void port_data_guard_install(void);
 /* Run fn(arg); returns 0 when it finished, or 1 when a trap or a data-stub
  * access unwound it (the symbol is in port_last_blocker()). */
 int port_guard(void (*fn)(void *), void *arg);
+/* Ends the running port_guard() call as a normal return (--frames). */
+void port_stage_done(void);
+/* Frames left before VIWaitForRetrace ends the stage; 0 = no limit. */
+extern unsigned long port_frames_left;
 const char *port_last_blocker(void);
 
 /* Distinct stubs hit so far, in first-hit order. */

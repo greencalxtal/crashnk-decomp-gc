@@ -104,15 +104,23 @@ void port_trap(const char *symbol, void *caller)
     abort();
 }
 
+enum { STAGE_DONE = 2 };
+
+void port_stage_done(void)
+{
+    port_longjmp(*g_guard, STAGE_DONE);
+}
+
 int port_guard(void (*fn)(void *), void *arg)
 {
     port_jmp_buf jb;
     port_jmp_buf *prev = g_guard;
     g_blocker = NULL;
     g_stage_start = g_count;
-    if (port_setjmp(jb)) {
+    int unwound = port_setjmp(jb);
+    if (unwound) {
         g_guard = prev;
-        return 1;
+        return unwound != STAGE_DONE;
     }
     g_guard = &jb;
     fn(arg);

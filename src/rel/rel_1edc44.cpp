@@ -40,7 +40,10 @@ struct Pool {
     void (*callback)(void*, void*);    // +0x1C
 };
 
-struct RefCounted;
+struct RefCounted {
+    u8 pad00[4];
+    s32 count;  // +0x04
+};
 
 struct Node {
     u8 pad00[8];
@@ -88,10 +91,7 @@ static inline void appendVertex(Pool* pool, void* value) {
 
 static inline void releaseRef(void* object) {
     if (object != 0) {
-        struct Ref {
-            u8 pad00[4];
-            s32 count;  // +0x04
-        }* ref = (struct Ref*)object;
+        RefCounted* ref = (RefCounted*)object;
         ref->count--;
         if ((ref->count & 0x7FFFFF) == 0) {
             fn_800590E4(object);
@@ -131,21 +131,20 @@ extern "C" void fn_1_1EDC44(void* arg0) {
             ((void (*)(void*))obj44->vt[0x60 / 4])(obj44);
 
             Node* node38 = self->field38;
-            s32 index1 = node38->fieldA + *(s32*)(r30 + 0x44 + node38->field8 * 4);
-            void* base = *(void**)(*(char**)(r30 + 0x10) + 0x10);
-            Pool* pool1 = (Pool*)*(void**)((char*)base + index1 * 4);
+            s32 index1 = node38->fieldA + (*(s32**)(r30 + 0x44))[node38->field8];
+            Pool* pool1 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index1];
             appendVertex(pool1, node38);
             fn_800F7BCC(r30, pool1, index1);
 
             Node* node3C = self->field3C;
-            s32 index2 = node3C->fieldA + *(s32*)(r30 + 0x44 + node3C->field8 * 4);
-            Pool* pool2 = (Pool*)*(void**)((char*)base + index2 * 4);
+            s32 index2 = node3C->fieldA + (*(s32**)(r30 + 0x44))[node3C->field8];
+            Pool* pool2 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index2];
             appendVertex(pool2, node3C);
             fn_800F7BCC(r30, pool2, index2);
 
             Node* node14 = *(Node**)((char*)list + off + 0x14);
-            s32 index3 = node14->fieldA + *(s32*)(r30 + 0x44 + node14->field8 * 4);
-            Pool* pool3 = (Pool*)*(void**)((char*)base + index3 * 4);
+            s32 index3 = node14->fieldA + (*(s32**)(r30 + 0x44))[node14->field8];
+            Pool* pool3 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index3];
             appendVertex(pool3, node14);
             fn_800F7BCC(r30, pool3, index3);
 
@@ -153,8 +152,8 @@ extern "C" void fn_1_1EDC44(void* arg0) {
             ((void (*)(void*, void*))renderer->vt[0x58 / 4])(renderer, *(void**)((char*)list + off + 0x18));
 
             Node* n1 = *(Node**)((char*)list + off + 0x14);
-            s32 index4 = n1->fieldA + *(s32*)(r30 + 0x44 + n1->field8 * 4);
-            Pool* pool4 = (Pool*)*(void**)((char*)base + index4 * 4);
+            s32 index4 = n1->fieldA + (*(s32**)(r30 + 0x44))[n1->field8];
+            Pool* pool4 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index4];
             if (pool4->callback != 0) {
                 pool4->callback(pool4->items[pool4->count - 1], *(void**)(r30 + 0x30));
             }
@@ -162,8 +161,8 @@ extern "C" void fn_1_1EDC44(void* arg0) {
             fn_800F7BCC(r30, pool4, index4);
 
             Node* n2 = self->field3C;
-            s32 index5 = n2->fieldA + *(s32*)(r30 + 0x44 + n2->field8 * 4);
-            Pool* pool5 = (Pool*)*(void**)((char*)base + index5 * 4);
+            s32 index5 = n2->fieldA + (*(s32**)(r30 + 0x44))[n2->field8];
+            Pool* pool5 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index5];
             if (pool5->callback != 0) {
                 pool5->callback(pool5->items[pool5->count - 1], *(void**)(r30 + 0x30));
             }
@@ -171,8 +170,8 @@ extern "C" void fn_1_1EDC44(void* arg0) {
             fn_800F7BCC(r30, pool5, index5);
 
             Node* n3 = self->field38;
-            s32 index6 = n3->fieldA + *(s32*)(r30 + 0x44 + n3->field8 * 4);
-            Pool* pool6 = (Pool*)*(void**)((char*)base + index6 * 4);
+            s32 index6 = n3->fieldA + (*(s32**)(r30 + 0x44))[n3->field8];
+            Pool* pool6 = (Pool*)(*(void***)(*(char**)(r30 + 0x10) + 0x10))[index6];
             if (pool6->callback != 0) {
                 pool6->callback(pool6->items[pool6->count - 1], *(void**)(r30 + 0x30));
             }
@@ -192,7 +191,7 @@ extern "C" void fn_1_1EDC44(void* arg0) {
             VtObj* obj0Cb = self->field0C;
             void* newRef = ((void* (*)(void*))obj0Cb->vt[0x6C / 4])(obj0Cb);
             if (newRef != 0) {
-                ((struct Ref { u8 pad00[4]; s32 count; }*)newRef)->count++;
+                ((RefCounted*)newRef)->count++;
             }
             void** slot28 = (void**)(m + 0x28 + off);
             releaseRef(*slot28);
@@ -221,7 +220,7 @@ extern "C" void fn_1_1EDC44(void* arg0) {
 
             VtObj* obj54b = self->field54;
             if (obj54b != 0) {
-                ((void (*)(void*))obj54b->vt[0x54 / 4])(*(void**)((char*)self->field0C + 0x3C));
+                ((void (*)(void*, void*))obj54b->vt[0x54 / 4])(obj54b, *(void**)((char*)self->field0C + 0x3C));
             }
 
             Pool* pool224 = *(Pool**)((char*)list + off + 0x224);
@@ -267,7 +266,7 @@ extern "C" void fn_1_1EDC44(void* arg0) {
 
             VtObj* obj54c = self->field54;
             if (obj54c != 0) {
-                ((void (*)(void*))obj54c->vt[0x58 / 4])(*(void**)((char*)self->field0C + 0x3C));
+                ((void (*)(void*, void*))obj54c->vt[0x58 / 4])(obj54c, *(void**)((char*)self->field0C + 0x3C));
                 VtObj* obj54d = self->field54;
                 ((void (*)(void*, void*))obj54d->vt[0x5C / 4])(obj54d, self->field0C);
             }

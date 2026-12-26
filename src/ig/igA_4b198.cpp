@@ -19,9 +19,9 @@ struct Obj {
 
 extern "C" Obj* lbl_802334E4;
 
-typedef void (*Fn)(void*, void*, void*);
+typedef void* (*Fn)(void*, void*, void*);
 
-extern "C" void fn_8004B198(void* a, void* b) {
+extern "C" void* fn_8004B198(void* a, void* b) {
     Fn fn = *(Fn*)(*(u8**)lbl_802334E4 + 0xBC);
-    fn(lbl_802334E4, a, b);
+    return fn(lbl_802334E4, a, b);
 }
