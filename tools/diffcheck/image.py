@@ -14,7 +14,7 @@ redirected to the world copy (our initial bytes are patched over it), so both
 sides read and write the same addresses.
 
 Image file: "DCK1", then tagged records (u32 tag, u32 count, payload): MAPS
-(addr size prot), BLKS (addr size mode flags [bytes]), STUB (addr hash outmask), ICLL (addr outmask), FUNC
+(addr size prot), BLKS (addr size mode flags [bytes]), STUB (addr hash outmask n, n words to emulate), ICLL (addr outmask), FUNC
 (entry), CODE (addr size), PARM (r2 r13 stack heap slots).
 """
 import bisect
@@ -46,6 +46,7 @@ MODE_STATIC, MODE_RANDOM, MODE_ZERO = 0, 1, 2
 FLAG_WATCH, FLAG_RESET, FLAG_PATCH = 1, 2, 4
 
 BRANCH_RELOCS = (E.R_PPC_REL24, E.R_PPC_REL14)
+EMULATE = True  # run out_writer callees (run.check_unit switches it off to retry)
 LIBRARY = [
     "runtime/Runtime/runtime.o",
     "runtime/MSL_C/mem.o",
@@ -100,6 +101,7 @@ class World:
         self.small = {}          # section name -> (lo, hi) for .sdata .sbss .sdata2 .sbss2
         self.rel_base = {}       # REL section name -> address
         self.syms = []           # sorted (addr, size, name)
+        self.emulated = {}       # name -> words of a function the harness runs itself (out_writer)
         self.mem = {}            # lo -> bytes, for content tokens
         self.r2 = self.r13 = 0
 
@@ -111,6 +113,27 @@ class World:
         lo = keys[i]
         data = self.mem[lo]
         return data[addr - lo:addr - lo + size]
+
+
+def out_writer(words):
+    """is this a whole function that only copies words or zeroes through r3..r10
+    (lwz r0,d(rA); li r0,0; stw r0,d(rA); blr)? The harness runs those instead of a stub."""
+    if not words or words[-1] != 0x4E800020:
+        return False
+    loaded = stored = False
+    for w in words[:-1]:
+        if w == 0x38000000:
+            loaded = True
+        elif w & 0xFFE00000 in (0x80000000, 0x90000000) and 3 <= w >> 16 & 31 <= 10:
+            if w >> 26 == 32:
+                loaded = True
+            elif not loaded:
+                return False
+            else:
+                stored = True
+        else:
+            return False
+    return stored
 
 
 def build_world():
@@ -126,6 +149,12 @@ def build_world():
             seen[name] = addr
         w.kinds.setdefault(name, kind)
         w.syms.append((addr, size, name))
+
+    def add_emulated(name, data, size):
+        if size and not size % 4 and len(data) >= size:
+            words = struct.unpack(">%dI" % (size // 4), data[:size])
+            if out_writer(words):
+                w.emulated[name] = words
 
     dol = E.Elf(BUILD / "main.elf", relocs=False)
     for s in dol.sections:
@@ -162,6 +191,8 @@ def build_world():
             continue
         sec = dol.sections[y.shndx]
         add_symbol(y.name, y.value, y.size, "func" if sec.is_exec else "data")
+        if sec.is_exec:
+            add_emulated(y.name, sec.data[y.value - sec.addr:], y.size)
 
     # not the preplf: it keeps unused constants the final link strips, so its addresses are not the split's
     rel = E.Elf(BUILD / "main_rel/main_rel.plf", reloc_sections={".data", ".rodata", ".ctors", ".dtors"})
@@ -180,6 +211,8 @@ def build_world():
             continue
         add_symbol(y.name, sec.addr + y.value, y.size, "func" if sec.is_exec else "data")
         rel_syms[y.index] = sec.addr + y.value
+        if sec.is_exec:
+            add_emulated(y.name, sec.data[y.value:], y.size)
     for s in rel.sections:
         if not s.is_alloc or not s.size:
             continue
@@ -259,8 +292,9 @@ def write_image(path, maps=(), blocks=(), stubs=(), funcs=(), code=(), params=No
         if mode == MODE_STATIC:
             out.append(bytes(data).ljust(align(size, 4), b"\0"))
     rec(b"STUB", stubs)
-    for entry in stubs:
-        out.append(struct.pack(">III", *entry))
+    for addr, key, mask, *words in stubs:
+        words = words[0] if words else ()
+        out.append(struct.pack(">%dI" % (4 + len(words)), addr, key, mask, len(words), *words))
     rec(b"ICLL", icalls)
     for entry in icalls:
         out.append(struct.pack(">II", *entry))
@@ -594,7 +628,8 @@ def finish(img, path, tested, live, narrow=None):
     blocks = list(img.blocks)
     blocks.append((HEAP_BASE, HEAP_SIZE, MODE_RANDOM, FLAG_WATCH, b""))
     blocks.append((STACK_BASE, STACK_SIZE, MODE_ZERO, FLAG_RESET, b""))
-    stubs = [(addr, name_hash(name), live.out_mask(name) | (narrow or {}).get(name, 0) << 8)
+    stubs = [(addr, name_hash(name), live.out_mask(name) | (narrow or {}).get(name, 0) << 8,
+              img.world.emulated.get(name, ()) if EMULATE else ())
              for name, addr in img.stubs.items()]
     funcs = [img.functions[n] for n in tested]
     # sorted like world.syms; functions not listed get all of r3..r10

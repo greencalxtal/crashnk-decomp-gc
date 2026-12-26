@@ -3,7 +3,7 @@
  * and every changed memory word). The same harness runs the retail image and
  * ours; run.py compares the traces. Image format: see image.py.
  *
- *   harness <world.img> <unit.img> <seeds> <first-function> <last-function> <timeout-ms> [lenient]
+ *   harness <world.img> <unit.img> <seeds> <first-function> <last-function> <timeout-ms> <max-stub-calls> [lenient]
  *
  * lenient: a load from an unmapped address reads 0 instead of stopping the trial.
  */
@@ -134,6 +134,7 @@ static int s_nblocks;
 static u32 s_stubHash[MAX_STUBS];
 static u32 s_stubOut[MAX_STUBS]; /* bit i: the callee reads r3+i; bits 8..: return width */
 static int s_nstubs;
+static const u8* s_stubCode[MAX_STUBS]; /* count, then the words of an out-writer to emulate */
 static u32 s_funcs[MAX_FUNCS];
 static int s_nfuncs;
 static u32 s_code[MAX_CODE][2];
@@ -249,7 +250,7 @@ static void load(const char* path) {
                 }
             }
         } else if (tag == 0x53545542) { /* STUB: addr hash outMask */
-            for (i = 0; i < count; i++, p += 12) {
+            for (i = 0; i < count; i++, p += 16 + 4 * be(p + 12)) {
                 u32* w = (u32*)be(p);
                 u32 target = (u32)stub_entry;
                 if (s_nstubs >= MAX_STUBS)
@@ -260,6 +261,7 @@ static void load(const char* path) {
                 w[3] = 0x38000000u | (u32)s_nstubs;           /* li r0, index */
                 w[4] = 0x4E800420u;                           /* bctr */
                 s_stubOut[s_nstubs] = be(p + 8);
+                s_stubCode[s_nstubs] = p + 12;
                 s_stubHash[s_nstubs++] = be(p + 4);
             }
         } else if (tag == 0x46554E43) { /* FUNC */
@@ -429,6 +431,10 @@ Stub g_stub;
 
 static u32 s_callCount[MAX_STUBS];
 static u32 s_icalls;
+static u32 s_calls;
+/* a loop around stubs ends by count, not by CPU time, which depends on the machine's load.
+   run.py gives the limit (argv[7]). */
+static u32 s_maxCalls;
 static int s_inTest;
 static int s_aborting; /* a signal redirected the trial to trial_abort */
 static u32 s_timeout;
@@ -482,6 +488,22 @@ static void fillOut(u32 key, u32 count, u32 mask, const u32* r) {
     }
 }
 
+/* a callee that only copies words or zeroes through its pointer arguments (image.out_writer:
+   lwz r0,d(rA); li r0,0; stw r0,d(rA); blr) is run here: a made-up word there faults the caller */
+static void emulate(const u8* code, const u32* r) {
+    u32 i, n = be(code), r0 = 0;
+    for (i = 0; i + 1 < n; i++) { /* the last word is blr */
+        u32 w = be(code + 4 + 4 * i);
+        u32* ea = (u32*)(r[(w >> 16 & 31) - 3] + (u32)(int)(short)w);
+        if (w >> 26 == 32)
+            r0 = *ea;
+        else if (w >> 26 == 36)
+            *ea = r0;
+        else
+            r0 = 0;
+    }
+}
+
 extern "C" void stub_record(void) {
     Stub* s = &g_stub;
     int i;
@@ -494,6 +516,18 @@ extern "C" void stub_record(void) {
     for (i = 0; i < 8; i++)
         hexd(s->f[i]);
     putc_('\n');
+    if (++s_calls > s_maxCalls) {
+        puts_("X loop\n");
+        trial_abort();
+    }
+    if (be(s_stubCode[s->index])) {
+        emulate(s_stubCode[s->index], s->r);
+        s->ret3 = s->r[0];
+        s->ret4 = s->r[1];
+        s->retf = s->f[0];
+        s_callCount[s->index]++;
+        return;
+    }
     fillOut(s_stubHash[s->index], s_callCount[s->index], s_stubOut[s->index], s->r);
     result(s_stubHash[s->index], s_callCount[s->index]++, &s->ret3, &s->ret4, &s->retf);
     s->ret3 = narrow(s_stubOut[s->index] >> 8, s->ret3);
@@ -695,8 +729,8 @@ static const double s_args[8] = {1.0, 0.5, -2.0, 0.0, 100.0, 3.25, 0.25, -1.0};
 int main(int argc, char** argv) {
     u32 seeds, first, last, timeout, f, t;
     int i;
-    if (argc < 7)
-        die("usage: harness world unit seeds first last timeout-ms");
+    if (argc < 8)
+        die("usage: harness world unit seeds first last timeout-ms max-calls [lenient]");
     map(FILE_AREA, FILE_SIZE, 3);
     map(SHADOW_AREA, 0x04000000u, 3);
     map(ALTSTACK, ALTSTACK_SIZE, 3);
@@ -707,7 +741,8 @@ int main(int argc, char** argv) {
     last = number(argv[5]);
     timeout = number(argv[6]);
     s_timeout = timeout;
-    s_lenient = argc > 7;
+    s_maxCalls = number(argv[7]);
+    s_lenient = argc > 8;
     if (last >= (u32)s_nfuncs)
         last = s_nfuncs - 1;
     {
@@ -734,6 +769,7 @@ int main(int argc, char** argv) {
             for (i = 0; i < s_nstubs; i++)
                 s_callCount[i] = 0;
             s_icalls = 0;
+            s_calls = 0;
             for (i = 0; i < 32; i++) {
                 s_regs.gpr[i] = 0;
                 s_regs.fpr[i] = 0.0;
