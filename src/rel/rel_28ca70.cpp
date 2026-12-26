@@ -246,9 +246,9 @@ extern "C" void* fn_1_28D1C0(char* obj_, s16 flag) {
     return obj;
 }
 
-extern "C" void fn_1_28D280(char* self, void* a, void* b) {
+extern "C" int fn_1_28D280(char* self, void* a, void* b) {
     void* p = fn_1_2665B4(self);
-    fn_1_28D2D8(self, a, b, (char*)p);
+    return fn_1_28D2D8(self, a, b, (char*)p);
 }
 
 #pragma dont_inline on

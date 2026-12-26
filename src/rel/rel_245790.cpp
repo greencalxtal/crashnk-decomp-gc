@@ -45,7 +45,7 @@ u32 fn_1_245790(void* arg0, void* arg1);
 s32 fn_1_24581C(void* arg0, void* arg1);
 void fn_1_245940(void* arg0, void* arg1);
 void* fn_1_245E14(void* arg0, void* arg1, void* arg2, void* arg3, f32 fov);
-void fn_1_245ED4(void* arg0, f32 farg1);
+void fn_1_245ED4(void* arg0, f32 unused_f1, f32 farg1);
 void* fn_1_246094(void* arg0, s16 arg1);
 void* fn_1_246260(void* arg0, s32 arg1);
 s32 fn_1_239428(void* a, void* b);
@@ -298,11 +298,12 @@ extern "C" void* fn_1_245E14(void* arg0_, void* arg1, void* arg2, void* arg3,
     *(f32*)(arg0 + 0x34) = lbl_1_rodata_18550;
     *(f32*)(arg0 + 0x38) = lbl_1_rodata_185C0;
     *(f32*)(arg0 + 0x3C) = lbl_1_rodata_185C4;
-    fn_1_245ED4(arg0_, lbl_1_rodata_185C0);
+    fn_1_245ED4(arg0_, fov, lbl_1_rodata_185C0);
     return arg0_;
 }
 
-extern "C" void fn_1_245ED4(void* arg0_, f32 farg1) {
+extern "C" void fn_1_245ED4(void* arg0_, f32 unused_f1, f32 farg1) {
+    (void)unused_f1;
     char* arg0 = (char*)arg0_;
     f32 var_f0 = *(f32*)(arg0 + 0x14) - *(f32*)(arg0 + 4);
     f32 var_f8 = *(f32*)(arg0 + 0x10) - *(f32*)(arg0 + 0);

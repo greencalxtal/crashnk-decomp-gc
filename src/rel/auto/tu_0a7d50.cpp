@@ -89,7 +89,7 @@ extern "C" void fn_80112E94(void* obj, RefNode* node);
 extern "C" void fn_800A6E3C(Mtx44* dst, const void* src);
 extern "C" void fn_1_94390(Kart* kart, void* callback, void* user, f32 x, f32 y, f32 z);
 extern "C" void fn_1_574A4(Ent* ent, s32 value);
-extern "C" void fn_1_A82E4(TetherAction* self, Vec4* out);
+extern "C" void fn_1_A82E4(TetherAction* self, Vec4* out, f32 w);
 
 extern "C" TetherAction* fn_1_A7D50(TetherAction* self, Allocator* allocator, Source* src, s32 line, s32 column) {
     char name[0x100];
@@ -175,10 +175,10 @@ extern "C" void fn_1_A8218(TetherAction* self) {
     }
 }
 
-// Path callback of fn_1_94390. Retail never sets out->w: it stores whatever
-// the f1/f31 registers hold.
-extern "C" void fn_1_A82E4(TetherAction* self, Vec4* out) {
-    f32 w;
+// Path callback of fn_1_94390. The two early-return paths store f1 (the first
+// float argument, w) into out->w, as retail does. The main path stores a value
+// retail computes in f31 that is not reproduced here; out->w is left alone.
+extern "C" void fn_1_A82E4(TetherAction* self, Vec4* out, f32 w) {
     if (self->ref.node == 0) {
         out->x = lbl_1_rodata_14F50;
         out->y = lbl_1_rodata_14F50;
@@ -200,7 +200,6 @@ extern "C" void fn_1_A82E4(TetherAction* self, Vec4* out) {
     out->x = m.row[3].x;
     out->y = m.row[3].y;
     out->z = m.row[3].z;
-    out->w = w;
     Vec3 target = ((Target*)self->target)->position;
     f32 dx = target.x - out->x;
     f32 dy = target.y - out->y;

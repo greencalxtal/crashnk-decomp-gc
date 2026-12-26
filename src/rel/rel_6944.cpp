@@ -17,7 +17,7 @@ typedef unsigned char u8;
 typedef unsigned long u32;
 
 extern "C" {
-void fn_1_6944(u8* self, u32 owner) {
+void* fn_1_6944(u8* self, u32 owner) {
     *(u32*)self = owner;
     self[0x5DC8] = 0;
     *(u32*)(self + 0x5DCC) = 0;
@@ -26,5 +26,6 @@ void fn_1_6944(u8* self, u32 owner) {
     self[0x5DD9] = 0;
     for (int i = 0; i < 0xFA; i++)
         *(u32*)(self + 0x50 + i * 0x60) = 9;
+    return self;
 }
 }

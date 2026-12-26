@@ -9,7 +9,7 @@
 
 extern "C" {
 s32 fn_8003D81C(void* a, void* b);
-void fn_1_EA2F4(void* self);
+void fn_1_EA2F4(void* self, const char* name, const char* value);
 void fn_1_EA3EC(const char* value, f32* out);
 void fn_1_ED0E8(void* obj, void* vec);
 void* fn_1_EE418(void* self, void* mgr);
@@ -62,7 +62,7 @@ static inline void vcall3(void* obj, s32 off, void* a, void* b) {
 extern "C" {
 void fn_1_108CE4(SndPart* self, const char* key, const char* val) {
     const char* s = lbl_1_data_15FB0;
-    fn_1_EA2F4(self);
+    fn_1_EA2F4(self, key, val);
     if (strcmp(key, s + 0xE4) == 0) {
         fn_1_EA3EC(val, &self->f2C);
     } else if (strcmp(key, s + 0xEC) == 0) {

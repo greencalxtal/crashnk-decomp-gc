@@ -20,7 +20,7 @@ extern "C" void fn_1_30DE4(char* self) {
 }
 
 // Retail stores the +4 pointer three times; only the last store (lbl_1_data_3810) is visible.
-extern "C" void fn_1_30DEC(char* self, u32 a, u32 b) {
+extern "C" void* fn_1_30DEC(char* self, u32 a, u32 b) {
     FLD(u32, self, 0x0) = a;
     FLD(char*, self, 0x4) = lbl_1_data_35B8;
     FLD(char*, self, 0x4) = lbl_1_data_35C8;
@@ -28,4 +28,5 @@ extern "C" void fn_1_30DEC(char* self, u32 a, u32 b) {
     FLD(u32, self, 0xc) = 1;
     FLD(char*, self, 0x4) = lbl_1_data_3810;
     FLD(u32, self, 0x10) = b;
+    return self;
 }

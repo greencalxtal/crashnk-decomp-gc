@@ -13,10 +13,11 @@ struct ${name}_obj {
 
 extern "C" char ${s1}[];
 
-extern "C" void ${name}(${name}_obj* self, void* owner) {
+extern "C" void* ${name}(${name}_obj* self, void* owner) {
     self->owner = owner;
     self->table = ${s1};
     self->a = 0;
     self->b = 0;
     self->c = 0;
+    return self;
 }

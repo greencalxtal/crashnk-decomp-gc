@@ -16,7 +16,8 @@ struct TwinList {
     int count;          // 0x04
 };
 
-extern "C" void fn_1_AE878(TwinList* self, void* allocator) {
+extern "C" void* fn_1_AE878(TwinList* self, void* allocator) {
     self->allocator = allocator;
     self->count = 0;
+    return self;
 }

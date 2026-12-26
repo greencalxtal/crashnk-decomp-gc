@@ -67,10 +67,40 @@ static void pe_token(uint16_t token, bool interrupt)
     g_token |= interrupt;
 }
 
+// PORT_GX_DUMP=<prefix>: every PORT_GX_DUMP_EVERY-th picture (60 by default) goes
+// to <prefix>NNNNN.ppm. The null back end has none to give.
+static const char* g_dump = getenv("PORT_GX_DUMP");
+
+static void dump_picture()
+{
+    static unsigned n;
+    static const char* every = getenv("PORT_GX_DUMP_EVERY");
+    static const unsigned step = every && atoi(every) > 0 ? atoi(every) : 60;
+    if (n++ % step)
+        return;
+    int w = 0, h = 0;
+    const std::vector<uint8_t>& px = vgx::backend::LastDisplayCopy(w, h);
+    if (w <= 0 || h <= 0 || px.size() < (size_t)w * h * 4)
+        return;
+    char path[1024];
+    snprintf(path, sizeof path, "%s%05u.ppm", g_dump, n - 1);
+    FILE* f = fopen(path, "wb");
+    if (!f) {
+        perror(path);
+        return;
+    }
+    fprintf(f, "P6\n%d %d\n255\n", w, h);
+    for (size_t i = 0; i < (size_t)w * h; i++)
+        fwrite(&px[i * 4], 1, 3, f);
+    fclose(f);
+}
+
 static void display_copy()
 {
     vgx::split::FinishFrame(vgx::Pending());
     vgx::FrontPresent(false, nullptr);
+    if (g_dump)
+        dump_picture();
 }
 
 static void frame_sink(vgx::CmdBuf& buf) { vgx::backend::Execute(buf); }
@@ -86,10 +116,12 @@ void SubmitToBackend(CmdBuf&) {} // frames arrive through the frame sink
 
 static void renderer_init()
 {
-    if (!vgx::backend::Init(0, 0)) {
+    if (!vgx::host::CreateContext() || !vgx::backend::Init(0, 0)) {
         fprintf(stderr, "port: the renderer did not start\n");
         abort();
     }
+    if (g_dump)
+        vgx::backend::RequestCapture(true);
     vgx::ResetState();
     vgx::GuestHooks hooks;
     hooks.resolve = resolve;

@@ -26,7 +26,7 @@ struct Obj {
     u32 unk88;        // 0x88
 };
 
-extern "C" void fn_1_C07A0(Obj* self, u32 a, u32 b) {
+extern "C" void* fn_1_C07A0(Obj* self, u32 a, u32 b) {
     self->unk0 = a;
     self->unk4 = b;
     self->unk8 = 0;
@@ -35,4 +35,5 @@ extern "C" void fn_1_C07A0(Obj* self, u32 a, u32 b) {
     self->unk80 = 0;
     self->unk84 = 0;
     self->unk88 = 0;
+    return self;
 }

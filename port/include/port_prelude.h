@@ -98,6 +98,12 @@ static inline void *port_be32_copy(void *dst, const void *src, unsigned n) {
     return dst;
 }
 
+/* n host halfwords to big-endian, in place. */
+static inline void port_be16_swap(void *p, unsigned n) {
+    uint16_t *h = (uint16_t *)p;
+    for (; n; n--, h++) *h = PORT_BE16(*h);
+}
+
 /* Unaligned big-endian loads and stores (file data, packed structs). */
 static inline uint16_t port_load_be16(const void *p) { uint16_t v; memcpy(&v, p, 2); return PORT_BE16(v); }
 static inline uint32_t port_load_be32(const void *p) { uint32_t v; memcpy(&v, p, 4); return PORT_BE32(v); }

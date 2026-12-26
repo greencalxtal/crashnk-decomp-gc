@@ -27,12 +27,13 @@ extern char lbl_1_data_35B8[];
 extern char lbl_1_data_35C8[];
 extern char lbl_1_data_127A0[];
 
-void fn_1_E2564(Obj* self, void* a) {
+void* fn_1_E2564(Obj* self, void* a) {
     self->unk0 = a;
     self->unk4 = lbl_1_data_35B8;
     self->unk4 = lbl_1_data_35C8;
     self->unk8 = 17;
     self->unkC = 0;
     self->unk4 = lbl_1_data_127A0;
+    return self;
 }
 }

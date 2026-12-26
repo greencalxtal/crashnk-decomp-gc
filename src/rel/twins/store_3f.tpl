@@ -6,8 +6,9 @@ struct TwinVec3f {
     float y;    // 0x04
     float z;    // 0x08
 };
-extern "C" void ${name}(TwinVec3f* dst, float x, float y, float z) {
+extern "C" void* ${name}(TwinVec3f* dst, float x, float y, float z) {
     dst->x = x;
     dst->y = y;
     dst->z = z;
+    return dst;
 }

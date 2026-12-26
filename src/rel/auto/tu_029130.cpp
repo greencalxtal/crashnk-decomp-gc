@@ -20,7 +20,7 @@ struct Rec {
     u8 ok15;          // 0x15
 };
 
-extern "C" void fn_1_29130(Rec* self, void* allocator, u32 idx) {
+extern "C" void* fn_1_29130(Rec* self, void* allocator, u32 idx) {
     self->allocator = allocator;
     self->vtable = lbl_1_data_35B8;
     self->vtable = lbl_1_data_35C8;
@@ -28,4 +28,5 @@ extern "C" void fn_1_29130(Rec* self, void* allocator, u32 idx) {
     self->w0c = 1;
     self->vtable = lbl_1_data_35E0;
     self->idx = idx;
+    return self;
 }

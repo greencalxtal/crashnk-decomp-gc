@@ -41,7 +41,7 @@ typedef void (*Slot7Fn3)(void* self, int one, int one2);
 extern "C" {
 void* fn_1_25C454(void* arg0, s16 arg1);
 void fn_1_25C590(void* arg0, void* arg1, void* arg2, void* arg3);
-void fn_1_25CFB8(void* arg0, void* arg2);
+void fn_1_25CFB8(void* arg0, void* unused_r4, void* arg2);
 void* fn_1_236D64(u32 size, int align);
 void fn_1_236D24(void* ptr);
 void* fn_1_236F64(void* ptr, s32 size, int align);
@@ -262,7 +262,8 @@ extern "C" void fn_1_25C590(void* arg0_, void* arg1_, void* arg2_,
     }
 }
 
-extern "C" void fn_1_25CFB8(void* arg0_, void* arg2_) {
+extern "C" void fn_1_25CFB8(void* arg0_, void* unused_r4, void* arg2_) {
+    (void)unused_r4;
     char* arg0 = (char*)arg0_;
     char* arg2 = (char*)arg2_;
     char* desc = arg0 + 0x24;

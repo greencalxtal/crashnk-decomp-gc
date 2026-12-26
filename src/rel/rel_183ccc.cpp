@@ -217,7 +217,7 @@ extern "C" s32 fn_1_183CCC(void* arg0v, s32 arg1, s32 arg2, s32 arg4, u32 arg5, 
             SearchEntry* cand = (SearchEntry*)sub18->items[i];
             if ((void*)cand->f08 == found) {
                 fn_800EF004(var31);
-                fn_800EF6B8(var31, (void*)cand->f08, 0, arg7, 0);
+                fn_800EF6B8(var31, (void*)cand->f08, 0, flag, 0);
                 foundFlag = 1;
             }
             (void)i;
@@ -250,9 +250,9 @@ extern "C" s32 fn_1_183CCC(void* arg0v, s32 arg1, s32 arg2, s32 arg4, u32 arg5, 
         sp.zero10 = 0;
         sp.zero14 = 0;
         sp.entryF = *(s32*)((char*)entryObj + 0xC);
-        fn_800EF5A4(var31, entryObj, arg6, arg7, 0, &sp.entryF, 0, entryObj, lbl_1_rodata_17000, lbl_1_rodata_16FF0);
+        fn_800EF5A4(var31, entryObj, arg6, flag, 0, &sp.entryF, 0, entryObj, lbl_1_rodata_17000, lbl_1_rodata_16FF0);
     } else {
-        fn_800EF6B8(var31, entryObj, arg6, arg7, 0);
+        fn_800EF6B8(var31, entryObj, arg6, flag, 0);
     }
     SearchEntry* found2 = 0;
     for (s32 i = 0; i < sub18->count; i++) {

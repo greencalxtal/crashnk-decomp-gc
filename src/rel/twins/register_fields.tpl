@@ -3,8 +3,8 @@
 // class's meta pointer and its argument
 extern "C" void ${s1}();
 extern void* ${s2};
-extern "C" void ${s3}(void* meta, int arg);
-extern "C" void ${name}(int arg) {
+extern "C" void* ${s3}(void* meta, int arg);
+extern "C" void* ${name}(int arg) {
     ${s1}();
-    ${s3}(${s2}, arg);
+    return ${s3}(${s2}, arg);
 }

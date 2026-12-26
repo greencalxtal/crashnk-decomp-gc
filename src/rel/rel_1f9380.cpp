@@ -186,4 +186,5 @@ extern "C" void fn_1_1F9380(Arg0* arg0, Entry* entry, u32* count,
 
     *verts = (Vec3*)((u8*)*verts + vertStride);
     *norms = (Vec2*)((u8*)*norms + normStride);
+    *count += 6;
 }

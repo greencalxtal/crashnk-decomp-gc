@@ -16,8 +16,8 @@ struct TwinObj30 {
     void* p;            // 0x30
 };
 
-extern "C" void fn_1_8AAF8(void* p);
+extern "C" int fn_1_8AAF8(void* p);
 
-extern "C" void fn_1_811B8(const TwinObj30* s) {
-    fn_1_8AAF8(s->p);
+extern "C" int fn_1_811B8(const TwinObj30* s) {
+    return fn_1_8AAF8(s->p);
 }

@@ -12,7 +12,7 @@ extern u8 lbl_1_data_35C8[];
 extern u8 lbl_1_data_3984[];
 }
 
-extern "C" void fn_1_341A8(void* self, s32 arg) {
+extern "C" void* fn_1_341A8(void* self, s32 arg) {
     u8* p = (u8*)self;
     *(s32*)(p + 0x0) = arg;
     *(void**)(p + 0x4) = lbl_1_data_35B8;
@@ -20,4 +20,5 @@ extern "C" void fn_1_341A8(void* self, s32 arg) {
     *(u8*)(p + 0x8) = 0x12;
     *(u32*)(p + 0xC) = 0;
     *(void**)(p + 0x4) = lbl_1_data_3984;
+    return self;
 }

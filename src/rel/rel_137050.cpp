@@ -13,10 +13,10 @@
 
 extern "C" {
 extern unsigned char lbl_1_bss_48BB8;
-void OSCheckHeap(int);
+int OSCheckHeap(int);
 
 int fn_1_137050();
-void fn_1_13706C();
+int fn_1_13706C();
 }
 
 int fn_1_137050() {
@@ -25,6 +25,6 @@ int fn_1_137050() {
     return 0x01800000;
 }
 
-void fn_1_13706C() {
-    OSCheckHeap(0);
+int fn_1_13706C() {
+    return OSCheckHeap(0);
 }

@@ -81,7 +81,6 @@ struct TriShorts {
 };
 
 extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
-    (void)arg1;
     char* stream = (char*)arg0_;
     char* created = (char*)fn_1_236D64(0x2C, 0x12);
     *(s32*)(created + 4) = 0x2C;
@@ -98,9 +97,10 @@ extern "C" void fn_1_23B85C(void* arg0_, s32 arg1, f32 f28) {
     s32 count14 = 0;
     fn_1_237C30(stream, &count14);
     fn_1_23BD40(&local4C, count14);
-    f32 scaleX = *(f32*)(stream + 0);
-    f32 scaleY = *(f32*)(stream + 4);
-    f32 scaleZ = *(f32*)(stream + 8);
+    f32* scale = (f32*)arg1;
+    f32 scaleX = scale[0];
+    f32 scaleY = scale[1];
+    f32 scaleZ = scale[2];
     s32 i = 0;
     s32 off = 0;
     while (i < count14) {

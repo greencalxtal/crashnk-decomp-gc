@@ -72,8 +72,8 @@ extern "C" void* fn_8005606C(void* object) {
     return object;
 }
 
-extern "C" void fn_800561AC(igMetaObject* meta) {
-    fn_800561D8(meta, lbl_802334E4);
+extern "C" void* fn_800561AC(igMetaObject* meta) {
+    return fn_800561D8(meta, lbl_802334E4);
 }
 
 typedef void* (*MetaFactory)(void* pool);

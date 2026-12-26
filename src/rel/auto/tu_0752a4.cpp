@@ -45,7 +45,7 @@ static void* vcall_20(void* obj, s32 size, s32 elem) {
     return ((void* (*)(void*, s32, s32))(*(void**)((u8*)vt + 0x20)))(obj, size, elem);
 }
 
-extern "C" void fn_1_752A4(void* self, void* arg) {
+extern "C" void* fn_1_752A4(void* self, void* arg) {
     PTR(self, 0x0) = arg;
     PTR(self, 0x4) = lbl_1_data_E568;
     S32(self, 0x8) = 0;
@@ -53,6 +53,7 @@ extern "C" void fn_1_752A4(void* self, void* arg) {
     S32(self, 0x10) = 0;
     S32(self, 0x14) = 0;
     U8(self, 0x18) = 0;
+    return self;
 }
 
 extern "C" void* fn_1_752D0(void* self, s32 flag) {

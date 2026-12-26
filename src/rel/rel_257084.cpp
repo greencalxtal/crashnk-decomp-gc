@@ -16,7 +16,7 @@ extern char lbl_1_bss_65390[];
 
 extern "C" {
 void* fn_1_257084(void* arg0, s16 arg1);
-void fn_1_2570FC(void* arg0);
+void* fn_1_2570FC(void* arg0);
 void fn_1_2396E0(void* hdr);
 void fn_1_236F64(void* p, void* a, int flag);
 }
@@ -39,11 +39,12 @@ extern "C" void* fn_1_257084(void* arg0_, s16 arg1) {
     return arg0_;
 }
 
-extern "C" void fn_1_2570FC(void* arg0_) {
+extern "C" void* fn_1_2570FC(void* arg0_) {
     char* arg0 = (char*)arg0_;
     char* pool = lbl_1_bss_65390;
     *(s32*)(pool + 8) = *(s32*)(pool + 8) + 1;
     *(void**)(arg0 + 0x14) = pool + 0xC;
     *(void**)(arg0 + 0x1C) = 0;
     *(void**)(arg0 + 0x18) = 0;
+    return arg0_;
 }

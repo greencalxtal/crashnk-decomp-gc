@@ -11,8 +11,9 @@ typedef unsigned char u8;
 typedef unsigned long u32;
 
 extern "C" {
-void fn_1_1795A0(u8* self, u32 a, u32 b) {
+void* fn_1_1795A0(u8* self, u32 a, u32 b) {
     *(u32*)self = a;
     *(u32*)(self + 4) = b;
+    return self;
 }
 }

@@ -74,10 +74,10 @@ void fn_80112D54(Obj* self) {
     }
 }
 
-/* Returns the child count when vf_080(count) accepts it, otherwise -1. */
-igS32 fn_80112E94(Obj* self, igU32 unused) {
+/* Appends child: vf_080(count, child) inserts it. New count, or -1. */
+igS32 fn_80112E94(Obj* self, Obj* child) {
     igS32 n = self->list1c ? self->list1c->count08 : 0;
-    igU8 ok = (igU8)(igU32)vcall(self, 0x80, (void*)(igU32)n);
+    igU8 ok = (igU8)(igU32)vcall(self, 0x80, (void*)(igU32)n, child);
     return ok ? n + 1 : -1;
 }
 

@@ -10,9 +10,9 @@
 
 #pragma force_active on
 
-extern "C" void fn_1_840F4(void*);
+extern "C" int fn_1_840F4(void*);
 
 // const: the load is scheduled before the LR store, as in retail.
-extern "C" void fn_1_860B4(const void* self) {
-    fn_1_840F4(*(void**)((char*)self + 16));
+extern "C" int fn_1_860B4(const void* self) {
+    return fn_1_840F4(*(void**)((char*)self + 16));
 }

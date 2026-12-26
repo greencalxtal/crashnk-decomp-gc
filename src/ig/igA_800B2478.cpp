@@ -24,7 +24,7 @@ void GXSetColorUpdate(igU8);
 void GXSetAlphaUpdate(igU8);
 void GXSetZMode(igU8, igU8, igU8);
 void fn_800AE3C0(void*, igS32, igU32);
-void fn_800AE070(void*, igS32);
+igU32 fn_800AE070(void*, igS32);
 }
 
 struct Self {
@@ -55,15 +55,14 @@ struct Self {
     igU32 f518;  // 0x518, dirty flags
 };
 
-// Publish the packed color at 0x3F0: the retail code stores the four bytes in
-// big-endian order (R, R, G, A as it builds them) and hands them to
-// GXSetCopyClear with the alpha factor at 0x408.
+// Publish the packed color at 0x3F0 (red in the low byte, alpha in the high
+// one) as the clear color, with the clear depth at 0x408.
 static void publishColor(Self* self) {
     igU32 packed = self->f3F0;
     igU8 rgba[4];
     rgba[0] = (igU8)packed;
-    rgba[1] = (igU8)packed;
-    rgba[2] = (igU8)(packed >> 8);
+    rgba[1] = (igU8)(packed >> 8);
+    rgba[2] = (igU8)(packed >> 16);
     rgba[3] = (igU8)(packed >> 24);
     GXSetCopyClear(rgba, __cvt_fp2unsigned(lbl_801E719C * self->f408));
 }
@@ -166,8 +165,8 @@ extern "C" void fn_800B2818(Self* self, igU32 value) {
     publishColor(self);
 }
 
-extern "C" void fn_800B28A8(Self* self) {
-    fn_800AE070((char*)self + 0x3F8, 1);
+extern "C" igU32 fn_800B28A8(Self* self) {
+    return fn_800AE070((char*)self + 0x3F8, 1);
 }
 
 extern "C" void fn_800B28D0(Self* self, igF32* out) {

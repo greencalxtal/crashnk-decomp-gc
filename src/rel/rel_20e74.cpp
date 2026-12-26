@@ -15,12 +15,12 @@
 extern "C" {
 extern void* lbl_1_bss_7178;
 
-typedef void (*Slot)(void*, void*);
+typedef int (*Slot)(void*, void*);
 
-void fn_1_20E74(void* self) {
+int fn_1_20E74(void* self) {
     char* obj = (char*)lbl_1_bss_7178;
     char* vt = (char*)*(void**)(obj + 4);
     Slot slot = (Slot)*(void**)(vt + 0x10);
-    slot(obj + 4, *(void**)self);
+    return slot(obj + 4, *(void**)self);
 }
 }

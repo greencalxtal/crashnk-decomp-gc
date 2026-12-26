@@ -1,8 +1,7 @@
 // port/src/os_host.cpp - the part of the Dolphin OS the engine boot calls.
 //
-// shortcut: one thread and no scheduler, enough to build the engine objects;
-// OSCreateThread stays a trap stub until the port maps threads to host
-// threads, when a stage really runs a second one.
+// shortcut: one thread and no scheduler, until real sound output needs the
+// second thread (OSCreateThread below).
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -63,6 +62,52 @@ extern "C" igS32 OSSignalSemaphore(OSSemaphore* sem)
     return sem->count++;
 }
 
+// OSMutex as the SDK lays it out (24 bytes). With one thread nobody can hold a
+// lock another thread waits for, so a contended lock is a deadlock.
+// shortcut: no OSThread.queueMutex list, only needed when threads exit holding locks;
+// upgrade with the first real second thread.
+struct OSMutex {
+    OSThreadPair queue; // OSThreadQueue (head, tail), never used here
+    OSThread* thread;   // the owner
+    igS32 count;        // recursion count
+    OSThreadPair link;  // OSMutexLink, unused here
+};
+
+extern "C" void OSInitMutex(OSMutex* mutex)
+{
+    mutex->queue.first = mutex->queue.second = 0;
+    mutex->thread = 0;
+    mutex->count = 0;
+    mutex->link.first = mutex->link.second = 0;
+}
+
+extern "C" void OSLockMutex(OSMutex* mutex)
+{
+    OSThread* self = OSGetCurrentThread();
+    if (mutex->thread && mutex->thread != self) {
+        fprintf(stderr, "port: OSLockMutex would block forever (one thread)\n");
+        abort();
+    }
+    mutex->thread = self;
+    mutex->count++;
+}
+
+extern "C" igS32 OSTryLockMutex(OSMutex* mutex)
+{
+    OSThread* self = OSGetCurrentThread();
+    if (mutex->thread && mutex->thread != self)
+        return 0;
+    mutex->thread = self;
+    mutex->count++;
+    return 1;
+}
+
+extern "C" void OSUnlockMutex(OSMutex* mutex)
+{
+    if (mutex->thread == OSGetCurrentThread() && --mutex->count == 0)
+        mutex->thread = 0;
+}
+
 // Alarms fire only while the one thread is suspended waiting for them, which
 // is all igGamecubeThread's sleep needs.
 extern "C" igU64 OSGetTime();
@@ -105,4 +150,12 @@ extern "C" igS32 OSSuspendThread(OSThread* thread)
         ((void (*)(OSAlarm*))alarm->handler)(alarm);
     }
     return before;
+}
+
+// The only thread the game starts is the sound streamer (fn_1_215128), an endless
+// loop with sleeps. 0 is "not created", which igThread reports as a failure.
+// shortcut: no second thread, until real sound output needs the streamer.
+extern "C" int OSCreateThread(void*, void* (*)(void*), void*, void*, igU32, int, igU16)
+{
+    return 0;
 }

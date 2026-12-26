@@ -228,8 +228,8 @@ extern "C" void fn_1_26CD3C(void* arg0_, void* arg1_, void* arg2_,
                 *(f32*)(record + 0x64) = *(f32*)(rec + 0x54);
                 *(f32*)(record + 0x68) = *(f32*)(rec + 0x58);
                 *(s32*)(record + 0x6C) = *(s32*)(rec + 0x5C);
-                fn_1_274AA0(arg4_, *(char**)(arg4 + 8) +
-                                    *(s32*)(arg4 + 4) * 0x80,
+                fn_1_274AA0(arg5_, *(char**)((char*)arg5_ + 8) +
+                                    *(s32*)((char*)arg5_ + 4) * 0x80,
                             1, record, *(u8*)(rec + 0x40),
                             lbl_1_data_3D14,
                             *(f32*)(rec + 0x50), *(f32*)(rec + 0x4C),

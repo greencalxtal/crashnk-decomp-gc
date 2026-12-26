@@ -99,10 +99,11 @@ extern "C" void fn_1_A416C(Sequence* self, Source* src, int line);
 extern "C" void fn_1_A4358(Sequence* self);
 extern "C" void fn_1_A4374(Sequence* self);
 
-extern "C" void fn_1_A3E2C(SequenceList* self, Allocator* allocator) {
+extern "C" void* fn_1_A3E2C(SequenceList* self, Allocator* allocator) {
     self->allocator = allocator;
     self->count = 0;
     self->items = 0;
+    return self;
 }
 
 extern "C" SequenceList* fn_1_A3E40(SequenceList* self, short flags) {

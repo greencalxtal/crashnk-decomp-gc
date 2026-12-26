@@ -27,12 +27,13 @@ extern char lbl_1_data_35B8[];
 extern char lbl_1_data_35C8[];
 extern char lbl_1_data_12788[];
 
-void fn_1_E1E4C(Obj* self, void* a) {
+void* fn_1_E1E4C(Obj* self, void* a) {
     self->unk0 = a;
     self->unk4 = lbl_1_data_35B8;
     self->unk4 = lbl_1_data_35C8;
     self->unk8 = 14;
     self->unkC = 0;
     self->unk4 = lbl_1_data_12788;
+    return self;
 }
 }

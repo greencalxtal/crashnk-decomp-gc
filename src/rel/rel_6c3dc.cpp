@@ -11,10 +11,10 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 extern "C" {
-void fn_1_184040(void*, void*, void*);
+int fn_1_184040(void*, void*, void*);
 
-void fn_1_6C3DC(void* self, void* arg) {
+int fn_1_6C3DC(void* self, void* arg) {
     void* node = *(void**)self;
-    fn_1_184040(*(void**)((char*)node + 0x1C), node, arg);
+    return fn_1_184040(*(void**)((char*)node + 0x1C), node, arg);
 }
 }
