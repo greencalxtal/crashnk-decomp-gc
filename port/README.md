@@ -209,9 +209,9 @@ calls `fn_1_760` (`src/rel/rel_760.cpp`), where the main loop is. Combine it wit
 `--survey` to go past stubs. It does not reach the main loop yet. On ARM
 (2026-12-26) it creates the display and the renderer, opens `assets.gfc`, reads
 and decompresses the configuration `.csv` files from `assets.gob`, and goes
-through the audio start against `AX*`/`MIX*` stubs. It stops at `OSCreateThread`
-(called from `fn_8003E4EC`, `src/ig/ig_8003e3d4.cpp`), followed by a fatal
-signal. The next step is OS threads and mutexes in `src/os_host.cpp`.
+through the audio start against `AX*`/`MIX*` stubs. The game's one extra thread is
+not created (`OSCreateThread`, from `fn_8003E4EC`). It then starts on the 3D code and
+stops at the first matrix stubs (`PSMTXIdentity`, `PSMTXInverse`).
 
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
@@ -310,6 +310,10 @@ on a little-endian host, as VGX expects.
 
 ## Hazards for the next steps
 
+- **False `...` in a declaration**: never declare a function with `...` to force a
+  register when it takes or returns a float and is not variadic. On hard-float ARM
+  a variadic call passes and returns floats in integer registers, so both sides
+  read garbage. The five known cases (2026-12-26) are fixed.
 - **Arguments left in registers**: some Equivalent units call a function with
   fewer arguments than it uses, or forward parameters they do not declare. The
   PowerPC code works because the value is still in its register; on ARM it is
@@ -948,4 +952,7 @@ bring-up" says. What was wrong after the GX library was in:
   moved within the word and no handler matched (`vv-handler-type` in `gen_port.py`).
 - **zlib's fixed Huffman tables** are byte/halfword records inside untyped data
   (`HUFT_WORDS` in `gen_data.py`); only small files use them.
+- **Tuning tables**: `fn_1_1798B0`/`fn_1_179B38` took a value's offset from the
+  wrong bits of its cell, and `rel_24224.cpp` called the first as variadic (see
+  Hazards).
 - **ARAM**: `gc_replacements.c` has a 16 MB host buffer; transfers finish at once.

@@ -95,7 +95,7 @@ void fn_1_E3420(s32, void*, void*, s32);
 void fn_1_184708(s32, void*);
 void fn_800A6E3C(f32*, void*);
 void fn_800AD880(f32*, f32*, void*);
-void fn_800AD840(f32*, const f32*, const f32*, f32, ...);
+void fn_800AD840(f32*, const f32*, const f32*, f32);
 }
 
 extern s32 lbl_1_bss_12C5C;

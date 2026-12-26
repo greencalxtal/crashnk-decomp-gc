@@ -91,8 +91,7 @@ void fn_1_6C3A8(void* a, void* b);
 void fn_1_6C4C0(void* a);
 void fn_1_6C0D8(void* a);
 void fn_1_6C160(void* a, s32 b, s32 c);
-void fn_1_1031B8(s32 a, char* b, f32* c, s32 d, s32 e, f32 f1, f32 f2,
-                 ...);
+void fn_1_1031B8(s32 a, char* b, f32* c, s32 d, s32 e, f32 f1, f32 f2);
 void fn_80006E00(void* p);
 
 static void fn_1_CFB88(f32* out, f32* m) {
@@ -174,7 +173,7 @@ void fn_1_CFC34(Obj* self) {
         sp20[1] = f3;
         sp20[2] = f5;
         fn_1_1031B8(lbl_1_bss_43CDC, "game:crate_smash", sp20, 0, 0, 1.0f,
-                    1.0f, f3, f4, f5, f6, f7);
+                    1.0f);
         fn_1_6C160(self->p14, 2, 0);
         ((Arg14*)s->p0)->f114 = 5.0f;
     }
