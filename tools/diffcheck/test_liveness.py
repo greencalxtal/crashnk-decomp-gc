@@ -51,6 +51,9 @@ load7 = ["lfs f7, 0x0(r4)", "bl mid", "blr"]
 funcs = load(asm({"store": store, "mid": ["bl store", "blr"], "caller": load7}))
 live = lv.solve(funcs, lv.R3)[0]
 assert live["store"] & F7 and live["mid"] & F7
+# a wrapper nobody calls directly (virtual) does not supply its callee's leftover
+funcs = load(asm({"store": store, "mid": ["bl store", "blr"]}))
+assert not lv.solve(funcs, lv.R3)[0]["mid"] & F7
 # no direct caller, or no gap below it (a setter): kept
 assert lv.solve(load(asm({"store": store})), lv.R3)[0]["store"] & F7
 funcs = load(asm({"set": ["stfs f1, 0x0(r3)", "blr"], "caller": ["bl set", "blr"]}))

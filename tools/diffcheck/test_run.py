@@ -128,6 +128,14 @@ assert run.Side(ro_img, rw_world, []).token(RO) == "str:hello world"
 blob = bytes(range(1, 17))
 rw_blob = NS(syms=[], code_end=base, local_ro=[], unit_rw=[(0x2000, 0x2010, blob)])
 assert run.Side(rw_blob, world, []).token(0x2000) == "rw:" + blob[:8].hex()
+# pointers inside data compare by what they point to, not by their per-layout bytes:
+# our local string at 0x71000000 ("q\0") against retail's at a world address
+L = run.image.LOCAL_BASE
+table = (L + 8).to_bytes(4, "big") + (5).to_bytes(4, "big") + b"_name\0\0\0"
+mine = run.Side(NS(syms=[], code_end=base, local_ro=[], unit_rw=[(L, L + 16, table)]), world, [])
+theirs = (RO + 8).to_bytes(4, "big") + table[4:]
+theirs_world = NS(syms=[], text=[], bss=[], rw=[(RO, RO + 16)], ro=[], read=lambda v, n: theirs[v - RO:v - RO + n])
+assert mine.token(L) == run.Side(ro_img, theirs_world, []).token(RO) == "rw:str:_name,00000005"
 # retail passing a constant that falls in our local data reads the same on our side
 L = run.image.LOCAL_BASE
 assert run.constants([("call", "f", "%08x" % (L + 1), "20000000", "str:a")]) == {L + 1}

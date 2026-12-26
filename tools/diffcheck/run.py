@@ -222,10 +222,27 @@ class Side:
                 return "str:" + s.decode()
         return None
 
-    def content(self, data, off):
-        return self.string(data, off) or "ro:" + data[off:off + 16].hex()
+    def pointer(self, v):
+        """does v point into the code or data of either layout?"""
+        img, w = self.img, self.world
+        if image.CODE_BASE <= v < img.code_end:
+            return True
+        ranges = (w.text, w.bss, w.rw, w.ro, img.local_ro, img.unit_rw)
+        return any(r[0] <= v < r[1] for rs in ranges for r in rs)
 
-    def token(self, v):
+    def content(self, data, off, depth, tag="ro:", size=16):
+        # a pointer's bytes differ per layout (and 0x71000000 reads as "q"): data that
+        # starts with pointers is compared word by word, each pointer by what it points to
+        chunk = data[off:off + size]
+        words = [int.from_bytes(chunk[i:i + 4], "big") for i in range(0, len(chunk) - 3, 4)]
+        ptr = [self.pointer(x) for x in words]
+        if any(ptr[:2]):
+            # shortcut: pointers are followed two levels deep, raise if a table of tables needs it
+            return tag + ",".join("%08x" % x if not p else self.token(x, depth + 1) if depth < 2 else "ptr"
+                                  for x, p in zip(words, ptr))
+        return self.string(data, off) or tag + chunk.hex()
+
+    def token(self, v, depth=0):
         if v in self.plain:
             return "%08x" % v
         img, w = self.img, self.world
@@ -244,7 +261,7 @@ class Side:
             return "stack"  # frame layouts differ between the two compilers' output
         for lo, hi, data in img.local_ro:
             if lo <= v < hi:
-                return self.content(data, v - lo)
+                return self.content(data, v - lo, depth)
         for lo, hi, data in img.unit_rw:
             if lo <= v < hi:
                 # the unit's own writable data: retail has it at its true address,
@@ -252,7 +269,7 @@ class Side:
                 # by initial content
                 if data is None:
                     return "bss"
-                return self.string(data, v - lo) or "rw:" + data[v - lo:v - lo + 8].hex()
+                return self.content(data, v - lo, depth, "rw:", 8)
         # other data: our unnamed statics (@N) sit in our own sections, retail's
         # in shared data objects, so data addresses compare by initial content
         for lo, hi in w.bss:
@@ -261,12 +278,12 @@ class Side:
         for lo, hi in w.rw:
             if lo <= v < hi:
                 data = w.read(v, 128)
-                return self.string(data, 0) or "rw:" + data[:8].hex()
+                return self.content(data, 0, depth, "rw:", 8)
         for lo, hi in w.ro:
             if lo <= v < hi:
                 data = w.read(v, 128)
                 if data:
-                    return self.content(data + b"\0" * 16, 0)
+                    return self.content(data + b"\0" * 16, 0, depth)
         return "%08x" % v
 
 

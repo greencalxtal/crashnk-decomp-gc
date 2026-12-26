@@ -294,7 +294,9 @@ def solve(funcs, icall_use):
     while changed:
         changed = False
         for name, insns in funcs.items():
-            entry = livein[name] & supplied.get(name, FLOATS) & FLOATS
+            # without direct callers: its own floats up to the first gap, not a callee's leftover
+            own = supplied.get(name, FLOATS & ~above_gap(livein[name]))
+            entry = livein[name] & own & FLOATS
             for target, v in floats_set(insns, entry, livein_of).items():
                 if target in supplied and v & ~supplied[target]:
                     supplied[target] |= v
