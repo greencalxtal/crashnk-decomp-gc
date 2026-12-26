@@ -10,6 +10,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 #include "port_stub.h"
@@ -59,6 +60,12 @@ void DCInvalidateRange(void *addr, unsigned long nBytes)
 }
 
 void DCFlushRange(void *addr, unsigned long nBytes)
+{
+    (void)addr;
+    (void)nBytes;
+}
+
+void DCStoreRange(void *addr, unsigned long nBytes)
 {
     (void)addr;
     (void)nBytes;
@@ -154,6 +161,23 @@ unsigned long long __cvt_dbl_usll(float v)
     return (unsigned long long)(double)v;
 }
 
+/* 64-bit runtime helpers of mwcc. The console returns 0 for a division by
+ * zero; ARM and x86 would trap or call the host's handler. */
+long long __div2i(long long a, long long b)
+{
+    return b ? a / b : 0;
+}
+
+unsigned long long __div2u(unsigned long long a, unsigned long long b)
+{
+    return b ? a / b : 0;
+}
+
+double __cvt_sll_dbl(long long v)
+{
+    return (double)v;
+}
+
 /* fdlibm pow (src/runtime/MSL_C/Math/e_pow.c); the host libm replaces it. */
 double __ieee754_pow(double x, double y)
 {
@@ -223,6 +247,70 @@ unsigned long long OSGetTime(void)
     ns -= s_base;
     /* 40.5 ticks per microsecond: ns * 405 / 10000. */
     return ns / 10000ULL * 405ULL + (ns % 10000ULL) * 405ULL / 10000ULL;
+}
+
+/* The low word of the timebase. */
+unsigned int OSGetTick(void)
+{
+    return (unsigned int)OSGetTime();
+}
+
+/* The GBA link library: no link cable on the host. */
+void fn_801966B8(void)
+{
+}
+
+/* Controllers (dolphin/pad.h).
+ * shortcut: one idle pad in port 1, until the port reads the host's input. */
+typedef struct { unsigned short button; signed char stick[4]; unsigned char analog[4]; signed char err; } PortPad;
+
+int PADInit(void)
+{
+    return 1;
+}
+
+unsigned int PADRead(PortPad *pads)
+{
+    int i;
+
+    memset(pads, 0, 4 * sizeof(*pads));
+    for (i = 1; i < 4; i++)
+        pads[i].err = -1; /* PAD_ERR_NO_CONTROLLER */
+    return 0;
+}
+
+int PADReset(unsigned int mask)
+{
+    (void)mask;
+    return 1;
+}
+
+/* The steering wheel (tail of src/sdk/sdk_80086020.cpp): none is connected. */
+int SIResetSteeringAsync(int chan, void (*done)(int, int))
+{
+    (void)chan;
+    (void)done;
+    return 0;
+}
+
+int SIReadSteering(int chan, signed char *packet)
+{
+    (void)chan;
+    if (packet)
+        packet[8] = -1; /* its error byte: no controller */
+    return -1;
+}
+
+void *fn_800865D4(void *callback)
+{
+    (void)callback;
+    return 0;
+}
+
+void PADControlMotor(int chan, unsigned int command)
+{
+    (void)chan;
+    (void)command;
 }
 
 /* Dolphin DVD drive status (dvd.h). The port loads everything from the host

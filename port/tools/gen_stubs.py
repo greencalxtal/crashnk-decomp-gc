@@ -210,7 +210,7 @@ def main():
         sys.exit("gen_stubs: defined in more than one object: " + ", ".join(sorted(twice)))
     # port_* is the port's own API (port_stub.h); the tables it declares come
     # from the generated file itself.
-    need = {n for n in undefined - defined if not n.startswith("port_")}
+    need = {n for n in undefined - defined if not n.startswith(("port_", "_ZN3vgx"))}
     if args.provided and Path(args.provided).is_file():
         provided = {l.strip() for l in Path(args.provided).read_text().splitlines() if l.strip()}
         need -= provided

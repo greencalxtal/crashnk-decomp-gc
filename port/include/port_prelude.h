@@ -82,6 +82,15 @@ static inline uint64_t port_bswap64(uint64_t v) { return __builtin_bswap64(v); }
 #define PORT_BE64(v) (v)
 #endif
 
+/* After a file read: turn its big-endian words into host words. Passes the
+ * read's result through. */
+static inline int port_be32_read(int ok, void *p, unsigned n) {
+    uint32_t *w = (uint32_t *)p;
+    if (ok)
+        for (n /= 4; n; n--, w++) *w = PORT_BE32(*w);
+    return ok;
+}
+
 /* Unaligned big-endian loads and stores (file data, packed structs). */
 static inline uint16_t port_load_be16(const void *p) { uint16_t v; memcpy(&v, p, 2); return PORT_BE16(v); }
 static inline uint32_t port_load_be32(const void *p) { uint32_t v; memcpy(&v, p, 4); return PORT_BE32(v); }
@@ -109,8 +118,25 @@ static inline float __fmadds(float a, float b, float c) { return __builtin_fmaf(
 static inline float __fabsf(float x) { return __builtin_fabsf(x); }
 static inline double __fabs(double x) { return __builtin_fabs(x); }
 static inline int __cntlzw(unsigned int x) { return x ? __builtin_clz(x) : 32; }
+/* rlwimi: rotate src left, insert it under the PowerPC bit mask mb..me (mb <= me here). */
+static inline uint32_t __rlwimi(uint32_t dst, uint32_t src, int sh, int mb, int me)
+{
+    uint32_t mask = (0xFFFFFFFFu >> mb) & (0xFFFFFFFFu << (31 - me));
+    return (dst & ~mask) | (((src << (sh & 31)) | (src >> (-sh & 31))) & mask);
+}
 #ifdef __cplusplus
 }
+
+/* The object itself, with its class hidden from the optimizer, so that a
+ * virtual call on it goes through the vtable (gen_port.py, dynamic-call). */
+template <class T> static inline T &port_dyn(T &object)
+{
+    T *p = &object;
+    __asm__("" : "+r"(p));
+    return *p;
+}
 #endif
+
+#include "port_fifo.h"
 
 #endif /* PORT_PRELUDE_H */

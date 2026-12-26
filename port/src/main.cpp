@@ -274,7 +274,15 @@ static void stage_boot(void *)
 
 static const Stage kBoot[] = {{"boot", "REL entry fn_1_8 -> fn_1_760", stage_boot, 0}};
 
+extern "C" int port_gx_self_check();
+
+static void stage_gx_fifo(void *)
+{
+    expect_result(port_gx_self_check(), "GX FIFO bytes, display list target and overflow");
+}
+
 static const Stage kStages[] = {
+    {"gx-fifo", "gx_host.cpp: the write FIFO of the GX library", stage_gx_fifo, 1},
     {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
     {"engine-context", "fn_8001CA00 builds the engine context lbl_802329D0", stage_engine_context, 0},

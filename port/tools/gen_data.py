@@ -176,6 +176,41 @@ class RelImage:
 
 # --- symbols ------------------------------------------------------------------
 
+# Byte and halfword tables that symbols.txt lists without a data: type. As words
+# they would come out with their elements shuffled on a little-endian host. They
+# are the untyped symbols that retail code indexes with lbzx/lhzx or reads as such.
+NARROW = {name: width for width, names in {
+    1: """__ctype_map __lower_map __upper_map DSPInitCode
+          GXTexMode0Ids GXTexMode1Ids GXTexImage0Ids GXTexImage1Ids
+          GXTexImage2Ids GXTexImage3Ids GXTexTlutIds
+          lbl_802974A8 lbl_802974AC lbl_802974B0 lbl_802974F0
+          lbl_801E7510 lbl_801E7518 lbl_801E7520 lbl_801E752C
+          lbl_80209B18 lbl_80210EE0 lbl_80222C28""",
+    2: "__MIXVolumeTable lbl_8022B2A8 lbl_8022D210 lbl_8022D830",
+}.items() for name in names.split()}
+
+# The same for the REL, whose symbols have no size: leading words that are bytes.
+# The one-word ones are the strings of 1 to 3 characters that string_words does
+# not dare to guess ("/" is also 0x2F000000); dtk's analysis lists them as .string.
+BYTE_WORDS = {"lbl_1_data_C40": 0xB0 // 4, "lbl_1_rodata_178": 2, "lbl_1_rodata_180": 2,
+              "lbl_1_rodata_16EE8": 0x100 // 4} | dict.fromkeys("""
+    lbl_1_data_129C0 lbl_1_data_13F6C lbl_1_data_144F8 lbl_1_data_14810 lbl_1_data_15E68
+    lbl_1_data_1AF94 lbl_1_data_1AF98 lbl_1_data_1AF9C lbl_1_data_1B124 lbl_1_data_1B140
+    lbl_1_data_1B28C lbl_1_data_1B50 lbl_1_data_1B54 lbl_1_data_1C20 lbl_1_data_1D218
+    lbl_1_data_26524 lbl_1_data_26F74 lbl_1_data_26F78 lbl_1_data_26F7C lbl_1_data_29B40
+    lbl_1_data_29BB4 lbl_1_data_2F38 lbl_1_data_2F484 lbl_1_data_2F94 lbl_1_data_2F98
+    lbl_1_data_2F9C lbl_1_data_2FA0 lbl_1_data_30 lbl_1_data_34298 lbl_1_data_3C78
+    lbl_1_rodata_18354 lbl_1_rodata_18518 lbl_1_rodata_1851C lbl_1_rodata_18520
+    lbl_1_rodata_1852C lbl_1_rodata_18DC0 lbl_1_rodata_19A08 lbl_1_rodata_19BD8
+    lbl_1_rodata_19BDC lbl_1_rodata_19BF0 lbl_1_rodata_1C5C8 lbl_1_rodata_1CAA8
+    lbl_1_rodata_1CF90 lbl_1_rodata_1D540 lbl_1_rodata_1D54C lbl_1_rodata_1EEDC
+    lbl_1_rodata_1F048 lbl_1_rodata_1F48C lbl_1_rodata_1F490 lbl_1_rodata_1F5B0
+    lbl_1_rodata_1F5C0 lbl_1_rodata_1F95C lbl_1_rodata_1FA24 lbl_1_rodata_20068
+    lbl_1_rodata_20094 lbl_1_rodata_200B8 lbl_1_rodata_200D8 lbl_1_rodata_20668
+    lbl_1_rodata_217BC lbl_1_rodata_21818 lbl_1_rodata_23C04 lbl_1_rodata_24344
+    lbl_1_rodata_24348 lbl_1_rodata_246C0
+""".split(), 1)
+
 class Sym:
     __slots__ = ("name", "module", "section", "addr", "size", "attrs", "listed")
 
@@ -184,6 +219,8 @@ class Sym:
         self.addr, self.size, self.attrs, self.listed = addr, size, attrs, listed
 
     def data_width(self):
+        if self.name in NARROW:
+            return NARROW[self.name]
         m = re.search(r"data:(\w+)", self.attrs)
         t = m.group(1) if m else ""
         if t == "string":
@@ -234,6 +271,20 @@ def infer_rel_symbol(name, table):
 
 IGB_MAGIC = bytes.fromhex("dafa0000")
 
+# DOL tables of structs that mix field sizes: (first address, end, struct format)
+STRUCTS = [
+    (0x801EB8E0, 0x801EB9A0, "16H160B"),    # CRI video: clip words, then scan and quantiser tables
+    (0x80208370, 0x80208500, "3I4BI"),      # igImage formats: TblRec[]
+    (0x8022C244, 0x8022C314, "3I4B"),       # GXDefaultVATList: GXVtxAttrFmtList[]
+    (0x8022C490, 0x8022C9B8, "I7H2xI36B"),  # the SDK's GXRenderModeObj tables
+]
+
+
+def swap_structs(raw, fmt):
+    """The bytes of an array of big-endian structs in host order."""
+    fields = [f for one in struct.iter_unpack(">" + fmt, raw) for f in one]
+    return struct.pack("=" + fmt * (len(raw) // struct.calcsize(">" + fmt)), *fields)
+
 
 class DataWriter:
     def __init__(self, pointer_size=4):
@@ -260,10 +311,14 @@ class DataWriter:
         """(C type, count, values) of one symbol's bytes."""
         width = sym.data_width()
         n = len(raw)
+        for first, end, fmt in STRUCTS:
+            if sym.module == "dol" and first <= sym.addr < end:
+                return "uint8_t", n, [f"0x{b:02X}" for b in swap_structs(raw, fmt)]
         # an .igb file linked into the REL (the fonts, lbl_1_rodata_1B8) is little-endian already
         if width == 1 or n % width or raw[0x28:0x2C] == IGB_MAGIC:
             return "uint8_t", n, [f"0x{b:02X}" for b in raw]
         text = string_words(raw) if width == 4 else set()
+        text.update(range(BYTE_WORDS.get(sym.name, 0)))
         vals = []
         for i in range(n // width):
             chunk = raw[i * width:(i + 1) * width]
@@ -295,6 +350,7 @@ class DataWriter:
                 inits.append(f"    {{{expr or 0}}},")
                 self.stats["ptr_words"] += expr is not None
                 start = off + 4
+                sym = Sym("", sym.module, sym.section, sym.addr, sym.size, sym.attrs, False)    # past its BYTE_WORDS
             if start < end:
                 add_plain(sym, blob[start:end])
 
@@ -331,8 +387,8 @@ def string_words(raw):
     """Indices of the 32-bit words of a table that hold text.
 
     shortcut: a guess from the bytes (NUL-terminated, zero-padded to a word;
-    under 4 characters only when it starts in lower case or with "%",
-    0x42480000 is 50.0f);
+    under 4 characters only when it starts in lower case or with "%", or next to
+    other text: 0x42480000 is 50.0f);
     give the string its own symbol in symbols.txt if one is misread."""
     words, i = set(), 0
     while i + 4 <= len(raw):
@@ -345,12 +401,25 @@ def string_words(raw):
             i = stop
         else:
             i += 4
+    # 1 to 3 characters of any kind ("UI", "HUD", "1st") count next to other text,
+    # except the three that are floats wherever they occur there: 0.5, 1000.0, 60.0
+    short = {i // 4 for i in range(0, len(raw) - 3, 4) if re.fullmatch(rb"[ -~\t\n\r]{1,3}\0{1,3}", raw[i:i + 4])
+             and raw[i:i + 4] not in (b"?\0\0\0", b"Dz\0\0", b"Bp\0\0")}
+    while more := {i for i in short - words if i - 1 in words or i + 1 in words}:
+        words |= more
     return words
 
 
 def self_check():
     raw = b"igMetaField\0" + bytes.fromhex("801F9EF8" "42480000" "00000001") + b"id\0\0%s\n\0"
     assert string_words(raw) == {0, 1, 2, 6, 7}
+    assert string_words(b"UI\0\0Common\0\0" + bytes.fromhex("00000001" "42480000")) == {0, 1, 2}
+    assert string_words(b"font" + bytes.fromhex("00000000" "3F000000")) == {0, 1}
+    assert [Sym(n, "dol", ".data", 0, 8, "", True).data_width() for n in ("__lower_map", "lbl_8022D210", "x")] == [1, 2, 4]
+    slash = DataWriter().member(Sym("lbl_1_data_1AF94", "rel", ".data", 0, 0, "", False), b"/\0\0\0\0\0\0\1", lambda v: None)[2]
+    assert [int(v, 16).to_bytes(4, sys.byteorder) for v in slash] == [b"/\0\0\0", (1).to_bytes(4, sys.byteorder)]
+    if sys.byteorder == "little":
+        assert swap_structs(bytes(range(16)), "IH2xI4B") == bytes([3, 2, 1, 0, 5, 4, 0, 0, 11, 10, 9, 8, 12, 13, 14, 15])
     igb = bytes(0x28) + IGB_MAGIC
     assert DataWriter().member(Sym("a", "rel", ".rodata", 0, 0, "", False), igb, None)[0] == "uint8_t"
     w = DataWriter()
