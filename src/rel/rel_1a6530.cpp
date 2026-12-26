@@ -407,7 +407,7 @@ extern "C" void fn_1_1A7054() {
     }
 }
 
-extern "C" void fn_1_1A7140(Screen* obj) {
+extern "C" u8 fn_1_1A7140(Screen* obj) {
     RefObj* var31 = globInnerRef();
     if (var31 != 0) {
         void* temp26 = *(void**)((char*)var31 + 0x3C);
@@ -482,7 +482,9 @@ extern "C" void fn_1_1A7140(Screen* obj) {
     if (var31 != 0) {
         fn_1_1BFECC(var31);
     }
-    if (fn_1_1A6E9C(obj) != 0) {
+    u8 active = fn_1_1A6E9C(obj);
+    if (active != 0) {
         fn_1_1A6C64(obj);
     }
+    return active;
 }

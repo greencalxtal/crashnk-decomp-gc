@@ -391,7 +391,7 @@ extern "C" s32 fn_1_1C5340(Self* self, char* name) {
             void* obj2;
             s32 cnt2;
             s32 j;
-            char sp10[0x10];
+            char sp10[0x40]; /* a 4x4 matrix */
             char sp8[0x10];
 
             for (;;) {

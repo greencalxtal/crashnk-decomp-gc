@@ -4,7 +4,7 @@
 // EQUIVALENT, not matching (docs/EQUIVALENT.md).
 //
 // fn_8003C9AC scales OSGetTime() by 8000 and divides by the bus-clock derived
-// tick count; fn_8003CA00 returns a two-word constant. Flags: cflags_engine
+// tick count; fn_8003CA00 returns a 64-bit constant. Flags: cflags_engine
 // in configure.py (GC/2.7).
 
 typedef unsigned int u32;
@@ -16,11 +16,6 @@ typedef unsigned long long u64;
 // the retail code reads at 0x800000F8.
 extern "C" u64 OSGetTime();
 
-struct Pair {
-    u32 first;
-    u32 second;
-};
-
 extern "C" long long fn_8003C9AC() {
     u64 t = OSGetTime();
     u32 busClock = *(volatile u32*)0x800000F8;
@@ -29,9 +24,6 @@ extern "C" long long fn_8003C9AC() {
     return scaled / (long long)divisor;
 }
 
-extern "C" Pair fn_8003CA00() {
-    Pair p;
-    p.first = 0;
-    p.second = 0x14;
-    return p;
+extern "C" long long fn_8003CA00() {
+    return 0x14;
 }

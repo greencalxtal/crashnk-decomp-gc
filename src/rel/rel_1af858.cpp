@@ -17,7 +17,7 @@
 //
 // Call arguments checked per call site against retail asm (m2c dropped
 // pass-through registers): fn_1_1796E8(handle); fn_1_F765C(cell from
-// fn_1_179A40 col 1); strtoul(cell col 4, 0); fn_8003D81C(cell, src);
+// fn_1_179A40 col 1); strtoul(cell col 4, 0, 0); fn_8003D81C(cell, src);
 // fn_1_1E4830(font, cell->fC, text, v, v, &lbl_802399F0);
 // fn_800A70D8(m, v) and fn_800A6EE0(m, v) are two-argument calls.
 //
@@ -138,7 +138,7 @@ extern f64 lbl_1_rodata_170C8;
 extern Data lbl_1_data_24C70;
 extern Cache lbl_1_bss_4C088;
 void* memset(void* dst, s32 v, u32 n);
-unsigned long strtoul(const char* s, char** end);
+unsigned long strtoul(const char* s, char** end, int base);
 void fn_800590E4(void* p);
 s32 fn_1_3888(void* a);
 void fn_1_13A2DC(char* dst, s32 size, char* fmt, s32 arg);
@@ -269,7 +269,7 @@ extern "C" void fn_1_1AFC18() {
         Font* font = (Font*)fn_1_F765C((void*)(s32)fn_1_179A40(c->f594, row, 1));
         s32 text = fn_1_179A40(c->f594, row, 0);
         s32 cell4 = fn_1_179A40(c->f594, row, 4);
-        u32 colr = (u32)strtoul((const char*)cell4, 0);
+        u32 colr = (u32)strtoul((const char*)cell4, 0, 0);
         s32 width = fn_80147C6C(font, (void*)text);
         if ((cell->fC == 0) || ((u32)(width * 3) != *(u32*)((char*)cell->fC + 0xC))) {
             {

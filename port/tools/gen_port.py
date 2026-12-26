@@ -50,7 +50,7 @@ DEFINES = ["PORT=1"]
 # string.h, stdlib.h, stdarg.h, stddef.h, stdbool.h, sdk/) is the MSL/SDK
 # tree and would shadow the host libc.
 OVERLAY = ["dolphin", "ig", "rel", "main", "macros.h", "global.h", "fake_tgmath.h",
-           "postrace_inl.h", "vvfs.h"]
+           "postrace_inl.h", "target_cam.h", "vvfs.h"]
 
 # Units never compiled by the port, with the reason.
 REPLACED = [
@@ -76,6 +76,20 @@ SHIMS = [
      r'd->read\(h, (&magic|&vv\.\w+|vv\.(?:sizes|cksum|names)), ([^;]*?)\)\) return 3;',
      r'port_be32_read(d->read(h, \1, \2), \1, \2)) return 3;',
      'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
+    ("ui-stream-endian", r"rel_1(a03f0|a0b04|a13f0|a4574|b03f4|b06cc|b0ebc|b8f28|b9d8c|ba1bc|ba674|c76d4)\.cpp$",
+     r'\bmemcpy\((?!key,|name,|item\.buf,|sub, reader->cursor, 0x44\)|buf, arg0->cursor, 0x10\)|lbl_1_bss_4DFF0\[0\],)([^;]*?), '
+     r'(\w+->cur(?:sor)?|cursor\(\w+\)|cur), (\w+)\);',
+     r'port_be32_copy(\1, \2, \3);',
+     'the menu scripts are big-endian words; only the names (0x10/0x20 bytes) and the string pool are text'),
+    ("ui-element-endian", r"rel_1a4574\.cpp$", r'\bmemcpy\(sub, reader->cursor, 0x44\);',
+     r'memcpy(sub, reader->cursor, 0x44); port_be32_read(1, sub + 0x20, 0x24);',
+     'a menu element: a name of 0x20 bytes, then big-endian words'),
+    ("dct-endian", r"rel_179f34\.cpp$", r'(?<=TableInner\* inner, s32 total\) \{\n)',
+     '    if (*(u32*)inner == 0x2222) {\n'
+     '        port_be32_read(1, inner, 0xC);\n'
+     '        port_be32_read(1, (char*)inner + 0xC, inner->count * 0xC);\n'
+     '    }\n',
+     'a .dct dictionary: big-endian header (0x22220000, buckets, entries) and 12-byte entries, then text'),
     ("vv-handler-type", r"rel_1(3fb60|40c00)\.cpp$",
      r'\b(u8|Byte) type;(\s+)\1 pad\[11\];',
      r'\1 pad0[3];\2\1 type;\2\1 pad[8];',
@@ -137,9 +151,21 @@ SHIMS = [
      r'\1((void (*)(void))(void* (*)(void*, int, size_t))memchr)();',
      'memchr is an overload set in C++: cast through the exact C signature to select it'),
     ("tentative-array-extern", r"\.(cpp|c)$",
-     r'(?m)^(void\*|char) (lbl_\w+)\[\];$',
+     r'(?m)^(void\*|char|u8|u32) (lbl_\w+)\[\];$',
      r'extern \1 \2[];',
      'mwcc accepts a tentative array definition at namespace scope; C++ needs the extern'),
+    ("strstr-void", r"tu_04(98c4|a48c)\.cpp$",
+     r'extern "C" void\* strstr\(const void\* a, const void\* b\);',
+     'static inline void* strstr(const void* a, const void* b) { return (void*)strstr((const char*)a, (const char*)b); }',
+     'these units call strstr on byte and void pointers: an overload forwards to the host one'),
+    ("stderr-decl", r"\.cpp$",
+     r'(?m)^int fprintf\(void ?\* ?(?:stream|fp), const char ?\* ?fmt, \.\.\.\);$', '#include <stdio.h>',
+     'the host stdio.h declares fprintf with FILE*'),
+    ("stderr-stream", r"\.cpp$",
+     r'fprintf\((?:&__files\[0x[aA]0\]|\(void\*\)\(\(char\*\)__files \+ 0xA0\)), ', 'fprintf(stderr, ',
+     'the third 0x50-byte MSL FILE is stderr'),
+    ("fabsf-decl", r"rel_e7ea4\.cpp$", r'(?m)^extern "C" float fabsf\(float\);$', '',
+     'the host math headers already declare fabsf'),
     ("libc-redecl", r"\.(cpp|c)$",
      r'(?m)^[ \t]*(?:extern[ \t]+(?:"C"[ \t]+)?)?(?:void|char|int|s32|igS32|u32|igU32|unsigned|size_t)'
      r'(?:[ \t]+(?:int|long))?[ \t]*\*?[ \t]+(?:strlen|strstr|strcmp|strncmp|strcpy|strncpy|strcat|strncat|'
@@ -161,8 +187,10 @@ SHIMS = [
      'the host headers define size_t, as `unsigned int` on ILP32'),
     ("fwd-call-args", r"twins/.*\.cpp$",
      rf'return ({FWD_LIBC})\((a0[^)]*)\);',
-     lambda m: "return ((int (*)(%s))%s)(%s);" % (
-         ", ".join("double" if a.strip()[0] == "f" else "void*" for a in m[2].split(",")), m[1], m[2]),
+     lambda m: "return ((int (*)(%s))%s%s)(%s);" % (
+         ", ".join("double" if a.strip()[0] == "f" else "void*" for a in m[2].split(",")),
+         # an overload set in C++: the exact C signature selects one
+         "(char* (*)(char*, int))" if m[1] in ("strchr", "strrchr") else "", m[1], m[2]),
      'a thunk that passes every argument register on: call the libc function through that type'),
     ("fwd-call-args-decl", r"twins/.*\.cpp$",
      rf'(?m)^extern "C" int (?:{FWD_LIBC})\([^)]*\);$',
@@ -483,6 +511,9 @@ def self_check():
         == "f(o, (unsigned int)value,\n  (unsigned int)(value >> 32));"
     assert shim("gfc-endian", "if (a && !d->read(h, vv.names, vv.n * sizeof(VVName))) return 3;") \
         == "if (a && !port_be32_read(d->read(h, vv.names, vv.n * sizeof(VVName)), vv.names, vv.n * sizeof(VVName))) return 3;"
+    assert shim("ui-stream-endian", "memcpy(&v, r->cursor, 4); memcpy(name, r->cursor, 0x20);") \
+        == "port_be32_copy(&v, r->cursor, 4); memcpy(name, r->cursor, 0x20);"
+    assert "inner->count * 0xC" in shim("dct-endian", "TableInner* inner, s32 total) {\n    x;")
     assert shim("vv-handler-type", "    u8 type;\n    u8 pad[11];") \
         == "    u8 pad0[3];\n    u8 type;\n    u8 pad[8];"
     _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == "refcount-byte")

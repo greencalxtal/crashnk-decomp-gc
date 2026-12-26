@@ -55,7 +55,7 @@ void fn_1_1B8E20(void* p);
 void fn_1_1B8EB8(void* p);
 void* memcpy(void* dst, const void* src, int n);
 int memcmp(const void* a, const void* b, int n);
-void fn_1_1BB384(void* a, void* b);
+void fn_1_1BB384(void* a);
 void fn_1_1A03F0(void* a, void* b);
 s32 fn_1_1BA1BC(void* a);
 }
@@ -127,6 +127,11 @@ static void releaseByKind(s32 kind, void* p) {
 }
 #pragma dont_inline reset
 
+struct Item0520 {
+    s32 kind;         // 0x00
+    char data[0x10];  // 0x04
+};
+
 extern "C" ListObj* fn_1_1B0520(Reader* arg0) {
     ListObj* result = 0;
     s32 count = read32(arg0);
@@ -148,20 +153,21 @@ extern "C" ListObj* fn_1_1B0520(Reader* arg0) {
         result = obj;
     }
     for (s32 i = 0; i < count; i++) {
-        s32 kind = -1;
-        kind = read32(arg0);
-        char buf[0x10];
-        if (kind == 0) {
-            char* cur = arg0->cursor;
-            memcpy(buf, cur, 0x10);
+        // one 0x14-byte entry on the stack: the list copies it whole
+        Item0520 item;
+        item.kind = -1;
+        memcpy(&item.kind, arg0->cursor, 4);
+        arg0->cursor += 4;
+        if (item.kind == 0) {
+            memcpy(item.data, arg0->cursor, 0x10);
             arg0->cursor += 0x10;
-            fn_1_1BB384(buf, cur);
+            fn_1_1BB384(item.data + 4);
         } else {
-            memcpy(buf, arg0->cursor, 4);
+            memcpy(item.data, arg0->cursor, 4);
             arg0->cursor += 4;
         }
         void** vt = *(void***)((char*)result + 8);
-        ((void (*)(ListObj*, s32*))vt[3])(result, &kind);
+        ((void (*)(ListObj*, Item0520*))vt[3])(result, &item);
     }
     return result;
 }

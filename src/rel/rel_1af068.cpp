@@ -35,15 +35,29 @@ struct Self {
     s32 f10;    // 0x10 count
 };
 
+struct Finder {
+    u8* ok;
+    Item* item;
+    Self* self;
+    inline s32 visit(void* e) {
+        if (((u8 (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, e) != 0) {
+            *ok = 0;
+            return 1;
+        }
+        return 0;
+    }
+};
+
 extern "C" s32 fn_1_1AF068(Self* self, Item* item) {
     if (item == 0) return 0;
     if (self->f0 <= self->f10) return 0;
-    s32 ok = 1;
+    u8 ok = 1;
+    Finder find;
+    find.ok = &ok;
+    find.item = item;
+    find.self = self;
     for (s32 i = 0; i < self->f10; i++) {
-        if (((int (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0x14) != 0) {
-            ok = 0;
-            break;
-        }
+        if (find.visit(self->f4 + i * 0x14) == 1) break;
     }
     if (ok == 0) return 0;
     u32* dst = (u32*)(self->f4 + self->f10 * 0x14);

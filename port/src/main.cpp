@@ -262,8 +262,18 @@ static void stage_igb_load(void *)
 
 // --boot: the real REL entry in a fresh process instead of the stages. It runs
 // fn_1_208, builds the manager and enters fn_1_760, which holds the main loop,
-// so a run that works does not return.
+// so a run that works only returns with --frames N.
 extern "C" int fn_1_8(void* argc, void* argv);
+
+// The DOL and REL .ctors tables in retail order (gen_data.py): retail runs them
+// before main and before the REL entry point.
+extern "C" void (*const port_ctors[])(void);
+
+static void stage_static_init(void *)
+{
+    for (void (*const *p)(void) = port_ctors; *p; p++)
+        (*p)();
+}
 
 static void stage_boot(void *)
 {
@@ -272,7 +282,8 @@ static void stage_boot(void *)
     fn_1_8(nullptr, nullptr);
 }
 
-static const Stage kBoot[] = {{"boot", "REL entry fn_1_8 -> fn_1_760", stage_boot, 0}};
+static const Stage kBoot[] = {{"static-init", ".ctors of the DOL and the REL", stage_static_init, 0},
+                              {"boot", "REL entry fn_1_8 -> fn_1_760", stage_boot, 0}};
 
 extern "C" int port_gx_self_check();
 
@@ -284,6 +295,7 @@ static void stage_gx_fifo(void *)
 static const Stage kStages[] = {
     {"gx-fifo", "gx_host.cpp: the write FIFO of the GX library", stage_gx_fifo, 1},
     {"platform", "prelude: ILP32 layout, endian helpers, MSL float limits", stage_platform, 1},
+    {"static-init", ".ctors of the DOL and the REL", stage_static_init, 0},
     {"arena-pool", "decompiled igArenaMemoryPool::getMemorySize on a synthetic block", stage_arena_getMemorySize, 1},
     {"engine-context", "fn_8001CA00 builds the engine context lbl_802329D0", stage_engine_context, 0},
     {"meta-registry", "igMetaObject registry: igArenaMemoryPool_getMetaObject", stage_meta_registry, 0},
@@ -305,11 +317,13 @@ int main(int argc, char **argv)
             mode_set = true;
         } else if (!strcmp(argv[i], "--boot")) {
             boot = true;
+        } else if (!strcmp(argv[i], "--frames") && i + 1 < argc) {
+            port_frames_left = strtoul(argv[++i], nullptr, 10);
         } else if (!strcmp(argv[i], "--list")) {
             printf("%zu function stubs, %zu data stubs\n", port_fn_stub_count, port_data_stub_count);
             return 0;
         } else {
-            fprintf(stderr, "usage: %s [--boot] [--survey | --abort | --list]\n", argv[0]);
+            fprintf(stderr, "usage: %s [--boot [--frames N]] [--survey | --abort | --list]\n", argv[0]);
             return 64;
         }
     }
@@ -328,7 +342,7 @@ int main(int argc, char **argv)
            port_trap_get_mode() == PORT_TRAP_ABORT ? "abort" : port_trap_get_mode() == PORT_TRAP_STAGE ? "stage" : "continue");
 
     const Stage *stages = boot ? kBoot : kStages;
-    const size_t n = boot ? 1 : sizeof kStages / sizeof kStages[0];
+    const size_t n = boot ? sizeof kBoot / sizeof kBoot[0] : sizeof kStages / sizeof kStages[0];
     int passed = 0, blocked = 0;
     const char *first_blocker = nullptr;
     for (size_t i = 0; i < n; i++) {

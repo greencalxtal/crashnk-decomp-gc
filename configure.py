@@ -605,7 +605,7 @@ config.libs = [
         "mw_version": "GC/2.7",
         "cflags": cflags_engine,
         "objects": [
-            Equivalent("ig/igA_8003C9AC.cpp"),
+            Object(Matching, "ig/igA_8003C9AC.cpp"),
             Equivalent("ig/igA_1f3e4.cpp"),
             Equivalent("ig/igA_45ec8.cpp"),
             Equivalent("ig/igA_46460.cpp"),

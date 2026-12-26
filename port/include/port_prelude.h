@@ -91,6 +91,13 @@ static inline int port_be32_read(int ok, void *p, unsigned n) {
     return ok;
 }
 
+/* memcpy of big-endian words out of file data. */
+static inline void *port_be32_copy(void *dst, const void *src, unsigned n) {
+    memcpy(dst, src, n);
+    port_be32_read(1, dst, n);
+    return dst;
+}
+
 /* Unaligned big-endian loads and stores (file data, packed structs). */
 static inline uint16_t port_load_be16(const void *p) { uint16_t v; memcpy(&v, p, 2); return PORT_BE16(v); }
 static inline uint32_t port_load_be32(const void *p) { uint32_t v; memcpy(&v, p, 4); return PORT_BE32(v); }

@@ -354,9 +354,13 @@ unsigned long __cvt_fp2unsigned(float v)
 
 /* Dolphin VI wait for vertical retrace (vi.c). The port has no video
  * hardware to pace against; a no-op keeps the boot code's loop counters
- * correct without the 60 Hz stall. */
+ * correct without the 60 Hz stall. --frames N ends the run here. */
+unsigned long port_frames_left;
+
 void VIWaitForRetrace(void)
 {
+    if (port_frames_left && !--port_frames_left)
+        port_stage_done();
 }
 
 /* MSL fdlibm log (src/runtime/MSL_C/Math/e_log.c); the host libm replaces it. */
@@ -420,6 +424,15 @@ void fn_8007B464(void *array, unsigned int count, int size, int (*cmp)(void *, v
             swap_bytes(base + parent * size, base + child * size, size);
         }
     }
+}
+
+/* bsearch */
+void *fn_80077A34(const void *key, const void *base, unsigned int count, unsigned int size,
+                  int (*cmp)(const void *, const void *))
+{
+    if (!key || !base || !count || !size || !cmp)
+        return NULL;
+    return bsearch(key, base, count, size, cmp);
 }
 
 /* --- ARAM: the GameCube's 16 MB of sound memory --------------------------- */
@@ -489,4 +502,12 @@ void ARQPostRequest(PortArqRequest *r, unsigned int owner, unsigned int type, un
         memcpy((void *)(uintptr_t)dest, s_aram + aram, length);
     if (callback)
         callback((unsigned long)(uintptr_t)r);
+}
+
+/* CodeWarrior's exception tables of a module: the host compiler has its own. */
+int __register_fragment(void *info, char *toc)
+{
+    (void)info;
+    (void)toc;
+    return 0;
 }

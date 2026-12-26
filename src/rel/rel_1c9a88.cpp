@@ -388,7 +388,7 @@ extern "C" void* fn_1_1CA240(void* arg0, s32 arg1) {
         if (p != 0) {
             p = fn_1_1CB888(p);
         }
-        *(void**)(o + 0x18 + off) = p;
+        *(void**)(*(char**)(o + 0x18) + off) = p;
         off += 4;
     }
     *(void**)(o + 0x24) = fn_1_1B8D58(*(s32*)(lbl_1_data_265E4 + 8) * 0x10);
@@ -402,7 +402,7 @@ extern "C" void* fn_1_1CA240(void* arg0, s32 arg1) {
         if (p != 0) {
             *(s32*)p = 0;
         }
-        *(void**)(o + 0x2C + off) = p;
+        *(void**)(*(char**)(o + 0x2C) + off) = p;
         off += 4;
     }
     p = fn_1_1B8D58(0x18);
