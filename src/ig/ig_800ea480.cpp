@@ -29,6 +29,7 @@ struct Desc {
     igU32 count; // 0x0C
     void* data;  // 0x10
     igU32 bytes; // 0x14
+    igU32 f18;   // 0x18 fn_800D84A4 clears 7 words
 };
 
 struct Self {

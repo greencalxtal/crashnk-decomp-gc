@@ -34,6 +34,7 @@ struct Desc226 {
     u32 fC;     // 0x0C
     char* data; // 0x10
     s32 stride; // 0x14
+    u32 f18;    // fn_800D84A4 clears 7 words
 };
 
 typedef void (*VtAlloc)(void*, void*, s32, s32, s32);

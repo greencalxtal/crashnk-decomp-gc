@@ -47,6 +47,7 @@ struct Iter {
     igS32 _0C; /* element count */
     char* _10; /* element base */
     igS32 _14; /* element size */
+    igS32 _18; // fn_800D84A4 clears 7 words
 };
 
 /* The object at self+0x0C that vends the buffer. */
