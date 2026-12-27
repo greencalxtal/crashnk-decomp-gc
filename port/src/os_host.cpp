@@ -47,8 +47,12 @@ extern "C" igS32 OSTryWaitSemaphore(OSSemaphore* sem)
     return count;
 }
 
+extern "C" void port_gx_poll();
+
 extern "C" igS32 OSWaitSemaphore(OSSemaphore* sem)
 {
+    if (sem->count <= 0)
+        port_gx_poll(); // a draw-sync callback may signal it
     if (sem->count <= 0) {
         // Only another thread could signal it: report the deadlock.
         fprintf(stderr, "port: OSWaitSemaphore would block forever (one thread)\n");
