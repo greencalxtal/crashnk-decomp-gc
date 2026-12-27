@@ -30,7 +30,7 @@ extern void* lbl_1_bss_84C0;
 extern "C" {
 void fn_1_645F8(Drv* self, int arg);
 void* fn_1_63FAC(void* self, void* a1, void* a2, void* a3, void* a4, void* a5,
-                 void* a6, void* a7);
+                 void* a6, void* a7, void* a8, void* a9);
 void* fn_1_6614C(u32 type);
 void* fn_1_66B0C(void* mem, void* a, void* b, void* c);
 void* fn_1_67360(void* mem, void* a, void* b, void* c);
@@ -49,7 +49,7 @@ void fn_1_661D4(void* self, void* obj);
 // copied 4-float blocks and the three sub-objects built from the type at a5.
 extern "C" void* fn_1_65D18(void* self, void* a4, u32 a5, void* a6, void* a7,
                             void* a8) {
-    fn_1_63FAC(self, a4, (void*)a5, a6, 0, a7, a8, 0);
+    fn_1_63FAC(self, a4, (void*)a5, a6, 0, a7, a8, 0, 0, 0);
     PTR(self, 0x4) = (void*)lbl_1_data_CEFC;
     PTR(self, 0x30) = (u8*)lbl_1_data_CEFC + 0x10;
     WORD(self, 0x244) = 0xBB8;

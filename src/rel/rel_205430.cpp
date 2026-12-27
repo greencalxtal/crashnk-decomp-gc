@@ -210,7 +210,7 @@ Rt* fn_800ACECC(void* ctx);
 void fn_800AD8E4(f32* dst, f32* src, f32* src2);
 s32 fn_1_1F9964(void* table, void* key);
 void* fn_1_1F9FBC(void* table, u32 n);
-u8 fn_1_2038BC(void* self);
+u8 fn_1_2038BC(void* self, void* args);
 void fn_1_205334(Self* arg0);
 void fn_1_2058D0(Self* arg0);
 void fn_1_2059D4(Self* arg0, Elem* arg1);

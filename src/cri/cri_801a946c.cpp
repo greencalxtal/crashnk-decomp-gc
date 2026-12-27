@@ -89,7 +89,7 @@ extern "C" void fn_801A94E8(Lsc* a, int v) {
         return;
     }
     if (v < 0 || v > a->total) {
-        fn_801A9338(lbl_801EAD24);
+        fn_801A9338(lbl_801EAD24, v);
         return;
     }
     a->thr = v;
@@ -150,7 +150,7 @@ extern "C" int fn_801A9808(Lsc* a, const char* name, unsigned int dir, unsigned 
     }
     if (a->num >= 16) return -1;
     if (!name) {
-        fn_801A9338(lbl_801EAD48);
+        fn_801A9338(lbl_801EAD48, name);
         return -1;
     }
     int cur = a->x1c;
