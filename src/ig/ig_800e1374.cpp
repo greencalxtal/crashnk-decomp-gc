@@ -35,6 +35,10 @@ void fn_80072FC8();
 void fn_80071C74();
 
 void* fn_800E1374(Buffer* self) {
+#ifdef PORT
+    // Converts the buffer to big-endian for GX; the port's GX reads host order.
+    return 0;
+#endif
     if (self->heap == 0) {
         if (lbl_80233D64 == 0)
             fn_80072FC8();
