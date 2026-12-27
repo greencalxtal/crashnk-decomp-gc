@@ -217,6 +217,10 @@ SHIMS = [
      r'(?m)^extern "C" int pow\([^)]*\) \{\n[^}]*\}$',
      '',
      "the game's pow would replace the host libm's, which __ieee754_pow calls: endless recursion"),
+    ("libm-double", r"\.(cpp|c)$",
+     r'\b(?:f32|f64|float|double)(\s+(?:sin|cos|tan|asin|acos|atan)\s*\()\s*(?:f32|float)(?:\s+\w+)?\s*\)\s*;',
+     r'double\1double);',
+     'libm takes and returns double; the PowerPC ABI hides a float prototype, ARM passes garbage'),
     ("bus-clock", r"\.(cpp|c)$",
      r'\*\((?:volatile )?(?:u32|igU32)\*\)0x800000F8',
      '162000000u',
@@ -523,6 +527,8 @@ def self_check():
         return re.sub(pat, repl, code)
     assert shim("libc-redecl", 'extern "C" char* strcpy(char* d, const char* s);\nextern "C" int strcpyx(int);\n') \
         == 'extern "C" int strcpyx(int);\n'
+    assert shim("libm-double", 'extern f64 tan(f32 x);\nextern "C" f32 sin(f32);\ndouble cos(double);') \
+        == 'extern double tan(double);\nextern "C" double sin(double);\ndouble cos(double);'
     assert shim("bus-clock", "x = *(volatile u32*)0x800000F8 / 4;") == "x = 162000000u / 4;"
     assert shim("u64-halves", "f(o, (unsigned int)(value >> 32),\n  (unsigned int)value);") \
         == "f(o, (unsigned int)value,\n  (unsigned int)(value >> 32));"
