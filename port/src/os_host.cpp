@@ -163,3 +163,8 @@ extern "C" int OSCreateThread(void*, void* (*)(void*), void*, void*, igU32, int,
 {
     return 0;
 }
+
+// CRI's threads: never created (above), so these only see the one thread.
+extern "C" igS32 OSGetThreadPriority(OSThread* thread) { return thread->base; }
+extern "C" igS32 OSSetThreadPriority(OSThread* thread, igS32 priority) { thread->priority = thread->base = priority; return 1; }
+extern "C" void OSCancelThread(OSThread*) {}

@@ -158,7 +158,11 @@ extern "C" void fn_801ABF10(const char* m) {
 extern "C" void fn_801ABF68(const char* fmt, ...) {
     va_list args;
     memset(lbl_80276150, 0, 0x80);
+#ifdef PORT
+    va_start(args, fmt);
+#else
     __builtin_va_info(&args);  // va_start: stdarg.h's builtin is unknown to GC/2.7
+#endif
     vsprintf(lbl_80276150, fmt, args);
     if (lbl_802761D0.func)
         lbl_802761D0.func(lbl_802761D0.obj, lbl_80276150);

@@ -633,8 +633,10 @@ typedef int (*CriHookFn)(void* self);
 
 // Retail fn_801BC2FC: q = arg1 / word[self+0x1D8], then writes the
 // (scale 8 / scale 16) pair scaled by the geometry halves at geom+0xC/+0xE.
+#ifndef PORT  // the host declares both
 typedef struct { int quot; int rem; } div_t;
 extern "C" div_t div(int numer, int denom);
+#endif
 
 extern "C" void fn_801BC2FC(void* self, int arg1, int* out, const void* geom) {
     int divisor = wordAt(self, 0x1D8);

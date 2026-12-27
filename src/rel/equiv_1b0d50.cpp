@@ -31,7 +31,7 @@ extern "C" int fn_1_1B0D50(Eq1A0660Self* self, Eq1A0660Item* item) {
     if (self->f0 <= self->f10) return 0;
     int ok = 1;
     for (s32 i = 0; i < self->f10; i++) {
-        if (((int (*)(Eq1A0660Self*, Eq1A0660Item*, void*))self->f8->slots[2])(
+        if (((bool (*)(Eq1A0660Self*, Eq1A0660Item*, void*))self->f8->slots[2])(
                 self, item, self->f4 + i * 0x14)) {
             ok = 0;
             break;
