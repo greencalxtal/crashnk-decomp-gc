@@ -57,7 +57,7 @@ void fn_1_105C(void* mgr) {
     s32 mode = *(s32*)((char*)boot + 0x60);
     fn_1_25868(lbl_1_bss_84C0, &lbl_1_bss_84C0, &lbl_1_bss_28B0);
     if (mode == 3) {
-        char* timing = *(char**)lbl_1_bss_84C0;
+        char* timing = (char*)lbl_1_bss_84C0;
         u32 ticks = *(u32*)(*(char**)(timing + 4) + 0xC);
         lbl_1_bss_49D60 = (u64)ticks * 1000000;
     } else {
