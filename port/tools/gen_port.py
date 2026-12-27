@@ -556,6 +556,7 @@ SPLITS = [
     ("src/ig", "config/GCNE7D/splits.txt", "ig/"),
     ("src/png", "config/GCNE7D/splits.txt", "png/"),
     ("src/zlib", "config/GCNE7D/splits.txt", "zlib/"),
+    ("src/cri", "config/GCNE7D/splits.txt", "cri/"),
     ("src/rel", "config/GCNE7D/splits_rel.txt", "rel/"),
     ("src/auto", "config/GCNE7D/splits_rel.txt", "auto/"),
 ]
@@ -759,7 +760,7 @@ def probe_replaced(args):
 
 def probe(args):
     cc, flags, src, inc, prelude = args
-    cmd = [cc, *flags, "-fsyntax-only", "-include", str(prelude), f"-I{inc}",
+    cmd = [cc, *flags, "-fsyntax-only", "-include", str(prelude), f"-I{inc}", "-idirafter", ".", "-idirafter", "include",
            *[f"-D{d}" for d in DEFINES], *EXTRA_DEFS, str(src)]
     r = sh(cmd, cwd=ROOT)
     if r.returncode == 0:

@@ -242,6 +242,8 @@ extern "C" void PPCSync() { drain(); }
 // No interrupt ever preempts the game here.
 extern "C" int OSDisableInterrupts() { return 1; }
 extern "C" int OSRestoreInterrupts(int) { return 1; }
+extern "C" int OSDisableScheduler() { return 0; }
+extern "C" int OSEnableScheduler() { return 0; }
 extern "C" void OSInitThreadQueue(void* queue) { memset(queue, 0, 8); }
 extern "C" void OSWakeupThread(void*) {}
 extern "C" void OSClearContext(void*) {}

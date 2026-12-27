@@ -88,6 +88,7 @@ include("${PORT_GEN}/sources.cmake")
 # Re-run the generator when the decompiled sources change.
 file(GLOB_RECURSE PORT_WATCH CONFIGURE_DEPENDS "${PORT_REPO}/src/ig/*" "${PORT_REPO}/src/rel/*"
      "${PORT_REPO}/src/auto/*" "${PORT_REPO}/src/png/*" "${PORT_REPO}/src/zlib/*"
+     "${PORT_REPO}/src/cri/*"
      "${PORT_REPO}/config/GCNE7D/twins.txt")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_WATCH}
   "${PORT_REPO}/config/GCNE7D/twins.txt" "${PORT_REPO}/port/tools/gen_port.py")
@@ -97,6 +98,8 @@ set(PORT_PRELUDE "${CMAKE_CURRENT_SOURCE_DIR}/include/port_prelude.h")
 add_library(port_game OBJECT ${PORT_SOURCES})
 target_compile_options(port_game PRIVATE ${PORT_ARCH_FLAGS} ${PORT_CXX_FLAGS} -g -O1 -include "${PORT_PRELUDE}")
 target_include_directories(port_game PRIVATE "${PORT_INC_OVERLAY}")
+# the CRI units include "include/cri_*.h" and "cri_*.h"
+target_compile_options(port_game PRIVATE "SHELL:-idirafter ${PORT_REPO}" "SHELL:-idirafter ${PORT_REPO}/include")
 target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 if(PORT_ARCH STREQUAL "x86-32")
 target_compile_options(port_game PRIVATE -B${CMAKE_CURRENT_SOURCE_DIR}/tools/x86-as/)

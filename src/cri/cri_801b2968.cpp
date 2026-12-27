@@ -8,10 +8,12 @@
 // plane pointers (Y left, Y right, chroma) and the two s16 strides at
 // +0xC/+0xE; `ofs` is the {luma, chroma} byte offset pair of a macroblock.
 
+#ifndef PORT  // the host declares both
 struct div_t {
     int quot, rem;
 };
 extern "C" div_t div(int, int);
+#endif
 
 static inline int wordAt(const void* b, int off) {
     return *(const int*)((const char*)b + off);
