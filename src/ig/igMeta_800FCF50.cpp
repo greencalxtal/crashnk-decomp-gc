@@ -360,8 +360,8 @@ static igF32 sqrtRetail(igF32 x) {
     return (igF32)((igF64)x * y);
 }
 
-extern "C" void fn_800FCF50(Owner* self) {
-    ((igObjectVt*)self->_44)->v0x050(self->_34);
+extern "C" void* fn_800FCF50(Owner* self) {
+    return ((igObjectVt*)self->_44)->v0x050(self->_34);
 }
 
 extern "C" void fn_800FCF88(Owner* self) {
