@@ -45,7 +45,7 @@ extern "C" void fn_80108138(IgSequence* self, s64 time, s32* i0, s32* i1, f32* n
     *den = (f32)(u32)((self->getTime(*i1) - a) >> 18);
 }
 
-extern "C" void fn_8010836C(IgSequence* self, Vec4f* out, s32 i0, s32 i1, f32 t) {
+extern "C" void fn_8010836C(IgSequence* self, f32 t, Vec4f* out, s32 i0, s32 i1) {
     if (self->rotationInterp == 0) {
         fn_80107AD4(self, i0, out);
     } else if (self->rotationInterp == 3) {
@@ -63,7 +63,7 @@ extern "C" void fn_8010836C(IgSequence* self, Vec4f* out, s32 i0, s32 i1, f32 t)
     }
 }
 
-extern "C" void fn_8010843C(IgSequence* self, Vec3f* out, s32 i0, s32 i1, f32 t) {
+extern "C" void fn_8010843C(IgSequence* self, f32 t, Vec3f* out, s32 i0, s32 i1) {
     if (self->positionInterp == 0) {
         self->getPosition(i0, out);
     } else {
