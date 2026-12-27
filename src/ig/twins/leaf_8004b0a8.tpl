@@ -62,8 +62,8 @@ public:
     virtual void v55(void*);
 };
 #endif
-extern "C" CB0A8* ${s1}();
+extern "C" CB0A8* ${s1}(void*);
 extern "C" void ${name}(void* self) {
-    CB0A8* o = ${s1}();
+    CB0A8* o = ${s1}(self);
     o->v55(self);
 }
