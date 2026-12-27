@@ -97,6 +97,11 @@ add_library(port_game OBJECT ${PORT_SOURCES})
 target_compile_options(port_game PRIVATE ${PORT_ARCH_FLAGS} ${PORT_CXX_FLAGS} -g -O1 -include "${PORT_PRELUDE}")
 target_include_directories(port_game PRIVATE "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
+if(PORT_ARCH STREQUAL "x86-32")
+  # shortcut: some struct returns are declared as an explicit first pointer
+  # argument, which on i386 leaves esp 4 bytes off; a frame pointer survives that.
+  target_compile_options(port_game PRIVATE -fno-omit-frame-pointer)
+endif()
 if(PORT_NO_X86_SSE)
   # Anchors address a unit's .bss without its symbol, past the retail-layout block.
   target_compile_options(port_game PRIVATE -fno-section-anchors)

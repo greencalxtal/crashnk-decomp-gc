@@ -178,6 +178,15 @@ static void on_segv(int sig, siginfo_t *info, void *ctx)
     fprintf(stderr, "port: registers eax %p ebx %p ecx %p edx %p esi %p edi %p esp %p ebp %p\n",
             (void *)g[11], (void *)g[8], (void *)g[10], (void *)g[9], (void *)g[5],
             (void *)g[4], (void *)g[7], (void *)g[6]);
+    extern char __executable_start[], etext[];
+    const uintptr_t *sp = (const uintptr_t *)g[7];
+    fputs("port: maybe called from", stderr);
+    for (int i = 0, shown = 0; i < 512 && shown < 16; i++)
+        if (sp[i] > (uintptr_t)__executable_start && sp[i] < (uintptr_t)etext) {
+            fprintf(stderr, " 0x%lx", (unsigned long)sp[i]);
+            shown++;
+        }
+    fputc('\n', stderr);
 #elif defined(__arm__)
     /* backtrace() finds no frames here without unwind tables, so list what looks
      * like a return address on the stack: candidates, some are stale. */
