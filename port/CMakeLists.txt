@@ -23,7 +23,7 @@ set(PORT_ARCH_DEFS "")
 set(PORT_NO_X86_SSE FALSE)
 if(PORT_ARCH STREQUAL "x86-32")
   # GameCube aligns double and 64-bit integers to 8 inside structs; i386 to 4.
-  set(PORT_ARCH_FLAGS -m32 -malign-double)
+  set(PORT_ARCH_FLAGS -m32 -malign-double -fno-omit-frame-pointer)
   # A 32-bit libc and libstdc++ are required: say what to install, do not guess.
   include(CheckCXXSourceCompiles)
   set(CMAKE_REQUIRED_FLAGS -m32)
@@ -99,9 +99,7 @@ target_compile_options(port_game PRIVATE ${PORT_ARCH_FLAGS} ${PORT_CXX_FLAGS} -g
 target_include_directories(port_game PRIVATE "${PORT_INC_OVERLAY}")
 target_compile_definitions(port_game PRIVATE ${PORT_DEFINES} ${PORT_ARCH_DEFS})
 if(PORT_ARCH STREQUAL "x86-32")
-  # shortcut: some struct returns are declared as an explicit first pointer
-  # argument, which on i386 leaves esp 4 bytes off; a frame pointer survives that.
-  target_compile_options(port_game PRIVATE -fno-omit-frame-pointer)
+target_compile_options(port_game PRIVATE -B${CMAKE_CURRENT_SOURCE_DIR}/tools/x86-as/)
 endif()
 if(PORT_NO_X86_SSE)
   # Anchors address a unit's .bss without its symbol, past the retail-layout block.
