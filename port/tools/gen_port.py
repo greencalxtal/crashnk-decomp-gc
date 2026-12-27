@@ -143,6 +143,8 @@ SHIMS = [
      r'__declspec\(section "(\.ctors|\.rodata)"\)',
      r'__attribute__((section("\1")))',
      'mwcc `__declspec(section ...)` has no g++ spelling; the attribute selects the same section'),
+    ("fwd-pow-name", r"twins/.*\.cpp$", r'\bint pow\(WORDS\(PARAM\)', 'int game_pow(WORDS(PARAM)',
+     'a game thunk named pow would replace the host libm pow, which its target __ieee754_pow calls: recursion'),
     ("fwd-call-decl", r"twins/.*\.cpp$",
      rf'extern\s+"C"\s+void\s+({FWD_LIBC})\(\);\s*\n',
      '',

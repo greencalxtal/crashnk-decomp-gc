@@ -80,9 +80,15 @@ extern "C" void fn_800CC3D0(void* self, igU8* dst) {
                 for (igU32 y = 0; y < th; y++) {
                     igU32 line = width * (ty * th + y);
                     for (igU32 i = 0; i < tw; i++) {
+#ifdef PORT
+                        // memory order, not a host word: AR half, then GB half
+                        ((igU16*)out)[y * tw + i] = ((igU16*)src)[(x + i + line) * 2];
+                        ((igU16*)(out + 0x20))[y * tw + i] = ((igU16*)src)[(x + i + line) * 2 + 1];
+#else
                         igU32 pixel = ((igU32*)src)[x + i + line];
                         ((igU16*)out)[y * tw + i] = pixel >> 16;
                         ((igU16*)(out + 0x20))[y * tw + i] = pixel;
+#endif
                     }
                 }
                 break;

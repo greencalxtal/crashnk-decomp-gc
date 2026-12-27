@@ -75,6 +75,7 @@ struct Node {
     void** vt;        // +0x00
     u8 pad04[0x20 - 0x04];
     Sub* sub20;       // +0x20
+    u8 pad24[4];
     s32 f28;          // +0x28
     BitCont* bits;    // +0x2C
 };
@@ -93,6 +94,7 @@ static inline void stampNode(Node* node, s32 idx) {
 struct Obj56C {
     u8 pad00[0x20];
     Sub* cont20;      // +0x20
+    u8 pad24[4];
     Node* node28;     // +0x28
     Sub* cont2C;      // +0x2C
     u8 pad30[0x50 - 0x30];
