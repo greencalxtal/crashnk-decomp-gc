@@ -28,21 +28,18 @@ struct Entry {
     void** data;
 };
 
-// One 0x1C-byte pool element: a pointer at +0x14 and a flag byte at +0x19.
+// One 0x1C-byte pool element: a display list, two counters and the Ref that
+// fn_800B461C reads (it takes the whole element as its second argument).
 struct Elem {
-    char _00[0x14];
-    void* ptr;
+    s32 id0;    // +0: display list
+    s32 id1;    // +4: its size
+    u32 f0;     // +8
+    u32 f1;     // +0xC
+    s32 f10;    // +0x10
+    void* ptr;  // +0x14
     char _18;
-    u8 flag;
+    u8 flag;    // +0x19
     char _1A[2];
-};
-
-// The four words fn_800B461C fills: two ids and two float bit patterns.
-struct Submitted {
-    s32 id0;
-    s32 id1;
-    u32 f0;
-    u32 f1;
 };
 
 extern "C" s32 fn_800B3740(void* self, s32 id) {
@@ -72,14 +69,13 @@ extern "C" s32 fn_800B3740(void* self, s32 id) {
         if (*(s32*)((char*)elem.ptr + 0x30) != 0)
             fn_800EA2E4(*(void**)((char*)self + 0x42C));
         *(u8*)((char*)self + 0x550) = elem.flag;
-        Submitted sub;
-        fn_800B461C(self, &sub);
+        fn_800B461C(self, &elem);
         f32 g0 = *(f32*)(lbl_8023A278 + 8);
         f32 g1 = *(f32*)(lbl_8023A278 + 0xC);
-        f32 n0 = g0 + (f32)sub.f0;
+        f32 n0 = g0 + (f32)elem.f0;
         *(f32*)(lbl_8023A278 + 8) = n0;
-        *(f32*)(lbl_8023A278 + 0xC) = g1 + (f32)sub.f1;
-        GXCallDisplayList(sub.id0, sub.id1, g1, n0, g0);
+        *(f32*)(lbl_8023A278 + 0xC) = g1 + (f32)elem.f1;
+        GXCallDisplayList(elem.id0, elem.id1, g1, n0, g0);
     }
     *(u8*)((char*)self + 0x44D) = 0;
     return 1;
