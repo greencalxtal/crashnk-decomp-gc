@@ -55,7 +55,7 @@ extern "C" u32 fn_80046988(u32 size);
 extern "C" u32 fn_8004679C();
 extern "C" u32 fn_800468DC(u32 a, const char* name, u32* slot);
 extern "C" void* fn_1_17C8E8(void* ctx);
-extern "C" void* fn_1_17D50C();
+extern "C" void* fn_1_17D50C(int pool);
 extern "C" void fn_800FA0E8(void* self, s32 n);
 extern "C" void fn_8005BAB8(void* cont, s32 n);
 extern "C" void* fn_800F041C();
@@ -237,8 +237,7 @@ extern "C" s32 fn_1_182F04(void* objv) {
         if (cont20->count != 0 && idx >= 0 && idx < cont20->count) {
             cont20->items[idx] = sp14;
         }
-        fn_8005A8B4(obj);
-        Rt* sp10 = (Rt*)fn_1_17D50C();
+        Rt* sp10 = (Rt*)fn_1_17D50C((int)fn_8005A8B4(obj));
         fn_800A66FC((char*)sp10 + 8);
         Sub* cont30 = obj->cont30;
         rtAddref(sp10);
@@ -251,8 +250,7 @@ extern "C" s32 fn_1_182F04(void* objv) {
         rtRelease(sp14);
     } else if (obj->cont30->count <= idx) {
         fn_8005BAB8(obj->cont30, idx + 1);
-        fn_8005A8B4(obj);
-        Rt* spC = (Rt*)fn_1_17D50C();
+        Rt* spC = (Rt*)fn_1_17D50C((int)fn_8005A8B4(obj));
         fn_800A66FC((char*)spC + 8);
         Sub* cont30 = obj->cont30;
         rtAddref(spC);

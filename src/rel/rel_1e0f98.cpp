@@ -154,10 +154,10 @@ f32 fn_1_1E1A90(void* curve, f32 t);
 void fn_1_1E18B4(void* self);
 void fn_1_1E17E0(void* self, s32 idx);
 void fn_800AE3C0(Vec4* out, s32 arg, void* src);
-void fn_8005A8B4(void* self);
-Rt* fn_800F5AD0();
+void* fn_8005A8B4(void* self);
+Rt* fn_800F5AD0(int pool);
 void fn_8005B9F8(void* list, void* item);
-Rt* fn_1_1DFB34();
+Rt* fn_1_1DFB34(int pool);
 void fn_1_1E172C(void* self, s32 arg);
 void fn_1_1E1724(void* addr);
 List* fn_1_1E171C(void* obj);
@@ -218,8 +218,7 @@ extern "C" void fn_1_1E0B24(Self* arg0, Arg1E0B* arg1);
 
 extern "C" void fn_1_1E0F98(Self* arg0) {
     fn_1_1E11D8(arg0, arg0);
-    fn_8005A8B4(arg0);
-    Rt* spC = fn_800F5AD0();
+    Rt* spC = fn_800F5AD0((int)fn_8005A8B4(arg0));
     Vec4 ones;
     ones.x = 1.0f;
     ones.y = 1.0f;
@@ -230,8 +229,7 @@ extern "C" void fn_1_1E0F98(Self* arg0) {
     fn_8005B9F8(*(void**)((char*)spC + 0x20), arg0->field20);
     fn_8005B9F8(arg0->list2C, spC);
     arg0->byte34 = 1;
-    fn_8005A8B4(arg0);
-    Rt* sp8 = fn_1_1DFB34();
+    Rt* sp8 = fn_1_1DFB34((int)fn_8005A8B4(arg0));
     fn_8005B9F8(arg0->list30, sp8);
     fn_1_1E172C(arg0, 0);
     releaseRef(sp8);

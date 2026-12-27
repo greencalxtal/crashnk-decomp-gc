@@ -59,7 +59,7 @@ void fn_800590E4(void* p);
 void fn_8006BD54(void* block, void* header);
 void* fn_8005A8B4(void* self);
 void fn_8005B9F8(void* list, void* item);
-List* fn_8015039C();
+List* fn_8015039C(int pool);
 void fn_80166B74(void* a, void* b);
 void fn_80166B24(void* a, void* b);
 void fn_80166BCC(void* a, void* b, void* c);
@@ -114,8 +114,7 @@ extern "C" void fn_1_1EE4A4(SelfA4* arg0) {
     fn_80166BCC(arg0->fC, sp14, arg0->f250);
     fn_80166BCC(arg0->fC, arg0->f250, arg0->f254);
     fn_80166BCC(arg0->fC, arg0->f254, sp10);
-    fn_8005A8B4(arg0);
-    List* spC = fn_8015039C();
+    List* spC = fn_8015039C((int)fn_8005A8B4(arg0));
     for (;;) {
         Obj1C* obj = arg0->fC->f1C;
         if ((u32)obj->f8->count == 0)

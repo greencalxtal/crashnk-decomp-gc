@@ -10,7 +10,8 @@
 //
 // The arena block header at payload-4 is emulated for the short form, because
 // igArenaMemoryPool::getMemorySize (a matched retail unit) reads it:
-//   word +0  size bits 27..8 (payload size, low 20 bits), bit 0 = long header.
+//   word +0  size bits 27..8 (payload size, low 20 bits), pool index bits 7..3,
+//            bit 0 = long header.
 // The host base pointer of the malloc block is kept at payload-8 and the whole
 // size at payload-12 (the short header loses it from 1 MB on).
 
@@ -49,7 +50,10 @@ extern "C" void* fn_8001B618(void* pool, void* ptr, port_u32 size, port_u32 alig
         unsigned long p = ((unsigned long)raw + 12 + align - 1) & ~(unsigned long)(align - 1);
         *(port_u32*)(p - 12) = size;
         *(void**)(p - 8) = raw;
-        *(port_u32*)(p - 4) = (size << 8) & 0x0FFFFF00u; // short header, payload size
+        // Short header: payload size, and the pool's index (pool +0x64 holds the
+        // id from fn_8004E494) in bits 7..3, which fn_8001B060 looks up.
+        port_u32 index = *(port_u32*)((char*)pool + 0x64) >> 1;
+        *(port_u32*)(p - 4) = ((size << 8) & 0x0FFFFF00u) | ((index & 0x1Fu) << 3);
         // As at the end of the retail function: fn_80019D24 (calloc) relies on it.
         port_u32 flags = *(port_u32*)((char*)pool + 0x70);
         if (flags & 2)

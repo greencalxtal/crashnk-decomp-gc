@@ -2,7 +2,7 @@
 
 #include "ig/ig_twins.h"
 
-extern "C" igObject* fn_8014DCD8();
+extern "C" igObject* fn_8014DCD8(int pool);
 extern "C" void* fn_8005A8B4(void* self);
 extern "C" void fn_8005B9F8(void* list, void* value);
 
@@ -18,8 +18,7 @@ static void releaseRef(igObject* o) {
 }
 
 extern "C" void fn_8014DB00(void* self, void* a, void* b, igObject* c) {
-    fn_8005A8B4(self);
-    igObject* x = fn_8014DCD8();
+    igObject* x = fn_8014DCD8((int)fn_8005A8B4(self));
     *(void**)((char*)x + 8) = a;
     *(void**)((char*)x + 0xC) = b;
     addRef(c);

@@ -50,8 +50,8 @@ extern "C" void fn_8012DDB4(void* obj, s32 index);
 extern "C" void fn_8012DD04(void* obj, void* item);
 extern "C" void fn_8011302C(void** out, void* obj, s32 index);
 extern "C" void fn_80112E94(void* a, void* b);
-extern "C" void* fn_80092D18();
-extern "C" void* fn_8008ABC0();
+extern "C" void* fn_80092D18(int pool);
+extern "C" void* fn_8008ABC0(int pool);
 extern "C" u32 fn_80046988(u32 size);
 extern "C" u32 fn_8004679C(u32 self);
 extern "C" u32 fn_800468DC(u32 a, const char* name, u32* slot);
@@ -59,12 +59,12 @@ extern "C" void* fn_1_17C8E8(void* ctx);
 extern "C" void* fn_1_17D50C();
 extern "C" void fn_800FA0E8(s32 n);
 extern "C" void fn_8005BAB8(void* cont, s32 n);
-extern "C" void* fn_800F041C();
+extern "C" void* fn_800F041C(int pool);
 extern "C" void fn_800EE400(void* created, void* f10);
 extern "C" void fn_8004B2E0(u32 n);
 extern "C" void fn_80053480(void* out, void* field, void* obj, s32 a, void* b);
-extern "C" void* fn_800F1C84();
-extern "C" void* fn_80134B3C();
+extern "C" void* fn_800F1C84(int pool);
+extern "C" void* fn_80134B3C(int pool);
 extern "C" s32 fn_8001E860(void* ctx, void* name, void** out);
 extern "C" void fn_80055FB0(void** out, s32 val, void* ctx);
 
@@ -287,8 +287,7 @@ extern "C" s32 fn_1_18296C(Obj6C0* obj, Out96C* arg1) {
         Sub* entrySub = *(Sub**)((char*)entry + 0x20);
         if (entrySub->count == 0) {
             if (*(u8*)((char*)obj + 0x34) != 0) {
-                fn_8005A8B4(obj);
-                Rt* created = (Rt*)fn_80092D18();
+                Rt* created = (Rt*)fn_80092D18((int)fn_8005A8B4(obj));
                 float vecA[4]; vecA[0] = lbl_1_rodata_16FF0; vecA[1] = lbl_1_rodata_16FF0; vecA[2] = lbl_1_rodata_16FF0; vecA[3] = lbl_1_rodata_16FF0;
                 ((Slot80Fn*)created->vt)[0x80 / 4](created, vecA, &lbl_1_rodata_16FF0);
                 float vecB[4]; vecB[0] = lbl_1_rodata_16FF0; vecB[1] = lbl_1_rodata_16FF0; vecB[2] = lbl_1_rodata_16FF0; vecB[3] = lbl_1_rodata_16FF0;
@@ -296,8 +295,7 @@ extern "C" s32 fn_1_18296C(Obj6C0* obj, Out96C* arg1) {
                 fn_8005B9F8(entrySub, created);
                 rtRelease(created);
             } else {
-                fn_8005A8B4(obj);
-                Rt* created = (Rt*)fn_8008ABC0();
+                Rt* created = (Rt*)fn_8008ABC0((int)fn_8005A8B4(obj));
                 float vec[4]; vec[0] = lbl_1_rodata_16FF0; vec[1] = lbl_1_rodata_16FF0; vec[2] = lbl_1_rodata_16FF0; vec[3] = lbl_1_rodata_16FF4;
                 ((Slot74Fn*)created->vt)[0x74 / 4](created, vec, &lbl_1_rodata_16FF0, lbl_1_rodata_16FF0);
                 fn_8005B9F8(entrySub, created);
@@ -359,8 +357,7 @@ extern "C" void fn_1_182BF0(ObjBF0* obj, EntryBF0* arg1) {
     rtRelease(old2C);
     *(Rt**)((char*)arg1 + 0x2C) = b;
     if (*(void**)((char*)arg1 + 0x20) == 0) {
-        fn_8005A8B4(obj);
-        Rt* created = (Rt*)fn_800F041C();
+        Rt* created = (Rt*)fn_800F041C((int)fn_8005A8B4(obj));
         fn_800EE400(created, obj->f10);
         rtAddref(created);
         Rt* old20 = *(Rt**)((char*)arg1 + 0x20);
@@ -389,10 +386,8 @@ extern "C" void fn_1_182BF0(ObjBF0* obj, EntryBF0* arg1) {
     if (cont34 == 0 || ((Sub*)cont34)->count == 0) {
         Sub* cont14 = obj->cont14;
         for (s32 i = 0; i < cont14->count; i++) {
-            fn_8005A8B4(obj);
-            Rt* entry = (Rt*)fn_800F1C84();
-            fn_8005A8B4(obj);
-            Rt* item = (Rt*)fn_80134B3C();
+            Rt* entry = (Rt*)fn_800F1C84((int)fn_8005A8B4(obj));
+            Rt* item = (Rt*)fn_80134B3C((int)fn_8005A8B4(obj));
             rtAddref(item);
             EntryBF0* e = (EntryBF0*)entry;
             e->f08 = *(s32*)cont14->items[i];

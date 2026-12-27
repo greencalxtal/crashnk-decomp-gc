@@ -59,10 +59,10 @@ extern "C" {
 void fn_800590E4(void* p);
 unsigned char fn_8005A5AC(void* object, void* meta);
 Rt* fn_8005A4DC(void* item, int one);
-void fn_8005A8B4(void* self);
+void* fn_8005A8B4(void* self);
 void fn_8005B9F8(void* list, void* item);
 void fn_800281F0(void* self, int a, int size);
-Rt* fn_1_1DFB34();
+Rt* fn_1_1DFB34(int pool);
 void fn_1_111B4();
 void __register_global_object(void* a, void* b, void* c);
 extern void* lbl_80239380;
@@ -117,8 +117,7 @@ extern "C" void fn_1_1E17E0(Self* arg0, s32 arg1) {
 extern "C" void fn_1_1E18B4(Self* arg0) {
     Rt* spC = 0;
     List* src = (List*)arg0->list30->items[0];
-    fn_8005A8B4(arg0);
-    Rt* sp8 = fn_1_1DFB34();
+    Rt* sp8 = fn_1_1DFB34((int)fn_8005A8B4(arg0));
     fn_8005B9F8(arg0->list30, sp8);
     if (*(s32*)((char*)src + 0xC) >= *(s32*)((char*)sp8 + 8))
         fn_800281F0(sp8, *(s32*)((char*)src + 0xC), 4);
