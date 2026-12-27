@@ -36,9 +36,9 @@ public:
     virtual void v27();
     virtual void v28();
     virtual void v29();
-    virtual void v30();
+    virtual void v30(void*, void*, void*);
 };
 #endif
-extern "C" void ${name}(TwinVirtA* self) {
-    self->v30();
+extern "C" void ${name}(TwinVirtA* self, void* a, void* b, void* c) {
+    self->v30(a, b, c); // r4..r6 reach the slot untouched
 }

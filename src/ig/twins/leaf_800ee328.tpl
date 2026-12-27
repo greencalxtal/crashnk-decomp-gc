@@ -22,9 +22,9 @@ public:
     virtual void v15();
     virtual void v16();
     virtual void v17();
-    virtual void v18();
+    virtual void v18(void*, void*, void*);
 };
 #endif
-extern "C" void ${name}(CEE* self) {
-    self->v18();
+extern "C" void ${name}(CEE* self, void* a, void* b, void* c) {
+    self->v18(a, b, c); // r4..r6 reach the slot untouched
 }
