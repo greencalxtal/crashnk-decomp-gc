@@ -192,8 +192,8 @@ void fn_800D6044(void* self, int index, void* out);
 void fn_800D6084(void* self, int index, void* out);
 void fn_800D60C4(void* self, int index, void* out);
 void fn_800D6128(void* self, int index, void* out);
-void fn_800D618C(void* self, int index);
-void fn_800D61C0(void* self, int index);
+void fn_800D618C(void* self, int index, void* value);
+void fn_800D61C0(void* self, int index, void* value);
 void fn_800D61F4(void* self, int a, int b, int c);
 void fn_800D635C(void* self, int a, int b, f32* out);
 void* fn_800D63C0(void* self, int a, int b, int c);
@@ -375,7 +375,7 @@ void fn_800E5328(RenderState* self, int index) {
     if (h->_14 & 0x10)
         ((igObjectVt*)h)->v0x0A0((void*)index);
     else
-        fn_800D618C(self, index);
+        fn_800D618C(self, index, h);
 }
 
 void fn_800E5370(RenderState* self, int index, void* arg) {
@@ -383,7 +383,7 @@ void fn_800E5370(RenderState* self, int index, void* arg) {
     if (h->_14 & 0x10)
         ((igObjectVt2*)h)->v0x0A4((void*)index, arg);
     else
-        fn_800D61C0(self, index);
+        fn_800D61C0(self, index, arg);
 }
 
 void fn_800E53B8(RenderState* self, u32 a, u32 b, u32 c) {

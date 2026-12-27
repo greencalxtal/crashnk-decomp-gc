@@ -4,9 +4,9 @@
 
 #include "ig/ig_twins.h"
 
-extern "C" void fn_80169D30(void* self) {
+extern "C" void fn_80169D30(void* self, void* arg) {
     void* obj = *(void**)((char*)self + 0x8);
     void* vtbl = *(void**)obj;
-    void (*fn)(void*) = *(void (**)(void*))((char*)vtbl + 0x64);
-    fn(obj);
+    void (*fn)(void*, void*) = *(void (**)(void*, void*))((char*)vtbl + 0x64);
+    fn(obj, arg);
 }

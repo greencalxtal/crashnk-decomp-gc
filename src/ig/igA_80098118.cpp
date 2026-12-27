@@ -29,10 +29,10 @@ struct Child {
 };
 
 // Virtual slot 0x68 on the sub-object.
-extern "C" void fn_80098118(Holder* self) {
+extern "C" void fn_80098118(Holder* self, void* arg) {
     Child* child = (Child*)self->child;
     if (child != 0)
-        (*(void (**)(Child*))(*(char**)child + 0x68))(child);
+        (*(void (**)(Child*, void*))(*(char**)child + 0x68))(child, arg);
 }
 
 // The sub-object id (-1 when there is none) and the 0x10 word go to
