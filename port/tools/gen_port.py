@@ -82,7 +82,7 @@ SHIMS = [
      lambda m: f"port_be16_swap({m[2]}, {'256' if m[2] == 'pal' else 'count'}); {m[0]}",
      'the renderer reads palettes as the GameCube stores them, big-endian; the code writes host halfwords'),
     ("ui-stream-endian", r"rel_1(a03f0|a0b04|a13f0|a4574|b03f4|b06cc|b0ebc|b8f28|b9d8c|ba1bc|ba674|c76d4)\.cpp$",
-     r'\bmemcpy\((?!key,|name,|item\.buf,|sub, reader->cursor, 0x44\)|buf, arg0->cursor, 0x10\)|lbl_1_bss_4DFF0\[0\],)([^;]*?), '
+     r'\bmemcpy\((?!key,|name,|item\.buf,|sub, reader->cursor, 0x44\)|buf, arg0->cursor, 0x10\)|arg0 \+ 0x1C,|lbl_1_bss_4DFF0\[0\],)([^;]*?), '
      r'(\w+->cur(?:sor)?|cursor\(\w+\)|cur), (\w+)\);',
      r'port_be32_copy(\1, \2, \3);',
      'the menu scripts are big-endian words; only the names (0x10/0x20 bytes) and the string pool are text'),

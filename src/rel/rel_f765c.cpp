@@ -27,6 +27,10 @@ void* fn_1_F765C(const char* name) {
         lbl_1_bss_3E660 = 1;
     }
     char buf[0x20];
+#ifdef PORT
+    for (int i = 0; i < 0x20; i++) // the console's stack happens to hold the NUL
+        buf[i] = 0;
+#endif
     const char* key;
     const char* dot = strstr(name, lbl_1_data_14810);
     if (dot != 0) {
