@@ -24,6 +24,9 @@ set(PORT_NO_X86_SSE FALSE)
 if(PORT_ARCH STREQUAL "x86-32")
   # GameCube aligns double and 64-bit integers to 8 inside structs; i386 to 4.
   set(PORT_ARCH_FLAGS -m32 -malign-double -fno-omit-frame-pointer)
+  # A caller that declares a struct return is left 4 bytes off (tools/x86-as/as), so
+  # no function may trust the incoming stack to be aligned for SSE.
+  add_compile_options(-mincoming-stack-boundary=2)
   # A 32-bit libc and libstdc++ are required: say what to install, do not guess.
   include(CheckCXXSourceCompiles)
   set(CMAKE_REQUIRED_FLAGS -m32)

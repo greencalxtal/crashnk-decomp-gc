@@ -168,3 +168,14 @@ extern "C" int OSCreateThread(void*, void* (*)(void*), void*, void*, igU32, int,
 extern "C" igS32 OSGetThreadPriority(OSThread* thread) { return thread->base; }
 extern "C" igS32 OSSetThreadPriority(OSThread* thread, igS32 priority) { thread->priority = thread->base = priority; return 1; }
 extern "C" void OSCancelThread(OSThread*) {}
+
+// No memory card: nothing to probe, every operation reports CARD_RESULT_NOCARD.
+#define PORT_NOCARD(name) extern "C" int name() { return -3; }
+extern "C" void CARDInit() {}
+extern "C" int CARDProbe() { return 0; }
+PORT_NOCARD(CARDProbeEx) PORT_NOCARD(CARDMountAsync) PORT_NOCARD(CARDUnmount)
+PORT_NOCARD(CARDCheckAsync) PORT_NOCARD(CARDClose) PORT_NOCARD(CARDCreateAsync)
+PORT_NOCARD(CARDDeleteAsync) PORT_NOCARD(CARDFormatAsync) PORT_NOCARD(CARDFreeBlocks)
+PORT_NOCARD(CARDGetAttributes) PORT_NOCARD(CARDGetMemSize) PORT_NOCARD(CARDGetSerialNo)
+PORT_NOCARD(CARDGetStatus) PORT_NOCARD(CARDSetAttributesAsync) PORT_NOCARD(CARDSetStatusAsync)
+PORT_NOCARD(CARDWriteAsync) PORT_NOCARD(CARDOpen) PORT_NOCARD(CARDRead) PORT_NOCARD(CARDGetResultCode)
