@@ -72,7 +72,12 @@ extern "C" void fn_800CC3D0(void* self, igU8* dst) {
                 for (igU32 y = 0; y < th; y++) {
                     igU32 line = width * (ty * th + y);
                     for (igU32 i = 0; i < tw; i++) {
+#ifdef PORT
+                        // GX reads texels big-endian
+                        ((igU16*)out)[y * tw + i] = __builtin_bswap16(((igU16*)src)[x + i + line]);
+#else
                         ((igU16*)out)[y * tw + i] = ((igU16*)src)[x + i + line];
+#endif
                     }
                 }
                 break;
