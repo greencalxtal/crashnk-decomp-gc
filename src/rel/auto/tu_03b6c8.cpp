@@ -86,7 +86,7 @@ extern char lbl_1_data_4248[];
 
 void* fn_1_1C4D6C(void);
 void fn_1_1B1AB0(s32 a, s32 b);
-Taken fn_1_10598(void* holder);
+void fn_1_10598(Taken* out, void* holder);
 void* fn_1_3EFB8(void);
 void fn_1_1BBAF8(void* a, Obj* b, void* path);
 void fn_1_1D32B4(void);
@@ -118,7 +118,8 @@ extern "C" Manager* fn_1_3B6C8(Manager* self, Allocator* alloc) {
     void* scene = fn_1_1C4D6C();
     fn_1_1B1AB0(1, 0);
     {
-        Taken r = fn_1_10598(lbl_1_bss_4604);
+        Taken r(0);
+        fn_1_10598(&r, lbl_1_bss_4604);
         fn_1_1BBAF8(scene, r.p, fn_1_3EFB8());
     }
     if (config(0x180) == 0 && config(0x184) == 0)

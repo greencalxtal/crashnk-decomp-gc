@@ -6,7 +6,7 @@ extern "C" {
 extern igU8 __ctype_map[];
 extern char lbl_801FB690[];
 extern igResult lbl_802339D8;
-igResult fn_800541BC(igS32 ctx, char* token, igS32* value);
+void fn_800541BC(igResult* result, igS32 ctx, char* token, igS32* value);
 igU32 strlen(const char*);
 char* strstr(char* s, char* find);
 igS32 strncmp(const char* a, const char* b, igU32 n);
@@ -57,7 +57,9 @@ extern "C" igS32 fn_80062AB0(char* path, igS32* value, igS32 ctx, char* pattern)
             len = 0xFF;
         strncpy(token, start, len);
         token[len] = 0;
-        result = fn_800541BC(ctx, token, value).value;
+        igResult res;
+        fn_800541BC(&res, ctx, token, value);
+        result = res.value;
         if (result == lbl_802339D8.value)
             return 1;
         return 0;

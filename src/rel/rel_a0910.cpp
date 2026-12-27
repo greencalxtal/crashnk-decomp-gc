@@ -46,7 +46,7 @@ struct NodeRef {
     NodeRef() {}
 };
 
-extern "C" ItRet fn_1_2D79C(void* manager, s32 a, u32 b);
+extern "C" void fn_1_2D79C(ItRet* out, void* manager, s32 a, u32 b);
 extern "C" NodeRef fn_1_2B4A0(void* list);
 
 static void* list_end(void* list) { return fn_1_2B4A0(list).node; }
@@ -102,7 +102,8 @@ extern "C" void fn_1_A0A5C(void* self, void* owner, void* out1, void* out2) {
         u8* recs = (u8*)PTR(S, 0x10) + i * 0x1C;
         f32 d = lbl_1_rodata_14D30;
 
-        ItRet it = fn_1_2D79C(lbl_1_bss_967C, 4, 0xFF);
+        ItRet it;
+        fn_1_2D79C(&it, lbl_1_bss_967C, 4, 0xFF);
         void* list = it.list;
         void* cur = it.cur;
         u32 mask = it.mask;

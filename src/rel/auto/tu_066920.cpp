@@ -12,6 +12,6 @@ typedef float f32;
 #define PTR(p, off) (*(void**)((u8*)(p) + (off)))
 #define VFN(o, slot) ((*(void***)(o))[(slot) / 4])
 
-extern "C" void fn_1_668A8(void* self);
+extern "C" void fn_1_668A8(void* self, int arg);
 
-extern "C" void fn_1_66920(void* self) { fn_1_668A8((u8*)self - 0x30); }
+extern "C" void fn_1_66920(void* self, int arg) { fn_1_668A8((u8*)self - 0x30, arg); }

@@ -168,7 +168,7 @@ extern f32 lbl_1_rodata_152B8;
 extern f32 lbl_1_rodata_152BC;
 extern f32 lbl_1_rodata_152C0;
 
-Iterator fn_1_2D79C(void* manager, s32 a, s32 b);
+void fn_1_2D79C(Iterator* out, void* manager, s32 a, s32 b);
 void* fn_1_B7CD4(void* self, void* a, s32 kind, void* pos, s32 r7, s32 r8,
                  void* owner, f32 f1, f32 f2);
 s32 fn_1_231B68(void* mgr, const char* name, void* pos, f32* block, f32 f1,
@@ -265,7 +265,8 @@ extern "C" s32 fn_1_BC9B8(Self* self) {
         } else if (self->b44 != 0) {
             f32 range = lbl_1_bss_3ECE4->f1C0 * lbl_1_bss_3ECE4->f1C0;
             s32 now = lbl_1_bss_84C0->time->now;
-            Iterator it = fn_1_2D79C(lbl_1_bss_967C, 4, 255);
+            Iterator it;
+            fn_1_2D79C(&it, lbl_1_bss_967C, 4, 255);
             u8 type = it.type;
             u32 mask = it.mask;
             for (; !Test(!(it.cur != fn_1_2B4A0(it.list))); it.next(mask, type)) {
@@ -298,7 +299,8 @@ extern "C" s32 fn_1_BC9B8(Self* self) {
 extern "C" u8 fn_1_BCEF8(Self* self) {
     if (self->f104 == 0) {
         self->target = 0;
-        Iterator it = fn_1_2D79C(lbl_1_bss_967C, 4, 255);
+        Iterator it;
+        fn_1_2D79C(&it, lbl_1_bss_967C, 4, 255);
         u8 type = it.type;
         u32 mask = it.mask;
         for (; !Test(!(it.cur != fn_1_2B4A0(it.list))); it.next(mask, type)) {
@@ -339,7 +341,8 @@ extern "C" u8 fn_1_BCEF8(Self* self) {
     f32 py = self->y;
     f32 pz = self->z;
     s32 now = lbl_1_bss_84C0->time->now;
-    Iterator it = fn_1_2D79C(lbl_1_bss_967C, 4, 255);
+    Iterator it;
+    fn_1_2D79C(&it, lbl_1_bss_967C, 4, 255);
     u8 type = it.type;
     u32 mask = it.mask;
     for (; !Test(!(it.cur != fn_1_2B4A0(it.list))); it.next(mask, type)) {

@@ -334,7 +334,7 @@ extern "C" void fn_80031048(ElfLoader* self) {
 extern "C" void fn_800310CC(ElfLoader* self, igS32 index, ElfShdr* sh) {
     char* const data = lbl_801F3B30;
     char flagNames[0x80];
-    fn_8005E220(data + 0x6E8);
+    fn_8005E220(data + 0x6E8, index);
     fn_8005E4F8();
     fn_8005E220(data + 0x704, sh->name, self->strings + sh->name);
     fn_8005E4F8();

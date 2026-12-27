@@ -59,7 +59,7 @@ void fn_1_767A0(void* self, s32 k);
 u32 fn_1_767B8(void* self, void* key);
 u32 fn_1_768DC(void* self, void* p);
 void fn_1_768E8(void* self, void* p, s32* a, s32* b);
-AiIter fn_1_2D79C(void* manager, s32 a, s32 b);
+void fn_1_2D79C(AiIter* out, void* manager, s32 a, s32 b);
 void fn_1_2B4A0(void** out, void* list);  // *out = list->0x10
 s32 fn_1_57474(void* p);
 f32 fn_1_5754C(void* p);
@@ -269,7 +269,8 @@ u32 fn_1_767B8(void* self, void* key) {
     (void)self;
     // the key is the object pointer's word value (retail compares the word)
     u32 keyWord = (u32)(long)key;
-    AiIter it = fn_1_2D79C(lbl_1_bss_967C, 8, 0xFF);
+    AiIter it;
+    fn_1_2D79C(&it, lbl_1_bss_967C, 8, 0xFF);
     void* list = it.list;
     void* node = it.node;
     u32 filter = it.filter;

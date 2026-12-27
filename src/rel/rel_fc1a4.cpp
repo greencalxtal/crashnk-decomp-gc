@@ -9,13 +9,13 @@ extern "C" const f32 lbl_1_rodata_15CB4; // 0.001f
 extern "C" const f32 lbl_1_rodata_15CB8; // 1.0f
 extern "C" const f32 lbl_1_rodata_15CBC; // 10.0f
 
-extern "C" void fn_1_EFBC4(HudPlace* self);
+extern "C" void fn_1_EFBC4(HudPlace* self, void* mgr);
 extern "C" void fn_1_E9D88(void* fonts);
 
-extern "C" HudPlace* fn_1_FC1A4(HudPlace* self) {
+extern "C" HudPlace* fn_1_FC1A4(HudPlace* self, void* mgr) {
     void* pool;
 
-    fn_1_EFBC4(self);
+    fn_1_EFBC4(self, mgr);
     self->vtable = lbl_1_data_14F08;
     self->speed[0] = lbl_1_rodata_15CB0;
     self->speed[1] = lbl_1_rodata_15CB4;

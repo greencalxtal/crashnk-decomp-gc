@@ -43,7 +43,7 @@ extern f32 lbl_1_rodata_15728;
 extern f32 lbl_1_rodata_15740;
 extern f32 lbl_1_rodata_15760;
 
-Vec4 fn_1_17E3C(Quat* q, Vec4* v);
+void fn_1_17E3C(Vec4* o, Quat* q, Vec4* v);
 int fn_1_232BAC(void* obj, void* a2, void* a3, int a4, int a5);
 
 void fn_1_DB0F0(void* unused, Vec4* vec, Quat* q, f32 scale) {
@@ -54,7 +54,7 @@ void fn_1_DB0F0(void* unused, Vec4* vec, Quat* q, f32 scale) {
     fr.f10[0] = lbl_1_rodata_15728;
     fr.f10[1] = lbl_1_rodata_15728;
     fr.f10[2] = lbl_1_rodata_15740;
-    out = fn_1_17E3C(q, (Vec4*)fr.f10);
+    fn_1_17E3C(&out, q, (Vec4*)fr.f10);
 
     {
         f32 f5 = lbl_1_rodata_15760 + scale;
