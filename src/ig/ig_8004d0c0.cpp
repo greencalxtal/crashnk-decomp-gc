@@ -6,7 +6,7 @@
 
 extern "C" void fn_8004DE14();
 extern "C" void* fn_8005A8B4(void* self);
-extern "C" void* fn_8004D6BC();
+extern "C" void* fn_8004D6BC(void* pool);
 extern "C" void fn_80057B94(void* obj, void* name);
 extern "C" void fn_8005B9F8(void* list, void* value);
 extern "C" void fn_800590E4(igObject* object);
@@ -15,8 +15,7 @@ extern "C" void* lbl_80233488;
 extern "C" void fn_8004D0C0(void* self, void* a, void* b) {
     fn_8004DE14();
     if (a) {
-        fn_8005A8B4(lbl_80233488);
-        void* y = fn_8004D6BC();
+        void* y = fn_8004D6BC(fn_8005A8B4(lbl_80233488));
         fn_80057B94(y, self);
         FLD(void*, y, 0x10) = b;
         FLD(void*, y, 0xC) = a;
