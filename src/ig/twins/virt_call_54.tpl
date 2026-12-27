@@ -25,9 +25,9 @@ public:
     virtual void v16();
     virtual void v17();
     virtual void v18();
-    virtual void v19();
+    virtual void v19(void*, void*, void*);
 };
 #endif
-extern "C" void ${name}(TwinVirtE* self) {
-    self->v19();
+extern "C" void ${name}(TwinVirtE* self, void* a, void* b, void* c) {
+    self->v19(a, b, c); // r4..r6 reach the slot untouched
 }
