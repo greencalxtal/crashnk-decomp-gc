@@ -85,9 +85,9 @@ Rt* fn_8008C8E0(void* a);
 Rt* fn_800924F0(void* a);
 Rt* fn_8009A8B4(void* a);
 MidObj* fn_80097A64(void* a);
-Rt* fn_800CC6E4();
+Rt* fn_800CC6E4(int pool);
 void fn_80097578(void* self, void* arg1, s32 index);
-Rt* fn_80098284();
+Rt* fn_80098284(int pool);
 Rt* fn_8009A3FC(void* a);
 void fn_800A66FC(void* a);
 void fn_80112E94(void* a, void* b);
@@ -159,7 +159,7 @@ extern "C" s32 fn_1_1F0EE8(SelfBD8* arg0, Rec10* arg1) {
             var = rec->f2C;
         } else if (rec->f30 != 0) {
             void* created = fn_8005A8B4(arg0);
-            Rt* pool = fn_800CC6E4();
+            Rt* pool = fn_800CC6E4((int)created);
             if (((Vt74R*)*(void***)pool)->slot78(pool, (void*)rec->f30) != 0) {
                 MidObj* mid = fn_80097A64(created);
                 mid->f3C = 1;
@@ -174,7 +174,7 @@ extern "C" s32 fn_1_1F0EE8(SelfBD8* arg0, Rec10* arg1) {
             var = 0;
         }
         Rt* listHead = (Rt*)fn_800F5AD0(fn_8005A8B4(arg0));
-        Rt* sp8 = fn_80098284();
+        Rt* sp8 = fn_80098284((int)fn_8005A8B4(arg0));
         Rt* mid = fn_8009A3FC(fn_8005A8B4(arg0));
         releaseRef(sp14);
         sp14 = mid;

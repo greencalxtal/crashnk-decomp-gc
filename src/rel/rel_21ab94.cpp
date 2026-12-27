@@ -16,7 +16,7 @@ typedef unsigned long long u64;
 #define VSLOT(obj, off) (*(void**)(*(char**)(obj) + (off)))
 
 extern "C" {
-void* fn_1_219434(void);
+void* fn_1_219434(int pool);
 void* fn_1_219948(void* pool);
 void fn_1_219B3C(void);
 void* fn_8004E1C0(void);
@@ -170,8 +170,7 @@ extern "C" s32 fn_1_21ABCC(char* self, char* p) {
 // Takes a reference on the global object and registers it with the owner
 // returned by fn_1_219434. `self` is forwarded to fn_8005A8B4 unchanged (r3).
 extern "C" void* fn_1_21AFC0(void* self) {
-    fn_8005A8B4(self);
-    void* o = fn_1_219434();
+    void* o = fn_1_219434((int)fn_8005A8B4(self));
     fn_80112E94(lbl_1_bss_5E018, o);
     if (o != 0) {
         ref_release((char*)o);

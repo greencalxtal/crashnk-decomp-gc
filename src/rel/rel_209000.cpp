@@ -75,8 +75,8 @@ void* fn_8005A8B4(void* arg0);
 void fn_80112E94(void* a, void* b);
 void fn_80112FA0(void* arg0);
 void fn_8011CE18(void* arg0, u8 flag);
-void* fn_1_2065CC();
-void* fn_1_2070D8();
+void* fn_1_2065CC(int pool);
+void* fn_1_2070D8(int pool);
 extern u8 lbl_1_bss_5C25C[];
 extern f32 lbl_1_rodata_1768C;
 extern f32 lbl_1_rodata_17690;
@@ -105,8 +105,7 @@ extern "C" s32 fn_1_209080(Arg9000* arg0, Arg9080* arg1) {
     if (arg0->byte20 != 0 || arg1->f0 == 0)
         return 0;
     if (arg1->byteC4 != 0) {
-        fn_8005A8B4(arg0);
-        arg0->f24 = fn_1_2065CC();
+        arg0->f24 = fn_1_2065CC((int)fn_8005A8B4(arg0));
         if (arg1->f4 == 0)
             arg1->f4 = (u32)arg1->f0;
         Rt* o = (Rt*)arg0->f24;
@@ -114,8 +113,7 @@ extern "C" s32 fn_1_209080(Arg9000* arg0, Arg9080* arg1) {
         releaseRef(o);
     }
     if (arg1->byteC5 != 0) {
-        fn_8005A8B4(arg0);
-        arg0->f28 = fn_1_2070D8();
+        arg0->f28 = fn_1_2070D8((int)fn_8005A8B4(arg0));
         arg1->f6C = arg0;
         Rt* o = (Rt*)arg0->f28;
         ((Vt80*)o->vt)->slot80(o, (char*)arg1 + 0x6C);
