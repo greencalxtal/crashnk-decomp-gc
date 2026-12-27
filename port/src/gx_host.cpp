@@ -41,14 +41,18 @@ extern "C" char __executable_start;
 // shortcut: identity mapping, Linux only; the Vita needs its 0x80000000 put back.
 static const uint8_t* resolve(uint32_t addr, uint32_t* to_end)
 {
-    uintptr_t p = addr & 0x1FFFFFFF, end = (uintptr_t)sbrk(0);
+    uintptr_t end = (uintptr_t)sbrk(0), p = addr < end ? addr : addr & 0x1FFFFFFF;
+    // shortcut: a truncated address above 512 MB gets its bit back; ambiguous
+    // only if image plus heap ever span more than that.
+    while (p < (uintptr_t)&__executable_start && p + 0x20000000 < end)
+        p += 0x20000000;
     if (p >= (uintptr_t)&__executable_start && p < end) {
         *to_end = end - p;
         return (const uint8_t*)p;
     }
     static bool told;
     if (!told)
-        fprintf(stderr, "port: GX address 0x%08x is outside the game's memory (further ones not listed)\n", addr);
+        fprintf(stderr, "port: GX address 0x%08x is outside the game's memory, brk %p (further ones not listed)\n", addr, (void*)end);
     told = true;
     *to_end = 0;
     return nullptr;
