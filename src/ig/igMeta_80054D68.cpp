@@ -3,16 +3,16 @@
 #include "ig/ig_object.h"
 #include "ig/ig_vtable.h"
 
-extern "C" void fn_80054D68(void* self) {
+extern "C" void fn_80054D68(void* self, void* obj) {
     switch (*(igS8*)((char*)self + 0x24)) {
     case 0:
-        ((igObjectVt0*)self)->v0x064();
+        ((igObjectVt*)self)->v0x064(obj);
         return;
     case 3:
-        ((igObjectVt0*)self)->v0x068();
+        ((igObjectVt*)self)->v0x068(obj);
         return;
     case 2:
-        ((igObjectVt0*)self)->v0x06C();
+        ((igObjectVt*)self)->v0x06C(obj);
         return;
     }
 }

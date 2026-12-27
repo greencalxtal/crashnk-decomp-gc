@@ -31,7 +31,7 @@ struct Vec4 {
 };
 
 extern "C" s32 fn_801329B4(void* obj, void* sub, s32 valueHi, s32 valueLo);
-extern "C" s32 fn_80133494(void* obj, void* sub);
+extern "C" s32 fn_80133494(void* obj, void* sub, long long time);
 extern "C" void fn_800A6E3C(s32 arg, void* sub);
 
 extern "C" s32 fn_1_18698C(Obj* obj, s32 arg1, s32 arg2, s32 arg3) {
@@ -48,7 +48,7 @@ extern "C" s32 fn_1_18698C(Obj* obj, s32 arg1, s32 arg2, s32 arg3) {
 extern "C" s32 fn_1_186A08(Obj* obj, Vec4* out, s32 arg2, s32 arg3) {
     s32 result = 1;
     if (((arg3 ^ obj->fB4) | (arg2 ^ obj->fB0)) != 0) {
-        result = fn_80133494(obj, obj->vB8);
+        result = fn_80133494(obj, obj->vB8, ((long long)arg2 << 32) | (unsigned int)arg3);
         obj->fB4 = arg3;
         obj->fB0 = arg2;
     }
