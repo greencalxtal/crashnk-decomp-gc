@@ -73,6 +73,10 @@ extern "C" void fn_800EA480(igF32* src, void* descp) {
 }
 
 extern "C" void fn_800EA4D4(void* self) {
+#ifdef PORT
+    // Converts the vertex arrays to big-endian for GX; the port's GX reads host order.
+    return;
+#endif
     Self* s = (Self*)self;
     Desc d;
     igU32 flags = *(igU32*)((VGet)vslot(self, 0x58))(self);
