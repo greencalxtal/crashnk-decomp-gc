@@ -261,8 +261,28 @@ void fn_801966B8(void)
 }
 
 /* Controllers (dolphin/pad.h).
- * shortcut: one idle pad in port 1, until the port reads the host's input. */
+ * shortcut: one pad in port 1, idle unless PORT_PAD scripts it, until the port reads the host's input. */
 typedef struct { unsigned short button; signed char stick[4]; unsigned char analog[4]; signed char err; } PortPad;
+
+/* PORT_PAD="read:buttons,..." scripts port 1 for unattended runs: the hex
+ * button mask is held for 8 reads starting at that read. */
+static unsigned short port_pad_script(void)
+{
+    static unsigned long reads;
+    const char *s = getenv("PORT_PAD");
+    unsigned short held = 0;
+
+    reads++;
+    while (s && *s) {
+        char *end;
+        unsigned long at = strtoul(s, &end, 10);
+        unsigned long mask = *end == ':' ? strtoul(end + 1, &end, 16) : 0;
+        if (reads >= at && reads < at + 8)
+            held |= mask;
+        s = *end == ',' ? end + 1 : 0;
+    }
+    return held;
+}
 
 int PADInit(void)
 {
@@ -276,7 +296,8 @@ unsigned int PADRead(PortPad *pads)
     memset(pads, 0, 4 * sizeof(*pads));
     for (i = 1; i < 4; i++)
         pads[i].err = -1; /* PAD_ERR_NO_CONTROLLER */
-    return 0;
+    pads[0].button = port_pad_script();
+    return 0x80000000u; /* PAD_CHAN0_BIT */
 }
 
 int PADReset(unsigned int mask)
