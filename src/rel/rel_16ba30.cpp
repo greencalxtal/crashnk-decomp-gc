@@ -126,7 +126,7 @@ struct List {
     }
 };
 
-struct Client {
+struct Allocator {
     virtual void v08();
     virtual void v0C();
     virtual void v10();
@@ -137,6 +137,10 @@ struct Client {
     virtual void v24();
     virtual void v28();
     virtual void release(void* p);  // 0x2C
+};
+
+struct Client {
+    Allocator* alloc;
 };
 
 struct Factory {
@@ -210,7 +214,7 @@ extern "C" void fn_1_16BA30(Session* self, u32 reason) {
             }
         }
         fn_1_17020C(c, -1);
-        c->release(c);
+        c->alloc->release(c);
         self->reason = reason;
     }
     self->connected = 1;
