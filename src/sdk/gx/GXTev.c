@@ -25,6 +25,13 @@
         (reg) = (u32)__rlwimi((u32)(reg), (val), (shift), 32 - (shift) - (size), 31 - (shift)); \
     } while (0)
 
+#ifdef PORT
+// The structs below, read as words: the host orders bitfields the other way.
+static u32 TEVCOpTableST0[5] = {0xC008F8AF, 0xC008A89F, 0xC008AC8F, 0xC008FFF8, 0xC008FFFA};
+static u32 TEVCOpTableST1[5] = {0xC008F80F, 0xC008089F, 0xC0080C8F, 0xC008FFF8, 0xC008FFF0};
+static u32 TEVAOpTableST0[5] = {0xC108F2F0, 0xC108FFD0, 0xC108F2F0, 0xC108FFC0, 0xC108FFD0};
+static u32 TEVAOpTableST1[5] = {0xC108F070, 0xC108FF80, 0xC108F070, 0xC108FFC0, 0xC108FF80};
+#else
 static struct {
     u32 rid : 8;
     u32 dest : 2;
@@ -104,6 +111,7 @@ static struct {
     {193, 0, 0, 1, 0, 0, 7, 7, 7, 4, 0, 0},  // replace
     {193, 0, 0, 1, 0, 0, 7, 7, 7, 0, 0, 0},  // passclr
 };
+#endif
 
 #define SOME_SET_REG_MACRO(reg, size, shift, val)                                                   \
 	do {                                                                                            \

@@ -91,7 +91,7 @@ include("${PORT_GEN}/sources.cmake")
 # Re-run the generator when the decompiled sources change.
 file(GLOB_RECURSE PORT_WATCH CONFIGURE_DEPENDS "${PORT_REPO}/src/ig/*" "${PORT_REPO}/src/rel/*"
      "${PORT_REPO}/src/auto/*" "${PORT_REPO}/src/png/*" "${PORT_REPO}/src/zlib/*"
-     "${PORT_REPO}/src/cri/*"
+     "${PORT_REPO}/src/cri/*" "${PORT_REPO}/src/sdk/*" "${PORT_REPO}/src/runtime/*"
      "${PORT_REPO}/config/GCNE7D/twins.txt")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${PORT_WATCH}
   "${PORT_REPO}/config/GCNE7D/twins.txt" "${PORT_REPO}/port/tools/gen_port.py")
