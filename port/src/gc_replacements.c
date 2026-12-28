@@ -78,12 +78,11 @@ void DCStoreRangeNoSync(void *addr, unsigned long nBytes)
 }
 
 /* Dolphin SI bus probe (SIGetType + SIDecodeType). The port has no SI
- * hardware; 0 is SI_TYPE_NONE, and the PAD/input layer (P5) feeds the game
- * instead of the SI devices. */
+ * hardware: a standard controller (SI_TYPE_GC) sits in port 1, matching
+ * PADRead below; the other ports are empty. */
 int SIProbe(int chan)
 {
-    (void)chan;
-    return 0;
+    return chan == 0 ? 0x09000000 : 0;
 }
 
 /* OSGetResetButtonState (src/sdk/os/OSReset.c): a host has no reset button. */
