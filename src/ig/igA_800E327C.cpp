@@ -502,7 +502,7 @@ extern "C" void fn_800E3DC0(GfxCtx* self) {
 
 typedef void (*VFunc2)(void* self, s32 a, s32 b);
 typedef void (*VFunc4)(void* self, s32 a, s32 b, s32 c, s32 d);
-typedef void (*VFunc6F)(void* self, s32 a, f32 e, s32 b, f32 f, s32 c, s32 d);
+typedef void (*VFunc6F)(void* self, s32 a, s32 b, s32 c, s32 d, f32 e, f32 f);
 typedef void (*VFunc1)(void* self, s32 a);
 
 #define VT(self, offset) (*(void***)self)[offset / 4]
@@ -511,7 +511,7 @@ extern "C" void fn_800E3EF4(GfxCtx* self) {
     ((VFunc2)VT(self, 0x30C))(self, 0, 4);
     ((VFunc2)VT(self, 0x30C))(self, 1, 4);
     ((VFunc2)VT(self, 0x30C))(self, 2, 4);
-    ((VFunc6F)VT(self, 0x2D4))(self, 0, lbl_801E74F0, 0, lbl_801E74F4, 0x280, 0x1E0);
+    ((VFunc6F)VT(self, 0x2D4))(self, 0, 0, 0x280, 0x1E0, lbl_801E74F0, lbl_801E74F4);
     ((VFunc4)VT(self, 0x2E0))(self, 0, 0, 0x280, 0x1E0);
     ((VFunc1)VT(self, 0x36C))(self, 1);
     fn_800E43A8(self, 1);
