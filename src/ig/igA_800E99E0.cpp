@@ -85,6 +85,14 @@ struct Attr {
     u32 f18;    // +0x18
 };
 
+// The colour array holds R,G,B,A bytes in memory (as loaded and as sent to the
+// FIFO); the packers work on 0xRRGGBBAA values, so a little-endian host swaps.
+#ifdef PORT
+#define COLOUR_BE(v) __builtin_bswap32(v)
+#else
+#define COLOUR_BE(v) (v)
+#endif
+
 extern "C" {
 extern u32 fn_800AF294(u8* b, u32 mode);
 extern void fn_800AF394(u8* b, u32 mode, u32 v);
@@ -250,27 +258,27 @@ extern "C" void fn_800E9DDC(Self* self, s32 index, u32 color) {
     b[2] = color >> 16;
     b[3] = color >> 24;
     Data* data = self->data;
-    data->ptrs[index] = fn_800AF294(b, 0);
+    data->ptrs[index] = COLOUR_BE(fn_800AF294(b, 0));
 }
 
 // 0x800E9E4C: pack and store a colour vector for handle i.
 extern "C" void fn_800E9E4C(Self* self, s32 index, Vec4* v) {
     self->dirty = 1;
     Data* data = self->data;
-    data->ptrs[index] = fn_800AE070(v, 0);
+    data->ptrs[index] = COLOUR_BE(fn_800AE070(v, 0));
 }
 
 // 0x800E9EA0: read handle i as a colour and re-pack it.
 extern "C" u32 fn_800E9EA0(Self* self, s32 index) {
     u8 b[4];
-    u32 v = self->data->ptrs[index];
+    u32 v = COLOUR_BE(self->data->ptrs[index]);
     fn_800AF394(b, 0, v);
     return fn_800AF294(b, 1);
 }
 
 // 0x800E9EE4: unpack handle i into a colour vector.
 extern "C" void fn_800E9EE4(Self* self, s32 index, Vec4* v) {
-    fn_800AE3C0(v, 0, self->data->ptrs[index]);
+    fn_800AE3C0(v, 0, COLOUR_BE(self->data->ptrs[index]));
 }
 
 // 0x800E9F1C: set texcoord [index] of set.
