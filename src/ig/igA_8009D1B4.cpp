@@ -21,7 +21,10 @@ extern s32 fn_80056B18(s32 a, void* b);
 extern void fn_800566BC(s32 a, void* b, s32 c);
 extern void* fn_80056674(s32 a, s32 b);
 extern void fn_80056738(s32 a, void* b, void* c, void* d, s32 e);
-extern void fn_800B2478(s32 a, s32 b, s32 c, s32 d, s32 e, void* self,
+extern void fn_800B2478(s32 a, s32 b, s32 c, s32 d, s32 e,
+#ifndef PORT // leftover r8 in the retail code; fn_800B2478 has no such argument
+                        void* self,
+#endif
                         f32 f1, f32 f2);
 extern void fn_800C7FE0(void);
 }
@@ -64,7 +67,10 @@ extern "C" void fn_8009D1B4(void) {
 }
 
 extern "C" void fn_8009D250(Obj* self, s32 arg1) {
-    fn_800B2478(arg1, self->f0C, self->f10, self->f14, self->f18, self,
+    fn_800B2478(arg1, self->f0C, self->f10, self->f14, self->f18,
+#ifndef PORT
+                self,
+#endif
                 self->f20, self->f24);
 }
 
