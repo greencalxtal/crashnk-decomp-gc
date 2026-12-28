@@ -54,7 +54,11 @@ extern "C" int fn_1_15BC84(Eq14FB4CSelf* self) {
     u32 idx = ((Eq14FB4CInner*)parent->f8)->f34 - 6;
     void* vt = &lbl_1_data_1DB80;
     u32 mode = 0xD;
+#ifdef PORT
+    if (idx <= 6) {                               // the port has no retail code addresses
+#else
     if (idx <= 6 && jumptable_1_data_1D8F8[idx] != 0) {   // the retail dispatch table
+#endif
         switch (idx) {
         case 0:                         // state 6
         case 5:                         // state 11
