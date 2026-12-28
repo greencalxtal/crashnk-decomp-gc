@@ -109,6 +109,13 @@ extern f32 lbl_8023A278[];
 // FIFO writes (retail stores to the GX write FIFO at 0xCC008000).
 static inline void fifoF32(f32 v) { *(volatile f32*)0xCC008000 = v; }
 static inline void fifoU32(u32 v) { *(volatile u32*)0xCC008000 = v; }
+// A model colour is four bytes R,G,B,A in memory; a little-endian host has to
+// swap the loaded word so the FIFO gets them in that order.
+#ifdef PORT
+static inline void fifoColour(u32 v) { fifoU32(__builtin_bswap32(v)); }
+#else
+#define fifoColour fifoU32
+#endif
 static inline void fifoU8(u32 v) { *(volatile u8*)0xCC008000 = (u8)v; }
 static inline void fifoU16(u32 v) { *(volatile u16*)0xCC008000 = (u16)v; }
 
@@ -331,7 +338,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 }
                 if ((format & 4U) != 0) {
                     if (useReal != 0)
-                        fifoU32(colourBase[idx]);
+                        fifoColour(colourBase[idx]);
                     else
                         emitDummy(idx, smallIndex);
                 }
@@ -372,7 +379,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
         case 0x5:
             for (s32 i = start; i < start + count; i++) {
                 u16 idx = indices[i];
-                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoU32(colourBase[idx]); }
+                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoColour(colourBase[idx]); }
                 else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
             }
             return;
@@ -383,7 +390,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 if (useReal != 0) {
                     emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3);
                     if ((format & 0x100U) != 0) { emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
-                    fifoU32(colourBase[idx]);
+                    fifoColour(colourBase[idx]);
                 } else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
             }
             return;
@@ -408,7 +415,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
         case 0xD:
             for (s32 i = start; i < start + count; i++) {
                 u16 idx = indices[i];
-                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoU32(colourBase[idx]); fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]); }
+                if (useReal != 0) { emitVec3(posBase + idx * 3); fifoColour(colourBase[idx]); fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]); }
                 else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
             }
             return;
@@ -419,7 +426,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 if (useReal != 0) {
                     emitVec3(posBase + idx * 3); emitVec3(nrmBase + idx * 3);
                     if ((format & 0x100U) != 0) { emitVec3(tanBase + idx * 3); emitVec3(bitanBase + idx * 3); }
-                    fifoU32(colourBase[idx]);
+                    fifoColour(colourBase[idx]);
                     fifoF32(tex0Base[idx * 2]); fifoF32(tex0Base[idx * 2 + 1]);
                 } else { emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); emitDummy(idx, smallIndex); }
             }
@@ -577,7 +584,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 }
                 if ((format & 4U) != 0) {
                     if (useReal != 0)
-                        fifoU32(colourBase[i]);
+                        fifoColour(colourBase[i]);
                     else
                         emitDummy(i, smallIndex);
                 }
@@ -614,7 +621,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
             return;
         case 0x5:
             for (s32 i = start; i < start + count; i++) {
-                if (useReal != 0) { emitVec3(posBase + i * 3); fifoU32(colourBase[i]); }
+                if (useReal != 0) { emitVec3(posBase + i * 3); fifoColour(colourBase[i]); }
                 else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
             }
             return;
@@ -624,7 +631,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 if (useReal != 0) {
                     emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3);
                     if ((format & 0x100U) != 0) { emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
-                    fifoU32(colourBase[i]);
+                    fifoColour(colourBase[i]);
                 } else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
             }
             return;
@@ -646,7 +653,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
             return;
         case 0xD:
             for (s32 i = start; i < start + count; i++) {
-                if (useReal != 0) { emitVec3(posBase + i * 3); fifoU32(colourBase[i]); fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]); }
+                if (useReal != 0) { emitVec3(posBase + i * 3); fifoColour(colourBase[i]); fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]); }
                 else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
             }
             return;
@@ -656,7 +663,7 @@ extern "C" void fn_800B4F90(Self* self, s32 count, s32 start, s32 mode) {
                 if (useReal != 0) {
                     emitVec3(posBase + i * 3); emitVec3(nrmBase + i * 3);
                     if ((format & 0x100U) != 0) { emitVec3(tanBase + i * 3); emitVec3(bitanBase + i * 3); }
-                    fifoU32(colourBase[i]);
+                    fifoColour(colourBase[i]);
                     fifoF32(tex0Base[i * 2]); fifoF32(tex0Base[i * 2 + 1]);
                 } else { emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); emitDummy(i, smallIndex); }
             }
