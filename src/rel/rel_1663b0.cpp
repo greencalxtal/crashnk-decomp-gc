@@ -352,7 +352,7 @@ extern "C" s32 fn_1_1673DC(Rel1663B0Obj* self) {
     return 1;
 }
 
-extern "C" void fn_1_167450(Rel1663B0Obj* self) {
+extern "C" s32 fn_1_167450(Rel1663B0Obj* self) {
     s32 r;
     if (self->f30 == 2 && self->f34 == 0) {
         r = CARDProbeEx(self->fC, (char*)self + 0x38, (char*)self + 0x3C);
@@ -368,10 +368,12 @@ extern "C" void fn_1_167450(Rel1663B0Obj* self) {
             self->fC = -1;
             self->f10 = -1;
             self->f30 = -1;
-            ((Rel1663B0SlotD4_1)REL1663B0_VT(self)[0xD4 / 4])(self);
+            ((Rel1663B0SlotD4_2)REL1663B0_VT(self)[0xD4 / 4])(self, r);
         }
     }
-    if (self->f30 == -1) {
+    s32 state = self->f30;
+    if (state == -1) {
         self->f30 = 0;
     }
+    return state;
 }
