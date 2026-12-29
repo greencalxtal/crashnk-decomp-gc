@@ -257,6 +257,12 @@ static void __GXSetViewport(void) {
     /* 0x454/0x458 of the 2003 GXData take the place of zOffset/zScale. */
     f32 zOffset = *(f32*)((u8*)__GXData + 0x454);
     f32 zScale = *(f32*)((u8*)__GXData + 0x458);
+#ifdef PORT
+    // Retail multiplies by the SDA2 constant 16777215.0f (0x802982C8) and adds no offset;
+    // nothing writes 0x454/0x458 of __GXData, so the port's depth range came out zero.
+    zOffset = 0.0f;
+    zScale = 16777215.0f;
+#endif
     u32 reg;
 
     sx = __GXData->vpWd / 2.0f;
