@@ -115,6 +115,7 @@ extern "C" void OSUnlockMutex(OSMutex* mutex)
 // Alarms fire only while the one thread is suspended waiting for them, which
 // is all igGamecubeThread's sleep needs.
 extern "C" igU64 OSGetTime();
+extern "C" void port_vclock_advance_to(unsigned long long ticks); // gc_replacements.c
 static OSAlarm* s_alarms; // by fire time
 
 extern "C" void OSCreateAlarm(OSAlarm* alarm)
@@ -145,7 +146,9 @@ extern "C" igS32 OSSuspendThread(OSThread* thread)
             abort();
         }
         igS64 ns = (alarm->fire - (igS64)OSGetTime()) * 2000 / 81; // 40.5 MHz ticks
-        if (ns > 0) {
+        if (ns > 0 && getenv("PORT_VCLOCK")) {
+            port_vclock_advance_to((unsigned long long)alarm->fire); // no real wait
+        } else if (ns > 0) {
             timespec wait = {(time_t)(ns / 1000000000), (long)(ns % 1000000000)};
             nanosleep(&wait, 0);
             continue; // OSGetTime decides, also after an early wake-up

@@ -233,12 +233,31 @@ void OSReport(const char *fmt, ...)
 /* Dolphin OS timebase (OSGetTime). The port has no PowerPC timebase; the host
  * monotonic clock is scaled to the console's 40.5 MHz timebase (162 MHz bus / 4)
  * so OSTicksToMilliseconds and the game's tick arithmetic keep their meaning. */
+/* PORT_VCLOCK=1 (test runs): the clock only moves with the video retraces (675000
+ * ticks each, 1/60 s) and with alarm waits, so a run is the same on every host. */
+static unsigned long long s_vclock;
+static int vclock_on(void)
+{
+    static int on = -1;
+    if (on < 0)
+        on = getenv("PORT_VCLOCK") != 0;
+    return on;
+}
+
+void port_vclock_advance_to(unsigned long long ticks)
+{
+    if (ticks > s_vclock)
+        s_vclock = ticks;
+}
+
 unsigned long long OSGetTime(void)
 {
     struct timespec ts;
     static unsigned long long s_base;
     unsigned long long ns;
 
+    if (vclock_on())
+        return s_vclock;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     ns = (unsigned long long)ts.tv_sec * 1000000000ULL + (unsigned long long)ts.tv_nsec;
     if (s_base == 0)
@@ -379,6 +398,8 @@ unsigned long port_frames_left;
 
 void VIWaitForRetrace(void)
 {
+    if (vclock_on())
+        s_vclock += 675000ULL; /* 40.5 MHz / 60 */
     if (port_frames_left && !--port_frames_left)
         port_stage_done();
 }
