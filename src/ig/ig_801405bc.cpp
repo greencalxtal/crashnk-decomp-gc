@@ -29,6 +29,34 @@ extern "C" void fn_801405BC() {
         lbl_80242598 = 1;
 }
 
+#ifdef PORT
+// The retail member pointer is 12 bytes {this delta, vtable index (-1: direct),
+// function or vtable offset}, called through __ptmf_scall (runtime/ptmf.s). The
+// host's pmf is 8 bytes, so read the retail layout here.
+struct RetailPmf {
+    igS32 delta;
+    igS32 vidx;
+    igU32 fn;
+};
+
+static void* callRetailPmf(Target* obj, const RetailPmf* p, igU32 arg, bool withArg) {
+    char* self = (char*)obj + p->delta;
+    void* f = (void*)p->fn;
+    if (p->vidx >= 0)
+        f = *(void**)(*(char**)(self + p->fn) + p->vidx);
+    if (withArg)
+        return ((void* (*)(void*, igU32))f)(self, arg);
+    return ((void* (*)(void*))f)(self);
+}
+
+extern "C" void* fn_80140600(Callback* self) {
+    return callRetailPmf(self->object, (const RetailPmf*)&self->call, 0, false);
+}
+
+extern "C" void* fn_80140644(Callback* self) {
+    return callRetailPmf(self->object, (const RetailPmf*)&self->call, self->arg, true);
+}
+#else
 extern "C" void* fn_80140600(Callback* self) {
     void* (Target::*call)() = self->call;
     return (self->object->*call)();
@@ -38,3 +66,4 @@ extern "C" void* fn_80140644(Callback* self) {
     void* (Target::*call)(igU32) = self->call1;
     return (self->object->*call)(self->arg);
 }
+#endif
