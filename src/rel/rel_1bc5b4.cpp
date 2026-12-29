@@ -739,6 +739,7 @@ static inline void notifyEv(void* obj) {
 }
 
 extern "C" void fn_1_1BDAAC(void* arg0) {
+    if (arg0 == 0) return;
     if ((fn_8005A5AC(arg0, lbl_1_bss_4AACC) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB50) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB40) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB38) == 0)) {
         if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
             return;

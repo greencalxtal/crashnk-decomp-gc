@@ -19,6 +19,9 @@ extern "C" void* fn_8005A548(void* self, void* pool, igS32 flag) {
 }
 
 extern "C" igS32 fn_8005A5AC(void* self, void* target) {
+#ifdef PORT
+    if (!self) return 0;
+#endif
     void* p = ((igObjectVt0*)self)->v0x04C();
     while (p) {
         if (p == target)
@@ -29,5 +32,8 @@ extern "C" igS32 fn_8005A5AC(void* self, void* target) {
 }
 
 extern "C" igS32 fn_8005A608(void* self) {
+#ifdef PORT
+    if (!self) return 0;
+#endif
     return (igS32)(igU32)self - *(igS32*)((char*)((igObjectVt0*)self)->v0x04C() + 0x20);
 }
