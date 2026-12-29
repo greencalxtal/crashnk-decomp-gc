@@ -15,7 +15,11 @@
 
 #include <dolphin/gx/__gx.h>
 
+#ifdef PORT
+#define GXCOLOR_AS_U32(color) __builtin_bswap32(*((u32*)&(color)))
+#else
 #define GXCOLOR_AS_U32(color) (*((u32*)&(color)))
+#endif
 
 void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color) {
     u32 reg;
