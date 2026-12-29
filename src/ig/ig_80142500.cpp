@@ -95,6 +95,11 @@ extern "C" void fn_80142630(Container* self, igS32 index) {
     m.tag = lbl_802425FC;
     m.index = index;
     fn_8014F1B4(self, &m);
+#ifdef PORT
+    // shortcut: fn_1_1C30BC appends items[0] of an empty source list (null, see the
+    // guard in fn_8014252C); find why that list is empty in the port.
+    if (item)
+#endif
     item->parent = 0;
     if (item)
         ((igObject*)item)->release();
