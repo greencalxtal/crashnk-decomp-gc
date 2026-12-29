@@ -43,7 +43,11 @@ extern "C" s32 fn_1_1AD8B4(Self* self, Item* item) {
     if (self->f0 <= self->f10) return 0;
     s32 ok = 1;
     for (s32 i = 0; i < self->f10; i++) {
+#ifdef PORT
+        if (((bool (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0xC)) {
+#else
         if (((int (*)(Self*, Item*, void*))self->f8->slots[2])(self, item, self->f4 + i * 0xC) != 0) {
+#endif
             ok = 0;
             break;
         }
