@@ -356,6 +356,7 @@ extern "C" void* fn_1_1C022C(void* arg0, s32 arg1) {
     return 0;
 }
 
+#ifdef PORT
 extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
     if (arg1 == 0) {
         fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), 0);
@@ -375,7 +376,24 @@ extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
         if (h) fn_8014B264(WPtr(h, 0xC), arg1);
     }
 }
+#else
+extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
+    if (arg1 == 0) {
+        fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), 0);
+        return;
+    }
+    void* o10 = WPtr(arg0, 0x10);
+    (void)findIdx(o10, arg1);
+    void* t = WPtr(WPtr(arg0, 0x34), 0xC);
+    s32 old = W32(t, 0x10);
+    setW(t, 0x10, arg2);
+    slot78(t);
+    setW(t, 0x10, old);
+    fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), arg1);
+}
+#endif
 
+#ifdef PORT
 extern "C" void fn_1_1C0380(void* arg0) {
     if (W32(arg0, 0x24) == 1) {
         void* o10 = WPtr(arg0, 0x10);
@@ -403,6 +421,29 @@ extern "C" void fn_1_1C0380(void* arg0) {
     setW(arg0, 0x24, 0);
     fn_1_1BE8E4(arg0);
 }
+#else
+extern "C" void fn_1_1C0380(void* arg0) {
+    if (W32(arg0, 0x24) == 1) {
+        void* o10 = WPtr(arg0, 0x10);
+        void* c = WPtr(o10, 0x30);
+        u32 val = (u32)((void**)WPtr(c, 0x10))[W32(arg0, 0x28)];
+        if (val == 0) {
+            fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), 0);
+        } else {
+            (void)findIdx(o10, val);
+            void* t = WPtr(WPtr(arg0, 0x34), 0xC);
+            s32 old = W32(t, 0x10);
+            setW(t, 0x10, W32(arg0, 0x2C));
+            slot78(t);
+            setW(t, 0x10, old);
+            fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), val);
+        }
+        fn_1_1C35F4(WPtr(arg0, 0x18), (void*)fn_1_1BDAAC, 0);
+    }
+    setW(arg0, 0x24, 0);
+    fn_1_1BE8E4(arg0);
+}
+#endif
 
 extern "C" void fn_1_1C048C(void* arg0, void* arg1) {
     fn_1_1E3C4C(arg0, arg1);
