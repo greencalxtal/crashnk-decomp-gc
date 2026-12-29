@@ -1218,7 +1218,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_2513c.cpp` | `fn_1_25444` | 188 | 88.7 | accumulate into slot 0x3C from the global table sum; same clamp, different register use |
 | `rel/rel_2513c.cpp` | `fn_1_25500` | 156 | 57.7 | active-state predicate from two global objects; same tests, branch layout differs |
 | `ig/igA_8003CA1C.cpp` | `fn_8003CA1C` | 144 | 99.7 | ticks -> seconds via slot 0x54, quotient + remainder/1e9; one word differs |
-| `ig/igA_8003CA1C.cpp` | `fn_8003CAAC` | 112 | 83.2 | cached elapsed value or cached plus fresh slot 0x88 read minus base; 64-bit add/sub order differs |
+| `ig/igA_8003CA1C.cpp` | `fn_8003CAAC` | 112 | 83.2 | cached elapsed value or base minus cached plus fresh slot 0x88 read; 64-bit add/sub order differs |
 | `ig/igA_8003CB1C.cpp` | `fn_8003CB1C` | 144 | 99.7 | ns ticks (slot 0x5C) -> seconds; one word differs |
 | `ig/igA_8003CB1C.cpp` | `fn_8003CBAC` | 84 | 99.3 | resume timer: re-read clock (slot 0x88) into base; vtable load register differs |
 | `ig/igA_8003CB1C.cpp` | `fn_8003CC00` | 116 | 98.1 | pause timer: elapsed += now - base; register allocation differs |

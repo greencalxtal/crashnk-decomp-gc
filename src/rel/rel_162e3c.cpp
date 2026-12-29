@@ -71,7 +71,11 @@ typedef void* (*Rel162E3CSlot80)(void*);
 extern "C" int fn_1_162E3C(Rel162E3CSelf* self) {
     Rel162E3CNode* sink = self->node;
     Rel162E3CInner* inner = (Rel162E3CInner*)sink->f8;
+#ifdef PORT
     if ((u32)inner->f34 == 0x12) {
+#else
+    if (*(u32*)inner->f34 == 0x12) {
+#endif
         Rel162E3CAllocator* a = self->alloc;
         Rel162E3CNode* x = (Rel162E3CNode*)a->alloc(0x10);
         if (x != 0) {
