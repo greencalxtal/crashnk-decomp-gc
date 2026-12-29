@@ -370,24 +370,33 @@ extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
     setW(t, 0x10, arg2);
     slot78(t);
     setW(t, 0x10, old);
-    fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), arg1);
+    {
+        void* h = fn_8014880C(arg0);
+        if (h) fn_8014B264(WPtr(h, 0xC), arg1);
+    }
 }
 
 extern "C" void fn_1_1C0380(void* arg0) {
     if (W32(arg0, 0x24) == 1) {
         void* o10 = WPtr(arg0, 0x10);
-        void* c = WPtr(o10, 0x30);
-        u32 val = (u32)((void**)WPtr(c, 0x10))[W32(arg0, 0x28)];
+        void* c = o10 ? WPtr(o10, 0x30) : 0;
+        void* c10 = c ? WPtr(c, 0x10) : 0;
+        u32 val = c10 ? (u32)((void**)c10)[W32(arg0, 0x28)] : 0;
         if (val == 0) {
-            fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), 0);
+            void* h = fn_8014880C(arg0);
+            if (h) fn_8014B264(WPtr(h, 0xC), 0);
         } else {
             (void)findIdx(o10, val);
-            void* t = WPtr(WPtr(arg0, 0x34), 0xC);
-            s32 old = W32(t, 0x10);
-            setW(t, 0x10, W32(arg0, 0x2C));
-            slot78(t);
-            setW(t, 0x10, old);
-            fn_8014B264(WPtr(fn_8014880C(arg0), 0xC), val);
+            void* p34 = *(void**)((char*)arg0 + 0x34);
+            void* t = p34 ? *(void**)((char*)p34 + 0xC) : 0;
+            if (t != 0) {
+                s32 old = W32(t, 0x10);
+                setW(t, 0x10, W32(arg0, 0x2C));
+                slot78(t);
+                setW(t, 0x10, old);
+            }
+            void* h = fn_8014880C(arg0);
+            if (h) fn_8014B264(WPtr(h, 0xC), val);
         }
         fn_1_1C35F4(WPtr(arg0, 0x18), (void*)fn_1_1BDAAC, 0);
     }
