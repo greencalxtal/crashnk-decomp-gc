@@ -92,7 +92,12 @@ extern "C" void fn_1_1E0B24(char* self, char* obj) {
         char* d = *(char**)(self + 0x2C);
         s32 n = *(s32*)(d + 8);
         for (s32 i = 0; i < n; i++) {
+#ifdef PORT
+            // shortcut: retail asm loads X->items[0] (lwz 0x10; lwz 0); the draft stopped at the array base
+            char* r30 = *(char**)(*(char**)(*(char**)(((char**)*(char**)(d + 0x10))[i] + 0x20) + 0x10));
+#else
             char* r30 = *(char**)(*(char**)(((char**)*(char**)(d + 0x10))[i] + 0x20) + 0x10);
+#endif
             if (r30 != 0 && (fn_8005A5AC(r30, lbl_80239380) & 0xFF) == 0) r30 = 0;
             if (*(u32*)(self + 0x3C) & 0xF) {
                 float tmp[4];
