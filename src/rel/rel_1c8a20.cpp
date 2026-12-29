@@ -55,10 +55,20 @@ void* fn_1_1B8D58(s32 size);
 void* fn_1_1B8E40(s32 size);
 }
 
+#ifdef PORT
+#include <stdio.h>
+#include <stdlib.h>
+#endif
+
 static inline Var* block8A20(char* namePtr, void* buf) {
     Var* var = 0;
     void* obj = fn_1_6EE4(lbl_1_bss_E78, namePtr);
 
+#ifdef PORT
+    if (getenv("PORT_CSV_LOG"))
+        fprintf(stderr, "csvlog: block %s obj %p rows %d width %d\n", namePtr, obj,
+                obj ? (int)fn_1_1796E8(obj) : -1, obj ? (int)fn_1_179734(obj) : -1);
+#endif
     if (obj != 0) {
         s32 count = fn_1_1796E8(obj);
         if (fn_1_179734(obj) > 0) {
@@ -98,9 +108,19 @@ static inline Var* block8A20(char* namePtr, void* buf) {
                     void** vt;
 
                     fn_1_179B38(obj, i, 0, buf, 0x20);
+#ifdef PORT
+                    if (getenv("PORT_CSV_LOG"))
+                        fprintf(stderr, "csvlog:   row %d of %d: %s (f10 %d)\n", (int)i, (int)count, (char*)buf,
+                                (int)var->f10);
+#endif
                     vt = (void**)var->f8;
                     ((void (*)(void*, void*))vt[0xC / 4])(var, buf);
                 }
+#ifdef PORT
+                else if (getenv("PORT_CSV_LOG"))
+                    fprintf(stderr, "csvlog:   row %d of %d skipped (e0 %d t5 %d)\n", (int)i, (int)count,
+                            (int)fn_1_179E94(obj, i, 0), (int)fn_1_17A090(obj, i, 0));
+#endif
             }
         }
         fn_1_179630(obj, -1);

@@ -198,6 +198,11 @@ static inline Var* makeVar7E10(s32 count, s32 allocSize) {
     return v;
 }
 
+#ifdef PORT
+#include <stdio.h>
+#include <stdlib.h>
+#endif
+
 extern "C" s32 fn_1_1C7E10(void) {
     void* locals[2];
     void* obj28 = lbl_1_bss_28B0;
@@ -264,6 +269,11 @@ extern "C" s32 fn_1_1C7E10(void) {
                                         : 0;
 
                         res = fn_1_1C9A88(e16);
+#ifdef PORT
+                        if (getenv("PORT_CSV_LOG"))
+                            fprintf(stderr, "csvlog: menu mode %d entry %d/%d: %s -> %p\n", (int)mode, (int)j,
+                                    (int)cnt20, e16 ? (char*)e16 : "(null)", res);
+#endif
                         sp44res = res;
                         ((RefObj*)res)->refs = ((RefObj*)res)->refs + 1;
                         len = (s32)strlen((char*)e16) - 2;
