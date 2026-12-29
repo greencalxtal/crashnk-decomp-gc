@@ -262,7 +262,12 @@ extern "C" void fn_1_1D2BE4(void* arg0) {
         }
         count = *(s32*)(entry + 4);
         half = (count >> 1) + (count & 1);
+#ifdef PORT
+        /* retail: lwz r3,0x10(r3); lwz r23,0(r3) -- one more load than below */
+        first678 = *(void**)*(void**)((char*)*(void**)((char*)*(void**)(g511 + 0x678) + 0x1C) + 0x10);
+#else
         first678 = *(void**)((char*)*(void**)((char*)*(void**)(g511 + 0x678) + 0x1C) + 0x10);
+#endif
         if (flag27 != 0) {
             if (obj50 != 0 && callViaByte(*(void**)((char*)obj50 + 4), 0x20, obj50) != 0) {
                 fn_8012DC94(first678, half);
