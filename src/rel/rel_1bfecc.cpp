@@ -363,7 +363,8 @@ extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
     }
     void* o10 = WPtr(arg0, 0x10);
     (void)findIdx(o10, arg1);
-    void* t = WPtr(WPtr(arg0, 0x34), 0xC);
+    void* p34 = *(void**)((char*)arg0 + 0x34);
+    void* t = p34 ? *(void**)((char*)p34 + 0xC) : 0;
     if (t == 0) return;
     s32 old = W32(t, 0x10);
     setW(t, 0x10, arg2);
