@@ -660,6 +660,40 @@ extern "C" void fn_1_1BD398(char* arg0, void** arg1, char* arg2, u8 arg3) {
     ((void (*)(void**, f32*))*(void***)((char*)*arg1 + 0x88))(arg1, mtx2);
 }
 
+#ifdef PORT
+extern "C" void fn_1_1BD77C(char* arg0) {
+    u8 flag = 0;
+    char* t31 = *(char**)(arg0 + 8);
+    char* t27 = *(char**)(t31 + 0x20);
+    if ((*(void**)(t27 + 0x58) != 0) && (fn_1_1B06CC(*(void**)(t27 + 0x58), fn_1_1A23AC()) == 0)) {
+        flag = 1;
+    }
+    fn_1_1BDF74(t27);
+    void** arr = *(char**)(t31 + 0x30) ? *(void***)(*(char**)(t31 + 0x30) + 0x10) : 0;
+    void** out = *(char**)(arg0 + 0x30) ? *(void***)(*(char**)(arg0 + 0x30) + 0x10) : 0;
+    if (arr != 0 && out != 0) {
+        for (s32 i = *(s32*)(t31 + 0x34); i < *(s32*)(t31 + 0x34) + *(s32*)(t31 + 0x38); i++) {
+            s32 row = i - *(s32*)(t31 + 0x34);
+            void* e = arr[i];
+            if (e == 0) continue;
+            ((void (*)(void*, void*, void*, u8))(*(void***)e)[0x50 / 4])(e, out[row], arr[row], flag);
+        }
+    }
+    char* inner = *(char**)(t31 + 0x30);
+    void** arr2 = inner ? *(void***)(inner + 0x10) : 0;
+    s32 cnt = inner ? *(s32*)(inner + 8) : 0;
+    for (s32 i = 0; arr2 != 0 && i < cnt; i++) {
+        u8 off = 0;
+        char* e = (char*)arr2[i];
+        if (e == 0) continue;
+        if ((*(void**)(e + 0x68) == 0) || (fn_1_1B06CC(*(void**)(e + 0x68), fn_1_1A23AC()) == 0)) {
+            off = 1;
+        }
+        fn_801486B4(e, off);
+    }
+    fn_1_1A349C();
+}
+#else
 extern "C" void fn_1_1BD77C(char* arg0) {
     u8 flag = 0;
     char* t31 = *(char**)(arg0 + 8);
@@ -686,7 +720,37 @@ extern "C" void fn_1_1BD77C(char* arg0) {
     }
     fn_1_1A349C();
 }
+#endif
 
+#ifdef PORT
+extern "C" void fn_1_1BD8B8(char* arg0) {
+    void* t26 = *(void**)(arg0 + 8);
+    void* list24 = *(void**)((char*)t26 + 0x24);
+    void** arr = list24 ? *(void***)((char*)list24 + 0x10) : 0;
+    void** oarr = *(char**)(arg0 + 0x30) ? *(void***)((char*)*(void**)(arg0 + 0x30) + 0x10) : 0;
+    s32 cnt = list24 ? *(s32*)((char*)list24 + 8) : 0;
+    for (s32 i = 0; arr != 0 && oarr != 0 && i < cnt; i++) {
+        void* e = arr[i];
+        void* other = oarr[i];
+        if (e == 0 || other == 0) continue;
+        if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AA70) == 0) {
+            if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AB50) != 0) {
+                void** vt = *(void***)e;
+                ((void (*)(void*, void*))vt[0x50 / 4])(e, other);
+            } else if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AB40) != 0) {
+                void** vt = *(void***)e;
+                ((void (*)(void*, void*))vt[0x50 / 4])(e, other);
+            } else if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AB38) != 0) {
+                void** vt = *(void***)e;
+                ((void (*)(void*, void*))vt[0x50 / 4])(e, other);
+            } else if (fn_8005A5AC(e, *(s32*)lbl_1_bss_4AB48) != 0) {
+                void** vt = *(void***)e;
+                ((void (*)(void*, void*))vt[0x50 / 4])(e, other);
+            }
+        }
+    }
+}
+#else
 extern "C" void fn_1_1BD8B8(char* arg0) {
     void* t26 = *(void**)(arg0 + 8);
     void* list24 = *(void**)((char*)t26 + 0x24);
@@ -711,6 +775,7 @@ extern "C" void fn_1_1BD8B8(char* arg0) {
         }
     }
 }
+#endif
 
 extern "C" void fn_1_1BDA20(char* arg0) {
     if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
@@ -729,6 +794,20 @@ static inline void notifyEv(void* obj) {
     fn_8014F1B4(obj, ev, 0, 0, 0);
 }
 
+#ifdef PORT
+extern "C" void fn_1_1BDAAC(void* arg0) {
+    if (arg0 == 0) return;
+    if ((fn_8005A5AC(arg0, lbl_1_bss_4AACC) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB50) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB40) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB38) == 0)) {
+        if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
+            return;
+        }
+        void* t31 = *(void**)((char*)arg0 + 0x10);
+        if ((fn_8005A5AC(t31, *(s32*)lbl_1_bss_4AB78) != 0) || (fn_8005A5AC(t31, *(s32*)lbl_1_bss_4AAB0) != 0)) {
+            notifyEv(t31);
+        }
+    }
+}
+#else
 extern "C" void fn_1_1BDAAC(void* arg0) {
     if ((fn_8005A5AC(arg0, lbl_1_bss_4AACC) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB50) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB40) == 0) && (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB38) == 0)) {
         if (fn_8005A5AC(arg0, *(s32*)lbl_1_bss_4AB48) != 0) {
@@ -740,6 +819,7 @@ extern "C" void fn_1_1BDAAC(void* arg0) {
         }
     }
 }
+#endif
 
 static inline void storeOut(s32* arg1, void* holder) {
     if (holder != 0) {

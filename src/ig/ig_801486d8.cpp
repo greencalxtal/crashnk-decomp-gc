@@ -5,5 +5,8 @@
 #define VFN(obj, off) ((*(void***)(obj))[(off) / 4])
 
 extern "C" igU8 fn_801486D8(void* self) {
+#ifdef PORT
+    if (!self) return 0;
+#endif
     return FLD(igU8, FLD(void*, self, 0x10), 0xC);
 }

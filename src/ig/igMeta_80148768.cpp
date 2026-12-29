@@ -4,5 +4,8 @@
 extern "C" void fn_8014914C(void* p, const float* v);
 
 extern "C" void fn_80148768(void* self, const float* v) {
+#ifdef PORT
+    if (!self) return;
+#endif
     fn_8014914C(*(void**)((char*)self + 0x10), v);
 }

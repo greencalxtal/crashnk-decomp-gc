@@ -170,6 +170,9 @@ extern "C" void fn_80142C48(Node* self, igS32 index) {
     struct List* hdr = box->hdr;
     void* b = fn_80134B3C(fn_8005A8B4(self));
     ((void (*)(void*, igS32, void*))VSLOT(self->child, 0x80))(self->child, index, b);
+#ifdef PORT
+    if (((struct Link*)hdr->items[index]) != 0)
+#endif
     fn_80112E94(b, ((struct Link*)hdr->items[index])->list1C);
     void* tmp = b;
     fn_800286D8(self->list30, index, 1, &tmp);
@@ -178,6 +181,9 @@ extern "C" void fn_80142C48(Node* self, igS32 index) {
     void* c8 = c;
     addRef(c);
     fn_800286D8(self->list2C, index, 1, &c8);
+#ifdef PORT
+    if (((struct Link*)hdr->items[index]) != 0)
+#endif
     fn_80151E38(c, ((struct Link*)hdr->items[index])->value);
     ((void (*)(void*))VSLOT(self, 0x64))(self);
     releaseRef(c);

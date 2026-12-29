@@ -11,8 +11,17 @@ extern "C" void fn_80148768(igU32 id, float* box);
 extern "C" igU32 lbl_80242728;
 
 extern "C" void fn_801431F0(void* self) {
+#ifdef PORT
+    if (!self) return;
+#endif
     void* box = *(void**)((char*)self + 8);
+#ifdef PORT
+    if (!box) return;
+#endif
     void* hdr = *(void**)((char*)box + 0x24);
+#ifdef PORT
+    if (!hdr) return;
+#endif
     igS32 count = *(igS32*)((char*)hdr + 8);
     igU32* ids = *(igU32**)((char*)hdr + 0x10);
     for (igS32 i = 0; i < count; i++) {

@@ -218,6 +218,11 @@ dictionaries and images, and draws and presents frames until the limit. With the
 GL back end the first logo of the intro (`ui/introdsc.dat`) looks right; the
 intro stays on it (state 11, `src/rel/rel_12a0.cpp`).
 
+Test runs: `PORT_VCLOCK=1` makes the clock virtual (`OSGetTime` moves 1/60 s per
+retrace, alarm waits jump instead of sleeping), so a run is identical on every host and
+does not wait in real time. `PORT_PAD="frame:mask,..."` scripts pad 1 and
+`PORT_GX_DUMP=<prefix>` writes the frames; run several schedules in parallel, each in its own directory.
+
 `--survey` keeps every stage alive: a trap returns 0 and a fatal signal that
 follows an unusable stub result ends that stage (reported as blocked) instead
 of killing the process.

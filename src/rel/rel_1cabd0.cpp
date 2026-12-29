@@ -341,6 +341,153 @@ extern "C" void fn_1_1CAC08(void* arg0) {
     }
 }
 
+#ifdef PORT
+extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5) {
+    Entry* entry = (Entry*)entryP;
+    Pool* pool = (Pool*)lbl_1_bss_4FD8C;
+    char* cfg = lbl_1_data_265E4;
+    char mat[0x40];
+    Vec3 vec;
+    u32 n;
+    u32 half;
+    s32 i;
+    s32 off;
+
+    (void)a2; (void)a3; (void)a4; (void)a5;
+    if (pool->mode4 == 1) {
+        void* src = entry->src8;
+        u32 cntSrc = *(u32*)((char*)*(void**)((char*)src + 0xC) + 0xC);
+        s32 cur;
+        f32* verts;
+
+        n = cntSrc / 6;
+        cur = pool->cur28;
+        if (cur + (s32)n > *(s32*)(cfg + 8)) {
+            entry->verts0 = 0;
+        } else {
+            pool->cur28 = cur + (s32)n;
+            entry->verts0 = (f32*)((char*)pool->verts24 + cur * 0x10);
+        }
+        entry->count4 = (s32)n;
+        vec.x = *(f32*)(lbl_80239B28 + 0);
+        vec.y = *(f32*)(lbl_80239B28 + 4);
+        vec.z = *(f32*)(lbl_80239B28 + 8);
+        fn_800A66FC(mat);
+        fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
+                    lbl_1_rodata_1719C + *(f32*)(cfg + 0x2C));
+        fn_800A8D9C(mat, &vec, &vec, 1);
+        fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
+                    lbl_1_rodata_171A0 * *(f32*)(cfg + 0x2C) / (f32)(s32)n);
+        half = n >> 1;
+        verts = entry->verts0;
+        for (i = 0, off = 0; i < (s32)half; i++, off += 0x10) {
+            s32 r1;
+            s32 r2;
+            f32 lo1, hi1, v1, lo2, hi2, v2, t;
+            void** vt = *(void***)lbl_1_bss_4FDB4;
+            f32* vert;
+
+            r1 = ((s32 (*)(void*))vt[0x2C / 4])(lbl_1_bss_4FDB4);
+            lo1 = *(f32*)(cfg + 0x14);
+            hi1 = *(f32*)(cfg + 0x18);
+            v1 = hi1 - lo1;
+            *(f32*)((char*)verts + off + 0xC) =
+                v1 * ((f32)r1 / 2147483648.0f) + lo1;
+            vt = *(void***)lbl_1_bss_4FDB4;
+            r2 = ((s32 (*)(void*))vt[0x2C / 4])(lbl_1_bss_4FDB4);
+            lo2 = *(f32*)(cfg + 0x1C);
+            hi2 = *(f32*)(cfg + 0x20);
+            v2 = hi2 - lo2;
+            t = v2 * ((f32)r2 / 2147483648.0f) + lo2;
+            vert = (f32*)((char*)verts + off);
+            vert[0] = vec.x * t;
+            vert[1] = vec.y * t;
+            vert[2] = vec.z * t;
+            fn_800A8D9C(mat, &vec, &vec, 1);
+        }
+        fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
+                    lbl_1_rodata_171A8);
+        fn_800A8D9C(mat, &vec, &vec, 1);
+        fn_800A72A0(mat, lbl_1_rodata_17198, lbl_1_rodata_17198,
+                    lbl_1_rodata_171AC * *(f32*)(cfg + 0x2C) / (f32)(s32)n);
+        for (i = (s32)half, off = (s32)half * 0x10; i < (s32)n; i++, off += 0x10) {
+            s32 r1;
+            s32 r2;
+            f32 lo1, hi1, v1, lo2, hi2, v2, t;
+            void** vt = *(void***)lbl_1_bss_4FDB4;
+            f32* vert;
+
+            r1 = ((s32 (*)(void*))vt[0x2C / 4])(lbl_1_bss_4FDB4);
+            lo1 = *(f32*)(cfg + 0x14);
+            hi1 = *(f32*)(cfg + 0x18);
+            v1 = hi1 - lo1;
+            *(f32*)((char*)verts + off + 0xC) =
+                v1 * ((f32)r1 / 2147483648.0f) + lo1;
+            vt = *(void***)lbl_1_bss_4FDB4;
+            r2 = ((s32 (*)(void*))vt[0x2C / 4])(lbl_1_bss_4FDB4);
+            lo2 = *(f32*)(cfg + 0x1C);
+            hi2 = *(f32*)(cfg + 0x20);
+            v2 = hi2 - lo2;
+            t = v2 * ((f32)r2 / 2147483648.0f) + lo2;
+            vert = (f32*)((char*)verts + off);
+            vert[0] = vec.x * t;
+            vert[1] = vec.y * t;
+            vert[2] = vec.z * t;
+            fn_800A8D9C(mat, &vec, &vec, 1);
+        }
+    }
+    if (entry->f1C != 0 &&
+        *(void***)((char*)entry->f1C + 0x30) != 0) {
+        void* own30 = *(void**)((char*)entry->f1C + 0x30);
+        void* sp14;
+        void* sp10;
+
+        *(f32*)((char*)entry + 0xC) = *(f32*)((char*)own30 + 0x24);
+        *(f32*)((char*)entry + 0x10) = lbl_1_rodata_17198;
+        {
+            void* t = (void*)fn_1_1C7CA0(own30);
+            void* a = *(void**)((char*)t + 0x1C);
+            void* b = a ? *(void**)((char*)a + 0x10) : 0;
+
+            sp14 = b ? *(void**)b : 0;
+        }
+        if (sp14 != 0) {
+            refAdd(sp14);
+            {
+                void* spC;
+                void* t = (void*)fn_1_1C7CA0(own30);
+
+                spC = 0;
+                fn_8011302C(&spC, t, 0);
+                refRelease(spC);
+            }
+            fn_80112E94((void*)fn_1_1C7CA0(own30), entry->f14);
+            fn_80112E94(entry->f14, sp14);
+            *(u8*)((char*)own30 + 0x50) = 1;
+            refRelease(sp14);
+        }
+        if (pool->mode4 == 2 && *(u8*)((char*)own30 + 0x50) != 0) {
+            void* own70 = *(void**)((char*)entry->f1C + 0x70);
+            void* a = own70 ? *(void**)((char*)own70 + 0x1C) : 0;
+            void* b = a ? *(void**)((char*)a + 0x10) : 0;
+
+            sp10 = b ? *(void**)b : 0;
+            if (sp10 != 0) {
+                refAdd(sp10);
+                {
+                    void* sp8 = 0;
+
+                    fn_8011302C(&sp8, own70, 0);
+                    refRelease(sp8);
+                }
+                fn_80112E94(own70, entry->f18);
+                fn_80112E94(entry->f18, sp10);
+                refRelease(sp10);
+            }
+        }
+    }
+}
+#else
 extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5) {
     Entry* entry = (Entry*)entryP;
     Pool* pool = (Pool*)lbl_1_bss_4FD8C;
@@ -480,7 +627,66 @@ extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5
         refRelease(sp14);
     }
 }
+#endif
 
+#ifdef PORT
+extern "C" void fn_1_1CB2FC(Entry* entry) {
+    Pool* pool = (Pool*)lbl_1_bss_4FD8C;
+
+    if (entry->verts0 != 0) {
+        s32 idx = entry->count4;
+
+        if (entry->verts0 ==
+            (f32*)((char*)pool->verts24 + pool->cur28 * 0x10 - idx * 0x10)) {
+            pool->cur28 = pool->cur28 - idx;
+        }
+        entry->verts0 = 0;
+        entry->count4 = 0;
+    }
+    if (entry->f1C != 0 &&
+        *(void***)((char*)entry->f1C + 0x30) != 0) {
+        void* own30 = *(void**)((char*)entry->f1C + 0x30);
+        void* sp14 = 0;
+        void* sp10 = 0;
+
+        if (*(u8*)((char*)own30 + 0x50) != 0) {
+            fn_8011302C(&sp14, (void*)fn_1_1C7CA0(own30), 0);
+            refRelease(sp14);
+            {
+                void* a14 = *(void**)((char*)entry->f14 + 0x1C);
+                void* b10 = a14 ? *(void**)((char*)a14 + 0x10) : 0;
+
+                if (b10 != 0) {
+                    fn_80112E94((void*)fn_1_1C7CA0(own30), *(void**)b10);
+                }
+            }
+            fn_8011302C(&sp10, entry->f14, 0);
+            refRelease(sp10);
+            if (pool->mode4 == 2) {
+                void* own70 = *(void**)((char*)entry->f1C + 0x70);
+                void* spC = 0;
+                void* sp8 = 0;
+
+                fn_8011302C(&spC, own70, 0);
+                refRelease(spC);
+                {
+                    void* a18 = *(void**)((char*)entry->f18 + 0x1C);
+                    void* b10 = a18 ? *(void**)((char*)a18 + 0x10) : 0;
+
+                    if (b10 != 0) {
+                        fn_80112E94(own70, *(void**)b10);
+                    }
+                }
+                fn_8011302C(&sp8, entry->f18, 0);
+                refRelease(sp8);
+            }
+            *(u8*)((char*)own30 + 0x50) = 0;
+        }
+    }
+    entry->f1C = 0;
+    entry->src8 = 0;
+}
+#else
 extern "C" void fn_1_1CB2FC(Entry* entry) {
     Pool* pool = (Pool*)lbl_1_bss_4FD8C;
 
@@ -531,6 +737,7 @@ extern "C" void fn_1_1CB2FC(Entry* entry) {
     entry->f1C = 0;
     entry->src8 = 0;
 }
+#endif
 
 extern "C" void fn_1_1CB4F0(Entry* entry, s32 arg1) {
     Pool* pool = (Pool*)lbl_1_bss_4FD8C;

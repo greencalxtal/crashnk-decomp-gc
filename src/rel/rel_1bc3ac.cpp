@@ -61,11 +61,22 @@ struct Cur {
     u8 b8C;           // 0x8C
 };
 
+#ifdef PORT
+extern "C" void fn_1_1BC3AC(char* arg0) {
+    if (arg0 == 0) {
+        return;
+    }
+    if ((*(u32*)(arg0 + 0x10) != 0) && (fn_1_1A7140(*(u32*)(arg0 + 0x10)) == 0)) {
+        fn_1_1BBF64(arg0);
+    }
+}
+#else
 extern "C" void fn_1_1BC3AC(char* arg0) {
     if ((*(u32*)(arg0 + 0x10) != 0) && (fn_1_1A7140(*(u32*)(arg0 + 0x10)) == 0)) {
         fn_1_1BBF64(arg0);
     }
 }
+#endif
 
 extern "C" s32 fn_1_1BC3F4(void* arg0, s32 arg1, s32 arg2, s32 arg3) {
     Holder* holder = (Holder*)fn_1_1A2CC4();
