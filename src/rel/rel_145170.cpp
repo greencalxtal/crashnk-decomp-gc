@@ -61,10 +61,20 @@ extern "C" void fn_1_145230(void *self, void *a4) {
     }
 }
 
+#ifdef PORT
+// The retail wrapper is a tail call that leaves r5/r6 alone, so the caller's
+// dst and size reach the target. x86 needs them as parameters to forward them.
+typedef void *(*FnB4)(void *, void *, void *, void *);
+extern "C" void *fn_1_1452C4(void *self, void *a4, void *a5, void *a6) {
+    void *m = member(self);
+    return ((FnB4)vfn(m, 4, 0x20))(m, a4, a5, a6);
+}
+#else
 extern "C" s32 fn_1_1452C4(void *self, void *a4) {
     void *m = member(self);
     return ((FnA)vfn(m, 4, 0x20))(m, a4);
 }
+#endif
 
 // Formats the member's value into the tail of buf, up to the room it leaves.
 extern "C" void fn_1_1452F4(void *self, char *buf, u32 size) {
