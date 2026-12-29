@@ -8,6 +8,7 @@
 // between the base and the sum of the cache and a fresh virtual read
 // (slot 0x88). Names are local placeholders: only offsets and vtable slots are
 // verified from retail. Flags: cflags_engine in configure.py (GC/2.7).
+// PORT builds use sum minus base (the sign the port's timer needs).
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -48,5 +49,9 @@ extern "C" u64 fn_8003CAAC(Timer* t) {
     u64 (*read)(void*) = (u64 (*)(void*))((VObject*)t)->vtable[0x88 / 4];
     u64 v = read(t);
     u64 sum = join(t->w10, t->w14) + v;
+#ifdef PORT
+    return sum - join(t->w08, t->w0C);
+#else
     return join(t->w08, t->w0C) - sum;
+#endif
 }
