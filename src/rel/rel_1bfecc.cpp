@@ -364,6 +364,7 @@ extern "C" void fn_1_1C02C0(void* arg0, u32 arg1, s32 arg2) {
     void* o10 = WPtr(arg0, 0x10);
     (void)findIdx(o10, arg1);
     void* t = WPtr(WPtr(arg0, 0x34), 0xC);
+    if (t == 0) return;
     s32 old = W32(t, 0x10);
     setW(t, 0x10, arg2);
     slot78(t);

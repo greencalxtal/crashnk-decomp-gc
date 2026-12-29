@@ -63,7 +63,7 @@ extern "C" s32 fn_1_4ACD8(s32 arg0) {
     fn_1_4B730(base + 0x130, lbl_1_bss_1153C);
     temp_r31 = fn_1_4C084(base + 0x148);
     void* temp_r3 = fn_1_4B4AC(base + 0x13C, 0);
-    if (fn_8003D81C(temp_r3, temp_r31) == 0) {
+    if (temp_r3 != 0 && fn_8003D81C(temp_r3, temp_r31) == 0) {
         fn_1_4B8D4(base + 0x158, 1);
     }
     return 1;
@@ -76,6 +76,9 @@ extern "C" s32 fn_1_4AD98(void) {
     void* temp_r30;
 
     temp_r30 = fn_1_4B4AC(base + 0x13C, 0);
+    if (temp_r30 == 0) {
+        return 1;
+    }
     if (fn_8003D81C(temp_r30, fn_1_4C084(base + 0x164)) == 0) {
         if ((s8)lbl_1_bss_1153C[0] == 0) {
             fn_1_13A368(lbl_1_bss_1153C, base + 0x170, 0x40);
