@@ -54,7 +54,12 @@ extern "C" s32 fn_1_4ACD8(s32 arg0) {
         fn_1_4B074(arg0);
         fn_1_4BA9C(base + 0x11C, 0);
     }
-    fn_1_4B2C8((s8)*(u8*)fn_1_4B4AC(base + 0x128, 0));
+    {
+        u8* p = (u8*)fn_1_4B4AC(base + 0x128, 0);
+        if (p != 0) {
+            fn_1_4B2C8((s8)*p);
+        }
+    }
     fn_1_4B730(base + 0x130, lbl_1_bss_1153C);
     temp_r31 = fn_1_4C084(base + 0x148);
     void* temp_r3 = fn_1_4B4AC(base + 0x13C, 0);
@@ -167,7 +172,10 @@ extern "C" s32 fn_1_4B218(void) {
 
 // 0x4B284: load the "skb_string" value into the buffer.
 extern "C" s32 fn_1_4B284(void) {
-    fn_1_13A368(lbl_1_bss_1153C, (u8*)fn_1_4B4AC(lbl_1_data_A000, 0), 0x40);
+    u8* p = (u8*)fn_1_4B4AC(lbl_1_data_A000, 0);
+    if (p != 0) {
+        fn_1_13A368(lbl_1_bss_1153C, p, 0x40);
+    }
     return 1;
 }
 

@@ -446,38 +446,44 @@ extern "C" void fn_1_1CAD2C(void* entryP, void* a2, void* a3, void* a4, void* a5
         {
             void* t = (void*)fn_1_1C7CA0(own30);
             void* a = *(void**)((char*)t + 0x1C);
-            void* b = *(void**)((char*)a + 0x10);
+            void* b = a ? *(void**)((char*)a + 0x10) : 0;
 
-            sp14 = *(void**)b;
+            sp14 = b ? *(void**)b : 0;
         }
-        refAdd(sp14);
-        {
-            void* spC;
-            void* t = (void*)fn_1_1C7CA0(own30);
-
-            spC = 0;
-            fn_8011302C(&spC, t, 0);
-            refRelease(spC);
-        }
-        fn_80112E94((void*)fn_1_1C7CA0(own30), entry->f14);
-        fn_80112E94(entry->f14, sp14);
-        *(u8*)((char*)own30 + 0x50) = 1;
-        if (pool->mode4 == 2) {
-            void* own70 = *(void**)((char*)entry->f1C + 0x70);
-
-            sp10 = *(void**)((char*)*(void**)((char*)*(void**)((char*)own70 + 0x1C) + 0x10));
-            refAdd(sp10);
+        if (sp14 != 0) {
+            refAdd(sp14);
             {
-                void* sp8 = 0;
+                void* spC;
+                void* t = (void*)fn_1_1C7CA0(own30);
 
-                fn_8011302C(&sp8, own70, 0);
-                refRelease(sp8);
+                spC = 0;
+                fn_8011302C(&spC, t, 0);
+                refRelease(spC);
             }
-            fn_80112E94(own70, entry->f18);
-            fn_80112E94(entry->f18, sp10);
-            refRelease(sp10);
+            fn_80112E94((void*)fn_1_1C7CA0(own30), entry->f14);
+            fn_80112E94(entry->f14, sp14);
+            *(u8*)((char*)own30 + 0x50) = 1;
+            refRelease(sp14);
         }
-        refRelease(sp14);
+        if (pool->mode4 == 2 && *(u8*)((char*)own30 + 0x50) != 0) {
+            void* own70 = *(void**)((char*)entry->f1C + 0x70);
+            void* a = own70 ? *(void**)((char*)own70 + 0x1C) : 0;
+            void* b = a ? *(void**)((char*)a + 0x10) : 0;
+
+            sp10 = b ? *(void**)b : 0;
+            if (sp10 != 0) {
+                refAdd(sp10);
+                {
+                    void* sp8 = 0;
+
+                    fn_8011302C(&sp8, own70, 0);
+                    refRelease(sp8);
+                }
+                fn_80112E94(own70, entry->f18);
+                fn_80112E94(entry->f18, sp10);
+                refRelease(sp10);
+            }
+        }
     }
 }
 
@@ -500,32 +506,38 @@ extern "C" void fn_1_1CB2FC(Entry* entry) {
         void* sp14 = 0;
         void* sp10 = 0;
 
-        fn_8011302C(&sp14, (void*)fn_1_1C7CA0(own30), 0);
-        refRelease(sp14);
-        {
-            void* a14 = *(void**)((char*)entry->f14 + 0x1C);
-            void* b10 = *(void**)((char*)a14 + 0x10);
-
-            fn_80112E94((void*)fn_1_1C7CA0(own30), *(void**)b10);
-        }
-        fn_8011302C(&sp10, entry->f14, 0);
-        refRelease(sp10);
-        *(u8*)((char*)own30 + 0x50) = 0;
-        if (pool->mode4 == 2) {
-            void* own70 = *(void**)((char*)entry->f1C + 0x70);
-            void* spC = 0;
-            void* sp8 = 0;
-
-            fn_8011302C(&spC, own70, 0);
-            refRelease(spC);
+        if (*(u8*)((char*)own30 + 0x50) != 0) {
+            fn_8011302C(&sp14, (void*)fn_1_1C7CA0(own30), 0);
+            refRelease(sp14);
             {
-                void* a18 = *(void**)((char*)entry->f18 + 0x1C);
-                void* b10 = *(void**)((char*)a18 + 0x10);
+                void* a14 = *(void**)((char*)entry->f14 + 0x1C);
+                void* b10 = a14 ? *(void**)((char*)a14 + 0x10) : 0;
 
-                fn_80112E94(own70, *(void**)b10);
+                if (b10 != 0) {
+                    fn_80112E94((void*)fn_1_1C7CA0(own30), *(void**)b10);
+                }
             }
-            fn_8011302C(&sp8, entry->f18, 0);
-            refRelease(sp8);
+            fn_8011302C(&sp10, entry->f14, 0);
+            refRelease(sp10);
+            if (pool->mode4 == 2) {
+                void* own70 = *(void**)((char*)entry->f1C + 0x70);
+                void* spC = 0;
+                void* sp8 = 0;
+
+                fn_8011302C(&spC, own70, 0);
+                refRelease(spC);
+                {
+                    void* a18 = *(void**)((char*)entry->f18 + 0x1C);
+                    void* b10 = a18 ? *(void**)((char*)a18 + 0x10) : 0;
+
+                    if (b10 != 0) {
+                        fn_80112E94(own70, *(void**)b10);
+                    }
+                }
+                fn_8011302C(&sp8, entry->f18, 0);
+                refRelease(sp8);
+            }
+            *(u8*)((char*)own30 + 0x50) = 0;
         }
     }
     entry->f1C = 0;

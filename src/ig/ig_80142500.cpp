@@ -57,6 +57,9 @@ extern "C" void fn_80142500(Container* self, Item* item) {
 }
 
 extern "C" void fn_8014252C(Container* self, igS32 index, Item* item) {
+#ifdef PORT
+    if (item)
+#endif
     item->parent = self->_20;
     void* ref = item; // this reference is handed to the list
     if (item)

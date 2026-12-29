@@ -62,6 +62,9 @@ struct Cur {
 };
 
 extern "C" void fn_1_1BC3AC(char* arg0) {
+    if (arg0 == 0) {
+        return;
+    }
     if ((*(u32*)(arg0 + 0x10) != 0) && (fn_1_1A7140(*(u32*)(arg0 + 0x10)) == 0)) {
         fn_1_1BBF64(arg0);
     }

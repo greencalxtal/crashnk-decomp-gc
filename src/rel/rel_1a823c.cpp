@@ -566,7 +566,7 @@ extern "C" void fn_1_1A9D40(void* arg0, void* arg1) {
         fn_80142F88((void*)(s32)sp104, var26 == 0);
 
         setW(sp114, 0x90, W32(sub, 0xBC));
-        for (s32 k = 0; k < W32(sub, 0xBC); k++) {
+        for (s32 k = 0; WPtr(sub, 0xC0) != 0 && k < W32(sub, 0xBC); k++) {
             void* elem = *(void**)((char*)WPtr(sub, 0xC0) + k * 4);
             void* sp100 = 0;
             fn_1_1AC834(metaAt(0xA4), (void**)&sp100);
@@ -618,10 +618,10 @@ extern "C" void fn_1_1A9D40(void* arg0, void* arg1) {
             fn_1_19AC40((void**)&sp100, -1);
         }
 
-        if (W32(sub, 0xC4) >= W32(WPtr(sp10C, 0x3C), 8)) {
+        if (WPtr(sp10C, 0x3C) != 0 && W32(sub, 0xC4) >= W32(WPtr(sp10C, 0x3C), 8)) {
             fn_800281F0(WPtr(sp10C, 0x3C), W32(sub, 0xC4), 4);
         }
-        for (s32 k = 0; k < W32(sub, 0xC4); k++) {
+        for (s32 k = 0; WPtr(sub, 0xC8) != 0 && k < W32(sub, 0xC4); k++) {
             void* e2 = *(void**)((char*)WPtr(sub, 0xC8) + k * 4);
             void* spEC = 0;
             fn_1_1AC010(metaAt(0x108), (void**)&spEC);
