@@ -540,7 +540,12 @@ extern "C" void fn_1_1A4628(Scr* arg0, void* arg1, void* arg2) {
                 u8 ok = 1;
                 for (s32 j = 0; j < obj44->f10; j++) {
                     void* elem = (char*)obj44->f4 + j * 0xC;
+#ifdef PORT
+                    // The callee returns bool; s32 reads the upper EAX bits as garbage on x86.
                     if (((bool (*)(void*, void*, void*))((void***)obj44->f8)[2])(obj44, &item, elem)) {
+#else
+                    if (((s32 (*)(void*, void*, void*))((void***)obj44->f8)[2])(obj44, &item, elem) != 0) {
+#endif
                         ok = 0;
                         break;
                     }
