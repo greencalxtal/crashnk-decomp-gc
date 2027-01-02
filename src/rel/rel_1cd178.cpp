@@ -17,11 +17,14 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned int u32;
 typedef signed int s32;
 
 // Placeholder class: slot at vtable +0x2C (v08..v28 are the 9 dummies before it).
 struct RealObjVt {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0c();
     virtual void v10();

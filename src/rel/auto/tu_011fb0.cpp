@@ -3,7 +3,10 @@
 // (entry 39) once per child, passing the child index and &self[0x18].
 
 // Dummy virtuals put the call slot at retail offset 0x9c (8 + 4 * 37).
+#include "ig/ig_vtable_header.h"
+
 struct ChildVt {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
     virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
     virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14();

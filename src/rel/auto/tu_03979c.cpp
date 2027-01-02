@@ -7,6 +7,8 @@
 // EQUIVALENT, not matching (equivalents log): same calls and offsets as
 // build/GCNE7D/main_rel/asm/auto/tu_03979c.s; only register allocation differs.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 
 #define S(p, o) (*(int*)((u8*)(p) + (o)))
@@ -21,6 +23,7 @@ extern "C" void* fn_1_4CCA8(void* obj, void* mgr);
 
 // Vtable view: 5 dummy slots, so the slot sits at vtable offset 0x1C.
 struct VtView5 {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
     virtual void* alloc(int sz);
 };

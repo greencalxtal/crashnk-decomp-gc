@@ -3,9 +3,11 @@
 // Reconstructed from the retail disassembly. Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
+#include "ig/ig_vtable_header.h"
 
 // Dummies v00..v29 put slotFwd at vtable offset 0x80 (8 + 4 * 30).
 struct VtFwd {
+    IG_MWCC_VT_HEADER();
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();

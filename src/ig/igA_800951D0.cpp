@@ -5,6 +5,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 struct Holder {
     igU8 _00[0x0C];
@@ -18,6 +19,7 @@ struct Holder {
 // Vtable at +0: 42 dummies (0x08..0xAC), slot 0xB0 is the teardown (this only).
 #define D(n) virtual void d##n();
 struct VB0 {
+    IG_MWCC_VT_HEADER();
     D(00) D(01) D(02) D(03) D(04) D(05) D(06) D(07) D(08) D(09)
     D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
     D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29)

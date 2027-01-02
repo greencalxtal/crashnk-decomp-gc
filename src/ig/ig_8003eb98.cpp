@@ -1,6 +1,7 @@
 // Thread manager: the thread object of the running OSThread (0 when unknown).\n// The list at +8 holds the thread objects, the lock object is at +0xC.
 // Flags: cflags_engine (GC/2.7).
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 #define VF(p, off) (*(void**)(*(igU8**)(p) + (off)))
@@ -8,6 +9,7 @@
 extern "C" void* OSGetCurrentThread(void);
 
 struct LockVt {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

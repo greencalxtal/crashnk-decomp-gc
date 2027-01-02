@@ -11,6 +11,8 @@
 // 354B0, mode from the first byte 'A'/'B' read through
 // fn_1_237DA8(src,&byte,1), else fn_1_2417DC).
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
@@ -80,7 +82,7 @@ extern "C" void* fn_1_256054(void* arg0_, s16 arg1) {
         if (temp != 0) {
             if (*(u8*)(arg0 + 0x74) != 0) {
                 if (temp != 0) {
-                    struct VSlot { virtual void call(int one); };  // slot 0x08
+                    struct VSlot { IG_MWCC_VT_HEADER(); virtual void call(int one); };  // slot 0x08
                     ((VSlot*)temp)->call(1);
                 }
             }

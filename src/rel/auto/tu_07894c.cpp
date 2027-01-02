@@ -4,6 +4,8 @@
 // 6, calls the reader's slot 0x2C and derives +0x20 from +0x1C.
 //
 // Equivalent, not matching: fields by retail offset, the same calls in order.
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -27,6 +29,7 @@ extern "C" u32 __cvt_fp2unsigned(double);
 
 // Vtable view: 9 dummy slots, so slot 9 sits at vtable offset 0x2C.
 struct VtView9 {
+    IG_MWCC_VT_HEADER();
     virtual void d0();
     virtual void d1();
     virtual void d2();

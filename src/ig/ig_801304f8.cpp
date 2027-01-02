@@ -1,10 +1,12 @@
 // ig unit .text 0x801304F8-0x80130544: when the object at +0x68 is set, calls its virtual
 // slot 0x78, then resets the matrix at +0x20 to the identity.
 #include "ig/ig_twins.h"
+#include "ig/ig_vtable_header.h"
 
 extern "C" void fn_800A66FC(void* m);
 
 struct VCall {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

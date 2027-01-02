@@ -15,11 +15,14 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
 struct Getter {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

@@ -16,6 +16,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef signed short s16;
 
@@ -49,6 +51,7 @@ void* fn_1_25F10(Holder* self, s16 arg);
 
 // Dummy virtuals put allocate() at retail slot 0x1C (8 + 4 * 5).
 struct NodeSrcVt {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
     virtual void* allocate(int size);
 };

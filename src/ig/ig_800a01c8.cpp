@@ -3,6 +3,7 @@
 // Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 struct StringHeader {
     void* pool;
@@ -35,6 +36,7 @@ struct ContextDesc {
 
 /* Slots of the context's vtable: 0x74, 0xAC, 0xBC, 0xC8 (slot n at 8 + 4n). */
 class VtContext {
+    IG_MWCC_VT_HEADER();
 public:
 #define D(n) virtual void d##n();
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14)
@@ -104,6 +106,7 @@ extern "C" igS32 fn_800A02AC(Window* self, igObject* context) {
 
 /* Slot 0x54 of the window's vtable: 19 dummies, then the method (slot n at 8 + 4n). */
 class VtWindow54 {
+    IG_MWCC_VT_HEADER();
 public:
 #define D(n) virtual void d##n();
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14)

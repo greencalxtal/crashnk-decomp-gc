@@ -7,6 +7,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 void fn_1_4ABAC(void);
 void fn_1_1B1AB0(int, int);
@@ -20,6 +22,7 @@ extern int lbl_1_bss_53058;
 
 // Vtable view: 9 dummy slots, so slot 9 sits at vtable offset 0x2C.
 struct VtView9 {
+    IG_MWCC_VT_HEADER();
     virtual void d0();
     virtual void d1();
     virtual void d2();

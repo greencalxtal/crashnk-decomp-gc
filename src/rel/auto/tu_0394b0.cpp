@@ -6,11 +6,14 @@
 // EQUIVALENT, not matching (equivalents log): same calls and offsets as
 // build/GCNE7D/main_rel/asm/auto/tu_0394b0.s; only register allocation differs.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 
 #define P(p, o) (*(void**)((u8*)(p) + (o)))
 // vtable slot 0x1C (8 + 4 * 5 dummies): allocator method, this = o, size = sz.
 struct VAlloc {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04();
     virtual void* alloc(int sz);
 };

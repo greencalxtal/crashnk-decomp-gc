@@ -6,6 +6,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 void fn_1_20CBC(void* helper, void*);
 int fn_1_20EB0(void* helper);
@@ -13,6 +15,7 @@ int fn_1_20EB0(void* helper);
 
 // Dummy virtuals put call() at retail slot 0x14 (8 + 4 * 3).
 struct SelfVt {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2();
     virtual void call(int a, int b, int c);
 };

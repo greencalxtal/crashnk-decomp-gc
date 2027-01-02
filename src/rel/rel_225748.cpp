@@ -4,6 +4,8 @@
 // (stride 0xC) into the +0x90 object, then move that holder into
 // +0xC (addref new, release old).
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef signed long s32;
@@ -23,6 +25,7 @@ void fn_800590E4(void* p);
 }
 
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05(); virtual void d06(); virtual void d07();
     virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
     virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();

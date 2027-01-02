@@ -14,6 +14,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef unsigned long u32;
 typedef signed long s32;
@@ -37,6 +39,7 @@ struct SelfD5 {
 };
 
 struct OwnerV {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

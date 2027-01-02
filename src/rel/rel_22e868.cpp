@@ -3,12 +3,15 @@
 // call vtable slot +0x78, set +0x12 and clear +0x11; return the
 // float at +0x24.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef float f32;
 
 extern float lbl_1_rodata_17A28;
 
 struct RelVirt {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d04(); virtual void d08(); virtual void d0c();
     virtual void d10(); virtual void d14(); virtual void d18(); virtual void d1c();
     virtual void d20(); virtual void d24(); virtual void d28(); virtual void d2c();

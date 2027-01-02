@@ -3,10 +3,13 @@
 // with 0xC and, when that returns non-null, fills the returned object's
 // vtable and two words from the global at lbl_1_bss_84C0.
 
+#include "ig/ig_vtable_header.h"
+
 typedef signed long s32;
 typedef unsigned char u8;
 
 struct Getter {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

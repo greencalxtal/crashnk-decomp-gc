@@ -2,6 +2,7 @@
 // slots, notifying each owner (1 function, equivalent in
 // docs/EQUIVALENT.md).
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 // Reconstructed from the retail disassembly; every call's arguments were
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
@@ -11,6 +12,7 @@ extern void* lbl_80233B7C[0x40];
 }
 
 struct Ig8006Obj {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

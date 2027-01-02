@@ -1,5 +1,6 @@
 // ig unit .text 0x8004C1A4-0x8004C214: forwards self to the engine hook at lbl_80233B78, or fn_80073644 when it is unset.
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 #define VFN(p, off) (*(void**)(*(igU8**)(p) + (off)))
@@ -17,6 +18,7 @@ extern "C" void* lbl_80233850;
 
 // Dummy virtuals put call() at retail slot 0x10 (8 + 4 * 2).
 struct HookVt {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1();
     virtual void* call(void* self);
 };

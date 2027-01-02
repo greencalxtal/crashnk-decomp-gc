@@ -6,6 +6,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 void* fn_1_115BF0(void* object, char* self);
 
@@ -14,6 +16,7 @@ void* fn_1_115B9C(char* self);
 
 // vtable slot 0x1C (8 + 4 * 5 dummies): create.
 struct VCreate {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04();
     virtual void* create(int size);
 };
