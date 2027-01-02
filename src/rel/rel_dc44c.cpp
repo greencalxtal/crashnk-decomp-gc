@@ -63,9 +63,9 @@ Obj* fn_1_DC49C(Obj* self, short a) {
                 }
             }
         }
+        if (a > 0)
+            fn_80006E00(self);
     }
-    if (a > 0)
-        fn_80006E00(self);
     return self;
 }
 

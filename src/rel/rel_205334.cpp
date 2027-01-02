@@ -257,8 +257,9 @@ extern "C" void fn_1_205334(Self* arg0) {
     arg0->f3C = head38;
     arg0->f40 = head40;
     arg0->f44 = head40;
+    u8* rec;
     for (u32 i = 0; i < arg0->f24; i++) {
-        u8* rec = (u8*)arg0->arr28 + i * 0x4C;
+        rec = (u8*)arg0->arr28 + i * 0x4C;
         *(void**)(rec + 0) = arg0->f40;
         *(void**)(rec + 4) = head40;
         *(void***)((char*)arg0->f40 + 4) = (void**)rec;
