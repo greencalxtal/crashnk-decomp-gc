@@ -1,34 +1,66 @@
 // Engine unit .text 0x80148C68..0x80148D9C: event dispatch by id to on/off virtual handlers.
+// Vtable: 21 dummy slots put the handlers at 0x5C..0x78 (8 + 4 * n).
 #include "ig/ig_twins.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
-#define VFN(obj, off) ((*(void***)(obj))[(off) / 4])
 
 extern "C" igU32 lbl_80242718, lbl_8024271C, lbl_80242720, lbl_80242724;
 
+struct V {
+    virtual void d00();
+    virtual void d01();
+    virtual void d02();
+    virtual void d03();
+    virtual void d04();
+    virtual void d05();
+    virtual void d06();
+    virtual void d07();
+    virtual void d08();
+    virtual void d09();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void h5c();
+    virtual void h60();
+    virtual void h64();
+    virtual void h68();
+    virtual void h6c();
+    virtual void h70();
+    virtual void h74();
+    virtual void h78();
+};
+
 extern "C" void fn_80148C68(void* self, const void* ev) {
-    typedef void (*Handler)(void*);
     igU32 id = FLD(const igU32, ev, 0x8);
     igU8* data = FLD(igU8*, self, 0x8);
+    V* v = (V*)self;
     if (id == lbl_80242718) {
         if (data[0xC])
-            ((Handler)VFN(self, 0x5C))(self);
+            v->h5c();
         else
-            ((Handler)VFN(self, 0x60))(self);
+            v->h60();
     } else if (id == lbl_8024271C) {
         if (data[0xD])
-            ((Handler)VFN(self, 0x64))(self);
+            v->h64();
         else
-            ((Handler)VFN(self, 0x68))(self);
+            v->h68();
     } else if (id == lbl_80242720) {
         if (data[0xE])
-            ((Handler)VFN(self, 0x6C))(self);
+            v->h6c();
         else
-            ((Handler)VFN(self, 0x70))(self);
+            v->h70();
     } else if (id == lbl_80242724) {
         if (data[0xF])
-            ((Handler)VFN(self, 0x74))(self);
+            v->h74();
         else
-            ((Handler)VFN(self, 0x78))(self);
+            v->h78();
     }
 }

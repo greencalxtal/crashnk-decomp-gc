@@ -8,9 +8,23 @@
 
 extern "C" extern char lbl_1_bss_7178[];
 
+struct V {
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2c();
+    virtual void v30();
+    virtual int get(void* object);
+};
+
 extern "C" int fn_1_20EB0(char* self) {
     void* object = *(void**)self;
-    void* singleton = *(void**)lbl_1_bss_7178;
-    void* table = *(void**)((char*)singleton + 4);
-    return ((int (*)(void*, void*))((void**)table)[0x34 / 4])((char*)singleton + 4, object);
+    char* singleton = *(char**)lbl_1_bss_7178;
+    return ((V*)(singleton + 4))->get(object);
 }

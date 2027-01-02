@@ -50,7 +50,7 @@ struct Obj {
 };
 
 extern "C" {
-void* fn_1_227BD8(void* self, int flags);
+void* fn_1_227BD8(Obj* self, int flags);
 extern char lbl_1_data_1E2F8[];
 extern char lbl_80219D14[];
 extern char lbl_80218990[];
@@ -80,8 +80,7 @@ extern "C" void* fn_1_227B20() {
     return result;
 }
 
-extern "C" void* fn_1_227BD8(void* self_, int flags) {
-    Obj* self = (Obj*)self_;
+extern "C" void* fn_1_227BD8(Obj* self, int flags) {
     if (self != 0) {
         self->vt = lbl_1_data_329A8;
         if (&self->m40 != 0) {
