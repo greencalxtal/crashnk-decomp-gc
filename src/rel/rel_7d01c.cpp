@@ -13,14 +13,15 @@ void fn_1_13A368(char* destination, const char* format, int size);
 }
 
 extern "C" void fn_1_7D01C(char* self) {
+    int i;
     *(float*)(self + 0x4) = *(float*)(self + 0x6C);
     *(float*)(self + 0x8) = *(float*)(self + 0x70);
     *(float*)(self + 0xC) = *(float*)(self + 0x74);
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         *(unsigned char*)(self + 0x10 + i * 8) = 1;
         *(int*)(self + 0x14 + i * 8) = 0;
     }
-    for (int i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++) {
         *(unsigned char*)(self + 0x30 + i) = 0;
     }
     fn_1_13A368(self + 0x34, lbl_1_data_E9A8, 0x20);
