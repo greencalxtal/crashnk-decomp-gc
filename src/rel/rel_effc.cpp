@@ -21,7 +21,7 @@ extern "C" void fn_1_EFFC(char* self) {
         fn_1_F408(self);
     }
     int out1 = 0;
-    int out2 = 0;
+    unsigned int out2 = 0;
     char* entry = (char*)fn_1_E9F4(*(void**)(self + 0x4), &out1, &out2);
     if (entry != 0) {
         if (*(void**)(self + 0x8) == 0) {

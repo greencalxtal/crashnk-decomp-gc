@@ -42,9 +42,8 @@ igResult fn_8005BC74(void* list, void* value, igS32 start);
 }
 
 extern "C" void fn_80168A70(Node* self, void* arg) {
-    igS32 i;
     igS32 count = self->list2->count;
-    for (i = 0; i < count; i++) {
+    for (igS32 i = 0; i < count; i++) {
         Node* child = (Node*)self->list2->items[i];
         if (((SlotView*)child)->v50(arg)) {
             igS32 n = child->list2->count;
