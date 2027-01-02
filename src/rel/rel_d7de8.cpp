@@ -2,6 +2,20 @@
 // pair, release of the owned object at +0x10 (with its virtual slot 0x2C),
 // detach of the embedded handle at +4, optional free.
 
+// Vtable view: 9 dummy slots, so slot 9 sits at vtable offset 0x2C.
+struct VtView9 {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void slot(char* a);
+};
+
 extern "C" {
 extern char lbl_1_data_121C0[];
 void fn_1_13AE44(void*, int);
@@ -14,7 +28,7 @@ char* fn_1_D7DE8(char* self, short mode) {
         *(void**)(self + 4) = lbl_1_data_121C0 + 8;
         char* obj = *(char**)(self + 0x10);
         fn_1_13AE44(obj, -1);
-        (*(void (**)(void*, char*))(*(char**)*(void**)obj + 0x2C))(*(void**)obj, obj);
+        ((VtView9*)*(void**)obj)->slot(obj);
         fn_1_AE80C(self + 4, 0);
         if ((short)mode > 0)
             fn_80006E00(self);

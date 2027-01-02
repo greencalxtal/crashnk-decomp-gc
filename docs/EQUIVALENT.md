@@ -1125,7 +1125,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_d3228.cpp` | `fn_1_D3350` | 276 | 69.0 | projectile collision dispatch: same state switch (5 distance test, 3/4/0xE), manager dispatch with vtable slots 0x2C/0x30/0x34 and the fn_1_7C30C lookup, and the +0xD0 bit write after the fn_1_D0128 base; distance sum contracts into `fmadds`, 0x24 shorter overall |
 | `rel/rel_d3228.cpp` | `fn_1_D3464` | 160 | 83.4 | projectile collision dispatch: same state switch (5 distance test, 3/4/0xE), manager dispatch with vtable slots 0x2C/0x30/0x34 and the fn_1_7C30C lookup, and the +0xD0 bit write after the fn_1_D0128 base; distance sum contracts into `fmadds`, 0x24 shorter overall |
 | `rel/rel_169c94.cpp` | `fn_1_169C94` | 104 | 76.1 | same stores, three-float copy and id counter; mwcc reloads each float instead of holding them in f4/f3/f0 (load order and register choice differ) |
-| `rel/rel_3ba24.cpp` | `fn_1_3BA24` | 164 | 99.8 | same vtable slot 0x2C call, subsystem resets and conditional free; mwcc loads the vtable base into r5 then r12 where retail reuses r12 |
 | `rel/rel_938c.cpp` | `fn_1_938C` | 220 | 65.9 | same 0x80-slot loop (count re-read each pass, callback, three clears) and the same counter resets; only the register allocation differs |
 | `rel/rel_3ae2c.cpp` | `fn_1_3AE2C` | 264 | 72.4 | same 23 calls and 7 handler registrations with the same descriptors; mwcc rematerialises the descriptor base per call instead of keeping it in r31 (48 bytes longer) |
 | `rel/rel_2374e8.cpp` | `fn_1_2374E8` | 92 | 91.1 | same two vtable stores, fields and the 0x200/3/flag allocation; mwcc schedules the address materialisation and the call arguments differently |
@@ -1140,6 +1139,7 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_255ea8.cpp` | `fn_1_255EA8` | 156 | 67.2 | endian fix-up switch: same kind test and two callees; retail swaps through the float load/store pair, this swaps the bytes directly (0x84 vs 0x9C) |
 | `rel/rel_28a5c8.cpp` | `fn_1_28A5C8` | 180 | 56.7 | array teardown: same descending 0x10-stride loop, element release calls and count reset; the inlined destructor's repeated null guards are folded away (0x80 vs 0xB4) |
 | `rel/rel_d7de8.cpp` | `fn_1_D7DE8` | 148 | 99.7 | destructor: only the virtual-slot target register differs (retail loads `*(void**)obj` into r12, GC/2.7 into r5 then moves) |
+| `rel/rel_d53d8.cpp` | `fn_1_D53D8` | 148 | 99.7 | same destructor shape, same two-word register difference |
 | `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
 | `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
 | `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |
@@ -5493,6 +5493,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 78.9 | same calls and offsets; reloads self+0xF0 for each store, register handling around r7 differs |
 | `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_03979c.cpp` | `fn_1_397B0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
+| `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0398b8.cpp` | `fn_1_398B8` | 60 | 93.3 | retail reloads the object and the zero stores differently; same calls, offsets and stores, register allocation only |
 | `auto/tu_0398b8.cpp` | `fn_1_39948` | 2036 | 97.2 | the 0x34-case switch is written as grouped TWO/ONE macros; retail register assignment and reloads differ, same callees, argument order and offsets |
 | `auto/tu_0398b8.cpp` | `fn_1_3A13C` | 80 | 89.2 | retail keeps obj in r31 across both vtable calls; ours uses a different register set, same calls and offsets |
@@ -5714,7 +5715,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_0780b4.cpp` | `fn_1_780B4` | 1448 | 82.3 | retail word stores kept in retail order, register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
 | `auto/tu_078728.cpp` | `fn_1_78728` | 184 | 99.3 | retail int-to-float and float-to-int steps use lfd/fsubs/fctiwz, here plain casts (same values); register assignment differs; diffcheck same |
 | `auto/tu_07881c.cpp` | `fn_1_7881C` | 8 | 0.0 | retail tail-calls fn_1_78728 with b, mwcc emits bl; diffcheck same |
-| `auto/tu_07894c.cpp` | `fn_1_7894C` | 284 | 99.9 | register assignment and call scheduling differ from retail; diffcheck same |
 | `auto/tu_078a7c.cpp` | `fn_1_78A7C` | 500 | 67.9 | sqrt is sqrtf instead of the frsqrte refinement (last-bit differences possible), register assignment differs; diffcheck cannot run (paired-single prologue), checked by hand |
 | `auto/tu_078a7c.cpp` | `fn_1_78C70` | 72 | 63.1 | register assignment differs from retail; diffcheck same |
 | `auto/tu_078d00.cpp` | `fn_1_78D00` | 8 | 0.0 | retail tail-calls fn_1_78CC4 with b, mwcc emits bl; diffcheck same |
@@ -6424,7 +6424,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80044e38.cpp` | `fn_80044EA8` | 216 | 90.4 | inline destructor written as explicit calls; retail repeats the null test |
 | `ig/ig_800459b0.cpp` | `fn_800459B0` | 152 | 84.2 | register allocation and scheduling only; retail keeps the always-true buffer null test |
 | `ig/ig_80045b6c.cpp` | `fn_80045C24` | 188 | 89.3 | inline destructor written as explicit calls; retail repeats the null test |
-| `ig/ig_80045f2c.cpp` | `fn_80045F2C` | 108 | 99.6 | register allocation and scheduling only |
 | `ig/ig_80046fa0.cpp` | `fn_80046FA0` | 164 | 94.9 | register allocation and scheduling only |
 | `ig/ig_80046fa0.cpp` | `fn_8004710C` | 16 | 73.8 | retail converts to bool with subic/subfe; mwcc emits an equivalent sequence |
 | `ig/ig_80046fa0.cpp` | `fn_800472A4` | 176 | 96.4 | register allocation and scheduling only in the probe loop |
@@ -7922,6 +7921,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_800db0a0.cpp` | `fn_800DC824` | 820 | 79.9 | measured: 76 of 205 retail instructions equal, 79 differ in registers, 18 in operands, 21 in opcode, 4 extra, 11 missing; diffcheck same |
 | `ig/ig_800df2f4.cpp` | `fn_800DF2F4` | 1380 | 84.4 | same calls, loops and float math; virtuals go through an explicit vtable load instead of a C++ virtual call and the two format bitfield clears are one store; differences are register use (checked branch by branch against asm) |
 | `ig/ig_8004f6a8.cpp` | `fn_8004F6A8` | 128 | 99.7 | measured: 30 of 32 retail instructions equal, 2 differ in registers; diffcheck same |
+| `ig/ig_8004f7cc.cpp` | `fn_8004F7CC` | 120 | 99.7 | measured: 28 of 30 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_8004ea48.cpp` | `fn_8004EA48` | 200 | 62.7 | measured: 35 of 50 retail instructions equal, 2 differ in registers, 7 in operands, 1 in opcode, 5 extra, 5 missing; diffcheck same |
 | `ig/ig_8004ea48.cpp` | `fn_8004EB10` | 220 | 80.6 | measured: 42 of 55 retail instructions equal, 1 differ in registers, 7 in operands, 5 extra, 5 missing; diffcheck same |
 | `ig/ig_8004ea48.cpp` | `fn_8004EBEC` | 204 | 63.4 | measured: 35 of 51 retail instructions equal, 1 differ in registers, 8 in operands, 3 in opcode, 4 extra, 4 missing; diffcheck same |
@@ -8079,3 +8079,4 @@ near zero even for identical instruction sequences.
 | `auto/tu_2cab18.cpp` | `fn_1_2CBD30` | 1492 | 98.4 | measured: 304 of 373 retail instructions equal, 16 differ in registers, 50 in operands, 2 in opcode, 3 extra, 1 missing; diffcheck same |
 | `auto/tu_2cab18.cpp` | `fn_1_2CC304` | 2744 | 94.5 | measured: 505 of 686 retail instructions equal, 64 differ in registers, 90 in operands, 15 in opcode, 11 extra, 12 missing; diffcheck same |
 | `auto/tu_2d13c0.cpp` | `fn_1_2D13C0` | 3844 | 96.4 | qh_printafacet, compared case by case with the retail jump table: only register allocation, address recomputation and load order differ (inlined qh_projectdim3 and reverse vertex loop); calls, arguments and branches are the same |
+| `auto/tu_07894c.cpp` | `fn_1_7894C` | 284 | 100.0 | every instruction and call matches retail (vtable slot 0x2C through a dummy-virtual view, inlined); the only difference is the 2^52 magic of the u32 to f32 conversion: mwcc emits a unit-local 8-byte .rodata copy where retail reads the shared lbl_1_rodata_14950 (link does not match) |

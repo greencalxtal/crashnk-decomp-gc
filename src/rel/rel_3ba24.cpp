@@ -18,12 +18,25 @@ void fn_80006E00(void*);
 extern int lbl_1_bss_53058;
 }
 
+// Vtable view: 9 dummy slots, so slot 9 sits at vtable offset 0x2C.
+struct VtView9 {
+    virtual void d0();
+    virtual void d1();
+    virtual void d2();
+    virtual void d3();
+    virtual void d4();
+    virtual void d5();
+    virtual void d6();
+    virtual void d7();
+    virtual void d8();
+    virtual void slot(char* a);
+};
+
 extern "C" void* fn_1_3BA24(char** self, short mode) {
     if (self != 0) {
         fn_1_4ABAC();
         char* obj = *self;
-        void (*fn)(char*, char*) = *(void (**)(char*, char*))(*(char**)obj + 0x2C);
-        fn(obj, self[1]);
+        ((VtView9*)obj)->slot(self[1]);
         self[1] = 0;
         fn_1_1B1AB0(0, 1);
         fn_1_1D366C();
