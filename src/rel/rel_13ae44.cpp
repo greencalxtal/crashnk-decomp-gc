@@ -13,7 +13,12 @@ char* fn_1_13AE44(char* self, short flag) {
             fn_1_13A6D8(*(void**)node);
             char* next = *(char**)(node + 4);
             void* owner = *(void**)self;
-            (*(void (**)(void*, char*))(*(char**)owner + 0x2C))(owner, node);
+            struct VCall {  // slot 0x2C = 8 + 4 * 9 dummies
+                virtual void d08(); virtual void d0c(); virtual void d10(); virtual void d14();
+                virtual void d18(); virtual void d1c(); virtual void d20(); virtual void d24();
+                virtual void d28(); virtual void call(void* n);
+            };
+            ((VCall*)owner)->call(node);
             node = next;
         }
         if (flag > 0)

@@ -612,7 +612,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80098118.cpp` | `fn_80098194` | 108 | 99.6 | three forwarding methods of one object: same virtual slots (0x68/0x54), the same id reads (-1 when the sub-object is absent, reloaded after the virtual call) and the same `fn_800E8744(out, id, self+0x10)` argument order; GC/2.7 loads the vtable into r4 instead of reusing r12 and hoists the argument moves |
 | `ig/igA_800982C4.cpp` | `fn_800982C4` | 212 | 96.2 | 0x14-byte object factory: same `__nw__(0x14, 0)`, `__ct__8igObjectFv`, three vtable stores, default-slot read, refcount release at 0xC and `__dl__`; GC/2.7 drops the null test of the field address the retail destructor call emits and colours the value register differently |
 | `ig/igA_80098538.cpp` | `fn_80098538` | 220 | 93.2 | meta-field registration: same `fn_80056B18`/`fn_800566BC(meta, table+0x1C, 2)`/two `fn_80056674` calls/`fn_800575B0` lazy init/`fn_80056738(meta, table+0x38, +0x40, +0x48, index)`; the low score is register colouring only (retail table/meta/index/field in r30/r29/r28/r31, GC/2.7 in r31/r30/r28/r29) plus one rematerialised base |
-| `ig/igA_8009869C.cpp` | `fn_8009870C` | 96 | 99.6 | four accessors of the 0x14 word and the 0xC/0x10 pair (virtual slot 0x24C exchanges the pair); two words differ: GC/2.7 loads the vtable into r7 where retail reuses r12 |
 | `ig/igA_800989DC.cpp` | `fn_800989DC` | 180 | 76.3 | meta registration (same `fn_80056B18`/`fn_800566BC(meta, table+0x1C, 3)`/`fn_80031D30(f, table+0x6C)`/callback stores/`fn_80056738` group) plus a three-state machine calling virtual slots 0x88/0x54 and `fn_800972CC(self, arg)`; the same call multiset, the low score is one extra saved register (GC/2.7 saves r29 where retail saves r28) cascading through every operand |
 | `ig/igA_800989DC.cpp` | `fn_80098A90` | 260 | 93.4 | meta registration (same `fn_80056B18`/`fn_800566BC(meta, table+0x1C, 3)`/`fn_80031D30(f, table+0x6C)`/callback stores/`fn_80056738` group) plus a three-state machine calling virtual slots 0x88/0x54 and `fn_800972CC(self, arg)`; the same call multiset, the low score is one extra saved register (GC/2.7 saves r29 where retail saves r28) cascading through every operand |
 | `ig/igA_80098BB4.cpp` | `fn_80098BB4` | 160 | 82.2 | release of six references at 0x48..0x5C then clear, and `fn_80097578(self, 0, 0)`; same calls, one word longer (register colouring of the loop) |
@@ -1290,7 +1289,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_aed24.cpp` | `fn_1_AED24` | 140 | 88.7 | mode guard then self->0x10/8/0xC stores from the global object: same tests, field stores and 3/1 selection; GC/2.7 hoists the guard result differently (0x90 vs 0x8C) |
 | `rel/rel_9ef18.cpp` | `fn_1_9EF18` | 88 | 85.9 | refcounted release of +4 and clear: same test, count store, 0x7FFFFF mask and fn_800590E4; GC/2.7 merges the count read-back (0x54 vs 0x58) |
 | `rel/rel_42308.cpp` | `fn_1_42308` | 112 | 62.0 | two fn_1_800DC/fn_1_4BC60 table registrations: same calls, arguments and return 1; GC/2.7 rematerialises the lbl_1_data_5300 base after each call instead of holding it in r31 (0x80 vs 0x70) |
-| `rel/rel_13ae44.cpp` | `fn_1_13AE44` | 128 | 99.7 | deleting destructor over the self->4 list: same fn_1_13A6D8, vtable slot 0x2C and delete; two words differ |
 | `rel/rel_253160.cpp` | `fn_1_253160` | 132 | 18.1 | array scan returning the first non-zero vtable slot 0x34 result: same loop, bound and return; GC/2.7 saves the callee-saved registers with _savegpr_29 where retail stores them one by one (0x74 vs 0x84) |
 | `rel/rel_27180.cpp` | `fn_1_27180` | 160 | 80.2 | 0x44-byte state block copy into self->0x3A8 with the word override and valid byte: every store is present; GC/2.7 schedules the loads and stores in a different order |
 | `rel/rel_231134.cpp` | `fn_1_231134` | 164 | 76.2 | clamp to self->0x5C, scale by self->0x58 with the 0.95 bias, clamp to [1, self->0x60] and call fn_1_2AC15C: same tests and call; GC/2.7 folds the two clamps (0x94 vs 0xA4) |
@@ -1422,6 +1420,7 @@ retail hashes green.
 | `rel/equiv_294574.cpp` | `fn_1_294574` | 156 | 53.3 | element sweep with the stride from vtable +0x54; register colouring and loop shape differ |
 | `rel/equiv_1c99f4.cpp` | `fn_1_1C99F4` | 148 | 94.3 | element sweep from the same template as 2942c0; one branch word differs |
 | `rel/equiv_24bc4c.cpp` | `fn_1_24BC4C` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
+| `rel/equiv_2483c0.cpp` | `fn_1_2483C0` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
 | `rel/equiv_24a044.cpp` | `fn_1_24A044` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
 | `rel/equiv_24b9b0.cpp` | `fn_1_24B9B0` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
 | `rel/rel_1af214.cpp` | `fn_1_1AF214` | 348 | 90.7 | array-of-handles release loop (carved from tu_1af214): each entry releases +8/+4/+0 (count--, else vtable slot 8(x,-1) then fn_1_1B8E20) and clears them, then the array is released; GC/2.7 splits the three inlined release copies differently |
@@ -3106,7 +3105,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_258d58.cpp` | `fn_1_258FB4` | 80 | 99.5 | slot+0x8 on *(self+0x14) then clear; scheduling differs (W10 vendor) |
 | `rel/rel_258d58.cpp` | `fn_1_259004` | 108 | 91.9 | pair defaults from fn_1_258B84 holder+8 when +0x1C/+0x20 null; scheduling differs (W10 vendor) |
 | `rel/rel_258d58.cpp` | `fn_1_259070` | 40 | 72.3 | count of non-null bodies at +0x1C/+0x20; scheduling differs (W10 vendor) |
-| `rel/rel_255f44.cpp` | `fn_1_256054` | 184 | 99.8 | stream destructor: stamps 354B0/35400/3CF0, slot+0x8 close when +0x74 set, fn_1_236F64 free; scheduling differs (W10 vendor) |
 | `rel/rel_260124.cpp` | `fn_1_2601AC` | 48 | 48.3 | zero bytes +0/+1, rodata floats 1A2C0/1A2C4 at +4/+8/+0xC; scheduling differs (W10 vendor) |
 | `rel/rel_260124.cpp` | `fn_1_2601DC` | 312 | 80.9 | bundle build + fn_1_29F4AC(made-pairs,args,stack arg6) + fn_1_259434/fn_1_2593F8 copies; scheduling differs (W10 vendor) |
 | `rel/rel_262018.cpp` | `fn_1_262018` | 496 | 54.8 | 8-corner box expand: bit-selected corners through fn_1_2F1E90, reset to +/-lbl_1_bss_66B14 with ambient w, pair min/max sweep; loop form differs (W10 vendor) |
@@ -5650,6 +5648,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_02b954.cpp` | `fn_1_2BAA4` | 668 | 42.6 | record build: field-by-field copy and the switch layout differ from retail (audit: lbl_1_bss_27C0 load shape, li/cmpwi/addi values); diffcheck same on 10 of 16 trials |
 | `auto/tu_02b954.cpp` | `fn_1_2BD40` | 400 | 18.2 | retail dispatches through jumptable_1_data_36B0, mwcc emits a compare chain; diffcheck same on 9 of 16 trials |
 | `auto/tu_075954.cpp` | `fn_1_75954` | 260 | 99.8 | Equivalent: audit clean, see notes |
+| `auto/tu_075d08.cpp` | `fn_1_75D08` | 212 | 99.7 | Equivalent: same stores and table reads, loop unrolled differently, dead stores retained |
 | `auto/tu_075ac4.cpp` | `fn_1_75AC4` | 224 | 24.5 | Equivalent: retail jump table over the state value, ours range tests; same result for every input |
 | `auto/tu_075ac4.cpp` | `fn_1_75BA4` | 308 | 44.3 | Equivalent: retail jump table over state, ours compare chain; same result table from E614 |
 | `auto/tu_075ed8.cpp` | `fn_1_75ED8` | 896 | 64.4 | Equivalent: same table fills, loop bodies reordered (li alignment differs) |
@@ -6433,7 +6432,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80044d68.cpp` | `fn_80044D68` | 192 | 95.7 | register allocation and scheduling only |
 | `ig/ig_80044e38.cpp` | `fn_80044E38` | 112 | 84.8 | register allocation and scheduling only around the virtual getMeta call |
 | `ig/ig_80044e38.cpp` | `fn_80044EA8` | 216 | 90.4 | inline destructor written as explicit calls; retail repeats the null test |
-| `ig/ig_80045500.cpp` | `fn_80045500` | 112 | 99.6 | register allocation and scheduling only |
 | `ig/ig_800459b0.cpp` | `fn_800459B0` | 152 | 84.2 | register allocation and scheduling only; retail keeps the always-true buffer null test |
 | `ig/ig_80045b6c.cpp` | `fn_80045C24` | 188 | 89.3 | inline destructor written as explicit calls; retail repeats the null test |
 | `ig/ig_80045f2c.cpp` | `fn_80045F2C` | 108 | 99.6 | register allocation and scheduling only |

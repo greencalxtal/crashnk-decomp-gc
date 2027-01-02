@@ -80,7 +80,8 @@ extern "C" void* fn_1_256054(void* arg0_, s16 arg1) {
         if (temp != 0) {
             if (*(u8*)(arg0 + 0x74) != 0) {
                 if (temp != 0) {
-                    ((SlotOneFn*)(*(char**)temp))[2](temp, 1);
+                    struct VSlot { virtual void call(int one); };  // slot 0x08
+                    ((VSlot*)temp)->call(1);
                 }
             }
         }

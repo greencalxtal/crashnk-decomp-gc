@@ -46,8 +46,11 @@ void fn_1_75954(void* self) {
     o->f1c = fn_1_1798B0(reader, 6, 0);
 
     fn_1_179630(reader, -1);
-    void* obj = *(void**)reader;
-    void** vt = *(void***)obj;
-    ((void (*)(void*, void*))vt[11])(obj, reader);
+    struct VCall {
+        virtual void d08(); virtual void d0c(); virtual void d10(); virtual void d14();
+        virtual void d18(); virtual void d1c(); virtual void d20(); virtual void d24();
+        virtual void d28(); virtual void call(void* r);  // slot 0x2C
+    };
+    ((VCall*)*(void**)reader)->call(reader);
 }
 }
