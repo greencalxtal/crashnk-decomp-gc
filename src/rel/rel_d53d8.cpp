@@ -8,13 +8,20 @@ void fn_1_13AE44(void*, int);
 void fn_1_AE80C(void*, int);
 void fn_80006E00(void*);
 
+struct RelVObj {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+    virtual void v08();
+    virtual void release(char* x);
+};
+
 char* fn_1_D53D8(char* self, short mode) {
     if (self != 0) {
         *(void**)(self + 0xC) = lbl_1_data_121A4;
         *(void**)(self + 4) = lbl_1_data_121A4 + 8;
         char* obj = *(char**)(self + 0x10);
         fn_1_13AE44(obj, -1);
-        (*(void (**)(void*, char*))(*(char**)*(void**)obj + 0x2C))(*(void**)obj, obj);
+        ((RelVObj*)*(void**)obj)->release(obj);
         fn_1_AE80C(self + 4, 0);
         if ((short)mode > 0)
             fn_80006E00(self);
