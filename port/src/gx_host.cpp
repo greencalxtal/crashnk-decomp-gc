@@ -35,9 +35,11 @@ enum { INT_PE_TOKEN = 18, INT_PE_FINISH = 19 };
 
 #ifdef PORT_VGX
 extern "C" char __executable_start;
+extern "C" char _end;
 
 // GX registers keep 29 bits of an address. The game's memory is all below that
 // (the image is linked low and use_low_heap keeps malloc on the brk heap).
+static uintptr_t g_heap;
 // shortcut: identity mapping, Linux only; the Vita needs its 0x80000000 put back.
 static const uint8_t* resolve(uint32_t addr, uint32_t* to_end)
 {
@@ -46,7 +48,8 @@ static const uint8_t* resolve(uint32_t addr, uint32_t* to_end)
     // only if image plus heap ever span more than that.
     while (p < (uintptr_t)&__executable_start && p + 0x20000000 < end)
         p += 0x20000000;
-    if (p >= (uintptr_t)&__executable_start && p < end) {
+    // The brk heap starts some way past the image: nothing is mapped in between.
+    if (p >= (uintptr_t)&__executable_start && p < end && (p < (uintptr_t)&_end || p >= g_heap)) {
         *to_end = end - p;
         return (const uint8_t*)p;
     }
@@ -61,6 +64,7 @@ static const uint8_t* resolve(uint32_t addr, uint32_t* to_end)
 __attribute__((constructor)) static void use_low_heap()
 {
     mallopt(M_MMAP_MAX, 0);
+    g_heap = (uintptr_t)sbrk(0);
 }
 
 static void pe_finish() { g_finish = true; }

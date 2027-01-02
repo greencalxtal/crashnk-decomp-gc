@@ -10,7 +10,7 @@ struct BootInner {
     virtual void v08();
     virtual void v0c();
     virtual void v10();
-    virtual void v14();  // vtable +0x14
+    virtual void v14(void* stream);  // vtable +0x14
 };
 
 struct BootOuter {
@@ -19,6 +19,6 @@ struct BootOuter {
 };
 
 // const: the load is scheduled before the LR store, as in retail.
-extern "C" void fn_1_C0D8(const BootOuter* self) {
-    self->inner->v14();
+extern "C" void fn_1_C0D8(const BootOuter* self, void* stream) {
+    self->inner->v14(stream);
 }
