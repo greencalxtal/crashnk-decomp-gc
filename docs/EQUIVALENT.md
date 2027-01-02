@@ -687,7 +687,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_13aec4.cpp` | `fn_1_13AEC4` | 124 | 97.6 | same list unlink of the first matching key and release via slot 0x2C; register allocation differs |
 | `rel/rel_13b5b4.cpp` | `fn_1_13B5B4` | 124 | 62.7 | same name scan over the +8 table returning the +0x20 pointer; loop register allocation and scheduling differ |
 | `rel/rel_168a38.cpp` | `fn_1_168A38` | 100 | 97.0 | same move-to-tail of the current node, value store and counter bump; mwcc orders the reloads differently |
-| `rel/rel_16cd58.cpp` | `fn_1_16CD58` | 116 | 98.3 | same virtual destroy loop over the +0x30 array and count reset; register allocation differs |
 | `rel/rel_231290.cpp` | `fn_1_231290` | 96 | 92.5 | same key scan of 0x10-byte records with the -1 fallback and +0xC result; mwcc materialises the offset differently |
 | `rel/rel_23147c.cpp` | `fn_1_23147C` | 148 | 88.2 | same key scan then the per-record table index by another argument; register allocation differs |
 | `rel/rel_2348c8.cpp` | `fn_1_2348C8` | 112 | 92.9 | same ceil of the double constant driving +0x14 and the fractional part +0x18; constant load order differs |
@@ -712,9 +711,8 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_c68a0.cpp` | `fn_1_C68A0` | 204 | 78.1 | lazy inner object by the +0x40 kind (descriptors at data_11858 + 0/8/0x10) then the base update; same switch and calls, register allocation differs |
 | `rel/rel_c8c78.cpp` | `fn_1_C8C78` | 248 | 96.0 | id-change update: zero path refreshes with lbl_1_rodata_15498 and 6C160(3), nonzero path looks up fn_1_E82DC and copies its floats with 6C160(0); same calls and stores, address registers differ |
 | `rel/rel_bd5e8.cpp` | `fn_1_BD5E8` | 172 | 75.1 | bit write gated by the (-x)&~x >> 31 predicate, kept exactly as retail computes it; same cursor test and set/clear stores, scheduling differs (fn_1_BD694 99.5) |
-| `rel/rel_dc44c.cpp` | `fn_1_DC44C` | 80 | 99.2 | vtable +0x34 call with 0 and the +0xD0 clear when the id matches; one register differs |
-| `rel/rel_dc44c.cpp` | `fn_1_DC49C` | 124 | 99.8 | four-step destructor chain at +4 and fn_80006E00 for a positive short argument; one word differs |
-| `rel/rel_dc44c.cpp` | `fn_1_DC518` | 60 | 98.3 | forwards +0x1C to vtable +0x30 of the second object and returns 1; one word differs |
+| `rel/rel_dc44c.cpp` | `fn_1_DC44C` | 80 | 99.2 | measured: 18 of 20 retail instructions equal, 2 differ in registers; diffcheck same |
+| `rel/rel_dc44c.cpp` | `fn_1_DC518` | 60 | 98.3 | measured: 11 of 15 retail instructions equal, 4 differ in registers; diffcheck same |
 | `rel/rel_dfdd8.cpp` | `fn_1_DFDD8` | 272 | 64.4 | spawn path: virtual +0x30 check, +0x34 reset, +0x7C guard, vtable +0x1C allocation, vtable chain stores, fn_1_1698D0, counter bump and fn_1_27E48; same calls and arguments, the saved-register set differs (0x114 vs 0x110) |
 | `rel/rel_bec00.cpp` | `fn_1_BEC00` | 200 | 96.0 | two bit-stream reads into +0x70/+0x71; same cursor test, shift and predicate, the local helper is a call rather than inlined (0x118 vs 0x110) |
 | `rel/rel_bec00.cpp` | `fn_1_BECC8` | 72 | 88.6 | copies +0xB4/+0xB5 into +0x70/+0x71 after fn_1_B734C; one register differs |
@@ -1966,7 +1964,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e1c2c.cpp` | `fn_1_1E1C88` | 436 | 86.1 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
 
 
-| `rel/rel_1e24e8.cpp` | `fn_1_1E26A8` | 264 | 98.1 | instantiate: same allocation, vtable/member stores, context read and release chain; GC/2.7 omits retail's nested per-level null re-tests in the destructor chain (W5 vendor) |
 
 
 
@@ -2309,7 +2306,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2038bc.cpp` | `fn_1_203E28` | 3980 | 92.3 | creation + byte-swap rebuild + teardown: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_204db4.cpp` | `fn_1_204DB4` | 232 | 98.2 | creation + byte-swap rebuild + teardown: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_204ef8.cpp` | `fn_1_204EF8` | 1084 | 91.0 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
-| `rel/rel_205334.cpp` | `fn_1_205334` | 92 | 98.0 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205390.cpp` | `fn_1_205390` | 120 | 97.0 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205430.cpp` | `fn_1_205430` | 788 | 89.2 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_205744.cpp` | `fn_1_205744` | 396 | 92.5 | setup + list linking + gated update: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
