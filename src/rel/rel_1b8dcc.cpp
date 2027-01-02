@@ -14,9 +14,21 @@ char* fn_1_136A10(char* arg, int mode);
 void fn_1_1B8DCC(char* self);
 }
 
-typedef void (*MethodFn)(char*, char*);
+// Manager vtable: 9 dummies (0x08..0x28), slot 0x2C is forward(self).
+struct Manager {
+    virtual void d08();
+    virtual void d0C();
+    virtual void d10();
+    virtual void d14();
+    virtual void d18();
+    virtual void d1C();
+    virtual void d20();
+    virtual void d24();
+    virtual void d28();
+    virtual void forward(char* self);
+};
 
 void fn_1_1B8DCC(char* self) {
-    char* manager = fn_1_136A10(*(char**)(lbl_1_bss_730 + 0x54), 0);
-    (*(MethodFn*)((char*)*(void**)manager + 0x2C))(manager, self);
+    Manager* manager = (Manager*)fn_1_136A10(*(char**)(lbl_1_bss_730 + 0x54), 0);
+    manager->forward(self);
 }
