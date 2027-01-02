@@ -13,7 +13,10 @@ extern char lbl_1_data_3565C[];
 extern char lbl_1_data_35668[];
 extern char lbl_1_data_3CF0[];
 
-typedef void (*SlotOneFn)(void* self, int one);
+// Vtable view: no dummy slots, so slot 0 sits at vtable offset 0x8.
+struct VtView0 {
+    virtual void slot(int one);
+};
 
 extern "C" {
 void* fn_1_2591C8(void* arg0, s16 arg1);
@@ -26,7 +29,7 @@ extern "C" void* fn_1_2591C8(void* arg0_, s16 arg1) {
         *(void**)(arg0 + 0) = lbl_1_data_3565C;
         if (*(void**)(arg0 + 8) != 0) {
             char* obj = *(char**)(arg0 + 8);
-            ((SlotOneFn*)(*(char**)obj))[2](obj, 1);
+            ((VtView0*)obj)->slot(1);
         }
         if (arg0 != 0) {
             *(void**)(arg0 + 0) = lbl_1_data_35668;
@@ -37,9 +40,9 @@ extern "C" void* fn_1_2591C8(void* arg0_, s16 arg1) {
                 }
             }
         }
-    }
-    if (arg1 > 0) {
-        fn_1_236F64(arg0_, *(void**)(arg0 + 4), 0xB);
+        if (arg1 > 0) {
+            fn_1_236F64(arg0_, *(void**)(arg0 + 4), 0xB);
+        }
     }
     return arg0_;
 }
