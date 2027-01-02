@@ -2,8 +2,6 @@
 // helper at +0x14, and when it reports state 3, hand its value to the object's
 // vtable slot 0x14 as a by-address argument.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md).
-//
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
