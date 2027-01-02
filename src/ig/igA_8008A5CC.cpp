@@ -35,19 +35,20 @@ extern "C" void fn_8008A5CC() {
     fn_800566BC(meta, base + 0x0C, 6);
 
     void* field = fn_80056674(meta, n + 1);
-    igF32 v[4];
-    v[0] = lbl_801E6ED8;
-    v[1] = lbl_801E6ED8;
-    v[2] = lbl_801E6ED8;
-    v[3] = lbl_801E6EDC;
-    fn_800AEF1C(field, v);
+    igF32 v1[4];
+    v1[0] = lbl_801E6ED8;
+    v1[1] = lbl_801E6ED8;
+    v1[2] = lbl_801E6ED8;
+    v1[3] = lbl_801E6EDC;
+    fn_800AEF1C(field, v1);
 
     field = fn_80056674(meta, n + 2);
-    v[0] = lbl_801E6ED8;
-    v[1] = lbl_801E6ED8;
-    v[2] = lbl_801E6ED8;
-    v[3] = lbl_801E6ED8;
-    fn_800AEF1C(field, v);
+    igF32 v2[4];
+    v2[0] = lbl_801E6ED8;
+    v2[1] = lbl_801E6ED8;
+    v2[2] = lbl_801E6ED8;
+    v2[3] = lbl_801E6ED8;
+    fn_800AEF1C(field, v2);
 
     field = fn_80056674(meta, n + 3);
     fn_8002C934(field, lbl_801E6EE0);

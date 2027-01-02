@@ -448,7 +448,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80088EC4.cpp` | `fn_80088EC4` | 68 | 98.82 | two-flag lazy-init guard: one word differs in the second flag test (`lbzu` vs reload) |
 | `ig/igA_80088EC4.cpp` | `fn_80088F08` | 92 | 99.57 | teardown: one word differs in register choice around the type-check call |
 | `ig/igA_800890A8.cpp` | `fn_80089110` | 44 | 97.73 | angle to byte: same float multiply and `fctiwz`, one word differs in the stack store of the converted value |
-| `ig/igA_8008A5CC.cpp` | `fn_8008A5CC` | 276 | 99.84 | six-field registration: one word differs in the vector default store order |
 | `ig/igA_8008AACC.cpp` | `fn_8008AAF8` | 64 | 99.38 | vtable read stored to +0x1C: one word differs in the reload of the stored pointer |
 | `ig/igA_8008AB80.cpp` | `fn_8008AB80` | 64 | 86.38 | vector copy into +0x0C then refresh call: same loads/stores/call, retail interleaves each load with its store, GC/2.7 groups them |
 | `ig/igA_8008AE10.cpp` | `fn_8008AF34` | 108 | 89.93 | vtable byte reader: same call and four stores; retail passes the four stack byte slots in reverse address order, GC/2.7 assigns different slots |
@@ -703,7 +702,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_22078.cpp` | `fn_1_22078` | 140 | 83.7 | same 0x28-entry clear, two counters and 0x1B-entry float fill from four constants; loop induction and register order differ |
 | `rel/rel_27e48.cpp` | `fn_1_27E48` | 140 | 94.0 | same manager fetch, 0x20-byte create via slot 0x1C, optional fill and hand-off; vtable call registers differ |
 | `rel/rel_4c518.cpp` | `fn_1_4C518` | 140 | 64.4 | same engine/state comparison and 3/7 dispatch with the 7-vs-3 special case; branch order and register allocation differ |
-| `rel/rel_6c6bc.cpp` | `fn_1_6C6BC` | 152 | 99.6 | same signed compare, slot-0x14 switch and restore/commit of the 0x1C..0x1E state; three words differ around the call |
 | `rel/rel_aaac0.cpp` | `fn_1_AAAC0` | 124 | 98.5 | same strcmp scan of 0xCC-byte records returning the index or -1; register allocation differs |
 | `rel/rel_ae560.cpp` | `fn_1_AE560` | 140 | 99.4 | same 0x1D-entry name scan, 0x12 fallback and -1 default; only the tail branch layout differs |
 | `rel/rel_aedb0.cpp` | `fn_1_AEDB0` | 152 | 78.3 | same mode guard, frame stamp and 3/1/0 state select; branch layout and register allocation differ |
@@ -5603,7 +5601,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_06c918.cpp` | `fn_1_6C918` | 380 | 53.6 | mwcc keeps self in r31 and the table base in r30, retail is the other way round (register allocation only, same calls and order) |
 | `auto/tu_06c918.cpp` | `fn_1_6CA94` | 3024 | 61.9 | mwcc register allocation differs and retail shares code layout the C does not (self/flag/again in other registers); same switch table (r7 + 1, 0..17), calls and stores; the four tick loops are helpers |
 | `auto/tu_0768dc.cpp` | `fn_1_768E8` | 512 | 77.2 | argument materialisation order for the iterator call (retail loads 0xFF before 4); the clamp is scheduled differently |
-| `auto/tu_076b60.cpp` | `fn_1_76B60` | 176 | 99.8 | three vtable stores to the same slot are scheduled differently (99.8 %) |
 | `auto/tu_077200.cpp` | `fn_1_77200` | 96 | 83.2 | the field stores are ordered and scheduled differently from retail (83 %) |
 | `auto/tu_07791c.cpp` | `fn_1_7791C` | 8 | 0.0 | retail is a tail jump (b); C emits a call and return (0 %) |
 | `auto/tu_077a4c.cpp` | `fn_1_77A4C` | 244 | 96.2 | scheduling of the float reads and the cvt calls differs from retail (96 %) |
@@ -5666,7 +5663,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_02b954.cpp` | `fn_1_2BAA4` | 668 | 42.6 | record build: field-by-field copy and the switch layout differ from retail (audit: lbl_1_bss_27C0 load shape, li/cmpwi/addi values); diffcheck same on 10 of 16 trials |
 | `auto/tu_02b954.cpp` | `fn_1_2BD40` | 400 | 18.2 | retail dispatches through jumptable_1_data_36B0, mwcc emits a compare chain; diffcheck same on 9 of 16 trials |
 | `auto/tu_075954.cpp` | `fn_1_75954` | 260 | 99.8 | Equivalent: audit clean, see notes |
-| `auto/tu_075d08.cpp` | `fn_1_75D08` | 212 | 99.7 | Equivalent: same stores and table reads, loop unrolled differently, dead stores retained |
 | `auto/tu_075ac4.cpp` | `fn_1_75AC4` | 224 | 24.5 | Equivalent: retail jump table over the state value, ours range tests; same result for every input |
 | `auto/tu_075ac4.cpp` | `fn_1_75BA4` | 308 | 44.3 | Equivalent: retail jump table over state, ours compare chain; same result table from E614 |
 | `auto/tu_075ed8.cpp` | `fn_1_75ED8` | 896 | 64.4 | Equivalent: same table fills, loop bodies reordered (li alignment differs) |
