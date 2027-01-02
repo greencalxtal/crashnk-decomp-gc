@@ -6,7 +6,6 @@
 
 #include "ig/ig_object.h"
 
-#define VT(obj) (*(void***)(obj))
 
 extern "C" {
 extern igS8 lbl_802392F1;
@@ -25,8 +24,18 @@ extern "C" void fn_80088EC4() {
         lbl_802392F0 = 1;
 }
 
+// Vptr at +0; meta() is the slot at +0x4C (index 17).
+struct IgA88F08 {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
+    virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();
+    virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16();
+    virtual void* meta();
+};
+
 extern "C" void fn_80088F08(void* self) {
-    void* meta = ((void* (*)(void*))VT(self)[0x4C / 4])(self);
+    void* meta = ((IgA88F08*)self)->meta();
     if (fn_8005645C(meta, 1) == 0)
         lbl_802392F8 = 0;
     fn_80058A5C(self);
