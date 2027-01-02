@@ -193,7 +193,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80058D94.cpp` | `fn_80058D94` | 492 | 80.6 | two field registrations (name intern, string release, field setup); same call sequence and table offsets, register colouring differs |
 | `ig/igMeta_80052DFC.cpp` | `fn_80052DFC` | 136 | 70.0 | element-count growth for a serialized slot; same stride call, rounded-up divide and fn_80053480 call, GC/2.7 colours the meta and size differently |
 | `ig/igMeta_80052F8C.cpp` | `fn_80052F8C` | 196 | 93.7 | release walk over the array of a serialized slot; same guard, count and per-element release, one register choice differs |
-| `ig/igMeta_80054B30.cpp` | `fn_80054B30` | 220 | 98.1 | name intern, string-ref store/release and three field stores; same calls, register choice differs |
 | `ig/igMeta_80054C0C.cpp` | `fn_80054C0C` | 144 | 84.3 | element buffer sizing from the owner's stride; same two paths and calls, GC/2.7 keeps the buffer in a register where retail reloads it |
 | `ig/igMeta_8005A8D8.cpp` | `fn_8005A8D8` | 192 | 79.7 | addRef/release pair around the out-slot assignment; same sequence, GC/2.7 colours the object and the stored pointer differently |
 | `ig/igMeta_8005A998.cpp` | `fn_8005A998` | 188 | 79.2 | the converted-object variant of fn_8005A8D8; same sequence and the same register-colouring difference |
@@ -1568,7 +1567,6 @@ batch above (`nm -u` equals each retail object's undefined set plus only
 | `rel/rel_5feec.cpp` | `fn_1_606D0` | 1436 | 63.3 | same two-widget lean update with the 0.5 threshold hysteresis; the paired-single vector code is written as scalar C |
 | `rel/rel_5feec.cpp` | `fn_1_60C6C` | 728 | 54.5 | same lean fraction and fn_1_1DE3EC submit; the widget direction mix is scheduled differently |
 | `rel/rel_1a12e4.cpp` | `fn_1_1A12E4` | 268 | 89.3 | holder destructor: same vtable installs, element walk with `fn_1_1A0F44` and kind switch; the inlined double null test and the `_savegpr_28` frame shape differ |
-| `rel/rel_1ca3d4.cpp` | `fn_1_1CA3D4` | 236 | 98.8 | container destructor: same release loops and `fn_1_1CB97C`/`fn_1_1CC97C` destroys; the element pointer is reloaded once more than retail |
 | `rel/rel_1d4600.cpp` | `fn_1_1D4600` | 104 | 70.9 | boot helper: same `fn_1_136A10` fetch, vtable +0x2C call and three-word clear; the vtable call is a C function pointer instead of retail's `mtctr` sequence |
 | `rel/rel_59b08.cpp` | `fn_1_59B08` | 88 | 12.3 | index-to-mode map: same 27-entry result table (read from the retail jump table), written as a byte array instead of code-label jump table entries |
 | `rel/rel_106ec.cpp` | `fn_1_106EC` | 80 | 23.7 | per-index float store with the 0.99 clamp: same two stores and table base; GC/2.7 folds the address computation before the branch where retail repeats it in both arms |
@@ -1808,7 +1806,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 98.9 | manual destroy chain (vtable walk-down, RefT releases, StrDeep via fn_1_19FE2C, conditional free): same stores and calls; GC/2.7 lays the member-release tails out differently (fn_1_1DAC78 itself matches) (W3 vendor) |
 | `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 67.6 | meta field setup: same calls and arguments; GC/2.7 rematerialises the string-table base at each use where retail holds it in r31 and does not re-set the unused fn_80048270 argument (the fields-init class) (W3 vendor) |
 | `rel/rel_1db8ec.cpp` | `fn_1_X001DB8EC` | 168 | 77.7 | vvCarSmoke meta field setup: same calls, kind/flag stores and field naming; GC/2.7 rematerialises the string-table base where retail holds it in r31 (the fields-init class) (W3 vendor) |
-| `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 98.1 | vvWRippleStorage instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
 | `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 98.3 | vvWRippleStorage meta field setup: same calls, float defaults and lazy pooled values; GC/2.7 keys three words differently around the field setters (W3 vendor) |
 | `rel/rel_1de550.cpp` | `fn_1_1DE550` | 140 | 73.8 | static initializer: float limits, three chained vtable stores and __register_global_object; GC/2.7 schedules the address materialisations differently (the equiv-twin sinit class) (W3 vendor) |
 | `rel/rel_1e00f0.cpp` | `fn_1_1E00F0` | 372 | 94.4 | vvAlphaInterpolator meta field setup: same calls, pooled values, handler store and float defaults; GC/2.7 rematerialises the string-table base (the fields-init class) (W3 vendor) |

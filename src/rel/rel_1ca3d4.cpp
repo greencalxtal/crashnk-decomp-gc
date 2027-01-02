@@ -14,18 +14,21 @@ extern void fn_80006E00(void*);
 
 extern "C" void* fn_1_1CA3D4(char* self, int flag) {
     if (self != 0) {
+        void* object;
+        void* element;
+        int i;
         fn_1_1B8E20(*(void**)(self + 0x24));
-        for (int i = 0; i < *(int*)(self + 0x1C); i++) {
-            void* element = ((void**)*(void**)(self + 0x18))[i];
+        for (i = 0; i < *(int*)(self + 0x1C); i++) {
+            element = ((void**)*(void**)(self + 0x18))[i];
             fn_1_1CB97C(element, -1);
             fn_1_1B8E20(element);
         }
         fn_1_1B8E20(*(void**)(self + 0x18));
-        for (int i = 0; i < *(int*)(self + 0x30); i++)
+        for (i = 0; i < *(int*)(self + 0x30); i++)
             fn_1_1B8E20(((void**)*(void**)(self + 0x2C))[i]);
         fn_1_1B8E20(*(void**)(self + 0x2C));
         fn_1_1B8E20(*(void**)(self + 0x38));
-        void* object = *(void**)(self + 0x3C);
+        object = *(void**)(self + 0x3C);
         fn_1_1CC97C(object, -1);
         fn_1_1B8E20(object);
         if ((short)flag > 0)
