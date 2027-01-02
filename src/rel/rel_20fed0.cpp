@@ -30,7 +30,8 @@ extern "C" void fn_1_20FED0() {
     // fn_1_20FC5C returns u32; only its address is stored here.
     *(void (**)())((u8*)f + 0x34) = fn_1_20FC5C;
     fn_80056738(m, str + 0x378, str + 0x388, str + 0x398, base);
+    void (*fp)() = fn_1_20FFCC;
     u8* cur = (u8*)meta(lbl_1_bss_5D3F4);
-    *(void (**)())(cur + 0x3C) = fn_1_20FFCC;
+    *(void (**)())(cur + 0x3C) = fp;
     fn_80056B24(fn_1_210038);
 }

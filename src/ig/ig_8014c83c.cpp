@@ -30,11 +30,11 @@ extern "C" void* fn_8014C83C() {
     void* result = *(void**)((char*)obj + lbl_802329D0->_390);
     if (obj) {
         *(void**)obj = lbl_80220298;
-        if ((char*)obj + 0x14 != 0)
+        if ((unsigned)obj + 0x14 != 0)
             releaseRef(*(void**)((char*)obj + 0x14));
-        if ((char*)obj + 0x10 != 0)
+        if ((unsigned)obj + 0x10 != 0)
             releaseRef(*(void**)((char*)obj + 0x10));
-        if ((char*)obj + 0xC != 0)
+        if ((unsigned)obj + 0xC != 0)
             releaseRef(*(void**)((char*)obj + 0xC));
         __dl__8igObjectFPv(obj);
     }
