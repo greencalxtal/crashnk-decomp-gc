@@ -22,11 +22,21 @@ void fn_800A21B8(void* obj, void* item);
 void fn_800590E4(void* p);
 }
 
+struct V {
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05(); virtual void d06(); virtual void d07();
+    virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
+    virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
+    virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
+    virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39();
+    virtual u32 get(void* a);  // slot 0xA8
+};
+
 extern "C" void fn_1_225748(void* arg0, u8 arg1) {
     char* p = (char*)arg0;
+    RefObj* temp;
     *(u32*)(p + 0x88) = 0;
     if (arg1 != 0 && *(u8*)(p + 0x80) != 0) {
-        *(u32*)(p + 0x88) = ((u32 (**)(void*, void*))*(void**)arg0)[0xA8 / 4](arg0, *(void**)(p + 0x8C));
+        *(u32*)(p + 0x88) = ((V*)arg0)->get(*(void**)(p + 0x8C));
     }
     *(u32*)(p + 0x3C) = 1;
     fn_1_1F8484(arg0, arg1);
@@ -36,7 +46,7 @@ extern "C" void fn_1_225748(void* arg0, u8 arg1) {
     for (s32 i = 0; i < count; i++) {
         fn_800A21B8(*(void**)(p + 0x90), *(char**)((char*)*(void**)(p + 0x84) + 0x10) + i * 0xC);
     }
-    RefObj* temp = *(RefObj**)(p + 0x90);
+    temp = *(RefObj**)(p + 0x90);
     if (temp != 0) {
         temp->refs++;
     }

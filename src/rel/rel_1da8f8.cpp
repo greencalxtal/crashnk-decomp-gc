@@ -1,8 +1,6 @@
 // REL unit .text 0x1DA8F8..0x1DAA48 (inside auto/tu_1da230): reserve capacity
 // in a vector of 16-byte elements.
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md).
-//
 // vector {cap, size, begin} at self+0/+4/+8. If n <= cap nothing happens; if
 // n > 0x0FFFFFFF the length-error message goes to stderr (&__files[2]) and
 // abort() runs. Otherwise a temporary vector takes a fresh fn_1_236CD0(n*16,
@@ -46,26 +44,26 @@ extern "C" void fn_1_1DA8F8(Vec4Array* self, u32 n) {
     tmp.begin = 0;
     tmp.begin = (Vec4*)fn_1_236CD0(n * 16, 0xE);
     tmp.cap = n;
+    Vec4* dst = tmp.begin;
     Vec4* src = self->begin;
     Vec4* end = src + self->size;
-    Vec4* dst = tmp.begin;
     while (src < end) {
         if (dst)
             *dst = *src;
-        dst++;
         src++;
+        dst++;
         tmp.size++;
     }
     if (&tmp != self) {
-        u32 cap = self->cap;
-        self->cap = tmp.cap;
-        tmp.cap = cap;
-        u32 size = self->size;
-        self->size = tmp.size;
-        tmp.size = size;
-        Vec4* begin = self->begin;
-        self->begin = tmp.begin;
-        tmp.begin = begin;
+        u32 cap = tmp.cap;
+        tmp.cap = self->cap;
+        self->cap = cap;
+        Vec4* begin = tmp.begin;
+        tmp.begin = self->begin;
+        self->begin = begin;
+        u32 size = tmp.size;
+        tmp.size = self->size;
+        self->size = size;
     }
     fn_1_1DAAA8(&tmp);
     if (tmp.begin)

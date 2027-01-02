@@ -15,12 +15,15 @@
 extern "C" {
 extern void* lbl_1_bss_7178;
 
-typedef int (*Slot)(void*, void*);
+// Slot 0x10 = 8 + 4*2: two dummies, then get.
+struct V {
+    virtual void d00();
+    virtual void d01();
+    virtual int get(void* a);
+};
 
 int fn_1_20E74(void* self) {
-    char* obj = (char*)lbl_1_bss_7178;
-    char* vt = (char*)*(void**)(obj + 4);
-    Slot slot = (Slot)*(void**)(vt + 0x10);
-    return slot(obj + 4, *(void**)self);
+    V* obj = (V*)((char*)lbl_1_bss_7178 + 4);
+    return obj->get(*(void**)self);
 }
 }
