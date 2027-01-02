@@ -66,9 +66,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_55178.cpp` | `fn_80055178` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
 | `ig/igA_55178.cpp` | `fn_800551A0` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
 | `ig/igA_55178.cpp` | `fn_800551C8` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
-| `ig/igA_557E8.cpp` | `fn_800557E8` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
-| `ig/igA_557E8.cpp` | `fn_80055810` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
-| `ig/igA_557E8.cpp` | `fn_80055838` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
 | `ig/igA_5695C.cpp` | `fn_80056984` | 28 | 41.4 | same two loads and null check, different schedule |
 | `ig/igDirEntry_bab8.cpp` | `fn_8005BAB8` | 248 | 96.6 | same release loop, clear loop, capacity clamp and memset; GC/2.7 colours the count and loop index the other way round (r30/r29 vs retail r29/r30) |
 | `ig/igMeta_80020084.cpp` | `fn_80020084` | 240 | 94.9 | instance creation + delete of a 0x18-byte class with two igRef fields: the instruction sequence is exact (constructor, destructor with both releases) but the class vtable is an unnamed retail symbol (`lbl_801F1054`), and a C++ class can only reference its own `__vt__` |
@@ -1439,7 +1436,6 @@ retail hashes green.
 | `rel/rel_5d5a8.cpp` | `fn_1_5D5A8` | 288 | 88.9 | same enum switch (case table from the retail jump-table relocations), visibility flag, widget hide and four updater calls; mwcc lays the switch and the flag tests out differently |
 | `rel/rel_4ed10.cpp` | `fn_1_4ED10` | 16 | 68.8 | element accessor: mwcc folds the +0x20 field into the index register (`addi r0,r4,0x20; lwzx r3,r3,r0`); retail adds the scaled index to the base and uses `lwz 0x20(r3)` |
 | `rel/rel_4edd8.cpp` | `fn_1_4EDD8` | 16 | 68.8 | the same 0x14-byte element accessor with field +0x2C: the same index fold |
-| `rel/rel_138e14.cpp` | `fn_1_138E14` | 80 | 99.2 | creates the default object through fn_8006666C and calls vtable slot 0x50 on a stack temporary; GC/2.7 colours the temporary, the object and the vtable chain differently (12/20 words) |
 | `rel/rel_1b8d78.cpp` | `fn_1_1B8D78` | 84 | 99.5 | fetches the manager at lbl_1_bss_730+0x54 and calls its virtual slot 0x1C; two words differ in the vtable load chain |
 | `rel/rel_97ce0.cpp` | `fn_1_97CE0` | 116 | 28.8 | measured: 11 of 29 retail instructions equal, 11 differ in registers, 6 in opcode, 1 extra, 1 missing; diffcheck same |
 | `rel/rel_13b864.cpp` | `fn_1_13B864` | 124 | 99.7 | vtable dispatch loop over the object array: two words differ in the vtable slot load and the argument setup |
@@ -2136,7 +2132,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_17a924.cpp` | `fn_1_17AA94` | 344 | 90.6 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_17ad7c.cpp` | `fn_1_17ADBC` | 68 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_17b248.cpp` | `fn_1_17B248` | 408 | 97.9 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
-| `rel/rel_17b69c.cpp` | `fn_1_17B69C` | 64 | 99.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_17c928.cpp` | `fn_1_17C9DC` | 532 | 98.6 | instantiate: same size/calls; deep-string release register choice (the StrDeep fold class, cf. rel_1db530) (W5 rel-audio) |
 | `rel/rel_17cdc8.cpp` | `fn_1_17CDC8` | 396 | 92.0 | field setup + instantiate: same calls/stores; fields-init base rematerialisation and StrDeep register choice (W5 rel-audio) |
 | `rel/rel_17d038.cpp` | `fn_1_17D038` | 628 | 87.9 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
@@ -6057,7 +6052,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800f9f40.cpp` | `fn_800FA0E8` | 332 | 53.5 | inline bit set resize; register allocation and loop form |
 | `ig/ig_800f9f40.cpp` | `fn_800FA234` | 208 | 49.6 | inline bit set store; register allocation |
 | `ig/ig_800fa5a8.cpp` | `fn_800FA5A8` | 604 | 86.0 | retail class destructor chain keeps null checks |
-| `ig/ig_800faab8.cpp` | `fn_800FAAF8` | 180 | 99.3 | register allocation |
 | `ig/ig_800fabac.cpp` | `fn_800FABAC` | 492 | 73.5 | inline accessors; register allocation |
 | `ig/ig_800fad98.cpp` | `fn_800FAD98` | 780 | 72.7 | retail smart pointer temporaries and inline helpers |
 | `ig/ig_800fb190.cpp` | `fn_800FB190` | 236 | 87.4 | smart pointer temporaries; register allocation |
