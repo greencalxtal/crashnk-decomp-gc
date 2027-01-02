@@ -448,7 +448,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80088EC4.cpp` | `fn_80088EC4` | 68 | 98.82 | two-flag lazy-init guard: one word differs in the second flag test (`lbzu` vs reload) |
 | `ig/igA_80088EC4.cpp` | `fn_80088F08` | 92 | 99.57 | teardown: one word differs in register choice around the type-check call |
 | `ig/igA_800890A8.cpp` | `fn_80089110` | 44 | 97.73 | angle to byte: same float multiply and `fctiwz`, one word differs in the stack store of the converted value |
-| `ig/igA_8008AACC.cpp` | `fn_8008AAF8` | 64 | 99.38 | vtable read stored to +0x1C: one word differs in the reload of the stored pointer |
 | `ig/igA_8008AB80.cpp` | `fn_8008AB80` | 64 | 86.38 | vector copy into +0x0C then refresh call: same loads/stores/call, retail interleaves each load with its store, GC/2.7 groups them |
 | `ig/igA_8008AE10.cpp` | `fn_8008AF34` | 108 | 89.93 | vtable byte reader: same call and four stores; retail passes the four stack byte slots in reverse address order, GC/2.7 assigns different slots |
 | `ig/igA_8008BCD0.cpp` | `fn_8008BD6C` | 100 | 91.4 | type-checked teardown: same calls; register choice differs around the vtable target kept across the check |
@@ -2394,7 +2393,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_20e6e8.cpp` | `fn_1_20EACC` | 96 | 95.4 | gated setup + switch dispatch + ring buffer: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20f134.cpp` | `fn_1_20F134` | 328 | 98.6 | meta field setup + instantiate/accessor: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20f50c.cpp` | `fn_1_20F50C` | 260 | 98.2 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
-| `rel/rel_20fed0.cpp` | `fn_1_20FED0` | 252 | 99.5 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 
 | `rel/rel_1a0010.cpp` | `fn_1_1A0010` | 228 | 78.1 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W7 rel-audio) |
 | `rel/rel_1a03f0.cpp` | `fn_1_1A0468` | 272 | 83.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W7 rel-audio) |
@@ -2683,7 +2681,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1d4aa8.cpp` | `fn_1_1D4AA8` | 20 | 18.8 | indexed word fetch at +0x6C; compiler folds offset into lwzx instead of add+lwz (W9 rel-audio) |
 | `rel/rel_1d4a40.cpp` | `fn_1_1D4A4C` | 20 | 18.8 | indexed word fetch at +0x48; same lwzx fold (fn_1_1D4A40 matches) (W9 rel-audio) |
 | `rel/rel_1d4598.cpp` | `fn_1_1D4598` | 104 | 91.3 | global52990 init + fn_136A10 + slot1C; compiler rematerialises global address at final store (W9 rel-audio) |
-| `rel/rel_1d42c4.cpp` | `fn_1_1D42C4` | 72 | 99.4 | guarded teardown; one register differs (r0 vs r4 for the -1 test) (W9 rel-audio) |
 | `rel/rel_1d4474.cpp` | `fn_1_1D4474` | 196 | 73.3 | data publish + strstr guard + 9550 calls; base rematerialised instead of kept in r31 (W9 rel-audio) |
 | `rel/rel_1d49cc.cpp` | `fn_1_1D49CC` | 80 | 97.0 | scatter four source arrays into entries; offset init li vs mr (W9 rel-audio) |
 | `rel/rel_1cdc18.cpp` | `fn_1_1CDC18` | 176 | 94.7 | list release + clear (ctr loop); register colouring differs (W9 rel-audio) |
@@ -5892,7 +5889,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800233b0.cpp` | `fn_800233B0` | 240 | 98.0 | retail keeps extra address null checks (addic. on +0xC/+8) and a different branch layout; same calls and effects, 61 vs 60 instructions |
 | `auto/tu_04bc60.cpp` | `fn_1_4BC60` | 492 | 42.7 | retail keeps the dead kind switch and reloads the stack request each pass; mwcc folds it, and the result and entry stores differ in register allocation and block order (2 matching attempts) |
 | `ig/ig_8014c354.cpp` | `fn_8014C354` | 316 | 97.9 | register assignment differs (retail keeps obj in r31, result in r30) and branch layout of the null tests differs; same operations |
-| `ig/ig_8014c83c.cpp` | `fn_8014C83C` | 304 | 99.6 | register-only and opcode-form differences in the null-test branches (92% exact); same operations |
 | `ig/ig_8014cc5c.cpp` | `fn_8014CC5C` | 428 | 97.6 | register assignment and null-test branch layout differ from retail (85% exact); same operations |
 | `ig/ig_800e47cc.cpp` | `fn_800E4834` | 48 | 81.9 | four colour float copy; mwcc schedules the loads and stores in its own order (f0 for every value, retail alternates f1/f0) |
 | `ig/ig_800e47cc.cpp` | `fn_800E4864` | 36 | 75.9 | four colour float copy back; same schedule difference as fn_800E4834 |
@@ -6273,7 +6269,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2bb204.cpp` | `fn_1_2BC47C` | 2168 | 93.1 | inlined sqrtf/fpclassify codegen (rodata addressing, NaN path layout) |
 | `auto/tu_2bb204.cpp` | `fn_1_2BCD1C` | 336 | 99.5 | register swap r5/r6 in the vertex loop |
 | `ig/ig_800b9440.cpp` | `fn_800B9440` | 156 | 73.2 | retail computes the base address and the meta pointer in a different order and reuses r30 across calls; GC/2.7 emits 4 extra address words (+4 instructions) |
-| `ig/ig_800bb730.cpp` | `fn_800BB730` | 84 | 99.5 | retail loads the vtable into r12, GC/2.7 uses r7 for the same load (2 words, register only) |
 | `ig/ig_800bb78c.cpp` | `fn_800BB78C` | 16 | 8.8 | the function only sets cr0 for the caller (r3 is returned unchanged); C returns r3 and drops the r4 null test, so cr0 is not reproduced |
 | `ig/ig_800b95f0.cpp` | `fn_800B962C` | 32 | 84.4 | same 8 instructions; the count check branches the other way (cmpw/blt in retail, bge with the early return in GC/2.7), a layout difference only (84 %) |
 | `auto/tu_13b8e0.cpp` | `fn_1_13B96C` | 408 | 93.4 | helper inlining and register allocation differ |
