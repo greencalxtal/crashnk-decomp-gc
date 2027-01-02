@@ -20,6 +20,20 @@
 typedef unsigned int u32;
 typedef signed int s32;
 
+// Placeholder class: slot at vtable +0x2C (v08..v28 are the 9 dummies before it).
+struct RealObjVt {
+    virtual void v08();
+    virtual void v0c();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1c();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void v2C(void* b);
+};
+
 extern "C" {
 extern void* lbl_1_bss_E78;
 extern s32 lbl_1_data_26880[];
@@ -46,12 +60,10 @@ extern "C" void fn_1_1CD178(void* arg0) {
     obj = fn_1_6EE4(lbl_1_bss_E78, arg0);
     if (obj != 0) {
         if (fn_1_1796E8(obj) < 1 || fn_1_179734(obj) != 2) {
-            void** vt;
             void* realObj;
             fn_1_179630(obj, -1);
             realObj = *(void**)obj;
-            vt = *(void***)realObj;
-            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
+            ((RealObjVt*)realObj)->v2C(obj);
             return;
         }
         for (i = 0; i < (s32)fn_1_1796E8(obj); i++) {
@@ -66,12 +78,10 @@ extern "C" void fn_1_1CD178(void* arg0) {
             }
         }
         {
-            void** vt;
             void* realObj;
             fn_1_179630(obj, -1);
             realObj = *(void**)obj;
-            vt = *(void***)realObj;
-            ((void (*)(void*, void*))vt[0x2C / 4])(realObj, obj);
+            ((RealObjVt*)realObj)->v2C(obj);
         }
     }
 }
