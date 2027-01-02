@@ -11,7 +11,7 @@ void fn_801DB820(void* self, const void* arg) {
     const unsigned int* a = (const unsigned int*)arg;
     if (CRI_AT(int, self, 0x0C) != 0) return;
     unsigned long long x = CRI_AT(unsigned long long, self, 0x130);
-    unsigned long long y = ((unsigned long long)a[0] << 32) | a[1];
+    unsigned long long y = a[1] | ((unsigned long long)a[0] << 32);
     unsigned long long d = ((unsigned long long)a[2] << 32) | a[3];
     long long q = __div2i((long long)(x * y), (long long)d);
     CRI_AT(long long, self, 0x128) += q;

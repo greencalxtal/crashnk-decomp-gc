@@ -3,12 +3,10 @@
 typedef unsigned char u8;
 typedef signed int s32;
 
-#define FLD(p, off) (*(void**)((u8*)(p) + (off)))
-
 extern "C" {
 void fn_8005B9F8(void* list, void* value);
 }
 
 extern "C" void fn_1_1EEAB4(void* self, s32 idx, void* val) {
-    fn_8005B9F8(FLD(self, 0x224 + idx * 4), val);
+    fn_8005B9F8(((void**)((u8*)self + 0x224))[idx], val);
 }

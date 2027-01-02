@@ -8,7 +8,14 @@
 
 extern "C" extern void* lbl_80233CF8;
 
+struct V {
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05(); virtual void d06();
+    virtual void d07(); virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13();
+    virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20();
+    virtual long long get();
+};
+
 extern "C" long long fn_1_4C3F8(void) {
-    void* object = lbl_80233CF8;
-    return ((long long (*)(void*))(*(void***)object)[0x5C / 4])(object);
+    V* object = (V*)lbl_80233CF8;
+    return object->get();
 }

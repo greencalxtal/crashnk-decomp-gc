@@ -35,6 +35,7 @@ void fn_8012FC3C(Clock* self, void* meta) {
 }
 
 u64 fn_8012FC9C(Clock* self, s64 ticks) {
-    return self->startTicks + ((u64)((f32)(u32)(ticks >> 18) * self->speedF) << 18);
+    u64 scaled = (u64)((f32)(u32)(ticks >> 18) * self->speedF) << 18;
+    return scaled + self->startTicks;
 }
 }
