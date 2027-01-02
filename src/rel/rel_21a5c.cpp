@@ -15,10 +15,18 @@ int fn_1_20E40(void* helper);
 int fn_1_20EB0(void* helper);
 }
 
+// Vtable view of the object: three dummies put call14 at slot 0x14.
+struct VtblObj {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void call14(int* value, int a, int b);
+};
+
 extern "C" void fn_1_21A5C(char* self) {
     fn_1_21648(self + 0x14);
     if (fn_1_20E40(self + 0x14) == 3) {
         int value = fn_1_20EB0(self + 0x14);
-        ((void (*)(void*, int*, int, int))(*(void***)self)[0x14 / 4])(self, &value, 0, 0);
+        ((VtblObj*)self)->call14(&value, 0, 0);
     }
 }
