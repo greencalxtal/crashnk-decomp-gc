@@ -438,7 +438,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_20e74.cpp` | `fn_1_20E74` | 60 | 99.3 | vtable slot 0x10 dispatch on the object at lbl_1_bss_7178 with the +4 word as receiver; same call and arguments, GC/2.7 uses r5 for the intermediate vtable load where retail reuses r12 |
 | `rel/rel_1a0970.cpp` | `fn_1_1A0970` | 64 | 99.4 | vtable slot 0xC call with a two-word stack block {arg, self}; same call and arguments, GC/2.7 uses r5 for the vtable chain where retail reuses r12 |
 | `rel/rel_45734.cpp` | `fn_1_45734` | 92 | 43.9 | same readiness tests (word +0x67C set, byte +0x6A0 clear, object +0x698 absent or its +0x1C/+0x20/+0x24 zero); GC/2.7 branches to shared return blocks instead of conditional returns because it does not hoist the zero result (0x80 vs 0x5C) |
-| `ig/igA_80086E74.cpp` | `fn_80086E7C` | 80 | 99.5 | id reset: same calls; one word of register choice around the meta field id store |
 | `ig/igA_80086EDC.cpp` | `fn_80086EDC` | 72 | 88.6 | base id reset: same calls; register choice/schedule around the meta load (4 words) |
 | `ig/igA_80086EDC.cpp` | `fn_80086F24` | 140 | 95.0 | mirror-id assignment: retail hoists the registry pointer reload and keeps the counter in a register across the call; GC/2.7 rematerialises the base |
 | `ig/igA_80086FB4.cpp` | `fn_80086FB4` | 408 | 65.47 | key lookup returning a ref: retail copies the key through three igRef temporaries; the source keeps the same reference-counted lifetimes with one copy; calls and arguments identical |
@@ -464,7 +463,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_86ec.cpp` | `fn_1_86EC` | 1228 | 90.3 | boot action dispatcher: same 21 calls in the same order, same vtable slots (0xA0 gate, 0x90 lookup, 0x28 notify) and mode tests; register allocation and scheduling differ in the mode-2 loop |
 | `rel/rel_2394.cpp` | `fn_1_2394` | 904 | 73.2 | boot registration: same calls in order (mode 2, one callback pair, ten named tables through the manager allocator, four singleton builders); GC/7.2's argument setup around the repeated `fn_1_136A10`/`fn_1_6DD8` pairs is scheduled differently |
 | `rel/rel_208f0.cpp` | `fn_1_208F0` | 16 | 68.8 | array element store at +0x728: same address and value; retail scales the index into r0 then stores at displacement 0x728, GC/2.7 folds the offset into the index (`addi`) and uses `stwx` |
-| `ig/igA_8008C150.cpp` | `fn_8008C150` | 92 | 99.57 | virtual slot call then a flag probe: one word differs in the register holding the call result |
 | `ig/igA_80093860.cpp` | `fn_80093860` | 80 | 48.5 | static initializer of a global object: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_80090AEC.cpp` | `fn_80090AEC` | 208 | 97.67 | holder teardown: same list walk with vtable +0x64 per element, the +0x2F4 call and the reference release; GC/2.7 colours the loop index and offset registers differently |
 | `ig/igA_80090BD0.cpp` | `fn_80090BD0` | 264 | 93.94 | factory of a 0x20-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the inlined releases differently |
@@ -3867,7 +3865,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_084c80.cpp` | `fn_1_84E04` | 148 | 78.9 | same fn_1_84800(progress, i+1, mapped byte) per cell; table word reloaded per iteration, register allocation differs |
 | `auto/tu_084c80.cpp` | `fn_1_84E98` | 72 | 97.8 | same first-non-0xFF scan over the 0xF row; row recomputation hoisted |
 | `auto/tu_084c80.cpp` | `fn_1_84EE0` | 576 | 90.0 | same CSV load (fn_1_6EE4/fn_1_179780/fn_1_179B38), 0xFF fill, 0x2C-stride name search and slot-0x20 allocation; register allocation/scheduling differ |
-| `auto/tu_085150.cpp` | `fn_1_85150` | 84 | 99.5 | same slot-0x1C call with 0x28 and fn_1_858A4(result, self) fallback; register allocation differs |
 | `auto/tu_085204.cpp` | `fn_1_8526C` | 896 | 69.2 | same CSV load, four mode-string compares at F020+0x2C..0x48, per-record stores and float columns; GC/2.7 keeps a record pointer instead of retail's separate byte offsets, register allocation/scheduling differ |
 | `auto/tu_0e7bf0.cpp` | `fn_1_E7BF0` | 572 | 88.3 | same flow: list walk with the slot-0x34 test (`fn_1_20900`, `fn_1_E8644` on a positive high word), element loop with the slot-0x20 call and the `fn_8003D81C` check, PVS string table and refcount release; stack layout differs (retail dead 8-byte slot, buffer offsets), register allocation r24-r31 differs, and the format-string `addi` is scheduled before the element `addi` |
 | `ig/igA_8012AE14.cpp` | `fn_8012AF7C` | 1220 | 85.3 | same calls and accesses (audit clean): fast path to the holder vector, pooled-entry allocation/reuse, squared-distance store and the deferred/+0x18/+0x1C routing; GC/2.7 rematerialises the lbl_80241C50 lazy-global bases and colours the callee-saved set differently |
@@ -6666,7 +6663,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800cd9dc.cpp` | `fn_800CD9DC` | 300 | 95.7 | mwcc register use and store order differ |
 | `ig/ig_800cd594.cpp` | `fn_800CD594` | 384 | 87.9 | mwcc register use and loop shape differ |
 | `ig/ig_801304a0.cpp` | `fn_801304A0` | 80 | 89.0 | the matrix register (r0/r3) order of the retail code differs; same branch, same calls |
-| `ig/ig_801304f8.cpp` | `fn_801304F8` | 76 | 99.5 | one instruction of the identity call is scheduled differently |
 | `ig/ig_801308dc.cpp` | `fn_801308DC` | 120 | 50.2 | the table and meta registers are reloaded in another order |
 | `ig/ig_80130964.cpp` | `fn_80130964` | 432 | 76.7 | the row lengths use sqrtf instead of the frsqrte Newton sequence (same value to single precision) |
 | `ig/ig_80130964.cpp` | `fn_80130B14` | 296 | 92.6 | the pivot test and the matrix write-back are scheduled differently; calls and stores are the same |

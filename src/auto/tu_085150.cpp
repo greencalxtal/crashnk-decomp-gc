@@ -14,8 +14,6 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-typedef int (*Slot1CFn)(void*, int);
-
 struct VTable {
     void* slots[16];    // raw slots by byte offset / 4; 0x1C -> slots[7]
 };
@@ -26,8 +24,14 @@ struct Obj {
 
 extern "C" int fn_1_858A4(int result, void* self);
 
+struct VObj {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
+    virtual void d4();
+    virtual int slot(int arg); // +0x1C
+};
+
 extern "C" int fn_1_85150(Obj* self) {
-    int result = ((Slot1CFn)self->vtable->slots[7])(self, 0x28);
+    int result = ((VObj*)self)->slot(0x28);
     if (result != 0) {
         result = fn_1_858A4(result, self);
     }
