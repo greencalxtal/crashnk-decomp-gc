@@ -397,12 +397,14 @@ unsigned long __cvt_fp2unsigned(float v)
 unsigned long port_frames_left;
 
 void port_card_poll(void); /* os_host.cpp: queued CARD callbacks */
+void port_gx_picture(void); /* gx_host.cpp: PORT_GX_DUMP */
 
 void VIWaitForRetrace(void)
 {
     if (vclock_on())
         s_vclock += 675000ULL; /* 40.5 MHz / 60 */
     port_card_poll();
+    port_gx_picture();
     if (port_frames_left && !--port_frames_left)
         port_stage_done();
 }

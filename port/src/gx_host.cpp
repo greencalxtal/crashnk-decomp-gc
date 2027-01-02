@@ -72,7 +72,8 @@ static void pe_token(uint16_t token, bool interrupt)
 }
 
 // PORT_GX_DUMP=<prefix>: every PORT_GX_DUMP_EVERY-th picture (60 by default) goes
-// to <prefix>NNNNN.ppm. The null back end has none to give.
+// to <prefix>NNNNN.ppm. The null back end has none to give. A picture is taken at
+// the retrace, not at each display copy: the game also copies only to clear.
 static const char* g_dump = getenv("PORT_GX_DUMP");
 
 static void dump_picture()
@@ -103,8 +104,6 @@ static void display_copy()
 {
     vgx::split::FinishFrame(vgx::Pending());
     vgx::FrontPresent(false, nullptr);
-    if (g_dump)
-        dump_picture();
 }
 
 static void frame_sink(vgx::CmdBuf& buf) { vgx::backend::Execute(buf); }
@@ -284,4 +283,12 @@ extern "C" int port_gx_self_check()
     port_fifo_target(0, 0, 0);
     port_gx_regs[3][5] = 0;
     return ok && port_fifo_ptr - g_main == before;
+}
+
+extern "C" void port_gx_picture()
+{
+#ifdef PORT_VGX
+    if (g_dump)
+        dump_picture();
+#endif
 }
