@@ -111,10 +111,12 @@ void* fn_1_1B196C(const char* arg) {
         char* cut = strstr(name, lbl_1_data_24EA0);
         if (cut == NULL) {
             cut = strstr(name, lbl_1_data_24EA8);
+            if (cut == NULL) {
+                goto resolve;
+            }
         }
-        if (cut != NULL) {
-            *cut = 0;
-        }
+        *cut = 0;
+    resolve:
         return fn_1_135B20(*(void**)((u8*)lbl_1_bss_3AEC0 + 0x338), name);
     }
     return NULL;

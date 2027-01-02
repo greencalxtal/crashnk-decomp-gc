@@ -482,7 +482,7 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80094434.cpp` | `fn_8009446C` | 212 | 96.19 | factory of a 0x30-byte object: same allocation, vtable chain, default-slot read, reference release and delete; GC/2.7 colours the object registers differently |
 | `ig/igA_800946D8.cpp` | `fn_800946D8` | 252 | 94.0 | seven-field registration with a shared lazy global and two byte clears; same calls, arguments and offsets, register choice differs |
 | `ig/igA_80094A60.cpp` | `fn_80094B34` | 112 | 85.4 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 0, +0x74), register allocation and temporary size differ |
-| `ig/igA_800951D0.cpp` | `fn_800951D0` | 148 | 99.46 | state reset: same +0xB0 call, release and clears; one word differs in the object register |
+| `ig/igA_800951D0.cpp` | `fn_800951D0` | 148 | 99.7 | measured: 35 of 37 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/igA_800952B8.cpp` | `fn_800952B8` | 264 | 93.94 | factory of a 0x44-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the releases differently |
 | `ig/igA_80093764.cpp` | `fn_800937BC` | 112 | 85.4 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 1, +0x74), register allocation and temporary size differ |
 | `ig/igA_8009595C.cpp` | `fn_8009595C` | 128 | 99.38 | state reset: same +0x2F4 call, release and clears; one word differs in the object register |
@@ -2614,8 +2614,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B0EBC` | 684 | 99.4 | texture object creation: single-arg fn_80097A64/fn_800CC6E4, slots 0x64..0x80 with this, string release fn_8006BD54(block,header); scheduling differs (W8 rel-gui) |
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B1168` | 696 | 91.7 | mode-switch list build: case 2 calls fn_1_1B0EBC, kind alloc switch, fn_1_136B8 loop; scheduling differs (W8 rel-gui) |
 | `rel/rel_1b0ebc.cpp` | `fn_1_1B1420` | 372 | 93.0 | list teardown: per-entry release (0x14 stride), kind switch passes array; scheduling differs (W8 rel-gui) |
-| `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | cursor reader variant: unconditional +0x50..+0x5C words; scheduling differs (W8 rel-gui) |
-| `rel/rel_1b1714.cpp` | `fn_1_1B196C` | 148 | 99.9 | suffix strip (.tga/.png) + fn_1_135B20 lookup; scheduling differs (W8 rel-gui) |
+| `rel/rel_1b1714.cpp` | `fn_1_1B1714` | 412 | 99.4 | measured: 102 of 103 retail instructions equal, 1 in opcode; diffcheck same |
 | `rel/rel_1a6530.cpp` | `fn_1_1A6530` | 888 | 69.8 | recursive node walk: fn_1_1B9770 state pairs {code,next}, code-2 child restore/recurse transliterated; scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A68A8` | 168 | 88.7 | last-node loop until code 1 (returns next) or non-2 (-1); scheduling differs (W8 rel-gui) |
 | `rel/rel_1a6530.cpp` | `fn_1_1A6950` | 648 | 60.2 | node install: fn_1_1A8340(obj,f2C), fn_1_1A9D40, shared A1C64/BDDB4 block, BF924 register; scheduling differs (W8 rel-gui) |
