@@ -36,6 +36,15 @@ struct SelfD5 {
     u8 b15;        // 0x15
 };
 
+struct OwnerV {
+    virtual void d00();
+    virtual void d01();
+    virtual void d02();
+    virtual void d03();
+    virtual void d04();
+    virtual void* alloc(u32 size);
+};
+
 extern "C" {
 extern char lbl_1_data_121A4[];
 
@@ -48,7 +57,7 @@ void* fn_1_D5344(SelfD5* self, void* owner) {
     self->f4 = (Vtbl*)(lbl_1_data_121A4 + 8);
     self->b14 = 0;
     self->b15 = 0;
-    void* entry = (*(Vtbl**)owner)->fn1C(owner, 8);
+    void* entry = ((OwnerV*)owner)->alloc(8);
     if (entry != 0) {
         *(void**)entry = owner;
         *(void**)((char*)entry + 4) = 0;
