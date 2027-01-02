@@ -10,8 +10,9 @@ void fn_800590E4(void*);
 void fn_1_69170(char* self, int id) {
     if (id == 1)
         fn_1_11458(lbl_1_bss_4604);
+    char* e;
     for (int i = 0; i < *(int*)(self + 0x1F8C); i++) {
-        char* e = self + i * 0x54;
+        e = self + i * 0x54;
         if ((signed char)*(e + 0xC) != 0 && *(int*)(e + 0x54) == id) {
             char* obj = *(char**)(e + 0x50);
             if (obj != 0) {
