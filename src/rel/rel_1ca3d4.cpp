@@ -3,7 +3,7 @@
 // it with fn_1_1CB97C first), the +0x18 array itself, each element of the
 // +0x2C array, the +0x2C and +0x38 arrays, and the +0x3C object; then it
 // frees the container when the flag argument is positive. Returns the object.
-// EQUIVALENT, not matching (docs/EQUIVALENT.md).
+// Matching.
 
 extern "C" {
 extern void fn_1_1B8E20(void*);
