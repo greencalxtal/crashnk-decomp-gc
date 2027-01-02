@@ -11,9 +11,16 @@ char* fn_1_136A10(char* arg, int mode);
 void* fn_1_1B8D78(char* self);
 }
 
-typedef void* (*MethodFn)(char*, char*);
+struct Manager {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void* slot1C(char* self);  // 0x1C
+};
 
 void* fn_1_1B8D78(char* self) {
     char* manager = fn_1_136A10(*(char**)(lbl_1_bss_730 + 0x54), 0);
-    return (*(MethodFn*)((char*)*(void**)manager + 0x1C))(manager, self);
+    return ((Manager*)manager)->slot1C(self);
 }
