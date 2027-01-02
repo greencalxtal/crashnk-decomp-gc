@@ -1429,7 +1429,6 @@ retail hashes green.
 | `rel/equiv_294574.cpp` | `fn_1_294574` | 156 | 53.3 | element sweep with the stride from vtable +0x54; register colouring and loop shape differ |
 | `rel/equiv_1c99f4.cpp` | `fn_1_1C99F4` | 148 | 94.3 | element sweep from the same template as 2942c0; one branch word differs |
 | `rel/equiv_2483c0.cpp` | `fn_1_2483C0` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
-| `rel/equiv_24bc4c.cpp` | `fn_1_24BC4C` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
 | `rel/equiv_24a044.cpp` | `fn_1_24A044` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
 | `rel/equiv_24b9b0.cpp` | `fn_1_24B9B0` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
 | `rel/rel_1af214.cpp` | `fn_1_1AF214` | 348 | 90.7 | array-of-handles release loop (carved from tu_1af214): each entry releases +8/+4/+0 (count--, else vtable slot 8(x,-1) then fn_1_1B8E20) and clears them, then the array is released; GC/2.7 splits the three inlined release copies differently |
