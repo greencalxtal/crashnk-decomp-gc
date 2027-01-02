@@ -76,6 +76,12 @@ SHIMS = [
      r'd->read\(h, (&magic|&vv\.\w+|vv\.(?:sizes|cksum|names)), ([^;]*?)\)\) return 3;',
      r'port_be32_read(d->read(h, \1, \2), \1, \2)) return 3;',
      'assets.gfc is big-endian; its path table (vv.strs) stays as read: only its text is used'),
+    ("net-endian", r"rel/rel_(16f22c|16fea0|170b24|1716ec|1719b0|171f98|17384c)\.cpp$",
+     r'\((\w+) >> 24\) \+ \(\(\(\1 >> 8\) & 0xFF00\) \+ \(\(\1 << 8\) & 0xFF0000\) \+ \(\1 << 24\)\)',
+     r'(\1)',
+     'the network bit stream is little-endian and retail swaps each word; on the host it is right already'),
+    ("net-endian-constant", r"rel/rel_16b2a4\.cpp$", r'\b0x01000000\b', '1',
+     'packet type 1 written as the byte-swapped constant; the host writes the low byte first'),
     ("gxcolor-by-address", r"ig_800c008c\.cpp$", r'(?<=struct GXColor \{\n    igU8 r, g, b, a;)', ' ~GXColor() {}',
      'the PowerPC ABI passes a struct by address (see GXStruct.h in GX_SHIMS)'),
     ("palette-endian", r"ig/ig_800e790c\.cpp$", r'DCStoreRange(NoSync)?\((pal|dst), (0x400|count \* 2)\);',
@@ -525,6 +531,7 @@ def self_check():
     def shim(name, code):
         _, _, pat, repl, _ = next(s for s in SHIMS if s[0] == name)
         return re.sub(pat, repl, code)
+    assert shim("net-endian", "v = (w >> 24) + (((w >> 8) & 0xFF00) + ((w << 8) & 0xFF0000) + (w << 24));") == "v = (w);"
     assert shim("libc-redecl", 'extern "C" char* strcpy(char* d, const char* s);\nextern "C" int strcpyx(int);\n') \
         == 'extern "C" int strcpyx(int);\n'
     assert shim("libm-double", 'extern f64 tan(f32 x);\nextern "C" f32 sin(f32);\ndouble cos(double);') \

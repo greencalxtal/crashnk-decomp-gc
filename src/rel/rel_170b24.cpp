@@ -80,7 +80,8 @@ struct Rel16FEA0Obj {
     s32 fC;
     s32 f10;
     s32 f14;
-    s32 f18;
+    u8 f18;
+    u8 pad19[3];
     s32 f1C;
     s32 f20;
     s32 f24;
@@ -94,7 +95,8 @@ struct Rel16FEA0Obj {
     Rel16FEA0Stream* f40[16];
     u16 f80;
     u16 f82;
-    u32 f84;
+    u16 f84;
+    u16 pad86;
     u32 f88;
     u32 f8C;
     u32 f90;
@@ -314,7 +316,7 @@ extern "C" void fn_1_170B24(Rel16FEA0Obj* self, Rel16FEA0Stream* stream, u8 arg2
         self->f18 = (u8)(seq + 1);
         swapped = (seq >> 24) + (((seq >> 8) & 0xFF00) + ((seq << 8) & 0xFF0000) + (seq << 24));
         REL16FEA0_WRITEBITSAT(stream, stream->fC + 0x38, &swapped, 7);
-        flag = (arg2 == 0) ? (u32)-1 : 0;
+        flag = (arg2 != 0) ? (u32)-1 : 0;
         REL16FEA0_WRITEBITSAT(stream, stream->fC + 0x3F, &flag, 1);
         w = self->f84;
         swapped = (w >> 24) + (((w >> 8) & 0xFF00) + ((w << 8) & 0xFF0000) + (w << 24));

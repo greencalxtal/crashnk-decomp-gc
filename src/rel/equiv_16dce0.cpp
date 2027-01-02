@@ -61,8 +61,11 @@ static u32 Eq16DCE0Read16(Eq16DCE0Stream* s) {
     }
     s->fC += 16;
     u32 x = buf;
-    return ((x & 0xFF) << 8) + (((x >> 24) & 0xFF) << 16)
-         + ((x & 0xFF) << 24) + ((x >> 24) & 0xFF);
+#ifdef PORT
+    return x; // the stream is little-endian, already right on the host
+#else
+    return ((x >> 8) & 0xFF00) + ((x << 8) & 0xFF0000) + (x << 24) + (x >> 24);
+#endif
 }
 
 extern "C" void fn_1_16DCE0(void* unused, Eq16DCE0Self* self, Eq16DCE0Stream* s) {
