@@ -239,9 +239,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80051FB8.cpp` | `fn_80051FB8` | 356 | 86.4 | same loop, dedup, flag tests and calls as retail (fn_80036DC8 with all 10 params); register allocation and frame differ |
 | `ig/igA_4ff48.cpp` | `fn_8004FF48` | 2600 | 78.2 | context and pool initialiser: the same calls with the same arguments, but GC/2.7 keeps more values live across the pool setup and rematerialises the string base instead of holding it in one register, so nearly every word differs by register or schedule |
 | `ig/igA_5211C.cpp` | `fn_8005211C` | 864 | 66.0 | memory pool statistics printer: same vtable slots, loop and branches, and each format argument is the retail one; GC/2.7 colours the string base, pool and result registers differently, so every difference is a register choice or a schedule move |
-| `ig/igMeta_80069CA4.cpp` | `fn_80069CA4` | 228 | 98.9 | identical string-compare helpers: same `fn_8004612C` calls with the same arguments, same releases and the same compare/branch tree; retail keeps the first pointer live in r31 across the second call and materialises the string header in r4 (`subi r4,r31,8`), GC/2.7 spills it and folds both header accesses onto the pointer (165 vs 171 words, temp stack slots 8/0xC swapped) |
-| `ig/igMeta_80069CA4.cpp` | `fn_80069D88` | 228 | 98.9 | identical string-compare helpers: same `fn_8004612C` calls with the same arguments, same releases and the same compare/branch tree; retail keeps the first pointer live in r31 across the second call and materialises the string header in r4 (`subi r4,r31,8`), GC/2.7 spills it and folds both header accesses onto the pointer (165 vs 171 words, temp stack slots 8/0xC swapped) |
-| `ig/igMeta_80069CA4.cpp` | `fn_80069E6C` | 228 | 98.9 | identical string-compare helpers: same `fn_8004612C` calls with the same arguments, same releases and the same compare/branch tree; retail keeps the first pointer live in r31 across the second call and materialises the string header in r4 (`subi r4,r31,8`), GC/2.7 spills it and folds both header accesses onto the pointer (165 vs 171 words, temp stack slots 8/0xC swapped) |
 | `ig/igMeta_80069194.cpp` | `fn_80069194` | 140 | 57.0 | meta field registration (intern, register, set, describe): same calls and arguments traced from the asm, GC/2.7 rematerialises the table base per use where retail hoists it into r31 |
 | `ig/igMeta_80070EDC.cpp` | `fn_80070EDC` | 140 | 57.0 | same field-registration shape with the table at lbl_801FD560 (offsets 0x28, 0x34/38/3C), same base-hoist difference |
 | `ig/igMeta_800717D0.cpp` | `fn_800717D0` | 140 | 57.0 | same field-registration shape with the table at lbl_801FD798 (offsets 0x24, 0x30/34/38), same base-hoist difference |
@@ -944,7 +941,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
 | `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
 | `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 99.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
-| `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 99.3 | same global object load and slot 0x5C call; register allocation differs |
 | `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 96.7 | same state test, early-out call and block arm; the block base is materialised differently |
 | `rel/rel_4cab0.cpp` | `fn_1_4CAB0` | 96 | 95.2 | same vtable call (slot 0x1C on arg0+0x14) and five-argument tail call; GC/2.7 reloads the vtable base |
 | `rel/rel_4cb88.cpp` | `fn_1_4CB88` | 36 | 93.3 | same two stores from the loader's timestamp; one register differs |
@@ -2035,7 +2031,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e85a8.cpp` | `fn_1_1E85A8` | 116 | 86.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1e974c.cpp` | `fn_1_1E974C` | 48 | 82.3 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1ee960.cpp` | `fn_1_1EE960` | 304 | 64.9 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
-| `rel/rel_1eeab4.cpp` | `fn_1_1EEAB4` | 48 | 99.2 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1eeb38.cpp` | `fn_1_1EEB38` | 172 | 90.0 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1eebf4.cpp` | `fn_1_1EEBF4` | 180 | 96.7 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1ef44c.cpp` | `fn_1_1EF44C` | 80 | 48.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
@@ -5260,7 +5255,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80042bb0.cpp` | `fn_80043684` | 148 | 70.0 | flag loop, vslot 0x74 call; loop scheduling differs |
 | `ig/ig_80042bb0.cpp` | `fn_80043718` | 120 | 82.8 | vslot 0x78 loop; loop scheduling differs |
 | `ig/ig_80042bb0.cpp` | `igIGBFile::readFile` | 1156 | 0.0 | STEP macro and member form; retail order kept, frame and register use differ |
-| `cri/cri_801db820.cpp` | `fn_801DB820` | 128 | 99.1 | register assignment only (arg words in r7/r8 swapped); same 64-bit product and __div2i |
 | `cri/cri_801db918.cpp` | `fn_801DB918` | 464 | 45.2 | only non-zero stores (memset covers the zeros), the 0x19c counter net 0 dropped, name copy as a byte loop |
 | `cri/cri_801db918.cpp` | `fn_801DBAE8` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
 | `cri/cri_801db918.cpp` | `fn_801DBC7C` | 404 | 58.8 | gate, 13-slot walk and E0 category moved into a helper; same branches and result, different layout |
