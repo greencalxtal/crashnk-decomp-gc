@@ -1,6 +1,7 @@
 // REL .text 0xFF378..0xFF674 (HUD): binds a model to the element and releases it.
 #include "dolphin/types.h"
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 struct HudModelRef {
     igObject* p;
@@ -41,6 +42,7 @@ static inline igObject* Cast(igObject* object) {
 
 // Placeholder class: v74 and v78 sit at vtable +0x74 and +0x78 (27 dummies before v74).
 struct HudVt {
+    IG_MWCC_VT_HEADER();
     virtual void vd08();
     virtual void vd0C();
     virtual void vd10();

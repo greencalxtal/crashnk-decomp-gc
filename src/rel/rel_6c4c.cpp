@@ -8,7 +8,10 @@
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
 // Placeholder class: v2C sits at vtable +0x2C (9 dummies before it).
+#include "ig/ig_vtable_header.h"
+
 struct ReleaseVt {
+    IG_MWCC_VT_HEADER();
     virtual void vd08();
     virtual void vd0C();
     virtual void vd10();

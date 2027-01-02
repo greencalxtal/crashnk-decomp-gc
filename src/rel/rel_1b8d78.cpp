@@ -3,6 +3,8 @@
 //
 // EQUIVALENT, not matching (docs/EQUIVALENT.md).
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 extern char* lbl_1_bss_730;
 
@@ -12,6 +14,7 @@ void* fn_1_1B8D78(char* self);
 }
 
 struct Manager {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

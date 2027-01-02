@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine (GC/2.7).
 
 #include "ig/ig_types.h"
+#include "ig/ig_vtable_header.h"
 
 typedef igS32 s32;
 
@@ -12,6 +13,7 @@ extern void* fn_80152D74(void*);
 }
 
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

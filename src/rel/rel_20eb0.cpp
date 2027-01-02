@@ -6,9 +6,12 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" extern char lbl_1_bss_7178[];
 
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0c();
     virtual void v10();

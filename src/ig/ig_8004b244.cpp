@@ -1,6 +1,7 @@
 // ig unit .text 0x8004B244-0x8004B2C0
 // Engine unit: aligned realloc through the block's owning pool.
 #include "ig/ig_types.h"
+#include "ig/ig_vtable_header.h"
 
 #define VFN(p, off) (*(void**)(*(igU8**)(p) + (off)))
 
@@ -14,6 +15,7 @@ void* fn_8004E358(void* ptr);
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); \
     virtual void p##8(); virtual void p##9();
 struct PoolVt {
+    IG_MWCC_VT_HEADER();
     VD10(a) VD10(b) VD10(c) VD10(d)
     virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3();
     virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7();

@@ -5,6 +5,8 @@
 // The slot returns a 16-byte struct, so the caller passes the temporary's
 // address in r3 and the object in r4.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned int u32;
 
 extern "C" {
@@ -16,6 +18,7 @@ struct Tmp {
 };
 
 struct Obj {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0c();
     virtual void v10();

@@ -4,6 +4,7 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 struct Holder {
     igU8 _00[0x0C];
@@ -17,6 +18,7 @@ struct Holder {
     virtual void p##4(); virtual void p##5(); virtual void p##6(); virtual void p##7(); \
     virtual void p##8(); virtual void p##9();
 struct ObjVt {
+    IG_MWCC_VT_HEADER();
     VD10(a) VD10(b) VD10(c) VD10(d) VD10(e) VD10(f) VD10(g) VD10(h) VD10(i) VD10(j) VD10(k) VD10(l)
     virtual void m0(); virtual void m1(); virtual void m2(); virtual void m3(); virtual void m4();
     virtual void call(igS32 index);

@@ -1,10 +1,12 @@
 // ig unit .text 0x8004F7CC-0x8004F844: when p is set, calls the 0xE4 slot of the engine pool (lbl_802329D0->_30)
 // with the word stored at p, and releases p through fn_8004F95C when flags is positive. Returns p.
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 #define VFN(p, off) (*(void**)(*(igU8**)(p) + (off)))
 
 struct PoolVt {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

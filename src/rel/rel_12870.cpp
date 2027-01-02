@@ -7,12 +7,15 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 void fn_1_12870(char* self);
 }
 
 // Vtable slots: query +0x2A4 (index 167), reset +0x2A8 (168), stop +0x2B0 (170).
 struct Obj12870 {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
     virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
     virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11();

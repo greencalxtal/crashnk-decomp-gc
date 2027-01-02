@@ -12,11 +12,14 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 extern void* lbl_1_bss_7178;
 
 // Slot 0x10 = 8 + 4*2: two dummies, then get.
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual int get(void* a);

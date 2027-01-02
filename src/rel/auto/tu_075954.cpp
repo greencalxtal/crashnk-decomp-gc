@@ -11,6 +11,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef signed int s32;
 typedef float f32;
 
@@ -47,6 +49,7 @@ void fn_1_75954(void* self) {
 
     fn_1_179630(reader, -1);
     struct VCall {
+    IG_MWCC_VT_HEADER();
         virtual void d08(); virtual void d0c(); virtual void d10(); virtual void d14();
         virtual void d18(); virtual void d1c(); virtual void d20(); virtual void d24();
         virtual void d28(); virtual void call(void* r);  // slot 0x2C

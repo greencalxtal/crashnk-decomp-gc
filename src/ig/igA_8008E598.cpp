@@ -4,10 +4,12 @@
 // traced in the asm. Flags: cflags_engine in configure.py (GC/2.7).
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 
 /* Slot 0x84 of the object's vtable: 31 dummies, then the method (slot n at 8 + 4n). */
 class VtView84 {
+    IG_MWCC_VT_HEADER();
 public:
 #define D(n) virtual void d##n();
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13)
@@ -31,6 +33,7 @@ struct Owner {
 
 /* Slots 0x80 and 0xD8 of the children's vtables (slot n at 8 + 4n). */
 class VtTeardown {
+    IG_MWCC_VT_HEADER();
 public:
 #define D(n) virtual void d##n();
     D(0) D(1) D(2) D(3) D(4) D(5) D(6) D(7) D(8) D(9) D(10) D(11) D(12) D(13) D(14)

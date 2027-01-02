@@ -2,6 +2,8 @@
 // pair, release of the owned object at +0x10 (with its virtual slot 0x2C),
 // detach of the embedded handle at +4, optional free.
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 extern char lbl_1_data_121A4[];
 void fn_1_13AE44(void*, int);
@@ -9,6 +11,7 @@ void fn_1_AE80C(void*, int);
 void fn_80006E00(void*);
 
 struct RelVObj {
+    IG_MWCC_VT_HEADER();
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
     virtual void v08();

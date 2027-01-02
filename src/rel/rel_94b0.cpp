@@ -6,7 +6,10 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 struct Queued {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void destroy();  // 0x0C
     virtual void release();  // 0x10

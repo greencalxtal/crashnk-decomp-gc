@@ -9,9 +9,12 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned long u32;
 
 struct Releasable {
+    IG_MWCC_VT_HEADER();
     virtual void v08();
     virtual void v0C();
     virtual void v10();

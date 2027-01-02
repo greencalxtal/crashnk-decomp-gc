@@ -1,8 +1,10 @@
 // ig unit .text 0x8004E6B8-0x8004E6E4: virtual slot 0xB4 of self.
 // Vtable: 43 dummy slots put the call at 0xB4 (8 + 4 * 43).
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

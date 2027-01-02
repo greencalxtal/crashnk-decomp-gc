@@ -14,6 +14,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 struct VTable {
     void* slots[16];    // raw slots by byte offset / 4; 0x1C -> slots[7]
 };
@@ -25,6 +27,7 @@ struct Obj {
 extern "C" int fn_1_858A4(int result, void* self);
 
 struct VObj {
+    IG_MWCC_VT_HEADER();
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3();
     virtual void d4();
     virtual int slot(int arg); // +0x1C

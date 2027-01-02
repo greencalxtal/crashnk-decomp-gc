@@ -1,7 +1,9 @@
 // main unit .text 0x800E141C-0x800E14C4
 #include "ig/ig_types.h"
+#include "ig/ig_vtable_header.h"
 
 struct Pool {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d04(); virtual void d08(); virtual void d0c(); virtual void d10();
     virtual void d14(); virtual void d18(); virtual void d1c(); virtual void d20(); virtual void d24();
     virtual void d28(); virtual void d2c(); virtual void d30(); virtual void d34(); virtual void d38();

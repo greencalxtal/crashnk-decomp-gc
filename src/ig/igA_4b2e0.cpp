@@ -5,9 +5,12 @@
 //
 // Flags: cflags_engine in configure.py (GC/2.7).
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned long u32;
 
 struct Entry {
+    IG_MWCC_VT_HEADER();
     // vptr at 0x00; 55 dummy slots put release at vtable +0xE4
     virtual void d00(); virtual void d04(); virtual void d08(); virtual void d0c();
     virtual void d10(); virtual void d14(); virtual void d18(); virtual void d1c();

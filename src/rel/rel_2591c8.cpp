@@ -6,6 +6,8 @@
 // cmplwi in retail). For s16 arg1 > 0 frees through
 // fn_1_236F64(arg0, *(arg0+4), 0xB). Returns arg0.
 
+#include "ig/ig_vtable_header.h"
+
 typedef signed short s16;
 
 extern char lbl_1_data_34068[];
@@ -15,6 +17,7 @@ extern char lbl_1_data_3CF0[];
 
 // Vtable view: no dummy slots, so slot 0 sits at vtable offset 0x8.
 struct VtView0 {
+    IG_MWCC_VT_HEADER();
     virtual void slot(int one);
 };
 

@@ -6,6 +6,8 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+#include "ig/ig_vtable_header.h"
+
 extern "C" {
 extern char* lbl_1_bss_730;
 
@@ -16,6 +18,7 @@ void fn_1_1B8DCC(char* self);
 
 // Manager vtable: 9 dummies (0x08..0x28), slot 0x2C is forward(self).
 struct Manager {
+    IG_MWCC_VT_HEADER();
     virtual void d08();
     virtual void d0C();
     virtual void d10();

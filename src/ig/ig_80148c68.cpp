@@ -1,12 +1,14 @@
 // Engine unit .text 0x80148C68..0x80148D9C: event dispatch by id to on/off virtual handlers.
 // Vtable: 21 dummy slots put the handlers at 0x5C..0x78 (8 + 4 * n).
 #include "ig/ig_twins.h"
+#include "ig/ig_vtable_header.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 
 extern "C" igU32 lbl_80242718, lbl_8024271C, lbl_80242720, lbl_80242724;
 
 struct V {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

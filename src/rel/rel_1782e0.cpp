@@ -3,10 +3,12 @@
 // fn_1_17A394 on them with the box's aux field at +0x1C.
 
 #include "rel/rsa_bits.h"
+#include "ig/ig_vtable_header.h"
 
 // Same call as rng_next (vtable slot +0x14 of the RNG object), as a virtual call
 // so the vptr is loaded into r12 like retail.
 struct Rng {
+    IG_MWCC_VT_HEADER();
     virtual void d08();
     virtual void d0C();
     virtual void d10();

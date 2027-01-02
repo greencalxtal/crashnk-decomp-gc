@@ -1,6 +1,7 @@
 // ig unit .text 0x8004E1FC-0x8004E2A4: appends self to the list at lbl_802334F0 (vt 0x68 true) or lbl_802334EC,
 // or stores it into a free slot when the list has 0x1F entries.
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 #define VFN(p, off) (*(void**)(*(igU8**)(p) + (off)))
@@ -12,6 +13,7 @@ extern "C" void* lbl_802334EC;
 extern "C" void* lbl_802334F0;
 
 struct Ig8004Obj {
+    IG_MWCC_VT_HEADER();
     virtual void d00();
     virtual void d01();
     virtual void d02();

@@ -3,7 +3,10 @@
 // detach of the embedded handle at +4, optional free.
 
 // Vtable view: 9 dummy slots, so slot 9 sits at vtable offset 0x2C.
+#include "ig/ig_vtable_header.h"
+
 struct VtView9 {
+    IG_MWCC_VT_HEADER();
     virtual void d0();
     virtual void d1();
     virtual void d2();

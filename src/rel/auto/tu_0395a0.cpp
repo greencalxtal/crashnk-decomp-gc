@@ -7,12 +7,15 @@
 // allocator object's vtable is reached through a class with dummy virtuals so that
 // mwcc loads the vptr into r12 like retail.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 
 #define P(p, o) (*(void**)((u8*)(p) + (o)))
 
 // Allocator object: vtable slot 0x1C is the 6th virtual (8 + 4 * 5).
 struct Alloc395 {
+    IG_MWCC_VT_HEADER();
     virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03();
     virtual void d04();
     virtual void* alloc(int sz);

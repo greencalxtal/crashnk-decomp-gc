@@ -3,7 +3,10 @@
 // virtual slot 0x2C), clearing the slot.
 
 // Object at *o: 9 dummies (0x08..0x28), slot 0x2C is the teardown.
+#include "ig/ig_vtable_header.h"
+
 struct Handle {
+    IG_MWCC_VT_HEADER();
     virtual void d08();
     virtual void d0C();
     virtual void d10();

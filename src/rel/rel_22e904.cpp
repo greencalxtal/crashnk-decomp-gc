@@ -3,6 +3,8 @@
 // the second value at self +0xC. fn_1_22E964 is in rel/rel_22e964.cpp.
 // Flags: cflags_rel (GC/2.7), see configure.py.
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef int s32;
@@ -36,6 +38,7 @@ static void release(void* p) {
 /* Virtual slot 0x2AC of the vtable at object +0: 169 dummies (0x08..0x2A8), then get(). */
 #define D(n) virtual void d##n();
 struct V {
+    IG_MWCC_VT_HEADER();
     D(00) D(01) D(02) D(03) D(04) D(05) D(06) D(07) D(08) D(09)
     D(10) D(11) D(12) D(13) D(14) D(15) D(16) D(17) D(18) D(19)
     D(20) D(21) D(22) D(23) D(24) D(25) D(26) D(27) D(28) D(29)

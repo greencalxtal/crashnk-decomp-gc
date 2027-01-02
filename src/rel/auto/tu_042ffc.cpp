@@ -1,6 +1,8 @@
 // main_rel unit .text 0x42FFC-0x430B8: load a 13 row, 2 column string table.
 // Offsets, calls and data references were read from the retail disassembly.
 
+#include "ig/ig_vtable_header.h"
+
 typedef signed char s8;
 typedef unsigned char u8;
 typedef signed int s32;
@@ -26,6 +28,7 @@ extern "C" {
 
 // Vtable view of an object with the vptr at +0: nine dummies put m2C at slot 0x2C.
 struct VtblOwner {
+    IG_MWCC_VT_HEADER();
     virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
     virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
     virtual void v28();
