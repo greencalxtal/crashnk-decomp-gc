@@ -17,7 +17,7 @@ void fn_1_103AC4(char* self) {
     } else {
         char* q = *(char**)(self + 0x2A8);
         *(int*)(*(char**)(q + 4) + *(int*)(q + 0x10) * 4) = lbl_1_data_15AF0;
-        *(int*)(q + 0x10) = (*(int*)(q + 0x10) + 1) % *(int*)(q + 8);
+        *(int*)(q + 0x10) = (int)((unsigned)(*(int*)(q + 0x10) + 1) % *(unsigned*)(q + 8));
     }
 }
 }

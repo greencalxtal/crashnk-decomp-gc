@@ -66,6 +66,9 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_55178.cpp` | `fn_80055178` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
 | `ig/igA_55178.cpp` | `fn_800551A0` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
 | `ig/igA_55178.cpp` | `fn_800551C8` | 40 | 99.0 | sign-extended byte forwarded to `fn_800550D0`; one word differs in the argument move |
+| `ig/igA_557E8.cpp` | `fn_800557E8` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
+| `ig/igA_557E8.cpp` | `fn_80055810` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
+| `ig/igA_557E8.cpp` | `fn_80055838` | 40 | 99.0 | same forwarders through `fn_80055750`; register choice differs |
 | `ig/igA_5695C.cpp` | `fn_80056984` | 28 | 41.4 | same two loads and null check, different schedule |
 | `ig/igDirEntry_bab8.cpp` | `fn_8005BAB8` | 248 | 96.6 | same release loop, clear loop, capacity clamp and memset; GC/2.7 colours the count and loop index the other way round (r30/r29 vs retail r29/r30) |
 | `ig/igMeta_80020084.cpp` | `fn_80020084` | 240 | 94.9 | instance creation + delete of a 0x18-byte class with two igRef fields: the instruction sequence is exact (constructor, destructor with both releases) but the class vtable is an unnamed retail symbol (`lbl_801F1054`), and a C++ class can only reference its own `__vt__` |
@@ -443,8 +446,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_8008C1BC.cpp` | `fn_8008C204` | 120 | 82.5 | lazy global creation: same calls and arguments; retail keeps the argument in a callee-saved register and reuses the global address register, GC/2.7 rematerialises both |
 | `ig/igA_8008D9E8.cpp` | `fn_8008D9E8` | 80 | 48.5 | static initializer of a global ref: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
 | `ig/igA_8008E1C0.cpp` | `fn_8008E238` | 160 | 91.75 | reference lookup copied into +0: same calls and refcount sequence (addRef on the stored copy, release of the temporary); register allocation differs |
-| `ig/igA_8008E598.cpp` | `fn_8008E598` | 72 | 99.44 | ten-register vtable call with two by-pointer results: one word differs in the local slot setup |
-| `ig/igA_8008E598.cpp` | `fn_8008E5E0` | 96 | 99.17 | two conditional vtable calls: one word differs in the member reload |
 | `rel/rel_105c.cpp` | `fn_1_105C` | 504 | 93.4 | boot step: same 17 calls in order, the 64-bit tick counter multiply and the mode tests; GC/2.7 folds the two boot-global loads into `lwzu` and schedules the multiply differently |
 | `rel/rel_1c912c.cpp` | `fn_1_1C912C` | 708 | 71.4 | four inlined destructor chains of the same kind-tagged object (three vtable stores at +8, switch on +0xC dispatching to the same three functions, delete): retail repeats each base destructor's null test, GC/2.7 drops them and rematerialises the slot base per block |
 | `rel/rel_86ec.cpp` | `fn_1_86EC` | 1228 | 90.3 | boot action dispatcher: same 21 calls in the same order, same vtable slots (0xA0 gate, 0x90 lookup, 0x28 notify) and mode tests; register allocation and scheduling differ in the mode-2 loop |
@@ -923,6 +924,7 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A8D18.cpp` | `fn_800A8ED0` | 208 | 74.04 | frustum extraction: same near/far factors from m[10]/m[14], zero guards and left/right, bottom/top scales from m[0]; schedule differs |
 | `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
 | `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
+| `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 99.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
 | `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 99.3 | same global object load and slot 0x5C call; register allocation differs |
 | `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 99.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
 | `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 96.7 | same state test, early-out call and block arm; the block base is materialised differently |
@@ -1275,7 +1277,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_1a07c4.cpp` | `fn_1_1A07C4` | 220 | 96.4 | boot object creation with the kind switch and the three vtable stores: same allocations, stores and return 1; two words differ |
 | `rel/rel_1a08a0.cpp` | `fn_1_1A08A0` | 208 | 78.6 | boot object destruction: same vtable restores, kind switch, buffer/object frees and slot clear; GC/2.7 folds the repeated null checks (0xC4 vs 0xD0) |
 | `rel/rel_1039c8.cpp` | `fn_1_1039C8` | 252 | 98.8 | array flush or ring push plus the +0x294->0x1C->0x10->4 handle reset and 0x2F8 set: same calls and modulo; four words differ |
-| `rel/rel_103ac4.cpp` | `fn_1_103AC4` | 216 | 98.9 | the reverse of fn_1_1039C8 (clear 0x2F8, flush or push): same calls; one word differs |
 | `rel/rel_1798b0.cpp` | `fn_1_1798B0` | 400 | 97.4 | tagged variant read (type:8 | offset:24) with the per-type float conversions: the cell is unpacked by an inline into a {off:24, type} struct, same payload pointer, switch and results (0x178 vs 0x190) |
 | `rel/rel_179b38.cpp` | `fn_1_179B38` | 420 | 74.6 | the same variant read formatted through the variadic fn_1_13A2DC (float promoted for type 4) and fn_1_13A368 for type 5; register and schedule differ (0x1AC vs 0x1A4) |
 | `rel/rel_269ac.cpp` | `fn_1_269AC` | 400 | 63.8 | container erase: same mask/kind walk, list unlink sequence and +0x14 decrement; the iterator copy is folded into plain locals (0x160 vs 0x190) |
@@ -2216,7 +2217,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1990c0.cpp` | `fn_1_1990C0` | 428 | 96.0 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_199c30.cpp` | `fn_1_199C30` | 204 | 91.6 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19a46c.cpp` | `fn_1_19A46C` | 276 | 93.8 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
-| `rel/rel_19aa44.cpp` | `fn_1_19AA44` | 508 | 98.9 | destructor: same size/calls/stores; GC/2.7 colours self/flag into r31/r30 where retail uses r30/r31 (W6 rel-audio) |
 | `rel/rel_19aea4.cpp` | `fn_1_19AEA4` | 160 | 76.4 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19b238.cpp` | `fn_1_19B238` | 596 | 90.9 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
 | `rel/rel_19b8e8.cpp` | `fn_1_19B8E8` | 264 | 93.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W6 rel-audio) |
@@ -7126,8 +7126,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003f344.cpp` | `fn_8003FEF8` | 540 | 89.2 | measured: 86 of 135 retail instructions equal, 25 differ in registers, 12 in operands, 5 in opcode, 2 extra, 7 missing; diffcheck same |
 | `ig/ig_8003f344.cpp` | `fn_80040114` | 552 | 83.0 | compared branch by branch: reference held on the list, size, header, lengths, strings, swap of count+3 words and release match; diffcheck segfaults on the list global |
 | `ig/ig_8003f344.cpp` | `fn_8004033C` | 428 | 99.0 | measured: 88 of 107 retail instructions equal, 19 differ in registers; diffcheck same |
-| `ig/ig_800a01c8.cpp` | `fn_800A032C` | 56 | 99.3 | measured: 12 of 14 retail instructions equal, 2 differ in registers; diffcheck same |
-| `ig/ig_800a01c8.cpp` | `fn_800A0364` | 744 | 99.7 | measured: 176 of 186 retail instructions equal, 10 differ in registers; diffcheck same |
 | `ig/ig_800a1b38.cpp` | `fn_800A1B38` | 352 | 82.8 | measured: 38 of 88 retail instructions equal, 30 differ in registers, 9 in operands, 7 in opcode, 3 extra, 4 missing; diffcheck same |
 | `ig/ig_800a1b38.cpp` | `fn_800A1C98` | 80 | 74.8 | measured: 15 of 20 retail instructions equal, 1 differ in registers, 2 in operands, 1 in opcode, 2 extra, 1 missing; diffcheck same |
 | `ig/ig_800a1b38.cpp` | `fn_800A1CE8` | 244 | 90.2 | measured: 58 of 61 retail instructions equal, 3 extra, 3 missing; diffcheck same |
