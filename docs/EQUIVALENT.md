@@ -188,7 +188,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igMeta_80057CB4.cpp` | `fn_80057CB4` | 156 | 70.9 | entry lookup by name with a create fallback; same strcmp walk, register colouring differs |
 | `ig/igMeta_80058A78.cpp` | `fn_80058A78` | 240 | 88.0 | object init from a settings record plus vtable flush; same call sequence, GC/2.7 colours the saved values differently |
 | `ig/igMeta_80058B68.cpp` | `fn_80058B68` | 116 | 86.0 | the shortened init with the context arguments swapped; same calls, register choice differs |
-| `ig/igMeta_80058BDC.cpp` | `fn_80058BDC` | 208 | 98.1 | object reset and bookkeeping refresh; same four vtable slots and the holder increment, GC/2.7 schedules the vtable loads slightly differently |
 | `ig/igMeta_80058CAC.cpp` | `fn_80058CAC` | 168 | 71.4 | one-time default value, size and creator of a meta object; same allocation/read/delete, GC/2.7 folds the meta base reloads |
 | `ig/igMeta_80058D94.cpp` | `fn_80058D94` | 492 | 80.6 | two field registrations (name intern, string release, field setup); same call sequence and table offsets, register colouring differs |
 | `ig/igMeta_80052DFC.cpp` | `fn_80052DFC` | 136 | 70.0 | element-count growth for a serialized slot; same stride call, rounded-up divide and fn_80053480 call, GC/2.7 colours the meta and size differently |
@@ -4133,7 +4132,6 @@ near zero even for identical instruction sequences.
 | Unit | Function | Bytes | Fuzzy % | Reason |
 |---|---|---|---|---|
 | `rel/rel_12ba4.cpp` | `fn_1_12BCC` | 80 | 48.5 | static initializer: clears the global at `lbl_1_bss_4684` and calls `__register_global_object(&global, fn_1_7A0C, lbl_1_bss_4678)`; the `.ctors` word is emitted with `__declspec(section ".ctors")` as in rel_19858c.cpp. Retail also has a store to +4 behind an unconditional `b` that can never run (dead code), which the audit flags; mwcc emits the zero store as `stwu` and drops the dead block, so behaviour is identical (fuzzy estimated from mnemonics, objdiff not run) |
-| `rel/rel_fba4.cpp` | `fn_1_FBA4` | 100 | 98.8 | name split: strchr for `_`, one more `_` search, fn_1_22D004 lookup on lbl_1_bss_60990, byte +0x1C = 1 on -1; same 25 instructions and relocations, MWCC picks r3 for the global in the -1 branch (retail r4; local, alias and direct forms all give r3), and the fuzzy figure is an instruction-count estimate (objdiff needs a TTY here) (audit clean) |
 | `rel/rel_6fe4.cpp` | `fn_1_6FE4` | 284 | 93.8 | track-first entry comparator: same strstr("gfx/track") flags, type-9 ordering, strcmp tail and _savegpr_28/_restgpr_28 frame as retail; retail keeps the entry pointers in r29 (a) and r28 (b) and copies a before the type load, ours swaps them to r28/r29 (audit clean) |
 | `rel/rel_7b6c.cpp` | `fn_1_7B6C` | 260 | 95.8 | request setup: two allocations (0x28, 0x134) through fn_1_236D64, fn_1_2397AC/fn_1_2556C8, vtable +0xE4 call on the manager swapped into lbl_802334E4 and restored through fn_1_237544; same calls, offsets and 0x30 frame, MWCC swaps the r28/r29 roles of the request and result and uses r5 for the vtable (fuzzy estimated from the instruction diff, audit clean) |
 
@@ -7229,7 +7227,7 @@ near zero even for identical instruction sequences.
 | `ig/ig_80108d54.cpp` | `fn_80108EB0` | 316 | 98.7 | measured: 75 of 79 retail instructions equal, 3 in operands, 1 missing; diffcheck same |
 | `ig/ig_80108d54.cpp` | `fn_80108FEC` | 132 | 92.7 | measured: 24 of 33 retail instructions equal, 8 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_801093b8.cpp` | `fn_801093B8` | 192 | 93.3 | measured: 46 of 48 retail instructions equal, 1 in operands, 3 extra, 1 missing; diffcheck same |
-| `ig/ig_80109924.cpp` | `fn_80109924` | 296 | 98.7 | measured: 57 of 74 retail instructions equal, 17 differ in registers; diffcheck same |
+| `ig/ig_80109924.cpp` | `fn_80109924` | 296 | 99.0 | measured: 61 of 74 retail instructions equal, 13 differ in registers; diffcheck same |
 | `ig/ig_80108b54.cpp` | `fn_80108B54` | 480 | 97.3 | same calls, field indices 0-2 and 7-11, stored values and symbol offsets as retail; register and address-load differences only |
 | `ig/ig_80109770.cpp` | `fn_80109770` | 420 | 97.0 | same calls, four typed fields, count 10 and symbol offsets as retail; register and address-load differences only |
 | `ig/ig_80109a54.cpp` | `fn_80109A54` | 952 | 64.9 | same branches and call sequence as retail; globals at 0x534..0x54C are addressed by their own symbols lbl_8023FE4C/lbl_8023FE50 instead of off the lbl_8023F918 base |
@@ -7525,7 +7523,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_12fa98.cpp` | `fn_1_12FA98` | 276 | 94.5 | measured: 58 of 69 retail instructions equal, 6 in operands, 3 in opcode, 2 missing; diffcheck same |
 | `auto/tu_12fa98.cpp` | `fn_1_12FBDC` | 240 | 95.6 | measured: 47 of 60 retail instructions equal, 12 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `auto/tu_12fcdc.cpp` | `fn_1_12FD34` | 92 | 97.4 | measured: 16 of 23 retail instructions equal, 7 differ in registers; diffcheck same |
-| `auto/tu_12ff74.cpp` | `fn_1_1301E0` | 456 | 98.4 | measured: 111 of 114 retail instructions equal, 3 in opcode; diffcheck same |
+| `auto/tu_12ff74.cpp` | `fn_1_1301E0` | 456 | 98.2 | measured: 108 of 114 retail instructions equal, 3 differ in registers, 3 in opcode; diffcheck same |
 | `ig/ig_800bf644.cpp` | `fn_800BF644` | 64 | 98.1 | measured: 14 of 16 retail instructions equal, 2 in operands; diffcheck same |
 | `ig/ig_800bf644.cpp` | `fn_800BF684` | 56 | 94.5 | measured: 10 of 14 retail instructions equal, 4 in operands; diffcheck same |
 | `ig/ig_800bf72c.cpp` | `fn_800BF72C` | 296 | 78.1 | measured: 56 of 74 retail instructions equal, 2 differ in registers, 4 in operands, 6 in opcode, 2 extra, 6 missing; diffcheck same |
