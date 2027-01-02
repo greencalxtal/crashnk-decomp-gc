@@ -6,14 +6,20 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+struct Queued {
+    virtual void v08();
+    virtual void destroy();  // 0x0C
+    virtual void release();  // 0x10
+};
+
 extern "C" void fn_1_94B0(char* self) {
     for (int i = 0; i < *(int*)(self + 0x40); i++) {
-        char* object = ((char**)self)[i];
-        ((void (*)(void*))(*(void***)object)[0xC / 4])(object);
+        Queued* object = ((Queued**)self)[i];
+        object->destroy();
     }
     for (int i = 0; i < *(int*)(self + 0x40); i++) {
-        char* object = ((char**)self)[i];
-        ((void (*)(void*))(*(void***)object)[0x10 / 4])(object);
+        Queued* object = ((Queued**)self)[i];
+        object->release();
     }
     *(int*)(self + 0x40) = 0;
 }
