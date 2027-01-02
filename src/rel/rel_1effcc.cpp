@@ -8,9 +8,6 @@
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same calls, stores
-// and arguments verified against the retail disassembly; GC/2.7
-// register allocation/scheduling differs (see the fuzzy rows).
 
 typedef unsigned char u8;
 
@@ -19,9 +16,28 @@ struct Byte80Obj {
     u8 byte80;        // +0x80
 };
 
+// Vtable at +0: 19 dummies (0x08..0x50), slot 0x54 is slot54() (this only).
 struct Vt54 {
-    u8 pad000[0x54];
-    void (*slot54)(void* self);               // +0x54
+    virtual void d08();
+    virtual void d0C();
+    virtual void d10();
+    virtual void d14();
+    virtual void d18();
+    virtual void d1C();
+    virtual void d20();
+    virtual void d24();
+    virtual void d28();
+    virtual void d2C();
+    virtual void d30();
+    virtual void d34();
+    virtual void d38();
+    virtual void d3C();
+    virtual void d40();
+    virtual void d44();
+    virtual void d48();
+    virtual void d4C();
+    virtual void d50();
+    virtual void slot54();
 };
 
 struct Self {
@@ -42,7 +58,7 @@ extern "C" void fn_1_1EFFCC(Self* arg0) {
         fn_8012973C(arg0->f230, arg0->f34);
     if (arg0->f234->byte80 == 0)
         fn_8012973C(arg0->f234, arg0->f34);
-    ((Vt54*)*(void***)arg0->f230)->slot54(arg0->f230);
-    ((Vt54*)*(void***)arg0->f234)->slot54(arg0->f234);
+    ((Vt54*)arg0->f230)->slot54();
+    ((Vt54*)arg0->f234)->slot54();
     fn_8010CE28(arg0);
 }
