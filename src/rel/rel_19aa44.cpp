@@ -60,9 +60,8 @@ struct Obj {
     Holder f68;
 };
 
-extern "C" void* fn_1_19AA44(void* self, short flag) {
+extern "C" void* fn_1_19AA44(Obj* o, short flag) {
     short f = flag;
-    Obj* o = (Obj*)self;
     if (o != 0) {
         o->vt = &lbl_1_data_25AD4;
         fn_80006FAC((char*)o + 0x7C, (void*)fn_1_19AC40, 4, 4);
