@@ -6,6 +6,15 @@
 typedef signed long s32;
 typedef unsigned char u8;
 
+struct Getter {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void* get(s32 n);  // 0x1C
+};
+
 extern "C" void fn_1_75A68(void* self, void* arg);
 extern "C" void* lbl_1_bss_84C0;
 extern "C" char lbl_1_data_E764[];
@@ -14,12 +23,10 @@ extern "C" char lbl_1_data_BE0[];
 extern "C" char lbl_1_data_AAC0[];
 
 extern "C" void* fn_1_76B60(void* self, void* arg) {
-    typedef void* (*GetFn)(void*, s32);
     fn_1_75A68(self, arg);
     *(void**)((char*)self + 0x4) = lbl_1_data_E764;
     *(u8*)((char*)self + 0x8) = 0;
-    void** vt = *(void***)arg;
-    void* r = ((GetFn)vt[0x1C / 4])(arg, 0xC);
+    void* r = static_cast<Getter*>(arg)->get(0xC);
     if (r != 0) {
         void* g = lbl_1_bss_84C0;
         void* r7 = *(void**)((char*)g + 0xC);
