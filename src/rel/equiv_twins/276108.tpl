@@ -30,6 +30,7 @@ extern "C" Eq276108* ${name}(Eq276108* self, int count) {
     self->f0 = 0;
     self->f4 = 0;
     self->f8 = 0;
+    int i;
     int n;
     Eq276108Tmp tmp;
     tmp.a = 0;
@@ -40,7 +41,7 @@ extern "C" Eq276108* ${name}(Eq276108* self, int count) {
         ${s2}(tmp.c);
     }
     ${s3}(self, count);
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         ${s4}(&self->list, &i);
     }
     return self;
