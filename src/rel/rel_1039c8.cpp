@@ -19,10 +19,10 @@ void fn_1_1039C8(char* self) {
     } else {
         char* q = *(char**)(self + 0x2A8);
         *(int*)(*(char**)(q + 4) + *(int*)(q + 0x10) * 4) = lbl_1_data_15AEC;
-        *(int*)(q + 0x10) = (*(int*)(q + 0x10) + 1) % *(int*)(q + 8);
+        *(unsigned*)(q + 0x10) = (*(unsigned*)(q + 0x10) + 1) % *(unsigned*)(q + 8);
     }
-    char* h = *(char**)(*(char**)(*(char**)(self + 0x294) + 0x1C) + 0x10);
-    char* r = *(char**)(h + 4);
+    char* r = *(char**)(*(char**)(*(char**)(self + 0x294) + 0x1C) + 0x10);
+    r = *(char**)(r + 4);
     fn_1_214160(r);
     fn_1_214288(r);
     *(unsigned char*)(self + 0x2F8) = 1;
