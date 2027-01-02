@@ -1,6 +1,7 @@
 // ig unit .text 0x8004E814-0x8004E878: when flags is 0 or shares a bit with lbl_801F8C70, calls slot 0x5C of the
 // object that self's 0x134 slot returns.
 #include "ig/ig_object.h"
+#include "ig/ig_vtable.h"
 
 #define FLD(T, p, off) (*(T*)((igU8*)(p) + (off)))
 #define VFN(p, off) (*(void**)(*(igU8**)(p) + (off)))
@@ -10,8 +11,8 @@ extern "C" igU32 lbl_801F8C70;
 
 extern "C" void fn_8004E814(void* self, void* a, igU32 flags, igS32 c) {
     if (flags == 0 || (flags & lbl_801F8C70)) {
-        void* obj = ((void* (*)(void*))VFN(self, 0x134))(self);
+        void* obj = ((igObjectVt0*)self)->v0x134();
         if (obj)
-            ((void (*)(void*, void*, igS32))VFN(obj, 0x5C))(obj, a, c + 1);
+            ((igObjectVt2*)obj)->v0x05C(a, (void*)(c + 1));
     }
 }
