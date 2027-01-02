@@ -16,6 +16,8 @@
 // and arguments verified against the retail disassembly; GC/2.7
 // register allocation/scheduling differs (see the fuzzy rows).
 
+#include "ig/ig_vtable_header.h"
+
 typedef unsigned char u8;
 typedef unsigned long u32;
 typedef signed long s32;
@@ -55,14 +57,12 @@ struct Self8F {
 };
 
 struct Vt54 {
-    u8 pad000[0x54];
-    s32 (*slot54)(void* self, s32 a, s32 b, s32 c, s32 d); // +0x54
-    void* (*slot58)(void* self);         // +0x58
-    u8 pad5C[0x60 - 0x5C];
-    void (*slot60)(void* self, s32 a);                     // +0x60
-    void (*slot64)(void* self, s32 a);                     // +0x64
+    IG_MWCC_VT_HEADER();
+    // 22 dummies put slot60 at vtable offset 0x60 (8 + 4 * 22).
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05(); virtual void d06(); virtual void d07(); virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21();
+    virtual void slot60(s32 a);  // +0x60
+    virtual void slot64(s32 a);  // +0x64
 };
-
 struct VtDCA {
     u8 pad000[0xDC];
     s32 (*slotDC)(void* self, s32 a, s32 b, s32 c, s32 d); // +0xDC
@@ -126,12 +126,12 @@ extern "C" s32 fn_1_1E9238(Self8F* arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 
 extern "C" void fn_1_1E92BC(Self8F* arg0) {
     Rt* obj = currentSlot(arg0);
-    ((Vt54*)*(void***)obj)->slot60(obj, lbl_1_bss_58960 * 4);
+    ((Vt54*)obj)->slot60(lbl_1_bss_58960 * 4);
 }
 
 extern "C" void fn_1_1E92FC(Self8F* arg0) {
     Rt* obj = currentSlot(arg0);
-    ((Vt54*)*(void***)obj)->slot64(obj, lbl_1_bss_58960 * 4);
+    ((Vt54*)obj)->slot64(lbl_1_bss_58960 * 4);
 }
 
 extern "C" void fn_1_1E933C(Self8F* arg0, s32 arg1);
