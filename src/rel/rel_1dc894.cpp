@@ -49,7 +49,7 @@ struct StrDeep {
     static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     ~StrDeep() {
         if (p) {
-            Rt* h = fn_1_19FE2C(this);
+            Rt* h = (Rt*)(p - 8);
             u32 n = h->rc - 1;
             h->rc = n;
             if (n == 0) fn_8006BD54(h->vt, h);
