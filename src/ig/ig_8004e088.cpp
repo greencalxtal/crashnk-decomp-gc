@@ -8,5 +8,5 @@
 extern "C" void* fn_80073644(igU32 size);
 
 extern "C" void* fn_8004E088(igU32 a, igU32 b) {
-    return fn_80073644(a + b);
+    return fn_80073644(b + a);
 }
