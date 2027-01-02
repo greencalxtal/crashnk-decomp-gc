@@ -374,7 +374,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80065520.cpp` | `fn_800656E8` | 224 | 83.2 | clear the registry container and the current entry; same loops and releases |
 | `ig/igA_80065520.cpp` | `fn_800657C8` | 200 | 90.6 | drop every entry the predicate accepts, from the end; same erase and releases |
 | `ig/igA_80068A9C.cpp` | `fn_80068A9C` | 504 | 92.9 | register one engine class and twelve properties, creating default objects lazily; same entries, fields and factory store |
-| `ig/igA_4b2e0.cpp` | `fn_8004B2E0` | 76 | 99.5 | same 19 instructions; retail loads the vtable into r12 before the +0xE4 load, GC/2.7 uses r5 as the intermediate (the call target is r12 in both) |
 | `ig/igA_8004E358.cpp` | `fn_8004E358` | 316 | 89.0 | same size, structure and calls; the first loop swaps the index and entry registers (retail i=r27, entry=r28; GC/2.7 the reverse), the second loop matches |
 | `ig/igA_8004E358.cpp` | `fn_8004E494` | 176 | 90.3 | virtual call at vtable +0x68: retail loads the vtable into r12, GC/2.7 into r4 (same two dependent loads); the rest is identical |
 | `rel/rel_1792ec.cpp` | `fn_1_1792EC` | 96 | 99.6 | same 25 instructions; retail loads the owner vtable into r12 before the +0x2C slot, GC/2.7 uses r5 as the intermediate |
@@ -1840,7 +1839,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1daae0.cpp` | `fn_1_1DAAE0` | 296 | 43.5 | static initializer: float limits into the lbl_1_bss_53298 pool, fn_80007024 table build, five __register_global_object calls; GC/2.7 schedules the address materialisations differently and drops the dead destructor tails (the equiv-twin sinit class) (W3 vendor) |
 | `rel/rel_1dac78.cpp` | `fn_1_1DAD34` | 376 | 98.9 | manual destroy chain (vtable walk-down, RefT releases, StrDeep via fn_1_19FE2C, conditional free): same stores and calls; GC/2.7 lays the member-release tails out differently (fn_1_1DAC78 itself matches) (W3 vendor) |
 | `rel/rel_1db08c.cpp` | `fn_1_1DB08C` | 188 | 67.6 | meta field setup: same calls and arguments; GC/2.7 rematerialises the string-table base at each use where retail holds it in r31 and does not re-set the unused fn_80048270 argument (the fields-init class) (W3 vendor) |
-| `rel/rel_1db530.cpp` | `fn_1_1DB530` | 476 | 99.5 | vvCarSmoke instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
 | `rel/rel_1db8ec.cpp` | `fn_1_X001DB8EC` | 168 | 77.7 | vvCarSmoke meta field setup: same calls, kind/flag stores and field naming; GC/2.7 rematerialises the string-table base where retail holds it in r31 (the fields-init class) (W3 vendor) |
 | `rel/rel_1dc894.cpp` | `fn_1_1DC894` | 476 | 98.1 | vvWRippleStorage instantiate: same allocation, vtable chain, self-node stores and teardown; GC/2.7 folds the StrDeep header access onto the data pointer (the known fold) (W3 vendor) |
 | `rel/rel_1dcc48.cpp` | `fn_1_1DCC48` | 516 | 98.3 | vvWRippleStorage meta field setup: same calls, float defaults and lazy pooled values; GC/2.7 keys three words differently around the field setters (W3 vendor) |
@@ -2600,7 +2598,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_22d8e0.cpp` | `fn_1_22D8E0` | 920 | 71.6 | length normalize + rescale: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22dee8.cpp` | `fn_1_22DEE8` | 272 | 89.4 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e2cc.cpp` | `fn_1_22E2CC` | 120 | 50.2 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 99.5 | lazy float getter with vcall: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e964.cpp` | `fn_1_22E964` | 348 | 83.0 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22eac0.cpp` | `fn_1_22EAC0` | 1304 | 94.6 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -4543,7 +4540,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_2f1758.cpp` | `fn_1_2F1D44` | 104 | 88.3 | retail stores an unset register (f6) into d[3]; zero is stored instead |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1DAC` | 128 | 66.8 | retail stores an unset register (f8) into d[3]; zero is stored instead |
 | `rel/rel_2f1758.cpp` | `fn_1_2F1E2C` | 100 | 91.6 | same float ops; mwcc register allocation/scheduling differs |
-| `ig/ig_800e141c.cpp` | `fn_800E141C` | 168 | 99.5 | vtable call through a function-pointer table: register choice differs |
 | `ig/ig_800e14d4.cpp` | `fn_800E1580` | 268 | 95.6 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E168C` | 308 | 95.4 | vtable call through a function-pointer table and register choice differ |
 | `ig/ig_800e14d4.cpp` | `fn_800E1800` | 300 | 97.4 | vtable call through a function-pointer table and register choice differ |
@@ -6767,7 +6763,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_800386c4.cpp` | `fn_800386C4` | 352 | 78.1 | refcount release and null-check layout differ from retail (78 %) |
 | `ig/ig_8003a270.cpp` | `fn_8003A270` | 196 | 89.6 | temporary register order differs from retail (90 %) |
 | `ig/ig_800392f8.cpp` | `fn_800392F8` | 92 | 72.7 | the incoming r4 is reloaded before the vtable call (ours overwrites it, retail passes it through) |
-| `ig/ig_80039518.cpp` | `fn_80039518` | 92 | 99.6 | one instruction order difference at the callback call (99.6 %) |
 | `ig/ig_800393bc.cpp` | `fn_800393BC` | 100 | 77.7 | return path and strchr call order differ (78 %) |
 | `ig/ig_80039574.cpp` | `fn_80039574` | 192 | 77.9 | temporary and call order differ from retail (not byte-matched) |
 | `ig/ig_80039148.cpp` | `fn_80039148` | 264 | 92.3 | singleton init branch layout differs from retail |
