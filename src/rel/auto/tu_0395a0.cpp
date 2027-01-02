@@ -3,14 +3,20 @@
 // at lbl_1_bss_730+0x54, vtable slot 0x1C with size 0xC, then fn_1_3A9A8)
 // and copies the cached pointer into self+0x14.
 //
-// EQUIVALENT, not matching (equivalents log): same calls and offsets as
-// build/GCNE7D/main_rel/asm/auto/tu_0395a0.s; only register allocation differs.
+// Matches the retail asm (build/GCNE7D/main_rel/asm/auto/tu_0395a0.s). The
+// allocator object's vtable is reached through a class with dummy virtuals so that
+// mwcc loads the vptr into r12 like retail.
 
 typedef unsigned char u8;
 
 #define P(p, o) (*(void**)((u8*)(p) + (o)))
-// vtable slot 0x1C: allocator method, this = o, size = sz.
-#define VALLOC(o, sz) ((*(void* (**)(void*, int))(*(u8**)(o) + 0x1C))((o), (sz)))
+
+// Allocator object: vtable slot 0x1C is the 6th virtual (8 + 4 * 5).
+struct Alloc395 {
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03();
+    virtual void d04();
+    virtual void* alloc(int sz);
+};
 
 extern "C" void* lbl_1_bss_730;
 extern "C" void* lbl_1_bss_BE8C;
@@ -20,7 +26,7 @@ extern "C" void* fn_1_3A9A8(void* obj, void* mgr);
 extern "C" void fn_1_395A0(u8* self) {
     void* mgr = fn_1_136A10(P(lbl_1_bss_730, 0x54), 1);
     if (lbl_1_bss_BE8C == 0) {
-        void* r = VALLOC(mgr, 0xC);
+        void* r = ((Alloc395*)mgr)->alloc(0xC);
         if (r) r = fn_1_3A9A8(r, mgr);
         lbl_1_bss_BE8C = r;
     }
