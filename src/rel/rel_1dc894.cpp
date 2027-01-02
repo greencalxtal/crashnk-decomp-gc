@@ -6,9 +6,7 @@
 // lbl_1_data_28874. Reads the context word at lbl_802329D0+0x390 between
 // construction and destruction (the INSTANTIATE shape of rel_1d4aec.cpp).
 //
-// EQUIVALENT, not matching (docs/EQUIVALENT.md): same allocation,
-// construction, reads and teardown; GC/2.7 folds the StrDeep header access
-// onto the data pointer where retail materialises it (the known fold).
+// Matching: the StrDeep header is p - 8 inline, as in retail.
 //
 // Flags (cflags_rel, GC/2.7):
 //     -O4 -inline auto -fp hardware -Cpp_exceptions off -RTTI off
@@ -49,7 +47,7 @@ struct StrDeep {
     static void operator delete(void* p) { __dl__8igObjectFPv(p); }
     ~StrDeep() {
         if (p) {
-            Rt* h = fn_1_19FE2C(this);
+            Rt* h = (Rt*)(p - 8);
             u32 n = h->rc - 1;
             h->rc = n;
             if (n == 0) fn_8006BD54(h->vt, h);
