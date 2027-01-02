@@ -7,11 +7,15 @@ static inline void unref(void* p) {
         ((igObject*)p)->release();
 }
 
-// member release; retail tests the member's address as well
-static inline void unrefAt(void* obj, igU32 offset) {
-    void** slot = (void**)((char*)obj + offset);
-    if (slot)
-        unref(*slot);
+// member release at obj+0x1C; retail tests the member's address as well
+struct MemberAt1C {
+    char pad[0x1C];
+    void* member;
+};
+static inline void unrefAt1C(void* obj) {
+    MemberAt1C* m = (MemberAt1C*)obj;
+    if (&m->member)
+        unref(m->member);
 }
 
 extern "C" char lbl_8021DCA8[];
@@ -27,7 +31,7 @@ extern "C" void* fn_80136394() {
     void* result = *(void**)(obj + lbl_802329D0->_390);
     if (obj) {
         *(void**)obj = lbl_8021DCA8;
-        unrefAt(obj, 0x1C);
+        unrefAt1C(obj);
         __dl__8igObjectFPv(obj);
     }
     return result;

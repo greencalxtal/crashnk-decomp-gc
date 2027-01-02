@@ -32,6 +32,7 @@ extern "C" Eq276108* fn_1_276108(Eq276108* self, int count) {
     self->f0 = 0;
     self->f4 = 0;
     self->f8 = 0;
+    int i;
     int n;
     Eq276108Tmp tmp;
     tmp.a = 0;
@@ -42,7 +43,7 @@ extern "C" Eq276108* fn_1_276108(Eq276108* self, int count) {
         fn_1_236D24(tmp.c);
     }
     fn_1_277200(self, count);
-    for (int i = 0; i < count; i++) {
+    for (i = 0; i < count; i++) {
         fn_1_2783EC(&self->list, &i);
     }
     return self;

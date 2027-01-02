@@ -25,9 +25,9 @@ extern "C" void* fn_1_258A30(void* arg0_, s16 arg1) {
                 fn_80006E00(*(void**)(arg0 + 4));
             }
         }
-    }
-    if (arg1 > 0) {
-        fn_80006E00(arg0_);
+        if (arg1 > 0) {
+            fn_80006E00(arg0_);
+        }
     }
     return arg0_;
 }
