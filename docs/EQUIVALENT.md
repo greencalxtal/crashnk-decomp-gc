@@ -487,7 +487,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_80093764.cpp` | `fn_800937BC` | 112 | 85.4 | temporary result forwarded to two virtual slots: same calls (+0x330 with mode 1, +0x74), register allocation and temporary size differ |
 | `ig/igA_8009595C.cpp` | `fn_8009595C` | 128 | 99.38 | state reset: same +0x2F4 call, release and clears; one word differs in the object register |
 | `ig/igA_8009646C.cpp` | `fn_8009647C` | 28 | 70.0 | three-word getter: same three loads and stores, GC/2.7 orders the pointer stores differently |
-| `ig/igA_800976F4.cpp` | `fn_800976F4` | 136 | 99.7 | state reset: same +0x1FC call, release and clears; one word differs in the object register |
 | `rel/rel_178dcc.cpp` | `fn_1_178DCC` | 208 | 98.0 | line scanner: same loop, token call and longest-count update; GC/2.7 keeps the cursor in r29 (retail r31) and tests the line start before the loop bound |
 | `rel/rel_178dcc.cpp` | `fn_1_178E9C` | 52 | 73.5 | newline count over the buffer: same countdown loop and byte test; GC/2.7 hoists the loop count into a different register |
 | `rel/rel_178dcc.cpp` | `fn_1_178ED0` | 260 | 63.9 | token scanner: same quote/comma/comment state and cap check; register allocation around the copy pointer and state byte differs throughout |
@@ -890,7 +889,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_ad170.cpp` | `fn_1_AD170` | 68 | 99.4 | same two releases (fn_801672C8 then vtable slot 0xA0); mwcc keeps the vtable in r4 where retail uses r12 |
 | `rel/rel_27f04.cpp` | `fn_1_27F04` | 96 | 52.7 | same vtable/scale stores, three floats and the payload pointer; retail keeps the vector loads ahead of the stores, mwcc interleaves load/store and needs one more instruction |
 | `rel/rel_20878.cpp` | `fn_1_20878` | 100 | 98.9 | same move-first-to-tail of the +0x740/+0x744 list with the count bump; four words of register choice differ |
-| `rel/rel_219f4.cpp` | `fn_1_219F4` | 104 | 99.6 | same helper reset/extent cache and virtual slot 0x14 call; two words differ in the call setup |
 | `rel/rel_a2378.cpp` | `fn_1_A2378` | 128 | 74.1 | same 0x58-stride name scan returning the record or null; the loop induction is 0x10 bytes longer in mwcc |
 | `rel/rel_278024.cpp` | `fn_1_278024` | 140 | 54.4 | same back-to-front destroy of the 0x34-byte array and count reset; retail's inlined destructor guard checks (three `addic.` before the call) are not reproduced |
 | `rel/rel_6c0d8.cpp` | `fn_1_6C0D8` | 136 | 82.9 | same manager lock, child bind and +0xDC/+0xE4 size sum; mwcc orders the field loads differently and is 4 bytes shorter |
@@ -5671,7 +5669,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_075ed8.cpp` | `fn_1_76258` | 1352 | 66.0 | Equivalent: same score structure, branch and multiply order differs; not byte-matched |
 | `auto/tu_075ed8.cpp` | `fn_1_767A0` | 24 | 98.3 | Equivalent: single float store |
 | `auto/tu_075ed8.cpp` | `fn_1_767B8` | 292 | 60.2 | Equivalent: same list walk and mask, list-head call register handling differs |
-| `auto/tu_011fb0.cpp` | `fn_1_11FB0` | 152 | 99.7 | vtable pointer loaded into r6 instead of r12 (mwcc register allocation of the indirect call temp); all instructions and control flow match |
 | `auto/tu_0d6b20.cpp` | `fn_1_D6B20` | 2604 | 45.6 | byte-addressed stack frame reproduces the retail spills and offsets; uninitialised slot 0x10C read as zero (feeds only 0x1EC, never read by fn_1_D6A74); normalise uses the repo sqrtf (frsqrte Newton, same as retail) |
 | `auto/tu_0d6b20.cpp` | `fn_1_D754C` | 864 | 52.7 | byte-addressed stack frame reproduces the retail spills; uninitialised slot 0x6C read as zero once before the loop (becomes the w of the quaternion); vtable call as retail |
 | `auto/tu_112544.cpp` | `fn_1_11259C` | 2228 | 43.0 | same calls, field offsets and float expressions as retail; mwcc keeps the matrix temporaries in other stack slots and schedules the float math differently, and the dead retail stores of the unused locals are not emitted |
@@ -6320,7 +6317,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_07c768.cpp` | `fn_1_7CA80` | 828 | 78.1 | mwcc register allocation differs: same walks, erases and calls |
 | `auto/tu_07c768.cpp` | `fn_1_7CDBC` | 344 | 29.9 | retail orders the slot-object stores differently: same effects |
 | `auto/tu_07c768.cpp` | `fn_1_7CF14` | 60 | 0.0 | mwcc inlines fn_1_7CA80 and fn_1_7C844 here: same call sequence |
-| `ig/ig_8004c1a4.cpp` | `fn_8004C1A4` | 112 | 99.6 | x |
 | `ig/ig_8004c214.cpp` | `fn_8004C214` | 88 | 89.3 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004c29c.cpp` | `fn_8004C29C` | 332 | 72.8 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004c3e8.cpp` | `fn_8004C3E8` | 640 | 80.7 | same calls and stores as retail; register temporaries and branch layout differ |
@@ -7800,7 +7796,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004a224.cpp` | `fn_8004A88C` | 136 | 98.2 | measured: 33 of 34 retail instructions equal, 1 in opcode; diffcheck same |
 | `ig/ig_8004a9e4.cpp` | `fn_8004A9E4` | 316 | 93.5 | measured: 49 of 79 retail instructions equal, 21 differ in registers, 9 in operands, 4 extra; diffcheck same |
 | `ig/ig_8004b15c.cpp` | `fn_8004B15C` | 60 | 92.0 | measured: 12 of 15 retail instructions equal, 3 differ in registers, 1 extra; diffcheck same |
-| `ig/ig_8004b244.cpp` | `fn_8004B244` | 124 | 99.7 | measured: 29 of 31 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_8004b3ac.cpp` | `fn_8004B3AC` | 108 | 96.1 | measured: 26 of 27 retail instructions equal, 1 differ in registers, 1 extra; diffcheck same |
 | `ig/ig_8004b458.cpp` | `fn_8004B458` | 3404 | 94.0 | measured: 286 of 851 retail instructions equal, 388 differ in registers, 153 in operands, 7 in opcode, 2 extra, 17 missing; diffcheck same |
 | `ig/ig_80049b3c.cpp` | `fn_80049B3C` | 220 | 86.4 | measured: 44 of 55 retail instructions equal, 6 differ in registers, 1 in operands, 2 in opcode, 3 extra, 2 missing; diffcheck same |
