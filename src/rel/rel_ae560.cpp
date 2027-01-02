@@ -19,7 +19,7 @@ int fn_1_AE560(char* name) {
     for (int i = 0; i < 0x1D; i++)
         if (fn_8003D81C(lbl_1_data_10B94[i], name) == 0)
             return i;
-    if (fn_8003D81C(lbl_1_data_10E1C, name) == 0)
+    if (fn_8003D81C(name, lbl_1_data_10E1C) == 0)
         return 0x12;
     return -1;
 }
