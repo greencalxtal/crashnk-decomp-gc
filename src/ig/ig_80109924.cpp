@@ -2,6 +2,7 @@
 // Camera-like object: derives the missing field of view from the aspect and
 // builds the two projection matrices.
 #include "ig/ig_types.h"
+#include "ig/ig_vtable_header.h"
 
 typedef igF32 f32;
 
@@ -26,8 +27,41 @@ void fn_800A66FC(void* m);
 void fn_800A7A00(void* m, f32 a, f32 b, f32 c, f32 d, f32 e);
 }
 
+// 27 dummies put setMatrix at vtable offset 0x74 (8 + 4 * 27).
+struct VtSetMatrix {
+    IG_MWCC_VT_HEADER();
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual void v09();
+    virtual void v10();
+    virtual void v11();
+    virtual void v12();
+    virtual void v13();
+    virtual void v14();
+    virtual void v15();
+    virtual void v16();
+    virtual void v17();
+    virtual void v18();
+    virtual void v19();
+    virtual void v20();
+    virtual void v21();
+    virtual void v22();
+    virtual void v23();
+    virtual void v24();
+    virtual void v25();
+    virtual void v26();
+    virtual void setMatrix(void* m);
+};
+
 static inline void setMatrix(void* obj, void* m) {
-    ((void (*)(void*, void*))(*(void***)obj)[0x74 / 4])(obj, m);
+    ((VtSetMatrix*)obj)->setMatrix(m);
 }
 
 extern "C" void fn_80109924(ProjView* self) {

@@ -23,11 +23,12 @@ int fn_1_22D004(char* table, char* key);
 }
 
 extern "C" {
-void fn_1_FBA4(const char* name) {
+int fn_1_FBA4(const char* name) {
     char* q = strchr(strchr(name, '_') + 1, '_');
     int r = fn_1_22D004(lbl_1_bss_60990, q + 1);
     if (r == -1) {
         lbl_1_bss_60990[0x1C] = 1;
     }
+    return r;
 }
 }
