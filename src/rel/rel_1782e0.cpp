@@ -4,6 +4,18 @@
 
 #include "rel/rsa_bits.h"
 
+// Same call as rng_next (vtable slot +0x14 of the RNG object), as a virtual call
+// so the vptr is loaded into r12 like retail.
+struct Rng {
+    virtual void d08();
+    virtual void d0C();
+    virtual void d10();
+    virtual u32 next14(u32 max);
+};
+static inline u32 rng_call(void* rng, u32 max) {
+    return ((Rng*)rng)->next14(max);
+}
+
 extern "C" {
 extern void* lbl_1_bss_49064;
 void fn_1_17A394(void* p, u32 n, u32 m, void* q);
@@ -11,9 +23,9 @@ void fn_1_17A394(void* p, u32 n, u32 m, void* q);
 void* fn_1_1782E0(void* self, void* owner) {
     RsaBox* b = (RsaBox*)self;
     b->owner = owner;
-    b->len = rng_next((u8*)lbl_1_bss_49064 + 0x1C, 0x7FFFFFFF);
+    b->len = rng_call((u8*)lbl_1_bss_49064 + 0x1C, 0x7FFFFFFF);
     for (u32 i = 0; i < 16; i++) {
-        b->out[i] = (u8)rng_next((u8*)lbl_1_bss_49064 + 0x1C, 0xFF);
+        b->out[i] = (u8)rng_call((u8*)lbl_1_bss_49064 + 0x1C, 0xFF);
     }
     fn_1_17A394(b->out, 16, 0x400, &b->d);
     return self;
