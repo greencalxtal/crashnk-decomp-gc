@@ -90,10 +90,7 @@ extern "C" void fn_1_4E88(void* self, u8 mode, u8 flag, u32 value) {
     req.f34 = 0x80;
     req.f38 = 0x40;
 
-    if (mode != 0) {
-        r8 = *(u32*)((u8*)lbl_1_bss_8904 + 4);
-    }
-    req.f44 = r8;
+    req.f44 = (mode != 0) ? *(u32*)((u8*)lbl_1_bss_8904 + 4) : r8;
 
     req.f48 = *(u32*)((u8*)lbl_1_bss_B834 + 4);
     req.f4C = flag;
