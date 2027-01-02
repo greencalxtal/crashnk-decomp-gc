@@ -39,11 +39,6 @@ struct VtView9 {
     virtual void slot(void* a);
 };
 
-// Slot 0x2C of the reader's object, the reader as the argument.
-static void reader_vcall_2C(void* reader) {
-    void* obj = P(reader, 0);
-    ((VtView9*)obj)->slot(reader);
-}
 
 extern "C" void fn_1_7894C(void* self) {
     void* x = fn_1_78CB8(self);
@@ -54,7 +49,10 @@ extern "C" void fn_1_7894C(void* self) {
     F(self, 0x24) = fn_1_1798B0(r30, 5, 0);
     F(self, 0x28) = fn_1_1798B0(r30, 6, 0);
     fn_1_179630(r30, -1);
-    reader_vcall_2C(r30);
+    {
+        void* obj = P(r30, 0);
+        ((VtView9*)obj)->slot(r30);
+    }
     F(self, 0x20) = lbl_1_rodata_1494C * (f32)U(self, 0x1C);
     B(self, 0x10) = 1;
 }
