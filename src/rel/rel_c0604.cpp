@@ -95,19 +95,19 @@ void fn_1_C06D8(SelfC06* self) {
 
     for (i = 0; i < self->f90; i++) {
         EntryC06* e = (EntryC06*)((char*)self->f8C + i * 0x30);
-        e->f0 = 0;
         e->f4 = 0;
-        e->f8 = 0;
+        e->f0 = 0;
         e->fC = 0;
+        e->f8 = 0;
         e->x = lbl_1_rodata_152F4;
         e->y = lbl_1_rodata_152F4;
         e->z = lbl_1_rodata_152F4;
-        e->f1C = 0xFFFFFFFF;
         e->f20 = 0xFFFFFFFF;
+        e->f1C = 0xFFFFFFFF;
         e->f24 = 0;
         e->f28 = 0;
-        e->b2C = 0;
         e->b2D = 0;
+        e->b2C = 0;
         e->f0 = *(u32*)((char*)*(void**)&lbl_1_bss_1330C + 0x24) + i * 0x64;
     }
 }
