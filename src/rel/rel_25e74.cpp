@@ -47,10 +47,16 @@ void* fn_1_25E74(Holder* self, void* arg);
 void* fn_1_25F10(Holder* self, s16 arg);
 }
 
+// Dummy virtuals put allocate() at retail slot 0x1C (8 + 4 * 5).
+struct NodeSrcVt {
+    virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
+    virtual void* allocate(int size);
+};
+
 void* fn_1_25E74(Holder* self, void* arg) {
     self->f0 = arg;
     void* p = self->f0;
-    Node* n = (Node*)((void* (*)(void*, int))(*(Vtbl**)p)->slots[7])(p, 0x14);
+    Node* n = (Node*)((NodeSrcVt*)p)->allocate(0x14);
     if (n != 0) {
         n->f0 = p;
         n->f4 = (Vtbl*)lbl_1_data_1D70;

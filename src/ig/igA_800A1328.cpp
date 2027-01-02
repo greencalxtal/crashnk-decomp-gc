@@ -119,8 +119,8 @@ extern "C" void fn_800A156C(igF32* self, igF32* out) {
 
 // Index bit 2/1/0 selects the x/y/z source among the pairs
 // (self[2], self[5]), (self[3], self[6]), (self[4], self[7]).
-// At optimization level 1 (retail case-block scheduling).
-#pragma optimization_level 1
+// At optimization level 2 (retail jump-table register choice).
+#pragma optimization_level 2
 extern "C" void fn_800A15E8(igF32* self, igU32 index, igF32* out) {
     switch (index) {
     case 7: { igF32 a = self[2]; igF32 b = self[3]; out[0] = a; igF32 c = self[4]; out[1] = b; out[2] = c; break; }

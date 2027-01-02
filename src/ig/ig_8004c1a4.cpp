@@ -15,11 +15,17 @@ extern "C" void* lbl_802335F0;
 extern "C" void* lbl_80233838;
 extern "C" void* lbl_80233850;
 
+// Dummy virtuals put call() at retail slot 0x10 (8 + 4 * 2).
+struct HookVt {
+    virtual void d0(); virtual void d1();
+    virtual void* call(void* self);
+};
+
 extern "C" void* fn_8004C1A4(void* self) {
     if (lbl_80233B78 == 0)
         fn_8003DA40();
     void* hook = lbl_80233B78;
     if (hook)
-        return ((void* (*)(void*, void*))VFN(hook, 0x10))(hook, self);
+        return ((HookVt*)hook)->call(self);
     return fn_80073644(self);
 }

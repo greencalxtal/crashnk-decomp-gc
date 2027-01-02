@@ -11,10 +11,16 @@ void fn_1_20CBC(void* helper, void*);
 int fn_1_20EB0(void* helper);
 }
 
+// Dummy virtuals put call() at retail slot 0x14 (8 + 4 * 3).
+struct SelfVt {
+    virtual void d0(); virtual void d1(); virtual void d2();
+    virtual void call(int a, int b, int c);
+};
+
 extern "C" void fn_1_219F4(char* self, void* a2) {
     fn_1_20CBC(self + 0x14, a2);
     *(int*)(self + 0x8) = fn_1_20EB0(self + 0x14);
     *(int*)(self + 0xC) = 0;
     *(int*)(self + 0x10) = 0;
-    ((void (*)(void*, int, int, int))(*(void***)self)[0x14 / 4])(self, 0, 0, 0);
+    ((SelfVt*)self)->call(0, 0, 0);
 }
