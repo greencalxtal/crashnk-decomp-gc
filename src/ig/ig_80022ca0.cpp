@@ -2,6 +2,7 @@
 // Retail names unknown; functions keep their fn_ symbols.
 
 #include "ig/ig_object.h"
+#include "ig/ig_vtable_header.h"
 
 extern "C" {
 void* fn_80023720(void* pool);
@@ -47,7 +48,12 @@ struct Registry : Object {
     igS32 count;    // C
 };
 
-typedef void (*ResetFn)(Registry*);
+// Dummies v00..v16 put reset at vtable offset 0x4C (8 + 4 * 17).
+struct VtReset {
+    IG_MWCC_VT_HEADER();
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
+    virtual void reset();
+};
 
 static inline void addRef(Object* o) {
     if (o)
@@ -74,7 +80,7 @@ extern "C" void fn_80022CA0(Registry* self) {
     release(self->entries);
     self->entries = list;
     decRef(self->entries);
-    ((ResetFn)VF(self, 0x4C))(self);
+    ((VtReset*)self)->reset();
     void* meta = fn_80056AE8(lbl_801F1618);
     self->count = fn_80056A68(meta) - 1;
     if (self->count >= self->entries->count)
