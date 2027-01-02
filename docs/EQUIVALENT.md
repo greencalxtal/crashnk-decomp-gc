@@ -693,7 +693,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_27329c.cpp` | `fn_1_27329C` | 60 | 74.9 | same container clear with 0x60-byte elements; identical count arithmetic and reset, the empty loop is not reproduced |
 | `rel/rel_84000.cpp` | `fn_1_84000` | 64 | 96.3 | same signed /32 index, %32 bit and zero-test; GC/2.7 ends the test with rlwinm instead of retail's srwi |
 | `rel/rel_115b9c.cpp` | `fn_1_115B9C` | 84 | 99.5 | same virtual create(0xB98), null check and hand-off to fn_1_115BF0; mwcc loads the vtable into r5 where retail uses r12 |
-| `rel/rel_1b8dcc.cpp` | `fn_1_1B8DCC` | 84 | 99.5 | same boot-manager fetch (+0x54) and virtual slot 0x2C call; mwcc loads the vtable into r5 where retail uses r12 |
 | `rel/rel_6c4c.cpp` | `fn_1_6C4C` | 132 | 96.9 | boot-object destructor: same +0x5DCC release through the vtable, notify calls and conditional delete; register allocation of the vtable call differs |
 | `rel/rel_7228.cpp` | `fn_1_7228` | 140 | 93.0 | same 0xFA-slot scan with the type-2 state transition and 0x60 stride; loop register allocation differs |
 | `rel/rel_f540.cpp` | `fn_1_F540` | 136 | 99.4 | same two vtable releases and field clears; mwcc loads the vtables through different registers |
@@ -1153,7 +1152,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_d7de8.cpp` | `fn_1_D7DE8` | 148 | 99.7 | destructor: only the virtual-slot target register differs (retail loads `*(void**)obj` into r12, GC/2.7 into r5 then moves) |
 | `rel/rel_d53d8.cpp` | `fn_1_D53D8` | 148 | 99.7 | same destructor shape, same two-word register difference |
 | `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
-| `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
 | `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |
 | `ig/igA_800B4188.cpp` | `fn_800B4188` | 252 | 22.9 | paired-single weighted skinning accumulation; scalar C with the same per-vertex sums and the same stored xyz |
 | `ig/igA_800B4188.cpp` | `fn_800B4284` | 140 | 2.4 | paired-single 4x4 transform of a vertex list; scalar C |
@@ -2058,7 +2056,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1efe0c.cpp` | `fn_1_1EFE0C` | 56 | 41.8 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1efe48.cpp` | `fn_1_1EFE48` | 76 | 92.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1efe48.cpp` | `fn_1_1EFE94` | 296 | 91.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
-| `rel/rel_1effcc.cpp` | `fn_1_1EFFCC` | 136 | 99.4 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1f18b0.cpp` | `fn_1_1F18B0` | 64 | 57.5 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 | `rel/rel_1f18b0.cpp` | `fn_1_1F18F0` | 260 | 92.6 | same calls, stores and arguments verified against retail asm; GC/2.7 register allocation/scheduling differs (W5 vendor) |
 
@@ -2131,7 +2128,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_177ec8.cpp` | `fn_1_177EC8` | 580 | 74.1 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_17810c.cpp` | `fn_1_178154` | 240 | 68.0 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_178244.cpp` | `fn_1_178244` | 108 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
-| `rel/rel_1782e0.cpp` | `fn_1_1782E0` | 176 | 99.5 | meta field setup: same calls, arguments and stores; GC/2.7 rematerialises the string-table base (the fields-init class) (W5 rel-audio) |
 | `rel/rel_1783d0.cpp` | `fn_1_1783D0` | 332 | 67.4 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_1783d0.cpp` | `fn_1_17851C` | 672 | 69.8 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
 | `rel/rel_1787bc.cpp` | `fn_1_1787BC` | 376 | 75.7 | same calls/stores transliterated from the draft; GC/2.7 scheduling and register choices differ (W5 rel-audio) |
@@ -2603,7 +2599,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_22dee8.cpp` | `fn_1_22DEE8` | 272 | 89.4 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e2cc.cpp` | `fn_1_22E2CC` | 120 | 50.2 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e868.cpp` | `fn_1_22E868` | 124 | 99.5 | lazy float getter with vcall: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_22e904.cpp` | `fn_1_22E904` | 96 | 99.6 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22e964.cpp` | `fn_1_22E964` | 348 | 83.0 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22eac0.cpp` | `fn_1_22EAC0` | 1304 | 94.6 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22eac0.cpp` | `fn_1_22EFD8` | 376 | 90.4 | GX metric + object-list build: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
