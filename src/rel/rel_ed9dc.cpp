@@ -43,7 +43,7 @@ static inline u32 pack_color(const float* v) {
 }
 
 extern "C" void fn_1_ED9DC(HudText* self, const char* name, const char* value) {
-    char* str = lbl_1_data_13A40;
+    char* const str = lbl_1_data_13A40;
     fn_1_ECF48(self, name, value);
     if (strcmp(name, str + 0xBC) == 0) { // "font"
         RefObj* font = fn_1_F765C(value);
