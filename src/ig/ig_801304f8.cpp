@@ -4,11 +4,42 @@
 
 extern "C" void fn_800A66FC(void* m);
 
+struct VCall {
+    virtual void d00();
+    virtual void d01();
+    virtual void d02();
+    virtual void d03();
+    virtual void d04();
+    virtual void d05();
+    virtual void d06();
+    virtual void d07();
+    virtual void d08();
+    virtual void d09();
+    virtual void d10();
+    virtual void d11();
+    virtual void d12();
+    virtual void d13();
+    virtual void d14();
+    virtual void d15();
+    virtual void d16();
+    virtual void d17();
+    virtual void d18();
+    virtual void d19();
+    virtual void d20();
+    virtual void d21();
+    virtual void d22();
+    virtual void d23();
+    virtual void d24();
+    virtual void d25();
+    virtual void d26();
+    virtual void d27();
+    virtual void call(); // +0x78
+};
+
 extern "C" void fn_801304F8(igU8* self) {
     igU8* sub = *(igU8**)(self + 0x68);
     if (sub) {
-        void** vt = *(void***)sub;
-        ((void (*)(void*))vt[0x78 / 4])(sub);
+        ((VCall*)sub)->call();
         fn_800A66FC(self + 0x20);
     }
 }
