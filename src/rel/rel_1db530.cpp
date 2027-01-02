@@ -8,7 +8,7 @@ extern void* lbl_1_data_285C0[];
 struct ListHead {
     void* next;
     void* prev;
-    ListHead() {
+    void init() {
         next = 0;
         prev = 0;
         next = this;
@@ -25,6 +25,8 @@ struct SmokeGen : ChainB<StrFlat> {
     u8 pad108[0x1C];
     SmokeGen() {
         vt = lbl_1_data_2DBF0;
+        list38.init();
+        list40.init();
         r104.p = 0;
     }
     ~SmokeGen() { vt = lbl_1_data_2DBF0; }
