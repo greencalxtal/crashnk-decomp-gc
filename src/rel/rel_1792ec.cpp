@@ -11,31 +11,32 @@
 
 typedef unsigned long u32;
 
-struct VTable {
-    u32 pad00[0xB];           // 0x00
-    void (*release)(void*);   // 0x2C
-};
-
-struct Owner {
-    VTable* vtable;  // 0x00
+struct Releasable {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void v1C();
+    virtual void v20();
+    virtual void v24();
+    virtual void v28();
+    virtual void release(void* member);  // 0x2C
 };
 
 struct Reader {
-    Owner* field00;  // 0x00
-    void* field04;   // 0x04
-    u32 field08;     // 0x08
-    u32 field0C;     // 0x0C
-    u32 field10;     // 0x10
-    u32 field14;     // 0x14
+    Releasable* field00;  // 0x00
+    void* field04;        // 0x04
+    u32 field08;          // 0x08
+    u32 field0C;          // 0x0C
+    u32 field10;          // 0x10
+    u32 field14;          // 0x14
 };
-
-typedef void (*ReleaseFn)(void*, void*);
 
 extern "C" void fn_1_1792EC(Reader* self) {
     void* member = self->field04;
     if (member != 0) {
-        ReleaseFn release = *(ReleaseFn*)((char*)self->field00->vtable + 0x2C);
-        release(self->field00, member);
+        self->field00->release(member);
     }
     self->field04 = 0;
     self->field0C = 0;

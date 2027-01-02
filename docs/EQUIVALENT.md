@@ -377,7 +377,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_4b2e0.cpp` | `fn_8004B2E0` | 76 | 99.5 | same 19 instructions; retail loads the vtable into r12 before the +0xE4 load, GC/2.7 uses r5 as the intermediate (the call target is r12 in both) |
 | `ig/igA_8004E358.cpp` | `fn_8004E358` | 316 | 89.0 | same size, structure and calls; the first loop swaps the index and entry registers (retail i=r27, entry=r28; GC/2.7 the reverse), the second loop matches |
 | `ig/igA_8004E358.cpp` | `fn_8004E494` | 176 | 90.3 | virtual call at vtable +0x68: retail loads the vtable into r12, GC/2.7 into r4 (same two dependent loads); the rest is identical |
-| `rel/rel_1792ec.cpp` | `fn_1_1792EC` | 96 | 99.6 | same 25 instructions; retail loads the owner vtable into r12 before the +0x2C slot, GC/2.7 uses r5 as the intermediate |
 | `rel/rel_179780.cpp` | `fn_1_179780` | 304 | 73.5 | tagged-value read: the tag/offset extraction is confirmed (union of a 32-bit word with `tag:8; offset:24`), but GC/2.7 keeps it in one register while retail spills the tag byte and rebuilds the word with `rlwimi`, 0x40 bytes shorter overall |
 | `rel/rel_179cdc.cpp` | `fn_1_179CDC` | 440 | 67.1 | same table lookup, tag switch and string compare as `fn_1_179780`; same spill/rebuild difference, 0x18 bytes shorter |
 | `ig/igA_4b198.cpp` | `fn_8004B198` | 60 | 92.0 | forwards two arguments to virtual slot +0xBC of the singleton at lbl_802334E4; retail loads the singleton into r3 and the vtable into r12, GC/2.7 keeps them in two temporaries and copies to r3 (one extra `mr`) |
@@ -775,7 +774,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_84288.cpp` | `fn_1_84288` | 52 | 89.2 | same 1..6 bounds check and 7-wide byte lookup; GC/2.7 orders the index arithmetic differently |
 | `rel/rel_8468c.cpp` | `fn_1_8468C` | 64 | 83.8 | same guarded fn_1_84000 call and zero-byte test; the index arithmetic and compare form differ |
 | `rel/rel_76ae8.cpp` | `fn_1_76AE8` | 72 | 74.7 | same four-way descriptor choice from +0x54/+0x58 with the +4 default; GC/2.7 branches in a different order and reloads the global |
-| `rel/rel_116884.cpp` | `fn_1_116884` | 72 | 99.4 | same detach(-1) then vtable +0x2C call on the owned object; one register differs |
 | `ig/igA_8009F10C.cpp` | `fn_8009F10C` | 100 | 88.9 | forwards the vtable call at 0x8C with a 12-byte scratch row indexed by the 16-bit id; same call and arguments, register choice and scratch scheduling differ |
 | `ig/igA_8009F10C.cpp` | `fn_8009F170` | 1336 | 75.6 | update packet: same vtable calls (0x84/0x74/0x78/0x7C/0x80/0x88) with the same arguments, field offsets and divisors (74/170/15); mwcc schedules the bit loop and the four byte blocks differently (0x534 vs 0x538 bytes) |
 | `ig/igA_8009F10C.cpp` | `fn_8009F6A8` | 92 | 29.1 | same bit permutation of the 16-bit packet (verified bit by bit against the twelve rlwinm/clrlslwi ops); mwcc merges the OR chain into fewer rotates (0x34 vs 0x5C bytes) |
@@ -895,7 +893,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_a2378.cpp` | `fn_1_A2378` | 128 | 74.1 | same 0x58-stride name scan returning the record or null; the loop induction is 0x10 bytes longer in mwcc |
 | `rel/rel_278024.cpp` | `fn_1_278024` | 140 | 54.4 | same back-to-front destroy of the 0x34-byte array and count reset; retail's inlined destructor guard checks (three `addic.` before the call) are not reproduced |
 | `rel/rel_6c0d8.cpp` | `fn_1_6C0D8` | 136 | 82.9 | same manager lock, child bind and +0xDC/+0xE4 size sum; mwcc orders the field loads differently and is 4 bytes shorter |
-| `rel/rel_94b0.cpp` | `fn_1_94B0` | 160 | 99.5 | same two virtual loops (slot 0xC then 0x10) over the +0x40 queue and count reset; four words of register choice differ |
 | `rel/rel_38944.cpp` | `fn_1_38944` | 164 | 61.5 | same container iteration at +0x164 releasing each node through slot 0x14; mwcc's iterator compare is 0x10 bytes shorter |
 | `rel/rel_13a638.cpp` | `fn_1_13A638` | 160 | 85.8 | same slot-0x1C allocation of 0x44 bytes, three sub-object initials, five-argument setup and tail store; mwcc is 4 bytes shorter |
 | `rel/rel_179e94.cpp` | `fn_1_179E94` | 160 | 87.1 | same descriptor tag check, range test and table read returning whether the type (the top byte of the cell word) is zero; register allocation differs |
@@ -1453,7 +1450,6 @@ retail hashes green.
 | `rel/rel_4ed10.cpp` | `fn_1_4ED10` | 16 | 68.8 | element accessor: mwcc folds the +0x20 field into the index register (`addi r0,r4,0x20; lwzx r3,r3,r0`); retail adds the scaled index to the base and uses `lwz 0x20(r3)` |
 | `rel/rel_4edd8.cpp` | `fn_1_4EDD8` | 16 | 68.8 | the same 0x14-byte element accessor with field +0x2C: the same index fold |
 | `rel/rel_138e14.cpp` | `fn_1_138E14` | 80 | 99.2 | creates the default object through fn_8006666C and calls vtable slot 0x50 on a stack temporary; GC/2.7 colours the temporary, the object and the vtable chain differently (12/20 words) |
-| `rel/rel_1b8d78.cpp` | `fn_1_1B8D78` | 84 | 99.5 | fetches the manager at lbl_1_bss_730+0x54 and calls its virtual slot 0x1C; two words differ in the vtable load chain |
 | `rel/rel_97ce0.cpp` | `fn_1_97CE0` | 116 | 28.8 | measured: 11 of 29 retail instructions equal, 11 differ in registers, 6 in opcode, 1 extra, 1 missing; diffcheck same |
 | `rel/rel_13b864.cpp` | `fn_1_13B864` | 124 | 99.7 | vtable dispatch loop over the object array: two words differ in the vtable slot load and the argument setup |
 | `rel/rel_275be4.cpp` | `fn_1_275BE4` | 252 | 81.6 | unique insert into an ordered map with a signed 64-bit key: same walk, left/leftmost flags and insert call; the carry-chain compares use other registers |
@@ -7192,7 +7188,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8003e974.cpp` | `fn_8003E974` | 116 | 92.2 | measured: 26 of 29 retail instructions equal, 1 differ in registers, 2 in opcode; diffcheck same |
 | `ig/ig_8003e9f0.cpp` | `fn_8003E9F0` | 164 | 94.3 | measured: 37 of 41 retail instructions equal, 2 differ in registers, 2 in opcode; diffcheck same |
 | `ig/ig_8003ea9c.cpp` | `fn_8003EA9C` | 196 | 89.1 | measured: 41 of 49 retail instructions equal, 3 differ in registers, 2 in operands, 2 in opcode, 2 extra, 1 missing; diffcheck same |
-| `ig/ig_8003eb98.cpp` | `fn_8003EB98` | 224 | 99.5 | same calls and loop as retail (signed bound, entries from index 1, unlock on both exits); only register differences; diffcheck cannot build the thread list |
 | `ig/ig_8003ef04.cpp` | `fn_8003EF04` | 300 | 87.9 | measured: 61 of 75 retail instructions equal, 1 differ in registers, 5 in operands, 1 in opcode, 7 missing; diffcheck same |
 | `ig/ig_8003f1d8.cpp` | `fn_8003F1D8` | 288 | 84.2 | meta registration calls, arguments and stores match the asm; differs in instruction order and address materialisation; diffcheck segfaults on the meta globals |
 | `ig/ig_8003f344.cpp` | `fn_8003F344` | 108 | 99.6 | measured: 25 of 27 retail instructions equal, 2 differ in registers; diffcheck same |
