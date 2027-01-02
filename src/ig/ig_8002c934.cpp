@@ -1,9 +1,8 @@
 // ig unit .text 0x8002C934-0x8002C968
 
 #include "ig/ig_driver_db.h"
-
-typedef void (*SetFn)(void* self, const double* value);
+#include "ig/ig_vtable.h"
 
 extern "C" void fn_8002C934(void* field, double value) {
-    (*(SetFn**)field)[0x80 / 4](field, &value);
+    ((igObjectVt*)field)->v0x080(&value);
 }
