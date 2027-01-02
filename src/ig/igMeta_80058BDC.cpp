@@ -17,7 +17,7 @@ extern "C" void fn_80058BDC(void* self, void* other) {
     ((igObjectVt*)self)->v0x008((void*)0);
     ((igObjectVt*)self)->v0x030((void*)0);
     ((igObjectVt*)self)->v0x020((void*)1);
-    Holder* holder = (Holder*)((igObjectVt*)self)->v0x04C(self);
+    Holder* holder = (Holder*)((igObjectVt0*)self)->v0x04C();
     if (holder) {
         holder->count++;
         if (holder->owner)
