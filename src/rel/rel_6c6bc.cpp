@@ -6,6 +6,13 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
+struct Owner {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual unsigned char sw(char* obj, int one, unsigned char flag, int value);  // 0x14
+};
+
 extern "C" {
 void fn_1_6C6BC(char* self, char* obj, int value, unsigned char flag);
 }
@@ -15,9 +22,7 @@ void fn_1_6C6BC(char* self, char* obj, int value, unsigned char flag) {
         return;
     unsigned char old = *(unsigned char*)(obj + 0x1C);
     *(unsigned char*)(obj + 0x1C) = 0;
-    unsigned char r = ((unsigned char (*)(char*, char*, int, unsigned char, int)) *
-                       (void**)((char*)*(void**)self + 0x14))(self, obj, 1,
-                                                              *(unsigned char*)(obj + 0x1E), value);
+    unsigned char r = reinterpret_cast<Owner*>(self)->sw(obj, 1, *(unsigned char*)(obj + 0x1E), value);
     if (r == 0) {
         *(unsigned char*)(obj + 0x1C) = old;
     } else {
