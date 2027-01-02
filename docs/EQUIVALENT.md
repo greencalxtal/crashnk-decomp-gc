@@ -4910,7 +4910,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_89910.cpp` | `fn_1_89910` | 268 | 95.4 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89a1c.cpp` | `fn_1_89A1C` | 132 | 63.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89aa0.cpp` | `fn_1_89AA0` | 84 | 38.8 | mwcc schedule and register use differ from retail; same calls, offsets and results |
-| `rel/rel_89af4.cpp` | `fn_1_89AF4` | 180 | 99.3 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89ba8.cpp` | `fn_1_89BA8` | 160 | 69.6 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89c84.cpp` | `fn_1_89C84` | 84 | 77.1 | mwcc schedule and register use differ from retail; same calls, offsets and results |
 | `rel/rel_89dc0.cpp` | `fn_1_89DC0` | 168 | 94.5 | mwcc schedule and register use differ from retail; same calls, offsets and results |
@@ -6323,7 +6322,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004e6e4.cpp` | `fn_8004E6E4` | 104 | 91.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e74c.cpp` | `fn_8004E74C` | 112 | 84.6 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e7c4.cpp` | `fn_8004E7C4` | 68 | 81.8 | same calls and stores as retail; register temporaries and branch layout differ |
-| `ig/ig_8004e814.cpp` | `fn_8004E814` | 124 | 99.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e890.cpp` | `fn_8004E890` | 224 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e970.cpp` | `fn_8004E970` | 216 | 80.2 | same calls and stores as retail; register temporaries and branch layout differ |
 | `png/png_8015e140.cpp` | `fn_8015E140` | 392 | 92.4 | hIST: retail uses different register allocation and stack layout; same checks, reads and png_set_hIST call |
@@ -7614,7 +7612,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_2766e4.cpp` | `fn_1_276FA8` | 204 | 74.4 | measured: 15 of 51 retail instructions equal, 20 differ in registers, 10 in operands, 4 in opcode, 4 extra, 2 missing; diffcheck same |
 | `auto/tu_2766e4.cpp` | `fn_1_277074` | 240 | 77.1 | measured: 30 of 60 retail instructions equal, 16 differ in registers, 5 in operands, 6 in opcode, 3 extra, 3 missing; diffcheck same |
 | `ig/ig_8002c894.cpp` | `fn_8002C894` | 152 | 89.5 | measured: 32 of 38 retail instructions equal, 2 in operands, 4 missing; diffcheck same |
-| `ig/ig_8002c934.cpp` | `fn_8002C934` | 52 | 99.2 | measured: 11 of 13 retail instructions equal, 2 differ in registers; diffcheck same |
 | `ig/ig_8002e038.cpp` | `fn_8002E038` | 180 | 95.4 | measured: 33 of 45 retail instructions equal, 7 differ in registers, 3 in operands, 1 in opcode, 1 missing; diffcheck same |
 | `ig/ig_8002e170.cpp` | `fn_8002E170` | 224 | 99.3 | measured: 50 of 56 retail instructions equal, 6 differ in registers; diffcheck same |
 | `ig/ig_8002e170.cpp` | `fn_8002E250` | 472 | 87.2 | measured: 78 of 118 retail instructions equal, 18 differ in registers, 17 in operands, 2 in opcode, 5 extra, 3 missing; diffcheck same |
