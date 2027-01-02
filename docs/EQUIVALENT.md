@@ -941,7 +941,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800A8D18.cpp` | `fn_800A8ED0` | 208 | 74.04 | frustum extraction: same near/far factors from m[10]/m[14], zero guards and left/right, bottom/top scales from m[0]; schedule differs |
 | `rel/rel_20af8.cpp` | `fn_1_20AF8` | 108 | 84.6 | same four 0x170-stride virtual resets (slot 0x10 with arg 1) and pending-byte clear; the loop index and sub-object base are coloured in the other registers |
 | `rel/rel_20cbc.cpp` | `fn_1_20CBC` | 60 | 99.2 | same word store, helper call and two byte stores; one word differs in the argument register |
-| `rel/rel_20eb0.cpp` | `fn_1_20EB0` | 60 | 99.3 | same singleton load, +4 vtable base and slot 0x34 call; GC/2.7 materialises the vtable with an extra load |
 | `rel/rel_4c3f8.cpp` | `fn_1_4C3F8` | 56 | 99.3 | same global object load and slot 0x5C call; register allocation differs |
 | `rel/rel_4c6ec.cpp` | `fn_1_4C6EC` | 120 | 96.7 | same state test, early-out call and block arm; the block base is materialised differently |
 | `rel/rel_4cab0.cpp` | `fn_1_4CAB0` | 96 | 95.2 | same vtable call (slot 0x1C on arg0+0x14) and five-argument tail call; GC/2.7 reloads the vtable base |
@@ -1142,7 +1141,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_d7de8.cpp` | `fn_1_D7DE8` | 148 | 99.7 | destructor: only the virtual-slot target register differs (retail loads `*(void**)obj` into r12, GC/2.7 into r5 then moves) |
 | `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
 | `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
-| `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |
 | `ig/igA_800B4188.cpp` | `fn_800B4188` | 252 | 22.9 | paired-single weighted skinning accumulation; scalar C with the same per-vertex sums and the same stored xyz |
 | `ig/igA_800B4188.cpp` | `fn_800B4284` | 140 | 2.4 | paired-single 4x4 transform of a vertex list; scalar C |
 | `ig/igA_800B4188.cpp` | `fn_800B4310` | 88 | 31.1 | paired-single 3x4 transform of one vertex; scalar C |
@@ -2561,7 +2559,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_227154.cpp` | `fn_1_22736C` | 160 | 99.2 | reset/release/lazy-create/scale: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22762c.cpp` | `fn_1_22762C` | 516 | 72.9 | descriptor build + bucket append/pop: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_22762c.cpp` | `fn_1_227830` | 704 | 73.8 | descriptor build + bucket append/pop: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_227b20.cpp` | `fn_1_227BD8` | 580 | 98.9 | instantiate + destructor: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_227ff4.cpp` | `fn_1_227FF4` | 632 | 97.3 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_228858.cpp` | `fn_1_228858` | 164 | 99.0 | stop sub-objects + phase wrap: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_228858.cpp` | `fn_1_2288FC` | 468 | 79.8 | stop sub-objects + phase wrap: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -5899,9 +5896,7 @@ near zero even for identical instruction sequences.
 | `auto/tu_024020.cpp` | `fn_1_24034` | 296 | 99.0 | swapped registers for slot index and card pointer |
 | `ig/ig_801485d8.cpp` | `fn_801485D8` | 172 | 96.2 | register allocation in the reverse search loop |
 | `ig/ig_801485d8.cpp` | `fn_80148684` | 48 | 99.2 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
-| `ig/ig_801488c4.cpp` | `fn_801488C4` | 124 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
 | `ig/ig_80148ae0.cpp` | `fn_80148AE0` | 296 | 95.5 | stack vector initialisation order and register allocation |
-| `ig/ig_80148c68.cpp` | `fn_80148C68` | 308 | 99.0 | virtual call through a raw vtable index: mwcc uses another register for the vtable/target; same calls and order |
 | `ig/ig_8014a7e4.cpp` | `fn_8014A7E4` | 216 | 90.8 | reference temporary spelled as a volatile local: register allocation and reload order differ |
 | `ig/ig_8014a7e4.cpp` | `fn_8014A8BC` | 392 | 95.3 | register allocation and stack vector store order |
 | `ig/ig_8014a7e4.cpp` | `fn_8014AD80` | 108 | 95.9 | saved register assignment and branch layout |
@@ -6319,7 +6314,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004e158.cpp` | `fn_8004E158` | 104 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e2a4.cpp` | `fn_8004E2A4` | 180 | 60.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e58c.cpp` | `fn_8004E58C` | 300 | 73.9 | same calls and stores as retail; register temporaries and branch layout differ |
-| `ig/ig_8004e6b8.cpp` | `fn_8004E6B8` | 44 | 99.1 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e6e4.cpp` | `fn_8004E6E4` | 104 | 91.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e74c.cpp` | `fn_8004E74C` | 112 | 84.6 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e7c4.cpp` | `fn_8004E7C4` | 68 | 81.8 | same calls and stores as retail; register temporaries and branch layout differ |
