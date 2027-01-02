@@ -39,8 +39,8 @@ void fn_1_24020(Probe* self) {
 }
 
 static inline void* findSave(Probe* self) {
-    int i;
     void* card;
+    int i;
     for (i = 0; i < 4; i++) {
         card = self->heap->alloc(0x58);
         if (card) {
