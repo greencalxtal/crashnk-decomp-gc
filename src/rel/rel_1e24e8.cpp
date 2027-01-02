@@ -47,6 +47,7 @@ struct Obj1E26A8 : ObjBase {
     ~Obj1E26A8() { vt = (void**)lbl_1_data_29A88; }
 };
 
+#pragma opt_propagation on
 extern "C" u32 fn_1_1E26A8() {
     Obj1E26A8* obj = new Obj1E26A8;
     u32 value = *(u32*)((u8*)obj + lbl_802329D0->off);
