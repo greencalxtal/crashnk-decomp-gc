@@ -1276,7 +1276,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_fe58.cpp` | `fn_1_FE58` | 228 | 84.2 | deleting destructor: same global handle release, +8 teardown calls, vtable slot 0x2C, +0xC release and delete; GC/2.7 keeps self and flag in swapped registers (0xD4 vs 0xE4) |
 | `rel/rel_1a07c4.cpp` | `fn_1_1A07C4` | 220 | 96.4 | boot object creation with the kind switch and the three vtable stores: same allocations, stores and return 1; two words differ |
 | `rel/rel_1a08a0.cpp` | `fn_1_1A08A0` | 208 | 78.6 | boot object destruction: same vtable restores, kind switch, buffer/object frees and slot clear; GC/2.7 folds the repeated null checks (0xC4 vs 0xD0) |
-| `rel/rel_1039c8.cpp` | `fn_1_1039C8` | 252 | 98.8 | array flush or ring push plus the +0x294->0x1C->0x10->4 handle reset and 0x2F8 set: same calls and modulo; four words differ |
 | `rel/rel_1798b0.cpp` | `fn_1_1798B0` | 400 | 97.4 | tagged variant read (type:8 | offset:24) with the per-type float conversions: the cell is unpacked by an inline into a {off:24, type} struct, same payload pointer, switch and results (0x178 vs 0x190) |
 | `rel/rel_179b38.cpp` | `fn_1_179B38` | 420 | 74.6 | the same variant read formatted through the variadic fn_1_13A2DC (float promoted for type 4) and fn_1_13A368 for type 5; register and schedule differ (0x1AC vs 0x1A4) |
 | `rel/rel_269ac.cpp` | `fn_1_269AC` | 400 | 63.8 | container erase: same mask/kind walk, list unlink sequence and +0x14 decrement; the iterator copy is folded into plain locals (0x160 vs 0x190) |
@@ -5283,7 +5282,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80144e4c.cpp` | `fn_80144E4C` | 280 | 92.7 | max reduction register allocation differs (match 92.7 pct) |
 | `ig/ig_80144f64.cpp` | `fn_80144F64` | 212 | 87.3 | loop register allocation and release order differ (match 87.3 pct) |
 | `ig/ig_80145038.cpp` | `fn_80145038` | 124 | 93.1 | tag load scheduled after the LR save, one instruction (match 93.1 pct) |
-| `ig/ig_801450b4.cpp` | `fn_801450B4` | 172 | 98.7 | register swaps in the copy loop (match 98.7 pct) |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2008` | 728 | 35.6 | equivalent, scale/bounds header, reg layout differs |
 | `auto/tu_2b2008.cpp` | `fn_1_2B22E0` | 164 | 62.1 | equivalent, scale record, audited clean |
 | `auto/tu_2b2008.cpp` | `fn_1_2B2384` | 772 | 35.3 | equivalent, quantiser, audited near clean, rodata constants from m2c |
