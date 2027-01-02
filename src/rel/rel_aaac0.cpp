@@ -13,8 +13,9 @@ int fn_1_AAAC0(char* self, char* name);
 }
 
 int fn_1_AAAC0(char* self, char* name) {
+    int off;
     int i = 0;
-    int off = 0;
+    off = 0;
     while (i < *(int*)(self + 8)) {
         if (strcmp(*(char**)(self + 0xC) + off + 0x44, name) == 0)
             return i;

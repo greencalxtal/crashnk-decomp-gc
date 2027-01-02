@@ -452,7 +452,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `rel/rel_2394.cpp` | `fn_1_2394` | 904 | 73.2 | boot registration: same calls in order (mode 2, one callback pair, ten named tables through the manager allocator, four singleton builders); GC/7.2's argument setup around the repeated `fn_1_136A10`/`fn_1_6DD8` pairs is scheduled differently |
 | `rel/rel_208f0.cpp` | `fn_1_208F0` | 16 | 68.8 | array element store at +0x728: same address and value; retail scales the index into r0 then stores at displacement 0x728, GC/2.7 folds the offset into the index (`addi`) and uses `stwx` |
 | `ig/igA_80093860.cpp` | `fn_80093860` | 80 | 48.5 | static initializer of a global object: retail runs an `igRef` constructor test on a null pointer before registering; the source writes the null global and calls `__register_global_object` directly (registration arguments match) |
-| `ig/igA_80090AEC.cpp` | `fn_80090AEC` | 208 | 97.67 | holder teardown: same list walk with vtable +0x64 per element, the +0x2F4 call and the reference release; GC/2.7 colours the loop index and offset registers differently |
 | `ig/igA_80090BD0.cpp` | `fn_80090BD0` | 264 | 93.94 | factory of a 0x20-byte object: same allocation, vtable chain, default-slot read, two reference releases and delete; GC/2.7 schedules the inlined releases differently |
 | `ig/igA_800912F4.cpp` | `fn_8009130C` | 44 | 80.3 | vector setters: same four float stores and dirty flag; GC/7.2 schedules the loads and stores in a different order |
 | `ig/igA_800912F4.cpp` | `fn_80091338` | 44 | 80.3 | vector setters: same four float stores and dirty flag; GC/7.2 schedules the loads and stores in a different order |
@@ -682,7 +681,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_22078.cpp` | `fn_1_22078` | 140 | 83.7 | same 0x28-entry clear, two counters and 0x1B-entry float fill from four constants; loop induction and register order differ |
 | `rel/rel_27e48.cpp` | `fn_1_27E48` | 140 | 94.0 | same manager fetch, 0x20-byte create via slot 0x1C, optional fill and hand-off; vtable call registers differ |
 | `rel/rel_4c518.cpp` | `fn_1_4C518` | 140 | 64.4 | same engine/state comparison and 3/7 dispatch with the 7-vs-3 special case; branch order and register allocation differ |
-| `rel/rel_aaac0.cpp` | `fn_1_AAAC0` | 124 | 98.5 | same strcmp scan of 0xCC-byte records returning the index or -1; register allocation differs |
 | `rel/rel_aedb0.cpp` | `fn_1_AEDB0` | 152 | 78.3 | same mode guard, frame stamp and 3/1/0 state select; branch layout and register allocation differ |
 | `rel/rel_13aec4.cpp` | `fn_1_13AEC4` | 124 | 97.6 | same list unlink of the first matching key and release via slot 0x2C; register allocation differs |
 | `rel/rel_13b5b4.cpp` | `fn_1_13B5B4` | 124 | 62.7 | same name scan over the +8 table returning the +0x20 pointer; loop register allocation and scheduling differ |
@@ -874,7 +872,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_209b8.cpp` | `fn_1_209B8` | 176 | 62.4 | same helper release plus virtual teardown of the +0x738 list; loop shape and register allocation differ |
 | `rel/rel_6ee4.cpp` | `fn_1_6EE4` | 176 | 74.4 | same 0x60-byte record state switch (case 3 returns +0x58 after setting +0x50 = 9, case 4 only sets it); mwcc lays the switch out 0x2C shorter |
 | `rel/rel_11f00.cpp` | `fn_1_11F00` | 176 | 52.1 | same bitmap/parallel-value scan clearing the first matching bit; mwcc's bit-index arithmetic is 0x10 bytes shorter |
-| `rel/rel_7d01c.cpp` | `fn_1_7D01C` | 184 | 98.4 | same float copies, two clear loops, name format and counter reset; three words of loop addressing differ |
 | `rel/rel_2b63c.cpp` | `fn_1_2B63C` | 184 | 61.9 | top-tested loop, mwcc emits the end call and compare at the top; retail rotates the loop and is 0xC shorter |
 | `rel/rel_8a878.cpp` | `fn_1_8A878` | 184 | 86.5 | same header copy from the current 12-byte record, 0x1A-entry clear and manager reset; mwcc is 0x18 shorter |
 | `rel/rel_6be90.cpp` | `fn_1_6BE90` | 188 | 97.4 | same state switch teardown, bound-object release and handle clears; four words differ around the refcount check |
@@ -4410,7 +4407,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_51b40.cpp` | `fn_1_51B40` | 272 | 54.5 | input state constructor; same stores and calls; retail has a dead `mr r7,r31` and indexes the reset loop with stfsx/stbx |
 | `rel/rel_51b40.cpp` | `fn_1_51D48` | 992 | 95.6 | per-frame input sampling; same logic and calls; retail reloads 0.0/0.5 in the second and third abs test |
 | `rel/rel_51b40.cpp` | `fn_1_521A0` | 3816 | 92.1 | input state bit-stream writer; same instruction count (954); retail reloads the clamp limits in the branches, ours keeps copies in FP registers |
-| `rel/rel_ed9dc.cpp` | `fn_1_ED9DC` | 688 | 98.8 | HUD text attribute setter (font, text, startColor, endColor, align); same logic, calls and stack layout; retail takes the first string address from the saved base register instead of rebuilding it |
 | `rel/rel_f92e0.cpp` | `fn_1_F92E0` | 7892 | 99.4 | HUD tuning table loader; same calls, offsets, rows and constants, 1973 of 1973 instructions; saved registers differ and `add` / `mr r3` are swapped in the vertex and face loops |
 | `rel/rel_f5c5c.cpp` | `fn_1_F5C5C` | 268 | 99.5 | track-map widget destructor; same member releases, array destructor and base call; the member address for the null tests lands in a different register |
 | `rel/rel_f5c5c.cpp` | `fn_1_F5D68` | 216 | 96.2 | widget attribute setter (four colors, text offset, the rest forwarded to the text element); same calls; retail keeps the string base in a saved register |
@@ -7314,7 +7310,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8001fb90.cpp` | `fn_8001FEB4` | 448 | 90.49 | measured: 81 of 112 retail instructions equal, 7 differ in registers, 12 in operands, 9 in opcode, 4 extra, 3 missing; diffcheck same |
 | `ig/ig_800212d8.cpp` | `fn_800212D8` | 140 | 96.1 | measured: 29 of 35 retail instructions equal, 5 differ in registers, 1 missing; diffcheck same |
 | `ig/ig_80021454.cpp` | `fn_80021454` | 156 | 89.7 | measured: 33 of 39 retail instructions equal, 2 in operands, 4 missing; diffcheck same |
-| `ig/ig_80022ca0.cpp` | `fn_80022CA0` | 640 | 98.7 | measured: 158 of 160 retail instructions equal, 1 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_80022f80.cpp` | `fn_80022F80` | 204 | 96.9 | measured: 32 of 51 retail instructions equal, 11 differ in registers, 7 in operands, 1 missing; diffcheck same |
 | `ig/ig_80022f80.cpp` | `fn_8002304C` | 256 | 96.6 | measured: 60 of 64 retail instructions equal, 3 differ in registers, 1 extra, 1 missing; diffcheck same |
 | `ig/ig_8001f49c.cpp` | `fn_8001F49C` | 188 | 89.3 | measured: 39 of 47 retail instructions equal, 1 differ in registers, 4 in operands, 2 extra, 3 missing; diffcheck same |
