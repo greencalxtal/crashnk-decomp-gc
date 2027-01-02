@@ -55,6 +55,7 @@ extern "C" void fn_1_210E94() {
     SceneField* s = (SceneField*)fn_80056674(m, idx + 8);
     s->f38 = sceneTexType(&lbl_1_bss_5D3D8);
     fn_80056738(m, str + 0x708, str + 0x72C, str + 0x750, idx);
+    void (*tf)() = fn_1_211054;
     MetaTail* tail = (MetaTail*)lbl_1_bss_5D444[0];
-    tail->f3C = fn_1_211054;
+    tail->f3C = tf;
 }

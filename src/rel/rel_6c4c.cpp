@@ -7,7 +7,19 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-typedef void (*ReleaseFn)(char* vtable, char* object);
+// Placeholder class: v2C sits at vtable +0x2C (9 dummies before it).
+struct ReleaseVt {
+    virtual void vd08();
+    virtual void vd0C();
+    virtual void vd10();
+    virtual void vd14();
+    virtual void vd18();
+    virtual void vd1C();
+    virtual void vd20();
+    virtual void vd24();
+    virtual void vd28();
+    virtual void v2C(char* object);
+};
 
 extern "C" {
 void fn_1_7164(char*);
@@ -25,8 +37,7 @@ char* fn_1_6C4C(char* self, int flags) {
         fn_1_7164(self);
         char* obj = *(char**)(self + 0x5DCC);
         fn_1_138C70(obj, -1);
-        ReleaseFn release = (ReleaseFn)(*(void**)(**(char***)obj + 0x2C));
-        release(*(char**)obj, obj);
+        ((ReleaseVt*)*(char**)obj)->v2C(obj);
         fn_1_17A8F4();
         fn_1_6BDC();
         fn_1_12B4C();

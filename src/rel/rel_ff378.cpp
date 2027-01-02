@@ -39,7 +39,38 @@ static inline igObject* Cast(igObject* object) {
     return 0;
 }
 
-#define VCALL(obj, off) (*(void (**)(void*, s32))(*(char**)(obj) + (off)))
+// Placeholder class: v74 and v78 sit at vtable +0x74 and +0x78 (27 dummies before v74).
+struct HudVt {
+    virtual void vd08();
+    virtual void vd0C();
+    virtual void vd10();
+    virtual void vd14();
+    virtual void vd18();
+    virtual void vd1C();
+    virtual void vd20();
+    virtual void vd24();
+    virtual void vd28();
+    virtual void vd2C();
+    virtual void vd30();
+    virtual void vd34();
+    virtual void vd38();
+    virtual void vd3C();
+    virtual void vd40();
+    virtual void vd44();
+    virtual void vd48();
+    virtual void vd4C();
+    virtual void vd50();
+    virtual void vd54();
+    virtual void vd58();
+    virtual void vd5C();
+    virtual void vd60();
+    virtual void vd64();
+    virtual void vd68();
+    virtual void vd6C();
+    virtual void vd70();
+    virtual void v74(s32 flag);
+    virtual void v78(s32 flag);
+};
 
 extern "C" void fn_1_FF378(HudModel* self, igObject* model) {
     if (model)
@@ -49,10 +80,10 @@ extern "C" void fn_1_FF378(HudModel* self, igObject* model) {
     self->model = model;
 
     HudModelRef a(fn_8008C8E0(*(void**)(lbl_1_bss_730 + 0x70)));
-    VCALL(a.p, 0x74)(a.p, 0);
+    ((HudVt*)a.p)->v74(0);
     HudModelRef b(fn_8008BA80(*(void**)(lbl_1_bss_730 + 0x70)));
-    VCALL(b.p, 0x78)(b.p, 1);
-    VCALL(b.p, 0x74)(b.p, 0);
+    ((HudVt*)b.p)->v78(1);
+    ((HudVt*)b.p)->v74(0);
 
     model = Cast(model);
     if (model) {
