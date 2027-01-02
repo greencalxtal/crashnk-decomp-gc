@@ -32,9 +32,9 @@ extern "C" void* fn_1_257084(void* arg0_, s16 arg1) {
                 fn_1_2396E0(hdr);
             }
         }
-    }
-    if (arg1 > 0) {
-        fn_1_236F64(arg0_, (void*)0x20, 0x18);
+        if (arg1 > 0) {
+            fn_1_236F64(arg0_, (void*)0x20, 0x18);
+        }
     }
     return arg0_;
 }

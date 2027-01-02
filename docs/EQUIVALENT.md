@@ -694,7 +694,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_84000.cpp` | `fn_1_84000` | 64 | 96.3 | same signed /32 index, %32 bit and zero-test; GC/2.7 ends the test with rlwinm instead of retail's srwi |
 | `rel/rel_115b9c.cpp` | `fn_1_115B9C` | 84 | 99.5 | same virtual create(0xB98), null check and hand-off to fn_1_115BF0; mwcc loads the vtable into r5 where retail uses r12 |
 | `rel/rel_1b8dcc.cpp` | `fn_1_1B8DCC` | 84 | 99.5 | same boot-manager fetch (+0x54) and virtual slot 0x2C call; mwcc loads the vtable into r5 where retail uses r12 |
-| `rel/rel_6c4c.cpp` | `fn_1_6C4C` | 132 | 96.9 | boot-object destructor: same +0x5DCC release through the vtable, notify calls and conditional delete; register allocation of the vtable call differs |
 | `rel/rel_7228.cpp` | `fn_1_7228` | 140 | 93.0 | same 0xFA-slot scan with the type-2 state transition and 0x60 stride; loop register allocation differs |
 | `rel/rel_f540.cpp` | `fn_1_F540` | 136 | 99.4 | same two vtable releases and field clears; mwcc loads the vtables through different registers |
 | `rel/rel_1213c.cpp` | `fn_1_1213C` | 136 | 37.6 | same virtual query, reuse check, sound-state reset and stream call; the virtual call setup and the resulting register allocation differ throughout |
@@ -2489,7 +2488,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1bfbc8.cpp` | `fn_1_1BFBC8` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1bfbc8.cpp` | `fn_1_1BFC38` | 112 | 73.2 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
 | `rel/rel_1bfbc8.cpp` | `fn_1_1BFCA8` | 512 | 68.8 | screen swap + search: same calls/stores; scheduling/register allocation differs (W7 rel-audio) |
-| `rel/rel_210e94.cpp` | `fn_1_210E94` | 448 | 99.6 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_2112bc.cpp` | `fn_1_2112BC` | 288 | 99.4 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_213bbc.cpp` | `fn_1_213BBC` | 164 | 96.1 | transform copy setters: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_213c98.cpp` | `fn_1_213CB0` | 100 | 90.0 | float setters + clamp: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -2697,7 +2695,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1c886c.cpp` | `fn_1_1C886C` | 288 | 98.8 | dual pool scan via fn_901C; register rotation in inlined helper (W9 rel-audio) |
 | `rel/rel_1cddc0.cpp` | `fn_1_1CDE1C` | 172 | 98.0 | list release/clear; register colouring (fn_1_1CDDC0 matches) (W9 rel-audio) |
 | `rel/rel_1c9874.cpp` | `fn_1_1C9874` | 384 | 82.9 | scene-graph node refine (5BF04 3-arg, A5AC filters, ref dance); scheduling differs (W9 rel-audio) |
-| `rel/rel_1cd178.cpp` | `fn_1_1CD178` | 352 | 99.8 | csv table load (memset 0xB4, 179B38 x2, strcmp inner); scheduling differs (fn_1_1CD2D8 matches) (W9 rel-audio) |
 | `rel/rel_1d401c.cpp` | `fn_1_1D401C` | 272 | 88.1 | lookup loop (1A2B38 1-arg, 13A2DC variadic, 9FF4); scheduling differs (W9 rel-audio) |
 | `rel/rel_1d401c.cpp` | `fn_1_1D412C` | 268 | 82.6 | aligned-frame branch setup + slot28 via *(obj+4) table; no aligned prologue in ours (W9 rel-audio) |
 | `rel/rel_1c93f0.cpp` | `fn_1_1C93F0` | 528 | 76.8 | butanim bind (6EE4 3-arg, 5BF04 tmp pass-through, A5AC filters, global assign); scheduling/dead releases differ (W9 rel-audio) |
@@ -3067,7 +3064,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_2528ac.cpp` | `fn_1_252910` | 32 | 92.5 | key init: zero/id+(arg2==1) byte; scheduling differs (W10 rel-audio) |
 | `rel/rel_2528ac.cpp` | `fn_1_252930` | 232 | 71.0 | 23960C copy + hash + flag byte, returns arg0; scheduling differs (W10 rel-audio) |
 | `rel/rel_254570.cpp` | `fn_1_254570` | 32 | 25.0 | zeroes +0/+4, byte from arg1 to +8 then self+4 to +8; same scheduling difference as fn_1_250688 (W10 vendor) |
-| `rel/rel_257084.cpp` | `fn_1_257084` | 120 | 99.8 | holder release at +0x14 (refcount *(hdr+8)-1, fn_1_2396E0 when negative; addic test on arg0+0x14 per retail) + fn_1_236F64(arg0,0x20,0x18) for arg1>0; one word differs in scheduling (W10 vendor) |
 | `rel/rel_258a30.cpp` | `fn_1_258A30` | 120 | 99.8 | refcount release: decrement ***holder, at zero fn_80006B40(*(arg0)) + fn_80006E00(*(arg0+4)), arg1>0 frees arg0 via fn_80006E00; one word differs in scheduling (W10 vendor) |
 | `rel/rel_2591c8.cpp` | `fn_1_2591C8` | 180 | 99.7 | destructor vtable chain 3565C/35668/34068/3CF0 with slot+0x8 call on *(arg0+8), fn_1_236F64(arg0,*(arg0+4),0xB) for arg1>0; scheduling differs in three words (W10 vendor) |
 | `rel/rel_2636b8.cpp` | `fn_1_2636B8` | 96 | 97.5 | 12-byte element array adjust: arg1>count fn_1_263EA8(arg0,arr+count*12,arg1-count,&tmp,arr), arg1<count fn_1_263CE8(arg0,arr+arg1*12,arr+count*12,arr); scheduling differs (W10 vendor) |
@@ -4454,7 +4450,6 @@ near zero even for identical instruction sequences.
 | `rel/rel_19b14.cpp` | `fn_1_19B14` | 2012 | 64.8 | camera update wrapper: same calls, offsets and arithmetic; retail keeps more dead stack copies of the vector temporaries, and the literals sit in the unit's own .rodata |
 | `rel/rel_e3838.cpp` | `fn_1_E3838` | 2668 | 86.4 | HUD scene-object setup: same calls, offsets, virtual slots and refcount protocol; differs in how often the type-test address is rematerialised and in register use. Audit leftover: one `li` and one refcount mask test pair up with neighbouring instructions (alignment noise) |
 | `rel/rel_e4400.cpp` | `fn_1_E4400` | 892 | 93.7 | HUD scene-object release: same calls, offsets and stores; register allocation and scheduling differ |
-| `rel/rel_ff378.cpp` | `fn_1_FF378` | 456 | 99.7 | same instructions and relocations; the unit links a weak `HudModelRef` destructor retail does not have, so it cannot be Matching |
 | `rel/rel_ff6f8.cpp` | `fn_1_FF6F8` | 160 | 92.7 | ctor of the flying-fruit element: same release/create/stores; retail takes the .rodata float through lis/addi and saves one more register |
 | `rel/rel_ff6f8.cpp` | `fn_1_FF798` | 456 | 95.6 | same calls and stores; the string base is re-materialised per use instead of kept in a saved register |
 | `rel/rel_ff6f8.cpp` | `fn_1_FFA0C` | 260 | 96.8 | same compare chain and parsers; string base address folding and register use differ |
