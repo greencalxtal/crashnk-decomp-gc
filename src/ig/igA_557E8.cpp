@@ -6,13 +6,13 @@
 extern "C" igS32 fn_80055750(void* self, void* a, void* b, igS32 which);
 
 extern "C" igS32 fn_800557E8(void* self, void* a, void* b) {
-    return fn_80055750(self, a, b, *(igS8*)((char*)self + 0x2A));
+    return fn_80055750(self, a, b, (igS8)*(igU8*)((char*)self + 0x2A));
 }
 
 extern "C" igS32 fn_80055810(void* self, void* a, void* b) {
-    return fn_80055750(self, a, b, *(igS8*)((char*)self + 0x2B));
+    return fn_80055750(self, a, b, (igS8)*(igU8*)((char*)self + 0x2B));
 }
 
 extern "C" igS32 fn_80055838(void* self, void* a, void* b) {
-    return fn_80055750(self, a, b, *(igS8*)((char*)self + 0x2C));
+    return fn_80055750(self, a, b, (igS8)*(igU8*)((char*)self + 0x2C));
 }

@@ -65,8 +65,9 @@ extern "C" void fn_800FAAB8(void* self) {
 
 extern "C" igU64 fn_800FAAF8(void* self) {
     igU8* s = (igU8*)self;
+    igS32 count;
     igU8* list = *(igU8**)(s + 0xF0);
-    igS32 count = *(igS32*)(list + 0x8);
+    count = *(igS32*)(list + 0x8);
     if (count == 0) {
         if (s[0x30] == 0) {
             if (s[0x18] != 0)
