@@ -518,7 +518,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8006D710.cpp` | `fn_8006D710` | 196 | 89.5 (unit) | 0x38-byte object factory with a string handle: same fn_80055B50 call, vtable chain, header count decrement and fn_8006BD54 destroy; schedule differs |
 | `ig/igA_80097AA4.cpp` | `fn_80097AA4` | 368 | 90.17 (unit) | 0x48-byte object factory: same allocation, vtable chain, four releases and delete; register choice differs |
 | `ig/igA_80097DAC.cpp` | `fn_80097DAC` | 764 | 91.88 (unit) | fifteen-field registration with four callbacks and three shared values; same calls, offsets and stores, register allocation differs |
-| `ig/igA_8006E9A4.cpp` | `fn_8006E9A4` | 120 | 99.7 | registered-slot clear loop: same 0x40 iteration, +0x80 vtable call per live slot and zero store; loop rotation differs |
 | `ig/igA_8006EA90.cpp` | `fn_8006EA90` | 124 | 81.77 (unit) | string duplicate through the +0x10 allocator with the default string: same strlen+1, allocation and strcpy; register choice differs |
 | `rel/rel_138f60.cpp` | `fn_1_138F60` | 1988 | 53.1 | REL formatter core (printf parser writing through fn_1_13A2BC and dispatching to fn_1_139844/fn_1_139E64/fn_1_139724): the same state machine, helper calls and arguments; GC/2.7 lays the 8 parser states and the 0x53-entry conversion switch out as compare chains where retail uses jump tables, so the block order differs throughout |
 | `rel/rel_20610.cpp` | `fn_1_20610` | 340 | 65.5 | destructor: same calls, list moves and virtual slot 0x2C; retail tests `&this->list738` with `addic.` (never zero) where the source has no such test, and GC/2.7 reloads the list nodes into different registers |
@@ -1148,7 +1147,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_255ea8.cpp` | `fn_1_255EA8` | 156 | 67.2 | endian fix-up switch: same kind test and two callees; retail swaps through the float load/store pair, this swaps the bytes directly (0x84 vs 0x9C) |
 | `rel/rel_28a5c8.cpp` | `fn_1_28A5C8` | 180 | 56.7 | array teardown: same descending 0x10-stride loop, element release calls and count reset; the inlined destructor's repeated null guards are folded away (0x80 vs 0xB4) |
 | `rel/rel_d7de8.cpp` | `fn_1_D7DE8` | 148 | 99.7 | destructor: only the virtual-slot target register differs (retail loads `*(void**)obj` into r12, GC/2.7 into r5 then moves) |
-| `rel/rel_d53d8.cpp` | `fn_1_D53D8` | 148 | 99.7 | same destructor shape, same two-word register difference |
 | `rel/rel_9ece4.cpp` | `fn_1_9ECE4` | 172 | 84.9 | destructor: virtual release, +4 handle refcount and optional free all reproduced; retail's 8-iteration delay loop and register choice differ (0xBC vs 0xAC) |
 | `rel/rel_169420.cpp` | `fn_1_169420` | 216 | 99.4 | three handle teardowns: only the virtual-slot target register differs (retail chains `*(void**)obj` into r12, GC/2.7 uses r5) |
 | `rel/rel_69170.cpp` | `fn_1_69170` | 192 | 98.9 | 0x54-stride slot sweep with refcounted release: same tests, calls and clears; the refcount test reads the word back like retail but register allocation around the release differs |
@@ -5507,7 +5505,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 80.6 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
 | `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 78.9 | same calls and offsets; reloads self+0xF0 for each store, register handling around r7 differs |
 | `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
-| `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_03979c.cpp` | `fn_1_397B0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0398b8.cpp` | `fn_1_398B8` | 60 | 93.3 | retail reloads the object and the zero stores differently; same calls, offsets and stores, register allocation only |
 | `auto/tu_0398b8.cpp` | `fn_1_39948` | 2036 | 97.2 | the 0x34-case switch is written as grouped TWO/ONE macros; retail register assignment and reloads differ, same callees, argument order and offsets |
@@ -6334,7 +6331,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004dfac.cpp` | `fn_8004DFAC` | 156 | 61.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e088.cpp` | `fn_8004E088` | 36 | 98.9 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e158.cpp` | `fn_8004E158` | 104 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
-| `ig/ig_8004e1fc.cpp` | `fn_8004E1FC` | 168 | 99.8 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e2a4.cpp` | `fn_8004E2A4` | 180 | 60.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e58c.cpp` | `fn_8004E58C` | 300 | 73.9 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e6b8.cpp` | `fn_8004E6B8` | 44 | 99.1 | same calls and stores as retail; register temporaries and branch layout differ |
@@ -7523,7 +7519,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_80068d04.cpp` | `fn_80068D04` | 128 | 96.6 | register allocation only (32/32 insns, same calls, loop over self+0x3C, returns bytes consumed) |
 | `ig/ig_80068d04.cpp` | `fn_80068D84` | 136 | 96.8 | register allocation only (34/34 insns, same calls, returns bytes written rounded up to 4) |
 | `ig/ig_8010e2f8.cpp` | `fn_8010E420` | 276 | 95.1 | measured: 60 of 69 retail instructions equal, 6 differ in registers, 3 missing; diffcheck same |
-| `ig/ig_801210ac.cpp` | `fn_801210AC` | 240 | 99.6 | measured: 56 of 60 retail instructions equal, 2 differ in registers, 2 in operands; diffcheck same |
 | `ig/ig_801218f8.cpp` | `fn_801218F8` | 456 | 93.8 | measured: 104 of 114 retail instructions equal, 1 differ in registers, 4 in operands, 1 in opcode, 1 extra, 4 missing; diffcheck same |
 | `ig/ig_8011f838.cpp` | `fn_8011F838` | 1176 | 73.2 | paired-single prologue stops diffcheck; compared with asm: same calls, args, quad and uv tables, both ceil branches and loop bounds; differs in how the constant tables are stored and in registers |
 | `ig/ig_8011f838.cpp` | `fn_8011FCD0` | 1788 | 87.3 | diffcheck cannot run it (virtual calls); compared with asm in store order: same calls, arguments, ref assignments and field stores |
