@@ -9,18 +9,25 @@
 typedef unsigned char u8;
 
 #define P(p, o) (*(void**)((u8*)(p) + (o)))
-// vtable slot 0x1C: allocator method, this = o, size = sz.
-#define VALLOC(o, sz) ((*(void* (**)(void*, int))(*(u8**)(o) + 0x1C))((o), (sz)))
 
 extern "C" void* lbl_1_bss_730;
 extern "C" void* lbl_1_bss_CBF0;
 extern "C" void* fn_1_136A10(void* a, int b);
 extern "C" void* fn_1_3F378(void* obj, void* mgr);
 
+struct AllocV {
+    virtual void d00();
+    virtual void d01();
+    virtual void d02();
+    virtual void d03();
+    virtual void d04();
+    virtual void* alloc(int size);
+};
+
 extern "C" void fn_1_39374(u8* self) {
     void* mgr = fn_1_136A10(P(lbl_1_bss_730, 0x54), 1);
     if (lbl_1_bss_CBF0 == 0) {
-        void* r = VALLOC(mgr, 0x10);
+        void* r = ((AllocV*)mgr)->alloc(0x10);
         if (r) r = fn_1_3F378(r, mgr);
         lbl_1_bss_CBF0 = r;
     }
