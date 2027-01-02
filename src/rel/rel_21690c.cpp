@@ -82,7 +82,7 @@ extern "C" void fn_1_216A54(Stream* s, u8 pause) {
     }
     for (int i = 0; i < s->numChannels; i++) {
         AXVPB* v = s->ch[i].voice;
-        setState(v, !pause);
+        setState(v, pause ? 0 : 1);
     }
     if (pause)
         s->flags = (s->flags & ~PAUSED) | PAUSED;

@@ -1317,7 +1317,6 @@ skipped (16 of the fn_1_2CB00 group: another worker owns that range).
 | `rel/rel_136b4c.cpp` | `fn_1_136B4C` | 224 | 78.0 | constructor: same vtable store, +0x14 subobject build, global list append, owner store and clears; the +0x18 bitfield updates are written as masks (0xB8 vs 0xE0) |
 | `rel/rel_16f0e0.cpp` | `fn_1_16F0E0` | 332 | 93.6 | deleting destructor: same +0xC handle release, 0xC-stride array teardown with the +0x10 handles, detach from lbl_1_bss_49064 and delete; register choice differs (0x148 vs 0x14C) |
 | `rel/rel_fc8c.cpp` | `fn_1_FC8C` | 460 | 82.2 | renderer init: same 0x164 allocation, +0xC handle chain, four metric products, display lookup, frame stamp and releases; GC/2.7 schedules the allocator and metric calls differently (0x1C0 vs 0x1CC) |
-| `rel/rel_21a5c.cpp` | `fn_1_21A5C` | 108 | 99.6 | hot census unit: state-3 check, then the value is handed to vtable slot 0x14 by address; retail loads the vtable base into r12 for the call, GC/2.7 loads it into r7 and moves |
 | `rel/rel_168bc0.cpp` | `fn_1_168BC0` | 204 | 99.9 | hot census unit: deleting destructor with the double handle release at +0x30; the only differing word is the branch target of the first null-guard (retail skips the clear store too, which is unreachable for a non-null object) |
 | `rel/rel_168bc0.cpp` | `fn_1_168C8C` | 104 | 83.6 | hot census unit: timestamp delta into vtable slot 0x24, accumulate at +0xC and visit; retail bounces the call result through r0 and loads the vtable base into r12, GC/2.7 moves r3 straight to r4 and schedules the loads differently |
 | `rel/rel_168bc0.cpp` | `fn_1_168CF4` | 112 | 81.6 | hot census unit: same body with the argument instead of the timestamp delta; same r0 bounce and vtable base register difference |
@@ -1422,7 +1421,6 @@ retail hashes green.
 | `rel/equiv_2942c0.cpp` | `fn_1_2942C0` | 156 | 53.3 | element sweep with the stride from vtable +0x54; register colouring and loop shape differ |
 | `rel/equiv_294574.cpp` | `fn_1_294574` | 156 | 53.3 | element sweep with the stride from vtable +0x54; register colouring and loop shape differ |
 | `rel/equiv_1c99f4.cpp` | `fn_1_1C99F4` | 148 | 94.3 | element sweep from the same template as 2942c0; one branch word differs |
-| `rel/equiv_2483c0.cpp` | `fn_1_2483C0` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
 | `rel/equiv_24bc4c.cpp` | `fn_1_24BC4C` | 164 | 99.8 | constructor: two vtable stores, three clears and two vector pushes; one word differs |
 | `rel/equiv_24a044.cpp` | `fn_1_24A044` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
 | `rel/equiv_24b9b0.cpp` | `fn_1_24B9B0` | 164 | 81.7 | tagged factory: tag check, 0xFC-byte node with the size word stored before the null test, construct, vtable, initialise and clear +0xF4; register colouring differs |
@@ -2495,7 +2493,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_21569c.cpp` | `fn_1_21569C` | 76 | 88.2 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_21569c.cpp` | `fn_1_2156E8` | 356 | 99.9 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_215ad0.cpp` | `fn_1_2161DC` | 1668 | 98.7 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
-| `rel/rel_21690c.cpp` | `fn_1_216A54` | 148 | 99.7 | rel: fix extern C linkage on forward decls (2250EC/BB64/C64/D84 mangling): same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_216b88.cpp` | `fn_1_216C1C` | 236 | 94.1 | mutex ring buffer: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_216e4c.cpp` | `fn_1_216E4C` | 200 | 99.8 | reverb preset apply/reset: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
 | `rel/rel_216e4c.cpp` | `fn_1_216F14` | 144 | 87.4 | reverb preset apply/reset: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W7 vendor) |
@@ -7269,7 +7266,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_04280c.cpp` | `fn_1_429CC` | 344 | 91.5 | measured: 64 of 86 retail instructions equal, 19 differ in registers, 3 extra, 3 missing; diffcheck same |
 | `auto/tu_04280c.cpp` | `fn_1_42B6C` | 304 | 89.8 | measured: 48 of 76 retail instructions equal, 25 differ in registers, 3 extra, 3 missing; diffcheck same |
 | `auto/tu_042d64.cpp` | `fn_1_42D64` | 140 | 87.3 | measured: 25 of 35 retail instructions equal, 8 differ in registers, 2 in operands, 4 extra; diffcheck same |
-| `auto/tu_042ffc.cpp` | `fn_1_42FFC` | 188 | 99.8 | measured: 45 of 47 retail instructions equal, 2 differ in registers; diffcheck same |
 | `auto/tu_040d10.cpp` | `fn_1_40D10` | 1160 | 81.4 | compared with retail branch by branch: same calls in the same order, vtable slots 0x74 and 0x90, vector and projection arguments, ref release order; inlined refcount code and register allocation differ |
 | `auto/tu_041368.cpp` | `fn_1_41368` | 764 | 89.4 | compared with retail: same line-split loop (escape n/N or last char), position vector, ref releases and calls; register allocation differs |
 | `auto/tu_0418b8.cpp` | `fn_1_41A58` | 108 | 91.9 | measured: 24 of 27 retail instructions equal, 2 differ in registers, 1 extra, 1 missing; diffcheck same |

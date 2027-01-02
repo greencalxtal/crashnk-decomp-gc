@@ -24,6 +24,14 @@ extern "C" {
     void fn_1_179630(void* reader, s32 flags);
 }
 
+// Vtable view of an object with the vptr at +0: nine dummies put m2C at slot 0x2C.
+struct VtblOwner {
+    virtual void v08(); virtual void v0C(); virtual void v10(); virtual void v14();
+    virtual void v18(); virtual void v1C(); virtual void v20(); virtual void v24();
+    virtual void v28();
+    virtual void m2C(void* reader);
+};
+
 extern "C" void fn_1_42FFC(char* name)
 {
     void* reader = fn_1_6EE4(lbl_1_bss_E78, name);
@@ -33,5 +41,5 @@ extern "C" void fn_1_42FFC(char* name)
     }
     fn_1_179630(reader, -1);
     void* owner = P(reader, 0);
-    ((void (*)(void*, void*))VT0(owner, 0x2C))(owner, reader);
+    ((VtblOwner*)owner)->m2C(reader);
 }
