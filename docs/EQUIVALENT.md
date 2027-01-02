@@ -1961,8 +1961,7 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_1e10a8.cpp` | `fn_1_1E10A8` | 304 | 87.7 | list clears: same release/zero/count sequence for both lists; scheduling differs (W4 vendor) |
 | `rel/rel_1e11d8.cpp` | `fn_1_1E11D8` | 1144 | 83.9 | recursive scene walk: same cast checks, appends, swaps and recursion from the draft (helper signatures in the 0xE9xxx range are placeholders); register colouring differs (W4 vendor) |
 | `rel/rel_1e1650.cpp` | `fn_1_1E1650` | 84 | 95.0 | item swap: same bounds checks and swap; scheduling differs (W4 vendor) |
-| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | quad-strip mesh build: same six-corner pattern and slot calls; register colouring and mesh reloads differ (W4 vendor) |
-| `rel/rel_1dd184.cpp` | `fn_1_1DD470` | 416 | 99.8 | mesh object assembly: same brackets, flag-word sequence, slot74/90 calls and appends; GC/2.7 compacts the flag stores (W4 vendor) |
+| `rel/rel_1dd184.cpp` | `fn_1_1DD184` | 748 | 99.9 | same instructions in the same order as retail (183 of 187 exact, the rest are register swaps): the two float constants load through swapped GPR bases (lis r6/r5) and swapped FPRs (f30/f31), from the order mwcc colours them; the quad-strip vertex stores and the slot call are identical |
 | `rel/rel_1e172c.cpp` | `fn_1_1E172C` | 180 | 72.6 | list append of masked targets: same loads through +0x10 and fn_8005B9F8 call; register colouring differs (W5 vendor) |
 | `rel/rel_1e172c.cpp` | `fn_1_1E17E0` | 212 | 98.6 | holder store loop: same addref/release and +0x10 store; a few register words differ (W5 vendor) |
 | `rel/rel_1e172c.cpp` | `fn_1_1E18B4` | 364 | 80.1 | tail-list rebuild: same fn_8005A8B4/fn_1_1DFB34/fn_800281F0 calls and filter loop; GC/2.7 keeps the two locals in registers where retail homes them in stack slots (W5 vendor) |
