@@ -621,7 +621,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_80098C64.cpp` | `fn_80098C64` | 460 | 92.1 | 0x68-byte factory with four reference fields, container `fn_80007024(o+0x48, fn_8008B5A4, fn_80098E30, 4, 6)` / `fn_80006FAC(o+0x48, fn_8008B5A4, 4, 6)` and the release chain; same call multiset, 0x24 bytes shorter because GC/2.7 folds the nested destructor checks into one test |
 | `ig/igA_80098FE4.cpp` | `fn_80098FE4` | 240 | 94.7 | meta registration (shared value at 0x38, constant 6 at 0x40, field setup at 0x6C) and the singleton getter `fn_80054328(table+0x38, +0x20, +0x2C, 3)`; same call multiset, register colouring only |
 | `ig/igA_80098FE4.cpp` | `fn_800990D4` | 92 | 78.8 | meta registration (shared value at 0x38, constant 6 at 0x40, field setup at 0x6C) and the singleton getter `fn_80054328(table+0x38, +0x20, +0x2C, 3)`; same call multiset, register colouring only |
-| `ig/igA_800991A0.cpp` | `fn_80099204` | 92 | 99.6 | callback install, four field stores after `fn_80058A58`, and the release path (`vf 0x4C`, `fn_8005645C(result, 1)`, clear, `fn_80058A5C`); two words differ in the vtable register |
 | `ig/igA_80099270.cpp` | `fn_80099270` | 132 | 87.1 | stores the argument object's slot 0x244 result (called with the 0x10 word) at 0xC and lazily fills the lbl_80239700 global from slot 0x5C with lbl_802038F8; same calls, seven words differ in register choice and schedule |
 | `ig/igA_80099328.cpp` | `fn_80099364` | 296 | 58.1 | two word setters (0x14/0x18 and 0x1C plus the 0x20 flag) and a dispatcher issuing virtual 0x6C/0x74 (twice, ids 0 and 1 with the 0x14/0x18 words)/0x70 calls on lbl_80239700, or `fn_800E9020(arg, 0x10, 0xC)` when it is empty; same call multiset (one saved register differs), sizes 0x14C vs 0x164 because GC/2.7 folds the always-zero switch |
 | `ig/igA_800996FC.cpp` | `fn_800996FC` | 308 | 81.0 | measured: 42 of 77 retail instructions equal, 28 differ in registers, 2 in operands, 3 in opcode, 8 extra, 2 missing; diffcheck same |
@@ -692,7 +691,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_2642c4.cpp` | `fn_1_2642C4` | 60 | 75.0 | clear of a 12-byte-element container: same count `(end-begin+11)/12` and count reset; the empty destructor loop is dropped by mwcc from plain C |
 | `rel/rel_27329c.cpp` | `fn_1_27329C` | 60 | 74.9 | same container clear with 0x60-byte elements; identical count arithmetic and reset, the empty loop is not reproduced |
 | `rel/rel_84000.cpp` | `fn_1_84000` | 64 | 96.3 | same signed /32 index, %32 bit and zero-test; GC/2.7 ends the test with rlwinm instead of retail's srwi |
-| `rel/rel_115b9c.cpp` | `fn_1_115B9C` | 84 | 99.5 | same virtual create(0xB98), null check and hand-off to fn_1_115BF0; mwcc loads the vtable into r5 where retail uses r12 |
 | `rel/rel_1b8dcc.cpp` | `fn_1_1B8DCC` | 84 | 99.5 | same boot-manager fetch (+0x54) and virtual slot 0x2C call; mwcc loads the vtable into r5 where retail uses r12 |
 | `rel/rel_6c4c.cpp` | `fn_1_6C4C` | 132 | 96.9 | boot-object destructor: same +0x5DCC release through the vtable, notify calls and conditional delete; register allocation of the vtable call differs |
 | `rel/rel_7228.cpp` | `fn_1_7228` | 140 | 93.0 | same 0xFA-slot scan with the type-2 state transition and 0x60 stride; loop register allocation differs |
@@ -705,7 +703,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `rel/rel_4c518.cpp` | `fn_1_4C518` | 140 | 64.4 | same engine/state comparison and 3/7 dispatch with the 7-vs-3 special case; branch order and register allocation differ |
 | `rel/rel_6c6bc.cpp` | `fn_1_6C6BC` | 152 | 99.6 | same signed compare, slot-0x14 switch and restore/commit of the 0x1C..0x1E state; three words differ around the call |
 | `rel/rel_aaac0.cpp` | `fn_1_AAAC0` | 124 | 98.5 | same strcmp scan of 0xCC-byte records returning the index or -1; register allocation differs |
-| `rel/rel_ae560.cpp` | `fn_1_AE560` | 140 | 99.4 | same 0x1D-entry name scan, 0x12 fallback and -1 default; only the tail branch layout differs |
 | `rel/rel_aedb0.cpp` | `fn_1_AEDB0` | 152 | 78.3 | same mode guard, frame stamp and 3/1/0 state select; branch layout and register allocation differ |
 | `rel/rel_13aec4.cpp` | `fn_1_13AEC4` | 124 | 97.6 | same list unlink of the first matching key and release via slot 0x2C; register allocation differs |
 | `rel/rel_13b5b4.cpp` | `fn_1_13B5B4` | 124 | 62.7 | same name scan over the +8 table returning the +0x20 pointer; loop register allocation and scheduling differ |
@@ -888,7 +885,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_800B36B8.cpp` | `fn_800B3728` | 24 | 90.0 | clears the selected id and returns whether the flag byte is zero (retail cntlzw/srwi, mwcc compare); one word differs |
 | `ig/igA_800B3928.cpp` | `fn_800B3940` | 136 | 40.3 | registers five jump-table entries through fn_8002CE2C with the +0x28/+0x34/+0x38 offsets; register allocation differs |
 | `ig/igA_800B333C.cpp` | `fn_800B333C` | 144 | 79.3 | table destroy: same reverse vtable 0x2F4 loop, fn_8004B2E0 on the two arrays and fn_8004B32C on the table; register allocation differs |
-| `rel/rel_ad170.cpp` | `fn_1_AD170` | 68 | 99.4 | same two releases (fn_801672C8 then vtable slot 0xA0); mwcc keeps the vtable in r4 where retail uses r12 |
 | `rel/rel_27f04.cpp` | `fn_1_27F04` | 96 | 52.7 | same vtable/scale stores, three floats and the payload pointer; retail keeps the vector loads ahead of the stores, mwcc interleaves load/store and needs one more instruction |
 | `rel/rel_20878.cpp` | `fn_1_20878` | 100 | 98.9 | same move-first-to-tail of the +0x740/+0x744 list with the count bump; four words of register choice differ |
 | `rel/rel_219f4.cpp` | `fn_1_219F4` | 104 | 99.6 | same helper reset/extent cache and virtual slot 0x14 call; two words differ in the call setup |
@@ -5515,7 +5511,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_039238.cpp` | `fn_1_39238` | 164 | 80.6 | retail keeps a, b, c in r27-r29 and the list in r30 (register allocation and reloads differ); same calls, offsets and argument order |
 | `auto/tu_0392f0.cpp` | `fn_1_392F0` | 112 | 78.9 | same calls and offsets; reloads self+0xF0 for each store, register handling around r7 differs |
 | `auto/tu_039374.cpp` | `fn_1_39374` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
-| `auto/tu_0394b0.cpp` | `fn_1_394B0` | 128 | 99.5 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0395a0.cpp` | `fn_1_395A0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_03979c.cpp` | `fn_1_397B0` | 152 | 99.6 | retail calls the vtable slot through r3 (the call result); ours reloads the manager from r31, register allocation only |
 | `auto/tu_0398b8.cpp` | `fn_1_398B8` | 60 | 93.3 | retail reloads the object and the zero stores differently; same calls, offsets and stores, register allocation only |
