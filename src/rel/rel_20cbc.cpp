@@ -5,7 +5,7 @@
 //     -fp_contract on -str reuse -enum int -proc gekko -nodefaults
 //     -align powerpc -sdata 0 -sdata2 0 -lang c++
 
-extern "C" int fn_1_20E74(void* self, int value);
+extern "C" unsigned char fn_1_20E74(void* self, int value);
 
 extern "C" void fn_1_20CBC(char* self, int value) {
     *(int*)self = value;
