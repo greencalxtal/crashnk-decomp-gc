@@ -8,7 +8,7 @@ extern igU32 lbl_802333A8;
 
 extern "C" igU32 fn_80046988(igS32 size);
 extern "C" igU32 fn_8004679C(igU32);
-extern "C" char* fn_800468DC(igU32 pool, const char* value, ...);
+extern "C" char* fn_800468DC(igU32 pool, const char* value);
 extern "C" void fn_80054C0C(void* self);
 extern "C" void fn_80054CEC(void* self, void** value);
 
