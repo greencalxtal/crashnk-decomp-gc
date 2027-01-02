@@ -88,7 +88,6 @@ object (it changes the code as well), so it is not the retail setting.
 | `ig/igA_633c4.cpp` | `fn_800633C4` | 740 | 66.4 | same list walk, id/name match, ref-counted replace-or-create and borrowed return; GC/2.7 assigns the callee-saved set differently and hoists the default-name load, so most words differ only in registers |
 | `rel/rel_1a63c4.cpp` | `fn_1_1A63C4` | 272 | 67.9 | container append-if-absent: retail spills the inlined finder's reference parameters (`bool& found` at sp8/spC, key sp10, container sp14) and reloads them per iteration; GC/2.7 promotes them to registers and the frame is 0x20 instead of 0x30 (220 vs 272 bytes). Natural loop, `bool*` local and an inlined reference-taking helper were tried |
 | `rel/rel_1a7754.cpp` | `fn_1_1A7754` | 104 | 99.6 | one word: the virtual call's vtable load is `r4` in retail and the `r12` chain in GC/2.7; same slot 0x20 and the rest identical (fn_1_1A77BC matches) |
-| `ig/igA_f7fc.cpp` | `fn_8005F7FC` | 372 | 99.35 | same name rebind, sub-object replace and vtable finalise; GC/2.7 folds the string header onto the data pointer (the known fold) and emits `cmplwi` where retail moves to `r0` and tests |
 | `ig/igA_63050.cpp` | `fn_80063050` | 464 | 82.8 | same ini loop (line read, comment/name/key-value dispatch, handle probe, set) and tail default; GC/2.7 colours the three stack buffer pointers in different callee-saved registers |
 | `ig/igA_62ab0.cpp` | `fn_80062AB0` | 524 | 90.3 | same path-pattern walk, `strstr` anchor, numeric `sscanf` branch and token copy into the 256-byte buffer before the parser call; GC/2.7 colours the pointers differently and splits a few compares |
 | `ig/igA_61f38.cpp` | `fn_80061F38` | 76 | 50.9 | same count loop over the id field; GC/2.7 strength-reduces the counted loop to `bdnz` while retail reloads the count at the bottom test, so the layout differs although the result is the same |
@@ -530,7 +529,6 @@ Fuzzy scores above are the objdiff unit score (per-function scores are not expos
 | `ig/igA_8006DB14.cpp` | `fn_8006DB14` | 100 | 68.4 | cursor arithmetic: same two stores, unsigned div/mod count update; GC/2.7 keeps the quotient in a different register |
 | `ig/igA_8006DB14.cpp` | `fn_8006DB78` | 164 | 94.9 | buffer setup: same fn_800281F0 grow check, +0x74 vtable call and three fn_8006C978/fn_8006C980/fn_8006C988 pairs; one register differs |
 | `ig/igA_8006EF64.cpp` | `fn_8006EF64` | 232 | 96.47 | timing snapshot: same +0x30 vtable clock call, -1 fallback, 0x40-slot memset loop and six output stores; one word differs |
-| `ig/igA_800710F8.cpp` | `fn_800710F8` | 52 | 99.23 | byte forwarder to vtable slot 0x80 through a stack copy; one word differs in the stack address setup |
 | `ig/igA_80071934.cpp` | `fn_80071934` | 152 | 83.7 (unit) | unsigned-value text intern: same sprintf into a 0x404-byte buffer, lazy lbl_802333A8 pool init and fn_800468DC; register allocation and stack frame differ |
 | `ig/igA_800722D8.cpp` | `fn_800722D8` | 160 | 74.6 (unit) | 64-bit text intern: same sprintf with the two words in r5/r6, pool init and fn_800468DC; register allocation differs |
 | `ig/igA_80072C88.cpp` | `fn_80072C88` | 152 | 83.7 (unit) | 16-bit text intern: same lhz/sprintf path, pool init and fn_800468DC; register allocation and stack frame differ |
@@ -2340,7 +2338,6 @@ call, vtable slot or field offset) and `nm -u`-checked.
 | `rel/rel_209000.cpp` | `fn_1_209000` | 84 | 70.7 | logic unit: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_209000.cpp` | `fn_1_209080` | 320 | 83.1 | logic unit: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_209000.cpp` | `fn_1_2091C0` | 376 | 65.4 | logic unit: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
-| `rel/rel_2093b4.cpp` | `fn_1_2093B4` | 60 | 99.3 | small forward/flag unit: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20947c.cpp` | `fn_1_20947C` | 560 | 86.4 | instantiate via igObject pool allocation: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20987c.cpp` | `fn_1_20987C` | 552 | 96.9 | meta field setup + instantiate/accessor: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
 | `rel/rel_20b2bc.cpp` | `fn_1_X0020B2BC` | 352 | 98.7 | meta field setup: same calls, stores and arguments as retail (verified against the disassembly); GC/2.7 register allocation/instruction scheduling differs (W6 vendor) |
@@ -5803,7 +5800,6 @@ near zero even for identical instruction sequences.
 | `auto/tu_110418.cpp` | `fn_1_110730` | 908 | 56.2 | same calls and offsets as retail, but mwcc register allocation and the t-selected name pointer order differ (227 of 267 insns aligned); the first fn_1_68E30 call passes 0 for its 4th argument (retail leaves r6 unset) |
 | `ig/ig_800e5598.cpp` | `fn_800E5598` | 112 | 99.3 | register allocation around the lazy overflow flag |
 | `ig/ig_800e5598.cpp` | `fn_800E5608` | 316 | 62.1 | same pool initialisation, base-relative addressing and register allocation differ |
-| `ig/ig_800e5780.cpp` | `fn_800E5780` | 44 | 99.1 | register allocation |
 | `ig/ig_800e57f0.cpp` | `fn_800E57F0` | 316 | 95.4 | scheduling of the statistics snapshot copy |
 | `ig/ig_800e57f0.cpp` | `fn_800E592C` | 480 | 91.6 | same cases and arithmetic, address materialisation and block layout differ |
 | `ig/ig_800e57f0.cpp` | `fn_800E5B0C` | 128 | 81.6 | same token widening, retail keeps the masked token in r6 |
@@ -6285,7 +6281,6 @@ near zero even for identical instruction sequences.
 | `ig/ig_8004d964.cpp` | `fn_8004D964` | 120 | 50.2 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004dcb4.cpp` | `fn_8004DCB4` | 352 | 76.53 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004dfac.cpp` | `fn_8004DFAC` | 156 | 61.7 | same calls and stores as retail; register temporaries and branch layout differ |
-| `ig/ig_8004e088.cpp` | `fn_8004E088` | 36 | 98.9 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e158.cpp` | `fn_8004E158` | 104 | 80.4 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e2a4.cpp` | `fn_8004E2A4` | 180 | 60.7 | same calls and stores as retail; register temporaries and branch layout differ |
 | `ig/ig_8004e58c.cpp` | `fn_8004E58C` | 300 | 73.9 | same calls and stores as retail; register temporaries and branch layout differ |

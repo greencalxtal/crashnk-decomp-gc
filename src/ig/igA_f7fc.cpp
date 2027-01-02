@@ -59,7 +59,7 @@ extern "C" igResult fn_8005F7FC(void* self, void* arg) {
     *sub = (igObject*)fn_80039850(value);
     fn_80039250(*sub, *name);
     igResult result = (*(igVtArgs**)((char*)self + 0xC))->vf18(4);
-    if (result.value == lbl_802339DC.value) {
+    if ((igS32)result.value == (igS32)lbl_802339DC.value) {
         fn_8005E220(lbl_801FAFF8, *name);
         fn_8005E4F8();
         return lbl_802339DC;
