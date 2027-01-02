@@ -44,8 +44,14 @@ extern "C" void fn_800991BC(Self* self) {
     self->f24 = 2;
 }
 
+// Slot 0x4C of the vtable (8 + 4 * 17 dummies).
+struct V {
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04(); virtual void d05(); virtual void d06(); virtual void d07(); virtual void d08(); virtual void d09(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16();
+    virtual igS32 get();
+};
+
 extern "C" void fn_80099204(Self* self) {
-    igS32 result = (*(igS32 (**)(Self*))(*(char**)self + 0x4C))(self);
+    igS32 result = ((V*)self)->get();
     if (fn_8005645C((void*)result, 1) == 0)
         lbl_80239700 = 0;
     fn_80058A5C(self);

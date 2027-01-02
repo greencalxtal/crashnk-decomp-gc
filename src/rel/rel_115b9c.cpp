@@ -12,10 +12,14 @@ void* fn_1_115BF0(void* object, char* self);
 void* fn_1_115B9C(char* self);
 }
 
-typedef void* (*CreateFn)(char*, int);
+// vtable slot 0x1C (8 + 4 * 5 dummies): create.
+struct VCreate {
+    virtual void d00(); virtual void d01(); virtual void d02(); virtual void d03(); virtual void d04();
+    virtual void* create(int size);
+};
 
 void* fn_1_115B9C(char* self) {
-    void* object = ((CreateFn)((void**)*(void**)self)[7])(self, 0xB98);
+    void* object = ((VCreate*)self)->create(0xB98);
     if (object != 0)
         object = fn_1_115BF0(object, self);
     return object;

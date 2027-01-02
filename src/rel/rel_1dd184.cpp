@@ -344,9 +344,10 @@ extern "C" Ref fn_1_1DD470(Owner* self, s32 unused, Rt** out) {
     RefT geom;
     u32 flags = 0;
     geom.p = 0;
+    void* pool;
     s32 n;
     n = self->count * 6;
-    void* pool = fn_8005A8B4(self);
+    pool = fn_8005A8B4(self);
     if (geom.p) {
         geom.p->rc = geom.p->rc - 1;
         if ((geom.p->rc & 0x7FFFFF) == 0) fn_800590E4(geom.p);
