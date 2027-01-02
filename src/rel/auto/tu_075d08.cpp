@@ -19,6 +19,15 @@ typedef signed int s32;
 typedef unsigned int u32;
 typedef float f32;
 
+struct Getter {
+    virtual void v08();
+    virtual void v0C();
+    virtual void v10();
+    virtual void v14();
+    virtual void v18();
+    virtual void* get(s32 n);  // 0x1C
+};
+
 extern "C" {
 extern void* lbl_1_bss_84C0;
 extern char lbl_1_data_AAC0[];
@@ -33,8 +42,7 @@ void* fn_1_75D08(void* self, void* arg) {
     *(void**)((char*)self + 4) = lbl_1_data_E6B0;
     *((char*)self + 8) = 0;
 
-    void** vt = *(void***)arg;
-    void* p = ((void* (*)(void*, s32))vt[7])(arg, 0xC);
+    void* p = static_cast<Getter*>(arg)->get(0xC);
     if (p != 0) {
         void* g = lbl_1_bss_84C0;
         void* q = *(void**)((char*)g + 0xC);
@@ -48,7 +56,7 @@ void* fn_1_75D08(void* self, void* arg) {
     *(void**)((char*)self + 0xC) = p;
 
     f32 k = lbl_1_rodata_148F8;
-    for (s32 j = 0; j < 20; j++) {
+    for (s32 j = 19; j >= 0; j--) {
         *(f32*)((char*)self + 0x1C88 + 4 * j) = k;
     }
     return self;
